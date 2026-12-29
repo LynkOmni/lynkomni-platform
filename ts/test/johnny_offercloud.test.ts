@@ -12,7 +12,7 @@ import type { OfAsk } from "../src/offershop.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/booking-door.v1.json", import.meta.url).pathname, "utf8")) as { business: string; t: number; services: { tour: string }; days: string[]; steps: { op: string; a: object; out: BdAnswer }[] };
 test("OFC-01: finding, two days in one order, paying, adding, moving and cancelling, all as the cloud says", async () => {
-  const l = V.steps.slice(V.steps.findIndex((x) => x.op === "shelf")), why: string[] = [], codes = new Map<string, string>(), B = new LiveBooking([], () => V.t, { code: () => { throw new Error("no code is made on the page"); }, digest: (c) => c }), put = (b: string, c: string): void => void codes.set(b, c);
+  const l = V.steps.slice(V.steps.findIndex((x) => x.op === "shelf"), V.steps.findIndex((x) => x.op === "save") + 1), why: string[] = [], codes = new Map<string, string>(), B = new LiveBooking([], () => V.t, { code: () => { throw new Error("no code is made on the page"); }, digest: (c) => c }), put = (b: string, c: string): void => void codes.set(b, c);
   const C = new BookCloud(async (_m, op, a) => { const n = l.findIndex((x) => x.op === op), s = l[n]!; assert.ok(n >= 0 && n < 2, `${op} is not what comes next: ${l.slice(0, 3).map((x) => x.op).join()}`); l.splice(n, 1); assert.deepEqual(JSON.parse(JSON.stringify(a)), s.a, op); return structuredClone(s.out); }, { me: "me", after: () => undefined, refused: (w) => why.push(w), code: put, key: () => "k" }, B);
   const L = new LiveOffers(B, "nobody"); let k = 3; const O = new OfferCloud(C, L, { me: "me", code: (b) => codes.get(b), key: () => `k${++k}`, metres: () => 1200 });
   const said = C.said.bind(C); C.said = (s) => (void said, void s, []);
@@ -27,4 +27,9 @@ test("OFC-01: finding, two days in one order, paying, adding, moving and cancell
   assert.ok(await O.look(id, { time: { ...ask, day: x.on![1]!, weeks: 2 } })); assert.equal(L.O.get(id)!.next!.now, 15000); assert.equal(await O.yes(id, 15000), "done"); o = L.O.get(id)!; assert.deepEqual([L.O.total(o), o.owed, L.books.get(id)!.ask.day, L.books.get(id)!.ask.groups], [15000, 3000, x.on![1], {}]);
   const c = (await O.cost(id))!; assert.deepEqual(c, { fee: 0, back: 18000 }); assert.equal(await O.cancel(id, 18001), false); assert.deepEqual(why, ["changed"]); assert.ok(await O.cancel(id, 18000)); assert.equal(L.O.get(id)!.state, "cancelled"); assert.equal(L.O.get(id)!.owed, 18000);
   assert.ok(await O.ask(x, "Is it flat?", "en")); assert.deepEqual([O.questions(Object.values(x.service)[0]!).length, x.asks.length], [1, 0]); await O.save(x, true); assert.ok(O.saved.has(x.id)); assert.equal(l.length, 0);
+});
+test("OFC-02 a hotel's first price on the page is the cloud's whole price: the town's tax for each grown-up and night, and a tenth off from a week on", async () => {
+  const V2 = V as unknown as { services: { room: string } } & typeof V, l = V.steps.slice(V.steps.findIndex((x) => x.op === "save") + 1), B = new LiveBooking([], () => V.t, { code: () => "", digest: (c) => c }), C = new BookCloud(async (_m, op) => structuredClone(l.find((x) => x.op === op)!.out), { me: "me", after: () => undefined, refused: () => undefined, code: () => undefined }, B); await C.open(V.business);
+  const q = l.filter((x) => x.op === "price"), room = `${V.business}.${V2.services.room}`; assert.equal(q.length, 2); for (const x of q) assert.deepEqual(B.quote(room, (x.a as { ask: Parameters<LiveBooking["quote"]>[1] }).ask), (x.out as unknown as { quote: object }).quote);
+  assert.deepEqual(q.map((x) => (x.out as unknown as { quote: { total: number } }).quote.total), [21_000, 75_500], "2 x 10,000 and 2 x 2 x 250; 80,000 less a tenth, and 7 nights x 2 x 250");
 });

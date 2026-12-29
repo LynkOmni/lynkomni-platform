@@ -4,6 +4,8 @@
  *  booked later, and a payment counts only when the cloud says the provider confirmed it. */
 import type { BfListing, BfNeed, BfSvc } from "./bookfind.js";
 import { LiveBooking } from "./booklive.js";
+import type { HtTax } from "./hotellive.js";
+import { stLong, stTaxes } from "./staytax.js";
 import { LiveBookingPlus } from "./bookplus.js";
 import type { BpKind, BpRules } from "./bookplus.js";
 import type { Bk, BkAsk, BkBusy, BkPlace, BkService, BkSession, BkUnit } from "./booklive.js";
@@ -12,7 +14,7 @@ export type BdAnswer = { ok: boolean; why?: string } & Record<string, unknown>;
 /** One call to the cloud; the person comes from the signed-in session, never from the page. It throws when there is no connection. */
 export type BdCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
 export interface BdHost { me: string; /** Something changed: draw again. */ after: () => void; /** Why the cloud did not do it: a short reason, or "offline". */ refused: (why: string) => void; /** The code of a ticket, given once: kept on the person's own device. */ code: (booking: string, code: string) => void; key?: () => string }
-interface BdLook { more?: { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes?: BpKind[]; deposits?: Record<string, number> }; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
+interface BdLook { more?: { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes?: BpKind[]; deposits?: Record<string, number>; taxes?: Record<string, HtTax[]>; long?: Record<string, { week_bp: number; month_bp: number }>; nights?: { week_nights: number; month_nights: number } }; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
 const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 /** What a business wrote about its offer (services/booking_orders.py). */
@@ -57,7 +59,10 @@ export class BookCloud {
   async answer(q: BdAsk, how: "yes" | "no" | "stay" | "leave"): Promise<boolean> { return !!(await this.step(this.at.get(q.booking) ?? "", "answer_ask", { booking: q.booking, kind: q.kind, id: q.id, how })); }
   /** Asked, and not yet answered: the page shows that it waits, and a second press does nothing. */ busy = false; /** The person's own passes with visits left, by business. */ private passes = new Map<string, { id: string; name: string; services: string[]; left: number; until: number }[]>(); private rated = new Set<string>(); private kinds = new Map<string, BpKind[]>(); /** Who paid their part of a booking that several people pay. */ parts = new Map<string, BdPart[]>(); private at = new Map<string, string>(); private keys = new Map<string, string>();
   /** The business's own rules and last-minute offers, so the page and the cloud give the same price and the same free times. */ readonly plus: LiveBookingPlus;
-  constructor(private call: BdCall, private h: BdHost, readonly book: LiveBooking) { this.plus = new LiveBookingPlus(book, () => ""); }
+  /** The taxes of each place and the lower price of a long stay, so that the first price on the page is the whole price. */ readonly taxes = new Map<string, HtTax[]>(); readonly long = new Map<string, { week_bp: number; month_bp: number }>(); private nights = { week_nights: 7, month_nights: 28 };
+  constructor(private call: BdCall, private h: BdHost, readonly book: LiveBooking) {
+    this.plus = new LiveBookingPlus(book, () => ""); book.taxesOn.push((s, a, _start, net) => (s.way === "nights" ? stTaxes(this.taxes.get(s.place) ?? [], a, net) : [])); book.offersOn.push((s, a) => stLong(this.long.get(s.id), a.nights ?? 0, this.nights));
+  }
   draw(): void { this.h.after(); }
   private of(id: string): string { return id.slice(0, id.indexOf(".")); }
   private own(m: string, id: string): string { return id.startsWith(`${m}.`) ? id.slice(m.length + 1) : id; }
@@ -75,6 +80,7 @@ export class BookCloud {
       services: L.services.map((s) => ({ ...s, id: p(s.id), place: p(s.place), needs: s.needs.map((n) => n.map(p)), joins: s.joins.map((n) => n.map(p)) })), busy: L.busy.map((b): BkBusy => ({ ...b, unit: p(b.unit), why: "", outside: null })),
       bookings: [...others, ...own.map(({ shared, reviewed, ...b }) => { this.at.set(b.id, m); if (reviewed) this.rated.add(b.id); if (shared?.length) this.parts.set(b.id, shared); else this.parts.delete(b.id); return { ...b, customer: this.h.me, digest: null, service: p(b.service), units: b.units.map(p), session: b.session ? p(b.session) : null, ask: { ...b.ask, ...(b.ask.session ? { session: p(b.ask.session) } : {}), ...(b.ask.prefer ? { prefer: p(b.ask.prefer) } : {}) } }; })],
     });
+    for (const x of L.places) this.taxes.set(p(x.id), L.more?.taxes?.[x.id] ?? []); for (const s of L.services) { const l = L.more?.long?.[s.id]; if (l) this.long.set(p(s.id), l); else this.long.delete(p(s.id)); } if (L.more?.nights) this.nights = L.more.nights;
     this.kinds.set(m, L.more?.passes ?? []); this.orders.set(m, (mine["orders"] as BdOrder[] | undefined) ?? []);
     for (const s of L.services) { const id = p(s.id), r = L.more?.rules[s.id], o = L.more?.last[s.id], f = L.more?.forms[s.id]; if (r) this.plus.rules.set(id, r); else this.plus.rules.delete(id); if (o) this.plus.last.set(id, o); else this.plus.last.delete(id); if (f) this.plus.forms.set(id, f); else this.plus.forms.delete(id); }
     return true;

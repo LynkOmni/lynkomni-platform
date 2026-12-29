@@ -46,10 +46,16 @@ def build():
         to = [{"session": days[1], "guests": 2, "groups": {}}, {"session": days[2], "guests": 2, "groups": {}}]; x = step("cu1", "seen_change", order=i, asks=to); step("cu1", "seen_change", order=i, asks=to, now=x["now"]); seen()
         x = step("cu1", "cost", order=i); step("cu1", "order_cancel", order=i, back=x["back"] + 1); seen(); step("cu1", "order_cancel", order=i, back=x["back"]); seen()
         step("cu1", "ask_first", service=tour, words="Is it flat?", key="k5", lang="en"); step("cu1", "answers_first", service=tour); step("cu1", "save", kind="tour", id=f"{M}.{tour}", on=True)
+        # a hotel: the first price on the page has the town's tax and the week's lower price in it already
+        r1 = own("unit", place=pl, name="Room 1", kind="room", fits=3)["id"]; room = own("service", place=pl, name="Room", way="nights", kind="stay", price=10000, currency="USD", more={"needs": [[r1]]})["id"]
+        put = lambda app, c, i, data: p.desk_records.call(M, M, "write", {"app": app, "list": [{"c": c, "id": i, "v": 0, "by": M, "data": data}]}, t[0])["done"][0]
+        x = put("hotel", "taxes", pl, [{"id": "tx1", "name": "City tax", "how": "guest_night", "amount": 250, "from": "2026-01-01", "to": None, "free_under": 16, "most_nights": 7, "counts": "night"}]); assert x["ok"], x
+        x = put("homes", "long", room, {"week_bp": 1000, "month_bp": 2500}); assert x["ok"], x
+        seen(); [step("cu1", "price", service=room, ask={"date": "2026-12-20", "nights": n, "guests": 3, "young": [9]}) for n in (2, 8)]
     finally: S.uuid4, S.uuid7 = was
     for x in steps:                                                                    # the code of LynkCart's page is new every time
         if x["out"].get("pay"): x["out"]["pay"] = "PAYCODE"
-    return {"$comment": "Made by tools/booking_door_vectors.py from services/bookings.py; ts/test/bookcloud.test.ts plays ts/src/bookcloud.ts against it.", "business": M, "t": T, "services": {"cut": cut, "yoga": yoga, "tour": tour}, "session": ss, "days": days, "steps": steps}
+    return {"$comment": "Made by tools/booking_door_vectors.py from services/bookings.py; ts/test/bookcloud.test.ts plays ts/src/bookcloud.ts against it.", "business": M, "t": T, "services": {"cut": cut, "yoga": yoga, "tour": tour, "room": room}, "session": ss, "days": days, "steps": steps}
 
 
 if __name__ == "__main__":

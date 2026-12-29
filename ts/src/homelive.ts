@@ -2,6 +2,7 @@
  *  when a host cancels, staying longer, beds in shared rooms, weekly and monthly prices, readings of electricity and water, a town's limit of nights,
  *  who gets which part of the income, helpers, refusals, an outage, a hidden camera, neighbours, workers' beds, a sponsor's terms and homes in a
  *  crisis. It uses ts/src/hotellive.ts for bills and brings in no other service. The engine names what to look at; a person decides about people. */
+import { stLong } from "./staytax.js";
 import { bkAt, bkDate, bkDay, bkShare } from "./booklive.js";
 import type { Bk, BkQuote, BkRes, LiveBooking } from "./booklive.js";
 import type { LiveHotel } from "./hotellive.js";
@@ -139,7 +140,7 @@ export class LiveHomes {
 
   // ---- weekly and monthly prices, and leaving before the end
   setLong(service: string, week_bp: number, month_bp: number, by: string): BkRes { if (!this.may(by, "set_up") || !this.book.service(service) || !hmWhole(week_bp) || !hmWhole(month_bp, week_bp) || month_bp >= 10000) return hmNo("not_allowed"); this.long.set(service, { week_bp, month_bp }); return { ok: true }; }
-  private tier(service: string, nights: number): { tag: string; bp: number } | null { const l = this.long.get(service); if (!l) return null; const t = nights >= HOMES.long.month_nights ? { tag: "month", bp: l.month_bp } : nights >= HOMES.long.week_nights ? { tag: "week", bp: l.week_bp } : null; return t && t.bp ? t : null; }
+  private tier(service: string, nights: number): { tag: string; bp: number } | null { return stLong(this.long.get(service), nights, HOMES.long); }
   /** Leaving a long stay early: the nights stayed at the price of a stay that long, plus the share of the rest the house keeps, never above the whole. */
   leaveLong(booking: string, date: string): { quote: BkQuote; stayed: number; keeps: number; back: number } | null {
     const b = this.book.get(booking); if (!b || b.state !== "checked_in" || b.quote.lines.some((l) => l.what === "code" || l.tag === "outage")) return null; const all = this.nights(b), n = all.filter((d) => d < date).length; if (!n || n >= all.length) return null; const s = this.book.service(b.service)!, room = (l: BkQuote["lines"]): number => hmSum(l.filter((x) => ["night", "offer"].includes(x.what)));

@@ -1,6 +1,8 @@
 /** A hotel, guest house or hostel on LynkBooking's one engine (section 8; blueprint 64.12.9; catalog/hotel.v1.json): taxes in the first price,
  *  the guest's bill, leaving early, a guest with no room, groups, agents' rooms, weekly payments, cleaning, closed rooms, the night closing,
  *  price suggestions, moving in from another system, two houses made one, damage and a guest's own data. It brings in no other service. */
+import { stTaxes } from "./staytax.js";
+import type { StTaxLine } from "./staytax.js";
 import { bkAt, bkDate, bkDay, bkShare } from "./booklive.js";
 import type { Bk, BkAsk, BkQuote, BkRes, BkSource, LiveBooking } from "./booklive.js";
 import { HOTEL } from "./hotel.generated.js";
@@ -53,15 +55,7 @@ export class LiveHotel {
     if (list.some((t) => !t.name.trim() || !htWhole(t.amount, 1) || (t.how === "share" && t.amount > 10000) || (t.to !== null && t.to < t.from) || (t.most_nights !== null && !htWhole(t.most_nights, 1)) || !htWhole(t.free_under))) return htNo("tax");
     this.taxes.set(place, list.map((t, i) => ({ ...t, id: `tx${i + 1}` }))); return { ok: true };
   }
-  taxLines(place: string, a: BkAsk, net: readonly { date: string; amount: number }[]): { tag: string; n: number; each: number; amount: number }[] {
-    const out: { tag: string; n: number; each: number; amount: number }[] = [], first = net[0]?.date; if (!first) return out;
-    for (const t of this.taxes.get(place) ?? []) {
-      const on = net.filter((x, i) => { const d = t.counts === "arrival" ? first : x.date; return d >= t.from && (t.to === null || d <= t.to) && (t.most_nights === null || i < t.most_nights); }); if (!on.length) continue;
-      const pay = a.guests - (a.young ?? []).filter((y) => y < t.free_under).length, n = t.how === "share" ? 1 : t.how === "stay" ? 1 : t.how === "night" ? on.length : on.length * pay;
-      if (t.how === "stay" && !on.some((x) => x.date === first)) continue; const each = t.how === "share" ? bkShare(sumOf(on), t.amount) : t.amount; if (n && each) out.push({ tag: t.name, n, each, amount: n * each });
-    }
-    return out;
-  }
+  taxLines(place: string, a: BkAsk, net: readonly { date: string; amount: number }[]): StTaxLine[] { return stTaxes(this.taxes.get(place) ?? [], a, net); }
 
   // ---- the guest's bill
   /** The room and its taxes go on the bill as they were shown at booking, night by night, once. */

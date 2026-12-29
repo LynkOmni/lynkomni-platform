@@ -17,7 +17,7 @@ import time
 from contract.tools.validate_contract import uuid4, uuid7
 from core import bookings as B
 from core import market as MK
-from core.stay_rules import StayRules
+from core.stay_rules import HOMES, StayRules
 from core.bookings_plus import Plus
 from core.regions import countries_list
 from merchant.cloud import REGISTRY
@@ -220,7 +220,12 @@ class LiveBookings:
             if x["from"] <= s.t or x["from"] >= end: continue
             on = [b for b in theirs if b["session"] == x["id"]]; sessions.append({**{k: x[k] for k in ("id", "service", "from", "to", "room", "seats", "stopped")}, "taken": sum(b["guests"] for b in on), "gone": sorted(y for b in on for y in b["seats"])})
         return {"ok": True, "places": [{k: p[k] for k in ("id", "name", "zone")} for p in e.s["places"].values()], "units": [{**u, "name": u["name"] if u["kind"] == "person" else ""} for u in U.values()], "services": [{k: x for k, x in {**v, "codes": {}}.items() if k != "listed"} for v in e.s["services"].values()], "sessions": sessions, "busy": out, "now": s.t,
-                "more": {k: e.s["plus"][k] for k in ("rules", "last", "forms")} | {"stars": {v: e.plus.stars(v) for v in e.s["services"]}, "passes": list(e.s["plus"].get("kinds", {}).values()), "deposits": {v: n for v in e.s["services"] if (n := s.p.deposits.rule(m, v))}}}
+                "more": {k: e.s["plus"][k] for k in ("rules", "last", "forms")} | {"stars": {v: e.plus.stars(v) for v in e.s["services"]}, "passes": list(e.s["plus"].get("kinds", {}).values()), "deposits": {v: n for v in e.s["services"] if (n := s.p.deposits.rule(m, v))}, **s._stay_rules(m, e)}}
+
+    def _stay_rules(s, m, e):
+        """The taxes of each place and the price of a week or a month, so that a page's first price is already the whole one. Nothing for a business without places to sleep."""
+        if not any(v["way"] == "nights" for v in e.s["services"].values()): return {}
+        get = s.p.desk_records.all; return {"taxes": {p: l for p, l in get(m, "hotel", "taxes").items() if p in e.s["places"]}, "long": {v: l for v, l in get(m, "homes", "long").items() if v in e.s["services"]}, "nights": {k: HOMES["long"][k] for k in ("week_nights", "month_nights")}}
 
     # ---- the customer
     @staticmethod
