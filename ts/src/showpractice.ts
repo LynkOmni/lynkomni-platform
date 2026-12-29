@@ -78,4 +78,4 @@ export class PracticeShows {
   async back(id: string): Promise<void> { const x = this.of(id); if (!x || this.h.fails()) return; const n = this.owed(x.o); if (!n) return; this.back_out.set(id, (this.back_out.get(id) ?? 0) + n); await this.C.open(x.H.business); }
 }
 /** Opened once the later part has arrived: the practice cloud and the page part that asks it. */
-export function zqOpen(h: ZqHost, page: MpHost, paying: (order: string, amount: number) => void, draw: () => void): { Q: PracticeShows; hub: MoreHub; part: HousePart } { const Q = new PracticeShows(h), part = new HousePart({ ...page, live: { C: Q.C, paying: (o, n) => { part.coming(); paying(o, n); }, draw } }); return { Q, part, hub: new MoreHub([part], page) }; }
+export function zqOpen(h: ZqHost, page: MpHost, paying: (order: string, amount: number) => void, draw: () => void, more: ConstructorParameters<typeof MoreHub>[0] = []): { Q: PracticeShows; hub: MoreHub; part: HousePart } { const Q = new PracticeShows(h), part = new HousePart({ ...page, live: { C: Q.C, paying: (o, n) => { part.coming(); paying(o, n); }, draw } }); return { Q, part, hub: new MoreHub([part, ...more], page) }; }

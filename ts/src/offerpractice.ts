@@ -1,0 +1,90 @@
+/** The full pages on live bookings, to try without a server (LynkBooking section 8): a practice cloud inside the page that answers the calls of services/booking_orders.py with the same engine
+ *  (ts/src/booklive.ts). Each way to take a sample offer is an offer of its own here, as a real business would put it. It takes a moment like a real connection and throws when there is
+ *  none; only paid() makes anything paid. Nothing here is real and nothing leaves the device. */
+import { BookCloud } from "./bookcloud.js";
+import type { BdAnswer, BdPage } from "./bookcloud.js";
+import { bkAt, bkDate, bkDay, LiveBooking } from "./booklive.js";
+import type { Bk, BkAsk, BkQuote } from "./booklive.js";
+import { OfferCloud } from "./offercloud.js";
+import { OFFERS } from "./offers.generated.js";
+import type { MpHost } from "./bookmore.js";
+import type { LiveOffers, OfNew, OfSvc } from "./offershop.js";
+import { OfferPart } from "./offerview.js";
+
+export interface OpHost { me: string; now: () => number; online: () => boolean; fails: () => boolean; code: () => string; digest: (x: string) => string; keep: (booking: string, code: string) => void; codeOf: (booking: string) => string | undefined; after: () => void; refused: (why: string) => void; /** How long an answer takes. */ wait?: number; /** The friends have paid their parts: the page asks the cloud what is booked. */ friend?: (order: string) => void }
+interface OpWant { kind: "order" | "add" | "move" | "tip"; m: string; order: string; amount: number; asks: Partial<BkAsk>[]; parts: number[]; in: number }
+const OP_WAYS = { session: "tickets", table: "table", time: "time", hours: "thing" } as const;
+export class OfferPractice {
+  readonly C: BookCloud; readonly O: OfferCloud; private E: LiveBooking; private rows: { m: string; service: string; x: OfNew; name: string; page: BdPage }[] = []; private orders = new Map<string, { m: string; refs: string[] }>(); private wants = new Map<string, OpWant>(); private asks: { id: string; m: string; service: string; q: string; a: string | null }[] = []; private kept = new Map<string, string>(); private n = 0;
+  constructor(private h: OpHost, offers: readonly OfNew[], L: LiveOffers) {
+    this.E = new LiveBooking([{ id: "owner", role: "owner" }], h.now, { code: () => h.code(), digest: h.digest }); for (const x of offers) this.open(x);
+    this.C = new BookCloud(async (m, op, a) => { await new Promise((r) => setTimeout(r, h.wait ?? (op === "look" || op === "mine" ? 60 : 350))); if (!h.online()) throw new Error("offline"); return structuredClone(this.answer(m, op, a)); }, { me: h.me, after: h.after, refused: h.refused, code: h.keep }, L.B);
+    this.O = new OfferCloud(this.C, L, { me: h.me, code: h.codeOf, key: () => `k${++this.n}`, metres: (at) => offers.find((x) => at && x.at[0] === at[0] && x.at[1] === at[1])?.metres ?? 1000, pic: (svc, cat) => offers.find((x) => x.svc === svc && x.cat === cat)?.pic ?? `${svc}-${cat.replace("_", "-")}` });
+  }
+  /** Finds everything on LynkBooking for these pages. */
+  async seek(): Promise<boolean> { const r = await this.C.shelf(); if (r) this.O.fill(r.listings); return !!r; }
+  /** A sample business opens: its place, its people or tables, and an offer for each way to take it. Halls with their own seats sell through the houses' own desks. */
+  private open(x: OfNew): void {
+    if (x.row) return; const E = this.E, by = "owner", w = OFFERS.ways[x.svc], m = x.handle.replace(/^@/, "").replace(/\./g, "-"), place = E.addPlace(x.by, x.zone, by).id!, open = x.open ?? [0, 1440], hours = Array.from({ length: 7 }, (_, d) => (!x.days || x.days.includes(d) ? [[...open] as [number, number]] : [])), units = (x.units ?? []).map((u) => ({ u, id: E.addUnit({ place, name: u.name, kind: x.svc === "table" ? "table" : x.svc === "appointment" ? "person" : x.svc === "ride" ? "vehicle" : "space", fits: u.fits, hours, by }).id! }));
+    for (const o of x.options) {
+      const r = E.addService({ place, name: x.options.length > 1 ? `${x.name}: ${o.name}` : x.name, way: x.svc === "class" ? "class" : OP_WAYS[w], kind: w === "table" ? "table" : w === "time" ? "appointment" : w === "hours" ? "space" : x.svc === "class" || x.svc === "event" || x.svc === "cinema" ? x.svc : "tour", per: w === "session" || w === "table" ? "guest" : w === "hours" ? "hour" : "booking", price: o.price, currency: x.currency, minutes: o.minutes, step: x.step ?? 30, rule: x.free_h, late_bp: 5_000, no_show_bp: 10_000, groups: x.groups ?? {}, cash: x.there, long_hold_s: 7_200, codes: { WELCOME: 1_000 }, by, adds: x.extras.map((e) => ({ kind: e.kind, name: e.name, price: e.price, per: e.per, most: e.most })), ...(w === "session" ? {} : { needs: [units.filter((u) => w !== "table" || o.most === undefined || u.u.fits <= o.most).map((u) => u.id)] }) }); if (!r.ok) throw new Error(`${x.id}: ${r.why}`);
+      if (w === "session") { const t = E.now(), from = bkDate(t, x.zone); for (let i = 0; i < 28; i++) { const d = bkDay(from, i); if ((x.on && !x.on.includes(d)) || (x.days && !x.days.includes(new Date(`${d}T00:00:00Z`).getUTCDay()))) continue; for (const k of x.times ?? []) { const s = bkAt(d, k, x.zone); if (s > t) E.addSession({ service: r.id!, from: s, minutes: o.minutes, room: x.room ?? 10, by }); } } }
+      this.rows.push({ m, service: r.id!, x, name: x.by, page: { svc: x.svc, cat: x.cat, about: x.about, meet: x.meet, area: x.area, facts: [...x.facts], langs: [...x.langs], inside: [...x.inside], outside: [...x.outside], bring: [...x.bring], rules: [...x.rules], from_age: x.from_age } });
+    }
+  }
+  private own(o: string): Bk[] { const r = this.orders.get(o); if (!r) throw new Error("offline"); return r.refs.map((i) => this.E.get(i)!); }
+  private canMove(b: Bk, a: Partial<BkAsk>): BkQuote | string { if (a.adds && Object.keys(a).length === 1) { const s = this.E.service(b.service)!, had = b.ask.adds ?? []; if (b.from <= this.E.now() || had.some((x) => (a.adds!.find((y) => y.kind === x.kind)?.n ?? 0) < x.n)) return "too_late"; const n = a.adds.reduce((k, x) => k + (s.adds!.find((y) => y.kind === x.kind)?.price ?? NaN) * x.n, 0); return Number.isSafeInteger(n) ? { ...b.quote, total: b.quote.total - (b.quote.adds ?? 0) + n } : "adds"; } return this.E.feeNow(b) ? "too_late" : this.E.canMove(b.id, a); }
+  private open_(b: Bk): number { return Math.max(0, b.quote.total - b.paid.reduce((n, p) => n + p.amount, 0) + b.back.reduce((n, p) => n + p.amount, 0)); }
+  private want(w: OpWant): BdAnswer { const pay = this.h.code(); for (const [k, v] of this.wants) if (v.order === w.order && v.kind === w.kind) this.wants.delete(k); this.wants.set(pay, w); return { ok: true, pay, amount: w.amount, until: this.E.now() + 900 }; }
+  private answer(m: string, op: string, a: Record<string, unknown>): BdAnswer {
+    const E = this.E, me = this.h.me, t = E.now(), here = this.rows.filter((r) => r.m === m), svc = new Set(here.map((r) => r.service)), no = (why: string, x: object = {}): BdAnswer => ({ ok: false, why, ...x }), service = String(a["service"] ?? ""), live = (b: Bk): boolean => ["confirmed", "checked_in", "asked"].includes(b.state) || (b.state === "held" && b.until! > t); E.tick();
+    switch (op) {
+      case "shelf": return { ok: true, more: false, rows: this.rows.map((r) => ({ listing: `${r.m}/${r.service}`, business: r.m, service: r.service, svc: r.x.svc, needs: [], name: r.name, handle: r.x.handle, what: E.service(r.service)!.name, stars: { n: r.x.score?.n ?? 0, tenths: r.x.score ? Math.round(r.x.score.tenths / 2) : null }, at: r.x.at, page: r.page })) };
+      case "look": { const theirs = E.bookings.filter((b) => svc.has(b.service) && b.customer !== me && live(b)), used = new Set(E.services.filter((s) => svc.has(s.id)).flatMap((s) => s.needs.flat())); return { ok: true, places: E.places.filter((p) => E.services.some((s) => svc.has(s.id) && s.place === p.id)), units: E.units.filter((u) => used.has(u.id)), services: E.services.filter((s) => svc.has(s.id)).map((s) => ({ ...s, codes: {} })), sessions: E.sessions.filter((x) => svc.has(x.service) && x.from > t).map((x) => { const on = theirs.filter((b) => b.session === x.id); return { ...x, taken: on.reduce((n, b) => n + b.guests, 0), gone: [] }; }), busy: theirs.flatMap((b) => b.units.map((unit) => ({ unit, from: b.from, to: b.to }))), more: { rules: {}, last: {}, forms: {}, passes: [], deposits: {} } }; }
+      case "mine": return { ok: true, asks: [], passes: [], bookings: E.bookings.filter((b) => svc.has(b.service) && b.customer === me && (b.state !== "released" || b.owed_back)).map(({ customer: _c, digest: _d, ...b }) => ({ ...b, shared: [] })), orders: [...this.orders].filter(([, o]) => o.m === m).map(([id, o]) => { const w = [...this.wants.values()].find((x) => x.order === id && x.kind === "order" && x.parts.length > 1); return { id, refs: o.refs, parts: w ? w.parts.map((amount, i) => ({ who: String(i + 1), amount, paid: i < w.in })) : [] }; }) };
+      case "price": { const q = E.quote(service, a["ask"] as BkAsk); return typeof q === "string" ? no(q) : { ok: true, quote: q }; }
+      case "order": { const key = `${me}-${String(a["key"])}`; if (!this.orders.has(key)) { const refs: string[] = []; for (const x of a["list"] as { service: string; ask: BkAsk }[]) { const r = E.hold(x.service, x.ask, { customer: me, source: "lynkbooking" }); if (!r.ok) { for (const i of refs) E.cancel(i, "customer", me); return no(r.why!, { at: refs.length }); } refs.push(r.id!); } this.orders.set(key, { m, refs }); } return { ok: true, order: key }; }
+      case "saved": return { ok: true, saved: [...this.kept].map(([id, kind]) => ({ id, kind })) };
+      case "save": { if (a["on"] === false) this.kept.delete(String(a["id"])); else this.kept.set(String(a["id"]), String(a["kind"])); return { ok: true }; }
+      case "ask_first": { const id = `q${++this.n}`; this.asks.push({ id, m, service, q: String(a["words"]), a: null }); if (this.h.friend) setTimeout(() => void this.says("Yes. We are happy to help."), 5000); return { ok: true, id }; }
+      case "answers_first": return { ok: true, asks: [...(this.rows.find((r) => r.service === service)?.x.asks ?? []).map((q, i) => ({ id: `s${i}`, ...q })), ...this.asks.filter((q) => q.service === service).map((q) => ({ id: q.id, q: q.q, a: q.a, mine: true }))] };
+      case "wait": { const r = E.wait(service, a["ask"] as BkAsk, me); return r.ok ? { ok: true, id: r.id! } : no(r.why!); }
+      case "said": return { ok: true, said: (this.rows.find((r) => r.service === service)?.x.said ?? []).map((s, i) => ({ key: `s${i}`, stars: Math.max(1, Math.round(s.score / 2)), words: s.good, reply: s.reply || null, t: s.t })) };
+      case "ticket": { const b = E.get(String(a["booking"])); if (!b || b.customer !== me || b.state !== "confirmed") return no("state"); const r = E.change(b.id, {}, "owner"); return { ok: true, id: b.id, code: r.code! }; }
+      case "tip": { const i = String(a["booking"]), r = E.tip(i, a["amount"] as number, me), o = [...this.orders].find(([, x]) => x.refs[0] === i); return r.ok && o ? this.want({ kind: "tip", m, order: o[0], amount: a["amount"] as number, asks: [], parts: [], in: 0 }) : no(r.why ?? "none"); }
+    }
+    const id = String(a["order"] ?? ""), l = this.own(id);
+    switch (op) {
+      case "order_pay": { const n = a["n"] as number, open = l.reduce((k, b) => k + this.open_(b), 0), each = Math.floor(open / n); if (!l.every(live)) return no("hold_over"); if (!open) return no("nothing_due"); if (n > 1) for (const b of l) E.keep(b.id, me); if (n > 1 && this.h.friend) setTimeout(() => { if (this.h.fails()) return; this.others(id); this.h.friend!(id); }, 6000); return this.want({ kind: "order", m, order: id, amount: open, asks: [], parts: Array.from({ length: n }, (_, i) => (i ? each : open - each * (n - 1))), in: 0 }); }
+      case "order_book": { if (l.some((b) => b.quote.total && !E.service(b.service)!.cash)) return no("pay_first"); return { ok: true, bookings: l.map((b) => ({ id: b.id, code: E.book(b.id).code ?? null })) }; }
+      case "cost": case "order_cancel": { if (l.some((b) => !["held", "asked", "confirmed"].includes(b.state) || b.from <= t)) return no("state"); const f = l.map((b) => (b.state === "confirmed" ? Math.min(E.feeNow(b), b.quote.total) : 0)), back = l.reduce((n, b, i) => n + Math.max(0, b.quote.total - this.open_(b) - f[i]!), 0), fee = f.reduce((n, x) => n + x, 0); if (op === "cost") return { ok: true, fee, back }; if (a["back"] !== back) return no("changed", { back, fee }); for (const b of l) E.cancel(b.id, "customer", me); return { ok: true, fee, back }; }
+      case "seen_change": case "add": {
+        const asks = op === "add" ? l.map((b, i): Partial<BkAsk> => ({ adds: i ? b.ask.adds ?? [] : (a["adds"] as BkAsk["adds"])! })) : (a["asks"] as Partial<BkAsk>[]), q = l.map((b, i) => this.canMove(b, asks[i]!)), bad = q.find((x) => typeof x === "string"); if (bad !== undefined) return no(bad as string); const Q = q as BkQuote[], was = l.reduce((n, b) => n + b.quote.total, 0), now = Q.reduce((n, x) => n + x.total, 0), ask = l.reduce((n, b, i) => n + (b.paid.length ? Math.max(0, Math.min(Q[i]!.total - b.quote.total, Q[i]!.total - (b.quote.total - this.open_(b)))) : 0), 0), told = { was, now, ask };
+        if (a["now"] === undefined) return { ok: true, ...told }; if (a["now"] !== now) return no("changed", told); if (ask) return { ...this.want({ kind: op === "add" ? "add" : "move", m, order: id, amount: ask, asks, parts: [], in: 0 }), ...told }; for (const [i, b] of l.entries()) E.change(b.id, asks[i]!, me); return { ok: true, ...told, done: true };
+      }
+    }
+    return no("none");
+  }
+
+  // ---- the payment partner and the others
+  /** The partner's answer for a payment of this order; one part of it, when several people pay. Null: it said no. */
+  paid(order: string, ref: string): boolean { const w = [...this.wants].reverse().find(([, x]) => x.order === order); if (!w || this.h.fails()) return false; this.settle(w[0], ref); return true; }
+  /** The friends pay their parts. */
+  others(order: string): void { const w = [...this.wants].find(([, x]) => x.order === order && x.parts.length > 1); if (!w) return; while (this.wants.has(w[0])) this.settle(w[0], `other-${++this.n}`); }
+  /** The customer is there: checked in. */
+  came(order: string): boolean { return this.own(order).some((b) => this.E.door(this.h.codeOf(b.id) ?? "", this.E.service(b.service)!.place, "owner").answer === "ok"); }
+  private settle(pay: string, ref: string): void {
+    const w = this.wants.get(pay)!, E = this.E, l = this.own(w.order); w.in++; if (w.kind === "order" && w.in < w.parts.length) return; this.wants.delete(pay); if (w.kind === "order") { for (const b of l) { const n = this.open_(b); if (n) E.paid(b.id, n, ref); } return; } if (w.kind === "tip") { E.paid(l[0]!.id, w.amount, ref); return; } for (const [i, b] of l.entries()) E.change(b.id, w.asks[i]!, this.h.me); let left = w.amount; for (const [i, b] of l.entries()) { const n = i === l.length - 1 ? left : Math.min(left, this.open_(b)); if (n) { E.paid(b.id, n, ref); left -= n; } }
+  }
+  async back(order: string): Promise<void> { for (const b of this.own(order)) if (b.owed_back && !this.h.fails()) this.E.refunded(b.id, b.owed_back, `back-${b.id}-${b.back.length}`); await this.O.paid(order); this.h.after(); }
+  /** The business answers what it was asked. */
+  async says(words: string): Promise<void> { for (const q of this.asks) q.a ??= words; for (const x of this.O.offers()) if (this.asks.some((q) => Object.values(x.service).some((i) => i.endsWith(`.${q.service}`)))) await this.O.read(x); this.h.after(); }
+}
+export interface OpOpen { parts: OfferPart[]; /** The practice cloud of an order; undefined: the order is not one of these. */ of: (order: string) => { V: OfferPractice; P: OfferPart } | undefined; seek: () => Promise<void> }
+/** Opened once the later part has arrived: the pages of these services, each asking its practice cloud. Friends pay and a business answers a little later. */
+export function opOpen(h: Omit<OpHost, "refused" | "keep" | "codeOf" | "friend">, page: MpHost, offers: readonly OfNew[], sets: readonly (readonly OfSvc[])[], codeOf: (booking: string) => string | undefined): OpOpen {
+  const l = sets.map((svcs) => {
+    const x = {} as { V: OfferPractice; P: OfferPart }, { ticket: _own, ...rest } = page; x.P = new OfferPart({ ...rest, offers: (L) => (x.V = new OfferPractice({ ...h, keep: (b, c) => page.keep?.(b, c), codeOf, refused: (w) => { x.P.refusedBy(w); h.after(); }, friend: (o) => void x.P.answered(o).then(h.after) }, offers.filter((y) => svcs.includes(y.svc)), L)).O }, svcs); x.P.waits = []; return x;
+  });
+  return { parts: l.map((x) => x.P), of: (o) => l.find((x) => x.P.orders.has(o)), seek: async () => { await Promise.all(l.map(async (x) => { x.P.ready(); await x.V.seek(); })); h.after(); } };
+}

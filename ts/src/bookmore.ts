@@ -2,13 +2,16 @@
  *  Each service (ts/src/bookshow.ts and those after it) adds its own steps on its own rules. Words bc_ (web/bookcust), ln_ and bo_ (web/office). */
 import type { BcLook } from "./bookcust.js";
 import type { LiveFind } from "./bookfind.js";
+import type { OfferCloud } from "./offercloud.js";
+import type { LiveOffers } from "./offershop.js";
 import { bkFormat, bkAt, bkDate, bkDay } from "./booklive.js";
 import { noticeHtml } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
 import { qrSvg } from "./qr.js";
 
 export interface MpHost { /** What stands under a ticket whose bookings are in LynkBooking's own engine: checking in, messages, the way there, stars. */ ticket?: (bookings: readonly string[]) => string; /** A drawn picture by its name, until a house has its own photos. */ pic?: (name: string) => string; /** Room for filters beside a list. */ wide?: () => boolean; /** What stands under a ticket that is not this part's own, such as "This is for work". */ under?: (b: { id: string; state: string }) => string; /** A link somebody of the family got, on a real page: the code after the #, a random word of this phone for its one vote, and the public door (services/layout_door.py public). */ family?: { code: string; who: string; ask: (op: "look" | "vote", a: Record<string, unknown>) => Promise<{ ok: boolean } & Record<string, unknown>>; after: () => void }; look: () => BcLook; me: string; by: string; online: () => boolean; now: () => number; zone: () => string; currency: () => string; unit: () => number; code: () => string;
-  /** LynkBooking's own search and bookings, for an order of several services. */ find?: () => LiveFind; open?: (svc: string) => boolean; keep?: (id: string, code: string) => void }
+  /** LynkBooking's own search and bookings, for an order of several services. */ find?: () => LiveFind; open?: (svc: string) => boolean; keep?: (id: string, code: string) => void;
+  /** On a real page: the offers' cloud for these services, once it is there; and what a step came to that the cloud answered later. */ offers?: (L: LiveOffers) => OfferCloud | null; did?: (r: MpAsked) => void }
 export type MpAsked = { do: "pay"; order: string; amount: number } | { do: "back"; order: string; amount: number } | { do: "mine" } | { do: "ticket"; id: string } | { do: "home" } | /** Another service, or the way to a place. */ { do: "open"; svc: string } | null;
 /** What was asked for and paid; the ticket itself is in the service's own engine. */
 export interface MpOrder { id: string; svc: string; /** Who sells it, as the payment step names them. */ by: { name: string; handle: string }; title: string; what: string; at: number; total: number; paid: number; back: number; back_done: boolean; until: number; codes: { name: string; code: string }[]; state: "held" | "booked" | "cancelled"; /** The bookings inside one order of several services. */ parts?: { id: string; svc: string; at: number; guests: number; total: number }[] }

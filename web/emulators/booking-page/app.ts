@@ -37,6 +37,8 @@ import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import type { BookWay } from "../../../ts/src/bookway.js";
 import type { PracticeCloud, pqOpen } from "../../../ts/src/bookpractice.js";
+import type { opOpen, OpOpen } from "../../../ts/src/offerpractice.js";
+import type { offerSamples as ozOpen } from "../../../ts/src/offersample.js";
 import type { PracticeCars, cqOpen } from "../../../ts/src/carpractice.js";
 import type { PracticeShows, zqOpen } from "../../../ts/src/showpractice.js";
 import type { PracticeLines, yqOpen } from "../../../ts/src/linepractice.js";
@@ -228,12 +230,14 @@ function cabBack(id: string, n: number): void { const V = cabs(); window.setTime
 
 // ---- events, cinema and what follows (ts/src/bookhub.ts): one later part and one way to pay for all of them
 export const MORE_WORDS = ["co_unit_tickets", "hm_o_water", "bo_why_full", "bo_why_past", "bo_cancel_booking", "bo_s_confirmed", "bo_s_cancelled", "bo_cannot_book", "bo_guests_n", "bo_k_appointment", "bo_not_free", "bo_why_over", "bo_why_uses", "bo_passes", "cs_f_seats"] as const;
-let MV: MoreHub | null = null, MORE = false, SHOWS_LIVE: PracticeShows | null = null;
+let OFFERS_LIVE: OpOpen | null = null, MV: MoreHub | null = null, MORE = false, SHOWS_LIVE: PracticeShows | null = null;
 const more = (): MoreHub | null => {
   if (MV || !lateReady()) return MV; const host: Parameters<typeof mpOpen>[0] = { look, me: WHO, by: BY, online: () => S.online, now, zone: () => C.pack().tz, currency: cur, unit: () => unit(1), code: () => ticketCode().slice(0, 6), ticket: (ids) => bcTicketMore(B, view(), look(), ids), pic: thumb, wide: () => ($("#screen").clientWidth || 0) >= 900, find: () => F, open: (svc) => view().open(svc as BfSvc), keep: (id, code) => { TICKET_CODES.set(id, code); }, under: (b) => underWho(b) + workHtml(B, view(), look(), b), rental: (shop, id) => cars()?.within(shop, id) ?? "", lines: () => (LIVE ? null : rides()) }; SHOWS_LIVE = null; if (!LIVE) return (MV = late<typeof mpOpen>("mpOpen")(host));
+  // tours, tables, visits, classes, halls and rides ask a practice cloud too, by the calls of services/booking_orders.py
+  OFFERS_LIVE = late<typeof opOpen>("opOpen")({ me: WHO, now, online: host.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), after: () => { if (!typing()) draw(); } }, { ...host, did: (r) => { moreMade(); if (r?.do === "pay") { P.more = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r?.do === "back") moreBack(r.order, r.amount); if (!typing()) draw(); } }, late<typeof ozOpen>("offerSamples")({ unit: unit(1), zone: host.zone(), currency: cur(), now: now() }), [["tour", "table"], ["appointment", "class"], ["space"], ["ride"]], (b) => TICKET_CODES.get(b));
   // on the live bookings the hall and the cinema belong to the practice cloud, and the page only asks
-  const X = late<typeof zqOpen>("zqOpen")({ me: WHO, by: BY, unit: unit(1), now, online: host.online, fails: () => S.fail, zone: host.zone, currency: cur, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), friend_ms: 6000, after: () => { if (!typing()) draw(); }, refused: (why) => { X.part.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") }, host, (order, n) => { P.more = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, () => draw());
-  SHOWS_LIVE = X.Q; MV = X.hub; void X.Q.C.seek(); return MV;
+  const X = late<typeof zqOpen>("zqOpen")({ me: WHO, by: BY, unit: unit(1), now, online: host.online, fails: () => S.fail, zone: host.zone, currency: cur, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), friend_ms: 6000, after: () => { if (!typing()) draw(); }, refused: (why) => { X.part.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") }, host, (order, n) => { P.more = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, () => draw(), OFFERS_LIVE!.parts);
+  SHOWS_LIVE = X.Q; MV = X.hub; void X.Q.C.seek(); void OFFERS_LIVE!.seek(); return MV;
 };
 /** Words the pages of places to sleep show from other areas, named here so the page carries them. */
 export const SLEEP_WORDS = ["ho_k_spa", "hm_o_lift", "ho_k_laundry", "hm_o_heating", "pp_bar", "ho_eg_tax", "bu_f_bill", "bo_why_nights", "bo_why_past", "bo_why_pay_first", "bo_why_over", "of_out_pdf", "bo_total", "bo_ticket_code", "fd_type_again", "hm_longer", "hm_more_nights", "ho_leaving_day", "hm_stayed"] as const;
@@ -245,13 +249,15 @@ function moreMade(): void { for (const o of MV?.made() ?? []) moreTold(o); }
 function morePay(): void {
   const V = more(), id = P.more, due = P.due, o = V?.order(id); if (P.step !== "review" || !S.online || !V || !o) return; const first = !o.paid; P.step = payMove("review", "waiting"); P.id = newId(); const ref = P.id;
   LOG.emit("CheckoutPaymentAsked", { payment_id: ref, amount: due, currency: cur() }, "server");
+  const own = LIVE ? OFFERS_LIVE?.of(id) : undefined;                               // the partner's answer goes to the cloud, and the page asks the cloud whether it is booked
+  if (own) { window.setTimeout(() => { const ok = own.V.paid(id, ref); void own.P.answered(id).then(() => { moreMade(); LOG.emit("PaymentStatusChanged", { payment_id: ref, from_status: "pending_confirmation", to_status: ok ? "confirmed" : "failed", source: "provider_callback" }, "server"); if (P.id === ref && P.step === "waiting") { P.step = payMove("waiting", ok ? "done" : "failed"); P.at = Date.now(); } draw(); }); }, 1200); return; }
   if (SHOWS_LIVE) { const L = SHOWS_LIVE; window.setTimeout(() => void L.paid(id, due, ref).then(() => { LOG.emit("PaymentStatusChanged", { payment_id: ref, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server"); if (P.id === ref && P.step === "waiting") { P.step = payMove("waiting", S.fail ? "failed" : "done"); P.at = Date.now(); } draw(); }), 1200); return; }
   window.setTimeout(() => {
     if (!S.fail) { const ok = V.of(id)!.paid(id, due, ref); if (ok && first && o.state === "booked") moreTold(o); const owing = ok ? V.of(id)!.owing(id) : 0; if (owing) moreBack(id, owing); if (!ok) window.setTimeout(() => { LOG.emit("BookingRefunded", { booking_id: id, amount: due, currency: cur() }, "server"); draw(); }, 6000); }
     LOG.emit("PaymentStatusChanged", { payment_id: ref, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server"); if (P.id === ref && P.step === "waiting") { P.step = payMove("waiting", S.fail ? "failed" : "done"); P.at = Date.now(); } draw();
   }, 1200);
 }
-function moreBack(id: string, n: number): void { const V = more(); window.setTimeout(() => { if (S.fail || !V) return; V.of(id)?.refunded(id); LOG.emit("BookingRefunded", { booking_id: id, amount: n, currency: cur() }, "server"); draw(); }, 6000); }
+function moreBack(id: string, n: number): void { const V = more(); window.setTimeout(() => { if (S.fail || !V) return; const own = LIVE ? OFFERS_LIVE?.of(id) : undefined; if (own) { void own.V.back(id); return; } V.of(id)?.refunded(id); LOG.emit("BookingRefunded", { booking_id: id, amount: n, currency: cur() }, "server"); draw(); }, 6000); }
 
 // ---- who a booking is for (ts/src/bookwho.ts): one page of details before any service is booked, and the same details under the booking
 /** Words that part shows from other areas, named here so the page carries them. */

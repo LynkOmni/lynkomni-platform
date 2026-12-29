@@ -12,7 +12,8 @@ import { LiveOffers } from "./offershop.js";
 import type { OfAsk, OfFilter, OfItem, OfPart, OfRow, OfSort, OfSvc } from "./offershop.js";
 import { ppHall } from "./placeplan.js";
 import { PlanPick } from "./planpick.js";
-import { ShopPart, spState } from "./shoppart.js";
+import type { OfferCloud, OcPay } from "./offercloud.js";
+import { ShopPart, spAskOk, spState } from "./shoppart.js";
 import type { SpState } from "./shoppart.js";
 import type { LiveShopOrders, SoLine, SoOrder, SoRes } from "./shoporder.js";
 
@@ -28,10 +29,46 @@ export class OfferPart extends ShopPart<OvState> {
   /** `old`: the parts that hold what a service has beside this page. */
   constructor(h: MpHost, svcs: readonly OfSvc[], private old: Partial<Record<OfSvc, OvOld>> = {}) { super(h, svcs); this.S = this.fresh(svcs[0]!); for (const p of new Set(Object.values(old))) { p.orders = this.orders; p.made = this.made; } this.waits = [...this.waits, ...Object.values(old).flatMap((p) => p.waits)]; }
   protected get O(): LiveShopOrders { return this.L.O; }
+  private oc: OfferCloud | null = null; private spots = new Map<string, string>();
+  /** On a real page every step that counts is the cloud's own answer. */
+  private get cloud(): OfferCloud | null { return this.h.offers ? (this.oc ??= this.h.offers(this.L)) : null; }
+  protected override get real(): boolean { return !!this.h.offers; }
+  /** True: the cloud was asked, and the page is drawn again with its answer. */
+  private cloudDo(k: string, v: string): boolean {
+    const C = this.cloud, S = this.S, h = this.h, x = this.itemOf(), o = S.at === "order" ? this.O.get(S.id) : undefined; if (!this.real || !["pay", "again", "share", "part", "yes", "drop", "cancel", "thanks", "see", "lower", "code", "askq", "save", "wait"].includes(k)) return false; if (!C || !h.online()) return true;
+    const id = o?.id ?? "", tell = (r: MpAsked): void => h.did?.(r), done = (word = ""): void => { if (word) S.did = this.t(word); const w = this.O.get(id); if (w) this.sync(w); tell(null); }, money = (p: OcPay | null): void => { if (p) tell({ do: "pay", order: p.order, amount: p.amount }); else done(); }; S.why = ""; S.did = "";
+    if (k === "save") { const y = this.L.item(v); if (y) void C.save(y, !C.saved.has(v)).then(() => { this.saved.clear(); for (const i of C.saved) this.saved.add(i); done(); }); return true; }
+    if (k === "askq") { const q = S.q.trim().replace(/\s+/g, " "); S.bad = !spAskOk(q); if (S.bad) return true; const l = v.split(",").slice(0, 3).map((i) => this.L.item(i)).filter((y): y is OfItem => !!y); void Promise.all(l.map((y) => C.ask(y, q, this.k.lang))).then((r) => { if (r.some(Boolean)) S.q = ""; this.questions = [...this.questions.filter((y) => !v.split(",").includes(y.of)), ...l.flatMap((y) => C.questions(Object.values(y.service)[0]!).filter((z) => z.mine).map((z) => ({ id: z.id, of: y.id, q: z.q, a: z.a ?? "" })))]; done(); }); return true; }
+    if (S.at === "one" && x) {
+      if (k === "code") { const c = S.code.trim(); if (!c) { S.noCode = true; return true; } if (S.ask.time < 0) { S.why = "bc_of_pick_time"; return true; } void C.code(x, S.ask, c).then((n) => { S.noCode = !n; S.off = n ? { ref: c, amount: n * Math.max(1, S.ask.weeks) } : null; done(); }); return true; }
+      if (k === "wait") { const a = this.L.to(x, S.ask); if (a) void C.wait(this.L.svcOf(x, S.ask), a).then((ok) => { if (ok) S.waits = `${x.id}|${S.ask.day}|${S.ask.time}`; done(); }); return true; }
+      if (k !== "pay") return true; const spot = S.spot.trim(); if (x.svc === "ride" && spot.length < 3) { S.noSpot = true; return true; }
+      void C.start(x, S.ask, this.bought(), S.off?.ref ?? "").then(async (i) => { if (!i) { done(); return; } if (x.svc === "ride") this.spots.set(i, spot); S.at = "order"; S.id = i; S.open = ""; const w = this.O.get(i)!; this.sync(w); if (S.how === "now" && this.O.total(w)) { money(await C.pay(i)); return; } if (await C.book(i, (b, c) => h.keep?.(b, c))) { this.made.push(i); await this.toldSpot(i); } this.sync(this.O.get(i)!); tell(null); }); return true;
+    }
+    if (!o) return true;
+    if (k === "drop") { C.drop(id); S.open = ""; done(); } else if (k === "again") { const w = C.waits.get(id); if (w) money(w); else void C.pay(id).then(money); } else if (k === "part") { const p = o.parts[0]; if (p && !p.ref) tell({ do: "pay", order: id, amount: p.amount }); }
+    else if (k === "share") void C.pay(id, S.people).then((p) => { if (p) { S.links[id] = p.code; S.open = ""; } done(); }); else if (k === "thanks") void C.thanks(id, Number(v)).then(money); else if (k === "lower") void C.look(id, { time: { ...this.L.books.get(id)!.ask } }).then(() => done());
+    else if (k === "see") void C.look(id, v === "time" ? { time: S.to } : { adds: this.wants(o) }).then((ok) => { if (ok) S.open = ""; done(); });
+    else if (k === "yes") void C.yes(id, Number(v)).then((p) => { if (p && p !== "done") money(p); else done(p ? "bc_st_n_done" : ""); }); else if (k === "cancel") void C.cancel(id, Number(v)).then((ok) => { S.open = ""; const w = this.O.get(id); if (ok && w?.owed) { this.sync(w); tell({ do: "back", order: id, amount: w.owed }); } else done(); });
+    return true;
+  }
+  private wants(o: SoOrder): { kind: string; n: number }[] { const n = new Map(o.extras.map((e) => [e.kind, e.n])); for (const [kind, m] of Object.entries(this.S.tx)) if (m > (n.get(kind) ?? 0)) n.set(kind, m); return [...n].filter(([k]) => k !== "thanks").map(([kind, m]) => ({ kind, n: m })); }
+  /** Where a ride should come to goes to the driver's business as the first message of the booking. */
+  private async toldSpot(id: string): Promise<void> { const s = this.spots.get(id), r = this.O.get(id)?.refs[0]; if (s && r && (await this.cloud?.say(r, `${this.t("bc_of_spot")}: ${s}`, `spot-${id}`, this.k.lang))) this.spots.delete(id); }
+  /** The cloud is there before the first page asks for it. */
+  ready(): void { void this.cloud; }
+  /** Why the cloud did not do it, in this page's own words. */
+  refusedBy(why: string): void { this.S.why = why === "offline" ? "bc_offline" : this.whyWord(why); }
+  /** After the partner's page: only what the cloud says then is booked. */
+  async answered(id: string): Promise<boolean> { const was = this.O.get(id), next = was?.next?.paying ? "bc_st_n_done" : was?.state === "booked" ? "bc_of_thanked" : "", o = await this.cloud?.paid(id); if (!o) return false; if (next) this.S.did = this.t(next); if (o.state === "booked" && !next) { this.made.push(id); await this.toldSpot(id); } this.sync(o); return o.state === "booked"; }
+  protected override thankBox(o: SoOrder): string { return this.real && this.L.B.get(o.refs[0]!)?.state !== "checked_in" ? "" : super.thankBox(o); }
+  protected override cancelBox(o: SoOrder): string {
+    if (!this.real) return super.cancelBox(o); const l = o.refs.map((r) => this.L.B.get(r)!), fee = l.map((b) => (b.state === "asked" ? 0 : Math.min(this.L.B.feeNow(b), b.quote.total))), back = l.reduce((n, b, i) => n + Math.max(0, b.paid.reduce((m, p) => m + p.amount, 0) - b.back.reduce((m, p) => m + p.amount, 0) - fee[i]!), 0); return this.cancelAsk(fee.reduce((n, f) => n + f, 0), back, this.O.paidIn(o) > 0);
+  }
   private get part(): OvOld | undefined { return this.old[this.S.svc]; }
   private none(): OfFilter { return { cat: "", facts: [], most: 0, score: 0, near: 0, part: "", lang: "", free: false, there: false, where: "", text: "" }; }
   private fresh(svc: OfSvc): OvState { const day = svc === "event" ? "" : bkDay(this.today(), svc === "table" || svc === "cinema" ? 1 : 3), ask: OfAsk = { day, n: svc === "appointment" || svc === "class" ? 1 : svc === "space" ? 8 : 2, groups: {}, time: -1, option: "", who: "", area: "", minutes: svc === "space" ? 120 : 60, weeks: 1 }; return { ...spState(svc), svc, n: ask.n, ask, f: this.none(), sort: "best", to: { ...ask }, waits: "", spot: "", noSpot: false, tp: "" }; }
-  private shop(): LiveOffers { const h = this.h, L = new LiveOffers(h.find?.().book ?? new LiveBooking([{ id: h.by, role: "owner" }], h.now, { code: () => h.code(), digest: (s) => `#${s}` }), h.by, `of${this.svcs[0]}`); this.cur = h.currency(); for (const x of offerSamples({ unit: h.unit(), zone: h.zone(), currency: h.currency(), now: h.now() })) if (this.svcs.includes(x.svc)) { const y = L.add(x); for (const service of Object.values(y.service)) h.find?.().others.push({ id: x.id, svc: x.svc === "ride" ? "transfer" : x.svc, service, name: x.name, handle: x.handle, metres: x.metres, stars: { n: x.score?.n ?? 0, tenths: null }, source: "direct", checked: true, needs: [], at: x.at }); } return L; }
+  private shop(): LiveOffers { const h = this.h; if (h.offers) { this.cur = h.currency(); return new LiveOffers(new LiveBooking([], h.now, { code: () => "", digest: (s) => s }), h.by, "oc"); } const L = new LiveOffers(h.find?.().book ?? new LiveBooking([{ id: h.by, role: "owner" }], h.now, { code: () => h.code(), digest: (s) => `#${s}` }), h.by, `of${this.svcs[0]}`); this.cur = h.currency(); for (const x of offerSamples({ unit: h.unit(), zone: h.zone(), currency: h.currency(), now: h.now() })) if (this.svcs.includes(x.svc)) { const y = L.add(x); for (const service of Object.values(y.service)) h.find?.().others.push({ id: x.id, svc: x.svc === "ride" ? "transfer" : x.svc, service, name: x.name, handle: x.handle, metres: x.metres, stars: { n: x.score?.n ?? 0, tenths: null }, source: "direct", checked: true, needs: [], at: x.at }); } return L; }
   start(svc: string, day: string): void { if (this.cur !== this.h.currency() && !this.made1?.O.orders.length) this.made1 = null; this.lent = false; this.seating = null; this.S = this.fresh(svc as OfSvc); if (day && day > this.today()) this.S.ask.day = day; this.part?.start(svc, day); }
   /** The order a booking of the one engine belongs to. */
   orderOf(booking: string): { id: string; second: boolean } | null { for (const o of this.made1?.O.orders ?? []) { const i = o.refs.indexOf(booking); if (i >= 0) return { id: o.id, second: i > 0 }; } return null; }
@@ -134,7 +171,7 @@ export class OfferPart extends ShopPart<OvState> {
   act(a: string): MpAsked {
     const S = this.S, i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), p = this.part;
     this.lend(); if (this.lent && p) { const r = p.act(a); if (k === "back" && r?.do === "home") { this.lent = false; S.at = "list"; return null; } if (p.S.at === "list") { this.lent = false; S.at = "list"; } return r; } if (S.at === "list" && k === "one" && !this.L.item(v) && p) { this.lent = true; return p.act(a); }
-    const done = this.spAct(a); if (done !== undefined) return done; const o = S.at === "order" ? this.O.get(S.id) : undefined;
+    if (this.cloudDo(k, v)) return null; const done = this.spAct(a); if (done !== undefined) return done; const o = S.at === "order" ? this.O.get(S.id) : undefined;
     if (k === "back") { S.open = ""; if (S.at === "list") return { do: "home" }; if (S.at === "order") return { do: "mine" }; S.at = "list"; return null; } if (k === "go") return null; if (k === "clear") { const { where, cat, part, text } = S.f; S.f = { ...this.none(), where, cat, part, text }; return null; }
     if (k === "one") { const x = this.L.item(v)!; this.clean(); const row = S.at === "list" && x.on ? this.L.find(x.svc, { ...S.ask, day: "" }).find((r) => r.item === x)?.day ?? x.on[0]! : ""; if (x.on && !x.on.includes(S.ask.day)) S.ask.day = row || x.on.find((d) => d >= this.today()) || x.on[0]!; if (!S.ask.day) S.ask.day = bkDay(this.today(), 1); S.ask.seats = []; this.seating = null; S.at = "one"; S.id = v; S.waits = ""; S.tp = ""; S.noSpot = false; Object.assign(S.ask, { option: x.options[0]!.id, who: "", area: "", time: -1, weeks: 1 }); if (this.L.way(x) === "hours" && !OV_HOURS.includes(S.ask.minutes)) S.ask.minutes = 60; return null; }
     if (k === "tp") { S.tp = v as OfPart; return null; } if (k === "time") { S.ask.time = Number(v); S.ask.seats = []; return null; } if (k === "pk") { const G = this.seating?.P; if (G) { G.act(v); (S.at === "order" ? S.to : S.ask).seats = G.seats; } return null; } if (k === "totime") { S.to.time = Number(v); S.to.seats = []; return null; }

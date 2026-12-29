@@ -64,6 +64,8 @@ export class OfferCloud {
   }
   /** Yes to exactly the price that was seen: done at once, or when it is paid. */
   async yes(id: string, now: number): Promise<OcPay | "done" | null> { const o = this.at(id), l = this.looks.get(id), w = this.L.O.get(id); if (!o || !l || !w?.next) return null; const r = await this.C.go(o.m, l.op, { ...l.a, now }); if (!r) { w.next = null; this.mirror(); return null; } const p = this.link(id, r); if (p) { const n = this.L.O.get(id)!.next; if (n) n.paying = true; return p; } this.looks.delete(id); w.next = null; this.mirror(); return "done"; }
+  async wait(service: string, a: BkAsk): Promise<boolean> { return this.C.wait(service, a); }
+  say(booking: string, words: string, key: string, lang: string): Promise<boolean> { return this.C.say(booking, words, key, lang); }
   drop(id: string): void { const o = this.L.O.get(id); if (o) o.next = null; this.looks.delete(id); this.waits.delete(id); }
   /** What comes back was seen first; another amount changes nothing and is said. */
   async cancel(id: string, back: number): Promise<boolean> { const o = this.at(id); return !!o && !!this.done(await this.C.go(o.m, "order_cancel", { order: id, back })); }
@@ -75,6 +77,7 @@ export class OfferCloud {
   }
 
   // ---- questions before booking, and what was saved
+  offers(): readonly OfItem[] { return this.L.items; }
   questions(service: string): OcQuestion[] { return this.asks.get(service) ?? []; }
   async read(x: OfItem): Promise<void> { const s = Object.values(x.service)[0]!, r = await this.C.tell(this.C.business(s), "answers_first", { service: this.C.own_id(s) }); if (r) { this.asks.set(s, r["asks"] as OcQuestion[]); x.asks = this.questions(s).filter((q) => q.a).map((q) => ({ q: q.q, a: q.a! })); } }
   async ask(x: OfItem, words: string, lang: string): Promise<boolean> { const s = Object.values(x.service)[0]!, r = await this.C.tell(this.C.business(s), "ask_first", { service: this.C.own_id(s), words, key: this.h.key(), lang }); if (r) await this.read(x); return !!r; }
