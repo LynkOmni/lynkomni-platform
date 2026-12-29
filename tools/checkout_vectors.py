@@ -55,6 +55,7 @@ def main():
     link = lambda name, fn, rows: {f"link_{name}": [{"in": list(r), "out": fn(*r)} for r in rows]}
     g = lambda r, p=1000, a=0, b=5: {"ref": r, "name": r, "price": p, "least": a, "most": b}
     q = lambda **k: {"text": "Colour?", "kind": "text", **k}
+    w = lambda name, **k: {"name": name, "kind": "delivery", "fee": 0, "first": 0, "last": 1, **k}
     full = {"asks": {"email": "must", "name": "may", "company": "may", "phone": "must", "address": "must"}, "questions": [q(must=True), q(kind="number"), q(kind="choice", choices=["Red", "Blue"], must=True)], "agree": True}
     good = {"email": "ama@example.com", "name": "Ama", "phone": "+15550100", "phone_ok": True, "address": "12 River Road", "country": "FR", "answers": ["Green", "٤٢", "Red"], "agreed": True}
     links = {**link("setup", N.setup_problems, [("sale", {"goods": x}) for x in ([], [g("a")], [g("a"), g("a")], [g("a", 0)], [g("a", 5, 3, 2)], [g("a", 5, 0, 1000)], [g(str(i)) for i in range(21)])]
@@ -66,6 +67,12 @@ def main():
                        (full, {**good, "answers": ["4111 1111 1111 1111", "4x", "Pink"]}, True, None), (full, {**good, "answers": ["٤١١١١١١١١١١١١١١١", "", "Blue"]}, True, None), (full, {**good, "answers": ["4111 1111 1111 1112"]}, True, None), (full, {**good, "agreed": "yes"}, True, None), ({}, {"email": "bad"}, True, None)]),
              **link("kept", N.kept, [(full, {**good, "company": "Ama Ltd", "tax": " 12 ", "age": "40"}), ({"asks": {"email": "off"}}, good), ({}, good), (full, {"tax": "12", "country": "FR"})]),
              **link("sale", N.sale_total, [([g("a", 1999), g("b", 250, 1, 3)], p) for p in ({"a": 2, "b": 1}, {"b": 1}, {"a": 1}, {"a": 6, "b": 1}, {"a": 1, "b": 1, "c": 1}, {"b": 3, "a": 0})] + [([g("a")], {}), ([g("a")], {"a": 0})]),
+             **link("receive", N.receive_problems, [("sale", []), ("pay_link", [w("A")]), ("sale", [w("Post", fee=500, first=2, last=5), w("Shop", kind="pickup")]), ("sale", [w("A"), w("A")]), ("sale", [w(" ")]), ("sale", [w("A", fee=-1), w("B", first=3, last=2), w("C", last=61), w("D", kind="drone")]), ("sale", [w(str(i)) for i in range(6)])]),
+             **link("order", N.order_total, [([g("a", 1999)], {"a": 2}, p, r) for p in (None, {"off_bp": 1000}, {"off": 99999}) for r in (None, {"fee": 350})] + [([g("a")], {}, None, None)]),
+             **link("change", N.change_problems, [("sale", a, b, paid, u, t) for a, b in ((None, None), (100, 100), (100, 200)) for paid in (False, True) for u, t in ((0, None), (3, 2), (3, 3))]),
+             **link("restart", N.may_restart, [(x,) for x in C.RULES["states"]]),
+             **link("copy", N.copy_problem, [("Flyer", []), (" ", []), ("x" * 41, []), ("flyer ", ["Flyer"]), ("New", [str(i) for i in range(20)])]),
+             **link("remind", N.remind_due, [(T0, told, T0 + h * 3600) for told in (False, True) for h in (0, 23, 24)]),
              **link("first", N.first_picked, [([g("a")],), ([g("a", 1, 3, 5)],), ([g("a"), g("b", 1, 2, 3)],)]),
              **link("range", N.range_problem, [(a, lo, hi) for a in (99, 100, 500, 501) for lo in (None, 100) for hi in (None, 500)]),
              **link("full", N.full, [(t, p, w) for t in (None, 1, 3) for p in (0, 2, 3) for w in (0, 1)]),

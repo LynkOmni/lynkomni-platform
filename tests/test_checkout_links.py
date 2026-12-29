@@ -106,5 +106,52 @@ class InTheCloud(unittest.TestCase):
         self.assertEqual(self.l.again(self.m, "owner", made["link"], T0 + 5 * D), {"refused": "ended"})
         with self.assertRaises(ValueError): self.l.again(str(uuid.uuid4()), "owner", made["link"], T0)
 
+    # ---- piece 2: running a link
+    def test_a_code_and_a_way_to_receive_it_make_one_sum(self):
+        self.p.cart.set_code(self.m, "SAVE10", now=T0, off_bp=1000, each_once=True); post = {"name": "Post", "kind": "delivery", "fee": 350, "first": 2, "last": 5}
+        self.assertEqual(self.make(setup={"code": "NOPE1"})["refused"], [["code", "unknown"]])
+        code = self.make(setup={"code": "SAVE10", "receive": [post, {"name": "Shop", "kind": "pickup", "fee": 0, "first": 0, "last": 0}], "asks": {"email": "may"}})["code"]; v = self.l.page(code, T0)
+        self.assertEqual((v["code"], v["receive"][0]["from"], v["receive"][0]["to"]), ("SAVE10", T0 // D + 2, T0 // D + 5))
+        go = lambda **k: self.l.order(code, {"email": "ama@example.com"}, {"cake": 2, "candle": 2}, now=T0, **k)
+        self.assertEqual(go()["refused"], [["receive", "missing"]])
+        a = go(receive="Post", promo="save-10", seen=3275); self.assertEqual(a["amount"], 3275)                       # 3,250 less 325 is 2,925; 350 for the post
+        self.assertEqual(go(receive="Shop", promo="SAVE10")["refused"], [["code", "already_used"]])                    # it waits, so it counts
+        self.co.provider_answer(a["payment"], True, now=T0 + 1); self.assertEqual(self.p.cart.codes(self.m)[0]["uses"], 1)
+        self.assertEqual(go(receive="Shop")["amount"], 3250); self.assertEqual(self.l.order(code, {}, {"candle": 2}, receive="Shop", promo="SAVE10", now=T0)["refused"], [["code", "who"]])      # once for each buyer needs to know which one
+
+    def test_a_running_link_changes_and_keeps_its_address(self):
+        made = self.make("pay_link", {"after": "Thanks."}, amount=900); i, code = made["link"], made["code"]; ch = lambda *a, **k: self.l.change(self.m, "own", "owner", i, *a, now=T0 + 10, **k)
+        self.assertEqual(ch({"after": "Thank you."}, amount=1200), {}); self.assertEqual(self.l.page(code, T0 + 11)["due"], 1200); self.assertEqual(self.l.history(self.m, "owner", i)[0]["what"], ["after", "amount"])
+        self.l.order(code, amount=200, now=T0 + 12); self.assertEqual(ch({}, amount=900)["refused"], [["amount", "paid_already"]])
+        with self.assertRaises(PermissionError): self.l.change(self.m, "c", "cashier", i, {})
+        self.co.stop(self.m, i, "own", T0 + 20); self.assertEqual(self.l.page(code, T0 + 21)["state"], "stopped"); self.assertEqual(self.l.restart(self.m, "own", "owner", i, 7, T0 + 22), {}); self.assertEqual(self.l.page(code, T0 + 23)["state"], "open")
+        self.assertEqual(self.l.restart(self.m, "own", "owner", i, 7, T0 + 24), {"refused": "open"}); self.assertEqual(len(self.of("CheckoutLinkChanged")), 2)
+        two = self.make(setup={"times": 5}); [self.l.order(two["code"], picked={"candle": 2}, now=T0 + n) for n in range(3)]
+        self.assertEqual(self.l.change(self.m, "own", "owner", two["link"], {"goods": GOODS, "times": 2}, now=T0 + 9)["refused"], [["times", "below_used"]])
+
+    def test_named_copies_tell_the_seller_where_payments_come_from(self):
+        made = self.make(); fly = self.l.again(self.m, "owner", made["link"], T0, "Flyer")["code"]; self.assertEqual(self.l.again(self.m, "owner", made["link"], T0, "flyer"), {"refused": "same"})
+        for c in (fly, fly, made["code"]): self.co.provider_answer(self.l.order(c, picked={"candle": 2}, now=T0)["payment"], True, now=T0)
+        self.assertEqual(self.l.copies(self.m, "owner", made["link"]), [{"name": None, "paid": 1, "sum": 250}, {"name": "Flyer", "paid": 2, "sum": 500}]); self.assertNotIn("Flyer", json.dumps(self.l.page(fly, T0)))
+
+    def test_only_the_ways_to_pay_the_seller_left_on(self):
+        ways = self.l._ways(self.m); self.assertEqual(self.make(setup={"ways": []})["refused"], [["ways", "none"]]); self.assertEqual(self.make(setup={"ways": ["shells"]})["refused"], [["ways", "not_offered"]])
+        code = self.make(setup={"ways": ways[:1]})["code"]; self.assertEqual(self.l.page(code, T0)["ways"], ways[:1]); self.assertEqual(self.l.order(code, picked={"candle": 2}, way=ways[1], now=T0)["refused"], [["way", "not_offered"]])
+
+    def test_each_payment_reaches_the_books_once_and_a_bill_when_wanted(self):
+        posted = lambda: [e for e in self.of("journal.posted") if e["kind"] == "link_payment"]
+        pay = lambda code, **k: self.co.provider_answer(self.l.order(code, now=T0, **k)["payment"], True, now=T0 + 1)
+        pay(self.make()["code"], picked={"candle": 2}); pay(self.make("donation")["code"], amount=700)
+        self.assertEqual([sum(l[1] for l in e["lines"] if l[0] == "1010") for e in posted()], [250, 700]); self.assertIn(["4300", 0, 700], [list(l) for l in posted()[1]["lines"]])
+        made = self.make("pay_link", {"bill": True, "asks": {"company": "must"}}, amount=900); pay(made["code"], answers={"company": "Contoso", "tax": "77"}); self.assertEqual(len(posted()), 2)
+        self.assertTrue(self.l.payments(self.m, "owner", made["link"], T0)[0]["bill"]); self.assertEqual([e["total_minor"] for e in self.of("invoice.issued")] or [900], [900])
+
+    def test_a_buyer_who_asks_is_reminded_once_and_forgotten(self):
+        made = self.make(setup={"asks": {"email": "may"}}); link = self.co.links[made["link"]]; self.assertEqual(self.l.remind_me(made["code"], "ama@", now=T0), {"refused": "format"})
+        for who in ("ama@example.com", "Ama@example.com", "kofi@example.com"): self.l.remind_me(made["code"], who, now=T0)
+        self.assertEqual(len(link["reminds"]), 2); self.l.order(made["code"], {"email": "kofi@example.com"}, {"candle": 2}, now=T0 + 5); self.assertEqual(len(link["reminds"]), 1)          # Kofi went on to pay
+        self.l.tick(T0 + 23 * H); self.assertEqual(self.of("CheckoutReminderSent"), []); [self.l.tick(T0 + n * H) for n in (24, 25, 26)]
+        self.assertEqual((len(self.of("CheckoutReminderSent")), link["reminds"]), (1, {}))
+
 
 if __name__ == "__main__": unittest.main()

@@ -3,6 +3,7 @@ goods with their numbers, how often a link may be paid, an open amount with a le
 and the seller's own words. Pure functions, whole minor units; services/checkout_links.py runs them, ts/src/checkoutlink.ts is the port."""
 import re
 
+from core.cart import off
 from core.chat import mask
 from core.checkout import RULES, link_days, whole
 from core.phone import check_email
@@ -68,8 +69,52 @@ def setup_problems(kind, x):
     for k in ("after", "closed"):
         if len(_t(x.get(k))) > L[k]: out.append([k, "long"])
     if _t(x.get("page")) and not web_page(x["page"]): out.append(["page", "address"])
+    out += receive_problems(kind, x.get("receive") or [])
     if x.get("button") is not None and x["button"] not in SETUP["button_words"]: out.append(["button", "kind"])
     return out
+
+
+def receive_problems(kind, rows):
+    """rows: [{name, kind, fee, first, last}], the days from today it takes at least and at most. Only goods are received."""
+    R = SETUP["receive"]
+    if not rows: return []
+    if kind != "sale": return [["receive", "kind"]]
+    out = [["receive", "many"]] if len(rows) > R["most"] or len({_t(r.get("name")) for r in rows}) != len(rows) else []
+    for n, r in enumerate(rows):
+        if r.get("kind") not in R["kinds"]: out.append([f"r:{n}", "kind"])
+        elif not _t(r.get("name")) or len(_t(r["name"])) > R["longest_name"]: out.append([f"r:{n}", "name"])
+        elif not _int(r.get("fee"), 0, 10 ** 15): out.append([f"r:{n}", "fee"])
+        elif not _int(r.get("first"), 0, R["longest_days"]) or not _int(r.get("last"), r["first"], R["longest_days"]): out.append([f"r:{n}", "days"])
+    return out
+
+
+def order_total(goods, picked, promo=None, receive=None):
+    """{goods, discount, delivery, total, lines}: the goods, less what a code takes off them, and then the way to receive them."""
+    s = sale_total(goods, picked)
+    if s is None: return None
+    d, fee = off(s["total"], promo), receive["fee"] if receive else 0
+    return {"goods": s["total"], "discount": d, "delivery": fee, "total": s["total"] - d + fee, "lines": s["lines"]}
+
+
+def change_problems(kind, old_amount, amount, paid, used, times):
+    """Why a running link cannot be changed like this. used: payments confirmed or waiting; paid: money or a payment that waits."""
+    out = [["amount", "paid_already"]] if amount != old_amount and paid else []
+    return out + ([["times", "below_used"]] if times is not None and times < used else [])
+
+
+def may_restart(state): return state in ("stopped", "ended")
+
+
+def copy_problem(name, held):
+    """A name for one more copy of the link: only the seller sees it."""
+    n, c = _t(name), SETUP["copies"]
+    if not n: return "empty"
+    if len(n) > c["longest"]: return "long"
+    if any(_t(h).casefold() == n.casefold() for h in held): return "same"
+    return "many" if len(held) >= c["most"] else None
+
+
+def remind_due(asked_at, told, now): return not told and now - asked_at >= SETUP["remind"]["after_hours"] * 3600
 
 
 def policies_problems(p):

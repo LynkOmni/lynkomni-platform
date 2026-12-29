@@ -694,6 +694,14 @@
    ],
    "note": "The business stopped a link; money already confirmed stays."
   },
+  "CheckoutLinkChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "link",
+    "what"
+   ],
+   "note": "The business changed a running link or opened it again: which parts, never their words."
+  },
   "CheckoutPoliciesSet": {
    "written_by": "cloud",
    "payload": [

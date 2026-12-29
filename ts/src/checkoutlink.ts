@@ -1,6 +1,8 @@
 /** What a seller sets on a payment link and what a buyer tells the shop (LynkCart options, piece 1): the port of core/checkout_link.py on
  *  catalog/checkout.v1.json setup; contract/vectors/checkout.v1.json (link_*) proves both agree. Whole minor units only. */
 import { CHECKOUT } from "./checkout.generated.js";
+import { caOff } from "./cart.js";
+import type { CaPromo } from "./cart.js";
 import { ckLinkDays, ckWhole } from "./checkout.js";
 import { EMAIL_DOMAINS } from "./phone.generated.js";
 import { emailCheck } from "./emailfield.js";
@@ -10,7 +12,8 @@ const clInt = (n: unknown, least: number, most: number): n is number => ckWhole(
 export type ClAsk = (typeof CL.asks)[number]; export type ClWay = (typeof CL.ask_ways)[number]; export type ClButton = (typeof CL.button_words)[number];
 export interface ClGood { ref: string; name: string; price: number; least: number; most: number }
 export interface ClQuestion { text: string; kind: string; must?: boolean; choices?: readonly string[] }
-export interface ClSetup { times?: number | null; days?: number | null; goods?: readonly ClGood[]; least?: number | null; most?: number | null; first?: number | null; asks?: Partial<Record<string, string>>; questions?: readonly ClQuestion[]; agree?: boolean; after?: string; closed?: string; page?: string; button?: ClButton | null }
+export interface ClSetup { times?: number | null; days?: number | null; goods?: readonly ClGood[]; least?: number | null; most?: number | null; first?: number | null; asks?: Partial<Record<string, string>>; questions?: readonly ClQuestion[]; agree?: boolean; after?: string; closed?: string; page?: string; button?: ClButton | null; receive?: readonly ClReceive[]; ways?: readonly string[]; code?: string; bill?: boolean }
+export interface ClReceive { name: string; kind: string; fee: number; first: number; last: number }
 export interface ClAnswers { email?: string; name?: string; company?: string; tax?: string; phone?: string; phone_ok?: boolean; address?: string; country?: string; answers?: readonly string[]; agreed?: boolean }
 export type ClProblem = [string, string];
 
@@ -47,9 +50,28 @@ export function clSetupProblems(kind: string, x: ClSetup): ClProblem[] {
   });
   for (const k of ["after", "closed"] as const) if ([...clT(x[k])].length > CL.longest[k]) out.push([k, "long"]);
   if (clT(x.page) && !clPage(x.page)) out.push(["page", "address"]);
+  out.push(...clReceiveProblems(kind, x.receive ?? []));
   if (n0(x.button) && !(CL.button_words as readonly string[]).includes(x.button!)) out.push(["button", "kind"]);
   return out;
 }
+export function clReceiveProblems(kind: string, rows: readonly ClReceive[]): ClProblem[] {
+  const R = CL.receive; if (!rows.length) return []; if (kind !== "sale") return [["receive", "kind"]];
+  const out: ClProblem[] = rows.length > R.most || new Set(rows.map((r) => clT(r.name))).size !== rows.length ? [["receive", "many"]] : [];
+  rows.forEach((r, n) => { const at = `r:${n}`; if (!(R.kinds as readonly string[]).includes(r.kind)) out.push([at, "kind"]); else if (!clT(r.name) || [...clT(r.name)].length > R.longest_name) out.push([at, "name"]); else if (!clInt(r.fee, 0, CL_BIG)) out.push([at, "fee"]); else if (!clInt(r.first, 0, R.longest_days) || !clInt(r.last, r.first, R.longest_days)) out.push([at, "days"]); });
+  return out;
+}
+export interface ClOrder { goods: number; discount: number; delivery: number; total: number; lines: ClTotal["lines"] }
+/** The goods, less what a code takes off them, and then the way to receive them. */
+export function clOrderTotal(goods: readonly ClGood[], picked: Readonly<Record<string, number>>, promo: CaPromo | null = null, receive: Pick<ClReceive, "fee"> | null = null): ClOrder | null {
+  const s = clSaleTotal(goods, picked); if (!s) return null; const discount = caOff(s.total, promo), delivery = receive?.fee ?? 0; return { goods: s.total, discount, delivery, total: s.total - discount + delivery, lines: s.lines };
+}
+export const clChangeProblems = (_kind: string, oldAmount: number | null, amount: number | null, paid: boolean, used: number, times: number | null): ClProblem[] => [...(amount !== oldAmount && paid ? [["amount", "paid_already"] as ClProblem] : []), ...(times !== null && times < used ? [["times", "below_used"] as ClProblem] : [])];
+export const clMayRestart = (state: string): boolean => state === "stopped" || state === "ended";
+/** A name for one more copy of the link: only the seller sees it. */
+export function clCopyProblem(name: string, held: readonly string[]): "empty" | "long" | "same" | "many" | null {
+  const n = clT(name); if (!n) return "empty"; if ([...n].length > CL.copies.longest) return "long"; if (held.some((h) => clT(h).toLowerCase() === n.toLowerCase())) return "same"; return held.length >= CL.copies.most ? "many" : null;
+}
+export const clRemindDue = (askedAt: number, told: boolean, now: number): boolean => !told && now - askedAt >= CL.remind.after_hours * 3600;
 export interface ClPolicies { terms?: string; returns?: string; reach?: string }
 export const clPoliciesProblems = (p: ClPolicies): ClProblem[] => (["terms", "returns", "reach"] as const).filter((k) => [...clT(p[k])].length > CL.longest[k]).map((k): ClProblem => [k, "long"]);
 export const clButton = (kind: string, x: ClSetup): ClButton => x.button ?? (CL.buttons as Record<string, ClButton>)[kind]!;

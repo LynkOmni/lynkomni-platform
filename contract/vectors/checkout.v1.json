@@ -26221,6 +26221,823 @@ null
 "out": null
 }
 ],
+"link_receive": [
+{
+"in": [
+"sale",
+[]
+],
+"out": []
+},
+{
+"in": [
+"pay_link",
+[
+{
+"name": "A",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+],
+"out": [
+[
+"receive",
+"kind"
+]
+]
+},
+{
+"in": [
+"sale",
+[
+{
+"name": "Post",
+"kind": "delivery",
+"fee": 500,
+"first": 2,
+"last": 5
+},
+{
+"name": "Shop",
+"kind": "pickup",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+],
+"out": []
+},
+{
+"in": [
+"sale",
+[
+{
+"name": "A",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "A",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+],
+"out": [
+[
+"receive",
+"many"
+]
+]
+},
+{
+"in": [
+"sale",
+[
+{
+"name": " ",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+],
+"out": [
+[
+"r:0",
+"name"
+]
+]
+},
+{
+"in": [
+"sale",
+[
+{
+"name": "A",
+"kind": "delivery",
+"fee": -1,
+"first": 0,
+"last": 1
+},
+{
+"name": "B",
+"kind": "delivery",
+"fee": 0,
+"first": 3,
+"last": 2
+},
+{
+"name": "C",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 61
+},
+{
+"name": "D",
+"kind": "drone",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+],
+"out": [
+[
+"r:0",
+"fee"
+],
+[
+"r:1",
+"days"
+],
+[
+"r:2",
+"days"
+],
+[
+"r:3",
+"kind"
+]
+]
+},
+{
+"in": [
+"sale",
+[
+{
+"name": "0",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "1",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "2",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "3",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "4",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+},
+{
+"name": "5",
+"kind": "delivery",
+"fee": 0,
+"first": 0,
+"last": 1
+}
+]
+],
+"out": [
+[
+"receive",
+"many"
+]
+]
+}
+],
+"link_order": [
+{
+"in": [
+[
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5
+}
+],
+{
+"a": 2
+},
+null,
+null
+],
+"out": {
+"goods": 3998,
+"discount": 0,
+"delivery": 0,
+"total": 3998,
+"lines": [
+{
+"ref": "a",
+"n": 2,
+"amount": 3998
+}
+]
+}
+},
+{
+"in": [
+[
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5
+}
+],
+{
+"a": 2
+},
+null,
+{
+"fee": 350
+}
+],
+"out": {
+"goods": 3998,
+"discount": 0,
+"delivery": 350,
+"total": 4348,
+"lines": [
+{
+"ref": "a",
+"n": 2,
+"amount": 3998
+}
+]
+}
+},
+{
+"in": [
+[
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5
+}
+],
+{
+"a": 2
+},
+{
+"off_bp": 1000
+},
+null
+],
+"out": {
+"goods": 3998,
+"discount": 400,
+"delivery": 0,
+"total": 3598,
+"lines": [
+{
+"ref": "a",
+"n": 2,
+"amount": 3998
+}
+]
+}
+},
+{
+"in": [
+[
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5
+}
+],
+{
+"a": 2
+},
+{
+"off_bp": 1000
+},
+{
+"fee": 350
+}
+],
+"out": {
+"goods": 3998,
+"discount": 400,
+"delivery": 350,
+"total": 3948,
+"lines": [
+{
+"ref": "a",
+"n": 2,
+"amount": 3998
+}
+]
+}
+},
+{
+"in": [
+[
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5
+}
+],
+{
+"a": 2
+},
+{
+"off": 99999
+},
+null
+],
+"out": {
+"goods": 3998,
+"discount": 3998,
+"delivery": 0,
+"total": 0,
+"lines": [
+{
+"ref": "a",
+"n": 2,
+"amount": 3998
+}
+]
+}
+},
+{
+"in": [
+[
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5
+}
+],
+{
+"a": 2
+},
+{
+"off": 99999
+},
+{
+"fee": 350
+}
+],
+"out": {
+"goods": 3998,
+"discount": 3998,
+"delivery": 350,
+"total": 350,
+"lines": [
+{
+"ref": "a",
+"n": 2,
+"amount": 3998
+}
+]
+}
+},
+{
+"in": [
+[
+{
+"ref": "a",
+"name": "a",
+"price": 1000,
+"least": 0,
+"most": 5
+}
+],
+{},
+null,
+null
+],
+"out": null
+}
+],
+"link_change": [
+{
+"in": [
+"sale",
+null,
+null,
+false,
+0,
+null
+],
+"out": []
+},
+{
+"in": [
+"sale",
+null,
+null,
+false,
+3,
+2
+],
+"out": [
+[
+"times",
+"below_used"
+]
+]
+},
+{
+"in": [
+"sale",
+null,
+null,
+false,
+3,
+3
+],
+"out": []
+},
+{
+"in": [
+"sale",
+null,
+null,
+true,
+0,
+null
+],
+"out": []
+},
+{
+"in": [
+"sale",
+null,
+null,
+true,
+3,
+2
+],
+"out": [
+[
+"times",
+"below_used"
+]
+]
+},
+{
+"in": [
+"sale",
+null,
+null,
+true,
+3,
+3
+],
+"out": []
+},
+{
+"in": [
+"sale",
+100,
+100,
+false,
+0,
+null
+],
+"out": []
+},
+{
+"in": [
+"sale",
+100,
+100,
+false,
+3,
+2
+],
+"out": [
+[
+"times",
+"below_used"
+]
+]
+},
+{
+"in": [
+"sale",
+100,
+100,
+false,
+3,
+3
+],
+"out": []
+},
+{
+"in": [
+"sale",
+100,
+100,
+true,
+0,
+null
+],
+"out": []
+},
+{
+"in": [
+"sale",
+100,
+100,
+true,
+3,
+2
+],
+"out": [
+[
+"times",
+"below_used"
+]
+]
+},
+{
+"in": [
+"sale",
+100,
+100,
+true,
+3,
+3
+],
+"out": []
+},
+{
+"in": [
+"sale",
+100,
+200,
+false,
+0,
+null
+],
+"out": []
+},
+{
+"in": [
+"sale",
+100,
+200,
+false,
+3,
+2
+],
+"out": [
+[
+"times",
+"below_used"
+]
+]
+},
+{
+"in": [
+"sale",
+100,
+200,
+false,
+3,
+3
+],
+"out": []
+},
+{
+"in": [
+"sale",
+100,
+200,
+true,
+0,
+null
+],
+"out": [
+[
+"amount",
+"paid_already"
+]
+]
+},
+{
+"in": [
+"sale",
+100,
+200,
+true,
+3,
+2
+],
+"out": [
+[
+"amount",
+"paid_already"
+],
+[
+"times",
+"below_used"
+]
+]
+},
+{
+"in": [
+"sale",
+100,
+200,
+true,
+3,
+3
+],
+"out": [
+[
+"amount",
+"paid_already"
+]
+]
+}
+],
+"link_restart": [
+{
+"in": [
+"open"
+],
+"out": false
+},
+{
+"in": [
+"part_paid"
+],
+"out": false
+},
+{
+"in": [
+"paid"
+],
+"out": false
+},
+{
+"in": [
+"full"
+],
+"out": false
+},
+{
+"in": [
+"ended"
+],
+"out": true
+},
+{
+"in": [
+"stopped"
+],
+"out": true
+}
+],
+"link_copy": [
+{
+"in": [
+"Flyer",
+[]
+],
+"out": null
+},
+{
+"in": [
+" ",
+[]
+],
+"out": "empty"
+},
+{
+"in": [
+"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+[]
+],
+"out": "long"
+},
+{
+"in": [
+"flyer ",
+[
+"Flyer"
+]
+],
+"out": "same"
+},
+{
+"in": [
+"New",
+[
+"0",
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10",
+"11",
+"12",
+"13",
+"14",
+"15",
+"16",
+"17",
+"18",
+"19"
+]
+],
+"out": "many"
+}
+],
+"link_remind": [
+{
+"in": [
+1797900000,
+false,
+1797900000
+],
+"out": false
+},
+{
+"in": [
+1797900000,
+false,
+1797982800
+],
+"out": false
+},
+{
+"in": [
+1797900000,
+false,
+1797986400
+],
+"out": true
+},
+{
+"in": [
+1797900000,
+true,
+1797900000
+],
+"out": false
+},
+{
+"in": [
+1797900000,
+true,
+1797982800
+],
+"out": false
+},
+{
+"in": [
+1797900000,
+true,
+1797986400
+],
+"out": false
+}
+],
 "link_first": [
 {
 "in": [
