@@ -36,6 +36,14 @@ class ChatAdvice(unittest.TestCase):
         s = self.sale()["id"]; self.w.advice_paid(s, "p", True, 3000, T); self.p.flow.tick("hourly", ["shop"], (T + 75) * 60); self.assertEqual(self.w.advice_view(s, "ben")["state"], "ready"); self.p.flow.tick("minutely", ["shop"], (T + 75) * 60)
         self.assertEqual((self.w.advice_view(s, "ben")["why"], self.w.advice_view(s, "ben")["owed"]), ("adviser_absent", 3000))
 
+    def test_every_step_is_told_once_without_a_name_or_a_word(self):
+        s = self.sale()["id"]; self.w.advice_paid(s, "p", True, 3000, T); self.w.advice(s, "arrive", "ama", T + 60); self.w.advice(s, "arrive", "ben", T + 60); self.w.advice(s, "finish", "ama", T + 71)
+        for _ in range(2): self.w.advice_returned(s, "r", 1900)
+        self.w.advice_stop("shop", self.o); self.w.advice_stop("shop", self.o); log = [(e["type"], e["payload"]) for e in self.p.c.store.since("shop") if e["type"].startswith("Advice")]
+        self.assertEqual([t for t, _ in log], ["AdviceOffered", "AdviceBought", "AdvicePaid", "AdviceEnded", "AdviceMoneyReturned", "AdviceOfferStopped"]); self.assertEqual((log[3][1]["how"], log[3][1]["owed"], log[2][1]["late"]), ("left_early", 1900, False))
+        x = json.dumps(log, default=str); self.assertFalse([w for w in ("ama", "ben", "Kingfisher") if w in x])
+        self.w.advice_paid(s, "q", True, 3000, T + 99); self.assertEqual(len([1 for e in self.p.c.store.since("shop") if e["type"] == "AdvicePaid"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

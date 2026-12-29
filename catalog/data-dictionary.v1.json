@@ -356,6 +356,112 @@
    ]
   },
   {
+   "type": "AdviceBought",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "amount",
+    "currency",
+    "offer",
+    "sale",
+    "side"
+   ],
+   "required": [
+    "amount",
+    "currency",
+    "offer",
+    "sale"
+   ]
+  },
+  {
+   "type": "AdviceEnded",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "currency",
+    "how",
+    "owed",
+    "sale",
+    "side"
+   ],
+   "required": [
+    "currency",
+    "how",
+    "owed",
+    "sale"
+   ]
+  },
+  {
+   "type": "AdviceMoneyReturned",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "amount",
+    "currency",
+    "sale",
+    "side"
+   ],
+   "required": [
+    "amount",
+    "currency",
+    "sale"
+   ]
+  },
+  {
+   "type": "AdviceOfferStopped",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "offer",
+    "side"
+   ],
+   "required": [
+    "offer"
+   ]
+  },
+  {
+   "type": "AdviceOffered",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "amount",
+    "by",
+    "currency",
+    "offer",
+    "side"
+   ],
+   "required": [
+    "amount",
+    "by",
+    "currency",
+    "offer"
+   ]
+  },
+  {
+   "type": "AdvicePaid",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "amount",
+    "currency",
+    "late",
+    "sale",
+    "side"
+   ],
+   "required": [
+    "amount",
+    "currency",
+    "late",
+    "sale"
+   ]
+  },
+  {
    "type": "AgentRequestConfirmed",
    "written_by": [
     "server"
@@ -2096,6 +2202,34 @@
     "conversation_id",
     "currency",
     "terms_sha256"
+   ]
+  },
+  {
+   "type": "ChatAppAllowed",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "app",
+    "side"
+   ],
+   "required": [
+    "app"
+   ]
+  },
+  {
+   "type": "ChatAppStopped",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "app",
+    "reason",
+    "side"
+   ],
+   "required": [
+    "app",
+    "reason"
    ]
   },
   {
@@ -9533,6 +9667,44 @@
    ],
    "required": [
     "visitor_id"
+   ]
+  },
+  {
+   "type": "VoiceMessageLeft",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "conversation_id",
+    "message",
+    "seconds",
+    "side",
+    "side_of"
+   ],
+   "required": [
+    "conversation_id",
+    "message",
+    "seconds",
+    "side_of"
+   ]
+  },
+  {
+   "type": "VoiceMessageWritten",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "clear",
+    "conversation_id",
+    "language",
+    "message",
+    "side"
+   ],
+   "required": [
+    "clear",
+    "conversation_id",
+    "language",
+    "message"
    ]
   },
   {
