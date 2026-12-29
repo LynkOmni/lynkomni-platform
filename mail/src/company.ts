@@ -2,7 +2,7 @@
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
 import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import type { Picture } from "./picture.js";
 import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
-import type { Turn } from "./turn.js";
+import type { Turn } from "./turn.js"; import { Cases, type Case, type CaseAsk, type Hunt, type Span } from "./cases.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
 import { pushOk, type PushTo, type Ringer } from "./push.js";
 import { marks, one, pieces, shape, type Sql } from "./store.js";
@@ -68,8 +68,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.cases = new Cases(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -240,7 +240,7 @@ export class Company {
   /** Whether an address may still be given to someone; says why not. */
   freeAddress(address: string): string { const o = this.ours(address); need(!this.isTaken(o.address), "address_taken", o.address); return o.address; }
   person(id: string): { id: string; name: string; role: string; phone: string; state: string; land: string } | undefined { return one(this.s, "SELECT * FROM people WHERE id = ?", id); }
-  setPersonState(id: string, state: "on" | "left"): void { if (state === "left" && this.admin(id)) this.setAdmin(id, ""); if (state === "left") this.roles.give(id, "", []); this.s.tx(() => { this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
+  setPersonState(id: string, state: "on" | "left"): void { if (state === "left" && this.admin(id)) this.setAdmin(id, ""); if (state === "left") { this.roles.give(id, "", []); this.cases.left(id); } this.s.tx(() => { this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
   /** Who may run the company's mail. Running it never opens a mailbox: that is a right of its own. There is always one owner. */
   /** A device that wants to be told while the app is closed. Ten for each person; the oldest makes room. */
   setPush(person: string, session: string, d: PushTo & { zone: string; words: { fresh: string; vip: string } }, now: number): void {
@@ -347,7 +347,7 @@ export class Company {
   dropKey(name: string): void { this.s.run("DELETE FROM keys WHERE name = ?", name); }
   claim(name: string, mailbox: string, now: number): boolean { this.s.run("INSERT OR IGNORE INTO claims (name, mailbox, at) VALUES (?, ?, ?)", name, mailbox, now); return one<{ mailbox: string }>(this.s, "SELECT mailbox FROM claims WHERE name = ?", name)!.mailbox === mailbox; }
   /** Once a day: what is over goes. `days` is how long the plan keeps the record of actions; null: always. */
-  tidy(now: number, days: number | null = null): void { this.s.run("DELETE FROM claims WHERE at < ?", now - 30 * 86_400_000); this.over(now); this.s.run("DELETE FROM hands WHERE coalesce(until, at) < ?", now - 60 * 86_400_000); this.s.run("DELETE FROM keys WHERE at < ?", now - 20 * 86_400_000); this.deeds.tidy(days, now); }
+  tidy(now: number, days: number | null = null): void { this.s.run("DELETE FROM claims WHERE at < ?", now - 30 * 86_400_000); this.over(now); this.s.run("DELETE FROM hands WHERE coalesce(until, at) < ?", now - 60 * 86_400_000); this.s.run("DELETE FROM keys WHERE at < ?", now - 20 * 86_400_000); this.deeds.tidy(this.cases.any(now) ? null : days, now); }   // while a case is open the record of actions stays whole
 
   // ---- who did what -------------------------------------------------------------------------------------------------------------------
   private nameOf = (person: string): string => this.person(person)?.name ?? person;
@@ -422,6 +422,18 @@ export class Company {
   keepFor(mailbox: string): Keep[] { return this.house.keepFor(mailbox); }
   saveKeep(k: Keep): void { for (const b of k.boxes) this.mailbox(b); this.house.saveKeep(k); }
   dropKeep(id: string): void { this.house.dropKeep(id); }
+  // ---- cases before a court
+  caseList(): Case[] { return this.cases.all(); }
+  caseSave(c: CaseAsk, by: string, now: number): void { for (const b of c.boxes) this.mailbox(b); this.cases.save(c, by, now); }
+  caseTrust(id: string, people: string[]): void { for (const p of people) need(this.person(p), "person_unknown", p); this.cases.trust(id, people); }
+  caseEnd(id: string, by: string, why: string, now: number): void { this.cases.end(id, by, why, now); }
+  caseBack(id: string, now: number): void { this.cases.back(id, now); }
+  casesOf(person: string): Case[] { return this.cases.of(person); }
+  caseInto(id: string, person: string): Case { return this.cases.into(id, person); }
+  caseBoxes(id: string): MailboxInfo[] { const c = this.cases.get(id); return this.mailboxes().filter((b) => !c.boxes.length || c.boxes.includes(b.id)); }
+  caseTicket(id: string, who: string, digest: string, ends: number, hunt: Hunt): void { this.cases.ticket(id, who, digest, ends, hunt); }
+  caseTicketOf(id: string, who: string, digest: string, now: number): Hunt | null { return this.cases.ticketOf(id, who, digest, now); }
+  heldFor(mailbox: string, now: number): Span[] { return this.cases.heldFor(mailbox, now); }
   flows(): Flow[] { return this.house.flows(); }
   saveFlow(f: Flow): void { this.house.saveFlow(f, (a) => this.route(a).boxes.length > 0); }
   dropFlow(id: string): void { this.house.dropFlow(id); }

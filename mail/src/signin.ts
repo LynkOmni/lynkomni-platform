@@ -17,7 +17,7 @@ export interface Told { n: number; login: string; company: string; person: strin
 export interface Where { /** The name people see: "Chrome on Android". */ device: string; /** What this device was given at an earlier sign-in, or "". */ known: string; /** The network, only ever kept as a digest. */ net: string; /** The way in: "" or the path the app was opened at. What was opened at one way in opens nothing at another. */ place?: string; /** The web address of a company's own, when it was opened there: only that company's people come in, and a passkey made there works there alone. */ own?: { host: string; company: string } }
 export interface Open { token: string; device: string; login: string; fresh: boolean; setup: boolean }
 export interface Session { id: string; login: string; company: string; person: string; device: string; made: number; seen: number; careful: boolean; setup: boolean }
-export type StepAction = "password_change" | "way_remove" | "way_add" | "backup_codes" | "export" | "recovery_address" | "sign_out_all";
+export type StepAction = "password_change" | "way_remove" | "way_add" | "backup_codes" | "export" | "recovery_address" | "sign_out_all" | "case";
 /** The password rule comes from LynkOmni's own shared part; what it says is wrong stops the password. */
 export type PasswordRule = (password: string, personal: string[], withSecond: boolean) => string[];
 const need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
@@ -116,7 +116,7 @@ export class SignIn {
   // ---- once more, before something that matters
   async stepUp(s: Session, action: StepAction, how: Second | { password: string }, w: Where, now: number): Promise<void> { const l = this.row(s.login), keys = [`up:${s.id}`]; this.mayTry(keys, now); if (!("password" in how ? l["pass"] !== "" && passwordFits(how.password, l["pass"] as string) : await this.proves(s.login, how, w, now))) { this.wrong(keys, now); throw new MailError("code_wrong"); } this.right(keys); this.s.run("UPDATE sessions SET sure = ?, sure_for = ? WHERE id = ?", now + STEP_UP, action, s.id); }
   /** Each pass is for one action, once. While a login is being set up, or for a while after a recovery, its own rules hold. */
-  private pass(s: Session, action: StepAction, now: number): void { if (s.setup && action === "way_add") return; need(!s.careful || !["export", "recovery_address", "way_remove"].includes(action), "wait_after_recovery"); need(this.s.run("UPDATE sessions SET sure = 0, sure_for = '' WHERE id = ? AND sure > ? AND sure_for = ?", s.id, now, action), "prove_it_is_you", action); }
+  private pass(s: Session, action: StepAction, now: number): void { if (s.setup && action === "way_add") return; need(!s.careful || !["export", "recovery_address", "way_remove", "case"].includes(action), "wait_after_recovery"); need(this.s.run("UPDATE sessions SET sure = 0, sure_for = '' WHERE id = ? AND sure > ? AND sure_for = ?", s.id, now, action), "prove_it_is_you", action); }
   /** For a big step outside the login itself, such as taking a full copy. */
   usePass(s: Session, action: StepAction, now: number): void { this.pass(s, action, now); }
   private checkPassword(p: string, l: Row): void { const w = this.o.rule(p, [l["name"] as string, l["person"] as string, this.o.app], this.hasSecond(l["id"] as string)); need(!w.length, "password_refused", w.join(",")); }

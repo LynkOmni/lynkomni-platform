@@ -54,6 +54,7 @@ test("trash keeps 30 days, snoozed emails come back unread, and what is gone is 
   b.deliver(p, how()); b.deliver(q, how()); b.act({ ids: [p.family] }, "trash", { now: T0 }); b.act({ ids: [q.family] }, "read", { now: T0 }); b.act({ ids: [q.family] }, "snooze", { now: T0, until: T0 + DAY });
   assert.deepEqual(names(b, "inbox"), []); assert.deepEqual(b.tick(T0 + DAY), { woke: 1, gone: 0 }); assert.deepEqual(b.list("inbox").rows.map((r) => [r.subject, r.unread]), [["Later", 1]]);
   assert.deepEqual(b.tick(T0 + 30 * DAY - 1), { woke: 0, gone: 0 }); assert.deepEqual(b.tick(T0 + 30 * DAY), { woke: 0, gone: 1 }); assert.equal(b.message(p.family), null); assert.equal(b.search("in:anywhere subject:old", { now: T0 }).rows.length, 0);
+  assert.ok(!b.jobs(T0 + 30 * DAY).some((j) => j.kind === "drop"), "until the night, when it is known whether a case holds it"); b.pastTidy(0, [], T0 + 30 * DAY);
   assert.ok(b.jobs(T0 + 31 * DAY).some((j) => j.kind === "drop" && j.data["raw"] === p.raw));
 });
 

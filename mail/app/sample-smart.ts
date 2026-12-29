@@ -9,7 +9,7 @@ const SHORT: Record<string, string[]> = {
   "Friday's plan": ["The room is booked from 9 to 12. Bring your own adapter.", "The 24 pictures are in the shared folder. Lena likes number 7 best for the cover.", "Still open: Kofi waits for the final prices from you before Friday."],
   "Lease for the second floor": ["Two points of the lease must change: the notice period (clause 9) and who pays for the lift (clause 14).", "You agreed to both, and Greta sent them the new wording.", "Still open: they promised an answer by Monday."] };
 export function sampleSmart(door?: SampleDoor): (name: string, a: Record<string, unknown>) => Answer | null {
-  const st = { ready: true, company: true, mine: true, talk: true, voice: true, hears: true, past: 365, together: true, paper: true, sees: true, used: 3, most: 50 as number | null, again: 0 }, v = (x: unknown = null): Answer => ({ v: structuredClone(x) }), find = (id: string): ReturnType<SampleDoor["one"]> | undefined => door?.all.find((c) => c.msgs.some((m) => m.id === id));
+  const st = { ready: true, company: true, mine: true, talk: true, voice: true, hears: true, past: 365, together: true, paper: true, sees: true, cases: 1, used: 3, most: 50 as number | null, again: 0 }, v = (x: unknown = null): Answer => ({ v: structuredClone(x) }), find = (id: string): ReturnType<SampleDoor["one"]> | undefined => door?.all.find((c) => c.msgs.some((m) => m.id === id));
   return (name, a) => {
     switch (name) {
       case "smart": { const d = new Date(); st.again = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); return v(st); } case "smart.set": st.mine = !!a["on"]; return v(); case "run.smart.set": st.company = !!a["on"]; return null;

@@ -94,6 +94,7 @@ function world(env: Env, me?: { name: string; box: Mailbox }): World {
     back: async (c, box, family, gone) => (await office(env)?.back(c, box, family, gone)) ?? gone,
     desk: async (c) => { const d = sideOf(env.DESKS, c); return d ? new DeskLine({ ...d, now: Date.now, post: sidePost }) : null; },
     work: async (c) => { const d = sideOf(env.WORKS, c); return d ? new WorkLine({ url: d.url, key: d.key, now: Date.now, post: sidePost }, d.opens ?? "") : null; },
+    hold: async (c, id, on) => { if (env.SHARES) await far<Shares>(env.SHARES, `${c}/${id}`).hold(on); },
     stops: async (c) => { const d = sideOf(env.STOPS, c); return d ? new StopLine({ ...d, now: Date.now, post: sidePost }) : null; },
     alert: async (c, box, family, vip, only) => { const k = pushKey(env); if (k) await ring(far<Company>(env.COMPANY, c), await k, { mailbox: box, family, vip, now: Date.now(), ask: cloudPush, ...(only ? { only } : {}) }); }, wake: async (c, id) => { if (me?.name !== `${c}/${id}`) await (far<{ poke(): void }>(env.MAILBOX, `${c}/${id}`)).poke(); },
   };

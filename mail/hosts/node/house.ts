@@ -42,6 +42,8 @@ export class House implements World {
   async back(company: string, mailbox: string, family: string, gone: Gone[]): Promise<Gone[]> { return this.office ? this.office.back(company, mailbox, family, gone) : gone; }
   async send(company: string, m: Outgoing): Promise<void> { if (this.o.send) await this.o.send(company, m); else if (this.office) await this.office.send(company, m, (this.o.now ?? Date.now)()); else throw new Error("sending_off"); }
   async alert(company: string, mailbox: string, family: string, vip: boolean, only?: Parameters<World["alert"]>[4]): Promise<void> { await this.o.alert?.(company, mailbox, family, vip, only); }
+  /** Set where the large files lie on the same computer. */
+  hold: ((company: string, mailbox: string, on: boolean) => Promise<void>) | undefined = undefined;
   async pastDays(company: string): Promise<number | null> { return (await this.o.pastDays?.(company)) ?? null; }
   async recordDays(company: string): Promise<number | null> { return (await this.o.recordDays?.(company)) ?? null; }
   async stops(company: string): Promise<StopHouse | null> { return (await this.o.stops?.(company)) ?? null; }

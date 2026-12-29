@@ -13,7 +13,7 @@ export interface DeedAsk { who?: string; what?: string[]; from?: number; to?: nu
 export interface Onward { url: string; on: boolean; sent: number; waiting: number; last: number; wrong: string }
 const DAY = 86_400_000;
 /** What an action may leave behind in the record. Everything else that was sent with it stays out. */
-const FACTS = ["person", "mailbox", "box", "address", "login", "domain", "name", "state", "kind", "id", "to", "from", "may", "cal", "when", "role", "until", "days", "what", "other", "url", "on", "call", "count", "code", "only", "areas", "members"];
+const FACTS = ["person", "mailbox", "box", "address", "login", "domain", "name", "state", "kind", "id", "to", "from", "may", "cal", "when", "role", "until", "days", "what", "other", "url", "on", "call", "count", "code", "only", "areas", "members", "find", "why", "number", "people"];
 export function factsOf(args: Record<string, unknown>): Record<string, string> {
   const out: Record<string, string> = {}; for (const k of FACTS) { const v = args[k]; if (v === undefined || v === null || v === "") continue; const s = typeof v === "string" ? v : typeof v === "number" || typeof v === "boolean" ? String(v) : Array.isArray(v) && v.every((x) => typeof x === "string") ? `${v.slice(0, 5).join(", ")}${v.length > 5 ? ` +${v.length - 5}` : ""}` : ""; if (s) out[k] = s.replace(/[\x00-\x1f\x7f]+/g, " ").slice(0, 200); } return out;
 }

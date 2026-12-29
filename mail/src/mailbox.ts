@@ -3,7 +3,7 @@
  * machine that stops half way loses nothing and does nothing twice. */
 import type { CameBack } from "./doctor.js"; import type { OnPaper } from "./paper.js";
 import type { Turn } from "./turn.js";
-import { htmlWords } from "./mime.js"; import { Joints, JOINT_STEP, type Taken } from "./joint.js"; import type { Change as Piece, Writer } from "./together.js"; import { Past, PAST_STEP, type Back, type Change, type Lost, type Was } from "./past.js"; import { Moves, type Move, type MoveState, type OldHome } from "./moves.js"; import type { Marks } from "./bring.js"; import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson } from "./address.js";
+import { htmlWords } from "./mime.js"; import { Joints, JOINT_STEP, type Taken } from "./joint.js"; import type { Change as Piece, Writer } from "./together.js"; import { notHeld, type Found, type Hunt, type Span } from "./cases.js"; import { Past, PAST_STEP, type Back, type Change, type Lost, type Was } from "./past.js"; import { Moves, type Move, type MoveState, type OldHome } from "./moves.js"; import type { Marks } from "./bring.js"; import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson } from "./address.js";
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import { Papers, type Paper, type Sender } from "./papers.js";
@@ -16,7 +16,7 @@ import { twin } from "./twin.js";
 import { momentOf, wallOf } from "./when.js";
 import { marks, one, pieces, shape, type Row, type Sql, type Value } from "./store.js";
 import { oneEmoji, REACT_MOST, REACT_WAIT, whoGets, type Small } from "./small.js";
-import { compile, INSIDE_TABLE, spaced, WORDS_TABLE } from "./search.js";
+import { compile, INSIDE_TABLE, ofGone, spaced, WORDS_TABLE } from "./search.js";
 import { emptyFor, letterFor, Masses, PACE, AT_ONCE, type Going, type Limited, type Mass, type Reader } from "./merge.js";
 import { Aids } from "./smart.js"; import { Vows, type Promised } from "./promise.js";
 import { Todo, type Jot, type List, type Task, type TaskIn } from "./todo.js"; import { Diary, type Cal, type Changed, type Invited, type Plan, type Scope, type Show, type Whole } from "./diary.js"; import { writeIcs, type Happening, type IcsFile, type Method } from "./ics.js";
@@ -419,7 +419,7 @@ export class Mailbox {
   /** Emails are numbered by the second they came in, so the newest is always first without sorting. */
   private nextNumber(at: number, now = at): number { this.past.now(now);
     for (let base = Math.floor(at / 1000) * 1000; ; base += 1000) {
-      const last = one<{ n: number | null }>(this.s, "SELECT max(n) n FROM messages WHERE n >= ? AND n < ?", base, base + 1000)!.n;
+      const last = one<{ n: number | null }>(this.s, "SELECT max(n) n FROM (SELECT n FROM messages WHERE n >= ? AND n < ? UNION ALL SELECT n FROM lost WHERE n >= ? AND n < ?)", base, base + 1000, base, base + 1000)!.n;
       if (last === null) return base; if (last < base + 999) return last + 1;
     }
   }
@@ -690,10 +690,10 @@ export class Mailbox {
     this.after(id, { machine: m.info.machine, from: m.from }, { how: { wroteTo: m.wrote_to[0] ?? "", steps, path: [], up: "", answered: false, bill: m.info.bill, mine, now }, path: m.info.path, doings: [], from, auto_at: k?.auto_at ?? 0, known: (k?.went ?? 0) > 0, vip: k?.vip === 1, quiet: true });
   }
   /** `never`: it must not come back by any way. */
-  private forget(n: number, now: number, never = false): void { this.past.now(now); const kept = !never && this.past.lose(n);
+  private forget(n: number, now: number, never = false): void { this.past.now(now); const kept = this.past.lose(n, never);
     const r = one<{ raw: string; id: string; thread: number }>(this.s, "SELECT raw, id, thread FROM messages WHERE n = ?", n); if (!r) return;
     for (const t of ["message_labels", "files"]) this.s.run(`DELETE FROM ${t} WHERE message = ?`, n);
-    this.s.run("DELETE FROM words WHERE rowid = ?", n); this.s.run("DELETE FROM inside WHERE rowid >= ? AND rowid < ?", n * 20, n * 20 + 20); this.pays.gone(r.id); this.vow.gone(r.id); this.aids.gone(r.id, r.thread); this.s.run("DELETE FROM messages WHERE n = ?", n);
+    this.pays.gone(r.id); this.vow.gone(r.id); this.aids.gone(r.id, r.thread); this.s.run("DELETE FROM messages WHERE n = ?", n);
     this.s.run("DELETE FROM kin WHERE family = ?", r.id); this.s.run("DELETE FROM nods WHERE family = ?", r.id); this.s.run("DELETE FROM marks WHERE family = ?", r.id);
     if (!kept && !one(this.s, "SELECT 1 FROM messages WHERE raw = ? LIMIT 1", r.raw)) this.job("drop", `drop:${r.raw}`, { raw: r.raw }, now);
   }
@@ -1064,16 +1064,40 @@ export class Mailbox {
   /** An email that was deleted for good is written down again as it was. Its stored original never left. */
   private remake(x: Lost, to: Was, now: number): number {
     const info = JSON.parse(x.info) as MessageInfo, r = x.row as Record<string, Value>, w = x.words as Record<string, Value>, thread = this.findThread({ mid: info.mid, refs: info.refs, subject: r["subject"] as string, at: r["at"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string } } as Parcel);
-    const all: Record<string, Value> = { ...r, n: x.n, id: x.id, raw: x.raw, info: x.info, thread, place: to.place, read: to.read, star: to.star, pin: to.pin, wake: to.wake, gone_at: to.gone_at }, names = Object.keys(all); this.s.run(`INSERT INTO messages (${names.join(", ")}) VALUES (${marks(names.length)})`, ...names.map((k) => all[k]!));
+    const all: Record<string, Value> = { ...r, n: x.n, id: x.id, raw: x.raw, info: x.info, thread, place: to.place, read: to.read, star: to.star, pin: to.pin, wake: to.wake, gone_at: to.gone_at }, names = Object.keys(all); this.s.run(`INSERT INTO messages (${names.join(", ")}) VALUES (${marks(names.length)})`, ...names.map((k) => all[k]!)); this.past.found(x.id); this.s.run("DELETE FROM words WHERE rowid = ?", x.n);
     for (const f of info.files.filter((y) => !y.inline || !y.type.startsWith("image/")).slice(0, 200)) this.s.run("INSERT OR IGNORE INTO files (message, path, name, type, size) VALUES (?, ?, ?, ?, ?)", x.n, f.path, f.name, f.type, f.size); for (const mid of new Set([info.mid, ...info.refs])) this.s.run("INSERT OR IGNORE INTO mids (mid, thread) VALUES (?, ?)", mid, thread);
-    this.s.run("INSERT INTO words (rowid, subject, sender, people, body, files) VALUES (?, ?, ?, ?, ?, ?)", x.n, ...["subject", "sender", "people", "body", "files"].map((k) => w[k] ?? "")); this.past.found(x.id); this.s.run("DELETE FROM jobs WHERE key = ?", `read:${x.id}`); this.toRead(x.id, now); return thread;
+    this.s.run("INSERT INTO words (rowid, subject, sender, people, body, files) VALUES (?, ?, ?, ?, ?, ?)", x.n, ...["subject", "sender", "people", "body", "files"].map((k) => w[k] ?? "")); this.s.run("DELETE FROM jobs WHERE key = ?", `read:${x.id}`); this.toRead(x.id, now); return thread;
   }
   /** Once a night: how many days this company's plan keeps, and what falls out. What the company's own keeping rules would have deleted is never kept longer here. */
-  pastTidy(days: number, rules: Keep[], now: number): void {
+  pastTidy(days: number, rules: Keep[], now: number, held: Span[] = []): void {
     this.s.tx(() => {
       this.past.now(now); this.past.keep(days); const own = rules.filter((k) => k.what !== "all"), over = rules.map((k) => { const f = ruled(k), not = k.what === "all" ? own.map((o) => { const x = ruled(o); return { sql: `AND NOT (${x.sql})`, v: x.v }; }) : []; return { sql: `n < ? AND (${f.sql}) ${k.stars ? "AND star = 0" : ""} ${not.map((x) => x.sql).join(" ")}`, v: [now - k.days * DAY, ...f.v, ...not.flatMap((x) => x.v)] }; });
-      for (const raw of this.past.tidy(now, over)) if (!one(this.s, "SELECT 1 FROM messages WHERE raw = ? LIMIT 1", raw)) { this.s.run("DELETE FROM jobs WHERE key = ? AND state != 'open'", `drop:${raw}`); this.job("drop", `drop:${raw}`, { raw }, now); }
+      for (const raw of this.past.tidy(now, over, held)) if (!one(this.s, "SELECT 1 FROM messages WHERE raw = ? LIMIT 1", raw)) { this.s.run("DELETE FROM jobs WHERE key = ? AND state != 'open'", `drop:${raw}`); this.job("drop", `drop:${raw}`, { raw }, now); }
     });
+  }
+  // ---- a case: what is held here, and what somebody who was trusted with it finds
+  /** The emails deleted for good that are still written down, in the shape of the others. */
+  private gone(): string { return `(SELECT l.n n, l.id id, l.raw raw, l.info info, ${["thread", "at", "date", "place", "mine", "read", "star", "pin", "answered", "closed", "wake", "size", "from_name", "from_address", "subject", "preview", "wrote_to", "files"].map((c) => `json_extract(l.row, '$.${c}') ${c}`).join(", ")} FROM lost l)`; }
+  notesTidy(held: Span[]): void { this.talk.tidy(held); }
+  /** How many emails a case holds here, how many of them the person deleted, and how large they are. Never what is in them. */
+  heldLook(h: Span): { here: number; gone: number; bytes: number } { const a = h.first ?? 0, b = h.last ?? Number.MAX_SAFE_INTEGER, r = one<{ c: number; b: number | null }>(this.s, "SELECT count(*) c, sum(size) b FROM messages WHERE n >= ? AND n < ?", a, b)!, g = one<{ c: number; b: number | null }>(this.s, `SELECT count(*) c, sum(m.size) b FROM ${this.gone()} m WHERE m.n >= ? AND m.n < ?`, a, b)!; return { here: r.c, gone: g.c, bytes: (r.b ?? 0) + (g.b ?? 0) }; }
+  /** What fits a search in a case, newest first, up to and with the one named by `from`. `count` is all of it. */
+  hunt(h: Span, q: Hunt, now: number, opt: { limit: number; upTo?: number; up?: boolean }): { rows: Found[]; count: number; bytes: number; wrong: string[] } {
+    const c = compile(`${q.words} in:anywhere`, now, this.zone(), (n) => this.labelNamed(n), true), low = (s: string): string => s.trim().toLocaleLowerCase(), w: string[] = ["m.n >= ?", "m.n < ?"], v: Value[] = [h.first ?? 0, h.last ?? Number.MAX_SAFE_INTEGER];
+    if (q.from.trim()) { w.push("instr(lower(m.from_name || ' ' || m.from_address), ?) > 0"); v.push(low(q.from)); } if (q.to.trim()) { w.push("instr(lower(coalesce(json_extract(m.info, '$.to'), '') || coalesce(json_extract(m.info, '$.cc'), '') || coalesce(json_extract(m.info, '$.bcc'), '') || m.wrote_to), ?) > 0"); v.push(low(q.to)); }
+    if (q.since !== null) { w.push("m.at >= ?"); v.push(q.since); } if (q.until !== null) { w.push("m.at < ?"); v.push(q.until); } if (q.files) w.push("m.files > 0"); const all = [...v, ...c.values], tail = opt.upTo === undefined ? [] : [opt.upTo];
+    const part = (from: string, sql: string, gone: boolean): { rows: Found[]; count: number; bytes: number } => {
+      const where = `${from} m WHERE ${w.join(" AND ")} AND (${sql})`, sum = one<{ c: number; b: number | null }>(this.s, `SELECT count(*) c, sum(m.size) b FROM ${where}`, ...all)!;
+      return { count: sum.c, bytes: sum.b ?? 0, rows: this.s.all(`SELECT ${COLS}, m.files FROM ${where} ${tail.length ? `AND m.n ${opt.up ? ">=" : "<="} ?` : ""} ORDER BY m.n ${opt.up ? "" : "DESC"} LIMIT ?`, ...all, ...tail, opt.limit).map((r) => { const info = JSON.parse(r["info"] as string) as MessageInfo; return { n: r["n"] as number, id: r["id"] as string, at: r["at"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string }, to: [...info.to, ...info.cc].map((p) => p.name || p.address).join(", ").slice(0, 500), subject: r["subject"] as string, preview: r["preview"] as string, size: r["size"] as number, files: r["files"] as number, mine: r["mine"] === 1, place: gone ? "gone" : r["place"] as string, raw: r["raw"] as string }; }) };
+    }, a = part("messages", c.sql, false), b = part(this.gone(), ofGone(c.sql), true);
+    return { rows: [...a.rows, ...b.rows].sort((x, y) => opt.up ? x.n - y.n : y.n - x.n).slice(0, opt.limit), count: a.count + b.count, bytes: a.bytes + b.bytes, wrong: c.wrong };
+  }
+  /** What was said beside these emails, for an export. */
+  huntNotes(ids: string[]): { id: string; at: number; who: string; text: string; gone: boolean }[] { const seen = new Set<number>(); return ids.slice(0, 1000).flatMap((id) => { const t = one<{ t: number }>(this.s, `SELECT thread t FROM messages WHERE id = ? UNION ALL SELECT m.thread FROM ${this.gone()} m WHERE m.id = ? LIMIT 1`, id, id)?.t; if (t === undefined || seen.has(t)) return []; seen.add(t); return this.talk.forCase(t).map((x) => ({ id, ...x })); }); }
+  /** One of them, with what was said beside it. */
+  huntOne(h: Span, id: string): { mail: Found; to: Person[]; cc: Person[]; notes: { at: number; who: string; text: string; gone: boolean }[] } | null {
+    const r = one<Row>(this.s, `SELECT ${COLS}, m.files, 0 lost FROM messages m WHERE m.id = ? UNION ALL SELECT ${COLS}, m.files, 1 FROM ${this.gone()} m WHERE m.id = ? LIMIT 1`, id, id); if (!r || (r["n"] as number) < (h.first ?? 0) || (r["n"] as number) >= (h.last ?? Number.MAX_SAFE_INTEGER)) return null; const info = JSON.parse(r["info"] as string) as MessageInfo;
+    return { to: info.to, cc: info.cc, notes: this.talk.forCase(r["thread"] as number), mail: { n: r["n"] as number, id, at: r["at"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string }, to: "", subject: r["subject"] as string, preview: r["preview"] as string, size: r["size"] as number, files: r["files"] as number, mine: r["mine"] === 1, place: r["lost"] === 1 ? "gone" : r["place"] as string, raw: r["raw"] as string } };
   }
   // ---- taking a bad email back out of every mailbox ----------------------------------------------------------------------------------------
   private ofSender(x: PullAsk): { sql: string; v: Value[] } { const a = x.from.startsWith("@") ? { sql: "substr(from_address, -length(?)) = ?", v: [x.from, x.from] } : { sql: "from_address = ?", v: [x.from] }; return { sql: `mine = 0 AND n >= ? AND ${a.sql}${x.subject ? " AND subject LIKE ? ESCAPE '!'" : ""}`, v: [x.since, ...a.v, ...(x.subject ? [`%${x.subject.replace(/[!%_]/g, "!$&")}%`] : [])] }; }

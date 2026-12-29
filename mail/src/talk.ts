@@ -1,6 +1,6 @@
 /** Working on a conversation together, without anybody outside ever seeing it: notes beside an email, giving it to someone, and who is writing an answer now.
  * All of it lives in the mailbox the people share. It is never part of an email, a copy for someone outside, or a forward. */
-import { one, shape, type Row, type Sql } from "./store.js";
+import { notHeld, type Span } from "./cases.js"; import { one, shape, type Row, type Sql } from "./store.js";
 import { MailError } from "./company.js";
 import { randomName } from "./bytes.js";
 
@@ -14,6 +14,10 @@ const SHAPE = [[
   "CREATE TABLE notes (id TEXT PRIMARY KEY, thread INTEGER NOT NULL, at INTEGER NOT NULL, who TEXT NOT NULL, text TEXT NOT NULL, own INTEGER NOT NULL, called TEXT NOT NULL DEFAULT '[]', changed INTEGER NOT NULL DEFAULT 0)", "CREATE INDEX notes_thread ON notes (thread, at)",
   "CREATE TABLE given (thread INTEGER PRIMARY KEY, person TEXT NOT NULL, by TEXT NOT NULL, at INTEGER NOT NULL, state TEXT NOT NULL)", "CREATE INDEX given_person ON given (person, state, at)",
   "CREATE TABLE writing (thread INTEGER NOT NULL, who TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (thread, who)) WITHOUT ROWID",
+], [   // a comment that is deleted or changed is written down as it was, until that night or as long as a case holds it
+  "CREATE TABLE notes_gone (id TEXT NOT NULL, thread INTEGER NOT NULL, at INTEGER NOT NULL, who TEXT NOT NULL, text TEXT NOT NULL, own INTEGER NOT NULL)", "CREATE INDEX notes_gone_thread ON notes_gone (thread, at)",
+  "CREATE TRIGGER note_gone AFTER DELETE ON notes BEGIN INSERT INTO notes_gone (id, thread, at, who, text, own) VALUES (old.id, old.thread, old.at, old.who, old.text, old.own); END",
+  "CREATE TRIGGER note_changed AFTER UPDATE OF text ON notes WHEN old.text != new.text BEGIN INSERT INTO notes_gone (id, thread, at, who, text, own) VALUES (old.id, old.thread, old.at, old.who, old.text, old.own); END",
 ]];
 export class Talk {
   constructor(private s: Sql) { shape(s, "talk", SHAPE); }
@@ -26,6 +30,9 @@ export class Talk {
   /** Only the one who wrote a note changes or removes it. */
   private own(id: string, who: string): void { const r = one<{ who: string }>(this.s, "SELECT who FROM notes WHERE id = ?", id); need(r, "note_unknown", id); need(r!.who === who, "not_yours"); }
   change(id: string, who: string, text: string): void { const t = text.trim(); need(t && t.length <= 10_000, "words_missing"); this.own(id, who); this.s.run("UPDATE notes SET text = ?, changed = 1 WHERE id = ?", t, id); }
+  /** What was said beside a conversation, for a case: also what was deleted or changed since. */
+  forCase(thread: number): { at: number; who: string; text: string; gone: boolean }[] { return this.s.all<{ at: number; who: string; text: string; gone: number }>("SELECT at, who, text, 0 gone FROM notes WHERE thread = ? UNION ALL SELECT at, who, text, 1 FROM notes_gone WHERE thread = ? ORDER BY 1, 4 DESC LIMIT 500", thread, thread).map((r) => ({ at: r.at, who: r.who, text: r.text, gone: r.gone === 1 })); }
+  tidy(held: Span[]): void { const f = notHeld(held, "at"); this.s.run(`DELETE FROM notes_gone WHERE 1 = 1${f.sql}`, ...f.v); }
   drop(id: string, who: string): void { this.own(id, who); this.s.run("DELETE FROM notes WHERE id = ?", id); }
   give(thread: number, person: string, by: string, now: number): void { this.known(thread); if (!person) { this.s.run("DELETE FROM given WHERE thread = ?", thread); return; } this.s.run("INSERT INTO given (thread, person, by, at, state) VALUES (?, ?, ?, ?, 'open') ON CONFLICT (thread) DO UPDATE SET person = excluded.person, by = excluded.by, at = excluded.at, state = 'open'", thread, person, by, now); }
   state(thread: number, state: TaskState, now: number): void { need(this.s.run("UPDATE given SET state = ?, at = ? WHERE thread = ?", state, now, thread), "given_nobody"); }

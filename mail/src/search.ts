@@ -43,6 +43,8 @@ const FILES: Record<string, string> = { pdf: "%.pdf", word: "%.doc%", document: 
 /** The words inside the files, beside the words of the emails. One line for each file: its number is the email's number times 20, and which file it is. */
 export const INSIDE_TABLE = `CREATE VIRTUAL TABLE inside USING fts5(name UNINDEXED, body, tokenize = "unicode61 remove_diacritics 2 categories 'L* N* Co M*'")`;
 /** `inside` also looks at the words in the files: then `files` is the question that says in which file they stood. */
+/** The same question asked of emails that were deleted for good: their files stand in what was written down about them. */
+export const ofGone = (sql: string): string => sql.replaceAll("EXISTS (SELECT 1 FROM files f WHERE f.message = m.n AND f.name LIKE ?)", "EXISTS (SELECT 1 FROM json_each(m.info, '$.files') f WHERE json_extract(f.value, '$.name') LIKE ?)");
 export function compile(q: string, now: number, zone: string, labelId: (name: string) => number | null, inside = false): Query {
   const where: string[] = [], values: Value[] = [], wrong: string[] = [], all = terms(q); let place = false;
   let text: string[] = []; const anywhere: string[] = [];                                                                     // the questions for the word index, joined with AND

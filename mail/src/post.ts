@@ -43,7 +43,7 @@ export interface World {
   /** Has this company's plan this function? Left out: it has every one. */ has?(company: string, fn: string): Promise<boolean>;
   /** Where the big mail services send their daily reports about who writes in our names. */ reports?: string;
   /** The web address of this app, for the links in emails. */ site?: string; /** A locked line to an old mail service. Left out: nobody can bring their mail with a sign-in. */ dial?: Dial;
-  /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>; /** How many days the time machine of its plan goes back, 0 for none; null: a year. */ pastDays?(company: string): Promise<number | null>;
+  /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>; /** How many days the time machine of its plan goes back, 0 for none; null: a year. */ pastDays?(company: string): Promise<number | null>; /** Says to the store of the large files whether a case holds this mailbox. */ hold?(company: string, mailbox: string, on: boolean): Promise<void>;
   /** Tells the host that this mailbox has work to do now. */
   wake(company: string, mailbox: string): Promise<void>;
 }
@@ -210,7 +210,7 @@ export class PostRoom {
         await this.w.send(c, { key: `code:${randomName(8)}`, mailbox: me.id, from: "", to: [to], raw }); return [];
       }
       case "day": {                                                     // once a day, each mailbox at its own minute of the night
-        const rules = await co.keepFor(me.id), n = await box.clearOld(rules, now); await box.pastTidy((await this.w.pastDays?.(c)) ?? 365, rules, now); if (n) await co.note({ who: "", what: "kept.over", about: { mailbox: me.id, count: String(n) }, device: "" }, now); if (n >= 3000) { await box.dayDone(now, true); return []; }
+        const rules = await co.keepFor(me.id), held = await co.heldFor(me.id, now), n = await box.clearOld(rules, now); await box.pastTidy((await this.w.pastDays?.(c)) ?? 365, rules, now, held); await box.notesTidy(held); await this.w.hold?.(c, me.id, held.length > 0); if (n) await co.note({ who: "", what: "kept.over", about: { mailbox: me.id, count: String(n) }, device: "" }, now); if (n >= 3000) { await box.dayDone(now, true); return []; }
         await co.told(me.id, await box.figures(now), now); if (await co.claim(`tidy:${Math.floor(now / 86_400_000)}`, me.id, now)) { await co.tidy(now, (await this.w.recordDays?.(c)) ?? null); await box.stopsGo(now); } await box.dayDone(now); return [];
       }
       case "learn": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (m && raw) { const mail = readMail(raw); const bad = d["as"] === "bad"; await box.learn(family, m.subject, mail.text.trim() ? mail.text : htmlWords(mail.html), bad ? "bad" : d["as"] === "none" ? "none" : "good", now); if (bad) await co.tellPlaces(me.id, family, linksIn(mail.html ? clean(mail.html).html : pressable(mail.text, escapeText)).map(placeOf), now); else await co.untellPlaces(me.id, family); } return []; }

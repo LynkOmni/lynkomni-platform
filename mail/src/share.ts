@@ -20,7 +20,7 @@ const SHAPE = [[
   "CREATE TABLE link_files (link TEXT NOT NULL, file TEXT NOT NULL, PRIMARY KEY (link, file)) WITHOUT ROWID", "CREATE INDEX link_files_file ON link_files (file)",
   "CREATE TABLE opened (link TEXT NOT NULL, file TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX opened_link ON opened (link, at)",
   "CREATE TABLE door_days (door TEXT NOT NULL, day INTEGER NOT NULL, files INTEGER NOT NULL, bytes INTEGER NOT NULL, PRIMARY KEY (door, day)) WITHOUT ROWID",
-], ["CREATE TABLE passes (pass TEXT PRIMARY KEY, link TEXT NOT NULL, ends INTEGER NOT NULL)"]];
+], ["CREATE TABLE passes (pass TEXT PRIMARY KEY, link TEXT NOT NULL, ends INTEGER NOT NULL)"], ["CREATE TABLE held (one INTEGER PRIMARY KEY)"]];
 /** Slow on purpose, so a stolen list of passwords is of little use. Cloudflare allows at most 100,000 rounds. */
 export async function slow(password: string, salt: string): Promise<string> { const k = await crypto.subtle.importKey("raw", utf8(password.normalize("NFC")) as Uint8Array<ArrayBuffer>, "PBKDF2", false, ["deriveBits"]); return `${salt}:${hex(new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: utf8(salt) as Uint8Array<ArrayBuffer>, iterations: 100_000 }, k, 256)))}`; }
 /** Compares without telling, by the time it takes, how much of it was right. */
@@ -92,6 +92,8 @@ export class Shares {
     return this.s.tx(() => { const b = this.begin(f, now, { came: "in", from, door }); this.s.run("INSERT INTO door_days (door, day, files, bytes) VALUES (?, ?, 1, ?) ON CONFLICT (door, day) DO UPDATE SET files = files + 1, bytes = bytes + excluded.bytes", door, day, f.size); this.s.run("UPDATE links SET used = used + 1, last = ? WHERE id = ?", now, door); return b; });
   }
   drop(id: string): void { this.s.tx(() => { this.s.run("UPDATE big SET gone = 1 WHERE id = ?", id); this.s.run("DELETE FROM link_files WHERE file = ?", id); }); }
+  /** While a case holds this mailbox, files leave the lists but not the store. */
+  hold(on: boolean): void { this.s.run("DELETE FROM held"); if (on) this.s.run("INSERT INTO held (one) VALUES (1)"); }
   /** What the clock does: links end, files nobody can reach any more go, and uploads that never finished. A stop half way is finished next time. */
   async tidy(now: number): Promise<number> {
     this.s.tx(() => {
@@ -100,7 +102,7 @@ export class Shares {
       this.s.run("UPDATE big SET gone = 1 WHERE gone = 0 AND whole = 1 AND came = 'out' AND touched < ? AND NOT EXISTS (SELECT 1 FROM link_files f JOIN links l ON l.id = f.link WHERE f.file = big.id AND l.over = 0)", now - 3_600_000 * 24);
       for (const l of this.s.all<{ id: string }>("SELECT id FROM links WHERE over = 1 AND ends < ?", now - 90 * DAY)) { for (const t of ["link_files", "opened"]) this.s.run(`DELETE FROM ${t} WHERE link = ?`, l.id); this.s.run("DELETE FROM links WHERE id = ?", l.id); }
     });
-    let n = 0; for (const { id } of this.s.all<{ id: string }>("SELECT id FROM big WHERE gone = 1 LIMIT 200")) { for (const k of await this.blobs.list(`${this.home}/${id}/`)) await this.blobs.del(k); this.s.tx(() => { this.s.run("DELETE FROM pieces WHERE file = ?", id); this.s.run("DELETE FROM big WHERE id = ?", id); }); n++; } return n;
+    if (one(this.s, "SELECT 1 FROM held")) return 0; let n = 0; for (const { id } of this.s.all<{ id: string }>("SELECT id FROM big WHERE gone = 1 LIMIT 200")) { for (const k of await this.blobs.list(`${this.home}/${id}/`)) await this.blobs.del(k); this.s.tx(() => { this.s.run("DELETE FROM pieces WHERE file = ?", id); this.s.run("DELETE FROM big WHERE id = ?", id); }); n++; } return n;
   }
 }
 /** For tests and small files: the whole file at once. */
