@@ -3,6 +3,11 @@ import os
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sync_playwright = None
+
 PAGE = "file://" + os.path.join(ROOT, "web", "emulators", "dist", "lynkomni-query-app.html")
 NAMES = r"""()=>{const S=document.querySelector('#screen .qv'),out=[],on=e=>e.getBoundingClientRect().width>0,name=e=>(e.getAttribute('aria-label')||(e.labels&&[...e.labels].map(l=>l.textContent).join(' '))||e.textContent||'').trim(),same={};
 for(const e of S.querySelectorAll('button,a[href],input,select,textarea'))if(on(e)&&!name(e))out.push('no name '+e.outerHTML.slice(0,90));
@@ -15,10 +20,10 @@ SPREAD = "#screen .qv *{line-height:1.5!important;letter-spacing:.12em!important
 CUT = r"""()=>{const o=[];for(const e of document.querySelectorAll('#screen .qv *')){const c=getComputedStyle(e);if((c.overflowX==='hidden'||c.overflowY==='hidden')&&(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2)&&e.textContent.trim()&&e.clientWidth>2)o.push(e.textContent.trim().slice(0,30))}const q=document.querySelector('#screen .qscroll');if(q.scrollWidth>q.clientWidth+2)o.push('sideways');return o}"""
 
 
+@unittest.skipUnless(sync_playwright, "Playwright with Chromium is needed")
 class Listen(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        from playwright.sync_api import sync_playwright
         cls.p = sync_playwright().start(); cls.b = cls.p.chromium.launch(); cls.addClassCleanup(cls.p.stop); cls.addClassCleanup(cls.b.close)
 
     def setUp(self):
