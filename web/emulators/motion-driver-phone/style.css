@@ -68,3 +68,4 @@
 .mopts button[aria-pressed="true"]{border-color:var(--brand-ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--brand-ink)}
 .mreasons{display:grid;gap:6px;margin-block:8px}
 .mreasons button{min-height:44px;text-align:start}
+.backcode input{letter-spacing:.12em}

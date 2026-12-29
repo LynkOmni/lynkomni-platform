@@ -24,10 +24,12 @@ import { LiveMotion } from "../../../ts/src/motionlive.js";
 import type { MoCheckItem, MoFault } from "../../../ts/src/motionlive.js";
 import { LiveDispatch, dsWay } from "../../../ts/src/dispatchlive.js";
 import type { DsFail, DsJob, DsState } from "../../../ts/src/dispatchlive.js";
+import { LiveFleetWork } from "../../../ts/src/fleetwork.js";
+import type { FwRound } from "../../../ts/src/fleetwork.js";
 import { MOTION } from "../../../ts/src/motion.generated.js";
 
 declare const DATA: Build;
-type View = "home" | "check" | "jobs" | "job";
+type View = "home" | "check" | "jobs" | "job" | "seats";
 const S: PanelState & { view: View; open: string; typed: string; msg: string; ticks: number; failing: boolean; marks: Partial<Record<MoCheckItem, MoFault>> } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "home", open: "", typed: "", msg: "", ticks: 0, failing: false, marks: {} };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -47,13 +49,17 @@ const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "motion-d
 
 // ---- the real engines, with sample data
 const PEOPLE = [{ id: "o1", role: "owner" }, { id: "m1", role: "manager" }, { id: "d1", role: "driver" }], ME = "d1", DEPOT = [0, 0] as const;
+/** The sample code at the back of the sample bus. */
+const BACK = "K7P-24M";
 const now = (): number => Math.floor(Date.now() / 1000);
-let M = new LiveMotion(PEOPLE, now), D = new LiveDispatch(PEOPLE, now), VAN = "", CODES: Record<string, string> = {}, NUM: Record<string, number> = {}, CHECKED = false;
+let M = new LiveMotion(PEOPLE, now), D = new LiveDispatch(PEOPLE, now), F = new LiveFleetWork(M, (c) => c), VAN = "", BUS = "", CODES: Record<string, string> = {}, NUM: Record<string, number> = {}, CHECKED = false;
 function seed(): void {
   M = new LiveMotion(PEOPLE, now); D = new LiveDispatch(PEOPLE, now); CODES = {}; NUM = {}; CHECKED = false; S.marks = {};
   VAN = M.addUnit({ name: "Van 7", kind: "vehicle", tank: 60_000, reading_m: 48_200_000, by: "m1" }).id!;
   M.addPlan({ unit: VAN, name: "service", metres: 10_000_000, by: "m1" });
   M.give(VAN, ME, "m1");
+  // The driver's bus: a code is fixed at its back, and a round closes only when the driver has walked there (ts/src/fleetwork.ts).
+  F = new LiveFleetWork(M, (c) => plain(c).toUpperCase().replace(/[^A-Z0-9]/g, "")); BUS = M.addUnit({ name: "Bus 2", kind: "vehicle", tank: 90_000, reading_m: 91_400_000, by: "m1" }).id!; M.give(BUS, ME, "m1"); F.setCode(BUS, BACK, "m1");
   ([[1042, 1, "code"], [1043, 2, "photo"], [1044, 3, "code"]] as const).forEach(([n, far, proof], i) => {
     const id = D.add({ ref: `job-${n}`, place: [0, far * 10_000], proof, by: "m1" }).id!;
     NUM[id] = n; CODES[id] = String(Math.floor(100000 + Math.random() * 900000));
@@ -67,7 +73,8 @@ const unsafe = (): boolean => M.blocks(VAN, ME).unsafe.length > 0;
 const stateWord = (st: DsState): string => (st === "offered" ? t("mdp_s_offered") : st === "accepted" ? t("st_accepted") : st === "on_the_way" ? t("mdp_s_on_the_way") : st === "arrived" ? t("mdp_s_arrived") : st === "done" ? t("ppl_at_done") : st === "failed" ? t("st_failed") : t("st_queued"));
 const itemWord = (i: MoCheckItem): string => t(i === "brakes" ? "mdp_i_brakes" : i === "tyres" ? "mdp_i_tyres" : i === "lights" ? "mdp_i_lights" : i === "steering" ? "mdp_i_steering" : i === "fluids" ? "mdp_i_fluids" : i === "mirrors" ? "mdp_i_mirrors" : i === "belts" ? "mdp_i_belts" : "mdp_i_load");
 const reasonWord = (r: DsFail): string => t(r === "nobody_there" ? "mdp_r_nobody_there" : r === "refused" ? "mdp_r_refused" : r === "address_problem" ? "mdp_r_address_problem" : r === "damaged" ? "mdp_r_damaged" : r === "unit_problem" ? "mdp_r_unit_problem" : "mdp_r_unsafe_place");
-const PATH: Record<View, string> = { home: "/motion", check: "/motion/checks/new", jobs: "/motion/jobs", job: "/motion/jobs" };
+const round = (): FwRound | undefined => F.rounds.filter((r) => r.unit === BUS).at(-1);
+const PATH: Record<View, string> = { seats: "/motion/checks", home: "/motion", check: "/motion/checks/new", jobs: "/motion/jobs", job: "/motion/jobs" };
 
 // ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
 const shellTitle = (): string => document.querySelector("#screen h1, #screen h2")?.textContent?.trim() || t("sample_shop");
@@ -76,7 +83,7 @@ const DSH = panelShell({
   native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
   pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
   screen: () => ({ id: S.view, title: shellTitle(), path: PATH[S.view] }),
-  entries: (): Entry[] => [{ id: "check", kind: "action", title: t("mdp_check"), act: "view:check" }, { id: "jobs", kind: "action", title: t("mdp_jobs"), act: "view:jobs" },
+  entries: (): Entry[] => [{ id: "check", kind: "action", title: t("mdp_check"), act: "view:check" }, { id: "jobs", kind: "action", title: t("mdp_jobs"), act: "view:jobs" }, ...(GATE.limited ? [] : [{ id: "seats", kind: "action", title: t("mdp_b_title"), act: "view:seats" } as Entry]),
     ...(GATE.limited ? [] : mine().map((j): Entry => ({ id: j.id, kind: "order", title: t("mdp_job", { n: NUM[j.id] ?? 0 }), subtitle: stateWord(j.state), act: `open:${j.id}` })))],
   account: () => sampleAccount(t, GATE.role() || "rider", ["rider", "manager", "owner"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
   run: (a) => { act(a); }, redraw: () => draw(),
@@ -89,7 +96,23 @@ function home(): string {
   return `${waiting}<h2>${esc(t("mdp_today"))}</h2>${unsafe() ? alertNoteHtml(t, { word: "please_check", text: t("mdp_unsafe_note"), how: t("fd_ask_manager") }) : ""}
     <section class="mcard" aria-labelledby="mVan"><h3 id="mVan">${esc(t("mdp_vehicle"))}</h3><p><strong>Van 7</strong></p><p>${esc(t("mdp_km", { n: new Intl.NumberFormat(C.locale()).format(km) }))}</p>
       <p>${esc(t(due === "due" ? "mdp_service_due" : due === "soon" ? "mdp_service_soon" : "mdp_service_ok"))}</p>${CHECKED ? `<p>${icon("ui-check")}${esc(t("mdp_checked"))}</p>` : ""}</section>
-    <div class="mgrid"><button class="${CHECKED ? "secondary" : "primary"}" data-act="view:check">${esc(t("mdp_check"))}</button><button class="${CHECKED ? "primary" : "secondary"}" data-act="view:jobs">${esc(t("mdp_jobs"))}</button></div>${appShortFooter(C)}`;
+    <div class="mgrid"><button class="${CHECKED ? "secondary" : "primary"}" data-act="view:check">${esc(t("mdp_check"))}</button><button class="${CHECKED ? "primary" : "secondary"}" data-act="view:jobs">${esc(t("mdp_jobs"))}</button></div>${bus()}${appShortFooter(C)}`;
+}
+/** The bus on Today: the round that must be ended, or the seats nobody has looked at yet. */
+function bus(): string {
+  if (GATE.limited) return "";
+  const r = round(), open = r?.closed === null;
+  return `<section class="mcard" aria-labelledby="mBus"><h3 id="mBus">${esc(t("mdp_b_title"))}</h3><p><strong><bdi>Bus 2</bdi></strong></p>${open ? alertNoteHtml(t, { word: r.told ? "urgent" : "please_check", text: t("mdp_b_open"), how: t("mdp_b_walk") }) : r ? `<p>${icon("ui-check")}${esc(t("mdp_b_done"))}</p>` : ""}
+    <p><button class="${open ? "primary" : "secondary"}" data-act="${open ? "view:seats" : "endround"}">${esc(t(open ? "mdp_b_go" : "mdp_b_end"))}</button></p></section>`;
+}
+/** The walk to the back of the bus: only the code fixed there closes the round. It works with no link. */
+function seats(): string {
+  const r = round(), open = r?.closed === null;
+  return `${backLink()}<h2>${esc(t("mdp_b_title"))}</h2><p><strong><bdi>Bus 2</bdi></strong></p>${open ? `${alertNoteHtml(t, { word: r.told ? "urgent" : "please_check", text: t("mdp_b_open"), how: t("mdp_b_walk") })}
+    ${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "backCode", how: t("fd_type_again") }) : ""}
+    <label class="codebox backcode">${esc(t("mdp_b_code"))}<input id="backCode" maxlength="12" autocapitalize="characters" spellcheck="false" placeholder="A2C-34D" data-field="back" value="${esc(S.typed)}" autocomplete="off"></label>
+    <button class="primary" data-act="readback" ${S.typed.length >= MOTION.work.seats.code_min ? "" : `disabled data-why="${esc(t("mdp_b_walk"))}"`}>${esc(t("mdp_b_read"))}</button><p class="hint">${esc(t("bd_sample"))}: ${BACK}</p>`
+    : r ? noticeHtml(t, { level: "success", text: t("mdp_b_done") }) : `<button class="primary" data-act="endround">${esc(t("mdp_b_end"))}</button>`}`;
 }
 function check(): string {
   const opts = (i: MoCheckItem): string => ([["", "ok"], ["minor", "mdp_minor"], ["unsafe", "mdp_unsafe"]] as const).map(([v, w]) => `<button data-act="mark:${i}:${v}" aria-pressed="${(S.marks[i] ?? "") === v}">${esc(t(w))}</button>`).join("");
@@ -139,13 +162,13 @@ function drawScreen(): void {
   const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-motion")}</span><strong>${esc(t("mdp_jobs"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures); const j = job();
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "check" ? check() : S.view === "jobs" ? jobs() : S.view === "job" && j ? detail(j) : home()}</div>${DSH.overlay()}`; }
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "check" ? check() : S.view === "jobs" ? jobs() : S.view === "job" && j ? detail(j) : S.view === "seats" && !GATE.limited ? seats() : home()}</div>${DSH.overlay()}`; }
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
 function act(a: string): void {
   if (GATE.act(a)) return;
   const [k = "", v = "", x = ""] = a.split(":"); const j = job();
-  if (k === "view") { S.view = v === "check" ? "check" : v === "jobs" ? "jobs" : "home"; S.open = ""; S.msg = ""; S.failing = false; }
+  if (k === "view") { S.view = v === "check" ? "check" : v === "jobs" ? "jobs" : v === "seats" ? "seats" : "home"; S.open = ""; S.typed = ""; S.msg = ""; S.failing = false; }
   else if (k === "open") { const ok = !GATE.limited && mine().some((y) => y.id === v); S.open = ok ? v : ""; S.view = ok ? "job" : "jobs"; S.typed = ""; S.msg = ""; S.failing = false; }
   else if (k === "back") { back(); return; }
   else if (k === "mark") { const i = MOTION.checks.items.find((y) => y === v); if (i) { if (x === "minor" || x === "unsafe") S.marks[i] = x; else delete S.marks[i]; } }
@@ -153,6 +176,8 @@ function act(a: string): void {
     const faults = MOTION.checks.items.flatMap((i) => (S.marks[i] ? [{ item: i, fault: S.marks[i]!, note: itemWord(i) }] : []));
     if (M.check(VAN, ME, faults).ok) { CHECKED = true; S.msg = t(faults.some((f) => f.fault === "unsafe") ? "mdp_unsafe_note" : faults.length ? "mdp_minor_note" : "mdp_all_ok"); }
   }
+  else if (k === "endround") { F.endRound(BUS, ME); S.typed = ""; S.msg = ""; S.view = "seats"; }
+  else if (k === "readback") { const r = round(), ok = !!r && F.readBack(r.id, S.typed).ok; S.msg = ok ? "" : t("mdp_b_wrong"); if (ok) S.typed = ""; }
   else if (k === "answer" && j) { D.answer(j.id, ME, v === "yes"); if (v !== "yes") { S.view = "jobs"; S.open = ""; } }
   else if (k === "step" && j && (v === "on_the_way" || v === "arrived")) {
     if (v === "on_the_way" && unsafe()) { draw(); return; }
@@ -173,7 +198,7 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "home", "check", "unsafe", "jobs", "offer", "arrived", "wrong", "failing"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "home", "check", "unsafe", "jobs", "offer", "arrived", "wrong", "failing", "seats", "seats_late", "seats_wrong", "seats_done"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "home"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); S.msg = ""; S.typed = ""; S.failing = false; S.open = ""; S.view = k === "check" || k === "unsafe" ? "check" : k === "home" ? "home" : "jobs";
       const first = D.jobs[0]!, second = D.jobs[1]!;
@@ -182,6 +207,10 @@ function panel(): void {
       if (k === "arrived" || k === "wrong" || k === "failing") { D.mark({ job: first.id, driver: ME, state: "on_the_way" }); if (k !== "failing") D.mark({ job: first.id, driver: ME, state: "arrived" }); S.view = "job"; S.open = first.id; }
       if (k === "wrong") { S.typed = "000000"; S.msg = t("wrong_code"); }
       if (k === "failing") S.failing = true;
+      if (k.startsWith("seats")) { S.view = "seats"; F.endRound(BUS, ME); const r = round()!;
+        if (k === "seats_late") { r.ended -= MOTION.work.seats.late_s; F.tick(); }
+        if (k === "seats_wrong") { S.typed = "B4N-11X"; S.msg = t("mdp_b_wrong"); }
+        if (k === "seats_done") F.readBack(r.id, BACK); }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {
@@ -189,10 +218,12 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; if (el.dataset["field"] === "code") { S.typed = plain(el.value).replace(/\D/g, "").slice(0, 6); const pos = el.selectionStart; draw(); const n = document.querySelector<HTMLInputElement>('[data-field="code"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } } });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return;
+    if (el.dataset["field"] === "back") { S.typed = el.value.slice(0, 12); const pos = el.selectionStart; draw(); const n = document.querySelector<HTMLInputElement>('[data-field="back"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } return; }
+    if (el.dataset["field"] === "code") { S.typed = plain(el.value).replace(/\D/g, "").slice(0, 6); const pos = el.selectionStart; draw(); const n = document.querySelector<HTMLInputElement>('[data-field="code"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); if (c.dataset["ctl"] === "turn") (window as unknown as { __refit: () => void }).__refit(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (GATE.tick()) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const late = F.tick().length; if (GATE.tick() || late) draw(); }, 400);
   const base = Number($("#rig").dataset["width"]) || 400;
   (window as unknown as { __refit: () => void }).__refit = () => { const r = $("#rig"); document.documentElement.style.setProperty("--fit", String(Math.min(1, (r.clientWidth - 8) / (S.turn === "sideways" ? 800 : base)))); };
   addEventListener("resize", () => (window as unknown as { __refit: () => void }).__refit());

@@ -1521,6 +1521,7 @@
     "dv_costs",
     "dv_drive",
     "dv_hours",
+    "dv_work",
     "dv_video",
     "dv_ask"
    ],

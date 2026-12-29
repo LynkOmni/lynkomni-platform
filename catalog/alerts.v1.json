@@ -496,7 +496,9 @@
    "what": "A bus was closed without every seat checked",
    "word": "urgent",
    "private": false,
-   "shown_in": [],
+   "shown_in": [
+    "motion-driver-phone"
+   ],
    "section": "7B",
    "session": "M4"
   },

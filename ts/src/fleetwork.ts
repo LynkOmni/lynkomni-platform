@@ -17,6 +17,8 @@ export interface FwRound { id: string; unit: string; driver: string; ended: numb
 export interface FwLevel { unit: string; t: number; ml: number; check: "fell_standing" | "fell_fast" | "rose" | null }
 export interface FwLimit { unit: string; kind: FwGauge; low: number | null; high: number | null }
 export interface FwPayIn { id: string; unit: string; driver: string; amount: number; currency: string; from: string; weekdays: readonly number[]; total: number | null; ended: string | null; off: { day: string; reason: string; by: string }[]; paid: { id: string; day: string; amount: number; way: "cash" | "electronic"; state: "queued" | "confirmed" | "failed"; by: string }[] }
+/** The word that says what a tank did. */
+export const FW_KINDS = { fell_standing: "dv_w_fell", fell_fast: "dv_w_fast", rose: "dv_w_rose" } as const;
 const fwNo = (why: string): MoRes => ({ ok: false, why }), fwInt = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n);
 const fwDay = (t: number): string => new Date(t * 1000).toISOString().slice(0, 10), fwNo2 = (d: string): number => Math.round(Date.parse(`${d}T00:00:00Z`) / 86_400_000);
 const fwDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && fwDay(fwNo2(d) * FW_DAY) === d;

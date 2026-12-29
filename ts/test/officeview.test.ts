@@ -1678,3 +1678,13 @@ test("LynkSchool's menu follows the kind of school, and every page stays in reac
   void ok; const ids = (open = ""): string[] => v.menuPages("lynkschool", open).map((p) => p.id); act("sample"); who("ama"); assert.equal(ids().length, 30); assert.ok(clean("sch_today").includes(EN["sch_e_all"]!)); put("ekind", "nursery"); act("eadd"); assert.equal(ids().length, 17); assert.ok(!ids().includes("sch_exams") && ids("sch_exams").includes("sch_exams"), "the page that is open stays in the menu");
   const h = clean("sch_today"); assert.ok(h.includes('data-act="of:go:sch_exams"') && h.includes(EN["sch_e_has"]!)); assert.ok(v.draw("lynkschool", "sch_exams").includes("R1"), "nothing is closed"); act("eput:sch_exams"); assert.ok(ids().includes("sch_exams")); assert.ok(clean("sch_today").includes(EN["sch_e_out"]!)); who("tia"); assert.ok(clean("sch_today").includes(EN["sch_e_more"]!) && !clean("sch_today").includes(EN["sch_e_put"]!)); act("edrop:nursery"); assert.equal(S.note!.ok, false); who("ama"); act("edrop:nursery"); act("eout:sch_exams"); assert.equal(ids().length, 29); assert.equal(v.menuPages("lynkacc", "").length, v.pages("lynkacc").length);
 });
+test("LynkMotion: the Vehicles at work page, a tank that fell, a trailer, the walk to the back of a bus and a driver who pays in", () => {
+  const v = view(), clean = (): string => { const h = v.draw("lynkmotion_land", "dv_work"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; }, act = (a: string) => v.act(`of:dv:${a}`), type = (k: string, x: string) => v.input(`of:dv:aw:f:${k}`, x);
+  assert.match(clean(), /data-act="of:dv:sample"/); act("sample"); let h = clean();
+  assert.match(h, /Fell while it stood still/); assert.match(h, /Pulled by/); assert.match(h, /The seats are not checked yet/); assert.ok(!h.includes("K7P-24M\""), "the code is never shown, only its example");
+  const r = /of:dv:aw:read:(\w+)/.exec(h)![1]!; type(`back${r}`, "WRONG-1"); act(`aw:read:${r}`); assert.match(clean(), /This is not the code/);
+  type(`back${r}`, "K7P-24M"); act(`aw:read:${r}`); assert.ok(!clean().includes(`aw:read:${r}`));
+  const t = /of:dv:aw:off:(\w+)/.exec(clean())![1]!; act(`aw:off:${t}`); assert.ok(!/of:dv:aw:off:/.test(clean())); act("aw:couple"); assert.match(clean(), /of:dv:aw:off:/);
+  type("litres", "x"); act("aw:level"); assert.match(clean(), /Type the litres/);
+  const p = /of:dv:aw:cash:(\w+)/.exec(clean())![1]!; type(`cash${p}`, "20"); act(`aw:cash:${p}`); h = clean(); assert.match(h, /Left to pay/); assert.match(h, /Kept|kept|Saved|saved/);
+});

@@ -39,5 +39,14 @@
  "mdp_r_unsafe_place": "Unsafe place",
  "mdp_code": "Customer's code",
  "mdp_photo": "Photo of the parcel",
- "mdp_blocked": "You cannot start: the vehicle is marked unsafe."
+ "mdp_blocked": "You cannot start: the vehicle is marked unsafe.",
+ "mdp_b_title": "Check every seat",
+ "mdp_b_go": "Check the seats now",
+ "mdp_b_end": "End the round",
+ "mdp_b_open": "The seats are not checked yet",
+ "mdp_b_walk": "Walk to the back of the bus, look at every seat and type the code there.",
+ "mdp_b_code": "Code at the back",
+ "mdp_b_read": "I checked every seat",
+ "mdp_b_wrong": "This is not the code at the back of this bus.",
+ "mdp_b_done": "Every seat is checked. The round is closed."
 }
