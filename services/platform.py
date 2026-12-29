@@ -176,6 +176,8 @@ class Platform(_Base):
         from services.mail_flow import MailFlow
         s.mail_flow = MailFlow(s)                             # an email starts an automation, an automation prepares an email (mail/src/chats.ts)
         from services.assist_mail import MailDoors
+        from services.mail_figures import MailFigures
+        s.mail_figures = MailFigures(s)                       # how much came and left for LynkStat, and LynkGrow's limit for one email to many (mail/src/merge.ts)
         s.mail_doors = MailDoors(s)                           # a person's own mailbox for LynkAssist, after their own yes (mail/src/doors.ts)
         from services.mail_work import MailWork
         s.mail_work = MailWork(s)                             # an email becomes an order, an invoice, a booking, a ticket or a task (mail/src/works.ts)

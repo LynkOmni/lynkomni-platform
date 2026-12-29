@@ -71,6 +71,8 @@ class MailWork:
             return {"heard": True}
         if q.get("ask") == "chat":
             return s.p.mail_inbox.take(business, q)
+        if q.get("ask") == "room":
+            return s.p.mail_figures.room(business, q)
         if q.get("ask") == "ring":
             return s.p.mail_doors.ring(business, q)
         if q.get("ask") == "came":

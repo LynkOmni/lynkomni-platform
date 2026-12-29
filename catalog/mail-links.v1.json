@@ -113,7 +113,9 @@
   },
   "figures": {
    "what": "How much came, left and waits stands in the reports, in sums only",
-   "state": "due"
+   "state": "built",
+   "code": "services/mail_figures.py",
+   "test": "tests/test_mail_figures.py"
   },
   "open": {
    "what": "A number of LynkOmni in an email opens its record or its tracker",

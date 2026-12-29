@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "Добавлено счетов: {n}.",
   "acl_accounts_how": "Добавьте столько счетов, сколько нужно: вводите по одному в строку, добавляйте строки или вставляйте их из таблицы.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Свои поля — с тарифа Plus. Дата должна существовать, число должно быть числом, а деньги всегда в целых минимальных единицах.",
   "of_fig_cost_of_sales": "Себестоимость продаж",
   "of_fig_customers": "Клиенты",
+  "of_fig_emails_in": "Полученные письма",
+  "of_fig_emails_out": "Отправленные письма",
+  "of_fig_emails_waiting": "Письма, которые ждут ответа",
   "of_fig_expenses": "Расходы",
   "of_fig_invoices_open": "Открытые счета",
   "of_fig_invoices_paid": "Оплаченные счета",

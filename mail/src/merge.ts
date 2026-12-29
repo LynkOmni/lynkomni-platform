@@ -8,7 +8,7 @@ import { one, pieces, shape, type Row, type Sql } from "./store.js";
 import type { Letter } from "./letter.js";
 
 export interface Reader { address: string; name: string; /** What stands in the other columns, by their headings. */ more: Record<string, string> }
-export type Wrong = "address_wrong" | "twice" | "stopped" | "own";
+export type Wrong = "address_wrong" | "twice" | "stopped" | "own" | /** Had as many offers of this business as anybody gets in a week. */ "full";
 export interface Mass { id: string; at: number; who: string; subject: string; state: "going" | "done" | "ended"; all: number; sent: number; left: number; skipped: number; failed: number; answered: number; /** When the next ones go, while some are left. */ next: number }
 export const MASS_MOST = 5000, AT_ONCE = 20, PACE = 60_000;
 const need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
@@ -28,9 +28,9 @@ export function readersIn(rows: string[][]): { people: Reader[]; columns: string
   return { people: out, columns: from ? head.filter((_h, i) => i !== at.get("address")) : [] };
 }
 /** Sorts a list into who gets it and who doesn't, with the reason. */
-export function sift(l: Reader[], own: string[], stopped: Set<string>): { good: Reader[]; bad: { address: string; name: string; wrong: Wrong }[] } {
+export function sift(l: Reader[], own: string[], stopped: Set<string>, full: Set<string> = new Set()): { good: Reader[]; bad: { address: string; name: string; wrong: Wrong }[] } {
   const good: Reader[] = [], bad: { address: string; name: string; wrong: Wrong }[] = [], had = new Set<string>();
-  for (const r of l) { const a = plain(r.address), wrong: Wrong | "" = !a || !isAddress(a) ? "address_wrong" : had.has(a) ? "twice" : own.includes(a) ? "own" : stopped.has(a) ? "stopped" : ""; if (wrong) bad.push({ address: r.address, name: r.name, wrong }); else { had.add(a); good.push({ ...r, address: a }); } } return { good, bad };
+  for (const r of l) { const a = plain(r.address), wrong: Wrong | "" = !a || !isAddress(a) ? "address_wrong" : had.has(a) ? "twice" : own.includes(a) ? "own" : stopped.has(a) ? "stopped" : full.has(a) ? "full" : ""; if (wrong) bad.push({ address: r.address, name: r.name, wrong }); else { had.add(a); good.push({ ...r, address: a }); } } return { good, bad };
 }
 const SHAPE = [["CREATE TABLE masses (id TEXT PRIMARY KEY, at INTEGER NOT NULL, who TEXT NOT NULL, subject TEXT NOT NULL, state TEXT NOT NULL, per_day INTEGER, day INTEGER, month INTEGER, words TEXT NOT NULL, next INTEGER NOT NULL)", "CREATE TABLE mass_people (mass TEXT NOT NULL, n INTEGER NOT NULL, address TEXT NOT NULL, data TEXT NOT NULL, link TEXT NOT NULL UNIQUE, state TEXT NOT NULL, at INTEGER NOT NULL DEFAULT 0, family TEXT NOT NULL DEFAULT '', PRIMARY KEY (mass, n)) WITHOUT ROWID", "CREATE INDEX mass_family ON mass_people (family) WHERE family != ''", "CREATE INDEX mass_at ON mass_people (at) WHERE at > 0"]];
 export interface Limited { per_day: number | null; day: number | null; month: number | null }

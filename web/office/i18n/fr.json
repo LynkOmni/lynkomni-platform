@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Ajoutez vos propres champs dès Plus. Une date doit exister, un nombre doit être un nombre et l'argent est toujours en unités entières.",
   "of_fig_cost_of_sales": "Coût des ventes",
   "of_fig_customers": "Clients",
+  "of_fig_emails_in": "E-mails reçus",
+  "of_fig_emails_out": "E-mails envoyés",
+  "of_fig_emails_waiting": "E-mails en attente de réponse",
   "of_fig_expenses": "Dépenses",
   "of_fig_invoices_open": "Factures ouvertes",
   "of_fig_invoices_paid": "Factures payées",

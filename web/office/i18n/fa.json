@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "از Plus فیلدهای خودتان را اضافه کنید. تاریخ باید وجود داشته باشد، عدد باید عدد باشد و پول همیشه به واحد کامل کوچک است.",
   "of_fig_cost_of_sales": "بهای تمام‌شدهٔ فروش",
   "of_fig_customers": "مشتریان",
+  "of_fig_emails_in": "ایمیل‌های رسیده",
+  "of_fig_emails_out": "ایمیل‌های فرستاده‌شده",
+  "of_fig_emails_waiting": "ایمیل‌های در انتظار پاسخ",
   "of_fig_expenses": "هزینه‌ها",
   "of_fig_invoices_open": "فاکتورهای باز",
   "of_fig_invoices_paid": "فاکتورهای پرداخت‌شده",

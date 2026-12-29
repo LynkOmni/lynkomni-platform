@@ -35,7 +35,7 @@ class Analytics:
         return {"sales": st["income"], "refunds": refunds, "cost_of_sales": st["cost_of_sales"], "expenses": st["expenses"],
                 "orders": len(inv), "customers": len(recs), "invoices_paid": sum(1 for v in inv if v["state"] == "paid"),
                 "invoices_open": sum(1 for v in inv if v["state"] in ("issued", "part_paid", "overdue")),
-                "new_customers": 0, "visits": 0, "staff_hours": 0, "stock_value": st["current_assets"] - st["cash"]}
+                "new_customers": 0, "visits": 0, "staff_hours": 0, "stock_value": st["current_assets"] - st["cash"], **s.p.mail_figures.figures(m)}
 
     # ---- groups over time and what if ------------------------------------------------------------------------------------------
     def cohorts(s, m):
@@ -57,7 +57,10 @@ class Analytics:
         r = s.measures.get(f"{m}|{name}")
         if not r:
             raise KeyError(name)
-        return S.evaluate(r["expr"], s.figures(m))
+        f = s.figures(m)
+        if any(n in ("emails_in", "emails_out", "emails_waiting") and n not in f for n in S.measure_names(r["expr"])):
+            return None                                               # the mail isn't joined or didn't answer: nothing, never a zero
+        return S.evaluate(r["expr"], f)
 
     # ---- see only your part ----------------------------------------------------------------------------------------------------
     def set_scope(s, m, role, rule):

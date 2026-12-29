@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "从 Plus 起可添加自定义字段。日期必须真实存在，数字必须是数字，金额始终以最小单位的整数表示。",
   "of_fig_cost_of_sales": "销售成本",
   "of_fig_customers": "客户",
+  "of_fig_emails_in": "收到的邮件",
+  "of_fig_emails_out": "发出的邮件",
+  "of_fig_emails_waiting": "等待回复的邮件",
   "of_fig_expenses": "费用",
   "of_fig_invoices_open": "未结发票",
   "of_fig_invoices_paid": "已付发票",

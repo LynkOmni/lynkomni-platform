@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Ongeza sehemu zako mwenyewe kuanzia Plus. Tarehe lazima iwepo, namba lazima iwe namba na pesa daima ni vipimo vidogo kamili.",
   "of_fig_cost_of_sales": "Gharama ya mauzo",
   "of_fig_customers": "Wateja",
+  "of_fig_emails_in": "Barua pepe zilizoingia",
+  "of_fig_emails_out": "Barua pepe zilizotumwa",
+  "of_fig_emails_waiting": "Barua pepe zinazosubiri jibu",
   "of_fig_expenses": "Matumizi",
   "of_fig_invoices_open": "Ankara zilizo wazi",
   "of_fig_invoices_paid": "Ankara zilizolipwa",

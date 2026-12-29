@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "เพิ่ม {n} บัญชีแล้ว",
   "acl_accounts_how": "เพิ่มบัญชีได้มากเท่าที่ต้องการ: พิมพ์บรรทัดละหนึ่งบัญชี เพิ่มแถว หรือวางจากสเปรดชีต",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "เพิ่มช่องของคุณเองได้ตั้งแต่ Plus วันที่ต้องมีจริง ตัวเลขต้องเป็นตัวเลข และเงินเป็นหน่วยย่อยเต็มเสมอ",
   "of_fig_cost_of_sales": "ต้นทุนขาย",
   "of_fig_customers": "ลูกค้า",
+  "of_fig_emails_in": "อีเมลที่เข้ามา",
+  "of_fig_emails_out": "อีเมลที่ส่งออก",
+  "of_fig_emails_waiting": "อีเมลที่รอคำตอบ",
   "of_fig_expenses": "ค่าใช้จ่าย",
   "of_fig_invoices_open": "ใบแจ้งหนี้ที่ค้าง",
   "of_fig_invoices_paid": "ใบแจ้งหนี้ที่ชำระแล้ว",

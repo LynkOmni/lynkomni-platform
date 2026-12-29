@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Plus부터 나만의 필드를 추가할 수 있습니다. 날짜는 실제로 있어야 하고, 숫자는 숫자여야 하며, 금액은 항상 최소 단위의 정수입니다.",
   "of_fig_cost_of_sales": "매출원가",
   "of_fig_customers": "고객",
+  "of_fig_emails_in": "받은 이메일",
+  "of_fig_emails_out": "보낸 이메일",
+  "of_fig_emails_waiting": "답장을 기다리는 이메일",
   "of_fig_expenses": "비용",
   "of_fig_invoices_open": "미결 청구서",
   "of_fig_invoices_paid": "결제된 송장",

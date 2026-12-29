@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Własne pola od planu Plus. Data musi istnieć, liczba musi być liczbą, a pieniądze są zawsze w całych najmniejszych jednostkach.",
   "of_fig_cost_of_sales": "Koszt sprzedaży",
   "of_fig_customers": "Klienci",
+  "of_fig_emails_in": "Otrzymane e-maile",
+  "of_fig_emails_out": "Wysłane e-maile",
+  "of_fig_emails_waiting": "E-maile czekające na odpowiedź",
   "of_fig_expenses": "Wydatki",
   "of_fig_invoices_open": "Otwarte faktury",
   "of_fig_invoices_paid": "Opłacone faktury",

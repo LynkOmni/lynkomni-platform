@@ -2223,6 +2223,26 @@
    "build_section": 11
   },
   {
+   "id": "stat-mail-figures",
+   "from": "mail",
+   "to": "lynkstat",
+   "what": "How many emails came, left and still wait for an answer, as three numbers for the whole business, never a mailbox, a person or an address",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 11
+  },
+  {
+   "id": "grow-mail-merge",
+   "from": "mail",
+   "to": "lynkgrow",
+   "what": "One email to many counts in the limit of offers a customer gets in a week, whichever service sent them; kept is only a digest of the address and the day, for a week",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 11
+  },
+  {
    "id": "crm-mail-known",
    "from": "lynkcrm",
    "to": "mail",

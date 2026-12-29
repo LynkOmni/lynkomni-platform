@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Aggiunga campi suoi da Plus. Una data deve esistere, un numero deve essere un numero e il denaro è sempre in unità intere.",
   "of_fig_cost_of_sales": "Costo del venduto",
   "of_fig_customers": "Clienti",
+  "of_fig_emails_in": "Email arrivate",
+  "of_fig_emails_out": "Email inviate",
+  "of_fig_emails_waiting": "Email in attesa di risposta",
   "of_fig_expenses": "Spese",
   "of_fig_invoices_open": "Fatture aperte",
   "of_fig_invoices_paid": "Fatture pagate",

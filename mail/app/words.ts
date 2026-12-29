@@ -326,7 +326,7 @@ export const EN = {
   ma_not: "{n} don't get it",
   ma_w_address_wrong: "Not a full address",
   ma_w_twice: "Twice in the list",
-  ma_w_stopped: "Asked not to get these emails",
+  ma_w_stopped: "Asked not to get these emails", ma_w_full: "Had enough offers from you this week",
   ma_w_own: "One of your own addresses",
   ma_stop: "Stop these emails",
   ma_why: "You get this because {x} has your address.",

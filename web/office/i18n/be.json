@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "Дададзена рахункаў: {n}.",
   "acl_accounts_how": "Дадайце колькі трэба рахункаў: увядзіце кожны ў радок, дадайце радкі або ўстаўце іх з электроннай табліцы.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Дадавайце ўласныя палі з Плюс. Дата павінна існаваць, лік павінен быць лікам, а грошы заўсёды ў цэлых найменшых адзінках.",
   "of_fig_cost_of_sales": "Сабекошт продажаў",
   "of_fig_customers": "Кліенты",
+  "of_fig_emails_in": "Атрыманыя лісты",
+  "of_fig_emails_out": "Адпраўленыя лісты",
+  "of_fig_emails_waiting": "Лісты, што чакаюць адказу",
   "of_fig_expenses": "Выдаткі",
   "of_fig_invoices_open": "Адкрытыя рахункі",
   "of_fig_invoices_paid": "Аплачаныя рахункі",

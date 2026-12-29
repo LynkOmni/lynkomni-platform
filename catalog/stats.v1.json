@@ -11,7 +11,7 @@
  "measures": {
   "ops": ["+", "-", "*", "/"],
   "max_terms": 20,
-  "figures": ["sales", "refunds", "cost_of_sales", "expenses", "orders", "customers", "new_customers", "visits", "staff_hours", "invoices_paid", "invoices_open", "stock_value"],
+  "figures": ["sales", "refunds", "cost_of_sales", "expenses", "orders", "customers", "new_customers", "visits", "staff_hours", "invoices_paid", "invoices_open", "stock_value", "emails_in", "emails_out", "emails_waiting"],
   "rule": "An owner builds a measure from existing figures and whole numbers with + - * / and brackets, without code; division rounds half away from zero; a measure that divides by zero, or whose result is too large for every device to hold exactly, shows nothing, never a made-up number."
  },
  "scope": {"rule": "See only your part: a branch manager sees only that branch's figures; the rule is set once per role and applies to every chart, export and question."},

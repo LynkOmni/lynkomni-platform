@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Thêm trường riêng từ gói Plus. Ngày phải có thật, số phải là số và tiền luôn là đơn vị nhỏ nhất nguyên.",
   "of_fig_cost_of_sales": "Giá vốn hàng bán",
   "of_fig_customers": "Khách hàng",
+  "of_fig_emails_in": "Email đã đến",
+  "of_fig_emails_out": "Email đã gửi",
+  "of_fig_emails_waiting": "Email đang chờ trả lời",
   "of_fig_expenses": "Chi phí",
   "of_fig_invoices_open": "Hóa đơn chưa thanh toán",
   "of_fig_invoices_paid": "Hóa đơn đã trả",

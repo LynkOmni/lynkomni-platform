@@ -255,7 +255,7 @@ export class PostRoom {
       }
       case "mass": {
         await this.sameStops(c);                                                     // whoever stopped in another service of the business gets nothing here either
-        const id = String(d["id"]), next = await box.massNext(id), stopped = new Set(await co.stopped(next.map((g) => g.reader.address))), go = next.filter((g) => !stopped.has(g.reader.address)), links: { n: number; link: string }[] = [];
+        const id = String(d["id"]), next = await box.massNext(id), stopped = new Set(await co.stopped(next.map((g) => g.reader.address))), h = next.length && (!this.w.has || await this.w.has(c, "lynkomni_links")) ? await this.w.work?.(c) ?? null : null; if (h?.room) for (const a of await h.room({ company: c, addresses: [...new Set(next.map((g) => plain(g.reader.address)))].filter((a) => !stopped.has(a)), key: (await sha256Hex(utf8(`${c}.${me.id}.${id}`))).slice(0, 40) })) for (const g of next) if (plain(g.reader.address) === a) stopped.add(g.reader.address); const go = next.filter((g) => !stopped.has(g.reader.address)), links: { n: number; link: string }[] = [];
         const home = await this.home(c); for (const g of go) { await this.w.registry().putLink(g.link, `${c}/${me.id}`, now + 2 * 365 * 86_400_000, now); links.push({ n: g.n, link: `${home}/api/stop?l=${g.link}` }); }
         await box.massGo(id, Number(d["step"]), { go: links, stopped: next.filter((g) => stopped.has(g.reader.address)).map((g) => g.n) }, { mine: [me.address, ...await co.addressesOf(me.id)], free: (await co.domains()).map((x) => x.name), now }); return [];
       }
