@@ -70,6 +70,11 @@ def problems(r):
 
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
+    fi = r.get("finder", {})
+    if fi.get("states") != ["waiting", "answered", "declined", "expired"] or not all(isinstance(fi.get(k), int) and fi[k] > 0 for k in ("about_most", "items_most", "countries_most", "open_asks_most", "answer_days", "results_most")):
+        out.append("the finder needs its four states and its whole limits")
+    if any(fi.get(k) not in po.get("roles", {}).get("supplier_admin", []) for k in ("writes", "answers")) or fi.get("writes") in po.get("roles", {}).get("bidder", []):
+        out.append("only a supplier admin writes the profile buyers see")
     if floats(r):
         out.append("no decimals in the register")
     return out

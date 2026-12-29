@@ -15,13 +15,15 @@ import type { CertKind, LiveSourcing, RegCheck, SrcDetail } from "./sourcelive.j
 import { suSentWhat, suSupplierHtml } from "./supplierpage.js";
 import { frSupplierAct, frSupplierHtml } from "./fairpage.js";
 import type { FrView } from "./fairview.js";
+import { LiveFinder } from "./supfind.js";
+import { fiStateWord, fiSupplierHtml } from "./supfindpage.js";
 import { SOURCING } from "./sourcing.generated.js";
 import { noticeHtml } from "./errorbox.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface SaCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; src: () => LiveSourcing; sampleSourcing: () => void; fair?: () => FrView }
-export const SA_PAGES = ["st_portal", "st_portal_supplier"] as const;
+export interface SaCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; src: () => LiveSourcing; sampleSourcing: () => void; fair?: () => FrView; business?: () => string }
+export const SA_PAGES = ["st_portal", "st_portal_supplier", "st_find"] as const;
 const saEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The business's own people on these pages (the same team as LynkStock's other pages); a person's name is never translated. */
 const SA_STAFF: readonly { id: string; name: string }[] = [{ id: "u-owner", name: "of_role_owner" }, { id: "u-jean", name: "of_sample_staff_2" }, { id: "u-amina", name: "of_sample_staff_1" }];
@@ -37,6 +39,10 @@ export class SaView {
   /** Minutes the labelled sample moved its own clock on, so a sample auction can be tried from start to end. */
   shift = 0;
   private part = new SkSupplierPart();
+  private FD: LiveFinder | null = null; private fdOf: LiveSupplierPortal | null = null;
+  /** The supplier finder over the same portal: who may write and answer is the portal's own rule. */
+  get D(): LiveFinder { const X = this.X; if (!this.FD || this.fdOf !== X) { this.FD = new LiveFinder(X, () => this.c.today); this.fdOf = X; } return this.FD; }
+  private get me(): string { return this.c.business?.() || this.t("sa_our_business"); }
   /** A change of a supplier's own details waits for the shared step-up card (payout_change): the host shows it and calls passed(). */
   pending: (() => void) | null = null;
   passed(): void { const go = this.pending; this.pending = null; go?.(); }
@@ -88,6 +94,7 @@ export class SaView {
   draw(page: string): string {
     const S = this.c.src();
     if (!S.regs.length) return `${this.top(page, `sa_rule_${page}`)}<div class="of-empty"><p>${saEsc(this.t("sa_no_suppliers"))}</p><p class="note">${saEsc(this.t("sa_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
+    if (page === "st_find") return this.findPage();
     return page === "st_portal_supplier" ? this.supplierPage() : this.adminPage();
   }
   private adminPage(): string {
@@ -101,7 +108,7 @@ export class SaView {
       `<span class="acl-acts">${this.btn(`accept:${s.id}`, "sa_accept", "primary")}${this.btn(`turndown:${s.id}`, "sa_turn_down")}</span>`]);
     const why = waiting.length ? `<div class="acl-form">${this.field("saWhy", "why", "sa_f_why", this.t("sa_hint_why"))}</div>` : "";
     const conf = X.confirmations().map((c) => [`<span dir="ltr">${saEsc(c.release)}</span>`, saEsc(this.rname(c.reg)), saEsc(c.shipBy), saEsc(S.releases.find((r) => r.id === c.release)?.due ?? ""), `<strong>${saEsc(this.t(c.late ? "su_late" : "sa_on_time"))}</strong>`]);
-    const log = [...X.log].reverse().slice(0, 20).map((l) => [saEsc(l.day), saEsc(this.whoName(l.person)), saEsc(l.reg ? this.rname(l.reg) : ""), saEsc(this.t(l.what === "detail" ? "su_det_title" : `sa_did_${l.what}`)), `<span dir="ltr">${saEsc(this.acct(l.ref))}</span>`, `<strong>${saEsc(this.t(l.ok ? "sa_allowed" : "sa_refused"))}</strong>`]);
+    const log = [...X.log].reverse().slice(0, 20).map((l) => [saEsc(l.day), saEsc(this.whoName(l.person)), saEsc(l.reg ? this.rname(l.reg) : ""), saEsc(this.t(l.what === "detail" ? "su_det_title" : l.what === "profile" ? "su_find_title" : l.what === "answer" ? "fr_answer" : `sa_did_${l.what}`)), `<span dir="ltr">${saEsc(this.acct(l.ref))}</span>`, `<strong>${saEsc(this.t(l.ok ? "sa_allowed" : "sa_refused"))}</strong>`]);
     return `${this.top("st_portal", "sa_rule_st_portal")}
       ${this.section("sa_people", (people.length ? this.table(["su_col_account", "sa_col_supplier", "su_col_role", "su_col_state", "sa_col_action"], people) : this.none()) + invite, "sa_people_rule")}
       ${this.section("sa_waiting", (waiting.length ? this.table(["su_col_day", "sa_col_supplier", "su_col_what", "sa_col_ref", "sa_col_action"], waiting) : this.none()) + why, "sa_waiting_rule")}
@@ -115,7 +122,36 @@ export class SaView {
     if (!me) return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}${this.none()}`;
     this.supplier = me.id;
     const v = X.view(me.id, me.reg);
-    return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}<div class="of-col">${suSupplierHtml("invitations" in v ? (v as SuView) : null, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.sf)}${this.c.fair ? frSupplierHtml(this.c.fair().fair.forSupplier(me.reg), { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.c.fair().sf) : ""}${this.partHtml(me.id, me.reg, me.role)}</div>`;
+    return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}<div class="of-col">${suSupplierHtml("invitations" in v ? (v as SuView) : null, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.sf)}${this.c.fair ? frSupplierHtml(this.c.fair().fair.forSupplier(me.reg), { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.c.fair().sf) : ""}${fiSupplierHtml(this.D.forSupplier(me.id, me.reg), { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.sf)}${this.partHtml(me.id, me.reg, me.role)}</div>`;
+  }
+
+  private findPage(): string {
+    const D = this.D, t = this.t, f = this.f, found = D.find(f["fw"] ?? "", f["fc"] ?? "");
+    const search = `<div class="acl-form">${this.field("saFw", "fw", "cw_f_need", t("su_find_items_eg"))}${this.field("saFc", "fc", "bu_f_country", "GB")}</div><div class="acl-acts">${this.btn("find:go", "sk_find_go", "primary")}</div>`;
+    const cards = found.map((p) => `<div class="of-form"><h3>${saEsc(p.name)}</h3><p>${saEsc(p.about)}</p><p class="note">${saEsc(p.items.join(", "))} · <bdi>${saEsc(p.countries.join(", "))}</bdi></p>${f["fr"] === p.reg
+      ? `<div class="acl-form">${this.field("saFwhat", "fwhat", "cw_f_need", t("su_find_items_eg"))}${this.field("saFqty", "fqty", "su_col_qty", "500")}${this.field("saFday", "fday", "sk_f_needed", fromDayNumber(dayNumber(this.c.today) + 21), "numeric")}</div><div class="acl-acts">${this.btn("find:send", "su_send", "primary")}</div>`
+      : `<div class="acl-acts">${this.btn(`find:ask:${p.reg}`, "sa_ask_price")}${this.btn(`find:report:${p.reg}`, "mk_report")}</div>`}</div>`).join("");
+    const asked = D.asked(this.me).map((a) => [saEsc(a.day), saEsc(this.rname(a.reg)), saEsc(`${a.what} · ${a.qty}`), `<bdi>${saEsc(a.needed)}</bdi>`, `<strong>${saEsc(fiStateWord(t, a.state, a.answer))}</strong>`]);
+    return `${this.top("st_find", "sa_rule_st_find")}<section class="of-form">${search}</section>${cards || `<p class="note">${saEsc(t("of_no_match"))}</p>`}
+      ${this.section("sa_asked", asked.length ? this.table(["su_col_day", "sa_col_supplier", "su_col_what", "sk_f_needed", "su_col_state"], asked) : this.none())}`;
+  }
+  private findAct(p: string[]): boolean {
+    const [k = "", v = ""] = p, D = this.D, f = this.f;
+    if (k === "ask") { f["fr"] = v; f["fwhat"] = f["fw"] ?? ""; }
+    else if (k === "send") { if (this.say(D.ask(this.me, f["fr"] ?? "", { what: f["fwhat"] ?? "", qty: f["fqty"] ?? "", needed: (f["fday"] ?? "").trim() }), "sa_ok_asked")) for (const x of ["fr", "fwhat", "fqty", "fday"]) delete f[x]; }
+    else if (k === "report") this.say(D.report(this.who, v), "sa_ok_reported");
+    else return k === "go";
+    return true;
+  }
+  /** The supplier's side of the finder, on the preview. */
+  private supplierFind(p: string[], person: string, reg: string): boolean {
+    const [k = "", v = ""] = p, D = this.D, b = this.sf, was = D.forSupplier(person, reg)?.profile;
+    if (k === "show") this.say(D.show(person, reg, { about: b["findabout"] ?? was?.about ?? "", items: b["finditems"] ?? was?.items.join(", ") ?? "", countries: b["findcountries"] ?? was?.countries.join(", ") ?? "" }), "su_find_on");
+    else if (k === "hide") this.say(D.hide(person, reg), "su_find_off");
+    else if (k === "answer") { if (this.say(D.answer(person, v, b[`findans:${v}`] ?? ""), "sa_ok_answered")) delete b[`findans:${v}`]; }
+    else if (k === "no") this.say(D.answer(person, v, null), "sa_ok_answered");
+    else return false;
+    return true;
   }
 
   private partHtml(person: string, reg: string, role: SuRole): string {
@@ -140,6 +176,10 @@ export class SaView {
     // A new release order on the awarded agreement, confirmed by its supplier two days after its due day.
     const ag = s1 ? S.agreements.find((a) => a.reg === s1.id && S.inForce(a)) : undefined;
     if (ag && s1 && this.supplier) { const r = S.release(ag.id, [{ sku: ag.lines[0]!.sku, qty: 20_000 }], ahead(7), "u-amina"); if (r.ok) X.confirmRelease(this.supplier, s1.id, r.id!, ahead(9)); }
+    // Two suppliers let buyers find them; one question waits for the supplier's answer.
+    const D = this.D, near = this.t("su_find_items_eg");
+    if (lena && reg) { D.show(lena, reg, { about: this.t("su_find_about_eg"), items: near, countries: "GB, FR" }); D.ask(this.me, reg, { what: near.split(/[,،、，]/)[0]!, qty: "500", needed: ahead(21) }); }
+    if (s1 && this.supplier) { D.show(this.supplier, s1.id, { about: this.t("su_find_about_eg"), items: near, countries: "GB, DE" }); D.ask(this.me, s1.id, { what: near.split(/[,،、，]/)[0]!, qty: "200", needed: ahead(14) }); }
     this.sampleOn = true;
   }
 
@@ -154,6 +194,7 @@ export class SaView {
     else if (k === "remove") this.say(X.setRole(this.who, v, "removed"), "sa_ok_removed");
     else if (k === "accept") this.say(X.decide(this.who, v, true), "sa_ok_accepted");
     else if (k === "turndown") { if (this.say(X.decide(this.who, v, false, f["why"] ?? ""), "sa_ok_turned_down")) f["why"] = ""; }
+    else if (k === "find") return this.findAct(parts.slice(3));
     else if (k === "s") return this.supplierAct(parts.slice(3));
     else return false;
     return true;
@@ -175,6 +216,7 @@ export class SaView {
       else this.say(X.bid(me.id, me.reg, v, prices, b[`bidnote:${v}`] ?? ""), "su_ok_bid");
     } else if (k === "confirm") this.say(X.confirmRelease(me.id, me.reg, v, (b[`ship:${v}`] ?? "").trim()), "su_ok_confirmed");
     else if (k === "invite") { if (this.say(X.invite(me.id, (b["acct"] ?? "").trim(), me.reg, (b["role"] || "bidder") as SuRole), "sa_ok_invited")) b["acct"] = ""; }
+    else if (k === "find") return this.supplierFind(p.slice(1), me.id, me.reg);
     else if (k === "fr" && this.c.fair) {
       const F = this.c.fair(), may = X.allowed(me.id, me.reg, "documents", "evidence", v), r = may.ok ? frSupplierAct(F.fair, me.reg, me.id, p.slice(1), F.sf) : { ...may, word: "" }; if (!r) return false;
       this.note = r.ok ? { ok: true, text: this.t(r.word) } : { ok: false, text: this.t(r.why ?? "su_why_state") };

@@ -63,6 +63,8 @@ import type { suSupplierHtml } from "../../../ts/src/supplierpage.js";
 import type { skSupplierHtml, skTyped } from "../../../ts/src/supacctpage.js";
 import type { AcSupplierView } from "../../../ts/src/supacclive.js";
 import type { frSupplierHtml } from "../../../ts/src/fairpage.js";
+import type { fiSupplierHtml } from "../../../ts/src/supfindpage.js";
+import type { FiSupplier } from "../../../ts/src/supfind.js";
 import type { FrSupplierView } from "../../../ts/src/fairlive.js";
 import type { SU_SAMPLE } from "../../../ts/src/supsample.generated.js";
 import type { SuView } from "../../../ts/src/supportal.js";
@@ -1026,7 +1028,7 @@ function page(): string {
     case "buyers": { const SU_S = late<typeof SU_SAMPLE>("SU_SAMPLE");   // LynkStock's supplier portal: the businesses you supply (catalog/sourcing.v1.json portal; ts/src/supplierpage.ts)
       const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
       const note = S.suNote ? noticeHtml(t, { level: "info", text: t(S.suNote) }) : "";
-      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}<div class="of-col">${late<typeof suSupplierHtml>("suSupplierHtml")(SU_S.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, S.suF)}${late<typeof frSupplierHtml>("frSupplierHtml")(SU_S.fair as unknown as FrSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, S.suF)}${late<typeof skSupplierHtml>("skSupplierHtml")(SU_S.account as unknown as AcSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, SU_S.view.currency, S.suAcct)}</div></div>`;
+      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}<div class="of-col">${late<typeof suSupplierHtml>("suSupplierHtml")(SU_S.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, S.suF)}${late<typeof frSupplierHtml>("frSupplierHtml")(SU_S.fair as unknown as FrSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, S.suF)}${late<typeof fiSupplierHtml>("fiSupplierHtml")(SU_S.find as unknown as FiSupplier, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, S.suF)}${late<typeof skSupplierHtml>("skSupplierHtml")(SU_S.account as unknown as AcSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, SU_S.view.currency, S.suAcct)}</div></div>`;
     }
     case "payslips": return `${pageTitle("payslips")}<div class="card">${rows([kv(esc(t("payslip_line", { period: "2026-10", employer: t("client_pharmacy") })), "LODOC-9001-0044-2814", `<button class="secondary" data-act="open:payslip">${esc(t("switch_to"))}</button>`)])}<p class="muted">${esc(t("payslips_empty"))}</p></div>`;
     case "payments": {

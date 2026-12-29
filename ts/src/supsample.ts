@@ -7,9 +7,11 @@ import { LiveSupplierPortal } from "./supportal.js";
 import type { SuView } from "./supportal.js";
 import { LiveSupplierAccount } from "./supacclive.js";
 import type { AcSupplierView } from "./supacclive.js";
+import { LiveFinder } from "./supfind.js";
+import type { FiSupplier } from "./supfind.js";
 import { FAIR, LiveFair, type FrSupplierView } from "./fairlive.js";
 
-export function suSample(): { today: string; role: "supplier_admin"; view: SuView; account: AcSupplierView; fair: FrSupplierView } {
+export function suSample(): { today: string; role: "supplier_admin"; view: SuView; account: AcSupplierView; fair: FrSupplierView; find: FiSupplier } {
   const clock = { day: "2026-11-02" }, today = (): string => clock.day;
   const S = new LiveSourcing(today); S.people = [{ id: "u-owner", role: "owner" }, { id: "u-buyer", role: "manager" }, { id: "u-staff", role: "staff" }]; S.screening = new SandboxScreening();
   const IBAN = "GB33 BUKB 2020 1555 5555 55", co = (name: string, tax: string) => ({ name, legal_name: `${name} Ltd`, tax_id: tax, country: "GB", currency: "GBP", terms: 30, bank: { iban: IBAN, holder: `${name} Ltd` }, categories: ["packaging"] });
@@ -41,5 +43,8 @@ export function suSample(): { today: string; role: "supplier_admin"; view: SuVie
   // The questions about people and planet: answered in part, one with a plan.
   const F = new LiveFair(S); F.ask(reg, "u-buyer"); for (const { id } of FAIR.questions) if (id !== "energy" && id !== "water") F.answer(reg, id, { answer: id === "waste" ? "no" : "yes", ref: id === "waste" ? "" : "LODOC-2001-0001-5003" }, me);
   F.plan(reg, "waste", "Separate cardboard and film", "2027-02-01", "u-buyer");
-  return { today: clock.day, role: "supplier_admin", view: P.view(me, reg) as SuView, account: A.viewFor(me, reg) as AcSupplierView, fair: F.forSupplier(reg) };
+  // Buyers can find it: its profile, one question waiting and one answered.
+  const D = new LiveFinder(P, today); D.show(me, reg, { about: "Boxes and packing for shops", items: "Boxes, Tape", countries: "GB, FR" });
+  D.answer(me, D.ask("Contoso", reg, { what: "Boxes 40 cm", qty: "5000", needed: "2027-01-15" }).id!, "Yes, 0.85 GBP each, ready in 5 days"); D.ask("Adventure Works", reg, { what: "Tape 50 mm", qty: "200", needed: "2026-12-20" });
+  return { today: clock.day, role: "supplier_admin", view: P.view(me, reg) as SuView, account: A.viewFor(me, reg) as AcSupplierView, fair: F.forSupplier(reg), find: D.forSupplier(me, reg)! };
 }

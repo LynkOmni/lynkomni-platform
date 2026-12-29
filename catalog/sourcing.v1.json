@@ -308,5 +308,22 @@
   "valid_months": 12,
   "warn_days": 30,
   "plan_days_max": 365
+ },
+ "finder": {
+  "rule": "Suppliers who choose to be found (LynkStock's leaders gap profile_discovery). A supplier admin writes what the company does, what it supplies and the countries it delivers to, and shows or hides it at any time; hidden is the default. Nothing else about the supplier is ever shown: no bank details, prices, orders, scores or customers. A text with an email address or a phone number is refused, so everyone writes through LynkStock. Results are ordered by how many of the buyer's words match, then by name, never by money. LynkOmni does not check what a supplier says about itself and says so. A buyer asks for a price for one thing at a time; the supplier answers once, in words, or says it cannot; a question closes by itself after its days. Only the two sides see it. A report never hides a profile by itself: a person at LynkOmni decides.",
+  "about_most": 300,
+  "items_most": 20,
+  "countries_most": 60,
+  "open_asks_most": 10,
+  "answer_days": 14,
+  "results_most": 20,
+  "states": [
+   "waiting",
+   "answered",
+   "declined",
+   "expired"
+  ],
+  "writes": "register",
+  "answers": "bid"
  }
 }
