@@ -17,6 +17,8 @@ def problems(r):
     if r["extras"]["back_s"] < 0 or r["later"]["before_s"] <= 0: out.append("an extra comes back, and a later payment is due before free cancelling ends")
     if r["flex"][0] != 0 or r["score_min"] < 5: out.append("the days asked for come first, and nothing is shown from fewer than 5 answers")
     if "pay" in r["sorts"] or "paid" in r["sorts"]: out.append("nobody can pay to come first")
+    if set(r["leave_early"]["keeps"]) != set(r["cancel"]) or r["wrong"]["answer_s"] <= 0 or not 0 < r["groups"]["first_bp"] < 10000: out.append("leaving early, a problem and a group need their whole rule")
+    if r["groups"]["from_rooms"] != r["party"]["rooms_max"] + 1 or r["day_use"]["from"] >= r["day_use"]["to"]: out.append("a group begins where an ordinary booking ends, and a day ends after it begins")
     return out
 
 

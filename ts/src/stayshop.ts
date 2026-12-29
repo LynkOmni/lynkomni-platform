@@ -20,7 +20,7 @@ export interface StSaid { as: StAs; t: number; score: number; good: string; bad:
 export interface StHouse {
   id: string; place: string; name: string; kind: StKind; stars: number; city: string; area: string; at: readonly [number, number]; middle_m: number; about: string; has: readonly StHas[]; checked: boolean;
   rules: { enter: number; leave: number; children: boolean; pets: boolean; smoking: boolean; parties: boolean; quiet: readonly [number, number] | null; deposit: number; cards: boolean };
-  score: { n: number; tenths: number; parts: Readonly<Record<StPart, number>> } | null; said: readonly StSaid[]; near: readonly { name: string; m: number }[]; rooms: StRoom[]; rates: StRate[]; extras: readonly StExtra[]; asks: readonly { q: string; a: string }[]; pics: readonly string[];
+  score: { n: number; tenths: number; parts: Readonly<Record<StPart, number>> } | null; said: readonly StSaid[]; near: readonly { name: string; m: number }[]; rooms: StRoom[]; rates: StRate[]; extras: readonly StExtra[]; asks: readonly { q: string; a: string }[]; pics: readonly string[]; /** What the house takes off for a guest who slept there before, in hundredths of a percent. */ regular_bp?: number;
 }
 export interface StAsk { date: string; nights: number; rooms: number; adults: number; /** Ages of the children. */ young: readonly number[]; pets: boolean }
 export interface StGroup { guests: number; young: number[] }
@@ -76,6 +76,9 @@ export class LiveStays {
   quote(rate: string, a: Pick<StAsk, "date" | "nights">, g: StGroup): BkQuote | string {
     const x = this.rate(rate); if (!x) return "no_room"; if (!stFits(x.room, g)) return "too_small"; if (g.young.length && !x.h.rules.children) return "no_children"; if (!stWhole(a.nights) || a.nights < 1 || a.nights > SY.nights_max) return "nights"; const ask = this.to(a, g); return this.B.can(x.r.service, ask) ?? this.B.quote(x.r.service, ask);
   }
+  /** The house's own price for a guest who slept there before; it stands beside no other code. */
+  regular(h: StHouse, payer: string, total: number): { ref: string; amount: number } | null { const bp = h.regular_bp ?? 0; return bp && (this.regulars.get(h.id)?.has(payer) || this.orders.some((o) => o.house === h.id && o.payer === payer && o.state === "booked" && this.bookings(o).every((b) => b.state === "checked_in" && b.to <= this.B.now()))) ? { ref: "regular", amount: Math.floor((total * bp) / 10_000) } : null; }
+  regulars = new Map<string, Set<string>>();
   /** How many rooms of a kind are free for all of the nights: the true number. */
   left(h: StHouse, room: string, a: Pick<StAsk, "date" | "nights">): number { const r = h.rooms.find((x) => x.id === room), s = this.B.place(h.place); if (!r || !s) return 0; const from = bkAt(a.date, h.rules.enter, s.zone), to = bkAt(bkDay(a.date, a.nights), h.rules.leave, s.zone); return r.units.filter((u) => this.B.unitFree(this.B.unit(u)!, from, to)).length; }
   /** The cheapest rooms of one house for this party, each group in one room, or null. */
@@ -123,15 +126,15 @@ export class LiveStays {
   bookings(o: StOrder): Bk[] { return o.rooms.map((r) => this.B.get(r.booking)!); }
   lines(o: Pick<StOrder, "extras" | "cover" | "off">, quotes: readonly BkQuote[]): StLine[] {
     const by = new Map<string, StLine>(), put = (what: StLine["what"], tag: string, n: number, amount: number): void => { const x = by.get(`${what}|${tag}`); if (x) { x.n += n; x.amount += amount; } else by.set(`${what}|${tag}`, { what, tag, n, amount }); };
-    for (const q of quotes) for (const l of q.lines) if (l.what === "tax") put(l.tag.startsWith("meal:") ? "meal" : "tax", l.tag.replace("meal:", ""), l.n, l.amount); else put("rooms", "", l.what === "night" ? 1 : 0, l.amount); for (const e of o.extras) put("extra", e.kind, e.n, e.amount); if (o.cover) put("cover", o.cover.insurer, 1, o.cover.amount); if (o.off) put("code", "", 1, -o.off.amount); return [...by.values()];
+    for (const q of quotes) for (const l of q.lines) if (l.what === "tax") put(l.tag.startsWith("meal:") ? "meal" : "tax", l.tag.replace("meal:", ""), l.n, l.amount); else put("rooms", "", l.what === "night" ? 1 : 0, l.amount); for (const e of o.extras) put("extra", e.kind, e.n, e.amount); if (o.cover) put("cover", o.cover.insurer, 1, o.cover.amount); if (o.off) put("code", o.off.ref === "regular" ? "regular" : "", 1, -o.off.amount); return [...by.values()];
   }
   total(o: StOrder): number { return sum(this.lines(o, this.bookings(o).filter((b) => !["cancelled", "released"].includes(b.state)).map((b) => b.quote)).map((l) => l.amount)); }
   paidIn(o: StOrder): number { return sum(o.paid.map((p) => p.amount)); }
   /** All of the rooms or none: they are held while the guest pays. */
-  start(house: string, a: StAsk, picks: readonly StPick[], payer: string, x: { how: StPay; extras?: readonly { kind: StExtraKind; n: number }[]; cover?: StOrder["cover"]; off?: StOrder["off"]; wants?: readonly StWant[]; note?: string; arrive?: string; work?: StOrder["work"]; names?: readonly string[] }): StRes {
+  start(house: string, a: StAsk, picks: readonly StPick[], payer: string, x: { how: StPay; extras?: readonly { kind: StExtraKind; n: number }[]; cover?: StOrder["cover"]; off?: StOrder["off"]; wants?: readonly StWant[]; note?: string; arrive?: string; work?: StOrder["work"]; names?: readonly string[]; /** The very rooms wanted, for each way to buy. */ prefer?: Readonly<Record<string, readonly string[]>> }): StRes {
     const h = this.house(house), w = h ? this.chosen(h, a, picks) : "no_house"; if (typeof w === "string" || !h) return stNo(String(w)); if (!payer.trim()) return stNo("customer"); const rates = w.rooms.map((r) => this.rate(r.rate)!.r); if ((x.how === "there" && rates.some((r) => !r.there)) || (x.how === "later" && rates.some((r) => !r.later))) return stNo("pay_first");
     const due = x.how === "later" ? this.dueBy(w) : null; if (x.how === "later" && due === null) return stNo("too_near"); const extras = (x.extras ?? []).map((e) => ({ kind: e.kind, n: e.n, amount: this.extra(h, e.kind, e.n, a.nights) })); if (extras.some((e) => e.amount === null)) return stNo("extras"); if ((x.wants ?? []).includes("one_bed") && (x.wants ?? []).includes("two_beds")) return stNo("wants");
-    const rooms: StOrder["rooms"] = []; for (const [i, r] of w.rooms.entries()) { const b = this.B.hold(this.rate(r.rate)!.r.service, this.to(a, r.group), { customer: payer, source: "lynkbooking" }); if (!b.ok) { for (const q of rooms) this.B.cancel(q.booking, "customer", payer); return stNo("full"); } rooms.push({ booking: b.id!, rate: r.rate, group: r.group, who: x.names?.[i] ?? "", code: "" }); }
+    const rooms: StOrder["rooms"] = [], same = new Map(Object.entries(x.prefer ?? {}).map(([k, l]) => [k, [...l]])); for (const [i, r] of w.rooms.entries()) { const own = same.get(r.rate)?.shift(), b = this.B.hold(this.rate(r.rate)!.r.service, { ...this.to(a, r.group), ...(own ? { prefer: own } : {}) }, { customer: payer, source: "lynkbooking" }); if (!b.ok) { for (const q of rooms) this.B.cancel(q.booking, "customer", payer); return stNo("full"); } rooms.push({ booking: b.id!, rate: r.rate, group: r.group, who: x.names?.[i] ?? "", code: "" }); }
     const t = this.B.now(), id = `so${++this.n}`; this.orders.push({ id, house, ask: { ...a, rooms: rooms.length }, rooms, extras: extras as StOrder["extras"], cover: x.cover ?? null, off: x.off ?? null, how: x.how, due, payer, state: "held", arrive: x.arrive ?? "", wants: (x.wants ?? []).map((kind) => ({ kind, answer: "asked" })), note: (x.note ?? "").trim(), work: x.work ?? null, until: Math.min(...rooms.map((r) => this.B.get(r.booking)!.until!)), made: t, paid: [], owed: 0, back: [], parts: [], lender: "", next: null, asked: "", log: [{ t, what: "made" }] }); return { ok: true, id };
   }
   /** When the money of a "pay later" is due: two days before free cancelling ends, or null when that is already near. */
@@ -206,6 +209,34 @@ export class LiveStays {
   }
   /** The provider confirmed that money went back. Never more than is owed. */
   refunded(id: string, amount: number, ref: string): StRes { const o = this.get(id); if (!o || !ref || !stWhole(amount) || !amount) return stNo("not_whole"); if (o.back.some((b) => b.ref === ref)) return { ok: true, id }; if (amount > o.owed) return stNo("more_than_owed"); o.back.push({ amount, ref, t: this.B.now() }); o.owed -= amount; if (!o.owed) for (const b of this.B.bookings) if (b.customer === o.payer && b.owed_back && this.byService(b.service)) this.B.refunded(b.id, b.owed_back, `${ref}:${b.id}`); return { ok: true, id }; }
+  // ---- while the guest is there
+  private here(o: StOrder | undefined): o is StOrder { return !!o && o.state === "booked" && this.bookings(o).every((b) => b.state === "checked_in" && b.to > this.B.now()); }
+  /** More nights in the same rooms, from the day the stay ends: the price, and whether the guest may stay where they are. */
+  longerPrice(id: string, nights: number): (StWhole & { same: boolean }) | string {
+    const o = this.get(id); if (!this.here(o)) return "not_now"; if (!stWhole(nights) || nights < 1 || nights > SY.nights_max) return "nights"; const a = { date: this.days(o).to, nights }, rooms: StWhole["rooms"] = []; let same = true; const taken = new Map<string, number>();
+    for (const r of o.rooms) { const x = this.rate(r.rate)!, n = taken.get(x.room.id) ?? 0; if (this.left(x.h, x.room.id, a) <= n) return "full"; taken.set(x.room.id, n + 1); const q = this.quote(r.rate, a, r.group); if (typeof q === "string") return q; if (this.B.can(x.r.service, { ...this.to(a, r.group), prefer: this.B.get(r.booking)!.units[0]! }) !== null) same = false; rooms.push({ rate: r.rate, group: r.group, quote: q }); }
+    return { ...this.whole(rooms, nights), same };
+  }
+  /** The further nights are a booking of their own right after this one, so a change of one never touches the other. */
+  longer(id: string, nights: number, total: number): StRes {
+    const o = this.get(id), w = this.longerPrice(id, nights); if (!o || typeof w === "string") return stNo(typeof w === "string" ? w : "no_order"); if (w.total !== total) return stNo("changed"); const count = new Map<string, number>(), prefer: Record<string, string[]> = {}; for (const r of o.rooms) { count.set(r.rate, (count.get(r.rate) ?? 0) + 1); if (w.same) (prefer[r.rate] ??= []).push(this.B.get(r.booking)!.units[0]!); }
+    return this.start(o.house, { ...o.ask, date: this.days(o).to, nights }, [...count].map(([rate, n]) => ({ rate, n })), o.payer, { how: o.how === "there" ? "there" : "now", prefer });
+  }
+  /** The days a guest may still leave on, before the last one; today too when the house did not put right what was wrong. */
+  lastDays(id: string, none = false): string[] { const o = this.get(id); if (!this.here(o)) return []; const h = this.house(o.house)!, z = this.B.place(h.place)!.zone, { from, to } = this.days(o), out: string[] = []; for (let d = none ? from : bkDay(from, 1); d < to; d = bkDay(d, 1)) if (bkAt(d, h.rules.leave, z) > this.B.now() || (none && d === bkDate(this.B.now(), z))) out.push(d); return out; }
+  private cut(b: Bk, rate: string, date: string, none: boolean): BkQuote {
+    const keep = none ? 0 : SY.leave_early.keeps[this.rate(rate)!.r.cancel], night = b.quote.lines.filter((l) => l.what === "night"), rest = night.filter((l) => l.tag >= date), kept = rest.slice(0, keep < 0 ? rest.length : keep), slept = night.filter((l) => l.tag < date), q = this.B.quote(b.service, { ...b.ask, nights: slept.length });
+    const tax = b.quote.lines.filter((l) => l.what === "tax").flatMap((l) => { const w = typeof q === "string" ? undefined : q.lines.find((x) => x.what === "tax" && x.tag === l.tag); return w ? [{ ...w, amount: Math.min(w.amount, l.amount) }] : []; }), lines = [...slept, ...kept, ...tax]; return { ...b.quote, lines, total: sum(lines.map((l) => l.amount)) };
+  }
+  /** Leaving before the last night, to the smallest unit of money: what the nights slept cost, what the house keeps and what goes back. */
+  leaving(id: string, date: string, none = false): { slept: number; keeps: number; back: number } | null {
+    const o = this.get(id); if (!this.here(o) || !this.lastDays(id, none).includes(date)) return null; const l = this.bookings(o), full = l.map((b, i) => this.cut(b, o.rooms[i]!.rate, date, none)), bare = l.map((b, i) => this.cut(b, o.rooms[i]!.rate, date, true)), at = (q: BkQuote[]): number => sum(q.map((x) => x.total)), rest = this.total(o) - at(l.map((b) => b.quote)), now = at(full) + rest;
+    return { slept: at(bare), keeps: at(full) - at(bare), back: Math.max(0, this.paidIn(o) - sum(o.back.map((b) => b.amount)) - o.owed - now) };
+  }
+  leave(id: string, date: string, back: number, none = false): StRes {
+    const o = this.get(id), x = this.leaving(id, date, none); if (!o || !x) return stNo("not_now"); if (x.back !== back) return stNo("changed"); const h = this.house(o.house)!, z = this.B.place(h.place)!.zone, l = this.bookings(o).map((b, i) => ({ b, q: this.cut(b, o.rooms[i]!.rate, date, none) }));
+    for (const { b, q } of l) this.B.endsAt(b.id, Math.max(b.from + 60, this.B.now(), bkAt(date, h.rules.leave, z)), q, this.by); o.ask = { ...o.ask, nights: Math.round((Date.parse(date) - Date.parse(o.ask.date)) / 86_400_000) }; this.say(o, "leaves_early"); this.level(o); return { ok: true, id };
+  }
   /** The days a stay covers, first and last. */
   days(o: StOrder): { from: string; to: string } { const z = this.B.place(this.house(o.house)!.place)!.zone, b = this.bookings(o)[0]!; return { from: bkDate(b.from, z), to: bkDate(b.to, z) }; }
 }

@@ -83,3 +83,4 @@
 .sl-bar { display: inline-block; inline-size: 90px; block-size: 6px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; vertical-align: middle; margin-inline-end: 8px; }
 .sl-bar i { display: block; block-size: 100%; background: var(--brand-ink); }
 @container (min-width: 700px) { .bc-open.sl-open { grid-template-columns: auto minmax(0, 1fr) auto; } .bc-open.sl-open .bc-price { grid-column: auto; max-inline-size: 170px; padding: 0; border: 0; } .sl-pic { inline-size: 200px; block-size: 150px; } .sl-way { grid-template-columns: minmax(0, 1fr) auto auto; } .sl-way > button, .sl-way > .bc-f { grid-column: auto; } }
+.sl-filt > * + * { margin-block-start: 12px; }
