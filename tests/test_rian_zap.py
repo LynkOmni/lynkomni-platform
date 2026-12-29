@@ -1,5 +1,5 @@
 """LynkRian Zap: ready answers, honest about how sure they are, in every finished language."""
-import os, subprocess, sys, unittest
+import json, os, subprocess, sys, unittest
 
 from core import rian_zap as Z
 from tools import rian_zap_vectors as V
