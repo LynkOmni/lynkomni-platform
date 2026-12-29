@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Rekrutacja",
   "jd_tab_jobs": "Oferty pracy",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Wykonawca widzi, co zmienić.",
   "jd_written": "Twoja wiadomość jest wysłana.",
   "jd_replied": "Twoja odpowiedź stoi obok oceny.",
-  "jd_job": "Nazwa stanowiska"
+  "jd_job": "Nazwa stanowiska",
+  "jd_way_ad": "przez reklamę",
+  "jd_l_title": "Połączone usługi",
+  "jd_l_letter": "Wyślij list z ofertą do podpisu",
+  "jd_l_check": "Poproś o sprawdzenie",
+  "jd_l_check_rule": "LynkCheck najpierw pyta tę osobę. Wynik nigdy nie decyduje sam.",
+  "jd_l_hr": "Dodaj do LynkHR",
+  "jd_l_hr_done": "Dodano do LynkHR.",
+  "jd_l_sites": "Pokaż na innych portalach z pracą",
+  "jd_l_ad": "Zrób reklamę tej pracy",
+  "jd_l_ad_on": "Reklama tej pracy jest wyświetlana. Zatrzyma się, gdy oferta się skończy.",
+  "jd_l_sites_on": "Inne portale z pracą pokazują tę ofertę.",
+  "jd_l_no_site": "Inne portale z pracą odmówiły.",
+  "jd_l_letter_wait": "Czeka na podpis",
+  "jd_l_letter_signed": "Podpisano",
+  "jd_l_asked": "Czekamy na „tak”",
+  "jd_l_no": "Osoba odmówiła",
+  "jd_l_passed": "Pozytywne",
+  "jd_l_look": "Do sprawdzenia",
+  "jd_l_soon": "Wkrótce w Twoim kraju.",
+  "jd_l_sites_wait": "Wysłano. Czekamy na odpowiedź."
  }
 }

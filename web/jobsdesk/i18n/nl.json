@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Werving",
   "jd_tab_jobs": "Banen",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "De werker ziet wat er anders moet.",
   "jd_written": "Uw bericht is verstuurd.",
   "jd_replied": "Uw antwoord staat naast de beoordeling.",
-  "jd_job": "Naam van de baan"
+  "jd_job": "Naam van de baan",
+  "jd_way_ad": "via een advertentie",
+  "jd_l_title": "Gekoppelde diensten",
+  "jd_l_letter": "De aanbodbrief sturen om te tekenen",
+  "jd_l_check": "Controles vragen",
+  "jd_l_check_rule": "LynkCheck vraagt het eerst aan de persoon. Een uitslag beslist nooit vanzelf.",
+  "jd_l_hr": "Toevoegen aan LynkHR",
+  "jd_l_hr_done": "Toegevoegd aan LynkHR.",
+  "jd_l_sites": "Op andere vacaturesites tonen",
+  "jd_l_ad": "Een advertentie voor deze baan maken",
+  "jd_l_ad_on": "De advertentie voor deze baan loopt. Ze stopt als de vacature eindigt.",
+  "jd_l_sites_on": "De andere vacaturesites tonen deze baan.",
+  "jd_l_no_site": "De andere vacaturesites zeiden nee.",
+  "jd_l_letter_wait": "Wacht op de handtekening",
+  "jd_l_letter_signed": "Ondertekend",
+  "jd_l_asked": "Wachten op het ja",
+  "jd_l_no": "De persoon zei nee",
+  "jd_l_passed": "Geslaagd",
+  "jd_l_look": "Graag nakijken",
+  "jd_l_soon": "Binnenkort in uw land.",
+  "jd_l_sites_wait": "Verstuurd. Wachten op het antwoord."
  }
 }

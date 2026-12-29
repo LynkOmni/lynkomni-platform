@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Angajări",
   "jd_tab_jobs": "Locuri de muncă",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Lucrătorul vede ce trebuie schimbat.",
   "jd_written": "Mesajul dumneavoastră este trimis.",
   "jd_replied": "Răspunsul dumneavoastră stă lângă evaluare.",
-  "jd_job": "Numele locului de muncă"
+  "jd_job": "Numele locului de muncă",
+  "jd_way_ad": "printr-o reclamă",
+  "jd_l_title": "Servicii conectate",
+  "jd_l_letter": "Trimiteți scrisoarea de ofertă la semnat",
+  "jd_l_check": "Cereți verificări",
+  "jd_l_check_rule": "LynkCheck întreabă mai întâi persoana. Un rezultat nu decide niciodată singur.",
+  "jd_l_hr": "Adăugați în LynkHR",
+  "jd_l_hr_done": "Adăugat în LynkHR.",
+  "jd_l_sites": "Arătați pe alte site-uri de joburi",
+  "jd_l_ad": "Faceți o reclamă pentru acest loc de muncă",
+  "jd_l_ad_on": "Reclama pentru acest loc de muncă rulează. Se oprește când anunțul se încheie.",
+  "jd_l_sites_on": "Celelalte site-uri de joburi arată acest loc de muncă.",
+  "jd_l_no_site": "Celelalte site-uri de joburi au refuzat.",
+  "jd_l_letter_wait": "Se așteaptă semnătura",
+  "jd_l_letter_signed": "Semnat",
+  "jd_l_asked": "Se așteaptă un da",
+  "jd_l_no": "Persoana a spus nu",
+  "jd_l_passed": "Trecută",
+  "jd_l_look": "De verificat",
+  "jd_l_soon": "În curând în țara dumneavoastră.",
+  "jd_l_sites_wait": "Trimis. Se așteaptă răspunsul."
  }
 }

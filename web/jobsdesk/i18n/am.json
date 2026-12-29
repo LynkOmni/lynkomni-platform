@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "ቅጥር",
   "jd_tab_jobs": "ሥራዎች",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "ሠሪው ምን እንደሚቀየር ያያል።",
   "jd_written": "ደብዳቤዎ ተልኳል።",
   "jd_replied": "ምላሽዎ ከግምገማው ጎን ይቆማል።",
-  "jd_job": "የሥራው ስም"
+  "jd_job": "የሥራው ስም",
+  "jd_way_ad": "በማስታወቂያ",
+  "jd_l_title": "የተገናኙ አገልግሎቶች",
+  "jd_l_letter": "የቅጥር ደብዳቤውን ለፊርማ ይላኩ",
+  "jd_l_check": "ማጣሪያ ይጠይቁ",
+  "jd_l_check_rule": "LynkCheck መጀመሪያ ሰውየውን ይጠይቃል። ውጤት ብቻውን በፍጹም አይወስንም።",
+  "jd_l_hr": "ወደ LynkHR ያክሉ",
+  "jd_l_hr_done": "ወደ LynkHR ታክሏል።",
+  "jd_l_sites": "በሌሎች የሥራ ድረ-ገጾች ላይ ያሳዩ",
+  "jd_l_ad": "ለዚህ ሥራ ማስታወቂያ ይስሩ",
+  "jd_l_ad_on": "የዚህ ሥራ ማስታወቂያ እየታየ ነው። ሥራው ሲያበቃ ይቆማል።",
+  "jd_l_sites_on": "ሌሎቹ የሥራ ድረ-ገጾች ይህን ሥራ ያሳያሉ።",
+  "jd_l_no_site": "ሌሎቹ የሥራ ድረ-ገጾች እምቢ ብለዋል።",
+  "jd_l_letter_wait": "ፊርማ በመጠበቅ ላይ",
+  "jd_l_letter_signed": "ተፈርሟል",
+  "jd_l_asked": "አዎ እየተጠበቀ ነው",
+  "jd_l_no": "ሰውየው አልተስማማም",
+  "jd_l_passed": "አልፏል",
+  "jd_l_look": "እባክዎ ይመልከቱ",
+  "jd_l_soon": "በቅርቡ በአገርዎ።",
+  "jd_l_sites_wait": "ተልኳል። መልሱን በመጠበቅ ላይ።"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Contratación",
   "jd_tab_jobs": "Empleos",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "El trabajador ve qué cambiar.",
   "jd_written": "Su mensaje está enviado.",
   "jd_replied": "Su respuesta aparece junto a la valoración.",
-  "jd_job": "Nombre del empleo"
+  "jd_job": "Nombre del empleo",
+  "jd_way_ad": "por un anuncio",
+  "jd_l_title": "Servicios conectados",
+  "jd_l_letter": "Enviar la carta de oferta para firmar",
+  "jd_l_check": "Pedir comprobaciones",
+  "jd_l_check_rule": "LynkCheck pregunta primero a la persona. Un resultado nunca decide por sí solo.",
+  "jd_l_hr": "Añadir a LynkHR",
+  "jd_l_hr_done": "Añadido a LynkHR.",
+  "jd_l_sites": "Mostrar en otros sitios de empleo",
+  "jd_l_ad": "Hacer un anuncio para este empleo",
+  "jd_l_ad_on": "El anuncio de este empleo está activo. Se detiene cuando el empleo termina.",
+  "jd_l_sites_on": "Los otros sitios de empleo muestran este empleo.",
+  "jd_l_no_site": "Los otros sitios de empleo dijeron que no.",
+  "jd_l_letter_wait": "Esperando la firma",
+  "jd_l_letter_signed": "Firmado",
+  "jd_l_asked": "Esperando su sí",
+  "jd_l_no": "La persona dijo que no",
+  "jd_l_passed": "Superada",
+  "jd_l_look": "Por revisar",
+  "jd_l_soon": "Próximamente en su país.",
+  "jd_l_sites_wait": "Enviado. Esperando la respuesta."
  }
 }

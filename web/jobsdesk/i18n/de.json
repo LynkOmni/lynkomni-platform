@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Personalsuche",
   "jd_tab_jobs": "Stellen",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Die arbeitende Person sieht, was zu ändern ist.",
   "jd_written": "Ihre Nachricht ist gesendet.",
   "jd_replied": "Ihre Antwort steht neben der Bewertung.",
-  "jd_job": "Name der Stelle"
+  "jd_job": "Name der Stelle",
+  "jd_way_ad": "über eine Anzeige",
+  "jd_l_title": "Verbundene Dienste",
+  "jd_l_letter": "Angebotsschreiben zum Unterschreiben senden",
+  "jd_l_check": "Prüfungen anfragen",
+  "jd_l_check_rule": "LynkCheck fragt zuerst die Person. Ein Ergebnis entscheidet nie von selbst.",
+  "jd_l_hr": "Zu LynkHR hinzufügen",
+  "jd_l_hr_done": "Zu LynkHR hinzugefügt.",
+  "jd_l_sites": "Auf anderen Jobseiten zeigen",
+  "jd_l_ad": "Eine Anzeige für diese Stelle machen",
+  "jd_l_ad_on": "Die Anzeige für diese Stelle läuft. Sie endet mit der Stelle.",
+  "jd_l_sites_on": "Die anderen Jobseiten zeigen diese Stelle.",
+  "jd_l_no_site": "Die anderen Jobseiten haben abgelehnt.",
+  "jd_l_letter_wait": "Wartet auf die Unterschrift",
+  "jd_l_letter_signed": "Unterschrieben",
+  "jd_l_asked": "Warten auf das Ja",
+  "jd_l_no": "Die Person sagte nein",
+  "jd_l_passed": "Bestanden",
+  "jd_l_look": "Bitte prüfen",
+  "jd_l_soon": "Bald in Ihrem Land verfügbar.",
+  "jd_l_sites_wait": "Gesendet. Warten auf die Antwort."
  }
 }

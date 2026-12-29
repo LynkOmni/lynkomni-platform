@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
+ "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
  "texts": {
   "jo_title": "일자리",
   "jo_tab_find": "찾기",
@@ -263,6 +263,17 @@
   "jo_k_farm": "농장에서",
   "jo_k_public": "공공 서비스",
   "jo_k_executive": "업체 운영",
-  "jo_sample": "예시 일자리와 사람입니다. 모두 지어낸 것입니다."
+  "jo_sample": "예시 일자리와 사람입니다. 모두 지어낸 것입니다.",
+  "jo_go_rule": "이 기기에서 계산했습니다. 집 위치는 누구에게도 보내지 않습니다.",
+  "jo_cal": "내 캘린더에 추가하기",
+  "jo_letter": "제안서를 읽고 서명하기",
+  "jo_go": "찾아가는 길",
+  "jo_go_walk": "도보",
+  "jo_go_bicycle": "자전거",
+  "jo_go_motorbike": "오토바이",
+  "jo_go_car": "자동차",
+  "jo_go_min": "약 {n}분",
+  "jo_sign": "이 버전에 서명",
+  "jo_signed": "서명하셨습니다."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
+ "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
  "texts": {
   "jo_title": "Akazi",
   "jo_tab_find": "Shakisha",
@@ -263,6 +263,17 @@
   "jo_k_farm": "Ku murima",
   "jo_k_public": "Serivisi rusange",
   "jo_k_executive": "Kuyobora ikigo",
-  "jo_sample": "Akazi n'abantu b'urugero. Ni ibihimbano."
+  "jo_sample": "Akazi n'abantu b'urugero. Ni ibihimbano.",
+  "jo_go_rule": "Byabariwe kuri iki gikoresho. Aho utuye ntihoherezwa ku muntu n'umwe.",
+  "jo_cal": "Ongera kuri kalendari yanjye",
+  "jo_letter": "Soma kandi usinye ibaruwa y'akazi",
+  "jo_go": "Uko wahagera",
+  "jo_go_walk": "N'amaguru",
+  "jo_go_bicycle": "Igare",
+  "jo_go_motorbike": "Moto",
+  "jo_go_car": "Imodoka",
+  "jo_go_min": "Iminota nka {n}",
+  "jo_sign": "Sinya iyi verisiyo",
+  "jo_signed": "Wasinye."
  }
 }

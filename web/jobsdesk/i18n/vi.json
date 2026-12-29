@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Tuyển dụng",
   "jd_tab_jobs": "Việc làm",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Người làm thấy cần sửa gì.",
   "jd_written": "Đã gửi thư của bạn.",
   "jd_replied": "Câu trả lời của bạn nằm cạnh đánh giá.",
-  "jd_job": "Tên việc làm"
+  "jd_job": "Tên việc làm",
+  "jd_way_ad": "qua quảng cáo",
+  "jd_l_title": "Dịch vụ được liên kết",
+  "jd_l_letter": "Gửi thư mời làm việc để ký",
+  "jd_l_check": "Yêu cầu kiểm tra",
+  "jd_l_check_rule": "LynkCheck hỏi người đó trước. Kết quả không bao giờ tự quyết định.",
+  "jd_l_hr": "Thêm vào LynkHR",
+  "jd_l_hr_done": "Đã thêm vào LynkHR.",
+  "jd_l_sites": "Hiện trên các trang việc làm khác",
+  "jd_l_ad": "Tạo quảng cáo cho việc này",
+  "jd_l_ad_on": "Quảng cáo cho việc này đang chạy. Quảng cáo dừng khi việc này đóng.",
+  "jd_l_sites_on": "Các trang việc làm khác đang hiện việc này.",
+  "jd_l_no_site": "Các trang việc làm khác đã từ chối.",
+  "jd_l_letter_wait": "Đang chờ chữ ký",
+  "jd_l_letter_signed": "Đã ký",
+  "jd_l_asked": "Đang chờ câu trả lời có",
+  "jd_l_no": "Người đó đã từ chối",
+  "jd_l_passed": "Đạt",
+  "jd_l_look": "Cần xem lại",
+  "jd_l_soon": "Sắp có ở nước bạn.",
+  "jd_l_sites_wait": "Đã gửi. Đang chờ trả lời."
  }
 }

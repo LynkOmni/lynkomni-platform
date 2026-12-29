@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "채용",
   "jd_tab_jobs": "일자리",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "일하는 사람이 바꿀 점을 봅니다.",
   "jd_written": "편지를 보냈습니다.",
   "jd_replied": "답변이 평가 옆에 표시됩니다.",
-  "jd_job": "일의 이름"
+  "jd_job": "일의 이름",
+  "jd_way_ad": "광고를 통해",
+  "jd_l_title": "연결된 서비스",
+  "jd_l_letter": "제안서를 서명하도록 보내기",
+  "jd_l_check": "확인 요청하기",
+  "jd_l_check_rule": "LynkCheck가 먼저 본인에게 묻습니다. 결과만으로 결정되는 일은 없습니다.",
+  "jd_l_hr": "LynkHR에 추가하기",
+  "jd_l_hr_done": "LynkHR에 추가했습니다.",
+  "jd_l_sites": "다른 채용 사이트에 보이기",
+  "jd_l_ad": "이 일자리 광고 만들기",
+  "jd_l_ad_on": "이 일자리 광고가 나가고 있습니다. 채용이 끝나면 멈춥니다.",
+  "jd_l_sites_on": "다른 채용 사이트에 이 일자리가 나옵니다.",
+  "jd_l_no_site": "다른 채용 사이트가 거절했습니다.",
+  "jd_l_letter_wait": "서명 대기",
+  "jd_l_letter_signed": "서명됨",
+  "jd_l_asked": "\"예\"를 기다리는 중",
+  "jd_l_no": "본인이 거절함",
+  "jd_l_passed": "통과",
+  "jd_l_look": "검토 필요",
+  "jd_l_soon": "곧 회원님의 나라에서 시작합니다.",
+  "jd_l_sites_wait": "보냈습니다. 답을 기다리는 중입니다."
  }
 }

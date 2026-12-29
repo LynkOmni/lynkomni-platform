@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
+ "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
  "texts": {
   "jo_title": "Ayyuka",
   "jo_tab_find": "Nema",
@@ -263,6 +263,17 @@
   "jo_k_farm": "A gona",
   "jo_k_public": "Aikin gwamnati",
   "jo_k_executive": "Jagorantar kasuwanci",
-  "jo_sample": "Ayyuka da mutane na misali. Ƙirƙirarru ne."
+  "jo_sample": "Ayyuka da mutane na misali. Ƙirƙirarru ne.",
+  "jo_go_rule": "An lissafa a wannan na'urar. Ba a aika gidanka ga kowa.",
+  "jo_cal": "Ƙara zuwa kalandata",
+  "jo_letter": "Karanta ka sa hannu a wasiƙar tayi",
+  "jo_go": "Yadda za a isa can",
+  "jo_go_walk": "A ƙafa",
+  "jo_go_bicycle": "Keke",
+  "jo_go_motorbike": "Babur",
+  "jo_go_car": "Mota",
+  "jo_go_min": "Kusan minti {n}",
+  "jo_sign": "Sa hannu kan wannan siga",
+  "jo_signed": "Kun sa hannu."
  }
 }

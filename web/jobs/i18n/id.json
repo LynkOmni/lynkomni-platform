@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
+ "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
  "texts": {
   "jo_title": "Lowongan",
   "jo_tab_find": "Cari",
@@ -263,6 +263,17 @@
   "jo_k_farm": "Di ladang",
   "jo_k_public": "Layanan publik",
   "jo_k_executive": "Memimpin usaha",
-  "jo_sample": "Contoh lowongan dan orang. Semuanya rekaan."
+  "jo_sample": "Contoh lowongan dan orang. Semuanya rekaan.",
+  "jo_go_rule": "Dihitung di perangkat ini. Rumah Anda tidak dikirim kepada siapa pun.",
+  "jo_cal": "Tambahkan ke kalender saya",
+  "jo_letter": "Baca dan tanda tangani surat penawaran",
+  "jo_go": "Cara ke sana",
+  "jo_go_walk": "Jalan kaki",
+  "jo_go_bicycle": "Sepeda",
+  "jo_go_motorbike": "Sepeda motor",
+  "jo_go_car": "Mobil",
+  "jo_go_min": "Sekitar {n} menit",
+  "jo_sign": "Tanda tangani versi ini",
+  "jo_signed": "Anda sudah tanda tangan."
  }
 }

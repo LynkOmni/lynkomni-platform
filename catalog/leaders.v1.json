@@ -6547,8 +6547,8 @@
      "id": "other_sites",
      "leader": "Jobs on other sites and in search engines",
      "lynkomni": "Through the partner job_listings, with the job's data on its public page",
-     "built": false,
-     "build_in": "8B"
+     "built": true,
+     "where": "services/job_links.py publish (tests/test_job_links.py); off in a country until its partner is signed"
     },
     {
      "id": "assistant",
@@ -6568,8 +6568,8 @@
      "id": "teams_connect",
      "leader": "Joins calendars, video and staff systems",
      "lynkomni": "LynkBooking, LynkFiles, LynkHR, LynkCheck and LynkMap through their doors",
-     "built": false,
-     "build_in": "8B"
+     "built": true,
+     "where": "services/job_links.py, ts/src/jobslinks.ts and ts/src/jobsway.ts (tests/test_job_links.py)"
     }
    ],
    "tasks_target": 20,

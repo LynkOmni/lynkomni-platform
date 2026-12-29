@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "招聘",
   "jd_tab_jobs": "职位",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "工作者能看到需要改什么。",
   "jd_written": "您的信已发送。",
   "jd_replied": "您的回复显示在评价旁边。",
-  "jd_job": "职位名称"
+  "jd_job": "职位名称",
+  "jd_way_ad": "通过广告",
+  "jd_l_title": "关联的服务",
+  "jd_l_letter": "发送录用通知书请对方签署",
+  "jd_l_check": "申请核查",
+  "jd_l_check_rule": "LynkCheck 会先询问本人。结果从不自行决定。",
+  "jd_l_hr": "添加到 LynkHR",
+  "jd_l_hr_done": "已添加到 LynkHR。",
+  "jd_l_sites": "在其他招聘网站显示",
+  "jd_l_ad": "为这个职位制作广告",
+  "jd_l_ad_on": "这个职位的广告正在投放。职位结束时广告停止。",
+  "jd_l_sites_on": "其他招聘网站正在显示这个职位。",
+  "jd_l_no_site": "其他招聘网站拒绝了。",
+  "jd_l_letter_wait": "等待签名",
+  "jd_l_letter_signed": "已签署",
+  "jd_l_asked": "正在等待对方回答“是”",
+  "jd_l_no": "对方已拒绝",
+  "jd_l_passed": "已通过",
+  "jd_l_look": "请核对",
+  "jd_l_soon": "即将在您的国家推出。",
+  "jd_l_sites_wait": "已发送，等待回复。"
  }
 }

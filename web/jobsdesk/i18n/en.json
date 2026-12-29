@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Hiring",
   "jd_tab_jobs": "Jobs",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "The worker sees what to change.",
   "jd_written": "Your letter is sent.",
   "jd_replied": "Your answer stands beside the rating.",
-  "jd_job": "Name of the job"
+  "jd_job": "Name of the job",
+  "jd_way_ad": "through an ad",
+  "jd_l_title": "Linked services",
+  "jd_l_letter": "Send the offer letter to sign",
+  "jd_l_check": "Ask for checks",
+  "jd_l_check_rule": "LynkCheck asks the person first. A result never decides by itself.",
+  "jd_l_hr": "Add to LynkHR",
+  "jd_l_hr_done": "Added to LynkHR.",
+  "jd_l_sites": "Show on other job sites",
+  "jd_l_ad": "Make an ad for this job",
+  "jd_l_ad_on": "The ad for this job is running. It stops when the job ends.",
+  "jd_l_sites_on": "The other job sites show this job.",
+  "jd_l_no_site": "The other job sites said no.",
+  "jd_l_letter_wait": "Waiting for the signature",
+  "jd_l_letter_signed": "Signed",
+  "jd_l_asked": "Waiting for their yes",
+  "jd_l_no": "The person said no",
+  "jd_l_passed": "Passed",
+  "jd_l_look": "Please check",
+  "jd_l_soon": "Coming to your country soon.",
+  "jd_l_sites_wait": "Sent. Waiting for the answer."
  }
 }

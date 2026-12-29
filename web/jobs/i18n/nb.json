@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
+ "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
  "texts": {
   "jo_title": "Jobber",
   "jo_tab_find": "Finn",
@@ -263,6 +263,17 @@
   "jo_k_farm": "På en gård",
   "jo_k_public": "Offentlig tjeneste",
   "jo_k_executive": "Lede en bedrift",
-  "jo_sample": "Eksempler på jobber og personer. De er oppdiktet."
+  "jo_sample": "Eksempler på jobber og personer. De er oppdiktet.",
+  "jo_go_rule": "Regnet ut på denne enheten. Hjemmet ditt sendes ikke til noen.",
+  "jo_cal": "Legg til i kalenderen min",
+  "jo_letter": "Les og signer tilbudsbrevet",
+  "jo_go": "Slik kommer du dit",
+  "jo_go_walk": "Gå",
+  "jo_go_bicycle": "Sykkel",
+  "jo_go_motorbike": "Motorsykkel",
+  "jo_go_car": "Bil",
+  "jo_go_min": "Omtrent {n} minutter",
+  "jo_sign": "Signer denne versjonen",
+  "jo_signed": "Du har signert."
  }
 }

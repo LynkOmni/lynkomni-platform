@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
+ "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
  "texts": {
   "jo_title": "Empleos",
   "jo_tab_find": "Buscar",
@@ -263,6 +263,17 @@
   "jo_k_farm": "En el campo",
   "jo_k_public": "Servicio público",
   "jo_k_executive": "Dirigir una empresa",
-  "jo_sample": "Empleos y personas de ejemplo. Son inventados."
+  "jo_sample": "Empleos y personas de ejemplo. Son inventados.",
+  "jo_go_rule": "Calculado en este dispositivo. Su casa no se envía a nadie.",
+  "jo_cal": "Añadir a mi calendario",
+  "jo_letter": "Leer y firmar la carta de oferta",
+  "jo_go": "Cómo llegar",
+  "jo_go_walk": "A pie",
+  "jo_go_bicycle": "Bicicleta",
+  "jo_go_motorbike": "Moto",
+  "jo_go_car": "Coche",
+  "jo_go_min": "Unos {n} minutos",
+  "jo_sign": "Firmar esta versión",
+  "jo_signed": "Usted firmó."
  }
 }

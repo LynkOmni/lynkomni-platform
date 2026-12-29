@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Felvétel",
   "jd_tab_jobs": "Állások",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "A dolgozó látja, mit kell módosítania.",
   "jd_written": "A levele elküldve.",
   "jd_replied": "A válasza az értékelés mellett áll.",
-  "jd_job": "Az állás neve"
+  "jd_job": "Az állás neve",
+  "jd_way_ad": "hirdetésen keresztül",
+  "jd_l_title": "Kapcsolt szolgáltatások",
+  "jd_l_letter": "Az ajánlati levél elküldése aláírásra",
+  "jd_l_check": "Ellenőrzések kérése",
+  "jd_l_check_rule": "A LynkCheck először a személyt kérdezi meg. Egy eredmény soha nem dönt magától.",
+  "jd_l_hr": "Hozzáadás a LynkHR-hez",
+  "jd_l_hr_done": "Hozzáadva a LynkHR-hez.",
+  "jd_l_sites": "Megjelenítés más állásoldalakon",
+  "jd_l_ad": "Hirdetés készítése ehhez az álláshoz",
+  "jd_l_ad_on": "Az állás hirdetése fut. Leáll, amikor az állás lezárul.",
+  "jd_l_sites_on": "A többi állásoldal mutatja ezt az állást.",
+  "jd_l_no_site": "A többi állásoldal nemet mondott.",
+  "jd_l_letter_wait": "Aláírásra vár",
+  "jd_l_letter_signed": "Aláírva",
+  "jd_l_asked": "Várjuk az igent",
+  "jd_l_no": "A személy nemet mondott",
+  "jd_l_passed": "Sikeres",
+  "jd_l_look": "Megnézendő",
+  "jd_l_soon": "Hamarosan az Ön országában.",
+  "jd_l_sites_wait": "Elküldve. Várjuk a választ."
  }
 }

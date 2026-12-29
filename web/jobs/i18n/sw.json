@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
+ "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
  "texts": {
   "jo_title": "Kazi",
   "jo_tab_find": "Tafuta",
@@ -263,6 +263,17 @@
   "jo_k_farm": "Shambani",
   "jo_k_public": "Huduma ya umma",
   "jo_k_executive": "Kuongoza biashara",
-  "jo_sample": "Kazi na watu wa mfano. Ni wa kubuni."
+  "jo_sample": "Kazi na watu wa mfano. Ni wa kubuni.",
+  "jo_go_rule": "Imehesabiwa kwenye kifaa hiki. Nyumbani kwako hakutumwi kwa yeyote.",
+  "jo_cal": "Ongeza kwenye kalenda yangu",
+  "jo_letter": "Soma na utie saini barua ya ofa",
+  "jo_go": "Jinsi ya kufika",
+  "jo_go_walk": "Kwa miguu",
+  "jo_go_bicycle": "Baiskeli",
+  "jo_go_motorbike": "Pikipiki",
+  "jo_go_car": "Gari",
+  "jo_go_min": "Takriban dakika {n}",
+  "jo_sign": "Tia sahihi toleo hili",
+  "jo_signed": "Umetia sahihi."
  }
 }

@@ -23,6 +23,7 @@ import { JT_ORG, JT_TEAM, jobsTeam } from "../../../ts/src/jobsteam.js";
 import type { JtSample } from "../../../ts/src/jobsteam.js";
 import { jobsDeskAct, jobsDeskDoc, jobsDeskHtml, jobsDeskInput, newJdState } from "../../../ts/src/jobsdesk.js";
 import type { JdLook, JdState } from "../../../ts/src/jobsdesk.js";
+import type { JlDoor, JlDoors, JlState } from "../../../ts/src/jobslinks.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 
@@ -39,7 +40,7 @@ type Put = (st: JdState, x: JtSample) => void;
 const app = (x: JtSample, who: string): string => x.H.apps.find((a) => a.person.startsWith(who))?.id ?? "";
 const go = (act: string): Put => (st, x) => { jobsDeskAct(look(), x, st, act); };
 const VIEWS: Record<string, [Who, Put]> = {
-  jobs: ["owner", () => undefined], job: ["recruiter", (st, x) => { st.open = x.baker; }], job_draft: ["owner", (st, x) => { st.open = x.draft; }], job_change: ["owner", (st, x) => { st.open = x.baker; st.more = "change"; }], names_hidden: ["recruiter", (st, x) => { st.open = x.shop; }],
+  jobs: ["owner", () => undefined], job: ["recruiter", (st, x) => { st.open = x.baker; }], job_draft: ["owner", (st, x) => { st.open = x.draft; }], job_change: ["owner", (st, x) => { st.open = x.baker; st.more = "change"; }], job_links: ["owner", (st, x) => { st.open = x.shop; go(`jd:l:ad:${x.shop}`)(st, x); }], names_hidden: ["recruiter", (st, x) => { st.open = x.shop; }],
   new_job: ["recruiter", go("jd:new")], new_job_help: ["recruiter", (st, x) => { go("jd:new")(st, x); Object.assign(st.f, { title: "Baker", words_job: "You bake bread.", where: "on_site", town: "Riverside", per: "month", min: "400", max: "900", hours: "36", must: "Baking, Food safety", nice: "Till" }); go("jd:help")(st, x); }], new_job_wrong: ["recruiter", (st, x) => { go("jd:new")(st, x); go("jd:ask_in")(st, x); Object.assign(st.f, { title: "Baker", words_job: "Call 0788 000 000", kind: "full_time", where: "on_site", per: "month", min: "900", max: "100" }); go("jd:save")(st, x); }],
   many_answers: ["recruiter", (st, x) => { st.open = x.baker; st.pick = [app(x, "Tomas"), app(x, "Sana")]; }], application: ["recruiter", (st, x) => { st.app = app(x, "Tomas"); }], say_no: ["recruiter", (st, x) => { st.app = app(x, "Grace"); st.more = "no"; }], second_look: ["owner", (st, x) => { st.app = app(x, "Kofi"); }],
   interview_plan: ["recruiter", (st, x) => { st.app = app(x, "Lena"); st.more = "times"; }], offer_waits: ["owner", (st, x) => { st.app = app(x, "Omar"); }], hired: ["owner", (st, x) => { st.app = app(x, "Mira"); }],
@@ -64,9 +65,14 @@ function amounts(): { currency: string; amt: (cents: number) => number } {
   const cur = C.pack().currency, r = cur === "USD" ? null : sampleRate("USD", cur, digits); if (!r) return { currency: "USD", amt: (c) => c };
   return { currency: cur, amt: (c) => { const n = Math.floor((c * r[0] * 2 + r[1]) / (r[1] * 2)), step = 10 ** Math.max(0, String(n).length - 2); return Math.max(1, Math.floor((n + step / 2) / step) * step); } };
 }
-let X: JtSample, MONEY = { currency: "USD" };
+/** The sample business has LynkFiles, LynkCheck, LynkHR and LynkAds beside LynkJobs; no partner for other job sites is signed yet. */
+function doors(x: JtSample): JlDoors {
+  const door = (after: JlState, first: Record<string, JlState> = {}): JlDoor => { const at = new Map(Object.entries(first)); return { state: (i) => at.get(i) ?? "none", go: (i) => { at.set(i, after); return { ok: true }; } }; };
+  const mira = x.H.apps.find((a) => a.person === "Mira T.")!, o = x.H.offers.find((y) => y.app === mira.id)!; return { letter: door("waits", { [o.id]: "yes" }), check: door("waits", { [mira.id]: "yes" }), hr: door("yes"), sites: { state: () => "soon", go: () => ({ ok: true }) }, ad: door("yes") };
+}
+let X: JtSample & { D?: JlDoors }, MONEY = { currency: "USD" };
 const ST = newJdState(JT_TEAM.owner, JT_ORG);   // one state for the page's whole life: the trail puts its places back into it
-function sample(checked = true): void { const a = amounts(); MONEY = a; X = jobsTeam({ now: NOW, country: C.pack().code, other: DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "", currency: a.currency, lang: W.htmlLang(), amt: a.amt, shareBp: DATA.jobsShareBp, plan: DATA.jobsPlan, checked }); }
+function sample(checked = true): void { const a = amounts(); MONEY = a; X = jobsTeam({ now: NOW, country: C.pack().code, other: DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "", currency: a.currency, lang: W.htmlLang(), amt: a.amt, shareBp: DATA.jobsShareBp, plan: DATA.jobsPlan, checked }); X.D = doors(X); }
 const names = (type: "region" | "language", c: string): string => { try { return new Intl.DisplayNames([W.htmlLang()], { type }).of(c) ?? c; } catch { return c; } };
 /** Seconds the place is ahead of UTC at a moment. */
 const ahead = (sec: number): number => { const p = Object.fromEntries(new Intl.DateTimeFormat("en", { timeZone: C.pack().tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(sec * 1000).map((x) => [x.type, x.value])); return Date.parse(`${p["year"]}-${p["month"]}-${p["day"]}T${p["hour"]}:${p["minute"]}:00Z`) / 1000 - Math.floor(sec / 60) * 60; };

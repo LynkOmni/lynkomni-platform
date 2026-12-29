@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "İşe alım",
   "jd_tab_jobs": "İşler",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Çalışan neyi değiştireceğini görür.",
   "jd_written": "Mesajınız gönderildi.",
   "jd_replied": "Yanıtınız değerlendirmenin yanında durur.",
-  "jd_job": "İşin adı"
+  "jd_job": "İşin adı",
+  "jd_way_ad": "bir reklamla",
+  "jd_l_title": "Bağlı hizmetler",
+  "jd_l_letter": "Teklif mektubunu imzaya gönderin",
+  "jd_l_check": "Kontrol isteyin",
+  "jd_l_check_rule": "LynkCheck önce kişiye sorar. Bir sonuç asla kendi başına karar vermez.",
+  "jd_l_hr": "LynkHR'ye ekleyin",
+  "jd_l_hr_done": "LynkHR'ye eklendi.",
+  "jd_l_sites": "Diğer iş sitelerinde gösterin",
+  "jd_l_ad": "Bu iş için reklam yapın",
+  "jd_l_ad_on": "Bu işin reklamı yayında. İlan bitince durur.",
+  "jd_l_sites_on": "Diğer iş siteleri bu işi gösteriyor.",
+  "jd_l_no_site": "Diğer iş siteleri hayır dedi.",
+  "jd_l_letter_wait": "İmza bekleniyor",
+  "jd_l_letter_signed": "İmzalandı",
+  "jd_l_asked": "Evet yanıtı bekleniyor",
+  "jd_l_no": "Kişi hayır dedi",
+  "jd_l_passed": "Geçti",
+  "jd_l_look": "Lütfen bakın",
+  "jd_l_soon": "Yakında ülkenizde.",
+  "jd_l_sites_wait": "Gönderildi. Yanıt bekleniyor."
  }
 }

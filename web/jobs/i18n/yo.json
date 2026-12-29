@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
+ "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
  "texts": {
   "jo_title": "Àwọn iṣẹ́",
   "jo_tab_find": "Wá",
@@ -263,6 +263,17 @@
   "jo_k_farm": "Ní oko",
   "jo_k_public": "Iṣẹ́ ìjọba",
   "jo_k_executive": "Dídarí iléeṣẹ́",
-  "jo_sample": "Àwọn iṣẹ́ àti ènìyàn àpẹẹrẹ. Àròsọ ni wọ́n."
+  "jo_sample": "Àwọn iṣẹ́ àti ènìyàn àpẹẹrẹ. Àròsọ ni wọ́n.",
+  "jo_go_rule": "A ṣe ìṣirò rẹ̀ lórí ẹ̀rọ yìí. A kì í fi ilé yín ránṣẹ́ sí ẹnikẹ́ni.",
+  "jo_cal": "Ẹ fi kún kàlẹ́ńdà mi",
+  "jo_letter": "Ẹ ka lẹ́tà ìfilọ̀ kí ẹ sì buwọ́ lù ú",
+  "jo_go": "Bí ẹ ṣe máa débẹ̀",
+  "jo_go_walk": "Ìrìn ẹsẹ̀",
+  "jo_go_bicycle": "Kẹ̀kẹ́",
+  "jo_go_motorbike": "Alùpùpù",
+  "jo_go_car": "Mọ́tò",
+  "jo_go_min": "Bíi ìṣẹ́jú {n}",
+  "jo_sign": "Buwọ́ lu ẹ̀dà yìí",
+  "jo_signed": "Ẹ ti buwọ́ lù ú."
  }
 }

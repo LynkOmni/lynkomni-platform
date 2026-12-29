@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Llamkaqkunata chaskiy",
   "jd_tab_jobs": "Llamk'aykuna",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Llamkaqqa ima tikrananta rikun.",
   "jd_written": "Qillqayki apachisqañam.",
   "jd_replied": "Kutichiyniykiqa chaninchaypa waqtanpim.",
-  "jd_job": "Llamkaypa sutin"
+  "jd_job": "Llamkaypa sutin",
+  "jd_way_ad": "willakuywan",
+  "jd_l_title": "Tinkisqa yanapakuykuna",
+  "jd_l_letter": "Haywariy qillqata firmananpaq apachiy",
+  "jd_l_check": "Chiqaqchaykunata mañakuy",
+  "jd_l_check_rule": "LynkCheck ñawpaqta runata tapun. Tukusqanqa manam sapallanchu akllan.",
+  "jd_l_hr": "LynkHR nisqaman yapay",
+  "jd_l_hr_done": "LynkHR nisqaman yapasqañam.",
+  "jd_l_sites": "Huk llamkay llika kitikunapi rikuchiy",
+  "jd_l_ad": "Kay llamkaypaq willakuyta ruray",
+  "jd_l_ad_on": "Kay llamkaypa willakuyninqa purichkanmi. Llamkay tukukuptin sayan.",
+  "jd_l_sites_on": "Huk llamkay llika kitikuna kay llamkayta rikuchichkanku.",
+  "jd_l_no_site": "Huk llamkay llika kitikuna manam nirqaku.",
+  "jd_l_letter_wait": "Firmata suyachkan",
+  "jd_l_letter_signed": "Firmasqa",
+  "jd_l_asked": "Arí nisqanta suyachkan",
+  "jd_l_no": "Runa mana nirqan",
+  "jd_l_passed": "Atisqa",
+  "jd_l_look": "Qawariy ama hina kaspa",
+  "jd_l_soon": "Pisi p'unchawmanta suyuykiman chayamunqa.",
+  "jd_l_sites_wait": "Apachisqa. Kutichiyta suyachkan."
  }
 }

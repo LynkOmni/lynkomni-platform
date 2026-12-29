@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Zapošljavanje",
   "jd_tab_jobs": "Poslovi",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Radnik vidi što promijeniti.",
   "jd_written": "Vaša poruka je poslana.",
   "jd_replied": "Vaš odgovor stoji pored ocjene.",
-  "jd_job": "Naziv posla"
+  "jd_job": "Naziv posla",
+  "jd_way_ad": "putem oglasa",
+  "jd_l_title": "Povezane usluge",
+  "jd_l_letter": "Pošaljite pismo s ponudom na potpis",
+  "jd_l_check": "Zatražite provjere",
+  "jd_l_check_rule": "LynkCheck prvo pita osobu. Rezultat nikad ne odlučuje sam.",
+  "jd_l_hr": "Dodajte u LynkHR",
+  "jd_l_hr_done": "Dodano u LynkHR.",
+  "jd_l_sites": "Prikažite na drugim stranicama za posao",
+  "jd_l_ad": "Izradite oglas za ovaj posao",
+  "jd_l_ad_on": "Oglas za ovaj posao je aktivan. Prestaje kad se posao zatvori.",
+  "jd_l_sites_on": "Druge stranice za posao prikazuju ovaj posao.",
+  "jd_l_no_site": "Druge stranice za posao su odbile.",
+  "jd_l_letter_wait": "Čeka se potpis",
+  "jd_l_letter_signed": "Potpisano",
+  "jd_l_asked": "Čeka se odgovor da",
+  "jd_l_no": "Osoba je rekla ne",
+  "jd_l_passed": "Prošla",
+  "jd_l_look": "Treba pregledati",
+  "jd_l_soon": "Uskoro u vašoj zemlji.",
+  "jd_l_sites_wait": "Poslano. Čeka se odgovor."
  }
 }

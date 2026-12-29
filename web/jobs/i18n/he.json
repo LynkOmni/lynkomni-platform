@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
+ "source_sha256": "05ad85392d6be5f32b350d1e47543d645560d2eeff3ea7b7fb3c88e7cc660167",
  "texts": {
   "jo_title": "משרות",
   "jo_tab_find": "חיפוש",
@@ -263,6 +263,17 @@
   "jo_k_farm": "בחווה",
   "jo_k_public": "שירות ציבורי",
   "jo_k_executive": "ניהול עסק",
-  "jo_sample": "משרות ואנשים לדוגמה. הם בדויים."
+  "jo_sample": "משרות ואנשים לדוגמה. הם בדויים.",
+  "jo_go_rule": "חושב במכשיר הזה. הבית שלך לא נשלח לאיש.",
+  "jo_cal": "הוספה ליומן שלי",
+  "jo_letter": "קריאה וחתימה על מכתב ההצעה",
+  "jo_go": "איך מגיעים",
+  "jo_go_walk": "הליכה",
+  "jo_go_bicycle": "אופניים",
+  "jo_go_motorbike": "אופנוע",
+  "jo_go_car": "רכב",
+  "jo_go_min": "כ-{n} דקות",
+  "jo_sign": "חתימה על הגרסה הזו",
+  "jo_signed": "חתמת."
  }
 }

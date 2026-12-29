@@ -256,5 +256,16 @@
  "jo_k_farm": "On a farm",
  "jo_k_public": "Public service",
  "jo_k_executive": "Leading a business",
- "jo_sample": "Sample jobs and people. They are made up."
+ "jo_sample": "Sample jobs and people. They are made up.",
+ "jo_go_rule": "Worked out on this device. Your home is not sent to anybody.",
+ "jo_cal": "Add to my calendar",
+ "jo_letter": "Read and sign the offer letter",
+ "jo_go": "How to get there",
+ "jo_go_walk": "Walk",
+ "jo_go_bicycle": "Bicycle",
+ "jo_go_motorbike": "Motorbike",
+ "jo_go_car": "Car",
+ "jo_go_min": "About {n} minutes",
+ "jo_sign": "Sign this version",
+ "jo_signed": "You signed."
 }

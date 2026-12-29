@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "採用",
   "jd_tab_jobs": "求人",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "直す点が働く人に見えます。",
   "jd_written": "手紙を送りました。",
   "jd_replied": "返事は評価の横に表示されます。",
-  "jd_job": "仕事の名前"
+  "jd_job": "仕事の名前",
+  "jd_way_ad": "広告から",
+  "jd_l_title": "つながっているサービス",
+  "jd_l_letter": "内定通知書を署名用に送る",
+  "jd_l_check": "確認を依頼する",
+  "jd_l_check_rule": "LynkCheckはまず本人にたずねます。結果だけで決まることはありません。",
+  "jd_l_hr": "LynkHRに追加する",
+  "jd_l_hr_done": "LynkHRに追加しました。",
+  "jd_l_sites": "ほかの求人サイトに載せる",
+  "jd_l_ad": "この求人の広告を作る",
+  "jd_l_ad_on": "この求人の広告を掲載中です。求人が終わると止まります。",
+  "jd_l_sites_on": "ほかの求人サイトにこの求人が載っています。",
+  "jd_l_no_site": "ほかの求人サイトに断られました。",
+  "jd_l_letter_wait": "署名待ち",
+  "jd_l_letter_signed": "署名済み",
+  "jd_l_asked": "「はい」を待っています",
+  "jd_l_no": "本人が断りました",
+  "jd_l_passed": "合格",
+  "jd_l_look": "要確認",
+  "jd_l_soon": "まもなくお住まいの国で始まります。",
+  "jd_l_sites_wait": "送信しました。回答を待っています。"
  }
 }

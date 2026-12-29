@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Ìgbanisíṣẹ́",
   "jd_tab_jobs": "Àwọn iṣẹ́",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Òṣìṣẹ́ náà ń rí ohun tó yẹ kó yí padà.",
   "jd_written": "A ti fi lẹ́tà yín ránṣẹ́.",
   "jd_replied": "Ìdáhùn yín wà lẹ́gbẹ̀ẹ́ ìgbéléwọ̀n náà.",
-  "jd_job": "Orúkọ iṣẹ́ náà"
+  "jd_job": "Orúkọ iṣẹ́ náà",
+  "jd_way_ad": "nípasẹ̀ ìpolówó",
+  "jd_l_title": "Àwọn iṣẹ́ tó so pọ̀",
+  "jd_l_letter": "Ẹ fi lẹ́tà ìfilọ̀ ránṣẹ́ fún ìbuwọ́lù",
+  "jd_l_check": "Ẹ béèrè fún àyẹ̀wò",
+  "jd_l_check_rule": "LynkCheck kọ́kọ́ ń béèrè lọ́wọ́ ẹni náà. Èsì kì í dá ìpinnu ṣe láé.",
+  "jd_l_hr": "Ẹ fi kún LynkHR",
+  "jd_l_hr_done": "A ti fi kún LynkHR.",
+  "jd_l_sites": "Ẹ fi hàn lórí àwọn ojúlé iṣẹ́ mìíràn",
+  "jd_l_ad": "Ẹ ṣe ìpolówó fún iṣẹ́ yìí",
+  "jd_l_ad_on": "Ìpolówó iṣẹ́ yìí ń lọ lọ́wọ́. Ó máa dúró nígbà tí iṣẹ́ náà bá parí.",
+  "jd_l_sites_on": "Àwọn ojúlé iṣẹ́ mìíràn ń fi iṣẹ́ yìí hàn.",
+  "jd_l_no_site": "Àwọn ojúlé iṣẹ́ mìíràn kọ̀.",
+  "jd_l_letter_wait": "Ó ń dúró de ìbuwọ́lù",
+  "jd_l_letter_signed": "A ti buwọ́ lù ú",
+  "jd_l_asked": "A ń dúró de ìdáhùn rẹ̀",
+  "jd_l_no": "Ẹni náà sọ pé rárá",
+  "jd_l_passed": "Ó yege",
+  "jd_l_look": "Jọ̀wọ́ yẹ̀ ẹ́ wò",
+  "jd_l_soon": "Ó ń bọ̀ sí orílẹ̀-èdè yín láìpẹ́.",
+  "jd_l_sites_wait": "A ti fi ránṣẹ́. À ń dúró de èsì."
  }
 }

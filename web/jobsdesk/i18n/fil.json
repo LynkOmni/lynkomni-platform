@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Pagkuha ng tao",
   "jd_tab_jobs": "Mga trabaho",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Nakikita ng gumagawa ang dapat baguhin.",
   "jd_written": "Naipadala ang sulat mo.",
   "jd_replied": "Nasa tabi ng rating ang sagot mo.",
-  "jd_job": "Pangalan ng trabaho"
+  "jd_job": "Pangalan ng trabaho",
+  "jd_way_ad": "sa pamamagitan ng ad",
+  "jd_l_title": "Mga konektadong serbisyo",
+  "jd_l_letter": "Ipadala ang liham ng alok para pirmahan",
+  "jd_l_check": "Humiling ng mga pagsusuri",
+  "jd_l_check_rule": "Tinatanong muna ng LynkCheck ang tao. Hindi kailanman nagpapasya mag-isa ang resulta.",
+  "jd_l_hr": "Idagdag sa LynkHR",
+  "jd_l_hr_done": "Naidagdag sa LynkHR.",
+  "jd_l_sites": "Ipakita sa ibang mga site ng trabaho",
+  "jd_l_ad": "Gumawa ng ad para sa trabahong ito",
+  "jd_l_ad_on": "Tumatakbo ang ad para sa trabahong ito. Hihinto ito kapag natapos ang trabaho.",
+  "jd_l_sites_on": "Ipinapakita ng ibang mga site ng trabaho ang trabahong ito.",
+  "jd_l_no_site": "Tumanggi ang ibang mga site ng trabaho.",
+  "jd_l_letter_wait": "Naghihintay ng pirma",
+  "jd_l_letter_signed": "Napirmahan",
+  "jd_l_asked": "Naghihintay ng oo niya",
+  "jd_l_no": "Tumanggi ang tao",
+  "jd_l_passed": "Pumasa",
+  "jd_l_look": "Pakitingnan",
+  "jd_l_soon": "Malapit na sa bansa mo.",
+  "jd_l_sites_wait": "Naipadala na. Hinihintay ang sagot."
  }
 }

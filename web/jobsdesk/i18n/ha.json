@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Ɗaukar aiki",
   "jd_tab_jobs": "Ayyuka",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Ma'aikaci yana ganin abin da zai canza.",
   "jd_written": "An aika wasiƙarka.",
   "jd_replied": "Amsarka tana kusa da ƙimar.",
-  "jd_job": "Sunan aikin"
+  "jd_job": "Sunan aikin",
+  "jd_way_ad": "ta hanyar talla",
+  "jd_l_title": "Ayyukan da aka haɗa",
+  "jd_l_letter": "Aika wasiƙar tayi don a sa hannu",
+  "jd_l_check": "Nemi bincike",
+  "jd_l_check_rule": "LynkCheck yana fara tambayar mutumin. Sakamako ba ya yanke hukunci shi kaɗai.",
+  "jd_l_hr": "Ƙara zuwa LynkHR",
+  "jd_l_hr_done": "An ƙara zuwa LynkHR.",
+  "jd_l_sites": "Nuna a wasu shafukan aiki",
+  "jd_l_ad": "Yi talla don wannan aikin",
+  "jd_l_ad_on": "Tallan wannan aikin yana gudana. Yana tsayawa idan aikin ya ƙare.",
+  "jd_l_sites_on": "Sauran shafukan aiki suna nuna wannan aikin.",
+  "jd_l_no_site": "Sauran shafukan aiki sun ƙi nuna shi.",
+  "jd_l_letter_wait": "Ana jiran sa hannu",
+  "jd_l_letter_signed": "An sa hannu",
+  "jd_l_asked": "Ana jiran i ɗinsa",
+  "jd_l_no": "Mutumin ya ƙi",
+  "jd_l_passed": "Ya wuce",
+  "jd_l_look": "A duba don Allah",
+  "jd_l_soon": "Zai zo ƙasarka nan ba da jimawa ba.",
+  "jd_l_sites_wait": "An aika. Ana jiran amsa."
  }
 }

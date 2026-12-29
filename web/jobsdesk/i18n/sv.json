@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Rekrytering",
   "jd_tab_jobs": "Jobb",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Den som arbetar ser vad som ska ändras.",
   "jd_written": "Ditt brev är skickat.",
   "jd_replied": "Ditt svar står bredvid omdömet.",
-  "jd_job": "Jobbets namn"
+  "jd_job": "Jobbets namn",
+  "jd_way_ad": "genom en annons",
+  "jd_l_title": "Kopplade tjänster",
+  "jd_l_letter": "Skicka erbjudandebrevet för underskrift",
+  "jd_l_check": "Be om kontroller",
+  "jd_l_check_rule": "LynkCheck frågar personen först. Ett resultat avgör aldrig på egen hand.",
+  "jd_l_hr": "Lägg till i LynkHR",
+  "jd_l_hr_done": "Tillagd i LynkHR.",
+  "jd_l_sites": "Visa på andra jobbsajter",
+  "jd_l_ad": "Gör en annons för det här jobbet",
+  "jd_l_ad_on": "Annonsen för det här jobbet visas nu. Den stoppas när jobbet avslutas.",
+  "jd_l_sites_on": "De andra jobbsajterna visar det här jobbet.",
+  "jd_l_no_site": "De andra jobbsajterna sa nej.",
+  "jd_l_letter_wait": "Väntar på underskriften",
+  "jd_l_letter_signed": "Undertecknat",
+  "jd_l_asked": "Väntar på ett ja",
+  "jd_l_no": "Personen sa nej",
+  "jd_l_passed": "Godkänd",
+  "jd_l_look": "Behöver ses över",
+  "jd_l_soon": "Kommer snart till ditt land.",
+  "jd_l_sites_wait": "Skickat. Väntar på svaret."
  }
 }

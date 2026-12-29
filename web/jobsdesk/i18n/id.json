@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Perekrutan",
   "jd_tab_jobs": "Lowongan",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Pekerja melihat apa yang harus diubah.",
   "jd_written": "Surat Anda terkirim.",
   "jd_replied": "Jawaban Anda ada di samping penilaian.",
-  "jd_job": "Nama pekerjaan"
+  "jd_job": "Nama pekerjaan",
+  "jd_way_ad": "lewat iklan",
+  "jd_l_title": "Layanan terhubung",
+  "jd_l_letter": "Kirim surat penawaran untuk ditandatangani",
+  "jd_l_check": "Minta pemeriksaan",
+  "jd_l_check_rule": "LynkCheck bertanya dulu kepada orangnya. Hasil tidak pernah memutuskan sendiri.",
+  "jd_l_hr": "Tambahkan ke LynkHR",
+  "jd_l_hr_done": "Ditambahkan ke LynkHR.",
+  "jd_l_sites": "Tampilkan di situs lowongan lain",
+  "jd_l_ad": "Buat iklan untuk pekerjaan ini",
+  "jd_l_ad_on": "Iklan pekerjaan ini sedang tayang. Iklan berhenti saat lowongan berakhir.",
+  "jd_l_sites_on": "Situs lowongan lain menampilkan pekerjaan ini.",
+  "jd_l_no_site": "Situs lowongan lain menolak.",
+  "jd_l_letter_wait": "Menunggu tanda tangan",
+  "jd_l_letter_signed": "Ditandatangani",
+  "jd_l_asked": "Menunggu jawaban ya",
+  "jd_l_no": "Orangnya menolak",
+  "jd_l_passed": "Lulus",
+  "jd_l_look": "Mohon diperiksa",
+  "jd_l_soon": "Segera hadir di negara Anda.",
+  "jd_l_sites_wait": "Terkirim. Menunggu jawaban."
  }
 }

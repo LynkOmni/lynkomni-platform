@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Ukuqasha",
   "jd_tab_jobs": "Imisebenzi",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Umsebenzi ubona okufanele kushintshwe.",
   "jd_written": "Incwadi yakho ithunyelwe.",
   "jd_replied": "Impendulo yakho isecaleni kwesilinganiso.",
-  "jd_job": "Igama lomsebenzi"
+  "jd_job": "Igama lomsebenzi",
+  "jd_way_ad": "ngesikhangiso",
+  "jd_l_title": "Izinsiza ezixhunyiwe",
+  "jd_l_letter": "Thumela incwadi yesiphakamiso ukuze isayinwe",
+  "jd_l_check": "Cela ukuhlolwa",
+  "jd_l_check_rule": "I-LynkCheck ibuza umuntu kuqala. Umphumela awulokothi uzinqumele wodwa.",
+  "jd_l_hr": "Engeza ku-LynkHR",
+  "jd_l_hr_done": "Kwengezwe ku-LynkHR.",
+  "jd_l_sites": "Bonisa kwamanye amasayithi emisebenzi",
+  "jd_l_ad": "Yenza isikhangiso salo msebenzi",
+  "jd_l_ad_on": "Isikhangiso salo msebenzi siyaqhubeka. Siyama uma umsebenzi uphela.",
+  "jd_l_sites_on": "Amanye amasayithi emisebenzi abonisa lo msebenzi.",
+  "jd_l_no_site": "Amanye amasayithi emisebenzi anqabile.",
+  "jd_l_letter_wait": "Kulindwe isiginesha",
+  "jd_l_letter_signed": "Kusayiniwe",
+  "jd_l_asked": "Kulindwe uyebo wakhe",
+  "jd_l_no": "Umuntu uthe cha",
+  "jd_l_passed": "Kuphumelele",
+  "jd_l_look": "Sicela ubheke",
+  "jd_l_soon": "Kuyeza maduze ezweni lakho.",
+  "jd_l_sites_wait": "Kuthunyelwe. Kulindwe impendulo."
  }
 }

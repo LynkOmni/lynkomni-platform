@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Kuajiri",
   "jd_tab_jobs": "Kazi",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Mfanyakazi anaona cha kubadilisha.",
   "jd_written": "Barua yako imetumwa.",
   "jd_replied": "Jibu lako liko kando ya ukadiriaji.",
-  "jd_job": "Jina la kazi"
+  "jd_job": "Jina la kazi",
+  "jd_way_ad": "kupitia tangazo",
+  "jd_l_title": "Huduma zilizounganishwa",
+  "jd_l_letter": "Tuma barua ya ofa isainiwe",
+  "jd_l_check": "Omba ukaguzi",
+  "jd_l_check_rule": "LynkCheck humuuliza mtu kwanza. Matokeo hayaamui yenyewe kamwe.",
+  "jd_l_hr": "Ongeza kwenye LynkHR",
+  "jd_l_hr_done": "Imeongezwa kwenye LynkHR.",
+  "jd_l_sites": "Onyesha kwenye tovuti nyingine za kazi",
+  "jd_l_ad": "Tengeneza tangazo la kazi hii",
+  "jd_l_ad_on": "Tangazo la kazi hii linaonyeshwa. Linasimama kazi ikiisha.",
+  "jd_l_sites_on": "Tovuti nyingine za kazi zinaonyesha kazi hii.",
+  "jd_l_no_site": "Tovuti nyingine za kazi zimekataa.",
+  "jd_l_letter_wait": "Inasubiri sahihi",
+  "jd_l_letter_signed": "Imesainiwa",
+  "jd_l_asked": "Inasubiri ndiyo yake",
+  "jd_l_no": "Mtu amesema hapana",
+  "jd_l_passed": "Umepita",
+  "jd_l_look": "Tafadhali angalia",
+  "jd_l_soon": "Inakuja hivi karibuni nchini kwako.",
+  "jd_l_sites_wait": "Imetumwa. Inasubiri jibu."
  }
 }

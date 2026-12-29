@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Pengambilan pekerja",
   "jd_tab_jobs": "Kerja",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Pekerja melihat apa yang perlu diubah.",
   "jd_written": "Surat anda dihantar.",
   "jd_replied": "Jawapan anda berada di sebelah penilaian.",
-  "jd_job": "Nama jawatan"
+  "jd_job": "Nama jawatan",
+  "jd_way_ad": "melalui iklan",
+  "jd_l_title": "Perkhidmatan bersambung",
+  "jd_l_letter": "Hantar surat tawaran untuk ditandatangani",
+  "jd_l_check": "Minta semakan",
+  "jd_l_check_rule": "LynkCheck bertanya kepada orang itu dahulu. Keputusan semakan tidak pernah menentukan sendiri.",
+  "jd_l_hr": "Tambah ke LynkHR",
+  "jd_l_hr_done": "Ditambah ke LynkHR.",
+  "jd_l_sites": "Tunjukkan di laman kerja lain",
+  "jd_l_ad": "Buat iklan untuk kerja ini",
+  "jd_l_ad_on": "Iklan kerja ini sedang disiarkan. Iklan berhenti apabila kerja ini ditutup.",
+  "jd_l_sites_on": "Laman kerja lain menunjukkan kerja ini.",
+  "jd_l_no_site": "Laman kerja lain menolak.",
+  "jd_l_letter_wait": "Menunggu tandatangan",
+  "jd_l_letter_signed": "Ditandatangani",
+  "jd_l_asked": "Menunggu jawapan ya",
+  "jd_l_no": "Orang itu berkata tidak",
+  "jd_l_passed": "Lulus",
+  "jd_l_look": "Sila semak",
+  "jd_l_soon": "Akan datang ke negara anda.",
+  "jd_l_sites_wait": "Dihantar. Menunggu jawapan."
  }
 }

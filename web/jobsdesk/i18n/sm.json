@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Faʻafaigaluega",
   "jd_tab_jobs": "Galuega",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "E vaʻai le tagata faigaluega i le mea e sui.",
   "jd_written": "Ua lafo lau tusi.",
   "jd_replied": "O loʻo i tafatafa o le iloiloga lau tali.",
-  "jd_job": "Igoa o le galuega"
+  "jd_job": "Igoa o le galuega",
+  "jd_way_ad": "e ala i se faʻasalalauga",
+  "jd_l_title": "Auʻaunaga fesoʻotaʻi",
+  "jd_l_letter": "Lafo le tusi ofo e saini",
+  "jd_l_check": "Talosaga mo siaki",
+  "jd_l_check_rule": "E fesili muamua LynkCheck i le tagata. E lē faʻaiʻu lava se iʻuga na o ia.",
+  "jd_l_hr": "Faʻaopoopo i LynkHR",
+  "jd_l_hr_done": "Ua faʻaopoopo i LynkHR.",
+  "jd_l_sites": "Faʻaali i isi upega tafaʻilagi o galuega",
+  "jd_l_ad": "Fai se faʻasalalauga mo lenei galuega",
+  "jd_l_ad_on": "O loʻo faʻaalia le faʻasalalauga o lenei galuega. E tū pe a uma le galuega.",
+  "jd_l_sites_on": "O loʻo faʻaalia lenei galuega i isi upega tafaʻilagi o galuega.",
+  "jd_l_no_site": "Na teʻena e isi upega tafaʻilagi o galuega.",
+  "jd_l_letter_wait": "O loʻo faʻatali le saini",
+  "jd_l_letter_signed": "Ua sainia",
+  "jd_l_asked": "O loʻo faʻatali le ioe",
+  "jd_l_no": "Ua teena e le tagata",
+  "jd_l_passed": "Ua pasi",
+  "jd_l_look": "Faamolemole siaki",
+  "jd_l_soon": "O le a oʻo vave mai i lou atunuʻu.",
+  "jd_l_sites_wait": "Ua auina. O loʻo faʻatali le tali."
  }
 }

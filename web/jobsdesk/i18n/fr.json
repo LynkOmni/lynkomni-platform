@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "df14e25ec9073b0479204c2492f2a0899ecb60436723cc3f8faac1f303b336e4",
+ "source_sha256": "36da1e2639271ca5f11eb13afd44d02d57ca632d111e9701c16c88c676a2aa36",
  "texts": {
   "jd_title": "Recrutement",
   "jd_tab_jobs": "Emplois",
@@ -374,6 +374,26 @@
   "jd_changes_sent": "Le travailleur voit ce qu'il faut changer.",
   "jd_written": "Votre message est envoyé.",
   "jd_replied": "Votre réponse figure à côté de l'avis.",
-  "jd_job": "Nom de l'emploi"
+  "jd_job": "Nom de l'emploi",
+  "jd_way_ad": "par une publicité",
+  "jd_l_title": "Services reliés",
+  "jd_l_letter": "Envoyer la lettre d'offre à signer",
+  "jd_l_check": "Demander des vérifications",
+  "jd_l_check_rule": "LynkCheck demande d'abord à la personne. Un résultat ne décide jamais seul.",
+  "jd_l_hr": "Ajouter à LynkHR",
+  "jd_l_hr_done": "Ajouté à LynkHR.",
+  "jd_l_sites": "Montrer sur d'autres sites d'emploi",
+  "jd_l_ad": "Faire une publicité pour cet emploi",
+  "jd_l_ad_on": "La publicité pour cet emploi est en cours. Elle s'arrête quand l'emploi se termine.",
+  "jd_l_sites_on": "Les autres sites d'emploi montrent cet emploi.",
+  "jd_l_no_site": "Les autres sites d'emploi ont dit non.",
+  "jd_l_letter_wait": "En attente de la signature",
+  "jd_l_letter_signed": "Signé",
+  "jd_l_asked": "En attente de son oui",
+  "jd_l_no": "La personne a dit non",
+  "jd_l_passed": "Validée",
+  "jd_l_look": "À vérifier",
+  "jd_l_soon": "Bientôt disponible dans votre pays.",
+  "jd_l_sites_wait": "Envoyé. En attente de la réponse."
  }
 }
