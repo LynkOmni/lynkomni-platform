@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-JlPY0W/3TDVzkactL0Qs3DyXMwGkK5Cp7psKj32+yLQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-I54HZdMRbRndnCrrWWkqryRspIKs6b6MmyKBG5evA7U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSentry Monitoring Wall on LynkDScreen</title>
 <meta name="description" content="Interactive emulator of the LynkSentry monitoring wall on LynkDScreen: the open alarms a whole room may see, whether someone has each one, and a clear warning when the wall is not up to date. It never shows a name, a place or a note, and a call for help shows only that the control room is needed.">
@@ -3230,6 +3230,7 @@ const NM_SKIP = "script,style,textarea,input,select,option,code,pre,svg,title,[c
 const NM_RUNNING = "p,li,dd,dt,td,th,label,figcaption,blockquote,h1,h2,h3,h4,h5,h6,.muted,.note,.desc";
 const NM_CONTROL = "button,a,[role=button],[role=tab],[role=option],[role=menuitem],summary,.chip";
 const NM_SCREEN = "[data-screen],.screen,#display,#screen,main,body";
+const nmRun = (doc, frag) => { const r = doc.createElement("span"); r.className = "lname-run"; r.append(frag); return r; };
 function explainNames(root, say, mode = namesMode()) {
     const doc = root.ownerDocument;
     if (!doc)
@@ -3266,12 +3267,12 @@ function explainNames(root, say, mode = namesMode()) {
         const oneLine = !!bcs && (bcs.whiteSpace.startsWith("nowrap") || bcs.whiteSpace === "pre" || bcs.textOverflow === "ellipsis"); // no room to add words
         const hits = row ? found.map((f) => ({ ...f, block: null, control: null, screen: doc.body, nearby: "", oneLine: true, shownBefore: false }))
             : found.map((f) => ({ ...f, block, control, screen, nearby: text(control ?? block ?? el), oneLine, shownBefore: shown(screen).has(f.name) }));
-        jobs.push({ t, el, row, hits });
+        jobs.push({ t, el, row, flex: !!cs && /flex|grid/.test(cs.display), hits });
     }
     const shownNow = new Map(); // first mentions shown in this pass, per screen
     const addedNow = new Map(); // plain words this pass added to a block or control
     let marked = 0;
-    for (const { t, el, row, hits } of jobs) {
+    for (const { t, el, row, flex, hits } of jobs) {
         if (row) {
             const words = hits.map((f) => `${f.name}: ${plainOf(f.name, say)}`).join("; ");
             el.setAttribute("data-lname", hits.map((f) => f.name).join(" "));
@@ -3302,7 +3303,7 @@ function explainNames(root, say, mode = namesMode()) {
         }
         if (at < t.data.length)
             frag.append(t.data.slice(at));
-        t.replaceWith(frag);
+        t.replaceWith(flex ? nmRun(doc, frag) : frag);
     }
     return marked;
 }
@@ -3476,7 +3477,7 @@ function nmMarkEarly(root, say, mode) {
         }
         if (at < t.data.length)
             frag.append(t.data.slice(at));
-        t.replaceWith(frag);
+        t.replaceWith(t.parentElement?.tagName === "BUTTON" ? nmRun(doc, frag) : frag);
     }
 }
 function nmUnwrapEarly(root) {
