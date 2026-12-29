@@ -1738,6 +1738,10 @@
      }
     ],
     "web": {
+     "twins": {
+      "all": 0,
+      "rows": []
+     },
      "share": {
       "pages": 3,
       "no_picture": 3,
@@ -3347,6 +3351,10 @@
      }
     ],
     "web": {
+     "twins": {
+      "all": 0,
+      "rows": []
+     },
      "share": {
       "pages": 3,
       "no_picture": 3,

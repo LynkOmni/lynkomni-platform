@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
+ "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
  "texts": {
   "qy_ac": "Yang dilakukan pengunjung",
   "qy_ac_away": "Pergi ke situs lain",
@@ -871,6 +871,9 @@
   "qy_try_hint": "<title>Roti segar</title><h1>…",
   "qy_try_label": "Kode halaman",
   "qy_try_sub": "Diperiksa di perangkat ini dan tidak ada yang dikirim.",
+  "qy_tw": "Halaman yang hampir sama",
+  "qy_tw_most": "Paling banyak dikunjungi: {a}",
+  "qy_tw_sub": "Halaman seperti ini saling mengambil kunjungan. Simpan satu dan arahkan yang lain ke sana, atau beri setiap halaman teksnya sendiri.",
   "qy_tx": "Periksa teks Anda",
   "qy_tx_also": "Juga membahas: {a}",
   "qy_tx_do": "Periksa teks",

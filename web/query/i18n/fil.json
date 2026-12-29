@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
+ "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
  "texts": {
   "qy_ac": "Ang ginawa ng mga bisita",
   "qy_ac_away": "Pumunta sa ibang website",
@@ -871,6 +871,9 @@
   "qy_try_hint": "<title>Sariwang tinapay</title><h1>…",
   "qy_try_label": "Code ng pahina",
   "qy_try_sub": "Sa device na ito sinusuri at walang ipinapadala.",
+  "qy_tw": "Mga pahinang halos magkapareho",
+  "qy_tw_most": "Pinakamaraming bisita: {a}",
+  "qy_tw_sub": "Nag-aagawan ng bisita ang ganitong mga pahina. Panatilihin ang isa at ipadala roon ang iba, o bigyan ng sariling teksto ang bawat pahina.",
   "qy_tx": "Suriin ang teksto mo",
   "qy_tx_also": "Tungkol din sa: {a}",
   "qy_tx_do": "Suriin ang teksto",

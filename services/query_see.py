@@ -309,6 +309,7 @@ class QuerySee:
                 "changes": [dict(zip(("day", "what", "was", "now"), r)) for r in many("select day, what, was, now from qy_own where owner=? and site=? and address=? order by id desc limit ?", *me, address, T["changes"])],
                 "rules": [dict(zip(("how", "words"), r)) for r in many("select r.how, r.words from qy_rulehit h join qy_rule r on r.id=h.rule where h.owner=? and h.site=? and h.address=? and h.broken=1 order by r.id", *me, address)],
                 "named": [urllib.parse.urlsplit(a).path or "/" for a, in many("select address from qy_inside where owner=? and site=? and target=? order by address limit ?", *me, address, T["changes"])],
+                "twins": [p for p, in many("select path from qy_twin where owner=? and site=? and address<>? and own=(select own from qy_twin where owner=? and site=? and address=?) order by path limit ?", *me, address, *me, address, T["changes"])],
                 "outside": len({s.q.host_of(a) for a, in out}) if own else None}
 
     def page_list(s, owner, site):

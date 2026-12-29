@@ -165,6 +165,17 @@ export function qyReturns(pages: QyPage[]): { from: string; to: string }[] {
   for (const l of sets.values()) for (const a of l) { const has = new Set(by.get(a)!.hl.map((h) => h.address)); for (const b of l) if (b !== a && !has.has(b)) out.push({ from: a, to: b }); }
   return out;
 }
+/** Own pages that say nearly the same, together. Not a page that already names another as its main one, a hidden one, or two that name each
+ *  other as the same page for other readers. */
+export function qyTwins(pages: Pick<QyPage, "address" | "status" | "hops" | "hidden" | "main" | "mark" | "hl">[]): string[][] {
+  const l = pages.filter((p) => p.mark && p.status === 200 && !p.hops && !p.hidden && (!p.main || p.main === qyAddress(p.address))), said = new Map(l.map((p) => [p, new Set(p.hl.map((h) => h.address))]));
+  const near = new Map<string, typeof l>(), parts = (p: { mark: string }): string[] => [0, 1, 2, 3].map((n) => `${n}${p.mark.slice(n * 16, n * 16 + 16)}`), told = (a: (typeof l)[number], b: (typeof l)[number]): boolean => said.get(a)!.has(qyAddress(b.address)!) || said.get(b)!.has(qyAddress(a.address)!);
+  for (const p of l) for (const k of parts(p)) { if (!near.has(k)) near.set(k, []); near.get(k)!.push(p); }
+  // each page is held beside the first one of its group, never beside the last: pages that differ a little more each time do not all become one
+  const done = new Set<(typeof l)[number]>(), out: string[][] = [];
+  for (const p of l) { if (done.has(p)) continue; done.add(p); const g = [p.address]; for (const k of parts(p)) for (const x of near.get(k)!) if (!done.has(x) && qyApart(p.mark, x.mark) <= 3 && !told(p, x)) { done.add(x); g.push(x.address); } if (g.length > 1) out.push(g); }
+  return out;
+}
 export interface QySiteFacts { robots_status: number; robots_text: string; list_status: number; list: { address: string; changed: string | null }[] | null; two_hosts?: boolean; http_open?: boolean; unknown_status?: number; llms_status?: number; cert_days?: number; old_tls?: boolean; now: number }
 export function qyWhole(pages: QyPage[], s: QySiteFacts, front: string): QyFacts {
   const by = new Map(pages.map((p) => [qyAddress(p.address)!, p])), inN = new Map<string, number>(), group = (k: (p: QyPage) => string): Map<string, number> => { const m = new Map<string, number>(); for (const p of pages) if (p.status < 400 && !p.hidden && k(p)) m.set(k(p), (m.get(k(p)) ?? 0) + 1); return m; };

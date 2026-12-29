@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
+ "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
  "texts": {
   "qy_ac": "Hva besøkende gjorde",
   "qy_ac_away": "Gikk til et annet nettsted",
@@ -871,6 +871,9 @@
   "qy_try_hint": "<title>Ferskt brød</title><h1>…",
   "qy_try_label": "Koden til siden",
   "qy_try_sub": "Den sjekkes på denne enheten, og ingenting sendes.",
+  "qy_tw": "Nesten like sider",
+  "qy_tw_most": "Mest besøkt: {a}",
+  "qy_tw_sub": "Slike sider tar besøk fra hverandre. Behold én og la de andre føre dit, eller gi hver side sin egen tekst.",
   "qy_tx": "Sjekk teksten din",
   "qy_tx_also": "Snakker også om: {a}",
   "qy_tx_do": "Sjekk teksten",

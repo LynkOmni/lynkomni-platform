@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
+ "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
  "texts": {
   "qy_ac": "Ibyo abashyitsi bakoze",
   "qy_ac_away": "Bagiye ku rundi rubuga",
@@ -871,6 +871,9 @@
   "qy_try_hint": "<title>Umugati mushya</title><h1>…",
   "qy_try_label": "Kode y'urupapuro",
   "qy_try_sub": "Rugenzurirwa kuri iki gikoresho kandi nta cyoherezwa.",
+  "qy_tw": "Impapuro zenda gusa",
+  "qy_tw_most": "Urusurwa cyane: {a}",
+  "qy_tw_sub": "Impapuro nk'izi zitwarana abasura. Gumana rumwe maze izindi zijye zijyana abantu kuri rwo, cyangwa uhe buri rupapuro umwandiko warwo.",
   "qy_tx": "Genzura umwandiko wawe",
   "qy_tx_also": "Uvuga no kuri: {a}",
   "qy_tx_do": "Genzura umwandiko",

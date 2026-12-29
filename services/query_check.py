@@ -47,7 +47,7 @@ def text_of(body, headers):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -65,6 +65,7 @@ class QueryCheck:
         create table if not exists qy_rule(id integer primary key, owner text, site text, part text, how text, words text, at integer, seen integer default 0, unique(owner, site, part, how, words));
         create table if not exists qy_scope(owner text, site text, leave text, most integer, every text, primary key(owner, site));
         create table if not exists qy_rulehit(owner text, site text, rule integer, address text, broken integer, primary key(owner, site, rule, address)) without rowid;
+        create table if not exists qy_twin(owner text, site text, address text, path text, own integer, primary key(owner, site, address)) without rowid;
         create table if not exists qy_web(owner text, site text, address text, path text, links integer, taps integer, title text, about text, own_title text, own_about text, picture text, primary key(owner, site, address)) without rowid;
         create index if not exists qy_own_day on qy_own(owner, site, day, what);
         create index if not exists qy_own_path on qy_own(owner, site, path, day);
@@ -286,7 +287,10 @@ class QueryCheck:
         nice = [dict(zip(("path", "title", "text", "own_title", "own_text", "picture", "visits", "same"), (p, ot or ti, oa or ab, bool(ot), bool(oa), pic, v, one("select count(*) from qy_web where owner=? and site=? and picture=?", owner, site, pic)[0][0] if pic else 0)))
                 for p, ti, ab, ot, oa, pic, v in one(see.replace("w.path, w.links, w.taps,", "w.path, w.title, w.about, w.own_title, w.own_about, w.picture,") + "1 order by coalesce(v.n,0) desc, w.path limit ?", owner, site, since, owner, site, W["shown"])]
         n, *no = one("select count(*), sum(picture=''), sum(own_title=''), sum(own_about='') from qy_web where owner=? and site=?", owner, site)[0]
-        return {"share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
+        near = {}
+        for g, p, v in one("select w.own, w.path, coalesce(v.n,0) from qy_twin w left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=w.path where w.owner=? and w.site=?", owner, site, since, owner, site): near.setdefault(g, []).append([p, v])
+        near = [sorted(l, key=lambda x: (-x[1], len(x[0]), x[0])) for l in near.values()]; near.sort(key=lambda l: (-sum(x[1] for x in l), -len(l), l[0][0]))      # the group with most visits loses most
+        return {"twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
                 "far_n": one("select count(*) from qy_web where owner=? and site=? and taps>=?", owner, site, W["far_from"])[0][0], "alone_n": one("select count(*) from qy_web where owner=? and site=? and links=0 and taps is null", owner, site)[0][0]}
 
     def own_rows(s, owner, site=None, one=None, after=None, most=-1):
@@ -326,6 +330,7 @@ class QueryCheck:
         read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
         s.db.execute("delete from qy_known where owner=? and site=? and what='web'", (owner, site)); s.db.execute("delete from qy_web where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_web values(?,?,?,?,?,?,?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", n, d, *shown.get(a, ("",) * 5)) for a, n, d in res["web"]])
+        s.db.execute("delete from qy_twin where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_twin values(?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", i) for i, l in enumerate(res["twins"]) for a in l])
         s.db.execute("delete from qy_rulehit where owner=? and site=? and address not in (select address from qy_web where owner=? and site=?)", (owner, site, owner, site)); s.db.execute("update qy_rule set seen=1 where owner=? and site=? and at<=(select began from qy_run where id=?)", (owner, site, run))
         s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
         if s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone

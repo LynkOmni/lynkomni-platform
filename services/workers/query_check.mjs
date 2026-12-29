@@ -754,6 +754,35 @@ function qyReturns(pages) {
         }
     return out;
 }
+/** Own pages that say nearly the same, together. Not a page that already names another as its main one, a hidden one, or two that name each
+ *  other as the same page for other readers. */
+function qyTwins(pages) {
+    const l = pages.filter((p) => p.mark && p.status === 200 && !p.hops && !p.hidden && (!p.main || p.main === qyAddress(p.address))), said = new Map(l.map((p) => [p, new Set(p.hl.map((h) => h.address))]));
+    const near = new Map(), parts = (p) => [0, 1, 2, 3].map((n) => `${n}${p.mark.slice(n * 16, n * 16 + 16)}`), told = (a, b) => said.get(a).has(qyAddress(b.address)) || said.get(b).has(qyAddress(a.address));
+    for (const p of l)
+        for (const k of parts(p)) {
+            if (!near.has(k))
+                near.set(k, []);
+            near.get(k).push(p);
+        }
+    // each page is held beside the first one of its group, never beside the last: pages that differ a little more each time do not all become one
+    const done = new Set(), out = [];
+    for (const p of l) {
+        if (done.has(p))
+            continue;
+        done.add(p);
+        const g = [p.address];
+        for (const k of parts(p))
+            for (const x of near.get(k))
+                if (!done.has(x) && qyApart(p.mark, x.mark) <= 3 && !told(p, x)) {
+                    done.add(x);
+                    g.push(x.address);
+                }
+        if (g.length > 1)
+            out.push(g);
+    }
+    return out;
+}
 function qyWhole(pages, s, front) {
     const by = new Map(pages.map((p) => [qyAddress(p.address), p])), inN = new Map(), group = (k) => { const m = new Map(); for (const p of pages)
         if (p.status < 400 && !p.hidden && k(p))
@@ -892,7 +921,7 @@ function qyHealth(pages) {
     const lost = pages.reduce((s, p) => s + qyWeighed(p.findings), 0);
     return Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked));
 }
-return { qyMark, qyApart, qyFacts, qyReturns, qyWhole, qyCheck, qyChecksTotal, qyFirst, qyWeighed, qyHealth };
+return { qyMark, qyApart, qyFacts, qyReturns, qyTwins, qyWhole, qyCheck, qyChecksTotal, qyFirst, qyWeighed, qyHealth };
 })();
 
 // ---- querysite.js
@@ -2158,7 +2187,7 @@ PART["queryrun.js"] = (() => {
 /** LynkQuery's website check as the cloud runs it (services/query_check.py): pages are read one after another over hours or days, so each
  *  page is boiled down as soon as it arrives and the whole website is judged from what was kept. The same checks as on every screen
  *  (querycheck.ts); a page's text is not kept, only a mark that tells whether two pages say the same. */
-const { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole, qyWeighed } = PART["querycheck.js"];
+const { qyCheck, qyFacts, qyFirst, qyHealth, qyTwins, qyWhole, qyWeighed } = PART["querycheck.js"];
 const { qyFrontCheck } = PART["querysite.js"];
 const { qyChanges, qyOwnChanges } = PART["queryrivals.js"];
 const { qyNorm } = PART["querywords.js"];
@@ -2219,7 +2248,7 @@ function qyAcross(pages, site, front, base) {
         for (const x of r.findings)
             findings.push(x);
     }
-    return { web, findings, asked, health: asked ? Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked)) : null };
+    return { web, twins: qyTwins(all), findings, asked, health: asked ? Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked)) : null };
 }
 /** What a page plan keeps of a page: its language, headings and length. */
 function qyOutline(html) {

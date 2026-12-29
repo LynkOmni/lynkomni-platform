@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
+ "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
  "texts": {
   "qy_ac": "Ohun tí àwọn àlejò ṣe",
   "qy_ac_away": "Wọ́n lọ sí ojúlé mìíràn",
@@ -871,6 +871,9 @@
   "qy_try_hint": "<title>Búrẹ́dì tuntun</title><h1>…",
   "qy_try_label": "Kóòdù ojú ìwé",
   "qy_try_sub": "Orí ẹ̀rọ yìí la ti ń yẹ̀ ẹ́ wò, a kò sì fi ohunkóhun ránṣẹ́.",
+  "qy_tw": "Àwọn ojú ìwé tó fẹ́rẹ̀ẹ́ jọra",
+  "qy_tw_most": "Èyí tí a bẹ̀ wò jù: {a}",
+  "qy_tw_sub": "Irú àwọn ojú ìwé bẹ́ẹ̀ máa ń gba àbẹ̀wò lọ́wọ́ ara wọn. Fi ọ̀kan sílẹ̀, kí àwọn yòókù sì máa darí síbẹ̀, tàbí kí o fún ojú ìwé kọ̀ọ̀kan ní ọ̀rọ̀ tirẹ̀.",
   "qy_tx": "Ẹ yẹ ọ̀rọ̀ tí ẹ kọ wò",
   "qy_tx_also": "Ó tún sọ nípa: {a}",
   "qy_tx_do": "Ẹ yẹ̀ ẹ́ wò",

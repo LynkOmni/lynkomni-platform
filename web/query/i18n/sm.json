@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
+ "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
  "texts": {
   "qy_ac": "Mea na fai e tagata asiasi",
   "qy_ac_away": "Na alu i se isi upega tafailagi",
@@ -871,6 +871,9 @@
   "qy_try_hint": "<title>Falaoa fou</title><h1>…",
   "qy_try_label": "Code o le itulau",
   "qy_try_sub": "E siaki i lenei masini ma e leai se mea e lafo.",
+  "qy_tw": "Itulau e toetoe lava a tutusa",
+  "qy_tw_most": "Sili ona asia: {a}",
+  "qy_tw_sub": "O itulau faapea e fefaoa'i asiasiga. Taofi se itulau e tasi ae ia tau atu isi i ai, pe tuu atu i itulau taitasi sana lava tusitusiga.",
   "qy_tx": "Siaki lau tusiga",
   "qy_tx_also": "E talanoa foʻi i le: {a}",
   "qy_tx_do": "Siaki le tusiga",

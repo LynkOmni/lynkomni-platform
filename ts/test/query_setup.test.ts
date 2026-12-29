@@ -11,7 +11,7 @@ import { qyOldPages } from "../src/querycontent.js";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import type { QyFinding, QyPage, QyRead } from "../src/querycheck.js";
-import { qyFacts } from "../src/querycheck.js";
+import { qyTwins, qyFacts } from "../src/querycheck.js";
 import { qyNextPages } from "../src/querymore.js";
 import { qyRules, qyAcross, qyFinish, qyInsidePage, qyJob, qyKeep } from "../src/queryrun.js";
 import { qyOwnChanges } from "../src/queryrivals.js";
@@ -304,6 +304,13 @@ test("a website checked in two parts gives exactly what one whole check gives", 
   const two = qyAcross(first.map(({ facts: _f, data: _d, found: _g, ...p }) => p), site, F, { asked: sum("asked"), lost: sum("lost") }), key = (l: QyFinding[]): string[] => l.map((x) => JSON.stringify(x)).sort();
   assert.ok(one.findings.length > 30); assert.deepEqual(key([...first.flatMap((p) => p.found.findings), ...two.findings]), key(one.findings)); assert.deepEqual([two.asked, two.health], [one.asked, one.health]);
   const web = Object.fromEntries(two.web.map(([a, ...x]) => [a.slice(F.length), x])); assert.deepEqual(web["p1"], [1, 1]); assert.equal(web["p7"], undefined, "a page that does not open is not in the view"); assert.equal(web["p8"], undefined, "nor one that sends on");
+});
+test("own pages that say nearly the same stand together: not a hidden one, one that names its main page, or the same page for other readers", () => {
+  const F = "https://a.example/", say = (n: number): string => Array.from({ length: 200 }, (_, i) => `w${n}x${i}`).join(" "), pg = (p: string, text: string, head = "", x: Partial<QyRead> = {}): QyPage => qyKeep({ address: F + p, status: 200, hops: 0, headers: {}, ms: 1, html: `<html><title>${p}</title>${head}<p>${text}</p>`, ...x });
+  const l = [pg("a", say(1)), pg("b", say(1)), pg("c", `${say(1)} more`), pg("d", say(2)), pg("hidden", say(1), "<meta name=robots content=noindex>"), pg("led", say(1), `<link rel=canonical href="${F}a">`), pg("self", say(3), `<link rel=canonical href="${F}self">`), pg("self2", say(3)), pg("uk", say(4), `<link rel=alternate hreflang=en-US href="${F}us">`), pg("us", say(4)), pg("short", "Hello there"), pg("short2", "Hello there"), pg("gone", say(2), "", { status: 404 })];
+  assert.deepEqual(qyTwins(l).map((g) => g.map((x) => x.slice(F.length))), [["a", "b", "c"], ["self", "self2"]]);
+  const { v, w } = make(); v.page = "site"; assert.ok(v.draw().includes(W["qy_tw_sub"]!) && v.draw().replace(/[\u2066-\u2069]|<[^>]*>/g, "").includes("Most visited: /recipes/rye/old-oven · Visits: 38")); assert.ok(JSON.stringify(v.doc("en", "ltr")).replace(/[\u2066-\u2069]/g, "").includes("/recipes/rye/old-oven, /recipes/rye"));
+  v.act("twintask:/recipes/rye/old-oven"); assert.equal(v.note!.text, W["qy_said_task"]); assert.ok(!v.draw().includes("twintask:")); w.web!.twins!.rows = []; assert.ok(!v.draw().includes(W["qy_tw_sub"]!));
 });
 test("how the own pages hang together is shown with its figures, in the export too, and not before a first check", () => {
   const { v, w } = make(); v.page = "site"; const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr")); assert.ok(h.includes(W["qy_wb"]!)); assert.ok(h.includes(W["qy_wb_no"]!)); assert.ok(h.includes("/recipes/rye/old-oven")); for (const x of ["/easter", W["qy_wb_far"]!]) assert.ok(out.includes(x), x);

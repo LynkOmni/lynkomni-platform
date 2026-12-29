@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
+ "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
  "texts": {
   "qy_ac": "Vad besökarna gjorde",
   "qy_ac_away": "Gick till en annan webbplats",
@@ -871,6 +871,9 @@
   "qy_try_hint": "<title>Färskt bröd</title><h1>…",
   "qy_try_label": "Sidans kod",
   "qy_try_sub": "Den kontrolleras på den här enheten och inget skickas.",
+  "qy_tw": "Nästan likadana sidor",
+  "qy_tw_most": "Mest besökt: {a}",
+  "qy_tw_sub": "Sådana sidor tar besök från varandra. Behåll en och låt de andra leda dit, eller ge varje sida en egen text.",
   "qy_tx": "Kontrollera din text",
   "qy_tx_also": "Tar också upp: {a}",
   "qy_tx_do": "Kontrollera texten",

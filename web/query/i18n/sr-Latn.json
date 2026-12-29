@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
+ "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
  "texts": {
   "qy_ac": "Šta su posetioci uradili",
   "qy_ac_away": "Otišli na drugi sajt",
@@ -871,6 +871,9 @@
   "qy_try_hint": "<title>Svež hleb</title><h1>…",
   "qy_try_label": "Kod stranice",
   "qy_try_sub": "Proverava se na ovom uređaju i ništa se ne šalje.",
+  "qy_tw": "Gotovo iste stranice",
+  "qy_tw_most": "Najposećenija: {a}",
+  "qy_tw_sub": "Takve stranice oduzimaju posete jedna drugoj. Zadržite jednu i neka ostale vode na nju ili svakoj stranici dajte sopstveni tekst.",
   "qy_tx": "Proverite svoj tekst",
   "qy_tx_also": "Govori i o: {a}",
   "qy_tx_do": "Proveri tekst",

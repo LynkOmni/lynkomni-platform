@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
+ "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
  "texts": {
   "qy_ac": "访客做了什么",
   "qy_ac_away": "去了其他网站",
@@ -871,6 +871,9 @@
   "qy_try_hint": "<title>新鲜面包</title><h1>…",
   "qy_try_label": "页面代码",
   "qy_try_sub": "在此设备上检查，不会发送任何内容。",
+  "qy_tw": "几乎相同的页面",
+  "qy_tw_most": "访问最多：{a}",
+  "qy_tw_sub": "这样的页面会互相抢走访问量。请保留一个，让其他页面指向它，或者为每个页面写自己的内容。",
   "qy_tx": "检查您的文字",
   "qy_tx_also": "还谈到：{a}",
   "qy_tx_do": "检查文字",

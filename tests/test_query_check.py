@@ -156,6 +156,7 @@ class Check(unittest.TestCase):
         see = lambda: self.c.web("m", SITE, "2000-01-01"); self.assertIsNone(see()); self.q.db.execute("insert into qy_visit(owner, site, day, page, source, visits) values('m',?,'2026-12-20','/e','search',9)", (SITE,)); self.run_all(); w = see()
         self.assertEqual(w["taps"], [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [None, 1]]); row = lambda p, n, d, v=0: {"path": p, "links": n, "taps": d, "visits": v}
         self.assertEqual(w["top"][:3], [row("/", 6, 0), row("/a", 2, 1), row("/b", 1, 2)]); self.assertEqual((w["far"], w["far_n"]), ([row("/e", 1, 5, 9), row("/d", 1, 4)], 2)); self.assertEqual((w["alone"], w["alone_n"]), ([row("/lone", 0, None)], 1))
+        self.assertEqual(w["twins"], {"all": 2, "rows": [{"n": 2, "pages": [["/e", 9], ["/d", 0]]}, {"n": 5, "pages": [["/", 0], ["/a", 0], ["/b", 0], ["/c", 0], ["/lone", 0]]}]})      # the group with visits first
         one = lambda p: next(x for x in self.q.page_rows("m", SITE) if x["id"] == AT + p); self.assertEqual([(one(p)["own_links"], one(p)["taps"]) for p in ("/a", "/lone", "/gone")], [(2, 1), (0, None), (None, None)])
         # how a page looks when somebody shares it: what it asks for itself, otherwise its own title and description
         head = lambda p, x: self.w.pages[p].replace(b"</title>", b"</title>" + x.encode(), 1); og = lambda k, v: f'<meta property="og:{k}" content="{v}">'

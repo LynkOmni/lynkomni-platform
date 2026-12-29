@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
+ "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
  "texts": {
   "qy_ac": "Wat bezoekers deden",
   "qy_ac_away": "Gingen naar een andere website",
@@ -871,6 +871,9 @@
   "qy_try_hint": "<title>Vers brood</title><h1>…",
   "qy_try_label": "De code van de pagina",
   "qy_try_sub": "Ze wordt op dit apparaat gecontroleerd en er wordt niets verstuurd.",
+  "qy_tw": "Bijna gelijke pagina's",
+  "qy_tw_most": "Meest bezocht: {a}",
+  "qy_tw_sub": "Zulke pagina's nemen elkaars bezoeken af. Houd er één en laat de andere daarheen leiden, of geef elke pagina een eigen tekst.",
   "qy_tx": "Controleer uw tekst",
   "qy_tx_also": "Gaat ook over: {a}",
   "qy_tx_do": "Tekst controleren",

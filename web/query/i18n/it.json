@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
+ "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
  "texts": {
   "qy_ac": "Che cosa hanno fatto i visitatori",
   "qy_ac_away": "Sono andati su un altro sito",
@@ -871,6 +871,9 @@
   "qy_try_hint": "<title>Pane fresco</title><h1>…",
   "qy_try_label": "Il codice della pagina",
   "qy_try_sub": "Viene controllata su questo dispositivo e non si invia nulla.",
+  "qy_tw": "Pagine quasi uguali",
+  "qy_tw_most": "La più visitata: {a}",
+  "qy_tw_sub": "Queste pagine si tolgono visite a vicenda. Ne tenga una e faccia in modo che le altre portino lì, oppure dia a ogni pagina un testo proprio.",
   "qy_tx": "Controlli il Suo testo",
   "qy_tx_also": "Parla anche di: {a}",
   "qy_tx_do": "Controlla il testo",
