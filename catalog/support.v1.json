@@ -373,6 +373,7 @@
   },
   "email": {
    "per_sender_a_day": 20,
+   "out_mb": 10,
    "rule": "One reply per case with its number and promise. Automatic mail is never answered. Mail that carries the number of the sender's own case is added to it; a number of someone else's case is ignored and never confirmed. More than 20 new cases a day from one sender open no more, and staff see it."
   },
   "rating": {

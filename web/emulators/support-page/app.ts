@@ -22,13 +22,20 @@ import { newSupMore, supportAct, supportInput, supportPageHtml } from "../../../
 import type { SupLook, SupState } from "../../../ts/src/supportview.js";
 import { LiveCheckHelp } from "../../../ts/src/checkhelp.js";
 import { callerHtml, checkHelpAct, checkHelpHtml, newSckState } from "../../../ts/src/checkhelpview.js";
-import { wireNotices } from "../../../ts/src/errorbox.js";
+import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["start", "assistant", "in_line", "next", "reading", "back", "lost", "closed", "danger", "with_person", "allow_facts", "allow_screen", "viewing", "known_problem", "passed", "refund", "solved", "tickets", "help_offered", "is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used", "steps_asked", "steps_done", "someone_added", "invited", "what_helps", "visitor", "visitor_sent", "shop_first", "shop_has_time", "choosing_a_time", "time_chosen"] as const;
+import { sfiJudge, sfiSave } from "../../../ts/src/supportfile.js";
+import type { Notice } from "../../../ts/src/errorbox.js";
+/** The files themselves stay on this device in the sample; a real one goes to the cloud's store. */
+const FILES = new Map<string, Blob>();
+const TYPED = (): boolean => ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName ?? "") && (document.activeElement as HTMLInputElement).type !== "file" && (document.activeElement as HTMLInputElement).value !== "";
+/** Why the last chosen file cannot go. */
+let FILE_SAID: Notice | null = null;
+const STAGES = ["start", "assistant", "in_line", "next", "reading", "back", "lost", "closed", "danger", "with_person", "a_file", "a_file_held", "allow_facts", "allow_screen", "viewing", "known_problem", "passed", "refund", "solved", "tickets", "help_offered", "is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used", "steps_asked", "steps_done", "someone_added", "invited", "what_helps", "visitor", "visitor_sent", "shop_first", "shop_has_time", "choosing_a_time", "time_chosen"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "start", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -65,7 +72,7 @@ function page(): string {
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(GO || "lynkomni.com/support")}</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sup_heading"))}</h1>
-    <div class="twait" data-wait-area data-shape="chat">${GUEST ? `<section class="sup-sec"><h2>${esc(t("sup_vis"))}</h2>${visitorHtml({ t, esc }, VS)}</section>` : `${callerHtml(CKH, look(), Q)}${supportPageHtml(H, look(), V)}${checkHelpHtml(CKH, look(), Q)}`}</div>${appShortFooter(C)}</div>`;
+    <div class="twait" data-wait-area data-shape="chat">${GUEST ? `<section class="sup-sec"><h2>${esc(t("sup_vis"))}</h2>${visitorHtml({ t, esc }, VS)}</section>` : `${FILE_SAID ? noticeHtml(t, FILE_SAID) : ""}${callerHtml(CKH, look(), Q)}${supportPageHtml(H, look(), V)}${checkHelpHtml(CKH, look(), Q)}`}</div>${appShortFooter(C)}</div>`;
 }
 function draw(): void {
   const el = $("#screen"), body = el.querySelector(".tbody"), top = body ? body.scrollTop : 0;
@@ -92,6 +99,13 @@ function send(text: string, confirmed = false): void {
   if (r.found.length && !confirmed) { V.warn = r.found; draw(); return; }
   const w = H.write(V.open, r.text, V.now, V.who.account); if (w.ok && w.id) V.open = w.id; if (!S.online) V.queued += 1; V.draft = ""; V.warn = []; draw();
 }
+/** The person's or the helper's own file: judged here first, then checked (a sample of the cloud's check), and only then seen by the other side. */
+async function sendFile(f: File): Promise<void> {
+  const H0 = H, ticket = V.open; if (!ticket) return; const r = await sfiJudge(t, (n) => new Intl.NumberFormat(W.htmlLang()).format(n), f, "person", "free");
+  if ("notice" in r) { FILE_SAID = r.notice; draw(); return; }
+  const id = crypto.randomUUID(), x = H0.attach(V.who.account, ticket, { id, name: f.name, size: f.size }, V.now); if (!x.ok) { draw(); return; } FILES.set(id, f); const at = x.id!; if (ticket === V.open) V.open = at;
+  const go = (): void => { if (!S.online) { window.setTimeout(go, 1000); return; } H0.fileChecked(at, id, r.state, V.now); if (H0 === H && !TYPED()) draw(); }; window.setTimeout(go, 1200); draw();
+}
 function act(a: string): void {
   const [area = "", what = "", id = ""] = a.split(":");
   if (area === "ch") {
@@ -99,12 +113,13 @@ function act(a: string): void {
     if (what === "send") { send(V.draft); return; }
     if (what === "sendmasked") { send(V.draft, true); return; }
     if (what === "edit") { V.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
-    if (what === "attach") { send(t("sup_x_photo")); return; }
+    if (what === "attach") { document.getElementById("sfiFile")?.click(); return; }
     if (what === "details") { V.details = V.details === id ? "" : id; draw(); return; }
     if (what === "closedetails") { V.details = ""; draw(); return; }
     return;
   }
-  GO = "";
+  if (area === "sfi") { const b = FILES.get(id), m = H.find(V.open)?.messages.find((x) => x.file?.id === id); if (b && m) sfiSave(m.file!.name, b); return; }
+  FILE_SAID = null; GO = "";
   if (a === "sck:lock" || a === "sck:allow") {                                      // both are done on the account site, after a fresh check of who you are
     GO = "account.lynkomni.com/security"; if (a === "sck:allow") later(() => { CKH.allowAgain("ama", true); GO = ""; }); draw(); return;
   }
@@ -166,6 +181,7 @@ function stage(k: Stage): void {
     if (k === "back" || k === "lost") { H.opened("ana", id, at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); H.dropped("ana", V.now); if (k === "lost") H.lostNow(V.now + 2); }
     if (k === "passed") { H.assign(at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); H.helpers.push({ id: "ben", desk: "technical", langs: ["en"], lead: false, online: true, last: 0 }); H.pass("ana", id, { helper: "ben" }, "needs_skill", "-", at + 12); H.accept("ben", id, at + 13); H.say("ben", id, t("sup_x_helper", { who: "Ben" }), at + 14); }
     if (k === "with_person" || k === "allow_facts" || k === "allow_screen" || k === "viewing" || k === "solved") { H.assign(at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); }
+    if (k === "a_file" || k === "a_file_held") { H.assign(at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); H.attach(V.who.account, id, { id: "f1", name: `${t("sup_x_photo")}.jpg`, size: 840_000 }, at + 12); H.fileChecked(id, "f1", k === "a_file" ? "safe" : "held", at + 12); H.attach("ana", id, { id: "f2", name: "printer-steps.pdf", size: 220_000 }, at + 13); H.fileChecked(id, "f2", "warned", at + 13); for (const f of ["f1", "f2"]) FILES.set(f, new Blob(["%PDF-1.7 sample"])); }
     if (k === "with_person") { H.planStep("ana", id, t("sup_x_assist"), at + 12); H.planStep("ana", id, t("sup_x_why"), at + 12); H.planDone("ana", id, 0, at + 13); }
     if (k === "allow_facts") H.askConsent("ana", id, "diagnostics", 30, t("sup_x_why"));
     if (k === "allow_screen" || k === "viewing") { const y = H.askConsent("ana", id, "screen", 15, t("sup_x_why")).id!; if (k === "viewing") { H.answerConsent("ama", y, true, V.now); H.startView("ana", id, V.now); } }
@@ -186,7 +202,7 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (i.type === "checkbox" || i.tagName === "SELECT") return; if (k === "chat") V.draft = i.value; else if (k === "sck:why") Q.why = i.value; else if (k === "sv:text") VS.text = i.value; else supportInput(H, V, k, i.value); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (supportInput(H, V, k, i.value, i.checked) === "chosen" || k === "sup:find") draw(); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k === "sfi:file") { const f = i.files?.[0]; if (f) void sendFile(f); return; } if (supportInput(H, V, k, i.value, i.checked) === "chosen" || k === "sup:find") draw(); });
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "sup:find") { V.words = i.value; draw(); } if (e.key === "Enter" && i.dataset?.["in"] === "chat") { e.preventDefault(); V.draft = i.value; send(V.draft); } });
   $("#panel").addEventListener("change", (e) => {
     const lang = S.lang, was = S.online; if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel();

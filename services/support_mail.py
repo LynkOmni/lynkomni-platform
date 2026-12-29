@@ -17,7 +17,7 @@ from services.support_phone import LynkOmniDesk
 
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "contacts.v1.json"), encoding="utf-8") as _f:
     BOXES = {a["address"]: a["opens"] for a in json.load(_f)["inbound"] if a.get("opens")}
-HERE = "_support"
+HERE, OUT_MB = "_support", SR.REG["automations"]["email"]["out_mb"]
 
 
 class SupportMail(OwnHelpMail):
@@ -80,11 +80,11 @@ class SupportMail(OwnHelpMail):
         if state not in ("safe", "warned") or not s.db.execute("select 1 from support_mail where conv=? and addr!=''", (conv,)).fetchone(): return
         f = s.p.attachments.files.get(aid); c = s.p.support.get(conv)
         if f["by"] in (c["customer"],) or str(f["by"]).startswith("email:"): return
-        if f["size"] > R["out_mb"] * 1048576: s.p.support._log(conv, "system", "file_too_big_for_email", {"file": aid}); return
+        if f["size"] > OUT_MB * 1048576: s.p.support._log(conv, "system", "file_too_big_for_email", {"file": aid}); return
         s.db.execute("insert or ignore into support_mail_files values(?,?)", (aid, conv)); s.db.commit(); s.post(conv)
     def _files_out(s, c):
         """(their numbers, [(name, bytes)]) of the files that wait for this ticket, as many as one email carries."""
-        ids, files, left = [], [], R["out_mb"] * 1048576
+        ids, files, left = [], [], OUT_MB * 1048576
         for (aid,) in s.db.execute("select aid from support_mail_files where conv=? order by rowid limit ?", (c["conv"], R["files"])).fetchall():
             try: got = s.p.attachments.open(aid, {"id": c["customer"], "side": "person"}, download=True)
             except (KeyError, PermissionError): ids.append(aid); continue

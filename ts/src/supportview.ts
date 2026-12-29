@@ -13,6 +13,7 @@ import { supTeam, supportTalk } from "./supporttalk.js";
 import { sortedOptions } from "./menuorder.js";
 import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
+import { sfiBoxHtml, sfiLine } from "./supportfile.js";
 import { sfMine, sfOpen, sfState, sfStep } from "./supportfind.js";
 import { srShopFirst } from "./supportroute.js";
 import { newTcState, timeChoiceAct, timeChoiceHtml, timeChoiceInput } from "./timechoice.js";
@@ -94,6 +95,8 @@ function supWhere(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
   out.push(supSteps(L, st, c));
   if (c.money) out.push(noticeHtml(L.t, { level: c.money === "confirmed" ? "success" : c.money === "refused" ? "warning" : "info", text: L.t(`sup_m_${c.money}`) }));
   if (c.step === "resolved" && c.asked !== null && st.now <= c.resolved! + SUPPORT_RULES.reopen.minutes) out.push(`<div class="sup-btns">${supBtn(L, `sup:notsolved:${c.id}`, "sup_not_solved")}</div>`);
+  if (c.step === "resolved" && !c.fast && c.account === st.who.account && c.asked !== null && st.now <= c.resolved! + SUPPORT_RULES.reopen.minutes) out.push(`<p><strong>${L.esc(L.t("olv_r_hint"))}</strong></p><div class="sup-rate" role="group" aria-label="${L.esc(L.t("olv_r_hint"))}">${SUPPORT_RULES.automations.rating.stars.map((n) => `<button type="button" data-act="sup:rate:${n}" aria-pressed="${c.stars === n}" aria-label="${L.esc(L.t("ohv_rated", { n }))}"><span aria-hidden="true">${n <= (c.stars ?? 0) ? "★" : "☆"}</span></button>`).join("")}</div>${c.stars ? supP(L, L.t("owp_thanks")) : ""}`);
+  if (c.step === "assigned" && c.answered !== null && c.account === st.who.account) out.push(`<div class="sup-btns">${supBtn(L, `sup:thanks:${c.id}`, "sup_solved")}</div>`);
   if (c.step === "resolved") out.push(supP(L, L.t("sup_reopen", { when: L.when(c.resolved! + SUPPORT_RULES.reopen.minutes) })));
   return out.some((x) => x !== "") ? `<div class="sup-where">${out.join("")}</div>` : "";
 }
@@ -127,13 +130,13 @@ const supReason = (c: SuCase): string => (c.fast ? "fast_lane" : c.written && c.
 /** The opened request: where it stands, what a helper asks to see, then the conversation from the shared chat part. */
 function supCase(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
   const seen = H.forPerson(st.who.account, c.id)!;
-  const { msgs, live, lead } = supportTalk(H, { ...c, messages: seen.messages }, { name: L.first, now: st.now, me: st.who.account, team: (d) => supTeam(L.t, d), queued: st.online ? 0 : st.queued, esc: L.esc });
+  const { msgs, live, lead } = supportTalk(H, { ...c, messages: seen.messages }, { name: L.first, now: st.now, me: st.who.account, team: (d) => supTeam(L.t, d), queued: st.online ? 0 : st.queued, esc: L.esc, file: (m) => sfiLine(L.t, L.esc, m, st.who.account, false) });
   const find = sfState(H, c, st.now, st.online, { name: L.first, team: (d) => supTeam(L.t, d), when: L.when });
   const identity = find ? { who: "support" as const, ...(live ? { name: L.first(live), supervisor: lead(live) } : {}), ...find } : live ? { who: "support" as const, name: L.first(live), supervisor: lead(live) } : H.later(c.id, st.now) ? { who: "support" as const } : seen.messages.some((m) => m.from === "assist") ? { who: "assistant" as const } : undefined;
   const asks = H.consents.filter((k) => k.case === c.id && k.account === st.who.account);
   const joined = st.typing && c.step === "assigned" && c.on !== null ? { sign: "typing", author: "support" } : undefined;
   return `<div class="sup-open">${supWhere(H, L, st, c)}${asks.filter((k) => k.state === "asked").map((k) => supConsent(L, st, k)).join("")}${asks.filter((k) => supOn(k, st.now)).map((k) => supActive(L, k)).join("")}
-    ${threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: c.text, side: c.side, msgs, online: st.online, queued: st.queued, ...(joined ? { sign: joined } : {}), assistFirst: c.step === "assistant", ...(supReason(c) ? { reason: supReason(c) } : {}), draft: st.draft, draftHint: L.t("sup_reply_hint"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch", ...(identity ? { identity } : {}) })}${c.audit.some((a) => a.what === "wrong_said") && sfOpen(c) ? `<div class="sup-where">${supP(L, L.t("sup_wrong_ok"))}</div>` : sfOpen(c) && c.asked !== null && !c.fast && c.account === st.who.account ? `<div class="sup-where"><div class="sup-btns">${supBtn(L, `sup:wrong:${c.id}`, "sup_wrong")}</div></div>` : ""}${supMates(H, L, st, c)}<div class="sup-where"><h3>${L.esc(L.t("sup_history"))}</h3>${outputsHtml(L.t, L.esc, `sup:file:${c.id}`, "ghost")}</div></div>`;
+    ${threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: c.text, side: c.side, msgs, online: st.online, queued: st.queued, ...(joined ? { sign: joined } : {}), assistFirst: c.step === "assistant", ...(supReason(c) ? { reason: supReason(c) } : {}), draft: st.draft, draftHint: L.t("sup_reply_hint"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch", ...(identity ? { identity } : {}) })}${sfiBoxHtml(L.t, L.esc)}${c.audit.some((a) => a.what === "wrong_said") && sfOpen(c) ? `<div class="sup-where">${supP(L, L.t("sup_wrong_ok"))}</div>` : sfOpen(c) && c.asked !== null && !c.fast && c.account === st.who.account ? `<div class="sup-where"><div class="sup-btns">${supBtn(L, `sup:wrong:${c.id}`, "sup_wrong")}</div></div>` : ""}${supMates(H, L, st, c)}<div class="sup-where"><h3>${L.esc(L.t("sup_history"))}</h3>${outputsHtml(L.t, L.esc, `sup:file:${c.id}`, "ghost")}</div></div>`;
 }
 /** The person's requests, newest first, one opened in place. */
 function supCases(H: LiveSupport, L: SupLook, st: SupState): string {
@@ -177,6 +180,8 @@ export function supportAct(H: LiveSupport, st: SupState, act: string, L?: SupLoo
   if (what === "leave") { st.open = ""; return H.letGo(me, a, me, st.now).ok; }
   if (what === "matesyes" || what === "matesno") { const ok = H.answerInvite(me, a, what === "matesyes", st.now).ok; if (ok && what === "matesyes") st.open = a; return ok; }
   if (what === "needsave") { H.setNeeds(me, st.needs ?? [], true); st.needs = null; return true; }
+  if (what === "rate") { H.rate(me, st.open, Number(a), st.now); return true; }
+  if (what === "thanks") { H.thanks(me, a, st.now); return true; }
   if (what === "file" && L) { const c = H.find(a); if (c && H.forPerson(me, a)) deliverOutput(scHistory(c, { t: L.t, when: L.when, name: L.first, lang: L.lang, dir: L.dir ?? "ltr", me }), b as OutputKind); return false; }
   if (what === "solved") return H.solvedByAssist(a, st.now).ok;
   if (what === "time") { const id = st.open; return timeChoiceAct(st.time, a, { choose: (at) => H.chooseTime(id, at, st.now).ok, back: () => H.giveBackTime(id, st.now).ok }); }

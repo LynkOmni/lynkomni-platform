@@ -35,7 +35,12 @@ import { adDeskAct, adDeskHtml, adDeskInput, adkMineHtml, newAdkView } from "../
 import type { AdkLook } from "../../../ts/src/addeskview.js";
 
 declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "came_by_email", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger"] as const;
+import { sfiJudge, sfiSave } from "../../../ts/src/supportfile.js";
+import { SUPPORT_RULES } from "../../../ts/src/support.generated.js";
+/** The files themselves stay on this device in the sample; a real one goes to the cloud's store. */
+const FILES = new Map<string, Blob>();
+const TYPED = (): boolean => ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName ?? "") && (document.activeElement as HTMLInputElement).type !== "file" && (document.activeElement as HTMLInputElement).value !== "";
+const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "came_by_email", "a_file", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -104,6 +109,7 @@ function stage(k: Stage): void {
     H.helpers[0]!.desk = "advertisers"; V.open = ask("dora", "adk_x_ask", m(9, 15), { topic: "general", asks: "advertiser" }); H.assign(m(9, 16));
   }
   H.opened("ana", a, m(9, 56));
+  if (k === "a_file") { H.attach("ama", a, { id: "f1", name: `${t("sud_x_photo")}.jpg`, size: 840_000 }, m(9, 57)); H.fileChecked(a, "f1", "safe", m(9, 57)); H.attach("ama", a, { id: "f3", name: "notes.docx", size: 90_000 }, m(9, 57)); H.fileChecked(a, "f3", "held", m(9, 57)); H.attach("ana", a, { id: "f2", name: "printer-steps.pdf", size: 220_000 }, m(9, 58)); for (const f of ["f1", "f2", "f3"]) FILES.set(f, new Blob(["%PDF-1.7 sample"])); }
   if (k === "came_by_email") H.find(a)!.mail = { sure: true };
   if (k === "ticket_board") { H.helpers.push({ id: "bilal", desk: "technical", langs: ["en", S.lang], lead: false, online: true, last: 0 }); for (const [who, text, h] of [["grace", "sud_x_same", 7], ["dora", "sud_x_printer", 8]] as const) { const x = ask(who, text, m(h)); H.assign(m(h)); const by = H.find(x)!.helper; if (h === 7 && by) { H.say(by, x, t("sud_x_fix"), m(h, 5)); H.resolve(by, x, m(h, 6)); } } V.board2.on = true; }
   if (k === "linked_tickets") { H.split("ana", a, [{ topic: "payments", text: t("sud_x_drawer") }, { topic: "billing", text: t("sud_x_same") }], m(9, 57)); H.helpers.push({ id: "bilal", desk: "payments", langs: ["en"], lead: false, online: true, last: 0 }); H.assign(m(9, 58)); H.askExpert("ana", a, "bilal", 30, m(9, 58)); H.giveWord("ana", a, m(11), m(9, 58)); H.planStep("ana", a, t("sup_plan_hint"), m(9, 58)); }
@@ -138,17 +144,25 @@ function send(text: string, confirmed = false, wait = false): void {
   const r = prepareSend(CHAT, t, text); if (r.found.length && !confirmed) { V.warn = r.found; draw(); return; }
   if (sudSay(H, V, t, r.text, wait)) LOG.emit("ConversationReplied", { conversation: V.open }, "server"); draw();
 }
+/** The person's or the helper's own file: judged here first, then checked (a sample of the cloud's check), and only then seen by the other side. */
+async function sendFile(f: File): Promise<void> {
+  const H0 = H, ticket = V.open; if (!ticket) return; const r = await sfiJudge(t, (n) => new Intl.NumberFormat(W.htmlLang()).format(n), f, "staff", "free", H.find(ticket)?.mail ? SUPPORT_RULES.automations.email.out_mb : Infinity);
+  if ("notice" in r) { V.msg = r.notice; draw(); return; }
+  const id = crypto.randomUUID(), x = H0.attach(V.me, ticket, { id, name: f.name, size: f.size }, V.now); if (!x.ok) { draw(); return; } FILES.set(id, f); const at = x.id!; if (ticket === V.open) V.open = at;
+  const go = (): void => { if (!S.online) { window.setTimeout(go, 1000); return; } H0.fileChecked(at, id, r.state, V.now); if (H0 === H && !TYPED()) draw(); }; window.setTimeout(go, 1200); draw();
+}
 function act(a: string): void {
   if (GATE.act(a)) return;
   const [area = "", what = "", id = ""] = a.split(":");
   if (area === "ch") {
     if (what === "send" || what === "sendmasked") { send(V.draft, what === "sendmasked"); return; }
     if (what === "edit") { V.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
-    if (what === "attach") { V.msg = null; send(t("sud_x_photo")); return; }
+    if (what === "attach") { V.msg = null; if (!S.online) { sudSay(H, V, t, " "); draw(); return; } document.getElementById("sfiFile")?.click(); return; }
     if (what === "details") { V.details = V.details === id ? "" : id; draw(); return; }
     if (what === "closedetails") { V.details = ""; draw(); }
     return;
   }
+  if (area === "sfi") { const b = FILES.get(id), c = H.find(V.open), m = c?.messages.find((x) => x.file?.id === id); if (what === "open") { if (b && m) sfiSave(m.file!.name, b); } else if (c) { H.fileChecked(c.id, id, what === "let" ? "warned" : "refused", V.now, V.me); draw(); } return; }
   if (area === "aw") { WD.me = V.me; if (wrongDeskAct(WR, WD, t, S.online, (s) => NEWEST[s] ?? 0, V.now, a)) draw(); return; }
   if (area === "adk") { AV.me = V.me; if (adDeskAct(AD, AV, t, S.online, V.now, a)) draw(); return; }
   if (area !== "sud") return;
@@ -209,7 +223,7 @@ function main(): void {
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "chat") V.draft = i.value; else if (k && k.startsWith("stc:") && i.tagName === "TEXTAREA") supportTeamInput(V, k, i.value); else if (k && i.tagName === "INPUT" && ticketBoardInput(V, k, i.value)) return; else if (k && i.tagName === "INPUT" && supportLeadInput(H, V, k, i.value)) return; else if (k === "sud:note") V.note = i.value; else if (k === "sud:why") V.why = i.value; else if (k && adDeskInput(AV, k, i.value)) return; else if (k?.startsWith("aw:why:")) WD.whys[k.slice(7)] = i.value; });
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "chat") { e.preventDefault(); V.draft = i.value; send(V.draft); return; } GATE.key(e); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && supportTeamInput(V, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && ticketBoardInput(V, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && supportLeadInput(H, V, k, i.value) === "chosen") { draw(); return; } if (k) adDeskInput(AV, k, i.value); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k === "sfi:file") { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void sendFile(f); return; } if (k && i.tagName === "SELECT" && supportTeamInput(V, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && ticketBoardInput(V, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && supportLeadInput(H, V, k, i.value) === "chosen") { draw(); return; } if (k) adDeskInput(AV, k, i.value); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });
   window.setInterval(() => { if (GATE.tick()) draw(); }, 1000);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 1180);

@@ -149,7 +149,7 @@ const SC_WHAT: Readonly<Record<string, string>> = { opened: "sud_h_opened", aske
 /** The person's own copy of a ticket, in order, for a file or paper: what happened and what was said, never a private note. A covered
  *  message is the person's own and stands there as they wrote it. */
 export function scHistory(c: SuCase, L: { t: (k: string, v?: Record<string, string | number>) => string; when: (at: number) => string; name: (id: string) => string; lang: string; dir: "ltr" | "rtl"; me: string }): OutDoc {
-  const said = c.messages.filter((m) => m.from !== "note").map((m) => ({ at: m.at, cells: [L.when(m.at), m.from === "assist" ? "LynkAssist" : m.from === "helper" ? `${L.name(m.who)} · LynkSupport` : L.name(m.who), m.text] }));
+  const said = c.messages.filter((m) => m.from !== "note").map((m) => ({ at: m.at, cells: [L.when(m.at), m.from === "assist" ? "LynkAssist" : m.from === "helper" ? `${L.name(m.who)} · LynkSupport` : L.name(m.who), m.file ? m.file.name : m.text] }));
   const done = scTimeline(c, false).filter((x) => SC_WHAT[x.what] !== undefined).map((x) => ({ at: x.at, cells: [L.when(x.at), "", L.t(SC_WHAT[x.what]!)] }));
   const rows = [...done, ...said].map((x, i) => ({ x, i })).sort((a, b) => a.x.at - b.x.at || a.i - b.i).map(({ x }) => x.cells);
   return { title: L.t("sud_no", { id: c.ref }), about: [c.text, `${L.t("sud_h_opened")}: ${L.when(c.at)}`], sections: [{ heading: L.t("sup_history"), table: { head: [L.t("sup_col_when"), L.t("sup_col_who"), L.t("sup_col_what")], rows } }], lang: L.lang, dir: L.dir, file: c.ref };

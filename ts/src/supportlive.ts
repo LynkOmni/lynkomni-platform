@@ -37,13 +37,15 @@ export interface SuBoard { waiting: number; longest: number; atRisk: string[]; m
 export interface SuAsk { account: string; topic: SuTopic; side: "internal" | "external"; asks: SuAsks; service: string; level: SuLevel; lang: string; country: string; text: string; at: number;
   /** A known issue of the register. */ issue?: string; /** How much it stops the person. */ stops?: SrStops; /** Helpers a complaint is about: it is closed to them. */ about?: string[];
   /** It can only be solved from this moment on (a partner or a shop that opens then): it is given then, and the promise counts from then. */ ready?: number }
-export interface SuMessage { from: "person" | "assist" | "helper" | "note" | "system"; who: string; text: string; at: number; origin: string; /** Covered at the desk because it hurts: still there, opened only on purpose. */ covered?: boolean }
+export interface SuMessage { from: "person" | "assist" | "helper" | "note" | "system"; who: string; text: string; at: number; origin: string; /** Covered at the desk because it hurts: still there, opened only on purpose. */ covered?: boolean; /** A file in place of words; the other side sees it after its check. */ file?: SuFile }
+export interface SuFile { id: string; name: string; size: number; state: "checking" | "safe" | "warned" | "held" | "refused" }
 export type SuNeed = (typeof SR.routing.needs.list)[number];
 /** A colleague, or someone who helps for the person: sees the ticket and writes in it after their own yes. */
 export interface SuMate { who: string; as: "colleague" | "for_me"; yes: boolean; at: number }
 /** A sample ticket a helper answers to earn a skill, and what the lead said about it. */
 export interface SuPractice { id: string; who: string; skill: string; case: string; text: string; answer: string; state: "open" | "sent" | "good" | "again"; /** A new or changed problem: one good answer is enough. */ issue?: string }
 export interface SuCase extends SuAsk {
+  /** 1 to 5, by the person. */ stars?: number;
   /** They wrote by email and are not signed in: general help only; sure: the sender was proven (services/support_mail.py). */ mail?: { sure: boolean };
   id: string; /** The number people see (LOCASE-); the id is the engine's own key. */ ref: string; desk: SuDeskId; fast: boolean;
   /** Since when the helper has the ticket open and is in the conversation; before that they are still reading. */ on: number | null; step: SuStep; helper: string | null; messages: SuMessage[]; tried: string[];
@@ -322,6 +324,28 @@ export class LiveSupport {
     if (wait && c.step === "assigned") { c.step = "waiting_for_person"; c.pauses.push({ from: at, to: null }); }
     return { ok: true, id };
   }
+  /** A file from the person, someone on the ticket, or its helper. The same file twice is one. A helper's file is an answer only once the person can see it. */
+  attach(who: string, id: string, file: { id: string; name: string; size: number }, at: number): SuRes {
+    const c = this.find(id); if (!c) return { ok: false, why: "unknown" }; if (c.messages.some((m) => m.file?.id === file.id)) return { ok: true, id: c.id }; if (!file.name.trim() || !(file.size > 0)) return { ok: false, why: "empty" };
+    const helper = c.helper === who || c.with.includes(who), f: SuFile = { id: file.id, name: file.name.trim().slice(0, 120), size: file.size, state: "checking" };
+    if (helper) { if (!["assigned", "waiting_for_person"].includes(c.step)) return { ok: false, why: "not_yours" }; if (this.helper(who)?.learner && c.with.length === 0) return { ok: false, why: "learner" }; c.messages.push({ from: "helper", who, text: "", at, origin: id, file: f }); return { ok: true, id }; }
+    const r = this.write(id, f.name, at, who); if (!r.ok) return r; const now = this.find(r.id!)!, m = now.messages.filter((x) => x.from === "person").at(-1)!; m.text = ""; m.file = f; if (now.text === "") now.text = f.name; return r;
+  }
+  /** What the check, or a lead who did not send it, said about a file. */
+  fileChecked(id: string, file: string, state: Exclude<SuFile["state"], "checking">, at: number, by = ""): SuRes {
+    const c = this.find(id), m = c?.messages.find((x) => x.file?.id === file); if (!c || !m) return { ok: false, why: "unknown" };
+    if (by && (m.file!.state !== "held" || m.who === by || !this.helper(by)?.lead)) return { ok: false, why: "not_yours" };
+    m.file!.state = state; if (m.from === "helper" && c.answered === null && (state === "safe" || state === "warned")) { c.answered = at; if (c.on === null) c.on = at; } return { ok: true, id };
+  }
+  /** How the help was, from the person alone and only if they like: one tap, changed as long as the ticket can be opened again. Never after the fast lane. */
+  rate(account: string, id: string, stars: number, at: number): SuRes {
+    const c = this.find(id); if (!c || c.account !== account) return { ok: false, why: "not_yours" }; if (c.step !== "resolved" || c.fast || at > c.resolved! + SR.reopen.minutes) return { ok: false, why: "closed" };
+    if (!(SR.automations.rating.stars as readonly number[]).includes(stars)) return { ok: false, why: "stars" }; c.stars = stars; return { ok: true, id };
+  }
+  /** All ratings together, the average times 100; nothing below 5 answers, and never by helper. */
+  rated(): { n: number; average100: number } | null { const v = this.cases.flatMap((c) => (c.stars === undefined ? [] : [c.stars])); return v.length < SR.automations.rating.hide_below ? null : { n: v.length, average100: Math.floor((v.reduce((s, x) => s + x, 0) * 200 + v.length) / (2 * v.length)) }; }
+  /** Solved by the person themself: the helper does not have to press it. */
+  thanks(account: string, id: string, at: number): SuRes { const c = this.find(id); if (!c || c.account !== account) return { ok: false, why: "not_yours" }; if (c.step !== "assigned" && c.step !== "waiting_for_person") return { ok: false, why: "closed" }; return this.resolve(c.helper!, id, at); }
   /** A note for the desk only: never shown to the person, never counted as an answer. */
   note(who: string, id: string, text: string, at: number): SuRes { const c = this.find(id); if (!c) return { ok: false, why: "unknown" }; if (!this.atDesk(who, c)) return { ok: false, why: "desk" }; c.messages.push({ from: "note", who, text, at, origin: id }); return { ok: true, id }; }
   private resume(c: SuCase, at: number): void { const p = c.pauses[c.pauses.length - 1]; if (p && p.to === null) p.to = at; }

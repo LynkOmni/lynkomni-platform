@@ -5,6 +5,7 @@
  *  and the same person's other requests, joined only with a reason. Words: prefix sud_. Acts are sud:<what>:<id>; the chat's are ch:. */
 import type { LiveSupport, SuCase, SuClock, SuDeskId } from "./supportlive.js";
 import type { SupportAutomations } from "./supportauto.js";
+import { sfiBoxHtml, sfiLine } from "./supportfile.js";
 import { threadHtml } from "./chatview.js";
 import type { ChatLook } from "./chatview.js";
 import { supportBarHtml, supportBoardHtml, supportOffersHtml, supportPassHtml, supportShiftHtml } from "./supportleadview.js";
@@ -68,13 +69,13 @@ function sudHistory(L: SudLook, c: SuCase): string {
 function sudCase(H: LiveSupport, A: SupportAutomations, L: SudLook, st: SudState): string {
   const c = st.open ? H.forHelper(st.me, st.open) : null; if (!c) return `<div class="sud-main"><p class="sud-none">${L.esc(L.t("sud_none"))}</p></div>`;
   const k = H.clocks(c.id, st.now)!, mine = c.helper === st.me && sudOpen(c), inIt = mine || (c.with.includes(st.me) && sudOpen(c)), s = mine ? A.suggest(st.me, c.id, st.now) : null, notes = c.messages.filter((m) => m.from === "note");
-  const { msgs } = supportTalk(H, c, { name: L.name, now: st.now, me: st.me, team: (d) => supTeam(L.t, d), esc: L.esc, covered: (n) => coveredText(L, st, c, n) });
+  const { msgs } = supportTalk(H, c, { name: L.name, now: st.now, me: st.me, team: (d) => supTeam(L.t, d), esc: L.esc, covered: (n) => coveredText(L, st, c, n), file: (m) => sfiLine(L.t, L.esc, m, st.me, !!H.helpers.find((h) => h.id === st.me)?.lead) });
   const draft = sudDraft(s?.answer?.sentences ?? [], c.messages.map((m) => m.text));
   // LynkAssist's help stands in the conversation for the helper only (CHAT IDENTITY 119): labelled so, never sent by itself, never on the person's page
   if (draft) msgs.push({ id: `${c.id}-tip`, author: "assistant", out: false, text: draft, at: st.now, state: "accepted", agentOnly: true, noteHtml: `<span class="sud-acts">${sudBtn(L, "sud:use", "sud_use", "ghost")}</span>` });
   const tried = c.tried.length ? `<p class="sud-tried"><strong>${L.esc(L.t("sud_tried"))}</strong> ${L.esc(c.messages.filter((m) => m.from === "assist").map((m) => m.text).join(" "))}</p>` : "";
-  const talk = inIt ? threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: L.name(c.account), side: c.side, msgs, online: st.online, teamView: true, draft: st.draft, draftHint: L.t("sud_hint_answer"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch", ...(c.mail ? { byEmail: true } : {}) })
-    : `<ul class="sud-log">${msgs.filter((m) => !m.line).map((m) => `<li><span>${L.esc(L.when(m.at))}</span><span>${L.esc(m.text)}</span></li>`).join("")}</ul>`;
+  const talk = inIt ? threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: L.name(c.account), side: c.side, msgs, online: st.online, teamView: true, draft: st.draft, draftHint: L.t("sud_hint_answer"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch" }) + sfiBoxHtml(L.t, L.esc)
+    : `<ul class="sud-log">${msgs.filter((m) => !m.line).map((m) => `<li><span>${L.esc(L.when(m.at))}</span><span>${L.esc(m.text)}</span>${m.noteHtml && c.messages.some((x) => x.file) ? m.noteHtml : ""}</li>`).join("")}</ul>`;
   const acts = mine ? `<div class="sud-acts">${sudBtn(L, "sud:wait", "sud_wait", "ghost")}${sudBtn(L, "sud:solve", "sud_solve", "", c.answered === null ? L.t("sud_answer_first") : "")}${coverHtml(L, c)}</div>` : "";
   return `<div class="sud-main"><h2>${L.esc(L.name(c.account))} · ${L.esc(L.t(`sud_t_${c.topic}`))}</h2>${supDangerHtml(L.t, c)}${ticketFactsHtml(L, c)}${c.after ? `<p>${L.esc(L.t("sud_linked", { id: H.find(c.after)?.ref ?? "" }))}</p>` : ""}
     <div class="sud-clocks">${sudClock(L, "sud_first", k.reply, c.answered !== null || !sudOpen(c))}${sudClock(L, "sud_resolve", k.resolve, !sudOpen(c))}</div>${ticketNeedsHtml(H, L, c)}${c.mail ? noticeHtml(L.t, { level: c.mail.sure ? "info" : "warning", text: L.t(c.mail.sure ? "sud_mail" : "sud_unsure"), how: L.t("sud_mail_how") }) : ""}${tried}

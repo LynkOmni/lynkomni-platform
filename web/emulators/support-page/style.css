@@ -83,3 +83,5 @@
 .sup-mates button, .sup-where .out-row button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
 .sup-where h3 { margin: 0; font: 700 15px var(--font-heading); color: var(--brand-ink); } .sup-where .out-row { display: flex; flex-wrap: wrap; gap: 8px; } .sup-where .out-label { display: none; }
 .sup-tick input:focus-visible, .sup-mates button:focus-visible, .out-row button:focus-visible { outline: 3px solid var(--focus-ring); }
+.sup-rate { display: flex; flex-wrap: wrap; gap: 4px; margin-block-end: 8px; }
+.sup-rate button { min-inline-size: 48px; min-block-size: 48px; border: 0; background: transparent; color: var(--brand-ink); font-size: 26px; line-height: 1; cursor: pointer; }
