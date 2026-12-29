@@ -3613,6 +3613,27 @@
      "lynkomni": "In minutes, fuel and money, from the business's own figure",
      "built": true,
      "where": "ts/src/fleetmore.ts (ts/test/fleetmore.test.ts) and ts/src/fleetmoreview.ts"
+    },
+    {
+     "id": "jobs_by_hand",
+     "leader": "Jobs typed or pasted, one or many",
+     "lynkomni": "Every row checked first; a wrong row says why and the good ones still join",
+     "built": true,
+     "where": "ts/src/dispatchmore.ts (ts/test/dispatchmore.test.ts) and web/emulators/motion-dispatch-desk"
+    },
+    {
+     "id": "plan_beside_day",
+     "leader": "The plan beside what happened",
+     "lynkomni": "Built only from the driver's own marks; a missing mark is shown as not known, and nobody gets a score",
+     "built": true,
+     "where": "ts/src/dispatchmore.ts (ts/test/dispatchmore.test.ts) and web/emulators/motion-dispatch-desk"
+    },
+    {
+     "id": "job_notes",
+     "leader": "Notes between driver and office",
+     "lynkomni": "On the job itself; ready words on the way so nobody types while driving; no phone number or email kept; gone after 30 days",
+     "built": true,
+     "where": "ts/src/dispatchmore.ts (ts/test/dispatchmore.test.ts) and web/emulators/motion-driver-phone"
     }
    ],
    "tasks_target": 20,

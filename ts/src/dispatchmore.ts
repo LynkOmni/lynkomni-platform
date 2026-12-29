@@ -38,7 +38,7 @@ export class LiveDispatchDay {
   /** Pasted rows: reference, place, from, to, load. All are looked at first; none goes in while one has a mistake. */
   paste(by: string, text: string, find: (name: string) => LocPlace | null): { ok: boolean; put: string[]; bad: { row: number; why: string }[] } {
     if (!this.boss(by)) return { ok: false, put: [], bad: [{ row: 0, why: "not_allowed" }] }; const lines = text.split(/\r?\n/).filter((x) => x.trim()), bad: { row: number; why: string }[] = [], good: DmoNew[] = []; if (!lines.length || lines.length > DMO.paste_most) return { ok: false, put: [], bad: [{ row: 0, why: lines.length ? "too_many" : "ref_missing" }] };
-    lines.forEach((l, i) => { const [ref = "", place = "", from = "", to = "", load = ""] = l.split(l.includes("\t") ? "\t" : ";"), r = this.read({ ref, place, from, to, load }, find); if ("why" in r) { bad.push({ row: i + 1, why: r.why }); return; } if (good.some((g) => g.ref === r.ref) || this.D.jobs.some((j) => j.ref === r.ref && j.state !== "cancelled")) { bad.push({ row: i + 1, why: "already_there" }); return; } good.push(r); });
+    lines.forEach((l, i) => { const [ref = "", place = "", from = "", to = "", load = ""] = l.split(l.includes("\t") ? "\t" : /[;؛；]/), r = this.read({ ref, place, from, to, load }, find); if ("why" in r) { bad.push({ row: i + 1, why: r.why }); return; } if (good.some((g) => g.ref === r.ref) || this.D.jobs.some((j) => j.ref === r.ref && j.state !== "cancelled")) { bad.push({ row: i + 1, why: "already_there" }); return; } good.push(r); });
     if (bad.length) return { ok: false, put: [], bad }; return { ok: true, put: good.map((g) => this.put(by, g).id!), bad };
   }
 

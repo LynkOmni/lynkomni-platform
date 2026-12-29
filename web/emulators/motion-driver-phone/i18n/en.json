@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "a6c22c02e86422163aa0a29a893a49825935e887015e96076b123bd876f15ed7",
+ "source_sha256": "0cd1f6cd38867a71dcd5ea87bb3b278765b6b38b1278bb5848ea424bb11b49f8",
  "texts": {
   "mdp_all_ok": "Nothing to report. You can drive.",
   "mdp_arrive": "I have arrived",
@@ -55,6 +55,18 @@
   "mdp_b_read": "I checked every seat",
   "mdp_b_title": "Check every seat",
   "mdp_b_walk": "Walk to the back of the bus, look at every seat and type the code there.",
-  "mdp_b_wrong": "This is not the code at the back of this bus."
+  "mdp_b_wrong": "This is not the code at the back of this bus.",
+  "mdp_n_driving": "Stop the vehicle before you use the phone. Ready words are enough on the way.",
+  "mdp_n_q_call_me": "Please call me",
+  "mdp_n_q_cannot_find": "I cannot find the place",
+  "mdp_n_q_late": "I will be late",
+  "mdp_n_q_road_closed": "The road is closed",
+  "mdp_n_q_understood": "Understood",
+  "mdp_n_send": "Send the note",
+  "mdp_n_w_contact": "Leave out phone numbers and email addresses.",
+  "mdp_n_write": "Write a note",
+  "mdp_note_eg": "Use the back gate",
+  "mdp_note_rule": "Only the driver and the office read these.",
+  "mdp_notes": "Notes on this job"
  }
 }
