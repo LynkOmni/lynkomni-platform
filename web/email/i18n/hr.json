@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Vaš račun će biti zatvoren",
   "em_account_created": "Vaš LynkOmni račun je spreman",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "Izvješće za upravu je spremno",
   "em_booking_place_free": "Sada ima slobodno mjesto za vas",
   "em_booking_place_gone": "Odaberite drugo mjesto",
+  "em_booking_work_no": "Vaše službeno putovanje nije odobreno",
+  "em_booking_work_waits": "Službeno putovanje čeka vaš pristanak",
+  "em_booking_work_yes": "Vaše je službeno putovanje odobreno",
   "em_confirm_your_number": "Potvrdite svoj telefonski broj",
   "em_consent_ending": "Dopuštenje koje ste dali uskoro istječe",
   "em_contact_change_requested": "Promjena vaše e-pošte ili telefona čeka",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Ваш аккаунт будет закрыт",
   "em_account_created": "Ваш аккаунт LynkOmni готов",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "Отчёт для совета готов",
   "em_booking_place_free": "Для вас освободилось место",
   "em_booking_place_gone": "Пожалуйста, выберите другое место",
+  "em_booking_work_no": "Вашу рабочую поездку не одобрили",
+  "em_booking_work_waits": "Рабочая поездка ждёт вашего согласия",
+  "em_booking_work_yes": "Вашу рабочую поездку одобрили",
   "em_confirm_your_number": "Подтвердите свой номер телефона",
   "em_consent_ending": "Данное вами разрешение скоро закончится",
   "em_contact_change_requested": "Изменение вашей почты или телефона ожидает",

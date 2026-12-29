@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "החשבון שלך ייסגר",
   "em_account_created": "חשבון LynkOmni שלך מוכן",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "דוח הדירקטוריון מוכן",
   "em_booking_place_free": "יש עכשיו מקום פנוי בשבילך",
   "em_booking_place_gone": "נא לבחור מקום אחר",
+  "em_booking_work_no": "נסיעת העבודה שלך לא אושרה",
+  "em_booking_work_waits": "נסיעת עבודה ממתינה לאישורך",
+  "em_booking_work_yes": "נסיעת העבודה שלך אושרה",
   "em_confirm_your_number": "נא לאשר את מספר הטלפון שלך",
   "em_consent_ending": "הרשאה שנתת עומדת להסתיים",
   "em_contact_change_requested": "שינוי בדוא\"ל או בטלפון שלך ממתין",

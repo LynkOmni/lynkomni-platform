@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "ستاسو حساب به وتړل شي",
   "em_account_created": "ستاسو د LynkOmni حساب چمتو دی",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "د بورډ راپور چمتو دی",
   "em_booking_place_free": "اوس ستاسو لپاره یو ځای خالي دی",
   "em_booking_place_gone": "مهرباني وکړئ بل ځای وټاکئ",
+  "em_booking_work_no": "ستاسو د کار سفر منظور نه شو",
+  "em_booking_work_waits": "د کار یو سفر ستاسو منظورۍ ته په تمه دی",
+  "em_booking_work_yes": "ستاسو د کار سفر منظور شو",
   "em_confirm_your_number": "مهرباني وکړئ خپله د ټیلیفون شمېره تایید کړئ",
   "em_consent_ending": "هغه اجازه چې تاسو ورکړې ژر پای ته رسېږي",
   "em_contact_change_requested": "ستاسو د برېښنالیک یا ټیلیفون بدلون په تمه دی",

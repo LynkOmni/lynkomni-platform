@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Профилът ви ще бъде закрит",
   "em_account_created": "Профилът ви в LynkOmni е готов",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "Докладът за борда е готов",
   "em_booking_place_free": "Вече има свободно място за вас",
   "em_booking_place_gone": "Моля, изберете друго място",
+  "em_booking_work_no": "Служебното ви пътуване не е одобрено",
+  "em_booking_work_waits": "Служебно пътуване чака вашето съгласие",
+  "em_booking_work_yes": "Служебното ви пътуване е одобрено",
   "em_confirm_your_number": "Моля, потвърдете телефонния си номер",
   "em_consent_ending": "Дадено от вас разрешение скоро изтича",
   "em_contact_change_requested": "Промяна на имейла или телефона ви чака",

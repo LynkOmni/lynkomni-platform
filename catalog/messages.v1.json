@@ -2999,6 +2999,66 @@
    "note": "The hall, airline or bus company changed its layout and a place the person bought is no longer there: they choose another free place or their money back (services/layouts.py)"
   },
   {
+   "id": "booking_work_waits",
+   "area": "bookings",
+   "trigger": "a trip for work above the company's own limit",
+   "audience": "manager",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "Somebody asked for a trip for work that needs a yes: the owner and every manager but the person who asked (services/booking_work.py). Never the reason or the price"
+  },
+  {
+   "id": "booking_work_yes",
+   "area": "bookings",
+   "trigger": "a trip for work was approved",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "Told to the person who asked"
+  },
+  {
+   "id": "booking_work_no",
+   "area": "bookings",
+   "trigger": "a trip for work was refused",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "Told to the person who asked; the place is given back by the rules of its business"
+  },
+  {
    "id": "booking_place_free",
    "area": "bookings",
    "trigger": "a place became free for somebody on the waiting list",

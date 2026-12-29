@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "வாரிய அறிக்கை தயார்",
   "em_booking_place_free": "இப்போது உங்களுக்காக ஓர் இடம் காலியாக உள்ளது",
   "em_booking_place_gone": "வேறொரு இடத்தைத் தேர்ந்தெடுக்கவும்",
+  "em_booking_work_no": "உங்கள் பணிப் பயணம் அனுமதிக்கப்படவில்லை",
+  "em_booking_work_waits": "ஒரு பணிப் பயணம் உங்கள் ஒப்புதலுக்காகக் காத்திருக்கிறது",
+  "em_booking_work_yes": "உங்கள் பணிப் பயணம் அனுமதிக்கப்பட்டது",
   "em_confirm_your_number": "உங்கள் தொலைபேசி எண்ணை உறுதிப்படுத்துங்கள்",
   "em_consent_ending": "நீங்கள் அளித்த அனுமதி விரைவில் முடிகிறது",
   "em_contact_change_requested": "உங்கள் மின்னஞ்சல் அல்லது தொலைபேசி மாற்றம் காத்திருக்கிறது",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Hesabınız kapatılacak",
   "em_account_created": "LynkOmni hesabınız hazır",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "Kurul raporu hazır",
   "em_booking_place_free": "Şimdi sizin için boş bir yer var",
   "em_booking_place_gone": "Lütfen başka bir yer seçin",
+  "em_booking_work_no": "İş seyahatiniz onaylanmadı",
+  "em_booking_work_waits": "Bir iş seyahati onayınızı bekliyor",
+  "em_booking_work_yes": "İş seyahatiniz onaylandı",
   "em_confirm_your_number": "Lütfen telefon numaranızı onaylayın",
   "em_consent_ending": "Verdiğiniz bir izin yakında bitiyor",
   "em_contact_change_requested": "E-posta veya telefon değişikliğiniz bekliyor",

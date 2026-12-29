@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Contul dvs. va fi închis",
   "em_account_created": "Contul dvs. LynkOmni este gata",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "Raportul pentru consiliu este gata",
   "em_booking_place_free": "Acum există un loc liber pentru dvs.",
   "em_booking_place_gone": "Vă rugăm să alegeți alt loc",
+  "em_booking_work_no": "Deplasarea dvs. de serviciu nu a fost aprobată",
+  "em_booking_work_waits": "O deplasare de serviciu așteaptă acordul dvs.",
+  "em_booking_work_yes": "Deplasarea dvs. de serviciu a fost aprobată",
   "em_confirm_your_number": "Confirmați numărul de telefon",
   "em_consent_ending": "O permisiune dată de dvs. expiră curând",
   "em_contact_change_requested": "O schimbare a e-mailului sau telefonului așteaptă",

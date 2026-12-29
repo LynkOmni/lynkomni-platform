@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "이사회 보고서가 준비되었습니다",
   "em_booking_place_free": "이제 자리가 났습니다",
   "em_booking_place_gone": "다른 자리를 선택해 주세요",
+  "em_booking_work_no": "업무 출장이 승인되지 않았습니다",
+  "em_booking_work_waits": "업무 출장이 승인을 기다리고 있습니다",
+  "em_booking_work_yes": "업무 출장이 승인되었습니다",
   "em_confirm_your_number": "전화번호를 확인해 주세요",
   "em_consent_ending": "허용한 권한이 곧 끝납니다",
   "em_contact_change_requested": "이메일 또는 전화번호 변경이 대기 중입니다",

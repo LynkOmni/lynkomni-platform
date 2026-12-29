@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "アカウントは閉鎖されます",
   "em_account_created": "LynkOmniアカウントの準備ができました",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "取締役会の報告書ができました",
   "em_booking_place_free": "あなたのための席が空きました",
   "em_booking_place_gone": "別の席をお選びください",
+  "em_booking_work_no": "出張は承認されませんでした",
+  "em_booking_work_waits": "承認待ちの出張があります",
+  "em_booking_work_yes": "出張が承認されました",
   "em_confirm_your_number": "電話番号を確認してください",
   "em_consent_ending": "許可した権限がまもなく終了します",
   "em_contact_change_requested": "メールまたは電話番号の変更が待機中です",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে",
   "em_account_created": "আপনার LynkOmni অ্যাকাউন্ট তৈরি",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "বোর্ডের প্রতিবেদন তৈরি",
   "em_booking_place_free": "এখন আপনার জন্য একটি জায়গা খালি আছে",
   "em_booking_place_gone": "অনুগ্রহ করে অন্য একটি আসন বেছে নিন",
+  "em_booking_work_no": "আপনার কাজের ভ্রমণ অনুমোদিত হয়নি",
+  "em_booking_work_waits": "কাজের একটি ভ্রমণ আপনার সম্মতির অপেক্ষায় আছে",
+  "em_booking_work_yes": "আপনার কাজের ভ্রমণ অনুমোদিত হয়েছে",
   "em_confirm_your_number": "অনুগ্রহ করে আপনার ফোন নম্বর নিশ্চিত করুন",
   "em_consent_ending": "আপনার দেওয়া একটি অনুমতি শিগগির শেষ হবে",
   "em_contact_change_requested": "আপনার ইমেল বা ফোনের বদল অপেক্ষায় আছে",

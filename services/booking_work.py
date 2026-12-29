@@ -47,6 +47,9 @@ class BookingWork:
         if not r["ok"]: return r
         s.t.put(booking, {"company": company, "who": who, "state": r["state"], "by": None, "t": int(time.time() if now is None else now), "why": s.p.vault.put(f"trip|{company}", "trip_reason", str(why).strip()[:500]) if str(why).strip() else None})
         if r["state"] == "asked" and b["state"] == "held": e.keep(b["id"], who); s.p.bookings._done(m, e)
+        if r["state"] == "asked":
+            for by in [company, *(k.split("|", 1)[1] for k, x in s.p.shared.roles.items() if k.startswith(company + "|") and x["role"] in APPROVE)]:
+                if by != who: s.p.notifier.notify("booking_work_waits", by, f"work:{booking}", int(time.time() if now is None else now), business=company, record=booking)
         return {**r, "until": b["until"]}
 
     def mine(s, who):
@@ -71,7 +74,7 @@ class BookingWork:
         if t is None or t["company"] != company or t["state"] != "asked": return B.no("state")
         if s._role(company, by) not in APPROVE: return B.no("not_allowed")
         if t["who"] == by: return B.no("someone_else")
-        s.t.put(booking, {**t, "state": "approved" if yes else "refused", "by": by})
+        s.t.put(booking, {**t, "state": "approved" if yes else "refused", "by": by}); s.p.notifier.notify("booking_work_yes" if yes else "booking_work_no", t["who"], f"work:{booking}:said", int(time.time() if now is None else now), business=company, record=booking)
         if not yes:
             m, e, b = s._booking(booking)
             if b["state"] in ("held", "asked", "confirmed"): s.p.bookings.call(t["who"], m, "cancel", {"booking": booking}, now)

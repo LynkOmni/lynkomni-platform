@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "אײַער קאָנטע וועט ווערן פֿאַרמאַכט",
   "em_account_created": "אײַער LynkOmni קאָנטע איז גרייט",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "דער באַריכט פֿאַר דער פֿאַרוואַלטונג איז גרייט",
   "em_booking_place_free": "איצט איז דאָ אַ פֿרײַ אָרט פֿאַר אײַך",
   "em_booking_place_gone": "ביטע קלײַבט אויס אַן אַנדער אָרט",
+  "em_booking_work_no": "אײַער רײַזע פֿאַר דער אַרבעט איז ניט באַשטעטיקט געוואָרן",
+  "em_booking_work_waits": "אַ רײַזע פֿאַר דער אַרבעט וואַרט אויף אײַער יאָ",
+  "em_booking_work_yes": "אײַער רײַזע פֿאַר דער אַרבעט איז באַשטעטיקט געוואָרן",
   "em_confirm_your_number": "זײַט אַזוי גוט באַשטעטיקט אײַער טעלעפֿאָן־נומער",
   "em_consent_ending": "אַן ערלויבעניש וואָס איר האָט געגעבן ענדיקט זיך באַלד",
   "em_contact_change_requested": "אַ ענדערונג פֿון אײַער בליצפּאָסט אָדער טעלעפֿאָן וואַרט",

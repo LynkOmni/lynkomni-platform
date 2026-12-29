@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Za a rufe asusunka",
   "em_account_created": "Asusunka na LynkOmni ya shirya",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "Rahoton hukumar gudanarwa ya shirya",
   "em_booking_place_free": "Yanzu akwai wuri a gare ka",
   "em_booking_place_gone": "Da fatan za a zaɓi wani wuri",
+  "em_booking_work_no": "Ba a amince da tafiyarku ta aiki ba",
+  "em_booking_work_waits": "Tafiyar aiki tana jiran amincewarku",
+  "em_booking_work_yes": "An amince da tafiyarku ta aiki",
   "em_confirm_your_number": "Da fatan ka tabbatar da lambar wayarka",
   "em_consent_ending": "Izinin da ka bayar zai ƙare nan ba da daɗewa ba",
   "em_contact_change_requested": "Canjin imel ko wayarka yana jira",

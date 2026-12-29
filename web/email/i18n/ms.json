@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Akaun anda akan ditutup",
   "em_account_created": "Akaun LynkOmni anda sudah sedia",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "Laporan lembaga sudah sedia",
   "em_booking_place_free": "Kini ada tempat kosong untuk anda",
   "em_booking_place_gone": "Sila pilih tempat lain",
+  "em_booking_work_no": "Perjalanan kerja anda tidak diluluskan",
+  "em_booking_work_waits": "Perjalanan kerja menunggu kelulusan anda",
+  "em_booking_work_yes": "Perjalanan kerja anda diluluskan",
   "em_confirm_your_number": "Sila sahkan nombor telefon anda",
   "em_consent_ending": "Kebenaran yang anda beri akan tamat tidak lama lagi",
   "em_contact_change_requested": "Perubahan e-mel atau telefon anda sedang menunggu",

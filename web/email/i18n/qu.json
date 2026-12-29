@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Cuentayki wichqasqa kanqa",
   "em_account_created": "LynkOmni cuentayki listoña",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "Umalliqkunapaq willakuy listoña",
   "em_booking_place_free": "Kunan qampaq huk kiti kan",
   "em_booking_place_gone": "Ama hina kaychu, huk tiyanata akllay",
+  "em_booking_work_no": "Llamkaypaq illayniyki mana chaskisqachu karqan",
+  "em_booking_work_waits": "Llamkaypaq illay arí niwasqaykita suyachkan",
+  "em_booking_work_yes": "Llamkaypaq illayniyki chaskisqa karqan",
   "em_confirm_your_number": "Ama hina kaspa telefono yupayniykita chiqapchay",
   "em_consent_ending": "Qusqayki saqillay pisi p'unchawllapi tukunqa",
   "em_contact_change_requested": "Correoykita icha telefonoykita tikray suyachkan",

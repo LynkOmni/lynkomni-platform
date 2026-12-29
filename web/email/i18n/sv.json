@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Ditt konto kommer att stängas",
   "em_account_created": "Ditt LynkOmni-konto är klart",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "Styrelserapporten är klar",
   "em_booking_place_free": "Nu finns en ledig plats för dig",
   "em_booking_place_gone": "Välj en annan plats",
+  "em_booking_work_no": "Din arbetsresa godkändes inte",
+  "em_booking_work_waits": "En arbetsresa väntar på ditt godkännande",
+  "em_booking_work_yes": "Din arbetsresa godkändes",
   "em_confirm_your_number": "Bekräfta ditt telefonnummer",
   "em_consent_ending": "Ett tillstånd du gav upphör snart",
   "em_contact_change_requested": "En ändring av din e-post eller telefon väntar",

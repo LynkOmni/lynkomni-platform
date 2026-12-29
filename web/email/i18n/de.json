@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Ihr Konto wird geschlossen",
   "em_account_created": "Ihr LynkOmni-Konto ist bereit",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "Der Bericht für den Vorstand ist fertig",
   "em_booking_place_free": "Jetzt ist ein Platz für Sie frei",
   "em_booking_place_gone": "Bitte wählen Sie einen anderen Platz",
+  "em_booking_work_no": "Ihre Dienstreise wurde nicht genehmigt",
+  "em_booking_work_waits": "Eine Dienstreise wartet auf Ihre Zustimmung",
+  "em_booking_work_yes": "Ihre Dienstreise wurde genehmigt",
   "em_confirm_your_number": "Bitte bestätigen Sie Ihre Telefonnummer",
   "em_consent_ending": "Eine von Ihnen erteilte Erlaubnis endet bald",
   "em_contact_change_requested": "Eine Änderung Ihrer E-Mail oder Telefonnummer wartet",

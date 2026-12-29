@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Isasara ang iyong account",
   "em_account_created": "Handa na ang iyong LynkOmni account",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "Handa na ang ulat para sa lupon",
   "em_booking_place_free": "May bakanteng puwesto na para sa iyo",
   "em_booking_place_gone": "Pumili po ng ibang puwesto",
+  "em_booking_work_no": "Hindi inaprubahan ang iyong biyahe sa trabaho",
+  "em_booking_work_waits": "May biyahe sa trabaho na naghihintay ng iyong pagsang-ayon",
+  "em_booking_work_yes": "Inaprubahan ang iyong biyahe sa trabaho",
   "em_confirm_your_number": "Pakikumpirma ang numero ng iyong telepono",
   "em_consent_ending": "Malapit nang matapos ang isang pahintulot na ibinigay mo",
   "em_contact_change_requested": "Naghihintay ang pagbabago ng iyong email o telepono",

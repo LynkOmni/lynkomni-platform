@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
+ "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
  "texts": {
   "em_account_close_requested": "Tu cuenta se cerrará",
   "em_account_created": "Tu cuenta de LynkOmni está lista",
@@ -26,6 +26,9 @@
   "em_board_pack_ready": "El informe del consejo está listo",
   "em_booking_place_free": "Ya hay un lugar libre para usted",
   "em_booking_place_gone": "Elija otro asiento",
+  "em_booking_work_no": "Su viaje de trabajo no fue aprobado",
+  "em_booking_work_waits": "Un viaje de trabajo espera su aprobación",
+  "em_booking_work_yes": "Su viaje de trabajo fue aprobado",
   "em_confirm_your_number": "Confirma tu número de teléfono",
   "em_consent_ending": "Un permiso que diste termina pronto",
   "em_contact_change_requested": "Un cambio de tu correo o teléfono está en espera",
