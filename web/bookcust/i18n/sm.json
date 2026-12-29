@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "ac39f8e3a9d104fec98ff59fc8ac4d9919305c5edce87c6d0b51e08b63b4a814",
+ "source_sha256": "3c7c8a07fbe4cc6443bcaf1dd65386a45f03f70c5b5b117a1c559937b8d8810f",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -618,6 +618,7 @@
   "bc_share_paid": "Sui ua uma ona totogi: {paid} mai le {all}",
   "bc_share_until": "E tatau ona totogi uma aʻo leʻi oʻo i le {time}. A leai, e tatala le avanoa ma toe foʻi le tupe na totogi.",
   "bc_steps": "Laasaga ma laasaga",
+  "bc_t_over": "Ua uma tusitusiga e uiga i lenei faʻasao. Tusi i le pisinisi i le LynkChat.",
   "bc_ticket": "Lau tiketi",
   "bc_ticket_desk": "Faʻaali lenei numera pe a e taunuʻu, pe saini mai iinei. E galue e aunoa ma le initaneti.",
   "bc_ticket_how": "Faʻaali lenei numera i le faitotoʻa. E galue e aunoa ma le initaneti.",

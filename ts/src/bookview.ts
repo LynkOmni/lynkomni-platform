@@ -15,6 +15,8 @@ import type { LcTold, LineDesk } from "./linecloud.js";
 import { LiveBooking, bkAt, bkDate, bkDay, bkMinute, bkShare, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkKind, BkRes, BkRule, BkService, BkUnit, BkWay } from "./booklive.js";
 import { LiveBookingPlus } from "./bookplus.js";
+import { BookTalk, btDraft } from "./booktalk.js";
+import type { BtAsk } from "./booktalk.js";
 import type { BpReview } from "./bookplus.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
@@ -184,13 +186,18 @@ export class BookView {
     const move = live && b.session === null && this.B.service(b.service)!.way !== "nights" ? `<div class="acl-form">${this.field("mv", "bo_new_time", this.when(b.from + 3600))}</div>` : "";
     return this.section(`${b.customer} · ${this.sName(b.service)}`, `<p>${boEsc(this.span(b))} · ${boEsc(this.st(b))}${this.yet(b)}${b.units.length ? ` · ${boEsc(this.uName(b.units))}` : ""}</p>${this.price(b)}${free}${asks}${wait}${move}${this.acts(live && due ? this.btn(`cash:${id}`, "bo_got_cash", "primary") : "", back, move ? this.btn(`change:${id}`, "bo_change_time") : "", live && this.now >= b.from ? this.btn(`absent:${id}`, "bo_did_not_come") : "", b.state === "checked_in" && b.units.some((u) => this.X.locks.has(u)) ? this.btn(`${this.X.stops.has(id) ? "keyon" : "keystop"}:${id}`, this.X.stops.has(id) ? "bo_key_on" : "bo_key_stop") : "", live ? this.btn(`cancel:${id}`, "bo_cancel_booking") : "", this.btn("close", "gr_close", "link"))}`);
   }
+  // ---- messages with a guest (ts/src/booktalk.ts)
+  private tk = new BookTalk({ t: (k, v) => this.t(k, v), e: boEsc, icon: (i) => this.c.icon(i), chip: (s) => this.c.chip?.(s) ?? "", clock: (t) => this.when(t), online: () => this.c.online?.() ?? true, money: (n, c) => this.c.money(n, c), when: (b) => (b.from === b.to ? this.when(b.from) : this.span(b)), name: (s) => this.sName(s), now: () => this.now, btn: (a, w, k) => this.btn(a, w, k) });
+  private talkPart(id: string): string { const b = this.B.get(id)!, x = this.X.talks.get(id) ?? { list: [], new: 0 }, open = this.X.talkOpen(id) && this.deskMay(); if (!open && !x.list.length) return ""; this.tk.draft = this.f["tk"] ?? ""; return this.section(this.t("of_messages"), this.tk.html(id, x, b.customer, open)); }
+  /** Bookings whose guest wrote something nobody here has read. */
+  private newTalks(): string { const l = [...this.X.talks].filter(([i, x]) => x.new && i !== this.open && this.B.get(i)); return l.length ? this.section(this.t("of_messages"), this.table(["of_customer", "of_messages", "of_col_action"], l.map(([i, x]) => [`<strong>${boEsc(this.B.get(i)!.customer)}</strong>`, boEsc(this.t("bo_t_new", { n: this.digits(x.new) })), this.btn(`open:${i}`, "bo_open", "link")]))) : ""; }
   private dayPage(): string {
     const list = this.B.places.flatMap((p) => this.B.day(p.id, this.day, this.who) ?? []).filter((x) => x.state !== "cancelled");
     const rows = list.map((x) => { const b = this.B.get(x.booking)!; return [boEsc(this.span(x)), `<strong>${boEsc(b.customer)}</strong><br><span class="note">${boEsc(`${this.sName(x.service)}${x.units.length ? ` · ${this.uName(x.units)}` : ""} · ${this.t("bo_guests_n", { n: x.guests })}`)}</span>`, `${boEsc(this.st(b))}${x.clash ? `<br><strong>${boEsc(this.t("bo_clash"))}</strong>` : ""}`, boEsc(x.to_pay ? this.c.money(x.to_pay, b.quote.currency) : "–"), this.btn(`open:${x.booking}`, "bo_open", "link")]; });
     const eg = this.sampleOn ? [...this.codes].find(([id]) => this.B.get(id)?.state === "confirmed" && bkDate(this.B.get(id)!.from, this.zone()) === bkDate(this.now, this.zone()))?.[1] : "";
     const check = this.section(this.t("bo_check_ticket"), `<div class="acl-form">${this.field("code", "bo_ticket_code", eg || "K7M4P2XQ")}</div>${eg ? `<p class="note">${boEsc(this.t("tc_sample_code", { code: eg }))}</p>` : ""}${this.acts(this.btn("door", "bo_check_ticket", "primary"))}`);
     const code = this.fresh ? this.section(this.t("bo_ticket_code"), `<p><code data-names="off" style="overflow-wrap:anywhere">${boEsc(this.fresh)}</code></p>`, "bo_code_once") : "";
-    return `${this.top("bk_day")}${code}${this.open ? this.one(this.open) : ""}${check}${this.dayBar(1)}<h2>${boEsc(this.day)}</h2>${rows.length ? this.table(["dr_f_time", "of_customer", "of_col_state", "bo_to_pay", "of_col_action"], rows, [3]) : this.none()}${this.newPart()}`;
+    return `${this.top("bk_day")}${code}${this.open ? this.one(this.open) + (this.B.get(this.open) ? this.talkPart(this.open) : "") : ""}${this.newTalks()}${check}${this.dayBar(1)}<h2>${boEsc(this.day)}</h2>${rows.length ? this.table(["dr_f_time", "of_customer", "of_col_state", "bo_to_pay", "of_col_action"], rows, [3]) : this.none()}${this.newPart()}`;
   }
   /** What a new booking needs: only the times that are really free are offered. */
   private newPart(): string {
@@ -368,7 +375,9 @@ export class BookView {
     else if (k === "grid") { const n = this.grid().act(p.slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "go") { const d = boDate(f["day"]); if (d) { this.day = d; clear("day"); } else this.said({ ok: false, why: "time" }); }
     else if (k === "move") { this.day = v === "0" ? bkDate(this.now, this.zone()) : bkDay(this.day, Number(v)); clear("day"); }
-    else if (k === "open") this.open = this.open === v ? "" : v;
+    else if (k === "tk") { this.tk.draft = f["tk"] ?? ""; if (v === "send" || v === "sendmasked") { const w = this.tk.send(v); if (w && this.said(X.say(this.open, w, `d${[...crypto.getRandomValues(new Uint8Array(9))].map((y) => y.toString(16).padStart(2, "0")).join("")}`, this.who, this.c.locale().slice(0, 2)))) { delete f["tk"]; this.note = null; } } else this.tk.act(v.split(":")[0]!, v.split(":").slice(1).join(":")); }
+    else if (k === "talkask") { const [i = "", ask = ""] = v.split("~"), b = B.get(i); if (b) f["tk"] = `${(f["tk"] ?? "").trim()} ${btDraft({ t: this.t, money: (n, c) => this.c.money(n, c), when: (y) => (y.from === y.to ? this.when(y.from) : this.span(y)), name: (s) => this.sName(s), now: () => this.now }, B, b, ask as BtAsk)}`.trim(); }
+    else if (k === "open") { this.open = this.open === v ? "" : v; delete f["tk"]; if (this.open && X.talks.get(this.open)?.new) X.heard(this.open, this.who); }
     else if (k === "close") this.open = "";
     else if (k === "door") {
       const r = B.places.map((q) => B.door(f["code"] ?? "", q.id, this.who)).sort((a, b) => Number(b.answer !== "elsewhere") - Number(a.answer !== "elsewhere"))[0]!, b = r.booking ? B.get(r.booking) : undefined;

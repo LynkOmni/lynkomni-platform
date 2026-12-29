@@ -11956,5 +11956,9 @@
  "bo_lock_rule": "Its name in your own lock system. The guest's phone opens only this door, after checking in and until they leave.",
  "bo_lock_off": "Take the lock away",
  "bo_key_stop": "Stop the phone key",
- "bo_key_on": "Give the phone key back"
+ "bo_key_on": "Give the phone key back",
+ "bo_t_how": "LynkAssist writes a draft from this booking. Read it, change it and send it yourself.",
+ "bo_t_new": "New messages: {n}",
+ "bo_t_hint": "Write to the guest",
+ "bo_t_over": "Writing about this booking has ended."
 }

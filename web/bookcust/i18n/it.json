@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "ac39f8e3a9d104fec98ff59fc8ac4d9919305c5edce87c6d0b51e08b63b4a814",
+ "source_sha256": "3c7c8a07fbe4cc6443bcaf1dd65386a45f03f70c5b5b117a1c559937b8d8810f",
  "texts": {
   "bc_a_add": "Aggiungi qualcosa",
   "bc_a_alone": "Se annulla una parte, le altre restano.",
@@ -618,6 +618,7 @@
   "bc_share_paid": "Membri che hanno pagato: {paid} su {all}",
   "bc_share_until": "Tutto va pagato entro {time}. Altrimenti il posto si libera e il denaro versato viene restituito.",
   "bc_steps": "Passo dopo passo",
+  "bc_t_over": "Non si può più scrivere su questa prenotazione. Scrivi all’attività su LynkChat.",
   "bc_ticket": "Il Suo biglietto",
   "bc_ticket_desk": "Mostri questo codice all’arrivo o faccia qui il check-in. Funziona senza internet.",
   "bc_ticket_how": "Mostri questo codice all’ingresso. Funziona senza internet.",

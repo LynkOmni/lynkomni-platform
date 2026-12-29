@@ -538,7 +538,7 @@ class LiveBookings:
 
     def _real(s, e, m, a):
         """Ids as the engine knows them: a booking's long id, or "key:" and the act that made the thing while the desk had no internet."""
-        if isinstance(a, dict): return {k: s._real(e, m, v) for k, v in a.items()}
+        if isinstance(a, dict): return {k: v if k == "words" else s._real(e, m, v) for k, v in a.items()}          # what somebody typed is never an id
         if isinstance(a, list): return [s._real(e, m, v) for v in a]
         if isinstance(a, str) and a.startswith("key:"):
             r = s.done.get(f"{m}|{a[4:]}")

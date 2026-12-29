@@ -988,5 +988,6 @@
  "bc_d_done": "The door is open.",
  "bc_d_no": "The lock did not open.",
  "bc_d_stopped": "Your phone does not open this door any more.",
- "bc_d_desk": "The desk has a key for you."
+ "bc_d_desk": "The desk has a key for you.",
+ "bc_t_over": "Writing about this booking has ended. Write to the business on LynkChat."
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ac39f8e3a9d104fec98ff59fc8ac4d9919305c5edce87c6d0b51e08b63b4a814",
+ "source_sha256": "3c7c8a07fbe4cc6443bcaf1dd65386a45f03f70c5b5b117a1c559937b8d8810f",
  "texts": {
   "bc_a_add": "Thêm dịch vụ",
   "bc_a_alone": "Nếu bạn hủy một phần, các phần khác vẫn giữ.",
@@ -618,6 +618,7 @@
   "bc_share_paid": "Thành viên đã trả: {paid} trên {all}",
   "bc_share_until": "Phải trả đủ trước {time}. Nếu không, chỗ sẽ được bỏ trống và số tiền đã trả được hoàn lại.",
   "bc_steps": "Từng bước một",
+  "bc_t_over": "Việc trao đổi về lượt đặt này đã kết thúc. Hãy viết cho doanh nghiệp trên LynkChat.",
   "bc_ticket": "Vé của bạn",
   "bc_ticket_desk": "Đưa mã này khi đến, hoặc nhận chỗ tại đây. Mã dùng được khi không có mạng.",
   "bc_ticket_how": "Đưa mã này ở cửa. Mã dùng được khi không có mạng.",

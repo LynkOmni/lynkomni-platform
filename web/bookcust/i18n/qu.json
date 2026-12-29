@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "ac39f8e3a9d104fec98ff59fc8ac4d9919305c5edce87c6d0b51e08b63b4a814",
+ "source_sha256": "3c7c8a07fbe4cc6443bcaf1dd65386a45f03f70c5b5b117a1c559937b8d8810f",
  "texts": {
   "bc_a_add": "Imatapas yapay",
   "bc_a_alone": "Huk rakita sayachiptiyki, hukkunaqa qhipakun.",
@@ -618,6 +618,7 @@
   "bc_share_paid": "Pagaq miembrokuna: {all} nisqamanta {paid}",
   "bc_share_until": "Tukuymi {time} kama pagasqa kanan. Mana chayqa, chay sitio kacharisqa kanqa, pagasqa qullqipas kutinqa.",
   "bc_steps": "Sapa ñan",
+  "bc_t_over": "Kay reservamanta qillqayqa tukukunñam. LynkChatpi negocioman qillqay.",
   "bc_ticket": "Ticketniyki",
   "bc_ticket_desk": "Chayaspa kay codigota qhawachiy, utaq kaypi chayasqaykita qillqay. Mana internetwanpas llamk’anmi.",
   "bc_ticket_how": "Kay codigota punkupi qhawachiy. Mana internetwanpas llamk’anmi.",

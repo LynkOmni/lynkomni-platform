@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "ac39f8e3a9d104fec98ff59fc8ac4d9919305c5edce87c6d0b51e08b63b4a814",
+ "source_sha256": "3c7c8a07fbe4cc6443bcaf1dd65386a45f03f70c5b5b117a1c559937b8d8810f",
  "texts": {
   "bc_a_add": "Tambahkan sesuatu",
   "bc_a_alone": "Jika satu bagian dibatalkan, yang lain tetap ada.",
@@ -618,6 +618,7 @@
   "bc_share_paid": "Anggota yang sudah membayar: {paid} dari {all}",
   "bc_share_until": "Semua harus dibayar sebelum {time}. Jika tidak, tempat dilepas dan uang yang dibayar kembali.",
   "bc_steps": "Langkah demi langkah",
+  "bc_t_over": "Percakapan tentang pemesanan ini sudah berakhir. Tulis kepada usaha ini di LynkChat.",
   "bc_ticket": "Tiket Anda",
   "bc_ticket_desk": "Tunjukkan kode ini saat tiba, atau lapor masuk di sini. Berfungsi tanpa internet.",
   "bc_ticket_how": "Tunjukkan kode ini di pintu. Berfungsi tanpa internet.",

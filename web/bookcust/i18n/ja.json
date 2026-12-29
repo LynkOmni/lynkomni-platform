@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ac39f8e3a9d104fec98ff59fc8ac4d9919305c5edce87c6d0b51e08b63b4a814",
+ "source_sha256": "3c7c8a07fbe4cc6443bcaf1dd65386a45f03f70c5b5b117a1c559937b8d8810f",
  "texts": {
   "bc_a_add": "ほかのものを追加",
   "bc_a_alone": "1つを取り消しても、ほかは残ります。",
@@ -618,6 +618,7 @@
   "bc_share_paid": "支払い済みのメンバー：{all} 人中 {paid} 人",
   "bc_share_until": "{time}までにすべて支払う必要があります。間に合わない場合、席は空き、支払ったお金は戻ります。",
   "bc_steps": "一歩ずつ",
+  "bc_t_over": "この予約についてのやり取りは終了しました。LynkChatでお店に書いてください。",
   "bc_ticket": "チケット",
   "bc_ticket_desk": "到着したらこのコードを見せるか、ここでチェックインしてください。インターネットなしで使えます。",
   "bc_ticket_how": "このコードを入口で見せてください。インターネットなしで使えます。",

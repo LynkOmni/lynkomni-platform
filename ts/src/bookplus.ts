@@ -15,6 +15,10 @@ export interface BpGift { id: string; digest: string; amount: number; currency: 
 export interface BpShare { id: string; booking: string; parts: { who: string; amount: number; ref: string | null }[] }
 export interface BpOrder { id: string; customer: string; bookings: string[] }
 export interface BpReview { booking: string; stars: number; words: string | null; t: number; reply: string | null }
+/** Messages between a guest and the business about one booking (services/booking_talk.py); `new`: how many the reader has not seen. */
+export interface BtLine { key: string; from: "guest" | "desk"; t: number; words: string; /** Written here, not at the cloud yet. */ waits?: boolean }
+export interface BtTalk { list: BtLine[]; new: number }
+export const BT_OPEN = 30 * 86400;
 export interface BpCompany { id: string; name: string; people: string[]; approvers: string[]; /** Above this a manager says yes first; null means always. */ free_to: number | null; most: number | null; currency: string; kinds: readonly string[] }
 export interface BpTrip { id: string; company: string; booking: string; who: string; state: "asked" | "approved" | "refused"; by: string | null; why: string }
 
@@ -41,6 +45,11 @@ export class LiveBookingPlus {
   /** The lock of a room in the business's own lock system, and the bookings whose phone key a desk stopped (services/room_keys.py). */ readonly locks = new Map<string, string>(); readonly stops = new Set<string>();
   setLock(unit: string, lock: string, by: string): BkRes { if (!this.sets(by) || this.book.units.find((u) => u.id === unit)?.kind !== "room") return bpNo("not_allowed"); const w = lock.trim().split(/\s+/).join(" ").slice(0, 80); if (w && [...this.locks].some(([u, l]) => l === w && u !== unit)) return bpNo("taken"); if (w) this.locks.set(unit, w); else this.locks.delete(unit); return { ok: true }; }
   stopKey(id: string, on: boolean, by: string): BkRes { if (!(BOOKINGS.roles.desk as readonly string[]).includes(this.role(by)) || !this.book.get(id)) return bpNo("not_allowed"); if (on) this.stops.add(id); else this.stops.delete(id); return { ok: true }; }
+  readonly talks = new Map<string, BtTalk>();
+  talkOpen(id: string): boolean { const b = this.book.get(id); return !!b && !["held", "released"].includes(b.state) && this.book.now() < b.to + BT_OPEN; }
+  /** One message of the business to its guest. A key is one message, however often it is sent. */
+  say(id: string, words: string, key: string, by: string, _lang = "en", from: BtLine["from"] = "desk"): BkRes { const w = words.trim().slice(0, 1000), x = this.talks.get(id) ?? { list: [], new: 0 }; if (from === "desk" && !(BOOKINGS.roles.desk as readonly string[]).includes(this.role(by))) return bpNo("not_allowed"); if (!w) return bpNo("name"); if (!this.talkOpen(id)) return bpNo("state"); if (!x.list.some((l) => l.key === key)) x.list = [...x.list, { key, from, t: this.book.now(), words: w }]; x.new = from === "desk" ? 0 : x.new + 1; this.talks.set(id, x); return { ok: true }; }
+  heard(id: string, _by: string): BkRes { const x = this.talks.get(id); if (!x?.new) return bpNo("already"); x.new = 0; return { ok: true }; }
   setKeep(service: string, amount: number, by: string): BkRes { if (!this.sets(by)) return bpNo("not_allowed"); if (!bpWhole(amount)) return bpNo("not_whole"); if (amount) this.keepFree.set(service, amount); else this.keepFree.delete(service); return { ok: true }; }
   setRules(service: string, r: BpRules, by: string): BkRes {
     if (!this.sets(by)) return bpNo("not_allowed");
