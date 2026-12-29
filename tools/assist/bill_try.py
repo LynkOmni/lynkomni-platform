@@ -91,7 +91,7 @@ def fetch(repo, out):
 
 
 def main(port, count, path):
-    rnd, sums, rows = random.Random(2912), collections.defaultdict(collections.Counter), []
+    rnd, sums, rows = random.Random(int(os.environ.get("SEED", "2912"))), collections.defaultdict(collections.Counter), []
     print("fonts", len(fonts()), "languages of the first reader", sorted(R.installed() & set(WORDS)), flush=True)
     for n in range(int(count)):
         im, lang, truth, hard = bill(n, rnd)
@@ -102,6 +102,18 @@ def main(port, count, path):
         text = ask(port, im)
         t2 = time.time()
         second = collections.Counter(map(value, FIGURE.findall(text)))
+        joined = P.with_second(got["rows"], text) if got["ok"] else []
+        both, still = collections.Counter(), 0
+        for row in joined:
+            for x in row:
+                for f in FIGURE.findall(x["text"]):
+                    if x["why"] == "check":
+                        still += 1
+                    else:
+                        both[value(f)] += 1
+        s.update({"joined used": sum(both.values()), "joined used wrong": sum((both - want).values()), "joined asks the person": still})
+        if both - want:
+            print(f"   bill {n} {lang} {hard}: joined used wrong {dict(both - want)}", flush=True)
         used, doubt = collections.Counter(), collections.Counter()
         for row in got.get("rows", []):
             for x in row:

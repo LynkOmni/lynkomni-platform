@@ -3,7 +3,7 @@ a reader reads it twice, and these rules decide what may be used: a figure count
 paper's own sums prove it, or when the person confirms it. Whole numbers only.
 
 The Python reference; ts/src/rianphoto.ts must agree on every case of contract/vectors/rian-photo.v1.json."""
-import json, os, re, unicodedata
+import collections, json, os, re, unicodedata
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian-photo.v1.json"), encoding="utf-8") as _f:
@@ -146,13 +146,51 @@ def read(first, second):
             line = w["line"]
         figure = _FIGURE.search(w["text"]) is not None
         o = _twin(w, b)
-        good = not re.match(r"[.,]\d", w["text"]) and o is not None and min(w["sure"], o["sure"]) >= PHOTO["sure"]["figure" if figure else "word"]
+        odd = re.search(r"[.,]", w["text"]) and re.fullmatch(r"[\d.,]+", w["text"].strip(".,")) and value(w["text"].strip(".,")) is None   # 3.492,800 is written wrong, so it is read wrong
+        good = not odd and not re.match(r"[.,]\d", w["text"]) and o is not None and min(w["sure"], o["sure"]) >= PHOTO["sure"]["figure" if figure else "word"]
         rows[-1].append({"text": w["text"], "why": "both" if good else "check" if figure else "word"})
     _prove(rows)
     weak = sum(w["why"] in ("word", "check") for row in rows for w in row)
     if not a or weak * 100 > PHOTO["unclear_over_percent"] * len(a):
         return {"ok": False, "why": "unclear"}
+    figures = [w for row in rows for w in row if _FIGURE.search(w["text"])]
+    if sum(w["why"] == "check" for w in figures) * 100 > PHOTO["poor"]["doubt_over_percent"] * len(figures):   # a poor picture: both readings can make the same mistake
+        for w in figures:
+            if w["why"] != "sum":
+                w["why"] = "check"
     return {"ok": True, "rows": rows}
+
+
+_FIGURES = re.compile(r"\d[\d.,'\u066b\u066c]*\d|\d")
+
+
+def _seen(text):
+    """The figures of a text as values; one that is written as no figure is ("12.05.2026") stands as it is, in our own digits."""
+    out = []
+    for f in _FIGURES.findall(text):
+        v = value(f)
+        out.append("".join(str(unicodedata.digit(c)) if c.isdecimal() else c for c in f) if v is None else v)
+    return out
+
+
+def with_second(rows, said):
+    """The rows after a second reader looked at the same picture; said: all it wrote. It never counts alone: a figure in doubt that it sees too is used,
+    one that only the first reader saw and no sum proves is asked. It runs on a business's own computer or a server only, so there is no
+    TypeScript port; the rows keep the same reasons."""
+    left = collections.Counter(_seen(said))
+    figures = [(w, _seen(w["text"])) for row in rows for w in row if _FIGURE.search(w["text"])]
+    all_ = collections.Counter(v for _, vs in figures for v in vs)
+    if not all_ or sum((all_ & left).values()) * 100 < PHOTO["second"]["seen_least_percent"] * sum(all_.values()):
+        return rows                                                          # it saw something else: it says nothing
+    out = {}
+    for why in ("sum", "both", "check"):                                     # what is proved takes its place first, so a doubt never borrows it
+        for w, vs in figures:
+            if w["why"] == why and id(w) not in out:
+                need = collections.Counter(vs)
+                there = not need - left
+                left -= need
+                out[id(w)] = why if why == "sum" else "both" if there else "check"
+    return [[{**w, "why": out.get(id(w), w["why"])} for w in row] for row in rows]
 
 
 def to_check(rows):
