@@ -19,6 +19,6 @@ jobs:
         with: {python-version: "3.12"}
       - name: the free program that runs them
         if: matrix.model != 'zap'
-        run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers huggingface_hub einops
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers huggingface_hub einops cryptography
       - name: find the ready answer
         run: python tools/assist/find_try.py ${{ matrix.model }}

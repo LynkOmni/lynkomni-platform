@@ -139,7 +139,7 @@ def match(ix, question, plain=None):
     offer, least = best, Z["close"]
     if ix["told"] is not None:                                               # which answers speak of what was asked
         tells = {k: c * (len(said) // ix["known"].get(k, 1)).bit_length() for k, c in asked.items()}
-        every, least = sum(tells.values()), Z["close_read"]
+        every, least = sum(tells.values()), Z["close_read_syllables" if any(_syllable(c) or "\u3040" <= c <= "\u30ff" or "\u3400" <= c <= "\u9fff" for c in question) else "close_read"]
         offer = {n: v + (10000 * sum(t for k, t in tells.items() if k in ix["told"][n]) // every) * Z["answer_share"] // 100 for n, v in best.items()}
         order = sorted(offer, key=lambda n: (-offer[n], n))
     if not order or offer[order[0]] < least:
