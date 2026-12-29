@@ -41,7 +41,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** An alert of another service that the company sends to this mailbox. */ turn?: Turn; /** It belongs to somebody under Attack mode. */ tight?: boolean; /** And the sender is a colleague. */ home?: boolean; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; /** A practice scam of the company: it reaches the inbox and goes nowhere else. */ drill?: string; /** It asks to look at an email before it leaves, or brings one back: the same. */ check?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "seal" | "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "chat" | "came" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "drill" | "drill_mine" | "alike" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
+export type JobKind = "seal" | "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "chat" | "came" | "bell" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "drill" | "drill_mine" | "alike" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -1130,6 +1130,8 @@ export class Mailbox {
   private colleague(from: string, mine: string[]): boolean { return mine.some((m) => domainOf(m) === domainOf(from)); }
   setChat(on: boolean): void { this.set("chat", on); }
   setFlow(on: boolean): void { this.set("flow", on); }
+  bellJob(ref: string, family: string, now: number): void { this.s.tx(() => this.job("bell", `bell:${ref}:${family}`, { ref, family }, now)); }
+  unreadHere(): number { return one<{ c: number }>(this.s, "SELECT count(*) c FROM messages WHERE place = 'inbox' AND read = 0 AND mine = 0")!.c; }
   chatOf(family: string): string { const m = this.message(family); return m ? this.chats.of(m.thread) : ""; }
   /** One after the other, so a conversation begins over there with its first email. */
   chatTurn(family: string): boolean { return !one(this.s, "SELECT 1 FROM messages a JOIN messages b ON b.thread = a.thread AND b.n < a.n JOIN jobs j ON j.key = 'chat:' || b.id AND j.state = 'open' WHERE a.id = ? LIMIT 1", family); }

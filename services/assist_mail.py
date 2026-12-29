@@ -1,4 +1,4 @@
-"""LynkAssist and a person's own mailbox (mail/src/doors.ts; catalog/assist.v1.json area "mail"): how many emails wait for them, the last ones with
+"""LynkAssist, LynkOmni's bell and a person's own mailbox (mail/src/doors.ts; catalog/assist.v1.json area "mail"): how many emails wait for them, the last ones with
 somebody by subject and time, and a draft they asked for.
 
 Only the person themselves says yes, in the settings of their mail, and it ends the moment they say so. LynkAssist reads no words of an
@@ -14,44 +14,64 @@ AC.KINDS["mail"] = ("mail",)
 
 
 class MailDoors:
-    """Whose mailbox LynkAssist may look into: one yes for each person, asked for in LynkOmni and given in the mail."""
+    """Whose mailbox LynkAssist may look into, and whose new mail rings in LynkOmni's bell: one yes of the person for each, asked for in LynkOmni and given in the mail."""
     def __init__(s, p):
         s.p, s.refs, s.asked = p, {}, {}
         p.mail_seen.tell.append(s._heard)
 
-    def join(s, business, person, address):
+    def join(s, business, person, address, scope="assist"):
         """The person asks for it themselves. Whether that mailbox exists is never said."""
+        if scope not in ("assist", "bell"):
+            raise ValueError("no such yes")
         seen = s.p.mail_seen
         if business not in seen.lines or not seen.post:
             return {"ok": False, "reason": "not_joined"}
-        request = "assist-" + uuid.uuid4().hex
-        got = seen._ask(business, {"ask": "join", "request": request, "scope": "assist", "person": str(address).strip().lower()})
+        request = f"{scope}-{uuid.uuid4().hex}"
+        got = seen._ask(business, {"ask": "join", "request": request, "scope": scope, "person": str(address).strip().lower()})
         if not got or got.get("ok") is not True:
             return {"ok": False, "reason": "not_joined"}
-        s.asked[(business, request)] = person
+        s.asked[(business, request)] = (person, scope)
         return {"ok": True, "state": "pending"}
 
     def _heard(s, business, request, ref, yes):
-        person = s.asked.get((business, request))
-        if person is None:
+        who = s.asked.get((business, request))
+        if who is None:
             return
         if yes:
-            s.refs[(business, person)] = ref
-        elif s.refs.get((business, person)) == ref:
-            s.refs.pop((business, person))
+            s.refs[(business, *who)] = ref
+        elif s.refs.get((business, *who)) == ref:
+            s.refs.pop((business, *who))
 
-    def ask(s, business, person, question):
+    def ring(s, business, q):
+        """New mail for a person who said yes to the bell: one line there, never whom it is from."""
+        if not all(isinstance(q.get(k), str) and 0 < len(q[k]) <= 200 for k in ("ref", "key")):
+            raise ValueError("this question can't be read")
+        person = next((k[1] for k, ref in s.refs.items() if ref == q["ref"] and k[0] == business and k[2] == "bell"), None)
+        if person is None:
+            return {"on": False}
+        s.p.notifier.notify("mail_new", person, q["key"], s.p.mail_work.now(), business=business, prefs=s.p.notify_settings.prefs(person), country=s.p.c.profile(business).get("country"))
+        return {"on": True}
+
+    def opened(s, business, person):
+        """The bell was opened: what was read in the mail meanwhile goes from it. Away or not joined changes nothing."""
+        got = s.ask(business, person, {"ask": "unread"}, "bell")
+        if got is not None and got.get("unread") == 0:
+            for x in s.p.notifier.lines.values():
+                if x["person"] == person and x["business"] == business and x["kind"] == "mail_new" and not x["read"]:
+                    s.p.notifier.read(x["nid"])
+
+    def ask(s, business, person, question, scope="assist"):
         """None: not joined, ended or away. Then nothing is said about the mail, never "no emails"."""
-        ref = s.refs.get((business, person))
+        ref = s.refs.get((business, person, scope))
         if not ref or business not in s.p.mail_seen.lines:
             return None
         got = s.p.mail_seen._ask(business, {**question, "ref": ref})
         if got is not None and got.get("on") is False:
-            s.refs.pop((business, person), None)                                    # ended over there
+            s.refs.pop((business, person, scope), None)                                    # ended over there
         return got if got and got.get("on") is True else None
 
-    def end(s, business, person):
-        ref = s.refs.pop((business, person), None)
+    def end(s, business, person, scope="assist"):
+        ref = s.refs.pop((business, person, scope), None)
         if ref:
             s.p.mail_seen._ask(business, {"ask": "end", "ref": ref})
 

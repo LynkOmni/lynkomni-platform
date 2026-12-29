@@ -164,12 +164,14 @@ class Notifier:
             self.summary.setdefault(person, []).append(line["nid"])
             return {"state": "in_summary", "nid": line["nid"]}
         day = (person, _ts(now)[:10])
-        if pr["capped"]:
+        if pr["capped"] and not k.get("outside_cap"):
             self.sent_today[day] = self.sent_today.get(day, 0) + 1
             if self.sent_today[day] > REG["daily_cap"]:
                 self.summary.setdefault(person, []).append(line["nid"])
                 return {"state": "in_summary", "nid": line["nid"]}
-        quiet = (country and in_quiet_hours(_ts(now), country, REG["quiet_hours"]["start"], REG["quiet_hours"]["end"])) \
+        hours = prefs.get("quiet_for", {}).get(k["id"]) if k.get("own_quiet") else None      # a kind with quiet hours of its own (new mail)
+        hours = hours or REG["quiet_hours"]
+        quiet = (country and in_quiet_hours(_ts(now), country, hours["start"], hours["end"])) \
             or now < prefs.get("dnd_until", 0)
         if quiet and not pr["breaks_quiet_hours"]:
             self._state(line, "queued")

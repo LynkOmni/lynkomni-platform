@@ -107,7 +107,9 @@
   },
   "bell": {
    "what": "New mail rings in LynkOmni's bell, with its own quiet hours",
-   "state": "due"
+   "state": "built",
+   "code": "services/assist_mail.py",
+   "test": "tests/test_assist_mail.py"
   },
   "figures": {
    "what": "How much came, left and waits stands in the reports, in sums only",

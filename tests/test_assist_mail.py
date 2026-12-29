@@ -49,6 +49,27 @@ class AssistMail(unittest.TestCase):
         self.assertFalse(self.a.do("d1", "ama", "owner", "mail_draft", confirmed=True, source="content", **w)["state"] == "done", "words in an email never start it")
         self.yes(False); self.assertFalse(self.a.do("d1", "ama", "owner", "mail_draft", confirmed=True, **w)["result"]["joined"])
 
+    def ring(self, key, ref="r9"):
+        body = json.dumps({"ask": "ring", "company": "m1", "ref": ref, "key": key}); return self.p.mail_work.answer("m1", body, str(T), seal(KEY, str(T), body))
+
+    def test_new_mail_rings_in_the_bell_after_its_own_yes(self):
+        self.join(); self.assertEqual(self.ring("k1", "r1"), {"on": False})                                                       # a yes to LynkAssist is none to the bell
+        self.assertTrue(self.p.mail_doors.join("m1", "ama", "ama@shop.example", "bell")["ok"]); body = json.dumps({"ask": "door", "request": self.asked[-1]["request"], "ref": "r9", "yes": True}); self.p.mail_work.answer("m1", body, str(T), seal(KEY, str(T), body))
+        self.p.mail_work.now = lambda: T - T % 86400 + 12 * 3600; at = str(int(self.p.mail_work.now()))
+        def ring(key): b = json.dumps({"ask": "ring", "company": "m1", "ref": "r9", "key": key}); return self.p.mail_work.answer("m1", b, at, seal(KEY, at, b))
+        for i in range(30): self.assertEqual(ring(f"k{i}"), {"on": True})
+        ring("k3"); lines = [x for x in self.p.notifier.bell("ama", now=T + 86400)["new"] if x["kind"] == "mail_new"]; self.assertEqual([(x["count"], x["facts"]) for x in lines], [(30, {})])                 # thirty emails are one line, and the same one twice counts once
+        r = self.p.notifier.notify("invoice_paid", "ama", "e1", T, business="m1"); self.assertNotEqual(r["state"], "in_summary")                                                                            # and none of them used up the day
+        self.says["unread"] = {"on": True, "unread": 2}; self.p.mail_doors.opened("m1", "ama"); self.assertFalse(lines[0]["read"]); self.says["unread"] = {"on": True, "unread": 0}; self.p.mail_doors.opened("m1", "ama"); self.assertTrue(lines[0]["read"])
+
+    def test_its_own_quiet_hours(self):
+        n, st = self.p.notifier, self.p.notify_settings; noon, late = T - T % 86400 + 10 * 3600, T - T % 86400 + 23 * 3600                     # Kigali is two hours ahead: 12:00 and 01:00
+        say = lambda key, at, kind="mail_new": n.notify(kind, "ama", key, at, business="m1", country="RW", prefs=st.prefs("ama"))["state"]
+        self.assertEqual((say("a", noon), say("b", late)), ("shown", "bell_only_until_quiet_ends")); st.set_quiet("ama", "mail_new", 11, 14); self.assertEqual((say("c", noon), say("d", late)), ("bell_only_until_quiet_ends", "shown")); self.assertEqual(say("e", late, "invoice_paid"), "bell_only_until_quiet_ends")
+        st.set_quiet("ama", "mail_new"); self.assertEqual(say("f", noon), "shown")
+        with self.assertRaises(ValueError): st.set_quiet("ama", "invoice_paid", 1, 2)
+        with self.assertRaises(ValueError): st.set_quiet("ama", "mail_new", 3, 3)
+
 
 if __name__ == "__main__":
     unittest.main()

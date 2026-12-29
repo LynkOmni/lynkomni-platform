@@ -63,7 +63,7 @@ def local_dt(ts, code=None):
 
 def in_quiet_hours(ts, code, start=21, end=7):
     h = local_dt(ts, code).hour
-    return h >= start or h < end
+    return h >= start or h < end if start > end else start <= h < end
 
 def receipt_text(p, ts, code, lang="en", width=32, shop="LynkOmni shop", fiscal=False, ad=None):
     """Plain text for 32-column Bluetooth thermal printers."""

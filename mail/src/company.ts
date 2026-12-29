@@ -112,6 +112,8 @@ export class Company {
   doorsOf(person: string, now: number): Door[] { return this.doors.all(person, now); }
   /** A yes that still counts: its person still works here and still has the mailbox. */
   doorAt(ref: string): (Door & { box: string }) | null { const d = this.doors.of(ref), box = d && this.person(d.person)?.state === "on" ? this.ownBoxes(d.person)[0] ?? "" : ""; return d && box ? { ...d, box } : null; }
+  /** The people whose alert for this mailbox rings in LynkOmni's bell too: their own mailbox, or one they are called for by name. */
+  bellsFor(mailbox: string, people: string[] | null): string[] { const l = this.doors.bells().filter((d) => this.person(d.person)?.state === "on"); return l.filter((d) => people ? people.includes(d.person) : this.ownBoxes(d.person).includes(mailbox)).map((d) => d.ref); }
   doorYes(ref: string, now: number): void { this.doors.yes(ref, now); }
   doorEnd(ref: string): void { this.doors.end(ref); }
   staffTies(): [string, string][] { return [...this.linked.staff()]; }

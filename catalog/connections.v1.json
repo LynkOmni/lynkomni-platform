@@ -2213,6 +2213,16 @@
    "build_section": 11
   },
   {
+   "id": "mail-bell",
+   "from": "mail",
+   "to": "messages",
+   "what": "A person's new mail rings in LynkOmni's bell too, after their own yes in their mail: that mail came, never from whom",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": 11
+  },
+  {
    "id": "crm-mail-known",
    "from": "lynkcrm",
    "to": "mail",

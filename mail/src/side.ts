@@ -43,6 +43,7 @@ export class WorkLine extends Side implements WorkHouse {
   async people(company: string): Promise<StaffSaid> { const a = await this.ask({ ask: "people", company }); if (typeof a["on"] !== "boolean" || !Array.isArray(a["rows"])) throw this.away(); return { on: a["on"], rows: a["rows"] as StaffSaid["rows"] }; }
   async door(m: { company: string; request: string; ref: string; yes: boolean }): Promise<void> { if ((await this.ask({ ask: "door", ...m }))["heard"] !== true) throw this.away(); }
   async known(company: string, words: string): Promise<Known[]> { return knownLooked(await this.ask({ ask: "known", company, words })); }
+  async ring(m: { company: string; ref: string; key: string }): Promise<void> { if (typeof (await this.ask({ ask: "ring", ...m }))["on"] !== "boolean") throw this.away(); }
   async came(m: CameMail): Promise<void> { if ((await this.ask({ ask: "came", ...m }))["heard"] !== true) throw this.away(); }
   async chat(m: ChatMail): Promise<{ conv: string }> { const conv = (await this.ask({ ask: "chat", ...m }))["conv"]; if (!isConv(conv)) throw this.away(); return { conv }; }
   /** Only a door to the one host named for it. */
