@@ -331,3 +331,5 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 /* Pictures of a home to let. */
 .prp-pics { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 12px; } .prp-pics li { display: grid; gap: 6px; align-content: start; }
 .prp-file { position: relative; } .prp-file input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } .prp-file:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+/* A list of agreements to tick, across the whole form. */
+.prp-picks { grid-column: 1 / -1; display: grid; gap: 4px; }

@@ -1755,3 +1755,13 @@ test("LynkProperty: a tenant writes to the office and is answered; a card number
   P("sample"); assert.ok(page().includes(EN["prp_ht_eg"]!)); const C = v.prp.tell.C, id = C.threads[0]!.id; assert.equal(C.threads[0]!.office_unread, 1); P(`nht:${id}`); const h = page(); assert.equal(C.threads[0]!.office_unread, 0); assert.ok(h.includes('data-in="of:prp:f:httext"') && !h.includes(":record"), "no voice here");
   put("httext", "Pay with 4111 1111 1111 1111"); P("nht:send"); assert.equal(C.threads[0]!.msgs.length, 1); P("nht:edit"); put("httext", "Yes, of course"); P("nht:send"); assert.equal(C.threads[0]!.msgs.at(-1)!.text, "Yes, of course"); assert.ok(page().includes("Yes, of course"));
 });
+
+test("LynkProperty: a new year for several tenants, texts for agreements and the week of repairs (section 9B)", () => {
+  const v = view(), P = (a: string): boolean => v.act(`of:prp:${a}`), put = (k: string, x: string) => v.input(`of:prp:f:${k}`, x), page = (p: string): string => { const h = v.draw("lynkproperty", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/.{30}(MISSING:\w+|undefined|NaN)/)?.[0]); return h; }, who = (x: string) => v.input("of:prp:who", x);
+  P("sample"); const { H } = v.prp, M = v.prp.many.M; assert.ok(page("prp_leases").includes(EN["prp_t_no_lawyer"]!)); who("leo"); put("mtname", "Short"); put("mtwords", "{price}"); P("mtset"); assert.equal(v.prp.note!.ok, false); put("mtwords", "{home} from {from}."); P("mtset"); assert.ok(v.prp.note!.ok); const t = M.texts.at(-1)!; P(`mtok:${t.id}`); assert.equal(v.prp.note!.ok, false); who("mia"); P(`mtok:${t.id}`); assert.equal(t.ok, "mia");
+  // the text goes into a new agreement with its gaps filled
+  page("prp_leases"); put("ltext", t.id); put("lten", "Omar"); put("lfrom", H.today()); put("lrent", "800"); P("lease"); const l = H.leases.at(-1)!; assert.equal(l.words, `${H.unit(l.unit)!.name} from ${H.today()}.`);
+  // an agreement that ends in thirty days gets its offer
+  H.agree(l.id, "olu"); H.sign(l.id, "Omar", H.hash(l)); assert.ok(page("prp_leases").includes(EN["prp_y_title"]!)); for (const x of M.ending(l ? H.unit(l.unit)!.place : "", 180)) put(`my_${x.lease.id}`, "true"); const n = M.ending(H.unit(l.unit)!.place, 180).length; if (n) { P("myset"); page("prp_leases"); who("olu"); P(`myok:${M.years[0]!.id}`); assert.ok(page("prp_leases").includes(EN["prp_y_title"]!)); }
+  const h = page("prp_repairs"); assert.ok(h.includes(EN["prp_w_title"]!)); P("mweek:1"); assert.ok(page("prp_repairs").includes(EN["prp_w_before"]!));
+});

@@ -681,5 +681,20 @@
   ],
   "begin_days": 120,
   "rule": "A tenant may pay any part of what is open, and sees at once what stays open. Paying by itself runs only under the tenant's own instruction, held by the provider, with a most they set; they are told the days ahead, one payment can be left out, and it ends at once when they say so. Never more than the most: then nothing is taken and the tenant is told. People who share a home may agree on parts that make exactly 100 percent, only when each of them said yes; each sees only their own part, and the agreement with the landlord does not change. A receipt is given only for money that was confirmed, and its code tells a stranger only whether it is real, the day and the amount. The list for moving in and out is read from what really happened and is never ticked by hand. A notice to a building is read by a second person first, unless it is urgent; the office sees how many homes read it, never who. A photo loses the place where it was taken before it is kept. A tenant's own times to come in are a yes to those times only."
+ },
+ "many": {
+  "set": [
+   "owner",
+   "manager",
+   "letting"
+  ],
+  "approve": [
+   "owner",
+   "manager"
+  ],
+  "text_most": 8000,
+  "ahead_days": 180,
+  "months_most": 60,
+  "rule": "An agreement text kept for re-use says which lawyer looked at it, or that nobody did; a second person approves each version, and an agreement already written never changes with it. A new year may be offered to many tenants at once: somebody prepares the list with each new rent, somebody else approves it, and each tenant signs or not as they like. A rise above what an agreement allows is refused, never cut quietly. Whoever gave notice or has something else waiting is left out, and the list says so. The week of whoever repairs shows two visits at the same time, and what has no time yet."
  }
 }
