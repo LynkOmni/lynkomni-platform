@@ -13,6 +13,7 @@ import secrets
 import time
 
 from core import chat_jobs as J
+from core import chat_figures as F
 from core import chat_lines as L
 from core import chat_world as W
 from core import emails as E
@@ -309,6 +310,21 @@ class ChatWorld:
         return s._phone(business, act)
 
     def phone_report(s, business, line, since, to): return s._phone(business, lambda x: {"ok": True, **x.report(line, since, to)} if line in x.d["lines"] else {"ok": False, "why": "missing"})
+
+    # ---- the figures -------------------------------------------------------------------------------------------------------------------
+    def figures(s, business, since, to, promised, offset=0, open_minutes=lambda a, b: b - a):
+        """Counts and waits of the chats and calls that came from since to before to (minutes since 1970), and the time before. promised is the
+        business's own promise for a first answer; offset its clock; open_minutes counts only its open hours. Never who, neither side."""
+        frm, rows = 2 * since - to, []
+        for conv, at, who in s.db.execute("select conv, min(at), by_whom from cw_msg where business=? and customer=1 group by conv having min(at)>=? and min(at)<?", (business, frm, to)).fetchall():
+            got = s._one("select min(at) from cw_msg where business=? and conv=? and customer=0 and at>=?", business, conv, at)[0]
+            lang = s._one("select lang from cw_guest where business=? and conv=?", business, conv)
+            rows.append({"person": who, "at": at + offset, "channel": "chat", "lang": (lang and lang[0]) or "", "waited": open_minutes(at, got if got is not None else max(at, to)), "promised": promised, "answered": got is not None})
+        desk = s._one("select id from cw_job where kind='phone' and business=?", business)
+        for c in s._job(desk[0], "phone")[1]["calls"] if desk else ():
+            if c["back"] or c["state"] in ("waiting", "ringing") or not frm <= c["at"] // 60 < to: continue           # who asked to be called back did not wait on the line
+            rows.append({"person": c["who"], "at": c["at"] // 60 + offset, "channel": "phone", "lang": "", "waited": -(-((c["began"] or c["ended"]) - c["at"]) // 60), "promised": L.RULE["in_time_s"] // 60, "answered": bool(c["began"])})
+        return F.figures(rows, since + offset, to + offset)
 
     # ---- the month's conversations ---------------------------------------------------------------------------------------------------
     @staticmethod

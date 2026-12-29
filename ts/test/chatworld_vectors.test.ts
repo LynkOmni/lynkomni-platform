@@ -13,6 +13,7 @@ import type { TrFacts, TrMessage, TrMsg } from "../src/chattrust.js";
 import { LiveInbox } from "../src/inboxlive.js";
 import { OfflineDesk } from "../src/chatreach.js";
 import { PhoneLines, lineOpen } from "../src/chatlines.js";
+import { chatFigures } from "../src/chatfigures.js";
 import type { BizCalendar } from "../src/bizcal.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/chat-world.v1.json", import.meta.url).pathname, "utf8")) as Record<string, never[]>;
@@ -90,4 +91,7 @@ test("the phone lines ring, wait and end the same, step by step", () => {
     }
     assert.deepEqual(P.calls, c.calls); assert.deepEqual(P.report("main", 0, c.steps.at(-1)[2]), c.report);
   }
+});
+test("the figures count, hide small groups and find the slow hours the same", () => {
+  for (const c of V["figures"] as unknown as Any[]) { const rows = c.rows.map(([person, at, channel, lang, waited, promised, answered]: Any) => ({ person, at, channel, lang, waited, promised, answered })); assert.deepEqual(chatFigures(rows, c.since, c.to), c.out); }
 });

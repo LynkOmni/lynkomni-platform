@@ -249,6 +249,13 @@ def job_vectors():
              "ready": r.randrange(35), "welcome": [{"when": "open", "text": "Hi (sample)"}] * r.randrange(5), "footer": {"kind": r.choice(J.FOOT), "text": "Thanks (sample)"}, "poweredBy": r.random() < .5, "button": r.randrange(12), "before": ["name"] * r.randrange(5), "address": r.choice([None, "chat.example.com"])}
         out["look"].append({"in": x, "out": {p: {"check": J.check_look(x, billing.CHAT_LIMITS[p]["look"], known, "hill"), "nearest": J.nearest_look(x, billing.CHAT_LIMITS[p]["look"])} for p in ("free", "plus", "pro", "max")}})
     out["known"] = known
+    from core import chat_figures as F
+    r = random.Random(14); out["figures"] = []
+    for g in range(60):
+        since = 30_000_000 + r.randrange(5000); span = r.choice([1440, 7 * 1440, 28 * 1440]); crowd = r.choice([4, 9, 40])
+        rows = [{"person": f"c{r.randrange(crowd)}", "at": (since + r.randrange(-span - 900, span + 900)) // 1440 * 1440 + r.choice([540, 545, 720, 1020, 1439]), "channel": r.choice(["chat", "chat", "chat", "phone", "email"]), "lang": r.choice(["en", "en", "fr", "rw", "sw"]), "waited": r.choice([0, 1, 4, 30, 61, 300]), "promised": r.choice([1, 60, 240]),
+                 "answered": r.random() < .8} for _ in range(r.randrange(0, r.choice([12, 160])))]
+        out["figures"].append({"rows": [list(x.values()) for x in rows], "since": since, "to": since + span, "out": F.figures(rows, since, since + span)})
     from core import chat_lines as L
     r = random.Random(37); out["phone_lines"] = []
     cal = {"id": "shop", "offset": 120, "days": [1, 2, 3, 4, 5], "open": 480, "close": 1020, "holidays": ["2027-01-20"], "changes": [{"from": 30_010_000, "offset": 60}]}

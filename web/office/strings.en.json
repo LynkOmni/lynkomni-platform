@@ -14252,5 +14252,20 @@
  "cw_ln_most": "Callers who may wait",
  "cw_ln_first": "Urgent line, goes first",
  "cw_ln_why_most": "Type a number from 1 to 200.",
- "cw_ln_busy": "Finish the call first."
+ "cw_ln_busy": "Finish the call first.",
+ "of_page_cht_figures": "Chat figures",
+ "cw_rule_figures": "How many chats and calls came in, and how long customers waited. Nobody of the team is named.",
+ "cw_fg_count": "Chats and calls",
+ "cw_fg_half": "Half waited at most",
+ "cw_fg_most": "9 of 10 waited at most",
+ "cw_fg_late": "Waited longer than promised",
+ "cw_fg_before": "Time before",
+ "cw_fg_slow": "When customers wait too long",
+ "cw_fg_slot": "{day}, {time}: {n} of {all} waited too long",
+ "cw_fg_none": "Nobody waited longer than promised.",
+ "cw_fg_few": "Groups with fewer than 5 customers are hidden.",
+ "cw_fg_start": "Figures start once 5 customers wrote or called in this time.",
+ "cw_fg_day": "By day",
+ "cw_fg_hour": "By hour",
+ "cw_fg_channel": "By channel"
 }
