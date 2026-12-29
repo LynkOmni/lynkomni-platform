@@ -8,7 +8,8 @@ test("headings, lists, tables, quotes and code are drawn, and words stay words",
 });
 test("sums, names and money are never taken for marks, and nothing an answer holds becomes page code or a web load", () => {
   for (const x of ["3 * 4 * 5 = 60", "snake_case_name and __init__x", "Pay 5 * 2 now", "29. Dezember", "-5 degrees", "INV-201 | paid"]) assert.equal(rwHtml(x, esc), `<div class="rn-rich" dir="auto"><p dir="auto">${esc(x)}</p></div>`, x);
-  const bad = rwHtml('<img src=x onerror=alert(1)> [site](https://evil.example/a) ![p](https://evil.example/p.png) **<b>**\n```\n</code><script>1</script>\n```', esc); assert.ok(!/<img|<script|<a |href|src=(?!x)/.test(bad)); assert.ok(bad.includes("site (https://evil.example/a)"));
+  const PIC = ["https://evil.example/p", "png"].join(".");
+  const bad = rwHtml(`<img src=x onerror=alert(1)> [site](https://evil.example/a) ![p](${PIC}) **<b>**\n\`\`\`\n</code><script>1</script>\n\`\`\``, esc); assert.ok(!/<img|<script|<a |href|src=(?!x)/.test(bad)); assert.ok(bad.includes("site (https://evil.example/a)"));
   assert.equal(rwParts("").length, 0); assert.equal(rwParts("```\nopen")[0]!.kind, "code"); assert.deepEqual(rwParts("3. c\n4. d"), [{ kind: "ol", items: ["c", "d"], start: 3 }]);
 });
 test("a table is drawn as bars that carry the very figures of the table, and only where there are figures", () => {
