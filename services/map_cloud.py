@@ -33,10 +33,14 @@ class MapCloud:
         create table if not exists map_share(share_id text primary key, who text, viewers text, ends integer, off integer);
         create table if not exists map_report(road text, kind text, t integer, by_digest text, gone integer, checker integer);
         create table if not exists map_shop(place_id text primary key, owner text, offers text, hours text);
+        create table if not exists map_card(place_id text primary key, owner text, card text);
         create table if not exists map_pass(road text, by_digest text, t integer, mms integer);
         create table if not exists map_trip(country text, by_digest text, day integer, planned_s integer, took_s integer);
         create table if not exists map_helps(who text primary key);
         create table if not exists map_route(owner text, route_id text, roads text, primary key(owner, route_id));
+        create table if not exists map_list_link(digest text primary key, owner text, name text, ends integer, may_add integer, off integer);
+        create table if not exists map_list_vote(digest text, item text, by_digest text, primary key(digest, item, by_digest));
+        create table if not exists map_list_guest(item text primary key, digest text, by_digest text, by_name text, ref text);
         create table if not exists map_fix(fix_id text primary key, target text, kind text, words_ref text, by_digest text, state text, sent integer, decided_by text);
         create table if not exists map_name(change_id text primary key, place text, kind text, lang text, text text, from_day text, source text, by_digest text, said integer, checks text, state text, live_at integer);
         create table if not exists map_known(place text primary key, kind text, seen_at integer);
@@ -117,6 +121,14 @@ class MapCloud:
             if any(type(h.get(k)) is not int for k in ("day", "open", "close")) or not (0 <= h["day"] <= 6 and 0 <= h["open"] < h["close"] <= 2880): raise ValueError("hours")
         s.db.execute("insert or replace into map_shop values(?,?,?,?)", (place_id, owner, json.dumps(words), json.dumps(hours) if hours is not None else None)); s.db.commit(); return True
 
+    def card(s, owner, place_id, x):
+        """What the business writes on its card besides its offers and hours: phone, whether it takes bookings, what it has. Prices come from its Storefront."""
+        C = R.MAP["card"]
+        if not s.db.execute("select 1 from map_shop where place_id=? and owner=?", (place_id, owner)).fetchone(): raise LookupError("no such place")
+        if set(x) - {"phone", "books", "has"} or any(k not in C["has"] for k in x.get("has") or []) or type(x.get("books", False)) is not bool: raise ValueError("kind")
+        if x.get("phone") and not (str(x["phone"]).startswith("+") and str(x["phone"])[1:].replace(" ", "").isdigit() and 7 <= len(str(x["phone"]).replace(" ", "")) <= 16): raise ValueError("number")
+        s.db.execute("insert or replace into map_card values(?,?,?)", (place_id, owner, json.dumps(x))); s.db.commit()
+
     def businesses(s, box, stars=None):
         """Everyone's view of an area [south, west, north, east]: name, place, offers, hours and, from stars(owner), the reviews of real buyers."""
         out = []
@@ -124,7 +136,7 @@ class MapCloud:
             p = s.get(owner, pid)
             if not p or not p["public"] or not (box[0] <= p["at"][0] <= box[2] and box[1] <= p["at"][1] <= box[3]): continue
             n, total = stars(owner) if stars else (0, 0)
-            out.append({"id": pid, "name": p["name"], "at": p["at"], "offers": json.loads(offers), "hours": json.loads(hours) if hours else None, "reviews": n, "stars_sum": total})
+            out.append({"id": pid, "name": p["name"], "at": p["at"], "offers": json.loads(offers), "hours": json.loads(hours) if hours else None, "reviews": n, "stars_sum": total, **json.loads((s.db.execute("select card from map_card where place_id=?", (pid,)).fetchone() or ("{}",))[0])})
         return out
 
     def photo(s, owner, place_id, data, ask=False):
@@ -137,7 +149,7 @@ class MapCloud:
     def remove(s, owner, place_id):
         r = s._row(owner, place_id)
         if not r: return False
-        s.photo(owner, place_id, None); s.db.execute("delete from map_shop where place_id=?", (place_id,))
+        s.photo(owner, place_id, None); s.db.execute("delete from map_shop where place_id=?", (place_id,)); s.db.execute("delete from map_card where place_id=?", (place_id,))
         for q in ("delete from map_place where place_id=?", "delete from map_list where place_id=?", "delete from map_link where place_id=?"): s.db.execute(q, (place_id,))
         s.db.execute("delete from pii_vault where ref=?", (r["ref"],)); s.db.commit()
         return True
@@ -205,6 +217,53 @@ class MapCloud:
     def stop_links(s, owner, place_id):
         n = s.db.execute("update map_link set off=1 where owner=? and place_id=? and off=0", (owner, place_id)).rowcount; s.db.commit()
         return n
+
+    # ---- a list opened to others: anyone with the link sees it, one vote a person, and places from others only while the owner allows it
+    def list_link(s, owner, name, days=None, may_add=False, now=None):
+        a = R.MAP["address"]; days = a["share_default_days"] if days is None else days
+        if name not in s.lists(owner): raise LookupError("no such list")
+        if type(days) is not int or not a["share_days"][0] <= days <= a["share_days"][1]: raise ValueError("days")
+        s.list_off(owner, name); code, ends = secrets.token_urlsafe(24), _now(now) + days * R.DAY
+        s.db.execute("insert into map_list_link values(?,?,?,?,?,0)", (lookup_digest(code), owner, name, ends, int(may_add is True))); s.db.commit()
+        return {"url": f"{HOST}#{code}", "ends": ends}
+
+    def list_off(s, owner, name):
+        n = s.db.execute("update map_list_link set off=1 where owner=? and name=? and off=0", (owner, name)).rowcount; s.db.commit(); return n
+
+    def list_may_add(s, owner, name, on):
+        n = s.db.execute("update map_list_link set may_add=? where owner=? and name=? and off=0", (int(on is True), owner, name)).rowcount; s.db.commit()
+        if not n: raise LookupError("no such list")
+
+    def _list_live(s, code, now):
+        r = s.db.execute("select digest, owner, name, ends, may_add from map_list_link where digest=? and off=0 and ends>?", (lookup_digest(code or ""), _now(now))).fetchone()
+        return dict(zip(("digest", "owner", "name", "ends", "may_add"), r)) if r else None
+
+    def open_list(s, code, now=None):
+        """What anybody with the link sees: the places, who added one, and how many voted for each; never who owns it."""
+        L = s._list_live(code, now)
+        if not L: return None
+        n = dict(s.db.execute("select item, count(*) from map_list_vote where digest=? group by item", (L["digest"],)).fetchall())
+        own = [{"item": i, "name": p["name"], "at": p["at"], "landmark": p["landmark"], "by": None} for i in s.lists(L["owner"]).get(L["name"], []) if (p := s.get(L["owner"], i))]
+        got = [{"item": i, "by": by, **json.loads(s.vault.get(ref))} for i, by, ref in s.db.execute("select item, by_name, ref from map_list_guest where digest=? order by item", (L["digest"],)).fetchall()]
+        return {"name": L["name"], "ends": L["ends"], "may_add": bool(L["may_add"]), "places": [{**x, "votes": n.get(x["item"], 0)} for x in own + got]}
+
+    def list_vote(s, who, code, item, on=True, now=None):
+        L = s._list_live(code, now); d = lookup_digest(who)
+        if not L or item not in [x["item"] for x in s.open_list(code, now)["places"]]: raise LookupError("no such place")
+        if on: s.db.execute("insert or ignore into map_list_vote values(?,?,?)", (L["digest"], item, d))
+        else: s.db.execute("delete from map_list_vote where digest=? and item=? and by_digest=?", (L["digest"], item, d))
+        s.db.commit()
+
+    def list_add(s, who, shown_name, code, name, at, landmark="", now=None):
+        """A place from somebody the list was shared with, kept with the name they show."""
+        L, P = s._list_live(code, now), R.MAP["places"]
+        if not L: raise LookupError("no such list")
+        if not L["may_add"]: raise PermissionError("the owner did not open it")
+        if not name.strip() or len(name) > P["name_max"]: raise ValueError("name")
+        if not R.place_ok(at): raise ValueError("place")
+        if s.db.execute("select count(*) from map_list_guest where digest=? and by_digest=?", (L["digest"], lookup_digest(who))).fetchone()[0] >= R.MAP["card"]["guest_most"]: raise ValueError("many")
+        i = "g-" + str(uuid.uuid4()); ref = s.vault.put(L["owner"], "map_place", json.dumps({"name": name.strip(), "at": list(at), "landmark": landmark[:P["note_max"]]}))
+        s.db.execute("insert into map_list_guest values(?,?,?,?,?)", (i, L["digest"], lookup_digest(who), shown_name[:P["name_max"]], ref)); s.db.commit(); return i
 
     # ---- sharing where I am: on purpose, for a time, seen only by those named
     def share_me(s, who, viewers, seconds, now=None):
@@ -425,6 +484,10 @@ class MapCloud:
         s.db.execute("insert into map_fix values(?,?,?,?,?,?,?,null)", (fid, target, kind, s.vault.put(by, "map_words", words[:R.MAP["places"]["note_max"]]), d, "checking" if many else "sent", t)); s.db.commit()
         s.p.cloud.signal(DESK, "MapCorrectionSent", {"fix_id": fid, "kind": kind, "held": many}, now=now)
         return {"fix_id": fid, "held": many}
+
+    def fixes(s, by):
+        """A person's own corrections and where each stands, the newest first."""
+        return [{"fix_id": f, "kind": k, "words": s.vault.get(w), "state": st, "sent": t} for f, k, w, st, t in s.db.execute("select fix_id, kind, words_ref, state, sent from map_fix where by_digest=? order by sent desc, fix_id", (lookup_digest(by),)).fetchall()]
 
     def decide(s, fix_id, yes, checker, role):
         r = s.db.execute("select by_digest, state from map_fix where fix_id=?", (fix_id,)).fetchone()

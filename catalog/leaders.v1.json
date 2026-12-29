@@ -3429,23 +3429,23 @@
     {
      "id": "person_options",
      "leader": "Home and work, lists in full, trip sharing until arrival, a reminder to leave, directions sent or printed",
-     "lynkomni": "Not yet: the second piece of claude/lynkomni-options-map.md",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Home and work in one tap, lists with signs, notes, votes and places from others, a trip shared until the arrival, a reminder to leave, a quicker way offered and never taken by itself, directions as text to send, print or keep",
+     "built": true,
+     "where": "ts/src/mapmore.ts, ts/src/mapview.ts, services/map_cloud.py"
     },
     {
      "id": "place_card",
      "leader": "A place's hours, reviews, photos, call, booking, questions and corrections on one card",
-     "lynkomni": "Not yet: the third piece, read from the place's own Storefront, LynkBooking and LynkChat",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Hours for the week, prices, what it has, reviews only from people who bought or visited, questions answered in LynkChat, and where each correction stands",
+     "built": true,
+     "where": "ts/src/mapcard.ts, services/map_cloud.py"
     },
     {
      "id": "long_questions",
      "leader": "Long questions answered with several places in one plan",
-     "lynkomni": "Not yet: the fourth piece, answered from the map only with its working shown",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "A question with several wishes gives one plan with its stops in the quickest order, worked out on the device, and nothing starts until the person uses it",
+     "built": true,
+     "where": "ts/src/mapview.ts planned_for"
     }
    ],
    "tasks_target": 20,

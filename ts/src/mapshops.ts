@@ -10,7 +10,7 @@ import { locDistanceM } from "./location.js";
 import type { LocPlace } from "./location.js";
 
 /** offers: the business's own words for what it sells or does. stars_sum: all stars given, whole numbers. */
-export interface MbShop { id: string; name: string; at: LocPlace; offers: readonly string[]; hours: readonly MpHours[] | null; reviews?: number; stars_sum?: number; ended?: boolean }
+export interface MbShop { id: string; name: string; at: LocPlace; offers: readonly string[]; hours: readonly MpHours[] | null; reviews?: number; stars_sum?: number; ended?: boolean; /** How many gave 1, 2, 3, 4 and 5 stars. */ dist?: readonly number[]; phone?: string; site?: string; /** Pictures the business showed, checked by LynkOmni. */ photos?: readonly string[]; items?: readonly { name: string; minor: number; currency: string }[]; books?: boolean; has?: readonly (typeof MAP_REG.card.has)[number][]; /** This person bought or visited here; the business is this person's own. */ bought?: boolean; mine?: boolean }
 /** until or opens: a moment; both are null when the hours are not known or it never changes in the coming week. */
 export interface MbOpen { open: boolean | null; until: number | null; opens: number | null }
 export interface MbFound { shop: MbShop; m: number; now: MbOpen; stars: number | null }

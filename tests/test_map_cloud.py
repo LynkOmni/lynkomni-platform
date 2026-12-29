@@ -7,6 +7,7 @@ import uuid
 
 from core import map_rules as R
 from core.permissions import REG, place_says
+from services.platform import Platform
 
 T0 = 1_798_102_800          # 24 December 2026, 09:00 UTC
 DAY = 86400
@@ -242,6 +243,74 @@ class OnThePlatform(unittest.TestCase):
         self.c.put("ama", "home", "Secret home", AT, "Blue gate", now=T0); s = self.c.share_me("ama", ["kofi"], 900, now=T0)["share_id"]; self.c.i_am("ama", s, AT, now=T0); self.c.correct("ama", "p", "hours", "my own words", now=T0)
         everything = " ".join(str(r) for (n,) in self.c.db.execute("select name from sqlite_master where type='table' and name!='pii_vault'").fetchall() for r in self.c.db.execute(f"select * from {n}").fetchall())
         for x in ("Secret home", "Blue gate", "36821900", "my own words"): self.assertNotIn(x, everything)
+
+
+class ListsAndCards(unittest.TestCase):
+    """A list opened to others, a person's own corrections, and what a business writes on its card (the leader's options, 29 December 2026)."""
+
+    T = 1_798_600_000
+
+    def setUp(self):
+        os.environ["LYNK_MODE"] = "sandbox"
+        self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
+        self.p = Platform()
+        self.m = self.p.map_cloud
+        self.a = self.m.put("ama", "home", "Grace", [-1_283_300, 36_830_400], "Blue gate", now=self.T)["place_id"]
+        self.m.in_list("ama", "Weekend", self.a)
+
+    def test_a_list_is_seen_with_its_link_until_it_ends(self):
+        url = self.m.list_link("ama", "Weekend", now=self.T)["url"]
+        code = url.split("#")[1]
+        seen = self.m.open_list(code, self.T + 5)
+        self.assertEqual([p["name"] for p in seen["places"]], ["Grace"])
+        self.assertNotIn("ama", str({k: v for k, v in seen.items()}))
+        self.assertIsNone(self.m.open_list("wrong", self.T + 5))
+        self.assertIsNone(self.m.open_list(code, self.T + 400 * 86_400))
+        again = self.m.list_link("ama", "Weekend", now=self.T + 6)["url"].split("#")[1]
+        self.assertIsNone(self.m.open_list(code, self.T + 7), "a new link ends the old one")
+        self.m.list_off("ama", "Weekend")
+        self.assertIsNone(self.m.open_list(again, self.T + 8))
+        self.assertNotIn(code, str(self.p.c.store.db.execute("select * from map_list_link").fetchall()), "only its digest is kept")
+
+    def test_votes_count_once_and_others_add_only_while_allowed(self):
+        code = self.m.list_link("ama", "Weekend", now=self.T)["url"].split("#")[1]
+        for _ in range(2):
+            self.m.list_vote("kofi", code, self.a, now=self.T)
+        self.m.list_vote("esi", code, self.a, now=self.T)
+        self.assertEqual(self.m.open_list(code, self.T)["places"][0]["votes"], 2)
+        self.m.list_vote("esi", code, self.a, False, self.T)
+        self.assertEqual(self.m.open_list(code, self.T)["places"][0]["votes"], 1)
+        with self.assertRaises(PermissionError):
+            self.m.list_add("kofi", "Kofi", code, "Market", [-1_280_000, 36_820_000], now=self.T)
+        self.m.list_may_add("ama", "Weekend", True)
+        i = self.m.list_add("kofi", "Kofi", code, "Market", [-1_280_000, 36_820_000], now=self.T)
+        got = self.m.open_list(code, self.T)["places"][-1]
+        self.assertEqual((got["item"], got["name"], got["by"]), (i, "Market", "Kofi"))
+        self.assertEqual(self.m.lists("ama")["Weekend"], [self.a], "the owner's own list is not changed by others")
+        with self.assertRaises(LookupError):
+            self.m.list_vote("kofi", code, "not-there", now=self.T)
+        with self.assertRaises(ValueError):
+            self.m.list_add("kofi", "Kofi", code, " ", [-1_280_000, 36_820_000], now=self.T)
+
+    def test_the_door_and_the_card_of_a_business(self):
+        c = self.p.map_door.call
+        self.p.shared.set_role("m1", "ada", "owner", "x")
+        s = self.m.put("m1", "shop", "Safi", [-1_283_300, 36_830_400], "Blue door", True, now=self.T)["place_id"]
+        self.assertFalse(c("ada", "m1", "card", {"id": s, "card": {"has": ["cash"]}}, self.T)["ok"], "first it stands on the map")
+        self.m.on_the_map("m1", s, ["Bread"])
+        self.assertTrue(c("ada", "m1", "card", {"id": s, "card": {"phone": "+254 700 000 000", "books": True, "has": ["cash", "step_free"]}}, self.T)["ok"])
+        for bad in ({"has": ["pool"]}, {"phone": "0700"}, {"books": 1}, {"price": 5}):
+            self.assertFalse(c("ada", "m1", "card", {"id": s, "card": bad}, self.T)["ok"], bad)
+        got = self.p.map_door.public("look", {"box": [-1_300_000, 36_800_000, -1_260_000, 36_840_000]}, self.T)["shops"][0]
+        self.assertEqual((got["phone"], got["has"]), ("+254 700 000 000", ["cash", "step_free"]))
+        self.assertFalse(c("eve", "m1", "card", {"id": s, "card": {}}, self.T)["ok"])
+
+    def test_a_person_sees_where_their_own_corrections_stand_and_nobody_elses(self):
+        f = self.m.correct("ama", "s1", "hours", "Open from 7", self.T)["fix_id"]
+        self.m.correct("kofi", "s1", "place_missing", "A clinic", self.T)
+        self.assertEqual([(x["fix_id"], x["state"], x["words"]) for x in self.m.fixes("ama")], [(f, "sent", "Open from 7")])
+        self.m.decide(f, True, "ben", "manager")
+        self.assertEqual(self.p.map_door.call("ama", "ama", "fixes", {}, self.T)["fixes"][0]["state"], "accepted")
 
 
 if __name__ == "__main__":

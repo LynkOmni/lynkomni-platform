@@ -8,7 +8,7 @@ from core import map_rules as R
 from services.improvements import Table
 
 WHY = {"name", "place", "kind", "hours", "offers", "not_shown", "plan_places", "plan_areas", "days", "nothing_to_look_for", "how_long", "people", "price", "currency", "points", "crossing", "too_small", "too_large", "colour", "many",
-       "times", "twice", "late", "amount", "no such place", "state"}
+       "times", "twice", "late", "amount", "no such place", "state", "number"}
 
 
 class MapDoor:
@@ -17,7 +17,7 @@ class MapDoor:
         s.ops = {"list": ("look", s._list), "put": ("edit", s._put), "remove": ("edit", s._remove), "in_list": ("edit", s._in_list), "put_area": ("areas", s._put_area), "remove_area": ("areas", s._remove_area), "shop": ("edit", s._shop),
                  "link": ("look", s._link), "stop_links": ("edit", s._stop_links), "colour": ("", s._colour), "sites": ("", s._sites), "promise": ("", s._promise), "promise_ok": ("", s._promise_ok), "promise_end": ("", s._promise_end), "offers": ("look", s._offers),
                  "share": ("own", s._share), "i_am": ("own", s._i_am), "where": ("own", s._where), "stop_me": ("own", s._stop_me), "speed": ("own", s._speed), "passed": ("own", s._passed), "report": ("own", s._report), "correct": ("own", s._correct), "say_name": ("own", s._say_name),
-                 "busy": ("own", s._busy), "busy_agree": ("own", s._busy_agree)}
+                 "busy": ("own", s._busy), "busy_agree": ("own", s._busy_agree), "card": ("edit", s._card), "list_link": ("edit", s._list_link), "list_off": ("edit", s._list_off), "list_may_add": ("edit", s._list_may_add), "list_vote": ("own", s._list_vote), "list_add": ("own", s._list_add), "fixes": ("own", s._fixes)}
 
     def _role(s, who, m): return "owner" if who == m else s.p.shared.role(m, who)
 
@@ -32,7 +32,7 @@ class MapDoor:
         """Anybody who looks at the map, signed in or not: only what others chose to show."""
         t = int(time.time() if now is None else now); a = a or {}; M = s.m
         def area(): S, W, N, E = a["box"]; return (S, W, N, E)
-        ops = {"look": lambda: {"shops": M.businesses(area()), "busy": M.busy_near(*area()), "news": M.news(t)}, "open": lambda: {"door": M.open_link(a["code"], t) or s._none()}, "shown": lambda: {"places": M.shown(a["owner"]), "colour": M.own(a["owner"])["colour"]},
+        ops = {"look": lambda: {"shops": M.businesses(area()), "busy": M.busy_near(*area()), "news": M.news(t)}, "open": lambda: {"door": M.open_link(a["code"], t) or s._none()}, "open_list": lambda: {"list": M.open_list(a["code"], t) or s._none()}, "shown": lambda: {"places": M.shown(a["owner"]), "colour": M.own(a["owner"])["colour"]},
                "deliver": lambda: {"area": s._price(M.deliver_to(a["owner"], a["at"], a.get("currency")))}, "names": lambda: {"changes": M.changes(int(a.get("after") or 0), limit=200)}, "exact": lambda: {"exact": M.exact(a["country"])}}
         return s._answer(ops[op]) if op in ops else {"ok": False, "why": "none"}
 
@@ -70,6 +70,13 @@ class MapDoor:
         return {"id": s._once(m, a, make), "v": got["version"]}
     def _remove_area(s, who, m, a, t): s.m.put_area(m, {"state": "off"}, a["id"], t)
     def _shop(s, who, m, a, t): return {"on": s.m.on_the_map(m, a["id"], a["offers"], a.get("hours"))}
+    def _card(s, who, m, a, t): s.m.card(m, a["id"], a["card"])
+    def _list_link(s, who, m, a, t): return s.m.list_link(m, a["name"], a.get("days"), a.get("may_add") is True, t)
+    def _list_off(s, who, m, a, t): return {"n": s.m.list_off(m, a["name"])}
+    def _list_may_add(s, who, m, a, t): s.m.list_may_add(m, a["name"], a["on"] is True)
+    def _list_vote(s, who, m, a, t): s.m.list_vote(who, a["code"], a["item"], a.get("on") is not False, t)
+    def _list_add(s, who, m, a, t): return {"id": s.m.list_add(who, str(a["shown"]), a["code"], str(a["name"]), a["at"], str(a.get("landmark") or ""), t)}
+    def _fixes(s, who, m, a, t): return {"fixes": s.m.fixes(who)}
     def _link(s, who, m, a, t): return s.m.link(m, a["id"], a.get("days"), t)
     def _stop_links(s, who, m, a, t): return {"n": s.m.stop_links(m, a["id"])}
     # ---- the organisation's own look and its promises: the cloud asks for an owner or a manager itself
