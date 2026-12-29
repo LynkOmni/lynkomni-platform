@@ -4090,6 +4090,41 @@
      "lynkomni": "LynkTrace's API makes and follows shipments, shows proof of delivery and sends a notice for each step",
      "built": true,
      "where": "services/move_api.py (tests/test_move_doors.py), through services/developers.py"
+    },
+    {
+     "id": "news_outside",
+     "leader": "Telling people outside about a problem",
+     "lynkomni": "Only after their own yes, only what they chose, and each thing once",
+     "built": true,
+     "where": "ts/src/traceplus.ts (ts/test/traceplus.test.ts) and ts/src/traceplusview.ts"
+    },
+    {
+     "id": "shipment_papers",
+     "leader": "Papers with a shipment",
+     "lynkomni": "The kind of file is read from the file itself and the same one joins once",
+     "built": true,
+     "where": "ts/src/traceplus.ts (ts/test/traceplus.test.ts) and ts/src/traceplusview.ts"
+    },
+    {
+     "id": "emissions",
+     "leader": "Emissions of each shipment",
+     "lynkomni": "Always with how it was worked out and where the figure comes from; without one nothing is claimed",
+     "built": true,
+     "where": "ts/src/traceplus.ts (ts/test/traceplus.test.ts) and ts/src/traceplusview.ts"
+    },
+    {
+     "id": "waiting_costs",
+     "leader": "Waiting costs at ports and doors",
+     "lynkomni": "Told a day before the free time ends, with the cost so far",
+     "built": true,
+     "where": "ts/src/traceplus.ts (ts/test/traceplus.test.ts) and ts/src/traceplusview.ts"
+    },
+    {
+     "id": "on_time_figures",
+     "leader": "On time by carrier, route and month",
+     "lynkomni": "Groups below five are never shown",
+     "built": true,
+     "where": "ts/src/traceplus.ts (ts/test/traceplus.test.ts) and ts/src/traceplusview.ts"
     }
    ],
    "tasks_target": 20,
