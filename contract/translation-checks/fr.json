@@ -588,6 +588,48 @@
    "retranslated": 64,
    "texts": 64
   },
+  "health-pharmacy": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "2b7a976b7d438b2706bffb7761db2741d65dcbd8a926f562b5c22a050a462379",
+   "retranslated": 125,
+   "texts": 125
+  },
+  "health-supply": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "32c4ed99e6dc332c9123c02c895813ada1d13296eefee5ba8001b30b4968f4ca",
+   "retranslated": 102,
+   "texts": 102
+  },
+  "health-ward": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "6727d6a16ad1568f88c0482afbc612dd338d14c0836009a6a7cdfc8106c4829b",
+   "retranslated": 122,
+   "texts": 122
+  },
   "help-center": {
    "checks": [
     "counts",
@@ -882,6 +924,20 @@
    "retranslated": 31,
    "texts": 31
   },
+  "motion-shore-office": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "0925624a1b8a421129b95ce3fbbcaab8fd0f0eb4ab37acd189b050e8029416e5",
+   "retranslated": 110,
+   "texts": 110
+  },
   "motion-tracker-phone": {
    "checks": [
     "counts",
@@ -1035,6 +1091,20 @@
    "fingerprint": "bf8cd04e63aa6f9a1b11c9d5e83dd013c5b58b4e94aa19d18ddfe258feab9535",
    "retranslated": 5,
    "texts": 5
+  },
+  "people": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "c7710b418925755a924f07b98fbe6020f0fd11589e623704dbaed9e4d2a18e61",
+   "retranslated": 102,
+   "texts": 102
   },
   "permissions": {
    "checks": [
@@ -1232,6 +1302,20 @@
    "retranslated": 32,
    "texts": 32
   },
+  "sentry-control-room": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "712db2d898b178da8f27f3128533aa4266c56eb22bbe8c372afe77b4224b2caa",
+   "retranslated": 152,
+   "texts": 152
+  },
   "shared": {
    "checks": [
     "counts",
@@ -1413,6 +1497,20 @@
    "fingerprint": "546c052b104dd779ad4e2408606a41ea076a48502aa51ca2590a9bb777ecf44a",
    "retranslated": 0,
    "texts": 6
+  },
+  "vote": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "00002ed8e26500993228b1c51c0f9b87990d672a10d35e0788deadf21d6a9ca9",
+   "retranslated": 120,
+   "texts": 120
   },
   "vote-page": {
    "checks": [

@@ -108,7 +108,7 @@
   "sho_under_way": "En route",
   "sho_used_none": "Carburant utilisé : inconnu",
   "sho_voyage": "Voyage {ref}",
-  "sho_w_from": "Exemple de prévision, à partir de {time}",
+  "sho_w_from": "Prévision d’exemple faite à {time}",
   "sho_w_in": "Les prévisions restent dans les limites de ce bateau. Cela ne veut pas dire que c'est sans danger.",
   "sho_w_over": "Les prévisions dépassent les limites de ce bateau à partir de {time}. Rentrez au port.",
   "sho_w_unknown": "La météo n'est pas connue. Vérifiez-la autrement.",
