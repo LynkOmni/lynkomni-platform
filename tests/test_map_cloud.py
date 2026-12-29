@@ -318,6 +318,37 @@ class ListsAndCards(unittest.TestCase):
         self.p.chat_world.words = TableTranslator({"en": {"Pazuri": "Good place"}})
         self.assertEqual([x.get("read") for x in told("en")], ["Good place", None])
 
+    def test_what_opens_behind_a_link(self):
+        L = self.m.list_link("ama", "Weekend", may_add=True, now=self.T)
+        code = L["url"].split("#")[1]
+        c, one = self.p.map_door.call, lambda who: self.p.map_door.call(who, who, "open_any", {"code": code}, self.T)["thing"]
+        got = self.p.map_door.public("open_any", {"code": code}, self.T)["thing"]
+        self.assertEqual((got["kind"], got["name"], got["places"][0]["notes"]), ("list", "Weekend", []))
+        self.assertNotIn("ama", str(got))
+        note = lambda who, text: c(who, who, "list_note", {"code": code, "item": self.a, "shown": who.title(), "text": text}, self.T)
+        self.assertTrue(note("bob", "Best in the  evening")["ok"])
+        for bad in ("Call 0712 345 678", "me@example.com", "www.example.com", "x" * 121):
+            self.assertFalse(note("eve", bad)["ok"], bad)
+        self.assertTrue(note("bob", "Best at noon")["ok"], "one note for each person: the new one takes its place")
+        self.assertTrue(c("bob", "bob", "list_vote", {"code": code, "item": self.a, "on": True}, self.T)["ok"])
+        mine, theirs, own = one("bob")["places"][0], one("eve")["places"][0], one("ama")
+        self.assertEqual([(n["by"], n["text"], n.get("mine")) for n in mine["notes"]], [("Bob", "Best at noon", True)])
+        self.assertEqual((mine["voted"], theirs["voted"], theirs["votes"], "mine" in theirs["notes"][0]), (True, False, 1, False))
+        self.assertTrue(own["own"]); self.assertNotIn("own", one("bob"))
+        self.assertFalse(c("bob", "bob", "list_note_off", {"id": theirs["notes"][0]["id"]}, self.T)["ok"], "only the owner takes a note off")
+        self.assertTrue(c("ama", "ama", "list_note_off", {"id": theirs["notes"][0]["id"]}, self.T)["ok"])
+        self.assertEqual(one("bob")["places"][0]["notes"], [])
+        note("bob", "Again"); self.m.list_off("ama", "Weekend")
+        self.assertIsNone(self.p.map_door.public("open_any", {"code": code}, self.T)["thing"])
+        self.assertEqual(self.p.c.store.db.execute("select count(*) from map_list_note").fetchone()[0], 0, "the notes end with the link")
+        x = self.m.share_me("ama", ["bob"], 900, now=self.T)["share_id"]; self.m.i_am("ama", x, AT, now=self.T)
+        self.p.account.shown_as = lambda who, now=None: {"name": who.title()}
+        see = lambda who, t: c(who, who, "open_any", {"code": x}, t)["thing"]
+        self.assertEqual({k: see("bob", self.T + 30)[k] for k in ("kind", "name", "at", "t", "ends")}, {"kind": "person", "name": "Ama", "at": AT, "t": self.T, "ends": self.T + 900})
+        self.assertIsNone(see("eve", self.T + 30), "only the people chosen see it"); self.assertIsNone(self.p.map_door.public("open_any", {"code": x}, self.T + 30)["thing"])
+        self.assertIsNone(see("bob", self.T + 901))
+        door = self.m.link("ama", self.a, None, self.T); self.assertEqual(self.p.map_door.public("open_any", {"code": door["url"].split("#")[1]}, self.T)["thing"]["kind"], "place")
+
     def test_what_a_business_writes_travels_with_its_place(self):
         c = self.p.map_door.call
         self.p.shared.set_role("m1", "ada", "owner", "x")

@@ -8,6 +8,7 @@ import json
 import re
 import secrets
 import time
+import unicodedata
 import uuid
 from datetime import date
 
@@ -18,6 +19,7 @@ from services.translation import ContentTranslator
 
 DESK = "lynkmap"          # the map itself: names, road news and corrections belong to no business
 HOST = "https://app.lynkomni.com/map"
+CONTACT = re.compile(r"@|https?:|www\.|(?:\d[\s().-]?){7,}", re.I)
 
 
 def _now(now): return int(time.time() if now is None else now)
@@ -42,6 +44,7 @@ class MapCloud:
         create table if not exists map_route(owner text, route_id text, roads text, primary key(owner, route_id));
         create table if not exists map_list_link(digest text primary key, owner text, name text, ends integer, may_add integer, off integer);
         create table if not exists map_list_vote(digest text, item text, by_digest text, primary key(digest, item, by_digest));
+        create table if not exists map_list_note(id text primary key, digest text, item text, by_digest text, by_name text, ref text, at integer, unique(digest, item, by_digest));
         create table if not exists map_list_guest(item text primary key, digest text, by_digest text, by_name text, ref text);
         create table if not exists map_fix(fix_id text primary key, target text, kind text, words_ref text, by_digest text, state text, sent integer, decided_by text);
         create table if not exists map_name(change_id text primary key, place text, kind text, lang text, text text, from_day text, source text, by_digest text, said integer, checks text, state text, live_at integer);
@@ -262,6 +265,10 @@ class MapCloud:
         return {"url": f"{HOST}#{code}", "ends": ends}
 
     def list_off(s, owner, name):
+        """The link ends, and with it every vote and note written through it."""
+        for (d,) in s.db.execute("select digest from map_list_link where owner=? and name=? and off=0", (owner, name)).fetchall():
+            for (ref,) in s.db.execute("select ref from map_list_note where digest=?", (d,)).fetchall(): s.db.execute("delete from pii_vault where ref=?", (ref,))
+            s.db.execute("delete from map_list_note where digest=?", (d,)); s.db.execute("delete from map_list_vote where digest=?", (d,))
         n = s.db.execute("update map_list_link set off=1 where owner=? and name=? and off=0", (owner, name)).rowcount; s.db.commit(); return n
 
     def list_may_add(s, owner, name, on):
@@ -272,14 +279,49 @@ class MapCloud:
         r = s.db.execute("select digest, owner, name, ends, may_add from map_list_link where digest=? and off=0 and ends>?", (lookup_digest(code or ""), _now(now))).fetchone()
         return dict(zip(("digest", "owner", "name", "ends", "may_add"), r)) if r else None
 
-    def open_list(s, code, now=None):
-        """What anybody with the link sees: the places, who added one, and how many voted for each; never who owns it."""
+    def open_list(s, code, now=None, who=None):
+        """What anybody with the link sees: the places, who added one, the notes, and how many voted for each; never who owns it. who: marks this person's own vote and note."""
         L = s._list_live(code, now)
         if not L: return None
-        n = dict(s.db.execute("select item, count(*) from map_list_vote where digest=? group by item", (L["digest"],)).fetchall())
+        n = dict(s.db.execute("select item, count(*) from map_list_vote where digest=? group by item", (L["digest"],)).fetchall()); me = lookup_digest(who) if who else ""
+        mine = {i for (i,) in s.db.execute("select item from map_list_vote where digest=? and by_digest=?", (L["digest"], me)).fetchall()}
         own = [{"item": i, "name": p["name"], "at": p["at"], "landmark": p["landmark"], "by": None} for i in s.lists(L["owner"]).get(L["name"], []) if (p := s.get(L["owner"], i))]
         got = [{"item": i, "by": by, **json.loads(s.vault.get(ref))} for i, by, ref in s.db.execute("select item, by_name, ref from map_list_guest where digest=? order by item", (L["digest"],)).fetchall()]
-        return {"name": L["name"], "ends": L["ends"], "may_add": bool(L["may_add"]), "places": [{**x, "votes": n.get(x["item"], 0)} for x in own + got]}
+        notes = s._notes(L["digest"], me)
+        return {"name": L["name"], "ends": L["ends"], "may_add": bool(L["may_add"]), "places": [{**x, "votes": n.get(x["item"], 0), "notes": notes.get(x["item"], []), **({"voted": x["item"] in mine} if who else {})} for x in own + got]}
+
+    def _notes(s, digest, me=""):
+        out = {}
+        for i, item, by, name, ref in s.db.execute("select id, item, by_digest, by_name, ref from map_list_note where digest=? order by at, id", (digest,)).fetchall(): out.setdefault(item, []).append({"id": i, "by": name, "text": s.vault.get(ref), **({"mine": True} if by == me else {})})
+        return out
+
+    def list_note(s, who, shown_name, code, item, text, now=None):
+        """One note for each person and place, seen by all who have the link; an empty one takes it off. Never a contact."""
+        L, text = s._list_live(code, now), " ".join(str(text).split()); d = lookup_digest(who)
+        if not L or item not in [x["item"] for x in s.open_list(code, now)["places"]]: raise LookupError("no such place")
+        if len(text) > R.MAP["opened"]["note_max"]: raise ValueError("how_long")
+        if CONTACT.search(unicodedata.normalize("NFKC", text)): raise ValueError("contact")
+        for (ref,) in s.db.execute("select ref from map_list_note where digest=? and item=? and by_digest=?", (L["digest"], item, d)).fetchall(): s.db.execute("delete from pii_vault where ref=?", (ref,))
+        s.db.execute("delete from map_list_note where digest=? and item=? and by_digest=?", (L["digest"], item, d))
+        if text: s.db.execute("insert into map_list_note values(?,?,?,?,?,?,?)", (str(uuid.uuid4()), L["digest"], item, d, str(shown_name)[:R.MAP["places"]["name_max"]], s.vault.put(L["owner"], "map_note", text), _now(now)))
+        s.db.commit()
+
+    def list_note_off(s, owner, note_id):
+        """The owner of the list takes a note off."""
+        r = s.db.execute("select n.ref from map_list_note n join map_list_link l on l.digest=n.digest where n.id=? and l.owner=?", (note_id, owner)).fetchone()
+        if not r: raise LookupError("no such note")
+        s.db.execute("delete from pii_vault where ref=?", (r[0],)); s.db.execute("delete from map_list_note where id=?", (note_id,)); s.db.commit()
+
+    def open_any(s, code, now=None, who=None):
+        """What is behind a link somebody sent: a place, a list, or where a person is, for the people they chose; None when it has ended,
+        without saying which it was."""
+        if (p := s.open_link(code, now)): return {"kind": "place", **p}
+        if (L := s.open_list(code, now, who)): return {"kind": "list", **L, **({"own": True} if who and s._list_live(code, now)["owner"] == who else {})}
+        x = s._share(code, _now(now)) if who else None
+        if x and who in x["viewers"]:
+            w, n = s.where_is(who, code, now), s.p.account.shown_as(x["who"], now)
+            return n and {"kind": "person", "name": n["name"], "at": w["at"] if w else None, "t": _now(now) - (w["age_s"] if w else 0), "ends": x["ends"]}
+        return None
 
     def list_vote(s, who, code, item, on=True, now=None):
         L = s._list_live(code, now); d = lookup_digest(who)

@@ -3609,6 +3609,13 @@
      "lynkomni": "Beside each slower way: how much longer, and the kilometres or fuel it saves; five signs; how far it goes on is said between two turns; thirteen things a place can have, each a filter",
      "built": true,
      "where": "ts/src/mapview.ts trade, sign, moreSaid; ts/src/mapcard.ts"
+    },
+    {
+     "id": "opened_links",
+     "leader": "Opening a place, a list or a person's position somebody sent, with votes, additions and comments",
+     "lynkomni": "The person chooses who sees them and only those people can open the link; a list takes votes, places and short notes, never a phone number, email or web address; an ended link shows nothing of what was behind it",
+     "built": true,
+     "where": "ts/src/mapopened.ts; services/map_cloud.py open_any"
     }
    ],
    "tasks_target": 20,

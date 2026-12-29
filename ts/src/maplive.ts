@@ -48,7 +48,7 @@ export class LiveMap {
   places: MpSpot[] = []; areas: MpArea[] = []; fixes: MpFix2[] = [];
   private raw: { road: string; kind: MpReportKind; t: number; by: string; gone?: boolean; checker?: boolean }[] = [];
   private links: { digest: string; place: string; ends: number; by: string; views: number; off: boolean }[] = [];
-  private sharing: { id: string; who: string; ends: number; at: LocPlace | null; t: number; off: boolean; meet: string | null }[] = [];
+  private sharing: { id: string; who: string; ends: number; at: LocPlace | null; t: number; off: boolean; to: string[]; meet: string | null }[] = [];
   private meets: { id: string; asked: string[]; yes: Set<string>; ends: number; by: string }[] = [];
   readonly hidden = new Set<string>();
   readonly log: { t: number; by: string; did: string; what: string }[] = [];
@@ -173,9 +173,9 @@ export class LiveMap {
   }
   stopLinks(id: string, by: string): number { const p = this.place(id); if (!p || (p.by !== by && !this.may(by, "edit"))) return 0; let k = 0; for (const l of this.links) if (l.place === id && !l.off && l.ends > this.now()) { l.off = true; k++; } if (k) this.note(by, "links_stopped", id); return k; }
 
-  shareMe(who: string, seconds: number, meet: string | null = null): MpRes {
+  shareMe(who: string, seconds: number, meet: string | null = null, to: readonly string[] = []): MpRes {
     if (!Number.isSafeInteger(seconds) || seconds < 60 || seconds > MAP_REG.live_share.max_s) return mpNo("how_long");
-    const id = `s${++this.n}`; this.sharing.push({ id, who, ends: this.now() + seconds, at: null, t: 0, off: false, meet });
+    const id = `s${++this.n}`; this.sharing.push({ id, who, ends: this.now() + seconds, at: null, t: 0, off: false, meet, to: [...to] });
     return { ok: true, id };
   }
   iAm(id: string, who: string, at: LocPlace): MpRes { const s = this.sharing.find((x) => x.id === id); if (!s || s.who !== who || s.off || s.ends <= this.now()) return mpNo("ended"); if (!mpPlaceOk(at)) return mpNo("place"); s.at = at; s.t = this.now(); return { ok: true }; }

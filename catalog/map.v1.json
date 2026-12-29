@@ -726,6 +726,10 @@
   "riders_from": 5,
   "rule": "Ways by public transport come only from the timetable file of the transport company, with its name, and only until its last day; a city without one says so. A way without steps uses only stops the company calls step-free. How full a line is shows only from five different riders in the last half hour. Real tickets are bought in LynkBooking."
  },
+ "opened": {
+  "note_max": 120,
+  "rule": "Whoever has the link of a shared list may vote and write one note for each place, seen by all who have the link, with the name they show; never a phone number, an email or a web address. The owner can take any note off. Everything goes with the link."
+ },
  "trip_days": {
   "most": 7,
   "from_min": 540,
