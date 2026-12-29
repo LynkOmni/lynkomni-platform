@@ -398,7 +398,7 @@ function body(): string {
     const b = view().F.book.get(P.booking), l = b && bcListing(view(), b), pl = { t, icon, lang: W.htmlLang() }, list = ways();
     if (!b || !l) { P.step = null; return bcHtml(B, view(), look()); }
     if (!ready()) return P.notified ? noticeHtml(t, { level: "success", text: t("done") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });
-    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: l.name, handle: l.handle, what: `${t(`bc_s_${l.svc}`)}, ${C.date(b.from * 1000)}`, amount: C.money(P.step === "done" ? P.due : (P.due = bcDue(B, view(), b.id)), b.quote.currency), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
+    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: l.name, handle: l.handle, what: `${t(`bc_s_${l.svc}`)}, ${C.date(b.from * 1000)}`, amount: C.money(P.step !== "review" && P.due ? P.due : (P.due = bcDue(B, view(), b.id)), b.quote.currency), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
   }
   return bcHtml(B, view(), look());
 }

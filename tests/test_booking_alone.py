@@ -53,6 +53,13 @@ class Alone(unittest.TestCase):
         self.assertTrue(g.evaluate("()=>[...document.querySelectorAll('#screen img,#screen svg')].every(e=>e.closest('[aria-hidden=true]')||e.getAttribute('aria-hidden')==='true'||e.getAttribute('aria-label')||e.getAttribute('alt')||e.querySelector('title')||e.closest('button,a')?.innerText.trim())"), "every picture has words or is hidden")
         self.assertEqual(self.bad, [])
 
+    # ---- the live bookings against the practice cloud in the page
+    def test_the_live_bookings_can_be_tried_on_the_page(self):
+        g = self.open("booking-page", viewport={"width": 1300, "height": 950}); g.click("#cLiveTry"); g.wait_for_timeout(1500); text = lambda: g.evaluate("()=>document.querySelector('#screen').innerText")
+        def tap(a, w=1300): g.evaluate("a=>{const e=[...document.querySelectorAll('#screen [data-act]')].find(x=>x.dataset.act.startsWith(a));if(!e)throw new Error('nothing to tap: '+a);e.click()}", a); g.wait_for_timeout(w)
+        tap("bc:svc:hotel", 1800); tap("bc:item:lakeview"); tap("bc:pay", 2200); tap("pay:send", 3000); t = text(); self.assertIn("The payment is confirmed", t); self.assertRegex(t, r"Total\s+\$65\.00", "what was paid stays on the page"); tap("pay:close"); self.assertIn("Paid: $65.00", text())
+        tap("bc:keep:", 4000); self.assertIn("Deposit blocked by your bank: $50.00", text(), "only once the partner said so"); g.evaluate("()=>{const x=[...document.querySelectorAll('#panel input')].find(e=>e.dataset.ctl==='online');x.click()}"); g.wait_for_timeout(400); self.assertIn("Paid: $65.00", text(), "the ticket works without internet"); self.assertIn("Your tickets still work", text()); self.assertEqual(self.bad, [])
+
     # ---- the owner with one phone
     def tap(self, act):
         self.g.evaluate("a=>{const e=[...document.querySelectorAll('#app [data-act]')].find(x=>x.dataset.act===a)||[...document.querySelectorAll('#app [data-act]')].find(x=>x.dataset.act.startsWith(a));if(!e)throw new Error('nothing to tap: '+a);e.scrollIntoView();e.click()}", act)
@@ -86,7 +93,7 @@ class Alone(unittest.TestCase):
         room = self.g.evaluate("()=>[...document.querySelectorAll('#app [data-act^=\"of:bo:room:\"][data-act$=\":clean\"]')][0].dataset.act"); self.tap(room); self.tap(room.replace(":clean", ":dirty")); self.tap(room)
         self.tap("page:bk_bills"); before = self.owed(); self.put(f__ik="food", f__ia="Breakfast", f__in="2", f__ip="5"); self.tap("of:bo:item:"); self.assertEqual(self.owed(), before + 1000, "two breakfasts at 5.00")
         self.put(f__py="cash", f__pm=f"{(before + 1000) / 100:.2f}"); self.tap("of:bo:paybill:"); self.assertEqual(self.owed(), 0, "all of it in cash")
-        self.tap("page:bk_close"); self.put(f__ts="100", f__tc="100"); self.tap("of:bo:endday"); self.shows("The cash agrees"); self.assertEqual(self.bad, [])
+        self.tap("page:bk_close"); self.put(f__ts="100", f__tc=f"{100 + (before + 1000) / 100:.2f}"); self.tap("of:bo:endday"); self.shows("The cash agrees"); self.assertEqual(self.bad, [])
 
     def owed(self):
         """What the open guest still owes, in cents, as the page says it."""
