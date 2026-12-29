@@ -1531,5 +1531,6 @@
  "bc_st_i_go": "You may leave now and pay only for the nights you slept. LynkSupport helps you find another place.",
  "bc_st_i_danger": "If you are in danger, leave the room and call the local emergency number.",
  "bc_st_regular": "You stayed here before: {n}% less.",
- "bc_st_l_regular": "Price for coming back"
+ "bc_st_l_regular": "Price for coming back",
+ "bc_st_g_yes": "Keep these rooms"
 }

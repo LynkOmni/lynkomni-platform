@@ -290,7 +290,7 @@ const GATE = new AccessGate({ root: () => $("#screen"), t: () => t, device: "own
 async function findMe(): Promise<void> { const r = await GATE.need("location"); if (r === "use") HERE = CORNER; else B.from = ""; draw(); }
 /** The map in its place on the page, with the same numbers as the list. */
 function drawMap(): void {
-  if (!needsMap()) return; const M = mapOpen(), el = document.querySelector<HTMLElement>("#screen [data-bookmap]"); if (!M || !el) return;
+  if (!needsMap()) return; const M = mapOpen(), el = document.querySelector<HTMLElement>("#screen [data-bookmap], #screen [data-staymap]"); if (!M || !el) return;
   const pins = stayPins(); if (pins.length) { M.show(el, { key: pins.map((p) => p.id).join(), label: `${t("bc_map")}. ${pins.map((p) => `${p.no}: ${p.name}`).join(". ")}`, from: null, places: pins.map((p) => ({ id: p.id, at: p.at, text: p.no })) }); return; }
   const from = start()?.at ?? null, num = look().num;
   if (B.place.at === "way") { const p = B.place, l = F.listing(p.id)!, way = from ? M.way(from, l.at!, B.mode, now()) : null; M.show(el, { key: `${p.id}/${B.from}/${B.mode}`, label: `${t("bc_way")}: ${l.name}`, from, places: [{ id: "to", at: l.at!, text: num(1) }], route: way?.line ?? null }); return; }
