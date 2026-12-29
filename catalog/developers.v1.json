@@ -50,6 +50,20 @@
   "step_up": "developer_key_new",
   "may_name_networks": true
  },
+ "networks": {
+  "note": "Named lists of network addresses used by several keys: change the list once and every key follows. One of them may be the start for every new live key.",
+  "per_app": 20,
+  "addresses": 50
+ },
+ "health": {
+  "note": "What needs the developer, looked for in the last day's requests and in what stands now. It tells and never acts. The figures are placeholders until measured.",
+  "hours": 24,
+  "least": 20,
+  "percent": 20,
+  "ending_days": 14,
+  "keep_days": 30,
+  "kinds": ["address", "blocked", "ending", "failing", "limit"]
+ },
  "idempotency": {
   "keep_days": 30,
   "longest": 200,

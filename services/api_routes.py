@@ -364,7 +364,7 @@ def register(p):
         if F.choices_say(b["choices"]): raise ValueError(F.choices_say(b["choices"]))
         i = p.vote.create(m, "api", b["kind"], b["method"], b["choices"]); return {"id": i, "kind": b["kind"], "state": p.vote.votes[i]["state"]}
     writes("hr:staff.write", join_staff); writes("voting:votes.write", make_vote)
-    reads("developer:apps.read", lambda m, q: [{"id": i, "name": n, "on": o == "on", "permissions": json.loads(sc), "made_at": int(at)} for i, n, sc, o, at in d.db.execute("select app,name,scopes,state,at from dv_apps where own=? order by at", (m,)).fetchall()])
+    reads("developer:apps.read", lambda m, q: [{"id": i, "name": n, "on": o == "on", "permissions": json.loads(sc), "made_at": int(at)} for i, n, sc, o, at in d.db.execute("select app,name,scopes,state,at from dv_apps where state<>'removed' and own=? order by at", (m,)).fetchall()])
     def plan_lines(m, q):
         """LynkSaver, read only: the business's own plans today, each with its price and what is really paid for it a month."""
         try: bill = p.plans._why(m, dt.datetime.now(dt.timezone.utc).date())

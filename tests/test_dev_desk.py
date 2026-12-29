@@ -48,5 +48,38 @@ class Desk(unittest.TestCase):
         with self.assertRaises(ValueError): self.k.send_again(x["send"], "ben", now=T + 92)
         self.d.tidy(now=T + 91 * DAY); self.assertEqual(self.d.db.execute("select count(*) from dv_tries").fetchone()[0], 0)
 
+    def test_one_list_of_networks_for_several_keys(self):
+        k = self.k; n = k.set_net(self.app, self.dev, "Office", ["203.0.113.0/24"], now=T); k.set_first(self.app, self.dev, n); key = self.live(scopes=[SALES]); go = lambda x, **o: self.call(key, address=x, **o)["status"]
+        self.assertEqual((go("203.0.113.9"), go("198.51.100.1")), (200, 403), "a new live key begins with the list")
+        with self.assertRaises(PermissionError): k.set_net(self.app, "ben", "Home", ["198.51.100.7"], now=T)
+        with self.assertRaises(ValueError): k.set_net(self.app, self.dev, "office", ["198.51.100.7"], now=T)
+        with self.assertRaises(ValueError): k.set_net(self.app, self.dev, "Empty", [], now=T)
+        with self.assertRaises(PermissionError): k.set_net(self.app, self.dev, "Office", ["0.0.0.0/0"], net=n, now=T)
+        with self.assertRaises(PermissionError): k.edit_key(self.kid(), self.dev, net=None, now=T)
+        k.set_net(self.app, self.dev, "Office", ["203.0.113.0/24", "198.51.100.0/24"], net=n, token="fresh", now=T); self.assertEqual(go("198.51.100.1"), 200, "every key follows")
+        new = self.d.roll_key(self.kid(), self.dev, 0, token="fresh", now=T); self.assertEqual(k.net_of(new["key_id"]), n); self.assertEqual(self.call(new["key"], address="192.0.2.9", now=T + 1)["status"], 403)
+        with self.assertRaises(ValueError): k.drop_net(self.app, self.dev, n, now=T)
+        self.d.stop_key(new["key_id"], self.dev, now=T); k.set_first(self.app, self.dev, None); k.drop_net(self.app, self.dev, n, now=T + 1); self.assertEqual(k.lists(self.app, self.dev), [])
+
+    def test_health_tells_once_and_closes(self):
+        key = self.live(scopes=[SALES], networks=["203.0.113.0/24"], days=15); t = T; on = lambda: sorted(x["kind"] for x in self.k.health(self.app, "ben", now=t) if x["ended"] is None); go = lambda scope=SALES, at="203.0.113.9": self.call(key, scope, now=t, address=at); self.assertEqual(on(), [])
+        go(at="198.51.100.1"); self.assertEqual(on(), ["blocked"]); self.assertEqual(len(self.k.health(self.app, "ben", now=t)), 1); t += DAY + 1; self.assertEqual(on(), ["ending"], "less than 14 days are left; the look from elsewhere is a day old")
+        for i in range(20): t += 1; go(INV if i < 4 else SALES)
+        self.assertEqual(on(), ["ending", "failing"], "4 of 20 is 20 %"); t += 1; go(); self.assertEqual(on(), ["ending"], "4 of 21 is less")
+        t += 2 * DAY; self.d.stop_key(self.kid(), self.dev, now=t); self.assertEqual(on(), []); self.assertEqual(len(self.k.health(self.app, "ben", now=t)), 3); t += 31 * DAY; self.assertEqual(self.k.health(self.app, "ben", now=t), [])
+        with self.assertRaises(PermissionError): self.k.health(self.app, "stranger", now=t)
+
+    def test_before_going_live_and_an_app_deleted(self):
+        r = lambda: [k for k, v in self.k.ready(self.app, "ben", now=T).items() if v]; self.assertEqual(r(), ["team"]); self.call(self.d.new_key(self.app, self.dev, "test", now=T)["key"]); key = self.live(networks=["203.0.113.0/24"]); self.d.add_endpoint(self.app, self.dev, "live", URL, ["SaleRecorded"], now=T); self.assertEqual(len(r()), 5)
+        with self.assertRaises(PermissionError): self.k.rename(self.app, "ben", "x")
+        self.k.rename(self.app, self.dev, " Reports "); self.assertEqual(self.d._app(self.app)["name"], "Reports")
+        with self.assertRaises(PermissionError): self.k.delete_app(self.app, self.dev, now=T)
+        self.k.delete_app(self.app, self.dev, token="fresh", now=T); self.assertEqual(self.call(key, address="203.0.113.9")["status"], 401); self.assertEqual(self.d.allowed(self.shop, self.app), set())
+        with self.assertRaises(KeyError): self.d.new_key(self.app, self.dev, "test", now=T)
+
+    def test_the_notices_of_every_address(self):
+        self.d.add_endpoint(self.app, self.dev, "live", URL, ["SaleRecorded"], now=T); self.d.add_endpoint(self.app, self.dev, "live", URL + "2", ["SaleRecorded"], now=T); self.p.c.store.append(self.shop, "till", "SaleRecorded", {"sale_id": "s1", "lines": [], "total": 5, "currency": "RWF"}); self.d.follow(self.shop, now=T); e = lambda **k: len(self.k.events(self.app, "ben", **k))
+        self.assertEqual((e(), e(about="s1"), e(about="s2"), e(state="confirmed"), e(type="SaleRecorded", limit=1)), (2, 2, 0, 0, 1))
+
 
 if __name__ == "__main__": unittest.main()

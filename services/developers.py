@@ -88,6 +88,8 @@ class Developers:
     # ---- small helpers
     @staticmethod
     def now(n=None): return _now(n)
+    @staticmethod
+    def day(t): return _day(t)
     def _fact(s, type_, now=None, **facts):
         s.c.store.append(COMPANY, "server", type_, facts, ts=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(_now(now))))
     def _app(s, app):
@@ -99,7 +101,9 @@ class Developers:
         return r[0] if r else None
     def _need(s, app, person, what):
         if not D.may(s.role(app, person), what): raise PermissionError(f"this person may not do that on this app ({what})")
-        return s._app(app)
+        a = s._app(app)
+        if a["state"] == "removed": raise KeyError("this app was deleted")
+        return a
     def _fresh(s, person, token, now):
         if not s.p.account.ways.step_up_valid(token, D.REG["keys"]["step_up"], now=now, person=person):
             raise PermissionError("prove it is you again: password, passkey or 2FA")
@@ -151,7 +155,7 @@ class Developers:
         s._fact("dev.app.state", now, app_id=app, on=bool(on))
 
     # ---- keys
-    def new_key(s, app, by, env, scopes=None, name="", days=None, networks=(), token=None, now=None, place=None):
+    def new_key(s, app, by, env, scopes=None, name="", days=None, networks=(), token=None, now=None, place=None, net=None):
         """Shown once. A live key asks the person to prove it is them (developer_key_new); a key never holds more than its app."""
         a, t, K = s._need(app, by, "live" if env == "live" else "keys"), _now(now), D.REG["keys"]
         if env not in D.REG["environments"]: raise ValueError("test or live")
@@ -161,10 +165,13 @@ class Developers:
         if days is not None and not 1 <= days <= K["longest_days"]: raise ValueError(f"1 to {K['longest_days']} days")
         for n in networks: D.network_ok([n], "192.0.2.1")                       # a wrong network is refused here, not at the first call
         if place and (env != "test" or not s.db.execute("select 1 from dv_places where place=? and app=?", (place, app)).fetchone()): raise D.ApiError("place_gone")
+        if net is None and env == "live" and not networks: net = s.desk.first(app)
+        if net: s.desk.net(app, net)
         used = s.db.execute("select count(*) from dv_keys where app=? and stopped is null and (ends is null or ends>?)", (app, t)).fetchone()[0]
         if used >= K["per_app"]: raise ValueError(f"an app has at most {K['per_app']} keys: stop one first")
         key, kid = D.REG["environments"][env]["prefix"] + secrets.token_urlsafe(32), secrets.token_hex(6)
         s.db.execute("insert into dv_keys values(?,?,?,?,?,?,?,?,?,?,?,?)", (kid, app, env, lookup_digest(key), name[:50], json.dumps(scopes), json.dumps(list(networks)), t, t + (days or K["longest_days"]) * DAY, None, None, place))
+        if net: s.desk.use(kid, net)
         s.db.commit(); s._fact("dev.key.made", now, app_id=app, key_id=kid, env=env, scopes=scopes)
         return {"key_id": kid, "key": key, "ends": t + (days or K["longest_days"]) * DAY}
     def roll_key(s, key_id, by, overlap_h=24, token=None, now=None):
@@ -175,10 +182,10 @@ class Developers:
         s._need(r[0], by, "live" if r[1] == "live" else "keys")
         end = t + overlap_h * 3600; old = r[6]
         s.db.execute("update dv_keys set ends=? where key_id=?", (min(old, end) if overlap_h else t, key_id))
-        try: new = s.new_key(r[0], by, r[1], json.loads(r[2]), r[4], None, json.loads(r[3]), token, now, r[7])
+        try: new = s.new_key(r[0], by, r[1], json.loads(r[2]), r[4], None, json.loads(r[3]), token, now, r[7], s.desk.net_of(key_id))
         except Exception:
             s.db.execute("update dv_keys set ends=? where key_id=?", (old, key_id)); s.db.commit(); raise
-        s._fact("dev.key.rolled", now, app_id=r[0], key_id=key_id, new_key_id=new["key_id"], overlap_h=overlap_h); return new
+        s._fact("dev.key.rolled", now, app_id=r[0], key_id=key_id, new_key_id=new["key_id"], overlap_h=overlap_h); s.desk.carry(key_id, new["key_id"]); return new
     def stop_key(s, key_id, by, now=None):
         r = s.db.execute("select app from dv_keys where key_id=?", (key_id,)).fetchone()
         if not r: raise KeyError("no such key")
@@ -335,7 +342,7 @@ class Developers:
         kid, a, env = r[0], s._app(r[1]), r[2]; seen.update(app=a["app"], key_id=kid, env=env, place=r[7]); slot = f"{env}|{r[7]}" if r[7] else env
         if r[6]: raise D.ApiError("key_stopped")
         if r[5] <= t: raise D.ApiError("key_ended")
-        if not door and not D.network_ok(json.loads(r[4]), address): raise D.ApiError("wrong_network")
+        if not door and not D.network_ok(s.desk.places(kid, json.loads(r[4])), address): raise D.ApiError("wrong_network")
         if a["state"] != "on": raise D.ApiError("app_stopped")
         s._speed(a, kid, env, t)
         D.check_scopes([scope])
@@ -574,7 +581,7 @@ class Developers:
     def tidy(s, now=None):
         t = _now(now)
         s.db.execute("delete from dv_log where at<?", (t - D.REG["logs"]["keep_days"] * DAY,)); s.db.execute("delete from dv_repeat where at<?", (t - D.REG["idempotency"]["keep_days"] * DAY,))
-        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.db.execute("delete from dv_tries where send not in (select send from dv_sends)"); s.places.tidy(t); s.batches.tidy(t); s.rules.tidy(t); s.db.commit()
+        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.db.execute("delete from dv_tries where send not in (select send from dv_sends)"); s.desk.tidy(t); s.places.tidy(t); s.batches.tidy(t); s.rules.tidy(t); s.db.commit()
 
 
 def register(flow, p):

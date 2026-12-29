@@ -2037,37 +2037,37 @@
     {
      "id": "health_page",
      "leader": "Health alerts with their history and the time to put them right",
-     "lynkomni": "Built in the next piece",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Health names each thing that needs the developer with the button that puts it right, and keeps it 30 days after it is over; it tells and never acts",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
     },
     {
      "id": "page_shell",
      "leader": "A shell inside the page",
-     "lynkomni": "The engine works in lynkdev; the page itself comes in the next piece",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "The commands of lynkdev work on the page itself, on the app and practice place that are shown, also offline",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
     },
     {
      "id": "access_rules",
      "leader": "Access rules used again for several keys, and a default for new keys",
-     "lynkomni": "Built in the next piece",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "One named list of networks for several keys and for every new live key; reaching further asks who you are, and a list in use cannot go",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
     },
     {
      "id": "go_live_list",
      "leader": "A checklist before going live",
-     "lynkomni": "Built in the next piece",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Each step is worked out from what is really there, with the way to it",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
     },
     {
      "id": "all_events",
      "leader": "Every event of all addresses in one list, and the version an address uses",
-     "lynkomni": "Built in the next piece",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "The notices of every address in one list by event, state and record; each address says its version",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
     }
    ],
    "tasks_target": 20,

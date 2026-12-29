@@ -14277,5 +14277,13 @@
  "dp_failed_by": "Failed requests by reason",
  "dp_no_match": "No request fits this choice.",
  "dk_number": "Number of a request or record",
- "dp_hook_sure": "Delete this address? Notices still on their way to it will stop."
+ "dp_hook_sure": "Delete this address? Notices still on their way to it will stop.",
+ "dp_shell": "Command",
+ "dp_nets": "Network lists",
+ "dp_net_first": "New live keys start with this list",
+ "dp_app_sure": "Delete {name}? Its keys, requests and notices go with it.",
+ "dp_calm": "Nothing needs you now.",
+ "dp_blocked": "This key was used from a network you do not allow. If it was not you, replace the key.",
+ "dp_secret_for": "The old secret works on for",
+ "dp_why_in_use": "A key still uses this list. Change the key first."
 }
