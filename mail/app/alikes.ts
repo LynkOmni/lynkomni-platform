@@ -1,0 +1,32 @@
+/** Lookalike watch, as those who run the mail see it: which names look like ours, what they can do, and what the company decided about each. */
+import { esc } from "./app.js"; import { Drilling } from "./drilling.js"; import type { View } from "./laws.js"; import type { Word } from "./words.js"; import type { Alike, AlikeHow, AlikeSays, AlikeState } from "../src/alike.js";
+type State = AlikeState & { may: boolean };
+const HOW: Record<AlikeHow, Word> = { look: "tg_look", foreign: "tg_foreign", typo: "tg_typo", word: "tg_word", ending: "tg_ending" }, SAID: Record<AlikeSays, Word | ""> = { "": "", ours: "tg_ours", fine: "tg_fine", stop: "tg_stopped" };
+export abstract class Alikes extends Drilling {
+  private alikes: State | null = null; private seeks = false; private whole = false;
+  protected override lawLines(): [string, string, Word, string][] { return this.run!.has["alike"] && this.may("safety") && !this.run!.only.length ? [...super.lawLines(), ["alikes", "twins", "tg_title", this.t("tg_row")]] : super.lawLines(); }
+  private alikeRead(): void { void this.gets<State>("run.alike", {}, (x) => { this.alikes = x; }); }
+  protected override lawOpens(v: View): void { super.lawOpens(v); if (v === "alikes") { this.whole = false; if (!this.seeks) { this.alikes = null; this.alikeRead(); } } if (v === "alike" && !this.alikes) this.alikeRead(); }
+  /** Looks at all names, a part at a time, for as long as the page is open. What was found shows at once. */
+  private async lookAll(): Promise<void> {
+    if (this.seeks) return; this.seeks = true; this.note = null; this.draw(); let was = -1;
+    for (let n = 0; n < 200 && this.root.isConnected && (this.view === "alikes" || this.view === "alike"); n++) { const a = await this.ask("run.alike.look", {}); if (a.error) { if (a.error !== "alike_later") this.note = this.wrong(a, ""); break; } const x = a.v as State; this.alikes = x; this.draw(); if (!x.may || x.done >= x.all && was >= x.all) break; was = x.done; }
+    this.seeks = false; if (this.root.isConnected && (this.view === "alikes" || this.view === "alike")) { if (!this.note) this.note = { level: "success", text: this.t("tg_looked") }; this.draw(); this.root.querySelector<HTMLElement>("[data-act=alike_look]")?.focus({ preventScroll: true }); }
+  }
+  protected override lawAct(a: string, v: string): boolean {
+    if (a === "alike") { this.to("alike", v); return true; } if (a === "alike_look") { void this.lookAll(); return true; } if (a === "alike_all") { this.whole = true; this.draw(); return true; }
+    if (a === "alike_say") { const says = v as AlikeSays, name = this.at; void this.go(a, "run.alike.say", { name, says }, "", (x: State) => { this.alikes = x; this.note = { level: "success", text: this.t(says === "stop" ? "tg_did_stop" : says ? "tg_did_keep" : "tg_did_open", { x: `\u2068${name}\u2069` }) }; }); return true; }
+    return super.lawAct(a, v);
+  }
+  protected override lawBody(): string | null {
+    const t = this.t, s = this.alikes, wait = `<p class="hint" role="status">${t("sx_loading")}</p>`, day = (n: number): string => new Date(n).toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" }), can = (r: Alike): string => r.gone ? t("tg_gone") : r.mail && r.web ? t("tg_both") : r.mail ? t("tg_mail") : r.web ? t("tg_web") : t("tg_bare"), name = (r: Alike): string => `<bdi dir="ltr">${esc(r.shown)}</bdi>`;
+    if (this.view === "alikes") {
+      if (!s) return this.note?.level === "error" ? "" : wait; const open = s.rows.filter((r) => !r.says && !r.gone), rest = s.rows.filter((r) => r.says || r.gone), ready = s.done >= s.all, row = (r: Alike): string => this.item(r.says === "stop" ? "hidden" : r.says || r.gone ? "check" : r.mail ? "warning" : "globe", name(r), `${t(HOW[r.how], { x: `<bdi dir="ltr">${esc(r.domain)}</bdi>` })}. ${can(r)}`, "alike", r.name, r.says ? t(SAID[r.says] as Word) : r.fresh && !r.gone ? t("tg_new") : ""), list = this.whole ? open : open.slice(0, 20);
+      if (!s.all) return `<p class="hint">${t("tg_say")}</p>${this.none("tg_no_domain")}`;
+      return `<p class="hint">${t("tg_say")}</p>${!ready || this.seeks ? `<div class="readbar"><progress max="${Math.max(1, s.all)}" value="${s.done}" aria-label="${t("tg_done", { a: s.done, b: s.all })}"></progress><b>${t("tg_done", { a: s.done, b: s.all })}</b></div>` : ""}<h3>${t("tg_open")}</h3>${list.length ? `<ul class="lines" data-order="fixed" data-why="safety">${list.map(row).join("")}</ul>${open.length > list.length ? `<p class="adds"><button type="button" class="btn" data-act="alike_all">${t("tg_all", { n: open.length })}</button></p>` : ""}` : this.none(ready ? "tg_none" : "tg_none_yet")}${rest.length ? `<h3>${t("tg_rest")}</h3><ul class="lines" data-order="fixed" data-why="time_size">${rest.map(row).join("")}</ul>` : ""}<p class="adds">${this.seeks ? `<span class="hint" role="status">${t("tg_looking")}</span>` : s.may ? this.btn("alike_look", `${this.i("search")}${t(ready ? "tg_again" : "tg_now")}`, true) : ""}</p><p class="hint">${s.last ? `${t("tg_last", { d: day(s.last) })} ` : ""}${t("tg_limits")}</p>`;
+    }
+    if (this.view !== "alike") return super.lawBody(); if (!s) return this.note?.level === "error" ? "" : wait; const r = s.rows.find((x) => x.name === this.at); if (!r) return this.none("x_alike_unknown");
+    const say = (v: AlikeSays, w: Word, main = false): string => `<button type="button" class="btn ${main ? "main" : ""}" data-act="alike_say" data-v="${v}">${t(w)}</button>`;
+    return `<h3 class="mhead2">${name(r)}</h3><dl class="proof"><dt>${t("tg_f_like")}</dt><dd><bdi dir="ltr">${esc(r.domain)}</bdi></dd><dt>${t("tg_f_how")}</dt><dd>${t(HOW[r.how], { x: `<bdi dir="ltr">${esc(r.domain)}</bdi>` })}</dd>${r.shown !== r.name ? `<dt>${t("tg_f_written")}</dt><dd dir="ltr">${esc(r.name)}</dd>` : ""}<dt>${t("tg_f_can")}</dt><dd>${can(r)}</dd><dt>${t("tg_f_first")}</dt><dd>${day(r.first)}</dd></dl>${r.says === "stop" ? `<div class="note">${this.i("hidden")}<span>${t("tg_is_stopped")}</span></div>` : r.says ? `<div class="note">${this.i("check")}<span>${t(r.says === "ours" ? "tg_is_ours" : "tg_is_fine")}</span></div>` : ""}<div class="two">${r.says ? say("", r.says === "stop" ? "tg_unstop" : "tg_undo") : `${say("stop", "tg_stop", true)}${say("ours", "tg_ours")}${say("fine", "tg_fine")}`}</div>${r.says || r.gone ? "" : `<h3>${t("tg_what")}</h3><ul class="says4" data-order="fixed" data-why="steps"><li>${t("tg_w1")}</li><li>${t("tg_w2")}</li><li>${t("tg_w3")}</li></ul>`}`;
+  }
+}

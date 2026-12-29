@@ -34,7 +34,7 @@ export function checkLetter(l: Letter, mine: string[]): void {
   for (const p of [...l.to, ...l.cc, ...l.bcc, ...l.replyTo]) if (!isAddress(plain(p.address))) no("address_wrong", p.address);
   const n = addressesIn(l).length; if (!n) no("nobody"); if (n > MOST_PEOPLE) no("people_too_many", String(MOST_PEOPLE));
 }
-export interface Question { /** What stands in it that may not simply leave, and what happens then. */ found?: LeakFound[]; how?: LeakSeen["does"]; /** What the secrecy mark of the email asks for. */ marked?: Marked; ask: "leak" | "mark" | "open_line" | "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name" | "money"; address?: string; near?: string; count?: number }
+export interface Question { /** What stands in it that may not simply leave, and what happens then. */ found?: LeakFound[]; how?: LeakSeen["does"]; /** What the secrecy mark of the email asks for. */ marked?: Marked; ask: "hole" | "leak" | "mark" | "open_line" | "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name" | "money"; address?: string; near?: string; count?: number }
 /** The next time for an email that repeats: the same hour on the person's own clock, also when the clocks change, and the last day of a
  * month that is too short. */
 export function nextTime(at: number, every: "day" | "week" | "month", zone: string): number {
@@ -52,6 +52,7 @@ export function apart(a: string, b: string): number {
 export function questions(l: Letter, x: { ours: string[]; people: { address: string; went: number; name?: string }[]; fileWords?: string[]; answersFake?: boolean; /** The end of an account nobody has checked yet. */ money?: string }): Question[] {
   const out: Question[] = [], who = addressesIn(l), known = new Map(x.people.map((p) => [p.address, p.went])), own = (l.text || htmlWords(l.html)).split("\n").filter((s) => !s.trimStart().startsWith(">")).join("\n").toLocaleLowerCase();
   if (x.answersFake) out.push({ ask: "fake_answer" }); if (x.money) out.push({ ask: "money", near: x.money });
+  const hole = /\{\{\s*([^{}|]{1,60}?)\s*(?:\|[^{}]{0,200})?\}\}/u.exec(`${l.subject}\n${own}`); if (hole) out.push({ ask: "hole", near: hole[0].replace(/^\{\{\s*|\s*(?:\|.*)?\}\}$/g, "") });
   if (!l.subject.trim()) out.push({ ask: "subject_empty" }); if (!own.trim() && !l.files.length) out.push({ ask: "empty" });
   if (!l.files.length && (x.fileWords ?? []).some((w) => w && (/^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\s'-]+$/u.test(w) ? new RegExp(`(^|[^\\p{L}])${w}($|[^\\p{L}])`, "iu").test(own) : own.includes(w)))) out.push({ ask: "file_forgotten" });
   for (const a of who) {

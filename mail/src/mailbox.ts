@@ -8,7 +8,7 @@ import { htmlWords } from "./mime.js"; import { Joints, JOINT_STEP, type Taken }
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import { Papers, type Paper, type Sender } from "./papers.js";
-import { Asks, type Standing, type Track } from "./ask.js"; import { Locks, type LockWish } from "./lock.js"; import { outsideOf, SealBook, type ProofSeen, type SentFacts } from "./sealed.js"; import { Polls, pollReady, type PollAsked, type PollSeen, type PollWish } from "./poll.js";
+import { Asks, type Standing, type Track } from "./ask.js"; import { Locks, type LockWish } from "./lock.js"; import { LearntBook, type Fits, type Learnt } from "./learnt.js"; import { outsideOf, SealBook, type ProofSeen, type SentFacts } from "./sealed.js"; import { Polls, pollReady, type PollAsked, type PollSeen, type PollWish } from "./poll.js";
 import { dueAfter, NO_CLOCK, Rota, type Clock, type Kept, type Waiter } from "./rota.js"; import { Talk, type Given, type Side, type TaskState } from "./talk.js";
 import { comesFirst, tabOf, TABS, type Tab } from "./sort.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
@@ -41,7 +41,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** An alert of another service that the company sends to this mailbox. */ turn?: Turn; /** It belongs to somebody under Attack mode. */ tight?: boolean; /** And the sender is a colleague. */ home?: boolean; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; /** A practice scam of the company: it reaches the inbox and goes nowhere else. */ drill?: string; /** It asks to look at an email before it leaves, or brings one back: the same. */ check?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "seal" | "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "drill" | "drill_mine" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
+export type JobKind = "seal" | "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "drill" | "drill_mine" | "alike" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -133,8 +133,8 @@ const ruled = (k: Keep): { sql: string; v: Value[] } => {
 };
 
 export class Mailbox {
-  private asks: Asks; private moves: Moves; private past: Past; private joint: Joints; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota; private aids: Aids; private locks: Locks; private polls: Polls; private seals: SealBook; private books: Books;
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.past = new Past(s); this.joint = new Joints(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.locks = new Locks(s); this.polls = new Polls(s); this.seals = new SealBook(s); this.books = new Books(s); this.vow = new Vows(s); this.aids = new Aids(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
+  private asks: Asks; private learnt: LearntBook; private moves: Moves; private past: Past; private joint: Joints; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota; private aids: Aids; private locks: Locks; private polls: Polls; private seals: SealBook; private books: Books;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.past = new Past(s); this.joint = new Joints(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.learnt = new LearntBook(s); this.locks = new Locks(s); this.polls = new Polls(s); this.seals = new SealBook(s); this.books = new Books(s); this.vow = new Vows(s); this.aids = new Aids(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
 
   // ---- the address book -------------------------------------------------------------------------------------------------------------
   contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
@@ -943,6 +943,17 @@ export class Mailbox {
     const l = this.letter(id); need(l, "letter_unknown", id); const people = this.s.all<{ address: string; went: number; name: string }>("SELECT address, went, name FROM known WHERE went > 0 ORDER BY last DESC LIMIT 5000"), q = l!.letter.answers ? this.message(l!.letter.answers) : null;
     return questions(l!.letter, { ...x, people, answersFake: q !== null && (q.place === "spam" || q.info.proof.dmarc === "fail"), money: q?.info.money?.state === "changed" ? q.info.money.now[0] ?? "" : "" });
   }
+  // ---- answers that learn
+  answersKept(): Learnt[] { return this.learnt.all(); }
+  answersFor(family: string, words: string[], now: number): Fits[] { return this.s.tx(() => this.learnt.for(family, words, now)); }
+  answerKept(id: string): Learnt | null { return this.learnt.get(id); }
+  answerKeep(id: string, x: { name: string; text: string; html: string }, by: string, now: number, from?: { family: string; words: string[] }): string { return this.s.tx(() => { const at = id || randomName(8); need(!id || this.learnt.get(id), "learnt_unknown", id); this.learnt.save(at, x, by, now); if (from) this.learnt.teach(at, from.family, from.words, true, now); return at; }); }
+  answerTeach(id: string, from: { family: string; words: string[] }, fits: boolean, now: number): void { this.s.tx(() => this.learnt.teach(id, from.family, from.words, fits, now)); }
+  answerDrop(id: string): void { this.s.tx(() => this.learnt.drop(id)); }
+  answerSent(family: string, words: string[], now: number): void { this.s.tx(() => this.learnt.sent(family, words, now)); }
+  answerAgain(family: string, now: number): number { return this.learnt.again(family, now); }
+  /** The email of somebody else that this one answers. */
+  askedBefore(family: string): MessageRow | null { const m = one<{ n: number; thread: number }>(this.s, "SELECT n, thread FROM messages WHERE id = ?", family), r = m ? one<{ id: string }>(this.s, "SELECT id FROM messages WHERE thread = ? AND n < ? AND mine = 0 ORDER BY n DESC LIMIT 1", m.thread, m.n) : null; return r ? this.message(r.id) : null; }
   // ---- signatures and templates ----------------------------------------------------------------------------------------------------
   private saveNamed(table: "signatures" | "templates", id: string, name: string, data: string, max: number | null): string {
     const old = id && one(this.s, `SELECT 1 FROM ${table} WHERE id = ?`, id); need(old || max === null || one<{ n: number }>(this.s, `SELECT count(*) n FROM ${table}`)!.n < max, `${table}_full`, String(max)); need(name.trim(), "name_missing"); const key = id || randomName(8);
@@ -1233,6 +1244,8 @@ export class Mailbox {
   mustGo(id: string, step: number, now: number): void { this.s.tx(() => this.job("must", `must:${id}:${step}`, { id, step }, now)); }
   /** One is on its way to this mailbox: it comes at once, or in the morning on this person's own clock. */
   mustDue(id: string, morning: boolean, now: number): void { let at = now; if (morning) { const z = this.zone(), day = Math.floor(wallOf(now, z) / DAY) * DAY, hour = 3_600_000, eight = momentOf(day + 8 * hour, z); at = now < eight ? eight : now < momentOf(day + 17 * hour, z) ? now : momentOf(day + DAY + 8 * hour, z); } this.s.tx(() => this.job("must_mine", `must_mine:${id}`, { id }, at)); }
+  /** One more look at the names that look like ours. */
+  alikeGo(step: number, now: number): void { this.s.tx(() => this.job("alike", `alike:${Math.floor(now / DAY)}:${step}`, { step }, now)); }
   /** A practice of the company sets out from here, block by block. */
   drillGo(id: string, step: number, now: number): void { this.s.tx(() => this.job("drill", `drill:${id}:${step}`, { id, step }, now)); }
   /** One comes to this mailbox on one of the next working days, at an hour people work, on this person's own clock. The day and the minute follow from the number, so asking twice gives the same. */

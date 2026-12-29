@@ -21,7 +21,7 @@ import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
 import { REACTION, seenPart, whoGets } from "./small.js"; import { keyLine } from "./keyline.js"; import { hex, randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js"; import { tradeStops, type StopHouse } from "./stops.js";
-import { printOf } from "./sealed.js"; import { lureOf } from "./drill.js"; import { markHeads, markOn, markStays, type Marked, type Secrecy } from "./secrecy.js"; import { kindsOf, leakLook, type LeakSeen } from "./leaks.js"; import { CHECK_AGAIN, checkBackMail, checkMail } from "./check.js"; import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
+import { printOf } from "./sealed.js"; import { lureOf } from "./drill.js"; import { gist } from "./learnt.js"; import { ALIKE_NIGHT, askAlike } from "./alike.js"; import type { Dns } from "./dns.js"; import { readable } from "./twin.js"; import { markHeads, markOn, markStays, type Marked, type Secrecy } from "./secrecy.js"; import { kindsOf, leakLook, type LeakSeen } from "./leaks.js"; import { CHECK_AGAIN, checkBackMail, checkMail } from "./check.js"; import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
 export type Far<T> = { [K in keyof T as T[K] extends (...a: never[]) => unknown ? K : never]: T[K] extends (...a: infer A) => infer R ? (...a: A) => Promise<Awaited<R>> : never };
@@ -32,6 +32,7 @@ export const wayOutOf = (co: Far<Company>, me: { name: string; address: string }
 /** Mail that leaves for the rest of the world. `key` names it, and the same key is never sent twice. */
 export interface Outgoing { key: string; mailbox: string; from: string; to: string[]; raw: Uint8Array }
 export interface World {
+  /** The internet's address book, for names that look like ours. */ dns?: Dns;
   registry(): Far<Registry>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; keeper(company: string, branch: string): Keeper;
   send(company: string, m: Outgoing): Promise<void>; /** Another service sent an email back later. Gives whom the way out doesn't know. */ back?(company: string, mailbox: string, family: string, gone: Gone[]): Promise<Gone[]>; alert(company: string, mailbox: string, family: string, vip: boolean, only?: { people?: string[]; key: string; /** An event of the calendar, not an email. */ event?: boolean; task?: boolean; /** An email the clock brings back to mind. */ mail?: boolean; /** The page for today. */ today?: boolean; /** An ordinary new email, told only to those who work now. */ fresh?: boolean }): Promise<void>;
   /** The help desk of this mailbox's business. Null when it has none, or its plan has no tickets; an error when it can't be reached just now, and then it is asked again. */
@@ -101,6 +102,7 @@ export class PostRoom {
         const flows = await co.flows(), then = flows.length ? doingsOf(flowFor(flows, "in", { ...parcel, machine: parcel.machine }, mine, [])) : [], stop = then.find((d): d is FlowDo & { do: "refuse" } => d.do === "refuse");
         if (stop && homes.size === 1) return no(550, "rule", stop.text);                                    // when other companies are waiting for the same email, it is put away here instead, and nobody else loses it
         if (says.place === "inbox" && (stop || then.some((d) => d.do === "spam"))) says = { place: "spam", why: "company_rule" };
+        if (says.place === "inbox" && await co.alikeStops(domainOf(parcel.from.address))) says = { place: "held", why: "alike_stop" };
         if (says.place === "inbox") for (const d of then) if (d.do === "copy" || d.do === "route") { const to = (await co.route(d.to)).boxes; if (!to.length) continue; if (d.do === "route") h.boxes.clear(); for (const box of to) if (!h.boxes.has(box.id)) h.boxes.set(box.id, { box, wroteTo: d.to, copy: d.do === "copy" }); }
         const desk = [...h.boxes.values()].find((b) => b.box.kind === "desk")?.box.id;              // a help desk gives the one answer itself
         if (desk) await co.claim(`answer:${parcel.family}`, desk, m.at);
@@ -146,6 +148,14 @@ export class PostRoom {
   private async tell(c: string, id: string, key: string, subject: string, text: string, now: number, reply?: Person): Promise<void> {
     const me = await this.w.company(c).mailbox(id), host = domainOf(me.address), raw = buildMail({ from: { name: "", address: `postmaster@${host}` }, to: [{ name: me.name, address: me.address }], ...(reply ? { replyTo: [reply] } : {}), subject, text, html: `<p>${escapeText(text).replace(/\n/g, "<br>")}</p>`, date: now, mid: `${key.replace(/[^a-z0-9.-]+/gi, ".")}@${host}`, more: [["Auto-Submitted", "auto-generated"]] }), { parcel } = await toParcel(raw, "", { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, now), k = this.w.keeper(c, me.branch), at = k.key(parcel.family);
     await k.hold(at, id, now); await k.save(at, raw); const got = await this.w.mailbox(c, id).deliver({ ...parcel, raw: at }, { place: "inbox", wroteTo: me.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [me.address], now }); if (got.jobs) await this.w.wake(c, id);
+  }
+  /** Says to those who run the mail which names are new, and once how many there were at the start. */
+  private async alikeTell(c: string, now: number): Promise<void> {
+    const co = this.w.company(c), n = await co.alikeNews(), day = Math.floor(now / 86_400_000), say = (x: string): string => { const r = x.split(".").map(readable).join("."); return r === x ? x : `${r} (${x})`; }; if (!n.fresh.length && !n.stood.length) return;
+    const where = "Open Company settings, Lookalike watch. There you see each name, and can stop its emails and links."; for (const a of await co.admins()) for (const id of (await co.ownBoxes(a.person)).slice(0, 1)) {
+      if (n.fresh.length) await this.tell(c, id, `alike:${day}`, n.fresh.length === 1 ? `Somebody registered a name like yours: ${n.fresh[0]!.name}` : `${n.fresh.length} new names look like yours`, `${n.fresh.slice(0, 10).map((x) => `${say(x.name)} looks like ${x.domain}${x.mail ? " and can send emails" : ""}.`).join("\n")}\n\nIt may be an honest business. It may also be somebody who wants to write to your customers or staff in your name. ${where}`, now);
+      for (const s of n.stood) await this.tell(c, id, `alike:first:${s.domain}`, `${s.count} ${s.count === 1 ? "name looks" : "names look"} like ${s.domain}`, `The first look is done. ${s.count === 1 ? "One name" : `${s.count} names`} that could be mistaken for ${s.domain} ${s.count === 1 ? "is" : "are"} registered already. Many belong to honest businesses. From now on you hear only about new ones. ${where}`, now);
+    }
   }
   private async vows(company: string): Promise<boolean> { return this.w.has ? this.w.has(company, "promises_kept") : true; }
   /** The marker first, then the email, then the mailbox: at every point in between, trying again puts it right. */
@@ -231,7 +241,7 @@ export class PostRoom {
       }
       case "day": {                                                     // once a day, each mailbox at its own minute of the night
         const rules = await co.keepFor(me.id), held = await co.heldFor(me.id, now), n = await box.clearOld(rules, now); await box.pastTidy((await this.w.pastDays?.(c)) ?? 365, rules, now, held); await box.notesTidy(held); await this.w.hold?.(c, me.id, held.length > 0); if (n) await co.note({ who: "", what: "kept.over", about: { mailbox: me.id, count: String(n) }, device: "" }, now); if (n >= 3000) { await box.dayDone(now, true); return []; }
-        await co.told(me.id, await box.figures(now), now); if (await co.claim(`tidy:${Math.floor(now / 86_400_000)}`, me.id, now)) { await co.tidy(now, (await this.w.recordDays?.(c)) ?? null); await box.stopsGo(now); } await box.dayDone(now); return [];
+        await co.told(me.id, await box.figures(now), now); if (await co.claim(`tidy:${Math.floor(now / 86_400_000)}`, me.id, now)) { await co.tidy(now, (await this.w.recordDays?.(c)) ?? null); await box.stopsGo(now); if (this.w.dns && (!this.w.has || await this.w.has(c, "lookalike_watch"))) await box.alikeGo(0, now); } await box.dayDone(now); return [];
       }
       case "learn": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (m && raw) { const mail = readMail(raw); const bad = d["as"] === "bad"; await box.learn(family, m.subject, mail.text.trim() ? mail.text : htmlWords(mail.html), bad ? "bad" : d["as"] === "none" ? "none" : "good", now); if (bad) await co.tellPlaces(me.id, family, linksIn(mail.html ? clean(mail.html).html : pressable(mail.text, escapeText)).map(placeOf), now); else await co.untellPlaces(me.id, family); } return []; }
       case "read": {
@@ -260,6 +270,9 @@ export class PostRoom {
         const id = String(d["id"]), m = await co.mustCopy(id, me.id); if (!m) return []; const from = await co.mailbox(m.mailbox), html = m.text.split(/\n{2,}/).map((p) => `<p>${escapeText(p).replace(/\n/g, "<br>")}</p>`).join(""), host = domainOf(from.address);
         const raw = buildMail({ from: { name: from.name, address: from.address }, to: [{ name: me.name, address: me.address }], subject: m.subject, text: m.text, html, date: now, mid: `must.${id}.${me.id}@${host}` }), { parcel } = await toParcel(raw, from.address, { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, now), key = k.key(parcel.family); await k.hold(key, me.id, now); await k.save(key, raw);
         await box.deliver({ ...parcel, raw: key }, { must: id, place: "inbox", wroteTo: me.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [me.address, ...await co.addressesOf(me.id)], now }); await co.mustCame(id, me.id, parcel.family, now); return [];
+      }
+      case "alike": {                                                   // names that look like ours: a part of them every night
+        const l = await co.alikeNext(); if (!l || !this.w.dns) return []; if (l.names.length || !Number(d["step"])) await co.alikeFound(l.domain, l.names, await askAlike(this.w.dns, l.names.map((x) => x.name)), now); if (Number(d["step"]) + 1 < ALIKE_NIGHT) { await box.alikeGo(Number(d["step"]) + 1, now); return []; } await this.alikeTell(c, now); return [];
       }
       case "drill": {                                                   // a practice sets out: each mailbox picks its own hour
         const id = String(d["id"]), step = Number(d["step"]), days = (await co.drills(now)).find((x) => x.id === id && !x.over)?.days; if (!days) return []; const l = await co.drillNext(id, 200); for (const r of l) { await this.w.mailbox(c, r.mailbox).drillDue(id, days, now); await this.w.wake(c, r.mailbox); }
@@ -315,6 +328,7 @@ export class PostRoom {
         else if (far.length) await this.w.send(c, { key: `post:${parcel.family}`, mailbox: me.id, from, to: far, raw: go });
         if (!stop) for (const d of then) if (d.do === "copy" && !here.includes(d.to)) await this.receive({ from, to: [d.to], raw, proof, at: now });
         if (!stop && (!this.w.has || await this.w.has(c, "proof_of_sending"))) { const m = readMail(raw); await box.sealSent(parcel.family, { mid: m.mid, from: { name: m.from[0]?.name ?? "", address: from }, subject: m.subject, to: w.to, cc: w.cc, hidden: addressesIn(w).filter((a) => !seen.has(a)).map((address) => ({ name: "", address })), print: await printOf(m), files: files.filter((f) => !f.cid).map((f) => ({ name: f.name, size: f.bytes.length })), ...(w.lock ? { apart: "lock" as const } : asked?.links.length ? { apart: "poll" as const } : {}) }, now); }
+        if (!stop && w.answers && !w.full && !w.lock && (!this.w.has || await this.w.has(c, "answers_that_learn"))) await box.answerSent(parcel.family, gist("", own), now);
         await box.leftNow(l.id, parcel.family, [], now, l.who, notice); await box.news(parcel.family, trips, now); return [];
       }
       case "unopened": {                                                // nobody opened it in time: the next ones on the ladder are called

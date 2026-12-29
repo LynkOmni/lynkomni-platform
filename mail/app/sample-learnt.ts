@@ -1,0 +1,14 @@
+/** Answers that learn in the made-up mail: one approved answer that fits a question in the inbox, and one answer written three times. */
+import type { Answer, Msg } from "./door.js"; import type { Fits as Hint, Learnt } from "../src/learnt.js";
+export function sampleLearnt(door?: { all: { subject: string; msgs: Msg[] }[] }): (name: string, a: Record<string, unknown>) => Answer | null {
+  const v = (x: unknown = null): Answer => ({ v: x }), DAY = 86_400_000, now = Date.now(), p = (...l: string[]): string => l.map((x) => `<p>${x}</p>`).join(""); let n = 0; const no = new Set<string>();
+  let list: Learnt[] = [{ id: "l1", name: "Visiting our office", text: "", html: p("Hello {{name}},", "You are welcome from Monday to Friday between 9 and 17. Please tell us the names of everybody who comes, so that the front desk has your badges ready.", "Would {{day and time}} suit you? There is free parking behind the building.", "Best regards,<br>Ama"), by: "Kofi Boateng", at: now - 40 * DAY, used: 14, last: now - 3 * DAY, asked: 14 }, { id: "l2", name: "How long do labels take?", text: "", html: p("Hello {{name}},", "Up to 5,000 labels take eight working days, larger orders twelve."), by: "Ama Mensah", at: now - 12 * DAY, used: 6, last: now - DAY, asked: 6 }];
+  return (name, a) => { const c = door?.all.find((x) => x.msgs.some((m) => m.id === a["id"] || m.id === a["from"])); switch (name) {
+    case "learnt": return v(list.map((l) => ({ ...l })));
+    case "learnt.for": { const l = list.find((x) => x.id === "l1"); if (c?.subject === "Visit in April" && l && !no.has("l1")) return v({ list: [{ ...l, why: ["visit", "office", "day"] } satisfies Hint], again: 0 }); return v({ list: [], again: c?.subject === "Parking at the shop" && !list.some((x) => x.name === "Parking at the shop") ? 3 : 0 }); }
+    case "learnt.start": return v({ name: "Parking at the shop", html: p("Hello {{name}},", "Yes, there are twelve free places behind the shop. Please take the entrance in River Street.", "Best,<br>Ama"), places: 1, from: "q" });
+    case "learnt.take": { const l = list.find((x) => x.id === a["id"]); if (!l) return { error: "learnt_unknown" }; l.used++; l.last = Date.now(); return v({ html: l.html.replace(/\{\{name\}\}/g, c?.msgs.at(-1)?.from.name.split(" ")[0] ?? ""), text: l.text }); }
+    case "learnt.not": no.add(String(a["id"])); return v(); case "learnt.drop": list = list.filter((l) => l.id !== a["id"]); return v();
+    case "learnt.keep": { const old = list.find((l) => l.id === a["id"]), x = { name: String(a["name"]), html: String(a["html"]), by: "Ama Mensah", at: Date.now() }; if (old) Object.assign(old, x); else list.push({ id: `n${++n}`, text: "", used: a["from"] ? 1 : 0, last: a["from"] ? Date.now() : 0, asked: 0, ...x }); return v({ id: old?.id ?? `n${n}` }); }
+  } return null; };
+}

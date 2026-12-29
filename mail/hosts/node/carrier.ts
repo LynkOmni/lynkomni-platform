@@ -2,14 +2,14 @@
  * back an honest answer for every single person. */
 import { connect as call, type Socket } from "node:net";
 import { connect as lock } from "node:tls";
-import { resolve4, resolve6, resolveCname, resolveMx, resolveTxt } from "node:dns/promises";
+import { resolve4, resolve6, resolveCname, resolveMx, resolveNs, resolveTxt } from "node:dns/promises";
 import { fromLatin, join, latin, utf8 } from "../../src/bytes.js";
 import { NotNow, inside, type Dns } from "../../src/dns.js";
 import type { Answer, Load } from "../../src/outbox.js";
 import type { Carrier } from "../../src/office.js";
 
 const asked = async <T>(name: string, f: () => Promise<T[]>): Promise<T[]> => { try { return await f(); } catch (e) { if (["ENOTFOUND", "ENODATA", "NXDOMAIN"].includes((e as { code?: string }).code ?? "")) return []; throw new NotNow(name); } };
-export const realDns: Dns = { cname: (n) => asked(n, () => resolveCname(n)), txt: (n) => asked(n, async () => (await resolveTxt(n)).map((p) => p.join(""))), a: (n) => asked(n, () => resolve4(n)), aaaa: (n) => asked(n, () => resolve6(n)), mx: (n) => asked(n, async () => (await resolveMx(n)).map((m) => ({ host: m.exchange.toLowerCase(), order: m.priority }))) };
+export const realDns: Dns = { ns: (n) => asked(n, () => resolveNs(n)), cname: (n) => asked(n, () => resolveCname(n)), txt: (n) => asked(n, async () => (await resolveTxt(n)).map((p) => p.join(""))), a: (n) => asked(n, () => resolve4(n)), aaaa: (n) => asked(n, () => resolve6(n)), mx: (n) => asked(n, async () => (await resolveMx(n)).map((m) => ({ host: m.exchange.toLowerCase(), order: m.priority }))) };
 
 interface Said { code: number; words: string }
 class Cut extends Error {}

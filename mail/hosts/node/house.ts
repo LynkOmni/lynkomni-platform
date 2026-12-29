@@ -1,5 +1,5 @@
 /** The whole system on one ordinary server: every company and mailbox has a database of its own, opened when it is needed. */
-import { Company, Registry, NO_LIMITS, type Limits } from "../../src/company.js";
+import type { Dns } from "../../src/dns.js"; import { Company, Registry, NO_LIMITS, type Limits } from "../../src/company.js";
 import { Mailbox } from "../../src/mailbox.js";
 import { PostRoom, type Far, type Outgoing, type World } from "../../src/post.js";
 import { Keeper, type Blobs, type Sql } from "../../src/store.js";
@@ -43,6 +43,7 @@ export class House implements World {
   async send(company: string, m: Outgoing): Promise<void> { if (this.o.send) await this.o.send(company, m); else if (this.office) await this.office.send(company, m, (this.o.now ?? Date.now)()); else throw new Error("sending_off"); }
   async alert(company: string, mailbox: string, family: string, vip: boolean, only?: Parameters<World["alert"]>[4]): Promise<void> { await this.o.alert?.(company, mailbox, family, vip, only); }
   /** Set where the large files lie on the same computer. */
+  dns: Dns | undefined = undefined;
   hold: ((company: string, mailbox: string, on: boolean) => Promise<void>) | undefined = undefined;
   async pastDays(company: string): Promise<number | null> { return (await this.o.pastDays?.(company)) ?? null; }
   async recordDays(company: string): Promise<number | null> { return (await this.o.recordDays?.(company)) ?? null; }
