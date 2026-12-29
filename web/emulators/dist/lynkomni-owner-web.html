@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vWoxrHPq7OK88lpO8n46sk3Rk7McSa4jCZHC4cGAchw=' 'sha256-SFaQFA7v8+VpeM/frdeZB96+8PBW7NuafyF+DXXXcPo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vWoxrHPq7OK88lpO8n46sk3Rk7McSa4jCZHC4cGAchw=' 'sha256-flDXWcHlVVUKySAD+zIhPPWbJSAXMkisgcYLlx65/2U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -118575,6 +118575,9 @@ class LiveFleetWork {
         this.tell("seats_unchecked", r.unit, r.id);
     } return late; }
 }
+
+// ---- ts/src/arriveboard.generated.js
+const ARRIVALS_BOARD = { "show_minutes": 120, "minutes_until": 30, "report_fresh_seconds": 180, "late_from_minutes": 2, "no_word_after_minutes": 5, "off_after_minutes": 30, "left_shows_seconds": 60, "cancelled_shows_minutes": 10, "silent_after_seconds": 120, "late_step_minutes": 5, "late_max_minutes": 720, "page": { "upright": 4, "sideways": 8, "seconds": 10 }, "limits": { "trips": 300, "line_letters": 12, "place_letters": 40, "bay_letters": 6 } };
 
 // ---- ts/src/arriveboard.js
 

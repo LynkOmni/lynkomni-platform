@@ -20,7 +20,7 @@ export interface TfBook { agency: { name: string; url: string; tz: string; lang:
 export type TfWhy = "missing" | "twice" | "unknown" | "times" | "calls" | "days" | "place" | "words" | "too_fast" | "too_many" | "zone" | "link" | "kind";
 export interface TfWrong { file: "agency" | "stops" | "routes" | "calendar" | "trips" | "stop_times"; id: string; why: TfWhy }
 
-const tfDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d, tfNo = (d: string): number => Math.round(Date.parse(`${d}T00:00:00Z`) / 86_400_000), tfText = (n: number): string => new Date(n * 86_400_000).toISOString().slice(0, 10);
+const tfDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d, tfNo = (d: string): number => Math.round(Date.parse(`${d}T00:00:00Z`) / 86_400_000), tfText = (n: number): string => new Date(n * 86_400_000).toISOString().slice(0, 10);
 const tfZone = (tz: string): boolean => { try { new Intl.DateTimeFormat("en", { timeZone: tz }); return tz.length > 0; } catch { return false; } };
 
 /** Everything that must be put right before a timetable is published. */
@@ -121,7 +121,7 @@ export function tfRead(files: Readonly<Record<string, string>>): { book: TfBook;
 // ---- the stop's board, and live times for map apps
 /** One run of one day is said by the same id on the board and to map apps. */
 export const tfTrip = (run: string, day: string, call: number, way: "in" | "out"): string => `${run}|${day}|${call}|${way}`;
-/** What stops at a stop around now, for LiveArrivals.plan. The last stop of a run has no departure and the first no arrival. */
+/** What stops at a stop around now, for LiveArrivals.plan. Step-free is said only when every stop of the run is: nobody must arrive where they cannot get out. The last stop of a run has no departure and the first no arrival. */
 export function tfBoard(b: TfBook, stop: string, now: number, ahead_s = 7_200): AbTrip[] {
   const lines = new Map(b.lines.map((l) => [l.id, l])), services = new Map(b.services.map((c) => [c.id, c])), names = new Map(b.stops.map((s) => [s.id, s])), today = Math.floor(now / TF_DAY), out: AbTrip[] = [];
   for (let d = today - 2; d <= today + 1; d++) {                                                      // a run of the day before may still be on its way after midnight
@@ -129,7 +129,7 @@ export function tfBoard(b: TfBook, stop: string, now: number, ahead_s = 7_200): 
     for (const r of b.runs) {
       if (!r.calls.some((c) => c.stop === stop) || !tfOn(services.get(r.service)!, day)) continue;
       r.calls.forEach((c, i) => {
-        if (c.stop !== stop) return; const line = lines.get(r.line)!.short, ramp = names.get(stop)!.step_free === true ? { ramp: true } : {}, near = (t: number): boolean => t >= now - 1_800 && t <= now + ahead_s;
+        if (c.stop !== stop) return; const line = lines.get(r.line)!.short, ramp = r.calls.every((x) => names.get(x.stop)!.step_free === true) ? { ramp: true } : {}, near = (t: number): boolean => t >= now - 1_800 && t <= now + ahead_s;
         if (i > 0 && near(start + c.arrive)) out.push({ id: tfTrip(r.id, day, i, "in"), way: "in", line, place: names.get(r.calls[0]!.stop)!.name, bay: "", planned: (start + c.arrive) * 1000, ...ramp });
         if (i < r.calls.length - 1 && near(start + c.leave)) out.push({ id: tfTrip(r.id, day, i, "out"), way: "out", line, place: r.head, bay: "", planned: (start + c.leave) * 1000, ...ramp });
       });

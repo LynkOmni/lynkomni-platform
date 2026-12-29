@@ -791,7 +791,9 @@
   "/{username}/map",
   "/{username}/booking",
   "/{username}/homes",
-  "/{username}/school"
+  "/{username}/school",
+  "/{username}/timetable/feed",
+  "/{username}/timetable/live"
  ],
  "username_rule": {
   "format": "instagram",

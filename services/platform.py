@@ -338,6 +338,8 @@ class Platform(_Base):
         register_property_9b(s.flow, s)                       # LynkProperty: repair reports reach whoever looks after a place, and rent due soon (section 9B)
         from services.map_cloud import MapCloud, register as register_map_7b
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
+        from services.line_feed import LineFeed
+        s.line_feed = LineFeed(s)                           # a timetable for map apps (section 13)
         from services.own_phone import OwnPhone
         s.own_phone = OwnPhone(s)                             # Where is my vehicle? on a basic phone (section 7B)
         register_map_7b(s.flow, s)

@@ -6,6 +6,7 @@ import type { GridCol } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
 import { LiveLineBook, tfBoard, tfEvery, tfFiles, tfProblems, tfRead } from "./linefeed.js";
 import type { TfBook, TfKind, TfRun, TfWhy, TfWrong } from "./linefeed.js";
+import { lineSample } from "./linesample.js";
 import type { MoRes } from "./motionlive.js";
 import { saveFile, zip } from "./outputs.js";
 import { stUnzip } from "./statements.js";
@@ -120,11 +121,7 @@ export class TimetableView {
   input(k: string, value: string): boolean { if (k.startsWith("grid:")) { const g = k.slice(5); this.grid(g.startsWith("ls") ? "ls" : "ll").input(g, value); return false; } if (!k.startsWith("f:")) return false; this.f[k.slice(2)] = value; return k === "f:bstop"; }
   /** A bus line and a ferry of a small invented town, published. */
   sample(): void {
-    const S = (id: string, name: string, lat: number, lon: number, step_free: boolean | null): TfBook["stops"][number] => ({ id, name, place: [lat, lon], step_free }), day = this.day(), y = Number(day.slice(0, 4)), svc = { id: "D1", days: [0, 1, 2, 3, 4, 5, 6], from: `${y}-01-01`, to: `${y + 1}-12-31`, added: [], removed: [] };
-    const way = (id: string, line: string, head: string, calls: readonly [string, number][], first: number, last: number, every_min: number): TfRun[] => tfEvery({ id, line, service: "D1", head, calls: calls.map(([stop, min]) => ({ stop, min })), first: first * 3600, last: last * 3600, every_min })!;
-    this.book = { agency: { name: this.h.company() || "Sample City Lines", url: "https://lines.example.com", tz: this.h.zone() || "UTC", lang: this.h.lang() }, stops: [S("S1", "Harbour", 4_050_000, 9_690_000, true), S("S2", "Market", 4_058_000, 9_700_000, true), S("S3", "Hill", 4_070_000, 9_712_000, false), S("S4", "Island", 4_020_000, 9_640_000, null)],
-      lines: [{ id: "L1", short: "4", name: "Harbour to Hill", kind: "bus" }, { id: "L2", short: "F1", name: "Island ferry", kind: "ferry" }], services: [svc],
-      runs: [...way("R1", "L1", "Hill", [["S1", 0], ["S2", 6], ["S3", 14]], 5, 23, 15), ...way("R2", "L1", "Harbour", [["S3", 0], ["S2", 8], ["S1", 14]], 5, 23, 15), ...way("R3", "L2", "Island", [["S1", 0], ["S4", 25]], 6, 20, 60), ...way("R4", "L2", "Harbour", [["S4", 0], ["S1", 25]], 6, 20, 60)] };
+    const day = this.day(); this.book = lineSample(this.h.company() || "Sample City Lines", this.h.zone() || "UTC", this.h.lang(), Number(day.slice(0, 4)));
     this.L = new LiveLineBook(this.h.people(), () => this.h.now()); const w = this.L.write(this.book, day, "grace"); if (w.n) this.L.publish(w.n, "eric"); this.f = {};
   }
 }

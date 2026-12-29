@@ -1,10 +1,11 @@
 /** Johnny's MOT-32: a city's timetable goes out as an open feed every map app reads (catalog/leaders.v1.json, LynkMotion). Invented sample
  *  figures; every expected figure is worked by hand beside it. */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { LiveArrivals } from "../src/arriveboard.js";
 import { LiveLineBook, tfAt, tfBoard, tfDays, tfEvery, tfFiles, tfProblems, tfRead, tfRealtime, tfRows, tfTrip } from "../src/linefeed.js";
-import type { TfBook } from "../src/linefeed.js";
+import type { TfBook, TfLive } from "../src/linefeed.js";
 import { zip } from "../src/outputs.js";
 import { stUnzip } from "../src/statements.js";
 
@@ -66,7 +67,8 @@ test("somebody else's feed is read, and what is missing is named and never made 
 test("a stop's board shows the night run of the day before, and takes the same reported times", () => {
   const b = book(), now = Date.parse("2026-12-02T22:58:00Z") / 1000;                                          // 23:58 in Paris
   assert.deepEqual(tfBoard(b, "B", now).map((x) => [x.id, new Date(x.planned).toISOString().slice(11, 16)]), [["night|2026-12-02|1|in", "23:01"], ["night|2026-12-02|1|out", "23:02"]]);
-  assert.deepEqual(tfBoard(b, "A", now).map((x) => x.way), ["out"]); assert.deepEqual(tfBoard(b, "C", now).map((x) => x.way), ["in"]); assert.equal(tfBoard(b, "A", now)[0]!.ramp, true);
+  assert.deepEqual(tfBoard(b, "A", now).map((x) => x.way), ["out"]); assert.deepEqual(tfBoard(b, "C", now).map((x) => x.way), ["in"]); assert.equal(tfBoard(b, "A", now)[0]!.ramp, undefined);      // the hill has steps, so nobody is promised a step-free way there
+  const flat = book(); flat.stops.forEach((x) => { x.step_free = true; }); assert.equal(tfBoard(flat, "A", now)[0]!.ramp, true);
   assert.equal(tfBoard(b, "B", Date.parse("2026-12-26T23:30:00Z") / 1000).length, 0);                           // Saturday night: nothing runs
   const board = new LiveArrivals(); for (const x of tfBoard(b, "B", now)) assert.equal(board.plan(x), true);
   assert.equal(board.take({ id: "f1", trip: tfTrip("night", "2026-12-02", 1, "out"), at: now * 1000, what: "expected", time: (now + 600) * 1000, by: "motion" }, now * 1000), true); assert.equal(board.row(tfTrip("night", "2026-12-02", 1, "out"), now * 1000)!.late, 6);      // 00:02 becomes 00:08
@@ -83,4 +85,11 @@ test("a line that leaves every so many minutes is written once", () => {
   const w = { id: "L4a", line: "L4", service: "wk", head: "Hill", calls: [{ stop: "A", min: 0 }, { stop: "B", min: 5 }, { stop: "C", min: 11 }], first: 6 * H, last: 22 * H, every_min: 20 }, r = tfEvery(w)!;
   assert.equal(r.length, 49); assert.equal(r[48]!.id, "L4a-2200"); assert.equal(r[1]!.calls[2]!.arrive, 6 * H + 31 * M);     // 16 hours are 48 times 20 minutes, and the first
   assert.equal(tfEvery({ ...w, every_min: 0 }), null); assert.equal(tfEvery({ ...w, calls: [{ stop: "A", min: 2 }, { stop: "B", min: 5 }] }), null); assert.equal(tfEvery({ ...w, last: 5 * H }), null);
+});
+
+test("the cloud's copy and this one say the same", () => {
+  const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/linefeed.v1.json", import.meta.url), "utf8")) as { books: Record<string, { book: TfBook; problems: unknown }>; days: string[]; at: [string, number, string, number][]; files: [string, string][]; live: { now: number; fresh_s: number; runs: TfLive[]; hex: string } };
+  for (const [k, x] of Object.entries(V.books)) assert.deepEqual(tfProblems(x.book), x.problems, k);
+  const good = V.books["good"]!.book; assert.deepEqual(tfDays(good.services[0]!), V.days); for (const [d, s, z, t] of V.at) assert.equal(tfAt(d, s, z), t, `${d} ${z}`);
+  assert.deepEqual(tfFiles(good, "2026-12-01-3"), V.files); assert.equal(Buffer.from(tfRealtime(good, V.live.runs, V.live.now, V.live.fresh_s)).toString("hex"), V.live.hex);
 });
