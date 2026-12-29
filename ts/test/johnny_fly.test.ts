@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LiveFlights, tvAdds, tvAge, tvDays, tvMayFix, tvMinutes, tvPrice, tvAges, tvWarns, tvYears } from "../src/flightlive.js";
 import { tvAskHelp, tvCheaper, tvHelpAnswer, tvHelpState, tvNewDate, tvRepair, tvRepaired, tvSplit } from "../src/flightcare.js";
-import { tdCheckIn, TdGroups } from "../src/flightday.js";
+import { tdCheckIn, TdGroups, tdNames, tdPriceWord } from "../src/flightday.js";
 import type { TvOther } from "../src/flightcare.js";
 import type { TvAirport, TvAsk, TvDoors, TvLeg, TvOffer, TvPerson, TvSlice, TvTerms } from "../src/flightlive.js";
 
@@ -218,6 +218,37 @@ test("FLY-36 a spelling mistake is put right, another person never", () => {
 });
 test("FLY-37 check-in opens a day before and closes an hour before; a group pays nothing before its yes", () => {
   const w = bought(offer()), o = w.F.get(w.id)!, dep = out.dep; assert.equal(tdCheckIn(w.F, o, dep - 86_401)!.state, "early"); assert.equal(tdCheckIn(w.F, o, dep - 86_400)!.state, "open"); assert.equal(tdCheckIn(w.F, o, dep - 3_600)!.state, "closed"); w.F.flew(w.id, 0); assert.equal(tdCheckIn(w.F, o, dep)!.slice, 1);
-  let now = T0; const G = new TdGroups(() => now), x = { from: "NBO", to: "DLA", out: "2027-02-10", back: "" }; assert.equal(G.ask({ ...x, n: 9 }), null); const g = G.ask({ ...x, n: 45 })!; assert.equal(G.keep(g.id, 0), false); G.answer(g.id, { each: 44_691, currency: "USD", until: T0 + 100, names_by: T0 + 50 }); assert.equal(g.total, 2_011_095, "45 x 446.91"); assert.equal(G.keep(g.id, 2_011_094), false); assert.equal(G.keep(g.id, 2_011_095), true);
-  const h = G.ask({ ...x, n: 10 })!; G.answer(h.id, { each: 100, currency: "USD", until: T0 + 100, names_by: T0 + 50 }); now = T0 + 100; assert.equal(G.keep(h.id, 1_000), false); assert.equal(h.state, "ended");
+  let now = T0; const G = new TdGroups(() => now), x = { from: "NBO", to: "DLA", out: "2027-02-10", back: "" }; assert.equal(G.ask({ ...x, n: 9 }), null); const g = G.ask({ ...x, n: 45 })!; assert.equal(G.keep(g.id, 0), false); G.answer(g.id, { each: 44_691, currency: "USD", until: T0 + 100, names_by: T0 + 50, offer: offer() }); assert.equal(g.total, 2_011_095, "45 x 446.91"); assert.equal(G.keep(g.id, 2_011_094), false); assert.equal(G.keep(g.id, 2_011_095), true);
+  const h = G.ask({ ...x, n: 10 })!; G.answer(h.id, { each: 100, currency: "USD", until: T0 + 100, names_by: T0 + 50, offer: offer() }); now = T0 + 100; assert.equal(G.keep(h.id, 1_000), false); assert.equal(h.state, "ended");
+});
+test("FLY-38 a code takes its amount off the fares, never off the taxes, and comes off the money back too", () => {
+  const w = world([offer({ ends: T0 + 1e6 })]); w.F.promo("f1", { ref: "c1", amount: 5_000 }); const id = w.F.start("f1", { people: grown(1), bags: 0 }, "x").id!, o = w.F.get(id)!; assert.equal(o.price.total, 41_000, "46,000 less 5,000");
+  w.F.pay(id); w.F.paid(id, 41_000, "p"); w.F.ticketed(id, "R", [{ who: "vault:p0", number: "T" }]); w.pass(86_401); // 38,000 - 5,000 fares, 7,500 taxes, less the airline's 5,000
+  assert.equal(w.F.cancelling(id)!.back, 35_500); w.F.flew(id, 0); assert.equal(w.F.cancelling(id)!.back, 14_000, "18,000 - 2,500 + 3,500 - 5,000");
+  const big = world([offer()]); big.F.promo("f1", { ref: "c", amount: 99_000 }); assert.equal(big.F.find({ people: grown(1), bags: 0 })[0]!.price.total, 8_000, "only taxes 7,500 and the fee 500"); assert.equal(big.F.promo("f1", { ref: "", amount: 5 }).ok, false);
+});
+test("FLY-39 a gift card and points pay first, and each gets its own part back", () => {
+  const w = world([offer({ ends: T0 + 1e6 })]), id = w.F.start("f1", { people: grown(1), bags: 0 }, "x").id!, o = w.F.get(id)!, g = { id: "gift1", kind: "gift" as const, airline: "", left: 10_000, currency: "USD", until: T0 + 500_000 };
+  w.F.addValue(g); w.F.addValue(g); w.F.addValue({ id: "pt1", kind: "points", airline: "XA", left: 3_000, currency: "USD", until: T0 + 900_000 }); w.F.addValue({ id: "pt2", kind: "points", airline: "XB", left: 9_000, currency: "USD", until: T0 + 900_000 }); assert.equal(w.F.credits.length, 3); assert.equal(w.F.creditFor(o.offer).length, 2, "another airline's points do not count");
+  w.F.useCredit(id, ["gift", "points"]); assert.equal(w.F.pay(id).ask, 33_000, "46,000 - 10,000 - 3,000"); assert.equal(w.F.notPaid(id).ok, true, "the card said no: it can be tried again"); assert.equal(w.F.pay(id).ask, 33_000);
+  w.F.paid(id, 33_000, "card"); assert.equal(o.state, "ticketing"); w.F.noTicket(id, "sold_out"); assert.deepEqual([o.owed!.card, o.owed!.credit], [33_000, 13_000]); w.F.refunded(id, 13_000, "b", "credit"); assert.deepEqual(w.F.credits.map((c) => c.left), [10_000, 3_000, 9_000]);
+});
+test("FLY-40 a licensed lender pays: a no takes nothing, a yes is one payment", () => {
+  const w = world([offer()]), id = w.F.start("f1", { people: grown(2), bags: 0 }, "x").id!, o = w.F.get(id)!; assert.equal(w.F.lend(id, " ").ok, false); assert.equal(w.F.lend(id, "Lender").ask, 91_500, "2 x 45,500 + 500"); w.F.lent(id, false, "l1"); assert.deepEqual([o.state, w.F.paidIn(o), o.lender], ["ready", 0, undefined]);
+  w.F.lend(id, "Lender"); w.F.lent(id, true, "l2"); assert.equal(o.state, "ticketing"); assert.equal(w.F.lent(id, true, "l3").ok, false); w.F.ticketed(id, "R", o.people.map((who) => ({ who, number: who }))); assert.equal(tvSplit(w.F, id, [o.people[0]!], 0, T0).ok, false, "a loan is for the whole booking");
+});
+test("FLY-41 another city on the same ticket: the difference and the airline's fee, once", () => {
+  const w = bought(offer()), to = offer({ id: "f9", slices: [{ legs: [leg("300", "NBO", "CDG", "2027-02-10T06:00", "2027-02-10T14:30")], fare: fare([25_000, 4_000]) }, { legs: [leg("301", "CDG", "NBO", "2027-02-20T12:00", "2027-02-20T20:00")], fare: fare([25_000, 4_000]) }] });
+  assert.equal(w.F.move(w.id, to).why, "other_trip"); assert.equal(w.F.move(w.id, { ...to, slices: [to.slices[0]!] }, true).why, "other_trip", "as many ways as before"); w.F.move(w.id, to, true); const l = w.F.get(w.id)!.later!; assert.deepEqual([l.fare, l.fee, l.ask], [12_500, 5_000, 17_500]); // 58,000 - 45,500
+  w.F.laterPay(w.id, 17_500); w.F.paid(w.id, 17_500, "p2"); w.F.laterAnswer(w.id, true); assert.equal(w.F.get(w.id)!.offer.slices[0]!.legs[0]!.to.code, "CDG");
+});
+test("FLY-42 a group of 45: every name, one payment at the agreed price, one ticket each", () => {
+  let now = T0; const G = new TdGroups(() => now), w = world([]), g = G.ask({ from: "NBO", to: "DLA", out: "2027-02-10", back: "2027-02-20", n: 45 })!; G.answer(g.id, { each: 44_691, currency: "USD", until: T0 + 100, names_by: T0 + 1000, offer: offer() }); assert.equal(G.named(g.id, w.F, "x").ok, false, "not before the yes"); G.keep(g.id, 2_011_095);
+  const text = Array.from({ length: 45 }, (_, i) => `Person${"abcdefghi"[i % 9]} Family`).join("\n"); assert.deepEqual([tdNames(text).names.length, tdNames(text).bad], [45, 0]); assert.equal(tdNames("Amina Otieno\n\nDaniel\n").bad, 2); assert.equal(tdNames("Amina\tOtieno").names[0], "Amina Otieno");
+  const r = G.named(g.id, w.F, "x"), o = w.F.get(r.id!)!; assert.equal(o.price.total, 2_011_095); assert.deepEqual(o.offer.slices.map((s) => s.fare.adult.base), [22_346, 22_345]); assert.equal(G.named(g.id, w.F, "x").ok, false, "once"); w.F.pay(o.id); w.F.paid(o.id, 2_011_095, "p"); assert.equal(w.F.ticketed(o.id, "R", o.people.slice(1).map((who) => ({ who, number: who }))).ok, false, "a name without a ticket"); assert.equal(w.F.ticketed(o.id, "R", o.people.map((who) => ({ who, number: who }))).ok, true);
+  const h = G.ask({ from: "NBO", to: "DLA", out: "2027-02-10", back: "", n: 10 })!; G.answer(h.id, { each: 100, currency: "USD", until: T0 + 100, names_by: T0 + 1000, offer: offer() }); G.keep(h.id, 1_000); now = T0 + 1000; assert.equal(G.named(h.id, w.F, "x").why, "over"); assert.equal(h.state, "ended");
+});
+test("FLY-43 a price is called low, usual or high only from enough days that really were", () => {
+  const past = Array.from({ length: 60 }, (_, i) => (i + 1) * 100); assert.equal(tdPriceWord(past.slice(0, 27), 1), null); // a quarter below 1,500 and a quarter above 4,500
+  assert.deepEqual(tdPriceWord(past, 1_499), { word: "low", from: 1_500, to: 4_500, days: 60 }); assert.equal(tdPriceWord(past, 1_500)!.word, "usual"); assert.equal(tdPriceWord(past, 4_501)!.word, "high");
 });
