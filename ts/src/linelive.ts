@@ -148,7 +148,7 @@ export class LiveLine {
   /** Only the provider's answer, written by the cloud, or cash taken by the desk or an agent. The same answer twice changes nothing. */
   paid(order: string, amount: number, ref: string): LnRes & { codes?: Record<string, string>; owed_back?: number } {
     const o = this.orders.get(order); if (!o || !ref) return lnNo("no_order"); if (o.paid.some((p) => p.ref === ref)) return { ok: true, id: order }; if (!lnWhole(amount, 1)) return lnNo("not_whole"); this.sweep(); o.paid.push({ amount, ref });
-    if (o.state === "released") { this.settle(o); return lnNo("hold_over", { owed_back: o.owed_back }); } if (o.state === "held" && this.paidIn(o) >= o.total) { const codes = this.confirm(o); this.settle(o); return { ok: true, id: order, codes }; } this.settle(o); return { ok: true, id: order };
+    if (o.state === "released") { this.settle(o); return lnNo("hold_over", { owed_back: o.owed_back }); } if (o.state === "held" && !o.waits && this.paidIn(o) >= o.total) { const codes = this.confirm(o); this.settle(o); return { ok: true, id: order, codes }; } this.settle(o); return { ok: true, id: order };
   }
   /** Paid by a contract, a pass or later at the desk: the operator agreed, so it is booked. */
   agree(order: string, by: string): LnRes & { codes?: Record<string, string> } { const o = this.orders.get(order); if (!this.may(by, "desk")) return lnNo("not_allowed"); this.sweep(); if (!o || o.state !== "held") return lnNo("hold_over"); return { ok: true, id: order, codes: this.confirm(o) }; }
