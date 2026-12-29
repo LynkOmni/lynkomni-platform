@@ -1627,5 +1627,6 @@
  "bc_wh_x_toll_box": "Toll box",
  "bc_wh_x_helmet": "Helmet",
  "bc_wh_change": "Change days or driver",
- "bc_wh_zero": "Damage costs you nothing."
+ "bc_wh_zero": "Damage costs you nothing.",
+ "bs_cars": "Cars to rent"
 }

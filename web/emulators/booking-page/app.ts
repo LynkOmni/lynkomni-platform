@@ -499,7 +499,8 @@ function siteCards(p: BsPage): string {
   const key = [p.id, S.lang, S.country, S.dark, lateReady()].join(); if (CARDS_KEPT?.key === key) return CARDS_KEPT.html; const L = siteLook(); let title = "", l: BsCard[] = [];
   if (p.id === "flights") { const V = flights(); title = t("bs_places"); l = (V?.ideas(C.pack().code) ?? []).map((x) => ({ name: x.city, sub: t("bs_one_way"), price: t("bs_from", { amount: x.price }), pic: x.pic, act: `fv:idea:${x.code}~${C.pack().code}` })); }
   if (p.id === "stays") { const pics = HOUSE_PICS, day = bkDay(bkDate(now(), C.pack().tz), 7); title = t("bs_houses"); l = F.listings.filter((x) => x.svc === "hotel" || x.svc === "accommodation").map((x, i) => ({ name: x.name, sub: t(`bc_s_${x.svc}`), price: t("bs_from", { amount: C.money(F.book.service(x.service)!.price, cur()) }), pic: pics[i % pics.length]!, act: `bk:house:${x.id}` })); }
-  const html = bsCards(L, title, l); if (l.length || !["flights", "stays"].includes(p.id)) CARDS_KEPT = { key, html }; return html;
+  if (p.id === "cars" && !LIVE) { const V = more()?.part("car"); title = t("bs_cars"); l = V && "cards" in V ? (V as unknown as { cards(): BsCard[] }).cards() : []; }
+  const html = bsCards(L, title, l); if (l.length || !["flights", "stays", "cars"].includes(p.id)) CARDS_KEPT = { key, html }; return html;
 }
 const siteFoot = (): string => `<div class="bk-foot">${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), (label) => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: "" }))}</div>`;
 /** What stays while a person works in a service: a step redraws only the service's own part, so the picture keeps moving and nothing jumps. */
@@ -531,7 +532,7 @@ function draw(): void {
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
   if (k === "notify") P.notified = true;
-  if (k === "bk") { const x = rest.slice(1).join(":"); if (rest[0] === "page") goSvc(bsPage(x)?.opens ?? "flight"); else if (rest[0] === "svc") goSvc(x); else if (rest[0] === "house") { goSvc(F.listing(x)?.svc ?? "hotel"); const p = more()?.part(); if (p && "house" in p) (p as unknown as { house(id: string): boolean }).house(x); draw(); } else if (rest[0] === "mine") goSvc("mine"); else if (rest[0] === "search") goSvc("search"); else { if (rest[0] === "theme") { S.dark = !S.dark; panel(); } if (rest[0] === "menu") SITE_MENU = !SITE_MENU; draw(); } return; }
+  if (k === "bk") { const x = rest.slice(1).join(":"); if (rest[0] === "page") goSvc(bsPage(x)?.opens ?? "flight"); else if (rest[0] === "svc") goSvc(x); else if (rest[0] === "house") { goSvc(F.listing(x)?.svc ?? "hotel"); const p = more()?.part(); if (p && "house" in p) (p as unknown as { house(id: string): boolean }).house(x); draw(); } else if (rest[0] === "car") { goSvc("car"); const p = more()?.part(); if (p && "car" in p) (p as unknown as { car(id: string): void }).car(x); draw(); } else if (rest[0] === "mine") goSvc("mine"); else if (rest[0] === "search") goSvc("search"); else { if (rest[0] === "theme") { S.dark = !S.dark; panel(); } if (rest[0] === "menu") SITE_MENU = !SITE_MENU; draw(); } return; }
   if (k === "wd") { const V = who(), r = V?.act(v); if (V && r?.do === "go") { WD_FOR = { x: { need: whoNeed(r.act)!, set: structuredClone(V.S) }, was: openBooking() }; WD_GO = r.act; act(r.act); whoKeep(); if (!LIVE) WD_FOR = null; draw(); return; } draw(); if (V?.at?.tried) document.querySelector("#screen [data-bad]")?.scrollIntoView({ block: "center" }); return; }
   if (a !== WD_GO) { whoKeep(); WD_FOR = null; }
   if (whoFirst(a)) { draw(); return; }
