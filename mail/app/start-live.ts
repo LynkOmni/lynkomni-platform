@@ -4,12 +4,12 @@ import type { Answer, Ask } from "./door.js";
 import { Firm } from "./firm.js"; import { wear, worn } from "./clientlook.js"; import type { Worn } from "./door.js";
 import { Gate } from "./gate.js"; import { browserDrawer, Kept, onlyKnown } from "./kept.js";
 import { NetDoor, webAsk, webPut } from "./net.js"; import { FullKeys } from "./fullkeys.js";
-import { setBase, under } from "./base.js"; import { Asked } from "./asked.js"; import { Stop } from "./stop.js"; import { Locked } from "./locked.js"; import { Polled } from "./polled.js"; import { Booker } from "./booker.js"; import { Trusting } from "./trusting.js"; import { Visit } from "./visit.js";
+import { setBase, under } from "./base.js"; import { Asked } from "./asked.js"; import { Stop } from "./stop.js"; import { Barred } from "./barred.js"; import { guarded, type Shut } from "./guard.js"; import { Locked } from "./locked.js"; import { Polled } from "./polled.js"; import { Booker } from "./booker.js"; import { Trusting } from "./trusting.js"; import { Visit } from "./visit.js";
 import { skeletonHtml } from "../../ts/src/placeholder.js";
 import { EN, type Word } from "./words.js";
 
 export function go(bare: Bag, id = "app"): void {
-  const own = worn(); let bag = wear(bare, own);   setBase(location.pathname); const net = webAsk(), t = (w: Word): string => bag.words?.[w] ?? EN[w]; let door: NetDoor | null = null, app: MailApp | null = null, kept: Kept | null = null, clock: unknown = null; const off = (): boolean => !navigator.onLine;
+  const own = worn(); let bag = wear(bare, own);   setBase(location.pathname); const net = guarded(webAsk(), (o, back, out) => bar(o, back, out)), t = (w: Word): string => bag.words?.[w] ?? EN[w]; let door: NetDoor | null = null, app: MailApp | null = null, kept: Kept | null = null, clock: unknown = null; const off = (): boolean => !navigator.onLine;
   /** Every question goes past what this device keeps. */
   const keys = new FullKeys(browserDrawer(`full${under("")}`), (n, a) => (kept ? kept.ask : net)(n, a)), ask: Ask = (n, a) => keys.ask(n, a);
   /** Attachments come ahead only where they cost nothing: on WiFi or a cable, or on a computer that can't say. */
@@ -19,6 +19,8 @@ export function go(bare: Bag, id = "app"): void {
   const shell = async (): Promise<void> => { try { if (kept?.state().days) await navigator.serviceWorker.register(under("/sw.js"), { scope: under("") || "/" }); const w = (await navigator.serviceWorker.getRegistration(under("") || "/"))?.active ?? (kept?.state().days ? (await navigator.serviceWorker.ready).active : null); w?.postMessage({ mail: kept?.state().days ? "keep" : "forget" }); } catch { /* a browser without it keeps the mail, not the page */ } };
   const fresh = (): HTMLElement => { const at = document.createElement("div"); at.id = id; document.getElementById(id)!.replaceWith(at); return at; };
   const gate = (link = ""): void => { clearInterval(clock as number); door?.stop(); door = null; app = null; new Gate(fresh(), { ...bag, ask }, ask, () => void inside(), undefined, typeof link === "string" ? link : ""); };
+  /** The company's limits closed the mail: a page over everything says why. What stands below keeps what was being written. */
+  const bar = (o: Shut, back: () => void, out: () => void): void => { const below = document.getElementById(id)!, on = document.activeElement as HTMLElement | null, at = document.createElement("div"), end = (then: () => void) => (): void => { at.parentElement!.remove(); const now = document.getElementById(id)!; now.inert = false; if (on?.isConnected) on.focus({ preventScroll: true }); then(); }, over = document.createElement("div"); over.className = "barover"; over.append(at); below.inert = true; document.body.append(over); new Barred(at, { ...bag, live: true }, net, o, end(back), end(out)); at.querySelector<HTMLElement>("h1")?.focus(); };
   const wrong = (a: Answer): void => { if (a.error === "signed_out" || a.error === "second_step_first") gate(); else app?.trouble(a); };
   const inside = async (): Promise<void> => {
     const at = fresh(); at.innerHTML = `<div class="opening">${skeletonHtml("list", t("loading"), 6)}</div>`; kept ??= await Kept.open(browserDrawer(), net, webPut(), { now: () => Date.now(), off, tell: wrong, changed: () => app?.refresh(), get: async (href) => { try { const r = await fetch(href, { credentials: "same-origin" }); return r.ok ? { bytes: new Uint8Array(await r.arrayBuffer()), type: r.headers.get("content-type") ?? "" } : null; } catch { return null; } } }); const d = await NetDoor.open(ask, { keys, outer: t("fz_outer"), changed: () => app?.refresh(), wrong, put: (p, b) => kept!.put(p, b) });
