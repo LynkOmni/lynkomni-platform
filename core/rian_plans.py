@@ -68,7 +68,7 @@ def _like(a, b):
 def _beside(said, known):
     """In writing without spaces a word is cut into pairs of signs: a pair that only laps over a known one says nothing of its own."""
     un = lambda x: len(x) == 2 and any(a <= ord(x[0]) <= b for a, b in Z._UNSPACED)  # noqa: E731
-    return {x for i, x in enumerate(said) if un(x) and (i and said[i - 1] in known and said[i - 1][1] == x[0] or i + 1 < len(said) and said[i + 1] in known and said[i + 1][0] == x[1])}
+    return {x for i, x in enumerate(said) if un(x) and (i and said[i - 1] in known and said[i - 1][1:2] == x[0] or i + 1 < len(said) and said[i + 1] in known and said[i + 1][:1] == x[1])}
 
 
 def _label(k, w):

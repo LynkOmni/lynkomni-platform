@@ -18,7 +18,21 @@
   "common_rows": 4,
   "same_word_min": 4,
   "same_word_ending": 2,
+  "meaning": 5000,
   "question_chars": 400
+ },
+ "finder": {
+  "rule": "On a business's own computer a small free model may find ready questions near in meaning. It is downloaded only when the owner taps, and only ever offers a choice to pick from. Tried on 29 December 2026 in every interface language: at the score in match.meaning it found 2,569 of 3,876 questions among its three choices, and offered something for 15 of 263 questions no ready answer covers.",
+  "id": "bekko-25m",
+  "repo": "hotchpotch/bekko-embedding-v1-a25m",
+  "licence": "mit",
+  "memory_gb": 2,
+  "megabytes": 137,
+  "wait_s": 5,
+  "start_s": 30,
+  "seconds_max": 60,
+  "quiet_s": 600,
+  "at_once": 32
  },
  "order": ["own", "business", "pack"],
  "next": {"rule": "Never empty. What cannot work now is left out, never shown as broken.", "steps": ["options", "ai", "tasks", "keep", "person"]},

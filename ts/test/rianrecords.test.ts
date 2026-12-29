@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { rqDay, rqSold, rqGain, rqOwed, rqThan, rqTop, rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
+import { rqAway, rqBills, rqBooked, rqCash, rqDay, rqDue, rqSold, rqGain, rqOwed, rqThan, rqTop, rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
 import type { RqRecord } from "../src/rianrecords.js";
 
 const root = new URL("../../../", import.meta.url), read = (p: string): any => JSON.parse(readFileSync(new URL(p, root), "utf8"));
@@ -14,6 +14,11 @@ test("both languages of the finder agree on every shared case", () => {
   for (const c of v.cases) for (const [q, want] of c.asked) { assert.deepEqual(rqFind(q, words(c.lang), v.records as RqRecord[]), want, `${c.lang}: ${q}`); n++; }
   for (const [q, want] of v.asked_waits) assert.deepEqual(rqFind(q, words("en"), v.waits as RqRecord[]), want, q);
   for (const [l, q, want] of v.owed) assert.equal(rqOwed(q, words(l)), want, q);
+  for (const [l, q, want] of v.booked) assert.deepEqual(rqBooked(q, words(l), "2026-12-26"), want, q);
+  for (const [l, q, want] of v.away) assert.deepEqual(rqAway(q, words(l), "2026-12-26"), want, q);
+  for (const [l, q, want] of v.cash) assert.equal(rqCash(q, words(l), "2026-12-26"), want, q);
+  for (const [l, q, want] of v.bills) assert.deepEqual(rqBills(q, words(l), "2026-12-26", v.suppliers), want, q);
+  for (const [l, q, want] of v.due) assert.deepEqual(rqDue(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.gain) assert.deepEqual(rqGain(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.than) assert.deepEqual(rqThan(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.top) assert.deepEqual(rqTop(q, words(l), "2026-12-26"), want, q);
@@ -26,6 +31,11 @@ test("the answer is the figure in the records: no cost, no currencies added toge
   assert.deepEqual(rqTell("rice in stock", all, ctx), { q: "How much Rice is in stock?", a: "9.5" });
   const owes = rqTell("What does Contoso owe?", all, ctx)!; assert.match(owes.a, /^RWF 500\nUSD 70\n• INV-1: RWF 500 · Days late: 25\n• INV-2: USD 70 · 2027-01-05\nLeft out .*: 1$/);
   assert.equal(rqTell("Is INV-1 overdue?", all, ctx)!.a, "RWF 500 · Days late: 25"); assert.equal(rqTell("Is INV-2 late?", all, ctx)!.a, "USD 70 · 2027-01-05"); assert.equal(rqTell("Is Contoso late?", all, ctx)!.a, owes.a);
+  const more = { ...all, invoices: [...all.invoices, { id: "INV-4", customer: "Contoso", due: "2026-10-01", left: 0, currency: "RWF", paid: "2026-09-28" }, { id: "INV-5", customer: "Fabrikam", due: "2026-10-01", left: 0, currency: "RWF", paid: "2026-10-03" }] };
+  assert.deepEqual(rqTell("Is INV-4 paid?", more, ctx), { q: "INV-4 · Contoso", a: "Paid · 2026-09-28" }); assert.equal(rqTell("Is INV-1 paid?", more, ctx)!.a, "RWF 500 · Days late: 25"); assert.equal(rqTell("When is INV-2 due?", more, ctx)!.a, "USD 70 · 2027-01-05");
+  assert.equal(rqTell("What does Contoso owe?", more, ctx)!.a, owes.a); assert.equal(rqTell("What does Fabrikam owe?", more, ctx)!.a, "RWF 0\nINV-5 · Paid · 2026-10-03"); assert.equal(rqTell("Is INV-4 paid?", more, { ...ctx, role: "cashier" }), null);
+  assert.match(rqTell("How much does everyone owe us together?", more, ctx)!.a, /^Owed to you: RWF 500 · USD 70 \(2\)\nLate: RWF 500 \(1\)/);   // what is not due yet belongs to the total
+  assert.deepEqual(rqTell("What is due in January?", more, ctx), { q: "Owed to you · 2027-01-01 – 2027-01-31", a: "USD 70 (1)\n• INV-2 · Contoso: USD 70 · 2027-01-05" }); assert.equal(rqTell("What is due today?", more, ctx)!.a, "0 (0)");
   const both = rqTell("rice", all, ctx)!; assert.equal(both.q, "From your records"); assert.doesNotMatch(both.a, /900/);
 });
 test("what the person may not read is never told", () => {
@@ -50,4 +60,26 @@ test("the sales of a day come from the books, for the owner and a manager only",
   assert.deepEqual(rqTell("What did we sell most this month?", box, c), { q: "Sales · 2026-12-01 – 2026-12-26", a: "1. Rice 25 kg: 9\n2. Rice 5 kg: 3.5" }); assert.equal(rqTell("best sellers in November", box, c), null);
   assert.equal(rqTell("How much rice did we sell last week?", box, { ...c, role: "cashier" }), null); assert.equal(rqTell("rice sales in November", box, c), null);
   assert.equal(rqTell("How much did we sell yesterday?", rows, { ...c, role: "cashier" }), null); assert.equal(rqTell("sales yesterday", all, c), null);
+});
+test("what the business itself owes comes from its suppliers' bills, never mixed with what customers owe", () => {
+  const bills = [{ id: "KP-7", supplier: "Kivu Paper", due: "2026-12-20", left: 300, currency: "RWF" }, { id: "KP-9", supplier: "Kivu Paper", due: "2026-12-30", left: 450, currency: "RWF" }, { id: "UF-1", supplier: "Umoja Foods", due: "2026-12-24", left: 80, currency: "RWF" }, { id: "UF-2", supplier: "Umoja Foods", due: "2026-12-24", left: 999, currency: "RWF", held: true }], own = { ...all, bills };
+  assert.deepEqual(rqTell("What do we owe Kivu Paper?", own, ctx), { q: "Owed to suppliers · Kivu Paper", a: "RWF 750 (2)\n• KP-7 · Kivu Paper: RWF 300 · Days late: 6\n• KP-9 · Kivu Paper: RWF 450 · 2026-12-30" });   // 300 + 450
+  assert.deepEqual(rqTell("Which bills are due this week?", own, ctx), { q: "Owed to suppliers · 2026-12-21 – 2026-12-27", a: "RWF 80 (1)\n• UF-1 · Umoja Foods: RWF 80 · Days late: 2\nWaiting for approval: 1" });
+  assert.match(rqTell("How much do we owe?", own, ctx)!.a, /^RWF 830 \(3\)/); assert.match(rqTell("Which bills are late?", own, ctx)!.a, /^RWF 380 \(2\)/); assert.match(rqTell("How much does everyone owe us together?", own, ctx)!.a, /^Owed to you: RWF 500/);
+  assert.equal(rqTell("What do we owe Kivu Paper?", own, { ...ctx, role: "cashier" }), null); assert.equal(rqTell("What do we owe Kivu Paper?", all, ctx), null); assert.equal(rqTell("How much do we owe?", { ...all, bills: [] }, ctx)!.a, "0 (0)");
+});
+test("the money there is now comes from the books, account by account", () => {
+  const own = { ...all, cash: [{ name: "Bank", amount: 9000, currency: "RWF" }, { name: "Cash", amount: 400, currency: "RWF" }, { name: "USD account", amount: 70, currency: "USD" }] };
+  assert.deepEqual(rqTell("How much money do we have in the bank?", own, ctx), { q: "From your records · 2026-12-26", a: "RWF 9400 · USD 70\n• Bank: RWF 9000\n• Cash: RWF 400\n• USD account: USD 70" });
+  assert.equal(rqTell("bank balance", own, { ...ctx, role: "cashier" }), null); assert.equal(rqTell("bank balance last month", own, ctx), null);
+});
+test("who is on leave comes from LynkHR for whom the asker may see, and never says why", () => {
+  const own = { ...all, away: (from: string, to: string) => [{ name: "Ana", from: "2026-12-24", to: "2026-12-31" }, { name: "Lee", from: null, to: null }].filter((x) => !x.from || x.from <= to && x.to! >= from) };
+  assert.deepEqual(rqTell("Who is on leave today?", own, ctx), { q: "On leave · 2026-12-26", a: "• Ana: 2026-12-24 – 2026-12-31\n• Lee" });
+  assert.equal(rqTell("Who is on leave today?", { ...all, away: () => [] }, ctx)!.a, "Nobody"); assert.equal(rqTell("Who is on leave today?", all, ctx), null); assert.equal(rqTell("Who is on sick leave?", own, ctx), null);
+});
+test("what is booked comes from LynkBooking, and never for whom", () => {
+  const row = (day: string, start: number, what: string) => ({ id: what, day, start, end: start + 45, with: what, state: "confirmed" as const }), rows = [row("2026-12-26", 545, "Haircut · Chair 1"), row("2026-12-27", 600, "Yoga (12)")], own = { ...all, booked: (from: string, to: string) => rows.filter((x) => x.day >= from && x.day <= to) }, on = { ...ctx, canRead: [...ctx.canRead, "bookings"] };
+  assert.deepEqual(rqTell("What bookings do we have today?", own, on), { q: "From your records · 2026-12-26", a: "Booking: 1\n• 09:05 – 09:50 · Haircut · Chair 1" });
+  assert.equal(rqTell("bookings this week", own, on)!.a, "Booking: 2\n• 2026-12-26 · 09:05 – 09:50 · Haircut · Chair 1\n• 2026-12-27 · 10:00 – 10:45 · Yoga (12)"); assert.equal(rqTell("What bookings do we have today?", own, ctx), null);
 });

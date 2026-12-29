@@ -344,6 +344,8 @@ function riMonthsNote(job: RiJob, a: RiAsk): string {
 }
 /** "How many", "how much": a number is asked for, whatever the plan calls it. */
 const RI_AMOUNT = new RegExp(RIR.amount_words.map((w) => riWordAt(riMarks(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : "(?![\\p{L}\\p{N}_])")).join("|"), "u");
+/** Whether a text asks "how many" or "how much", in any finished language. */
+export const riAsksAmount = (text: string): boolean => RI_AMOUNT.test(riMarks(text.toLowerCase()));
 const RI_PARTS = ([2, 3, 4] as const).map((n) => [n, new RegExp(RIR.part_words[String(n) as "2" | "3" | "4"].map((w) => riWordAt(riMarks(w.toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : "(?![\\p{L}\\p{N}_])")).join("|"), "u")] as const);
 /** Half, a third, a quarter said as words in the passages nearest to what is asked: the word as it stands there, 2, 3 or 4, and its line. */
 function riParts(job: RiJob, a: RiAsk): [string, number, string][] {

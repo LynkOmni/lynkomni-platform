@@ -85,7 +85,7 @@ def sentences(text, whole):
         if deep:
             continue
         ends = c in "。！？।\n" or c in ".!?؟" and i + 1 < len(text) and text[i + 1].isspace()
-        if ends and not re.fullmatch(r"\s*[0-9]{1,2}\.", text[start:i + 1]):
+        if ends and not re.search(r"(?:^|\s)[0-9]{1,2}\.$", text[max(start, i - 4):i + 1]):   # "1. The" opens a list, "29. Dezember" is a day
             out.append(text[start:i + 1])
             start = i + 1
     rest = text[start:]
@@ -121,6 +121,22 @@ def _counted(chat, i, records, day):
     return calendar(asked, [p for f in chat["files"] for p in f["passages"]] + [r["text"] for r in records], day)
 
 
+def _dated(sentence, t, today):
+    """The numbers of today's date, and of a day LynkOmni counted to, belong to the calendar where a sentence writes that day out in full."""
+    ours = {today, *(d for d, _ in t.get("days", {}).get("to", []))}
+    return [{"name": "calendar", "text": f"{int(d[:4])}; {int(d[5:7])}; {int(d[8:])}"} for d in rian_contract.days_in(sentence, today) if d in ours]
+
+
+def days_beside(chat, i):
+    """The count that belongs beside an answer: the question asks for days, LynkOmni counted them, and the answer names none of the counts. {"from", "to", "n"} or None."""
+    t = chat["turns"][i]
+    asked = next((x["text"] for x in reversed(chat["turns"][:i]) if x["who"] == "person"), "")
+    if "days" not in t or not rian_contract.says_days(asked) or not rian.asks_amount(asked) or t["days"]["from"] in rian_contract.days_in(asked, t["days"]["from"]) or any(abs(n) in rian.numbers_in(t["text"]) for _, n in t["days"]["to"]):
+        return None
+    day, n = t["days"]["to"][0]
+    return {"from": t["days"]["from"], "to": day, "n": abs(n)}
+
+
 def _show(chat, whole, subject, records, known):
     t = chat["turns"][-1]
     stands = sources({**chat, "turns": chat["turns"][:-1]}, records)
@@ -134,7 +150,7 @@ def _show(chat, whole, subject, records, known):
     done, _ = sentences(t["raw"][:cut], whole and cut is None)
     text, state, sums = "", "checked", []
     for s in done:
-        c = rian_choice.check(s, stands, subject, known)
+        c = rian_choice.check(s, stands + _dated(s, t, chat["day"]), subject, known)
         if c["state"] == "held" or rude(c["show"]) or t.get("doubt") and c["sums"]:   # a profit worked out where no costs stand is no profit
             state = "held"
             break

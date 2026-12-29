@@ -90,9 +90,9 @@ def files():
     CAFE = [{"name": "Today", "text": "order O-311 for Marta 126.00 EUR, delivered on 22 December; order O-312 for Peter 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; rent due on 2027-02-01"}]
     counted = []
     for q, a in (("In how many days does the order of Ines go out?", "It goes out in 5 days, on 3 January."), ("In how many days does the order of Ines go out?", "It goes out in 6 days."), ("How many days until 15 March 2027?", "15 March is 76 days away."), ("Combien de jours avant le 1er février ?", "Il reste 34 jours."),
-                 ("1月3日まであと何日ですか", "あと5日です。"), ("Je, siku ngapi hadi oda ya Ines?", "Siku 5."), ("What does Ines owe?", "95.00 EUR."), ("How many days are left of 29 December?", "None, it is today.")):
+                 ("1月3日まであと何日ですか", "あと5日です。"), ("Je, siku ngapi hadi oda ya Ines?", "Siku 5."), ("What does Ines owe?", "95.00 EUR."), ("How many days are left of 29 December?", "None, it is today."), ("In how many days does the order of Ines go out?", "It waits for delivery on 3 January."), ("Welcher Tag ist heute?", "Heute ist Dienstag, der 29. Dezember 2026."), ("Which day is it?", "Today is 2026-12-29."), ("Which day is it?", "Today is 28 December 2026.")):
         c = C.new_chat("c", "u", "2026-12-29"); C.say(c, q, "2026-12-29", True); asks = C.prompt(c, "English", CAFE); C.write(c, a, "records", CAFE); C.finish(c, "records", "volt", "device", CAFE)
-        counted.append([q, a, asks, c, C.where(c, 1, CAFE)])
+        counted.append([q, a, asks, c, C.where(c, 1, CAFE), C.days_beside(c, 1)])
     dates = [[q, rian_contract.days_in(q, "2026-12-29")] for q in ("3 January", "January 3", "on March 20 bags", "le 3 janvier", "3. Januar", "1月3日", "2026年12月31日", "2027년 1월 3일", "1월 3일", "tarehe 3 Januari", "3 يناير", "1 July and 28 June", "2026 Ukuboza 28", "۲۰۲۶ دسمبر ۲۸", "28 בדצמבר", "28-دېكابىر", "٢٨ی ئابی ٢٠٢٦", "sold 20 in 2026 May 5 bags", "May 5?", "you may 5 times", "30 February", "03/04/2027")]
     named = []
     for q, a in (("Is O-312 still open?", "Yes, it is still open."), ("Is O-312 still open?", "No, order O-312 for Peter was cancelled."), ("Is INV-999 paid?", "Yes."), ("Is O-312 worth 240 EUR?", "Yes, 240.00 EUR.")):

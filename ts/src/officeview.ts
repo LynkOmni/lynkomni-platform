@@ -92,7 +92,7 @@ import { XD_PAGES, XdView } from "./xcdesk.js";
 import { CO_PAGES, CoView } from "./coview.js";
 import { FC_PAGES, FcView } from "./forecastview.js";
 import { BD_PAGES, BdView } from "./boardview.js";
-import { CF_PAGES, CfView } from "./cashview.js";
+import { CF_PAGES, CfView } from "./cashview.js"; import { cfMoneyNow } from "./cashlive.js";
 import { TS_PAGES, TsView } from "./trsview.js";
 import { tsForecastFrom } from "./trslive.js";
 import { PT_PAGES, PtView } from "./partnerview.js";
@@ -341,12 +341,15 @@ export class OfficeView {
   /** A page the office asks the host to open next (read once). */
   /** A page a LynkAcc dashboard figure or saved view asks to open. */
   private glJump: string | null = null;
-  /** What LynkAssist's one-tap tasks read from this page's own records, once the business has any: invoices past their day (LynkInv), sales and costs by day (LynkAcc), stock
+  /** What LynkAssist's one-tap tasks read from this page's own records, once the business has any: open and paid invoices (LynkInv), bills of suppliers (LynkAcc), sales and costs by day (LynkAcc), stock
    *  with what each weekday sold (LynkStock), prices beside what the stock cost, and tomorrow's bookings (LynkBooking). The rest stays a sample, and the page says so. */
   private chatRecords(): RkRecords {
     const L = this.inv.L, S = this.sales.stock, today = this.c.today, out: RkRecords = {};
-    if (L.invoices.some((i) => i.issued)) out.invoices = L.queue(today).map((q) => ({ id: q.no, customer: L.customers.find((c) => c.id === q.customer)?.name ?? "", due: ivAddDays(today, -q.days), left: q.open, currency: q.currency, held: q.disputed ? "dispute" as const : null }));
+    if (L.invoices.some((i) => i.issued)) out.invoices = L.openAndPaid().map((q) => ({ id: q.no, customer: L.customers.find((c) => c.id === q.customer)?.name ?? "", due: q.due, left: q.open, currency: q.currency, held: q.disputed ? "dispute" as const : null, ...(q.paid !== null ? { paid: q.paid } : {}) }));
     const B = this.acc.books;
+    const cash = cfMoneyNow(B, today); if (cash.length) out.cash = cash.map((a) => ({ name: a.name ?? this.c.t(`of_acct_${a.code}`), amount: a.amount, currency: a.currency }));
+    const owe = B.openBills(); if (owe.length || B.bills.length) out.bills = owe;
+    if (!out.invoices) { const own = B.openInvoices(); if (own.length) out.invoices = own; }   // LynkAcc used by itself, without LynkInv
     if (B.entries.length) {
       const chart = B.chart(), parent = new Map(B.own.map((o) => [o.code, o.parent])), sales = new Map<string, number>(), costs = new Map<string, number>(), sold = new Set<string>(RIAN_TASKS.week_summary.sales_accounts), from = ivAddDays(today, -14), cur = B.gl.entity.currency;
       for (const e of B.entries) if (e.date >= from && e.date < today && e.kind !== "adj_year_end" && B.inLedger(e)) for (const [code, debit, credit] of e.lines) {
@@ -361,7 +364,9 @@ export class OfficeView {
       const prices = this.sales.sales.prices.filter((p) => p.price > 0), cur = this.acc.books.gl.entity.currency;
       if (prices.length) out.prices = prices.map((p) => { const h = there.get(p.sku); return { id: p.sku, name: S.items.find((i) => i.sku === p.sku)?.name ?? p.sku, currency: cur, price: p.price, cost: h && h.qty > 0 && h.value >= 0 ? Number((2000n * BigInt(h.value) + BigInt(h.qty)) / (2n * BigInt(h.qty))) : null }; });
     }
-    const booked = this.bo.forTomorrow(); if (booked) out.bookings = booked;
+    const W = this.c.workforce?.(), who = W?.users.find((u) => u.id === this.c.chat?.me || (this.c.chat?.role?.() ?? "owner") === "owner" && u.role === "owner")?.id ?? (this.c.chat?.me && W?.staff.some((x) => x.id === this.c.chat!.me) ? this.c.chat.me : null);
+    if (W && who && W.awayFor(who, today, today)) out.away = (from, to) => W.awayFor(who, from, to) ?? [];   // LynkHR's own limits: the people this person may see, never why
+    const booked = this.bo.forTomorrow(); if (booked) { out.bookings = booked; out.booked = (from, to) => this.bo.forDays(from, to) ?? []; }
     return out;
   }
   private kept: string[] = []; private keeping = true;

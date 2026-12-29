@@ -39,11 +39,11 @@ test("the model is told when no passage holds a word of the question", () => {
 });
 test("the days a question speaks of are counted by LynkOmni, and a wrong count is held back", () => {
   for (const [q, want] of V.dates) assert.deepEqual(rtmDays(q, "2026-12-29"), want, q);
-  for (const [q, a, asks, want, where] of V.counted) {
+  for (const [q, a, asks, want, where, beside] of V.counted) {
     const c = R.rhNew("c", "u", "2026-12-29"); R.rhSay(c, q, "2026-12-29", true); assert.deepEqual(R.rhPrompt(c, "English", V.counted_shop), asks, q);
-    R.rhWrite(c, a, "records", V.counted_shop); R.rhFinish(c, "records", "volt", "device", V.counted_shop); assert.deepEqual(c, want, q); assert.deepEqual(R.rhWhere(c, 1, V.counted_shop), where, q);
+    R.rhWrite(c, a, "records", V.counted_shop); R.rhFinish(c, "records", "volt", "device", V.counted_shop); assert.deepEqual(c, want, q); assert.deepEqual(R.rhWhere(c, 1, V.counted_shop), where, q); assert.deepEqual(R.rhDaysBeside(c, 1), beside, a);
   }
-  assert.deepEqual(V.counted.map((x: [string, string, unknown, { turns: { state: string }[] }]) => x[3].turns[1]!.state), ["done", "held", "done", "done", "done", "done", "done", "done"]);
+  assert.deepEqual(V.counted.map((x: [string, string, unknown, { turns: { state: string }[] }]) => x[3].turns[1]!.state), ["done", "held", "done", "done", "done", "done", "done", "done", "done", "done", "done", "held"]);
 });
 test("a change by a percent is written out for the model, in either order of the sign", () => {
   for (const [q, want] of V.percent) assert.deepEqual(R.rhPercentNotes(q), want, q); assert.deepEqual(V.percent.map((x: [string, string[]]) => x[1].length), [1, 1, 1, 2, 1, 0, 0, 1]); assert.match(V.percent[0][1][0], /10% less is FIGURE \* 0\.9;/);

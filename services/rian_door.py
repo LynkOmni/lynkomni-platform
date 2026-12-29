@@ -4,9 +4,11 @@ passes the owner's role in services/rian_host.py."""
 import http.server, json, secrets, threading
 
 from core.rian_photo import PHOTO
+from core.rian_zap import ZAP
 from services import rian_ears, rian_host
 
 MOST = 20_000
+NEEDS = {rian_ears.EYE: PHOTO["second"]["memory_gb"], rian_ears.FINDER: ZAP["finder"]["memory_gb"]}   # what this computer is too small for is not offered
 
 
 class Door:
@@ -101,4 +103,4 @@ class Door:
         """What ts/src/rianownview.ts RnOwnState holds."""
         s, h = self.shop, self.shop.host
         out = {"on": h.on, "weak": not set(rian_host.strong_enough(s.facts())["models"]) & {"flex", "volt"}, "used": (1 if h.on else 0) + h.beside + len(h.computers()), "devices": h.devices(), "computers": h.computers(), "hours": s.line.hours()}
-        return {**out, "speech": [r for r in h.ears.rows() if r["model"] != rian_ears.EYE or s.facts()["memory_gb"] >= PHOTO["second"]["memory_gb"]]} if h.ears else out
+        return {**out, "speech": [r for r in h.ears.rows() if s.facts()["memory_gb"] >= NEEDS.get(r["model"], 0)]} if h.ears else out

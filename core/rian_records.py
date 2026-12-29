@@ -51,15 +51,16 @@ def find(question, w, records):
         return None
     small = set(Z.words(w["rn_rq_small"]))
     asks = {k: set(Z.words(w[f"rn_rq_{k}"])) - small for k in KINDS}
-    late = set(Z.words(unicodedata.normalize("NFC", w["rn_rq_late"]))) - small                              # "Is INV-1007 overdue?" is answered with what is open and the day it is due
-    asks["owes"] |= late
-    bills = set(Z.words(unicodedata.normalize("NFC", w["rn_rq_all"]))) - small                              # "invoice": it asks nothing by itself
+    of = lambda *ks: {x for k in ks for x in Z.words(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]))} - small  # noqa: E731
+    state = of("late", "paid", "due") - asks["price"] - asks["stock"]           # "Is INV-1007 overdue?", "Is it paid?", "When is it due?": answered with what is open and the day it is due
+    asks["owes"] |= state
+    bills = of("all")                                                         # "invoice": it asks nothing by itself
     known = small.union(*asks.values(), Z.words(" ".join(w[f"rn_rx_{k}"].replace("{name}", " ") for k in KINDS if k != "where")))
 
     def rest(t):
         """The words that neither name nor ask, and what is asked for."""
         ws = Z.words(t)
-        here = known | bills if any(P._like(x, y) for x in ws if x not in small for y in late) else known
+        here = known | bills if any(P._like(x, y) for x in ws if x not in small for y in state) else known
         ok = {x for x in ws if any(P._like(x, y) for y in here)}
         beside = P._beside(ws, ok)
         left = [x for x in ws if x not in ok and x not in beside and (len(x) > 1 or Z._number(x))]
@@ -136,7 +137,7 @@ def _asked(question, w, today):
     if len(what) > 1:
         return None
     first, last = _span(when, today)
-    return {"what": what[0] if what else None, "from": first.isoformat(), "to": last.isoformat(), "left": [x for x in said if x not in ok and x not in beside and (len(x) > 1 or Z._number(x))]}
+    return {"when": when, "what": what[0] if what else None, "from": first.isoformat(), "to": last.isoformat(), "left": [x for x in said if x not in ok and x not in beside and (len(x) > 1 or Z._number(x))]}
 
 
 def day_asked(question, w, today):
@@ -176,6 +177,121 @@ def gain_asked(question, w, today):
     asks, ok = like(gain) | like(made), like(gain + made)
     beside = P._beside(said, ok)
     return {"from": r["from"], "to": r["to"]} if asks and all(x in ok or x in beside for x in r["left"]) else None
+
+
+def _ahead(r, today):
+    """The days of a question about what is due: a week and a month whole, a day or a month by its name the next one."""
+    now, one, first, last = datetime.date.fromisoformat(today), datetime.timedelta(days=1), datetime.date.fromisoformat(r["from"]), datetime.date.fromisoformat(r["to"])
+    if isinstance(r["when"], tuple):
+        kind, n = r["when"]
+        first = now + ((n - now.weekday()) % 7) * one if kind == "day" else datetime.date(now.year + (n + 1 < now.month), n + 1, 1)
+        last = first
+    if r["when"] == "this_week":
+        last = first + 6 * one
+    elif r["when"] == "this_month" or isinstance(r["when"], tuple) and r["when"][0] == "month":
+        last = (first + 31 * one).replace(day=1) - one
+    return {"from": first.isoformat(), "to": last.isoformat()}
+
+
+def due_asked(question, w, today):
+    """"What is due this week?", "Which invoices are due in January?", "due on Friday": {"from", "to"}, or None. A week and a month count whole here, and a day or
+    a month by its name is the next one, because what is due mostly lies ahead."""
+    r = _asked(question, w, today)
+    said = _plain(question)[1]
+    if not r or r["what"] or any(_run(said, Z.words(x)) for x in w["rn_rq_not"].split(", ")):
+        return None
+    of = lambda *ks: Z.words(" ".join(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]) for k in ks))  # noqa: E731
+    small = of("small", "did")
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    due = [y for y in of("due") if y not in small]
+    ok = {x for x in said if like(x, due + of("late", "owes", "all"))}
+    beside = P._beside(said, ok)
+    if not any(like(x, due) for x in said) or not all(x in ok or x in beside for x in r["left"]):
+        return None
+    return _ahead(r, today)
+
+
+def bills_asked(question, w, today, names=()):
+    """What the business itself owes: "What do we owe Kivu Paper?", "Which bills are due this week?", "How much do we owe our suppliers?". names: the suppliers it has.
+    {"who": those the question names, "from", "to": the time it asks for or None, "late": only what is late}, or None. "We owe" or a word for suppliers or their bills must
+    stand in it: in many languages a bill and an invoice are the same word, and then it is what customers owe. "What do the suppliers owe us?" is no such question."""
+    text = " ".join(unicodedata.normalize("NFC", question[:Z.Z["question_chars"]]).lower().split())
+    mine = [y for x in w["rn_rq_not"].split(", ") if _run(Z.words(text), Z.words(x)) for y in Z.words(x)]
+    of = lambda *ks: Z.words(" ".join(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]) for k in ks))  # noqa: E731
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    small, due = of("small", "did"), of("due")
+    bills = [y for y in of("bills") if not like(y, small + of("all"))]
+    owes = [y for y in of("owes") if y not in small]
+    late = [y for y in of("late") if not like(y, small + due + owes + mine)]   # "past due" also holds the word due
+    cuts = [(len(n), n, _cut(text, n)) for n in dict.fromkeys(" ".join(unicodedata.normalize("NFC", x).lower().split()) for x in names) if n and Z.words(n)]
+    cuts = sorted((x for x in cuts if x[2] is not None), key=lambda x: (-x[0], x[1]))
+    rest = cuts[0][2] if cuts else text
+    said = Z.words(rest)
+    if not mine and (any(like(x, owes) for x in said) or not any(like(x, bills) for x in said)):
+        return None
+    ok = {x for x in said if like(x, small + due + bills + owes + mine + of("late", "all"))}
+    r, dated = _asked(rest, w, today), any(like(x, due) for x in said)
+    if r and (r["what"] or not dated and r["when"] in ("yesterday", "last_week", "last_month")) or not mine and not dated and not any(like(x, late) for x in said):
+        return None                                                          # what was owed at another time is not known here, and a supplier's name alone asks nothing
+    beside = P._beside(said, ok)
+    left = [x for x in (r["left"] if r else said) if x not in ok and x not in beside and (len(x) > 1 or Z._number(x))]
+    who = [n for n in names if cuts and " ".join(unicodedata.normalize("NFC", n).lower().split()) == cuts[0][1]]
+    if left:
+        who = [] if cuts else [n for n in names if all(any(P._like(x, y) for y in Z.words(unicodedata.normalize("NFC", n))) for x in left)]
+        if not 0 < len(who) <= LINES_MAX:
+            return None
+    span = _ahead(r, today) if r else {"from": None, "to": None}
+    return {"who": who, "from": span["from"], "to": span["to"], "late": any(like(x, late) for x in said)}
+
+
+def away_asked(question, w, today):
+    """"Who is on leave today?", "Is anyone off on Friday?", "staff on holiday this week": {"from", "to"}, today when no time is said, or None. Never why somebody is away, and
+    nothing about one person by name: that goes to the chat."""
+    said = _plain(question)[1]
+    of = lambda *ks: Z.words(" ".join(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]) for k in ks))  # noqa: E731
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    small = of("small", "did")
+    away, team = [y for y in of("away") if y not in small], of("team")
+    r = _asked(question, w, today)
+    ok = {x for x in said if like(x, small + away + team + Z.words(unicodedata.normalize("NFC", w["rn_ow_away"])))}
+    beside = P._beside(said, ok)
+    if r and r["what"] or not any(like(x, away) for x in said) or not (any(like(x, team) for x in said) or any(_un(x[0]) and x in _plain(question)[0] for x in w["rn_rq_team"].split(", "))) or not all(x in ok or x in beside or len(x) < 2 and not Z._number(x) for x in (r["left"] if r else said)):
+        return None
+    return _ahead(r, today) if r else {"from": today, "to": today}
+
+
+def booked_asked(question, w, today):
+    """"What bookings do we have today?", "appointments on Friday", "bookings this week": {"from", "to"}, or None. A time must stand in it, and nothing else may: never for whom."""
+    r = _asked(question, w, today)
+    if not r or r["what"]:
+        return None
+    said = _plain(question)[1]
+    of = lambda *ks: Z.words(" ".join(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]) for k in ks))  # noqa: E731
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    small = of("small", "did")
+    booked = [y for y in of("booked") if y not in small]
+    ok = {x for x in said if like(x, small + booked + of("all"))}
+    beside = P._beside(said, ok)
+    money = [y for y in of("cash", "owes", "late") if y not in small and not like(y, booked)]
+    return _ahead(r, today) if any(like(x, booked) for x in said) and not any(like(x, money) for x in said) and all(x in ok or x in beside for x in r["left"]) else None
+
+
+def cash_asked(question, w, today):
+    """"How much money do we have?", "What is in the bank today?", "bank balance": True, or False. Only the present: what stood there at another time goes to the chat, and any
+    word that says something else ("sales", "customers", "we owe")."""
+    said = _plain(question)[1]
+    of = lambda *ks: Z.words(" ".join(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]) for k in ks))  # noqa: E731
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    if any(_run(said, Z.words(x)) for x in w["rn_rq_not"].split(", ")):
+        return False
+    small = of("small", "did")
+    cash = [y for y in of("cash") if y not in small]
+    ok = {x for x in said if like(x, small + cash)}
+    r = _asked(question, w, today)
+    if r and (r["what"] or r["when"] != "today"):
+        return False
+    beside = P._beside(said, ok)
+    return any(like(x, cash) for x in said) and all(x in ok or x in beside or len(x) < 2 and not Z._number(x) for x in (r["left"] if r else said))
 
 
 _UNITS = {"yesterday": "day", "today": "day", "this_week": "week", "last_week": "week", "this_month": "month", "last_month": "month"}

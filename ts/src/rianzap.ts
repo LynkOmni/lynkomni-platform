@@ -3,7 +3,7 @@
  *  catalog/rian-zap.v1.json; cases: contract/vectors/rian-zap.v1.json (python3 tools/rian_zap_vectors.py). */
 import { RIAN_ZAP } from "./rianzap.generated.js";
 
-import { rzWords, rzCommon, rzMatch, RZ_NUMBER } from "./rianfind.js";
+import { rzWords, rzCommon, rzMatch, rzNames, RZ_NUMBER } from "./rianfind.js";
 import type { RzEntry, RzIndex, RzMatch } from "./rianfind.js";
 
 export interface RzNow { ai?: boolean; online?: boolean; tasks?: boolean }
@@ -12,15 +12,29 @@ export type RzRes = { ok: true; id?: string } | { ok: false; why: string };
 export interface RzOwn { id: string; q: string; a: string; by: string; day: string; after: string | null; state: "waiting" | "live" | "refused" | "replaced"; decided_by: string | null }
 export type RzStore = Map<string, { a: string; sources: Record<string, string> }>;
 export interface RzTask { title: string; ask: string; by: string; shared: boolean }
+/** [the ready question, which way of asking it, how near in hundredths of a percent], from the small free model on the shop's own computer. */
+export type RzNear = readonly (readonly [string, number, number])[];
+/** The ready questions nearest in meaning, for a question Zap itself found nothing for: only ever a choice to pick from, never an answer. */
+export function rzMeant(ix: RzIndex, question: string, near: RzNear): string[] {
+  const names = rzNames(question), best = new Map<number, number>(), at = new Map(ix.entries.map((e, n) => [e.id, n]));
+  for (const [who, way, score] of near) {
+    const n = at.get(who), q = n === undefined || !Number.isInteger(way) || way < 0 ? undefined : ix.entries[n]!.qs[way]; if (n === undefined || q === undefined || !Number.isInteger(score) || score < RIAN_ZAP.match.meaning) continue;
+    const own = rzNames(q); if (own.size === names.size && [...own].every((x) => names.has(x))) best.set(n, Math.max(best.get(n) ?? 0, score));   // another product's name is never the same question
+  }
+  const ids: string[] = [], answers: (string | null)[] = [];
+  for (const n of [...best.keys()].sort((a, b) => best.get(b)! - best.get(a)! || a - b)) { const e = ix.entries[n]!; if (!answers.includes(e.a) && ids.length < RIAN_ZAP.match.options_max) { ids.push(e.id); answers.push(e.a); } }
+  return ids;
+}
 /** The whole of Zap for one question: the business's own answers, its records at this moment, then the signed pack. */
-export function rzAsk(question: string, own: RzIndex, business: RzIndex, pack: RzIndex, now: RzNow): RzAnswer {
+export function rzAsk(question: string, own: RzIndex, business: RzIndex, pack: RzIndex, now: RzNow, near: RzNear = []): RzAnswer {
   let found: { from: string; ix: RzIndex; m: RzMatch } | null = null; const plain = rzCommon(pack);
   for (const [from, ix] of [["own", own], ["business", business], ["pack", pack]] as const) {
     const m = rzMatch(ix, question, from === "pack" ? null : plain);
     if (m.kind === "sure") { const e = ix.entries.find((x) => x.id === m.ids[0])!; return { kind: e.a !== null ? "sure" : "sign_in", from, id: e.id, q: e.qs[0]!, a: e.a, source: e.source, options: [], next: rzNext(false, now) }; }
     if (m.kind === "close" && m.score >= RIAN_ZAP.match[now.ai ? "close_with_ai" : "close"] && (!found || m.score > found.m.score)) found = { from, ix, m };
   }
-  const f = found, options = f ? f.m.ids.flatMap((i) => f.ix.entries.filter((e) => e.id === i).map((e) => ({ id: e.id, q: e.qs[0]!, from: f.from }))) : [];
+  const f = found ?? { from: "pack", ix: pack, m: { ids: rzMeant(pack, question, near) } };   // the meaning finder only fills the place Zap leaves empty
+  const options = f.m.ids.flatMap((i) => f.ix.entries.filter((e) => e.id === i).map((e) => ({ id: e.id, q: e.qs[0]!, from: f.from })));
   return { kind: options.length ? "close" : "none", from: null, id: null, q: null, a: null, source: null, options, next: rzNext(!!options.length, now) };
 }
 /** What the person can do next. Keeping the question for later always works, so there is never a dead end. */
