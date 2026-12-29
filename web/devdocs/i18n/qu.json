@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
  "texts": {
   "dc_all": "Llapan p’anqakuna huk archivollapi, AI llamk’anakunapaq",
   "dc_answer": "Kutichiy",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "Kikiykipa computadoraykipi, IA yanapanaqa kay kamachiyta kikillanmanta qallarichin.",
   "dc_c_batch_rule": "Sapa siq'ipi huk mañakuy. Ñawpaqta tukuy willañiqi qhawasqa, manam imapas apachikunchu huk siq'i pantasqa kaptinqa.",
   "dc_c_changes": "T'ikraykunata ruwan",
+  "dc_c_code": "Código",
   "dc_c_code_language": "Codigo simi",
   "dc_c_copied": "Copiasqa",
   "dc_c_copy": "Copiay",
