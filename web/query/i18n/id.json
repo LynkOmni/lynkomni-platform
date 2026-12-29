@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "Yang dilakukan pengunjung",
   "qy_ac_away": "Pergi ke situs lain",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "Kata mana yang sering terlihat tetapi jarang diklik?",
   "qy_ask_sub": "Hanya menjawab dari angka Anda sendiri.",
   "qy_ask_visits": "Berapa kunjungan saya bulan ini?",
+  "qy_ask_write": "Halaman mana yang sebaiknya saya tulis berikutnya?",
   "qy_ask_you": "Tidak ada kecocokan yang jelas. Pilih halamannya.",
   "qy_budget": "Anggaran dalam dolar",
   "qy_by": "Draf oleh {who}",

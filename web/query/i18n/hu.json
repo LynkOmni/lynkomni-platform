@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "Mit tettek a látogatók",
   "qy_ac_away": "Másik webhelyre mentek",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "Mely szavakat látják gyakran, de ritkán kattintanak rájuk?",
   "qy_ask_sub": "Csak az Ön saját számaiból válaszol.",
   "qy_ask_visits": "Hány látogatásom volt ebben a hónapban?",
+  "qy_ask_write": "Melyik oldalt írjam meg legközelebb?",
   "qy_ask_you": "Nincs egyértelmű találat. Válasszon egy oldalt.",
   "qy_budget": "Keret dollárban",
   "qy_by": "Piszkozat: {who}",

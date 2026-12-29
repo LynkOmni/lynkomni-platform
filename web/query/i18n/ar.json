@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "ما فعله الزوار",
   "qy_ac_away": "ذهبوا إلى موقع آخر",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "أي الكلمات تُرى كثيرًا ولا تُنقر إلا نادرًا؟",
   "qy_ask_sub": "يجيب من أرقامك أنت فقط.",
   "qy_ask_visits": "كم زيارة حصلت عليها هذا الشهر؟",
+  "qy_ask_write": "أي صفحة أكتب بعد ذلك؟",
   "qy_ask_you": "لا توجد مطابقة واضحة. اختر الصفحة.",
   "qy_budget": "الميزانية بالدولار",
   "qy_by": "مسودة من {who}",

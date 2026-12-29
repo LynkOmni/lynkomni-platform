@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "Ang ginawa ng mga bisita",
   "qy_ac_away": "Pumunta sa ibang website",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "Aling mga salita ang madalas makita pero bihirang i-click?",
   "qy_ask_sub": "Sumasagot mula lang sa sarili mong mga bilang.",
   "qy_ask_visits": "Ilan ang pagbisita ko ngayong buwan?",
+  "qy_ask_write": "Aling pahina ang susunod kong isusulat?",
   "qy_ask_you": "Walang malinaw na katugma. Piliin ang pahina.",
   "qy_budget": "Badyet sa dolyar",
   "qy_by": "Draft ni {who}",

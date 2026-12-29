@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "訪客做了什麼",
   "qy_ac_away": "去了其他網站",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "哪些詞常被看到卻很少被點擊？",
   "qy_ask_sub": "僅根據您自己的數據回答。",
   "qy_ask_visits": "這個月我有多少次造訪？",
+  "qy_ask_write": "接下來我該寫哪個頁面？",
   "qy_ask_you": "沒有明確的相符項目。請選擇頁面。",
   "qy_budget": "預算（美元）",
   "qy_by": "{who} 的草稿",

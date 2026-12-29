@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "Was Besucher getan haben",
   "qy_ac_away": "Zu einer anderen Website gegangen",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "Welche Wörter werden oft gesehen, aber selten angeklickt?",
   "qy_ask_sub": "Antwortet nur aus Ihren eigenen Zahlen.",
   "qy_ask_visits": "Wie viele Besuche hatte ich diesen Monat?",
+  "qy_ask_write": "Welche Seite soll ich als Nächstes schreiben?",
   "qy_ask_you": "Keine klare Übereinstimmung. Bitte wählen Sie eine Seite.",
   "qy_budget": "Budget in Dollar",
   "qy_by": "Entworfen von {who}",

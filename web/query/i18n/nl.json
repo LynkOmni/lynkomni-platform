@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "Wat bezoekers deden",
   "qy_ac_away": "Gingen naar een andere website",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "Welke woorden worden vaak gezien maar zelden aangeklikt?",
   "qy_ask_sub": "Antwoordt alleen uit uw eigen cijfers.",
   "qy_ask_visits": "Hoeveel bezoeken had ik deze maand?",
+  "qy_ask_write": "Welke pagina zal ik hierna schrijven?",
   "qy_ask_you": "Geen duidelijke overeenkomst. Kies een pagina.",
   "qy_budget": "Budget in dollars",
   "qy_by": "Opgesteld door {who}",

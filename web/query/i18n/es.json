@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "Qué hicieron los visitantes",
   "qy_ac_away": "Fueron a otro sitio web",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "¿Qué palabras se ven a menudo pero se pulsan poco?",
   "qy_ask_sub": "Responde solo con sus propias cifras.",
   "qy_ask_visits": "¿Cuántas visitas tuve este mes?",
+  "qy_ask_write": "¿Qué página escribo a continuación?",
   "qy_ask_you": "Sin coincidencia clara. Elija una página.",
   "qy_budget": "Presupuesto en dólares",
   "qy_by": "Preparado por {who}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "방문자가 한 일",
   "qy_ac_away": "다른 웹사이트로 이동함",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "자주 보이지만 거의 클릭되지 않는 단어는?",
   "qy_ask_sub": "내 실제 수치로만 답합니다.",
   "qy_ask_visits": "이번 달 방문은 몇 번인가요?",
+  "qy_ask_write": "다음에 어떤 페이지를 쓰면 좋을까요?",
   "qy_ask_you": "뚜렷이 맞는 페이지가 없습니다. 페이지를 선택하세요.",
   "qy_budget": "예산(달러)",
   "qy_by": "{who}의 초안",

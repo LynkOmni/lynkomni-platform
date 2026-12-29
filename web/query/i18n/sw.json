@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "Walichofanya wageni",
   "qy_ac_away": "Walienda tovuti nyingine",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "Maneno gani huonekana mara nyingi lakini hubofywa mara chache?",
   "qy_ask_sub": "Hujibu kutokana na takwimu zako mwenyewe tu.",
   "qy_ask_visits": "Nilipata ziara ngapi mwezi huu?",
+  "qy_ask_write": "Niandike ukurasa gani unaofuata?",
   "qy_ask_you": "Hakuna unaolingana wazi. Chagua ukurasa.",
   "qy_budget": "Bajeti kwa dola",
   "qy_by": "Rasimu ya {who}",

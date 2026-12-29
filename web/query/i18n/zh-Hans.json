@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "访客做了什么",
   "qy_ac_away": "去了其他网站",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "哪些词常被看到却很少被点击？",
   "qy_ask_sub": "仅根据您自己的数据回答。",
   "qy_ask_visits": "这个月我有多少次访问？",
+  "qy_ask_write": "接下来我该写哪个页面？",
   "qy_ask_you": "没有明确的匹配。请选择页面。",
   "qy_budget": "预算（美元）",
   "qy_by": "{who} 的草稿",

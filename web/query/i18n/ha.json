@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "Abin da baƙi suka yi",
   "qy_ac_away": "Sun tafi wani gidan yanar gizo",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "Waɗanne kalmomi ake gani sosai amma ba a cika dannawa ba?",
   "qy_ask_sub": "Yana amsawa daga alkalumanka kaɗai.",
   "qy_ask_visits": "Ziyara nawa na samu a wannan wata?",
+  "qy_ask_write": "Wane shafi zan rubuta na gaba?",
   "qy_ask_you": "Babu wanda ya dace a fili. Zaɓi shafin.",
   "qy_budget": "Kasafin kuɗi a dala",
   "qy_by": "Daftarin {who}",

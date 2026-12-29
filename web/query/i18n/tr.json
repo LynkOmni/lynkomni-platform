@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "Ziyaretçiler ne yaptı",
   "qy_ac_away": "Başka bir siteye gitti",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "Hangi kelimeler sık görülüyor ama az tıklanıyor?",
   "qy_ask_sub": "Yalnızca kendi sayılarınızdan yanıt verir.",
   "qy_ask_visits": "Bu ay kaç ziyaret aldım?",
+  "qy_ask_write": "Sırada hangi sayfayı yazmalıyım?",
   "qy_ask_you": "Net bir eşleşme yok. Sayfayı seçin.",
   "qy_budget": "Dolar olarak bütçe",
   "qy_by": "Taslağı yazan: {who}",

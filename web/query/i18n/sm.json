@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "31e98526e6363d8d5e53cff22161ccbfa5ecbbca4675da8f6f229fde20380b41",
+ "source_sha256": "c194894bdd497c9e7a3a1ab3090346deb839a390536bd90ac38bd5ed7876ba2a",
  "texts": {
   "qy_ac": "Mea na fai e tagata asiasi",
   "qy_ac_away": "Na alu i se isi upega tafailagi",
@@ -76,6 +76,7 @@
   "qy_ask_seldom": "O fea upu e masani ona vaaia ae seasea kilikiina?",
   "qy_ask_sub": "E tali mai naʻo au lava numera.",
   "qy_ask_visits": "E fia aʻu asiasiga i lenei masina?",
+  "qy_ask_write": "O le fea itulau e tatau ona ou tusia e sosoʻo ai?",
   "qy_ask_you": "E leai se mea e fetaui lelei. Filifili le itulau.",
   "qy_budget": "Paketi i tala Amerika",
   "qy_by": "Tusitusiga muamua a {who}",
