@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { rqDay, rqSold, rqTop, rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
+import { rqDay, rqSold, rqGain, rqThan, rqTop, rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
 import type { RqRecord } from "../src/rianrecords.js";
 
 const root = new URL("../../../", import.meta.url), read = (p: string): any => JSON.parse(readFileSync(new URL(p, root), "utf8"));
@@ -13,6 +13,8 @@ test("both languages of the finder agree on every shared case", () => {
   const v = read("contract/vectors/rian-records.v1.json"); let n = 0;
   for (const c of v.cases) for (const [q, want] of c.asked) { assert.deepEqual(rqFind(q, words(c.lang), v.records as RqRecord[]), want, `${c.lang}: ${q}`); n++; }
   for (const [q, want] of v.asked_waits) assert.deepEqual(rqFind(q, words("en"), v.waits as RqRecord[]), want, q);
+  for (const [l, q, want] of v.gain) assert.deepEqual(rqGain(q, words(l), "2026-12-26"), want, q);
+  for (const [l, q, want] of v.than) assert.deepEqual(rqThan(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.top) assert.deepEqual(rqTop(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.sold) assert.deepEqual(rqSold(q, words(l), "2026-12-26", v.records.filter((r: string[]) => r[0] === "item").map((r: string[]) => [r[1], r[2]])), want, q);
   for (const [l, q, want] of v.days) assert.deepEqual(rqDay(q, words(l), "2026-12-26"), want, q);
@@ -39,6 +41,10 @@ test("the sales of a day come from the books, for the owner and a manager only",
   assert.deepEqual(rqTell("How much did we sell last week?", { ...rows, sales: [{ day: "2026-12-14", amount: 5, currency: "RWF" }, { day: "2026-12-20", amount: 6, currency: "RWF" }, ...rows.sales] }, c), { q: "Sales · 2026-12-14 – 2026-12-20", a: "RWF 11\nUSD 0" }); assert.equal(rqTell("sales last month", rows, c), null);
   const box = { ...rows, items: [{ id: "a", name: "Rice 5 kg", on_hand: 0, coming: 0 }, { id: "b", name: "Rice 25 kg", on_hand: 0, coming: 0 }], sold: [{ item: "a", day: "2026-12-15", quantity: 2500 }, { item: "a", day: "2026-12-20", quantity: 1000 }, { item: "b", day: "2026-12-21", quantity: 9000 }] } as unknown as Parameters<typeof rqTell>[1];
   assert.deepEqual(rqTell("How much rice 5 kg did we sell last week?", box, c), { q: "Rice 5 kg · Sales · 2026-12-14 – 2026-12-20", a: "3.5" }); assert.deepEqual(rqTell("How much rice did we sell last week?", box, { ...c, role: "stock_staff" }), { q: "Sales · 2026-12-14 – 2026-12-20", a: "Rice 5 kg: 3.5\nRice 25 kg: 0" });
+  const two = { ...rows, sales: [{ day: "2026-11-30", amount: 700, currency: "RWF" }, { day: "2026-12-15", amount: 900, currency: "RWF" }, { day: "2026-12-22", amount: 50, currency: "RWF" }], costs: [{ day: "2026-12-16", amount: 1000, currency: "RWF" }] } as unknown as Parameters<typeof rqTell>[1];
+  assert.deepEqual(rqTell("What profit did we make last week?", two, c), { q: "2026-12-14 – 2026-12-20", a: "Sales: RWF 900\nCosts: RWF 1000\nWhat is left: RWF -100" });
+  assert.equal(rqTell("What profit did we make in November?", two, c), null); assert.equal(rqTell("What profit did we make last week?", { ...two, costs: [] }, c), null); assert.equal(rqTell("What profit did we make last week?", two, { ...c, role: "cashier" }), null);
+  assert.deepEqual(rqTell("Did we sell more than last month?", two, c), { q: "Sales", a: "2026-12-01 – 2026-12-26: RWF 950\n2026-11-01 – 2026-11-30: RWF 700" });
   assert.deepEqual(rqTell("What did we sell most this month?", box, c), { q: "Sales · 2026-12-01 – 2026-12-26", a: "1. Rice 25 kg: 9\n2. Rice 5 kg: 3.5" }); assert.equal(rqTell("best sellers in November", box, c), null);
   assert.equal(rqTell("How much rice did we sell last week?", box, { ...c, role: "cashier" }), null); assert.equal(rqTell("rice sales in November", box, c), null);
   assert.equal(rqTell("How much did we sell yesterday?", rows, { ...c, role: "cashier" }), null); assert.equal(rqTell("sales yesterday", all, c), null);

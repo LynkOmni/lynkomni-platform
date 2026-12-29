@@ -61,6 +61,19 @@ class RianRecords(unittest.TestCase):
         self.assertEqual([None] * 7, [got[q] for q in V.SOLD["en"] if q in ("How much sugar did we sell?", "How much did we sell last week?", "How much did we sell to Contoso last week?", "sugar traders sales last week", "costs of sugar last week", "How much flour did we sell last week?", "sales of 5 last week")])
         self.assertTrue(all(v for q, v in got.items() if q not in V.SOLD["en"]), got)
 
+    def test_profit_and_comparing(self):
+        v = json.loads(V.files()["contract/vectors/rian-records.v1.json"])
+        no = {"How many bread did we make last week?", "How much did we sell last week?", "profit", "profit from Contoso last week", "profit after costs last month",
+              "Did we sell more last month?", "Did we sell more than Contoso last month?", "Are sales this month better than last week?", "Is rice more than sugar?"}
+        for kind in ("gain", "than"):
+            for lang, q, r in v[kind]:
+                self.assertEqual(q not in no, bool(r), (kind, lang, q))
+        for lang in PV.langs():                                              # each language's own word for profit, for each time
+            w = V.words(lang)
+            for x in w["rn_rq_gain"].split(", "):
+                q = f'{x} {w["rn_rq_last_month"].split(", ")[0]}'
+                self.assertEqual({"from": "2026-11-01", "to": "2026-11-30"}, R.gain_asked(q, w, "2026-12-26"), (lang, q))
+
     def test_best_sellers(self):
         got = {q: bool(r) for lang, q, r in json.loads(V.files()["contract/vectors/rian-records.v1.json"])["top"]}
         no = {"best supplier last week", "What did we sell most?", "How much did we sell last week?", "most expensive sales last week"}

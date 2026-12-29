@@ -141,6 +141,66 @@ def day_asked(question, w, today):
     return {k: r[k] for k in ("what", "from", "to")} if r and r["what"] and not r["left"] else None
 
 
+def _plain(question):
+    text = " ".join(unicodedata.normalize("NFC", question[:Z.Z["question_chars"]]).lower().split())
+    return text, Z.words(text)
+
+
+def gain_asked(question, w, today):
+    """"What profit did we make last week?", "How much did we earn yesterday?": {"from", "to"}, or None. The sales, the costs and what is left then stand side by side, because
+    people mean one or the other."""
+    r = _asked(question, w, today)
+    if not r:
+        return None
+    said = _plain(question)[1]
+    gain, made = (Z.words(unicodedata.normalize("NFC", w[k])) for k in ("rn_rq_gain", "rn_rq_made"))
+    like = lambda ys: {x for x in said if any(P._like(x, y) for y in ys)}  # noqa: E731
+    asks, ok = like(gain) | like(made), like(gain + made)
+    beside = P._beside(said, ok)
+    return {"from": r["from"], "to": r["to"]} if asks and all(x in ok or x in beside for x in r["left"]) else None
+
+
+_UNITS = {"yesterday": "day", "today": "day", "this_week": "week", "last_week": "week", "this_month": "month", "last_month": "month"}
+
+
+def than_asked(question, w, today):
+    """"Did we sell more than last month?", "costs this week compared to last week": {"what", "spans": [[from, to] three times, the newest first]}, or None. Whatever the two times were, the
+    present one, the one before and the one before that stand there with their days, so the person compares what was meant; LynkOmni says no yes or no."""
+    text, said = _plain(question)
+    than = [Z.words(unicodedata.normalize("NFC", p)) for p in w["rn_rq_than"].split(", ")]
+    than = [p for p in than if p and any(said[i:i + len(p)] == p for i in range(len(said)))]
+    if not than:
+        return None
+    times = sorted(((k, Z.words(p)) for k in _TIMES for p in w["rn_rq_" + k].split(", ")), key=lambda x: -len(x[1]))
+    used, units = set(), set()
+    for k, ws in times:                                                       # the longer phrase first: a shorter one inside it says nothing more
+        if ws and all(x in said for x in ws) and not set(ws) <= used:
+            used |= set(ws)
+            units.add(_UNITS[k])
+    if len(units) != 1:
+        return None
+    unit, small = units.pop(), Z.words(w["rn_rq_small"] + " " + w["rn_rq_did"])
+    own = {k: [x for x in Z.words(w[f"rn_rq_{n}"]) if x not in small] for k, n in (("sales", "sold"), ("costs", "costs"))}
+    rest = [x for x in said if x not in used and x not in {y for p in than for y in p}]
+    what = [k for k in ("sales", "costs") if any(P._like(x, y) for x in rest for y in own[k])]
+    ok = used | {y for p in than for y in p} | {x for x in rest if any(P._like(x, y) for y in small + own["sales"] + own["costs"])}
+    beside = P._beside(said, ok)
+    if len(what) != 1 or any(x not in ok and x not in beside and (len(x) > 1 or Z._number(x)) for x in rest):
+        return None
+    now, one = datetime.date.fromisoformat(today), datetime.timedelta(days=1)
+    if unit == "day":
+        spans = [(now - n * one,) * 2 for n in range(3)]
+    elif unit == "week":
+        week = now - now.weekday() * one
+        spans = [(week, now)] + [(week - 7 * n * one, week - (7 * n - 6) * one) for n in (1, 2)]
+    else:
+        spans = [(now.replace(day=1), now)]
+        for _ in range(2):
+            end = spans[-1][0] - one
+            spans.append((end.replace(day=1), end))
+    return {"what": what[0], "spans": [[a.isoformat(), b.isoformat()] for a, b in spans]}
+
+
 def top_asked(question, w, today):
     """"What did we sell most last week?", "best selling products this month": {"from", "to"}, or None. A word such as most must stand there, and nothing but words for goods beside it."""
     r = _asked(question, w, today)

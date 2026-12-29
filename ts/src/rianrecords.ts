@@ -88,6 +88,24 @@ function rqAsked(question: string, t: T, today: string): { what: "sales" | "cost
 }
 /** The same, only when nothing else is said. */
 export function rqDay(question: string, t: T, today: string): { what: "sales" | "costs"; from: string; to: string } | null { const r = rqAsked(question, t, today); return r?.what && !r.left.length ? { what: r.what, from: r.from, to: r.to } : null; }
+/** "What profit did we make last week?", "How much did we earn yesterday?", or null. The sales, the costs and what is left then stand side by side, because people mean one or the other. */
+export function rqGain(question: string, t: T, today: string): { from: string; to: string } | null {
+  const r = rqAsked(question, t, today); if (!r) return null; const said = rzWords(rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join(""))), own = rzWords(`${t("rn_rq_gain")} ${t("rn_rq_made")}`.normalize("NFC"));
+  const ok = new Set(said.filter((x) => own.some((y) => rpLike(x, y)))), beside = rpBeside(said, ok); return ok.size && r.left.every((x) => ok.has(x) || beside.has(x)) ? { from: r.from, to: r.to } : null;
+}
+/** "Did we sell more than last month?", "costs this week compared to last week", or null. Whatever the two times were, the present one, the one before and the one before that stand there
+ *  with their days, so the person compares what was meant; LynkOmni says no yes or no. */
+export function rqThan(question: string, t: T, today: string): { what: "sales" | "costs"; spans: [string, string][] } | null {
+  const said = rzWords(rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join(""))), than = t("rn_rq_than").split(", ").map((p) => rzWords(p.normalize("NFC"))).filter((p) => p.length > 0 && said.some((_, i) => p.every((x, k) => said[i + k] === x))); if (!than.length) return null;
+  const phrases: Record<(typeof RQ_TIMES)[number], [string, "day" | "week" | "month"]> = { yesterday: [t("rn_rq_yesterday"), "day"], today: [t("rn_rq_today"), "day"], this_week: [t("rn_rq_this_week"), "week"], last_week: [t("rn_rq_last_week"), "week"], this_month: [t("rn_rq_this_month"), "month"], last_month: [t("rn_rq_last_month"), "month"] };
+  const used = new Set<string>(), units = new Set<string>();
+  for (const { unit, ws } of RQ_TIMES.flatMap((k) => phrases[k][0].split(", ").map((p) => ({ unit: phrases[k][1], ws: rzWords(p) }))).sort((a, b) => b.ws.length - a.ws.length)) if (ws.length && ws.every((x) => said.includes(x)) && !ws.every((x) => used.has(x))) { ws.forEach((x) => used.add(x)); units.add(unit); }   // a shorter phrase inside a longer one says nothing more
+  if (units.size !== 1) return null; const unit = [...units][0]!, small = rzWords(`${t("rn_rq_small")} ${t("rn_rq_did")}`), tell = (x: string): string[] => rzWords(x).filter((y) => !small.includes(y)), own = { sales: tell(t("rn_rq_sold")), costs: tell(t("rn_rq_costs")) }, more = new Set(than.flat());
+  const rest = said.filter((x) => !used.has(x) && !more.has(x)), what = (["sales", "costs"] as const).filter((k) => rest.some((x) => own[k].some((y) => rpLike(x, y)))), known = [...small, ...own.sales, ...own.costs], ok = new Set([...used, ...more, ...rest.filter((x) => known.some((y) => rpLike(x, y)))]), beside = rpBeside(said, ok);
+  if (what.length !== 1 || rest.some((x) => !ok.has(x) && !beside.has(x) && (rqSize(x) > 1 || RZ_NUMBER.test(x)))) return null;
+  const now = new Date(`${today}T00:00:00Z`), y = now.getUTCFullYear(), m = now.getUTCMonth(), d = now.getUTCDate(), w = d - ((now.getUTCDay() + 6) % 7), at = (a: number, b: number): string => new Date(Date.UTC(y, a, b)).toISOString().slice(0, 10);
+  return { what: what[0]!, spans: [0, 1, 2].map((n): [string, string] => (unit === "day" ? [at(m, d - n), at(m, d - n)] : unit === "week" ? [at(m, w - 7 * n), n ? at(m, w - 7 * n + 6) : today] : [at(m - n, 1), n ? at(m - n + 1, 0) : today])) };
+}
 /** "What did we sell most last week?", "best selling products this month", or null. A word such as most must stand there, and nothing but words for goods beside it. */
 export function rqTop(question: string, t: T, today: string): { from: string; to: string } | null {
   const r = rqAsked(question, t, today); if (!r || r.what === "costs" || !r.left.length) return null;
@@ -105,7 +123,18 @@ export function rqSold(question: string, t: T, today: string, items: readonly (r
 export interface RqCtx { t: T; money: (minor: number, currency: string) => string; count: (n: number) => string; day: (iso: string) => string; today: string; canRead: readonly string[]; role: string }
 /** The answer in the reader's own language, or null. A cost is never told, and what is in dispute or on a payment plan is counted apart. */
 export function rqTell(question: string, all: RkRecords, c: RqCtx): { q: string; a: string } | null {
-  const t = c.t, may = (x: string): boolean => c.canRead.includes(x), span = (a: { from: string; to: string }): string => (a.from === a.to ? c.day(a.from) : `${c.day(a.from)} – ${c.day(a.to)}`), asked = rqDay(question, t, c.today);
+  const t = c.t, may = (x: string): boolean => c.canRead.includes(x), span = (a: { from: string; to: string }): string => (a.from === a.to ? c.day(a.from) : `${c.day(a.from)} – ${c.day(a.to)}`), owner = (RQ_OWNER as readonly string[]).includes(c.role);
+  const added = (rows: readonly { day: string; amount: number; currency: string }[], a: { from: string; to: string }): Map<string, number> => { const m = new Map<string, number>(); for (const r of rows) m.set(r.currency, (m.get(r.currency) ?? 0) + (r.day >= a.from && r.day <= a.to ? r.amount : 0)); return m; };
+  const than = owner ? rqThan(question, t, c.today) : null, gain = owner && !than ? rqGain(question, t, c.today) : null, asked = than || gain ? null : rqDay(question, t, c.today);
+  if (than) {   // two or three times side by side; a time before the records begin is not there, and never a zero
+    const rows = all[than.what] ?? [], spans = than.spans.filter(([, to]) => rows.some((r) => r.day <= to)); if (!may(than.what) || spans.length < 2) return null;
+    return { q: t(than.what === "sales" ? "rn_tk_sales" : "rn_tk_costs"), a: spans.map(([from, to]) => `${span({ from, to })}: ${[...added(rows, { from, to })].map(([cur, n]) => c.money(n, cur)).join(" · ")}`).join("\n") };
+  }
+  if (gain) {   // never a profit when a side of it is missing
+    const sales = all.sales ?? [], costs = all.costs ?? []; if (!may("sales") || !may("costs") || ![sales, costs].every((x) => x.some((r) => r.day <= gain.to))) return null;
+    const a = added(sales, gain), b = added(costs, gain), curs = [...new Set([...a.keys(), ...b.keys()])], line = (k: string, n: (cur: string) => number): string => `${k}: ${curs.map((cur) => c.money(n(cur), cur)).join(" · ")}`;
+    return { q: span(gain), a: [line(t("rn_tk_sales"), (x) => a.get(x) ?? 0), line(t("rn_tk_costs"), (x) => b.get(x) ?? 0), line(t("rn_tk_left"), (x) => (a.get(x) ?? 0) - (b.get(x) ?? 0))].join("\n") };
+  }
   if (asked) {
     const rows = all[asked.what] ?? []; if (!rows.length || !may(asked.what) || !(RQ_OWNER as readonly string[]).includes(c.role) || rows.every((r) => r.day > asked.to)) return null;   // nothing that far back: that is not a zero
     const sums = new Map<string, number>(); for (const r of rows) sums.set(r.currency, (sums.get(r.currency) ?? 0) + (r.day >= asked.from && r.day <= asked.to ? r.amount : 0));

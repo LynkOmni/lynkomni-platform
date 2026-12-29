@@ -388,5 +388,7 @@
  "rn_rq_this_month": "month so far, this month",
  "rn_rq_last_month": "last month, past month, previous month",
  "rn_rq_top": "most, best, top, popular, bestseller",
- "rn_rq_goods": "which, product, products, item, items, selling, seller, sellers, goods"
+ "rn_rq_goods": "which, product, products, item, items, selling, seller, sellers, goods",
+ "rn_rq_made": "make, made, earn, earned, making",
+ "rn_rq_than": "more than, less than, better than, worse than, compared to, compared with, versus, vs"
 }

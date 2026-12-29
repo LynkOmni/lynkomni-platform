@@ -33,6 +33,12 @@ TOP = {"en": ["What did we sell most last week?", "best selling products this mo
        "de": ["Was haben wir letzte Woche am meisten verkauft?", "Welche Produkte haben wir gestern am besten verkauft?"], "zh-Hans": ["上周卖得最多的商品"], "ja": ["先週一番売れた商品は？"], "ko": ["지난주에 가장 많이 팔린 상품"], "sw": ["Bidhaa gani tuliuza zaidi wiki iliyopita?"], "ar": ["ما أكثر المنتجات مبيعًا الأسبوع الماضي؟"], "ru": ["Что мы больше всего продали на прошлой неделе?"], "id": ["Produk terlaris penjualan minggu lalu"]}
 
 
+GAIN = {"en": ["What profit did we make last week?", "How much did we earn yesterday?", "profit in November", "How much did we make this month?", "How many bread did we make last week?", "How much did we sell last week?", "profit", "profit from Contoso last week", "profit after costs last month"],
+        "fr": ["Quel bénéfice avons-nous fait la semaine dernière ?"], "de": ["Welchen Gewinn haben wir letzten Monat gemacht?"], "es": ["¿Cuánto ganamos ayer?"], "zh-Hans": ["上个月赚了多少？"], "sw": ["Tulipata faida gani wiki iliyopita?"], "ar": ["كم ربحنا الشهر الماضي؟"], "ja": ["先月の利益は？"], "ru": ["Какая прибыль за прошлый месяц?"]}
+THAN = {"en": ["Did we sell more than last month?", "costs this week compared to last week", "sales today vs yesterday", "Did we sell more last month?", "Did we sell more than Contoso last month?", "Are sales this month better than last week?", "Is rice more than sugar?", "Did we sell less than yesterday?"],
+        "fr": ["Avons-nous vendu plus que le mois dernier ?"], "de": ["Haben wir mehr als letzte Woche verkauft?"], "es": ["¿Vendimos más que el mes pasado?"], "sw": ["Je, tuliuza zaidi ya wiki iliyopita?"], "zh-Hans": ["销售额比上个月多吗？"]}
+
+
 def words(lang):
     w = PV.words(lang)
     return {k: w[k] for k in w if k.startswith(("rn_rq_", "rn_rx_"))}
@@ -45,7 +51,7 @@ def files():
         w = words(lang)
         qs = [q for q, _ in asked] + [w[f"rn_rx_{k}"].replace("{name}", n) for k, (n, _) in OF.items()]
         cases.append({"lang": lang, "asked": [[q, R.find(q, w, RECORDS)] for q in qs]})
-    return {"contract/vectors/rian-records.v1.json": json.dumps({"top": [[l, q, R.top_asked(q, words(l), "2026-12-26")] for l, qs in TOP.items() for q in qs], "sold": [[l, q, R.sold_asked(q, words(l), "2026-12-26", [[i, n] for k, i, n in RECORDS if k == "item"])] for l, qs in SOLD.items() for q in qs], "days": [[l, q, R.day_asked(q, words(l), "2026-12-26")] for l, qs in DAYS.items() for q in qs], "waits": WAITS, "asked_waits": [[q, R.find(q, words("en"), WAITS)] for q, _ in ASKED_WAITS], "records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
+    return {"contract/vectors/rian-records.v1.json": json.dumps({"gain": [[l, q, R.gain_asked(q, words(l), "2026-12-26")] for l, qs in GAIN.items() for q in qs], "than": [[l, q, R.than_asked(q, words(l), "2026-12-26")] for l, qs in THAN.items() for q in qs], "top": [[l, q, R.top_asked(q, words(l), "2026-12-26")] for l, qs in TOP.items() for q in qs], "sold": [[l, q, R.sold_asked(q, words(l), "2026-12-26", [[i, n] for k, i, n in RECORDS if k == "item"])] for l, qs in SOLD.items() for q in qs], "days": [[l, q, R.day_asked(q, words(l), "2026-12-26")] for l, qs in DAYS.items() for q in qs], "waits": WAITS, "asked_waits": [[q, R.find(q, words("en"), WAITS)] for q, _ in ASKED_WAITS], "records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
 
 
 if __name__ == "__main__":
