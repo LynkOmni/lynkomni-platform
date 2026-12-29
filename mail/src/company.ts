@@ -3,7 +3,7 @@
 import { Rooms, type Room, type RoomName, type RoomUse } from "./meet.js"; import type { Taken } from "./suits.js";
 import { Checks, type Check, type CheckAsk, type Checker } from "./check.js";
 import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import type { Picture } from "./picture.js";
-import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
+import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
 import type { Turn } from "./turn.js"; import { Cases, type Case, type CaseAsk, type Hunt, type Span } from "./cases.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
 import { pushOk, type PushTo, type Ringer } from "./push.js";
@@ -53,7 +53,7 @@ const SHAPE = [[
 ], [
   "ALTER TABLE access ADD COLUMN until INTEGER", "ALTER TABLE access ADD COLUMN by_person TEXT NOT NULL DEFAULT ''", "CREATE INDEX access_until ON access (until) WHERE until IS NOT NULL",
   "CREATE TABLE hands (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL, to_person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER, note TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0)",
-], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"], STOP_STEP, WORK_STEP, SIGN_STEP, SHIELD_STEP, LOOK_STEP, LINK_STEP, DOCTOR_STEP];
+], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"], STOP_STEP, WORK_STEP, SIGN_STEP, SHIELD_STEP, LOOK_STEP, LINK_STEP, DOCTOR_STEP, MARK_STEP];
 /** Somebody who helps in another person's mailbox, on that person's word. */
 export interface Helper { person: string; name: string; may: Right; until: number | null }
 /** A mailbox that went from one person to the next, for good or for some days. */
@@ -70,8 +70,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.cases = new Cases(s); this.checks = new Checks(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private marks: Marks; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.marks = new Marks(s); this.cases = new Cases(s); this.checks = new Checks(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -102,6 +102,13 @@ export class Company {
   askHost(host: string, now: number): string { return this.own.askHost(host, this.domains().filter((d) => d.state === "on").map((d) => d.name), now); }
   hostSays(host: string, state: HostState, now: number): void { this.own.hostSays(host, state, now); }
   dropHost(): string { return this.own.dropHost(); }
+  // the logo beside the name in other mail services
+  mark(domain: string): Mark | null { return this.marks.of(domain); }
+  markDraw(domain: string, id: string, file: string | null, look: Shown, now: number): void { this.marks.draw(domain, id, file, this.named() || domain, look, now); }
+  markSeal(domain: string, id: string, paper: Paper, now: number): void { this.marks.seal(domain, id, paper, now); }
+  markUnseal(domain: string, now: number): string { return this.marks.unseal(domain, this.named() || domain, now); }
+  markDrop(domain: string): string { return this.marks.drop(domain); }
+  marksEnding(now: number): { domain: string; until: number }[] { return this.marks.ending(now); }
   hostBelow(domain: string): string { return this.own.below(domain); }
   dropDomain(name: string): void { const d = asciiDomain(name); need(!this.s.all<{ address: string }>("SELECT address FROM addresses").some((r) => domainOf(r.address) === d), "domain_used", d); this.s.run("DELETE FROM domains WHERE name = ?", d); this.signs.gone("domain", d); this.names.forget(d); this.doctor.forget(d); }
   domains(): { name: string; branch: string; catch_all: string | null; state: string; proof: string }[] { return this.s.all("SELECT name, branch, catch_all, state, proof FROM domains ORDER BY name"); }
@@ -473,7 +480,7 @@ export class Company {
 /** Which company a domain belongs to. For the shared domain of free addresses, which company one address belongs to. */
 export class Registry {
   constructor(private s: Sql) {
-    shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"], ["CREATE TABLE hosts (host TEXT PRIMARY KEY, company TEXT NOT NULL UNIQUE)"]]);
+    shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"], ["CREATE TABLE hosts (host TEXT PRIMARY KEY, company TEXT NOT NULL UNIQUE)"], ["CREATE TABLE marks (id TEXT PRIMARY KEY, company TEXT NOT NULL, domain TEXT NOT NULL)"]]);
   }
   take(domain: string, company: string): void {
     const d = asciiDomain(domain); need(d.includes("."), "domain_wrong", domain);
@@ -486,6 +493,10 @@ export class Registry {
   takeHost(host: string, company: string): void { const r = one<{ company: string }>(this.s, "SELECT company FROM hosts WHERE host = ?", host); need(!r || r.company === company, "host_taken", host); this.s.run("DELETE FROM hosts WHERE company = ?", company); this.s.run("INSERT INTO hosts (host, company) VALUES (?, ?)", host, company); }
   hostOf(host: string): string | null { return one<{ company: string }>(this.s, "SELECT company FROM hosts WHERE host = ?", host)?.company ?? null; }
   dropHost(host: string): void { this.s.run("DELETE FROM hosts WHERE host = ?", host); }
+  /** The files of a logo: their address says nothing about whose they are. */
+  putMark(id: string, company: string, domain: string): void { this.s.run("INSERT OR IGNORE INTO marks (id, company, domain) VALUES (?, ?, ?)", id, company, domain); }
+  markAt(id: string): { company: string; domain: string } | null { return one<{ company: string; domain: string }>(this.s, "SELECT company, domain FROM marks WHERE id = ?", id) ?? null; }
+  dropMark(id: string): void { this.s.run("DELETE FROM marks WHERE id = ?", id); }
   linkAt(id: string): string | null { return one<{ place: string }>(this.s, "SELECT place FROM links WHERE id = ?", id)?.place ?? null; }
   share(domain: string): void { this.s.run("INSERT INTO domains (name, shared) VALUES (?, 1)", asciiDomain(domain)); }
   takeAddress(address: string, company: string): void { const a = plain(address); need(one(this.s, "SELECT 1 FROM domains WHERE name = ? AND shared = 1", domainOf(a)), "domain_unknown", domainOf(a)); need(this.s.run("INSERT OR IGNORE INTO shared_addresses (address, company) VALUES (?, ?)", a, company) === 1, "address_taken", a); }

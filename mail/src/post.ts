@@ -116,7 +116,9 @@ export class PostRoom {
   /** A daily report about who sends in the name of one of our domains. It counts only from a service whose own name is proven, and only for a domain that is here. */
   private async reported(m: Incoming): Promise<void> {
     if (m.proof.dmarc !== "pass") return; const org = domainOf(m.from) || ""; for (const r of await reportsIn(m.raw)) {
-      const c = await this.w.registry().companyOf(`postmaster@${r.domain}`); if (!c || this.w.has && !await this.w.has(c, "name_protection")) continue; const co = this.w.company(c), got = await co.nameReport(org, r, m.at); if (!got.tell) continue;
+      const c = await this.w.registry().companyOf(`postmaster@${r.domain}`); if (!c || this.w.has && !await this.w.has(c, "name_protection")) continue; const co = this.w.company(c), got = await co.nameReport(org, r, m.at);
+      if (got.fresh) for (const e of await co.marksEnding(m.at)) for (const a of await co.admins()) for (const id of (await co.ownBoxes(a.person)).slice(0, 1)) await this.tell(c, id, `mark:${e.domain}:${e.until}:${Math.floor(m.at / 86_400_000)}`, `The logo certificate of ${e.domain} ${e.until > m.at ? "ends soon" : "has ended"}`, `${e.until > m.at ? "Until" : "Since"} ${new Date(e.until).toISOString().slice(0, 10)}. Without a new one, Gmail and Apple Mail stop showing your logo beside your emails. Get a new certificate from the company that made it, then choose the file in Company settings, Domains, ${e.domain}, Logo beside your name.`, m.at);
+      if (!got.tell) continue;
       for (const a of await co.admins()) for (const id of (await co.ownBoxes(a.person)).slice(0, 1)) await this.tell(c, id, `name:${r.domain}:${Math.floor(m.at / 86_400_000)}`, `Somebody sends emails as ${r.domain}`, `${got.tell} emails in the name of ${r.domain} came from senders you have not had before, and they could not prove that they belong to you. Open Company settings, Domains, ${r.domain}, Name protection. There you see who they are, and what to press so that other mail services refuse them.`, m.at);
     }
   }

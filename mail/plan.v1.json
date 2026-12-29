@@ -45,7 +45,7 @@
   {"id": "dictation_and_spelling", "group": "Writing and sending", "name": "Dictation and spelling", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "part"},
   {"id": "profile_photo", "group": "Profile photos and signatures", "name": "Profile photo", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "photo_for_outside_people", "group": "Profile photos and signatures", "name": "Photo for outside people", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
-  {"id": "company_logo_beside_the_name", "group": "Profile photos and signatures", "name": "Company logo beside the name", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "to_build"},
+  {"id": "company_logo_beside_the_name", "group": "Profile photos and signatures", "name": "Company logo beside the name", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "every_signature_format", "group": "Profile photos and signatures", "name": "Every signature format", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "size_and_layout", "group": "Profile photos and signatures", "name": "Size and layout", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "separation_line", "group": "Profile photos and signatures", "name": "Separation line", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},

@@ -1,0 +1,12 @@
+/** The logo beside the name in the made-up company. The drawing is read by the same code as on the server; the domain comes right a little more every time somebody looks again. */
+import { drawing } from "../src/drawing.js"; import type { Answer } from "./door.js"; import type { MarkPage } from "./marking.js"; import type { Shows } from "../src/mark.js";
+const DRAWN = `<svg viewBox="0 0 48 48"><path d="M24 4a20 20 0 1 0 0 40 20 20 0 0 0 0-40z" fill="#0b6e6e"/><path d="M14 30V18h4l6 7 6-7h4v12h-4v-6l-6 7-6-7v6z" fill="#fff"/></svg>`;
+export function sampleMark(name: string): (call: string, a: Record<string, unknown>) => Answer {
+  let file = DRAWN, ground = "#ffffff", room = 10, svg = drawing(DRAWN, name, { ground, room }).svg, paper: MarkPage["paper"] = null, looked = 0, stands = "";
+  return (call, a) => {
+    if (call === "run.mark.logo") { if (a["file"]) try { file = new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(atob(String(a["file"])), (c) => c.charCodeAt(0))); } catch { return { error: "mark_wrong", detail: "kind" }; } const g = a["ground"] === undefined ? ground : String(a["ground"]), r = a["room"] === undefined ? room : Number(a["room"]), e = drawing(file, name, { ground: g, room: r }); if (e.wrong.length) return { error: "mark_wrong", detail: e.wrong.join(" ") }; ground = g; room = r; svg = e.svg; }
+    if (call === "run.mark.paper") paper = { until: Date.now() + 364 * 86_400_000, tick: true, maker: "Paper House", ended: false }; if (call === "run.mark.drop") { if (a["what"] === "logo") svg = ""; paper = null; } if (call === "run.mark") looked++;
+    const at = "https:/" + "/mail.example/logo/3kq7r2mzd9", value = svg ? `v=BIMI1; l=${at}.svg;${paper ? ` a=${at}.pem;` : ""}` : ""; if (call === "run.mark" && looked > 2) stands = value; const right = !!svg && stands === value, state = !svg ? "logo" : looked < 2 ? "guard" : !right ? "line" : "yes", or = (x: Shows["state"]): Shows["state"] => state !== "yes" ? state : paper ? "yes" : x, domain = String(a["domain"]);
+    return { v: { domain, name, guard: looked < 2 ? "none" : "quarantine", logo: svg ? { svg, ground, room, sealed: !!paper } : null, paper, line: { name: `default._bimi.${domain}`, value, state: right ? "right" : stands ? "other" : "missing", seen: stands && !right ? [stands] : [] }, shows: [{ who: "open", state: state === "line" && stands.includes(at) ? "yes" : state }, { who: "gmail", state: or("paper") }, { who: "apple", state: or("paper") }, { who: "outlook", state: "never" }] } satisfies MarkPage };
+  };
+}
