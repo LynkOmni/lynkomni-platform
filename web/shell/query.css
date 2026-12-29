@@ -149,3 +149,12 @@
 .qv-logo { inline-size: 64px; }
 .qv-logo .ph-pic { background: transparent; }
 .qv-logo img { object-fit: contain; }
+/* the picture of linking websites: shapes and letters tell what is what, never colour alone */
+.qv-net { inline-size: 100%; max-inline-size: 420px; block-size: auto; aspect-ratio: 1; margin-inline: auto; display: block; }
+.qv-net line { stroke: var(--border-strong); stroke-width: 1; }
+.qv-net line.too { stroke: var(--brand-ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.qv-net :is(circle, rect) { fill: var(--bg-surface); stroke: var(--text-primary); stroke-width: 1.5; }
+.qv-net .own { fill: var(--brand-ink); stroke: var(--brand-ink); }
+.qv-net .rival { stroke: var(--brand-ink); stroke-width: 2.5; }
+.qv-net .bad { stroke-dasharray: 3 2; stroke-width: 2.5; }
+.qv-net text { font: 600 11px var(--font-body); fill: var(--text-primary); text-anchor: middle; }

@@ -26,7 +26,12 @@ test("whoever opens the link sees the report and when it ends, and a plain word 
   w.shown = null; assert.ok(v.draw().includes(W["qy_gs_end"]!)); assert.equal(v.doc("en", "ltr"), null);
 });
 test("word ideas from the own pages, hiding a group and bringing it back", () => {
-  const { v, w } = make(), q = w.live; v.act("go:words"); let h = v.draw(); assert.ok(h.includes("<b>fresh bread in kigali</b>")); v.f["ipfrom"] = w.rivals[0]!.rival; assert.ok(!v.draw().includes("<b>fresh bread in kigali</b>")); v.f["ipfrom"] = "";
+  const { v, w } = make(), q = w.live; v.act("go:words"); let h = v.draw(); assert.ok(h.includes("<b>baked every day</b>")); v.f["ipfrom"] = w.rivals[0]!.rival; assert.ok(!v.draw().includes("<b>baked every day</b>")); v.f["ipfrom"] = "";
   v.act("groupopen:bread"); assert.ok(v.draw().includes("rye bread, rye bread price")); v.act("grouphide:bread"); assert.deepEqual(q.apart(w.site), ["bread"]); h = v.draw(); assert.ok(h.includes('data-qy="groupback:bread"') && !h.includes('data-qy="grouphide:bread"')); assert.deepEqual(q.changes.at(-1)!.data, { site: w.site, term: "bread", on: true });
   v.act("groupback:bread"); assert.deepEqual(q.apart(w.site), []); v.f["finame"] = "mine"; assert.ok(!v.draw().includes('data-qy="tick:bread kigali"'));
+});
+test("an own Bing file without days counts for the day the person names, and stands beside the place in Google", () => {
+  const { v, w } = make(), F = "Keyword,Impressions,Clicks,CTR,Avg. Position\nrye bread,900,40,4.4%,3.1\nbread kigali,500,5,1%,8"; v.act("go:setup"); v.f["hstool"] = "Bing"; v.f["hskind"] = "place"; v.f["hsrows"] = F; v.f["hsday"] = "2099-01-01"; v.act("history"); assert.ok(!w.live.history(w.site).some((h) => h.tool === "Bing"), "no day that has not come");
+  v.f["hsday"] = ""; v.act("history"); const h = w.live.history(w.site).find((x) => x.tool === "Bing")!; assert.deepEqual(h.rows.map((r) => [r.word, r.day, r.value]), [["rye bread", w.today, 31], ["bread kigali", w.today, 80]]);
+  v.act("go:ranks"); assert.ok(v.draw().includes(`Bing\u2069: 3.1 (${w.today})`)); v.act("go:links"); const n = v.draw(); assert.match(n, /<svg class="qv-net"/); assert.ok(!/NaN|undefined/.test(n));
 });

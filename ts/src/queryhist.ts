@@ -40,7 +40,7 @@ const qhHead = (h: string, o: QyDayOrder | null): string | "ask" | null => qyOld
 const qhEmpty = (s: string): boolean => /^(|0|-|–|—|n\/?a|null|> ?\d+|not in top.*)$/i.test(s);
 const qhPlace = (s: string): number | null => { const m = /^(\d{1,3})(?:[.,](\d{1,6}))?$/.exec(s); if (!m) return null; const x = Number(m[1]) * 10 + (m[2] ? qyRound(Number(m[2].slice(0, 3).padEnd(3, "0")), 100) : 0); return x >= 10 && x <= QUERY_REG.history.place_max * 10 ? x : null; };
 
-export function qyReadHistory(from: string | string[][], kind: QyHistKind, order: QyDayOrder | null = null): QyHistRead | null {
+export function qyReadHistory(from: string | string[][], kind: QyHistKind, order: QyDayOrder | null = null, undated: string | null = null): QyHistRead | null {
   const lines = qyLines(from), head = lines?.[0]; if (!lines || !head || lines.length < 2) return null; const rows = lines.slice(1), look = rows.slice(0, 500), col = (i: number): string[] => look.map((r) => (r.cells[i] ?? "").trim()).filter(Boolean), H = head.cells;
   // an order seen in one day of the file ("25/12/2025") holds for all of its days
   const all = [...H, ...rows.flatMap((r) => r.cells)].map((c) => /^\s*(\d{1,2})[-/.](\d{1,2})[-/.]\d{4}(?: .*)?$/.exec(asciiDigits(c))).filter((m) => m !== null), sure = order ?? (all.some((m) => +m[1]! > 12) ? "dmy" : all.some((m) => +m[2]! > 12) ? "mdy" : null);
@@ -48,11 +48,11 @@ export function qyReadHistory(from: string | string[][], kind: QyHistKind, order
   let word = H.findIndex((h) => /^(keyword|query|search term|word|phrase|top quer)/i.test(h.trim())), most = 0;
   if (word < 0) H.forEach((_, i) => { if (i === dayCol || days[i] !== null) return; const n = new Set(col(i).filter((x) => qfNumber(asciiDigits(x)) === null && qhPlace(asciiDigits(x)) === null && qyFault(x) === null)).size; if (n > most) { most = n; word = i; } });
   const land = H.findIndex((h, i) => i !== word && /country|region|location|database/i.test(h) && col(i).every((x) => /^[a-z]{2}$/i.test(x))); if (word < 0) return null;
-  let value = -1; if (!wide.length) { if (dayCol < 0) return null; const named = kind === "place" ? /position|rank|place/i : /search|volume|demand/i, ok = (i: number): boolean => i !== word && i !== dayCol && i !== land && col(i).some((x) => (kind === "place" ? qhPlace(asciiDigits(x)) : qfNumber(asciiDigits(x))) !== null); value = H.findIndex((h, i) => named.test(h) && ok(i)); if (value < 0) value = H.findIndex((_, i) => ok(i)); if (value < 0) return null; }
+  let value = -1; if (!wide.length) { if (dayCol < 0 && !undated) return null; const named = kind === "place" ? /position|rank|place/i : /search|volume|demand/i, ok = (i: number): boolean => i !== word && i !== dayCol && i !== land && col(i).some((x) => (kind === "place" ? qhPlace(asciiDigits(x)) : qfNumber(asciiDigits(x))) !== null); value = H.findIndex((h, i) => named.test(h) && ok(i)); if (value < 0 && dayCol >= 0) value = H.findIndex((_, i) => ok(i)); if (value < 0) return null; }
   const M = new Map<string, number>(), R: QyHistRead = { ask: false, rows: [], repeats: 0, empty: 0, out: [], first: null, last: null }; let room: number = QUERY_REG.history.rows_max;
   for (const r of rows) {
     const w = r.cells[word] ?? "", f = qyFault(w), country = land < 0 ? "" : (r.cells[land] ?? "").trim().toUpperCase(); if (f) { R.out.push({ at: r.at, why: f }); continue; }
-    for (const { d, v } of wide.length ? wide.map((x) => ({ d: x.d, v: r.cells[x.i] ?? "" })) : [{ d: qyOldDay(r.cells[dayCol] ?? "", sure), v: r.cells[value] ?? "" }]) {
+    for (const { d, v } of wide.length ? wide.map((x) => ({ d: x.d, v: r.cells[x.i] ?? "" })) : [{ d: dayCol < 0 ? undated : qyOldDay(r.cells[dayCol] ?? "", sure), v: r.cells[value] ?? "" }]) {
       const s = asciiDigits(v).trim(); if (kind === "place" ? qhEmpty(s) : s === "" || s === "-") { R.empty++; continue; } if (d === "ask") { R.ask = true; continue; } if (d === null) { R.out.push({ at: r.at, why: "day" }); continue; }
       const n = kind === "place" ? qhPlace(s) : qfNumber(s); if (n === null) { R.out.push({ at: r.at, why: "number" }); continue; } if (room <= 0) { R.out.push({ at: r.at, why: "no_room" }); continue; }
       const k = `${qyNorm(w)}\n${country}\n${d}`, old = M.get(k); if (old !== undefined) { if (old === n) R.repeats++; else R.out.push({ at: r.at, why: "two" }); continue; } M.set(k, n); R.rows.push({ word: qyNorm(w), country, day: d, value: n }); room--;
