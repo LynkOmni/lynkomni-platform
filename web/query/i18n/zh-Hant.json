@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "1439250e72dbc43c4a04aa6c7eb605c9b3044831a4ab7baa4d5d5216525c873a",
+ "source_sha256": "57cceb42ad2fd63616a165f1994528715543c7a51bcfe5d9f363d1d051623e36",
  "texts": {
   "qy_ad_do": "製作廣告草稿",
   "qy_ad_need": "還沒有資料。請在「設定」頁面匯入帶有點擊價格的詞清單，並輸入每 100 次搜尋帶來多少次點擊。",
@@ -646,6 +646,7 @@
   "qy_st_live": "已發布",
   "qy_st_refused": "已拒絕",
   "qy_st_undone": "已復原",
+  "qy_sure": "移除{name}？此操作無法復原。",
   "qy_te": "告訴搜尋引擎有哪些變化",
   "qy_te_how": "在您的網站上放一個名為 {f} 的檔案。其中只有以下內容：",
   "qy_te_is": "已開啟。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3ddfb6e6c482df5bf9975a342c79cacaf21f5aef104ea0bcbf1537badadcbbbb",
+ "source_sha256": "5f6f1b58b5273b0e474110f23d1c472d1b129a7e61b9e28cba4a85e78938e052",
  "texts": {
   "fr_answer": "回答",
   "fr_ask": "質問する",
@@ -474,7 +474,7 @@
   "su_why_row_price": "ゼロより大きい価格を入力してください。",
   "su_why_row_twice": "この品目は一覧に二回あります。",
   "su_why_row_unit": "単位が契約と違います。",
-  "su_why_rows": "一行以上、20,000行以下にしてください。",
+  "su_why_rows": "一行以上、20000行以下にしてください。",
   "su_why_ship_more": "注文した数を超えています。",
   "su_why_staff": "仕入先から届いたものを受け入れられるのは、オーナーか管理者だけです。",
   "su_why_state": "今はこの操作を行えません。",

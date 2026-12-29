@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "1439250e72dbc43c4a04aa6c7eb605c9b3044831a4ab7baa4d5d5216525c873a",
+ "source_sha256": "57cceb42ad2fd63616a165f1994528715543c7a51bcfe5d9f363d1d051623e36",
  "texts": {
   "qy_ad_do": "Yenza uhlaka lwesikhangiso",
   "qy_ad_need": "Akukabi khona idatha. Ekhasini elithi “Ukusetha”, letha uhlu lwamagama olunezintengo zokuchofoza, bese uthayipha ukuthi kungaki ekusesheni okungu-100 okuletha ukuchofoza.",
@@ -646,6 +646,7 @@
   "qy_st_live": "Kushicilelwe",
   "qy_st_refused": "Kwenqatshiwe",
   "qy_st_undone": "Kuhlehlisiwe",
+  "qy_sure": "Susa {name}? Lokhu akubuyiseleki.",
   "qy_te": "Tshela izinjini zosesho okushintshile",
   "qy_te_how": "Faka ifayela elinegama elithi {f} kuwebhusayithi yakho. Kunalokhu kuphela phakathi:",
   "qy_te_is": "Kuvuliwe.",

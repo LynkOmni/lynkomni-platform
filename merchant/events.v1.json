@@ -1562,6 +1562,29 @@
     "outcome"
    ],
    "note": "Somebody looked up a number on a shared screen: found, none, on their own phone, or offline. Never the number."
+  },
+  "SchoolNoteOut": {
+   "written_by": "cloud",
+   "payload": [
+    "note",
+    "kind",
+    "learners"
+   ],
+   "note": "LynkSchool: an approved newsletter or notice, or a head's urgent message, is to go out for these learners (references only; never the words or a name). Triggers school-note-to-families."
+  },
+  "SchoolNoteTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "note",
+    "kind",
+    "learner",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkSchool: one guardian the school and a court allow, or a grown learner, was sent a school message or reminded that a question waits for an answer. Never the words, a name, a contact or that a limit exists."
   }
  }
 }

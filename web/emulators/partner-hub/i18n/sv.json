@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "Nycklar tillagda",
   "hub_act_add_provider": "Leverantör tillagd",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "Tryck för att betala på en telefon",
   "hub_slot_tax_filing": "Inlämning av skattedeklarationer",
   "hub_slot_toll_network": "Vägtullsnätverk",
+  "hub_slot_traffic_data": "Trafik i realtid",
   "hub_slot_transport_data": "Statusdata för fartyg och flyg",
   "hub_slot_travel_activities_supplier": "Leverantör av aktiviteter",
   "hub_slot_travel_cover_partner": "Partner för reseskydd",

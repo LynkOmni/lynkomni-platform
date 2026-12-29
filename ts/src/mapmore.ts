@@ -5,7 +5,8 @@
 import { MAP_REG } from "./map.generated.js";
 import { MpHistory } from "./maplive.js";
 import type { LiveMap, MpSpot } from "./maplive.js";
-import { mpFlow, mpNewRoads, mpPass, mpSay, mpUsual } from "./mapwork.js";
+import { mpFlow } from "./maptraffic.js";
+import { mpNewRoads, mpPass, mpSay, mpUsual } from "./mapwork.js";
 import type { MpRide, MpWord } from "./mapwork.js";
 import type { MpNet, MpReportKind } from "./mapnet.js";
 import { mpLengthM } from "./mapgeo.js";

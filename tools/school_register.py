@@ -64,6 +64,42 @@ def problems(r):
         out += [f"the {part} rule says: {w}" for w in words if w not in y[part]["rule"]]
     if not set(y["notices"]["urgent"]) <= set(c["lead"]) or "office" in y["notices"]["approve"] or y["group"]["least"] < 5:
         out.append("a head sends urgent words and approves the others, and a group never sees fewer than five learners")
+    out += [f"the rota rule says: {w}" for w in ("never left out in silence", "did not make it", "both say yes") if w not in r["rota"]["rule"]]
+    if not set(r["rota"]["approve"]) <= set(c["lead"]) or not set(r["rota"]["roles"]) <= roles:
+        out.append("a head approves the rota, and duties are for roles of this register")
+    for part, words in (("log", ("never a charge by itself", "only by somebody who may")), ("away", ("never over a mark",)), ("boarding", ("a head allowed", "never shown as safe")), ("wallet", ("only yes or no", "never refused because of money", "once the provider confirms"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r["life"][part]["rule"]]
+    if not set(r["life"]["boarding"]["allow"]) <= set(c["lead"]) or "office" in r["life"]["wallet"]["undo"]:
+        out.append("a head allows a leave pass, and whoever stands at the counter never takes a sale back")
+    for part, words in (("skills", ("does not teach that subject", "once a teacher said yes")), ("courses", ("in the order they asked",)), ("papers", ("looks and decides", "never called copying by itself")), ("appeals", ("does not teach that work",)),
+                        ("finish", ("did not make it approves",)), ("recite", ("compared with another",)), ("therapy", ("LynkAssist see nothing",)), ("packs", ("never loses them unsaid",))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r["paths"][part]["rule"]]
+    if "teacher" in r["paths"]["therapy"]["write"]:
+        out.append("a teacher never reads the notes of a therapy session")
+    for part, words in (("grants", ("never moves afterwards", "did not write it closes it")), ("sponsors", ("before the family said yes", "never marks, health or family")), ("plan", ("never guessed", "about one teacher or one learner")), ("compare", ("never with a named school", "is not shown"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r["better"][part]["rule"]]
+    if r["better"]["compare"]["least"] < 5:
+        out.append("averages never come from fewer than five schools")
+    w9 = r["wide"]
+    for part, words in (("shifts", ("never moved by itself",)), ("houses", ("never who brought or missed",)), ("leaders", ("a guardian says yes", "never sees marks, health, family or money")),
+                        ("after", ("never ranks a learner or a place", "did not write it")), ("entries", ("number is never kept", "never changes", "never made up")),
+                        ("letters", ("only what the record holds", "never a name", "never refused because of money")), ("teachers", ("never a teacher's name", "moves nobody"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in w9[part]["rule"]]
+    if w9["houses"]["least"] < 5 or "teacher" in w9["entries"]["write"] + w9["letters"]["write"]:
+        out.append("a house with fewer than five learners shows no points, and a teacher writes no exam list and no official letter")
+    p11, groups = r["menu"], r["kinds"]
+    known = set(groups) | {k for l in groups.values() for k in l}
+    out += [f"the menu rule says: {w}" for w in ("Nothing is deleted", "one tap away", "always in the menu", "never change by kind") if w not in p11["rule"]]
+    if not {"sch_health", "sch_gate", "sch_register", "sch_records"} <= set(p11["always"]) or set(p11["always"]) & set(p11["needed_by"]) or any(not v or not set(v) <= known for v in p11["needed_by"].values()) or not set(p11["change"]) <= roles:
+        out.append("each page is always there or needed by known kinds of school, and health, the gate, the register and the records are always there")
+    p10 = r["asking"]
+    out += [f"the questions rule says: {w}" for w in ("only with figures counted", "never guesses", "never says why", "never touches a health note", "only their own classes", "at least five learners") if w not in p10["rule"]]
+    if p10["least"] < 5 or any(not set(q["roles"]) <= roles for q in p10["asks"].values()) or any("teacher" in p10["asks"][q]["roles"] or "office" in p10["asks"][q]["roles"] for q in ("fees_late", "fees_soon")):
+        out.append("an average needs five learners, only roles of this register ask, and a teacher or the office never asks about the school's money")
+    p9 = r["public"]
+    out += [f"the public page rule says: {w}" for w in ("never shows a learner", "did not write the page approves it", "never from the school or from money", "never told who reported", "after five wrong codes") if w not in p9["rule"]]
+    if "teacher" in p9["write"] or not 0 < p9["badge_days"] <= 366 or p9["wrong_codes"] != 5:
+        out.append("the office or a head writes the public page, the badge lasts a year at most and five wrong codes make it wait")
     if r["children"]["no_learner_account_under"] != 18:
         out.append("a learner under 18 has no account of their own")
     return out

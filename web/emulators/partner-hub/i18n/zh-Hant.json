@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "已新增金鑰",
   "hub_act_add_provider": "已新增服務商",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "手機感應付款",
   "hub_slot_tax_filing": "報稅表提交",
   "hub_slot_toll_network": "道路收費網絡",
+  "hub_slot_traffic_data": "即時路況",
   "hub_slot_transport_data": "船舶位置與航班狀態資料",
   "hub_slot_travel_activities_supplier": "活動供應商",
   "hub_slot_travel_cover_partner": "旅行保險合作夥伴",

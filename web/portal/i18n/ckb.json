@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "3ddfb6e6c482df5bf9975a342c79cacaf21f5aef104ea0bcbf1537badadcbbbb",
+ "source_sha256": "5f6f1b58b5273b0e474110f23d1c472d1b129a7e61b9e28cba4a85e78938e052",
  "texts": {
   "fr_answer": "وەڵام",
   "fr_ask": "بپرسە",
@@ -474,7 +474,7 @@
   "su_why_row_price": "نرخێک لە سەرووی سفر بنووسە.",
   "su_why_row_twice": "ئەم کاڵایە دوو جار لە لیستەکەدایە.",
   "su_why_row_unit": "یەکەکە ئەوەی ڕێککەوتنەکە نییە.",
-  "su_why_rows": "لانیکەم ڕیزێک و زۆرترین 20,000 زیاد بکە.",
+  "su_why_rows": "لانیکەم ڕیزێک و زۆرترین 20000 زیاد بکە.",
   "su_why_ship_more": "ئەمە زیاترە لەوەی داوا کراوە.",
   "su_why_staff": "تەنها خاوەن یان بەڕێوەبەر ئەوەی دابینکەران دەینێرن قبووڵ دەکات.",
   "su_why_state": "ئێستا ئەمە ناکرێت.",

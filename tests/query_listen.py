@@ -40,7 +40,27 @@ class Listen(unittest.TestCase):
         self.open("approve"); first = self.pg.locator('#screen [data-qy^="yes:"]').first; first.focus(); self.pg.keyboard.press("Enter"); self.pg.wait_for_timeout(100); self.assertTrue(self.said(), "a fix was approved, and nobody heard it"); self.assertNotEqual(self.pg.evaluate("document.activeElement.tagName"), "BODY")
         self.pg.locator('#screen .qv-nav [data-qy="go:words"]').focus(); self.pg.keyboard.press("Enter"); self.pg.wait_for_timeout(100); self.assertEqual(self.focus(), "go:words"); self.assertEqual(self.said(), self.pg.inner_text('#screen .qv-nav [aria-current]').strip())
         fold = self.pg.locator('#screen details:has([data-qy="clean"]) > summary'); fold.focus(); self.pg.keyboard.press("Enter"); self.pg.wait_for_timeout(100); self.assertTrue(self.pg.is_visible('#screen [data-qy="clean"]'), "a closed card opens with the keys, and stays open when the page is drawn again")
-        self.pg.locator('#screen [data-qy="follow"], #screen [data-qy="clean"]').first.focus(); self.pg.keyboard.press("Enter"); self.pg.wait_for_timeout(100); self.assertIn(self.focus(), ("follow", "clean"))
+        self.pg.fill('#qin-words', 'rye bread'); self.pg.locator('#screen [data-qy="follow"], #screen [data-qy="clean"]').first.focus(); self.pg.keyboard.press("Enter"); self.pg.wait_for_timeout(100); self.assertIn(self.focus(), ("follow", "clean"))
+
+    def test_nothing_goes_out_while_something_is_missing(self):
+        """READY TO SEND (owner 2026-12-29): every button that sends, pressed with its boxes empty."""
+        n = 0
+        for s in ("home", "site", "words_open", "ranks_open", "links", "answers_open", "tools_open", "setup"):
+            self.open(s)
+            for i in self.pg.evaluate("[...document.querySelectorAll('#screen [data-send]')].map(e=>e.id)"):
+                self.open(s)
+                r = self.pg.evaluate("""(i)=>{document.querySelectorAll('#screen details').forEach(d=>d.open=true);const b=document.getElementById(i),f=b.closest('[data-form]'),m=[...f.querySelectorAll('[data-must]')];for(const x of m){x.value='';x.dispatchEvent(new Event('input',{bubbles:true}))}b.click();
+                    return {must:m.length,said:f.querySelectorAll('.sf-note').length,list:!!f.querySelector('.sf-list'),at:document.activeElement===m[0],marked:m.every(x=>x.closest('label').querySelector('.sf-req')),sent:!!document.querySelector('.qv-said')}}""", i)
+                n += 1; self.assertEqual(r, {"must": r["must"], "said": r["must"], "list": True, "at": True, "marked": True, "sent": False}, f"{s} {i}"); self.assertGreater(r["must"], 0)
+        self.assertGreaterEqual(n, 38)
+        self.open("setup"); self.pg.fill("#qin-site", "not an address"); self.pg.click("#qs-site"); self.pg.wait_for_timeout(100)
+        self.assertEqual((self.focus(), self.pg.input_value("#qin-site"), self.pg.locator("#screen .qv-said [data-level=error]").count()), ("qin-site", "not an address", 1), "a wrong address stays typed, and the cursor stands in it")
+
+    def test_what_cannot_be_undone_is_asked_once_more(self):
+        self.open("setup"); self.pg.evaluate("document.querySelectorAll('#screen details').forEach(d=>d.open=true)"); b = '#screen [data-qy="sure:historyout:0"]'
+        n = self.pg.locator('#screen [data-qy^="sure:historyout"]').count(); self.pg.click(b); self.assertIn("cannot be undone", self.pg.inner_text("#screen .qv-sure")); self.assertEqual(self.pg.locator('#screen [data-qy^="sure:historyout"]').count(), n - 1)
+        self.pg.click('#screen .qv-sure [data-qy="sure:"]'); self.assertEqual(self.pg.locator('#screen [data-qy^="sure:historyout"]').count(), n, "No keeps it")
+        self.pg.click(b); self.pg.click('#screen .qv-sure [data-qy="historyout:0"]'); self.pg.wait_for_timeout(100); self.assertEqual(self.pg.locator('#screen [data-qy^="sure:historyout"]').count(), n - 1)
 
     def test_nothing_is_cut_when_letters_are_spread_out(self):
         self.pg.add_style_tag(content=SPREAD)

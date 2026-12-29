@@ -2,6 +2,7 @@
  *  Trails come from the one address map, by the rule of core/breadcrumbs.py (checked by contract/vectors/parts.v1.json): every
  *  address's parent is the nearest shorter address on its host, Storefront trails start at /external, a shop's at its page.
  *  Labels come from the translated menu names through the caller; addresses themselves never change by language. */
+import { takeCopy } from "./copyfield.js";
 import { ADDRESS_HOSTS, STOREFRONT_PREFIX } from "./parts.generated.js";
 import { esc } from "./shell.js";
 import type { T } from "./shell.js";
@@ -73,7 +74,6 @@ export function wireCrumbs(doc: Document): void {
     const tg = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-crumb-more]");
     if (tg) { const was = tg.getAttribute("aria-expanded") === "true"; close(); if (!was) { tg.setAttribute("aria-expanded", "true"); tg.nextElementSibling?.removeAttribute("hidden"); } return; }
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-crumb-copy]"); if (!b) return;
-    try { void navigator.clipboard?.writeText(b.dataset["crumbCopy"] ?? ""); } catch { /* no clipboard here: the address stays visible in the browser */ }
-    b.textContent = b.dataset["copied"] ?? b.textContent;
+    void takeCopy(b.dataset["crumbCopy"] ?? "").then((ok) => { if (ok) b.textContent = b.dataset["copied"] ?? b.textContent; });   // refused: the address stays visible in the browser
   });
 }

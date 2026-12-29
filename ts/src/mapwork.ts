@@ -129,14 +129,6 @@ export function mpUnusual(track: readonly MpSeen[], known: readonly LocPlace[], 
 }
 
 // ---- learned from enough different vehicles
-/** Speeds of a road now. Nothing is said before enough different vehicles passed; each counts once. */
-export function mpFlow(passes: readonly { road: string; vehicle: string; t: number; mms: number }[], road: string, now: number): { mms: number; vehicles: number; age_s: number } | null {
-  const per = new Map<string, { t: number; mms: number }>();
-  for (const p of passes) if (p.road === road && p.t <= now && now - p.t < MAP_REG.learn.speed_window_s && (!per.has(p.vehicle) || per.get(p.vehicle)!.t < p.t)) per.set(p.vehicle, p);
-  if (per.size < MAP_REG.learn.min_vehicles) return null;
-  const s = [...per.values()].map((x) => x.mms).sort((a, b) => a - b);
-  return { mms: s[s.length >> 1]!, vehicles: per.size, age_s: now - Math.max(...[...per.values()].map((x) => x.t)) };
-}
 /** Places enough different vehicles drove over where no road is drawn, joined into lines: a proposal for a person to check. */
 export function mpNewRoads(trips: readonly { vehicle: string; line: readonly LocPlace[] }[], roads: readonly (readonly LocPlace[])[]): { line: LocPlace[]; vehicles: number }[] {
   const cell = 200, seen = new Map<string, { v: Set<string>; lat: number; lon: number; n: number }>(), off = MAP_REG.learn.road_offset_m * 1000;

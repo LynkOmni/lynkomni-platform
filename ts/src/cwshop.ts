@@ -3,6 +3,8 @@
  *  only LynkChat's own engines (ts/src/chatdeal.ts, chatreach.ts, chatteam.ts). Words live in web/office (prefix cw_). */
 import { ChatCards, SharedBaskets, ShopRequests } from "./chatdeal.js";
 import type { DeStock } from "./chatdeal.js";
+import { cqGive, cqWord } from "./chatmesh.js";
+import type { CqMesh } from "./chatmesh.js";
 import { OfflineDesk } from "./chatreach.js";
 import { Branches } from "./chatteam.js";
 import { flushKept, keepValue, keptKeys } from "./storage.js";
@@ -16,7 +18,7 @@ import { CwMore } from "./cwmore.js";
 const CW_SHOPS = ["Lake Shop", "Hill Store"], CW_ASKER = "Aline", CW_ME = "me";
 /** Answers waiting on this device: a kind of unsent typing (register item draft), one sealed record each. */
 const CW_KEPT = `lynk.draft.chat.${CW_ME}.`;
-const CW_SHOP_ACTS = ["askadd", "asksend", "askoffer", "askchoose", "asknew", "item", "more", "less", "basket", "again", "care", "nudge", "offwrite", "offother", "offback", "offsend", "offdrop", "branch", "comes"];
+const CW_SHOP_ACTS = ["askadd", "asksend", "askoffer", "askchoose", "asknew", "item", "more", "less", "basket", "again", "care", "nudge", "offwrite", "offother", "offback", "offnear", "offsend", "offdrop", "branch", "comes"];
 interface CwOrder { id: string; lines: { sku: string; quantity: number; price: number }[]; total: number }
 
 export class CwShop extends CwMore {
@@ -28,6 +30,8 @@ export class CwShop extends CwMore {
     give: (key) => { for (const l of this.taken.get(key) ?? []) { const g = this.goods.get(l.sku); if (g) g.stock += l.quantity; } this.taken.delete(key); },
   };
   baskets = new SharedBaskets(this.shelf); cards = new ChatCards(); orders: CwOrder[] = []; private open_ = ""; private step = 0;
+  /** The practice carrier: a nearby device that takes sealed answers along. The real one is LynkMesh's, in the phone apps. */
+  private near: CqMesh & { has: Set<string> } = { has: new Set<string>(), batch(id) { this.has.add(id); }, state(id) { return this.has.has(id) ? "sent" : null; } };
   desk = new OfflineDesk(); branches = new Branches(); private saving: Promise<void> = Promise.resolve(); private unkept = false;
 
   constructor(c: CwCtx) { super(c); void this.loadDesk(); }
@@ -49,7 +53,7 @@ export class CwShop extends CwMore {
   private deskHtml(): string {
     const D = this.desk, names = this.chats(), who = (id: string): string => cwEsc(names.find(([x]) => x === id)?.[1] ?? "");
     const safe = this.unkept ? noticeHtml(this.t, { level: "warning", text: this.t("cw_not_kept"), how: this.t("cw_not_kept_how") }) : `<p class="note">${cwEsc(this.t("cw_desk_kept"))}</p>`;
-    const wait = D.waiting.length ? this.section("cw_waits_title", `${safe}${this.table(["cc_console", "dp_answer"], D.waiting.map((a) => [who(a.conv), cwEsc(a.text)]))}<div class="acl-acts">${this.btn(`offother:${D.waiting[0]!.conv}`, "cw_colleague_answers")}${this.btn("offback", "cw_back_online", "primary")}</div>`) : "";
+    const wait = D.waiting.length ? this.section("cw_waits_title", `${safe}${this.table(["cc_console", "dp_answer"], D.waiting.map((a) => [who(a.conv), `${cwEsc(a.text)}${cqWord(this.near, a.ref) === "sent" ? `<br><span class="note">${cwEsc(this.t("cw_nb_with"))}</span>` : ""}`]))}<p class="note">${cwEsc(this.t("cw_nb_note"))}</p><div class="acl-acts">${D.waiting.some((a) => cqWord(this.near, a.ref) === "queued") ? this.btn("offnear", "cw_nb_give") : ""}${this.btn(`offother:${D.waiting[0]!.conv}`, "cw_colleague_answers")}${this.btn("offback", "cw_back_online", "primary")}</div>`) : "";
     return `${wait}${D.held.length ? this.section("cw_held_title", this.table(["cc_console", "dp_answer", "of_col_action"], D.held.map((a) => [who(a.conv), cwEsc(a.text), `<span class="acl-acts">${this.btn(`offsend:${a.ref}`, "sd_send_anyway", "link")}${this.btn(`offdrop:${a.ref}`, "gl_delete_record", "link")}</span>`]))) : ""}`;
   }
 
@@ -77,7 +81,7 @@ export class CwShop extends CwMore {
     const rows = [...this.goods].map(([s, g], i) => [cwEsc(s), cwEsc(this.c.money(g.price)), cwEsc(g.stock), cwEsc(inB(s)), `<span class="acl-acts">${this.btn(`more:${i}:customer`, "cw_one_more_c", "link")}${this.btn(`more:${i}:seller`, "cw_one_more_s", "link")}${inB(s) ? this.btn(`less:${i}`, "cw_one_less", "link") : ""}</span>`]);
     const add = `<div class="acl-form">${this.field("good", "of_item", this.t("cw_hint_what"))}${this.field("goodp", "of_price", "4.50", "decimal")}${this.field("goodn", "wh_col_in_stock", "10", "numeric")}</div><div class="acl-acts">${this.btn("item", "ex_add_line", names.length ? "secondary" : "primary")}</div>`;
     const total = b?.lines.length ? `<p><strong>${cwEsc(this.t("of_total"))}: ${cwEsc(this.c.money(b.total))}</strong></p><div class="acl-acts">${this.btn("basket", "cw_agree_basket", "primary")}</div>` : "";
-    const done = this.orders.map((o, i) => [cwEsc(this.things(o.lines)), cwEsc(this.c.money(o.total)), `<span class="acl-acts">${this.btn(`again:${i}`, "cw_again", "link")}${this.btn(`care:${i}:return`, "so_k_return", "link")}${this.btn(`care:${i}:repair`, "fa_mk_repair", "link")}${this.btn(`care:${i}:guarantee`, "cw_guarantee", "link")}${this.btn(`nudge:${i}`, "cw_remind", "link")}</span>`]).reverse();
+    const done = this.orders.map((o, i) => [cwEsc(this.things(o.lines)), cwEsc(this.c.money(o.total)), `<span class="acl-acts">${this.btn(`again:${i}`, "cw_again", "link")}${this.btn(`care:${i}:return`, "so_return", "link")}${this.btn(`care:${i}:repair`, "fa_mk_repair", "link")}${this.btn(`care:${i}:guarantee`, "cw_guarantee", "link")}${this.btn(`nudge:${i}`, "cw_remind", "link")}</span>`]).reverse();
     return `${this.top("cht_basket")}${this.section("cw_new_item", add)}${rows.length ? this.section("of_page_cht_basket", this.table(["of_item", "of_price", "wh_col_in_stock", "of_quantity", "of_col_action"], rows, [1, 2, 3]) + total) : ""}${done.length ? this.section("cw_orders_title", this.table(["bu_k_order", "of_total", "of_col_action"], done, [1])) : ""}`;
   }
 
@@ -123,6 +127,7 @@ export class CwShop extends CwMore {
     else if (k === "offwrite") { const m = text("otext"); if (!m) return no("empty"); const seen = this.c.inbox().of(v).at(-1)?.id; this.desk.write({ ref: `off-${crypto.randomUUID()}`, conv: v, person: CW_ME, text: m, at: now, seen }); f["otext"] = ""; this.said({ ok: true }, "cw_ok_waiting"); void this.saveDesk(); }
     else if (k === "offsend" || k === "offdrop") { if (this.said(this.desk.release(this.c.inbox(), v, k === "offsend", now), k === "offsend" ? "of_state_issued" : "gl_ok_deleted")) void this.saveDesk(); }
     else if (k === "offother") this.said(this.c.inbox().write(v, "colleague", "public", this.t("cw_hint_welcome"), now, true), "cw_colleague_did");
+    else if (k === "offnear") { const n = cqGive(this.desk, this.near); this.note = { ok: true, text: this.t("cw_nb_ok", { n }) }; }
     else if (k === "offback") { const r = OfflineDesk.settle(this.c.inbox(), [this.desk], now); this.note = { ok: true, text: this.t("cw_ok_settled", { n: r.sent, m: r.held }) }; void this.saveDesk(); }
     else if (k === "branch") {
       const n = text("bname"), langs = text("blang").toLowerCase().split(/[\s,]+/).filter((x) => /^[a-z]{2,3}(-[a-z]+)?$/.test(x)), min = (key: string): number => { const m = /^(\d{1,2})(?::?(\d{2}))?$/.exec(text(key)), t = m ? Number(m[1]) * 60 + Number(m[2] ?? 0) : -1; return m && Number(m[2] ?? 0) < 60 && t <= 1440 ? t : -1; }, open = min("bopen"), close = min("bclose");

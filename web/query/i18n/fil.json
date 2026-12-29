@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "1439250e72dbc43c4a04aa6c7eb605c9b3044831a4ab7baa4d5d5216525c873a",
+ "source_sha256": "57cceb42ad2fd63616a165f1994528715543c7a51bcfe5d9f363d1d051623e36",
  "texts": {
   "qy_ad_do": "Gumawa ng draft ng ad",
   "qy_ad_need": "Wala pang data. Sa pahinang “Pag-set up”, magpasok ng listahan ng salita na may presyo ng click, at i-type kung ilan sa 100 paghahanap ang may click.",
@@ -646,6 +646,7 @@
   "qy_st_live": "Nailathala",
   "qy_st_refused": "Tinanggihan",
   "qy_st_undone": "Na-undo",
+  "qy_sure": "Alisin ang {name}? Hindi na ito maibabalik.",
   "qy_te": "Sabihin sa mga search engine ang nagbago",
   "qy_te_how": "Maglagay sa website mo ng file na may pangalang {f}. Ito lang ang laman:",
   "qy_te_is": "Naka-on ito.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "1439250e72dbc43c4a04aa6c7eb605c9b3044831a4ab7baa4d5d5216525c873a",
+ "source_sha256": "57cceb42ad2fd63616a165f1994528715543c7a51bcfe5d9f363d1d051623e36",
  "texts": {
   "qy_ad_do": "Kora inyandiko y'agateganyo y'itangazo",
   "qy_ad_need": "Nta makuru arahari. Ku rupapuro “Gutunganya”, zana urutonde rw'amagambo rufite ibiciro byo gukanda, wandike uko amashakisha 100 azana gukanda kangahe.",
@@ -646,6 +646,7 @@
   "qy_st_live": "Yatangajwe",
   "qy_st_refused": "Yangiwe",
   "qy_st_undone": "Yasubijweho",
+  "qy_sure": "Gukuraho {name}? Ibi ntibisubizwa inyuma.",
   "qy_te": "Bwira imashini zishakisha icyahindutse",
   "qy_te_how": "Shyira ku rubuga rwawe dosiye yitwa {f}. Irimo ibi gusa:",
   "qy_te_is": "Birafunguye.",

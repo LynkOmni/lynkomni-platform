@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "1439250e72dbc43c4a04aa6c7eb605c9b3044831a4ab7baa4d5d5216525c873a",
+ "source_sha256": "57cceb42ad2fd63616a165f1994528715543c7a51bcfe5d9f363d1d051623e36",
  "texts": {
   "qy_ad_do": "Napravi nacrt oglasa",
   "qy_ad_need": "Još nema podataka. Na stranici „Postavljanje” unesite listu riječi s cijenama klikova i upišite koliko od 100 pretraga donosi klik.",
@@ -646,6 +646,7 @@
   "qy_st_live": "Objavljeno",
   "qy_st_refused": "Odbijeno",
   "qy_st_undone": "Poništeno",
+  "qy_sure": "Ukloniti {name}? To se ne može poništiti.",
   "qy_te": "Javite pretraživačima šta se promijenilo",
   "qy_te_how": "Stavite na svoj sajt fajl s imenom {f}. U njemu stoji samo ovo:",
   "qy_te_is": "Uključeno je.",

@@ -47,7 +47,7 @@
   "ac_cards": "Megjegyzendő kártyák",
   "ac_cards_due": "Ma átnézendő kártyák: {n}",
   "ac_cards_rule": "Az ismert kártyák később jönnek vissza. A többi holnap jön vissza.",
-  "ac_cert_code": "Kód ellenőrzése",
+  "ac_cert_code": "Ellenőrző kód",
   "ac_cert_expired": "Lejárt",
   "ac_cert_expiring": "Hamarosan lejár",
   "ac_cert_rule": "A kóddal bárki ellenőrizheti a tanúsítványt. Az eredményeid soha nem látszanak.",

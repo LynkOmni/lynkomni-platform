@@ -6,7 +6,7 @@ import { bkAt, bkDate, bkDay } from "./booklive.js";
 import { noticeHtml } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
 
-export interface MpHost { look: () => BcLook; me: string; by: string; online: () => boolean; now: () => number; zone: () => string; currency: () => string; unit: () => number; code: () => string;
+export interface MpHost { /** A link somebody of the family got, on a real page: the code after the #, a random word of this phone for its one vote, and the public door (services/layout_door.py public). */ family?: { code: string; who: string; ask: (op: "look" | "vote", a: Record<string, unknown>) => Promise<{ ok: boolean } & Record<string, unknown>>; after: () => void }; look: () => BcLook; me: string; by: string; online: () => boolean; now: () => number; zone: () => string; currency: () => string; unit: () => number; code: () => string;
   /** LynkBooking's own search and bookings, for an order of several services. */ find?: () => LiveFind; open?: (svc: string) => boolean; keep?: (id: string, code: string) => void }
 export type MpAsked = { do: "pay"; order: string; amount: number } | { do: "back"; order: string; amount: number } | { do: "mine" } | { do: "ticket"; id: string } | { do: "home" } | /** Another service, or the way to a place. */ { do: "open"; svc: string } | null;
 /** What was asked for and paid; the ticket itself is in the service's own engine. */

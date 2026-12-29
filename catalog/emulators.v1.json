@@ -56,7 +56,8 @@
   "property-home": "LynkProperty on a tenant's or an owner's own phone, in their own account.",
   "help-page": "A business's help page, opened by its customers on their own phone, tablet or computer.",
   "property-homes": "The homes a business has to let, opened by anyone on their own phone.",
-  "query-app": "LynkQuery on a person's own phone, tablet or computer; nothing to connect or count."
+  "query-app": "LynkQuery on a person's own phone, tablet or computer; nothing to connect or count.",
+  "school-page": "A school's own public page, opened by anyone on their own phone."
  },
  "no_panel_services": [
   "lynkacc",

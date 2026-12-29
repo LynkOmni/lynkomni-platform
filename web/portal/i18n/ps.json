@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "3ddfb6e6c482df5bf9975a342c79cacaf21f5aef104ea0bcbf1537badadcbbbb",
+ "source_sha256": "5f6f1b58b5273b0e474110f23d1c472d1b129a7e61b9e28cba4a85e78938e052",
  "texts": {
   "fr_answer": "ځواب",
   "fr_ask": "پوښتنه وکړئ",
@@ -474,7 +474,7 @@
   "su_why_row_price": "له صفر لوړه بیه ولیکئ.",
   "su_why_row_twice": "دا توکی په لړلیک کې دوه ځله دی.",
   "su_why_row_unit": "واحد د تړون واحد نه دی.",
-  "su_why_rows": "لږ تر لږه یوه کرښه، او تر 20,000 زیاتې نه، ورزیاتې کړئ.",
+  "su_why_rows": "لږ تر لږه یوه کرښه، او تر 20000 زیاتې نه، ورزیاتې کړئ.",
   "su_why_ship_more": "دا له فرمایش شوي زیات دي.",
   "su_why_staff": "یوازې مالک یا مدیر هغه مني چې عرضه کوونکي یې لېږي.",
   "su_why_state": "دا اوس نه کېږي.",

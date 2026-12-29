@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "2afc2676ab047ec934a6e5b0962571c53d4fd536075dcab74a9e09a08cbba150",
+ "source_sha256": "cefef9072f676f44f192013d70811f3d36610cff48dab6e00c6a539c46808acc",
  "texts": {
   "rw_add": "Añadir",
   "rw_agree": "Aceptar",
@@ -276,7 +276,7 @@
   "rw_why_over": "El último día ya pasó.",
   "rw_why_own": "Nadie cambia sus propios puntos. Pídaselo a otra persona.",
   "rw_why_percent": "Los puntos adicionales van de 0 a 200%.",
-  "rw_why_points": "Los puntos necesitan un importe mayor que cero y de 1 a 1,000 puntos por él.",
+  "rw_why_points": "Los puntos necesitan un importe mayor que cero y de 1 a 1000 puntos por él.",
   "rw_why_points_first": "Los niveles y las recompensas necesitan puntos. Rellene primero los puntos.",
   "rw_why_pot": "Diga cuántos puntos puede dar la oferta en total.",
   "rw_why_prize": "Elija puntos o una recompensa, no las dos cosas.",

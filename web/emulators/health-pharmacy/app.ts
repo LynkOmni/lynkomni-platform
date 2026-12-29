@@ -20,6 +20,7 @@ import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
+import { LiveMedTodo, MedSandTasks, MedTodoView } from "../../../ts/src/medtodo.js";
 import { LiveMed } from "../../../ts/src/medcare.js";
 import type { MedList, MedOp, MedRole, MedRx } from "../../../ts/src/medcare.js";
 import { LivePharmacy } from "../../../ts/src/medpharm.js";
@@ -33,7 +34,7 @@ import { medDayOk, medEvent } from "../../../ts/src/medreach.js";
 
 
 declare const DATA: Build & { brand: { body: string } };
-type View = "todo" | "pack" | "packed" | "shelf" | "batch" | "book" | "orders" | "arrive" | "recalls" | "questions";
+type View = "todo" | "pack" | "packed" | "shelf" | "batch" | "book" | "orders" | "arrive" | "recalls" | "questions" | "tasks";
 type Msg = { level: "error" | "warning" | "success" | "info"; text: string; how?: string; field?: string } | null;
 const S: PanelState & { view: View; id: string; f: Record<string, string>; read: string[]; ask: boolean; signed: string; two: { who: string; pin: string; wrong: boolean } | null; tick: Record<string, boolean>; printed: string; msg: Msg; ticks: number } =
   { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "todo", id: "", f: {}, read: [], ask: false, signed: "", two: null, tick: {}, printed: "", msg: null, ticks: 0 };
@@ -68,6 +69,14 @@ function supplier(): void {
 }
 function supplierSays(): boolean { let d = false; for (const { order: o } of SUP.todo()) if (SUP.accept("vera", o.id, sday()).ok) d = true; if (d) return true; for (const o of SUP.toPack()) if (SUP.pack("nils", o.id, SUP.take(o.id).from.map((x) => x.batch), "vera").ok && SUP.send("nils", o.id, { recorder: "T-14" }).ok) d = true; return d; }
 let M: LiveMed, P: LivePharmacy, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {}, DOOR: string[] = [];
+/** Sample tasks, as the automations of the cloud would write them. */
+let TASKS = new MedSandTasks(() => null);
+function taskSeed(): void {
+  TASKS = new MedSandTasks((by) => M.roleOf(by)); const s = Math.floor(Date.now() / 1000), pid = (n: string): string => Object.keys(NAMES).find((x) => NAMES[x] === n) ?? "";
+  TASKS.add("refill", "pharmacist", s - 7200, { p: pid("Omar"), item: "Metformin" }); TASKS.add("order_stock", "pharmacist", s - 5400, { lines: [{ item: "Paracetamol", qty: 155 }] }); TASKS.add("reach_people", "pharmacist", s - 900, { batch: "P-198", people: [pid("Alma"), pid("Sam")] });
+  TASKS.add("recall_list", "nurse", s - 9000, { p: pid("Bea") }); TASKS.add("referral_waits", "doctor", s - 9000, { p: pid("Jean") });
+  TODO.use(new LiveMedTodo(TASKS, () => S.online));
+}
 function seed(): void {
   let at = now() - 40 * RXDAY; NAMES = {}; TRACK = {}; DOOR = []; supplier();
   M = new LiveMed("rx", [...TEAM.map((x) => ({ id: x.id, role: x.role })), { id: "rosa", role: "reception" }], () => (at || now()), { list: LIST(), law: () => (C.pack().sample ? null : C.pack().hl ?? {}) });
@@ -81,7 +90,7 @@ function seed(): void {
   const old = rx(lina, "Warfarin", 10, 42); pack(old); P.handOver("paul", old, true);
   const o2 = rx(sam, "Paracetamol", 10); pack(o2); P.handOver("paul", o2, true);
   at = now() - 55; rx(alma, "Amoxicillin", 21); M.allergy("nia", alma, "penicillin"); rx(jean, "Morphine", 6); rx(omar, "Paracetamol", 30); rx(bea, "Ibuprofen", 20);
-  const done = rx(lina, "Paracetamol", 10); pack(done); at = 0; sent = M.log.size;
+  const done = rx(lina, "Paracetamol", 10); pack(done); at = 0; sent = M.log.size; taskSeed();
 }
 /** What leaves the device: a kind, a time and a tracking number, never who with what (ts/src/medreach.ts medEvent). */
 function tell(): void {
@@ -91,15 +100,18 @@ function tell(): void {
 }
 const role = (): MedRole => M.roleOf(me()) ?? "nurse";
 const hidden = (): boolean => GATE.limited;               // the quiet duress view shows nobody
-const RX_TABS: Partial<Record<MedRole, View[]>> = { pharmacist: ["todo", "packed", "shelf", "orders", "recalls"], nurse: ["todo", "packed"], doctor: ["questions"] };
+const RX_TABS: Partial<Record<MedRole, View[]>> = { pharmacist: ["todo", "tasks", "packed", "shelf", "orders", "recalls"], nurse: ["todo", "tasks", "packed"], doctor: ["questions", "tasks"] };
 const tabs = (): View[] => RX_TABS[role()] ?? ["todo"];
 const HOME: Partial<Record<View, View>> = { pack: "todo", batch: "shelf", book: "shelf", arrive: "orders" };   // a page inside another keeps that tab lit
 const tabOf = (v: View): View => HOME[v] ?? v;
-const PATH: Record<View, string> = { todo: "/health/medicines", pack: "/health/medicines/pack", packed: "/health/medicines/packed", shelf: "/health/medicines/stock", batch: "/health/medicines/batch", book: "/health/medicines/controlled", orders: "/health/medicines/orders", arrive: "/health/medicines/orders/arrived", recalls: "/health/medicines/recalls", questions: "/health/medicines/questions" };
-const tabWord = (v: View): string => t(v === "todo" ? "rx_todo" : v === "packed" ? "rx_packed" : v === "shelf" ? "rx_stock" : v === "orders" ? "rx_orders" : v === "recalls" ? "rx_recalls" : "rx_questions");
+const PATH: Record<View, string> = { todo: "/health/medicines", pack: "/health/medicines/pack", packed: "/health/medicines/packed", shelf: "/health/medicines/stock", batch: "/health/medicines/batch", book: "/health/medicines/controlled", orders: "/health/medicines/orders", arrive: "/health/medicines/orders/arrived", recalls: "/health/medicines/recalls", questions: "/health/medicines/questions", tasks: "/health/for-you" };
+const tabWord = (v: View): string => v === "tasks" ? TODO.tab() : t(v === "todo" ? "rx_todo" : v === "packed" ? "rx_packed" : v === "shelf" ? "rx_stock" : v === "orders" ? "rx_orders" : v === "recalls" ? "rx_recalls" : "rx_questions");
 const name = (p: string): string => NAMES[p] ?? NAMES[M.id(p)] ?? "";
 const num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
 const day = (at: number): string => C.date(at * 60_000);
+
+/** What waits for whoever is signed in: the same list on every health screen (ts/src/medtodo.ts). */
+const TODO = new MedTodoView({ t, esc, me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), who, name, num, date: (s) => C.date(s * 1000), money: (c) => C.money(c), f: () => S.f }, new LiveMedTodo(TASKS, () => S.online));
 
 const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
@@ -224,7 +236,7 @@ function draw(): void {
   DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const top = (bar: string): string => `<header class="rtop"><strong>${esc(t("rx_title"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
-  else { const T = tabs(), body = { todo, pack, packed, shelf, batch, book, orders, arrive, recalls, questions: asks }[S.view]();
+  else { const T = tabs(), body = { todo, pack, packed, shelf, batch, book, orders, arrive, recalls, questions: asks, tasks: () => TODO.html() }[S.view]();
     el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${T.length > 1 ? `<nav class="acts" aria-label="${esc(t("rx_title"))}" data-order="fixed" data-why="most_used">${T.map((v) => `<button class="secondary" data-act="view:${v}" aria-pressed="${tabOf(S.view) === v}">${esc(tabWord(v))}</button>`).join("")}</nav>` : ""}${hardwareLineHtml(t, HW)}${intakeSheetHtml(t, HW)}${body}<p class="sub">${esc(t("rx_sample"))}</p></div>${DSH.overlay()}`; }
   $("#mark").innerHTML = DATA.brand.body; const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
   wireNotices(el); if (GATE.open) pageWaiting(WAIT, S, el, t, draw);
@@ -255,6 +267,7 @@ function act(a: string): void {
   if (a.startsWith("emk:")) { const [, k, v] = a.split(":"); if (k === "intake") HW.open(v!, "file"); else if (k === "paper") HW.open(v!, "paper"); else if (k === "fisample") HW.sample(v === "program" ? "program" : "good"); else if (k === "fisend") HW.send(S.online); else if (k === "ficlose") HW.close(); draw(); return; }
   if (GATE.act(a)) { if (!GATE.open) { fresh(); S.id = ""; S.view = "todo"; HW.close(); } draw(); return; }
   if (!GATE.open || (hidden() && !a.startsWith("view:"))) { draw(); return; }
+  if (TODO.act(a)) return;
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), f = (x: string): string => (S.f[x] ?? "").trim(), two = S.signed || undefined;
   const go = (r: { ok: boolean; why?: string }, ...clear: string[]): boolean => { if (r.ok) { done(...clear); S.signed = ""; } else refused(r.why ?? ""); return r.ok; };
   if (k === "back") { back(); return; }
@@ -297,10 +310,10 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwarePanelHtml(t, HW);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "todo", "pack", "new_warning", "controlled_medicine", "part", "packed", "stock", "batch", "book", "orders", "delivery", "recall", "supplier_recall", "fridge"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "todo", "pack", "new_warning", "controlled_medicine", "part", "packed", "stock", "batch", "book", "orders", "delivery", "recall", "supplier_recall", "fridge", "for_you"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); fresh(); S.view = "todo"; S.id = ""; draw(); return; }
     GATE.goAfterPin(() => { seed(); fresh(); S.id = ""; const id = (item: string, p?: string): string => P.waiting().find((r) => r.item === item && (!p || name(r.p) === p))?.id ?? "";
-      S.view = k === "packed" ? "packed" : k === "stock" || k === "fridge" ? "shelf" : k === "book" ? "book" : k === "orders" ? "orders" : k === "delivery" ? "arrive" : k === "recall" || k === "supplier_recall" ? "recalls" : "todo";
+      S.view = k === "packed" ? "packed" : k === "stock" || k === "fridge" ? "shelf" : k === "book" ? "book" : k === "orders" ? "orders" : k === "delivery" ? "arrive" : k === "recall" || k === "supplier_recall" ? "recalls" : k === "for_you" ? "tasks" : "todo";
       const open = (item: string): void => { S.view = "pack"; S.id = id(item); };
       if (k === "pack") open("Paracetamol"); if (k === "new_warning") open("Amoxicillin"); if (k === "controlled_medicine") { open("Morphine"); S.read = P.take(S.id).from.map((x) => x.batch); } if (k === "part") open("Ibuprofen");
       if (k === "book") { P.pack("paul", id("Morphine"), ["M-009"], "nia"); P.count("paul", "M-009", 34, "sara"); }
@@ -319,7 +332,7 @@ function main(): void {
   const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const q = el.dataset?.["tick"]; if (q) { S.tick[q] = el.checked; return; } const k = el.dataset?.["field"]; if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (c.dataset["kit"]?.startsWith("hw:")) { HW.set(c.dataset["kit"].slice(3), c.value); draw(); return; } if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw();
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw();
     if (S.online && S.ticks % 10 === 0) { const w = SPL.flush() > 0; if (supplierSays() || w) { const a = document.activeElement; if (S.view === "orders" && !(a && $("#screen").contains(a) && a.tagName === "INPUT")) draw(); } } }, 400);   // the supplier's answers, played here
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();

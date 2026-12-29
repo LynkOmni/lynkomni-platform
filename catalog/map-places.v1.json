@@ -190,7 +190,7 @@
     "areas",
     "near_me"
    ],
-   "state": "due",
+   "state": "built",
    "screens": [
     "ts/src/forecastview.ts",
     "ts/src/serviceview.ts"
@@ -281,7 +281,7 @@
     "near_me",
     "offline"
    ],
-   "state": "due",
+   "state": "built",
    "screens": [
     "ts/src/bookway.ts"
    ]

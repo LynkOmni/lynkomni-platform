@@ -379,7 +379,7 @@
  "su_ok_invoice_held": "Invoice saved. It goes on once the goods are accepted.",
  "su_ok_au_bid": "Bid sent. You are number {n}.",
  "su_why_catalogue": "Some rows need fixing. Nothing was sent.",
- "su_why_rows": "Add at least one row, and no more than 20,000.",
+ "su_why_rows": "Add at least one row, and no more than 20000.",
  "su_why_row_fill": "Fill in the item, its name and its unit.",
  "su_why_row_twice": "This item is in the list twice.",
  "su_why_row_price": "Type a price above zero.",

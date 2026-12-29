@@ -8,12 +8,23 @@ import type { MsArea, MsBox } from "./mapsave.js";
 import { mpReplay } from "./mapwork.js";
 import type { MpSeen } from "./mapwork.js";
 import type { MpNet, MpReportKind } from "./mapnet.js";
-import { locDistanceM } from "./location.js";
+import { locDistanceM, locInZone, locZoneProblems } from "./location.js";
 import type { LocPlace } from "./location.js";
 
 type Named = { name: string; at: LocPlace };
 export const MT_CELL = 4_000, MT_LEAST = 5;
 const AREA_MAX = 30_000;
+/** The most areas a person draws and keeps on one device, and the longest name of one. */
+const DRAWN_MOST = 20, DRAWN_NAME = 60;
+export interface MtDrawn { name: string; pts: LocPlace[] }
+/** What stands on the map, for "who is in this area". act: the page's own press for several of them at once; left out, they are only counted. */
+export interface MtInside { items: readonly { id: string; at: LocPlace; on?: boolean }[]; act?: string }
+/** True when two sides of a drawn area cross each other: then nobody can say what is inside. */
+export function mtCrosses(p: readonly LocPlace[]): boolean {
+  const n = p.length, side = (a: LocPlace, b: LocPlace, c: LocPlace): number => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+  for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; const a = p[i]!, b = p[(i + 1) % n]!, c = p[j]!, d = p[(j + 1) % n]!; if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0) return true; }
+  return false;
+}
 
 /** Squares with how many are in each. n: how many people or things one place stands for. Every one is counted once. */
 export function mtHeat(at: readonly LocPlace[], cell = MT_CELL, n: readonly number[] = []): { pts: LocPlace[]; n: number }[] {
@@ -29,19 +40,30 @@ export function mtCellFor(wide: number): number { let c = MT_CELL; while (c * 16
 
 export interface MtToolsHost {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; locale: () => string; now: () => number; km: (m: number) => string; btn: (act: string, text: string, o?: { main?: boolean; on?: boolean; id?: string }) => string;
-  net: () => MpNet; box: () => MsBox; look: (at: LocPlace, zoom: number) => void; keep: (k: "areas", v: string) => void; kept: (k: "areas") => string | null; places: readonly Named[];
+  net: () => MpNet; box: () => MsBox; look: (at: LocPlace, zoom: number) => void; /** The whole of these in the picture. */ fit?: (pts: readonly LocPlace[]) => void; keep: (k: "areas", v: string) => void; kept: (k: "areas") => string | null; places: readonly Named[];
 }
 /** Measuring and kept areas, with their state. */
 export class MapTools {
-  measuring = false; points: LocPlace[] = []; saved: MsArea[] = []; private area_says = "";
+  measuring = false; drawing = false; name = ""; points: LocPlace[] = []; saved: MsArea[] = []; drawn: MtDrawn[] = []; private draw_says = ""; private area_says = "";
   constructor(private h: MtToolsHost) { this.again(); }
   /** What is kept on the device now: another map may have kept an area since. */
-  again(): void { try { this.saved = (JSON.parse(this.h.kept("areas") ?? "[]") as MsArea[]).filter((a) => typeof a.text === "string"); } catch { this.saved = []; } }
+  again(): void { try { const all = JSON.parse(this.h.kept("areas") ?? "[]") as (MsArea | MtDrawn)[]; this.saved = all.filter((a): a is MsArea => "text" in a && typeof a.text === "string"); this.drawn = all.filter((a): a is MtDrawn => "pts" in a && Array.isArray(a.pts) && !locZoneProblems({ shape: "polygon", points: a.pts }).length); } catch { this.saved = []; this.drawn = []; } }
+  private write(): void { this.h.keep("areas", JSON.stringify([...this.saved, ...this.drawn])); }
   private X = (k: string, v?: Record<string, string | number>): string => this.h.esc(this.h.t(k, v));
   private num = (n: number): string => new Intl.NumberFormat(this.h.locale()).format(n);
   private square = (m2: number): string => (m2 < 100_000 ? `${this.num(Math.round(m2))} m²` : `${new Intl.NumberFormat(this.h.locale(), { maximumFractionDigits: 2 }).format(m2 / 1e6)} km²`);
   get told(): boolean { return !!this.area_says; }
-  quiet(): void { this.area_says = ""; }
+  quiet(): void { this.area_says = ""; this.draw_says = ""; }
+  /** While an area is drawn: its points, its size, and from the third point on its name. */
+  drawHtml(): string {
+    const P = this.points, size = P.length > 2 ? `<p class="mp-sub">${this.h.esc(this.square(mpAreaM2(P)))}</p><label for="mp-x-name">${this.X("mp_name")}</label><input id="mp-x-name" class="mp-inp" data-in="map:x-name" maxlength="${DRAWN_NAME}" value="${this.h.esc(this.name)}" placeholder="${this.X("mp_d_x")}">` : "";
+    return `<p class="mp-sub">${this.X("mp_k_draw_s")}</p>${size}${this.draw_says ? `<p role="status" class="mp-said">${this.h.esc(this.draw_says)}</p>` : ""}<div class="mp-row">${P.length > 2 ? this.h.btn("x-dsave", this.h.t("mp_k_save_area"), { main: true }) : ""}${P.length ? this.h.btn("x-undo", this.h.t("mp_k_undo")) : ""}${this.h.btn("x-clear", this.h.t("mp_k_cancel"))}</div>`;
+  }
+  inside(a: MtDrawn, o: MtInside): MtInside["items"] { return o.items.filter((x) => locInZone(x.at, { shape: "polygon", points: a.pts })); }
+  /** The person's own areas: how many of the page's things are in each, and all of them chosen with one press where the page can. */
+  drawnHtml(o: MtInside): string {
+    return `<div class="mp-row">${this.h.btn("x-draw", this.h.t("mp_k_draw"), { main: true })}</div>${this.draw_says ? `<p role="status" class="mp-said">${this.h.esc(this.draw_says)}</p>` : ""}${this.drawn.map((a, i) => { const x = this.inside(a, o); return `<div class="mp-line"><span><b>${this.h.esc(a.name)}</b><small>${this.X("mp_d_n", { n: this.num(x.length) })}</small></span>${o.act && x.length ? `<button type="button" data-act="${this.h.esc(`${o.act}:${x.map((y) => y.id).join("+")}`)}" aria-pressed="${x.every((y) => y.on)}">${this.X("mp_d_all")}</button>` : ""}${this.h.btn(`x-dsee:${i}`, this.h.t("mp_v_show"))}${this.h.btn(`x-ddrop:${i}`, this.h.t("mp_k_remove"))}</div>`; }).join("")}`;
+  }
   measureHtml(): string { const P = this.points; return `<div class="mp-row">${this.h.btn("x-measure", this.h.t("mp_x_h"), { on: this.measuring })}${P.length ? this.h.btn("x-undo", this.h.t("mp_k_undo")) + this.h.btn("x-clear", this.h.t("mp_k_cancel")) : ""}</div>${this.measuring ? `<p class="mp-sub">${this.X("mp_x_s")}</p>` : ""}${P.length > 1 ? `<p role="status" class="mp-said">${this.h.esc(this.h.km(mpLengthM(P)))}${P.length > 2 ? `<br>${this.h.esc(this.square(mpAreaM2(P)))}` : ""}</p>` : ""}`; }
   areasHtml(): string {
     const now = this.h.now(), day = (t: number): string => new Intl.DateTimeFormat(this.h.locale(), { dateStyle: "medium", timeStyle: "short" }).format(new Date(t * 1000));
@@ -50,11 +72,17 @@ export class MapTools {
   tap(p: LocPlace): boolean { if (!this.measuring) return false; this.points.push(p); return true; }
   /** k without its "x-". False when it is not one of these. */
   act(k: string, v: string): boolean {
-    if (k === "measure") this.measuring = !this.measuring; else if (k === "undo") this.points.pop(); else if (k === "clear") { this.points = []; this.measuring = false; }
+    if (k === "measure") this.measuring = !this.measuring; else if (k === "undo") this.points.pop(); else if (k === "clear") { this.points = []; this.name = ""; this.measuring = this.drawing = false; }
+    else if (k === "draw") { this.points = []; this.name = ""; this.measuring = this.drawing = true; }
+    else if (k === "dsave") {
+      this.again(); const name = this.name.trim().slice(0, DRAWN_NAME), a = { name, pts: [...this.points] }, room = AREA_MAX - this.saved.reduce((s, x) => s + x.text.length, 0) - JSON.stringify([...this.drawn, a]).length;
+      const bad = !name ? "mp_d_name" : this.drawn.length >= DRAWN_MOST || room < 0 ? "mp_d_many" : locZoneProblems({ shape: "polygon", points: a.pts }).length || mtCrosses(a.pts) ? "mp_d_cross" : "";
+      if (bad) this.draw_says = this.h.t(bad, bad === "mp_d_many" ? { n: this.num(DRAWN_MOST) } : undefined); else { this.drawn.push(a); this.write(); this.points = []; this.name = ""; this.measuring = this.drawing = false; this.draw_says = this.h.t("mp_k_saved_area"); }
+    } else if (k === "dsee") { const a = this.drawn[Number(v)]; if (a) this.h.fit?.(a.pts); } else if (k === "ddrop") { this.drawn.splice(Number(v), 1); this.write(); }
     else if (k === "area") {
-      this.again(); const b = this.h.box(), mid = msMiddle(b), near = [...this.h.places].sort((p, q) => locDistanceM(p.at, mid) - locDistanceM(q.at, mid))[0]!, r = msCut(this.h.net(), b, near.name, this.h.now(), AREA_MAX - this.saved.reduce((s, a) => s + a.text.length, 0));
-      if (typeof r === "string") this.area_says = this.h.t(r === "empty" ? "mp_o_empty" : "mp_o_big"); else { this.saved.push(r); this.h.keep("areas", JSON.stringify(this.saved)); this.area_says = this.h.t("mp_k_saved_area"); }
-    } else if (k === "see") { const a = this.saved[Number(v)]; if (a) this.h.look(msMiddle(a.box), 14.5); } else if (k === "drop") { this.saved.splice(Number(v), 1); this.h.keep("areas", JSON.stringify(this.saved)); } else return false;
+      this.again(); const b = this.h.box(), mid = msMiddle(b), near = [...this.h.places].sort((p, q) => locDistanceM(p.at, mid) - locDistanceM(q.at, mid))[0]!, r = msCut(this.h.net(), b, near.name, this.h.now(), AREA_MAX - this.saved.reduce((s, a) => s + a.text.length, 0) - JSON.stringify(this.drawn).length);
+      if (typeof r === "string") this.area_says = this.h.t(r === "empty" ? "mp_o_empty" : "mp_o_big"); else { this.saved.push(r); this.write(); this.area_says = this.h.t("mp_k_saved_area"); }
+    } else if (k === "see") { const a = this.saved[Number(v)]; if (a) this.h.look(msMiddle(a.box), 14.5); } else if (k === "drop") { this.saved.splice(Number(v), 1); this.write(); } else return false;
     return true;
   }
 }
@@ -64,7 +92,8 @@ export interface MtNews { at: LocPlace; kind: MpReportKind; t: number; /** Two p
 export interface MtOffer {
   /** Where many things are, for a heat map; `n` is how many one place stands for. */ heat?: readonly { at: LocPlace; n?: number }[];
   /** Parts of the map a person may switch off and on; marks, zones and ways name theirs. */ layers?: readonly { id: string; name: string }[];
-  /** The marks may be listed by their distance from the person. */ near?: boolean;
+  /** Listed by distance from the person: these places one by one, or simply the marks a person can press. */ near?: boolean | readonly { at: LocPlace; name: string; act: string }[];
+  /** A person may draw areas of their own and see what is in them. */ inside?: MtInside;
   /** What people reported on the road (mapnet.ts mpNews keeps and ends it), each at its place. */ news?: readonly MtNews[];
   /** A trip to play again; `say` adds the service's own words for a moment. */ replay?: { track: readonly MpSeen[]; gap_s?: number; say?: (seen: MpSeen) => string };
 }

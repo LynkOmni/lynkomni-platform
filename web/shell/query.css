@@ -84,6 +84,7 @@
 .qv-how summary::before { content: "+" / ""; inline-size: 20px; } .qv-how[open] summary::before { content: "−" / ""; }
 .qv-fold > summary, .qv-idle > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: var(--touch-target); cursor: pointer; list-style: none; } .qv-fold > summary::-webkit-details-marker, .qv-idle > summary::-webkit-details-marker { display: none; }
 .qv-fold > summary::after, .qv-idle > summary::after { content: "+" / ""; flex: none; color: var(--brand-ink); font-weight: 700; font-size: 20px; } .qv-fold[open] > summary::after, .qv-idle[open] > summary::after { content: "−" / ""; }
+.qv-fold > :not(summary) { margin-block-start: 12px; }
 .qv-fold > summary h2 { margin: 0; } .qv-fold:not([open]) { gap: 0; } .qv-idle > summary { color: var(--text-secondary); font-weight: 600; }
 /* 49 spots around a branch, north at the top in every language: numbers, not a map */
 .qv-spots { border-collapse: separate; border-spacing: 4px; margin-block-end: 8px; }
@@ -91,3 +92,8 @@
 .qv-spots td.good { background: var(--status-success-bg); color: var(--status-success-text); }
 .qv-spots td.low { background: var(--status-warning-bg); color: var(--status-warning-text); }
 .qv-spots td.here { outline: 2px solid var(--brand-ink); font-weight: 700; }
+/* a last look, and a message beside the button it belongs to */
+.qv-form { display: grid; gap: 12px; }
+.qv-sure { flex: 1 0 100%; order: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-block: 8px; } .qv-sure p { flex: 1 0 100%; margin: 0; }
+.qv-row > .qv-said { flex: 1 0 100%; order: 3; } .qv-row:has(> .qv-sure, > .qv-said) { flex-wrap: wrap; }
+.qv .sf-req { font-size: 13px; }

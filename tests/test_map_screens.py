@@ -439,6 +439,292 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_areas_a_person_draws_and_bookings_near_them(self):
+        """LynkCRM: an area drawn by hand is kept and chooses everyone in it. LynkBooking: places close together are one mark that parts, and Near me sorts them."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            ctx = b.new_context(viewport={"width": 1500, "height": 1050}, geolocation={"latitude": -1.2843, "longitude": 36.8215}, permissions=["geolocation"])
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
+            pg.wait_for_function("()=>globalThis.__lynkLate")
+            pg.wait_for_timeout(500)
+            pg.evaluate("()=>document.querySelector('#stateButtons [data-state=\"fcm:map\"]').click()")
+            pg.wait_for_timeout(1500)
+            pg.locator("#fcmMap").scroll_into_view_if_needed()
+
+            def press(act, wait=500):
+                pg.evaluate("a=>document.querySelector(`.mp-full [data-act='${a}']`).click()", act)
+                pg.wait_for_timeout(wait)
+            pg.evaluate("()=>document.querySelector('#fcmMap [data-act=\"map:full\"]').click()")
+            pg.wait_for_timeout(1200)
+            press("map:more")
+            press("map:x-draw")
+            box = pg.locator(".mp-full canvas").bounding_box()
+            for fx, fy in ((.3, .19), (.8, .19), (.8, .46), (.3, .46)):
+                pg.mouse.click(box["x"] + box["width"] * fx, box["y"] + box["height"] * fy)
+                pg.wait_for_timeout(350)
+            press("map:x-dsave")
+            self.assertIn("Give the area a name first.", pg.inner_text(".mp-full .mp-body"))
+            pg.fill("#mp-x-name", "North round")
+            press("map:x-dsave")
+            said = pg.inner_text(".mp-full .mp-body")
+            self.assertRegex(said, r"North round\s+In this area: [1-9]")
+            pg.click(".mp-full .mp-line [data-act^='of:fc:cust']")
+            pg.wait_for_timeout(700)
+            self.assertEqual(pg.get_attribute(".mp-full .mp-line [data-act^='of:fc:cust']", "aria-pressed"), "true")
+            self.assertGreater(pg.locator(".mp-full .fm-mark[aria-pressed=true], .mp-full .fm-mark[aria-pressed=mixed]").count(), 0)
+            pg.close()
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE.replace("map-app", "booking-page"))
+            pg.wait_for_timeout(2500)
+            pg.evaluate("()=>document.querySelector('#stateButtons [data-state=map]').click()")
+            pg.wait_for_timeout(1500)
+            many = pg.locator(".fm-mark.many").count()
+            self.assertGreater(many, 0)
+            pg.evaluate("()=>document.querySelector('.fm-mark.many').click()")
+            pg.wait_for_timeout(1200)
+            self.assertLess(pg.locator(".fm-mark.many").count(), many)
+            pg.evaluate("()=>document.querySelector('.mp-pane [data-act=\"map:more\"]').click()")
+            pg.evaluate("()=>document.querySelector('.mp-pane [data-act=\"map:x-near\"]').click()")
+            pg.wait_for_timeout(1500)
+            self.assertRegex(pg.inner_text(".mp-pane .mp-body"), r"Star Cinema\s+350 m[\s\S]*Old Town Walk\s+420 m")
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_the_best_time_to_leave_and_the_usual_wait(self):
+        """MAP 45, 46 and 58: learned from finished trips on the same way and kind of day, never from too few, and said to be a sample on this page."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            at = lambda k: (pg.evaluate("k=>document.querySelector(`#stateButtons [data-state='${k}']`).click()", k), pg.wait_for_timeout(1200))
+            at("route")
+            pg.click("#mpWhen > summary")
+            self.assertIn("Not enough finished trips on this way yet: 0 of 5.", pg.inner_text("#mpWhen"))
+            self.assertIn("The rain on this way is not known.", pg.inner_text("#mpWhen"))
+            at("when")
+            said = pg.inner_text("#mpWhen")
+            self.assertRegex(said, r"If you leave now: about \d+ min\.")
+            self.assertIn("Sample trips.", said)
+            self.assertRegex(said, r"If you leave now: about \d+ min\.? of rain on the way\. Least rain: leave at .+, no rain expected\.")
+            self.assertIn("Rain forecast: Sample", said)
+            pg.click('#mpWhen [data-act="map:market"]')
+            pg.wait_for_timeout(300)
+            self.assertIn("0 of 5", pg.inner_text("#mpWhen"), "a market day knows only market days")
+            pg.click('#mpWhen [data-act="map:market"]')
+            at("nextweek")
+            pg.evaluate("()=>{const e=document.querySelector('#mp-day');e.value='';e.dispatchEvent(new Event('change',{bubbles:true}));}")
+            pg.wait_for_timeout(400)
+            self.assertIn("0 of 5", pg.text_content("#mpWhen"), "a market known for today makes it a market day by itself")
+            at("border")
+            self.assertRegex(pg.locator(".mp-steps small").first.inner_text(), r"Usual wait here: 53 min\. Vehicles counted: 6\. Sample trips\.")
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_live_traffic_and_confirmed_roads(self):
+        """MAP: the traffic of every map, in words and widths as well as colours; the way says what traffic adds; a speed is shared only after a yes."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            at = lambda k: (pg.evaluate("k=>document.querySelector(`#stateButtons [data-state='${k}']`).click()", k), pg.wait_for_timeout(1500))
+            at("route")
+            self.assertEqual(pg.locator(".mp-jam").count(), 0, "off until it is asked for")
+            self.assertNotIn("Traffic:", pg.inner_text(".mp-panel"))
+            at("traffic")
+            self.assertEqual(pg.inner_text(".mp-jam").split("\n"), ["Flowing", "Slow", "Very slow", "Sample"])
+            self.assertRegex(pg.inner_text(".mp-panel"), r"Traffic: \+\d+ min")
+            pg.click('[data-act="map:sure"]')
+            self.assertEqual(pg.get_attribute('[data-act="map:sure"]', "aria-pressed"), "true")
+            self.assertGreater(pg.locator(".mp-opt").count(), 0, "every road of the sample map is a confirmed one")
+            at("style")
+            self.assertIn("5 or more vehicles passed in the last 15 minutes", pg.inner_text(".mp-panel"))
+            self.assertEqual(pg.get_attribute('[data-act="map:speed"]', "aria-pressed"), "false")
+            pg.click('[data-act="map:speed"]')
+            self.assertEqual(pg.get_attribute('[data-act="map:speed"]', "aria-pressed"), "true")
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_the_map_on_another_day(self):
+        """MAP 43: a road that will be closed and a market day; the way of that day goes round, and starting now is starting now."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            at = lambda k: (pg.evaluate("k=>document.querySelector(`#stateButtons [data-state='${k}']`).click()", k), pg.wait_for_timeout(1200))
+            pick = lambda k, v: (pg.evaluate("([k,v])=>{const e=document.querySelector(`#mp-${k}`);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}", [k, v]), pg.wait_for_timeout(500))
+            at("nextweek")
+            said, long_way = pg.inner_text("#mpDay"), pg.locator(".mp-opt").first.inner_text()
+            self.assertRegex(said, r"is closed from .+ to .+\. Ways on those days go round it\.")
+            self.assertIn("Market day: Westlands", said)
+            pick("day", "5")
+            self.assertIn("Nothing planned is known for this day.", pg.inner_text("#mpDay"))
+            self.assertNotEqual(long_way, pg.locator(".mp-opt").first.inner_text(), "the road is open again, and the way is the usual one")
+            pick("day", "")
+            self.assertEqual(pg.locator("#mp-hour").count(), 0)
+            at("place")
+            pg.click("#mpLocal > summary")
+            self.assertIn("Not measured in this country yet.", pg.inner_text("#mpLocal"), "how exact arrival times are is said only once it is measured")
+            pg.click("#mpPlan > summary")
+            pg.click('[data-act="map:closing"]')
+            pg.wait_for_timeout(300)
+            self.assertIn("Waiting for a second person.", pg.inner_text("#mpPlan"))
+            pg.click('[data-act="map:closing2"]')
+            pg.wait_for_timeout(300)
+            self.assertIn("Ways on those days go round it.", pg.inner_text(".mp-said"))
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_a_photo_of_the_gate(self):
+        """A driver finds the door by its photo: a picture that breaks a rule is refused with its reason, a good one shows and can be taken away."""
+        import tempfile
+        from tools import picture_samples as S
+        errs = []
+        with sync_playwright() as p, tempfile.TemporaryDirectory() as d:
+            good, bad = os.path.join(d, "gate.png"), os.path.join(d, "bad.png")
+            for path, im in ((good, S.product(800)), (bad, S.blurred(S.product(800), 12))):
+                with open(path, "wb") as f:
+                    f.write(S.png_bytes(im))
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("document.querySelector(`#stateButtons [data-state='place']`).click()")
+            pg.wait_for_timeout(1000)
+            pg.click("#mpDoor > summary")
+            pg.fill("#mp-name", "Home")
+            pg.fill("#mp-mark", "Blue gate")
+            pg.click('[data-act="map:save"]')
+            pg.wait_for_timeout(500)
+            pg.click("#mpPhoto > summary")
+            self.assertIn("Show no people and no number plates.", pg.inner_text("#mpPhoto"))
+            pg.set_input_files("#mpGate", bad)
+            pg.wait_for_timeout(1500)
+            self.assertIn("blurry", pg.inner_text("#mpPhoto").lower())
+            self.assertEqual(pg.locator("#mpPhoto img").count(), 0)
+            pg.set_input_files("#mpGate", good)
+            pg.wait_for_selector("#mpPhoto img")
+            self.assertEqual(pg.get_attribute("#mpPhoto .ph-pic", "aria-label"), "The gate: Home")
+            self.assertIn("gate.png", pg.inner_text("#mpPhoto .ph-upload"), "the photo is sent, and only the cloud confirms it")
+            pg.click('#mpPhoto [data-act^="map:gate-off:"]')
+            pg.wait_for_timeout(400)
+            self.assertEqual(pg.locator("#mpPhoto img").count(), 0)
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_the_whole_cost_of_a_trip_and_each_share(self):
+        """MAP 47: fuel and the tolls and parking the person types, shared by four; each share is a quarter, rounded up to the cent."""
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("document.querySelector(`#stateButtons [data-state='route']`).click()")
+            pg.wait_for_timeout(900)
+            pg.evaluate("document.querySelector(`[data-act='map:mode:car']`).click()")
+            pg.wait_for_timeout(500)
+            pg.evaluate("document.querySelector('#mpVehicle').open=true")
+            for box, text in (("veh-price", "180"), ("veh-other", "250.50"), ("veh-people", "4")):
+                pg.fill("#mp-" + box, text)
+            pg.evaluate("document.querySelector(`[data-act='map:vehicle']`).click()")
+            pg.wait_for_timeout(500)
+            said = pg.inner_text("#mpVehicle")
+
+            def cents(before):
+                return round(float(re.search(before + r" about KES\s*([\d,.]*\d)", said).group(1).replace(",", "")) * 100)
+
+            whole = cents("All together:")
+            self.assertEqual(whole, cents(r"Fuel for this trip: [^,]*,") + 25050)
+            self.assertEqual(cents("For each person:"), -(-whole // 4))
+            self.assertNotIn("Tolls are not known", said)
+            b.close()
+
+    def test_a_tracker_that_will_soon_fall_silent(self):
+        """MAP 57: 6 percent a day from 24 percent leaves 19 above the last message: about 3 days."""
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 390, "height": 900})
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("document.querySelector(`#stateButtons [data-state='check']`).click()")
+            pg.wait_for_timeout(1000)
+            said = pg.inner_text(".mp-panel")
+            self.assertIn("Truck 7: tracker battery at 24%. Days left: about 3.", said)
+            self.assertIn("Check the SIM card.", said)
+            self.assertEqual(said.count("Check the SIM card."), 1)
+            b.close()
+
+    def test_a_change_tried_on_past_days(self):
+        """MAP 56: one van less leaves stops out, one hour more reaches them again; nothing of the real day changes."""
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("document.querySelector(`#stateButtons [data-state='copy']`).click()")
+            pg.wait_for_timeout(1500)
+            day = pg.inner_text(".mp-steps")
+
+            def left():
+                row = pg.locator("#mpCopy tbody tr").first.locator("td")
+                return int(row.nth(0).inner_text()), int(row.nth(1).inner_text())
+
+            was, now = left()
+            self.assertLess(now, was, "one van more leaves fewer stops out")
+            pg.evaluate("document.querySelector(`[data-act='map:w-copy:depot0']`).click()")
+            pg.wait_for_timeout(1200)
+            km = pg.locator("#mpCopy tbody tr").nth(1).locator("td")
+            self.assertNotEqual(km.nth(0).inner_text(), km.nth(1).inner_text())
+            self.assertEqual(day, pg.inner_text(".mp-steps"), "the real day stays as it was")
+            self.assertEqual(errs, [])
+            b.close()
+
+    def test_shops_on_the_map(self):
+        """MAP 21: businesses that put themselves on the map, found by what they offer, with hours and stars said honestly."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("document.querySelector(`#stateButtons [data-state='shops']`).click()")
+            pg.wait_for_timeout(1200)
+            self.assertEqual(pg.locator("#mpShops .mp-opt").count(), 4)
+            said = pg.inner_text("#mpShops")
+            self.assertIn("Fewer than 5 reviews", said)
+            self.assertRegex(said, r"4\.5 of 5, from 38 reviews")
+            pg.fill("#mp-shop", "bred")
+            pg.click('[data-act="map:shops"]')
+            pg.wait_for_timeout(300)
+            self.assertEqual(pg.locator("#mpShops .mp-opt").count(), 2, "a misspelt word finds the two that sell bread")
+            pg.fill("#mp-shop", "piano")
+            pg.click('[data-act="map:shops"]')
+            pg.wait_for_timeout(300)
+            self.assertIn("Nothing found near here.", pg.inner_text("#mpShops"))
+            pg.evaluate("document.querySelector('#mpAsk').open=true")
+            pg.fill("#mp-ask", "Where can I buy bread now?")
+            pg.click('[data-act="map:asked"]')
+            pg.wait_for_timeout(400)
+            self.assertEqual(pg.locator("#mpAsk .mp-said p").count(), 2, "LynkAssist names the two that sell bread, with their hours")
+            b.close()
+        self.assertEqual(errs, [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -47,7 +47,7 @@
   "ac_cards": "Kartice za pamćenje",
   "ac_cards_due": "Kartice za ponavljanje danas: {n}",
   "ac_cards_rule": "Kartice koje znaš vraćaju se kasnije. Ostale se vraćaju sutra.",
-  "ac_cert_code": "Provjeri kod",
+  "ac_cert_code": "Kod za provjeru",
   "ac_cert_expired": "Isteklo",
   "ac_cert_expiring": "Uskoro istječe",
   "ac_cert_rule": "Svatko može provjeriti potvrdu pomoću njezina koda. Tvoje se ocjene nikada ne vide.",

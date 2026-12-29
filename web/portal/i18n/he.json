@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "3ddfb6e6c482df5bf9975a342c79cacaf21f5aef104ea0bcbf1537badadcbbbb",
+ "source_sha256": "5f6f1b58b5273b0e474110f23d1c472d1b129a7e61b9e28cba4a85e78938e052",
  "texts": {
   "fr_answer": "תשובה",
   "fr_ask": "שאלו",
@@ -474,7 +474,7 @@
   "su_why_row_price": "יש להקליד מחיר גדול מאפס.",
   "su_why_row_twice": "הפריט הזה מופיע פעמיים ברשימה.",
   "su_why_row_unit": "היחידה אינה זו שבהסכם.",
-  "su_why_rows": "יש להוסיף לפחות שורה אחת ולא יותר מ-20,000.",
+  "su_why_rows": "יש להוסיף לפחות שורה אחת ולא יותר מ-20000.",
   "su_why_ship_more": "זה יותר ממה שהוזמן.",
   "su_why_staff": "רק בעלים או מנהל מקבלים את מה שספקים שולחים.",
   "su_why_state": "אי אפשר לעשות זאת עכשיו.",

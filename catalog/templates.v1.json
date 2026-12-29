@@ -615,7 +615,8 @@
   "check-phone": "device",
   "help-page": "page",
   "property-homes": "page",
-  "query-app": "page"
+  "query-app": "page",
+  "school-page": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

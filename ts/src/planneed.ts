@@ -9,12 +9,14 @@ import { PcReturn, pcAny, pcBudget, pcCost, pcKey, pcNeeds, pcSteps } from "./pl
 import type { PcFit, PcNeed } from "./plancount.js";
 import type { PlacePlan, PpBook, PpReady } from "./placeplan.js";
 import { pdMini, pdName } from "./plandraw.js";
+import type { OrderCloud } from "./ordercloud.js";
+import { outAddressHtml } from "./outlink.js";
 import type { PvKept } from "./planmine.js";
 
 export interface NdHost {
   t: (k: string, v?: Record<string, string | number>) => string; e: (s: string) => string; n: (x: number) => string; now: () => number; lang: () => string; act: string; money: (n: number) => string; minor: (s: string) => number | null;
   btn: (act: string, word: string, cls?: string, more?: string) => string; raw: (act: string, text: string, cls?: string, more?: string) => string; field: (k: string, word: string, v: string, eg?: string, more?: string, label?: string) => string; select: (k: string, word: string, l: readonly (readonly [string, string])[], v: string) => string;
-  P: () => PlacePlan; mine: () => PvKept[]; kinds: () => readonly PpReady[]; table: (n: number) => string; /** The cheapest price for one that a supplier on LynkOmni gives now. */ price: (x: PcNeed) => number | undefined; sample: () => boolean; tell: (level: "success" | "warning" | "info", text: string) => void; work: (P: PlacePlan) => void; plan: (b: string) => PlacePlan;
+  P: () => PlacePlan; mine: () => PvKept[]; kinds: () => readonly PpReady[]; table: (n: number) => string; /** The cheapest price for one that a supplier on LynkOmni gives now. */ price: (x: PcNeed) => number | undefined; sample: () => boolean; /** The cloud behind a real page. */ orders?: () => OrderCloud | null; tell: (level: "success" | "warning" | "info", text: string) => void; work: (P: PlacePlan) => void; plan: (b: string) => PlacePlan;
 }
 type NdSheet = "get" | "up" | "back";
 const ND_SHEETS: readonly NdSheet[] = ["get", "up", "back"], ND_WORD: Record<NdSheet, string> = { get: "pp_n_get", up: "pp_n_up", back: "pp_n_back" };
@@ -22,7 +24,7 @@ const ND_SHEETS: readonly NdSheet[] = ["get", "up", "back"], ND_WORD: Record<NdS
 export const ND_ITEM: Record<PcNeed["item"], string> = { round_table: "pp_round_table", long_table: "pp_long_table", chair: "pp_n_chair", sofa: "pp_n_sofa", cover: "pp_n_cover", plate: "pp_n_plate", stage: "pp_stage", screen: "pp_screen", dance: "pp_q_dance", bar: "pp_q_bar", food: "pp_q_food", cake: "pp_q_cake", music: "pp_q_music" };
 export const ndName = (t: NdHost["t"], n: (x: number) => string, x: { item: PcNeed["item"]; size: number }): string => (x.size ? `${t(ND_ITEM[x.item])} (${n(x.size)})` : t(ND_ITEM[x.item]));
 export class PlanNeed {
-  private sheet: NdSheet = "get"; private own = new Map<string, number>(); private R = new PcReturn(() => pcNeeds(this.h.P())); private bud = { kind: "wedding" as PpReady, people: 150, money: null as number | null }; private got: ReturnType<typeof pcBudget> | null = null; budgetOpen = false; vote: { ids: PvKept[]; votes: Map<string, number>; me: number | null } | null = null; private pick = ["", ""];
+  private sheet: NdSheet = "get"; private own = new Map<string, number>(); private R = new PcReturn(() => pcNeeds(this.h.P())); private bud = { kind: "wedding" as PpReady, people: 150, money: null as number | null }; private got: ReturnType<typeof pcBudget> | null = null; budgetOpen = false; vote: { ids: PvKept[]; votes: Map<string, number>; me: number | null; code?: string; count?: number[] } | null = null; private pick = ["", ""];
   constructor(private h: NdHost) {}
   clean(): void { this.R.back.clear(); this.got = null; }
   private name(x: PcNeed): string { return ndName(this.h.t, this.h.n, x); }
@@ -62,8 +64,8 @@ export class PlanNeed {
   // ---- the family looks and chooses
   family(): string {
     const { t, e, n } = this.h, l = this.h.mine(); if (!l.length) return ""; const V = this.vote; if (!V) { const one = (i: 0 | 1): string => this.h.select(`fam_${i}`, i ? "pp_n_second" : "pp_n_first", [...(i ? [["", t("pp_n_only")] as const] : []), ...l.map((m, j) => [String(j), m.name] as const)], this.pick[i]! || (i ? "" : "0")); return this.card("pp_n_fam", `${this.note("pp_n_fam_how")}<div class="acl-form">${one(0)}${l.length > 1 ? one(1) : ""}</div><div class="acl-acts">${this.h.btn("nfam", "pp_n_fam_go", "primary")}</div>`); }
-    const count = (i: number): number => [...V.votes.values()].filter((x) => x === i).length, all = V.votes.size;
-    return this.card("pp_n_fam", `${this.note("pp_n_fam_link")}<div class="pp-cards">${V.ids.map((m, i) => `<div><div class="pp-pic">${pdMini(this.h.plan(m.book), { t, esc: e, num: n })}</div><div><strong data-names="off">${e(m.name)}</strong>${V.ids.length > 1 ? `<p class="note">${e(t("pp_n_votes", { n: n(count(i)) }))}</p>` : ""}</div></div>`).join("")}</div>${V.ids.length > 1 && all ? this.note("pp_n_voted", { n: n(all) }) : ""}<div class="acl-acts">${this.h.sample() && V.ids.length > 1 ? this.h.btn("nsample", "pp_n_fam_t") : ""}${this.h.btn("nstop", "pp_n_fam_stop")}</div>`);
+    const count = (i: number): number => V.count ? V.count[i] ?? 0 : [...V.votes.values()].filter((x) => x === i).length, all = V.count ? V.count.reduce((a, x) => a + x, 0) : V.votes.size;
+    return this.card("pp_n_fam", `${this.note("pp_n_fam_link")}${V.code ? outAddressHtml(t, `https://lynkomni.com/booking/layout#${V.code}`) : ""}<div class="pp-cards">${V.ids.map((m, i) => `<div><div class="pp-pic">${pdMini(this.h.plan(m.book), { t, esc: e, num: n })}</div><div><strong data-names="off">${e(m.name)}</strong>${V.ids.length > 1 ? `<p class="note">${e(t("pp_n_votes", { n: n(count(i)) }))}</p>` : ""}</div></div>`).join("")}</div>${V.ids.length > 1 && all ? this.note("pp_n_voted", { n: n(all) }) : ""}<div class="acl-acts">${V.code && V.ids.length > 1 ? this.h.btn("nvotes", "pp_n_fam_see") : ""}${this.h.sample() && V.ids.length > 1 ? this.h.btn("nsample", "pp_n_fam_t") : ""}${this.h.btn("nstop", "pp_n_fam_stop")}</div>`);
   }
 
   /** False when the act belongs to somebody else. */
@@ -72,8 +74,8 @@ export class PlanNeed {
     if (k === "nall") { const x = pcNeeds(this.h.P()).find((y) => pcKey(y) === v); if (x) this.R.set(v, (this.R.back.get(v) ?? 0) >= x.n ? 0 : x.n); return true; }
     if (k === "nbud") { this.budgetOpen = v === "1"; this.got = null; return true; } if (k === "nfind") { const B = this.bud; if (B.money === null) { this.h.tell("warning", t("bo_why_number")); return true; } this.got = pcBudget(B.kind, B.people, B.money, (x) => this.price(x), t, this.h.now, this.h.table); return true; }
     if (k === "nuse") { const f = this.got?.fits[Number(v)]; if (f) { this.budgetOpen = false; this.got = null; this.h.work(f.P); } return true; }
-    if (k === "nfam") { const l = this.h.mine(), a = l[Number(this.pick[0] || 0)], b = this.pick[1] ? l[Number(this.pick[1])] : undefined; if (a) this.vote = { ids: b && b !== a ? [a, b] : [a], votes: new Map(), me: null }; return true; }
-    if (k === "nsample") { const V = this.vote; if (V) ["a", "b", "c", "d"].forEach((w, i) => V.votes.set(w, i === 2 ? 1 : 0)); return true; } if (k === "nstop") { this.vote = null; return true; } return false;
+    if (k === "nfam") { const l = this.h.mine(), a = l[Number(this.pick[0] || 0)], b = this.pick[1] ? l[Number(this.pick[1])] : undefined; const X = this.h.orders?.() ?? null; if (X && a) { const ids = b && b !== a ? [a, b] : [a]; if (ids.some((m) => !m.id)) this.h.tell("info", this.h.t("pp_e_first")); else void X.say("share", { ids: ids.map((m) => m.id) }).then((r) => { if (r) this.vote = { ids, votes: new Map(), me: null, code: String(r["code"]), count: ids.map(() => 0) }; }); return true; } if (a) this.vote = { ids: b && b !== a ? [a, b] : [a], votes: new Map(), me: null }; return true; }
+    if (k === "nsample") { const V = this.vote; if (V) ["a", "b", "c", "d"].forEach((w, i) => V.votes.set(w, i === 2 ? 1 : 0)); return true; } if (k === "nvotes") { const V = this.vote, X = this.h.orders?.() ?? null; if (X && V?.code) void X.say("votes", { code: V.code }).then((r) => { if (r) V.count = r["votes"] as number[]; }); return true; } if (k === "nstop") { const V = this.vote, X = this.h.orders?.() ?? null; if (X && V?.code) void X.say("end", { code: V.code }); this.vote = null; return true; } return false;
   }
   set(k: string, v: string): boolean {
     const whole = (): number => (/^\d{1,7}$/.test(v.trim()) ? Number(v) : NaN), t = this.h.t;

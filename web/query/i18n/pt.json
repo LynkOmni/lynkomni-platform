@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "1439250e72dbc43c4a04aa6c7eb605c9b3044831a4ab7baa4d5d5216525c873a",
+ "source_sha256": "57cceb42ad2fd63616a165f1994528715543c7a51bcfe5d9f363d1d051623e36",
  "texts": {
   "qy_ad_do": "Fazer um rascunho de anúncio",
   "qy_ad_need": "Ainda não há dados. Na página de configuração, traga uma lista de palavras com preços por clique e escreva quantas de 100 pesquisas dão um clique.",
@@ -646,6 +646,7 @@
   "qy_st_live": "Publicado",
   "qy_st_refused": "Recusado",
   "qy_st_undone": "Anulado",
+  "qy_sure": "Remover {name}? Não é possível anular.",
   "qy_te": "Dizer aos motores de pesquisa o que mudou",
   "qy_te_how": "Ponha no seu site um ficheiro chamado {f}. Só contém isto:",
   "qy_te_is": "Está ligado.",

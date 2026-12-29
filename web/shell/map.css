@@ -85,7 +85,7 @@
 @media (prefers-reduced-motion: reduce) { .mp * { animation: none !important; transition: none !important; } }
 .mp .pl-get { font-size: 15px; } .mp .pl-head { margin: 0 0 4px; color: var(--text-primary); font-weight: 600; } .mp-body .pl-more { margin: 6px 0 0; color: var(--text-secondary); font-size: 14px; }
 .mp .pl-get ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .mp .pl-get li { display: flex; gap: 8px; align-items: flex-start; } .mp .pl-get li .ic { flex: none; inline-size: 18px; block-size: 18px; margin-block-start: 2px; color: var(--brand-ink); }
-.mp-line { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-block-start: 1px solid var(--border-subtle); } .mp-line > span:first-child { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; } .mp-line small, .mp-steps small { display: block; color: var(--text-secondary); }
+.mp-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 0; border-block-start: 1px solid var(--border-subtle); } .mp-line > span:first-child { flex: 1 1 140px; min-inline-size: 0; overflow-wrap: anywhere; } .mp-line small, .mp-steps small { display: block; color: var(--text-secondary); }
 .mp-inp.mp-area { block-size: 112px; padding-block: 10px; }
 .mp label.mp-file { position: relative; display: flex; align-items: center; justify-content: center; min-block-size: 48px; padding: 0 16px; margin-block-end: 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); color: var(--text-primary); font-weight: 600; cursor: pointer; }
 .mp-file input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: pointer; } .mp-file:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
@@ -94,5 +94,12 @@
 .mp .mp-tools [data-act="map:me"] { grid-column: 1 / -1; }
 .mp-body > .lf-msg { margin-block-end: 12px; }
 .mp[data-contrast="true"] :is(button, input, select, textarea, details, .mp-said) { border-color: var(--text-primary); } .mp[data-contrast="true"] :is(.mp-sub, small, dt) { color: var(--text-primary); }
-.mp details > .mp-line:last-child { margin-block-end: 10px; }
+.mp details > .mp-line:last-child { margin-block-end: 10px; } .mp details > .mp-row:last-child { margin-block-end: 0; padding-block-end: 10px; }
 .mp-scale { display: grid; gap: 2px; padding: 3px 8px; border-radius: var(--radius-small); background: var(--bg-base); direction: ltr; justify-items: start; } .mp-scale i { display: block; block-size: 6px; border: 2px solid var(--text-primary); border-block-start: 0; } .mp-scale b { font: 600 12px/1.2 var(--font-body); }
+/* live traffic: each level by its word, its colour and the shape of its line */
+.mp-jam { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 4px 10px; border-radius: var(--radius-small); background: var(--bg-base); font-size: 12px; } .mp-jam span { display: inline-flex; align-items: center; gap: 6px; } .mp-jam em { font-style: normal; color: var(--text-secondary); }
+.mp-jam i { inline-size: 18px; block-size: 3px; background: currentColor; } .mp-jam i[data-jam="slow"] { block-size: 5px; } .mp-jam i[data-jam="heavy"] { block-size: 6px; background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 7px); }
+.mp-plain { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.mp #mpPhoto > :is(.ph-pic, .bd-rules, .bd-marked) { margin-block: 8px 12px; }
+.mp details[open] { display: flow-root; } .mp .mp-sure { margin-block: 12px; }
+.mp .mp-table { inline-size: 100%; border-collapse: collapse; margin-block: 8px 10px; } .mp .mp-table :is(td, th) { padding: 8px 6px; text-align: start; border-block-end: 1px solid var(--border-subtle); font-weight: 400; overflow-wrap: anywhere; } .mp .mp-table thead th { color: var(--text-secondary); font-size: 14px; }

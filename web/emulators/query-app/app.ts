@@ -17,6 +17,8 @@ import { QyPut } from "../../../ts/src/queryput.js";
 import { QY_PAGES, QueryView } from "../../../ts/src/queryview.js";
 import type { QyPageId } from "../../../ts/src/queryview.js";
 import { wireEmails } from "../../../ts/src/emailfield.js";
+import { copyFieldHtml } from "../../../ts/src/copyfield.js";
+import { wireSends } from "../../../ts/src/sendcheck.js";
 import { qsNew, qsOther, qsWorld } from "../../../ts/src/querysample.js";
 
 declare const DATA: Build;
@@ -41,7 +43,7 @@ const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`statu
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const W2 = qsWorld(Math.floor(Date.now() / 1000));
 const V = new QueryView({
-  country: () => (S.country === "XX" ? "RW" : S.country),  accept: () => { V.page = "home"; }, open: (site) => { FRESH = false; V.load(site === W2.site ? W2 : qsOther(W2, site)); draw(); }, since: () => Math.floor(Date.now() / 1000), t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s), land: (x) => { try { return new Intl.DisplayNames([C.locale()], { type: "region" }).of(x) ?? x; } catch { return x; } },
+  copy: (name, value) => copyFieldHtml(t, { name, value, long: true, cls: "qv-code" }), country: () => (S.country === "XX" ? "RW" : S.country),  accept: () => { V.page = "home"; }, open: (site) => { FRESH = false; V.load(site === W2.site ? W2 : qsOther(W2, site)); draw(); }, since: () => Math.floor(Date.now() / 1000), t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s), land: (x) => { try { return new Intl.DisplayNames([C.locale()], { type: "region" }).of(x) ?? x; } catch { return x; } },
   money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD", trailingZeroDisplay: "stripIfInteger" } as Intl.NumberFormatOptions).format(cents / 100),   // the sample bakery's figures are in dollars
   day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)),
 }, W2);
@@ -56,7 +58,7 @@ let TRAIL: ScreenTrail<Partial<typeof N>> | null = null;
 const place = (): { id: string; path: string; step?: string } => ({ id: V.page, path: PATH, ...(V.page === "home" ? {} : { step: V.page }) });
 const seen = (): void => { const a = document.getElementById("address"), p = place(); if (a) a.textContent = `app.lynkomni.com${p.path}${p.step ? `?step=${p.step}` : ""}`; TRAIL?.seen(); };
 /** Draws the page again and keeps the menu, the reading place and the button in use where they were. */
-const PUT = new QyPut(() => document.getElementById("said"));
+const PUT = new QyPut(() => document.getElementById("said"), (k, v) => t(k, v));
 /** What the sample owner typed earlier; a new business has typed nothing. */
 const typedBefore = (): void => { for (const [k, n] of [["budget", 320], ["sales", 3]] as const) V.f[k] = FRESH ? "" : new Intl.NumberFormat(C.locale()).format(n); };
 function draw(): void {
@@ -76,11 +78,11 @@ function panel(): void {
   stateButtons($("#stateButtons"), STAGES.map((x) => x[0]), (k) => { const x = STAGES.find((y) => y[0] === k)!; S.body = x[1]; V.allOpen = k.endsWith("_open"); const fresh = k.includes("new"); if (fresh !== FRESH) { FRESH = fresh; V.load(fresh ? qsNew(Math.floor(Date.now() / 1000)) : W2); typedBefore(); } V.act(`go:${x[2]}`); V.act(`who:${x[3]}`); draw(); refit(); });
 }
 function main(): void {
-  S.country = DATA.packOrder[0] ?? ""; typedBefore(); panel(); draw();
+  S.country = DATA.packOrder[0] ?? ""; typedBefore(); panel(); draw(); wireSends(document, () => t);
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("#screen [data-qy]"); if (!b || b.hasAttribute("disabled")) return;
-    KEYS.hide(); if (V.out(b.dataset["qy"] ?? "", W.htmlLang(), el().getAttribute("dir") === "rtl" ? "rtl" : "ltr")) return; V.act(b.dataset["qy"] ?? ""); draw(); if (V.note) $("#screen").querySelector(".qv-note")?.scrollIntoView({ block: "nearest" }); });
+    KEYS.hide(); if (V.out(b.dataset["qy"] ?? "", W.htmlLang(), el().getAttribute("dir") === "rtl" ? "rtl" : "ltr")) return; V.act(b.dataset["qy"] ?? ""); draw(); if (V.note) $("#screen").querySelector(".qv-said")?.scrollIntoView({ block: "nearest" }); });
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, n = i.dataset?.["qin"]; if (n) V.f[n] = i.value; });
-  document.addEventListener("keydown", (e) => { const i = e.target as HTMLElement, a = i.dataset?.["enter"]; if (e.key === "Enter" && a) { e.preventDefault(); KEYS.hide(); V.act(a); draw(); } });
+  document.addEventListener("keydown", (e) => { const i = e.target as HTMLElement, a = i.dataset?.["enter"]; if (e.key === "Enter" && a) { e.preventDefault(); document.querySelector<HTMLElement>(`#screen [data-qy="${a}"]`)?.click(); } });
   document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement & HTMLSelectElement;
     if (i.dataset?.["qcol"]) { V.column(i.dataset["qcol"] as "word" | "count", Number(i.value)); draw(); }
     else if (i.dataset?.["qpick"]) { V.f[i.dataset["qpick"]] = i.value; if (["sendway", "lkof", "anfact", "wwword", "htword", "htkind", "fiorder", "fitag", "filand", "tgword"].includes(i.dataset["qpick"])) draw(); }

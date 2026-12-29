@@ -2636,6 +2636,26 @@
    "status": "built",
    "note": "Explains a line of the seller's LynkOmni bill from the bill itself",
    "offline": "never"
+  },
+  {
+   "id": "school_ask",
+   "area": "school",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "9B",
+   "status": "built",
+   "note": "LynkSchool: answers a plain question of the head, the bursar, the office or a teacher only with figures counted from the school's own records, and says which records; a teacher gets only their own classes; never a health note, a private report or what one family owes, never why, and never a comparison of people",
+   "offline": "device"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",
