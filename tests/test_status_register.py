@@ -41,5 +41,13 @@ class StatusRegister(unittest.TestCase):
         self.assertTrue(broken(lambda r: r["lost_bp"].update(partly_down=0.5)))               # no decimals
 
 
+class ServiceLine(unittest.TestCase):
+    """The service line (ts/src/statusline.ts) is for the people of a business and for a person's own account, never for customers' displays."""
+    def test_customers_displays_never_show_it(self):
+        for p in ['customer-display', 'lynk-kiosk', 'health-board', 'button-phone', 'gate-kiosk', 'booking-check-in-kiosk', 'order-board', 'gate-sign', 'lynk-dscreen', 'booking-arrivals-board', 'cctv-wall', 'guard-monitoring-wall', 'health-checkin']:
+            with open(os.path.join(ROOT, "web", "emulators", p, "shell.html"), encoding="utf-8") as f:
+                self.assertIn('id="screen" data-status="off"', f.read(), p)
+
+
 if __name__ == "__main__":
     unittest.main()
