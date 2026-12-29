@@ -5,6 +5,7 @@ const f = (v: R.RiFrac | null): string | null => (v ? `${v.n}/${v.d}` : null), p
 test("numbers, sums and rounding agree with the Python reference", () => {
   for (const [t, d, want] of V.numbers) assert.equal(f(R.riNumber(t, d)), want, `${t} ${d}`);
   for (const [t, d, want] of V.texts) assert.deepEqual(R.riNumbersIn(t, d).map(f), want, t);
+  for (const [q, t, want] of V.day_gaps) assert.deepEqual(R.riDayGaps(q, t), want, q + t);
   for (const [t, want] of V.clock) assert.deepEqual(R.riClockSpans(t).map(([s, x, y, h]) => [s, x, y, `${h.n}/${h.d}`]), want, t);
   for (const [t, want] of V.months) assert.deepEqual(R.riMonthsBetween(t), want, t);
   for (const [t, want] of V.minutes) assert.deepEqual(Object.fromEntries(R.riMinutesBeside(t)), want, t);

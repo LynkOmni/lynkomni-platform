@@ -2641,7 +2641,8 @@
    "set": "fifteenth"
   },
   {
-   "id": "paletten_15", "lang": "de",
+   "id": "paletten_15",
+   "lang": "de",
    "question": "Wie viele Paletten braucht die Lieferung?",
    "docs": [
     {
@@ -2751,7 +2752,8 @@
    "set": "fifteenth"
   },
   {
-   "id": "borg_terug", "lang": "nl",
+   "id": "borg_terug",
+   "lang": "nl",
    "question": "Hoeveel krijgt de huurder van de borg terug?",
    "docs": [
     {
@@ -2808,7 +2810,8 @@
    "set": "sixteenth"
   },
   {
-   "id": "bakkerij_korting", "lang": "nl",
+   "id": "bakkerij_korting",
+   "lang": "nl",
    "question": "Hoeveel betaalt het café voor de bestelling?",
    "docs": [
     {
@@ -2827,7 +2830,8 @@
    "set": "sixteenth"
   },
   {
-   "id": "heures_sup_16", "lang": "fr",
+   "id": "heures_sup_16",
+   "lang": "fr",
    "question": "Combien l'employé gagne-t-il pour cette semaine ?",
    "docs": [
     {
@@ -2865,7 +2869,8 @@
    "set": "sixteenth"
   },
   {
-   "id": "miete_teilen", "lang": "de",
+   "id": "miete_teilen",
+   "lang": "de",
    "question": "Wie viel zahlt Petra im Monat?",
    "docs": [
     {
@@ -2884,7 +2889,8 @@
    "set": "sixteenth"
   },
   {
-   "id": "cosecha_socios", "lang": "es",
+   "id": "cosecha_socios",
+   "lang": "es",
    "question": "¿Cuánto recibe cada socio?",
    "docs": [
     {
@@ -2922,7 +2928,8 @@
    "set": "sixteenth"
   },
   {
-   "id": "simu_salio", "lang": "sw",
+   "id": "simu_salio",
+   "lang": "sw",
    "question": "Amebaki na shilingi ngapi?",
    "docs": [
     {
@@ -2960,7 +2967,8 @@
    "set": "sixteenth"
   },
   {
-   "id": "festa_bolo", "lang": "pt",
+   "id": "festa_bolo",
+   "lang": "pt",
    "question": "Quantos bolos é preciso encomendar?",
    "docs": [
     {
@@ -2978,15 +2986,397 @@
    "working": "75 x 2/3 = 50; x 2 = 100; / 16 = 6.25, so 7",
    "set": "sixteenth"
   },
-  {"id": "family_trip", "question": "What does the family pay for the trip in all?", "docs": [{"name": "Prices", "text": "A ticket costs 14 USD. Children under 12 pay half. Each booking has a fee of 3 USD, once."}, {"name": "Booking", "text": "Two parents travel with their children, who are 9, 11 and 14 years old."}], "expect": ["59"], "working": "3 x 14 = 42; 2 x 7 = 14; + 3", "set": "seventeenth"},
-  {"id": "essence_trajet", "lang": "fr", "question": "Combien de litres d'essence faut-il acheter ?", "docs": [{"name": "Voiture", "text": "La voiture consomme 7 litres aux 100 kilomètres. Il reste 15 litres dans le réservoir."}, {"name": "Trajet", "text": "Le trajet fait 450 kilomètres à l'aller et autant au retour."}], "expect": ["48"], "working": "900 / 100 x 7 = 63; - 15", "set": "seventeenth"},
-  {"id": "kartons_flaschen", "lang": "de", "question": "Wie viele Kartons werden gebraucht?", "docs": [{"name": "Lager", "text": "Im Lager stehen 500 Flaschen. 20 davon sind zerbrochen und werden nicht verpackt."}, {"name": "Karton", "text": "In einen Karton passen 24 Flaschen. Ein Karton kostet 2 Euro."}], "expect": ["20"], "working": "480 / 24", "set": "seventeenth"},
-  {"id": "vuelto_rosa", "lang": "es", "question": "¿Cuánto dinero le devuelven a Rosa?", "docs": [{"name": "Compra", "text": "Rosa compra 3 kilos de manzanas a 2,40 euros el kilo y 2 panes a 1,15 euros cada uno. Tiene un vale de 1 euro."}, {"name": "Pago", "text": "Paga con un billete de 50 euros."}], "expect": ["41.50"], "working": "7.20 + 2.30 = 9.50; - 1 = 8.50; 50 - 8.50", "set": "seventeenth"},
-  {"id": "loan_interest", "question": "How much interest does the loan cost in all?", "docs": [{"name": "Loan", "text": "The shop borrows 6,000 USD and pays back 275 USD a month for 2 years."}, {"name": "Fee", "text": "The bank also takes a fee of 90 USD at the start, which is no interest."}], "expect": ["600"], "working": "24 x 275 = 6,600; - 6,000", "set": "seventeenth"},
-  {"id": "comissao_marco", "lang": "pt", "question": "Quanto ganha o vendedor em março?", "docs": [{"name": "Contrato", "text": "O vendedor recebe 900 euros por mês e 4 por cento de comissão, mas só sobre as vendas acima de 10.000 euros."}, {"name": "Março", "text": "Em março vendeu 16.500 euros."}], "expect": ["1160"], "working": "6,500 x 4% = 260; + 900", "set": "seventeenth"},
-  {"id": "safari_magunia", "lang": "sw", "question": "Lori linahitaji safari ngapi?", "docs": [{"name": "Mzigo", "text": "Kuna magunia 215 ghalani. Mteja mmoja ameshachukua magunia 20 mwenyewe."}, {"name": "Lori", "text": "Lori hubeba magunia 40 kwa safari moja."}], "expect": ["5"], "working": "195 / 40 = 4.9, so 5", "set": "seventeenth"},
-  {"id": "farina_giorni", "lang": "it", "question": "Per quanti giorni basta la farina?", "docs": [{"name": "Magazzino", "text": "In magazzino ci sono 186 chili di farina, ma 4 chili sono rovinati."}, {"name": "Forno", "text": "Il forno usa 14 chili di farina al giorno e vende 300 pani."}], "expect": ["13"], "working": "182 / 14", "set": "seventeenth"},
-  {"id": "yearly_cheaper", "question": "How much cheaper is the yearly plan than paying every month for a year?", "docs": [{"name": "Plans", "text": "The plan costs 19 USD a month, or 180 USD for a whole year."}, {"name": "Set-up", "text": "Everybody pays 12 USD once for the set-up, with either plan."}], "expect": ["48"], "working": "12 x 19 = 228; - 180; the set-up is the same", "set": "seventeenth"},
-  {"id": "untung_payung", "lang": "id", "question": "Berapa keuntungan toko dari payung itu?", "docs": [{"name": "Pembelian", "text": "Toko membeli 80 payung seharga 25.000 rupiah per buah."}, {"name": "Penjualan", "text": "Sebanyak 65 payung terjual seharga 42.000 rupiah per buah. Sisanya dijual dengan setengah harga itu."}], "expect": ["1045000"], "working": "65 x 42,000 = 2,730,000; 15 x 21,000 = 315,000; - 80 x 25,000 = 2,000,000", "set": "seventeenth"}
+  {
+   "id": "family_trip",
+   "question": "What does the family pay for the trip in all?",
+   "docs": [
+    {
+     "name": "Prices",
+     "text": "A ticket costs 14 USD. Children under 12 pay half. Each booking has a fee of 3 USD, once."
+    },
+    {
+     "name": "Booking",
+     "text": "Two parents travel with their children, who are 9, 11 and 14 years old."
+    }
+   ],
+   "expect": [
+    "59"
+   ],
+   "working": "3 x 14 = 42; 2 x 7 = 14; + 3",
+   "set": "seventeenth"
+  },
+  {
+   "id": "essence_trajet",
+   "lang": "fr",
+   "question": "Combien de litres d'essence faut-il acheter ?",
+   "docs": [
+    {
+     "name": "Voiture",
+     "text": "La voiture consomme 7 litres aux 100 kilomètres. Il reste 15 litres dans le réservoir."
+    },
+    {
+     "name": "Trajet",
+     "text": "Le trajet fait 450 kilomètres à l'aller et autant au retour."
+    }
+   ],
+   "expect": [
+    "48"
+   ],
+   "working": "900 / 100 x 7 = 63; - 15",
+   "set": "seventeenth"
+  },
+  {
+   "id": "kartons_flaschen",
+   "lang": "de",
+   "question": "Wie viele Kartons werden gebraucht?",
+   "docs": [
+    {
+     "name": "Lager",
+     "text": "Im Lager stehen 500 Flaschen. 20 davon sind zerbrochen und werden nicht verpackt."
+    },
+    {
+     "name": "Karton",
+     "text": "In einen Karton passen 24 Flaschen. Ein Karton kostet 2 Euro."
+    }
+   ],
+   "expect": [
+    "20"
+   ],
+   "working": "480 / 24",
+   "set": "seventeenth"
+  },
+  {
+   "id": "vuelto_rosa",
+   "lang": "es",
+   "question": "¿Cuánto dinero le devuelven a Rosa?",
+   "docs": [
+    {
+     "name": "Compra",
+     "text": "Rosa compra 3 kilos de manzanas a 2,40 euros el kilo y 2 panes a 1,15 euros cada uno. Tiene un vale de 1 euro."
+    },
+    {
+     "name": "Pago",
+     "text": "Paga con un billete de 50 euros."
+    }
+   ],
+   "expect": [
+    "41.50"
+   ],
+   "working": "7.20 + 2.30 = 9.50; - 1 = 8.50; 50 - 8.50",
+   "set": "seventeenth"
+  },
+  {
+   "id": "loan_interest",
+   "question": "How much interest does the loan cost in all?",
+   "docs": [
+    {
+     "name": "Loan",
+     "text": "The shop borrows 6,000 USD and pays back 275 USD a month for 2 years."
+    },
+    {
+     "name": "Fee",
+     "text": "The bank also takes a fee of 90 USD at the start, which is no interest."
+    }
+   ],
+   "expect": [
+    "600"
+   ],
+   "working": "24 x 275 = 6,600; - 6,000",
+   "set": "seventeenth"
+  },
+  {
+   "id": "comissao_marco",
+   "lang": "pt",
+   "question": "Quanto ganha o vendedor em março?",
+   "docs": [
+    {
+     "name": "Contrato",
+     "text": "O vendedor recebe 900 euros por mês e 4 por cento de comissão, mas só sobre as vendas acima de 10.000 euros."
+    },
+    {
+     "name": "Março",
+     "text": "Em março vendeu 16.500 euros."
+    }
+   ],
+   "expect": [
+    "1160"
+   ],
+   "working": "6,500 x 4% = 260; + 900",
+   "set": "seventeenth"
+  },
+  {
+   "id": "safari_magunia",
+   "lang": "sw",
+   "question": "Lori linahitaji safari ngapi?",
+   "docs": [
+    {
+     "name": "Mzigo",
+     "text": "Kuna magunia 215 ghalani. Mteja mmoja ameshachukua magunia 20 mwenyewe."
+    },
+    {
+     "name": "Lori",
+     "text": "Lori hubeba magunia 40 kwa safari moja."
+    }
+   ],
+   "expect": [
+    "5"
+   ],
+   "working": "195 / 40 = 4.9, so 5",
+   "set": "seventeenth"
+  },
+  {
+   "id": "farina_giorni",
+   "lang": "it",
+   "question": "Per quanti giorni basta la farina?",
+   "docs": [
+    {
+     "name": "Magazzino",
+     "text": "In magazzino ci sono 186 chili di farina, ma 4 chili sono rovinati."
+    },
+    {
+     "name": "Forno",
+     "text": "Il forno usa 14 chili di farina al giorno e vende 300 pani."
+    }
+   ],
+   "expect": [
+    "13"
+   ],
+   "working": "182 / 14",
+   "set": "seventeenth"
+  },
+  {
+   "id": "yearly_cheaper",
+   "question": "How much cheaper is the yearly plan than paying every month for a year?",
+   "docs": [
+    {
+     "name": "Plans",
+     "text": "The plan costs 19 USD a month, or 180 USD for a whole year."
+    },
+    {
+     "name": "Set-up",
+     "text": "Everybody pays 12 USD once for the set-up, with either plan."
+    }
+   ],
+   "expect": [
+    "48"
+   ],
+   "working": "12 x 19 = 228; - 180; the set-up is the same",
+   "set": "seventeenth"
+  },
+  {
+   "id": "untung_payung",
+   "lang": "id",
+   "question": "Berapa keuntungan toko dari payung itu?",
+   "docs": [
+    {
+     "name": "Pembelian",
+     "text": "Toko membeli 80 payung seharga 25.000 rupiah per buah."
+    },
+    {
+     "name": "Penjualan",
+     "text": "Sebanyak 65 payung terjual seharga 42.000 rupiah per buah. Sisanya dijual dengan setengah harga itu."
+    }
+   ],
+   "expect": [
+    "1045000"
+   ],
+   "working": "65 x 42,000 = 2,730,000; 15 x 21,000 = 315,000; - 80 x 25,000 = 2,000,000",
+   "set": "seventeenth"
+  },
+  {
+   "id": "late_book",
+   "question": "What is Ada's late fee?",
+   "docs": [
+    {
+     "name": "Rules",
+     "text": "A book brought back late costs 3 USD for each day after the due day."
+    },
+    {
+     "name": "Loan",
+     "text": "Ada borrowed the book on 13 April. It was due on 4 May and came back on 19 May."
+    }
+   ],
+   "expect": [
+    "45"
+   ],
+   "working": "4 to 19 May is 15 days: 15 x 3",
+   "set": "eighteenth"
+  },
+  {
+   "id": "new_year_stay",
+   "question": "What does the whole stay cost?",
+   "docs": [
+    {
+     "name": "Booking",
+     "text": "One room from 28 December 2026 to 3 January 2027 at 85 EUR a night."
+    },
+    {
+     "name": "Breakfast",
+     "text": "Breakfast costs 12 EUR for each night of the stay."
+    }
+   ],
+   "expect": [
+    "582"
+   ],
+   "working": "6 nights x (85 + 12)",
+   "set": "eighteenth"
+  },
+  {
+   "id": "location_voiture",
+   "lang": "fr",
+   "question": "Combien coûte la location de la voiture ?",
+   "docs": [
+    {
+     "name": "Contrat",
+     "text": "La voiture est louée du 3 au 12 mars. Le premier et le dernier jour comptent tous les deux."
+    },
+    {
+     "name": "Tarif",
+     "text": "La location coûte 40 EUR par jour."
+    }
+   ],
+   "expect": [
+    "400"
+   ],
+   "working": "3 to 12 March with both days is 10 days: 10 x 40",
+   "set": "eighteenth"
+  },
+  {
+   "id": "verzug",
+   "lang": "de",
+   "question": "Wie viel muss Herr Kurz insgesamt zahlen, wenn er am 2. Mai zahlt?",
+   "docs": [
+    {
+     "name": "Rechnung",
+     "text": "Die Rechnung an Herrn Kurz beträgt 600 EUR und war am 10. April fällig."
+    },
+    {
+     "name": "Regel",
+     "text": "Für jeden Tag nach dem Fälligkeitstag kommen 1,50 EUR dazu."
+    }
+   ],
+   "expect": [
+    "633"
+   ],
+   "working": "10 April to 2 May is 22 days: 600 + 22 x 1.50",
+   "set": "eighteenth"
+  },
+  {
+   "id": "jenereta",
+   "lang": "sw",
+   "question": "Gharama ya kukodisha jenereta ni kiasi gani?",
+   "docs": [
+    {
+     "name": "Mkataba",
+     "text": "Jenereta imekodishwa kuanzia tarehe 3 Juni hadi tarehe 9 Juni. Siku ya kwanza na ya mwisho zote zinahesabiwa."
+    },
+    {
+     "name": "Bei",
+     "text": "Bei ni 12,000 TZS kwa siku."
+    }
+   ],
+   "expect": [
+    "84000"
+   ],
+   "working": "3 to 9 June with both days is 7 days: 7 x 12,000",
+   "set": "eighteenth"
+  },
+  {
+   "id": "aparcamiento",
+   "lang": "es",
+   "question": "¿Cuánto cuesta el aparcamiento?",
+   "docs": [
+    {
+     "name": "Reserva",
+     "text": "El coche se queda del 5 al 20 de julio."
+    },
+    {
+     "name": "Tarifa",
+     "text": "El aparcamiento cuesta 6 EUR por noche."
+    }
+   ],
+   "expect": [
+    "90"
+   ],
+   "working": "5 to 20 July is 15 nights: 15 x 6",
+   "set": "eighteenth"
+  },
+  {
+   "id": "storage_weeks",
+   "question": "How much does the storage cost in all?",
+   "docs": [
+    {
+     "name": "Agreement",
+     "text": "The boxes were stored from 1 March to 29 March."
+    },
+    {
+     "name": "Price",
+     "text": "Storage costs 14 USD for each full week."
+    }
+   ],
+   "expect": [
+    "56"
+   ],
+   "working": "28 days are 4 weeks: 4 x 14",
+   "set": "eighteenth"
+  },
+  {
+   "id": "early_payer",
+   "question": "How much must Omar pay if he pays on 17 September?",
+   "docs": [
+    {
+     "name": "Invoice",
+     "text": "Invoice to Omar of 5 September: 1,500 USD."
+    },
+    {
+     "name": "Terms",
+     "text": "Whoever pays within 14 days of the invoice day pays 2 percent less."
+    }
+   ],
+   "expect": [
+    "1470"
+   ],
+   "working": "12 days is within 14: 1,500 x 0.98",
+   "set": "eighteenth"
+  },
+  {
+   "id": "machine_back",
+   "question": "On which day did the drill come back?",
+   "docs": [
+    {
+     "name": "Loan",
+     "text": "The drill was lent on 6 October. It was due back on 20 October."
+    },
+    {
+     "name": "Fee",
+     "text": "Each day after the due day costs 4 USD."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "the day it came back is not given",
+   "set": "eighteenth"
+  },
+  {
+   "id": "casa_praia",
+   "lang": "pt",
+   "question": "Quanto falta pagar pela casa?",
+   "docs": [
+    {
+     "name": "Reserva",
+     "text": "A casa está reservada de 27 de agosto a 4 de setembro, a 300 reais por noite."
+    },
+    {
+     "name": "Sinal",
+     "text": "O cliente já pagou um sinal de 500 reais."
+    }
+   ],
+   "expect": [
+    "1900"
+   ],
+   "working": "27 August to 4 September is 8 nights: 8 x 300 - 500",
+   "set": "eighteenth"
+  }
  ]
 }

@@ -43,6 +43,23 @@ class Rian(unittest.TestCase):
     def test_the_minutes_of_a_day_and_of_a_week_may_stand_in_a_sum(self):
         self.assertEqual([R.work_out("3 * (10080 / 5)", {}, [3, 5]), R.work_out("1440 / 5", {}, [5]), R.work_out("10081 / 5", {}, [5])], [6048, 288, None])
 
+    def test_the_days_between_two_dates_are_counted_for_a_sum(self):
+        docs = [{"name": "Rule", "text": "A loan paid back late costs 2,000 RWF for each day after the due day."}, {"name": "Loan", "text": "Paul owes 150,000 RWF. The due day is 12 June."}]
+        facts = '{"facts":[{"name":"fee","value":"2,000","passage":1},{"name":"loan","value":"150,000","passage":2}]}'
+        seen = []
+
+        def model(sum_):
+            def ask(p):
+                seen.append(p["user"])
+                return again(p, job) or {"plan": '{"asks":[{"ask":"total","kind":"number"}]}', "read": facts}.get(p["kind"]) or json.dumps({"sum": sum_})
+            return ask
+        for sum_, want in (("F2 + F1 * 6", "162000"), ("F2 + F1 * 8", None)):          # 150,000 + 6 x 2,000; 8 days stand nowhere
+            job = R.start("How much must Paul pay on 18 June?", docs, "business_computer")
+            self.assertEqual(want, R.run(job, model(sum_))["asks"][0].get("value"))
+        self.assertTrue(any("12 June to 18 June are 6 days, or 7 when" in x for x in seen))
+        self.assertFalse(any("does not use these numbers" in x and "12 (" in x for x in seen))   # the two dates are the six days
+        self.assertEqual((), tuple(R.day_gaps("Total?", ("From 27 February to 2 March.",))))      # differs in a leap year: never guessed
+
     def test_files_are_current(self):
         self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", "rian_vectors.py"), "--check"]).returncode, 0)
 

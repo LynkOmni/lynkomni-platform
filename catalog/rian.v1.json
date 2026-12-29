@@ -73,6 +73,8 @@
   "sum_chars": 300,
   "unit_chars": 20,
   "unit_tries": 2,
+  "days_max": 3,
+  "to_words": ["to", "till", "until", "through", "au", "al", "a", "à", "até", "hasta", "bis", "bis zum", "tot", "t/m", "till och med", "til", "do", "до", "la", "hadi", "sampai", "hingga", "đến", "حتى", "إلى", "تا"],
   "percent_first": ["%", "٪", "％", "yüzde", "asilimia", "百分之", "ร้อยละ"],
   "percent_words": [
    "%",
@@ -644,6 +646,7 @@
   "two_prices": "\n- The passages give one price for buying and one for selling. Unless they say otherwise, both are said from the side of whoever wrote the price list: the buying price counts when the customer hands over the thing that is priced, the selling price when the customer takes it.",
   "counts": "\n- Already checked for this case: the price that counts is {{prices}}, not the other one.",
   "months": "\n- Counted for you: {{from}} to {{to}}, both months included, are {{n}} months ({{list}}).",
+  "days": "\n- Counted for you: {{from}} to {{to}} are {{n}} days, or {{both}} when the first and the last day both count.",
   "hours": "\n- Counted for you: {{from}} to {{to}} are {{n}} hours. A break the passages name still has to be taken off.",
   "parts": "\n- \"{{word}}\" in the passages is a part of an amount: that amount {{how}}. It is not a figure to add or to take off.",
   "spell": "\n- An earlier reply used {{loose}}, which stands nowhere in the passages: it was worked out in the head. Write the whole sum again, and in place of {{loose}} put the sum it comes from, in brackets, with the names F1, F2 and so on and the numbers of the passages. Never write a result.",

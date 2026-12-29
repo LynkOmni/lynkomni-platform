@@ -1,6 +1,6 @@
 /** LynkRian reads the terms of a contract for LynkFiles, the port of core/rian_contract.py: the model points at words, LynkOmni finds them in the
  *  document and reads the day, the amount or the number in them itself. RtmReader hands a finished reading to LynkAssist's own door (readlive.ts). */
-import { RI_MONTH, RI_MONTHS, riDigits, riFrac, riJson, riMarks, riNamed, riNumber, riNumbersIn, riOneNumber, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces, riWordAt } from "./rian.js";
+import { riDays, riDigits, riFrac, riJson, riMarks, riNamed, riNumber, riNumbersIn, riOneNumber, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces, riWordAt } from "./rian.js";
 import type { RiPassage } from "./rian.js";
 import { RIAN } from "./rian.generated.js";
 import { RIAN_CONTRACT } from "./riancontract.generated.js";
@@ -25,34 +25,10 @@ export function rtmNear(term: string, text: string): string[] {
   const re = RTM_NEAR.find(([t]) => t === term)?.[1]; if (!re) return [];
   return rtmSentences(text).filter((s) => re.test(riMarks(s.toLowerCase())));
 }
-const rtmDay = (y: string, m: number, d: string): string | null => { const s = `${y}-${String(m).padStart(2, "0")}-${d.padStart(2, "0")}`, t = Date.parse(`${s}T00:00:00Z`); return y !== "0000" && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? s : null; };
-const rtmGap = (from: string, to: string): number => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 864e5);
-/** A day written without its year is the one nearest to today. */
-function rtmNearest(month: number, day: string, today: string): string | null {
-  const y = Number(today.slice(0, 4)), days = [1, 0, -1].map((k) => rtmDay(String(y + k), month, day)).filter((d): d is string => !!d);
-  return days.sort((a, b) => Math.abs(rtmGap(today, a)) - Math.abs(rtmGap(today, b)))[0] ?? null;
-}
 /** Whether a text speaks of days ("how many days"), in any finished language. */
 export function rtmSaysDays(text: string): boolean { return new RegExp(RTM_UNIT.day!, "u").test(riDigits(text).toLowerCase()); }
-/** Every calendar day written in a text. 03/04/2027 can be two days, so it is none. With today, also days without a year: the one nearest to today. */
-export function rtmDays(text: string, today?: string): string[] {
-  const t = riDigits(text), low = Array.from(t).map((c) => (c.toLowerCase().length === c.length ? c.toLowerCase() : c)).join(""), out: (string | null)[] = [];
-  for (const m of t.matchAll(/(?<![0-9])([0-9]{4})\s*[-/.\u5e74\ub144]\s*([0-9]{1,2})\s*[-/.\u6708\uc6d4]\s*([0-9]{1,2})(?![0-9])/g)) out.push(rtmDay(m[1]!, Number(m[2]), m[3]!));
-  for (const m of t.matchAll(/(?<![0-9.,/-])([0-9]{1,2})\s*([-/.])\s*([0-9]{1,2})\s*\2\s*([0-9]{4})(?![0-9])/g)) {
-    const a = Number(m[1]), b = Number(m[3]); out.push(a > 12 || a === b || m[2] === "." ? rtmDay(m[4]!, b, m[1]!) : b > 12 ? rtmDay(m[4]!, a, m[3]!) : null);
-  }
-  for (const m of low.matchAll(RI_MONTH)) {
-    if (/^[0-9]/.test(m[0])) continue;
-    const month = RI_MONTHS.get(m[0])! + 1, end = m.index + m[0].length, after = low.slice(end, end + 24);
-    const before = /(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa|\u06cc)?[.\s,-]*(?:\p{L}{1,3}\s+)?$/u.exec(low.slice(Math.max(0, m.index - 12), m.index)), y = /^[\p{L}\p{N}_]{0,6}[.,\s]*(?:[\p{L}\p{N}_]{1,3}\s+)?([0-9]{4})(?![0-9])/u.exec(after);
-    const first = /(?<![0-9])([0-9]{4})\s+$/.exec(low.slice(Math.max(0, m.index - 12), m.index)), last = /^\s+([0-9]{1,2})(?![0-9]|[.,][0-9])/.exec(after); if (first && last) { out.push(rtmDay(first[1]!, month, last[1]!)); continue; }   // "2026 Ukuboza 28", as Kinyarwanda, Pashto and Sindhi write it
-    if (before && y) { out.push(rtmDay(y[1]!, month, before[1]!)); continue; }
-    const x = /^[\p{L}\p{N}_]{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?[.,\s]+([0-9]{4})(?![0-9])/u.exec(after); if (x) { out.push(rtmDay(x[2]!, month, x[1]!)); continue; }
-    const alone = today ? before ?? /^[\p{L}\p{N}_]{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?\s*(?=$|[.,;:!?)])/u.exec(after) : null; if (alone) out.push(rtmNearest(month, alone[1]!, today!));
-  }
-  if (today) for (const m of t.matchAll(/(?<![0-9\u5e74\ub144])(?<![\u5e74\ub144]\s)([0-9]{1,2})\s*[\u6708\uc6d4]\s*([0-9]{1,2})\s*[\u65e5\uc77c]/g)) out.push(rtmNearest(Number(m[1]), m[2]!, today));
-  return [...new Set(out.filter((d): d is string => !!d))];
-}
+/** Every calendar day written in a text (ts/src/rian.ts). */
+export const rtmDays = riDays;
 /** The whole numbers of a text that stand beside a unit, in either order ("90 days", "siku 90"). */
 export function rtmWithUnit(text: string, unit: "day" | "month" | "year", decimal: string): number[] {
   const t = riDigits(text).toLowerCase(), out: number[] = [];
