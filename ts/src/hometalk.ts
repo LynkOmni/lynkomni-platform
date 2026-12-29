@@ -10,8 +10,8 @@ import type { LiveUpkeep } from "./propertycare.js";
 import { PROPERTY } from "./property.generated.js";
 
 export interface HtThread { id: string; lease: string; person: string; job: string | null; msgs: ChatMsg[]; /** Messages from the other side not read yet. */ office_unread: number; tenant_unread: number }
-export const HT_MOST = 1000;
-const htNo = (why: string): LetRes => ({ ok: false, why });
+export const HOME_TALK_MOST = 1000;
+const homeTalkNo = (why: string): LetRes => ({ ok: false, why });
 
 export class HomeTalk {
   threads: HtThread[] = []; private n = 0;
@@ -20,14 +20,14 @@ export class HomeTalk {
   thread(person: string, lease: string, job: string | null = null): HtThread | undefined { return this.threads.find((t) => t.person === person && t.lease === lease && t.job === job); }
   /** The conversation is made with its first message, never by looking. */
   write(person: string, lease: string, job: string | null, draft: string, t: ChatLook["t"], online: boolean, masked = false): LetRes & { found?: string[] } {
-    if (!this.mine(person, lease) || (job && !this.care.tenantJobs(person).some((j) => j.id === job))) return htNo("not_allowed"); const r = this.checked(draft, t, masked); if (!r.text) return { ok: false, why: r.found.length ? "masked" : "what", found: r.found };
+    if (!this.mine(person, lease) || (job && !this.care.tenantJobs(person).some((j) => j.id === job))) return homeTalkNo("not_allowed"); const r = this.checked(draft, t, masked); if (!r.text) return { ok: false, why: r.found.length ? "masked" : "what", found: r.found };
     let x = this.thread(person, lease, job); if (!x) { x = { id: `ht${++this.n}`, lease, person, job, msgs: [], office_unread: 0, tenant_unread: 0 }; this.threads.push(x); } this.put(x, "customer", r.text, online); if (online) x.office_unread += 1; return { ok: true, id: x.id };
   }
   answer(by: string, id: string, draft: string, t: ChatLook["t"], online: boolean, masked = false): LetRes & { found?: string[] } {
-    const x = this.threads.find((y) => y.id === id), s = this.h.staff.find((y) => y.id === by); if (!s || !this.h.can(by, PROPERTY.upkeep.set)) return htNo("not_allowed"); if (!x) return htNo("nothing_waiting"); const r = this.checked(draft, t, masked); if (!r.text) return { ok: false, why: r.found.length ? "masked" : "what", found: r.found };
+    const x = this.threads.find((y) => y.id === id), s = this.h.staff.find((y) => y.id === by); if (!s || !this.h.can(by, PROPERTY.upkeep.set)) return homeTalkNo("not_allowed"); if (!x) return homeTalkNo("nothing_waiting"); const r = this.checked(draft, t, masked); if (!r.text) return { ok: false, why: r.found.length ? "masked" : "what", found: r.found };
     this.put(x, "business", r.text, online, s.name); if (online) x.tenant_unread += 1; return { ok: true };
   }
-  private checked(draft: string, t: ChatLook["t"], masked: boolean): { text: string; found: string[] } { const r = prepareSend(this.reg, t, [...draft].slice(0, HT_MOST).join("")); return r.found.length && !masked ? { text: "", found: r.found } : r; }
+  private checked(draft: string, t: ChatLook["t"], masked: boolean): { text: string; found: string[] } { const r = prepareSend(this.reg, t, [...draft].slice(0, HOME_TALK_MOST).join("")); return r.found.length && !masked ? { text: "", found: r.found } : r; }
   private put(x: HtThread, author: "customer" | "business", text: string, online: boolean, name = ""): void { const at = this.now(); x.msgs.push({ id: `m${++this.n}`, author, out: author === "customer", text, at, state: online ? "sent" : "queued", times: { written: at, ...(online ? { sent: at } : {}) }, ...(name ? { from: { name } } : {}) }); }
   /** With internet, what waits goes out and the cloud takes what was sent. True when something changed. */
   tick(online: boolean): boolean { if (!online) return false; let moved = false; for (const x of this.threads) for (const m of x.msgs) { if (m.state === "queued") { m.state = "sent"; if (m.author === "customer") x.office_unread += 1; else x.tenant_unread += 1; moved = true; } else if (m.state === "sent") { m.state = "accepted"; moved = true; } } return moved; }
