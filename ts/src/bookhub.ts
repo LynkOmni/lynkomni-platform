@@ -8,5 +8,6 @@ import type { MpHost } from "./bookmore.js";
 import { OutPart } from "./bookout.js";
 import { RoomPart } from "./bookroom.js";
 import { ShowPart } from "./bookshow.js";
+import { SleepPart } from "./stayshopview.js";
 
-export const mpOpen = (h: MpHost): MoreHub => new MoreHub([new ShowPart(h), new OutPart(h), new CarePart(h), new RoomPart(h), new FamilyPart(h), new SellPart(h), ...(h.find ? [new MixPart(h)] : [])], h);
+export const mpOpen = (h: MpHost): MoreHub => new MoreHub([new SleepPart(h), new ShowPart(h), new OutPart(h), new CarePart(h), new RoomPart(h), new FamilyPart(h), new SellPart(h), ...(h.find ? [new MixPart(h)] : [])], h);
