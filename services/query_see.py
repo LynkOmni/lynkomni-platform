@@ -179,6 +179,28 @@ class QuerySee:
         if len(out) == 1 and out[0]["kind"] == "page" and out[0]["status"] is not None: out[0]["more"] = s._page(owner, site, at, path, day, shown)
         return out
 
+    def pair(s, owner, role, site, mine, other):
+        """Two pages side by side: one of the business's own, and another own page, a rival's page it watches, or a page read for a page plan.
+        Only from what was read already: title, headings, length and the day."""
+        s.q._site(owner, site)
+        if role not in Q.REG["roles"]["read"] or role == "client": raise PermissionError("not_allowed")
+        if not all(isinstance(x, str) and 0 < len(x) <= Q.ROBOT["address_max"] for x in (mine, other)) or mine == other: raise ValueError("not_complete")
+        one = lambda sql, *a: s.db.execute(sql, a).fetchone(); front = s.q._site(owner, site)["front"].rstrip("/")
+        def own(path):
+            r = one("select page, title, h1 from qy_face where owner=? and site=? and page in (?,?) limit 1", owner, site, front + path, path)
+            if not r: raise LookupError("not_found")
+            l = one("select heads from qy_list where owner=? and address=?", owner, r[0]); k = json.loads((one("select kept from qy_print where owner=? and site=? and address=?", owner, site, r[0]) or ["{}"])[0])
+            heads = l[0].split(" · ") if l and l[0] else [r[2]] if r[2] else []
+            if l and len(l[0]) >= 1000: heads = heads[:-1]                                    # the last one was cut off
+            return {"address": r[0], "own": True, "title": r[1], "heads": heads, "words": k.get("words"), "day": None}
+        def theirs(a):
+            r = one("select x.day, x.page from qy_seen x join qy_watch w on w.owner=x.owner and w.address=x.address where w.owner=? and w.site=? and w.address=?", owner, site, a)
+            if r: p = json.loads(r[1]); return {"address": a, "own": False, "title": p.get("title", ""), "heads": p.get("heads", []), "words": p.get("words"), "day": r[0]}
+            r = one("select heads, words, asked from qy_outline where owner=? and site=? and address=? and state='read' order by asked desc limit 1", owner, site, a)
+            if not r: raise LookupError("not_found")
+            return {"address": a, "own": False, "title": None, "heads": json.loads(r[0] or "[]"), "words": r[1], "day": _today(r[2])}
+        return {"mine": own(mine), "other": own(other) if other.startswith("/") else theirs(other)}
+
     def _page(s, owner, site, address, path, day, shown):
         """Everything known about one page, when it is asked for alone (catalog "table")."""
         many = lambda sql, *a: s.db.execute(sql, a).fetchall(); me = (owner, site); T = Q.REG["table"]

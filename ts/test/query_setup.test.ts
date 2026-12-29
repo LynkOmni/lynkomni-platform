@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { QUERY_REG } from "../src/query.generated.js";
 import { QY_ASKS, qyAsk } from "../src/queryask.js";
+import { qyOnlyThere } from "../src/querysee.js";
 import { qyLinkText, qyLostSites, qyReadLinks, qySaidLinks, qyWouldWin } from "../src/queryown.js";
 import { qyCarries, qyNamed, qyWrongDesk } from "../src/querydesk.js";
 import { qyOldPages } from "../src/querycontent.js";
@@ -439,4 +440,10 @@ test("what others say in their links: read from the list's own column, each webs
   assert.deepEqual(qySaidLinks(got, S, ["Ama's Bread"], ["rye bread", "bread"]), { sites: 5, kinds: { name: 2, address: 1, word: 1, other: 1, none: 1 }, rows: [{ text: "Ama’s bread", kind: "name", sites: 2 }, { text: "click here", kind: "other", sites: 1 }, { text: "fresh rye bread here", kind: "word", sites: 1 }, { text: "https://amas-bread.example/rye", kind: "address", sites: 1 }], all: 4 });
   assert.equal(qySaidLinks(qyReadLinks("a.example", null).links, S, [], []), null); const { v, w } = make(); v.page = "links"; const h = v.draw(); assert.ok(h.includes(W["qy_aw"]!) && h.includes(W["qy_aw_top"]!)); v.page = "home"; v.f["rpadd"] = "said"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_aw"]!));
   w.live.setLinks("Ama", w.site, "", [{ from: "https://a.example/", to: null }]); v.page = "links"; assert.ok(v.draw().includes(W["qy_aw_need"]!)); w.live.setLinks("Ama", w.site, "", got); assert.deepEqual((w.live.changes.at(-1)!.data as { rows: unknown[][] }).rows.map((x) => x.length), [3, 3, 3, 3, 3, 3, 3, 2, 2]);
+});
+test("a page beside another: only what was read, and which headings only one of them has", () => {
+  assert.deepEqual(qyOnlyThere(["Our rye bread", "PRICES of rye bread", "How we bake", "how we  bake!", "", "パンの値段"], ["Prices of our rye bread", "Rye bread", "Bake", "パンの作り方"]), ["How we bake", "パンの値段"]);
+  const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "tools"; v.draw(); v.f["prmine"] = v.f["prother"] = "/rye"; v.act("pair"); assert.equal(v.note!.text, W["qy_why_same_page"]);
+  v.f["prother"] = "https://good-oven.example/rye"; v.f["prword"] = "rye bread"; v.act("pair"); const h = plain(v.draw()); for (const x of ["good-oven.example/rye", "Rye bread from 3,200", "410", W["qy_pr_there"]!, "Fresh bread every morning", W["qy_pr_here"]!]) assert.ok(h.includes(x), x); assert.ok(!h.includes("<li class=\"qv-row\"><span>Our rye bread"), "rye bread is on both");
+  assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_pr"]!)); const o = w.outlines[0]!.results.find((x) => !x.address.includes("good-oven"))!.address; v.f["prother"] = o; v.act("pair"); assert.ok(v.draw().includes(W["qy_no_data"]!), "the title of a page read for a plan is not kept"); assert.equal(w.live.bringPair("Lina", w.site, "/rye", "/").ok, false); assert.deepEqual(w.live.bringPair("Ama", w.site, "/rye", ""), { ok: false, why: "fields" });
 });

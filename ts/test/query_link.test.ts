@@ -42,6 +42,10 @@ test("many pages and words come side by side, asked offline, and again when the 
   d.net.on = true; d.net.lose = 1; assert.equal(await d.link.sync(), "offline"); assert.equal(await d.link.sync(), "fresh"); assert.equal(d.link.world!.table!.length, 3); v = view(d.link.world!, d.link); v.page = "tools"; const h = v.draw();
   for (const x of ["/rye", "rye bread", W["qy_tb_b"]!, W["qy_why_not_yours"]!]) assert.ok(h.includes(x), x); assert.equal(d.link.world!.table, null); assert.ok(v.draw().includes(W["qy_why_not_yours"]!), "it stays until another list is asked for");
 });
+test("two pages come side by side, again when the answer was lost", async () => {
+  const d = device("Keza", "staff"); await d.link.sync(); let v = view(d.link.world!, d.link); v.page = "tools"; v.draw(); const own = d.link.world!.pages.filter((p) => p.title).map((p) => new URL(p.address).pathname); assert.ok(own.length > 1); v.f["prmine"] = own[0]!; v.f["prother"] = own[1]!; v.act("pair"); assert.equal(v.note!.text, W["qy_moment"]);
+  d.net.lose = 1; assert.equal(await d.link.sync(), "offline"); await d.link.sync(); assert.ok(d.link.world!.pair); v = view(d.link.world!, d.link); v.page = "tools"; const h = v.draw(); assert.ok(h.includes(W["qy_pr_words"]!)); assert.equal(d.link.world!.pair, null); assert.ok(v.draw().includes(W["qy_pr_words"]!));
+});
 test("the owner takes everything along, and removes a website only by typing its address", async () => {
   const codes: string[] = [], a = device("Ama", "owner", undefined, undefined, "desk-2", { take: (x) => { codes.push(x); } }); await a.link.sync(); const v = view(a.link.world!, a.link); v.page = "setup"; assert.ok(v.draw().includes(W["qy_lv_do"]!));
   v.act("everything"); assert.equal(v.note!.text, W["qy_moment"]); await a.link.sync(); assert.equal(codes.length, 1); assert.ok(codes[0]!.length > 40); v.fresh(a.link.world!);

@@ -12,7 +12,7 @@ from services.query_screen import nothing_yet, screen
 
 D = Q.REG["door"]
 VISIT = re.compile(r"[a-z0-9]{16,40}\Z")
-LOOKS = {"page_list", "reviews", "table"}                   # these only look: when their answer was lost, it is given again
+LOOKS = {"page_list", "reviews", "table", "pair"}                   # these only look: when their answer was lost, it is given again
 SAID = {"plan_limit", "not_allowed", "not_yours", "not_found", "no_door", "too_few", "too_many"}
 
 
@@ -61,6 +61,7 @@ class QueryDoor:
             elif kind == "invite": more = {"invite": {"client": d["client"], "code": s.q.guests.invite(me.owner, me.role, me.name, d["client"], t)}}
             elif kind == "page_list": more = {"list": s.q.see.page_list(me.owner, site)}
             elif kind == "table": more = {"table": s.q.see.table(me.owner, me.role, site, d["lines"], t)}
+            elif kind == "pair": more = {"pair": s.q.see.pair(me.owner, me.role, site, d["mine"], d["other"])}
             elif kind == "reviews": more = {"reviews": s.q.shop.reviews(me.owner, me.role, site)}
             else: raise ValueError("not_known")
         except (PermissionError, LookupError, ValueError, TypeError, AttributeError) as e:

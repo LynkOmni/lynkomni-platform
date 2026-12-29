@@ -69,6 +69,20 @@ class See(unittest.TestCase):
         db.execute("insert into qy_open_title values('rye','map.example','Rye','x')"); db.execute("insert into qy_band(host, month, band) values('news.example','2026-11',1000)")
         self.assertEqual(self.s.link_facts("m", S), [{"site": "dull.example", "popular": False, "topic": False, "counts": True}, {"site": "map.example", "popular": False, "topic": True, "counts": False}, {"site": "news.example", "popular": True, "topic": False, "counts": True}])
 
+    def test_a_page_beside_another_only_from_what_was_read(self):
+        db, pair = self.q.db.execute, lambda a, b, role="staff": self.q.see.pair("m", role, S, a, b); H = f"https://{S}"
+        for p, t in (("/rye", "Rye bread"), ("/", "Bakery")): db("insert into qy_face values('m',?,?,?,'',?,'en')", (S, H + p, t, t))
+        db("insert into qy_list values('m',?,?,'Rye bread','Rye bread · Prices','long text',1)", (H + "/rye", S)); db("insert into qy_print values('m',?,?,?)", (S, H + "/rye", json.dumps({"words": 320})))
+        db("insert into qy_watch values('m',?,'good.example','https://good.example/rye')", (S,)); db("insert into qy_seen values('m','https://good.example/rye','2026-12-20',?)", (json.dumps({"title": "Rye", "heads": ["Our rye"], "words": 410}),)); db("insert into qy_seen values('m','https://else.example/','2026-12-20','{}')")
+        db("insert into qy_outline(owner, site, word, place, address, asked, state, heads, words, country) values('m',?,'rye',0,'https://plan.example/r',?,'read','[\"How\"]',55,'')", (S, T))
+        self.assertEqual(pair("/rye", "https://good.example/rye"), {"mine": {"address": H + "/rye", "own": True, "title": "Rye bread", "heads": ["Rye bread", "Prices"], "words": 320, "day": None}, "other": {"address": "https://good.example/rye", "own": False, "title": "Rye", "heads": ["Our rye"], "words": 410, "day": "2026-12-20"}})
+        self.assertEqual(pair("/rye", "/")["other"], {"address": H + "/", "own": True, "title": "Bakery", "heads": ["Bakery"], "words": None, "day": None}); self.assertEqual([pair("/", "https://plan.example/r")["other"][k] for k in ("title", "heads", "words")], [None, ["How"], 55])
+        for a, b in (("/rye", "https://else.example/"), ("/none", "/"), ("/rye", "https://never.example/")):
+            with self.assertRaises(LookupError): pair(a, b)
+        for bad in (("/rye", "/rye"), ("/rye", ""), ("/rye", None)):
+            with self.assertRaises(ValueError): pair(*bad)
+        with self.assertRaises(PermissionError): pair("/rye", "/", "client")
+
     def test_many_pages_and_words_side_by_side(self):
         """24 December 2026. /rye: 5 visits yesterday, 7 thirty days ago; a word brings 3 of 40 shows."""
         import datetime as dt
