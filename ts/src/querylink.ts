@@ -8,13 +8,14 @@ import type { LiveQuery, QyChange, QyDoors } from "./querylive.js";
 import { qyDump, qyLean, qyWorld } from "./queryload.js";
 import type { QyScreen } from "./queryload.js";
 import type { QsWorld } from "./querysample.js";
+import type { QyTableRow } from "./querysee.js";
 
-export interface QyAsk { id: number; kind: "check" | "outline" | "draft" | "log_key" | "page_list" | "everything" | "reviews" | "invite"; data: Record<string, unknown> }
+export interface QyAsk { id: number; kind: "check" | "outline" | "draft" | "log_key" | "page_list" | "everything" | "reviews" | "invite" | "table"; data: Record<string, unknown> }
 export interface QyCall { visit: string; site: string | null; changes: Pick<QyChange, "seq" | "at" | "kind" | "data">[]; asks: QyAsk[]; have: string | null }
 /** LynkQuery's switch stands on look only or off (services/query_rest.py): why, when it is expected back, and when to ask again. */
 export interface QyRest { position: "look" | "off"; why: string; /** Seconds since 1970; null when nobody can say. */ back_at: number | null; late: boolean; try_again_s: number }
 export interface QyReply {
-  rest?: QyRest; state: "ok" | "closed" | "rest"; changes: { seq: number; state: "accepted" | "failed"; why: string | null }[]; asks: { id: number; state: "accepted" | "failed"; why: string | null; key?: string; list?: string; reviews?: string[]; ticket?: string; invite?: { client: string; code: string } }[];
+  rest?: QyRest; state: "ok" | "closed" | "rest"; changes: { seq: number; state: "accepted" | "failed"; why: string | null }[]; asks: { id: number; state: "accepted" | "failed"; why: string | null; key?: string; list?: string; reviews?: string[]; table?: QyTableRow[]; ticket?: string; invite?: { client: string; code: string } }[];
   site: string | null; version: string | null; screen: QyScreen | null;
 }
 /** The one value kept on the device; null forgets it. */
@@ -33,7 +34,7 @@ export class QyLink {
   private ask(kind: QyAsk["kind"], data: Record<string, unknown>): boolean { if (this.asks.length >= QUERY_REG.door.asks_most) return false; if (!this.asks.some((a) => a.kind === kind && JSON.stringify(a.data) === JSON.stringify(data))) this.asks.push({ id: ++this.lastAsk, kind, data }); return true; }
   private doors(): QyDoors {
     return { ...this.other, keeps: true, check: (site) => this.ask("check", { site }), outline: (site, word, addresses, country = "") => this.ask("outline", { site, word, addresses, ...(country ? { country } : {}) }), draftText: (site, plan) => this.ask("draft", { site, plan }),
-      everything: (site) => this.ask("everything", { site }), pageList: (site) => this.ask("page_list", { site }), reviews: (site) => this.ask("reviews", { site }), invite: (client, site) => (this.ask("invite", { site, client }) ? "" : null), logKey: (site) => (this.ask("log_key", { site }) ? "" : null), page: this.other.page ?? ((address) => { const s = [...(this.world?.live.sites.values() ?? [])].find((x) => address.startsWith(x.address)); return !!s?.counter; }) };
+      everything: (site) => this.ask("everything", { site }), pageList: (site) => this.ask("page_list", { site }), reviews: (site) => this.ask("reviews", { site }), table: (site, lines) => this.ask("table", { site, lines }), invite: (client, site) => (this.ask("invite", { site, client }) ? "" : null), logKey: (site) => (this.ask("log_key", { site }) ? "" : null), page: this.other.page ?? ((address) => { const s = [...(this.world?.live.sites.values() ?? [])].find((x) => address.startsWith(x.address)); return !!s?.counter; }) };
   }
   /** What this device kept for this very person; anything else, or anything broken, is forgotten. */
   open(): QsWorld | null {
@@ -57,7 +58,7 @@ export class QyLink {
   async sync(site: string | null = null): Promise<QyRound> {
     if (site) this.wanted = site; if (this.busy) { this.again = true; return "waits"; } this.busy = true; this.tried = this.now();
     try {
-      let reviews: string[] | null = null, invite: { client: string; code: string } | null = null, key = ""; const was = this.world?.site;
+      let reviews: string[] | null = null, table: QyTableRow[] | null = null, invite: { client: string; code: string } | null = null, key = ""; const was = this.world?.site;
       for (let i = 0; i < QUERY_REG.door.rounds; i++) {
         this.again = false; const live = this.world?.live; if (live) live.online = true;
         const changes = (live?.send() ?? []).slice(0, QUERY_REG.door.changes_most), asks = this.asks.slice(), whole = this.wanted === null && !changes.length && !asks.length;
@@ -69,11 +70,11 @@ export class QyLink {
           if (this.world) this.world.live.online = false; this.keep(); return "rests";
         }
         if (r.state === "closed") { this.world = null; this.asks = []; this.version = this.at = null; this.wanted = null; this.store.write(null); return "closed"; }
-        live?.answered(r.changes); for (const a of r.asks) { const x = this.asks.find((y) => y.id === a.id); if (!x) continue; if (a.state === "failed") this.refused.push({ kind: x.kind, why: a.why }); if (a.key) this.key = key = a.key; if (a.invite) invite = a.invite; if (a.list) this.list = a.list; if (a.reviews) reviews = a.reviews; if (a.ticket) this.other.take?.(a.ticket); this.asks = this.asks.filter((y) => y !== x); }
+        live?.answered(r.changes); for (const a of r.asks) { const x = this.asks.find((y) => y.id === a.id); if (!x) continue; if (a.state === "failed") this.refused.push({ kind: x.kind, why: a.why }); if (a.key) this.key = key = a.key; if (a.invite) invite = a.invite; if (a.list) this.list = a.list; if (a.reviews) reviews = a.reviews; if (a.table) table = a.table; if (a.ticket) this.other.take?.(a.ticket); this.asks = this.asks.filter((y) => y !== x); }
         if (this.waits || this.again) continue;                                                             // more was done meanwhile: that goes first
-        this.at = this.now(); this.wanted = null; if (!r.screen) { if (this.world && this.list) this.world.list = this.list; if (this.world && reviews) this.world.brought = reviews; if (this.world) this.world.once = { key, invite }; this.keep(); return "same"; }
+        this.at = this.now(); this.wanted = null; if (!r.screen) { if (this.world && this.list) this.world.list = this.list; if (this.world && reviews) this.world.brought = reviews; if (this.world && table) this.world.table = table; if (this.world) this.world.once = { key, invite }; this.keep(); return "same"; }
         const failed = live?.changes.filter((c) => c.state === "failed") ?? [], w = qyWorld(r.screen, this.now, this.doors()); w.live.lastSeq = live?.lastSeq ?? 0; w.live.changes.push(...failed);
-        if (w.site === this.world?.site) w.list = this.list; else this.list = ""; if (reviews && w.site === was) w.brought = reviews; w.once = { key, invite }; this.world = w; this.version = r.version; this.keep(); return "fresh";
+        if (w.site === this.world?.site) w.list = this.list; else this.list = ""; if (reviews && w.site === was) w.brought = reviews; if (table && w.site === was) w.table = table; w.once = { key, invite }; this.world = w; this.version = r.version; this.keep(); return "fresh";
       }
       this.keep(); return "waits";
     } finally { this.busy = false; }

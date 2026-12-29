@@ -5,6 +5,7 @@ import { QUERY_REG } from "./query.generated.js";
 import { qyNorm } from "./querywords.js";
 import type { QyHist } from "./queryhist.js";
 import type { QyPage } from "./querycheck.js";
+import type { QyFigure } from "./querywords.js";
 
 export interface QyWay { from: string; to: string; n: number }
 /** The steps taken most. */
@@ -28,6 +29,9 @@ export function qyLabelTrail(label: string, words: readonly string[], h: QyHist 
   const mean = (d: string): { day: string; value: number } => { const s = l.reduce((n, m) => n + m.get(d)!, 0); return { day: d, value: Math.floor((2 * s + l.length) / (2 * l.length)) }; }; return { label, words: l.length, first: mean(days[0]!), last: mean(days[days.length - 1]!) };
 }
 
+/** One line of many looked at together (services/query_see.py table). `other` is an address of another website, `no` is no word. */
+export type QyTableRow = { line: string; kind: "other" | "no" } | { line: string; kind: "page"; path: string; /** null: not read yet. */ status: number | null; hops: number; hidden: boolean; title: string; visits: number | null; before: number | null; fix: number | null; shows: number | null; clicks: number | null }
+  | { line: string; kind: "word"; word: string; figs: QyFigure[]; now: number | null; before: number | null; shows: number | null; clicks: number | null };
 /** One row of all websites, from the cloud (services/query_see.py overview). Null: no data, never 0. */
 export interface QySiteRow { site: string; health: number | null; visits: number | null; before: number | null; up: number; down: number }
 

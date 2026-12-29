@@ -12,6 +12,7 @@ from services.query_screen import nothing_yet, screen
 
 D = Q.REG["door"]
 VISIT = re.compile(r"[a-z0-9]{16,40}\Z")
+LOOKS = {"page_list", "reviews", "table"}                   # these only look: when their answer was lost, it is given again
 SAID = {"plan_limit", "not_allowed", "not_yours", "not_found", "no_door", "too_few", "too_many"}
 
 
@@ -47,7 +48,7 @@ class QueryDoor:
 
     def _ask(s, me, device, a, t):
         old = s.db.execute("select state, why from qy_asked where owner=? and device=? and id=?", (me.owner, device, a["id"])).fetchone()
-        if old: return {"id": a["id"], "state": old[0], "why": old[1]}
+        if old and (old[0] != "accepted" or a.get("kind") not in LOOKS): return {"id": a["id"], "state": old[0], "why": old[1]}
         state, why, more = "accepted", None, {}
         try:
             kind, d = a["kind"], a["data"]; site = d["site"]
@@ -59,11 +60,12 @@ class QueryDoor:
             elif kind == "everything": more = {"ticket": s.q.leave.ticket(me.owner, me.role, site, t)}
             elif kind == "invite": more = {"invite": {"client": d["client"], "code": s.q.guests.invite(me.owner, me.role, me.name, d["client"], t)}}
             elif kind == "page_list": more = {"list": s.q.see.page_list(me.owner, site)}
+            elif kind == "table": more = {"table": s.q.see.table(me.owner, me.role, site, d["lines"], t)}
             elif kind == "reviews": more = {"reviews": s.q.shop.reviews(me.owner, me.role, site)}
             else: raise ValueError("not_known")
         except (PermissionError, LookupError, ValueError, TypeError, AttributeError) as e:
             s.db.rollback(); say = str(e.args[0]) if e.args else ""; state, why = "failed", say if say in SAID else "not_complete"
-        s.db.execute("insert into qy_asked values(?,?,?,?,?)", (me.owner, device, a["id"], state, why)); s.db.commit()
+        s.db.execute("insert or replace into qy_asked values(?,?,?,?,?)", (me.owner, device, a["id"], state, why)); s.db.commit()
         return {"id": a["id"], "state": state, "why": why, **more}
 
     def tidy(s, now=None):

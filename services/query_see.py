@@ -7,9 +7,10 @@ import hashlib
 import ipaddress
 import json
 import secrets
+import urllib.parse
 
 from services import query as Q
-from services.query_keep import Refused, _day, _today
+from services.query_keep import Refused, _day, _today, fault, norm
 
 # a page that answers by itself, as query.py keeps its answer
 PAGE = "coalesce(json_extract(answer,'$.closed_by_robots'),0)=0 and coalesce(json_extract(answer,'$.file'),0)=0"
@@ -134,6 +135,31 @@ class QuerySee:
         """The public word that proves to search engines that a message comes from this website. It is no secret: it stands on the website."""
         s.db.execute("insert or ignore into qy_tell values(?,?,?,0,'',null)", (owner, site, secrets.token_hex(16)))
         return s.db.execute("select key from qy_tell where owner=? and site=?", (owner, site)).fetchone()[0]
+
+    def table(s, owner, role, site, lines, now=None):
+        """Many pages or words side by side, each in the order asked and once, from what is known already. A line with a dot or a slash and no space is an address."""
+        T = Q.REG["table"]; s.q._site(owner, site)
+        if role not in Q.REG["roles"]["read"] or role == "client": raise PermissionError("not_allowed")
+        if not isinstance(lines, list) or not all(isinstance(x, str) and len(x) <= T["letters"] for x in lines): raise ValueError("not_complete")
+        l = list(dict.fromkeys(y for x in lines if (y := " ".join(x.split()))))
+        if not l: raise ValueError("too_few")
+        if len(l) > T["lines"]: raise ValueError("too_many")
+        t, one = Q._now(now), lambda sql, *a: s.db.execute(sql, a).fetchone(); d = dt.date.fromisoformat(_today(t)); day = lambda n: (d - dt.timedelta(days=n)).isoformat()
+        front, counted, shown = s.q._site(owner, site)["front"].rstrip("/"), one("select 1 from qy_visit where owner=? and site=? limit 1", owner, site), one("select 1 from qy_shown where owner=? and site=? limit 1", owner, site); out = []
+        for x in l:
+            if " " not in x and ("/" in x or "." in x):
+                full = front + x if x.startswith("/") else x if "://" in x else "https://" + x
+                if s.q.host_of(full) != site: out.append({"line": x, "kind": "other"}); continue
+                u = urllib.parse.urlsplit(full); path = u.path or "/"; address = front + path + ("?" + u.query if u.query else ""); r = one("select address, answer from qy_page where owner=? and site=? and address in (?,?) limit 1", owner, site, address, full); a = json.loads(r[1]) if r else {}; at = r[0] if r else address
+                sums = lambda table, what, f, e, p: s.db.execute(f"select {what} from {table} where owner=? and site=? and page=? and day between ? and ?", (owner, site, p, f, e)).fetchone()
+                seen = lambda f, e: sums("qy_visit", "coalesce(sum(visits),0)", f, e, path)[0] if counted else None; g = sums("qy_shown", "coalesce(sum(shows),0), coalesce(sum(clicks),0)", day(27), day(0), at) if shown else None
+                out.append({"line": x, "kind": "page", "path": path, "status": a.get("status"), "hops": a.get("hops", 0), "hidden": bool(one("select 1 from qy_found where owner=? and site=? and page=? and id='hidden_from_search' and state<>'fixed'", owner, site, at)), "title": (one("select title from qy_face where owner=? and site=? and page=?", owner, site, at) or [""])[0],
+                            "visits": seen(day(27), day(0)), "before": seen(day(55), day(28)), "fix": one("select count(*) from qy_found where owner=? and site=? and page=? and state='open'", owner, site, at)[0] if r else None, "shows": g and g[0], "clicks": g and g[1]})
+            elif fault(x): out.append({"line": x, "kind": "no"})
+            else:
+                w = norm(x); g = one("select sum(shows), sum(clicks) from qy_place where owner=? and site=? and word=? and day>?", owner, site, w, day(28))
+                out.append({"line": x, "kind": "word", "word": w, "figs": s.q.keep.figures(owner, w), "now": s.q.keep._place(owner, site, w), "before": s.q.keep._place(owner, site, w, day(28)), "shows": g[0], "clicks": g[1]})
+        return out
 
     def page_list(s, owner, site):
         """The page list search engines read (sitemap), when a website has more pages than its screen shows. The same as qySiteList in ts/src/querysee.ts."""

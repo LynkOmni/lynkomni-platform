@@ -3452,6 +3452,11 @@
   "letters": 200,
   "rule": "An owner or a manager may set a finding aside, for one page or for the whole website, with the reason. It no longer counts in the health, in what is new or back, or in what LynkAssist drafts, and stands in a list of its own until somebody counts it again. What the check finds does not change: a page that hides itself from search is still told as hidden."
  },
+ "table": {
+  "lines": 1000,
+  "letters": 2048,
+  "rule": "Many pages or words of the business's own website looked at together: a person lists them, and the cloud answers each line in its order from what it already knows. Nothing new is read for it, and a line that is not of this website says so."
+ },
  "own_changes": {
   "days": 90,
   "lines": 60,

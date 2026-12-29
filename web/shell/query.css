@@ -99,3 +99,19 @@
 .qv-sure { flex: 1 0 100%; order: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-block: 8px; } .qv-sure p { flex: 1 0 100%; margin: 0; }
 .qv-row > .qv-said { flex: 1 0 100%; order: 3; } .qv-row:has(> .qv-sure, > .qv-said) { flex-wrap: wrap; }
 .qv .sf-req { font-size: 13px; }
+/* Many pages or words side by side: a table where there is room, one block for each line where there is not */
+.qv-wide { container-type: inline-size; margin-block-start: 12px; }
+.qv-side { inline-size: 100%; border-collapse: collapse; font: 400 15px var(--font-body); }
+.qv-side th, .qv-side td { padding: 10px 8px; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.qv-side tr { border-block-end: 1px solid var(--border-subtle); }
+.qv-side thead th { font-weight: 600; font-size: 14px; color: var(--text-secondary); }
+.qv-side tbody th { font-weight: 600; }
+.qv-side :is(th, td).n { text-align: end; font-variant-numeric: tabular-nums; }
+@container (max-width: 640px) {
+  .qv-side, .qv-side tbody, .qv-side tr, .qv-side tbody th, .qv-side td { display: block; }
+  .qv-side thead { display: none; }
+  .qv-side tr { padding-block: 10px; }
+  .qv-side tbody th, .qv-side td { padding: 2px 0; }
+  .qv-side :is(th, td).n { text-align: start; }
+  .qv-side td::before { content: attr(data-l) ": "; color: var(--text-secondary); }
+}

@@ -37,6 +37,11 @@ test("a business too big to keep whole on a device: the work that waits is kept 
   assert.equal(await b.link.sync(), "fresh", "the lists come back by themselves"); assert.ok(b.link.world!.live.followed(x.site).includes("crumpets"));
   const u = view(b.link.world!, b.link); u.act("wholelist"); assert.equal(u.note!.text, W["qy_moment"]); await b.link.sync(); assert.ok(b.link.world!.list!.includes("<urlset"));
 });
+test("many pages and words come side by side, asked offline, and again when the answer was lost", async () => {
+  const d = device("Keza", "staff"); await d.link.sync(); d.net.on = false; let v = view(d.link.world!, d.link); v.page = "tools"; v.f["tbin"] = "/rye\nrye bread\nhttps://other.example/x"; v.act("table"); assert.equal(v.note!.text, W["qy_moment"]); assert.equal(await d.link.sync(), "offline");
+  d.net.on = true; d.net.lose = 1; assert.equal(await d.link.sync(), "offline"); assert.equal(await d.link.sync(), "fresh"); assert.equal(d.link.world!.table!.length, 3); v = view(d.link.world!, d.link); v.page = "tools"; const h = v.draw();
+  for (const x of ["/rye", "rye bread", W["qy_tb_b"]!, W["qy_why_not_yours"]!]) assert.ok(h.includes(x), x); assert.equal(d.link.world!.table, null); assert.ok(v.draw().includes(W["qy_why_not_yours"]!), "it stays until another list is asked for");
+});
 test("the owner takes everything along, and removes a website only by typing its address", async () => {
   const codes: string[] = [], a = device("Ama", "owner", undefined, undefined, "desk-2", { take: (x) => { codes.push(x); } }); await a.link.sync(); const v = view(a.link.world!, a.link); v.page = "setup"; assert.ok(v.draw().includes(W["qy_lv_do"]!));
   v.act("everything"); assert.equal(v.note!.text, W["qy_moment"]); await a.link.sync(); assert.equal(codes.length, 1); assert.ok(codes[0]!.length > 40); v.fresh(a.link.world!);

@@ -63,6 +63,25 @@ class See(unittest.TestCase):
         db.execute("insert into qy_open_title values('rye','map.example','Rye','x')"); db.execute("insert into qy_band(host, month, band) values('news.example','2026-11',1000)")
         self.assertEqual(self.s.link_facts("m", S), [{"site": "dull.example", "popular": False, "topic": False, "counts": True}, {"site": "map.example", "popular": False, "topic": True, "counts": False}, {"site": "news.example", "popular": True, "topic": False, "counts": True}])
 
+    def test_many_pages_and_words_side_by_side(self):
+        """24 December 2026. /rye: 5 visits yesterday, 7 thirty days ago; a word brings 3 of 40 shows."""
+        import datetime as dt
+        db, day = self.q.db.execute, lambda n: (dt.date(2026, 12, 25) - dt.timedelta(days=n)).isoformat(); see = self.q.see; ask = lambda *l, role="staff": see.table("m", role, S, list(l), T)
+        blank = ask("/rye")[0]; self.assertEqual((blank["status"], blank["visits"], blank["fix"], blank["clicks"]), (None, None, None, None), "nothing is known yet, and nothing is called zero")
+        for p, st in (("rye", 200), ("gone", 404)): db("insert or replace into qy_page(owner, site, address, answer, seen_at) values('m',?,?,?,?)", (S, F + p, json.dumps({"status": st}), T))
+        db("insert into qy_face values('m',?,?,'Rye bread','','','en')", (S, F + "rye")); db("insert into qy_found values('m',?,?,'title_short','{}','low',0,0,'open',0,0)", (S, F + "rye")); db("insert into qy_found values('m',?,?,'hidden_from_search','{}','high',0,0,'aside',0,0)", (S, F + "rye"))
+        for n, v in ((1, 5), (30, 7), (60, 100)): db("insert into qy_visit values('m',?,?,'/rye','search','phone',?,?)", (S, day(n), v, v))
+        db("insert into qy_shown(owner, site, day, word, page, shows, clicks) values('m',?,?,'rye bread',?,40,3)", (S, day(1), F + "rye"))
+        for n, x10 in ((1, 31), (40, 52)): db("insert into qy_place values('m',?,'rye bread','phone',?,?,40,3)", (S, day(n), x10))
+        r = ask("/rye", f"https://www.{S}/rye", S + "/gone", "https://other.example/rye", " Rye   BREAD ", "/rye", "", "ama@home.example", "Oats")
+        self.assertEqual([x["kind"] for x in r], ["page", "page", "page", "other", "word", "other", "word"], "in the order asked, each line once"); a = {k: r[0][k] for k in ("path", "status", "hidden", "title", "visits", "before", "fix", "shows", "clicks")}
+        self.assertEqual(a, {"path": "/rye", "status": 200, "hidden": True, "title": "Rye bread", "visits": 5, "before": 7, "fix": 1, "shows": 40, "clicks": 3}); self.assertEqual({k: r[1][k] for k in a}, a); self.assertEqual((r[2]["status"], r[2]["visits"]), (404, 0))
+        self.assertEqual([r[4][k] for k in ("word", "now", "before", "shows", "clicks")], ["rye bread", 31, 52, 40, 3]); self.assertEqual([r[6][k] for k in ("word", "now", "clicks")], ["oats", None, None])
+        for l, why in (((), "too_few"), (("a",) * 5 + tuple(f"w{i}" for i in range(1000)), "too_many"), ((5,), "not_complete")):
+            with self.assertRaises(ValueError) as e: ask(*l)
+            self.assertEqual(str(e.exception), why)
+        self.assertTrue(ask("/rye", role="viewer")); self.assertRaises(PermissionError, ask, "/rye", role="client")
+
     def test_robots_published_addresses(self):
         L = Q.REG["logs"]["lists"]; ok = lambda x: {"status": 200, "body": json.dumps(x).encode()}
         self.web[L["Googlebot"]] = ok({"prefixes": [{"ipv4Prefix": "192.0.2.0/27"}, {"ipv6Prefix": "2001:db8::/64"}, {"ipv4Prefix": "rubbish"}]}); self.web[L["bingbot"]] = ok({"prefixes": [{"ipv4Prefix": "0.0.0.0/0"}]}); self.web[L["GPTBot"]] = ok([1]); self.web[L["CCBot"]] = {"status": 200, "body": b"<html>"}
