@@ -289,6 +289,12 @@
   "hp_thanks": "Teşekkürler. Yanıtınız bir kez sayıldı.",
   "hp_why": "Sorun neydi?",
   "hp_yes": "Evet",
-  "title": "Yardım sayfası"
+  "title": "Yardım sayfası",
+  "hp_a_saver_b1": "Tasarruf beşinci plana kadar her planla büyür. Planlar sayfası, siz onaylamadan önce gerçek tasarrufunuzu gösterir.",
+  "hp_a_saver_b2": "Eklediğiniz her plan en az kendi fiyatının dörtte biri kadar tutar; bu yüzden en yüksek yüzdeden daha az tasarruf edebilirsiniz.",
+  "hp_a_saver_b3": "Bıraktığınız plan, ödediğiniz sürenin sonuna kadar sayılır. Sonra diğer planlar biraz pahalanır. Ödenmiş olan hiçbir zaman yeniden alınmaz.",
+  "hp_a_saver_b4": "Planlar sayfasında bir planı istediğiniz zaman bırakabilir, duraklatabilir veya değiştirebilirsiniz.",
+  "hp_a_saver_s": "Ücretli planlarınız arttıkça her biri daha az tutar. İkinci planınızla kendiliğinden başlar.",
+  "hp_a_saver_t": "LynkSaver nasıl çalışır?"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Accepteren",
   "mk_add": "In winkelmand leggen",
@@ -362,6 +362,11 @@
   "mk_where": "Waarheen",
   "mk_where_add": "Een adres toevoegen",
   "mk_where_need": "Voeg een adres toe, zodat de winkel kan bezorgen.",
-  "mk_where_pin": "Dit adres heeft geen plek op de kaart, dus een tarief op afstand is niet bekend."
+  "mk_where_pin": "Dit adres heeft geen plek op de kaart, dus een tarief op afstand is niet bekend.",
+  "mk_all": "Alle winkels in één keer",
+  "mk_all_go": "Bij alle winkels bestellen",
+  "mk_all_note": "Elke winkel krijgt een eigen bestelling en een eigen betaling, en ziet alleen wat u daar koopt.",
+  "mk_all_save": "Samen gekocht bespaart u {amount} ({pct}).",
+  "mk_all_sent": "Uw bestellingen zijn bij de winkels."
  }
 }

@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "Una persona ha accertato che violava una regola. Le diciamo quale e perché."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Come funziona LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Più piani a pagamento ha, meno costa ciascuno. Parte da solo con il Suo secondo piano."
+   }
   }
  ]
 }

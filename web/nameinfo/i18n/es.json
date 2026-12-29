@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Cree y siga cursos, con lecciones y certificados.",
   "nma_acc": "Mantenga en orden sus cuentas, gastos e informes.",
@@ -47,7 +47,6 @@
   "nma_mesh": "Pasa las ventas entre dispositivos cercanos cuando no hay internet.",
   "nma_motion": "Siga entregas, viajes y sus propias cosas en el día a día.",
   "nma_mpay": "Acepte tarjeta, dinero móvil y otros pagos mediante socios autorizados.",
-  "nma_ops": "Contabilidad, facturación, clientes y análisis en un solo plan.",
   "nma_pos": "Venda en el mostrador, en un teléfono o en línea, incluso sin internet.",
   "nma_prima": "Primero cargue dinero y luego gástelo.",
   "nma_project": "Planifique el trabajo, reparta tareas y siga el avance.",
@@ -65,13 +64,13 @@
   "nma_stat": "Mire sus ventas, ganancias y tendencias en una sola vista.",
   "nma_status": "Compruebe que cada servicio funciona con normalidad.",
   "nma_stock": "Sepa qué tiene, qué se vende y qué volver a pedir.",
-  "nma_suite": "Todos los servicios principales en un plan y a un precio.",
   "nma_support": "Reciba ayuda de LynkOmni o gestione un centro de ayuda para sus propios clientes.",
   "nma_survey": "Haga preguntas y recoja respuestas sinceras, con o sin conexión.",
   "nma_trace": "Siga cada pedido, entregue y solicitud paso a paso.",
   "nma_vcard": "Tarjetas para gastar, emitidas por un socio autorizado.",
   "nma_vote": "Organice votaciones y elecciones seguras para cualquier grupo.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "¿Qué es {name}?"
+  "nmi_what_q": "¿Qué es {name}?",
+  "nma_saver": "Ahorre más con cada plan que añada."
  }
 }

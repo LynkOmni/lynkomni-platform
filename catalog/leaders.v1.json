@@ -1029,8 +1029,8 @@
     {
      "id": "connectors",
      "leader": "Ready links to outside tills and online shops",
-     "lynkomni": "Not yet: LynkRewards' published API and its connectors",
-     "built": false,
+     "lynkomni": "Outside tills and online shops read a member's points, give points for a sale once, use a voucher once and take points back after a return, in seven ready kits; the member is only the programme's own number",
+     "built": true,
      "build_in": "11"
     }
    ],
@@ -1909,6 +1909,8 @@
    "leader": "Stripe's developer platform (owner, 23 December 2026), with Shopify and Twilio compared",
    "sources": [
     "https://docs.stripe.com/workbench/overview",
+    "https://shopify.dev/docs/apps/build/dev-dashboard",
+    "https://www.twilio.com/docs/usage/troubleshooting/alarms",
     "https://docs.stripe.com/development",
     "https://docs.stripe.com/webhooks",
     "https://hookdeck.com/webhooks/stripe/guide-duplicates-ordering-retries-timeouts",
@@ -2012,6 +2014,111 @@
      "lynkomni": "Up to five separate practice places for an app, each with its own records, clock and keys: filled with a sample, from a file with every problem named, or as a copy of another; moved forward in time with its waiting notices; started again or deleted alone. A real card number is refused",
      "built": true,
      "where": "core/practice.py, services/practice_places.py, ts/src/devplaces.ts, tests/test_practice_places.py"
+    },
+    {
+     "id": "keys_looked_after",
+     "leader": "A key has a name, a note and its own permissions, changed later; replaced with a chosen overlap",
+     "lynkomni": "The same, and every key shows the permissions it never used with one tap to take them away; more for a live key always asks who you are",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "requests_found",
+     "leader": "Requests found by filters, failures grouped by error, one request with its whole story",
+     "lynkomni": "The same, with the fix beside every reason; of a real business only the names of the fields are kept",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "one_notice",
+     "leader": "Every try of a notice, one notice sent again, a description of an address",
+     "lynkomni": "The same, and the notice keeps its number so the app knows it has had it",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "health_page",
+     "leader": "Health alerts with their history and the time to put them right",
+     "lynkomni": "Health names each thing that needs the developer with the button that puts it right, and keeps it 30 days after it is over; it tells and never acts",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "page_shell",
+     "leader": "A shell inside the page",
+     "lynkomni": "The commands of lynkdev work on the page itself, on the app and practice place that are shown, also offline",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "access_rules",
+     "leader": "Access rules used again for several keys, and a default for new keys",
+     "lynkomni": "One named list of networks for several keys and for every new live key; reaching further asks who you are, and a list in use cannot go",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "go_live_list",
+     "leader": "A checklist before going live",
+     "lynkomni": "Each step is worked out from what is really there, with the way to it",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "all_events",
+     "leader": "Every event of all addresses in one list, and the version an address uses",
+     "lynkomni": "The notices of every address in one list by event, state and record; each address says its version",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "own_alarms",
+     "leader": "An alarm the developer sets on a number of errors in a time",
+     "lynkomni": "On any reason or on failed notices; it shows in Health with the way to its requests, and only tells",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "answer_times",
+     "leader": "How fast requests and the app's server answer",
+     "lynkomni": "Half and almost all, each a value really measured, for LynkOmni's answers, the developer's own server and each kind of request, the slowest first",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "own_events",
+     "leader": "The app's own events beside its requests",
+     "lynkomni": "Written with the app's key and found by the same record number; an email address is refused, and the page says never to write a name or a contact",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "all_apps_health",
+     "leader": "What needs attention over all apps",
+     "lynkomni": "One list, each with the way to it",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "earlier_settings",
+     "leader": "Earlier versions of an app's settings, and going back",
+     "lynkomni": "Every change makes one, with what would differ before going back; no permission, key or secret comes back by itself",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "hand_over",
+     "leader": "Handing an app to another owner",
+     "lynkomni": "Both prove who they are, old live keys end within a week and every business the app works for is told",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
+    },
+    {
+     "id": "own_time",
+     "leader": "Requests of a time the developer types",
+     "lynkomni": "From and to, also for the figures and the reasons",
+     "built": true,
+     "where": "ts/src/devmore.ts, ts/src/devmoreview.ts, services/dev_more.py, ts/test/devmore.test.ts, tests/test_dev_more.py"
     }
    ],
    "tasks_target": 20,
@@ -3540,8 +3647,8 @@
     {
      "id": "open_platform",
      "leader": "Open APIs, a marketplace and 430 or more integrations",
-     "lynkomni": "The open API and apps for LynkMotion",
-     "built": false,
+     "lynkomni": "The LynkMotion Land API: vehicles and things with their service state, business trips with whole figures, notices when a trip ends, seven ready kits and practice places; never a person, a private trip or a position to somebody else's app",
+     "built": true,
      "build_in": "11"
     },
     {
@@ -3658,15 +3765,15 @@
     {
      "id": "port_boards",
      "leader": "Port effectiveness and arrivals",
-     "lynkomni": "Not yet: port and ferry boards",
-     "built": false,
+     "lynkomni": "Port and ferry boards on LynkDScreen with arrivals, departures, berths and room on board, run by the staff's phone or LynkMotion; the share on time and the average time at the berth, from 5 arrivals on",
+     "built": true,
      "build_in": "13"
     },
     {
      "id": "data_api",
      "leader": "Data services and API",
-     "lynkomni": "LynkMotion Sea's API",
-     "built": false,
+     "lynkomni": "The LynkMotion Sea API: vessels and voyages with their ports of call, deadline and whether they are late, in seven ready kits",
+     "built": true,
      "build_in": "11"
     }
    ],
@@ -3781,8 +3888,8 @@
     {
      "id": "streaming_api",
      "leader": "A streaming data feed and an API",
-     "lynkomni": "LynkMotion Air's API and webhooks",
-     "built": false,
+     "lynkomni": "The LynkMotion Air API: aircraft with their hours, flights with take-off, landing and lateness, and signed notices when a flight plan is written or a flight is overdue",
+     "built": true,
      "build_in": "11"
     }
    ],
@@ -3920,8 +4027,8 @@
     {
      "id": "api_first",
      "leader": "An API-first design",
-     "lynkomni": "LynkTrace's API",
-     "built": false,
+     "lynkomni": "The LynkTrace API: shipments with their step, arrival window and open problems, the sealed chain of hand-overs, notices at every scan and hand-over, and the open tracking pass",
+     "built": true,
      "build_in": "11"
     }
    ],
@@ -4162,7 +4269,7 @@
     {
      "id": "connectors",
      "leader": "A library of over 250 connectors",
-     "lynkomni": "LynkSentry's API and webhooks",
+     "lynkomni": "In part: outside tools read alarms and incidents through the LynkSentry API, without any that came from a quiet call for help; signed notices wait until such a call is marked in its event",
      "built": false,
      "build_in": "11"
     }
@@ -4464,7 +4571,7 @@
     {
      "id": "ai_door",
      "leader": "An open door for a customer's own AI tools",
-     "lynkomni": "A read-only door for the AI tools a business already uses, with its consent, by camera group, written down and switched off in one tap",
+     "lynkomni": "In part: a tool the business already uses reads cameras, their health, alarms and what is kept through the LynkCCTV API, with the owner's yes, written down and switched off in one tap; the video itself and a choice by group of cameras are still to come",
      "built": false,
      "build_in": "11"
     }
@@ -4639,8 +4746,8 @@
     {
      "id": "api",
      "leader": "Open links for other systems",
-     "lynkomni": "The LynkGate API: lanes, passages, passes, permits and toll records, with notices; it never opens a gate",
-     "built": false,
+     "lynkomni": "The LynkGate API: lanes, passages with price and flags, passes with how often they were used, and notices for each passage and charge; never a plate or a name, and it never opens a gate",
+     "built": true,
      "build_in": "11"
     },
     {
@@ -5349,8 +5456,8 @@
     {
      "id": "paper_and_online",
      "leader": "Joins with paper voting for a mixed election",
-     "lynkomni": "Not yet: paper ballots scanned and counted with the online ones, each voter counted once",
-     "built": false,
+     "lynkomni": "Paper ballots are scanned on the place's own table, locked like an online ballot and counted in the same sum; each voter is crossed off one roll; two people decide what the scanner is not sure of; papers drawn with a number thrown in public are read by hand before the result is official",
+     "built": true,
      "build_in": "13"
     },
     {
@@ -5521,8 +5628,8 @@
     {
      "id": "agents",
      "leader": "Know Your Agent: checks for software helpers",
-     "lynkomni": "Not yet: a helper's proof of who it acts for, its limits and its end",
-     "built": false,
+     "lynkomni": "A helper shows a proof signed by LynkOmni and tied to its own key: for whom it acts, what it may do, its limit and its end; anyone checks it, also with no internet and with a free one-file tool; the owner stops it in one tap and sees every use",
+     "built": true,
      "build_in": "11"
     },
     {
@@ -5535,8 +5642,8 @@
     {
      "id": "developer",
      "leader": "An API, SDKs and webhooks",
-     "lynkomni": "Not yet: the check API, signed webhooks, the Check button and test people",
-     "built": false,
+     "lynkomni": "The check API with seven kits: a check with the person's yes, one yes or no question behind the Check with LynkOmni button in 51 languages, a software helper's proof; signed notices without a name; test people in every practice place",
+     "built": true,
      "build_in": "11"
     },
     {
@@ -6077,8 +6184,8 @@
     {
      "id": "connected_tools",
      "leader": "Joins HR, CRM and meeting tools",
-     "lynkomni": "Not yet: the LynkAcademy API and the learning standards other systems use",
-     "built": false,
+     "lynkomni": "The LynkAcademy API (courses, learners, results, a certificate anybody can check); a course leaves as a SCORM 1.2 package, results as xAPI statements that name nobody, questions both ways as QTI; courses from other tools wait as drafts for a person",
+     "built": true,
      "build_in": "11"
     },
     {
@@ -6605,197 +6712,6 @@
    "compared": "2026-12-25"
   },
   {
-   "id": "lynkops",
-   "name": "LynkOps",
-   "kind": "bundle",
-   "home_section": "11",
-   "leader": "Zoho One (an all-in-one suite of about 50 applications, over 75,000 customers), with Odoo compared",
-   "sources": [
-    "https://www.businesswire.com/news/home/20251118538194/en",
-    "https://www.zoho.com/one/features",
-    "https://customerthink.com/?p=1073894",
-    "https://odoo.com"
-   ],
-   "gaps": [
-    {
-     "id": "one_engine",
-     "leader": "Interoperable apps with data flowing between them",
-     "lynkomni": "One engine, many doors: LynkAcc, LynkInv, LynkCRM and LynkStat share engines and records instead of syncing copies",
-     "built": true,
-     "where": "catalog/requirements.v1.json shared_homes, ts/src/acclive.ts, ts/src/invlive.ts"
-    },
-    {
-     "id": "one_bill",
-     "leader": "One licence",
-     "lynkomni": "One tier that bundles the four, the highest tier wins and nothing is billed twice",
-     "built": true,
-     "where": "services/billing.py"
-    },
-    {
-     "id": "offline_languages",
-     "leader": "Web and mobile apps",
-     "lynkomni": "Works offline and in every interface language",
-     "built": true,
-     "where": "ts/src/officeview.ts, design/fonts/scripts.v1.json"
-    },
-    {
-     "id": "suggested_links",
-     "leader": "Integration panel",
-     "lynkomni": "Suggested connections at calm moments with the gain in the person's own numbers",
-     "built": true,
-     "where": "ts/src/suggest.ts"
-    },
-    {
-     "id": "spaces",
-     "leader": "Spaces that group apps per team",
-     "lynkomni": "Spaces that gather what each team uses, with what waits for each person; a space never opens more than a role allows",
-     "built": true,
-     "where": "ts/src/studiolive.ts saveSpace, mySpaces, waiting; ts/src/studioview.ts ow_spaces, ow_people"
-    },
-    {
-     "id": "low_code",
-     "leader": "Low-code app builder (Zoho Creator, Odoo Studio)",
-     "lynkomni": "Own apps without code: tables, checked fields, exact formulas and totals, steps with approval by someone else, versions tried on every record before they go live; the same in the cloud and through the API, and a change starts a LynkFlow automation",
-     "built": true,
-     "where": "ts/src/studiolive.ts; ts/src/studioview.ts ow_use, ow_build; ts/src/studioflow.ts; core/studio.py; services/studio.py; catalog/studio.v1.json"
-    },
-    {
-     "id": "marketplace_apps",
-     "leader": "Marketplace of third-party apps",
-     "lynkomni": "LynkHub: apps are checked by people before they are listed and join with a yes for each permission",
-     "built": true,
-     "where": "core/hub.py, services/hub.py, ts/src/hubview.ts"
-    },
-    {
-     "id": "agent_server",
-     "leader": "An MCP server for agents across apps",
-     "lynkomni": "One door for outside AI agents across the services, where every change waits for the person's yes",
-     "built": true,
-     "where": "ts/src/devdoor.ts, core/agent_door.py"
-    }
-   ],
-   "tasks_target": 20,
-   "johnny_tasks": [
-    "OPS-01",
-    "OPS-02",
-    "OPS-03",
-    "OPS-04",
-    "OPS-05",
-    "OPS-06",
-    "OPS-07",
-    "OPS-08",
-    "OPS-09",
-    "OPS-10",
-    "OPS-11",
-    "OPS-12",
-    "OPS-13",
-    "OPS-14",
-    "OPS-15",
-    "OPS-16",
-    "OPS-17",
-    "OPS-18",
-    "OPS-19",
-    "OPS-20"
-   ],
-   "status": "passed",
-   "compared": "2026-12-18"
-  },
-  {
-   "id": "lynksuite",
-   "name": "LynkSuite",
-   "kind": "bundle",
-   "home_section": "11",
-   "leader": "Odoo (all apps for one price, Community and Enterprise), with Zoho One compared",
-   "sources": [
-    "https://odoo.com",
-    "https://www.odoo.com/odoo-19-release-notes",
-    "https://www.businesswire.com/news/home/20251118538194/en"
-   ],
-   "gaps": [
-    {
-     "id": "one_price",
-     "leader": "All apps for one price",
-     "lynkomni": "One price for nine services and LynkOps: Pro is $81 a month, against $159 for the nine one by one",
-     "built": true,
-     "where": "services/billing.py SUITE_MEMBERS"
-    },
-    {
-     "id": "pos_offline",
-     "leader": "Point of sale",
-     "lynkomni": "LynkPOS never blocks an offline sale; cash always offered",
-     "built": true,
-     "where": "ts/src/pos.ts, catalog/cash.v1.json"
-    },
-    {
-     "id": "basic_phones",
-     "leader": "Devices",
-     "lynkomni": "Basic phones by USSD, text and voice beside every device",
-     "built": true,
-     "where": "core/channels.py"
-    },
-    {
-     "id": "any_hardware",
-     "leader": "IoT box",
-     "lynkomni": "Any applicable hardware through LynkDriver and open standards, with stand-ins",
-     "built": true,
-     "where": "catalog/drivers.v1.json"
-    },
-    {
-     "id": "studio",
-     "leader": "Studio for custom screens and automations",
-     "lynkomni": "The same app builder as LynkOps, beside LynkFlow's automations",
-     "built": true,
-     "where": "ts/src/studiolive.ts; ts/src/studioview.ts; catalog/studio.v1.json"
-    },
-    {
-     "id": "app_store",
-     "leader": "Tens of thousands of community apps",
-     "lynkomni": "LynkHub: apps are checked by people before they are listed and join with a yes for each permission; on leaving the data is deleted",
-     "built": true,
-     "where": "core/hub.py, services/hub.py, ts/src/hubview.ts"
-    },
-    {
-     "id": "ecommerce",
-     "leader": "eCommerce and website builder",
-     "lynkomni": "Storefront pages with their own web address, LynkCart and LynkMarket",
-     "built": true,
-     "where": "services/market_pages.py, services/domains.py, services/cart.py, core/market.py"
-    },
-    {
-     "id": "manufacturing",
-     "leader": "Manufacturing",
-     "lynkomni": "Bills of materials, standard cost, production orders, quality and variances in LynkStock",
-     "built": true,
-     "where": "ts/src/makinglive.ts, catalog/making.v1.json"
-    }
-   ],
-   "tasks_target": 20,
-   "johnny_tasks": [
-    "SUI-01",
-    "SUI-02",
-    "SUI-03",
-    "SUI-04",
-    "SUI-05",
-    "SUI-06",
-    "SUI-07",
-    "SUI-08",
-    "SUI-09",
-    "SUI-10",
-    "SUI-11",
-    "SUI-12",
-    "SUI-13",
-    "SUI-14",
-    "SUI-15",
-    "SUI-16",
-    "SUI-17",
-    "SUI-18",
-    "SUI-19",
-    "SUI-20"
-   ],
-   "status": "passed",
-   "compared": "2026-12-18"
-  },
-  {
    "id": "lynkmpay",
    "name": "LynkMPay",
    "kind": "engine",
@@ -7309,7 +7225,10 @@
     "https://techtitanconsulting.com/agentexchange-private-listing-security-review",
     "https://www.stingrai.io/blog/salesforce-appexchange-security-review-penetration-test-2026",
     "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
-    "https://shopify.dev/docs/apps/launch/built-for-shopify/requirements"
+    "https://shopify.dev/docs/apps/launch/built-for-shopify/requirements",
+    "https://help.shopify.com/en/manual/apps/finding-choosing-apps.md",
+    "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_listings",
+    "https://developer.salesforce.com/docs/platform/isvforce/guide/appexchange-listing-builder-overview.html"
    ],
    "gaps": [
     {
@@ -7416,6 +7335,48 @@
      "lynkomni": "Closing takes one person with a reason, removing two; the developer is told why and appeals to somebody else",
      "built": true,
      "where": "services/hub.py close, remove, appeal"
+    },
+    {
+     "id": "filters_and_compare",
+     "leader": "Filters by product, price and rating; badges; recommendations",
+     "lynkomni": "Eight choices and four orders that money never moves, two or three apps beside each other, saved apps, and what fits what the business already uses",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
+    },
+    {
+     "id": "reviews_in_full",
+     "leader": "Rating summary, filters, likes, replies, time in use",
+     "lynkomni": "The same, never saying which business wrote it; its writer changes it or takes it away",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
+    },
+    {
+     "id": "talk_to_the_developer",
+     "leader": "Contact and leads",
+     "lynkomni": "A question only the two of them see; nobody is turned into a lead",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
+    },
+    {
+     "id": "change_a_yes_later",
+     "leader": "Permissions reviewed after installing",
+     "lynkomni": "Each permission changed later with one tap; what the app needs stays or the business leaves",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
+    },
+    {
+     "id": "listing_figures",
+     "leader": "Listing analytics: views, visits, installs, searches",
+     "lynkomni": "Totals only; a searched word shows from 5 searches and a reason for leaving from 5 businesses",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
+    },
+    {
+     "id": "listing_care",
+     "leader": "Preview, private listing, take off the list, appeal",
+     "lynkomni": "See it as a business does, invite and take back, pause and open again, ask for another look",
+     "built": true,
+     "where": "ts/src/hubcare.ts, ts/src/hubview.ts, services/hub_care.py, ts/test/hubcare.test.ts, tests/test_hub_care.py"
     }
    ],
    "tasks_target": 20,
@@ -7562,6 +7523,41 @@
      "lynkomni": "Each API says plainly whether it answers in practice today or not yet",
      "built": true,
      "where": "ts/src/docslive.ts dc_works, dc_not_open"
+    },
+    {
+     "id": "in_page",
+     "leader": "Contents of a page, the page before and after, and a search on every page",
+     "lynkomni": "Also a question on every page, the / key for the search, and why a page did not help, as totals only",
+     "built": true,
+     "where": "ts/src/docsview.ts, ts/src/docslive.ts"
+    },
+    {
+     "id": "changes_by_product",
+     "leader": "A changelog filtered by product, with a mark on changes that break code",
+     "lynkomni": "Product by product and by kind, made by itself from what is there, and one button that shows only what a developer must change",
+     "built": true,
+     "where": "ts/src/docslive.ts docNew, docNewBlocks"
+    },
+    {
+     "id": "cause_errors",
+     "leader": "Test values that bring about errors",
+     "lynkomni": "For each error a request that brings it about in practice; every one is sent in a test and must give exactly that error",
+     "built": true,
+     "where": "ts/src/docslive.ts DOC_CAUSES, ts/test/docslive.test.ts"
+    },
+    {
+     "id": "terminal",
+     "leader": "The documentation in the terminal",
+     "lynkomni": "A page, an error with the request that causes it, or a search; it works without internet",
+     "built": true,
+     "where": "cli/lynkdev.mjs, ts/src/docslive.ts docTerminal"
+    },
+    {
+     "id": "narrow_lists",
+     "leader": "The parameters of each list",
+     "lynkomni": "Only those the real API keeps to, checked by a test",
+     "built": true,
+     "where": "catalog/devdocs.v1.json narrow, tests/test_devdocs.py"
     }
    ],
    "tasks_target": 20,

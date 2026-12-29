@@ -49,7 +49,7 @@ class Lanes(unittest.TestCase):
         """A service named in a build table is in the names register, or listed under waiting with its session, tasks and leader."""
         names = {n["name"] for n in load("names.v1.json")["names"]}
         waiting = {w["name"] for w in lanes.WAITING}
-        not_a_service = {"LynkOmni", "LynkReach", "LynkGPS"}      # the platform, a staff tool and a retired name
+        not_a_service = {"LynkOmni", "LynkReach", "LynkGPS", "LynkOps", "LynkSuite"}      # the platform, a staff tool and retired names
         found = set(re.findall(r"\bLynk[A-Z]\w*", (ROOT / "catalog/build-tables.v1.json").read_text(encoding="utf-8")))
         self.assertEqual(found - names - waiting - not_a_service, set(), "an approved service that nobody was given")
         self.assertEqual(waiting & names, set(), "registered now: take it out of waiting")

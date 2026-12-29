@@ -289,6 +289,12 @@
   "hp_thanks": "Dziękujemy. Twoja odpowiedź została policzona raz.",
   "hp_why": "Co było nie tak?",
   "hp_yes": "Tak",
-  "title": "Strona pomocy"
+  "title": "Strona pomocy",
+  "hp_a_saver_b1": "Oszczędność rośnie z każdym planem, aż do piątego. Strona planów pokazuje prawdziwą oszczędność, zanim się zgodzisz.",
+  "hp_a_saver_b2": "Każdy dodany plan kosztuje co najmniej jedną czwartą swojej ceny, więc możesz zaoszczędzić mniej niż najwyższy procent.",
+  "hp_a_saver_b3": "Plan, z którego rezygnujesz, liczy się do końca opłaconego okresu. Potem pozostałe plany kosztują trochę więcej. Tego, co już opłacone, nigdy nie pobieramy ponownie.",
+  "hp_a_saver_b4": "Na stronie planów możesz w każdej chwili zakończyć, wstrzymać lub zamienić plan.",
+  "hp_a_saver_s": "Im więcej masz płatnych planów, tym mniej kosztuje każdy z nich. Zaczyna się samo przy drugim planie.",
+  "hp_a_saver_t": "Jak działa LynkSaver?"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "45eee6b82311fffe101c98890bd2a6bdc6b12acb1df3b848d73cdac352b756c9",
+ "source_sha256": "cc7d4d06b83995f86b61931747a3e559baafd991cd3aaccd9ead83a318af2aab",
  "texts": {
   "bp_agree": "{n}. Συμφωνώ",
   "bp_alert": "Μια ειδοποίηση ασφαλείας περιμένει. Ανοίξτε τα Μηνύματα για να τη διαβάσετε.",
@@ -118,6 +118,11 @@
   "ch_text": "Αποστολή SMS",
   "ch_voice": "Κλήση στο φωνητικό μενού",
   "ch_working": "Μια στιγμή, το επεξεργάζομαι.",
-  "title": "Το LynkPOS σε τηλέφωνο με κουμπιά"
+  "title": "Το LynkPOS σε τηλέφωνο με κουμπιά",
+  "bp_pl_next": "Επόμενη πληρωμή {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: εξοικονομείτε {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: ένα ακόμη για να εξοικονομήσετε",
+  "bp_pl_zero": "LynkSaver: εξοικονομήστε έως {pct}",
+  "bp_plans": "{n}. Τα προγράμματά σας"
  }
 }

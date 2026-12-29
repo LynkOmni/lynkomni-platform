@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Adicionar",
   "ab_bay": "Cais",
@@ -26,6 +26,9 @@
   "ab_out": "Partidas",
   "ab_plan": "Horário",
   "ab_ramp": "Sem degraus",
+  "ab_runs": "Como funciona este local",
+  "ab_runs_few": "Os números aparecem a partir de {n} chegadas.",
+  "ab_runs_stay": "Permanência média aqui",
   "ab_say": "{line}, {place}: já está no cais {bay}.",
   "ab_stale": "As horas podem ter mudado. Este ecrã não está atualizado.",
   "ab_time": "Tempo",

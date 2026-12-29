@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "还有许多记录待发送。",
   "ex_fill": "您可以填写或选择",
   "ex_more": "以及另外 {n} 项",
-  "ex_none": "此屏幕上没有可按的内容。",
   "ex_off": "现在不可用：{why}",
   "ex_press": "您可以按",
   "ex_tap": "选择一行即可查看它的位置。不会按下任何东西。",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "你的企业账号名",
   "your_handle_partner": "你的合作伙伴账号名",
   "your_handle_shop": "你的店铺账号名",
-  "your_handle_user": "你的用户名"
+  "your_handle_user": "你的用户名",
+  "ex_empty": "此屏幕上没有可按的内容。"
  }
 }

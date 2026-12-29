@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "En person fann att den bröt mot en regel. Vi berättar vilken och varför."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur fungerar LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ju fler betalda abonnemang du har, desto mindre kostar vart och ett. Det börjar av sig självt med ditt andra abonnemang."
+   }
   }
  ]
 }

@@ -1,10 +1,7 @@
 {
  "version": 1,
  "description": "Which services each provider need belongs to on the Partner Hub (owner, 2026-12-24: a section for each service, so it is easy to know its providers, and one for general use). 'general' holds what the whole platform or many services share; a need may be in several sections. A new ledger item or a new product fails tests/test_partner_hub.py until it is placed here. Bundles hold no providers of their own.",
- "bundles": {
-  "lynkops": "its four services have their own sections",
-  "lynksuite": "its services have their own sections"
- },
+ "bundles": {},
  "sections": [
   {
    "id": "general",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Add",
   "ab_bay": "Gate",
@@ -26,6 +26,9 @@
   "ab_out": "Departures",
   "ab_plan": "Timetable",
   "ab_ramp": "Step-free",
+  "ab_runs": "How this place runs",
+  "ab_runs_few": "The figures show from {n} arrivals on.",
+  "ab_runs_stay": "Average stay here",
   "ab_say": "{line}, {place}: here now at gate {bay}.",
   "ab_stale": "Times may have changed. This screen is not up to date.",
   "ab_time": "Time",

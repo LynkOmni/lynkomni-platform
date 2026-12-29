@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "Seseorang menemukan iklan itu melanggar aturan. Kami memberi tahu Anda aturan mana dan alasannya."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana cara kerja LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Makin banyak paket berbayar Anda, makin murah setiap paketnya. Ini mulai sendiri dengan paket kedua Anda."
+   }
   }
  ]
 }

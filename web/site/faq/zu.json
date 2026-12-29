@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "Umuntu uthole ukuthi sephule umthetho. Sikutshela ukuthi yimuphi nokuthi kungani."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Isebenza kanjani i-LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Uma unezinhlelo eziningi ozikhokhelayo, luyehla intengo yohlelo ngalunye. Iziqalela yona ngohlelo lwakho lwesibili."
+   }
   }
  ]
 }

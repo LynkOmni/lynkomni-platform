@@ -4,14 +4,14 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "source_sha256": "a5de4a1da5629dfd6d8f523247af267f9e7d4f5e4b57ceb32a12409a6be970e0",
  "texts": {
   "kt_another": "Cari nombor lain",
   "kt_box": "Nombor pada resit atau tiket anda",
   "kt_go": "Tunjukkan",
   "kt_how": "Halakan kod ke pembaca, atau taip nombor di bawahnya.",
   "kt_how_type": "Taip nombor di bawah kod.",
-  "kt_none": "Kami tidak menjumpai nombor ini.",
+  "kth_none": "Kami tidak menjumpai nombor ini.",
   "kt_none_how": "Semak dan taip semula, atau tanya kakitangan.",
   "kt_offline": "Carian ini memerlukan internet.",
   "kt_offline_how": "Cuba lagi sebentar lagi, atau tanya kakitangan.",
@@ -19,6 +19,6 @@
   "kt_phone_how": "Imbas dengan kamera telefon anda.",
   "kt_private": "Di sini hanya langkah dipaparkan, tidak sekali-kali nama atau alamat.",
   "kt_sub": "Pesanan, penghantaran atau tiket",
-  "kt_title": "Jejak pesanan"
+  "kth_title": "Jejak pesanan"
  }
 }

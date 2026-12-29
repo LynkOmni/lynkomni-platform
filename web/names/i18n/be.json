@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Курсы і навучанне",
   "nm_acc": "Бухгалтарыя",
@@ -58,7 +58,6 @@
   "nm_motion": "Штодзённае адсочванне",
   "nm_mpay": "Плацяжы",
   "nm_now_called": "{old} цяпер завецца {name}.",
-  "nm_ops": "Офісны пакет",
   "nm_part_of": "Частка {name}",
   "nm_pc": "Камп'ютар",
   "nm_pos": "Касавы пункт",
@@ -85,7 +84,6 @@
   "nm_stat": "Аналітыка",
   "nm_status": "Стан сэрвісаў",
   "nm_stock": "Складскія запасы",
-  "nm_suite": "Усё ў адным",
   "nm_support": "Дапамога",
   "nm_survey": "Апытанні",
   "nm_tab": "Планшэт",
@@ -93,6 +91,7 @@
   "nm_vcard": "Віртуальныя карткі",
   "nm_vote": "Галасаванне",
   "nm_welcome_start": "Пачніце тут",
-  "nm_welcome_title": "Сардэчна запрашаем у {name}"
+  "nm_welcome_title": "Сардэчна запрашаем у {name}",
+  "nm_saver": "Зніжка за некалькі тарыфаў"
  }
 }

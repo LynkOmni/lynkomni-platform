@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Sok rekordot kell még elküldeni.",
   "ex_fill": "Kitöltheti vagy kiválaszthatja",
   "ex_more": "és még {n}",
-  "ex_none": "Ezen a képernyőn nincs mit megnyomni.",
   "ex_off": "Most nem érhető el: {why}",
   "ex_press": "Megnyomhatja",
   "ex_tap": "Válasszon egy sort, hogy lássa, hol van. Semmi nem lesz megnyomva.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "A vállalkozása azonosítója",
   "your_handle_partner": "A partnerazonosítója",
   "your_handle_shop": "Az üzlete azonosítója",
-  "your_handle_user": "Felhasználóneve"
+  "your_handle_user": "Felhasználóneve",
+  "ex_empty": "Ezen a képernyőn nincs mit megnyomni."
  }
 }

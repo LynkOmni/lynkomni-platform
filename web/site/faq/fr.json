@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment fonctionne LynkSaver ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Plus vous avez de formules payantes, moins chacune coûte. La remise démarre toute seule avec votre deuxième formule."
+   }
   }
  ]
 }

@@ -84,6 +84,7 @@ def draw(port, lang, paths):
         b = pw.chromium.launch(); ctx = b.new_context(viewport={"width": 1280, "height": 900}, reduced_motion="reduce", service_workers="block"); pg = ctx.new_page(); wrong = []
         pg.on("pageerror", lambda e: wrong.append(str(e)))
         pg.goto(f"http://127.0.0.1:{port}{SF.lang_url(ORIGIN, lang)[len(ORIGIN):] or '/'}"); pg.wait_for_selector(f'#screen[lang="{lang}"] h1', timeout=60000)
+        pg.evaluate("() => globalThis.__lynkLateGet?.()")                                     # the later part is always there when a page is taken, so the same page is always written the same way
         for path in paths:
             pg.evaluate(GO, path); pg.wait_for_timeout(60); pg.wait_for_selector("#screen [data-due]", state="detached", timeout=60000); pg.evaluate("() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
             out[path] = pg.evaluate(TAKE)

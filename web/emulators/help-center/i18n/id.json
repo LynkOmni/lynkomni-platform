@@ -289,6 +289,12 @@
   "hp_thanks": "Terima kasih. Jawaban Anda dihitung satu kali.",
   "hp_why": "Apa yang salah?",
   "hp_yes": "Ya",
-  "title": "Halaman bantuan"
+  "title": "Halaman bantuan",
+  "hp_a_saver_b1": "Penghematan bertambah dengan setiap paket, sampai yang kelima. Halaman paket menunjukkan penghematan sebenarnya sebelum Anda setuju.",
+  "hp_a_saver_b2": "Setiap paket yang ditambahkan berharga paling sedikit seperempat harganya sendiri, jadi Anda bisa hemat kurang dari persentase tertinggi.",
+  "hp_a_saver_b3": "Paket yang dihentikan dihitung sampai akhir masa yang sudah dibayar. Setelah itu paket lain sedikit lebih mahal. Yang sudah dibayar tidak pernah ditagih lagi.",
+  "hp_a_saver_b4": "Anda dapat menghentikan, menjeda, atau menukar paket kapan saja di halaman paket.",
+  "hp_a_saver_s": "Makin banyak paket berbayar Anda, makin murah setiap paketnya. Ini mulai sendiri dengan paket kedua Anda.",
+  "hp_a_saver_t": "Bagaimana cara kerja LynkSaver?"
  }
 }

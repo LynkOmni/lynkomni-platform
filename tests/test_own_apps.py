@@ -10,7 +10,7 @@ from tools import studio_vectors as V
 class Shop(Base):
     def setUp(self):
         super().setUp(); self.o = self.p.own_apps
-        for m in ("m1", "m2"): self.p.billing.set_plan(m, "lynkops", "max")
+        for m in ("m1", "m2"): self.p.billing.set_plan(m, "lynkcrm", "max")
         for w, r in (("grace", "owner"), ("ana", "manager"), ("lin", "staff"), ("sam", "staff")): self.p.shared.set_role("m1", w, r, "boss")
         self.app_id = self.live("Repairs")
     def do(self, who, what, /, **a): return self.o.do("m1", who, what, a, T)

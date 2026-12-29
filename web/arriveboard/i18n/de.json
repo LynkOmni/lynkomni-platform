@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Hinzufügen",
   "ab_bay": "Steig",
@@ -26,6 +26,9 @@
   "ab_out": "Abfahrt",
   "ab_plan": "Fahrplan",
   "ab_ramp": "Stufenlos",
+  "ab_runs": "So läuft dieser Ort",
+  "ab_runs_few": "Die Zahlen erscheinen ab {n} Ankünften.",
+  "ab_runs_stay": "Durchschnittlicher Aufenthalt hier",
   "ab_say": "{line}, {place}: steht jetzt an Steig {bay}.",
   "ab_stale": "Die Zeiten können sich geändert haben. Dieser Bildschirm ist nicht aktuell.",
   "ab_time": "Zeit",

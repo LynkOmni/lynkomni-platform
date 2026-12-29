@@ -289,6 +289,12 @@
   "hp_thanks": "Tack. Ditt svar räknades en gång.",
   "hp_why": "Vad var fel?",
   "hp_yes": "Ja",
-  "title": "Hjälpsida"
+  "title": "Hjälpsida",
+  "hp_a_saver_b1": "Besparingen växer med varje abonnemang till och med det femte. Sidan för abonnemang visar vad du verkligen sparar innan du säger ja.",
+  "hp_a_saver_b2": "Varje abonnemang du lägger till kostar minst en fjärdedel av sitt eget pris, så du kan spara mindre än den högsta procentsatsen.",
+  "hp_a_saver_b3": "Ett abonnemang du avslutar räknas till slutet av den betalda tiden. Sedan kostar de andra lite mer. Det som redan är betalt debiteras aldrig igen.",
+  "hp_a_saver_b4": "Du kan avsluta, pausa eller byta ett abonnemang när som helst på sidan för abonnemang.",
+  "hp_a_saver_s": "Ju fler betalda abonnemang du har, desto mindre kostar vart och ett. Det börjar av sig självt med ditt andra abonnemang.",
+  "hp_a_saver_t": "Hur fungerar LynkSaver?"
  }
 }

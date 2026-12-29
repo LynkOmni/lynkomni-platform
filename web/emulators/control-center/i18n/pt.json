@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "O que se vê, para quem não pode ver",
   "adp_files": "Foto ou vídeo",
@@ -528,6 +528,26 @@
   "si_x_stop": "Três pessoas disseram que foram enganadas",
   "si_x_why": "Para que as suas encomendas estejam prontas quando chegar",
   "si_yes": "Sim, todos podem usá-la",
-  "title": "Centro de controlo"
+  "title": "Centro de controlo",
+  "aq_s_office": "Escritório",
+  "cp_sv_apart": "Sem câmbio em dólares: {list}",
+  "cp_sv_currency": "Moeda",
+  "cp_sv_customers": "Clientes",
+  "cp_sv_day": "Dia",
+  "cp_sv_given": "Desconto por mês",
+  "cp_sv_month": "Mês",
+  "cp_sv_note": "As nossas vendas já estão contadas nos planos, por isso nunca são somadas outra vez.",
+  "cp_sv_own": "Os nossos planos vendidos com o LynkSaver",
+  "cp_sv_pay": "Pagam por mês",
+  "cp_sv_period": "Período",
+  "cp_sv_plans": "Planos",
+  "cp_sv_received": "Recebida",
+  "cp_sv_share": "Parte da LynkOmni",
+  "cp_sv_step": "{n} planos",
+  "cp_sv_step_one": "1 plano",
+  "cp_sv_step_top": "{n} planos ou mais",
+  "cp_sv_steps": "Clientes por número de planos",
+  "cp_sv_week": "Semana",
+  "cp_sv_year": "Ano"
  }
 }

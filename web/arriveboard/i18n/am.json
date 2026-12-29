@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "ያክሉ",
   "ab_bay": "በር",
@@ -26,6 +26,9 @@
   "ab_out": "የሚነሱ",
   "ab_plan": "የጊዜ ሰሌዳ",
   "ab_ramp": "ያለ ደረጃ",
+  "ab_runs": "ይህ ቦታ እንዴት እየሠራ ነው",
+  "ab_runs_few": "አሃዞቹ ከ{n} መድረሶች ጀምሮ ይታያሉ።",
+  "ab_runs_stay": "እዚህ አማካይ ቆይታ",
   "ab_say": "{line}፣ {place}፦ በር {bay} ደርሷል።",
   "ab_stale": "ሰዓቶቹ ተቀይረው ሊሆን ይችላል። ይህ ማያ ገጽ አልዘመነም።",
   "ab_time": "ጊዜ",

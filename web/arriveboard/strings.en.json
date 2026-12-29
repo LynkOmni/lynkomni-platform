@@ -23,5 +23,8 @@
  "ab_help": "Add what comes and goes at your place. Only the line, the place, the time and the gate show, never a driver, a number plate or a position.",
  "ab_undo": "Undo",
  "ab_add": "Add",
- "ab_time": "Time"
+ "ab_time": "Time",
+ "ab_runs": "How this place runs",
+ "ab_runs_stay": "Average stay here",
+ "ab_runs_few": "The figures show from {n} arrivals on."
 }

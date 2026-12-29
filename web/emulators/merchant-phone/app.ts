@@ -12,6 +12,9 @@ import type { studioFile } from "../../../ts/src/adstudio.js";
 import type { AdPages, AdpHost, AdpLook } from "../../../ts/src/adpagesview.js";
 import { qrSvg } from "../../../ts/src/qr.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedTitle, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
+import type { PlansPage, PpLook, PpProduct } from "../../../ts/src/planspage.js";
+import type { saverDoor } from "../../../ts/src/saverdoor.js";
+import type { SaverTool, SxLook } from "../../../ts/src/savertoolview.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { logoInitialsHtml, skeletonHtml } from "../../../ts/src/placeholder.js";
@@ -106,7 +109,7 @@ import { certainty, guard, remember, warning, work } from "../../../ts/src/assis
 import { answerHtml, askButtonHtml, controlsHtml, previewHtml, stoppedHtml, warningLineHtml, acrossHtml } from "../../../ts/src/assistview.js";
 import { sharedMay, sharedBaseRole } from "../../../ts/src/shared.js";
 import type { LaLook } from "../../../ts/src/assistview.js";
-import { watchNames, namesChoice, namesAct, nameById, nameOpened, welcomeCard, welcomeAct, forFamily } from "../../../ts/src/names.js";
+import { watchNames, namesChoice, namesAct, nameById, nameOpened, welcomeCard, welcomeAct, forFamily, iconOf } from "../../../ts/src/names.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { OFFICE_PAGES, WORK_PAGES } from "../../../ts/src/officepages.js";
 import type { OfficeService, WorkService } from "../../../ts/src/officepages.js";
@@ -120,11 +123,11 @@ import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
 import type { OtOrder, OutsideDesk, otSample } from "../../../ts/src/outsideview.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
-import type { PublicDemo } from "../../../ts/src/marketpublic.js";
 import { spAct, spCardHtml, spInput, spNew, spNewForm } from "../../../ts/src/screenplan.js";
 import { LiveArrivals, abAct, abNewForm, abStaffHtml, abWall } from "../../../ts/src/arriveboard.js";
 import { ScreenShow, ssAct, ssInput, ssManageHtml, ssNewForm, ssToday } from "../../../ts/src/screenshow.js";
 import type { OcFull, OcLook, OcStay } from "../../../ts/src/occupancylive.js";
+import type { PublicDemo } from "../../../ts/src/marketpublic.js";
 import { LiveVisits, vpAct, vpInput, vpManageHtml } from "../../../ts/src/visitorlive.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
@@ -147,6 +150,7 @@ interface BuildData {
   plans: number[];
   automations: { id: string; level: string }[];
   /** the shared parts (CONNECT UPDATE 71.3): limits per tier from billing and the links that need the business's consent */
+  saverPlans: PpProduct[];
   planLimits: Record<string, Record<string, Record<string, number | null>>>;
   consentLinks: ConsentLink[];
   /** LynkAssist's questions a month by tier, from billing FEATURES (null: no limit) */
@@ -1043,7 +1047,7 @@ function home(): string {
     if (b === "insight") { const best = insight(S.sales); out.push(`<div class="card" data-item="insight"><h2>${icon("product-grow")}<span>${esc(t("insight"))}</span></h2><p>${esc(best ? t("best_seller", { product: best.name, qty: qtyText(best.qtyMilli) }) : t("no_insight"))}</p></div>`); }
     if (b === "pending") { out.push(onTheWayCard()); const p = pending(S.events.map((e) => e.sync)); out.push(`<button class="card rowbtn" data-act="sheet" data-item="pending_sync">${chip(p.state)}<span class="main"><span class="sub">${esc(p.count ? t("waiting_send", { n: p.count }) : t("all_sent"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`); }
   }
-  out.push(sgHomeCard());
+  out.push(plpHome()); out.push(sgHomeCard());
   return `${topBar(t("tab_home"))}<div class="body">${practiceBanner()}${out.join("")}</div>`;
 }
 // ---- Suggested connections (owner, locked 2026-12-16; blueprint section 113): only through ts/src/suggestview.ts ----------------
@@ -1373,7 +1377,7 @@ function hubValue(item: string): string {
     case "outlets": return ent().outlets === 0 || ent().outlets === undefined ? t("outlets_plan") : t("outlets_n", { n: S.outletList.length });
     case "seats": return t("people_n", { n: S.staff.length });
     case "devices": return t("devices_n", { n: S.devices.length });
-    case "next_bill": return money(0);
+    case "next_bill": return PLP_MADE ? formatMoney(PLP_MADE.nextBill(), "USD", locale()) : "";
     case "username": return S.username ? `@${S.username}` : t("not_set");
     case "link": case "shop_page": return S.username ? `shop.lynkomni.com/${S.username}` : t("not_set");
     case "online_orders": return t("orders_n", { n: S.threads.filter((x) => x.order).length });
@@ -1792,13 +1796,51 @@ const adpLook = (): AdpLook => ({ t, esc, icon: (id) => icon(id), lang: S.lang, 
 const SHV_BACK: Record<SharedPage, string> = { calendar: "view:main", contacts: "view:main", recycle_bin: "hub:settings", audit: "hub:settings", consents: "hub:settings", test_copy: "hub:settings",
   role_inbox: "view:main", broadcast: "view:main", message_results: "view:main", email_in: "hub:settings", message_wording: "hub:settings" };
 const shvBuilt = (section: string): boolean => section === "4" || ["1", "2", "3", "3A", "3B"].includes(section);
+/** LynkSaver (SAVER 9c and 10.6): the same Plans page as in the browser, made from the later part. */
+let PLP_MADE: PlansPage | null = null, plpTier = "";
+function plp(): PlansPage {
+  if (!PLP_MADE || plpTier !== S.tier) { plpTier = S.tier; PLP_MADE = new (late<typeof PlansPage>("PlansPage"))(DATA.saverPlans, "2026-11-25", [...(S.tier === "free" ? [] : [["2026-08-03", "lynkpos", S.tier] as const]), ["2026-08-20", "lynkinv", "plus"], ["2026-09-12", "lynkacc", "plus"]], () => S.toggles.has("lite_mode"), [{ id: "lake", name: "Lake Bakery", held: [["2026-11-03", "lynkpos", "plus"], ["2026-11-03", "lynkstock", "plus"]], proven: true }, { id: "hill", name: "Hill Tailors", held: [["2026-11-12", "lynkinv", "plus"]], proven: false }], { branches: ["Kimironko", "Nyamirambo", "Huye"] }); }
+  return PLP_MADE;
+}
+/** LynkSaver for the business's own customers (SAVER everywhere, part 4): sample goods, sample sales and one discount that is on. */
+let SX_MADE: SaverTool | null = null;
+function sxt(): SaverTool {
+  const cur = pack().currency; if (SX_MADE?.currency === cur) return SX_MADE;
+  const g: [string, string, number, number][] = [["rice", t("p_rice"), 1800, 1350], ["beans", t("p_beans"), 2000, 1500], ["oil", t("p_oil"), 3500, 2800], ["sugar", t("p_sugar"), 1900, 1450], ["soap", t("p_soap"), 800, 500], ["water", t("p_water"), 1000, 600]];
+  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts", "lynkstock.orders"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"));
+  OV.inv.L.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkinv.contracts");
+  OV.sales.sales.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkstock.orders");          // the same rules price a client's subscriptions in LynkInv
+  SX_MADE.shops = [{ id: "lake", name: "Lake Bakery" }, { id: "hill", name: "Hill Tailors" }];
+  return SX_MADE;
+}
+const sxLook = (): SxLook => ({ t: (k, v) => t(k, v), money, locale: locale(), today: "2026-11-25", may: S.role === "owner" || S.role === "manager", label: (f) => forFamily(f) ?? nameById(f) ?? f, esc, per: 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), btn: "primary inline", ghost: "ghost inline" });
+function saverToolPhone(): string { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("list", t("loading")); } return sxt().page(sxLook()); }
+const plpLook = (): PpLook => ({ t: (k, v) => t(k, v), money: (c) => formatMoney(c, "USD", locale()), locale: locale(), online: online(), still: S.toggles.has("lite_mode"), may: S.role === "owner", today: "2026-11-25", label: (f) => forFamily(f) ?? f, tier: (x) => t(`card_${x}`), mark: (f) => { const id = iconOf(forFamily(f) ?? f); return id ? icon(id) : ""; }, esc, btn: "primary inline", ghost: "ghost inline" });
+function plpAct(a: string): boolean {
+  if (!lateReady() || !/^(ob|pl):/.test(a)) return false; const p = plp(), r = p.act(a, plpLook()); if (!r) return false;
+  if (r === "page") { S.tab = "business"; S.view = "setting"; S.hub = "settings"; S.setting = "plans_billing"; }
+  const sync = (): void => { const at = p.clock.plans["lynkpos"]?.tier ?? "free"; if (at !== S.tier) { plpTier = at; act(`tier:${at}`); } else draw(); };
+  sync(); if (r === "wait") setTimeout(() => { p.answer(online()); sync(); }, 1400);
+  document.querySelector<HTMLElement>(`#app [data-act="${CSS.escape(a)}"]`)?.focus({ preventScroll: true }); return true;
+}
+/** After each draw: the panel over the screen when it is open, and the one orbit that moves. */
+function plpAfter(): void {
+  document.getElementById("plpPanel")?.remove(); if (!PLP_MADE || S.screen !== "app") return;
+  const h = PLP_MADE.panelHtml(plpLook()); if (h) { const d = document.createElement("div"); d.id = "plpPanel"; d.innerHTML = h; $("#app").append(d); } PLP_MADE.wire($("#app"));
+}
+/** Home: the owner sees the small orbit with the next step; staff never see the business's plans or money. */
+const plpHome = (): string => S.role !== "owner" || S.practice ? "" : `<div class="card pl-home" data-item="saver">${lateReady() ? plp().small(plpLook()) : ""}</div>`;
+whenLate(() => { const slot = document.querySelector("#app .pl-home"); if (slot && !slot.innerHTML) { slot.innerHTML = plp().small(plpLook()); plp().wire($("#app")); } });
+/** The Me page: LynkSaver in words only, for the owner. */
+const plpMe = (): string => S.role !== "owner" || S.practice || !lateReady() ? "" : `<button type="button" class="ob-side card" data-act="setting:plans_billing">${plp().line(plpLook())}</button>`;
 function shvPlans(): string {
-  const rows = Object.entries(DATA.planLimits).map(([family, tiers]) => { const tier = family === "lynkinv" ? "plus" : "free"; const lim = tiers[tier] ?? {};
+  if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("list", t("loading")); }
+  const p = plp(), rows = Object.entries(DATA.planLimits).map(([family, tiers]) => { const tier = p.clock.plans[family]?.tier ?? "free"; const lim = tiers[tier] ?? {};
     return { family, tier, limits: Object.entries(lim).map(([key, limit]) => ({ key, limit, used: key === "customers" ? 37 : 12 })) }; });
-  return plansLimitsHtml(rows, shvLook());
+  return p.page(plpLook()) + (S.role === "owner" ? plansLimitsHtml(rows, shvLook()) : "");
 }
 // ---- LynkAcc, LynkInv, LynkCRM and LynkStat in the Business app (section 4 row 66.10): the same office pages as the browser, drawn by ts/src/officeview.ts ----
-const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow", protect: "lynkguard", till_office: "lynkpos", card_office: "lynkvcard", shipments: "lynktrace", bookings: "lynkbooking", driving: "lynkmotion_land", sailing: "lynkmotion_sea", flying: "lynkmotion_air", developers: "lynkdev", school: "lynkschool", property: "lynkproperty", exchange: "lynkexchange", own_apps: "lynkops", checks: "lynkcheck", academy: "lynkacademy", loyalty: "lynkrewards", buy_many: "lynkessential", betting: "lynkbet" };
+const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow", protect: "lynkguard", till_office: "lynkpos", card_office: "lynkvcard", shipments: "lynktrace", bookings: "lynkbooking", driving: "lynkmotion_land", sailing: "lynkmotion_sea", flying: "lynkmotion_air", developers: "lynkdev", school: "lynkschool", property: "lynkproperty", exchange: "lynkexchange", own_apps: "own_apps", checks: "lynkcheck", academy: "lynkacademy", loyalty: "lynkrewards", buy_many: "lynkessential", betting: "lynkbet" };
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
 const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ langs: () => Object.entries(PACKS).map(([code, p]) => ({ code, name: p.native, dir: p.dir })), say: (l, k, v = {}) => (PACKS[l]?.texts[k] ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m)), sold: broughtSale, lang: () => S.lang, out: (href, label) => `<h3>${esc(label)}</h3>${outAddressHtml(t, href)}`, projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, openAct: (f) => { const h = Object.keys(OF_HUB).find((x) => OF_HUB[x] === f) ?? Object.keys(WK_HUB).find((x) => WK_HUB[x] === f); return h ? `hub:${h}` : ""; }, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", business: () => shop(), today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.theme === "dark", country: () => S.country, online: () => online(),
   chat: { number: (n) => new Intl.NumberFormat(locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => PACKS[S.lang]?.native ?? S.lang, country: () => S.country, online: () => online(), redraw: () => rnDraw(), run: (a) => act(a), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => knowledgeFor(PACKS, S.lang), currency: () => pack().currency, locale: () => locale(), trade: () => (S.btype === "restaurant" ? "food" : S.btype === "no_till" ? "services" : "shop") }, redraw: () => draw(), gate: () => PM_GATE, tier: () => S.tier }));
@@ -1833,6 +1875,7 @@ function hubBody(id: string): string {
   if ((SHARED_PAGES as readonly string[]).includes(id)) { SHV.role = S.role === "owner" ? "owner" : S.role === "manager" ? "manager" : "staff";
     return `${topBar(t(sharedTitle(id as SharedPage)), SHV_BACK[id as SharedPage])}<div class="body">${webNote()}${sharedPage(id as SharedPage, SHV, shvLook(), { links: DATA.consentLinks, built: shvBuilt })}${flash()}</div>`; }
   if (id === "passes") return `${topBar(t("ps_b_title"), "hub:settings")}<div class="body">${webNote()}${passDeskHtml(PD, psLook(), psLeads())}${flash()}</div>`;
+  if (id === "saver_tool") return `${topBar(t("sx_title"), "hub:settings")}<div class="body">${saverToolPhone()}${flash()}</div>`;
   if (id === "work_apps") return `${topBar(t("pm_wa_title"), "hub:settings")}<div class="body">${webNote()}${waPage()}${flash()}</div>`;
   if (id === "adverts" && !lateReady()) { whenLate(() => draw()); return `${topBar(t("adp_title"), "hub:growth")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
   if (id === "adverts") return `${topBar(t("adp_title"), "hub:growth")}<div class="body">${webNote()}${adp().html(adpLook())}${flash()}</div>`;   // the business's own adverts (build section 12)
@@ -1862,7 +1905,7 @@ function hubBody(id: string): string {
       ${canChangeSettings(S.role) ? "" : `<p>${esc(t("owner_only"))}</p>`}<ul class="list card">${S.staff.map((x) => row(x.name, t("role_" + x.role))).join("")}</ul>
       <button class="ghost inline" data-act="invite">${esc(t("invite_staff"))}</button><button class="ghost inline" data-act="clock">${esc(t(S.clockedIn ? "clock_out" : "clock_in"))}</button>${pmTeam()}`; break;
     case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; extra += `<h2>${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x) })}${printingHtml(PRT, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x), me: "me", money, team: (x) => t(`dv_p_${x}`) })}`; extra += nearBox(); break;
-    case "plans_billing": extra = shvPlans() + `<ul class="list card">${TIERS.map((k, i) => `<li><button class="rowbtn" data-act="tier:${k}" aria-pressed="${S.tier === k}"><span class="main"><span class="nm">LynkPOS ${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.plans[i] ?? 0) * 100, "USD", locale()) }))}</span></span>${S.tier === k ? icon("ui-check") : ""}</button></li>`).join("")}</ul><p class="sub">${esc(t("prices_usd_note"))}</p>
+    case "plans_billing": extra = shvPlans() + `<p class="sub">${esc(t("prices_usd_note"))}</p>
       <div class="card" data-item="storefront_plans"><h2>${esc(t("sf_plan"))}</h2><ul class="list">${(DATA.storefront?.tiers ?? []).filter((k) => k in (DATA.storefront?.prices_usd ?? {})).map((k) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.storefront?.prices_usd[k] ?? 0) * 100, "USD", locale()) }))} · ${esc(new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps[k] ?? 0) / 10000))}</span></span></div></li>`).join("")}</ul></div>`; break;
     case "automations": extra = `<ul class="list card">${DATA.automations.map((a) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("auto_" + key(a.id)))}</span><span class="sub">${esc(t("level_" + a.level))}</span></span><label class="switch mini"><span class="sr">${esc(t("it_off_switch"))}</span><input type="checkbox" data-in="auto:${a.id}" ${S.autoOff.has(a.id) ? "" : "checked"}></label></div></li>`).join("")}</ul>
       ${S.runs.slice(0, 3).map((r) => `<div class="card"><p class="nm">${esc(t("auto_" + key(r.auto)))} · ${esc(clock(r.at))}</p><p class="sub">${esc(t("why_" + key(r.auto)))}</p></div>`).join("")}`; break;
@@ -1875,7 +1918,7 @@ function hubBody(id: string): string {
     case "growth": extra = `<label class="switch"><span>${esc(t("passport_share"))}</span><input type="checkbox" data-in="passport" ${S.passport ? "checked" : ""}></label><p class="sub">${esc(t("passport_help"))}</p><button class="rowbtn card" data-item="adverts_link" data-act="hub:adverts">${icon("product-grow", "prod")}<span class="main"><span class="nm">${esc(t("adp_title"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; break;
   }
   if (id === "settings") extra += m3Settings();
-  if (id === "settings") extra += [["work_apps", "pm_wa_title", "ui-lock"], ["passes", "ps_b_title", "ui-qr"], ["suggestions", "cx_title", "ui-grid"]].map(([i, w, ic]) => `<button class="rowbtn card" data-item="${i}_link" data-act="hub:${i}">${icon(ic!, "prod")}<span class="main"><span class="nm">${esc(t(w!))}</span></span></button>`).join("");
+  if (id === "settings") extra += [["saver_tool", "sx_title", "ui-receipt"], ["work_apps", "pm_wa_title", "ui-lock"], ["passes", "ps_b_title", "ui-qr"], ["suggestions", "cx_title", "ui-grid"]].map(([i, w, ic]) => `<button class="rowbtn card" data-item="${i}_link" data-act="hub:${i}">${icon(ic!, "prod")}<span class="main"><span class="nm">${esc(t(w!))}</span></span></button>`).join("");
   if (id === "settings") extra += `<button class="rowbtn card" data-item="brand_link" data-act="view:brand">${avatarHtml({ name: shop(), src: BS.logo?.src ?? null, size: "s", shape: "square", label: t("bd_title") })}<span class="main"><span class="nm">${esc(t("bd_title"))}</span><span class="sub">${esc(t("bd_link_sub"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
   if (id === "settings") extra += `<button class="rowbtn card" data-item="driver_link" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-item="storefront_plans_link" data-act="hub:plans_billing">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_plan"))}</span><span class="sub">${esc(sfPlanLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
   const act = (i: string): string => AT_HOME[i] ? `hub:${AT_HOME[i]}` : QU_HOME[i] ? `hub:${QU_HOME[i]}` : SV_HOME[i] ? `hub:${SV_HOME[i]}` : id === "settings" ? `setting:${i}` : WK_IDS.has(i) || OF_IDS.has(i) ? `page:${i}` : i === "statement_match" ? "matchstatement" : i === "wipe" ? "" : "";
@@ -1927,7 +1970,7 @@ function notifications(): string {
 }
 function account(): string {
   const it = (k: string, value: string, act = ""): string => row(t("am_" + k), value, act).replace("<li>", `<li data-item="${k}">`);
-  return `${topBar(t("account"), "view:main")}<div class="body"><ul class="list card">${it("name_lynkid", "LOID-····-····-" + S.lynkTail).replace("</li>", `${copyIconHtml(t, { name: "LynkID", value: `LOID-4821-9035-${S.lynkTail}` })}</li>`)}${it("switch_business", shop(), "view:choose")}${it("switch_role", t("role_" + S.role), "switchrole")}${row(t("sf_switch_to", { side: SF.side === "external" ? t("sf_business") : t("sf_title") }), "", SF.side === "external" ? "side:internal" : "side:external").replace("<li>", '<li data-item="side_switch">')}${row(t("sf_plan"), sfPlanLine(), "hub:plans_billing").replace("<li>", '<li data-item="storefront_plans">')}
+  return `${topBar(t("account"), "view:main")}<div class="body">${plpMe()}<ul class="list card">${it("name_lynkid", "LOID-····-····-" + S.lynkTail).replace("</li>", `${copyIconHtml(t, { name: "LynkID", value: `LOID-4821-9035-${S.lynkTail}` })}</li>`)}${it("switch_business", shop(), "view:choose")}${it("switch_role", t("role_" + S.role), "switchrole")}${row(t("sf_switch_to", { side: SF.side === "external" ? t("sf_business") : t("sf_title") }), "", SF.side === "external" ? "side:internal" : "side:external").replace("<li>", '<li data-item="side_switch">')}${row(t("sf_plan"), sfPlanLine(), "hub:plans_billing").replace("<li>", '<li data-item="storefront_plans">')}
     ${it("language_region", `${PACKS[S.lang]?.native ?? S.lang} · ${pack().currency}`, "localecard")}${it("theme", t("theme_" + S.theme), "theme")}${it("security_center", "account.lynkomni.com/security")}${it("help", "", "help")}${it("sign_out", "", "signout")}</ul>${flash()}</div>`;
 }
 
@@ -2280,7 +2323,7 @@ function standsAt(): () => void {
 function draw(): void {
   if (AT_TABLE && !PART.view) { if (S.tab !== "sell") { AT_TABLE = false; if (TABLES.busy()) { TABLES.drop(); PART.took(); } } else if (!["pay", "cash", "momo", "credit", "waiting", "receipt", "done"].includes(S.view)) toTable(); }   // the payment of a table's bill was left
   if (!AT_TABLE && S.tab !== "tables" && TABLES.view) TABLES.shut();
-  const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ const stay = standsAt(); const at = scroller().scrollTop, here = placeKey(), said = pageSays(); drawScreen(); stay(); if (here === LAST_PLACE && at) { scroller().scrollTop = at; const n = pageSays(); if (n && n !== said) document.querySelector(".of-phone .ebx")?.scrollIntoView({ block: "center" }); } LAST_PLACE = here; chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
+  const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ const stay = standsAt(); const at = scroller().scrollTop, here = placeKey(), said = pageSays(); drawScreen(); plpAfter(); stay(); if (here === LAST_PLACE && at) { scroller().scrollTop = at; const n = pageSays(); if (n && n !== said) document.querySelector(".of-phone .ebx")?.scrollIntoView({ block: "center" }); } LAST_PLACE = here; chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): every place of the app has its address from the screen register; the shared
  *  history part watches after each draw, and Back (the phone's edge swipe, Alt with the Left arrow, the panel's Back) puts the
  *  earlier place back. Finished sales and sign-up leave no step to go back into; signing out or locking clears the trail. */
@@ -2389,6 +2432,8 @@ function act(a: string): void {
   if (TABLES.act(a)) { if (S.tab === "tables") { const x = TABLES.said(); if (x) { toast(x); return; } } draw(); return; }
   if (PART.act(a)) { if (PART.goesOn()) S.view = "pay"; else if (["main", "basket"].includes(S.view) && !S.cart.lines().length) S.view = "main"; const x = PART.said(); if (x) toast(x); else draw(); return; }   // the shared selling part
   if (hardwareAct(HWL, HWS, a, S.role) || printingAct(PRT, a, "me", S.role)) { draw(); return; }        // the Hardware page (DRIVER UPDATE D26)
+  if (lateReady() && a.startsWith("sx:") && sxt().act(a, sxLook())) { draw(); document.querySelector<HTMLElement>(`#app [data-act="${CSS.escape(a)}"]`)?.focus({ preventScroll: true }); return; }
+  if (plpAct(a)) return;                                          // LynkSaver: the orbit and the Plans page
   if (a.startsWith("adp:") && a !== "adp:support" && adp().act(a, t, adpMoney, S.lang)) { draw(); return; }
   if (sharedAct(SHV, a)) { draw(); return; }                      // the shared pages (CONNECT UPDATE 71.3)
   if (SGP.act(a, online())) { draw(); return; }                   // a suggestion card's choice (suggested connections)
@@ -2611,6 +2656,8 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("rn:")) { if (lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }   // LynkAssist's chat: typing never redraws the box
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
+  if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (plp().input(el.dataset["in"] ?? "", el.value)) draw(); return; }
+  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value); return; }
   if (k.startsWith("adp:")) { if (el.tagName !== "SELECT" && adp().input(k, el.value) === "redraw") draw(); else { adp().left(document, { t }); if (/^adp:stu_(x|y|zoom)$/.test(k)) adp().desk.moved(document, esc); } return; }
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
@@ -2659,8 +2706,10 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, (el as HTMLInputElement).checked); if ((el as HTMLInputElement).type === "checkbox" || el.tagName === "SELECT") draw(); return; }   // typing already updated in place
   if ((el.dataset["file"] ?? "").startsWith("adp:")) { late<typeof studioFile>("studioFile")(el as HTMLInputElement, adp().desk, () => draw()); return; }
   if ((el.dataset["file"] ?? "").startsWith("bd:")) { bdFile(el as HTMLInputElement); return; }
-  if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f && inp.dataset["file"]!.startsWith("of:kd:")) { void f.arrayBuffer().then((b) => { OV.kd.file(inp.dataset["file"]!, new Uint8Array(b), f.name); draw(); }); return; } if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
+  if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f && inp.dataset["file"] === "of:ac:std") { void f.arrayBuffer().then((b) => OV.ac.file("of:ac:std", f.name, new Uint8Array(b))).then(() => draw()); return; } if (f && inp.dataset["file"]!.startsWith("of:hb:")) { OV.dp.hb.file(inp.dataset["file"]!, f, f.name, draw); return; } if (f && inp.dataset["file"]!.startsWith("of:kd:")) { void f.arrayBuffer().then((b) => { OV.kd.file(inp.dataset["file"]!, new Uint8Array(b), f.name); draw(); }); return; } if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); draw(); return; }   // a colour typed in full, or the zoom let go
+  if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (plp().input(el.dataset["in"] ?? "", el.value)) draw(); return; }
+  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value); return; }
   if (k.startsWith("adp:")) { if (el.tagName === "SELECT" && adp().input(k, el.value) === "redraw") draw(); return; }
   if (k.startsWith("shv:")) { if (el.tagName === "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }
   if (k.startsWith("of:")) { if (el.tagName === "SELECT" && lateReady() && OV.input(k, el.value)) draw(); return; }

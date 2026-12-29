@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver inafanyaje kazi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kadiri ulivyo na mipango mingi ya kulipia, ndivyo kila mmoja unavyogharimu kidogo. Huanza yenyewe na mpango wako wa pili."
+   }
   }
  ]
 }

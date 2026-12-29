@@ -289,6 +289,12 @@
   "hp_thanks": "Bedankt. Uw antwoord is één keer geteld.",
   "hp_why": "Wat was er mis?",
   "hp_yes": "Ja",
-  "title": "Hulppagina"
+  "title": "Hulppagina",
+  "hp_a_saver_b1": "De besparing groeit met elk abonnement, tot en met het vijfde. De pagina met abonnementen toont uw echte besparing voordat u akkoord gaat.",
+  "hp_a_saver_b2": "Elk toegevoegd abonnement kost minstens een kwart van de eigen prijs, dus u kunt minder besparen dan het hoogste percentage.",
+  "hp_a_saver_b3": "Een gestopt abonnement telt tot het einde van de betaalde periode. Daarna kosten de andere iets meer. Wat al betaald is, wordt nooit opnieuw in rekening gebracht.",
+  "hp_a_saver_b4": "U kunt een abonnement op elk moment stoppen, pauzeren of ruilen op de pagina met abonnementen.",
+  "hp_a_saver_s": "Hoe meer betaalde abonnementen u hebt, hoe minder elk kost. Het begint vanzelf bij uw tweede abonnement.",
+  "hp_a_saver_t": "Hoe werkt LynkSaver?"
  }
 }

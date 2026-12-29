@@ -289,6 +289,12 @@
   "hp_thanks": "Obrigado. A sua resposta foi contada uma vez.",
   "hp_why": "O que estava errado?",
   "hp_yes": "Sim",
-  "title": "Página de ajuda"
+  "title": "Página de ajuda",
+  "hp_a_saver_b1": "A poupança cresce com cada plano, até ao quinto. A página dos planos mostra quanto poupa realmente antes de aceitar.",
+  "hp_a_saver_b2": "Cada plano que adiciona custa pelo menos um quarto do seu preço, por isso pode poupar menos do que a percentagem mais alta.",
+  "hp_a_saver_b3": "Um plano que termina conta até ao fim do período pago. Depois, os outros planos custam um pouco mais. O que já foi pago nunca volta a ser cobrado.",
+  "hp_a_saver_b4": "Pode terminar, pausar ou trocar um plano a qualquer momento na página dos planos.",
+  "hp_a_saver_s": "Quantos mais planos pagos tiver, menos custa cada um. Começa sozinho com o seu segundo plano.",
+  "hp_a_saver_t": "Como funciona o LynkSaver?"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Lägg till",
   "ab_bay": "Läge",
@@ -26,6 +26,9 @@
   "ab_out": "Avgångar",
   "ab_plan": "Tidtabell",
   "ab_ramp": "Utan trappsteg",
+  "ab_runs": "Så fungerar platsen",
+  "ab_runs_few": "Siffrorna visas från {n} ankomster.",
+  "ab_runs_stay": "Genomsnittlig tid här",
   "ab_say": "{line}, {place}: är nu vid läge {bay}.",
   "ab_stale": "Tiderna kan ha ändrats. Den här skärmen är inte uppdaterad.",
   "ab_time": "Tid",

@@ -1,4 +1,4 @@
-# LynkOps
+# Own apps
 
 This API answers in practice today. Real businesses follow when the APIs open.
 
@@ -110,6 +110,16 @@ curl -X POST "https://api.lynkomni.com/v1/ops/records" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"app":"sample-11","table":"jobs","fields":{"what":"Water pump","hours":25}}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| app | GET /v1/ops/records?app= |
+| table | GET /v1/ops/records?table= |
+| step | GET /v1/ops/records?step= |
+| after | GET /v1/ops/apps?after= |
+| only | GET /v1/ops/apps?only= |
 
 ## ops:apps.read
 

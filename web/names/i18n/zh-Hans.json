@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "课程与培训",
   "nm_acc": "记账",
@@ -58,7 +58,6 @@
   "nm_motion": "日常追踪",
   "nm_mpay": "支付",
   "nm_now_called": "{old} 现已更名为 {name}。",
-  "nm_ops": "办公套餐",
   "nm_part_of": "{name}的一部分",
   "nm_pc": "电脑",
   "nm_pos": "收银",
@@ -85,7 +84,6 @@
   "nm_stat": "分析",
   "nm_status": "服务状态",
   "nm_stock": "库存",
-  "nm_suite": "一站式",
   "nm_support": "帮助",
   "nm_survey": "问卷调查",
   "nm_tab": "平板电脑",
@@ -93,6 +91,7 @@
   "nm_vcard": "虚拟卡",
   "nm_vote": "投票",
   "nm_welcome_start": "从这里开始",
-  "nm_welcome_title": "欢迎使用 {name}"
+  "nm_welcome_title": "欢迎使用 {name}",
+  "nm_saver": "多套餐折扣"
  }
 }

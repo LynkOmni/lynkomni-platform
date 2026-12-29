@@ -263,7 +263,7 @@
    ],
    "date": "2026-12-26",
    "fingerprint": "4e7c320b0b2b7a9ac4bdecb09f8cfac5573e6c6b1f338b627cf49155039c0452",
-   "retranslated": 1,
+   "retranslated": 2,
    "texts": 86
   },
   "help-center": {
@@ -373,7 +373,7 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
+   "date": "2026-12-29",
    "fingerprint": "f94418852d398e87eda424b67fd075419e238e56982f9e5c672c436bf5150f55",
    "retranslated": 11,
    "texts": 357
@@ -867,6 +867,34 @@
    "fingerprint": "2dc3a341daa1112c6e1588b5bdd0b45f70c6068fed7eedda57fda656ae4120eb",
    "retranslated": 30,
    "texts": 166
+  },
+  "control-center": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "5668fa276d554be43d254de8520e6cedcd6b7edc2eb5af649593f2d0e0b99146",
+   "retranslated": 0,
+   "texts": 390
+  },
+  "saver": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "9eef124777b0147b63c069bfaca074af3eb77ed245ef4deff2e4d99b12535509",
+   "retranslated": 1,
+   "texts": 180
   }
  },
  "voice": "vous (polite form)"

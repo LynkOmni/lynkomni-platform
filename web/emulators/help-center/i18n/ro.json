@@ -289,6 +289,12 @@
   "hp_thanks": "Mulțumim. Răspunsul a fost numărat o singură dată.",
   "hp_why": "Ce nu a fost în regulă?",
   "hp_yes": "Da",
-  "title": "Pagina de ajutor"
+  "title": "Pagina de ajutor",
+  "hp_a_saver_b1": "Economia crește cu fiecare plan, până la al cincilea. Pagina planurilor arată economia reală înainte să fiți de acord.",
+  "hp_a_saver_b2": "Fiecare plan adăugat costă cel puțin un sfert din propriul preț, deci puteți economisi mai puțin decât procentul cel mai mare.",
+  "hp_a_saver_b3": "Un plan oprit contează până la sfârșitul perioadei plătite. Apoi celelalte planuri costă puțin mai mult. Ce s-a plătit deja nu se mai percepe niciodată.",
+  "hp_a_saver_b4": "Puteți opri, întrerupe sau schimba un plan oricând pe pagina planurilor.",
+  "hp_a_saver_s": "Cu cât aveți mai multe planuri plătite, cu atât fiecare costă mai puțin. Pornește singur cu al doilea plan.",
+  "hp_a_saver_t": "Cum funcționează LynkSaver?"
  }
 }

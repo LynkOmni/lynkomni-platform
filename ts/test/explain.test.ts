@@ -17,5 +17,5 @@ test("more than three of one family are one line with how many more; three stay 
 test("the panel says nothing is pressed, why something is off, and never runs an act of the screen", () => {
   const html = explainHtml(explainLines([{ ...r("<Pay>", "pay:now", "press", "No internet"), at: 7 }, { ...r("Amount", "", "fill"), at: 8 }]), t, esc);
   assert.ok(html.includes("ex_tap") && html.includes("ex_off(No internet)") && html.includes("&lt;Pay>") && html.includes('data-act="dsh:show:7"') && html.includes("ex_fill")); assert.ok(!html.includes("pay:now"));
-  assert.ok(explainHtml([], t, esc).includes("ex_none"));
+  assert.ok(explainHtml([], t, esc).includes("ex_empty"));
 });

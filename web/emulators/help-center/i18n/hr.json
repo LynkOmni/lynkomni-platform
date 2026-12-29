@@ -289,6 +289,12 @@
   "hp_thanks": "Hvala. Vaš je odgovor ubrojen jednom.",
   "hp_why": "Što nije bilo u redu?",
   "hp_yes": "Da",
-  "title": "Stranica pomoći"
+  "title": "Stranica pomoći",
+  "hp_a_saver_b1": "Ušteda raste sa svakim planom do petog. Stranica s planovima pokazuje stvarnu uštedu prije vašeg pristanka.",
+  "hp_a_saver_b2": "Svaki dodani plan stoji najmanje četvrtinu svoje cijene, pa možete uštedjeti manje od najvišeg postotka.",
+  "hp_a_saver_b3": "Plan koji zaustavite broji se do kraja plaćenog razdoblja. Zatim ostali planovi stoje malo više. Već plaćeno nikad se ne naplaćuje ponovno.",
+  "hp_a_saver_b4": "Plan možete zaustaviti, pauzirati ili zamijeniti u bilo kojem trenutku na stranici s planovima.",
+  "hp_a_saver_s": "Što više plaćenih planova imate, to svaki manje stoji. Počinje sam s vašim drugim planom.",
+  "hp_a_saver_t": "Kako radi LynkSaver?"
  }
 }

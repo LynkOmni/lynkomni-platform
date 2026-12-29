@@ -289,6 +289,12 @@
   "hp_thanks": "Salamat. Isang beses binilang ang sagot mo.",
   "hp_why": "Ano ang mali?",
   "hp_yes": "Oo",
-  "title": "Pahina ng tulong"
+  "title": "Pahina ng tulong",
+  "hp_a_saver_b1": "Lumalaki ang natitipid sa bawat plan hanggang sa ikalima. Ipinapakita ng pahina ng mga plan ang totoong matitipid mo bago ka pumayag.",
+  "hp_a_saver_b2": "Ang bawat plan na idaragdag mo ay hindi bababa sa sangkapat ng sarili nitong presyo, kaya puwedeng mas mababa sa pinakamataas na porsiyento ang matipid mo.",
+  "hp_a_saver_b3": "Binibilang ang itinigil na plan hanggang matapos ang binayaran mo. Pagkatapos, bahagyang tataas ang ibang plan. Hindi na muling sisingilin ang nabayaran na.",
+  "hp_a_saver_b4": "Puwede mong itigil, i-pause o palitan ang isang plan anumang oras sa pahina ng mga plan.",
+  "hp_a_saver_s": "Kapag mas marami ang bayad mong plan, mas mababa ang halaga ng bawat isa. Kusa itong nagsisimula sa ikalawang plan mo.",
+  "hp_a_saver_t": "Paano gumagana ang LynkSaver?"
  }
 }

@@ -4,14 +4,14 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "source_sha256": "a5de4a1da5629dfd6d8f523247af267f9e7d4f5e4b57ceb32a12409a6be970e0",
  "texts": {
   "kt_another": "Cari nomor lain",
   "kt_box": "Nomor di struk atau tiket Anda",
   "kt_go": "Tampilkan",
   "kt_how": "Dekatkan kode ke pembaca, atau ketik nomor di bawahnya.",
   "kt_how_type": "Ketik nomor di bawah kode.",
-  "kt_none": "Kami tidak menemukan nomor ini.",
+  "kth_none": "Kami tidak menemukan nomor ini.",
   "kt_none_how": "Periksa dan ketik lagi, atau tanya petugas.",
   "kt_offline": "Pencarian ini memerlukan internet.",
   "kt_offline_how": "Coba lagi sebentar lagi, atau tanya petugas.",
@@ -19,6 +19,6 @@
   "kt_phone_how": "Pindai dengan kamera ponsel Anda.",
   "kt_private": "Di sini hanya langkahnya yang terlihat, tidak pernah nama atau alamat.",
   "kt_sub": "Pesanan, pengiriman, atau tiket",
-  "kt_title": "Lacak pesanan"
+  "kth_title": "Lacak pesanan"
  }
 }

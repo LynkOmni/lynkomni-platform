@@ -32,4 +32,34 @@ curl "https://api.lynkomni.com/v1/motion-sea/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/motion-sea/units?after= |
+| only | GET /v1/motion-sea/units?only= |
+
+## motion-sea:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| capacity | whole | Yes |
+
+## motion-sea:voyages.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| vessel | text | No |
+| ref | text | No |
+| state | text | No |
+| leave | time | No |
+| deadline | time | No |
+| left | time | Yes |
+| ended | time | Yes |
+| calls | list | No |
+| late | yesno | No |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

@@ -289,6 +289,12 @@
   "hp_thanks": "Thank you. Your answer was counted once.",
   "hp_why": "What was wrong?",
   "hp_yes": "Yes",
-  "title": "Help page"
+  "title": "Help page",
+  "hp_a_saver_b1": "The saving grows with each plan, up to the fifth. The Plans page shows what you really save before you say yes.",
+  "hp_a_saver_b2": "Every plan you add costs at least a quarter of its own price, so you may save less than the highest percentage.",
+  "hp_a_saver_b3": "A plan you stop counts until the end of what you have paid for. Then the other plans cost a little more. Nothing already paid is charged again.",
+  "hp_a_saver_b4": "You can stop, pause or swap a plan at any time on the Plans page.",
+  "hp_a_saver_s": "The more paid plans you have, the less each one costs. It starts by itself with your second plan.",
+  "hp_a_saver_t": "How does LynkSaver work?"
  }
 }
