@@ -10154,6 +10154,8759 @@
    ]
   }
  ],
+ "shop_offers": {
+  "mix": [
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 5000,
+      "unit": 826,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1000,
+      "unit": 2196,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 5156,
+      "bp": 464
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      192,
+      102
+     ],
+     "sum": 294,
+     "offers": {
+      "o0": 294
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 2000,
+      "unit": 2501,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 1250,
+      "unit": 2718,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1250,
+      "unit": 2097,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 5000,
+      "unit": 1699,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 1646,
+      "off": 184,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      47,
+      32,
+      25,
+      80
+     ],
+     "sum": 184,
+     "offers": {
+      "o0": 184
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1250,
+      "unit": 1794,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1000,
+      "unit": 2770,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1000,
+      "unit": 2607,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o1",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "a",
+       "d"
+      ],
+      "n": 2,
+      "price": 3203
+     },
+     {
+      "id": "o2",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "f",
+       "c"
+      ],
+      "off": 739
+     },
+     {
+      "id": "o3",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "b",
+       "d"
+      ],
+      "least": 1828,
+      "off": 211
+     },
+     {
+      "id": "o4",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 10
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      971,
+      811,
+      102
+     ],
+     "sum": 1884,
+     "offers": {
+      "o2": 1663,
+      "o4": 10,
+      "o3": 211
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 3000,
+      "unit": 1954,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "d",
+       "f"
+      ],
+      "least": 859,
+      "off": 99
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      99
+     ],
+     "sum": 99,
+     "offers": {
+      "o0": 99
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 2000,
+      "unit": 1873,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1000,
+      "unit": 541,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "price": 644,
+      "code": "SAVE"
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 4478,
+      "bp": 2832
+     },
+     {
+      "id": "o2",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 727
+     },
+     {
+      "id": "o3",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "c",
+       "d"
+      ],
+      "least": 1469,
+      "off": 18
+     },
+     {
+      "id": "o4",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 841
+     },
+     {
+      "id": "o5",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 4,
+      "pay": 3
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      1472,
+      541
+     ],
+     "sum": 2013,
+     "offers": {
+      "o2": 1995,
+      "o3": 18
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1250,
+      "unit": 875,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 3000,
+      "unit": 2660,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "n": 4,
+      "price": 1657
+     },
+     {
+      "id": "o1",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "c",
+       "d"
+      ],
+      "with": [
+       "c",
+       "a"
+      ],
+      "price": 899
+     },
+     {
+      "id": "o2",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "price": 324,
+      "code": "SAVE"
+     },
+     {
+      "id": "o3",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o4",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "price": 3244,
+      "code": "SAVE"
+     },
+     {
+      "id": "o5",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 4,
+      "pay": 3
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      712,
+      6486
+     ],
+     "sum": 7198,
+     "offers": {
+      "o0": 7198
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 1000,
+      "unit": 315,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "d",
+       "e",
+       "b"
+      ],
+      "off": 513
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 2576,
+      "bp": 1458
+     },
+     {
+      "id": "o2",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 2641,
+      "off": 428
+     },
+     {
+      "id": "o3",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "d",
+       "e"
+      ],
+      "n": 3,
+      "pay": 2
+     },
+     {
+      "id": "o4",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 3547,
+      "bp": 2124
+     },
+     {
+      "id": "o5",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 2235,
+      "bp": 2768,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 683,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 5000,
+      "unit": 1932,
+      "group": "h",
+      "no_offers": true
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1000,
+      "unit": 2951,
+      "group": "g",
+      "no_offers": true
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 3000,
+      "unit": 1704,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "a",
+       "f"
+      ],
+      "bp": 5196
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 1415,
+      "bp": 2761
+     },
+     {
+      "id": "o2",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "with": [
+       "d",
+       "b"
+      ],
+      "price": 887
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      2227,
+      0,
+      0,
+      3236
+     ],
+     "sum": 5463,
+     "offers": {
+      "o2": 2521,
+      "o0": 1774,
+      "o1": 1168
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 1250,
+      "unit": 2444,
+      "group": "h",
+      "no_offers": true
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 3000,
+      "unit": 1453,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 3000,
+      "unit": 1482,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 5830,
+      "off": 361,
+      "code": "SAVE"
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "d",
+       "f"
+      ],
+      "off": 822
+     },
+     {
+      "id": "o2",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "d",
+       "f",
+       "c"
+      ],
+      "least": 1392,
+      "off": 283
+     },
+     {
+      "id": "o3",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 3117
+     },
+     {
+      "id": "o4",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "price": 477
+     },
+     {
+      "id": "o5",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 850
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      0,
+      2607,
+      2692
+     ],
+     "sum": 5299,
+     "offers": {
+      "o5": 2550,
+      "o1": 2466,
+      "o2": 283
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 1000,
+      "unit": 2166,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 3000,
+      "unit": 2047,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1000,
+      "unit": 1454,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 596,
+      "code": "SAVE"
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 5370,
+      "bp": 1528
+     },
+     {
+      "id": "o2",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "f",
+       "d"
+      ],
+      "bp": 762
+     },
+     {
+      "id": "o3",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 2,
+      "pay": 1
+     },
+     {
+      "id": "o4",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 643
+     },
+     {
+      "id": "o5",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 5477,
+      "off": 377,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      1052,
+      3042,
+      643
+     ],
+     "sum": 4737,
+     "offers": {
+      "o3": 4094,
+      "o4": 643
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1000,
+      "unit": 1938,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 4796,
+      "bp": 745
+     },
+     {
+      "id": "o1",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "with": [
+       "c",
+       "d"
+      ],
+      "price": 2967
+     },
+     {
+      "id": "o2",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 107
+     },
+     {
+      "id": "o3",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 5812,
+      "code": "SAVE"
+     },
+     {
+      "id": "o4",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "pay": 2,
+      "code": "SAVE"
+     },
+     {
+      "id": "o5",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 3131,
+      "off": 112
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 3000,
+      "unit": 326,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 533,
+      "group": "h",
+      "no_offers": true
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 3000,
+      "unit": 769,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1000,
+      "unit": 1036,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 2122,
+      "off": 231
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "c",
+       "b"
+      ],
+      "bp": 5700
+     },
+     {
+      "id": "o2",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 2440,
+      "bp": 1552
+     },
+     {
+      "id": "o3",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "a",
+       "f"
+      ],
+      "n": 2,
+      "pay": 1
+     },
+     {
+      "id": "o4",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "with": [
+       "b",
+       "d"
+      ],
+      "price": 1328
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      622,
+      0,
+      358,
+      660
+     ],
+     "sum": 1640,
+     "offers": {
+      "o1": 1148,
+      "o2": 492
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 3000,
+      "unit": 1188,
+      "group": "h",
+      "no_offers": true
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 836
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 654
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1250,
+      "unit": 937,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 2000,
+      "unit": 425,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 2000,
+      "unit": 722,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 2000,
+      "unit": 2730,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 3961
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 3343,
+      "off": 437
+     },
+     {
+      "id": "o2",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "a",
+       "d"
+      ],
+      "off": 551,
+      "code": "SAVE"
+     },
+     {
+      "id": "o3",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "e",
+       "b"
+      ],
+      "least": 2895,
+      "bp": 2660,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      817,
+      226,
+      1193,
+      3040
+     ],
+     "sum": 5276,
+     "offers": {
+      "o0": 2163,
+      "o2": 1791,
+      "o3": 1322
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 5000,
+      "unit": 1987,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 1000,
+      "unit": 1802,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 2,
+      "pay": 1
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      4919,
+      857
+     ],
+     "sum": 5776,
+     "offers": {
+      "o0": 5776
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 1250,
+      "unit": 353,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 5000,
+      "unit": 1530,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 3000,
+      "unit": 760,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "price": 1718
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 5848,
+      "bp": 1017
+     },
+     {
+      "id": "o2",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 2598,
+      "off": 193
+     },
+     {
+      "id": "o3",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 3685,
+      "off": 402
+     },
+     {
+      "id": "o4",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "f",
+       "e",
+       "c"
+      ],
+      "bp": 4431
+     },
+     {
+      "id": "o5",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 202
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      269,
+      4818,
+      946
+     ],
+     "sum": 6033,
+     "offers": {
+      "o0": 4974,
+      "o5": 657,
+      "o3": 402
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 3000,
+      "unit": 367,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 1250,
+      "unit": 1631,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 3000,
+      "unit": 1143,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 1250,
+      "unit": 1382,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 3751,
+      "off": 341
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      45,
+      84,
+      141,
+      71
+     ],
+     "sum": 341,
+     "offers": {
+      "o0": 341
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 2000,
+      "unit": 287,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 3000,
+      "unit": 2533,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 3000,
+      "unit": 2095,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 5000,
+      "unit": 2712,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 2,
+      "pay": 1
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 2613,
+      "bp": 2923
+     },
+     {
+      "id": "o2",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "b",
+       "e"
+      ],
+      "n": 4,
+      "price": 2473
+     },
+     {
+      "id": "o3",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 1613,
+      "off": 418
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      192,
+      6309,
+      3498,
+      11350
+     ],
+     "sum": 21349,
+     "offers": {
+      "o2": 16213,
+      "o0": 2382,
+      "o1": 2754
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 3000,
+      "unit": 51,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 3000,
+      "unit": 416,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 5000,
+      "unit": 134,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 1000,
+      "unit": 2485,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 2,
+      "pay": 1,
+      "code": "SAVE"
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "pay": 3
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0,
+      121,
+      147,
+      0
+     ],
+     "sum": 268,
+     "offers": {
+      "o1": 268
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 3000,
+      "unit": 1519,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1000,
+      "unit": 680,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 875
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      2625,
+      680
+     ],
+     "sum": 3305,
+     "offers": {
+      "o0": 3305
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1000,
+      "unit": 1610,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 5000,
+      "unit": 1745,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 3000,
+      "unit": 594,
+      "group": "h",
+      "no_offers": true
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 758
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      758,
+      3790,
+      0
+     ],
+     "sum": 4548,
+     "offers": {
+      "o0": 4548
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 2000,
+      "unit": 2942,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "price": 2469
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "d",
+       "b"
+      ],
+      "off": 153
+     },
+     {
+      "id": "o2",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 5345,
+      "off": 97
+     },
+     {
+      "id": "o3",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "a",
+       "c"
+      ],
+      "n": 4,
+      "pay": 3
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      97
+     ],
+     "sum": 97,
+     "offers": {
+      "o2": 97
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 1250,
+      "unit": 2655,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 2000,
+      "unit": 242,
+      "group": "g",
+      "no_offers": true
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1250,
+      "unit": 2350,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 1952,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "f",
+       "e"
+      ],
+      "with": [
+       "d",
+       "a"
+      ],
+      "price": 693
+     },
+     {
+      "id": "o1",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "f",
+       "d",
+       "c"
+      ],
+      "n": 3,
+      "price": 1187
+     },
+     {
+      "id": "o2",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 1718
+     },
+     {
+      "id": "o3",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "price": 2717
+     },
+     {
+      "id": "o4",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 265
+     },
+     {
+      "id": "o5",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "d",
+       "c"
+      ],
+      "with": [
+       "f",
+       "a"
+      ],
+      "price": 1170
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      2322,
+      0,
+      331,
+      8080
+     ],
+     "sum": 10733,
+     "offers": {
+      "o0": 10336,
+      "o4": 397
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 1000,
+      "unit": 207,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 5000,
+      "unit": 1390,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "d",
+       "f",
+       "b"
+      ],
+      "bp": 1838
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 5171
+     },
+     {
+      "id": "o2",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 398
+     },
+     {
+      "id": "o3",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "b",
+       "d"
+      ],
+      "n": 3,
+      "price": 232
+     },
+     {
+      "id": "o4",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 992,
+      "bp": 164
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      109,
+      4490
+     ],
+     "sum": 4599,
+     "offers": {
+      "o3": 3938,
+      "o0": 511,
+      "o1": 107,
+      "o4": 43
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 1000,
+      "unit": 1848,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 5000,
+      "unit": 2478,
+      "group": "h",
+      "no_offers": true
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1250,
+      "unit": 2388,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "f",
+       "c"
+      ],
+      "off": 86
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "d",
+       "f"
+      ],
+      "off": 457
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      457,
+      0,
+      108
+     ],
+     "sum": 565,
+     "offers": {
+      "o1": 457,
+      "o0": 108
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 2000,
+      "unit": 1631,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "a",
+       "c"
+      ],
+      "least": 4905,
+      "bp": 1165
+     },
+     {
+      "id": "o2",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "f",
+       "b",
+       "a"
+      ],
+      "with": [
+       "b",
+       "e"
+      ],
+      "price": 2087,
+      "code": "SAVE"
+     },
+     {
+      "id": "o3",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "pay": 2
+     },
+     {
+      "id": "o4",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 4833,
+      "bp": 1579
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 1000,
+      "unit": 508,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 3000,
+      "unit": 946,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1000,
+      "unit": 469,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 2197,
+      "code": "SAVE"
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 751
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      508,
+      2253,
+      469
+     ],
+     "sum": 3230,
+     "offers": {
+      "o1": 3230
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1250,
+      "unit": 1003,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1250,
+      "unit": 531,
+      "group": "g",
+      "no_offers": true
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1000,
+      "unit": 289,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 5000,
+      "unit": 2866,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 1949
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      244,
+      0,
+      56,
+      2793
+     ],
+     "sum": 3093,
+     "offers": {
+      "o0": 3093
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1250,
+      "unit": 795,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "e",
+       "d"
+      ],
+      "off": 425
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o2",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "f",
+       "e"
+      ],
+      "n": 4,
+      "price": 3542
+     },
+     {
+      "id": "o3",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "price": 2153
+     },
+     {
+      "id": "o4",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "d",
+       "a"
+      ],
+      "least": 5968,
+      "off": 144
+     },
+     {
+      "id": "o5",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 2733
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      272
+     ],
+     "sum": 272,
+     "offers": {
+      "o5": 272
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 2000,
+      "unit": 538,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 2000,
+      "unit": 1515,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 5000,
+      "unit": 2974,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 2000,
+      "unit": 447,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "f",
+       "d"
+      ],
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 820
+     },
+     {
+      "id": "o2",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 2377
+     },
+     {
+      "id": "o3",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 5764
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      620,
+      1746,
+      8571,
+      515
+     ],
+     "sum": 11452,
+     "offers": {
+      "o3": 11452
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1000,
+      "unit": 2630,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1000,
+      "unit": 2156,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 2482,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 2835,
+      "off": 108
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 608
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      16,
+      14,
+      78
+     ],
+     "sum": 108,
+     "offers": {
+      "o0": 108
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1250,
+      "unit": 2285,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1000,
+      "unit": 1247,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 127
+     },
+     {
+      "id": "o1",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "d",
+       "b",
+       "f"
+      ],
+      "n": 4,
+      "price": 3992
+     },
+     {
+      "id": "o2",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "with": [
+       "c",
+       "e"
+      ],
+      "price": 1031
+     },
+     {
+      "id": "o3",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 288,
+      "code": "SAVE"
+     },
+     {
+      "id": "o4",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "a",
+       "b"
+      ],
+      "with": [
+       "d",
+       "b"
+      ],
+      "price": 335
+     },
+     {
+      "id": "o5",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 107
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      2095,
+      1129
+     ],
+     "sum": 3224,
+     "offers": {
+      "o4": 3197,
+      "o5": 27
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 2000,
+      "unit": 1813,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 2561,
+      "bp": 139
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 898
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      1796
+     ],
+     "sum": 1796,
+     "offers": {
+      "o1": 1796
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 2000,
+      "unit": 302,
+      "group": "g",
+      "no_offers": true
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 3000,
+      "unit": 1505,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 2000,
+      "unit": 510,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 1250,
+      "unit": 1344,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "with": [
+       "f",
+       "c"
+      ],
+      "price": 1251
+     },
+     {
+      "id": "o1",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "with": [
+       "b",
+       "f"
+      ],
+      "price": 1130
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0,
+      2667,
+      0,
+      811
+     ],
+     "sum": 3478,
+     "offers": {
+      "o1": 1719,
+      "o0": 1759
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 2000,
+      "unit": 2431,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1000,
+      "unit": 2759,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "pay": 3,
+      "code": "SAVE"
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 3849
+     },
+     {
+      "id": "o2",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "f",
+       "b",
+       "c"
+      ],
+      "n": 3,
+      "price": 437,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      1871,
+      1062
+     ],
+     "sum": 2933,
+     "offers": {
+      "o1": 2933
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 3000,
+      "unit": 1509,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 1250,
+      "unit": 1454,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1000,
+      "unit": 1901,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "d",
+       "c"
+      ],
+      "with": [
+       "a",
+       "d"
+      ],
+      "price": 1830
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 3338,
+      "code": "SAVE"
+     },
+     {
+      "id": "o2",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 470
+     },
+     {
+      "id": "o3",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "price": 3301,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0,
+      779,
+      864
+     ],
+     "sum": 1643,
+     "offers": {
+      "o0": 1525,
+      "o2": 118
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1250,
+      "unit": 1385,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "pay": 2
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o2",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "f",
+       "c",
+       "a"
+      ],
+      "off": 562
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      703
+     ],
+     "sum": 703,
+     "offers": {
+      "o2": 703
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 3000,
+      "unit": 2110,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 1000,
+      "unit": 2707,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 5000,
+      "unit": 486,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "c",
+       "e"
+      ],
+      "bp": 5471,
+      "code": "SAVE"
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 1619,
+      "bp": 667
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      3654,
+      181,
+      162
+     ],
+     "sum": 3997,
+     "offers": {
+      "o0": 3463,
+      "o1": 534
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1250,
+      "unit": 1440,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1250,
+      "unit": 584,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 5000,
+      "unit": 904,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "e",
+       "f"
+      ],
+      "with": [
+       "e",
+       "c"
+      ],
+      "price": 522
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 97
+     },
+     {
+      "id": "o2",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "price": 2299
+     },
+     {
+      "id": "o3",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "with": [
+       "e",
+       "a"
+      ],
+      "price": 2093
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      0,
+      0,
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 3000,
+      "unit": 1684,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1250,
+      "unit": 1924,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 1000,
+      "unit": 372,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 232
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 313
+     },
+     {
+      "id": "o2",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 139,
+      "code": "SAVE"
+     },
+     {
+      "id": "o3",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "pay": 2,
+      "code": "SAVE"
+     },
+     {
+      "id": "o4",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 4260
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      939,
+      1025,
+      158
+     ],
+     "sum": 2122,
+     "offers": {
+      "o4": 1183,
+      "o1": 939
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1250,
+      "unit": 269,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 2000,
+      "unit": 722,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 3415
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 324
+     },
+     {
+      "id": "o2",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 686,
+      "bp": 2882
+     },
+     {
+      "id": "o3",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 777
+     },
+     {
+      "id": "o4",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "price": 153,
+      "code": "SAVE"
+     },
+     {
+      "id": "o5",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 5325,
+      "bp": 475
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      336,
+      1444
+     ],
+     "sum": 1780,
+     "offers": {
+      "o3": 1780
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 1000,
+      "unit": 537,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "d",
+       "b",
+       "f"
+      ],
+      "bp": 848,
+      "code": "SAVE"
+     },
+     {
+      "id": "o1",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "n": 4,
+      "price": 1050,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 983,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 5000,
+      "unit": 1055,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 5000,
+      "unit": 2481,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 2000,
+      "unit": 2564,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "price": 3784
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "pay": 2,
+      "code": "SAVE"
+     },
+     {
+      "id": "o2",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "with": [
+       "a",
+       "f"
+      ],
+      "price": 350
+     },
+     {
+      "id": "o3",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "price": 1667
+     },
+     {
+      "id": "o4",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "price": 2126
+     },
+     {
+      "id": "o5",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "with": [
+       "c",
+       "e"
+      ],
+      "price": 2070
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      3384,
+      4759,
+      11165,
+      4632
+     ],
+     "sum": 23940,
+     "offers": {
+      "o2": 23940
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 3000,
+      "unit": 284,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 3000,
+      "unit": 1628,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "b",
+       "e"
+      ],
+      "n": 3,
+      "price": 1713,
+      "code": "SAVE"
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 949
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      81,
+      463
+     ],
+     "sum": 544,
+     "offers": {
+      "o1": 544
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1250,
+      "unit": 1796,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 1250,
+      "unit": 1542,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 5000,
+      "unit": 1899,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "with": [
+       "b",
+       "e"
+      ],
+      "price": 928
+     },
+     {
+      "id": "o1",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "b",
+       "e"
+      ],
+      "with": [
+       "f",
+       "e"
+      ],
+      "price": 1960
+     },
+     {
+      "id": "o2",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 3710
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      1512,
+      715,
+      4240
+     ],
+     "sum": 6467,
+     "offers": {
+      "o0": 2767,
+      "o2": 3700
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1250,
+      "unit": 1020,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 5000,
+      "unit": 2102,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 1612,
+      "off": 308
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 485
+     },
+     {
+      "id": "o2",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 291
+     },
+     {
+      "id": "o3",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "a",
+       "d"
+      ],
+      "least": 2519,
+      "bp": 1323
+     },
+     {
+      "id": "o4",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 402,
+      "code": "SAVE"
+     },
+     {
+      "id": "o5",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "with": [
+       "e",
+       "b"
+      ],
+      "price": 2341,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      222,
+      1833
+     ],
+     "sum": 2055,
+     "offers": {
+      "o1": 572,
+      "o3": 1483
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 1000,
+      "unit": 2643,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "with": [
+       "a",
+       "f"
+      ],
+      "price": 1795
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "pay": 2
+     },
+     {
+      "id": "o2",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 3609,
+      "bp": 634
+     },
+     {
+      "id": "o3",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 1851
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      489
+     ],
+     "sum": 489,
+     "offers": {
+      "o3": 489
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 5000,
+      "unit": 2031,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 2350
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      2386
+     ],
+     "sum": 2386,
+     "offers": {
+      "o0": 2386
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 1250,
+      "unit": 737,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 3000,
+      "unit": 578,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "a",
+       "f"
+      ],
+      "bp": 5736
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 5836
+     },
+     {
+      "id": "o2",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 418
+     },
+     {
+      "id": "o3",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "f",
+       "b",
+       "c"
+      ],
+      "n": 2,
+      "pay": 1
+     },
+     {
+      "id": "o4",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 417
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      537,
+      1012
+     ],
+     "sum": 1549,
+     "offers": {
+      "o1": 1549
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 1000,
+      "unit": 1964,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 3000,
+      "unit": 2720,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 2000,
+      "unit": 2852,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 5000,
+      "unit": 110,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 4,
+      "pay": 3
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      44,
+      1389,
+      1392,
+      5
+     ],
+     "sum": 2830,
+     "offers": {
+      "o0": 2830
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 2009,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 1250,
+      "unit": 1309,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 3000,
+      "unit": 2004,
+      "group": "g",
+      "no_offers": true
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 2000,
+      "unit": 223,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "e",
+       "a"
+      ],
+      "bp": 4504
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "pay": 2,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      4524,
+      0,
+      0,
+      201
+     ],
+     "sum": 4725,
+     "offers": {
+      "o0": 4725
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 3000,
+      "unit": 200,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 1250,
+      "unit": 2682,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1250,
+      "unit": 1637,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1000,
+      "unit": 1555,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "with": [
+       "c",
+       "f"
+      ],
+      "price": 439
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "b",
+       "f"
+      ],
+      "bp": 2323
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      472,
+      2429,
+      1246,
+      1166
+     ],
+     "sum": 5313,
+     "offers": {
+      "o0": 5157,
+      "o1": 156
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 2000,
+      "unit": 1108,
+      "group": "g",
+      "no_offers": true
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 3000,
+      "unit": 2443,
+      "group": "h",
+      "no_offers": true
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 5000,
+      "unit": 2867,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 3000,
+      "unit": 1546,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "b",
+       "d"
+      ],
+      "off": 850
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "e",
+       "d"
+      ],
+      "bp": 2570
+     },
+     {
+      "id": "o2",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "pay": 3
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      0,
+      0,
+      2867,
+      2550
+     ],
+     "sum": 5417,
+     "offers": {
+      "o0": 2550,
+      "o2": 2867
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1000,
+      "unit": 204,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 2000,
+      "unit": 1934,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 602
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "e",
+       "f"
+      ],
+      "bp": 2985
+     },
+     {
+      "id": "o2",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "b",
+       "d"
+      ],
+      "n": 2,
+      "pay": 1
+     },
+     {
+      "id": "o3",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "f",
+       "e"
+      ],
+      "n": 4,
+      "price": 3541,
+      "code": "SAVE"
+     },
+     {
+      "id": "o4",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 4221
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      0,
+      1633
+     ],
+     "sum": 1633,
+     "offers": {
+      "o4": 1633
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 2000,
+      "unit": 1779,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 1848,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 2000,
+      "unit": 1711,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 2000,
+      "unit": 2105,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "c",
+       "a"
+      ],
+      "least": 2161,
+      "bp": 1691
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 555
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      602,
+      3868,
+      1501,
+      712
+     ],
+     "sum": 6683,
+     "offers": {
+      "o1": 3885,
+      "o0": 2798
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1000,
+      "unit": 895,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 1050,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 2000,
+      "unit": 1066,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 2000,
+      "unit": 2193,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o1",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "price": 3186,
+      "code": "SAVE"
+     },
+     {
+      "id": "o2",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 255
+     },
+     {
+      "id": "o3",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "e",
+       "c"
+      ],
+      "with": [
+       "a",
+       "e"
+      ],
+      "price": 2025
+     },
+     {
+      "id": "o4",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "f",
+       "e",
+       "b"
+      ],
+      "least": 3149,
+      "bp": 1807
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      371,
+      1993,
+      803,
+      2727
+     ],
+     "sum": 5894,
+     "offers": {
+      "o3": 2361,
+      "o2": 2040,
+      "o4": 1493
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 2186,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 5000,
+      "unit": 1388,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1000,
+      "unit": 1390,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "f",
+       "e"
+      ],
+      "with": [
+       "b",
+       "e"
+      ],
+      "price": 829
+     },
+     {
+      "id": "o1",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 2,
+      "price": 2102
+     },
+     {
+      "id": "o2",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 5779,
+      "bp": 820,
+      "code": "SAVE"
+     },
+     {
+      "id": "o3",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "e",
+       "d"
+      ],
+      "off": 681
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      5891,
+      3695,
+      640
+     ],
+     "sum": 10226,
+     "offers": {
+      "o1": 6014,
+      "o3": 3405,
+      "o2": 807
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 2000,
+      "unit": 878,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 5000,
+      "unit": 1464,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1250,
+      "unit": 1455,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 3000,
+      "unit": 1479,
+      "group": "g",
+      "no_offers": true
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "f",
+       "b"
+      ],
+      "with": [
+       "a",
+       "f"
+      ],
+      "price": 501,
+      "code": "SAVE"
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "b",
+       "a"
+      ],
+      "bp": 4831
+     },
+     {
+      "id": "o2",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 4391,
+      "off": 342
+     },
+     {
+      "id": "o3",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o4",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 202,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      388,
+      1967,
+      505,
+      0
+     ],
+     "sum": 2860,
+     "offers": {
+      "o3": 2342,
+      "o1": 176,
+      "o2": 342
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 5000,
+      "unit": 1780,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 5000,
+      "unit": 2815,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 2000,
+      "unit": 1215,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "e",
+       "b"
+      ],
+      "bp": 266
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "b",
+       "d"
+      ],
+      "bp": 3215,
+      "code": "SAVE"
+     },
+     {
+      "id": "o2",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "price": 3155
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      3779,
+      8523,
+      781
+     ],
+     "sum": 13083,
+     "offers": {
+      "o2": 11730,
+      "o1": 1353
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 1000,
+      "unit": 157,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 5000,
+      "unit": 2618,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 1250,
+      "unit": 2633,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "a",
+       "b"
+      ],
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o2",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "a",
+       "d"
+      ],
+      "n": 2,
+      "pay": 1
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      9,
+      5384,
+      0
+     ],
+     "sum": 5393,
+     "offers": {
+      "o2": 5393
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 1000,
+      "unit": 1103,
+      "group": "h",
+      "no_offers": true
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "with": [
+       "b",
+       "e"
+      ],
+      "price": 1712
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 1878
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 1250,
+      "unit": 1964,
+      "group": "g",
+      "no_offers": true
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 552,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 5000,
+      "unit": 704,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 1250,
+      "unit": 2064,
+      "group": "h",
+      "no_offers": true
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "with": [
+       "d",
+       "b"
+      ],
+      "price": 2921
+     },
+     {
+      "id": "o1",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "d",
+       "b",
+       "c"
+      ],
+      "with": [
+       "e",
+       "a"
+      ],
+      "price": 2363
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 5000,
+      "unit": 1990,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1000,
+      "unit": 1912,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 3000,
+      "unit": 562,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "pay": 2
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 3887
+     },
+     {
+      "id": "o2",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 691
+     },
+     {
+      "id": "o3",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "b",
+       "f"
+      ],
+      "off": 284
+     },
+     {
+      "id": "o4",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 1680
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      3455,
+      691,
+      1686
+     ],
+     "sum": 5832,
+     "offers": {
+      "o2": 5832
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 2000,
+      "unit": 597,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 2000,
+      "unit": 1964,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 5000,
+      "unit": 963,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 3000,
+      "unit": 73,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 351
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      0,
+      0,
+      1755,
+      0
+     ],
+     "sum": 1755,
+     "offers": {
+      "o0": 1755
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 3000,
+      "unit": 2834,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1000,
+      "unit": 2719,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "e",
+       "a"
+      ],
+      "least": 4421,
+      "off": 294
+     },
+     {
+      "id": "o1",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 860
+     },
+     {
+      "id": "o2",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "f",
+       "d",
+       "e"
+      ],
+      "n": 2,
+      "pay": 1
+     },
+     {
+      "id": "o3",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "f",
+       "e",
+       "b"
+      ],
+      "n": 4,
+      "price": 3682
+     },
+     {
+      "id": "o4",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "d",
+       "a",
+       "e"
+      ],
+      "bp": 1260
+     },
+     {
+      "id": "o5",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "bp": 1125
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      3055,
+      933
+     ],
+     "sum": 3988,
+     "offers": {
+      "o2": 2834,
+      "o1": 860,
+      "o0": 294
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1000,
+      "unit": 2330,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "c",
+       "f"
+      ],
+      "bp": 4664,
+      "code": "SAVE"
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 4,
+      "pay": 3,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 2000,
+      "unit": 1550,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "d",
+       "c",
+       "b"
+      ],
+      "with": [
+       "b",
+       "a"
+      ],
+      "price": 2157
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1250,
+      "unit": 2338,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1250,
+      "unit": 1391,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "f",
+       "c"
+      ],
+      "n": 3,
+      "pay": 2
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0,
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1250,
+      "unit": 2130,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 2000,
+      "unit": 2251,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "e",
+       "c",
+       "f"
+      ],
+      "least": 3665,
+      "off": 159,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      59,
+      100
+     ],
+     "sum": 159,
+     "offers": {
+      "o0": 159
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 2000,
+      "unit": 177,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1250,
+      "unit": 2149,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 2000,
+      "unit": 1561,
+      "group": "h",
+      "no_offers": true
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1000,
+      "unit": 1144,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "c",
+       "d"
+      ],
+      "least": 3157,
+      "bp": 2334
+     },
+     {
+      "id": "o1",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "b",
+       "f"
+      ],
+      "bp": 3185
+     },
+     {
+      "id": "o2",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "n": 2,
+      "price": 783
+     },
+     {
+      "id": "o3",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 125,
+      "code": "SAVE"
+     },
+     {
+      "id": "o4",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "price": 2767
+     },
+     {
+      "id": "o5",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 5431,
+      "bp": 808,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      113,
+      1638,
+      0,
+      872
+     ],
+     "sum": 2623,
+     "offers": {
+      "o2": 2510,
+      "o1": 113
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 3000,
+      "unit": 1792,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 1250,
+      "unit": 2274,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 2000,
+      "unit": 812,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "price": 3136
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 3581,
+      "off": 43
+     },
+     {
+      "id": "o2",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "price": 1686
+     },
+     {
+      "id": "o3",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "pay": 2
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      24,
+      12,
+      7
+     ],
+     "sum": 43,
+     "offers": {
+      "o1": 43
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 3000,
+      "unit": 426,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1250,
+      "unit": 1391,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 3000,
+      "unit": 1064,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "d",
+       "c"
+      ],
+      "bp": 5615
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 2,
+      "pay": 1
+     },
+     {
+      "id": "o2",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "c",
+       "d"
+      ],
+      "n": 2,
+      "price": 1049
+     },
+     {
+      "id": "o3",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "c",
+       "b"
+      ],
+      "with": [
+       "a",
+       "c"
+      ],
+      "price": 2709
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      718,
+      976,
+      1792
+     ],
+     "sum": 3486,
+     "offers": {
+      "o0": 3486
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 2000,
+      "unit": 1910,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 5000,
+      "unit": 2467,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 5000,
+      "unit": 2352,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "n": 2,
+      "price": 1250
+     },
+     {
+      "id": "o1",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 3,
+      "price": 2492
+     },
+     {
+      "id": "o2",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "n": 3,
+      "price": 2044
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      2570,
+      9195,
+      8650
+     ],
+     "sum": 20415,
+     "offers": {
+      "o0": 20415
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 2000,
+      "unit": 1415,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 2074,
+      "bp": 757
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "e",
+       "f"
+      ],
+      "least": 4252,
+      "off": 12
+     },
+     {
+      "id": "o2",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "f",
+       "e"
+      ],
+      "with": [
+       "f",
+       "c"
+      ],
+      "price": 1555
+     },
+     {
+      "id": "o3",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 100
+     }
+    ],
+    "codes": [
+     "SAVE"
+    ],
+    "out": {
+     "off": [
+      214
+     ],
+     "sum": 214,
+     "offers": {
+      "o0": 214
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 2013,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1250,
+      "unit": 1970,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 2000,
+      "unit": 384,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_for",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "d",
+       "e",
+       "f"
+      ],
+      "n": 2,
+      "price": 2258
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o2",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "a",
+       "e",
+       "c"
+      ],
+      "least": 4659,
+      "bp": 1235
+     },
+     {
+      "id": "o3",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "with": [
+       "d",
+       "f"
+      ],
+      "price": 1935
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      3007,
+      304,
+      95
+     ],
+     "sum": 3406,
+     "offers": {
+      "o1": 2013,
+      "o2": 1393
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 3000,
+      "unit": 2648,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 1000,
+      "unit": 173,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "f",
+      "sku": "f",
+      "qty": 3000,
+      "unit": 2874,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 1250,
+      "unit": 1453,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 3241,
+      "off": 424
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "n": 2,
+      "pay": 1
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      4085,
+      24,
+      4434,
+      224
+     ],
+     "sum": 8767,
+     "offers": {
+      "o1": 8343,
+      "o0": 424
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 3000,
+      "unit": 2651,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 701,
+      "group": "h",
+      "no_offers": false
+     },
+     {
+      "id": "d",
+      "sku": "d",
+      "qty": 1250,
+      "unit": 2934,
+      "group": "h",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "f",
+       "a"
+      ],
+      "bp": 5143
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "d",
+       "c",
+       "b"
+      ],
+      "n": 2,
+      "pay": 1
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0,
+      1803,
+      0
+     ],
+     "sum": 1803,
+     "offers": {
+      "o0": 1803
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 5000,
+      "unit": 233,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 5000,
+      "unit": 67,
+      "group": "g",
+      "no_offers": true
+     },
+     {
+      "id": "c",
+      "sku": "c",
+      "qty": 5000,
+      "unit": 279,
+      "group": "g",
+      "no_offers": false
+     },
+     {
+      "id": "e",
+      "sku": "e",
+      "qty": 3000,
+      "unit": 2494,
+      "group": "g",
+      "no_offers": true
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 414
+     },
+     {
+      "id": "o1",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "n": 2,
+      "pay": 1
+     },
+     {
+      "id": "o2",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "least": 4812,
+      "off": 275
+     },
+     {
+      "id": "o3",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "off": 620,
+      "code": "SAVE"
+     },
+     {
+      "id": "o4",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "c",
+       "d"
+      ],
+      "with": [
+       "a",
+       "e"
+      ],
+      "price": 735
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      1165,
+      0,
+      1395,
+      0
+     ],
+     "sum": 2560,
+     "offers": {
+      "o0": 2560
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "b",
+      "sku": "b",
+      "qty": 1000,
+      "unit": 1111,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "together",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "d",
+       "b"
+      ],
+      "with": [
+       "b",
+       "d"
+      ],
+      "price": 1160
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "b",
+       "e",
+       "f"
+      ],
+      "least": 2755,
+      "off": 344
+     },
+     {
+      "id": "o2",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "b",
+       "e"
+      ],
+      "n": 4,
+      "pay": 3
+     },
+     {
+      "id": "o3",
+      "kind": "amount",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "off": 195
+     },
+     {
+      "id": "o4",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "bp": 3915
+     },
+     {
+      "id": "o5",
+      "kind": "percent",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "f",
+       "e",
+       "b"
+      ],
+      "bp": 3333,
+      "code": "SAVE"
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      435
+     ],
+     "sum": 435,
+     "offers": {
+      "o4": 435
+     }
+    }
+   },
+   {
+    "lines": [
+     {
+      "id": "a",
+      "sku": "a",
+      "qty": 3000,
+      "unit": 929,
+      "group": "g",
+      "no_offers": false
+     }
+    ],
+    "offers": [
+     {
+      "id": "o0",
+      "kind": "n_pay",
+      "from": 0,
+      "to": 10,
+      "skus": [
+       "c",
+       "a",
+       "f"
+      ],
+      "n": 3,
+      "pay": 2
+     },
+     {
+      "id": "o1",
+      "kind": "spend",
+      "from": 0,
+      "to": 10,
+      "groups": [
+       "g"
+      ],
+      "least": 5932,
+      "bp": 931
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      929
+     ],
+     "sum": 929,
+     "offers": {
+      "o0": 929
+     }
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "a",
+    "name": "a",
+    "shop": "s",
+    "category": "fashion",
+    "price": 1000,
+    "currency": "KES",
+    "live": true,
+    "listed": 0,
+    "prices": [
+     [
+      4320000,
+      1200
+     ],
+     [
+      6048000,
+      900
+     ]
+    ]
+   },
+   {
+    "id": "b",
+    "name": "b",
+    "shop": "s",
+    "category": "electronics",
+    "price": 3000,
+    "currency": "KES",
+    "live": true,
+    "listed": 0,
+    "prices": []
+   },
+   {
+    "id": "w",
+    "name": "w",
+    "shop": "s",
+    "category": "alcohol",
+    "price": 800,
+    "currency": "KES",
+    "live": true,
+    "listed": 0,
+    "prices": []
+   },
+   {
+    "id": "n",
+    "name": "n",
+    "shop": "s",
+    "category": "fashion",
+    "price": 500,
+    "currency": "KES",
+    "live": true,
+    "listed": 8640000,
+    "prices": []
+   }
+  ],
+  "now": 8640000,
+  "problems": [
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 9504000,
+     "bp": 2000
+    },
+    "out": null
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 9504000,
+     "bp": 2000,
+     "skus": [
+      "a"
+     ],
+     "code": "SAVE20"
+    },
+    "out": null
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "amount",
+     "from": 7776000,
+     "to": 9504000,
+     "off": 300,
+     "skus": [
+      "a"
+     ]
+    },
+    "out": null
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "n_pay",
+     "from": 7776000,
+     "to": 9504000,
+     "n": 2,
+     "pay": 1
+    },
+    "out": null
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "n_for",
+     "from": 7776000,
+     "to": 9504000,
+     "n": 3,
+     "price": 2500,
+     "skus": [
+      "a"
+     ]
+    },
+    "out": null
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "together",
+     "from": 7776000,
+     "to": 9504000,
+     "skus": [
+      "a"
+     ],
+     "price": 3500,
+     "with": [
+      "b"
+     ]
+    },
+    "out": null
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "spend",
+     "from": 7776000,
+     "to": 9504000,
+     "least": 5000,
+     "bp": 1000
+    },
+    "out": null
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "spend",
+     "from": 7776000,
+     "to": 9504000,
+     "least": 5000,
+     "off": 700,
+     "code": "BIG"
+    },
+    "out": "code"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "gift",
+     "from": 7776000,
+     "to": 9504000
+    },
+    "out": "kind"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 9504000,
+     "bp": 50
+    },
+    "out": "percent"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 9504000,
+     "bp": 9500
+    },
+    "out": "percent"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "amount",
+     "from": 7776000,
+     "to": 9504000,
+     "off": 1000,
+     "skus": [
+      "a"
+     ]
+    },
+    "out": "amount"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "amount",
+     "from": 7776000,
+     "to": 9504000,
+     "off": 0
+    },
+    "out": "amount"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 9504000,
+     "bp": 2000,
+     "skus": [
+      "w"
+     ]
+    },
+    "out": "items"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 9504000,
+     "bp": 2000,
+     "skus": [
+      "zz"
+     ]
+    },
+    "out": "items"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "n_pay",
+     "from": 7776000,
+     "to": 9504000,
+     "n": 2,
+     "pay": 2
+    },
+    "out": "group"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "n_pay",
+     "from": 7776000,
+     "to": 9504000,
+     "n": 1,
+     "pay": 1
+    },
+    "out": "group"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "n_for",
+     "from": 7776000,
+     "to": 9504000,
+     "n": 3,
+     "price": 3000,
+     "skus": [
+      "a"
+     ]
+    },
+    "out": "no_saving"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "n_for",
+     "from": 7776000,
+     "to": 9504000,
+     "n": 3,
+     "price": 0,
+     "skus": [
+      "a"
+     ]
+    },
+    "out": "price"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "together",
+     "from": 7776000,
+     "to": 9504000,
+     "skus": [
+      "a"
+     ],
+     "price": 4000,
+     "with": [
+      "b"
+     ]
+    },
+    "out": "no_saving"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "together",
+     "from": 7776000,
+     "to": 9504000,
+     "skus": [
+      "a"
+     ],
+     "price": 400
+    },
+    "out": "items"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "spend",
+     "from": 7776000,
+     "to": 9504000,
+     "least": 0,
+     "off": 5
+    },
+    "out": "amount"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "spend",
+     "from": 7776000,
+     "to": 9504000,
+     "least": 500,
+     "off": 500
+    },
+    "out": "amount"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "spend",
+     "from": 7776000,
+     "to": 9504000,
+     "least": 500,
+     "bp": 9900
+    },
+    "out": "percent"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 17280000,
+     "bp": 2000
+    },
+    "out": "days"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 6912000,
+     "bp": 2000
+    },
+    "out": "days"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 9504000,
+     "bp": 2000,
+     "code": "ab"
+    },
+    "out": "code"
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 9504000,
+     "bp": 2000,
+     "most": 0
+    },
+    "out": "most"
+   }
+  ],
+  "off": [
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      400,
+      600,
+      0
+     ],
+     "sum": 1000,
+     "offers": {
+      "o": 1000
+     }
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [
+     "SAVE20"
+    ],
+    "out": {
+     "off": [
+      400,
+      600,
+      0
+     ],
+     "sum": 1000,
+     "offers": {
+      "o": 1000
+     }
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20"
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0,
+      0,
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20"
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [
+     "SAVE20"
+    ],
+    "out": {
+     "off": [
+      400,
+      0,
+      0
+     ],
+     "sum": 400,
+     "offers": {
+      "o": 400
+     }
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "amount",
+      "from": 7776000,
+      "to": 9504000,
+      "off": 300,
+      "skus": [
+       "a"
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      600,
+      0,
+      0
+     ],
+     "sum": 600,
+     "offers": {
+      "o": 600
+     }
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "amount",
+      "from": 7776000,
+      "to": 9504000,
+      "off": 300,
+      "skus": [
+       "a"
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [
+     "SAVE20"
+    ],
+    "out": {
+     "off": [
+      600,
+      0,
+      0
+     ],
+     "sum": 600,
+     "offers": {
+      "o": 600
+     }
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "n_pay",
+      "from": 7776000,
+      "to": 9504000,
+      "n": 2,
+      "pay": 1
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      250,
+      750,
+      0
+     ],
+     "sum": 1000,
+     "offers": {
+      "o": 1000
+     }
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "n_pay",
+      "from": 7776000,
+      "to": 9504000,
+      "n": 2,
+      "pay": 1
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [
+     "SAVE20"
+    ],
+    "out": {
+     "off": [
+      250,
+      750,
+      0
+     ],
+     "sum": 1000,
+     "offers": {
+      "o": 1000
+     }
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "n_for",
+      "from": 7776000,
+      "to": 9504000,
+      "n": 3,
+      "price": 2500,
+      "skus": [
+       "a"
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0,
+      0,
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "n_for",
+      "from": 7776000,
+      "to": 9504000,
+      "n": 3,
+      "price": 2500,
+      "skus": [
+       "a"
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [
+     "SAVE20"
+    ],
+    "out": {
+     "off": [
+      0,
+      0,
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "together",
+      "from": 7776000,
+      "to": 9504000,
+      "skus": [
+       "a"
+      ],
+      "price": 3500,
+      "with": [
+       "b"
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      125,
+      375,
+      0
+     ],
+     "sum": 500,
+     "offers": {
+      "o": 500
+     }
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "together",
+      "from": 7776000,
+      "to": 9504000,
+      "skus": [
+       "a"
+      ],
+      "price": 3500,
+      "with": [
+       "b"
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [
+     "SAVE20"
+    ],
+    "out": {
+     "off": [
+      125,
+      375,
+      0
+     ],
+     "sum": 500,
+     "offers": {
+      "o": 500
+     }
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "spend",
+      "from": 7776000,
+      "to": 9504000,
+      "least": 5000,
+      "bp": 1000
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      200,
+      300,
+      0
+     ],
+     "sum": 500,
+     "offers": {
+      "o": 500
+     }
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "spend",
+      "from": 7776000,
+      "to": 9504000,
+      "least": 5000,
+      "bp": 1000
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [
+     "SAVE20"
+    ],
+    "out": {
+     "off": [
+      200,
+      300,
+      0
+     ],
+     "sum": 500,
+     "offers": {
+      "o": 500
+     }
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "spend",
+      "from": 7776000,
+      "to": 9504000,
+      "least": 5000,
+      "off": 700,
+      "code": "BIG"
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [],
+    "out": {
+     "off": [
+      0,
+      0,
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "spend",
+      "from": 7776000,
+      "to": 9504000,
+      "least": 5000,
+      "off": 700,
+      "code": "BIG"
+     }
+    ],
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "codes": [
+     "SAVE20"
+    ],
+    "out": {
+     "off": [
+      0,
+      0,
+      0
+     ],
+     "sum": 0,
+     "offers": {}
+    }
+   }
+  ],
+  "codes": [
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20"
+     }
+    ],
+    "typed": "save-20",
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "at": 8640000,
+    "used": {},
+    "before": [],
+    "out": null
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20"
+     }
+    ],
+    "typed": "SAVE21",
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "at": 8640000,
+    "used": {},
+    "before": [],
+    "out": "unknown"
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20"
+     }
+    ],
+    "typed": "SAVE20",
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "at": 6912000,
+    "used": {},
+    "before": [],
+    "out": "not_yet"
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20"
+     }
+    ],
+    "typed": "SAVE20",
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "at": 9504000,
+    "used": {},
+    "before": [],
+    "out": "over"
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20",
+      "most": 5
+     }
+    ],
+    "typed": "SAVE20",
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "at": 8640000,
+    "used": {
+     "o": 5
+    },
+    "before": [],
+    "out": "used_up"
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20",
+      "once": true
+     }
+    ],
+    "typed": "SAVE20",
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     },
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "at": 8640000,
+    "used": {},
+    "before": [
+     "o"
+    ],
+    "out": "used_before"
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20"
+     }
+    ],
+    "typed": "SAVE20",
+    "lines": [
+     {
+      "listing": "b",
+      "qty_milli": 1000
+     },
+     {
+      "listing": "w",
+      "qty_milli": 3000
+     }
+    ],
+    "at": 8640000,
+    "used": {},
+    "before": [],
+    "out": "not_these"
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "spend",
+      "from": 7776000,
+      "to": 9504000,
+      "least": 5000,
+      "off": 700,
+      "code": "BIG"
+     }
+    ],
+    "typed": "BIG",
+    "lines": [
+     {
+      "listing": "a",
+      "qty_milli": 2000
+     }
+    ],
+    "at": 8640000,
+    "used": {},
+    "before": [],
+    "out": "spend_more"
+   },
+   {
+    "offers": [
+     {
+      "id": "o",
+      "kind": "spend",
+      "from": 7776000,
+      "to": 9504000,
+      "least": 5000,
+      "off": 700,
+      "code": "BIG"
+     }
+    ],
+    "typed": "BIG",
+    "lines": [
+     {
+      "listing": "b",
+      "qty_milli": 2000
+     }
+    ],
+    "at": 8640000,
+    "used": {},
+    "before": [],
+    "out": null
+   }
+  ],
+  "shown": [
+   {
+    "item": {
+     "id": "a",
+     "name": "a",
+     "shop": "s",
+     "category": "fashion",
+     "price": 1000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": [
+      [
+       4320000,
+       1200
+      ],
+      [
+       6048000,
+       900
+      ]
+     ]
+    },
+    "offers": [],
+    "out": {
+     "price": 1000,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "a",
+     "name": "a",
+     "shop": "s",
+     "category": "fashion",
+     "price": 1000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": [
+      [
+       4320000,
+       1200
+      ],
+      [
+       6048000,
+       900
+      ]
+     ]
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000
+     }
+    ],
+    "out": {
+     "price": 800,
+     "before": 900,
+     "off_bp": 1111
+    }
+   },
+   {
+    "item": {
+     "id": "a",
+     "name": "a",
+     "shop": "s",
+     "category": "fashion",
+     "price": 1000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": [
+      [
+       4320000,
+       1200
+      ],
+      [
+       6048000,
+       900
+      ]
+     ]
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20"
+     }
+    ],
+    "out": {
+     "price": 1000,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "a",
+     "name": "a",
+     "shop": "s",
+     "category": "fashion",
+     "price": 1000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": [
+      [
+       4320000,
+       1200
+      ],
+      [
+       6048000,
+       900
+      ]
+     ]
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "amount",
+      "from": 7776000,
+      "to": 9504000,
+      "off": 300,
+      "skus": [
+       "a"
+      ]
+     }
+    ],
+    "out": {
+     "price": 700,
+     "before": 900,
+     "off_bp": 2222
+    }
+   },
+   {
+    "item": {
+     "id": "a",
+     "name": "a",
+     "shop": "s",
+     "category": "fashion",
+     "price": 1000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": [
+      [
+       4320000,
+       1200
+      ],
+      [
+       6048000,
+       900
+      ]
+     ]
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000
+     },
+     {
+      "id": "old",
+      "kind": "percent",
+      "from": 6480000,
+      "to": 6912000,
+      "bp": 3000
+     }
+    ],
+    "out": {
+     "price": 800,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "a",
+     "name": "a",
+     "shop": "s",
+     "category": "fashion",
+     "price": 1000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": [
+      [
+       4320000,
+       1200
+      ],
+      [
+       6048000,
+       900
+      ]
+     ]
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 500
+     }
+    ],
+    "out": {
+     "price": 950,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "b",
+     "name": "b",
+     "shop": "s",
+     "category": "electronics",
+     "price": 3000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [],
+    "out": {
+     "price": 3000,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "b",
+     "name": "b",
+     "shop": "s",
+     "category": "electronics",
+     "price": 3000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000
+     }
+    ],
+    "out": {
+     "price": 2400,
+     "before": 3000,
+     "off_bp": 2000
+    }
+   },
+   {
+    "item": {
+     "id": "b",
+     "name": "b",
+     "shop": "s",
+     "category": "electronics",
+     "price": 3000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20"
+     }
+    ],
+    "out": {
+     "price": 3000,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "b",
+     "name": "b",
+     "shop": "s",
+     "category": "electronics",
+     "price": 3000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "amount",
+      "from": 7776000,
+      "to": 9504000,
+      "off": 300,
+      "skus": [
+       "a"
+      ]
+     }
+    ],
+    "out": {
+     "price": 3000,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "b",
+     "name": "b",
+     "shop": "s",
+     "category": "electronics",
+     "price": 3000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000
+     },
+     {
+      "id": "old",
+      "kind": "percent",
+      "from": 6480000,
+      "to": 6912000,
+      "bp": 3000
+     }
+    ],
+    "out": {
+     "price": 2400,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "b",
+     "name": "b",
+     "shop": "s",
+     "category": "electronics",
+     "price": 3000,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 500
+     }
+    ],
+    "out": {
+     "price": 2850,
+     "before": 3000,
+     "off_bp": 500
+    }
+   },
+   {
+    "item": {
+     "id": "w",
+     "name": "w",
+     "shop": "s",
+     "category": "alcohol",
+     "price": 800,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [],
+    "out": {
+     "price": 800,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "w",
+     "name": "w",
+     "shop": "s",
+     "category": "alcohol",
+     "price": 800,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000
+     }
+    ],
+    "out": {
+     "price": 800,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "w",
+     "name": "w",
+     "shop": "s",
+     "category": "alcohol",
+     "price": 800,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20"
+     }
+    ],
+    "out": {
+     "price": 800,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "w",
+     "name": "w",
+     "shop": "s",
+     "category": "alcohol",
+     "price": 800,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "amount",
+      "from": 7776000,
+      "to": 9504000,
+      "off": 300,
+      "skus": [
+       "a"
+      ]
+     }
+    ],
+    "out": {
+     "price": 800,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "w",
+     "name": "w",
+     "shop": "s",
+     "category": "alcohol",
+     "price": 800,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000
+     },
+     {
+      "id": "old",
+      "kind": "percent",
+      "from": 6480000,
+      "to": 6912000,
+      "bp": 3000
+     }
+    ],
+    "out": {
+     "price": 800,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "w",
+     "name": "w",
+     "shop": "s",
+     "category": "alcohol",
+     "price": 800,
+     "currency": "KES",
+     "live": true,
+     "listed": 0,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 500
+     }
+    ],
+    "out": {
+     "price": 800,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "n",
+     "name": "n",
+     "shop": "s",
+     "category": "fashion",
+     "price": 500,
+     "currency": "KES",
+     "live": true,
+     "listed": 8640000,
+     "prices": []
+    },
+    "offers": [],
+    "out": {
+     "price": 500,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "n",
+     "name": "n",
+     "shop": "s",
+     "category": "fashion",
+     "price": 500,
+     "currency": "KES",
+     "live": true,
+     "listed": 8640000,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000
+     }
+    ],
+    "out": {
+     "price": 400,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "n",
+     "name": "n",
+     "shop": "s",
+     "category": "fashion",
+     "price": 500,
+     "currency": "KES",
+     "live": true,
+     "listed": 8640000,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000,
+      "skus": [
+       "a"
+      ],
+      "code": "SAVE20"
+     }
+    ],
+    "out": {
+     "price": 500,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "n",
+     "name": "n",
+     "shop": "s",
+     "category": "fashion",
+     "price": 500,
+     "currency": "KES",
+     "live": true,
+     "listed": 8640000,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "amount",
+      "from": 7776000,
+      "to": 9504000,
+      "off": 300,
+      "skus": [
+       "a"
+      ]
+     }
+    ],
+    "out": {
+     "price": 500,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "n",
+     "name": "n",
+     "shop": "s",
+     "category": "fashion",
+     "price": 500,
+     "currency": "KES",
+     "live": true,
+     "listed": 8640000,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 2000
+     },
+     {
+      "id": "old",
+      "kind": "percent",
+      "from": 6480000,
+      "to": 6912000,
+      "bp": 3000
+     }
+    ],
+    "out": {
+     "price": 400,
+     "before": null,
+     "off_bp": 0
+    }
+   },
+   {
+    "item": {
+     "id": "n",
+     "name": "n",
+     "shop": "s",
+     "category": "fashion",
+     "price": 500,
+     "currency": "KES",
+     "live": true,
+     "listed": 8640000,
+     "prices": []
+    },
+    "offers": [
+     {
+      "id": "o",
+      "kind": "percent",
+      "from": 7776000,
+      "to": 9504000,
+      "bp": 500
+     }
+    ],
+    "out": {
+     "price": 475,
+     "before": null,
+     "off_bp": 0
+    }
+   }
+  ],
+  "steps": [
+   {
+    "price": 1000,
+    "steps": [
+     {
+      "from": 10,
+      "price": 900
+     },
+     {
+      "from": 50,
+      "price": 800
+     }
+    ],
+    "qty_milli": 10000,
+    "out": 900,
+    "problem": null
+   },
+   {
+    "price": 1000,
+    "steps": [
+     {
+      "from": 10,
+      "price": 900
+     }
+    ],
+    "qty_milli": 9999,
+    "out": 1000,
+    "problem": null
+   },
+   {
+    "price": 1000,
+    "steps": [],
+    "qty_milli": 5000,
+    "out": 1000,
+    "problem": null
+   },
+   {
+    "price": 1000,
+    "steps": [
+     {
+      "from": 10,
+      "price": 1000
+     }
+    ],
+    "qty_milli": 10000,
+    "out": 1000,
+    "problem": "price"
+   },
+   {
+    "price": 1000,
+    "steps": [
+     {
+      "from": 1,
+      "price": 900
+     }
+    ],
+    "qty_milli": 1000,
+    "out": 900,
+    "problem": "number"
+   },
+   {
+    "price": 1000,
+    "steps": [
+     {
+      "from": 5,
+      "price": 900
+     },
+     {
+      "from": 5,
+      "price": 800
+     }
+    ],
+    "qty_milli": 5000,
+    "out": 800,
+    "problem": "number"
+   },
+   {
+    "price": 1000,
+    "steps": [
+     {
+      "from": 2,
+      "price": 900
+     },
+     {
+      "from": 3,
+      "price": 899
+     },
+     {
+      "from": 4,
+      "price": 898
+     },
+     {
+      "from": 5,
+      "price": 897
+     },
+     {
+      "from": 6,
+      "price": 896
+     },
+     {
+      "from": 7,
+      "price": 895
+     }
+    ],
+    "qty_milli": 1000,
+    "out": 1000,
+    "problem": "number"
+   }
+  ],
+  "estimate": [
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 9504000,
+     "bp": 2000
+    },
+    "orders": [
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      },
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      }
+     ]
+    ],
+    "out": {
+     "orders": 3,
+     "touched": 3,
+     "sales": 14800,
+     "off": 2000
+    }
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "percent",
+     "from": 7776000,
+     "to": 9504000,
+     "bp": 2000,
+     "skus": [
+      "a"
+     ],
+     "code": "SAVE20"
+    },
+    "orders": [
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      },
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      }
+     ]
+    ],
+    "out": {
+     "orders": 3,
+     "touched": 2,
+     "sales": 14800,
+     "off": 800
+    }
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "amount",
+     "from": 7776000,
+     "to": 9504000,
+     "off": 300,
+     "skus": [
+      "a"
+     ]
+    },
+    "orders": [
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      },
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      }
+     ]
+    ],
+    "out": {
+     "orders": 3,
+     "touched": 2,
+     "sales": 14800,
+     "off": 1200
+    }
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "n_pay",
+     "from": 7776000,
+     "to": 9504000,
+     "n": 2,
+     "pay": 1
+    },
+    "orders": [
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      },
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      }
+     ]
+    ],
+    "out": {
+     "orders": 3,
+     "touched": 2,
+     "sales": 14800,
+     "off": 2000
+    }
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "n_for",
+     "from": 7776000,
+     "to": 9504000,
+     "n": 3,
+     "price": 2500,
+     "skus": [
+      "a"
+     ]
+    },
+    "orders": [
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      },
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      }
+     ]
+    ],
+    "out": {
+     "orders": 3,
+     "touched": 0,
+     "sales": 14800,
+     "off": 0
+    }
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "together",
+     "from": 7776000,
+     "to": 9504000,
+     "skus": [
+      "a"
+     ],
+     "price": 3500,
+     "with": [
+      "b"
+     ]
+    },
+    "orders": [
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      },
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      }
+     ]
+    ],
+    "out": {
+     "orders": 3,
+     "touched": 1,
+     "sales": 14800,
+     "off": 500
+    }
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "spend",
+     "from": 7776000,
+     "to": 9504000,
+     "least": 5000,
+     "bp": 1000
+    },
+    "orders": [
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      },
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      }
+     ]
+    ],
+    "out": {
+     "orders": 3,
+     "touched": 1,
+     "sales": 14800,
+     "off": 500
+    }
+   },
+   {
+    "offer": {
+     "id": "o",
+     "kind": "spend",
+     "from": 7776000,
+     "to": 9504000,
+     "least": 5000,
+     "off": 700,
+     "code": "BIG"
+    },
+    "orders": [
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      },
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "b",
+       "qty_milli": 1000
+      },
+      {
+       "listing": "w",
+       "qty_milli": 3000
+      }
+     ],
+     [
+      {
+       "listing": "a",
+       "qty_milli": 2000
+      }
+     ]
+    ],
+    "out": {
+     "orders": 3,
+     "touched": 1,
+     "sales": 14800,
+     "off": 700
+    }
+   }
+  ]
+ },
  "item_choices": {
   "group": [
    {

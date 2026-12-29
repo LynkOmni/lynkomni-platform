@@ -14,6 +14,39 @@ from core.readable import item_id, item_part, readable      # noqa: E402
 NOW = 1_800_000_000
 
 
+def offer_cases():
+    """Baskets and offers made by a fixed draw, so both languages meet every kind and mix (core/offers.py, core/market_offers.py)."""
+    import random
+    from core import market_offers as MO
+    from core import offers as OE
+    r, D = random.Random(20261229), 86400; mix, ids = [], "abcdef"
+    for _ in range(80):
+        lines = [{"id": s, "sku": s, "qty": r.choice([1000, 2000, 3000, 5000, 1250]), "unit": r.randrange(50, 3000), "group": r.choice(["g", "h"]), "no_offers": r.random() < .1} for s in r.sample(ids, r.randrange(1, 5))]
+        offers = []
+        for n in range(r.randrange(1, 7)):
+            k = r.choice(["n_for", "n_pay", "percent", "amount", "together", "spend"]); size = r.randrange(2, 5)
+            o = {"id": f"o{n}", "kind": k, "from": 0, "to": 10, **r.choice([{}, {"skus": r.sample(ids, 3)}, {"groups": ["g"]}])}
+            o.update({"n_for": {"n": size, "price": r.randrange(100, 4000)}, "n_pay": {"n": size, "pay": size - 1}, "percent": {"bp": r.randrange(100, 6000)}, "amount": {"off": r.randrange(1, 900)}, "together": {"with": r.sample(ids, 2), "price": r.randrange(100, 3000)}, "spend": {"least": r.randrange(500, 6000), **r.choice([{"bp": r.randrange(100, 3000)}, {"off": r.randrange(10, 500)}])}}[k])
+            if r.random() < .15: o["code"] = "SAVE"
+            offers.append(o)
+        codes = ["SAVE"] if r.random() < .5 else []; mix.append({"lines": lines, "offers": offers, "codes": codes, "out": OE.apply(lines, offers, {"at": 5, "day": 1, "minute": 0, "codes": codes})})
+    x = lambda i, price=1000, cat="fashion", listed=0, prices=(): {"id": i, "name": i, "shop": "s", "category": cat, "price": price, "currency": "KES", "live": True, "listed": listed, "prices": [list(p) for p in prices]}
+    A, B, W, N = x("a", 1000, prices=[(50 * D, 1200), (70 * D, 900)]), x("b", 3000, "electronics"), x("w", 800, "alcohol"), x("n", 500, listed=100 * D); all_ = [A, B, W, N]
+    of = lambda k, **m: {"id": "o", "kind": k, "from": 90 * D, "to": 110 * D, **m}; now = 100 * D
+    kinds = [of("percent", bp=2000), of("percent", bp=2000, skus=["a"], code="SAVE20"), of("amount", off=300, skus=["a"]), of("n_pay", n=2, pay=1), of("n_for", n=3, price=2500, skus=["a"]), of("together", skus=["a"], price=3500, **{"with": ["b"]}), of("spend", least=5000, bp=1000), of("spend", least=5000, off=700, code="BIG")]
+    bad = [of("gift"), of("percent", bp=50), of("percent", bp=9500), of("amount", off=1000, skus=["a"]), of("amount", off=0), of("percent", bp=2000, skus=["w"]), of("percent", bp=2000, skus=["zz"]), of("n_pay", n=2, pay=2), of("n_pay", n=1, pay=1), of("n_for", n=3, price=3000, skus=["a"]), of("n_for", n=3, price=0, skus=["a"]), of("together", skus=["a"], price=4000, **{"with": ["b"]}), of("together", skus=["a"], price=400), of("spend", least=0, off=5), of("spend", least=500, off=500), of("spend", least=500, bp=9900), {**of("percent", bp=2000), "to": 200 * D}, {**of("percent", bp=2000), "to": 80 * D}, of("percent", bp=2000, code="ab"), of("percent", bp=2000, most=0)]
+    used = {"o": 5}; lines = [{"listing": "a", "qty_milli": 2000}, {"listing": "b", "qty_milli": 1000}, {"listing": "w", "qty_milli": 3000}]; L = lambda ls: [(next(y for y in all_ if y["id"] == l["listing"]), l["qty_milli"]) for l in ls]
+    older = {**of("percent", bp=3000), "id": "old", "from": 75 * D, "to": 80 * D}
+    return {"mix": mix, "items": all_, "now": now, "problems": [{"offer": o, "out": MO.problem(o, all_)} for o in kinds + bad],
+            "off": [{"offers": [o], "lines": lines, "codes": c, "out": MO.off(L(lines), [o], now, c)} for o in kinds for c in ([], ["SAVE20"])],
+            "codes": [{"offers": [o], "typed": c, "lines": ls, "at": at, "used": u, "before": b, "out": MO.code_answer([o], c, L(ls), at, u, b)} for o, c, ls, at, u, b in (
+                (kinds[1], "save-20", lines, now, {}, []), (kinds[1], "SAVE21", lines, now, {}, []), (kinds[1], "SAVE20", lines, 80 * D, {}, []), (kinds[1], "SAVE20", lines, 110 * D, {}, []), ({**kinds[1], "most": 5}, "SAVE20", lines, now, used, []),
+                ({**kinds[1], "once": True}, "SAVE20", lines, now, {}, ["o"]), (kinds[1], "SAVE20", lines[1:], now, {}, []), (kinds[7], "BIG", lines[:1], now, {}, []), (kinds[7], "BIG", [{"listing": "b", "qty_milli": 2000}], now, {}, []))],
+            "shown": [{"item": y, "offers": os, "out": MO.shown(y, os, now)} for y in all_ for os in ([], [kinds[0]], [kinds[1]], [kinds[2]], [kinds[0], older], [{**kinds[0], "bp": 500}])],
+            "steps": [{"price": p, "steps": st, "qty_milli": q, "out": MO.step_price(p, st, q), "problem": MO.steps_problem(p, st)} for p, st, q in ((1000, [{"from": 10, "price": 900}, {"from": 50, "price": 800}], 10000), (1000, [{"from": 10, "price": 900}], 9999), (1000, [], 5000), (1000, [{"from": 10, "price": 1000}], 10000), (1000, [{"from": 1, "price": 900}], 1000), (1000, [{"from": 5, "price": 900}, {"from": 5, "price": 800}], 5000), (1000, [{"from": n + 2, "price": 900 - n} for n in range(6)], 1000))],
+            "estimate": [{"offer": o, "orders": [lines, lines[1:], lines[:1]], "out": MO.estimate(o, [L(lines), L(lines[1:]), L(lines[:1])])} for o in kinds]}
+
+
 def L(i, shop, name, text, category, price, currency="KES", **k):
     return {"id": f"LOLST-{i}", "shop": shop, "name": name, "text": text, "category": category, "price": price, "currency": currency, "live": True, "in_stock": True, "listed": NOW - i * 3600, **k}
 
@@ -108,6 +141,7 @@ def vectors():
                      {"seen": None, "orders": 0}, {"problems": {"damaged": 3, "wrong_item": 3}}, {"problems": {"damaged": 2, "wrong_item": 4}}, {"problems": {"damaged": 2}}, {"category": "lessons", "ways": ["online"], "unit": None}, {"text": "米" * 80}, {"text": "🍚" * 79})]
     ch = lambda i, pick, price=2000, stock=True, live=True: {"id": i, "group": "g1", "title": "Shirt", "pick": pick, "price": price, "in_stock": stock, "live": live, "shop": "s", "name": i, "category": "fashion", "currency": "KES", "listed": 1}
     shirts = [ch("a", {"size": "M", "colour": "Blue"}), ch("b", {"size": "L", "colour": "Blue"}, 2200), ch("c", {"size": "S", "colour": "Blue"}, 2000, False), ch("d", {"size": "M", "colour": "Red"}, 1800), ch("e", {"size": "XL", "colour": "Red"}, 2500), ch("f", {"size": "XS", "colour": "Red"}, 100, True, False)]
+    out["shop_offers"] = offer_cases()
     out["item_choices"] = {
         "group": shirts, "rows": [{"here": x["id"], "out": MC.rows(shirts, x)} for x in shirts[:5]], "card": [{"ids": i, "out": MC.card([x for x in shirts if x["id"] in i])} for i in (["a", "b", "c", "d", "e", "f"], ["c"], ["c", "f"])],
         "order": [{"in": v, "out": MC.in_order(v)} for v in (["L", "s", "XXL", "M"], ["42", "38,5", "38", "9.5"], ["500 ml", "1 l", "250 ml"], ["Red", "Blue"], ["10", "Large"])],

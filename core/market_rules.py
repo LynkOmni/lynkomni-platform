@@ -56,7 +56,7 @@ def hot_state(ready_at, minutes, now):
 def weighed(line, real_milli):
     """What the scale changes: {pay, back} in whole minor units, or {why: too_light}. The buyer never pays more than for the weight asked."""
     if not M.whole(real_milli) or real_milli * 10_000 < line["qty_milli"] * R["weighed"]["least_part_bps"]: return {"why": "too_light"}
-    asked, pay = M.line_value(line), M.line_value({**line, "qty_milli": min(real_milli, line["qty_milli"])})
+    q = min(real_milli, line["qty_milli"]); asked, pay = M.line_value(line), M.line_value({**line, "qty_milli": q, "off": M.half_up(line.get("off", 0) * q, line["qty_milli"])})
     return {"pay": pay, "back": asked - pay}
 
 

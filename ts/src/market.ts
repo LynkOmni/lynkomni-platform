@@ -191,10 +191,10 @@ export const mkOwedBack = (paid: number, step: MkStep): number => (!STEPS[step]!
 export const mkShownState = (step: MkStep): string => STEPS[step]!.state;
 
 // ---- problems, returns and reviews: the same rules as core/market.py
-export interface MkLine { listing: string; price: number; qty_milli: number }
+export interface MkLine { /** What an offer took off this line. */ off?: number; listing: string; price: number; qty_milli: number }
 export interface MkReturnRule { days: number; who_pays: string }
 const CONTACT = /[^\s@]+@[^\s@]+\.[^\s@]+|https?:\/\/|www\.|(?:\p{Nd}[\s().-]*){7,}/u, MK_HOUR = 3600;
-export const mkLineValue = (l: MkLine): number => mkHalfUp(BigInt(l.price) * BigInt(l.qty_milli), 1000n);
+export const mkLineValue = (l: MkLine): number => mkHalfUp(BigInt(l.price) * BigInt(l.qty_milli), 1000n) - (l.off ?? 0);
 /** What a buyer may report now. `since` is when it was received, or placed while it is still to come. */
 export function mkProblemKinds(step: MkStep, since: number, now: number): string[] {
   if (step === "received" && now >= since + MARKET.problems.days * MK_DAY) return [];

@@ -242,7 +242,7 @@ def totals(lines, way, choice=None):
     w = MARKET["ways"].get(way)
     if not w or not lines or bool(choice) != w["fee"] or any(not whole(x["price"]) or not whole(x["qty_milli"]) or not x["qty_milli"] for x in lines):
         return None
-    goods = sum(half_up(x["price"] * x["qty_milli"], 1000) for x in lines)
+    goods = sum(line_value(x) for x in lines)
     fee = choice["buyer_pays"] if choice else 0
     return {"goods": goods, "delivery": fee, "total": goods + fee, "cash": w["cash"]}
 
@@ -310,7 +310,7 @@ _CONTACT = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+|https?://|www\.|(?:\d[\s().-]*)
 
 
 def line_value(line):
-    return half_up(line["price"] * line["qty_milli"], 1000)
+    return half_up(line["price"] * line["qty_milli"], 1000) - line.get("off", 0)          # what an offer took off this line was never paid
 
 
 def problem_kinds(step, since, now):
