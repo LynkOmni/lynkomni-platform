@@ -1,0 +1,30 @@
+/* LynkJobs (ts/src/jobsme.ts). Text on a tinted box is always the primary text colour. */
+.jo { display: flex; flex-direction: column; gap: 14px; color: var(--text-primary); min-width: 0; }
+.jo h2 { margin: 4px 0 0; font: 700 18px/1.3 var(--font-heading); overflow-wrap: anywhere; }
+.jo h3 { margin: 0; font: 700 16px/1.35 var(--font-heading); overflow-wrap: anywhere; }
+.jo p { margin: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.jo .jo-note { color: var(--text-secondary); font-size: 14px; }
+.jo .jo-pay { font-weight: 700; }
+.jo .jo-tag { align-self: flex-start; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--brand-subtle); color: var(--text-primary); font-size: 13px; font-weight: 600; }
+.jo-card { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); min-width: 0; }
+.jo-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.jo-tabs button { min-height: 44px; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.jo-tabs button[aria-current="page"] { border-color: var(--brand-ink); background: var(--brand-subtle); }
+.jo-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.jo-btns button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px/1.3 var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
+.jo-btns button.jo-main { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.jo-btns button.jo-danger { border-color: var(--status-error-text); color: var(--status-error-text); }
+.jo button:focus-visible, .jo input:focus-visible, .jo select:focus-visible, .jo textarea:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.jo-field { display: flex; flex-direction: column; gap: 6px; font: 600 14px var(--font-body); min-width: 0; }
+.jo-field input, .jo-field select, .jo-field textarea { inline-size: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px var(--font-body); }
+.jo-field textarea { resize: vertical; }
+.jo-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.jo-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 500 15px/1.4 var(--font-body); }
+.jo-tick input { flex: none; inline-size: 22px; block-size: 22px; margin: 0; accent-color: var(--brand-primary); }
+.jo-tick span { min-width: 0; overflow-wrap: anywhere; }
+.jo-list { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.jo-parts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.jo-parts li { display: flex; flex-direction: column; gap: 6px; padding-block-start: 10px; border-block-start: 1px solid var(--border-subtle); min-width: 0; }
+.jo-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.jo-steps li { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; padding: 6px 10px; border-inline-start: 4px solid var(--border-subtle); }
+.jo-steps li.jo-done { border-inline-start-color: var(--brand-ink); font-weight: 600; }

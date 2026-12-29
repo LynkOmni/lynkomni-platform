@@ -1,0 +1,102 @@
+/** LynkJobs on a person's own phone (build section 8B): account.lynkomni.com/jobs. Find a job, see in words why it fits, apply,
+ *  follow every application, take shifts and freelance work, keep the work passport and choose who may find you. Every rule is the
+ *  engines' own (jobslive.ts, jobseek.ts, jobwork.ts), every screen the shared view's (ts/src/jobsme.ts); this page only holds the
+ *  sample. Offline, an application waits on the phone as queued and goes when the internet is back. */
+import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
+import type { UserState } from "../../../ts/src/pos.js";
+import { layoutFor } from "../../../ts/src/interfaces.js";
+import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, panelChange, panelHtml, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import { brandMark } from "../../../ts/src/brand.js";
+import { wireNotices } from "../../../ts/src/errorbox.js";
+import { PageWait } from "../../../ts/src/placeholder.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
+import { sampleRate } from "../../../ts/src/samplefx.js";
+import { jobSample, jobSampleOffer, JB_ME } from "../../../ts/src/jobsample.js";
+import type { JbSample } from "../../../ts/src/jobsample.js";
+import { jobsMeAct, jobsMeHtml, jobsMeInput, jobsMeOnline, newJmState } from "../../../ts/src/jobsme.js";
+import type { JmLook } from "../../../ts/src/jobsme.js";
+import { ReportHost } from "../../../ts/src/reportform.js";
+
+declare const DATA: Build & { jobsShareBp: number };
+const STAGES = ["find", "job_open", "apply_missing", "work_abroad", "applications", "interview_time", "offer", "not_chosen", "work", "passport", "profile", "no_profile", "waits_offline"] as const;
+type Stage = (typeof STAGES)[number];
+const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "find", ticks: 0 };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+const WAIT = new PageWait(), NOW = (): number => Math.floor(Date.now() / 1000);
+
+/** US cents as whole minor units of the country's money, from the one sample table; the sample stays in US dollars where it has no rate. */
+const digits = (cur: string): number => new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2;
+function amounts(): { currency: string; amt: (cents: number) => number } {
+  const cur = C.pack().currency, r = cur === "USD" ? null : sampleRate("USD", cur, digits); if (!r) return { currency: "USD", amt: (c) => c };
+  return { currency: cur, amt: (c) => { const n = Math.floor((c * r[0] * 2 + r[1]) / (r[1] * 2)), step = 10 ** Math.max(0, String(n).length - 2); return Math.max(1, Math.floor((n + step / 2) / step) * step); } };
+}
+let X: JbSample, ST = newJmState(JB_ME);
+function sample(): void { const a = amounts(); X = jobSample({ now: NOW, country: C.pack().code, other: DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "", currency: a.currency, lang: W.htmlLang(), amt: a.amt, shareBp: DATA.jobsShareBp, spot: { lat: 1_000_000, lon: 1_000_000 } }); }
+const names = (type: "region" | "language", c: string): string => { try { return new Intl.DisplayNames([W.htmlLang()], { type }).of(c) ?? c; } catch { return c; } };
+const ahead = (): number => { const d = new Date(), at = (z: string): number => Date.parse(`${d.toLocaleString("sv", { timeZone: z }).replace(" ", "T")}Z`); return Math.round((at(C.pack().tz) - at("UTC")) / 1000); };
+const REPORT = new ReportHost({ look: () => ({ t, esc, lang: W.htmlLang(), when: (m) => C.date(m * 60_000) }), account: () => JB_ME, online: () => S.online, mint: () => Math.random().toString(36).slice(2, 10).toUpperCase(), redraw: () => draw(), sent: () => undefined });
+const look = (): JmLook => ({ t, esc, lang: W.htmlLang(), online: S.online, money: (m, cur) => C.money(m, cur), date: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${d}T12:00:00Z`)),
+  when: (s) => new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: C.pack().tz }).format(s * 1000), km: (m) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(m / 1000), num: (n) => new Intl.NumberFormat(C.locale(), { maximumFractionDigits: 1 }).format(n),
+  chip: (s) => chip(s), country: (c) => (DATA.packs[c]?.sample ? t("sample_country") : names("region", c)), language: (c) => names("language", c), ahead: ahead(), here: C.pack().code, report: (id) => REPORT.isOpen(id) ? REPORT.html(false) : "" });
+
+const place = (): string => `account.lynkomni.com/jobs${ST.open ? `/${ST.open}` : ST.tab === "find" ? "" : `/${{ apps: "applications", work: "work", passport: "passport", me: "profile" }[ST.tab as "apps"]}`}`;
+function page(): string {
+  return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(place())}</span></div><div class="tbody"><div class="thead">${brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96)}</div><h1>${esc(t("jo_title"))}</h1><p class="note">${esc(t("jo_sample"))}</p>
+    <div class="twait" data-wait-area data-shape="list">${jobsMeHtml(look(), X, ST)}</div>${appShortFooter(C)}</div>`;
+}
+let WAS = "";
+function draw(): void {
+  if (S.online) jobsMeOnline(X, ST);
+  const el = $("#screen"), body = el.querySelector(".tbody"), top = body ? body.scrollTop : 0, at = place();
+  el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = page();
+  const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);
+  applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
+  const a = document.getElementById("address"); if (a) a.textContent = at;
+  const again = el.querySelector(".tbody"); if (again) again.scrollTop = at === WAS && !ST.note ? top : 0; WAS = at;   // a new page starts at its top, and so does what was just said
+  wireNotices(el); pageWaiting(WAIT, S, el, t, draw);
+}
+function act(a: string): void {
+  if (REPORT.act(a)) { draw(); return; }
+  if (a.startsWith("jo:report:")) { const j = X.H.job(a.slice(10)); if (j) REPORT.start({ kind: "job", ref: j.id, label: j.title, owner: j.org, lang: "en" }); draw(); return; }
+  if (jobsMeAct(look(), X, ST, a)) draw();
+}
+function stage(k: Stage): void {
+  S.stage = k; S.online = k !== "waits_offline"; REPORT.close(); sample(); ST = newJmState(JB_ME); const job = (title: string): string => X.H.jobs.find((j) => j.title.startsWith(title))?.id ?? "", L = look();
+  if (k === "job_open") ST.open = job("Baker"); if (k === "apply_missing") { ST.open = job("Baker"); jobsMeAct(L, X, ST, "jo:apply"); } if (k === "work_abroad") ST.open = job("Hotel cook");
+  if (k === "applications" || k === "not_chosen" || k === "interview_time" || k === "offer") ST.tab = "apps"; if (k === "interview_time") ST.open = job("Shop"); if (k === "not_chosen") ST.open = job("Van");
+  if (k === "offer") { jobSampleOffer(X, X.H.job(job("Shop"))!.pay.max); ST.open = job("Shop"); }
+  if (k === "work") ST.tab = "work"; if (k === "passport") ST.tab = "passport"; if (k === "profile") ST.tab = "me"; if (k === "no_profile") { X.S.forget(JB_ME); ST.tab = "me"; }
+  if (k === "waits_offline") { ST.open = job("Baker"); ST.answers = { early: "yes", years: "3" }; jobsMeAct(L, X, ST, "jo:apply"); }
+  panel(); draw();
+}
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
+  $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  stateButtons($("#stateButtons"), STAGES, (k) => stage((STAGES as readonly string[]).includes(k) ? (k as Stage) : "find"));
+}
+function main(): void {
+  S.country = DATA.packOrder[0] ?? ""; sample(); panel(); draw();
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
+  // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
+  const typed = (e: Event): void => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k.startsWith("jo:") && jobsMeInput(ST, k, i.value, i.checked) && e.type === "change") draw(); };
+  document.addEventListener("input", typed); document.addEventListener("change", typed);
+  document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "jo:q") { e.preventDefault(); ST.q = i.value; draw(); } });
+  document.addEventListener("submit", (e) => { e.preventDefault(); });
+  $("#panel").addEventListener("change", (e) => { const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (S.country !== was) stage(S.stage); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
+  fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);
+}
+main();
+/** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
+watchNames(document.body, () => t);
+/** The device's own on-screen keyboard: typing opens the keyboard drawn inside the device screen, never the tester's own. */
+new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k));
