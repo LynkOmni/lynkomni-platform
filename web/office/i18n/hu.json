@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Legtöbb poggyász kg-ban",
   "ln_infants": "Csecsemők",
   "ln_jackets": "Mentőmellények",
+  "ln_join": "Más cégekkel együtt",
+  "ln_join_on": "Másokkal együtt eladva",
+  "ln_join_rule": "Ezt a vonalat és egy másik cég vonalát egy útként is le lehet foglalni. Ha a másik cég késik, ingyen ülőhely jár az Ön következő járatán.",
   "ln_k_bus": "Busz",
   "ln_k_danger": "Veszélyes áru",
   "ln_k_foot": "Gyalog",

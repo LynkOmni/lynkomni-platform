@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Pinakamaraming bagahe sa kg",
   "ln_infants": "Mga sanggol",
   "ln_jackets": "Mga life jacket",
+  "ln_join": "Kasama ang ibang kompanya",
+  "ln_join_on": "Ibinebenta kasama ng iba",
+  "ln_join_rule": "Maaaring i-book ng mga tao ang linyang ito at ang linya ng ibang kompanya bilang isang biyahe. Kung mahuli ang ibang kompanya, may libre silang upuan sa susunod mong biyahe.",
   "ln_k_bus": "Bus",
   "ln_k_danger": "Mapanganib na kargamento",
   "ln_k_foot": "Naglalakad",

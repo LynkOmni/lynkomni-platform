@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Mizigo mingi zaidi kwa kg",
   "ln_infants": "Watoto wachanga",
   "ln_jackets": "Jaketi za kuokoa maisha",
+  "ln_join": "Pamoja na kampuni nyingine",
+  "ln_join_on": "Inauzwa pamoja na nyingine",
+  "ln_join_rule": "Watu wanaweza kuhifadhi njia hii na ya kampuni nyingine kama safari moja. Kampuni nyingine ikichelewa, wanapata kiti cha bure kwenye safari yako inayofuata.",
   "ln_k_bus": "Basi",
   "ln_k_danger": "Bidhaa hatari",
   "ln_k_foot": "Kwa miguu",

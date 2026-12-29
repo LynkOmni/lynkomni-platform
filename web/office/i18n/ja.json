@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "荷物の上限(kg)",
   "ln_infants": "乳児",
   "ln_jackets": "救命胴衣",
+  "ln_join": "他社と一緒に",
+  "ln_join_on": "他社と一緒に販売中",
+  "ln_join_rule": "この路線と他社の路線を一つの旅として予約できます。他社が遅れた場合、次の便に無料の席が用意されます。",
   "ln_k_bus": "バス",
   "ln_k_danger": "危険物",
   "ln_k_foot": "徒歩",

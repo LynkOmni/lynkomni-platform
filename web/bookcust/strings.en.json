@@ -915,5 +915,16 @@
  "bc_work_reason_how": "Write a few words in the box.",
  "bc_work_over_how": "Choose a lower price, or pay for it yourself.",
  "bc_l_car_off": "There is no room for your vehicle on this ship. Its price goes back to you. Your seat stays booked.",
- "bc_l_less": "The bed or dinner you booked with your trip is not there. Its price goes back to you. Your ticket stays booked."
+ "bc_l_less": "The bed or dinner you booked with your trip is not there. Its price goes back to you. Your ticket stays booked.",
+ "bc_w_title": "With a change",
+ "bc_w_at": "Change at {stop}. You have {n} min.",
+ "bc_w_rule": "Each company is paid for its own part. Nothing is booked before every part is paid. If a part is not paid in time, you get your money back.",
+ "bc_w_mine": "My whole journey",
+ "bc_w_paid": "Paid",
+ "bc_w_late": "You arrive too late for the next part",
+ "bc_w_last": "There is no later trip you can still catch.",
+ "bc_w_failed": "One part of your journey does not run",
+ "bc_w_drop": "Money back for the rest",
+ "bc_w_off": "Not every part was paid in time. What you paid goes back to you.",
+ "bc_w_each": "Each part follows the rule of its own company."
 }

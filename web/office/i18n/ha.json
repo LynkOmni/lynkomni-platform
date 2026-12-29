@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Mafi yawan kaya a kg",
   "ln_infants": "Jarirai",
   "ln_jackets": "Rigunan ceto",
+  "ln_join": "Tare da wasu kamfanoni",
+  "ln_join_on": "Ana sayarwa tare da wasu",
+  "ln_join_rule": "Mutane za su iya yin ajiyar wannan layi da na wani kamfani a matsayin tafiya ɗaya. Idan ɗayan kamfanin ya makara, suna samun kujera kyauta a tafiyarka ta gaba.",
   "ln_k_bus": "Bas",
   "ln_k_danger": "Kaya masu haɗari",
   "ln_k_foot": "Da ƙafa",

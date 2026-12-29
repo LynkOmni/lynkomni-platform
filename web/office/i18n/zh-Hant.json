@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "行李上限（公斤）",
   "ln_infants": "嬰兒",
   "ln_jackets": "救生衣",
+  "ln_join": "與其他公司一起",
+  "ln_join_on": "與其他路線一起出售",
+  "ln_join_rule": "乘客可以把這條路線和另一家公司的路線當作一次行程預訂。如果另一家公司誤點，他們可以免費搭您的下一班。",
   "ln_k_bus": "公車",
   "ln_k_danger": "危險品",
   "ln_k_foot": "步行",

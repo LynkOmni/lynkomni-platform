@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Bagasi terbanyak dalam kg",
   "ln_infants": "Bayi",
   "ln_jackets": "Jaket pelampung",
+  "ln_join": "Bersama perusahaan lain",
+  "ln_join_on": "Dijual bersama yang lain",
+  "ln_join_rule": "Orang dapat memesan jalur ini dan jalur perusahaan lain sebagai satu perjalanan. Jika perusahaan lain terlambat, mereka mendapat kursi gratis di keberangkatan Anda berikutnya.",
   "ln_k_bus": "Bus",
   "ln_k_danger": "Barang berbahaya",
   "ln_k_foot": "Berjalan kaki",

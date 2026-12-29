@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Meeste bagage in kg",
   "ln_infants": "Baby’s",
   "ln_jackets": "Reddingsvesten",
+  "ln_join": "Samen met andere bedrijven",
+  "ln_join_on": "Wordt samen met andere verkocht",
+  "ln_join_rule": "Mensen kunnen deze lijn en de lijn van een ander bedrijf als één reis boeken. Is het andere bedrijf te laat, dan krijgen ze een gratis plaats op uw volgende rit.",
   "ln_k_bus": "Bus",
   "ln_k_danger": "Gevaarlijke stoffen",
   "ln_k_foot": "Te voet",

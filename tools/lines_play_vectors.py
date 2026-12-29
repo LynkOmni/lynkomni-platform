@@ -11,7 +11,7 @@ from services import lines as S  # noqa: E402
 from services.platform import Platform  # noqa: E402
 
 OUT = os.path.join(ROOT, "contract", "vectors", "lines-play.v1.json")
-M, T = "0192f0c1-0000-4000-8000-000000000003", 1796720400                             # Tuesday 8 December 2026, 09:00 UTC
+M, M2, T = "0192f0c1-0000-4000-8000-000000000003", "0192f0c1-0000-4000-8000-000000000004", 1796720400                             # Tuesday 8 December 2026, 09:00 UTC
 
 
 def cloud(use):
@@ -23,10 +23,11 @@ def cloud(use):
     def code(): n["c"] += 1; return f"CLOUD{n['c']:05d}"
     S.uuid4, S.uuid7 = new(4), new(7)
     try:
-        p = Platform(); p.business.create(M, "Volta Coaches", "shop", "RW", "RWF", now=T); p.lines.code = code; p.account.identity_confirmed = lambda who: who == M
+        p = Platform(); p.business.create(M, "Volta Coaches", "shop", "RW", "RWF", now=T); p.lines.code = code; p.account.identity_confirmed = lambda who: who in (M, M2)
+        p.business.create(M2, "Akagera Boats", "shop", "RW", "RWF", now=T); p.shared.set_role(M2, "bea", "manager", M2)
         for who, role in (("max", "manager"), ("dee", "staff")): p.shared.set_role(M, who, role, M)
         def ask(who, m, op, a, t): return getattr(p.lines, op)(a["order"], a["amount"], a["ref"], t) if op in ("paid", "refunded") else p.lines.call(who, m, op, a, t)
-        return use(p, {"business": M, "t": T, "people": [{"id": M, "role": "owner"}, {"id": "max", "role": "manager"}, {"id": "dee", "role": "desk"}]}, lambda *q: json.loads(json.dumps(ask(*json.loads(json.dumps(q))))))
+        return use(p, {"business": M, "other": M2, "t": T, "people": [{"id": M, "role": "owner"}, {"id": "max", "role": "manager"}, {"id": "dee", "role": "desk"}]}, lambda *q: json.loads(json.dumps(ask(*json.loads(json.dumps(q))))))
     finally:
         S.uuid4, S.uuid7 = was
         if was_mode is None: os.environ.pop("LYNK_MODE")

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Bagaglio massimo in kg",
   "ln_infants": "Neonati",
   "ln_jackets": "Giubbotti di salvataggio",
+  "ln_join": "Insieme ad altre aziende",
+  "ln_join_on": "Venduta insieme ad altre",
+  "ln_join_rule": "Si può prenotare questa linea e quella di un’altra azienda come un solo viaggio. Se l’altra azienda è in ritardo, c’è un posto gratis sulla tua corsa successiva.",
   "ln_k_bus": "Autobus",
   "ln_k_danger": "Merci pericolose",
   "ln_k_foot": "A piedi",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Imithwalo eminingi ngo-kg",
   "ln_infants": "Izinsana",
   "ln_jackets": "Amajakhethi okusindisa",
+  "ln_join": "Kanye nezinye izinkampani",
+  "ln_join_on": "Uthengiswa kanye neminye",
+  "ln_join_rule": "Abantu bangabhukha lo mugqa nowenye inkampani njengohambo olulodwa. Uma enye inkampani iphuza, bathola isihlalo samahhala ohambweni lwakho olulandelayo.",
   "ln_k_bus": "Ibhasi",
   "ln_k_danger": "Izimpahla eziyingozi",
   "ln_k_foot": "Ngezinyawo",

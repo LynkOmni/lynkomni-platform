@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Hành lý tối đa tính bằng kg",
   "ln_infants": "Em bé",
   "ln_jackets": "Áo phao",
+  "ln_join": "Cùng các công ty khác",
+  "ln_join_on": "Được bán cùng công ty khác",
+  "ln_join_rule": "Khách có thể đặt tuyến này và tuyến của công ty khác như một hành trình. Nếu công ty kia trễ, họ có ghế miễn phí trên chuyến kế tiếp của bạn.",
   "ln_k_bus": "Xe buýt",
   "ln_k_danger": "Hàng nguy hiểm",
   "ln_k_foot": "Đi bộ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Mest bagage i kg",
   "ln_infants": "Spädbarn",
   "ln_jackets": "Flytvästar",
+  "ln_join": "Tillsammans med andra företag",
+  "ln_join_on": "Säljs tillsammans med andra",
+  "ln_join_rule": "Folk kan boka den här linjen och ett annat företags linje som en resa. Är det andra företaget försenat får de en gratis plats på din nästa tur.",
   "ln_k_bus": "Buss",
   "ln_k_danger": "Farligt gods",
   "ln_k_foot": "Till fots",

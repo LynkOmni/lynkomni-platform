@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Mest bagasje i kg",
   "ln_infants": "Babyer",
   "ln_jackets": "Redningsvester",
+  "ln_join": "Sammen med andre selskaper",
+  "ln_join_on": "Selges sammen med andre",
+  "ln_join_rule": "Folk kan bestille denne linjen og et annet selskaps linje som én reise. Er det andre selskapet forsinket, får de et gratis sete på din neste avgang.",
   "ln_k_bus": "Buss",
   "ln_k_danger": "Farlig gods",
   "ln_k_foot": "Til fots",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "최대 수하물(kg)",
   "ln_infants": "아기",
   "ln_jackets": "구명조끼",
+  "ln_join": "다른 회사와 함께",
+  "ln_join_on": "다른 회사와 함께 판매 중",
+  "ln_join_rule": "이 노선과 다른 회사의 노선을 하나의 여정으로 예약할 수 있습니다. 다른 회사가 늦으면 다음 편에 무료 좌석을 받습니다.",
   "ln_k_bus": "버스",
   "ln_k_danger": "위험물",
   "ln_k_foot": "도보",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Ẹrù tó pọ̀ jù ní kg",
   "ln_infants": "Àwọn ọmọ ọwọ́",
   "ln_jackets": "Àwọn ẹ̀wù ìgbàlà",
+  "ln_join": "Pẹ̀lú àwọn ilé iṣẹ́ mìíràn",
+  "ln_join_on": "A ń tà á pẹ̀lú àwọn mìíràn",
+  "ln_join_rule": "Àwọn ènìyàn lè fi ọ̀nà yìí àti ti ilé iṣẹ́ mìíràn pamọ́ gẹ́gẹ́ bí ìrìn àjò kan. Bí ilé iṣẹ́ kejì bá pẹ́, wọ́n á rí ìjókòó ọ̀fẹ́ lórí ìrìn àjò rẹ tó kàn.",
   "ln_k_bus": "Bọ́ọ̀sì",
   "ln_k_danger": "Ẹrù eléwu",
   "ln_k_foot": "Pẹ̀lú ẹsẹ̀",

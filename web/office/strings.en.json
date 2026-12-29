@@ -11841,5 +11841,8 @@
  "ln_bed": "Bed in a cabin",
  "ln_bed_any": "With anyone",
  "ln_bed_family": "A cabin for the family",
- "ln_bed_women": "With women only"
+ "ln_bed_women": "With women only",
+ "ln_join": "Together with other companies",
+ "ln_join_rule": "People can book this line and another company's line as one journey. If the other company is late, they get a free seat on your next trip.",
+ "ln_join_on": "Sold together with others"
 }

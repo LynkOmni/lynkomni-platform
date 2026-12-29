@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "行李上限（公斤）",
   "ln_infants": "婴儿",
   "ln_jackets": "救生衣",
+  "ln_join": "与其他公司一起",
+  "ln_join_on": "与其他线路一起出售",
+  "ln_join_rule": "乘客可以把这条线路和另一家公司的线路当作一次行程预订。如果另一家公司晚点，他们可以免费坐您的下一班。",
   "ln_k_bus": "公交",
   "ln_k_danger": "危险品",
   "ln_k_foot": "步行",

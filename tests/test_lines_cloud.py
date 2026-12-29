@@ -167,6 +167,45 @@ class NightTrain(Base):
         o = self.slept(); self.act("max", "cancel_trip", [self.n1]); k = self.mine()[0]["tickets"][0]["id"]; self.act("max", "rescue", [[k], [], self.t + D]); x = next(t for t in self.mine()[0]["tickets"] if t["state"] == "live"); self.assertEqual((x["trip"], x["bed"]["kind"]), (self.n2, "any")); self.assertEqual(self.mine()[0]["owed_back"], 0); self.assertEqual(self.raw("max", "set_cabins", [self.big, 0])["why"], "lose")
 
 
+class TwoCompanies(Base):
+    """Volta drives from Kigali to Huye (5,000; 14:00 to 16:00), Akagera sails from Huye to Rusizi (3,000; 16:30 and 19:00, one hour). One journey, two companies, each paid for its own part."""
+    def setUp(self):
+        super().setUp(); self.b = uuid4(); self.p.business.create(self.b, "Akagera", "shop", "RW", "RWF", now=T0); self.p.account.identity_confirmed = lambda who: who in (self.m, self.b); self.p.shared.set_role(self.b, "bea", "manager", self.b)
+        stops = [{"name": n, "min": i * 60, "zone": "Africa/Kigali"} for i, n in enumerate(("huye ", "Rusizi"))]; self.bact("add_route", [{"svc": "ferry", "name": "Lake", "company": "Akagera", "currency": "RWF", "stops": stops, "rules": {**RULES, "late_bp": 4000}, "fares": [{"from": 0, "upto": [0, 3000]}], "papers": None}])
+        self.bact("add_vehicle", [{"name": "Boat", "owner": "Bea", "seats": [{"no": str(i + 1), "kind": "normal", "add": 0} for i in range(3)], "lift": False, "hold_kg": 99}]); e = self.s.engine(self.b); self.r2, self.v2 = next(iter(e.s["routes"])), next(iter(e.s["vehicles"])); self.b1, self.b2 = (self.sail(mi) for mi in (16 * 60 + 30, 19 * 60))
+        self.act("max", "set_joined", [self.route, True]); self.bact("set_joined", [self.r2, True])
+    def bact(self, op, a): self.k += 1; r = self.s.call("bea", self.b, "acts", {"list": [{"key": f"b{self.k}", "t": self.t, "by": "bea", "op": op, "a": a}]}, self.t)["done"][0]; self.assertTrue(r["ok"], (op, r))
+    def sail(self, minute): self.bact("add_trip", [{"route": self.r2, "vehicle": self.v2, "driver": "Sam", "date": "2026-12-08", "minute": minute}]); return list(self.s.engine(self.b).s["trips"])[-1]
+    def way(self, who="cu1", n=1, second=None, key=None): self.k += 1; return self.s.call(who, "", "way_hold", {"legs": [{"business": self.m, "trip": self.t1, "from": 0, "to": 2}, {"business": self.b, "trip": second or self.b1, "from": 0, "to": 1}], "people": [{"age": 30} for _ in range(n)], "key": key or f"w{self.k}"}, self.t)
+    def ways(self, who="cu1"): return self.s.call(who, "", "ways", {}, self.t)["ways"]
+    def over(self, op, who="cu1"): return self.s.call(who, "", op, {"way": self.ways(who)[0]["id"]}, self.t)
+    def gone(self, **x): self.assertTrue(self.way(**x)["ok"]); a, b = (y["order"] for y in self.ways()[0]["legs"]); n = x.get("n", 1); self.s.paid(a, 5000 * n, "pay_wa1", self.t); self.s.paid(b, 3000 * n, "pay_wb1", self.t); return a, b
+    def at(self, m, who="cu1"): return self.s.call(who, m, "mine", {}, self.t)["orders"][0]
+
+    def test_nothing_is_booked_before_every_part_is_paid(self):
+        self.assertTrue(self.way(key="same")["ok"]); self.assertEqual(self.way(key="same")["way"], self.ways()[0]["id"]); a, b = (x["order"] for x in self.ways()[0]["legs"]); self.t += 500; self.s.paid(a, 5000, "pay_wa1", self.t)
+        self.assertEqual((self.at(self.m)["state"], self.at(self.m)["waits"], self.log()), ("held", True, [])); self.assertEqual(self.do("cu1", "pay", order=a)["why"], "nothing_due"); self.t += 500; self.assertEqual(self.ways()[0]["state"], "held", "the second part is kept a while longer")
+        self.s.paid(b, 3000, "pay_wb1", self.t); self.assertEqual(self.ways()[0]["state"], "confirmed"); self.assertEqual((self.at(self.m)["state"], self.at(self.b)["state"]), ("confirmed", "confirmed")); self.assertEqual([t for t, _ in self.log()], ["BookingConfirmed", "BookingPaid"]); self.assertEqual(self.ways("cu2"), [])
+
+    def test_a_part_that_is_not_paid_ends_the_journey_and_the_money_goes_back(self):
+        self.way(); a = self.ways()[0]["legs"][0]["order"]; self.s.paid(a, 5000, "pay_wa1", self.t); self.t += 3600; self.s.tick(self.t); self.assertEqual(self.ways()[0]["state"], "off"); self.assertEqual([o["amount"] for o in self.s.owed(self.m)], [5000]); self.assertEqual(self.log(), []); self.assertTrue(self.way("cu2", n=3)["ok"], "every seat is free again")
+
+    def test_either_all_seats_or_none_and_only_lines_that_said_yes(self):
+        self.s.call("cu3", self.b, "hold", {"trip": self.b1, "from": 0, "to": 1, "people": [{"age": 30}] * 2, "key": "x"}, self.t); r = self.way(n=2); self.assertEqual((r["why"], r["leg"]), ("full", 1)); self.assertTrue(self.hold("cu2", n=3)["ok"], "nothing is kept with the first company")
+        self.bact("set_joined", [self.r2, False]); self.assertEqual(self.way(second=self.b2)["why"], "no_trip"); self.bact("set_joined", [self.r2, True]); self.assertEqual(self.s.call("cu1", "", "way_hold", {"legs": [{"business": self.b, "trip": self.b1, "from": 0, "to": 1}, {"business": self.m, "trip": self.t2, "from": 0, "to": 2}], "people": [{"age": 30}], "key": "z"}, self.t)["why"], "change", "that boat does not stop there")
+
+    def test_the_first_company_is_late_and_the_second_gives_a_seat_on_its_next_trip(self):
+        self.gone(); self.sent.clear(); self.act("dee", "late", [self.t1, 15 * 60]); self.assertIsNone(self.ways()[0]["wrong"], "16:15 is still in time for 16:30"); self.assertEqual(self.over("way_next")["why"], "state"); self.act("dee", "late", [self.t1, 25 * 60]); x = self.ways()[0]["wrong"]; self.assertEqual((x["kind"], x["leg"], x["next"]), ("late", 0, self.b2)); self.assertEqual([k for k, _ in self.sent].count("booking_trip_changed"), 3, "late, later, and once that the boat is missed")
+        self.assertEqual(self.s.call("cu2", "", "way_next", {"way": self.ways()[0]["id"]}, self.t)["why"], "none"); self.assertTrue(self.over("way_next")["ok"]); self.assertEqual([t["trip"] for t in self.at(self.b)["tickets"] if t["state"] == "live"], [self.b2]); self.assertIsNone(self.ways()[0]["wrong"]); self.assertEqual(self.at(self.b)["owed_back"], 0)
+
+    def test_the_money_back_when_the_journey_makes_no_sense_any_more(self):
+        self.gone(); self.t += 3 * H; self.act("max", "cancel_trip", [self.t1]); self.act("max", "cancel", [self.at(self.m)["tickets"][0]["id"]]); self.assertEqual(self.ways()[0]["wrong"]["kind"], "failed"); r = self.over("way_drop"); self.assertEqual((r["owed_back"], r["on_top"]), (1800, 1200), "Akagera keeps 40 % by its own rule, and Volta owes that part")
+        self.assertEqual(self.s.owed(self.m)[0]["amount"], 5000); self.assertEqual(self.s.owed(self.m)[0]["on_top"], 1200); self.assertEqual(self.s.owed(self.b)[0]["amount"], 1800); self.assertEqual(self.over("way_drop")["why"], "state")
+
+    def test_the_traveller_cancels_everything_by_each_companys_rule(self):
+        a, b = self.gone(); self.assertTrue(self.over("way_cancel")["ok"]); self.assertEqual((self.s.owed(self.m)[0]["amount"], self.s.owed(self.b)[0]["amount"]), (2500, 1800)); self.assertIsNone(self.ways()[0]["wrong"]); self.assertEqual(self.over("way_cancel")["why"], "state")
+
+
 class Passes(Base):
     """10 trips for the price of 8: Kigali to Huye is 5,000, so a pass is 40,000 and one trip on it is worth 4,000."""
     def setUp(self): super().setUp(); self.act("max", "set_pass", [self.route, 10, 8])

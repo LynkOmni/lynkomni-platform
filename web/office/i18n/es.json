@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Equipaje máximo en kg",
   "ln_infants": "Bebés",
   "ln_jackets": "Chalecos salvavidas",
+  "ln_join": "Junto con otras empresas",
+  "ln_join_on": "Se vende junto con otras",
+  "ln_join_rule": "La gente puede reservar esta línea y la de otra empresa como un solo viaje. Si la otra empresa se retrasa, tiene un asiento gratis en su próximo viaje.",
   "ln_k_bus": "Autobús",
   "ln_k_danger": "Mercancías peligrosas",
   "ln_k_foot": "A pie",

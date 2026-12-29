@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Höchstes Gepäck in kg",
   "ln_infants": "Babys",
   "ln_jackets": "Rettungswesten",
+  "ln_join": "Zusammen mit anderen Firmen",
+  "ln_join_on": "Wird mit anderen zusammen verkauft",
+  "ln_join_rule": "Man kann diese Linie und die Linie einer anderen Firma als eine Reise buchen. Hat die andere Firma Verspätung, gibt es einen freien Platz auf Ihrer nächsten Fahrt.",
   "ln_k_bus": "Bus",
   "ln_k_danger": "Gefahrgut",
   "ln_k_foot": "Zu Fuß",

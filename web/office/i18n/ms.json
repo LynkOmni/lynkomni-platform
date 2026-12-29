@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Bagasi terbanyak dalam kg",
   "ln_infants": "Bayi",
   "ln_jackets": "Jaket keselamatan",
+  "ln_join": "Bersama syarikat lain",
+  "ln_join_on": "Dijual bersama yang lain",
+  "ln_join_rule": "Orang boleh menempah laluan ini dan laluan syarikat lain sebagai satu perjalanan. Jika syarikat lain lewat, mereka mendapat tempat duduk percuma pada perjalanan anda yang seterusnya.",
   "ln_k_bus": "Bas",
   "ln_k_danger": "Barang berbahaya",
   "ln_k_foot": "Berjalan kaki",

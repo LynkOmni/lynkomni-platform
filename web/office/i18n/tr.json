@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "En fazla bagaj, kg",
   "ln_infants": "Bebekler",
   "ln_jackets": "Can yelekleri",
+  "ln_join": "Diğer şirketlerle birlikte",
+  "ln_join_on": "Başkalarıyla birlikte satılıyor",
+  "ln_join_rule": "İnsanlar bu hattı ve başka bir şirketin hattını tek yolculuk olarak ayırtabilir. Diğer şirket geç kalırsa bir sonraki seferinizde ücretsiz koltuk alırlar.",
   "ln_k_bus": "Otobüs",
   "ln_k_danger": "Tehlikeli madde",
   "ln_k_foot": "Yaya",

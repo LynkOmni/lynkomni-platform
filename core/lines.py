@@ -76,6 +76,12 @@ class Lines:
         if not r: return no("no_route")
         if trips != 0 and (not whole(trips, 2) or trips > 100 or not whole(pays, 1) or pays >= trips): return no("not_whole")
         r["rules"] = {**r["rules"], "pass": {"trips": trips, "pays": pays} if trips else None}; s._t("routes", route); return {"ok": True}
+    def set_joined(s, route, on, by):
+        """This line is also sold together with other companies' lines, as one journey. Who comes too late because of the first company gets a free seat on this line's next trip."""
+        r = s.s["routes"].get(route)
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if not r: return no("no_route")
+        r["rules"] = {**r["rules"], "joined": on is True}; s._t("routes", route); return {"ok": True}
     def _seats_ok(s, seats): return bool(seats) and len({x["no"] for x in seats}) == len(seats)
     def add_vehicle(s, v, by):
         if not s.may(by, "set_up"): return no("not_allowed")
@@ -234,8 +240,14 @@ class Lines:
         if not whole(amount, 1): return no("not_whole")
         s.sweep(); o["paid"].append({"amount": amount, "ref": ref})
         if o["state"] == "released": return no("hold_over", owed_back=s.settle(o))
-        codes = {"codes": s._confirm(o)} if o["state"] == "held" and s.paid_in(o) >= o["total"] else {}
+        codes = {"codes": s._confirm(o)} if o["state"] == "held" and s.paid_in(o) >= o["total"] and not o.get("waits") else {}
         s.settle(o); return {"ok": True, "id": order, **codes}
+    def goes(s, order):
+        """Every part of a journey with several companies is paid now: this part is booked too."""
+        o = s.order(order)
+        if not o or not o.get("waits"): return no("state")
+        o["waits"] = False; s._t("orders", order)
+        return {"ok": True, "codes": s._confirm(o)} if o["state"] == "held" and s.paid_in(o) >= o["total"] else no("hold_over")
     def agree(s, order, by):
         o = s.order(order)
         if not s.may(by, "desk"): return no("not_allowed")

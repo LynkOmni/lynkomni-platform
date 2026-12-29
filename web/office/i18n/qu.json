@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "9ae36263bbaa5ab4d6ede62c507b9184c444cecd2105fe233bfc9c4d2904ab18",
+ "source_sha256": "5c4e722074172936476f179475425c7b56a66b7f4f8c8e1977e70ec7e7db3d78",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -7127,6 +7127,9 @@
   "ln_hold_kg": "Aswan achka qipi, kg nisqapi",
   "ln_infants": "Wawakuna",
   "ln_jackets": "Qispichiq chalikukuna",
+  "ln_join": "Huk empresakunawan",
+  "ln_join_on": "Hukkunawan rantikun",
+  "ln_join_rule": "Runakuna kay ñanta huk empresapa ñanninwan huklla illayhina waqaychayta atinku. Huk empresa qhipakuptin, qatiq illayniykipi mana qullqiyuq tiyanata chaskinku.",
   "ln_k_bus": "Bus",
   "ln_k_danger": "Mancharina apaykuna",
   "ln_k_foot": "Chakipi",
