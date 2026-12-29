@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Alla sidor i en fil, för AI-verktyg",
   "dc_answer": "Svar",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "Dagens anrop är slut. De börjar om vid midnatt UTC.",
   "dc_x_key_ended": "Nyckeln har gått ut. Skapa en ny.",
   "dc_x_key_stopped": "Nyckeln stoppades. Skapa en ny.",
+  "dc_x_maintenance": "Vi arbetar med det. Inget du har sparat går förlorat.",
   "dc_x_never_changes": "Den sortens post ändras aldrig när den väl är skapad. Skapa en ny som rättar den.",
   "dc_x_never_here": "Detta görs aldrig via ett API. Personen gör det själv i LynkOmni.",
   "dc_x_no_consent": "Företaget har inte tillåtit detta. Be det säga ja under Anslutna appar.",

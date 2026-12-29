@@ -1,11 +1,11 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
 import { RianView } from "../src/rianview.js"; import type { RnHost } from "../src/rianview.js"; import { rcNewMeter } from "../src/rianchoice.js";
-const W = JSON.parse(readFileSync(fileURLToPath(new URL("../../../web/rian/strings.en.json", import.meta.url)), "utf8")) as Record<string, string>;
+const W = { ...(JSON.parse(readFileSync(fileURLToPath(new URL("../../../web/fields/strings.en.json", import.meta.url)), "utf8")) as Record<string, string>), ...JSON.parse(readFileSync(fileURLToPath(new URL("../../../web/rian/strings.en.json", import.meta.url)), "utf8")) } as Record<string, string>;
 const make = (reply: string, over: Partial<RnHost> = {}): { v: RianView; asked: string[] } => {
   const asked: string[] = [], say = (who: string) => async function* () { asked.push(who); for (const w of reply.split(/(?<=\s)/)) yield w; };
   const h: RnHost = { t: (k, v) => { assert.ok(k in W || /^(ch|ra)_/.test(k), k); return (W[k] ?? k).replace(/\{(\w+)\}/g, (_, x: string) => String(v![x])); }, icon: () => "", picture: () => "", number: (x) => x, day: () => "2026-12-25", dayText: (d) => d, change: () => void v.html(),
     me: { id: "ama", adult: true, role: "owner", branch: "main", today: 0 }, plan: "max", lang: "en", langName: "English", country: "RW", trade: "shop", canRead: ["invoices"], pack: [{ id: "p", qs: ["What is LynkPOS?"], a: "The till.", source: "names" }], business: () => [], own: [], stores: { chats: {} } as never, meter: rcNewMeter(), rules: {},
-    now: () => ({ online: true, off: [], flex: ["en"], volt: ["en"], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }), models: { flex: say("flex"), volt: say("volt") }, records: () => [{ name: "Records", text: "Sales: 500 RWF." }], offer: () => ({}), onDraft: () => {}, flags: () => [], copy: () => {}, pickFile: () => {}, person: () => {}, help: () => {}, cruxPlace: () => "lynkomni_server", ...over };
+    now: () => ({ online: true, off: [], flex: ["en"], volt: ["en"], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }), models: { flex: say("flex"), volt: say("volt") }, records: () => [{ name: "Records", text: "Sales: 500 RWF." }], offer: () => ({}), onDraft: () => {}, flags: () => [], pickFile: () => {}, person: () => {}, help: () => {}, cruxPlace: () => "lynkomni_server", ...over };
   const v = new RianView(h); return { v, asked };
 };
 test("a ready answer never reaches a model; an open question does", async () => {

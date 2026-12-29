@@ -2,6 +2,7 @@
  *  audit viewer, consents, test copy and plans and limits. One shared part draws them on every screen that shows them (the Business
  *  app on a phone and the owner's computer view), on the rules of ts/src/shared.ts; words in web/shared (prefix sv_).
  *  The data on these pages is sample data, labelled Sample; the cloud side is services/shared.py. */
+import { copyFieldHtml } from "./copyfield.js";
 import { noiseCardHtml, noticePreviewHtml, proofCardHtml } from "./noticemore.js";
 import { noticeHtml, type Notice } from "./errorbox.js";
 import { SHARED } from "./shared.generated.js";
@@ -53,7 +54,6 @@ export interface MsgState {
   held: { id: string; box: string }[];
   allowed: number;
   username: string;
-  copied: string | null;
 }
 
 const SV_DAY = 86400;
@@ -112,7 +112,6 @@ export function sampleShared(now: number, role = "owner"): SharedState {
       held: [{ id: "HE-1", box: "bills" }],
       allowed: 2,
       username: "sample.shop",
-      copied: null,
     },
   };
 }
@@ -220,7 +219,7 @@ export function broadcastHtml(st: SharedState, o: SharedLook): string {
 export function emailInHtml(st: SharedState, o: SharedLook, built: (section: string) => boolean): string {
   const m = st.msg;
   const boxes = Object.entries(MESSAGE_SYSTEM.email_in).map(([box, v]) => { const on = built(v.section);
-    return `<li data-item="${o.esc(box)}"><span class="sv-main"><span class="sv-nm">${o.esc(o.t(word(BOX_WORD, box)))}</span><span class="sv-sub">${o.esc(o.t(word(BOX_HELP, box)))}</span>${on ? `<span class="sv-sub sv-addr" data-names="off" translate="no">${o.esc(v.address.replace("{username}", m.username))}</span>` : `<span class="sv-sub">${o.esc(o.t("sv_box_later"))}</span>`}</span>${on ? `<button class="${o.btn.secondary}" data-act="shv:copy_addr:${o.esc(box)}">${o.esc(o.t(m.copied === box ? "sv_copied" : "sv_copy"))}</button>` : ""}</li>`; }).join("");
+    return `<li data-item="${o.esc(box)}"><span class="sv-main"><span class="sv-nm">${o.esc(o.t(word(BOX_WORD, box)))}</span><span class="sv-sub">${o.esc(o.t(word(BOX_HELP, box)))}</span>${on ? `<span class="sv-sub">${copyFieldHtml(o.t, { name: o.t(word(BOX_WORD, box)), value: v.address.replace("{username}", m.username) })}</span>` : `<span class="sv-sub">${o.esc(o.t("sv_box_later"))}</span>`}</span></li>`; }).join("");
   const held = m.held.length ? `<h2>${o.esc(o.t("sv_ei_held"))}</h2><ul class="rows sv-rows" data-item="held">${m.held.map((h) => `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t(word(BOX_WORD, h.box)))}</span><span class="sv-sub">${o.esc(o.t("sv_ei_held_help"))}</span></span><button class="${o.btn.primary}" data-act="shv:release:${o.esc(h.id)}">${o.esc(o.t("sv_ei_let_in"))}</button><button class="${o.btn.secondary}" data-act="shv:drop:${o.esc(h.id)}">${o.esc(o.t("sv_delete"))}</button></li>`).join("")}</ul>` : `<span hidden data-item="held"></span>`;
   return `<section class="sv">${intro(o, "sv_ei_intro")}<ul class="rows sv-rows">${boxes}</ul><p class="sv-note" data-item="allowed">${o.icon("ui-lock")}<span>${o.esc(o.t("sv_ei_allowed", { n: m.allowed }))}</span></p>${held}</section>`;
 }
@@ -291,7 +290,6 @@ export function sharedInput(st: SharedState, key: string, value: string): boolea
 function msgAct(st: SharedState, k: string, v: string): void {
   const m = st.msg, me = "you";
   const item = Object.values(m.inbox).flat().find((x) => x.id === v);
-  m.copied = k === "copy_addr" ? v : null;
   if (k === "inbox") m.role = v;
   if (k === "take" && item && !item.takenBy) item.takenBy = me;
   if (k === "done" && item && item.takenBy === me) item.doneBy = me;

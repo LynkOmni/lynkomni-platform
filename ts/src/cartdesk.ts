@@ -2,6 +2,7 @@
  *  own web address, in the Storefront of the Business app (/external/business/pay-links). The rules are ts/src/cart.ts; the cloud
  *  (services/cart.py) alone makes a link, starts a subscription or finds a record: this part only asks, and draws what came back. It
  *  never shows who paid. Words: web/checkout (prefix ckd_). Acts cd:…; inputs cd:… */
+import { copyFieldHtml } from "./copyfield.js";
 import { CHECKOUT } from "./checkout.generated.js";
 import { caCode, caCompare, caDomain, caFunnel, caPlanOk } from "./cart.js";
 import type { CaRow } from "./cart.js";
@@ -24,9 +25,9 @@ const CD_STEP: Record<string, string> = { opened: "gr_ev_opened", went_on: "ckd_
 const CD_EVERY = ["week", "two_weeks", "month"] as const;
 
 /** The record to add where the seller bought their domain, and whether it was looked for; also the Storefront's own address (ts/src/marketpublic.ts). */
-export function cdRecordHtml(o: { t: CdLook["t"]; esc: CdLook["esc"] }, record: string, D: { host: string; token: string; asked: boolean }, check: string, copy: string): string {
+export function cdRecordHtml(o: { t: CdLook["t"]; esc: CdLook["esc"] }, record: string, D: { host: string; token: string; asked: boolean }, check: string): string {
   const { t, esc } = o, row = (k: string, v: string): string => `<div class="kv"><dt>${esc(t(k))}</dt><dd dir="ltr" data-names="off">${esc(v)}</dd></div>`;
-  return `<div class="card" data-item="cart_record"><p>${esc(t("ckd_d_how"))}</p><dl class="ms-fig">${row("of_col_type", "TXT")}${row("ppl_at_name", `${record}.${D.host}`)}${row("of_col_value", D.token)}</dl>${D.asked ? noticeHtml(t, { level: "info", text: t("ckd_d_not") }) : ""}<div class="ms-acts">${check}<button type="button" class="ghost inline" data-act="${copy}"><span>${esc(t("sv_copy"))}</span></button></div></div>`;
+  return `<div class="card" data-item="cart_record"><p>${esc(t("ckd_d_how"))}</p><dl class="ms-fig">${row("of_col_type", "TXT")}</dl>${[["ppl_at_name", `${record}.${D.host}`], ["of_col_value", D.token]].map(([k, v]) => `<p class="sub">${esc(t(k!))}</p>${copyFieldHtml(t, { name: t(k!), value: v! })}`).join("")}${D.asked ? noticeHtml(t, { level: "info", text: t("ckd_d_not") }) : ""}<div class="ms-acts">${check}</div></div>`;
 }
 
 export class CartDesk {
@@ -51,7 +52,7 @@ export class CartDesk {
   private form(o: CdLook, inner: string, act: string, word: string): string { return `<div class="card">${inner}<div class="ms-acts">${this.btn(o, act, word, true)}<button type="button" class="ghost inline" data-act="cd:never"><span>${o.esc(o.t("cancel"))}</span></button></div></div>`; }
   private empty(o: CdLook): string { return `<div class="card ms-empty"><p><strong>${o.esc(o.t("state_empty_title"))}</strong></p></div>`; }
   /** A new link, once: its address to copy and its square code to show. */
-  private link(o: CdLook, url: string): string { return `<div class="card" data-item="cart_made"><p>${o.esc(o.t("ckd_ready"))}</p><p class="ck-url" dir="ltr" data-names="off">${o.esc(url)}</p><div class="ol-qr">${qrSvg(url, o.t("it_pay_links"), o.esc)}</div><div class="ms-acts"><button type="button" class="ghost inline" data-act="cd:copy"><span>${o.esc(o.t("crumbs_copy"))}</span></button></div></div>`; }
+  private link(o: CdLook, url: string): string { return `<div class="card" data-item="cart_made"><p>${o.esc(o.t("ckd_ready"))}</p>${copyFieldHtml(o.t, { name: o.t("it_pay_links"), value: url })}<div class="ol-qr">${qrSvg(url, o.t("it_pay_links"), o.esc)}</div></div>`; }
   private row(o: CdLook, name: string, lines: readonly string[], state: string, end = ""): string { return `<li><div class="rowbtn static ck-r"><span class="main"><span class="nm" data-names="off">${o.esc(name)}</span>${lines.filter(Boolean).map((x) => `<span class="sub">${o.esc(x)}</span>`).join("")}</span>${state ? `<span class="sub">${o.esc(o.t(state))}</span>` : ""}${end}</div></li>`; }
   private end(o: CdLook, act: string, word: string, name: string): string { return `<button type="button" class="ghost inline" data-act="cd:${act}" aria-label="${o.esc(`${o.t(word)}: ${name}`)}"${o.online ? "" : " disabled"}><span>${o.esc(o.t(word))}</span></button>`; }
 
@@ -84,7 +85,7 @@ export class CartDesk {
     const { t, esc } = o, D = this.d.domain, now = `<div class="card"><p class="sub">${esc(t("ckd_d_now"))}</p><p class="ck-url" dir="ltr" data-names="off">${esc(D?.on ? `${D.host}${CHECKOUT.link.path}` : `pay.lynkomni.com${CHECKOUT.link.path}`)}</p>${D?.on ? `<p class="sub">${esc(t("ckd_d_pay"))}</p>` : ""}</div>`;
     const look = `<div class="card"><h2>${esc(t("bd_title"))}</h2><p class="sub">${esc(t("ckd_look"))}</p><div class="ms-acts"><button type="button" class="ghost inline" data-act="view:brand"><span>${esc(t("bd_title"))}</span></button></div></div>`;
     if (!this.d.has.domain) return `${now}${planPreviewHtml(t, "ckd_higher", "gw_slug")}${look}`;
-    const rec = D && !D.on ? cdRecordHtml(o, CHECKOUT.cart.domain.record, D, this.btn(o, "check", "ckd_d_check", true), "cd:value") : "";
+    const rec = D && !D.on ? cdRecordHtml(o, CHECKOUT.cart.domain.record, D, this.btn(o, "check", "ckd_d_check", true)) : "";
     const ask = D ? "" : `<div class="card">${this.field(o, "host", "gw_slug", "pay.yourshop.example", "url")}<div class="ms-acts">${this.btn(o, "domain", "save", true)}</div></div>`;
     return `${now}${D?.on ? noticeHtml(t, { level: "success", text: t("ckd_d_on") }) : ""}${rec}${ask}${look}`;
   }

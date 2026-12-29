@@ -46,5 +46,13 @@
  "fd_find_none": "Nothing matches. Try fewer letters.",
  "fd_eye_show": "Show",
  "fd_eye_hide": "Hide",
- "fd_eye_caps": "Caps Lock is on."
+ "fd_eye_caps": "Caps Lock is on.",
+ "fd_copy": "Copy",
+ "fd_copied": "Copied",
+ "fd_copy_hold": "Press and hold the text to copy it.",
+ "fd_must": "Required",
+ "fd_must_type": "Fill this in first.",
+ "fd_must_choose": "Choose one",
+ "fd_must_tick": "Tick this to go on.",
+ "fd_must_file": "Add a file."
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "b24213de37cb349bf84ada293054a73d714a29822a4ea47309142a18ed1fceeb",
+ "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu anda mengurus perniagaan, wang dan kehidupan anda dari satu aplikasi, dalam talian atau luar talian. Dibina oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini datang daripada rekod kami sendiri. Anda boleh memetik halaman ini.",
@@ -309,6 +309,7 @@
   "ws_cb_plan": "Pelan mana yang sesuai untuk saya?",
   "ws_cb_plan_text": "Gunakan pencari pelan di halaman Harga. Tandakan apa yang anda perlukan, dan ia akan menyebut pelan yang sesuai.",
   "ws_choose": "Pilih {tier}",
+  "ws_ck_ad_places": "Tempat yang anda simpan untuk iklan anda",
   "ws_ck_app_files": "Menyimpan fail aplikasi supaya cepat dibuka dan berfungsi luar talian",
   "ws_ck_books": "Buku akaun perniagaan anda, disimpan pada peranti ini sehingga awan menerimanya",
   "ws_ck_choices": "Pilihan anda",
@@ -318,6 +319,7 @@
   "ws_ck_cleared": "Tetapan dikosongkan pada peranti ini: {n}.",
   "ws_ck_coming": "Yang akan datang, supaya ia berbunyi tanpa internet",
   "ws_ck_data_meter": "Data mudah alih anda bulan ini dan had anda",
+  "ws_ck_desk_waiting": "Tempahan yang dibuat di kaunter anda, disimpan pada peranti ini sehingga awan menerimanya",
   "ws_ck_device_key": "Kunci yang mengunci jawapan anda yang menunggu supaya orang lain tidak dapat membacanya",
   "ws_ck_device_only": "Hanya pada peranti ini",
   "ws_ck_draft": "Menyimpan taipan yang belum dihantar",
@@ -338,6 +340,8 @@
   "ws_ck_kind_optional_about": "Apa sahaja yang tidak diperlukan dan bukan pilihan anda kekal mati sehingga anda bersetuju.",
   "ws_ck_kind_your_choice": "Pilihan anda sendiri",
   "ws_ck_kind_your_choice_about": "Ia mengingati pilihan yang anda buat, supaya tidak perlu dibuat lagi pada peranti ini. Kosongkan tetapan saya membuangnya.",
+  "ws_ck_layout_films": "Bahawa anda sudah menonton filem pendek tentang pelan",
+  "ws_ck_layouts_waiting": "Pelan yang anda buat, disimpan pada peranti ini sehingga awan menerimanya",
   "ws_ck_lead": "LynkOmni tidak menjejak sesiapa, jadi tiada notis kuki. Inilah semua yang disimpan LynkOmni pada peranti anda, dan sebabnya.",
   "ws_ck_map": "Warna peta, jarak dan pilihan suara anda",
   "ws_ck_map_areas": "Kawasan peta yang anda lukis, atau simpan untuk kegunaan tanpa internet",
@@ -1235,10 +1239,6 @@
   "ws_wo_title": "Perkakasan yang berfungsi dengan LynkOmni",
   "ws_wo_used": "Digunakan oleh",
   "ws_year": "{price} setahun",
-  "ws_yearly": "Tahunan",
-  "ws_ck_ad_places": "Tempat yang anda simpan untuk iklan anda",
-  "ws_ck_desk_waiting": "Tempahan yang dibuat di kaunter anda, disimpan pada peranti ini sehingga awan menerimanya",
-  "ws_ck_layout_films": "Bahawa anda sudah menonton filem pendek tentang pelan",
-  "ws_ck_layouts_waiting": "Pelan yang anda buat, disimpan pada peranti ini sehingga awan menerimanya"
+  "ws_yearly": "Tahunan"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Semua halaman dalam satu berkas, untuk alat AI",
   "dc_answer": "Jawaban",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "Panggilan hari ini sudah habis. Mulai lagi pada tengah malam UTC.",
   "dc_x_key_ended": "Kunci sudah berakhir. Buat yang baru.",
   "dc_x_key_stopped": "Kunci dihentikan. Buat yang baru.",
+  "dc_x_maintenance": "Kami sedang mengerjakannya. Yang Anda simpan tidak ada yang hilang.",
   "dc_x_never_changes": "Jenis catatan ini tidak pernah berubah setelah dibuat. Buat catatan baru yang memperbaikinya.",
   "dc_x_never_here": "Ini tidak pernah dilakukan lewat API. Orangnya melakukannya sendiri di LynkOmni.",
   "dc_x_no_consent": "Usaha belum mengizinkan ini. Minta mereka setuju di Aplikasi terhubung.",

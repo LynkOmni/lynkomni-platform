@@ -1,5 +1,12 @@
 # What changed
 
+## 2026-12-29
+
+| New |
+|---|
+| maintenance |
+| OwnTicketMoved |
+
 ## 2026-12-26
 
 | New |

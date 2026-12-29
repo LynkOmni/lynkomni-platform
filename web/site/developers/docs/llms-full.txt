@@ -396,6 +396,7 @@ Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.
 | day_used_up | 429 | The calls of today are used up. They start again at midnight UTC. |
 | key_ended | 401 | The key has ended. Make a new one. |
 | key_stopped | 401 | The key was stopped. Make a new one. |
+| maintenance | 503 | We are working on it. Nothing you saved is lost. |
 | never_changes | 409 | This kind of record never changes once it is made. Make a new one that corrects it. |
 | never_here | 403 | This is never done through an API. The person does it themselves in LynkOmni. |
 | no_consent | 403 | The business has not allowed this. Ask it to say yes under Connected apps. |
@@ -498,6 +499,13 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 ---
 
 # What changed
+
+## 2026-12-29
+
+| New |
+|---|
+| maintenance |
+| OwnTicketMoved |
 
 ## 2026-12-26
 

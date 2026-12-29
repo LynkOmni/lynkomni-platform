@@ -1,0 +1,18 @@
+/* The maintenance page (owner 2026-12-29): one calm centred column, the same in light and dark, at every size. */
+.mt { display: flex; flex-direction: column; align-items: center; gap: 12px; inline-size: 100%; max-inline-size: 560px; margin-inline: auto; padding: 24px 16px 32px; box-sizing: border-box; text-align: center; color: var(--text-primary); }
+.mt-logo { inline-size: 140px; } .mt-logo svg { inline-size: 100%; block-size: auto; display: block; }
+.mt-art { inline-size: min(100%, 300px); block-size: auto; fill: none; }
+.mt-line { stroke: var(--border-subtle); stroke-width: 3; } .mt-dot { fill: var(--bg-surface); stroke: var(--border-strong); stroke-width: 3; } .mt-now { fill: var(--brand-ink); animation: mt-breathe 3.2s ease-in-out infinite; }
+.mt-mid { fill: var(--brand-subtle); } .mt-tool { stroke: var(--brand-ink); stroke-width: 4; stroke-linejoin: round; }
+.mt-ring { transform-origin: 160px 110px; animation: mt-turn 46s linear infinite; }
+@keyframes mt-turn { to { transform: rotate(360deg); } } @keyframes mt-breathe { 50% { opacity: .4; } }
+[data-lite="on"] .mt-ring, [data-lite="on"] .mt-now { animation: none; }
+@media (prefers-reduced-motion: reduce) { .mt-ring, .mt-now { animation: none; } }
+.mt h1 { margin: 0; font: 700 26px/1.25 var(--font-heading); overflow-wrap: anywhere; } .mt h2 { margin: 0 0 6px; font: 700 16px var(--font-heading); }
+.mt p { margin: 0; overflow-wrap: anywhere; } .mt-lead { max-inline-size: 46ch; } .mt-why { font-weight: 600; } .mt-note { color: var(--text-secondary); font-size: 14px; }
+.mt-back { padding: 12px 18px; border-radius: var(--radius-card); background: var(--brand-subtle); } .mt-back strong { display: inline-block; font: 700 22px var(--font-heading); font-variant-numeric: tabular-nums; }
+.mt-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.mt-acts button { min-block-size: 48px; padding: 8px 20px; border-radius: var(--radius-control); font: 600 16px var(--font-body); cursor: pointer; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); }
+.mt-acts button.mt-go { border-color: var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); } .mt-acts button:disabled { opacity: .55; cursor: not-allowed; }
+.mt-told { display: flex; align-items: center; gap: 8px; } .mt-told .ic { flex: none; inline-size: 20px; block-size: 20px; }
+.mt-works { inline-size: 100%; box-sizing: border-box; padding-block-start: 16px; border-block-start: 1px solid var(--border-subtle); text-align: start; } .mt-works ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Duk shafuka a fayil ɗaya, don kayan aikin AI",
   "dc_answer": "Amsa",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "Kiran yau ya ƙare. Za a sake farawa da tsakar dare UTC.",
   "dc_x_key_ended": "Maɓallin ya ƙare. Yi sabo.",
   "dc_x_key_stopped": "An dakatar da maɓallin. Yi sabo.",
+  "dc_x_maintenance": "Muna aiki a kai. Babu abin da ka adana da zai ɓace.",
   "dc_x_never_changes": "Irin wannan rikodi ba ya canzawa bayan an yi shi. Yi sabo da zai gyara shi.",
   "dc_x_never_here": "Ba a taɓa yin wannan ta API ba. Mutumin ne yake yi da kansa a LynkOmni.",
   "dc_x_no_consent": "Kasuwancin bai yarda da wannan ba. Nemi su amince a Manhajojin da aka haɗa.",

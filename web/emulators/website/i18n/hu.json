@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "b24213de37cb349bf84ada293054a73d714a29822a4ea47309142a18ed1fceeb",
+ "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
  "texts": {
   "seo_desc_www-about": "A LynkOmni segít vállalkozása, pénze és élete intézésében, mindezt egyetlen alkalmazásban, online vagy offline. A CruxOmni Group terméke.",
   "seo_desc_www-about-facts": "Az oldal minden számadata a saját nyilvántartásainkból származik. Az oldal szabadon idézhető.",
@@ -309,6 +309,7 @@
   "ws_cb_plan": "Melyik csomag illik hozzám?",
   "ws_cb_plan_text": "Használja a csomagkeresőt az Árak oldalon. Jelölje be, amire szüksége van, és megnevezi a megfelelő csomagokat.",
   "ws_choose": "{tier} választása",
+  "ws_ck_ad_places": "A hirdetéseihez mentett helyek",
   "ws_ck_app_files": "Megőrzi az alkalmazás saját fájljait, hogy gyorsan nyíljon és offline is működjön",
   "ws_ck_books": "A vállalkozása könyvei, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket",
   "ws_ck_choices": "A választásai",
@@ -318,6 +319,7 @@
   "ws_ck_cleared": "Törölt beállítások ezen az eszközön: {n}.",
   "ws_ck_coming": "Ami hamarosan jön, hogy internet nélkül is szóljon",
   "ws_ck_data_meter": "Az e havi mobiladata és a korlátja",
+  "ws_ck_desk_waiting": "Az Ön pultjánál készült foglalások, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket",
   "ws_ck_device_key": "Kulcs, amely elzárja a várakozó válaszait, hogy más ne olvashassa el őket",
   "ws_ck_device_only": "Csak ezen az eszközön",
   "ws_ck_draft": "Megőrzi, amit beírt és még nem küldött el",
@@ -338,6 +340,8 @@
   "ws_ck_kind_optional_about": "Ami nem szükséges és nem a saját választása, az ki van kapcsolva, amíg igent nem mond.",
   "ws_ck_kind_your_choice": "A saját választásai",
   "ws_ck_kind_your_choice_about": "Ezek megjegyzik a választásait, hogy ezen az eszközön ne kelljen újra megtennie őket. A Beállításaim törlése eltávolítja őket.",
+  "ws_ck_layout_films": "Hogy látta-e a rövid filmeket az elrendezésekről",
+  "ws_ck_layouts_waiting": "Az általad készített elrendezések, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket",
   "ws_ck_lead": "A LynkOmni senkit sem követ, ezért nincs sütisáv. Itt van minden, amit a LynkOmni az eszközén tárol, és hogy miért.",
   "ws_ck_map": "Az Ön térképszínei, távolságai és hangválasztása",
   "ws_ck_map_areas": "A térképen megrajzolt vagy internet nélküli használatra mentett területek",
@@ -1235,10 +1239,6 @@
   "ws_wo_title": "A LynkOmni rendszerrel működő eszközök",
   "ws_wo_used": "Ki használja",
   "ws_year": "{price} évente",
-  "ws_yearly": "Éves",
-  "ws_ck_ad_places": "A hirdetéseihez mentett helyek",
-  "ws_ck_desk_waiting": "Az Ön pultjánál készült foglalások, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket",
-  "ws_ck_layout_films": "Hogy látta-e a rövid filmeket az elrendezésekről",
-  "ws_ck_layouts_waiting": "Az általad készített elrendezések, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket"
+  "ws_yearly": "Éves"
  }
 }

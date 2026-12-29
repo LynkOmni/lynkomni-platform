@@ -2,6 +2,7 @@
  *  full price, seats and times, the ticket that opens without internet, My bookings with what is owed back, a late part, price alerts,
  *  a whole trip suggested by LynkAssist and the check of a message. Only drawing and the person's own steps: every rule is in
  *  ts/src/booklive.ts and ts/src/bookfind.ts, and the payment is the host's one pay step. Words bc_ (web/bookcust) and bo_ (web/office). */
+import { copyFieldHtml } from "./copyfield.js";
 import { BOOKFIND } from "./bookfind.generated.js";
 import type { BookCloud } from "./bookcloud.js";
 import { BOOKINGS } from "./bookings.generated.js";
@@ -29,15 +30,15 @@ export interface BcState { giftCode: string; /** What a gift had over: its new c
   place: BcPlace; text: string; most: string; ask: BfAsk; more: boolean; /** The search is open on the results page. */ again: boolean; /** The picked time on the open page. */ pick: BkAsk | null;
   alertAt: string; alertWhy: string; cancelling: boolean; moving: boolean; lateMin: number; parts: BfSvc[]; plan: BfPlan | null; planned: { ids: string[]; until: number } | null;
   msg: string; signs: BfSign[] | null; /** The messages about each booking, drawn by the shared chat part. */ chats: Record<string, { from: "business" | "me"; text: string; t: number; waits?: boolean }[]>; draft: string; warn: string[]; details: string; /** The business whose own page this is, by its handle; its own page costs it no commission. */ shop: string; told: { level: "success" | "info" | "warning"; text: string } | null; notified: Set<string>;
-  /** Where the way starts: "me", "b:" and a booking, or "s:" and a street. */ from: string; mode: "walk" | "car"; sharing: boolean; shareN: number; shares: Record<string, BcShare>; copied: boolean;
+  /** Where the way starts: "me", "b:" and a booking, or "s:" and a street. */ from: string; mode: "walk" | "car"; sharing: boolean; shareN: number; shares: Record<string, BcShare>;
 }
 export interface BcExtra { passes: (b: Bk) => { id: string; name: string; left: number }[]; reviewed: (booking: string) => boolean; usePass: (booking: string, pass: string) => BkRes & { code?: string }; /** gift: the new code for what is over, given once. */ useGift: (booking: string, code: string) => BkRes & { code?: string; rest?: number; gift?: string }; review: (booking: string, stars: number, words: string) => BkRes }
 export interface BcWorld { /** Passes, gifts and reviews on samples (ts/src/bookplus.ts); a real page asks the cloud. */ extra?: BcExtra; /** On a real page: the cloud decides every step on a booking (ts/src/bookcloud.ts). Without it the page works on samples. */ cloud?: { C: BookCloud; did: (r: NonNullable<BcAsked>) => void }; F: LiveFind; me: string; online: boolean; decimals: number; currency: string; /** The person's own ticket codes, kept on their device. */ codes: ReadonlyMap<string, string>; /** Price alerts are in the person's LynkBooking Pass (services/billing.py). */ alerts: boolean; /** Whether a partner's service is switched on where the person is. */ open: (svc: BfSvc) => boolean; map: BcMap | null; /** What else belongs in My bookings, already drawn: the person's flights. */ trips: string; /** The guest's side of a home (ts/src/bookstay.ts), once it has arrived: the prices by the week and month, and what belongs under a ticket. */ stay: { prices: (service: string) => string; under: (id: string) => string; /** What the first host pays of a booking in an equal place. */ covers: (id: string) => number } | null; /** A new code for a link; it travels after the # and only its digest is kept by the cloud. */ linkCode: () => string }
 export interface BcLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; locale: string; money: (n: number, cur?: string) => string; num: (n: number, d?: number) => string; amountHint: string; chat: ChatLook; reg: ChatRegister; /** A business's own logo, or its placeholder. */ logo: (name: string) => string }
 /** What the host does: ask the provider, or write the event of a step the person took. */
-export type BcAsked = { do: "pay"; booking: string } | { do: "copy"; text: string } | { do: "booked" | "cancelled" | "changed" | "came"; booking: string } | null;
+export type BcAsked = { do: "pay"; booking: string } | { do: "booked" | "cancelled" | "changed" | "came"; booking: string } | null;
 
-export const bcStart = (): BcState => ({ place: { at: "home" }, text: "", most: "", giftCode: "", giftNew: null, stars: 5, rateWords: "", ask: { svc: "", date: "", nights: 1, guests: 1, max: null, needs: [], sort: "best" }, more: false, again: false, pick: null, alertAt: "", alertWhy: "", cancelling: false, moving: false, lateMin: 0, parts: ["hotel", "transfer", "tour"], plan: null, planned: null, msg: "", signs: null, chats: {}, draft: "", warn: [], details: "", shop: "", told: null, notified: new Set(), from: "", mode: "walk", sharing: false, shareN: 2, shares: {}, copied: false });
+export const bcStart = (): BcState => ({ place: { at: "home" }, text: "", most: "", giftCode: "", giftNew: null, stars: 5, rateWords: "", ask: { svc: "", date: "", nights: 1, guests: 1, max: null, needs: [], sort: "best" }, more: false, again: false, pick: null, alertAt: "", alertWhy: "", cancelling: false, moving: false, lateMin: 0, parts: ["hotel", "transfer", "tour"], plan: null, planned: null, msg: "", signs: null, chats: {}, draft: "", warn: [], details: "", shop: "", told: null, notified: new Set(), from: "", mode: "walk", sharing: false, shareN: 2, shares: {} });
 export const bcAddress = (S: BcState): string => {
   const p = S.place, path = S.ask.svc ? bfService(S.ask.svc)!.path : "";
   if (p.at === "shop") return `/${p.id}/booking`;
@@ -239,7 +240,7 @@ function shareHtml(S: BcState, w: BcWorld, L: BcLook, b: Bk, x: BcShare): string
   const rows = x.parts.map((p, i) => `<div><dt>${esc(x.kind === "pay_link" ? t("bc_share_one") : i ? t("bc_person", { n: L.num(i + 1) }) : t("bc_you"))}</dt><dd>${esc(m(p.amount))} ${p.ref ? L.chat.chip(ckShown("paid")) : ""}</dd></div>`).join("");
   return `<section class="bc-ask"><h2 class="bc-g">${esc(t(x.kind === "collect" ? "bc_share" : "bc_share_one"))}</h2><dl class="bc-sums">${rows}<div class="bc-total sum"><dt>${esc(t("bc_full_price"))}</dt><dd>${esc(m(b.quote.total))}</dd></div></dl>${x.kind === "collect" ? `<p class="bc-sub">${esc(t("bc_share_paid", { paid: L.num(paid), all: L.num(x.parts.length) }))}</p>` : ""}
     ${mine && !mine.ref ? `<div class="bc-acts">${btn(L, `paynow:${b.id}`, t("bc_pay_part", { amount: m(mine.amount) }), "primary", w.online ? " data-wait" : ` disabled data-why="${esc(t("bc_offline"))}"`)}</div>` : ""}
-    ${st === "paid" ? "" : `<div class="bc-qr">${qrSvg(link, t("bc_share_link"), esc)}</div><p>${esc(t("bc_share_how"))}</p><p class="bc-link" dir="ltr">${esc(link.slice(8))}</p><div class="bc-acts">${btn(L, `copy:${b.id}`, t(S.copied ? "copied" : "crumbs_copy"))}</div>`}
+    ${st === "paid" ? "" : `<div class="bc-qr">${qrSvg(link, t("bc_share_link"), esc)}</div><p>${esc(t("bc_share_how"))}</p>${copyFieldHtml(t, { name: t("bc_share_link"), value: link, shown: link.slice(8) })}`}
     ${noticeHtml(t, { level: "info", text: t("bc_share_until", { time: moment(L, w, b.until ?? x.ends, b.service) }) })}</section>`;
 }
 /** A person's own part, paid. Only the provider's answer, written by the cloud, calls this; the same answer twice changes nothing. */
@@ -333,7 +334,7 @@ function movedTo(S: BcState, w: BcWorld, k: string, v: string): { id: string; as
 }
 /** One step on a booking of a real page: asked of the cloud, and shown only as it answered. */
 async function cloudStep(S: BcState, w: BcWorld, k: string, v: string, L: BcLook): Promise<void> {
-  const { C, did } = w.cloud!, open = (id: string): void => { S.place = { at: "ticket", id }; S.cancelling = S.moving = S.sharing = S.copied = false; }, good = (word: string): void => { S.told = { level: "success", text: L.t(word) }; };
+  const { C, did } = w.cloud!, open = (id: string): void => { S.place = { at: "ticket", id }; S.cancelling = S.moving = S.sharing = false; }, good = (word: string): void => { S.told = { level: "success", text: L.t(word) }; };
   if (k === "pay" || k === "there") {
     const l = S.place.at === "item" ? w.F.listing(S.place.id) : undefined; if (!l || !S.pick) return; const id = await C.hold(l.service, S.pick, S.shop && l.handle === S.shop ? "own_link" : "lynkbooking"); if (!id) { prepick(S, w); return; } open(id);
     if (k === "pay" && w.F.book.get(id)?.quote.total) { did({ do: "pay", booking: id }); return; } v = id; k = "therenow";
@@ -356,7 +357,7 @@ async function cloudStep(S: BcState, w: BcWorld, k: string, v: string, L: BcLook
 /** One step. Returns what the host has to do: ask the payment provider, or write the event. New codes go into `codes`. */
 export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<string, string>, amount: (s: string) => number | null): BcAsked {
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), B = w.F.book; S.told = null;
-  const go = (p: BcPlace): null => { S.place = p; S.giftNew = null; S.giftCode = ""; S.cancelling = S.moving = S.sharing = S.copied = false; return null; };
+  const go = (p: BcPlace): null => { S.place = p; S.giftNew = null; S.giftCode = ""; S.cancelling = S.moving = S.sharing = false; return null; };
   const keep = (id: string, code?: string): void => { if (code) codes.set(id, code); };
   if (w.cloud && BC_CLOUD.includes(k)) { if (w.online && !w.cloud.C.busy) void cloudStep(S, w, k, v, L); return null; }
   if (w.cloud && w.online && ["svc", "say", "seek", "shop"].includes(k)) queueMicrotask(() => void w.cloud!.C.seek(k === "shop" ? "" : S.ask.svc, w.F.listings));
@@ -379,7 +380,6 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
     const who = Array.from({ length: S.shareN }, (_, i) => String(i + 1)), each = S.shareN > 1 ? ckEqualShares(b.quote.total, who) : { 1: b.quote.total }; if (!each) return null;
     S.shares[v] = { kind: S.shareN > 1 ? "collect" : "pay_link", code: w.linkCode(), ends: kept.until!, parts: who.map((x) => ({ who: x, amount: (each as Record<string, number>)[x]!, ref: "" })) }; return null;
   }
-  if (k === "copy" && S.shares[v]) { S.copied = true; return { do: "copy", text: bcShareLink(S.shares[v]!) }; }
   if (k === "back") return go(S.place.at === "map" ? { at: "results" } : S.place.at === "way" ? (S.place.of ? { at: "ticket", id: S.place.of } : { at: "item", id: S.place.id }) : S.place.at === "chat" ? { at: "ticket", id: S.place.id } : S.place.at === "item" ? (S.shop ? { at: "shop", id: S.shop } : { at: "results" }) : S.place.at === "ticket" || S.place.at === "late" ? { at: "mine" } : { at: "home" });
   if (k === "svc") { S.ask = { ...S.ask, svc: bfService(v)?.id ?? "" }; S.again = false; return go({ at: "results" }); }
   if (k === "say") {

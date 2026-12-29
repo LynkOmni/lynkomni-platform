@@ -4,6 +4,7 @@
  *  as the shop's phone and the rider's. Only customer steps show: never an address, a phone number, the rider's identity or a
  *  position; live progress is a share of the trip. "Tell me each step" records how the customer wants to hear (by text message or
  *  in chat), in their language; offline, the page keeps the last known step and says so. */
+import { copyFieldHtml } from "../../../ts/src/copyfield.js";
 import { ownHeadHtml, ownLookVars } from "../../../ts/src/ownhead.js";
 import { setBrandPlaceholders } from "../../../ts/src/avatar.js";
 import { guestCardHtml } from "../../../ts/src/noticemore.js";
@@ -31,7 +32,7 @@ type Stage = "placed" | "preparing" | "ready" | "on_the_way" | "late" | "deliver
 /** A private link (TRACKING UPDATE 72.3; ts/src/tracklinks.ts): who holds it (the buyer, or the person receiving), what they asked
  *  the shop for and its answers. The sample shop takes every request; the real settings and the code live in the cloud. */
 const TAKES = { new_time: true, place: true, pickup: true, cancel: true };
-const L: { role: LinkRole; ended: boolean; asked: { action: string; state: AskState }[]; draft: AskDraft; shared: boolean; here: boolean } = { role: "buyer", ended: false, asked: [], draft: { open: null, place: "", tried: null }, shared: false, here: false };
+const L: { role: LinkRole; ended: boolean; asked: { action: string; state: AskState }[]; draft: AskDraft; shared: boolean; link: string; here: boolean } = { role: "buyer", ended: false, asked: [], draft: { open: null, place: "", tried: null }, shared: false, link: "", here: false };
 const STAGES: readonly Stage[] = ["placed", "preparing", "ready", "on_the_way", "late", "delivered", "failed"];
 const S: PanelState & { stage: Stage; channel: string; ticks: number; last: View | null } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "on_the_way", channel: "", ticks: 0, last: null };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -91,7 +92,7 @@ function page(): string {
     ${S.online ? "" : `<p class="banner" role="status">${icon("ui-offline")}<span>${esc(t("trk_last_known"))}</span></p>`}
     <div class="twait" data-wait-area data-shape="tracker">${v ? trackerHtml(v, look, t(`trk_k_${v.kind}`)) + trackAsksHtml(askOffered(v.kind, v.step, L.role, TAKES, waitingFor()), L.asked, L.draft, askLook()) : `<p class="note">${esc(t("trk_none"))}</p>`}
     <section class="card"><h2>${esc(t("trk_notify"))}</h2>${v && !(v.steps[v.steps.length - 1]?.done) ? guestCardHtml(L.here, t) : ""}${notify}</section>
-    ${L.role === "buyer" ? `<section class="card"><h2>${esc(t("tl_share"))}</h2><p class="note">${esc(t("tl_share_note"))}</p><div class="btns">${L.shared ? `<span class="tl-answer" role="status">${icon("ui-check")}<span>${esc(t("tl_copied"))}</span></span><button data-act="share:stop">${esc(t("tl_stop"))}</button>` : `<button data-act="share:make"${S.online ? "" : " disabled"}>${esc(t("trk_copy"))}</button>`}</div></section>` : ""}</div>
+    ${L.role === "buyer" ? `<section class="card"><h2>${esc(t("tl_share"))}</h2><p class="note">${esc(t("tl_share_note"))}</p><div class="btns">${L.shared ? `${copyFieldHtml(t, { name: t("trk_link"), value: `https://shop.lynkomni.com/track/${L.link}`, shown: `shop.lynkomni.com/track/${L.link}` })}<button data-act="share:stop">${esc(t("tl_stop"))}</button>` : `<button data-act="share:make"${S.online ? "" : " disabled"}>${esc(t("tl_share"))}</button>`}</div></section>` : ""}</div>
     <p class="note">${esc(t("trk_privacy"))}</p>${appShortFooter(C)}</div>`;
 }
 function draw(): void {
@@ -110,8 +111,8 @@ function act(a: string): void {
     else if (v === "place") { if (askChoiceProblem("place", L.draft.place)) L.draft.tried = L.draft.place || " "; else ask("place", L.draft.place); }
     else { const [, , action = "", ...rest] = a.split(":"); ask(action, rest.join(":")); }
   }
-  if (k === "share" && v === "make" && S.online) { L.shared = true; LOG.emit("TrackingLinkMade", { link_id: newId(), kind: "order", record: ORDER, role: "receiver" }, "server"); }
-  if (k === "share" && v === "stop") { L.shared = false; LOG.emit("TrackingLinkStopped", { link_id: newId() }, "server"); }
+  if (k === "share" && v === "make" && S.online) { L.shared = true; L.link = newId(); LOG.emit("TrackingLinkMade", { link_id: L.link, kind: "order", record: ORDER, role: "receiver" }, "server"); }
+  if (k === "share" && v === "stop") { L.shared = false; LOG.emit("TrackingLinkStopped", { link_id: L.link }, "server"); }
   if (a === "nm:guest") { L.here = true; LOG.emit("TrackingSubscribed", { kind: "order", record: ORDER, channel: "push", lang: W.htmlLang() }, "server"); }   // this browser only, for this one order
   if (k === "notify" && (v === "sms" || v === "chat")) {
     S.channel = v;   // the contact itself stays in the PII vault; the cloud records only the way and the language (TrackingSubscribed)

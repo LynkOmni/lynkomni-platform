@@ -435,6 +435,11 @@
    "This is never done through an API.",
    "The person does it themselves in LynkOmni."
   ],
+  "maintenance": [
+   503,
+   "This service is being worked on.",
+   "Try again after the time in Retry-After, with the same Idempotency-Key. Nothing was done."
+  ],
   "our_side": [
    500,
    "Something went wrong on our side.",
