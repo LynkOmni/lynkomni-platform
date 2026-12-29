@@ -53,8 +53,8 @@ class HealthScreens(unittest.TestCase):
     def tearDownClass(cls):
         cls.b.close(); cls.p.stop()
 
-    def page(self, emu):
-        pg = self.b.new_page(viewport={"width": 1280, "height": 1000})
+    def page(self, emu, zone="Africa/Douala"):
+        pg = self.b.new_page(viewport={"width": 1280, "height": 1000}, timezone_id=zone)   # the clinic's country follows the device: never the test machine's own
         self.errors = []
         pg.on("pageerror", lambda e: self.errors.append(str(e)))
         pg.goto("file://" + os.path.join(ROOT, "web", "emulators", "dist", f"lynkomni-{emu}.html"))
@@ -328,6 +328,19 @@ class HealthScreens(unittest.TestCase):
         pg.click('#screen [data-act^="cb_done:"]')
         self.assertIn("Nobody is waiting.", text())
         self.assertEqual(self.errors, [])
+
+    def test_a_press_is_never_lost_when_a_line_of_help_moves_the_page(self):
+        """v0.475.3: a number too short gets its line as the box is left, so everything below moves while the button is down; the press still counts."""
+        pg = self.page("health-clinic", "America/New_York")
+        pg.click('#stateButtons [data-state="waiting"]')
+        self.sign(pg, "ama")
+        pg.locator('#screen .row:has(strong:text-is("Lina")) button').first.click()
+        pg.click('#screen [data-phone="pcTel"] input.lf-in'); pg.keyboard.type("720123456")
+        box = pg.locator('#screen [data-field="pc_yes"]'); box.scroll_into_view_if_needed(); b = box.bounding_box()
+        pg.mouse.move(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2); pg.mouse.down(); pg.wait_for_timeout(60)
+        self.assertGreater(box.bounding_box()["y"], b["y"] + b["height"] / 2, "the line of help came, so the page moved")
+        pg.mouse.up(); until(pg, "() => document.querySelector('#screen [data-field=\"pc_yes\"]').checked", timeout=2000)
+        self.assertFalse(pg.is_checked('#screen [data-field="pc_shared"]')); self.assertEqual(self.errors, [])
 
     def test_a_plan_by_phone_is_written_on_the_tablet_and_heard_on_a_button_phone(self):
         """MED-31 on the screens: sample medicines, and no phone rings."""

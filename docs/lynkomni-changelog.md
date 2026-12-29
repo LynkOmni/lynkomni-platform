@@ -44,6 +44,8 @@ One copy icon instead of Copy buttons.
 ## v0.475.3 (2026-12-29)
 Typing is never cut off by something that arrives.
 - When a message or an update came in while a person was typing, the page drew itself again and the box lost its cursor: the next letters went nowhere. The box now keeps its cursor and its place, on every page.
+- A press is never lost when a line of help appears above and moves the page: the button that was pressed gets it.
+- LynkKiosk opens faster: its helper prepares only the language on the screen, when it is opened.
 - LynkOmni's automatic emails all go from mail.lynkomni.com again; notify.lynkomni.com is gone (owner, 27 December 2026).
 
 ## v0.475.2 (2026-12-29)
