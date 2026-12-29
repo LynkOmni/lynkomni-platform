@@ -78,6 +78,7 @@ export function bkAt(date: string, minute: number, zone: string): number {
 }
 const goodDate = (d: string): boolean => /^\d{4}-\d\d-\d\d$/.test(d) && bkDay(d, 0) === d;
 
+/** What changes about a booking. */ export type BkOther = Partial<BkAsk> & { service?: string };
 export class LiveBooking {
   places: BkPlace[] = []; units: BkUnit[] = []; services: BkService[] = []; sessions: BkSession[] = []; busy: BkBusy[] = []; bookings: Bk[] = []; waits: BkWait[] = [];
   /** Tickets passed on or replaced: their codes stop at once. */
@@ -420,30 +421,35 @@ export class LiveBooking {
     const x = this.session(session); if (!this.may(by, "set_up")) return bkRefuse("not_allowed"); if (!x || x.stopped || x.to <= this.now()) return bkRefuse("state");
     x.stopped = true; const l = this.bookings.filter((b) => b.session === session && ["held", "asked", "confirmed"].includes(b.state)), told = l.filter((b) => b.state !== "held").length; let owed_back = 0; for (const b of l) owed_back += this.cancel(b.id, "business", by).owed_back ?? 0; return { ok: true, told, owed_back };
   }
+  /** The ask with this change, and what it is for: another kind of room, or the same one sold another way, only at the same place; the wish for one very room ends with it. */
+  private other(b: Bk, a: BkOther): [BkAsk, BkService | undefined] {
+    const { service, ...x } = a, old = this.service(b.service)!, v = this.service(service || old.id), ask: BkAsk = { ...b.ask, ...x }; if (!v || v === old) return [ask, v];
+    if (v.way !== "nights" || v.way !== old.way || v.place !== old.place || v.currency !== old.currency) return [ask, undefined]; if (!("prefer" in x)) delete ask.prefer; return [ask, v];
+  }
   /** Another time for the same booking, while cancelling is still free or by the desk. The old place is given up only once the new one is there. */
-  change(id: string, a: Partial<BkAsk>, who: string): BkRes & { more?: number; code?: string } {
+  change(id: string, a: BkOther, who: string): BkRes & { more?: number; code?: string } {
     const b = this.get(id);
     if (!b || b.state !== "confirmed") return bkRefuse(b ? "state" : "no_booking");
     const desk = this.may(who, "desk");
     if (!desk && who !== b.customer) return bkRefuse("not_allowed");
-    const ask = { ...b.ask, ...a }, s = this.service(b.service)!;
+    const [ask, s] = this.other(b, a); if (!s) return bkRefuse("service");
     if (a.adds && Object.keys(a).length === 1) {                     // only more of what is added: the price of the booking itself stays as it was
       const more = this.addsOf(s, ask); if (typeof more === "string") return bkRefuse(more); if (b.from <= this.now() || (b.ask.adds ?? []).some((x) => (a.adds!.find((y) => y.kind === x.kind)?.n ?? 0) < x.n)) return bkRefuse("too_late");
       const was = b.quote.total; b.ask = ask; b.quote = this.withAdds(b.quote, more); b.log.push({ t: this.now(), what: "changed", by: who }); this.owe(b, this.paidIn(b) - this.givenBack(b) - b.quote.total); return { ok: true, id, more: b.quote.total - was };
     }
     if (!desk && this.feeNow(b) > 0) return bkRefuse("too_late");
-    const q = this.quote(b.service, ask);
+    const q = this.quote(s.id, ask);
     if (typeof q === "string") return bkRefuse(q);
     const f = this.fit(s, ask, b.customer, b.id);
     if (typeof f === "string") return bkRefuse(f);
-    const was = b.quote.total; Object.assign(b, { ask, from: f.from, to: f.to, units: f.units, seats: f.seats, session: ask.session ?? null, guests: ask.guests, quote: q, asked: null, coming: false }); this.index(b);
+    const was = b.quote.total; Object.assign(b, { service: s.id, cash: b.cash && s.cash, ask, from: f.from, to: f.to, units: f.units, seats: f.seats, session: ask.session ?? null, guests: ask.guests, quote: q, asked: null, coming: false }); this.index(b);
     b.log.push({ t: this.now(), what: "changed", by: who });
     this.owe(b, this.paidIn(b) - this.givenBack(b) - q.total);
     this.freed();
     return { ok: true, id, more: q.total - was, code: this.ticket(b) };
   }
   /** What the same booking would cost at another time, its own place counted as free; or why it does not work. Nothing changes. */
-  canMove(id: string, a: Partial<BkAsk>): BkQuote | string { const b = this.get(id), s = b && this.service(b.service); if (!b || !s) return "no_booking"; const ask = { ...b.ask, ...a }, q = this.quote(b.service, ask); if (typeof q === "string") return q; const f = this.fit(s, ask, b.customer, b.id); return typeof f === "string" ? f : q; }
+  canMove(id: string, a: BkOther): BkQuote | string { const b = this.get(id); if (!b) return "no_booking"; const [ask, s] = this.other(b, a); if (!s) return "service"; const q = this.quote(s.id, ask); if (typeof q === "string") return q; const f = this.fit(s, ask, b.customer, b.id); return typeof f === "string" ? f : q; }
   noShow(id: string, by: string): BkRes & { fee?: number } {
     const b = this.get(id);
     if (!this.may(by, "desk")) return bkRefuse("not_allowed");

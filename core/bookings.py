@@ -397,24 +397,33 @@ class Bookings:
         x["stopped"] = True; l = [b for b in s.s["bookings"].values() if b["session"] == session and b["state"] in ("held", "asked", "confirmed")]; n = sum(b["state"] != "held" for b in l); owed = sum(s.cancel(b["id"], "business", by)["owed_back"] for b in l)
         return {"ok": True, "told": n, "owed_back": owed}
 
+    def _other(s, b, a):
+        """The ask with this change, and what it is for. `service`: another kind of room, or the same one sold another way, at the same place; the wish for one very room ends with it."""
+        old, x = s.service(b["service"]), {k: y for k, y in a.items() if k != "service"}; v = s.service(a.get("service") or old["id"]); ask = {**b["ask"], **x}
+        if v is not None and v is not old:
+            if v["way"] != "nights" or any(v[k] != old[k] for k in ("way", "place", "currency")): return ask, None
+            if "prefer" not in x: ask.pop("prefer", None)
+        return ask, v
+
     def change(s, i, a, who):
         b = s.get(i)
         if not b or b["state"] != "confirmed": return no("state" if b else "no_booking")
         desk = s.may(who, "desk")
         if not desk and who != b["customer"]: return no("not_allowed")
-        ask, v = {**b["ask"], **a}, s.service(b["service"])
+        ask, v = s._other(b, a)
+        if v is None: return no("service")
         if set(a) == {"adds"}:                                       # only more of what is added: the price of the booking itself stays as it was
             had, more = {x["kind"]: x["n"] for x in b["ask"].get("adds") or []}, s._adds(v, ask)
             if isinstance(more, str): return no(more)
             if b["from"] <= s.now() or any(next((x["n"] for x in a["adds"] if x["kind"] == k), 0) < n for k, n in had.items()): return no("too_late")
             was = b["quote"]["total"]; b["ask"], b["quote"] = ask, s._with(b["quote"], more); s._log(b, "changed", who); s._owe(b, s.paid_in(b) - s.given_back(b) - b["quote"]["total"]); return {"ok": True, "id": i, "more": b["quote"]["total"] - was}
         if not desk and s.fee_now(b) > 0: return no("too_late")
-        q = s.quote(b["service"], ask)
+        q = s.quote(v["id"], ask)
         if isinstance(q, str): return no(q)
         f = s._fit(v, ask, b["customer"], i)
         if isinstance(f, str): return no(f)
         was = b["quote"]["total"]
-        b.update(ask=ask, **{"from": f["from"]}, to=f["to"], units=f["units"], seats=f["seats"], session=ask.get("session") or None, guests=ask["guests"], quote=q, asked=None, coming=False)
+        b.update(service=v["id"], cash=b["cash"] and v["cash"], ask=ask, **{"from": f["from"]}, to=f["to"], units=f["units"], seats=f["seats"], session=ask.get("session") or None, guests=ask["guests"], quote=q, asked=None, coming=False)
         s._index(b); s._log(b, "changed", who); s._owe(b, s.paid_in(b) - s.given_back(b) - q["total"]); s._freed()
         return {"ok": True, "id": i, "more": q["total"] - was, "code": s._ticket(b)}
 
@@ -422,12 +431,13 @@ class Bookings:
         """What the same booking would cost with this change, its own place counted as free; or why it does not work. Nothing changes."""
         b = s.get(i)
         if not b or b["state"] != "confirmed": return "state" if b else "no_booking"
-        ask, v = {**b["ask"], **a}, s.service(b["service"])
+        ask, v = s._other(b, a)
+        if v is None: return "service"
         if set(a) == {"adds"}:
             more = s._adds(v, ask); had = {x["kind"]: x["n"] for x in b["ask"].get("adds") or []}
             return more if isinstance(more, str) else "too_late" if b["from"] <= s.now() or any(next((x["n"] for x in a["adds"] if x["kind"] == k), 0) < n for k, n in had.items()) else s._with(b["quote"], more)
         if not s.may(who, "desk") and s.fee_now(b) > 0: return "too_late"
-        q = s.quote(b["service"], ask)
+        q = s.quote(v["id"], ask)
         if isinstance(q, str): return q
         f = s._fit(v, ask, b["customer"], i); return f if isinstance(f, str) else q
 

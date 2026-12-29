@@ -30,7 +30,7 @@ class BookingOrders:
     def __init__(s, live):
         s.b, s.p = live, live.p; db = s.p.c.store.db
         s.o, s.pages, s.asks, s.kept = Table(db, "bo_orders"), Table(db, "bo_pages"), Table(db, "bo_asks"), Table(db, "bo_saved")
-        s.ops = {"order": s._order, "order_pay": s._pay, "order_book": s._book, "cost": s._cost, "order_cancel": s._cancel, "seen_change": s._change, "add": s._add, "tip": s._tip, "ticket": s._ticket,
+        s.ops = {"order": s._order, "order_pay": s._pay, "order_book": s._book, "cost": s._cost, "order_cancel": s._cancel, "seen_change": s._change, "order_more": s._more, "add": s._add, "tip": s._tip, "ticket": s._ticket,
                  "adds": lambda e, m, who, a: e.set_adds(a["service"], a["adds"], who), "page": s._page, "ask_first": s._ask_first, "answers_first": s._answers, "answer_first": s._answer, "asked_first": s._asked}
 
     # ---- several bookings, one order
@@ -38,11 +38,16 @@ class BookingOrders:
         """The bookings a call is about: a whole order, or a single booking. Only of this person."""
         refs = [a["booking"]] if a.get("booking") else s._of(m, who, a["order"])["refs"]; l = [e.get(s.b._own(e, m, {"booking": r})) for r in refs]
         if any(b["customer"] != who for b in l): raise KeyError("another person's booking")
-        return l
+        return s._still(l)
+
+    @staticmethod
+    def _still(l):
+        """A room that was given up stands in no one's way: the order is what is left of it."""
+        return [b for b in l if b["state"] not in ("released", "cancelled")] or l
 
     def orders_of(s, m, who):
         """The person's own orders here: which bookings belong together, and who paid a part."""
-        return [{"id": k.split("|", 1)[1], "refs": r["refs"], "parts": s.b._parts(m, f"order:{k.split('|', 1)[1]}")} for k, r in s.o.items() if k.startswith(m + "|") and r["who"] == who and "refs" in r]
+        e = s.b.engine(m); return [{"id": k.split("|", 1)[1], "refs": [b["told"]["id"] for b in s._still([e.get(s.b._own(e, m, {"booking": x})) for x in r["refs"]])], "parts": s.b._parts(m, f"order:{k.split('|', 1)[1]}")} for k, r in s.o.items() if k.startswith(m + "|") and r["who"] == who and "refs" in r]
 
     def _of(s, m, who, i):
         r = s.o.get(f"{m}|{i}")
@@ -104,8 +109,8 @@ class BookingOrders:
 
     def _book(s, e, m, who, a):
         """Paid there: all of it is booked now, or nothing."""
-        l = s._mine(e, m, who, a)
-        if any(not e._held(b) for b in l): return B.no("hold_over")
+        l = [b for b in s._mine(e, m, who, a) if b["state"] not in ("confirmed", "asked")]
+        if not l or any(not e._held(b) for b in l): return B.no("hold_over")
         if any(b["quote"]["total"] and (not e.service(b["service"])["cash"] or e.paid_in(b) < (b["quote"]["total"] if b["quote"]["rule"] == "fixed" else b["quote"]["deposit"])) for b in l): return B.no("pay_first")
         out = [s.b._out(e, e.book(b["id"])) for b in l]; return {"ok": True, "bookings": [{"id": x["id"], "state": x["state"], "code": x.get("code")} for x in out]}
 
@@ -125,9 +130,24 @@ class BookingOrders:
 
     def _change(s, e, m, who, a):
         """Another day, time or number for every booking of it; `now`: the new price that was seen. Without it the price is only told."""
-        l, asks = s._mine(e, m, who, a), [s.b._ask({"ask": x}) for x in a["asks"]]
+        l, asks = s._mine(e, m, who, a), [{**s.b._ask({"ask": x}), **({"service": x["service"]} if x.get("service") else {})} for x in a["asks"]]
         if len(l) != len(asks) or any(not x or "adds" in x for x in asks): return B.no("order")
         return s._look(e, m, who, a, l, asks, "move")
+
+    def _more(s, e, m, who, a):
+        """One more booking for an order that is booked, such as another room: its whole price first, then held until it is paid like the rest."""
+        l, x = s._mine(e, m, who, a), a["one"]; v = e.service(x["service"]); q = s.b._price(e, m, who, {"service": x["service"], "ask": x["ask"]})
+        if not q["ok"]: return q
+        if q["why_not"] or v["currency"] != l[0]["quote"]["currency"] or len(l) >= MOST: return B.no(q["why_not"] or "order")
+        if any(b["state"] != "confirmed" for b in l): return B.no("state")
+        was = sum(b["quote"]["total"] for b in l); tell = {"was": was, "now": was + q["quote"]["total"], "ask": q["quote"]["total"]}
+        if a.get("now") is None: return {"ok": True, **tell}
+        if a["now"] != tell["now"]: return B.no("changed", **tell)
+        r = s.b._hold(e, m, who, {"service": x["service"], "ask": x["ask"], "source": "lynkbooking", "key": a.get("key")})
+        if not r["ok"]: return r
+        k, o = f"{m}|{a['order']}", s._of(m, who, a["order"]); pub = list(e.s["bookings"].values())[-1]["told"]["id"]
+        if pub not in o["refs"]: s.o.put(k, {**o, "refs": [*o["refs"], pub]})
+        return {"ok": True, **tell, "held": True}
 
     def _add(s, e, m, who, a):
         """More of what the business sells with it. What was bought before stays."""
@@ -136,7 +156,7 @@ class BookingOrders:
     def _look(s, e, m, who, a, l, asks, what):
         got = [e.can_move(b["id"], x, who) for b, x in zip(l, asks)]; bad = next((g for g in got if isinstance(g, str)), None)
         if bad: return B.no(bad)
-        was, now = sum(b["quote"]["total"] for b in l), sum(g["total"] for g in got); more = [max(0, min(g["total"] - b["quote"]["total"], g["total"] - e.paid_in(b) + e.given_back(b))) if e.paid_in(b) else 0 for b, g in zip(l, got)]; tell = {"was": was, "now": now, "ask": sum(more)}
+        was, now = sum(b["quote"]["total"] for b in l), sum(g["total"] for g in got); more = [max(0, min(g["total"] - b["quote"]["total"], g["total"] - e.paid_in(b) + e.given_back(b))) if e.paid_in(b) else 0 if e.service(x.get("service") or b["service"])["cash"] or not x.get("service") else g["total"] for b, g, x in zip(l, got, asks)]; tell = {"was": was, "now": now, "ask": sum(more)}
         if a.get("now") is None: return {"ok": True, **tell}
         if a["now"] != now: return B.no("changed", **tell)
         if sum(more): return s._link(m, what, a.get("order") or a["booking"], sum(more), min(s.b.t + B.R["hold"]["pay_s"], *(b["from"] for b in l)), who, {"asks": [[b["told"]["id"], x, n] for b, x, n in zip(l, asks, more)]}) | tell
