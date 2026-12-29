@@ -32,10 +32,10 @@ export class HousePart extends MpPart<SpState> {
   private ev(): ShEvent | undefined { return this.shop()?.E.events.get(this.S.id); }
   private o(): ScOrder | undefined { return this.C.orders.get(this.S.id); }
   private word(o: ScOrder): string { return o.tickets.map((t) => t.seat || t.section).join(", "); }
-  /** The orders as the other pages list them. */
-  private sync(): void { this.orders.clear(); for (const o of this.C.orders.values()) this.orders.set(o.id, { id: o.id, svc: o.event.kind, by: { name: this.shop(o.shop)?.name ?? "", handle: this.shop(o.shop)?.handle ?? "" }, title: o.event.name, what: this.word(o), at: o.event.at, total: o.total, paid: o.paid, back: o.owed, back_done: false, until: o.until, codes: o.tickets.flatMap((t) => { const c = this.C.codes.get(t.id); return c && !this.given(o, t.id) ? [{ name: t.seat || t.section, code: c }] : []; }), state: o.state === "off" ? "cancelled" : o.state }); }
+  /** The orders and the passes, as the payment step and the other pages know them. */
+  private sync(): void { this.orders.clear(); for (const p of this.C.passes.values()) this.orders.set(p.id, { id: p.id, svc: p.kind, by: { name: this.shop(p.shop)?.name ?? "", handle: this.shop(p.shop)?.handle ?? "" }, title: p.name, what: p.seat || p.section, at: p.ends, total: p.total, paid: p.paid, back: p.owed, back_done: false, until: p.until, codes: [], state: p.state === "off" ? "cancelled" : p.state }); for (const o of this.C.orders.values()) this.orders.set(o.id, { id: o.id, svc: o.event.kind, by: { name: this.shop(o.shop)?.name ?? "", handle: this.shop(o.shop)?.handle ?? "" }, title: o.event.name, what: this.word(o), at: o.event.at, total: o.total, paid: o.paid, back: o.owed, back_done: false, until: o.until, codes: o.tickets.flatMap((t) => { const c = this.C.codes.get(t.id); return c && !this.given(o, t.id) ? [{ name: t.seat || t.section, code: c }] : []; }), state: o.state === "off" ? "cancelled" : o.state }); }
   private given(o: ScOrder, t: string): boolean { return o.gives.some((g) => g.tickets.includes(t)); }
-  override coming(): MpOrder[] { this.sync(); return super.coming().filter((o) => o.at > this.h.now() - 86400); }
+  override coming(): MpOrder[] { this.sync(); return super.coming().filter((o) => !this.C.passes.has(o.id) && o.at > this.h.now() - 86400); }
 
   // ---- what is on
   private events(): string {
