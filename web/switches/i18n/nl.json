@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Weer openen",
   "sw_agree": "Akkoord",
@@ -42,6 +42,8 @@
   "sw_p_on": "Aan",
   "sw_parts": "Verbonden diensten die een deel missen: {n}. Ze blijven aan.",
   "sw_prepared": "Klaargezet. Een tweede persoon moet het goedkeuren.",
+  "sw_r_pay": "Wachtende betalingen: {n}",
+  "sw_r_way": "Leveringen onderweg: {n}",
   "sw_ready": "Het werkt weer",
   "sw_role": "Uw rol staat dit niet toe. Vraag het de eigenaar.",
   "sw_say_why": "Zeg eerst waarom.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Phinda uvule",
   "sw_agree": "Vuma",
@@ -42,6 +42,8 @@
   "sw_p_on": "Kuvuliwe",
   "sw_parts": "Izinsizakalo ezixhunyiwe ezilahlekelwa ingxenye: {n}. Zihlala zivuliwe.",
   "sw_prepared": "Kulungisiwe. Umuntu wesibili kumele agunyaze.",
+  "sw_r_pay": "Izinkokhelo ezilindile: {n}",
+  "sw_r_way": "Okulethwayo okusendleleni: {n}",
   "sw_ready": "Kubuyile",
   "sw_role": "Indima yakho ayikuvumeli lokhu. Buza umnikazi.",
   "sw_say_why": "Yisho isizathu kuqala.",

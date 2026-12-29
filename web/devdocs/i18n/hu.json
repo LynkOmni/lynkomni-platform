@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Minden oldal egy fájlban, MI-eszközökhöz",
   "dc_answer": "Válasz",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "A saját számítógépén az MI-eszköz maga indítja el ezt a parancsot.",
   "dc_c_batch_rule": "Soronként egy kérés. Előbb a teljes fájlt ellenőrizzük, és semmi sem indul, amíg egy sor hibás.",
   "dc_c_changes": "Módosít",
+  "dc_c_code": "Kód",
   "dc_c_code_language": "Programnyelv",
   "dc_c_copied": "Másolva",
   "dc_c_copy": "Másolás",

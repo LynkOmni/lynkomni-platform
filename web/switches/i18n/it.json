@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Riapri",
   "sw_agree": "Accetta",
@@ -42,6 +42,8 @@
   "sw_p_on": "Attivo",
   "sw_parts": "Servizi collegati che perdono una parte: {n}. Restano attivi.",
   "sw_prepared": "Preparato. Una seconda persona deve approvarlo.",
+  "sw_r_pay": "Pagamenti in attesa: {n}",
+  "sw_r_way": "Consegne in viaggio: {n}",
   "sw_ready": "È di nuovo attivo",
   "sw_role": "Il suo ruolo non lo consente. Chieda al titolare.",
   "sw_say_why": "Dica prima perché.",

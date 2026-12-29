@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Redeschideți",
   "sw_agree": "Acceptă",
@@ -42,6 +42,8 @@
   "sw_p_on": "Pornit",
   "sw_parts": "Servicii conectate care pierd o parte: {n}. Rămân pornite.",
   "sw_prepared": "Pregătit. O a doua persoană trebuie să aprobe.",
+  "sw_r_pay": "Plăți în așteptare: {n}",
+  "sw_r_way": "Livrări pe drum: {n}",
   "sw_ready": "A revenit",
   "sw_role": "Rolul dumneavoastră nu permite asta. Întrebați proprietarul.",
   "sw_say_why": "Spuneți întâi de ce.",

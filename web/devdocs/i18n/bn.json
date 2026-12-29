@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "সব পৃষ্ঠা এক ফাইলে, AI টুলের জন্য",
   "dc_answer": "উত্তর",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "আপনার নিজের কম্পিউটারে AI টুল নিজেই এই কমান্ড চালু করে।",
   "dc_c_batch_rule": "প্রতি লাইনে একটি অনুরোধ। আগে পুরো ফাইল যাচাই হয়, আর কোনো লাইন ভুল থাকলে কিছুই পাঠানো হয় না।",
   "dc_c_changes": "পরিবর্তন করে",
+  "dc_c_code": "কোড",
   "dc_c_code_language": "কোডের ভাষা",
   "dc_c_copied": "কপি হয়েছে",
   "dc_c_copy": "কপি",

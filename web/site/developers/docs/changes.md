@@ -1,5 +1,11 @@
 # What changed
 
+## 2026-12-29
+
+| New |
+|---|
+| maintenance |
+
 ## 2026-12-26
 
 | New |

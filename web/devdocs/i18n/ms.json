@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Semua halaman dalam satu fail, untuk alat AI",
   "dc_answer": "Jawapan",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "Di komputer anda sendiri, alat AI memulakan arahan ini sendiri.",
   "dc_c_batch_rule": "Satu permintaan setiap baris. Seluruh fail disemak dahulu, dan tiada apa dihantar selagi ada baris yang salah.",
   "dc_c_changes": "Membuat perubahan",
+  "dc_c_code": "Kod",
   "dc_c_code_language": "Bahasa kod",
   "dc_c_copied": "Disalin",
   "dc_c_copy": "Salin",
