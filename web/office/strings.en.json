@@ -11939,5 +11939,14 @@
  "cb_ways_map": "Take the ways from LynkMap",
  "cb_ways_look": "LynkMap found these ways. Look at them, change what you know better, then save.",
  "cb_ways_none": "LynkMap knows no road to {places}. Write that way yourself.",
- "cb_ways_all": "Every way between your places is already here."
+ "cb_ways_all": "Every way between your places is already here.",
+ "hm_v_title": "The village's shares",
+ "hm_v_rule": "Nights go to who hosted, meals to who cooked, and a part to the common fund. Each family checks its own share on a basic phone.",
+ "hm_v_night": "Price of a night",
+ "hm_v_meal": "Price of a meal",
+ "hm_v_fund": "Common fund, percent",
+ "hm_v_doubt": "{who} asks you to look at the share of {month} together.",
+ "hm_v_done": "Looked at together",
+ "bo_why_phone": "Write the number with + and the country code.",
+ "hm_v_pot": "Common fund"
 }

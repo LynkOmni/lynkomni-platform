@@ -545,5 +545,13 @@
  "ch_h_pin": "Type your PIN.",
  "ch_h_dial": "Requests from layouts",
  "ch_h_eg_1": "Sample: tables and chairs",
- "ch_h_eg_2": "Sample: a cake"
+ "ch_h_eg_2": "Sample: a cake",
+ "ch_v_month": "{name}, {month}: {nights} nights hosted, {meals} meals cooked.",
+ "ch_v_part": "Your part: {amount}.",
+ "ch_v_all": "All families together: {income}. Common fund: {fund}.",
+ "ch_v_last": "{n}. The month before",
+ "ch_v_wrong": "{n}. This is not right",
+ "ch_v_said": "The village desk was told. They look at it with you.",
+ "ch_v_none": "This number is on no village's list.",
+ "ch_v_dial": "My share of the village"
 }

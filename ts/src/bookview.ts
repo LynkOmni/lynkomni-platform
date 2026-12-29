@@ -425,7 +425,7 @@ export class BookView {
     if (k === "who" && this.c.desk) return false; if (k === "who") { this.who = value; this.note = null; return true; }
     if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }
     if (k.startsWith("pp:")) return this.pp.input(k.slice(3), value);
-    if (this.hp.input(k, value) || this.lp.input(k, value) || this.cv.input(k, value) || this.cb.input(k, value) || this.sv.input(k, value) || this.vt.input(k, value) || this.sy.input(k, value) || this.vm.input(k, value)) return false;
+    if (this.hp.input(k, value) || this.mp.input(k, value) || this.lp.input(k, value) || this.cv.input(k, value) || this.cb.input(k, value) || this.sv.input(k, value) || this.vt.input(k, value) || this.sy.input(k, value) || this.vm.input(k, value)) return false;
     if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["fs", "wm", "ns", "ps", "qs", "sk", "hb", "ow", "oh", "mb", "gh", "lt", "la", "lb", "lw", "zs", "yk", "sk1", "dd", "bl", "cl2", "sy", "sw"].includes(k.slice(2)); }
     return false;
   }

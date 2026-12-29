@@ -206,3 +206,11 @@ test("a guest already there moves at once: the nights slept keep their price, th
   assert.deepEqual([w.B.get(id)!.quote.total, r.owed_back, r.move!.guest_pays, r.host_pays, w.B.get(r.new_id!)!.service, w.L.moves.get(id)!.new_id], [20000, 30000, 30000, 9000, t, r.new_id]);
   assert.equal(w.L.moveNow(id, "d").ok, false); const x = w.book(s, { date: "2027-07-04", nights: 1, guests: 2 }, "h"); assert.equal(w.B.get(x)!.state, "confirmed");   // Flat A is free again
 });
+test("HOM-28 a village of 25 homes: every family checks its own part, and the parts and the fund make the income", () => {
+  const w = make("2026-12-08"), L = w.L, by = "o"; assert.ok(L.setFund({ night: 1433, meal: 377, fund_bp: 1250 }, by).ok); const ids = times(25).map((i) => L.family({ name: `Family ${i}`, phone: `+2507881000${String(i).padStart(2, "0")}` }, by).id!);
+  // a month is written in small pieces: family i hosted i % 6 nights and cooked 3 x (i % 4) meals; one line of another month counts nowhere here
+  ids.forEach((family, i) => { for (let n = 0; n < i % 6; n++) assert.ok(L.worked({ family, day: `2026-12-${String(n + 1).padStart(2, "0")}`, nights: 1, meals: 0 }, by).ok); if (i % 4) assert.ok(L.worked({ family, day: "2026-12-20", nights: 0, meals: 3 * (i % 4) }, by).ok); }); L.worked({ family: ids[5]!, day: "2026-11-30", nights: 9, meals: 9 }, by);
+  const r = L.village("2026-12"); assert.equal(r.families.find((f) => f.family === ids[5])!.amount, 7259, "5 x 14.33 + 3 x 3.77 = 82.96, less an eighth"); assert.equal(r.families.find((f) => f.family === ids[0])!.amount, 0); assert.equal(r.income, r.fund + r.families.reduce((n, f) => n + f.amount, 0));
+  // nights 0..5 four times and one 0: 60; meals 3 x (0+1+2+3) six times and one 0: 108. 60 x 14.33 + 108 x 3.77 = 859.80 + 407.16 = 1 266.96
+  assert.equal(r.income, 126696); assert.equal(L.family({ name: "Two", phone: "+250 788 1000 05" }, by).why, "twice"); assert.equal(L.family({ name: "Bad", phone: "0788 100" }, by).why, "phone");
+});

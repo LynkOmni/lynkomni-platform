@@ -86,6 +86,18 @@ class Records(Base):
         pic = {"print": "a", "t": 1}; c = {"id": "dm9", "booking": b, "amount": 5000, "before": pic, "after": {"print": "b", "t": 2}, "by": "dee", "t": T0, "state": "asked", "settled": None, "taken": 0}; self.good("dee", "claims", "dm9", c); self.t = T0 + 90 * D; P.tick(self.t); self.assertEqual(P.shown(self.m, b)["state"], "held", "a question is still open"); self.ok("cu1", "answer_ask", booking=b, kind="damage", id="dm9", how="yes"); self.assertEqual(P.shown(self.m, b)["state"], "taking")
         P.answer(h, "taken", "bank_2", self.t); self.assertEqual(P.shown(self.m, b), {"amount": 20000, "state": "taken", "taken": 5000}); paid = self.r.all(self.m, "hotel", "paid"); self.assertEqual([(x["amount"], x["ref"]) for x in paid.values()], [(5000, "bank_2")]); self.assertNotIn(b, self.r.all(self.m, "homes", "deposits"))
 
+    def test_a_family_checks_its_share_by_basic_phone_and_never_hears_of_another(self):
+        from core import channels as C, village as W
+        for i, (n, ph) in enumerate((("Uwase", "+250788000001"), ("Mutoni", "+250788000002"))): self.good("max", "families", f"vf{i}", {"name": n, "phone": ph}, app="homes")
+        self.assertEqual(self.why("dee", "fund", "village", {"night": 1, "meal": 1, "fund_bp": 0}, app="homes"), "not_allowed"); self.good("max", "fund", "village", {"night": 1433, "meal": 377, "fund_bp": 1250}, app="homes")
+        for i, (f, d, n, k) in enumerate((("vf0", "2026-12-02", 5, 0), ("vf0", "2026-12-05", 0, 3), ("vf1", "2026-12-05", 2, 2), ("vf0", "2026-11-30", 1, 0))): self.good("dee", "works", f"vw{i}", {"id": f"vw{i}", "family": f, "day": d, "nights": n, "meals": k}, app="homes")
+        V = self.p.village; x = V.look(self.m, "+250 788 000 001", self.t); self.assertIsNone(V.look(self.m, "+250788000009", self.t)); self.assertIsNone(V.look(self.m, "", self.t)); self.assertNotIn("Mutoni", json.dumps(x))
+        # Uwase 82.96 less an eighth is 72.59; Mutoni 2 x 14.33 + 2 x 3.77 = 36.20, less an eighth 31.67; the fund has the rest of 119.16
+        self.assertEqual(x["months"][0], {"month": "2026-12", "income": 11916, "fund": 11916 - 7259 - 3167, "nights": 5, "meals": 3, "amount": 7259}); self.assertEqual((x["months"][1]["month"], x["months"][1]["amount"]), ("2026-11", 1253))
+        self.assertEqual(sum(f["amount"] for f in W.month({"a": {}}, [], None, "2026-12")["families"]), 0); st, ends, act = C.share_step(C.share_start(), "2", x); self.assertEqual((ends, act), (True, {"doubt": 0}))
+        [self.assertTrue(V.doubt(self.m, "+250788000001", "2026-12", self.t)["ok"]) for _ in "ab"]; self.assertFalse(V.doubt(self.m, "+250788000001", "2020-01", self.t)["ok"]); q = self.r.all(self.m, "homes", "doubts"); self.assertEqual(len(q), 1); (k, d), = q.items(); v = self.r.t.get(f"{self.m}|homes|doubts|{k}")["v"]
+        self.assertEqual(self.why("dee", "doubts", k, {**d, "state": "settled", "by": "max"}, v, app="homes"), "not_allowed", "only in one's own name"); self.good("dee", "doubts", k, {**d, "state": "settled", "by": "dee"}, v, app="homes")
+
     def test_who_cleans_sees_the_rooms_and_never_a_bill(self):
         b = self.booked(); self.good("dee", "items", "k1", self.item("k1", b)); self.good("dee", "rooms", self.rooms[0], {"unit": self.rooms[0], "state": "dirty", "by": "dee", "t": 1})
         self.assertEqual([r["c"] for r in self.r.call("cleo", self.m, "read", {"app": "hotel"}, self.t)["rows"]], ["rooms"]); self.assertEqual(self.why("cleo", "items", "k2", self.item("k2", b)), "not_allowed")

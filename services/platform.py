@@ -210,6 +210,8 @@ class Platform(_Base):
         s.flow.on_tick.append(lambda kind, subjects, now: (s.lines.tick(now), s.rentals.tick(now), s.rides.tick(now), s.shows.tick(now), s.desk_records.tick(now)) and [])   # places nobody paid for are free again, and a pass is earned trip by trip
         from services.desk_records import DeskRecords
         s.desk_records = DeskRecords(s)                        # what the desks of a hotel or a host keep together beside the bookings (section 8)
+        from services.village import Village
+        s.village = Village(s)                                # a family of a village checks its share on a basic phone (section 8, HOM-28)
         from services.deposits import Deposits
         s.deposits = Deposits(s)                              # deposits the payment partner keeps free on a customer's card (section 8)
         s.flow.on_tick.append(lambda kind, subjects, now: s.deposits.tick(now) and [])

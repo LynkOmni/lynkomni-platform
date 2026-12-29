@@ -7698,6 +7698,623 @@
    ]
   ]
  },
+ "share": {
+  "ctx": {
+   "name": "Uwase",
+   "months": [
+    {
+     "month": "December",
+     "nights": 5,
+     "meals": 3,
+     "amount": "$72.59",
+     "income": "$900.00",
+     "fund": "$112.55"
+    },
+    {
+     "month": "November",
+     "nights": 0,
+     "meals": 0,
+     "amount": "$0.00",
+     "income": "$410.00",
+     "fund": "$51.25"
+    }
+   ]
+  },
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_v_month",
+       {
+        "name": "Uwase",
+        "month": "December",
+        "nights": 5,
+        "meals": 3
+       }
+      ],
+      [
+       "ch_v_part",
+       {
+        "amount": "$72.59"
+       }
+      ],
+      [
+       "ch_v_all",
+       {
+        "income": "$900.00",
+        "fund": "$112.55"
+       }
+      ],
+      [
+       "ch_v_last",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_v_wrong",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "ch_v_month",
+       {
+        "name": "Uwase",
+        "month": "December",
+        "nights": 5,
+        "meals": 3
+       }
+      ],
+      [
+       "ch_v_part",
+       {
+        "amount": "$72.59"
+       }
+      ],
+      [
+       "ch_v_all",
+       {
+        "income": "$900.00",
+        "fund": "$112.55"
+       }
+      ],
+      [
+       "ch_v_last",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_v_wrong",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_v_month",
+       {
+        "name": "Uwase",
+        "month": "November",
+        "nights": 0,
+        "meals": 0
+       }
+      ],
+      [
+       "ch_v_part",
+       {
+        "amount": "$0.00"
+       }
+      ],
+      [
+       "ch_v_all",
+       {
+        "income": "$410.00",
+        "fund": "$51.25"
+       }
+      ],
+      [
+       "ch_v_wrong",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_v_month",
+       {
+        "name": "Uwase",
+        "month": "November",
+        "nights": 0,
+        "meals": 0
+       }
+      ],
+      [
+       "ch_v_part",
+       {
+        "amount": "$0.00"
+       }
+      ],
+      [
+       "ch_v_all",
+       {
+        "income": "$410.00",
+        "fund": "$51.25"
+       }
+      ],
+      [
+       "ch_v_wrong",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_v_month",
+       {
+        "name": "Uwase",
+        "month": "December",
+        "nights": 5,
+        "meals": 3
+       }
+      ],
+      [
+       "ch_v_part",
+       {
+        "amount": "$72.59"
+       }
+      ],
+      [
+       "ch_v_all",
+       {
+        "income": "$900.00",
+        "fund": "$112.55"
+       }
+      ],
+      [
+       "ch_v_last",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_v_wrong",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_v_month",
+       {
+        "name": "Uwase",
+        "month": "December",
+        "nights": 5,
+        "meals": 3
+       }
+      ],
+      [
+       "ch_v_part",
+       {
+        "amount": "$72.59"
+       }
+      ],
+      [
+       "ch_v_all",
+       {
+        "income": "$900.00",
+        "fund": "$112.55"
+       }
+      ],
+      [
+       "ch_v_last",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_v_wrong",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_v_month",
+       {
+        "name": "Uwase",
+        "month": "November",
+        "nights": 0,
+        "meals": 0
+       }
+      ],
+      [
+       "ch_v_part",
+       {
+        "amount": "$0.00"
+       }
+      ],
+      [
+       "ch_v_all",
+       {
+        "income": "$410.00",
+        "fund": "$51.25"
+       }
+      ],
+      [
+       "ch_v_wrong",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "ch_v_month",
+       {
+        "name": "Uwase",
+        "month": "December",
+        "nights": 5,
+        "meals": 3
+       }
+      ],
+      [
+       "ch_v_part",
+       {
+        "amount": "$72.59"
+       }
+      ],
+      [
+       "ch_v_all",
+       {
+        "income": "$900.00",
+        "fund": "$112.55"
+       }
+      ],
+      [
+       "ch_v_last",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_v_wrong",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_v_said",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "doubt": 0
+     }
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_v_said",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_v_month",
+       {
+        "name": "Uwase",
+        "month": "December",
+        "nights": 5,
+        "meals": 3
+       }
+      ],
+      [
+       "ch_v_part",
+       {
+        "amount": "$72.59"
+       }
+      ],
+      [
+       "ch_v_all",
+       {
+        "income": "$900.00",
+        "fund": "$112.55"
+       }
+      ],
+      [
+       "ch_v_last",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_v_wrong",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_v_said",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "doubt": 0
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_v_month",
+       {
+        "name": "Uwase",
+        "month": "December",
+        "nights": 5,
+        "meals": 3
+       }
+      ],
+      [
+       "ch_v_part",
+       {
+        "amount": "$72.59"
+       }
+      ],
+      [
+       "ch_v_all",
+       {
+        "income": "$900.00",
+        "fund": "$112.55"
+       }
+      ],
+      [
+       "ch_v_last",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_v_wrong",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_v_month",
+       {
+        "name": "Uwase",
+        "month": "November",
+        "nights": 0,
+        "meals": 0
+       }
+      ],
+      [
+       "ch_v_part",
+       {
+        "amount": "$0.00"
+       }
+      ],
+      [
+       "ch_v_all",
+       {
+        "income": "$410.00",
+        "fund": "$51.25"
+       }
+      ],
+      [
+       "ch_v_wrong",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_v_said",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "doubt": 1
+     }
+    }
+   ]
+  ],
+  "empty": [
+   [
+    "ch_v_none",
+    {}
+   ]
+  ]
+ },
  "main_menu": "00",
  "heard": [
   {

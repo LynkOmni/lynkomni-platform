@@ -90,3 +90,7 @@ test("a seller's requests from layouts run the reference's sessions step by step
   const { hpStart, hpPage, hpStep } = await import("../src/hirephone.js"), B = V.hire, ctx = { ...B.ctx, pin_ok: (t: string) => t === B.pin }; assert.deepEqual(hpPage(hpStart(), { requests: [] }), B.empty);
   for (const steps of B.sessions) { let st = hpStart(); assert.deepEqual(hpPage(st, ctx), steps[0].page); for (const x of steps.slice(1)) { const [next, ends, action] = hpStep(st, x.input, ctx); st = next; assert.deepEqual([hpPage(st, ctx), ends, action], [x.page, x.ends, x.action], x.input); } }
 });
+test("a village's share on a basic phone: the page and the cloud read out the same (core/channels.py share menu)", async () => {
+  const { vpPage, vpStart, vpStep } = await import("../src/sharephone.js"), B = V.share; assert.deepEqual(vpPage(vpStart(), { name: "", months: [] }), B.empty);
+  for (const s of B.sessions) { let st = vpStart(); assert.deepEqual(vpPage(st, B.ctx), s[0].page); for (const x of s.slice(1)) { const [n, ends, act] = vpStep(st, x.input, B.ctx); st = n; assert.deepEqual([vpPage(st, B.ctx), ends, act], [x.page, x.ends, x.action]); } }
+});

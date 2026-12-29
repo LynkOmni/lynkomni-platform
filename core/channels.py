@@ -408,6 +408,36 @@ def hire_step(state, text, ctx):
     return s, True, None
 
 
+# ---- a village's shares for a family with a basic phone (section 8, task HOM-28): its own nights, meals and part, and the whole to check it by. The number that calls is the family;
+# no other family is ever named. "This is not right" is written by the cloud as a question for the desk.
+def share_start():
+    return {"screen": "month", "i": 0}
+
+
+def share_page(state, ctx):
+    """ctx: name, months [{month, nights, meals, amount, income, fund}], already written for the person; no months when the number is on no list."""
+    s = state["screen"]
+    if not ctx.get("months"): return [("ch_v_none", {})]
+    if s == "said": return [("ch_v_said", {})]
+    if s == "bye": return [("ch_bye", {})]
+    x = ctx["months"][state["i"]]
+    return [("ch_v_month", {"name": ctx["name"], "month": x["month"], "nights": x["nights"], "meals": x["meals"]}), ("ch_v_part", {"amount": x["amount"]}), ("ch_v_all", {"income": x["income"], "fund": x["fund"]})] \
+        + ([("ch_v_last", {"n": 1})] if state["i"] == 0 and len(ctx["months"]) > 1 else []) + [("ch_v_wrong", {"n": 2}), ("ch_back" if state["i"] else "ch_end", {"n": 0})] + ([("ch_main_menu", {"n": MAIN_MENU})] if state["i"] else [])
+
+
+def share_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None); the action {"doubt": which month} goes to the cloud."""
+    s, t = dict(state), (text or "").strip()
+    if not ctx.get("months") or s["screen"] != "month": return s, True, None
+    if t == MAIN_MENU: return share_start(), False, None
+    if t == "0":
+        if s["i"]: return share_start(), False, None
+        s["screen"] = "bye"; return s, True, None
+    if t == "1" and s["i"] == 0 and len(ctx["months"]) > 1: s["i"] = 1; return s, False, None
+    if t == "2": s["screen"] = "said"; return s, True, {"doubt": s["i"]}
+    return s, False, None
+
+
 def render(lines, words):
     """English (or any language) text of a page; words maps keys to templates with {name} values."""
     out = []
