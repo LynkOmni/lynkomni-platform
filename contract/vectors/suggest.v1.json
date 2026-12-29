@@ -10999,7 +10999,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -11062,6 +11064,14 @@
      "journey": null
     },
     {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "survey-chat",
      "from": "lynkchat",
      "to": "lynksurvey",
@@ -11117,7 +11127,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -11180,6 +11192,14 @@
      "journey": null
     },
     {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "survey-chat",
      "from": "lynkchat",
      "to": "lynksurvey",
@@ -11235,7 +11255,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -11353,7 +11375,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -11403,6 +11427,14 @@
      "link": "motion-chat",
      "from": "lynkchat",
      "to": "lynktrace",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
      "value": 4,
      "in_plan": false,
      "journey": null
@@ -11463,7 +11495,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -11521,6 +11555,14 @@
      "link": "motion-chat",
      "from": "lynkchat",
      "to": "lynktrace",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
      "value": 4,
      "in_plan": false,
      "journey": null
@@ -11593,6 +11635,14 @@
      "link": "queue-chat",
      "from": "lynkchat",
      "to": "lynkqueue",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkchat",
+     "to": "lynkschool",
      "value": 1,
      "in_plan": false,
      "journey": null
@@ -11645,7 +11695,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -11703,6 +11755,14 @@
      "link": "motion-chat",
      "from": "lynkchat",
      "to": "lynktrace",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
      "value": 4,
      "in_plan": false,
      "journey": null
@@ -11811,7 +11871,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -11946,6 +12008,14 @@
      "journey": null
     },
     {
+     "link": "school-chat",
+     "from": "lynkchat",
+     "to": "lynkschool",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "inv-chat",
      "from": "lynkchat",
      "to": "lynkinv",
@@ -11977,7 +12047,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -12032,6 +12104,14 @@
      "journey": null
     },
     {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "survey-chat",
      "from": "lynkchat",
      "to": "lynksurvey",
@@ -12135,19 +12215,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "after_save",
    "kind": null,
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -12187,6 +12269,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -12255,19 +12345,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "after_save",
    "kind": "business",
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -12307,6 +12399,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -12375,23 +12475,17 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "after_save",
    "kind": "school",
    "out": [
     {
-     "link": "supportdesk-chat",
-     "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "chat-map",
      "from": "lynkchat",
      "to": "lynkmap",
@@ -12427,6 +12521,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -12495,19 +12597,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "after_save",
    "kind": "household",
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -12539,6 +12643,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -12607,19 +12719,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "first_open",
    "kind": null,
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -12659,6 +12773,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -12739,6 +12861,14 @@
      "link": "queue-chat",
      "from": "lynkchat",
      "to": "lynkqueue",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkchat",
+     "to": "lynkschool",
      "value": 1,
      "in_plan": false,
      "journey": null
@@ -12791,19 +12921,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "first_open",
    "kind": "business",
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -12843,6 +12975,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -12959,22 +13099,16 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "first_open",
    "kind": "school",
    "out": [
-    {
-     "link": "supportdesk-chat",
-     "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
     {
      "link": "chat-map",
      "from": "lynkchat",
@@ -13011,6 +13145,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -13091,6 +13233,14 @@
      "link": "queue-chat",
      "from": "lynkchat",
      "to": "lynkqueue",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkchat",
+     "to": "lynkschool",
      "value": 1,
      "in_plan": false,
      "journey": null
@@ -13127,19 +13277,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "first_open",
    "kind": "household",
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -13171,6 +13323,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -13289,7 +13449,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -13352,6 +13514,14 @@
      "journey": null
     },
     {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "survey-chat",
      "from": "lynkchat",
      "to": "lynksurvey",
@@ -13409,7 +13579,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -13472,6 +13644,14 @@
      "journey": null
     },
     {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "survey-chat",
      "from": "lynkchat",
      "to": "lynksurvey",
@@ -13529,7 +13709,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -13649,7 +13831,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -13699,6 +13883,14 @@
      "link": "motion-chat",
      "from": "lynkchat",
      "to": "lynktrace",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
      "value": 4,
      "in_plan": false,
      "journey": null
@@ -13761,7 +13953,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -13819,6 +14013,14 @@
      "link": "motion-chat",
      "from": "lynkchat",
      "to": "lynktrace",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
      "value": 4,
      "in_plan": false,
      "journey": null
@@ -13891,6 +14093,14 @@
      "link": "queue-chat",
      "from": "lynkchat",
      "to": "lynkqueue",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkchat",
+     "to": "lynkschool",
      "value": 1,
      "in_plan": false,
      "journey": null
@@ -13937,7 +14147,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -13995,6 +14207,14 @@
      "link": "motion-chat",
      "from": "lynkchat",
      "to": "lynktrace",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
      "value": 4,
      "in_plan": false,
      "journey": null
@@ -14097,7 +14317,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -14230,6 +14452,14 @@
      "value": 1,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkchat",
+     "to": "lynkschool",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -14257,7 +14487,9 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -14312,6 +14544,14 @@
      "journey": null
     },
     {
+     "link": "property-chat",
+     "from": "lynkchat",
+     "to": "lynkproperty",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "survey-chat",
      "from": "lynkchat",
      "to": "lynksurvey",
@@ -14409,19 +14649,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "after_save",
    "kind": null,
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -14461,6 +14703,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -14531,19 +14781,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "after_save",
    "kind": "business",
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -14583,6 +14835,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -14653,23 +14913,17 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "after_save",
    "kind": "school",
    "out": [
     {
-     "link": "supportdesk-chat",
-     "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "chat-map",
      "from": "lynkchat",
      "to": "lynkmap",
@@ -14705,6 +14959,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -14775,19 +15037,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "after_save",
    "kind": "household",
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -14819,6 +15083,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -14889,19 +15161,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "first_open",
    "kind": null,
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -14941,6 +15215,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -15021,6 +15303,14 @@
      "link": "queue-chat",
      "from": "lynkchat",
      "to": "lynkqueue",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkchat",
+     "to": "lynkschool",
      "value": 1,
      "in_plan": false,
      "journey": null
@@ -15067,19 +15357,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "first_open",
    "kind": "business",
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -15119,6 +15411,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -15229,23 +15529,17 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "first_open",
    "kind": "school",
    "out": [
     {
-     "link": "supportdesk-chat",
-     "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "chat-map",
      "from": "lynkchat",
      "to": "lynkmap",
@@ -15281,6 +15575,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -15364,6 +15666,14 @@
      "value": 1,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkchat",
+     "to": "lynkschool",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -15391,19 +15701,21 @@
     "check-chat": 3,
     "chat-map": 6,
     "sentry-chat": 2,
-    "supportdesk-chat": 5
+    "supportdesk-chat": 5,
+    "school-chat": 1,
+    "property-chat": 4
    },
    "in_plan": [
-    "lynksupport"
+    "lynkproperty"
    ],
    "moment": "first_open",
    "kind": "household",
    "out": [
     {
-     "link": "supportdesk-chat",
+     "link": "property-chat",
      "from": "lynkchat",
-     "to": "lynksupport",
-     "value": 5,
+     "to": "lynkproperty",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -15435,6 +15747,14 @@
      "link": "pos-chat",
      "from": "lynkchat",
      "to": "lynkpos",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "supportdesk-chat",
+     "from": "lynkchat",
+     "to": "lynksupport",
      "value": 5,
      "in_plan": false,
      "journey": null
@@ -56713,7 +57033,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -56736,6 +57058,14 @@
      "journey": null
     },
     {
+     "link": "property-vote",
+     "from": "lynkproperty",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "property-inv",
      "from": "lynkproperty",
      "to": "lynkinv",
@@ -56753,7 +57083,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -56776,6 +57108,14 @@
      "journey": null
     },
     {
+     "link": "property-vote",
+     "from": "lynkproperty",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "property-inv",
      "from": "lynkproperty",
      "to": "lynkinv",
@@ -56793,7 +57133,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -56816,6 +57158,14 @@
      "journey": null
     },
     {
+     "link": "property-vote",
+     "from": "lynkproperty",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "property-inv",
      "from": "lynkproperty",
      "to": "lynkinv",
@@ -56833,7 +57183,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -56873,7 +57225,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -56896,6 +57250,14 @@
      "journey": null
     },
     {
+     "link": "property-vote",
+     "from": "lynkproperty",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "property-inv",
      "from": "lynkproperty",
      "to": "lynkinv",
@@ -56908,6 +57270,14 @@
      "from": "lynkproperty",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     },
@@ -56929,7 +57299,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -56952,6 +57324,14 @@
      "journey": null
     },
     {
+     "link": "property-vote",
+     "from": "lynkproperty",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "property-inv",
      "from": "lynkproperty",
      "to": "lynkinv",
@@ -56966,6 +57346,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -56977,7 +57365,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -57000,6 +57390,14 @@
      "journey": null
     },
     {
+     "link": "property-vote",
+     "from": "lynkproperty",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "property-inv",
      "from": "lynkproperty",
      "to": "lynkinv",
@@ -57014,6 +57412,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -57025,7 +57431,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -57062,6 +57470,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -57073,19 +57489,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": null,
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -57096,6 +57514,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57115,19 +57541,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "business",
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -57138,6 +57566,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57157,19 +57593,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "school",
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -57180,6 +57618,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57199,29 +57645,31 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "household",
    "out": [
     {
-     "link": "property-map",
-     "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "property-files",
      "from": "lynkproperty",
      "to": "lynkfiles",
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57241,19 +57689,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": null,
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -57264,6 +57714,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57278,6 +57736,14 @@
      "from": "lynkproperty",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     },
@@ -57299,19 +57765,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "business",
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -57322,6 +57790,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57336,6 +57812,14 @@
      "from": "lynkproperty",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -57349,19 +57833,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "school",
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -57372,6 +57858,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57386,6 +57880,14 @@
      "from": "lynkproperty",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -57399,22 +57901,16 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "household",
    "out": [
-    {
-     "link": "property-map",
-     "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
     {
      "link": "property-files",
      "from": "lynkproperty",
@@ -57422,6 +57918,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57438,6 +57942,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -57451,7 +57963,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -57474,6 +57988,14 @@
      "journey": null
     },
     {
+     "link": "property-vote",
+     "from": "lynkproperty",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "property-inv",
      "from": "lynkproperty",
      "to": "lynkinv",
@@ -57493,7 +58015,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -57516,44 +58040,10 @@
      "journey": null
     },
     {
-     "link": "property-inv",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": "lease_to_rent"
-    }
-   ]
-  },
-  {
-   "service": "lynkproperty",
-   "on": [
-    "lynkbooking"
-   ],
-   "counts": {
-    "property-booking": 0,
-    "property-inv": 3,
-    "property-files": 6,
-    "check-property": 2,
-    "property-map": 5
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": "school",
-   "out": [
-    {
-     "link": "property-files",
-     "from": "lynkproperty",
-     "to": "lynkfiles",
-     "value": 6,
-     "in_plan": false,
-     "journey": "lease_to_rent"
-    },
-    {
-     "link": "property-map",
-     "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -57577,7 +58067,61 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": "school",
+   "out": [
+    {
+     "link": "property-files",
+     "from": "lynkproperty",
+     "to": "lynkfiles",
+     "value": 6,
+     "in_plan": false,
+     "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-vote",
+     "from": "lynkproperty",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-inv",
+     "from": "lynkproperty",
+     "to": "lynkinv",
+     "value": 3,
+     "in_plan": false,
+     "journey": "lease_to_rent"
+    }
+   ]
+  },
+  {
+   "service": "lynkproperty",
+   "on": [
+    "lynkbooking"
+   ],
+   "counts": {
+    "property-booking": 0,
+    "property-inv": 3,
+    "property-files": 6,
+    "check-property": 2,
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -57619,7 +58163,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -57642,6 +58188,14 @@
      "journey": null
     },
     {
+     "link": "property-vote",
+     "from": "lynkproperty",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "property-inv",
      "from": "lynkproperty",
      "to": "lynkinv",
@@ -57654,6 +58208,14 @@
      "from": "lynkproperty",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -57669,7 +58231,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -57692,6 +58256,14 @@
      "journey": null
     },
     {
+     "link": "property-vote",
+     "from": "lynkproperty",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "property-inv",
      "from": "lynkproperty",
      "to": "lynkinv",
@@ -57704,6 +58276,14 @@
      "from": "lynkproperty",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -57719,7 +58299,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -57742,6 +58324,14 @@
      "journey": null
     },
     {
+     "link": "property-vote",
+     "from": "lynkproperty",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "property-inv",
      "from": "lynkproperty",
      "to": "lynkinv",
@@ -57754,6 +58344,14 @@
      "from": "lynkproperty",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -57769,7 +58367,9 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -57806,6 +58406,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -57819,19 +58427,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": null,
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -57842,6 +58452,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57863,19 +58481,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "business",
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -57886,6 +58506,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57907,19 +58535,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "school",
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -57930,6 +58560,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57951,29 +58589,31 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "household",
    "out": [
     {
-     "link": "property-map",
-     "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "property-files",
      "from": "lynkproperty",
      "to": "lynkfiles",
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -57995,19 +58635,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": null,
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -58018,6 +58660,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -58034,6 +58684,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -58047,19 +58705,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "business",
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -58070,6 +58730,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -58086,6 +58754,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -58099,19 +58775,21 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "school",
    "out": [
     {
-     "link": "property-map",
+     "link": "property-vote",
      "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -58122,6 +58800,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -58136,6 +58822,14 @@
      "from": "lynkproperty",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -58151,22 +58845,16 @@
     "property-inv": 3,
     "property-files": 6,
     "check-property": 2,
-    "property-map": 5
+    "property-map": 5,
+    "property-chat": 1,
+    "property-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "household",
    "out": [
-    {
-     "link": "property-map",
-     "from": "lynkproperty",
-     "to": "lynkmap",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
     {
      "link": "property-files",
      "from": "lynkproperty",
@@ -58174,6 +58862,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "lease_to_rent"
+    },
+    {
+     "link": "property-map",
+     "from": "lynkproperty",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "property-inv",
@@ -58188,6 +58884,14 @@
      "from": "lynkproperty",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-chat",
+     "from": "lynkproperty",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -60441,7 +61145,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -60464,6 +61170,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkschool",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "school-inv",
      "from": "lynkschool",
      "to": "lynkinv",
@@ -60481,7 +61195,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -60504,6 +61220,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkschool",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "school-inv",
      "from": "lynkschool",
      "to": "lynkinv",
@@ -60521,7 +61245,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -60544,6 +61270,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkschool",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "school-inv",
      "from": "lynkschool",
      "to": "lynkinv",
@@ -60561,7 +61295,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -60601,7 +61337,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -60624,6 +61362,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkschool",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "school-inv",
      "from": "lynkschool",
      "to": "lynkinv",
@@ -60636,6 +61382,14 @@
      "from": "lynkschool",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     },
@@ -60657,7 +61411,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -60680,6 +61436,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkschool",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "school-inv",
      "from": "lynkschool",
      "to": "lynkinv",
@@ -60694,6 +61458,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -60705,7 +61477,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -60728,6 +61502,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkschool",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "school-inv",
      "from": "lynkschool",
      "to": "lynkinv",
@@ -60742,6 +61524,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -60753,7 +61543,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -60790,6 +61582,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -60801,19 +61601,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": null,
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -60824,6 +61626,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -60843,19 +61653,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "business",
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -60866,6 +61678,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -60885,19 +61705,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "school",
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -60908,6 +61730,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -60927,29 +61757,31 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "household",
    "out": [
     {
-     "link": "school-map",
-     "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "school-attend",
      "from": "lynkschool",
      "to": "lynkattend",
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -60969,19 +61801,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": null,
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -60992,6 +61826,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61006,6 +61848,14 @@
      "from": "lynkschool",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     },
@@ -61027,19 +61877,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "business",
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -61050,6 +61902,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61064,6 +61924,14 @@
      "from": "lynkschool",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -61077,19 +61945,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "school",
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -61100,6 +61970,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61114,6 +61992,14 @@
      "from": "lynkschool",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -61127,22 +62013,16 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "household",
    "out": [
-    {
-     "link": "school-map",
-     "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
     {
      "link": "school-attend",
      "from": "lynkschool",
@@ -61150,6 +62030,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61166,6 +62054,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -61179,7 +62075,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -61202,6 +62100,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkschool",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "school-inv",
      "from": "lynkschool",
      "to": "lynkinv",
@@ -61221,7 +62127,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -61244,44 +62152,10 @@
      "journey": null
     },
     {
-     "link": "school-inv",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkinv",
-     "value": 3,
-     "in_plan": false,
-     "journey": "enrol_to_class"
-    }
-   ]
-  },
-  {
-   "service": "lynkschool",
-   "on": [
-    "lynkacademy"
-   ],
-   "counts": {
-    "school-academy": 0,
-    "school-inv": 3,
-    "school-attend": 6,
-    "check-school": 2,
-    "school-map": 5
-   },
-   "in_plan": [],
-   "moment": "after_save",
-   "kind": "school",
-   "out": [
-    {
-     "link": "school-attend",
-     "from": "lynkschool",
-     "to": "lynkattend",
-     "value": 6,
-     "in_plan": false,
-     "journey": "enrol_to_class"
-    },
-    {
-     "link": "school-map",
-     "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -61305,7 +62179,61 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
+   },
+   "in_plan": [],
+   "moment": "after_save",
+   "kind": "school",
+   "out": [
+    {
+     "link": "school-attend",
+     "from": "lynkschool",
+     "to": "lynkattend",
+     "value": 6,
+     "in_plan": false,
+     "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-vote",
+     "from": "lynkschool",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-inv",
+     "from": "lynkschool",
+     "to": "lynkinv",
+     "value": 3,
+     "in_plan": false,
+     "journey": "enrol_to_class"
+    }
+   ]
+  },
+  {
+   "service": "lynkschool",
+   "on": [
+    "lynkacademy"
+   ],
+   "counts": {
+    "school-academy": 0,
+    "school-inv": 3,
+    "school-attend": 6,
+    "check-school": 2,
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "after_save",
@@ -61347,7 +62275,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -61370,6 +62300,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkschool",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "school-inv",
      "from": "lynkschool",
      "to": "lynkinv",
@@ -61382,6 +62320,14 @@
      "from": "lynkschool",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -61397,7 +62343,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -61420,6 +62368,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkschool",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "school-inv",
      "from": "lynkschool",
      "to": "lynkinv",
@@ -61432,6 +62388,14 @@
      "from": "lynkschool",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -61447,7 +62411,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -61470,6 +62436,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkschool",
+     "to": "lynkvote",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "school-inv",
      "from": "lynkschool",
      "to": "lynkinv",
@@ -61482,6 +62456,14 @@
      "from": "lynkschool",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -61497,7 +62479,9 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [],
    "moment": "first_open",
@@ -61534,6 +62518,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -61547,19 +62539,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": null,
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -61570,6 +62564,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61591,19 +62593,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "business",
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -61614,6 +62618,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61635,19 +62647,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "school",
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -61658,6 +62672,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61679,29 +62701,31 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "after_save",
    "kind": "household",
    "out": [
     {
-     "link": "school-map",
-     "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "school-attend",
      "from": "lynkschool",
      "to": "lynkattend",
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61723,19 +62747,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": null,
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -61746,6 +62772,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61762,6 +62796,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -61775,19 +62817,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "business",
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -61798,6 +62842,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61814,6 +62866,14 @@
      "value": 2,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -61827,19 +62887,21 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "school",
    "out": [
     {
-     "link": "school-map",
+     "link": "school-vote",
      "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
+     "to": "lynkvote",
+     "value": 4,
      "in_plan": true,
      "journey": null
     },
@@ -61850,6 +62912,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61864,6 +62934,14 @@
      "from": "lynkschool",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -61879,22 +62957,16 @@
     "school-inv": 3,
     "school-attend": 6,
     "check-school": 2,
-    "school-map": 5
+    "school-map": 5,
+    "school-chat": 1,
+    "school-vote": 4
    },
    "in_plan": [
-    "lynkmap"
+    "lynkvote"
    ],
    "moment": "first_open",
    "kind": "household",
    "out": [
-    {
-     "link": "school-map",
-     "from": "lynkschool",
-     "to": "lynkmap",
-     "value": 5,
-     "in_plan": true,
-     "journey": null
-    },
     {
      "link": "school-attend",
      "from": "lynkschool",
@@ -61902,6 +62974,14 @@
      "value": 6,
      "in_plan": false,
      "journey": "enrol_to_class"
+    },
+    {
+     "link": "school-map",
+     "from": "lynkschool",
+     "to": "lynkmap",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
     },
     {
      "link": "school-inv",
@@ -61916,6 +62996,14 @@
      "from": "lynkschool",
      "to": "lynkcheck",
      "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-chat",
+     "from": "lynkschool",
+     "to": "lynkchat",
+     "value": 1,
      "in_plan": false,
      "journey": null
     }
@@ -72817,7 +73905,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "after_save",
@@ -72848,6 +73938,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkvote",
+     "to": "lynkschool",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "vote-chat",
      "from": "lynkvote",
      "to": "lynkchat",
@@ -72867,7 +73965,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "after_save",
@@ -72917,7 +74017,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "after_save",
@@ -72948,6 +74050,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkvote",
+     "to": "lynkschool",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "vote-chat",
      "from": "lynkvote",
      "to": "lynkchat",
@@ -72967,7 +74077,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "after_save",
@@ -73017,11 +74129,105 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "first_open",
    "kind": null,
+   "out": [
+    {
+     "link": "vote-acc",
+     "from": "lynkvote",
+     "to": "lynkacc",
+     "value": 6,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "check-vote",
+     "from": "lynkvote",
+     "to": "lynkcheck",
+     "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-vote",
+     "from": "lynkvote",
+     "to": "lynkschool",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-chat",
+     "from": "lynkvote",
+     "to": "lynkchat",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-attend",
+     "from": "lynkvote",
+     "to": "lynkattend",
+     "value": 2,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-map",
+     "from": "lynkvote",
+     "to": "lynkmap",
+     "value": 1,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "property-vote",
+     "from": "lynkvote",
+     "to": "lynkproperty",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-crm",
+     "from": "lynkvote",
+     "to": "lynkcrm",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
+    }
+   ]
+  },
+  {
+   "service": "lynkvote",
+   "on": [],
+   "counts": {
+    "vote-crm": 0,
+    "vote-chat": 3,
+    "vote-acc": 6,
+    "vote-attend": 2,
+    "check-vote": 5,
+    "vote-map": 1,
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
+   },
+   "in_plan": [],
+   "moment": "first_open",
+   "kind": "business",
    "out": [
     {
      "link": "vote-acc",
@@ -73091,81 +74297,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
-   },
-   "in_plan": [],
-   "moment": "first_open",
-   "kind": "business",
-   "out": [
-    {
-     "link": "vote-acc",
-     "from": "lynkvote",
-     "to": "lynkacc",
-     "value": 6,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "check-vote",
-     "from": "lynkvote",
-     "to": "lynkcheck",
-     "value": 5,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "vote-sentry",
-     "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "vote-chat",
-     "from": "lynkvote",
-     "to": "lynkchat",
-     "value": 3,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "vote-attend",
-     "from": "lynkvote",
-     "to": "lynkattend",
-     "value": 2,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "vote-map",
-     "from": "lynkvote",
-     "to": "lynkmap",
-     "value": 1,
-     "in_plan": false,
-     "journey": null
-    },
-    {
-     "link": "vote-crm",
-     "from": "lynkvote",
-     "to": "lynkcrm",
-     "value": 0,
-     "in_plan": false,
-     "journey": null
-    }
-   ]
-  },
-  {
-   "service": "lynkvote",
-   "on": [],
-   "counts": {
-    "vote-crm": 0,
-    "vote-chat": 3,
-    "vote-acc": 6,
-    "vote-attend": 2,
-    "check-vote": 5,
-    "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "first_open",
@@ -73196,6 +74330,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkvote",
+     "to": "lynkschool",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "vote-chat",
      "from": "lynkvote",
      "to": "lynkchat",
@@ -73239,7 +74381,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "first_open",
@@ -73313,19 +74457,21 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "after_save",
    "kind": null,
    "out": [
     {
-     "link": "vote-sentry",
+     "link": "school-vote",
      "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
+     "to": "lynkschool",
+     "value": 3,
      "in_plan": true,
      "journey": null
     },
@@ -73342,6 +74488,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -73365,23 +74519,17 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "after_save",
    "kind": "business",
    "out": [
     {
-     "link": "vote-sentry",
-     "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "vote-acc",
      "from": "lynkvote",
      "to": "lynkacc",
@@ -73394,6 +74542,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -73417,19 +74573,21 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "after_save",
    "kind": "school",
    "out": [
     {
-     "link": "vote-sentry",
+     "link": "school-vote",
      "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
+     "to": "lynkschool",
+     "value": 3,
      "in_plan": true,
      "journey": null
     },
@@ -73446,6 +74604,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -73469,23 +74635,17 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "after_save",
    "kind": "household",
    "out": [
     {
-     "link": "vote-sentry",
-     "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "vote-acc",
      "from": "lynkvote",
      "to": "lynkacc",
@@ -73498,6 +74658,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -73521,19 +74689,21 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "first_open",
    "kind": null,
    "out": [
     {
-     "link": "vote-sentry",
+     "link": "school-vote",
      "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
+     "to": "lynkschool",
+     "value": 3,
      "in_plan": true,
      "journey": null
     },
@@ -73550,6 +74720,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -73578,6 +74756,14 @@
      "journey": null
     },
     {
+     "link": "property-vote",
+     "from": "lynkvote",
+     "to": "lynkproperty",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "vote-crm",
      "from": "lynkvote",
      "to": "lynkcrm",
@@ -73597,23 +74783,17 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "first_open",
    "kind": "business",
    "out": [
     {
-     "link": "vote-sentry",
-     "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "vote-acc",
      "from": "lynkvote",
      "to": "lynkacc",
@@ -73626,6 +74806,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -73673,19 +74861,21 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "first_open",
    "kind": "school",
    "out": [
     {
-     "link": "vote-sentry",
+     "link": "school-vote",
      "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
+     "to": "lynkschool",
+     "value": 3,
      "in_plan": true,
      "journey": null
     },
@@ -73702,6 +74892,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -73749,22 +74947,16 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "first_open",
    "kind": "household",
    "out": [
-    {
-     "link": "vote-sentry",
-     "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
-     "in_plan": true,
-     "journey": null
-    },
     {
      "link": "vote-acc",
      "from": "lynkvote",
@@ -73778,6 +74970,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -73827,7 +75027,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "after_save",
@@ -73858,6 +75060,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkvote",
+     "to": "lynkschool",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "vote-chat",
      "from": "lynkvote",
      "to": "lynkchat",
@@ -73879,7 +75089,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "after_save",
@@ -73931,7 +75143,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "after_save",
@@ -73962,6 +75176,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkvote",
+     "to": "lynkschool",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "vote-chat",
      "from": "lynkvote",
      "to": "lynkchat",
@@ -73983,7 +75205,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "after_save",
@@ -74035,7 +75259,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "first_open",
@@ -74066,6 +75292,14 @@
      "journey": null
     },
     {
+     "link": "school-vote",
+     "from": "lynkvote",
+     "to": "lynkschool",
+     "value": 3,
+     "in_plan": false,
+     "journey": null
+    },
+    {
      "link": "vote-chat",
      "from": "lynkvote",
      "to": "lynkchat",
@@ -74088,6 +75322,14 @@
      "value": 1,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "property-vote",
+     "from": "lynkvote",
+     "to": "lynkproperty",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -74103,7 +75345,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "first_open",
@@ -74171,7 +75415,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "first_open",
@@ -74198,6 +75444,14 @@
      "from": "lynkvote",
      "to": "lynksentry",
      "value": 4,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "school-vote",
+     "from": "lynkvote",
+     "to": "lynkschool",
+     "value": 3,
      "in_plan": false,
      "journey": null
     },
@@ -74239,7 +75493,9 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [],
    "moment": "first_open",
@@ -74307,19 +75563,21 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "after_save",
    "kind": null,
    "out": [
     {
-     "link": "vote-sentry",
+     "link": "school-vote",
      "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
+     "to": "lynkschool",
+     "value": 3,
      "in_plan": true,
      "journey": null
     },
@@ -74336,6 +75594,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -74361,23 +75627,17 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "after_save",
    "kind": "business",
    "out": [
     {
-     "link": "vote-sentry",
-     "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "vote-acc",
      "from": "lynkvote",
      "to": "lynkacc",
@@ -74390,6 +75650,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -74415,19 +75683,21 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "after_save",
    "kind": "school",
    "out": [
     {
-     "link": "vote-sentry",
+     "link": "school-vote",
      "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
+     "to": "lynkschool",
+     "value": 3,
      "in_plan": true,
      "journey": null
     },
@@ -74444,6 +75714,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -74469,23 +75747,17 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "after_save",
    "kind": "household",
    "out": [
     {
-     "link": "vote-sentry",
-     "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "vote-acc",
      "from": "lynkvote",
      "to": "lynkacc",
@@ -74498,6 +75770,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -74523,19 +75803,21 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "first_open",
    "kind": null,
    "out": [
     {
-     "link": "vote-sentry",
+     "link": "school-vote",
      "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
+     "to": "lynkschool",
+     "value": 3,
      "in_plan": true,
      "journey": null
     },
@@ -74552,6 +75834,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -74578,6 +75868,14 @@
      "value": 1,
      "in_plan": false,
      "journey": null
+    },
+    {
+     "link": "property-vote",
+     "from": "lynkvote",
+     "to": "lynkproperty",
+     "value": 0,
+     "in_plan": false,
+     "journey": null
     }
    ]
   },
@@ -74593,23 +75891,17 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "first_open",
    "kind": "business",
    "out": [
     {
-     "link": "vote-sentry",
-     "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
-     "in_plan": true,
-     "journey": null
-    },
-    {
      "link": "vote-acc",
      "from": "lynkvote",
      "to": "lynkacc",
@@ -74622,6 +75914,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -74663,19 +75963,21 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "first_open",
    "kind": "school",
    "out": [
     {
-     "link": "vote-sentry",
+     "link": "school-vote",
      "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
+     "to": "lynkschool",
+     "value": 3,
      "in_plan": true,
      "journey": null
     },
@@ -74692,6 +75994,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -74733,22 +76043,16 @@
     "vote-attend": 2,
     "check-vote": 5,
     "vote-map": 1,
-    "vote-sentry": 4
+    "vote-sentry": 4,
+    "property-vote": 0,
+    "school-vote": 3
    },
    "in_plan": [
-    "lynksentry"
+    "lynkschool"
    ],
    "moment": "first_open",
    "kind": "household",
    "out": [
-    {
-     "link": "vote-sentry",
-     "from": "lynkvote",
-     "to": "lynksentry",
-     "value": 4,
-     "in_plan": true,
-     "journey": null
-    },
     {
      "link": "vote-acc",
      "from": "lynkvote",
@@ -74762,6 +76066,14 @@
      "from": "lynkvote",
      "to": "lynkcheck",
      "value": 5,
+     "in_plan": false,
+     "journey": null
+    },
+    {
+     "link": "vote-sentry",
+     "from": "lynkvote",
+     "to": "lynksentry",
+     "value": 4,
      "in_plan": false,
      "journey": null
     },
@@ -81844,7 +83156,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -81873,7 +83187,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -81900,7 +83216,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -81929,7 +83247,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -81956,7 +83276,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "yes"
   },
@@ -81985,7 +83307,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82012,7 +83336,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -82041,7 +83367,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82068,7 +83396,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -82097,7 +83427,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82124,7 +83456,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "yes"
   },
@@ -82153,7 +83487,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82180,7 +83516,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -82209,7 +83547,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82236,7 +83576,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "yes"
   },
@@ -82265,7 +83607,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82292,7 +83636,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -82321,7 +83667,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82348,7 +83696,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -82377,7 +83727,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82404,7 +83756,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -82433,7 +83787,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82460,7 +83816,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -82489,7 +83847,69 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
+   },
+   "out": "on"
+  },
+  {
+   "service": "lynkchat",
+   "other": "lynkproperty",
+   "on": [],
+   "counts": {
+    "inv-chat": 0,
+    "acc-chat": 2,
+    "stat-chat": 4,
+    "crm-chat": 0,
+    "pos-chat": 2,
+    "queue-chat": 4,
+    "survey-chat": 0,
+    "attend-chat": 2,
+    "booking-chat": 4,
+    "vote-chat": 0,
+    "files-chat": 2,
+    "hr-chat": 4,
+    "project-chat": 0,
+    "motion-chat": 2,
+    "exchange-chat": 4,
+    "check-chat": 0,
+    "chat-map": 2,
+    "sentry-chat": 4,
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
+   },
+   "out": "yes"
+  },
+  {
+   "service": "lynkchat",
+   "other": "lynkproperty",
+   "on": [
+    "lynkproperty"
+   ],
+   "counts": {
+    "inv-chat": 0,
+    "acc-chat": 2,
+    "stat-chat": 4,
+    "crm-chat": 0,
+    "pos-chat": 2,
+    "queue-chat": 4,
+    "survey-chat": 0,
+    "attend-chat": 2,
+    "booking-chat": 4,
+    "vote-chat": 0,
+    "files-chat": 2,
+    "hr-chat": 4,
+    "project-chat": 0,
+    "motion-chat": 2,
+    "exchange-chat": 4,
+    "check-chat": 0,
+    "chat-map": 2,
+    "sentry-chat": 4,
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82516,7 +83936,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "yes"
   },
@@ -82545,7 +83967,69 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
+   },
+   "out": "on"
+  },
+  {
+   "service": "lynkchat",
+   "other": "lynkschool",
+   "on": [],
+   "counts": {
+    "inv-chat": 0,
+    "acc-chat": 2,
+    "stat-chat": 4,
+    "crm-chat": 0,
+    "pos-chat": 2,
+    "queue-chat": 4,
+    "survey-chat": 0,
+    "attend-chat": 2,
+    "booking-chat": 4,
+    "vote-chat": 0,
+    "files-chat": 2,
+    "hr-chat": 4,
+    "project-chat": 0,
+    "motion-chat": 2,
+    "exchange-chat": 4,
+    "check-chat": 0,
+    "chat-map": 2,
+    "sentry-chat": 4,
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
+   },
+   "out": "not_yet"
+  },
+  {
+   "service": "lynkchat",
+   "other": "lynkschool",
+   "on": [
+    "lynkschool"
+   ],
+   "counts": {
+    "inv-chat": 0,
+    "acc-chat": 2,
+    "stat-chat": 4,
+    "crm-chat": 0,
+    "pos-chat": 2,
+    "queue-chat": 4,
+    "survey-chat": 0,
+    "attend-chat": 2,
+    "booking-chat": 4,
+    "vote-chat": 0,
+    "files-chat": 2,
+    "hr-chat": 4,
+    "project-chat": 0,
+    "motion-chat": 2,
+    "exchange-chat": 4,
+    "check-chat": 0,
+    "chat-map": 2,
+    "sentry-chat": 4,
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82572,7 +84056,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "yes"
   },
@@ -82601,7 +84087,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82628,7 +84116,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "yes"
   },
@@ -82657,7 +84147,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82684,7 +84176,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -82713,7 +84207,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82740,7 +84236,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -82769,7 +84267,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82796,7 +84296,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -82825,7 +84327,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -82852,7 +84356,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "not_yet"
   },
@@ -82881,7 +84387,9 @@
     "check-chat": 0,
     "chat-map": 2,
     "sentry-chat": 4,
-    "supportdesk-chat": 0
+    "supportdesk-chat": 0,
+    "school-chat": 2,
+    "property-chat": 4
    },
    "out": "on"
   },
@@ -91106,7 +92614,9 @@
     "property-inv": 2,
     "property-files": 4,
     "check-property": 0,
-    "property-map": 2
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
    },
    "out": "not_yet"
   },
@@ -91121,7 +92631,41 @@
     "property-inv": 2,
     "property-files": 4,
     "check-property": 0,
-    "property-map": 2
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
+   },
+   "out": "on"
+  },
+  {
+   "service": "lynkproperty",
+   "other": "lynkchat",
+   "on": [],
+   "counts": {
+    "property-booking": 0,
+    "property-inv": 2,
+    "property-files": 4,
+    "check-property": 0,
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
+   },
+   "out": "yes"
+  },
+  {
+   "service": "lynkproperty",
+   "other": "lynkchat",
+   "on": [
+    "lynkchat"
+   ],
+   "counts": {
+    "property-booking": 0,
+    "property-inv": 2,
+    "property-files": 4,
+    "check-property": 0,
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
    },
    "out": "on"
   },
@@ -91134,7 +92678,9 @@
     "property-inv": 2,
     "property-files": 4,
     "check-property": 0,
-    "property-map": 2
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
    },
    "out": "not_yet"
   },
@@ -91149,7 +92695,9 @@
     "property-inv": 2,
     "property-files": 4,
     "check-property": 0,
-    "property-map": 2
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
    },
    "out": "on"
   },
@@ -91162,7 +92710,9 @@
     "property-inv": 2,
     "property-files": 4,
     "check-property": 0,
-    "property-map": 2
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
    },
    "out": "yes"
   },
@@ -91177,7 +92727,9 @@
     "property-inv": 2,
     "property-files": 4,
     "check-property": 0,
-    "property-map": 2
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
    },
    "out": "on"
   },
@@ -91190,7 +92742,9 @@
     "property-inv": 2,
     "property-files": 4,
     "check-property": 0,
-    "property-map": 2
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
    },
    "out": "not_yet"
   },
@@ -91205,7 +92759,9 @@
     "property-inv": 2,
     "property-files": 4,
     "check-property": 0,
-    "property-map": 2
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
    },
    "out": "on"
   },
@@ -91218,7 +92774,9 @@
     "property-inv": 2,
     "property-files": 4,
     "check-property": 0,
-    "property-map": 2
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
    },
    "out": "not_yet"
   },
@@ -91233,7 +92791,41 @@
     "property-inv": 2,
     "property-files": 4,
     "check-property": 0,
-    "property-map": 2
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
+   },
+   "out": "on"
+  },
+  {
+   "service": "lynkproperty",
+   "other": "lynkvote",
+   "on": [],
+   "counts": {
+    "property-booking": 0,
+    "property-inv": 2,
+    "property-files": 4,
+    "check-property": 0,
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
+   },
+   "out": "not_yet"
+  },
+  {
+   "service": "lynkproperty",
+   "other": "lynkvote",
+   "on": [
+    "lynkvote"
+   ],
+   "counts": {
+    "property-booking": 0,
+    "property-inv": 2,
+    "property-files": 4,
+    "check-property": 0,
+    "property-map": 2,
+    "property-chat": 4,
+    "property-vote": 0
    },
    "out": "on"
   },
@@ -91430,7 +93022,9 @@
     "school-inv": 2,
     "school-attend": 4,
     "check-school": 0,
-    "school-map": 2
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
    },
    "out": "not_yet"
   },
@@ -91445,7 +93039,9 @@
     "school-inv": 2,
     "school-attend": 4,
     "check-school": 0,
-    "school-map": 2
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
    },
    "out": "on"
   },
@@ -91458,7 +93054,9 @@
     "school-inv": 2,
     "school-attend": 4,
     "check-school": 0,
-    "school-map": 2
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
    },
    "out": "yes"
   },
@@ -91473,7 +93071,41 @@
     "school-inv": 2,
     "school-attend": 4,
     "check-school": 0,
-    "school-map": 2
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
+   },
+   "out": "on"
+  },
+  {
+   "service": "lynkschool",
+   "other": "lynkchat",
+   "on": [],
+   "counts": {
+    "school-academy": 0,
+    "school-inv": 2,
+    "school-attend": 4,
+    "check-school": 0,
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
+   },
+   "out": "yes"
+  },
+  {
+   "service": "lynkschool",
+   "other": "lynkchat",
+   "on": [
+    "lynkchat"
+   ],
+   "counts": {
+    "school-academy": 0,
+    "school-inv": 2,
+    "school-attend": 4,
+    "check-school": 0,
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
    },
    "out": "on"
   },
@@ -91486,7 +93118,9 @@
     "school-inv": 2,
     "school-attend": 4,
     "check-school": 0,
-    "school-map": 2
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
    },
    "out": "not_yet"
   },
@@ -91501,7 +93135,9 @@
     "school-inv": 2,
     "school-attend": 4,
     "check-school": 0,
-    "school-map": 2
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
    },
    "out": "on"
   },
@@ -91514,7 +93150,9 @@
     "school-inv": 2,
     "school-attend": 4,
     "check-school": 0,
-    "school-map": 2
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
    },
    "out": "not_yet"
   },
@@ -91529,7 +93167,9 @@
     "school-inv": 2,
     "school-attend": 4,
     "check-school": 0,
-    "school-map": 2
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
    },
    "out": "on"
   },
@@ -91542,7 +93182,9 @@
     "school-inv": 2,
     "school-attend": 4,
     "check-school": 0,
-    "school-map": 2
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
    },
    "out": "not_yet"
   },
@@ -91557,7 +93199,41 @@
     "school-inv": 2,
     "school-attend": 4,
     "check-school": 0,
-    "school-map": 2
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
+   },
+   "out": "on"
+  },
+  {
+   "service": "lynkschool",
+   "other": "lynkvote",
+   "on": [],
+   "counts": {
+    "school-academy": 0,
+    "school-inv": 2,
+    "school-attend": 4,
+    "check-school": 0,
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
+   },
+   "out": "not_yet"
+  },
+  {
+   "service": "lynkschool",
+   "other": "lynkvote",
+   "on": [
+    "lynkvote"
+   ],
+   "counts": {
+    "school-academy": 0,
+    "school-inv": 2,
+    "school-attend": 4,
+    "check-school": 0,
+    "school-map": 2,
+    "school-chat": 4,
+    "school-vote": 0
    },
    "out": "on"
   },
@@ -92736,7 +94412,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "yes"
   },
@@ -92753,7 +94431,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "on"
   },
@@ -92768,7 +94448,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "not_yet"
   },
@@ -92785,7 +94467,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "on"
   },
@@ -92800,7 +94484,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "not_yet"
   },
@@ -92817,7 +94503,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "on"
   },
@@ -92832,7 +94520,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "not_yet"
   },
@@ -92849,7 +94539,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "on"
   },
@@ -92864,7 +94556,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "not_yet"
   },
@@ -92881,7 +94575,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "on"
   },
@@ -92896,7 +94592,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "yes"
   },
@@ -92913,7 +94611,81 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
+   },
+   "out": "on"
+  },
+  {
+   "service": "lynkvote",
+   "other": "lynkproperty",
+   "on": [],
+   "counts": {
+    "vote-crm": 0,
+    "vote-chat": 2,
+    "vote-acc": 4,
+    "vote-attend": 0,
+    "check-vote": 2,
+    "vote-map": 4,
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
+   },
+   "out": "not_yet"
+  },
+  {
+   "service": "lynkvote",
+   "other": "lynkproperty",
+   "on": [
+    "lynkproperty"
+   ],
+   "counts": {
+    "vote-crm": 0,
+    "vote-chat": 2,
+    "vote-acc": 4,
+    "vote-attend": 0,
+    "check-vote": 2,
+    "vote-map": 4,
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
+   },
+   "out": "on"
+  },
+  {
+   "service": "lynkvote",
+   "other": "lynkschool",
+   "on": [],
+   "counts": {
+    "vote-crm": 0,
+    "vote-chat": 2,
+    "vote-acc": 4,
+    "vote-attend": 0,
+    "check-vote": 2,
+    "vote-map": 4,
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
+   },
+   "out": "yes"
+  },
+  {
+   "service": "lynkvote",
+   "other": "lynkschool",
+   "on": [
+    "lynkschool"
+   ],
+   "counts": {
+    "vote-crm": 0,
+    "vote-chat": 2,
+    "vote-acc": 4,
+    "vote-attend": 0,
+    "check-vote": 2,
+    "vote-map": 4,
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "on"
   },
@@ -92928,7 +94700,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "not_yet"
   },
@@ -92945,7 +94719,9 @@
     "vote-attend": 0,
     "check-vote": 2,
     "vote-map": 4,
-    "vote-sentry": 0
+    "vote-sentry": 0,
+    "property-vote": 2,
+    "school-vote": 4
    },
    "out": "on"
   }
