@@ -370,12 +370,6 @@ def language_packs(emulator):
                     with open(os.path.join(ROOT, "ts", "src", f"{part}.ts"), encoding="utf-8") as f: keep |= set(re.findall(r'"([a-z][a-z0-9]*_[a-z0-9_]+)"', f.read()))
                 keep |= {k for k in shared.get("en", {}).get("texts", {}) if k.startswith(("xd_p_", "xd_paper_", "of_page_xd_"))}
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
-        if folder.endswith(os.path.join("web", "betting")):   # LynkBet: the office pages, the customer's own screens and the board each carry their own words
-            keep = betting_words(emulator, shared.get("en", {}).get("texts", {}))
-            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
-        if folder.endswith(os.path.join("web", "essential")):   # Pay a provider: a person's page, a counter or kiosk, and a business's list each carry their own words
-            keep = essential_words(emulator, shared.get("en", {}).get("texts", {}))
-            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith("checkout"):
             keep = checkout_words(emulator, shared.get("en", {}).get("texts", {}))
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
