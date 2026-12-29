@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Kunan tapuy",
   "pm_card_next": "Chaymantaqa telefonoyki utaq navegadorniyki tapusunki. Hayk'apas Saqiykuna nisqapi tikrayta atinki.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Qillqanaykip rantinpi huk riqsisqata akllanapaq.",
   "pm_why_files": "Akllasqayki qillqakunata, rikch'akunatapas yapanapaq.",
   "pm_why_location": "Qayllaykipi imachus kasqanta rikuchinapaq, apachiyta qatinapaq, mañakuptiyki puriyniykita rak'inapaqpas.",
-  "pm_why_microphone": "Kunka willakuykunata grabanapaq, waqyanapaq, kunkawan maskanapaqpas.",
+  "pm_why_microphone": "Waqyanapaq, kunkawan maskanapaqpas.",
   "pm_why_motion": "Telefonoykita imaynatachus muyuchisqaykita qatinapaq.",
   "pm_why_nfc": "Qullqi qanapaq utaq yaykunapaq tarjetata utaq telefonota llaminapaq.",
   "pm_why_not_allowed": "Kaytaqa dueño utaq kamachiqlla tikran.",

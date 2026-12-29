@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Kérdezzen most",
   "pm_card_next": "Ezután a telefonja vagy böngészője kérdez. Bármikor módosíthatja az Engedélyeknél.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Hogy névjegyet válasszon ahelyett, hogy begépelné.",
   "pm_why_files": "Az Ön által választott dokumentumok és képek csatolásához.",
   "pm_why_location": "Hogy megmutassa, mi van a közelében, kövesse a szállítást, és kérésére megossza az útját.",
-  "pm_why_microphone": "Hangüzenetek rögzítéséhez, hívásokhoz és hangalapú kereséshez.",
+  "pm_why_microphone": "Hívásokhoz és hangalapú kereséshez.",
   "pm_why_motion": "Hogy kövesse, hogyan fordítja el a telefont.",
   "pm_why_nfc": "Hogy kártyát vagy telefont érintsen fizetéshez vagy belépéshez.",
   "pm_why_not_allowed": "Ezt csak a tulajdonos vagy egy vezető módosítja.",

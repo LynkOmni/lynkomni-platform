@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Buza manje",
   "pm_card_next": "Ngemuva kwalokho ifoni noma isiphequluli sakho sizobuza. Ungakushintsha noma nini ku-Izimvume.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Ukukhetha oxhumana naye esikhundleni sokumbhala.",
   "pm_why_files": "Ukunamathisela amadokhumenti nezithombe ozikhethayo.",
   "pm_why_location": "Ukubonisa okuseduze nawe, ukulandela ukulethwa nokwabelana ngohambo lwakho uma ucela.",
-  "pm_why_microphone": "Ukuqopha imilayezo yezwi, ukushaya ucingo nokusesha ngezwi.",
+  "pm_why_microphone": "Ukushaya ucingo nokusesha ngezwi.",
   "pm_why_motion": "Ukulandela indlela ophendula ngayo ifoni.",
   "pm_why_nfc": "Ukuthinta ngekhadi noma ngocingo ukuze ukhokhe noma ungene.",
   "pm_why_not_allowed": "Umnikazi noma umphathi kuphela oshintsha lokhu.",
