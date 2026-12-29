@@ -120,7 +120,12 @@ def protection_cases():
 
 def ts_text():
     kinds = {k["id"]: {f: k[f] for f in ("area", "priority", "group", "can_turn_off", "actions", "basis", "sender", "speaker") if f in k} for k in MSG["kinds"]}
-    msg = {"priorities": MSG["priorities"], "daily_cap": MSG["daily_cap"], "history_days": MSG["history_days"], "quiet_hours": MSG["quiet_hours"], "kinds": kinds}
+    msg = {"priorities": MSG["priorities"], "daily_cap": MSG["daily_cap"], "history_days": MSG["history_days"], "quiet_hours": MSG["quiet_hours"]}
+    shapes = []                                               # most messages share the same facts, so each set is written once: every page carries this list
+    for v in kinds.values():
+        if v not in shapes:
+            shapes.append(v)
+    of = {i: shapes.index(v) for i, v in kinds.items()}
     ms = MSG["system"]
     msys = {"channels": MSG["channels"], "wording": {f: ms["wording"][f] for f in ("max_chars", "placeholders", "required")}, "wording_kinds": MD.wording_kinds(),
             "broadcast": {f: ms["broadcast"][f] for f in ("senders", "audiences", "max_chars", "per_day")},
@@ -140,7 +145,8 @@ def ts_text():
             "export interface MessageKind { area: string; priority: \"critical\" | \"high\" | \"normal\" | \"low\"; group: string; can_turn_off: boolean; actions: string[]; basis: string; sender: string; speaker?: \"assistant\" | \"support\" }\n"
             "export interface AssistAction { area: string; class: \"A\" | \"B\" | \"C\" | \"D\"; roles: string[]; limits: { per_day: number; max_minor?: number | null }; touches: string[]; undo: string | null; offline: \"device\" | \"queue\" | \"cloud_check\" | \"never\" }\n"
             f"export const MESSAGE_SYSTEM: {{ channels: string[]; wording: {{ max_chars: number; placeholders: string[]; required: string[] }}; wording_kinds: string[]; broadcast: {{ senders: string[]; audiences: string[]; max_chars: number; per_day: number }}; email_in: Record<string, {{ section: string; address: string }}>; min_shown: number; reply_text: {{ yes: string; stop: string }}; roles: string[]; corrections_per_message: number }} = {j(msys)};\n"
-            f"export const MESSAGES: {{ priorities: Record<string, {{ breaks_quiet_hours: boolean; repeat_until_acknowledged: boolean; capped: boolean; raises_count: boolean }}>; daily_cap: number; history_days: number; quiet_hours: {{ start: number; end: number }}; kinds: Record<string, MessageKind> }} = {j(msg)};\n"
+            f"const MESSAGE_SHAPES: MessageKind[] = {j(shapes)};\n"
+            f"export const MESSAGES: {{ priorities: Record<string, {{ breaks_quiet_hours: boolean; repeat_until_acknowledged: boolean; capped: boolean; raises_count: boolean }}>; daily_cap: number; history_days: number; quiet_hours: {{ start: number; end: number }}; kinds: Record<string, MessageKind> }} = {{ ...{j(msg)}, kinds: Object.fromEntries(Object.entries({j(of)} as Record<string, number>).map(([k, n]) => [k, MESSAGE_SHAPES[n]!])) }};\n"
             f"export const ASSIST: {{ only_hand_over: string[]; never_auto: string[]; actions: Record<string, AssistAction>; topics: Record<string, {{ class: number; roles?: string[] }}> }} = {j(assist)};\n"
             f"export const ADDRESS_HOSTS: Record<string, string[]> = {j(B.HOSTS)};\n"
             f"export const STOREFRONT_PREFIX = {j(B.STOREFRONT)};\n"
