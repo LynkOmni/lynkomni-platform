@@ -6431,12 +6431,172 @@
    "name": "LynkJobs",
    "kind": "product",
    "home_section": "8B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "LinkedIn (jobs and recruiting together; a judgement); Indeed, Greenhouse and Upwork are compared too",
+   "sources": [
+    "https://business.linkedin.com/hire/product-update/archival/product-update-q1-2026",
+    "https://news.linkedin.com/2026/Verified_Skills",
+    "https://www.greenhouse.com/uk/product-features/greenhouse-real-talent",
+    "https://support.upwork.com/hc/en-us/articles/17974824831507"
+   ],
+   "gaps": [
+    {
+     "id": "verified_hirers",
+     "leader": "Verified recruiters and businesses",
+     "lynkomni": "A business nobody checked holds one job, and a person looks at it first",
+     "built": true,
+     "where": "ts/src/jobslive.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "hirer_response",
+     "leader": "Shows how responsive a hirer is",
+     "lynkomni": "Everybody gets an answer: a job cannot end while somebody waits, and the share answered in time shows from ten",
+     "built": true,
+     "where": "ts/src/jobslive.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "structured_hiring",
+     "leader": "The same criteria, interview kits and scorecards",
+     "lynkomni": "Criteria set before the first interview, scores sealed until the last one, a tie takes somebody off",
+     "built": true,
+     "where": "ts/src/jobslive.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "anonymous",
+     "leader": "Applications without a name",
+     "lynkomni": "Name, picture and school hidden until a named person shortlists",
+     "built": true,
+     "where": "ts/src/jobslive.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "offers",
+     "leader": "Offer approval",
+     "lynkomni": "Never below the pay shown, above it only the owner, never more than the places left",
+     "built": true,
+     "where": "ts/src/jobslive.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "second_look",
+     "leader": "Appeals against automatic decisions",
+     "lynkomni": "A named person decides every step; one second look by somebody else",
+     "built": true,
+     "where": "ts/src/jobslive.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "match",
+     "leader": "Shows how a person fits a job",
+     "lynkomni": "In words: has, missing, fits, does not. Never a score, and paying never moves it",
+     "built": true,
+     "where": "ts/src/jobseek.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "alerts",
+     "leader": "Job alerts",
+     "lynkomni": "Each job once however many searches find it, five a day",
+     "built": true,
+     "where": "ts/src/jobseek.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "sourcing",
+     "leader": "Search and contact people",
+     "lynkomni": "Only who is open to it, never the present employer, a name only after a yes",
+     "built": true,
+     "where": "ts/src/jobseek.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "verified_skills",
+     "leader": "Verified skills",
+     "lynkomni": "A work passport of confirmed lines, corrected beside, shared line by line until a day",
+     "built": true,
+     "where": "ts/src/jobseek.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "milestones",
+     "leader": "Payment in parts held until approved, released after 14 days of silence",
+     "lynkomni": "The same, with two reminders, the worker's whole amount and settlements that add up; the provider holds it, never LynkOmni",
+     "built": true,
+     "where": "ts/src/jobwork.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "shifts",
+     "leader": "Shift and day work",
+     "lynkomni": "First come, rest kept, time written by both sides, late calling off paid",
+     "built": true,
+     "where": "ts/src/jobwork.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "agencies",
+     "leader": "Agencies in the pipeline",
+     "lynkomni": "A person's yes for each job; who came first holds for 90 days",
+     "built": true,
+     "where": "ts/src/jobwork.ts (ts/test/johnny_jobs.test.ts)"
+    },
+    {
+     "id": "screens",
+     "leader": "Pages for people and for hiring teams on phone and computer",
+     "lynkomni": "The public job page, a person's own side and the employer's pages, in every language and on every device",
+     "built": false,
+     "build_in": "8B"
+    },
+    {
+     "id": "fraud_signals",
+     "leader": "Finds fake and mass applications",
+     "lynkomni": "Signs shown to the hiring team as Please check, never an accusation and never a refusal",
+     "built": false,
+     "build_in": "8B"
+    },
+    {
+     "id": "other_sites",
+     "leader": "Jobs on other sites and in search engines",
+     "lynkomni": "Through the partner job_listings, with the job's data on its public page",
+     "built": false,
+     "build_in": "8B"
+    },
+    {
+     "id": "assistant",
+     "leader": "Drafts ads, summarises applications and schedules interviews",
+     "lynkomni": "LynkAssist drafts and summarises with its sources; never ranks, refuses or hires",
+     "built": false,
+     "build_in": "8B"
+    },
+    {
+     "id": "basic_phone",
+     "leader": "Mobile apps only",
+     "lynkomni": "Job alerts and simple applications by menu, text and voice",
+     "built": false,
+     "build_in": "8B"
+    },
+    {
+     "id": "teams_connect",
+     "leader": "Joins calendars, video and staff systems",
+     "lynkomni": "LynkBooking, LynkFiles, LynkHR, LynkCheck and LynkMap through their doors",
+     "built": false,
+     "build_in": "8B"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "JOB-01",
+    "JOB-02",
+    "JOB-03",
+    "JOB-04",
+    "JOB-05",
+    "JOB-06",
+    "JOB-07",
+    "JOB-08",
+    "JOB-09",
+    "JOB-10",
+    "JOB-11",
+    "JOB-12",
+    "JOB-13",
+    "JOB-14",
+    "JOB-15",
+    "JOB-16",
+    "JOB-17",
+    "JOB-18",
+    "JOB-19",
+    "JOB-20"
+   ],
+   "status": "building"
   },
   {
    "id": "lynkbet",

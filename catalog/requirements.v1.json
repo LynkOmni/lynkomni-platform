@@ -25765,6 +25765,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_layout.py; project doc claude/lynkomni-lynkbooking-lay-tasks.md"
+  },
+  {
+   "id": "JOB-01",
+   "title": "The job opens complete, fair and by a second person",
+   "does": "Missing title and pay, a question about age, a phone number in the words, the writer opening their own job",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "All four problems named at once; own work refused",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-02",
+   "title": "Contact details found in every script",
+   "does": "Arabic and Hindi digits, addresses without www, Node.js, ASP.NET and pay amounts",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "Nine hidden contacts found, eight good texts left alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-03",
+   "title": "A business nobody checked",
+   "does": "A second job, and finding the first before a person looked",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "One job, seen only after the look",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-04",
+   "title": "The plan's open jobs",
+   "does": "A paused job, a closed one, a third one",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "Paused counts, closed makes room",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-05",
+   "title": "The same questions for everybody",
+   "does": "An answer that is not a number, an unasked answer, applying twice, taking it back",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "Refused or left out; one person applies once",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-06",
+   "title": "Blind hiring",
+   "does": "Every field of the view before and after the shortlist",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "No name, school or person's number before it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-07",
+   "title": "1,200 applications",
+   "does": "One reason for all of them where 500 do not fit it",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "700 answered, 500 left by name; the job ends only at none",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-08",
+   "title": "The answer rate",
+   "does": "12 applications, one taken back, one late, three silent",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "63 in 100, worked by hand",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-09",
+   "title": "Interviews that would clash",
+   "does": "Two people on one interviewer's hour; an interviewer who knows the person",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "The hour is gone for the second; the tie leaves the panel",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-10",
+   "title": "Sealed scores",
+   "does": "Two of three scored, a mark out of range, somebody outside the panel",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "Nothing shown before the third; 433, 367 and 400",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-11",
+   "title": "Offers",
+   "does": "Below the pay shown, above it, a third offer for two places, one that ran out",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "Refused, owner only, refused, ended by itself",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-12",
+   "title": "A second look",
+   "does": "By the same person, without a reason, twice, too late",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "Only somebody else, once, inside 14 days",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-13",
+   "title": "Details go in time",
+   "does": "Day 179, day 180, a yes for 300 days",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "Gone on day 180, or when the yes ends",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-14",
+   "title": "Finding work",
+   "does": "Two currencies, a paid place, work for today, a place 1,113 m away",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "Nearest first; the paid place never moves; words, never a score",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-15",
+   "title": "Alerts",
+   "does": "Eight new jobs in two searches",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "Five today, three tomorrow, each once",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-16",
+   "title": "Being found",
+   "does": "The person's own employer, somebody who shut it out, contact details in a letter, the plan's limit",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "None of them; a name only after a yes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-17",
+   "title": "The work passport",
+   "does": "A line put right, a line kept back, a share that ran out, four ratings and then five",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "Corrections beside, nothing else shown; 440 from five",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-18",
+   "title": "Freelance work",
+   "does": "A silent client, an argument of 66,667, a part given back",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "The worker's whole amount; 83,333 paid and 16,667 back",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-19",
+   "title": "Shifts",
+   "does": "Two at once, nine hours of rest, 475 against 460 minutes, called off late",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "Refused; 11,750 for 470 minutes; 3,000 for the late one",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
+  },
+  {
+   "id": "JOB-20",
+   "title": "Agencies, work abroad and small groups",
+   "does": "Two agencies for one person, a missing licence, unread terms, a group of two",
+   "products": [
+    "lynkjobs"
+   ],
+   "passes": "First agency holds; refused; the two smallest groups hidden",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_jobs.test.ts; project doc claude/lynkomni-m2-jobs.md"
   }
  ]
 }
