@@ -5067,8 +5067,7 @@
    "priority": "normal",
    "channels": [
     "bell",
-    "push",
-    "email"
+    "push"
    ],
    "sender": "notifications@notify.lynkomni.com",
    "group": "update",

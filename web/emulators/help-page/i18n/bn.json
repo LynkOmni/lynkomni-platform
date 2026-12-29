@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
+ "source_sha256": "e4f1df1d947ae06db7e881f18cd20ee63984235adf5943d677d9cc2fb4b0d46a",
  "texts": {
   "hlp_size": "পর্দার আকার",
   "hlp_tablet": "ট্যাবলেট",
@@ -23,6 +23,7 @@
   "ohc_rule": "এটি সমাধান করতে পারেন এমন একজন সেই সময়ে আপনার জন্য থাকবেন। আপনাকে এখানে অপেক্ষা করতে হবে না।",
   "ohc_take": "এই সময়টি নিন",
   "ohc_yours": "আপনার সময়: {when}। আপনাকে এখানে অপেক্ষা করতে হবে না।",
+  "ohe_form_pick": "এটি কী বিষয়ে?",
   "ohg_cannot": "আমি এটি করতে পারছি না",
   "ohg_done": "হয়েছে",
   "ohg_eg": "কার্ড রিডার",

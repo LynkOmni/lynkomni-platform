@@ -258,7 +258,7 @@ class OwnLooks:
         if g and visitor and O.said(next(x for x in more["greets"] if x["id"] == g["id"])["second"]): L.saw(brand, g, visitor); s._keep(business, "", now)
         return {"brand": brand, "title": look["name"], "behind": L.now["main"]["look"]["name"] if "main" in L.now else look["name"], "powered": look["powered"], "assistant": look["assistant"], "team": look.get("team") or look["name"], "logo": s.logo(business, brand), "not_a_person": True, "open": when["open"], "welcome": O.welcome(look, more, lang, when), "greet": g and {"id": g["id"], "version": g["version"]},
                 "words": {k: O.say(more["words"].get(k), lang) for k in O.P["words"]}, "colours": {m: O.colours(look, more, m) for m in ("light", "dark")}, "letters": more["letters"], "sounds": more["sounds"], "layout": O.lay(more), "chat": {**more["chat"], "words": O.say(more["chat"]["words"], lang), "hello": O.say(more["chat"].get("hello"), lang)}, "foot": O.foot(look["name"], more, hours, when["page"]), "foot_columns": more["footer"].get("columns", 1), "icon": s.icon(business, brand), "assistant_picture": s.icon(business, brand, "assistant"),
-                "questions": [{**{k: v for k, v in q.items() if k != "ask"}, "ask": O.say(q["ask"], lang)} for q in more["questions"]], "marks": [{"text": x, "stars": n} for ms in [O.marks_of(O.say(more["rating"].get("marks"), lang) or "")] if more["rating"]["style"] == "own" and len(ms) > 1 for x, n in zip(ms, O.mark_stars(len(ms)))], "foot_pictures": s.foot_pictures(business, brand),
+                "questions": [{**{k: v for k, v in q.items() if k != "ask"}, "ask": O.say(q["ask"], lang)} for q in more["questions"]], "forms": [{"id": f["id"], "name": O.say(f["name"], lang)} for f in more.get("forms", ())], "marks": [{"text": x, "stars": n} for ms in [O.marks_of(O.say(more["rating"].get("marks"), lang) or "")] if more["rating"]["style"] == "own" and len(ms) > 1 for x, n in zip(ms, O.mark_stars(len(ms)))], "foot_pictures": s.foot_pictures(business, brand),
                 "rating": {"style": more["rating"]["style"], "ask": O.say(more["rating"]["ask"], lang)}, "warn": d.strict["warn"], "address": s.address(business, brand)}
     def ask(s, business, customer, name, text, lang, brand="main", said=None, page="", visitor=None, greet=None, now=None, **more):
         """A customer asks on that page: the answers to the questions before the chat are checked here, and join the ticket as its first note."""
@@ -269,7 +269,8 @@ class OwnLooks:
         r = s.desks.ask(business, customer, name, text, lang, "help_page", brand, now=now, **more)
         if not r["ok"]: return r
         qs = {q["id"]: O.say(q["ask"], lang) for q in L.now[brand]["more"]["questions"]}
-        if a["kept"]: s.desks.first_note(business, r["id"], "\n".join(f"{qs[k]} {v}" for k, v in a["kept"].items()), now)
+        form = next((O.say(f["name"], lang) for f in L.now[brand]["more"].get("forms", ()) if f["id"] == (said or {}).get("_form")), "")
+        if a["kept"] or form: s.desks.first_note(business, r["id"], "\n".join([*([form] if form else []), *(f"{qs[k]} {v}" for k, v in a["kept"].items())]), now)
         if greet and visitor and greet.get("version") in ("a", "b") and any(g["id"] == greet.get("id") for g in L.now[brand]["more"]["greets"]): L.asked(brand, {"id": greet["id"], "version": greet["version"]}, visitor); s._keep(business, "", now)
         return r
 

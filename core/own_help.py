@@ -265,7 +265,10 @@ class OwnHelp:
         if not s.may(by, "people"): return no("rights")
         if p["role"] == "owner" and sum(x["role"] == "owner" for x in s.people) == 1: return no("last_owner")
         s._goes(p, by, at); return yes(id_)
-    def _goes(s, p, by, at): s._stop(p, at); s.views[:] = [v for v in s.views if v["team"] or v["by"] != p["id"]]; s.left[p["id"]] = p["name"]; s._drop(s.people, p, by, "person_removed", at)
+    def _goes(s, p, by, at):
+        for r in s.rules:
+            if r["then"] == "helper" and r["value"] == p["id"]: r["on"] = False
+        s._stop(p, at); s.views[:] = [v for v in s.views if v["team"] or v["by"] != p["id"]]; s.left[p["id"]] = p["name"]; s._drop(s.people, p, by, "person_removed", at)
     def _stop(s, p, at):
         """Their open tickets go back to the line and nothing new reaches them."""
         p["online"] = False
@@ -509,14 +512,32 @@ class OwnHelp:
         hit = [(spoken(own(a["title"]), ws) * 3 + spoken(own(a["text"]), ws), a) for a in s.articles if a["live"]]
         return [a for n, a in sorted((x for x in hit if x[0] > 0), key=lambda x: (-x[0], -x[1]["yes"], x[1]["id"]))][:3]
 
+    def _rule_only(s, x): return {k: v for k, v in (x.get("only") or {}).items() if k in R["rules"]["only"] and v not in ("", 0, None)}
     def _rule_bad(s, x):
+        U, o, then, value, whole = R["rules"], s._rule_only(x), x["then"], x["value"], lambda n, top: isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= top
         if len(words_of(x["words"])) > R["rules"]["words_max"]: return no("limit", limit=R["rules"]["words_max"])
         if (x["then"] == "team" and not s._in(s.teams, x["value"])) or (x["then"] == "ready_answer" and not s._in(s.ready, x["value"])): return no("not_found")
-        return no("step") if x["when"] != "opened" and x["then"] in ("team", "urgent") else None
+        if (then == "helper" and not s.person(value)) or (then == "label" and not s._in(s.labels, value)) or (o.get("kind") and not s._in(s.kinds, o["kind"])) or (o.get("label") and not s._in(s.labels, o["label"])): return no("not_found")
+        if then == "note" and not value.strip(): return no("empty")
+        if then == "note" and len(value) > U["note_max"]: return no("limit", limit=U["note_max"])
+        if o.get("time") not in (None, "open", "closed") or (x["when"] == "quiet") != ("hours" in o) or ("stars" in o and (x["when"] != "rated" or not whole(o["stars"], R["stars"][1]))): return no("step")
+        if "hours" in o and not whole(o["hours"], U["quiet_hours_max"]): return no("limit", limit=U["quiet_hours_max"])
+        return no("step") if (x["when"] != "opened" and then in ("team", "urgent", "helper")) or (x["when"] == "rated" and then == "ready_answer") else None
+    def _rule_fits(s, r, t, at):
+        """Everything the rule asks for is true of this ticket now."""
+        o = r.get("only") or {}
+        if r["words"] and not spoken(t["text"], r["words"]): return False
+        if any(o.get(k) and (t.get(k) or "") != o[k] for k in ("kind", "way", "country", "brand")): return False
+        if o.get("lang") and t["lang"].split("-")[0] != o["lang"].split("-")[0]: return False
+        if o.get("label") and o["label"] not in t.get("labels", ()): return False
+        if o.get("own_time") and not s._own_time(t["customer"], t.get("country", ""), at): return False
+        if o.get("time") and (bizcal.minutes(s._terms(t["team"], t["customer"], t.get("country", ""), at)[1], at, at + 1) > 0) != (o["time"] == "open"): return False
+        if o.get("stars") and (t["stars"] is None or t["stars"] > o["stars"]): return False
+        return not o.get("hours") or (t["paused"] is not None and at - t["paused"] >= o["hours"] * 60 and r["id"] not in t.get("quiet", ()))
 
     def add_rule(s, by, x, at):
         if not s.may(by, "set_up"): return no("rights")
-        return s._rule_bad(x) or s._full("rules", len(s.rules) + len(s.guides)) or s._put(s.rules, "r", {"when": x["when"], "words": words_of(x["words"]), "then": x["then"], "value": x["value"], "on": True, "runs": 0}, by, "rule_added", at)
+        return s._rule_bad(x) or s._full("rules", len(s.rules) + len(s.guides)) or s._put(s.rules, "r", {"when": x["when"], "words": words_of(x["words"]), "then": x["then"], "value": x["value"].strip(), "on": True, "runs": 0, **({"only": s._rule_only(x)} if s._rule_only(x) else {})}, by, "rule_added", at)
 
     def set_rule(s, by, id_, x, at):
         if not s.may(by, "set_up"): return no("rights")
@@ -524,7 +545,7 @@ class OwnHelp:
         if not r: return no("not_found")
         bad = s._rule_bad(x)
         if bad: return bad
-        r.update(when=x["when"], words=words_of(x["words"]), then=x["then"], value=x["value"]); s._did(by, "rule_changed", id_, at); return yes(id_)
+        r.update(when=x["when"], words=words_of(x["words"]), then=x["then"], value=x["value"].strip()); r.pop("only", None); o = s._rule_only(x); r.update({"only": o} if o else {}); s._did(by, "rule_changed", id_, at); return yes(id_)
 
     def switch_rule(s, by, id_, on, at):
         r = s._in(s.rules, id_)
@@ -532,24 +553,32 @@ class OwnHelp:
         if not s.may(by, "set_up"): return no("rights")
         r["on"] = on; s._did(by, "rule_on" if on else "rule_off", id_, at); return yes(id_)
 
-    def try_rule(s, words):
+    def try_rule(s, words, only=None):
         """Which past tickets a rule would have met; it writes and sends nothing."""
-        hit = [t for t in s.tickets if not words or spoken(t["text"], words)]
+        r = {"id": "", "words": words, "only": {k: v for k, v in (only or {}).items() if k != "hours"}}; hit = [t for t in s.tickets if s._rule_fits(r, t, t["asked"])]
         return {"met": len(hit), "of": len(s.tickets), "refs": [t["ref"] for t in hit[-5:]]}
 
     def _run(s, t, when, at):
         for r in s.rules:
-            if not r["on"] or r["when"] != when or (r["words"] and not spoken(t["text"], r["words"])): continue
+            if not r["on"] or r["when"] != when or not s._rule_fits(r, t, at): continue
             r["runs"] += 1
+            if when == "quiet": t.setdefault("quiet", []).append(r["id"])
             if r["then"] == "team":
                 t["team"] = r["value"]
                 if not any(k["id"] == t["kind"] and k["team"] == r["value"] for k in s.kinds): t["kind"] = ""
             elif r["then"] == "urgent": t["urgent"] = True
+            elif r["then"] == "helper":
+                p = s.person(r["value"])
+                if t["step"] == "waiting" and p and p in s._who(t) and p["online"] and "lost" not in p: s._give(t, p["id"], at)
+            elif r["then"] == "label":
+                have = t.setdefault("labels", [])
+                if r["value"] not in have and len(have) < R["labels"]["each_max"]: have.append(r["value"])
+            elif r["then"] == "note": t["messages"].append({"from": "note", "who": "rule", "text": s.clean(r["value"]), "at": at, "origin": f"{r['id']}:{t['id']}:{when}:{at}"})
             elif r["then"] == "tell_lead": s.told.append({"id": t["id"], "why": when}); t["toldLead"] = True
             else:
                 said = s.ready_for(r["value"], t["id"])
                 if said:
-                    t["messages"].append({"from": "assistant", "who": "rule", "text": said, "at": at, "origin": f"{r['id']}:{t['id']}:{when}"}); s._in(s.ready, r["value"])["used"] += 1
+                    t["messages"].append({"from": "assistant", "who": "rule", "text": said, "at": at, "origin": f"{r['id']}:{t['id']}:{when}" + (f":{at}" if when in ("written", "quiet") else "")}); s._in(s.ready, r["value"])["used"] += 1
             t["steps"].append({"at": at, "by": "rule", "what": f"rule_{r['then']}", "to": r["id"]})
 
     # ---- step-by-step help: t["guide"] = {"id", "name", "did", "of", "last", "why", "at"}; why "" while it goes on
@@ -813,7 +842,7 @@ class OwnHelp:
         if t["step"] == "closed" or (t["solved"] is not None and at - t["solved"] > R["reopen_minutes"]):
             return s.open(customer, t["name"], t["way"], text, t["lang"], at, brand=t["brand"], kind=t["kind"], origin=origin, after=t["id"])
         s.seen.add(origin); t["messages"].append({"from": "customer", "who": customer, "text": s.clean(text.strip()), "at": at, "origin": origin})
-        t.pop("aside", None)
+        t.pop("aside", None); t.pop("quiet", None)
         if s._guided(t): s._guide_end(t, "wrote", at)
         if t["step"] == "for_customer":
             s._resume(t, at); t["step"] = "with_helper"
@@ -824,7 +853,7 @@ class OwnHelp:
             t["steps"].append({"at": at, "by": customer, "what": "opened_again"}); h = s.person(t["helper"]) if t["helper"] else None
             if h and h["online"]: t["step"] = "with_helper"
             else: t["helper"], t["step"] = None, "waiting"
-        return yes(id_)
+        s._run(t, "written", at); return yes(id_)
 
     def solve(s, by, id_, at):
         t, bad = s._mine(by, id_)
@@ -972,6 +1001,7 @@ class OwnHelp:
         if not s.may(by, "set_up"): return no("rights")
         x = s._in(s.labels, id_)
         if not x: return no("not_found")
+        if any((r["then"] == "label" and r["value"] == id_) or (r.get("only") or {}).get("label") == id_ for r in s.rules): return no("in_use")
         for t in s.tickets:
             if id_ in t.get("labels", ()): t["labels"].remove(id_)
         return s._drop(s.labels, x, by, "label_removed", at)
@@ -1174,6 +1204,8 @@ class OwnHelp:
         for t in s.tickets:
             if "aside" in t and at >= t["aside"]: del t["aside"]; t["steps"].append({"at": at, "by": "desk", "what": "aside_over"})
         for t in s.tickets:
+            if t["step"] == "for_customer": s._run(t, "quiet", at)
+        for t in s.tickets:
             if t.get("word") and not t["word"].get("told") and s._is_open(t) and s._word_near(t, at): t["word"]["told"] = True; s.told.append({"id": t["id"], "why": "late"}); gone(t); out.append(t["id"])
         for t in s.tickets:
             if s._is_open(t) and t["answered"] is None and not any(x["what"] == "nearly_late" for x in t["steps"]) and s._clock_of(t, at, "answer")["state"] in ("at_risk", "missed"):
@@ -1188,7 +1220,29 @@ class OwnHelp:
         if not t or t["customer"] != customer: return no("not_found")
         if t["solved"] is None or (t["stars"] is not None and t["step"] != "solved"): return no("step")
         if not isinstance(stars, int) or isinstance(stars, bool) or not R["stars"][0] <= stars <= R["stars"][1]: return no("stars")
-        t["stars"], t["said"] = stars, s.clean(said.strip()); return yes(id_)
+        new = t["stars"] != stars; t["stars"], t["said"] = stars, s.clean(said.strip())
+        if new: s._run(t, "rated", t["solved"])
+        return yes(id_)
+
+    # ---- what happens now, and the days behind it, for a lead
+    def live(s, by, at):
+        """The desk at this minute: how many wait, the longest wait, what is late, and who is here with how many tickets. Nothing of it is kept."""
+        if not s.may(by, "reports"): return None
+        open_ = [t for t in s.tickets if s._is_open(t)]; wait = [t for t in open_ if t["step"] == "waiting" and not s._later(t, at)]
+        return {"waiting": len(wait), "longest": max((at - t["asked"] for t in wait), default=0), "late": sum(t["answered"] is None and t["promise"] < at for t in open_), "with_helper": sum(t["step"] == "with_helper" for t in open_), "for_customer": sum(t["step"] == "for_customer" for t in open_),
+                "teams": [{"id": m["id"], "waiting": sum(t["team"] == m["id"] for t in wait), "open": sum(t["team"] == m["id"] for t in open_)} for m in s.teams],
+                "here": [{"id": p["id"], "open": s._load(p["id"]), "most": p.get("most", R["max_open"])} for p in s.people if p["online"] and "lost" not in p]}
+    def by_day(s, by, days, at):
+        """Each of the last days: how many asked, how many were solved and how many of those that day were answered in time; and at which hour they ask."""
+        if not s.may(by, "reports"): return None
+        last = s._local(at) // 1440; day = lambda m: s._local(m) // 1440; rows = {d: {"day": d, "asked": 0, "solved": 0, "in_time": 0, "answered": 0} for d in range(last - days + 1, last + 1)}; hours = [0] * 24
+        for t in s.tickets:
+            r = rows.get(day(t["asked"]))
+            if r:
+                r["asked"] += 1; hours[s._local(t["asked"]) % 1440 // 60] += 1
+                if t["answered"] is not None: r["answered"] += 1; r["in_time"] += t["answered"] <= t["promise"]
+            if t["solved"] is not None and day(t["solved"]) in rows: rows[day(t["solved"])]["solved"] += 1
+        return {"days": list(rows.values()), "hours": hours}
 
     def to_review(s, by):
         """Solved tickets for a lead to read: every low rating and one in twenty of the rest, never the lead's own. On Max also every one that went wrong
@@ -1536,7 +1590,7 @@ class OwnHelp:
         x, runs = copy.deepcopy(x), {r["id"]: r["runs"] for r in s.rules}
         for r in x["rules"]:
             r["runs"] = runs.get(r["id"], r["runs"])
-            if r["then"] == "ready_answer" and not s._in(s.ready, r["value"]): r["on"] = False
+            if (r["then"] == "ready_answer" and not s._in(s.ready, r["value"])) or (r["then"] == "label" and not s._in(s.labels, r["value"])): r["on"] = False
         for k in ("hours", "teams", "kinds", "rules"): getattr(s, k)[:] = x[k]
         for y in x["people"]:
             p = s.person(y["id"])
@@ -1583,7 +1637,7 @@ class OwnHelp:
         """Where this past ticket would go with this set-up, and what the customer would be told."""
         kind = s.kind_of(t["text"]); team = (s._in(s.kinds, kind) or {"team": s.teams[0]["id"]})["team"]; urgent = False
         for r in s.rules:
-            if not r["on"] or r["when"] != "opened" or (r["words"] and not spoken(t["text"], r["words"])): continue
+            if not r["on"] or r["when"] != "opened" or not s._rule_fits(r, {**t, "kind": kind, "team": team}, t["asked"]): continue
             if r["then"] == "team":
                 team = r["value"]
                 if (s._in(s.kinds, kind) or {"team": ""})["team"] != team: kind = ""

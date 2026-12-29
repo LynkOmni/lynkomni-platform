@@ -196,3 +196,10 @@
 .ohd-see { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 12px; }
 .oat a { color: var(--brand-ink); font-weight: 600; } .owp .owp-page > h2 { font-size: 20px; line-height: 1.3; }
 .sow-set.ohd-pics { display: flex; flex-direction: column; gap: 10px; } .ohd-pics > p { margin: 0; }
+/* the desk at this minute, and the days behind it as bars */
+.ov-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr)); gap: 8px; } .ov-tile { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; overflow-wrap: anywhere; } .ov-tile strong { font: 700 20px/1.2 var(--font-heading); color: var(--text-primary); } .ov-tile span { font-size: 13px; color: var(--text-secondary); }
+.ov-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; align-items: start; } .ov-chart { margin: 0; min-inline-size: 0; } .ov-chart figcaption { font: 600 14px/1.4 var(--font-body); color: var(--text-primary); margin-block-end: 6px; } .ov-chart .owp-may { margin-block-start: 10px; }
+.ov-top { margin: 0; font: 600 11px/16px var(--font-body); color: var(--text-secondary); border-block-end: 1px solid var(--border-subtle); }
+.ov-bars { display: flex; align-items: flex-end; gap: 2px; block-size: 120px; border-block-end: 1px solid var(--border-subtle); } .ov-col { flex: 1 1 0; min-inline-size: 0; block-size: 100%; display: flex; align-items: flex-end; justify-content: center; } .ov-col i { inline-size: 100%; max-inline-size: 24px; background: var(--brand-ink); border-start-start-radius: 4px; border-start-end-radius: 4px; block-size: max(2px, calc(100% * var(--ov))); } .ov-col i.ov-zero { background: var(--border-subtle); } .ov-col:hover i { opacity: .7; }
+.ov-ticks { display: flex; gap: 2px; } .ov-ticks small { flex: 1 1 0; min-inline-size: 0; font: 400 11px/16px var(--font-body); color: var(--text-secondary); overflow-wrap: anywhere; }
+.olv-form { display: flex; flex-direction: column; gap: 8px; margin-block-end: 12px; }

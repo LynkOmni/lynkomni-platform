@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
+ "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
  "texts": {
   "em_account_close_requested": "Kontoen din blir stengt",
   "em_account_created": "LynkOmni-kontoen din er klar",
@@ -90,7 +90,6 @@
   "em_outside_sign_in_unlinked": "En måte å logge inn på ble fjernet",
   "em_own_help_answered": "{name} har svart på forespørselen din",
   "em_own_help_asked": "{name} ber om rådet ditt",
-  "em_own_help_given": "{name}: en supportsak venter på deg",
   "em_own_help_received": "Vi har fått forespørselen din",
   "em_own_help_report": "En planlagt rapport fra kundestøtten din er klar",
   "em_own_help_solved": "Forespørselen din er løst",

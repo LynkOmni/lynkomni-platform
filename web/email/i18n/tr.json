@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
+ "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
  "texts": {
   "em_account_close_requested": "Hesabınız kapatılacak",
   "em_account_created": "LynkOmni hesabınız hazır",
@@ -90,7 +90,6 @@
   "em_outside_sign_in_unlinked": "Bir giriş yolu kaldırıldı",
   "em_own_help_answered": "{name} talebinizi yanıtladı",
   "em_own_help_asked": "{name} görüşünüzü istiyor",
-  "em_own_help_given": "{name}: bir destek talebi sizi bekliyor",
   "em_own_help_received": "Talebiniz bize ulaştı",
   "em_own_help_report": "Planladığınız yardım masası raporu hazır",
   "em_own_help_solved": "Talebiniz çözüldü",

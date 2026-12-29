@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
+ "source_sha256": "e4f1df1d947ae06db7e881f18cd20ee63984235adf5943d677d9cc2fb4b0d46a",
  "texts": {
   "hlp_size": "Taille de l'écran",
   "hlp_tablet": "Tablette",
@@ -23,6 +23,7 @@
   "ohc_rule": "À cette heure-là, une personne capable de résoudre cela sera là pour vous. Inutile d’attendre ici.",
   "ohc_take": "Prendre cette heure",
   "ohc_yours": "Votre heure : {when}. Inutile d’attendre ici.",
+  "ohe_form_pick": "De quoi s'agit-il ?",
   "ohg_cannot": "Je ne peux pas le faire",
   "ohg_done": "Terminé",
   "ohg_eg": "Lecteur de cartes",

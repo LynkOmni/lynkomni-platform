@@ -20,7 +20,7 @@ export function oatHtml(L: OatLook, text: string, pics: readonly OatPicture[] = 
     const s = raw.trimEnd(), h = /^#{1,3} +(.+)$/.exec(s), li = /^(?:([-•])|[0-9]{1,3}[.)]) +(.+)$/.exec(s), p = /^\[\[([0-9]{1,3})\]\]$/.exec(s.trim());
     if (!s.trim()) { stop(); continue; } if (h) { stop(); out.push(`<h${head} dir="auto">${oatLine(L, h[1]!)}</h${head}>`); continue; }
     if (p) { const x = pics.find((y) => y.n === Number(p[1])); stop(); if (x) out.push(`<figure class="oat-pic">${pictureHtml(x.src, x.shows, "4 / 3")}<figcaption dir="auto">${L.esc(x.shows)}</figcaption></figure>`); continue; }
-    if (li) { const kind = li[1] ? "ul" : "ol"; if (list !== kind) { stop(); list = kind; out.push(kind === "ol" ? `<ol data-order="fixed" data-why="steps">` : `<ul data-order="fixed" data-why="steps">`); } out.push(`<li dir="auto">${oatLine(L, li[2]!)}</li>`); continue; }
+    if (li) { const kind = li[1] ? "ul" : "ol"; if (list !== kind) { stop(); list = kind; out.push(kind === "ol" ? `<ol dir="auto" data-order="fixed" data-why="steps">` : `<ul dir="auto" data-order="fixed" data-why="steps">`); } out.push(`<li>${oatLine(L, li[2]!)}</li>`); continue; }
     if (list) stop(); para.push(oatLine(L, s));
   }
   stop(); return `<div class="oat">${out.join("")}</div>`;

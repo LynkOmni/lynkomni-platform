@@ -58,6 +58,10 @@ def random_whole(r, loud):
             q = {"id": f"q{i + 1}", "ask": words(), "kind": pick(["text", "choice", "choice", "number"]), "choices": pick([["Yes", "No"], ["One", " "], []]), "must": r.random() < .5}
             if i and r.random() < .6: q["after"] = {"id": f"q{r.randrange(1, i + 2)}", "is": pick(["Yes", "No", "Maybe"])}
             m["questions"].append(q)
+        if r.random() < .4:
+            m["forms"] = [{"id": f"f{i + 1}", "name": pick([{"en": f"Form {i}"}, {"fr": "Retour"}, {"en": " "}])} for i in range(pick([1, 2, 3]))]
+            for q in m["questions"]:
+                if r.random() < .5: q["form"] = pick(["f1", "f2", "f9"])
     if some():
         for i in range(pick([1, 3, 6])):
             m["greets"].append({"id": f"g{i + 1}", "page": pick(["", *PAGES]), "who": pick(["", "", "new", "back"]), "lang": pick(["", "", "fr", "ar"]), "open": pick(["", "", "open", "closed"]), "days": sorted(r.sample(range(1, 8), pick([0, 0, 0, 2]))), "words": pick([{"en": f"Welcome {i}"}, {"fr": f"Accueil {i}"}, {}]), "second": pick([{}, {"en": f"Other {i}"}])})

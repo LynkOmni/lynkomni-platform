@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
+ "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
  "texts": {
   "em_account_close_requested": "Akaunti yako itafungwa",
   "em_account_created": "Akaunti yako ya LynkOmni iko tayari",
@@ -90,7 +90,6 @@
   "em_outside_sign_in_unlinked": "Njia ya kuingia imeondolewa",
   "em_own_help_answered": "{name} amejibu ombi lako",
   "em_own_help_asked": "{name} inaomba ushauri wako",
-  "em_own_help_given": "{name}: tiketi ya usaidizi inakusubiri",
   "em_own_help_received": "Tumepokea ombi lako",
   "em_own_help_report": "Ripoti uliyopanga ya dawati la msaada iko tayari",
   "em_own_help_solved": "Ombi lako limetatuliwa",

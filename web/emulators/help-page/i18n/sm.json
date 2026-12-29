@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
+ "source_sha256": "e4f1df1d947ae06db7e881f18cd20ee63984235adf5943d677d9cc2fb4b0d46a",
  "texts": {
   "hlp_size": "Tele o le lau",
   "hlp_tablet": "Tapeleti",
@@ -23,6 +23,7 @@
   "ohc_rule": "O le a i ai i lena taimi se tagata e mafai ona foʻia lenei mea mo oe. E te lē manaʻomia ona faʻatali iinei.",
   "ohc_take": "Ave lenei taimi",
   "ohc_yours": "Lou taimi: {when}. E te lē manaʻomia ona faʻatali iinei.",
+  "ohe_form_pick": "O le ā le mataupu?",
   "ohg_cannot": "E lē mafai ona ou faia lenei mea",
   "ohg_done": "Ua uma",
   "ohg_eg": "Masini faitau kata",

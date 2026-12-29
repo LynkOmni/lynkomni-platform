@@ -126,6 +126,12 @@ class OwnHelpTest(unittest.TestCase):
         at = f"/kivu.fresh/help/articles/{a}"; self.assertEqual(L.article_address("kivu", a), f"https://shop.lynkomni.com{at}"); self.assertEqual(L.answer(at), {"status": 200, "business": "kivu", "brand": "main", "article": a}); self.assertEqual(L.answer(at.upper())["status"], 301); self.assertEqual(L.answer("/kivu.fresh/help/articles/p99")["status"], 404)
         self.assertTrue(self.k.drop_picture("kivu", "ama", a, 1)["ok"]); self.assertEqual(self.p.images.shown("kivu", "article_photo", a), []); self.do("ama", "show_article", a, False); self.assertIsNone(self.k.page_article("kivu", a, "en")); self.assertEqual(L.answer(at)["status"], 404)
 
+    def test_automatic_work_with_conditions_acts_by_itself_once_for_each_silence(self):
+        l = self.do("ama", "set_label", "", "Chat")["id"]; self.assertTrue(self.do("ama", "add_rule", {"when": "opened", "words": [], "then": "label", "value": l, "only": {"way": "chat"}})["ok"]); self.assertTrue(self.do("ama", "add_rule", {"when": "quiet", "words": [], "then": "note", "value": "Call them", "only": {"hours": 24}})["ok"])
+        t = self.ask()["id"]; d = self.k._desk("kivu"); x = d.find(t); self.assertEqual(x["labels"], [l]); x["step"], x["paused"] = "for_customer", MON // 60; self.k._keep("kivu", "waits", t, MON)
+        notes = lambda: sum(m["from"] == "note" for m in self.k._desk("kivu").find(t)["messages"]); self.k.tick("kivu", MON + 3600); self.assertEqual(notes(), 0); self.k.tick("kivu", MON + 86400 + 60); self.k.tick("kivu", MON + 86400 + 120); self.assertEqual(notes(), 1)
+        live = d.live("ama", MON // 60); self.assertEqual((live["for_customer"], [p["id"] for p in live["here"]]), (1, ["ama"])); self.assertIsNone(d.live("nobody", MON // 60)); self.assertEqual(sum(x["asked"] for x in d.by_day("ama", 2, MON // 60)["days"]), 1)
+
     def test_a_helper_hears_once_of_each_ticket_they_get(self):
         t = self.ask()["id"]; mine = lambda: [x for x in self.p.notifier.lines.values() if x["kind"] == "own_help_given"]; self.assertEqual([x["person"] for x in mine()], ["ama"]); self.k.tick("kivu", MON + 60); self.assertEqual(len(mine()), 1); self.assertNotIn("delivery", json.dumps(mine(), default=str).lower())
 

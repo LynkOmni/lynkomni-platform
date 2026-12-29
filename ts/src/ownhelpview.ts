@@ -8,7 +8,7 @@ import { ATTACHMENTS } from "./attachments.generated.js";
 import { attachLimitMb, judgeFile } from "./attachments.js";
 import type { AttachmentRegister } from "./attachments.js";
 import type { OwnHelpDesk } from "./ownhelp.js";
-import type { OhAdvice, OhDay, OhFigure, OhFile, OhFind, OhMessage, OhOwn, OhPartner, OhReport, OhRes, OhRole, OhRow, OhStrict, OhSwitch, OhSplit, OhThen, OhTicket, OhTrial, OhWhen, OhWhy } from "./ownhelp.js";
+import type { OhAdvice, OhDay, OhFigure, OhFile, OhFind, OhMessage, OhOnly, OhOwn, OhPartner, OhReport, OhRes, OhRole, OhRow, OhRule, OhRuleSet, OhStrict, OhSwitch, OhSplit, OhThen, OhTicket, OhTrial, OhWhen, OhWhy } from "./ownhelp.js";
 import { SUPPORT_PLANS } from "./supportplans.generated.js";
 import { spHas, spLimit } from "./supportplan.js";
 import type { SpLimit } from "./supportplan.js";
@@ -22,6 +22,8 @@ import { newOhhState, ohhAct, ohhArticles, ohhAskHtml, ohhHandHtml, ohhInput, oh
 import { oatAdd, oatHtml } from "./ownarticle.js";
 import { pictureProblemsHtml, pictureRulesHtml } from "./brandview.js";
 import type { PicProblem } from "./brandview.js";
+import { ovDaysHtml, ovLiveHtml } from "./ownlive.js";
+import type { OvLook } from "./ownlive.js";
 import { ohhDoc, ohhOut } from "./ownticketdoc.js";
 import type { OhhHost, OhhKit, OhhState } from "./ownhandview.js";
 import { ohmUnsure, ownMailHtml } from "./ownmailview.js";
@@ -162,8 +164,8 @@ function ohvTicket(L: OhvLook, st: OhvState, t: OhTicket): string {
 const OHV_PARTS: Readonly<Record<OhvPart, { label: string; limit?: SpLimit }>> = { people: { label: "sow_l_helpers", limit: "helpers" }, teams: { label: "sow_l_teams", limit: "teams" }, hours: { label: "ohv_hours", limit: "calendars" }, kinds: { label: "ohv_kinds" }, ready: { label: "sow_l_ready_answers", limit: "ready_answers" }, articles: { label: "sow_l_articles", limit: "articles" }, rules: { label: "ohv_rules", limit: "rules" }, guides: { label: "ohg_title", limit: "rules" }, roles: { label: "ohx_roles" }, signin: { label: "ohx_sign_in" }, partners: { label: "oho_title" }, strict: { label: "ohx_strict" }, times: { label: "oht_title" }, mail: { label: "ohr_w_email" }, labels: { label: "ohd_labels" }, fields: { label: "ohd_fields" }, sections: { label: "ohd_sections" } };
 const OHV_ROLE: Readonly<Record<OhRole, string>> = { owner: "ohv_owner", lead: "ohv_lead", helper: "ohv_helper" };
 const OHX_RIGHT = { answer: "ohx_answer", set_up: "ohv_setup", review: "sud_review", reports: "ohv_report", take_data: "ohv_take" } as const;
-const OHV_WHEN: Readonly<Record<OhWhen, string>> = { opened: "ohv_w_opened", late: "ohv_w_late", solved: "ohv_w_solved" };
-const OHV_THEN: Readonly<Record<OhThen, string>> = { team: "ohv_t_team", urgent: "ohv_t_urgent", ready_answer: "ohv_t_ready", tell_lead: "ohv_t_lead" };
+const OHV_WHEN: Readonly<Record<OhWhen, string>> = { opened: "ohv_w_opened", written: "ohe_w_written", quiet: "ohe_w_quiet", rated: "ohe_w_rated", late: "ohv_w_late", solved: "ohv_w_solved" };
+const OHV_THEN: Readonly<Record<OhThen, string>> = { team: "ohv_t_team", urgent: "ohv_t_urgent", helper: "ohe_t_helper", label: "ohe_t_label", note: "sud_add_note", ready_answer: "ohv_t_ready", tell_lead: "ohv_t_lead" };
 const OHG_WHY: Readonly<Record<string, string>> = { said_no: "ohg_no", asked_person: "ohg_ask", wrote: "ohg_ask", idle: "ohg_idle" };
 const OHD_KIND = { text: "ohv_text", number: "ohd_number", day: "ohd_day", choice: "ohd_choice", yes: "ohd_yesno" } as const;
 const OHV_TIMES = [30, 60, 120, 240, 480, 960, 1440, 2880, 4320];
@@ -188,7 +190,7 @@ function ohvRows(L: OhvLook, st: OhvState): { title: string; about: string; id: 
     case "guides": return D.guides.map((g) => { const most = Math.max(...g.stops), names = new Intl.DisplayNames([L.lang], { type: "language", fallback: "code" }); return { id: g.id, title: g.name, about: [D.kinds.find((k) => k.id === g.kind)?.name ?? "", g.words.join(", "), Object.keys(g.steps[0]!.text).filter((l) => g.steps.every((s) => s.text[l]?.trim())).map((l) => names.of(l) ?? l).join(", "), g.runs ? w("ohg_count", { solved: L.num(g.solved), of: L.num(g.runs) }) : "", most ? w("ohg_stop", { n: L.num(g.stops.indexOf(most) + 1) }) : ""].filter(Boolean).join(" · "), act: ohvBtn(L, `ohv:guide:${g.id}`, g.on ? "ohv_on" : "ohv_off", "", ` aria-pressed="${g.on}"`) }; });
     case "partners": return D.partners.map((p) => ({ id: p.id, title: p.name, about: p.firm }));
     case "times": return D.times.map((x) => ({ id: x.id, title: x.what === "country" ? ohwCountry(L, x.who) : x.name, about: `${w(x.what === "country" ? "oht_country" : x.from || x.to || x.hours ? "oht_contract" : "oht_customer")} · ${w("ohv_answer_in")}: ${ohvTime(L, x.answer)} · ${w("ohv_solve_in")}: ${ohvTime(L, x.solve)}${x.from || x.to ? ` · ${[x.from, x.to].map((d) => (d ? ohtDate(L, d) : "")).join(" – ")}` : ""}${x.hours ? ` · ${D.hours.find((h) => h.id === x.hours)?.name ?? ""}` : ""}` }));
-    default: return D.rules.map((r) => ({ id: r.id, title: w(OHV_THEN[r.then]) + (r.then === "team" ? `: ${team(r.value)}` : ""), about: `${w(OHV_WHEN[r.when])}${r.words.length ? ` · ${r.words.join(", ")}` : ""}`, act: ohvBtn(L, `ohv:rule:${r.id}`, r.on ? "ohv_on" : "ohv_off", "", ` aria-pressed="${r.on}"`) }));
+    default: return D.rules.map((r) => ({ id: r.id, title: w(OHV_THEN[r.then]) + (r.then === "team" ? `: ${team(r.value)}` : r.then === "helper" ? `: ${ohvName(D, r.value)}` : r.then === "label" ? `: ${D.labels.find((l) => l.id === r.value)?.name ?? "–"}` : ""), about: ohvRuleSays(L, st, r), act: ohvBtn(L, `ohv:rule:${r.id}`, r.on ? "ohv_on" : "ohv_off", "", ` aria-pressed="${r.on}"`) }));
   }
 }
 const ohtDate = (L: OhvLook, d: string): string => new Intl.DateTimeFormat(L.lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${d}T00:00:00Z`));
@@ -209,6 +211,27 @@ function ohdArticleForm(L: OhvLook, st: OhvState): string {
     ${a?.live ? "" : `<label class="sup-field" for="ohdDay"><span>${esc(w("ohd_show_on"))}</span><input type="date" id="ohdDay" placeholder="2027-01-31" data-in="ohv:day" min="${new Date((today + 1) * 86_400_000).toISOString().slice(0, 10)}" value="${esc(day)}"></label>`}
     ${a?.was?.length ? `<fieldset class="sow-set"><legend>${esc(w("ohd_earlier"))}</legend>${a.was.map((x, i) => `<details class="owp-may"><summary>${esc(L.when(x.at))} · <bdi>${esc(ohvName(D, x.by))}</bdi></summary>${oatHtml(L, own(x.text), pics)}<div class="sup-btns">${ohvBtn(L, `ohv:putback:${i}`, "ohd_put_back")}</div></details>`).join("")}</fieldset>` : ""}`;
 }
+/** The rule as it is written now, from the boxes of its form. */
+function ohvRuleOf(st: OhvState): OhRuleSet {
+  const v = (k: string): string => st.f[k] ?? "", when = (v("when") || "opened") as OhWhen, then = (v("then") || "tell_lead") as OhThen, only: OhOnly = {};
+  for (const k of ["kind", "way", "lang", "country", "brand", "label", "time", "own_time"] as const) if (v(`o_${k}`)) only[k] = v(`o_${k}`);
+  if (when === "rated" && Number(v("o_stars"))) only.stars = Number(v("o_stars")); if (when === "quiet") only.hours = Number(v("o_hours") || 24);
+  return { when, words: ohvWords(v("words")), then, value: then === "team" ? v("team") : then === "ready_answer" ? v("ready") : then === "helper" ? v("rhelper") : then === "label" ? v("rlabel") : then === "note" ? v("rnote") : "", only };
+}
+const ohvMayThen = (when: OhWhen): OhThen[] => (Object.keys(OHV_THEN) as OhThen[]).filter((x) => when === "opened" || !["team", "urgent", "helper"].includes(x)).filter((x) => when !== "rated" || x !== "ready_answer");
+/** Automatic work: when, only if, then. What it would have met before is said while it is written. */
+function ohvRuleForm(L: OhvLook, st: OhvState, teams: string): string {
+  const D = st.D, { t: w } = L, v = (k: string): string => st.f[k] ?? "", when = (v("when") || "opened") as OhWhen, then = v("then") || "tell_lead", list = (rows: readonly { id: string; name: string }[]): { value: string; label: string }[] => ohvSorted(L, rows.map((x) => ({ value: x.id, label: x.name }))), any = (k: string, label: string, opts: { value: string; label: string }[]): string => (opts.length ? ohvPick(L, `oheO_${k}`, `o_${k}`, label, v(`o_${k}`), [{ value: "", label: w("ohw_all") }, ...opts], false) : "");
+  const x = ohvRuleOf(st), tried = x.words.length ? D.tryRule(x.words, x.only) : null, langs = [...new Set([...SUPPORT_LANGS, ...D.tickets.map((t) => t.lang.split("-")[0]!)])];
+  return `${ohvPick(L, "ohvWhen", "when", "ohv_when", when, (Object.keys(OHV_WHEN) as OhWhen[]).map((k) => ({ value: k, label: w(OHV_WHEN[k]) })), false)}${when === "quiet" ? ohvPick(L, "oheHours", "o_hours", "ohe_hours", v("o_hours") || "24", [1, 4, 12, 24, 48, 72, 168].map((n) => ({ value: String(n), label: L.num(n) })), false) : ""}${when === "rated" ? ohvPick(L, "oheStars", "o_stars", "ohe_stars", v("o_stars") || "2", [1, 2, 3, 4, 5].map((n) => ({ value: String(n), label: L.num(n) })), false) : ""}${ohvBox(L, "ohvWords", "words", "ohv_if_words", v("words"), w("ohv_words_hint"), true)}
+    <fieldset class="sow-set sow-stack"><legend>${L.esc(w("ohe_only"))}</legend>${any("kind", "ohv_kinds", list(D.kinds))}${any("way", "ohr_way", ohvSorted(L, Object.entries(OHR_WAY).map(([value, k]) => ({ value, label: w(k) }))))}${any("lang", "sud_lang", ohvSorted(L, langs.map((l) => ({ value: l, label: ohrLang(L, l) }))))}${any("country", "oht_country", ohvSorted(L, [...new Set([...(L.countries ?? []), ...(v("o_country") ? [v("o_country")] : [])])].map((c) => ({ value: c, label: ohwCountry(L, c) }))))}${st.brands.length > 1 ? any("brand", "ohv_brand", list(st.brands)) : ""}${any("label", "ohd_label", list(D.labels))}${any("time", "ohv_hours", [{ value: "open", label: w("ohw_open") }, { value: "closed", label: w("ohr_closed") }])}${D.times.length ? any("own_time", "oht_title", [{ value: "yes", label: w("ohe_own_time") }]) : ""}</fieldset>
+    ${tried ? `<p role="status">${L.esc(w("ohv_try", { n: L.num(tried.met), all: L.num(tried.of) }))}</p>` : ""}${ohvPick(L, "ohvThen", "then", "ohv_then", then, ohvMayThen(when).map((k) => ({ value: k, label: w(OHV_THEN[k]) })), false)}${then === "team" ? teams : ""}${then === "ready_answer" ? ohvPick(L, "ohvReadyIs", "ready", "sow_l_ready_answers", v("ready"), ohvSorted(L, D.ready.map((a) => ({ value: a.id, label: a.title })))) : ""}${then === "helper" ? ohvPick(L, "oheHelper", "rhelper", "ohv_helper", v("rhelper"), list(D.people)) : ""}${then === "label" ? ohvPick(L, "oheLabel", "rlabel", "ohd_label", v("rlabel"), list(D.labels)) : ""}${then === "note" ? ohvBox(L, "oheNote", "rnote", "sud_note_only", v("rnote"), w("sud_note_hint"), true) : ""}`;
+}
+/** What a rule asks for, in words, for the list of rules. */
+function ohvRuleSays(L: OhvLook, st: OhvState, r: OhRule): string {
+  const D = st.D, { t: w } = L, o = r.only ?? {}, name = (rows: readonly { id: string; name: string }[], id: string): string => rows.find((x) => x.id === id)?.name ?? "–";
+  return [`${w(OHV_WHEN[r.when])}${o.hours ? ` (${w("ohe_hours")}: ${L.num(o.hours)})` : ""}${o.stars ? ` (${w("ohe_stars")}: ${L.num(o.stars)})` : ""}`, r.words.join(", "), o.kind ? name(D.kinds, o.kind) : "", o.way ? w(OHR_WAY[o.way] ?? "ohr_way") : "", o.lang ? ohrLang(L, o.lang) : "", o.country ? ohwCountry(L, o.country) : "", o.brand ? name(st.brands, o.brand) : "", o.label ? name(D.labels, o.label) : "", o.time ? `${w("ohv_hours")}: ${w(o.time === "open" ? "ohw_open" : "ohr_closed")}` : "", o.own_time ? w("ohe_own_time") : ""].filter(Boolean).join(" · ");
+}
 function ohvForm(L: OhvLook, st: OhvState): string {
   const D = st.D, f = st.f, v = (k: string): string => f[k] ?? "", { t: w } = L, name = (hint: string): string => ohvBox(L, "ohvName", "name", "ohv_name", v("name"), hint), teams = ohvPick(L, "ohvTeam", "team", "ohv_team", v("team"), ohvTeams(L, D));
   const half: Opt[] = Array.from({ length: 49 }, (_, i) => ({ value: String(i * 30), label: ohvClock(L, i * 30) }));
@@ -222,8 +245,8 @@ function ohvForm(L: OhvLook, st: OhvState): string {
     : st.part === "guides" ? `${name(w("sup_is_delivery_late"))}${ohvPick(L, "ohgKind", "gkind", "ohw_kind", v("gkind"), [{ value: "", label: w("ohg_any") }, ...ohvSorted(L, D.kinds.map((k) => ({ value: k.id, label: k.name })))], false)}${ohvBox(L, "ohvWords", "words", "ohv_words", v("words"), w("ohv_words_hint"), true)}${ohvBox(L, "ohvText", "text", "ohg_steps", v("text"), w("ohg_hint"), true, Math.min(12, Math.max(4, v("text").split("\n").length + 1)))}`
     : st.part === "kinds" ? `${name(w("sup_is_delivery_late"))}${teams}${ohvBox(L, "ohvWords", "words", "ohv_words", v("words"), w("ohv_words_hint"), true)}`
     : st.part === "articles" ? ohdArticleForm(L, st) : st.part === "ready" ? `${ohvBox(L, "ohvName", "name", "ohv_title", v("name"), w("sup_is_delivery_late"))}${ohvBox(L, "ohvText", "text", "ohv_text", v("text"), w("ohv_ready_hint"), true)}${ohvPick(L, "ohbThen", "mthen", "ohb_after", v("mthen"), [{ value: "", label: w("ohb_nothing") }, { value: "for_customer", label: w("sud_wait") }, { value: "solve", label: w("sud_solve") }], false)}${D.kinds.length ? ohvPick(L, "ohbKindIs", "mkind", "ohw_kind", v("mkind"), [{ value: "", label: w("ohb_as_is") }, ...ohvSorted(L, D.kinds.map((k) => ({ value: k.id, label: k.name })))], false) : ""}`
-    : `${ohvPick(L, "ohvWhen", "when", "ohv_when", v("when") || "opened", (Object.keys(OHV_WHEN) as OhWhen[]).map((x) => ({ value: x, label: w(OHV_WHEN[x]) })), false)}${ohvBox(L, "ohvWords", "words", "ohv_if_words", v("words"), w("ohv_words_hint"), true)}${v("words").trim() ? `<p>${L.esc(((r) => w("ohv_try", { n: L.num(r.met), all: L.num(r.of) }))(D.tryRule(ohvWords(v("words")))))}</p>` : ""}${ohvPick(L, "ohvThen", "then", "ohv_then", v("then") || "tell_lead", (Object.keys(OHV_THEN) as OhThen[]).filter((x) => (v("when") || "opened") === "opened" || x === "tell_lead" || x === "ready_answer").map((x) => ({ value: x, label: w(OHV_THEN[x]) })), false)}${v("then") === "team" ? teams : ""}${v("then") === "ready_answer" ? ohvPick(L, "ohvReadyIs", "ready", "sow_l_ready_answers", v("ready"), ohvSorted(L, D.ready.map((a) => ({ value: a.id, label: a.title })))) : ""}`;
-  return `<section class="sup-card" data-form>${ohvMust(body, "ohvName", "ohoFirm", "ohvText", "ohtWho", "ohvReadyIs", "ohvTeams", "ohxRights", ...(st.part === "kinds" || v("then") === "team" ? ["ohvTeam"] : []), ...(st.part === "guides" && !v("gkind") ? ["ohvWords"] : []))}<div class="sup-btns">${ohvBtn(L, "ohv:save", st.edit ? "sow_save" : "ohv_add", "sup-primary", " data-send")}${ohvBtn(L, "ohv:cancel", "sul_stay")}</div></section>`;
+    : ohvRuleForm(L, st, teams);
+  return `<section class="sup-card" data-form>${ohvMust(body, "ohvName", "ohoFirm", "ohvText", "ohtWho", "ohvReadyIs", "ohvTeams", "ohxRights", "oheHelper", "oheLabel", "oheNote", ...(st.part === "kinds" || v("then") === "team" ? ["ohvTeam"] : []), ...(st.part === "guides" && !v("gkind") ? ["ohvWords"] : []))}<div class="sup-btns">${ohvBtn(L, "ohv:save", st.edit ? "sow_save" : "ohv_add", "sup-primary", " data-send")}${ohvBtn(L, "ohv:cancel", "sul_stay")}</div></section>`;
 }
 /** Languages a helper can be marked as speaking: those of the page itself, without written forms. */
 const SUPPORT_LANGS = ["en", "fr", "es", "pt", "de", "it", "ar", "sw", "rw", "am", "ha", "yo", "zu", "hi", "ur", "bn", "zh", "ja", "ko", "tr", "ru", "uk", "pl", "nl"] as const;
@@ -294,7 +317,8 @@ function ohdMissing(L: OhvLook, st: OhvState): string {
 }
 function ohvReport(L: OhvLook, st: OhvState): string {
   const r = ohvReportOf(st); if ("ok" in r) return `<p>${L.esc(L.t("sud_none"))}</p>`;
-  return `${ohvPick(L, "ohvLast", "last", "ohv_report", String(st.last), ohvPeriods(st).map((n) => ({ value: String(n), label: L.t("ohv_last", { n: L.num(n) }) })), false)}<section class="sup-card"><p>${L.esc(ohvAbout(L, st))}</p><dl class="sow-rows">${ohvFigures(L, st, r).map((x) => `<div class="sow-row"><dt dir="auto">${L.esc(x.label)}</dt><dd>${L.esc(x.value)}</dd></div>`).join("")}</dl>${outputsHtml(L.t, L.esc, "ohvout", "")}</section>${ohrOwn(L, st)}${ohrDays(L, st)}${ohrAdvice(L, st)}${ohrPlan(L, ([["own_reports", "ohr_own"], ["forecast", "ohr_days"], ["routing_advice", "ohr_ad"], ["action_log", "ohb_log"]] as const).filter(([f]) => !spHas(st.D.tier, f)).map(([, k]) => k))}
+  const V: OvLook = { t: L.t, esc: L.esc, num: L.num, percent: (n, all) => ohrPct(L, n, all), team: (id) => st.D.teams.find((m) => m.id === id)?.name ?? "–", helper: (id) => ohvName(st.D, id), wait: (n) => { const [unit, of] = n < 60 ? ["minute", 1] : n < 1440 ? ["hour", 60] : ["day", 1440]; return new Intl.NumberFormat(L.lang, { style: "unit", unit: unit as string, unitDisplay: "short" }).format(Math.round(n / (of as number))); }, day: (d, long) => (long ? ohrDate(L, d) : new Intl.DateTimeFormat(L.lang, { day: "numeric", month: "numeric", timeZone: "UTC" }).format(d * 86_400_000)), hour: (h, long) => (long ? ohvClock(L, h * 60) : new Intl.DateTimeFormat(L.lang, { hour: "numeric", timeZone: "UTC" }).format(h * 3_600_000)) }, live = st.D.live(st.me, st.now), days = st.D.byDay(st.me, Math.min(st.last, 30), st.now);
+  return `${live ? ovLiveHtml(V, live) : ""}${ohvPick(L, "ohvLast", "last", "ohv_report", String(st.last), ohvPeriods(st).map((n) => ({ value: String(n), label: L.t("ohv_last", { n: L.num(n) }) })), false)}<section class="sup-card"><p>${L.esc(ohvAbout(L, st))}</p><dl class="sow-rows">${ohvFigures(L, st, r).map((x) => `<div class="sow-row"><dt dir="auto">${L.esc(x.label)}</dt><dd>${L.esc(x.value)}</dd></div>`).join("")}</dl>${outputsHtml(L.t, L.esc, "ohvout", "")}</section>${days ? ovDaysHtml(V, days) : ""}${ohrOwn(L, st)}${ohrDays(L, st)}${ohrAdvice(L, st)}${ohrPlan(L, ([["own_reports", "ohr_own"], ["forecast", "ohr_days"], ["routing_advice", "ohr_ad"], ["action_log", "ohb_log"]] as const).filter(([f]) => !spHas(st.D.tier, f)).map(([, k]) => k))}
     ${ohdMissing(L, st)}${ohhLogHtml(L, ohvKit(L, st), st.D, st.h, st.me)}${ohxWaits(L, st)}${st.D.may(st.me, "take_data") ? `<section class="sup-card"><h2>${L.esc(L.t("ohv_take"))}</h2><p>${L.esc(L.t("ohv_take_rule"))}</p><div class="sup-btns">${ohvBtn(L, "ohv:take", "ohv_take")}</div></section>` : ""}`;
 }
 // ---- a business's own reports, the days to come and advice ----------------------------------------------------------------------
@@ -488,7 +512,7 @@ function ohvFill(L: OhvLook, st: OhvState, id: string): void {
   else if (st.part === "articles") { const a = D.articles.find((x) => x.id === id); if (!a) return; Object.assign(f, { name: own((a.next ?? a).title), text: own((a.next ?? a).text), section: a.section ?? "" }); st.badPic = []; st.shows = ""; st.seeText = false; }
   else if (st.part === "labels") f["name"] = D.labels.find((x) => x.id === id)?.name ?? ""; else if (st.part === "sections") f["name"] = own(D.sections.find((x) => x.id === id)?.name ?? {});
   else if (st.part === "fields") { const x = D.fields.find((y) => y.id === id); if (!x) return; Object.assign(f, { name: x.name, fkind: x.kind, choices: x.choices.join(", "), must: x.must ? "1" : "" }); }
-  else { const r = D.rules.find((x) => x.id === id); if (!r) return; Object.assign(f, { when: r.when, words: r.words.join(", "), then: r.then, team: r.then === "team" ? r.value : "", ready: r.then === "ready_answer" ? r.value : "" }); }
+  else { const r = D.rules.find((x) => x.id === id); if (!r) return; Object.assign(f, { when: r.when, words: r.words.join(", "), then: r.then, team: r.then === "team" ? r.value : "", ready: r.then === "ready_answer" ? r.value : "", rhelper: r.then === "helper" ? r.value : "", rlabel: r.then === "label" ? r.value : "", rnote: r.then === "note" ? r.value : "", ...Object.fromEntries(Object.entries(r.only ?? {}).map(([k, y]) => [`o_${k}`, String(y)])) }); }
   st.f = f;
 }
 function ohvSave(L: OhvLook, st: OhvState): boolean {
@@ -520,7 +544,7 @@ function ohvSave(L: OhvLook, st: OhvState): boolean {
     if (r.ok && st.part === "articles") { const x = D.articles.find((y) => y.id === r.id)!, off = D.hours[0]!.cal, day = v("day"); if ((x.section ?? "") !== v("section")) D.fileArticle(by, x.id, v("section"), at); if (!x.live && day) { const go = D.planArticle(by, x.id, Date.parse(`${day}T00:00:00Z`) / 60_000 + off.open - off.offset, at); if (!go.ok) { st.edit = x.id; st.adding = false; st.msg = { level: "error", text: L.t("olv_e_time"), fix: { label: L.t("ohd_show_on"), focus: "ohdDay" } }; return true; } } }
     if (r.why === "empty") field = v("name") ? { label: "ohv_text", focus: "ohvText" } : { label: "ohv_title", focus: "ohvName" };
   } else {
-    const then = (v("then") || "tell_lead") as OhThen, x = { when: (v("when") || "opened") as OhWhen, words: ohvWords(v("words")), then, value: then === "team" ? v("team") : then === "ready_answer" ? v("ready") : "" }; r = e ? D.setRule(by, e, x, at) : D.addRule(by, x, at); field = then === "ready_answer" ? { label: "sow_l_ready_answers", focus: "ohvReadyIs" } : { label: "ohv_team", focus: "ohvTeam" };
+    const x = ohvRuleOf(st), at_ = { ready_answer: ["sow_l_ready_answers", "ohvReadyIs"], helper: ["ohv_helper", "oheHelper"], label: ["ohd_label", "oheLabel"], note: ["sud_note_only", "oheNote"] }[x.then as "note"] ?? ["ohv_team", "ohvTeam"]; r = e ? D.setRule(by, e, x, at) : D.addRule(by, x, at); field = { label: at_[0]!, focus: at_[1]! };
   }
   if (r.ok) { st.adding = false; st.edit = ""; st.f = {}; } st.msg = ohvSaid(L.t, r, field); if (r.why === "not_found") st.msg = { level: "error", text: L.t("sud_pick"), fix: { label: L.t(field.label), focus: field.focus } }; return true;
 }
@@ -534,7 +558,8 @@ export function ownDeskInput(L: OhvLook, st: OhvState, box: string, value: strin
   if (k.startsWith("by_")) { st.allBy[k.slice(3)] = value; st.sure = false; return "typed"; } if (k.startsWith("find_")) { const x = k.slice(5) as "step"; if (value) st.find[x] = value; else delete st.find[x]; st.rows = 20; return "chosen"; } if (k === "viewname") { st.viewName = value; return "typed"; }
   if (k === "twhat") st.f["twho"] = "";
   if (k === "useready") { const x = st.D.readyFor(value, st.open); if (x) st.draft = x; st.h.ready = x ? value : ""; return "chosen"; }
-  st.f[k] = value; return ["name", "words", "text", "closed", "rname", "domain", "tfrom", "tto", "choices", "day"].includes(k) ? "typed" : "chosen";
+  if (k === "when" && !ohvMayThen(value as OhWhen).includes((st.f["then"] || "tell_lead") as OhThen)) st.f["then"] = "tell_lead";
+  st.f[k] = value; return ["rnote", "name", "words", "text", "closed", "rname", "domain", "tfrom", "tto", "choices", "day"].includes(k) ? "typed" : "chosen";
 }
 /** Sends the answer in the box; card numbers and codes were hidden before. True: it was kept. */
 export function ownDeskSay(L: OhvLook, st: OhvState, text: string): boolean {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
+ "source_sha256": "e4f1df1d947ae06db7e881f18cd20ee63984235adf5943d677d9cc2fb4b0d46a",
  "texts": {
   "hlp_size": "Величина екрана",
   "hlp_tablet": "Таблет",
@@ -23,6 +23,7 @@
   "ohc_rule": "У то време чека вас особа која ово може да реши. Не морате да чекате овде.",
   "ohc_take": "Изаберите овај термин",
   "ohc_yours": "Ваш термин: {when}. Не морате да чекате овде.",
+  "ohe_form_pick": "О чему се ради?",
   "ohg_cannot": "Не могу то да урадим",
   "ohg_done": "Готово",
   "ohg_eg": "Читач картица",

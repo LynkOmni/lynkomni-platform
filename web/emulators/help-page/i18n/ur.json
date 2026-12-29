@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "35f5b2b84a8b8f07bcaf94a09bdffed7ed731d352622ea8c21bb88e9f2822d9f",
+ "source_sha256": "e4f1df1d947ae06db7e881f18cd20ee63984235adf5943d677d9cc2fb4b0d46a",
  "texts": {
   "hlp_size": "اسکرین کا سائز",
   "hlp_tablet": "ٹیبلٹ",
@@ -23,6 +23,7 @@
   "ohc_rule": "اس وقت آپ کے لیے ایسا شخص موجود ہوگا جو اسے حل کر سکتا ہے۔ آپ کو یہاں انتظار کرنے کی ضرورت نہیں۔",
   "ohc_take": "یہ وقت لیں",
   "ohc_yours": "آپ کا وقت: {when}۔ آپ کو یہاں انتظار کرنے کی ضرورت نہیں۔",
+  "ohe_form_pick": "یہ کس بارے میں ہے؟",
   "ohg_cannot": "میں یہ نہیں کر سکتا/سکتی",
   "ohg_done": "ہو گیا",
   "ohg_eg": "کارڈ ریڈر",

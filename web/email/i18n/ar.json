@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
+ "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
  "texts": {
   "em_account_close_requested": "سيُغلق حسابك",
   "em_account_created": "حسابك في LynkOmni جاهز",
@@ -90,7 +90,6 @@
   "em_outside_sign_in_unlinked": "أُزيلت طريقة لتسجيل الدخول",
   "em_own_help_answered": "رد {name} على طلبك",
   "em_own_help_asked": "{name}: طلب لمشورتك",
-  "em_own_help_given": "{name}: تذكرة دعم بانتظارك",
   "em_own_help_received": "وصلنا طلبك",
   "em_own_help_report": "تقرير مكتب المساعدة الذي خططت له جاهز",
   "em_own_help_solved": "حُلّ طلبك",

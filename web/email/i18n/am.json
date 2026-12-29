@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
+ "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
  "texts": {
   "em_account_close_requested": "መለያዎ ይዘጋል",
   "em_account_created": "የ LynkOmni መለያዎ ዝግጁ ነው",
@@ -90,7 +90,6 @@
   "em_outside_sign_in_unlinked": "አንድ የመግቢያ መንገድ ተወግዷል",
   "em_own_help_answered": "{name} ለጥያቄዎ መልስ ሰጥተዋል",
   "em_own_help_asked": "{name} ምክርዎን ይጠይቃል",
-  "em_own_help_given": "{name}፦ የድጋፍ ትኬት እየጠበቀዎት ነው",
   "em_own_help_received": "ጥያቄዎ ደርሶናል",
   "em_own_help_report": "ያቀዱት የእገዛ ዴስክ ሪፖርት ዝግጁ ነው",
   "em_own_help_solved": "ጥያቄዎ ተፈትቷል",

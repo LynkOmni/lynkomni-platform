@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
+ "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
  "texts": {
   "em_account_close_requested": "آپ کا اکاؤنٹ بند کر دیا جائے گا",
   "em_account_created": "آپ کا LynkOmni اکاؤنٹ تیار ہے",
@@ -90,7 +90,6 @@
   "em_outside_sign_in_unlinked": "سائن ان کا ایک طریقہ ہٹایا گیا",
   "em_own_help_answered": "{name} نے آپ کی درخواست کا جواب دیا",
   "em_own_help_asked": "{name} آپ کا مشورہ چاہتا ہے",
-  "em_own_help_given": "{name}: ایک سپورٹ ٹکٹ آپ کا منتظر ہے",
   "em_own_help_received": "ہمیں آپ کی درخواست مل گئی",
   "em_own_help_report": "آپ کے مدد ڈیسک کی طے شدہ رپورٹ تیار ہے",
   "em_own_help_solved": "آپ کی درخواست حل ہو گئی",

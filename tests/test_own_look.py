@@ -68,7 +68,7 @@ class OwnLookTest(unittest.TestCase):
         self.assertFalse(self.k.agree("kivu", "lea", "main", True, MON)); self.assertTrue(self.k.agree("kivu", "ama", "main", True, MON)); self.assertEqual(self.page()["words"]["solved"], "All done")
         w["more"]["words"] = {"solved": {"en": "Bye"}}; self.assertTrue(self.k.plan("kivu", "lea", w, MON + 86400, MON)["waits"]); self.assertEqual(self.k.of("kivu").planned, []); self.assertTrue(self.k.agree("kivu", "ama", "main", True, MON)); self.assertEqual(len(self.k.of("kivu").planned), 1); self.assertEqual(self.page()["words"]["solved"], "All done")
     def test_a_customer_hears_once_until_they_write_again(self):
-        told = lambda: [k for _, _, k, _ in self.p.notifier.sender.sent if k.startswith("own_help_")]
+        told = lambda: [k for _, _, k, _ in self.p.notifier.sender.sent if k.startswith("own_help_") and k != "own_help_given"]
         r = self.h.ask("kivu", "jean", "Jean", "Hello", "en", brand="main", now=MON)
         for n in range(3): self.assertTrue(self.h.say("kivu", "ama", r["id"], f"line {n}", 99, now=MON + n)["ok"])
         self.assertEqual(told(), ["own_help_received", "own_help_answered"])
@@ -129,6 +129,13 @@ class OwnLookTest(unittest.TestCase):
         self.h.do("kivu", "ama", "add_person", {"id": "ben", "name": "Ben", "role": "helper", "teams": ["t1"], "langs": ["en"]}, now=MON)
         for f in (lambda: self.k.ask_site("kivu", "ben", "main", "a.example", MON), lambda: self.k.check_site("kivu", "ben", "main", MON), lambda: self.k.drop_site("kivu", "ben", "main", MON)): self.assertRaises(PermissionError, f)
         self.assertNotIn("kivu.example", json.dumps([e["payload"] for e in self.p.c.store.of("_own_help", "own_help.step")]))
+
+    def test_several_forms_each_with_its_own_questions_and_the_helpers_read_which_one(self):
+        q = {"id": "q1", "ask": {"en": "Which day?"}, "kind": "text", "choices": [], "must": True, "form": "f1"}
+        self.assertEqual(self.save(forms=[{"id": "f1", "name": {"en": "Send it back"}}, {"id": "f2", "name": {"en": "Other"}}], questions=[q]), []); self.assertEqual([f["name"] for f in self.page()["forms"]], ["Send it back", "Other"])
+        ask = lambda **said: self.k.ask("kivu", "jean", "Jean", "It is broken", "en", said=said, now=MON); self.assertEqual(ask()["bad"], ["_form"]); self.assertEqual(ask(_form="f9")["bad"], ["_form"]); self.assertEqual(ask(_form="f1")["bad"], ["q1"])
+        r = ask(_form="f1", q1="Monday"); self.assertTrue(r["ok"]); notes = [m["text"] for m in self.k.desks._desk("kivu").find(r["id"])["messages"] if m["from"] == "note"]; self.assertEqual(notes, ["Send it back\nWhich day? Monday"])
+        self.plan("plus"); self.assertEqual((self.page()["forms"], self.page()["questions"]), ([], []))
 
     def test_pictures_in_the_foot_and_own_signs_reach_the_customers_by_plan(self):
         from tools import picture_samples as PS

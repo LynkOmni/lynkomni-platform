@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "5e4387fe3ba1fe11c08bcccd540612b1cbc7eed249732e6c90ba0ccc42c50495",
+ "source_sha256": "372d14965e53397496e618c964a721c0a04328c362862b1f657d57c4728242bb",
  "texts": {
   "em_account_close_requested": "Isasara ang iyong account",
   "em_account_created": "Handa na ang iyong LynkOmni account",
@@ -90,7 +90,6 @@
   "em_outside_sign_in_unlinked": "May inalis na paraan ng pag-sign in",
   "em_own_help_answered": "Sinagot ni {name} ang hiling mo",
   "em_own_help_asked": "Humihingi ng payo mo ang {name}",
-  "em_own_help_given": "{name}: may support ticket na naghihintay sa iyo",
   "em_own_help_received": "Natanggap namin ang hiling mo",
   "em_own_help_report": "Handa na ang nakaplanong ulat ng iyong help desk",
   "em_own_help_solved": "Nalutas na ang hiling mo",

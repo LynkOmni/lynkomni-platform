@@ -57,3 +57,9 @@ test("a customer finds their own tickets, says it is solved, writes with the sta
   D.merge("ama", a, b, AT + 5); press(`owp:open:${b}`); assert.ok(page(st).includes(`owp:open:${a}`)); assert.equal(page(st).includes("owp:solved"), false); press(`owp:open:${a}`); press("owp:solved"); assert.equal(D.find(a)!.step, "solved"); press("owp:rate:2"); press("owp:word"); assert.ok(page(st).includes("sud_empty"));
   ownPageInput(st, "owp:word", "It took long"); press("owp:word"); assert.equal(D.find(a)!.said, "It took long"); press("owp:again"); press("owp:rate:5"); assert.deepEqual([D.find(a)!.stars, D.find(a)!.said], [5, "It took long"]);
 });
+
+test("several forms: the customer chooses one first, sees only its questions, and the helpers read which one it was", () => {
+  const st = start(), m = st.looks.now.get("main")!.more, press = (a: string): boolean => ownPageAct(L, st, a); m.forms = [{ id: "f1", name: { en: "Send it back" } }, { id: "f2", name: { en: "Something else" } }]; m.questions = [{ id: "q1", ask: { en: "Which day?" }, kind: "text", choices: [], must: true, form: "f1" }];
+  st.text = "It is broken"; press("owp:send"); assert.deepEqual(st.bad, ["_form"]); assert.equal(st.D.tickets.length, 0); assert.equal(page(st).includes("Which day?"), false); ownPageInput(st, "owp:q:_form", "f1"); assert.ok(page(st).includes("Which day?")); press("owp:send"); assert.deepEqual(st.bad, ["q1"]);
+  ownPageInput(st, "owp:q:q1", "Monday"); press("owp:send"); const T = st.D.tickets[0]!; assert.equal(T.messages.find((x) => x.from === "note")!.text, "Send it back\nWhich day? Monday"); assert.equal(page(st).includes("Which day? Monday"), false);
+});
