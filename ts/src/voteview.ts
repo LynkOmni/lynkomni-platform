@@ -13,12 +13,12 @@ export interface VtLook { t: Tf; esc: (s: string) => string; icon: (id: string) 
 export interface VtChoice { name: string; about?: string }
 export interface VtBallotView { title: string; from: string; ballot: VvBallot; choices: readonly VtChoice[]; order: readonly number[]; picked: readonly number[]; given: Readonly<Record<number, number>>; top: number; points: number; look: VvLook; tried: boolean; large: boolean }
 
-const vtBtn = (o: VtLook, act: string, word: string, main = false, more = ""): string => `<button type="button" class="${main ? "primary" : "secondary"}" data-act="vt:${act}"${more}><span>${o.esc(word)}</span></button>`;
+const vtBtn = (o: VtLook, act: string, word: string, main = false, more = ""): string => `<button type="button" class="${main ? "primary" : "secondary"}"${/^(pass|check|lost|sheet|argue)$/.test(act) ? " data-send" : ""} data-act="vt:${act}"${more}><span>${o.esc(word)}</span></button>`;
 const vtHead = (o: VtLook, from: string, title: string): string => `<header class="vt-head"><p class="vt-from" data-names="off">${o.esc(from)}</p><h1 data-names="off">${o.esc(title)}</h1></header>`;
 const vtOff = (o: VtLook): string => (o.online ? "" : ` disabled data-why="${o.esc(o.t("fd_go_online"))}"`);
-const vtCard = (inner: string, cls = ""): string => `<section class="vt-card${cls ? ` ${cls}` : ""}">${inner}</section>`;
+const vtCard = (inner: string, cls = ""): string => `<section class="vt-card${cls ? ` ${cls}` : ""}" data-form>${inner}</section>`;
 const vtField = (o: VtLook, id: string, label: string, value: string, hint: string, extra = "", err: { text: string } | null = null): string =>
-  `<div class="vt-field"><label for="${id}">${o.esc(label)}</label><input id="${id}" class="text" data-in="vt:${id}" value="${o.esc(value)}" placeholder="${o.esc(hint)}" autocomplete="off"${err ? ` aria-invalid="true" aria-describedby="${id}-msg"` : ""}${extra}>${err ? fieldMsgHtml(o.t, id, "error", err.text) : ""}</div>`;
+  `<div class="vt-field"><label for="${id}">${o.esc(label)}</label><input id="${id}" class="text"${id === "vtPlace" ? "" : " data-must"} data-in="vt:${id}" value="${o.esc(value)}" placeholder="${o.esc(hint)}" autocomplete="off"${err ? ` aria-invalid="true" aria-describedby="${id}-msg"` : ""}${extra}>${err ? fieldMsgHtml(o.t, id, "error", err.text) : ""}</div>`;
 const vtSay = (o: VtLook, level: "info" | "success" | "warning", text: string): string => noticeHtml(o.t, { level, text });
 
 // ---- the first page of a private link ------------------------------------------------------------------------------------------------

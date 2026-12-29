@@ -90,9 +90,9 @@ export class FwView {
     const who = `<label class="of-field acl-who" for="fwWho"><span>${fwEsc(this.t("acl_working_as"))}</span><select id="fwWho" data-in="of:fw:who">${FW_SEATS.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${fwEsc(`${p.name} · ${this.t(`fw_role_${p.role}`)}`)}</option>`).join("")}</select></label>`;
     return `<h1>${fwEsc(this.title(page))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${fwEsc(this.t("fw_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div><p class="note">${fwEsc(this.when(this.clock))}</p>${n}<p class="note">${fwEsc(this.t(page === "fw_recipes" ? "fw_new_rule" : `fw_rule_${page}`))}</p>`;
   }
-  private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:fw:${fwEsc(act)}">${fwEsc(this.t(word))}</button>`; }
+  private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}"${act === "create" ? " data-send" : ""} data-act="of:fw:${fwEsc(act)}">${fwEsc(this.t(word))}</button>`; }
   private field(id: string, key: string, label: string, hint: string): string {
-    return `<label class="of-field" for="${id}"><span>${fwEsc(this.t(label))}</span><input id="${id}" data-in="of:fw:f:${key}" autocomplete="off" value="${fwEsc(this.f[key] ?? "")}" placeholder="${fwEsc(this.t("of_grid_eg", { x: this.t(hint) }))}"></label>`;
+    return `<label class="of-field" for="${id}"><span>${fwEsc(this.t(label))}</span><input id="${id}"${id === "fwName" ? " data-must" : ""} data-in="of:fw:f:${key}" autocomplete="off" value="${fwEsc(this.f[key] ?? "")}" placeholder="${fwEsc(this.t("of_grid_eg", { x: this.t(hint) }))}"></label>`;
   }
   private select(id: string, key: string, label: string, opts: readonly [string, string][]): string {
     const v = this.f[key] ?? opts[0]?.[0] ?? "";
@@ -155,7 +155,7 @@ export class FwView {
       return [`<button class="secondary" data-act="of:fw:open:${f.id}">${fwEsc(f.name)}</button>`, fwEsc(this.t(`fw_trigger_${v.trigger}`)), fwEsc(`${v.n} · ${this.t(`fw_state_${v.state}`)}`), fwEsc(live ? String(live.n) : "—"), fwEsc(this.name(f.runAs)), `<div class="acl-acts">${acts}</div>`];
     });
     const kits: [string, string][] = Object.keys(FW_KITS).map((k) => [k, this.t(`fw_kit_${k}`)]);
-    const make = `${this.field("fwName", "name", "fw_flow_name", "fw_hint_name")}${this.select("fwKit", "kit", "fw_start_from", kits)}<div class="acl-acts">${this.btn("create", "fw_create", "primary")}</div>`;
+    const make = `<div data-form>${this.field("fwName", "name", "fw_flow_name", "fw_hint_name")}${this.select("fwKit", "kit", "fw_start_from", kits)}<div class="acl-acts">${this.btn("create", "fw_create", "primary")}</div></div>`;
     const reason = `${this.field("fwWhy", "why", "fw_reason", "fw_hint_reason")}`;
     return `${this.top("fw_flows")}${rows.length ? this.section("of_page_fw_flows", this.table(["fw_col_flow", "fw_col_trigger", "fw_col_latest", "fw_col_live", "fw_col_runs_as", "of_col_action"], rows) + reason) : `<div class="of-empty"><p>${fwEsc(this.t("fw_empty"))}</p><p class="note">${fwEsc(this.t("fw_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`}${this.section("fw_new_flow", make, "fw_new_rule")}`;
   }
