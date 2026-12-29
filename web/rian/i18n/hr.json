@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "Dodaj datoteku",
   "rn_agreed": "Broj odvojenih pokušaja koji se slažu: {n}, jedan od njih je temeljit.",
@@ -18,6 +18,7 @@
   "rn_change": "Ostatak",
   "rn_change_note": "Sve nakon ovog pitanja nestat će.",
   "rn_checked": "Svaka brojka provjerena",
+  "rn_ck_calendar": "Kalendar",
   "rn_ck_earlier": "Raniji odgovor u ovom razgovoru",
   "rn_ck_none": "Nema ga u vašim riječima, datotekama ni zapisima",
   "rn_cmp": "Usporedi dva dokumenta",

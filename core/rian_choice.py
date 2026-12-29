@@ -206,7 +206,7 @@ def check(text, sources, subject, known=None, decimal="."):
     bad, worked, sums = [False], [], []
     mine = [v for n, vs in stands if n == "you" for v in vs]
     theirs = [v for n, vs in stands if n != "you" for v in vs]
-    look = any(s["name"] not in ("you", "earlier", "answer") for s in sources)
+    look = any(s["name"] not in ("you", "earlier", "answer", "calendar") for s in sources)
     yours = lambda vs: look and any(v in mine and v not in theirs and v not in worked for v in vs)  # noqa: E731
     given, end = [False], [None]
 

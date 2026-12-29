@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "Dosya ekle",
   "rn_agreed": "{n} ayrı deneme aynı sonucu verdi, biri titiz bir denemeydi.",
@@ -18,6 +18,7 @@
   "rn_change": "Değiştir",
   "rn_change_note": "Bu sorudan sonraki her şey silinecek.",
   "rn_checked": "Her rakam kontrol edildi",
+  "rn_ck_calendar": "Takvim",
   "rn_ck_earlier": "Bu sohbetteki önceki bir yanıt",
   "rn_ck_none": "Sözlerinizde, dosyalarınızda veya kayıtlarınızda yer almıyor",
   "rn_cmp": "İki belgeyi karşılaştırın",

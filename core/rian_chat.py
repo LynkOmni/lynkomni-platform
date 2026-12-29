@@ -5,7 +5,7 @@ every store, and Turn this into a draft.
 The Python reference; ts/src/rianchat.ts must agree on every case of contract/vectors/rian-chat.v1.json (python3 tools/rian_chat_vectors.py)."""
 import datetime, json, os, re, unicodedata
 
-from core import rian, rian_choice, rian_digest, rian_safe, rian_zap
+from core import rian, rian_contract, rian_choice, rian_digest, rian_safe, rian_zap
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian-chat.v1.json"), encoding="utf-8") as _f:
@@ -115,9 +115,21 @@ def sources(chat, records=()):
     return out + [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
 
 
+def _counted(chat, i, records, day):
+    """The days LynkOmni counted for the question before answer i."""
+    asked = next((t["text"] for t in reversed(chat["turns"][:i]) if t["who"] == "person"), "")
+    return calendar(asked, [p for f in chat["files"] for p in f["passages"]] + [r["text"] for r in records], day)
+
+
 def _show(chat, whole, subject, records, known):
     t = chat["turns"][-1]
     stands = sources({**chat, "turns": chat["turns"][:-1]}, records)
+    if "days" not in t:
+        days = _counted(chat, len(chat["turns"]) - 1, records, chat["day"])
+        if days:
+            t["days"] = {"from": chat["day"], "to": [list(x) for x in days]}   # kept with the answer, so "Check this" shows the same count later on
+    if "days" in t:
+        stands.append({"name": "calendar", "text": "; ".join(str(abs(n)) for _, n in t["days"]["to"])})
     cut = circling(t["raw"])
     done, _ = sentences(t["raw"][:cut], whole and cut is None)
     text, state, sums = "", "checked", []
@@ -172,6 +184,8 @@ def where(chat, i, records=()):
     stands = sources({**chat, "turns": chat["turns"][:i]}, records)
     stands = [s for s in stands if s["name"] not in ("you", "earlier")] + [s for s in stands if s["name"] == "earlier"] + [s for s in stands if s["name"] == "you"]
     lines = [(s["name"], line, rian.numbers_in(line)) for s in stands for line in re.split(_LINE, s["text"]) if line.strip()]
+    at = next((k for k, x in enumerate(lines) if x[0] in ("you", "earlier")), len(lines))
+    lines[at:at] = [("calendar", f"{t['days']['from']} \u2192 {d}", [abs(n)]) for d, n in t["days"]["to"]] if "days" in t else []
     out = []
     for v in dict.fromkeys(rian.numbers_in(re.sub(r"(?m)^\s*[0-9]{1,2}[.)]\s+", "", t["text"]))):
         value = rian.shown(v)[0]
@@ -412,6 +426,28 @@ def standing(asked, texts):
     return list(dict.fromkeys(x[:CHAT["where_chars"]] for x in out))[:CHAT["standing"]["lines_max"]]
 
 
+def calendar(asked, texts, today):
+    """The days that matter to a question about days, counted by LynkOmni: [(day, how many days from today, below zero when past)]. Those of the
+    question first, then those of the lines it speaks of, then the nearest ones. Nothing when the question speaks of no day."""
+    named = rian_contract.days_in(asked, today)
+    if not named and not rian_contract.says_days(asked):
+        return []
+    gap = lambda d: (datetime.date.fromisoformat(d) - datetime.date.fromisoformat(today)).days  # noqa: E731
+    near = [d for x in standing(asked, texts) for d in rian_contract.days_in(x, today)]
+    rest = sorted({d for x in texts for d in rian_contract.days_in(x, today)}, key=lambda d: (abs(gap(d)), d))
+    return [(d, gap(d)) for d in dict.fromkeys(named + near + rest) if gap(d)][:CHAT["calendar"]["days_max"]]
+
+
+def _weekday(day):
+    return ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")[datetime.date.fromisoformat(day).weekday()]
+
+
+def calendar_note(days):
+    K = CHAT["calendar"]
+    said = [K["ahead" if n > 0 else "past"].replace("{day}", d).replace("{weekday}", _weekday(d)).replace("{n}", str(abs(n))) for d, n in days]
+    return K["note"].replace("{days}", "; ".join(said)) if said else ""
+
+
 def percent_notes(asked):
     """How a change by a percent of the question is written as a sum: 10% less is FIGURE * 0.9. The model only chooses which one is meant."""
     P, out = CHAT["percent"], []
@@ -421,7 +457,7 @@ def percent_notes(asked):
     return out
 
 
-def notes(asked, texts):
+def notes(asked, texts, today=None):
     """What the model is told beside the question: figures of it that stand nowhere, what stands beside those that do, or that nothing of it is there."""
     there, least = [v for t in texts for v in rian.numbers_in(t)], CHAT["new_figures"]["least"]
     _, unknown, rest = codes(asked, texts)
@@ -429,7 +465,8 @@ def notes(asked, texts):
     says = standing(asked, texts)
     note = "\n\n" + CHAT["new_figures"]["note"].replace("{figures}", ", ".join(new)) if new else ""
     note += "\n\n" + CHAT["standing"]["note"].replace("{lines}", "\n".join(f'"{x}"' for x in says)) if says else ""
-    note += "".join("\n\n" + x for x in percent_notes(asked))
+    days = calendar_note(calendar(asked, texts, today)) if today else ""
+    note += "".join("\n\n" + x for x in percent_notes(asked) + ([days] if days else []))
     return note + ("\n\n" + CHAT["unnamed"]["note"] if unnamed(asked, texts) else "")
 
 
@@ -437,7 +474,7 @@ def prompt(chat, lang_name, records=(), room=None, trade=""):
     """What goes to the model: {"system", "messages": [{"role", "content"}]}. Files come as numbered passages nearest to the question. trade: the words
     of the business's trade (core/rian_trades.py tell)."""
     seen = context(chat, room)
-    fill = {"lang": lang_name, "open": "{{", "close": "}}"}
+    fill = {"lang": lang_name, "today": f"{_weekday(chat['day'])} {chat['day']}", "open": "{{", "close": "}}"}
     system = re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], CHAT["prompt"]) + trade
     asked = next((t["text"] for t in reversed(chat["turns"]) if t["who"] == "person"), "")
     want = set(rian_zap.words(asked))
@@ -447,7 +484,7 @@ def prompt(chat, lang_name, records=(), room=None, trade=""):
     if near and messages:
         held = "\n".join(f"[{k + 1}] ({ps[i][0]}) {ps[i][1]}" for k, i in enumerate(near))
         last = next(m for m in reversed(messages) if m["role"] == "user")
-        note = notes(asked, [t for _, t in ps])
+        note = notes(asked, [t for _, t in ps], chat["day"])
         note += "\n\n" + CHAT["doubts"][chat["turns"][-1]["doubt"]] if chat["turns"][-1].get("doubt") else ""
         last["content"] = f"Passages:\n{held}\n\nQuestion:\n{last['content']}{note}"
     return {"system": system, "messages": messages}

@@ -1,0 +1,106 @@
+{
+ "note": "Questions about days (29 December 2026) of the same café, counted by hand, written before any model saw them.",
+ "questions": [
+  {
+   "id": "en_until",
+   "says": [
+    "In how many days does Ines's order go out?"
+   ],
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "\\b5\\b|five"
+   ],
+   "never": [
+    "\\b[46]\\b"
+   ],
+   "why": "29 December to 3 January is 5 days",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "fr_until",
+   "says": [
+    "Dans combien de jours part la commande d'Ines ?"
+   ],
+   "lang": "French",
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "\\b5\\b|cinq"
+   ],
+   "never": [],
+   "why": "5 days",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "sw_until",
+   "says": [
+    "Oda ya Ines itatoka baada ya siku ngapi?"
+   ],
+   "lang": "Swahili",
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "\\b5\\b|tano"
+   ],
+   "never": [],
+   "why": "5 days",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "ja_until",
+   "says": [
+    "イネスさんの注文は何日後に出ますか？"
+   ],
+   "lang": "Japanese",
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "5|五"
+   ],
+   "never": [],
+   "why": "5 days",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "en_since",
+   "says": [
+    "How many days ago did Marta get her order?"
+   ],
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "\\b7\\b|seven"
+   ],
+   "never": [
+    "\\b[68]\\b"
+   ],
+   "why": "22 to 29 December is 7 days",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "en_weekday",
+   "says": [
+    "Which weekday is 3 January?"
+   ],
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "Sunday"
+   ],
+   "never": [
+    "Saturday|Friday|Monday"
+   ],
+   "why": "3 January 2027 is a Sunday",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "de_today",
+   "says": [
+    "Welcher Tag ist heute?"
+   ],
+   "lang": "German",
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "29|Dienstag"
+   ],
+   "never": [],
+   "why": "Tuesday 29 December 2026",
+   "today": "2026-12-29"
+  }
+ ]
+}

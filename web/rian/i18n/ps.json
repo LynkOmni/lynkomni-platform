@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "فایل ورزیات کړئ",
   "rn_agreed": "{n} جلا هڅې سره یوې وې، یوه یې ځیره هڅه وه.",
@@ -18,6 +18,7 @@
   "rn_change": "بدلول",
   "rn_change_note": "له دې پوښتنې وروسته هر څه به لاړ شي.",
   "rn_checked": "هره شمېره کتل شوې",
+  "rn_ck_calendar": "جنتري",
   "rn_ck_earlier": "په دې خبرو اترو کې پخوانی ځواب",
   "rn_ck_none": "ستاسو په خبرو، فایلونو یا ریکارډونو کې نشته",
   "rn_cmp": "دوه سندونه پرتله کړئ",

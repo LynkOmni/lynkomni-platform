@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "新增檔案",
   "rn_agreed": "{n} 次獨立計算結果一致，其中一次為仔細計算。",
@@ -18,6 +18,7 @@
   "rn_change": "變更",
   "rn_change_note": "此問題之後的所有內容都會消失。",
   "rn_checked": "每個數字都已核對",
+  "rn_ck_calendar": "行事曆",
   "rn_ck_earlier": "本次對話中較早的回答",
   "rn_ck_none": "在您的話、檔案或紀錄中都找不到",
   "rn_cmp": "比較兩份文件",

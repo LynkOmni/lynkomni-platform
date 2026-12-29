@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "Thêm tệp",
   "rn_agreed": "{n} lần thử riêng cho cùng kết quả, trong đó có một lần thử kỹ.",
@@ -18,6 +18,7 @@
   "rn_change": "Đổi",
   "rn_change_note": "Mọi thứ sau câu hỏi này sẽ bị xóa.",
   "rn_checked": "Đã kiểm tra mọi con số",
+  "rn_ck_calendar": "Lịch",
   "rn_ck_earlier": "Câu trả lời trước trong cuộc trò chuyện này",
   "rn_ck_none": "Không có trong lời, tệp hay hồ sơ của bạn",
   "rn_cmp": "So sánh hai tài liệu",

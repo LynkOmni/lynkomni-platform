@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "Qillqasqata yapay",
   "rn_agreed": "{n} sapaq yupaykuna kaqllata lluqsirqan, hukninqa allin qhawarisqa.",
@@ -18,6 +18,7 @@
   "rn_change": "Vuelto",
   "rn_change_note": "Kay tapuypa qhipan tukuy imapas chinkanqa.",
   "rn_checked": "Sapa yupay qhawasqa",
+  "rn_ck_calendar": "Calendario",
   "rn_ck_earlier": "Kay rimanakuypi ñawpaq kutichiy",
   "rn_ck_none": "Manam simiykikunapichu, archivoykikunapichu nitaq qillqasqaykikunapichu kachkan",
   "rn_cmp": "Iskay qillqata tupachiy",

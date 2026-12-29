@@ -1,0 +1,19 @@
+{
+ "lang": "yi",
+ "packs": {
+  "rian": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "2a2e8ffcd29e82207eefb36f07aab7b5b7ab1de7dc846f6f2bdbb89a1df09c28",
+   "retranslated": 11,
+   "texts": 400
+  }
+ }
+}

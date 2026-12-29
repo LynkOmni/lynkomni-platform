@@ -1,0 +1,19 @@
+{
+ "lang": "zu",
+ "packs": {
+  "rian": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "496fb0f609ac8971bbd4886a0270e4ec5dd45418bb07724e76b3a845f212db3b",
+   "retranslated": 11,
+   "texts": 400
+  }
+ }
+}

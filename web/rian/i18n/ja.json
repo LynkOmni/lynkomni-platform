@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "606a54f6015803eb77de5e2592545571addaf53d53d213ac13365fb4463f670b",
+ "source_sha256": "544d8673371160b9de151a46ae39cd95a2bff0f3773de8bbd4c82e0169cd62a5",
  "texts": {
   "rn_add_file": "ファイルを追加",
   "rn_agreed": "{n} 回の独立した計算が一致しました。うち 1 回は念入りな計算です。",
@@ -18,6 +18,7 @@
   "rn_change": "変更",
   "rn_change_note": "この質問より後の内容はすべて消えます。",
   "rn_checked": "すべての数字を確認済み",
+  "rn_ck_calendar": "カレンダー",
   "rn_ck_earlier": "このチャットの前の回答",
   "rn_ck_none": "あなたの言葉、ファイル、記録のどこにもありません",
   "rn_cmp": "二つの文書を比べる",
