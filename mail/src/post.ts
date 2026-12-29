@@ -152,9 +152,11 @@ export class PostRoom {
   private async keep(company: string, box: MailboxInfo, raw: Uint8Array, parcel: Parameters<Mailbox["deliver"]>[0], how: Arrival): Promise<boolean> {
     const k = this.w.keeper(company, box.branch), key = k.key(parcel.family);
     await k.hold(key, box.id, how.now); await k.save(key, raw);
-    return (await this.w.mailbox(company, box.id).deliver({ ...parcel, raw: key }, { ...how, desk: box.kind === "desk", vows: await this.vows(company), namesakes: parcel.from.name ? await this.w.company(company).called(parcel.from.name, parcel.from.address) : [] })).jobs > 0;
+    return (await this.w.mailbox(company, box.id).deliver({ ...parcel, raw: key }, { ...how, desk: box.kind === "desk", ...await this.aimed(company, box.id, domainOf(parcel.from.address)), vows: await this.vows(company), namesakes: parcel.from.name ? await this.w.company(company).called(parcel.from.name, parcel.from.address) : [] })).jobs > 0;
   }
 
+  /** Attack mode: the owner of this mailbox is somebody attackers look for. */
+  private async aimed(c: string, box: string, from: string): Promise<{ tight?: true; home?: true }> { if (this.w.has && !await this.w.has(c, "attack_mode")) return {}; const co = this.w.company(c); return await co.targetBox(box) ? { tight: true, ...((await co.domains()).some((d) => d.state === "on" && d.name === from) ? { home: true } : {}) } : {}; }
   /** Does what a mailbox wrote down. Safe to stop at any moment and to run twice. Returns how many jobs were done. */
   async work(company: string, mailbox: string, now: number, most = 1000): Promise<number> {
     const box = this.w.mailbox(company, mailbox), me = await this.w.company(company).mailbox(mailbox); let n = 0;
@@ -310,7 +312,7 @@ export class PostRoom {
         for (const next of (await co.route(to)).boxes) if (!m.info.path.includes(next.id) && await this.w.mailbox(c, next.id).called(family, await co.stepsFrom(next.id), now)) await this.w.wake(c, next.id);
         return kids;
       }
-      case "climb": return this.up(c, me.id, family, String(d["to"]), d["path"] as string[], String(d["wroteTo"] ?? ""), d["answered"] === true, now);
+      case "climb": return this.up(c, me.id, family, String(d["to"]), d["path"] as string[], String(d["wroteTo"] ?? ""), d["answered"] === true, now, d["tight"] === true);
     }
   }
   /** What may not simply leave: found when it was sent, and looked for again only when it wasn't. */
@@ -338,11 +340,11 @@ export class PostRoom {
   /** Makes the list of the business and ours the same. Without another list there is nothing to do; one that can't be reached is an error, and the job is tried again. */
   private async sameStops(c: string): Promise<void> { const h = await this.w.stops?.(c); if (h) await tradeStops(h, this.w.company(c), c); }
   /** One step up the ladder: every mailbox there gets its copy, and an address outside is written to. */
-  private async up(c: string, me: string, family: string, to: string, path: string[], wroteTo: string, answered: boolean, now: number): Promise<{ family: string; mailbox: string }[]> {
+  private async up(c: string, me: string, family: string, to: string, path: string[], wroteTo: string, answered: boolean, now: number, tight = false): Promise<{ family: string; mailbox: string }[]> {
     const co = this.w.company(c), box = this.w.mailbox(c, me), m = await box.message(family); if (!m) return []; const k = this.w.keeper(c, (await co.mailbox(me)).branch);
     const raw = await k.read(m.raw); if (!raw) throw new MailError("email_missing", m.raw);
     const r = await co.route(to);
-    if (!r.found && await this.stays(co, m.info.secrecy, m.subject, [to], now)) return []; if (!r.found) { await this.w.send(c, { key: `climb:${family}:${to}`, mailbox: me, from: "", to: [to], raw: addTop(raw, [`${PASSED}: ${path.join(" ")}`]) }); return []; }
+    if (!r.found && await this.stays(co, m.info.secrecy, m.subject, [to], now)) return []; if (!r.found && tight) { await co.note({ who: "", what: "target.stays", about: { mailbox: me, to }, device: "" }, now); return []; } if (!r.found) { await this.w.send(c, { key: `climb:${family}:${to}`, mailbox: me, from: "", to: [to], raw: addTop(raw, [`${PASSED}: ${path.join(" ")}`]) }); return []; }
     const { parcel } = await toParcel(raw, m.info.machine === "bounce" ? "" : m.from.address, m.info.proof, m.at), kids: { family: string; mailbox: string }[] = [];
     for (const next of r.boxes) {
       if (path.includes(next.id)) continue;                                                     // it was there already: no circles

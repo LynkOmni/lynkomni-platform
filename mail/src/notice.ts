@@ -23,6 +23,9 @@ const WORDS: Record<Notice, [string, string]> = {
   signed_out_everywhere: ["Signed out everywhere", "Every device was signed out ({device})."],
   key_copied: ["A security key may have been copied", "A security key was used in a way that a real one can't be. It was refused. Please remove that key and add a new one."],
   backup_used: ["A backup code was used", "One of your backup codes was used on {device}. Each code works once."],
+  signed_in: ["You signed in on {device}", "Your mail is under Attack mode, so you hear of every sign-in. This one was on {device}. If it wasn't you, sign out everywhere now and tell the people who run your mail."],
+  target_on: ["Your mail is under Attack mode now", "Your mail has extra protection now ({device}). Only a passkey opens it. If you have none yet, make one in the security settings: until then you sign in as before."],
+  target_off: ["Attack mode is off", "The extra protection of your mail was switched off on {device}. If you didn't expect this, ask the people who run your mail."],
   backup_low: ["Few backup codes are left", "You have two backup codes or fewer. Make new ones in the security settings."],
 };
 export function noticeWords(t: Pick<Told, "what" | "device">): { subject: string; text: string } { const f = (s: string): string => s.replace("{device}", t.device.replace(/[\x00-\x1f]/g, " ") || "another device"); return { subject: f(WORDS[t.what][0]), text: f(WORDS[t.what][1]) }; }

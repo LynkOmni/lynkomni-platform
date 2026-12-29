@@ -22,13 +22,13 @@ import { emptyFor, letterFor, Masses, PACE, AT_ONCE, type Going, type Limited, t
 import { Aids } from "./smart.js"; import { Vows, type Promised } from "./promise.js";
 import { Todo, type Jot, type List, type Task, type TaskIn } from "./todo.js"; import { Diary, type Cal, type Changed, type Invited, type Plan, type Scope, type Show, type Whole } from "./diary.js"; import { writeIcs, type Happening, type IcsFile, type Method } from "./ics.js";
 import { Pays, paysIn, type Money, type PayTo } from "./money.js";
-import { decide, type Condition, type Doing, type Rule } from "./rules.js";
+import { decide, DOINGS, FIELDS, type Condition, type Doing, type Rule } from "./rules.js";
 import { MailError, type Step } from "./company.js"; import type { Figures, Keep } from "./house.js";
 import { domainOf, plain, type Person } from "./address.js";
 import { randomName, utf8 } from "./bytes.js";
 import { checkDesign, type Design, type Signature } from "./signature.js";
 import { languageOf } from "./language.js"; import { addressesIn, checkLetter, nextTime, noLetter, questions, type Question, type Head, type Letter, type LetterFile, type LetterRow, type LetterState, type SendLimits, type Trip } from "./letter.js";
-import type { FileNote, Parcel, Proof } from "./parcel.js";
+import type { FileNote, Parcel, Proof } from "./parcel.js"; import { trapIn } from "./target.js";
 
 export const DAY = 86_400_000, TRASH_DAYS = 30, THREAD_MAX = 300, UNDO_MS = 30 * 60_000;
 export type Place = "inbox" | "archive" | "snoozed" | "sent" | "drafts" | "scheduled" | "trash" | "spam" | "held" | "door";
@@ -38,7 +38,7 @@ export interface Mark { event: string; family: string; at: number; who: string; 
 export interface Arrival {
   place?: "inbox" | "spam" | "held"; why?: string;                 // what the guard says
   wroteTo: string; steps: Step[]; path: string[]; up: string;       // the address the sender used; who gets it next; the mailboxes it passed; the one it came from
-  /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** An alert of another service that the company sends to this mailbox. */ turn?: Turn; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; /** It asks to look at an email before it leaves, or brings one back: the same. */ check?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
+  /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** An alert of another service that the company sends to this mailbox. */ turn?: Turn; /** It belongs to somebody under Attack mode. */ tight?: boolean; /** And the sender is a colleague. */ home?: boolean; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; /** It asks to look at an email before it leaves, or brings one back: the same. */ check?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
 export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
@@ -310,13 +310,14 @@ export class Mailbox {
       const door = place === "inbox" && !how.up && this.get("door", false) && p.machine === "" && !k?.vip && k?.state !== "in" && !k?.went && !this.folk.has(from) && !this.answers(p);
       if (door) { place = "door"; why = "first_time"; }
       if (place === "inbox") { if (ask("trash")) place = "trash"; else if (ask("archive")) place = "archive"; }
-      let signs: Sign[] = [], near: MessageInfo["near"];
-      if (!k?.vip && k?.state !== "in" && !k?.went && from && p.machine !== "bounce" && !how.mine.includes(from) && !this.folk.has(from)) {
+      let signs: Sign[] = [], near: MessageInfo["near"]; const stranger = !k?.vip && k?.state !== "in" && !k?.went && !!from && p.machine !== "bounce" && !how.mine.includes(from) && !this.folk.has(from);
+      if (stranger) {
         const named = how.namesakes?.find((a) => a !== from), like_ = named ? "" : this.s.all<{ address: string }>("SELECT address FROM known WHERE went > 0 ORDER BY last DESC LIMIT 5000").find((x) => twin(from, x.address))?.address ?? how.mine.find((a) => twin(from, a)) ?? ""; if (named || like_) near = { address: named ?? like_, by: named ? "name" : "look" };
         if ((place === "inbox" || place === "door") && !how.up && !this.answers(p) && !ask("never_spam")) { const seen = [...p.signs, ...(p.proof.dmarc !== "pass" && p.proof.spf !== "pass" && p.proof.dkim !== "pass" ? ["no_proof" as const] : []), ...(p.machine === "" && how.wroteTo && ![...p.to, ...p.cc].some((t) => how.mine.includes(t.address) || t.address === how.wroteTo) ? ["not_to_you" as const] : [])], w = weigh(seen, this.sayOf(p.subject, p.words)); signs = w.signs; if (w.spam) { place = "spam"; why = "looks_like_spam"; } }
       }
       const asks = !how.mine.includes(from) && p.machine !== "bounce" ? paysIn(`${p.subject}\n${p.words}`) : []; if (asks.length && place !== "held" && this.pays.isBad(asks)) { place = "spam"; why = "bad_account"; }
       const money = asks.length && (place !== "spam" && place !== "held" || why === "bad_account") ? this.pays.came(p.family, p.from, asks, how.now) : undefined; if (how.must || how.check) { place = "inbox"; why = ""; }
+      else if (how.tight && !how.home && (place === "inbox" || place === "door" || place === "archive") && !gone && stranger && !ask("never_spam")) { const trap = trapIn({ near: !!near, pays: asks.length > 0, files: p.files, proof: p.proof }); if (trap) { place = "held"; why = trap; } }
       const thread = this.findThread(p), muted = one<{ muted: number }>(this.s, "SELECT muted FROM threads WHERE n = ?", thread)!.muted === 1;
       const called = !!p.calls?.some((a) => how.mine.includes(a) || a === how.wroteTo) && !how.mine.includes(from);
       if (muted && !called && place === "inbox" && !how.mine.some((a) => p.to.some((t) => t.address === a))) { place = "archive"; }
@@ -352,14 +353,14 @@ export class Mailbox {
     }
     for (const s of how.steps) if (s.when === "all" || (s.when === "bills" && how.bill)) this.climb(family, s.to, x.path, how.wroteTo, answered, how.now);
     if (!how.up && !x.quiet) this.watches(family, how.steps, how.bill, how.now);
-    for (const d of x.doings) if (d.do === "forward") this.climb(family, d.to, x.path, how.wroteTo, answered, how.now);
+    for (const d of x.doings) if (d.do === "forward") this.climb(family, d.to, x.path, how.wroteTo, answered, how.now, how.tight);
     if (this.get("desk", false) && p.machine === "" && x.from && !how.mine.includes(x.from)) this.job("ticket", `ticket:${family}`, { family, to: how.wroteTo }, how.now);
     this.toRead(family, how.now); if (one(this.s, "SELECT 1 FROM files f JOIN messages m ON m.n = f.message WHERE m.id = ? AND (f.type = 'text/calendar' OR lower(f.name) LIKE '%.ics') LIMIT 1", family)) this.job("invite", `invite:${family}`, { family }, how.now);
     const thread = one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE id = ?", family)!.thread; if (p.machine === "" && !x.quiet) this.handOut(how.now);
     if (!x.quiet || x.vip) { const c = x.vip ? null : this.callers(thread, how.now); this.job("alert", `alert:${family}`, { family, vip: x.vip, ...(c?.people ? { people: c.people, fresh: true } : {}) }, c?.at ?? how.now); }
     return this.made - before;
   }
-  private climb(family: string, to: string, path: string[], wroteTo: string, answered: boolean, now: number): void { const a = plain(to); if (a) this.job("climb", `climb:${family}:${a}`, { family, to: a, path, wroteTo, answered }, now); }
+  private climb(family: string, to: string, path: string[], wroteTo: string, answered: boolean, now: number, tight = false): void { const a = plain(to); if (a) this.job("climb", `climb:${family}:${a}`, { family, to: a, path, wroteTo, answered, ...(tight ? { tight } : {}) }, now); }
   /** For each step with a time limit: when nobody has opened the email by then, the next ones are called. The time runs only while the mailbox is open. A copy that climbed waits for nothing until its mailbox is called itself. */
   private watches(family: string, steps: Step[], bill: boolean, now: number): void { const c = this.rota.clock; for (const s of steps) if (s.within && (s.when !== "bills" || bill)) this.job("unopened", `unopened:${family}:${s.to}`, { family, to: s.to }, c.on ? dueAfter(c, now, s.within, this.zone()) : now + s.within * 60_000); }
   /** Nobody below opened it in time: it lies unread at the top here, somebody is called, and from now on this mailbox has its own time. */
@@ -781,6 +782,7 @@ export class Mailbox {
   changeRule(id: number, r: NewRule): void { need(one(this.s, "SELECT 1 FROM rules WHERE id = ?", id), "rule_unknown", String(id)); this.s.run("UPDATE rules SET data = ? WHERE id = ?", this.ruleData(r), id); }
   private ruleData(r: NewRule): string {
     need(Array.isArray(r.when) && Array.isArray(r.then), "rule_empty"); need(r.when.length && r.then.length && r.when.length <= 50 && r.then.length <= 20, "rule_empty");
+    for (const c of r.when) need(FIELDS.includes(c?.field) && (c.value === undefined ? c.field === "has_file" || c.field === "machine" : typeof c.value === "string" && c.value.length <= 1000), "asked_wrong", "when"); for (const d of r.then) need(DOINGS.includes(d?.do) && (d.do !== "answer" || typeof d.text === "string") && (d.do !== "forward" || typeof d.to === "string"), "asked_wrong", "then");   // a rule that makes no sense would stop every email that comes in
     for (const d of r.then) { if (d.do === "label") need(one(this.s, "SELECT 1 FROM labels WHERE id = ?", d.label), "label_unknown"); if (d.do === "forward") need(plain(d.to), "address_wrong", d.to); }
     return JSON.stringify({ name: r.name, when: r.when, then: r.then, all: r.all ?? true, stop: r.stop ?? false, on: r.on ?? true });
   }
