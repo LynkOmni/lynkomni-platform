@@ -15,7 +15,7 @@ test("every page is always there or needed by some kind, and every kind has its 
 });
 
 test("a nursery, a primary school and a driving school each see what they need", () => {
-  const n = (...k: string[]): number => pages.filter((p) => sneNeeds(p, k)).length; assert.equal(n(), 30, "no kind chosen: every page"); assert.equal(n("nursery"), 17, "11 always, and plans, small children, better, bus, meals and reports"); assert.equal(n("driving"), 18, "11 always, and marks, times, exams, bank, student cards, skills and courses"); assert.equal(n("primary"), 25, "all 30 but small children, the boarding house, skills, courses and after school");
+  const n = (...k: string[]): number => pages.filter((p) => sneNeeds(p, k)).length; assert.equal(n(), 31, "no kind chosen: every page"); assert.equal(n("nursery"), 18, "11 always, and clubs and trips, plans, small children, better, bus, meals and reports"); assert.equal(n("driving"), 19, "11 always, and clubs and trips, marks, times, exams, bank, student cards, skills and courses"); assert.equal(n("primary"), 26, "all 31 but small children, the boarding house, skills, courses and after school");
   assert.ok(!sneNeeds("sch_house", ["primary"]) && sneNeeds("sch_house", ["primary", "boarding"]), "two kinds together see what either needs"); for (const k of Object.keys(SCHOOL_KIND)) for (const p of ["sch_health", "sch_gate", "sch_register", "sch_records"]) assert.ok(sneNeeds(p, [k]), `${k}: ${p}`);
 });
 

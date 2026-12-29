@@ -14,7 +14,7 @@ export class SchoolAroundView {
   constructor(private v: SchoolView) {}
   private t(k: string, x?: Record<string, string | number>): string { return this.v.t(k, x); }
   get A(): LiveSchoolAround { const v = this.v; return this.kept?.school === v.E ? this.kept : (this.bill = "", this.kept = new LiveSchoolAround(v.E, v.more.F)); }
-  why(w: string): string | null { const W: Record<string, string> = { too_early: "sch_ar_why_early", taken: "sch_ar_why_taken", same_time: "sch_ar_why_same", places: "sch_why_places", time: "prp_check_what_you_typed" }; return W[w] ?? null; }
+  why(w: string): string | null { const W: Record<string, string> = { asks_open: "sch_ar_why_early", time_taken: "sch_ar_why_taken", time_two: "sch_ar_why_same", places: "sch_why_places", time: "prp_check_what_you_typed" }; return W[w] ?? null; }
   private none(): string { return `<p class="note">${shEsc(this.t("so_none"))}</p>`; }
   private day(d: string): string { return `<bdi class="sch-day">${shEsc(d)}</bdi>`; }
   private span(a: number, b: number): string { return `<bdi dir="ltr">${agClock(a)}–${agClock(b)}</bdi>`; }
