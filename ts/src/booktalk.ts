@@ -12,7 +12,7 @@ const BT_REG = CHAT as unknown as ChatRegister;
 /** What LynkAssist can answer from a booking alone. */
 export const BT_ASKS = ["when", "price", "cancel"] as const;
 export type BtAsk = (typeof BT_ASKS)[number];
-const BT_WORD: Record<BtAsk, string> = { when: "gl_col_when", price: "of_price", cancel: "bo_cancel_booking" };
+const BT_WORD: Record<BtAsk, string> = { when: "gl_col_when", price: "of_price", cancel: "bo_cancelling" };
 
 /** Only what the booking itself says, with the same figures the guest sees on the ticket. */
 export function btDraft(h: Pick<BtHost, "t" | "money" | "when" | "name" | "now">, B: LiveBooking, b: Bk, ask: BtAsk): string {
@@ -26,7 +26,7 @@ export class BookTalk {
   html(id: string, x: BtTalk, title: string, open: boolean): string {
     const { t, e } = this.h, look: ChatLook = { t, icon: this.h.icon, chip: (s) => (s === "queued" && this.h.chip ? this.h.chip("queued") : e(t(`ch_state_${s}`))), clock: (at) => this.h.clock(at / 1000) } as ChatLook, on = this.h.online();
     const msgs = x.list.map((l): ChatMsg => ({ id: l.key, author: l.from === "desk" ? "business" : "customer", out: l.from === "desk", text: l.words, at: l.t * 1000, state: l.waits ? "queued" : "accepted", times: { written: l.t * 1000 } }));
-    const help = `<p class="note">${e(t("bo_t_how"))}</p><div class="acts">${BT_ASKS.map((a) => this.h.btn(`talkask:${id}~${a}`, BT_WORD[a])).join("")}</div>`, all = threadHtml(BT_REG, look, { id, kind: "customer_business", title, side: "internal", msgs, online: on, queued: x.list.filter((l) => l.waits).length, teamView: true, draft: this.draft, draftHint: t("bo_t_hint"), warning: this.warn, act: "of:bo:tk", beforeCompose: open ? help : "", ...(this.details ? { details: this.details } : {}) });
+    const help = `<p class="note">${e(t("bo_t_how"))}</p><div class="acl-acts">${BT_ASKS.map((a) => this.h.btn(`talkask:${id}~${a}`, BT_WORD[a])).join("")}</div>`, all = threadHtml(BT_REG, look, { id, kind: "customer_business", title, side: "internal", msgs, online: on, queued: x.list.filter((l) => l.waits).length, teamView: true, draft: this.draft, draftHint: t("bo_t_hint"), warning: this.warn, act: "of:bo:tk", beforeCompose: open ? help : "", ...(this.details ? { details: this.details } : {}) });
     // a booking's messages are words only: no file and no voice; writing ends a while after the visit
     const only = all.replace(/<button[^>]*data-act="of:bo:tk:(?:record|attach)"[^]*?<\/button>/g, "").replace('id="chIn" data-in="chat"', 'id="bo_tk" data-in="of:bo:f:tk"'); return open ? only : `${only.replace(/<div class="ch-compose"[^]*?<\/div>/, "")}<p class="note">${e(t("bo_t_over"))}</p>`;
   }
