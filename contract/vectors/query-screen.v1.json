@@ -2001,7 +2001,25 @@
      ]
     },
     "shows": [],
-    "passed": [],
+    "passed": [
+     {
+      "id": 1,
+      "title": "Rye page",
+      "by": "Ama",
+      "ends": "2027-01-24",
+      "parts": [
+       "Rye bread",
+       "Every day"
+      ],
+      "remarks": [
+       [
+        1,
+        "Nice",
+        "2026-12-25"
+       ]
+      ]
+     }
+    ],
     "click_devices": {
      "phone": 31
     },

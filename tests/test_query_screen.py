@@ -58,6 +58,7 @@ def full():
     go("aside", id="share_kind", page="", why="We do not use social media", on=True)
     q.draft("m", "redirects", {"website": S, "redirects": [{"from": F + "old", "to": F + "rye"}], "ask": [F + "fair"]}, T)
     q.write.draft("m", "owner", S, {"word": "rye bread", "lang": "en", "parts": ["Prices"], "words_low": 10, "words_high": 50}, T)
+    q.share.remark(q.share.make("m", "owner", "Ama", S, {"title": "Rye page", "text": "Rye bread\nEvery day", "lang": "en"}, T), 1, "Nice", T)
     db.execute("insert or replace into qy_tell values('m',?,?,1,'told',?)", (S, "5a" * 16, T)); db.commit()
     return q
 
