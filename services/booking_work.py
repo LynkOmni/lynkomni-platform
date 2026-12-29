@@ -39,7 +39,7 @@ class BookingWork:
             m = r["m"]; e = s.p.bookings.engine(m); b = e.get(r["id"]); v = e.service(b["service"]); q = b["quote"]
             return {"m": m, "customer": b["customer"], "state": b["state"], "total": q["total"], "fee": b["fee"], "currency": q["currency"], "from": b["from"], "until": b["until"], "kind": v["kind"], "what": v["name"], "zone": e.zone(v), "keep": lambda who: (e.keep(b["id"], who), s.p.bookings._done(m, e)), "stop": lambda who, now: s.p.bookings.call(who, m, "cancel", {"booking": booking}, now)}
         r = s.p.lines.pub.get(booking)
-        if r is None: return s.p.rentals.view(booking) or s.p.rides.view(booking)
+        if r is None: return s.p.rentals.view(booking) or s.p.rides.view(booking) or s.p.shows.view(booking)
         m = r["m"]; e = s.p.lines.engine(m); o = e.order(r["id"]); l = [e.ticket(k) for k in o["tickets"]]; t = next((x for x in l if x["state"] in ("live", "boarded")), None); first = t or l[0]; trip = e.trip(first["trip"]); x = e.route(trip)
         state = o["state"] if o["state"] != "confirmed" else "cancelled" if t is None else "checked_in" if any(y["state"] == "boarded" for y in l) else "confirmed"
         return {"m": m, "customer": o["customer"], "state": state, "total": e.due(o) if o["state"] == "confirmed" else o["total"], "fee": e.due(o), "currency": o["currency"], "from": e.at(first["trip"], first["from"]), "until": o["until"] if o["state"] == "held" else None, "kind": "transport", "what": x["name"], "zone": x["stops"][first["from"]]["zone"],

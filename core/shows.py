@@ -74,9 +74,9 @@ class Shows:
         if not name: return no("name")
         if not whole(x["at"]) or x["at"] <= s.now(): return no("time")
         if not s._good(x["sections"]) or not whole(x.get("limit", 6), 1) or not whole(x.get("back_h") or 0): return no("sections")
-        i = s.id("v"); s.s["events"][i] = {"id": i, "tour": str(x.get("tour") or i), "name": name, "kind": "cinema" if x.get("kind") == "cinema" else "event", "at": x["at"], "opens": x.get("opens", 0), "minutes": x.get("minutes") or 120, "adult": x.get("adult") is True, "limit": x.get("limit", 6), "back_h": x.get("back_h"), "sections": x["sections"], "stopped": False, "moved": 0}
+        i = s.id("v"); s.s["events"][i] = {"id": i, "tour": str(x.get("tour") or i), "name": name, "kind": "cinema" if x.get("kind") == "cinema" else "event", "at": x["at"], "opens": x.get("opens", 0), "minutes": x.get("minutes") or 120, "adult": x.get("adult") is True, "limit": x.get("limit", 6), "back_h": x.get("back_h"), "sections": x["sections"], "stopped": False, "moved": 0, **({"plan": x["plan"]} if x.get("plan") else {})}
         s._t("events", i); return {"ok": True, "id": i}
-    def layout(s, e, sections, by):
+    def layout(s, e, sections, by, plan=None):
         """Another layout of the house for an event on sale: everybody keeps their place by its name, at what they paid. Would one be gone, nothing changes and they are named."""
         if not s.may(by, "set_up"): return no("not_allowed")
         v = s.event(e)
@@ -91,7 +91,7 @@ class Shows:
             else: lose.append(t["id"])
         if lose: return {"ok": False, "why": "lose", "lose": lose}
         for t, _ in to: s._count(t, -1)
-        v["sections"] = sections; s._t("events", e)
+        v["sections"] = sections; s._t("events", e); v.pop("plan", None); v.update({"plan": plan} if plan else {})
         for t, x in to: t["section"], t["phase"] = x["id"], min(t["phase"], len(x["phases"]) - 1); s._count(t, 1); s._t("tickets", t["id"])
         return {"ok": True}
     def taken(s, e, x): return sum(s.n.get((e, x), {}).values())
@@ -259,7 +259,7 @@ class Shows:
         h = home(k, H["gates"])
         if h != gate and (gate in H["off"] or h in H["off"]): return {"ok": False, "why": "other_gate", "go": h}
         if t["state"] not in ("sold", "out"): return no("used")
-        s._put(t, state="in"); return {"ok": True, "ticket": k}
+        s._put(t, state="in"); s._t("orders", t["order"]); return {"ok": True, "ticket": k}
     def gates(s, n, by):
         if not s.may(by, "set_up"): return no("not_allowed")
         if not whole(n, 1) or n > 200: return no("not_whole")
