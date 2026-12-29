@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hr",
+ "native": "Hrvatski",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Oko {d} odavde",
+  "mw_help": "{name}: potrebna je pomoć",
+  "mw_here": "Ovdje ste",
+  "mw_map": "Karta ovog mjesta",
+  "mw_moving": "Na putu",
+  "mw_needs": "Poziv u pomoć",
+  "mw_none": "Još se nijedno vozilo nije javilo.",
+  "mw_offline": "Niste na mreži. Ovo su posljednja poznata mjesta.",
+  "mw_parked": "Stoji od {time}",
+  "mw_private": "Nijedan kupac ne vidi ovaj zaslon",
+  "mw_rule": "Pokazuje gdje su vaša vozila. Koristite samo tamo gdje nijedan kupac ne vidi zaslon.",
+  "mw_silent": "Nema javljanja od {time}",
+  "mw_vehicles": "Vozila"
+ }
+}

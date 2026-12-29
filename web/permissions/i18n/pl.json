@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Zapytaj teraz",
   "pm_card_next": "Następnie zapyta telefon lub przeglądarka. Możesz to zmienić w dowolnej chwili w Uprawnieniach.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Aby wybrać kontakt zamiast go wpisywać.",
   "pm_why_files": "Aby dołączać wybrane dokumenty i obrazy.",
   "pm_why_location": "Aby pokazać, co jest w pobliżu, śledzić dostawę i udostępniać przejazd, gdy o to poprosisz.",
-  "pm_why_microphone": "Aby nagrywać wiadomości głosowe, dzwonić i szukać głosem.",
+  "pm_why_microphone": "Aby dzwonić i szukać głosem.",
   "pm_why_motion": "Aby śledzić, jak obracasz telefon.",
   "pm_why_nfc": "Aby zbliżyć kartę lub telefon i zapłacić albo się zameldować.",
   "pm_why_not_allowed": "Tylko właściciel lub kierownik to zmienia.",

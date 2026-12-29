@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bs",
+ "native": "Bosanski",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Provjeri nešto drugo",
+  "rh_box": "Šta želite provjeriti?",
+  "rh_code_mistyped": "U kodu je greška. Upišite ga ponovo kako je odštampan.",
+  "rh_code_written_right": "Kod je ispravno napisan. Pretraga se uskoro otvara.",
+  "rh_email_look_alike": "Ova adresa oponaša LynkOmni. Ne odgovarajte.",
+  "rh_email_ours": "LynkOmni koristi ovu adresu, ali pošiljalac se može krivotvoriti. Potražite svoju tajnu riječ u e-poruci.",
+  "rh_email_outside": "LynkOmni ne piše s ove adrese.",
+  "rh_go": "Provjeri",
+  "rh_how": "Prinesite kod čitaču ili upišite šta želite provjeriti.",
+  "rh_link_look_alike": "Ova adresa oponaša LynkOmni. Ne otvarajte je i ništa tamo ne upisujte.",
+  "rh_link_ours": "Ova adresa pripada LynkOmni.",
+  "rh_link_outside": "Ova adresa ne pripada LynkOmni. Otvorite je samo ako vjerujete pošiljaocu.",
+  "rh_link_unsafe": "Ovo nije sigurna web adresa. Ne otvarajte je.",
+  "rh_none": "U ovom tekstu nema linka, e-adrese ni koda.",
+  "rh_none_how": "Provjerite ga i upišite ponovo ili pitajte osoblje.",
+  "rh_private": "Ništa što ovdje provjerite ne čuva se.",
+  "rh_r_not_passed": "Nije prošlo",
+  "rh_r_passed": "Prošlo",
+  "rh_r_please_check": "Treba pogledati",
+  "rh_r_waiting": "Čeka",
+  "rh_sub": "Link, e-pošta ili LynkOmni kod",
+  "rh_title": "Je li stvarno?"
+ }
+}

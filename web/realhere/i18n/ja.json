@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "別のものを確かめる",
+  "rh_box": "何を確かめますか？",
+  "rh_code_mistyped": "このコードには誤りがあります。印刷どおりにもう一度入力してください。",
+  "rh_code_written_right": "コードは正しく書かれています。検索はまもなく始まります。",
+  "rh_email_look_alike": "このアドレスはLynkOmniに似せた偽物です。返信しないでください。",
+  "rh_email_ours": "LynkOmniはこのアドレスを使いますが、送信者は偽装できます。メールの中の合言葉を探してください。",
+  "rh_email_outside": "LynkOmniはこのアドレスからは送りません。",
+  "rh_go": "確かめる",
+  "rh_how": "コードを読み取り機にかざすか、確かめたいものを入力してください。",
+  "rh_link_look_alike": "このアドレスはLynkOmniに似せた偽物です。開かず、何も入力しないでください。",
+  "rh_link_ours": "このアドレスはLynkOmniのものです。",
+  "rh_link_outside": "このアドレスはLynkOmniのものではありません。送り主を信頼できる場合だけ開いてください。",
+  "rh_link_unsafe": "安全なウェブアドレスではありません。開かないでください。",
+  "rh_none": "この文章にはリンク、メールアドレス、コードがありません。",
+  "rh_none_how": "確認してもう一度入力するか、スタッフにお尋ねください。",
+  "rh_private": "ここで確かめたものは何も保存されません。",
+  "rh_r_not_passed": "不合格",
+  "rh_r_passed": "合格",
+  "rh_r_please_check": "確認が必要",
+  "rh_r_waiting": "待機中",
+  "rh_sub": "リンク、メール、LynkOmni コード",
+  "rh_title": "本物ですか？"
+ }
+}

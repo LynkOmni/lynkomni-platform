@@ -1,7 +1,8 @@
 /** The organisation's side of LynkMap (MAP): the figures here are worked by hand. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mtAmount, mtHeat, mtOutline } from "../src/mapteam.js";
+import { mtAmount, mtOutline } from "../src/mapteam.js";
+import { mtHeat } from "../src/maptools.js";
 import { LiveMap } from "../src/maplive.js";
 import type { LocPlace } from "../src/location.js";
 

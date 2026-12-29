@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Procurar outro número",
+  "kt_box": "Número do recibo ou da senha",
+  "kt_go": "Mostrar",
+  "kt_how": "Aproxime o código do leitor ou escreva o número que está por baixo.",
+  "kt_how_type": "Escreva o número que está por baixo do código.",
+  "kt_none": "Não encontramos este número.",
+  "kt_none_how": "Verifique-o e escreva-o de novo, ou pergunte à equipa.",
+  "kt_offline": "Esta procura precisa de Internet.",
+  "kt_offline_how": "Tente de novo daqui a pouco ou pergunte à equipa.",
+  "kt_phone": "Este código abre no seu próprio telemóvel.",
+  "kt_phone_how": "Leia-o com a câmara do seu telemóvel.",
+  "kt_private": "Aqui só aparecem os passos, nunca um nome nem uma morada.",
+  "kt_sub": "Pedido, entrega ou senha",
+  "kt_title": "Seguir uma encomenda"
+ }
+}

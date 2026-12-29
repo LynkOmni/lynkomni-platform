@@ -861,6 +861,8 @@
   "SavedAddressesChanged": {"payload": ["lynkid", "count"], "note": "LynkID: how many addresses the person keeps; never an address"},
   "DataTaken": {"payload": ["lynkid", "parts", "to"], "note": "LynkID: the person fetched their own file; to = download or own_storage; told to their other devices"},
   "DataCopyAnswered": {"payload": ["lynkid", "copy_id", "state"], "note": "LynkID: the person's own storage confirmed or failed a copy; written by the cloud only"},
-  "SettingsBroughtBack": {"payload": ["lynkid", "count"], "note": "LynkID: how many settings came back from an earlier file; never which"}
+  "SettingsBroughtBack": {"payload": ["lynkid", "count"], "note": "LynkID: how many settings came back from an earlier file; never which"},
+  "BalanceLow": {"payload": ["watch_id", "service"], "note": "LynkEssential: a balance the person asked LynkOmni to watch is under their line; never the number, the meter or how much is left"},
+  "ProviderPurchaseMoved": {"payload": ["state", "purchase_id", "service"], "note": "Pay a provider: a purchase took a step; never the number, meter or account, what the provider answered or an amount"}
  }
 }

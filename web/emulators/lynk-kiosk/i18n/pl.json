@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Podziel się opinią",
   "k_answer_sub": "Ankieta",
@@ -13,6 +13,7 @@
   "k_camera": "Kamera działa",
   "k_choose": "Wybierz, czego potrzebujesz.",
   "k_home": "Zacznij od nowa",
+  "k_pay": "Zapłać dostawcy",
   "k_place": "Przykładowe miejsce",
   "k_reader": "Czytnik linii papilarnych podłączony",
   "k_ticket": "Pobierz bilet",

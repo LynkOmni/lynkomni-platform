@@ -106,7 +106,7 @@ function load(): string {
   const samples = list.length ? [...wait, "LT-9000 1/1"] : [];
   return `${backLink()}<h2>${esc(t("trr_load"))}</h2>${note()}${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "tLabel", how: t(S.msg === t("trr_held") ? "fd_ask_manager" : "fd_type_again") }) : ""}
     <label class="codebox">${esc(t("trr_label"))}<input id="tLabel" class="tlabel" aria-label="${esc(t("trr_label"))}" data-field="label" value="${esc(S.label)}" placeholder="LT-2041 1/2" autocomplete="off" autocapitalize="characters"></label>
-    <button class="primary" data-act="read" ${S.label.trim() ? "" : "disabled"}>${icon("ui-receipt")}${esc(t("trr_check"))}</button>
+    <button class="primary" data-act="read">${icon("ui-receipt")}${esc(t("trr_check"))}</button>
     ${samples.length ? `<p class="hint">${esc(t("ad_sample"))}:</p><div class="tsamples" role="group" aria-label="${esc(t("ad_sample"))}">${samples.map((x) => `<button class="secondary" data-act="sample:${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}
     ${list.length ? `<ul class="tlist" data-order="fixed" data-why="steps">${list.map((s) => `<li><strong>${esc(s.ref)}</strong><span>${s.weights.map((_, i) => `${LOADED(s, i + 1) ? icon("ui-check") : ""}${esc(t("trr_piece", { n: i + 1 }))}: ${esc(t(LOADED(s, i + 1) ? "trr_loaded" : "trr_not_loaded"))}`).join("<br>")}</span></li>`).join("")}</ul>` : `<p class="note">${esc(t("trr_empty"))}</p>`}`;
 }

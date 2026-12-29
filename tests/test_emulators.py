@@ -94,7 +94,9 @@ class Emulators(unittest.TestCase):
         or one of the values the runtime sets (RUNTIME_VARS)."""
         tokens = set(re.findall(r"(--[\w-]+)\s*:", read(os.path.join(ROOT, "design", "generated", "tokens.css"))))
         RUNTIME_VARS = {"--fit",         # emulator.ts fitToWidth: how much a device is shown smaller to fit the window
-                        "--mp-under"}   # mapview.ts: how tall the next-turn card is, so nothing on the map stands under it
+                        "--mp-under",    # mapview.ts: how tall the next-turn card is, so nothing on the map stands under it
+                        "--pf-at", "--pf-n",   # planfilm.ts: where a short film stands, and which picture of a row this is
+                        "--mp-tools"}   # fleetmap.ts: how tall the tools under a narrow map are
         files = SOURCES + glob.glob(os.path.join(ROOT, "web", "device", "*.css")) + glob.glob(os.path.join(ROOT, "web", "shell", "*.css")) + [os.path.join(ROOT, "ts", "src", "emulator.ts")]
         for f in files:
             txt = read(f); own = set(re.findall(r"(--[\w-]+)\s*:", txt))
@@ -113,6 +115,8 @@ class Emulators(unittest.TestCase):
             urls = set(re.findall(r"https?://[^\s\"')<\\]+", txt)) - {"http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink"}
             urls = {u for u in urls if not re.match(r"https://([a-z]+\.)?lynkomni\.com(/|\$|$)", u)}   # LynkOmni addresses may be shown (address bar, deep links), never loaded
             urls -= OFFICIAL_SOCIAL   # the footer links to LynkOmni's own official accounts (section 26 A); a link, never a load
+            urls = {u for u in urls if not u.startswith("https://${QUERY_REG.guests.address}")}   # the guest link of LynkQuery, on LynkOmni's own host (catalog/query.v1.json guests); shown and copied, never loaded
+            urls -= {"https://${s}`"}   # LynkAds reads the site name out of an address a person typed without https:// (ts/src/adsiteview.ts new URL); never loaded
             urls -= {"https://schema.org"}   # the name of the page-data vocabulary search engines read (website, section 5); never loaded
             urls -= {"http://www.w3.org/2005/Atom", "https://jsonfeed.org/version/1.1"}   # names inside the Atom and JSON feeds LynkBlog writes (ts/src/bloglive.ts feeds, v0.205.0); never loaded
             urls -= {"http://www.opengis.net/kml/2.2", "http://www.topografix.com/GPX/1/1"}   # names inside the KML and GPX map files LynkMap writes (ts/src/mapwork.ts, MAP); never loaded
@@ -121,6 +125,8 @@ class Emulators(unittest.TestCase):
             # the example address of a typing box and of sample apps, on the domains reserved for examples (PLT-01, v0.318.0; the Partner Hub's ways, v0.320.0), and the pattern
             # a typed address is checked with ("https://" and then not a space); never loaded
             urls = {u for u in urls if not re.match(r"https://([a-z]+\.)?example\.(com|org)(/|$)", u) and u != "https://[^"}
+            urls = {u for u in urls if not re.match(r"https://[a-z0-9-]+\.example(/|$)", u)}   # a sample shop's own website and an address in a sample chat, on the reserved .example ending; opened only through the leaving notice, never loaded
+            urls = {u for u in urls if not re.match(r"https://[a-z-]+\.example(/|$)", u) and u != "https://your-page"}   # the made-up bakery of LynkQuery's samples, on the ending reserved for examples (RFC 2606); never loaded
             self.assertEqual(urls, set(), f"{f}: must not load anything from the web")
             self.assertNotRegex(txt, r"""(src|href)=["']https?://|url\(["']?https?://|fetch\(|XMLHttpRequest|navigator\.sendBeacon""", f"{f}: must not load anything from the web")
             # the only <link> allowed is the favicon, built in as data (brand surface favicon: the emblem for light and for dark)

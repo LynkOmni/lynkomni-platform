@@ -1,0 +1,21 @@
+/** What changed, in one list, and which pages bring people. Every line comes from something LynkQuery really read or counted; a word that
+ *  moved less than the business's own limit is not news. */
+import { qyParts100 } from "./queryrivals.js";
+import type { QySeenRival } from "./queryown.js";
+
+export type QyNewsItem = { kind: "place"; day: string; word: string; from: number; to: number } | { kind: "rival"; day: string; rival: string; what: string; address: string } | { kind: "check"; day: string; new: number; fixed: number; back: number } | { kind: "lost"; day: string; n: number } | { kind: "goal"; day: string; name: string; state: "reached" | "missed" } | { kind: "rising"; day: string; word: string } | { kind: "wrong"; day: string; assistant: string; fact: string };
+export interface QyNewsIn { today: string; limit: number; words: readonly { word: string; now: number; before: number }[]; rivals: readonly QySeenRival[]; check: { day: string; new: number; fixed: number; back: number } | null; lost: { day: string; n: number } | null; goals: readonly { name: string; state: string; day: string }[]; rising: readonly { word: string; day: string }[]; wrong: readonly { assistant: string; fact: string; day: string }[] }
+/** Places are in tenths: a move of three places is 30. The newest first; on one day, what is about the business itself before rivals. */
+export function qyWhatChanged(x: QyNewsIn): QyNewsItem[] {
+  const order: QyNewsItem["kind"][] = ["wrong", "place", "goal", "check", "lost", "rising", "rival"], l: QyNewsItem[] = [
+    ...x.words.filter((w) => w.now > 0 && w.before > 0 && Math.abs(w.now - w.before) >= x.limit * 10).sort((a, b) => Math.abs(b.now - b.before) - Math.abs(a.now - a.before) || (a.word < b.word ? -1 : 1)).map((w) => ({ kind: "place" as const, day: x.today, word: w.word, from: w.before, to: w.now })),
+    ...x.rivals.flatMap((r) => r.changes.map((c) => ({ kind: "rival" as const, day: c.day, rival: r.rival, what: c.what, address: c.address }))), ...(x.check && (x.check.new || x.check.fixed || x.check.back) ? [{ kind: "check" as const, ...x.check }] : []), ...(x.lost?.n ? [{ kind: "lost" as const, ...x.lost }] : []),
+    ...x.goals.filter((g): g is { name: string; state: "reached" | "missed"; day: string } => g.state === "reached" || g.state === "missed").map((g) => ({ kind: "goal" as const, ...g })), ...x.rising.map((r) => ({ kind: "rising" as const, word: r.word, day: r.day })), ...x.wrong.map((w) => ({ kind: "wrong" as const, ...w }))];
+  return l.map((n, i) => ({ n, i })).sort((a, b) => (a.n.day === b.n.day ? order.indexOf(a.n.kind) - order.indexOf(b.n.kind) || a.i - b.i : a.n.day < b.n.day ? 1 : -1)).map((y) => y.n);
+}
+/** Pages by visits, and the website's parts by the first word of the address. Shares add up to exactly the whole. */
+export function qyTopPages(visits: Readonly<Record<string, number>>, most = 10): { pages: { path: string; visits: number; share_bp: number }[]; parts: { part: string; visits: number; pages: number }[]; all: number } {
+  const l = Object.entries(visits).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)), p = qyParts100(l.map((x) => x[1])), by = new Map<string, { visits: number; pages: number }>();
+  for (const [path, n] of l) { const k = `/${path.split("/")[1] ?? ""}`, x = by.get(k) ?? by.set(k, { visits: 0, pages: 0 }).get(k)!; x.visits += n; x.pages++; }
+  return { pages: l.slice(0, most).map(([path, n], i) => ({ path, visits: n, share_bp: p[i]! })), parts: [...by].map(([part, x]) => ({ part, ...x })).sort((a, b) => b.visits - a.visits || (a.part < b.part ? -1 : 1)), all: l.reduce((s, x) => s + x[1], 0) };
+}

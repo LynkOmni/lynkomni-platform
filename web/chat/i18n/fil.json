@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Nasagot na",
   "ch_assist_first": "Unang sumasagot ang LynkAssist. Isang tap lang ang layo ng isang tao.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Superbisor",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Na-verify",
+  "ch_line_business_joined": "Sumali si {name} sa chat",
   "ch_line_joined": "Sumali sa chat si {name} mula sa LynkSupport",
   "ch_line_left": "Umalis sa chat si {name}. Bumalik na ang LynkAssist.",
   "ch_line_passed": "Ipinasa ka ni {from} kay {to} sa {team}. Nasa kay {to} ang buong usapan, kaya wala kang kailangang ulitin.",

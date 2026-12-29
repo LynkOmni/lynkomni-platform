@@ -359,6 +359,7 @@
    "enforced_by": "tests/test_menu_order.py"
   },
   {"id": "live_alerts", "what": "An alert about real life (a person, a place, a vehicle, goods or a machine) never says Error or Warning: it is a kind in catalog/alerts.v1.json, answered by the rules of core/alerts.py and ts/src/alerts.ts and drawn only by ts/src/alertcard.ts: four levels, red only for now, seen never closes it, an alert nobody answers calls the next person, public screens show no name or illness, and a silent alert leaves no sign where it was sent", "enforced_by": "tests/test_alerts.py, ts/test/alerts.test.ts"},
+  {"id": "notice", "what": "Everything that pops up, rings or asks goes through one controller (core/notice.py, ts/src/notice.ts, catalog/notice.v1.json): one at a time and danger first, nothing during a protected step except danger and security, one question a visit, private on a locked screen, taken back when no longer true, never a new cost for LynkOmni; every message answers the nine questions and every pop-up is listed", "enforced_by": "tests/test_notice.py, ts/test/notice.test.ts"},
   {"id": "one_map", "what": "Every map on every screen of every service is the full LynkMap (one shared frame on ts/src/mapui.ts): the same streets, names, controls and five colours (Standard, Light, Dark, Satellite, Terrain, or automatic), high contrast, sunlight and less data, plus the settings that fit the service; a colour or setting chosen once holds everywhere. No plain map, grid or map of a service's own. Every place is in catalog/map-places.v1.json, and a section is not locked while a map of it is due", "enforced_by": "tests/test_map_places.py"}
  ],
  "not_applicable": {
@@ -597,7 +598,8 @@
   "flow": "14",
   "mesh": "14",
   "driver": "14",
-  "id": "7"
+  "id": "7",
+  "layout": "8"
  },
  "platform_note": "A service with no price of its own (LynkMarket, LynkSupport, LynkBlog and the rest) follows the same rules; it is not a billing family, so it is listed here. platform_waiting names the open build section in which each of the others joins platform_services and is checked by every rule; none may wait in a locked section (owner, 2026-12-23: every rule already set applies to every service without being asked again)."
 }

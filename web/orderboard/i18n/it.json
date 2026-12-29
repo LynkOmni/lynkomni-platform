@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "it",
+ "native": "Italiano",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Chiama di nuovo",
+  "ob_cancel": "Annulla l'ordine",
+  "ob_collected": "Ritirato",
+  "ob_look": "Il Suo numero è sullo scontrino",
+  "ob_mark_ready": "Pronto",
+  "ob_missed": "Chieda al banco",
+  "ob_new": "Nuovo ordine",
+  "ob_not_ready": "Non ancora pronto",
+  "ob_page": "{n} di {total}",
+  "ob_prep_none": "Nessun ordine in attesa",
+  "ob_preparing": "In preparazione",
+  "ob_ready": "Pronto per il ritiro",
+  "ob_ready_none": "Ancora niente di pronto",
+  "ob_say": "L'ordine {n} è pronto. Venga a ritirarlo.",
+  "ob_stale": "Questo schermo non è aggiornato. Chieda al banco.",
+  "ob_undo": "Annulla",
+  "ob_wait": "Circa {n} min"
+ }
+}

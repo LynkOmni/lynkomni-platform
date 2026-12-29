@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "단계 바꾸기",
+  "sc_code": "고객 코드",
+  "sc_count": "{n}개 표시함",
+  "sc_how": "단계를 한 번 고른 뒤 하나씩 이어서 스캔하세요.",
+  "sc_same": "{item}은(는) 이미 {step} 상태입니다.",
+  "sc_stop": "틀린 코드가 너무 많습니다. 관리자에게 물어보세요.",
+  "sc_unknown": "이 코드는 여기서 표시할 수 있는 항목이 아닙니다.",
+  "sc_wrong": "코드가 맞지 않습니다. 다시 시도하세요."
+ }
+}

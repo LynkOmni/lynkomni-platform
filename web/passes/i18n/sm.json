@@ -6,7 +6,7 @@
  "native": "Gagana Sāmoa",
  "source_sha256": "aa20cd5459b0d03aa25befb7bb987f59137369ec4f4d5121fe949ce25b360ed1",
  "texts": {
-  "ps_add": "Faaopoopo i la‘u telefoni",
+  "ps_add": "Faaopoopo i laʻu telefoni",
   "ps_added": "Ua i lau telefoni nei.",
   "ps_asks": "Ua fia vaai {name} i lenei mea",
   "ps_b_again": "Siaki se isi",
@@ -61,7 +61,7 @@
   "ps_on": "I lau telefoni talu mai {when}",
   "ps_once": "E faatasi ona aoga, mo minute e {n}.",
   "ps_optional": "Pe a e manao ai",
-  "ps_s_added": "Ua faaopoopo e la‘u telefoni",
+  "ps_s_added": "Ua faaopoopo e laʻu telefoni",
   "ps_s_asks": "E i ai se tasi ua fia vaai i ai",
   "ps_s_bad": "Ua faaali e le tagata faatau se pasi ua soloia",
   "ps_s_shows": "Ua faaali e le tagata faatau se pasi lelei",
@@ -69,7 +69,7 @@
   "ps_scan": "Sikani lenei mea i lau telefoni, ona taina lea iina o le numera.",
   "ps_sees": "Mea o le a vaai i ai {name}",
   "ps_shown": "Na vaai {name} na o le mea na e malie i ai.",
-  "ps_take_off": "Aveese mai la‘u telefoni",
+  "ps_take_off": "Aveese mai laʻu telefoni",
   "ps_taken": "Ua le o i lena telefoni ma ua le toe aoga iina.",
   "ps_ticket": "Tiketi"
  }

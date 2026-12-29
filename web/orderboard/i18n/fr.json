@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Rappeler",
+  "ob_cancel": "Annuler la commande",
+  "ob_collected": "Retiré",
+  "ob_look": "Votre numéro est sur votre reçu",
+  "ob_mark_ready": "Prêt",
+  "ob_missed": "Demandez au comptoir",
+  "ob_new": "Nouvelle commande",
+  "ob_not_ready": "Pas encore prêt",
+  "ob_page": "{n} sur {total}",
+  "ob_prep_none": "Aucune commande en attente",
+  "ob_preparing": "En préparation",
+  "ob_ready": "Prêt à retirer",
+  "ob_ready_none": "Rien n'est encore prêt",
+  "ob_say": "La commande {n} est prête. Venez la retirer.",
+  "ob_stale": "Cet écran n'est pas à jour. Demandez au comptoir.",
+  "ob_undo": "Annuler",
+  "ob_wait": "Environ {n} min"
+ }
+}

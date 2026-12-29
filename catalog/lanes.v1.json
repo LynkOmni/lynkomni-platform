@@ -56,8 +56,12 @@
    "does": "LynkQuery"
   },
   "ALERTS": {
-   "name": "the LIVE ALERTS session",
-   "does": "The shared part of alerts about real life"
+   "name": "the LIVE ALERTS and NOTICE session",
+   "does": "Alerts about real life, notifications, pop-ups, sounds and installing"
+  },
+  "RIAN": {
+   "name": "the LynkRian session",
+   "does": "LynkRian, the AI model behind LynkAssist"
   }
  },
  "sections": {
@@ -175,7 +179,7 @@
   "lynktrace": "M4",
   "lynkguard": "M4",
   "lynksentry": "M4",
-  "lynkbooking": "BOOK",
+  "lynkbooking": "BOOK", "layout": "BOOK",
   "lynkschool": "M4",
   "lynkproperty": "M4",
   "mesh": "M4",

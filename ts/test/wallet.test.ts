@@ -18,7 +18,7 @@ test("a trip: scan, staff, a changed price, paying", () => {
   items[0]!.price = 250; assert.deepEqual([T.ready(), T.sum().total, T.ready()], ["changed", 800, "ok"]);
   assert.equal(T.paid("1", false), false); T.state = "paying"; assert.equal(T.scan("111"), "state"); assert.ok(T.paid("123456", true));
 });
-const page = (online = true): { w: MyWallet; paid: number[] } => { const paid: number[] = [], w = new MyWallet({ t: (k, v) => k + (v ? JSON.stringify(v) : ""), icon: () => "", today: () => "2027-01-10", lang: () => "en", prefix: "w:", online: () => online, money: (n) => `$${n}` }, { code: () => "123456", gift: () => "abc", look: () => true, later: (f) => f(), pay: (n) => paid.push(n), copy: () => undefined }, wlSample(100)); return { w, paid }; };
+const page = (online = true): { w: MyWallet; paid: number[] } => { const paid: number[] = [], w = new MyWallet({ t: (k, v) => k + (v ? JSON.stringify(v) : ""), icon: () => "", today: () => "2027-01-10", lang: () => "en", prefix: "w:", online: () => online, money: (n) => `$${n}` }, { code: () => "123456", gift: () => "abc", look: () => true, later: (f) => f(), pay: (n) => paid.push(n) }, wlSample(100)); return { w, paid }; };
 test("the wallet: show, send, take back, open a gift, cancel an order", () => {
   const { w } = page(), h = (): string => w.walletHtml(); w.act("w:show:c1"); assert.match(h(), /123456/); w.act("w:send:c1"); assert.doesNotMatch(h(), /123456/);
   w.input("w:words:c1", "x".repeat(201)); w.act("w:make:c1"); assert.match(h(), /wl_why_long/); w.input("w:words:c1", "Hi <b>"); w.act("w:make:c1"); assert.ok(h().includes(`${WL_GIFT}abc`)); assert.doesNotMatch(h(), /data-act="w:show:c1"/); w.act("w:back:c1"); assert.ok(!h().includes(`${WL_GIFT}abc`));

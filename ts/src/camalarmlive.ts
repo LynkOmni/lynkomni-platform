@@ -13,8 +13,12 @@ export type CaSeen = (typeof CCTV_RULES.seen_kinds)[number];
 export type CaLevel = keyof typeof CCTV_RULES.levels;
 /** An area or a line drawn on one camera. min_s: how long before it counts. most: how many people are too many. */
 export interface CaZone { id: string; camera: string; kind: CaZoneKind; points: CvPoint[]; looks_for: CaSeen[]; modes: CmMode[]; min_s: number; most: number; way: "in" | "out" | null; on: boolean }
-export interface CaSight { id: string; camera: string; t: number; track: string; kind: CaSeen; at: CvPoint; sure: number }
-export interface CaAlarm { id: string; site: string; camera: string | null; zone: string | null; kind: CaKind; level: CaLevel; t: number; last: number; clip: [from: number, to: number] | null; times: number; asked: { who: string; t: number }[]; seen: { by: string; t: number } | null; going: { who: string; t: number; there: number | null } | null; done: { by: string; t: number; what: (typeof CCTV_RULES.alarm.outcomes)[number]; note: string } | null; quiet: boolean; from: string | null }
+export interface CaSight { id: string; camera: string; t: number; track: string; kind: CaSeen; at: CvPoint; sure: number; by?: string; trial?: boolean; lies?: number; lies_trial?: boolean }
+/** Why an alarm called: what was seen, how sure, which model or camera said so, and the zone whose rule called. For inspectors, beside what the person decided. */
+export interface CaWhy { kind: CaSeen; sure: number; by: string; zone: string; at?: CvPoint }
+/** What wrong alarms taught about one spot of one camera: how sure LynkCCTV must be there for this kind of thing. */
+export interface CaTaught { camera: string; kind: CaSeen; cell: string; wrong: number; most: number }
+export interface CaAlarm { id: string; site: string; camera: string | null; zone: string | null; kind: CaKind; level: CaLevel; t: number; last: number; clip: [from: number, to: number] | null; times: number; asked: { who: string; t: number }[]; seen: { by: string; t: number } | null; going: { who: string; t: number; there: number | null } | null; done: { by: string; t: number; what: (typeof CCTV_RULES.alarm.outcomes)[number]; note: string } | null; quiet: boolean; from: string | null; why: CaWhy | null }
 
 export class LiveCameraAlarms {
   zones: CaZone[] = [];
@@ -35,23 +39,42 @@ export class LiveCameraAlarms {
   }
   /** Something seen on a camera. The same one again changes nothing. A thing under a mask was never seen; an unsure sight raises
    *  nothing. Returns the alarms it raised. */
+  /** Sights of a kind that has not passed its bar on the test set yet (core/eyes.py may_call): the owner may look at them, they call nobody. */
+  tried: CaSight[] = [];
   sight(s: CaSight): string[] {
+    if (s.trial) { if (!this.known.has(s.id) && this.c.camera(s.camera) && !this.c.hidden(s.camera, s.at)) { this.known.add(s.id); this.tried.push(s); } return []; }
     const cam = this.c.camera(s.camera); if (!cam || cam.off || this.known.has(s.id) || !cmOk(s.t) || s.t > this.c.now()) return []; this.known.add(s.id); if (s.sure < CCTV_RULES.sure || this.c.hidden(s.camera, s.at)) return [];
     const key = `${s.camera}|${s.track}`, before = this.last.get(key), mode = this.c.mode(cam.site), out: string[] = []; if (before && s.t < before.t) return []; this.last.set(key, s);
     for (const z of this.zones) {
       if (!z.on || z.camera !== s.camera || !z.looks_for.includes(s.kind)) continue; const armed = z.modes.includes(mode), k = `${z.id}|${s.track}`;
-      if (z.kind === "line") { const way = before && s.t - before.t <= 10 ? cvCrossed(z.points[0]!, z.points[1]!, before.at, s.at) : null; if (way) { this.counted.push({ camera: s.camera, zone: z.id, t: s.t, way, kind: s.kind }); if (z.way === way && armed) out.push(this.raise("line", cam.site, s.camera, z.id, s.t)); } continue; }
-      if (!cvInside(z.points, s.at)) { this.since.delete(k); continue; } if (!this.since.has(k)) this.since.set(k, s.t); if (!armed) continue;
-      if (z.kind === "crowd") { const n = [...this.last.values()].filter((l) => l.camera === s.camera && l.kind === "person" && s.t - l.t <= 5 && cvInside(z.points, l.at)).length; if (n > z.most) out.push(this.raise("crowd", cam.site, s.camera, z.id, s.t)); }
-      else if (s.t - this.since.get(k)! >= z.min_s) out.push(this.raise(z.kind, cam.site, s.camera, z.id, s.t));
+      if (z.kind === "line") { const way = before && s.t - before.t <= 10 ? cvCrossed(z.points[0]!, z.points[1]!, before.at, s.at) : null; if (way) { this.counted.push({ camera: s.camera, zone: z.id, t: s.t, way, kind: s.kind }); if (z.way === way && armed && s.sure >= this.needs(s)) out.push(this.raise("line", cam.site, s.camera, z.id, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: z.id, at: s.at })); } continue; }
+      if (!cvInside(z.points, s.at)) { this.since.delete(k); continue; } if (!this.since.has(k)) this.since.set(k, s.t); if (!armed || s.sure < this.needs(s)) continue;
+      if (z.kind === "crowd") { const n = [...this.last.values()].filter((l) => l.camera === s.camera && l.kind === "person" && s.t - l.t <= 5 && cvInside(z.points, l.at)).length; if (n > z.most) out.push(this.raise("crowd", cam.site, s.camera, z.id, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: z.id, at: s.at })); }
+      else if (s.t - this.since.get(k)! >= z.min_s) out.push(this.raise(z.kind, cam.site, s.camera, z.id, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: z.id, at: s.at }));
     }
+    if (s.lies && s.kind === "person" && this.lying[s.camera]) { if (s.lies_trial) this.tried.push(s); else out.push(this.raise("fall", cam.site, s.camera, null, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: "", at: s.at })); }
     return [...new Set(out)];
   }
+  /** Cameras that tell when somebody lies still for a while (core/eyes.py Lying), open or closed; the owner or a manager switches it. */
+  lying: Record<string, boolean> = {};
+  setLying(camera: string, on: boolean, by: string): CmRes { if (!this.c.camera(camera)) return cmNo("no_camera"); if (!this.c.may(by, "set_up")) return cmNo("not_allowed"); this.lying[camera] = on; this.c.note("camera_changed", by, camera); return { ok: true }; }
+  // ---- learning this site from wrong alarms, on the site only
+  taught: CaTaught[] = [];
+  private cell(at: CvPoint): string { const n = CCTV_RULES.own.cell; return `${Math.floor(at[0] / n)}:${Math.floor(at[1] / n)}`; }
+  /** How sure a sight must be to call here: more in a spot that was wrong before, for a person never above the register's limit. */
+  needs(s: { camera: string; kind: CaSeen; at: CvPoint }): number { const O = CCTV_RULES.own, x = this.taught.find((q) => q.camera === s.camera && q.kind === s.kind && q.cell === this.cell(s.at)); return !x || x.wrong < O.wrong_before ? CCTV_RULES.sure : Math.min(s.kind === "person" ? O.person_most : 101, x.most + O.surer); }
+  private teach(a: CaAlarm, what: string): void {
+    if (!a.why?.at || !a.camera || what === "test") return; const cell = this.cell(a.why.at), i = this.taught.findIndex((q) => q.camera === a.camera && q.kind === a.why!.kind && q.cell === cell);
+    if (what === "real") { if (i >= 0) this.taught.splice(i, 1); return; } if (i < 0) this.taught.push({ camera: a.camera, kind: a.why.kind, cell, wrong: 1, most: a.why.sure }); else { const x = this.taught[i]!; x.wrong += 1; x.most = Math.max(x.most, a.why.sure); }
+  }
+  forget(camera: string, by: string): CmRes { if (!this.c.may(by, "manage")) return cmNo("not_allowed"); this.taught = this.taught.filter((q) => q.camera !== camera); this.c.note("camera_changed", by, camera); return { ok: true }; }
+  /** An alert in the owner's own words, or a place not opened or closed on time (ts/src/camownlive.ts decides when). */
+  own(kind: "own" | "not_opened" | "not_closed", site: string, camera: string | null, rule: string, t: number, why: CaWhy | null = null): string { return this.raise(kind, site, camera, rule, t, false, null, why); }
   /** One thing going on is one alarm: more of the same within the quiet time joins it. */
-  private raise(kind: CaKind, site: string, camera: string | null, zone: string | null, t: number, quiet = false, who: string | null = null): string {
+  private raise(kind: CaKind, site: string, camera: string | null, zone: string | null, t: number, quiet = false, who: string | null = null, why: CaWhy | null = null): string {
     const was = this.alarms.find((a) => a.kind === kind && a.site === site && a.camera === camera && a.zone === zone && !a.done && t - a.last <= CCTV_RULES.alarm.quiet_s), R = CCTV_RULES.record; if (was && kind !== "panic" && kind !== "duress") { was.last = Math.max(was.last, t); was.times++; if (was.clip) was.clip = [was.clip[0], was.last + R.post_s]; return was.id; }
     const level = (Object.keys(CCTV_RULES.levels) as CaLevel[]).find((l) => (CCTV_RULES.levels[l] as readonly string[]).includes(kind))!, id = this.c.id("ca"), first = this.answers[site]?.find((p) => p !== who);
-    this.alarms.push({ id, site, camera, zone, kind, level, t, last: t, clip: camera ? [Math.max(0, t - R.pre_s), t + R.post_s] : null, times: 1, asked: first ? [{ who: first, t }] : [], seen: null, going: null, done: null, quiet, from: quiet ? who : null }); this.c.note("alarm", null, id); return id;
+    this.alarms.push({ id, site, camera, zone, kind, level, t, last: t, clip: camera ? [Math.max(0, t - R.pre_s), t + R.post_s] : null, times: 1, asked: first ? [{ who: first, t }] : [], seen: null, going: null, done: null, quiet, from: quiet ? who : null, why }); this.c.note("alarm", null, id); return id;
   }
   /** A camera that is covered, moved or gone. While the site is closed or away, or when several go at once, it is an alarm at once. */
   camera(camera: string, state: CmHealth): string | null { const cam = this.c.camera(camera), was = cam?.at.state; if (!cam) return null; this.c.health(camera, state); return state !== was && (state === "covered" || state === "moved" || state === "offline") ? this.raise(state, cam.site, camera, null, this.c.now()) : null; }
@@ -69,7 +92,7 @@ export class LiveCameraAlarms {
   send(id: string, guard: string, by: string): CmRes { const a = this.alarms.find((q) => q.id === id); if (!a || a.done) return cmNo("no_alarm"); if (!this.c.may(by, "operate") || !this.c.may(guard, "operate")) return cmNo("not_allowed"); this.see(id, by); a.going = { who: guard, t: this.c.now(), there: null }; this.c.note("alarm_passed", by, id); return { ok: true, id }; }
   there(id: string, by: string): CmRes { const a = this.alarms.find((q) => q.id === id); if (!a?.going || a.going.who !== by) return cmNo("not_yours"); a.going.there ??= this.c.now(); return { ok: true, id }; }
   /** Closed with what it was and a note. An urgent one is closed only after it was seen, and a duress alarm never by who raised it. */
-  close(id: string, what: (typeof CCTV_RULES.alarm.outcomes)[number], note: string, by: string): CmRes { const a = this.alarms.find((q) => q.id === id); if (!a || a.done) return cmNo("no_alarm"); if (!this.c.may(by, "operate")) return cmNo("not_allowed"); if (!note.trim()) return cmNo("reason_missing"); if (!a.seen) return cmNo("look_first"); if (a.kind === "duress" && !this.c.may(by, "decide")) return cmNo("needs_manager"); a.done = { by, t: this.c.now(), what, note: note.trim() }; this.c.note("alarm_done", by, id); return { ok: true, id }; }
+  close(id: string, what: (typeof CCTV_RULES.alarm.outcomes)[number], note: string, by: string): CmRes { const a = this.alarms.find((q) => q.id === id); if (!a || a.done) return cmNo("no_alarm"); if (!this.c.may(by, "operate")) return cmNo("not_allowed"); if (!note.trim()) return cmNo("reason_missing"); if (!a.seen) return cmNo("look_first"); if (a.kind === "duress" && !this.c.may(by, "decide")) return cmNo("needs_manager"); a.done = { by, t: this.c.now(), what, note: note.trim() }; this.teach(a, what); this.c.note("alarm_done", by, id); return { ok: true, id }; }
   /** Nobody looked in time: the next person is asked, and after the last one everybody again from the first. */
   tick(): { alarm: string; who: string }[] {
     const t = this.c.now(), out: { alarm: string; who: string }[] = [];
@@ -78,6 +101,12 @@ export class LiveCameraAlarms {
   }
   /** How often a zone was wrong, so it can be drawn better. Shown only from five closed alarms up; tests do not count. */
   wrong(zone: string): number | null { const L = this.alarms.filter((a) => a.zone === zone && a.done && a.done.what !== "test"); return L.length < 5 ? null : Math.floor((L.filter((a) => a.done!.what === "false").length * 10_000) / L.length); }
+  /** For an inspector and the owner: which version of the recognition said what, how sure it was, and what a person decided. Tests do not count
+   *  in the totals. Null for who may not check. */
+  aiRecord(site: string, from: number, until: number, by: string): { totals: { by: string; right: number; wrong: number; open: number }[]; rows: { t: number; camera: string; by: string; kind: CaSeen; sure: number; outcome: string | null; who: string | null }[] } | null {
+    if (!this.c.may(by, "check")) return null; const L = this.alarms.filter((a) => a.site === site && a.why?.by && a.t >= from && a.t < until), names = [...new Set(L.map((a) => a.why!.by))].sort(), n = (v: string, f: (a: CaAlarm) => boolean): number => L.filter((a) => a.why!.by === v && f(a)).length;
+    return { totals: names.map((v) => ({ by: v, right: n(v, (a) => a.done?.what === "real"), wrong: n(v, (a) => a.done?.what === "false"), open: n(v, (a) => !a.done) })), rows: L.map((a) => ({ t: a.t, camera: a.camera!, by: a.why!.by, kind: a.why!.kind, sure: a.why!.sure, outcome: a.done?.what ?? null, who: a.done?.by ?? null })) };
+  }
   /** People and vehicles over a line: counts only. */
   count(zone: string, from: number, until: number, kind: CaSeen = "person"): { in: number; out: number } { const L = this.counted.filter((x) => x.zone === zone && x.kind === kind && x.t >= from && x.t < until); return { in: L.filter((x) => x.way === "in").length, out: L.filter((x) => x.way === "out").length }; }
 

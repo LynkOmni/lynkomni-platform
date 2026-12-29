@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "rw",
+ "native": "Ikinyarwanda",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Hindura intambwe",
+  "sc_code": "Kode y'umukiriya",
+  "sc_count": "{n} byashyizweho akamenyetso",
+  "sc_how": "Hitamo intambwe rimwe, hanyuma usikane kimwe ku kindi.",
+  "sc_same": "{item} isanzwe iriho {step}.",
+  "sc_stop": "Kode nyinshi si zo. Baza umuyobozi.",
+  "sc_unknown": "Iyi kode si iy'ikintu ushobora gushyiraho akamenyetso hano.",
+  "sc_wrong": "Iyi kode si yo. Ongera ugerageze."
+ }
+}

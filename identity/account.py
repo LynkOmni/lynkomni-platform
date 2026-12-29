@@ -25,8 +25,8 @@ CONSENT_SCOPES = {"health-pack": "business health pack (LynkStat Score and trend
                   "location-share": "people you choose see your trip or live location until the share ends (Arrive Safe)"}
 MAX_CONSENT_DAYS = {"health-pack": 90, "accountant": 365, "lender": 30, "developer-app": 365, "support": 1, "supplier-sell-through": 365, "location-share": 30}
 REGISTRATION_STEPS = ("profile", "registration", "tax_number", "bank_account")
-PAGES = ("overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "permissions", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "storefront", "trips", "collect",
-         "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "passes", "checks", "votes", "learning", "shopping", "cards", "names", "ideas")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
+PAGES = ("overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "addresses", "billing", "memberships", "privacy", "permissions", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "storefront", "trips", "collect",
+         "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "passes", "checks", "votes", "learning", "shopping", "cards", "names", "ideas", "expenses", "essential", "bets", "device", "work", "documents")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
 def _now(n): return time.time() if n is None else n
 
 
@@ -247,6 +247,12 @@ class Account:
             rows = [r for r in rows if r[0] not in refused]
             if not rows: u = s.db.execute("select username from acct_people where person=?", (person,)).fetchone(); return {"name": f"@{u[0]}", "latin": None, "was_called": None}
         return {"name": rows[-1][0], "latin": rows[-1][1], "was_called": ways_in.was_called([(r[0], r[2]) for r in rows], _now(now))}
+    def shown_as(s, person, now=None):
+        """How anyone else sees a person, in every service: the chosen name with the @username, the earlier name for a while and the
+        Identity checked mark if they switched it on. Never the legal name. None once the account is closed."""
+        r = s.db.execute("select username, status from acct_people where person=?", (person,)).fetchone(); d = s.display_name(person, now)
+        if not r or r[1] == "closed": return None
+        return {"name": d["name"] if d else f"@{r[0]}", "latin": d["latin"] if d else None, "username": r[0], "was": d["was_called"] if d else None, "checked": s.checked_mark(person)}
     def past_display_names(s, person, now=None):
         """Earlier display names, kept old_names_kept_days for safety reviews (staff tools, section 12), never shown publicly."""
         from core import ways_in
@@ -653,7 +659,7 @@ class Account:
     def close_if_due(s, person, now=None):
         r = s.db.execute("select status,closes_at,lynkid from acct_people where person=?", (person,)).fetchone()
         if r[0] != "closing" or _now(now) < r[1]: return False
-        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.elsewhere.end_all(person, now, stop=True); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.p.wallet.gone(person); s.follow.gone(person); s.take.gone(person)
+        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.elsewhere.end_all(person, now, stop=True); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.p.wallet.gone(person); s.p.my_addresses.gone(person); s.follow.gone(person); s.take.gone(person)
         s.db.execute("update acct_people set status='closed' where person=?", (person,)); s.db.commit()
         s.emit(person, "AccountClosed", {"lynkid": r[2]}, now); return True                      # the LynkID and the username stay reserved for ever
     # ---- businesses and the accountant's client switcher

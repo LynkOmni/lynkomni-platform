@@ -6,7 +6,9 @@ import type { CwPlan } from "./chatreach.js";
 import { localTime } from "./chatdeal.js";
 import { Senders } from "./chattrust.js";
 import { ChatPaths, SideThreads, answerBy, openAtClose, week } from "./chatteam.js";
-import type { ChatPath, PathStep } from "./chatteam.js";
+import type { ChatPath, PathStep, SideKind } from "./chatteam.js";
+import { emailCheck, emailFieldHtml } from "./emailfield.js";
+import { EMAIL_DOMAINS } from "./phone.generated.js";
 import { CwView, cwEsc } from "./cwview.js";
 
 const CW_STEP: Record<PathStep["kind"], string> = { say: "cw_st_say", choose: "cw_st_choose", ask: "cw_st_ask", person: "ca_person", end: "cw_st_end" };
@@ -23,17 +25,20 @@ export class CwMore extends CwView {
   private when(at: number, zone = "UTC"): string { const l = localTime(at, zone), m = (n: number): string => String(n).padStart(2, "0"); return `${l.day} ${m(Math.floor(l.minute / 60))}:${m(Math.floor(l.minute % 60))}`; }
 
   /** A customer by name; a guest without an account by their number, never by an internal key. The first words stand in for a missing subject. */
-  private who(c: { id: string; seq: number; customer: string; subject: string }): [string, string] { const first = this.c.inbox().of(c.id).find((m) => m.fromCustomer)?.text ?? ""; return [/^gu-\d+$/.test(c.customer) ? `${this.t("of_customer")} ${c.seq + 1}` : c.customer, c.subject || first]; }
+  protected who(c: { id: string; seq: number; customer: string; subject: string }): [string, string] { const first = this.c.inbox().of(c.id).find((m) => m.fromCustomer)?.text ?? ""; return [/^gu-\d+$/.test(c.customer) ? `${this.t("of_customer")} ${c.seq + 1}` : c.customer, c.subject || first]; }
+
+  /** The conversations that are not closed, by name. */
+  protected chats(): [string, string][] { return this.c.inbox().convs.filter((c) => c.state !== "closed").map((c) => [c.id, this.who(c).filter(Boolean).join(" · ")]); }
 
   protected override more(page: string): string { switch (page) { case "cht_side": return this.sidePage(); case "cht_paths": return this.pathsPage(); case "cht_news": return this.newsPage(); case "cht_day": return this.dayPage(); default: return ""; } }
 
   // ---- 36. side chats ------------------------------------------------------------------------------------------------------------
   private sidePage(): string {
-    const convs = this.c.inbox().convs.filter((c) => c.state !== "closed"), names = convs.map((c) => [c.id, this.who(c).filter(Boolean).join(" · ")] as [string, string]);
+    const names = this.chats();
     if (!names.length) return `${this.top("cht_side")}${this.section("cc_conversations", this.none())}`;
-    const conv = names.some(([id]) => id === this.f["conv"]) ? this.f["conv"]! : names[0]![0], who = (k: string): string => this.t(k === "supplier" ? "of_kind_supplier" : "cw_colleague");
-    const form = `<div class="acl-form">${this.select("conv", "cc_console", names)}${this.select("with", "cw_with", [["team", who("team")], ["supplier", who("supplier")]])}${this.field("line", "gw_fld_message", this.t("cw_hint_what"))}</div><div class="acl-acts">${this.btn(`side:${conv}`, "cw_ask_side", "primary")}</div>`;
-    const all = [...this.side.all.values()].reverse().map((s) => `<section class="of-form"><h2>${cwEsc(who(s.with.kind))}</h2><p class="note">${cwEsc(names.find(([id]) => id === s.conv)?.[1] ?? "")}</p>${s.lines.map((l) => `<p><strong>${cwEsc(l.by)}</strong><br>${cwEsc(l.text)}</p>`).join("")}<div class="acl-acts">${this.btn(`sideback:${s.id}`, "cw_reply_sample")}</div></section>`);
+    const conv = names.some(([id]) => id === this.f["conv"]) ? this.f["conv"]! : names[0]![0], who = (k: string): string => k === "email" ? `${this.t("of_kind_supplier")} · ${this.t("of_send_way_email")}` : this.t(k === "supplier" ? "of_kind_supplier" : "cw_colleague"), mail = this.f["with"] === "email";
+    const form = `<div class="acl-form">${this.select("conv", "cc_console", names)}${this.select("with", "cw_with", [["team", who("team")], ["supplier", who("supplier")], ["email", who("email")]])}${mail ? emailFieldHtml({ t: this.t }, { id: "cw_sidemail", label: this.t("of_send_to"), text: this.f["sidemail"] ?? "", dataIn: "of:cw:f:sidemail" }) : ""}${this.field("line", "gw_fld_message", this.t("cw_hint_what"))}</div>${mail ? `<p class="note">${cwEsc(this.t("cw_side_only_this"))}</p>` : ""}<div class="acl-acts">${this.btn(`side:${conv}`, "cw_ask_side", "primary")}</div>`;
+    const all = [...this.side.all.values()].reverse().map((s) => `<section class="of-form"><h2>${cwEsc(who(s.with.kind))}</h2>${s.with.kind === "email" ? `<p class="note" dir="ltr">${cwEsc(s.with.id)}</p>` : ""}<p class="note">${cwEsc(names.find(([id]) => id === s.conv)?.[1] ?? "")}</p>${s.lines.map((l) => `<p><strong>${cwEsc(l.by)}</strong><br>${cwEsc(l.text)}</p>`).join("")}<div class="acl-acts">${this.btn(`sideback:${s.id}`, "cw_reply_sample")}</div></section>`);
     return `${this.top("cht_side")}${this.section("cw_ask_side", form)}${all.join("")}`;
   }
 
@@ -61,7 +66,7 @@ export class CwMore extends CwView {
     const rows = [...S.people.values()].map((p) => [cwEsc(p.person), tap(p.person, "news", p.news.has("me")), tap(p.person, "offers", p.offers.has("me"))]);
     const form = `<div class="acl-form">${this.select("what_send", "crl_f_kind", [["news", this.t("pt_pkind_news")], ["offers", this.t("pt_col_offers")]])}${this.field("post", "gw_fld_message", this.t("cw_hint_welcome"))}</div><div class="acl-acts">${this.btn("post", "of_send_open", "primary")}</div>`;
     const zone = (n: string): string => S.people.get(n)!.zone, out = [...this.sent].reverse().map((x) => [cwEsc(x.person), cwEsc(this.when(x.at, zone(x.person)))]), kept = Object.entries(this.held).map(([k, n]) => [cwEsc(this.t(CW_HELD[k] ?? "sd_why_state")), cwEsc(n)]);
-    return `${this.top("cht_news")}${this.section("of_send_open", form)}${out.length ? this.section("of_state_issued", this.table(["gl_col_person", "cw_col_arrives"], out)) : ""}${kept.length ? this.section("ei_none", this.table(["of_credit_reason", "cc_people"], kept, [1])) : ""}${this.section("cw_yes_title", this.table(["gl_col_person", "pt_pkind_news", "pt_col_offers"], rows))}${S.posts.length ? this.section("pt_pkind_news", S.posts.slice().reverse().map((x) => `<p>${cwEsc(x.text)}</p>`).join("")) : ""}`;
+    return `${this.top("cht_news")}<p class="of-sample">${this.c.icon("ui-info")}<span>${cwEsc(this.t("of_sample_note"))}</span></p>${this.section("of_send_open", form)}${out.length ? this.section("of_state_issued", this.table(["gl_col_person", "cw_col_arrives"], out)) : ""}${kept.length ? this.section("ei_none", this.table(["of_credit_reason", "cc_people"], kept, [1])) : ""}${this.section("cw_yes_title", this.table(["gl_col_person", "pt_pkind_news", "pt_col_offers"], rows))}${S.posts.length ? this.section("pt_pkind_news", S.posts.slice().reverse().map((x) => `<p>${cwEsc(x.text)}</p>`).join("")) : ""}`;
   }
 
   // ---- 56, 58 and 73. today ------------------------------------------------------------------------------------------------------
@@ -79,10 +84,11 @@ export class CwMore extends CwView {
     if (!a.startsWith("of:cw:")) return false; const [, , k = "", v = "", w = ""] = a.split(":"), f = this.f, now = this.c.now(), text = (n: string): string => (f[n] ?? "").trim();
     if (!["side", "sideback", "step", "trypath", "pathon", "pathnew", "walk", "walk0", "says", "post"].includes(k)) return super.act(a); this.note = null;
     if (k === "side") {
-      const line = text("line"), kind = (f["with"] ?? "team") as "team" | "supplier"; this.side.plan = (f["plan"] as CwPlan | undefined) ?? "max"; if (!line) { this.said({ ok: false, why: "empty" }, ""); return true; }
-      const had = this.side.forStaff(v).find((s) => s.with.kind === kind), r = had ? { ok: true, id: had.id } : this.side.open(v, { kind, id: kind }); if (this.said(r.ok ? this.side.write(r.id!, "staff", this.c.business(), line, now) : r, "cw_ok_side")) f["line"] = "";
+      const line = text("line"), kind = (f["with"] ?? "team") as SideKind, to = kind === "email" ? text("sidemail").toLowerCase() : kind; this.side.plan = (f["plan"] as CwPlan | undefined) ?? "max"; if (!line) { this.said({ ok: false, why: "empty" }, ""); return true; }
+      if (kind === "email" && emailCheck(EMAIL_DOMAINS, to).state !== "ok") { this.said({ ok: false, why: "email" }, ""); return true; }
+      const had = this.side.forStaff(v).find((s) => s.with.kind === kind && s.with.id === to), r = had ? { ok: true, id: had.id } : this.side.open(v, { kind, id: to }); if (this.said(r.ok ? this.side.write(r.id!, "staff", this.c.business(), line, now) : r, "cw_ok_side")) f["line"] = "";
     }
-    else if (k === "sideback") { const s = this.side.all.get(v); if (s) this.said(this.side.write(v, s.with, this.t(s.with.kind === "supplier" ? "of_kind_supplier" : "cw_colleague"), this.t("acl_yes"), now), "cw_ok_side"); }
+    else if (k === "sideback") { const s = this.side.all.get(v); if (s) this.said(this.side.write(v, s.with, this.t(s.with.kind === "team" ? "cw_colleague" : "of_kind_supplier"), this.t("acl_yes"), now), "cw_ok_side"); }
     else if (k === "step") this.addStep(text("says"), text("choice"));
     else if (k === "trypath") { const p = this.path(); this.walk = []; if (p) this.said(this.paths.try(p.id), "cw_ok_try"); }
     else if (k === "pathon") { const p = this.path(); if (p) this.said(this.paths.switchOn(p.id, CW_OTHER), "cw_ok_on"); }

@@ -3,6 +3,7 @@ the path; every app path is classified exactly once; the side is read from the a
 import json, os, subprocess, sys, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from core import addresses as A
 from core import sides as S
 from core import usernames
 
@@ -30,7 +31,7 @@ class Addresses(unittest.TestCase):
     def test_the_prefix_is_the_only_side_word_and_never_a_service(self):
         self.assertEqual(R["prefix"], "/e")
         self.assertFalse(any(S.under("/e", p) and S.kind(p) in ("shared", "workspace_only") for p in ADDR["app_paths"]))
-        self.assertEqual(R["retired_prefixes"], ["/external", "/ext"])      # owner, 27 December 2026: only redirects, never a page
+        self.assertNotIn("retired_prefixes", R, "owner, 29 December 2026: the old prefixes are gone, not even a redirect")
 
     def test_public_storefront_pages_are_in_the_map(self):
         self.assertIn("/explore/{list}", ADDR["shop_paths"]); self.assertIn("/{username}/{list}/{LOLST}", ADDR["shop_paths"])
@@ -54,14 +55,14 @@ class Reading(unittest.TestCase):
         self.assertEqual(S.side_of("pay.lynkomni.com/listings/LOLST-6837-8950-1932"), "external")
         self.assertEqual(S.side_of("pay.lynkomni.com/r/LORCP-2176-0474-0548"), "internal")
 
-    def test_an_old_address_never_reads_as_the_workspace_side(self):
-        """A saved link keeps its side: what a person may do inside a business is never decided by the workspace side for an address
-        that was the outside one, and a word that only starts like a prefix is no side at all."""
-        for old in R["retired_prefixes"]:
-            for p in (old, old + "/pos", old + "/business/money?view=all", "app.lynkomni.com" + old + "/chat"):
-                self.assertEqual(S.side_of(p), "external", p)
-            with self.assertRaises(ValueError): S.kind(old + "/pos")         # and it is no page
-            with self.assertRaises(ValueError): S.workspace_path(old + "/pos")
+    def test_the_old_prefixes_do_not_work(self):
+        """Owner, 29 December 2026: only /e. An address under an old prefix is no page, has no twin and leads nowhere."""
+        for old in ("/external", "/ext"):
+            for p in (old, old + "/pos", old + "/business/money"):
+                self.assertIsNone(A.redirect("app.lynkomni.com", p), p)
+                with self.assertRaises(ValueError): S.kind(p)
+                with self.assertRaises(ValueError): S.workspace_path(p)
+                with self.assertRaises(ValueError): S.storefront_path(p)
         for p in ("/events", "/exchange", "/extra", "/externality", "/essential"):
             self.assertEqual(S.side_of(p), "internal", p)
 

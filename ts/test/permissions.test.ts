@@ -1,12 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ACCESS_KINDS, AccessGate, deviceAccessHtml, permissionsPageHtml, pmDecide, pmRights, pmRoleChange, pmWorkSays, teamRolesHtml } from "../src/permissions.js";
+import { ACCESS_KINDS, AccessGate, deviceAccessHtml, permissionsPageHtml, pmDecide, pmRights, pmOwnProblems, pmOwnRights, pmRoleChange, pmWorkSays, teamRolesHtml } from "../src/permissions.js";
 import type { Access, AccessState, DeviceKind, Where } from "../src/permissions.js";
 
 const root = `${process.cwd()}/..`;
 const vec = JSON.parse(readFileSync(`${root}/contract/vectors/permissions.v1.json`, "utf8")) as {
   decide: { kind: Access; device: DeviceKind; screen: string | null; state: AccessState; where: Where; out: string }[];
+  own: { actor: string; actor_role: string; target: string; target_role: string; new_role: string; out: string | null }[]; built: { role: { name: string; base: string; perms: Record<string, string[]> }; taken: string[]; problems: string[]; rights: Record<string, string[]> }[];
   roles: { actor: string; actor_role: string; target: string; target_role: string; new_role: string; out: string | null }[];
 };
 const t = (k: string, v?: Record<string, string | number>): string => `${k}${v ? JSON.stringify(v) : ""}`;
@@ -18,6 +19,8 @@ test("what happens when a feature needs an access agrees with the Python referen
 
 test("who may change whose role agrees with the Python reference", () => {
   assert.ok(vec.roles.length >= 50);
+  for (const c of vec.own) assert.equal(pmRoleChange(c.actor, c.actor_role, c.target, c.target_role, c.new_role, ["own:1"]), c.out, JSON.stringify(c));
+  for (const b of vec.built) { assert.deepEqual(pmOwnProblems(b.role, b.taken), b.problems, JSON.stringify(b.role)); for (const [a, r] of Object.entries(b.rights)) assert.deepEqual(pmOwnRights(b.role, a), r); }
   for (const c of vec.roles) assert.equal(pmRoleChange(c.actor, c.actor_role, c.target, c.target_role, c.new_role), c.out, JSON.stringify(c));
 });
 

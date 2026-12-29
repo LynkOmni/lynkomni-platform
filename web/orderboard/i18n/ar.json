@@ -1,0 +1,27 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ar",
+ "native": "العربية",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "النداء مجددًا",
+  "ob_cancel": "إلغاء الطلب",
+  "ob_collected": "تم الاستلام",
+  "ob_look": "رقمك مكتوب على إيصالك",
+  "ob_mark_ready": "جاهز",
+  "ob_missed": "يُرجى السؤال عند الكاونتر",
+  "ob_new": "طلب جديد",
+  "ob_not_ready": "ليس جاهزًا بعد",
+  "ob_page": "{n} من {total}",
+  "ob_prep_none": "لا توجد طلبات قيد الانتظار",
+  "ob_preparing": "قيد التحضير",
+  "ob_ready": "جاهز للاستلام",
+  "ob_ready_none": "لا شيء جاهز بعد",
+  "ob_say": "الطلب {n} جاهز. يُرجى استلامه.",
+  "ob_stale": "هذه الشاشة غير محدّثة. يُرجى السؤال عند الكاونتر.",
+  "ob_undo": "تراجع",
+  "ob_wait": "حوالي {n} دقيقة"
+ }
+}

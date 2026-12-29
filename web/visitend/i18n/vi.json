@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "Nếu bạn không trả lời, lượt này kết thúc và mọi thứ bạn đã nhập sẽ bị xóa.",
+  "ve_end": "Kết thúc lượt của tôi",
+  "ve_left": "Số giây còn lại",
+  "ve_more": "Cho tôi thêm thời gian",
+  "ve_press": "Nhấn OK để bắt đầu",
+  "ve_still": "Bạn còn ở đó không?",
+  "ve_touch": "Chạm vào màn hình để bắt đầu",
+  "ve_welcome": "Xin chào",
+  "ve_yes": "Có, tiếp tục"
+ }
+}

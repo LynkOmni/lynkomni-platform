@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 BOXES = ("input[data-in]:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([disabled]):not([readonly]),"
          " textarea[data-in]:not([disabled])")
-QUARTER = {"17": 0, "18": 1, "19": 2, "20": 3}.get(os.environ.get("LAYOUT_SHARD", "").split("/")[0])
+QUARTER = {"48": 0, "49": 1, "50": 2, "51": 3}.get(os.environ.get("LAYOUT_SHARD", "").split("/")[0])
 SHARED_OUT = ("lynkomni-owner-web.html",)   # pages whose screens are shared out over the four parts, not the page as a whole
 VISIBLE = "e => e.filter((x) => x.offsetParent && x.id && !x.closest('#panel')).map((x) => x.id)"
 
@@ -67,6 +67,34 @@ class TypingStays(unittest.TestCase):
                         break
             pg.close()
         self.assertGreater(tried, 20 if QUARTER is None else 5, "the walk typed into almost no boxes")
+
+    def test_the_caret_stays_when_a_message_draws_the_page_again(self):
+        """The account's Messages: a friend's answer draws the page while the person types; the caret stays, so no letter is lost."""
+        if QUARTER not in (None, 0): self.skipTest("one part is enough")
+        pg = self.browser.new_page(viewport={"width": 1280, "height": 844}); pg.goto("file://" + os.path.join(DIST, "lynkomni-account-site.html")); pg.wait_for_selector("[data-ready]", state="attached")
+        pg.click('#stateButtons button[data-state="messages"]'); pg.click('[data-act^="pp:yes:"] >> nth=0'); pg.wait_for_selector('[data-act="pp:all"]'); pg.click('[data-act="pp:all"]'); pg.click('[data-act="pp:open:aline.m"]'); pg.wait_for_selector(".pp:not([aria-busy])"); pg.fill("#chIn", "Hi")
+        got = pg.evaluate("""async () => { document.querySelector('[data-act="pp:send"]').click(); const was = document.getElementById("chIn"); was.focus(); document.execCommand("insertText", false, "abcd"); was.setSelectionRange(2, 2);
+            while (document.getElementById("chIn") === was) await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });
+            document.execCommand("insertText", false, "X"); const now = document.getElementById("chIn"); return [document.activeElement === now, now.value]; }""")
+        self.assertEqual(got, [True, "abXcd"]); pg.close()
+
+
+@unittest.skipUnless(sync_playwright, "Playwright with Chromium is needed")
+class SomethingArrives(unittest.TestCase):
+    def test_typing_goes_on_while_a_message_arrives(self):
+        """v0.475.3: a page drawn again by something that arrives gives the box back its cursor; not one letter is lost."""
+        if os.environ.get("LAYOUT_SHARD", "1/1").split("/")[0] not in ("1", "48"): self.skipTest("another part of the layout job")
+        with sync_playwright() as p:
+            b = p.chromium.launch(); g = b.new_page(viewport={"width": 1500, "height": 1100}, reduced_motion="reduce")
+            g.goto("file://" + os.path.join(DIST, "lynkomni-account-site.html")); g.wait_for_selector("html[data-ready]", state="attached"); g.wait_for_timeout(1500)
+            g.evaluate("()=>[...document.querySelectorAll('[data-state]')].find(e=>e.dataset.state==='messages').click()"); g.click('[data-act="pp:open:aline.m"]')
+            for n in range(3):
+                g.fill("#chIn", f"See you {n}")
+                g.evaluate("""()=>{document.querySelector('[data-act="pp:send"]').click();document.querySelector('[data-act="pp:do"]').click();const e=document.getElementById('pp-what');e.focus();window.__box=e}""")
+                g.keyboard.type("Lunch by the sea", delay=3); g.wait_for_timeout(300)
+                self.assertEqual(g.evaluate("()=>[document.getElementById('pp-what').value,document.activeElement.id,document.getElementById('pp-what')===window.__box]"), ["Lunch by the sea", "pp-what", False])
+                g.click('[data-act="pp:shut"]')
+            b.close()
 
 
 if __name__ == "__main__":

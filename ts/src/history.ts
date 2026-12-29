@@ -184,26 +184,6 @@ export class Trail {
   }
 }
 
-export interface Step { op: string; [k: string]: unknown }
-/** Run a scripted case of the shared vectors. */
-export function runScript(R: HistoryRules, script: { start: Start; steps: Step[] }) {
-  const h = new Trail(R, script.start);
-  return script.steps.map((s) => {
-    let r: Result;
-    switch (s.op) {
-      case "move": r = h.move(s.kind as string, s.address as string, s.state as ViewState | undefined, s.flow as string | undefined); break;
-      case "save": r = { did: "saved", kept: h.saveState(s.state as ViewState) }; break;
-      case "popup": r = h.openPopup(s.name as string); break;
-      case "back": r = h.back((s.screen as string) ?? null, (s.dirty as boolean) ?? false, (s.confirmed as boolean) ?? false); break;
-      case "forward": r = h.forward(); break;
-      case "complete": r = h.complete(s.flow as string, s.address as string); break;
-      case "clear": r = h.clear(s.reason as string, s.landing as string); break;
-      default: throw new Error(s.op);
-    }
-    return { result: r, ...h.snapshot(), can_back: h.canBack(), can_forward: h.canForward() };
-  });
-}
-
 // ---- On the browser's own history ------------------------------------------------------------------------------
 
 /** The parts of a window BrowserTrail uses (a real window, or a stand-in in tests and emulators without a browser bar). */
@@ -282,6 +262,10 @@ export class BrowserTrail {
     else if (r.did === "replace") this.win.history.replaceState(this.mark(), "", address);
     return r;
   }
+
+  /** The place gone back to is no longer there (an offer that ended, an answer already cleared) and the page shows the nearest one: this
+   *  step takes that place's address, so the address always says what is on screen. */
+  settle(address: string): void { this.trail.here.address = address; this.win.history.replaceState(this.mark(), "", address); }
 
   openPopup(name: string): Result {
     const r = this.trail.openPopup(name);
@@ -430,12 +414,12 @@ export interface ScreenHost<T> {
  *  and Back or Forward put the earlier copy of the state back. */
 export class ScreenTrail<T> {
   readonly nav: BrowserTrail;
-  private copies = new Map<string, T>();
+  readonly copies = new Map<string, T>();
   private restoring = false;
   private lastPopup: string | null = null;
   /** Nothing real is behind yet (the trail began, or was cleared, on a lock or splash that is not a page): the first place
    *  seen becomes the start, so Back never brings the lock screen back. */
-  private blank: boolean;
+  blank: boolean;
 
   readonly guard: LeaveGuard | null;
   constructor(readonly R: HistoryRules, readonly host: ScreenHost<T>, opts: { win?: WindowLike; device?: Device; keys?: boolean; guard?: LeaveGuard } = {}) {
@@ -471,6 +455,8 @@ export class ScreenTrail<T> {
     if (copy === undefined) return;
     this.restoring = true;
     try { this.host.restore(structuredClone(copy), how); this.host.putView?.(state); } finally { this.restoring = false; }
+    const now = this.host.address();
+    if (now && now !== address) { this.copies.set(now, this.host.snapshot()); this.nav.settle(now); address = now; }
     this.lastPopup = this.host.popup?.() ?? null;
     this.guard?.arrived(address);
   }
@@ -508,7 +494,7 @@ export class ScreenTrail<T> {
     this.lastView = {};
   }
   /** A flow ends when the person lands on its result (a receipt, a done page, home), not when they step back out of it. */
-  private isEnd(address: string): boolean { return !this.nav.trail.entries.slice(0, this.nav.trail.index).some((e) => e.address === address); }
+  isEnd(address: string): boolean { return !this.nav.trail.entries.slice(0, this.nav.trail.index).some((e) => e.address === address); }
 
   back(): void { this.nav.back(); }
   forward(): void { this.nav.forward(); }

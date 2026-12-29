@@ -136,7 +136,7 @@ function plan(): DsPlan | null {
   return dsRoute({ start: d.place!, leave: now(), speed: "vehicle", size: SIZE[d.id] ?? {}, road: ROADS.way, room: d.room - carrying, hours_s: 8 * 3600, back: DEPOT, stops: D.jobs.filter((j) => j.state === "waiting").map((j) => ({ id: j.id, place: j.place, from: j.from, to: j.to, stay_s: j.stay_s, load: j.load, ...(j.limit ? { limit: j.limit } : {}) })) });
 }
 const metre = (cm: number): string => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: 1 }).format(cm / 100);
-const MAP = new FleetMap({ t: { in: () => t("mdd_in"), out: () => t("mdd_out"), all: () => t("mdd_all") }, dark: () => S.dark, locale: () => C.locale(), font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches }, STREETS);
+const MAP = new FleetMap({ t: (k, v) => t(k, v), all: () => t("mdd_all"), dark: () => S.dark, locale: () => C.locale(), home: () => ({ country: C.pack().sample ? "" : C.pack().code, zone: C.pack().tz }) });
 /** The planned way on LynkMap: the driver, each stop by its place in the order, the depot, and the roads this vehicle may use between them. */
 function onMap(p: DsPlan): FmShow {
   const d = CREW.find((x) => x.id === S.who)!, size = SIZE[d.id] ?? {}, spots = [d.place!, ...p.stops.map((s) => D.job(s.job)!.place), DEPOT], line: LocPlace[] = [], at = now();

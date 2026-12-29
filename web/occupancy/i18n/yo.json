@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Àkókò tí èrò pọ̀ jù",
+  "oc_e_how": "Ẹ kọ odindi nọ́ńbà, tàbí kí ẹ fi àpótí náà sílẹ̀ lófo.",
+  "oc_e_room": "Èyí kì í ṣe odindi nọ́ńbà láti 1 sí {n}.",
+  "oc_enough": "Iye tó ga jù ní ọjọ́ 9 nínú 10",
+  "oc_few": "Ọjọ́ kò tíì pọ̀ tó. Ojú ìwé yìí ń kún fúnra rẹ̀ láti inú ìwọlé òṣìṣẹ́ àti àwọn àlejò tí a forúkọ wọn sílẹ̀.",
+  "oc_hour": "Wákàtí",
+  "oc_l_busy": "Èrò pọ̀",
+  "oc_l_full": "Ó ti kún",
+  "oc_l_nearly": "Ó ti fẹ́rẹ̀ẹ́ kún",
+  "oc_l_over": "Ó ti kọjá ààlà",
+  "oc_l_quiet": "Ó dákẹ́",
+  "oc_now": "Àwọn tó wà nínú báyìí",
+  "oc_of": "{n} nínú {most}",
+  "oc_open": "Ẹni tí kò forúkọ ìjáde sílẹ̀ ni a ń kà fún wákàtí {h} péré.",
+  "oc_over_hours": "Àwọn wákàtí tó kọjá ààlà",
+  "oc_room": "Iye ènìyàn tó pọ̀ jù lẹ́ẹ̀kan náà",
+  "oc_room_help": "Ẹ fi sílẹ̀ lófo bí kò bá sí ààlà. Ilẹ̀kùn kì í dá ẹnikẹ́ni dúró; ìkìlọ̀ nìkan ni ẹ ó rí níbí.",
+  "oc_sample": "Àwọn nọ́ńbà àpẹẹrẹ láti gbìyànjú ojú-ìwé yìí. Àwọn àkọsílẹ̀ tiyín yóò hàn níbí ní kété tí ẹ bá lo iṣẹ́ náà.",
+  "oc_title": "Bí ibi náà ṣe kún tó",
+  "oc_top": "Iye tó ga jù títí di ìsinsìnyí",
+  "oc_total": "Àpapọ̀ iye nìkan ni a ń tọ́jú síbí, a kì í tọ́jú ẹni tó wà nínú láé.",
+  "oc_week": "Ọ̀sẹ̀ kan bí ó ṣe máa ń rí",
+  "oc_week_help": "Iye ènìyàn tó máa ń wà ní ìṣẹ́jú tí èrò pọ̀ jù ní wákàtí kọ̀ọ̀kan, láàárín ọ̀sẹ̀ {n} tó kọjá. Wákàtí kan yóò ṣófo títí ọjọ́ {d} irú bẹ́ẹ̀ yóò fi wà."
+ }
+}

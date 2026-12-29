@@ -11,13 +11,14 @@ import type { LiveInvoices, IvWay } from "./invlive.js";
 import { INV_DECIMALS } from "./invlive.js";
 import { FORMAT_HINTS } from "./hints.js";
 import type { LiveSales } from "./saleslive.js";
-import { ptBuyerHtml, ptLinkHtml, ptMay, PT_CE } from "./portalbuyer.js";
+import { deliverOutput, OUTPUT_KINDS } from "./outputs.js";
+import { ptBuyerHtml, ptLinkHtml, ptMay, ptStatementDoc, PT_CE } from "./portalbuyer.js";
 import type { PtDirectory } from "./portallive.js";
 import { PORTAL } from "./portal.generated.js";
 import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface PaCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; dark?: () => boolean; inv: () => LiveInvoices; sales: () => LiveSales | null }
+export interface PaCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; dark?: () => boolean; lang?: () => string; rtl?: () => boolean; inv: () => LiveInvoices; sales: () => LiveSales | null }
 export const PA_PAGES = ["iv_portal", "iv_portal_buyer", "iv_portal_join", "iv_portal_collect"] as const;
 const paEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The business's own people on these pages (the same team as LynkInv's other pages); a person's name is never translated. */
@@ -83,7 +84,7 @@ export class PaView {
     const custs = L.customers.map((c) => [c.id, c.name] as [string, string]);
     const roles = (Object.keys(PORTAL.roles) as PtRole[]).map((r) => [r, this.t(`pt_role_${r}`)] as [string, string]);
     const invite = `<div class="acl-form">${this.field("paAcct", "acct", "pa_f_account", "nadia@northwind.example")}${this.select("paCust", "cust", "pa_f_company", custs)}${this.select("paRole", "role", "pa_f_role", roles)}</div><div class="acl-acts">${this.btn("invite", "pa_invite", "primary")}</div>`;
-    const reqs = X.waitingForBusiness().map((r) => [paEsc(r.inv), paEsc(this.cname(r.customer)), paEsc(this.t(`pt_req_${r.kind}`)), paEsc(r.kind === "dispute" ? `${this.t(`pt_reason_${r.reason}`)}${r.note ? `: ${r.note}` : ""}` : this.t("pt_parts", { n: r.count })),
+    const reqs = X.waitingForBusiness().map((r) => [paEsc(r.inv), paEsc(this.cname(r.customer)), paEsc(this.t(`pt_req_${r.kind}`)), paEsc(r.kind === "dispute" ? `${this.t(`pt_reason_${r.reason}`)}${r.line ? ` · ${r.line}` : ""}${r.note ? `: ${r.note}` : ""}` : this.t("pt_parts", { n: r.count })),
       `<span class="acl-acts">${r.kind === "dispute" ? `${this.btn(`credit:${r.id}`, "pa_credit")}${this.btn(`turndown:${r.id}`, "pa_turn_down")}` : `${this.btn(`approve:${r.id}`, "pa_approve", "primary")}${this.btn(`turndown:${r.id}`, "pa_turn_down")}`}</span>`]);
     const answer = reqs.length ? `<div class="acl-form">${this.field("paAmt", "amount", "pa_f_credit", "50.00", "decimal")}${this.field("paStart", "start", "pa_f_start", "2026-12-15", "numeric")}${this.field("paWhy", "why", "pa_f_why", this.t("pa_hint_why"))}</div>` : "";
     const sent = L.receipts.filter((r) => r.state === "sent").map((r) => [paEsc(r.date), paEsc(this.cname(r.customer)), paEsc(this.c.money(r.amount)), paEsc(r.named.join(", ")), `<span class="acl-acts">${this.btn(`confirm:${r.id}`, "pa_provider_yes")}${this.btn(`fail:${r.id}`, "pa_provider_no")}</span>`]);
@@ -218,6 +219,10 @@ export class PaView {
     const minor = (s: string): number => { const m = /^(\d+)(?:[.,](\d{1,2}))?$/.exec(s.trim()); return m ? Number(m[1]) * 100 + Number((m[2] ?? "0").padEnd(2, "0")) : NaN; };
     const way = (b["way"] || "card") as IvWay, role = X.person(me)?.role ?? "viewer";
     if (k === "company") this.company = v;
+    else if (k === "stmt") {
+      const all = X.companies(me).map((c) => X.view(me, c)).filter((x): x is PtView => "invoices" in x), cur = all.find((x) => x.customer === this.company) ?? all[0], kind = OUTPUT_KINDS.find((x) => x === v);
+      if (cur && kind) deliverOutput(ptStatementDoc(cur, this.t, (n) => this.c.money(n), this.c.today, this.c.lang?.() ?? "en", this.c.rtl?.() ? "rtl" : "ltr"), kind);
+    }
     else if (k === "download") { const d = X.download(me, v); this.say("ok" in d ? d : { ok: true }, "pt_ok_downloaded", { no: v }); }
     else if (k === "pay") {
       const i = this.c.inv().inv(v), amt = b["amount"]?.trim() ? minor(b["amount"]) : i ? this.c.inv().open(i) : 0;
@@ -226,7 +231,7 @@ export class PaView {
       const views = X.companies(me).map((c) => X.view(me, c)).filter((x): x is PtView => "invoices" in x), cur = views.find((x) => x.customer === (this.company || views[0]?.customer));
       const items = (cur?.invoices ?? []).filter((i) => i.kind === "invoice" && i.open > 0).map((i) => ({ no: i.no, amount: i.open }));
       this.say(X.pay(me, cur?.customer ?? "", items, way, b["ref"] ?? ""), "pt_ok_sent");
-    } else if (k === "dispute") { if (this.say(X.dispute(me, v, (b["reason"] || "price") as PtReason, b["note"] ?? ""), "pt_ok_disputed")) b["note"] = ""; }
+    } else if (k === "dispute") { const [no = "", line] = v.split("~"); if (this.say(X.dispute(me, no, (b["reason"] || "price") as PtReason, b["note"] ?? "", line === undefined ? null : Number(line)), "pt_ok_disputed")) b["note"] = ""; }
     else if (k === "promise") this.say(X.promise(me, v, (b["day"] ?? "").trim()), "pt_ok_promised");
     else if (k === "plan") this.say(X.askPlan(me, v, Number(b["parts"] || "0")), "pt_ok_plan_asked");
     else if (k === "apset") {

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "취소",
+  "or_e_both": "같은 일을 준비하고 승인까지 할 수는 없습니다. 둘 중 하나를 빼세요.",
+  "or_e_name": "다른 역할에 없는 {n}자 이내의 이름을 쓰세요.",
+  "or_e_nothing": "이 역할이 할 수 있는 일을 하나 이상 고르세요.",
+  "or_from": "바탕 역할",
+  "or_intro": "다섯 역할 중 하나를 바탕으로 만드는 역할입니다. 할 수 있는 일은 줄어들 뿐 늘어나지 않습니다.",
+  "or_name": "역할 이름",
+  "or_name_eg": "교대 조장",
+  "or_new": "새 역할",
+  "or_plan": "Max 요금제와 Enterprise 계약에 포함됩니다.",
+  "or_remove": "삭제",
+  "or_save": "저장",
+  "or_title": "직접 만든 역할",
+  "or_used": "이 역할을 가진 사람: {n}명. 먼저 다른 역할을 주세요."
+ }
+}

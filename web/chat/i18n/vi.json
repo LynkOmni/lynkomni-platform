@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Đã trả lời",
   "ch_assist_first": "LynkAssist trả lời trước. Một người chỉ cách một lần chạm.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Giám sát viên",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Đã xác minh",
+  "ch_line_business_joined": "{name} đã tham gia trò chuyện",
   "ch_line_joined": "{name} từ LynkSupport đã tham gia cuộc trò chuyện",
   "ch_line_left": "{name} đã rời cuộc trò chuyện. LynkAssist đã trở lại.",
   "ch_line_passed": "{from} đã chuyển bạn cho {to} ở {team}. {to} có toàn bộ cuộc trò chuyện, nên bạn không cần nhắc lại điều gì.",

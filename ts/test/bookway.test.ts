@@ -12,7 +12,7 @@ import type { BcLook, BcWorld } from "../src/bookcust.js";
 import { checkResult } from "../src/checks.js";
 import { bfMessage } from "../src/bookfind.js";
 
-const host = { t: { in: () => "", out: () => "", all: () => "" }, dark: () => false, locale: () => "en", font: "x", still: () => true };
+const host = { t: (k: string) => k, all: () => "", dark: () => false, locale: () => "en" };
 const W = new BookWay(MOTION_STREETS, "2026-12-24", host);
 
 test("the way follows real streets, is never shorter than the straight line and is refused where no road is near", () => {
@@ -34,7 +34,7 @@ function town(long_hold_s: number) {
   const E = new LiveBooking([{ id: "o", role: "owner" }], () => now, { code: () => `CODE${++n}`, digest: (x) => `#${x}` }), place = E.addPlace("P", "UTC", "o").id!, room = E.addUnit({ place, name: "1", kind: "room", fits: 4, hours: null, by: "o" }).id!;
   const id = E.addService({ place, name: "H", way: "nights", kind: "stay", price: 6500, currency: "USD", needs: [[room]], rule: "flexible", long_hold_s, by: "o" } as unknown as Parameters<LiveBooking["addService"]>[0]).id!;
   const F = new LiveFind(E); F.listings.push({ id: "h", svc: "hotel", service: id, name: "H", handle: "h", metres: null, stars: { n: 0, tenths: null }, source: "direct", checked: true, needs: [] });
-  const w: BcWorld = { F, me: "me", online: true, decimals: 2, currency: "USD", codes: new Map(), alerts: true, open: () => true, map: null, trips: "", linkCode: () => "secret" };
+  const w: BcWorld = { F, me: "me", online: true, decimals: 2, currency: "USD", codes: new Map(), alerts: true, open: () => true, map: null, stay: null, trips: "", linkCode: () => "secret" };
   const L = { t: (k: string) => k, lang: "en", locale: "en" } as unknown as BcLook, S = bcStart(), codes = new Map<string, string>(), act = (a: string) => bcAct(S, w, a, L, codes, Number);
   act("item:h~2026-12-10"); const r = act("pay") as { booking: string };
   return { S, w, E, act, id: r.booking, pass: (s: number) => { now += s; } };

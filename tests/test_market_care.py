@@ -67,6 +67,7 @@ class Care(unittest.TestCase):
         self.k.got_back("b1", b["back_id"]); self.assertEqual(self.k.backs[b["back_id"]]["state"], "returned")
 
     def test_lynkomni_keeps_nothing_of_a_delivery_given_back(self):
+        from services.deliverers import verify_in_sandbox; verify_in_sandbox(self.p.deliverers, "r", now=T0)
         o = self.bought(total=130000, offers=[{"id": "r", "verified": True, "fee": 20000}], choice="r"); self.assertEqual(self.k.orders[o]["share"], 2000)       # 10% of 200.00
         p = self.k.report("b1", o, "damaged", [self.rice, self.oil], "refund", now=T0 + H); self.k.offer(self.m, p, "refund", 130000, T0 + H); self.assertEqual(self.of("MarketBackDue")[0]["delivery_share"], 0)
 
@@ -112,6 +113,15 @@ class Care(unittest.TestCase):
         self.assertFalse([e for e in self.k.p.c.store.since("b1") if e["type"].startswith("Picture")])                                                          # never a brand event
         self.assertEqual({x["result"] for x in self.of("MarketReviewPictureAdded")}, {"shown"}); self.assertTrue(all("b1" not in x.values() for x in self.of("MarketReviewPictureAdded")))
         self.k.remove_review("staff1", rid, "insult"); self.assertEqual([k for k, x in im.pics.items() if x["kind"] == "review_photo" and not x.get("removed")], [])   # and its pictures go with it
+
+    def test_a_review_shows_who_wrote_it_only_by_their_own_choice(self):
+        a = self.p.account; who = a.begin_sign_up("grace.u", "en", T0, adult_confirmed=True)["person"]; a.set_legal_name(who, "Grace Uwase", self.p.vault.put(who, "legal_name", "Grace Uwase")); a.set_display_name(who, "Grace", now=T0)
+        o = self.bought(buyer=who); rid = self.k.review(who, o, self.rice, 4, "Good rice.", T0 + 1); by = lambda: self.k.reviews_of(self.rice)[0].get("by")
+        self.assertIsNone(by()); self.k.name_review(who, rid, True); self.assertEqual((by()["name"], by()["username"], by()["checked"]), ("Grace", "grace.u", False))
+        a.set_display_name(who, "Gigi", now=T0 + D); self.assertEqual(by()["name"], "Gigi")                                                  # a changed name shows here too
+        with self.assertRaises(ValueError): self.k.name_review("b2", rid, False)
+        self.k.name_review(who, rid, False); self.assertIsNone(by()); self.assertNotIn("Uwase", json.dumps(self.k.reviews_of(self.rice)))
+        for e in ("Grace", "Gigi", "Uwase"): self.assertNotIn(e, json.dumps(self.p.c.store.since(self.m)))
 
     def test_only_a_person_who_received_it_reviews_it_once(self):
         o = self.bought(upto="on_the_way")

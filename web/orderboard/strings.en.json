@@ -1,0 +1,19 @@
+{
+ "ob_ready": "Ready to collect",
+ "ob_ready_none": "Nothing is ready yet",
+ "ob_prep_none": "No orders are waiting",
+ "ob_wait": "About {n} min",
+ "ob_stale": "This screen is not up to date. Please ask at the counter.",
+ "ob_missed": "Please ask at the counter",
+ "ob_say": "Order {n} is ready. Please collect it.",
+ "ob_look": "Your number is on your receipt",
+ "ob_page": "{n} of {total}",
+ "ob_not_ready": "Not ready yet",
+ "ob_cancel": "Cancel the order",
+ "ob_new": "New order",
+ "ob_preparing": "Being prepared",
+ "ob_mark_ready": "Ready",
+ "ob_collected": "Collected",
+ "ob_call": "Call again",
+ "ob_undo": "Undo"
+}

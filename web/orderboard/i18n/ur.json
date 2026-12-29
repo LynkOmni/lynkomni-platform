@@ -1,0 +1,27 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ur",
+ "native": "اردو",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "دوبارہ بلائیں",
+  "ob_cancel": "آرڈر منسوخ کریں",
+  "ob_collected": "لے لیا گیا",
+  "ob_look": "آپ کا نمبر آپ کی رسید پر ہے",
+  "ob_mark_ready": "تیار",
+  "ob_missed": "براہ کرم کاؤنٹر پر پوچھیں",
+  "ob_new": "نیا آرڈر",
+  "ob_not_ready": "ابھی تیار نہیں",
+  "ob_page": "{total} میں سے {n}",
+  "ob_prep_none": "کوئی آرڈر انتظار میں نہیں",
+  "ob_preparing": "تیار ہو رہا ہے",
+  "ob_ready": "لینے کے لیے تیار",
+  "ob_ready_none": "ابھی کچھ تیار نہیں",
+  "ob_say": "آرڈر {n} تیار ہے۔ براہ کرم لے لیں۔",
+  "ob_stale": "یہ اسکرین تازہ نہیں ہے۔ براہ کرم کاؤنٹر پر پوچھیں۔",
+  "ob_undo": "واپس لیں",
+  "ob_wait": "تقریباً {n} منٹ"
+ }
+}

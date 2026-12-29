@@ -27,4 +27,63 @@ curl "https://api.lynkomni.com/v1/support/tickets" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+```
+curl -X POST "https://api.lynkomni.com/v1/support/tickets" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"customer":"sample-4","text":"Where is my order?"}'
+```
+
+## support:tickets.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| state | text | No |
+| kind | text | Yes |
+| team | text | No |
+| channel | text | No |
+| lang | text | No |
+| customer | text | Yes |
+| urgent | yesno | No |
+| with_person | yesno | No |
+| asked_at | time | No |
+| promised_at | time | No |
+| answered_at | time | Yes |
+| solved_at | time | Yes |
+| in_time | yesno | Yes |
+| passed | whole | No |
+| stars | whole | Yes |
+| messages | list | Yes |
+
+## support:tickets.write
+
+| Field | Type | Optional |
+|---|---|---|
+| customer | text | No |
+| text | text | No |
+| lang | text | Yes |
+| kind | text | Yes |
+| ref | text | Yes |
+
+## support:articles.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| title | object | No |
+| text | object | No |
+| live | yesno | No |
+| helped | whole | No |
+| did_not_help | whole | No |
+
+## support:articles.write
+
+| Field | Type | Optional |
+|---|---|---|
+| title | object | No |
+| text | object | No |
+| live | yesno | Yes |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

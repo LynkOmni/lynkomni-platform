@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Tukar langkah",
+  "sc_code": "Kod pelanggan",
+  "sc_count": "{n} ditanda",
+  "sc_how": "Pilih langkah sekali, kemudian imbas satu demi satu.",
+  "sc_same": "{item} sudah ditanda {step}.",
+  "sc_stop": "Terlalu banyak kod salah. Tanya pengurus.",
+  "sc_unknown": "Kod ini bukan untuk perkara yang boleh anda tanda di sini.",
+  "sc_wrong": "Kod ini tidak betul. Cuba lagi."
+ }
+}

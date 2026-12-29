@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "ご意見をお聞かせください",
   "k_answer_sub": "アンケート",
@@ -13,6 +13,7 @@
   "k_camera": "カメラは正常",
   "k_choose": "ご用件を選んでください。",
   "k_home": "最初からやり直す",
+  "k_pay": "事業者に支払う",
   "k_place": "サンプルの場所",
   "k_reader": "指紋リーダー接続済み",
   "k_ticket": "整理券を取る",

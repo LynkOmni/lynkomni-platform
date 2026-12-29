@@ -1,0 +1,51 @@
+/* The selling part of every LynkPOS screen (ts/src/tillpart.ts): offers, age check, held baskets, discounts, a second person's PIN, giving back. */
+.tp-gave { list-style: none; margin: 4px 0; padding: 0; }
+.tp-gave li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border: 0; color: var(--status-success-text); font: 600 13px var(--font-body); }
+.tp-row, .tp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
+.tp-row > button, .tp-chip { min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; text-align: center; }
+.tp-row > button.primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.tp-row > button:disabled { opacity: .55; cursor: default; }
+.tp-chip[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--brand-ink); }
+.tp-step { display: flex; flex-direction: column; gap: 4px; inline-size: 100%; max-inline-size: 560px; margin-inline: auto; padding: 12px; box-sizing: border-box; }
+.tp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.tp-head h2 { flex: 1 1 0; min-inline-size: min(100%, 120px); overflow-wrap: anywhere; }
+.tp-head h2 { margin: 0; font: 700 20px var(--font-heading); }
+.tp-head button, .tp-head button.ghost, .tp-head button.link { flex: none; inline-size: auto; min-block-size: 44px; padding: 8px; border: 0; background: none; color: var(--brand-ink); font: 600 14px var(--font-body); cursor: pointer; }
+.tp-list { list-style: none; margin: 0; padding: 0; }
+.tp-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-block-end: 1px solid var(--border-subtle); }
+.tp-list li > button { flex: 0 1 auto; min-inline-size: 72px; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.tp-list small { color: var(--text-secondary); }
+.tp-label { margin: 8px 0 0; font: 600 14px var(--font-body); }
+.tp-field { display: flex; flex-direction: column; gap: 4px; font: 600 14px var(--font-body); }
+.tp-field input { block-size: 48px; padding-inline: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); }
+.tp-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-block: 8px; }
+.tp-menu > button { min-block-size: 48px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.tp-dots { position: relative; }
+.tp-n { position: absolute; inset-block-start: -4px; inset-inline-end: -4px; min-inline-size: 18px; padding-inline: 4px; box-sizing: border-box; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 700 11px/18px var(--font-body); }
+.tp-step .popts { display: none; }
+.basket ul.tp-gave { flex: none; min-height: 0; overflow: visible; }
+.basket ul.tp-gave li { display: flex; font-size: 11px; }
+.tp-step .dk-staff h2, .tp-step .dk-note { display: none; }
+.tp-note { margin: 4px 0; color: var(--text-secondary); font: 13px var(--font-body); }
+.app > .tp-gave, .app > .tp-pay { padding-inline: 12px; }
+.tp-pay output { display: block; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); font: 700 18px var(--font-heading); }
+/* Tables on a selling device (ts/src/tablepart.ts). */
+.tp-step.tb-wide { max-inline-size: 760px; }
+.tb-room, .tb-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); gap: 8px; margin-block: 8px; }
+.tb-table, .tb-dish { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; text-align: start; min-inline-size: 0; overflow-wrap: anywhere; }
+.tb-table strong { font: 700 16px var(--font-heading); }
+.tb-table span, .tb-dish small { color: var(--text-secondary); font: 13px var(--font-body); }
+.tb-table.tb-now { background: var(--status-success-bg); border-color: var(--status-success-text); }
+.tb-table.tb-now span { color: var(--status-success-text); }
+.tb-dish:disabled { opacity: .55; cursor: default; }
+.tb-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.tb-acts > button { flex: none; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.tb-acts > button.primary, .tp-list li > button.primary { white-space: normal; overflow-wrap: anywhere; background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.tb-warn, .tb-paid { display: flex; align-items: center; gap: 4px; font: 600 13px var(--font-body); }
+.tp-list small.tb-warn { color: var(--status-warning-text); }
+.tb-paid { color: var(--status-success-text); }
+.tp-chips > button:not(.tp-chip) { min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.tables > .tp-step, .kitchen > .tp-step { padding: 0; }
+.tb-line { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; margin-block: 4px; padding-block-end: 4px; }
+.tb-line > .tp-chip { flex: none; white-space: nowrap; }
+.tb-end { margin-inline-start: auto; }

@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Ropa upp igen",
+  "ob_cancel": "Avbryt beställningen",
+  "ob_collected": "Upphämtad",
+  "ob_look": "Ditt nummer står på kvittot",
+  "ob_mark_ready": "Klar",
+  "ob_missed": "Fråga i disken",
+  "ob_new": "Ny beställning",
+  "ob_not_ready": "Inte klar än",
+  "ob_page": "{n} av {total}",
+  "ob_prep_none": "Inga beställningar väntar",
+  "ob_preparing": "Förbereds",
+  "ob_ready": "Klart att hämta",
+  "ob_ready_none": "Inget är klart än",
+  "ob_say": "Beställning {n} är klar. Välkommen att hämta den.",
+  "ob_stale": "Skärmen är inte uppdaterad. Fråga i disken.",
+  "ob_undo": "Ångra",
+  "ob_wait": "Cirka {n} min"
+ }
+}

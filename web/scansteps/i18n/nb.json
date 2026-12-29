@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Bytt trinn",
+  "sc_code": "Kundens kode",
+  "sc_count": "{n} merket",
+  "sc_how": "Velg trinnet én gang, og skann så én etter én.",
+  "sc_same": "{item} er allerede merket {step}.",
+  "sc_stop": "For mange feil koder. Spør en leder.",
+  "sc_unknown": "Denne koden hører ikke til noe du kan merke her.",
+  "sc_wrong": "Koden stemmer ikke. Prøv igjen."
+ }
+}

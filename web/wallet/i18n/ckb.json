@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "زیاد بکە",
   "wl_again": "دووبارە بازاڕ بکە",
@@ -70,6 +70,7 @@
   "wl_s_milk": "شیر",
   "wl_s_words": "نۆشی گیان بێت، قاوەیەک!",
   "wl_sample_gift": "دیاری نموونە",
+  "wl_say_from": "بڵێ کە لە منەوەیە",
   "wl_scan": "شتێک سکان بکە",
   "wl_self": "خۆت سکان بکە و پارە بدە",
   "wl_self_why": "لە کاتی بازاڕکردن شتەکان سکان بکە، بە تەلەفۆن پارە بدە و سندوق تێبپەڕێنە.",

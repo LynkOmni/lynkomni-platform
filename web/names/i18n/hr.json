@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
+ "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
  "texts": {
   "nm_academy": "Tečajevi i obuka",
   "nm_acc": "Računovodstvo",
@@ -49,6 +49,7 @@
   "nm_inv": "Fakturiranje",
   "nm_jobs": "Poslovi i zapošljavanje",
   "nm_kiosk": "Samoposlužni kiosk",
+  "nm_layout": "Raspored sjedala i stolova",
   "nm_letter": "Bilten",
   "nm_map": "Karte i upute za put",
   "nm_market": "Tržnica",

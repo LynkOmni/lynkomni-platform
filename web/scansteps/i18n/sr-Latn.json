@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr-Latn",
+ "native": "Srpski (latinica)",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Promeni korak",
+  "sc_code": "Kod kupca",
+  "sc_count": "Označeno: {n}",
+  "sc_how": "Izaberite korak jednom, pa skenirajte jedno za drugim.",
+  "sc_same": "{item} je već označeno kao {step}.",
+  "sc_stop": "Previše pogrešnih kodova. Pitajte rukovodioca.",
+  "sc_unknown": "Ovaj kod ne pripada ničemu što možete ovde da označite.",
+  "sc_wrong": "Ovaj kod nije tačan. Pokušajte ponovo."
+ }
+}

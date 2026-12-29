@@ -7,7 +7,7 @@
  *  with no way out to the staff side, and the tablet locks again whenever it comes back, so the next staff member types their PIN. */
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
-import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, stateButtons, randomBelow } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, stateButtons, randomBelow, reducedMotion } from "../../../ts/src/emulator.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import type { UserState } from "../../../ts/src/pos.js";
@@ -18,6 +18,8 @@ import { formatCode, levelPartner, nextSigners, signRequestState } from "../../.
 import type { FilesRegister } from "../../../ts/src/files.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { VisitEnd } from "../../../ts/src/visitend.js";
+import { SHARED_SCREENS } from "../../../ts/src/sharedscreens.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
@@ -58,6 +60,10 @@ const staffSide = (): boolean => S.view === "ready";
 function toStaff(): void { S.view = "ready"; GATE.lockNow(); }
 function back(): void { if (S.view === "sign") { if (TRAIL?.canBack()) TRAIL.back(); else S.view = "read"; } else toStaff(); }
 function hasMark(): boolean { return S.strokes.length > 0 || S.name.trim().length >= 2; }
+/** The signer's visit (ts/src/visitend.ts, catalog/shared-screens.v1.json): a signer who walks away leaves nothing behind. The tablet asks,
+ *  then locks for the staff with nothing signed. Reading takes long, so it waits longer there; it never ends while the cloud writes. */
+const VE = new VisitEnd({ now: Date.now, place: () => (S.view === "done" || S.view === "declined" ? "finished" : "visit"), busy: () => !GATE.open || staffSide() || S.state === "sent", patience: () => (S.view === "read" ? SHARED_SCREENS.reading_extra_seconds : 0), draw: () => draw(), end: () => { act("fs:again"); } });
+const visitHtml = (): string => (GATE.open && !staffSide() ? VE.html({ t, num: (n) => new Intl.NumberFormat(C.locale()).format(n), icon: (id) => icon(id), logo: "", touch: true, still: reducedMotion(), cards: [] }) : "");
 function onlineNote(): string { return S.online ? "" : `<p class="notice" role="status">${esc(t("fs_online_only"))}</p>`; }
 function head(): string {
   const turn = nextSigners(F, "in_order", SIGNERS, signed)[0], n = turn ? SIGNERS.indexOf(turn) + 1 : SIGNERS.length;
@@ -99,7 +105,7 @@ function startTrail(): void {
 function draw(): void { turnNow();
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); DEV.draw(el); applyRoot(el, W);
   el.innerHTML = !GATE.open ? `<div class="tbody">${GATE.view()}</div>`
-    : `<div class="tbody" data-wait-area data-shape="text">${staffSide() ? GATE.whoRow() : ""}${screen()}</div>`; $("#mark").innerHTML = DATA.brand.body;
+    : visitHtml() ? `<div class="tbody">${visitHtml()}</div>` : `<div class="tbody" data-wait-area data-shape="text">${staffSide() ? GATE.whoRow() : ""}${screen()}</div>`; $("#mark").innerHTML = DATA.brand.body;
   wirePad(); KW.after(el); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen();
 }
 /** The signature box: a finger, a stylus or a mouse draws; the typed name and the buttons do the same without a gesture. */
@@ -124,6 +130,7 @@ function sign(): void {
   }, S.level === "simple" ? 600 : 1400);
 }
 function act(a: string): void {
+  if (VE.act(a)) return;
   if (!a.startsWith("fs:")) return;
   const k = a.slice(3);
   if (k === "start") { S.view = "read"; S.read = false; }
@@ -132,14 +139,15 @@ function act(a: string): void {
   else if (k === "clear") { S.strokes = []; S.name = ""; }
   else if (k === "sign") { sign(); return; }
   else if (k === "decline") { S.view = "declined"; LOG.emit("SignatureDeclined", { request_id: REQ, turn: signed.length + 1, reason: S.reason }, "server"); }
-  else if (k === "again") { toStaff(); S.read = false; S.name = ""; S.strokes = []; S.state = ""; S.code = ""; if (signRequestState(SIGNERS, signed) === "completed") signed = []; }
+  else if (k === "again") { toStaff(); S.read = false; S.name = ""; S.strokes = []; S.state = ""; S.code = ""; S.reason = "declined"; if (signRequestState(SIGNERS, signed) === "completed") signed = []; }
   draw();
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control()
     + `<label class="field"><span>${esc(t("fs_level"))}</span><select data-ctl="level">${["simple", "identity_checked"].map((l) => `<option value="${l}"${l === S.level ? " selected" : ""}>${esc(t(l === "simple" ? "fs_level_simple" : "fs_level_identity"))}</option>`).join("")}</select></label>`;
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["ready", "read", "sign", "offline", "signed", "declined"], (k) => GATE.goAfterPin(() => {
+  stateButtons($("#stateButtons"), ["ready", "read", "sign", "offline", "signed", "declined", "still-there"], (k) => GATE.goAfterPin(() => {
+    VE.state = "live"; if (k === "still-there") { S.online = true; S.state = ""; S.view = "sign"; VE.show("ask"); draw(); return; }
     S.online = k !== "offline"; S.read = k !== "ready"; S.strokes = k === "sign" || k === "offline" ? ["M40 110 L120 60 L200 120 L300 50 L420 110"] : []; S.name = "";
     S.view = k === "ready" ? "ready" : k === "read" ? "read" : k === "declined" ? "declined" : k === "signed" ? "done" : "sign";
     if (k === "signed") { S.state = "confirmed"; S.code = formatCode(F, 987654321987n); } else { S.state = ""; S.code = ""; }
@@ -149,6 +157,7 @@ function panel(): void {
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); draw();
+  for (const k of ["pointerdown", "keydown", "wheel"] as const) document.addEventListener(k, (e) => { if (e.isTrusted && !(e.target as HTMLElement).closest?.("#panel, #stateButtons")) VE.touch(); }, { capture: true, passive: true });
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && (staffSide() || !GATE.open) && GATE.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "fs:name") { S.name = el.value.slice(0, 80); const pos = el.selectionStart; draw(); const again = document.getElementById("fsName") as HTMLInputElement | null; if (again) { again.focus(); if (pos !== null) again.setSelectionRange(pos, pos); } } });
   document.addEventListener("change", (e) => { const el = e.target as HTMLInputElement & HTMLSelectElement;
@@ -156,7 +165,7 @@ function main(): void {
     if (el.dataset["in"] === "fs:reason") { S.reason = el.value; return; } });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["ctl"] === "level") { S.level = el.value; draw(); return; } if (DEV.change(el)) return; if (panelChange(el, S, DATA)) panel(); draw(); });
   document.addEventListener("keydown", (e) => { if ((staffSide() || !GATE.open) && GATE.key(e)) return; if (DEV.key(e)) return; });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (staffSide() && GATE.tick()) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (staffSide() && GATE.tick()) draw(); VE.tick(); }, 400);
   REFIT = fitRig($("#rig"), 760); turnNow();
 }
 main(); startTrail();

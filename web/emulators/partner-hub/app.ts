@@ -5,11 +5,13 @@
  *  records the signed contract, and two different people approve going live; Unplug revokes the keys. Each person signs in with
  *  their own staff PIN; only partner managers, security reviewers and the owner act, and every step is written to the audit log
  *  without a key. The steps are the same as services/partner_connections.py (contract/vectors/partnerhub.v1.json). */
+import { copyFieldHtml } from "../../../ts/src/copyfield.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, panelChange, panelHtml, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { hardwareNoneHtml, turnFixedHtml } from "../../../ts/src/devicenote.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { eyeFieldHtml, eyeWords } from "../../../ts/src/eye.js";
 import type { Notice } from "../../../ts/src/errorbox.js";
 import { DeviceMode, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
@@ -28,9 +30,9 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 declare const DATA: Build & { partnerHub: HubData };
 type Tab = "connect" | "coverage" | "services" | HwTab;
 const HUB_TABS: readonly Tab[] = ["services", "connect", "coverage", "papers", "routes", "scores"];
-const S: PanelState & { tab: Tab; slot: string; place: string; conn: number; env: Env; msg: Notice | null; typed: Record<string, string>; contract: string; reason: string; copied: boolean; section: string; again: string[]; own: { name: string; docs: string } } =
+const S: PanelState & { tab: Tab; slot: string; place: string; conn: number; env: Env; msg: Notice | null; typed: Record<string, string>; contract: string; reason: string; section: string; again: string[]; own: { name: string; docs: string } } =
   { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en",
-    tab: "services", section: "general", again: [], own: { name: "", docs: "" }, slot: "momo_mtn", place: "RW", conn: 0, env: "test", msg: null, typed: {}, contract: "", reason: "", copied: false };
+    tab: "services", section: "general", again: [], own: { name: "", docs: "" }, slot: "momo_mtn", place: "RW", conn: 0, env: "test", msg: null, typed: {}, contract: "", reason: "" };
 const cleared = (): void => { S.typed = {}; S.again = []; };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -137,7 +139,6 @@ function act(a: string): void {
   else if (k === "approve") { const r = CONNS.approve(u.staff, u.role, S.conn); joinWatch(S.conn); hubAnswer(r, r["step"] === "live" ? "hub_live_now" : undefined); }
   else if (k === "unplug") { const r = CONNS.unplug(u.staff, u.role, S.conn, S.reason.trim()); joinWatch(S.conn); hubAnswer(r, "hub_unplugged"); }
   else if (k === "new") { S.conn = 0; S.msg = null; }
-  else if (k === "copy") { const c = conn(), p = c && CONNS.provider(c.provider), sl = c && slotOf(c.slot); if (p && sl) void navigator.clipboard?.writeText(requestMessage(p, sl, c.country).message).catch(() => undefined); S.copied = true; }
   else return;
   draw();
 }
@@ -184,7 +185,7 @@ function connHtml(): string {
   const p = CONNS.provider(c.provider)!, sl = slotOf(c.slot)!, rq = requestMessage(p, sl, c.country), v = CONNS.view(c.id)!;
   const added = new Set(v.keys[S.env] ?? []);
   const box = (f: HubBox): string => f.kind === "secret"
-    ? `<input type="password" id="hubKey-${esc(f.id)}" aria-label="${esc(f.id)}" autocomplete="off" spellcheck="false" data-sensitive data-in="hub:key:${esc(f.id)}" value="">`
+    ? eyeFieldHtml(t, { id: `hubKey-${f.id}`, words: eyeWords(t, f.id), attrs: `aria-label="${esc(f.id)}" autocomplete="off" data-in="hub:key:${esc(f.id)}" value=""` })
     : `<input type="text" id="hubKey-${esc(f.id)}" aria-label="${esc(f.id)}" dir="ltr" autocomplete="off" spellcheck="false" data-in="hub:key:${esc(f.id)}" placeholder="${esc(f.sample ?? "")}" value="${esc(S.typed[f.id] ?? "")}">`;
   const w = wayOf(c), opts = (all: readonly string[], on: string, name: (x: string) => string): string => all.map((x) => `<option value="${esc(x)}"${x === on ? " selected" : ""}>${esc(name(x))}</option>`).join("");
   const chooser = w ? `<label class="field"><span>${esc(t("hub_way"))}</span><select data-in="hub:way">${opts(p.ways, c.way, wayName)}</select></label>${w.auth && !p.auth ? `<label class="field"><span>${esc(partWord("keys"))}</span><select data-in="hub:auth">${opts(Object.keys(HUB_RULES.auth), c.auth, (x) => x.replace(/_/g, " "))}</select></label>` : ""}<p class="hub-meta">${esc(t("hub_way_note"))}</p>` : "";
@@ -196,8 +197,7 @@ function connHtml(): string {
     <article class="hub-block"><h3>${esc(partWord("request"))}</h3>
       <dl class="hub-dl"><dt>${esc(t("hub_signup"))}</dt><dd><code>${esc(p.signup ?? "")}</code> · ${esc(t(`hub_route_${p.route}`))}</dd><dt>${esc(t("hub_docs"))}</dt><dd><code>${esc(p.docs)}</code></dd>
       <dt>${esc(t("hub_who_pays"))}</dt><dd>${esc(t(`hub_pays_${sl.who_pays}`))}</dd><dt>${esc(t("hub_ask"))}</dt><dd><ul lang="en" dir="ltr">${rq.asks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd></dl>
-      <p class="hub-label">${esc(t("hub_message"))}</p><pre class="hub-msg" lang="en" dir="ltr">${esc(rq.message)}</pre>
-      <button type="button" class="btn ghost" data-act="hub:copy">${icon("ui-copy")}<span>${esc(t(S.copied ? "hub_copied" : "hub_copy"))}</span></button></article>
+      <p class="hub-label">${esc(t("hub_message"))}</p>${copyFieldHtml(t, { name: t("hub_message"), value: rq.message, long: true, cls: "hub-msg" })}</article>
     <article class="hub-block"><h3>${esc(partWord("keys"))}</h3>${chooser}<p class="hub-meta">${icon("ui-lock")}<span>${esc(t("hub_keys_note"))}</span></p>
       <div class="hub-seg" role="group"><button type="button" class="btn ${S.env === "test" ? "" : "ghost"}" aria-pressed="${S.env === "test"}" data-act="hub:env:test">${esc(t("hub_env_test"))}</button><button type="button" class="btn ${S.env === "live" ? "" : "ghost"}" aria-pressed="${S.env === "live"}" data-act="hub:env:live">${esc(t("hub_env_live"))}</button></div>
       <ul class="hub-keys" id="hubKeys" tabindex="-1">${keyRows}</ul>${toSave && c.step !== "unplugged" ? `<button type="button" class="btn" data-act="hub:save">${esc(t("hub_save_key"))}</button>` : ""}</article>

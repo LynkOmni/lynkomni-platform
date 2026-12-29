@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "说说你的意见",
   "k_answer_sub": "调查",
@@ -13,6 +13,7 @@
   "k_camera": "摄像头正常",
   "k_choose": "请选择您需要的服务。",
   "k_home": "重新开始",
+  "k_pay": "向服务商付款",
   "k_place": "示例场所",
   "k_reader": "指纹识别器已连接",
   "k_ticket": "取号",

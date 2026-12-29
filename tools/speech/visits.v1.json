@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "note": "Invented lines of a clinic visit for tools/speech/check_visits.py (MED-26). Never medical advice. {n} is a number word from 2 to 9, {s} a side. kind says what a mistake would change: number, no (a denial), side, or words.",
+ "lines": [
+  {"id": "cough", "who": "person", "kind": "number"}, {"id": "no_fever", "who": "person", "kind": "no"}, {"id": "knee", "who": "person", "kind": "side"},
+  {"id": "allergic", "who": "person", "kind": "words"}, {"id": "not_allergic", "who": "person", "kind": "no"}, {"id": "tablets", "who": "person", "kind": "number"},
+  {"id": "night", "who": "person", "kind": "words"}, {"id": "never_smoked", "who": "person", "kind": "no"}, {"id": "mother", "who": "person", "kind": "words"},
+  {"id": "back", "who": "clinician", "kind": "number"}, {"id": "water", "who": "clinician", "kind": "words"}
+ ],
+ "languages": {
+  "en": {"n": ["two", "three", "four", "five", "six", "seven", "eight", "nine"], "s": ["left", "right"], "no": ["no", "not", "never"],
+   "cough": "I have had a cough for {n} days.", "no_fever": "I have no fever.", "knee": "The pain is in my {s} knee.", "allergic": "I am allergic to penicillin.", "not_allergic": "I am not allergic to penicillin.", "tablets": "I take {n} tablets a day for my blood pressure.", "night": "It gets worse at night.", "never_smoked": "I have never smoked.", "mother": "My mother has diabetes.", "back": "Please come back in {n} weeks.", "water": "Drink a lot of water and rest."},
+  "fr": {"n": ["deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf"], "s": ["gauche", "droit"], "no": ["pas", "jamais"],
+   "cough": "Je tousse depuis {n} jours.", "no_fever": "Je n'ai pas de fièvre.", "knee": "J'ai mal au genou {s}.", "allergic": "Je suis allergique à la pénicilline.", "not_allergic": "Je ne suis pas allergique à la pénicilline.", "tablets": "Je prends {n} comprimés par jour pour ma tension.", "night": "C'est pire la nuit.", "never_smoked": "Je n'ai jamais fumé.", "mother": "Ma mère a du diabète.", "back": "Revenez dans {n} semaines.", "water": "Buvez beaucoup d'eau et reposez-vous."},
+  "es": {"n": ["dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"], "s": ["izquierda", "derecha"], "no": ["no", "nunca"],
+   "cough": "Tengo tos desde hace {n} días.", "no_fever": "No tengo fiebre.", "knee": "Me duele la rodilla {s}.", "allergic": "Soy alérgico a la penicilina.", "not_allergic": "No soy alérgico a la penicilina.", "tablets": "Tomo {n} pastillas al día para la tensión.", "night": "Empeora por la noche.", "never_smoked": "Nunca he fumado.", "mother": "Mi madre tiene diabetes.", "back": "Vuelva dentro de {n} semanas.", "water": "Beba mucha agua y descanse."},
+  "pt": {"n": ["dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"], "s": ["esquerdo", "direito"], "no": ["não", "nunca"],
+   "cough": "Estou com tosse há {n} dias.", "no_fever": "Não tenho febre.", "knee": "Sinto dor no joelho {s}.", "allergic": "Sou alérgico à penicilina.", "not_allergic": "Não sou alérgico à penicilina.", "tablets": "Tomo {n} comprimidos por dia para a pressão.", "night": "Piora durante a noite.", "never_smoked": "Nunca fumei.", "mother": "Minha mãe tem diabetes.", "back": "Volte daqui a {n} semanas.", "water": "Beba muita água e descanse."},
+  "de": {"n": ["zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"], "s": ["linken", "rechten"], "no": ["kein", "nicht", "nie"],
+   "cough": "Ich habe seit {n} Tagen Husten.", "no_fever": "Ich habe kein Fieber.", "knee": "Ich habe Schmerzen im {s} Knie.", "allergic": "Ich bin allergisch gegen Penicillin.", "not_allergic": "Ich bin nicht allergisch gegen Penicillin.", "tablets": "Ich nehme {n} Tabletten am Tag gegen Bluthochdruck.", "night": "Nachts wird es schlimmer.", "never_smoked": "Ich habe nie geraucht.", "mother": "Meine Mutter hat Diabetes.", "back": "Kommen Sie in {n} Wochen wieder.", "water": "Trinken Sie viel Wasser und ruhen Sie sich aus."}
+ }
+}

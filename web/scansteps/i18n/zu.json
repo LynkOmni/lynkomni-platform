@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Shintsha isinyathelo",
+  "sc_code": "Ikhodi yekhasimende",
+  "sc_count": "Kumakwe okungu-{n}",
+  "sc_how": "Khetha isinyathelo kanye, bese uskena okukodwa ngemva kokunye.",
+  "sc_same": "{item} isivele imakwe ngokuthi {step}.",
+  "sc_stop": "Amakhodi amaningi awalungile. Buza umphathi.",
+  "sc_unknown": "Le khodi akuyona eyento ongayimaka lapha.",
+  "sc_wrong": "Le khodi ayilungile. Zama futhi."
+ }
+}

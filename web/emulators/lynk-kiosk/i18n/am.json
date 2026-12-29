@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "አስተያየትዎን ይስጡ",
   "k_answer_sub": "ዳሰሳ",
@@ -13,6 +13,7 @@
   "k_camera": "ካሜራው ይሠራል",
   "k_choose": "የሚያስፈልግዎትን ይምረጡ።",
   "k_home": "እንደገና ጀምር",
+  "k_pay": "ለአቅራቢ ክፈል",
   "k_place": "የናሙና ቦታ",
   "k_reader": "የጣት አሻራ አንባቢ ተገናኝቷል",
   "k_ticket": "ትኬት ውሰድ",

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Huk yupayta maskay",
+  "kt_box": "Reciboykipi utaq ticketniykipi yupay",
+  "kt_go": "Rikuchiy",
+  "kt_how": "Kodigota ñawinchaqpa ñawpaqninman churay, utaq uraypi kaq yupayta qillqay.",
+  "kt_how_type": "Kodigopa uraynin yupayta qillqay.",
+  "kt_none": "Kay yupayta manam tarinikuchu.",
+  "kt_none_how": "Qawarispa musuqmanta qillqay, utaq llamkaqta tapuy.",
+  "kt_offline": "Kay maskayqa internetta munan.",
+  "kt_offline_how": "Aslla qipaman kutipay, utaq llamkaqta tapuy.",
+  "kt_phone": "Kay kodigoqa kikiykipa telefonoykipim kichakun.",
+  "kt_phone_how": "Telefonoykipa camaranwan escaneay.",
+  "kt_private": "Kaypiqa ruwaykunallam rikurin, manam sutipas nitaq direccionpas.",
+  "kt_sub": "Mañakuy, apachiy utaq ticket",
+  "kt_title": "Mañakuyta qatiy"
+ }
+}

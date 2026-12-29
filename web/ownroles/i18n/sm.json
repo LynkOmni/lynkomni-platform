@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Faʻaleaogaina",
+  "or_e_both": "E leai se tasi e saunia ma faʻamaonia le mea lava e tasi. Aveese se tasi o mea e lua.",
+  "or_e_name": "Tusi se igoa e oʻo i le {n} mataitusi e leai se isi matafaioi o iai.",
+  "or_e_nothing": "Filifili ia itiiti ifo i le tasi le mea e mafai e lenei matafaioi.",
+  "or_from": "Fau mai le",
+  "or_intro": "O se matafaioi e fau mai se tasi o le lima. E mafai ona itiiti mea e fai, ae lē sili atu lava.",
+  "or_name": "Igoa o le matafaioi",
+  "or_name_eg": "Taʻitaʻi o le sifi",
+  "or_new": "Matafaioi fou",
+  "or_plan": "E sau ma le fuafuaga Max ma se maliega Enterprise.",
+  "or_remove": "Aveese",
+  "or_save": "Teu",
+  "or_title": "Au lava matafaioi",
+  "or_used": "Tagata o iai lenei matafaioi: {n}. Avatu muamua se isi matafaioi."
+ }
+}

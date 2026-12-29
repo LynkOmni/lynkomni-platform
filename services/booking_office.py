@@ -49,11 +49,7 @@ class BookingOffice:
             if payload.get("customer_id") and s.p.crm.recs.get(payload["customer_id"]):
                 s.p.crm.add_activity(m, payload["customer_id"], "bookings", at, bid)
         elif type_ == "BookingPaid":
-            a = payload["amount"]
-            if r["checked_in"]:
-                s._post(m, [("1010", a, 0), ("4000", 0, a)]); r["earned"] = r["earned"] + a
-            else:
-                s._post(m, [("1010", a, 0), ("2500", 0, a)]); r["held"] = r["held"] + a
+            s.taken(m, bid, payload["amount"])
         elif type_ == "BookingCheckedIn":
             s._post(m, [("2500", r["held"], 0), ("4000", 0, r["held"])])
             r.update({"earned": r["earned"] + r["held"], "held": 0, "checked_in": True})
@@ -62,15 +58,28 @@ class BookingOffice:
             s._post(m, [("2500", fee, 0), ("4000", 0, fee)])
             r.update({"earned": r["earned"] + fee, "held": r["held"] - fee, "ended": "cancelled" if type_ == "BookingCancelled" else "no_show"})
         elif type_ == "BookingRefunded":
-            a = payload["amount"]
-            from_held = min(a, r["held"])
-            s._post(m, [("2500", from_held, 0), ("6400", a - from_held, 0), ("1010", 0, a)])
-            r["held"] = r["held"] - from_held
+            s.back(m, bid, payload["amount"])
         elif type_ == "BookingCommissionRecorded":
             s._post(m, [("6100", payload["amount"], 0), ("1010", 0, payload["amount"])])
             r["commission"] = payload["amount"]
 
     # ---- commission --------------------------------------------------------------------------------------------------------------
+    def taken(s, m, bid, a, account="1010"):
+        """Money for one booking: from the provider (1010), in cash at the desk (1000), or from a gift card that is owed to its holder (2200)."""
+        r = s._rec(m, bid)
+        if r["checked_in"]: s._post(m, [(account, a, 0), ("4000", 0, a)]); r["earned"] = r["earned"] + a
+        else: s._post(m, [(account, a, 0), ("2500", 0, a)]); r["held"] = r["held"] + a
+
+    def back(s, m, bid, a, account="1010"):
+        r = s._rec(m, bid); from_held = min(a, r["held"])
+        s._post(m, [("2500", from_held, 0), ("6400", a - from_held, 0), (account, 0, a)]); r["held"] = r["held"] - from_held
+
+    def pass_money(s, m, sold=0, earned=0, account="1010"):
+        """A pass is received in advance (2500) and earned visit by visit; a visit given back is taken out of the income again."""
+        s._post(m, [(account, sold, 0), ("2500", 0, sold)]); s._post(m, [("2500", earned, 0), ("4000", 0, earned)] if earned >= 0 else [("4000", -earned, 0), ("2500", 0, -earned)])
+
+    def gift_sold(s, m, a, account="1010"): s._post(m, [(account, a, 0), ("2200", 0, a)])
+
     def record_commission(s, m, bid, paid_tickets=0):
         """Cloud only: LynkOmni's commission on a booking LynkBooking brought, written once."""
         r = s._rec(m, bid)

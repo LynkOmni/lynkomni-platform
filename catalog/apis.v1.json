@@ -203,7 +203,8 @@
     "messages.write",
     "queues.read",
     "statuses.read",
-    "statuses.write"
+    "statuses.write",
+    "notices.write"
    ],
    "own_account": true
   },
@@ -297,9 +298,14 @@
    "scopes": [
     "cards.freeze_request",
     "limits.write",
-    "statements.read"
+    "statements.read",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "tracks": [
+    "card_request"
+   ]
   },
   {
    "id": "developer",
@@ -319,12 +325,13 @@
    "id": "bookings",
    "family": "lynkbooking",
    "name": "LynkBooking API",
-   "can": "Availability, bookings, reminders and on-the-way visits",
+   "can": "Availability, bookings, reminders, on-the-way visits and the business's own layouts of seats and tables, without guests",
    "usage": "none",
    "build_section": 8,
    "scopes": [
     "availability.read",
-    "bookings.write"
+    "bookings.write",
+    "layouts.read"
    ],
    "own_account": false
   },
@@ -337,9 +344,14 @@
    "build_section": 9,
    "scopes": [
     "purchases.request",
-    "purchases.read"
+    "purchases.read",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": false
+   "own_account": false,
+   "tracks": [
+    "essential_purchase"
+   ]
   },
   {
    "id": "motion-land",
@@ -884,9 +896,19 @@
     "lanes.read",
     "passages.read",
     "passes.write",
-    "passes.read"
+    "passes.read",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "tracks": [
+    "gate_pass",
+    "gate_permit",
+    "gate_dispute",
+    "gate_bill",
+    "gate_topup",
+    "gate_tag"
+   ]
   },
   {
    "id": "ops",
@@ -934,7 +956,8 @@
     "market_order",
     "refund",
     "market_return",
-    "market_problem"
+    "market_problem",
+    "pre_order"
    ]
   },
   {
@@ -1253,9 +1276,14 @@
     "leases.read",
     "repairs.read",
     "repairs.write",
-    "webhooks"
+    "webhooks",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "tracks": [
+    "home_repair"
+   ]
   },
   {
    "id": "jobs",
@@ -1270,6 +1298,20 @@
     "applications.read",
     "offers.write",
     "webhooks"
+   ],
+   "own_account": true
+  },
+  {
+   "id": "devices",
+   "family": "platform",
+   "name": "Devices API",
+   "can": "A business's own devices and the LynkOmni screens on each: see them, connect a screen and disconnect it, for the company's device management; never who uses a device",
+   "usage": "free",
+   "build_section": 11,
+   "scopes": [
+    "devices.read",
+    "connections.read",
+    "connections.write"
    ],
    "own_account": true
   }

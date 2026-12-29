@@ -82,6 +82,26 @@
     "Use Report on the listing, shop, message or profile. Your report gets its own reference and you can follow its status."
    ],
    [
+    "notify_none",
+    "Do notifications reach this device?",
+    "Nothing came? Look in the device's settings at notifications, focus mode and battery saving."
+   ],
+   [
+    "set_device",
+    "Set up this device",
+    "A few short steps, then a test that rings. You can stop at any time."
+   ],
+   [
+    "give_device",
+    "Give this device to someone else",
+    "Your notifications, sounds, choices, drafts and sign-in leave this device. Your account stays as it is."
+   ],
+   [
+    "sounds_choose",
+    "Choose your sounds",
+    "LynkOmni uses this device's own sounds. Choose any sound for each group and change it as you like. Your sounds stay on this device."
+   ],
+   [
     "status_where",
     "How do I know if a service has a problem?",
     "Open status.lynkomni.com. It shows every service for your country and what still works."
@@ -135,6 +155,16 @@
     "safer_betting",
     "How do I keep betting under control?",
     "Decide how much money and time you can afford to lose before you start, and stop when you reach it."
+   ],
+   [
+    "layout_make",
+    "How do I make a layout of seats and tables?",
+    "Choose what it is for, take a ready layout and change what you want."
+   ],
+   [
+    "layout_costs",
+    "What does a layout cost me?",
+    "Making and saving is free. A seller pays LynkOmni, never the person who makes the layout."
    ],
    [
     "where_money",
@@ -3472,87 +3502,87 @@
       "bp_msg_line",
       {
        "n": 2,
+       "title": "Do notifications reach this device?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "Set up this device"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "Give this device to someone else"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "Choose your sounds"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
        "title": "How do I know if a service has a problem?"
-      }
-     ],
-     [
-      "ch_more",
-      {
-       "n": "9"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "9",
-    "screen": "articles",
-    "page": [
-     [
-      "bp_msg_line",
-      {
-       "n": 1,
-       "title": "How do I reach a person?"
-      }
-     ],
-     [
-      "bp_msg_line",
-      {
-       "n": 2,
-       "title": "How do I cancel a booking?"
-      }
-     ],
-     [
-      "ch_more",
-      {
-       "n": "9"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "9",
-    "screen": "articles",
-    "page": [
-     [
-      "bp_msg_line",
-      {
-       "n": 1,
-       "title": "My order has not arrived. What can I do?"
-      }
-     ],
-     [
-      "bp_msg_line",
-      {
-       "n": 2,
-       "title": "Does LynkOmni hold my money when I exchange it?"
       }
      ],
      [
@@ -3585,14 +3615,14 @@
       "bp_msg_line",
       {
        "n": 1,
-       "title": "My order has not arrived. What can I do?"
+       "title": "Choose your sounds"
       }
      ],
      [
       "bp_msg_line",
       {
        "n": 2,
-       "title": "Does LynkOmni hold my money when I exchange it?"
+       "title": "How do I know if a service has a problem?"
       }
      ],
      [
@@ -3624,7 +3654,7 @@
      [
       "bp_msg_read",
       {
-       "title": "Open the order and tell the shop. If it does not answer in 48 hours, a person at LynkSupport decides."
+       "title": "LynkOmni uses this device's own sounds. Choose any sound for each group and change it as you like. Your sounds stay on this device."
       }
      ],
      [

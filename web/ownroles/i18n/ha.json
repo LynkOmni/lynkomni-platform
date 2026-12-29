@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Soke",
+  "or_e_both": "Babu wanda yake shirya abu kuma ya amince da shi. Cire ɗaya daga cikin biyun.",
+  "or_e_name": "Rubuta suna mai haruffa har {n} wanda babu wani matsayi mai shi.",
+  "or_e_nothing": "Zaɓi aƙalla abu ɗaya da wannan matsayi zai iya yi.",
+  "or_from": "An gina daga",
+  "or_intro": "Matsayi ne da ka gina daga ɗaya cikin biyar. Zai iya yin kaɗan, ba zai taɓa yin fiye ba.",
+  "or_name": "Sunan matsayi",
+  "or_name_eg": "Shugaban aiki",
+  "or_new": "Sabon matsayi",
+  "or_plan": "Yana zuwa da tsarin Max da yarjejeniyar Enterprise.",
+  "or_remove": "Cire",
+  "or_save": "Ajiye",
+  "or_title": "Matsayin da ka ƙirƙira",
+  "or_used": "Masu wannan matsayi: {n}. Ka fara ba su wani matsayi."
+ }
+}

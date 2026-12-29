@@ -9,8 +9,8 @@
 .shead .off { color: var(--status-warning-text); }
 .ic { display: inline-block; width: 14px; height: 14px; vertical-align: middle; }
 .ic svg { width: 100%; height: 100%; display: block; }
-.smodes { display: flex; border-bottom: 1px solid var(--border-subtle); }
-.smodes button { flex: 1; min-height: 32px; border: 0; background: transparent; color: var(--text-secondary); font: 600 11px var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
+.smodes { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border-subtle); }
+.smodes button { min-height: 32px; border: 0; background: transparent; color: var(--text-secondary); font: 600 11px var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
 .smodes button[aria-current] { color: var(--brand-ink); box-shadow: inset 0 -2px 0 var(--brand-primary); }
 .sbody { flex: 1; overflow: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
 .sbody h2 { margin: 0; font-size: 16px; }
@@ -28,7 +28,7 @@ em { font-style: normal; font-weight: 700; color: var(--status-warning-text); }
 .qty button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); cursor: pointer; padding: 12px; }
 .qty output { font: 700 28px var(--font-heading); min-width: 50px; text-align: center; }
 .save { min-height: 44px; border: 0; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand); font: 700 14px var(--font-body); cursor: pointer; }
-.skeys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.skeys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
 .skeys button { height: 40px; border: 0; border-radius: var(--radius-control); background: var(--device-key); color: var(--on-device-key); font: 700 13px var(--font-body); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .skeys button:last-child { background: var(--device-key-enter); color: var(--on-device-key-enter); }
 .skeys .ic { width: 18px; height: 18px; }

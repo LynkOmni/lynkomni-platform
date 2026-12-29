@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "29b844142c28fe11e993038303c45bc79e18bc49665faf4f59ba8248ba74c719",
+ "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
  "texts": {
   "pn_address": "码下方的网址",
   "pn_camera_on": "正在寻找码。",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "将此设备连接到商家",
   "pn_k_gift": "打开礼品卡",
   "pn_k_join_queue": "加入排队",
+  "pn_k_keep_paper": "保存收据或票",
   "pn_k_open": "打开 LynkOmni 页面",
   "pn_k_open_ballot": "打开选票",
   "pn_k_pay": "付款",

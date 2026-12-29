@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "th",
+ "native": "ไทย",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "เรียกอีกครั้ง",
+  "ob_cancel": "ยกเลิกออร์เดอร์",
+  "ob_collected": "รับแล้ว",
+  "ob_look": "หมายเลขของคุณอยู่บนใบเสร็จ",
+  "ob_mark_ready": "พร้อม",
+  "ob_missed": "กรุณาสอบถามที่เคาน์เตอร์",
+  "ob_new": "ออร์เดอร์ใหม่",
+  "ob_not_ready": "ยังไม่พร้อม",
+  "ob_page": "{n} จาก {total}",
+  "ob_prep_none": "ไม่มีออร์เดอร์รออยู่",
+  "ob_preparing": "กำลังเตรียม",
+  "ob_ready": "พร้อมรับ",
+  "ob_ready_none": "ยังไม่มีรายการที่พร้อม",
+  "ob_say": "ออร์เดอร์ {n} พร้อมแล้ว กรุณามารับ",
+  "ob_stale": "หน้าจอนี้ไม่เป็นปัจจุบัน กรุณาสอบถามที่เคาน์เตอร์",
+  "ob_undo": "เลิกทำ",
+  "ob_wait": "ประมาณ {n} นาที"
+ }
+}

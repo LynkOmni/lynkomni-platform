@@ -72,3 +72,10 @@ test("main roads of the whole world show from far, and a speed limit is not the 
   // 50 km/h is 13,888 mm a second; 70% of it is 9,722 mm: 1,000 m take 103 s. On a motorbike 82% is 11,388 mm: 88 s.
   const s = (mode: "car" | "motorbike"): number => { const r = net.route({ from: 1, to: 2, mode, at: 0 }); assert.ok(r.ok); return r.s; }; assert.deepEqual([s("car"), s("motorbike")], [103, 88]);
 });
+
+test("places all round the world are shown by the short way, whichever comes first", () => {
+  // San Francisco, Singapore, London: from -122 to 104 degrees is 226 wide; the other way round would be 236 or more. The middle is -9.
+  const sf: LocPlace = [37_800_000, -122_000_000], sg: LocPlace = [1_300_000, 104_000_000], ld: LocPlace = [51_500_000, 0];
+  for (const list of [[sf, sg, ld], [sg, ld, sf], [ld, sf, sg]]) assert.equal(Math.round(mpFit(list, 800, 400).at[1] / 1e6), -9);
+  assert.equal(Math.abs(mpFit([[0, 179_000_000], [0, -179_000_000]], 400, 400).at[1]), 180_000_000, "across the date line");
+});

@@ -596,5 +596,1070 @@
    }
   }
  ],
+ "may_use_data": [
+  {
+   "a": [
+    "pages",
+    "fine",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "pages",
+    "fine",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "pages",
+    "near",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "pages",
+    "near",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "pages",
+    "reached",
+    false
+   ],
+   "expect": false
+  },
+  {
+   "a": [
+    "pages",
+    "reached",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "security",
+    "fine",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "security",
+    "fine",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "security",
+    "near",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "security",
+    "near",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "security",
+    "reached",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "security",
+    "reached",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "safety",
+    "fine",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "safety",
+    "fine",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "safety",
+    "near",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "safety",
+    "near",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "safety",
+    "reached",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "safety",
+    "reached",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "chosen_messages",
+    "fine",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "chosen_messages",
+    "fine",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "chosen_messages",
+    "near",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "chosen_messages",
+    "near",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "chosen_messages",
+    "reached",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "chosen_messages",
+    "reached",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "messages",
+    "fine",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "messages",
+    "fine",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "messages",
+    "near",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "messages",
+    "near",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "messages",
+    "reached",
+    false
+   ],
+   "expect": false
+  },
+  {
+   "a": [
+    "messages",
+    "reached",
+    true
+   ],
+   "expect": true
+  }
+ ],
+ "meter_add": [
+  {
+   "a": [
+    null,
+    "2026-12",
+    "pages",
+    1000,
+    false
+   ],
+   "expect": {
+    "by": {
+     "pages": 1000
+    },
+    "month": "2026-12",
+    "wifi": 0
+   }
+  },
+  {
+   "a": [
+    null,
+    "2026-12",
+    "pictures",
+    7,
+    true
+   ],
+   "expect": {
+    "by": {},
+    "month": "2026-12",
+    "wifi": 7
+   }
+  },
+  {
+   "a": [
+    null,
+    "2026-12",
+    "x",
+    9,
+    false
+   ],
+   "expect": {
+    "by": {},
+    "month": "2026-12",
+    "wifi": 0
+   }
+  },
+  {
+   "a": [
+    null,
+    "2026-12",
+    "updates",
+    0,
+    false
+   ],
+   "expect": {
+    "by": {},
+    "month": "2026-12",
+    "wifi": 0
+   }
+  },
+  {
+   "a": [
+    null,
+    "2027-01",
+    "pages",
+    1000,
+    false
+   ],
+   "expect": {
+    "by": {
+     "pages": 1000
+    },
+    "month": "2027-01",
+    "wifi": 0
+   }
+  },
+  {
+   "a": [
+    null,
+    "2027-01",
+    "pictures",
+    7,
+    true
+   ],
+   "expect": {
+    "by": {},
+    "month": "2027-01",
+    "wifi": 7
+   }
+  },
+  {
+   "a": [
+    null,
+    "2027-01",
+    "x",
+    9,
+    false
+   ],
+   "expect": {
+    "by": {},
+    "month": "2027-01",
+    "wifi": 0
+   }
+  },
+  {
+   "a": [
+    null,
+    "2027-01",
+    "updates",
+    0,
+    false
+   ],
+   "expect": {
+    "by": {},
+    "month": "2027-01",
+    "wifi": 0
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 39000000
+     },
+     "month": "2026-12",
+     "wifi": 5
+    },
+    "2026-12",
+    "pages",
+    1000,
+    false
+   ],
+   "expect": {
+    "by": {
+     "pages": 39001000
+    },
+    "month": "2026-12",
+    "wifi": 5
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 39000000
+     },
+     "month": "2026-12",
+     "wifi": 5
+    },
+    "2026-12",
+    "pictures",
+    7,
+    true
+   ],
+   "expect": {
+    "by": {
+     "pages": 39000000
+    },
+    "month": "2026-12",
+    "wifi": 12
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 39000000
+     },
+     "month": "2026-12",
+     "wifi": 5
+    },
+    "2026-12",
+    "x",
+    9,
+    false
+   ],
+   "expect": {
+    "by": {
+     "pages": 39000000
+    },
+    "month": "2026-12",
+    "wifi": 5
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 39000000
+     },
+     "month": "2026-12",
+     "wifi": 5
+    },
+    "2026-12",
+    "updates",
+    0,
+    false
+   ],
+   "expect": {
+    "by": {
+     "pages": 39000000
+    },
+    "month": "2026-12",
+    "wifi": 5
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 39000000
+     },
+     "month": "2026-12",
+     "wifi": 5
+    },
+    "2027-01",
+    "pages",
+    1000,
+    false
+   ],
+   "expect": {
+    "by": {
+     "pages": 1000
+    },
+    "month": "2027-01",
+    "wifi": 0
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 39000000
+     },
+     "month": "2026-12",
+     "wifi": 5
+    },
+    "2027-01",
+    "pictures",
+    7,
+    true
+   ],
+   "expect": {
+    "by": {},
+    "month": "2027-01",
+    "wifi": 7
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 39000000
+     },
+     "month": "2026-12",
+     "wifi": 5
+    },
+    "2027-01",
+    "x",
+    9,
+    false
+   ],
+   "expect": {
+    "by": {},
+    "month": "2027-01",
+    "wifi": 0
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 39000000
+     },
+     "month": "2026-12",
+     "wifi": 5
+    },
+    "2027-01",
+    "updates",
+    0,
+    false
+   ],
+   "expect": {
+    "by": {},
+    "month": "2027-01",
+    "wifi": 0
+   }
+  }
+ ],
+ "meter_state": [
+  {
+   "a": [
+    null,
+    "2026-12",
+    0
+   ],
+   "expect": {
+    "level": "fine",
+    "limit": 0,
+    "used": 0
+   }
+  },
+  {
+   "a": [
+    null,
+    "2026-12",
+    50
+   ],
+   "expect": {
+    "level": "fine",
+    "limit": 50000000,
+    "used": 0
+   }
+  },
+  {
+   "a": [
+    null,
+    "2026-12",
+    100
+   ],
+   "expect": {
+    "level": "fine",
+    "limit": 100000000,
+    "used": 0
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 39000000
+     },
+     "month": "2026-12",
+     "wifi": 5
+    },
+    "2026-12",
+    0
+   ],
+   "expect": {
+    "level": "fine",
+    "limit": 0,
+    "used": 39000000
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 39000000
+     },
+     "month": "2026-12",
+     "wifi": 5
+    },
+    "2026-12",
+    50
+   ],
+   "expect": {
+    "level": "fine",
+    "limit": 50000000,
+    "used": 39000000
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 39000000
+     },
+     "month": "2026-12",
+     "wifi": 5
+    },
+    "2026-12",
+    100
+   ],
+   "expect": {
+    "level": "fine",
+    "limit": 100000000,
+    "used": 39000000
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 40000000
+     },
+     "month": "2026-12",
+     "wifi": 0
+    },
+    "2026-12",
+    0
+   ],
+   "expect": {
+    "level": "fine",
+    "limit": 0,
+    "used": 40000000
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 40000000
+     },
+     "month": "2026-12",
+     "wifi": 0
+    },
+    "2026-12",
+    50
+   ],
+   "expect": {
+    "level": "near",
+    "limit": 50000000,
+    "used": 40000000
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 40000000
+     },
+     "month": "2026-12",
+     "wifi": 0
+    },
+    "2026-12",
+    100
+   ],
+   "expect": {
+    "level": "fine",
+    "limit": 100000000,
+    "used": 40000000
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 30000000,
+      "updates": 20000000
+     },
+     "month": "2026-12",
+     "wifi": 0
+    },
+    "2026-12",
+    0
+   ],
+   "expect": {
+    "level": "fine",
+    "limit": 0,
+    "used": 50000000
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 30000000,
+      "updates": 20000000
+     },
+     "month": "2026-12",
+     "wifi": 0
+    },
+    "2026-12",
+    50
+   ],
+   "expect": {
+    "level": "reached",
+    "limit": 50000000,
+    "used": 50000000
+   }
+  },
+  {
+   "a": [
+    {
+     "by": {
+      "pages": 30000000,
+      "updates": 20000000
+     },
+     "month": "2026-12",
+     "wifi": 0
+    },
+    "2026-12",
+    100
+   ],
+   "expect": {
+    "level": "fine",
+    "limit": 100000000,
+    "used": 50000000
+   }
+  }
+ ],
+ "module_move": [
+  {
+   "a": [
+    "away",
+    "open",
+    0
+   ],
+   "expect": [
+    "coming",
+    null
+   ]
+  },
+  {
+   "a": [
+    "away",
+    "open",
+    2
+   ],
+   "expect": [
+    "coming",
+    null
+   ]
+  },
+  {
+   "a": [
+    "away",
+    "arrived",
+    0
+   ],
+   "expect": [
+    "away",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "away",
+    "arrived",
+    2
+   ],
+   "expect": [
+    "away",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "away",
+    "stopped",
+    0
+   ],
+   "expect": [
+    "away",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "away",
+    "stopped",
+    2
+   ],
+   "expect": [
+    "away",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "away",
+    "remove",
+    0
+   ],
+   "expect": [
+    "away",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "away",
+    "remove",
+    2
+   ],
+   "expect": [
+    "away",
+    "unsent"
+   ]
+  },
+  {
+   "a": [
+    "away",
+    "x",
+    0
+   ],
+   "expect": [
+    "away",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "away",
+    "x",
+    2
+   ],
+   "expect": [
+    "away",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "coming",
+    "open",
+    0
+   ],
+   "expect": [
+    "coming",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "coming",
+    "open",
+    2
+   ],
+   "expect": [
+    "coming",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "coming",
+    "arrived",
+    0
+   ],
+   "expect": [
+    "here",
+    null
+   ]
+  },
+  {
+   "a": [
+    "coming",
+    "arrived",
+    2
+   ],
+   "expect": [
+    "here",
+    null
+   ]
+  },
+  {
+   "a": [
+    "coming",
+    "stopped",
+    0
+   ],
+   "expect": [
+    "away",
+    null
+   ]
+  },
+  {
+   "a": [
+    "coming",
+    "stopped",
+    2
+   ],
+   "expect": [
+    "away",
+    null
+   ]
+  },
+  {
+   "a": [
+    "coming",
+    "remove",
+    0
+   ],
+   "expect": [
+    "coming",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "coming",
+    "remove",
+    2
+   ],
+   "expect": [
+    "coming",
+    "unsent"
+   ]
+  },
+  {
+   "a": [
+    "coming",
+    "x",
+    0
+   ],
+   "expect": [
+    "coming",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "coming",
+    "x",
+    2
+   ],
+   "expect": [
+    "coming",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "here",
+    "open",
+    0
+   ],
+   "expect": [
+    "here",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "here",
+    "open",
+    2
+   ],
+   "expect": [
+    "here",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "here",
+    "arrived",
+    0
+   ],
+   "expect": [
+    "here",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "here",
+    "arrived",
+    2
+   ],
+   "expect": [
+    "here",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "here",
+    "stopped",
+    0
+   ],
+   "expect": [
+    "here",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "here",
+    "stopped",
+    2
+   ],
+   "expect": [
+    "here",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "here",
+    "remove",
+    0
+   ],
+   "expect": [
+    "away",
+    null
+   ]
+  },
+  {
+   "a": [
+    "here",
+    "remove",
+    2
+   ],
+   "expect": [
+    "here",
+    "unsent"
+   ]
+  },
+  {
+   "a": [
+    "here",
+    "x",
+    0
+   ],
+   "expect": [
+    "here",
+    "state"
+   ]
+  },
+  {
+   "a": [
+    "here",
+    "x",
+    2
+   ],
+   "expect": [
+    "here",
+    "state"
+   ]
+  }
+ ],
  "version": 1
 }

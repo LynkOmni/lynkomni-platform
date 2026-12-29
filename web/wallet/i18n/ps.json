@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "زيات کړئ",
   "wl_again": "بیا پېرود وکړئ",
@@ -70,6 +70,7 @@
   "wl_s_milk": "شیدې",
   "wl_s_words": "له قهوې خوند واخلئ!",
   "wl_sample_gift": "د بېلګې ډالۍ",
+  "wl_say_from": "ووایه چې دا زما له خوا ده",
   "wl_scan": "یو شی سکن کړئ",
   "wl_self": "پخپله سکن او پیسې ورکړئ",
   "wl_self_why": "د پېرود پر مهال شیان سکن کړئ، په تلیفون پیسې ورکړئ او له صندوقه تېر شئ.",

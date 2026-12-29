@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Saqiy",
+  "or_e_both": "Manam pipas chayllataqa wakichinchu, arinchu. Iskaynin ukhumanta hukninta qichuy.",
+  "or_e_name": "{n} qillqakamalla sutita qillqay, mana huk llamkaypa kasqanta.",
+  "or_e_nothing": "Kay llamkay ruwananpaq huk imallatapas akllay.",
+  "or_from": "Kaymanta ruwasqa",
+  "or_intro": "Pichqamanta hukninmanta ruwasqayki. Aswan pisita ruwanman, manam hayka pachapas yallintaqa.",
+  "or_name": "Llamkaypa sutin",
+  "or_name_eg": "Turno umalliq",
+  "or_new": "Musuq llamkay",
+  "or_plan": "Max planwan, Enterprise rimanakuywan hamun.",
+  "or_remove": "Qichuy",
+  "or_save": "Waqaychay",
+  "or_title": "Kikiykipa llamkayniykikuna",
+  "or_used": "Kay llamkayniyuq runakuna: {n}. Ñawpaqta huk llamkayta quy."
+ }
+}

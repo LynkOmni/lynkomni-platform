@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "現在詢問",
   "pm_card_next": "接著手機或瀏覽器會詢問你。你可以隨時在權限中變更。",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "用於選擇聯絡人而不必輸入。",
   "pm_why_files": "用於附加你選擇的文件和圖片。",
   "pm_why_location": "用於顯示附近的內容、追蹤配送，並在你要求時分享行程。",
-  "pm_why_microphone": "用於錄製語音訊息、通話和語音搜尋。",
+  "pm_why_microphone": "用於通話和語音搜尋。",
   "pm_why_motion": "用於了解你如何轉動手機。",
   "pm_why_nfc": "用於感應卡片或手機來付款或報到。",
   "pm_why_not_allowed": "只有擁有者或經理能變更此項。",

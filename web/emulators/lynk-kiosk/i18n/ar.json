@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "شاركنا رأيك",
   "k_answer_sub": "استبيان",
@@ -13,6 +13,7 @@
   "k_camera": "الكاميرا تعمل",
   "k_choose": "اختر ما تحتاج إليه.",
   "k_home": "البدء من جديد",
+  "k_pay": "الدفع إلى مزود",
   "k_place": "مكان نموذجي",
   "k_reader": "قارئ البصمات موصول",
   "k_ticket": "أخذ تذكرة",

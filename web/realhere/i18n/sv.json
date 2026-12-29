@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Kontrollera något annat",
+  "rh_box": "Vad vill du kontrollera?",
+  "rh_code_mistyped": "Koden innehåller ett fel. Skriv den igen som den är tryckt.",
+  "rh_code_written_right": "Koden är rätt skriven. Sökningen öppnar snart.",
+  "rh_email_look_alike": "Adressen härmar LynkOmni. Svara inte.",
+  "rh_email_ours": "LynkOmni använder adressen, men en avsändare kan förfalskas. Leta efter ditt hemliga ord i mejlet.",
+  "rh_email_outside": "LynkOmni skriver inte från den här adressen.",
+  "rh_go": "Kontrollera",
+  "rh_how": "Håll koden mot läsaren, eller skriv det du vill kontrollera.",
+  "rh_link_look_alike": "Adressen härmar LynkOmni. Öppna den inte och skriv inget där.",
+  "rh_link_ours": "Adressen tillhör LynkOmni.",
+  "rh_link_outside": "Adressen tillhör inte LynkOmni. Öppna den bara om du litar på avsändaren.",
+  "rh_link_unsafe": "Det här är ingen säker webbadress. Öppna den inte.",
+  "rh_none": "Texten har ingen länk, e-postadress eller kod.",
+  "rh_none_how": "Kontrollera det och skriv igen, eller fråga personalen.",
+  "rh_private": "Inget av det du kontrollerar här sparas.",
+  "rh_r_not_passed": "Inte godkänt",
+  "rh_r_passed": "Godkänt",
+  "rh_r_please_check": "Behöver ses över",
+  "rh_r_waiting": "Väntar",
+  "rh_sub": "Länk, e-post eller LynkOmni-kod",
+  "rh_title": "Är det äkta?"
+ }
+}

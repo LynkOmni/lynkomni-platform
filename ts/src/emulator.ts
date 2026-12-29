@@ -9,7 +9,7 @@ import { buildFooter, mainFooterHtml, newsArt, shortFooterHtml } from "./footer.
 import type { UserState } from "./pos.js";
 import { FIRST_OPEN_WORD, PAGE_RETRY, PageWait } from "./placeholder.js";
 
-export interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; ui: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; em?: string[];
+export interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; ui: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; em?: string[]; hl?: Record<string, boolean | number>;
   ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; href?: string; state: "available" | "coming_soon" }[] }
 export interface LanguagePack { native: string; dir: "ltr" | "rtl"; texts: Record<string, string> }
 export interface Build { icons: Record<string, string>; statePictures: Record<string, Record<string, { svg: string; alt: string }>>; brand: { body: string; receipt: string; places: BrandPlaces; favicon?: { light: string; dark: string }; identity?: IdentityPictures }; pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };
@@ -64,6 +64,10 @@ export class Words {
     const en = this.en[k] ?? k, raw = this.isTest() ? pseudo(en) : this.packs[this.lang()]?.texts[k] ?? en;
     return raw.replace(/\{(\w+)\}/g, (m, v: string) => (v in vars ? String(vars[v]) : m));
   };
+  /** A word in another language the page carries (a letter in two languages); English where that language has not arrived yet. */
+  at = (lang: string, k: string, vars: Record<string, string | number> = {}): string => (this.packs[lang]?.texts[k] ?? this.en[k] ?? k).replace(/\{(\w+)\}/g, (m, v: string) => (v in vars ? String(vars[v]) : m));
+  /** Every language the page carries: its code, its own name and its direction. */
+  all = (): { code: string; name: string; dir: "ltr" | "rtl" }[] => Object.entries(this.packs).map(([code, p]) => ({ code, name: p.native, dir: p.dir }));
   /** <option>s for the language select: every pack in its own name, then the two test languages. */
   options(testLong: string, testRtl: string): string {
     return Object.entries(this.packs).map(([code, p]) => `<option value="${esc(code)}" lang="${esc(code)}" dir="${p.dir}">${esc(p.native)}</option>`).join("") + `<option value="xx">${esc(testLong)}</option><option value="xx-rtl">${esc(testRtl)}</option>`;
@@ -206,3 +210,7 @@ export function pageWaiting(w: PageWait, st: { online: boolean; firstOpen?: bool
   if (w.firstOpen !== !!st.firstOpen) w.setFirstOpen(!!st.firstOpen);
   w.apply(screen, { t, online: () => st.online, redraw, retryAct: PAGE_RETRY, retryClass: "ph-retry", ...(area ? { area } : {}) });
 }
+
+/** A short message's time is over: only the message goes. The page is never drawn again for it, so it never moves, nothing being typed
+ *  or scrolled is touched and no press is lost. */
+export const toastGone = (): void => { document.querySelectorAll('.toast[role="status"]').forEach((x) => x.remove()); };

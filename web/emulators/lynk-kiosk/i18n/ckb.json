@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "بۆچوونت بڵێ",
   "k_answer_sub": "ڕاپرسی",
@@ -13,6 +13,7 @@
   "k_camera": "کامێرا کار دەکات",
   "k_choose": "ئەوەی پێویستتە هەڵیبژێرە.",
   "k_home": "دەست پێ بکەرەوە",
+  "k_pay": "پارەدان بە دابینکەر",
   "k_place": "شوێنی نموونەیی",
   "k_reader": "خوێنەری پەنجەمۆر بەستراوە",
   "k_ticket": "بلیت وەربگرە",

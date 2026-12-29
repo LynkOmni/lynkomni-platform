@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "不显示我的名字",
   "fk_back": "返回我的想法",
@@ -59,6 +59,7 @@
   "fk_open_case": "开启支持工单",
   "fk_private_note": "只有 LynkOmni 员工能看到评分，绝不会向其他人展示。",
   "fk_public": "显示在想法看板上",
+  "fk_qr": "有改进的想法吗？请用手机扫描。",
   "fk_rate": "为此服务评分",
   "fk_rate_q": "{service}对你来说有多好？",
   "fk_rated": "感谢你的评分。",

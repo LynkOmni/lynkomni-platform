@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Tanpa nama saya",
   "fk_back": "Kembali ke ide saya",
@@ -59,6 +59,7 @@
   "fk_open_case": "Buka kasus dukungan",
   "fk_private_note": "Hanya staf LynkOmni yang melihat penilaian. Orang lain tidak pernah melihatnya.",
   "fk_public": "Tampilkan di papan ide",
+  "fk_qr": "Punya ide untuk memperbaiki ini? Pindai dengan ponsel Anda.",
   "fk_rate": "Nilai layanan ini",
   "fk_rate_q": "Seberapa bagus {service} bagi Anda?",
   "fk_rated": "Terima kasih atas penilaian Anda.",

@@ -29,8 +29,8 @@ export function spMove(from: SpTier, to: SpTier, now: Partial<Record<SpLimit, nu
   return { keeps_open: open, reads_all: true, over, look_kept_months: SUPPORT_PLANS.look.kept_months, features_off: Object.keys(SUPPORT_PLANS.features).filter((f) => spHas(from, f) && !spHas(to, f)).sort() };
 }
 
-export interface SpLook { brand: string; name: string; colour: string; welcome: Record<string, string>; footer: string[]; address: string; powered: boolean; assistant: string }
-export type SpBad = "name_empty" | "name_taken" | "colour" | "colour_plan" | "assistant_plan" | "powered_plan" | "address_plan" | "welcome_empty" | "footer_plan";
+export interface SpLook { brand: string; name: string; colour: string; welcome: Record<string, string>; footer: string[]; address: string; powered: boolean; assistant: string; /** The team's own name in messages ("Ama · Fresh Care"); empty: the name of the brand. */ team?: string }
+export type SpBad = "team_plan" | "name_empty" | "name_taken" | "colour" | "colour_plan" | "assistant_plan" | "powered_plan" | "address_plan" | "welcome_empty" | "footer_plan";
 const spWord = (s: string): string => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[01345$!|]/g, (c) => ({ "0": "o", "1": "l", "3": "e", "4": "a", "5": "s", $: "s", "!": "l", "|": "l" })[c]!).replace(/[^\p{L}\p{N}]/gu, "").replace(/i/g, "l");
 /** A name nobody may use as their own: LynkOmni's own names, look-alikes, and a name another business has proven is theirs. */
 export const spTaken = (name: string, proven: readonly string[]): boolean => { const n = spWord(name); return SUPPORT_PLANS.look.never_names.some((x) => n.includes(spWord(x))) || proven.some((x) => spWord(x) === n); };
@@ -40,6 +40,7 @@ export function spLook(tier: SpTier, x: SpLook, proven: readonly string[] = []):
   if (x.name.trim() === "") bad.push("name_empty"); else if (spTaken(x.name, proven)) bad.push("name_taken");
   const rgb = parseColour(x.colour); if (!rgb) bad.push("colour"); else if (!spHas(tier, "any_colour") && !ready.includes(x.colour.toUpperCase())) bad.push("colour_plan");
   if (x.assistant && !spHas(tier, "assistant_name")) bad.push("assistant_plan"); if (x.assistant && spTaken(x.assistant, proven)) bad.push("name_taken");
+  if (x.team && !spHas(tier, "own_team_name")) bad.push("team_plan"); if (x.team && spTaken(x.team, proven)) bad.push("name_taken");
   if (!x.powered && !spHas(tier, "remove_powered_by")) bad.push("powered_plan"); if (x.address && !spHas(tier, "own_address")) bad.push("address_plan");
   if (Object.values(x.welcome).some((w) => w.trim() === "")) bad.push("welcome_empty"); const max = spLimit(tier, "footer_links"); if (max !== null && x.footer.length > max) bad.push("footer_plan");
   const colours = rgb ? palette(x.colour) : null; return { bad: [...new Set(bad)], colours, moved: !!colours && colours.light.fill.toUpperCase() !== x.colour.toUpperCase() };

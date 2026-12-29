@@ -1,0 +1,54 @@
+/** A person's own file of search words and how often they are searched (Google Keyword Planner and other tools): CSV, tab-separated or
+ *  Excel. Read on the device, never sent. Lines above the table are skipped, the two columns are found by themselves and can be changed,
+ *  and every row is used, a repeat, or left out with its reason. Nothing is rounded or guessed. */
+import { readXlsx, splitCsv } from "./statements.js";
+import { qyFault, qyNorm } from "./querywords.js";
+import type { QyFault } from "./querywords.js";
+
+export interface QyTable { head: string[]; rows: { at: number; cells: string[] }[]; word: number; count: number; /** The column with what one click costs; -1 when there is none. */ price: number }
+export type QyFileWhy = QyFault | "number" | "two" | "repeat";
+export interface QyFileRead { rows: number; good: Map<string, number>; /** Cents, only for rows that hold a price. */ prices: Map<string, number>; out: { at: number; why: QyFileWhy }[] }
+const QF_MOST = 5_000_000;   // bytes; a bigger file is not a word list
+export const qfNumber = (s: string): number | null => { const x = s.trim().replace(/[\u00a0\u202f]/g, " "); if (!/^(\d+|\d{1,3}([ ,.'’]\d{3})+)$/.test(x)) return null; const n = Number(x.replace(/\D/g, "")); return Number.isSafeInteger(n) ? n : null; };
+
+/** A price as whole cents, with a point or a comma and an optional currency sign; null when it is no price. */
+export const qfPrice = (s: string): number | null => { const m = /^(?:[A-Z]{0,3}\p{Sc}|[A-Z]{3}\s)?\s?(\d{1,5})(?:[.,٫](\d{1,2}))?\s?(?:\p{Sc}|[A-Z]{3})?$/u.exec(s.trim().replace(/[\u00a0\u202f]/g, " ")); return m ? Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0")) : null; };
+
+/** The file as text or as an Excel sheet; null when it is neither. */
+export async function qyOpenFile(b: Uint8Array): Promise<string | string[][] | null> {
+  if (!b.length || b.length > QF_MOST) return null;
+  if (b[0] === 0x50 && b[1] === 0x4b) { try { return await readXlsx(b); } catch { return null; } }
+  if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder("utf-16le").decode(b);
+  if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder("utf-16be").decode(b);
+  return b.includes(0) ? null : new TextDecoder("utf-8").decode(b);
+}
+/** The table's lines with their numbers; what stands above the table is skipped. Null when no lines hold columns. */
+export function qyLines(from: string | string[][]): { at: number; cells: string[] }[] | null {
+  if (typeof from !== "string") { const wide = Math.max(0, ...from.slice(0, 20).map((r) => r.filter((c) => c.trim()).length)), start = from.findIndex((r) => r.filter((c) => c.trim()).length === wide); return wide > 1 ? from.map((cells, i) => ({ at: i + 1, cells })).slice(start).filter((r) => r.cells.some((c) => c.trim())) : null; }
+  const raw = from.replace(/\r\n?/g, "\n").split("\n").map((text, i) => ({ at: i + 1, text })).filter((l) => l.text.trim()), n = (s: string, c: string): number => s.split(c).length - 1;
+  const sep = ["\t", ";", ","].map((c) => ({ c, n: raw.filter((l) => n(l.text, c) > 0).length })).sort((a, b) => b.n - a.n)[0]; if (!sep?.n) return null;
+  const all = raw.map((l) => n(l.text, sep.c)), top = Math.max(...all.slice(0, 20)), start = all.indexOf(top), kept = raw.slice(start), cells = splitCsv(kept.map((l) => l.text).join("\n"));
+  return cells.length === kept.length ? kept.map((l, i) => ({ at: l.at, cells: cells[i]! })) : null;
+}
+/** Finds the table and its two columns; null when there is no table with words and whole numbers. */
+export function qyFindTable(from: string | string[][]): QyTable | null {
+  const lines = qyLines(from), first = lines?.[0]; if (!lines || !first || lines.length < 2) return null;
+  const headed = !first.cells.some((c) => qfNumber(c) !== null), rows = headed ? lines.slice(1) : lines, wide = first.cells.length, look = rows.slice(0, 500), col = (i: number): string[] => look.map((r) => (r.cells[i] ?? "").trim());
+  let word = -1, count = -1, price = -1, most = 0; const named: number[] = [], numbers: number[] = [];
+  for (let i = 0; i < wide; i++) { const c = col(i), full = c.filter(Boolean), nums = full.filter((x) => qfNumber(x) !== null).length, words = new Set(full.filter((x) => !/^\p{Sc}?\s?\d+(?:[.,]\d+)?\s?\p{Sc}?$/u.test(x) && qfNumber(x) === null && qyFault(x) === null)).size; if (/bid|cpc|price|cost/i.test(first.cells[i] ?? "") && full.some((x) => qfPrice(x) !== null)) { if (price < 0 || /high/i.test(first.cells[i] ?? "")) price = i; continue; } if (full.length && nums * 2 >= full.length) { numbers.push(i); if (/search|volume|demand/i.test(first.cells[i] ?? "")) named.push(i); } else if (words > most) { most = words; word = i; } }
+  count = named[0] ?? numbers[0] ?? -1; if (word < 0 || count < 0) return null;
+  return { head: first.cells.map((c, i) => (headed && c ? c : String(i + 1))), rows, word, count, price };
+}
+export function qyReadTable(t: QyTable): QyFileRead {
+  const good = new Map<string, number>(), prices = new Map<string, number>(), out: QyFileRead["out"] = [];
+  for (const r of t.rows) { const raw = r.cells[t.word] ?? "", f = qyFault(raw), n = qfNumber(r.cells[t.count] ?? ""); if (f) { out.push({ at: r.at, why: f }); continue; } if (n === null) { out.push({ at: r.at, why: "number" }); continue; } const k = qyNorm(raw), old = good.get(k); if (old === undefined) { good.set(k, n); const c = t.price < 0 ? null : qfPrice(r.cells[t.price] ?? ""); if (c) prices.set(k, c); } else out.push({ at: r.at, why: old === n ? "repeat" : "two" }); }
+  return { rows: t.rows.length, good, prices, out };
+}
+/** Saves one ready file on the person's device. A page shown inside a host that saves files for it hands the file to the host, where the
+ *  person still confirms; anywhere else it is the browser's own download. */
+export function qySaveFile(name: string, type: string, text: string): void {
+  if (typeof document === "undefined") return; const blob = new Blob([text], { type });
+  const plain = (): void => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30_000); };
+  const host = (globalThis as { claude?: { use?: (n: string) => Promise<unknown> } }).claude; if (!host?.use) { plain(); return; }
+  void host.use("downloads").then((d) => { const save = (d as { save?: (r: { filename: string; data: Blob }) => Promise<unknown> } | null)?.save; if (save) save({ filename: name, data: blob }).catch(() => undefined); else plain(); }, plain);
+}

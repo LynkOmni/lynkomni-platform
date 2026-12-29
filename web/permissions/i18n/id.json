@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Tanya sekarang",
   "pm_card_next": "Setelah itu ponsel atau browser Anda yang bertanya. Anda bisa mengubahnya kapan saja di Izin.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Untuk memilih kontak tanpa mengetiknya.",
   "pm_why_files": "Untuk melampirkan dokumen dan gambar pilihan Anda.",
   "pm_why_location": "Untuk menampilkan yang ada di dekat Anda, mengikuti pengiriman, dan membagikan perjalanan saat Anda minta.",
-  "pm_why_microphone": "Untuk merekam pesan suara, menelepon, dan mencari dengan suara.",
+  "pm_why_microphone": "Untuk menelepon dan mencari dengan suara.",
   "pm_why_motion": "Untuk mengikuti cara Anda memutar ponsel.",
   "pm_why_nfc": "Untuk menempelkan kartu atau ponsel guna membayar atau check-in.",
   "pm_why_not_allowed": "Hanya pemilik atau manajer yang mengubah ini.",

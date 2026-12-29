@@ -33,7 +33,7 @@ test("the test's secret travels only after the #, and the second device shows wh
   assert.match(vtSecondHtml({ ...ballot("choose", []), title: "Chair", read: [0, 1, 0] }, o), /Jean/); assert.doesNotMatch(vtSecondHtml({ ...ballot("choose", []), title: "Chair", read: null }, o), /Jean/);
 });
 test("the receipt and the badge never carry a choice, and a vote kept offline is never called done", () => {
-  const d = { title: "Chair", receipt: "abcdef0123456789", queued: false, copied: false, kept: false, again: true, check: "", signedIn: true }, h = vtDoneHtml(d, o); assert.match(h, /abcdef01 23456789/); assert.doesNotMatch(h, /Jean|Rose|Amina/);
+  const d = { title: "Chair", receipt: "abcdef0123456789", queued: false, kept: false, again: true, check: "", signedIn: true }, h = vtDoneHtml(d, o); assert.match(h, /abcdef01 23456789/); assert.doesNotMatch(h, /Jean|Rose|Amina/);
   const q = vtDoneHtml({ ...d, queued: true }, off); assert.doesNotMatch(q, /public list|abcdef01/); assert.match(q, /Saved on this device/); assert.doesNotMatch(vtDoneHtml({ ...d, signedIn: false }, o), /vt:keep/); assert.match(vtDoneHtml({ ...d, check: "9310" }, o), /9310/);
   const b = vtBadgeSvg("I voted", { bg: "#fff", ink: "#000" }, o.esc); assert.match(b, /I voted/); assert.doesNotMatch(b, /Jean|abcdef/);
 });

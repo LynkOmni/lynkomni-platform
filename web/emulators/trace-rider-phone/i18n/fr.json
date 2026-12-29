@@ -14,7 +14,7 @@
   "trr_delivered": "Livré",
   "trr_due": "Espèces à encaisser : {amount}",
   "trr_empty": "Aucun arrêt pour le moment.",
-  "trr_fail": "N'a pas pu être faite",
+  "trr_fail": "N'a pas pu être fait",
   "trr_hand": "Remettre le colis",
   "trr_hand_in": "Espèces à remettre au magasin : {amount}",
   "trr_held": "Ce colis est retenu par un rappel.",

@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Moment le plus chargé",
+  "oc_e_how": "Saisissez un nombre entier ou laissez la case vide.",
+  "oc_e_room": "Ce n'est pas un nombre entier de 1 à {n}.",
+  "oc_enough": "Nombre maximal 9 jours sur 10",
+  "oc_few": "Il n'y a pas encore assez de jours. Cette page se remplit seule avec les pointages et les visiteurs enregistrés.",
+  "oc_hour": "Heure",
+  "oc_l_busy": "Animé",
+  "oc_l_full": "Plein",
+  "oc_l_nearly": "Presque plein",
+  "oc_l_over": "Au-dessus de la limite",
+  "oc_l_quiet": "Calme",
+  "oc_now": "À l'intérieur maintenant",
+  "oc_of": "{n} sur {most}",
+  "oc_open": "Une personne qui ne pointe pas sa sortie compte pendant {h} heures au plus.",
+  "oc_over_hours": "Heures au-dessus de la limite",
+  "oc_room": "Nombre maximal de personnes en même temps",
+  "oc_room_help": "Laissez vide s'il n'y a pas de limite. La porte n'arrête jamais personne ; vous voyez seulement un avertissement ici.",
+  "oc_sample": "Chiffres d’exemple pour essayer la page. Vos propres données apparaissent ici dès que vous utilisez le service.",
+  "oc_title": "Niveau de remplissage du lieu",
+  "oc_top": "Nombre le plus élevé jusqu'ici",
+  "oc_total": "Seuls les totaux sont conservés ici, jamais qui était à l'intérieur.",
+  "oc_week": "Une semaine habituelle",
+  "oc_week_help": "Le nombre habituel de personnes au moment le plus chargé de chaque heure, sur les {n} dernières semaines. Une heure reste vide tant qu'il n'y a pas {d} jours comparables."
+ }
+}

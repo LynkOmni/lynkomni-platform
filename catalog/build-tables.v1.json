@@ -4272,6 +4272,47 @@
      "progress": {}
     }
    ]
+  },
+  {
+   "id": "130.4",
+   "update": "EYE UPDATE",
+   "blueprint_section": 130,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "EYE: The two icons, the one shared field with every improvement, and every built place: passwords, LynkAttend PIN and IDCN, LynkVCard details, amounts, gate passes, hand-over codes, what LynkOmni keeps about a person, partner keys and work app secrets; and the check that refuses anything else.",
+     "done": {
+      "5": "v0.461.0"
+     },
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "EYE: Balances and codes in the customer app and the Storefront, as their screens are built.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "EYE: Camera, recorder, gate, Wi-Fi and device passwords in LynkCCTV and LynkGate, and the wallet's balances.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "EYE: The same eye in the native apps, and the designer's sign-off of the two icons.",
+     "done": {},
+     "progress": {}
+    }
+   ]
   }
  ]
 }

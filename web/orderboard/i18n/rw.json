@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "rw",
+ "native": "Ikinyarwanda",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Ongera uhamagare",
+  "ob_cancel": "Hagarika komande",
+  "ob_collected": "Yafashwe",
+  "ob_look": "Nomero yawe iri ku nyemezabuguzi yawe",
+  "ob_mark_ready": "Yiteguye",
+  "ob_missed": "Baza kuri kontwari",
+  "ob_new": "Komande nshya",
+  "ob_not_ready": "Ntiritegurwa neza",
+  "ob_page": "{n} kuri {total}",
+  "ob_prep_none": "Nta komande itegereje",
+  "ob_preparing": "Iri gutegurwa",
+  "ob_ready": "Byiteguye gufatwa",
+  "ob_ready_none": "Nta kirategurwa neza",
+  "ob_say": "Komande {n} iriteguye. Ngwino uyifate.",
+  "ob_stale": "Iyi ekara ntijyanye n'igihe. Baza kuri kontwari.",
+  "ob_undo": "Subizaho",
+  "ob_wait": "Iminota hafi {n}"
+ }
+}

@@ -108,7 +108,7 @@ class MessageCare:
         a = s._take(i, "message")
         if a is None: return None
         ways = tuple(c for c in ("bell", "push", "email", "text") if c != "email" or s.db.execute("select 1 from wi_bounced where person=?", (a["person"],)).fetchone() is None)
-        r = s.p.notifier.notify(a["kind"], a["person"], a["about"], now, a["facts"], a["record"], a["lang"], a["country"], a["business"], a["consent"], s.p.notify_settings.prefs(a["person"], now), ways)
+        r = s.p.notice_care.notify(a["kind"], a["person"], a["about"], now, facts=a["facts"], record=a["record"], lang=a["lang"], country=a["country"], business=a["business"], consent=a["consent"], contacts=ways)   # the person's own choices first (NOTICE)
         return {"state": r["state"], "channels": r.get("channels", []), **({"reason": r["reason"]} if r.get("reason") else {})}
 
     # ---- emails that come back

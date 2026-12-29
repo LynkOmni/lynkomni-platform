@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Odgovoreno",
   "ch_assist_first": "LynkAssist odgovara prvi. Osoba je udaljena jedan dodir.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Supervizor",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Potvrđeno",
+  "ch_line_business_joined": "Razgovoru se pridružuje {name}",
   "ch_line_joined": "{name} iz LynkSupport se pridružio razgovoru",
   "ch_line_left": "{name} je napustio razgovor. LynkAssist se vratio.",
   "ch_line_passed": "{from} vas je prebacio kod {to} u timu {team}. {to} ima cijeli razgovor, pa ne morate ništa ponavljati.",

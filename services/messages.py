@@ -16,6 +16,7 @@ corrections) is services/message_desk.py, which sends only through this engine.
 SANDBOX: SandboxSender stands in for the email, text and push providers (provider ledger "sms_otp"); it never tracks opens."""
 import json, os, re, time, uuid
 from core.locale import in_quiet_hours
+from core import notice as NO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "messages.v1.json"), encoding="utf-8") as _f:
@@ -87,6 +88,7 @@ class Notifier:
         self.lines, self.seen_keys, self.backlog, self.sent_today, self.summary = {}, set(), {}, {}, {}
         self.outbox, self.away = {}, {}          # what went outside the app (the Messages page) and what a deputy handled
         self.on_state = None                      # the platform writes each message's state to the event store (tracking kind message_delivery)
+        self.hold, self.held = (lambda kind, business, country, now: False), []   # set by the platform: an ordinary message of a service switched off for work waits
         self.used_channels = {}                   # person -> {channel: last time they acted from it} (smart routing)
         self.rotas, self.stopped = {}, set()      # team -> rota; (person, business) that replied STOP
         self.inboxes = {}                         # (business, role) -> [nid of the inbox line]
@@ -106,7 +108,9 @@ class Notifier:
         return KINDS[kid]
 
     def notify(self, kid, person, event_id, now, facts=None, record=None, lang="en", country=None, business=None,
-               consent=False, prefs=None, contacts=("bell", "push", "email", "text"), online=True, role=None):
+               consent=False, prefs=None, contacts=("bell", "push", "email", "text"), online=True, role=None,
+               until=None, private=False):
+        """until: when the record itself is over (the hour of a booking); private: the record is private whatever its kind (a clinic)."""
         k = self.kind(kid)
         check_content(facts)
         key = (event_id, kid, person)
@@ -118,6 +122,10 @@ class Notifier:
         if k["basis"] == "opt_in" and (person, business) in self.stopped:
             return {"state": "refused", "reason": "stopped"}
         prefs = prefs or {}
+        if self.hold(k, business, country, now):              # its service is switched off for work: an ordinary message waits
+            self.held.append((until, dict(kid=kid, person=person, event_id=event_id, facts=facts, record=record, lang=lang, country=country, business=business,
+                                          consent=consent, prefs=prefs, contacts=contacts, online=online, role=role, until=until, private=private)))
+            return {"state": "queued", "reason": "maintenance"}
         if k["can_turn_off"] and (kid in prefs.get("muted", ()) or prefs.get("paused_optional")):
             return {"state": "suppressed", "reason": "muted"}
         if record and record in prefs.get("muted_records", ()) and k["can_turn_off"]:
@@ -128,16 +136,24 @@ class Notifier:
         if role == "owner" and dep and now < dep["until"] and k["area"] not in PERSONAL_AREAS:
             # the owner is away: business notices go to the deputy, within the deputy's own role; the owner sees a summary on return
             self.away.setdefault(person, []).append({"kind": kid, "event": event_id, "deputy": dep["person"], "at": now})
-            return self.notify(kid, dep["person"], event_id, now, facts, record, lang, country, business, consent, None, contacts, online, dep["role"])
+            return self.notify(kid, dep["person"], event_id, now, facts, record, lang, country, business, consent, None, contacts, online, dep["role"], until, private)
         line = self._line(k, person, event_id, now, record, business, role, facts)
         line["lang"] = lang                                   # repeats and follow-ups stay in the reader's language
         line["contacts"] = tuple(contacts)
         line["lock_screen"] = prefs.get("lock_screen", {}).get(kid, k["lock_screen"])
+        line["until"], line["show"] = until, NO.present(kid, "locked", line["lock_screen"], private=private)   # how a phone shows it (NOTICE)
         if not online:
             self.backlog.setdefault(person, []).append(line["nid"])
             self._state(line, "queued")
             return {"state": "queued", "nid": line["nid"]}
         return self._deliver(k, line, person, now, lang, country, prefs, contacts, business)
+
+    def release(self, now):
+        """After a switch opened: what waited goes out in order; what is over by now (a booking whose hour has passed) does not."""
+        rows, self.held = self.held, []
+        for until, x in rows:
+            if until is not None and until <= now: continue
+            self.seen_keys.discard((x["event_id"], x["kid"], x["person"])); self.notify(now=now, **x)
 
     def _line(self, k, person, event_id, now, record, business, role, facts):
         for l in self.lines.values() if k["group"] in ("update", "burst") else ():      # in-place updates and bursts reuse a line
@@ -334,7 +350,7 @@ class Notifier:
     # ---- read sync and the Messages page (MASTER UPDATE section 2)
     def changes(self, person, since):
         """What changed since a device last synced (read, seen, done, acknowledged), so every device shows the same bell."""
-        return [{k: l[k] for k in ("nid", "read", "seen", "acked", "done_by", "count", "at")} for l in self.lines.values()
+        return [{k: l[k] for k in ("nid", "read", "seen", "acked", "done_by", "count", "at", "cleared")} for l in self.lines.values()
                 if l["person"] == person and l["updated"] > since]
 
     def messages(self, person):
@@ -405,11 +421,30 @@ class Notifier:
                 out.append(("escalated", l["nid"], NEXT_ROLE[l["role"]]))
         return out
 
-    def reconnect(self, person):
-        """Deliver a backlog after being offline: only the newest line per record, so nobody is flooded."""
+    def reconnect(self, person, now=None):
+        """Deliver a backlog after being offline: only the newest line per record, so nobody is flooded, danger first. rings says
+        whether it is still worth a sound: what is over, read or done elsewhere only waits in the bell (NOTICE)."""
+        now = now or time.time()
         nids = self.backlog.pop(person, [])
         newest = {}
         for nid in nids:
             l = self.lines[nid]
-            newest[(l["kind"], l["record"] or nid)] = nid
-        return [self.lines[n] for n in dict.fromkeys(newest.values())]
+            if not l["cleared"]:
+                newest[(l["kind"], l["record"] or nid)] = nid
+        out = [self.lines[n] for n in dict.fromkeys(newest.values())]
+        for l in out:
+            l["rings"] = not (l["read"] or l["done_by"]) and NO.still_useful(l["kind"], l["at"], now, l.get("until"))
+        return sorted(out, key=lambda l: NO.ORDER.index(NO.family(l["kind"])))
+
+    def take_back(self, nid, now=None):
+        """No longer true (the order was cancelled, the queue closed): the line leaves every device of everyone it went to. A
+        real-life alert is never taken back this way; somebody says what was done."""
+        l = self.lines[nid]
+        if NO.family(l["kind"]) == "danger":
+            return {"state": "refused", "reason": "say_what_was_done"}
+        n = 0
+        for m in self.lines.values():
+            if m["kind"] == l["kind"] and set(m["events"]) & set(l["events"]) and not m["cleared"]:
+                m.update(cleared=True, updated=now or time.time())
+                n += 1
+        return {"state": "taken_back", "lines": n}

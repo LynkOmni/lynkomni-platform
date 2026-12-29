@@ -44,7 +44,7 @@ function brAis(text: string, t: number, good: BrHeard[], bad: BrBad[]): void {
   text.split(/\r\n|\n|\r/).forEach((raw, i) => {
     const line = raw.trim(), n = i + 1;
     if (!line) return;
-    const m = /^!([A-Z]{2}VD[MO]),(\d),(\d),(\d?),([AB12]?),([0-W`-w]*),([0-5])\*([0-9A-Fa-f]{2})$/.exec(line);
+    const m = /^!([A-Z]{2}VD[MO]),(\d),(\d),(\d?),([AB12]?),([0-9:;<=>?@A-W`a-w]*),([0-5])\*([0-9A-Fa-f]{2})$/.exec(line);
     if (!m) { bad.push({ line: n, why: "not_readable" }); return; }
     let total = 0;
     for (const c of line.slice(1).split("*")[0]!) total ^= c.charCodeAt(0);

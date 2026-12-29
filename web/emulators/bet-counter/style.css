@@ -31,6 +31,7 @@
 .bodd { min-block-size: var(--touch-target); padding: 4px 6px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; overflow-wrap: anywhere; }
 .bodd small { color: var(--text-secondary); font-size: 11px; } .bodd b { font-feature-settings: var(--font-feature-tabular); }
 .bodd[aria-pressed="true"] { background: var(--brand-primary); color: var(--on-brand); border-color: var(--brand-primary); } .bodd[aria-pressed="true"] small { color: var(--on-brand); }
+.bfield { display: flex; flex-direction: column; gap: 4px; font-weight: 600; } .bfield input { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
 .brows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .brows li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; }
 .brows li span:last-child { font-feature-settings: var(--font-feature-tabular); font-weight: 600; }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Fråga nu",
   "pm_card_next": "Din telefon eller webbläsare frågar dig sedan. Du kan ändra det när som helst under Behörigheter.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "För att välja en kontakt i stället för att skriva den.",
   "pm_why_files": "För att bifoga dokument och bilder du väljer.",
   "pm_why_location": "För att visa vad som finns nära dig, följa en leverans och dela din resa när du ber om det.",
-  "pm_why_microphone": "För att spela in röstmeddelanden, ringa och söka med rösten.",
+  "pm_why_microphone": "För att ringa och söka med rösten.",
   "pm_why_motion": "För att följa hur du vänder telefonen.",
   "pm_why_nfc": "För att blippa ett kort eller en telefon för att betala eller checka in.",
   "pm_why_not_allowed": "Bara ägaren eller en chef ändrar detta.",

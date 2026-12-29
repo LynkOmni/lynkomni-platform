@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "جواب دے دیا",
   "ch_assist_first": "پہلے LynkAssist جواب دیتا ہے۔ انسان صرف ایک ٹچ دور ہے۔",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · نگران",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "تصدیق شدہ",
+  "ch_line_business_joined": "{name} چیٹ میں شامل ہوئے",
   "ch_line_joined": "LynkSupport سے {name} چیٹ میں شامل ہو گئے",
   "ch_line_left": "{name} چیٹ سے چلے گئے۔ LynkAssist واپس آ گیا ہے۔",
   "ch_line_passed": "{from} نے آپ کو {team} میں {to} کے سپرد کیا ہے۔ {to} کے پاس پوری گفتگو ہے، اس لیے آپ کو کچھ بھی دہرانا نہیں پڑے گا۔",

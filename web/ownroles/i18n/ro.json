@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Anulează",
+  "or_e_both": "Nimeni nu pregătește și nu aprobă același lucru. Scoateți unul dintre cele două.",
+  "or_e_name": "Scrieți un nume de cel mult {n} litere pe care nu îl are alt rol.",
+  "or_e_nothing": "Alegeți cel puțin un lucru pe care îl poate face rolul.",
+  "or_from": "Creat pornind de la",
+  "or_intro": "Un rol creat pornind de la unul dintre cele cinci. Poate face mai puțin, niciodată mai mult.",
+  "or_name": "Numele rolului",
+  "or_name_eg": "Șef de tură",
+  "or_new": "Rol nou",
+  "or_plan": "Inclus în planul Max cu un acord Enterprise.",
+  "or_remove": "Elimină",
+  "or_save": "Salvează",
+  "or_title": "Rolurile dvs.",
+  "or_used": "Persoane cu acest rol: {n}. Dați-le mai întâi alt rol."
+ }
+}

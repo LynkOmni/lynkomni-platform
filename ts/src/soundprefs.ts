@@ -5,7 +5,7 @@
 import { keptValue, keepValue } from "./storage.js";
 
 export type Volume = "low" | "medium" | "high";
-export interface SoundPrefs { tones: boolean; vibration: boolean; volume: Volume; notification_sounds: boolean }
+export interface SoundPrefs { tones: boolean; vibration: boolean; volume: Volume; notification_sounds: boolean; /** counter mode: the ring when a chat waits at a shared counter; only the manager switches it off */ counter?: boolean }
 export const DEFAULT_PREFS: Readonly<SoundPrefs> = Object.freeze({ tones: true, vibration: true, volume: "medium", notification_sounds: true });
 /** Areas whose alerts always make a sound, whatever the person chose (the message register's locked areas). */
 export const NEVER_SILENCED: readonly string[] = ["security", "safety"];
@@ -14,7 +14,7 @@ let memory: SoundPrefs | null = null;   // where the browser keeps nothing, the 
 
 export function cleanPrefs(p: Partial<SoundPrefs> | null | undefined): SoundPrefs {
   const v = p?.volume;
-  return { tones: p?.tones !== false, vibration: p?.vibration !== false, volume: v === "low" || v === "high" ? v : "medium", notification_sounds: p?.notification_sounds !== false };
+  return { tones: p?.tones !== false, vibration: p?.vibration !== false, volume: v === "low" || v === "high" ? v : "medium", notification_sounds: p?.notification_sounds !== false, ...(p?.counter === false ? { counter: false } : {}) };
 }
 /** The person's choice, as remembered on this device (the account's copy in the real app). */
 export function loadPrefs(): SoundPrefs {

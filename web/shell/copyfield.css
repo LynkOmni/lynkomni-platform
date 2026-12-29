@@ -1,0 +1,25 @@
+/* COPY (owner 2026-12-29): the one copy icon inside a field, at its end, in the same family as the eye (eye.css). Every measure is logical,
+   so in right-to-left languages it stands at the left by itself. Never a square or any other background behind it. */
+.lo-copybox { display: flex; align-items: center; min-inline-size: 0; inline-size: 100%; box-sizing: border-box; min-block-size: 48px; margin-block: 8px; padding-inline-start: 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); }
+.lo-copybox > output { flex: 1 1 auto; min-inline-size: 0; padding-block: 8px; overflow-wrap: anywhere; font: inherit; font-variant-numeric: tabular-nums; }
+.lo-copybox.long { align-items: flex-start; }
+.lo-copybox.long > pre:is(pre, #lo-copy-strong) { flex: 1 1 auto; min-inline-size: 0; margin: 0; padding: 14px 0; border: 0; background: transparent; color: inherit; overflow: auto; max-block-size: 60vh; }
+.lo-copywrap { position: relative; flex: none; display: inline-grid; inline-size: 48px; block-size: 48px; vertical-align: middle; }
+button.lo-copy:is(.lo-copy, #lo-copy-strong), button.lo-copy:is(.lo-copy, #lo-copy-strong):is(:hover, :active, :focus, .on) { display: grid; place-items: center; inline-size: 48px; block-size: 48px; min-inline-size: 48px; min-block-size: 48px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); box-shadow: none; filter: none; transform: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+li:has(> .lo-copywrap) { display: flex; align-items: center; gap: 4px; }
+li:has(> .lo-copywrap) > :first-child { flex: 1 1 auto; min-inline-size: 0; }
+button.lo-copy:is(.lo-copy, #lo-copy-strong):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+.lo-copysay { position: absolute; inset-inline-end: 100%; inset-block-start: 50%; transform: translateY(-50%); inline-size: max-content; max-inline-size: 200px; padding: 4px 12px; border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-strong); font: 600 14px var(--font-body); pointer-events: none; z-index: 2; }
+.lo-copysay:empty { display: none; }
+.lo-copyold { position: fixed; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; opacity: 0; pointer-events: none; }
+.lo-copylines { display: grid; gap: 4px; margin-block: 8px; }
+.lo-copyhead, .lo-copyline { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
+.lo-copyline { grid-template-columns: minmax(0, 1fr); }
+.lo-copyline > span { color: var(--text-secondary); }
+.lo-copy-pic { inline-size: 26px; block-size: 26px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; pointer-events: none; }
+.lo-copy-pic .cp-back, .lo-copy-pic .cp-tick { stroke: var(--brand-ink); }
+.lo-copy-pic .cp-dot { fill: currentColor; stroke: none; transform-origin: 14.6px 14.6px; transition: transform .15s; }
+.lo-copy-pic .cp-tick { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .22s ease-out; }
+.lo-copy.on .cp-dot { transform: scale(0); }
+.lo-copy.on .cp-tick { stroke-dashoffset: 0; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .lo-copy-pic * { transition: none !important; } }
