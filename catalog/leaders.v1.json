@@ -9015,8 +9015,8 @@
      "id": "points_and_company",
      "leader": "Paying with points or gift cards, a company's bill, ordering before it is on sale",
      "lynkomni": "In the same step before paying",
-     "built": false,
-     "build_in": "14"
+     "built": true,
+     "where": "services/market_pay.py, services/market_ahead.py, ts/src/marketpayview.ts, marketaheadview.ts"
     },
     {
      "id": "buyers_and_sellers",
