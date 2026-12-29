@@ -128,7 +128,10 @@ class Platform(_Base):
         s.occupancy = Occupancy(s)                            # how full a place is, as totals only (build section 13)
         register_occupancy_13(s.flow, s)
         from people.queue import Queue
+        from people.queue_video import QueueVideo
+        from services.storefront_partners import SandboxLiveVideo
         s.queue = Queue(s.cloud, s, s.notifier, SandboxPeopleMessages())             # LynkQueue in full (build section 3B)
+        s.queue_video = QueueVideo(s, SandboxLiveVideo())      # being served by video (build section 8)
         from people.survey import Survey
         from services.people_partners import SandboxSurveyRewards, SandboxSurveyVoice
         s.survey = Survey(s.cloud, s, s.notifier, SandboxPeopleMessages(), SandboxSurveyVoice(), SandboxSurveyRewards())   # LynkSurvey in full (build section 3B)

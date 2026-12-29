@@ -1268,7 +1268,8 @@
    "name": "Live sessions and classes (Storefront)",
    "kind": "infrastructure",
    "used_by": [
-    "marketplace"
+    "marketplace",
+    "queue_video"
    ],
    "countries": "all",
    "status": "sandbox",
@@ -1276,6 +1277,7 @@
    "sandbox": "services.storefront_partners:SandboxLiveVideo",
    "needed_from_provider": [
     "video service agreement",
+    "rooms with recording switched off, that keep nothing once they are closed",
     "data location per country",
     "seat and bandwidth pricing",
     "sandbox and live API keys"
@@ -1290,7 +1292,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "Seat caps come from Storefront plans (services/billing.py). Questions go to the presenter only; never learner-to-learner chat. Never claim end-to-end encryption.",
+   "notes": "LynkQueue uses it for being served by video (people/queue_video.py): a room for two, never recorded. Seat caps come from Storefront plans (services/billing.py). Questions go to the presenter only; never learner-to-learner chat. Never claim end-to-end encryption.",
    "integrate": [
     "Sign the agreement and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",

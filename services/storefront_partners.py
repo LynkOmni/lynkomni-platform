@@ -36,6 +36,10 @@ class LiveVideo:
     def open_room(self, seller, seats):
         raise NotImplementedError
 
+    def close_room(self, room):
+        """Ends a room for everybody in it. Nothing of it is kept: no recording, no picture, no words."""
+        raise NotImplementedError
+
 
 @dataclass
 class SandboxLiveVideo(LiveVideo):
@@ -50,11 +54,16 @@ class SandboxLiveVideo(LiveVideo):
         return rid
 
     def join(self, room, person):
-        r = self.rooms[room]
+        r = self.rooms.get(room)
+        if r is None:
+            return {"ok": False, "reason": "ended"}
         if person not in r["joined"] and len(r["joined"]) >= r["seats"]:
             return {"ok": False, "reason": "room_full"}
         r["joined"].add(person)
         return {"ok": True}
+
+    def close_room(self, room):
+        self.rooms.pop(room, None)
 
     def ask(self, room, person, text):
         """A question reaches the presenter only (chat rule: no learner-to-learner chat)."""

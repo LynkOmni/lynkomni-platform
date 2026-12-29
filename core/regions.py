@@ -6,7 +6,7 @@ import pathlib
 SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "intelligence", "payments",
             "recovery", "paylinks", "loyalty", "marketplace", "financing", "protection", "chat", "ads", "vcard", "registration",
             "agent", "collection", "delivery", "movement", "vehicle_data", "monitoring", "transport_data", "satellite", "iot_sim",
-            "attendance", "queue", "survey", "people_messages", "survey_voice", "survey_rewards",
+            "attendance", "queue", "survey", "people_messages", "queue_video", "survey_voice", "survey_rewards",
             "voting", "vote_identity", "vote_seal", "vote_post", "vote_mirror", "files", "sign_identity", "sign_qualified", "file_scan", "booking", "exchange",
             "hr_checks", "tenant_screening", "exam_boards", "notary", "pensions", "deposit_protection", "rent_insurance", "property_listings",
             "job_listings", "employer_of_record", "employment_services",
@@ -83,7 +83,7 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
 # signed: "vote_identity" (national identity connectors), "vote_seal" (the trust-service seal on results) and "vote_post" (printing and
 # postal ballots) (services/vote_partners.py).
 # NEW UPDATE 4 (2026-11-11): "attendance" (LynkAttend), "queue" (LynkQueue) and "survey" (LynkSurvey) need no partner and are on
-# everywhere. Their partner parts are off until signed: "people_messages" (text and USSD), "survey_voice" (voice calls) and
+# everywhere. Their partner parts are off until signed: "people_messages" (text and USSD), "queue_video" (being served by video, people/queue_video.py), "survey_voice" (voice calls) and
 # "survey_rewards" (reward and panel payments) (services/people_partners.py).
 # NEW UPDATE 1 (2026-11-10), LOCATION UPDATE (2026-11-26): "movement" is the shared location core of LynkMotion, LynkTrace, LynkGuard and LynkSentry. It needs no partner (the phone is the
 # tracker, maps are LynkOmni's own), so it is on everywhere. Its partner parts are off until signed: "vehicle_data" (connected cars),
