@@ -3,7 +3,7 @@ name: lynkrian-chat
 on:
   workflow_dispatch:
   push:
-    branches: ["lynkomni-rian-**"]
+    branches: ["lynkomni-rian-**", lynkomni-africa-try]
     paths: [core/rian_chat.py, core/rian_digest.py, core/rian_explain.py, catalog/rian-explain.v1.json, tools/assist/explain_try.py, core/rian_trades.py, catalog/rian-chat.v1.json, services/rian_chat_runner.py, "tools/assist/chat_*", .github/workflows/lynkrian-chat.yml]
 permissions: {contents: read}
 concurrency: {group: "lynkrian-chat-${{ github.ref }}", cancel-in-progress: true}
@@ -37,7 +37,7 @@ jobs:
         run: python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-report.json
       - name: the harder questions, with something wrong or missing in them
         if: always()
-        run: python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-traps-report.json chat_traps.v1.json
+        run: python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-traps-report.json chat_traps.v1.json && python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-fresh-report.json chat_fresh.v1.json
       - name: twelve people at once through the server rules
         if: ${{ always() && matrix.model == 'gemma-4-e2b' }}
         run: python tools/assist/load_try.py 8080 12 2 250
