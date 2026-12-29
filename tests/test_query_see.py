@@ -39,6 +39,17 @@ class See(unittest.TestCase):
         self.assertEqual(self.go("view", role="viewer", **good), "not_allowed"); self.assertEqual(self.go("view", **good), "accepted"); self.assertEqual(self.go("view", **{**good, "set": {"fifind": "tart"}}), "accepted")
         self.assertEqual(self.s.views("m", S), [{"list": "words", "name": "Cakes", "set": {"fifind": "tart"}}]); self.assertEqual(self.go("view_out", list="places", name="Cakes"), "not_found"); self.assertEqual(self.go("view_out", list="words", name="Cakes"), "accepted"); self.assertEqual(self.s.views("m", S), [])
 
+    def test_what_newly_fits_a_kept_filter_is_told_once_a_week(self):
+        """By hand: first cake and tart; a week later tart and roll: one came (roll), one went (cake). In between nothing is compared."""
+        week = 7 * 86_400; at = lambda kind, now, role="owner", **d: self.q.keep.apply("m", "Ama", role, "phone", [{"seq": now * 10 + len(kind), "at": now, "kind": kind, "data": {"site": S, "list": "words", "name": "Cakes", **d}}], now)[0]; ok = lambda x: x["why"] or x["state"]; seen = lambda: self.s.views("m", S)[0].get("seen")
+        self.assertEqual(ok(at("view_tell", T, on=True, keys=[])), "not_found"); at("view", T + 1, set={"fifind": "a"}); self.assertEqual(ok(at("view_seen", T + 2, keys=[])), "not_found", "nobody asked to be told")
+        self.assertEqual(ok(at("view_tell", T + 3, "viewer", on=True, keys=[])), "not_allowed"); self.assertEqual(ok(at("view_tell", T + 4, on=True, keys=["x"] * 501)), "too_many"); self.assertEqual(ok(at("view_tell", T + 5, on=True, keys=[5])), "not_complete")
+        self.assertEqual(ok(at("view_tell", T + 6, on=True, keys=["tart", "cake", "cake"])), "accepted"); self.assertEqual((seen()["was"], seen()["came_n"], seen()["gone_n"]), ("", 0, 0))
+        self.assertEqual(ok(at("view_seen", T + 7, keys=["roll"])), "accepted"); self.assertEqual(seen()["was"], "", "a week has not passed")
+        at("view_seen", T + week + 8, keys=["tart", "roll"]); x = seen(); self.assertEqual((x["came"], x["gone"], x["came_n"], x["gone_n"]), (["roll"], ["cake"], 1, 1)); at("view_seen", T + week + 9, keys=[]); self.assertEqual(seen(), x, "a second device in the same week changes nothing")
+        at("view", T + week + 10, set={"fifind": "a"}); self.assertEqual(seen(), x); at("view", T + week + 11, set={"fifind": "b"}); self.assertIsNone(seen(), "other filters start anew")
+        at("view_tell", T + week + 12, on=True, keys=["a"]); at("view_tell", T + week + 13, on=False); self.assertIsNone(seen()); at("view_tell", T + week + 14, on=True, keys=["a"]); at("view_out", T + week + 15); self.assertEqual(self.q.db.execute("select count(*) from qy_view_seen").fetchone()[0], 0)
+
     def test_ways_are_totals_of_single_steps(self):
         self.q.db.execute("update qy_site set proven=1"); key = self.q.switch_on("m", S, "owner", T); origin = "https://bakery.example"
         def send(b): self.q.count(key, origin, "Mozilla/5.0", json.dumps(b).encode(), T)

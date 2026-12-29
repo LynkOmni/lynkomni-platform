@@ -21,7 +21,7 @@ SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
 
 
 class QuerySee:
-    TABLES = ("qy_view", "qy_bunch", "qy_apart", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
+    TABLES = ("qy_view", "qy_view_seen", "qy_bunch", "qy_apart", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
 
     def __init__(s, cloud, engines=None):
         s.q, s.db, s.engines = cloud, cloud.db, engines
@@ -29,6 +29,7 @@ class QuerySee:
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
         create table if not exists qy_bunch(owner text, site text, name text, begins text, primary key(owner, site, name));
         create table if not exists qy_view(owner text, site text, list text, name text, chosen text, primary key(owner, site, list, name)) without rowid;
+        create table if not exists qy_view_seen(owner text, site text, list text, name text, day text, was text, keys text, came text, gone text, came_n integer, gone_n integer, primary key(owner, site, list, name)) without rowid;
         create table if not exists qy_apart(owner text, site text, term text, primary key(owner, site, term));
         create table if not exists qy_writing(owner text, site text, word text, month text, page text, who text, done text, note text not null default '', primary key(owner, site, word));
         create table if not exists qy_tone(owner text, site text, word text, good integer, primary key(owner, site, word));
@@ -80,14 +81,44 @@ class QuerySee:
         R, site = Q.REG["views"], s.q.keep._own(owner, d["site"]); name = " ".join(d["name"].split()); ids, v = R["lists"].get(d["list"]), d["set"]
         if not ids or not name or len(name) > R["name_letters"] or not isinstance(v, dict) or not v or any(k not in ids or not isinstance(x, str) or not x.strip() or len(x) > R["value_letters"] for k, x in v.items()): raise Refused("not_complete")
         if s.db.execute("select count(*) from qy_view where owner=? and site=? and not (list=? and name=?)", (owner, site, d["list"], name)).fetchone()[0] >= R["most"]: raise Refused("plan_limit")
+        old = s.db.execute("select chosen from qy_view where owner=? and site=? and list=? and name=?", (owner, site, d["list"], name)).fetchone()
+        if old and json.loads(old[0]) != v: s._view_unseen(owner, site, d["list"], name)                           # other filters: what fitted before says nothing now
         s.db.execute("insert or replace into qy_view values(?,?,?,?,?)", (owner, site, d["list"], name, json.dumps(v))); return site
 
     def _view_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])
         if not s.db.execute("delete from qy_view where owner=? and site=? and list=? and name=?", (owner, site, d["list"], d["name"])).rowcount: raise Refused("not_found")
+        s._view_unseen(owner, site, d["list"], d["name"])
         return site
 
-    def views(s, owner, site): return [{"list": a, "name": b, "set": json.loads(c)} for a, b, c in s.db.execute("select list, name, chosen from qy_view where owner=? and site=? order by name, list", (owner, site))]
+    def _view_unseen(s, owner, site, l, name): s.db.execute("delete from qy_view_seen where owner=? and site=? and list=? and name=?", (owner, site, l, name))
+
+    def _view_tell(s, owner, d, at, now):
+        """Being told each week what newly fits a kept filter: a person switches it on or off. The first count is no news."""
+        site = s.q.keep._own(owner, d["site"])
+        if not isinstance(d["on"], bool): raise Refused("not_complete")
+        if not s.db.execute("select 1 from qy_view where owner=? and site=? and list=? and name=?", (owner, site, d["list"], d["name"])).fetchone(): raise Refused("not_found")
+        if not d["on"]: s._view_unseen(owner, site, d["list"], d["name"]); return site
+        keys = s._view_keys(d["keys"]); s.db.execute("insert or ignore into qy_view_seen values(?,?,?,?,?,'',?,'[]','[]',0,0)", (owner, site, d["list"], d["name"], _today(now), json.dumps(keys))); return site
+
+    def _view_keys(s, l):
+        T = Q.REG["views"]["told"]
+        if not isinstance(l, list) or any(not isinstance(x, str) or not x.strip() or len(x) > T["key_letters"] for x in l): raise Refused("not_complete")
+        if len(l) > T["keys"]: raise Refused("too_many")
+        return sorted(set(l))
+
+    def _view_seen(s, owner, d, at, now):
+        """What fits now, from the first device of the team that opens after a week. A second device in the same week changes nothing."""
+        T, site, today, key = Q.REG["views"]["told"], s.q.keep._own(owner, d["site"]), _today(now), (owner, d["site"], d["list"], d["name"]); keys = s._view_keys(d["keys"])
+        old = s.db.execute("select day, keys from qy_view_seen where owner=? and site=? and list=? and name=?", (owner, site, d["list"], d["name"])).fetchone()
+        if not old: raise Refused("not_found")
+        if (dt.date.fromisoformat(today) - dt.date.fromisoformat(old[0])).days < T["days"]: return site
+        had = json.loads(old[1]); came, gone = [x for x in keys if x not in set(had)], [x for x in had if x not in set(keys)]
+        s.db.execute("update qy_view_seen set day=?, was=?, keys=?, came=?, gone=?, came_n=?, gone_n=? where owner=? and site=? and list=? and name=?", (today, old[0], json.dumps(keys), json.dumps(came[:T["names"]]), json.dumps(gone[:T["names"]]), len(came), len(gone), owner, site, d["list"], d["name"])); return site
+
+    def views(s, owner, site):
+        seen = {(a, b): {"day": day, "was": was, "came": json.loads(c), "gone": json.loads(g), "came_n": cn, "gone_n": gn} for a, b, day, was, c, g, cn, gn in s.db.execute("select list, name, day, was, came, gone, came_n, gone_n from qy_view_seen where owner=? and site=?", (owner, site))}
+        return [{"list": a, "name": b, "set": json.loads(c), **({"seen": seen[(a, b)]} if (a, b) in seen else {})} for a, b, c in s.db.execute("select list, name, chosen from qy_view where owner=? and site=? order by name, list", (owner, site))]
 
     def _apart(s, owner, d, at, now):
         """A group of words hidden from the list, or brought back; the words themselves stay as they are."""
