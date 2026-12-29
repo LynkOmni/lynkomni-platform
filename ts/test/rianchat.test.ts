@@ -83,3 +83,20 @@ test("a chat is pinned, archived, kept, branched and taken along only by its own
     assert.deepEqual(plain(got), want, act + JSON.stringify(a)); assert.deepEqual([["", false], ["rent", false], ["", true]].map(([q, x]) => R.rhHistory(k, "ama", "max", "2026-12-29", q as string, x as boolean)), lists, act + JSON.stringify(a));
   }
 });
+const GO_REC = [{ name: "Kivu Paper", text: "Owes 230,000 RWF since 12 May." }];
+test("an answer that stopped goes on with what stands there kept, as the reference says", () => {
+  for (const [q, first, then, ok, asks, turns, again, late] of V.going) {
+    const c = R.rhNew("p", "ama", "2026-12-29"); R.rhSay(c, q, "2026-12-29", true); R.rhPart(c, q === "Rent?" ? "  the   rent\nof May " : ""); R.rhWrite(c, `${first} `, "records", GO_REC); R.rhStop(c);
+    assert.equal(R.rhGoOn(c), ok); assert.deepEqual(R.rhPrompt(c, "English", GO_REC, undefined, R.rhOwnWords({ length: "short", about: "I sell desks" }, { id: "", by: "", name: "", files: [], how: "Prices in RWF" })), asks);
+    R.rhWrite(c, then, "records", GO_REC); R.rhFinish(c, "records", "volt", "device", GO_REC); assert.deepEqual(JSON.parse(JSON.stringify(c.turns)), turns); assert.equal(R.rhGoOn(c), again); assert.equal(R.rhPart(c, "x"), late);
+  }
+});
+test("what to ask next, how to answer, and projects agree with the reference", () => {
+  for (const [a, usual, got] of V.nexts) { const c = structuredClone(V.next_talk); c.turns[1].text = a; assert.deepEqual(R.rhNext(c, 1, V.next_asks, new Set(usual)), got); }
+  for (const [n, x, got] of V.ways) assert.deepEqual(R.rhWay(n, x), got);
+  const projects = {}, chats = structuredClone(V.chats);
+  for (const [act, a, got, after, list] of V.projects) {
+    const is = act === "save" ? R.rhProjectSave(projects, a[0], a[1], a[2], a[3]) : act === "file" ? R.rhFile((projects as Record<string, never>)[a[0]]!, a[1], a[2]) : act === "put" ? R.rhProjectPut(chats[a[0]], projects, a[1], a[2]) : R.rhProjectDelete(projects, chats, a[0], a[1]);
+    assert.deepEqual(is, got, `${act} ${a}`); assert.deepEqual(projects, after); assert.deepEqual(R.rhHistory(chats, "ama", "max", "2026-12-25"), list);
+  }
+});

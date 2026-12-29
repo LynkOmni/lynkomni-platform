@@ -93,7 +93,7 @@ export class RianDemo {
   html(alone = false): string { return `${alone && this.view.screen === "chat" && (this.view.chat.turns.length || this.view.task) ? "" : `<p class="of-sample">${this.c.icon("ui-info")}<span>${esc(this.c.t("rn_sample"))}</span></p>`}<div class="rn-room">${this.view.html()}</div>`; }
   act(a: string): boolean {
     const top = roLog()?.scrollTop ?? 0, was = this.view.screen; if (!a.startsWith("rn:") || !this.view.act(a)) return false;
-    requestAnimationFrame(() => { if (/^rn:(send|task|tk:item|say|again|bigger|ai|open|pick|into|ask:wrong|ask:read|ask:into)\b/.test(a)) roToNewest(a.startsWith("rn:ask:")); else if (this.view.screen === was) roBack(top); }); return true;
+    requestAnimationFrame(() => { if (/^rn:(send|goon|task|tk:item|say|again|bigger|ai|open|pick|into|ask:wrong|ask:read|ask:into)\b/.test(a)) roToNewest(a.startsWith("rn:ask:")); else if (this.view.screen === was) roBack(top); }); return true;
   }
   /** True when the page should draw again. */
   input(name: string, value: string): boolean { return name.startsWith("rn:") && this.view.input(name, value); }
@@ -120,6 +120,19 @@ if (typeof document !== "undefined") {
   document.addEventListener("dragover", (e) => { if (e.dataTransfer?.types.includes("Files") && (e.target as Element | null)?.closest?.(".rn")) e.preventDefault(); });
   document.addEventListener("drop", (e) => { if (roTake(e.dataTransfer?.files, e.target)) e.preventDefault(); });
   document.addEventListener("paste", (e) => { if (roTake(e.clipboardData?.files, e.target)) e.preventDefault(); });
+  /* What is marked in an answer can be asked about: the button shows only while something is marked. A tap that takes the mark away still counts. */
+  let gone = 0; document.addEventListener("selectionchange", () => {
+    const sel = document.getSelection(), at = sel?.anchorNode?.parentElement?.closest?.(".rn-col, .rn-me"), v = roView, talk = at?.closest(".rn-talk"), text = sel && !sel.isCollapsed && talk && at!.closest(".rn-talk") === sel.focusNode?.parentElement?.closest(".rn-talk") ? sel.toString() : "";
+    clearTimeout(gone); if (text.trim() && v) { v.picked = text; talk!.setAttribute("data-picked", ""); } else gone = setTimeout(() => { document.querySelector(".rn-talk")?.removeAttribute("data-picked"); if (v) v.picked = ""; }, 400) as unknown as number;
+  });
+  document.addEventListener("keydown", (e) => {
+    const room = document.querySelector<HTMLElement>(".rn-room"), v = roView, box = document.getElementById("rn-text") as HTMLTextAreaElement | null, cmd = e.ctrlKey || e.metaKey; if (!room?.offsetParent || !v || e.isComposing) return;
+    const last = v.chat.turns.length - 1, press = (a: string): void => { const b = room.querySelector<HTMLElement>(`[data-act="${a}"]`); if (b?.offsetParent) b.click(); }, act = cmd && !e.shiftKey && e.key === "/" ? () => { if (v.screen !== "use") { v.act("rn:go:use"); requestAnimationFrame(() => document.querySelector(".rn-keys")?.scrollIntoView({ block: "center" })); } else v.act("rn:go:chat"); }
+      : cmd && !e.shiftKey && e.key.toLowerCase() === "k" ? () => { if (!document.getElementById("rn-search-side")?.offsetParent) v.act("rn:go:history"); requestAnimationFrame(() => [...document.querySelectorAll<HTMLElement>("#rn-search, #rn-search-side")].find((x) => x.offsetParent)?.focus()); }
+      : cmd && e.shiftKey && e.key.toLowerCase() === "o" ? () => v.act("rn:new") : cmd && e.shiftKey && e.code === "Semicolon" ? () => press(`rn:copy:${last}`) : e.shiftKey && e.key === "Escape" ? () => { v.act("rn:go:chat"); requestAnimationFrame(() => document.getElementById("rn-text")?.focus()); }
+      : e.key === "Escape" && v.screen === "chat" && room.querySelector('[data-act="rn:stop"]') ? () => press("rn:stop") : e.key === "ArrowUp" && box && document.activeElement === box && !box.value && last > 0 && v.changing === null ? () => { v.act(`rn:change:${last - 1}`); requestAnimationFrame(() => { const b = document.getElementById("rn-text") as HTMLTextAreaElement | null; b?.focus(); b?.setSelectionRange(b.value.length, b.value.length); }); } : null;
+    if (act) { e.preventDefault(); e.stopPropagation(); act(); }   // first of all, so the page's own keys do not open something as well
+  }, true);
   document.addEventListener("scroll", (e) => { const l = e.target as HTMLElement; if (l.id === "rn-log") l.parentElement?.toggleAttribute("data-up", l.scrollHeight - l.scrollTop - l.clientHeight > 160); }, { capture: true, passive: true });   // the way back to the newest answer shows only when it is out of sight
 }
 function roFile(got: (name: string, file: RfResult) => void): void {
@@ -144,7 +157,7 @@ function roNear(): boolean { const foot = document.querySelector(".rn-room .rn-f
 function roToNewest(foot = false): void { const last = roLast(), log = document.querySelector<HTMLElement>(".rn-body .rn-log"); last?.scrollIntoView({ block: !foot && log && last.offsetHeight > log.clientHeight - 24 ? "start" : "end" }); }
 /** On a computer Enter sends, and Shift with Enter starts a new line; on a phone or tablet Enter starts a new line and the button sends. */
 /* A tap on a button beside the box leaves the cursor in the box: the keyboard stays, and the button does not move away under the finger. */
-if (typeof document !== "undefined") document.addEventListener("mousedown", (e) => { if ((e.target as Element | null)?.closest?.(".rn-foot button")) e.preventDefault(); });
+if (typeof document !== "undefined") document.addEventListener("mousedown", (e) => { if ((e.target as Element | null)?.closest?.(".rn-foot button, .rn-quote")) e.preventDefault(); });
 if (typeof document !== "undefined") document.addEventListener("keydown", (e) => {
   const box = e.target as HTMLElement | null; if (e.key !== "Enter" || e.shiftKey || e.isComposing || box?.id !== "rn-text" || !matchMedia("(pointer: fine)").matches) return;
   const go = box.closest(".rn-foot")?.querySelector<HTMLButtonElement>('[data-act="rn:send"]'); if (go) { e.preventDefault(); if (!go.disabled) go.click(); }

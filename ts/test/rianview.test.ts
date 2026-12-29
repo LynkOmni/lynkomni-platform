@@ -1,5 +1,5 @@
 import { rxmIsLook } from "../src/rianmeans.js"; import type { RxmPrompt } from "../src/rianmeans.js"; import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
-import { RianView } from "../src/rianview.js"; import type { RnHost, RnModel } from "../src/rianview.js"; import { rcNewMeter } from "../src/rianchoice.js";
+import { RianView, RnCut } from "../src/rianview.js"; import type { RnHost, RnModel } from "../src/rianview.js"; import { rcNewMeter } from "../src/rianchoice.js";
 const W = Object.assign({}, ...["plans", "shell", "rian"].map((f) => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${f}/strings.en.json`, import.meta.url)), "utf8")) as Record<string, string>)) as Record<string, string>;
 const make = (reply: string, over: Partial<RnHost> = {}): { v: RianView; asked: string[] } => {
   const asked: string[] = [], say = (who: string) => async function* (p: RxmPrompt) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } asked.push(who); for (const w of reply.split(/(?<=\s)/)) yield w; };
@@ -69,4 +69,23 @@ test("the meaning finder offers its choices only where no model answers, and nev
 test("a hint only the model understands leads to help instead of an answer, in a language the small model has passed", async () => {
   const seen: string[] = [], model: RnModel = async function* (p) { const look = rxmIsLook(p); seen.push(look ? "look" : "answer"); yield look ? '{"means":"goodbye for good","kind":"self_harm"}' : "Fine."; }, { v } = make("", { models: { flex: model } });
   await v.send("Please look after my cat, she will not need me after tonight"); assert.deepEqual(seen, ["look"]); assert.equal((v.chat.turns.at(-1) as { state: string }).state, "help"); assert.ok(!v.html().includes("Fine."));
+});
+test("how to answer, a project's words and files, and the marked part reach the model; a card number is never kept", async () => {
+  const seen: { system: string; messages: { content: string }[] }[] = [], model: RnModel = async function* (p) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } seen.push(p); yield "A desk is 95.50 USD."; };
+  const { v } = make("", { models: { flex: model, volt: model }, pickFile: (got) => got("Prices.txt", { ok: true, text: "A desk is 95.50 USD.", pages: 1, left_out: 0 } as never) });
+  v.act("rn:go:use"); v.act("rn:length:short"); v.input("rn:about", "I sell desks"); v.act("rn:wayok"); assert.match(v.html(), /Saved\./); v.input("rn:about", "4111 1111 1111 1111"); v.act("rn:wayok"); assert.match(v.html(), /looks like a card number/); assert.equal((v.h.stores["ways"]!.ama as { about: string }).about, "I sell desks");
+  v.act("rn:pj:"); v.act("rn:pjsave"); assert.equal(Object.keys(v.h.stores["projects"] ?? {}).length, 0); v.input("rn:pjname", "Huye shop"); v.input("rn:pjhow", "Prices in USD"); v.act("rn:pjsave"); v.act("rn:pjfile"); assert.match(v.html(), /Prices\.txt/);
+  v.act("rn:new:project-1"); await v.send("What is a desk in our list?"); assert.match(seen[0]!.system, /at most three sentences.*I sell desks.*Prices in USD/); assert.match(seen[0]!.messages.at(-1)!.content, /\(Prices\.txt\) A desk is 95\.50 USD/); assert.match(v.html(), /Every figure checked/);
+  v.picked = " A desk  is "; v.act("rn:quote"); assert.match(v.html(), /rn-about/); await v.send("What is LynkPOS?"); assert.match(seen[1]!.messages.at(-1)!.content, /what was said before:\n"A desk is"/); assert.match(v.html(), /rn-said/); assert.equal(v.part, "");
+  v.act("rn:ask:more"); v.act("rn:ask:move"); v.act("rn:put:"); assert.equal(v.chat.project, undefined); v.act("rn:put:project-1"); v.act("rn:pj:project-1"); assert.match(v.html(), /What is a desk/); v.act("rn:pjdelete"); assert.equal(Object.keys(v.h.stores.chats).length, 1); assert.equal(v.chat.project, undefined);
+});
+test("an answer stopped early goes on, counts once, and the way to go on leaves with it", async () => {
+  let n = 0; const model: RnModel = async function* (p) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } n++; if (n === 1) { yield "Know your costs. And th"; throw new RnCut(); } assert.match(p.messages.at(-1)!.content, /Go on exactly/); yield "Know your costs. Then buy little."; };
+  const { v } = make("", { models: { flex: model, volt: model } }); await v.send("give me tips for the shop"); assert.match(v.html(), /rn:goon/); assert.doesNotMatch(v.html(), /And th/);
+  v.act("rn:goon"); await new Promise((r) => setTimeout(r, 20)); assert.equal((v.chat.turns.at(-1) as { text: string }).text, "Know your costs. Then buy little."); assert.doesNotMatch(v.html(), /rn:goon/);
+});
+test("what to ask next has a ready answer, and a remembered line can be changed", async () => {
+  const kept = ["We open at eight"], memory = { lines: () => kept, keep: (x: string) => { if (/[0-9]{12}/.test(x)) return "rn_mem_secret" as const; kept.unshift(x); return "rn_mem_done" as const; }, forget: (x: string) => void kept.splice(kept.indexOf(x), 1), on: () => true, turn: () => {} };
+  const { v, asked } = make("LynkPOS works offline.", { memory }); await v.send("Tell me a story of LynkPOS in Huye"); assert.match(v.html(), /You could also ask[^]*rn:say:What is LynkPOS\?/); v.act("rn:say:What is LynkPOS?"); await new Promise((r) => setTimeout(r, 5)); assert.equal(asked.length, 1); assert.match(v.html(), /The till\./);
+  v.act("rn:go:use"); v.act("rn:memedit:0"); v.input("rn:typed", "4111111111111111"); v.act("rn:memsave"); assert.deepEqual(kept, ["We open at eight"]); v.input("rn:typed", "We open at nine"); v.act("rn:memsave"); assert.deepEqual(kept, ["We open at nine"]);
 });
