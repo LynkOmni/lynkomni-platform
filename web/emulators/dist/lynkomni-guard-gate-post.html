@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yAVOmsVkK9/EyH/OzaxQVUhlapzGAzPSiqaywo6DNfQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-/hg+KSfFeNttdePz+aoQuirBg/RUplEesf0l1n8ZuvI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGuard Gate Post on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet in the gatehouse with LynkGuard: sign in with your own PIN, see which vehicles are expected to leave, check the driver and the seal against the pass, let the vehicle out or hold it, and ask a manager with their own PIN when something differs. The person at the gate decides; LynkOmni never opens or closes a barrier by itself.">
@@ -5561,6 +5561,7 @@ function rzWords(text) {
     }
     return out;
 }
+const RZ_SYLLABLE = /[\uac00-\ud7a3\u1200-\u135f]/;
 function rzMarks(text) {
     const out = new Map();
     for (const w of rzWords(text)) {
@@ -5570,6 +5571,14 @@ function rzMarks(text) {
             const k = edge.slice(i, i + 3).join("");
             if (!out.has(k))
                 out.set(k, 1);
+        }
+        if (RZ_SYLLABLE.test(w)) { // a letter that is a whole syllable: pieces of two, whatever its vowel in Amharic
+            const bare = edge.map((c) => { const n = c.codePointAt(0); return n >= 0x1200 && n <= 0x135f ? String.fromCodePoint(n & ~7) : c; });
+            for (let i = 0; i + 1 < bare.length; i++) {
+                const k = "~" + bare[i] + bare[i + 1];
+                if (!out.has(k))
+                    out.set(k, 1);
+            }
         }
     }
     return out;

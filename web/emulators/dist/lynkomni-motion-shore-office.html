@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lYtoNKE6fZA1VJudqKwUOHOJQdnwSx35OHdVith5i8k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-YF4NEJe5MqnRw0T+uPqfHOj6xCPEomvjSJxxGNZ43ZU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Sea Shore Office on LynkPC</title>
 <meta name="description" content="Interactive emulator of the computer in the shore office with LynkMotion Sea: sign in with your own PIN and see every boat, the ones that need you first. A boat that is late, silent, off its route or has someone overboard comes to the top with what to do next. Set a new time with a reason, see the crew's certificates and rest, and read or print each voyage's report. LynkOmni never calls a rescue service by itself: it says when you must call.">
@@ -5856,6 +5856,7 @@ function rzWords(text) {
     }
     return out;
 }
+const RZ_SYLLABLE = /[\uac00-\ud7a3\u1200-\u135f]/;
 function rzMarks(text) {
     const out = new Map();
     for (const w of rzWords(text)) {
@@ -5865,6 +5866,14 @@ function rzMarks(text) {
             const k = edge.slice(i, i + 3).join("");
             if (!out.has(k))
                 out.set(k, 1);
+        }
+        if (RZ_SYLLABLE.test(w)) { // a letter that is a whole syllable: pieces of two, whatever its vowel in Amharic
+            const bare = edge.map((c) => { const n = c.codePointAt(0); return n >= 0x1200 && n <= 0x135f ? String.fromCodePoint(n & ~7) : c; });
+            for (let i = 0; i + 1 < bare.length; i++) {
+                const k = "~" + bare[i] + bare[i + 1];
+                if (!out.has(k))
+                    out.set(k, 1);
+            }
         }
     }
     return out;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-mM78HHG+fFx9+bqXYwHNxtLGXlQvV2owLVQFbmaEVfE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QNvWGihlxX145KRLcQKxDEAoD9kXRmheU3qnpVmEJ3U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Map on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkMotion map on a tablet: sign in with your own PIN and see where your vehicles and your workers on shift are, replay a trip, and see who came into or left a zone. Each person sees only what their role allows, and every look at a position is written down.">
@@ -5311,6 +5311,7 @@ function rzWords(text) {
     }
     return out;
 }
+const RZ_SYLLABLE = /[\uac00-\ud7a3\u1200-\u135f]/;
 function rzMarks(text) {
     const out = new Map();
     for (const w of rzWords(text)) {
@@ -5320,6 +5321,14 @@ function rzMarks(text) {
             const k = edge.slice(i, i + 3).join("");
             if (!out.has(k))
                 out.set(k, 1);
+        }
+        if (RZ_SYLLABLE.test(w)) { // a letter that is a whole syllable: pieces of two, whatever its vowel in Amharic
+            const bare = edge.map((c) => { const n = c.codePointAt(0); return n >= 0x1200 && n <= 0x135f ? String.fromCodePoint(n & ~7) : c; });
+            for (let i = 0; i + 1 < bare.length; i++) {
+                const k = "~" + bare[i] + bare[i + 1];
+                if (!out.has(k))
+                    out.set(k, 1);
+            }
         }
     }
     return out;

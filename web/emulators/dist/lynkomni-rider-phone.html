@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-hf4mnzurpF5Lkg8JiIeFGsBjQBsaX1+MNnLlm9ugSEU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-sgwcV8zKth6gM6DsO5RBoKongdpDo7QyNFacwwlcUqk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Rider App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the staff phone an own rider uses (N8): the deliveries assigned to them, pickup at the shop, the customer's code or a photo of the parcel at the door, all offline with the code and sent when a link exists.">
@@ -5399,6 +5399,7 @@ function rzWords(text) {
     }
     return out;
 }
+const RZ_SYLLABLE = /[\uac00-\ud7a3\u1200-\u135f]/;
 function rzMarks(text) {
     const out = new Map();
     for (const w of rzWords(text)) {
@@ -5408,6 +5409,14 @@ function rzMarks(text) {
             const k = edge.slice(i, i + 3).join("");
             if (!out.has(k))
                 out.set(k, 1);
+        }
+        if (RZ_SYLLABLE.test(w)) { // a letter that is a whole syllable: pieces of two, whatever its vowel in Amharic
+            const bare = edge.map((c) => { const n = c.codePointAt(0); return n >= 0x1200 && n <= 0x135f ? String.fromCodePoint(n & ~7) : c; });
+            for (let i = 0; i + 1 < bare.length; i++) {
+                const k = "~" + bare[i] + bare[i + 1];
+                if (!out.has(k))
+                    out.set(k, 1);
+            }
         }
     }
     return out;

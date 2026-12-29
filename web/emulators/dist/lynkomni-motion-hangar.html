@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-60KC7M5Ks7gWT0JUZRXdi8CfrPw7YxwP9iuPrfQDKU0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MdkpsZu/0yJB5nekhf0Uaak02IkaoHeoeCArTQucDdQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Air Hangar on LynkTab</title>
 <meta name="description" content="Interactive emulator of the hangar tablet with LynkMotion Air: sign in with your own PIN, see which aircraft must stay on the ground, report a fault, write the repair, let a second person check it or send it back, sign inspections and see the hours of every aircraft. It works with no connection. It is advisory: the maintenance manual and the law decide.">
@@ -5564,6 +5564,7 @@ function rzWords(text) {
     }
     return out;
 }
+const RZ_SYLLABLE = /[\uac00-\ud7a3\u1200-\u135f]/;
 function rzMarks(text) {
     const out = new Map();
     for (const w of rzWords(text)) {
@@ -5573,6 +5574,14 @@ function rzMarks(text) {
             const k = edge.slice(i, i + 3).join("");
             if (!out.has(k))
                 out.set(k, 1);
+        }
+        if (RZ_SYLLABLE.test(w)) { // a letter that is a whole syllable: pieces of two, whatever its vowel in Amharic
+            const bare = edge.map((c) => { const n = c.codePointAt(0); return n >= 0x1200 && n <= 0x135f ? String.fromCodePoint(n & ~7) : c; });
+            for (let i = 0; i + 1 < bare.length; i++) {
+                const k = "~" + bare[i] + bare[i + 1];
+                if (!out.has(k))
+                    out.set(k, 1);
+            }
         }
     }
     return out;
