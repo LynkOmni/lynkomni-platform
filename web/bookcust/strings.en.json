@@ -1240,5 +1240,11 @@
  "bc_who_miss_names": "The other names are still missing. Add them before you travel.",
  "bc_who_none": "Not added yet",
  "bc_who_end": "Number ending in {n}",
- "bc_who_plus": "And {n} more"
+ "bc_who_plus": "And {n} more",
+ "bc_who_name": "Name",
+ "bc_who_fill": "Fill it in.",
+ "bc_who_t_arrive": "Arrival",
+ "bc_who_t_occasion": "Occasion",
+ "bc_who_t_what": "Purpose",
+ "bc_who_t_note": "Note"
 }

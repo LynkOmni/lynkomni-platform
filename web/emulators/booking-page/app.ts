@@ -3,7 +3,7 @@
  *  shared pay focus frame (ts/src/personframe.ts payHtml) and counts only on the provider's answer, which the cloud writes; the sandbox
  *  provider here answers after a moment. A ticket's code is on this device only and never in an event. */
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
-import { countryNamer, phoneFieldHtml, wireFields } from "../../../ts/src/fields.js";
+import { countryNamer, phoneDisplay, phoneFieldHtml, wireFields } from "../../../ts/src/fields.js";
 import type { FieldCtx } from "../../../ts/src/fields.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import { sha256, shaHex, shaUtf8 } from "../../../ts/src/sha256.js";
@@ -243,7 +243,7 @@ function moreBack(id: string, n: number): void { const V = more(); window.setTim
 export const WHO_WORDS = ["bo_why_name", "bo_why_time", "fd_type_again"] as const;
 let WD: WhoPart | null = null; /** Details that wait for the booking the next step makes; `was` is what was open before it. */ let WD_FOR: { x: { need: WdNeed; set: WhoPart["S"] }; was: string } | null = null, WD_GO = "";
 const who = (): WhoPart | null => (WD ??= lateReady() ? late<typeof wdOpenPart>("wdOpenPart")({ look, today: () => bkDate(now(), C.pack().tz), online: () => S.online, countries: lands, phone: (id, label, digits, tried) => phoneFieldHtml(fieldCtx(), { id, label, country: S.country, digits, submitted: tried }), email: (id, label, text, tried) => emailFieldHtml({ t }, { id, label, text, submitted: tried }),
-  account: () => ({ given: "Maria", family: "Silva", born: "1991-04-18", tel: (DATA.packs as unknown as FieldCtx["packs"])[S.country]?.ph?.mobile.sample ?? "", mail: "maria.silva@example.com" }) }) : null);
+  tel: (d) => phoneDisplay(fieldCtx(), S.country, d), account: () => ({ given: "Maria", family: "Silva", born: "1991-04-18", tel: (DATA.packs as unknown as FieldCtx["packs"])[S.country]?.ph?.mobile.sample ?? "", mail: "maria.silva@example.com" }) }) : null);
 /** The booking that is open or being paid now. */
 const openBooking = (): string => (P.step ? P.ride || P.car || P.cab || P.more || P.booking : RIDING && RV ? (RV.S.at === "way" ? RV.S.way : RV.S.at === "order" ? RV.S.order : "") : GOING && XV ? (XV.S.at === "trip" ? XV.S.id : "") : RENTING && CV ? (CV.S.at === "rental" ? CV.S.rental : "") : MORE && MV ? (MV.part().S.at === "order" ? MV.part().S.id : "") : B.place.at === "ticket" ? B.place.id : "");
 /** What a step needs to know before it books; null: it books nothing, or everything is known. */
@@ -658,9 +658,9 @@ function sampleWho(k: string): void {
   if (k.startsWith("details_stay")) { act(`bc:item:lakeview~${day}`); act("bc:pay"); if (k === "details_stay_say") { put("p.0.given", "Maria"); act("wd:go"); } if (k === "details_stay_mine") { act("wd:mine"); put("arrive", "18-20"); put("note", t("bc_who_note_eg")); act("wd:go"); act("pay:close"); } return; }
   if (["details_ride", "details_border", "details_border_mine", "details_boat", "details_group"].includes(k)) {
     const V = rides(); if (!V) return; V.start(k === "details_boat" ? "ferry" : k === "details_group" ? "train" : "bus"); RIDING = true; Object.assign(V.S, { day, adults: k === "details_group" ? 12 : k === "details_border_mine" ? 1 : 2, kids: k === "details_ride" ? 1 : 0, ...(k === "details_boat" ? { from: "Harbour", to: "Pine Island", car: "car" } : { from: "Central", to: k.startsWith("details_border") ? "Border Town" : "Hillview" }) }); V.act(`trip:${V.found()[0]!.trip.id}`); act("lr:pay"); act("wd:mine");
-    if (k === "details_border") { person(1, "Daniel", "Otieno", "1988"); put("p.1.nat", C.pack().code); put("p.0.nat", C.pack().code); put("p.0.no", "AB1"); act("wd:go"); } if (k === "details_border_mine") { put("p.0.nat", C.pack().code); WD?.input("p.0.later", "", true, true); act("wd:go"); act("pay:close"); } return;
+    if (k === "details_border") { person(1, "Daniel", "Otieno", "1988"); put("p.1.nat", C.pack().code); put("p.0.nat", C.pack().code); put("p.0.no", "AB1"); act("wd:go"); } if (k === "details_border_mine") { put("p.0.nat", C.pack().code); WD?.input("p.0.later", "", true, true); act("wd:go"); V.paid(P.ride, P.due, "prov-who"); act("pay:close"); } return;
   }
-  if (k.startsWith("details_car")) { act("bc:svc:car"); const V = cars(); if (!V) return; Object.assign(V.S, { day, until: bkDay(day, 3), hour: 9, end: 12 }); act("cp:offer:1"); act("cp:pay"); if (k === "details_car_mine") { act("wd:mine"); put("p.0.no", "DL 4471 9928"); put("p.0.from", C.pack().code); put("p.0.ed", "30"); put("p.0.em", "6"); put("p.0.ey", String(Number(day.slice(0, 4)) + 3)); act("wd:go"); act("pay:close"); } return; }
+  if (k.startsWith("details_car")) { act("bc:svc:car"); const V = cars(); if (!V) return; Object.assign(V.S, { day, until: bkDay(day, 3), hour: 9, end: 12 }); act("cp:offer:1"); act("cp:pay"); if (k === "details_car_mine") { act("wd:mine"); put("p.0.no", "DL 4471 9928"); put("p.0.from", C.pack().code); put("p.0.ed", "30"); put("p.0.em", "6"); put("p.0.ey", String(Number(day.slice(0, 4)) + 3)); act("wd:go"); V.paid(P.car, P.due, "prov-who"); act("pay:close"); } return; }
   if (k === "details_transfer") { act("bc:svc:transfer"); const V = cabs(); if (V) { V.S.flight = "LK 412"; act("tp:offer:x"); act("tp:pay"); } return; }
   const V = more(); if (!V) return; V.start(k === "details_table" ? "table" : k === "details_tour" ? "tour" : "space"); MORE = true; draw(); const row = /data-act="(mp:(?:one|table|room|tour):[^"]+)"/.exec(V.html()); if (row) act(row[1]!.replace(/&amp;/g, "&")); act("mp:pay");
 }
