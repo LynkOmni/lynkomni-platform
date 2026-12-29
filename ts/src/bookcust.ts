@@ -297,8 +297,8 @@ function bcChatHtml(S: BcState, w: BcWorld, L: BcLook, id: string): string {
 export function bcChat(S: BcState, w: BcWorld, L: BcLook, what: string, v = ""): void {
   const id = S.place.at === "chat" ? S.place.id : ""; if (!id) return;
   if (what === "edit") S.warn = []; else if (what === "details") S.details = S.details === v ? "" : v; else if (what === "closedetails") S.details = "";
-  else if (["send", "sendmasked", "attach", "record"].includes(what)) {
-    const r = prepareSend(L.reg, L.t, what === "attach" ? "photo.jpg" : what === "record" ? "voice-0-05.m4a" : S.draft); if (!r.text) return;
+  else if (["send", "sendmasked", "attach"].includes(what)) {
+    const r = prepareSend(L.reg, L.t, what === "attach" ? "photo.jpg" : S.draft); if (!r.text) return;
     if (r.found.length && what !== "sendmasked") { S.warn = r.found; return; }
     S.chats[id] = [...(S.chats[id] ?? []), { from: "me", text: r.text, t: w.F.book.now(), waits: true }]; S.warn = []; if (what.startsWith("send")) S.draft = "";
   }

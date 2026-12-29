@@ -7,8 +7,8 @@ import { SUPPORT_RULES } from "./support.generated.js";
 import { bizAdd, bizMinutes } from "./bizcal.js";
 import type { BizCalendar } from "./bizcal.js";
 import { format, luhnDigit } from "./idformat.js";
-import { srCanSolve, srChoose, srNeeds, srOrder, srRegion } from "./supportroute.js";
-import type { SrHelper, SrOrder, SrStep, SrStops, SrTicket } from "./supportroute.js";
+import { srCanSolve, srChoose, srFreeAt, srFreeTimes, srNeeds, srOrder, srRegion } from "./supportroute.js";
+import type { SrBusy, SrHelper, SrOrder, SrStep, SrStops, SrTalk, SrTicket } from "./supportroute.js";
 
 const SR = SUPPORT_RULES;
 export type SuLevel = (typeof SR.levels)[number];
@@ -52,6 +52,7 @@ export interface SuCase extends SuAsk {
   written: boolean;                      // true: a case with a promised time, not a live wait
   promise: number | null; into: string | null; after: string | null; incident: string | null; raised: boolean;
   pass: SuPass | null; lines: SuLine[]; with: string[];     // offered to someone, the lines both sides see, the leads who joined
+  /** The time they chose instead of waiting, and with whom; within: the minutes from then in which the answer is promised. */ time?: { who: string; at: number }; within?: number;
   found: SrStep | null;                  // how the search found the helper
   kept: boolean;                         // the lead has it to the end
   linked: string[]; voice: string | null; task: { until: number } | null;      // other tickets of the same matter; whose helper speaks for this one; work asked of another team
@@ -221,6 +222,23 @@ export class LiveSupport {
   /** Message me instead: the same promise and the same place, without waiting on the page. */
   messageMe(id: string, at: number): SuRes { const c = this.find(id); if (!c || c.step !== "waiting") return { ok: false, why: "step" }; if (!c.written) { c.written = true; this.log(c, c.account, "message_me", at); } return { ok: true, id }; }
 
+  // ---- a time the person chose instead of waiting (SUPPORT 14.5): the ticket is ready at that minute, and then goes to that helper first
+  /** Not come yet: the ticket waits for its minute, not in the line. */
+  later(id: string, at: number): boolean { const c = this.find(id); return !!c?.time && c.step === "waiting" && at < c.time.at; }
+  private canTalk(c: SuCase): string[] { const t = this.ticket(c), can = this.helpers.filter((h) => h.desk === c.desk && !h.learner && !this.closedTo(h.id, c) && srCanSolve(t, h)), same = can.filter((h) => h.langs.some((x) => x.split("-")[0] === c.lang.split("-")[0])); return (same.length ? same : can).map((h) => h.id); }
+  private talks(but: string): SrTalk[] { return this.cases.flatMap((c) => (c.time && c.step === "waiting" && c.id !== but ? [{ who: c.time.who, at: c.time.at }] : [])); }
+  /** The free times of those who can solve it. Urgent matters are helped now and never put off. */
+  freeTimes(id: string, at: number, busy: readonly SrBusy[] = []): number[] { const c = this.find(id); return !c || c.step !== "waiting" || c.fast || c.answered !== null ? [] : srFreeTimes(this.cal(c), at, this.canTalk(c), this.talks(id), busy); }
+  chooseTime(id: string, start: number, at: number, busy: readonly SrBusy[] = []): SuRes {
+    const c = this.find(id); if (!c) return { ok: false, why: "unknown" }; if (c.step !== "waiting" || c.fast) return { ok: false, why: "step" }; if (!this.freeTimes(id, at, busy).includes(start)) return { ok: false, why: "time" };
+    const talks = this.talks(id), n = (w: string): number => (this.helper(w)!.online ? 0 : 1e6) + talks.filter((x) => x.who === w).length, who = this.canTalk(c).filter((w) => srFreeAt(w, start, talks, busy)).reduce((a, b) => (n(b) < n(a) ? b : a));
+    c.time = { who, at: start }; c.ready = start; c.written = true; c.raised = false; c.within = SR.routing.choose_time.minutes; c.promise = start + c.within; this.log(c, c.account, "time_chosen", at); return { ok: true, id };
+  }
+  /** Back in the line at the old place; the promise counts from now. */
+  giveBackTime(id: string, at: number): SuRes {
+    const c = this.find(id); if (!c || !this.later(id, at)) return { ok: false, why: "step" }; delete c.time; delete c.within; c.ready = at; c.written = !this.openNow(c, at); c.promise = bizAdd(this.cal(c), at, suTargets(c.level, c.fast).reply); this.log(c, c.account, "time_given_back", at); return { ok: true, id };
+  }
+
   /** The most open conversations this helper takes: never above the register's limit. */
   private room(h: SuHelper): number { return Math.min(h.limit ?? SR.assignment.max_open, SR.assignment.max_open) - this.load(h.id); }
   /** A hard request: the fast lane, a higher level, or one that came back. */
@@ -236,6 +254,10 @@ export class LiveSupport {
       if (c.helper && c.messages.some((m) => m.from === "helper" && m.at > at - A.same_helper_minutes)) last.set(c.account, c.helper);
     }
     const today = Math.floor(at / 1440), room = (h: SuHelper): number => Math.min(h.limit ?? A.max_open, A.max_open) - (load.get(h.id) ?? 0);
+    for (const c of this.cases) {                                                      // a chosen time has come: its helper first, whatever else they have
+      if (!c.time || c.step !== "waiting" || at < c.time.at) continue; const h = this.helper(c.time.who); delete c.time; if (!h || !h.online || h.lost !== undefined || this.closedTo(h.id, c)) continue;
+      c.helper = h.id; c.step = "assigned"; c.on = null; h.last = at; load.set(h.id, (load.get(h.id) ?? 0) + 1); this.log(c, "system", "given", at, h.id); out.push({ case: c.id, helper: h.id });
+    }
     for (const d of SU_DESKS) {
       const line = this.line(d.id, at); if (line.length === 0) continue;
       for (const c of line) {
@@ -341,7 +363,7 @@ export class LiveSupport {
   }
   private clocksOf(c: SuCase, at: number): { reply: SuClock; resolve: SuClock } | null {
     if (c.asked === null || c.step === "joined") return null;
-    const cal = this.cal(c), T = suTargets(c.level, c.fast), from = Math.max(c.asked, c.ready ?? c.asked), risk = (e: number, t: number): boolean => e * 10_000 >= t * SR.clocks.at_risk_bp;
+    const cal = this.cal(c), set = suTargets(c.level, c.fast), T = c.within === undefined ? set : { ...set, reply: c.within }, from = Math.max(c.asked, c.ready ?? c.asked), risk = (e: number, t: number): boolean => e * 10_000 >= t * SR.clocks.at_risk_bp;
     const rEnd = c.answered ?? c.resolved, r = bizMinutes(cal, from, Math.max(from, rEnd ?? at)), due = bizAdd(cal, from, T.reply);
     const reply: SuClock = { target: T.reply, elapsed: r, due: rEnd === null ? Math.min(due, c.promise ?? due) : null, state: rEnd !== null ? (r <= T.reply ? "met" : "missed") : r > T.reply ? "missed" : risk(r, T.reply) ? "at_risk" : "running" };
     const end = c.resolved ?? at; let v = bizMinutes(cal, from, Math.max(from, end)); for (const p of c.pauses) if (p.from < end && (p.to ?? end) > from) v -= bizMinutes(cal, Math.max(p.from, from), Math.min(p.to ?? end, end));

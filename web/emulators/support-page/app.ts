@@ -28,7 +28,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["start", "assistant", "in_line", "next", "reading", "back", "lost", "closed", "danger", "with_person", "allow_facts", "allow_screen", "viewing", "known_problem", "passed", "refund", "solved", "tickets", "help_offered", "is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used", "steps_asked", "steps_done", "someone_added", "invited", "what_helps", "visitor", "visitor_sent"] as const;
+const STAGES = ["start", "assistant", "in_line", "next", "reading", "back", "lost", "closed", "danger", "with_person", "allow_facts", "allow_screen", "viewing", "known_problem", "passed", "refund", "solved", "tickets", "help_offered", "is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used", "steps_asked", "steps_done", "someone_added", "invited", "what_helps", "visitor", "visitor_sent", "shop_first", "shop_has_time", "choosing_a_time", "time_chosen"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "start", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -43,7 +43,7 @@ const DAY = (() => { const d = Math.floor(Date.now() / 86_400_000); return (d + 
 const MORNING = DAY + 600, NIGHT = DAY + 1260;
 const NAMES: Record<string, string> = { ana: "Ana", ben: "Ben", sam: "Sam", ama: "Ama", kofi: "Kofi" };
 const fmt = (at: number, o: Intl.DateTimeFormatOptions): string => new Intl.DateTimeFormat(C.locale(), o).format(at * 60_000);
-const look = (): SupLook => ({ t, esc, lang: W.htmlLang(), dir: W.dir(), reg: CHAT, first: (id) => NAMES[id] ?? id, when: (at) => fmt(at, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }),
+const look = (): SupLook => ({ t, esc, lang: W.htmlLang(), dir: W.dir(), reg: CHAT, first: (id) => NAMES[id] ?? id, when: (at) => fmt(at, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }), day: (at) => fmt(at, { weekday: "short", day: "numeric", month: "short" }),
   chat: { t, icon: (id, cls) => icon(id, cls), chip: (s) => chip(s as UserState), clock: (at) => fmt(at, { hour: "numeric", minute: "2-digit" }), reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches } });
 
 setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119)
@@ -100,7 +100,6 @@ function act(a: string): void {
     if (what === "sendmasked") { send(V.draft, true); return; }
     if (what === "edit") { V.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
     if (what === "attach") { send(t("sup_x_photo")); return; }
-    if (what === "record") { send(t("sup_x_voice")); return; }
     if (what === "details") { V.details = V.details === id ? "" : id; draw(); return; }
     if (what === "closedetails") { V.details = ""; draw(); return; }
     return;
@@ -111,6 +110,7 @@ function act(a: string): void {
   }
   if (area === "sck") { if (checkHelpAct(CKH, Q, V.who, t("sck_stolen"), a)) { if (what === "stolen") V.open = ""; draw(); } return; }
   if (visitorAct(VS, a)) { draw(); return; }
+  if (a === "sup:shop") { GO = "account.lynkomni.com/messages"; draw(); return; }                       // the shop's own chat, among the person's messages
   if (area !== "sup") return;
   if (supportAct(H, V, a, look())) { if ((what === "start" && !V.missing) || what === "stepyes" || what === "stepno") follow(V.open); draw(); }
 }
@@ -123,7 +123,7 @@ function stage(k: Stage): void {
   CKH = new LiveCheckHelp(H, ["sam", "ana"], two); Object.assign(Q, newSckState("ama", V.now)); GO = "";
   const at = V.now - 30, ask = (topic: SuTopic, when: number, account = "ama"): string => { const text = t("sup_text_hint"), id = H.open({ ...V.who, account, topic, text, at: when }).id!; return id; };
   if (k === "closed") V.now = NIGHT;
-  if (k === "danger") V.topic = "safety";
+  if (k === "danger") V.topic = "safety"; if (k === "shop_first" || k === "shop_has_time") { V.topic = "orders"; V.shop = k === "shop_first" ? "" : "1"; draw(); return; }
   if (k === "help_offered") { H.offer("ama", "payout_failed", "p1"); V.offer = { kind: "payout_failed", record: "p1" }; }
   const checks = ["is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used"].includes(k);
   if (checks) {
@@ -160,6 +160,7 @@ function stage(k: Stage): void {
     }
     const id = ask("technical", at + 5); V.open = id; H.assistSays(id, t("sup_x_assist"), "printer", at + 5);
     if (k !== "assistant") H.person(id, at + 8);
+    if (k === "choosing_a_time" || k === "time_chosen") { for (const h of H.helpers) h.online = false; supportAct(H, V, "sup:time:pick"); if (k === "time_chosen") supportAct(H, V, `sup:time:take-${H.freeTimes(id, V.now)[0]}`); }
     if (k === "next") H.helpers[0]!.online = false;
     if (k === "reading" || k === "back" || k === "lost") H.assign(at + 10);
     if (k === "back" || k === "lost") { H.opened("ana", id, at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); H.dropped("ana", V.now); if (k === "lost") H.lostNow(V.now + 2); }

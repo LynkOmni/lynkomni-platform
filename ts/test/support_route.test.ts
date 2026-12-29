@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { srChoose, srFamily, srNeeds, srOrder, srRegion } from "../src/supportroute.js";
 import type { SrHelper, SrOrder, SrTicket } from "../src/supportroute.js";
+import { srShopFirst } from "../src/supportroute.js";
 import { suDesk } from "../src/supportlive.js";
 import type { SuAsks, SuTopic } from "../src/supportlive.js";
 import { SUPPORT_RULES } from "../src/support.generated.js";
@@ -39,3 +40,8 @@ test("SUP-22: the app and the server choose the same helper for 5,000 tickets, f
   assert.equal(createHash("sha256").update(out.join("\n")).digest("hex"), V.many.sha256);
 });
 test("every service has its family, and only the health desk helps LynkMedix", () => { assert.equal(srFamily("lynkpos"), "selling"); assert.equal(suDesk({ topic: "technical", side: "internal", asks: "business", service: "lynkmedix" }), "health"); assert.equal(suDesk({ topic: "technical", side: "internal", asks: "business", service: "api" }), "developers"); });
+test("a buyer's order goes to the shop first and to LynkOmni after three days; fraud, sellers and organisations never wait", () => {
+  const W = (V as unknown as { shop: { topic: string; side: string; asks: string; asked: number | null; at: number; answer: [string, number | null] }[] }).shop; assert.equal(W.length, 60); for (const x of W) assert.deepEqual(srShopFirst(x.topic, x.side, x.asks, x.asked, x.at), x.answer);
+  // three days are 4,320 minutes: asked at 5,681 the shop has until 10,001; asked at 5,680 its time ends at 10,000
+  assert.deepEqual([srShopFirst("orders", "internal", "person", 5681, 10_000), srShopFirst("orders", "internal", "person", 5680, 10_000)], [["wait", 10_001], ["ours", null]]);
+});

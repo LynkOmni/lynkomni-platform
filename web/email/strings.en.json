@@ -116,5 +116,7 @@
  "em_health_cover_renewal": "Please look at your new plan price",
  "em_health_consent_asked": "Your yes or no is needed",
  "em_health_share_ending": "An access you gave ends soon",
- "em_health_survey": "How was your visit?"
+ "em_health_survey": "How was your visit?",
+ "em_own_help_time": "Your time with {name} is soon",
+ "em_support_time": "Your time with {name} is soon"
 }

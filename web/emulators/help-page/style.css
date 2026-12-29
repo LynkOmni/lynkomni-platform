@@ -7,5 +7,4 @@
 .phone[data-size="web"] .owp { max-inline-size: 960px; margin-inline: auto; inline-size: 100%; }
 .phone[data-size] .owp-body:has(.ohv-talk), .phone[data-turn="sideways"] .owp-body:has(.ohv-talk) { columns: auto; } .owp-body > .sup-ref { column-span: all; } .phone[data-size] .urlbar { margin-block-start: 14px; }
 /* a voice message comes with the recorder every chat will share; until then no button promises it */
-.ohv-talk [data-act="ch:record"] { display: none; }
 .owp-body > .sup-ref { padding-block-start: 8px; }

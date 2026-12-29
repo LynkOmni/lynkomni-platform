@@ -33,6 +33,20 @@ class People(unittest.TestCase):
         for w in ("b1", "b2", "b3", "b4"): self.q.invite(self.ama, c, w)
         with self.assertRaises(ValueError): self.q.invite(self.ama, c, "b5")
 
+    def test_a_time_instead_of_waiting_goes_to_its_helper_and_is_told_once(self):
+        MON = 1799139600; self.s.set_available("ana", False); a, b = self.conv(), self.conv(who=self.kofi); free = self.q.free_times(self.ama, a, MON); self.assertGreaterEqual(free[0] * 60 - MON, 3600)
+        with self.assertRaises(PermissionError): self.q.free_times(self.kofi, a, MON)
+        with self.assertRaises(PermissionError): self.q.choose_time(self.kofi, a, free[0], MON)
+        for bad in (True, "9", free[0] + 1): self.assertFalse(self.q.choose_time(self.ama, a, bad, MON)["ok"])
+        self.assertTrue(self.q.choose_time(self.ama, a, free[1], MON)["ok"]); self.assertTrue(self.q.choose_time(self.kofi, b, free[1], MON)["ok"]); self.assertNotIn(free[1], self.q.free_times(self.ama, self.conv(), MON))      # two helpers, two talks
+        self.assertNotIn(a, self.s.queue("technical")); self.s.set_available("ana", True)
+        with self.assertRaises(PermissionError): self.s.take_from_queue("ana", a)
+        self.assertTrue(self.q.give_back_time(self.kofi, b)["ok"]); self.assertFalse(self.q.give_back_time(self.kofi, b)["ok"]); self.assertIn(b, self.s.queue("technical"))
+        told, real = [], self.p.notifier.notify; self.p.notifier.notify = lambda kind, who, key, *x, **y: (kind == "support_time" and told.append((who, key))) or real(kind, who, key, *x, **y); at = free[1] * 60
+        for t in (at - 3600, at - 600, at - 540): self.p.flow.tick("minutely", ["m1"], t)
+        self.assertEqual([w for w, _ in told], [self.ama]); self.assertEqual(self.s.get(a)["state"], "queued"); self.p.flow.tick("minutely", ["m1"], at); self.assertEqual(self.s.get(a)["owner"], "ana"); self.assertNotIn(self.ama, self.log())
+        u = self.conv("security"); self.assertEqual(self.q.free_times(self.ama, u, MON), [])                               # urgent: helped now, never put off
+
     def test_a_skill_is_earned_after_five_good_answers_a_lead_read(self):
         self.s.register_agent("newt", "support_agent", "technical", skills=["printing"]); self.s.set_available("newt", False); done = []
         for i in range(5):

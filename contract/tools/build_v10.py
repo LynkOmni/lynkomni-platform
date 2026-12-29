@@ -23,6 +23,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V10_CARDS = ["invoice", "quote", "receipt", "statement", "report", "tracker", "credit_note", "reminder", "queue_ticket", "survey", "visitor", "pay_link", "booking", "document", "shipment", "exchange"]
 with open(os.path.join(os.path.dirname(ROOT), "catalog", "chat.v1.json"), encoding="utf-8") as _f:
     CHAT = json.load(_f)
+# The kinds of message version 10 was published with. "voice" stays in it because a published version never changes; nothing sends
+# one: LynkOmni records nobody's voice (owner, 29 December 2026; tests/test_no_voice_recording.py).
+V10_BODIES = ["text", "voice", "photo", "file", "video", "card", "choice", "form_answer", "notice"]
 U7, SHA, INT0 = {"$ref": "#/$defs/uuid7"}, {"$ref": "#/$defs/sha256"}, {"type": "integer", "minimum": 0}
 BOOL = {"type": "boolean"}
 
@@ -45,7 +48,7 @@ EVENTS = {
         {"conversation_id": U7, "kind": KINDS, "opened_by": AUTHORS, "about_kind": enum(*CHAT["chat_about"]["records"]), "about_id": U7},
         "A conversation (LOCNV-) was opened: customer and business, Storefront or support; never personal, group or staff-to-staff chat. 'Chat about this' names the record it is about."),
     "MessagePosted": ev(DS, ["message_id", "conversation_id", "author", "body", "content_sha256"],
-        {"message_id": U7, "conversation_id": U7, "author": AUTHORS, "body": enum(*CHAT["bodies"]), "device_seq": INT0,
+        {"message_id": U7, "conversation_id": U7, "author": AUTHORS, "body": enum(*V10_BODIES), "device_seq": INT0,
          "reply_to": U7, "masked": BOOL, "content_sha256": SHA},
         "A message was written (queued on the device, sent when it leaves). The text is never in the event: it is kept in the message store, already masked on the device (card numbers, PINs and codes), and the event carries its sha256 only. message_id is the device's own id, so a repeat is dropped."),
     "MessageEdited": ev(DS, ["message_id", "content_sha256"],

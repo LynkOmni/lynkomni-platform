@@ -652,6 +652,7 @@
   "notice:OutsideOrderMoved": "2026-12-25",
   "notice:OutsideOrderPlaced": "2026-12-25",
   "notice:OwnRecordChanged": "2026-12-25",
+  "notice:OwnTicketMoved": "2026-12-29",
   "notice:PaymentStatusChanged": "2026-12-24",
   "notice:PayoutConfirmed": "2026-12-24",
   "notice:PayoutFailed": "2026-12-24",

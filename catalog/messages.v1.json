@@ -4940,6 +4940,47 @@
    "note": "LynkSupport as a business's own help desk: a report the business planned is ready, once for each full week or month and only when there were tickets; a link, never the figures"
   },
   {
+   "id": "own_help_time",
+   "area": "support",
+   "trigger": "OwnHelpTimeNear",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "LynkSupport as a business's own help desk: the time the customer chose instead of waiting is a quarter of an hour away, in the business's name, once for each chosen time and never with a word of the ticket"
+  },
+  {
+   "id": "support_time",
+   "area": "support",
+   "speaker": "support",
+   "trigger": "SupportTimeNear",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 6,
+   "note": "LynkSupport: the time the person chose instead of waiting is a quarter of an hour away, once for each chosen time and never with a word of the ticket"
+  },
+  {
    "id": "own_help_received",
    "area": "support",
    "trigger": "OwnTicketMoved",

@@ -75,7 +75,8 @@ def build():
         asked = next(d) % 500
         lines.append({"fast": next(d) % 9 == 0, "risk": next(d) % 4 == 0, "promise": asked + next(d) % 400, "level": S.REG["levels"][next(d) % 4], "stops": S.R["stops"][next(d) % 4], "asked": asked, "n": n})
     return {"version": 1, "helpers": helpers, "cases": cases, "many": {"seed": 20261225, "n": 5000, "sha256": print_},
-            "line": lines, "order": [x["n"] for x in sorted(lines, key=S.order_key)], "regions": {c: S.region(c) for c in COUNTRIES}}
+            "line": lines, "order": [x["n"] for x in sorted(lines, key=S.order_key)], "regions": {c: S.region(c) for c in COUNTRIES},
+            "shop": [{"topic": t, "side": s, "asks": a, "asked": w, "at": 10_000, "answer": list(S.shop_first(t, s, a, w, 10_000))} for t in ("orders", "payments", "fraud") for s in ("internal", "external") for a in ("person", "organisation") for w in (None, 10_000, 5_681, 5_680, 1)]}
 
 
 def main(argv):

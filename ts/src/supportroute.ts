@@ -2,6 +2,8 @@
  *  core/support_route.py is the reference and contract/vectors/support-route.v1.json proves both agree. A ticket is offered only to
  *  someone who has the skill and the right to solve its issue; being free is never enough. Names here start with sr. */
 import { SUPPORT_RULES, SUPPORT_REGIONS } from "./support.generated.js";
+import { bizMinutes } from "./bizcal.js";
+import type { BizCalendar } from "./bizcal.js";
 
 const SRR = SUPPORT_RULES.routing;
 export type SrStep = (typeof SRR.steps)[number];
@@ -18,6 +20,23 @@ export const srRegion = (country: string): string | null => Object.entries(SUPPO
 /** What a helper must have: the issue's skill, else the topic's, else the service family's (or the topic's own name), and a right. */
 export function srNeeds(topic: string, service = "", issue?: string): { skill: string; right: string | null } {
   const i = srIssue(issue); return { skill: i?.skill || (SRR.topic_skill as Readonly<Record<string, string>>)[topic] || srFamily(service) || topic, right: i?.right ?? null };
+}
+/** A buyer's order is the shop's first. "shop": ask it now; "wait": it still has time, until this minute; "ours": LynkOmni helps. */
+export function srShopFirst(topic: string, side: string, asks: string, asked: number | null, at: number): ["shop" | "wait" | "ours", number | null] {
+  const x = SRR.shop_first; if (topic !== x.topic || side !== x.side || asks !== x.asks) return ["ours", null]; if (asked === null) return ["shop", null];
+  const until = asked + x.days * 1440; return at < until ? ["wait", until] : ["ours", null];
+}
+export interface SrTalk { who: string; at: number }
+export interface SrBusy { who: string; from: number; to: number }
+export function srFreeAt(who: string, t: number, taken: readonly SrTalk[] = [], busy: readonly SrBusy[] = []): boolean {
+  const n = SRR.choose_time.minutes; return !taken.some((b) => b.who === who && Math.abs(b.at - t) < n) && !busy.some((b) => b.who === who && b.from < t + n && b.to > t);
+}
+/** The minutes a person can choose for a talk: inside the opening hours of the next days, far enough ahead, and with at least one of `who`
+ *  free. taken: talks already chosen; busy: what else they have (LynkBooking's own bookings). */
+export function srFreeTimes(cal: BizCalendar, at: number, who: readonly string[], taken: readonly SrTalk[] = [], busy: readonly SrBusy[] = []): number[] {
+  const x = SRR.choose_time, n = x.minutes, first = Math.floor((at + cal.offset) / 1440), out: number[] = [];
+  for (let d = first; d <= first + x.days; d++) for (let m = cal.open; m <= cal.close - n; m += x.step) { const t = d * 1440 + m - cal.offset; if (t >= at + x.ahead_minutes && bizMinutes(cal, t, t + n) === n && who.some((w) => srFreeAt(w, t, taken, busy))) out.push(t); }
+  return out;
 }
 /** Skill and right, and none of the people a ticket is closed to. */
 export function srCanSolve(t: SrTicket, h: Pick<SrHelper, "id" | "desk" | "skills" | "rights" | "knows" | "refreshed">): boolean {

@@ -9,7 +9,7 @@ import type { OwpLook, OwpState } from "../src/ownpageview.js";
 import type { ChatRegister } from "../src/chat.js";
 
 const AT = Date.UTC(2027, 0, 4, 9) / 60_000, t = (k: string, v: Record<string, string | number> = {}): string => [k, ...Object.values(v)].join(" "), esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const L: OwpLook = { t, esc, lang: "en", num: String, when: String, reg: CHAT as unknown as ChatRegister, chat: { t, icon: () => "", chip: () => "", clock: String, reducedMotion: true } as OwpLook["chat"] };
+const L: OwpLook = { t, esc, lang: "en", num: String, when: String, dayAt: (x) => String(Math.floor(x / 1440)), reg: CHAT as unknown as ChatRegister, chat: { t, icon: () => "", chip: () => "", clock: String, reducedMotion: true } as OwpLook["chat"] };
 const look = (brand: string, name: string) => ({ brand, name, colour: "#0F766E", welcome: { en: `Hello from ${name}` }, footer: [], address: "", powered: true, assistant: "" });
 function start(): OwpState { const D = new OwnHelpDesk("max", { id: "ama", name: "Ama", langs: ["en"] }, { team: "Help", hours: "Shop", offset: 0 }), more = newOlMore(); more.questions = [{ id: "q1", ask: { en: "What is it?" }, kind: "choice", choices: ["Order", "Other"], must: true }, { id: "q2", ask: { en: "Order number?" }, kind: "number", choices: [], must: true, after: { id: "q1", is: "Order" } }]; const st = newOwpState(D, new OwnLooks("max", [{ look: look("main", "Kivu"), more }]), AT); st.me = { id: "jean", name: "Jean" }; return st; }
 const page = (st: OwpState): string => ownPageHtml(L, st);
@@ -33,4 +33,20 @@ test("help articles: only shown ones, found by the customer's words, each answer
 test("a time the helper promised is the time the customer reads, and never a later one than the desk's own", () => {
   const st = start(); st.D.open({ customer: "jean", name: "Jean", way: "help_page", text: "Late", lang: "en", at: AT }); const T = st.D.tickets[0]!; T.brand = st.brand; st.D.setOnline("ama", true, AT); st.D.assign(AT); assert.equal(T.helper, "ama"); st.open = T.id; assert.ok(page(st).includes(`owp_by ${T.promise}`));
   assert.ok(st.D.giveWord("ama", T.id, AT + 60, AT).ok); assert.ok(page(st).includes(`owp_by ${Math.min(AT + 60, T.promise)}`));
+});
+test("the ring on a business's own page: it turns only while somebody is looked for, and says who is there only when they are", () => {
+  const st = start(), D = st.D, on = (id: string, x: boolean): void => { D.setOnline(id, x, AT); }, state = (): string => /data-who="business"(?: data-state="([a-z]*)")?/.exec(page(st))?.[1] ?? "none"; D.addPerson("ama", { id: "ben", name: "Ben", role: "helper", teams: ["t1"], langs: ["en"] }, AT); on("ama", false); on("ben", false);
+  D.open({ customer: "jean", name: "Jean", way: "help_page", text: "Late", lang: "en", at: AT, brand: st.brand }); const T = D.tickets[0]!; st.open = T.id;
+  assert.equal(state(), "none"); on("ben", true); assert.equal(state(), "next"); D.assign(AT); assert.equal(state(), "reading"); D.say("ben", T.id, "Hello", AT + 1, 9); assert.equal(state(), "online"); assert.ok(page(st).includes("ch_id_live Ben")); assert.equal(page(st).includes("LynkSupport"), false);
+  D.dropped("ben", AT + 2); assert.equal(state(), "back"); D.back("ben"); st.online = false; assert.equal(state(), "offline"); st.online = true; D.write("jean", T.id, "And?", AT + 3); D.dropped("ben", AT + 3); on("ama", true); D.tick(AT + 9); assert.equal(state(), "lost"); D.assign(AT + 9); assert.equal(state(), "reading");
+  D.say("ama", T.id, "I have it", AT + 10, 9); D.solve("ama", T.id, AT + 11); assert.equal(state(), "solved"); D.write("jean", T.id, "Still late", AT + 12); on("ama", false); const night = AT + 14 * 60; st.now = night; assert.equal(state(), "closed"); assert.ok(page(st).includes(`ch_find_closed ${AT + 24 * 60}`));
+});
+test("a time instead of waiting: the free times by day, chosen, moved and given back; a time taken meanwhile is said and nothing is lost", () => {
+  const st = start(), press = (a: string): boolean => ownPageAct(L, st, a), take = (): boolean => press(/owp:time:take-\d+/.exec(page(st))![0]); st.D.setOnline("ama", false, AT); const id = st.D.open({ customer: "jean", name: "Jean", way: "help_page", text: "Help", lang: "en", at: AT, brand: "main" }).id!; press(`owp:open:${id}`);
+  assert.ok(page(st).includes("owp:time:pick")); assert.equal(page(st).includes("owp:time:take-"), false); press("owp:time:pick"); let h = page(st); assert.ok(h.includes("ohc_rule")); assert.ok(h.includes("data-send")); assert.ok(h.includes("aria-expanded=\"true\""));
+  const free = st.D.freeTimes("jean", id, AT), other = st.D.open({ customer: "kofi", name: "Kofi", way: "chat", text: "x", lang: "en", at: AT }).id!; assert.equal(ownPageInput(st, "owp:time:at", String(free[1])), "chosen"); page(st); st.D.chooseTime("kofi", other, free[1]!, AT);
+  press(`owp:time:take-${free[1]}`); assert.equal(st.D.later(st.D.find(id)!, AT), false); assert.ok(page(st).includes("ohc_gone")); assert.equal(page(st).includes(`owp:time:take-${free[1]}"`), false); take();
+  assert.equal(st.D.later(st.D.find(id)!, AT), true); h = page(st); assert.ok(h.includes("ohc_yours")); assert.ok(h.includes("ohc_change")); assert.equal(h.includes("owp:time:take-"), false); assert.equal(h.includes("Ama"), false);
+  const days = [...new Set(free.map((x) => String(Math.floor(x / 1440))))]; press("owp:time:pick"); ownPageInput(st, "owp:time:day", days[1]!); take(); assert.equal(Math.floor(st.D.find(id)!.time!.at / 1440), Number(days[1]));
+  press("owp:time:back"); assert.equal(st.D.later(st.D.find(id)!, AT), false); assert.ok(page(st).includes("ohc_pick")); st.D.setOnline("ama", true, AT); st.D.assign(AT); assert.equal(page(st).includes("owp:time:"), false);
 });

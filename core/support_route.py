@@ -4,6 +4,8 @@ tools/support_route_vectors.py). A ticket is offered only to someone who has the
 import json
 import os
 
+from core import bizcal
+
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "support.v1.json"), encoding="utf-8") as _f:
     REG = json.load(_f)
@@ -46,6 +48,30 @@ def needs(topic, service="", issue=None):
     i = ISSUES.get(issue) if issue else None
     skill = (i or {}).get("skill") or R["topic_skill"][topic] or FAMILY.get(service) or topic
     return {"skill": skill, "right": (i or {}).get("right")}
+
+
+def shop_first(topic, side="internal", asks="person", asked=None, at=0):
+    """A buyer's order is the shop's first. "shop": ask it now; "wait": it still has time, until the minute given; "ours": LynkOmni helps. asked and at are minutes since 1970."""
+    x = R["shop_first"]
+    if topic != x["topic"] or side != x["side"] or asks != x["asks"]: return ("ours", None)
+    if asked is None: return ("shop", None)
+    until = asked + x["days"] * 1440; return ("wait", until) if at < until else ("ours", None)
+
+
+def free_times(cal, at, who, taken=(), busy=()):
+    """The minutes a person can choose for a talk: inside the opening hours of the next days, far enough ahead, and with at least one of
+    `who` free. taken: talks already chosen, {"who", "at"}; busy: what else they have, {"who", "from", "to"} (LynkBooking's own bookings)."""
+    x, out = R["choose_time"], []; n = x["minutes"]; first = (at + cal["offset"]) // 1440
+    for d in range(first, first + x["days"] + 1):
+        for m in range(cal["open"], cal["close"] - n + 1, x["step"]):
+            t = d * 1440 + m - cal["offset"]
+            if t >= at + x["ahead_minutes"] and bizcal.minutes(cal, t, t + n) == n and any(free_at(w, t, taken, busy) for w in who): out.append(t)
+    return out
+
+
+def free_at(who, t, taken=(), busy=()):
+    n = R["choose_time"]["minutes"]
+    return not any(b["who"] == who and abs(b["at"] - t) < n for b in taken) and not any(b["who"] == who and b["from"] < t + n and b["to"] > t for b in busy)
 
 
 def can_solve(t, h):

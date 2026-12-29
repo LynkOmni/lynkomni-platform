@@ -40,6 +40,7 @@
 .sup-field textarea { min-height: 84px; padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); inline-size: 100%; box-sizing: border-box; resize: vertical; }
 .sup-field select { min-height: 48px; inline-size: 100%; }
 .sup-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.sup-time { display: grid; gap: 12px; margin-block: 4px; } .sup-time > p { margin: 0; }
 .sup-btns button, .sup-live button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; text-align: start; }
 .sup-btns button.sup-primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
 .sup-facts { margin: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -66,6 +67,7 @@
 .sck-go:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 /* the person's tickets: the number under the step, and the list's own search once there are more than three */
 .sup-ref { font-size: 13px; color: var(--text-secondary); }
+.sup-numb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding-inline: 12px; } /* COPY: the ticket number with the copy icon beside it */
 .sup-find { display: flex; flex-wrap: wrap; gap: 12px; margin-block-end: 12px; }
 .sup-find .sup-field { flex: 1 1 140px; min-inline-size: 0; }
 .sup-field input { min-height: 48px; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); inline-size: 100%; }

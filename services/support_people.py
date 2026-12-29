@@ -26,6 +26,7 @@ class SupportPeople:
         create table if not exists support_mates(conv text, who text, kind text, yes int, primary key(conv, who));
         create table if not exists support_practice(id integer primary key autoincrement, agent text, skill text, conv text, text text, answer text default '', state text default 'open');
         create table if not exists support_covered(conv text, message text, agent text, at real, primary key(conv, message));
+        create table if not exists support_talks(conv text primary key, agent text, at integer);
         create table if not exists support_rests(agent text, at real, until real);
         create table if not exists support_issue(conv text primary key, issue text);
         create table if not exists support_fresh(issue text primary key, desk text, sample text);
@@ -134,6 +135,42 @@ class SupportPeople:
         topic = c["category"] if c["category"] in R["topic_skill"] else "general"; need = support_route.needs(topic, c["product"] or "", i)
         return support_route.can_solve({"account": c["account"] or c["customer"], "desk": c["owner"][6:], "skill": need["skill"], "right": need["right"], "fresh": i if i and s.is_fresh(i) else None},
                                        {"id": agent, "desk": d, "skills": json.loads(sk or "null"), "rights": json.loads(ri or "null"), "knows": json.loads(kn or "[]"), "refreshed": s.refreshed(agent)})
+    # a time instead of waiting (SUPPORT 14.5): the same answers as the app's engine
+    def _talkers(s, conv):
+        """Who can solve it, on duty now or not; those who speak the person's language first."""
+        c = s.s.get(conv); rows = [(a, json.loads(lg)) for a, lg in s.db.execute("select agent,languages from agents where dept=? order by agent", (c["owner"][6:],)) if s.can_take(a, conv)]
+        same = [a for a, lg in rows if any(x.split("-")[0] == (c["language"] or "en").split("-")[0] for x in lg)]; return same or [a for a, _ in rows]
+    def _talks(s, but=""): return [{"who": a, "at": at} for a, at in s.db.execute("select agent,at from support_talks where conv<>?", (but,))]
+    def _cal(s, conv): d = s.s.get(conv)["owner"][6:]; return support_route.REG["calendars"][next((x["calendar"] for x in support_route.REG["desks"] if x["id"] == d), "office")]
+    def time_of(s, conv): r = s.db.execute("select at from support_talks where conv=?", (conv,)).fetchone(); return r and r[0]
+    def _waits(s, account, conv):
+        """Only the person's own waiting ticket; an urgent matter is helped now and never put off."""
+        c = s.s.get(conv) if s.db.execute("select 1 from convs where conv=?", (conv,)).fetchone() else None
+        if not c or account not in (c["customer"], c["account"]): raise PermissionError("not your ticket")
+        return c["state"] == "queued" and c["category"] not in FAST
+    def free_times(s, account, conv, now=None): return support_route.free_times(s._cal(conv), int(_now(now) // 60), s._talkers(conv), s._talks(conv)) if s._waits(account, conv) else []
+    def choose_time(s, account, conv, start, now=None):
+        if type(start) is not int or start not in s.free_times(account, conv, now): return {"ok": False, "why": "time"}
+        talks = s._talks(conv); on = {a for a, in s.db.execute("select agent from agents where available=1")}
+        who = min((a for a in s._talkers(conv) if support_route.free_at(a, start, talks)), key=lambda a: (a not in on, sum(x["who"] == a for x in talks)))
+        s.db.execute("insert or replace into support_talks values(?,?,?)", (conv, who, start)); s.db.commit(); s.s._log(conv, "customer", "time_chosen"); return {"ok": True, "at": start}
+    def give_back_time(s, account, conv):
+        """Back in the line at the old place."""
+        s._waits(account, conv)
+        if s.time_of(conv) is None: return {"ok": False, "why": "step"}
+        s.db.execute("delete from support_talks where conv=?", (conv,)); s.db.commit(); s.s._log(conv, "customer", "time_given_back"); return {"ok": True}
+    def times_come(s, now=None):
+        """Each time that has come: to its own helper when they are there, else first to anybody who can, else back in the line at the old place."""
+        out, at = [], int(_now(now) // 60)
+        for conv, who in s.db.execute("select conv,agent from support_talks where at<=? order by at", (at,)).fetchall():
+            s.db.execute("delete from support_talks where conv=?", (conv,)); s.db.commit(); c = s.s.get(conv)
+            if c["state"] != "queued": continue
+            there = s.db.execute("select 1 from agents where agent=? and available=1", (who,)).fetchone() and not s.resting(who, now) and s.can_take(who, conv)
+            topic, i = c["category"] if c["category"] in R["topic_skill"] else "general", s.issue_of(conv)
+            who = who if there else s.s._pick(c["owner"][6:], c["language"], need=support_route.needs(topic, c["product"] or "", i), account=c["account"] or c["customer"], issue=i)
+            if who: s.s._own(conv, "agent", who, "assigned"); s.s._log(conv, "system", "given_at_its_time"); out.append(conv)
+        return out
+    def times_near(s, now=None): at = int(_now(now) // 60); return s.db.execute("select conv,at from support_talks where at>? and at<=?", (at, at + R["choose_time"]["remind_minutes"])).fetchall()
     # a message that hurts, and a rest
     def cover(s, agent, conv, message, now=None):
         if s.s.get(conv)["owner"] != agent: raise PermissionError("only the responsible agent covers a message")

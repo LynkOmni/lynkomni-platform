@@ -118,7 +118,7 @@ class OwnHelpTest(unittest.TestCase):
         x = json.dumps(self.k.of("kivu").find(t)); [self.assertNotIn(y, x) for y in ("Jean", "jean", "Ring", "Yes")]; self.assertEqual(self.k.report("kivu", "ama", MON - 60, MON + 60)["solved"], 1)
 
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "reports", "times", "views", "partners", "look"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "look"])); json.dumps(x)
 
     def test_a_change_is_tried_on_past_tickets_goes_live_and_comes_back_and_nothing_of_it_reaches_a_customer_or_the_log(self):
         """Worked by hand: 9 past tickets. The 6 about refunds were passed from Help to Money, which solved them; the 3 others stayed with Help. Now 3 of 9
@@ -135,6 +135,20 @@ class OwnHelpTest(unittest.TestCase):
         self.k.desks.clear(); do("take_back"); self.assertEqual((self.k.of("kivu").kinds, self.k.of("kivu").find(t)["team"], self.k.of("kivu").find(t)["kind"]), ([], m, "")); do("take_back", ok=False)
         do("try_start"); do("try_step", "add_team", [{"name": "Night", "hours": "h1"}]); self.k.try_run("kivu", "ama", e); do("set_times", "t1", 60, 600); self.assertEqual(do("go_live", ok=False)["why"], "changed_since")                 # what somebody changed meanwhile is never lost
         self.k.tier = lambda b: "pro"; self.assertEqual(do("try_start", ok=False)["why"], "plan"); do("try_stop"); [self.assertNotIn(w, self.log()) for w in ("Refund", "refund", "Night", "Money")]; self.assertEqual(k[0], "k")
+
+
+class Moves(unittest.TestCase):
+    """OwnTicketMoved (contract version 29): what an app hears of a ticket, its number and the step, never who or a word."""
+    setUp, do, ask = OwnHelpTest.setUp, OwnHelpTest.do, OwnHelpTest.ask
+    def heard(self): return [(e["payload"]["ticket"], e["payload"]["step"]) for e in self.p.c.store.of("kivu", "OwnTicketMoved")]
+    def test_each_step_is_told_once_in_its_order(self):
+        self.k.tier = lambda b: "max"; self.k.on_shift("kivu", "ama", True, MON); r = self.ask(); t = self.k.of("kivu").find(r["id"]); say = lambda text, at: self.k.say("kivu", "ama", t["id"], text, 9999, now=at)
+        self.assertRegex(t["ref"], "^LOCASE-[0-9]{4}-[0-9]{4}-[0-9]{4}$"); self.assertTrue(say("It is on its way", MON + 60)["ok"]); self.do("ama", "wait_for", t["id"], at=MON + 120)
+        self.k.write("kivu", "jean", t["id"], "Thank you", now=MON + 180); self.do("ama", "solve", t["id"], at=MON + 240); self.k.rate("kivu", "jean", t["id"], 5, now=MON + 300)
+        self.assertEqual(self.heard(), [(t["ref"], x) for x in ("opened", "answered", "waiting_for_customer", "solved", "rated")])
+        self.k.desks.clear(); self.k.of("kivu"); self.k.on_shift("kivu", "ama", False, MON + 360); self.assertEqual(len(self.heard()), 5)                 # read again from what is kept, nothing is told twice
+        self.k.write("kivu", "jean", t["id"], "It broke again", now=MON + 420); self.assertIn("reopened", [x for _, x in self.heard()[5:]] or ["none"])
+        text = json.dumps([e["payload"] for e in self.p.c.store.of("kivu", "OwnTicketMoved")]); self.assertNotIn("jean", text.lower()); self.assertNotIn("way", text)
 
 
 class PlanLines(unittest.TestCase):
@@ -210,6 +224,34 @@ class PlanLines(unittest.TestCase):
         self.do("ben", "keep_from", t, ["ama"], at=MON + 960, ok=False); self.do("ama", "keep_from", t, ["ben"], at=MON + 960); self.assertFalse(d().sees("ben", t)); self.do("ben", "away", "ama", at=MON + 960, ok=False)
         self.k.desks.clear(); self.assertEqual(d().find(t)["notFor"], ["ben"])
         for w in ("jean", "Jean", "delivery", "Ben"): self.assertNotIn(w, self.log())
+
+    def test_a_time_instead_of_waiting_kept_told_once_and_never_over_another_visit(self):
+        self.k.on_shift("kivu", "ama", False, MON); a, b = self.ask()["id"], self.ask("kofi")["id"]; d = lambda: self.k.of("kivu"); free = self.k.free_times("kivu", "jean", a, MON)
+        self.assertGreaterEqual(free[0] * 60 - MON, 3600); self.assertEqual(self.k.free_times("kivu", "kofi", a, MON), [])                                    # never another customer's ticket
+        for bad in (free[0] + 1, True, None, "9"): self.assertFalse(self.k.choose_time("kivu", "jean", a, bad, MON)["ok"])
+        self.assertTrue(self.k.choose_time("kivu", "jean", a, free[1], MON)["ok"]); self.assertNotIn(free[1], self.k.free_times("kivu", "kofi", b, MON)); self.assertFalse(self.k.choose_time("kivu", "kofi", b, free[1], MON)["ok"])
+        self.k.desks.clear(); seen = self.k.seen_by_customer("kivu", "jean", MON)[0]; self.assertEqual(seen["time"], free[1]); self.assertNotIn("Ama", json.dumps(seen))
+        told = []; self.p.notifier.notify = lambda kind, who, key, *x, **y: None if key in told else told.append(key) or key
+        self.k.on_shift("kivu", "ama", True, MON); self.k.tick("kivu", MON + 60); self.assertIsNone(d().find(a)["helper"]); self.assertEqual(d().find(b)["helper"], "ama")
+        near = free[1] * 60 - 10 * 60; self.assertEqual(self.k.remind("kivu", near - 600), []); self.assertEqual(self.k.remind("kivu", near), [d().find(a)["ref"]]); self.assertEqual(self.k.remind("kivu", near + 60), []); self.assertEqual(len(told), 1)
+        self.k.tick("kivu", free[1] * 60); self.assertEqual(d().find(a)["helper"], "ama")
+        for w in ("jean", "Jean", "delivery", "Ama"): self.assertNotIn(w, self.log())
+
+    def test_step_by_step_help_goes_to_a_person_with_what_was_done_and_never_into_the_log(self):
+        steps = [{"text": {"en": f"Do {i}"}, "ask": False} for i in range(3)]; g = self.do("ama", "set_guide", "", {"name": "Parcel", "kind": "", "words": ["delivery"], "steps": steps})["id"]; self.do("kofi", "set_guide", "", {"name": "x", "kind": "", "words": ["y"], "steps": steps}, ok=False)
+        a, b = self.ask()["id"], self.ask("kofi")["id"]; d = lambda: self.k.of("kivu"); self.assertIsNone(d().find(a)["helper"]); self.assertEqual(self.k.seen_by_customer("kivu", "jean", MON)[0]["guide"], {"step": "Do 0", "ask": False, "did": [], "of": 3})
+        for bad in (True, None, "0", 5): self.assertFalse(self.k.guide_answer("kivu", "jean", a, True, bad, MON)["ok"])
+        self.assertFalse(self.k.guide_answer("kivu", "kofi", a, True, 0, MON)["ok"]); self.assertTrue(self.k.guide_answer("kivu", "jean", a, True, 0, MON)["ok"]); self.k.desks.clear(); self.assertTrue(self.k.guide_person("kivu", "jean", a, MON + 60)["ok"])
+        t = d().find(a); self.assertEqual((t["helper"], t["guide"]["did"], t["guide"]["at"], t["guide"]["why"]), ("ama", ["Do 0"], "Do 1", "asked_person")); self.assertEqual(d().guides[0]["stops"], [0, 1, 0])
+        self.k.tick("kivu", MON + 29 * 60); self.assertIsNone(d().find(b)["helper"]); self.k.tick("kivu", MON + 30 * 60); self.k.desks.clear(); self.assertEqual((d().find(b)["guide"]["why"], d().find(b)["helper"]), ("idle", "ama"))
+        c = self.ask("eva")["id"]; self.do("ama", "remove_guide", g); self.k.desks.clear(); self.assertEqual((d().find(c)["guide"]["why"], d().find(c)["helper"]), ("changed", "ama"))
+        for w in ("jean", "delivery", "Do ", "Parcel"): self.assertNotIn(w, self.log())
+
+    def test_a_time_given_back_goes_into_the_line_and_a_visit_in_lynkbooking_is_never_double(self):
+        self.k.on_shift("kivu", "ama", False, MON); t = self.ask()["id"]; free = self.k.free_times("kivu", "jean", t, MON); self.k.choose_time("kivu", "jean", t, free[0], MON)
+        self.assertTrue(self.k.give_back_time("kivu", "jean", t, MON + 60)["ok"]); self.assertFalse(self.k.give_back_time("kivu", "jean", t, MON + 60)["ok"]); self.assertIn(free[0], self.k.free_times("kivu", "jean", t, MON))
+        e = self.p.bookings.engine("kivu"); e.s["units"]["u1"] = {"id": "u1", "person": "ama"}; e.s["busy"].append({"unit": "u1", "from": free[0] * 60, "to": free[0] * 60 + 3600, "why": "visit", "outside": None})
+        now = self.k.free_times("kivu", "jean", t, MON); self.assertNotIn(free[0], now); self.assertNotIn(free[1], now); self.assertIn(free[2], now); self.assertEqual(self.k.choose_time("kivu", "jean", t, free[0], MON)["why"], "time")
 
 
 class OpenApi(unittest.TestCase):

@@ -8,7 +8,6 @@ SAYS = re.compile(r"\bvoice[- ]?(?:message|note|mail)s?\b|\brecord(?:s|ing)? (?:
 TAKES = re.compile(r"\bMediaRecorder\b")
 NEVER = re.compile(r"\b(?:no|never|not|without)\b[^.]{0,60}(?:voice|record)", re.I)
 LEFT = {
-    "SUPPORT": {"web/emulators/support-page:sup_x_voice", "web/emulators/support-page:sup_nd_voice", "web/emulators/support-desk:sud_x_voice", "web/emulators/support-desk:sup_nd_voice"},
     "LynkRian": {"ts/src/rianspeech.ts"},
     "NOTICE": {"ts/src/soundview.ts"},
 }
@@ -38,6 +37,15 @@ class NoVoiceRecording(unittest.TestCase):
         self.assertEqual(sorted(set().union(*LEFT.values()) - found()), [], "taken out: remove it from LEFT, so it can never come back")
     def test_the_microphone_is_not_asked_for_to_record(self):
         with open(os.path.join(ROOT, "catalog", "permissions.v1.json"), encoding="utf-8") as f: self.assertNotIn("voice_message", f.read())
+
+    def test_the_shared_chat_support_and_attachments_offer_none(self):
+        def reg(name):
+            with open(os.path.join(ROOT, "catalog", name + ".v1.json"), encoding="utf-8") as f: return json.load(f)
+        with open(os.path.join(ROOT, "ts", "src", "chatview.ts"), encoding="utf-8") as f: self.assertNotIn("ui-mic", f.read())
+        chat, files = reg("chat"), reg("attachments")
+        self.assertNotIn("voice", chat["bodies"]); self.assertNotRegex(json.dumps(chat), r"ch_sign_recording|record_start")
+        self.assertNotIn("voice", reg("support")["routing"]["needs"]["list"])
+        self.assertNotIn("voice", files["bar"]["left"]); self.assertNotIn('"id": "voice"', json.dumps(files))
 
 
 if __name__ == "__main__":

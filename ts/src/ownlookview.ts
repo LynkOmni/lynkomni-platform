@@ -2,12 +2,13 @@
  *  time, from the engine ts/src/ownlook.ts, with what comes with a higher plan shown and named, never hidden. Drawn only here, inside the
  *  page of ts/src/supportownview.ts, which keeps the preview. Words: prefix olv_. Acts are olv:<what>:<id>; boxes are olv:<box>. */
 import { SUPPORT_PLANS } from "./supportplans.generated.js";
-import { olBetter, olCheck, olColours, olFooter, olMany, olMarkStars, olMarks, olReady, olSay, olWelcome, olWord } from "./ownlook.js";
-import type { OlBad, OlGreet, OlKind, OlMoment, OlMore, OlNow, OlPart, OlQuestion, OlTrial, OlWhen } from "./ownlook.js";
+import { olBetter, olCheck, olColours, olFooter, olMany, olMarkStars, olMarks, olReady, olSay, olTone, olWelcome, olWord } from "./ownlook.js";
+import type { OlBad, OlGreet, OlKind, OlMoment, OlMore, OlNow, OlPart, OlQuestion, OlTone, OlTrial, OlWhen } from "./ownlook.js";
 import type { SpLook, SpTier } from "./supportplan.js";
 import { noticeHtml } from "./errorbox.js";
 import { sortedOptions } from "./menuorder.js";
 import { qrSvg } from "./qr.js";
+import { copyFieldHtml } from "./copyfield.js";
 import { avatarHtml } from "./avatar.js";
 import { contrastX100, parseColour } from "./branding.js";
 import type { Mode } from "./branding.js";
@@ -38,7 +39,11 @@ const olvLines = (s: string): string[] => s.split("\n").map((x) => x.trim()).fil
 const OLV_WHEN: readonly OlWhen[] = ["open", "closed", "new", "back"];
 const OLV_BAD: Readonly<Record<OlBad["why"], string>> = { plan: "sow_e_plan", colour: "sow_e_colour", empty: "sud_empty", link: "olv_e_link", choices: "olv_e_choices", after: "olv_e_after", limit: "sow_e_plan", page: "olw_e_page", when: "olw_e_when", foot: "olv_e_foot", marks: "olv_e_marks" };
 /** What this person must correct, each with the way to its box, also when the box is in another part. */
-export const olvBadHtml = (L: OlvLook, st: OlvState): string => olCheck(st.tier, st.more).map((b) => noticeHtml(L.t, { level: "error", text: L.t(OLV_BAD[b.why]), fix: st.part === b.part && !["preset", "style", "code", "size", "shape", "ready", "letters", "sounds", "layout", "order"].includes(b.box) ? { label: L.t("fd_go_to", { field: L.t(`olv_p_${b.part}`) }), focus: `olv_${b.box.replace(/\W/g, "_")}` } : { label: L.t(`olv_p_${b.part}`), act: `olv:part:${b.part}` } })).join("");
+/** Choices beside each other; one of a higher plan says which plan. */
+const olvWays = (L: OlvLook, st: OlvState, list: readonly string[], now: string, box: string, froms: Readonly<Record<string, string>>, word: (x: string) => string, label: string): string => `<div class="sup-btns" role="group" aria-label="${L.esc(L.t(label))}">${list.map((x) => `<button type="button" data-act="olv:${box}:${x}" aria-pressed="${x === now}"${olvOff(L, st, froms[x] ?? "free")}>${L.esc(L.t(word(x)))}${olvFrom(L, st, froms[x] ?? "free")}</button>`).join("")}</div>`;
+/** How the assistant speaks, with the lines a customer meets in that way of speaking. */
+export const olvToneHtml = (L: OlvLook, st: OlvState): string => { const now = olTone("max", st.more), list = OV.tones.list; return `<h3>${L.esc(L.t("olt_title"))}</h3>${olvWays(L, st, list, now, "tone", Object.fromEntries(list.map((x) => [x, x === "plain" ? "free" : OV.tones.from])), (x) => `olt_${x}`, "olt_title")}<div class="owp-guide">${(["start", "check", "person"] as const).map((x) => `<p>${L.esc(L.t(`olt_${x}_${now}`))}</p>`).join("")}</div>`; };
+export const olvBadHtml = (L: OlvLook, st: OlvState): string => olCheck(st.tier, st.more).map((b) => noticeHtml(L.t, { level: "error", text: L.t(OLV_BAD[b.why]), fix: st.part === b.part && !["preset", "style", "code", "size", "shape", "ready", "letters", "sounds", "layout", "order", "tone"].includes(b.box) ? { label: L.t("fd_go_to", { field: L.t(`olv_p_${b.part}`) }), focus: `olv_${b.box.replace(/\W/g, "_")}` } : { label: L.t(`olv_p_${b.part}`), act: `olv:part:${b.part}` } })).join("");
 
 function olvQuestion(L: OlvLook, st: OlvState, q: OlQuestion, i: number): string {
   const { t } = L, before = st.more.questions.slice(0, i).filter((x) => x.kind === "choice"), opts = [{ value: "", label: t("olv_always") }, ...before.flatMap((b) => b.choices.map((c) => ({ value: JSON.stringify([b.id, c]), label: `${olvLang(b.ask, L.lang)} ${c}` })))];
@@ -58,7 +63,7 @@ function olvGreet(L: OlvLook, st: OlvState, g: OlGreet, i: number): string {
 const OLV_FOOT: Readonly<Record<string, string>> = { name: "sow_name", contact: "olv_contact", hours: "ohv_hours", links: "olv_links", social: "olv_social", legal: "olv_legal" };
 /** One part, ready to change. */
 export function olvPartHtml(L: OlvLook, st: OlvState, look: SpLook): string {
-  const m = st.more, { t, esc } = L, colour = (i: number): string => SUPPORT_PLANS.look.ready_colours[OV.ready[i]!.colour]!, ways = (list: readonly string[], now: string, box: string, froms: Readonly<Record<string, string>>, word: (x: string) => string): string => `<div class="sup-btns" role="group" aria-label="${esc(t(`olv_p_${st.part}`))}">${list.map((x) => `<button type="button" data-act="olv:${box}:${x}" aria-pressed="${x === now}"${olvOff(L, st, froms[x] ?? "free")}>${esc(t(word(x)))}${olvFrom(L, st, froms[x] ?? "free")}</button>`).join("")}</div>`;
+  const m = st.more, { t, esc } = L, colour = (i: number): string => SUPPORT_PLANS.look.ready_colours[OV.ready[i]!.colour]!, ways = (list: readonly string[], now: string, box: string, froms: Readonly<Record<string, string>>, word: (x: string) => string): string => olvWays(L, st, list, now, box, froms, word, `olv_p_${st.part}`);
   switch (st.part) {
     case "ready": return olvChoices(L, st, "ready", m.ready, (i) => `<i class="olv-swatch" style="background:${colour(i)}"></i><b class="olv-letters" style="${olvFont(OV.ready[i]!.letters, true)}">Aa</b>`);
     case "colours": return `<p>${esc(t("olv_as_main"))}</p>${(["second", "message", "button"] as const).map((k) => olvBox(L, st, k, `olv_${k}`, m[k], "#1D4ED8", { from: OV.colours_from[k], ltr: true })).join("")}<fieldset class="sow-set"><legend>${esc(t("olv_dark"))}</legend>${(["main", "second", "message", "button"] as const).map((k) => olvBox(L, st, `dark_${k}`, k === "main" ? "sow_colour" : `olv_${k}`, m.dark?.[k] ?? "", "#1D4ED8", { from: OV.dark.from, ltr: true })).join("")}</fieldset>`;
@@ -95,7 +100,7 @@ export function olvRatingHtml(L: OlvLook, m: OlMore): string {
 }
 /** The printed code: black on white for reading, or the business's own readable colour, as long as a phone can read it. */
 export function olvCodeHtml(L: OlvLook, look: SpLook, m: OlMore, address: string, logo = ""): string {
-  const c = olColours(look, m, "light"), dark = !!c && contrastX100(parseColour(c.main.fill)!, [255, 255, 255]) >= 450, style = m.code === "standard" || !dark ? "" : ` style="--olv-code:${c!.main.fill}"`; return `<figure class="olv-code olv-code-${m.code}"${style}>${m.code === "framed" ? olvLogo(look.name, logo) : ""}${qrSvg(address, L.t("olv_code_alt"), L.esc)}${m.code === "framed" ? `<figcaption dir="auto">${L.esc(look.name)}</figcaption>` : ""}</figure><p class="sup-ref" data-names="off"><bdi>${L.esc(address.replace("https://", ""))}</bdi></p>`;
+  const c = olColours(look, m, "light"), dark = !!c && contrastX100(parseColour(c.main.fill)!, [255, 255, 255]) >= 450, style = m.code === "standard" || !dark ? "" : ` style="--olv-code:${c!.main.fill}"`; return `<figure class="olv-code olv-code-${m.code}"${style}>${m.code === "framed" ? olvLogo(look.name, logo) : ""}${qrSvg(address, L.t("olv_code_alt"), L.esc)}${m.code === "framed" ? `<figcaption dir="auto">${L.esc(look.name)}</figcaption>` : ""}</figure>${copyFieldHtml(L.t, { name: L.t("gw_slug"), value: address, shown: address.replace("https://", "") })}`;
 }
 /** The printed code on paper: once, on a poster (A4) or as a sheet of 24 labels. Only what the page carries itself; dark on white, or a phone cannot read it. */
 export function olvPrintHtml(L: OlvLook, look: SpLook, m: OlMore, address: string, logo: string, what: "code" | "poster" | "labels"): string {
@@ -140,7 +145,7 @@ export function olvAct(L: OlvLook, st: OlvState, look: SpLook, act: string): { l
   else if (what === "ready") { const r = olReady(n, look, m); if (r && n < olMany(st.tier, "ready")) { st.more = r.more; return { look: r.look }; } }
   else if (what === "footer") m.footer.preset = n; else if (what === "foot") { if (!olvOff(L, st, OV.feet.from) && (m.feet ??= []).length < OV.feet.max) m.feet.push({ page: "", preset: 0 }); } else if (what === "fremove") m.feet?.splice(n, 1); else if (what === "chat") m.chat.shape = n; else if (what === "letters") m.letters = n; else if (what === "layout") { m.layout = n; m.order = []; } else if (what === "move") { const [x = "", to = ""] = a.split("-"), list = [...olvLay(m).order], i = list.indexOf(x), j = Number(to); if (!olvOff(L, st, OV.order.from) && i >= 0 && j >= 0 && j < list.length) { list.splice(j, 0, ...list.splice(i, 1)); m.order = list; } } else if (what === "sounds") { m.sounds = n; return { listen: n }; }
   else if (what === "listen") return { listen: m.sounds };
-  else if (what === "side") m.chat.side = a as OlMore["chat"]["side"]; else if (what === "size") m.chat.size = a as OlMore["chat"]["size"]; else if (what === "style") m.rating.style = a as OlMore["rating"]["style"]; else if (what === "code") m.code = a as OlMore["code"];
+  else if (what === "side") m.chat.side = a as OlMore["chat"]["side"]; else if (what === "size") m.chat.size = a as OlMore["chat"]["size"]; else if (what === "tone") m.tone = a as OlTone; else if (what === "style") m.rating.style = a as OlMore["rating"]["style"]; else if (what === "code") m.code = a as OlMore["code"];
   else if (what === "ask") m.questions.push({ id: `q${m.questions.reduce((x, q) => Math.max(x, Number(q.id.slice(1)) || 0), 0) + 1}`, ask: {}, kind: "text", choices: [], must: false });
   else if (what === "greet") { if (!olvOff(L, st, OV.greets.from) && m.greets.length < OV.greets.max) m.greets.push({ id: `g${m.greets.reduce((x, g) => Math.max(x, Number(g.id.slice(1)) || 0), 0) + 1}`, page: "", who: "", lang: "", open: "", days: [], words: {}, second: {} }); }
   else if (what === "gremove") m.greets.splice(n, 1); else if (what === "gday") { const [i, d] = a.split("-").map(Number) as [number, number], g = m.greets[i]; if (g) g.days = g.days.includes(d) ? g.days.filter((x) => x !== d) : [...g.days, d].sort(); }

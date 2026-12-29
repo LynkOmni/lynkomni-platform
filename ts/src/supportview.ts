@@ -2,6 +2,7 @@
  *  page: help offered first, ask for help with the promise shown before writing, the person's requests with one opened in place, and
  *  what support may see, with one tap to stop. The conversation itself is always the shared chat part (ts/src/chatview.ts). Text on a
  *  tinted box is the primary text colour. Words: the page's pack with the prefix sup_. Acts are sup:<what>:<id>; the chat's are ch:. */
+import { copyIconHtml } from "./copyfield.js";
 import { SUPPORT_RULES } from "./support.generated.js";
 import { suFastTopic, suPack, suPromise } from "./supportlive.js";
 import type { LiveSupport, SuAsk, SuCase, SuConsent, SuMate, SuTopic } from "./supportlive.js";
@@ -13,6 +14,9 @@ import { sortedOptions } from "./menuorder.js";
 import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
 import { sfMine, sfOpen, sfState, sfStep } from "./supportfind.js";
+import { srShopFirst } from "./supportroute.js";
+import { newTcState, timeChoiceAct, timeChoiceHtml, timeChoiceInput } from "./timechoice.js";
+import type { TcState } from "./timechoice.js";
 import type { SrStops } from "./supportroute.js";
 import { SupportSteps, scHistory } from "./supportcare.js";
 import type { ScStep } from "./supportcare.js";
@@ -22,16 +26,17 @@ import type { OutputKind } from "./outputs.js";
 
 export interface SupLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; chat: ChatLook; reg: ChatRegister;
   /** A moment (whole minutes since 1970) as a day and time in the reader's own language and time zone. */
-  when: (at: number) => string;
+  when: (at: number) => string; /** Only the day. */ day?: (at: number) => string;
   /** A helper's first name. */
   first: (id: string) => string; dir?: "ltr" | "rtl" }
 export interface SupState { who: Pick<SuAsk, "account" | "side" | "asks" | "service" | "level" | "lang" | "country">; now: number; topic: SuTopic; text: string; open: string; draft: string; warn: string[]; details: string; online: boolean; queued: number;
   offer: { kind: string; record: string } | null; why: boolean; missing: boolean; facts: Record<string, string | number | boolean>;
   /** How much it stops the person, an open ticket about the same thing, and the list's own search. */ stops: SrStops | ""; same: string; words: string; show: "all" | "open" | "solved"; /** The helper is writing at this moment. */ typing: boolean;
+  /** Choosing a time instead of waiting. */ time: TcState; /** When a buyer asked the shop: "" not yet, else how many days ago (the last choice stands for that long or longer). */ shop: string;
   /** The exact problem; what helps the person, before they said yes; inviting someone; LynkAssist's step-by-step help by ticket. */ issue: string; needs: string[] | null; mate: { open: boolean; who: string; as: SuMate["as"]; said: "" | "sent" | "empty" | "full" }; steps: Record<string, SupportSteps> }
-export const newSupMore = (): Pick<SupState, "issue" | "needs" | "mate" | "steps"> => ({ issue: "", needs: null, mate: { open: false, who: "", as: "colleague", said: "" }, steps: {} })
+export const newSupMore = (): Pick<SupState, "time" | "shop" | "issue" | "needs" | "mate" | "steps"> => ({ time: newTcState(), shop: "", issue: "", needs: null, mate: { open: false, who: "", as: "colleague", said: "" }, steps: {} })
 
-const supBtn = (L: SupLook, act: string, key: string, cls = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}">${L.esc(L.t(key))}</button>`;
+const supBtn = (L: SupLook, act: string, key: string, cls = "", more = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}"${more}>${L.esc(L.t(key))}</button>`;
 const supP = (L: SupLook, text: string, cls = ""): string => `<p${cls ? ` class="${cls}"` : ""}>${L.esc(text)}</p>`;
 
 /** Help offered first when a known problem touches the person: once, with why, and a real No. */
@@ -40,21 +45,28 @@ function supOffer(L: SupLook, st: SupState): string {
   return `<section class="sup-card sup-tint" role="status"><h2>${L.esc(L.t("sup_offer"))}</h2>${st.why ? supP(L, L.t("sup_offer_reason")) : ""}
     <div class="sup-btns">${supBtn(L, "sup:offer:yes", "sup_offer_yes", "sup-primary")}${supBtn(L, "sup:offer:no", "sup_offer_no")}${st.why ? "" : supBtn(L, "sup:offerwhy", "sup_offer_why")}</div></section>`;
 }
+const supShopNow = (st: SupState): ReturnType<typeof srShopFirst> => srShopFirst(st.topic, st.who.side, st.who.asks, st.shop === "" ? null : st.now - Number(st.shop) * 1440, st.now);
+/** A buyer's order: when the shop was asked, and what comes first until LynkOmni steps in. */
+function supShop(L: SupLook, st: SupState): { html: string; ours: boolean } {
+  const n = SUPPORT_RULES.routing.shop_first.days, [now, until] = supShopNow(st); if (now === "ours" && st.shop === "") return { html: "", ours: true };
+  const pick = [["", L.t("sup_shop_no")], ...Array.from({ length: n }, (_, i) => [String(i), (L.day ?? L.when)(st.now - i * 1440)]), [String(n), L.t("sup_shop_earlier")]] as [string, string][];
+  return { ours: now === "ours", html: `<label class="sup-field" for="supShop"><span>${L.esc(L.t("sup_shop_q"))}</span><select id="supShop" data-in="sup:shop" data-order="fixed" data-why="steps">${pick.map(([v, x]) => `<option value="${v}"${v === st.shop ? " selected" : ""}>${L.esc(x)}</option>`).join("")}</select></label>${now === "ours" ? "" : noticeHtml(L.t, { level: "info", text: now === "shop" ? L.t("sup_shop_first", { n }) : L.t("sup_shop_wait", { when: L.when(until!) }), fix: { label: L.t("sup_shop_go"), act: "sup:shop" } })}` };
+}
 /** Ask for help: the topic, what happened, and when a person answers, before anything is written. */
 function supAsk(L: SupLook, st: SupState): string {
   const o = sortedOptions(SUPPORT_RULES.topics.filter((x) => x !== "general").map((x) => ({ value: x as string, label: L.t(`sup_t_${x}`) })), L.lang).rest;
   const all = [...o, { value: "general", label: L.t("sup_t_general") }];      // "Something else" always closes the list
-  const p = suPromise({ ...st.who, topic: st.topic }, st.now), fast = suFastTopic(st.topic), issues = [...sortedOptions(SUPPORT_RULES.routing.issues.filter((x) => x.topic === st.topic).map((x) => ({ value: x.id as string, label: L.t(`sup_is_${x.id}`) })), L.lang).rest, { value: "", label: L.t("sup_t_general") }], v = { when: L.when(p.due) };
-  return `<section class="sup-card"><h2>${L.esc(L.t("sup_new"))}</h2>
+  const p = suPromise({ ...st.who, topic: st.topic }, st.now), fast = suFastTopic(st.topic), issues = [...sortedOptions(SUPPORT_RULES.routing.issues.filter((x) => x.topic === st.topic).map((x) => ({ value: x.id as string, label: L.t(`sup_is_${x.id}`) })), L.lang).rest, { value: "", label: L.t("sup_t_general") }], v = { when: L.when(p.due) }, shop = supShop(L, st);
+  return `<section class="sup-card" data-form><h2>${L.esc(L.t("sup_new"))}</h2>
     <label class="sup-field" for="supTopic"><span>${L.esc(L.t("sup_topic"))}</span><select id="supTopic" data-in="sup:topic">${all.map((x) => `<option value="${L.esc(x.value)}"${x.value === st.topic ? " selected" : ""}>${L.esc(x.label)}</option>`).join("")}</select></label>
     ${issues.length > 2 ? `<label class="sup-field" for="supIssue"><span>${L.esc(L.t("sup_issue"))}</span><select id="supIssue" data-in="sup:issue">${issues.map((x) => `<option value="${L.esc(x.value)}"${x.value === st.issue ? " selected" : ""}>${L.esc(x.label)}</option>`).join("")}</select></label>` : ""}
     ${st.topic === "safety" ? alertNoteHtml(L.t, { word: "take_care", text: L.t("sup_danger") }) : st.topic === "access" ? noticeHtml(L.t, { level: "info", text: L.t("sup_access") }) : ""}
-    <label class="sup-field" for="supStops"><span>${L.esc(L.t("sup_stops"))}</span><select id="supStops" data-in="sup:stops">${["", ...SUPPORT_RULES.routing.stops].map((x) => `<option value="${x}"${x === st.stops ? " selected" : ""}>${L.esc(L.t(x ? `sup_st_${x}` : "sup_st_none"))}</option>`).join("")}</select></label>
-    <label class="sup-field" for="supText"><span>${L.esc(L.t("sup_text"))}</span><textarea id="supText" rows="3" data-in="sup:text" data-draft="support:new" placeholder="${L.esc(L.t("sup_text_hint"))}">${L.esc(st.text)}</textarea></label>
+    ${shop.html}${!shop.ours ? "" : `<label class="sup-field" for="supStops"><span>${L.esc(L.t("sup_stops"))}</span><select id="supStops" data-in="sup:stops">${["", ...SUPPORT_RULES.routing.stops].map((x) => `<option value="${x}"${x === st.stops ? " selected" : ""}>${L.esc(L.t(x ? `sup_st_${x}` : "sup_st_none"))}</option>`).join("")}</select></label>
+    <label class="sup-field" for="supText"><span>${L.esc(L.t("sup_text"))}</span><textarea id="supText" rows="3" data-must data-must-say="${L.esc(L.t("sup_text_missing"))}" data-in="sup:text" data-draft="support:new" placeholder="${L.esc(L.t("sup_text_hint"))}">${L.esc(st.text)}</textarea></label>
     ${st.missing ? noticeHtml(L.t, { level: "error", text: L.t("sup_text_missing"), fix: { label: L.t("sup_text"), focus: "supText" } }) : ""}
     ${st.same ? noticeHtml(L.t, { level: "info", text: L.t("sup_similar"), fix: { label: L.t("sup_add"), act: `sup:add:${st.same}` }, also: [{ label: L.t("sup_start"), act: "sup:startnew" }] }) : ""}
     ${supP(L, L.t(fast ? "sup_fast" : p.open ? "sup_promise_open" : "sup_promise_closed", v))}
-    <div class="sup-btns">${supBtn(L, "sup:start", "sup_start", "sup-primary")}</div>${supP(L, L.t("sup_never"), "sup-note")}</section>`;
+    <div class="sup-btns">${supBtn(L, "sup:start", "sup_start", "sup-primary", " data-send")}</div>`}${supP(L, L.t("sup_never"), "sup-note")}</section>`;
 }
 /** A helper asks to see something: who, what, why, how long, and exactly which facts; Yes and No are equal. */
 function supConsent(L: SupLook, st: SupState, k: SuConsent): string {
@@ -66,14 +78,18 @@ const supOn = (k: SuConsent, now: number): boolean => k.state === "given" && now
 function supActive(L: SupLook, k: SuConsent): string {
   return `<div class="sup-live" role="status"><p><strong>${L.esc(L.t(`sup_c_${k.scope}`))}</strong></p><p>${L.esc(L.t("sup_active", { who: L.first(k.helper), when: L.when(k.until!) }))}</p>${supBtn(L, `sup:stop:${k.id}`, "sup_stop")}</div>`;
 }
+const supDay = (L: SupLook): ((at: number) => string) => L.day ?? L.when;
+/** A time of their own instead of waiting; urgent matters are helped now and are never put off. */
+const supTime = (H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string => (c.fast || c.step !== "waiting" || c.answered !== null ? "" : timeChoiceHtml({ t: L.t, esc: L.esc, when: L.when, day: supDay(L), clock: L.chat.clock }, "sup", st.time, H.later(c.id, st.now) ? c.time!.at : null, () => H.freeTimes(c.id, st.now)));
 /** Where the request stands, in words. */
 function supWhere(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
   const out: string[] = [], inc = c.incident ? H.incidents.find((i) => i.id === c.incident) : undefined;
   if (inc) out.push(noticeHtml(L.t, { level: inc.step === "resolved" ? "success" : "info", text: L.t(`sup_i_${inc.step}`) }));
   if (c.step === "assistant" && c.messages.some((m) => m.from === "assist") && !st.steps[c.id]) out.push(`<div class="sup-btns">${supBtn(L, `sup:solved:${c.id}`, "sup_solved")}</div>`);
-  const place = H.place(c.id, st.now);
-  if (place) out.push(supP(L, L.t("sup_place", { n: place.position })), supP(L, place.low === null ? L.t("sup_range_none") : L.t("sup_range", { low: place.low, high: place.high! })), `<div class="sup-btns">${supBtn(L, `sup:message:${c.id}`, "sup_message_me")}</div>`);
-  else if (c.step === "waiting" && c.promise !== null && c.answered === null && !inc) out.push(supP(L, L.t("sup_will_message", { when: L.when(c.promise) })));
+  const place = H.place(c.id, st.now), later = H.later(c.id, st.now);
+  if (later) out.push(supTime(H, L, st, c));
+  else if (place) out.push(supP(L, L.t("sup_place", { n: place.position })), supP(L, place.low === null ? L.t("sup_range_none") : L.t("sup_range", { low: place.low, high: place.high! })), `<div class="sup-btns">${supBtn(L, `sup:message:${c.id}`, "sup_message_me")}</div>`, supTime(H, L, st, c));
+  else if (c.step === "waiting" && c.promise !== null && c.answered === null && !inc) out.push(supP(L, L.t("sup_will_message", { when: L.when(c.promise) })), supTime(H, L, st, c));
   if (c.plan.length && sfOpen(c)) out.push(`<section class="sup-plan"><h3>${L.esc(L.t("sup_plan"))}</h3><ol data-order="fixed" data-why="steps">${c.plan.map((s) => `<li><span dir="auto">${L.esc(s.text)}</span>${s.done !== null ? ` <strong>${L.esc(L.t("sup_plan_done"))}</strong>` : ""}</li>`).join("")}</ol></section>`);
   out.push(supSteps(L, st, c));
   if (c.money) out.push(noticeHtml(L.t, { level: c.money === "confirmed" ? "success" : c.money === "refused" ? "warning" : "info", text: L.t(`sup_m_${c.money}`) }));
@@ -113,7 +129,7 @@ function supCase(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
   const seen = H.forPerson(st.who.account, c.id)!;
   const { msgs, live, lead } = supportTalk(H, { ...c, messages: seen.messages }, { name: L.first, now: st.now, me: st.who.account, team: (d) => supTeam(L.t, d), queued: st.online ? 0 : st.queued, esc: L.esc });
   const find = sfState(H, c, st.now, st.online, { name: L.first, team: (d) => supTeam(L.t, d), when: L.when });
-  const identity = find ? { who: "support" as const, ...(live ? { name: L.first(live), supervisor: lead(live) } : {}), ...find } : live ? { who: "support" as const, name: L.first(live), supervisor: lead(live) } : seen.messages.some((m) => m.from === "assist") ? { who: "assistant" as const } : undefined;
+  const identity = find ? { who: "support" as const, ...(live ? { name: L.first(live), supervisor: lead(live) } : {}), ...find } : live ? { who: "support" as const, name: L.first(live), supervisor: lead(live) } : H.later(c.id, st.now) ? { who: "support" as const } : seen.messages.some((m) => m.from === "assist") ? { who: "assistant" as const } : undefined;
   const asks = H.consents.filter((k) => k.case === c.id && k.account === st.who.account);
   const joined = st.typing && c.step === "assigned" && c.on !== null ? { sign: "typing", author: "support" } : undefined;
   return `<div class="sup-open">${supWhere(H, L, st, c)}${asks.filter((k) => k.state === "asked").map((k) => supConsent(L, st, k)).join("")}${asks.filter((k) => supOn(k, st.now)).map((k) => supActive(L, k)).join("")}
@@ -123,8 +139,8 @@ function supCase(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
 function supCases(H: LiveSupport, L: SupLook, st: SupState): string {
   const every = sfMine(H, st.who.account), mine = sfMine(H, st.who.account, st.show, st.words).filter((c, i, l) => l.indexOf(c) === i), many = every.length > 3;
   if (st.open && !mine.some((c) => c.id === st.open)) { const o = every.find((c) => c.id === st.open); if (o) mine.unshift(o); }
-  const rows = mine.map((c) => { const open = st.open === c.id;
-    return `<li class="sup-row"><button type="button" class="sup-q" data-act="sup:open:${L.esc(c.id)}" aria-expanded="${open}"><span class="sup-title">${L.esc(c.text)}</span><span class="sup-step">${L.esc(L.t(sfStep(c)))}</span><span class="sup-ref" data-names="off">${L.esc(L.t("sud_no", { id: c.ref }))}</span></button>${open ? supCase(H, L, st, c) : ""}</li>`; }).join("");
+  const rows = mine.map((c) => { const open = st.open === c.id, supRef = `<span class="sup-ref" data-names="off">${L.esc(L.t("sud_no", { id: c.ref }))}</span>`;
+    return `<li class="sup-row"><button type="button" class="sup-q" data-act="sup:open:${L.esc(c.id)}" aria-expanded="${open}"><span class="sup-title">${L.esc(c.text)}</span><span class="sup-step">${L.esc(L.t(sfStep(c)))}</span>${open ? "" : supRef}</button>${open ? `<p class="sup-numb">${supRef}${copyIconHtml(L.t, { name: L.t("sud_no", { id: c.ref }), value: c.ref })}</p>${supCase(H, L, st, c)}` : ""}</li>`; }).join("");
   return `<section class="sup-sec"><h2>${L.esc(L.t("sup_cases"))}</h2>${many ? `<div class="sup-find"><label class="sup-field" for="supFind"><span>${L.esc(L.t("sup_find"))}</span><input id="supFind" data-in="sup:find" data-recents="support-tickets" value="${L.esc(st.words)}" placeholder="LOCASE-" autocomplete="off"></label><label class="sup-field" for="supShow"><span>${L.esc(L.t("sup_show"))}</span><select id="supShow" data-in="sup:show">${(["all", "open", "solved"] as const).map((x) => `<option value="${x}"${x === st.show ? " selected" : ""}>${L.esc(L.t(x === "all" ? "sup_all" : x === "open" ? "sup_s_in_progress" : "sup_s_resolved"))}</option>`).join("")}</select></label></div>` : ""}${rows ? `<ul class="sup-list">${rows}</ul>` : supP(L, L.t(every.length ? "sup_no_match" : "sup_none"), "sup-note")}</section>`;
 }
 /** Everything the person ever allowed, newest first: a yes that still counts can be stopped here too. */
@@ -144,12 +160,12 @@ export function supportPageHtml(H: LiveSupport, L: SupLook, st: SupState): strin
 export function supportAct(H: LiveSupport, st: SupState, act: string, L?: SupLook): boolean {
   const [, what = "", a = "", b = ""] = act.split(":"), me = st.who.account;
   if (what === "start" || what === "startnew") {
-    st.missing = st.text.trim() === ""; if (st.missing) return true;
+    if (supShopNow(st)[0] !== "ours") return true; st.missing = st.text.trim() === ""; if (st.missing) return true;
     const kin = what === "start" && !suFastTopic(st.topic) ? sfMine(H, me, "open").find((c) => c.topic === st.topic && st.topic !== "general") : undefined; if (kin) { st.same = kin.id; return true; }
     const r = H.open({ ...st.who, topic: st.topic, text: st.text, at: st.now, ...(st.stops ? { stops: st.stops } : {}), ...(st.issue ? { issue: st.issue } : {}) }), steps = (SUPPORT_RULES.routing.procedures as Readonly<Record<string, readonly ScStep[]>>)[st.issue];
     if (r.ok && steps && H.find(r.id!)!.step === "assistant") st.steps[r.id!] = new SupportSteps(H, r.id!, steps); st.same = ""; st.stops = ""; st.issue = ""; if (r.ok) { st.open = r.id!; st.text = ""; st.topic = "general"; if (!st.online) st.queued = 1; } return true;
   }
-  if (what === "open") { st.open = st.open === a ? "" : a; st.draft = ""; st.warn = []; st.details = ""; return true; }
+  if (what === "open") { st.time = newTcState(); st.open = st.open === a ? "" : a; st.draft = ""; st.warn = []; st.details = ""; return true; }
   if (what === "new") { st.open = ""; st.draft = ""; st.warn = []; st.details = ""; return true; }
   if (what === "add") { const r = H.write(a, st.text, st.now, me); if (r.ok) { st.open = r.id!; st.text = ""; st.same = ""; } return true; }
   if (what === "wrong") return H.wrongTeam(me, a, st.now).ok;
@@ -163,6 +179,7 @@ export function supportAct(H: LiveSupport, st: SupState, act: string, L?: SupLoo
   if (what === "needsave") { H.setNeeds(me, st.needs ?? [], true); st.needs = null; return true; }
   if (what === "file" && L) { const c = H.find(a); if (c && H.forPerson(me, a)) deliverOutput(scHistory(c, { t: L.t, when: L.when, name: L.first, lang: L.lang, dir: L.dir ?? "ltr", me }), b as OutputKind); return false; }
   if (what === "solved") return H.solvedByAssist(a, st.now).ok;
+  if (what === "time") { const id = st.open; return timeChoiceAct(st.time, a, { choose: (at) => H.chooseTime(id, at, st.now).ok, back: () => H.giveBackTime(id, st.now).ok }); }
   if (what === "message") return H.messageMe(a, st.now).ok;
   if (what === "yes" || what === "no") return H.answerConsent(me, a, what === "yes", st.now).ok;
   if (what === "stop") return H.endConsent(me, a, st.now).ok;
@@ -173,8 +190,8 @@ export function supportAct(H: LiveSupport, st: SupState, act: string, L?: SupLoo
 /** Typing and choosing on the page; "chosen" draws again. */
 export function supportInput(H: LiveSupport, st: SupState, box: string, value: string, on = false): "typed" | "chosen" | "" {
   const [area, k, id = ""] = box.split(":"); if (area !== "sup") return "";
-  if (k === "text") st.text = value; else if (k === "stops") st.stops = value as SupState["stops"]; else if (k === "issue") st.issue = value; else if (k === "matewho") st.mate.who = value; else if (k === "mateas") st.mate.as = value as SuMate["as"];
-  else if (k === "find") st.words = value; else if (k === "topic") { st.topic = value as SuTopic; st.issue = ""; st.same = ""; return "chosen"; } else if (k === "show") { st.show = value as SupState["show"]; return "chosen"; }
+  if (k === "time") return timeChoiceInput(st.time, id, value) ? "chosen" : ""; if (k === "text") st.text = value; else if (k === "stops") st.stops = value as SupState["stops"]; else if (k === "issue") st.issue = value; else if (k === "shop") { st.shop = value; return "chosen"; } else if (k === "matewho") st.mate.who = value; else if (k === "mateas") st.mate.as = value as SuMate["as"];
+  else if (k === "find") st.words = value; else if (k === "topic") { st.topic = value as SuTopic; st.issue = ""; st.same = ""; st.shop = ""; return "chosen"; } else if (k === "show") { st.show = value as SupState["show"]; return "chosen"; }
   else if (k === "need") { const now = st.needs ?? H.needsOf(st.who.account); st.needs = on ? [...now, id] : now.filter((x) => x !== id); return "chosen"; } else return "";
   return "typed";
 }

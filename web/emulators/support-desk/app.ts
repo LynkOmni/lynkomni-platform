@@ -143,7 +143,7 @@ function act(a: string): void {
   if (area === "ch") {
     if (what === "send" || what === "sendmasked") { send(V.draft, what === "sendmasked"); return; }
     if (what === "edit") { V.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
-    if (what === "attach" || what === "record") { V.msg = null; send(t(what === "attach" ? "sud_x_photo" : "sud_x_voice")); return; }
+    if (what === "attach") { V.msg = null; send(t("sud_x_photo")); return; }
     if (what === "details") { V.details = V.details === id ? "" : id; draw(); return; }
     if (what === "closedetails") { V.details = ""; draw(); }
     return;

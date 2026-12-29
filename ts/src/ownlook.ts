@@ -23,17 +23,19 @@ export interface OlGreet { id: string; page: string; who: "" | "new" | "back"; l
 export interface OlNow { open: boolean; back: boolean; /** The page of the website the customer is on, and the day of the week there (1 Monday). */ page?: string; day?: number; /** A mark of the visitor, so the same person always meets the same version. */ visitor?: string }
 export type OlRating = keyof typeof OP.ratings;
 export type OlCode = keyof typeof OP.codes;
+export type OlTone = (typeof OP.tones.list)[number];
 export interface OlMore {
   ready: number; second: string; message: string; button: string;
   words: Partial<Record<OlMoment, OlWords>>; welcomes: Partial<Record<OlWhen, OlWords>>; greets: OlGreet[];
   footer: { preset: number; contact: string; links: string[]; social: string[]; legal: string; /** The foot in one or two columns (Pro). */ columns?: number; /** What each picture in the foot shows, for people who cannot see it (Pro). */ shows?: string[] };
   chat: { shape: number; side: "start" | "end"; words: OlWords; size: "small" | "medium" | "large"; /** A few words that come in beside the button once (Pro). */ hello?: OlWords };
   letters: number; sounds: number; /** The order of the page's parts and how its head looks. */ layout: number; /** The business's own order of those parts (Pro); empty follows the layout. */ order?: string[]; questions: OlQuestion[]; rating: { style: OlRating; ask: OlWords; /** The business's own marks, one on each line, from the worst to the best (Max). */ marks?: OlWords }; code: OlCode;
+  /** How its assistant speaks (Pro); absent: plain. */ tone?: OlTone;
   /** The colours while the screen is dark, apart from the others (Max); empty: as the light page. */ dark: { main: string; second: string; message: string; button: string };
   /** Another foot for some pages of the website (Max). */ feet: { page: string; preset: number }[];
 }
-export const newOlMore = (): OlMore => ({ ready: 0, second: "", message: "", button: "", words: {}, welcomes: {}, greets: [], footer: { preset: 0, contact: "", links: [], social: [], legal: "", columns: 1, shows: [] }, chat: { shape: 0, side: "end", words: {}, size: "medium", hello: {} }, letters: 0, sounds: 0, layout: 0, order: [], questions: [], rating: { style: "stars", ask: {}, marks: {} }, code: "standard", dark: { main: "", second: "", message: "", button: "" }, feet: [] });
-export type OlPart = "ready" | "colours" | "words" | "footer" | "chat" | "letters" | "sounds" | "layout" | "questions" | "rating" | "code" | "greets";
+export const newOlMore = (): OlMore => ({ ready: 0, second: "", message: "", button: "", words: {}, welcomes: {}, greets: [], footer: { preset: 0, contact: "", links: [], social: [], legal: "", columns: 1, shows: [] }, chat: { shape: 0, side: "end", words: {}, size: "medium", hello: {} }, letters: 0, sounds: 0, layout: 0, order: [], questions: [], rating: { style: "stars", ask: {}, marks: {} }, tone: "plain", code: "standard", dark: { main: "", second: "", message: "", button: "" }, feet: [] });
+export type OlPart = "ready" | "colours" | "words" | "footer" | "chat" | "letters" | "sounds" | "layout" | "questions" | "rating" | "code" | "greets" | "assistant";
 export interface OlBad { part: OlPart; why: "plan" | "colour" | "empty" | "link" | "choices" | "after" | "limit" | "page" | "when" | "foot" | "marks"; box: string }
 
 const olAny = (w: OlWords | undefined): boolean => !!w && Object.values(w).some((x) => x.trim() !== "");
@@ -46,6 +48,8 @@ export function olMany(tier: SpTier, what: "ready" | "footer" | "chat" | "letter
 }
 /** A web address a customer may be sent to: https only, a real host, nothing hidden in it. */
 export function olLink(x: string): boolean { const m = /^https:\/\/(?=[^/?#:]*\.)[^\s/?#@\\:%[\]]+(?::([0-9]{1,5}))?(?:[/?#]\S*)?$/i.exec(x.trim()); return !!m && Number(m[1] ?? 0) <= 65_535; }
+/** How the assistant of this look speaks on this plan. */
+export const olTone = (tier: SpTier, m: OlMore): OlTone => (olFrom(tier, OP.tones.from) ? m.tone ?? "plain" : "plain");
 /** The business's own marks for a rating, one on each line, from the worst to the best. */
 export const olMarks = (text: string): string[] => [...new Set(text.split("\n").map((x) => [...x.trim()].slice(0, 20).join("").trim()).filter(Boolean))];
 /** How many stars each of n marks counts for: the first 1, the last 5, the others evenly between. */
@@ -79,7 +83,7 @@ export function olCheck(tier: SpTier, m: OlMore): OlBad[] {
     if (!olAny(q.ask)) no("questions", "empty", `ask${i}`); if (q.kind === "choice" && new Set(q.choices.map((c) => c.trim()).filter(Boolean)).size < 2) no("questions", "choices", `choices${i}`);
     if (q.after) { if (!olFrom(tier, OP.question_after_from)) no("questions", "plan", `after${i}`); else { const b = m.questions.findIndex((x) => x.id === q.after!.id); if (b < 0 || b >= i || m.questions[b]!.kind !== "choice" || !m.questions[b]!.choices.includes(q.after.is)) no("questions", "after", `after${i}`); } }
   });
-  if (!olFrom(tier, OP.ratings[m.rating.style])) no("rating", "plan", "style"); if (m.rating.style === "own" && olFrom(tier, OP.ratings.own) && (!olAny(m.rating.marks) || Object.values(m.rating.marks!).some((v) => v.trim() !== "" && (olMarks(v).length < OP.own_marks[0] || olMarks(v).length > OP.own_marks[1])))) no("rating", "marks", "marks"); if ((m.footer.shows ?? []).some((x) => x.trim() !== "") && !olFrom(tier, OP.foot_pictures.from)) no("footer", "plan", "shows0"); if (olAny(m.rating.ask) && !olFrom(tier, OP.rating_question_from)) no("rating", "plan", "ask"); if (!olFrom(tier, OP.codes[m.code])) no("code", "plan", "code");
+  if ((m.tone ?? "plain") !== "plain" && !olFrom(tier, OP.tones.from)) no("assistant", "plan", "tone"); if (!olFrom(tier, OP.ratings[m.rating.style])) no("rating", "plan", "style"); if (m.rating.style === "own" && olFrom(tier, OP.ratings.own) && (!olAny(m.rating.marks) || Object.values(m.rating.marks!).some((v) => v.trim() !== "" && (olMarks(v).length < OP.own_marks[0] || olMarks(v).length > OP.own_marks[1])))) no("rating", "marks", "marks"); if ((m.footer.shows ?? []).some((x) => x.trim() !== "") && !olFrom(tier, OP.foot_pictures.from)) no("footer", "plan", "shows0"); if (olAny(m.rating.ask) && !olFrom(tier, OP.rating_question_from)) no("rating", "plan", "ask"); if (!olFrom(tier, OP.codes[m.code])) no("code", "plan", "code");
   return bad;
 }
 /** A ready look: its main colour and the letters, foot and button that go with it; the business's own words stay. A foot that needs
@@ -140,7 +144,7 @@ export function olDown(tier: SpTier, m: OlMore): OlMore {
   for (const k of OP.words as readonly OlMoment[]) if (!olFrom(tier, OP.words_from[k])) delete x.words[k]; for (const k of Object.keys(OP.welcome_when) as OlWhen[]) if (!olFrom(tier, OP.welcome_when[k])) delete x.welcomes[k];
   x.greets = !olFrom(tier, OP.greets.from) ? [] : olFrom(tier, OP.greets.more_from) ? x.greets : x.greets.filter((g) => !g.lang && !g.open && !g.days.length).map((g) => ({ ...g, second: {} }));
   if (!olFrom(tier, OP.button_words_from)) x.chat.words = {}; if (!olFrom(tier, OP.button_size_from)) x.chat.size = "medium"; if (!olFrom(tier, OP.ratings[x.rating.style])) x.rating.style = "stars"; if (!olFrom(tier, OP.ratings.own) || !x.rating.marks) x.rating.marks = {}; if (!olFrom(tier, OP.foot_pictures.from) || !x.footer.shows) x.footer.shows = []; if (!olFrom(tier, OP.rating_question_from)) x.rating.ask = {}; if (!olFrom(tier, OP.codes[x.code])) x.code = "standard";
-  if (!olFrom(tier, OP.order.from) || !x.order) x.order = []; if (!olFrom(tier, OP.hello_from) || !x.chat.hello) x.chat.hello = {}; if (!olFrom(tier, OP.columns_from) || !x.footer.columns) x.footer.columns = 1;
+  if (!olFrom(tier, OP.tones.from) || !x.tone) x.tone = "plain"; if (!olFrom(tier, OP.order.from) || !x.order) x.order = []; if (!olFrom(tier, OP.hello_from) || !x.chat.hello) x.chat.hello = {}; if (!olFrom(tier, OP.columns_from) || !x.footer.columns) x.footer.columns = 1;
   if (!olFrom(tier, OP.dark.from) || !x.dark) x.dark = { main: "", second: "", message: "", button: "" }; if (!olFrom(tier, OP.feet.from) || !x.feet) x.feet = [];
   const max = spLimit(tier, "questions_before"), links = spLimit(tier, "footer_links"); if (!olFrom(tier, OP.question_after_from)) x.questions = x.questions.filter((q) => !q.after); if (max !== null) x.questions = x.questions.slice(0, max);
   if (links !== null) { x.footer.links = x.footer.links.slice(0, links); x.footer.social = x.footer.social.slice(0, Math.max(0, links - x.footer.links.length)); } if (olCheck(tier, x).some((b) => b.part === "footer")) x.footer.preset = 0;

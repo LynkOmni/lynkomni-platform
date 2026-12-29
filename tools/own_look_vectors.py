@@ -35,6 +35,7 @@ def random_whole(r, loud):
     if some(): l["address"] = "help.kivu.example"
     if some(): l["footer"] = ["a"] * pick([1, 11, 31])
     if some(): m["ready"] = r.randrange(32)
+    if some(): m["tone"] = pick(O.P["tones"]["list"])
     for k in ("second", "message", "button"):
         if some(): m[k] = pick(["#1D4ED8", "blue", "#FFEE00"])
     for k in O.P["words"]:
