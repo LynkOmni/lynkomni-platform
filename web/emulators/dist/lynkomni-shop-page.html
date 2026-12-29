@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ETd6xG/iJ3HHZgs6jI5CWQrjx7clm+Rs3evqm/H8ft0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-HO6CGV+n69zedwo2YFf8x0Gdk5ykoH1SMSw4y+3klRw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMarket Shop Page</title>
 <meta name="description" content="Interactive emulator of LynkMarket and a shop page on a person's own phone (shop.lynkomni.com): every category a shop offers, search and filters, one item, comparing up to four items with the price for their size, a basket for each shop, pickup or delivery with the full amount before paying, then the payment. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -1949,7 +1949,7 @@ nav.crumbs.compact.way-back { margin: 0 0 4px; padding: 0; }
 .mk-less { color: var(--status-success-text); font-weight: 700; } .mk-lname .mk-less { display: block; font-size: 14px; } .mk-deal { color: var(--brand-ink); font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
 .mk-now { display: block; } .mk-big .mk-sub { display: block; font: 400 14px var(--font-body); margin-block-start: 4px; }
 .mk-deals ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .mk-deals li { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow-wrap: anywhere; }
-.mk-save dd { color: var(--status-success-text); font-weight: 700; } .mk-codebox .mk-find { margin-block: 8px 0; }
+.mk-save dd { color: var(--status-success-text); font-weight: 700; } .mk-codebox { margin-block: 12px; }
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num, .yn-code, .bf-num, .mk-code) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num, .yn-code, .bf-num, .mk-code) { letter-spacing: 0 !important; text-spacing-trim: space-all; }
@@ -14173,7 +14173,7 @@ function mofFound(listings, deals, now) {
 const MOF_WHY = { unknown: "mko_unknown", not_yet: "mko_not_yet", over: "mko_code_over", used_up: "mko_used_up", used_before: "mko_used_before", not_these: "mko_not_these", spend_more: "mko_spend_more" };
 function mofCodeHtml(shop, typed, asked, why, o, online) {
     const { t, esc } = o, said = !asked ? "" : why === null ? noticeHtml(t, { level: "success", text: t("mko_code_ok") }) : why === "unknown" ? noticeHtml(t, { level: "error", text: t("mko_unknown"), field: "mkCode", how: t("fd_type_again") }) : noticeHtml(t, { level: "info", text: t(MOF_WHY[why]) });
-    return `<details class="mk-tools mk-codebox"${asked || typed ? " open" : ""}><summary>${esc(t("mko_code"))}</summary><div class="mk-find"><label for="mkCode">${esc(t("mko_code"))}</label><div class="mk-findrow"><input id="mkCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="${MARKET.offers.code.longest + 4}" placeholder="SPRING-10" value="${esc(typed)}" data-in="mk:code" data-unsaved="off"><button type="button" class="${o.btn.secondary}" data-act="mk:usecode:${esc(shop)}"${online ? "" : ` disabled data-why="${esc(t("fd_go_online"))}"`}>${esc(t("mko_use_code"))}</button></div>${said}</div></details>`;
+    return `<div class="mk-find mk-codebox"><label for="mkCode">${esc(t("mko_code"))}</label><div class="mk-findrow"><input id="mkCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="SPRING-10" value="${esc(typed)}" data-in="mk:code" data-unsaved="off"><button type="button" class="${o.btn.secondary}" data-act="mk:usecode:${esc(shop)}"${online ? "" : ` disabled data-why="${esc(t("fd_go_online"))}"`}>${esc(t("mko_use_code"))}</button></div>${said}</div>`;
 }
 const mofSavedHtml = (sum, cur, o) => (sum ? `<div class="mk-save"><dt>${o.esc(o.t("mko_saved"))}</dt><dd>${o.esc(o.money(-sum, cur))}</dd></div>` : "");
 

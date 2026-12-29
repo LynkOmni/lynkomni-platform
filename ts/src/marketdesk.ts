@@ -58,7 +58,8 @@ export class MarketDesk {
     const said = this.told && !this.told.field ? noticeHtml(t, { level: this.told.level, text: this.told.text, ...(this.told.how ? { how: this.told.how } : {}) } as Parameters<typeof noticeHtml>[1]) : "";
     const off = o.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
     const body = this.tab === "orders" ? (this.d.orders.some((x) => x.id === this.open) ? this.order(o) : this.orders(o)) : this.tab === "problems" ? this.problems(o) : this.tab === "returns" ? this.returns(o) : this.tab === "reviews" ? this.reviews(o) : this.tab === "brands" ? this.B.html(o) : this.tab === "choices" ? this.O.html(o) : this.tab === "offers" ? this.F.html(o) : this.figures(o);
-    return `<div class="ms" data-item="market_orders">${tabs}${said}${off}<div class="ms-body">${body}</div></div>`;
+    const inside = (this.tab === "choices" && this.O.open) || (this.tab === "offers" && this.F.open);          // one item or one offer fills the screen; its Back leads to the list
+    return `<div class="ms" data-item="market_orders">${inside ? "" : tabs}${said}${off}<div class="ms-body">${body}</div></div>`;
   }
   private empty(o: MsLook, word: string, next = ""): string { return `<div class="card ms-empty"><p><strong>${o.esc(o.t(word))}</strong></p>${next ? `<p>${o.esc(o.t(next))}</p>` : ""}</div>`; }
   private btn(o: MsLook, act: string, word: string, main = false, vars?: Record<string, string | number>): string { return `<button type="button" class="${main ? "primary inline" : "ghost inline"}"${main && /^(answer|say):/.test(act) ? " data-send" : ""} data-act="ms:${act}"${o.online ? "" : ` disabled data-why="${o.esc(o.t("fd_go_online"))}"`}><span>${o.esc(o.t(word, vars))}</span></button>`; }
