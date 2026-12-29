@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rF5ph2orbE2/smFU9RAiihjcfZnqgsDhmPYdjf0thDE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Txw5J7MVrCkjCV12sKsPK5kAeLV8VJeDA5igpbBkjk0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkKiosk</title>
 <meta name="description" content="Interactive emulator of LynkKiosk, the self-service kiosk: check in or out with LynkAttend, take a ticket with LynkQueue and give an answer with LynkSurvey, by touch or by buttons only, with or without internet.">
@@ -19521,7 +19521,7 @@ class EssentialView {
         this.c = c;
     }
     t = (w, v) => this.c.t(w, v);
-    act = (a, word, o = {}) => `<button type="button" class="${o.cls ?? "secondary"}" data-act="${esEsc(this.c.prefix + a)}"${o.attrs ?? ""}${o.why ? ` disabled data-why="${esEsc(o.why)}"` : ""}>${o.icon ? this.c.icon(o.icon) : ""}<span>${esEsc(this.t(word, o.v))}</span></button>`;
+    act = (a, word, o = {}) => `<button type="button" class="${o.cls ?? "secondary"}" ${/^(check$|do)/.test(a) && o.cls === "primary" ? "data-send " : ""}data-act="${esEsc(this.c.prefix + a)}"${o.attrs ?? ""}${o.why ? ` disabled data-why="${esEsc(o.why)}"` : ""}>${o.icon ? this.c.icon(o.icon) : ""}<span>${esEsc(this.t(word, o.v))}</span></button>`;
     day = (d) => new Intl.DateTimeFormat(this.c.lang(), { day: "numeric", month: "long", timeZone: "UTC" }).format(d * ES_DAY_S * 1000);
     when = (s) => new Intl.DateTimeFormat(this.c.lang(), { dateStyle: "medium", timeStyle: "short" }).format(s * 1000);
     size(o) {
@@ -19537,7 +19537,7 @@ class EssentialView {
     get kind() { return esService(this.service).detail; }
     get known() { return this.kind === "phone" && !this.c.till && !!this.detail; }
     get typed() { return this.kind === "phone" ? (this.known ? this.detail : this.c.number("esPhone") ?? "") : this.detail.trim(); }
-    box = (id, word, value, name, hint, o = "") => `<label class="field" for="${id}"><span>${esEsc(this.t(word))}</span><input id="${id}" type="text" autocomplete="off" data-in="${esEsc(this.c.prefix + name)}" value="${esEsc(value)}" placeholder="${esEsc(hint)}"${o}></label>`;
+    box = (id, word, value, name, hint, o = "") => `<label class="field" for="${id}"><span>${esEsc(this.t(word))}</span><input id="${id}"${name === "whom" ? "" : " data-must"} type="text" autocomplete="off" data-in="${esEsc(this.c.prefix + name)}" value="${esEsc(value)}" placeholder="${esEsc(hint)}"${o}></label>`;
     card = (title, body, attrs = "") => `<section class="card rw-card"${attrs}><h2>${esEsc(title)}</h2>${body}</section>`;
     list = (rows, why) => `<ul class="rw-list es-list" role="list" ${why === "alpha" ? 'data-order="alpha"' : `data-order="fixed" data-why="${why}"`}>${rows}</ul>`;
     html() {
@@ -19595,11 +19595,11 @@ class EssentialView {
         return false; return true; }
     lowHtml(s) {
         const cur = this.k.providers.find((p) => p.id === s.provider).currency, eg = (n) => new Intl.NumberFormat(this.c.lang(), { minimumFractionDigits: this.c.decimals(cur) }).format(n), num = ' inputmode="decimal" dir="ltr"', on = this.k.watches.find((w) => w.saved.id === s.id);
-        return `<div class="es-more kd-full">${this.box("esLow", "es_low_line", this.field, "field", eg(5), num)}<label class="es-agree"><input type="checkbox" data-act="${esEsc(this.c.prefix)}lowbuys"${this.lowBuys ? " checked" : ""}><span>${esEsc(this.t("es_low_buys"))}</span></label>${this.lowBuys ? this.box("esLowAmount", "es_low_amount", this.amount, "amount", eg(20), num) + this.box("esLowMost", "es_low_most", this.lowMost, "lowmost", eg(80), num) : ""}<p class="note">${esEsc(this.t("es_low_rule"))}</p><span class="es-two">${this.act("dolow", "es_save", { cls: "primary" })}${on ? this.act(`unlow:${on.id}`, "es_stop") : ""}</span></div>`;
+        return `<div class="es-more kd-full" data-form>${this.box("esLow", "es_low_line", this.field, "field", eg(5), num)}<label class="es-agree"><input type="checkbox" data-act="${esEsc(this.c.prefix)}lowbuys"${this.lowBuys ? " checked" : ""}><span>${esEsc(this.t("es_low_buys"))}</span></label>${this.lowBuys ? this.box("esLowAmount", "es_low_amount", this.amount, "amount", eg(20), num) + this.box("esLowMost", "es_low_most", this.lowMost, "lowmost", eg(80), num) : ""}<p class="note">${esEsc(this.t("es_low_rule"))}</p><span class="es-two">${this.act("dolow", "es_save", { cls: "primary" })}${on ? this.act(`unlow:${on.id}`, "es_stop") : ""}</span></div>`;
     }
     homeCard() {
         const cur = this.k.providers[0].currency, m = this.k.home?.members ?? {}, rows = Object.entries(m).map(([who, most]) => { const spent = this.k.month(who); return `<li data-label="${esEsc(who)}"><strong data-names="off">${esEsc(who)}</strong><span class="note">${esEsc(this.t("es_home_spent", { spent: this.c.money(spent, cur), most: this.c.money(most, cur) }))}</span><progress max="100" value="${most ? Math.min(100, Math.floor((spent * 100) / most)) : 100}" aria-label="${esEsc(who)}"></progress>${this.act(`homeoff:${who}`, "es_remove")}</li>`; }).join("");
-        const form = this.open === "home" ? `<div class="es-more">${this.box("esWho", "es_home_who", this.who2, "who", this.t("es_whom_hint"))}${this.box("esHomeMost", "es_home_most", this.field, "field", new Intl.NumberFormat(this.c.lang()).format(100), ' inputmode="decimal" dir="ltr"')}${this.act("dohome", "es_home_add", { cls: "primary" })}</div>` : this.act("open:home", "es_home_add");
+        const form = this.open === "home" ? `<div class="es-more" data-form>${this.box("esWho", "es_home_who", this.who2, "who", this.t("es_whom_hint"))}${this.box("esHomeMost", "es_home_most", this.field, "field", new Intl.NumberFormat(this.c.lang()).format(100), ' inputmode="decimal" dir="ltr"')}${this.act("dohome", "es_home_add", { cls: "primary" })}</div>` : this.act("open:home", "es_home_add");
         return this.card(this.t("es_home"), `<p class="note">${esEsc(this.t("es_home_rule"))}</p>${rows ? this.list(rows, "alpha") : ""}${form}`);
     }
     money(text, provider) { return text.trim() ? ckParseAmount(text, this.c.decimals(this.k.providers.find((p) => p.id === provider).currency)) : null; }
@@ -19628,7 +19628,7 @@ class EssentialView {
         const limits = rule.least && rule.most ? `<p class="note">${esEsc(this.t("es_limits", { least: this.c.money(rule.least, p.currency), most: this.c.money(rule.most, p.currency) }))}</p>` : "";
         const amount = asks ? this.box("esAmount", s.amount === "due_or_open" ? "es_amount_due" : "es_amount", this.amount, "amount", new Intl.NumberFormat(this.c.lang(), { minimumFractionDigits: this.c.decimals(p.currency) }).format(10), ' inputmode="decimal" dir="ltr"') + limits : "";
         const wrong = this.tried && this.problem ? noticeHtml(this.t, { level: "error", text: this.t(ES_NO[this.problem]), how: this.t(this.problem === "amount" ? "es_f_amount" : this.problem === "provider_down" ? "es_f_later" : this.problem === "offer_gone" || this.problem === "offer" ? "es_f_offer" : "es_f_detail") }) : "";
-        return this.card(this.t(ES_SERVICE[this.service]), `<p class="note"><bdi data-names="off">${esEsc(p.name)}</bdi>${o ? `${this.size(o) ? ` · <bdi>${esEsc(this.size(o))}</bdi>` : ""} · ${esEsc(this.c.money(o.amount, o.currency))}` : ""}</p>${field}${amount}${this.box("esWhom", "es_whom", this.whom, "whom", this.t("es_whom_hint"))}${wrong}${this.act("check", "es_check", { cls: "primary", attrs: " data-wait", ...(this.c.online() ? {} : { why: this.t("es_offline") }) })}`);
+        return this.card(this.t(ES_SERVICE[this.service]), `<p class="note"><bdi data-names="off">${esEsc(p.name)}</bdi>${o ? `${this.size(o) ? ` · <bdi>${esEsc(this.size(o))}</bdi>` : ""} · ${esEsc(this.c.money(o.amount, o.currency))}` : ""}</p>${field}${amount}${this.box("esWhom", "es_whom", this.whom, "whom", this.t("es_whom_hint"))}${wrong}${this.act("check", "es_check", { cls: "primary", attrs: " data-wait", ...(this.c.online() ? {} : { why: this.t("es_offline") }) })}`, " data-form");
     }
     rows(q) {
         const m = (n, cur = q.currency) => this.c.money(n, cur), one = this.step === "one" ? this.k.buys.get(this.one)?.for ?? "" : this.whom;
@@ -19671,7 +19671,7 @@ class EssentialView {
         const share = this.k.shares.get(b.id), shared = share ? `<p class="note">${esEsc(this.t("es_shared", { n: Object.keys(share).length - 1, amount: this.c.money(Object.values(share).at(-1), b.quote.currency) }))}</p>` : "";
         const report = r ? noticeHtml(this.t, { level: "info", text: this.t(r.answer === "given_back" ? "es_p_back" : r.answer ? "es_p_stands" : "es_p_asked", { day: this.when(r.answer_by) }) }) : "";
         const acts = `<div class="actions">${done ? this.act(`again:${b.id}`, "es_again", { icon: "ui-undo", cls: "primary" }) + (this.c.till ? (r ? "" : this.act("open:report", "es_problem")) : this.act("open:save", "es_save_it") + this.act("open:regular", "es_make_regular") + (share ? "" : this.act("open:split", "es_split")) + (this.c.receipt ? this.act("receipt", "es_receipt", { icon: "ui-receipt" }) : "") + (r ? "" : this.act("open:report", "es_problem"))) : ""}${s === "waiting_payment" || s === "approval" ? this.act("stop", "es_stop") : ""}${["payment_failed", "stopped", "refunded"].includes(s) ? this.act(`again:${b.id}`, "es_try", { cls: "primary" }) : ""}</div>`;
-        return this.card(this.t(ES_SERVICE[b.quote.ask.service]), `${this.c.chip(ESSENTIAL.shown[s])}${note}${token}${report}${this.sums(b.quote)}${this.aloud()}${shared}${earned}${acts}${more ? `<div class="es-more">${more}</div>` : ""}`);
+        return this.card(this.t(ES_SERVICE[b.quote.ask.service]), `${this.c.chip(ESSENTIAL.shown[s])}${note}${token}${report}${this.sums(b.quote)}${this.aloud()}${shared}${earned}${acts}${more ? `<div class="es-more">${["save", "regular", "split"].includes(this.open) ? `<div data-form>${more}</div>` : more}</div>` : ""}`);
     }
     go(step) {
         if (step !== this.step && typeof document !== "undefined")

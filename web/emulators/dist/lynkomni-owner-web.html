@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LJyf+qiP9K93lIL5WlzDoQx9/sHPuzaxKlHWJ33XzKc=' 'sha256-WbPxWiYdhY48Qta9ZWavNjiYLZ+9VM1UjjCqVTWOICc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LJyf+qiP9K93lIL5WlzDoQx9/sHPuzaxKlHWJ33XzKc=' 'sha256-AG6gRaeYrpsTXSJs8d23k7/caH+YhqdHn1E/ke3beCM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -126161,11 +126161,11 @@ class MoneyView {
     }
     clear() { const paid = this.f["paid"]; this.f = paid === undefined ? {} : { paid }; }
     reset() { this.note = null; this.clear(); this.open = ""; }
-    btn(act, word, cls = "secondary", name = "", off = false) { return `<button type="button" class="${cls}" data-act="of:mq:${mqEsc(act)}"${off ? " disabled" : ""}${name ? ` aria-label="${mqEsc(`${this.t(word)}: ${name}`)}"` : ""}>${mqEsc(this.t(word))}</button>`; }
+    btn(act, word, cls = "secondary", name = "", off = false) { return `<button type="button" class="${cls}"${/^(charge:|back:|compare$)/.test(act) ? " data-send" : ""} data-act="of:mq:${mqEsc(act)}"${off ? " disabled" : ""}${name ? ` aria-label="${mqEsc(`${this.t(word)}: ${name}`)}"` : ""}>${mqEsc(this.t(word))}</button>`; }
     part(title, body, rule = "") { return `<section class="of-form"><h2>${mqEsc(this.t(title))}</h2>${rule ? `<p class="note">${mqEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
     table(head, rows, num = []) { const h = head.map((x) => this.t(x)), n = (i) => (num.includes(i) ? ' class="of-num"' : ""); return `<div class="dg-wrap acl-wrap acl-wide"><table class="of-table of-stack"><thead><tr>${h.map((x, i) => `<th${n(i)}>${mqEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${n(i)} data-label="${mqEsc(h[i])}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
     sums(rows) { return `<dl class="es-sums">${rows.map(([a, b]) => `<div><dt>${mqEsc(this.t(a))}</dt><dd>${mqEsc(b)}</dd></div>`).join("")}</dl>`; }
-    box(k, w, v, eg) { return `<label class="of-field" for="mq-${k}"><span>${mqEsc(this.t(w))}</span><input id="mq-${k}" data-in="of:mq:f:${k}" inputmode="decimal" autocomplete="off" data-draft value="${mqEsc(this.f[k] ?? v)}" placeholder="${mqEsc(eg)}"></label>`; }
+    box(k, w, v, eg) { return `<label class="of-field" for="mq-${k}"><span>${mqEsc(this.t(w))}</span><input id="mq-${k}"${/^(charge|back|paid)$/.test(k) ? " data-must" : ""} data-in="of:mq:f:${k}" inputmode="decimal" autocomplete="off" data-draft value="${mqEsc(this.f[k] ?? v)}" placeholder="${mqEsc(eg)}"></label>`; }
     pick(k, w, all) { const on = this.f[k] ?? all[0][0]; return `<label class="of-field" for="mq-${k}"><span>${mqEsc(this.t(w))}</span><select id="mq-${k}" data-in="of:mq:f:${k}">${all.map(([v, x]) => `<option value="${v}"${v === on ? " selected" : ""}>${mqEsc(this.t(x))}</option>`).join("")}</select></label>`; }
     who_ = (n) => `<strong data-names="off"><bdi>${mqEsc(n ?? "—")}</bdi></strong>`;
     code = (s) => `<bdi class="rw-code" dir="ltr">${mqEsc(s)}</bdi>`;
@@ -126198,8 +126198,8 @@ class MoneyView {
             facts.push(["mq_f_disputed", m(p.disputed)]);
         if (p.freed)
             facts.push(["mq_s_released", m(p.freed)]);
-        const charge = held ? `<div class="acl-form">${this.box("charge", "of_col_amount", "", "200")}</div><p class="note">${mqEsc(t("mq_most", { amount: m(this.E.mostCharge(p.id)) }))}</p><div class="acl-acts">${this.btn(`charge:${p.id}`, "mq_charge", "primary")}${this.btn(`last:${p.id}`, "mq_charge_last")}${this.btn(`release:${p.id}`, "mq_release")}</div>` : "";
-        const back = left > 0 ? `<div class="acl-form">${this.box("back", "of_col_amount", "", "20")}${this.pick("why", "acl_f_reason", MPAY.refunds.reasons.map((x) => [x, MQ_WHY[x]]))}</div><p class="note">${mqEsc(t("mq_most", { amount: m(left) }))}</p><div class="acl-acts">${this.btn(`back:${p.id}`, "mq_back", held ? "secondary" : "primary")}</div>` : "";
+        const charge = held ? `<div data-form><div class="acl-form">${this.box("charge", "of_col_amount", "", "200")}</div><p class="note">${mqEsc(t("mq_most", { amount: m(this.E.mostCharge(p.id)) }))}</p><div class="acl-acts">${this.btn(`charge:${p.id}`, "mq_charge", "primary")}${this.btn(`last:${p.id}`, "mq_charge_last")}${this.btn(`release:${p.id}`, "mq_release")}</div></div>` : "";
+        const back = left > 0 ? `<div data-form><div class="acl-form">${this.box("back", "of_col_amount", "", "20")}${this.pick("why", "acl_f_reason", MPAY.refunds.reasons.map((x) => [x, MQ_WHY[x]]))}</div><p class="note">${mqEsc(t("mq_most", { amount: m(left) }))}</p><div class="acl-acts">${this.btn(`back:${p.id}`, "mq_back", held ? "secondary" : "primary")}</div></div>` : "";
         const ask = p.state === "unknown" ? `<p class="note">${mqEsc(t("mq_unknown_rule"))}</p><div class="acl-acts">${this.btn("ask", "mq_look", "primary")}</div>` : "", signs = p.signals.length ? `<p class="note">${mqEsc(t("mq_check_rule"))}</p>` : "";
         return `<section class="of-form"><h2><bdi>${mqEsc(p.ref)}</bdi> · ${mqEsc(m(p.amount))}</h2>${this.sums(facts)}${signs}${ask}${charge}${back}<div class="acl-acts">${this.btn("shut", "gr_close")}</div></section>`;
     }
@@ -126221,7 +126221,7 @@ class MoneyView {
         this.bank.cols[0].options = Object.keys(MQ_KIND).map((k) => [k, t(MQ_KIND[k])]);
         const rows = d ? [...d.differ.map(([r, a, b]) => [this.code(r), mqEsc(t("mq_o_differ")), mqEsc(m(a)), mqEsc(m(b))]), ...d.not_theirs.map((r) => [this.code(r), mqEsc(t("mq_o_not_theirs")), "—", "—"]), ...d.not_ours.map((r) => [this.code(r), mqEsc(t("mq_o_not_ours")), "—", "—"]), ...d.twice.map((r) => [this.code(r), mqEsc(t("mq_o_twice")), "—", "—"])] : [];
         const got = p ? this.part("mq_result", `${p.difference === 0 && !rows.length ? noticeHtml(t, { level: "success", text: t("mq_agrees") }) : ""}${this.sums([["mq_x_expected", m(p.expected)], ["mq_x_paid", m(p.paid)], ["of_col_difference", m(p.difference)], ["mq_x_agree", String(d?.agree.length ?? 0)]])}${rows.length ? this.table(["acl_f_ref", "mq_c_found", "mq_c_ours", "mq_list"], rows, [2, 3]) : ""}`, "mq_result_rule") : "";
-        return `${this.part("mq_list", `${this.bank.html(t, mqEsc, "of:mq", [])}<div class="acl-form">${this.box("paid", "mq_x_paid", "", "524.30")}</div><div class="acl-acts">${this.btn("compare", "bi_check", "primary")}</div>`, "mq_list_rule")}${got}`;
+        return `${this.part("mq_list", `${this.bank.html(t, mqEsc, "of:mq", [])}<div data-form><div class="acl-form">${this.box("paid", "mq_x_paid", "", "524.30")}</div><div class="acl-acts">${this.btn("compare", "bi_check", "primary")}</div></div>`, "mq_list_rule")}${got}`;
     }
     sending() {
         const t = this.t, m = this.c.money, E = this.E;
