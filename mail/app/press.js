@@ -4,6 +4,8 @@
   addEventListener("error", (e) => P.wrong.push(String(e.error?.stack || e.message).slice(0, 400))); addEventListener("unhandledrejection", (e) => P.wrong.push(String(e.reason?.stack || e.reason).slice(0, 400)));
   // what leaves the page counts as something done, and stays here
   window.open = (u) => { P.done = `opened ${u}`; return null; }; window.print = () => { P.done = "printed"; }; const press = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.hasAttribute("download") || this.target === "_blank") { P.done = "a file or a page"; return; } press.call(this); };
+  // the browser without a screen has nobody who listens, and its page is ended when it is asked to; this one listens to nothing
+  globalThis.SpeechRecognition = class { static async available() { return "unavailable"; } start() { P.done = "listens"; } stop() {} abort() {} };
   const pick = HTMLInputElement.prototype.click; HTMLInputElement.prototype.click = function () { if (this.type === "file") { P.done = "asks for a file"; return; } pick.call(this); };
   try { Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => { P.done = "copied"; }, write: async () => { P.done = "copied"; } } }); } catch { /* this browser keeps its own */ }
   const real = typeof document.documentElement.checkVisibility === "function", seen = (e) => { if (e.closest("[hidden], .toast:not(.up)") || e.disabled) return false; if (!real) return true; if (!e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.right > 1 && r.left < innerWidth - 1; };

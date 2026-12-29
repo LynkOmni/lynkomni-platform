@@ -45,7 +45,7 @@ export class Bookings extends Sheet {
     void this.go(act, "books.save", this.q({ page, id: this.one?.id ?? "" }), "", async (r: { id: string }) => { this.note = { level: "success", text: this.t(this.one ? "tl_kept" : "bo_made") }; await this.load(r.id); });
   }
   private chosen(e: Event): void { const s = e.target as HTMLSelectElement, p = s.dataset?.["pick"], f = this.f; if (!p?.startsWith("bo_")) return; const k = p.slice(3); if (k === "where") f.where = s.value as BookWhere; else if (k === "zone") f.zone = s.value; else if (k === "cal") f.cal = s.value; else if (k === "minutes" || k === "gap" || k === "notice" || k === "ahead" || k === "most" || k === "remind") f[k] = Number(s.value); this.draw(); }
-  protected get mark(): string { return `booking ${this.view}`; } protected head(): string { return this.view === "one" ? esc(this.one!.name) : this.t(this.view === "home" ? "bo_title" : this.one ? "bo_change" : "bo_new"); } protected before(): string | null { return "home"; } protected top(): string { return ""; }
+  protected get mark(): string { return `booking booking-${this.view}`; } protected head(): string { return this.view === "one" ? esc(this.one!.name) : this.t(this.view === "home" ? "bo_title" : this.one ? "bo_change" : "bo_new"); } protected before(): string | null { return "home"; } protected top(): string { return ""; }
   private order(): number[] { const week = weekStart(); return [0, 1, 2, 3, 4, 5, 6].map((k) => (k + week) % 7); }
   private small(p: Row): string { return [minutesText(p.minutes, this.t), p.over ? this.t("bo_over") : p.on ? this.t(p.coming === 0 ? "bo_coming_0" : p.coming === 1 ? "bo_coming_1" : "bo_coming_n", { n: p.coming }) : this.t("bo_closed")].join(", "); }
   protected body(): string {

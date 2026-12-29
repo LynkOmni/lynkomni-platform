@@ -63,6 +63,20 @@ class OneLook(unittest.TestCase):
                 seen.setdefault(one.strip(), set()).add(shown.group(1) + (" columns" if grid else ""))
         self.assertEqual({}, {k: sorted(v) for k, v in seen.items() if len(v) > 1})
 
+    def test_the_names_of_the_frame_belong_to_the_frame(self):
+        """A part of a page with the name of a part of the frame takes its size and place, or is hidden with it: on a phone the answer that led in a question was once gone with the bar at the top."""
+        frame = {"top", "bar", "form", "field", "side", "base", "body", "list", "read", "talk", "head", "find", "win", "wing", "full", "rail", "rows", "tools", "line", "hours", "count"}
+        for f in sorted(os.listdir(os.path.join(ROOT, "mail", "app"))):
+            if not f.endswith(".ts") or f in ("app.ts", "words.ts") or f.startswith("sample"):
+                continue
+            for attr in re.findall(r'class="((?:\$\{[^}]*\}|[^"$])*)"', read("mail", "app", f)):
+                names = set(re.sub(r"\$\{[^}]*\}", " ", attr).split())
+                for part in re.findall(r"\$\{([^}]*)\}", attr):
+                    names |= {w for said in re.findall(r'[?:] "([a-z][a-z0-9 -]*)"', part) for w in said.split()}
+                self.assertEqual(set(), names & frame, f"{f}: {attr[:80]}")
+        for f in ("cals.ts", "booking.ts", "event.ts"):
+            self.assertRegex(read("mail", "app", f), r"get mark\(\): string \{ return `([a-z]+) \1-\$\{this\.view\}`", f)
+
     def test_what_floats_over_a_page_shares_its_name_with_nothing(self):
         """The arrows that turn round for right-to-left once had the name of the side menu, and vanished with it on phones and tablets; the row of buttons under a signature had the name of what stands behind a swiped email."""
         css = re.sub(r"/\*.*?\*/", "", read("mail", "app", "style.css"), flags=re.S)
