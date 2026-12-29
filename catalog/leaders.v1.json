@@ -8230,14 +8230,14 @@
     {
      "id": "faster_helpers",
      "leader": "Copies to others, company tickets, keyboard ways and quicker work for helpers (Zendesk, Intercom)",
-     "lynkomni": "The open rows of piece C in claude/lynkomni-options-lynksupport.md; sorting, naming a colleague, taking words out, breaks, more kinds of question and reasons after a low rating are built",
+     "lynkomni": "The open rows of piece C in claude/lynkomni-options-lynksupport.md; built: sorting, naming a colleague, taking words out, breaks, more kinds of question, reasons after a low rating, keys, several at once, people let in on a ticket, bringing everything over from another help desk with a report first",
      "built": false,
      "build_in": "6"
     },
     {
      "id": "own_site",
      "leader": "The chat button and the help inside the business's own website and app, community, news and approvals (Zendesk, Intercom)",
-     "lynkomni": "The 6 rows of piece D",
+     "lynkomni": "The open rows of piece D in claude/lynkomni-options-lynksupport.md; built: the button for the business's own website as one line without a script, and asking a colleague for a yes, never one's own",
      "built": false,
      "build_in": "6"
     }
