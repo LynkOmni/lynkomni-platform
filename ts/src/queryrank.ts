@@ -46,6 +46,11 @@ export function qyProve(changed: QyPair[], same: QyPair[]): QyProof {
   if (a.n < QUERY_REG.proof.min_pages || b.n < QUERY_REG.proof.min_pages) return { ...base, answer: "not_sure", why: "too_few_pages" };
   return d - e > 0 ? { ...base, answer: "worked", why: "clear" } : d + e < 0 ? { ...base, answer: "made_worse", why: "clear" } : { ...base, answer: "not_sure", why: "too_close" };
 }
+/** Alike pages shared into two halves with about the same visits: in the order of their visits, first, second, second, first. */
+export function qyHalves(pages: readonly (readonly [string, number])[]): { change: string[]; leave: string[]; visits: [number, number] } {
+  const l = [...pages].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)), take = (one: boolean): (readonly [string, number])[] => l.slice(0, l.length - (l.length % 2)).filter((_, i) => (i % 4 === 0 || i % 4 === 3) === one), a = take(true), b = take(false), sum = (x: (readonly [string, number])[]): number => x.reduce((n, p) => n + p[1], 0);
+  return { change: a.map((x) => x[0]), leave: b.map((x) => x[0]), visits: [sum(a), sum(b)] };
+}
 /** A search engine's update on the day you changed something: untouched pages show the update alone, the rest is your change. */
 export function qySeparate(changed: QyPair[], same: QyPair[]): { state: "separated"; update_pct: number; change: QyProof } | { state: "cannot"; why: "no_untouched_pages" | "too_few_pages" } {
   const b = qyChangeOf(same), a = qyChangeOf(changed); if (!b.n) return { state: "cannot", why: "no_untouched_pages" }; if (a.n < QUERY_REG.proof.min_pages || b.n < QUERY_REG.proof.min_pages) return { state: "cannot", why: "too_few_pages" };

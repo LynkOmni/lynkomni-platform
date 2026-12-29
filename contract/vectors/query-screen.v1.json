@@ -285,6 +285,7 @@
      "deep": null
     },
     "soon": {},
+    "tries": [],
     "rules": [
      {
       "part": "",
@@ -2519,6 +2520,7 @@
     ],
     "lands": [],
     "proofs": [],
+    "halves": {},
     "shop": null,
     "near": null,
     "harm": null,
@@ -2755,6 +2757,7 @@
      "deep": null
     },
     "soon": {},
+    "tries": [],
     "rules": [
      {
       "part": "",
@@ -4410,6 +4413,7 @@
     ],
     "lands": [],
     "proofs": [],
+    "halves": {},
     "shop": null,
     "near": null,
     "harm": null,
@@ -4494,6 +4498,7 @@
      "deep": null
     },
     "soon": {},
+    "tries": [],
     "rules": [],
     "aims": {},
     "apart": [],
@@ -4649,6 +4654,7 @@
     "listed": [],
     "lands": [],
     "proofs": [],
+    "halves": {},
     "shop": null,
     "near": null,
     "harm": null,

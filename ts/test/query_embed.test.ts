@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { qeName } from "../src/queryname.js";
 import { qyShareLink } from "../src/querysee.js";
 import { qeAct, qeDevice, qePage, qeSource, qeTyped } from "../src/queryembed.js";
+import { qyHalves } from "../src/queryrank.js";
 import { QxIndex, qxNear, qxWords } from "../src/querysearch.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/query.v1.json", import.meta.url), "utf8")) as { pages: [string, string][]; typed: [string, string | null][]; names: [string, string | null][] };
@@ -24,4 +25,7 @@ test("the search box finds pages, forgives one letter, and works in every alphab
   assert.equal(new QxIndex([{ address: "javascript:alert(1)", title: "bread", heads: "", text: "" }]).find("bread").length, 0, "only web pages");
   assert.ok(qxNear("bread", "braed") && qxNear("bread", "brea") && qxNear("bread", "breads") && qxNear("bread", "broad") && !qxNear("bread", "brown")); assert.deepEqual(qxWords("東京のパン"), ["東京", "京の", "のパ", "パン"]);
   const many = new QxIndex(Array.from({ length: 2_500 }, (_, i) => p(`/${i}`, `Item ${i}`, `word${i % 97} text`))); assert.equal(many.pages.length, 2_000); const t = performance.now(); many.find("item word5 txet"); assert.ok(performance.now() - t < 100);
+});
+test("alike pages are shared into two halves with about the same visits", () => {
+  const h = qyHalves([["/a", 100], ["/b", 90], ["/c", 50], ["/d", 45], ["/e", 5]]); assert.deepEqual(h, { change: ["/a", "/d"], leave: ["/b", "/c"], visits: [145, 140] }, "the last odd page is left out"); assert.deepEqual(qyHalves([]).change, []);
 });

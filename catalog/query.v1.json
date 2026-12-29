@@ -221,6 +221,11 @@
   "general_endings": ["ai", "cc", "co", "fm", "gg", "io", "ly", "me", "sh", "to", "tv", "ws"],
   "single": "A link is new from the day the list names, or else from the day of the first later list that holds it; links of the first list have no day, and that is said, never guessed. A link that is in the list no more keeps its last day for 400 days."
  },
+ "halves": {
+  "days": 28,
+  "pages_most": 200,
+  "rule": "A change tried on half of the alike pages: a group's own pages with visits are shared in the order of their visits (first, second, second, first), so both halves have about the same. A person changes one half and says so; 28 days later both halves are compared before and after by the proof's own rule."
+ },
  "proof": {
   "min_pages": 10,
   "sure_z100": 196
@@ -373,13 +378,19 @@
   "undo_days": 90,
   "by_script": [
    "title",
-   "description"
+   "description",
+   "data",
+   "link"
   ],
   "text_max": {
    "title": 300,
    "description": 600,
-   "search": 40
+   "search": 40,
+   "data": 5000,
+   "link": 1500
   },
+  "links_most": 5,
+  "link_letters": 120,
   "from_checks": {
    "title": [
     "title_missing",
@@ -3291,7 +3302,7 @@
   "pages_a_day": 5000,
   "a_minute": 3000,
   "keep_months": 25,
-  "script_max_bytes": 16000,
+  "script_max_bytes": 16384,
   "files": ["pdf", "doc", "docx", "xls", "xlsx", "csv", "ppt", "pptx", "zip", "epub", "ics", "mp3", "apk"],
   "names_a_day": 200, "own_a_day": 20,
   "finds_a_day": 2000,

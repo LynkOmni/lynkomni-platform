@@ -62,6 +62,22 @@ class See(unittest.TestCase):
         self.assertEqual(self.q.db.execute("select sum(n) from qy_way").fetchone()[0], 9)
         self.assertEqual(self.s.flow("m", S, day, day), {"views": 13, "visits": 2, "pages": [["/rye", 8, 1, 4], ["/", 5, 1, 5]]}); self.assertIsNone(self.s.flow("other", S, day, day)); self.assertIsNone(self.s.flow("m", S, "2020-01-01", "2020-01-02"))
 
+    def test_a_change_tried_on_half_of_the_alike_pages(self):
+        """By hand: 24 pages, 10 visits each before; the changed ones get 15 (+50%), the others 10; both halves have twelve pages, so the difference is exactly 50%."""
+        import datetime as dt
+        day = lambda n: (dt.datetime.fromtimestamp(T, dt.timezone.utc).date() - dt.timedelta(days=n)).isoformat()
+        db = self.s.q.db; put = lambda path, n, back: db.execute("insert into qy_visit(owner, site, day, page, source, device, visits, views) values('m',?,?,?,'search','phone',?,?)", (S, day(back), path, n, n)); go = self.go
+        go("bunch", name="Cakes", begins=["/c/"]); P = [f"/c/{i:02d}" for i in range(24)]
+        for p in P: put(p, 10, 3)
+        put("/else", 99, 3); today = day(0); self.assertEqual(self.s.halves("m", S, today), {"Cakes": [[p, 10] for p in P]}); a, b = P[::2], P[1::2]
+        bad = [("half", dict(name="Cakes", change=a[:9], leave=b)), ("half", dict(name="Cakes", change=a, leave=a)), ("half", dict(name="Cakes", change=[*a, "/else"], leave=b)), ("half", dict(name="Cakes", change="x", leave=b))]
+        self.assertEqual([go(k, **d) for k, d in bad], ["not_complete"] * 4); self.assertEqual([go("half", name="No", change=a, leave=b), go("half", role="viewer", name="Cakes", change=a, leave=b), go("half", name="Cakes", change=[], leave=[])], ["not_found", "not_allowed", "not_found"])
+        self.assertEqual([go("half", name="Cakes", change=a, leave=b), go("half", name="Cakes", change=a, leave=b)], ["accepted", "already_done"])
+        for p in P: put(p, 15 if p in a else 10, -5)
+        at = lambda n: T + n * 86400; self.assertEqual([self.s.prove_halves("m", S, at(27)), self.s.prove_halves("m", S, at(28)), self.s.prove_halves("m", S, at(29))], [0, 1, 0])
+        r = self.s.tries("m", S)[0]; self.assertEqual((r["day"], r["change"], r["answer"], r["low"], r["high"]), (today, a, "worked", 50, 50))
+        self.assertEqual(go("half", name="Cakes", change=a, leave=b), "accepted", "a new one after the answer"); self.assertEqual(go("bunch_out", name="Cakes"), "accepted"); self.assertEqual(self.s.tries("m", S), [])
+
     def test_own_groups_of_pages(self):
         """Cakes = /cakes and /easter; worked out by hand. A page counts once in a group and may stand in two."""
         db, day = self.q.db, lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - n * 86400))

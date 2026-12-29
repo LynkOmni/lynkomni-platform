@@ -60,6 +60,15 @@ class Site(unittest.TestCase):
         self.s.others = lambda o, w: True; self.go("fix", **draft); self.assertEqual([self.go("fix_move", to="approved", **x), self.go("fix_move", who="Joel", role="manager", to="approved", **x)], ["same_person", "accepted"])
         self.assertEqual([f["state"] for f in self.s.fixes("m", S)], ["undone", "refused", "approved"]); self.go("fix", assist=True, **{**draft, "page": F}); self.assertEqual(self.s.fixes("m", S)[-1]["by"], "LynkAssist")
 
+    def test_page_data_and_links_go_the_same_way_as_a_title(self):
+        def live(**x): return [self.go("fix", **x), *(self.go("fix_move", to=t, page=x["page"], check=x["check"]) for t in ("approved", "live"))]
+        R, ok = F + "rye", ["accepted"] * 3; data = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": "Rye"}); L = lambda *l: json.dumps(l)
+        for part, bad in (("data", "[]"), ("data", "<script>"), ("data", json.dumps({"@context": "https://else.example", "@type": "Product"})), ("link", L()), ("link", L(["tea", "https://else.example/"])), ("link", L([" ", F])), ("link", L(["x" * 121, F])), ("link", L(*[["tea", F]] * 6)), ("link", L(["tea", "javascript:alert(1)"]))):
+            self.assertEqual(self.go("fix", page=R, check=part, before="", after=bad), "not_complete", bad)
+        one, two = L(["tea", F + "tea"]), L(["tea", F + "tea"], ["cakes", F + "cakes"]); self.assertEqual([live(page=R, check="data", before="", after=data), live(page=R, check="link", before="", after=one)], [ok, ok]); self.assertEqual(self.s.shown(self.key), {"/rye": {"data": data, "link": one}})
+        self.assertEqual(live(page=R, check="link", before=one, after=two), ok); self.assertEqual(self.s.shown(self.key)["/rye"]["link"], two); undo = lambda: self.go("fix_move", to="undone", page=R, check="link")
+        self.assertEqual(undo(), "accepted"); self.assertEqual(self.s.shown(self.key)["/rye"]["link"], one, "one step back, the earlier link stays"); self.assertEqual(undo(), "accepted"); self.assertEqual(self.s.shown(self.key), {"/rye": {"data": data}})
+
     def test_lynkassist_drafts_only_what_is_true_and_fits(self):
         from services import query_partners as P
         class Pen(P.SandboxTextWriter):

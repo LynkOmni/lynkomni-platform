@@ -22,13 +22,14 @@ SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
 
 
 class QuerySee:
-    TABLES = ("qy_view", "qy_view_seen", "qy_bunch", "qy_apart", "qy_aim", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
+    TABLES = ("qy_view", "qy_view_seen", "qy_bunch", "qy_apart", "qy_aim", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result", "qy_half")
 
     def __init__(s, cloud, engines=None):
         s.q, s.db, s.engines = cloud, cloud.db, engines
         s.db.executescript("""
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
         create table if not exists qy_bunch(owner text, site text, name text, begins text, primary key(owner, site, name));
+        create table if not exists qy_half(owner text, site text, name text, day text, change text, leave text, answer text, low integer, high integer, primary key(owner, site, name));
         create table if not exists qy_view(owner text, site text, list text, name text, chosen text, primary key(owner, site, list, name)) without rowid;
         create table if not exists qy_view_seen(owner text, site text, list text, name text, day text, was text, keys text, came text, gone text, came_n integer, gone_n integer, primary key(owner, site, list, name)) without rowid;
         create table if not exists qy_aim(owner text, site text, word text, page text, primary key(owner, site, word)) without rowid;
@@ -140,9 +141,51 @@ class QuerySee:
         if d["on"] and s.db.execute("select count(*) from qy_apart where owner=? and site=?", (owner, site)).fetchone()[0] >= 200: raise Refused("plan_limit")
         s.db.execute("insert or ignore into qy_apart values(?,?,?)" if d["on"] else "delete from qy_apart where owner=? and site=? and term=?", (owner, site, term)); return site
 
+    # ---- a change tried on half of the alike pages (catalog "halves")
+    def _half(s, owner, d, at, now):
+        """A person changed one half of a group today; the other half stays as it is. No pages: not followed any more."""
+        site, name, a, b = s.q.keep._own(owner, d["site"]), d["name"], d["change"], d["leave"]; least, most = Q.REG["proof"]["min_pages"], Q.REG["halves"]["pages_most"]
+        r = s.db.execute("select begins from qy_bunch where owner=? and site=? and name=?", (owner, site, name if isinstance(name, str) else "")).fetchone(); had = s.db.execute("select answer from qy_half where owner=? and site=? and name=?", (owner, site, name if isinstance(name, str) else "")).fetchone()
+        if a == b == []:
+            if not had: raise Refused("not_found")
+            s.db.execute("delete from qy_half where owner=? and site=? and name=?", (owner, site, name)); return site
+        if not r: raise Refused("not_found")
+        if had and had[0] is None: raise Refused("already_done")
+        begins = tuple(json.loads(r[0]))
+        if any(not isinstance(l, list) or not least <= len(l) <= most or any(not isinstance(p, str) or not p.startswith(begins) or len(p) > Q.COUNTER["page_max"] for p in l) for l in (a, b)) or len({*a, *b}) != len(a) + len(b): raise Refused("not_complete")
+        s.db.execute("insert or replace into qy_half values(?,?,?,?,?,?,null,null,null)", (owner, site, name, _today(at), json.dumps(a), json.dumps(b))); return site
+
+    def tries(s, owner, site):
+        return [{"name": n, "day": d, "change": json.loads(a), "leave": json.loads(b), "answer": x, "low": lo, "high": hi} for n, d, a, b, x, lo, hi in s.db.execute("select name, day, change, leave, answer, low, high from qy_half where owner=? and site=? order by day desc, name", (owner, site))]
+
+    def halves(s, owner, site, today):
+        """The pages of each own group with their visits in the 28 days before today, most visited first; only groups big enough to be shared in two."""
+        def count():
+            H, l = Q.REG["halves"], [(n, tuple(json.loads(b))) for n, b in s.db.execute("select name, begins from qy_bunch where owner=? and site=? order by name", (owner, site))]; out = {}
+            if not l: return out
+            d = dt.date.fromisoformat(today); day = lambda n: (d - dt.timedelta(days=n)).isoformat()
+            for p, v in s.db.execute("select page, sum(visits) v from qy_visit where owner=? and site=? and day between ? and ? group by page having v>0 order by v desc, page", (owner, site, day(H["days"]), day(1))):
+                for n, b in l:
+                    if p.startswith(b) and len(out.setdefault(n, [])) < 2 * H["pages_most"]: out[n].append([p, v])
+            return {n: x for n, x in out.items() if len(x) >= 2 * Q.REG["proof"]["min_pages"]}
+        return s.q.keep.known(owner, site, "halves", today, count)
+
+    def prove_halves(s, owner, site, now):
+        """28 days after the change: both halves before and after, by the same rule as every other proof."""
+        n, W = 0, Q.REG["halves"]["days"]; today = _today(now)
+        for x in s.tries(owner, site):
+            d = dt.date.fromisoformat(x["day"]); day = lambda k: (d + dt.timedelta(days=k)).isoformat()
+            if x["answer"] or today < day(W): continue
+            sums = lambda a, b: dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? and day<? group by page", (owner, site, a, b))); was, then = sums(day(-W), x["day"]), sums(x["day"], day(W))
+            pairs = lambda l: [{"before": was[p], "after": then.get(p, 0)} for p in l if was.get(p)]
+            r = s.q.check.reader({"do": "proof", "changed": pairs(x["change"]), "same": pairs(x["leave"])})
+            if r: s.db.execute("update qy_half set answer=?, low=?, high=? where owner=? and site=? and name=?", ("few" if r.get("why") == "too_few_pages" else r["answer"], r["low_pct"], r["high_pct"], owner, site, x["name"])); n += 1
+        s.db.commit(); return n
+
     def _bunch_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])
         if not s.db.execute("delete from qy_bunch where owner=? and site=? and name=?", (owner, site, d["name"])).rowcount: raise Refused("not_found")
+        s.db.execute("delete from qy_half where owner=? and site=? and name=?", (owner, site, d["name"]))
         s.db.execute("update qy_limit set part='' where owner=? and site=? and part=?", (owner, site, d["name"]))
         s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind='group' and word=?", (at, owner, site, d["name"]))
         for r in s.db.execute("select id from qy_rule where owner=? and site=? and part=?", (owner, site, "group:" + d["name"])).fetchall(): s.db.execute("delete from qy_taken where owner=? and site=? and rule=?", (owner, site, r[0])); s.db.execute("delete from qy_rule where id=?", r); s.db.execute("delete from qy_rulehit where owner=? and site=? and rule=?", (owner, site, r[0]))

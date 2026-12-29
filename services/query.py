@@ -840,7 +840,7 @@ class QueryAutomations:
         return {"findings": l} if l else None
 
     def fix_proof(s, subject, payload, now=None):
-        n = sum(s.q.prove_fixes(subject, x, _now(now)) for x in s.q.sites(subject)); return {"proofs": n} if n else None
+        n = sum(s.q.prove_fixes(subject, x, _now(now)) + s.q.see.prove_halves(subject, x, _now(now)) for x in s.q.sites(subject)); return {"proofs": n} if n else None
 
     def google(s, subject, payload, now=None):
         for x in s.q.within(subject):                          # the checks whose day and hour a business chose itself

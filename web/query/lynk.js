@@ -29,11 +29,11 @@ let b = Math.min(text.length, a + size);if (b < text.length) {const s = text.las
 b = s;}
 return `${a > 0 ? "… " : ""}${text.slice(a, b).trim()}${b < text.length ? " …" : ""}`;}
 function qeName(search, most) {let s = "";try {const q = new URLSearchParams(search);s = q.get("utm_campaign") || q.get("utm_source") || "";}
-catch{}
+catch {}
 return qeTidy(s, most);}
 function qeTidy(s, most) {const w = s.normalize("NFKC").toLowerCase().replace(/[_\p{Z}\s]+/gu, " ").trim(), bare = w.replace(/(19|20)\d\d([-. ]?\d\d){0,2}/g, "").replace(/[\s().+-]/g, "");return !/[\p{L}\p{N}]/u.test(w) || /[@\p{Cc}]|\d{6,}/u.test(bare) || [...w].length > most || w.split(/[ -]/).some((x) => x.length >= 20 && /\d/.test(x)) ? null : w;}
 function qePath(path, max) {let p = path.split(/[?#]/)[0];try {p = decodeURIComponent(p);}
-catch{}
+catch {}
 return `/${p.split("/").filter(Boolean).map((s) => (/@|\d{6,}/.test(s.replace(/[\s().+-]/g, "")) || (s.length >= 20 && /\d/.test(s) && !/[-_ ]/.test(s)) || /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(s) ? "*" : s)).join("/")}`.slice(0, max);}
 function qeSource(from, here) {let h;try {h = new URL(from).hostname.toLowerCase();}
 catch {return "direct";}
@@ -51,10 +51,10 @@ function qeStart(w) {const d = w.document, me = d.currentScript;if (!me)
 return;const to = (me.dataset["to"] ?? "").replace(/\/$/, "");if (!/^https:\/\//.test(to))
 return;const n = w.navigator, quiet = n.globalPrivacyControl === true || n.doNotTrack === "1" || n.webdriver === true;const send = (kind, b) => { if (quiet)
 return; try {n.sendBeacon(`${to}/${kind}`, JSON.stringify(b));}
-catch{} };if ("count" in me.dataset) {const o = {};try {const z = Intl.DateTimeFormat().resolvedOptions().timeZone, l = /^[a-z]{2,3}/i.exec(n.language)?.[0];if (z)
+catch {} };if ("count" in me.dataset) {const o = {};try {const z = Intl.DateTimeFormat().resolvedOptions().timeZone, l = /^[a-z]{2,3}/i.exec(n.language)?.[0];if (z)
 o["zone"] = z;if (l)
 o["language"] = l.toLowerCase();}
-catch{}
+catch {}
 const name = qeName(w.location.search, QUERY_EMBED.counter.name_max);let last = "";const one = () => { const page = qePage(w.location.pathname); if (page === last)
 return; const s = last ? "inside" : qeSource(d.referrer, w.location.hostname), before = last || (s === "inside" ? qePage(new URL(d.referrer).pathname) : ""); last = page; send("count", { page, kind_of_source: s === "inside" ? "website" : s, first: s !== "inside", kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...(before && before !== page ? { before } : {}), ...(s !== "inside" ? { ...(name ? { name } : {}), ...o } : {}) }); };const start = () => { one(); w.addEventListener("popstate", one); w.addEventListener("pageshow", (e) => { if (e.persisted) {last = "";one();} }); };if (d.prerendering)
 d.addEventListener("prerenderingchange", start, { once: true });else
@@ -65,14 +65,19 @@ did(qeAct(a.href, w.location.hostname)); }, true);d.addEventListener("submit", (
 did("form"); }, true);}
 if ("count" in me.dataset && w.PerformanceObserver && d.visibilityState !== "hidden") {const x = {}, page = qePage(w.location.pathname), from = () => w.performance.getEntriesByType("navigation")[0]?.activationStart ?? 0;let sent = false, sum = 0, first = 0, before = 0;const see = (type, f) => { try {new w.PerformanceObserver((l) => { for (const e of l.getEntries())
 f(e); }).observe({ type, buffered: true, durationThreshold: 40 });}
-catch{} };see("largest-contentful-paint", (e) => { x["shown"] = Math.max(0, Math.round(e.startTime - from())); x["jumped"] ??= 0; });see("layout-shift", (e) => { if (e.hadRecentInput)
+catch {} };see("largest-contentful-paint", (e) => { x["shown"] = Math.max(0, Math.round(e.startTime - from())); x["jumped"] ??= 0; });see("layout-shift", (e) => { if (e.hadRecentInput)
 return; const t = e.startTime; if (t - before > 1_000 || t - first > 5_000) {sum = 0;first = t;} before = t; sum += e.value; x["jumped"] = Math.max(x["jumped"] ?? 0, Math.round(sum * 1_000)); });see("event", (e) => { if (e.interactionId)
 x["answered"] = Math.max(x["answered"] ?? 0, Math.round(e.duration)); });d.addEventListener("visibilitychange", () => { if (d.visibilityState === "hidden" && !sent && Object.keys(x).length) {sent = true;send("speed", { page, kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...x });} });}
 if ("fix" in me.dataset)
-w.fetch(`${to}/fixes.json`, { credentials: "omit", referrerPolicy: "origin" }).then((r) => r.json()).then((l) => { const x = l[w.location.pathname]; if (!x)
-return; if (x.title)
-d.title = x.title; if (x.description) {let m = d.querySelector('meta[name="description" i]');if (!m) {m = d.createElement("meta");m.name = "description";d.head.append(m);}
-m.content = x.description;} }).catch(() => undefined);if (!w.customElements || w.customElements.get("lynk-search"))
+w.fetch(`${to}/fixes.json`, { credentials: "omit", referrerPolicy: "origin" }).then((r) => r.json()).then((l) => {const x = l[w.location.pathname];if (!x)
+return;if (x.title)
+d.title = x.title;if (x.description) {let m = d.querySelector('meta[name="description" i]');if (!m) {m = d.createElement("meta");m.name = "description";d.head.append(m);}
+m.content = x.description;}
+if (x.data) {const c = d.createElement("script");c.type = "application/ld+json";c.textContent = x.data;d.head.append(c);}
+for (const [k, href] of JSON.parse(x.link ?? "[]")) {const l = d.createTreeWalker(d.body, 4);let t;while ((t = l.nextNode())) {const i = t.data.toLowerCase().indexOf(k.toLowerCase());if (i >= 0 && !t.parentElement?.closest("a,button,label,script,style,textarea,h1,h2,h3,nav")) {const a = d.createElement("a");a.href = href;t = t.splitText(i);t.splitText(k.length);t.replaceWith(a);a.append(t);break;}
+}
+}
+}).catch(() => undefined);if (!w.customElements || w.customElements.get("lynk-search"))
 return;const el = (t, text = "") => { const x = d.createElement(t); x.textContent = text; return x; };const CSS = `:host{display:block;font:inherit;color:inherit}form{display:flex;flex-wrap:wrap;gap:8px}label{flex-basis:100%;font-weight:600}input,button{box-sizing:border-box;min-height:48px;padding:8px 14px;border:1px solid currentColor;border-radius:var(--lynk-round,8px);background:transparent;color:inherit;font:inherit;font-size:max(16px,1em)}input{flex:1 1 180px;min-width:0}button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid currentColor;outline-offset:2px}ol{list-style:none;margin:12px 0 0;padding:0}li{padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);overflow-wrap:anywhere}a{display:inline-block;color:inherit;font-weight:600;padding:12px 0}p{margin:8px 0 0}small{display:block;margin-top:8px}`;const list = `${to}/pages.json`;let index = null;const load = () => (index ??= w.fetch(list, { credentials: "omit", referrerPolicy: "origin" }).then((r) => { if (!r.ok)
 throw new Error("no list"); return r.json(); }).then((p) => new QxIndex(p)).catch((e) => { index = null; throw e; }));w.customElements.define("lynk-search", class extends w.HTMLElement {connectedCallback() {if (this.shadowRoot)
 return;const word = (k, or) => this.getAttribute(k) ?? or, root = this.attachShadow({ mode: "open" });const css = el("style", CSS);const form = el("form"), label = el("label", word("label", "Search this website")), box = el("input"), go = el("button", word("button", "Search")), say = el("p"), out = el("ol");box.type = "search";box.id = "q";box.placeholder = word("hint", "");box.autocomplete = "off";box.enterKeyHint = "search";box.maxLength = 200;label.htmlFor = "q";form.role = "search";say.role = "status";go.type = "submit";form.append(label, box, go);root.append(css, form, say, out);if (!this.hasAttribute("plain"))
