@@ -14,7 +14,7 @@ export class LiveCameraAnswers {
   constructor(public a: LiveCameraAlarms) {}
   private alarm(id: string): CaAlarm | undefined { return this.a.alarms.find((x) => x.id === id); }
   /** The people asked for this site, in their order. Whoever raised a silent alarm is never called about it. */
-  private line(a: CaAlarm): string[] { return (this.a.answers[a.site] ?? []).filter((p) => p !== a.from); }
+  private line(a: CaAlarm): string[] { return this.a.asks(a); }
   state(id: string): AlertState | null {
     const a = this.alarm(id); if (!a) return null; const done: AlertStep[] = a.done ? [{ t: a.done.t, by: a.done.by, what: "done", text: a.done.note }] : [];
     return alertState(alertCalling(alertLevel(cnWord(a)) === "urgent" ? "urgent" : "due"), [{ t: a.t, by: "", what: "raised" }, ...(this.steps.get(id) ?? []), ...done], this.line(a), this.a.c.now());

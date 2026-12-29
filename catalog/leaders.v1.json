@@ -4248,6 +4248,14 @@
      "where": "ts/src/camplay.ts through ts/src/camdesk.ts in the control room and on the phone; still pictures in ts/src/camlive.ts; ts/test/camplay.test.ts"
     },
     {
+     "id": "setting_up",
+     "leader": "Areas drawn on the picture that call somebody, by hour and by whether the place is open; covered parts; name, note, quality, turning, starting again and taking down each camera; who is called and in what order; who may see which camera and for how long; one hour of rest; being told when nobody is where somebody should be",
+     "lynkomni": "A covered part is never seen or searched, now or earlier; urgent alarms still reach a person who rests, and somebody must always be told; nobody can take the last person off; being told that nobody is there never says who is missing; a camera is never put in a changing room or toilet; a camera taken down keeps its video until its days are over",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/camset.ts through ts/src/camdesk.ts in the control room and on the phone; ts/src/camlive.ts, ts/src/camalarmlive.ts, ts/src/camownlive.ts; In place of an old camera on the recorder; ts/test/camset.test.ts"
+    },
+    {
      "id": "failover",
      "leader": "Recording moves to a spare server when one fails",
      "lynkomni": "A silent recorder's cameras move to the spare after 30 seconds as far as it has room, and go home only after five steady minutes",

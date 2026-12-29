@@ -12,7 +12,7 @@ export type CaZoneKind = (typeof CCTV_RULES.zones)[number];
 export type CaSeen = (typeof CCTV_RULES.seen_kinds)[number];
 export type CaLevel = keyof typeof CCTV_RULES.levels;
 /** An area or a line drawn on one camera. min_s: how long before it counts. most: how many people are too many. */
-export interface CaZone { id: string; camera: string; kind: CaZoneKind; points: CvPoint[]; looks_for: CaSeen[]; modes: CmMode[]; min_s: number; most: number; way: "in" | "out" | null; on: boolean }
+export interface CaZone { id: string; camera: string; kind: CaZoneKind; points: CvPoint[]; looks_for: CaSeen[]; modes: CmMode[]; min_s: number; most: number; way: "in" | "out" | null; on: boolean; /** Only between these minutes of the day; over midnight when the first is later. */ between?: readonly [number, number] | null }
 export interface CaSight { id: string; camera: string; t: number; track: string; kind: CaSeen; at: CvPoint; sure: number; by?: string; trial?: boolean; lies?: number; lies_trial?: boolean }
 /** Why an alarm called: what was seen, how sure, which model or camera said so, and the zone whose rule called. For inspectors, beside what the person decided. */
 export interface CaWhy { kind: CaSeen; sure: number; by: string; zone: string; at?: CvPoint }
@@ -37,6 +37,21 @@ export class LiveCameraAlarms {
     if (x.kind === "line" ? x.points.length !== 2 || !x.points.flat().every((n) => cmOk(n) && n <= CCTV_RULES.frame) : cvShapeProblem(x.points)) return cmNo("shape"); if (!cmOk(x.min_s ?? 0) || !cmOk(x.most ?? 0) || (x.kind === "crowd" && !x.most)) return cmNo("not_whole");
     const id = this.c.id("cz"); this.zones.push({ id, camera: x.camera, kind: x.kind, points: x.points, looks_for: x.looks_for ?? ["person", "vehicle"], modes: x.modes ?? (x.kind === "intrusion" || x.kind === "motion" ? ["closed", "away"] : ["open", "closed", "away"]), min_s: x.min_s ?? 0, most: x.most ?? 0, way: x.way ?? null, on: true }); return { ok: true, id };
   }
+  /** On, off, when it calls, and between which minutes of the day. */
+  setZone(id: string, x: { on?: boolean; modes?: CmMode[]; between?: readonly [number, number] | null }, by: string): CmRes {
+    const z = this.zones.find((q) => q.id === id); if (!z) return cmNo("not_found"); if (!this.c.may(by, "set_up")) return cmNo("not_allowed"); if (x.modes && !x.modes.length) return cmNo("times"); if (x.between && (x.between.some((n) => !cmOk(n) || n > 1439) || x.between[0] === x.between[1])) return cmNo("times");
+    Object.assign(z, x); this.c.note("camera_changed", by, z.camera); return { ok: true, id };
+  }
+  removeZone(id: string, by: string): CmRes { const z = this.zones.find((q) => q.id === id); if (!z) return cmNo("not_found"); if (!this.c.may(by, "set_up")) return cmNo("not_allowed"); this.zones = this.zones.filter((q) => q !== z); this.c.note("camera_changed", by, z.camera); return { ok: true, id }; }
+  private inTime(z: CaZone, t: number): boolean { const b = z.between; if (!b) return true; const m = Math.floor((((t + this.c.offset) % 86_400) + 86_400) % 86_400 / 60); return b[0] < b[1] ? m >= b[0] && m < b[1] : m >= b[0] || m < b[1]; }
+  /** Who is told for a place, the first one first. Somebody must always be there. */
+  setAnswers(site: string, who: readonly string[], by: string): CmRes { if (!this.c.site(site)) return cmNo("no_site"); if (!this.c.may(by, "manage")) return cmNo("not_allowed"); if (!who.length) return cmNo("last_one"); if (who.some((p) => !this.c.may(p, "operate"))) return cmNo("no_person"); this.answers[site] = [...new Set(who)]; this.c.note("camera_changed", by, site); return { ok: true, id: site }; }
+  private rests: Record<string, number> = {};
+  /** Somebody does not want to be called for an hour. Urgent alarms still come, and everything does when nobody else is left. */
+  rest(who: string, on: boolean): number { if (on) this.rests[who] = this.c.now() + 3_600; else delete this.rests[who]; return this.rests[who] ?? 0; }
+  resting(who: string): number { const u = this.rests[who] ?? 0; return u > this.c.now() ? u : 0; }
+  /** The people asked about one alarm now, in their order. */
+  asks(a: Pick<CaAlarm, "site" | "from" | "level">): string[] { const all = (this.answers[a.site] ?? []).filter((p) => p !== a.from), up = all.filter((p) => !this.resting(p)); return a.level === "urgent" || !up.length ? all : up; }
   /** Something seen on a camera. The same one again changes nothing. A thing under a mask was never seen; an unsure sight raises
    *  nothing. Returns the alarms it raised. */
   /** Sights of a kind that has not passed its bar on the test set yet (core/eyes.py may_call): the owner may look at them, they call nobody. */
@@ -46,7 +61,7 @@ export class LiveCameraAlarms {
     const cam = this.c.camera(s.camera); if (!cam || cam.off || this.known.has(s.id) || !cmOk(s.t) || s.t > this.c.now()) return []; this.known.add(s.id); if (s.sure < CCTV_RULES.sure || this.c.hidden(s.camera, s.at)) return [];
     const key = `${s.camera}|${s.track}`, before = this.last.get(key), mode = this.c.mode(cam.site), out: string[] = []; if (before && s.t < before.t) return []; this.last.set(key, s);
     for (const z of this.zones) {
-      if (!z.on || z.camera !== s.camera || !z.looks_for.includes(s.kind)) continue; const armed = z.modes.includes(mode), k = `${z.id}|${s.track}`;
+      if (!z.on || z.camera !== s.camera || !z.looks_for.includes(s.kind)) continue; const armed = z.modes.includes(mode) && this.inTime(z, s.t), k = `${z.id}|${s.track}`;
       if (z.kind === "line") { const way = before && s.t - before.t <= 10 ? cvCrossed(z.points[0]!, z.points[1]!, before.at, s.at) : null; if (way) { this.counted.push({ camera: s.camera, zone: z.id, t: s.t, way, kind: s.kind }); if (z.way === way && armed && s.sure >= this.needs(s)) out.push(this.raise("line", cam.site, s.camera, z.id, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: z.id, at: s.at })); } continue; }
       if (!cvInside(z.points, s.at)) { this.since.delete(k); continue; } if (!this.since.has(k)) this.since.set(k, s.t); if (!armed || s.sure < this.needs(s)) continue;
       if (z.kind === "crowd") { const n = [...this.last.values()].filter((l) => l.camera === s.camera && l.kind === "person" && s.t - l.t <= 5 && cvInside(z.points, l.at)).length; if (n > z.most) out.push(this.raise("crowd", cam.site, s.camera, z.id, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: z.id, at: s.at })); }
@@ -96,7 +111,7 @@ export class LiveCameraAlarms {
   /** Nobody looked in time: the next person is asked, and after the last one everybody again from the first. */
   tick(): { alarm: string; who: string }[] {
     const t = this.c.now(), out: { alarm: string; who: string }[] = [];
-    for (const a of this.alarms) { const P = (this.answers[a.site] ?? []).filter((p) => p !== a.from), last = a.asked.at(-1); if (a.done || a.seen || !P.length || (last && t - last.t < CCTV_RULES.alarm.answer_s[a.level])) continue; const who = P[(last ? P.indexOf(last.who) + 1 : 0) % P.length]!; a.asked.push({ who, t }); this.c.note("alarm_passed", null, a.id); out.push({ alarm: a.id, who }); }
+    for (const a of this.alarms) { const P = this.asks(a), last = a.asked.at(-1); if (a.done || a.seen || !P.length || (last && t - last.t < CCTV_RULES.alarm.answer_s[a.level])) continue; const who = P[(last ? P.indexOf(last.who) + 1 : 0) % P.length]!; a.asked.push({ who, t }); this.c.note("alarm_passed", null, a.id); out.push({ alarm: a.id, who }); }
     return out;
   }
   /** How often a zone was wrong, so it can be drawn better. Shown only from five closed alarms up; tests do not count. */

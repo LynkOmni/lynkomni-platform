@@ -92,7 +92,8 @@ const o = s?.offer ?? {}, box = this.seen(), heat = this.offer.squares(o, box.ea
   protected room(): MuPad { const n = this.narrow, h = n ? this.q(".mp-tools").offsetHeight : 0; this.el.dataset["wide"] = String(this.large); if (this.el.dataset["narrow"] !== String(n)) { this.el.dataset["narrow"] = String(n); return this.room(); } this.el.style.setProperty("--mp-tools", `${h}px`); return this.pad(); }
   private get narrow(): boolean { return this.el.clientWidth < 480; }
   /** What the search box, the tools and the words cover, so that everything of the page lies where it can be seen. */
-  private pad(): MuPad { const w = this.ui.cam.w, h = this.ui.cam.h, side = this.narrow ? 34 : Math.min(this.q(".mp-tools").offsetWidth + 34, w * 0.45), said = this.q(".mp-says"); return { top: Math.min(said.offsetTop + Math.max(said.offsetHeight, 60) + 24, h * 0.42), bottom: 34, left: this.rtl ? side : 34, right: this.rtl ? 34 : side }; }
+  /** Room at the edges: a name at the side of the map is half a name wide on both sides of its place. */
+  private pad(): MuPad { const w = this.ui.cam.w, h = this.ui.cam.h, side = this.narrow ? 34 : Math.min(this.q(".mp-tools").offsetWidth + 34, w * 0.45), said = this.q(".mp-says"); return { top: Math.min(said.offsetTop + Math.max(said.offsetHeight, 60) + 24, h * 0.42), bottom: 34, left: this.rtl ? side : this.narrow ? 34 : 64, right: this.rtl ? (this.narrow ? 34 : 64) : side }; }
   private fit(ms: number): void {
     const s = this.on, c = this.ui.cam, p = this.pad(); if (!s?.fit.length || c.w < 2) return;
     // Places on both sides of the world cannot all be seen on the globe: then the world lies flat, and the Globe button says so.

@@ -92,7 +92,9 @@ const refit = (): void => { const g = $("#rig"); document.documentElement.style.
 let SHOWN = "";
 function draw(): void {
   const el = document.activeElement as HTMLElement | null, was = el && $("#screen")?.contains(el) ? el.dataset["act"] : undefined;   // a drawing again never takes the keyboard's place away
-  SHOWN = D.live(); drawScreen(); if (was) [...$("#screen").querySelectorAll<HTMLElement>("[data-act]")].find((x) => x.dataset["act"] === was)?.focus({ preventScroll: true });
+  const typed = el instanceof HTMLInputElement && el.id && el.type !== "range" && $("#screen").contains(el) ? { id: el.id, at: el.selectionStart ?? el.value.length } : null;
+  SHOWN = D.live(); drawScreen(); if (typed) { const b = document.getElementById(typed.id) as HTMLInputElement | null; b?.focus({ preventScroll: true }); try { b?.setSelectionRange(typed.at, typed.at); } catch { /* a box without a cursor */ } }
+  if (was) [...$("#screen").querySelectorAll<HTMLElement>("[data-act]")].find((x) => x.dataset["act"] === was)?.focus({ preventScroll: true });
   KW.after($("#screen")); wireNotices($("#screen")); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): each tab and one camera; Lock clears them. */
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
@@ -141,6 +143,8 @@ function panel(): void {
       if (["going", "what_was_it", "done_note", "pass_on"].includes(k)) act(`al:going:${al}`); if (k === "what_was_it" || k === "done_note") act(`al:done:${al}`); if (k === "done_note") { act("was:false"); act(`al:save:${al}`); } if (k === "pass_on") act(`al:pass:${al}`);
       if (k === "panic") A.panic(F.site, "c1", CAM["till"]!); if (k === "silent") A.duress(F.site, "c1");
       if (["one_camera", "moving", "in_use", "earlier", "gap", "keep_reason", "kept"].includes(k)) act(`camera:${yard}`); if (k === "no_picture") act(`camera:${CAM["cars"]!}`); if (k === "covered") { A.camera(CAM["door"]!, "covered"); act(`camera:${CAM["door"]!}`); }
+      if (["settings", "area_hours", "draw_area", "cover_part", "take_down"].includes(k)) { act(`camera:${yard}`); act("st:open"); if (k === "area_hours") act(`st:edit:${A.zones[0]!.id}`); if (k === "draw_area") { act("st:draw"); act("st:tap:9"); } if (k === "cover_part") act("st:ask:cover:0"); if (k === "take_down") act("st:ask:down"); }
+      if (k === "old_alarms") { N.step(al, "going", me()); N.step(al, "done", me(), { text: t("cv_j_title_hint"), outcome: "false" }); act("st:old"); } if (k === "resting") act("st:rest");
       if (k === "arrange") { act("view:cameras"); act("pl:arrange"); act("pl:turn"); }
       if (["zoomed", "full_screen", "playing", "same_moment", "one_part", "saved_picture", "wrong_time"].includes(k)) { act(`camera:${yard}`); if (k === "zoomed" || k === "full_screen") act("pl:in"); if (k === "full_screen") act("pl:full"); if (k === "playing") { F.at = base - 3 * H; act("pl:play"); } if (k === "same_moment") { F.at = base - 3 * H; act("pl:strip"); act("pl:beside"); } if (k === "one_part") { act("pl:parts"); act("pl:part:9"); act("pl:part:8"); act("pl:search"); } if (k === "saved_picture") { act("pl:still"); act("view:proof"); } if (k === "wrong_time") { F.pl_time = "99"; act("pl:time"); } }
       if (k === "moving") act("move:left"); if (k === "in_use") Q.moving[yard] = { who: me() === "o1" ? "m1" : "o1", rank: "alarm", t: base }; if (k === "earlier") F.at = base - 7 * H + 190; if (k === "gap") F.at = base - 4 * H - 1800;

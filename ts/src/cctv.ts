@@ -14,6 +14,11 @@ export function cvShapeProblem(points: readonly CvPoint[]): "points" | "outside"
   if (points.length < 3) return "points"; if (!points.every((p) => p.length === 2 && cvWhole(...p) && Math.max(...p) <= CCTV_RULES.frame)) return "outside";
   return points.reduce((n, p, i) => { const a = points.at(i - 1)!; return n + a[0] * p[1] - p[0] * a[1]; }, 0) ? null : "flat";
 }
+/** A place on a picture that is shown turned, back on the picture as the camera makes it (16 to 9, so a quarter turn is also smaller). */
+export function cvUnturn(p: CvPoint, turned: number): CvPoint {
+  if (!turned) return p; const k = turned % 180 ? 9 / 16 : 1, a = (-turned * Math.PI) / 180, x = (p[0] / CCTV_RULES.frame - 0.5) * 16, y = (p[1] / CCTV_RULES.frame - 0.5) * 9, cut = (n: number): number => Math.round(Math.max(0, Math.min(1, n)) * CCTV_RULES.frame);
+  return [cut((x * Math.cos(a) - y * Math.sin(a)) / k / 16 + 0.5), cut((x * Math.sin(a) + y * Math.cos(a)) / k / 9 + 0.5)];
+}
 /** Is a place in the picture inside an area? Its edge counts as inside. */
 export function cvInside(points: readonly CvPoint[], p: CvPoint): boolean {
   let odd = false;

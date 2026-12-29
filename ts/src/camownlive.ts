@@ -18,6 +18,8 @@ export class LiveOwnAlerts {
   /** Cameras that may speak the warning while the place is closed. */
   speak: Record<string, boolean> = {};
   said: { t: number; camera: string; alarm: string }[] = [];
+  /** Places where somebody should be: told when a camera saw nobody for so many minutes while the place is open. Never about one named person. */
+  nobody: { site: string; camera: string; after_min: number; from: number; told: number }[] = [];
   private waits: { rule: string; seen: string; at: number }[] = [];
   constructor(private w: LiveCameraWatch) { w.heard.push((s) => this.hear(s)); }
 
@@ -47,12 +49,19 @@ export class LiveOwnAlerts {
     for (const r of this.rules) if (r.on && r.also?.there && this.fits(r.also, r.site, s, now)) { const first = this.w.seen.find((x) => x.id !== s.id && x.to - x.from >= r.min_s && x.from <= s.to + r.also!.within_s && x.to >= s.from - r.also!.within_s && this.fits(r, r.site, x, now)); if (first) this.call(r, first); }
   }
 
+  setNobody(camera: string, after_min: number | null, by: string): CmRes {
+    const C = this.w.a.c, cam = C.camera(camera); if (!cam) return cmNo("no_camera"); if (!C.may(by, "manage")) return cmNo("not_allowed"); if (after_min !== null && (!cmOk(after_min) || !after_min || after_min > 1440)) return cmNo("times");
+    this.nobody = this.nobody.filter((x) => x.camera !== camera); if (after_min !== null) this.nobody.push({ site: cam.site, camera, after_min, from: C.now(), told: 0 }); C.note("camera_changed", by, camera); return { ok: true, id: camera };
+  }
+  /** Since when nobody was seen there. */
+  empty(camera: string): number { const n = this.nobody.find((x) => x.camera === camera), last = this.w.seen.reduce((m, s) => (s.camera === camera && s.kind === "person" ? Math.max(m, s.to) : m), 0); return Math.max(last, n?.from ?? 0); }
   // ---- not opened or closed on time. Minutes of the day; null: not asked.
   setHours(site: string, open_by: number | null, close_by: number | null, by: string): CmRes { const C = this.w.a.c; if (!C.site(site)) return cmNo("no_site"); if (!C.may(by, "manage")) return cmNo("not_allowed"); if ([open_by, close_by].some((m) => m !== null && (!cmOk(m) || m > 1439))) return cmNo("times"); this.hours = [...this.hours.filter((h) => h.site !== site), { site, open_by, close_by, told: "" }]; return { ok: true }; }
   /** The clock, once a minute or so. */
   tick(): void {
     const C = this.w.a.c, t = C.now(), local = t + C.offset, day = Math.floor(local / 86_400), min = Math.floor((local % 86_400) / 60);
     for (const w of this.waits.filter((x) => x.at <= t)) { const r = this.rules.find((q) => q.id === w.rule), s = this.w.seen.find((x) => x.id === w.seen); if (r?.on && s && this.with(r, s, t)) this.call(r, s); } this.waits = this.waits.filter((x) => x.at > t);
+    for (const n of this.nobody) { if (C.mode(n.site) !== "open") { n.from = t; continue; } if (C.camera(n.camera)?.at.state !== "ok") continue; const since = this.empty(n.camera); if (t - since >= n.after_min * 60 && n.told !== since) { n.told = since; this.w.a.own("own", n.site, n.camera, `nobody:${n.camera}`, t); } }
     for (const h of this.hours) for (const [what, by, bad] of [["not_opened", h.open_by, C.mode(h.site) !== "open"], ["not_closed", h.close_by, C.mode(h.site) === "open"]] as const) { const key = `${day}:${what}`; if (by !== null && min >= by && min < by + 60 && bad && !h.told.includes(key)) { h.told = `${h.told.split(",").filter((x) => x.startsWith(`${day}:`)).join(",")},${key}`; this.w.a.own(what, h.site, null, `hours:${what}`, t); } }
   }
 

@@ -20,7 +20,7 @@ export interface CmLaw { keep_days: number | null; request_days: number | null; 
 export interface CmSite { id: string; name: string; keep_days: number; two: boolean; closed: GtHours[]; mode: CmMode | null; staff_why: string; signs: boolean; /** Where it is on the map, as somebody of the business put it. */ spot?: LocPlace }
 /** What a camera can do besides seeing: speak, sound a siren, switch on lights. */
 export type CmTool = (typeof CCTV_RULES.tools.kinds)[number];
-export interface CmCamera { id: string; site: string; name: string; place: "public" | "staff" | "private"; kbps: number; share_bp: number; ptz: boolean; sound: boolean; recorder: string | null; home: string | null; at: { state: CmHealth; t: number }; weak_password: boolean; old_software: boolean; masks: CvPoint[][]; off: boolean; tools: CmTool[]; blur: boolean; signer: CmSigner | null; trusts: string | null; /** Where it hangs, which way it looks (degrees from north) and how far it sees. */ spot?: { at: LocPlace; dir: number; reach_m: number } }
+export interface CmCamera { id: string; site: string; name: string; place: "public" | "staff" | "private"; kbps: number; share_bp: number; ptz: boolean; sound: boolean; recorder: string | null; home: string | null; at: { state: CmHealth; t: number }; weak_password: boolean; old_software: boolean; masks: CvPoint[][]; /** How far the picture is turned, in degrees; what was drawn on it turns with it. */ turned?: 0 | 90 | 180 | 270; /** What the people here want to know about it. */ note?: string; /** Its own light blinks until then, so somebody can find it. */ blinks?: number; /** Taken down then; its video stays until its days are over. */ gone?: number; off: boolean; tools: CmTool[]; blur: boolean; signer: CmSigner | null; trusts: string | null; /** Where it hangs, which way it looks (degrees from north) and how far it sees. */ spot?: { at: LocPlace; dir: number; reach_m: number } }
 /** Who signs a camera's own video: what the camera says about itself, the fingerprint of its certificate, and whether a maker the site trusts stands behind it. */
 export interface CmSigner { maker: string; serial: string; certificate: string; known: boolean }
 export type CmSigned = "right" | "changed" | "missing" | null;
@@ -64,7 +64,9 @@ export class LiveCameras {
   has(part: keyof typeof CCTV_RULES.needs): boolean { return CCTV_RULES.tiers.indexOf(this.plan) >= CCTV_RULES.tiers.indexOf(CCTV_RULES.needs[part] as CmTier); }
   limit(what: keyof typeof CCTV_RULES.limits): number | null { return CCTV_RULES.limits[what][CCTV_RULES.tiers.indexOf(this.plan)] ?? null; }
   site(id: string): CmSite | undefined { return this.sites.find((s) => s.id === id); }
-  camera(id: string): CmCamera | undefined { return this.cameras.find((c) => c.id === id); }
+  /** Cameras that were taken down: in no list any more, but what they recorded still says where it came from. */
+  past: CmCamera[] = [];
+  camera(id: string): CmCamera | undefined { return this.cameras.find((c) => c.id === id) ?? this.past.find((c) => c.id === id); }
 
   // ---- sites and cameras
   addSite(x: { name: string; keep_days?: number; two?: boolean; closed?: GtHours[] }, by: string): CmRes {
@@ -90,6 +92,21 @@ export class LiveCameras {
     if (!this.may(by, "set_up")) return cmNo("not_allowed"); const L = ids.map((i) => this.camera(i)); if (!L.length || L.some((c) => !c)) return cmNo("no_camera"); if ((x.kbps !== undefined && !cmOk(x.kbps)) || (x.share_bp !== undefined && (!cmOk(x.share_bp) || x.share_bp > 10_000))) return cmNo("not_whole");
     for (const c of L) { Object.assign(c!, x); this.note("camera_changed", by, c!.id); } return { ok: true };
   }
+  /** Everything about one camera that may change later. A toilet or a changing room is refused here too. */
+  setUp(camera: string, x: { name?: string; place?: CmCamera["place"] | "toilet" | "changing_room"; kbps?: number; share_bp?: number; turned?: number; note?: string }, by: string): CmRes {
+    const c = this.cameras.find((q) => q.id === camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); if (x.name !== undefined && !x.name.trim()) return cmNo("name_missing"); if (x.place === "toilet" || x.place === "changing_room") return cmNo("never_here");
+    if ([x.kbps, x.share_bp].some((n) => n !== undefined && (!cmOk(n) || !n)) || (x.share_bp ?? 0) > 10_000 || (x.turned !== undefined && ![0, 90, 180, 270].includes(x.turned))) return cmNo("not_whole");
+    if (x.name !== undefined) c.name = x.name.trim().slice(0, 60); if (x.place) c.place = x.place; if (x.kbps) c.kbps = x.kbps; if (x.share_bp) c.share_bp = x.share_bp; if (x.turned !== undefined) c.turned = x.turned as 0 | 90 | 180 | 270; if (x.note !== undefined) c.note = x.note.trim().slice(0, 200); this.note("camera_changed", by, camera); return { ok: true, id: camera };
+  }
+  /** What the device itself is told: start again, or let its light blink. Handed in by whoever speaks to the cameras. */
+  tells: ((camera: string, what: "restart" | "blink") => void) | null = null;
+  /** It gives no picture until it answers again; the day line shows those minutes as missing. */
+  restart(camera: string, by: string): CmRes { const c = this.cameras.find((q) => q.id === camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); c.at = { state: "not_recording", t: this.now() }; this.note("camera_changed", by, camera); this.tells?.(camera, "restart"); return { ok: true, id: camera }; }
+  blink(camera: string, by: string): CmRes { const c = this.cameras.find((q) => q.id === camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "operate")) return cmNo("not_allowed"); c.blinks = this.now() + 60; this.tells?.(camera, "blink"); return { ok: true, id: camera }; }
+  /** Taken down. Its video stays, and is deleted when its days are over like all other video. */
+  takeDown(camera: string, by: string): CmRes { const i = this.cameras.findIndex((q) => q.id === camera); if (i < 0) return cmNo("no_camera"); if (!this.may(by, "decide")) return cmNo("not_allowed"); const c = this.cameras.splice(i, 1)[0]!; this.past.push(Object.assign(c, { off: true, gone: this.now() })); this.note("camera_changed", by, camera); return { ok: true, id: camera }; }
+  /** Another camera hangs where this one was: the same name, places and areas, and the old video on the same line. */
+  swap(camera: string, by: string): CmRes { const c = this.cameras.find((q) => q.id === camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); Object.assign(c, { at: { state: "ok", t: this.now() }, signer: null, trusts: null, weak_password: false, old_software: false }); this.note("camera_changed", by, camera); return { ok: true, id: camera }; }
   /** Brought in from another system: it records only once its picture came (ts/src/cammove.ts). */
   waits(camera: string): void { const c = this.camera(camera); if (c) c.at = { state: "not_recording", t: this.now() }; }
   arrived(camera: string, by: string): CmRes { const c = this.camera(camera); if (!c || c.at.state !== "not_recording") return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); c.at = { state: "ok", t: this.now() }; this.note("camera_changed", by, camera); return { ok: true }; }
