@@ -25,6 +25,12 @@ export const SOLD: Record<string, Call> = {
   /** Whether the emails of somebody's own mailbox may stand on a customer's page in LynkCRM. Nobody says that for somebody else, the owner neither. */
   "me.page": { fn: "lynkomni_links", may: "me", run: async (k) => { const mine = await k.co.ownBoxes(k.who.person), on = new Set((await k.co.crmPages()).map((p) => p.mailbox)); return { here: !!(await k.w.work?.(k.who.company)), able: mine.length > 0, on: mine.length > 0 && mine.every((b) => on.has(b)) }; } },
   "me.page.set": { fn: "lynkomni_links", may: "me", run: async (k, a) => { const mine = await k.co.ownBoxes(k.who.person), on = a.b("on"); need(mine.length, "no_box"); for (const b of mine) await k.co.crmPage(b, on, k.now); return null; } },
+  /** One's own mailbox or calendar joined to the deals one works on in LynkCRM: asked there, and only the person says yes here. */
+  "me.doors": { fn: "lynkomni_links", may: "me", run: async (k) => (await k.co.doorsOf(k.who.person, k.now)).map((d) => ({ ref: d.ref, scope: d.scope, state: d.state, at: d.at })) },
+  "me.doors.say": { fn: "lynkomni_links", may: "me", run: async (k, a) => {
+    const d = (await k.co.doorsOf(k.who.person, k.now)).find((x) => x.ref === a.s("ref", 60)), yes = a.b("yes"); need(d, "door_gone"); if (yes && d!.state === "live") return null; const h = await k.w.work?.(k.who.company) ?? null, said = h?.door ? await h.door({ company: k.who.company, request: d!.request, ref: d!.ref, yes }).then(() => true, () => false) : false;
+    /** A yes counts only once the other side heard it; a no counts at once, heard or not. */ need(said || !yes, "links_away"); if (yes) await k.co.doorYes(d!.ref, k.now); else await k.co.doorEnd(d!.ref); return null;
+  } },
   /** The same for a mailbox several people share: whoever runs the mail says it. */
   "run.links.page": { fn: "lynkomni_links", may: "run", run: async (k, a) => { const b = await k.co.mailbox(a.s("mailbox", 60)); need(!b.secret && !(await k.co.ownedBoxes()).includes(b.id), "page_own", b.name); await k.co.crmPage(b.id, a.b("on"), k.now); return null; } },
   "run.staff.is": { fn: "lynkomni_links", may: "run", run: async (k, a) => { await k.co.staffTie(a.s("number", 80), a.so("person", 60)); return null; } },

@@ -41,6 +41,7 @@ export class WorkLine extends Side implements WorkHouse {
   /** The days of the other services: looked through where they are shown (linked.ts), here only the door behind each. */
   async days(company: string, from: string, to: string): Promise<LinkedDays> { const a = await this.ask({ ask: "days", company, from, to }); if (!Array.isArray(a["on"]) || !Array.isArray(a["days"])) throw this.away(); return { on: a["on"] as LinkedDays["on"], days: (a["days"] as LinkedDays["days"]).filter((d) => d && typeof d === "object").map((d) => ({ ...d, link: this.safe(d.link) })) }; }
   async people(company: string): Promise<StaffSaid> { const a = await this.ask({ ask: "people", company }); if (typeof a["on"] !== "boolean" || !Array.isArray(a["rows"])) throw this.away(); return { on: a["on"], rows: a["rows"] as StaffSaid["rows"] }; }
+  async door(m: { company: string; request: string; ref: string; yes: boolean }): Promise<void> { if ((await this.ask({ ask: "door", ...m }))["heard"] !== true) throw this.away(); }
   async known(company: string, words: string): Promise<Known[]> { return knownLooked(await this.ask({ ask: "known", company, words })); }
   /** Only a door to the one host named for it. */
   private safe(link: unknown): string { try { const u = new URL(String(link)); if (u.protocol === "https:" && u.hostname === this.opens && !u.username) return u.href; } catch { /* no way to open it is no fault */ } return ""; }

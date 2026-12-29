@@ -64,6 +64,11 @@ class MailWork:
             return s._days(business, q.get("from"), q.get("to"))
         if q.get("ask") == "people":
             return s._staff(business)
+        if q.get("ask") == "door":
+            if not all(isinstance(q.get(k), str) and 0 < len(q[k]) <= 100 for k in ("request", "ref")) or type(q.get("yes")) is not bool:
+                raise ValueError("this question can't be read")
+            s.p.mail_seen.heard(business, q["request"], q["ref"], q["yes"])
+            return {"heard": True}
         if q.get("ask") == "known":
             return {"people": s._known(business, q.get("words"))}
         if q.get("ask") == "file":

@@ -58,6 +58,23 @@ class Seen(unittest.TestCase):
         for bad in ("", None, "x" * 101):
             with self.assertRaises(ValueError): ask(bad)
 
+    def test_a_persons_own_mailbox_answers_as_the_deal_rooms_provider(self):
+        self.assertIsNone(self.p.mail_seen.for_person("m2", "ama@m1.example")); door = self.p.mail_seen.for_person("m1", "ama@m1.example"); asked = lambda: json.loads(self.said[-1][2])
+        self.assertEqual(door.ask("", "email")["reason"], "request_needed"); self.assertEqual(door.ask("DC-1", "files")["reason"], "scope_unknown"); self.assertEqual(self.said, [])
+        self.answer = (200, {"ok": True}); self.assertEqual(door.ask("DC-1", "email"), {"ok": True, "request_id": "DC-1", "state": "pending"}); self.assertEqual(asked(), {"company": "m1", "ask": "join", "request": "DC-1", "scope": "email", "person": "ama@m1.example"})
+        for no in ((200, {"ok": False}), (0, ""), (403, {})): self.answer = no; self.assertEqual(door.ask("DC-1", "email"), {"ok": False, "reason": "not_joined"})
+        told = []; self.p.mail_seen.tell.append(lambda *a: told.append(a)); self.p.mail_work.connect("m1", KEY)
+        def hear(q, key=KEY): body = json.dumps(q); return self.p.mail_work.answer("m1", body, str(T), seal(key, str(T), body))
+        yes = {"ask": "door", "company": "m1", "request": "DC-1", "ref": "r1", "yes": True}; self.assertEqual(hear(yes), {"heard": True}); self.assertEqual(told, [("m1", "DC-1", "r1", True)]); self.assertEqual(self.p.mail_seen.said[("m1", "DC-1")], {"ref": "r1", "granted": True})
+        with self.assertRaises(PermissionError): hear(yes, "z" * 40)
+        for bad in ({**yes, "yes": 1}, {**yes, "ref": ""}, {**yes, "request": 7}):
+            with self.assertRaises(ValueError): hear(bad)
+        self.answer = (200, {"on": True, "rows": [{"uid": "d2@far.example", "seq": 0, "subject": "Rollout\nplan", "at": T * 1000, "minutes": 0, "people": ["nadia@far.example", 7], "cancelled": False}, {"uid": "", "seq": 0}, "x"]})
+        self.assertEqual(door.items("r1", "email", "2027-01-15"), [{"uid": "d2@far.example", "seq": 0, "subject": "Rollout plan", "at": "2027-01-15T08:00Z", "minutes": 0, "people": ["nadia@far.example"], "private": False, "cancelled": False}]); self.assertEqual(asked()["since"], 1_799_971_200_000)
+        for no in ((200, {"on": False, "rows": []}), (0, ""), (200, {"on": True})): self.answer = no; self.assertEqual(door.items("r1", "email", "2027-01-15"), [])
+        self.answer = (200, {"on": True, "ok": True}); self.assertEqual(door.put("r1", {"uid": "task:DT-1", "title": "Send the offer", "at": "2027-01-15", "minutes": 0, "cancelled": False}), {"ok": True}); self.assertEqual(asked()["event"], {"uid": "task:DT-1", "title": "Send the offer", "at": 1_799_971_200_000, "minutes": 0, "cancelled": False})
+        door.put("r1", {"uid": "lynk:MT-1", "title": "Workshop", "at": "2027-01-15T08:00Z", "minutes": 30, "cancelled": True}); self.assertEqual((asked()["event"]["at"], asked()["event"]["cancelled"]), (T * 1000, True)); self.assertEqual(door.end("r1"), {"ok": True}); self.answer = (0, ""); self.assertEqual(door.end("r1"), {"ok": False})
+
 
 if __name__ == "__main__":
     unittest.main()

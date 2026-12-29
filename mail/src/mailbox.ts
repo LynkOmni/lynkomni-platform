@@ -8,7 +8,7 @@ import { htmlWords } from "./mime.js"; import { Joints, JOINT_STEP, type Taken }
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import { Papers, type Paper, type Sender } from "./papers.js";
-import { Asks, type Standing, type Track } from "./ask.js"; import { Locks, type LockWish } from "./lock.js"; import { LearntBook, type Fits, type Learnt } from "./learnt.js"; import { outsideOf, SealBook, type ProofSeen, type SentFacts } from "./sealed.js"; import { Polls, pollReady, type PollAsked, type PollSeen, type PollWish } from "./poll.js";
+import type { Lent, Put } from "./doors.js"; import { Asks, type Standing, type Track } from "./ask.js"; import { Locks, type LockWish } from "./lock.js"; import { LearntBook, type Fits, type Learnt } from "./learnt.js"; import { outsideOf, SealBook, type ProofSeen, type SentFacts } from "./sealed.js"; import { Polls, pollReady, type PollAsked, type PollSeen, type PollWish } from "./poll.js";
 import { dueAfter, NO_CLOCK, Rota, type Clock, type Kept, type Waiter } from "./rota.js"; import { Talk, type Given, type Side, type TaskState } from "./talk.js";
 import { comesFirst, tabOf, TABS, type Tab } from "./sort.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
@@ -1056,6 +1056,21 @@ export class Mailbox {
   onPage(addresses: string[], since: number, most: number): { id: string; at: number; mine: boolean; subject: string }[] {
     const l = [...new Set(addresses.map(plain))].slice(0, 20); if (!l.length) return []; const at = marks(l.length);
     return this.s.all<Row>(`SELECT m.id, m.at, m.mine, m.subject FROM messages m WHERE m.at > ? AND ((m.mine = 0 AND m.from_address IN (${at})) OR (m.mine = 1 AND m.id IN (SELECT family FROM trips WHERE address IN (${at}) AND hidden = 0))) AND m.place NOT IN ('spam', 'trash', 'held', 'door', 'drafts', 'scheduled') AND coalesce(json_extract(m.info, '$.secrecy'), '') = '' AND json_extract(m.info, '$.full') IS NULL AND NOT EXISTS (SELECT 1 FROM locks k WHERE k.family = m.id) ORDER BY m.n DESC LIMIT ?`, since, ...l, ...l, most).map((r) => ({ id: r["id"] as string, at: r["at"] as number, mine: r["mine"] === 1, subject: r["subject"] as string }));
+  }
+  /** The emails with somebody outside since a moment, for the deal room of the person whose mailbox this is. A newsletter, an automatic one, a marked or a locked one stays here. */
+  lentMail(since: number, ours: string[], most: number): Lent[] {
+    return this.s.all<Row>(`SELECT m.id, m.at, m.subject, m.from_address, m.info FROM messages m WHERE m.at > ? AND m.place NOT IN ('spam', 'trash', 'held', 'door', 'drafts', 'scheduled') AND coalesce(json_extract(m.info, '$.secrecy'), '') = '' AND coalesce(json_extract(m.info, '$.machine'), '') = '' AND coalesce(json_extract(m.info, '$.list'), '') = '' AND json_extract(m.info, '$.full') IS NULL AND json_extract(m.info, '$.turn') IS NULL AND NOT EXISTS (SELECT 1 FROM locks k WHERE k.family = m.id) ORDER BY m.n DESC LIMIT ?`, since, most * 4).flatMap((r) => {
+      const i = JSON.parse(r["info"] as string) as MessageInfo, people = [...new Set([r["from_address"] as string, ...i.to.map((p) => p.address), ...i.cc.map((p) => p.address)].map(plain))].filter((a) => a.includes("@") && !ours.includes(domainOf(a))).slice(0, 50); return people.length ? [{ uid: i.mid || (r["id"] as string), seq: 0, subject: r["subject"] as string, at: r["at"] as number, minutes: 0, people, cancelled: false }] : [];
+    }).slice(0, most);
+  }
+  lentDays(from: number, to: number, ours: string[], most: number): Lent[] { return this.dates.lent(from, to, ours, most); }
+  /** Puts a task or a meeting of the deal room into a calendar of its own, once however often it comes. Nobody is invited or told. */
+  lentPut(e: Put, name: string, me: Person, now: number): void {
+    const had = this.get<Record<string, string>>("lent", {}), id = had[e.uid] ?? "", how: CalHow = { me, mine: [me.address], who: "", now, quiet: true }, here = !!id && ((): boolean => { try { this.dates.get(id); return true; } catch { return false; } })();
+    if (e.cancelled) { if (here) this.calDrop(id, how); if (id) { delete had[e.uid]; this.set("lent", had); } return; }
+    let cal = this.get("lent_cal", ""); if (!this.dates.cals(now).some((c) => c.id === cal)) { cal = this.dates.saveCal({ name, colour: "teal" }, now, ""); this.set("lent_cal", cal); }
+    const zone = this.dates.home, day = !e.minutes, start = day ? Math.floor(e.at / DAY) * DAY : e.at, was = here ? this.dates.get(id) : null, p: Plan = { title: e.title, place: was?.place ?? "", notes: was?.notes ?? "", link: was?.link ?? "", day, start, end: day ? start + DAY : start + e.minutes * 60_000, zone: day ? "" : zone, repeat: "", free: day, secret: was?.secret ?? false, remind: was?.remind ?? (day ? [] : [10]), guests: [] };
+    if (here) this.calChange(id, p, how); else { had[e.uid] = this.calAdd(p, { ...how, cal }).id; const l = Object.entries(had); this.set("lent", l.length > 2000 ? Object.fromEntries(l.slice(-2000)) : had); }
   }
   /** Everything this mailbox knows about one person outside or inside: how much was written, the newest emails and files both ways, and what was promised. Never anything out of the spam or the trash. */
   about(address: string, most = 12): About {

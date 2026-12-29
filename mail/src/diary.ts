@@ -1,7 +1,7 @@
 /** The calendar of a mailbox: its events, the ones that come back, the people invited and what they answered, and when to be reminded.
  * A clock time stays what it was on the wall when the clocks change, and one time of a series can differ from the others without losing them. */
-import { one, shape, type Row, type Sql } from "./store.js";
-import { isAddress, plain, type Person } from "./address.js";
+import type { Lent } from "./doors.js"; import { one, shape, type Row, type Sql } from "./store.js";
+import { domainOf, isAddress, plain, type Person } from "./address.js";
 import { MailError } from "./company.js";
 import { randomName } from "./bytes.js";
 import { MOST_EVENTS, MOST_GUESTS, MOST_REMIND, httpsIn, type Guest, type Happening, type IcsFile, type Method, type Says } from "./ics.js";
@@ -73,6 +73,11 @@ export class Diary {
   get hours(): { hours: Hours; seen: boolean } { return this.about("hours", { hours: HOURS, seen: true }); }
   setHours(hours: unknown, seen: boolean): void { this.s.run("INSERT INTO cal_about (k, v) VALUES ('hours', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v", JSON.stringify({ hours: hoursOf(hours), seen })); }
   /** When this mailbox is taken: what still counts as busy, said yes to or not answered yet. `but`: an event that is being moved. */
+  /** The meetings with somebody outside, for the deal room of the person whose calendar this is: never a secret one, a word of its notes or a colleague. */
+  lent(from: number, to: number, ours: string[], most: number): Lent[] {
+    const z = this.home, out: Lent[] = []; for (const e of this.range(from, to)) { if (e.secret || out.length >= most) continue; const k = this.row(e.id), people = [...new Set(k.data.guests.map((g) => plain(g.address)).filter((a) => !ours.includes(domainOf(a))))].slice(0, 50); if (!people.length) continue;
+      const at = e.day ? momentOf(e.start, z) : e.start, end = e.day ? momentOf(e.end, z) : e.end; out.push({ uid: e.repeats && e.at !== null ? `${e.uid}/${e.at}` : e.uid, seq: k.data.seq, subject: e.title, at, minutes: Math.min(1440, Math.round((end - at) / 60_000)), people, cancelled: e.state === "off" }); } return out;
+  }
   taken(from: number, to: number, but = ""): Taken[] { const z = this.home; return joined(this.range(from, to).filter((e) => !e.free && e.state !== "off" && e.mine !== "no" && e.uid !== but && e.end > e.start).map((e): Taken => { const a = e.day ? momentOf(e.start, z) : e.start, b = e.day ? momentOf(e.end, z) : e.end; return e.state === "maybe" || e.mine === "maybe" || e.mine === "none" ? [a, b, 1] : [a, b]; })); }
   /** The events a change touched. */
   touched(token: string): string[] { return this.s.all<{ uid: string }>("SELECT uid FROM cal_undo WHERE token = ? AND uid != '' AND uid != '*'", token).map((r) => r.uid); }
