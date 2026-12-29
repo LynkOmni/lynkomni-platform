@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CALLS, noted } from "../src/api.js";
+import { CALLS as OURS, noted } from "../src/api.js"; import { SOLD } from "../src/sold.js";
 import { Company } from "../src/company.js";
 import { factsOf } from "../src/deeds.js";
 import { hex } from "../src/bytes.js";
@@ -18,6 +18,7 @@ const DAY = 86_400_000;
 const flow = (f: Partial<Flow>): Flow => ({ id: "", name: "Rule", way: "out", all: true, when: [], outside: false, endings: [], then: [], on: true, ...f });
 const comes = (x: Home, to: string, d: Parameters<typeof mail>[0], at = x.clock.now): ReturnType<Home["h"]["post"]["receive"]> => x.h.post.receive({ from: d.from.address, to: [to], raw: mail({ to: [who(to)], ...d }), proof: PASS, at });
 
+const CALLS = { ...OURS, ...SOLD };
 test("Every call that runs a company has its place in the roles, and says whether it leaves a line in the record", () => {
   const w = home(), run = w.api.running; assert.ok(run.length > 45); for (const n of run) assert.ok(RUNS[n], `${n} has no place in the roles`); for (const n of Object.keys(RUNS)) assert.ok(CALLS[n], `${n} is not a call`);
   for (const n of ["run", "run.record", "run.report", "run.keeping"]) assert.ok(!noted(n), n); for (const n of ["run.follow", "run.access.give", "run.admin", "run.record.file", "me.password", "rules.add", "copy", "help.give"]) assert.ok(noted(n), n); for (const n of ["mail.open", "mail.list", "letter.save", "me"]) assert.ok(!noted(n), n);

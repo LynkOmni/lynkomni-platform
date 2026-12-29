@@ -1,5 +1,6 @@
 /** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
+import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import type { Picture } from "./picture.js";
 import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
 import type { Turn } from "./turn.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
@@ -50,7 +51,7 @@ const SHAPE = [[
 ], [
   "ALTER TABLE access ADD COLUMN until INTEGER", "ALTER TABLE access ADD COLUMN by_person TEXT NOT NULL DEFAULT ''", "CREATE INDEX access_until ON access (until) WHERE until IS NOT NULL",
   "CREATE TABLE hands (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL, to_person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER, note TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0)",
-], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"], STOP_STEP, WORK_STEP, SIGN_STEP, SHIELD_STEP];
+], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"], STOP_STEP, WORK_STEP, SIGN_STEP, SHIELD_STEP, LOOK_STEP];
 /** Somebody who helps in another person's mailbox, on that person's word. */
 export interface Helper { person: string; name: string; may: Right; until: number | null }
 /** A mailbox that went from one person to the next, for good or for some days. */
@@ -67,8 +68,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private trusts: Trusts;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.trusts = new Trusts(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private trusts: Trusts; private own: OwnLook;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -84,6 +85,16 @@ export class Company {
   }
   domainOn(name: string): void { need(this.s.run("UPDATE domains SET state = 'on' WHERE name = ?", asciiDomain(name)), "domain_unknown", name); }
   /** Only a domain nobody has an address on can go. */
+  // the company look: a logo and a web address of the company's own
+  setLogo(mode: Mode, p: Picture | null): void { this.own.setLogo(mode, p); }
+  logo(): ReturnType<OwnLook["logo"]> { return this.own.logo(); }
+  named(): string { return this.own.name(); }
+  setNamed(name: string): void { this.own.setName(name); }
+  webHost(): OwnHost | null { return this.own.host(); }
+  askHost(host: string, now: number): string { return this.own.askHost(host, this.domains().filter((d) => d.state === "on").map((d) => d.name), now); }
+  hostSays(host: string, state: HostState, now: number): void { this.own.hostSays(host, state, now); }
+  dropHost(): string { return this.own.dropHost(); }
+  hostBelow(domain: string): string { return this.own.below(domain); }
   dropDomain(name: string): void { const d = asciiDomain(name); need(!this.s.all<{ address: string }>("SELECT address FROM addresses").some((r) => domainOf(r.address) === d), "domain_used", d); this.s.run("DELETE FROM domains WHERE name = ?", d); this.signs.gone("domain", d); this.names.forget(d); }
   domains(): { name: string; branch: string; catch_all: string | null; state: string; proof: string }[] { return this.s.all("SELECT name, branch, catch_all, state, proof FROM domains ORDER BY name"); }
   /** Mail to an address nobody has arrives in this mailbox; null sends it back to its sender instead. */
@@ -411,7 +422,7 @@ export class Company {
 /** Which company a domain belongs to. For the shared domain of free addresses, which company one address belongs to. */
 export class Registry {
   constructor(private s: Sql) {
-    shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"]]);
+    shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"], ["CREATE TABLE hosts (host TEXT PRIMARY KEY, company TEXT NOT NULL UNIQUE)"]]);
   }
   take(domain: string, company: string): void {
     const d = asciiDomain(domain); need(d.includes("."), "domain_wrong", domain);
@@ -420,6 +431,10 @@ export class Registry {
   }
   /** Where a file link leads, so its address tells a stranger nothing about the company or the mailbox. Forgotten three months after its end. */
   putLink(id: string, place: string, ends: number, now: number): void { this.s.run("INSERT INTO links (id, place, ends) VALUES (?, ?, ?) ON CONFLICT (id) DO NOTHING", id, place, ends); this.s.run("DELETE FROM links WHERE id IN (SELECT id FROM links WHERE ends < ? LIMIT 50)", now - 90 * 86_400_000); }
+  /** A web address that belongs to one company alone. */
+  takeHost(host: string, company: string): void { const r = one<{ company: string }>(this.s, "SELECT company FROM hosts WHERE host = ?", host); need(!r || r.company === company, "host_taken", host); this.s.run("DELETE FROM hosts WHERE company = ?", company); this.s.run("INSERT INTO hosts (host, company) VALUES (?, ?)", host, company); }
+  hostOf(host: string): string | null { return one<{ company: string }>(this.s, "SELECT company FROM hosts WHERE host = ?", host)?.company ?? null; }
+  dropHost(host: string): void { this.s.run("DELETE FROM hosts WHERE host = ?", host); }
   linkAt(id: string): string | null { return one<{ place: string }>(this.s, "SELECT place FROM links WHERE id = ?", id)?.place ?? null; }
   share(domain: string): void { this.s.run("INSERT INTO domains (name, shared) VALUES (?, 1)", asciiDomain(domain)); }
   takeAddress(address: string, company: string): void { const a = plain(address); need(one(this.s, "SELECT 1 FROM domains WHERE name = ? AND shared = 1", domainOf(a)), "domain_unknown", domainOf(a)); need(this.s.run("INSERT OR IGNORE INTO shared_addresses (address, company) VALUES (?, ?)", a, company) === 1, "address_taken", a); }

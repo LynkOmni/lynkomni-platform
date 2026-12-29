@@ -24,6 +24,8 @@ export const EVERY = "*";
 export interface Crowd { /** The name of the file it came from, or nothing. */ from: string; people: Reader[]; /** The headings that can stand in the email. */ columns: string[] }
 /** What is known about a draft that others write in too. Not `ours`: it belongs to somebody else's mailbox, and they send it. */
 export interface Along { at: string; ours: boolean; name: string; address: string }
+/** What a company calls itself, with its logo for a light and a dark screen. Not `both`: one logo stands for the two. */
+export interface Worn { name: string; light: string; dark: string; both: boolean }
 export interface Draft { /** Written along in somebody else's mailbox: they send it. */ with?: Along; /** Already put into the reader's language (or left as it is on purpose), and the words from before. */ spoken?: string; before?: string; /** Only a notice with a link travels. */ lock?: LockSet; /** Asks the readers to say when they have read it. */ receipt?: boolean; id: string; box: string; to: string[]; cc: string[]; bcc: string[]; subject: string; html: string; files: FileChip[]; reply: string; at: number; /** The signature chosen for this email; left out means the one the address always uses, empty means none. */ sign?: string; /** Sent again and again, until it is called back. */ every?: "day" | "week" | "month"; /** Comes back when nobody answered this long after it left. */ remind?: number; /** One email to each of these people, instead of to. */ crowd?: Crowd }
 /** Something the engine tells the screen while it is open. */
 export interface News { kind: "mail" | "failed" | "seen" | "sign_in"; conv: string; who: Who; title: string; at: number }

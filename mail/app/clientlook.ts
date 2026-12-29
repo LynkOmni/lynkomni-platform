@@ -1,0 +1,29 @@
+/** The company look: a client puts their own logo on the mail and opens it at a web address of their own. */
+import { esc, type Bag } from "./app.js"; import type { Word } from "./words.js"; import type { Worn } from "./door.js";
+import type { HostState } from "../src/ownlook.js";
+type T = (w: Word, x?: Record<string, string | number>) => string;
+export interface LookPage { name: string; logo: { light: string; dark: string; both: boolean } | null; rules: { small: number; large: number; wide: number; bytes: number }; host: { host: string; state: HostState; asked: number; looked: number } | null; target: string; domains: string[] }
+
+/** The app wears the client's logo. A logo made only for light screens gets a light plate on a dark one, so it can always be read. */
+export function wear(bag: Bag, w: Worn | null | undefined): Bag { document.documentElement.toggleAttribute("data-plate", !!w && !w.both); return w ? { ...bag, brand: { name: w.name || bag.brand.name, full: { light: w.light, dark: w.dark } } } : bag; }
+/** Written into the page when it is opened at a company's own address. */
+export function worn(): Worn | null { try { return JSON.parse(document.getElementById("firm")?.textContent ?? "null") as Worn | null; } catch { return null; } }
+
+const b64 = async (b: Blob): Promise<string> => { const u = new Uint8Array(await b.arrayBuffer()); let s = ""; for (let n = 0; n < u.length; n += 8192) s += String.fromCharCode(...u.subarray(n, n + 8192)); return btoa(s); };
+/** A logo that is too big or too heavy is made smaller here, so nobody has to open another program for it. Null: this file is no picture. */
+export async function fitLogo(f: File, r: LookPage["rules"]): Promise<string | null> {
+  if (!/^image\/(png|jpeg|webp)$/.test(f.type)) return null; let p: ImageBitmap; try { p = await createImageBitmap(f); } catch { return null; } const big = Math.max(p.width, p.height);
+  try {
+    if (f.size <= r.bytes && big <= r.large) return await b64(f);
+    for (const side of [1024, 640, 400]) { const k = Math.min(1, side / big), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(p.width * k)); c.height = Math.max(1, Math.round(p.height * k)); const g = c.getContext("2d"); if (!g) return null; g.imageSmoothingQuality = "high"; g.drawImage(p, 0, 0, c.width, c.height); const b = await new Promise<Blob | null>((ok) => { c.toBlob(ok, "image/png"); }); if (b && b.size <= r.bytes) return await b64(b); }
+    return null;
+  } finally { p.close(); }
+}
+
+export interface LookBits { t: T; i(n: string): string; busy: string; line(id: string, label: string, hint?: string, x?: string): string; btn(act: string, label: string, main?: boolean): string; bin(kind: string, id: string, name: string, say?: Word): string; v: Record<string, string> }
+export function lookHtml(p: LookPage | null, b: LookBits): string {
+  const { t, i } = b; if (!p) return `<p class="hint" role="status">${t("sx_loading")}</p>`; const tile = (mode: "light" | "dark"): string => { const src = mode === "light" ? p.logo?.light : p.logo?.both ? p.logo.dark : "", stands = mode === "dark" && p.logo && !p.logo.both, no = mode === "dark" && !p.logo; return `<div class="logo1"><div class="ground ${mode}">${src ? `<img alt="${esc(p.name)}" src="${src}">` : stands ? `<img class="plate" alt="${esc(p.name)}" src="${p.logo!.light}">` : `<span>${i("image")}</span>`}</div><b>${t(mode === "light" ? "lo_light" : "lo_dark")}</b><small>${t(mode === "light" ? "lo_light_say" : stands ? "lo_dark_stands" : "lo_dark_say")}</small><div class="adds"><label class="btn ${mode === "light" && !src ? "main" : ""} ${no || b.busy ? "off2" : ""}">${i("attach")}<span>${t(src ? "lo_other" : "lo_choose")}</span><input type="file" class="off" accept="image/png,image/jpeg,image/webp" data-pick="logo:${mode}" ${no || b.busy ? "disabled" : ""}></label>${src ? b.bin("logo", mode, t(mode === "light" ? "lo_light" : "lo_dark"), "lo_off") : ""}</div></div>`; };
+  const h = p.host, state = h ? `<section class="piece rec ${h.state === "record" ? "missing" : h.state === "on" ? "right" : ""}" ${h.state === "on" ? "" : `data-soon`}><header><b dir="ltr">${esc(h.host)}</b><span class="chip">${i(h.state === "on" ? "check" : h.state === "lock" ? "clock" : "warning")}<span role="status">${t(`lo_s_${h.state}`)}</span></span></header><p>${t(`lo_h_${h.state}`)}</p>${h.state === "record" ? `<dl><dt>${t("dm_type")}</dt><dd>CNAME</dd><dt>${t("dm_host")}</dt><dd dir="ltr">${esc(h.host)}</dd><dt>${t("dm_value")}</dt><dd dir="ltr">${esc(p.target)}</dd></dl>` : ""}<div class="adds">${h.state === "record" ? `<button type="button" class="btn main" data-act="copy" data-v="${esc(p.target)}">${t("dm_copy")}</button>` : h.state === "on" ? `<button type="button" class="btn main" data-act="copy" data-v="https://${esc(h.host)}/">${t("lo_copy")}</button>` : ""}<button type="button" class="btn" data-act="lo_look" ${b.busy ? "disabled" : ""}>${t("dm_again")}</button>${b.bin("host", h.host, h.host, "lo_host_off")}</div></section>` : "";
+  return `<p class="hint">${t("lo_say")}</p>${b.line("lo_name", t("lo_name"), t("lo_name_hint"), `maxlength="80" autocomplete="organization"`)}<p class="adds">${b.btn("lo_name_go", t("sx_save"))}</p><h3>${t("lo_logo")}</h3><p class="hint">${t("lo_rules", { n: p.rules.wide })}</p><div class="logos2">${tile("light")}${tile("dark")}</div>
+<h3>${t("lo_host")}</h3><p class="hint">${t("lo_host_say")}</p>${!p.target ? `<p class="hint">${t("x_host_later")}</p>` : !p.domains.length ? `<p class="hint">${t("lo_domain_first")}</p>` : `${state}${h ? "" : `${b.line("lo_at", t("lo_at"), `mail.${p.domains[0]}`, `autocapitalize="off" autocomplete="off" spellcheck="false" inputmode="url"`)}<p class="adds">${b.btn("lo_host_go", t("lo_host_go"), true)}</p>`}`}${h?.state === "on" ? `<p class="hint">${t("lo_keys")}</p>` : ""}`;
+}

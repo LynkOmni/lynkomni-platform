@@ -1,6 +1,7 @@
 /** The post room: takes an email in, finds everyone it is for, keeps it, and then does the jobs the mailboxes wrote down. It holds
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
+import { siteOf } from "./ownlook.js";
 import { ownerWords, trustMail, type TrustMail } from "./trust.js"; import { withMail } from "./withmail.js"; import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
 import { turned } from "./turn.js";
 import { linkTo } from "./place.js";
@@ -68,6 +69,7 @@ export async function takeBack(w: Pick<World, "registry" | "company" | "mailbox"
 
 export class PostRoom {
   constructor(private w: World, private opt: { maxMail?: number } = {}) {}
+  /** Where links in this company's emails lead. */ private async home(company: string): Promise<string> { return siteOf(this.w, company, !this.w.has || await this.w.has(company, "company_look")); }
   get largest(): number { return this.opt.maxMail ?? MAX_MAIL; }
   /** Asked while the sender is still on the line, so a wrong address is refused before the email travels. */
   async knows(address: string): Promise<boolean> { const c = await this.w.registry().companyOf(address); return c !== null && (await this.w.company(c).route(address)).found; }
@@ -169,7 +171,7 @@ export class PostRoom {
       case "drop": if (k.mine(String(d["raw"]))) await k.letGo(String(d["raw"]), me.id, now); return [];
       case "answer": {
         const m = await box.message(family); if (!m || !(await co.claim(`answer:${family}`, me.id, now))) return [];
-        const a = await box.autoReply(), mine = await co.addressesOf(me.id), as = mine.includes(String(d["as"])) ? String(d["as"]) : me.address, auto = d["auto"] !== false, led = d["ask"] === true && this.w.site && (!this.w.has || await this.w.has(c, "follow_my_request")) ? await box.askLink(family, now) : null, follow = led ? { words: (await box.track()).text, link: linkTo(this.w.site!, `ask=${led.id}.${led.code}`) } : null, text = [auto ? String(d["text"] ?? "") || a.text : "", follow ? `${follow.words}\n${follow.link}` : ""].filter(Boolean).join("\n\n"); if (!text) return []; if (led) await this.w.registry().putLink(led.id, `${c}/${me.id}`, led.ends, now);
+        const a = await box.autoReply(), mine = await co.addressesOf(me.id), as = mine.includes(String(d["as"])) ? String(d["as"]) : me.address, auto = d["auto"] !== false, led = d["ask"] === true && this.w.site && (!this.w.has || await this.w.has(c, "follow_my_request")) ? await box.askLink(family, now) : null, follow = led ? { words: (await box.track()).text, link: linkTo(await this.home(c), `ask=${led.id}.${led.code}`) } : null, text = [auto ? String(d["text"] ?? "") || a.text : "", follow ? `${follow.words}\n${follow.link}` : ""].filter(Boolean).join("\n\n"); if (!text) return []; if (led) await this.w.registry().putLink(led.id, `${c}/${me.id}`, led.ends, now);
         const who: Person = { name: me.name, address: as }, to = m.info.replyTo[0]?.address ? m.info.replyTo[0] : m.from;
         const sig = await this.signature(c, me, box, k, as, "", true, undefined, text), more = follow ? `<p>${escapeText(follow.words).replace(/\n/g, "<br>")}<br><a href="${follow.link}">${follow.link}</a></p>` : "", page = auto && !d["text"] && a.html ? clean(a.html, { keepCid: true }).html + more : follow ? `${auto ? `<div style="white-space:pre-wrap">${escapeText(String(d["text"] ?? "") || a.text)}</div><br>` : ""}${more}` : sig?.html ? `<div style="white-space:pre-wrap">${escapeText(text)}</div>` : "";
         const raw = buildMail({ from: who, to: [to], subject: auto && a.subject || `Re: ${m.subject}`, text: [text, sig?.text].filter(Boolean).join("\n\n"), ...(page ? { html: page + (sig?.html ? `<br>${sig.html}` : "") } : {}), files: page ? sig?.files ?? [] : [], date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
@@ -181,12 +183,12 @@ export class PostRoom {
           const w = ownerWords({ name: x.name, address: x.address, opens: x.opens, left: Math.max(1, Math.round((x.opens - now) / 86_400_000)) }), also = plain(String(d["also"] ?? "")); await this.tell(c, me.id, j.key, w.subject, w.text, now);
           if (also) await this.outOrHere(c, me, also, buildMail({ from: { name: me.name, address: me.address }, to: [{ name: "", address: also }], subject: w.subject, text: w.text, date: now, mid: `trust.${randomName(8)}@${host}`, more: [["Auto-Submitted", "auto-generated"]] }), `${j.key}:also`, now); return [];
         }
-        const n = what === "code" ? await co.trustDigits(id, now) : null; if (what === "code" && !n) return []; const raw = trustMail(what, { from: { name: me.name, address: me.address }, to: { name: x.name, address: x.address }, app: "", link: linkTo(this.w.site ?? "", `trust=${x.link}`), days: x.days, opens: x.opens, ...(n ? { digits: n.digits } : {}) }, `trust.${randomName(8)}@${host}`, now); await this.outOrHere(c, me, x.address, raw, j.key, now); return [];
+        const n = what === "code" ? await co.trustDigits(id, now) : null; if (what === "code" && !n) return []; const raw = trustMail(what, { from: { name: me.name, address: me.address }, to: { name: x.name, address: x.address }, app: "", link: linkTo(await this.home(c), `trust=${x.link}`), days: x.days, opens: x.opens, ...(n ? { digits: n.digits } : {}) }, `trust.${randomName(8)}@${host}`, now); await this.outOrHere(c, me, x.address, raw, j.key, now); return [];
       }
       case "stops": await this.sameStops(c); return [];
       case "past": await box.pastRound(now); return [];
       case "with": {                                                    // a colleague is asked to write along; by now it may have left already
-        const id = String(d["letter"]), l = await box.letter(id); if (!l || l.state !== "draft") return []; const by = String(d["by"]) || me.name, raw = withMail({ from: { name: by, address: me.address }, to: { name: String(d["name"]), address: String(d["to"]) }, subject: l.letter.subject, link: linkTo(this.w.site ?? "", `with=${me.id}.${id}`) }, `with.${randomName(8)}@${domainOf(me.address)}`, now);
+        const id = String(d["letter"]), l = await box.letter(id); if (!l || l.state !== "draft") return []; const by = String(d["by"]) || me.name, raw = withMail({ from: { name: by, address: me.address }, to: { name: String(d["name"]), address: String(d["to"]) }, subject: l.letter.subject, link: linkTo(await this.home(c), `with=${me.id}.${id}`) }, `with.${randomName(8)}@${domainOf(me.address)}`, now);
         await this.outOrHere(c, me, String(d["to"]), raw, j.key, now); return [];
       }
       case "lock_code": {                                               // the code for a locked email: made now, told once, and only to the reader's own address
@@ -207,7 +209,7 @@ export class PostRoom {
       case "mass": {
         await this.sameStops(c);                                                     // whoever stopped in another service of the business gets nothing here either
         const id = String(d["id"]), next = await box.massNext(id), stopped = new Set(await co.stopped(next.map((g) => g.reader.address))), go = next.filter((g) => !stopped.has(g.reader.address)), links: { n: number; link: string }[] = [];
-        for (const g of go) { await this.w.registry().putLink(g.link, `${c}/${me.id}`, now + 2 * 365 * 86_400_000, now); links.push({ n: g.n, link: `${this.w.site ?? ""}/api/stop?l=${g.link}` }); }
+        const home = await this.home(c); for (const g of go) { await this.w.registry().putLink(g.link, `${c}/${me.id}`, now + 2 * 365 * 86_400_000, now); links.push({ n: g.n, link: `${home}/api/stop?l=${g.link}` }); }
         await box.massGo(id, Number(d["step"]), { go: links, stopped: next.filter((g) => stopped.has(g.reader.address)).map((g) => g.n) }, { mine: [me.address, ...await co.addressesOf(me.id)], free: (await co.domains()).map((x) => x.name), now }); return [];
       }
       case "must": {                                                    // a message of the company sets out: each block is written down before the next one
@@ -245,7 +247,7 @@ export class PostRoom {
         await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who } : undefined, await this.vows(c));
         let go = raw, notice = ""; if (w.lock && !stop) {                                           // only the notice travels; without a link to open it, nothing does
           if (!this.w.site) throw new MailError("lock_no_link"); const who = { name: w.name || (secret ? "" : me.name), address: from }, lock = await box.lockMake(l.id, w.lock, who, addressesIn(w), now); if (!lock.key) await box.lockHolds(lock.id, await k.saveFile(raw)); await this.w.registry().putLink(lock.id, `${c}/${me.id}`, lock.ends, now);
-          go = lockMail(w.lock, { from: who, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: w.subject, refs: w.refs, mid: `${l.id}@${domainOf(from)}`, date: l.due ?? now, link: linkTo(this.w.site, `locked=${lock.id}.${lock.code}`) }); notice = (await toParcel(go, from, proof, now)).parcel.family;
+          go = lockMail(w.lock, { from: who, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: w.subject, refs: w.refs, mid: `${l.id}@${domainOf(from)}`, date: l.due ?? now, link: linkTo(await this.home(c), `locked=${lock.id}.${lock.code}`) }); notice = (await toParcel(go, from, proof, now)).parcel.family;
         }
         const seen = new Set([...w.to, ...w.cc].map((p) => plain(p.address))), trips: Trip[] = [], here: string[] = [], far: string[] = [];
         for (const a of addressesIn(w)) {

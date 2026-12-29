@@ -112,7 +112,7 @@
   {"id": "roles", "group": "Running a whole company", "name": "Roles", "for": "both", "step": 2, "tiers": [false, false, "Ready roles", "Own roles"], "state": "engine"},
   {"id": "company_sign_in", "group": "Running a whole company", "name": "Company sign-in", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "to_build"},
   {"id": "mail_flow_rules", "group": "Running a whole company", "name": "Mail flow rules", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
-  {"id": "company_look", "group": "Running a whole company", "name": "Company look", "for": "sold", "step": 2, "tiers": [false, false, true, true], "state": "to_build"},
+  {"id": "company_look", "group": "Running a whole company", "name": "Company look", "for": "sold", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "follow_an_email", "group": "Running a whole company", "name": "Follow an email", "for": "both", "step": 1, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "reports", "group": "Running a whole company", "name": "Reports", "for": "both", "step": 2, "tiers": [false, "Basic", "Full", "Full"], "state": "engine"},
   {"id": "access_limits", "group": "Running a whole company", "name": "Access limits", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "to_build"},
