@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "웹 주소",
   "oha_from": "이 티켓을 볼 수 없게 할 사람",
@@ -119,6 +119,9 @@
   "ohg_steps": "단계, 한 줄에 하나씩",
   "ohg_stop": "대부분 {n}단계에서 멈춥니다",
   "ohg_title": "단계별 도움말",
+  "ohi_bold": "굵게",
+  "ohi_keys": "빠른 작업을 위한 키",
+  "ohi_see": "크게 보기",
   "ohl_read": "읽었습니다",
   "ohm_aside": "보류",
   "ohm_aside_rule": "이 이메일들에는 아무도 답변을 받지 못했습니다. {days}일 후 삭제됩니다.",

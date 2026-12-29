@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Àdírẹ́sì wẹ́ẹ̀bù",
   "oha_from": "Fi tíkẹ́ẹ̀tì yìí pamọ́ fún",
@@ -119,6 +119,9 @@
   "ohg_steps": "Àwọn ìgbésẹ̀, ọ̀kan lórí ìlà kọ̀ọ̀kan",
   "ohg_stop": "Ọ̀pọ̀ ènìyàn ń dúró ní ìgbésẹ̀ {n}",
   "ohg_title": "Ìrànlọ́wọ́ ní ìgbésẹ̀ kọ̀ọ̀kan",
+  "ohi_bold": "Dúdú kedere",
+  "ohi_keys": "Bọ́tìnì fún iṣẹ́ kíákíá",
+  "ohi_see": "Wò ó ní títóbi",
   "ohl_read": "Mo ti kà á",
   "ohm_aside": "Fi sí ẹ̀gbẹ́",
   "ohm_aside_rule": "Kò sẹ́ni tó gba ìdáhùn sí ìwọ̀nyí. A óò pa wọ́n rẹ́ lẹ́yìn ọjọ́ {days}.",

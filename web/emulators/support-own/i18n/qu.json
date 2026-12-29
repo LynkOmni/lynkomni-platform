@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Web tiyana",
   "oha_from": "Kay tiketta paykunamanta pakay",
@@ -119,6 +119,9 @@
   "ohg_steps": "Ruwaykuna, sapa siqipi huk",
   "ohg_stop": "Yaqa llapan runa {n} ruwaypi sayan",
   "ohg_title": "Yanapay, sapa ruway qatiqninpi",
+  "ohi_bold": "Rakhu",
+  "ohi_keys": "Utqay llamkaypaq tekla",
+  "ohi_see": "Hatunta qhaway",
   "ohl_read": "Ñam leerqani",
   "ohm_aside": "T'aqay",
   "ohm_aside_rule": "Manam pipas kaykunapaq kutichiyta chaskirqanchu. {days} punchaw qipata qullusqa kanku.",

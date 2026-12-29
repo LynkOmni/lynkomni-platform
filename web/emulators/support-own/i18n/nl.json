@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Webadres",
   "oha_from": "Dit ticket verbergen voor",
@@ -119,6 +119,9 @@
   "ohg_steps": "Stappen, één per regel",
   "ohg_stop": "De meesten stoppen bij stap {n}",
   "ohg_title": "Hulp stap voor stap",
+  "ohi_bold": "Vet",
+  "ohi_keys": "Toetsen om snel te werken",
+  "ohi_see": "Groot bekijken",
   "ohl_read": "Ik heb het gelezen",
   "ohm_aside": "Opzijzetten",
   "ohm_aside_rule": "Niemand kreeg antwoord op deze e-mails. Ze worden na {days} dagen verwijderd.",

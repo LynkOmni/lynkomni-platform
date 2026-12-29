@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Webadresse",
   "oha_from": "Dieses Ticket verbergen vor",
@@ -119,6 +119,9 @@
   "ohg_steps": "Schritte, einer pro Zeile",
   "ohg_stop": "Die meisten hören bei Schritt {n} auf",
   "ohg_title": "Hilfe Schritt für Schritt",
+  "ohi_bold": "Fett",
+  "ohi_keys": "Tasten für schnelles Arbeiten",
+  "ohi_see": "Groß ansehen",
   "ohl_read": "Ich habe es gelesen",
   "ohm_aside": "Beiseitelegen",
   "ohm_aside_rule": "Auf diese E-Mails hat niemand eine Antwort bekommen. Sie werden nach {days} Tagen gelöscht.",

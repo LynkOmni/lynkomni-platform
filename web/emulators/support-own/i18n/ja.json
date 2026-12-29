@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "ウェブアドレス",
   "oha_from": "このチケットを見せない相手",
@@ -119,6 +119,9 @@
   "ohg_steps": "手順（1行に1つ）",
   "ohg_stop": "多くの方が手順{n}で止まっています",
   "ohg_title": "手順ごとのサポート",
+  "ohi_bold": "太字",
+  "ohi_keys": "すばやく作業するキー",
+  "ohi_see": "大きく見る",
   "ohl_read": "読みました",
   "ohm_aside": "保留にする",
   "ohm_aside_rule": "これらには誰も返答を受け取っていません。{days}日後に削除されます。",

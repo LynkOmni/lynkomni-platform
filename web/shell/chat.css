@@ -104,7 +104,8 @@
 .ch-compose { position: sticky; inset-block-end: 0; display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "label label label" "attach input send"; gap: 4px 6px; align-items: center; padding: 8px 12px; border-block-start: 1px solid var(--border-subtle); background: var(--bg-surface); }
 .ch-compose[data-local], .ch-compose[data-nofile] { grid-template-columns: 1fr auto; grid-template-areas: "label label" "input send"; }
 .ch-compose .ch-label { grid-area: label; font: 600 12px/1.3 var(--font-body); color: var(--text-secondary); }
-.ch-compose input { grid-area: input; min-inline-size: 0; min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-base); color: var(--text-primary); font: 400 15px/1.3 var(--font-body); }
+.ch-compose input, .ch-compose textarea { grid-area: input; min-inline-size: 0; min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-base); color: var(--text-primary); font: 400 15px/1.3 var(--font-body); }
+.ch-compose textarea { resize: vertical; min-block-size: 76px; }
 .ch-compose .iconbtn { inline-size: 44px; block-size: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; }
 .ch-compose .iconbtn.primary { background: var(--brand-primary); color: var(--on-brand); }
 .ch-compose [data-act$=":attach"] { grid-area: attach; }

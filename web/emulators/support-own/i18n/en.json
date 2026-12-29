@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Web address",
   "oha_from": "Keep this ticket from",
@@ -119,6 +119,9 @@
   "ohg_steps": "Steps, one on each line",
   "ohg_stop": "Most people stop at step {n}",
   "ohg_title": "Step-by-step help",
+  "ohi_bold": "Bold",
+  "ohi_keys": "Keys for quick work",
+  "ohi_see": "See it large",
   "ohl_read": "I have read it",
   "ohm_aside": "Set aside",
   "ohm_aside_rule": "Nobody got an answer to these. They are deleted after {days} days.",

@@ -103,6 +103,8 @@ export interface ThreadView {
   local?: boolean;
   /** Answered by email: no file button, and no promise about how the other side's mail is protected. */
   byEmail?: boolean;
+  /** Room for more than one line, for a helper who writes lists and longer answers. */
+  lines?: boolean;
   /** the chat header (CHAT IDENTITY 119): LynkAssist ('Assistant, not a person') or LynkSupport with who is on now */
   identity?: { who: "assistant" | "support" | "business"; /** A business's own name, and its logo already drawn; the ring stands round its logo as it does round LynkSupport's picture. */ business?: string; logoHtml?: string; name?: string; supervisor?: boolean;
     /** How the search for a person stands (chat register, identity.finding); the ring turns only while someone is really looked for. */ state?: string; values?: Record<string, string> };
@@ -243,11 +245,11 @@ export function warningHtml(look: ChatLook, found: readonly string[], act = "ch"
 }
 
 /** The composer: a visible label, an example as its hint, Send and a photo or file. Nobody's voice is recorded (owner, 29 December 2026). */
-export function composerHtml(look: ChatLook, v: Pick<ThreadView, "draft" | "draftHint" | "act" | "local" | "byEmail">): string {
+export function composerHtml(look: ChatLook, v: Pick<ThreadView, "draft" | "draftHint" | "act" | "local" | "byEmail" | "lines">): string {
   const act = v.act ?? "ch";
   return `<div class="ch-compose"${v.local ? ' data-local' : v.byEmail ? " data-nofile" : ""}><label class="ch-label" for="chIn">${chEsc(look.t("ch_write"))}</label>
     ${v.local || v.byEmail ? "" : `<button class="iconbtn" data-act="${act}:attach" aria-label="${chEsc(look.t("ch_attach"))}">${look.icon("ui-doc")}</button>`}
-    <input id="chIn" data-in="chat" data-draft="chat:${chEsc(v.act ?? "thread")}" value="${chEsc(v.draft)}" placeholder="${chEsc(v.draftHint)}" autocomplete="off" enterkeyhint="send">
+    ${v.lines ? `<textarea id="chIn" rows="3" data-in="chat" data-draft="chat:${chEsc(act)}" placeholder="${chEsc(v.draftHint)}">${chEsc(v.draft)}</textarea>` : `<input id="chIn" data-in="chat" data-draft="chat:${chEsc(v.act ?? "thread")}" value="${chEsc(v.draft)}" placeholder="${chEsc(v.draftHint)}" autocomplete="off" enterkeyhint="send">`}
     <button class="iconbtn primary" data-act="${act}:send" aria-label="${chEsc(look.t("ch_send"))}">${look.icon("ui-chevron-right", "ic fwd")}</button></div>`;
 }
 

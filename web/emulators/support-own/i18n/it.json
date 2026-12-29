@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Indirizzo web",
   "oha_from": "Nasconda questo ticket a",
@@ -119,6 +119,9 @@
   "ohg_steps": "Passaggi, uno per riga",
   "ohg_stop": "La maggior parte si ferma al passaggio {n}",
   "ohg_title": "Aiuto passo per passo",
+  "ohi_bold": "Grassetto",
+  "ohi_keys": "Tasti per lavorare in fretta",
+  "ohi_see": "Vedere in grande",
   "ohl_read": "L'ho letto",
   "ohm_aside": "Metti da parte",
   "ohm_aside_rule": "Nessuno ha ricevuto risposta a queste e-mail. Vengono eliminate dopo {days} giorni.",

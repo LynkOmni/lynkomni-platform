@@ -6,6 +6,7 @@ read only after the account PIN; nothing is sent by text message, the answer wai
 import json
 import time
 
+from core.own_help import no_signs
 from core import bizcal, support_phone as P, support_route as SR
 from core.chat import mask
 
@@ -46,7 +47,7 @@ class LynkOmniDesk:
         for conv, by in s.db.execute("select conv,promise from support_phone_of where person=? order by rowid desc limit ?", (person, KEEP)).fetchall():
             c, all_ = s.p.support.get(conv), s.words(conv); said = next((x for x in reversed(all_) if x["who"] != "person"), None); st = c["state"]
             step = "resolved" if st == "resolved" else "closed" if st == "closed" else "waiting_for_you" if st == "pending_customer" else "with" if c["owner_kind"] == "agent" else "received"
-            out.append({"id": conv, "number": s._no(conv), "about": say(f"sup_t_{c['category']}"), "step": say(f"sup_s_{step}"), "by": None if said or st in ("resolved", "closed") else by, "who": s.name, "said": said["text"] if said else "", "may": "again" if st == "resolved" else "" if st == "closed" else "answer"})
+            out.append({"id": conv, "number": s._no(conv), "about": say(f"sup_t_{c['category']}"), "step": say(f"sup_s_{step}"), "by": None if said or st in ("resolved", "closed") else by, "who": s.name, "said": no_signs(said["text"]) if said else "", "may": "again" if st == "resolved" else "" if st == "closed" else "answer"})
         return out
     def say(s, person, conv, text, key, now):
         if not s.db.execute("select 1 from support_phone_of where conv=? and person=?", (conv, person)).fetchone(): return False
@@ -70,7 +71,7 @@ class BusinessDesk:
         steps, out, d = {"solved": "resolved", "closed": "closed", "for_customer": "waiting_for_you", "with_helper": "with"}, [], s._d()
         for t in [x for x in reversed(d.tickets) if x["customer"] == person][:KEEP]:
             said = next((m for m in reversed(t["messages"]) if m["from"] in ("helper", "assistant") and "file" not in m), None); done = t["step"] in ("solved", "closed"); k = next((x["name"] for x in d.kinds if x["id"] == t["kind"]), None)
-            out.append({"id": t["id"], "number": t["ref"], "about": k or say("sup_t_general"), "step": say(f"sup_s_{steps.get(t['step'], 'received')}"), "by": None if said or done else t["promise"] * 60, "who": s.name, "said": said["text"] if said else "", "may": {"solved": "again", "closed": ""}.get(t["step"], "answer")})
+            out.append({"id": t["id"], "number": t["ref"], "about": k or say("sup_t_general"), "step": say(f"sup_s_{steps.get(t['step'], 'received')}"), "by": None if said or done else t["promise"] * 60, "who": s.name, "said": no_signs(said["text"]) if said else "", "may": {"solved": "again", "closed": ""}.get(t["step"], "answer")})
         return out
     def say(s, person, ticket, text, key, now): return s.p.own_help.write(s.b, person, ticket, text, origin=key, now=now)["ok"]
 

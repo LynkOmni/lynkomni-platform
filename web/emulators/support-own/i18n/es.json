@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Dirección web",
   "oha_from": "Ocultar este ticket a",
@@ -119,6 +119,9 @@
   "ohg_steps": "Pasos, uno en cada línea",
   "ohg_stop": "La mayoría se detiene en el paso {n}",
   "ohg_title": "Ayuda paso a paso",
+  "ohi_bold": "Negrita",
+  "ohi_keys": "Teclas para trabajar rápido",
+  "ohi_see": "Ver en grande",
   "ohl_read": "Lo he leído",
   "ohm_aside": "Apartar",
   "ohm_aside_rule": "Nadie recibió respuesta a estos correos. Se eliminan después de {days} días.",

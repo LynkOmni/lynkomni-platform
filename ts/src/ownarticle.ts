@@ -25,6 +25,8 @@ export function oatHtml(L: OatLook, text: string, pics: readonly OatPicture[] = 
   }
   stop(); return `<div class="oat">${out.join("")}</div>`;
 }
+/** Words with signs in them as they are shown; without any, nothing, and they stay as they were written. */
+export const oatSays = (L: OatLook, text: string): string | undefined => (/\*\*[^*\n]+\*\*|\]\(https?:\/\/|^(#{1,3}|[-•]|[0-9]{1,3}[.)]) +\S/m.test(text) ? oatHtml(L, text, [], 4) : undefined);
 /** The signs that are put in at the end of the text for somebody who does not know them. */
 export function oatAdd(text: string, what: "heading" | "list" | "bold" | "link" | "picture", words: string, n = 0): string {
   const add = what === "heading" ? `## ${words}` : what === "list" ? `- ${words}\n- ${words}` : what === "bold" ? `**${words}**` : what === "link" ? `[${words}](https://example.com)` : `[[${n}]]`; return `${text.trimEnd()}${text.trim() ? "\n" : ""}${add}`;

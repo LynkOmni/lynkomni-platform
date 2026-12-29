@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Ikheli lewebhu",
   "oha_from": "Fihlela laba bantu leli thikithi",
@@ -119,6 +119,9 @@
   "ohg_steps": "Izinyathelo, esisodwa kumugqa ngamunye",
   "ohg_stop": "Abaningi bama esinyathelweni {n}",
   "ohg_title": "Usizo isinyathelo ngesinyathelo",
+  "ohi_bold": "Okugqamile",
+  "ohi_keys": "Okhiye bomsebenzi osheshayo",
+  "ohi_see": "Kubuke kukukhulu",
   "ohl_read": "Ngiyifundile",
   "ohm_aside": "Beka eceleni",
   "ohm_aside_rule": "Akekho othole impendulo kulawa ma-imeyili. Asuswa ngemva kwezinsuku ezingu-{days}.",

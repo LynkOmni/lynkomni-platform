@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Adresa web",
   "oha_from": "Ascundeți acest tichet de",
@@ -119,6 +119,9 @@
   "ohg_steps": "Pași, câte unul pe rând",
   "ohg_stop": "Cei mai mulți se opresc la pasul {n}",
   "ohg_title": "Ajutor pas cu pas",
+  "ohi_bold": "Aldin",
+  "ohi_keys": "Taste pentru lucru rapid",
+  "ohi_see": "Vezi mare",
   "ohl_read": "L-am citit",
   "ohm_aside": "Puneți deoparte",
   "ohm_aside_rule": "Nimeni nu a primit răspuns la aceste e-mailuri. Se șterg după {days} de zile.",

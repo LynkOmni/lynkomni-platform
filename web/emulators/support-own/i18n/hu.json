@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Webcím",
   "oha_from": "Rejtse el ezt a jegyet előlük",
@@ -119,6 +119,9 @@
   "ohg_steps": "Lépések, soronként egy",
   "ohg_stop": "A legtöbben ennél a lépésnél állnak meg: {n}",
   "ohg_title": "Segítség lépésről lépésre",
+  "ohi_bold": "Félkövér",
+  "ohi_keys": "Billentyűk a gyors munkához",
+  "ohi_see": "Megnézés nagyban",
   "ohl_read": "Elolvastam",
   "ohm_aside": "Félretétel",
   "ohm_aside_rule": "Ezekre az e-mailekre senki sem kapott választ. {days} nap múlva törlődnek.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Địa chỉ web",
   "oha_from": "Giấu phiếu này với",
@@ -119,6 +119,9 @@
   "ohg_steps": "Các bước, mỗi dòng một bước",
   "ohg_stop": "Đa số dừng ở bước {n}",
   "ohg_title": "Trợ giúp từng bước",
+  "ohi_bold": "Đậm",
+  "ohi_keys": "Phím để làm nhanh",
+  "ohi_see": "Xem cỡ lớn",
   "ohl_read": "Tôi đã đọc",
   "ohm_aside": "Để sang bên",
   "ohm_aside_rule": "Không ai nhận được trả lời cho các thư này. Chúng bị xóa sau {days} ngày.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Alamat web",
   "oha_from": "Jauhkan tiket ini daripada",
@@ -119,6 +119,9 @@
   "ohg_steps": "Langkah, satu pada setiap baris",
   "ohg_stop": "Kebanyakan orang berhenti di langkah {n}",
   "ohg_title": "Bantuan langkah demi langkah",
+  "ohi_bold": "Tebal",
+  "ohi_keys": "Kekunci untuk kerja pantas",
+  "ohi_see": "Lihat saiz besar",
   "ohl_read": "Saya sudah membacanya",
   "ohm_aside": "Ketepikan",
   "ohm_aside_rule": "Tiada sesiapa menerima jawapan untuk e-mel ini. E-mel dipadam selepas {days} hari.",

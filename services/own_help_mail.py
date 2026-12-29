@@ -10,6 +10,7 @@ import hashlib
 import json
 import time
 
+from core.own_help import no_signs
 from core import mail_in as I
 from core.secrethash import lookup_digest
 from services.emails import EmailDesk
@@ -142,7 +143,7 @@ class OwnHelpMail:
         for t in d.tickets if d else ():
             m = t.get("mail")
             if not m or not t["customer"].startswith("mail-"): continue
-            new = [(i, x["text"]) for i, x in enumerate(t["messages"]) if i >= m["upto"] and x["from"] in ("helper", "assistant") and not x["origin"].startswith("merged:") and "file" not in x and x["text"]]; was = dict(m)
+            new = [(i, no_signs(x["text"])) for i, x in enumerate(t["messages"]) if i >= m["upto"] and x["from"] in ("helper", "assistant") and not x["origin"].startswith("merged:") and "file" not in x and x["text"]]; was = dict(m)
             ids, files = s._out(t, m) if s._door_open() else ([], [])
             if ids and not files: m["files"] = [*m.get("files", []), *ids]
             if new or files:

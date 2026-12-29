@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Webbadress",
   "oha_from": "Håll det här ärendet borta från",
@@ -119,6 +119,9 @@
   "ohg_steps": "Steg, ett på varje rad",
   "ohg_stop": "De flesta stannar vid steg {n}",
   "ohg_title": "Hjälp steg för steg",
+  "ohi_bold": "Fet",
+  "ohi_keys": "Tangenter för snabbt arbete",
+  "ohi_see": "Visa stort",
   "ohl_read": "Jag har läst den",
   "ohm_aside": "Lägg åt sidan",
   "ohm_aside_rule": "Ingen fick svar på de här mejlen. De raderas efter {days} dagar.",

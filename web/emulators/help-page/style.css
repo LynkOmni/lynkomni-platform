@@ -14,3 +14,4 @@
 .oat-pic { max-inline-size: 420px; } .oat-pic .ph-pic { display: block; inline-size: 100%; border-radius: var(--radius-card); overflow: hidden; } .oat-pic figcaption { font-size: 13px; color: var(--text-secondary); margin-block-start: 4px; }
 .owp-link { display: flex; align-items: center; inline-size: 100%; min-height: 44px; padding: 10px 12px; border: 0; background: none; color: var(--brand-ink); font: 600 15px/1.4 var(--font-body); text-align: start; cursor: pointer; overflow-wrap: anywhere; } .owp-link:focus-visible { outline: 3px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; border-radius: var(--radius-small); }
 .oat a { color: var(--brand-ink); font-weight: 600; } .owp .owp-page > h2 { font-size: 20px; line-height: 1.3; }
+.ch-text .oat { gap: 6px; } .ch-text .oat a { color: inherit; }

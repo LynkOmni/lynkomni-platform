@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "የድር አድራሻ",
   "oha_from": "ይህን ትኬት ከእነዚህ ሰዎች ይጠብቁ",
@@ -119,6 +119,9 @@
   "ohg_steps": "ደረጃዎች፣ በእያንዳንዱ መስመር አንድ",
   "ohg_stop": "አብዛኞቹ ሰዎች በደረጃ {n} ይቆማሉ",
   "ohg_title": "የደረጃ በደረጃ እገዛ",
+  "ohi_bold": "ደማቅ",
+  "ohi_keys": "ለፈጣን ሥራ ቁልፎች",
+  "ohi_see": "በትልቁ ይመልከቱ",
   "ohl_read": "አንብቤዋለሁ",
   "ohm_aside": "ወደ ጎን ያድርጉ",
   "ohm_aside_rule": "ለእነዚህ ማንም መልስ አላገኘም። ከ{days} ቀናት በኋላ ይሰረዛሉ።",

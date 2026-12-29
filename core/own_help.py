@@ -34,6 +34,9 @@ def way(tier, how, signed=()):
     return "partner" if how in R["ways_from_a_partner"] and how not in signed else None
 
 
+def no_signs(text):
+    """Words without the signs for bold, headings and links, for an email in plain words and a phone with buttons only."""
+    return re.sub(r"\[([^\]\n]+)\]\((https?://[^\s)]+)\)", lambda m: m[1] if m[1] in m[2] and "." in m[1] and " " not in m[1] else f"{m[1]}: {m[2]}", re.sub(r"^#{1,3} +", "", re.sub(r"\*\*([^*\n]+)\*\*", r"\1", text), flags=re.M))
 def real_day(x):
     try:
         return re.fullmatch(r"\d{4}-\d\d-\d\d", x) is not None and dt.date.fromisoformat(x) is not None

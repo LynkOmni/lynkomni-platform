@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "Tuatusi o le upega",
   "oha_from": "Natia lenei tiketi mai ia",
@@ -119,6 +119,9 @@
   "ohg_steps": "Laasaga, tasi i le laina",
   "ohg_stop": "E tele ina tutū tagata i le laasaga {n}",
   "ohg_title": "Fesoasoani i lea laasaga ma lea laasaga",
+  "ohi_bold": "Mafiafia",
+  "ohi_keys": "Ki mo galuega vave",
+  "ohi_see": "Vaʻai i le tele",
   "ohl_read": "Ua ou faitauina",
   "ohm_aside": "Tuu ese",
   "ohm_aside_rule": "E leai se tasi na maua se tali i nei imeli. E tape pe a mavae aso e {days}.",

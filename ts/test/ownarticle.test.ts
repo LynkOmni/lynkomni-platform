@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { oatAdd, oatHtml } from "../src/ownarticle.js";
 import { OwnHelpDesk } from "../src/ownhelp.js";
-import { newOhvState, ownDeskAct, ownDeskHtml, ownDeskInput } from "../src/ownhelpview.js";
+import { newOhvState, ownDeskAct, ownDeskHtml, ownDeskInput, ownDeskKey } from "../src/ownhelpview.js";
 import type { OhvLook } from "../src/ownhelpview.js";
 import { CHAT } from "../src/chat.generated.js";
 import type { ChatRegister } from "../src/chat.js";
@@ -42,4 +42,10 @@ test("a break, a colleague told, words taken out, the order of the list and the 
   press("ohv:tool:hide"); type("why", "9999"); press("ohv:hide"); assert.ok(html().includes("owp_nomatch")); type("why", "4111"); press("ohv:hide"); assert.equal(D.find(id)!.text, "My card is ••• and late"); assert.equal(JSON.stringify(D.find(id)).includes("4111"), false);
   assert.deepEqual(D.matches("ama", { sort: "new" }, AT + 9).map((x) => D.find(x)!.name), ["Kofi", "Jean"]); assert.deepEqual(D.matches("ama", { sort: "name" }, AT + 9).map((x) => D.find(x)!.name), ["Jean", "Kofi"]);
   D.setWhy("ama", "", "Too slow", AT); const w = D.whys[0]!.id; D.say("ama", id, "Done", AT + 9, D.find(id)!.messages.length); D.solve("ama", id, AT + 10); D.rate("jean", id, 5, "", w); assert.equal(D.find(id)!.why, undefined); D.rate("jean", id, 1, "", w); assert.equal(D.find(id)!.why, w); const r = D.report("ama", AT - 60, AT + 60); assert.ok("whys" in r && r.whys[0]!.n === 1);
+});
+test("an answer with signs is shown with them, a picture opens large, and one key presses what is done often", () => {
+  const D = new OwnHelpDesk("pro", { id: "ama", name: "Ama", langs: ["en"] }, { team: "Help", hours: "Shop", offset: 0 }), st = newOhvState(D, "ama", AT), press = (a: string): boolean => ownDeskAct(L, st, a), html = (): string => ownDeskHtml(L, st, "work"); D.setOnline("ama", true, AT);
+  const id = D.open({ customer: "jean", name: "Jean", way: "chat", text: "Late", lang: "en", at: AT }).id!; D.assign(AT); press(`ohv:open:${id}`); st.draft = "**Do this**\n1. Pack it"; press("ohv:put:list"); assert.ok(st.draft.startsWith("**Do this**\n1. Pack it\n- ")); assert.ok(html().includes("<textarea id=\"chIn\""));
+  D.say("ama", id, "**Do this**\n1. Pack it <b>", AT + 1, D.find(id)!.messages.length); assert.ok(html().includes("<strong>Do this</strong>")); assert.ok(html().includes("Pack it &lt;b>")); D.attach("jean", id, { id: "f1", name: "box.png", size: 10 }, AT + 2); D.checked(id, "f1", "safe", AT + 2); assert.ok(html().includes("ohv:see:f1")); st.see = { id: "f1", src: "data:image/png;base64,AA" }; assert.ok(html().includes("ohi-large")); press("ohv:unsee"); assert.equal(html().includes("ohi-large"), false);
+  assert.equal(ownDeskKey(st, "S"), "ohv:solve"); press("ohv:keys"); assert.equal(ownDeskKey(st, "s"), "");
 });

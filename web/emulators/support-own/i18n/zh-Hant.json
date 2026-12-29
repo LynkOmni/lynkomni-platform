@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "91474d74916571350a05114fea73436cb1ee81c74304767d92e03ed858195374",
+ "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
  "texts": {
   "gw_slug": "網址",
   "oha_from": "不讓這些人看到此工單",
@@ -119,6 +119,9 @@
   "ohg_steps": "步驟，每行一個",
   "ohg_stop": "大多數人停在第 {n} 步",
   "ohg_title": "逐步協助",
+  "ohi_bold": "粗體",
+  "ohi_keys": "快捷操作按鍵",
+  "ohi_see": "查看大圖",
   "ohl_read": "我已閱讀",
   "ohm_aside": "擱置",
   "ohm_aside_rule": "這些郵件沒有人收到答覆。{days} 天後會被刪除。",
