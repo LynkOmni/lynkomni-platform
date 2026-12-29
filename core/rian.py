@@ -1013,7 +1013,9 @@ def _rest(job, a):
 
 
 def _weighed(job, a, r):
-    """Whether a reply that keeps the agreed sum says something about every number that sum leaves out."""
+    """Whether a reply that keeps the agreed sum says something about every number that sum leaves out, and says of none that it changes the answer."""
+    if r.get("changes") != []:
+        return False                                                         # it names one that counts and still keeps the sum, or does not say
     why = r.get("why")
     text = _plain_marks(json.dumps(why, ensure_ascii=False).lower()) if why else ""
     said = set(map(_plain, numbers_in(text, job["decimal"]))) | (_used(job, [{"sum": r["sum"]}]) if isinstance(r.get("sum"), str) else set())

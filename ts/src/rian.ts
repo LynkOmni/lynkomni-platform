@@ -459,6 +459,7 @@ function riRest(job: RiJob, a: RiAsk): [string, string][] {
 }
 /** Whether a reply that keeps the agreed sum says something about every number that sum leaves out. */
 function riWeighed(job: RiJob, a: RiAsk, r: Record<string, unknown>): boolean {
+  if (!Array.isArray(r.changes) || r.changes.length) return false;   // it names one that counts and still keeps the sum, or does not say
   const why = r.why, text = why ? riMarks(JSON.stringify(why).toLowerCase()) : "", said = new Set([...riNumbersIn(text, job.decimal).map(riPlain), ...(typeof r.sum === "string" ? riUsed(job, [{ key: "", sum: r.sum }]) : [])]);
   return riRest(job, a).every(([v]) => said.has(v) || text.includes(riMarks(v.toLowerCase())) || /^[0-9]/.test(v) && riSaidInWords(riParse(v), text));
 }
