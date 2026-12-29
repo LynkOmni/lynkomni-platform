@@ -7691,6 +7691,62 @@
      "where": "services/hub_money.py, services/billing.py"
     },
     {
+     "id": "request_steps",
+     "leader": "A debug session follows a request through its policies",
+     "lynkomni": "What was checked, in order, on every request of the last 30 days; nothing to switch on first",
+     "built": true,
+     "where": "ts/src/devsafe.ts, tests: ts/test/devsafe.test.ts"
+    },
+    {
+     "id": "block_addresses",
+     "leader": "Security actions block or flag addresses",
+     "lynkomni": "One press on the request itself blocks its address for the whole app, whatever a key's own list says",
+     "built": true,
+     "where": "services/dev_safe.py, tests/test_dev_safe.py"
+    },
+    {
+     "id": "safety_check",
+     "leader": "Risk assessment gives security scores to an API's settings",
+     "lynkomni": "A safety check of each live key in plain words with the button that puts it right",
+     "built": true,
+     "where": "services/dev_safe.py, tests/test_dev_safe.py"
+    },
+    {
+     "id": "what_is_left",
+     "leader": "The quota's figures can be put into the answer",
+     "lynkomni": "Every live answer says how many requests are left today and when they start again",
+     "built": true,
+     "where": "services/dev_safe.py, tests/test_dev_safe.py"
+    },
+    {
+     "id": "big_and_deep",
+     "leader": "Policies against too big or too deep content",
+     "lynkomni": "Refused before it is read, before a key is looked up, with what to do",
+     "built": true,
+     "where": "services/developers.py, tests/test_dev_safe.py"
+    },
+    {
+     "id": "short_pass",
+     "leader": "Short-lived OAuth tokens in place of a key",
+     "lynkomni": "One request turns a key into a pass with fewer permissions that ends by itself after 5 to 60 minutes and stops with its key",
+     "built": true,
+     "where": "services/dev_watch.py, tests/test_dev_watch.py"
+    },
+    {
+     "id": "log_out",
+     "leader": "A policy sends the message log to a system of the customer",
+     "lynkomni": "Every request, also the refused ones, signed, in order and sent again until it is taken; never what was sent in it",
+     "built": true,
+     "where": "services/dev_watch.py, tests/test_dev_watch.py"
+    },
+    {
+     "id": "who_changed",
+     "leader": "Audit logs of the cloud console",
+     "lynkomni": "One list in plain words of each change to the app, its keys, team and addresses, kept one year",
+     "built": true,
+     "where": "services/dev_watch.py, ts/test/devwatch.test.ts"
+    },
+    {
      "id": "practice_like_real",
      "leader": "A test environment the customer builds",
      "lynkomni": "A practice shop refuses the same fields in the same words and gives the same fields back as a real business; an agent, an automation and a batch are told before anything is sent",
@@ -7835,6 +7891,76 @@
      "lynkomni": "Every sample on the page is run in every language by a test before it is shown",
      "built": true,
      "where": "ts/test/docslive.test.ts"
+    },
+    {
+     "id": "one_call",
+     "leader": "Its tries, time limit, key, account and version can be set for one call",
+     "lynkomni": "kit.with(...) in every language: any setting for one call or one business, and the first kit stays as it was",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "proxy",
+     "leader": "A proxy can be set",
+     "lynkomni": "A proxy with its name and word, the same in every language; https goes through a tunnel the proxy cannot read",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "every_try_told",
+     "leader": "Its log can be switched on and each request listened to",
+     "lynkomni": "A function is told of every try with its status, time and request number; it never sees the key and never breaks a request; nothing is counted or sent to LynkOmni",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "own_client",
+     "leader": "Your own http client can be handed in",
+     "lynkomni": "The same in every language, for your own certificates or tests",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "app_name",
+     "leader": "The app's name and version go with each request",
+     "lynkomni": "The same, and what is not plain text is left out",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "raw_request",
+     "leader": "A request the kit has no method for can be sent",
+     "lynkomni": "kit.request in every language, with the same tries, repeat key and checks",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "test_signature",
+     "leader": "A signed test notice can be made for your own tests",
+     "lynkomni": "sign() in every language; a signature made in one is trusted in every other",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "python_async",
+     "leader": "Python can be used with asyncio",
+     "lynkomni": "kit.aio gives every call and every page of records without stopping the event loop, and no package is added",
+     "built": true,
+     "where": "tests/test_sdk_more.py"
+    },
+    {
+     "id": "sample_projects",
+     "leader": "Sample projects to start from",
+     "lynkomni": "lynkdev sample: three projects in seven languages with the kit, a practice key and editor settings, made and run without internet by a test",
+     "built": true,
+     "where": "tests/test_sdk_samples.py"
+    },
+    {
+     "id": "code_editor",
+     "leader": "An extension for a code editor: requests, notices, events, documentation and a warning for keys in code",
+     "lynkomni": "The same without an account and without internet, in every language of the kits; a test uses the packed file",
+     "built": true,
+     "where": "sdk/editor, tests/test_sdk_editor.py"
     },
     {
      "id": "package_stores",

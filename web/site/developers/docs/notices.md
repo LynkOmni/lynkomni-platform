@@ -24,4 +24,12 @@ The same notice can come twice, or in another order. Keep the numbers you have s
 
 Or the address of a queue, bus, stream or topic in your own cloud. LynkOmni never asks for its key.
 
+Each request's number, time, permission and answer go there, never its content.
+
+```json
+{"type":"requests","app":"app_...","live":true,"sequence":7,"requests":[
+  {"request_id":"req_...","at":"2026-12-29T14:02:11Z","method":"GET","permission":"pos:sales.read","status":200,"reason":null,"ms":38,
+   "key_id":"...","business":"...","place":null,"address":"203.0.113.7"}]}
+```
+
 Read next: https://lynkomni.com/developers/docs/events.md https://lynkomni.com/developers/docs/practice.md

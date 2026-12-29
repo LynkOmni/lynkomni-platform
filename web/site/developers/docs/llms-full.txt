@@ -45,6 +45,19 @@ When you replace a key, the old one works for 24 more hours.
 
 Optional. The key then works only from these addresses.
 
+A pass does part of what its key does and ends by itself. Give it to a program instead of the key.
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pass" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"scopes":["pos:sales.read"],"minutes":15}'
+
+{"pass":"lk_pass_...","scopes":["pos:sales.read"],"ends":"2026-12-29T14:15:00Z"}
+```
+
+Every change to this app, its keys, team and addresses. Kept for one year.
+
 Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.com/developers/docs/errors.md
 
 ---
@@ -138,6 +151,24 @@ for await (const product of kit.pos.catalog.each()) console.log(product.name, pr
 console.log((await kit.pos.catalog.make({ name: "Sample soap", price_minor: 1500 })).id);
 ```
 
+Start from a small project that already works. Its folder holds the kit, the program and your practice key.
+
+```
+lynkdev sample invoice javascript
+cd lynk-invoice-javascript
+lynkdev run node invoice.mjs
+```
+
+Open that folder in your code editor. The practice shop and your program start together from there.
+
+There is also an extension for your code editor. It shows each request of your program and marks a key written in code.
+
+```
+code --install-extension lynkomni.vsix
+
+https://lynkomni.com/developers/editor/README.md
+```
+
 The kit tries again when the connection breaks, and never makes the same change twice.
 
 Without internet, put a change in the outbox. It is sent later, in order and only once.
@@ -150,6 +181,19 @@ const box = kit.outbox("changes.json");
 box.put("POST", "/v1/pos/catalog", { name: "Sample soap", price_minor: 1500 });
 const sent = await box.send();
 console.log(sent.accepted.length, sent.waiting, sent.refused);
+```
+
+You can set a proxy, another time limit for one call, and a function that is told of every try.
+
+```
+import { LynkOmni } from "./lynkomni.mjs";
+
+const kit = new LynkOmni({
+  proxy: process.env.MY_PROXY ?? "",
+  watch: (tried) => console.log(tried.method, tried.path, tried.status, tried.ms, "ms"),
+});
+const page = await kit.with({ timeoutMs: 5000, tries: 2 }).pos.catalog.list();
+console.log(page.records.length);
 ```
 
 Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/developers/docs/numbers.md https://lynkomni.com/developers/docs/repeat.md
@@ -210,6 +254,14 @@ The same notice can come twice, or in another order. Keep the numbers you have s
 
 Or the address of a queue, bus, stream or topic in your own cloud. LynkOmni never asks for its key.
 
+Each request's number, time, permission and answer go there, never its content.
+
+```json
+{"type":"requests","app":"app_...","live":true,"sequence":7,"requests":[
+  {"request_id":"req_...","at":"2026-12-29T14:02:11Z","method":"GET","permission":"pos:sales.read","status":200,"reason":null,"ms":38,
+   "key_id":"...","business":"...","place":null,"address":"203.0.113.7"}]}
+```
+
 Read next: https://lynkomni.com/developers/docs/events.md https://lynkomni.com/developers/docs/practice.md
 
 ---
@@ -217,6 +269,8 @@ Read next: https://lynkomni.com/developers/docs/events.md https://lynkomni.com/d
 # How many requests you can send
 
 When the status is 429, wait as many seconds as Retry-After says.
+
+Each answer to a live key says how many requests are left today: RateLimit-Remaining.
 
 You pay for calls above your plan only up to the limit you set.
 
@@ -417,12 +471,14 @@ Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.
 
 | Error | Status | What to do |
 |---|---|---|
+| address_blocked | 403 | This address is blocked. The app's owner can take it off the list. |
 | agent_day | 429 | This agent used all its calls for today. |
 | agent_only | 403 | This key belongs to an AI agent. Use it only at the agents' door. |
 | agent_stopped | 403 | Agents are stopped. |
 | agent_waits | 429 | Too many changes wait for your yes. Answer those first. |
 | app_stopped | 403 | The app is stopped. Its owner can switch it on. |
 | bad_key | 401 | The key is not known. Copy the whole key again. |
+| body_too_big | 413 | The body is too big or nested too deep. Send less in one request. |
 | cap_reached | 402 | Your monthly limit is reached. Raise it or wait for next month. |
 | coming_soon | 503 | Coming to your country soon. |
 | day_used_up | 429 | The calls of today are used up. They start again at midnight UTC. |
@@ -625,7 +681,8 @@ Nothing here asks you to change your code.
 
 | Product | What it is | New |
 |---|---|---|
-| LynkAPI | Error | maintenance |
+| LynkAPI | Error | address_blocked, body_too_big, maintenance |
+| LynkAPI | Ready-made kits | csharp 1.1.0, go 1.1.0, java 1.1.0, javascript 1.1.0, php 1.1.0, python 1.1.0, ruby 1.1.0 |
 | LynkAcademy | Field | academy:courses.read (6), academy:courses.write (3), academy:courses.write lessons (3), academy:learners.read (7), academy:results.read (10) |
 | LynkAcademy | Notice | CertificateIssued, CourseCompleted |
 | LynkBet | Field | bet:bets.read (13), bet:payouts.read (6), bet:referrals.read (7), bet:settlements.read (9), bet:shops.read (4), bet:tickets.read (4) |
