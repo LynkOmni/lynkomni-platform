@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
-<<<<<<< HEAD
- "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
-=======
  "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
->>>>>>> origin/t17c
  "texts": {
   "dc_all": "모든 페이지를 한 파일로 (AI 도구용)",
   "dc_answer": "답",
@@ -20,7 +16,6 @@
   "dc_c_agent_here": "내 컴퓨터에서는 AI 도구가 이 명령을 스스로 시작합니다.",
   "dc_c_batch_rule": "한 줄에 요청 하나. 먼저 파일 전체를 확인하며, 틀린 줄이 있는 동안에는 아무것도 보내지 않습니다.",
   "dc_c_changes": "변경함",
-  "dc_c_code": "코드",
   "dc_c_code_language": "코드 언어",
   "dc_c_copied": "복사됨",
   "dc_c_copy": "복사",

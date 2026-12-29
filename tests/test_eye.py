@@ -52,11 +52,7 @@ class Rule(unittest.TestCase):
             for k in keys:
                 for m in re.finditer(rf'"{k}"', src):
                     near = src[max(0, m.start() - 420):m.start()]
-<<<<<<< HEAD
-                    if "words: {" not in near and "show_details" != k and rel not in ("ts/src/marketcare.ts", "ts/src/rianownview.ts", "ts/src/adcodesview.ts"):     # there the button makes a new one-time code, or opens the picture of a code printed for everybody
-=======
                     if "words: {" not in near and "show_details" != k and rel not in ("ts/src/marketcare.ts", "ts/src/rianownview.ts", "ts/src/adcodesview.ts"):     # there the button makes a new one-time code; an ad's code is the public QR picture to print
->>>>>>> origin/t17c
                         bad.append((rel, k))
             for m in re.finditer(r'<button[^`]{0,400}?(?:fd_eye_show|fd_eye_hide|wy_pw_show|wy_pw_hide)', src):
                 bad.append((rel, m.group(0)[:80]))

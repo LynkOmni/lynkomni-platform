@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
-<<<<<<< HEAD
- "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
-=======
  "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
->>>>>>> origin/t17c
  "texts": {
   "dc_all": "Sve stranice u jednoj datoteci, za AI alate",
   "dc_answer": "Odgovor",
@@ -20,7 +16,6 @@
   "dc_c_agent_here": "Na vašem računaru AI alat sam pokreće ovu naredbu.",
   "dc_c_batch_rule": "Jedan zahtjev po redu. Prvo se provjerava cijela datoteka i ništa se ne šalje dok je neki red pogrešan.",
   "dc_c_changes": "Unosi promjene",
-  "dc_c_code": "Kod",
   "dc_c_code_language": "Programski jezik",
   "dc_c_copied": "Kopirano",
   "dc_c_copy": "Kopiraj",

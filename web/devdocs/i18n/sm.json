@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
-<<<<<<< HEAD
- "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
-=======
  "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
->>>>>>> origin/t17c
  "texts": {
   "dc_all": "Itulau uma i se faila e tasi, mo meafaigaluega AI",
   "dc_answer": "Tali",
@@ -20,7 +16,6 @@
   "dc_c_agent_here": "I lau lava komepiuta, e amata e le meafaigaluega AI lenei poloaiga.",
   "dc_c_batch_rule": "Tasi le talosaga i le laina. E siaki muamua le faila atoa, ma e leai se mea e lafo pe a sese se laina.",
   "dc_c_changes": "E faia suiga",
-  "dc_c_code": "Tulafono",
   "dc_c_code_language": "Gagana o le code",
   "dc_c_copied": "Ua kopiina",
   "dc_c_copy": "Kopi",

@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
-<<<<<<< HEAD
- "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
-=======
  "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
->>>>>>> origin/t17c
  "texts": {
   "dc_all": "Tutte le pagine in un file, per gli strumenti di IA",
   "dc_answer": "Risposta",
@@ -20,7 +16,6 @@
   "dc_c_agent_here": "Sul suo computer, lo strumento IA avvia da solo questo comando.",
   "dc_c_batch_rule": "Una richiesta per riga. Prima si controlla tutto il file e nulla parte finché una riga è sbagliata.",
   "dc_c_changes": "Fa modifiche",
-  "dc_c_code": "Codice",
   "dc_c_code_language": "Linguaggio di codice",
   "dc_c_copied": "Copiato",
   "dc_c_copy": "Copia",

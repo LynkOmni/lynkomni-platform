@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
-<<<<<<< HEAD
- "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
-=======
  "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
->>>>>>> origin/t17c
  "texts": {
   "dc_all": "Lahat ng pahina sa isang file, para sa mga AI tool",
   "dc_answer": "Sagot",
@@ -20,7 +16,6 @@
   "dc_c_agent_here": "Sa sarili mong computer, ang AI tool mismo ang nagpapatakbo ng utos na ito.",
   "dc_c_batch_rule": "Isang kahilingan bawat linya. Sinusuri muna ang buong file, at walang ipinapadala habang may maling linya.",
   "dc_c_changes": "Gumagawa ng pagbabago",
-  "dc_c_code": "Code",
   "dc_c_code_language": "Wika ng code",
   "dc_c_copied": "Nakopya",
   "dc_c_copy": "Kopyahin",

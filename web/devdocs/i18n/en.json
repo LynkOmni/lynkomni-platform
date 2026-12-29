@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
-<<<<<<< HEAD
- "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
-=======
  "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
->>>>>>> origin/t17c
  "texts": {
   "dc_all": "All pages in one file, for AI tools",
   "dc_answer": "Answer",
@@ -20,7 +16,6 @@
   "dc_c_agent_here": "On your own computer, the AI tool starts this command by itself.",
   "dc_c_batch_rule": "One request a line. The whole file is checked first, and nothing is sent while a line is wrong.",
   "dc_c_changes": "Makes changes",
-  "dc_c_code": "Code",
   "dc_c_code_language": "Code language",
   "dc_c_copied": "Copied.",
   "dc_c_copy": "Copy",

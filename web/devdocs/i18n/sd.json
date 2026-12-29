@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
-<<<<<<< HEAD
- "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
-=======
  "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
->>>>>>> origin/t17c
  "texts": {
   "dc_all": "سڀ صفحا هڪ فائل ۾، AI اوزارن لاءِ",
   "dc_answer": "جواب",
@@ -20,7 +16,6 @@
   "dc_c_agent_here": "توهان جي پنهنجي ڪمپيوٽر تي AI اوزار هي حڪم پاڻ هلائي ٿو.",
   "dc_c_batch_rule": "هر سٽ ۾ هڪ درخواست. پهرين پوري فائل چڪاسي ويندي، ۽ جيستائين ڪا سٽ غلط هجي ڪجهه به نه موڪليو ويندو.",
   "dc_c_changes": "تبديليون ڪري ٿي",
-  "dc_c_code": "ڪوڊ",
   "dc_c_code_language": "ڪوڊ جي ٻولي",
   "dc_c_copied": "ڪاپي ٿي وئي",
   "dc_c_copy": "ڪاپي",
