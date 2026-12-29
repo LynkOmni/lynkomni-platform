@@ -159,10 +159,10 @@ const tsc = process.env.TSC || "tsc";
 execFileSync(tsc, ["-p", join(WEB, "tsconfig.json")], { stdio: "inherit" });
 
 // Comments are for people reading the source, not for phones downloading the file: whole-line // comments and /** ... */
-// blocks that start a line are dropped (never inside code: a line that starts a comment holds no code, and TypeScript output
+// blocks that fill their lines are dropped (never inside code; a comment with code after it on its line stays whole, so no code is ever cut away, and TypeScript output
 // keeps strings on their own lines). Trailing comments after code stay, which is always safe.
 function stripComments(js) {
-  return js.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n/gm, "").replace(/^[ \t]*\/\/.*\n/gm, "");
+  return js.replace(/^[ \t]*\/\*(?:(?!\*\/)[\s\S])*\*\/[ \t]*\n/gm, "").replace(/^[ \t]*\/\/.*\n/gm, "");
 }
 // Join ES modules into one script: drop import lines and the export keyword. Modules are listed in dependency order.
 // A module listed as "NS=path" is joined in its own scope and reached through that name (import * as NS from "path"), so its
