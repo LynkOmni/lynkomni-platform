@@ -3,7 +3,7 @@
  * again, and trying again never makes a second copy. */
 import { linksIn, placeOf, pressable } from "./links.js";
 import { siteOf } from "./ownlook.js";
-import { ownerWords, trustMail, type TrustMail } from "./trust.js"; import { withMail } from "./withmail.js"; import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
+import type { AutoMail, AutoNo, AutoSaid } from "./named.js"; import { ownerWords, trustMail, type TrustMail } from "./trust.js"; import { withMail } from "./withmail.js"; import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
 import { turned } from "./turn.js";
 import { linkTo } from "./place.js"; import { POLL, pollAgain, pollPart, type PollAsked } from "./poll.js";
 import type { Dial } from "./old.js"; import { bringRound } from "./move.js"; import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
@@ -20,7 +20,7 @@ import { PHOTO_MOST, readPicture } from "./picture.js";
 import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
-import { REACTION, seenPart, whoGets } from "./small.js"; import { randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js"; import { tradeStops, type StopHouse } from "./stops.js";
+import { REACTION, seenPart, whoGets } from "./small.js"; import { hex, randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js"; import { tradeStops, type StopHouse } from "./stops.js";
 import { CHECK_AGAIN, checkBackMail, checkMail } from "./check.js"; import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
@@ -132,6 +132,13 @@ export class PostRoom {
   private async outOrHere(c: string, me: MailboxInfo, to: string, raw: Uint8Array, key: string, now: number): Promise<void> {
     if (await this.w.registry().companyOf(to) !== null) { const r = await this.receive({ from: me.address, to: [to], raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(me.address)] }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); return; }
     await this.w.send(c, { key, mailbox: me.id, from: "", to: [to], raw });
+  }
+  /** An automatic email of another service, from the business's own address. It goes out once; what can't go out this way is refused at once with its reason, so nobody waits for it. */
+  async inName(c: string, m: AutoMail, now: number, most: { day: number | null; month: number | null }): Promise<AutoSaid> {
+    const co = this.w.company(c), set = (await co.autos()).find((x) => x.kind === m.kind), no = (why: AutoNo): AutoSaid => ({ sent: false, no: why }); if (!set) return no("off"); const me = await co.mailbox(set.mailbox); if (me.state !== "on") return no("off"); if (!await co.autoReady(me.address)) return no("domain");
+    const host = domainOf(me.address), mid = `auto.${hex(new Uint8Array(await crypto.subtle.digest("SHA-256", utf8(m.key) as Uint8Array<ArrayBuffer>))).slice(0, 32)}@${host}`, took = await co.autoTake({ key: m.key, kind: m.kind, mid, about: m.about, link: m.link }, now, most); if (took !== "new") return took === "had" ? { sent: true, no: "" } : no("full");
+    const from = { name: set.name || me.name, address: me.address }, raw = buildMail({ from, to: [m.to], subject: m.subject, text: m.text, ...(m.html ? { html: m.html } : {}), ...(m.files.length ? { files: m.files } : {}), date: now, mid, more: [["Auto-Submitted", "auto-generated"], ["X-Auto-Response-Suppress", "OOF, AutoReply"]] });
+    try { await this.outOrHere(c, me, m.to.address, raw, `auto:${mid}`, now); } catch (e) { await co.autoBack(m.key); if (e instanceof MailError) return no("address"); throw e; } return { sent: true, no: "" };
   }
   /** A few words from the mail itself into somebody's own mailbox. The same key twice arrives once. */
   private async tell(c: string, id: string, key: string, subject: string, text: string, now: number, reply?: Person): Promise<void> {

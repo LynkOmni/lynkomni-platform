@@ -161,6 +161,8 @@ class Platform(_Base):
         s.message_desk.on_shift = s.attendance.in_now          # who holds a role now (link attend-messages)
         from services.mail_stops import MailStops
         s.mail_stops = MailStops(s)                           # one stop list with the business's own mail (mail/src/stops.ts)
+        from services.mail_name import MailNames
+        s.mail_names = MailNames()                            # a business's automatic emails, from its own address (mail/src/named.ts)
         from services.mail_work import MailWork
         s.mail_work = MailWork(s)                             # an email becomes an order, an invoice, a booking, a ticket or a task (mail/src/works.ts)
         from services.tracking import PlatformTracking

@@ -104,10 +104,21 @@ def _logo(place, height):
     return "".join(f'<img class="only-{t}" src="cid:{cid}-{t}" alt="{name}" height="{height}" style="height:{height}px;width:auto;border:0;{"display:none;" if t == "dark" else ""}">' for t in ("light", "dark"))
 
 
-def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=None, business=None, reply_to=None, stop_url=None, link=None):
+def own_kind(kind):
+    """Which of a business's automatic emails this is, when it may go out in the business's own name; None when it never does."""
+    k, r = KINDS[kind], REG["own_name"]
+    if k["audience"] not in r["audiences"] or k["area"] in r["never"] or k["basis"] == "opt_in" or "email" not in k["channels"] or stream_of(k["sender"])["optional"]:
+        return None
+    return r["of_kind"].get(kind) or r["of_area"].get(k["area"]) or r["otherwise"]
+
+
+def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=None, business=None, reply_to=None, stop_url=None, link=None, own=False):
     """One complete email of a kind. lines are short facts already in the reader's language (a device, a place, a time); path opens
-    the signed-in account; link is the private LynkOmni link of someone who may have no account (a signer, a voter); word is the person's own secret word; stop_url is the one-tap stop of an optional email."""
+    the signed-in account; link is the private LynkOmni link of someone who may have no account (a signer, a voter); word is the person's own secret word; stop_url is the one-tap stop of an optional email.
+    own: the business sends it itself, from its own address, so it carries the business's name and nothing of LynkOmni's."""
     k, T = KINDS[kind], REG["template"]
+    if own and (not business or not own_kind(kind)):
+        raise ValueError(f"{kind} does not go out in a business's own name")
     if "email" not in k["channels"]:
         raise ValueError(f"{kind} does not go by email")
     if not has_words(kind):
@@ -133,13 +144,15 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
     secret = w["em_word"].replace("{word}", word) if word else None
     why, never = w[f"ntf_basis_{k['basis']}"], w["msg_never_ask"]
     rights = f"© {int(year)} CruxOmni Group. All rights reserved. LynkOmni is a product of CruxOmni Group."
+    if own:
+        never, rights, secret = "", business, None                                     # LynkOmni's promise and the secret word belong to LynkOmni's own emails
     if word and word in title:
         raise ValueError("the secret word is never in the subject")
     if len(title) > T["max_subject"]:
         raise ValueError("the subject is too long")
 
     m = EmailMessage()
-    m["From"] = formataddr((f"{business} via LynkOmni" if business else "LynkOmni", sender))
+    m["From"] = formataddr((business if own else f"{business} via LynkOmni" if business else "LynkOmni", sender))
     if to:
         m["To"] = to
     m["Subject"] = title
@@ -154,7 +167,7 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
         m["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
 
     rec = f"{w['msg_record']} {record}" if record else None
-    text = [title, "", *body, *([rec] if rec else []), *(["", f"{button[0]}: {button[1]}"] if button else []), *(["", secret] if secret else []), "", why, never, *([f"{w['msg_stop']}: {stop_url}"] if stop_url else []), "", *([REG["postal_address"]] if stream["optional"] else []), rights]
+    text = [title, "", *body, *([rec] if rec else []), *(["", f"{button[0]}: {button[1]}"] if button else []), *(["", secret] if secret else []), "", why, *([never] if never else []), *([f"{w['msg_stop']}: {stop_url}"] if stop_url else []), "", *([REG["postal_address"]] if stream["optional"] else []), rights]
     m.set_content("\n".join(text) + "\n")
 
     e, rtl = (lambda x: html.escape(str(x), quote=True)), direction(lang) == "rtl"
@@ -170,24 +183,25 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
     if secret:
         a, _, z = w["em_word"].partition("{word}")
         inner += p(f'{e(a)}<strong dir="auto">{e(word)}</strong>{e(z)}', "word", 15, "text-primary", f'padding:12px 16px;border-radius:{_SHAPE["radius_small_px"]}px;background:{L("bg-subtle")};')
-    foot = "".join(p(e(x), "t2", 13, "text-secondary", "margin:0 0 6px;") for x in (why, never))
+    foot = "".join(p(e(x), "t2", 13, "text-secondary", "margin:0 0 6px;") for x in (why, never) if x)
     if stop_url:
         foot += p(f'<a class="t2" href="{e(stop_url)}" style="color:{L("text-secondary")}">{e(w["msg_stop"])}</a>', "t2", 13, "text-secondary")
     if stream["optional"]:
         foot += p(e(REG["postal_address"]), "t2", 13, "text-secondary")
-    foot += f'<p style="margin:16px 0 8px">{_logo("email-footer", T["mark_height_px"])}</p>' + p(f'<span dir="ltr">{e(rights)}</span>', "t2", 12, "text-secondary")
+    top = f'<span class="t1" dir="auto" style="font:700 20px/1.3 Montserrat,{FONT};color:{L("text-primary")}">{e(business)}</span>' if own else _logo("email-header", T["logo_height_px"])
+    foot += "" if own else f'<p style="margin:16px 0 8px">{_logo("email-footer", T["mark_height_px"])}</p>' + p(f'<span dir="ltr">{e(rights)}</span>', "t2", 12, "text-secondary")
     doc = (f'<!doctype html><html lang="{e(lang)}" dir="{"rtl" if rtl else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            f'<meta name="color-scheme" content="light dark"><title>{e(title)}</title><style>{_style()}</style></head>'
            f'<body class="bg" style="margin:0;padding:0;background:{L("bg-base")}"><div style="display:none;max-height:0;overflow:hidden">{e(pre)}</div>'
            f'<table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{L("bg-base")}"><tr><td align="center" style="padding:24px 12px">'
-           f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:{T["width_px"]}px"><tr><td align="{side}" style="padding:0 8px 16px">{_logo("email-header", T["logo_height_px"])}</td></tr>'
+           f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:{T["width_px"]}px"><tr><td align="{side}" style="padding:0 8px 16px">{top}</td></tr>'
            f'<tr><td class="card" align="{side}" dir="{"rtl" if rtl else "ltr"}" style="padding:28px 24px;background:{L("bg-surface")};border:1px solid {L("border-subtle")};border-radius:{_SHAPE["radius_card_px"]}px">{inner}</td></tr>'
            f'<tr><td align="{side}" dir="{"rtl" if rtl else "ltr"}" style="padding:20px 8px 0">{foot}</td></tr></table></td></tr></table></body></html>')
     if len(doc.encode()) > T["max_html_kb"] * 1024:
         raise ValueError("the email is too big")
     m.add_alternative(doc, subtype="html")
     page = m.get_payload()[1]
-    for place, cid in (("email-header", "logo"), ("email-footer", "mark")):
+    for place, cid in () if own else (("email-header", "logo"), ("email-footer", "mark")):
         for t in ("light", "dark"):
             with open(brand.raster(f"email/{brand.choose_asset(place)}-{t}.png"), "rb") as f:
                 page.add_related(f.read(), "image", "png", cid=f"<{cid}-{t}>", filename=f"{cid}-{t}.png", disposition="inline")

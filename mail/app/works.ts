@@ -49,6 +49,8 @@ export class Works {
     }
     return false;
   }
+  /** An answer to an automatic email of another service: what that was about. */
+  about(m: Msg): string { const x = m.about, { t } = this.h; return x ? `<div class="note madeof" role="group">${this.h.i("info")}<span>${t("hz_about", { x: `<b><bdi>${esc(x.about)}</bdi></b>` })}</span>${x.link ? `<button class="btn" data-act="mk_see" data-v="${esc(x.link)}">${t("hz_open")}</button>` : ""}</div>` : ""; }
   /** Under the email: what it became, who made it, and the way there. */
   note(m: Msg): string { const l = m.made ?? [], { t } = this.h; return l.map((w) => `<div class="note madeof" role="group">${this.h.i(ICONS[w.kind as Kind] ?? "check")}<span><b>${t(`mk_is_${w.kind}` as Word, { x: `<bdi dir="ltr">${esc(w.number)}</bdi>` })}</b><br>${t("mk_by", { x: esc(w.who || t("someone")), t: new Date(w.at).toLocaleString([], { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) })}</span>${w.link ? `<button class="btn" data-act="mk_see" data-v="${esc(w.link)}">${t("mk_see")}</button>` : ""}</div>`).join(""); }
 }

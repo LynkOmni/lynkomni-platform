@@ -88,7 +88,7 @@
   {"id": "who_handled_it", "group": "Automatic emails and forwarding", "name": "Who handled it", "for": "both", "step": 1, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "no_circles", "group": "Automatic emails and forwarding", "name": "No circles", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "one_automatic_answer", "group": "Automatic emails and forwarding", "name": "One automatic answer", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
-  {"id": "own_name_on_automatic_emails", "group": "Automatic emails and forwarding", "name": "Own name on automatic emails", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "to_build"},
+  {"id": "own_name_on_automatic_emails", "group": "Automatic emails and forwarding", "name": "Own name on automatic emails", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "clash_check", "group": "Automatic emails and forwarding", "name": "Clash check", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "one_stop_list", "group": "Automatic emails and forwarding", "name": "One stop list", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "locked_email", "group": "Privacy", "name": "Locked email", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},

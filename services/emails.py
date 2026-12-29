@@ -39,7 +39,8 @@ class EmailDesk:
     """profile(person) gives what the vault and the account hold for one email: to, word, year and any lines; it is read for the
     one email and never kept. other is the sender of the other channels."""
 
-    def __init__(self, door, profile, other=None, on_tell=None, today=None, stopped=None):
+    def __init__(self, door, profile, other=None, on_tell=None, today=None, stopped=None, own=None):
+        self.own = own                                             # services/mail_name.py: the business's own mail, for its own customers
         self.stopped = stopped or (lambda address: False)          # services/message_care.py: addresses whose emails came back
         self.door, self.profile, self.other, self.on_tell = door, profile, other, on_tell
         self.today = today or (lambda: dt.datetime.now(dt.timezone.utc).date())
@@ -75,6 +76,20 @@ class EmailDesk:
             return self._held(kind, "not_taken")
         self.totals[stream]["sent"] += 1
         return "sent"
+
+    def for_business(self, business, person, kind, lang, key):
+        """An automatic email to a business's customer: from the business's own address when it chose so, else from LynkOmni's."""
+        if self.own and E.own_kind(kind) and E.has_words(kind) and self.own.joined(business):
+            who = dict(self.profile(person) or {})
+            if who.get("to") and who.get("business") and not self.stopped(who["to"]):
+                try:
+                    message = E.compose(kind, lang, self.today().year, **{**who, "word": None}, own=True)
+                except ValueError:
+                    message = None
+                if message is not None and self.own.send(business, E.own_kind(kind), key, message, who.get("record")):
+                    self.named = getattr(self, "named", 0) + 1
+                    return True
+        return self.deliver("email", person, kind, lang)
 
     def _held(self, kind, why):
         self.held.append((kind, why))          # the kind and the reason only: never who it was for

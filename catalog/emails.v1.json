@@ -84,6 +84,14 @@
  },
  "postal_address": null,
  "postal_address_note": "The law in many countries asks for the sender's postal address on optional emails. It is filled in once the company has its address; until then the news stream does not send.",
+ "own_name": {
+  "note": "An automatic email to a business's customer goes out from the business's own address when the business chose that in its mail (mail/src/named.ts, services/mail_name.py): its name, no LynkOmni logo, and answers that arrive in its own mailbox. Never an offer, and never the areas named here. What can't go out that way goes out from LynkOmni's own sender at once.",
+  "audiences": ["customer"],
+  "never": ["betting", "marketing"],
+  "of_kind": {"receipt": "receipts", "document": "receipts", "digital_goods_ready": "receipts", "donor_receipt": "receipts", "fix_my_payment": "invoices"},
+  "of_area": {"orders": "orders", "tracking": "orders", "money": "invoices", "bookings": "bookings"},
+  "otherwise": "notices"
+ },
  "to_the_business": {
   "note": "An email to whoever runs a business says what it is about in the line X-Business-Alert (the kind's area), so the business's own mail can send it to the mailbox that takes care of it (mail/src/turn.ts). Never for the areas named here: those reach the person they are for.",
   "audiences": [
