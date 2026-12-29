@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bWQDNY818DPwYJbOkO4CqG4UBZas8JgJSNdVSCLbTtk=' 'sha256-uFBTXj1mpPCNGhysoNxPWL9n4t69pJuPClRdkkJ/LTs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bWQDNY818DPwYJbOkO4CqG4UBZas8JgJSNdVSCLbTtk=' 'sha256-rE0wdEbjAARKvtBXSCS8Da9vIxa0742Q00GxI70Y78Q='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -69075,326 +69075,306 @@ class CabPages {
 // ---- ts/src/shows.generated.js
 const SHOWS = { "version": 1, "agreed": "2026-12-25", "blueprint": "64.12.12", "rule": "Events and cinema in LynkBooking. The money is with the licensed payment partner, never with LynkOmni. A place is sold once, at the price that was seen, and a ticket is passed on only at or below the price paid. Links between accounts, a crowd that grows and a phone that films are only reasons for a person to look. What a buyer may get back is fixed in the terms they saw.", "roles": { "set_up": ["owner", "manager"], "desk": ["owner", "manager", "desk"], "see": ["owner", "manager", "desk", "staff"] }, "hold_s": 600, "event": { "links": { "accounts_min": 10, "home_most": 8 }, "sections": ["seat", "stand", "chair"], "sides": ["home", "away", "any"], "ends": ["money_back", "new_day", "go_on"], "choose_h": 48, "crowd": { "busy_per_10m2": 30, "danger_per_10m2": 40, "ahead_min": 10 }, "keep_years": 6, "file": ["ticket", "terms", "payment", "entry", "offers"] }, "cinema": { "clean_min": 15, "ads_min": 20, "day_from_min": 360, "seen_bp": 9000, "again_most_min": 20, "public_min": 10, "teacher_per": 15, "wind_most_dms": 110, "key": { "warn_h": 24, "stop_h": 3 }, "group_pay_s": 600, "damage": ["before", "after"], "points_per_unit": 1 }, "say": "Every buyer sees who holds the money and what happens when the show does not take place.", "commission": { "event_bps": 200, "event_ticket_cents": 25, "own_customers_bps": 0 } };
 
-// ---- ts/src/eventlive.js
+// ---- ts/src/showlive.js
 
-
-const evNo = (why) => ({ ok: false, why });
-class LiveEvents {
+const swNo = (why) => ({ ok: false, why });
+const swSize = (x) => (x.kind === "stand" ? x.room : x.rows.reduce((n, r) => n + r.seats - (r.not?.length ?? 0), 0));
+const swWhole = (n, least = 0) => Number.isSafeInteger(n) && n >= least, SH_CHOOSE = SHOWS.event.choose_h * 3600;
+const swSeat = (x, seat) => x.rows.some((r) => { const n = seat.slice(r.id.length); return seat.startsWith(r.id) && /^[0-9]+$/.test(n) && Number(n) >= 1 && Number(n) <= r.seats && !r.not?.includes(Number(n)); });
+function swHome(id, gates) { let h = 2166136261; for (let i = 0; i < id.length; i++)
+    h = Math.imul(h ^ id.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return ((h ^ (h >>> 15)) >>> 0) % gates; }
+class LiveShows {
+    people;
     now;
     doors;
     events = new Map();
+    orders = new Map();
     tickets = new Map();
+    gives = new Map();
+    house = { most: 0, in: 0, gates: 1, off: [] };
     n = 0;
-    at = new Map();
-    codes = new Map();
     keys = new Map();
+    codes = new Map();
+    open = [];
+    at = new Map();
+    phases = new Map();
     mine = new Map();
-    inside = new Map();
-    standing = new Map();
-    lapse = [];
-    constructor(now, doors) {
+    constructor(people, now, doors) {
+        this.people = people;
         this.now = now;
         this.doors = doors;
     }
-    add(e) { const x = { tour: e.id, name: e.id, zone: "", opens: 0, adult: false, limit: 6, terms: { id: "t1", ends: SHOWS.event.ends, counts_from_min: 45 }, stopped: false, ...e }; this.events.set(x.id, x); return x; }
-    relay(event, sections) {
-        this.tidy();
-        const ev = this.events.get(event);
-        if (!ev)
-            return evNo("no_event");
-        const l = [...this.tickets.values()].filter((t) => t.event === event && t.state !== "gone" && t.state !== "lost"), to = new Map(), room = new Map(), lose = [];
-        for (const t of l) {
-            const was = this.sec(event, t.section), s = was.kind === "stand" ? sections.find((x) => x.kind === "stand" && x.id === was.id && (room.get(x) ?? 0) < x.room) : sections.find((x) => x.kind === was.kind && x.rows.some((r) => t.seat.startsWith(r.id) && /^\d+$/.test(t.seat.slice(r.id.length)) && Number(t.seat.slice(r.id.length)) <= r.seats && !r.not?.includes(Number(t.seat.slice(r.id.length)))));
-            if (s) {
-                to.set(t, s);
-                room.set(s, (room.get(s) ?? 0) + 1);
+    get number() { return this.n; }
+    set number(n) { this.n = n; }
+    next(p) { for (;;) {
+        const i = `${p}${++this.n}`;
+        if (![this.events, this.orders, this.tickets, this.gives].some((m) => m.has(i)))
+            return i;
+    } }
+    may(who, what) { const r = this.people.find((p) => p.id === who)?.role; return !!r && SHOWS.roles[what].includes(r); }
+    load(x) {
+        this.events = new Map(x.events.map((e) => [e.id, e]));
+        this.orders = new Map(x.orders.map((o) => [o.id, o]));
+        this.tickets = new Map(x.tickets.map((t) => [t.id, t]));
+        this.gives = new Map(x.gives.map((g) => [g.id, g]));
+        this.house = x.house;
+        this.keys = new Map(x.orders.map((o) => [o.key, o.id]));
+        this.codes = new Map(x.tickets.filter((t) => t.digest).map((t) => [t.digest, t.id]));
+        this.open = x.orders.filter((o) => o.state === "held").map((o) => o.id);
+        this.at.clear();
+        this.phases.clear();
+        this.mine.clear();
+        for (const t of x.tickets)
+            if (t.state !== "gone" && this.events.has(t.event))
+                this.count(t, 1);
+    }
+    section(e, i) { return this.events.get(e)?.sections.find((x) => x.id === i); }
+    count(t, d) { const k = `${this.events.get(t.event).tour}|${t.owner}`; this.mine.set(k, (this.mine.get(k) ?? 0) + d); const p = `${t.event}|${t.section}`, l = this.phases.get(p) ?? this.phases.set(p, []).get(p); l[t.phase] = (l[t.phase] ?? 0) + d; if (t.seat) {
+        if (d > 0)
+            this.at.set(`${t.event}|${t.seat}`, t.id);
+        else
+            this.at.delete(`${t.event}|${t.seat}`);
+    } }
+    put(t, x) { if (t.state !== "gone")
+        this.count(t, -1); Object.assign(t, x); if (t.state !== "gone")
+        this.count(t, 1); }
+    good(l) { const ids = l.map((x) => x.id), rows = l.flatMap((x) => x.rows.map((r) => r.id)); return l.length > 0 && l.length <= 80 && new Set(ids).size === ids.length && new Set(rows).size === rows.length && l.every((x) => SHOWS.event.sections.includes(x.kind) && SHOWS.event.sides.includes(x.side) && swSize(x) > 0 && swSize(x) <= 200_000 && x.phases.length > 0 && x.phases.every((p) => swWhole(p.price) && swWhole(p.n)) && !(x.kind === "stand" && x.rows.length) && x.rows.every((r) => swWhole(r.seats, 1) && r.seats <= 500)); }
+    addEvent(x, by) { if (!this.may(by, "set_up"))
+        return swNo("not_allowed"); const name = x.name.trim().slice(0, 100); if (!name)
+        return swNo("name"); if (!swWhole(x.at) || x.at <= this.now())
+        return swNo("time"); if (!this.good(x.sections) || !swWhole(x.limit ?? 6, 1) || !swWhole(x.back_h ?? 0))
+        return swNo("sections"); const id = this.next("v"); this.events.set(id, { id, tour: x.tour || id, name, kind: x.kind === "cinema" ? "cinema" : "event", at: x.at, opens: x.opens ?? 0, minutes: x.minutes || 120, adult: x.adult === true, limit: x.limit ?? 6, back_h: x.back_h ?? null, sections: x.sections, stopped: false, moved: 0, ...(x.plan ? { plan: x.plan } : {}) }); return { ok: true, id }; }
+    layout(e, sections, by, plan) {
+        if (!this.may(by, "set_up"))
+            return swNo("not_allowed");
+        const v = this.events.get(e);
+        if (!v || v.stopped)
+            return swNo("no_event");
+        if (!this.good(sections))
+            return swNo("sections");
+        this.sweep();
+        const to = [], room = new Map(), lose = [];
+        for (const t of this.tickets.values()) {
+            if (t.event !== e || t.state === "gone")
+                continue;
+            const was = this.section(e, t.section), x = sections.find((y) => y.kind === was.kind && (was.kind === "stand" ? y.id === was.id && (room.get(y.id) ?? 0) < y.room : swSeat(y, t.seat)));
+            if (x) {
+                to.push([t, x]);
+                room.set(x.id, (room.get(x.id) ?? 0) + 1);
             }
             else
                 lose.push(t.id);
         }
         if (lose.length)
             return { ok: false, why: "lose", lose };
-        for (const s of ev.sections)
-            this.inside.delete(`${event}|${s.id}`);
-        for (const k of [...this.at.keys()])
-            if (k.startsWith(`${event}|`))
-                this.at.delete(k);
-        for (const k of [...this.standing.keys()])
-            if (k.startsWith(`${event}|`))
-                this.standing.delete(k);
-        ev.sections = sections;
-        for (const [t, s] of to) {
-            t.section = s.id;
-            t.phase = Math.min(t.phase, s.phases.length - 1);
-            this.phase(event, s.id)[t.phase]++;
-            if (t.seat)
-                this.at.set(this.k(event, s.id, t.seat), t);
-            else
-                this.standing.set(`${event}|${s.id}`, (this.standing.get(`${event}|${s.id}`) ?? 0) + 1);
+        for (const [t] of to)
+            this.count(t, -1);
+        v.sections = sections;
+        delete v.plan;
+        if (plan)
+            v.plan = plan;
+        for (const [t, x] of to) {
+            t.section = x.id;
+            t.phase = Math.min(t.phase, x.phases.length - 1);
+            this.count(t, 1);
         }
         return { ok: true };
     }
-    arrived(event, sections) {
-        const r = this.relay(event, sections);
-        if (!r.lose)
-            return [];
-        const lost = [];
-        for (const t of r.lose.map((i) => this.tickets.get(i))) {
-            const paid = t.state !== "held";
-            t.chair = this.sec(event, t.section).kind === "chair";
-            this.drop(t);
-            if (paid) {
-                const m = `${this.events.get(event).tour}|${t.owner}`;
-                this.mine.set(m, (this.mine.get(m) ?? 0) + 1);
-                t.state = "lost";
-                lost.push(t.id);
-            }
-        }
-        this.relay(event, sections);
-        return lost;
-    }
-    reseat(ids, seats) {
-        this.tidy();
-        const l = ids.map((i) => this.tickets.get(i));
-        if (!l.length || l.some((t) => t?.state !== "lost" || t.event !== l[0].event))
-            return evNo("state");
-        if (seats.length !== l.length || new Set(seats).size !== l.length)
-            return evNo("limit");
-        const e = l[0].event, at = [];
-        for (const seat of seats) {
-            const s = this.events.get(e).sections.find((x) => x.rows.some((q) => { const n = seat.slice(q.id.length); return seat.startsWith(q.id) && /^\d+$/.test(n) && Number(n) >= 1 && Number(n) <= q.seats && !q.not?.includes(Number(n)); }));
-            if (!s || this.at.has(this.k(e, s.id, seat)))
-                return evNo("taken");
-            at.push({ seat, s });
-        }
-        const chairs = at.filter((x) => x.s.kind === "chair"), other = at.filter((x) => x.s.kind !== "chair");
-        if (chairs.length !== l.filter((t) => t.chair).length)
-            return evNo("chair");
-        for (const t of l) {
-            const x = (t.chair ? chairs : other).shift();
-            Object.assign(t, { seat: x.seat, section: x.s.id, phase: x.s.phases.length - 1, state: "sold" });
-            delete t.chair;
-            this.at.set(this.k(e, x.s.id, x.seat), t);
-            this.phase(e, x.s.id)[t.phase]++;
-        }
-        return { ok: true };
-    }
-    sec(event, id) { return this.events.get(event)?.sections.find((s) => s.id === id); }
-    k(e, s, seat) { return `${e}|${s}|${seat}`; }
-    tidy() { while (this.lapse.length && this.lapse[0].until <= this.now()) {
-        const t = this.lapse.shift();
-        if (t.state === "held")
-            this.drop(t);
-    } }
-    drop(t) { t.state = "gone"; if (t.seat)
-        this.at.delete(this.k(t.event, t.section, t.seat));
-    else
-        this.standing.set(`${t.event}|${t.section}`, this.standing.get(`${t.event}|${t.section}`) - 1); this.phase(t.event, t.section)[t.phase]--; const m = `${this.events.get(t.event).tour}|${t.owner}`; this.mine.set(m, this.mine.get(m) - 1); }
-    phase(e, s) { const k = `${e}|${s}`; let p = this.inside.get(k); if (!p) {
-        p = this.sec(e, s).phases.map(() => 0);
-        this.inside.set(k, p);
-    } return p; }
-    size(s) { return s.kind === "stand" ? s.room : s.rows.reduce((n, r) => n + r.seats - (r.not?.length ?? 0), 0); }
-    taken(e, s) { this.tidy(); return this.phase(e, s).reduce((n, x) => n + x, 0); }
-    free(e, s) { const x = this.sec(e, s); return this.size(x) - this.taken(e, s); }
-    left(e) { const l = this.events.get(e).sections; const n = (chair) => l.filter((s) => (s.kind === "chair") === chair).reduce((a, s) => a + this.free(e, s.id), 0); return { places: n(false), chairs: n(true) }; }
-    together(e, s, n) { this.tidy(); const x = this.sec(e, s); for (const r of x.rows) {
+    taken(e, x) { return (this.phases.get(`${e}|${x}`) ?? []).reduce((n, y) => n + (y ?? 0), 0); }
+    free(e, x) { return swSize(this.section(e, x)) - this.taken(e, x); }
+    left(e) { const n = (chair) => this.events.get(e).sections.filter((s) => (s.kind === "chair") === chair).reduce((a, s) => a + this.free(e, s.id), 0); return { places: n(false), chairs: n(true) }; }
+    seats(e) { return [...this.at.keys()].filter((k) => k.startsWith(`${e}|`)).map((k) => k.slice(e.length + 1)); }
+    phase(e, x, i = 0) { const n = this.phases.get(`${e}|${x.id}`) ?? []; let left = i; for (let j = 0; j < x.phases.length - 1; j++) {
+        const room = x.phases[j].n - (n[j] ?? 0);
+        if (left < room)
+            return j;
+        left -= Math.max(0, room);
+    } return x.phases.length - 1; }
+    price(e, x, n) { const c = this.section(e, x); let t = 0; for (let i = 0; i < n; i++)
+        t += c.phases[this.phase(e, c, i)].price; return t; }
+    together(e, x, n) { for (const r of this.section(e, x).rows) {
         let run = [];
         for (let i = 1; i <= r.seats; i++) {
-            const seat = `${r.id}${i}`;
-            run = r.not?.includes(i) || this.at.has(this.k(e, s, seat)) ? [] : [...run, seat];
+            const q = `${r.id}${i}`;
+            run = r.not?.includes(i) || this.at.has(`${e}|${q}`) ? [] : [...run, q];
             if (run.length === n)
                 return run;
         }
     } return null; }
-    hold(e, s, who, x) {
-        this.tidy();
-        const had = this.keys.get(x.key);
-        if (had)
-            return { ok: true, ids: had, total: had.reduce((a, i) => a + this.tickets.get(i).price, 0) };
-        const ev = this.events.get(e), c = this.sec(e, s);
-        if (!ev || !c || ev.stopped)
-            return evNo("no_event");
-        if (this.now() < ev.opens)
-            return evNo("not_open");
-        if (ev.adult && !x.adult)
-            return evNo("adult");
-        if (c.kind === "chair" && !x.needs_chair)
-            return evNo("chair_only");
-        if (c.side !== "any" && x.club && x.club !== "any" && x.club !== c.side)
-            return evNo("other_side");
-        const n = x.seats?.length ?? x.n ?? 1, m = `${ev.tour}|${who}`;
-        if (n < 1 || (this.mine.get(m) ?? 0) + n > ev.limit)
-            return evNo("limit");
-        if (this.free(e, s) < n)
-            return evNo("full");
-        const seats = c.kind === "stand" ? Array(n).fill("") : x.seats ? [...x.seats] : this.together(e, s, n);
-        if (!seats)
-            return evNo("apart");
-        if (c.kind !== "stand" && (new Set(seats).size < n || seats.some((q) => this.at.has(this.k(e, s, q)) || !c.rows.some((r) => q.startsWith(r.id) && /^\d+$/.test(q.slice(r.id.length)) && Number(q.slice(r.id.length)) >= 1 && Number(q.slice(r.id.length)) <= r.seats && !r.not?.includes(Number(q.slice(r.id.length)))))))
-            return evNo("taken");
-        const p = this.phase(e, s), ids = [];
-        let total = 0;
-        for (const seat of seats) {
-            let i = c.phases.findIndex((f, j) => j === c.phases.length - 1 || p[j] < f.n);
-            if (i < 0)
-                i = 0;
-            const price = c.phases[i].price, t = { id: `t${++this.n}`, event: e, section: s, seat, price, paid: 0, owner: who, digest: "", state: "held", until: this.now() + SHOWS.hold_s, phase: i, chain: [], order: x.key, with: null };
-            p[i]++;
-            if (seat)
-                this.at.set(this.k(e, s, seat), t);
-            else
-                this.standing.set(`${e}|${s}`, (this.standing.get(`${e}|${s}`) ?? 0) + 1);
-            this.tickets.set(t.id, t);
-            this.lapse.push(t);
-            ids.push(t.id);
-            total += price;
-        }
-        this.mine.set(m, (this.mine.get(m) ?? 0) + n);
-        this.keys.set(x.key, ids);
-        return { ok: true, ids, total };
-    }
-    paid(key, amount) { this.tidy(); const l = (this.keys.get(key) ?? []).map((i) => this.tickets.get(i)); if (!l.length)
-        return evNo("no_order"); if (l.every((t) => t.state === "sold"))
-        return { ok: true }; if (l.some((t) => t.state !== "held"))
-        return { ...evNo("hold_over"), owed_back: amount }; if (l.reduce((n, t) => n + t.price, 0) !== amount)
-        return { ...evNo("amount"), owed_back: amount }; const codes = new Map(); for (const t of l) {
-        t.state = "sold";
-        t.paid = t.price;
-        codes.set(t.id, this.code(t));
-        t.chain.push({ who: t.owner, t: this.now(), price: t.price });
-    } return { ok: true, codes }; }
-    code(t) { if (t.digest)
-        this.codes.delete(t.digest); const c = this.doors.code(); t.digest = this.doors.digest(c); this.codes.set(t.digest, t.id); return c; }
-    pass(id, from, to, price, club = "any") { const t = this.tickets.get(id), ev = t && this.events.get(t.event), c = t && this.sec(t.event, t.section); if (!t || !ev || !c || t.owner !== from || t.state !== "sold" || from === to)
-        return evNo("state"); if (price > t.chain.at(-1).price || price > t.paid)
-        return evNo("too_much"); if (c.side !== "any" && club !== "any" && club !== c.side)
-        return evNo("other_side"); const m = `${ev.tour}|${to}`; if ((this.mine.get(m) ?? 0) + 1 > ev.limit)
-        return evNo("limit"); this.mine.set(m, (this.mine.get(m) ?? 0) + 1); this.mine.set(`${ev.tour}|${from}`, this.mine.get(`${ev.tour}|${from}`) - 1); t.owner = to; t.chain.push({ who: to, t: this.now(), price }); return { ok: true, code: this.code(t) }; }
-    back(ids) { let owed = 0; for (const i of ids) {
-        const t = this.tickets.get(i);
-        if (!t || (t.state !== "sold" && t.state !== "lost"))
+    sweep() { const out = []; for (const i of [...this.open]) {
+        const o = this.orders.get(i);
+        if (o.state === "held" && o.until > this.now())
             continue;
-        owed += t.paid;
-        this.codes.delete(t.digest);
-        if (t.state === "sold")
-            this.drop(t);
-        else {
-            t.state = "gone";
-            const m = `${this.events.get(t.event).tour}|${t.owner}`;
-            this.mine.set(m, this.mine.get(m) - 1);
+        this.open.splice(this.open.indexOf(i), 1);
+        if (o.state === "held") {
+            this.drop(o);
+            out.push(i);
         }
-    } return owed; }
-    byCode(code) { const id = this.codes.get(this.doors.digest(code)); return id ? this.tickets.get(id) : null; }
-    scan(code, event, dir = "in") { const t = this.byCode(code); if (!t)
-        return { ok: false, why: "not_valid" }; if (t.event !== event)
-        return { ok: false, why: "elsewhere" }; if (dir === "out") {
-        if (t.state !== "in")
-            return { ok: false, why: "not_in" };
-        t.state = "out";
-        return { ok: true, ticket: t.id };
-    } if (t.state === "lost")
-        return { ok: false, why: "no_place" }; if (t.state !== "sold" && t.state !== "out")
-        return { ok: false, why: "used" }; t.state = "in"; return { ok: true, ticket: t.id }; }
-}
-class EvLine {
-    random;
-    seen = new Set();
-    early = [];
-    late = [];
-    order = null;
-    i = 0;
-    constructor(random) {
-        this.random = random;
-    }
-    join(who) { if (this.seen.has(who))
-        return false; this.seen.add(who); (this.order ? this.late : this.early).push(who); return true; }
-    open() { const a = this.early; for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(this.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-    } this.order = a; }
-    next(n) { if (!this.order)
-        return []; const out = []; while (out.length < n) {
-        const w = this.i < this.order.length ? this.order[this.i] : this.late[this.i - this.order.length];
-        if (w === undefined)
-            break;
-        this.i++;
-        out.push(w);
     } return out; }
-    place(who) { const a = (this.order ?? []).indexOf(who), p = a >= 0 ? a : (this.order?.length ?? 0) + this.late.indexOf(who); return p - this.i + 1; }
-}
-class EvGates {
-    gates;
-    valid;
-    off = new Set();
-    used = new Map();
-    own = new Map();
-    refused = { copy: 0, elsewhere: 0 };
-    constructor(gates, valid) {
-        this.gates = gates;
-        this.valid = valid;
-    }
-    home(id) { let h = 2166136261; for (let i = 0; i < id.length; i++)
-        h = Math.imul(h ^ id.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return ((h ^ (h >>> 15)) >>> 0) % this.gates; }
-    scan(gate, id) { const h = this.home(id); if (!this.valid(id))
-        return { ok: false, why: "not_valid" }; if (h !== gate && (this.off.has(gate) || this.off.has(h))) {
-        this.refused.elsewhere++;
-        return { ok: false, why: "other_gate", go: h };
-    } if (this.off.has(gate)) {
-        const s = this.own.get(gate) ?? new Set();
-        this.own.set(gate, s);
-        if (s.has(id) || this.used.has(id)) {
-            this.refused.copy++;
-            return { ok: false, why: "used" };
+    drop(o) { o.state = "off"; if (o.give)
+        this.gives.get(o.give).taker = null;
+    else
+        for (const i of o.tickets)
+            this.put(this.tickets.get(i), { state: "gone" }); }
+    hold(e, x, who, a) {
+        this.sweep();
+        const had = this.keys.get(a.key);
+        if (had)
+            return { ok: true, id: had, total: this.orders.get(had).total };
+        const v = this.events.get(e), c = this.section(e, x);
+        if (!v || !c || v.stopped || this.now() >= v.at + v.minutes * 60)
+            return swNo("no_event");
+        if (this.now() < v.opens)
+            return swNo("not_open");
+        if (v.adult && !a.adult)
+            return swNo("adult");
+        if (c.kind === "chair" && !a.needs_chair)
+            return swNo("chair_only");
+        if (c.side !== "any" && a.club && a.club !== "any" && a.club !== c.side)
+            return swNo("other_side");
+        const want = a.seats?.length ? a.seats : null, n = want ? want.length : a.n ?? 1;
+        if (!swWhole(n, 1) || (this.mine.get(`${v.tour}|${who}`) ?? 0) + n > v.limit)
+            return swNo("limit");
+        if (this.free(e, x) < n)
+            return swNo("full");
+        const seats = c.kind === "stand" ? Array(n).fill("") : want ? [...want] : this.together(e, x, n);
+        if (!seats)
+            return swNo("apart");
+        if (c.kind !== "stand" && (new Set(seats).size < n || seats.some((q) => this.at.has(`${e}|${q}`) || !swSeat(c, q))))
+            return swNo("taken");
+        const id = this.next("o"), o = { id, customer: who, event: e, tickets: [], key: a.key, made: this.now(), until: this.now() + SHOWS.hold_s, state: "held", total: 0, source: a.source || "front_desk", ask: null, give: null };
+        this.orders.set(id, o);
+        this.keys.set(a.key, id);
+        this.open.push(id);
+        for (const seat of seats) {
+            const j = this.phase(e, c), k = this.next("t"), t = { id: k, event: e, section: x, seat, price: c.phases[j].price, phase: j, owner: who, order: id, digest: "", state: "held" };
+            this.tickets.set(k, t);
+            this.count(t, 1);
+            o.tickets.push(k);
+            o.total += t.price;
         }
-        s.add(id);
+        return { ok: true, id, total: o.total };
+    }
+    book(i) {
+        const o = this.orders.get(i);
+        if (o.state === "booked")
+            return { ok: true };
+        if (o.state !== "held" || o.until <= this.now())
+            return swNo("time_over");
+        o.state = "booked";
+        if (!o.give) {
+            for (const k of o.tickets)
+                this.put(this.tickets.get(k), { state: "sold" });
+            return { ok: true };
+        }
+        const g = this.gives.get(o.give), old = this.orders.get(g.order);
+        g.state = "taken";
+        old.total -= o.total;
+        old.tickets = old.tickets.filter((t) => !g.tickets.includes(t));
+        for (const k of g.tickets) {
+            const t = this.tickets.get(k);
+            this.codes.delete(t.digest);
+            this.put(t, { owner: o.customer, order: i, digest: "", price: Math.floor(o.total / g.tickets.length) });
+        }
         return { ok: true };
-    } if (this.used.has(id)) {
-        this.refused.copy++;
-        return { ok: false, why: "used" };
-    } this.used.set(id, gate); return { ok: true }; }
-    join(gate) { const s = this.own.get(gate) ?? new Set(); let n = 0; for (const id of s)
-        if (!this.used.has(id)) {
-            this.used.set(id, gate);
-            n++;
-        } this.own.delete(gate); this.off.delete(gate); return n; }
-}
-class EvHall {
-    most;
-    in = 0;
-    part = new Map();
-    constructor(most) {
-        this.most = most;
     }
-    lent() { return [...this.part.values()].reduce((n, x) => n + x, 0); }
-    offline(door, n) { const g = Math.max(0, Math.min(n, this.most - this.in - this.lent())); this.part.set(door, g); return g; }
-    enter(door, n = 1) { const p = this.part.get(door); if (p !== undefined) {
-        if (p < n)
-            return false;
-        this.part.set(door, p - n);
-        this.in += n;
-        return true;
-    } if (this.in + this.lent() + n > this.most)
-        return false; this.in += n; return true; }
-    leave(door, n = 1) { this.in = Math.max(0, this.in - n); const p = this.part.get(door); if (p !== undefined)
-        this.part.set(door, p + n); }
-    online(door) { this.part.delete(door); }
-}
-class EvBand {
-    rights;
-    inside = false;
-    constructor(rights) {
-        this.rights = rights;
+    given(k) { return [...this.gives.values()].some((g) => g.state === "open" && g.tickets.includes(k)); }
+    codesOf(i) { const o = this.orders.get(i), codes = {}; if (o.state !== "booked")
+        return swNo("state"); for (const k of o.tickets) {
+        const t = this.tickets.get(k);
+        if (!["sold", "in", "out"].includes(t.state) || this.given(k))
+            continue;
+        this.codes.delete(t.digest);
+        const c = this.doors.code();
+        t.digest = this.doors.digest(c);
+        this.codes.set(t.digest, k);
+        codes[k] = c;
+    } return { ok: true, codes }; }
+    sell(e, x, who, a, by) { if (!this.may(by, "desk"))
+        return swNo("not_allowed"); const r = this.hold(e, x, who, a); if (!r.ok)
+        return r; const b = this.book(r.id); if (!b.ok)
+        return b; return { ok: true, id: r.id, total: r.total, codes: this.codesOf(r.id).codes }; }
+    letGo(i) { const o = this.orders.get(i); if (o.state !== "held")
+        return swNo("state"); this.drop(o); return { ok: true }; }
+    stop(g) { g.state = "over"; for (const o of this.orders.values())
+        if (o.give === g.id && o.state === "held")
+            o.state = "off"; }
+    over(o) { o.state = "off"; o.ask = null; for (const k of o.tickets)
+        this.put(this.tickets.get(k), { state: "gone" }); for (const g of this.gives.values())
+        if (g.order === o.id && g.state === "open")
+            this.stop(g); }
+    went(o) { return o.tickets.some((k) => ["in", "out"].includes(this.tickets.get(k).state)); }
+    backUntil(o) { const v = this.events.get(o.event); return v.back_h === null ? null : v.at - v.back_h * 3600; }
+    cancel(i, who) { const o = this.orders.get(i), u = this.backUntil(o); if (o.state === "held" && who === o.customer)
+        return this.letGo(i); if (o.state !== "booked" || !o.tickets.length || this.went(o))
+        return swNo("state"); if (who === o.customer && !this.may(who, "desk")) {
+        if (u === null || this.now() > u)
+            return swNo("too_late");
     }
-    use(what, t) { const r = this.rights.get(what); if (!r)
-        return evNo("not_bought"); if (t < r.from || t >= r.to)
-        return evNo("time"); if (r.left < 1)
-        return evNo("used"); r.left--; return { ok: true }; }
-    gate(dir, t) { const r = this.rights.get("entry"); if (!r || t < r.from || t >= r.to)
-        return evNo("time"); if ((dir === "in") === this.inside)
-        return evNo(this.inside ? "used" : "not_in"); this.inside = dir === "in"; return { ok: true }; }
+    else if (!this.may(who, "desk"))
+        return swNo("not_allowed"); this.over(o); return { ok: true }; }
+    off(e, by) { if (!this.may(by, "set_up"))
+        return swNo("not_allowed"); const v = this.events.get(e); if (!v || v.stopped)
+        return swNo("state"); v.stopped = true; const l = [...this.orders.values()].filter((o) => o.event === e && ["held", "booked"].includes(o.state)); for (const o of l) {
+        if (o.state === "booked")
+            this.over(o);
+        else if (!o.give)
+            this.drop(o);
+    } return { ok: true, told: new Set(l.map((o) => o.customer)).size }; }
+    moveTo(e, at, by) { if (!this.may(by, "set_up"))
+        return swNo("not_allowed"); const v = this.events.get(e); if (!v || v.stopped || !swWhole(at) || at <= this.now() || at === v.at)
+        return swNo("time"); const was = v.at, who = new Set(); v.at = at; v.moved++; for (const o of this.orders.values())
+        if (o.event === e && o.state === "booked") {
+            o.ask = { was, until: Math.min(at, this.now() + SH_CHOOSE) };
+            who.add(o.customer);
+        } return { ok: true, told: who.size }; }
+    choose(i, who, what) { const o = this.orders.get(i); if (o.customer !== who || o.state !== "booked" || !o.ask || this.now() >= o.ask.until)
+        return swNo("state"); if (what === "money") {
+        if (this.went(o))
+            return swNo("state");
+        this.over(o);
+    }
+    else
+        o.ask = null; return { ok: true }; }
+    give(i, who, tickets, price) { const o = this.orders.get(i), l = [...new Set(tickets)]; if (o.customer !== who || o.state !== "booked" || !l.length || l.some((k) => !o.tickets.includes(k) || this.tickets.get(k).state !== "sold" || this.given(k)) || this.now() >= this.events.get(o.event).at)
+        return swNo("state"); if (!swWhole(price) || price > l.reduce((n, k) => n + this.tickets.get(k).price, 0))
+        return swNo("too_much"); const code = this.doors.code(), id = this.next("g"); this.gives.set(id, { id, order: i, event: o.event, tickets: l, price, digest: this.doors.digest(code), state: "open", taker: null }); return { ok: true, id, code }; }
+    ungive(g, who) { const x = this.gives.get(g); if (!x || this.orders.get(x.order).customer !== who || x.state !== "open")
+        return swNo("state"); this.stop(x); return { ok: true }; }
+    link(code) { const d = this.doors.digest(code); return [...this.gives.values()].find((g) => g.digest === d && g.state === "open") ?? null; }
+    take(code, who, a) { this.sweep(); const had = this.keys.get(a.key); if (had)
+        return { ok: true, id: had, total: this.orders.get(had).total }; const g = this.link(code); if (!g || g.taker || this.orders.get(g.order).customer === who)
+        return swNo("state"); const v = this.events.get(g.event); if (v.stopped || this.now() >= v.at)
+        return swNo("no_event"); if (v.adult && !a.adult)
+        return swNo("adult"); if ((this.mine.get(`${v.tour}|${who}`) ?? 0) + g.tickets.length > v.limit)
+        return swNo("limit"); const id = this.next("o"); this.orders.set(id, { id, customer: who, event: g.event, tickets: [...g.tickets], key: a.key, made: this.now(), until: this.now() + SHOWS.hold_s, state: "held", total: g.price, source: "own_link", ask: null, give: g.id }); this.keys.set(a.key, id); this.open.push(id); g.taker = id; return { ok: true, id, total: g.price }; }
+    digest(code) { return this.doors.digest(code); }
+    scan(digest, e, by, way = "in", gate = 0) { if (!this.may(by, "see"))
+        return swNo("not_allowed"); const k = this.codes.get(digest); if (!k)
+        return swNo("not_valid"); const t = this.tickets.get(k), H = this.house; if (t.event !== e)
+        return swNo("elsewhere"); if (this.given(k))
+        return swNo("given"); if (way === "out") {
+        if (t.state !== "in")
+            return swNo("not_in");
+        this.put(t, { state: "out" });
+        return { ok: true, ticket: k };
+    } const h = swHome(k, H.gates); if (h !== gate && (H.off.includes(gate) || H.off.includes(h)))
+        return { ok: false, why: "other_gate", go: h }; if (t.state !== "sold" && t.state !== "out")
+        return swNo("used"); this.put(t, { state: "in" }); return { ok: true, ticket: k }; }
+    gates(n, by) { if (!this.may(by, "set_up"))
+        return swNo("not_allowed"); if (!swWhole(n, 1) || n > 200)
+        return swNo("not_whole"); this.house.gates = n; this.house.off = this.house.off.filter((x) => x < n); return { ok: true }; }
+    gateNet(gate, on, by) { const H = this.house; if (!this.may(by, "desk"))
+        return swNo("not_allowed"); if (!swWhole(gate) || gate >= H.gates)
+        return swNo("not_whole"); H.off = [...new Set([...H.off.filter((x) => x !== gate), ...(on ? [] : [gate])])].sort((a, b) => a - b); return { ok: true }; }
+    most(n, by) { if (!this.may(by, "set_up"))
+        return swNo("not_allowed"); if (!swWhole(n, 1) || n < this.house.in)
+        return swNo("not_whole"); this.house.most = n; return { ok: true }; }
+    peopleIn(n, by) { const H = this.house; if (!this.may(by, "see"))
+        return swNo("not_allowed"); if (!Number.isSafeInteger(n) || !n || H.in + n < 0)
+        return swNo("not_whole"); if (n > 0 && H.in + n > H.most)
+        return swNo("full"); H.in += n; return { ok: true }; }
 }
-function evSplit(price, x) { const pays = Math.max(0, price - bkShare(price, x.member_bp ?? 0) - (x.code ?? 0)), tax = pays - Math.round((pays * 10000) / (10000 + x.tax_bp)), commission = x.found && pays ? Math.min(pays, bkShare(pays, SHOWS.commission.event_bps) + x.ticket_fee) : 0; return { pays, tax, commission, organiser: pays - commission }; }
 
 // ---- ts/src/eventcare.js
 
@@ -77579,37 +77559,37 @@ ${people.length ? `<h3>${e(t("lu_let"))}</h3><div class="acl-form">${this.h.sele
 const SHOWDESK_PAGES = ["bk_events", "bk_gates", "bk_films", "bk_showmoney"];
 const svEsc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), svInt = (s) => (/^\d{1,7}$/.test((s ?? "").trim()) ? Number(s) : NaN), svTime = (s) => { const m = /^(\d{1,2}):(\d\d)$/.exec((s ?? "").trim()); return m && Number(m[1]) <= 24 && Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
 const SV_CROWD = { calm: "sh_c_calm", busy: "sh_c_busy", danger: "sh_c_danger" };
+const SV_WHY = { name: "bo_why_name", time: "bo_why_time", sections: "bo_why_number", not_whole: "bo_why_number", full: "bo_why_full", limit: "sh_limit", taken: "bo_why_full", apart: "bo_why_full", no_event: "bo_why_past", state: "bo_why_already", used: "sh_used", not_valid: "sh_not_valid", elsewhere: "sh_not_valid", given: "sh_not_valid", too_late: "bo_why_past" };
 const svSame = (a, b) => a.toLowerCase() === b.toLowerCase();
 class ShowPages {
     v;
     E;
-    codes = new Map();
-    hall = new EvHall(0);
-    gates;
     screens = [];
     films = [];
     plan = null;
     g = new Map();
-    why = new Map();
+    why = new Map(); /** Let in at a gate while it had no network. */
+    alone = new Map();
     told = [];
     warn = [];
     n = 0;
     constructor(v) {
         this.v = v;
-        this.E = new LiveEvents(() => v.now, { code: () => `E${String(1000 + ++this.n)}`, digest: (s) => `#${s}` });
-        this.gates = new EvGates(3, (id) => !!this.E.byCode(id));
+        this.E = v.houseDesk?.S ?? new LiveShows(v.line.people, () => v.now, { code: () => `E${String(1000 + ++this.n)}`, digest: (s) => `#${s}` });
+        if (!v.houseDesk)
+            this.E.house.gates = 3;
     }
     t = (k, x) => this.v.t(k, x);
     money(n) { return this.v.money(n, this.v.cur()); }
     bad(word) { this.v.note = { ok: false, text: this.t(word) }; return true; }
     lines(l) { return `<ul class="rows">${l.map((x) => `<li><span><span><strong data-names="off">${svEsc(x.name)}</strong><br><span class="note">${svEsc(x.note)}</span></span></span>${x.end ? `<span class="acl-acts">${x.end}</span>` : ""}</li>`).join("")}</ul>`; }
     news() { return `${this.warn.map((x) => noticeHtml(this.t, { level: "warning", text: x })).join("")}${this.told.length ? noticeHtml(this.t, { level: "info", text: this.told.join(" ") }) : ""}`; }
+    say(r, word) { if (r.ok)
+        return this.v.said({ ok: true }, word); if (r.why === "not_allowed")
+        return this.v.said({ ok: false, why: "not_allowed" }); this.bad(SV_WHY[r.why ?? ""] ?? "sd_why_state"); return false; }
+    drawn(P) { return JSON.parse(llPublic(P).book); }
+    plan_of(e) { return this.v.layouts.of("event", e.id)?.plan ?? (e.plan ? PlacePlan.from(JSON.stringify(e.plan)) : undefined); }
     list() { return [...this.E.events.values()].sort((a, b) => a.at - b.at); }
-    now1(s, e) { const n = this.E.taken(e, s.id); let sum = 0; for (const p of s.phases) {
-        sum += p.n;
-        if (!p.n || n < sum)
-            return p.price;
-    } return s.phases.at(-1).price; }
     mine() { return this.v.planner.mine.map((m) => ({ name: m.name, plan: PlacePlan.from(m.book, undefined, (n) => this.t("pp_table_n", { name: this.v.digits(n) })) })).filter((m) => m.plan.ok && !m.plan.priv && !llBuilt(m.plan)); }
     chosen(key) { return this.mine()[Number(this.v.f[key] || "-1")] ?? null; }
     pic(P) { return P ? `<div class="ln-pic wide">${pdMini(P, { t: this.t, esc: svEsc, num: (n) => this.v.digits(n) })}</div>` : ""; }
@@ -77627,13 +77607,26 @@ class ShowPages {
     draw(page) { return this.v.top(page) + this.news() + (page === "bk_events" ? this.eventsPage() : page === "bk_gates" ? this.gatesPage() : page === "bk_films" ? this.filmsPage() : this.moneyPage()); }
     sampleBtn(have) { return this.v.sampleOn || have ? "" : this.v.acts(this.v.btn("sample", "so_load_sample")); }
     eventsPage() {
-        const v = this.v, l = this.list(), cards = l.map((e) => { const all = e.sections.reduce((n, s) => n + this.E.size(s), 0), sold = e.sections.reduce((n, s) => n + this.E.taken(e.id, s.id), 0); return `<h2 data-names="off">${svEsc(e.name)}</h2><p class="note">${svEsc(`${v.when(e.at)} · ${e.stopped ? this.t("bo_s_cancelled") : this.t("sh_sold", { n: sold, all })}`)}</p>${v.table(["bd_col_section", "of_price"], e.sections.map((s) => [svEsc(`${s.id}${s.kind === "stand" && !svSame(s.id, this.t("sh_stand")) ? ` · ${this.t("sh_stand")}` : s.kind === "chair" ? ` · ${this.t("ln_for_chair")}` : ""} · ${this.t("bo_left_n", { n: this.E.free(e.id, s.id) })}`), svEsc(this.money(this.now1(s, e.id)))]), [1])}${this.pic(v.layouts.of("event", e.id)?.plan)}`; }).join("");
+        const v = this.v, l = this.list(), cards = l.map((e) => { const all = e.sections.reduce((n, s) => n + swSize(s), 0), sold = e.sections.reduce((n, s) => n + this.E.taken(e.id, s.id), 0); return `<h2 data-names="off">${svEsc(e.name)}</h2><p class="note">${svEsc(`${v.when(e.at)} · ${e.stopped ? this.t("bo_s_cancelled") : this.t("sh_sold", { n: sold, all })}`)}</p>${v.table(["bd_col_section", "of_price"], e.sections.map((s) => [svEsc(`${s.id}${s.kind === "stand" && !svSame(s.id, this.t("sh_stand")) ? ` · ${this.t("sh_stand")}` : s.kind === "chair" ? ` · ${this.t("ln_for_chair")}` : ""} · ${this.t("bo_left_n", { n: this.E.free(e.id, s.id) })}`), svEsc(this.money(this.E.price(e.id, s.id, 1)))]), [1])}${this.pic(this.plan_of(e))}`; }).join("");
         const reason = v.sel("sw", ["off", "new", ...(this.mine().length ? ["layout"] : [])]), own = this.chosen("sy"), on = l.filter((e) => !e.stopped), change = on.length ? v.section(this.t("sh_change"), `<div class="acl-form">${v.select("se", "sc_col_event", on.map((e) => [e.id, e.name]))}${v.select("sw", "acl_f_reason", [["off", this.t("sh_off")], ["new", this.t("sh_new")], ...(this.mine().length ? [["layout", this.t("pp_u_another")]] : [])])}${reason === "new" ? v.field("sd", "acl_f_date", v.day) : reason === "layout" ? v.select("sk2", "pp_u_layout", this.mine().map((m, i) => [String(i), m.name])) : ""}</div>${v.acts(v.btn("svchange", reason === "layout" ? "acl_save" : "sh_tell", "primary"))}`, "") : "";
-        return `${cards || v.none()}${v.section(this.t("sh_add"), `<div class="acl-form">${v.field("sn", "crl_f_name", "Harbour Concert")}${v.field("sa", "acl_f_date", v.day)}${v.field("sb", "dr_f_time", "19:30")}${v.num("sl", "sh_limit", "4")}${this.lay("sy", "sh_layout_own")}</div>${this.mine().length ? "" : `<p class="note">${svEsc(this.t("pp_u_first"))}</p>`}${own ? `${this.pic(own.plan)}<p class="note">${svEsc(`${this.t("vt_places")}: ${v.digits(own.plan.totals().places)}`)}</p>${v.acts(v.btn("svadd:secs", "sh_add", "primary"))}` : `<p class="note">${svEsc(this.t("sh_rows_how"))}</p>${this.gridHtml("secs", "sh_add")}`}${this.sampleBtn(!!l.length)}`)}${change}`;
+        return `${this.owed()}${cards || v.none()}${this.counter(on)}${v.section(this.t("sh_add"), `<div class="acl-form">${v.field("sn", "crl_f_name", "Harbour Concert")}${v.field("sa", "acl_f_date", v.day)}${v.field("sb", "dr_f_time", "19:30")}${v.num("sl", "sh_limit", "4")}${this.lay("sy", "sh_layout_own")}</div>${this.mine().length ? "" : `<p class="note">${svEsc(this.t("pp_u_first"))}</p>`}${own ? `${this.pic(own.plan)}<p class="note">${svEsc(`${this.t("vt_places")}: ${v.digits(own.plan.totals().places)}`)}</p>${v.acts(v.btn("svadd:secs", "sh_add", "primary"))}` : `<p class="note">${svEsc(this.t("sh_rows_how"))}</p>${this.gridHtml("secs", "sh_add")}`}${this.sampleBtn(!!l.length)}`)}${change}`;
     }
+    counter(on) {
+        const v = this.v;
+        if (!on.length)
+            return "";
+        const e = this.at_sale(on), find = (v.f["oq"] ?? "").trim().toLowerCase(), l = [...this.E.orders.values()].filter((o) => o.event === e.id && o.state === "booked" && o.tickets.length && (!find || o.customer.toLowerCase().includes(find))).reverse(), row = (o) => ({ name: o.customer, note: `${this.places(o)} · ${this.money(o.total)}`, end: v.btn(`svoff:${o.id}`, "bo_cancel_booking") });
+        return v.section(this.t("ln_tickets"), `<div class="acl-form">${v.select("oe", "sc_col_event", on.map((x) => [x.id, x.name]))}${v.select("os", "bd_col_section", e.sections.map((s) => [s.id, `${s.id} · ${this.money(this.E.price(e.id, s.id, 1))}`]))}${v.num("on", "ln_tickets", "2")}${v.field("ow", "of_customer", this.t("of_sample_customer_1"))}</div>${v.acts(v.btn("svcost", "cb_see_price"), v.btn("svsell", "bo_got_cash", "primary"))}${l.length || find ? `<div class="acl-form">${v.field("oq", "of_customer", this.t("of_sample_customer_2"))}</div>${v.acts(v.btn("go", "bo_show"))}${l.length ? this.lines(l.slice(0, 20).map(row)) : v.none()}` : ""}`);
+    }
+    places(o) { const n = new Map(); for (const k of o.tickets) {
+        const t = this.E.tickets.get(k), w = t.seat || t.section;
+        n.set(w, (n.get(w) ?? 0) + 1);
+    } return [...n].map(([w, x]) => (x > 1 ? `${this.v.digits(x)} × ${w}` : w)).join(", "); }
+    at_sale(on) { const i = this.v.sel("oe", on.map((x) => x.id)); return on.find((x) => x.id === i) ?? on[0]; }
+    owed() { const v = this.v, d = v.houseDesk, l = d ? [...d.money.values()].filter((x) => x.way === "cash" && x.owed > 0) : []; return l.length ? v.section(this.t("cr_owed"), this.lines(l.map((x) => ({ name: this.E.orders.get(x.id)?.customer ?? "", note: this.money(x.owed), end: v.btn(`svpayback:${x.id}`, "bo_give_back") })))) : ""; }
     gatesPage() {
-        const v = this.v, G = this.gates, doors = Array.from({ length: G.gates }, (_, i) => i), hall = this.hall.most ? `<p class="acl-big">${svEsc(this.t("sh_inside", { n: this.hall.in, most: this.hall.most }))}</p><div class="acl-form">${v.num("hg", "sh_group", "4")}</div>${v.acts(v.btn("svin", "pa_let_in", "primary"), v.btn("svout", "sh_let_out"))}` : "";
-        return `${hall}<div class="acl-form">${v.num("hm", "sh_most", "1200")}</div>${v.acts(v.btn("svmost", "acl_save", this.hall.most ? "secondary" : "primary"))}${this.lines(doors.map((d) => ({ name: this.t("sh_gate", { n: d + 1 }), note: this.t(G.off.has(d) ? "cc_status_offline" : "cc_status_online"), end: v.btn(`svnet:${d}`, G.off.has(d) ? "sh_turn_on" : "sh_turn_off") })))}${v.section(this.t("ln_tickets"), `<div class="acl-form">${v.select("gg", "sh_at_gate", doors.map((d) => [String(d), this.t("sh_gate", { n: d + 1 })]))}${v.field("gc", "bo_ticket_code", "E1001")}</div>${v.acts(v.btn("svscan", "of_col_check", "primary"))}`)}${v.section(this.t("sh_crowd"), `<div class="acl-form">${v.num("cp", "sh_waiting", "300")}${v.num("cm", "sh_m2", "100")}${v.num("ci", "sh_come", "60")}${v.num("co", "sh_go", "40")}${v.num("cs", "sh_staff", "6")}</div>${v.acts(v.btn("svcrowd", "of_col_check", "primary"))}`)}`;
+        const v = this.v, H = this.E.house, on = this.list().filter((e) => !e.stopped && e.at + e.minutes * 60 > v.now - 86400), doors = Array.from({ length: H.gates }, (_, i) => i), hall = H.most ? `<p class="acl-big">${svEsc(this.t("sh_inside", { n: H.in, most: H.most }))}</p><div class="acl-form">${v.num("hg", "sh_group", "4")}</div>${v.acts(v.btn("svin", "pa_let_in", "primary"), v.btn("svout", "sh_let_out"))}` : "";
+        return `${hall}<div class="acl-form">${v.num("hm", "sh_most", "1200")}</div>${v.acts(v.btn("svmost", "acl_save", H.most ? "secondary" : "primary"))}${this.lines(doors.map((d) => ({ name: this.t("sh_gate", { n: d + 1 }), note: this.t(H.off.includes(d) ? "cc_status_offline" : "cc_status_online"), end: v.btn(`svnet:${d}`, H.off.includes(d) ? "sh_turn_on" : "sh_turn_off") })))}${v.section(this.t("ln_tickets"), `<div class="acl-form">${on.length > 1 ? v.select("ge", "sc_col_event", on.map((e) => [e.id, `${e.name} · ${v.when(e.at)}`])) : ""}${v.select("gg", "sh_at_gate", doors.map((d) => [String(d), this.t("sh_gate", { n: d + 1 })]))}${v.field("gc", "bo_ticket_code", "E1001")}</div>${v.acts(v.btn("svscan", "of_col_check", "primary"))}`)}${v.section(this.t("sh_crowd"), `<div class="acl-form">${v.num("cp", "sh_waiting", "300")}${v.num("cm", "sh_m2", "100")}${v.num("ci", "sh_come", "60")}${v.num("co", "sh_go", "40")}${v.num("cs", "sh_staff", "6")}</div>${v.acts(v.btn("svcrowd", "of_col_check", "primary"))}`)}`;
     }
     filmsPage() {
         const v = this.v, P = this.plan, day = Number(v.sel("pd", ["0", "1", "2", "3", "4", "5", "6"])), hm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, today = P ? P.shows.filter((s) => s.day === day).sort((a, b) => a.at - b.at || (a.screen < b.screen ? -1 : 1)) : [];
@@ -77711,10 +77704,11 @@ class ShowPages {
                 this.bad("bo_why_number");
                 return;
             }
-            const id = `ev${++this.n}`;
-            this.E.add({ id, name, at: bkAt(d, m, v.zone()), limit: lim, sections: secs });
+            const r = this.E.addEvent({ name, at: bkAt(d, m, v.zone()), limit: lim, sections: secs, ...(own ? { plan: this.drawn(own.plan) } : {}) }, v.who);
+            if (!this.say(r))
+                return;
             if (own)
-                v.layouts.use("event", id, own.name, own.plan, v.who);
+                v.layouts.use("event", r.id, own.name, own.plan, v.who);
             for (const x of ["sn", "sa", "sb", "sl", "sy"])
                 delete f[x];
         }
@@ -77770,7 +77764,11 @@ class ShowPages {
             const secs = this.blocks(v.layouts.next("event", e.id, c.plan));
             if (secs.some((s) => s.phases[0].price < 1))
                 return this.bad("pp_u_price");
-            const r = this.E.relay(e.id, secs);
+            const next = v.layouts.next("event", e.id, c.plan), r = this.E.layout(e.id, secs, v.who, this.drawn(next));
+            if (!r.ok && r.why !== "lose") {
+                this.say(r);
+                return true;
+            }
             if (!r.ok) {
                 v.note = { ok: false, text: this.t("pp_u_lose", { who: r.lose.slice(0, 5).map((i) => this.E.tickets.get(i).seat || this.E.tickets.get(i).section).join(", ") + (r.lose.length > 5 ? " …" : "") }) };
                 return true;
@@ -77787,18 +77785,13 @@ class ShowPages {
                 v.said({ ok: false, why: "not_allowed" });
                 return true;
             }
-            const e = this.E.events.get(v.sel("se", this.list().filter((y) => !y.stopped).map((y) => y.id))), off = v.sel("sw", ["off", "new"]) === "off", l = [...this.E.tickets.values()].filter((t) => t.event === e.id && ["sold", "in", "out"].includes(t.state)), d = (f["sd"] ?? "").trim();
+            const e = this.E.events.get(v.sel("se", this.list().filter((y) => !y.stopped).map((y) => y.id))), off = v.sel("sw", ["off", "new"]) === "off", owed = [...this.E.orders.values()].filter((o) => o.event === e.id && o.state === "booked").reduce((n, o) => n + o.total, 0), d = (f["sd"] ?? "").trim();
             if (!off && (!/^\d{4}-\d\d-\d\d$/.test(d) || Number.isNaN(Date.parse(d)) || Date.parse(d) / 1000 <= v.now))
                 return this.bad("bo_why_time");
-            const r = evChanged(SHOWS.event.ends, off ? "money_back" : "new_day", 0, l.map((t) => ({ id: t.id, who: t.owner, paid: t.paid, lang: "" }))), owed = [...r.tell.values()].reduce((n, y) => n + y.owed, 0);
-            if (off) {
-                e.stopped = true;
-                this.E.back(l.map((t) => t.id));
-            }
-            else
-                e.at = bkAt(d, svTime(v.hm(e.at)), v.zone());
-            v.said({ ok: true });
-            this.told = [`${this.t("sh_told", { n: r.tell.size })}.`, ...(owed ? [`${this.t("sh_told_back", { amount: this.money(owed) })}.`] : [])];
+            const r = off ? this.E.off(e.id, v.who) : this.E.moveTo(e.id, bkAt(d, svTime(v.hm(e.at)), v.zone()), v.who);
+            if (!this.say(r))
+                return true;
+            this.told = [`${this.t("sh_told", { n: r.told })}.`, ...(off && owed ? [`${this.t("sh_told_back", { amount: this.money(owed) })}.`] : [])];
             delete f["sd"];
             return true;
         }
@@ -77808,44 +77801,81 @@ class ShowPages {
                 v.said({ ok: false, why: "not_allowed" });
                 return true;
             }
-            if (!(n > 0) || n < this.hall.in)
+            if (!(n > 0))
                 return this.bad("bo_why_number");
-            this.hall.most = n;
-            delete f["hm"];
-            v.said({ ok: true });
+            if (this.say(this.E.most(n, v.who)))
+                delete f["hm"];
             return true;
         }
         if (k === "svin" || k === "svout") {
             const n = (f["hg"] ?? "").trim() ? svInt(f["hg"]) : 1;
             if (!(n > 0))
                 return this.bad("bo_why_number");
-            if (k === "svout") {
-                if (n > this.hall.in)
-                    return this.bad("bo_why_number");
-                this.hall.leave("1", n);
-            }
-            else if (!this.hall.enter("1", n))
-                return this.bad("sh_too_many");
+            const r = this.E.peopleIn(k === "svin" ? n : -n, v.who);
+            if (!r.ok)
+                return this.bad(r.why === "full" ? "sh_too_many" : "bo_why_number");
             delete f["hg"];
             return true;
         }
         if (k === "svnet") {
             const d = Number(x[0]);
-            if (this.gates.off.has(d))
-                this.told = [this.t("sh_joined", { n: this.gates.join(d) })];
+            const off = this.E.house.off.includes(d);
+            if (!this.E.gateNet(d, off, v.who).ok) {
+                v.said({ ok: false, why: "not_allowed" });
+                return true;
+            }
+            if (off) {
+                this.told = [this.t("sh_joined", { n: this.alone.get(d) ?? 0 })];
+                this.alone.delete(d);
+            }
             else
-                this.gates.off.add(d);
+                this.alone.set(d, 0);
             return true;
         }
         if (k === "svscan") {
-            const c = (f["gc"] ?? "").trim().toUpperCase(), g = Number(v.sel("gg", Array.from({ length: this.gates.gates }, (_, i) => String(i))));
+            const c = (f["gc"] ?? "").trim().toUpperCase(), g = Number(v.sel("gg", Array.from({ length: this.E.house.gates }, (_, i) => String(i)))), on = this.list().filter((e) => !e.stopped && e.at + e.minutes * 60 > v.now - 86400).map((e) => e.id);
             if (!c)
                 return this.bad("bo_why_name");
-            const r = this.gates.scan(g, c);
+            const r = this.E.scan(this.E.digest(c), on.length > 1 ? v.sel("ge", on) : on[0] ?? "", v.who, "in", g);
             if (!r.ok)
-                return r.why === "other_gate" ? ((this.warn = [this.t("sh_other_gate", { n: r.go + 1 })]), true) : this.bad(r.why === "used" ? "sh_used" : "sh_not_valid");
+                return r.why === "other_gate" ? ((this.warn = [this.t("sh_other_gate", { n: r.go + 1 })]), true) : (this.say(r), true);
+            if (this.alone.has(g))
+                this.alone.set(g, this.alone.get(g) + 1);
             v.note = { ok: true, text: this.t("sh_let_them") };
             delete f["gc"];
+            return true;
+        }
+        if (k === "svcost" || k === "svsell") {
+            const on = this.list().filter((e) => !e.stopped);
+            if (!on.length)
+                return this.bad("bo_why_past");
+            const e = this.at_sale(on), s = e.sections.find((y) => y.id === v.sel("os", e.sections.map((z) => z.id))), n = (f["on"] ?? "").trim() ? svInt(f["on"]) : 1, who = (f["ow"] ?? "").trim();
+            if (!(n > 0))
+                return this.bad("bo_why_number");
+            if (n > this.E.free(e.id, s.id))
+                return this.bad("bo_why_full");
+            if (k === "svcost") {
+                this.told = [`${this.t("bo_total")}: ${this.money(this.E.price(e.id, s.id, n))}`];
+                return true;
+            }
+            if (!who)
+                return this.bad("bo_why_name");
+            const r = this.E.sell(e.id, s.id, who, { n, key: this.E.next("k"), needs_chair: true, adult: true, source: "front_desk" }, v.who);
+            if (this.say(r, "bo_ok_booked")) {
+                this.told = [`${this.t("bo_total")}: ${this.money(r.total)}.`, ...Object.entries(r.codes).map(([i, c]) => `${this.E.tickets.get(i).seat || s.id}: ${c}.`)];
+                delete f["on"];
+                delete f["ow"];
+            }
+            return true;
+        }
+        if (k === "svoff") {
+            const o = this.E.orders.get(x[0]);
+            if (o && this.say(this.E.cancel(o.id, v.who), "bo_ok_cancelled") && !v.houseDesk && o.total)
+                this.told = [this.t("sh_told_back", { amount: this.money(o.total) })];
+            return true;
+        }
+        if (k === "svpayback") {
+            this.say(v.houseDesk.cashBack(x[0]));
             return true;
         }
         if (k === "svcrowd") {
@@ -77890,14 +77920,12 @@ class ShowPages {
         return false; const [, g, ...r] = k.split(":"); this.grid(g).input(r.join(":"), value); return true; }
     sample(d, z) {
         const u = this.v.unit(), rows = (id, n, seats) => Array.from({ length: n }, (_, i) => ({ id: `${id}${i + 1}-`, seats }));
-        this.E.add({ id: "s1", name: "Harbour Concert", at: Math.max(this.v.now + 3600, bkAt(d, 1170, z)), limit: 4, sections: [{ id: "A", level: 1, kind: "seat", side: "any", rows: rows("A", 10, 20), room: 0, phases: [{ n: 50, price: 25 * u }, { n: 0, price: 32 * u }] }, { id: "B", level: 2, kind: "stand", side: "any", rows: [], room: 400, phases: [{ n: 0, price: 18 * u }] }] });
+        const by = this.E.people.find((p) => p.role === "owner").id, e = this.E.addEvent({ name: "Harbour Concert", at: Math.max(this.v.now + 3600, bkAt(d, 1170, z)), limit: 4, sections: [{ id: "A", level: 1, kind: "seat", side: "any", rows: rows("A", 10, 20), room: 0, phases: [{ n: 50, price: 25 * u }, { n: 0, price: 32 * u }] }, { id: "B", level: 2, kind: "stand", side: "any", rows: [], room: 400, phases: [{ n: 0, price: 18 * u }] }] }, by).id;
         for (let i = 0; i < 24; i++) {
-            const s = i % 3 ? "B" : "A", r = this.E.hold("s1", s, `g${i}`, { n: 2, key: `g${i}` });
-            this.E.paid(`g${i}`, r.total);
+            const s = i % 3 ? "B" : "A", n = i % 9 + 1;
+            this.E.sell(e, s, `${this.t(`of_sample_customer_${(i % 3) + 1}`)} ${n}`, { n: 2, key: `g${i}` }, by);
         }
-        this.hall = new EvHall(600);
-        this.hall.in = 212;
-        this.gates.off.add(2);
+        this.E.house = { most: 600, in: 212, gates: 3, off: [2] };
         this.screens = [{ id: "1", site: "1", seats: 180, open: 600, close: 1410 }, { id: "2", site: "1", seats: 90, open: 660, close: 1410 }];
         this.films = [{ id: "The Paper River", min: 104, shows: 30, seats: 0 }, { id: "The Ninth Mask", min: 118, shows: 28, seats: 100 }];
         this.plan = ciPlan(this.screens, this.films, 7, 4);
@@ -78586,7 +78614,7 @@ class BookView {
         this.make();
     }
     real() { const d = this.c.desk; if (!d)
-        return; this.now = d.now(); this.who = d.who; this.people = [...d.people]; d.cloud.book.by = d.who; d.line?.who(d.who); d.cars?.who(d.who); d.cabs?.who(d.who); }
+        return; this.now = d.now(); this.who = d.who; this.people = [...d.people]; d.cloud.book.by = d.who; d.line?.who(d.who); d.cars?.who(d.who); d.cabs?.who(d.who); d.shows?.who(d.who); }
     wk;
     make() {
         this.wk = new WorkPages({ t: (k, v) => this.t(k, v), e: boEsc, f: () => this.f, who: () => this.who, money: (n, c) => this.c.money(n, c), minor: (s) => this.c.minor(s, this.cur()), cur: () => this.cur(), day: (t) => this.when(t), today: () => this.c.today, month: (m) => new Intl.DateTimeFormat(this.c.locale(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${m}-15T00:00:00Z`)),
@@ -78921,12 +78949,13 @@ class BookView {
             return;
         const no = (c, why) => { this.said({ ok: false, why: why === "changed" ? "other" : why }); d.refused?.(c, why); }, one = (app, e) => new DeskRecords(app, e, d.cloud.book, { refused: no, ...d.box?.(app) });
         this.recs = call ? [one("hotel", this.H), one("homes", this.L), one("boats", this.boats)] : [];
-        const own = [d.line, d.cars, d.cabs].filter((x) => !!x);
+        const own = [d.line, d.cars, d.cabs, d.shows].filter((x) => !!x);
         for (const x of own)
             x.heard = no;
         d.cloud.beside = [...this.recs.map((r) => ({ send: () => r.send(call) })), ...own.map((x) => ({ send: () => x.flush() }))];
     }
-    get besideWaits() { return this.recs.reduce((n, r) => n + r.waits, (this.c.desk?.line?.waits ?? 0) + (this.c.desk?.cars?.waits ?? 0) + (this.c.desk?.cabs?.waits ?? 0)); }
+    get besideWaits() { return this.recs.reduce((n, r) => n + r.waits, (this.c.desk?.line?.waits ?? 0) + (this.c.desk?.cars?.waits ?? 0) + (this.c.desk?.cabs?.waits ?? 0) + (this.c.desk?.shows?.waits ?? 0)); }
+    get houseDesk() { return this.c.desk?.shows ?? null; }
     get cabDesk() { return this.c.desk?.cabs ?? null; }
     get carDesk() { return this.c.desk?.cars ?? null; }
     get lineRail() { return this.c.desk?.line?.R ?? null; }
