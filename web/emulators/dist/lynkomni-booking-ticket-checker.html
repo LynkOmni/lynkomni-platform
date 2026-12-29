@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5nyWXQPMJiljdZi7kR3uHbSSUuU7/o0w/cER+YOhMSM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-da7zkJSzn7iHq70MzdJhuUCFevkqOV7pcvHOUTG0qGo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Ticket Checker</title>
 <meta name="description" content="Interactive emulator of the phone at the door with LynkBooking: sign in with your own PIN, scan a ticket or type its code, and see at once whether to let the guests in. A ticket lets in once, and it works with no internet.">
@@ -10834,6 +10834,11 @@ class LiveLine {
     setFares(route, from, upto, by) { const r = this.routes.get(route); if (!this.may(by, "set_up"))
         return lnNo("not_allowed"); if (!r || !this.fareOk(r.stops.length, upto) || from < this.now())
         return lnNo("fare"); r.fares = [...r.fares.filter((f) => f.from !== from), { from, upto: [...upto] }].sort((a, b) => a.from - b.from); return { ok: true }; }
+    setJoined(route, on, by) { const r = this.routes.get(route); if (!this.may(by, "set_up"))
+        return lnNo("not_allowed"); if (!r)
+        return lnNo("no_route"); r.rules = { ...r.rules, joined: on }; return { ok: true }; }
+    goes(order) { const o = this.orders.get(order); if (!o?.waits)
+        return lnNo("state"); o.waits = false; return o.state === "held" && this.paidIn(o) >= o.total ? { ok: true, codes: this.confirm(o) } : lnNo("hold_over"); }
     setPass(route, trips, pays, by) { const r = this.routes.get(route); if (!this.may(by, "set_up"))
         return lnNo("not_allowed"); if (!r)
         return lnNo("no_route"); if (trips !== 0 && (!lnWhole(trips, 2) || trips > 100 || !lnWhole(pays, 1) || pays >= trips))
@@ -10868,7 +10873,7 @@ class LiveLine {
             return lnNo("not_allowed");
         if (!r || !this.vehicles.has(x.vehicle))
             return lnNo("no_route");
-        const start = bkAt(x.date, x.minute, r.stops[0].zone), id = this.id("tr"), t = { id, route: r.id, vehicle: x.vehicle, driver: x.driver, start, state: "planned", closed: new Set(), late_s: 0, left: new Map() };
+        const start = bkAt(x.date, x.minute, r.stops[0].zone), id = this.id("tr"), t = { id, route: r.id, vehicle: x.vehicle, driver: x.driver, start, state: "planned", closed: new Set(), late_s: 0, left: new Map(), ...(x.number?.trim() ? { number: x.number.trim().slice(0, 8) } : {}) };
         const end = start + r.stops.at(-1).min * 60;
         for (const o of this.trips.values())
             if (o.vehicle === x.vehicle && o.state === "planned" && o.start < end && this.end(o) > start)
@@ -10879,12 +10884,25 @@ class LiveLine {
         this.on.set(id, new Map());
         return { ok: true, id };
     }
+    parts(trip) { const t = this.trips.get(trip), mine = this.route(t), out = []; if (t.number)
+        for (const o of this.trips.values()) {
+            const r = this.route(o);
+            if (o.id === trip || o.number !== t.number || o.start !== t.start || o.state !== "planned" || r.company !== mine.company)
+                continue;
+            let n = 0;
+            while (r.stops[n] && r.stops[n].name === mine.stops[n]?.name)
+                n++;
+            if (n)
+                out.push({ trip: o.id, stop: n - 1 });
+        } return out; }
     route(trip) { return this.routes.get(trip.route); }
     end(t) { return t.start + this.route(t).stops.at(-1).min * 60; }
     at(trip, stop, real = false) { const t = this.trips.get(trip); return t.start + this.route(t).stops[stop].min * 60 + (real ? t.late_s : 0); }
-    wheel(driver, date, more, but = "") { let m = 0; for (const t of [...this.trips.values(), ...(more ? [more] : [])])
-        if (t.driver === driver && t.id !== but && t.state === "planned" && bkDate(t.start, this.route(t).stops[0].zone) === date)
-            m += this.route(t).stops.at(-1).min; return m; }
+    wheel(driver, date, more, but = "") { const seen = new Map(); /* the parts of one train are driven once */ /* the parts of one train are driven once */ for (const t of [...this.trips.values(), ...(more ? [more] : [])])
+        if (t.driver === driver && t.id !== but && t.state === "planned" && bkDate(t.start, this.route(t).stops[0].zone) === date) {
+            const k = t.number ? `${t.number}|${t.start}` : t.id;
+            seen.set(k, Math.max(seen.get(k) ?? 0, this.route(t).stops.at(-1).min));
+        } return [...seen.values()].reduce((n, x) => n + x, 0); }
     live(t) { return t.state === "live" || t.state === "boarded"; }
     onSeat(trip, seat) { return this.on.get(trip)?.get(seat) ?? []; }
     seatFree(trip, seat, from, to, but = new Set()) { return this.onSeat(trip, seat).every((x) => but.has(x.id) || x.to <= from || x.from >= to); }
@@ -11044,7 +11062,7 @@ class LiveLine {
             this.settle(o);
             return lnNo("hold_over", { owed_back: o.owed_back });
         }
-        if (o.state === "held" && this.paidIn(o) >= o.total) {
+        if (o.state === "held" && !o.waits && this.paidIn(o) >= o.total) {
             const codes = this.confirm(o);
             this.settle(o);
             return { ok: true, id: order, codes };
@@ -11234,7 +11252,9 @@ class LiveLine {
     }
     late(trip, seconds, by) { const t = this.trips.get(trip); if (!this.may(by, "crew"))
         return lnNo("not_allowed"); if (!t || t.state !== "planned" || !lnWhole(seconds))
-        return lnNo("no_trip"); t.late_s = seconds; this.note("late", trip, by); return { ok: true }; }
+        return lnNo("no_trip"); for (const p of this.parts(trip))
+        if (this.now() < this.at(trip, p.stop))
+            this.trips.get(p.trip).late_s = seconds; t.late_s = seconds; this.note("late", trip, by); return { ok: true }; }
     whole(x) {
         const map = (l) => new Map(l.map((y) => [y.id, y]));
         this.routes = map(x.routes);
