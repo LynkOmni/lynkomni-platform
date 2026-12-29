@@ -22,9 +22,9 @@ export interface TvTerms {
 }
 export interface TvOffer {
   id: string; supplier: string; slices: readonly TvSlice[]; currency: string; terms: TvTerms; /** Bags in the price for each person, and what one more costs for each person and direction. */ bags: number; bag_price: number;
-  hold: { until: number; price_kept: boolean } | null; ends: number; /** The airline or supplier takes the card itself (option A). */ card: boolean; /** The youngest age this airline takes alone; null when it takes no child alone. */ alone_age: number | null; /** This airline needs passport details before a ticket. */ needs_passport?: boolean;
+  hold: { until: number; price_kept: boolean } | null; ends: number; /** The airline or supplier takes the card itself (option A). */ card: boolean; /** The youngest age this airline takes alone; null when it takes no child alone. */ alone_age: number | null;
 }
-export interface TvPerson { ref: string; born: string; /** The country of the passport. */ passport?: string; /** What tvNameFits said of the passport, read on the device. */ name?: "fits" | "family" | "given" | "cut" | "unreadable" | "second"; /** For a child who flies alone: who brings and who meets them. */ brings?: string; meets?: string }
+export interface TvPerson { ref: string; born: string; /** The country of the passport. */ passport?: string; /** For a child who flies alone: who brings and who meets them. */ brings?: string; meets?: string }
 export interface TvAsk { people: readonly TvPerson[]; bags: number }
 export interface TvPrice { lines: { what: "person" | "bags" | "fee"; who: number; slice: number; age: TvAge | null; amount: number }[]; fare: number; fee: number; total: number; currency: string }
 export interface TvWarn { what: "separate" | "short" | "night" | "long" | "visa_needed" | "visa_unknown"; slice: number; at: string; min: number }
@@ -51,20 +51,6 @@ export function tvYears(born: string, day: string): number {
 export const tvAge = (born: string, day: string): TvAge => { const n = tvYears(born, day); return n < TV.ages.infant_under ? "infant" : n < TV.ages.child_under ? "child" : "adult"; };
 /** Each person's kind on each direction, by the local day it leaves. */
 export const tvAges = (o: TvOffer, people: readonly TvPerson[]): TvAge[][] => people.map((p) => o.slices.map((s) => tvAge(p.born, bkDate(s.legs[0]!.dep, s.legs[0]!.from.zone))));
-/** A name as the machine-readable line of a passport writes it: A to Z only. */
-export const tvLine = (s: string): string => s.normalize("NFKD").replace(/\p{M}/gu, "").toUpperCase().replace(/Æ/g, "AE").replace(/Œ/g, "OE").replace(/Ø/g, "OE").replace(/Ð/g, "D").replace(/Þ/g, "TH").replace(/Ł/g, "L").replace(/ẞ|ß/g, "SS").replace(/['’ʼ`-]/g, " ").replace(/[^A-Z ]/g, "").trim().replace(/ +/g, "<");
-/** The first passport line as people type it: other signs for "<", spaces in its place, and no "<" at the end, which only fill the line up. */
-export const tvTyped = (line: string): string => { const s = line.toUpperCase().replace(/[‹«＜〈]/g, (c) => (c === "«" ? "<<" : "<")).replace(/[\r\n\t]/g, "").trim(), l = s.includes("<<") ? s.replace(/ /g, "") : s.replace(/ /g, "<"); return l.length < 44 && /^P[A-Z<][A-Z]{3}[A-Z<]*[A-Z]<<[A-Z]/.test(l) ? l.padEnd(44, "<") : l; };
-/** Whether the name on a ticket is the passport's name: the family name whole, and every given name typed must be there in order. The line is
- *  read on the device and never kept. `cut` names a passport that shortened a long name, which a person has to look at. */
-export function tvNameFits(given: string, family: string, line: string): "fits" | "family" | "given" | "cut" | "unreadable" | "second" {
-  const m = /^P[A-Z<][A-Z]{3}([A-Z<]{39})$/.exec(tvTyped(line)); if (!m) return /^[A-Z0-9<]{9}[0-9<][A-Z<]{3}[0-9]{6}/.test(tvTyped(line)) ? "second" : "unreadable";
-  const [fam = "", giv = ""] = m[1]!.split("<<"), f = tvLine(family), g = tvLine(given), clean = (s: string): string => s.replace(/<+$/, "");
-  if (clean(fam) !== f) return f.startsWith(clean(fam)) && clean(fam).length > 30 ? "cut" : "family";
-  const have = clean(giv).split("<").filter(Boolean), want = g.split("<").filter(Boolean); if (!want.length) return "given";
-  let i = 0; for (const w of want) { const at = have.indexOf(w, i); if (at < 0) return m[1]!.endsWith("<") ? "given" : "cut"; i = at + 1; }
-  return "fits";
-}
 
 // ---- the whole price
 export function tvPrice(o: TvOffer, ages: readonly (readonly TvAge[])[], bags: number, fee: number): TvPrice {
@@ -108,7 +94,7 @@ export class LiveFlights {
   can(o: TvOffer, a: TvAsk): string | null {
     if (o.ends <= this.d.now()) return "over"; if (!o.card && !this.d.partner_pay) return "no_money_route";
     if (!a.people.length || a.people.length > TV.party_max || new Set(a.people.map((p) => p.ref)).size !== a.people.length) return "people";
-    if (!tvWhole(a.bags)) return "bags"; if (o.needs_passport && a.people.some((p) => p.name !== undefined && p.name !== "fits")) return "name";
+    if (!tvWhole(a.bags)) return "bags";
     const ages = tvAges(o, a.people);
     for (let s = 0; s < o.slices.length; s++) {
       const n = (k: TvAge): number => ages.filter((x) => x[s] === k).length; if (n("infant") > n("adult")) return n("adult") ? "infants" : "alone_infant";
@@ -141,7 +127,7 @@ export class LiveFlights {
   get(id: string): TvOrder | undefined { return this.orders.find((o) => o.id === id); }
   private set(o: TvOrder, s: TvState, what: string = s): boolean { if (!(TV.moves[o.state] as readonly string[]).includes(s)) return false; o.state = s; o.log.push({ t: this.d.now(), what }); return true; }
   start(offer: string, a: TvAsk, payer: string): TvRes {
-    const o = this.offers.find((x) => x.id === offer); if (!o || !payer.trim()) return tvNo("no_offer"); const no = this.can(o, a); if (no) return tvNo(no); if (o.needs_passport && a.people.some((p) => p.name !== "fits")) return tvNo("name");
+    const o = this.offers.find((x) => x.id === offer); if (!o || !payer.trim()) return tvNo("no_offer"); const no = this.can(o, a); if (no) return tvNo(no);
     const id = `fo${++this.n}`, t = this.d.now(), ages = tvAges(o, a.people);
     this.orders.push({ id, offer: o, people: a.people.map((p) => p.ref), ages, bags: a.bags, price: tvPrice(o, ages, a.bags, this.d.fee(o)), payer, state: o.hold ? "held" : "ready", made: t, until: o.hold ? Math.min(o.hold.until, o.ends) : o.ends, route: o.card ? "supplier" : "partner", next: null, parts: [], paid: [], paid_at: null, tickets: [], reference: "", changes: [], right: false, accepted: 0, flown: [], back: [], owed: null, why: "", log: [{ t, what: "made" }] });
     return { ok: true, id };

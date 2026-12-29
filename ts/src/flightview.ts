@@ -1,26 +1,26 @@
 /** LynkBooking's flights as a traveller sees them (section 8; blueprint 64.12) on ts/src/flightlive.ts: the search, a list at whole prices,
  *  what to know before paying, who travels, the price asked again when it changed, the ticket, the airline's changes, cancelling with the
  *  exact money back and the refund until it arrives. Only drawing and the person's own steps; the payment is the host's one pay step.
- *  Names, dates of birth and the passport line stay on this device. Words bc_f_ (web/bookcust). */
+ *  Names and dates of birth stay on this device; nothing of a passport is asked (owner, 29 December 2026). Words bc_f_ (web/bookcust). */
 import type { BcLook } from "./bookcust.js";
 import { bkDay } from "./booklive.js";
 import { noticeHtml } from "./errorbox.js";
 import { tvAskHelp, tvCheaper, tvHelpAnswer, tvHelpState, tvMaySplit, tvRepair, tvRepaired, tvSplit } from "./flightcare.js";
 import type { TvHelp, TvHelpKind, TvOther } from "./flightcare.js";
-import { LiveFlights, tvAges, tvDays, tvMinutes, tvNameFits, tvPrice, tvWarns } from "./flightlive.js";
+import { LiveFlights, tvAges, tvDays, tvMinutes, tvPrice, tvWarns } from "./flightlive.js";
 import type { TvAsk, TvDoors, TvLeg, TvOffer, TvOrder, TvPerson, TvPrice, TvRow, TvSlice, TvSort, TvTerms } from "./flightlive.js";
 import { menuOrder } from "./navigation.js";
 import { TRAVEL } from "./travel.generated.js";
 /** Example names as a passport prints them, in Latin letters in every language (hints, never values). */
 const FV_NAME = { given: "Amina", family: "Uwase" } as const;
 
-export interface FvPerson { given: string; family: string; y: string; m: string; d: string; line: string }
+export interface FvPerson { given: string; family: string; y: string; m: string; d: string }
 export interface FvState { at: "search" | "list" | "offer" | "who" | "order"; from: string; to: string; out: string; back: string; adults: number; children: number; babies: number; bags: number; sort: TvSort; again: boolean; offer: string; who: FvPerson[]; tried: boolean; order: string; cancelling: boolean; told: string; /** Which part of looking after a trip is open: help, or a separate booking for those ticked. */ care: "" | "help" | "split"; tick: string[]; /** The flight asked of the airline. */ asked: { order: string; other: string } | null; /** The first booking a cheaper one takes the place of. */ swap: string }
 export interface FvHost {
   look: () => BcLook; airports: readonly { code: string; city: string }[]; /** The suppliers' offers for a trip. */ offers: (from: string, to: string, out: string, back: string) => TvOffer[]; doors: TvDoors; online: () => boolean; /** The day today where the person is. */ today: () => string;
   /** The airline's other flights in place of one that is gone or moved. */ others: (o: TvOrder, slice: number) => TvOther[]; /** The same flights as the suppliers sell them now. */ again: (o: TvOrder) => TvOffer | null; /** The airline's own answer, when it comes. */ answer: (then: (ok: boolean) => void) => void;
 }
-const kinds = ["adults", "children", "babies"] as const, blank = (): FvPerson => ({ given: "", family: "", y: "", m: "", d: "", line: "" });
+const kinds = ["adults", "children", "babies"] as const, blank = (): FvPerson => ({ given: "", family: "", y: "", m: "", d: "" });
 export const fvStart = (): FvState => ({ at: "search", from: "", to: "", out: "", back: "", adults: 1, children: 0, babies: 0, bags: 0, sort: "best", again: false, offer: "", who: [], tried: false, order: "", cancelling: false, told: "", care: "", tick: [], asked: null, swap: "" });
 
 export class FlightView {
@@ -50,7 +50,7 @@ export class FlightView {
     return { people, bags: S.bags };
   }
   private real(o: TvOffer): TvAsk {
-    return { people: this.S.who.map((p, i) => ({ ref: `traveller${i + 1}`, born: `${p.y}-${p.m.padStart(2, "0")}-${p.d.padStart(2, "0")}`, brings: "later", meets: "later", ...(o.needs_passport ? { name: tvNameFits(p.given, p.family, p.line) } : {}) })), bags: this.S.bags };
+    return { people: this.S.who.map((p, i) => ({ ref: `traveller${i + 1}`, born: `${p.y}-${p.m.padStart(2, "0")}-${p.d.padStart(2, "0")}`, brings: "later", meets: "later" })), bags: this.S.bags };
   }
   private problem(): string { const S = this.S; return !S.from || !S.to || S.from === S.to ? "bc_f_why_same" : S.babies > S.adults ? "bc_f_why_infants" : ""; }
   private offer(): TvOffer | undefined { return this.F.offers.find((o) => o.id === this.S.offer); }
@@ -95,14 +95,13 @@ export class FlightView {
   }
   private who(): string {
     const o = this.offer(); if (!o) return this.list(); const { esc, num } = this.L, S = this.S, y0 = Number(this.h.today().slice(0, 4)), months = Array.from({ length: 12 }, (_, i) => ({ v: String(i + 1), w: new Intl.DateTimeFormat(this.L.locale, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, i, 15))) })), size = 'data-order="fixed" data-why="time_size"';
-    const text = (i: number, k: "given" | "family" | "line", bad: string): string => `<label class="bc-f" for="fv${k}${i}"><span>${esc(this.t(`bc_f_${k === "line" ? "line" : k}`))}</span>${k === "line" ? `<textarea id="fvline${i}" rows="2" dir="ltr" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" data-sensitive="1" data-unsaved="off" data-in="fv:p.${i}.line" data-names="off"${bad ? ' aria-invalid="true"' : ""}>${esc(S.who[i]!.line)}</textarea>` : `<input id="fv${k}${i}" type="text" autocomplete="off" autocapitalize="words" placeholder="${FV_NAME[k as "given" | "family"]}" data-in="fv:p.${i}.${k}" data-names="off" value="${esc(S.who[i]![k])}"${bad ? ' aria-invalid="true"' : ""}>`}</label>`;
-    return `${this.head(this.t("bc_f_who"))}${S.who.map((p, i) => { const e = S.tried ? this.wrong(p, o) : "", field = e === "bc_f_name_family" ? "family" : e === "bc_f_name_given" ? "given" : "line";
-      return `<fieldset class="bc-card fv-p"><legend class="bc-g">${esc(this.t("bc_person", { n: num(i + 1) }))}</legend>${text(i, "given", e && field === "given" ? e : "")}${text(i, "family", e && field === "family" ? e : "")}<p class="fv-lab" id="fvb${i}">${esc(this.t("bc_f_born"))}</p><div class="fv-born" role="group" aria-labelledby="fvb${i}">${this.pick(`p.${i}.d`, "", p.d, [{ v: "", w: "–" }, ...this.counts(1, 31)], size)}${this.pick(`p.${i}.m`, "", p.m, [{ v: "", w: "–" }, ...months], size)}${this.pick(`p.${i}.y`, "", p.y, [{ v: "", w: "–" }, ...Array.from({ length: 111 }, (_, k) => ({ v: String(y0 - k), w: String(y0 - k) }))], size)}</div>${o.needs_passport ? `${text(i, "line", e && field === "line" ? e : "")}<p class="bc-sub">${esc(this.t("bc_f_line_how"))}</p>` : ""}${e ? noticeHtml(this.t, { level: "error", text: this.t(e, { n: num(44) }), how: e === "bc_f_name_cut" || ["bc_f_name_unreadable", "bc_f_name_second"].includes(e) ? "" : this.t("fd_type_again"), field: `fv${field}${i}` }) : ""}</fieldset>`; }).join("")}<div class="bc-acts">${this.btn("make", this.t("bc_f_continue"), "primary", this.net())}</div>`;
+    const text = (i: number, k: "given" | "family", bad: string): string => `<label class="bc-f" for="fv${k}${i}"><span>${esc(this.t(`bc_f_${k}`))}</span><input id="fv${k}${i}" type="text" autocomplete="off" autocapitalize="words" placeholder="${FV_NAME[k]}" data-in="fv:p.${i}.${k}" data-names="off" value="${esc(S.who[i]![k])}"${bad ? ' aria-invalid="true"' : ""}></label>`;
+    return `${this.head(this.t("bc_f_who"))}${S.who.map((p, i) => { const e = S.tried ? this.wrong(p, o) : "", field = p.given.trim() ? "family" : "given";
+      return `<fieldset class="bc-card fv-p"><legend class="bc-g">${esc(this.t("bc_person", { n: num(i + 1) }))}</legend>${text(i, "given", e === "bo_why_name" && field === "given" ? e : "")}${text(i, "family", e === "bo_why_name" && field === "family" ? e : "")}<p class="fv-lab" id="fvb${i}">${esc(this.t("bc_f_born"))}</p><div class="fv-born" role="group" aria-labelledby="fvb${i}">${this.pick(`p.${i}.d`, "", p.d, [{ v: "", w: "–" }, ...this.counts(1, 31)], size)}${this.pick(`p.${i}.m`, "", p.m, [{ v: "", w: "–" }, ...months], size)}${this.pick(`p.${i}.y`, "", p.y, [{ v: "", w: "–" }, ...Array.from({ length: 111 }, (_, k) => ({ v: String(y0 - k), w: String(y0 - k) }))], size)}</div>${e ? noticeHtml(this.t, { level: "error", text: this.t(e), how: this.t("fd_type_again"), field: `fv${field}${i}` }) : ""}</fieldset>`; }).join("")}<div class="bc-acts">${this.btn("make", this.t("bc_f_continue"), "primary", this.net())}</div>`;
   }
   /** What is missing or wrong with one traveller: the first thing to put right. */
   private wrong(p: FvPerson, o: TvOffer): string {
-    if (!p.given.trim() || !p.family.trim()) return "bo_why_name"; const b = `${p.y}-${p.m.padStart(2, "0")}-${p.d.padStart(2, "0")}`; if (!p.y || !p.m || !p.d || bkDay(b, 0) !== b || b > this.h.today()) return "bo_why_time"; if (!o.needs_passport) return "";
-    const n = tvNameFits(p.given, p.family, p.line); return n === "fits" ? "" : ({ family: "bc_f_name_family", given: "bc_f_name_given", cut: "bc_f_name_cut", unreadable: "bc_f_name_unreadable", second: "bc_f_name_second" } as const)[n];
+    if (!p.given.trim() || !p.family.trim()) return "bo_why_name"; const b = `${p.y}-${p.m.padStart(2, "0")}-${p.d.padStart(2, "0")}`; if (!p.y || !p.m || !p.d || bkDay(b, 0) !== b || b > this.h.today()) return "bo_why_time"; return "";
   }
 
   // ---- looking after a booked trip (ts/src/flightcare.ts)
@@ -184,7 +183,7 @@ export class FlightView {
     if (k === "who") { const n = S.adults + S.children + S.babies; S.who = Array.from({ length: n }, (_, j) => S.who[j] ?? blank()); return go("who"); }
     if (k === "make") {
       const o = this.offer(); if (!o || !this.h.online()) return null; S.tried = true; if (S.who.some((p) => this.wrong(p, o))) return null;
-      const r = this.F.start(o.id, this.real(o), "me"); if (!r.ok) { S.told = r.why!; return null; } S.order = r.id!; this.names.set(r.id!, S.who.map((p) => `${p.given} ${p.family}`.trim())); if (S.swap) this.swaps.set(r.id!, S.swap); S.swap = ""; for (const p of S.who) p.line = ""; return go("order");
+      const r = this.F.start(o.id, this.real(o), "me"); if (!r.ok) { S.told = r.why!; return null; } S.order = r.id!; this.names.set(r.id!, S.who.map((p) => `${p.given} ${p.family}`.trim())); if (S.swap) this.swaps.set(r.id!, S.swap); S.swap = ""; return go("order");
     }
     if (k === "order") { S.order = v; return go("order"); }
     const o = this.F.get(S.order);

@@ -2,7 +2,7 @@
 // hand in the comment beside it. Names, airlines and prices are invented.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LiveFlights, tvAge, tvDays, tvLine, tvMinutes, tvNameFits, tvPrice, tvAges, tvWarns, tvYears } from "../src/flightlive.js";
+import { LiveFlights, tvAge, tvDays, tvMinutes, tvPrice, tvAges, tvWarns, tvYears } from "../src/flightlive.js";
 import { tvAskHelp, tvCheaper, tvHelpAnswer, tvHelpState, tvNewDate, tvRepair, tvRepaired, tvSplit } from "../src/flightcare.js";
 import type { TvOther } from "../src/flightcare.js";
 import type { TvAirport, TvAsk, TvDoors, TvLeg, TvOffer, TvPerson, TvSlice, TvTerms } from "../src/flightlive.js";
@@ -76,15 +76,8 @@ test("FLY-09 a transit visa is said before paying, and an unknown one is said to
   assert.deepEqual(tvWarns(o, grown(1), (p, place, transit) => (p === "KE" && place.country === "GB" && transit ? "needed" : "not_needed")).map((w) => [w.what, w.at]), [["visa_needed", "LHR"]]);
   assert.deepEqual(tvWarns(o, grown(1), () => "unknown").map((w) => w.what), ["visa_unknown"]); assert.deepEqual(tvWarns(o, [{ ref: "x", born: "1990-01-01" }], () => "not_needed").map((w) => w.what), ["visa_unknown"]);
 });
-test("FLY-10 the passport's name and the ticket's name", () => {
-  const line = (fam: string, giv: string): string => `P<CMR${`${fam}<<${giv}`.padEnd(39, "<")}`; const L = line("NGONO<MBARGA", "MARIE<CLAIRE<ESTELLE");
-  assert.equal(L.length, 44); assert.equal(tvNameFits("Marie Claire", "Ngono-Mbarga", L), "fits"); assert.equal(tvNameFits("Marie-Estelle", "Ngono Mbarga", L), "fits");
-  assert.equal(tvNameFits("Claire Marie", "Ngono Mbarga", L), "given"); assert.equal(tvNameFits("Marie", "Ngono", L), "family"); assert.equal(tvNameFits("Mary", "Ngono Mbarga", L), "given"); assert.equal(tvNameFits("Marie", "Ngono Mbarga", "P<CMR"), "unreadable");
-  const w = world([offer({ needs_passport: true })]), p = grown(1)[0]!; assert.equal(w.F.start("f1", { people: [{ ...p, name: "family" }], bags: 0 }, "x").why, "name"); assert.equal(w.F.start("f1", { people: [p], bags: 0 }, "x").why, "name"); assert.equal(w.F.start("f1", { people: [{ ...p, name: "fits" }], bags: 0 }, "x").ok, true);      // stopped long before a ticket
-  for (const typed of ["P<CMRNGONO<MBARGA<<MARIE<CLAIRE<ESTELLE", "p<cmrngono<mbarga<<marie<claire<estelle", "P<CMRNGONO<MBARGA<<MARIE CLAIRE\nESTELLE".replace(" ", "<").replace("\n", "<"), "P‹CMRNGONO‹MBARGA«MARIE‹CLAIRE‹ESTELLE", "P CMRNGONO MBARGA  MARIE CLAIRE ESTELLE"]) assert.equal(tvNameFits("Marie Claire", "Ngono Mbarga", typed), "fits", typed);
-  assert.equal(tvNameFits("Marie", "Ngono", "L898902C36UTO7408122F1204159ZE184226BB739B38"), "second", "the other line is named as such"); assert.equal(tvNameFits("Marie", "Ngono", "L898902C36UTO7408122F1204159ZE184226B<<<<<10"), "second"); assert.equal(tvNameFits("Paul", "Ngono Mbarga", "P<CMRNGONO<MBARGA<<MARIE"), "given"); assert.equal(tvNameFits("Marie", "Ngono", "hello"), "unreadable");
-  assert.equal(tvLine("Øyvind Þór O’Brien"), "OEYVIND<THOR<O<BRIEN"); assert.equal(tvLine("Straße"), "STRASSE");
-  const long = `P<LKA${"WICKRAMASINGHE<ARACHCHIGE<DONA<ANURADHA".slice(0, 39)}`; assert.equal(tvNameFits("Nimali", "Wickramasinghe Arachchige Dona Anuradhani", long), "cut");      // the passport itself shortened it: a person looks
+test("FLY-10 names and dates of birth are enough: nothing of a passport is asked, and the airport checks it", () => {
+  const w = world([offer()]), p = grown(1)[0]!, r = w.F.start("f1", { people: [p], bags: 0 }, "x"); assert.equal(r.ok, true); assert.deepEqual(Object.keys(w.F.get(r.id!)!.people[0]!).filter((k) => /name|line|number/.test(k)), [], "no passport detail is in an order");
 });
 test("FLY-11 six friends share and one does not pay: no ticket, and every part is owed back", () => {
   const people = grown(6), w = world([offer()]), id = w.F.start("f1", { people, bags: 0 }, "p0").id!, o = w.F.get(id)!, who = ["a", "b", "c", "d", "e", "f"]; assert.equal(o.price.total, 273_500);      // 6 x 45,500 + 500

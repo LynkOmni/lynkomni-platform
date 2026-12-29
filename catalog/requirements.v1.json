@@ -9783,8 +9783,8 @@
   },
   {
    "id": "FLY-10",
-   "title": "The passport name does not match: stopped before the ticket",
-   "does": "The passport name does not match: stopped before the ticket",
+   "title": "A flight is booked with names and dates of birth only: nothing of a passport is asked or kept",
+   "does": "A flight is booked with names and dates of birth only: nothing of a passport is asked or kept",
    "products": [
     "lynkbooking"
    ],

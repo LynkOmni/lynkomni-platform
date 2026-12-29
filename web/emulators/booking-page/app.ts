@@ -480,8 +480,8 @@ function sampleFlight(k: Sample): void {
   if (k === "flight_problem") { Object.assign(T, { from: "NBO", to: "NBO" }); steps("find"); return; }
   Object.assign(T, { from: "NBO", to: k === "flight_risks" ? "JFK" : "LHR", out: d(20), back: k === "flight_risks" ? "" : d(34), adults: 2, children: k === "flight_risks" ? 0 : 1, bags: 3 }); steps("find"); if (k === "flight_list") return;
   const o = V.F.offers.find((x) => x.id.startsWith(k === "flight_risks" ? "s6" : k === "flight_name" ? "s4" : "s1"))!; steps(`offer:${o.id}`); if (k === "flight_offer" || k === "flight_risks") return;
-  steps("who"); if (k === "flight_who") return; const y = Number(d(0).slice(0, 4)); [["Amina", "Otieno", 34], ["Daniel", "Otieno", 36], ["Zuri", "Otieno", 8]].forEach(([given, family, n], i) => { if (T.who[i]) Object.assign(T.who[i]!, { given, family, y: String(y - Number(n)), m: "3", d: "14", line: "" }); });
-  if (k === "flight_name") { T.who.forEach((p) => { p.line = `P<KEN${`ODHIAMBO<<${p.given.toUpperCase()}`.padEnd(39, "<")}`; }); steps("make"); return; }
+  steps("who"); if (k === "flight_who") return; const y = Number(d(0).slice(0, 4)); [["Amina", "Otieno", 34], ["Daniel", "Otieno", 36], ["Zuri", "Otieno", 8]].forEach(([given, family, n], i) => { if (T.who[i]) Object.assign(T.who[i]!, { given, family, y: String(y - Number(n)), m: "3", d: "14" }); });
+  if (k === "flight_name") { T.who[0]!.given = ""; steps("make"); return; }
   steps("make"); const x = V.F.get(T.order); if (!x || k === "flight_held") return; if (k === "flight_price") { DEARER = true; steps("pay"); return; }
   const r = V.act("pay"); if (r?.do !== "pay") return; if (k === "flight_pay") { P.flight = r.order; P.due = r.amount; P.step = "review"; return; }
   V.F.paid(x.id, r.amount, "prov"); if (k === "flight_making") return; if (k === "flight_late") { V.F.noTicket(x.id, "sold_out"); LATER_S = 9 * 86400; return; }

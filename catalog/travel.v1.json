@@ -2,7 +2,7 @@
  "version": 1,
  "agreed": "2026-12-01",
  "blueprint": "64.12",
- "rule": "Flights inside LynkBooking. Offers, prices and rules come only from a signed supplier. The first price shown is the whole price: every person, every tax, the bags asked for and LynkOmni's own fee. A price that changed is asked again and never charged. An order is confirmed only by the supplier's ticket numbers after the provider confirmed the payment; paid with no ticket is owed back in full. Money is whole minor units in the supplier's currency. Times are kept in UTC and shown in each airport's own time. Travellers are only vault references: a date of birth or a passport line is read on the device to work out an answer and is never kept.",
+ "rule": "Flights inside LynkBooking. Offers, prices and rules come only from a signed supplier. The first price shown is the whole price: every person, every tax, the bags asked for and LynkOmni's own fee. A price that changed is asked again and never charged. An order is confirmed only by the supplier's ticket numbers after the provider confirmed the payment; paid with no ticket is owed back in full. Money is whole minor units in the supplier's currency. Times are kept in UTC and shown in each airport's own time. Travellers are only vault references: a date of birth is read on the device to work out an answer and is never kept. Nothing of a passport is asked, scanned or compared when booking; it is checked at the airport.",
  "ages": {"infant_under": 2, "child_under": 12, "rule": "The age on the day of each flight counts, so a person who has a birthday during the trip pays the right fare for each flight. An infant sits on an adult's lap: never more infants than adults."},
  "party_max": 9,
  "ticketing_wait_s": 1800,
