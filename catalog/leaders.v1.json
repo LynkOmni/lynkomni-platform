@@ -164,6 +164,28 @@
      "lynkomni": "Through LynkStation once its mark is there",
      "built": false,
      "build_in": "14"
+    },
+    {
+     "id": "every_sale",
+     "leader": "Any amount, item search, favourite tiles, a customer, notes, typed quantity and own tips (Square, read 29 December 2026)",
+     "lynkomni": "The same on the counter till, the terminal and the phone; several at once from the search, a group's own price at once, nothing chosen in advance, and a name or note never in an event",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tillsell.ts through ts/src/tillpart.ts; a note on a dish goes to the kitchen (ts/src/tablepart.ts); ts/test/tillcart.test.ts"
+    },
+    {
+     "id": "each_day",
+     "leader": "Variations, eat in or take away, a sale without tax, exchanges, the drawer without a sale, finding past sales, named held baskets, sold out and changing an item at the till",
+     "lynkomni": "Each with its reason kept where money is touched",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "regulars_and_restaurants",
+     "leader": "Gift cards and loyalty at the till, a dish on the house, handing a table to another person, reopening a paid bill, a bar bill held on a card, a room plan and online orders on the till",
+     "lynkomni": "Holds and cards only through the licensed partner; the room plan through LynkLayout",
+     "built": false,
+     "build_in": "14"
     }
    ],
    "tasks_target": 20,

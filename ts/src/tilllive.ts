@@ -12,9 +12,12 @@ export interface TlPay { id: string; way: string; amount: number; at: number; st
 export interface TlSale {
   id: string; till: string; by: string; at: number; practice: boolean; customers?: string; codes: string[]; lines: TpLine[]; names: Record<string, string>; ages: Record<string, string>; removed: { line: string; by: string; yes: string | null; at: number }[];
   state: "open" | "held" | "paying" | "done" | "dropped"; pays: TlPay[]; receipt?: string; total?: TpTotal; rounding: number; day?: number; of?: string; back: Record<string, number>; layby?: { until: number }; self?: boolean; why?: string; held_at?: number;
+  /** What staff wrote: "" for the whole sale, else by line. Kept with the sale on the device, never in an event. */ notes?: Record<string, string>; /** The customer, only with their yes. */ buyer?: { id: string; name: string };
 }
 export interface TlShift { id: string; till: string; by: string; start: number; opened: number; moves: { kind: "in" | "out" | "safe" | "open_drawer"; amount: number; by: string; why: string; at: number }[]; counted?: number; expected?: number; diff?: number; reason?: string; closed?: number }
 export interface TlFact { id: string; till: string; at: number; by: string; what: string; sale?: string; amount?: number; yes?: string | null; practice?: boolean }
+/** The longest note on a line or a sale. */
+export const TS_NOTE_MOST = 140;
 const TL_OK: TlRes = { ok: true }, tlNo = (why: string): TlRes => ({ ok: false, why }), TL_DAY_S = 86_400, TL_LIM = TILL_RULES.limits;
 const tlAmt = (n: unknown, least = 1): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= least;
 
@@ -49,8 +52,8 @@ export class LiveTill {
     // a label of the scale carries the price itself; anything else needs a price of today
     const unit = o.price ?? tpPriceAt(this.shop.prices, it.sku, this.now(), { shop: this.shop.id, area: this.shop.area, customers: s.customers }); if (unit === null) return tlNo("tl_why_price");
     const extra = tlChoices(it, o.choices ?? {}); if (extra === null) return tlNo("tl_why_choice"); const pick = JSON.stringify(o.choices ?? {});
-    const same = s.lines.find((l) => l.sku === it.sku && l.unit === unit && l.extra === extra && !l.hand_bp && o.price === undefined && s.names[l.id + "/c"] === pick); if (same && it.unit !== "weight") { same.qty += qty; return { ok: true, id: same.id }; }
-    const l: TpLine = { id: this.id("l"), sku: it.sku, qty, unit, extra, group: it.group ?? "", tax: it.tax ?? "", deposit: it.deposit ?? 0, hand_bp: 0, no_offers: !!it.no_offers }; s.lines.push(l); s.names[l.id] = it.name; s.names[l.id + "/c"] = pick; return { ok: true, id: l.id };
+    const same = s.lines.find((l) => l.sku === it.sku && l.unit === unit && l.extra === extra && !l.hand_bp && o.price === undefined && s.names[l.id + "/c"] === pick && !s.notes?.[l.id]); if (same && it.unit !== "weight") { same.qty += qty; return { ok: true, id: same.id }; }
+    const l: TpLine = { id: this.id("l"), sku: it.sku, qty, unit, extra, group: it.group ?? "", tax: it.tax ?? "", deposit: it.deposit ?? 0, hand_bp: 0, no_offers: !!it.no_offers }; s.lines.push(l); s.names[l.id] = it.name; s.names[l.id + "/c"] = pick; if (o.price !== undefined) s.names[l.id + "/p"] = "1"; return { ok: true, id: l.id };
   }
   /** Whatever was scanned: a product's own code, or a label of the shop's scale with its grams or its price. A wrong check digit is never sold. */
   scan(id: string, code: string, qty = 1000): TlRes {
@@ -61,6 +64,15 @@ export class LiveTill {
   less(id: string, line: string, qty: number, by: string): TlRes {
     const s = this.at(id), l = s?.lines.find((x) => x.id === line); if (!s || !l) return tlNo("tl_why_state"); if (!tlAmt(qty) || qty > l.qty) return tlNo("tl_why_amount");
     l.qty -= qty; if (!l.qty) s.lines = s.lines.filter((x) => x !== l); s.removed.push({ line: l.sku, by, yes: null, at: this.now() }); this.say(by, "voids", { sale: id, amount: tpHalf(qty, l.unit + l.extra, 1000) }); return TL_OK;
+  }
+  /** More of a line that is there already, at the price it was sold for. */
+  more(id: string, line: string, qty: number): TlRes { const s = this.at(id), l = s?.lines.find((x) => x.id === line); if (!s || !l) return tlNo("tl_why_state"); if (this.stopped[l.sku]) return tlNo("tl_why_stopped"); if (!tlAmt(qty) || (this.shop.items.find((i) => i.sku === l.sku)?.unit !== "weight" && qty % 1000)) return tlNo("tl_why_amount"); l.qty += qty; return TL_OK; }
+  /** What staff wrote on a line, or on the whole sale (""); nothing typed takes it off. */
+  note(id: string, line: string, text: string): TlRes { const s = this.at(id), x = text.replace(/\s+/g, " ").trim().slice(0, TS_NOTE_MOST); if (!s || (line && !s.lines.some((l) => l.id === line))) return tlNo("tl_why_state"); const n = { ...s.notes }; if (x) n[line] = x; else delete n[line]; s.notes = n; return TL_OK; }
+  /** The customer of this sale, or nobody. Their group's own prices and offers apply at once, also to what is in the basket; a price a person or a scale typed stays. */
+  buyer(id: string, who: { id: string; name: string; group?: string } | null): TlRes {
+    const s = this.at(id); if (!s) return tlNo("tl_why_state"); if (who) s.buyer = { id: who.id, name: who.name }; else delete s.buyer; if (who?.group) s.customers = who.group; else delete s.customers;
+    for (const l of s.lines) { if (s.names[l.id + "/p"]) continue; const p = tpPriceAt(this.shop.prices, l.sku, this.now(), { shop: this.shop.id, area: this.shop.area, customers: s.customers }); if (p !== null) l.unit = p; } return TL_OK;
   }
   discount(id: string, line: string, bp: number, by: string, why: string, yes?: string): TlRes {
     const s = this.at(id), l = s?.lines.find((x) => x.id === line), p = this.person(by); if (!s || !l) return tlNo("tl_why_state"); if (!p) return tlNo("tl_why_person"); if (!Number.isSafeInteger(bp) || bp < 0 || bp > 10_000) return tlNo("tl_why_amount"); if (!why.trim()) return tlNo("tl_why_reason");

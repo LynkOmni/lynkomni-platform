@@ -10,7 +10,7 @@ export type PaymentMethod = "cash" | "mobile_money" | "bank_transfer" | "card" |
 export type PaymentStatus = "cash_received" | "pending_confirmation" | "confirmed" | "failed" | "credit_open";
 
 export interface Product { id: string; name: string; price: number; category: string; barcode?: string }
-export interface CartLine { product: Product; qtyMilli: number; discount: number }
+export interface CartLine { product: Product; qtyMilli: number; discount: number; /** Its line on the till, and what staff wrote on it: for the screen, never in an event. */ line?: string; note?: string }
 export interface SaleLine { line_no: number; product_id: string; product_name: string; quantity_milli: number; unit_price: number; discount: number; line_total: number }
 export interface SalePayload { sale_id: string; receipt_number_local: string; lines: SaleLine[]; subtotal: number; discount_total: number; tax_total: number; tax_mode: "none"; total: number; currency: string }
 export interface PaymentPayload { payment_id: string; sale_id: string; method: PaymentMethod; amount: number; status: PaymentStatus; provider_reference?: string }

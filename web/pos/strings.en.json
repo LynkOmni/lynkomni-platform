@@ -748,5 +748,22 @@
  "ch_h_pin": "Type your PIN.",
  "ch_h_dial": "Requests from layouts",
  "ch_h_eg_1": "Sample: tables and chairs",
- "ch_h_eg_2": "Sample: a cake"
+ "ch_h_eg_2": "Sample: a cake",
+ "tp_add": "Add",
+ "tp_find": "Find an item",
+ "tp_find_eg": "Bread, or 24 × bread",
+ "tp_none_found": "Nothing found.",
+ "tp_any": "Any amount",
+ "tp_any_kind": "What kind of goods?",
+ "tp_qty": "How many",
+ "tp_note": "Note",
+ "tp_note_eg": "Gift wrap, no bag",
+ "tp_buyer": "Customer",
+ "tp_buyer_rule": "Only with their yes. A sale never needs a name.",
+ "tp_tiles": "Order of the items",
+ "tp_tiles_rule": "The items you choose come first on this till.",
+ "tp_first": "Put first",
+ "tp_up": "Move up",
+ "tp_tip_own": "Another amount",
+ "tp_tip_with": "With the tip: {x}"
 }

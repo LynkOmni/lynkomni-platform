@@ -1,19 +1,19 @@
 /* LynkPOS counter tablet: an original LynkOmni counter till. Every colour is a design token. Shared page, panel and log styles come from web/device/device.css. */
-.counter { display: grid; grid-template-columns: 560px 150px; gap: 18px; align-items: end; }
+.counter { display: grid; grid-template-columns: 780px 150px; gap: 18px; align-items: end; }
 
 
 /* ---- tablet on a stand ---- */
 .till { display: flex; flex-direction: column; align-items: center; }
-.tablet { width: 560px; padding: 14px 14px 14px; border-radius: 22px; position: relative;   /* hardware shape */
+.tablet { width: 780px; padding: 14px 14px 14px; border-radius: 22px; position: relative;   /* hardware shape */
   background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 24px 50px -20px color-mix(in srgb, var(--device-glass) 60%, transparent), inset 0 1px 0 color-mix(in srgb, var(--on-device-key) 18%, transparent); }
 .cam { position: absolute; top: 6px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--device-glass); box-shadow: inset 0 0 2px var(--on-device-key); }
-.screen { width: 532px; height: 340px; border-radius: var(--radius-control); overflow: hidden; position: relative; background: var(--bg-base); color: var(--text-primary); font-family: var(--font-body); font-size: 13px; }
+.screen { width: 752px; height: 480px; border-radius: var(--radius-control); overflow: hidden; position: relative; background: var(--bg-base); color: var(--text-primary); font-family: var(--font-body); font-size: 13px; }
 .screen.dark { color-scheme: dark; }
 .screen .app { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .stand { width: 200px; height: 46px; margin-top: -2px; border-radius: 0 0 14px 14px; background: linear-gradient(180deg, var(--device-glass), var(--device-shell)); display: flex; align-items: center; justify-content: center; } /* hardware shape */
 .stand .mark { width: 18px; color: var(--on-device-key); opacity: .6; }
 .stand .mark svg { width: 100%; height: auto; display: block; }
-.drawer { width: 560px; height: 54px; margin-top: 10px; border-radius: var(--radius-card); background: linear-gradient(180deg, var(--device-shell-edge), var(--device-shell)); position: relative; overflow: visible; }
+.drawer { width: 780px; height: 54px; margin-top: 10px; border-radius: var(--radius-card); background: linear-gradient(180deg, var(--device-shell-edge), var(--device-shell)); position: relative; overflow: visible; }
 .drawer-face { position: absolute; inset: 8px 10px; border-radius: 6px; background: var(--device-key); transition: transform .4s ease; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--on-device-key); font: 600 11px var(--font-body);  }
 .drawer.open .drawer-face { transform: translateY(26px); }
 .handle { width: 80px; height: 6px; border-radius: 3px; background: var(--device-glass); }
@@ -73,18 +73,18 @@
 .tabbar button[aria-current] { color: var(--brand-ink); }
 .tabbar .ic { width: 18px; height: 18px; }
 .ic svg { width: 100%; height: 100%; display: block; }
-.sell { display: grid; grid-template-columns: minmax(0, 1fr) 190px; height: 100%; }
+.sell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 38%); height: 100%; }
 .grid-side { padding: 8px; overflow: auto; }
 .cats { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
 .pill { min-height: 28px; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: 600 11px var(--font-body); cursor: pointer; }
 .pill.on { background: var(--brand-primary); color: var(--on-brand); border-color: var(--brand-primary); }
-.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; }
 .pgrid.small { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); padding: 0 8px; }
 .prod { min-height: 64px; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-primary); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 6px 8px; text-align: start; cursor: pointer; }
 .prod.out { border-style: dashed; }
-.prod .nm { font-weight: 600; font-size: 11px; overflow-wrap: anywhere; }
+.prod .nm { font-weight: 600; font-size: 12px; overflow-wrap: anywhere; }
 .prod .pr { font-feature-settings: var(--font-feature-tabular); }
-.prod .lv { color: var(--text-secondary); font-size: 9px; }
+.prod .lv { color: var(--text-secondary); font-size: 10px; }
 .basket { border-inline-start: 1px solid var(--border-subtle); background: var(--bg-surface); padding: 8px; display: flex; flex-direction: column; min-width: 0; }
 .basket h2 { margin: 0 0 6px; font-size: 12px; }
 .basket ul { list-style: none; margin: 0; padding: 0; flex: 1; overflow: auto; }
@@ -180,11 +180,15 @@ label input { font: inherit; padding: 4px 8px; border-radius: var(--radius-contr
    button carries its name for screen readers and as a tooltip. */
 .basket ul { min-height: 40px; }
 .bact { display: flex; gap: 6px; margin-block-start: 6px; }
-.bact .mic { flex: none; width: 44px; min-height: 44px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--brand-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-.bact .mic .ic { width: 20px; height: 20px; display: inline-flex; }
-.bact .primary { flex: 1; min-width: 0; margin: 0; }
+.bact .mic, .tp-tools .mic { flex: none; width: 44px; min-height: 44px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--brand-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.bact .mic .ic, .tp-tools .mic .ic { width: 20px; height: 20px; display: inline-flex; }
+.bact .primary { flex: 1; min-width: 0; margin: 0; padding-inline: 6px; overflow-wrap: anywhere; }
+/* Tiles scroll beside a basket that always shows its total and Charge. */
+.body:has(> .sell) { display: flex; flex-direction: column; overflow: hidden; }
+.body > .sell { flex: 1; min-height: 0; height: auto; }
 
 /* TURN UPDATE 76.8: the counter tablet turned upright keeps every screen; only the shape changes */
-.counter[data-turn="upright"] { grid-template-columns: 368px 150px; }
-.counter[data-turn="upright"] .tablet { width: 368px; }
-.counter[data-turn="upright"] .screen { width: 340px; height: 532px; }
+.counter[data-turn="upright"] { grid-template-columns: 508px 150px; }
+.counter[data-turn="upright"] .tablet { width: 508px; }
+.counter[data-turn="upright"] .screen { width: 480px; height: 752px; }
+.cbasket li span:last-child { white-space: nowrap; }

@@ -21,7 +21,7 @@
 .tp-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-block: 8px; }
 .tp-menu > button { min-block-size: 48px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
 .tp-dots { position: relative; }
-.tp-n { position: absolute; inset-block-start: -4px; inset-inline-end: -4px; min-inline-size: 18px; padding-inline: 4px; box-sizing: border-box; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 700 11px/18px var(--font-body); }
+.tp-n { position: absolute; inset-block-start: 1px; inset-inline-end: 1px; min-inline-size: 18px; padding-inline: 4px; box-sizing: border-box; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 700 11px/18px var(--font-body); }
 .tp-step .popts { display: none; }
 .basket ul.tp-gave { flex: none; min-height: 0; overflow: visible; }
 .basket ul.tp-gave li { display: flex; font-size: 11px; }
@@ -49,3 +49,12 @@
 .tb-line { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; margin-block: 4px; padding-block-end: 4px; }
 .tb-line > .tp-chip { flex: none; white-space: nowrap; }
 .tb-end { margin-inline-start: auto; }
+.tp-tools { display: flex; gap: 8px; padding: 4px 8px 8px; }
+.grid-side .tp-tools { padding: 0 0 8px; }
+.tp-tool { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-block-size: 44px; padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 12px/1.25 var(--font-body); text-align: start; cursor: pointer; }
+.tp-tool .ic, .tp-tool svg { inline-size: 18px; block-size: 18px; flex: none; }
+button.tp-ln { display: block; inline-size: 100%; grid-column: 1 / -1; min-block-size: 32px; padding: 4px 0; border: 0; background: none; color: var(--text-primary); font: inherit; text-align: start; cursor: pointer; }
+.tp-ln .nm { text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.tp-said { display: block; margin: 2px 0; color: var(--text-secondary); font: 500 13px var(--font-body); overflow-wrap: anywhere; }
+.tp-two { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.tp-tips small { color: var(--text-secondary); font: 13px var(--font-body); }

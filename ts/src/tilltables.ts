@@ -25,6 +25,8 @@ export class LiveTables {
     const t = this.get(id), m = this.menu.find((x) => x.sku === sku); if (!t || t.bills.length) return tbNo("tl_why_state"); if (!m) return tbNo("tl_why_item"); if (this.out[sku]) return tbNo("tl_why_out"); if (!tbWhole(seat, 0) || seat > t.guests || !tbWhole(o.qty ?? 1)) return tbNo("tl_why_amount");
     const p = this.priceOf(sku), x = tlChoices(m, o.choices ?? {}); if (p === null) return tbNo("tl_why_price"); if (x === null) return tbNo("tl_why_choice"); const d: TbDish = { id: this.id("d"), sku, name: m.name, seat, qty: o.qty ?? 1, price: p + x, course: o.course ?? m.course ?? 1, station: m.station ?? "", note: o.note ?? "", state: "waiting", warn: this.warn(t, sku, seat), ...(o.choices ? { choices: o.choices, extra: x } : {}) }; t.off = 0; t.dishes.push(d); return { ok: true, id: d.id, warn: d.warn };
   }
+  /** What the guest asks of the kitchen, until the dish is sent: "no onions". */
+  noted(id: string, dish: string, text: string): TlRes { const d = this.get(id)?.dishes.find((x) => x.id === dish); if (!d || d.state !== "waiting") return tbNo("tl_why_state"); d.note = text.replace(/\s+/g, " ").trim().slice(0, 140); return { ok: true }; }
   /** One course goes to its stations, each dish once; the tickets say seat, note and allergy. */
   send(id: string, course: number): Record<string, TbDish[]> { const t = this.get(id), out: Record<string, TbDish[]> = {}; for (const d of t?.dishes ?? []) if (d.state === "waiting" && d.course === course) { d.state = "sent"; d.sent_at = this.now(); (out[d.station] ??= []).push(d); } return out; }
   ready(dish: string): TlRes { const d = this.dish(dish); if (d?.state !== "sent") return tbNo("tl_why_state"); d.state = "ready"; d.ready_at = this.now(); return TB_OK; }

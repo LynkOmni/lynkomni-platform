@@ -24,6 +24,8 @@ const tbEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/
 
 export class TablePart {
   view: TbView = ""; tables: LiveTables; private at = ""; private seat = 0; private course = 1; private label = ""; private guests = 2; private pick: { sku: string; got: Record<string, string[]> } | null = null;
+  /** The dish whose note is being typed, and the words so far. */
+  private noting = ""; private said_ = "";
   private how: "" | "even" | "seats" | "lines" = ""; private mine: Record<string, number> = {}; private paying = ""; private waits: Record<string, string> = {}; private note: { ok: boolean; text: string; warn?: boolean } | null = null; private uuid: Record<string, string> = {}; private ticket: Record<string, { order: string; line: number }> = {}; private carts: Record<string, string> = {}; private only = "";
   constructor(readonly cart: TillCart, menu: readonly TpItem[], price: (sku: string) => number | null, private readonly h: TbHost, service: { bp: number; from_guests: number } = { bp: 0, from_guests: 1 }) { this.tables = new LiveTables(menu, price, h.now, service); }
   private t: TbT = (k, v) => this.h.t(k, v);
@@ -42,7 +44,7 @@ export class TablePart {
   /** The table on screen, "" for none. */
   now(): string { return this.now_()?.id ?? ""; }
   /** Leaves every step (Lock, another person); the tables stay as they are. */
-  shut(): void { this.view = ""; this.note = null; this.pick = null; this.how = ""; this.mine = {}; this.drop(); }
+  shut(): void { this.noting = ""; this.said_ = ""; this.view = ""; this.note = null; this.pick = null; this.how = ""; this.mine = {}; this.drop(); }
   /** The payment step was left without paying. */
   drop(): void { this.paying = ""; if (this.cart.id && Object.values(this.carts).includes(this.cart.id)) { this.cart.id = ""; this.h.resumed(""); } }
   said(): string { if (this.view || !this.note) return ""; const x = this.note.text; this.note = null; return x; }
@@ -74,7 +76,7 @@ export class TablePart {
   private picked(d: TbDish): string { return Object.values(d.choices ?? {}).flat().map((x) => this.h.name(x)).join(", "); }
   private warnText(w: readonly string[]): string { return w.includes("ask_kitchen") ? this.t("tb_ask") : this.t("tb_warn", { x: w.map((a) => this.t(`tb_a_${a}`)).join(", ") }); }
   private dishHtml(d: TbDish): string {
-    const n = this.h.name(d.sku), p = this.picked(d); return `<li><span><strong>${tbEsc(n)}${d.qty > 1 ? ` × ${d.qty}` : ""}</strong>${p ? ` · ${tbEsc(p)}` : ""}<br><small>${tbEsc(this.guest(d.seat))} · ${tbEsc(this.t("tb_course", { n: d.course }))} · ${tbEsc(this.t(d.state === "ready" ? "ready" : `tb_st_${d.state}`))}</small>${d.warn.length ? `<small class="tb-warn">${this.h.icon("status-failed")}${tbEsc(this.warnText(d.warn))}</small>` : ""}</span><span class="tb-acts">${d.state === "ready" ? this.btn(`serve:${d.id}`, this.t("tb_bring"), "primary", "", n) : ""}${this.btn(`off:${d.id}`, this.t("tp_take_out"), "ghost", "", n)}</span></li>`;
+    const n = this.h.name(d.sku), p = this.picked(d); return `<li><span><strong>${tbEsc(n)}${d.qty > 1 ? ` × ${d.qty}` : ""}</strong>${p ? ` · ${tbEsc(p)}` : ""}<br><small>${tbEsc(this.guest(d.seat))} · ${tbEsc(this.t("tb_course", { n: d.course }))} · ${tbEsc(this.t(d.state === "ready" ? "ready" : `tb_st_${d.state}`))}</small>${d.note ? `<br><small class="tp-said">${tbEsc(d.note)}</small>` : ""}${d.warn.length ? `<small class="tb-warn">${this.h.icon("status-failed")}${tbEsc(this.warnText(d.warn))}</small>` : ""}${this.noting === d.id ? `<label class="tp-field"><span>${tbEsc(this.t("tp_note"))}</span><input id="tbNote" data-tb="note" maxlength="140" autocomplete="off" value="${tbEsc(this.said_)}" aria-label="${tbEsc(this.t("tp_note"))}: ${tbEsc(n)}" placeholder="${tbEsc(this.t("tp_note_eg"))}"></label>` : ""}</span><span class="tb-acts">${d.state === "waiting" ? this.btn(this.noting === d.id ? `noted:${d.id}` : `note:${d.id}`, this.t(this.noting === d.id ? "tp_d_do" : "tp_note"), this.noting === d.id ? "primary" : "ghost", "", n) : ""}${d.state === "ready" ? this.btn(`serve:${d.id}`, this.t("tb_bring"), "primary", "", n) : ""}${this.btn(`off:${d.id}`, this.t("tp_take_out"), "ghost", "", n)}</span></li>`;
   }
   private pickHtml(): string {
     const m = this.menu().find((x) => x.sku === this.pick!.sku)!, c = (m.choices ?? []).find((x) => !(x.id in this.pick!.got)); if (!c) return "";
@@ -98,7 +100,7 @@ export class TablePart {
   /** The kitchen's list on this device: oldest first, with the guest, the choice and what a guest must not have. */
   kitchenHtml(): string {
     const S = [...new Set(this.menu().map((m) => m.station ?? ""))], L = S.filter((s) => !this.only || s === this.only).flatMap((s) => this.tables.station(s)).sort((a, b) => a.dish.sent_at! - b.dish.sent_at!), named = S.filter(Boolean);
-    return `${named.length > 1 ? this.chips("only", [["", this.t("tb_every")], ...named.map((s) => [s, this.t(`tb_s_${s}`)] as const)], [this.only], this.t("kitchen")) : ""}${L.length ? `<ul class="tp-list">${L.map(({ table, dish: d, minutes }) => `<li><span><strong>${tbEsc(this.t("table", { label: table }))} · ${tbEsc(this.h.name(d.sku))}${d.qty > 1 ? ` × ${d.qty}` : ""}</strong>${this.picked(d) ? ` · ${tbEsc(this.picked(d))}` : ""}<br><small>${tbEsc(this.guest(d.seat))} · ${tbEsc(this.t("tb_min", { n: minutes }))}</small>${d.warn.length ? `<small class="tb-warn">${this.h.icon("status-failed")}${tbEsc(this.warnText(d.warn))}</small>` : ""}</span>${this.btn(`ready:${d.id}`, this.t("ready"), "primary", "", this.h.name(d.sku))}</li>`).join("")}</ul>` : `<p class="tp-note">${tbEsc(this.t("all_ready"))}</p>`}`;
+    return `${named.length > 1 ? this.chips("only", [["", this.t("tb_every")], ...named.map((s) => [s, this.t(`tb_s_${s}`)] as const)], [this.only], this.t("kitchen")) : ""}${L.length ? `<ul class="tp-list">${L.map(({ table, dish: d, minutes }) => `<li><span><strong>${tbEsc(this.t("table", { label: table }))} · ${tbEsc(this.h.name(d.sku))}${d.qty > 1 ? ` × ${d.qty}` : ""}</strong>${this.picked(d) ? ` · ${tbEsc(this.picked(d))}` : ""}<br><small>${tbEsc(this.guest(d.seat))} · ${tbEsc(this.t("tb_min", { n: minutes }))}</small>${d.note ? `<br><small class="tp-said">${tbEsc(d.note)}</small>` : ""}${d.warn.length ? `<small class="tb-warn">${this.h.icon("status-failed")}${tbEsc(this.warnText(d.warn))}</small>` : ""}</span>${this.btn(`ready:${d.id}`, this.t("ready"), "primary", "", this.h.name(d.sku))}</li>`).join("")}</ul>` : `<p class="tp-note">${tbEsc(this.t("all_ready"))}</p>`}`;
   }
 
   /** The till's basket carries the bill: every dish at the price it was ordered for, the offers, the service charge. */
@@ -147,15 +149,19 @@ export class TablePart {
     else if (k === "closetable") { if (take(T.close(t.id))) { this.h.emit("TableClosed", { table_id: this.uuid[t.id] }); this.view = ""; this.at = ""; } }
     else if (k === "bill") { this.how = ""; this.mine = {}; if (this.bill(t)) { this.split(t); this.view = "bill"; } }
     else if (k === "how") { this.how = v as "even"; this.split(t); } else if (k === "mine") this.mine[v] = ((this.mine[v] ?? 1) % Math.max(2, Math.min(t.guests, 9))) + 1;
+    else if (k === "note") { const d = t.dishes.find((x) => x.id === v); this.noting = v; this.said_ = d?.note ?? ""; }
+    else if (k === "noted") { const r = T.noted(t.id, v, this.said_); this.noting = ""; if (!r.ok) this.no(r.why); }
     else if (k === "splitlines") { const G: Record<number, string[]> = {}; for (const d of t.dishes) if (d.state !== "off") (G[this.mine[d.id] ?? 1] ??= []).push(d.id); take(T.split(t.id, "lines", { lines: Object.values(G) })); }
     else if (k === "pay") { const b = t.bills.find((y) => y.id === v); if (b && !b.paid && this.go(t)) { this.paying = v; this.h.pay(b.amount); } }
     return true;
   }
+  /** Typing in this part (data-tb); true when it was its own. */
+  input(key: string, value: string): boolean { if (key !== "note") return false; this.said_ = value.slice(0, 140); return true; }
   private order(t: TbTable, sku: string, choices?: Record<string, readonly string[]>): void {
     const r = this.tables.order(t.id, sku, this.seat, { course: this.course, ...(choices ? { choices } : {}) }); if (!r.ok) this.no(r.why); else if (r.warn?.length) this.note = { ok: false, warn: true, text: `${this.h.name(sku)}: ${this.warnText(r.warn)}` };
   }
   /** One ticket for each station; the note says the course, the guest, the choice and what the guest must not have. */
   private send(t: TbTable, course: number): void {
-    for (const list of Object.values(this.tables.send(t.id, course))) { const order = this.h.id(); this.h.emit("OrderSentToKitchen", { order_id: order, table_id: this.uuid[t.id], lines: list.map((d, i) => { this.ticket[d.id] = { order, line: i + 1 }; return { line_no: i + 1, product_id: d.sku, quantity_milli: d.qty * 1000, modifiers: [this.t("tb_course", { n: d.course }), this.guest(d.seat), this.picked(d), d.warn.length ? this.warnText(d.warn) : ""].filter(Boolean).join(" · ").slice(0, 300) }; }) }); }
+    for (const list of Object.values(this.tables.send(t.id, course))) { const order = this.h.id(); this.h.emit("OrderSentToKitchen", { order_id: order, table_id: this.uuid[t.id], lines: list.map((d, i) => { this.ticket[d.id] = { order, line: i + 1 }; return { line_no: i + 1, product_id: d.sku, quantity_milli: d.qty * 1000, modifiers: [this.t("tb_course", { n: d.course }), this.guest(d.seat), this.picked(d), d.note, d.warn.length ? this.warnText(d.warn) : ""].filter(Boolean).join(" · ").slice(0, 300) }; }) }); }
   }
 }

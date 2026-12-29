@@ -33,6 +33,7 @@ import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { eyeMoneyHtml } from "../../../ts/src/eye.js";
 import { LiveTill } from "../../../ts/src/tilllive.js";
 import { TablePart } from "../../../ts/src/tablepart.js";
+import { tsPlain } from "../../../ts/src/tillsell.js";
 import { TC_LABEL, TillCart, tcItem, tcNext, tcShop } from "../../../ts/src/tillcart.js";
 import { sfSample } from "../../../ts/src/selflive.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
@@ -269,9 +270,11 @@ const staffTill = (): boolean => S.toggles.has("staff_till");
 const nowSell = (): number => Math.floor(Date.now() / 1000), sellBy = (): string => (staffTill() ? GATE.who : TILL.staff.find((x) => x.role === S.role)?.person ?? TILL.staff[0]!.person);
 /** What the kitchen knows of each thing on the menu: its station, its course and what is in it (sample values; a shop sets them in Tills and prices). */
 const MENU: Record<string, Partial<TcItem>> = { Bread: { station: "kitchen", course: 1, allergens: ["gluten"] }, "Eggs, tray of 30": { station: "kitchen", course: 2, allergens: ["eggs"] }, "Milk 500 ml": { station: "bar", course: 1, allergens: ["milk"] }, "Water 1.5 L": { station: "bar", course: 1, allergens: [] }, "Soda 300 ml": { station: "bar", course: 1, allergens: [] } };
-const SERVICE_LINE: TcItem = { id: newId(), name: "tb_service", price: 0, category: "service", no_offers: true };   // the service charge is a line of its own on a table's bill
-const SELL = new LiveTill(tcShop({ items: [...CATALOG, SERVICE_LINE], people: TILL.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [CATALOG.find((p) => p.name === "Bread")!.id], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "MP", nowSell);
-const BASKET = new TillCart(SELL, () => [...CATALOG, { ...SERVICE_LINE, name: t("tb_service") }], sellBy); S.cart = BASKET;
+const SERVICE_LINE: TcItem = { id: newId(), name: "tb_service", price: 0, category: "service", no_offers: true };
+/** Any amount without an item: one for each kind of goods this shop sells. */
+const ANY: TcItem[] = ["food", "drinks", "household"].map((k) => ({ id: newId(), name: k, price: 0, category: k === "household" ? "home" : k }));   // the service charge is a line of its own on a table's bill
+const SELL = new LiveTill(tcShop({ items: [...CATALOG, SERVICE_LINE, ...ANY], people: TILL.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [CATALOG.find((p) => p.name === "Bread")!.id], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "MP", nowSell);
+const BASKET = new TillCart(SELL, () => [...CATALOG, { ...SERVICE_LINE, name: t("tb_service") }, ...ANY.map((x) => ({ ...x, name: t(x.name) }))], sellBy); S.cart = BASKET;
 /** Tables on the waiter's phone, the same part as on the counter (ts/src/tablepart.ts); the sample house adds 10 % from six guests on. */
 let AT_TABLE = false;   // the payment on screen is a table's bill
 const TABLES: TablePart = new TablePart(BASKET, CATALOG.filter((p) => MENU[p.name]).map((p) => tcItem({ ...p, ...MENU[p.name] })), (sku) => CATALOG.find((p) => p.id === sku)?.price ?? null, {
@@ -280,7 +283,7 @@ const TABLES: TablePart = new TablePart(BASKET, CATALOG.filter((p) => MENU[p.nam
   pay: (n) => { AT_TABLE = true; PART.asks(n); S.input = ""; if (PART.ready()) { S.tab = "sell"; S.view = "pay"; } }, resumed: (cart) => { S.current = cart ? S.sales.find((x) => x.till === cart) ?? null : null; } }, { bp: 1000, from_guests: 6 });
 /** The counter next door: a basket held there can go on here. */
 const NEXT = tcNext(SELL.shop, nowSell, CATALOG.filter((p) => p.name === "Bread").flatMap((p) => [p.id, p.id])), SELFS = sfSample(SELL.shop, nowSell, CATALOG.find((p) => p.name === "Bread")!.id, null);
-const PART: TillPart = new TillPart(BASKET, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? id), staff: TILL, who: sellBy, now: nowSell, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
+const PART: TillPart = new TillPart(BASKET, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? (ANY.some((x) => x.id === id) ? t(ANY.find((x) => x.id === id)!.name) : id)), staff: TILL, kinds: () => ANY.map((x) => [x.id, t(x.name)] as const), ownNote: true, tips: () => restaurantLimits(ent()).tips, who: sellBy, now: nowSell, clock: (ms) => clock(ms), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, digits: (x) => asciiDigits(x), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
   day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
   tills: () => (online() ? [{ n: 2, till: NEXT }] : []), selfs: () => (online() ? SELFS : []), weight: (g) => new Intl.NumberFormat(S.lang, { style: "unit", unit: "gram" }).format(g), 
   ...tillDoors(BASKET, { emit: (type, p) => { emit(type, p); }, currency: () => pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: (sku, n) => { S.levels = { ...S.levels, [sku]: level(sku) + n }; },
@@ -485,7 +488,7 @@ function tick(): void {
 /** The cloud never blocks a sale; it flags stock that went below zero so the owner can count it (server-only event). */
 function cloudChecksStock(e: Ev): void {
   for (const l of (e.payload as SalePayload).lines) {
-    if (level(l.product_id) < 0 && !S.flagged.has(l.product_id)) {
+    if (item(l.product_id) && level(l.product_id) < 0 && !S.flagged.has(l.product_id)) {
       S.flagged.add(l.product_id);
       emit("NegativeStockFlagged", { product_id: l.product_id, projected_milli: level(l.product_id), as_of_cursor: e.n }, "server");
       notice("n_below_zero", { product: item(l.product_id)?.name ?? "" }); run("negative-stock-flag");
@@ -535,6 +538,7 @@ function payPart(wayId: string, amount: number, tendered?: number): PaymentPaylo
     const c = cust(); if (c) { c.owes += amount; emit("CustomerCreditRecorded", { credit_id: newId(), customer_id: c.id, sale_id: s.sale.sale_id, amount, currency: pack().currency }); }
   }
   if (wayId === "cash") s.tendered = tendered;
+  const tip = PART.sell.tipTake(amount); if (tip) emit("TipRecorded", { tip_id: newId(), sale_id: s.sale.sale_id, amount: tip, currency: pack().currency });
   return p;
 }
 function finishPay(): void {
@@ -1099,8 +1103,8 @@ function sell(): string {
   switch (S.view) {
     case "basket": {
       const c2 = cust();
-      return `${topBar(t("basket"), "view:main")}<div class="body">${practiceBanner()}<ul class="list">${S.cart.lines().map((l) => `<li><div class="rowbtn"><span class="main"><span class="nm">${esc(l.product.name)}</span><span class="sub">${esc(money(l.product.price))}</span></span>
-        <span class="stepper" data-item="quantity"><button class="iconbtn" data-act="dec:${l.product.id}" aria-label="-1 ${esc(l.product.name)}">${icon(l.qtyMilli > 1000 ? "ui-minus" : "ui-trash")}</button><output>${qtyText(l.qtyMilli)}</output><button class="iconbtn" data-act="inc:${l.product.id}" aria-label="+1 ${esc(l.product.name)}">${icon("ui-plus")}</button></span></div></li>`).join("") || `<li><p class="info">${esc(t("empty_basket"))}</p></li>`}</ul>${PART.basketHtml()}
+      return `${topBar(t("basket"), "view:main")}<div class="body">${practiceBanner()}<ul class="list">${S.cart.lines().map((l) => `<li><div class="rowbtn"><span class="main">${PART.sell.lineHtml(l, l.product.name)}<span class="sub">${esc(money(l.product.price))}</span></span>
+        <span class="stepper" data-item="quantity"><button class="iconbtn" data-act="tp:less:${l.line}" aria-label="-1 ${esc(l.product.name)}">${icon(l.qtyMilli > 1000 ? "ui-minus" : "ui-trash")}</button><output>${qtyText(l.qtyMilli)}</output><button class="iconbtn" data-act="tp:plus:${l.line}" aria-label="+1 ${esc(l.product.name)}">${icon("ui-plus")}</button></span></div></li>`).join("") || `<li><p class="info">${esc(t("empty_basket"))}</p></li>`}</ul>${PART.basketHtml()}
         <label class="field" data-item="note"><span>${esc(t("sale_note"))}</span><input id="noteIn" autocomplete="off" value="${esc(S.saleNote)}" data-in="salenote" data-draft="salenote" placeholder="${esc(t("hint_note"))}" aria-label="${esc(t("sale_note"))}"></label>
         <label class="field" data-item="attach_customer"><span>${esc(t("attach_customer"))}</span><select id="custSel" data-in="customer"><option value="">${esc(t("no_customer"))}</option>${CUSTOMERS.map((x) => `<option value="${x.id}" ${x.id === S.customer ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
         ${c2 ? `<p class="sub">${esc(t("customer_attached", { name: c2.name }))}</p>` : ""}</div>
@@ -1109,14 +1113,14 @@ function sell(): string {
     case "pay":
       return `${topBar(t("charge"), "view:basket")}<div class="body">${due(tot)}<p class="info">${esc(t("how_pay"))}</p>
         ${PAY_WAYS.map((w) => { const ok = wayOk(w.id), off = w.online && !online(); return `<button class="method${ok ? "" : " off"}" data-act="way:${w.id}" data-item="${w.id}">${icon(w.id === "cash" ? "ui-receipt" : w.id === "credit" ? "ui-user" : w.id === "qr" || w.id === "pay_link" ? "ui-qr" : w.id === "bank_transfer" ? "ui-pay-bank" : w.id === "mobile_money" ? "ui-pay-mobile-money" : "ui-pay-card")}<span>${esc(t("way_" + w.id))}</span>${!ok ? `<em>${esc(t("coming_soon"))}</em>` : off ? `<em>${esc(t("st_queued"))}</em>` : w.online ? `<em>${esc(t("sandbox"))}</em>` : ""}${icon("ui-chevron-right", "ic fwd")}</button>`; }).join("")}
-        ${PART.paidHtml()}${AT_TABLE ? "" : `<button class="method" data-act="view:split" data-item="split">${icon("ui-grid")}<span>${esc(t("way_split"))}</span>${icon("ui-chevron-right", "ic fwd")}</button>`}
+        ${PART.paidHtml()}${AT_TABLE ? "" : `<button class="method" data-act="view:split" data-item="split">${icon("ui-grid")}<span>${esc(t("way_split"))}</span>${icon("ui-chevron-right", "ic fwd")}</button>`}${PART.sell.tipHtml(tot)}
         <p class="info" data-item="proof_warning">${icon("ui-warning")}<span>${esc(t("proof_warning"))}</span></p></div>`;
     case "cash": {
-      const given = Number(S.input || "0"), enough = given >= tot;
-      return `${topBar(t("way_cash"), "view:pay")}<div class="body">${due(tot)}
+      const given = Number(S.input || "0"), all = tot + PART.sell.tipOn(tot), enough = given >= all;
+      return `${topBar(t("way_cash"), "view:pay")}<div class="body">${due(all)}
         <label class="field"><span>${esc(t("cash_given"))}</span><input id="cashIn" inputmode="numeric" autocomplete="off" value="${esc(S.input)}" data-in="cash" placeholder="${esc(hintFor("amount", t, locale()))}" aria-label="${esc(t("cash_given"))}"></label>
-        <div class="quick">${quickCash(tot, NOTES).map((v) => `<button data-act="cash:${v}">${esc(money(v))}</button>`).join("")}</div>
-        <div class="change ${enough ? "ok" : ""}"><span>${esc(t("change"))}</span><strong>${enough ? esc(money(change(tot, given))) : "–"}</strong></div></div>
+        <div class="quick">${quickCash(all, NOTES).map((v) => `<button data-act="cash:${v}">${esc(money(v))}</button>`).join("")}</div>
+        <div class="change ${enough ? "ok" : ""}"><span>${esc(t("change"))}</span><strong>${enough ? esc(money(change(all, given))) : "–"}</strong></div></div>
         <div class="foot"><button class="primary" data-act="paycash" ${enough ? "" : "disabled"}>${esc(t("complete"))}</button></div>`;
     }
     case "momo": {
@@ -1175,9 +1179,9 @@ function sell(): string {
     default: {
       const cats = ["all", "food", "drinks", "home"];
       const q = S.search.trim().toLowerCase();
-      const items = CATALOG.filter((p) => (S.category === "all" || p.category === S.category) && (!q || p.name.toLowerCase().includes(q) || (p.barcode ?? "").includes(q)));
+      const items = PART.sell.order(CATALOG.filter((p) => (S.category === "all" || p.category === S.category) && (!q || tsPlain(p.name).includes(tsPlain(q)) || (p.barcode ?? "").includes(q))));
       return `${topBar(t("tab_sell"))}${practiceBanner()}<div class="selltools"><label class="search" data-item="search"><span class="sr">${esc(t("search"))}</span><input id="searchIn" data-in="search" aria-label="${esc(t("search"))}" placeholder="${esc(t("hint_search"))}" value="${esc(S.search)}" autocomplete="off"></label>
-        <button class="iconbtn" data-act="scan" data-item="scan" aria-label="${esc(t("scan"))}">${icon("ui-qr")}</button><button class="iconbtn" data-act="voice" data-item="voice" aria-label="${esc(t("sell_by_voice"))}">${icon("ui-mic")}</button></div>
+        <button class="iconbtn" data-act="scan" data-item="scan" aria-label="${esc(t("scan"))}">${icon("ui-qr")}</button><button class="iconbtn" data-act="voice" data-item="voice" aria-label="${esc(t("sell_by_voice"))}">${icon("ui-mic")}</button><button class="iconbtn" data-act="tp:open:any" aria-label="${esc(t("tp_any"))}">${icon("ui-plus")}</button></div>
         <div class="cats" data-item="categories">${cats.map((k) => `<button data-act="cat:${k}" aria-pressed="${S.category === k}">${esc(t(k === "home" ? "household" : k))}</button>`).join("")}</div>
         <div class="body"><div class="grid">${items.map((p) => { const ql = S.cart.lines().find((l) => l.product.id === p.id); return `<button class="tile" data-act="add:${p.id}"><span class="nm">${esc(p.name)}</span><span class="pr">${esc(money(p.price))}</span>${ql ? `<span class="qty">${qtyText(ql.qtyMilli)}</span>` : ""}</button>`; }).join("") || `<p class="info">${esc(t("no_results"))}</p>`}</div>
         <div class="quick sellmore"><button data-act="view:sales">${esc(t("sales_today"))}</button><button data-act="view:shift">${esc(t("shift"))}</button><button data-act="tab:services">${esc(t("services_for_customers"))}</button><button data-act="view:practice">${esc(t("practice_mode"))}</button></div>${flash()}</div>
@@ -2511,7 +2515,7 @@ function act(a: string): void {
       case "voice": { for (const [id, q] of parseVoice(t("voice_sample"), CATALOG)) { const p = item(id); if (p) S.cart.add(p, P(q)); } toast(t("heard", { text: t("voice_sample") })); return; }
       case "way": payWith(v); return;
       case "cash": S.input = v; draw(); return;
-      case "paycash": { const g = Number(S.input || "0"); if (g >= total()) { payPart("cash", total(), g); finishPay(); } return; }
+      case "paycash": { const g = Number(S.input || "0"); const more = PART.sell.tipOn(total()); if (g >= total() + more) { payPart("cash", total(), g - more); finishPay(); } return; }
       case "payonline": { const p = payPart(S.receiptWay || "mobile_money", total()); if (p && online()) askProvider(S.current as Sale, p); finishPay(); return; }
       case "paycredit": if (!creditNeedsCustomer("credit", S.customer || null)) { payPart("credit", total()); finishPay(); } return;
       case "splitadd": { const n = Number(S.input || "0"); if (n > 0) S.parts.push({ way: v, amount: n }); S.input = ""; draw(); return; }
@@ -2747,7 +2751,7 @@ function wire(): void {
     act(a);
   });
   const display = $("#display");
-  display.addEventListener("input", (ev) => { const e0 = ev.target as HTMLInputElement; if (e0.dataset["tp"] && PART.input(e0.dataset["tp"], e0.value)) return; if (!DSH.input(ev.target as HTMLInputElement)) onInput(ev.target as HTMLInputElement); });
+  display.addEventListener("input", (ev) => { const e0 = ev.target as HTMLInputElement; if (e0.dataset["tp"] && PART.input(e0.dataset["tp"], e0.value)) return; if (e0.dataset["tb"] && TABLES.input(e0.dataset["tb"], e0.value)) return; if (!DSH.input(ev.target as HTMLInputElement)) onInput(ev.target as HTMLInputElement); });
   display.addEventListener("change", (ev) => onChange(ev.target as HTMLInputElement & HTMLSelectElement));
   // "Ask about this": press and hold a figure (TRUST.ask_about.hold_ms); the Ask button does the same for keyboards and buttons-only screens
   let holdTimer = 0;

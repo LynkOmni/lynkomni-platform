@@ -4,7 +4,7 @@
 import { Cart } from "./pos.js";
 import type { CartLine, PaymentMethod, PaymentPayload, Product } from "./pos.js";
 import { LiveTill } from "./tilllive.js";
-import type { TlRole, TlSale, TlShop } from "./tilllive.js";
+import type { TlRes, TlRole, TlSale, TlShop } from "./tilllive.js";
 import type { TpChoice, TpItem, TpOffer, TpTotal } from "./tillprice.js";
 
 export interface TcItem extends Product { age?: number; allergens?: readonly string[]; choices?: readonly TpChoice[]; station?: string; course?: number; no_offers?: boolean; /** Sold by weight: its number on the labels of the shop's scale; the price is for a kilogram. */ scale?: string }
@@ -31,6 +31,8 @@ export class TillCart extends Cart {
     const r = this.till.open(by); this.why = r.why ?? ""; return (this.id = r.id ?? "");
   }
   override add(product: Product, qtyMilli = 1000): void { const id = this.start(); if (!id) return; const r = this.till.add(id, product.id, qtyMilli); this.why = r.why ?? ""; if (!r.ok && !this.sale()?.lines.length) { this.till.drop(id, this.who(), "-"); this.id = ""; } }
+  /** Any amount without an item of its own: only the kind of goods, so tax and reports stay right. Each one is a line of its own. */
+  any(kind: string, amount: number): TlRes { const id = this.start(); if (!id) return { ok: false, why: this.why }; const r = this.till.add(id, kind, 1000, { price: amount }); this.why = r.why ?? ""; return r; }
   /** Whatever the scanner read: a product's own code, or a label of the shop's scale. The goods it was, or null and why. */
   scan(code: string): TcItem | null { const id = this.start(); if (!id) return null; const r = this.till.scan(id, code), s = this.sale(), l = s?.lines.find((x) => x.id === r.id); this.why = r.why ?? ""; if (!r.ok) { if (!s?.lines.length) { this.till.drop(id, this.who(), "-"); this.id = ""; } return null; } return this.products().find((p) => p.id === l?.sku) ?? null; }
   /** One piece less of what was added last; weighed goods go as they were weighed. */
@@ -55,7 +57,7 @@ export class TillCart extends Cart {
   worked(): TpTotal | null { const s = this.sale(); return s?.lines.length ? this.till.total(s.id) : null; }
   override lines(): readonly CartLine[] {
     const s = this.sale(), t = this.worked(); if (!s || !t) return (this.items = []);
-    return (this.items = s.lines.flatMap((l, i) => { const p = this.products().find((x) => x.id === l.sku); return p ? [{ product: p.price === l.unit + l.extra ? p : { ...p, price: l.unit + l.extra }, qtyMilli: l.qty, discount: t.lines[i]!.off + t.lines[i]!.hand }] : []; }));
+    return (this.items = s.lines.flatMap((l, i) => { const p = this.products().find((x) => x.id === l.sku); return p ? [{ product: p.price === l.unit + l.extra ? p : { ...p, price: l.unit + l.extra }, qtyMilli: l.qty, discount: t.lines[i]!.off + t.lines[i]!.hand, line: l.id, ...(s.notes?.[l.id] ? { note: s.notes[l.id]! } : {}) }] : []; }));
   }
   override count(): number { this.lines(); return super.count(); }
   override total(): number { this.lines(); return super.total(); }

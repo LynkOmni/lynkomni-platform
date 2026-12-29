@@ -70,7 +70,7 @@ const S = {
   lang: "en", country: "", dark: false, online: true, fail: false, realUser: false, practice: false, tier: "plus" as (typeof TIERS)[number], type: "shop" as BusinessType,
   tab: "sell" as Tab, view: "locked" as View, pin: "", unlocked: false, idleTicks: 0, cat: "all", cart: new Cart(), current: null as Sale | null, sales: [] as Sale[], levels: {} as Levels,
   method: "cash" as PaymentMethod, tendered: 0, flash: "", shift: null as { id: string; float: number; cash: number } | null, counted: "", seen: false, receiptNo: 0, ticks: 0,
-  cdisplay: "welcome" as "welcome" | "basket" | "pay" | "thanks", registered: true, lastInput: Date.now(), tipPct: 0,
+  cdisplay: "welcome" as "welcome" | "basket" | "pay" | "thanks", registered: true, lastInput: Date.now(),
   clocked: {} as Record<string, number>, deliveries: [] as { id: string; partner: string; price: number; state: UserState }[], prefer: "cheapest" as "cheapest" | "fastest", riders: 0,
   group: { total: 6_000_000, target: 10_000_000, joined: false, outcome: "" as "" | "reached" | "failed" }, setup: new Set<string>(), credit: [{ name: "Aline", owes: 4500, due: 3 }, { name: "Eric", owes: 12000, due: -2 }] as { name: string; owes: number; due: number }[], heard: "",
 };
@@ -96,15 +96,19 @@ const CATALOG: Item[] = ([["p_rice", 1500, 1150, "food", 24, "6001"], ["p_sugar"
 S.levels = Object.fromEntries(CATALOG.map((p) => [p.id, p.level]));
 /** One till, one basket (ts/src/tillcart.ts), with the sample shop's offer and its code. The shop sets both in Tills and prices. */
 const nowSec = (): number => Math.floor(Date.now() / 1000), BREAD = CATALOG.find((p) => p.name === "p_bread")!.id;
-const SERVICE: TcItem = { id: newId(), name: "tb_service", price: 0, category: "service", no_offers: true };   // the service charge is a line of its own on a table's bill
-const TILL = new LiveTill(tcShop({ items: [...CATALOG, SERVICE], people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "CT", nowSec);
-const CART = new TillCart(TILL, () => [...CATALOG, SERVICE], () => WHO); S.cart = CART;
+const SERVICE: TcItem = { id: newId(), name: "tb_service", price: 0, category: "service", no_offers: true };
+/** Any amount without an item: one for each kind of goods this shop sells. */
+const ANY: TcItem[] = ["food", "drinks", "home"].map((k) => ({ id: newId(), name: `cat_${k}`, price: 0, category: k }));   // the service charge is a line of its own on a table's bill
+const TILL = new LiveTill(tcShop({ items: [...CATALOG, SERVICE, ...ANY], people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "CT", nowSec);
+const CART = new TillCart(TILL, () => [...CATALOG, SERVICE, ...ANY], () => WHO); S.cart = CART;
+/** Customers the shop knows. Grace is in its group of regular customers, with a bread price of their own. */
+TILL.shop.prices.push({ sku: BREAD, price: 900, from: 0, customers: "regular" }); const BUYERS = [{ id: newId(), name: "Aline" }, { id: newId(), name: "Eric" }, { id: newId(), name: "Grace", group: "regular" }];
 /** The counter next door: a basket held there can go on here. */
 const NEXT = tcNext(TILL.shop, nowSec, [BREAD, BREAD]), SELFS = sfSample(TILL.shop, nowSec, BREAD, CATALOG.find((p) => p.age)!.id);
 /** The camera above the self-checkouts' scale learns from staff here: with this tablet's camera, or on drawn goods, labelled Sample. */
 const PLATE = new LiveGoodEye(), CAM = new ScanCam(new AccessGate({ root: () => $("#screen"), t: () => t, device: "shared", where: "android", icon: (id) => icon(id), deviceOn: () => KIT.access }), () => undefined, () => draw(), "tpVideo"); let turns = 0;
 function plateHtml(): string { const c = CAM.view(); return `${c.state === "on" ? `<video class="slf-eye" id="tpVideo" muted playsinline aria-label="${esc(t("slf_l_look"))}"></video>` : `<p class="note">${esc(t("slf_try"))}</p>`}${c.state === "none" ? "" : `<button type="button" data-act="platecam">${esc(t(c.state === "on" ? "slf_camera_off" : "slf_camera"))}</button>`}`; }
-const PART = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : t(CATALOG.find((p) => p.id === id)?.name ?? "") || id), staff: STAFF, who: () => WHO, now: nowSec, clock: (ms) => C.clock(ms), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, digits: (x) => plain(x), gaveBack, day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
+const PART = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : t([...CATALOG, ...ANY].find((p) => p.id === id)?.name ?? "") || id), staff: STAFF, kinds: () => ANY.map((p) => [p.id, t(p.name)] as const), buyers: () => (LIMITED ? [] : BUYERS), tips: () => restaurantLimits(ent()).tips, who: () => WHO, now: nowSec, clock: (ms) => C.clock(ms), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, digits: (x) => plain(x), gaveBack, day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
   tills: () => (S.online ? [{ n: 2, till: NEXT }] : []), selfs: () => (S.online ? SELFS : []), eye: { eye: PLATE, html: plateHtml, look: (sku) => { const v = document.getElementById("tpVideo") as HTMLVideoElement | null, x = LOOSE[CATALOG.find((p) => p.id === sku)?.name ?? ""]; return v ? geGrab(v) : x ? geDrawn(x[1], ++turns) : null; } }, weight: (g) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "gram" }).format(g), 
   ...tillDoors(CART, { emit: (type, p) => { LOG.emit(type, p); }, currency: () => C.pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: (sku, n) => { S.levels = { ...S.levels, [sku]: (S.levels[sku] ?? 0) + n }; },
     paid: () => { const left = CART.due() > 0; S.view = left ? "pay" : "done"; S.cdisplay = left ? "pay" : "thanks"; }, drawer: { cash: () => S.shift?.cash ?? 0, add: (n) => { if (S.shift) { S.shift.cash += n; S.seen = false; } openDrawer(); } } }) });
@@ -142,7 +146,7 @@ const toast = (m: string): void => { S.flash = m; draw(); window.setTimeout(() =
 
 // ---- the sandbox cloud: stock flags and provider answers
 function onAccepted(e: { type: string; payload: unknown; n: number }): void {
-  if (e.type === "SaleRecorded") for (const l of (e.payload as SalePayload).lines) if ((S.levels[l.product_id] ?? 0) < 0) LOG.emit("NegativeStockFlagged", { product_id: l.product_id, projected_milli: S.levels[l.product_id], as_of_cursor: e.n }, "server");
+  if (e.type === "SaleRecorded") for (const l of (e.payload as SalePayload).lines) if (CATALOG.some((p) => p.id === l.product_id) && (S.levels[l.product_id] ?? 0) < 0) LOG.emit("NegativeStockFlagged", { product_id: l.product_id, projected_milli: S.levels[l.product_id], as_of_cursor: e.n }, "server");
 }
 /** Counter mode (CHAT UPDATE 74.9): chats from the shop's own LynkKiosk come to this counter, and it rings until somebody opens them. */
 setChatPictures(DATA.brand.identity);
@@ -193,15 +197,15 @@ function recordSale(): Sale {
   S.sales.unshift(s); S.current = s; return s;
 }
 function pay(method: PaymentMethod, tendered?: number): void {
-  const amount = PART.takes(); if (!amount) { draw(); return; } const whole = amount === total();
+  const amount = PART.takes(); if (!amount) { draw(); return; } const extra = PART.sell.tipOn(amount); if (tendered !== undefined) tendered -= extra; const whole = amount === total();
   const id = newId(); if (!CART.took({ payment_id: id, method, amount }, method === "cash" ? Math.max(amount, tendered ?? amount) : undefined)) { toast(PART.refused()); return; } PART.took();
   const s = recordSale(), table = TABLES.busy(); TABLES.began(id); const p = paymentPayload(id, s.sale.sale_id, method, amount);
   s.payments.push(p); LOG.emit("PaymentRecorded", p);
   if (method === "cash") { if (whole) s.tendered = tendered; if (S.shift) { S.shift.cash += amount; S.seen = false; } TABLES.answered(id, true); const left = CART.due() > 0; S.view = left ? (table ? "main" : "pay") : "done"; S.cdisplay = left ? "pay" : "thanks"; openDrawer(); } else { S.view = "waiting"; S.cdisplay = "pay"; }
-  if (S.tipPct && restaurantLimits(ent()).tips) { const tip = Math.round(amount * S.tipPct / 100); s.tip = (s.tip ?? 0) + tip; LOG.emit("TipRecorded", { tip_id: newId(), sale_id: s.sale.sale_id, amount: tip, currency: C.pack().currency }); }
+  const tip = PART.sell.tipTake(amount); if (tip) { s.tip = (s.tip ?? 0) + tip; LOG.emit("TipRecorded", { tip_id: newId(), sale_id: s.sale.sale_id, amount: tip, currency: C.pack().currency }); }
   draw();
 }
-function newSale(): void { S.cart.clear(); PART.shut(); S.current = null; S.tendered = 0; S.view = "main"; S.tab = S.type === "restaurant" ? "tables" : "sell"; S.cdisplay = "welcome"; S.tipPct = 0; draw(); }
+function newSale(): void { S.cart.clear(); PART.shut(); S.current = null; S.tendered = 0; S.view = "main"; S.tab = S.type === "restaurant" ? "tables" : "sell"; S.cdisplay = "welcome"; draw(); }
 const last = (): PaymentPayload | undefined => S.current?.payments[S.current.payments.length - 1];
 function openDrawer(): void { const d = $("#drawer"); d.classList.add("open"); $("#drawerStatus").textContent = t("cash_in_drawer"); window.setTimeout(() => { d.classList.remove("open"); $("#drawerStatus").textContent = ""; }, reducedMotion() ? 200 : 1800); }
 function printReceipt(): void {
@@ -255,24 +259,24 @@ function top(title: string): string {
 }
 function sellScreen(): string {
   const cats = ["all", "food", "drinks", "home"];
-  const items = CATALOG.filter((p) => S.cat === "all" || p.category === S.cat);
+  const items = PART.sell.order(CATALOG.filter((p) => S.cat === "all" || p.category === S.cat));
   const cur = C.pack().currency, second = total() === 0 ? null : secondCurrency(total(), cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals));
-  return `<div class="sell"><div class="grid-side"><div class="cats">${cats.map((c) => `<button class="pill${S.cat === c ? " on" : ""}" data-act="cat:${c}">${esc(t(`cat_${c}`))}</button>`).join("")}</div>
+  return `<div class="sell"><div class="grid-side">${PART.sell.toolsHtml(`<button class="mic" data-act="voice" aria-label="${esc(t("voice"))}" title="${esc(t("voice"))}">${icon("ui-mic")}</button>`)}<div class="cats">${cats.map((c) => `<button class="pill${S.cat === c ? " on" : ""}" data-act="cat:${c}">${esc(t(`cat_${c}`))}</button>`).join("")}</div>
     <div class="pgrid">${items.map((p) => `<button class="prod${(S.levels[p.id] ?? 0) <= 0 ? " out" : ""}" data-act="add:${p.id}"><span class="nm">${esc(t(p.name))}</span><span class="pr">${esc(money(p.price))}</span><span class="lv">${esc(t("in_stock", { n: qtyText(S.levels[p.id] ?? 0) }))}</span></button>`).join("")}</div></div>
-    <div class="basket"><h2>${esc(t("basket"))}</h2><ul>${S.cart.lines().map((l) => `<li><span class="nm">${esc(t(l.product.name))}</span><span class="q"><button data-act="minus:${l.product.id}" aria-label="${esc(t("cancel"))}">${icon("ui-minus")}</button>${qtyText(l.qtyMilli)}<button data-act="add:${l.product.id}" aria-label="${esc(t("next"))}">${icon("ui-plus")}</button></span><span class="pr">${esc(money(l.product.price * l.qtyMilli / 1000))}</span></li>`).join("") || `<li class="empty">${esc(t("new_sale"))}</li>`}</ul>
+    <div class="basket"><h2>${esc(t("basket"))}</h2><ul>${S.cart.lines().map((l) => `<li>${PART.sell.lineHtml(l, t(l.product.name))}<span class="q"><button data-act="tp:less:${l.line}" aria-label="${esc(t("tp_take_out"))}: ${esc(t(l.product.name))}">${icon("ui-minus")}</button>${qtyText(l.qtyMilli)}<button data-act="tp:plus:${l.line}" aria-label="${esc(t("tp_add"))}: ${esc(t(l.product.name))}">${icon("ui-plus")}</button></span><span class="pr">${esc(money(l.product.price * l.qtyMilli / 1000))}</span></li>`).join("") || `<li class="empty">${esc(t("new_sale"))}</li>`}</ul>
     ${PART.basketHtml()}<div class="tot"><span>${esc(t("total"))}</span><strong>${esc(money(total()))}</strong></div>${second ? `<p class="second">${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</p>` : ""}
-    <div class="bact"><button class="mic" data-act="voice" aria-label="${esc(t("voice"))}" title="${esc(t("voice"))}">${icon("ui-mic")}</button>${PART.moreHtml("mic")}<button class="primary" data-act="charge" ${S.cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button></div></div></div>`;
+    <div class="bact">${PART.moreHtml("mic")}<button class="primary" data-act="charge" ${S.cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button></div></div></div>`;
 }
 function payScreen(): string {
   const methods: PaymentMethod[] = ["cash", "card", "mobile_money", "bank_transfer"];
   const l = last(); const failed = l && l.status === "failed";
   return `<div class="paybox"><h2>${esc(money(PART.asked() || CART.due() || total()))}</h2>${failed ? noticeHtml(t, { level: "error", text: t("failed_try_again"), how: t("fd_choose_other") }) : ""}<p class="note">${esc(t("not_proof"))}</p>${PART.payHtml()}
     <div class="methods">${methods.map((m) => { const ok = C.methodOk(m, S.realUser); return `<button class="method" data-act="method:${m}" ${ok ? "" : 'aria-disabled="true"'}>${icon(m === "cash" ? "ui-pay-wallet" : m === "card" ? "ui-pay-card" : m === "mobile_money" ? "ui-pay-mobile-money" : "ui-pay-bank")}<span>${esc(t(m))}</span>${ok ? "" : `<small>${esc(t("coming_soon"))}</small>`}</button>`; }).join("")}</div>
-    ${restaurantLimits(ent()).tips ? `<div class="tips"><span>${esc(t("tip"))}</span>${[0, 5, 10, 15].map((p) => `<button class="pill${S.tipPct === p ? " on" : ""}" data-act="tip:${p}">${p}%</button>`).join("")}<small>${esc(t("tips_belong"))}</small></div>` : ""}
+    ${PART.sell.tipHtml(PART.takes() || CART.due())}
     <button class="link" data-act="back">${esc(t("back"))}</button></div>`;
 }
 function cashScreen(): string {
-  const tot = PART.takes() || CART.due();
+  const pays = PART.takes() || CART.due(), tot = pays + PART.sell.tipOn(pays);
   return `<div class="paybox"><h2>${esc(t("tendered"))}</h2><div class="quick">${quickCash(tot, [500, 1000, 2000, 5000, 10000]).map((n) => `<button class="pill${S.tendered === n ? " on" : ""}" data-act="tender:${n}">${esc(money(n))}</button>`).join("")}</div>
     <p class="big">${esc(t("change"))}: <strong>${esc(S.tendered >= tot ? money(change(tot, S.tendered)) : "—")}</strong></p><button class="primary" data-act="paycash" ${S.tendered >= tot ? "" : "disabled"}>${esc(t("confirm"))}</button><button class="link" data-act="go:pay">${esc(t("back"))}</button></div>`;
 }
@@ -374,7 +378,7 @@ function lockedScreen(): string {
     <div class="soft">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button data-act="d${d}">${d}</button>`).join("")}<button data-act="clear" aria-label="${esc(t("cancel"))}">${icon("ui-arrow-left")}</button><button data-act="d0">0</button><button data-act="enter" aria-label="${esc(t("unlock"))}">${icon("ui-check")}</button></div><p class="hint">${esc(t("dk_pin_sample", { list: STAFF.staff.map((x) => `${t(`role_${x.role}`)} ${x.pin}`).join(", ") }))}</p>${me?.duress ? `<p class="hint">${esc(t("dk_duress_sample", { pin: me.duress }))}</p>` : ""}</div>`;
 }
 function page(): string {
-  if (!S.unlocked) return lockedScreen(); const step = PART.view && (S.view === "main" || ["yes", "credit", "diff"].includes(PART.view)) ? PART.html() : "";
+  if (!S.unlocked) return lockedScreen(); const step = PART.view && (S.view === "main" || ["yes", "credit", "diff", "tipown"].includes(PART.view)) ? PART.html() : "";
   const me = STAFF.find(WHO);
   return (me ? staffWhoRow(me.name, me.role, t, (id) => icon(id)) : "") + (step || unlockedPage());   // who is serving, with Lock (owner, 2026-11-25)
 }
@@ -454,10 +458,8 @@ function act(a: string): void {
     case "tab": S.tab = LIMITED ? "sell" : pick([...TABS[S.type]] as Tab[], v, "home"); S.view = "main";   /* the duress view only sells */ PART.shut(); TABLES.shut(); if (S.tab === "sell") S.cdisplay = S.cart.lines().length ? "basket" : "welcome"; break;
     case "cat": S.cat = pick(["all", "food", "drinks", "home"], v, "all"); break;
     case "add": if (prod) { S.cart.add(prod); S.cdisplay = "basket"; if (CART.why) { toast(PART.refused()); return; } } break;
-    case "minus": if (prod) CART.fewer(prod.id); break;
     case "charge": if (webRule("sell", S.registered) !== "ok") { toast(t("needs_registered_device")); return; } if (PART.ready()) { S.view = "pay"; S.cdisplay = "basket"; } break;
-    case "method": { const m = pick(["cash", "card", "mobile_money", "bank_transfer"] as PaymentMethod[], v, "cash"); if (!C.methodOk(m, S.realUser)) { toast(t("coming_soon")); return; } S.method = m; if (m === "cash") { const part = PART.takes(); if (!part) break; S.view = "cash"; S.tendered = part; } else { S.cdisplay = "pay"; pay(m); return; } break; }
-    case "tip": S.tipPct = pick(["0", "5", "10", "15"], v, "0") === v ? Number(v) : 0; break;
+    case "method": { const m = pick(["cash", "card", "mobile_money", "bank_transfer"] as PaymentMethod[], v, "cash"); if (!C.methodOk(m, S.realUser)) { toast(t("coming_soon")); return; } S.method = m; if (m === "cash") { const part = PART.takes(); if (!part) break; S.view = "cash"; S.tendered = part + PART.sell.tipOn(part); } else { S.cdisplay = "pay"; pay(m); return; } break; }
     case "tender": S.tendered = Math.max(0, Number(v) || 0); break;
     case "paycash": try { pay("cash", S.tendered); return; } catch (e) { toast((e as PosError).reason ?? "error"); return; }
     case "go": S.view = pick(SUBVIEWS, v, "main"); if (!(SUBVIEWS as string[]).includes(v)) { toast(t(pick(["devices", "reports", "automations", "academy"], v, "devices"))); } break;
@@ -507,7 +509,7 @@ function main(): void {
     const a = b.dataset["act"] ?? ""; if (b.classList.contains("dsh-scrim") && tg.closest("[data-stop]")) return; if (DSH.act(a)) return; act(a); });
   document.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.target as HTMLElement).id === "chIn") { act("cc:send"); e.preventDefault(); return; } if (S.unlocked || DSH.panel || DSH.firstRun) DSH.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
-  document.addEventListener("input", (e) => { DSH.input(e.target as HTMLInputElement); const el = e.target as HTMLInputElement; if (el.dataset["tp"] && PART.input(el.dataset["tp"], el.value)) return; if (el.dataset["filter"] === "counted") { S.counted = plain(el.value).replace(/\D/g, ""); } CC.input(el.dataset["in"] ?? "", el.value); });
+  document.addEventListener("input", (e) => { DSH.input(e.target as HTMLInputElement); const el = e.target as HTMLInputElement; if (el.dataset["tp"] && PART.input(el.dataset["tp"], el.value)) return; if (el.dataset["tb"] && TABLES.input(el.dataset["tb"], el.value)) return; if (el.dataset["filter"] === "counted") { S.counted = plain(el.value).replace(/\D/g, ""); } CC.input(el.dataset["in"] ?? "", el.value); });
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["plring"] === undefined || !mayRing()) return; savePrefs({ counter: el.checked }); draw(); });
   $("#cOnline").addEventListener("change", (e) => { S.online = (e.target as HTMLInputElement).checked; draw(); });
   $("#cFail").addEventListener("change", (e) => { S.fail = (e.target as HTMLInputElement).checked; });
@@ -516,7 +518,7 @@ function main(): void {
   $("#cDark").addEventListener("change", (e) => { S.dark = (e.target as HTMLInputElement).checked; draw(); });
   $("#cAds").addEventListener("change", (e) => { AD.on = (e.target as HTMLInputElement).checked; AD.why = false; AD.reported = false; draw(); });
   $("#cAdHost").addEventListener("change", (e) => { AD.host = (e.target as HTMLInputElement).checked; draw(); });
-  $("#cSize").addEventListener("change", (e) => { TURN = (e.target as HTMLSelectElement).value === "upright" ? "upright" : "sideways"; draw(); fitToWidth($("#rig"), TURN === "upright" ? 560 : 740); });
+  $("#cSize").addEventListener("change", (e) => { TURN = (e.target as HTMLSelectElement).value === "upright" ? "upright" : "sideways"; draw(); fitToWidth($("#rig"), TURN === "upright" ? 690 : 960); });
   $("#cType").addEventListener("change", (e) => { S.type = pick(BUSINESS_TYPES, (e.target as HTMLSelectElement).value, "shop"); S.tab = S.type === "restaurant" ? "tables" : "home"; S.view = "main"; draw(); });
   $("#cPlan").addEventListener("change", (e) => { S.tier = pick(TIERS, (e.target as HTMLSelectElement).value, "plus"); draw(); });
   $("#cCountry").addEventListener("change", (e) => { S.country = pick(DATA.packOrder, (e.target as HTMLSelectElement).value, S.country); draw(); });
@@ -524,15 +526,15 @@ function main(): void {
   $("#scanKey").addEventListener("click", () => { if (S.unlocked) scan(); });
   $("#tapzone").addEventListener("click", () => { if (S.unlocked && S.view === "pay") act("method:card"); });
   $("#tearBtn").addEventListener("click", () => { $("#paperWrap").classList.add("torn"); window.setTimeout(() => { $("#paperWrap").hidden = true; }, 500); });
-  $("#stateButtons").innerHTML = ["locked", "sell", "pay", "cash", "done", "tables", "kitchen", "shift", "dayclose", "stock", "business", "staff", "deliver", "group", "setup", "credit", "voice", "chats", "chat-new", "chat-open", "chat-files"].map((k) => `<button type="button" data-state="${k}">${esc(k)}</button>`).join("");
+  $("#stateButtons").innerHTML = ["locked", "sell", "pay", "cash", "done", "tables", "kitchen", "shift", "dayclose", "stock", "business", "staff", "deliver", "group", "setup", "credit", "voice", "chats", "chat-new", "chat-open", "chat-files", ...["more", "any", "find", "line", "note", "buyer", "tiles", "tipown", "cut", "held"].map((x) => `till-${x}`)].map((k) => `<button type="button" data-state="${k}">${esc(k)}</button>`).join("");
   $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-state]"); if (!b) return; const k = b.dataset["state"] ?? ""; S.lastInput = Date.now(); DSH.settle();
     if (k === "locked") { S.unlocked = false; S.pin = ""; THEN = null; draw(); return; }
-    const go = (): void => { if (k.startsWith("chat")) { CC.threads = []; CC.open = ""; if (k === "chat-files") phoneFiles(); else kioskWrites(); S.view = "main"; S.tab = k === "chat-new" ? "sell" : "chats"; if (k === "chat-open" || k === "chat-files") CC.act(`cc:open:${CC.threads[0]!.id}`, t); draw(); return; } if (["sell", "stock", "tables", "kitchen", "business"].includes(k)) { if (k === "tables" || k === "kitchen") S.type = "restaurant"; S.tab = k as Tab; S.view = "main"; } else { if (!S.cart.lines().length && CATALOG[0]) S.cart.add(CATALOG[0]); if (k === "done") { S.view = "cash"; S.tendered = total(); pay("cash", S.tendered); return; } S.view = pick(["pay", "cash", "shift", "dayclose", "staff", "deliver", "group", "setup", "credit", "voice"] as View[], k, "main"); if (k === "cash") S.tendered = total(); } draw(); };
+    const go = (): void => { PART.shut(); if (k.startsWith("till-")) { if (!S.cart.lines().length) S.cart.add(CATALOG[0]!); S.tab = "sell"; S.view = "main"; const x = k.slice(5); PART.act(x === "line" ? `tp:line1:${S.cart.lines()[0]!.line}` : `tp:open:${x}`); draw(); return; } if (k.startsWith("chat")) { CC.threads = []; CC.open = ""; if (k === "chat-files") phoneFiles(); else kioskWrites(); S.view = "main"; S.tab = k === "chat-new" ? "sell" : "chats"; if (k === "chat-open" || k === "chat-files") CC.act(`cc:open:${CC.threads[0]!.id}`, t); draw(); return; } if (["sell", "stock", "tables", "kitchen", "business"].includes(k)) { if (k === "tables" || k === "kitchen") S.type = "restaurant"; S.tab = k as Tab; S.view = "main"; } else { if (!S.cart.lines().length && CATALOG[0]) S.cart.add(CATALOG[0]); if (k === "done") { S.view = "cash"; S.tendered = total(); pay("cash", S.tendered); return; } S.view = pick(["pay", "cash", "shift", "dayclose", "staff", "deliver", "group", "setup", "credit", "voice"] as View[], k, "main"); if (k === "cash") S.tendered = total(); } draw(); };
     if (S.unlocked && !LIMITED) { go(); return; }
     if (S.unlocked) lockNow();   // never out of the quiet duress view: lock, then a normal PIN
     S.view = "locked"; PICKING = false; THEN = go; draw(); });
   window.setInterval(tick, 400);
-  fitToWidth($("#rig"), 740);
+  fitToWidth($("#rig"), 960);
 }
 main();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
