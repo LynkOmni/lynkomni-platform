@@ -26,7 +26,7 @@ class RianShop(unittest.TestCase):
         self.c = self.computer()
 
     def computer(self):
-        c = S.ShopComputer(os.path.join(self.box, "shop"), KEY.public, "shop-1", "pro", PEOPLE, records, lambda: self.now, lambda: self.minute, lambda: self.facts, make=lambda f: Program(f, self.exe))
+        c = S.ShopComputer(os.path.join(self.box, "shop"), KEY.public, "shop-1", "pro", PEOPLE, records, lambda: self.now, lambda: self.minute, lambda: self.facts, make=lambda f, **k: Program(f, self.exe, **k))
         self.addCleanup(c.stop); return c
 
     def bring(self, model, step=1):

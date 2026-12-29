@@ -62,6 +62,7 @@ class Host:
         self.db, self.business, self.plan, self.people, self.models, self.records, self.clock, self.line = db, business, plan, people, models, records, clock, line
         self.speech, self.shelves, self.minute, self.ears = speech, tuple(shelves), minute, ears
         self.beside, self.key, self.on, self.code, self.lock, self.room = 0, DeviceKey(), False, None, threading.RLock(), threading.BoundedSemaphore(AT_ONCE)
+        self.eye = None                                                       # the second reader of photos (services/rian_eye.py), where the shop has one
         self.crux_here = True                                                 # services/rian_shop.py: whether this computer itself can do hard questions
         if line is not None:
             line.lock = self.lock
@@ -275,7 +276,7 @@ class Host:
             grey = d.decompress(base64.b64decode(a["grey"], validate=True), w * h + 1)   # never more than the picture says it holds
             if len(grey) != w * h or not d.eof:
                 return reply(last=True, ok=False, why="broken")
-            r = rian_reader.read_photo(w, h, list(grey), lang)
+            r = rian_reader.read_photo(w, h, list(grey), lang, self.eye)
             reply(last=True, **r)
         except (OSError, ValueError, zlib.error):
             reply(last=True, ok=False, why="machine")

@@ -7,15 +7,17 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 
+from core.rian_photo import PHOTO
 from identity.offline import DeviceKey
 from services import rian_host, sealing
 from services.rian_chat_runner import ChatModel
+from services.rian_eye import Eye
 from services.rian_line import Line
 from services.rian_package import Shelf
 from services.rian_program import Program
 from services.rian_runner import LocalModel, Pair
 
-CHAT, CAREFUL, ITSELF = ("flex", "volt"), "crux_careful", "this-computer"
+CHAT, CAREFUL, ITSELF, EYE = ("flex", "volt"), "crux_careful", "this-computer", PHOTO["second"]["id"]
 
 
 class _Kept(DeviceKey):
@@ -51,7 +53,8 @@ class ShopComputer:
     def __init__(self, folder, public, business, plan, people, records, clock, minute, facts, make=Program, ears=None, keys=None):
         os.makedirs(folder, exist_ok=True)
         self.folder, self.clock, self.minute, self.facts, self.make, self.wifi = folder, clock, minute, facts, make, None
-        self.shelves = {m: Shelf(os.path.join(folder, m), public) for m in (*CHAT, CAREFUL)}
+        self.shelves = {m: Shelf(os.path.join(folder, m), public) for m in (*CHAT, CAREFUL, EYE)}
+        self.eye = Eye(os.path.join(folder, EYE), self._eye_file, facts, make)
         self.programs = {}
         db = rian_host.connect(os.path.join(folder, "shop.db"))
         self.line = Line(db)
@@ -59,6 +62,7 @@ class ShopComputer:
         sign, seal = (keys or FileKeys(folder)).load()
         h.key, h.priv = _Kept(sign), seal
         h.pub = X25519PrivateKey.from_private_bytes(seal).public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+        h.eye = self.eye.read
         self.line.accept("owner", ITSELF)
         kept = self._kept()
         if kept["on"]:
@@ -82,6 +86,11 @@ class ShopComputer:
             if not on:
                 self.stop()
         return r
+
+    def _eye_file(self):
+        s = self.shelves[EYE]
+        now = s.current()
+        return None if now is None else (s.file(now), now["step"])
 
     # ---- the work ----
     def start(self, address=None, port=0):
@@ -129,6 +138,7 @@ class ShopComputer:
             if m in CHAT:
                 p.watch()
         self._offer()
+        self.eye.tick()
         return self._crux()
 
     def _crux(self):
@@ -150,4 +160,5 @@ class ShopComputer:
             self.wifi = None
         for p in self.programs.values():
             p.stop()
+        self.eye.stop()
         self.host.models = {}
