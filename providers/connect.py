@@ -374,10 +374,10 @@ def smile_signature(api_key, partner_id, timestamp):
     return base64.b64encode(hmac.new(api_key.encode(), (timestamp + partner_id + "sid_request").encode(), hashlib.sha256).digest()).decode()
 
 
-def _timestamped(header, body, secret, now, tolerance):
+def _timestamped(header, body, secret, now, tolerance, sign="v1"):
     parts = dict(p.split("=", 1) for p in header.split(",") if "=" in p)
-    t, sig = parts.get("t"), parts.get("v1")
-    if not t or not sig or abs(now - int(t)) > tolerance:
+    t, sig = parts.get("t") or "", parts.get(sign)
+    if not t.isdigit() or not sig or abs(now - int(t)) > tolerance:
         return False
     want = hmac.new(secret.encode(), t.encode() + b"." + body, hashlib.sha256).hexdigest()
     return hmac.compare_digest(want, sig)
@@ -389,7 +389,7 @@ def verify(w, hdr, body, url=None, params=None, key=None, now=None):
     if s == "status_lookup":
         return "lookup"
     if s in ("stripe_signature", "timestamped_hmac"):
-        return _timestamped(hdr.get(w["header"].lower(), ""), body, key(w["secret"]), now or time.time(), w.get("tolerance_s", 300))
+        return _timestamped(hdr.get(w["header"].lower(), ""), body, key(w["secret"]), now or time.time(), w.get("tolerance_s", 300), w.get("sign", "v1"))
     if s == "timestamp_header_hmac":                            # the time (in milliseconds) and the body, signed together
         t, sig = hdr.get(w["time_header"].lower(), ""), hdr.get(w["header"].lower(), "")
         if not t.isdigit() or abs((now or time.time()) - int(t) / 1000) > w.get("tolerance_s", 300):

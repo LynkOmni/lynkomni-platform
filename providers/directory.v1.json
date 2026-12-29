@@ -10664,7 +10664,7 @@
    "signup": "https://dev.moonpay.com/",
    "docs": "https://dev.moonpay.com/",
    "ask_for": [
-    "API key and secret",
+    "publishable key, secret key and webhook key",
     "licensed partner agreement in each country"
    ],
    "except_": [
@@ -10672,7 +10672,8 @@
     "RU",
     "BY"
    ],
-   "cost": "paid"
+   "cost": "paid",
+   "connect": "moonpay"
   },
   {
    "id": "invited_witnesses",

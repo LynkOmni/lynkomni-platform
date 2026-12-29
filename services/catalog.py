@@ -57,6 +57,7 @@ class ServiceCatalog:
     def __init__(s, c, payments, rights, control=None, provider=None):
         s.c, s.pay, s.rights, s.control, s.provider = c, payments, rights, control, provider or SandboxProvider()
     SPREAD_BPS = 100  # PLACEHOLDER exchange spread
+    crypto = None     # the licensed exchange's door (services/crypto_partners.py), set only where one is signed; without it the referral is only recorded
     identity = None   # set by the platform: when present, sensitive services need a valid step-up token
     def accept_terms(s, m, sub, version="v1"):
         s.c.store.append(m, "server", "terms.accepted", {"sub": sub, "version": version, "country": s.c.profile(m)["country"]})
@@ -122,13 +123,20 @@ class ServiceCatalog:
         return {"quote_id": uuid.uuid4().hex, "sub": "currency_exchange", "provider": s.provider.name, "currency": cur,
                 "price_minor": amount_minor, "commission_bps": s.provider.commission_bps, "to_currency": to_currency,
                 "receive_minor": mid - mid * s.SPREAD_BPS // 10000, "spread_bps": s.SPREAD_BPS, "expires": time.time() + 60}
-    def refer_crypto(s, m, partner, risk_acknowledged=False, stepup=None):
-        """Referral to a licensed exchange. LynkOmni does not trade, hold or promise prices."""
+    def refer_crypto(s, m, partner, risk_acknowledged=False, stepup=None, buy=None):
+        """Referral to a licensed exchange. LynkOmni does not trade, hold or promise prices.
+        `buy` ({coin, currency, amount_minor, language}) also brings the exchange's own page for that purchase."""
         s._gate(m, "crypto_exchange"); s._checks(m, "crypto_exchange", stepup)
         if not risk_acknowledged:
             raise ValueError("the risk disclosure must be acknowledged first")
         if not s.rights.has_consent(m, partner):
             raise PermissionError("no consent to share data with this exchange")
+        page = {}
+        if buy and s.crypto:
+            order = uuid.uuid4().hex; got = s.crypto.hand_over(order, **buy)
+            if not got["ok"]:
+                return {"status": "not_referred", "reason": got["reason"]}
+            page = {"order_id": order, "url": got["url"]}
         s.c.store.append(m, "server", "risk.acknowledged", {"service": "crypto_exchange"})
         s.c.store.append(m, "server", "crypto.referral", {"partner": partner})
-        return {"status": "referred_to_licensed_exchange", "custody": "none", "trading": "by the exchange"}
+        return {"status": "referred_to_licensed_exchange", "custody": "none", "trading": "by the exchange", **page}

@@ -1572,6 +1572,49 @@
     }
    },
    "confirm": "status"
+  },
+  "moonpay": {
+   "base": {
+    "test": "https://api.moonpay.com",
+    "live": "https://api.moonpay.com"
+   },
+   "auth": {
+    "scheme": "token_header",
+    "header": "Authorization",
+    "prefix": "Api-Key ",
+    "secret": "secret_key",
+    "extra": [
+     "publishable_key"
+    ]
+   },
+   "health": {
+    "method": "GET",
+    "path": "/v1/transactions?externalTransactionId=lynk-key-check"
+   },
+   "webhook": {
+    "scheme": "timestamped_hmac",
+    "header": "Moonpay-Signature-V2",
+    "secret": "webhook_key",
+    "sign": "s",
+    "tolerance_s": 300
+   },
+   "ops": {
+    "quote": {
+     "method": "GET",
+     "path": "/v3/currencies/{coin}/buy_quote?apiKey={publishable_key}&baseCurrencyCode={currency_lower}&baseCurrencyAmount={amount}",
+     "amount": "major_string",
+     "ref": "@key",
+     "answer": "@all",
+     "exact": true
+    },
+    "find": {
+     "method": "GET",
+     "path": "/v1/transactions?externalTransactionId={order}",
+     "ref": "@key",
+     "answer": "@all"
+    }
+   },
+   "confirm": "webhook_then_status"
   }
  }
 }

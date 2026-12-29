@@ -34,6 +34,8 @@ def catalog_items():
         out.append({"id": f"catalog_{sid}", "name": f"{name} provider ({ptype})", "kind": "catalog", "used_by": ["marketplace"], "countries": "all", "status": "sandbox",
                     "interface": "services.catalog:SandboxProvider", "sandbox": "services.catalog:SandboxProvider", "needed_from_provider": [needs], "placeholders": [],
                     "when_off": OFF, "notes": "Generated from services/catalog.py SUBS.", "integrate": []})
+    x = next(i for i in out if i["id"] == "catalog_crypto_exchange")          # referral only, so it has its own door
+    x.update(interface="services.crypto_partners:CryptoExchange", sandbox="services.crypto_partners:SandboxCryptoExchange", placeholders=[{"file": "services/crypto_partners.py", "token": "SandboxCryptoExchange"}])
     return out
 
 
