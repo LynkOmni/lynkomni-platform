@@ -495,5 +495,6 @@
    "ContestVotesPaid",
    "PollingProblemReported"
   ]
- }
+ },
+ "station": {"pass_digits": 6, "pass_minutes": 15, "tries": 5, "wait_seconds": 60, "clock_most_s": 1800, "clock_least_s": 10, "agents_most": 20, "reason_max": 200, "rule": "At a polling place a helper finds the voter in the roll and gives a one-time pass for the booth; the booth forgets it at once, so nothing ever joins a voter to a ballot. A voter is let in once; a pass that ended unused is replaced only by a second helper with a reason. A booth shows no ad, no advice and nothing of the voter before. When the place has closed, its result sheet must agree by itself: the ballots of the choices, blank and set aside together are the ballots that were cast, and any difference to the voters let in is shown with its reason, never hidden. Every party's agent signs the sheet or writes why not; a refusal never stops it and never disappears; the head of the place signs last, and then nobody changes it: a correction is a new sheet with its reason, and both stay. In a chamber each member votes from their own seat, may change it until the time ends, and the screen shows only how many have voted until then; a vote by name shows names only when the chamber chose that before it opened. On results night the screen always says how many places are in and that it is not final, a place with too few ballots is not shown alone, and nobody is ever called the winner. At the key ceremony the screen shows who has given their part, never a part itself."}
 }

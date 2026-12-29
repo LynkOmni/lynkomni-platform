@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ammwaQLswh8R8uwJyK3aw4Ua/0dUZQAx2saQkhGpojM=' 'sha256-MxqBe/ZazxeLiyAH/27egmBXpkrpbKbr/xluLtnVzY0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-fEeuYiSgJFITw24Sj5N+4AUfsRXtSgWaJ98CJqTmmEU=' 'sha256-MxqBe/ZazxeLiyAH/27egmBXpkrpbKbr/xluLtnVzY0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkKiosk</title>
 <meta name="description" content="Interactive emulator of LynkKiosk, the self-service kiosk: check in or out with LynkAttend, take a ticket with LynkQueue and give an answer with LynkSurvey, by touch or by buttons only, with or without internet.">
@@ -23829,7 +23829,7 @@ function skOffice() {
     if (!V)
         return "";
     const s = skAll(), code = (w, x) => `<p class="note">${esc(t("ah_sample"))} · ${esc(t(w))}: <bdi dir="ltr">${esc(x)}</bdi></p>`;
-    return late("kgOfficeHtml")(V, V.mode === "gate" ? "omar" : "tia", skLook()) + (V.mode === "gate" ? code("kg_code_today", SK_PASS ||= s.pass()) : code("kg_book", V.K.books.map((b) => b.code).join(", "))) + code("kg_card", s.card);
+    return `<div dir="${SPEAK.dir(S.lang)}">` + late("kgOfficeHtml")(V, V.mode === "gate" ? "omar" : "tia", skLook()) + (V.mode === "gate" ? code("kg_code_today", SK_PASS ||= s.pass()) : code("kg_book", V.K.books.map((b) => b.code).join(", "))) + code("kg_card", s.card) + "</div>";
 }
 let BF_SHOP = false, BF = null, BF_STAFF = 0;
 function bfView() {
