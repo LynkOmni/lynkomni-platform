@@ -28,6 +28,8 @@ import { LiveFleetWork } from "../../../ts/src/fleetwork.js";
 import type { FwRound } from "../../../ts/src/fleetwork.js";
 import { LiveDispatchDay } from "../../../ts/src/dispatchmore.js";
 import type { DmoQuick } from "../../../ts/src/dispatchmore.js";
+import { LiveDispatchWeek } from "../../../ts/src/dispatchweek.js";
+import type { DwkPaper } from "../../../ts/src/dispatchweek.js";
 import { MOTION } from "../../../ts/src/motion.generated.js";
 
 declare const DATA: Build;
@@ -54,9 +56,9 @@ const PEOPLE = [{ id: "o1", role: "owner" }, { id: "m1", role: "manager" }, { id
 /** The sample code at the back of the sample bus. */
 const BACK = "K7P-24M";
 const now = (): number => Math.floor(Date.now() / 1000);
-let M = new LiveMotion(PEOPLE, now), D = new LiveDispatch(PEOPLE, now), F = new LiveFleetWork(M, (c) => c), VAN = "", BUS = "", CODES: Record<string, string> = {}, NUM: Record<string, number> = {}, CHECKED = false, X = new LiveDispatchDay(D), NOTE = "", NOTE_BAD = "";
+let M = new LiveMotion(PEOPLE, now), D = new LiveDispatch(PEOPLE, now), F = new LiveFleetWork(M, (c) => c), VAN = "", BUS = "", CODES: Record<string, string> = {}, NUM: Record<string, number> = {}, CHECKED = false, X = new LiveDispatchDay(D), WEEK = new LiveDispatchWeek(X), NOTE = "", NOTE_BAD = "", PAPER_BAD = "", PKIND: DwkPaper = "delivery_note";
 function seed(): void {
-  M = new LiveMotion(PEOPLE, now); D = new LiveDispatch(PEOPLE, now); X = new LiveDispatchDay(D); NOTE = ""; NOTE_BAD = ""; CODES = {}; NUM = {}; CHECKED = false; S.marks = {};
+  M = new LiveMotion(PEOPLE, now); D = new LiveDispatch(PEOPLE, now); X = new LiveDispatchDay(D); WEEK = new LiveDispatchWeek(X); PAPER_BAD = ""; PKIND = "delivery_note"; NOTE = ""; NOTE_BAD = ""; CODES = {}; NUM = {}; CHECKED = false; S.marks = {};
   VAN = M.addUnit({ name: "Van 7", kind: "vehicle", tank: 60_000, reading_m: 48_200_000, by: "m1" }).id!;
   M.addPlan({ unit: VAN, name: "service", metres: 10_000_000, by: "m1" });
   M.give(VAN, ME, "m1");
@@ -136,7 +138,22 @@ function detail(j: DsJob): string {
       + `<button class="secondary" data-act="failing">${esc(t("mdp_fail"))}</button>` : "";
   const reasons = S.failing ? `<div class="mreasons" role="group" aria-label="${esc(t("mdp_fail"))}">${MOTION.jobs.fail_reasons.map((r) => `<button class="secondary" data-act="fail:${r}">${esc(reasonWord(r))}</button>`).join("")}</div>` : "";
   return `${backLink()}<h2>${esc(t("mdp_job", { n: NUM[j.id] ?? 0 }))}</h2><p>${esc(t(AREA[NUM[j.id] ?? 0] ?? "area_1"))}</p><p class="state">${esc(stateWord(st))}</p>
-    ${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "jobCode", how: t("fd_type_again") }) : ""}${reasons || steps}${S.failing ? "" : notes(j)}`;
+    ${S.msg ? noticeHtml(t, { level: "error", text: S.msg, ...(WEEK.open(j.id).length ? { how: t("mdp_tl_tick") } : { field: "jobCode", how: t("fd_type_again") }) }) : ""}${reasons || steps}${S.failing ? "" : tasks(j) + notes(j) + papers(j)}`;
+}
+/** The office's list for this job. A task that must be done holds the last step open; nothing is ticked while driving. */
+function tasks(j: DsJob): string {
+  const l = WEEK.tasks[j.id]?.items ?? []; if (!l.length || !["accepted", "on_the_way", "arrived"].includes(j.state)) return ""; const way = j.state === "on_the_way";
+  return `<section class="mcard" aria-labelledby="mTasks"><h3 id="mTasks">${esc(t("mdp_tl_tasks"))}</h3>${way ? `<p>${esc(t("mdp_n_driving"))}</p>` : ""}<ul class="mtasks" data-order="fixed" data-why="steps">${l.map((x, i) => `<li><button class="secondary" role="checkbox" aria-checked="${!!x.done}" data-act="task:${i}"${way ? ` disabled data-why="${esc(t("mdp_n_driving"))}"` : ""}>${x.done ? icon("ui-check") : `<span class="mbox" aria-hidden="true"></span>`}<span dir="auto">${esc(x.text)}${x.must ? `<br><span class="hint">${esc(t("mdp_tl_needed"))}</span>` : ""}</span></button></li>`).join("")}</ul></section>`;
+}
+const PAPER: Record<DwkPaper, string> = { delivery_note: "mdp_pk_delivery_note", receipt: "mdp_pk_receipt", damage: "mdp_pk_damage", other: "mdp_pk_other" };
+/** Papers and photos from this job, kept with it in LynkFiles; not while driving. */
+function papers(j: DsJob): string {
+  if (!["accepted", "arrived"].includes(j.state)) return ""; const l = WEEK.read(ME, j.id);
+  return `<section class="mcard" aria-labelledby="mPapers"><h3 id="mPapers">${esc(t("mdp_papers"))}</h3><p class="hint">${esc(t("mdp_paper_rule"))}</p>${l.map((p) => `<p><strong>${esc(t(PAPER[p.kind]))}</strong> <bdi>${esc(p.name)}</bdi><br><span class="hint">${esc(t("mdp_paper_sent"))} · ${esc(C.clock(p.t * 1000))}</span></p>`).join("")}${PAPER_BAD ? noticeHtml(t, { level: "error", text: PAPER_BAD, how: t("mdp_paper_add") }) : ""}
+    <label class="notebox" for="pKind">${esc(t("mdp_paper_kind"))}<select id="pKind" data-field="pkind">${MOTION.week.paper_kinds.map((k) => `<option value="${k}"${k === PKIND ? " selected" : ""}>${esc(t(PAPER[k]))}</option>`).join("")}</select></label><div class="mfile"><input class="bd-file" id="pFile" type="file" data-field="pfile" accept=".jpg,.jpeg,.png,.webp,.pdf"><label class="secondary bd-upload" for="pFile">${icon("ui-plus")}<span>${esc(t("mdp_paper_add"))}</span></label></div></section>`;
+}
+async function takePaper(file: File, job: string): Promise<void> {
+  const data = new Uint8Array(await file.arrayBuffer()), sha = [...new Uint8Array(await crypto.subtle.digest("SHA-256", data))].map((b) => b.toString(16).padStart(2, "0")).join(""), r = WEEK.send(ME, job, { kind: PKIND, name: file.name, data, sha }); PAPER_BAD = r.ok ? "" : t("mdp_paper_why"); draw();
 }
 const QUICK: Record<DmoQuick, string> = { late: "mdp_n_q_late", road_closed: "mdp_n_q_road_closed", cannot_find: "mdp_n_q_cannot_find", call_me: "mdp_n_q_call_me", understood: "mdp_n_q_understood" };
 /** Notes on this job, read by the driver and the office only. On the way only the ready words can be sent; nobody types while driving. */
@@ -197,9 +214,11 @@ function act(a: string): void {
     }
   }
   else if ((k === "quick" || k === "note") && j && !GATE.limited) { const r = X.say(ME, j.id, k === "quick" ? { quick: v as DmoQuick } : { text: NOTE }); NOTE_BAD = r.ok ? "" : t(r.why === "contact" ? "mdp_n_w_contact" : "mdp_n_write"); if (r.ok && k === "note") NOTE = ""; }
+  else if (k === "task" && j) { const x = WEEK.tasks[j.id]?.items[Number(v)]; if (x && WEEK.tick(ME, j.id, Number(v), !x.done).ok && !WEEK.open(j.id).length) S.msg = ""; }
   else if (k === "failing") S.failing = true;
   else if (k === "fail" && j) { const r = MOTION.jobs.fail_reasons.find((y) => y === v); if (r && D.mark({ job: j.id, driver: ME, state: "failed", reason: r }).ok) { S.failing = false; LOG.emit("FieldTaskDone", { job_id: j.id, outcome: "failed", fail_reason: r }); } }
   else if (k === "done" && j && j.state === "arrived") {
+    const first = WEEK.open(j.id); if (first.length) { S.msg = t("mdp_tl_first", { list: first.join(", ") }); draw(); return; }
     if (v === "code" && S.typed !== CODES[j.id]) { S.msg = t("wrong_code"); draw(); return; }
     const proof = v === "photo" ? "photo" : "code";
     if (D.mark({ job: j.id, driver: ME, state: "done", proof: { kind: proof, ok: true } }).ok) { S.msg = ""; LOG.emit("FieldTaskDone", { job_id: j.id, outcome: "done", proof }); }
@@ -209,7 +228,7 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "home", "check", "unsafe", "jobs", "offer", "arrived", "wrong", "failing", "notes", "notes_way", "seats", "seats_late", "seats_wrong", "seats_done"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "home", "check", "unsafe", "jobs", "offer", "arrived", "wrong", "failing", "notes", "notes_way", "tasks", "tasks_first", "papers", "seats", "seats_late", "seats_wrong", "seats_done"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "home"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); S.msg = ""; S.typed = ""; S.failing = false; S.open = ""; S.view = k === "check" || k === "unsafe" ? "check" : k === "home" ? "home" : "jobs";
       const first = D.jobs[0]!, second = D.jobs[1]!;
@@ -218,6 +237,7 @@ function panel(): void {
       if (k === "arrived" || k === "wrong" || k === "failing") { D.mark({ job: first.id, driver: ME, state: "on_the_way" }); if (k !== "failing") D.mark({ job: first.id, driver: ME, state: "arrived" }); S.view = "job"; S.open = first.id; }
       if (k === "wrong") { S.typed = "000000"; S.msg = t("wrong_code"); }
       if (k === "notes" || k === "notes_way") { X.say("m1", first.id, { text: t("mdp_note_eg") }); X.say(ME, first.id, { quick: "understood" }); if (k === "notes_way") D.mark({ job: first.id, driver: ME, state: "on_the_way" }); S.view = "job"; S.open = first.id; }
+      if (k === "tasks" || k === "tasks_first" || k === "papers") { const l = WEEK.addList("m1", "A", [{ text: t("mdp_m_temp"), must: true }, { text: t("mdp_m_boxes"), must: false }]).id!; WEEK.give("m1", first.id, l); if (k !== "papers") { D.mark({ job: first.id, driver: ME, state: "on_the_way" }); D.mark({ job: first.id, driver: ME, state: "arrived" }); } else { WEEK.send(ME, first.id, { kind: "receipt", name: "IMG_2051.jpg", data: new Uint8Array([0xff, 0xd8, 0xff, 0xe0]), sha: "sample" }); PAPER_BAD = t("mdp_paper_why"); } if (k === "tasks") WEEK.tick(ME, first.id, 0); if (k === "tasks_first") S.msg = t("mdp_tl_first", { list: WEEK.open(first.id).join(", ") }); S.view = "job"; S.open = first.id; }
       if (k === "failing") S.failing = true;
       if (k.startsWith("seats")) { S.view = "seats"; F.endRound(BUS, ME); const r = round()!;
         if (k === "seats_late") { r.ended -= MOTION.work.seats.late_s; F.tick(); }
@@ -231,9 +251,11 @@ function main(): void {
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return;
+    if (el.dataset["field"] === "pkind") { PKIND = el.value as DwkPaper; return; }
     if (el.dataset["field"] === "note") { NOTE = plain(el.value).slice(0, 200); return; }
     if (el.dataset["field"] === "back") { S.typed = el.value.slice(0, 12); const pos = el.selectionStart; draw(); const n = document.querySelector<HTMLInputElement>('[data-field="back"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } return; }
     if (el.dataset["field"] === "code") { S.typed = plain(el.value).replace(/\D/g, "").slice(0, 6); const pos = el.selectionStart; draw(); const n = document.querySelector<HTMLInputElement>('[data-field="code"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } } });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLInputElement, f = el.files?.[0], j = job(); if (el.dataset["field"] === "pfile" && f && j) void takePaper(f, j.id); });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); if (c.dataset["ctl"] === "turn") (window as unknown as { __refit: () => void }).__refit(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const late = F.tick().length; if (GATE.tick() || (late && document.activeElement?.getAttribute("data-field") !== "note")) draw(); }, 400);

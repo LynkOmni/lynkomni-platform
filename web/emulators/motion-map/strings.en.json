@@ -37,5 +37,12 @@
  "mmp_f_worked": "Worked: {a} of {b}",
  "mmp_f_left": "Left out: {a}",
  "mmp_f_twice": "Worked twice: {a}",
- "mmp_f_rule": "An estimate, from where the tractor was and a tool {w} m wide."
+ "mmp_f_rule": "An estimate, from where the tractor was and a tool {w} m wide.",
+ "mmp_views": "Saved views",
+ "mmp_view_name": "Name of the view",
+ "mmp_view_eg": "City centre",
+ "mmp_view_save": "Save what the map shows now",
+ "mmp_view_drop": "Remove",
+ "mmp_view_why": "Type a name that is not used yet.",
+ "mmp_view_rule": "Only you see your views."
 }

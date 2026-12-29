@@ -243,6 +243,29 @@
   },
   "rule": "A warranty is over on its last day or at its last kilometre, whichever comes first. A maker's recall is typed with its reference and stays open for each vehicle until somebody writes down where and when it was put right. A tyre is called low only against the business's own figure. Whether a vehicle could be electric is worked only from its own business trips and the range the business types, with a fifth kept spare, and is never said on fewer than ten days. A charging plan is a suggestion; LynkMotion never switches a charger. Kilometres by country are worked only from the border readings written down; they add up to the vehicle's own distance and are a report, never a filed tax return."
  },
+ "week": {
+  "plans_most": 100,
+  "rows_most": 100,
+  "lists_most": 50,
+  "items_most": 30,
+  "text_most": 120,
+  "paper_kinds": [
+   "delivery_note",
+   "receipt",
+   "damage",
+   "other"
+  ],
+  "papers_most": 20,
+  "paper_bytes": 10000000,
+  "paper_types": [
+   "image/jpeg",
+   "image/png",
+   "image/webp",
+   "application/pdf"
+  ],
+  "keep_days": 365,
+  "rule": "A weekly plan makes its jobs once for each day it falls on, and only when a dispatcher says so; a driver still answers each one. A task list is worked by the job's own driver; a task that must be done holds the job open until it is ticked, or until the driver says why the job could not be done. A paper belongs to its job, its kind comes from its bytes, the same file joins a job once, and it is kept in LynkFiles. Papers go by themselves a year after the job ended."
+ },
  "desk": {
   "zones_most": 200,
   "groups_most": 100,

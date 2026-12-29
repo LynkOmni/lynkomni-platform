@@ -17,7 +17,7 @@ import { MOTION_STREETS } from "../../../ts/src/motionstreets.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
@@ -150,6 +150,12 @@ function doing(u: Unit): { is: Doing; says: string } {
 interface Mark { u: Unit; at: LocKept; is: Doing }
 const MAP = new FleetMap({ t: (k, v) => t(k, v), all: () => t("mmp_all"), dark: () => S.dark, locale: () => C.locale(), home: () => ({ country: C.pack().sample ? "" : C.pack().code, zone: C.pack().tz }) });
 const SLOT = `<div data-map></div>`;
+/** Each person's own saved views of the map: a name and where the map was, never a vehicle or a person. */
+let VIEWS: { who: string; name: string; at: LocPlace; zoom: number }[] = [], VNAME = "", VBAD = "";
+function views(): string {
+  const l = VIEWS.map((v, i) => ({ ...v, i })).filter((v) => v.who === me()).sort((a, b) => a.name.localeCompare(b.name, C.locale()));
+  return `<section class="card" aria-labelledby="c_v"><h3 id="c_v">${esc(t("mmp_views"))}</h3><p class="sub">${esc(t("mmp_view_rule"))}</p>${l.map((v) => `<div class="row"><button class="secondary" data-act="vgo:${v.i}"><span dir="auto">${esc(v.name)}</span></button><button class="link" data-act="vdrop:${v.i}" aria-label="${esc(`${t("mmp_view_drop")}: ${v.name}`)}">${esc(t("mmp_view_drop"))}</button></div>`).join("")}${VBAD ? noticeHtml(t, { level: "error", text: VBAD, field: "vName", how: t("fd_type_again") }) : ""}<label class="field" for="vName"><span>${esc(t("mmp_view_name"))}</span><input id="vName" data-field="vname" maxlength="60" value="${esc(VNAME)}" placeholder="${esc(t("mmp_view_eg"))}" autocomplete="off"></label><div class="acts"><button class="secondary" data-act="vsave" data-saves>${esc(t("mmp_view_save"))}</button></div></section>`;
+}
 /** What the map shows now. A trip is a solid line only where positions came in one after another; a gap is dashed. */
 function onMap(): FmShow {
   const u = S.view === "unit" ? unit() : undefined, trip = u ? [...trips(u)].reverse()[S.trip] : undefined, path = u && trip ? tripPath(u, trip) : [];
@@ -192,7 +198,7 @@ function map(): string {
   const list = shown();
   return `<h2>${esc(t("mmp_map"))}</h2>${offline()}${SLOT}${streets()}
     <section class="card" aria-labelledby="c_u"><h3 id="c_u">${esc(t("mmp_units"))}</h3>${list.length ? `<ul data-order="fixed" data-why="numbered">${list.map((u) => `<li><button class="jb ub" data-act="open:${u.id}"><span class="num" aria-hidden="true">${esc(num(u.n))}</span><div><strong>${esc(nameOf(u))}</strong><span>${esc(doing(u).says)}</span></div></button></li>`).join("")}</ul>` : `<p class="sub">${esc(t("mmp_none"))}</p>`}</section>
-    <div class="acts"><button class="secondary" data-act="view:zones">${esc(t("mmp_zones"))}</button></div>`;
+    <div class="acts"><button class="secondary" data-act="view:zones">${esc(t("mmp_zones"))}</button></div>${GATE.limited ? "" : views()}`;
 }
 const tripPath = (u: Unit, trip: LocTrip): LocKept[] => fixes(u).filter((x) => x.t >= trip.start && x.t <= trip.end);
 /** The replay's map and its line; redrawn alone while the slider moves, so the slider is never pulled out of the hand. */
@@ -267,6 +273,9 @@ function act(a: string): void {
   const [k = "", v = ""] = a.split(":"); const u = unit();
   if (k === "view") { S.view = v === "zones" ? "zones" : "map"; S.open = ""; S.trip = -1; }
   else if (k === "open") { const x = shown().find((y) => y.id === v); S.open = x ? v : ""; S.view = x ? "unit" : "map"; S.trip = -1; S.at = 0; }
+  else if (k === "vgo") { const x = VIEWS[Number(v)]; if (x?.who === me()) MAP.look_at(x); return; }
+  else if (k === "vdrop") VIEWS = VIEWS.filter((x, i) => i !== Number(v) || x.who !== me());
+  else if (k === "vsave" && !GATE.limited) { const name = VNAME.trim(); if (!name || VIEWS.some((x) => x.who === me() && x.name.toLowerCase() === name.toLowerCase())) VBAD = t("mmp_view_why"); else { VIEWS.push({ who: me(), name, ...MAP.where() }); VNAME = ""; VBAD = ""; } }
   else if (k === "back") { back(); return; }
   else if (k === "trip" && u) { S.trip = Number(v); S.at = 0; }
   else if (k === "step" && u) { const trip = [...trips(u)].reverse()[S.trip]; if (trip) S.at = Math.min(tripPath(u, trip).length - 1, Math.max(0, S.at + Number(v))); }
@@ -275,10 +284,11 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "map", "van", "replay", "rough", "gap", "silent", "off_shift", "zones"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "map", "van", "replay", "rough", "gap", "silent", "off_shift", "zones", "views"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "map"; S.open = ""; S.trip = -1; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); S.view = "map"; S.open = ""; S.trip = -1; S.at = 0;
-      if (k === "zones") S.view = "zones";
+      if (k === "zones") S.view = "zones"; VIEWS = []; VNAME = ""; VBAD = "";
+      if (k === "views") { VIEWS = [{ who: me(), name: t("mmp_view_eg"), at: [-1_286_000, 36_820_000], zoom: 15 }]; VNAME = t("mmp_view_eg"); VBAD = t("mmp_view_why"); }
       const id = { van: "u1", replay: "u1", rough: "u1", gap: "u2", silent: "u3", off_shift: "p3" }[k as string];
       if (id) act(`open:${id}`);
       const u = unit();
@@ -291,7 +301,7 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; const u = unit(), trip = u ? [...trips(u)].reverse()[S.trip] : undefined, part = document.getElementById("replay");
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; if (el.dataset["field"] === "vname") { VNAME = plain(el.value).slice(0, 60); return; } const u = unit(), trip = u ? [...trips(u)].reverse()[S.trip] : undefined, part = document.getElementById("replay");
     if (el.dataset["field"] === "at" && u && trip && part) { S.at = Number(el.value); part.innerHTML = replayPart(u, trip); wireNotices(part); MAP.show(document.querySelector("#screen [data-map]"), onMap()); } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });

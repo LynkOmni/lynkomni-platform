@@ -40,3 +40,6 @@
 .tscreen[dir="rtl"] .link .ic svg { transform: scaleX(-1); }   /* Back points the way the language reads */
 .tscreen .field textarea, .tscreen .field select { min-block-size: 48px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); font: inherit; inline-size: 100%; }
 .tscreen .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.tscreen .days { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.tscreen .days legend { padding: 0; font-weight: 600; }
+.tscreen .days label { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; }

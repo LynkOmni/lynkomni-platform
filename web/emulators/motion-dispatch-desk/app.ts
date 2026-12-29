@@ -29,12 +29,14 @@ import { LiveDispatch, dsRoute } from "../../../ts/src/dispatchlive.js";
 import type { DsDriver, DsFail, DsJob, DsPlan, DsState } from "../../../ts/src/dispatchlive.js";
 import { LiveDispatchDay } from "../../../ts/src/dispatchmore.js";
 import type { DmoQuick } from "../../../ts/src/dispatchmore.js";
+import { LiveDispatchWeek } from "../../../ts/src/dispatchweek.js";
+import type { DwkPaper, DwkRow } from "../../../ts/src/dispatchweek.js";
 import { LiveFleetWork } from "../../../ts/src/fleetwork.js";
 import { LiveMotion } from "../../../ts/src/motionlive.js";
 import { MOTION } from "../../../ts/src/motion.generated.js";
 
 declare const DATA: Build & { brand: { body: string } };
-type View = "board" | "job" | "route" | "new" | "beside";
+type View = "board" | "job" | "route" | "new" | "beside" | "week";
 const S: PanelState & { view: View; open: string; who: string; typed: string; msg: string; noteMsg: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "board", open: "", who: "d1", typed: "", msg: "", noteMsg: "", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -67,7 +69,7 @@ const LOW_CM = 210, LOW = ((): LocPlace | null => {
 })();
 const now = (): number => Math.floor(Date.now() / 1000);
 const me = (): string => (GATE.role() === "owner" ? "o1" : "m1");
-let D = new LiveDispatch(PEOPLE, now), X = new LiveDispatchDay(D), F: Record<string, string> = {}, OKAY = "", NUM: Record<string, number> = {}, CREW: DsDriver[] = [];
+let D = new LiveDispatch(PEOPLE, now), X = new LiveDispatchDay(D), WEEK = new LiveDispatchWeek(X), F: Record<string, string> = {}, OKAY = "", NUM: Record<string, number> = {}, CREW: DsDriver[] = [];
 const SIZE: Record<string, { h_cm: number }> = { d1: { h_cm: 260 }, d2: { h_cm: 190 } };   // 1048 is a garage 210 cm high: Jean's van is too high for it, Aline's car is not
 /** Buses whose round ended and whose seats nobody has looked at in time (ts/src/fleetwork.ts): the desk calls the driver. */
 let FLEET = new LiveMotion(PEOPLE, now), BUSES = new LiveFleetWork(FLEET, (c) => c);
@@ -81,7 +83,7 @@ function seats(): string {
 }
 function seed(): void {
   busSample(false);
-  D = new LiveDispatch(PEOPLE, now); X = new LiveDispatchDay(D, () => -new Date().getTimezoneOffset() * 60); F = {}; OKAY = ""; NUM = {};
+  D = new LiveDispatch(PEOPLE, now); X = new LiveDispatchDay(D, () => -new Date().getTimezoneOffset() * 60); WEEK = new LiveDispatchWeek(X); F = {}; OKAY = ""; NUM = {};
   CREW = [{ id: "d1", on_duty: true, place: [-1_291_000, 36_814_000], room: 10, skills: [] }, { id: "d2", on_duty: true, place: [-1_285_000, 36_834_000], room: 4, skills: [] }, { id: "d3", on_duty: false, place: null, room: 10, skills: [] }];
   const t0 = now();
   ([[1042, 2], [1043, 1], [1044, 3], [1045, 2], [1046, 1], [1047, 12], [1048, 1]] as const).forEach(([n, load]) => {
@@ -95,7 +97,7 @@ function seed(): void {
 }
 /** A sample day that is over: Jean reached the second stop first, was late at another, and made no mark at the last. */
 function daySample(): void {
-  let c = now() - 4 * 3600; D = new LiveDispatch(PEOPLE, () => c); X = new LiveDispatchDay(D, () => -new Date().getTimezoneOffset() * 60); NUM = {}; const first = c, ids = [1042, 1043, 1044].map((n) => { const id = D.add({ ref: `job-${n}`, place: SPOT[n]!, proof: "code", by: "m1" }).id!; NUM[id] = n; D.offer(id, "d1", "m1"); D.answer(id, "d1", true); return id; });
+  let c = now() - 4 * 3600; D = new LiveDispatch(PEOPLE, () => c); X = new LiveDispatchDay(D, () => -new Date().getTimezoneOffset() * 60); WEEK = new LiveDispatchWeek(X); NUM = {}; const first = c, ids = [1042, 1043, 1044].map((n) => { const id = D.add({ ref: `job-${n}`, place: SPOT[n]!, proof: "code", by: "m1" }).id!; NUM[id] = n; D.offer(id, "d1", "m1"); D.answer(id, "d1", true); return id; });
   X.agree("m1", "d1", { stops: ids.map((job, i) => ({ job, arrive: first + (i + 1) * 2400, start: 0, leave: 0, late_s: 0, metres: 0 })), metres: 0, late_s: 0, ends: 0, left_out: [], tolls: [], estimate: true });
   for (const [i, on, there] of [[1, 600, 2100], [0, 2400, 4500]] as const) { c = first + on; D.mark({ job: ids[i]!, driver: "d1", state: "on_the_way" }); c = first + there; D.mark({ job: ids[i]!, driver: "d1", state: "arrived" }); c += 300; D.mark({ job: ids[i]!, driver: "d1", state: "done", proof: { kind: "code", ok: true } }); }
 }
@@ -110,7 +112,7 @@ const km = (metres: number): string => new Intl.NumberFormat(C.locale()).format(
 const stateWord = (st: DsState): string => (st === "waiting" ? t("ppl_qu_state_waiting") : st === "offered" ? t("mdd_s_offered") : st === "accepted" ? t("st_accepted") : st === "on_the_way" ? t("mdd_s_on_the_way") : st === "arrived" ? t("mdd_s_arrived") : st === "done" ? t("ppl_at_done") : st === "failed" ? t("st_failed") : t("mdd_cancelled"));
 const whyWord = (w: "off_duty" | "no_position" | "skill" | "room" | "asked_already"): string => t(w === "off_duty" ? "mdd_w_off_duty" : w === "no_position" ? "mdd_w_no_position" : w === "skill" ? "mdd_w_skill" : w === "room" ? "mdd_w_room" : "mdd_w_asked");
 const reasonWord = (r: string): string => { const f = MOTION.jobs.fail_reasons.find((y) => y === r) as DsFail | undefined; return !f ? r : t(f === "nobody_there" ? "mdd_r_nobody_there" : f === "refused" ? "mdd_r_refused" : f === "address_problem" ? "mdd_r_address_problem" : f === "damaged" ? "mdd_r_damaged" : f === "unit_problem" ? "mdd_r_unit_problem" : "mdd_r_unsafe_place"); };
-const PATH: Record<View, string> = { board: "/motion/jobs", job: "/motion/jobs", route: "/motion/routes", new: "/motion/jobs/new", beside: "/motion/routes" };
+const PATH: Record<View, string> = { board: "/motion/jobs", job: "/motion/jobs", route: "/motion/routes", new: "/motion/jobs/new", beside: "/motion/routes", week: "/motion/jobs/weekly" };
 const shown = (): DsJob[] => (GATE.limited ? [] : D.jobs);
 
 // ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
@@ -120,7 +122,7 @@ const DSH = panelShell({
   native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
   pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
   screen: () => ({ id: S.view, title: shellTitle(), path: PATH[S.view] }),
-  entries: (): Entry[] => [{ id: "board", kind: "action", title: t("mdd_board"), act: "view:board" }, { id: "route", kind: "action", title: t("mdd_plan_route"), act: "view:route" }, { id: "new", kind: "action", title: t("mdd_add_job"), act: "view:new" }, { id: "beside", kind: "action", title: t("mdd_beside"), act: "view:beside" },
+  entries: (): Entry[] => [{ id: "board", kind: "action", title: t("mdd_board"), act: "view:board" }, { id: "route", kind: "action", title: t("mdd_plan_route"), act: "view:route" }, { id: "new", kind: "action", title: t("mdd_add_job"), act: "view:new" }, { id: "beside", kind: "action", title: t("mdd_beside"), act: "view:beside" }, { id: "week", kind: "action", title: t("mdd_week"), act: "view:week" },
     ...shown().map((j): Entry => ({ id: j.id, kind: "order", title: num(j), subtitle: stateWord(j.state), act: `open:${j.id}` }))],
   account: () => sampleAccount(t, GATE.role() || "manager", ["manager", "owner"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
   run: (a) => { act(a); }, redraw: () => draw(),
@@ -133,7 +135,7 @@ function board(): string {
   const all = shown();
   const col = (id: string, title: string, list: DsJob[]): string => `<section class="col" aria-labelledby="c_${id}"><h3 id="c_${id}">${esc(title)} <span>${list.length}</span></h3>${list.length ? `<ul data-order="fixed" data-why="time_size">${list.map(jobButton).join("")}</ul>` : `<p class="sub">${esc(t("mdd_none"))}</p>`}</section>`;
   const duty = GATE.limited ? [] : CREW.filter((d) => d.on_duty);   // the quiet duress view shows nobody
-  return `${waiting}<h2>${esc(t("mdd_board"))}</h2>${OKAY ? noticeHtml(t, { level: "success", text: OKAY }) : ""}${seats()}<div class="acts"><button class="primary" data-act="view:new">${esc(t("mdd_add_job"))}</button><button class="secondary" data-act="view:beside">${esc(t("mdd_beside"))}</button></div>
+  return `${waiting}<h2>${esc(t("mdd_board"))}</h2>${OKAY ? noticeHtml(t, { level: "success", text: OKAY }) : ""}${seats()}<div class="acts"><button class="primary" data-act="view:new">${esc(t("mdd_add_job"))}</button><button class="secondary" data-act="view:beside">${esc(t("mdd_beside"))}</button><button class="secondary" data-act="view:week">${esc(t("mdd_week"))}</button></div>
     <div class="cols">${col("w", t("ppl_qu_state_waiting"), all.filter((j) => j.state === "waiting"))}${col("o", t("mdd_s_offered"), all.filter((j) => j.state === "offered"))}${col("d", t("mdd_with_driver"), all.filter((j) => ["accepted", "on_the_way", "arrived"].includes(j.state)))}${col("f", t("mdd_finished"), all.filter((j) => ["done", "failed", "cancelled"].includes(j.state)))}</div>
     ${duty.length ? `<section class="card" aria-labelledby="c_dr"><h3 id="c_dr">${esc(t("mdd_drivers"))}</h3>${duty.map((d) => `<div class="row"><div><strong>${esc(NAME[d.id] ?? "")}</strong><span class="sub">${esc(t("mdd_jobs"))}: ${D.open(d.id).length}</span></div></div>`).join("")}
       <div class="acts"><button class="secondary" data-act="view:route">${esc(t("mdd_plan_route"))}</button></div></section>` : ""}`;
@@ -151,8 +153,30 @@ function detail(j: DsJob): string {
     : `${moves.includes("waiting") && st !== "waiting" ? `<button class="secondary" data-act="change:waiting" data-saves>${esc(t("mdd_take_back"))}</button>` : ""}${moves.includes("cancelled") ? `<button class="secondary" data-act="change:cancelled" data-saves>${esc(t("mdd_cancel_job"))}</button>` : ""}`;
   const log = `<section class="card" aria-labelledby="c_log"><h3 id="c_log">${esc(t("ppl_qu_history"))}</h3>${[...j.log].reverse().map((l) => `<div class="row"><div><strong>${esc(stateWord(l.state))}</strong><span class="sub">${esc(C.clock(l.t * 1000))}${NAME[l.by] ? ` · ${esc(NAME[l.by] ?? "")}` : ""}${l.note ? ` · ${esc(reasonWord(l.note))}` : ""}</span></div></div>`).join("")}</section>`;
   return `${backLink()}<h2>${esc(num(j))}</h2><p>${esc(area(j))}${j.driver ? ` · ${esc(NAME[j.driver] ?? "")}` : ""}</p><p><span class="tag">${esc(stateWord(st))}</span></p>
-    ${clash}${offered}${who}${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "jobReason", how: t("mdd_reason_how") }) : ""}${reason}${acts ? `<div class="acts">${acts}</div>` : ""}${notes(j)}${log}`;
+    ${clash}${offered}${who}${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "jobReason", how: t("mdd_reason_how") }) : ""}${reason}${acts ? `<div class="acts">${acts}</div>` : ""}${tasks(j)}${notes(j)}${papers(j)}${log}`;
 }
+/** The tasks of a job as its driver ticked them, and the list a dispatcher may still put on it. */
+function tasks(j: DsJob): string {
+  const l = WEEK.tasks[j.id]?.items ?? [], may = !["done", "cancelled", "failed"].includes(j.state) && !l.some((x) => x.done) && WEEK.lists.length > 0; if (!l.length && !may) return ""; if (may && !WEEK.lists.some((x) => x.id === F["give"])) F["give"] = WEEK.lists[0]!.id;
+  return `<section class="card" aria-labelledby="c_tasks"><h3 id="c_tasks">${esc(t("mdd_tl_tasks"))}</h3>${l.map((x) => `<div class="row"><div><strong dir="auto">${esc(x.text)}</strong><span class="sub">${esc(x.done ? t("mdd_tl_ticked", { time: C.clock(x.done.t * 1000) }) : t("mdd_tl_open"))}</span></div>${x.must ? `<span class="tag">${esc(t("mdd_tl_needed"))}</span>` : ""}</div>`).join("")}${may ? `${choose("give", "mdd_wk_list", WEEK.lists.map((x): [string, string] => [x.id, x.name]))}<div class="acts"><button class="secondary" data-act="give">${esc(t("mdd_tl_give"))}</button></div>` : ""}</section>`;
+}
+const PAPER: Record<DwkPaper, string> = { delivery_note: "mdd_pk_delivery_note", receipt: "mdd_pk_receipt", damage: "mdd_pk_damage", other: "mdd_pk_other" };
+function papers(j: DsJob): string { if (!j.driver) return ""; const l = WEEK.read(me(), j.id); return `<section class="card" aria-labelledby="c_papers"><h3 id="c_papers">${esc(t("mdd_papers"))}</h3>${l.map((p) => `<div class="row"><div><strong>${esc(t(PAPER[p.kind]))}</strong><span class="sub"><bdi>${esc(p.name)}</bdi> · ${esc(C.clock(p.t * 1000))}</span></div></div>`).join("") || `<p class="sub">${esc(t("mdd_papers_none"))}</p>`}</section>`; }
+const choose = (k: string, label: string, o: readonly (readonly [string, string])[]): string => `<label class="field" for="n_${k}"><span>${esc(t(label))}</span><select id="n_${k}" data-field="f:${k}">${o.map(([v, w]) => `<option value="${esc(v)}"${v === (F[k] ?? o[0]?.[0]) ? " selected" : ""}>${esc(w)}</option>`).join("")}</select></label>`;
+/** Jobs that come back on the same days, and the task lists they may carry (ts/src/dispatchweek.ts). Nothing is made by itself. */
+function week(): string {
+  const name = (n: number): string => new Intl.DateTimeFormat(C.locale(), { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, n))), due = new Set(WEEK.due().map((p) => p.id)), day = X.day(), num1 = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
+  const line = (k: string, label: string, eg: string): string => `<label class="field" for="n_${k}"><span>${esc(t(label))}</span><input id="n_${k}" data-field="f:${k}" maxlength="80" value="${esc(F[k] ?? "")}" placeholder="${esc(t(eg))}" autocomplete="off"></label>`, many = (k: string, label: string, eg: string): string => `<label class="field" for="n_${k}"><span>${esc(t(label))}</span><textarea id="n_${k}" rows="3" data-draft data-field="f:${k}" placeholder="${esc(eg)}">${esc(F[k] ?? "")}</textarea></label>`;
+  const plans = WEEK.plans.map((p) => `<div class="row"><div><strong dir="auto">${esc(p.name)}</strong><span class="sub">${esc([p.days.map(name).join(", "), t("mdd_wk_jobs", { n: num1(p.rows.length) }), p.driver ? NAME[p.driver] ?? "" : t("mdd_wk_nobody")].join(" · "))}</span></div>${p.made.includes(day) ? `<span class="tag">${esc(t("mdd_wk_done"))}</span>` : ""}</div><div class="acts">${due.has(p.id) ? `<button class="primary" data-act="make:${p.id}">${esc(t("mdd_wk_make"))}</button>` : ""}<button class="secondary" data-act="pdrop:${p.id}">${esc(t("mdd_wk_remove"))}</button></div>`).join("");
+  const lists = WEEK.lists.map((l) => `<div class="row"><div><strong dir="auto">${esc(l.name)}</strong><span class="sub" dir="auto">${esc(l.items.map((x) => x.text).join(", "))}</span></div></div><div class="acts"><button class="secondary" data-act="ldrop:${l.id}">${esc(t("mdd_wk_remove"))}</button></div>`).join("");
+  return `${backLink()}<h2>${esc(t("mdd_week"))}</h2>${OKAY ? noticeHtml(t, { level: "success", text: OKAY }) : ""}${S.msg ? noticeHtml(t, { level: "error", text: S.msg, how: t("fd_type_again") }) : ""}${plans ? `<section class="card" aria-label="${esc(t("mdd_week"))}">${plans}</section>` : ""}
+    <section class="card" aria-labelledby="c_wk"><h3 id="c_wk">${esc(t("mdd_wk_new"))}</h3>${line("wname", "mdd_wk_name", "mdd_wk_name_eg")}<fieldset class="days"><legend>${esc(t("mdd_wk_days"))}</legend>${[1, 2, 3, 4, 5, 6, 7].map((n) => `<label><input type="checkbox" data-field="f:wd${n}"${F[`wd${n}`] === "1" ? " checked" : ""}><span>${esc(name(n))}</span></label>`).join("")}</fieldset><div class="pair">${choose("wdriver", "mdd_wk_driver", [["", t("mdd_wk_nobody")], ...CREW.map((c): [string, string] => [c.id, NAME[c.id] ?? ""])])}${choose("wlist", "mdd_wk_list", [["", t("mdd_wk_nolist")], ...WEEK.lists.map((l): [string, string] => [l.id, l.name])])}</div><p class="sub">${esc(t("mdd_paste_note"))}</p>${BAD.map((b) => `<p>${esc(t("mdd_row", { n: b.row, why: t(WHY[b.why] ?? "mdd_w_ref") }))}</p>`).join("")}${many("wrows", "mdd_rows", `${t("mdd_ref_eg")}; ${t("area_1")}; 09:00; 11:30; 2`)}<div class="acts"><button class="primary" data-act="padd" data-saves>${esc(t("mdd_wk_save"))}</button></div></section>
+    <section class="card" aria-labelledby="c_tl"><h3 id="c_tl">${esc(t("mdd_tl_lists"))}</h3>${lists}${line("lname", "mdd_tl_name", "mdd_tl_name_eg")}${many("lmust", "mdd_tl_must", t("mdd_tl_must_eg"))}${many("lmay", "mdd_tl_may", t("mdd_tl_may_eg"))}<div class="acts"><button class="secondary" data-act="ladd" data-saves>${esc(t("mdd_tl_save"))}</button></div></section>`;
+}
+const WWHY: Record<string, string> = { name_missing: "mdd_w_name", name_taken: "mdd_w_name", days: "mdd_w_days", no_items: "mdd_w_items", in_use: "mdd_w_used", contact: "mdd_n_w_contact", window: "mdd_w_time" };
+const wsay = (r: { ok: boolean; why?: string }, good: string): boolean => { if (r.ok) { S.msg = ""; OKAY = good; } else S.msg = t(WWHY[r.why ?? ""] ?? "mdd_w_ref"); return r.ok; };
+/** The rows of a weekly plan: read by the same rule as pasted jobs, with their times kept as minutes of the day. */
+function weekRows(): DwkRow[] { const s = X.start(), out: DwkRow[] = []; BAD = []; (F["wrows"] ?? "").split(/\r?\n/).filter((x) => x.trim()).forEach((l, i) => { const [ref = "", place = "", from = "", to = "", load = ""] = l.split(l.includes("\t") ? "\t" : /[;؛；]/), r = X.read({ ref, place, from, to, load }, findPlace); if ("why" in r) BAD.push({ row: i + 1, why: r.why }); else out.push({ ref: r.ref, place: r.place, from: r.from === undefined ? null : (r.from - s) / 60, to: r.to === undefined ? null : (r.to - s) / 60, load: r.load ?? 0 }); }); return out; }
 const QUICK: Record<DmoQuick, string> = { late: "mdd_n_q_late", road_closed: "mdd_n_q_road_closed", cannot_find: "mdd_n_q_cannot_find", call_me: "mdd_n_q_call_me", understood: "mdd_n_q_understood" };
 /** Notes on a job, read by its driver and the office only (ts/src/dispatchmore.ts): never a chat, never a customer's contact. */
 function notes(j: DsJob): string {
@@ -223,7 +247,7 @@ function drawScreen(): void {
   const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-motion")}</span><strong>${esc(t("mdd_board"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures); const j = job();
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "new" && !GATE.limited ? adding() : S.view === "beside" ? besideView() : S.view === "route" ? route() : S.view === "job" && j ? detail(j) : board()}</div>${DSH.overlay()}`;
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "new" && !GATE.limited ? adding() : S.view === "beside" ? besideView() : S.view === "week" && !GATE.limited ? week() : S.view === "route" ? route() : S.view === "job" && j ? detail(j) : board()}</div>${DSH.overlay()}`;
     const slot = el.querySelector<HTMLElement>("[data-map]"), p = slot && plan(); if (slot && p) MAP.show(slot, onMap(p)); }
   $("#mark").innerHTML = DATA.brand.body;
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
@@ -232,9 +256,15 @@ function act(a: string): void {
   if (GATE.act(a)) return;
   const [k = "", v = ""] = a.split(":"); const j = job();
   if (k !== "who") { OKAY = ""; S.noteMsg = ""; }
-  if (k === "view") { S.view = v === "route" || v === "new" || v === "beside" ? v : "board"; S.open = ""; S.msg = ""; S.typed = ""; BAD = []; }
+  if (k === "view") { S.view = v === "route" || v === "new" || v === "beside" || v === "week" ? v : "board"; S.open = ""; S.msg = ""; S.typed = ""; BAD = []; }
   else if (k === "addjob" && !GATE.limited) { const r = X.read({ ref: F["ref"] ?? "", place: F["place"] === "own" ? F["at"] ?? "" : F["place"] ?? "area_1", from: F["from"] ?? "", to: F["to"] ?? "", load: F["load"] ?? "" }, findPlace), p = "why" in r ? { ok: false, why: r.why, id: "" } : X.put(me(), r); if (p.ok) { F = {}; S.msg = ""; S.view = "job"; S.open = p.id!; } else S.msg = t(WHY[p.why ?? ""] ?? "mdd_w_ref"); }
   else if (k === "addmany" && !GATE.limited) { const r = X.paste(me(), F["many"] ?? "", findPlace); BAD = r.bad.filter((b) => b.row); S.msg = r.ok || BAD.length ? "" : t("mdd_w_ref"); if (r.ok) { F = {}; OKAY = t("mdd_added", { n: r.put.length }); S.view = "board"; } }
+  else if (k === "padd" && !GATE.limited) { const rows = weekRows(); if (BAD.length) S.msg = ""; else if (wsay(WEEK.addPlan(me(), { name: F["wname"] ?? "", days: [1, 2, 3, 4, 5, 6, 7].filter((n) => F[`wd${n}`] === "1"), driver: F["wdriver"] || null, list: F["wlist"] || null, rows }), "")) F = {}; }
+  else if (k === "make" && !GATE.limited) wsay(WEEK.make(me(), v), t("mdd_wk_made"));
+  else if (k === "pdrop" && !GATE.limited) wsay(WEEK.dropPlan(me(), v), "");
+  else if (k === "ldrop" && !GATE.limited) wsay(WEEK.dropList(me(), v), "");
+  else if (k === "ladd" && !GATE.limited) { const l = (x: string, must: boolean): { text: string; must: boolean }[] => (F[x] ?? "").split(/\r?\n/).map((text) => ({ text, must })); if (wsay(WEEK.addList(me(), F["lname"] ?? "", [...l("lmust", true), ...l("lmay", false)]), "")) F["lname"] = F["lmust"] = F["lmay"] = ""; }
+  else if (k === "give" && j && !GATE.limited) wsay(WEEK.give(me(), j.id, F["give"] ?? ""), "");
   else if (k === "agree" && !GATE.limited) { const p = plan(), r = p ? X.agree(me(), S.who, p) : null; if (r?.ok) OKAY = t("mdd_agreed"); else S.msg = t("mdd_started"); }
   else if ((k === "note" || k === "quick") && j && !GATE.limited) { const r = X.say(me(), j.id, k === "quick" ? { quick: v as DmoQuick } : { text: F["note"] ?? "" }); if (r.ok) F["note"] = ""; else S.noteMsg = t(r.why === "contact" ? "mdd_n_w_contact" : "mdd_n_write"); }
   else if (k === "open") { const ok = shown().some((y) => y.id === v); S.open = ok ? v : ""; S.view = ok ? "job" : "board"; S.typed = ""; S.msg = ""; }
@@ -250,13 +280,16 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "waiting", "offered", "with_driver", "no_reason", "clash", "failed", "route", "seats", "add", "add_wrong", "agreed", "beside", "notes"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "waiting", "offered", "with_driver", "no_reason", "clash", "failed", "route", "seats", "add", "add_wrong", "agreed", "beside", "notes", "week", "week_wrong", "tasks"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "board"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); if (k === "seats") busSample(true); S.msg = ""; S.typed = ""; S.open = ""; S.who = "d1"; S.view = k === "route" || k === "agreed" ? "route" : k === "add" || k === "add_wrong" ? "new" : k === "beside" ? "beside" : "board";
+    GATE.goAfterPin(() => { seed(); if (k === "seats") busSample(true); S.msg = ""; S.typed = ""; S.open = ""; S.who = "d1"; S.view = k === "route" || k === "agreed" ? "route" : k === "add" || k === "add_wrong" ? "new" : k === "beside" ? "beside" : k === "week" || k === "week_wrong" ? "week" : "board";
       const [a, b, c, , e] = D.jobs.map((x) => x.id);
       if (k === "add_wrong") { F = { ref: "2051", place: "own", at: "north", many: `A1; ${t("area_1")}; 09:00; 11:00; 2\nA2; ?; 9; ; ` }; S.msg = t("mdd_w_place"); BAD = X.paste("m1", F["many"]!, findPlace).bad; }
       if (k === "agreed") { const p = plan(); if (p) X.agree("m1", "d1", p); OKAY = t("mdd_agreed"); }
       if (k === "beside") daySample();
+      if (k === "week" || k === "week_wrong" || k === "tasks") { const l = WEEK.addList("m1", t("mdd_tl_name_eg"), [{ text: t("mdd_tl_must_eg"), must: true }, { text: t("mdd_tl_may_eg"), must: false }]).id!; WEEK.addPlan("m1", { name: t("mdd_wk_name_eg"), days: [1, 2, 3, 4, 5, 6, 7], driver: "d1", list: l, rows: [{ ref: "A1", place: PLACES[0]![1], from: 540, to: 690, load: 2 }, { ref: "A2", place: PLACES[2]![1], from: null, to: null, load: 0 }] });
+        if (k === "week_wrong") { F = { wname: t("mdd_wk_name_eg"), wrows: `B1; ${t("area_1")}; 09:00; 11:00; 2\nB2; ?; 9; ; ` }; weekRows(); S.msg = t("mdd_w_name"); }
+        if (k === "tasks") { WEEK.give("m1", a!, l); D.mark({ job: a!, driver: "d1", state: "on_the_way" }); D.mark({ job: a!, driver: "d1", state: "arrived" }); WEEK.tick("d1", a!, 0); WEEK.send("d1", a!, { kind: "delivery_note", name: "IMG_2051.jpg", data: new Uint8Array([0xff, 0xd8, 0xff, 0xe0]), sha: "sample" }); S.view = "job"; S.open = a!; } }
       if (k === "notes") { X.say("d1", a!, { quick: "road_closed" }); X.say("m1", a!, { text: t("mdd_note_eg") }); S.view = "job"; S.open = a!; }
       if (k === "waiting") { S.view = "job"; S.open = c!; }
       if (k === "offered") { S.view = "job"; S.open = b!; }
@@ -271,7 +304,7 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; if (el.dataset["field"] === "reason") S.typed = plain(el.value).slice(0, 200); const f = el.dataset["field"] ?? ""; if (f.startsWith("f:")) { F[f.slice(2)] = f === "f:many" ? el.value.slice(0, 20_000) : plain(el.value).slice(0, 200); if (f === "f:place") draw(); } });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; if (el.dataset["field"] === "reason") S.typed = plain(el.value).slice(0, 200); const f = el.dataset["field"] ?? ""; if (f.startsWith("f:wd")) F[f.slice(2)] = el.checked ? "1" : ""; else if (f.startsWith("f:")) { F[f.slice(2)] = el.tagName === "TEXTAREA" ? el.value.slice(0, 20_000) : plain(el.value).slice(0, 200); if (f === "f:place") draw(); } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const typing = document.activeElement?.hasAttribute("data-field"); if (GATE.tick() || (!typing && D.tick().length)) draw(); }, 400);

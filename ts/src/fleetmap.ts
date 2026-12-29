@@ -60,6 +60,9 @@ export class FleetMap extends MapFrame {
     new ResizeObserver(() => { const c = this.ui.cam, w = c.w, h = c.h; this.ui.size(); this.room(); if (this.ui.cam.w !== w || this.ui.cam.h !== h) this.fit(0); }).observe(this.q(".mp-map"));
     return b;
   }
+  /** What the map shows now, and going back to it: a person's own saved view. */
+  where(): { at: LocPlace; zoom: number } { return { at: [this.ui.cam.at[0], this.ui.cam.at[1]], zoom: this.ui.cam.zoom }; }
+  look_at(v: { at: LocPlace; zoom: number }): void { this.ui.go({ at: v.at, zoom: v.zoom, tilt: 0, turn: 0, fly: true, pad: this.pad() }); }
   words(): void { this.names_again(); this.dress_frame(this.T("mp_search")); this.room(); this.ui.size(); this.panel(); this.moved(); this.ui.paint(); this.picture(); }
   protected override moreTools(): string { return `${this.btn("whole", this.f.all())}${this.btn("full", this.T("mp_full"), { on: !!this.big })}${this.btn("more", this.T("mp_more"), { on: this.more })}`; }
   /** The part of the world in the picture. */
