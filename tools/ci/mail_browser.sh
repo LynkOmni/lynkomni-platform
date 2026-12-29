@@ -9,13 +9,16 @@ pip install -q playwright==1.63.0 || exit 1
 printf 'DPkg::Lock::Timeout "200"; Acquire::Retries "3"; Acquire::http::Timeout "30"; Acquire::http::Pipeline-Depth "0"; APT::Keep-Downloaded-Packages "true"; Binary::apt::APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/90wait >/dev/null
 tries() { for i in 1 2 3 4 5 6 7 8; do timeout -k 5 90 "$@" && return 0; echo "try $i ended: $*" | cut -c1-120; sudo pkill -f "apt-get .*download-only" || true; sleep 3; done; return 1; }
 sudo cp -n "$KEPT"/*.deb "$APT"/ 2>/dev/null || true
-# the list of parts comes from the browser's own installer, which only says it here and does nothing
-PARTS=$(python -m playwright install-deps --dry-run "$1" | grep -o 'no-install-recommends .*' | sed 's/no-install-recommends//; s/["'"'"']//g')
-[ -n "$PARTS" ] || { echo "the installer did not say which parts $1 needs"; exit 1; }
 tries sudo apt-get update -q || exit 1
-# shellcheck disable=SC2086
-tries sudo apt-get install -y -q --no-install-recommends --download-only $PARTS || exit 1
-# shellcheck disable=SC2086
-sudo apt-get install -y -q --no-install-recommends $PARTS || exit 1
+# the browser's own installer names the parts that are missing, one to a line, and does nothing else
+SAID=$(python -m playwright install-deps --dry-run "$1"); PARTS=$(printf '%s\n' "$SAID" | sed -n 's/^  \([a-z0-9][a-z0-9.+:-]*\)$/\1/p')
+if [ -n "$PARTS" ]; then
+  # shellcheck disable=SC2086
+  tries sudo apt-get install -y -q --no-install-recommends --download-only $PARTS || exit 1
+  # shellcheck disable=SC2086
+  sudo apt-get install -y -q --no-install-recommends $PARTS || exit 1
+elif ! printf '%s' "$SAID" | grep -q "All system dependencies are installed"; then
+  echo "the installer did not say which parts $1 needs: $SAID"; exit 1
+fi
 rm -f "$KEPT"/*.deb; cp "$APT"/*.deb "$KEPT"/ 2>/dev/null || true; du -sh "$KEPT"
 tries python -m playwright install "$1"
