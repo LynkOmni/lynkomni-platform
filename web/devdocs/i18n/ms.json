@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
+<<<<<<< HEAD
  "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
+=======
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+>>>>>>> origin/t17c
  "texts": {
   "dc_all": "Semua halaman dalam satu fail, untuk alat AI",
   "dc_answer": "Jawapan",
@@ -150,6 +154,7 @@
   "dc_x_day_used_up": "Panggilan hari ini sudah habis. Ia bermula semula pada tengah malam UTC.",
   "dc_x_key_ended": "Kunci sudah tamat. Buat yang baharu.",
   "dc_x_key_stopped": "Kunci dihentikan. Buat yang baharu.",
+  "dc_x_maintenance": "Kami sedang mengusahakannya. Tiada apa yang anda simpan hilang.",
   "dc_x_never_changes": "Jenis rekod ini tidak pernah berubah selepas dibuat. Buat rekod baharu yang membetulkannya.",
   "dc_x_never_here": "Ini tidak pernah dibuat melalui API. Orang itu membuatnya sendiri di LynkOmni.",
   "dc_x_no_consent": "Perniagaan belum membenarkan ini. Minta mereka bersetuju di Aplikasi bersambung.",

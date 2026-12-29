@@ -4,6 +4,8 @@
  *  button carries data-send. The button can always be pressed: with something missing nothing is sent, every missing field says so at
  *  its place with what to do, the list stands above the button and the cursor goes to the first. A second press of the same button
  *  within a moment is not a second sending. The service's own rules and the cloud check again. Messages are drawn only by errorbox.ts.
+ *  Under every form, marked or not, hangs a net: a main button pressed with an empty box beside it, after which nothing on the screen
+ *  changed, says what to fill in (data-send="off" where the empty box has nothing to do with the button).
  *  Words: web/fields (prefix fd_must). Styles: web/shell/sendcheck.css. */
 import { noticeHtml, summaryHtml } from "./errorbox.js";
 
@@ -43,6 +45,33 @@ export function sendMarks(root: ParentNode, t: SfT): void {
     const s = document.createElement("span"); s.className = "sf-req"; s.textContent = t("fd_must"); (l.querySelector(":scope > span") ?? l).append(" ", s); if (sfBox(e)) e.setAttribute("aria-required", "true");
   }
 }
+/** Says at each field what to do, lists them above the button when there are several, and goes to the first. */
+function sfSay(missing: readonly SfMissing[], b: HTMLElement, t: SfT): void {
+  sfClear(b.closest("[data-form]") ?? sfScreen());
+  for (const m of missing) { const f = document.getElementById(m.id)!; f.setAttribute("aria-invalid", "true"); f.setAttribute("data-sf-marked", ""); (f.closest("label,.lo-eyebox,.lf-phone") ?? f).insertAdjacentHTML("afterend", noticeHtml(t, { level: "error", id: `${m.id}-must`, text: m.label || t("fd_must"), how: m.text, cls: "sf-note" })); }
+  if (missing.length > 1) (b.parentElement ?? b).insertAdjacentHTML("beforebegin", `<div class="sf-list">${sendListHtml(t, missing)}</div>`);
+  const first = document.getElementById(missing[0]!.id)!; (sfBox(first) ? first : first.querySelector<HTMLElement>("input,button,[tabindex]") ?? first).focus();
+}
+/** The net: how long a button may take to show something, and the boxes that belong to it. */
+export const SEND_NET_MS = 400;
+const sfScreen = (): HTMLElement => document.getElementById("screen") ?? document.body;
+const sfSeen = (e: Element): boolean => { const r = e.getBoundingClientRect(); return r.width > 1 || !!e.closest(".lo-chooser"); };
+function sfBeside(b: HTMLElement): HTMLElement[] {
+  if (!/(^|[\s-])(primary|main|go)(\s|$)/.test(b.className) || b.closest("[role=dialog],nav")) return []; const S = sfScreen();
+  for (let p = b.parentElement, n = 0; p && p !== S && n < 5; p = p.parentElement, n += 1) {
+    const all = [...p.querySelectorAll<SfBox>("input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file]),textarea,select")].filter((e) => !e.disabled && !e.closest("[hidden]"));
+    if (all.length) return all.filter((e) => sfEmpty(e) && !e.dataset["optional"] && !!(e.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) && sfSeen(e));
+  }
+  return [];
+}
+function sfNet(b: HTMLElement, t: () => SfT): void {
+  if (!sfBeside(b).length) return; const S = sfScreen(), act = b.dataset["act"]!, look = (): string => `${S.textContent}|${document.querySelectorAll("[role=dialog],dialog[open]").length}|${location.hash}`, was = look();
+  setTimeout(() => {
+    if (look() !== was) return; const now = b.isConnected ? b : S.querySelector<HTMLElement>(`button[data-act="${CSS.escape(act)}"]`); if (!now) return;
+    const empty = sfBeside(now); if (!empty.length) return; empty.forEach((e) => { if (!e.id) e.id = `sf-${++sfN}`; });
+    sfSay(empty.map((e) => ({ id: e.id, label: sfLabel(e, S), text: t()(SF_WORD[sfKind(e)]) })), now, t());
+  }, SEND_NET_MS);
+}
 /** Once per page. */
 export function wireSends(root: HTMLElement | Document, t: () => SfT): void {
   let last = "", at = 0;
@@ -50,16 +79,15 @@ export function wireSends(root: HTMLElement | Document, t: () => SfT): void {
     const b = (ev.target as Element | null)?.closest?.<HTMLElement>("[data-send]"), form = b?.closest("[data-form]"); if (!b || !form) return;
     const stop = (): void => { ev.preventDefault(); ev.stopImmediatePropagation(); }, missing = sendMissing(t(), sendFields(form)); sfClear(form);
     if (missing.length) {
-      stop(); for (const m of missing) { const f = document.getElementById(m.id)!; f.setAttribute("aria-invalid", "true"); f.setAttribute("data-sf-marked", ""); (f.closest("label,.lo-eyebox,.lf-phone") ?? f).insertAdjacentHTML("afterend", noticeHtml(t(), { level: "error", id: `${m.id}-must`, text: m.label, how: m.text, cls: "sf-note" })); }
-      (b.parentElement ?? b).insertAdjacentHTML("beforebegin", `<div class="sf-list">${sendListHtml(t(), missing)}</div>`);
-      const first = document.getElementById(missing[0]!.id)!; (sfBox(first) ? first : first.querySelector<HTMLElement>("input,button,[tabindex]") ?? first).focus(); return;
+      stop(); sfSay(missing, b, t()); return;
     }
     const key = b.dataset["act"] ?? b.id, now = Date.now(); if (key && key === last && now - at < SEND_AGAIN_MS) { stop(); return; } last = key; at = now;
   }, true);
   const mended = (ev: Event): void => {
-    const e = (ev.target as Element | null)?.closest?.<HTMLElement>("[data-sf-marked]"); if (!e || sfEmpty(e)) return; const form = e.closest("[data-form]");
+    const e = (ev.target as Element | null)?.closest?.<HTMLElement>("[data-sf-marked]"); if (!e || sfEmpty(e)) return; const form = e.closest("[data-form]") ?? sfScreen();
     e.removeAttribute("data-sf-marked"); e.removeAttribute("aria-invalid"); sfAt(e.id)?.remove(); const list = form?.querySelector(".sf-list"); if (!form || !list) return;
-    const left = sendMissing(t(), sendFields(form)); if (left.length) list.innerHTML = sendListHtml(t(), left); else list.remove();
+    const left = form.matches("[data-form]") ? sendMissing(t(), sendFields(form)) : [...form.querySelectorAll<HTMLElement>("[data-sf-marked]")].map((x) => ({ id: x.id, label: sfLabel(x, form), text: t()(SF_WORD[sfKind(x)]) })); if (left.length) list.innerHTML = sendListHtml(t(), left); else list.remove();
   };
+  root.addEventListener("click", (ev) => { const b = (ev.target as Element | null)?.closest?.<HTMLElement>("button[data-act]"); if (b && b.dataset["send"] === undefined) sfNet(b, t); }, true);
   root.addEventListener("input", mended, true); root.addEventListener("change", mended, true);
 }

@@ -7,6 +7,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { Country, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";

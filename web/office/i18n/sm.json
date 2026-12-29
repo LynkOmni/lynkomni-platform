@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "c59e95751df86c17391a6f9b69d6941e5d2336b026c875f330a4175abbe85c33",
+ "source_sha256": "9f63f74181d717d141de7069979b2da7973f1ce40a6fbbb0baa4cb3eeaddc82d",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -4207,6 +4207,7 @@
   "dp_x_day_used_up": "Ua uma valaʻau o le aso. E toe amata i le vaeluaga o le po UTC.",
   "dp_x_key_ended": "Ua uma le ki. Fai se mea fou.",
   "dp_x_key_stopped": "Na taofi le ki. Fai se mea fou.",
+  "dp_x_maintenance": "O loo matou galulue ai. E leai se mea na e sefeina e leiloa.",
   "dp_x_never_changes": "E lē toe suia lenei ituaiga faʻamaumauga pe a uma ona faia. Tusi se mea fou e faʻasaʻo ai.",
   "dp_x_never_here": "E lē faia lava lenei mea i se API. E faia e le tagata lava ia i LynkOmni.",
   "dp_x_no_consent": "E leʻi faʻatagaina e le pisinisi lenei mea. Fai i ai e ioe i Polokalama ua fesootai.",

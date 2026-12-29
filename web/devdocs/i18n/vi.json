@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
+<<<<<<< HEAD
  "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
+=======
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+>>>>>>> origin/t17c
  "texts": {
   "dc_all": "Mọi trang trong một tệp, cho công cụ AI",
   "dc_answer": "Câu trả lời",
@@ -150,6 +154,7 @@
   "dc_x_day_used_up": "Lượt gọi hôm nay đã hết. Bắt đầu lại lúc nửa đêm UTC.",
   "dc_x_key_ended": "Khóa đã hết hạn. Hãy tạo khóa mới.",
   "dc_x_key_stopped": "Khóa đã bị dừng. Hãy tạo khóa mới.",
+  "dc_x_maintenance": "Chúng tôi đang làm. Không mất gì bạn đã lưu.",
   "dc_x_never_changes": "Loại bản ghi này không bao giờ đổi sau khi tạo. Hãy tạo bản mới để sửa.",
   "dc_x_never_here": "Việc này không bao giờ làm qua API. Người đó tự làm trong LynkOmni.",
   "dc_x_no_consent": "Doanh nghiệp chưa cho phép việc này. Hãy đề nghị họ đồng ý trong Ứng dụng đã kết nối.",

@@ -84,7 +84,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -106,7 +106,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -128,7 +128,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -149,7 +149,7 @@
     "push",
     "email"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -170,7 +170,7 @@
     "push",
     "email"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -192,7 +192,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -214,7 +214,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -236,7 +236,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -256,7 +256,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -274,7 +274,7 @@
     "bell",
     "push"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -285,7 +285,7 @@
    "area": "security",
    "audience": "person",
    "basis": "security",
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -307,7 +307,7 @@
    "area": "security",
    "audience": "person",
    "basis": "security",
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -328,7 +328,7 @@
    "area": "security",
    "audience": "person",
    "basis": "security",
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -348,7 +348,7 @@
    "area": "security",
    "audience": "person",
    "basis": "security",
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -367,7 +367,7 @@
    "area": "security",
    "audience": "person",
    "basis": "security",
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -397,7 +397,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -416,7 +416,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -436,7 +436,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -457,7 +457,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -475,7 +475,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -496,7 +496,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -518,7 +518,7 @@
     "push",
     "email"
    ],
-   "sender": "billing@mail.lynkomni.com",
+   "sender": "billing@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -536,7 +536,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -554,7 +554,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -571,7 +571,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -589,7 +589,7 @@
     "email",
     "text"
    ],
-   "sender": "receipts@mail.lynkomni.com",
+   "sender": "receipts@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -609,7 +609,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "summary",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -627,7 +627,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "burst",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -647,7 +647,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "burst",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -665,7 +665,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -683,7 +683,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "burst",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -701,7 +701,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -718,7 +718,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -735,7 +735,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -753,7 +753,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -775,7 +775,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -793,7 +793,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -810,7 +810,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -827,7 +827,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "burst",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -845,7 +845,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -866,7 +866,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -887,7 +887,7 @@
     "bell",
     "push"
    ],
-   "sender": "invoices@mail.lynkomni.com",
+   "sender": "invoices@notify.lynkomni.com",
    "group": "burst",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -906,7 +906,7 @@
     "push",
     "email"
    ],
-   "sender": "invoices@mail.lynkomni.com",
+   "sender": "invoices@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -923,7 +923,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -940,7 +940,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -959,7 +959,7 @@
     "push",
     "email"
    ],
-   "sender": "status@mail.lynkomni.com",
+   "sender": "status@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -978,7 +978,7 @@
     "push",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -996,7 +996,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -1016,7 +1016,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -1033,7 +1033,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -1070,7 +1070,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "burst",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -1091,7 +1091,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -1112,7 +1112,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -1131,7 +1131,7 @@
     "email",
     "text"
    ],
-   "sender": "bookings@mail.lynkomni.com",
+   "sender": "bookings@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -1150,7 +1150,7 @@
     "bell",
     "email"
    ],
-   "sender": "developers@mail.lynkomni.com",
+   "sender": "developers@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -1168,7 +1168,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -1186,7 +1186,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -1212,7 +1212,7 @@
     "email",
     "text"
    ],
-   "sender": "receipts@mail.lynkomni.com",
+   "sender": "receipts@notify.lynkomni.com",
    "note": "a counter document (quote, delivery note, warranty) sent because the customer asked for it"
   },
   {
@@ -1233,7 +1233,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "a void, refund or discount above a staff member's limit, approved by a manager's PIN; the owner's threshold decides"
   },
   {
@@ -1254,7 +1254,7 @@
     "text",
     "email"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "note": "a duress PIN was used; for the owner's trusted contacts; it never calls the police by itself and never says where the device is"
   },
   {
@@ -1276,7 +1276,7 @@
     "push",
     "email"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "note": "the app was altered or the device is unlocked at root level; its uploads wait for the owner"
   },
   {
@@ -1296,7 +1296,7 @@
     "push",
     "email"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "note": "the device carried out the owner's wipe"
   },
   {
@@ -1314,7 +1314,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "note": "a staff PIN was reset on a device by a manager"
   },
   {
@@ -1329,7 +1329,7 @@
     "push",
     "email"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -1353,7 +1353,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkAttend: your PIN and IDCN, sent to your own contact (never shown on a lock screen)"
   },
   {
@@ -1374,7 +1374,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkAttend: You checked in at 07:58, Main branch. Not you? Tap Not me."
   },
   {
@@ -1394,7 +1394,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkAttend: a check-in needs a look (checker not checked in, Not me, warning sign, clock, no check-out)"
   },
   {
@@ -1416,7 +1416,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkAttend: a PIN was blocked; Re-create PIN"
   },
   {
@@ -1436,7 +1436,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkAttend: a person asked for deletion or raised a dispute; reminders at 7, 14 and 25 days, automatic deletion at 30"
   },
   {
@@ -1455,7 +1455,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkAttend: your details were deleted"
   },
   {
@@ -1474,7 +1474,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkAttend: your visitor has arrived"
   },
   {
@@ -1493,7 +1493,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkAttend: the manager allowed or refused a visitor without an ID document"
   },
   {
@@ -1512,7 +1512,7 @@
     "push",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkQueue: It's your turn. Counter 5. (Also \"Please come now\" when 5 people are left.)"
   },
   {
@@ -1531,7 +1531,7 @@
     "push",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkQueue: Next: Laboratory, Room 3. You are number 4."
   },
   {
@@ -1550,7 +1550,7 @@
     "push",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkQueue: we called you 3 times; ask reception within 15 minutes to be put back"
   },
   {
@@ -1568,7 +1568,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkQueue: another device took over as queue keeper; device health"
   },
   {
@@ -1587,7 +1587,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkSurvey: a short survey after something the person did (rest period, at most 2 reminders, Don't ask me again)"
   },
   {
@@ -1606,7 +1606,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkSurvey: a Call back task for an unhappy customer who agreed to be contacted"
   },
   {
@@ -1624,7 +1624,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkSurvey: answers kept apart for Please check"
   },
   {
@@ -1643,7 +1643,7 @@
     "push",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkSurvey: your reward was paid, or why not"
   },
   {
@@ -1662,7 +1662,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkSurvey: 3 unhappy answers at Douala branch in the last hour"
   },
   {
@@ -1681,7 +1681,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkSurvey: \"You said, we did\", the organisation's one message back to the people who answered (carried over from section 3B)"
   },
   {
@@ -1700,7 +1700,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "Emulator Panel: a disconnected emulator asks to be connected again (Counter 2, LynkPOS terminal)"
   },
   {
@@ -1719,7 +1719,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "Emulator Panel: a device long offline, a low battery, a printer out of paper, many unsent records, or a failed morning check"
   },
   {
@@ -1737,7 +1737,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "Emulator Panel: a device not seen for a while must be approved again"
   },
   {
@@ -1755,7 +1755,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "Emulator Panel: someone started or ended viewing this device's screen to help, with the user's consent"
   },
   {
@@ -1771,7 +1771,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -1794,7 +1794,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -1815,7 +1815,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -1837,7 +1837,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -1860,7 +1860,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -1882,7 +1882,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -1904,7 +1904,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -1925,7 +1925,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -1945,7 +1945,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -1967,7 +1967,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -1989,7 +1989,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -2011,7 +2011,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -2034,7 +2034,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -2056,7 +2056,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -2078,7 +2078,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2100,7 +2100,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2121,7 +2121,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2144,7 +2144,7 @@
     "push",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -2166,7 +2166,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2189,7 +2189,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2210,7 +2210,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2232,7 +2232,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2253,7 +2253,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2276,7 +2276,7 @@
     "text",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2298,7 +2298,7 @@
     "text",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2317,7 +2317,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2336,7 +2336,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2414,7 +2414,7 @@
     "text",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2435,7 +2435,7 @@
     "bell",
     "email"
    ],
-   "sender": "receipts@mail.lynkomni.com",
+   "sender": "receipts@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2456,7 +2456,7 @@
     "bell",
     "email"
    ],
-   "sender": "receipts@mail.lynkomni.com",
+   "sender": "receipts@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2476,7 +2476,7 @@
     "text",
     "email"
    ],
-   "sender": "billing@mail.lynkomni.com",
+   "sender": "billing@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2498,7 +2498,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2518,7 +2518,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2541,7 +2541,7 @@
     "push",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2560,7 +2560,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2580,7 +2580,7 @@
     "push",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2599,7 +2599,7 @@
     "bell",
     "email"
    ],
-   "sender": "developers@mail.lynkomni.com",
+   "sender": "developers@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2608,7 +2608,7 @@
    "note": "LynkDev: an API version you use reaches its end-of-life date (67.12)"
   },
   {
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2626,7 +2626,7 @@
    ]
   },
   {
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2644,7 +2644,7 @@
    ]
   },
   {
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2662,7 +2662,7 @@
    ]
   },
   {
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2679,7 +2679,7 @@
    ]
   },
   {
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -2698,7 +2698,7 @@
    ]
   },
   {
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2727,7 +2727,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "burst",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2747,7 +2747,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2767,7 +2767,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2787,7 +2787,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2807,7 +2807,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2827,7 +2827,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -2850,7 +2850,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -2870,7 +2870,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "burst",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2891,7 +2891,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2913,7 +2913,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -2934,7 +2934,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2955,7 +2955,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2976,7 +2976,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -2997,7 +2997,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3018,7 +3018,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3039,7 +3039,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3059,7 +3059,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3080,7 +3080,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3101,7 +3101,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3122,7 +3122,7 @@
     "text",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3142,7 +3142,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3155,7 +3155,7 @@
    "area": "security",
    "audience": "person",
    "basis": "security",
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3176,7 +3176,7 @@
    "area": "security",
    "audience": "person",
    "basis": "security",
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3204,7 +3204,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3224,7 +3224,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3246,7 +3246,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3266,7 +3266,7 @@
     "email",
     "text"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3331,7 +3331,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3352,7 +3352,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3373,7 +3373,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3394,7 +3394,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3415,7 +3415,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3435,7 +3435,7 @@
    "channels": [
     "bell"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3456,7 +3456,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3518,7 +3518,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3538,7 +3538,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3558,7 +3558,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3578,7 +3578,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3598,7 +3598,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3617,7 +3617,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3635,7 +3635,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3655,7 +3655,7 @@
     "push",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3679,7 +3679,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3700,7 +3700,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3719,7 +3719,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3738,7 +3738,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3757,7 +3757,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3776,7 +3776,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3795,7 +3795,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3835,7 +3835,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3855,7 +3855,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3875,7 +3875,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3895,7 +3895,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3915,7 +3915,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3935,7 +3935,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3955,7 +3955,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -3975,7 +3975,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -3995,7 +3995,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4015,7 +4015,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4035,7 +4035,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4055,7 +4055,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4075,7 +4075,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4095,7 +4095,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4115,7 +4115,7 @@
     "push",
     "email"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4136,7 +4136,7 @@
     "push",
     "email"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4157,7 +4157,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4176,7 +4176,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4195,7 +4195,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4215,7 +4215,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4235,7 +4235,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4254,7 +4254,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4273,7 +4273,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4293,7 +4293,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4313,7 +4313,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4333,7 +4333,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4353,7 +4353,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4373,7 +4373,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4393,7 +4393,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4413,7 +4413,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4433,7 +4433,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4453,7 +4453,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4476,7 +4476,7 @@
    "channels": [
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "note": "LynkChat: a business's question to a supplier who has no account, beside a customer's chat; the answer comes back by email into the same side chat, and nothing of the customer's chat goes along"
   },
   {
@@ -4491,7 +4491,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4511,7 +4511,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "burst",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4531,7 +4531,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4551,7 +4551,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4571,7 +4571,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4591,7 +4591,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4611,7 +4611,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4631,7 +4631,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4651,7 +4651,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4671,7 +4671,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4691,7 +4691,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4711,7 +4711,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4731,7 +4731,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4751,7 +4751,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4771,7 +4771,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4791,7 +4791,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4811,7 +4811,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4831,7 +4831,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4851,7 +4851,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4871,7 +4871,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4891,7 +4891,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -4910,7 +4910,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4931,7 +4931,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4951,7 +4951,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4970,7 +4970,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -4990,7 +4990,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5009,7 +5009,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5047,7 +5047,7 @@
     "bell",
     "email"
    ],
-   "sender": "billing@mail.lynkomni.com",
+   "sender": "billing@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5068,7 +5068,7 @@
     "bell",
     "email"
    ],
-   "sender": "billing@mail.lynkomni.com",
+   "sender": "billing@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5089,7 +5089,7 @@
     "bell",
     "email"
    ],
-   "sender": "billing@mail.lynkomni.com",
+   "sender": "billing@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5111,7 +5111,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "daily",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5131,7 +5131,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5151,7 +5151,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5171,7 +5171,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5191,7 +5191,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5211,7 +5211,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5231,7 +5231,7 @@
     "push",
     "email"
    ],
-   "sender": "no-reply@mail.lynkomni.com",
+   "sender": "no-reply@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -5251,7 +5251,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5271,7 +5271,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5291,7 +5291,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5311,7 +5311,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5331,7 +5331,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5351,7 +5351,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5371,7 +5371,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5391,7 +5391,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5411,7 +5411,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5431,7 +5431,7 @@
     "push",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": false,
    "lock_screen": "neutral",
@@ -5454,7 +5454,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5476,7 +5476,7 @@
     "push",
     "email"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "update",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5667,7 +5667,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5688,7 +5688,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5709,7 +5709,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5730,7 +5730,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5751,7 +5751,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5772,7 +5772,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5793,7 +5793,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5814,7 +5814,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5835,7 +5835,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
@@ -5856,7 +5856,7 @@
     "email",
     "text"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",

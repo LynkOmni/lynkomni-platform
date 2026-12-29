@@ -41,6 +41,7 @@
 .tscreen .facts { list-style: none; margin: 0; padding: 0; } .tscreen .facts li { display: flex; gap: 8px; align-items: flex-start; }
 .tscreen .pin { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 
+.tscreen .al-list { display: grid; gap: 12px; }
 .tscreen .due { font: 700 24px/1.3 var(--font-heading); } .tscreen .back { font-weight: 700; } .tscreen .back:empty { display: none; }
 .tscreen .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 .tscreen .urgent { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--status-danger-border); font-weight: 700; }

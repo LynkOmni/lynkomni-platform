@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
+<<<<<<< HEAD
  "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
+=======
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+>>>>>>> origin/t17c
  "texts": {
   "dc_all": "Sve stranice u jednoj datoteci, za AI alate",
   "dc_answer": "Odgovor",
@@ -150,6 +154,7 @@
   "dc_x_day_used_up": "Današnji pozivi su potrošeni. Počinju ponovo u ponoć po UTC.",
   "dc_x_key_ended": "Ključ je istekao. Napravite novi.",
   "dc_x_key_stopped": "Ključ je zaustavljen. Napravite novi.",
+  "dc_x_maintenance": "Radimo na tome. Ništa što ste sačuvali nije izgubljeno.",
   "dc_x_never_changes": "Takav zapis se nikad ne menja posle izrade. Napravite novi koji ga ispravlja.",
   "dc_x_never_here": "To se nikad ne radi preko API-ja. Osoba to radi sama u LynkOmni.",
   "dc_x_no_consent": "Firma to nije dozvolila. Zamolite je da kaže da u Povezanim aplikacijama.",

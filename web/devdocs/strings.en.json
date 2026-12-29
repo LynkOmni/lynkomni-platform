@@ -112,6 +112,7 @@
  "dc_x_day_used_up": "The calls of today are used up. They start again at midnight UTC.",
  "dc_x_key_ended": "The key has ended. Make a new one.",
  "dc_x_key_stopped": "The key was stopped. Make a new one.",
+ "dc_x_maintenance": "We are working on it. Nothing you saved is lost.",
  "dc_x_never_changes": "This kind of record never changes once it is made. Make a new one that corrects it.",
  "dc_x_never_here": "This is never done through an API. The person does it themselves in LynkOmni.",
  "dc_x_no_consent": "The business has not allowed this. Ask it to say yes under Connected apps.",

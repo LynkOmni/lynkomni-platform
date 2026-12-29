@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
+<<<<<<< HEAD
  "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
+=======
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+>>>>>>> origin/t17c
  "texts": {
   "dc_all": "ሁሉም ገጾች በአንድ ፋይል፣ ለ AI መሣሪያዎች",
   "dc_answer": "መልስ",
@@ -150,6 +154,7 @@
   "dc_x_day_used_up": "የዛሬ ጥሪዎች አልቀዋል። በእኩለ ሌሊት UTC እንደገና ይጀምራሉ።",
   "dc_x_key_ended": "ቁልፉ አብቅቷል። አዲስ ይፍጠሩ።",
   "dc_x_key_stopped": "ቁልፉ ቆሟል። አዲስ ይፍጠሩ።",
+  "dc_x_maintenance": "እየሠራንበት ነው። ያስቀመጡት ምንም አይጠፋም።",
   "dc_x_never_changes": "እንዲህ ያለ መዝገብ ከተፈጠረ በኋላ በጭራሽ አይለወጥም። የሚያርመው አዲስ ይፍጠሩ።",
   "dc_x_never_here": "ይህ በAPI በጭራሽ አይደረግም። ሰውየው ራሱ በLynkOmni ውስጥ ያደርገዋል።",
   "dc_x_no_consent": "ንግዱ ይህን አልፈቀደም። በተገናኙ መተግበሪያዎች ውስጥ እሺ እንዲል ይጠይቁት።",

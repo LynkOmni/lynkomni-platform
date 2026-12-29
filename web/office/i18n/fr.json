@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "c59e95751df86c17391a6f9b69d6941e5d2336b026c875f330a4175abbe85c33",
+ "source_sha256": "9f63f74181d717d141de7069979b2da7973f1ce40a6fbbb0baa4cb3eeaddc82d",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -4207,6 +4207,7 @@
   "dp_x_day_used_up": "Les appels du jour sont épuisés. Ils reprennent à minuit UTC.",
   "dp_x_key_ended": "La clé a pris fin. Créez-en une nouvelle.",
   "dp_x_key_stopped": "La clé a été arrêtée. Créez-en une nouvelle.",
+  "dp_x_maintenance": "Nous y travaillons. Rien de ce que vous avez enregistré n’est perdu.",
   "dp_x_never_changes": "Ce type de fiche ne change jamais après sa création. Créez-en une nouvelle qui la corrige.",
   "dp_x_never_here": "Cela ne se fait jamais par une API. La personne le fait elle-même dans LynkOmni.",
   "dp_x_no_consent": "L'entreprise ne l'a pas permis. Demandez-lui de dire oui dans Applications connectées.",

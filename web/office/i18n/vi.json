@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "c59e95751df86c17391a6f9b69d6941e5d2336b026c875f330a4175abbe85c33",
+ "source_sha256": "9f63f74181d717d141de7069979b2da7973f1ce40a6fbbb0baa4cb3eeaddc82d",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -4207,6 +4207,7 @@
   "dp_x_day_used_up": "Lượt gọi hôm nay đã hết. Bắt đầu lại lúc nửa đêm UTC.",
   "dp_x_key_ended": "Khóa đã hết hạn. Hãy tạo khóa mới.",
   "dp_x_key_stopped": "Khóa đã bị dừng. Hãy tạo khóa mới.",
+  "dp_x_maintenance": "Chúng tôi đang làm. Không mất gì bạn đã lưu.",
   "dp_x_never_changes": "Loại bản ghi này không bao giờ đổi sau khi tạo. Hãy tạo bản mới để sửa.",
   "dp_x_never_here": "Việc này không bao giờ làm qua API. Người đó tự làm trong LynkOmni.",
   "dp_x_no_consent": "Doanh nghiệp chưa cho phép việc này. Hãy đề nghị họ đồng ý trong Ứng dụng đã kết nối.",

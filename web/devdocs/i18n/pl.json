@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
+<<<<<<< HEAD
  "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
+=======
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+>>>>>>> origin/t17c
  "texts": {
   "dc_all": "Wszystkie strony w jednym pliku, dla narzędzi AI",
   "dc_answer": "Odpowiedź",
@@ -150,6 +154,7 @@
   "dc_x_day_used_up": "Dzisiejsze wywołania się skończyły. Zaczną się od nowa o północy UTC.",
   "dc_x_key_ended": "Klucz wygasł. Utwórz nowy.",
   "dc_x_key_stopped": "Klucz został zatrzymany. Utwórz nowy.",
+  "dc_x_maintenance": "Pracujemy nad tym. Nic z zapisanych rzeczy nie przepadnie.",
   "dc_x_never_changes": "Taki wpis nigdy się nie zmienia po utworzeniu. Utwórz nowy, który go poprawi.",
   "dc_x_never_here": "Tego nigdy nie robi się przez API. Osoba robi to sama w LynkOmni.",
   "dc_x_no_consent": "Firma na to nie pozwoliła. Poproś ją o zgodę w Połączonych aplikacjach.",

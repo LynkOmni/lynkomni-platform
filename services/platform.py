@@ -357,6 +357,8 @@ class Platform(_Base):
         register_check_5(s.flow, s)
         from services.developers import Developers, register as register_dev_11
         from services.docs import Docs, register as register_docs
+        from services.switches import ServiceSwitches
+        s.switches = ServiceSwitches(s)                        # each service on, read only or off, and the masters (SWITCHES, owner 2026-12-29)
         s.docs = Docs(s.c)                                    # LynkDoc: the open door for AI tools and the answers about the APIs (section 11)
         s.translator = None                                   # the translation engine of texts people type; set where its server runs (ledger later item translation_server)
         s.developers = Developers(s)                          # LynkDev: the one front door of every API (blueprint 50 and 92; section 11)

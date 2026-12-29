@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
+<<<<<<< HEAD
  "source_sha256": "a926ea21d48df892a41141c2dbfc75d6c934ca95a140cb5fdb7647587186744d",
+=======
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+>>>>>>> origin/t17c
  "texts": {
   "dc_all": "Alle pagina’s in één bestand, voor AI-tools",
   "dc_answer": "Antwoord",
@@ -150,6 +154,7 @@
   "dc_x_day_used_up": "De aanroepen van vandaag zijn op. Ze beginnen opnieuw om middernacht UTC.",
   "dc_x_key_ended": "De sleutel is verlopen. Maak een nieuwe.",
   "dc_x_key_stopped": "De sleutel is gestopt. Maak een nieuwe.",
+  "dc_x_maintenance": "We werken eraan. Niets wat u hebt opgeslagen gaat verloren.",
   "dc_x_never_changes": "Dit soort record verandert nooit meer na het maken. Maak een nieuw record dat het verbetert.",
   "dc_x_never_here": "Dit gaat nooit via een API. De persoon doet het zelf in LynkOmni.",
   "dc_x_no_consent": "Het bedrijf heeft dit niet toegestaan. Vraag het om ja te zeggen bij Gekoppelde apps.",
