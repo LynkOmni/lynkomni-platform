@@ -550,6 +550,12 @@
    "root": "#screen",
    "file_kb": 1920,
    "file_kb_reason": "Raised from 1810 to 1860 KB on 29 December 2026 (service switches and the maintenance page): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 1700 to 1810 KB on 26 December 2026 (merge train 17): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. New on 26 December 2026 (section 9B, lane M4): a school's public page on anyone's phone, with the admissions, fees and letter engines, its own words and the school words it names in all 51 language packs. Raised to 1920: Train 17's shared parts on every page (required answers said beforehand, the copy icon, service switches and the maintenance page) in every language"
+  },
+  "rewards-stand": {
+   "first_tap": "#screen [data-act=\"have\"]",
+   "root": "#screen",
+   "file_kb": 2520,
+   "file_kb_reason": "Raised from 600 to 2520 KB on 29 December 2026 (lane M3): the new rewards stand: the device kit, LynkRewards' rules and all its words in every language."
   }
  }
 }

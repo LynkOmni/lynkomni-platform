@@ -121,6 +121,13 @@
     "offline": false
    },
    {
+    "kind": "reward_stand",
+    "host": "account.lynkomni.com",
+    "path": "/loyalty",
+    "private": true,
+    "offline": false
+   },
+   {
     "kind": "connect_emulator",
     "host": "app.lynkomni.com",
     "path": "/business/emulators",
@@ -190,6 +197,7 @@
    "gift",
    "shop_trip",
    "keep_paper",
+   "reward_stand",
    "open",
    "outside",
    "unknown"

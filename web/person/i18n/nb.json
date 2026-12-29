@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
+ "source_sha256": "1386bb04798915628c465e622c6405831c1e1d1c11870608ffb204836512266a",
  "texts": {
   "pn_address": "Adresse under koden",
   "pn_camera_on": "Leter etter en kode.",
@@ -19,6 +19,7 @@
   "pn_k_open": "Åpne en LynkOmni-side",
   "pn_k_open_ballot": "Åpne en stemmeseddel",
   "pn_k_pay": "Betal",
+  "pn_k_reward_stand": "Vis poengene dine på en butikks skjerm",
   "pn_k_shop_trip": "Skann og betal selv",
   "pn_needs_net": "Koble til internett for å fortsette. Koden blir værende her.",
   "pn_no_camera": "Kameraet kan ikke lese koder her. Skriv adressen som står under koden.",

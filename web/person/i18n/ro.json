@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
+ "source_sha256": "1386bb04798915628c465e622c6405831c1e1d1c11870608ffb204836512266a",
  "texts": {
   "pn_address": "Adresa de sub cod",
   "pn_camera_on": "Se caută un cod.",
@@ -19,6 +19,7 @@
   "pn_k_open": "Deschideți o pagină LynkOmni",
   "pn_k_open_ballot": "Deschideți un buletin de vot",
   "pn_k_pay": "Plătiți",
+  "pn_k_reward_stand": "Afișați punctele pe ecranul unui magazin",
   "pn_k_shop_trip": "Scanați și plătiți singur",
   "pn_needs_net": "Conectați-vă la internet pentru a continua. Codul rămâne aici.",
   "pn_no_camera": "Camera nu poate citi coduri aici. Scrieți adresa de sub cod.",

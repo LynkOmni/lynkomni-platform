@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
+ "source_sha256": "1386bb04798915628c465e622c6405831c1e1d1c11870608ffb204836512266a",
  "texts": {
   "pn_address": "Adresse unter dem Code",
   "pn_camera_on": "Ein Code wird gesucht.",
@@ -19,6 +19,7 @@
   "pn_k_open": "LynkOmni-Seite öffnen",
   "pn_k_open_ballot": "Stimmzettel öffnen",
   "pn_k_pay": "Bezahlen",
+  "pn_k_reward_stand": "Ihre Punkte auf dem Ständer eines Shops zeigen",
   "pn_k_shop_trip": "Selbst scannen und zahlen",
   "pn_needs_net": "Verbinden Sie sich mit dem Internet, um fortzufahren. Der Code bleibt hier.",
   "pn_no_camera": "Die Kamera kann hier keine Codes lesen. Geben Sie die Adresse unter dem Code ein.",

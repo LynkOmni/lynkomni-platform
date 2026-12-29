@@ -9,7 +9,7 @@ import { readShort } from "./shortpay.js";
 import { SHORT_PAY } from "./shortpay.generated.js";
 import { check } from "./usernames.js";
 
-export type ScanKind = "pay" | "collect" | "join_queue" | "connect_emulator" | "open_ballot" | "gift" | "shop_trip" | "keep_paper" | "open" | "outside" | "unknown";
+export type ScanKind = "pay" | "collect" | "join_queue" | "connect_emulator" | "open_ballot" | "gift" | "shop_trip" | "keep_paper" | "reward_stand" | "open" | "outside" | "unknown";
 export type PayStep = "review" | "waiting" | "done" | "failed";
 export interface ScanCode { kind: string; host: string; path: string; query?: string; private?: boolean; offline: boolean }
 export interface PersonRegister {

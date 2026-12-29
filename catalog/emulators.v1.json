@@ -428,9 +428,9 @@
     "LynkKiosk",
     "LynkTab"
    ],
-   "built_in": null,
+   "built_in": "rewards-stand",
    "build_section": 14,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",

@@ -566,6 +566,7 @@ DEVICES = {
     "control-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 12: LynkOmni's Control Center
     "lynk-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 3B
     "order-board": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 13
+    "rewards-stand": (["#screen", "#box"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "lynk-dscreen": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "lynk-cdisplay": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "queue-page": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

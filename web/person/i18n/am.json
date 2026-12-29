@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
+ "source_sha256": "1386bb04798915628c465e622c6405831c1e1d1c11870608ffb204836512266a",
  "texts": {
   "pn_address": "ከኮዱ በታች ያለው አድራሻ",
   "pn_camera_on": "ኮድ በመፈለግ ላይ።",
@@ -19,6 +19,7 @@
   "pn_k_open": "የLynkOmni ገጽ ክፈት",
   "pn_k_open_ballot": "የድምፅ ወረቀት ክፈት",
   "pn_k_pay": "ክፈል",
+  "pn_k_reward_stand": "ነጥቦችዎን በሱቅ ማያ ገጽ ያሳዩ",
   "pn_k_shop_trip": "ራስዎ ይቃኙ እና ይክፈሉ",
   "pn_needs_net": "ለመቀጠል ከበይነመረብ ጋር ይገናኙ። ኮዱ እዚህ ይቆያል።",
   "pn_no_camera": "ካሜራው እዚህ ኮዶችን ማንበብ አይችልም። ከኮዱ በታች የተጻፈውን አድራሻ ይጻፉ።",

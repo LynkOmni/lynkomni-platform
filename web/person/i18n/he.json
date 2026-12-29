@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
+ "source_sha256": "1386bb04798915628c465e622c6405831c1e1d1c11870608ffb204836512266a",
  "texts": {
   "pn_address": "הכתובת שמתחת לקוד",
   "pn_camera_on": "מחפש קוד.",
@@ -19,6 +19,7 @@
   "pn_k_open": "פתיחת דף של LynkOmni",
   "pn_k_open_ballot": "פתיחת פתק הצבעה",
   "pn_k_pay": "תשלום",
+  "pn_k_reward_stand": "הצגת הנקודות שלך במסך של חנות",
   "pn_k_shop_trip": "סריקה ותשלום עצמאיים",
   "pn_needs_net": "יש להתחבר לאינטרנט כדי להמשיך. הקוד נשאר כאן.",
   "pn_no_camera": "המצלמה לא יכולה לקרוא קודים כאן. יש להקליד את הכתובת שמתחת לקוד.",

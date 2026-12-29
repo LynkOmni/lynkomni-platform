@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
+ "source_sha256": "1386bb04798915628c465e622c6405831c1e1d1c11870608ffb204836512266a",
  "texts": {
   "pn_address": "Alamat di bawah kod",
   "pn_camera_on": "Sedang mencari kod.",
@@ -19,6 +19,7 @@
   "pn_k_open": "Buka halaman LynkOmni",
   "pn_k_open_ballot": "Buka kertas undi",
   "pn_k_pay": "Bayar",
+  "pn_k_reward_stand": "Paparkan mata anda pada skrin kedai",
   "pn_k_shop_trip": "Imbas dan bayar sendiri",
   "pn_needs_net": "Sambung ke internet untuk meneruskan. Kod kekal di sini.",
   "pn_no_camera": "Kamera tidak dapat membaca kod di sini. Taip alamat yang tertulis di bawah kod.",

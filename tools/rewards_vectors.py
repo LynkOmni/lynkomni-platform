@@ -7,7 +7,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import rewards as W  # noqa: E402
+from core import rewards as W, reward_stand as RS  # noqa: E402
 from services import billing  # noqa: E402
 from services.rewards import Rewards  # noqa: E402
 from core import reward_offers as O  # noqa: E402
@@ -124,6 +124,18 @@ def lookup(code):
     return lookup_digest(code)
 
 
+def stand():
+    """The stand on the counter: codes, cards, and a card put into an account."""
+    lot = lambda i, day, left, until: {"id": i, "day": day, "base": left, "left": left, "until": until, "source": "s"}
+    has = lambda lots, n, debt: {"lots": lots, "stamps": {PROG["stamps"][0]["id"]: n} if n else {}, "debt": debt}
+    need = PROG["stamps"][0]["need"]; a, b = lot("a", "2027-01-02", 40, "2027-12-31"), lot("b", "2027-02-02", 25, None); old = lot("c", "2026-01-02", 9, "2026-06-30")
+    pairs = [(has([a], 2, 0), has([b], 1, 0)), (has([], need - 1, 0), has([b], need - 1, 0)), (has([a], 0, 50), has([b], 0, 0)), (has([a], 0, 80), has([old], 0, 5)), (has([], 0, 0), has([], 0, 0))]
+    out = lambda t, c: dict(zip(("lots", "stamps", "debt", "full"), RS.join_card(t, c, PROG, "2027-03-01")))
+    n = RS.S["code_seconds"]; m = RS.S["wrong_minutes"] * 60
+    return {"clean": [{"in": x, "out": RS.clean(x)} for x in ("ABCD-EFGH-JKMN", "abcd efgh jkmn", "ABCD-EFGH-JKM", "ABCD-EFGH-JKMO", "")], "open": [{"in": [0, u, t], "out": RS.code_open(0, u, t)} for u in (False, True) for t in (-1, 0, n - 1, n)],
+            "locked": [{"in": [w, 1000 + m], "out": RS.locked(w, 1000 + m)} for w in ([1001] * 4, [1001] * 5, [1000] * 5, [1000] + [1001] * 4)], "join": [{"to": t, "card": c, "out": out(t, c)} for t, c in pairs]}
+
+
 def files():
     bad = [None, {"points": {"every": 0, "give": 1}}, {"points": {"every": 100, "give": 1001}}, {"points": {"every": 100, "give": 1, "months": 3}}, {"levels": [{"name": "A", "from": 5, "bonus_bp": 0}, {"name": "B", "from": 5, "bonus_bp": 1}]},
            {"levels": [{"name": "", "from": 5, "bonus_bp": 0}]}, {"levels": [{"name": "A", "from": 5, "bonus_bp": 20001}]}, {"stamps": [{"id": "a", "need": 2, "least": 0, "reward": "x"}]}, {"stamps": [{"id": "a", "need": 3, "least": 0, "reward": "x"}] * 2},
@@ -141,7 +153,7 @@ def files():
             "months": [{"in": [d, n], "out": W.add_months(d, n)} for d in ("2027-01-31", "2027-11-30", "2028-02-29") for n in (1, 6, 12, 18)],
             "birthday_ok": [{"in": x, "out": W.birthday_ok(x)} for x in ("02-29", "02-30", "13-01", "6-15", "06-15", "")],
             "is_birthday": [{"in": [m, d], "out": W.is_birthday(m, d)} for m in ("02-29", "02-28", "06-15") for d in days],
-            "stories": [story(s, 120) for s in range(1, 9)]}, ensure_ascii=False, separators=(",", ":")) + "\n"}
+            "stand": stand(), "stories": [story(s, 120) for s in range(1, 9)]}, ensure_ascii=False, separators=(",", ":")) + "\n"}
 
 
 def main():

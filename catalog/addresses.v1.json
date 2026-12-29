@@ -754,7 +754,8 @@
   "/home/repairs",
   "/home/property",
   "/addresses",
-  "/essential"
+  "/essential",
+  "/loyalty"
  ],
  "pay_paths": [
   "/r/{LORCP}",

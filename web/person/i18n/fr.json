@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
+ "source_sha256": "1386bb04798915628c465e622c6405831c1e1d1c11870608ffb204836512266a",
  "texts": {
   "pn_address": "Adresse sous le code",
   "pn_camera_on": "Recherche d'un code.",
@@ -19,6 +19,7 @@
   "pn_k_open": "Ouvrir une page LynkOmni",
   "pn_k_open_ballot": "Ouvrir un bulletin",
   "pn_k_pay": "Payer",
+  "pn_k_reward_stand": "Afficher vos points sur la borne d'une boutique",
   "pn_k_shop_trip": "Scanner et payer soi-même",
   "pn_needs_net": "Connectez-vous à Internet pour continuer. Le code reste ici.",
   "pn_no_camera": "L'appareil photo ne peut pas lire les codes ici. Saisissez l'adresse écrite sous le code.",

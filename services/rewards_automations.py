@@ -7,7 +7,7 @@ def register(flow, platform):
 
     def note(message, member, ref, now, m, **kw):
         x = w.members.get(member)
-        return bool(x) and platform.notifier.notify(message, x["person"], ref, now, business=m, record=member, lang=x["lang"], **kw)["state"] not in ("refused", "suppressed", "duplicate")
+        return bool(x) and not x["person"].startswith("card:") and platform.notifier.notify(message, x["person"], ref, now, business=m, record=member, lang=x["lang"], **kw)["state"] not in ("refused", "suppressed", "duplicate")
 
     def friends(f, m, p, now):
         due = r.referrals_due(m, now) if m in r.referral else []

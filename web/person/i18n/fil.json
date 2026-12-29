@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
+ "source_sha256": "1386bb04798915628c465e622c6405831c1e1d1c11870608ffb204836512266a",
  "texts": {
   "pn_address": "Address sa ilalim ng code",
   "pn_camera_on": "Naghahanap ng code.",
@@ -19,6 +19,7 @@
   "pn_k_open": "Buksan ang pahina ng LynkOmni",
   "pn_k_open_ballot": "Magbukas ng balota",
   "pn_k_pay": "Magbayad",
+  "pn_k_reward_stand": "Ipakita ang mga puntos mo sa screen ng tindahan",
   "pn_k_shop_trip": "Ikaw ang mag-scan at magbayad",
   "pn_needs_net": "Kumonekta sa internet para magpatuloy. Mananatili rito ang code.",
   "pn_no_camera": "Hindi mabasa ng camera ang mga code dito. I-type ang address na nakasulat sa ilalim ng code.",

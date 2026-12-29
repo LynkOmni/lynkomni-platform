@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
+ "source_sha256": "1386bb04798915628c465e622c6405831c1e1d1c11870608ffb204836512266a",
  "texts": {
   "pn_address": "码下方的网址",
   "pn_camera_on": "正在寻找码。",
@@ -19,6 +19,7 @@
   "pn_k_open": "打开 LynkOmni 页面",
   "pn_k_open_ballot": "打开选票",
   "pn_k_pay": "付款",
+  "pn_k_reward_stand": "在店铺屏幕上显示您的积分",
   "pn_k_shop_trip": "自助扫描付款",
   "pn_needs_net": "请连接互联网以继续。此码会保留在这里。",
   "pn_no_camera": "相机在此无法读取码。请输入码下方的网址。",

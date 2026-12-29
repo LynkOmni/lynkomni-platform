@@ -120,6 +120,7 @@ import type { EssentialView } from "../../../ts/src/essentialview.js";
 import type { MySuggest } from "../../../ts/src/mysuggest.js";
 import type { MyReceipts, rpDoc, rpSample, RpRow } from "../../../ts/src/myreceipts.js";
 import type { MyExpenses, xpSample } from "../../../ts/src/myexpenses.js";
+import type { LiveRewardStand } from "../../../ts/src/rewardstand.js";
 import type { MyPapers, MyRewards, rwPapers, rwSample } from "../../../ts/src/myrewards.js";
 import { MyVotes, myVotesHtml, voteCardHtml } from "../../../ts/src/myvotes.js";
 import type { MvLook, MvVote } from "../../../ts/src/myvotes.js";
@@ -532,7 +533,13 @@ const LV: LearnView = madeLater((): LearnView => new (late<typeof LearnView>("Le
 // My points, stamps, rewards and clubs (LynkRewards, SERVICES UPDATE 67.4): a sample café and pharmacy; in use the cloud sends them (services/rewards.py mine)
 const mrDec = (): number => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
 const mrMoney = (n: number): string => new Intl.NumberFormat(locale(), { style: "currency", currency: pack().currency }).format(n / 10 ** mrDec());
-const MR: MyRewards = madeLater((): MyRewards => new (late<typeof MyRewards>("MyRewards"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mr:", online: () => S.link !== "offline", money: mrMoney }, late<typeof rwSample>("rwSample")(lvDay(), mrDec() ? 10 ** mrDec() : 100), "amina"));
+/** A paper card of the sample shop, put into the account once: the sandbox's answer (services/reward_stand.py keep_card). */
+function mrCard(shop: string, code: string): { ok: boolean; why?: string } {
+  const R = MR.shops.find((x) => x.id === shop)!.R, who = "card:ABCDEFGHJKMN"; if (!MR_CARD) { MR_CARD = true; R.join(who, "", true, lvDay()); R.sale("C-1", who, 25 * (mrDec() ? 10 ** mrDec() : 100), lvDay()); }
+  const r = new (late<typeof LiveRewardStand>("LiveRewardStand"))(R, () => Math.floor(Date.now() / 1000), lvDay, () => "", () => true).keepCard("amina", "", code, true); return r.ok ? r : { ok: false, why: "code" };
+}
+let MR_CARD = false;
+const MR: MyRewards = madeLater((): MyRewards => new (late<typeof MyRewards>("MyRewards"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mr:", online: () => S.link !== "offline", money: mrMoney, sayYes: () => record("RewardsStandShown", "device", {}), keepCard: mrCard }, late<typeof rwSample>("rwSample")(lvDay(), mrDec() ? 10 ** mrDec() : 100), "amina"));
 // Gift cards, store credit, orders waiting and scan and pay yourself (SERVICES UPDATE 67.2): a sample; in use the cloud answers (services/wallet.py)
 /** A fair draw from 0 up to n - 1 (n at most 256): a number that is too big is drawn again. This page does not carry ts/src/emulator.ts. */
 const wlDraw = (n: number): number => { const b = new Uint8Array(1); for (;;) { crypto.getRandomValues(b); const v = b[0]! >>> (n === 1 ? 8 : 8 - (32 - Math.clz32(n - 1))); if (v < n) return v; } };
@@ -829,7 +836,8 @@ const SCAN_SAMPLES = [
   { kind: "pay", text: "https://pay.lynkomni.com/listings/LOLST-2026-1222-0014" }, { kind: "collect", text: "https://shop.lynkomni.com/track/LOSHP-2026-1222-0030" },
   { kind: "join_queue", text: "https://shop.lynkomni.com/mamas.kitchen/queue" }, { kind: "connect_emulator", text: "https://app.lynkomni.com/business/emulators?code=K7M2QX" },
   { kind: "open_ballot", text: "https://vote.lynkomni.com/ballot#k3Jd-88xQ_2" }, { kind: "open", text: "https://shop.lynkomni.com/track/LOORD-2026-1222-0048" },
-  { kind: "gift", text: "https://account.lynkomni.com/wallet#SAMPLE-GIFT" }, { kind: "shop_trip", text: "https://shop.lynkomni.com/corner.shop/scan-and-pay" }, { kind: "keep_paper", text: "https://account.lynkomni.com/keep#SAMPLE-RECEIPT" }];
+  { kind: "gift", text: "https://account.lynkomni.com/wallet#SAMPLE-GIFT" }, { kind: "shop_trip", text: "https://shop.lynkomni.com/corner.shop/scan-and-pay" }, { kind: "keep_paper", text: "https://account.lynkomni.com/keep#SAMPLE-RECEIPT" },
+  { kind: "reward_stand", text: "https://account.lynkomni.com/loyalty#SAMPLE-STAND" }];
 /** The country's own ways to pay from its pack, never cash (a remote payment). */
 const payWays = () => paymentOptions(pack(), pack().sample).map((m) => ({ id: m.id, label: `ft_pm_${m.id}` in EN ? t(`ft_pm_${m.id}`) : m.label, icon: m.icon }));   // brands stay names; the general ways are translated
 let CAM: { stream: MediaStream; stop: () => void } | null = null;
@@ -858,6 +866,7 @@ function openCode(r: CodeRead): void {
   if (r.kind === "pay") { S.pay = { step: "review", way: "", ref: r.value, at: 0, trip: "", amount: 1850 }; S.screen = "pay"; }
   else if (r.kind === "gift") { S.screen = "wallet"; whenLate(() => { MW.openGift(raw); draw(); }); }
   else if (r.kind === "keep_paper") { S.screen = "transactions"; whenLate(() => { RPV.scanned(raw); draw(); }); }
+  else if (r.kind === "reward_stand") { S.screen = "memberships"; whenLate(() => { MR.scanned(raw.slice(raw.indexOf("#") + 1), "cafe"); draw(); }); }
   else if (r.kind === "shop_trip") { S.screen = "shopping"; whenLate(() => { MW.startAt("corner"); draw(); }); }
   else S.screen = r.kind === "collect" ? "collect" : r.kind === "join_queue" ? "tickets" : r.kind === "connect_emulator" ? "businesses" : r.kind === "open_ballot" ? "votes" : r.path.startsWith("/track/") ? "orders" : "overview";
 }

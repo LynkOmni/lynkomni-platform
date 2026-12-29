@@ -282,6 +282,8 @@ class Platform(_Base):
         from services.my_addresses import MyAddresses
         s.my_addresses = MyAddresses(s)                       # a person's saved addresses and delivery wishes (MAP 120.12, TRACKING 72.3; section 7)
         from services.market import Market
+        from services.reward_stand import RewardStand
+        s.reward_stand = RewardStand(s)                        # the LynkRewards stand on a counter (core/reward_stand.py)
         from services.brand_care import BrandCare
         s.brand_care = BrandCare(s)                            # brand protection on LynkMarket (core/brand_care.py)
         from services.market_rules import MarketRules

@@ -280,5 +280,10 @@
  "rw_s_five": "Five visits",
  "rw_s_trees": "Plant trees",
  "rw_n_points": "{n} more points for {name}",
- "rw_add": "Add"
+ "rw_add": "Add",
+ "rw_st_ask": "Show your points at {shop} on the stand in front of you? They stay there for a short time, without your name.",
+ "rw_st_yes": "Yes, show them",
+ "rw_st_done": "Look at the stand now.",
+ "rw_st_card": "Your card's code",
+ "rw_st_card_yes": "Put the card's points in my account"
 }
