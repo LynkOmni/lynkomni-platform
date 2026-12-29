@@ -412,6 +412,42 @@
    "refunded",
    "failed",
    "cancelled"
+  ],
+  "school_application": [
+   "received",
+   "on_waiting_list",
+   "place_offered",
+   "accepted",
+   "not_accepted",
+   "taken_back"
+  ],
+  "school_fee": [
+   "due",
+   "partly_paid",
+   "paid"
+  ],
+  "report_card": [
+   "ready",
+   "card_read",
+   "card_replaced"
+  ],
+  "rental_application": [
+   "received",
+   "being_checked",
+   "accepted",
+   "not_accepted",
+   "taken_back"
+  ],
+  "rent_agreement": [
+   "to_be_signed",
+   "agreement_signed",
+   "agreement_running",
+   "agreement_ended"
+  ],
+  "deposit_return": [
+   "being_worked_out",
+   "deduction_to_answer",
+   "deposit_settled"
   ]
  }
 }

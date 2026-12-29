@@ -64,6 +64,9 @@ class MoveWatch:
         """A voyage, flight, service or paper changed state. An ended one never moves again; only the watch says 'overdue'."""
         if kind not in KINDS or state not in STATES[kind] or state == "overdue":
             raise ValueError("not a state this kind has")
+        r = s.p.tracking.t.recs.get((kind, record))
+        if r and r["owner"] != m:
+            raise ValueError("no such record at this business")         # another business's tracker is never moved
         x = s._item(m, kind, record)
         if x["state"] in ENDS[kind]:
             return False

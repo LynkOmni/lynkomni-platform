@@ -722,6 +722,28 @@
     "offline": "opens",
     "contract_since": 27,
     "note": "A listed product of the business's own Storefront: its name, today's price and whether it can be ordered; Open goes to the product's page, never a price typed in the chat"
+   },
+   "school_update": {
+    "service": "lynkschool",
+    "actions": [
+     "open_mine"
+    ],
+    "link": "school-chat",
+    "build_section": "9B",
+    "offline": "opens",
+    "contract_since": 30,
+    "note": "For the guardian or the grown learner it concerns, never to a child: an application, a bill or a report card and how it stands. Never a name, a mark, an amount or a reason; Open goes to the person's own page"
+   },
+   "home_update": {
+    "service": "lynkproperty",
+    "actions": [
+     "open_mine"
+    ],
+    "link": "property-chat",
+    "build_section": "9B",
+    "offline": "opens",
+    "contract_since": 30,
+    "note": "For the tenant or the person who applied: a repair, an application, an agreement or a deposit and how it stands. Never an address, an amount or a reason; Open goes to the person's own page"
    }
   },
   "panels": {

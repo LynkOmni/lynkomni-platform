@@ -27,7 +27,12 @@
   "support_case": {"case_waiting_for_you": {"act": "message", "page": "/support"}},
   "gate_permit": {"offered": {"act": "answer", "page": "/passes"}},
   "gate_bill": {"due": {"act": "pay", "page": "/passes"}, "overdue": {"act": "pay", "page": "/passes"}},
-  "gate_tag": {"ready": {"act": "collect", "page": "/passes"}}
+  "gate_tag": {"ready": {"act": "collect", "page": "/passes"}},
+  "school_application": {"place_offered": {"act": "answer", "page": "/school"}},
+  "school_fee": {"due": {"act": "pay", "page": "/school/fees"}, "partly_paid": {"act": "pay", "page": "/school/fees"}},
+  "report_card": {"ready": {"act": "read", "page": "/school/cards"}},
+  "rent_agreement": {"to_be_signed": {"act": "sign", "page": "/home/rent"}},
+  "deposit_return": {"deduction_to_answer": {"act": "answer", "page": "/home/rent"}}
  },
- "acts": { "collect": "th_collect", "pay": "th_pay", "sign": "th_sign", "send": "th_send", "ticket": "th_ticket", "download": "th_download", "answer": "th_answer", "message": "th_message" }
+ "acts": { "collect": "th_collect", "pay": "th_pay", "sign": "th_sign", "send": "th_send", "ticket": "th_ticket", "download": "th_download", "answer": "th_answer", "message": "th_message", "read": "th_read" }
 }

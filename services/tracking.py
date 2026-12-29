@@ -10,7 +10,7 @@ A step is reached only by the event that proves it. The chip state is one of que
 Customers see customer steps only, never an address, a phone number, a person's name or coordinates. Live progress
 (deliveries) is a share and an arrival time from positions held only in memory during the trip, deleted when it ends.
 The TypeScript port (ts/src/tracking.ts) must agree with this file: tools/tracking_vectors.py writes the shared vectors."""
-import json, re, math, os, time
+import hashlib, json, re, math, os, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTER = os.path.join(ROOT, "catalog", "tracking.v1.json")
@@ -327,6 +327,12 @@ class Tracking:
                 and now > r["ended_at"] + 86400 * s.kinds[key[0]].get("keep_days", s.engine.get("keep_days", 400))]
         for key in gone: del s.recs[key]
         return len(gone)
+
+
+def own_ref(owner, kind, record):
+    """The tracker's record for a service whose engine counts its own records (r1, r2, ...): two businesses may both have an r1, so the
+    business is part of it. Nothing of the record or the business can be read from it."""
+    return hashlib.sha256(f"{owner}|{kind}|{record}".encode()).hexdigest()[:32]
 
 
 EXTRA_ID = re.compile(r"[a-z][a-z0-9_]{1,30}")

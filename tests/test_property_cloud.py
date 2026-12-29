@@ -32,7 +32,9 @@ class PropertyInTheCloud(unittest.TestCase):
         self.s.report(self.m, "j1", "p1", "plumbing", now=NOON)
         for st in ("given", "time_agreed", "done", "given", "done", "closed"): self.assertTrue(self.s.move(self.m, "j1", st))
         self.assertFalse(self.s.move(self.m, "j1", "given"), "closed is the end")
-        self.assertEqual(self.p.tracking.view("home_repair", "j1", "person")["step"], "completed")
+        self.assertEqual(self.p.tracking.view("home_repair", TK.own_ref(self.m, "home_repair", "j1"), "person")["step"], "completed")
+        self.s.report("another", "j1", "p1", "plumbing", now=NOON)      # another business has a j1 too: it has its own tracker
+        self.assertEqual(self.p.tracking.view("home_repair", TK.own_ref("another", "home_repair", "j1"), "person")["step"], "received")
         with self.assertRaises(ValueError): self.s.move(self.m, "unknown", "given")
 
     def test_rent_is_announced_once_and_never_after_it_is_paid(self):

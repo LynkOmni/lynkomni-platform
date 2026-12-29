@@ -13,9 +13,10 @@ import time, uuid
 
 from core import chat as CH, track_links as TL
 from core.vote_voter import RULES as VOTER
+from services.follow_records import CARD as FOLLOWED
 from services.improvements import Table
 
-OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkvote", "lynktrace", "lynksentry", "lynkbooking") or k == "product"}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B, LynkTrace's shipment card in 7B, LynkBooking's in 8
+OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkvote", "lynktrace", "lynksentry", "lynkbooking", "lynkschool", "lynkproperty") or k == "product"}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B, LynkTrace's shipment card in 7B, LynkBooking's in 8
 ALERT_KINDS = ("theft", "tamper", "custody")   # an alert card is only ever about a thing: a crash or a call for help is about a person
 SHIPMENT_ASKS = {"reschedule": "new_time", "leave_with": "place"}   # a card's action -> the request the tracker takes (catalog/track-links.v1.json)
 OPEN_CHATS_ROLES = ("owner", "manager")          # who may open the chats behind a figure (74.5: by role)
@@ -105,6 +106,8 @@ class OfficeChat:
             if not x or x["merchant"] != m or not x["live"]:
                 raise ValueError("no listed product with that id")
             return {"name": x["name"], "price_minor": x["price"], "currency": x["currency"], "can_order": x["on_hand_milli"] is None or x["on_hand_milli"] > 0}
+        if kind in FOLLOWED:                                            # how it stands, in its tracker's own words; never a name, a mark, an amount or a reason
+            return s.p.follow.card(m, kind, rec)
         raise ValueError("not an office card")
 
     def _incident(s, m, rec):
@@ -140,6 +143,8 @@ class OfficeChat:
             said = [e["payload"]["customer"] for e in s.p.c.store.of(m, "chat.alert_customer_set") if e["payload"]["incident"] == record]
             if not c["customer"] or not said or said[-1] != c["customer"]:
                 raise PermissionError("an alert card is only for the customer whose own thing it is")
+        if kind in FOLLOWED:
+            s.p.follow.card(m, kind, record, c["customer"])
         body = s._body(m, kind, record)
         actions = [a for a in OFFICE_CARDS[kind]["actions"] if CH.card_action(kind, a, online)]
         if kind == "invoice" and "pay" in actions and body["to_pay_minor"] <= 0:
@@ -189,6 +194,9 @@ class OfficeChat:
         if action == "open_product":                                    # the product's own page on the shop, where it is chosen and paid
             s._body(m, kind, record)
             return {"opens": "market", "address": "https://shop.lynkomni.com" + s.p.market.address(record)}
+        if action == "open_mine":                                       # the person's own page, after their own sign-in
+            s._body(m, kind, record)
+            return {"opens": OFFICE_CARDS[kind]["service"], "address": "https://" + s.p.follow.page[record.split(":")[0]]}
         if action == "upload":
             return {"opens": "lynkfiles", "request": record, "step": "upload"}
         if action == "chat_about":

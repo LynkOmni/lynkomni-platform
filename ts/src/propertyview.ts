@@ -8,6 +8,8 @@ import type { LetLease, LetRes, LetRole, LetStaff, LetTerms } from "./propertyli
 import { LiveUpkeep } from "./propertycare.js";
 import { LiveSpace } from "./propertyspace.js";
 import { LiveAhead } from "./propertyahead.js";
+import { paAnswer, paMay, paToday } from "./propertyassist.js";
+import type { PaAsk, PaRow, PaWait } from "./propertyassist.js";
 import { PQ_PAGES, PropertyMore } from "./propertymore.js";
 import { PropertyJoin } from "./propertyjoin.js";
 import type { LkInvoicer } from "./propertylinks.js";
@@ -29,6 +31,9 @@ const PQ_UNITS: Record<string, string> = { home: "prp_home", room: "prp_room", b
 const PQ_KINDS: Record<string, string> = { building: "prp_block_homes", house: "prp_house", estate: "prp_estate", hostel: "prp_hostel", market: "prp_market", mall: "prp_shopping_centre", office: "of_dept_office", warehouse: "wh_f_warehouse", land: "prp_land" };
 const PQ_STATUS: Record<string, string> = { let: "prp_let_tenant", partly: "prp_partly_let", empty: "prp_empty", off: "prp_out_use" };
 const PQ_STATES: Record<string, string> = { draft: "of_claim_submitted", agreed: "prp_waiting_begin", running: "so_promo_on", ended: "ct_st_terminated" };
+const PQ_WAIT: Record<PaWait, string> = { agreements: "of_page_prp_leases", costs: "fa_col_costs", payouts: "prp_money_owners", deductions: "of_page_prp_deposits", prices: "pt_col_offers" };
+const PQ_ASK: Record<PaAsk, string> = { rent_late: "prp_q_late", rent_soon: "prp_q_soon", rent_in: "prp_q_in", homes_empty: "prp_q_empty", ending_soon: "prp_q_ending", deposits_back: "prp_q_deposits", repairs_open: "prp_q_repairs", papers_ending: "prp_q_papers" };
+const PQ_FROM: Record<string, string> = { rent: "of_page_prp_rent", agreements: "of_page_prp_leases", deposits: "of_page_prp_deposits", repairs: "of_page_prp_repairs", papers: "of_page_prp_repairs", places: "of_page_prp_places" };
 const PQ_BILLS: Record<string, string> = { rent: "bu_hint_prefix", service: "prp_running_costs", utility: "prp_water_power", parking: "dv_c_parking", other: "acl_bk_other", late: "prp_late_fee", turnover: "prp_rent_on_sales", rebill: "prp_charged_on" };
 export const PQ_WHY: Record<string, string> = {
   soon: "dp_x_coming_soon", not_joined: "cs_why_no_billing", a_name: "prp_check_what_you_typed", more_than_late: "prp_more_than_there", no_cover: "prp_cover_rule",
@@ -93,8 +98,23 @@ export class PropertyView {
     const H = this.H, d = H.today(), rows = H.places.map((p) => { const r = H.roll(p.id, d), n = (s: string): number => r.filter((x) => x.status === s).length, a = H.aged({ place: p.id }, d), late = a.late.reduce((x, y) => x + y, 0); return [this.two(p.name, this.t(PQ_KINDS[p.kind]!)), String(n("let")), String(n("empty")), String(n("off")), pqEsc(this.c.money(late, p.currency))]; });
     const urgent = this.K.late().filter((x) => x.haste === "urgent").map((x) => { const j = this.K.jobs.find((y) => y.id === x.id)!; return alertNoteHtml(this.t, { word: "urgent", text: `${this.more.kindWord(j.kind)} · ${j.unit ? H.unit(j.unit)!.name : H.place(j.place)!.name}`, how: j.what }); }).join("");
     const soon = H.places.flatMap((p) => this.S.dates(p.id).filter((x) => x.left <= 180).map((x) => [this.two(this.more.dateWord(x.what), `${H.unit(H.lease(x.lease)!.unit)!.name} · ${p.name}`), pqEsc(x.day), pqEsc(this.t("prp_in_days", { n: x.left }))]));
-    const waits: [string, number][] = ([["of_page_prp_leases", H.leases.filter((l) => !l.ok).length], ["fa_col_costs", H.costs.filter((x) => !x.ok).length], ["prp_money_owners", H.payouts.filter((x) => x.state === "prepared").length], ["of_page_prp_deposits", H.deposits.flatMap((x) => x.less).filter((x) => !x.ok).length], ["pt_col_offers", this.K.jobs.filter((j) => j.quote && !j.quote.ok).length]] as [string, number][]).filter((x) => x[1] > 0);
-    return `${this.top("prp_today", false)}${urgent}${this.table(["sc_col_place", "prp_let_tenant", "prp_empty", "prp_out_use", "prp_late_rent"], rows, [1, 2, 3, 4])}${waits.length ? this.section(this.t("of_claim_submitted"), this.facts(waits.map(([k, n]) => [k, String(n)]))) : ""}${this.section(this.t("prp_days_remember"), this.table(["of_col_what", "sc_f_day", "sk_left"], soon))}`;
+    const waits = paToday(H, this.K, this.who).map((x): [string, number] => [PQ_WAIT[x.what], x.n]);
+    return `${this.top("prp_today", false)}${urgent}${this.table(["sc_col_place", "prp_let_tenant", "prp_empty", "prp_out_use", "prp_late_rent"], rows, [1, 2, 3, 4])}${waits.length ? this.section(this.t("of_claim_submitted"), this.facts(waits.map(([k, n]) => [k, String(n)]))) : ""}${this.section(this.t("prp_days_remember"), this.table(["of_col_what", "sc_f_day", "sk_left"], soon))}${this.askBox()}`;
+  }
+  /** LynkAssist's plain questions, answered from the records of this moment and only for those who may ask. */
+  private asked: PaAsk | "" = "";
+  private askWord(q: PaAsk): string { return this.t(PQ_ASK[q], { n: q === "ending_soon" ? PROPERTY.asking.ends_days : PROPERTY.asking.soon_days }); }
+  private askBox(): string {
+    const may = paMay(this.H, this.who); if (!may.length) return ""; if (this.asked && !may.includes(this.asked)) this.asked = "";
+    return this.section(this.t("prp_ask"), `<p class="note">${pqEsc(this.t("prp_ask_rule"))}</p>${this.form(this.select("ask", "fb_col_question", may.map((q) => [q, this.askWord(q)])), this.btn("ask", "sch_d_answer", "primary"))}${this.asked ? this.answerBox(this.asked) : ""}`);
+  }
+  private answerBox(q: PaAsk): string {
+    const H = this.H, a = paAnswer(H, this.K, this.who, q); if (!a) return "";
+    const n = (r: PaRow): string => (a.unit === "money" ? this.c.money(r.n, r.currency!) : a.unit === "bp" ? this.c.share(r.n) : r.n < 0 ? (q === "papers_ending" ? this.t("prp_papers_past", { n: -r.n }) : this.t("prp_never_let")) : q === "ending_soon" || q === "papers_ending" ? this.t("prp_in_days", { n: r.n }) : String(r.n));
+    const more = q === "repairs_open" ? (r: PaRow): string => this.more.kindWord(r.more as "other") : (r: PaRow): string => r.more, first = q === "rent_soon" ? "sc_f_day" : "sc_col_place", last = a.unit === "money" ? "of_col_amount" : q === "rent_in" ? "prp_share_in" : q === "homes_empty" ? "prp_days_empty" : q === "repairs_open" ? "prp_days_open" : "sk_left", mid = q === "rent_late" ? "prp_late_since" : q === "homes_empty" ? "prp_empty_since" : q === "repairs_open" || q === "papers_ending" ? "of_col_what" : "sc_f_day", has = q !== "rent_soon" && q !== "rent_in";
+    const place = (r: PaRow): string => (r.unit ? this.two(H.unit(r.unit)!.name, H.place(r.place)!.name) : pqEsc(H.place(r.place)!.name)), rows = a.rows.map((r) => (q === "rent_soon" ? [this.two(r.more, H.place(r.place)!.name), pqEsc(n(r))] : [place(r), ...(has ? [pqEsc(more(r))] : []), pqEsc(n(r))]));
+    const totals = a.totals.map((x) => `<p><strong>${pqEsc(x.of === null ? this.c.money(x.n, x.currency) : this.t("prp_in_of", { n: this.c.money(x.n, x.currency), all: this.c.money(x.of, x.currency) }))}</strong></p>`).join("");
+    return `<div role="status"><h3>${pqEsc(this.askWord(q))}</h3>${totals}${this.table([first, ...(has ? [mid] : []), last], rows, [has ? 2 : 1])}<p class="note">${pqEsc(this.t("sch_d_source", { from: this.t(PQ_FROM[a.source]!), day: a.day }))}</p></div>`;
   }
 
   private ug = new DataGrid("prp", [], 0); private ugWhy: (string | null)[] = [];
@@ -182,6 +202,7 @@ export class PropertyView {
     if (!a.startsWith("of:prp:")) return false; const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), H = this.H, f = this.f, w = this.who;
     this.day ||= this.c.today; const on = this.join.chart.act(a, w); if (on) { this.note = null; if (this.join.chart.chosen) { f["place"] = this.join.chart.chosen; this.open = ""; } return true; }
     if (this.H.places.length) { if (this.wide.act(rest) || this.join.act(rest)) return true; if (this.more.act(rest)) return true; }
+    if (k === "ask") { this.note = null; this.asked = (f["ask"] ?? "") as PaAsk; return true; }
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
     this.note = null; const bp = (key: string): number => { const s = (f[key] ?? "").trim().replace(",", "."); return /^\d{1,3}(\.\d{1,2})?$/.test(s) ? Math.round(Number(s) * 100) : s ? NaN : 0; };
     if (k === "sample") this.sample();

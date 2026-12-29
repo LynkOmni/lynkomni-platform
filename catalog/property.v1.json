@@ -504,5 +504,80 @@
    ],
    "rule": "Anyone may look at the homes a business has to let, without an account. The whole cost each month and the deposit are shown first, and only the neighbourhood, never the exact door, the business's tenants or who else applied. Booking a viewing, applying and reporting need an account. A person holds at most the viewings kept here at one time. The exact address is shown to somebody with an agreed viewing until it ends. Everybody who applies for a home is asked for the same, and a person decides. A report goes to LynkSafety, once for each person and ad, and the business is never told who reported; a report takes nothing down by itself."
   }
+ },
+ "asking": {
+  "soon_days": 30,
+  "ends_days": 90,
+  "papers_days": 60,
+  "asks": {
+   "rent_late": {
+    "roles": [
+     "owner",
+     "manager",
+     "accountant"
+    ]
+   },
+   "rent_soon": {
+    "roles": [
+     "owner",
+     "manager",
+     "accountant"
+    ]
+   },
+   "rent_in": {
+    "roles": [
+     "owner",
+     "manager",
+     "accountant"
+    ]
+   },
+   "homes_empty": {
+    "roles": [
+     "owner",
+     "manager",
+     "accountant",
+     "letting"
+    ]
+   },
+   "ending_soon": {
+    "roles": [
+     "owner",
+     "manager",
+     "accountant",
+     "letting"
+    ]
+   },
+   "deposits_back": {
+    "roles": [
+     "owner",
+     "manager",
+     "accountant"
+    ]
+   },
+   "repairs_open": {
+    "roles": [
+     "owner",
+     "manager",
+     "letting",
+     "caretaker"
+    ]
+   },
+   "papers_ending": {
+    "roles": [
+     "owner",
+     "manager",
+     "letting",
+     "caretaker"
+    ]
+   }
+  },
+  "never": [
+   "screen, rank, accept or refuse anybody",
+   "say why somebody pays late",
+   "send a warning or a notice",
+   "end an agreement or raise a rent",
+   "tell a tenant what another tenant pays or owes"
+  ],
+  "rule": "LynkAssist answers a plain question about the places only with figures counted from the business's own records at that moment, and says which records. It never guesses, never says why, and never names a tenant: a row is a unit, a day or a place. Two currencies are never added together. It never screens, ranks, accepts or refuses anybody, never sends a notice, never ends an agreement and never raises a rent. Somebody at the business decides what to do."
  }
 }

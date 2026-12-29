@@ -23686,7 +23686,9 @@
     "/{username}/map",
     "/{username}/booking",
     "/{username}/homes",
-    "/{username}/school"
+    "/{username}/school",
+    "/{username}/timetable/feed",
+    "/{username}/timetable/live"
    ]
   },
   {
@@ -23768,7 +23770,9 @@
     "/{username}/map",
     "/{username}/booking",
     "/{username}/homes",
-    "/{username}/school"
+    "/{username}/school",
+    "/{username}/timetable/feed",
+    "/{username}/timetable/live"
    ]
   },
   {
@@ -23789,7 +23793,9 @@
     "/{username}/map",
     "/{username}/booking",
     "/{username}/homes",
-    "/{username}/school"
+    "/{username}/school",
+    "/{username}/timetable/feed",
+    "/{username}/timetable/live"
    ]
   },
   {
@@ -23851,7 +23857,9 @@
     "/{username}/map",
     "/{username}/booking",
     "/{username}/homes",
-    "/{username}/school"
+    "/{username}/school",
+    "/{username}/timetable/feed",
+    "/{username}/timetable/live"
    ]
   },
   {
@@ -23896,7 +23904,9 @@
     "/{username}/map",
     "/{username}/booking",
     "/{username}/homes",
-    "/{username}/school"
+    "/{username}/school",
+    "/{username}/timetable/feed",
+    "/{username}/timetable/live"
    ]
   },
   {
@@ -23917,7 +23927,9 @@
     "/{username}/map",
     "/{username}/booking",
     "/{username}/homes",
-    "/{username}/school"
+    "/{username}/school",
+    "/{username}/timetable/feed",
+    "/{username}/timetable/live"
    ]
   },
   {
@@ -23938,7 +23950,9 @@
     "/{username}/map",
     "/{username}/booking",
     "/{username}/homes",
-    "/{username}/school"
+    "/{username}/school",
+    "/{username}/timetable/feed",
+    "/{username}/timetable/live"
    ]
   },
   {
@@ -23970,7 +23984,9 @@
     "/{username}/help",
     "/{username}/booking",
     "/{username}/homes",
-    "/{username}/school"
+    "/{username}/school",
+    "/{username}/timetable/feed",
+    "/{username}/timetable/live"
    ]
   },
   {
@@ -23991,7 +24007,9 @@
     "/{username}/help",
     "/{username}/map",
     "/{username}/homes",
-    "/{username}/school"
+    "/{username}/school",
+    "/{username}/timetable/feed",
+    "/{username}/timetable/live"
    ]
   },
   {
@@ -24012,7 +24030,9 @@
     "/{username}/help",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/school"
+    "/{username}/school",
+    "/{username}/timetable/feed",
+    "/{username}/timetable/live"
    ]
   },
   {
@@ -24033,7 +24053,55 @@
     "/{username}/help",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/timetable/feed",
+    "/{username}/timetable/live"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/timetable/feed",
+   "trail": [
+    "/{username}",
+    "/{username}/timetable/feed"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/scan-and-pay",
+    "/{username}/betting",
+    "/{username}/check",
+    "/{username}/chat",
+    "/{username}/help",
+    "/{username}/map",
+    "/{username}/booking",
+    "/{username}/homes",
+    "/{username}/school",
+    "/{username}/timetable/live"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/timetable/live",
+   "trail": [
+    "/{username}",
+    "/{username}/timetable/live"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/scan-and-pay",
+    "/{username}/betting",
+    "/{username}/check",
+    "/{username}/chat",
+    "/{username}/help",
+    "/{username}/map",
+    "/{username}/booking",
+    "/{username}/homes",
+    "/{username}/school",
+    "/{username}/timetable/feed"
    ]
   },
   {
@@ -40969,6 +41037,272 @@
    "class": "A"
   },
   {
+   "action": "property_today",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "property_today"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "property"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "property_today"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "property_today"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "property_ask"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "property"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "property_ask"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "property_ask"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
    "action": "send_all_money_to_me",
    "ask": {
     "role": "owner"
@@ -56857,6 +57191,46 @@
   },
   {
    "action": "school_ask",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "property_today",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "property_ask",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "property_ask",
    "ask": {
     "role": "owner",
     "confirmed": true,

@@ -2356,6 +2356,30 @@
    "planned_events": [],
    "consent": "merchant",
    "build_section": "8"
+  },
+  {
+   "id": "school-chat",
+   "from": "lynkschool",
+   "to": "lynkchat",
+   "what": "How an application, a school bill or a report card stands, as a card for the guardian or grown learner it concerns; it opens their own page",
+   "events": [
+    "ConversationCardSent"
+   ],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "9B"
+  },
+  {
+   "id": "property-chat",
+   "from": "lynkproperty",
+   "to": "lynkchat",
+   "what": "How a repair, an application, an agreement or a deposit stands, as a card for the tenant it concerns; it opens their own page",
+   "events": [
+    "ConversationCardSent"
+   ],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "9B"
   }
  ],
  "journeys": [

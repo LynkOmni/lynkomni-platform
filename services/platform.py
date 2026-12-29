@@ -339,6 +339,10 @@ class Platform(_Base):
         register_school_9b(s.flow, s)                         # LynkSchool: telling guardians of an absence, and draft comments (section 9B)
         from services.property import register as register_property_9b
         register_property_9b(s.flow, s)                       # LynkProperty: repair reports reach whoever looks after a place, and rent due soon (section 9B)
+        from services.follow_records import FollowRecords
+        from services.name_pass import NamePass
+        s.name_pass = NamePass(s)                             # a tenant's or a guardian's legal name, only through the gate (REAL NAME UPDATE 103.9)
+        s.follow = FollowRecords(s)                           # what a family or a tenant waits on, on its tracker and as a card in a chat (section 9B)
         from services.map_cloud import MapCloud, register as register_map_7b
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
         from services.line_feed import LineFeed

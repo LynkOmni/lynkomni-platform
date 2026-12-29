@@ -12,7 +12,7 @@ import time
 
 from merchant.cloud import SIGNALS
 from services.improvements import Table
-from services.tracking import epoch
+from services.tracking import epoch, own_ref
 
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "property.v1.json"), encoding="utf-8") as _f:
     RULES = json.load(_f)
@@ -64,7 +64,7 @@ class PropertyCloud:
         if row["state"] == state or row["state"] == "closed":
             return False
         s.jobs.put(k, {**row, "state": state})
-        s.p.c.store.append(m, "server", "home_repair.state", {"job_id": job, "state": state})
+        s.p.c.store.append(m, "server", "home_repair.state", {"job_id": own_ref(m, "home_repair", job), "state": state})   # two businesses may both have a j1
         return True
 
     def repair_told(s, f, m, p, now):

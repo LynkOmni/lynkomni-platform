@@ -1252,7 +1252,9 @@
     "attendance.read",
     "marks.read",
     "fees.read",
-    "webhooks"
+    "webhooks",
+    "tracking.read",
+    "tracking.events"
    ],
    "own_account": true,
    "own_only": [
@@ -1260,7 +1262,14 @@
     "timetable.read",
     "attendance.read",
     "marks.read",
-    "fees.read"
+    "fees.read",
+    "tracking.read",
+    "tracking.events"
+   ],
+   "tracks": [
+    "school_application",
+    "school_fee",
+    "report_card"
    ]
   },
   {
@@ -1298,7 +1307,10 @@
    ],
    "own_account": true,
    "tracks": [
-    "home_repair"
+    "home_repair",
+    "rental_application",
+    "rent_agreement",
+    "deposit_return"
    ]
   },
   {

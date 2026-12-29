@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
+ "source_sha256": "199829f32786084814a50bfd349f25a89127e35165896ee75b6a9aa71c3b6975",
  "texts": {
   "th_all": "All",
   "th_answer": "Answer it",
@@ -321,6 +321,25 @@
   "trk_waiting_provider": "Waiting for the provider",
   "trk_why_clash": "Two endings disagree",
   "trk_why_stuck": "Stuck",
-  "trk_why_waiting_on_customer": "Waiting for the customer"
+  "trk_why_waiting_on_customer": "Waiting for the customer",
+  "th_read": "Read it",
+  "trk_agreement_ended": "Agreement ended",
+  "trk_agreement_running": "Agreement running",
+  "trk_agreement_signed": "Signed by everyone",
+  "trk_being_checked": "Being checked",
+  "trk_being_worked_out": "Being worked out",
+  "trk_card_read": "Read",
+  "trk_card_replaced": "Replaced by a newer one",
+  "trk_deduction_to_answer": "A deduction waits for your answer",
+  "trk_deposit_settled": "Deposit settled",
+  "trk_k_rent_agreement": "Rent agreement",
+  "trk_k_rental_application": "Application for a home",
+  "trk_k_school_application": "School application",
+  "trk_k_school_fee": "School bill",
+  "trk_not_accepted": "Not accepted",
+  "trk_on_waiting_list": "On the waiting list",
+  "trk_place_offered": "A place is offered",
+  "trk_taken_back": "No longer going ahead",
+  "trk_to_be_signed": "To be signed"
  }
 }
