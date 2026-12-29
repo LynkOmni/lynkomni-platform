@@ -270,6 +270,20 @@
       "shown": []
      }
     ],
+    "bunches": [
+     {
+      "name": "Bread",
+      "begins": [
+       "/rye",
+       "/bread"
+      ],
+      "pages": 1,
+      "visits": 0,
+      "before": null,
+      "search": 30,
+      "faults": 22
+     }
+    ],
     "asides": [
      {
       "id": "share_kind",
@@ -782,6 +796,12 @@
       "at": 1798156800,
       "who": "Ama",
       "what": "writing",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "bunch",
       "about": "ama-cafe.example"
      },
      {
@@ -2303,6 +2323,20 @@
       "shown": []
      }
     ],
+    "bunches": [
+     {
+      "name": "Bread",
+      "begins": [
+       "/rye",
+       "/bread"
+      ],
+      "pages": 1,
+      "visits": 0,
+      "before": null,
+      "search": 30,
+      "faults": 22
+     }
+    ],
     "asides": [
      {
       "id": "share_kind",
@@ -3675,6 +3709,7 @@
      "every": "week"
     },
     "rules": [],
+    "bunches": [],
     "asides": [],
     "tones": [],
     "announcing": false,

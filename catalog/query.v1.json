@@ -3323,7 +3323,8 @@
    "steps",
    "said",
    "arrivals",
-   "page_search"
+   "page_search",
+   "page_groups"
   ],
   "first": [
    "health",
@@ -3520,9 +3521,15 @@
   "shown": 5,
   "rule": "A business's own checks: what every page, or every page whose address begins in a given way, must say or must never say, in what visitors read or in the page's code. Plain words, no formulas. Judged on every page a website check reads; they never change the health, which stays comparable."
  },
+ "page_groups": {
+  "most": 20,
+  "letters": 200,
+  "begins_most": 20,
+  "rule": "Pages a business looks at together under a name of its own: every page whose address begins in one of the ways a person writes down, so a new page joins by itself. A page counts once in a group and may stand in several. Pages, visits and things to fix as everywhere else; visits from search only when every day of the stretch was read."
+ },
  "home": {
   "usual": ["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report"],
-  "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors", "acts": "visitors", "camps": "visitors", "lands": "visitors", "writing": "words", "steps": "ranks", "arrivals": "ranks", "page_search": "ranks"},
+  "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors", "acts": "visitors", "camps": "visitors", "lands": "visitors", "writing": "words", "steps": "ranks", "arrivals": "ranks", "page_search": "ranks", "page_groups": "site"},
   "rule": "Each person may choose which cards stand on Home and in which order, for themselves alone. Warnings and the first steps always stay on top. A card of a page somebody may not open is never offered to them."
  },
  "web": {

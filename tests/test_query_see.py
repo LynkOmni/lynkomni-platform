@@ -34,6 +34,23 @@ class See(unittest.TestCase):
         day = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T)); self.assertEqual(self.s.ways("m", S, day, day), [{"from": "/", "to": "/rye", "n": 5}], "four are not shown, and a page nobody opened cannot be a start")
         self.assertEqual(self.q.db.execute("select sum(n) from qy_way").fetchone()[0], 9)
 
+    def test_own_groups_of_pages(self):
+        """Cakes = /cakes and /easter; worked out by hand. A page counts once in a group and may stand in two."""
+        db, day = self.q.db, lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - n * 86400))
+        bad = [dict(name=" ", begins=["/a"]), dict(name="A", begins=[]), dict(name="A", begins="/a"), dict(name="A", begins=["cakes"]), dict(name="A", begins=["/a b"]), dict(name="A", begins=["/" + "x" * 200]), dict(name="x" * 41, begins=["/a"]), dict(name="A", begins=[f"/{i}" for i in range(21)]), dict(name="A", begins=[5])]
+        self.assertEqual({self.go("bunch", **b) for b in bad}, {"not_complete"}); self.assertEqual(self.go("bunch", role="viewer", name="A", begins=["/a"]), "not_allowed"); self.assertEqual(self.s.bunches("m", S, day(0)), [])
+        self.assertEqual([self.go("bunch", name="Cakes", begins=["/cakes", "/easter", "/cakes/rye"]), self.go("bunch", name="Rye", begins=["/cakes/rye"])], ["accepted"] * 2)
+        for path, status in (("", 200), ("cakes", 200), ("cakes/rye", 200), ("easter", 200), ("cakes/old", 404)): db.execute("insert into qy_page(owner, site, address, answer) values('m',?,?,?)", (S, F + path, json.dumps({"status": status})))
+        put = lambda page, n, d: db.execute("insert into qy_visit(owner, site, day, page, source, device, visits) values('m',?,?,?,'search','phone',?)", (S, day(d), page, n))
+        put("/cakes", 7, 0); put("/cakes/rye", 5, 27); put("/easter", 3, 28); put("/", 50, 1)
+        db.execute("insert into qy_found values('m',?,?,'title_missing','{}','high',0,0,'open',0,0)", (S, F + "cakes/rye")); db.execute("insert into qy_found values('m',?,?,'title_missing','{}','high',0,0,'fixed',0,0)", (S, F + "easter"))
+        want = [{"name": "Cakes", "begins": ["/cakes", "/easter", "/cakes/rye"], "pages": 3, "visits": 12, "before": None, "search": None, "faults": 1}, {"name": "Rye", "begins": ["/cakes/rye"], "pages": 1, "visits": 5, "before": None, "search": None, "faults": 1}]
+        self.assertEqual(self.s.bunches("m", S, day(0)), want, "counting began 28 days ago, so nothing is said of the days before"); put("/", 1, 56); self.assertEqual([x["before"] for x in self.s.bunches("m", S, day(0))], [3, 0])
+        self.s.q.keep._spans = lambda *a: {"now": (day(29), day(2))}; db.execute("insert into qy_shown(owner, site, page, word, day, shows, clicks) values('m',?,?,'cake',?,90,9)", (S, F + "cakes", day(3))); self.assertEqual([x["search"] for x in self.s.bunches("m", S, day(0))], [9, 0]); del self.s.q.keep._spans
+        for i in range(18): self.assertEqual(self.go("bunch", name=f"g{i}", begins=["/"]), "accepted")
+        self.assertEqual([self.go("bunch", name="one more", begins=["/"]), self.go("bunch", name="Rye", begins=["/easter"]), self.go("bunch_out", name="no"), self.go("bunch_out", name="Cakes")], ["plan_limit", "accepted", "not_found", "accepted"]); self.assertEqual(next(x for x in self.s.bunches("m", S, day(0)) if x["name"] == "Rye")["begins"], ["/easter"])
+        self.q.forget("m"); self.assertEqual(db.execute("select count(*) from qy_bunch").fetchone(), (0,))
+
     def test_notes_and_words_are_checked(self):
         self.assertEqual([self.go("mark", day=d, text=x) for d, x in (("2026-12-20", "New oven"), ("2099-01-01", "x"), ("2026-13-01", "x"), ("2026-12-20", " "), ("2026-12-20", "x" * 121))], ["accepted"] + ["not_complete"] * 4)
         self.assertEqual(self.s.marks("m", S), [{"day": "2026-12-20", "text": "New oven"}]); self.assertEqual([self.go("mark_out", day="2026-12-20", text=x) for x in ("no", "New oven")], ["not_found", "accepted"])

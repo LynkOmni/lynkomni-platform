@@ -18,6 +18,7 @@
    "findings.read",
    "fixes.read",
    "goals.read",
+   "groups.read",
    "listings.read",
    "moves.read",
    "pages.read",
@@ -206,6 +207,17 @@
     "addresses_from": "text",
     "pages": "whole?",
     "broken": "whole?"
+   },
+   "query:groups.read": {
+    "id": "text",
+    "website": "text",
+    "name": "text",
+    "begins": "list",
+    "pages": "whole",
+    "visits": "whole",
+    "visits_before": "whole?",
+    "from_search": "whole?",
+    "to_fix": "whole"
    },
    "query:branches.read": {
     "id": "text",

@@ -482,3 +482,11 @@ test("everything about one rival: opened from the list or Home's news, only what
   v.act("onerival:not-mine.example"); assert.equal(v.f["onerival"], ""); v.act("onerival:sun-bakery.example"); assert.ok(!plain(v.draw()).includes(W["qy_ro_both"]!)); w.live.dropRival("Ama", w.site, "sun-bakery.example"); assert.ok(v.draw().includes(W["qy_rv_add_label"]!)); assert.ok(!JSON.stringify(v.doc("en", "ltr")).includes(`sun-bakery.example: ${W["qy_ro_pages"]}`));
   assert.ok(qySameRival("Good Oven", r) && qySameRival("good-oven.example", r) && !qySameRival("Good", r) && !qySameRival("", r));
 });
+test("own groups of pages: kept, counted, changed by the same name, in a report, on Home and in the files", () => {
+  const { v, w } = make(), q = w.live, site = w.site, plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "site"; const h = plain(v.draw());
+  for (const x of [W["qy_bn"]!, "Begins with /cakes, /easter", "Pages read: 6. Visits: 512. To fix: 2.", "In the 28 days before: 433 · Visits from search: 203"]) assert.ok(h.includes(x), x);
+  const n = q.bunches(site).length; v.f["bnname"] = "Orders"; v.f["bnin"] = "order"; v.act("bunch"); assert.equal(q.bunches(site).length, n); assert.equal(v.f["bnin"], "order"); v.f["bnin"] = " /order \n\n/order\n/thank"; v.act("bunch"); assert.deepEqual(q.bunches(site).find((x) => x.name === "Orders")!.begins, ["/order", "/thank"]); assert.equal(v.f["bnname"], "");
+  const mine = Object.entries(q.visitsOf(site, "page", "")).length; assert.ok(mine >= 0); assert.match(plain(v.draw()), /<b>Orders<\/b><span>Begins with \/order, \/thank<\/span><span>Pages read: \d+\. Visits: \d+\. To fix: \d+\./);
+  v.f["bnname"] = "Orders"; v.f["bnin"] = "/order"; v.act("bunch"); assert.equal(q.bunches(site).length, n + 1); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("Orders")); v.f["rpadd"] = "page_groups"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("Orders: Pages read"));
+  v.page = "site"; v.act("bunchout:Orders"); assert.equal(q.bunches(site).length, n); assert.equal(q.bunch("Lina", site, "X", ["/x"]).ok, false); v.who = "Lina"; assert.ok(!v.draw().includes('data-qy="bunchout:'));
+});

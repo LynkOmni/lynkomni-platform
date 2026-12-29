@@ -20,12 +20,13 @@ SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
 
 
 class QuerySee:
-    TABLES = ("qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
+    TABLES = ("qy_bunch", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
 
     def __init__(s, cloud, engines=None):
         s.q, s.db, s.engines = cloud, cloud.db, engines
         s.db.executescript("""
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
+        create table if not exists qy_bunch(owner text, site text, name text, begins text, primary key(owner, site, name));
         create table if not exists qy_writing(owner text, site text, word text, month text, page text, who text, primary key(owner, site, word));
         create table if not exists qy_tone(owner text, site text, word text, good integer, primary key(owner, site, word));
         create table if not exists qy_ad_result(id integer primary key, owner text, site text, day text, clicks integer, cost integer, orders integer, expected integer);
@@ -63,6 +64,38 @@ class QuerySee:
         return site
 
     def writing(s, owner, site): return [dict(zip(("word", "month", "page", "who"), r)) for r in s.db.execute("select word, month, page, who from qy_writing where owner=? and site=? order by month, word", (owner, site))]
+
+    # ---- a business's own groups of pages (catalog "page_groups")
+    def _bunch(s, owner, d, at, now):
+        G, site = Q.REG["page_groups"], s.q.keep._own(owner, d["site"]); name = " ".join(d["name"].split()); l = list(dict.fromkeys(b.strip() for b in d["begins"])) if isinstance(d["begins"], list) else []
+        if not name or len(name) > Q.REG["hard"]["tag_letters"] or not l or len(l) > G["begins_most"] or any(not b.startswith("/") or len(b) > G["letters"] or " " in b for b in l): raise Refused("not_complete")
+        if s.db.execute("select count(*) from qy_bunch where owner=? and site=? and name<>?", (owner, site, name)).fetchone()[0] >= G["most"]: raise Refused("plan_limit")
+        s.db.execute("insert or replace into qy_bunch values(?,?,?,?)", (owner, site, name, json.dumps(l))); return site
+
+    def _bunch_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if not s.db.execute("delete from qy_bunch where owner=? and site=? and name=?", (owner, site, d["name"])).rowcount: raise Refused("not_found")
+        return site
+
+    def bunches(s, owner, site, today):
+        """Each own group with its pages, visits in 28 days and in the 28 before, visits from search and things to fix. before, search: None when it is not known."""
+        l = [(n, tuple(json.loads(b))) for n, b in s.db.execute("select name, begins from qy_bunch where owner=? and site=? order by name", (owner, site))]
+        if not l: return []
+        me, d = (owner, site), dt.date.fromisoformat(today); day = lambda n: (d - dt.timedelta(days=n)).isoformat(); of = lambda a: urllib.parse.urlsplit(a).path or "/"
+        got = {n: {"name": n, "begins": list(b), "pages": 0, "visits": 0, "before": 0, "search": 0, "faults": 0} for n, b in l}
+        def add(path, **f):
+            for n, b in l:
+                if path.startswith(b):
+                    for k, v in f.items(): got[n][k] += v
+        for a, in s.db.execute("select address from qy_page where owner=? and site=? and json_extract(answer,'$.status')=200", me): add(of(a), pages=1)
+        for p, new, old in s.db.execute("select page, sum(case when day>=? then visits else 0 end), sum(case when day<? then visits else 0 end) from qy_visit where owner=? and site=? and day between ? and ? group by page", (day(27), day(27), *me, day(55), today)): add(p, visits=new, before=old)
+        for p, n in s.db.execute("select page, count(*) from qy_found where owner=? and site=? and state='open' and page like 'http%' group by page", me): add(of(p), faults=n)
+        S = s.q.keep._spans(owner, site, today); first = s.db.execute("select min(day) from qy_visit where owner=? and site=?", me).fetchone()[0]
+        for p, n in s.db.execute("select page, sum(clicks) from qy_shown where owner=? and site=? and day between ? and ? group by page", (*me, *S["now"])) if "now" in S else (): add(of(p), search=n)
+        for x in got.values():
+            if first is None or first > day(55): x["before"] = None
+            if "now" not in S: x["search"] = None
+        return list(got.values())
 
     def _tone(s, owner, d, at, now):
         site, w = s.q.keep._own(owner, d["site"]), " ".join(d["word"].split())
