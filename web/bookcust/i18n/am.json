@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "ሌላ ነገር ያክሉ",
   "bc_a_alone": "አንዱን ክፍል ከሰረዙ ሌሎቹ ይቀራሉ።",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "ሌላ ሰው ይከፍላል",
   "bc_share_paid": "የከፈሉ አባላት፦ ከ{all} ውስጥ {paid}",
   "bc_share_until": "ሁሉም እስከ {time} መከፈል አለበት። ካልሆነ ቦታው ይለቀቃል፣ የተከፈለውም ገንዘብ ይመለሳል።",
+  "bc_sm_ask_all": "ሁሉንም ጠይቅ",
   "bc_sm_cal": "በቀን መቁጠሪያዬ ውስጥ አስቀምጥ",
   "bc_sm_flight": "በአውሮፕላን ከደረሱ የበረራ ቁጥር",
   "bc_sm_flight_how": "በረራዎ ከዘገየ መኪናው ለእርስዎ ይቆያል።",

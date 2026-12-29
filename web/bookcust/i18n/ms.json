@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Tambah sesuatu",
   "bc_a_alone": "Jika satu bahagian dibatalkan, yang lain kekal.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Orang lain yang membayar",
   "bc_share_paid": "Ahli yang telah membayar: {paid} daripada {all}",
   "bc_share_until": "Semuanya mesti dibayar sebelum {time}. Jika tidak, tempat dilepaskan dan wang yang dibayar dikembalikan.",
+  "bc_sm_ask_all": "Tanya semuanya",
   "bc_sm_cal": "Masukkan ke kalendar saya",
   "bc_sm_flight": "Nombor penerbangan, jika anda tiba dengan kapal terbang",
   "bc_sm_flight_how": "Jika penerbangan anda lewat, kereta disimpan untuk anda.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Adjon hozzá valamit",
   "bc_a_alone": "Ha egy részt lemond, a többi megmarad.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Valaki más fizet",
   "bc_share_paid": "Tagok, akik fizettek: {paid} / {all}",
   "bc_share_until": "Mindent ki kell fizetni eddig: {time}. Ha nem, a hely felszabadul, és a befizetett pénz visszajár.",
+  "bc_sm_ask_all": "Kérdezem mindet",
   "bc_sm_cal": "Beírom a naptáramba",
   "bc_sm_flight": "Járatszám, ha repülővel érkezik",
   "bc_sm_flight_how": "Ha késik a járata, az autót fenntartják önnek.",

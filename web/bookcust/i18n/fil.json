@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Magdagdag",
   "bc_a_alone": "Kung kanselahin mo ang isang bahagi, mananatili ang iba.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Ibang tao ang magbabayad",
   "bc_share_paid": "Mga miyembrong nakabayad na: {paid} sa {all}",
   "bc_share_until": "Dapat mabayaran ang lahat bago ang {time}. Kung hindi, mababakante ang lugar at ibabalik ang perang ibinayad.",
+  "bc_sm_ask_all": "Tanungin silang lahat",
   "bc_sm_cal": "Ilagay sa kalendaryo ko",
   "bc_sm_flight": "Numero ng flight, kung sakay ka ng eroplano",
   "bc_sm_flight_how": "Kung maantala ang flight mo, itatabi ang kotse para sa iyo.",

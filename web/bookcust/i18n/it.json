@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Aggiungi qualcosa",
   "bc_a_alone": "Se annulla una parte, le altre restano.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Paga qualcun altro",
   "bc_share_paid": "Membri che hanno pagato: {paid} su {all}",
   "bc_share_until": "Tutto va pagato entro {time}. Altrimenti il posto si libera e il denaro versato viene restituito.",
+  "bc_sm_ask_all": "Chiedi a tutti",
   "bc_sm_cal": "Mettilo nel mio calendario",
   "bc_sm_flight": "Numero del volo, se arrivi in aereo",
   "bc_sm_flight_how": "Se il tuo volo è in ritardo, l’auto resta per te.",

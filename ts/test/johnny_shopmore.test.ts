@@ -7,6 +7,7 @@ import { RidePart } from "../src/bookride.js";
 import { calFile } from "../src/calfile.js";
 import { offerSamples } from "../src/offersample.js";
 import { LiveOffers } from "../src/offershop.js";
+import { OfferPart } from "../src/offerview.js";
 import { LinePart } from "../src/tripview.js";
 import { WheelPart } from "../src/wheelview.js";
 
@@ -40,4 +41,7 @@ test("SHM-05 trips side by side, and a full one tells the customer when there is
 });
 test("SHM-06 only what was saved, and Clear shows everything again", () => {
   const P = wheels(); P.act("back"); hasNo(P.html(), /mp:mine/, "nothing saved, nothing to choose"); const key = /mp:save:([^"]+)"/.exec(P.html())![1]!; P.act(`save:${key}`); P.act("filt"); has(P.html(), /data-in="mp:mine"/); P.input("mine", "", true); assert.equal((P.html().match(/mp:one:/g) ?? []).length, 1); P.act("clear"); assert.ok((P.html().match(/mp:one:/g) ?? []).length > 5);
+});
+test("SHM-07 one question to several halls: each gets it once, and each answers for itself", () => {
+  now = T0; const P = new OfferPart(h, ["space"]); P.start("space", bkDay(bkDate(now, "UTC"), 7)); const ids = [...P.html().matchAll(/mp:cmp:([^"]+)"/g)].map((m) => m[1]!).slice(0, 2); assert.equal(ids.length, 2); for (const x of ids) P.act(`cmp:${x}`); has(P.html(), /bc_sm_ask_all/); P.input("q", "What does it cost for 40 people?", false); P.act(`askq:${ids.join()}`); const n = (s: string): number => (P.html().match(new RegExp(s, "g")) ?? []).length; assert.equal(n("bc_st_ask_wait"), 2); P.later("askq", ""); assert.equal(n("bc_st_ask_wait"), 0); assert.equal(n("What does it cost"), 2); P.act(`one:${ids[0]}`); assert.equal(n("What does it cost"), 1, "on its own page only its own answer");
 });

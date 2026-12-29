@@ -71,3 +71,8 @@ test("SLP-16 a group is asked, offered, paid in two parts and shown", () => {
 test("SLP-17 in the room: more nights, leaving early and what is wrong are one tap away", () => {
   const P = part(); P.sample("house_wrong_told"); const h = P.html(); assert.match(h, /bc_st_i_still/); P.act("still"); assert.match(P.html(), /bc_st_i_go/); P.act("open:early"); const back = /mp:leave:(\d+)/.exec(P.html())!; assert.ok(Number(back[1]) > 0); const r = P.act(`leave:${back[1]}`); assert.equal(r?.do, "back");
 });
+test("SLP-18 the same nights cost less today: the ticket says so, one yes takes it, and the money comes back once", () => {
+  const P = part(); P.start("hotel", first()); P.act("one:lakeview"); P.act("take:lakeview-2"); P.act("pay"); const id = P.S.id; P.paid(id, 13_600, "a"); assert.equal(/bc_cheaper/.test(P.html()), false, "the same price says nothing"); assert.match(P.html(), /mp:cal"/);
+  const B = (P.E as unknown as { B: { get(b: string): { service: string }; service(s: string): { price: number } } }).B, s = B.service(B.get(P.E.get(id)!.rooms[0]!.booking).service); assert.equal(s.price, 6_500); s.price = 5_500;
+  assert.match(P.html(), /bc_cheaper\(\$20\)/, "2 x 55 + 6 = 116, and it was 136"); assert.equal(P.E.get(id)!.next, null, "looking changes nothing"); P.act("lower"); assert.deepEqual(P.act("yes:11600"), { do: "back", order: id, amount: 2_000 }); assert.equal(P.orders.get(id)!.total, 11_600); assert.equal(/bc_cheaper\(/.test(P.html()), false);
+});

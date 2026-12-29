@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Adăugați ceva",
   "bc_a_alone": "Dacă anulați o parte, celelalte rămân.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Plătește altcineva",
   "bc_share_paid": "Membri care au plătit: {paid} din {all}",
   "bc_share_until": "Totul trebuie plătit până la {time}. Dacă nu, locul se eliberează, iar banii plătiți se întorc.",
+  "bc_sm_ask_all": "Întreabă-i pe toți",
   "bc_sm_cal": "Pune-o în calendarul meu",
   "bc_sm_flight": "Numărul zborului, dacă vii cu avionul",
   "bc_sm_flight_how": "Dacă zborul tău întârzie, mașina ți se păstrează.",

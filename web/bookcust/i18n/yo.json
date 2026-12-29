@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Fi nǹkan kún un",
   "bc_a_alone": "Tí o bá fagi lé apá kan, àwọn yòókù yóò wà.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Ẹlòmíràn ló máa san",
   "bc_share_paid": "Àwọn ọmọ ẹgbẹ́ tó ti sanwó: {paid} nínú {all}",
   "bc_share_until": "Ó gbọ́dọ̀ jẹ́ sísan tán ṣáájú {time}. Bí bẹ́ẹ̀ kọ́, àyè náà yóò ṣí, owó tí a san yóò sì padà.",
+  "bc_sm_ask_all": "Béèrè lọ́wọ́ gbogbo wọn",
   "bc_sm_cal": "Fi í sínú kàlẹ́ńdà mi",
   "bc_sm_flight": "Nọ́ńbà ọkọ̀ òfúrufú, tí o bá ń bọ̀ nípa òfúrufú",
   "bc_sm_flight_how": "Tí ọkọ̀ òfúrufú rẹ bá pẹ́, a ó tọ́jú ọkọ̀ náà fún ọ.",

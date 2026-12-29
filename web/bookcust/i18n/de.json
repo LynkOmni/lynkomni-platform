@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Etwas hinzufügen",
   "bc_a_alone": "Wenn Sie einen Teil stornieren, bleiben die anderen.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Jemand anderes zahlt",
   "bc_share_paid": "Mitglieder, die bezahlt haben: {paid} von {all}",
   "bc_share_until": "Alles muss bis {time} bezahlt sein. Sonst wird der Platz frei und das gezahlte Geld geht zurück.",
+  "bc_sm_ask_all": "Alle fragen",
   "bc_sm_cal": "In meinen Kalender eintragen",
   "bc_sm_flight": "Flugnummer, wenn Sie mit dem Flugzeug kommen",
   "bc_sm_flight_how": "Hat Ihr Flug Verspätung, wird das Auto für Sie zurückgehalten.",

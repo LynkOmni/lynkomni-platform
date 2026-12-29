@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Lägg till något",
   "bc_a_alone": "Om du avbokar en del finns de andra kvar.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Någon annan betalar",
   "bc_share_paid": "Medlemmar som har betalat: {paid} av {all}",
   "bc_share_until": "Allt måste vara betalt senast {time}. Annars blir platsen ledig och de betalda pengarna går tillbaka.",
+  "bc_sm_ask_all": "Fråga alla",
   "bc_sm_cal": "Lägg det i min kalender",
   "bc_sm_flight": "Flygnummer, om du kommer med flyg",
   "bc_sm_flight_how": "Om ditt flyg är sent hålls bilen kvar åt dig.",

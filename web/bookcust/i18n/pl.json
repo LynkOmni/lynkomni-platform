@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Dodaj coś",
   "bc_a_alone": "Jeśli odwołasz jedną część, pozostałe zostają.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Płaci ktoś inny",
   "bc_share_paid": "Członkowie, którzy zapłacili: {paid} z {all}",
   "bc_share_until": "Wszystko musi być opłacone do {time}. Jeśli nie, miejsce się zwolni, a wpłacone pieniądze wrócą.",
+  "bc_sm_ask_all": "Zapytaj wszystkich",
   "bc_sm_cal": "Dodaj do mojego kalendarza",
   "bc_sm_flight": "Numer lotu, jeśli przylatujesz",
   "bc_sm_flight_how": "Jeśli twój lot się opóźni, auto będzie na ciebie czekać.",

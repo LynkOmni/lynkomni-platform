@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Ajouter quelque chose",
   "bc_a_alone": "Si vous annulez une partie, les autres restent.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Quelqu’un d’autre paie",
   "bc_share_paid": "Membres ayant payé : {paid} sur {all}",
   "bc_share_until": "Tout doit être payé avant {time}. Sinon, la place se libère et l’argent versé est rendu.",
+  "bc_sm_ask_all": "Demander à tous",
   "bc_sm_cal": "Mettre dans mon agenda",
   "bc_sm_flight": "Numéro de vol, si vous arrivez en avion",
   "bc_sm_flight_how": "Si votre vol est en retard, la voiture vous est gardée.",

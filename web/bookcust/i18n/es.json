@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Añadir algo",
   "bc_a_alone": "Si cancela una parte, las demás se quedan.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Paga otra persona",
   "bc_share_paid": "Miembros que han pagado: {paid} de {all}",
   "bc_share_until": "Todo debe pagarse antes de {time}. Si no, el lugar queda libre y el dinero pagado se devuelve.",
+  "bc_sm_ask_all": "Preguntar a todos",
   "bc_sm_cal": "Ponerlo en mi calendario",
   "bc_sm_flight": "Número de vuelo, si llegas en avión",
   "bc_sm_flight_how": "Si tu vuelo se retrasa, te guardan el coche.",

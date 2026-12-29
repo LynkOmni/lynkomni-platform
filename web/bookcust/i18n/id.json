@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Tambahkan sesuatu",
   "bc_a_alone": "Jika satu bagian dibatalkan, yang lain tetap ada.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Orang lain yang membayar",
   "bc_share_paid": "Anggota yang sudah membayar: {paid} dari {all}",
   "bc_share_until": "Semua harus dibayar sebelum {time}. Jika tidak, tempat dilepas dan uang yang dibayar kembali.",
+  "bc_sm_ask_all": "Tanya semuanya",
   "bc_sm_cal": "Masukkan ke kalender saya",
   "bc_sm_flight": "Nomor penerbangan, jika Anda datang dengan pesawat",
   "bc_sm_flight_how": "Jika penerbangan Anda terlambat, mobil disimpan untuk Anda.",

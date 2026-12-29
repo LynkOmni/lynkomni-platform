@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "다른 것 추가",
   "bc_a_alone": "한 부분을 취소해도 나머지는 그대로입니다.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "다른 사람이 결제",
   "bc_share_paid": "결제한 구성원: {all}명 중 {paid}명",
   "bc_share_until": "{time}까지 모두 결제해야 합니다. 그렇지 않으면 자리가 풀리고 낸 돈은 돌아갑니다.",
+  "bc_sm_ask_all": "모두에게 물어보기",
   "bc_sm_cal": "내 캘린더에 넣기",
   "bc_sm_flight": "비행기로 오시면 편명",
   "bc_sm_flight_how": "비행기가 늦어도 차를 맡아 둡니다.",

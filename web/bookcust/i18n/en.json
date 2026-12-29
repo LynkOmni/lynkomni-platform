@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Add something",
   "bc_a_alone": "If you cancel one part, the others stay.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Someone else pays",
   "bc_share_paid": "Members who have paid: {paid} of {all}",
   "bc_share_until": "Everything must be paid by {time}. If not, the place goes free and the money paid goes back.",
+  "bc_sm_ask_all": "Ask all of them",
   "bc_sm_cal": "Put it in my calendar",
   "bc_sm_flight": "Flight number, if you arrive by air",
   "bc_sm_flight_how": "If your flight is late, the car is kept for you.",

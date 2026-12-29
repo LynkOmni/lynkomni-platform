@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "a101accb4f5568452fbf8f9ad055705a0bb612f438c10d5cb21e23b7d1cd3e27",
+ "source_sha256": "a58833c437f2c87091dd0de9d63ad47bf9d1481041a301bf6856cb97fceceafe",
  "texts": {
   "bc_a_add": "Engeza okuthile",
   "bc_a_alone": "Uma ukhansela ingxenye eyodwa, ezinye ziyasala.",
@@ -1012,6 +1012,7 @@
   "bc_share_one": "Omunye umuntu uyakhokha",
   "bc_share_paid": "Amalungu asekhokhile: {paid} kwangu-{all}",
   "bc_share_until": "Konke kumele kukhokhwe ngaphambi kuka-{time}. Uma kungenjalo, indawo iyakhululwa nemali ekhokhiwe iyabuyiselwa.",
+  "bc_sm_ask_all": "Babuze bonke",
   "bc_sm_cal": "Kufake ekhalendeni lami",
   "bc_sm_flight": "Inombolo yendiza, uma ufika ngendiza",
   "bc_sm_flight_how": "Uma indiza yakho ibambezelekile, imoto igcinelwa wena.",
