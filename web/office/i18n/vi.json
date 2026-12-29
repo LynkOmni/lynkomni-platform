@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Họ là ai",
   "prp_why_let_late_fee": "Vì sao miễn phí trễ hạn",
   "prp_why_not_this_time": "Vì sao lần này chưa được",
+  "prp_withdraw": "Rút lại",
   "prp_withdrawn": "Đã rút",
   "prp_work_comes_round": "Việc lặp lại",
   "prp_work_out_year": "Tính cả năm",

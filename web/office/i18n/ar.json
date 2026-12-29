@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "أُضيف {n} من الحسابات.",
   "acl_accounts_how": "أضف ما تحتاجه من حسابات: اكتب كل حساب في صف، أو أضف صفوفًا، أو الصقها من جدول بيانات.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "هويته",
   "prp_why_let_late_fee": "سبب الإعفاء من رسم التأخير",
   "prp_why_not_this_time": "لماذا ليس هذه المرة",
+  "prp_withdraw": "إلغاء",
   "prp_withdrawn": "سُحب",
   "prp_work_comes_round": "أعمال متكررة",
   "prp_work_out_year": "حساب السنة",

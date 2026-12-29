@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Siapa dia",
   "prp_why_let_late_fee": "Mengapa menghapuskan caj lewat",
   "prp_why_not_this_time": "Mengapa bukan kali ini",
+  "prp_withdraw": "Tarik balik",
   "prp_withdrawn": "Ditarik balik",
   "prp_work_comes_round": "Kerja berkala",
   "prp_work_out_year": "Kira setahun",

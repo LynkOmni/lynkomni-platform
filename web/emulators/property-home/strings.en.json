@@ -35,5 +35,22 @@
  "hom_send": "Send the report",
  "hom_came_in": "Came in",
  "hom_payments": "Your payments",
- "hom_confirmed": "Payment confirmed"
+ "hom_confirmed": "Payment confirmed",
+ "hom_change": "A change to your agreement",
+ "hom_change_note": "Read it first. Your agreement stays as it is until everybody has signed.",
+ "hom_change_sign": "Sign the change",
+ "hom_change_wait": "You signed. It waits for the others.",
+ "hom_choices": "Your choices",
+ "hom_choose": "I choose this",
+ "hom_doors": "Your doors",
+ "hom_doors_note": "A door opens only when its lock says so. Your landlord never sees when you come or go.",
+ "hom_guest": "Let a guest in",
+ "hom_guest_who": "Your guest's username",
+ "hom_guest_add": "Let them in on these days",
+ "hom_guest_note": "A guest can come in for at most {n} days, starting today or later. You can take it back at any time.",
+ "hom_guest_many": "You have let in as many guests as one home can at one time.",
+ "hom_log": "Who was at your door",
+ "hom_log_note": "Only you see this list. The business sees refused tries and what its own people opened.",
+ "hom_you": "You",
+ "hom_guest_why": "Type your guest's username as they use it on LynkOmni."
 }

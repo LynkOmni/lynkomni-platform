@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "身分",
   "prp_why_let_late_fee": "為什麼免除滯納金",
   "prp_why_not_this_time": "這次為什麼不行",
+  "prp_withdraw": "撤回",
   "prp_withdrawn": "已撤回",
   "prp_work_comes_round": "定期工作",
   "prp_work_out_year": "計算全年",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "اهي ڪير آهن",
   "prp_why_let_late_fee": "دير جي في ڇو معاف ٿئي",
   "prp_why_not_this_time": "هن ڀيري ڇو نه",
+  "prp_withdraw": "منسوخ ڪريو",
   "prp_withdrawn": "واپس ورتل",
   "prp_work_comes_round": "ورجايل ڪم",
   "prp_work_out_year": "سال جو حساب ڪريو",

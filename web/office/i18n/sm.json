@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Po o ai i latou",
   "prp_why_let_late_fee": "Aiseā e faʻamagalo ai le tupe tuai",
   "prp_why_not_this_time": "Aiseā e lē o le taimi lea",
+  "prp_withdraw": "Faaleaogā",
   "prp_withdrawn": "Ua toe ave",
   "prp_work_comes_round": "Galuega toe fai",
   "prp_work_out_year": "Fuafua le tausaga",

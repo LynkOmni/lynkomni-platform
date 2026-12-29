@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Ko su wane ne",
   "prp_why_let_late_fee": "Me ya sa za a yafe tarar jinkiri",
   "prp_why_not_this_time": "Me ya sa ba wannan karon ba",
+  "prp_withdraw": "Janye shi",
   "prp_withdrawn": "An janye",
   "prp_work_comes_round": "Aikin da ke maimaituwa",
   "prp_work_out_year": "Lissafa shekarar",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Cine este",
   "prp_why_let_late_fee": "De ce să fie iertată o taxă de întârziere",
   "prp_why_not_this_time": "De ce nu de data asta",
+  "prp_withdraw": "Retrageți",
   "prp_withdrawn": "Retras",
   "prp_work_comes_round": "Lucrări care revin",
   "prp_work_out_year": "Calculează anul",

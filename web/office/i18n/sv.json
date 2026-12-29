@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Vem det är",
   "prp_why_let_late_fee": "Varför efterskänka en förseningsavgift",
   "prp_why_not_this_time": "Varför inte den här gången",
+  "prp_withdraw": "Dra tillbaka",
   "prp_withdrawn": "Återkallat",
   "prp_work_comes_round": "Arbete som återkommer",
   "prp_work_out_year": "Räkna ut året",

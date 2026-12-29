@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -14530,6 +14530,7 @@
   "prp_r_do": "Charge it",
   "prp_r_title": "Charge a cost to one tenant",
   "prp_t_back": "Take {amount} off",
-  "prp_t_charge": "Charge {amount}"
+  "prp_t_charge": "Charge {amount}",
+  "prp_withdraw": "Withdraw it"
  }
 }

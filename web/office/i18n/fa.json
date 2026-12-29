@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "هویت او",
   "prp_why_let_late_fee": "چرا جریمهٔ دیرکرد بخشیده شود",
   "prp_why_not_this_time": "چرا این بار نه",
+  "prp_withdraw": "لغو",
   "prp_withdrawn": "پس گرفته شد",
   "prp_work_comes_round": "کارهای دوره‌ای",
   "prp_work_out_year": "محاسبهٔ سال",

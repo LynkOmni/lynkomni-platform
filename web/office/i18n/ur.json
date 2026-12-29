@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} اکاؤنٹ شامل ہو گئے۔",
   "acl_accounts_how": "جتنے اکاؤنٹ چاہییں شامل کریں: ہر ایک کو ایک قطار میں لکھیں، قطاریں شامل کریں، یا اسپریڈشیٹ سے چسپاں کریں۔",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "وہ کون ہیں",
   "prp_why_let_late_fee": "تاخیر کی فیس کیوں معاف ہو",
   "prp_why_not_this_time": "اس بار کیوں نہیں",
+  "prp_withdraw": "منسوخ کریں",
   "prp_withdrawn": "واپس لے لیا",
   "prp_work_comes_round": "باقاعدہ وقت پر ہونے والا کام",
   "prp_work_out_year": "سال کا حساب کریں",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} கணக்குகள் சேர்க்கப்பட்டன.",
   "acl_accounts_how": "தேவையான அளவு கணக்குகளைச் சேர்க்கவும்: ஒவ்வொன்றையும் ஒரு வரிசையில் உள்ளிடவும், வரிசைகளைச் சேர்க்கவும் அல்லது விரிதாளிலிருந்து ஒட்டவும்.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "அவர்கள் யார்",
   "prp_why_let_late_fee": "தாமதக் கட்டணத்தை ஏன் தள்ளுபடி செய்ய வேண்டும்",
   "prp_why_not_this_time": "இந்த முறை ஏன் இல்லை",
+  "prp_withdraw": "திரும்பப் பெறவும்",
   "prp_withdrawn": "திரும்பப் பெறப்பட்டது",
   "prp_work_comes_round": "மீண்டும் வரும் வேலை",
   "prp_work_out_year": "ஆண்டைக் கணக்கிடு",

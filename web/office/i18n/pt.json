@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Quem é",
   "prp_why_let_late_fee": "Porquê perdoar uma taxa de atraso",
   "prp_why_not_this_time": "Porque não desta vez",
+  "prp_withdraw": "Retirar",
   "prp_withdrawn": "Retirado",
   "prp_work_comes_round": "Trabalho que se repete",
   "prp_work_out_year": "Calcular o ano",

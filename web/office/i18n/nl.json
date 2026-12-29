@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Wie het is",
   "prp_why_let_late_fee": "Waarom aanmaningskosten kwijtschelden",
   "prp_why_not_this_time": "Waarom deze keer niet",
+  "prp_withdraw": "Intrekken",
   "prp_withdrawn": "Ingetrokken",
   "prp_work_comes_round": "Werk dat terugkomt",
   "prp_work_out_year": "Het jaar uitrekenen",

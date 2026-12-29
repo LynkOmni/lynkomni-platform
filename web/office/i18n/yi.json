@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} חשבונות צוגעלייגט.",
   "acl_accounts_how": "לייגט צו אַזוי פֿיל חשבונות ווי איר דאַרפֿט: שרײַבט איינעם אין יעדער שורה, לייגט צו שורות, אָדער קלעפּט זיי אַרײַן פֿון אַ טאַבעלע.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "ווער זיי זענען",
   "prp_why_let_late_fee": "פֿאַר וואָס מוחל זײַן אַ פֿאַרשפּעטיקונג־אָפּצאָל",
   "prp_why_not_this_time": "פֿאַר וואָס נישט דאָס מאָל",
+  "prp_withdraw": "ציט עס צוריק",
   "prp_withdrawn": "צוריקגעצויגן",
   "prp_work_comes_round": "אַרבעט וואָס חזרט זיך איבער",
   "prp_work_out_year": "אויסרעכענען דאָס יאָר",

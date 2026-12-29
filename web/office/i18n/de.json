@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Identität",
   "prp_why_let_late_fee": "Warum die Mahngebühr erlassen",
   "prp_why_not_this_time": "Warum diesmal nicht",
+  "prp_withdraw": "Zurückziehen",
   "prp_withdrawn": "Zurückgezogen",
   "prp_work_comes_round": "Wiederkehrende Arbeiten",
   "prp_work_out_year": "Jahr abrechnen",

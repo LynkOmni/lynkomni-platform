@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} ھېسابات قوشۇلدى.",
   "acl_accounts_how": "قانچە ھېسابات كېرەك بولسا قوشۇڭ: ھەر بىرىنى بىر قۇرغا يېزىڭ، قۇر قوشۇڭ ياكى ئېلېكترونلۇق جەدۋەلدىن چاپلاڭ.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "ئۇلار كىم",
   "prp_why_let_late_fee": "كېچىكىش ھەققى نېمىشقا كەچۈرۈلىدۇ",
   "prp_why_not_this_time": "بۇ قېتىم نېمىشقا ئەمەس",
+  "prp_withdraw": "بىكار قىلىڭ",
   "prp_withdrawn": "قايتۇرۇۋېلىنغان",
   "prp_work_comes_round": "قايتىلىنىدىغان ئىشلار",
   "prp_work_out_year": "يىلنى ھېسابلاش",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n}টি অ্যাকাউন্ট যোগ হয়েছে।",
   "acl_accounts_how": "যত অ্যাকাউন্ট দরকার যোগ করুন: প্রতিটি এক সারিতে লিখুন, সারি যোগ করুন, বা স্প্রেডশিট থেকে পেস্ট করুন।",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "তাঁরা কে",
   "prp_why_let_late_fee": "দেরির মাশুল কেন মওকুফ হবে",
   "prp_why_not_this_time": "এবার কেন নয়",
+  "prp_withdraw": "প্রত্যাহার করুন",
   "prp_withdrawn": "তুলে নেওয়া",
   "prp_work_comes_round": "নিয়মিত ফিরে আসা কাজ",
   "prp_work_out_year": "বছরের হিসাব করুন",

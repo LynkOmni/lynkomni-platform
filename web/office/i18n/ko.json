@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "본인 확인",
   "prp_why_let_late_fee": "연체료를 면제하는 이유",
   "prp_why_not_this_time": "이번에 안 되는 이유",
+  "prp_withdraw": "철회",
   "prp_withdrawn": "철회됨",
   "prp_work_comes_round": "주기적인 작업",
   "prp_work_out_year": "한 해 계산",

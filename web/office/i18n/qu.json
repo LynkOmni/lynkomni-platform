@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Pin paykuna",
   "prp_why_let_late_fee": "Imarayku unayamanta qullqita pampachana",
   "prp_why_not_this_time": "Imarayku mana kunanchu",
+  "prp_withdraw": "Qichuy",
   "prp_withdrawn": "Qichusqa",
   "prp_work_comes_round": "Kutimuq llamk’aykuna",
   "prp_work_out_year": "Watata yupay",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "本人の確認",
   "prp_why_let_late_fee": "遅延料を免除する理由",
   "prp_why_not_this_time": "今回見送る理由",
+  "prp_withdraw": "取り下げる",
   "prp_withdrawn": "取り下げ",
   "prp_work_comes_round": "定期的な作業",
   "prp_work_out_year": "1年分を計算する",

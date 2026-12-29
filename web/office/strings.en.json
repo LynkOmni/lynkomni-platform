@@ -14523,5 +14523,6 @@
  "prp_r_title": "Charge a cost to one tenant",
  "prp_r_do": "Charge it",
  "prp_t_charge": "Charge {amount}",
- "prp_t_back": "Take {amount} off"
+ "prp_t_back": "Take {amount} off",
+ "prp_withdraw": "Withdraw it"
 }

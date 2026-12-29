@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "Добавлено счетов: {n}.",
   "acl_accounts_how": "Добавьте столько счетов, сколько нужно: вводите по одному в строку, добавляйте строки или вставляйте их из таблицы.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Кто это",
   "prp_why_let_late_fee": "Почему простить плату за просрочку",
   "prp_why_not_this_time": "Почему не в этот раз",
+  "prp_withdraw": "Отменить",
   "prp_withdrawn": "Отозвано",
   "prp_work_comes_round": "Повторяющиеся работы",
   "prp_work_out_year": "Рассчитать год",

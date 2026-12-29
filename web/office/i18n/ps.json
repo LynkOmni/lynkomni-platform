@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} حسابونه ورزیات شول.",
   "acl_accounts_how": "څومره حسابونه چې اړتیا لرئ ورزیات کړئ: هر یو په یوه کرښه کې ولیکئ، کرښې ورزیاتې کړئ، یا یې له سپریډشیټ څخه پېست کړئ.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "دوی څوک دي",
   "prp_why_let_late_fee": "د ځنډ فیس ولې وبښل شي",
   "prp_why_not_this_time": "دا ځل ولې نه",
+  "prp_withdraw": "لغوه کړئ",
   "prp_withdrawn": "بېرته اخیستل شوی",
   "prp_work_comes_round": "تکرارېدونکي کارونه",
   "prp_work_out_year": "د کال حساب وکړئ",

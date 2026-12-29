@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Kung sino sila",
   "prp_why_let_late_fee": "Bakit patatawarin ang bayad sa pagkahuli",
   "prp_why_not_this_time": "Bakit hindi sa ngayon",
+  "prp_withdraw": "Bawiin",
   "prp_withdrawn": "Binawi",
   "prp_work_comes_round": "Trabahong umuulit",
   "prp_work_out_year": "Kuwentahin ang taon",

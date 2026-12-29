@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Chi è",
   "prp_why_let_late_fee": "Perché condonare una mora",
   "prp_why_not_this_time": "Perché non questa volta",
+  "prp_withdraw": "Annulla",
   "prp_withdrawn": "Ritirato",
   "prp_work_comes_round": "Lavori che si ripetono",
   "prp_work_out_year": "Calcola l’anno",

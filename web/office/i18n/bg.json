@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "Добавени сметки: {n}.",
   "acl_accounts_how": "Добавете колкото сметки са ви нужни: напишете всяка на ред, добавете редове или ги поставете от електронна таблица.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Кой е",
   "prp_why_let_late_fee": "Защо да се опрости такса за забава",
   "prp_why_not_this_time": "Защо не този път",
+  "prp_withdraw": "Оттеглете",
   "prp_withdrawn": "Оттеглено",
   "prp_work_comes_round": "Повтарящи се работи",
   "prp_work_out_year": "Изчисли годината",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "מי הם",
   "prp_why_let_late_fee": "למה לוותר על דמי איחור",
   "prp_why_not_this_time": "למה לא הפעם",
+  "prp_withdraw": "ביטול",
   "prp_withdrawn": "בוטל",
   "prp_work_comes_round": "עבודות חוזרות",
   "prp_work_out_year": "חישוב השנה",

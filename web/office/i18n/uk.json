@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "Додано рахунків: {n}.",
   "acl_accounts_how": "Додайте стільки рахунків, скільки потрібно: вводьте по одному в рядок, додавайте рядки або вставляйте їх із таблиці.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Хто це",
   "prp_why_let_late_fee": "Чому пробачити плату за прострочення",
   "prp_why_not_this_time": "Чому не цього разу",
+  "prp_withdraw": "Скасувати",
   "prp_withdrawn": "Відкликано",
   "prp_work_comes_round": "Роботи, що повторюються",
   "prp_work_out_year": "Розрахувати рік",

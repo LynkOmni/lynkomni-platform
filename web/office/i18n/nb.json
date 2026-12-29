@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Hvem det er",
   "prp_why_let_late_fee": "Hvorfor ettergi et forsinkelsesgebyr",
   "prp_why_not_this_time": "Hvorfor ikke denne gangen",
+  "prp_withdraw": "Trekk tilbake",
   "prp_withdrawn": "Trukket tilbake",
   "prp_work_comes_round": "Arbeid som kommer igjen",
   "prp_work_out_year": "Regn ut året",

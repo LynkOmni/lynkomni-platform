@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Identité",
   "prp_why_let_late_fee": "Pourquoi remettre des frais de retard",
   "prp_why_not_this_time": "Pourquoi pas cette fois",
+  "prp_withdraw": "Annuler",
   "prp_withdrawn": "Retiré",
   "prp_work_comes_round": "Travaux qui reviennent",
   "prp_work_out_year": "Calculer l’année",

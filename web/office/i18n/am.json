@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "ማንነታቸው",
   "prp_why_let_late_fee": "የመዘግየት ክፍያ ለምን ይቅር",
   "prp_why_not_this_time": "በዚህ ጊዜ ለምን አይሆንም",
+  "prp_withdraw": "ይሰርዙት",
   "prp_withdrawn": "ተሰርዟል",
   "prp_work_comes_round": "የሚደጋገም ሥራ",
   "prp_work_out_year": "ዓመቱን አስላ",

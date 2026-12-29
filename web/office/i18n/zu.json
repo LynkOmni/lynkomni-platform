@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Ungubani",
   "prp_why_let_late_fee": "Kungani kuxolelwe inkokhelo yokwephuza",
   "prp_why_not_this_time": "Kungani hhayi kulokhu",
+  "prp_withdraw": "Hoxisa",
   "prp_withdrawn": "Kuhoxisiwe",
   "prp_work_comes_round": "Umsebenzi ophindayo",
   "prp_work_out_year": "Bala unyaka",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "{n} هەژمار زیادکران.",
   "acl_accounts_how": "هەر ئەوەندە هەژمار کە پێویستتە زیاد بکە: هەر یەکێک لە ڕیزێکدا بنووسە، ڕیز زیاد بکە، یان لە خشتەیەکەوە بیلکێنە.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "ئەوان کێن",
   "prp_why_let_late_fee": "بۆچی لە کرێی دواکەوتن خۆش بین",
   "prp_why_not_this_time": "بۆچی ئەم جارە نا",
+  "prp_withdraw": "هەڵیبوەشێنەوە",
   "prp_withdrawn": "کشێنراوەتەوە",
   "prp_work_comes_round": "کاری دووبارەبوو",
   "prp_work_out_year": "ساڵ حیساب بکە",

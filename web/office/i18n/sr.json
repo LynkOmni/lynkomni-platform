@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "Додато конта: {n}.",
   "acl_accounts_how": "Додајте колико год конта вам треба: унесите свако у ред, додајте редове или их налепите из табеле.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Ко је то",
   "prp_why_let_late_fee": "Зашто опростити накнаду за кашњење",
   "prp_why_not_this_time": "Зашто не овај пут",
+  "prp_withdraw": "Повуците",
   "prp_withdrawn": "Повучено",
   "prp_work_comes_round": "Послови који се понављају",
   "prp_work_out_year": "Израчунај годину",

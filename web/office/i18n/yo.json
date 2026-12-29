@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "e64faa5edf71a28d5830f23d897947ee84c622568ece30f92a6970e471dfd59a",
+ "source_sha256": "49a151f1a97c0a2ac561eabcf73e5e0ef9049d07351e55719e230f0e12fb39ed",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -10760,6 +10760,7 @@
   "prp_who_they_are": "Ẹni tí wọ́n jẹ́",
   "prp_why_let_late_fee": "Ìdí tí a ó fi dárí owó ìdádúró jì",
   "prp_why_not_this_time": "Ìdí tí kì í fi ṣe báyìí",
+  "prp_withdraw": "Fagi lé e",
   "prp_withdrawn": "A ti fà á sẹ́yìn",
   "prp_work_comes_round": "Iṣẹ́ tó ń padà wá",
   "prp_work_out_year": "Ṣe ìṣirò ọdún",
