@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Apektado",
   "stu_all_normal": "Normal na tumatakbo ang lahat ng serbisyo.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Mas kaunti sa 5, kaya walang ipinapakitang numero",
   "stu_sc_none": "Walang nakatakda",
   "stu_sc_more": "Ipakita ang mga naunang buwan",
-  "stu_sc_less": "Ipakita lang ang buwang ito"
+  "stu_sc_less": "Ipakita lang ang buwang ito",
+  "hl_record": "Mga rekord ng pasyente",
+  "hl_send_prescription": "Mga reseta sa ibang botika",
+  "hl_delivery": "Paghahatid ng gamot",
+  "hl_online_pharmacy": "Online na botika",
+  "hl_video": "Mga pagbisita sa video",
+  "hl_listening": "Pakikinig sa pagbisita",
+  "hl_plan_calls": "Mga paalala sa gamot sa tawag",
+  "hl_insurers": "Koneksyon sa mga insurer",
+  "hl_suppliers": "Koneksyon sa mga supplier",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Bumubukas lang ang isang bahagi para sa totoong pasyente kapag pinapayagan ng mga patakaran ng bansang ito.",
+  "stu_hl_open": "Bukas na",
+  "stu_hl_soon": "Malapit nang dumating sa iyong bansa."
  }
 }

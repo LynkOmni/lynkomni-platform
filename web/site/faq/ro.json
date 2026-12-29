@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "O persoană a constatat că încalcă o regulă. Vă spunem care și de ce."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Cine îmi poate vedea dosarul de sănătate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cei care vă îngrijesc și oricine căruia îi permiteți."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ce fac într-o urgență medicală?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sunați la numărul local de urgență sau mergeți la cel mai apropiat spital. LynkMedix nu sună în locul dumneavoastră."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMedix dă sfaturi medicale?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nu. Este un program. Clinica dumneavoastră vă îngrijește și răspunde de asta."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cine decide asupra cererii mele de asigurare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Asigurătorul dumneavoastră, niciodată LynkMedix."
+   }
   }
  ]
 }

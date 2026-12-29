@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Quyền truy cập cho kế toán",
   "pf_active_cards": "Thẻ đang hoạt động",
@@ -766,6 +766,21 @@
   "pv_view": "Chỉ xem",
   "pv_viewer": "Người xem",
   "pv_weekly": "Hằng tuần",
-  "pv_what_matters_most": "Điều quan trọng nhất"
+  "pv_what_matters_most": "Điều quan trọng nhất",
+  "pf_visits_per_month": "Lượt khám bệnh nhân mỗi tháng",
+  "pf_extra_1000_visits_cents": "Mỗi 1000 lượt khám thêm",
+  "pf_health_places": "Nơi chăm sóc",
+  "pf_health_beds": "Giường",
+  "pf_extra_10_beds_cents": "Mỗi 10 giường thêm",
+  "pf_health_devices": "Thiết bị dùng chung",
+  "pf_listening_minutes": "Số phút lắng nghe mỗi tháng",
+  "pf_extra_1000_listening_minutes_cents": "Mỗi 1000 phút lắng nghe thêm",
+  "pf_extra_1000_members_cents": "Mỗi 1000 thành viên thêm",
+  "pf_claims_per_month": "Yêu cầu bảo hiểm mỗi tháng",
+  "pf_extra_claim_cents": "Mỗi yêu cầu thêm",
+  "pf_deeper_reports": "Báo cáo chuyên sâu hơn",
+  "pf_orders_per_month": "Đơn hàng mỗi tháng",
+  "pf_agreed_prices": "Giá thỏa thuận với từng khách hàng",
+  "pf_own_system_connection": "Kết nối với hệ thống riêng của bạn"
  }
 }

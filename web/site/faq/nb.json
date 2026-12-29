@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "En person fant at den brøt en regel. Vi sier hvilken og hvorfor."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvem kan se helsejournalen min?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De som behandler deg, og alle du sier ja til."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hva gjør jeg i en medisinsk nødsituasjon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ring det lokale nødnummeret eller dra til nærmeste sykehus. LynkMedix ringer ikke for deg."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gir LynkMedix medisinske råd?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nei. Det er programvare. Klinikken din gir behandlingen og har ansvaret for den."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvem avgjør forsikringskravet mitt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Forsikringsselskapet ditt, aldri LynkMedix."
+   }
   }
  ]
 }

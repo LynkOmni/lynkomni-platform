@@ -396,6 +396,7 @@ Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.
 | day_used_up | 429 | The calls of today are used up. They start again at midnight UTC. |
 | key_ended | 401 | The key has ended. Make a new one. |
 | key_stopped | 401 | The key was stopped. Make a new one. |
+| maintenance | 503 | We are working on it. Nothing you saved is lost. |
 | never_changes | 409 | This kind of record never changes once it is made. Make a new one that corrects it. |
 | never_here | 403 | This is never done through an API. The person does it themselves in LynkOmni. |
 | no_consent | 403 | The business has not allowed this. Ask it to say yes under Connected apps. |
@@ -497,6 +498,27 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 ---
 
 # What changed
+
+## 2026-12-29
+
+| New |
+|---|
+| medix-care |
+| medix-cover |
+| medix-supply |
+| maintenance |
+| medix-care:counts.read |
+| medix-care:records.read_with_consent |
+| medix-care:visits.read |
+| medix-care:visits.write |
+| medix-cover:claims.decide |
+| medix-cover:claims.read |
+| medix-cover:cover.read |
+| medix-cover:members.write |
+| medix-cover:plans.write |
+| medix-supply:orders.read |
+| medix-supply:orders.write |
+| medix-supply:recalls.write |
 
 ## 2026-12-26
 
@@ -3959,3 +3981,102 @@ curl -X POST "https://api.lynkomni.com/v1/devices/connections" \
 | EmulatorDisconnected | device_id |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
+
+---
+
+# LynkMedix Care
+
+This API answers in practice today. Real businesses follow when the APIs open.
+
+| Permission | What it does |
+|---|---|
+| medix-care:visits.read | Reads only |
+| medix-care:visits.write | Makes changes |
+| medix-care:records.read_with_consent | Makes changes |
+| medix-care:counts.read | Reads only |
+
+## What you can ask
+
+| Request | Permission |
+|---|---|
+| GET /v1/medix-care/visits | medix-care:visits.read |
+| GET /v1/medix-care/visits/{record} | medix-care:visits.read |
+| POST /v1/medix-care/visits | medix-care:visits.write |
+| PATCH /v1/medix-care/visits/{record} | medix-care:visits.write |
+| POST /v1/medix-care/records | medix-care:records.read_with_consent |
+| PATCH /v1/medix-care/records/{record} | medix-care:records.read_with_consent |
+| GET /v1/medix-care/counts | medix-care:counts.read |
+| GET /v1/medix-care/counts/{record} | medix-care:counts.read |
+
+```
+curl "https://api.lynkomni.com/v1/medix-care/visits" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+
+---
+
+# LynkMedix Cover
+
+This API answers in practice today. Real businesses follow when the APIs open.
+
+| Permission | What it does |
+|---|---|
+| medix-cover:plans.write | Makes changes |
+| medix-cover:members.write | Makes changes |
+| medix-cover:cover.read | Reads only |
+| medix-cover:claims.read | Reads only |
+| medix-cover:claims.decide | Makes changes |
+
+## What you can ask
+
+| Request | Permission |
+|---|---|
+| POST /v1/medix-cover/plans | medix-cover:plans.write |
+| PATCH /v1/medix-cover/plans/{record} | medix-cover:plans.write |
+| POST /v1/medix-cover/members | medix-cover:members.write |
+| PATCH /v1/medix-cover/members/{record} | medix-cover:members.write |
+| GET /v1/medix-cover/cover | medix-cover:cover.read |
+| GET /v1/medix-cover/cover/{record} | medix-cover:cover.read |
+| GET /v1/medix-cover/claims | medix-cover:claims.read |
+| GET /v1/medix-cover/claims/{record} | medix-cover:claims.read |
+| POST /v1/medix-cover/claims | medix-cover:claims.decide |
+| PATCH /v1/medix-cover/claims/{record} | medix-cover:claims.decide |
+
+```
+curl "https://api.lynkomni.com/v1/medix-cover/cover" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+
+---
+
+# LynkMedix Supply
+
+This API answers in practice today. Real businesses follow when the APIs open.
+
+| Permission | What it does |
+|---|---|
+| medix-supply:orders.read | Reads only |
+| medix-supply:orders.write | Makes changes |
+| medix-supply:recalls.write | Makes changes |
+
+## What you can ask
+
+| Request | Permission |
+|---|---|
+| GET /v1/medix-supply/orders | medix-supply:orders.read |
+| GET /v1/medix-supply/orders/{record} | medix-supply:orders.read |
+| POST /v1/medix-supply/orders | medix-supply:orders.write |
+| PATCH /v1/medix-supply/orders/{record} | medix-supply:orders.write |
+| POST /v1/medix-supply/recalls | medix-supply:recalls.write |
+| PATCH /v1/medix-supply/recalls/{record} | medix-supply:recalls.write |
+
+```
+curl "https://api.lynkomni.com/v1/medix-supply/orders" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

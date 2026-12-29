@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Uburenganzira bw'umucungamari",
   "pf_active_cards": "Amakarita akora",
@@ -766,6 +766,21 @@
   "pv_view": "Kureba gusa",
   "pv_viewer": "Ureba",
   "pv_weekly": "Buri cyumweru",
-  "pv_what_matters_most": "Ibifite akamaro kurusha ibindi"
+  "pv_what_matters_most": "Ibifite akamaro kurusha ibindi",
+  "pf_visits_per_month": "Abarwayi basura ku kwezi",
+  "pf_extra_1000_visits_cents": "Buri basurwayi 1000 biyongera",
+  "pf_health_places": "Ahatangirwa ubuvuzi",
+  "pf_health_beds": "Ibitanda",
+  "pf_extra_10_beds_cents": "Buri bitanda 10 byiyongera",
+  "pf_health_devices": "Ibikoresho bisangiwe",
+  "pf_listening_minutes": "Iminota yo kumva ku kwezi",
+  "pf_extra_1000_listening_minutes_cents": "Buri minota 1000 yo kumva yiyongera",
+  "pf_extra_1000_members_cents": "Buri banyamuryango 1000 biyongera",
+  "pf_claims_per_month": "Ubusabe bw'ubwishingizi ku kwezi",
+  "pf_extra_claim_cents": "Buri busabe bwiyongera",
+  "pf_deeper_reports": "Raporo zimbitse",
+  "pf_orders_per_month": "Komande ku kwezi",
+  "pf_agreed_prices": "Ibiciro byumvikanyweho na buri mukiriya",
+  "pf_own_system_connection": "Guhuza na sisitemu yawe bwite"
  }
 }

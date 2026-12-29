@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Nani anaweza kuona rekodi yangu ya afya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Watu wanaokuhudumia, na yeyote unayemkubalia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nifanye nini wakati wa dharura ya kiafya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Piga nambari ya dharura ya eneo lako au nenda hospitali iliyo karibu. LynkMedix haipigi simu kwa niaba yako."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je, LynkMedix inatoa ushauri wa matibabu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hapana. Ni programu. Kliniki yako ndiyo inayotoa huduma na kuwajibika nayo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nani anaamua dai langu la bima?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kampuni yako ya bima, kamwe si LynkMedix."
+   }
   }
  ]
 }

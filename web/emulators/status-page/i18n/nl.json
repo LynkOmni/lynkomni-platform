@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Betreft",
   "stu_all_normal": "Alle diensten werken normaal.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Minder dan 5, dus er wordt geen cijfer getoond",
   "stu_sc_none": "Er liep niets af",
   "stu_sc_more": "Eerdere maanden tonen",
-  "stu_sc_less": "Alleen deze maand tonen"
+  "stu_sc_less": "Alleen deze maand tonen",
+  "hl_record": "Patiëntendossiers",
+  "hl_send_prescription": "Recepten naar een andere apotheek",
+  "hl_delivery": "Bezorging van medicijnen",
+  "hl_online_pharmacy": "Online apotheek",
+  "hl_video": "Videobezoeken",
+  "hl_listening": "Luisteren naar een bezoek",
+  "hl_plan_calls": "Medicijnherinneringen per telefoon",
+  "hl_insurers": "Koppeling met verzekeraars",
+  "hl_suppliers": "Koppeling met leveranciers",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Een onderdeel gaat pas open voor echte patiënten als de regels van dit land dat toestaan.",
+  "stu_hl_open": "Geopend",
+  "stu_hl_soon": "Binnenkort in uw land."
  }
 }

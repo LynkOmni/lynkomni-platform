@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "自行处理：只限无害的小事。",
   "ah_b": "在您按下“{confirm}”之后：对您工作内容的更改。",
@@ -283,6 +283,26 @@
   "hp_thanks": "谢谢。您的回答已计入一次。",
   "hp_why": "哪里不对？",
   "hp_yes": "有",
-  "title": "帮助页面"
+  "title": "帮助页面",
+  "hp_a_health_who_t": "谁可以看我的健康记录？",
+  "hp_a_health_who_s": "为您治疗的人，以及您同意的任何人。",
+  "hp_a_health_who_b1": "您可以看到每个打开过记录的人，并可随时停止分享。紧急情况下，工作人员可以打开您的急救卡，您会收到通知。",
+  "hp_a_health_who_w": "谁打开了我的记录 / 停止分享我的健康数据 / 我的病历是私密的吗",
+  "hp_a_health_emergency_t": "遇到医疗紧急情况怎么办？",
+  "hp_a_health_emergency_s": "请拨打当地急救电话或前往最近的医院。LynkMedix 不会替您拨打。",
+  "hp_a_health_emergency_b1": "您的急救卡显示能迅速帮助工作人员的内容：过敏、药物和联系人。请出示卡上的代码。",
+  "hp_a_health_emergency_w": "我现在需要医生 / 急救卡 / 救护车",
+  "hp_a_health_advice_t": "LynkMedix 提供医疗建议吗？",
+  "hp_a_health_advice_s": "不提供。它是软件。治疗由您的诊所提供，并由诊所负责。",
+  "hp_a_health_advice_b1": "LynkAssist 从不说您得了什么病，也从不选择药物。健康问题请询问您的诊所。",
+  "hp_a_health_advice_w": "助手能诊断我吗 / 我该吃什么药 / 医疗建议",
+  "hp_a_health_claim_t": "谁决定我的保险理赔？",
+  "hp_a_health_claim_s": "您的保险公司，绝不是 LynkMedix。",
+  "hp_a_health_claim_b1": "如果答复是否定的，您会看到原因和决定人，并可请保险公司重新审核。急救从不等待答复。",
+  "hp_a_health_claim_w": "我的理赔被拒 / 向保险公司申诉 / 我的治疗在保障范围内吗",
+  "hp_a_health_offline_t": "没有网络时诊所还能工作吗？",
+  "hp_a_health_offline_s": "能。病历、药物和排队照常进行。",
+  "hp_a_health_offline_b1": "网络恢复后全部发送。保险公司和其他机构的答复要等到那时，屏幕会说明这一点。",
+  "hp_a_health_offline_w": "诊所离线 / 诊所没有网络 / 病历会丢失吗"
  }
 }

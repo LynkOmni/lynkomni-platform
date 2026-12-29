@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "اڪائونٽنٽ جي رسائي",
   "pf_active_cards": "فعال ڪارڊ",
@@ -766,6 +766,21 @@
   "pv_view": "صرف ڏسڻ",
   "pv_viewer": "ڏسندڙ",
   "pv_weekly": "هفتيوار",
-  "pv_what_matters_most": "سڀ کان اهم ڳالهه"
+  "pv_what_matters_most": "سڀ کان اهم ڳالهه",
+  "pf_visits_per_month": "مهيني ۾ مريضن جا معائنا",
+  "pf_extra_1000_visits_cents": "هر اضافي 1000 معائنا",
+  "pf_health_places": "سار سنڀال جا هنڌ",
+  "pf_health_beds": "بسترا",
+  "pf_extra_10_beds_cents": "هر اضافي 10 بسترا",
+  "pf_health_devices": "گڏيل ڊوائيس",
+  "pf_listening_minutes": "مهيني ۾ ٻڌڻ جا منٽ",
+  "pf_extra_1000_listening_minutes_cents": "ٻڌڻ جا هر اضافي 1000 منٽ",
+  "pf_extra_1000_members_cents": "هر اضافي 1000 ميمبر",
+  "pf_claims_per_month": "مهيني ۾ بيمي جون دعوائون",
+  "pf_extra_claim_cents": "هر اضافي دعويٰ",
+  "pf_deeper_reports": "وڌيڪ گهريون رپورٽون",
+  "pf_orders_per_month": "مهيني ۾ آرڊر",
+  "pf_agreed_prices": "هر گراهڪ سان طئي ٿيل قيمتون",
+  "pf_own_system_connection": "توهان جي پنهنجي نظام سان ڳنڍڻ"
  }
 }

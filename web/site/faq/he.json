@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "אדם מצא שהיא מפירה כלל. אנחנו אומרים איזה ולמה."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "מי יכול לראות את התיק הרפואי שלי?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "מי שמטפל בך, וכל מי שהסכמת שיראה."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מה עושים במקרה חירום רפואי?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "יש להתקשר למספר החירום המקומי או ללכת לבית החולים הקרוב. LynkMedix לא מתקשר במקומך."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "האם LynkMedix נותן ייעוץ רפואי?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "לא. זו תוכנה. המרפאה שלך נותנת את הטיפול ואחראית לו."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מי מחליט על תביעת הביטוח שלי?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "חברת הביטוח שלך, אף פעם לא LynkMedix."
+   }
   }
  ]
 }

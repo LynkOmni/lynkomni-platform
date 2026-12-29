@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Na iloa e se tagata ua solia ai se tulafono. Matou te taʻu atu po o le fea ma le māfuaʻaga."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "O ai e mafai ona vaʻai i laʻu faʻamaumauga o le soifua maloloina?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O tagata o loʻo tausia oe, ma soʻo se tasi e te ioe i ai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O le a se mea ou te faia i se faʻalavelave faʻafuaseʻi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vili le numera faʻafuaseʻi i lou nuʻu pe alu i le falemaʻi latalata. E lē vili LynkMedix mo oe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E tuʻuina atu e LynkMedix ni fautuaga faʻafomaʻi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Leai. O se polokalama. O lau falemaʻi e tausia oe ma e nafa ma lea mea."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O ai e filifili i laʻu talosaga inisiua?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O lau kamupani inisiua, ae lē o LynkMedix."
+   }
   }
  ]
 }

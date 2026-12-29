@@ -1,5 +1,26 @@
 # What changed
 
+## 2026-12-29
+
+| New |
+|---|
+| medix-care |
+| medix-cover |
+| medix-supply |
+| maintenance |
+| medix-care:counts.read |
+| medix-care:records.read_with_consent |
+| medix-care:visits.read |
+| medix-care:visits.write |
+| medix-cover:claims.decide |
+| medix-cover:claims.read |
+| medix-cover:cover.read |
+| medix-cover:members.write |
+| medix-cover:plans.write |
+| medix-supply:orders.read |
+| medix-supply:orders.write |
+| medix-supply:recalls.write |
+
 ## 2026-12-26
 
 | New |

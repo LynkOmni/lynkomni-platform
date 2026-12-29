@@ -47,7 +47,10 @@
     "lynkqueue",
     "lynkhr",
     "lynkcheck",
-    "lynksupport"
+    "lynksupport",
+    "lynkmedix_care",
+    "lynkmedix_cover",
+    "lynkmedix_supply"
    ]
   },
   {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "تأثیر بر",
   "stu_all_normal": "همه خدمات به طور عادی کار می‌کنند.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "کمتر از 5 است، پس عددی نشان داده نمی‌شود",
   "stu_sc_none": "موعد چیزی نرسیده بود",
   "stu_sc_more": "نمایش ماه‌های پیشین",
-  "stu_sc_less": "فقط نمایش این ماه"
+  "stu_sc_less": "فقط نمایش این ماه",
+  "hl_record": "پرونده‌های بیماران",
+  "hl_send_prescription": "نسخه برای داروخانهٔ دیگر",
+  "hl_delivery": "تحویل دارو",
+  "hl_online_pharmacy": "داروخانهٔ آنلاین",
+  "hl_video": "ویزیت تصویری",
+  "hl_listening": "گوش دادن به ویزیت",
+  "hl_plan_calls": "یادآوری دارو با تماس",
+  "hl_insurers": "اتصال به بیمه‌گران",
+  "hl_suppliers": "اتصال به تأمین‌کنندگان",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "هر بخش فقط وقتی برای بیماران واقعی باز می‌شود که قوانین این کشور اجازه دهد.",
+  "stu_hl_open": "باز",
+  "stu_hl_soon": "به‌زودی در کشور شما."
  }
 }

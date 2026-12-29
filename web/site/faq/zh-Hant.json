@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "人員發現它違反了規則。我們會告訴您是哪一條以及原因。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "誰可以看我的健康紀錄？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "為您治療的人，以及您同意的任何人。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "遇到醫療緊急情況怎麼辦？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "請撥打當地急救電話或前往最近的醫院。LynkMedix 不會替您撥打。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMedix 提供醫療建議嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不提供。它是軟體。治療由您的診所提供，並由診所負責。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "誰決定我的保險理賠？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您的保險公司，絕不是 LynkMedix。"
+   }
   }
  ]
 }

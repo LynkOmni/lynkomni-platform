@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "May taong nakakita na lumabag ito sa patakaran. Sinasabi namin kung alin at bakit."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Sino ang makakakita ng rekord ng kalusugan ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ang mga taong nag-aalaga sa iyo, at sinumang papayagan mo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ano ang gagawin ko sa medikal na emergency?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tawagan ang emergency number sa inyong lugar o pumunta sa pinakamalapit na ospital. Hindi tumatawag ang LynkMedix para sa iyo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nagbibigay ba ng payong medikal ang LynkMedix?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hindi. Software ito. Ang iyong klinika ang nag-aalaga at may pananagutan dito."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sino ang nagpapasya sa claim ko sa insurance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ang iyong insurer, hindi kailanman ang LynkMedix."
+   }
   }
  ]
 }

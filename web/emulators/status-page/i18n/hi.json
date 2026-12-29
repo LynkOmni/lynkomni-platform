@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "प्रभावित",
   "stu_all_normal": "सभी सेवाएँ सामान्य रूप से चल रही हैं।",
@@ -83,6 +83,19 @@
   "stu_sc_few": "5 से कम, इसलिए कोई आँकड़ा नहीं दिखता",
   "stu_sc_none": "किसी का समय नहीं आया था",
   "stu_sc_more": "पिछले महीने दिखाएँ",
-  "stu_sc_less": "सिर्फ़ यह महीना दिखाएँ"
+  "stu_sc_less": "सिर्फ़ यह महीना दिखाएँ",
+  "hl_record": "मरीज़ों के रिकॉर्ड",
+  "hl_send_prescription": "दूसरी फ़ार्मेसी को पर्चे",
+  "hl_delivery": "दवाओं की डिलीवरी",
+  "hl_online_pharmacy": "ऑनलाइन फ़ार्मेसी",
+  "hl_video": "वीडियो विज़िट",
+  "hl_listening": "विज़िट सुनना",
+  "hl_plan_calls": "कॉल से दवा की याद",
+  "hl_insurers": "बीमा कंपनियों से जुड़ाव",
+  "hl_suppliers": "आपूर्तिकर्ताओं से जुड़ाव",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "कोई भाग असली मरीज़ों के लिए तभी खुलता है जब इस देश के नियम इसकी अनुमति दें।",
+  "stu_hl_open": "खुला",
+  "stu_hl_soon": "जल्द ही आपके देश में।"
  }
 }

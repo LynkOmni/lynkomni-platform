@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Minden oldal egy fájlban, MI-eszközökhöz",
   "dc_answer": "Válasz",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Néhány mező hiányzik, hibás vagy itt ismeretlen. Nézze meg az engedély mezőinek listáját.",
   "dc_x_wrong_method": "Ezen a címen a GET olvas, a POST létrehoz, a PATCH pedig módosít egy rekordot.",
   "dc_x_wrong_network": "A kulcs erről a hálózatról nem engedélyezett. Adja hozzá a címet a kulcshoz.",
-  "dc_yes": "Igen"
+  "dc_yes": "Igen",
+  "dc_c_code": "Kód"
  }
 }

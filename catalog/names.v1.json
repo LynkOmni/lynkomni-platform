@@ -602,6 +602,18 @@
    "part_of": "assist",
    "icon": "product-assist",
    "spoken": "Link Rian"
+  },
+  {
+   "id": "medix",
+   "name": "LynkMedix",
+   "kind": "product",
+   "icon": "product-medix",
+   "spoken": "Link Medix",
+   "families": [
+    "lynkmedix_care",
+    "lynkmedix_cover",
+    "lynkmedix_supply"
+   ]
   }
  ],
  "max_plain_reason": "A plain word fits two short lines in a launcher tile in every language; the fit guard checks the layout itself.",

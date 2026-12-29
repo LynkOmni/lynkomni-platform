@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Magától: csak apróságokat, amelyek semminek sem ártanak.",
   "ah_b": "A(z) {confirm} gomb megnyomása után: változások a munkájában.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Köszönjük. A válaszát egyszer számoltuk.",
   "hp_why": "Mi volt a gond?",
   "hp_yes": "Igen",
-  "title": "Súgóoldal"
+  "title": "Súgóoldal",
+  "hp_a_health_who_t": "Ki láthatja az egészségügyi kartonomat?",
+  "hp_a_health_who_s": "Akik Önt kezelik, és bárki, akinek Ön engedélyt ad.",
+  "hp_a_health_who_b1": "Látja mindenkit, aki megnyitotta, és bármikor leállíthatja a megosztást. Vészhelyzetben a személyzet megnyithatja a sürgősségi kártyáját, és Ön erről értesítést kap.",
+  "hp_a_health_who_w": "ki nyitotta meg a kartonomat / egészségügyi adatok megosztásának leállítása / privát-e a kartonom",
+  "hp_a_health_emergency_t": "Mit tegyek orvosi vészhelyzetben?",
+  "hp_a_health_emergency_s": "Hívja a helyi segélyhívó számot, vagy menjen a legközelebbi kórházba. A LynkMedix nem telefonál Ön helyett.",
+  "hp_a_health_emergency_b1": "A sürgősségi kártya megmutatja, ami gyorsan segít a személyzetnek: allergiák, gyógyszerek és kit kell hívni. Mutassa meg a kódját.",
+  "hp_a_health_emergency_w": "most orvosra van szükségem / sürgősségi kártya / mentőautó",
+  "hp_a_health_advice_t": "Ad a LynkMedix orvosi tanácsot?",
+  "hp_a_health_advice_s": "Nem. Ez szoftver. Az ellátást a klinikája nyújtja, és ő felel érte.",
+  "hp_a_health_advice_b1": "A LynkAssist soha nem mondja meg, milyen betegsége van, és soha nem választ gyógyszert. Az egészségéről kérdezze a klinikáját.",
+  "hp_a_health_advice_w": "tud-e diagnózist adni az asszisztens / melyik gyógyszert vegyem be / orvosi tanács",
+  "hp_a_health_claim_t": "Ki dönt a biztosítási igényemről?",
+  "hp_a_health_claim_s": "Az Ön biztosítója, soha nem a LynkMedix.",
+  "hp_a_health_claim_b1": "Ha a válasz nem, látja az okot és azt, hogy ki döntött, és kérheti a biztosítótól, hogy nézze meg újra. A sürgősségi ellátás soha nem vár válaszra.",
+  "hp_a_health_claim_w": "elutasították az igényemet / fellebbezés a biztosítónál / fedezi-e a biztosítás a kezelésemet",
+  "hp_a_health_offline_t": "Működik tovább a klinika internet nélkül?",
+  "hp_a_health_offline_s": "Igen. A kartonok, a gyógyszerek és a várósor tovább működnek.",
+  "hp_a_health_offline_b1": "Minden elküldésre kerül, amikor visszatér az internet. A biztosítók és más intézmények válaszai addig várnak, és a képernyő ezt jelzi.",
+  "hp_a_health_offline_w": "a klinika offline / nincs internet a klinikán / elvesznek-e a kartonok"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Dostęp dla księgowego",
   "pf_active_cards": "Aktywne karty",
@@ -766,6 +766,21 @@
   "pv_view": "Tylko podgląd",
   "pv_viewer": "Przeglądający",
   "pv_weekly": "Tygodniowo",
-  "pv_what_matters_most": "Co jest najważniejsze"
+  "pv_what_matters_most": "Co jest najważniejsze",
+  "pf_visits_per_month": "Wizyty pacjentów w miesiącu",
+  "pf_extra_1000_visits_cents": "Każde dodatkowe 1000 wizyt",
+  "pf_health_places": "Miejsca opieki",
+  "pf_health_beds": "Łóżka",
+  "pf_extra_10_beds_cents": "Każde dodatkowe 10 łóżek",
+  "pf_health_devices": "Wspólne urządzenia",
+  "pf_listening_minutes": "Minuty słuchania w miesiącu",
+  "pf_extra_1000_listening_minutes_cents": "Każde dodatkowe 1000 minut słuchania",
+  "pf_extra_1000_members_cents": "Każde dodatkowe 1000 członków",
+  "pf_claims_per_month": "Zgłoszenia do ubezpieczenia w miesiącu",
+  "pf_extra_claim_cents": "Każde dodatkowe zgłoszenie",
+  "pf_deeper_reports": "Dokładniejsze raporty",
+  "pf_orders_per_month": "Zamówienia w miesiącu",
+  "pf_agreed_prices": "Ceny uzgodnione z każdym klientem",
+  "pf_own_system_connection": "Połączenie z twoim własnym systemem"
  }
 }

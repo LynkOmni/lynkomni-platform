@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Gbogbo ojú ìwé nínú fáìlì kan, fún àwọn irinṣẹ́ AI",
   "dc_answer": "Ìdáhùn",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Àwọn àyè kan kò sí, wọ́n ṣàṣìṣe tàbí a kò mọ̀ wọ́n níbí. Ẹ wo àkójọ àwọn àyè ìyọ̀ǹda yìí.",
   "dc_x_wrong_method": "Ní àdírẹ́sì yìí, GET ń kà, POST ń ṣẹ̀dá, PATCH sì ń yí àkọsílẹ̀ padà.",
   "dc_x_wrong_network": "A kò gba kọ́kọ́rọ́ náà láti nẹ́tíwọ́ọ̀kì yìí. Ẹ fi àdírẹ́sì náà kún kọ́kọ́rọ́ náà.",
-  "dc_yes": "Bẹ́ẹ̀ni"
+  "dc_yes": "Bẹ́ẹ̀ni",
+  "dc_c_code": "Kóòdù"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "De la sine: doar lucruri mici care nu dăunează cu nimic.",
   "ah_b": "După ce apăsați {confirm}: schimbări în munca dvs.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Mulțumim. Răspunsul a fost numărat o singură dată.",
   "hp_why": "Ce nu a fost în regulă?",
   "hp_yes": "Da",
-  "title": "Pagina de ajutor"
+  "title": "Pagina de ajutor",
+  "hp_a_health_who_t": "Cine îmi poate vedea dosarul de sănătate?",
+  "hp_a_health_who_s": "Cei care vă îngrijesc și oricine căruia îi permiteți.",
+  "hp_a_health_who_b1": "Vedeți pe toți cei care l-au deschis și puteți opri partajarea oricând. În caz de urgență, personalul poate deschide cardul dumneavoastră de urgență, iar dumneavoastră sunteți anunțat.",
+  "hp_a_health_who_w": "cine mi-a deschis dosarul / opriți partajarea datelor mele de sănătate / dosarul meu medical este privat",
+  "hp_a_health_emergency_t": "Ce fac într-o urgență medicală?",
+  "hp_a_health_emergency_s": "Sunați la numărul local de urgență sau mergeți la cel mai apropiat spital. LynkMedix nu sună în locul dumneavoastră.",
+  "hp_a_health_emergency_b1": "Cardul de urgență arată ce ajută repede personalul: alergii, medicamente și pe cine să sune. Arătați codul lui.",
+  "hp_a_health_emergency_w": "am nevoie de un medic acum / card de urgență / ambulanță",
+  "hp_a_health_advice_t": "LynkMedix dă sfaturi medicale?",
+  "hp_a_health_advice_s": "Nu. Este un program. Clinica dumneavoastră vă îngrijește și răspunde de asta.",
+  "hp_a_health_advice_b1": "LynkAssist nu spune niciodată ce boală aveți și nu alege niciodată un medicament. Întrebați clinica despre sănătatea dumneavoastră.",
+  "hp_a_health_advice_w": "poate asistentul să mă diagnosticheze / ce medicament să iau / sfat medical",
+  "hp_a_health_claim_t": "Cine decide asupra cererii mele de asigurare?",
+  "hp_a_health_claim_s": "Asigurătorul dumneavoastră, niciodată LynkMedix.",
+  "hp_a_health_claim_b1": "Dacă răspunsul este nu, vedeți motivul și cine a decis și îi puteți cere asigurătorului să se uite din nou. Îngrijirea de urgență nu așteaptă niciodată un răspuns.",
+  "hp_a_health_claim_w": "cererea mea a fost respinsă / contestație la asigurător / tratamentul meu este acoperit",
+  "hp_a_health_offline_t": "Clinica funcționează în continuare fără internet?",
+  "hp_a_health_offline_s": "Da. Dosarele, medicamentele și rândul de așteptare continuă.",
+  "hp_a_health_offline_b1": "Totul se trimite când revine internetul. Răspunsurile de la asigurători și din alte locuri așteaptă până atunci, iar ecranul spune acest lucru.",
+  "hp_a_health_offline_w": "clinică offline / fără internet la clinică / se pierd dosarele"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Hozzáférés a könyvelőnek",
   "pf_active_cards": "Aktív kártyák",
@@ -766,6 +766,21 @@
   "pv_view": "Csak megtekintés",
   "pv_viewer": "Megtekintő",
   "pv_weekly": "Heti",
-  "pv_what_matters_most": "Ami a legfontosabb"
+  "pv_what_matters_most": "Ami a legfontosabb",
+  "pf_visits_per_month": "Betegvizitek havonta",
+  "pf_extra_1000_visits_cents": "Minden további 1000 vizit",
+  "pf_health_places": "Ellátási helyek",
+  "pf_health_beds": "Ágyak",
+  "pf_extra_10_beds_cents": "Minden további 10 ágy",
+  "pf_health_devices": "Közös eszközök",
+  "pf_listening_minutes": "Meghallgatás percei havonta",
+  "pf_extra_1000_listening_minutes_cents": "Minden további 1000 perc meghallgatás",
+  "pf_extra_1000_members_cents": "Minden további 1000 tag",
+  "pf_claims_per_month": "Biztosítási igények havonta",
+  "pf_extra_claim_cents": "Minden további igény",
+  "pf_deeper_reports": "Részletesebb jelentések",
+  "pf_orders_per_month": "Rendelések havonta",
+  "pf_agreed_prices": "Minden ügyféllel egyeztetett árak",
+  "pf_own_system_connection": "Kapcsolat az Ön saját rendszerével"
  }
 }

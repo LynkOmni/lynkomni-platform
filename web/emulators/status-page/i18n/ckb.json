@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "کاریگەری لەسەر",
   "stu_all_normal": "هەموو خزمەتگوزارییەکان بە ئاسایی کار دەکەن.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "کەمتر لە 5، بۆیە ژمارە پیشان نادرێت",
   "stu_sc_none": "هیچ کاتی نەهاتبوو",
   "stu_sc_more": "مانگەکانی پێشوو پیشان بدە",
-  "stu_sc_less": "تەنها ئەم مانگە پیشان بدە"
+  "stu_sc_less": "تەنها ئەم مانگە پیشان بدە",
+  "hl_record": "تۆماری نەخۆشەکان",
+  "hl_send_prescription": "ڕەچەتە بۆ دەرمانخانەیەکی تر",
+  "hl_delivery": "گەیاندنی دەرمان",
+  "hl_online_pharmacy": "دەرمانخانەی ئۆنلاین",
+  "hl_video": "سەردانی ڤیدیۆیی",
+  "hl_listening": "گوێگرتن لە سەردان",
+  "hl_plan_calls": "بیرخستنەوەی دەرمان بە پەیوەندی",
+  "hl_insurers": "بەستنەوە بە کۆمپانیاکانی بیمە",
+  "hl_suppliers": "بەستنەوە بە دابینکەران",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "بەشێک بۆ نەخۆشی ڕاستەقینە تەنها کاتێک دەکرێتەوە کە یاساکانی ئەم وڵاتە ڕێگە بدەن.",
+  "stu_hl_open": "کراوەیە",
+  "stu_hl_soon": "بەم زووانە لە وڵاتەکەت."
  }
 }

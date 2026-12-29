@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "አንድ ሰው ደንብ እንደጣሰ አረጋግጧል። የትኛውን እና ለምን እንደሆነ እንነግርዎታለን።"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "የጤና መዝገቤን ማን ማየት ይችላል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የሚያክሙዎት ሰዎች እና እርስዎ የፈቀዱለት ማንኛውም ሰው።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "በአስቸኳይ የሕክምና ጊዜ ምን ላድርግ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "በአካባቢዎ ወዳለው የአስቸኳይ ቁጥር ይደውሉ ወይም ወደ ቅርብ ሆስፒታል ይሂዱ። LynkMedix በእርስዎ ምትክ አይደውልም።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMedix የሕክምና ምክር ይሰጣል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አይ። ሶፍትዌር ነው። ሕክምናውን የሚሰጠውና ኃላፊነቱን የሚወስደው ክሊኒክዎ ነው።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ስለ መድን ጥያቄዬ የሚወስነው ማን ነው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የመድን ድርጅትዎ እንጂ LynkMedix ፈጽሞ አይደለም።"
+   }
   }
  ]
 }

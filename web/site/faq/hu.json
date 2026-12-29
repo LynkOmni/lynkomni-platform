@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Egy ember megállapította, hogy szabályt sért. Megmondjuk, melyiket és miért."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ki láthatja az egészségügyi kartonomat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Akik Önt kezelik, és bárki, akinek Ön engedélyt ad."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mit tegyek orvosi vészhelyzetben?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hívja a helyi segélyhívó számot, vagy menjen a legközelebbi kórházba. A LynkMedix nem telefonál Ön helyett."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ad a LynkMedix orvosi tanácsot?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nem. Ez szoftver. Az ellátást a klinikája nyújtja, és ő felel érte."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ki dönt a biztosítási igényemről?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Az Ön biztosítója, soha nem a LynkMedix."
+   }
   }
  ]
 }

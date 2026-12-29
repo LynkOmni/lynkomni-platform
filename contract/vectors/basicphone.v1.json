@@ -200,6 +200,26 @@
     "ad_stopped",
     "Why was my ad stopped?",
     "A person found that it broke a rule. We tell you which one and why."
+   ],
+   [
+    "health_who",
+    "Who can see my health record?",
+    "The people who care for you, and anyone you say yes to."
+   ],
+   [
+    "health_emergency",
+    "What do I do in a medical emergency?",
+    "Call your local emergency number or go to the nearest hospital. LynkMedix does not call for you."
+   ],
+   [
+    "health_advice",
+    "Does LynkMedix give medical advice?",
+    "No. It is software. Your clinic gives the care and is responsible for it."
+   ],
+   [
+    "health_claim",
+    "Who decides on my insurance claim?",
+    "Your insurer, never LynkMedix."
    ]
   ]
  },

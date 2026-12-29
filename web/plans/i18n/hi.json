@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "अकाउंटेंट की पहुँच",
   "pf_active_cards": "सक्रिय कार्ड",
@@ -766,6 +766,21 @@
   "pv_view": "केवल देखना",
   "pv_viewer": "देखने वाला",
   "pv_weekly": "साप्ताहिक",
-  "pv_what_matters_most": "सबसे ज़्यादा क्या मायने रखता है"
+  "pv_what_matters_most": "सबसे ज़्यादा क्या मायने रखता है",
+  "pf_visits_per_month": "हर महीने मरीज़ों की विज़िट",
+  "pf_extra_1000_visits_cents": "हर अतिरिक्त 1000 विज़िट",
+  "pf_health_places": "इलाज की जगहें",
+  "pf_health_beds": "बिस्तर",
+  "pf_extra_10_beds_cents": "हर अतिरिक्त 10 बिस्तर",
+  "pf_health_devices": "साझा डिवाइस",
+  "pf_listening_minutes": "हर महीने सुनने के मिनट",
+  "pf_extra_1000_listening_minutes_cents": "सुनने के हर अतिरिक्त 1000 मिनट",
+  "pf_extra_1000_members_cents": "हर अतिरिक्त 1000 सदस्य",
+  "pf_claims_per_month": "हर महीने बीमा दावे",
+  "pf_extra_claim_cents": "हर अतिरिक्त दावा",
+  "pf_deeper_reports": "ज़्यादा गहरी रिपोर्ट",
+  "pf_orders_per_month": "हर महीने ऑर्डर",
+  "pf_agreed_prices": "हर ग्राहक के साथ तय कीमतें",
+  "pf_own_system_connection": "आपके अपने सिस्टम से जुड़ाव"
  }
 }

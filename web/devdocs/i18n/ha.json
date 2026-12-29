@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Duk shafuka a fayil ɗaya, don kayan aikin AI",
   "dc_answer": "Amsa",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Wasu filaye babu su, ba daidai ba ne ko ba a san su a nan ba. Duba jerin filayen wannan izini.",
   "dc_x_wrong_method": "A wannan adireshin, GET yana karantawa, POST yana ƙirƙira, PATCH kuma yana canza bayani.",
   "dc_x_wrong_network": "Ba a yarda da maɓallin daga wannan hanyar sadarwa ba. Ƙara adireshin a maɓallin.",
-  "dc_yes": "E"
+  "dc_yes": "E",
+  "dc_c_code": "Lamba"
  }
 }

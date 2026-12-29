@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Доступ для бухгалтара",
   "pf_active_cards": "Актыўныя карткі",
@@ -766,6 +766,21 @@
   "pv_view": "Толькі прагляд",
   "pv_viewer": "Назіральнік",
   "pv_weekly": "Штотыдзень",
-  "pv_what_matters_most": "Што найважнейшае"
+  "pv_what_matters_most": "Што найважнейшае",
+  "pf_visits_per_month": "Прыёмаў пацыентаў на месяц",
+  "pf_extra_1000_visits_cents": "Кожныя дадатковыя 1000 прыёмаў",
+  "pf_health_places": "Месцы лячэння",
+  "pf_health_beds": "Ложкі",
+  "pf_extra_10_beds_cents": "Кожныя дадатковыя 10 ложкаў",
+  "pf_health_devices": "Агульныя прылады",
+  "pf_listening_minutes": "Хвілін праслухоўвання на месяц",
+  "pf_extra_1000_listening_minutes_cents": "Кожныя дадатковыя 1000 хвілін праслухоўвання",
+  "pf_extra_1000_members_cents": "Кожныя дадатковыя 1000 удзельнікаў",
+  "pf_claims_per_month": "Страхавых заяў на месяц",
+  "pf_extra_claim_cents": "Кожная дадатковая заява",
+  "pf_deeper_reports": "Больш падрабязныя справаздачы",
+  "pf_orders_per_month": "Заказаў на месяц",
+  "pf_agreed_prices": "Цэны, узгодненыя з кожным кліентам",
+  "pf_own_system_connection": "Сувязь з вашай уласнай сістэмай"
  }
 }

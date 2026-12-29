@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "ټولې پاڼې په یوه فایل کې، د AI وسیلو لپاره",
   "dc_answer": "ځواب",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "ځینې ډګرونه نشته، ناسم دي یا دلته نه پېژندل کېږي. د دې اجازې د ډګرونو لېست وګورئ.",
   "dc_x_wrong_method": "په دې پته GET لولي، POST جوړوي او PATCH یو ریکارډ بدلوي.",
   "dc_x_wrong_network": "کیلي له دې شبکې اجازه نه لري. پته کیلي ته ور زیاته کړئ.",
-  "dc_yes": "هو"
+  "dc_yes": "هو",
+  "dc_c_code": "کوډ"
  }
 }

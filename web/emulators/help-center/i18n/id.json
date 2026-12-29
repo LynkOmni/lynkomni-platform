@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Dengan sendirinya: hanya hal kecil yang tidak merugikan apa pun.",
   "ah_b": "Setelah Anda menekan {confirm}: perubahan pada pekerjaan Anda.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Terima kasih. Jawaban Anda dihitung satu kali.",
   "hp_why": "Apa yang salah?",
   "hp_yes": "Ya",
-  "title": "Halaman bantuan"
+  "title": "Halaman bantuan",
+  "hp_a_health_who_t": "Siapa yang bisa melihat rekam kesehatan saya?",
+  "hp_a_health_who_s": "Orang yang merawat Anda, dan siapa pun yang Anda izinkan.",
+  "hp_a_health_who_b1": "Anda melihat semua yang pernah membukanya, dan bisa berhenti berbagi kapan saja. Dalam keadaan darurat, petugas bisa membuka kartu darurat Anda, dan Anda diberi tahu.",
+  "hp_a_health_who_w": "siapa yang membuka rekam saya / berhenti berbagi data kesehatan saya / apakah rekam medis saya pribadi",
+  "hp_a_health_emergency_t": "Apa yang harus saya lakukan saat darurat medis?",
+  "hp_a_health_emergency_s": "Telepon nomor darurat setempat atau pergi ke rumah sakit terdekat. LynkMedix tidak menelepon untuk Anda.",
+  "hp_a_health_emergency_b1": "Kartu darurat Anda menunjukkan hal yang cepat membantu petugas: alergi, obat, dan siapa yang dihubungi. Tunjukkan kodenya.",
+  "hp_a_health_emergency_w": "saya butuh dokter sekarang / kartu darurat / ambulans",
+  "hp_a_health_advice_t": "Apakah LynkMedix memberi nasihat medis?",
+  "hp_a_health_advice_s": "Tidak. Ini perangkat lunak. Klinik Anda yang merawat dan bertanggung jawab.",
+  "hp_a_health_advice_b1": "LynkAssist tidak pernah menyebut penyakit Anda dan tidak pernah memilihkan obat. Tanyakan kesehatan Anda ke klinik.",
+  "hp_a_health_advice_w": "bisakah asisten mendiagnosis saya / obat apa yang harus saya minum / nasihat medis",
+  "hp_a_health_claim_t": "Siapa yang memutuskan klaim asuransi saya?",
+  "hp_a_health_claim_s": "Perusahaan asuransi Anda, tidak pernah LynkMedix.",
+  "hp_a_health_claim_b1": "Jika jawabannya tidak, Anda melihat alasannya dan siapa yang memutuskan, dan bisa meminta perusahaan asuransi memeriksa lagi. Perawatan darurat tidak pernah menunggu jawaban.",
+  "hp_a_health_claim_w": "klaim saya ditolak / banding ke perusahaan asuransi / apakah perawatan saya ditanggung",
+  "hp_a_health_offline_t": "Apakah klinik tetap berjalan tanpa internet?",
+  "hp_a_health_offline_s": "Ya. Rekam medis, obat, dan antrean tetap berjalan.",
+  "hp_a_health_offline_b1": "Semua dikirim saat internet kembali. Jawaban dari perusahaan asuransi dan tempat lain menunggu sampai saat itu, dan layar mengatakannya.",
+  "hp_a_health_offline_w": "klinik luring / tidak ada internet di klinik / apakah rekam medis akan hilang"
  }
 }

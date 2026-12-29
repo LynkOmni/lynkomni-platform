@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Na o ia: na o mea laiti e lē afaina ai se mea.",
   "ah_b": "A uma ona e oomi le {confirm}: suiga i lau galuega.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Faʻafetai. Ua faitauina faʻatasi lau tali.",
   "hp_why": "O le ā le mea na sesē?",
   "hp_yes": "Ioe",
-  "title": "Itulau fesoasoani"
+  "title": "Itulau fesoasoani",
+  "hp_a_health_who_t": "O ai e mafai ona vaʻai i laʻu faʻamaumauga o le soifua maloloina?",
+  "hp_a_health_who_s": "O tagata o loʻo tausia oe, ma soʻo se tasi e te ioe i ai.",
+  "hp_a_health_who_b1": "E te vaʻai i tagata uma na tatalaina, ma e mafai ona e taofi le faʻasoa i soʻo se taimi. I se faʻalavelave faʻafuaseʻi, e mafai e le aufaigaluega ona tatala lau kata faʻafuaseʻi, ma e logoina oe.",
+  "hp_a_health_who_w": "o ai na tatalaina laʻu faʻamaumauga / taofi le faʻasoa o aʻu faʻamatalaga / e lilo ea laʻu faʻamaumauga",
+  "hp_a_health_emergency_t": "O le a se mea ou te faia i se faʻalavelave faʻafuaseʻi?",
+  "hp_a_health_emergency_s": "Vili le numera faʻafuaseʻi i lou nuʻu pe alu i le falemaʻi latalata. E lē vili LynkMedix mo oe.",
+  "hp_a_health_emergency_b1": "O lau kata faʻafuaseʻi e faʻaali ai mea e vave fesoasoani i le aufaigaluega: mea e lē fetaui ma lou tino, vailaʻau ma le tagata e vili. Faʻaali lona code.",
+  "hp_a_health_emergency_w": "ou te manaʻomia se fomaʻi nei / kata faʻafuaseʻi / taʻavale faʻafomaʻi",
+  "hp_a_health_advice_t": "E tuʻuina atu e LynkMedix ni fautuaga faʻafomaʻi?",
+  "hp_a_health_advice_s": "Leai. O se polokalama. O lau falemaʻi e tausia oe ma e nafa ma lea mea.",
+  "hp_a_health_advice_b1": "E lē taʻu e LynkAssist po o le a lou maʻi, ma e lē filifilia se vailaʻau. Fesili i lau falemaʻi e uiga i lou soifua maloloina.",
+  "hp_a_health_advice_w": "e mafai e le fesoasoani ona suʻe loʻu maʻi / o le fea vailaʻau e tatau ona ou inu / fautuaga faʻafomaʻi",
+  "hp_a_health_claim_t": "O ai e filifili i laʻu talosaga inisiua?",
+  "hp_a_health_claim_s": "O lau kamupani inisiua, ae lē o LynkMedix.",
+  "hp_a_health_claim_b1": "Afai o le tali e leai, e te vaʻai i le māfuaʻaga ma le na filifili, ma e mafai ona e talosaga i le kamupani inisiua e toe tilotilo. E lē faʻatali le togafitiga faʻafuaseʻi mo se tali.",
+  "hp_a_health_claim_w": "na teena laʻu talosaga / apili i le kamupani inisiua / o aofia ai laʻu togafitiga",
+  "hp_a_health_offline_t": "E faʻaauau ona galue le falemaʻi e aunoa ma le initaneti?",
+  "hp_a_health_offline_s": "Ioe. E faʻaauau faʻamaumauga, vailaʻau ma le laina.",
+  "hp_a_health_offline_b1": "E lafo mea uma pe a toe foʻi mai le initaneti. E faʻatali tali mai kamupani inisiua ma isi nofoaga seʻia oʻo i lena taimi, ma e taʻu mai e le lau.",
+  "hp_a_health_offline_w": "falemaʻi e aunoa ma le upega / ua motu le initaneti i le falemaʻi / e leiloa ea faʻamaumauga"
  }
 }

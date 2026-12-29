@@ -10473,6 +10473,51 @@
      "max"
     ]
    },
+   "lynkmedix_care": {
+    "cents": [
+     0,
+     1900,
+     5900,
+     14900
+    ],
+    "kind": "people",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkmedix_cover": {
+    "cents": [
+     0,
+     1900,
+     5900,
+     14900
+    ],
+    "kind": "people",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkmedix_supply": {
+    "cents": [
+     0,
+     1900,
+     5900,
+     14900
+    ],
+    "kind": "people",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
    "lynkmotion_air": {
     "cents": [
      0,

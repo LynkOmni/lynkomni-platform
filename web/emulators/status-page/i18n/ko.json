@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "영향 범위",
   "stu_all_normal": "모든 서비스가 정상적으로 운영되고 있습니다.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "5건 미만이라 수치를 표시하지 않습니다",
   "stu_sc_none": "기한이 된 것이 없습니다",
   "stu_sc_more": "이전 달 보기",
-  "stu_sc_less": "이번 달만 보기"
+  "stu_sc_less": "이번 달만 보기",
+  "hl_record": "환자 기록",
+  "hl_send_prescription": "다른 약국으로 보내는 처방전",
+  "hl_delivery": "약 배달",
+  "hl_online_pharmacy": "온라인 약국",
+  "hl_video": "화상 진료",
+  "hl_listening": "진료 듣기",
+  "hl_plan_calls": "전화로 약 알림",
+  "hl_insurers": "보험사 연결",
+  "hl_suppliers": "공급업체 연결",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "이 나라의 규정이 허용할 때만 실제 환자에게 열립니다.",
+  "stu_hl_open": "열림",
+  "stu_hl_soon": "곧 귀하의 국가에서 제공됩니다."
  }
 }

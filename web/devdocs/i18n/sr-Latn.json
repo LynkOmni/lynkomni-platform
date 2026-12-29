@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Sve stranice u jednoj datoteci, za AI alate",
   "dc_answer": "Odgovor",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Neka polja nedostaju, pogrešna su ili ovde nisu poznata. Pogledajte listu polja ove dozvole.",
   "dc_x_wrong_method": "Na ovoj adresi GET čita, POST pravi, a PATCH menja zapis.",
   "dc_x_wrong_network": "Ključ nije dozvoljen s ove mreže. Dodajte adresu ključu.",
-  "dc_yes": "Da"
+  "dc_yes": "Da",
+  "dc_c_code": "Kod"
  }
 }

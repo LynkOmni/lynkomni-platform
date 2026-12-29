@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Menjejaskan",
   "stu_all_normal": "Semua perkhidmatan berjalan seperti biasa.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Kurang daripada 5, jadi angka tidak ditunjukkan",
   "stu_sc_none": "Tiada yang tiba tarikhnya",
   "stu_sc_more": "Tunjukkan bulan terdahulu",
-  "stu_sc_less": "Tunjukkan bulan ini sahaja"
+  "stu_sc_less": "Tunjukkan bulan ini sahaja",
+  "hl_record": "Rekod pesakit",
+  "hl_send_prescription": "Preskripsi ke farmasi lain",
+  "hl_delivery": "Penghantaran ubat",
+  "hl_online_pharmacy": "Farmasi dalam talian",
+  "hl_video": "Lawatan video",
+  "hl_listening": "Mendengar lawatan",
+  "hl_plan_calls": "Peringatan ubat melalui panggilan",
+  "hl_insurers": "Pautan ke syarikat insurans",
+  "hl_suppliers": "Pautan ke pembekal",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Sesuatu bahagian dibuka kepada pesakit sebenar hanya apabila peraturan negara ini membenarkannya.",
+  "stu_hl_open": "Dibuka",
+  "stu_hl_soon": "Akan tiba di negara anda tidak lama lagi."
  }
 }

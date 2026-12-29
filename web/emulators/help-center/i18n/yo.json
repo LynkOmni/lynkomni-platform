@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Fúnra rẹ̀: àwọn ohun kékeré nìkan tí kò lè pa ohunkóhun lára.",
   "ah_b": "Lẹ́yìn tí ẹ bá tẹ {confirm}: àwọn àyípadà nínú iṣẹ́ yín.",
@@ -283,6 +283,26 @@
   "hp_thanks": "A dúpẹ́. A ka ìdáhùn yín lẹ́ẹ̀kan.",
   "hp_why": "Kí ni kò tọ́?",
   "hp_yes": "Bẹ́ẹ̀ ni",
-  "title": "Ojú-ìwé ìrànlọ́wọ́"
+  "title": "Ojú-ìwé ìrànlọ́wọ́",
+  "hp_a_health_who_t": "Ta ni ó lè rí àkọsílẹ̀ ìlera mi?",
+  "hp_a_health_who_s": "Àwọn tó ń tọ́jú yín, àti ẹnikẹ́ni tí ẹ bá gbà fún.",
+  "hp_a_health_who_b1": "Ẹ máa ń rí gbogbo ẹni tó ṣí i, ẹ sì lè dá pínpín dúró nígbàkigbà. Nínú pàjáwìrì, àwọn òṣìṣẹ́ lè ṣí káàdì pàjáwìrì yín, a ó sì sọ fún yín.",
+  "hp_a_health_who_w": "ta ló ṣí àkọsílẹ̀ mi / dá pínpín dátà ìlera mi dúró / ṣé àkọsílẹ̀ ìṣègùn mi jẹ́ àdáni",
+  "hp_a_health_emergency_t": "Kí ni kí n ṣe nínú pàjáwìrì ìlera?",
+  "hp_a_health_emergency_s": "Ẹ pe nọ́ńbà pàjáwìrì àdúgbò yín tàbí kí ẹ lọ sí ilé ìwòsàn tó sún mọ́ yín jù. LynkMedix kì í pe fún yín.",
+  "hp_a_health_emergency_b1": "Káàdì pàjáwìrì yín ń fi ohun tó ń ran àwọn òṣìṣẹ́ lọ́wọ́ kíákíá hàn: ohun tí ara yín kọ̀, oògùn àti ẹni tí a ó pè. Ẹ fi kóòdù rẹ̀ hàn.",
+  "hp_a_health_emergency_w": "mo nílò dókítà nísinsìnyí / káàdì pàjáwìrì / ọkọ̀ aláìsàn",
+  "hp_a_health_advice_t": "Ṣé LynkMedix ń fúnni ní ìmọ̀ràn ìṣègùn?",
+  "hp_a_health_advice_s": "Rárá. Sọ́fítíwíà ni. Ilé ìwòsàn yín ló ń tọ́jú yín, òun ló sì ni ojúṣe rẹ̀.",
+  "hp_a_health_advice_b1": "LynkAssist kì í sọ àìsàn tí ẹ ní láé, kì í sì í yan oògùn. Ẹ béèrè nípa ìlera yín lọ́wọ́ ilé ìwòsàn yín.",
+  "hp_a_health_advice_w": "ṣé olùrànlọ́wọ́ lè sọ àìsàn mi / oògùn wo ni kí n lò / ìmọ̀ràn ìṣègùn",
+  "hp_a_health_claim_t": "Ta ló ń pinnu lórí ìbéèrè ìdíwọ́fò mi?",
+  "hp_a_health_claim_s": "Ilé iṣẹ́ ìdíwọ́fò yín, kì í ṣe LynkMedix láé.",
+  "hp_a_health_claim_b1": "Bí ìdáhùn bá jẹ́ rárá, ẹ ó rí ìdí rẹ̀ àti ẹni tó pinnu, ẹ sì lè béèrè pé kí ilé iṣẹ́ ìdíwọ́fò tún un wò. Ìtọ́jú pàjáwìrì kì í dúró de ìdáhùn láé.",
+  "hp_a_health_claim_w": "a kọ ìbéèrè mi / pe ẹjọ́ kò-tẹ́-mi-lọ́rùn sí ilé iṣẹ́ ìdíwọ́fò / ṣé ìdíwọ́fò bo ìtọ́jú mi",
+  "hp_a_health_offline_t": "Ṣé ilé ìwòsàn ń ṣiṣẹ́ lọ láìsí íńtánẹ́ẹ̀tì?",
+  "hp_a_health_offline_s": "Bẹ́ẹ̀ ni. Àkọsílẹ̀, oògùn àti ìlà ìdúró ń bá a lọ.",
+  "hp_a_health_offline_b1": "A máa ń fi gbogbo rẹ̀ ránṣẹ́ nígbà tí íńtánẹ́ẹ̀tì bá padà. Ìdáhùn láti ilé iṣẹ́ ìdíwọ́fò àti ibi mìíràn ń dúró títí di ìgbà náà, ojú ìwò sì ń sọ ọ́.",
+  "hp_a_health_offline_w": "ilé ìwòsàn láìsí ìsopọ̀ / kò sí íńtánẹ́ẹ̀tì ní ilé ìwòsàn / ṣé àkọsílẹ̀ yóò sọnù"
  }
 }

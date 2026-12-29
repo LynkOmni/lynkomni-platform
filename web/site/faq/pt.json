@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Uma pessoa verificou que violava uma regra. Dizemos-lhe qual e porquê."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Quem pode ver o meu registo de saúde?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "As pessoas que cuidam de si e aquelas a quem disser que sim."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O que faço numa emergência médica?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ligue para o número de emergência local ou vá ao hospital mais próximo. O LynkMedix não liga por si."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O LynkMedix dá conselhos médicos?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Não. É um programa. A sua clínica presta os cuidados e é responsável por eles."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quem decide sobre o meu pedido ao seguro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A sua seguradora, nunca o LynkMedix."
+   }
   }
  ]
 }

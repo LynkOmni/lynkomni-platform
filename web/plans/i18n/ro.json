@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Acces pentru contabil",
   "pf_active_cards": "Carduri active",
@@ -766,6 +766,21 @@
   "pv_view": "Doar vizualizare",
   "pv_viewer": "Cititor",
   "pv_weekly": "Săptămânal",
-  "pv_what_matters_most": "Ce contează cel mai mult"
+  "pv_what_matters_most": "Ce contează cel mai mult",
+  "pf_visits_per_month": "Vizite de pacienți pe lună",
+  "pf_extra_1000_visits_cents": "Fiecare 1000 de vizite în plus",
+  "pf_health_places": "Locuri de îngrijire",
+  "pf_health_beds": "Paturi",
+  "pf_extra_10_beds_cents": "Fiecare 10 paturi în plus",
+  "pf_health_devices": "Dispozitive comune",
+  "pf_listening_minutes": "Minute de ascultare pe lună",
+  "pf_extra_1000_listening_minutes_cents": "Fiecare 1000 de minute de ascultare în plus",
+  "pf_extra_1000_members_cents": "Fiecare 1000 de membri în plus",
+  "pf_claims_per_month": "Cereri de asigurare pe lună",
+  "pf_extra_claim_cents": "Fiecare cerere în plus",
+  "pf_deeper_reports": "Rapoarte mai detaliate",
+  "pf_orders_per_month": "Comenzi pe lună",
+  "pf_agreed_prices": "Prețuri convenite cu fiecare client",
+  "pf_own_system_connection": "Conexiune la propriul dumneavoastră sistem"
  }
 }

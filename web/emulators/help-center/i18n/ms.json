@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Dengan sendirinya: hanya perkara kecil yang tidak memudaratkan.",
   "ah_b": "Selepas anda menekan {confirm}: perubahan pada kerja anda.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Terima kasih. Jawapan anda dikira sekali.",
   "hp_why": "Apa yang tidak kena?",
   "hp_yes": "Ya",
-  "title": "Halaman bantuan"
+  "title": "Halaman bantuan",
+  "hp_a_health_who_t": "Siapa yang boleh melihat rekod kesihatan saya?",
+  "hp_a_health_who_s": "Orang yang merawat anda, dan sesiapa yang anda benarkan.",
+  "hp_a_health_who_b1": "Anda nampak semua yang pernah membukanya, dan boleh berhenti berkongsi pada setiap masa. Dalam kecemasan, kakitangan boleh membuka kad kecemasan anda, dan anda diberitahu.",
+  "hp_a_health_who_w": "siapa membuka rekod saya / berhenti berkongsi data kesihatan saya / adakah rekod perubatan saya peribadi",
+  "hp_a_health_emergency_t": "Apa yang perlu saya buat semasa kecemasan perubatan?",
+  "hp_a_health_emergency_s": "Hubungi nombor kecemasan tempat anda atau pergi ke hospital terdekat. LynkMedix tidak menghubungi bagi pihak anda.",
+  "hp_a_health_emergency_b1": "Kad kecemasan anda menunjukkan perkara yang cepat membantu kakitangan: alahan, ubat dan siapa yang perlu dihubungi. Tunjukkan kodnya.",
+  "hp_a_health_emergency_w": "saya perlukan doktor sekarang / kad kecemasan / ambulans",
+  "hp_a_health_advice_t": "Adakah LynkMedix memberi nasihat perubatan?",
+  "hp_a_health_advice_s": "Tidak. Ia ialah perisian. Klinik anda memberi rawatan dan bertanggungjawab ke atasnya.",
+  "hp_a_health_advice_b1": "LynkAssist tidak pernah menyatakan penyakit anda dan tidak pernah memilih ubat. Tanya klinik anda tentang kesihatan anda.",
+  "hp_a_health_advice_w": "bolehkah pembantu mendiagnosis saya / ubat apa yang perlu saya ambil / nasihat perubatan",
+  "hp_a_health_claim_t": "Siapa yang memutuskan tuntutan insurans saya?",
+  "hp_a_health_claim_s": "Syarikat insurans anda, bukan LynkMedix.",
+  "hp_a_health_claim_b1": "Jika jawapannya tidak, anda nampak sebabnya dan siapa yang memutuskan, dan boleh meminta syarikat insurans menyemak semula. Rawatan kecemasan tidak pernah menunggu jawapan.",
+  "hp_a_health_claim_w": "tuntutan saya ditolak / rayuan kepada syarikat insurans / adakah rawatan saya dilindungi",
+  "hp_a_health_offline_t": "Adakah klinik terus berjalan tanpa internet?",
+  "hp_a_health_offline_s": "Ya. Rekod, ubat dan barisan menunggu diteruskan.",
+  "hp_a_health_offline_b1": "Semuanya dihantar apabila internet kembali. Jawapan daripada syarikat insurans dan tempat lain menunggu sehingga itu, dan skrin menyatakannya.",
+  "hp_a_health_offline_w": "klinik luar talian / tiada internet di klinik / adakah rekod akan hilang"
  }
 }

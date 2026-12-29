@@ -32,12 +32,12 @@ import { maintenanceHtml } from "../../../ts/src/maintview.js";
 import { nameById } from "../../../ts/src/names.js";
 
 declare const DATA: Build;
-type Stage = "normal" | "investigating" | "identified" | "monitoring" | "resolved" | "reviewed" | "planned" | "in_progress" | "running_late" | "elsewhere" | "following" | "yearly_report" | MtStage;
+type Stage = "normal" | "investigating" | "identified" | "monitoring" | "resolved" | "reviewed" | "planned" | "in_progress" | "running_late" | "elsewhere" | "following" | "yearly_report" | "health_open" | MtStage;
 /** What a person meets at a service that is switched off (owner, 29 December 2026): the maintenance page, at that service's own address. */
 type MtStage = "maintenance" | "maintenance_look" | "maintenance_late" | "maintenance_website" | "maintenance_all" | "maintenance_over";
 const MT: Readonly<Record<MtStage, { what: string; at: string }>> = { maintenance: { what: "booking", at: "shop.lynkomni.com/explore/bookings" }, maintenance_look: { what: "files", at: "app.lynkomni.com/files" }, maintenance_late: { what: "booking", at: "shop.lynkomni.com/explore/bookings" }, maintenance_website: { what: "website", at: "lynkomni.com/pricing" }, maintenance_all: { what: "everything", at: "lynkomni.com" }, maintenance_over: { what: "booking", at: "shop.lynkomni.com/explore/bookings" } };
 let MT_TOLD = false;
-const STAGES: readonly Stage[] = ["normal", "investigating", "identified", "monitoring", "resolved", "reviewed", "planned", "in_progress", "running_late", "elsewhere", "following", "yearly_report", "maintenance", "maintenance_look", "maintenance_late", "maintenance_website", "maintenance_all", "maintenance_over"];
+const STAGES: readonly Stage[] = ["normal", "investigating", "identified", "monitoring", "resolved", "reviewed", "planned", "in_progress", "running_late", "elsewhere", "following", "yearly_report", "health_open", "maintenance", "maintenance_look", "maintenance_late", "maintenance_website", "maintenance_all", "maintenance_over"];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "identified", ticks: 0 };
 const V: StuState = { account: "reader", open: "", asking: "", online: true, at: 0, figures: [] };
 const KEPT: StFollow[] = [];                  // what the reader follows, kept while the sample is rebuilt
@@ -113,7 +113,7 @@ function maintenance(k: MtStage, logo: string): string {
 function page(): string {
   const st = S.online || !LAST ? sample(S.stage) : LAST;
   if (S.online) LAST = st;
-  V.online = S.online; V.at = NOW;
+  V.online = S.online; V.at = NOW; V.health = S.stage === "health_open" ? ["record", "send_prescription", "video"] : (DATA as unknown as { healthParts?: Record<string, string[]> }).healthParts?.[C.pack().code] ?? [];
   // sample readings for opening a page; the other two stay not measured, as on the real page before its first five measurements
   const G = new StatusSignals(st); [820, 640, 910, 700, 760].forEach((ms, i) => G.measure("page_open", ms, NOW - 9 + i)); V.figures = G.figures(NOW);
   V.score = scorecard({ support: samplePromises("support", 40, 2), safety: samplePromises("safety", 12, 1), wrong: samplePromises("wrong", 4, 0), review: scReview(st, NOW) }, st, STATUS_SERVICES.map((x) => x.id), NOW);

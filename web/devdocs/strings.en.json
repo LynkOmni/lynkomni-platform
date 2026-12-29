@@ -168,5 +168,6 @@
  "dc_g_website": "On your own website",
  "dc_own_1": "Paying or checking a code opens in LynkOmni's own window over your page.",
  "dc_own_2": "A tracker shows on your page itself, in your own look. Your server asks the API and passes the answer on.",
- "dc_own_3": "Neither one sets a cookie or keeps anything."
+ "dc_own_3": "Neither one sets a cookie or keeps anything.",
+ "dc_c_code": "Code"
 }

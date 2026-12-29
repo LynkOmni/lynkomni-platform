@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Ènìyàn kan rí i pé ó rú òfin. A máa ń sọ èyí tó jẹ́ àti ìdí rẹ̀."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ta ni ó lè rí àkọsílẹ̀ ìlera mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Àwọn tó ń tọ́jú yín, àti ẹnikẹ́ni tí ẹ bá gbà fún."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kí ni kí n ṣe nínú pàjáwìrì ìlera?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ pe nọ́ńbà pàjáwìrì àdúgbò yín tàbí kí ẹ lọ sí ilé ìwòsàn tó sún mọ́ yín jù. LynkMedix kì í pe fún yín."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ṣé LynkMedix ń fúnni ní ìmọ̀ràn ìṣègùn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rárá. Sọ́fítíwíà ni. Ilé ìwòsàn yín ló ń tọ́jú yín, òun ló sì ni ojúṣe rẹ̀."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ta ló ń pinnu lórí ìbéèrè ìdíwọ́fò mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ilé iṣẹ́ ìdíwọ́fò yín, kì í ṣe LynkMedix láé."
+   }
   }
  ]
 }

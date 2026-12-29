@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "工作人员发现它违反了规则。我们会告诉您是哪一条以及原因。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "谁可以看我的健康记录？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "为您治疗的人，以及您同意的任何人。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "遇到医疗紧急情况怎么办？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "请拨打当地急救电话或前往最近的医院。LynkMedix 不会替您拨打。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMedix 提供医疗建议吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不提供。它是软件。治疗由您的诊所提供，并由诊所负责。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "谁决定我的保险理赔？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您的保险公司，绝不是 LynkMedix。"
+   }
   }
  ]
 }

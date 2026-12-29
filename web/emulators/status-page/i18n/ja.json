@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "影響するサービス",
   "stu_all_normal": "すべてのサービスが正常に動いています。",
@@ -83,6 +83,19 @@
   "stu_sc_few": "5 件未満のため数字は表示しません",
   "stu_sc_none": "期限を迎えたものはありません",
   "stu_sc_more": "以前の月を表示",
-  "stu_sc_less": "今月だけを表示"
+  "stu_sc_less": "今月だけを表示",
+  "hl_record": "患者の記録",
+  "hl_send_prescription": "別の薬局への処方箋",
+  "hl_delivery": "薬の配達",
+  "hl_online_pharmacy": "オンライン薬局",
+  "hl_video": "ビデオ診察",
+  "hl_listening": "診察の聞き取り",
+  "hl_plan_calls": "電話での服薬のお知らせ",
+  "hl_insurers": "保険会社との接続",
+  "hl_suppliers": "仕入先との接続",
+  "stu_hl_title": "LynkMedix：{country}",
+  "stu_hl_note": "各機能は、この国の規則が認めた場合にのみ実際の患者に開かれます。",
+  "stu_hl_open": "利用できます",
+  "stu_hl_soon": "あなたの国でまもなく利用できます。"
  }
 }

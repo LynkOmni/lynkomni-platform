@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "회계사 접근",
   "pf_active_cards": "활성 카드",
@@ -766,6 +766,21 @@
   "pv_view": "보기 전용",
   "pv_viewer": "열람자",
   "pv_weekly": "매주",
-  "pv_what_matters_most": "가장 중요한 것"
+  "pv_what_matters_most": "가장 중요한 것",
+  "pf_visits_per_month": "월별 환자 방문 수",
+  "pf_extra_1000_visits_cents": "추가 방문 1000건마다",
+  "pf_health_places": "진료 장소",
+  "pf_health_beds": "병상",
+  "pf_extra_10_beds_cents": "추가 병상 10개마다",
+  "pf_health_devices": "공용 기기",
+  "pf_listening_minutes": "월별 듣기 시간(분)",
+  "pf_extra_1000_listening_minutes_cents": "추가 듣기 1000분마다",
+  "pf_extra_1000_members_cents": "추가 회원 1000명마다",
+  "pf_claims_per_month": "월별 보험 청구 수",
+  "pf_extra_claim_cents": "추가 청구 1건마다",
+  "pf_deeper_reports": "더 자세한 보고서",
+  "pf_orders_per_month": "월별 주문 수",
+  "pf_agreed_prices": "고객별로 합의한 가격",
+  "pf_own_system_connection": "자체 시스템 연결"
  }
 }

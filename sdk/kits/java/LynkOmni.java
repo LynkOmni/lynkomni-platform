@@ -129,6 +129,12 @@ public final class LynkOmni {
   public final JobsApi jobs = new JobsApi();
   public final class DevicesApi { public final Records devices = new Records("devices", "devices", "lg"); public final Records connections = new Records("devices", "connections", "lgmc"); }
   public final DevicesApi devices = new DevicesApi();
+  public final class MedixCareApi { public final Records visits = new Records("medix-care", "visits", "lgmc"); public final Records records = new Records("medix-care", "records", "mc"); public final Records counts = new Records("medix-care", "counts", "lg"); }
+  public final MedixCareApi medixCare = new MedixCareApi();
+  public final class MedixCoverApi { public final Records plans = new Records("medix-cover", "plans", "mc"); public final Records members = new Records("medix-cover", "members", "mc"); public final Records cover = new Records("medix-cover", "cover", "lg"); public final Records claims = new Records("medix-cover", "claims", "lgmc"); }
+  public final MedixCoverApi medixCover = new MedixCoverApi();
+  public final class MedixSupplyApi { public final Records orders = new Records("medix-supply", "orders", "lgmc"); public final Records recalls = new Records("medix-supply", "recalls", "mc"); }
+  public final MedixSupplyApi medixSupply = new MedixSupplyApi();
   // </register>
 
   public static final class Problem extends RuntimeException {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Sam: samo sitnice koje ničemu ne štete.",
   "ah_b": "Nakon što pritisnete {confirm}: promene u vašem radu.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Hvala. Vaš odgovor je ubrojan jednom.",
   "hp_why": "Šta nije bilo u redu?",
   "hp_yes": "Da",
-  "title": "Stranica pomoći"
+  "title": "Stranica pomoći",
+  "hp_a_health_who_t": "Ko može da vidi moj zdravstveni karton?",
+  "hp_a_health_who_s": "Ljudi koji vas leče i svako kome to dozvolite.",
+  "hp_a_health_who_b1": "Vidite svakoga ko ga je otvorio i možete da prekinete deljenje u svakom trenutku. U hitnom slučaju osoblje može da otvori vašu hitnu karticu, a vi dobijate obaveštenje.",
+  "hp_a_health_who_w": "ko je otvorio moj karton / prestani da deliš moje zdravstvene podatke / da li je moj karton privatan",
+  "hp_a_health_emergency_t": "Šta da radim u hitnom medicinskom slučaju?",
+  "hp_a_health_emergency_s": "Pozovite lokalni broj za hitne slučajeve ili idite u najbližu bolnicu. LynkMedix ne zove umesto vas.",
+  "hp_a_health_emergency_b1": "Vaša hitna kartica pokazuje ono što brzo pomaže osoblju: alergije, lekove i koga pozvati. Pokažite njen kod.",
+  "hp_a_health_emergency_w": "treba mi lekar odmah / hitna kartica / hitna pomoć",
+  "hp_a_health_advice_t": "Da li LynkMedix daje medicinske savete?",
+  "hp_a_health_advice_s": "Ne. To je softver. Leči vas vaša klinika i ona je za to odgovorna.",
+  "hp_a_health_advice_b1": "LynkAssist nikada ne govori koju bolest imate i nikada ne bira lek. O svom zdravlju pitajte svoju kliniku.",
+  "hp_a_health_advice_w": "može li pomoćnik da postavi dijagnozu / koji lek da uzmem / medicinski savet",
+  "hp_a_health_claim_t": "Ko odlučuje o mom zahtevu za osiguranje?",
+  "hp_a_health_claim_s": "Vaš osiguravač, nikada LynkMedix.",
+  "hp_a_health_claim_b1": "Ako je odgovor ne, vidite razlog i ko je odlučio, i možete da tražite da osiguravač ponovo pogleda. Hitna nega nikada ne čeka odgovor.",
+  "hp_a_health_claim_w": "moj zahtev je odbijen / žalba osiguravaču / da li je moje lečenje pokriveno",
+  "hp_a_health_offline_t": "Da li klinika radi i bez interneta?",
+  "hp_a_health_offline_s": "Da. Kartoni, lekovi i red čekanja nastavljaju se.",
+  "hp_a_health_offline_b1": "Sve se šalje kada se internet vrati. Odgovori osiguravača i drugih ustanova čekaju do tada, i ekran to kaže.",
+  "hp_a_health_offline_w": "klinika van mreže / nema interneta u klinici / hoće li se kartoni izgubiti"
  }
 }

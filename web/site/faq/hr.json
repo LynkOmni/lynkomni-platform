@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Osoba je utvrdila da krši pravilo. Kažemo vam koje i zašto."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Tko može vidjeti moj zdravstveni karton?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ljudi koji vas liječe i svatko kome to dopustite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Što da radim u hitnom medicinskom slučaju?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nazovite lokalni broj za hitne slučajeve ili idite u najbližu bolnicu. LynkMedix ne zove umjesto vas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Daje li LynkMedix medicinske savjete?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne. To je softver. Liječi vas vaša klinika i ona je za to odgovorna."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tko odlučuje o mojem zahtjevu za osiguranje?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vaš osiguravatelj, nikad LynkMedix."
+   }
   }
  ]
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Kikillanmanta: huch’uy ruwaykunallata, mana imatapas dañaqta.",
   "ah_b": "{confirm} ñit’isqaykimanta: llamk’ayniykipi tikraykuna.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Añay. Kutichiyniyki huk kutilla yupasqa karqan.",
   "hp_why": "¿Imataq mana allinchu karqan?",
   "hp_yes": "Arí",
-  "title": "Yanapay p'anqa"
+  "title": "Yanapay p'anqa",
+  "hp_a_health_who_t": "Pitaq qhali kay qillqayta qhawayta atin?",
+  "hp_a_health_who_s": "Hampiqniykikuna, hinallataq arí nisqayki runakuna.",
+  "hp_a_health_who_b1": "Tukuy kichaqkunata qhawanki, mayk'aqpas rakiyta sayachiyta atinki. Usqhay sasachakuypiqa llamk'aqkuna usqhay tarhitaykita kichayta atinku, qamtaq yachankim.",
+  "hp_a_health_who_w": "pim qillqayta kicharqa / qhali kay willakuyniyta ama rakiychu / qillqayqa sapallaypaqchu",
+  "hp_a_health_emergency_t": "Usqhay unquypi imatam ruwasaq?",
+  "hp_a_health_emergency_s": "Llaqtaykipa usqhay yupayninman waqyay utaq aswan kaylla hampina wasiman riy. LynkMedix manam qamrayku waqyanchu.",
+  "hp_a_health_emergency_b1": "Usqhay tarhitaykiqa llamk'aqkunata utqaylla yanapaqta rikuchin: mana allin kaqkuna, hampikuna, pimanmi waqyana. Codigonta rikuchiy.",
+  "hp_a_health_emergency_w": "kunan hampiqta munani / usqhay tarhita / ambulancia",
+  "hp_a_health_advice_t": "LynkMedix hampiy yuyaychayta qunchu?",
+  "hp_a_health_advice_s": "Manam. Kayqa programa. Hampina wasiykim hampisunki, paymi chaymanta kutichin.",
+  "hp_a_health_advice_b1": "LynkAssist mana hayk'aqpas ima unquy kasqaykita ninchu, nitaq hampita akllanchu. Qhali kayniykimanta hampina wasiykita tapuy.",
+  "hp_a_health_advice_w": "yanapaq unquyniyta riqsiyta atinchu / ima hampitam upyasaq / hampiy yuyaychay",
+  "hp_a_health_claim_t": "Seguro mañakuyniymanta pitaq kamachin?",
+  "hp_a_health_claim_s": "Segurayki quqmi, manam hayk'aqpas LynkMedixchu.",
+  "hp_a_health_claim_b1": "Mana nisqa kaptinqa imaraykusqanta, pim nisqantapas qhawanki, seguro quqta watiqmanta qhawananpaq mañayta atinki. Usqhay hampiyqa manam hayk'aqpas kutichiyta suyanchu.",
+  "hp_a_health_claim_w": "mañakuyniyta mana chaskirqachu / seguro quqman quejakuy / hampiyniyta segurochu pagan",
+  "hp_a_health_offline_t": "Hampina wasi mana internetniyuq llamk'allanchu?",
+  "hp_a_health_offline_s": "Arí. Qillqakuna, hampikuna, suyana siqipas purichkanmi.",
+  "hp_a_health_offline_b1": "Internet kutimuptin tukuy apachikun. Seguro quqkunapa, huk wasikunapa kutichiynin chaykama suyan, pantallapas chayta nin.",
+  "hp_a_health_offline_w": "hampina wasi mana internetniyuq / hampina wasipi mana internet kanchu / qillqakuna chinkanqachu"
  }
 }

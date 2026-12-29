@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Nang mag-isa: maliliit na bagay lang na walang napipinsala.",
   "ah_b": "Pagkatapos mong pindutin ang {confirm}: mga pagbabago sa trabaho mo.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Salamat. Isang beses binilang ang sagot mo.",
   "hp_why": "Ano ang mali?",
   "hp_yes": "Oo",
-  "title": "Pahina ng tulong"
+  "title": "Pahina ng tulong",
+  "hp_a_health_who_t": "Sino ang makakakita ng rekord ng kalusugan ko?",
+  "hp_a_health_who_s": "Ang mga taong nag-aalaga sa iyo, at sinumang papayagan mo.",
+  "hp_a_health_who_b1": "Nakikita mo ang lahat ng nagbukas nito, at maaari mong itigil ang pagbabahagi anumang oras. Sa emergency, maaaring buksan ng mga tauhan ang iyong emergency card, at sasabihan ka.",
+  "hp_a_health_who_w": "sino ang nagbukas ng rekord ko / itigil ang pagbabahagi ng datos ng kalusugan ko / pribado ba ang rekord medikal ko",
+  "hp_a_health_emergency_t": "Ano ang gagawin ko sa medikal na emergency?",
+  "hp_a_health_emergency_s": "Tawagan ang emergency number sa inyong lugar o pumunta sa pinakamalapit na ospital. Hindi tumatawag ang LynkMedix para sa iyo.",
+  "hp_a_health_emergency_b1": "Ipinapakita ng iyong emergency card ang mabilis na makakatulong sa mga tauhan: mga allergy, gamot at kung sino ang tatawagan. Ipakita ang code nito.",
+  "hp_a_health_emergency_w": "kailangan ko ng doktor ngayon / emergency card / ambulansya",
+  "hp_a_health_advice_t": "Nagbibigay ba ng payong medikal ang LynkMedix?",
+  "hp_a_health_advice_s": "Hindi. Software ito. Ang iyong klinika ang nag-aalaga at may pananagutan dito.",
+  "hp_a_health_advice_b1": "Hindi kailanman sinasabi ng LynkAssist kung anong sakit mo at hindi ito pumipili ng gamot. Magtanong sa iyong klinika tungkol sa kalusugan mo.",
+  "hp_a_health_advice_w": "maaari ba akong suriin ng assistant / anong gamot ang iinumin ko / payong medikal",
+  "hp_a_health_claim_t": "Sino ang nagpapasya sa claim ko sa insurance?",
+  "hp_a_health_claim_s": "Ang iyong insurer, hindi kailanman ang LynkMedix.",
+  "hp_a_health_claim_b1": "Kung hindi ang sagot, makikita mo ang dahilan at kung sino ang nagpasya, at maaari mong hilingin sa insurer na tingnan itong muli. Hindi kailanman naghihintay ng sagot ang emergency na pangangalaga.",
+  "hp_a_health_claim_w": "tinanggihan ang claim ko / umapela sa insurer / sakop ba ang paggamot ko",
+  "hp_a_health_offline_t": "Tuloy ba ang klinika kahit walang internet?",
+  "hp_a_health_offline_s": "Oo. Tuloy ang mga rekord, gamot at pila.",
+  "hp_a_health_offline_b1": "Ipinapadala ang lahat kapag bumalik ang internet. Naghihintay hanggang noon ang mga sagot ng mga insurer at ibang lugar, at sinasabi ito ng screen.",
+  "hp_a_health_offline_w": "offline ang klinika / walang internet sa klinika / mawawala ba ang mga rekord"
  }
 }

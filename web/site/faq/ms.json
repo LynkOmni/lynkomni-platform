@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Seseorang mendapati iklan itu melanggar peraturan. Kami memberitahu anda yang mana dan sebabnya."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Siapa yang boleh melihat rekod kesihatan saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Orang yang merawat anda, dan sesiapa yang anda benarkan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apa yang perlu saya buat semasa kecemasan perubatan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hubungi nombor kecemasan tempat anda atau pergi ke hospital terdekat. LynkMedix tidak menghubungi bagi pihak anda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Adakah LynkMedix memberi nasihat perubatan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. Ia ialah perisian. Klinik anda memberi rawatan dan bertanggungjawab ke atasnya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Siapa yang memutuskan tuntutan insurans saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Syarikat insurans anda, bukan LynkMedix."
+   }
   }
  ]
 }

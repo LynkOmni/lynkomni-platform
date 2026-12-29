@@ -759,5 +759,20 @@
  "pf_chat_history_months": "Chat history kept (months)",
  "pf_found_report": "How people find you",
  "pv_month_total": "Monthly total",
- "pv_daily": "Daily"
+ "pv_daily": "Daily",
+ "pf_visits_per_month": "Patient visits a month",
+ "pf_extra_1000_visits_cents": "Each extra 1000 visits",
+ "pf_health_places": "Places of care",
+ "pf_health_beds": "Beds",
+ "pf_extra_10_beds_cents": "Each extra 10 beds",
+ "pf_health_devices": "Shared devices",
+ "pf_listening_minutes": "Minutes of listening a month",
+ "pf_extra_1000_listening_minutes_cents": "Each extra 1000 minutes of listening",
+ "pf_extra_1000_members_cents": "Each extra 1000 members",
+ "pf_claims_per_month": "Claims a month",
+ "pf_extra_claim_cents": "Each extra claim",
+ "pf_deeper_reports": "Deeper reports",
+ "pf_orders_per_month": "Orders a month",
+ "pf_agreed_prices": "Prices agreed with each customer",
+ "pf_own_system_connection": "Connection to your own system"
 }

@@ -85,6 +85,12 @@
    "owner",
    "status_lead",
    "engineer_on_call"
+  ],
+  "medix": [
+   "owner",
+   "health_lead",
+   "health_reviewer",
+   "safety_officer"
   ]
  },
  "report_currency": "USD",

@@ -2,6 +2,7 @@
  *  One page: how things are for the reader's country, what is happening now with each dated update and what still works, planned work,
  *  and every service A to Z with its last 90 days worked from the incidents themselves. A state is always a word, never colour alone.
  *  Words live in the page's own pack with the prefix stu_. Acts are stu:<what>:<id>. */
+import { HEALTH_DESK } from "./healthdesk.generated.js";
 import { STATUS, STATUS_SERVICES } from "./status.generated.js";
 import { stPercent, stWorks } from "./statuslive.js";
 import type { ScFigure, ScMonth } from "./scorelive.js";
@@ -25,7 +26,7 @@ export interface StuLook {
   /** Whole milliseconds, written out in the reader's language. */
   ms: (n: number) => string;
 }
-export interface StuState { account: string; open: string; asking: string; online: boolean; at: number; figures: readonly { figure: SgFigure; ms: number | null; at: number | null }[]; score?: readonly ScMonth[]; months?: boolean }
+export interface StuState { account: string; open: string; asking: string; online: boolean; at: number; figures: readonly { figure: SgFigure; ms: number | null; at: number | null }[]; score?: readonly ScMonth[]; months?: boolean; /** The parts of LynkMedix open to real patients in the reader's country (catalog/health-desk.v1.json parts); none while its rules are not confirmed. */ health?: readonly string[] }
 
 const stuChip = (L: StuLook, s: StState | "none"): string => `<span class="stu-chip stu-${s}">${L.esc(L.t(`stu_s_${s}`))}</span>`;
 const stuName = (L: StuLook, id: string): string => nameLabel(nameById(id) ?? id, L.t);
@@ -90,6 +91,12 @@ function stuScore(L: StuLook, st: StuState): string {
   const month = (m: ScMonth): string => `<article class="stu-card" data-month="${m.month}"><h3>${L.esc(L.month ? L.month(m.month) : m.month)}</h3><dl class="stu-kept">${STATUS.scorecard.measures.map((x) => `<dt>${L.esc(L.t(`stu_sc_m_${x.id}`))}</dt><dd>${L.esc(said(m.figures[x.id]))}</dd>`).join("")}<dt>${L.esc(L.t("stu_sc_working"))}</dt><dd>${L.esc(m.workingBp === null ? L.t("stu_no_share") : `${stPercent(m.workingBp)}%`)}</dd></dl></article>`;
   return `<section class="stu-sec" id="scorecard"><h2>${L.esc(L.t("stu_sc_title"))}</h2><p class="stu-note">${L.esc(L.t("stu_sc_note"))}</p>${shown.map(month).join("")}${all.length > 1 ? `<div class="stu-btns"><button type="button" data-act="stu:months" aria-expanded="${st.months === true}">${L.esc(L.t(st.months ? "stu_sc_less" : "stu_sc_more"))}</button></div>` : ""}</section>`;
 }
+const STU_HEALTH: Readonly<Record<(typeof HEALTH_DESK.parts)[number]["id"], string>> = { record: "hl_record", send_prescription: "hl_send_prescription", delivery: "hl_delivery", online_pharmacy: "hl_online_pharmacy", video: "hl_video", listening: "hl_listening", plan_calls: "hl_plan_calls", insurers: "hl_insurers", suppliers: "hl_suppliers" };
+/** LynkMedix in the reader's country: each part, open or coming. */
+function stuHealth(L: StuLook, st: StuState): string {
+  if (!st.health) return ""; const open = st.health, xs = sortedOptions(HEALTH_DESK.parts.map((p) => ({ value: p.id, label: L.t(STU_HEALTH[p.id]) })), L.lang).rest;
+  return `<section class="stu-sec" id="medix"><h2>${L.esc(L.t("stu_hl_title", { country: L.countryName }))}</h2><p class="stu-note">${L.esc(L.t("stu_hl_note"))}</p><ul class="stu-list" data-order="alpha">${xs.map((x) => `<li class="stu-row stu-mine" data-label="${L.esc(x.label)}"><span class="stu-nm"><strong>${L.esc(x.label)}</strong></span><span class="stu-chip stu-${open.includes(x.value) ? "normal" : "none"}">${L.esc(L.t(open.includes(x.value) ? "stu_hl_open" : "stu_hl_soon"))}</span></li>`).join("")}</ul></section>`;
+}
 /** The whole public page. Offline, the host hands in the last engine it received and st.online false. */
 export function statusPageHtml(S: LiveStatus, L: StuLook, st: StuState): string {
   const overall = S.overall(L.country, st.at), now = S.open(L.country, st.at), planned = S.upcoming(L.country, st.at);
@@ -105,6 +112,7 @@ export function statusPageHtml(S: LiveStatus, L: StuLook, st: StuState): string 
     ${stuMine(S, L, st)}
     <section class="stu-sec"><h2>${L.esc(L.t("stu_planned"))}</h2>${planned.length ? planned.map((p) => stuPlanned(S, L, p, st.at)).join("") : `<p class="stu-empty">${L.esc(L.t("stu_none_planned"))}</p>`}</section>
     <section class="stu-sec"><h2>${L.esc(L.t("stu_services"))}</h2><p class="stu-note">${L.esc(L.t("stu_services_note"))}</p><ul class="stu-list">${list}</ul></section>
+    ${stuHealth(L, st)}
     <section class="stu-sec"><h2>${L.esc(L.t("stu_figures"))}</h2><p class="stu-note">${L.esc(L.t("stu_figures_note"))}</p><div class="stu-card"><dl class="stu-dl">${st.figures.map((f) => `<dt>${L.esc(L.t(`stu_fig_${f.figure}`))}</dt><dd>${L.esc(f.ms === null ? L.t("stu_not_measured") : `${L.ms(f.ms)} · ${L.t("stu_checked", { time: L.time(f.at!) })}`)}</dd>`).join("")}</dl></div></section>${stuScore(L, st)}`;
 }
 

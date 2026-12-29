@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "担当者がルール違反を確認しました。どのルールか、なぜかをお伝えします。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "私の健康記録を見られるのは誰ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "あなたを診療する人と、あなたが同意した人です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "医療の緊急時はどうすればよいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "お住まいの地域の緊急番号に電話するか、最寄りの病院へ行ってください。LynkMedix が代わりに電話することはありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMedix は医療の助言をしますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いいえ。ソフトウェアです。診療はあなたの診療所が行い、責任を負います。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "保険の請求は誰が決めますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "保険会社です。LynkMedix が決めることはありません。"
+   }
   }
  ]
 }

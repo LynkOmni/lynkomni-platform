@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Затрагивает",
   "stu_all_normal": "Все сервисы работают нормально.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Меньше 5, поэтому число не показано",
   "stu_sc_none": "Сроков не было",
   "stu_sc_more": "Показать прошлые месяцы",
-  "stu_sc_less": "Показать только этот месяц"
+  "stu_sc_less": "Показать только этот месяц",
+  "hl_record": "Карты пациентов",
+  "hl_send_prescription": "Рецепты в другую аптеку",
+  "hl_delivery": "Доставка лекарств",
+  "hl_online_pharmacy": "Онлайн-аптека",
+  "hl_video": "Видеоприёмы",
+  "hl_listening": "Прослушивание приёма",
+  "hl_plan_calls": "Напоминания о лекарствах звонком",
+  "hl_insurers": "Связь со страховщиками",
+  "hl_suppliers": "Связь с поставщиками",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Раздел открывается для настоящих пациентов, только когда это разрешают правила страны.",
+  "stu_hl_open": "Открыто",
+  "stu_hl_soon": "Скоро в вашей стране."
  }
 }

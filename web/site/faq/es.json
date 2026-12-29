@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Una persona comprobó que incumplía una regla. Le decimos cuál y por qué."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Quién puede ver mi historial de salud?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Las personas que te atienden y aquellas a las que digas que sí."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué hago en una emergencia médica?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Llama al número de emergencias de tu zona o ve al hospital más cercano. LynkMedix no llama por ti."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿LynkMedix da consejos médicos?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Es un programa. Tu clínica te atiende y es responsable de ello."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Quién decide sobre mi reclamación al seguro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tu aseguradora, nunca LynkMedix."
+   }
   }
  ]
 }

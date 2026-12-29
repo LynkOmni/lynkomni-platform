@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Kurasa zote katika faili moja, kwa zana za AI",
   "dc_answer": "Jibu",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Baadhi ya sehemu hazipo, zina makosa au hazijulikani hapa. Angalia orodha ya sehemu za ruhusa hii.",
   "dc_x_wrong_method": "Kwenye anwani hii, GET husoma, POST hutengeneza na PATCH hubadilisha rekodi.",
   "dc_x_wrong_network": "Ufunguo hauruhusiwi kutoka mtandao huu. Ongeza anwani kwenye ufunguo.",
-  "dc_yes": "Ndiyo"
+  "dc_yes": "Ndiyo",
+  "dc_c_code": "Msimbo"
  }
 }

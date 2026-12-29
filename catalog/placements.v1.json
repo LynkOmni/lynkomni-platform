@@ -3921,6 +3921,112 @@
     "sitemap"
    ],
    "section": 9
+  },
+  {
+   "id": "lynkmedix_care",
+   "kind": "product",
+   "places": [
+    "app_nav",
+    "footer",
+    "help",
+    "launcher",
+    "pricing_page",
+    "product_page",
+    "search",
+    "showcase",
+    "sitemap",
+    "website_header"
+   ],
+   "section": "9C"
+  },
+  {
+   "id": "lynkmedix_cover",
+   "kind": "product",
+   "places": [
+    "app_nav",
+    "footer",
+    "help",
+    "launcher",
+    "pricing_page",
+    "product_page",
+    "search",
+    "showcase",
+    "sitemap",
+    "website_header"
+   ],
+   "section": "9C"
+  },
+  {
+   "id": "lynkmedix_supply",
+   "kind": "product",
+   "places": [
+    "app_nav",
+    "footer",
+    "help",
+    "launcher",
+    "pricing_page",
+    "product_page",
+    "search",
+    "showcase",
+    "sitemap",
+    "website_header"
+   ],
+   "section": "9C"
+  },
+  {
+   "id": "health_my_health",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "9C",
+   "what": "My health, free for everyone: my records, family records, vaccine book, medicine reminders, emergency card, share and stop sharing"
+  },
+  {
+   "id": "health_offline_clinic",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "9C",
+   "what": "A whole clinic that keeps working for days with no internet"
+  },
+  {
+   "id": "health_insurance_link",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "9C",
+   "what": "The middle link between clinics, members and insurers; the insurer decides, issues and pays"
+  },
+  {
+   "id": "health_supplier_orders",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "9C",
+   "what": "Medicine orders, batches and recalls between clinics and licensed suppliers"
+  },
+  {
+   "id": "health_public",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "9C",
+   "what": "Home visits, vaccine drives, outbreaks and ministry reports"
   }
  ]
 }

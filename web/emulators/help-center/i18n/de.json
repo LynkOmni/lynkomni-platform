@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Von sich aus: nur Kleinigkeiten, die nichts schaden.",
   "ah_b": "Nachdem Sie {confirm} gedrückt haben: Änderungen an Ihrer Arbeit.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Danke. Ihre Antwort wurde einmal gezählt.",
   "hp_why": "Was war nicht in Ordnung?",
   "hp_yes": "Ja",
-  "title": "Hilfeseite"
+  "title": "Hilfeseite",
+  "hp_a_health_who_t": "Wer kann meine Gesundheitsakte sehen?",
+  "hp_a_health_who_s": "Die Menschen, die Sie behandeln, und alle, denen Sie es erlauben.",
+  "hp_a_health_who_b1": "Sie sehen jeden, der sie geöffnet hat, und können das Teilen jederzeit beenden. Im Notfall kann das Personal Ihre Notfallkarte öffnen, und Sie erfahren davon.",
+  "hp_a_health_who_w": "wer hat meine Akte geöffnet / Gesundheitsdaten nicht mehr teilen / ist meine Krankenakte privat",
+  "hp_a_health_emergency_t": "Was tue ich bei einem medizinischen Notfall?",
+  "hp_a_health_emergency_s": "Rufen Sie die Notrufnummer Ihres Ortes an oder gehen Sie in das nächste Krankenhaus. LynkMedix ruft nicht für Sie an.",
+  "hp_a_health_emergency_b1": "Ihre Notfallkarte zeigt, was dem Personal schnell hilft: Allergien, Medikamente und wen man anruft. Zeigen Sie den Code.",
+  "hp_a_health_emergency_w": "ich brauche jetzt einen Arzt / Notfallkarte / Krankenwagen",
+  "hp_a_health_advice_t": "Gibt LynkMedix medizinischen Rat?",
+  "hp_a_health_advice_s": "Nein. Es ist Software. Ihre Klinik behandelt Sie und ist dafür verantwortlich.",
+  "hp_a_health_advice_b1": "LynkAssist sagt nie, welche Krankheit Sie haben, und wählt nie ein Medikament aus. Fragen Sie Ihre Klinik zu Ihrer Gesundheit.",
+  "hp_a_health_advice_w": "kann der Assistent eine Diagnose stellen / welches Medikament soll ich nehmen / medizinischer Rat",
+  "hp_a_health_claim_t": "Wer entscheidet über meinen Antrag bei der Versicherung?",
+  "hp_a_health_claim_s": "Ihre Versicherung, nie LynkMedix.",
+  "hp_a_health_claim_b1": "Ist die Antwort Nein, sehen Sie den Grund und wer entschieden hat, und Sie können die Versicherung um eine neue Prüfung bitten. Die Notfallversorgung wartet nie auf eine Antwort.",
+  "hp_a_health_claim_w": "mein Antrag wurde abgelehnt / Widerspruch bei der Versicherung / ist meine Behandlung gedeckt",
+  "hp_a_health_offline_t": "Arbeitet die Klinik ohne Internet weiter?",
+  "hp_a_health_offline_s": "Ja. Akten, Medikamente und die Warteschlange laufen weiter.",
+  "hp_a_health_offline_b1": "Alles wird gesendet, sobald das Internet zurück ist. Antworten von Versicherungen und anderen Einrichtungen warten bis dahin, und der Bildschirm sagt es.",
+  "hp_a_health_offline_w": "Klinik offline / kein Internet in der Klinik / gehen Akten verloren"
  }
 }

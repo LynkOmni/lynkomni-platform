@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Érinti",
   "stu_all_normal": "Minden szolgáltatás rendesen működik.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "5-nél kevesebb, ezért nem mutatunk számot",
   "stu_sc_none": "Semmi nem járt le",
   "stu_sc_more": "Korábbi hónapok megjelenítése",
-  "stu_sc_less": "Csak ez a hónap"
+  "stu_sc_less": "Csak ez a hónap",
+  "hl_record": "Betegkartonok",
+  "hl_send_prescription": "Receptek másik gyógyszertárba",
+  "hl_delivery": "Gyógyszer-kiszállítás",
+  "hl_online_pharmacy": "Online gyógyszertár",
+  "hl_video": "Videóvizitek",
+  "hl_listening": "Vizit meghallgatása",
+  "hl_plan_calls": "Gyógyszer-emlékeztető hívással",
+  "hl_insurers": "Kapcsolat a biztosítókkal",
+  "hl_suppliers": "Kapcsolat a beszállítókkal",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Egy rész csak akkor nyílik meg valódi betegeknek, ha ennek az országnak a szabályai engedik.",
+  "stu_hl_open": "Megnyitva",
+  "stu_hl_soon": "Hamarosan az Ön országában is."
  }
 }

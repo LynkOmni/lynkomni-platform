@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Закранае",
   "stu_all_normal": "Усе сэрвісы працуюць нармальна.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Менш за 5, таму лічба не паказваецца",
   "stu_sc_none": "Тэрмінаў не было",
   "stu_sc_more": "Паказаць ранейшыя месяцы",
-  "stu_sc_less": "Паказаць толькі гэты месяц"
+  "stu_sc_less": "Паказаць толькі гэты месяц",
+  "hl_record": "Карткі пацыентаў",
+  "hl_send_prescription": "Рэцэпты ў іншую аптэку",
+  "hl_delivery": "Дастаўка лекаў",
+  "hl_online_pharmacy": "Анлайн-аптэка",
+  "hl_video": "Відэапрыёмы",
+  "hl_listening": "Праслухоўванне прыёму",
+  "hl_plan_calls": "Напаміны пра лекі званком",
+  "hl_insurers": "Сувязь са страхоўшчыкамі",
+  "hl_suppliers": "Сувязь з пастаўшчыкамі",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Частка адкрываецца для сапраўдных пацыентаў, толькі калі гэта дазваляюць правілы краіны.",
+  "stu_hl_open": "Адкрыта",
+  "stu_hl_soon": "Хутка ў вашай краіне."
  }
 }

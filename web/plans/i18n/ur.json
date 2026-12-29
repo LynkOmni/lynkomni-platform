@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "اکاؤنٹنٹ کی رسائی",
   "pf_active_cards": "فعال کارڈ",
@@ -766,6 +766,21 @@
   "pv_view": "صرف دیکھنا",
   "pv_viewer": "دیکھنے والا",
   "pv_weekly": "ہفتہ وار",
-  "pv_what_matters_most": "سب سے اہم بات"
+  "pv_what_matters_most": "سب سے اہم بات",
+  "pf_visits_per_month": "ماہانہ مریضوں کے معائنے",
+  "pf_extra_1000_visits_cents": "ہر اضافی 1000 معائنے",
+  "pf_health_places": "علاج کے مقامات",
+  "pf_health_beds": "بستر",
+  "pf_extra_10_beds_cents": "ہر اضافی 10 بستر",
+  "pf_health_devices": "مشترکہ آلات",
+  "pf_listening_minutes": "ماہانہ سننے کے منٹ",
+  "pf_extra_1000_listening_minutes_cents": "سننے کے ہر اضافی 1000 منٹ",
+  "pf_extra_1000_members_cents": "ہر اضافی 1000 اراکین",
+  "pf_claims_per_month": "ماہانہ بیمہ دعوے",
+  "pf_extra_claim_cents": "ہر اضافی دعویٰ",
+  "pf_deeper_reports": "زیادہ گہری رپورٹس",
+  "pf_orders_per_month": "ماہانہ آرڈر",
+  "pf_agreed_prices": "ہر گاہک کے ساتھ طے شدہ قیمتیں",
+  "pf_own_system_connection": "آپ کے اپنے نظام سے رابطہ"
  }
 }

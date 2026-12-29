@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "影響範圍",
   "stu_all_normal": "所有服務運作正常。",
@@ -83,6 +83,19 @@
   "stu_sc_few": "少於 5 項，因此不顯示數字",
   "stu_sc_none": "沒有到期的承諾",
   "stu_sc_more": "顯示更早的月份",
-  "stu_sc_less": "只顯示本月"
+  "stu_sc_less": "只顯示本月",
+  "hl_record": "患者病歷",
+  "hl_send_prescription": "發往其他藥局的處方",
+  "hl_delivery": "藥品配送",
+  "hl_online_pharmacy": "網路藥局",
+  "hl_video": "視訊就診",
+  "hl_listening": "聆聽就診",
+  "hl_plan_calls": "電話用藥提醒",
+  "hl_insurers": "連接保險公司",
+  "hl_suppliers": "連接供應商",
+  "stu_hl_title": "LynkMedix：{country}",
+  "stu_hl_note": "只有當該國規定允許時，某部分才會向真實患者開放。",
+  "stu_hl_open": "已開放",
+  "stu_hl_soon": "即將在您的國家/地區推出。"
  }
 }

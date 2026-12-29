@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Wonke amakhasi efayeleni elilodwa, elamathuluzi e-AI",
   "dc_answer": "Impendulo",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Ezinye izinkambu azikho, zinephutha noma azaziwa lapha. Bheka uhlu lwezinkambu zale mvume.",
   "dc_x_wrong_method": "Kuleli kheli, i-GET iyafunda, i-POST iyakha, i-PATCH ishintsha irekhodi.",
   "dc_x_wrong_network": "Ukhiye awuvunyelwe kule nethiwekhi. Engeza ikheli kukhiye.",
-  "dc_yes": "Yebo"
+  "dc_yes": "Yebo",
+  "dc_c_code": "Ikhodi"
  }
 }

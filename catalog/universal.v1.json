@@ -45,7 +45,10 @@
   "lynkgate": "9",
   "lynkcheck": "7",
   "lynkmap": "7B",
-  "lynksupport": "6"
+  "lynksupport": "6",
+  "lynkmedix_care": "9C",
+  "lynkmedix_cover": "9C",
+  "lynkmedix_supply": "9C"
  },
  "home_sections_note": "The section where the family is finished; a rule not yet met is due there (or in the section being built now, if that is later). LynkAttend, LynkQueue and LynkSurvey were finished in the locked section 3B, so anything still missing for them is a section 4 leftover.",
  "bundles": [
@@ -358,9 +361,21 @@
    "what": "Every menu, drop-down and list of links is alphabetical in the reader's language (ts/src/navigation.ts menuOrder from catalog/collation.v1.json), internal and external, online and offline; only the reasons of catalog/navigation.v1.json menu_order keep a fixed order, each marked data-order=\"fixed\" with its data-why; long lists get Find, letter headings, the A to Z strip, Pinned and Recent through ts/src/menuorder.ts",
    "enforced_by": "tests/test_menu_order.py"
   },
-  {"id": "live_alerts", "what": "An alert about real life (a person, a place, a vehicle, goods or a machine) never says Error or Warning: it is a kind in catalog/alerts.v1.json, answered by the rules of core/alerts.py and ts/src/alerts.ts and drawn only by ts/src/alertcard.ts: four levels, red only for now, seen never closes it, an alert nobody answers calls the next person, public screens show no name or illness, and a silent alert leaves no sign where it was sent", "enforced_by": "tests/test_alerts.py, ts/test/alerts.test.ts"},
-  {"id": "notice", "what": "Everything that pops up, rings or asks goes through one controller (core/notice.py, ts/src/notice.ts, catalog/notice.v1.json): one at a time and danger first, nothing during a protected step except danger and security, one question a visit, private on a locked screen, taken back when no longer true, never a new cost for LynkOmni; every message answers the nine questions and every pop-up is listed", "enforced_by": "tests/test_notice.py, ts/test/notice.test.ts"},
-  {"id": "one_map", "what": "Every map on every screen of every service is the full LynkMap (one shared frame on ts/src/mapui.ts): the same streets, names, controls and five colours (Standard, Light, Dark, Satellite, Terrain, or automatic), high contrast, sunlight and less data, plus the settings that fit the service; a colour or setting chosen once holds everywhere. No plain map, grid or map of a service's own. Every place is in catalog/map-places.v1.json, and a section is not locked while a map of it is due", "enforced_by": "tests/test_map_places.py"}
+  {
+   "id": "live_alerts",
+   "what": "An alert about real life (a person, a place, a vehicle, goods or a machine) never says Error or Warning: it is a kind in catalog/alerts.v1.json, answered by the rules of core/alerts.py and ts/src/alerts.ts and drawn only by ts/src/alertcard.ts: four levels, red only for now, seen never closes it, an alert nobody answers calls the next person, public screens show no name or illness, and a silent alert leaves no sign where it was sent",
+   "enforced_by": "tests/test_alerts.py, ts/test/alerts.test.ts"
+  },
+  {
+   "id": "notice",
+   "what": "Everything that pops up, rings or asks goes through one controller (core/notice.py, ts/src/notice.ts, catalog/notice.v1.json): one at a time and danger first, nothing during a protected step except danger and security, one question a visit, private on a locked screen, taken back when no longer true, never a new cost for LynkOmni; every message answers the nine questions and every pop-up is listed",
+   "enforced_by": "tests/test_notice.py, ts/test/notice.test.ts"
+  },
+  {
+   "id": "one_map",
+   "what": "Every map on every screen of every service is the full LynkMap (one shared frame on ts/src/mapui.ts): the same streets, names, controls and five colours (Standard, Light, Dark, Satellite, Terrain, or automatic), high contrast, sunlight and less data, plus the settings that fit the service; a colour or setting chosen once holds everywhere. No plain map, grid or map of a service's own. Every place is in catalog/map-places.v1.json, and a section is not locked while a map of it is due",
+   "enforced_by": "tests/test_map_places.py"
+  }
  ],
  "not_applicable": {
   "tracking": {
@@ -400,7 +415,10 @@
    "lynkacademy": "Learning places used by children never carry ads",
    "lynkgrow": "Growth tools sell the merchant's own offers; no third-party ad places",
    "lynkbet": "Betting is never advertised and LynkBet screens never carry ads (catalog/ads.v1.json blocks gambling)",
-   "lynkcheck": "Checks and their results: no ad places; check data is never used for advertising (blueprint 117.20)"
+   "lynkcheck": "Checks and their results: no ad places; check data is never used for advertising (blueprint 117.20)",
+   "lynkmedix_care": "Health: no ad places, ever; health data is never used for advertising (owner, 24 December 2026)",
+   "lynkmedix_cover": "Health: no ad places, ever; health data is never used for advertising (owner, 24 December 2026)",
+   "lynkmedix_supply": "Health: no ad places, ever; health data is never used for advertising (owner, 24 December 2026)"
   },
   "cash": {
    "lynkacc": "Records money; it does not take it in person",
@@ -560,6 +578,15 @@
   "storefront": [
    "market",
    "orders"
+  ],
+  "lynkmedix_care": [
+   "health"
+  ],
+  "lynkmedix_cover": [
+   "health"
+  ],
+  "lynkmedix_supply": [
+   "health"
   ]
  },
  "areas_note": "Which areas of the LynkAssist register (catalog/assist.v1.json) and the message register (catalog/messages.v1.json) belong to each family. A family with no area here has its LynkAssist skills and messages due in its home section; its build adds the area here and its entries there.",

@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Una persona ha accertato che violava una regola. Le diciamo quale e perché."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Chi può vedere la mia cartella sanitaria?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Le persone che la curano e chiunque lei autorizzi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Che cosa faccio in un'emergenza medica?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chiami il numero di emergenza della sua zona o vada all'ospedale più vicino. LynkMedix non chiama al posto suo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMedix dà consigli medici?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. È un programma. La sua clinica la cura e ne è responsabile."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Chi decide sulla mia richiesta all'assicurazione?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Il suo assicuratore, mai LynkMedix."
+   }
   }
  ]
 }

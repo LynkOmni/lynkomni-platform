@@ -270,7 +270,10 @@
   "/comparisons/spreadsheets",
   "/hardware/works-with",
   "/hardware/guides",
-  "/hardware/order"
+  "/hardware/order",
+  "/health",
+  "/health/cover",
+  "/health/supply"
  ],
  "app_paths": [
   "/accounting",
@@ -662,7 +665,11 @@
   "/assistant/chat",
   "/external/assistant/chat",
   "/cards/office",
-  "/health/for-you"
+  "/health/for-you",
+  "/health",
+  "/external/health",
+  "/external/health/cover",
+  "/external/health/supply"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -790,7 +797,8 @@
   "/{username}/map",
   "/{username}/booking",
   "/{username}/homes",
-  "/{username}/school"
+  "/{username}/school",
+  "/{username}/health"
  ],
  "username_rule": {
   "format": "instagram",
@@ -941,7 +949,10 @@
    "/business/settings/passes",
    "/search-research",
    "/business/adverts",
-   "/assistant/chat"
+   "/assistant/chat",
+   "/health",
+   "/health/cover",
+   "/health/supply"
   ],
   "storefront_only": [
    "/external/academy/listings",

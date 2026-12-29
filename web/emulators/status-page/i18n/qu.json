@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Kaykunata tupan",
   "stu_all_normal": "Llapan servicios allinta llamkachkan.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "5 pisillam, chayraykum yupay mana rikuchisqachu",
   "stu_sc_none": "Manam imapas punchawninman chayarqachu",
   "stu_sc_more": "Ñawpaq killakunata rikuchiy",
-  "stu_sc_less": "Kay killallata rikuchiy"
+  "stu_sc_less": "Kay killallata rikuchiy",
+  "hl_record": "Unquqkunapa qillqankuna",
+  "hl_send_prescription": "Huk hampi qhatunaman recetakuna",
+  "hl_delivery": "Hampi apachiy",
+  "hl_online_pharmacy": "Internetpi hampi qhatuna",
+  "hl_video": "Videopi watukuykuna",
+  "hl_listening": "Watukuyta uyariy",
+  "hl_plan_calls": "Waqyaspa hampita yuyachiy",
+  "hl_insurers": "Seguro quqkunawan tinkiy",
+  "hl_suppliers": "Quqkunawan tinkiy",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Huk rakiqa chiqap unquqkunapaq kicharikun kay suyupa kamachiyninkuna arí niptinlla.",
+  "stu_hl_open": "Kichasqa",
+  "stu_hl_soon": "Pisi p'unchawmantam suyuykiman chayamunqa."
  }
 }

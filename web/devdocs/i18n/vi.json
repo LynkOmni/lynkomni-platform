@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Mọi trang trong một tệp, cho công cụ AI",
   "dc_answer": "Câu trả lời",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Một số trường bị thiếu, sai hoặc không được biết ở đây. Hãy xem danh sách trường của quyền này.",
   "dc_x_wrong_method": "Tại địa chỉ này, GET đọc, POST tạo và PATCH sửa một bản ghi.",
   "dc_x_wrong_network": "Khóa không được phép từ mạng này. Hãy thêm địa chỉ vào khóa.",
-  "dc_yes": "Có"
+  "dc_yes": "Có",
+  "dc_c_code": "Mã"
  }
 }

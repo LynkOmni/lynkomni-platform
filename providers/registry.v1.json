@@ -4854,10 +4854,10 @@
    "name": "The lawyer clears the LynkMedix names",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "The owner's locked rule (24 December 2026): no logo, domain or ad until the lawyer clears the names LynkMedix Care, Cover, Supply, Bundle, Sponsor, Enterprise and Study, and Works with LynkMedix.",
+   "why_not_now": "Changed by the owner on 29 December 2026: building LynkMedix (its plans, staff side, help and status by country) does not wait for the lawyer. The check of the names LynkMedix Care, Cover, Supply, Bundle, Sponsor, Enterprise and Study, and Works with LynkMedix, stays before a domain is bought or an ad is shown.",
    "placeholders": [],
-   "done_when": "The lawyer's written yes for each name is kept; then the product mark and picture are made, the billing families join the registers and the product page may be built.",
-   "blocks_note": "LynkMedix's product mark, picture, billing families, product page, domain and ads"
+   "done_when": "The lawyer's written yes for each name is kept; then a domain may be bought and ads may be shown.",
+   "blocks_note": "LynkMedix's domain and ads"
   },
   {
    "id": "medix_first_patient",

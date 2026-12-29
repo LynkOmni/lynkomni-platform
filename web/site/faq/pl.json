@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Człowiek stwierdził, że łamie zasadę. Mówimy, którą i dlaczego."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Kto może zobaczyć moją dokumentację zdrowotną?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Osoby, które cię leczą, i każdy, komu na to pozwolisz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Co robić w nagłym wypadku medycznym?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zadzwoń pod lokalny numer alarmowy albo jedź do najbliższego szpitala. LynkMedix nie dzwoni za ciebie."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy LynkMedix udziela porad medycznych?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie. To oprogramowanie. Leczy cię twoja przychodnia i ona za to odpowiada."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kto decyduje o moim zgłoszeniu do ubezpieczenia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Twój ubezpieczyciel, nigdy LynkMedix."
+   }
   }
  ]
 }

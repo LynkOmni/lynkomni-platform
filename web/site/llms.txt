@@ -65,6 +65,9 @@ Facts to quote: https://lynkomni.com/about/facts
 - [Picture Guides](https://lynkomni.com/hardware/guides)
 - [Order Hardware](https://lynkomni.com/hardware/order)
 - [Hardware that works with LynkOmni](https://lynkomni.com/hardware/works-with)
+- [LynkMedix Care: Health](https://lynkomni.com/health)
+- [LynkMedix Cover: Health](https://lynkomni.com/health/cover)
+- [LynkMedix Supply: Health](https://lynkomni.com/health/supply)
 - [How LynkOmni works](https://lynkomni.com/how-it-works)
 - [LynkHR: Staff management](https://lynkomni.com/hr)
 - [LynkOmni for Your Kind of Business](https://lynkomni.com/industries)
@@ -193,6 +196,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - LynkLetter (Newsletter): Product updates, tips and LynkOmni news by email, only when you ask.
 - LynkMap (Maps & directions): Find places, get directions and draw delivery areas, also without internet.
 - LynkMarket (Marketplace): Find and buy from every Storefront: shops, sellers and suppliers in one place.
+- LynkMedix (Health): Patient records for clinics, pharmacies, laboratories and hospitals.
 - LynkMesh (Offline relay): Passes sales between nearby devices when there is no internet.
 - LynkMobile (Phone)
 - LynkMotion (Everyday tracking): Follow deliveries, trips and your own things day to day.

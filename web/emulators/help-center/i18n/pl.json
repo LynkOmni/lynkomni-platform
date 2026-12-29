@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Sam: tylko drobne rzeczy, które niczemu nie szkodzą.",
   "ah_b": "Po naciśnięciu {confirm}: zmiany w Twojej pracy.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Dziękujemy. Twoja odpowiedź została policzona raz.",
   "hp_why": "Co było nie tak?",
   "hp_yes": "Tak",
-  "title": "Strona pomocy"
+  "title": "Strona pomocy",
+  "hp_a_health_who_t": "Kto może zobaczyć moją dokumentację zdrowotną?",
+  "hp_a_health_who_s": "Osoby, które cię leczą, i każdy, komu na to pozwolisz.",
+  "hp_a_health_who_b1": "Widzisz każdego, kto ją otworzył, i w każdej chwili możesz przestać ją udostępniać. W nagłym wypadku personel może otworzyć twoją kartę ratunkową, a ty się o tym dowiesz.",
+  "hp_a_health_who_w": "kto otworzył moją dokumentację / przestań udostępniać moje dane zdrowotne / czy moja dokumentacja jest prywatna",
+  "hp_a_health_emergency_t": "Co robić w nagłym wypadku medycznym?",
+  "hp_a_health_emergency_s": "Zadzwoń pod lokalny numer alarmowy albo jedź do najbliższego szpitala. LynkMedix nie dzwoni za ciebie.",
+  "hp_a_health_emergency_b1": "Twoja karta ratunkowa pokazuje to, co szybko pomaga personelowi: alergie, leki i do kogo dzwonić. Pokaż jej kod.",
+  "hp_a_health_emergency_w": "potrzebuję teraz lekarza / karta ratunkowa / karetka",
+  "hp_a_health_advice_t": "Czy LynkMedix udziela porad medycznych?",
+  "hp_a_health_advice_s": "Nie. To oprogramowanie. Leczy cię twoja przychodnia i ona za to odpowiada.",
+  "hp_a_health_advice_b1": "LynkAssist nigdy nie mówi, na co chorujesz, i nigdy nie wybiera leku. O zdrowie zapytaj w swojej przychodni.",
+  "hp_a_health_advice_w": "czy asystent może mnie zdiagnozować / jaki lek wziąć / porada medyczna",
+  "hp_a_health_claim_t": "Kto decyduje o moim zgłoszeniu do ubezpieczenia?",
+  "hp_a_health_claim_s": "Twój ubezpieczyciel, nigdy LynkMedix.",
+  "hp_a_health_claim_b1": "Jeśli odpowiedź brzmi nie, widzisz powód i kto zdecydował, i możesz poprosić ubezpieczyciela o ponowne sprawdzenie. Pomoc w nagłych wypadkach nigdy nie czeka na odpowiedź.",
+  "hp_a_health_claim_w": "moje zgłoszenie odrzucono / odwołanie do ubezpieczyciela / czy moje leczenie jest objęte ubezpieczeniem",
+  "hp_a_health_offline_t": "Czy przychodnia działa bez internetu?",
+  "hp_a_health_offline_s": "Tak. Dokumentacja, leki i kolejka działają dalej.",
+  "hp_a_health_offline_b1": "Wszystko zostaje wysłane, gdy internet wróci. Odpowiedzi ubezpieczycieli i innych placówek czekają do tego czasu, a ekran o tym mówi.",
+  "hp_a_health_offline_w": "przychodnia offline / brak internetu w przychodni / czy dokumentacja przepadnie"
  }
 }

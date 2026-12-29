@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Acceso para el contador",
   "pf_active_cards": "Tarjetas activas",
@@ -766,6 +766,21 @@
   "pv_view": "Solo ver",
   "pv_viewer": "Lector",
   "pv_weekly": "Semanal",
-  "pv_what_matters_most": "Lo que más importa"
+  "pv_what_matters_most": "Lo que más importa",
+  "pf_visits_per_month": "Visitas de pacientes al mes",
+  "pf_extra_1000_visits_cents": "Cada 1000 visitas de más",
+  "pf_health_places": "Centros de atención",
+  "pf_health_beds": "Camas",
+  "pf_extra_10_beds_cents": "Cada 10 camas de más",
+  "pf_health_devices": "Dispositivos compartidos",
+  "pf_listening_minutes": "Minutos de escucha al mes",
+  "pf_extra_1000_listening_minutes_cents": "Cada 1000 minutos de escucha de más",
+  "pf_extra_1000_members_cents": "Cada 1000 miembros de más",
+  "pf_claims_per_month": "Reclamaciones al mes",
+  "pf_extra_claim_cents": "Cada reclamación de más",
+  "pf_deeper_reports": "Informes más detallados",
+  "pf_orders_per_month": "Pedidos al mes",
+  "pf_agreed_prices": "Precios acordados con cada cliente",
+  "pf_own_system_connection": "Conexión con tu propio sistema"
  }
 }

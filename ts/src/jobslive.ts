@@ -1,6 +1,7 @@
 /** LynkJobs, the hiring side (build section 8B; blueprint 69.8; rules in catalog/jobs.v1.json): jobs, applications, interviews, scores,
  *  offers, answers and figures. It works on its own: LynkHR, LynkFiles, LynkSafety and the licensed partners are doors handed in.
  *  A named person decides every step; nothing here refuses, ranks or hires anybody by itself. Whole minor units and whole days only. */
+import { ciContact } from "./contactin.js";
 import { JOBS } from "./jobs.generated.js";
 
 const JR = JOBS;
@@ -45,14 +46,7 @@ export const jbIsIn = (l: readonly string[], x: string): boolean => l.includes(x
 const jbIn = jbIsIn;
 /** Skills are compared without capitals, accents or double spaces; what a person typed stays as typed. */
 export const jbKey = (s: string): string => s.normalize("NFKD").replace(/\p{M}+/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
-/** A phone number, an email or a web address inside the words of a job; the same in every language and in every script's digits. */
-export function jbContact(text: string): "phone" | "email" | "address" | null {
-  if (/[^\s@]@[^\s@]+/u.test(text)) return "email";
-  const t = text.replace(/\b(asp|vb|ado)\.net\b/giu, "");
-  if (/(https?:|www\.)/i.test(t) || /[\p{L}\d-]\.(com|net|org|info|io|app|link|site|online|xyz|me|biz)(?![\p{L}\d.])/iu.test(t) || /[\p{L}\d-]\.[a-z]{2,}\/\S/iu.test(t)) return "address";
-  for (const m of text.matchAll(/\p{Nd}[\p{Nd}\s().+\-]{6,}\p{Nd}/gu)) if ((m[0].match(/\p{Nd}/gu) ?? []).length >= 9 && (text[m.index - 1] === "+" || !/^(\p{Nd}{1,3}([.,]\p{Nd}{3})+|\p{Nd}{1,2}([\s]\p{Nd}{3}){1,3})$/u.test(m[0]))) return "phone";
-  return null;
-}
+export const jbContact = ciContact;
 /** Half of the numbers are below it; between two middle ones, the lower half-way rounded half up. */
 export function jbMiddle(l: readonly number[]): number | null { if (!l.length) return null; const s = [...l].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m]! : Math.floor((s[m - 1]! + s[m]! + 1) / 2); }
 

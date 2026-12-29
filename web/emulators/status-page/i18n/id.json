@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Memengaruhi",
   "stu_all_normal": "Semua layanan berjalan normal.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Kurang dari 5, jadi angka tidak ditampilkan",
   "stu_sc_none": "Tidak ada yang jatuh tempo",
   "stu_sc_more": "Tampilkan bulan sebelumnya",
-  "stu_sc_less": "Tampilkan bulan ini saja"
+  "stu_sc_less": "Tampilkan bulan ini saja",
+  "hl_record": "Rekam medis pasien",
+  "hl_send_prescription": "Resep ke apotek lain",
+  "hl_delivery": "Pengantaran obat",
+  "hl_online_pharmacy": "Apotek daring",
+  "hl_video": "Kunjungan video",
+  "hl_listening": "Mendengarkan kunjungan",
+  "hl_plan_calls": "Pengingat obat lewat telepon",
+  "hl_insurers": "Hubungan dengan perusahaan asuransi",
+  "hl_suppliers": "Hubungan dengan pemasok",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Sebuah bagian dibuka untuk pasien nyata hanya bila aturan negara ini mengizinkannya.",
+  "stu_hl_open": "Terbuka",
+  "stu_hl_soon": "Segera hadir di negara Anda."
  }
 }

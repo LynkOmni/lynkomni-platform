@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Llapan p’anqakuna huk archivollapi, AI llamk’anakunapaq",
   "dc_answer": "Kutichiy",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Wakin kitikuna mana kanchu, pantasqa utaq kaypi mana riqsisqachu. Kay saqillaypa kitinkunata qhaway.",
   "dc_x_wrong_method": "Kay direccionpi GET ñawinchan, POST ruran, PATCHtaq huk qillqasqata tikran.",
   "dc_x_wrong_network": "Llaveqa manan kay redmanta saqisqachu. Direccionta llaveman yapay.",
-  "dc_yes": "Arí"
+  "dc_yes": "Arí",
+  "dc_c_code": "Código"
  }
 }

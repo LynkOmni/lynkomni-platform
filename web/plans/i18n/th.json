@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "สิทธิ์เข้าถึงของนักบัญชี",
   "pf_active_cards": "บัตรที่ใช้งานอยู่",
@@ -766,6 +766,21 @@
   "pv_view": "ดูอย่างเดียว",
   "pv_viewer": "ผู้ดู",
   "pv_weekly": "รายสัปดาห์",
-  "pv_what_matters_most": "สิ่งที่สำคัญที่สุด"
+  "pv_what_matters_most": "สิ่งที่สำคัญที่สุด",
+  "pf_visits_per_month": "จำนวนครั้งที่ผู้ป่วยมาตรวจต่อเดือน",
+  "pf_extra_1000_visits_cents": "ทุกการตรวจเพิ่ม 1000 ครั้ง",
+  "pf_health_places": "สถานที่ดูแลรักษา",
+  "pf_health_beds": "เตียง",
+  "pf_extra_10_beds_cents": "ทุกเตียงเพิ่ม 10 เตียง",
+  "pf_health_devices": "อุปกรณ์ที่ใช้ร่วมกัน",
+  "pf_listening_minutes": "นาทีการฟังต่อเดือน",
+  "pf_extra_1000_listening_minutes_cents": "ทุกการฟังเพิ่ม 1000 นาที",
+  "pf_extra_1000_members_cents": "ทุกสมาชิกเพิ่ม 1000 คน",
+  "pf_claims_per_month": "การเรียกร้องประกันต่อเดือน",
+  "pf_extra_claim_cents": "ทุกการเรียกร้องที่เพิ่ม",
+  "pf_deeper_reports": "รายงานเชิงลึก",
+  "pf_orders_per_month": "คำสั่งซื้อต่อเดือน",
+  "pf_agreed_prices": "ราคาที่ตกลงกับลูกค้าแต่ละราย",
+  "pf_own_system_connection": "การเชื่อมต่อกับระบบของคุณเอง"
  }
 }

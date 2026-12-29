@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Uit zichzelf: alleen kleine dingen die niets schaden.",
   "ah_b": "Nadat u op {confirm} drukt: wijzigingen in uw werk.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Bedankt. Uw antwoord is één keer geteld.",
   "hp_why": "Wat was er mis?",
   "hp_yes": "Ja",
-  "title": "Hulppagina"
+  "title": "Hulppagina",
+  "hp_a_health_who_t": "Wie kan mijn gezondheidsdossier zien?",
+  "hp_a_health_who_s": "De mensen die u behandelen en iedereen aan wie u toestemming geeft.",
+  "hp_a_health_who_b1": "U ziet iedereen die het heeft geopend en u kunt het delen op elk moment stoppen. In een noodgeval kan het personeel uw noodkaart openen, en u krijgt daar bericht van.",
+  "hp_a_health_who_w": "wie heeft mijn dossier geopend / stoppen met delen van mijn gezondheidsgegevens / is mijn medisch dossier privé",
+  "hp_a_health_emergency_t": "Wat doe ik bij een medisch noodgeval?",
+  "hp_a_health_emergency_s": "Bel het plaatselijke noodnummer of ga naar het dichtstbijzijnde ziekenhuis. LynkMedix belt niet voor u.",
+  "hp_a_health_emergency_b1": "Uw noodkaart toont wat het personeel snel helpt: allergieën, medicijnen en wie er gebeld moet worden. Laat de code zien.",
+  "hp_a_health_emergency_w": "ik heb nu een arts nodig / noodkaart / ambulance",
+  "hp_a_health_advice_t": "Geeft LynkMedix medisch advies?",
+  "hp_a_health_advice_s": "Nee. Het is software. Uw kliniek geeft de zorg en is er verantwoordelijk voor.",
+  "hp_a_health_advice_b1": "LynkAssist zegt nooit welke ziekte u hebt en kiest nooit een medicijn. Vraag uw kliniek naar uw gezondheid.",
+  "hp_a_health_advice_w": "kan de assistent een diagnose stellen / welk medicijn moet ik nemen / medisch advies",
+  "hp_a_health_claim_t": "Wie beslist over mijn verzekeringsclaim?",
+  "hp_a_health_claim_s": "Uw verzekeraar, nooit LynkMedix.",
+  "hp_a_health_claim_b1": "Is het antwoord nee, dan ziet u de reden en wie heeft beslist, en kunt u de verzekeraar vragen opnieuw te kijken. Spoedzorg wacht nooit op een antwoord.",
+  "hp_a_health_claim_w": "mijn claim is afgewezen / bezwaar bij mijn verzekeraar / wordt mijn behandeling vergoed",
+  "hp_a_health_offline_t": "Werkt de kliniek door zonder internet?",
+  "hp_a_health_offline_s": "Ja. Dossiers, medicijnen en de wachtrij gaan door.",
+  "hp_a_health_offline_b1": "Alles wordt verstuurd zodra er weer internet is. Antwoorden van verzekeraars en andere instellingen wachten tot dan, en het scherm zegt dat.",
+  "hp_a_health_offline_w": "kliniek offline / geen internet in de kliniek / raken dossiers kwijt"
  }
 }

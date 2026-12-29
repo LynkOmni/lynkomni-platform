@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Ya shafi",
   "stu_all_normal": "Dukkan ayyuka suna aiki yadda ya kamata.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Ƙasa da 5, don haka ba a nuna adadi",
   "stu_sc_none": "Babu abin da lokacinsa ya yi",
   "stu_sc_more": "Nuna watannin baya",
-  "stu_sc_less": "Nuna wannan watan kawai"
+  "stu_sc_less": "Nuna wannan watan kawai",
+  "hl_record": "Bayanan marasa lafiya",
+  "hl_send_prescription": "Takardun magani zuwa wani kantin magani",
+  "hl_delivery": "Kai magunguna",
+  "hl_online_pharmacy": "Kantin magani na intanet",
+  "hl_video": "Ziyara ta bidiyo",
+  "hl_listening": "Sauraron ziyara",
+  "hl_plan_calls": "Tunatarwar magani ta kira",
+  "hl_insurers": "Haɗi da masu inshora",
+  "hl_suppliers": "Haɗi da masu kaya",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Sashe yana buɗewa ga marasa lafiya na gaske ne kawai idan dokokin ƙasar nan sun yarda.",
+  "stu_hl_open": "A buɗe",
+  "stu_hl_soon": "Yana zuwa ƙasarku nan ba da daɗewa ba."
  }
 }

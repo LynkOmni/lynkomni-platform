@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Alle sidene i én fil, for KI-verktøy",
   "dc_answer": "Svar",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Noen felt mangler, er feil eller er ukjente her. Se listen over felt for denne tillatelsen.",
   "dc_x_wrong_method": "På denne adressen leser GET, oppretter POST og endrer PATCH en post.",
   "dc_x_wrong_network": "Nøkkelen er ikke tillatt fra dette nettverket. Legg adressen til nøkkelen.",
-  "dc_yes": "Ja"
+  "dc_yes": "Ja",
+  "dc_c_code": "Kode"
  }
 }

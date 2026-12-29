@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Wani mutum ya gano ya karya doka. Muna gaya maka wacce da dalili."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Wa zai iya ganin bayanan lafiyata?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mutanen da ke kula da kai, da duk wanda ka yarda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Me zan yi a lokacin gaggawar lafiya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kira lambar gaggawa ta yankinku ko je asibiti mafi kusa. LynkMedix ba ya kira a madadinka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Shin LynkMedix yana ba da shawarar likita?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Babu. Manhaja ce. Asibitinka ne ke ba da kulawa kuma shi ke da alhakinta."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wa ke yanke hukunci kan buƙatar inshorata?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kamfanin inshorarka, ba LynkMedix ba ko kaɗan."
+   }
   }
  ]
 }

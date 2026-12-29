@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Засяга",
   "stu_all_normal": "Всички услуги работят нормално.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "По-малко от 5, затова не се показва число",
   "stu_sc_none": "Нямаше нищо със срок",
   "stu_sc_more": "Покажи по-ранни месеци",
-  "stu_sc_less": "Покажи само този месец"
+  "stu_sc_less": "Покажи само този месец",
+  "hl_record": "Досиета на пациенти",
+  "hl_send_prescription": "Рецепти до друга аптека",
+  "hl_delivery": "Доставка на лекарства",
+  "hl_online_pharmacy": "Онлайн аптека",
+  "hl_video": "Видеопрегледи",
+  "hl_listening": "Слушане на преглед",
+  "hl_plan_calls": "Напомняния за лекарства с обаждане",
+  "hl_insurers": "Връзка със застрахователи",
+  "hl_suppliers": "Връзка с доставчици",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Част се отваря за истински пациенти само когато правилата на тази страна го позволяват.",
+  "stu_hl_open": "Отворено",
+  "stu_hl_soon": "Скоро и във вашата държава."
  }
 }

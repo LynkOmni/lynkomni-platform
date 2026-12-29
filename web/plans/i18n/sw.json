@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Ufikiaji wa mhasibu",
   "pf_active_cards": "Kadi zinazotumika",
@@ -766,6 +766,21 @@
   "pv_view": "Kutazama tu",
   "pv_viewer": "Mtazamaji",
   "pv_weekly": "Kila wiki",
-  "pv_what_matters_most": "Kinachojalisha zaidi"
+  "pv_what_matters_most": "Kinachojalisha zaidi",
+  "pf_visits_per_month": "Ziara za wagonjwa kwa mwezi",
+  "pf_extra_1000_visits_cents": "Kila ziara 1000 za ziada",
+  "pf_health_places": "Vituo vya huduma",
+  "pf_health_beds": "Vitanda",
+  "pf_extra_10_beds_cents": "Kila vitanda 10 vya ziada",
+  "pf_health_devices": "Vifaa vya pamoja",
+  "pf_listening_minutes": "Dakika za kusikiliza kwa mwezi",
+  "pf_extra_1000_listening_minutes_cents": "Kila dakika 1000 za ziada za kusikiliza",
+  "pf_extra_1000_members_cents": "Kila wanachama 1000 wa ziada",
+  "pf_claims_per_month": "Madai ya bima kwa mwezi",
+  "pf_extra_claim_cents": "Kila dai la ziada",
+  "pf_deeper_reports": "Ripoti za kina",
+  "pf_orders_per_month": "Oda kwa mwezi",
+  "pf_agreed_prices": "Bei mlizokubaliana na kila mteja",
+  "pf_own_system_connection": "Muunganisho na mfumo wako mwenyewe"
  }
 }

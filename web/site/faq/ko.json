@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "담당자가 규칙 위반을 확인했습니다. 어떤 규칙인지, 왜인지 알려 드립니다."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "내 건강 기록을 누가 볼 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "나를 진료하는 사람과 내가 동의한 사람입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "응급 상황에서는 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "지역 응급 번호로 전화하거나 가장 가까운 병원으로 가세요. LynkMedix가 대신 전화하지 않습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMedix가 의료 조언을 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. 소프트웨어입니다. 진료는 병원이 하고 책임도 병원이 집니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "내 보험 청구는 누가 결정하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "보험사가 결정하며, LynkMedix는 결정하지 않습니다."
+   }
   }
  ]
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Påverkar",
   "stu_all_normal": "Alla tjänster fungerar normalt.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Färre än 5, så ingen siffra visas",
   "stu_sc_none": "Inget förföll",
   "stu_sc_more": "Visa tidigare månader",
-  "stu_sc_less": "Visa bara den här månaden"
+  "stu_sc_less": "Visa bara den här månaden",
+  "hl_record": "Patientjournaler",
+  "hl_send_prescription": "Recept till ett annat apotek",
+  "hl_delivery": "Leverans av läkemedel",
+  "hl_online_pharmacy": "Nätapotek",
+  "hl_video": "Videobesök",
+  "hl_listening": "Lyssna på ett besök",
+  "hl_plan_calls": "Läkemedelspåminnelser via samtal",
+  "hl_insurers": "Koppling till försäkringsbolag",
+  "hl_suppliers": "Koppling till leverantörer",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "En del öppnas för riktiga patienter först när landets regler tillåter det.",
+  "stu_hl_open": "Öppen",
+  "stu_hl_soon": "Kommer snart till ditt land."
  }
 }

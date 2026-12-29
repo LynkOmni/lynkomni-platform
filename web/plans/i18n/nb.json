@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Tilgang for regnskapsfører",
   "pf_active_cards": "Aktive kort",
@@ -766,6 +766,21 @@
   "pv_view": "Bare visning",
   "pv_viewer": "Leser",
   "pv_weekly": "Ukentlig",
-  "pv_what_matters_most": "Det som betyr mest"
+  "pv_what_matters_most": "Det som betyr mest",
+  "pf_visits_per_month": "Pasientbesøk i måneden",
+  "pf_extra_1000_visits_cents": "Hvert ekstra 1000 besøk",
+  "pf_health_places": "Behandlingssteder",
+  "pf_health_beds": "Senger",
+  "pf_extra_10_beds_cents": "Hver ekstra 10 senger",
+  "pf_health_devices": "Delte enheter",
+  "pf_listening_minutes": "Minutter med lytting i måneden",
+  "pf_extra_1000_listening_minutes_cents": "Hvert ekstra 1000 minutter med lytting",
+  "pf_extra_1000_members_cents": "Hvert ekstra 1000 medlemmer",
+  "pf_claims_per_month": "Forsikringskrav i måneden",
+  "pf_extra_claim_cents": "Hvert ekstra krav",
+  "pf_deeper_reports": "Grundigere rapporter",
+  "pf_orders_per_month": "Bestillinger i måneden",
+  "pf_agreed_prices": "Priser avtalt med hver kunde",
+  "pf_own_system_connection": "Tilkobling til ditt eget system"
  }
 }

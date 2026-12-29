@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Ubwayo: utuntu duto gusa tutagira icyo twangiza.",
   "ah_b": "Nyuma yo gukanda {confirm}: impinduka mu kazi kawe.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Murakoze. Igisubizo cyawe cyabazwe rimwe.",
   "hp_why": "Ni iki kitari kimeze neza?",
   "hp_yes": "Yego",
-  "title": "Urupapuro rw'ubufasha"
+  "title": "Urupapuro rw'ubufasha",
+  "hp_a_health_who_t": "Ni nde ushobora kubona dosiye yanjye y'ubuzima?",
+  "hp_a_health_who_s": "Abakwitaho, n'uwo wemereye wese.",
+  "hp_a_health_who_b1": "Ubona buri wese wayifunguye, kandi ushobora guhagarika kuyisangiza igihe cyose. Mu gihe cy'ibyihutirwa, abakozi bashobora gufungura ikarita yawe y'ibyihutirwa, kandi urabimenyeshwa.",
+  "hp_a_health_who_w": "ni nde wafunguye dosiye yanjye / guhagarika gusangiza amakuru yanjye y'ubuzima / dosiye yanjye ni ibanga",
+  "hp_a_health_emergency_t": "Nakora iki mu gihe cy'uburwayi bwihutirwa?",
+  "hp_a_health_emergency_s": "Hamagara nimero y'ubutabazi y'aho uri cyangwa ujye ku bitaro bikwegereye. LynkMedix ntiguhamagarira.",
+  "hp_a_health_emergency_b1": "Ikarita yawe y'ibyihutirwa yerekana ibifasha abakozi vuba: ibyo umubiri utihanganira, imiti n'uwo bahamagara. Erekana kode yayo.",
+  "hp_a_health_emergency_w": "nkeneye muganga nonaha / ikarita y'ibyihutirwa / imbangukiragutabara",
+  "hp_a_health_advice_t": "Ese LynkMedix itanga inama z'ubuvuzi?",
+  "hp_a_health_advice_s": "Oya. Ni porogaramu. Ivuriro ryawe ni ryo rikuvura kandi ni ryo ribibazwa.",
+  "hp_a_health_advice_b1": "LynkAssist ntijya ivuga indwara urwaye kandi ntihitamo umuti. Baza ivuriro ryawe iby'ubuzima bwawe.",
+  "hp_a_health_advice_w": "umufasha yansuzuma indwara / nafata uwuhe muti / inama za muganga",
+  "hp_a_health_claim_t": "Ni nde ufata icyemezo ku busabe bwanjye bw'ubwishingizi?",
+  "hp_a_health_claim_s": "Umwishingizi wawe, si LynkMedix.",
+  "hp_a_health_claim_b1": "Iyo igisubizo ari oya, ubona impamvu n'uwafashe icyemezo, kandi ushobora gusaba umwishingizi kongera kureba. Ubuvuzi bwihutirwa ntibujya butegereza igisubizo.",
+  "hp_a_health_claim_w": "ubusabe bwanjye bwanzwe / kujurira ku mwishingizi / ese ubuvuzi bwanjye burishingiwe",
+  "hp_a_health_offline_t": "Ese ivuriro rikomeza gukora nta interineti?",
+  "hp_a_health_offline_s": "Yego. Dosiye, imiti n'umurongo birakomeza.",
+  "hp_a_health_offline_b1": "Byose byoherezwa iyo interineti igarutse. Ibisubizo by'abishingizi n'ahandi bitegereza kugeza ubwo, kandi ecran irabivuga.",
+  "hp_a_health_offline_w": "ivuriro ridafite interineti / nta interineti ku ivuriro / ese dosiye zizatakara"
  }
 }

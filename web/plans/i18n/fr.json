@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Accès pour le comptable",
   "pf_active_cards": "Cartes actives",
@@ -766,6 +766,21 @@
   "pv_view": "Consultation seule",
   "pv_viewer": "Lecteur",
   "pv_weekly": "Hebdomadaire",
-  "pv_what_matters_most": "Ce qui compte le plus"
+  "pv_what_matters_most": "Ce qui compte le plus",
+  "pf_visits_per_month": "Visites de patients par mois",
+  "pf_extra_1000_visits_cents": "Chaque tranche de 1000 visites en plus",
+  "pf_health_places": "Lieux de soins",
+  "pf_health_beds": "Lits",
+  "pf_extra_10_beds_cents": "Chaque tranche de 10 lits en plus",
+  "pf_health_devices": "Appareils partagés",
+  "pf_listening_minutes": "Minutes d'écoute par mois",
+  "pf_extra_1000_listening_minutes_cents": "Chaque tranche de 1000 minutes d'écoute en plus",
+  "pf_extra_1000_members_cents": "Chaque tranche de 1000 membres en plus",
+  "pf_claims_per_month": "Demandes de remboursement par mois",
+  "pf_extra_claim_cents": "Chaque demande en plus",
+  "pf_deeper_reports": "Rapports approfondis",
+  "pf_orders_per_month": "Commandes par mois",
+  "pf_agreed_prices": "Prix convenus avec chaque client",
+  "pf_own_system_connection": "Lien avec votre propre système"
  }
 }

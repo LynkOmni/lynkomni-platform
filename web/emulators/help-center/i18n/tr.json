@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Kendi başına: yalnızca hiçbir şeye zarar vermeyen küçük işler.",
   "ah_b": "{confirm} düğmesine bastıktan sonra: işinizdeki değişiklikler.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Teşekkürler. Yanıtınız bir kez sayıldı.",
   "hp_why": "Sorun neydi?",
   "hp_yes": "Evet",
-  "title": "Yardım sayfası"
+  "title": "Yardım sayfası",
+  "hp_a_health_who_t": "Sağlık kaydımı kim görebilir?",
+  "hp_a_health_who_s": "Size bakan kişiler ve izin verdiğiniz herkes.",
+  "hp_a_health_who_b1": "Onu açan herkesi görürsünüz ve paylaşmayı istediğiniz an durdurabilirsiniz. Acil durumda çalışanlar acil durum kartınızı açabilir ve size haber verilir.",
+  "hp_a_health_who_w": "kaydımı kim açtı / sağlık verilerimi paylaşmayı durdur / sağlık kaydım gizli mi",
+  "hp_a_health_emergency_t": "Acil bir sağlık durumunda ne yapmalıyım?",
+  "hp_a_health_emergency_s": "Bölgenizdeki acil numarayı arayın ya da en yakın hastaneye gidin. LynkMedix sizin yerinize aramaz.",
+  "hp_a_health_emergency_b1": "Acil durum kartınız çalışanlara hızla yardımcı olanı gösterir: alerjiler, ilaçlar ve kimin aranacağı. Kodunu gösterin.",
+  "hp_a_health_emergency_w": "hemen doktora ihtiyacım var / acil durum kartı / ambulans",
+  "hp_a_health_advice_t": "LynkMedix tıbbi öneri verir mi?",
+  "hp_a_health_advice_s": "Hayır. Bu bir yazılımdır. Bakımı kliniğiniz verir ve ondan sorumludur.",
+  "hp_a_health_advice_b1": "LynkAssist hangi hastalığınız olduğunu asla söylemez ve asla ilaç seçmez. Sağlığınızı kliniğinize sorun.",
+  "hp_a_health_advice_w": "asistan bana teşhis koyabilir mi / hangi ilacı almalıyım / tıbbi öneri",
+  "hp_a_health_claim_t": "Sigorta talebime kim karar verir?",
+  "hp_a_health_claim_s": "Sigorta şirketiniz, asla LynkMedix değil.",
+  "hp_a_health_claim_b1": "Yanıt hayır ise nedenini ve kimin karar verdiğini görürsünüz ve sigorta şirketinden yeniden bakmasını isteyebilirsiniz. Acil bakım asla yanıt beklemez.",
+  "hp_a_health_claim_w": "talebim reddedildi / sigorta şirketine itiraz / tedavim karşılanıyor mu",
+  "hp_a_health_offline_t": "Klinik internet olmadan çalışmaya devam eder mi?",
+  "hp_a_health_offline_s": "Evet. Kayıtlar, ilaçlar ve bekleme sırası sürer.",
+  "hp_a_health_offline_b1": "İnternet gelince her şey gönderilir. Sigorta şirketlerinin ve başka yerlerin yanıtları o zamana kadar bekler ve ekran bunu söyler.",
+  "hp_a_health_offline_w": "klinik çevrimdışı / klinikte internet yok / kayıtlar kaybolur mu"
  }
 }

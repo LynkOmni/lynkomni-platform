@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Tự làm: chỉ những việc nhỏ không gây hại gì.",
   "ah_b": "Sau khi bạn nhấn {confirm}: các thay đổi trong công việc của bạn.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Cảm ơn bạn. Câu trả lời của bạn đã được tính một lần.",
   "hp_why": "Điều gì chưa ổn?",
   "hp_yes": "Có",
-  "title": "Trang trợ giúp"
+  "title": "Trang trợ giúp",
+  "hp_a_health_who_t": "Ai có thể xem hồ sơ sức khỏe của tôi?",
+  "hp_a_health_who_s": "Những người chăm sóc bạn và bất kỳ ai bạn đồng ý.",
+  "hp_a_health_who_b1": "Bạn thấy mọi người đã mở hồ sơ và có thể ngừng chia sẻ bất cứ lúc nào. Khi khẩn cấp, nhân viên có thể mở thẻ khẩn cấp của bạn và bạn được báo.",
+  "hp_a_health_who_w": "ai đã mở hồ sơ của tôi / ngừng chia sẻ dữ liệu sức khỏe / hồ sơ y tế của tôi có riêng tư không",
+  "hp_a_health_emergency_t": "Tôi làm gì khi cấp cứu y tế?",
+  "hp_a_health_emergency_s": "Gọi số khẩn cấp nơi bạn ở hoặc đến bệnh viện gần nhất. LynkMedix không gọi thay bạn.",
+  "hp_a_health_emergency_b1": "Thẻ khẩn cấp cho thấy điều giúp nhân viên nhanh chóng: dị ứng, thuốc và người cần gọi. Hãy đưa mã của thẻ.",
+  "hp_a_health_emergency_w": "tôi cần bác sĩ ngay / thẻ khẩn cấp / xe cứu thương",
+  "hp_a_health_advice_t": "LynkMedix có đưa ra lời khuyên y tế không?",
+  "hp_a_health_advice_s": "Không. Đây là phần mềm. Phòng khám của bạn chăm sóc và chịu trách nhiệm.",
+  "hp_a_health_advice_b1": "LynkAssist không bao giờ nói bạn mắc bệnh gì và không bao giờ chọn thuốc. Hãy hỏi phòng khám về sức khỏe của bạn.",
+  "hp_a_health_advice_w": "trợ lý có chẩn đoán được không / tôi nên uống thuốc gì / lời khuyên y tế",
+  "hp_a_health_claim_t": "Ai quyết định yêu cầu bảo hiểm của tôi?",
+  "hp_a_health_claim_s": "Công ty bảo hiểm của bạn, không bao giờ là LynkMedix.",
+  "hp_a_health_claim_b1": "Nếu câu trả lời là không, bạn thấy lý do và ai đã quyết định, và có thể yêu cầu công ty bảo hiểm xem lại. Cấp cứu không bao giờ chờ câu trả lời.",
+  "hp_a_health_claim_w": "yêu cầu của tôi bị từ chối / khiếu nại với công ty bảo hiểm / điều trị của tôi có được chi trả không",
+  "hp_a_health_offline_t": "Phòng khám có tiếp tục làm việc khi không có internet không?",
+  "hp_a_health_offline_s": "Có. Hồ sơ, thuốc và hàng chờ vẫn tiếp tục.",
+  "hp_a_health_offline_b1": "Mọi thứ được gửi khi có internet trở lại. Câu trả lời từ công ty bảo hiểm và nơi khác chờ đến lúc đó, và màn hình cho biết điều này.",
+  "hp_a_health_offline_w": "phòng khám ngoại tuyến / không có internet ở phòng khám / hồ sơ có bị mất không"
  }
 }

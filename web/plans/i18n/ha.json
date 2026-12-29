@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Damar shiga ga akanta",
   "pf_active_cards": "Katunan da ke aiki",
@@ -766,6 +766,21 @@
   "pv_view": "Kallo kawai",
   "pv_viewer": "Mai kallo",
   "pv_weekly": "Kowane mako",
-  "pv_what_matters_most": "Abin da ya fi muhimmanci"
+  "pv_what_matters_most": "Abin da ya fi muhimmanci",
+  "pf_visits_per_month": "Ziyarar marasa lafiya a wata",
+  "pf_extra_1000_visits_cents": "Kowace ƙarin ziyara 1000",
+  "pf_health_places": "Wuraren kulawa",
+  "pf_health_beds": "Gadaje",
+  "pf_extra_10_beds_cents": "Kowane ƙarin gadaje 10",
+  "pf_health_devices": "Na'urorin da ake raba",
+  "pf_listening_minutes": "Mintunan saurare a wata",
+  "pf_extra_1000_listening_minutes_cents": "Kowane ƙarin mintuna 1000 na saurare",
+  "pf_extra_1000_members_cents": "Kowane ƙarin mambobi 1000",
+  "pf_claims_per_month": "Buƙatun inshora a wata",
+  "pf_extra_claim_cents": "Kowace ƙarin buƙata",
+  "pf_deeper_reports": "Rahotanni masu zurfi",
+  "pf_orders_per_month": "Oda a wata",
+  "pf_agreed_prices": "Farashin da aka amince da kowane abokin ciniki",
+  "pf_own_system_connection": "Haɗi da tsarinku"
  }
 }

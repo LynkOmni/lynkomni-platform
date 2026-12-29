@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "হিসাবরক্ষকের প্রবেশাধিকার",
   "pf_active_cards": "সক্রিয় কার্ড",
@@ -766,6 +766,21 @@
   "pv_view": "শুধু দেখা",
   "pv_viewer": "দর্শক",
   "pv_weekly": "সাপ্তাহিক",
-  "pv_what_matters_most": "সবচেয়ে গুরুত্বপূর্ণ বিষয়"
+  "pv_what_matters_most": "সবচেয়ে গুরুত্বপূর্ণ বিষয়",
+  "pf_visits_per_month": "মাসে রোগী দেখা",
+  "pf_extra_1000_visits_cents": "প্রতি অতিরিক্ত 1000 দেখা",
+  "pf_health_places": "চিকিৎসার জায়গা",
+  "pf_health_beds": "শয্যা",
+  "pf_extra_10_beds_cents": "প্রতি অতিরিক্ত 10 শয্যা",
+  "pf_health_devices": "ভাগ করা ডিভাইস",
+  "pf_listening_minutes": "মাসে শোনার মিনিট",
+  "pf_extra_1000_listening_minutes_cents": "শোনার প্রতি অতিরিক্ত 1000 মিনিট",
+  "pf_extra_1000_members_cents": "প্রতি অতিরিক্ত 1000 সদস্য",
+  "pf_claims_per_month": "মাসে বীমা দাবি",
+  "pf_extra_claim_cents": "প্রতিটি অতিরিক্ত দাবি",
+  "pf_deeper_reports": "আরও গভীর প্রতিবেদন",
+  "pf_orders_per_month": "মাসে অর্ডার",
+  "pf_agreed_prices": "প্রত্যেক গ্রাহকের সঙ্গে ঠিক করা দাম",
+  "pf_own_system_connection": "আপনার নিজের সিস্টেমের সঙ্গে সংযোগ"
  }
 }

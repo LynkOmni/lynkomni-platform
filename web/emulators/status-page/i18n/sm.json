@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "E aafia ai",
   "stu_all_normal": "O loo galulue lelei auaunaga uma.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "E itiiti ifo i le 5, o lea e le faʻaalia ai se numera",
   "stu_sc_none": "E leai se mea na oo i le taimi",
   "stu_sc_more": "Faʻaali masina ua mavae",
-  "stu_sc_less": "Faʻaali na o lenei masina"
+  "stu_sc_less": "Faʻaali na o lenei masina",
+  "hl_record": "Faʻamaumauga a maʻi",
+  "hl_send_prescription": "Talavai i se isi faletalavai",
+  "hl_delivery": "Aveina o vailaʻau",
+  "hl_online_pharmacy": "Faletalavai i luga o le initaneti",
+  "hl_video": "Asiasiga i ata vitio",
+  "hl_listening": "Faʻalogo i se asiasiga",
+  "hl_plan_calls": "Faʻamanatu o vailaʻau i le telefoni",
+  "hl_insurers": "Sootaga ma kamupani inisiua",
+  "hl_suppliers": "Sootaga ma e tuʻuina atu oloa",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "E tatala se vaega mo maʻi moni pe a faʻataga e tulafono a lenei atunuʻu.",
+  "stu_hl_open": "Ua tatala",
+  "stu_hl_soon": "O le a oʻo mai i lou atunuʻu."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Ìwọlé fún onímọ̀ ìṣirò",
   "pf_active_cards": "Káàdì tó ń ṣiṣẹ́",
@@ -766,6 +766,21 @@
   "pv_view": "Wíwò nìkan",
   "pv_viewer": "Olùwò",
   "pv_weekly": "Ọ̀sọ̀ọ̀sẹ̀",
-  "pv_what_matters_most": "Ohun tó ṣe pàtàkì jù"
+  "pv_what_matters_most": "Ohun tó ṣe pàtàkì jù",
+  "pf_visits_per_month": "Ìbẹ̀wò aláìsàn lóṣù",
+  "pf_extra_1000_visits_cents": "Ìbẹ̀wò 1000 àfikún kọ̀ọ̀kan",
+  "pf_health_places": "Àwọn ibi ìtọ́jú",
+  "pf_health_beds": "Ibùsùn",
+  "pf_extra_10_beds_cents": "Ibùsùn 10 àfikún kọ̀ọ̀kan",
+  "pf_health_devices": "Àwọn ẹ̀rọ àjùmọ̀lò",
+  "pf_listening_minutes": "Ìṣẹ́jú gbígbọ́ lóṣù",
+  "pf_extra_1000_listening_minutes_cents": "Ìṣẹ́jú gbígbọ́ 1000 àfikún kọ̀ọ̀kan",
+  "pf_extra_1000_members_cents": "Ọmọ ẹgbẹ́ 1000 àfikún kọ̀ọ̀kan",
+  "pf_claims_per_month": "Ìbéèrè ìdíwọ́fò lóṣù",
+  "pf_extra_claim_cents": "Ìbéèrè àfikún kọ̀ọ̀kan",
+  "pf_deeper_reports": "Ìròyìn tó jinlẹ̀",
+  "pf_orders_per_month": "Àṣẹ ìrajà lóṣù",
+  "pf_agreed_prices": "Iye owó tí ẹ bá oníbàárà kọ̀ọ̀kan gbà",
+  "pf_own_system_connection": "Ìsopọ̀ mọ́ ètò tiyín"
  }
 }

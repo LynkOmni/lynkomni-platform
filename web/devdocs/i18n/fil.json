@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Lahat ng pahina sa isang file, para sa mga AI tool",
   "dc_answer": "Sagot",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "May mga field na kulang, mali, o hindi kilala rito. Tingnan ang listahan ng field ng pahintulot na ito.",
   "dc_x_wrong_method": "Sa address na ito, nagbabasa ang GET, gumagawa ang POST at nagbabago ng record ang PATCH.",
   "dc_x_wrong_network": "Hindi pinapayagan ang key mula sa network na ito. Idagdag ang address sa key.",
-  "dc_yes": "Oo"
+  "dc_yes": "Oo",
+  "dc_c_code": "Code"
  }
 }

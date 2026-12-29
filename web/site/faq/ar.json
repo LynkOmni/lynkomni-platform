@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "وجد شخص أنه خالف قاعدة. نخبرك بأي قاعدة ولماذا."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "من يمكنه رؤية سجلي الصحي؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "من يعتنون بك، ومن توافق على اطلاعه."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ماذا أفعل في حالة طوارئ طبية؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "اتصل برقم الطوارئ في منطقتك أو اذهب إلى أقرب مستشفى. لا يتصل LynkMedix بدلًا عنك."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل يقدم LynkMedix نصائح طبية؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "لا. إنه برنامج. عيادتك هي التي تقدم الرعاية وهي المسؤولة عنها."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "من يقرر في مطالبتي التأمينية؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "شركة التأمين، وليس LynkMedix أبدًا."
+   }
   }
  ]
 }

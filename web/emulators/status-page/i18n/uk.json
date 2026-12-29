@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Стосується",
   "stu_all_normal": "Усі сервіси працюють нормально.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Менше ніж 5, тому число не показано",
   "stu_sc_none": "Строків не було",
   "stu_sc_more": "Показати попередні місяці",
-  "stu_sc_less": "Показати лише цей місяць"
+  "stu_sc_less": "Показати лише цей місяць",
+  "hl_record": "Картки пацієнтів",
+  "hl_send_prescription": "Рецепти до іншої аптеки",
+  "hl_delivery": "Доставка ліків",
+  "hl_online_pharmacy": "Онлайн-аптека",
+  "hl_video": "Відеоприйоми",
+  "hl_listening": "Прослуховування прийому",
+  "hl_plan_calls": "Нагадування про ліки дзвінком",
+  "hl_insurers": "Зв'язок зі страховиками",
+  "hl_suppliers": "Зв'язок із постачальниками",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Частина відкривається для справжніх пацієнтів, лише коли це дозволяють правила цієї країни.",
+  "stu_hl_open": "Відкрито",
+  "stu_hl_soon": "Незабаром у вашій країні."
  }
 }

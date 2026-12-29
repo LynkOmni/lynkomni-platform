@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Huk runa kamachiyta p’akisqanta tarirqan. Mayqin kasqanta, imarayku kasqantapas niykiku."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Pitaq qhali kay qillqayta qhawayta atin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hampiqniykikuna, hinallataq arí nisqayki runakuna."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Usqhay unquypi imatam ruwasaq?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Llaqtaykipa usqhay yupayninman waqyay utaq aswan kaylla hampina wasiman riy. LynkMedix manam qamrayku waqyanchu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMedix hampiy yuyaychayta qunchu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Manam. Kayqa programa. Hampina wasiykim hampisunki, paymi chaymanta kutichin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Seguro mañakuyniymanta pitaq kamachin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Segurayki quqmi, manam hayk'aqpas LynkMedixchu."
+   }
   }
  ]
 }

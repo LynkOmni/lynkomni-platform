@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Por si só: apenas pequenas coisas que não prejudicam nada.",
   "ah_b": "Depois de carregar em {confirm}: alterações no seu trabalho.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Obrigado. A sua resposta foi contada uma vez.",
   "hp_why": "O que estava errado?",
   "hp_yes": "Sim",
-  "title": "Página de ajuda"
+  "title": "Página de ajuda",
+  "hp_a_health_who_t": "Quem pode ver o meu registo de saúde?",
+  "hp_a_health_who_s": "As pessoas que cuidam de si e aquelas a quem disser que sim.",
+  "hp_a_health_who_b1": "Vê todos os que o abriram e pode parar a partilha a qualquer momento. Numa emergência, a equipa pode abrir o seu cartão de emergência, e é avisado.",
+  "hp_a_health_who_w": "quem abriu o meu registo / parar de partilhar os meus dados de saúde / o meu registo médico é privado",
+  "hp_a_health_emergency_t": "O que faço numa emergência médica?",
+  "hp_a_health_emergency_s": "Ligue para o número de emergência local ou vá ao hospital mais próximo. O LynkMedix não liga por si.",
+  "hp_a_health_emergency_b1": "O seu cartão de emergência mostra o que ajuda depressa a equipa: alergias, medicamentos e quem contactar. Mostre o código.",
+  "hp_a_health_emergency_w": "preciso de um médico agora / cartão de emergência / ambulância",
+  "hp_a_health_advice_t": "O LynkMedix dá conselhos médicos?",
+  "hp_a_health_advice_s": "Não. É um programa. A sua clínica presta os cuidados e é responsável por eles.",
+  "hp_a_health_advice_b1": "O LynkAssist nunca diz que doença tem nem escolhe um medicamento. Pergunte à sua clínica sobre a sua saúde.",
+  "hp_a_health_advice_w": "o assistente pode diagnosticar-me / que medicamento devo tomar / conselho médico",
+  "hp_a_health_claim_t": "Quem decide sobre o meu pedido ao seguro?",
+  "hp_a_health_claim_s": "A sua seguradora, nunca o LynkMedix.",
+  "hp_a_health_claim_b1": "Se a resposta for não, vê o motivo e quem decidiu, e pode pedir à seguradora que analise de novo. Os cuidados de emergência nunca esperam por uma resposta.",
+  "hp_a_health_claim_w": "o meu pedido foi recusado / recorrer à minha seguradora / o meu tratamento está coberto",
+  "hp_a_health_offline_t": "A clínica continua a trabalhar sem internet?",
+  "hp_a_health_offline_s": "Sim. Os registos, os medicamentos e a fila de espera continuam.",
+  "hp_a_health_offline_b1": "Tudo é enviado quando a internet volta. As respostas de seguradoras e de outros locais esperam até lá, e o ecrã diz isso.",
+  "hp_a_health_offline_w": "clínica sem ligação / sem internet na clínica / os registos perdem-se"
  }
 }

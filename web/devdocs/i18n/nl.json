@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Alle pagina’s in één bestand, voor AI-tools",
   "dc_answer": "Antwoord",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Sommige velden ontbreken, kloppen niet of zijn hier niet bekend. Bekijk de lijst met velden van deze toestemming.",
   "dc_x_wrong_method": "Op dit adres leest GET, maakt POST en wijzigt PATCH een record.",
   "dc_x_wrong_network": "De sleutel mag niet vanaf dit netwerk. Voeg het adres toe aan de sleutel.",
-  "dc_yes": "Ja"
+  "dc_yes": "Ja",
+  "dc_c_code": "Code"
  }
 }

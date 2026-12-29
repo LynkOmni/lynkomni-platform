@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Por sí mismo: solo cosas pequeñas que no dañan nada.",
   "ah_b": "Después de que pulse {confirm}: cambios en su trabajo.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Gracias. Su respuesta se contó una vez.",
   "hp_why": "¿Qué estaba mal?",
   "hp_yes": "Sí",
-  "title": "Página de ayuda"
+  "title": "Página de ayuda",
+  "hp_a_health_who_t": "¿Quién puede ver mi historial de salud?",
+  "hp_a_health_who_s": "Las personas que te atienden y aquellas a las que digas que sí.",
+  "hp_a_health_who_b1": "Ves a todos los que lo abrieron y puedes dejar de compartirlo en cualquier momento. En una emergencia, el personal puede abrir tu tarjeta de emergencia y se te avisa.",
+  "hp_a_health_who_w": "quién abrió mi historial / dejar de compartir mis datos de salud / es privado mi historial médico",
+  "hp_a_health_emergency_t": "¿Qué hago en una emergencia médica?",
+  "hp_a_health_emergency_s": "Llama al número de emergencias de tu zona o ve al hospital más cercano. LynkMedix no llama por ti.",
+  "hp_a_health_emergency_b1": "Tu tarjeta de emergencia muestra lo que ayuda rápido al personal: alergias, medicamentos y a quién llamar. Enseña su código.",
+  "hp_a_health_emergency_w": "necesito un médico ahora / tarjeta de emergencia / ambulancia",
+  "hp_a_health_advice_t": "¿LynkMedix da consejos médicos?",
+  "hp_a_health_advice_s": "No. Es un programa. Tu clínica te atiende y es responsable de ello.",
+  "hp_a_health_advice_b1": "LynkAssist nunca dice qué enfermedad tienes ni elige un medicamento. Pregunta a tu clínica sobre tu salud.",
+  "hp_a_health_advice_w": "puede el asistente diagnosticarme / qué medicamento debo tomar / consejo médico",
+  "hp_a_health_claim_t": "¿Quién decide sobre mi reclamación al seguro?",
+  "hp_a_health_claim_s": "Tu aseguradora, nunca LynkMedix.",
+  "hp_a_health_claim_b1": "Si la respuesta es no, ves el motivo y quién decidió, y puedes pedir a la aseguradora que lo revise. La atención de emergencia nunca espera una respuesta.",
+  "hp_a_health_claim_w": "rechazaron mi reclamación / apelar a mi aseguradora / está cubierto mi tratamiento",
+  "hp_a_health_offline_t": "¿La clínica sigue funcionando sin internet?",
+  "hp_a_health_offline_s": "Sí. Los historiales, los medicamentos y la fila de espera siguen.",
+  "hp_a_health_offline_b1": "Todo se envía cuando vuelve internet. Las respuestas de aseguradoras y otros centros esperan hasta entonces, y la pantalla lo dice.",
+  "hp_a_health_offline_w": "clínica sin conexión / no hay internet en la clínica / se perderán los historiales"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Yenyewe: mambo madogo tu yasiyodhuru chochote.",
   "ah_b": "Baada ya wewe kubonyeza {confirm}: mabadiliko katika kazi yako.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Asante. Jibu lako limehesabiwa mara moja.",
   "hp_why": "Nini hakikuwa sawa?",
   "hp_yes": "Ndiyo",
-  "title": "Ukurasa wa msaada"
+  "title": "Ukurasa wa msaada",
+  "hp_a_health_who_t": "Nani anaweza kuona rekodi yangu ya afya?",
+  "hp_a_health_who_s": "Watu wanaokuhudumia, na yeyote unayemkubalia.",
+  "hp_a_health_who_b1": "Unaona kila aliyeifungua, na unaweza kuacha kushiriki wakati wowote. Wakati wa dharura, wafanyakazi wanaweza kufungua kadi yako ya dharura, nawe unaarifiwa.",
+  "hp_a_health_who_w": "nani alifungua rekodi yangu / acha kushiriki data yangu ya afya / rekodi yangu ya matibabu ni ya faragha",
+  "hp_a_health_emergency_t": "Nifanye nini wakati wa dharura ya kiafya?",
+  "hp_a_health_emergency_s": "Piga nambari ya dharura ya eneo lako au nenda hospitali iliyo karibu. LynkMedix haipigi simu kwa niaba yako.",
+  "hp_a_health_emergency_b1": "Kadi yako ya dharura inaonyesha kinachosaidia wafanyakazi haraka: mzio, dawa na wa kupigiwa simu. Onyesha msimbo wake.",
+  "hp_a_health_emergency_w": "nahitaji daktari sasa / kadi ya dharura / gari la wagonjwa",
+  "hp_a_health_advice_t": "Je, LynkMedix inatoa ushauri wa matibabu?",
+  "hp_a_health_advice_s": "Hapana. Ni programu. Kliniki yako ndiyo inayotoa huduma na kuwajibika nayo.",
+  "hp_a_health_advice_b1": "LynkAssist haisemi kamwe una ugonjwa gani wala haichagui dawa. Uliza kliniki yako kuhusu afya yako.",
+  "hp_a_health_advice_w": "msaidizi anaweza kunitambulia ugonjwa / nitumie dawa gani / ushauri wa daktari",
+  "hp_a_health_claim_t": "Nani anaamua dai langu la bima?",
+  "hp_a_health_claim_s": "Kampuni yako ya bima, kamwe si LynkMedix.",
+  "hp_a_health_claim_b1": "Jibu likiwa hapana, unaona sababu na aliyeamua, na unaweza kuomba kampuni ya bima iangalie tena. Huduma ya dharura haisubiri jibu kamwe.",
+  "hp_a_health_claim_w": "dai langu limekataliwa / kata rufaa kwa bima / je matibabu yangu yanalipiwa",
+  "hp_a_health_offline_t": "Je, kliniki inaendelea kufanya kazi bila intaneti?",
+  "hp_a_health_offline_s": "Ndiyo. Rekodi, dawa na foleni vinaendelea.",
+  "hp_a_health_offline_b1": "Kila kitu hutumwa intaneti inaporudi. Majibu ya bima na vituo vingine husubiri hadi hapo, na skrini inasema hivyo.",
+  "hp_a_health_offline_w": "kliniki bila mtandao / hakuna intaneti kliniki / je rekodi zitapotea"
  }
 }

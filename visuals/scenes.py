@@ -259,6 +259,33 @@ def _map(p):
     return wrap(p, sheet + river + roads + route + circ(86, 172, 7, p.surface) + pin + compass, 2)
 
 
+@scene("medix_care")
+def _medix_care(p):
+    """LynkMedix Care: a clipboard with a pulse line and a rounded cross."""
+    board = rr(84, 48, 120, 152, 12, p.surface) + rr(122, 38, 44, 20, 8, p.accent_soft) + path("M104 84h52M104 102h36", stroke=p.ink2, stroke_width=4, stroke_linecap="round")
+    pulse = path("M100 146h20l10-24 14 44 12-30 6 10h24", stroke=p.accent, stroke_width=5, stroke_linecap="round", stroke_linejoin="round")
+    cross = circ(222, 78, 28, p.accent) + path("M222 64v28M208 78h28", stroke=p.surface, stroke_width=8, stroke_linecap="round")
+    return wrap(p, board + pulse + cross, 2)
+
+
+@scene("medix_cover")
+def _medix_cover(p):
+    """LynkMedix Cover: an umbrella over a member card, with two arrows that pass through the middle."""
+    umbrella = path("M160 40a84 66 0 0 1 84 66h-168a84 66 0 0 1 84-66z", p.accent) + path("M160 106v38", stroke=p.accent, stroke_width=6, stroke_linecap="round")
+    card = rr(104, 140, 112, 58, 10, p.surface) + circ(128, 164, 9, p.accent_soft) + path("M148 160h48M148 176h32", stroke=p.ink2, stroke_width=4, stroke_linecap="round")
+    arrows = path("M52 160h36m-9-9l9 9-9 9M268 178h-36m9-9l-9 9 9 9", stroke=p.accent, stroke_width=4, stroke_linecap="round", stroke_linejoin="round")
+    return wrap(p, umbrella + card + arrows, 2)
+
+
+@scene("medix_supply")
+def _medix_supply(p):
+    """LynkMedix Supply: a box with a bottle and a capsule, and a tick on its label."""
+    box = rr(76, 104, 132, 92, 10, p.surface) + path("M76 132h132", stroke=p.ink2, stroke_width=3) + circ(142, 164, 18, p.accent_soft) + path("M133 164l7 7 12-14", stroke=p.accent, stroke_width=5, stroke_linecap="round", stroke_linejoin="round")
+    bottle = rr(100, 60, 34, 46, 7, p.accent) + rr(106, 46, 22, 14, 4, p.accent_soft)
+    capsule = rr(152, 76, 56, 24, 12, p.accent_soft) + rr(152, 76, 28, 24, 12, p.accent)
+    return wrap(p, bottle + capsule + box, 2)
+
+
 @scene("check")
 def _check(p):
     """LynkCheck: a document with a square code and a round seal with a tick, and a phone scanning it."""

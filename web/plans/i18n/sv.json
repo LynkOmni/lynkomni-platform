@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Åtkomst för revisor",
   "pf_active_cards": "Aktiva kort",
@@ -766,6 +766,21 @@
   "pv_view": "Endast visning",
   "pv_viewer": "Läsare",
   "pv_weekly": "Veckovis",
-  "pv_what_matters_most": "Vad som betyder mest"
+  "pv_what_matters_most": "Vad som betyder mest",
+  "pf_visits_per_month": "Patientbesök per månad",
+  "pf_extra_1000_visits_cents": "Varje extra 1000 besök",
+  "pf_health_places": "Vårdplatser",
+  "pf_health_beds": "Sängar",
+  "pf_extra_10_beds_cents": "Varje extra 10 sängar",
+  "pf_health_devices": "Delade enheter",
+  "pf_listening_minutes": "Minuter av lyssnande per månad",
+  "pf_extra_1000_listening_minutes_cents": "Varje extra 1000 minuter av lyssnande",
+  "pf_extra_1000_members_cents": "Varje extra 1000 medlemmar",
+  "pf_claims_per_month": "Försäkringsärenden per månad",
+  "pf_extra_claim_cents": "Varje extra ärende",
+  "pf_deeper_reports": "Djupare rapporter",
+  "pf_orders_per_month": "Beställningar per månad",
+  "pf_agreed_prices": "Priser överenskomna med varje kund",
+  "pf_own_system_connection": "Koppling till ditt eget system"
  }
 }

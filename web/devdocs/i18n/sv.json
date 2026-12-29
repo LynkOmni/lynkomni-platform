@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Alla sidor i en fil, för AI-verktyg",
   "dc_answer": "Svar",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Några fält saknas, är fel eller är okända här. Se listan över fält för den här behörigheten.",
   "dc_x_wrong_method": "På den här adressen läser GET, skapar POST och ändrar PATCH en post.",
   "dc_x_wrong_network": "Nyckeln tillåts inte från det här nätverket. Lägg till adressen i nyckeln.",
-  "dc_yes": "Ja"
+  "dc_yes": "Ja",
+  "dc_c_code": "Kod"
  }
 }

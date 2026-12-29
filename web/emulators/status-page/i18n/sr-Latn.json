@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Pogađa",
   "stu_all_normal": "Sve usluge rade normalno.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Manje od 5, pa se broj ne prikazuje",
   "stu_sc_none": "Ništa nije imalo rok",
   "stu_sc_more": "Prikaži ranije mesece",
-  "stu_sc_less": "Prikaži samo ovaj mesec"
+  "stu_sc_less": "Prikaži samo ovaj mesec",
+  "hl_record": "Kartoni pacijenata",
+  "hl_send_prescription": "Recepti za drugu apoteku",
+  "hl_delivery": "Dostava lekova",
+  "hl_online_pharmacy": "Apoteka na internetu",
+  "hl_video": "Video posete",
+  "hl_listening": "Slušanje posete",
+  "hl_plan_calls": "Podsetnici za lekove pozivom",
+  "hl_insurers": "Veza sa osiguravačima",
+  "hl_suppliers": "Veza sa dobavljačima",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Deo se otvara za stvarne pacijente samo kada pravila ove zemlje to dozvoljavaju.",
+  "stu_hl_open": "Otvoreno",
+  "stu_hl_soon": "Uskoro u vašoj zemlji."
  }
 }

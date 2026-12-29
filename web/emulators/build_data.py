@@ -608,6 +608,13 @@ def country_packs(phone=True, safety=False, health=False):
     return {SAMPLE: out.pop(SAMPLE), **out}
 
 
+def health_parts():
+    """The parts of LynkMedix open to real patients in each country, for LynkStatus: only where its health lawyer confirmed the answers."""
+    from tools.health_desk_register import open_parts
+    codes = sorted(x[:-5] for x in os.listdir(os.path.join(ROOT, "contract", "country-packs")) if x.endswith(".json"))
+    return {c: p for c in codes if (p := open_parts(c))}
+
+
 def tax_rates():
     """Each country's sales tax as whole basis points (core/books.py rate_bp: read exactly, never as a float), for the office pages."""
     from core.books import rate_bp
@@ -879,6 +886,7 @@ def main(emulator):
                      # the LynkLetter picture fills the newsletter box of the main footer (no empty space), on pages that draw it
                      **({"newsLight": svg(visuals.get("spot-newsletter", "light").path), "newsDark": svg(visuals.get("spot-newsletter", "dark").path)} if "footer" in imported_modules(emulator) else {})},
         "states": {k: {"label": v["label"], "meaning": v["meaning"]} for k, v in states.items()},
+        **({"healthParts": health_parts()} if emulator == "status-page" else {}),
         "packs": packs, "packOrder": list(packs),   # the country chooser: the sample pack first, then every real pack
         "serviceCatalog": [{"service": sv, "id": nm.lower(), "name": nm, "icon": ic, "href": HREF.get(nm, f"/{sv}")} for sv, nm, ic in SERVICES], "methods": list(METHOD_ITEMS), "offMessage": off["message"],
         # what each LynkPOS plan allows (billing FEATURES merged up to the tier) and the PLACEHOLDER rates behind the second-currency estimate (core/money.py, ledger fx_rates)

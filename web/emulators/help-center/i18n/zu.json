@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Ngokwayo: izinto ezincane kuphela ezingalimazi lutho.",
   "ah_b": "Ngemva kokucindezela {confirm}: izinguquko emsebenzini wakho.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Siyabonga. Impendulo yakho ibalwe kanye.",
   "hp_why": "Yini ebingalungile?",
   "hp_yes": "Yebo",
-  "title": "Ikhasi losizo"
+  "title": "Ikhasi losizo",
+  "hp_a_health_who_t": "Ngubani ongabona irekhodi lami lezempilo?",
+  "hp_a_health_who_s": "Abantu abakunakekelayo, nanoma ngubani omvumelayo.",
+  "hp_a_health_who_b1": "Ubona wonke umuntu olivulile, futhi ungayeka ukwabelana noma nini. Esimweni esiphuthumayo, abasebenzi bangavula ikhadi lakho lezimo eziphuthumayo, futhi uyaziswa.",
+  "hp_a_health_who_w": "ngubani ovule irekhodi lami / yeka ukwabelana ngedatha yami yezempilo / ingabe irekhodi lami liyimfihlo",
+  "hp_a_health_emergency_t": "Ngenzeni esimweni esiphuthumayo sezempilo?",
+  "hp_a_health_emergency_s": "Shayela inombolo yezimo eziphuthumayo yendawo yakho noma uye esibhedlela esiseduze. I-LynkMedix ayikushayeli esikhundleni sakho.",
+  "hp_a_health_emergency_b1": "Ikhadi lakho libonisa okusiza abasebenzi ngokushesha: ukungezwani komzimba, imithi nomuntu ongashayelwa. Bonisa ikhodi yalo.",
+  "hp_a_health_emergency_w": "ngidinga udokotela manje / ikhadi lezimo eziphuthumayo / i-ambulensi",
+  "hp_a_health_advice_t": "Ingabe i-LynkMedix inikeza iseluleko sezokwelapha?",
+  "hp_a_health_advice_s": "Cha. Iyisofthiwe. Umtholampilo wakho uyakunakekela futhi unesibopho salokho.",
+  "hp_a_health_advice_b1": "I-LynkAssist ayisho neze ukuthi unasiphi isifo futhi ayikhethi umuthi. Buza umtholampilo wakho ngempilo yakho.",
+  "hp_a_health_advice_w": "umsizi angangixilonga / ngithathe muphi umuthi / iseluleko sezokwelapha",
+  "hp_a_health_claim_t": "Ngubani onquma ngesicelo sami somshwalense?",
+  "hp_a_health_claim_s": "Inkampani yakho yomshwalense, hhayi i-LynkMedix neze.",
+  "hp_a_health_claim_b1": "Uma impendulo inguCha, ubona isizathu nokuthi ngubani onqumile, futhi ungacela inkampani yomshwalense ibheke futhi. Ukunakekelwa okuphuthumayo akulindi mpendulo neze.",
+  "hp_a_health_claim_w": "isicelo sami sinqatshiwe / dlulisela isikhalo enkampanini yomshwalense / ingabe ukwelashwa kwami kukhokhelwa",
+  "hp_a_health_offline_t": "Ingabe umtholampilo uyaqhubeka usebenza ngaphandle kwe-inthanethi?",
+  "hp_a_health_offline_s": "Yebo. Amarekhodi, imithi nomugqa wokulinda kuyaqhubeka.",
+  "hp_a_health_offline_b1": "Konke kuthunyelwa uma i-inthanethi ibuya. Izimpendulo ezivela ezinkampanini zomshwalense nakwezinye izindawo zilinda kuze kube yileso sikhathi, futhi isikrini siyakusho.",
+  "hp_a_health_offline_w": "umtholampilo ungaxhunyiwe / ayikho i-inthanethi emtholampilo / ingabe amarekhodi azolahleka"
  }
 }

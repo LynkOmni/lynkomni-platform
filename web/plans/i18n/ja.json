@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "会計士のアクセス",
   "pf_active_cards": "有効なカード",
@@ -766,6 +766,21 @@
   "pv_view": "表示のみ",
   "pv_viewer": "閲覧者",
   "pv_weekly": "毎週",
-  "pv_what_matters_most": "最も重要なこと"
+  "pv_what_matters_most": "最も重要なこと",
+  "pf_visits_per_month": "月ごとの患者の受診数",
+  "pf_extra_1000_visits_cents": "受診 1000 件の追加ごと",
+  "pf_health_places": "診療の場所",
+  "pf_health_beds": "ベッド",
+  "pf_extra_10_beds_cents": "ベッド 10 台の追加ごと",
+  "pf_health_devices": "共用の端末",
+  "pf_listening_minutes": "月ごとの聞き取り時間（分）",
+  "pf_extra_1000_listening_minutes_cents": "聞き取り 1000 分の追加ごと",
+  "pf_extra_1000_members_cents": "会員 1000 人の追加ごと",
+  "pf_claims_per_month": "月ごとの保険請求数",
+  "pf_extra_claim_cents": "請求 1 件の追加ごと",
+  "pf_deeper_reports": "より詳しいレポート",
+  "pf_orders_per_month": "月ごとの注文数",
+  "pf_agreed_prices": "顧客ごとに合意した価格",
+  "pf_own_system_connection": "自社システムとの接続"
  }
 }

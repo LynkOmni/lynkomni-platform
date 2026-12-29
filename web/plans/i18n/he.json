@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "גישה לרואה החשבון",
   "pf_active_cards": "כרטיסים פעילים",
@@ -766,6 +766,21 @@
   "pv_view": "צפייה בלבד",
   "pv_viewer": "צופה",
   "pv_weekly": "שבועי",
-  "pv_what_matters_most": "מה שהכי חשוב"
+  "pv_what_matters_most": "מה שהכי חשוב",
+  "pf_visits_per_month": "ביקורי מטופלים בחודש",
+  "pf_extra_1000_visits_cents": "כל 1000 ביקורים נוספים",
+  "pf_health_places": "מקומות טיפול",
+  "pf_health_beds": "מיטות",
+  "pf_extra_10_beds_cents": "כל 10 מיטות נוספות",
+  "pf_health_devices": "מכשירים משותפים",
+  "pf_listening_minutes": "דקות האזנה בחודש",
+  "pf_extra_1000_listening_minutes_cents": "כל 1000 דקות האזנה נוספות",
+  "pf_extra_1000_members_cents": "כל 1000 חברים נוספים",
+  "pf_claims_per_month": "תביעות ביטוח בחודש",
+  "pf_extra_claim_cents": "כל תביעה נוספת",
+  "pf_deeper_reports": "דוחות מעמיקים",
+  "pf_orders_per_month": "הזמנות בחודש",
+  "pf_agreed_prices": "מחירים מוסכמים עם כל לקוח",
+  "pf_own_system_connection": "חיבור למערכת שלך"
  }
 }

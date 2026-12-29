@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "متاثر",
   "stu_all_normal": "سڀ خدمتون معمول مطابق هلي رهيون آهن.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "5 کان گهٽ، تنهنڪري انگ نٿو ڏيکاريو وڃي",
   "stu_sc_none": "ڪنهن جو وقت نه آيو هو",
   "stu_sc_more": "اڳوڻا مهينا ڏيکاريو",
-  "stu_sc_less": "صرف هي مهينو ڏيکاريو"
+  "stu_sc_less": "صرف هي مهينو ڏيکاريو",
+  "hl_record": "مريضن جا رڪارڊ",
+  "hl_send_prescription": "ٻي فارميسي ڏانهن نسخا",
+  "hl_delivery": "دوائن جي پهچ",
+  "hl_online_pharmacy": "آن لائين فارميسي",
+  "hl_video": "وڊيو ملاقاتون",
+  "hl_listening": "ملاقات ٻڌڻ",
+  "hl_plan_calls": "ڪال ذريعي دوا جي ياد ڏياري",
+  "hl_insurers": "بيما ڪمپنين سان ڳنڍڻ",
+  "hl_suppliers": "سپلائرن سان ڳنڍڻ",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "ڪو حصو اصل مريضن لاءِ تڏهن ئي کلي ٿو جڏهن هن ملڪ جا قاعدا اجازت ڏين.",
+  "stu_hl_open": "کليل",
+  "stu_hl_soon": "جلد توهان جي ملڪ ۾."
  }
 }

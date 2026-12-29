@@ -69,6 +69,9 @@ module LynkOmni
     "property" => { "properties" => "lg", "units" => "lg", "leases" => "lg", "repairs" => "lgmc" }.freeze,
     "jobs" => { "jobs" => "lgmc", "applications" => "lg", "offers" => "mc" }.freeze,
     "devices" => { "devices" => "lg", "connections" => "lgmc" }.freeze,
+    "medix-care" => { "visits" => "lgmc", "records" => "mc", "counts" => "lg" }.freeze,
+    "medix-cover" => { "plans" => "mc", "members" => "mc", "cover" => "lg", "claims" => "lgmc" }.freeze,
+    "medix-supply" => { "orders" => "lgmc", "recalls" => "mc" }.freeze,
   }.freeze
   # </register>
 

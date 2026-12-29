@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Afecta a",
   "stu_all_normal": "Todos los servicios funcionan con normalidad.",
@@ -83,6 +83,19 @@
   "stu_x_changes": "Las fechas de renovación ahora se comprueban cada día.",
   "stu_x_done": "Renovamos el certificado y comprobamos cada región.",
   "stu_x_effect": "Los nuevos inicios de sesión fallaron. Los dispositivos con la sesión ya iniciada siguieron funcionando.",
-  "title": "Página de estado de los servicios"
+  "title": "Página de estado de los servicios",
+  "hl_record": "Historiales de pacientes",
+  "hl_send_prescription": "Recetas a otra farmacia",
+  "hl_delivery": "Entrega de medicamentos",
+  "hl_online_pharmacy": "Farmacia en línea",
+  "hl_video": "Visitas por vídeo",
+  "hl_listening": "Escuchar una visita",
+  "hl_plan_calls": "Recordatorios de medicamentos por llamada",
+  "hl_insurers": "Conexión con aseguradoras",
+  "hl_suppliers": "Conexión con proveedores",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Una parte se abre para pacientes reales solo cuando las normas de este país lo permiten.",
+  "stu_hl_open": "Abierto",
+  "stu_hl_soon": "Pronto en su país."
  }
 }

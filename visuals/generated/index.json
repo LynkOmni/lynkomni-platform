@@ -1504,26 +1504,26 @@
     {
      "theme": "light",
      "file": "charts/chart-pricing-ladder.light.svg",
-     "sha256": "bdfc00e34aa04517e261c2dbef99c5c8378616ab80a2cfdb4a6068dbc9f4883a",
-     "bytes": 45755
+     "sha256": "9e0323e4e2359442a7db77dd5de0a498b184df8bc6b0f3d56cb06e1c0c1cbb17",
+     "bytes": 49133
     },
     {
      "theme": "dark",
      "file": "charts/chart-pricing-ladder.dark.svg",
-     "sha256": "1a311e8e0d5ce32543ace793440b9266f72588f5280923994b4b2410f2cd6191",
-     "bytes": 45755
+     "sha256": "9dfab1dab30439d4506aff8f70e6e008fdcef617e669adbc08cf5080c80c3f10",
+     "bytes": 49133
     },
     {
      "theme": "contrast-light",
      "file": "charts/chart-pricing-ladder.contrast-light.svg",
-     "sha256": "3872a0dacdf7fa8b4fe918b0eb0ba8957a39631ab5db7353ef421b787bc642b7",
-     "bytes": 45755
+     "sha256": "a9a3c83bd4177d8b950e1fdf4d58f22a2eba0562b3900cc8251bfd3c361415fa",
+     "bytes": 49133
     },
     {
      "theme": "contrast-dark",
      "file": "charts/chart-pricing-ladder.contrast-dark.svg",
-     "sha256": "c52b630749b2ebdf4ef00e3b010b35d36e4be0d33e7b6dd6fb724a7ac7dc672a",
-     "bytes": 45755
+     "sha256": "8f3d6132df609c80db0e785fb4b0dd02949d5b1fb89c8f25411c62654bca9d7b",
+     "bytes": 49133
     }
    ]
   },
@@ -3163,6 +3163,117 @@
      "file": "illustrations/guide-connect-network.contrast-dark.svg",
      "sha256": "cd65db6685d9bd2bbd6be02a806e731b390041a8a77aaf5625e0b03ae995ea47",
      "bytes": 2003
+    }
+   ]
+  },
+  "product-medix-care": {
+   "kind": "illustration",
+   "alt": "A clipboard with a pulse line beside a round cross",
+   "purpose": "Empty state, feature header and onboarding for LynkMedix Care",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "illustrations/product-medix-care.light.svg",
+     "sha256": "94284bf64c0587c9a4d9100bba8e3cff697be7a22efa49215c95afa46647a9a3",
+     "bytes": 1277
+    },
+    {
+     "theme": "dark",
+     "file": "illustrations/product-medix-care.dark.svg",
+     "sha256": "dfa3a626a7e78e8f85095a6cda28ddcb48514eddfdd6fce9c33adf8169ad6a91",
+     "bytes": 1277
+    },
+    {
+     "theme": "contrast-light",
+     "file": "illustrations/product-medix-care.contrast-light.svg",
+     "sha256": "5a86c037419e2b1c125df090fab5088cc0101b885be39b3ba8ff4670abeb0488",
+     "bytes": 1277
+    },
+    {
+     "theme": "contrast-dark",
+     "file": "illustrations/product-medix-care.contrast-dark.svg",
+     "sha256": "19b4136ade1780e0e25825e7a3cc31a24a7c5361230bd4fd502c4cc9ec7cc71c",
+     "bytes": 1277
+    }
+   ]
+  },
+  "product-medix-cover": {
+   "kind": "illustration",
+   "alt": "An umbrella over a member card, with an arrow coming in from each side",
+   "purpose": "Empty state, feature header and onboarding for LynkMedix Cover",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "illustrations/product-medix-cover.light.svg",
+     "sha256": "b090c489ee65d346561e11aa51e7cc39d2a24a8ff3c795932827a6cf83448947",
+     "bytes": 1312
+    },
+    {
+     "theme": "dark",
+     "file": "illustrations/product-medix-cover.dark.svg",
+     "sha256": "6841d3dbf016bee3dc2039bcc8668253039989f1456b9cf9c454bd3aa33297ae",
+     "bytes": 1312
+    },
+    {
+     "theme": "contrast-light",
+     "file": "illustrations/product-medix-cover.contrast-light.svg",
+     "sha256": "2b374779affd0ed77742cc0fc07d31e54785c667e274574e8784b8f95f3fc939",
+     "bytes": 1312
+    },
+    {
+     "theme": "contrast-dark",
+     "file": "illustrations/product-medix-cover.contrast-dark.svg",
+     "sha256": "9ca0994784b4de1695fe5cf215d31ccf9277b9f4917277df68ec5919d9141936",
+     "bytes": 1312
+    }
+   ]
+  },
+  "product-medix-supply": {
+   "kind": "illustration",
+   "alt": "A box with a tick on its label, and a medicine bottle and a capsule above it",
+   "purpose": "Empty state, feature header and onboarding for LynkMedix Supply",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "illustrations/product-medix-supply.light.svg",
+     "sha256": "ca800b08c4168c8f51ddab56b5fe31ffbee337436f8bb72cf1378bd46cc4712d",
+     "bytes": 1358
+    },
+    {
+     "theme": "dark",
+     "file": "illustrations/product-medix-supply.dark.svg",
+     "sha256": "4c8b1095fb59b39ed530e66c8d7d92dd9b53530ea0bc6dbef346efdd430bcb9a",
+     "bytes": 1358
+    },
+    {
+     "theme": "contrast-light",
+     "file": "illustrations/product-medix-supply.contrast-light.svg",
+     "sha256": "befc1c8342d45058df918b93412452b8756728e0daa11bc830f67dfbbf5dbf01",
+     "bytes": 1358
+    },
+    {
+     "theme": "contrast-dark",
+     "file": "illustrations/product-medix-supply.contrast-dark.svg",
+     "sha256": "23539a0138cec925125ce7f7cb1b2f0cbc57857c597f2ecee591d503b07b9239",
+     "bytes": 1358
     }
    ]
   }

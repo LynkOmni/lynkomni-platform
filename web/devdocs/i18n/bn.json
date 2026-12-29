@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "সব পৃষ্ঠা এক ফাইলে, AI টুলের জন্য",
   "dc_answer": "উত্তর",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "কিছু ফিল্ড নেই, ভুল বা এখানে অজানা। এই অনুমতির ফিল্ডের তালিকা দেখুন।",
   "dc_x_wrong_method": "এই ঠিকানায় GET পড়ে, POST তৈরি করে আর PATCH একটি রেকর্ড বদলায়।",
   "dc_x_wrong_network": "এই নেটওয়ার্ক থেকে চাবির অনুমতি নেই। ঠিকানাটি চাবিতে যোগ করুন।",
-  "dc_yes": "হ্যাঁ"
+  "dc_yes": "হ্যাঁ",
+  "dc_c_code": "কোড"
  }
 }

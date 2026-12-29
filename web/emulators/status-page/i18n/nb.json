@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Berører",
   "stu_all_normal": "Alle tjenester fungerer normalt.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Færre enn 5, så ingen tall vises",
   "stu_sc_none": "Ingenting forfalt",
   "stu_sc_more": "Vis tidligere måneder",
-  "stu_sc_less": "Vis bare denne måneden"
+  "stu_sc_less": "Vis bare denne måneden",
+  "hl_record": "Pasientjournaler",
+  "hl_send_prescription": "Resepter til et annet apotek",
+  "hl_delivery": "Levering av medisiner",
+  "hl_online_pharmacy": "Nettapotek",
+  "hl_video": "Videobesøk",
+  "hl_listening": "Lytting til et besøk",
+  "hl_plan_calls": "Medisinpåminnelser på telefon",
+  "hl_insurers": "Kobling til forsikringsselskaper",
+  "hl_suppliers": "Kobling til leverandører",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "En del åpner for virkelige pasienter først når landets regler tillater det.",
+  "stu_hl_open": "Åpen",
+  "stu_hl_soon": "Kommer snart til landet ditt."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "دەستگەیشتنی ژمێریار",
   "pf_active_cards": "کارتە چالاکەکان",
@@ -766,6 +766,21 @@
   "pv_view": "تەنها بینین",
   "pv_viewer": "بینەر",
   "pv_weekly": "هەفتانە",
-  "pv_what_matters_most": "گرنگترین شت"
+  "pv_what_matters_most": "گرنگترین شت",
+  "pf_visits_per_month": "سەردانی نەخۆش لە مانگێکدا",
+  "pf_extra_1000_visits_cents": "هەر 1000 سەردانی زیادە",
+  "pf_health_places": "شوێنەکانی چاودێری",
+  "pf_health_beds": "پێخەفەکان",
+  "pf_extra_10_beds_cents": "هەر 10 پێخەفی زیادە",
+  "pf_health_devices": "ئامێرە هاوبەشەکان",
+  "pf_listening_minutes": "خولەکی گوێگرتن لە مانگێکدا",
+  "pf_extra_1000_listening_minutes_cents": "هەر 1000 خولەکی گوێگرتنی زیادە",
+  "pf_extra_1000_members_cents": "هەر 1000 ئەندامی زیادە",
+  "pf_claims_per_month": "داواکاریی بیمە لە مانگێکدا",
+  "pf_extra_claim_cents": "هەر داواکارییەکی زیادە",
+  "pf_deeper_reports": "ڕاپۆرتی قووڵتر",
+  "pf_orders_per_month": "داواکاریی کڕین لە مانگێکدا",
+  "pf_agreed_prices": "نرخی ڕێککەوتوو لەگەڵ هەر کڕیارێک",
+  "pf_own_system_connection": "بەستنەوە بە سیستەمی خۆتەوە"
  }
 }

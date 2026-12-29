@@ -99,6 +99,9 @@ type Apis struct {
 	Property    PropertyAPI
 	Jobs        JobsAPI
 	Devices     DevicesAPI
+	MedixCare   MedixCareAPI
+	MedixCover  MedixCoverAPI
+	MedixSupply MedixSupplyAPI
 }
 type PosAPI struct {
 	Catalog Records
@@ -311,6 +314,21 @@ type DevicesAPI struct {
 	Devices     Records
 	Connections Records
 }
+type MedixCareAPI struct {
+	Visits  Records
+	Records Records
+	Counts  Records
+}
+type MedixCoverAPI struct {
+	Plans   Records
+	Members Records
+	Cover   Records
+	Claims  Records
+}
+type MedixSupplyAPI struct {
+	Orders  Records
+	Recalls Records
+}
 
 func apis(c *Client) Apis {
 	r := func(api, name, ways string) Records { return Records{c, api, name, ways} }
@@ -362,6 +380,9 @@ func apis(c *Client) Apis {
 		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
 		Jobs:        JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
 		Devices:     DevicesAPI{Devices: r("devices", "devices", "lg"), Connections: r("devices", "connections", "lgmc")},
+		MedixCare:   MedixCareAPI{Visits: r("medix-care", "visits", "lgmc"), Records: r("medix-care", "records", "mc"), Counts: r("medix-care", "counts", "lg")},
+		MedixCover:  MedixCoverAPI{Plans: r("medix-cover", "plans", "mc"), Members: r("medix-cover", "members", "mc"), Cover: r("medix-cover", "cover", "lg"), Claims: r("medix-cover", "claims", "lgmc")},
+		MedixSupply: MedixSupplyAPI{Orders: r("medix-supply", "orders", "lgmc"), Recalls: r("medix-supply", "recalls", "mc")},
 	}
 }
 

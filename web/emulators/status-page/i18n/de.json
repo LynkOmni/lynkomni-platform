@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Betrifft",
   "stu_all_normal": "Alle Dienste laufen normal.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Weniger als 5, daher keine Zahl",
   "stu_sc_none": "Nichts war fällig",
   "stu_sc_more": "Frühere Monate zeigen",
-  "stu_sc_less": "Nur diesen Monat zeigen"
+  "stu_sc_less": "Nur diesen Monat zeigen",
+  "hl_record": "Patientenakten",
+  "hl_send_prescription": "Rezepte an eine andere Apotheke",
+  "hl_delivery": "Lieferung von Medikamenten",
+  "hl_online_pharmacy": "Online-Apotheke",
+  "hl_video": "Videobesuche",
+  "hl_listening": "Mithören beim Besuch",
+  "hl_plan_calls": "Medikamenten-Erinnerungen per Anruf",
+  "hl_insurers": "Verbindung zu Versicherern",
+  "hl_suppliers": "Verbindung zu Lieferanten",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Ein Teil öffnet für echte Patienten erst, wenn die Regeln dieses Landes es erlauben.",
+  "stu_hl_open": "Geöffnet",
+  "stu_hl_soon": "Bald in Ihrem Land."
  }
 }

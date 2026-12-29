@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "A person found that it broke a rule. We tell you which one and why."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Who can see my health record?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The people who care for you, and anyone you say yes to."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do I do in a medical emergency?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Call your local emergency number or go to the nearest hospital. LynkMedix does not call for you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does LynkMedix give medical advice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is software. Your clinic gives the care and is responsible for it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who decides on my insurance claim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your insurer, never LynkMedix."
+   }
   }
  ]
 }

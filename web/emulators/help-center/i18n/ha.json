@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Da kansa: ƙananan abubuwa kawai da ba sa cutar da komai.",
   "ah_b": "Bayan ka danna {confirm}: sauyi a aikinka.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Mun gode. An ƙidaya amsarka sau ɗaya.",
   "hp_why": "Me ya kasance ba daidai ba?",
   "hp_yes": "Eh",
-  "title": "Shafin taimako"
+  "title": "Shafin taimako",
+  "hp_a_health_who_t": "Wa zai iya ganin bayanan lafiyata?",
+  "hp_a_health_who_s": "Mutanen da ke kula da kai, da duk wanda ka yarda.",
+  "hp_a_health_who_b1": "Kana ganin duk wanda ya buɗe su, kuma za ka iya daina rabawa a kowane lokaci. A lokacin gaggawa, ma'aikata za su iya buɗe katin gaggawarka, kuma ana sanar da kai.",
+  "hp_a_health_who_w": "wa ya buɗe bayanana / daina raba bayanan lafiya / shin takardun likitana na sirri ne",
+  "hp_a_health_emergency_t": "Me zan yi a lokacin gaggawar lafiya?",
+  "hp_a_health_emergency_s": "Kira lambar gaggawa ta yankinku ko je asibiti mafi kusa. LynkMedix ba ya kira a madadinka.",
+  "hp_a_health_emergency_b1": "Katin gaggawarka yana nuna abin da ke taimaka wa ma'aikata da sauri: rashin jituwa, magunguna da wanda za a kira. Nuna lambar sa.",
+  "hp_a_health_emergency_w": "ina buƙatar likita yanzu / katin gaggawa / motar asibiti",
+  "hp_a_health_advice_t": "Shin LynkMedix yana ba da shawarar likita?",
+  "hp_a_health_advice_s": "Babu. Manhaja ce. Asibitinka ne ke ba da kulawa kuma shi ke da alhakinta.",
+  "hp_a_health_advice_b1": "LynkAssist ba ya taɓa faɗin cutar da kake da ita, kuma ba ya zaɓen magani. Tambayi asibitinka game da lafiyarka.",
+  "hp_a_health_advice_w": "mataimaki zai iya gano cutata / wane magani zan sha / shawarar likita",
+  "hp_a_health_claim_t": "Wa ke yanke hukunci kan buƙatar inshorata?",
+  "hp_a_health_claim_s": "Kamfanin inshorarka, ba LynkMedix ba ko kaɗan.",
+  "hp_a_health_claim_b1": "Idan ba a amince ba, kana ganin dalili da wanda ya yanke hukunci, kuma za ka iya roƙon kamfanin inshora ya sake dubawa. Kulawar gaggawa ba ta taɓa jiran amsa.",
+  "hp_a_health_claim_w": "an ƙi buƙatata / ɗaukaka ƙara ga kamfanin inshora / an rufe jinyata",
+  "hp_a_health_offline_t": "Shin asibitin yana ci gaba da aiki ba tare da intanet ba?",
+  "hp_a_health_offline_s": "Eh. Bayanai, magunguna da layin jira suna ci gaba.",
+  "hp_a_health_offline_b1": "Ana aika komai idan intanet ya dawo. Amsoshin kamfanonin inshora da wasu wurare suna jira har zuwa lokacin, kuma allon yana faɗin haka.",
+  "hp_a_health_offline_w": "asibiti ba layi / babu intanet a asibiti / bayanan za su ɓace"
  }
 }

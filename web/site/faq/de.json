@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Ein Mensch hat festgestellt, dass sie eine Regel verletzt. Wir sagen Ihnen, welche und warum."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Wer kann meine Gesundheitsakte sehen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Die Menschen, die Sie behandeln, und alle, denen Sie es erlauben."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was tue ich bei einem medizinischen Notfall?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rufen Sie die Notrufnummer Ihres Ortes an oder gehen Sie in das nächste Krankenhaus. LynkMedix ruft nicht für Sie an."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gibt LynkMedix medizinischen Rat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Es ist Software. Ihre Klinik behandelt Sie und ist dafür verantwortlich."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wer entscheidet über meinen Antrag bei der Versicherung?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ihre Versicherung, nie LynkMedix."
+   }
   }
  ]
 }

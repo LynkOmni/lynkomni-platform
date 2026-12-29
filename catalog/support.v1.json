@@ -164,7 +164,7 @@
    "id": "health",
    "topics": [],
    "services": [
-    "lynkmedix"
+    "lynkmedix_care", "lynkmedix_cover", "lynkmedix_supply"
    ],
    "calendar": "office"
   },
@@ -469,7 +469,6 @@
   }
  },
  "planned_services": {
-  "lynkmedix": "waits for the lawyer's name check (ledger medix_name_clearance)",
   "lynkads": "registered by Lynk Build M",
   "lynkquery": "registered by Lynk Build M",
   "lynkstation": "registered by Lynk Build M"
@@ -558,7 +557,7 @@
     "driver"
    ],
    "health": [
-    "lynkmedix"
+    "lynkmedix_care", "lynkmedix_cover", "lynkmedix_supply"
    ],
    "developers": [
     "lynkdev",

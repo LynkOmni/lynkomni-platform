@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "會計存取權限",
   "pf_active_cards": "有效卡片",
@@ -766,6 +766,21 @@
   "pv_view": "僅檢視",
   "pv_viewer": "檢視者",
   "pv_weekly": "每週",
-  "pv_what_matters_most": "最重要的因素"
+  "pv_what_matters_most": "最重要的因素",
+  "pf_visits_per_month": "每月患者就診次數",
+  "pf_extra_1000_visits_cents": "每增加 1000 次就診",
+  "pf_health_places": "診療場所",
+  "pf_health_beds": "床位",
+  "pf_extra_10_beds_cents": "每增加 10 張床位",
+  "pf_health_devices": "共用裝置",
+  "pf_listening_minutes": "每月聆聽分鐘數",
+  "pf_extra_1000_listening_minutes_cents": "每增加 1000 分鐘聆聽",
+  "pf_extra_1000_members_cents": "每增加 1000 名會員",
+  "pf_claims_per_month": "每月理賠數",
+  "pf_extra_claim_cents": "每增加一項理賠",
+  "pf_deeper_reports": "更深入的報告",
+  "pf_orders_per_month": "每月訂單數",
+  "pf_agreed_prices": "與每位客戶商定的價格",
+  "pf_own_system_connection": "連接您自己的系統"
  }
 }

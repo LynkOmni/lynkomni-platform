@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Itulau uma i se faila e tasi, mo meafaigaluega AI",
   "dc_answer": "Tali",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "O nisi avanoa o loo misi, sesē, pe lē o iloa iinei. Vaʻai i le lisi o avanoa o lenei faʻatagaga.",
   "dc_x_wrong_method": "I lenei tuatusi, e faitau le GET, e fai le POST, ma e sui e le PATCH se faamaumauga.",
   "dc_x_wrong_network": "E lē faʻatagaina le ki mai lenei fesoʻotaʻiga. Faʻaopoopo le tuatusi i le ki.",
-  "dc_yes": "Ioe"
+  "dc_yes": "Ioe",
+  "dc_c_code": "Tulafono"
  }
 }

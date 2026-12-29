@@ -66,6 +66,9 @@ const APIS = {
   "property": {"properties": "lg", "units": "lg", "leases": "lg", "repairs": "lgmc"},
   "jobs": {"jobs": "lgmc", "applications": "lg", "offers": "mc"},
   "devices": {"devices": "lg", "connections": "lgmc"},
+  "medix-care": {"visits": "lgmc", "records": "mc", "counts": "lg"},
+  "medix-cover": {"plans": "mc", "members": "mc", "cover": "lg", "claims": "lgmc"},
+  "medix-supply": {"orders": "lgmc", "recalls": "mc"},
 };
 // </register>
 

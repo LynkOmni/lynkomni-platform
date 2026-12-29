@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Umuntu uthole ukuthi sephule umthetho. Sikutshela ukuthi yimuphi nokuthi kungani."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngubani ongabona irekhodi lami lezempilo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abantu abakunakekelayo, nanoma ngubani omvumelayo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngenzeni esimweni esiphuthumayo sezempilo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Shayela inombolo yezimo eziphuthumayo yendawo yakho noma uye esibhedlela esiseduze. I-LynkMedix ayikushayeli esikhundleni sakho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ingabe i-LynkMedix inikeza iseluleko sezokwelapha?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cha. Iyisofthiwe. Umtholampilo wakho uyakunakekela futhi unesibopho salokho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngubani onquma ngesicelo sami somshwalense?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Inkampani yakho yomshwalense, hhayi i-LynkMedix neze."
+   }
   }
  ]
 }

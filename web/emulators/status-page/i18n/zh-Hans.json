@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "影响范围",
   "stu_all_normal": "所有服务运行正常。",
@@ -83,6 +83,19 @@
   "stu_sc_few": "少于 5 项，因此不显示数字",
   "stu_sc_none": "没有到期的承诺",
   "stu_sc_more": "显示更早的月份",
-  "stu_sc_less": "只显示本月"
+  "stu_sc_less": "只显示本月",
+  "hl_record": "患者病历",
+  "hl_send_prescription": "发往其他药房的处方",
+  "hl_delivery": "药品配送",
+  "hl_online_pharmacy": "网上药房",
+  "hl_video": "视频就诊",
+  "hl_listening": "聆听就诊",
+  "hl_plan_calls": "电话用药提醒",
+  "hl_insurers": "连接保险公司",
+  "hl_suppliers": "连接供应商",
+  "stu_hl_title": "LynkMedix：{country}",
+  "stu_hl_note": "只有当该国规定允许时，某部分才会向真实患者开放。",
+  "stu_hl_open": "已开放",
+  "stu_hl_soon": "即将在您的国家/地区推出。"
  }
 }

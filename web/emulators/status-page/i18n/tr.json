@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Etkilenenler",
   "stu_all_normal": "Tüm hizmetler normal çalışıyor.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "5'ten az olduğu için sayı gösterilmiyor",
   "stu_sc_none": "Süresi dolan bir şey yoktu",
   "stu_sc_more": "Önceki ayları göster",
-  "stu_sc_less": "Yalnızca bu ayı göster"
+  "stu_sc_less": "Yalnızca bu ayı göster",
+  "hl_record": "Hasta kayıtları",
+  "hl_send_prescription": "Başka bir eczaneye reçeteler",
+  "hl_delivery": "İlaç teslimatı",
+  "hl_online_pharmacy": "Çevrimiçi eczane",
+  "hl_video": "Görüntülü muayeneler",
+  "hl_listening": "Muayeneyi dinleme",
+  "hl_plan_calls": "Aramayla ilaç hatırlatma",
+  "hl_insurers": "Sigortacılarla bağlantı",
+  "hl_suppliers": "Tedarikçilerle bağlantı",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Bir bölüm gerçek hastalara ancak bu ülkenin kuralları izin verdiğinde açılır.",
+  "stu_hl_open": "Açık",
+  "stu_hl_soon": "Yakında ülkenizde."
  }
 }

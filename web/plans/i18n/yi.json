@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "צוטריט פֿאַר דעם חשבון־פֿירער",
   "pf_active_cards": "אַקטיווע קאַרטלעך",
@@ -766,6 +766,21 @@
   "pv_view": "נאָר קוקן",
   "pv_viewer": "צוקוקער",
   "pv_weekly": "וועכנטלעך",
-  "pv_what_matters_most": "וואָס איז דאָס וויכטיקסטע"
+  "pv_what_matters_most": "וואָס איז דאָס וויכטיקסטע",
+  "pf_visits_per_month": "פּאַציענט־באַזוכן אַ חודש",
+  "pf_extra_1000_visits_cents": "יעדע נאָך 1000 באַזוכן",
+  "pf_health_places": "ערטער פֿון באַהאַנדלונג",
+  "pf_health_beds": "בעטן",
+  "pf_extra_10_beds_cents": "יעדע נאָך 10 בעטן",
+  "pf_health_devices": "געטיילטע מכשירים",
+  "pf_listening_minutes": "מינוט פֿון צוהערן אַ חודש",
+  "pf_extra_1000_listening_minutes_cents": "יעדע נאָך 1000 מינוט פֿון צוהערן",
+  "pf_extra_1000_members_cents": "יעדע נאָך 1000 מיטגלידער",
+  "pf_claims_per_month": "פֿאַרזיכערונג־פֿאָדערונגען אַ חודש",
+  "pf_extra_claim_cents": "יעדע נאָך אַ פֿאָדערונג",
+  "pf_deeper_reports": "טיפֿערע באַריכטן",
+  "pf_orders_per_month": "באַשטעלונגען אַ חודש",
+  "pf_agreed_prices": "פּרײַזן אָפּגערעדט מיט יעדן קונה",
+  "pf_own_system_connection": "פֿאַרבינדונג צו אײַער אייגענער סיסטעם"
  }
 }

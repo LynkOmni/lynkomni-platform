@@ -393,7 +393,19 @@
   "jobs:webhooks": false,
   "devices:devices.read": false,
   "devices:connections.read": false,
-  "devices:connections.write": true
+  "devices:connections.write": true,
+  "medix-care:visits.read": false,
+  "medix-care:visits.write": true,
+  "medix-care:records.read_with_consent": true,
+  "medix-care:counts.read": false,
+  "medix-cover:plans.write": true,
+  "medix-cover:members.write": true,
+  "medix-cover:cover.read": false,
+  "medix-cover:claims.read": false,
+  "medix-cover:claims.decide": true,
+  "medix-supply:orders.read": false,
+  "medix-supply:orders.write": true,
+  "medix-supply:recalls.write": true
  },
  "signature": {
   "secrets": [
@@ -822,7 +834,19 @@
    "jobs:webhooks": null,
    "devices:devices.read": "devices.devices",
    "devices:connections.read": "devices.connections",
-   "devices:connections.write": "devices.connections"
+   "devices:connections.write": "devices.connections",
+   "medix-care:visits.read": "medix-care.visits",
+   "medix-care:visits.write": "medix-care.visits",
+   "medix-care:records.read_with_consent": "medix-care.records",
+   "medix-care:counts.read": "medix-care.counts",
+   "medix-cover:plans.write": "medix-cover.plans",
+   "medix-cover:members.write": "medix-cover.members",
+   "medix-cover:cover.read": "medix-cover.cover",
+   "medix-cover:claims.read": "medix-cover.claims",
+   "medix-cover:claims.decide": "medix-cover.claims",
+   "medix-supply:orders.read": "medix-supply.orders",
+   "medix-supply:orders.write": "medix-supply.orders",
+   "medix-supply:recalls.write": "medix-supply.recalls"
   },
   "asked": [
    [

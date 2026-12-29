@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "Akses akuntan",
   "pf_active_cards": "Kartu aktif",
@@ -766,6 +766,21 @@
   "pv_view": "Hanya lihat",
   "pv_viewer": "Penonton",
   "pv_weekly": "Mingguan",
-  "pv_what_matters_most": "Yang paling penting"
+  "pv_what_matters_most": "Yang paling penting",
+  "pf_visits_per_month": "Kunjungan pasien per bulan",
+  "pf_extra_1000_visits_cents": "Setiap tambahan 1000 kunjungan",
+  "pf_health_places": "Tempat perawatan",
+  "pf_health_beds": "Tempat tidur",
+  "pf_extra_10_beds_cents": "Setiap tambahan 10 tempat tidur",
+  "pf_health_devices": "Perangkat bersama",
+  "pf_listening_minutes": "Menit mendengarkan per bulan",
+  "pf_extra_1000_listening_minutes_cents": "Setiap tambahan 1000 menit mendengarkan",
+  "pf_extra_1000_members_cents": "Setiap tambahan 1000 anggota",
+  "pf_claims_per_month": "Klaim per bulan",
+  "pf_extra_claim_cents": "Setiap klaim tambahan",
+  "pf_deeper_reports": "Laporan lebih mendalam",
+  "pf_orders_per_month": "Pesanan per bulan",
+  "pf_agreed_prices": "Harga yang disepakati dengan tiap pelanggan",
+  "pf_own_system_connection": "Koneksi ke sistem Anda sendiri"
  }
 }

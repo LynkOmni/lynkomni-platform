@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "Da solo: soltanto piccole cose che non fanno danni.",
   "ah_b": "Dopo che preme {confirm}: modifiche al suo lavoro.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Grazie. La sua risposta è stata contata una volta.",
   "hp_why": "Che cosa non andava?",
   "hp_yes": "Sì",
-  "title": "Pagina di aiuto"
+  "title": "Pagina di aiuto",
+  "hp_a_health_who_t": "Chi può vedere la mia cartella sanitaria?",
+  "hp_a_health_who_s": "Le persone che la curano e chiunque lei autorizzi.",
+  "hp_a_health_who_b1": "Lei vede chiunque l'abbia aperta e può interrompere la condivisione in ogni momento. In un'emergenza il personale può aprire la sua scheda di emergenza, e lei viene avvisato.",
+  "hp_a_health_who_w": "chi ha aperto la mia cartella / smettere di condividere i miei dati sanitari / la mia cartella clinica è privata",
+  "hp_a_health_emergency_t": "Che cosa faccio in un'emergenza medica?",
+  "hp_a_health_emergency_s": "Chiami il numero di emergenza della sua zona o vada all'ospedale più vicino. LynkMedix non chiama al posto suo.",
+  "hp_a_health_emergency_b1": "La sua scheda di emergenza mostra ciò che aiuta subito il personale: allergie, medicinali e chi chiamare. Mostri il codice.",
+  "hp_a_health_emergency_w": "ho bisogno di un medico adesso / scheda di emergenza / ambulanza",
+  "hp_a_health_advice_t": "LynkMedix dà consigli medici?",
+  "hp_a_health_advice_s": "No. È un programma. La sua clinica la cura e ne è responsabile.",
+  "hp_a_health_advice_b1": "LynkAssist non dice mai quale malattia ha e non sceglie mai un medicinale. Chieda alla sua clinica della sua salute.",
+  "hp_a_health_advice_w": "l'assistente può farmi una diagnosi / quale medicinale devo prendere / consiglio medico",
+  "hp_a_health_claim_t": "Chi decide sulla mia richiesta all'assicurazione?",
+  "hp_a_health_claim_s": "Il suo assicuratore, mai LynkMedix.",
+  "hp_a_health_claim_b1": "Se la risposta è no, lei vede il motivo e chi ha deciso, e può chiedere all'assicuratore di guardare di nuovo. Le cure d'emergenza non aspettano mai una risposta.",
+  "hp_a_health_claim_w": "la mia richiesta è stata respinta / ricorso all'assicuratore / la mia cura è coperta",
+  "hp_a_health_offline_t": "La clinica continua a lavorare senza internet?",
+  "hp_a_health_offline_s": "Sì. Le cartelle, i medicinali e la fila d'attesa vanno avanti.",
+  "hp_a_health_offline_b1": "Tutto viene inviato quando torna internet. Le risposte degli assicuratori e di altre strutture aspettano fino ad allora, e lo schermo lo dice.",
+  "hp_a_health_offline_w": "clinica senza rete / niente internet in clinica / le cartelle andranno perse"
  }
 }

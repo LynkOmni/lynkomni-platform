@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "اغېز لري پر",
   "stu_all_normal": "ټول خدمتونه په عادي ډول کار کوي.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "له 5 کمې دي، نو شمېره نه ښودل کېږي",
   "stu_sc_none": "د هېڅ شي وخت نه و رسېدلی",
   "stu_sc_more": "پخوانۍ میاشتې وښایاست",
-  "stu_sc_less": "یوازې دا میاشت وښایاست"
+  "stu_sc_less": "یوازې دا میاشت وښایاست",
+  "hl_record": "د ناروغانو ریکارډونه",
+  "hl_send_prescription": "بل درملتون ته نسخې",
+  "hl_delivery": "د درملو رسول",
+  "hl_online_pharmacy": "انلاین درملتون",
+  "hl_video": "ویډیويي لیدنې",
+  "hl_listening": "لیدنې ته غوږ نیول",
+  "hl_plan_calls": "د زنګ له لارې د درملو یادونه",
+  "hl_insurers": "له بیمه کوونکو سره اړیکه",
+  "hl_suppliers": "له عرضه کوونکو سره اړیکه",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "یوه برخه د اصلي ناروغانو لپاره یوازې هغه وخت خلاصېږي چې د دې هېواد قواعد اجازه ورکړي.",
+  "stu_hl_open": "خلاص",
+  "stu_hl_soon": "ژر ستاسو په هیواد کې."
  }
 }

@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Een mens stelde vast dat er een regel is overtreden. Wij zeggen welke en waarom."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie kan mijn gezondheidsdossier zien?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De mensen die u behandelen en iedereen aan wie u toestemming geeft."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wat doe ik bij een medisch noodgeval?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bel het plaatselijke noodnummer of ga naar het dichtstbijzijnde ziekenhuis. LynkMedix belt niet voor u."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Geeft LynkMedix medisch advies?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nee. Het is software. Uw kliniek geeft de zorg en is er verantwoordelijk voor."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie beslist over mijn verzekeringsclaim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Uw verzekeraar, nooit LynkMedix."
+   }
   }
  ]
 }

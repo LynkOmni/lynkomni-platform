@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "全ページを一つのファイルに (AI ツール用)",
   "dc_answer": "回答",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "足りない項目、間違った項目、またはここでは不明な項目があります。この権限の項目一覧を確認してください。",
   "dc_x_wrong_method": "このアドレスでは、GET で読み取り、POST で作成、PATCH で記録を変更します。",
   "dc_x_wrong_network": "このネットワークからはキーを使えません。アドレスをキーに追加してください。",
-  "dc_yes": "はい"
+  "dc_yes": "はい",
+  "dc_c_code": "コード"
  }
 }

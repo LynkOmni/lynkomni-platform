@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Toutes les pages en un fichier, pour les outils d’IA",
   "dc_answer": "Réponse",
@@ -175,6 +175,7 @@
   "dc_x_wrong_fields": "Des champs manquent, sont faux ou ne sont pas connus ici. Consultez la liste des champs de cette autorisation.",
   "dc_x_wrong_method": "À cette adresse, GET lit, POST crée et PATCH modifie une fiche.",
   "dc_x_wrong_network": "La clé n'est pas permise depuis ce réseau. Ajoutez l'adresse à la clé.",
-  "dc_yes": "Oui"
+  "dc_yes": "Oui",
+  "dc_c_code": "Code"
  }
 }

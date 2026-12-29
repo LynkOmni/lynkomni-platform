@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Qui peut voir mon dossier de santé ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Les personnes qui vous soignent, et celles à qui vous dites oui."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Que faire en cas d'urgence médicale ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Appelez le numéro d'urgence de votre région ou allez à l'hôpital le plus proche. LynkMedix n'appelle pas à votre place."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMedix donne-t-il des conseils médicaux ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Non. C'est un logiciel. Votre clinique vous soigne et en est responsable."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Qui décide de ma demande de remboursement ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Votre assureur, jamais LynkMedix."
+   }
   }
  ]
 }

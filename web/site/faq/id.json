@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Seseorang menemukan iklan itu melanggar aturan. Kami memberi tahu Anda aturan mana dan alasannya."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Siapa yang bisa melihat rekam kesehatan saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Orang yang merawat Anda, dan siapa pun yang Anda izinkan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apa yang harus saya lakukan saat darurat medis?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Telepon nomor darurat setempat atau pergi ke rumah sakit terdekat. LynkMedix tidak menelepon untuk Anda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah LynkMedix memberi nasihat medis?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. Ini perangkat lunak. Klinik Anda yang merawat dan bertanggung jawab."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Siapa yang memutuskan klaim asuransi saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Perusahaan asuransi Anda, tidak pernah LynkMedix."
+   }
   }
  ]
 }

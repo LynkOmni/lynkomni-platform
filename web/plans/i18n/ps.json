@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "c78160134b1cf52524c7ae09b12937faf55ec61158821281479c933c554b9ac0",
  "texts": {
   "pf_accountant_access": "د محاسب لاسرسی",
   "pf_active_cards": "فعال کارتونه",
@@ -766,6 +766,21 @@
   "pv_view": "یوازې کتل",
   "pv_viewer": "کتونکی",
   "pv_weekly": "اونیز",
-  "pv_what_matters_most": "تر ټولو مهم شی"
+  "pv_what_matters_most": "تر ټولو مهم شی",
+  "pf_visits_per_month": "په میاشت کې د ناروغانو لیدنې",
+  "pf_extra_1000_visits_cents": "هرې 1000 اضافي لیدنې",
+  "pf_health_places": "د پالنې ځایونه",
+  "pf_health_beds": "بسترې",
+  "pf_extra_10_beds_cents": "هرې 10 اضافي بسترې",
+  "pf_health_devices": "ګډې وسیلې",
+  "pf_listening_minutes": "په میاشت کې د اورېدو دقیقې",
+  "pf_extra_1000_listening_minutes_cents": "د اورېدو هرې 1000 اضافي دقیقې",
+  "pf_extra_1000_members_cents": "هر 1000 اضافي غړي",
+  "pf_claims_per_month": "په میاشت کې د بیمې غوښتنې",
+  "pf_extra_claim_cents": "هره اضافي غوښتنه",
+  "pf_deeper_reports": "ژور راپورونه",
+  "pf_orders_per_month": "په میاشت کې فرمایشونه",
+  "pf_agreed_prices": "له هر پېرودونکي سره توافق شوې بیې",
+  "pf_own_system_connection": "ستاسو له خپل سیستم سره نښلول"
  }
 }

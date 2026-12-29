@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Umuntu yasanze ryarenze ku itegeko. Tukubwira iryo ari ryo n’impamvu."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ni nde ushobora kubona dosiye yanjye y'ubuzima?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abakwitaho, n'uwo wemereye wese."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nakora iki mu gihe cy'uburwayi bwihutirwa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hamagara nimero y'ubutabazi y'aho uri cyangwa ujye ku bitaro bikwegereye. LynkMedix ntiguhamagarira."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ese LynkMedix itanga inama z'ubuvuzi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oya. Ni porogaramu. Ivuriro ryawe ni ryo rikuvura kandi ni ryo ribibazwa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ni nde ufata icyemezo ku busabe bwanjye bw'ubwishingizi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Umwishingizi wawe, si LynkMedix."
+   }
   }
  ]
 }

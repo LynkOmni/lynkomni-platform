@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "a08819e43dda9f4aa32c3d0505f2993eac9f973f26c0f5e05aa918be3bb40ea6",
+ "source_sha256": "8f8d3a2f8eedf990e4671bef0931ef77fbfff32f97e0d631d90a39ec99536465",
  "texts": {
   "stu_affects": "Inaathiri",
   "stu_all_normal": "Huduma zote zinafanya kazi kawaida.",
@@ -83,6 +83,19 @@
   "stu_sc_few": "Chini ya 5, kwa hiyo hakuna takwimu inayoonyeshwa",
   "stu_sc_none": "Hakuna kilichofika wakati",
   "stu_sc_more": "Onyesha miezi iliyopita",
-  "stu_sc_less": "Onyesha mwezi huu tu"
+  "stu_sc_less": "Onyesha mwezi huu tu",
+  "hl_record": "Rekodi za wagonjwa",
+  "hl_send_prescription": "Maagizo ya dawa kwa duka jingine",
+  "hl_delivery": "Usafirishaji wa dawa",
+  "hl_online_pharmacy": "Duka la dawa mtandaoni",
+  "hl_video": "Ziara kwa video",
+  "hl_listening": "Kusikiliza ziara",
+  "hl_plan_calls": "Vikumbusho vya dawa kwa simu",
+  "hl_insurers": "Kiungo na watoa bima",
+  "hl_suppliers": "Kiungo na wasambazaji",
+  "stu_hl_title": "LynkMedix: {country}",
+  "stu_hl_note": "Sehemu hufunguliwa kwa wagonjwa halisi pale tu kanuni za nchi hii zinaporuhusu.",
+  "stu_hl_open": "Imefunguliwa",
+  "stu_hl_soon": "Inakuja nchini mwako hivi karibuni."
  }
 }

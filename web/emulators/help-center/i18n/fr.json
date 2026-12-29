@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "7cea0a89703ae568e6b81371e0b4f4ea9d3016bbed59d2f441f0ab8826c561c6",
  "texts": {
   "ah_a": "De lui-même : seulement de petites choses sans danger.",
   "ah_b": "Après votre appui sur {confirm} : des changements dans votre travail.",
@@ -283,6 +283,26 @@
   "hp_thanks": "Merci. Votre réponse a été comptée une fois.",
   "hp_why": "Qu'est-ce qui n'allait pas ?",
   "hp_yes": "Oui",
-  "title": "Page d'aide"
+  "title": "Page d'aide",
+  "hp_a_health_who_t": "Qui peut voir mon dossier de santé ?",
+  "hp_a_health_who_s": "Les personnes qui vous soignent, et celles à qui vous dites oui.",
+  "hp_a_health_who_b1": "Vous voyez chaque personne qui l'a ouvert, et vous pouvez arrêter le partage à tout moment. En cas d'urgence, le personnel peut ouvrir votre carte d'urgence, et vous en êtes informé.",
+  "hp_a_health_who_w": "qui a ouvert mon dossier / arrêter de partager mes données de santé / mon dossier médical est-il privé",
+  "hp_a_health_emergency_t": "Que faire en cas d'urgence médicale ?",
+  "hp_a_health_emergency_s": "Appelez le numéro d'urgence de votre région ou allez à l'hôpital le plus proche. LynkMedix n'appelle pas à votre place.",
+  "hp_a_health_emergency_b1": "Votre carte d'urgence montre ce qui aide vite le personnel : allergies, médicaments et personne à appeler. Montrez son code.",
+  "hp_a_health_emergency_w": "j'ai besoin d'un médecin maintenant / carte d'urgence / ambulance",
+  "hp_a_health_advice_t": "LynkMedix donne-t-il des conseils médicaux ?",
+  "hp_a_health_advice_s": "Non. C'est un logiciel. Votre clinique vous soigne et en est responsable.",
+  "hp_a_health_advice_b1": "LynkAssist ne dit jamais quelle maladie vous avez et ne choisit jamais un médicament. Parlez de votre santé à votre clinique.",
+  "hp_a_health_advice_w": "l'assistant peut-il faire un diagnostic / quel médicament prendre / conseil médical",
+  "hp_a_health_claim_t": "Qui décide de ma demande de remboursement ?",
+  "hp_a_health_claim_s": "Votre assureur, jamais LynkMedix.",
+  "hp_a_health_claim_b1": "Si la réponse est non, vous voyez la raison et qui a décidé, et vous pouvez demander à l'assureur de regarder de nouveau. Les soins d'urgence n'attendent jamais une réponse.",
+  "hp_a_health_claim_w": "ma demande a été refusée / faire appel auprès de mon assureur / mon traitement est-il couvert",
+  "hp_a_health_offline_t": "La clinique continue-t-elle sans Internet ?",
+  "hp_a_health_offline_s": "Oui. Les dossiers, les médicaments et la file d'attente continuent.",
+  "hp_a_health_offline_b1": "Tout est envoyé quand Internet revient. Les réponses des assureurs et d'autres lieux attendent jusque-là, et l'écran le dit.",
+  "hp_a_health_offline_w": "clinique hors ligne / pas d'Internet à la clinique / les dossiers seront-ils perdus"
  }
 }

@@ -282,6 +282,38 @@
     "@type": "Answer",
     "text": "Bir kişi, reklamın bir kuralı çiğnediğini gördü. Hangisi olduğunu ve nedenini size söyleriz."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Sağlık kaydımı kim görebilir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Size bakan kişiler ve izin verdiğiniz herkes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Acil bir sağlık durumunda ne yapmalıyım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bölgenizdeki acil numarayı arayın ya da en yakın hastaneye gidin. LynkMedix sizin yerinize aramaz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMedix tıbbi öneri verir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Bu bir yazılımdır. Bakımı kliniğiniz verir ve ondan sorumludur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sigorta talebime kim karar verir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sigorta şirketiniz, asla LynkMedix değil."
+   }
   }
  ]
 }
