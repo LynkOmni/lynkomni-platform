@@ -19,13 +19,13 @@ def switches(): return Switches({"lena": "status_lead", "omar": "owner", "eng": 
 
 def turn(sw, to, t, minutes=120, what="lynkquery", countries=None):
     """One person asks, a second agrees."""
-    at = t if hasattr(sw, "public") else t // 60; r = sw.switch({"by": "lena", "what": what, "to": to, "why": "New storage", "minutes": minutes, "countries": countries}, at); assert r["ok"], r
-    r = sw.answer(what, "omar", True, at); assert r["ok"], r
+    cloud = hasattr(sw, "public"); a, k = ((), {"now": t}) if cloud else ((t // 60,), {}); r = sw.switch({"by": "lena", "what": what, "to": to, "why": "New storage", "minutes": minutes, "countries": countries}, *a, **k); assert r["ok"], r
+    r = sw.answer(what, "omar", True, *a, **k); assert r["ok"], r
 
 
 def back(sw, t, what="lynkquery"):
     for step in ("staff", "country", "everyone"):
-        r = sw.open(what, "eng", step, True, "RW", t) if hasattr(sw, "public") else sw.open(what, "eng", step, t // 60, True, "RW"); assert r["ok"], r
+        r = sw.open(what, "eng", step, True, country="RW", now=t) if hasattr(sw, "public") else sw.open(what, "eng", step, t // 60, True, "RW"); assert r["ok"], r
 
 
 class Rest(unittest.TestCase):
@@ -94,7 +94,7 @@ class Rest(unittest.TestCase):
 
 class OnThePlatform(Joined):
     def setUp(self):
-        super().setUp(); self.begin(); self.sw = self.p.switches
+        super().setUp(); self.begin(); self.sw = self.p.switches; self.p.account.ways.step_up_valid = lambda *a, **k: True      # the fresh proof is tested where it lives
         for who, role in (("omar", "owner"), ("lena", "status_lead"), ("eng", "engineer_on_call")): self.sw.set_staff(who, role, "omar")
 
     def test_an_automation_waits_and_runs_once_afterwards(self):
