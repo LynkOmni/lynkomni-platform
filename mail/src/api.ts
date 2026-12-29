@@ -18,7 +18,7 @@ import { FUNCTIONS, TIER_LIMITS } from "./plan.generated.js";
 import { randomName, sha256Hex, utf8 } from "./bytes.js";
 import { asciiDomain, domainOf, isAddress, plain } from "./address.js";
 import { clean, escapeText } from "./clean.js";
-import { fileOf, htmlWords, readMail } from "./mime.js";
+import { fileOf, htmlWords, readMail } from "./mime.js"; import { codeIn } from "./code.js"; import { freshWords } from "./promise.js"; import { helpShort, helpWords, helpWrite, LANGS, TONES, usable, WRITES, type Smart } from "./smart.js";
 import { newcomers } from "./many.js";
 import { seeInto } from "./see.js";
 import type { PushTo } from "./push.js";
@@ -45,7 +45,7 @@ export interface ApiWorld {
   warn(company: string, mailbox: string, key: string, t: Told): Promise<void>;
   /** The way back in, sent to the address outside. */
   wayBack(to: string, code: string, opens: number): Promise<void>;
-  /** The public half of the server's key for alerts, or nothing when alerts for a closed app are not set up. */ pushKey?(): Promise<string>;
+  /** The public half of the server's key for alerts, or nothing when alerts for a closed app are not set up. */ pushKey?(): Promise<string>; /** The language model for the smart help. Without one, or with one that keeps what it is sent, there is no smart help. */ smart?: Smart;
   now(): number; /** Hears what broke, with the number the person sees. */ broke(ref: string, e: unknown): void;
 }
 export type Args = Record<string, unknown>;
@@ -84,6 +84,13 @@ async function standing(k: Kit, m: MessageRow) {
   return { rows: at.filter((x) => x.w).sort((x, y) => x.w!.deep - y.w!.deep).map(({ id, w }) => { const b = all.find((x) => x.id === id), mine = s.marks.filter((x) => x.mailbox === id && x.what !== "called"), last = mine[mine.length - 1]; return { address: b?.address ?? "", name: b?.name ?? "", here: id === k.info.id, place: w!.place, did: last ? { what: last.what, who: people.get(last.who) ?? "", at: last.at } : null, called: s.marks.find((x) => x.mailbox === id && x.what === "called")?.at ?? null }; }), next: s.next };
 }
 async function opened(k: Kit, m: MessageRow, how: { show: boolean; light: boolean; mark: boolean }) { const { show, light } = how, mail = readMail(await rawOf(k, m)), c = clean(mail.html || `<div>${escapeText(mail.text).replace(/\r?\n/g, "<br>")}</div>`, { pictures: show ? "show" : "ask", light, via: (u) => `${k.where.place ?? ""}/api/picture?box=${encodeURIComponent(k.info.id)}&id=${encodeURIComponent(m.id)}&url=${encodeURIComponent(u)}`, inside: (cid) => { const f = mail.files.find((x) => x.cid === cid); return f ? fileLink(k, m.id, f.path) : null; } }); if (how.mark && !m.read) await k.box.act({ ids: [m.id] }, "read", { now: k.now, who: k.who.person }); const hide = await k.box.unsure(m.id); const wish = m.info.asks && !m.info.asked && !m.mine && ["inbox", "archive", "snoozed"].includes(m.place) && has("read_receipt", k.tier) ? await k.box.seenWish() : ""; if (how.mark && wish === "always" && await k.co.may(k.who.person, k.info.id, "answer") && await k.box.saySeen(m.id, true, k.info.address, k.now)) await k.w.wake(k.who.company, k.info.id); return { ...seen(m), ...(wish === "ask" ? { seen_ask: true } : {}), html: hidePays(c.html, hide), ...(hide.length ? { preview: hidePays(m.preview, hide) } : {}), designed: !!mail.html, cards: m.info.proof.dmarc === "pass" && m.place !== "spam" ? cardsIn(mail.html) : [], pictures: c.pictures.length, trackers: c.trackers, false_links: c.false_links, cut: c.cut, waits: { n: c.waits.length, bytes: c.waits.reduce((n, w) => n + (w.bytes || (mail.files.find((f) => f.cid === w.cid)?.bytes.length ?? 0)), 0) }, handled: await k.box.handled(m.id), standing: await standing(k, m), ...(m.info.must && has("must_read_notice", k.tier) ? { must: { id: m.info.must, ...await k.co.mustMine(m.info.must, k.who.person) } } : {}), invite: has("calendar_beside_the_mail", k.tier) ? await invited(k, m, mail.files.some((f) => f.type === "text/calendar" || /\.ics$/i.test(f.name)) ? await rawOf(k, m) : null) : null }; }
+/** One help from the model: only when there is one, it is wanted and there is some left; what doesn't come doesn't count. */
+async function smartly<T>(k: Kit, go: (s: Smart) => Promise<T>): Promise<T> { const s = k.w.smart; need(usable(s), "smart_none"); await k.co.smartTake(k.who.person, k.most("smart_help_a_month"), k.now); try { return await go(s!); } catch (e) { await k.co.smartBack(k.who.person, k.now); throw e; } }
+/** The words of a talk for the model, each person's own only and the newest thirty. Nothing that may be a trap: a few neat lines would make it look honest. */
+async function talkOf(k: Kit, thread: number, upTo = ""): Promise<{ id: string; from: string; words: string; code: string }[]> {
+  const all = (await k.box.thread(thread)).filter((m) => m.place !== "trash"), end = upTo ? all.findIndex((m) => m.id === upTo) + 1 : all.length, l = all.slice(0, end).slice(-30); need(l.length, "message_unknown", String(thread)); for (const m of l) need(m.place !== "spam" && m.place !== "held" && !(m.info.money && (await k.box.unsure(m.id)).length), "smart_unsafe");
+  return Promise.all(l.map(async (m) => { const mail = readMail(await rawOf(k, m)), words = freshWords(mail.text.trim() ? mail.text : htmlWords(mail.html)); return { id: m.id, from: m.from.name || plain(m.from.address).split("@")[0]!, words, code: codeIn(m.subject, words) }; }));
+}
 const seen = ({ raw: _raw, ...m }: MessageRow): Omit<MessageRow, "raw"> => m;
 const message = async (k: Kit, id: string): Promise<MessageRow> => { const m = await k.box.message(id); if (!m) { const by = await k.box.wasTaken(id); need(!by, "mail_taken", by?.name ?? ""); } need(m, "message_unknown", id); return m!; }, rawOf = async (k: Kit, m: MessageRow): Promise<Uint8Array> => { const r = await k.keep.read(m.raw); need(r, "message_unknown", m.id); return r!; };
 const mine = async (k: Kit): Promise<string[]> => [k.info.address, ...await k.co.addressesOf(k.info.id)], ours = async (k: Kit): Promise<string[]> => (await k.co.domains()).map((d) => d.name);
@@ -118,6 +125,22 @@ export const CALLS: Record<string, Call> = {
   /** What stands in the company's signature about this person, and what only the company may change. */
   "me.details": { fn: "assigned_to_staff", may: "me", run: async (k) => { const { photo: _p, email: _e, ...d } = await k.co.seenAs(k.who.person); return { details: d, locked: await k.co.lockedDetails(), used: await k.co.usedDetails() }; } },
   "me.details.set": { fn: "assigned_to_staff", may: "me", run: (k, a) => k.co.setDetails(k.who.person, a.o("details", 20_000), "self") },
+
+  // ---- smart help: a model reads and writes, a person decides
+  "smart": { fn: "off_switch", may: "me", run: async (k) => ({ ready: usable(k.w.smart), most: k.most("smart_help_a_month"), ...await k.co.smartState(k.who.person, k.now) }) },
+  "smart.set": { fn: "off_switch", may: "me", run: (k, a) => k.co.setSmart(k.who.person, a.b("on")) },
+  "smart.write": { fn: "write_and_reply", may: "answer", run: async (k, a) => {
+    const how = a.one("how", WRITES), id = a.so("id"), l = how === "reply" ? await talkOf(k, (await message(k, id)).thread, id) : [];
+    return smartly(k, (s) => helpWrite(s, { how, told: a.so("told", 4000), text: a.so("text", 60_000), tone: a.has("tone") && a.s("tone", 20) ? a.one("tone", TONES) : "", read: l.slice(-6), name: k.info.name }));
+  } },
+  "smart.short": { fn: "short_summary", may: "read", run: async (k, a) => {
+    const thread = a.n("thread"), lang = a.one("lang", LANGS), l = await talkOf(k, thread), last = l[l.length - 1]; need(last, "message_unknown"); const what = `short/${lang}`, st = await k.co.smartState(k.who.person, k.now);
+    if (st.company && st.mine) { const had = await k.box.aid(last!.id, what); if (had) return had; } const v = { ...await smartly(k, (s) => helpShort(s, l, lang)), count: l.length }; await k.box.keepAid(last!.id, what, thread, v, k.now); return v;
+  } },
+  "smart.words": { fn: "translate", may: "read", run: async (k, a) => {
+    const m = await message(k, a.s("id")), to = a.one("to", LANGS), what = `words/${to}`, st = await k.co.smartState(k.who.person, k.now); need(m.place !== "held", "smart_unsafe"); if (st.company && st.mine) { const had = await k.box.aid(m.id, what); if (had) return had; }
+    const mail = readMail(await rawOf(k, m)), v = await smartly(k, (s) => helpWords(s, { subject: m.subject, words: mail.text.trim() ? mail.text : htmlWords(mail.html) }, to)); await k.box.keepAid(m.id, what, null, v, k.now); return v;
+  } },
 
   // ---- reading and sorting
   "mail.list": { fn: "conversations", may: "read", run: async (k, a) => { const r = await k.box.list(a.s("place") === "g:me" ? `g:${k.who.person}` : a.s("place"), { limit: a.has("limit") ? a.n("limit", 1, 200) : 50, next: a.so("next"), unread: a.has("unread") && a.b("unread"), but: a.so("but", 40), who: k.who.person }), folk = r.rows.some((x) => x.given) ? new Map((await k.co.whoOpens(k.info.id)).map((p) => [p.id, p.name])) : null; return { ...r, rows: r.rows.map((x) => ({ ...x, given: x.given ? { person: x.given.person, state: x.given.state, name: folk!.get(x.given.person) ?? x.given.person, me: x.given.person === k.who.person } : null })) }; } },
@@ -374,6 +397,8 @@ export const CALLS: Record<string, Call> = {
   "run.record.onward": { fn: "record_of_actions", may: "run", run: (k) => k.co.onward() },
   "run.record.onward.set": { fn: "record_of_actions", may: "own", run: async (k, a) => { const url = a.so("url", 1000).trim(); if (!url) { await k.co.setOnward("", ""); return { secret: "" }; } need(/^https:/i.test(url) && mayAsk(url), "address_wrong", url); const secret = randomName(32); await k.co.setOnward(url, secret); return { secret }; } },
   // ---- mail on its way in and out of the company
+  "run.smart": { fn: "off_switch", may: "run", run: async (k) => ({ ready: usable(k.w.smart), on: (await k.co.smartState("", k.now)).company }) },
+  "run.smart.set": { fn: "off_switch", may: "run", run: (k, a) => k.co.setSmart("", a.b("on")) },
   "run.flows": { fn: "mail_flow_rules", may: "run", run: async (k) => ({ flows: await k.co.flows(), risky: RISKY }) },
   "run.flows.save": { fn: "mail_flow_rules", may: "run", run: async (k, a) => { const f = a.o<Flow>("flow", 100_000), id = f.id || `flow${randomName(6)}`; need(typeof f.name === "string" && Array.isArray(f.when) && Array.isArray(f.then) && Array.isArray(f.endings), "asked_wrong", "flow"); if (f.then.some((d) => d.do === "copy" || d.do === "route")) need((await k.co.duty(k.who.person)).kind === "owner", "owner_only"); await k.co.saveFlow({ id, name: f.name, way: f.way, all: f.all !== false, when: f.when, outside: f.outside === true, endings: f.endings.map(String), then: f.then, on: f.on !== false }); return { id }; } },
   "run.flows.drop": { fn: "mail_flow_rules", may: "run", run: (k, a) => k.co.dropFlow(a.s("id", 40)) },

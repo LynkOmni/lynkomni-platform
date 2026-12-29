@@ -5,7 +5,7 @@ import { marks, one, pieces, shape, type Sql } from "./store.js";
 import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
 import { Deeds, type Deed, type DeedAsk, type Doneness, type Onward } from "./deeds.js";
 import { domainIn, inside, Roles, RUNS, type Duty, type Role, type Touch } from "./roles.js";
-import { Musts, type Must, type MustAsk, type MustReader } from "./must.js"; import { HouseRules, type Figures, type Flow, type Keep, type Report } from "./house.js";
+import { Smarts, type SmartState } from "./smart.js"; import { Musts, type Must, type MustAsk, type MustReader } from "./must.js"; import { HouseRules, type Figures, type Flow, type Keep, type Report } from "./house.js";
 import { asciiDomain, domainOf, isAddress, localOf, plain, withoutPlus } from "./address.js";
 
 export type MailboxKind = "person" | "shared" | "desk" | "machine";
@@ -64,8 +64,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.house = new HouseRules(s); this.must = new Musts(s); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -342,6 +342,11 @@ export class Company {
 
   // ---- house rules and figures ------------------------------------------------------------------------------------------------------------
   // ---- messages everybody confirms they have read
+  smartState(person: string, now: number): SmartState { return this.smart.state(person, now); }
+  /** Turns the smart help on or off: for one person, or with "" for the whole company. */
+  setSmart(person: string, on: boolean): void { this.smart.set(person, on); }
+  smartTake(person: string, most: number | null, now: number): void { this.s.tx(() => this.smart.take(person, most, now)); }
+  smartBack(person: string, now: number): void { this.smart.back(person, now); }
   musts(): Must[] { return this.must.all(); }
   mustGet(id: string): Must | null { return this.must.get(id); }
   mustReaders(id: string, read: boolean, after = "", limit = 200): { rows: MustReader[]; next: string } { return this.must.readers(id, read, after, limit); }

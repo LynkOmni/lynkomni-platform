@@ -16,7 +16,7 @@ import { marks, one, pieces, shape, type Row, type Sql, type Value } from "./sto
 import { oneEmoji, REACT_MOST, REACT_WAIT, whoGets, type Small } from "./small.js";
 import { compile, INSIDE_TABLE, spaced, WORDS_TABLE } from "./search.js";
 import { emptyFor, letterFor, Masses, PACE, AT_ONCE, type Going, type Limited, type Mass, type Reader } from "./merge.js";
-import { Vows, type Promised } from "./promise.js";
+import { Aids } from "./smart.js"; import { Vows, type Promised } from "./promise.js";
 import { Todo, type Jot, type List, type Task, type TaskIn } from "./todo.js"; import { Diary, type Cal, type Changed, type Invited, type Plan, type Scope, type Show, type Whole } from "./diary.js"; import { writeIcs, type Happening, type IcsFile, type Method } from "./ics.js";
 import { Pays, paysIn, type Money, type PayTo } from "./money.js";
 import { decide, type Condition, type Doing, type Rule } from "./rules.js";
@@ -119,8 +119,8 @@ export const subjectKey = (s: string): string => { let t = s.trim(); for (let i 
 const RE = /^\s*(\[[^\]]{1,40}\]\s*)?(re|fwd?|aw|wg|sv|vs|tr|rv|antw|回复|答复|返信|رد|ответ)\s*(\[\d+\])?\s*[:：]/iu;
 
 export class Mailbox {
-  private asks: Asks; private moves: Moves; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota;
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.vow = new Vows(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
+  private asks: Asks; private moves: Moves; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota; private aids: Aids;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.vow = new Vows(s); this.aids = new Aids(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
 
   // ---- the address book -------------------------------------------------------------------------------------------------------------
   contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
@@ -362,6 +362,9 @@ export class Mailbox {
     });
   }
   /** The accounts in an email that a person still has to check before they are shown. */
+  /** An answer of the smart help that was made from an email before, or nothing. */
+  aid(family: string, what: string): unknown { return this.aids.get(family, what); }
+  keepAid(family: string, what: string, thread: number | null, data: unknown, now: number): void { if (this.message(family)) this.aids.put(family, what, thread, data, now); }
   unsure(family: string): PayTo[] { const m = this.message(family)?.info.money; return m?.state === "changed" || m?.state === "bad" ? this.pays.open(family) : []; }
   /** A person checked the account with the sender another way, or found out that it is a trick: then the email goes to spam, and so does every later one with that account. */
   payChecked(family: string, ok: boolean, by: string, now: number): { undo: string } {
@@ -390,7 +393,7 @@ export class Mailbox {
     }
     const all = [...found].sort((a, b) => a - b);
     if (all.length) {
-      const keep = all[0]!;
+      const keep = all[0]!; if (all.length > 1) this.aids.join(all);
       for (const t of all.slice(1)) {                                 // the email in the middle arrived last and joins the two halves
         this.s.run("UPDATE messages SET thread = ? WHERE thread = ?", keep, t); this.s.run("UPDATE OR IGNORE mids SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM mids WHERE thread = ?", t);
         if (one<{ muted: number }>(this.s, "SELECT muted FROM threads WHERE n = ?", t)?.muted) this.s.run("UPDATE threads SET muted = 1 WHERE n = ?", keep);
@@ -641,9 +644,9 @@ export class Mailbox {
     this.after(id, { machine: m.info.machine, from: m.from }, { how: { wroteTo: m.wrote_to[0] ?? "", steps, path: [], up: "", answered: false, bill: m.info.bill, mine, now }, path: m.info.path, doings: [], from, auto_at: k?.auto_at ?? 0, known: (k?.went ?? 0) > 0, vip: k?.vip === 1, quiet: true });
   }
   private forget(n: number, now: number): void {
-    const r = one<{ raw: string; id: string }>(this.s, "SELECT raw, id FROM messages WHERE n = ?", n); if (!r) return;
+    const r = one<{ raw: string; id: string; thread: number }>(this.s, "SELECT raw, id, thread FROM messages WHERE n = ?", n); if (!r) return;
     for (const t of ["message_labels", "files"]) this.s.run(`DELETE FROM ${t} WHERE message = ?`, n);
-    this.s.run("DELETE FROM words WHERE rowid = ?", n); this.s.run("DELETE FROM inside WHERE rowid >= ? AND rowid < ?", n * 20, n * 20 + 20); this.pays.gone(r.id); this.vow.gone(r.id); this.s.run("DELETE FROM messages WHERE n = ?", n);
+    this.s.run("DELETE FROM words WHERE rowid = ?", n); this.s.run("DELETE FROM inside WHERE rowid >= ? AND rowid < ?", n * 20, n * 20 + 20); this.pays.gone(r.id); this.vow.gone(r.id); this.aids.gone(r.id, r.thread); this.s.run("DELETE FROM messages WHERE n = ?", n);
     this.s.run("DELETE FROM kin WHERE family = ?", r.id); this.s.run("DELETE FROM nods WHERE family = ?", r.id); this.s.run("DELETE FROM marks WHERE family = ?", r.id);
     if (!one(this.s, "SELECT 1 FROM messages WHERE raw = ? LIMIT 1", r.raw)) this.job("drop", `drop:${r.raw}`, { raw: r.raw }, now);
   }
