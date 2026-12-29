@@ -285,5 +285,18 @@
   "on": null,
   "by": [],
   "note": "The last way of each until the lawyer and the payment partner confirm it (ledger item booking_country_rules)."
+ },
+ "station": {
+  "unit": null,
+  "regulated_prices": null,
+  "discount_below_legal": null,
+  "base_temperature": null,
+  "card_at_charger": null,
+  "sealed_meter": null,
+  "assisted_fuelling": null,
+  "delivery_licence": null,
+  "plate_days_max": null,
+  "confirmed": false,
+  "note": "Set per country after the lawyer's review of its fuel, charging and price rules (ledger item station_country_rules); unknown until then."
  }
 }

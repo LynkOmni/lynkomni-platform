@@ -343,5 +343,18 @@
   "read_by": null,
   "day": null,
   "note": "Answered only by this country's health lawyer (ledger item health_country_rules); unknown until then, and the safe setting of catalog/health-countries.v1.json applies."
+ },
+ "station": {
+  "unit": null,
+  "regulated_prices": null,
+  "discount_below_legal": null,
+  "base_temperature": null,
+  "card_at_charger": null,
+  "sealed_meter": null,
+  "assisted_fuelling": null,
+  "delivery_licence": null,
+  "plate_days_max": null,
+  "confirmed": false,
+  "note": "Set per country after the lawyer's review of its fuel, charging and price rules (ledger item station_country_rules); unknown until then."
  }
 }

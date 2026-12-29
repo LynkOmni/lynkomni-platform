@@ -100,3 +100,11 @@ export function fuFleetLeft(c: FuCard): number | null {
   const x = [c.fill, c.day === null ? null : c.day - c.used_day, c.month === null ? null : c.month - c.used_month, c.tank].filter((v): v is number => v !== null); return x.length ? Math.max(0, Math.min(...x)) : null;
 }
 export const fuRationLeft = (limit: number, used: number): number => Math.max(0, limit - used);
+
+// ---- the country's own rules ---------------------------------------------------------------------------------------------------
+export interface FuCountry { unit: FuUnit | null; regulated_prices: boolean | null; discount_below_legal: boolean | null; base_temperature: boolean | null; card_at_charger: boolean | null; plate_days_max: number | null; confirmed: boolean }
+/** What holds at a station: the country's rule once a lawyer confirmed it, else the business's own word, and the careful answer where
+ *  neither is known: no discount below an official price, nothing corrected for temperature, and no number plate kept. */
+export function fuCountryRules(c: FuCountry | null, own: { unit: FuUnit; regulated: boolean }): { unit: FuUnit; regulated: boolean; no_discount: boolean; base: boolean; card_at_charger: boolean; plate_days: number } {
+  const k = c?.confirmed ? c : null, regulated = k?.regulated_prices ?? own.regulated; return { unit: k?.unit ?? own.unit, regulated, no_discount: regulated && k?.discount_below_legal !== true, base: k?.base_temperature === true, card_at_charger: k?.card_at_charger !== false, plate_days: k?.plate_days_max ?? 0 };
+}

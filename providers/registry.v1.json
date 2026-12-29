@@ -4584,6 +4584,15 @@
    "done_when": "A country's booking settings are confirmed in its pack and booking.confirmed is true."
   },
   {
+   "id": "station_country_rules",
+   "name": "LynkStation's rules per country",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Blueprint 88: the legal unit of fuel, official prices, discounts below them, a standard temperature, contactless cards and signed meters at chargers, help for drivers, delivery licences and how long a number plate may be kept differ by country and need the lawyer (REMINDER item 10). Every pack carries them as unknown (tools/country_station.py) and the safe default applies meanwhile.",
+   "placeholders": [],
+   "done_when": "A country's station settings are confirmed in its pack and station.confirmed is true."
+  },
+  {
    "id": "exchange_crypto_referral",
    "name": "LynkExchange crypto referral",
    "blocks": [],

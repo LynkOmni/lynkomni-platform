@@ -17,6 +17,13 @@ class Station(unittest.TestCase):
         r = subprocess.run([sys.executable, "tools/station_vectors.py", "--check"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
+    def test_every_country_has_its_settings_and_none_is_invented(self):
+        r = subprocess.run([sys.executable, "tools/country_station.py", "--check"], cwd=ROOT, capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stdout)
+        import json
+        for n in os.listdir(os.path.join(ROOT, "contract", "country-packs")):
+            with open(os.path.join(ROOT, "contract", "country-packs", n), encoding="utf-8") as f: x = json.load(f)["station"]
+            self.assertTrue(x["confirmed"] or all(v is None for k, v in x.items() if k not in ("confirmed", "note")), n)
+
     def test_the_check_really_catches_a_broken_register(self):
         for change in (lambda r: r["pay"]["offline"].remove("cash"), lambda r: r["pay"]["offline"].append("card"), lambda r: r["roles"]["decide"].append("cashier"), lambda r: r["prices"].update(regulated_people=1),
                        lambda r: r["tanks"]["leak"].update(days_min=3), lambda r: r["tanks"].update(allow_bp=0.5), lambda r: r.update(rule="")):

@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { fuAmount, fuAtBase, fuCash, fuChargeBill, fuConvert, fuDelivery, fuDiscounted, fuFleetLeft, fuFleetWhy, fuFromDip, fuLeak, fuMeter, fuShare, fuStopAt, fuTankDay } from "../src/station.js";
+import { fuAmount, fuAtBase, fuCash, fuChargeBill, fuConvert, fuCountryRules, fuDelivery, fuDiscounted, fuFleetLeft, fuFleetWhy, fuFromDip, fuLeak, fuMeter, fuShare, fuStopAt, fuTankDay } from "../src/station.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/station.v1.json", import.meta.url).pathname, "utf8"));
 test("fills, prepaid stops, units, cash, meters and discounts", () => {
@@ -24,4 +24,9 @@ test("chargers share the limit, a charge is billed by time of day, and fleet lim
   for (const c of V.share) { const g = fuShare(c.limit, c.cars); assert.deepEqual(g, c.out); assert.ok(Object.values(g).reduce((a, b) => a + b, 0) <= c.limit); }
   for (const c of V.bills) { const b = fuChargeBill(c.readings, V.plans[c.plan], c.offset, c.left); assert.deepEqual(b, c.out); assert.equal(b.lines.reduce((a, l) => a + l.wh, 0), c.readings.at(-1)[1] - c.readings[0][1]); }
   for (const c of V.fleet) { assert.deepEqual(fuFleetWhy(c.card, c.ask), c.out); assert.equal(fuFleetLeft(c.card), c.left); }
+});
+test("a country's rule holds once it is confirmed; until then the careful answer", () => {
+  const own = { unit: "litre" as const, regulated: true }, c = { unit: "us_gallon" as const, regulated_prices: false, discount_below_legal: true, base_temperature: true, card_at_charger: false, plate_days_max: 14, confirmed: false };
+  for (const x of [null, c]) assert.deepEqual(fuCountryRules(x, own), { unit: "litre", regulated: true, no_discount: true, base: false, card_at_charger: true, plate_days: 0 });
+  assert.deepEqual(fuCountryRules({ ...c, confirmed: true }, own), { unit: "us_gallon", regulated: false, no_discount: false, base: true, card_at_charger: false, plate_days: 14 });
 });

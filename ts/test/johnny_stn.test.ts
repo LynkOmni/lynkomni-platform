@@ -269,3 +269,10 @@ test("STN-20: head office closes a month: 300 stations, own, dealer and consignm
   assert.equal(200 * 30_000 * 120 + 200 * 2_000 * 120 - 110_400_000, m.stock);
   assert.deepEqual(hq.see("2027-01", "d1").map((r) => r.station), ["S1"]); assert.deepEqual(hq.see("2027-01", "d1", "S4"), []); assert.deepEqual(hq.see("2027-01", "nobody"), []); assert.equal(hq.see("2027-01", "ona").length, 300); assert.deepEqual(hq.looks.map((l) => l.ok), [true, false, false, true]);
 });
+
+test("STN-02 and STN-04 (chargers): what a charger did while nobody listened comes in with its own times", () => {
+  const { s, go } = world(), c = new FuChargers(s, points(2, 11_000), 22_000, FLAT), at = { 1: "E1", 2: "E2" }; go(24 * H);
+  const facts = [{ kind: "start", t: T0 + H, point: 1, charge: "7", wh: 1_000 }, { kind: "meter", t: T0 + 2 * H, point: 1, charge: "7", wh: 9_000 }, { kind: "end", t: T0 + 3 * H, point: 1, charge: "7", wh: 16_000 }, { kind: "state", t: T0 + 3 * H + 300, point: 1, state: "free" }, { kind: "start", t: T0 + 4 * H, point: 2, charge: "tx-9", wh: null }, { kind: "meter", t: T0 + 4 * H + 60, point: 2, charge: "tx-9", wh: 500 }, { kind: "unknown_end", t: T0, charge: "99", wh: 5 }];
+  c.hear(facts, at, 11_000); c.hear(facts.slice(0, 6), at, 11_000); assert.deepEqual([c.list.length, c.list[0]!.readings.map((r) => r[0] - T0), c.list[0]!.state, c.list[0]!.bill!.total, c.list[0]!.left], [2, [H, 2 * H, 3 * H], "done", 600, T0 + 3 * H + 300]);       // 15 kWh at 0.40, said twice and billed once
+  assert.deepEqual([c.list[1]!.readings[0], c.list[1]!.state, c.unplaced.map((x) => x.charge)], [[T0 + 4 * H, 500], "charging", ["99"]]);
+});
