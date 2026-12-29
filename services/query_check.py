@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import urllib.parse
 import zlib
+import zoneinfo
 
 from services import query as Q
 from services.query_keep import Refused
@@ -46,6 +47,21 @@ def text_of(body, headers):
     except (LookupError, ValueError, TypeError, AttributeError): return body.decode("utf-8", "replace")
 
 
+def strip(address, drop):
+    """An address without the extras behind the question mark that do not matter: named ones, `utm_*` by their beginning, `*` all."""
+    p, q, extra = address.partition("?")
+    if not q: return address
+    keep = [x for x in extra.split("&") if not any(x.partition("=")[0] == d or (d.endswith("*") and x.startswith(d[:-1])) for d in drop)]
+    return p + ("?" + "&".join(keep) if keep else "")
+
+
+def outside(address, scope):
+    """Whether a check leaves this address out: named to be left out, or not among the only ones to be read."""
+    u = urllib.parse.urlsplit(address); path = u.path or "/"
+    if scope["leave"] and path.startswith(tuple(scope["leave"])): return True
+    return bool(scope["only"]) and (path + ("?" + u.query if u.query else "") not in scope["only"] and path not in scope["only"] if scope["exact"] else not path.startswith(tuple(scope["only"])))
+
+
 class QueryCheck:
     TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_file", "qy_uses")
 
@@ -63,7 +79,7 @@ class QueryCheck:
         create table if not exists qy_own(id integer primary key, owner text, site text, address text, path text, day text, what text, was text, now text);
         create table if not exists qy_aside(owner text, site text, id text, page text, why text, who text, at integer, primary key(owner, site, id, page));
         create table if not exists qy_rule(id integer primary key, owner text, site text, part text, how text, words text, at integer, seen integer default 0, unique(owner, site, part, how, words));
-        create table if not exists qy_scope(owner text, site text, leave text, most integer, every text, primary key(owner, site));
+        create table if not exists qy_scope(owner text, site text, leave text, most integer, every text, more text, primary key(owner, site));
         create table if not exists qy_rulehit(owner text, site text, rule integer, address text, broken integer, primary key(owner, site, rule, address)) without rowid;
         create table if not exists qy_file(id integer primary key, owner text, site text, kind text, address text, status integer, bytes integer, seen_at integer, silent integer default 0, n integer default 0, pages text, unique(owner, site, kind, address));
         create table if not exists qy_uses(owner text, site text, address text, html integer, files text, primary key(owner, site, address)) without rowid;
@@ -91,7 +107,7 @@ class QueryCheck:
         if most and most < left: s.db.execute("update qy_run set most=? where id=?", (most, i)); left = most
         u = urllib.parse.urlsplit(front); host, other = u.hostname, u.hostname[4:] if u.hostname.startswith("www.") else "www." + u.hostname
         s._probe(owner, site, t, robots=front + "robots.txt", llms=front + "llms.txt", unknown=f"{front}lynk-{secrets.token_hex(8)}", http=f"http://{host}/" if u.scheme == "https" else None, host=f"{u.scheme}://{other}/")
-        s._add(owner, site, i, left, [front], t); s.db.commit()
+        c = s.scope(owner, site); s._add(owner, site, i, left, [front, *(urllib.parse.urljoin(front, p) for p in (c["only"] if c["exact"] else []))], t); s.db.commit()
         return i
 
     def _probe(s, owner, site, t, **what):
@@ -100,10 +116,11 @@ class QueryCheck:
 
     def _add(s, owner, site, run, most, addresses, t):
         """New addresses of this website, each once in a check and never more than the plan holds. One path with endless extras is cut short."""
-        n = s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0]; leave = tuple(s.scope(owner, site)["leave"])
+        n = s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0]; c, front = s.scope(owner, site), s.q._site(owner, site)["front"]
         for a in addresses:
             if n >= most: return
-            if leave and (urllib.parse.urlsplit(a).path or "/").startswith(leave) and a != s.q._site(owner, site)["front"]: continue
+            if c["drop"]: a = strip(a, c["drop"])
+            if a != front and outside(a, c): continue
             if s.q.host_of(a) != site or len(a) > Q.ROBOT["address_max"]: continue
             p, _, extra = a.partition("?")
             if extra and s.db.execute("select count(*) from qy_part where run=? and address>=? and address<?", (run, p + "?", p + "@")).fetchone()[0] >= SAME_PATH: continue
@@ -273,18 +290,23 @@ class QueryCheck:
 
     # ---- what a check reads (through query_keep.apply)
     def scope(s, owner, site):
-        r = s.db.execute("select leave, most, every from qy_scope where owner=? and site=?", (owner, site)).fetchone(); return {"leave": json.loads(r[0]), "most": r[1], "every": r[2]} if r else {"leave": [], "most": None, "every": "week"}
+        r = s.db.execute("select leave, most, every, more from qy_scope where owner=? and site=?", (owner, site)).fetchone(); plain = {"only": [], "exact": False, "drop": [], "slow": False, "day": None, "hour": None, "zone": ""}
+        return {"leave": json.loads(r[0]), "most": r[1], "every": r[2], **plain, **json.loads(r[3] or "{}")} if r else {"leave": [], "most": None, "every": "week", **plain}
 
     def _scope(s, owner, d, at, now):
         site, R = s.q.keep._own(owner, d["site"]), Q.REG["scope"]; l = [str(x).strip() for x in d["leave"]] if isinstance(d["leave"], list) else None
         if l is None or len(l) > R["leave_most"] or any(not x.startswith("/") or len(x) > R["letters"] or x == "/" for x in l) or d["every"] not in R["every"] or not (d["most"] is None or Q.REG["plans"] and type(d["most"]) is int and 1 <= d["most"] <= 1_000_000): raise Refused("not_complete")
-        s.db.execute("insert or replace into qy_scope values(?,?,?,?,?)", (owner, site, json.dumps(l), d["most"], d["every"])); s._left_out(owner, site); return site
+        only, drop = ([str(x).strip() for x in d.get(k) or []] if isinstance(d.get(k) or [], list) else None for k in ("only", "drop")); day, hour, zone = d.get("day"), d.get("hour"), d.get("zone") or ""
+        if only is None or drop is None or len(only) > R["only_most"] or len(drop) > R["drop_most"] or any(not x.startswith("/") or len(x) > R["letters"] for x in only) or any(not re.fullmatch(r"[\w.\[\]-]{1,60}\*?|\*", x) for x in drop): raise Refused("not_complete")
+        if (day is not None and (type(day) is not int or not 0 <= day <= 6)) or (hour is not None and (type(hour) is not int or not 0 <= hour <= 23)) or ((day is None) != (hour is None)) or (day is not None and zone not in zoneinfo.available_timezones()): raise Refused("not_complete")
+        more = {"only": only, "exact": bool(d.get("exact")) and bool(only), "drop": drop, "slow": bool(d.get("slow")), "day": day, "hour": hour, "zone": zone if day is not None else ""}
+        s.db.execute("insert or replace into qy_scope values(?,?,?,?,?,?)", (owner, site, json.dumps(l), d["most"], d["every"], json.dumps(more))); s._left_out(owner, site); return site
 
     def _left_out(s, owner, site):
         """Findings on pages the business leaves out go away."""
-        leave = tuple(s.scope(owner, site)["leave"]); front = s.q._site(owner, site)["front"]
-        if not leave: return
-        gone = [p for p, in s.db.execute("select distinct page from qy_found where owner=? and site=?", (owner, site)) if p != front and (urllib.parse.urlsplit(p).path or "/").startswith(leave)]
+        c = s.scope(owner, site); front = s.q._site(owner, site)["front"]
+        if not c["leave"] and not c["only"]: return
+        gone = [p for p, in s.db.execute("select distinct page from qy_found where owner=? and site=?", (owner, site)) if p != front and outside(p, c)]
         s.db.executemany("delete from qy_found where owner=? and site=? and page=?", [(owner, site, p) for p in gone]); s.db.executemany("delete from qy_rulehit where owner=? and site=? and address=?", [(owner, site, p) for p in gone])
 
     # ---- a business's own checks (through query_keep.apply)
@@ -408,7 +430,7 @@ class QueryCheck:
         s.db.execute("delete from qy_twin where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_twin values(?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", i) for i, l in enumerate(res["twins"]) for a in l])
         s.db.execute("delete from qy_rulehit where owner=? and site=? and address not in (select address from qy_web where owner=? and site=?)", (owner, site, owner, site)); s.db.execute("update qy_rule set seen=1 where owner=? and site=? and at<=(select began from qy_run where id=?)", (owner, site, run))
         s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
-        if s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone
+        if not s.scope(owner, site)["only"] and s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone
             s.db.execute("delete from qy_list where owner=? and site=? and address not in (select address from qy_part where run=?)", (owner, site, run))         # a page nobody finds any more
         s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in listed or []])
         here, off = {}, s._off(owner, site); lost = base["lost"] + sum(COSTS[f["level"]] for f in res["findings"])
@@ -428,7 +450,8 @@ class QueryCheck:
             s.db.execute("insert into qy_found values(?,?,?,?,?,?,?,?,?,0,?,null) on conflict do update set fixed_at=null, about=excluded.about, level=excluded.level, last_seen=excluded.last_seen, times_back=times_back+(state='fixed'), state=excluded.state, place=excluded.place", (owner, site, f["page"], f["id"], json.dumps(f), f["level"], t, t, state, place))
         for (p, i), st in old.items():
             if st != "fixed" and (p, i) not in here and p in read: n["fixed"] += st == "open"; s.db.execute("update qy_found set state='fixed', fixed_at=? where owner=? and site=? and page=? and id=?", (t, owner, site, p, i))
-        s.db.execute("update qy_run set ended=?, health=?, asked=?, pages=?, new=?, fixed=?, back=?, facts=? where id=?", (t, res["health"], res["asked"], len(pages), n["new"], n["fixed"], n["back"], json.dumps({"lost": lost}), run)); s._left_out(owner, site); s._health(owner, site)
+        s.db.execute("update qy_run set ended=?, health=?, asked=?, pages=?, new=?, fixed=?, back=?, facts=? where id=?", (t, res["health"], res["asked"], len(pages), n["new"], n["fixed"], n["back"], json.dumps({"lost": lost}), run)); s._left_out(owner, site)
+        s.db.execute("update qy_run set facts=? where id=?", (json.dumps({"lost": lost, "counts": dict(s.db.execute("select id, count(*) from qy_found where owner=? and site=? and state='open' group by id", (owner, site)))}), run)); s._health(owner, site)
         s._clear(owner, site)
 
     # ---- set aside: a person decided to live with it
@@ -467,11 +490,27 @@ class QueryCheck:
         for x in ("qy_part", "qy_part_found", "qy_listed"): s.db.execute(f"delete from {x} where owner=? and run in (select id from qy_run where owner=? and site=? and ended is not null)", (owner, owner, site))
 
     # ---- reading
-    def report(s, owner, site, most=-1):
+    def due(s, owner, site, now=None):
+        """Whether the day and hour a business chose have come: once for each time, and a time missed by more than a day is not made up."""
+        c = s.scope(owner, site); t = Q._now(now)
+        if c["day"] is None or c["every"] == "ask": return False
+        here = dt.datetime.fromtimestamp(t, zoneinfo.ZoneInfo(c["zone"])); at = (here - dt.timedelta(days=(here.weekday() - c["day"]) % 7)).replace(hour=c["hour"], minute=0, second=0, microsecond=0)
+        if at > here: at -= dt.timedelta(days=7)
+        at, R = int(at.timestamp()), Q.REG["scope"]; since = at if c["every"] == "week" else t - (R["month_days"] * Q.DAY - Q.DAY)
+        return t - at < R["late_hours"] * 3600 and not s.db.execute("select 1 from qy_run where owner=? and site=? and began>=?", (owner, site, since)).fetchone()
+
+    def far(s, owner, site, now=None):
+        """How far the running check is: pages read, pages found so far, and the seconds left at the speed until now (None before anything is read)."""
+        r = s.db.execute("select id, began, most from qy_run where owner=? and site=? and ended is null", (owner, site)).fetchone()
+        if not r: return None
+        found, wait = s.db.execute("select count(*) from qy_part where run=?", (r[0],)).fetchone()[0], s.db.execute("select count(*) from qy_wait where owner=? and site=? and why='run'", (owner, site)).fetchone()[0]; read = max(0, found - wait)
+        return {"read": read, "found": found, "left_s": (max(1, Q._now(now) - r[1]) * wait // read) if read and wait else 0 if read else None}
+
+    def report(s, owner, site, most=-1, now=None):
         """The last finished check for the screens: the same shape the engines give, with what changed since the one before."""
         s.q._site(owner, site)
-        l = [dict(zip(("ended", "health", "asked", "pages", "new", "fixed", "back"), r)) for r in s.db.execute("select ended, health, asked, pages, new, fixed, back from qy_run where owner=? and site=? and ended is not null and pages>0 order by id desc limit 53", (owner, site))]
-        return {"running": bool(s.running(owner, site)), "last": l[0] if l else None, "history": [{"at": x["ended"], "health": x["health"]} for x in reversed(l)], "findings": [json.loads(a) for a, in s.db.execute("select about from qy_found where owner=? and site=? and state='open' order by place, id, page limit ?", (owner, site, most))], "all": s.db.execute("select count(*) from qy_found where owner=? and site=? and state='open'", (owner, site)).fetchone()[0]}
+        l = [dict(zip(("ended", "health", "asked", "pages", "new", "fixed", "back", "facts"), r)) for r in s.db.execute("select ended, health, asked, pages, new, fixed, back, facts from qy_run where owner=? and site=? and ended is not null and pages>0 order by id desc limit 53", (owner, site))]
+        return {"running": bool(s.running(owner, site)), "far": s.far(owner, site, now), "last": {k: v for k, v in l[0].items() if k != "facts"} if l else None, "history": [{"at": x["ended"], "health": x["health"], **({"counts": c, "pages": x["pages"]} if (c := json.loads(x["facts"] or "{}").get("counts")) is not None and n >= len(l) - Q.REG["scope"]["checks_kept"] else {})} for n, x in enumerate(reversed(l))], "findings": [json.loads(a) for a, in s.db.execute("select about from qy_found where owner=? and site=? and state='open' order by place, id, page limit ?", (owner, site, most))], "all": s.db.execute("select count(*) from qy_found where owner=? and site=? and state='open'", (owner, site)).fetchone()[0]}
 
     def rows(s, owner, site=None, one=None, after=None, most=-1):
         """For a business's own app, page by page: every open or fixed finding with the day it was first seen."""

@@ -93,7 +93,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "listings": [x["address"] for x in st.listings(owner, site)], "fixes": [{"site": site, **f} for f in st.fixes(owner, site)], "log": [x for x in reversed(c.keep.history(owner, S["log"]))],
         "visits": [list(r) for r in db.execute(f"select day, {many} p, source, device, sum(visits) from qy_visit where owner=? and site=? and day>=? group by day, p, source, device having sum(visits)>0 order by day, p, source, device", (*([] if many == "page" else top), owner, site, since))],
         "finds": [[w, bool(f), n] for f in (1, 0) for w, n in c.searches(owner, site, day(27), today, f)], "ways": see.ways(owner, site, day(27), today)}
-    found = c.check.report(owner, site, S["findings"]); shut = {p for p, in db.execute("select page from qy_found where owner=? and site=? and id='hidden_from_search' and state<>'fixed'", (owner, site))}
+    found = c.check.report(owner, site, S["findings"], t); shut = {p for p, in db.execute("select page from qy_found where owner=? and site=? and id='hidden_from_search' and state<>'fixed'", (owner, site))}
     findings = found["findings"]; whole = lambda sql, *a: db.execute(f"select count(*) from qy_page where owner=? and site=? and {sql}", (owner, site, *a)).fetchone()[0]
     many = {"pages": whole(PAGE), "findings": found["all"], "words": len(words.get(site, [])), "list": 0, "parts": None}
     # a big website: the pages with something to say, then the first by address; the rest is counted, never left out in silence
@@ -106,6 +106,8 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     for p in pages:
         r = db.execute("select title, descr, h1, lang from qy_face where owner=? and site=? and page=?", (owner, site, p["address"])).fetchone()
         if r: p["title"], p["desc"], p["h1"], p["lang"] = r
+        r = db.execute("select links, taps from qy_web where owner=? and site=? and address=?", (owner, site, p["address"])).fetchone()
+        if r: p["links"], p["taps"] = r
     many["list"] = max(0, min(whole(OPEN), Q.REG["see"]["list_most"] + len(shut)) - len(shut))
     if many["pages"] > len(pages) or many["findings"] > len(findings): many["parts"] = _parts(db, owner, site, day(27))
     gone = [a for a, in db.execute("select address from qy_page where owner=? and site=? and (coalesce(json_extract(answer,'$.status'),0)=0 or json_extract(answer,'$.status')>=400) and " + PAGE + " order by address limit ?", (owner, site, S["gone"]))]
@@ -129,7 +131,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     last = found["last"]
     world = {
         "site": site, "today": today, "pages": pages, "many": many, "health": last["health"] if last else None, "findings": findings, "asked": last["asked"] if last else 0,
-        "report": {"running": found["running"], "last": {k: last[k] for k in ("ended", "new", "fixed", "back")} if last else None, "history": found["history"]},
+        "report": {"running": found["running"], "far": found["far"], "last": {k: last[k] for k in ("ended", "new", "fixed", "back")} if last else None, "history": found["history"]},
         "words": rows, "drop": drop, "voice": voice, "texts": [{"address": a, "text": " \n ".join(x)} for a, x in texts.items()],
         "old": old, "gone": gone, "outlines": outlines,
         "rivals": [{k: r[k] for k in ("rival", "band", "visits", "pages", "changes")} for r in rv["rivals"]], "band": rv["mine"]["band"] if rv["mine"] else None,

@@ -235,6 +235,15 @@ test("every single link, on the screen and in the file", () => {
   v.f["lnstate"] = "new"; assert.equal(rows(), 4); assert.ok(v.draw().includes(W["qy_ln_need"]!)); v.f["lntime"] = "7"; v.f["lnfind"] = "travel"; v.act("lnshow"); assert.equal(rows(), 1); v.act("lnoff"); v.f["lnstate"] = "lost"; v.f["lntime"] = "28"; assert.equal(rows(), 1); assert.ok(v.draw().includes("old-blog.example/x")); v.f["lntime"] = "7"; assert.equal(rows(), 0);
   const h = v.draw(); for (const k of ["qy_lp", "qy_le", "qy_lw"]) assert.ok(h.includes(`${W[k]!}</h2>`), k);
 });
+const PLAIN = { only: [], exact: false, drop: [], slow: false, day: null, hour: null, zone: "" };
+test("the website check: filters, all pages, two checks, what it reads, and how far it is", () => {
+  const { v, w } = make(), sec = (k: string) => v.doc("en", "ltr")!.sections.find((x) => x.heading.startsWith(W[k]!)), pages = (): string[] => sec("qy_ap")!.table!.rows.map((r) => String(r[0])); v.act("go:site"); const finds = v.doc("en", "ltr")!.sections[0]!.table!.rows.length;
+  v.f["fgtheme"] = "speed"; const n = v.doc("en", "ltr")!.sections[0]!.table!.rows.length; assert.ok(n > 0 && n < finds); v.f["fglevel"] = "high"; v.f["fgfind"] = "/nowhere"; v.act("fgshow"); assert.ok(v.draw().includes(W["qy_nothing"]!)); v.act("fgoff"); assert.equal(v.doc("en", "ltr")!.sections[0]!.table!.rows.length, finds);
+  assert.equal(pages().length, w.pages.length); assert.equal(pages()[0], "/"); v.f["apstate"] = "hidden"; assert.ok(pages().length > 0 && pages().length < w.pages.length); v.act("apoff"); v.act("apfix"); assert.ok(sec("qy_ap")!.table!.rows.every((r) => Number(r[4]) > 0)); v.act("apoff"); v.f["apfind"] = "/cakes"; v.act("apshow"); assert.ok(pages().every((p) => p.includes("cakes"))); v.act("apoff");
+  assert.deepEqual(sec("qy_cc")!.lines!.slice(0, 2), [`${W["qy_health"]}: 74 → 79`, `${W["qc_link_broken_s"]}: 2 → 0`].map((x) => x)); const h = w.report.history; v.f["ccday"] = v.f["ccto"] = String(h[1]!.at); assert.ok(v.draw().includes(W["qy_cc_same"]!));
+  v.act("crmoreon"); v.draw(); v.f["cronly"] = "/shop\n/cakes"; v.f["crhow"] = "exact"; v.f["crdrop"] = "utm_*"; v.f["crpace"] = "slow"; v.f["crday"] = "1"; v.f["crhour"] = "5"; v.act("scope"); assert.equal(v.note!.text, W["qy_said_kept"]); const c = w.live.scope(w.site); assert.deepEqual([c.only, c.exact, c.drop, c.slow, c.day, c.hour], [["/shop", "/cakes"], true, ["utm_*"], true, 1, 5]); assert.ok(c.zone); v.draw(); v.f["crdrop"] = "a b"; v.act("scope"); assert.equal(v.note!.ok, false);
+  v.act("check"); assert.ok(v.draw().includes("Pages read: 12 of 31 found so far. Minutes left, about: 2.")); v.act("pageopen:/cakes"); assert.equal(v.page, "tools");
+});
 test("what changed, the most visited pages, and a report on one page", () => {
   const base = { today: "2026-12-25", limit: 3, words: [{ word: "a", now: 20, before: 50 }, { word: "b", now: 20, before: 49 }, { word: "c", now: 0, before: 50 }, { word: "d", now: 90, before: 20 }], rivals: [{ rival: "r.example", band: null, visits: null, pages: [], changes: [{ address: "https://r.example/x", day: "2026-12-25", what: "gone", was: "", now: "" }] }], check: { day: "2026-12-24", new: 0, fixed: 0, back: 0 }, lost: { day: "2026-12-20", n: 2 }, goals: [{ name: "g", state: "going", day: "2026-12-25" }], rising: [], wrong: [] };
   assert.deepEqual(qyWhatChanged(base).map((n) => ("word" in n ? n.word : n.kind)), ["d", "a", "rival", "lost"], "2.9 places are not three, an unknown place is no fall, an empty check is no news");
@@ -358,7 +367,7 @@ test("what was done stands on the page, on Home when picked, in the file and in 
 test("how the own pages hang together is shown with its figures, in the export too, and not before a first check", () => {
   const { v, w } = make(); v.page = "site"; const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr")); assert.ok(h.includes(W["qy_wb"]!)); assert.ok(h.includes(W["qy_wb_no"]!)); assert.ok(h.includes("/recipes/rye/old-oven")); for (const x of ["/easter", W["qy_wb_far"]!]) assert.ok(out.includes(x), x);
   for (const x of [W["qy_sz"]!, "bread-basket.jpg", W["qy_sz_nopic"]!]) { assert.ok(h.includes(x), x); assert.ok(out.includes(x), x); } assert.ok(!/<img|src=/.test(h), "no picture of a website is loaded");
-  w.web = null; assert.ok(!v.draw().includes(W["qy_wb"]!));
+  w.web = null; assert.ok(!v.draw().includes(`${W["qy_wb"]!}</h2>`));
 });
 test("a page made to stop the reader is read in time, and one broken sign never loses a page", () => {
   const at = "https://a.example/", go = (html: string): Record<string, number> => qyKeep({ address: at, status: 200, hops: 0, headers: {}, ms: 1, html }).facts;
@@ -424,8 +433,8 @@ test("a month's report shows the new parts as they were at its end, an older one
   v.page = "ranks"; assert.ok(v.draw().includes("gluten free bread")); delete d.figs![w.site]!.end; v.act(`dropen:${d.id}`); v["parts"] = ["seldom", "health"]; h = v.draw(); assert.ok(!h.includes("old bread") && !h.includes("gluten free bread"));
 });
 test("what a website check reads: left out addresses, most pages, how often; an owner or a manager only, and each website its own", () => {
-  const { v, w } = make(), q = w.live; v.page = "site"; assert.ok(v.draw().includes(W["qy_cr"]!)); v.f["crleave"] = "/tag\n\n /print "; v.f["crmost"] = "1,500"; v.f["crevery"] = "month"; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: ["/tag", "/print"], most: 1500, every: "month" }); assert.deepEqual(q.changes.at(-1)!.kind, "scope");
-  assert.match(v.draw(), /value="month" selected/); v.f["crleave"] = "tag"; v.act("scope"); assert.equal(v.note!.ok, false); assert.equal(v.f["crleave"], "tag", "a wrong entry stays typed"); v.f["crleave"] = ""; v.f["crmost"] = ""; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: [], most: null, every: "month" });
+  const { v, w } = make(), q = w.live; v.page = "site"; assert.ok(v.draw().includes(W["qy_cr"]!)); v.f["crleave"] = "/tag\n\n /print "; v.f["crmost"] = "1,500"; v.f["crevery"] = "month"; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: ["/tag", "/print"], most: 1500, every: "month", ...PLAIN }); assert.deepEqual(q.changes.at(-1)!.kind, "scope");
+  assert.match(v.draw(), /value="month" selected/); v.f["crleave"] = "tag"; v.act("scope"); assert.equal(v.note!.ok, false); assert.equal(v.f["crleave"], "tag", "a wrong entry stays typed"); v.f["crleave"] = ""; v.f["crmost"] = ""; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: [], most: null, every: "month", ...PLAIN });
   assert.deepEqual(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).scope(w.site).every, "month"); v.who = "Keza"; assert.ok(!v.draw().includes(W["qy_cr"]!)); assert.ok(!q.setScope("Keza", w.site, { leave: [], most: null, every: "week" }).ok);
 });
 test("a page as search may show it, whether one robot may read a page, and a code for a shared link", () => {

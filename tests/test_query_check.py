@@ -1,5 +1,6 @@
 """LynkQuery's whole-website check in the cloud, on a made-up website served by the test: it finds the pages by itself, keeps to the plan
 and the robots file, judges with the same checks as the screens, and says what is new, fixed and back."""
+import datetime as dt
 import gzip
 import json
 import os
@@ -139,6 +140,23 @@ class Check(unittest.TestCase):
         rule = lambda part: go("rule", part=part, how="say", words="cakes"); self.assertEqual(rule("group:Sweet"), "not_found"); self.assertEqual(go("bunch", name="Sweet", begins=["/rye", "/cakes"]), "accepted"); self.assertEqual(rule("group:Sweet"), "accepted")
         self.run_all(); r = self.c.rules("m", SITE)[0]; self.assertEqual((r["part"], r["pages"], r["broken"], r["shown"]), ("group:Sweet", 2, 1, ["/rye"])); self.assertEqual(go("bunch", name="Sweet", begins=["/cakes"]), "accepted"); self.t += 86400; self.run_all(); self.assertEqual([(x["pages"], x["broken"]) for x in self.c.rules("m", SITE)], [(1, 0)])
         self.assertEqual(go("bunch_out", name="Sweet"), "accepted"); self.assertEqual(self.c.rules("m", SITE), []); self.assertEqual(self.q.db.execute("select count(*) from qy_rulehit").fetchone(), (0,))
+
+    def test_only_some_pages_extras_a_slow_pace_and_an_own_hour(self):
+        """By hand: only /cakes and what begins with it; the very pages /rye and /; extras named go away; Tuesday 05:00 in Kigali is 03:00 in London's winter."""
+        n = [0]
+        def go(**d): n[0] += 1; r = self.q.keep.apply("m", "Joel", "manager", "phone", [{"seq": n[0], "at": self.t, "kind": "scope", "data": {"site": SITE, "leave": [], "most": None, "every": "week", **d}}], self.t)[0]; return r["why"] or r["state"]
+        for bad in (dict(only=["shop"]), dict(only=["/x"] * 1001), dict(drop=["a b"]), dict(day=7, hour=1, zone="UTC"), dict(day=1), dict(day=1, hour=3, zone="Moon/Base"), dict(day=1, hour=True, zone="UTC")): self.assertEqual(go(**bad), "not_complete", bad)
+        read = lambda: {p for p, in self.q.db.execute("select path from qy_web where owner='m'")}; self.run_all(); before = read(); self.assertEqual(before, {"/", "/cakes", "/rye"})
+        self.assertEqual(go(only=["/cakes"]), "accepted"); self.t += 86400; self.run_all(); self.assertEqual(read(), {p for p in before if p == "/" or p.startswith("/cakes")}); self.assertEqual(self.c.report("m", SITE)["last"]["fixed"], 0); self.assertFalse(self.q.db.execute("select 1 from qy_found where page=?", (AT + "/rye",)).fetchone())
+        self.assertEqual(go(only=["/rye"], exact=True), "accepted"); self.t += 86400; self.run_all(); self.assertEqual(read(), {"/", "/rye"})
+        self.assertEqual([C.strip("https://a.example/x?utm_source=b&id=4&session=9", ["utm_*", "session"]), C.strip("https://a.example/x?utm_source=b", ["*"]), C.strip("https://a.example/x", ["*"])], ["https://a.example/x?id=4", "https://a.example/x", "https://a.example/x"])
+        at = lambda y, m, d, h, mi=0: int(dt.datetime(y, m, d, h, mi, tzinfo=dt.timezone.utc).timestamp()); self.q.db.execute("update qy_run set began=0"); self.assertEqual(go(day=1, hour=5, zone="Africa/Kigali"), "accepted"); due = lambda t: self.c.due("m", SITE, t)
+        self.assertEqual([due(at(2030, 1, 1, 2, 59)), due(at(2030, 1, 1, 3)), due(at(2030, 1, 2, 2)), due(at(2030, 1, 2, 4))], [False, True, True, False], "1 January 2030 is a Tuesday; late by at most a day"); self.q.db.execute("update qy_run set began=?", (at(2030, 1, 1, 3, 1),)); self.assertFalse(due(at(2030, 1, 1, 9)), "once for each time")
+        self.assertEqual(go(every="month", day=1, hour=5, zone="Africa/Kigali"), "accepted"); self.assertEqual([due(at(2030, 1, 8, 3)), due(at(2030, 1, 29, 3))], [False, True])
+
+    def test_how_far_a_check_is_and_two_checks_side_by_side(self):
+        self.assertIsNone(self.c.report("m", SITE)["far"]); self.c.start("m", "staff", SITE, self.t); f = self.c.report("m", SITE, now=self.t)["far"]; self.assertEqual((f["read"], f["found"], f["left_s"]), (0, 1, None)); self.run_all()
+        r = self.c.report("m", SITE); self.assertIsNone(r["far"]); want = dict(self.q.db.execute("select id, count(*) from qy_found where state='open' group by id")); self.assertEqual((r["history"][-1]["counts"], r["history"][-1]["pages"]), (want, r["last"]["pages"])); self.assertNotIn("facts", r["last"])
 
     def test_what_a_check_reads(self):
         """Leaving /r out: /rye is not read again and its findings go, nothing is called fixed or gone; at most 2 pages; and how often it runs by itself."""

@@ -310,6 +310,8 @@ class QuerySee:
                 "rules": [dict(zip(("how", "words"), r)) for r in many("select r.how, r.words from qy_rulehit h join qy_rule r on r.id=h.rule where h.owner=? and h.site=? and h.address=? and h.broken=1 order by r.id", *me, address)],
                 "named": [urllib.parse.urlsplit(a).path or "/" for a, in many("select address from qy_inside where owner=? and site=? and target=? order by address limit ?", *me, address, T["changes"])],
                 "twins": [p for p, in many("select path from qy_twin where owner=? and site=? and address<>? and own=(select own from qy_twin where owner=? and site=? and address=?) order by path limit ?", *me, address, *me, address, T["changes"])],
+                "out": [[urllib.parse.urlsplit(a).path or "/", w, json.loads(ans)["status"] if ans else None] for a, w, ans in many("select i.target, i.words, p.answer from qy_inside i left join qy_page p on p.owner=i.owner and p.site=i.site and p.address=i.target where i.owner=? and i.site=? and i.address=? order by i.target limit ?", *me, address, 100)]
+                       + [[a, "", st] for a, st in many("select f.address, f.status from qy_uses u, json_each(u.files) j join qy_file f on f.id=j.value where u.owner=? and u.site=? and u.address=? and f.kind='out' order by f.address limit ?", *me, address, 100)],
                 "outside": len({s.q.host_of(a) for a, in out}) if own else None}
 
     def page_list(s, owner, site):

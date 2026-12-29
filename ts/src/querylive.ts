@@ -82,7 +82,7 @@ export interface QyMeaningOf { word: string; lines: [name: string, signs: string
 /** A finding a person decided to live with (services/query_check.py asides): page empty is the whole website; n is on how many pages it stands. */
 export interface QyAside { id: string; page: string; why: string; who: string; day: string; n: number }
 /** What a website check reads (services/query_check.py scope); most null: as many pages as the plan has left. */
-export interface QyScope { leave: string[]; most: number | null; every: string }
+export interface QyScope { leave: string[]; most: number | null; every: string; /** The only parts, or with `exact` the very pages, to be read. */ only?: string[]; exact?: boolean; /** Extras behind a question mark that do not matter. */ drop?: string[]; slow?: boolean; /** Monday is 0. */ day?: number | null; hour?: number | null; zone?: string }
 /** A business's own check (services/query_check.py rules); pages and broken are null until the next website check has asked it. */
 export interface QyOwnRule { part: string; how: string; words: string; pages: number | null; broken: number | null; shown: string[] }
 /** Pages looked at together under one name; the figures are null until the cloud has worked them out. */
@@ -249,9 +249,10 @@ export class LiveQuery {
   private scopes = new Map<string, QyScope>();
   scope(site: string): QyScope { return this.scopes.get(site) ?? { leave: [], most: null, every: "week" }; }
   setScope(by: string, site: string, x: QyScope): QyDo {
-    const w = this.may(by, "approve"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const R = QUERY_REG.scope, leave = [...new Set(x.leave.map((y) => y.trim()).filter(Boolean))];
+    const w = this.may(by, "approve"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const R = QUERY_REG.scope, list = (l: readonly string[] | undefined): string[] => [...new Set((l ?? []).map((y) => y.trim()).filter(Boolean))], leave = list(x.leave), only = list(x.only), drop = list(x.drop), day = x.day ?? null, hour = x.hour ?? null;
+    if (only.length > R.only_most || drop.length > R.drop_most || only.some((y) => !y.startsWith("/") || y.length > R.letters) || drop.some((y) => !/^(?:[\p{L}\p{N}_.[\]-]{1,60}\*?|\*)$/u.test(y)) || (day === null) !== (hour === null) || (day !== null && !(day >= 0 && day <= 6 && hour! >= 0 && hour! <= 23 && x.zone))) return qyNo("fields");
     if (leave.length > R.leave_most || leave.some((y) => !y.startsWith("/") || y === "/" || y.length > R.letters) || !(R.every as readonly string[]).includes(x.every) || (x.most !== null && (!Number.isSafeInteger(x.most) || x.most < 1 || x.most > 1_000_000))) return qyNo("fields");
-    const v = { leave, most: x.most, every: x.every }; this.scopes.set(site, v); this.note(by, "scope", site); this.change("scope", { site, ...v }); return { ok: true }; }
+    const v = { leave, most: x.most, every: x.every, only, exact: Boolean(x.exact) && only.length > 0, drop, slow: Boolean(x.slow), day, hour, zone: day === null ? "" : x.zone! }; this.scopes.set(site, v); this.note(by, "scope", site); this.change("scope", { site, ...v }); return { ok: true }; }
   private ruleList = new Map<string, QyOwnRule[]>();
   rules(site: string): readonly QyOwnRule[] { return this.ruleList.get(site) ?? []; }
   rule(by: string, site: string, part: string, how: string, typed: string): QyDo {

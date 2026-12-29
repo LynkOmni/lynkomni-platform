@@ -258,7 +258,14 @@
     "scope": {
      "leave": [],
      "most": null,
-     "every": "week"
+     "every": "week",
+     "only": [],
+     "exact": false,
+     "drop": [],
+     "slow": false,
+     "day": null,
+     "hour": null,
+     "zone": ""
     },
     "rules": [
      {
@@ -917,7 +924,9 @@
       "title": "Fresh bread in Kigali, baked every day",
       "desc": "",
       "h1": "Fresh bread in Kigali, baked every day",
-      "lang": "en"
+      "lang": "en",
+      "links": 1,
+      "taps": 0
      },
      {
       "address": "https://ama-cafe.example/a",
@@ -937,7 +946,9 @@
       "title": "",
       "desc": "",
       "h1": "",
-      "lang": ""
+      "lang": "",
+      "links": 1,
+      "taps": 1
      },
      {
       "address": "https://ama-cafe.example/gone",
@@ -957,7 +968,9 @@
       "title": "Rye",
       "desc": "",
       "h1": "Rye",
-      "lang": "en"
+      "lang": "en",
+      "links": 1,
+      "taps": 1
      }
     ],
     "many": {
@@ -1486,6 +1499,7 @@
     "asked": 563,
     "report": {
      "running": false,
+     "far": null,
      "last": {
       "ended": 1798157040,
       "new": 76,
@@ -1495,7 +1509,43 @@
      "history": [
       {
        "at": 1798157040,
-       "health": 80
+       "health": 80,
+       "counts": {
+        "about_missing": 1,
+        "assistants_file_missing": 1,
+        "contact_missing": 1,
+        "description_missing": 3,
+        "few_words": 3,
+        "file_kind_guess": 3,
+        "hidden_from_search": 1,
+        "icon_missing": 3,
+        "link_broken": 1,
+        "link_none": 1,
+        "main_address_missing": 3,
+        "main_part_missing": 3,
+        "may_be_framed": 3,
+        "menu_not_marked": 3,
+        "no_content_rule": 3,
+        "no_copy_kept": 3,
+        "no_device_rule": 3,
+        "not_for_phones": 3,
+        "one_link_here": 2,
+        "page_data_missing": 3,
+        "page_gone": 1,
+        "page_list_missing": 1,
+        "privacy_missing": 1,
+        "robots_no_page_list": 1,
+        "safe_only": 3,
+        "sends_full_address": 3,
+        "share_address": 3,
+        "share_card": 3,
+        "share_description": 3,
+        "share_kind": 3,
+        "share_picture": 3,
+        "share_title": 3,
+        "title_short": 1
+       },
+       "pages": 4
       }
      ]
     },
@@ -2437,7 +2487,14 @@
     "scope": {
      "leave": [],
      "most": null,
-     "every": "week"
+     "every": "week",
+     "only": [],
+     "exact": false,
+     "drop": [],
+     "slow": false,
+     "day": null,
+     "hour": null,
+     "zone": ""
     },
     "rules": [
      {
@@ -2650,7 +2707,9 @@
       "title": "Fresh bread in Kigali, baked every day",
       "desc": "",
       "h1": "Fresh bread in Kigali, baked every day",
-      "lang": "en"
+      "lang": "en",
+      "links": 1,
+      "taps": 0
      },
      {
       "address": "https://ama-cafe.example/a",
@@ -2670,7 +2729,9 @@
       "title": "",
       "desc": "",
       "h1": "",
-      "lang": ""
+      "lang": "",
+      "links": 1,
+      "taps": 1
      },
      {
       "address": "https://ama-cafe.example/gone",
@@ -2690,7 +2751,9 @@
       "title": "Rye",
       "desc": "",
       "h1": "Rye",
-      "lang": "en"
+      "lang": "en",
+      "links": 1,
+      "taps": 1
      }
     ],
     "many": {
@@ -3219,6 +3282,7 @@
     "asked": 563,
     "report": {
      "running": false,
+     "far": null,
      "last": {
       "ended": 1798157040,
       "new": 76,
@@ -3228,7 +3292,43 @@
      "history": [
       {
        "at": 1798157040,
-       "health": 80
+       "health": 80,
+       "counts": {
+        "about_missing": 1,
+        "assistants_file_missing": 1,
+        "contact_missing": 1,
+        "description_missing": 3,
+        "few_words": 3,
+        "file_kind_guess": 3,
+        "hidden_from_search": 1,
+        "icon_missing": 3,
+        "link_broken": 1,
+        "link_none": 1,
+        "main_address_missing": 3,
+        "main_part_missing": 3,
+        "may_be_framed": 3,
+        "menu_not_marked": 3,
+        "no_content_rule": 3,
+        "no_copy_kept": 3,
+        "no_device_rule": 3,
+        "not_for_phones": 3,
+        "one_link_here": 2,
+        "page_data_missing": 3,
+        "page_gone": 1,
+        "page_list_missing": 1,
+        "privacy_missing": 1,
+        "robots_no_page_list": 1,
+        "safe_only": 3,
+        "sends_full_address": 3,
+        "share_address": 3,
+        "share_card": 3,
+        "share_description": 3,
+        "share_kind": 3,
+        "share_picture": 3,
+        "share_title": 3,
+        "title_short": 1
+       },
+       "pages": 4
       }
      ]
     },
@@ -3958,7 +4058,14 @@
     "scope": {
      "leave": [],
      "most": null,
-     "every": "week"
+     "every": "week",
+     "only": [],
+     "exact": false,
+     "drop": [],
+     "slow": false,
+     "day": null,
+     "hour": null,
+     "zone": ""
     },
     "rules": [],
     "bunches": [],
@@ -3992,6 +4099,7 @@
     "asked": 0,
     "report": {
      "running": false,
+     "far": null,
      "last": null,
      "history": []
     },

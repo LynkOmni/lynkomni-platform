@@ -55,3 +55,16 @@ export function qyBeside(lists: { word: string; sites: string[] }[], known: Set<
   const at = new Map<string, Set<string>>(); for (const l of lists) for (const s of l.sites) if (!known.has(s)) (at.get(s) ?? at.set(s, new Set()).get(s)!).add(l.word);
   return [...at].map(([site, w]) => ({ site, words: [...w].sort() })).filter((x) => x.words.length >= least).sort((a, b) => b.words.length - a.words.length || a.site.localeCompare(b.site));
 }
+
+export interface QySiftPage { path: string; title: string; state: "fine" | "moved" | "broken" | "hidden"; visits: number; fix: number; taps: number | null; links: number }
+export interface QyPageAsk { find?: string; state?: string; fix?: boolean; order?: string }
+export const QY_PAGE_ORDERS = ["visits", "fix", "taps", "links", "az"] as const;
+/** All own pages as asked: by address or title, by how they answer, and only those with something to fix. A page no other links to stands last by taps, for nothing leads there. */
+export function qySiftPages(rows: QySiftPage[], a: QyPageAsk): QySiftPage[] {
+  const find = qyNorm(a.find ?? ""), by = a.order || "visits", v = (r: QySiftPage): number => (by === "fix" ? r.fix : by === "links" ? r.links : by === "taps" ? r.taps ?? 1_000 : r.visits);
+  return rows.filter((r) => (!find || qyNorm(r.path).includes(find) || qyNorm(r.title).includes(find)) && (!a.state || r.state === a.state) && (!a.fix || r.fix > 0)).sort((x, y) => (by === "az" ? 0 : v(y) - v(x)) || (x.path < y.path ? -1 : x.path > y.path ? 1 : 0));
+}
+/** What differs between two checks: how often each fault was found then and now, the largest change first. */
+export function qyCheckDiff(before: Record<string, number>, now: Record<string, number>): { id: string; before: number; now: number }[] {
+  return [...new Set([...Object.keys(before), ...Object.keys(now)])].map((id) => ({ id, before: before[id] ?? 0, now: now[id] ?? 0 })).filter((x) => x.before !== x.now).sort((a, b) => Math.abs(b.now - b.before) - Math.abs(a.now - a.before) || a.id.localeCompare(b.id));
+}

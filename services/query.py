@@ -424,7 +424,7 @@ class QueryCloud:
                     s.desk.closed(owner, address); s.site.closed(owner, address, why, t); s.looked(owner, site, address, b""); s.harm.closed(owner, why, site) if why.startswith("linked:") else None
                     if mine and not probe: s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"closed_by_robots": True})))
                     continue
-                least = max(ROBOT["pace_ms"], min(ROBOT["pace_max_ms"], (0 if rob == "closed" else rob["delay_s"]) * 1000))
+                least = max(ROBOT["pace_ms"], REG["scope"]["slow_pace_ms"] if mine and s.check.scope(owner, site)["slow"] else 0, min(ROBOT["pace_max_ms"], (0 if rob == "closed" else rob["delay_s"]) * 1000))
                 a = (s.peek if file else s.visit)(address)
             except PermissionError:
                 s.db.execute("delete from qy_wait where id=?", (i,))
@@ -696,7 +696,7 @@ class QueryAutomations:
         n = 0
         for x in s.q.within(subject):
             every = s.q.check.scope(subject, x)["every"]
-            if every == "ask" or (every == "month" and s.q.db.execute("select 1 from qy_run where owner=? and site=? and began>?", (subject, x, _now(now) - REG["scope"]["month_days"] * DAY + 3600)).fetchone()): continue
+            if every == "ask" or s.q.check.scope(subject, x)["day"] is not None or (every == "month" and s.q.db.execute("select 1 from qy_run where owner=? and site=? and began>?", (subject, x, _now(now) - REG["scope"]["month_days"] * DAY + 3600)).fetchone()): continue
             try: s.q.check.start(subject, "owner", x, now); n += 1
             except ValueError: break                           # the month's pages are used
         return {"waiting": n} if n else None
@@ -808,6 +808,10 @@ class QueryAutomations:
         n = sum(s.q.prove_fixes(subject, x, _now(now)) for x in s.q.sites(subject)); return {"proofs": n} if n else None
 
     def google(s, subject, payload, now=None):
+        for x in s.q.within(subject):                          # the checks whose day and hour a business chose itself
+            if s.q.check.due(subject, x, now):
+                try: s.q.check.start(subject, "owner", x, now)
+                except ValueError: break
         out, stopped = s.q.google.step(subject, now)
         for x in stopped: s._tell(subject, "query_source_stopped", x, "query-google")
         return {"days": out, "stopped": stopped} if out or stopped else None

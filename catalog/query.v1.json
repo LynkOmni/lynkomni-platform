@@ -3527,8 +3527,14 @@
   "every": ["week", "month", "ask"],
   "month_days": 28,
   "leave_most": 20,
+  "only_most": 1000,
+  "drop_most": 50,
+  "slow_pace_ms": 10000,
+  "late_hours": 24,
+  "checks_kept": 12,
+  "themes": {"find": ["basics", "main_address", "open_to_search", "whole_site"], "text": ["title", "headings", "words"], "links": ["links"], "pictures": ["pictures"], "speed": ["speed", "scripts"], "safe": ["safety", "trust"], "everyone": ["everyone"], "tongues": ["languages"], "rich": ["sharing", "answer", "assistants", "page_data"]},
   "letters": 200,
-  "rule": "What a website check reads: the addresses a business leaves out, the most pages in one check, and how often it runs by itself. The start page is always read. Findings of a page that is left out go away; they are not called fixed. A smaller number never takes a page for gone."
+  "rule": "What a website check reads: the addresses a business leaves out, the most pages in one check, and how often it runs by itself. The start page is always read. A business may name the only parts or the very pages to be read, extras behind a question mark that do not matter, a slower pace, and a day and an hour of its own clock; a time missed by more than a day is not made up. Findings of a page that is left out go away; they are not called fixed. A smaller number never takes a page for gone."
  },
  "rules": {
   "ways": ["say", "not_say", "code", "not_code"],
