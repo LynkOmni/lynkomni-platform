@@ -941,7 +941,21 @@
    "what": "A person asks for help with betting",
    "word": "please_check",
    "private": true,
-   "shown_in": [],
+   "shown_in": [
+    "bet-counter"
+   ],
+   "section": "9",
+   "session": "M3"
+  },
+  {
+   "id": "counter_help",
+   "service": "lynkessential",
+   "what": "A person asks for help at the counter while buying",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "pos-terminal"
+   ],
    "section": "9",
    "session": "M3"
   },
@@ -951,7 +965,9 @@
    "what": "An order is past its promised time",
    "word": "overdue",
    "private": true,
-   "shown_in": [],
+   "shown_in": [
+    "merchant-phone"
+   ],
    "section": "7",
    "session": "M3"
   },

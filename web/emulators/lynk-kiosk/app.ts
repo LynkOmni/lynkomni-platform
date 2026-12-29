@@ -53,6 +53,7 @@ import { ES_SERVICES } from "../../../ts/src/essential.js";
 import { EssentialView } from "../../../ts/src/essentialview.js";
 import { countryNamer, phoneFieldHtml, wireFields } from "../../../ts/src/fields.js";
 import type { FieldCtx } from "../../../ts/src/fields.js";
+import { HelpCalls, hcAskHtml } from "../../../ts/src/helpcall.js";
 import { KioskHelp } from "../../../ts/src/kioskhelp.js";
 import type { KhJob } from "../../../ts/src/kioskhelp.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
@@ -133,6 +134,11 @@ const bfStaff = (): void => { window.clearTimeout(BF_STAFF); BF_STAFF = window.s
 const CAM = new ScanCam(new AccessGate({ root: () => $("#screen"), t: () => t, device: "customer", where: "android", icon: (id) => icon(id), deviceOn: () => KIT.access }), (text) => { void CHECK.read(text); }, () => draw());
 const BADGE = new BadgeAsk({ t, icon, now: () => Math.floor(Date.now() / 1000), online: () => S.online }, "bg:");
 const CHECK = new CkScan({ t, icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => S.online, lang: () => W.htmlLang(), redraw: () => draw(), camera: () => CAM.view(), signal: (good) => KIT.press(good ? "confirm" : "error") }, undefined, "ck:scan:", false);
+/** Help from the staff while betting or buying (LIVE ALERTS 122.4): the counter gets one alert. The staff are played by a sample helper;
+ *  the call ends when the person leaves. */
+const STAFF_CALL = new HelpCalls({ now: () => Math.floor(Date.now() / 1000), line: () => ["s1"], say: (type, payload) => LOG.emit(type, payload, "device") }); let CALLED = "";
+const staffAskHtml = (): string => { const c = STAFF_CALL.all.find((x) => x.id === CALLED); return hcAskHtml(t, c ? STAFF_CALL.state(c) : null, { act: "hc:ask", icon: icon("ui-user") }); };
+const staffAsk = (going = false): void => { const id = CALLED = STAFF_CALL.ask(S.mode === "bet" ? "betting" : "buying", t("nm_kiosk")); const go = (): void => { if (CALLED === id) { STAFF_CALL.step(id, "going", "s1"); draw(); } }; if (going) go(); else window.setTimeout(go, 6000); };
 /** What the kiosk does, in the order of its first screen. The help chat opens the same ones. */
 interface HomeJob extends KhJob { icon: string }
 const JOBS = (): HomeJob[] => [{ go: "go:door", icon: "product-attend", title: t("k_attend"), sub: t("k_attend_sub") }, { go: "go:visitor", icon: "ui-user", title: t("vp_k_visitor"), sub: t("vp_k_type") }, { go: "go:tickets", icon: "product-queue", title: t("k_ticket"), sub: t("k_ticket_sub") },
@@ -198,7 +204,7 @@ function home(): string {
   const choice = (go: string, pic: string, title: string, sub: string): string => `
     <button type="button" class="kchoice" data-act="${go}">${icon(pic)}<span><strong>${esc(title)}</strong><span>${esc(sub)}</span></span></button>`;
   return `<div class="khome" data-wait-area data-shape="tiles">${dlHead("kiosk", "home", own()) || brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark")}<h2>${esc(t("k_welcome"))}</h2><p class="sub">${esc(t("k_choose"))}</p>${langPick()}
-    ${JOBS().map((j) => choice(j.go, j.icon, j.title, j.sub)).join("")}${choice("go:help", "ui-chat", t("kh_title"), "LynkAssist · LynkSupport")}${ideasQrHtml(t)}</div>`;
+    ${JOBS().map((j) => choice(j.go, j.icon, j.title, j.sub)).join("")}${choice("go:help", "product-support", t("kh_title"), "LynkAssist · LynkSupport")}${ideasQrHtml(t)}</div>`;
 }
 const bar = (title: string, tt: T = t, attrs = ""): string => `<div class="kbar"${attrs}><button type="button" class="kback" data-act="go:home" aria-label="${esc(tt("k_home"))}">${icon("ui-arrow-left")}</button><h2>${esc(title)}</h2></div>`;
 function screen(): string {
@@ -210,8 +216,8 @@ function screen(): string {
   if (S.mode === "visitor") return bar(t("vp_k_visitor")) + vpKioskHtml(VISIT, PH.att.people, { t, icon: (id) => icon(id), boss: false, names: PH.att.names, day: (x) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", day: "numeric", month: "short" }).format(Date.parse(x)), time: (m) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000) });
   if (S.mode === "tickets") return bar(t("k_ticket")) + quKioskView(PH.q, quLook());
   if (S.mode === "answer") return bar(t("k_answer")) + svKioskView(PH.s, svLook());
-  if (S.mode === "provider") return `${bar(t("k_pay"))}<div class="of-phone">${pvView().html()}</div>`;
-  if (S.mode === "bet") return `${bar(t("bf_prepare"))}<div class="of-phone">${bfView().html()}</div>`;
+  if (S.mode === "provider") return `${bar(t("k_pay"))}<div class="of-phone">${staffAskHtml()}${pvView().html()}</div>`;
+  if (S.mode === "bet") return `${bar(t("bf_prepare"))}<div class="of-phone">${staffAskHtml()}${bfView().html()}</div>`;
   if (S.mode === "badge") return `${bar(t("kg_title"))}<div class="of-phone">${BADGE.html()}</div>`;
   if (S.mode === "check") return `${bar(t("of_page_ck_scan"))}<div class="of-phone">${CHECK.html()}</div>`;
   if (S.mode === "track") return bar(t("kt_title")) + trackHtml();
@@ -275,8 +281,9 @@ function act(a: string): void {
   else if (a === "go:chat") S.mode = "chat";
   else if (a === "go:near") { S.mode = "near"; need = "clinic"; } else if (a.startsWith("near:")) need = a.slice(5) as MfNeed;
   else if (a.startsWith("kh:")) { const go = HELP.act(a.slice(3)); if (go) { act(go === "home" ? "go:home" : go); return; } }
+  else if (a === "hc:ask") staffAsk();
   else if (a === "go:help") { S.mode = "help"; HELP_SHUT = false; HELP.start(); }
-  else if (a === "go:home") { S.mode = "home"; HELP.clear(); S.lang = ownLang; ASK.clear(); TH.clear(); RH.clear(); PL.clear(); ANSWERS = 0; PH.att.doorReset(); PH.s.restartKiosk(); PH.q.kioskDone = null; PH.q.refused = ""; need = "clinic"; VISIT.kiosk = LiveVisits.fresh(); CHECK.reset(); BADGE.reset(); pvReset(); bfReset(); }
+  else if (a === "go:home") { S.mode = "home"; if (CALLED) { STAFF_CALL.gone(CALLED, t("pl_left")); CALLED = ""; } HELP.clear(); S.lang = ownLang; ASK.clear(); TH.clear(); RH.clear(); PL.clear(); ANSWERS = 0; PH.att.doorReset(); PH.s.restartKiosk(); PH.q.kioskDone = null; PH.q.refused = ""; need = "clinic"; VISIT.kiosk = LiveVisits.fresh(); CHECK.reset(); BADGE.reset(); pvReset(); bfReset(); }
   draw();
 }
 function panel(): void {
@@ -285,7 +292,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "own-look", "own-ticket", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "badge", "badge-number", "badge-yes", "provider", "provider-details", "home-bet", "bet", "bet-games", "bet-code", "bet-pause", "near", "help", "help-found", "help-card", "help-finding", "help-person", "help-passed", "help-left", "help-closed", "ask", "ask-answer", "ask-which", "ask-place", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "chat-file", "real", "real-passed", "real-fake", "real-none", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "own-look", "own-ticket", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "badge", "badge-number", "badge-yes", "provider", "provider-details", "staff-called", "staff-coming", "home-bet", "bet", "bet-games", "bet-code", "bet-pause", "near", "help", "help-found", "help-card", "help-finding", "help-person", "help-passed", "help-left", "help-closed", "ask", "ask-answer", "ask-which", "ask-place", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "chat-file", "real", "real-passed", "real-fake", "real-none", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
     VE.state = "live"; if (k === "welcome-screen" || k === "still-there") { S.mode = k === "still-there" ? "tickets" : "home"; VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null;
@@ -308,6 +315,7 @@ function panel(): void {
       }
       draw(); return;
     }
+    else if (k.startsWith("staff-")) { act("go:provider"); staffAsk(k === "staff-coming"); draw(); return; }
     else if (k.startsWith("provider")) { act("go:provider"); if (k === "provider-details") { act("es:service:power_token"); act("es:provider:sp"); } return; }
     else if (k.startsWith("badge")) { act("go:badge"); if (k !== "badge") act("bg:try"); if (k === "badge-yes") act("bg:try"); return; }
     else if (k === "check" || k === "check-answer") { act("go:check"); if (k === "check-answer") act("ck:scan:try:real"); return; }

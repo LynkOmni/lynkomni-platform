@@ -25,7 +25,7 @@ export interface McOrder {
   run?: MoOrder;                                      // where it stands between paying and receiving (ts/src/marketorders.ts)
 }
 export interface McForm { kind: string; picked: string[]; want: string; text: string; stars: number; tried: boolean; named: boolean; pics: McPic[]; why: { problems: PicProblem[]; src: string } | null }
-export interface McLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; btn: { primary: string; secondary: string }; online: boolean }
+export interface McLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; btn: { primary: string; secondary: string }; online: boolean; /** A moment in the reader's own words, seconds. */ clock?: (s: number) => string }
 export const mcForm = (): McForm => ({ kind: "", picked: [], want: "refund", text: "", stars: 0, tried: false, named: false, pics: [], why: null });
 
 export const MC_LINES = (p: McOrder) => p.lines.map((l) => ({ listing: l.id, price: l.price, qty_milli: l.qty * 1000 }));
@@ -53,7 +53,8 @@ function mcRunHtml(p: McOrder, o: McLook): string {
   const back = r.refund === "none" ? "" : noticeHtml(t, { level: r.refund === "returned" ? "success" : "info", text: t(r.refund === "returned" ? "mk_owed_done" : "mk_owed", { amount: o.money(r.paid, cur) }), ...(r.refund === "returned" ? {} : { how: t("mk_owed_how") }) });
   const hand = r.way === "online" || !["ready", "on_the_way"].includes(r.step) ? "" : `<section class="mk-box mk-hand">${r.code ? `<div class="mk-code">${eyeValueHtml({ id: `mk-${r.id}`, value: r.code, words: { show: t("mk_o_code"), hide: t("fd_eye_hide") } })}</div><p>${esc(t("mk_o_give"))}</p>` : ""}<button type="button" class="${r.code ? o.btn.secondary : o.btn.primary}" data-act="mk:code"${off}>${esc(t(r.code ? "mk_o_new" : "mk_o_code"))}</button></section>`;
   const stop = mkMayMove(r.step, "cancelled", "buyer") ? "" : `<details class="mk-tools"><summary>${esc(t("tl_cancel"))}</summary><button type="button" class="${o.btn.secondary}" data-act="mk:cancel"${off}>${esc(t("mk_o_sure"))}</button></details>`;
-  return back + hand + stop;
+  const by = r.step === "accepted" && r.readyBy !== null && o.clock ? `<p class="mk-sub">${esc(t("mk_ready_by", { time: o.clock(r.readyBy) }))}</p>` : "";
+  return back + by + hand + stop;
 }
 export function mcOrderHtml(p: McOrder, shop: string, now: number, o: McLook, tracker = ""): string {
   const { t, esc } = o, b = p.problem, cur = p.lines[0]?.currency ?? "";

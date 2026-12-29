@@ -8,7 +8,9 @@
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import type { UserState } from "../../../ts/src/pos.js";
-import { alertNoteHtml } from "../../../ts/src/alertcard.js";
+import { AlertBell, alertNoteHtml, alertRing } from "../../../ts/src/alertcard.js";
+import { HC_WORD, HelpCalls, HelpDesk, type HcStaff } from "../../../ts/src/helpcall.js";
+import { feelFor } from "../../../ts/src/notify.js";
 import { noticeHtml, type Notice as Msg } from "../../../ts/src/errorbox.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
 import { turnFixedHtml } from "../../../ts/src/devicenote.js";
@@ -45,6 +47,14 @@ const STAFF = new StaffLock([
   { person: "o1", name: "Grace", role: "owner", pin: "4719" },
 ]);
 const IDLE_LOCK_MS = 120_000;
+/** A person at the self-service screen asks for help (LIVE ALERTS 122.4): one card on the counter until somebody went and wrote what was done. */
+const nowS = (): number => Math.floor(Date.now() / 1000);
+const HELP = new HelpCalls({ now: nowS, line: () => STAFF.staff.map((x) => x.person), say: (type, payload) => LOG.emit(type, payload, "device") }), HELP_DESK = new HelpDesk(HELP), HELP_BELL = new AlertBell();
+const helpStaff = (): HcStaff[] => STAFF.staff.map((x) => ({ id: x.person, name: x.name, manages: x.role !== "cashier" }));
+const helpMe = (): HcStaff => helpStaff().find((x) => x.id === S.who)!;
+/** Rings when a call comes and again at each call, as loud as this device's switch says (security and safety always sound). */
+const helpRing = (): void => { const s = HELP_BELL.due(HELP.open("betting").map((c) => ({ id: c.id, word: HC_WORD, st: HELP.state(c) }))); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); };
+const helpHtml = (): string => (S.limited ? "" : HELP_DESK.html(t, helpMe(), helpStaff(), "betting", nowS(), (n) => new Intl.NumberFormat(W.htmlLang()).format(n)));
 interface Approval { purpose: "second" | "cancel"; person: string | null; back: View }
 const S: PanelState & { view: View; sels: Sel[]; stakeUnits: number; method: "cash" | "mobile_money"; age: boolean; bet: Placed | null; operator: number; fmt: BetOddsFormat;
   ticket: (BetTicket & { code: string }) | null; answer: BetCheckAnswer | null; lock: UserState | null; handed: boolean; second: boolean; photos: { ticket: boolean; id: boolean }; way: string;
@@ -270,7 +280,7 @@ function screen(): string {
   const v = S.view;
   const body = v === "games" ? games() : v === "slip" ? slip() : v === "check" ? checkView() : v === "answer" ? answerView() : v === "refer" ? referView() : v === "refs" ? refsView()
     : v === "shift" ? shiftView() : v === "safer" ? saferView() : v === "storefront" ? storefrontView() : home();
-  return head + who + body;
+  return head + who + helpHtml() + body;
 }
 
 // ---- the printer: the operator's ticket, a queued slip, a copy and the payout slip ----
@@ -399,7 +409,7 @@ const SAMPLES: Record<string, () => BetTicket & { code: string }> = {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "fail", "country", "real", "dark", "lang"], S, W, C, { help: t("bt_try") }) + DEV.control() + turnFixedHtml(t, "turn_fixed_counter");
   $("#panel").querySelector("h3")?.insertAdjacentHTML("afterend", `<label><input type="checkbox" data-ctl="slips" ${S.offlineSlips ? "checked" : ""}> <span>${esc(t("bt_offline_slips"))}</span></label>`);
-  stateButtons($("#stateButtons"), ["lock_screen", "pick_staff", "approve_second", "duress", "home", "games", "slip", "confirmed", "offline_slip", ...Object.keys(SAMPLES), "refer", "referrals", "shift", "ticket_checks", "safer", "storefront", "games_end_win", "games_end_lost"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "pick_staff", "approve_second", "duress", "home", "games", "slip", "confirmed", "offline_slip", ...Object.keys(SAMPLES), "refer", "referrals", "shift", "ticket_checks", "help_asked", "help_going", "help_done", "safer", "storefront", "games_end_win", "games_end_lost"], (k) => {
     if (k === "lock_screen" || k === "pick_staff" || k === "duress") { lockCounter(false); if (k === "pick_staff") S.picking = true; panel(); draw(); return; }   // duress: type the sample duress PIN shown on the lock
     if (S.view === "lock" || S.limited) { if (S.limited) lockCounter(false); THEN = () => jump(k); S.picking = false; panel(); draw(); return; }   // never out of the quiet duress view either   // a panel jump never skips the PIN (owner, 2026-11-26)
     if (S.view === "approve") { S.view = "home"; S.approval = null; S.pin = ""; }
@@ -413,6 +423,7 @@ function jump(k: string): void {
     S.lastInput = Date.now();
     if (k === "approve_second") { S.online = true; scanned(SAMPLES["win_second"]!()); act("approve:second"); panel(); return; }
     if (k in SAMPLES) { S.online = true; scanned(SAMPLES[k]!()); panel(); return; }
+    if (k.startsWith("help_")) { HELP.all.length = 0; const id = HELP.ask("betting", t("nm_kiosk")); S.view = "home"; if (k !== "help_asked") HELP.step(id, "going", S.who); if (k === "help_done") HELP_DESK.act(`al:done:${id}`, helpMe()); }
     if (k === "ticket_checks") { S.view = "shift"; S.scans = { [betSampleCode()]: BETTING.flags.repeat_scans }; }
     if (k === "games" || k === "home" || k === "shift" || k === "safer" || k === "storefront") S.view = k;
     if (k === "slip" || k === "confirmed" || k === "offline_slip") {
@@ -466,6 +477,7 @@ function act(a: string): void {
   const [k = "", x = "", y = ""] = a.split(":");
   S.lastInput = Date.now();
   if (signInAct(k, x, y)) return;
+  if (k === "al" && !S.limited && HELP_DESK.act(a, helpMe())) { draw(); return; }
   if (k === "lockcounter" || a === "gate:lock") { lockCounter(false); return; }
   if (k === "approve") { if ((x === "second" || x === "cancel") && S.online) { S.approval = { purpose: x, person: null, back: S.view === "approve" ? "home" : S.view }; S.pin = ""; S.view = "approve"; draw(); } return; }
   if (S.limited && k === "go" && x !== "games" && x !== "slip" && x !== "home") return;           // the quiet duress view only takes bets for cash
@@ -510,7 +522,7 @@ function main(): void {
     if (DSH.act(b.dataset["act"] ?? "")) return;
     act(b.dataset["act"] ?? "");
   });
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el.id === "btKiosk") { S.kiosk = el.value.replace(/\D/g, "").slice(0, 3); S.kioskSaid = ""; } DSH.input(e.target as HTMLInputElement); });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["field"] === "al_text") { HELP_DESK.input(el.value); return; } if (el.id === "btKiosk") { S.kiosk = el.value.replace(/\D/g, "").slice(0, 3); S.kioskSaid = ""; } DSH.input(e.target as HTMLInputElement); });
   document.addEventListener("keydown", (e) => {
     S.lastInput = Date.now();
     const onPad = (S.view === "lock" && !S.picking) || (S.view === "approve" && !!S.approval?.person);
@@ -531,6 +543,7 @@ function main(): void {
   window.setInterval(() => {
     S.ticks += 1;
     let changed = LOG.tick(S.online, false, S.ticks, () => undefined);
+    if (S.view !== "lock" && !S.limited) helpRing();
     // back online: queued slips go to the operator, which accepts them or returns the stake
     if (S.online && pendingSlips.length) { for (const q of pendingSlips.splice(0)) answerBet(q.b, q.id); changed = true; }
     // the operator works through each referral (sandbox): checking, approved, paid; only its answers move a step

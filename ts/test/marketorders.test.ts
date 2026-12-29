@@ -5,7 +5,7 @@ import { MarketOrders } from "../src/marketorders.js";
 import type { MkStep } from "../src/market.js";
 import { REGISTER } from "../src/tracking.generated.js";
 
-const V = JSON.parse(readFileSync(`${process.cwd()}/../contract/vectors/market-orders.v1.json`, "utf8")) as { runs: { way: string; cash: boolean; total: number; at: number; moves: { op: string; at: number; ans: string | null; step: string; refund: string; paid: number }[] }[] };
+const V = JSON.parse(readFileSync(`${process.cwd()}/../contract/vectors/market-orders.v1.json`, "utf8")) as { runs: { way: string; cash: boolean; total: number; at: number; moves: { ready_by: number | null; op: string; at: number; ans: string | null; step: string; refund: string; paid: number }[] }[] };
 test("an order on the page moves exactly as the cloud moves it, money included", () => {
   V.runs.forEach((r, i) => {
     const m = new MarketOrders(() => 7), o = m.place(`o${i}`, r.way, r.cash, r.total, r.at); let code = "";
@@ -16,10 +16,11 @@ test("an order on the page moves exactly as the cloud moves it, money included",
       else if (v.op === "code") { const c = m.showCode(o); if (c) code = c; ans = c ? "code" : "no"; }
       else if (v.op === "hand" || v.op === "wrong") { const x = m.handOver(o, v.op === "hand" ? code : "x", v.at); ans = x.ok ? "ok" : x.why === "not_now" ? "no" : x.why!; }
       else if (v.op.startsWith("tick")) m.tick(v.at);
+      else if (v.op.startsWith("time")) ans = m.newTime(o, Number(v.op.slice(4)), v.at) ? null : "no";
       else if (v.op === "refund") ans = m.refund(o) ? null : "no";
       else if (v.op.startsWith("refund_")) m.refunded(o, v.op === "refund_yes");
       else ans = m.move(o, v.op as MkStep, "shop", v.at) ? "no" : null;
-      assert.deepEqual([o.step, o.refund, o.paid, ans], [v.step, v.refund, v.paid, v.ans], `run ${i} ${r.way} ${r.cash ? "cash" : "online"}: ${v.op}`);
+      assert.deepEqual([o.step, o.refund, o.paid, ans, o.readyBy], [v.step, v.refund, v.paid, v.ans, v.ready_by], `run ${i} ${r.way} ${r.cash ? "cash" : "online"}: ${v.op}`);
     }
   });
 });

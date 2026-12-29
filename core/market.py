@@ -265,6 +265,12 @@ def buy_again(line, listing):
 # ---- orders --------------------------------------------------------------------------------------------------------------------
 ORDERS = MARKET["orders"]
 ANSWER_S = ORDERS["answer_minutes"] * 60
+READY_IN = ORDERS["ready_in"]
+
+
+def order_late(step, ready_by, now):
+    """An accepted order the shop is still preparing after the time it gave itself. An order without a time is never called late."""
+    return step == "accepted" and ready_by is not None and now >= ready_by
 
 
 def may_move(step, to, who):

@@ -243,3 +243,4 @@ button.net { border: 0; background: transparent; color: inherit; padding: 0 6px;
 .nh-state { margin: 0; display: flex; gap: 8px; align-items: flex-start; } .nh-state .ic { flex: none; inline-size: 20px; block-size: 20px; }
 .nh .hint { margin: 0; padding: 0; } .nh .foot { padding: 0; border: 0; background: none; }
 .nh, .nh > * { min-inline-size: 0; } .nh-state span:last-child { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.app > .al-stack { margin: 8px 8px 0; }   /* help asked at the kiosk, above the first screen, the products and the sales */
