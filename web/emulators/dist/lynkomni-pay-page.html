@@ -1213,6 +1213,10 @@ body { margin: 0; min-height: 100vh; }
 .qs-row.flash, .qcd.flash { border-color: var(--brand-primary); animation: quflash 1s steps(2, jump-none) 5; }
 @keyframes quflash { from { background: var(--brand-subtle); } to { background: var(--bg-subtle); } }
 @media (prefers-reduced-motion: reduce) { .qs-row.flash, .qcd.flash { animation: none; } }
+/* LynkQueue by video (ts/src/queuevideo.ts): two calm panes, lit by an edge and a word once somebody is in */
+.qv-room { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); gap: 8px; }
+.qv-pane { display: grid; place-items: center; min-block-size: 96px; padding: 8px; text-align: center; overflow-wrap: anywhere; background: var(--bg-subtle); color: var(--text-primary); border: 1px dashed var(--border-strong); border-radius: var(--radius-control); }
+.qv-pane.in { border: 2px solid var(--brand-ink); }
 .qphone, .qpublic { display: grid; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; } .qphone h2, .qpublic h2 { margin: 0; font-size: var(--text-20); }
 .ph-cds { display: grid; gap: 8px; } .ph-cds .qcd { min-block-size: 84px; background: var(--bg-surface); } .ph-cds .qcd:not(.flash) { border-color: var(--border-subtle); }
 .field.small { flex: 1 1 110px; min-inline-size: 0; } .field.small select { inline-size: 100%; min-block-size: var(--touch-target); }
