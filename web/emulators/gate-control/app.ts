@@ -31,6 +31,7 @@ import { LiveGateSpots } from "../../../ts/src/gatespotslive.js";
 import { LiveGateWatch, gwWord, type GwAlert } from "../../../ts/src/gatewatchlive.js";
 import { plainDigits } from "../../../ts/src/freetools.js";
 import { gvSign } from "../../../ts/src/gateview.js";
+import { insFindHtml, insSample } from "../../../ts/src/installers.js";
 import { SignDesk, SN_PLATE, snGateLines, snHost, type SnSign } from "../../../ts/src/sitesign.js";
 import { formatMoney } from "../../../ts/src/pos.js";
 
@@ -95,6 +96,7 @@ function refresh(): void { for (const s of B.spots) if (s.kind === "any") B.seen
 const laneName = (id: string): string => { const l = P.lane(id); return l ? t(l.dir === "in" ? "ga_lane_in" : "ga_lane_out", { n: l.name }) : ""; };
 const boss = (): boolean => GATE.role() === "manager" || GATE.role() === "owner";
 
+const FITTERS = insSample(new Date().toISOString().slice(0, 10));   // who can fit gates near the sample car park
 // ---- the signs an owner prints for the gate (ts/src/sitesign.ts); each says only what this gate does
 const SIGNS = new SignDesk(snHost({ t: (k, v) => t(k, v), esc, icon: (id) => icon(id), num, lang: () => S.lang, packs: DATA.i18n, zone: () => ({ country: C.pack().sample ? "" : C.pack().code, currency: C.pack().currency }), local: () => [C.pack().locale.split("-")[0] ?? "", C.pack().ui], money: (m, c, l) => formatMoney(m, c, l) })), GATE_PAGE = "shop.lynkomni.com/city.car.park/cctv";
 function signs(): SnSign[] {
@@ -177,7 +179,7 @@ function dayView(): string {
   if (!m.ok) return `<h2>${esc(t("ga_p_today"))}</h2>${noticeHtml(t, { level: "info", text: t("ga_d_money") })}`;
   const tile = (n: string, w: string): string => `<div class="tile"><strong>${esc(n)}</strong><span>${esc(t(w))}</span></div>`;
   return `<h2>${esc(t("ga_p_today"))}</h2><div class="tiles">${tile(num(m.openings!), "ga_r_openings")}${tile(money(m.charged!), "ga_r_charged_all")}${tile(money(m.taken!), "ga_r_taken_all")}${tile(money(m.given_back!), "ga_d_out")}</div>
-    <section class="card" aria-labelledby="c_u"><h3 id="c_u">${esc(t("ga_r_by_hand"))}</h3>${m.unmatched!.length ? m.unmatched!.map((p) => `<div class="row"><div><strong>${esc(laneName(p.lane))}</strong><span class="sub">${facts(clock(p.t), p.by ? t("ga_by", { name: NAME[p.by] ?? "" }) : "", p.reason)}</span></div></div>`).join("") : `<p class="sub">${esc(t("ga_none"))}</p>`}</section>${boss() ? SIGNS.html(signs(), P.notices[SITE] ?? null) : ""}`;
+    <section class="card" aria-labelledby="c_u"><h3 id="c_u">${esc(t("ga_r_by_hand"))}</h3>${m.unmatched!.length ? m.unmatched!.map((p) => `<div class="row"><div><strong>${esc(laneName(p.lane))}</strong><span class="sub">${facts(clock(p.t), p.by ? t("ga_by", { name: NAME[p.by] ?? "" }) : "", p.reason)}</span></div></div>`).join("") : `<p class="sub">${esc(t("ga_none"))}</p>`}</section>${boss() ? SIGNS.html(signs(), P.notices[SITE] ?? null) + insFindHtml({ t: (k, v) => t(k, v), esc, icon: (id) => icon(id), km: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer" }).format(n), day: (iso) => C.date(Date.parse(iso)) }, FITTERS, [-1_283_300, 36_823_500], "gates") : ""}`;
 }
 
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */

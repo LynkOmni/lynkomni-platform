@@ -24,6 +24,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { camDesk, CAM_DESK_VIEWS, CAM_DESK_WORD } from "../../../ts/src/camdesk.js";
 import { CAM_CASE_STATES } from "../../../ts/src/camcasedesk.js";
+import { insSample } from "../../../ts/src/installers.js";
 import { snHost } from "../../../ts/src/sitesign.js";
 import { formatMoney } from "../../../ts/src/pos.js";
 import { camSample } from "../../../ts/src/camsample.js";
@@ -59,7 +60,8 @@ const MIC = new AccessGate({ root: () => document.querySelector<HTMLElement>("#s
 /** Everything a person sees and does here is the shared desk (ts/src/camdesk.ts); this page is its device. */
 /** What the phone's line carries now, in kilobits a second; null while it is fast. */
 let LINE: number | null = null;
-const D = camDesk({ signs: snHost({ t: (k, v) => t(k, v), esc, icon: (id) => icon(id), num, lang: () => S.lang, packs: DATA.i18n, zone: () => ({ country: C.pack().sample ? "" : C.pack().code, currency: C.pack().currency }), local: () => [C.pack().locale.split("-")[0] ?? "", C.pack().ui], money: (m, c, l) => formatMoney(m, c, l) }), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, here: () => GATE.role() === "guard", panic: true, line: () => LINE, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
+const FITTERS = insSample(new Date().toISOString().slice(0, 10));
+const D = camDesk({ fitters: { all: () => FITTERS, look: { t: (k, v) => t(k, v), esc, icon: (id) => icon(id), km: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer" }).format(n), day: (iso) => C.date(Date.parse(iso)) } }, signs: snHost({ t: (k, v) => t(k, v), esc, icon: (id) => icon(id), num, lang: () => S.lang, packs: DATA.i18n, zone: () => ({ country: C.pack().sample ? "" : C.pack().code, currency: C.pack().currency }), local: () => [C.pack().locale.split("-")[0] ?? "", C.pack().ui], money: (m, c, l) => formatMoney(m, c, l) }), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, here: () => GATE.role() === "guard", panic: true, line: () => LINE, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
 function seed(): void { W0 = camSample(t("cv_plate_hint"), t("cv_v_wear_eg"), { why: t("cv_v_why_eg"), contact: t("cv_v_contact_eg") }); ({ cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0); D.load(W0); }
 const BELL = new AlertBell();
 function ring(): void { if (!GATE.open || GATE.limited) return; const s = BELL.due(N.open(null).map((a) => ({ id: a.id, word: cnWord(a), st: N.state(a.id)! }))); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }

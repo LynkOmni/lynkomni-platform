@@ -2,6 +2,7 @@
  *  to look (shop.lynkomni.com). The pages are ts/src/marketview.ts on the rules of ts/src/market.ts; the payment is the one shared pay
  *  focus frame (ts/src/personframe.ts payHtml) and counts only on the provider's answer, which the cloud writes; the sandbox
  *  provider here answers after a moment. An order gets its tracking code only from LynkOmni. */
+import { insBadgeHtml } from "../../../ts/src/installers.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { layoutFor } from "../../../ts/src/interfaces.js";
@@ -114,7 +115,7 @@ function world(): MkWorld {
     shops: [
       shop("kitchen", "sample_shop", "mamas.kitchen", 900, { own: { rule: "fixed", fee: unit(1.5), free_from: unit(20), by: "own_rider", minutes: 35 }, show_offers: true }),
       shop("corner", "hint_shop", "corner.shop", 2400, { regular_off_bps: 500, own: { rule: "distance", base: unit(1), per_km: unit(0.5), most_metres: 10_000, by: "own_rider", minutes: 60 }, show_offers: true, pays_up_to: unit(1), site: "https://corner-shop.example/" }),
-      shop("music", "sh_music_shop", "sound.house", 5200, { show_offers: true }),
+      shop("music", "sh_music_shop", "sound.house", 5200, { show_offers: true, badgeHtml: insBadgeHtml({ t, esc, icon, km: String, day: (iso) => C.date(Date.parse(iso)) }, new Date(Date.now() + 400 * 86_400_000).toISOString().slice(0, 10)) }),
     ],
     mine: P.none ? [] : [{ id: "home", label: "home", line: "12 Market Street", away: { kitchen: P.far ? 90_000 : 900, corner: P.far ? 90_000 : 2400, music: P.far ? 90_000 : 5200 } }, { id: "work", label: "work", line: "Main Road 4", away: {} }],   // the cloud works each distance out (services/my_addresses.py)
     offers: P.far ? [] : [{ id: "partner-1", verified: true, fee: unit(2.5), minutes: 25, stars: 47 }, { id: "partner-2", verified: true, fee: unit(2), minutes: 70, stars: null }] };

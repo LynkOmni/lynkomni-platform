@@ -23,6 +23,7 @@ import type { LiveOwnAlerts } from "./camownlive.js";
 import { caThem, caToday, type CaFact } from "./camassist.js";
 import type { LiveVisitor } from "./camvisitor.js";
 import type { CameraDoor } from "./camdoor.js";
+import { insFindHtml, type InsLook, type LiveInstallers } from "./installers.js";
 import { SignDesk, SN_PLATE, type SnHost, type SnNotice, type SnSign } from "./sitesign.js";
 
 export const CAM_DESK_VIEWS = ["now", "cameras", "find", "cases", "proof", "site"] as const;
@@ -40,6 +41,8 @@ export interface CamDeskHost {
   lang?: () => string;
   /** The panic button, on a phone somebody carries. */
   panic?: boolean;
+  /** Who can fit cameras near a site (ts/src/installers.ts). */
+  fitters?: { all: () => LiveInstallers; look: InsLook };
   /** The signs an owner prints for this place (ts/src/sitesign.ts). */
   signs?: SnHost;
   /** Asks for this device's microphone before speaking (ts/src/permissions.ts AccessGate); a control room has its own on the desk. */
@@ -219,7 +222,7 @@ export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
     return `<h2>${esc(s.name)}</h2>${sitePick()}<section class="card" aria-labelledby="c_o"><h3 id="c_o">${esc(t("cv_mode"))}</h3><p class="sub">${esc(t("cv_mode_how"))}</p><div class="acts" role="group" data-order="fixed" data-why="most_used">${(["open", "closed", "away"] as const).map((m) => `<button class="secondary" aria-pressed="${mode === m}" data-act="mode:${m}">${esc(t(MODE[m]))}</button>`).join("")}</div></section>
       <section class="card" aria-labelledby="c_d"><h3 id="c_d">${esc(t("cv_recorder"))}</h3>${CAMS.recorders.filter((r) => r.site === s.id).map((r) => { const f = CAMS.forecast(r.id); return `<p>${facts(t(CAMS.quiet(r.id) ? "cv_rec_quiet" : "cv_rec_ok"), t("cv_disk", { n: num(Math.round((r.used * 100) / r.disk)) }), f.days === null ? "" : t("cv_fits", { n: num(f.days) }))}</p>`; }).join("")}${powerWord(s.id) ? `<p>${facts(t("pw_t"), powerWord(s.id))}</p>` : ""}<p class="sub">${esc(t("cv_keeps", { n: num(CAMS.keepDays(s.id)) }))}</p></section>${signedHtml(s.id)}
       ${tried.length ? `<section class="card" aria-labelledby="c_y"><h3 id="c_y">${esc(t("cv_tried_t"))}</h3><p>${esc(t("cv_tried", { n: num(tried.length) }))}</p></section>` : ""}${asks.length ? `<section class="card" aria-labelledby="c_q"><h3 id="c_q">${esc(t("cv_asks"))}</h3>${asks.map((r) => `<div class="row"><div><strong>${esc(t(r.kind === "see" ? "cv_ask_see" : "cv_ask_remove"))}</strong><span class="sub">${facts(r.cameras.map(camName).join(", "), `${when(r.start)} – ${clock(r.end)}`)}</span>${wrote.filter((x) => x.request === r.id).map((x) => `<span>${esc(t("cv_v_wore", { x: x.wear }))}</span>`).join("")}<span>${esc(r.state === "asked" ? t("cv_answer_by", { date: h.date(r.due * 1000) }) : r.answer)}</span></div>${r.state === "asked" && boss() && F.ask !== r.id ? btn(`ask:${r.id}`, "cv_answer") : ""}</div>${F.ask === r.id ? `${r.kind === "see" && wrote.some((x) => x.request === r.id) ? `<p class="sub">${esc(t("cv_v_make_how"))}</p>${themHtml(r.id)}${error("only", "cOnly")}${field("cOnly", "only", "cv_v_only", t("cv_v_only_eg"), F.only)}` : ""}${error("words", "cWords")}${field("cWords", "words", "cv_answer_words", t("cv_answer_hint"), F.words)}<div class="acts">${btn("answer:yes", "cv_say_yes", true)}${btn("answer:no", "cv_say_no")}${btn("ask:", "cancel")}</div>` : ""}`).join("")}</section>` : ""}
-      ${boss() ? SIGNS?.html(signsOf(s.id), noticeOf(s.id)) ?? "" : ""}
+      ${boss() ? SIGNS?.html(signsOf(s.id), noticeOf(s.id)) ?? "" : ""}${boss() && h.fitters ? insFindHtml(h.fitters.look, h.fitters.all(), s.spot ?? null, "cameras") : ""}
       ${doorHtml()}${looks ? `<section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("cv_looks"))}</h3>${looks.filter((x) => x.what === "looked" || x.what === "refused").slice(-6).reverse().map((x) => { const id = (x.ref.split(":")[0] === "find" ? "" : x.ref.split(":")[x.ref.startsWith("follow") ? 1 : 0]) ?? ""; return `<div class="row"><div><strong>${esc(NAME[x.by ?? ""] ?? "")}</strong><span class="sub">${facts(clock(x.t), CAMS.camera(id) ? camName(id) : t("cv_find"), x.what === "refused" ? t("cv_refused") : "")}</span></div></div>`; }).join("") || `<p class="sub">${esc(t("ga_none"))}</p>`}</section>` : ""}${K.ownHtml(s.id)}${lyingHtml(s.id)}${blursHtml(s.id)}${putHtml(s.id)}${aiHtml(s.id)}<div class="acts">${outHtml()}</div>`;
   }
 

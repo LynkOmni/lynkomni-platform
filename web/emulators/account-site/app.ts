@@ -93,6 +93,7 @@ import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { SavedShelf, spHomeHtml, spListHtml, spReadHtml } from "../../../ts/src/savedposts.js";
 import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
+import type { InstallerPage } from "../../../ts/src/installercourse.js";
 import type { acSample, LearnView } from "../../../ts/src/academylearn.js";
 import type { MyWallet, wlSample } from "../../../ts/src/mywallet.js";
 import type { MyNames } from "../../../ts/src/mynames.js";
@@ -509,6 +510,12 @@ const mvPage = (): string => myVotesHtml(Object.assign(Object.create(MV) as MyVo
 const ptCash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
 const lvDay = (): string => new Date(T_NOW() * 1000).toISOString().slice(0, 10);
 const LV: LearnView = madeLater((): LearnView => new (late<typeof LearnView>("LearnView"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "al:", online: () => S.link !== "offline", now: () => Date.now() }, late<typeof acSample>("acSample")(lvDay()), "amina"));
+/** LynkOmni's own free course for people who fit cameras and gates, with the badge and the list that owners see (ts/src/installercourse.ts). */
+const LI: InstallerPage = madeLater((): InstallerPage => new (late<typeof InstallerPage>("InstallerPage"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "ai:", online: () => S.link !== "offline", now: () => Date.now() },
+  { t, esc, icon: (id) => icon(id), km: (n) => new Intl.NumberFormat(locale(), { style: "unit", unit: "kilometer" }).format(n), day: (iso) => dateOf(Date.parse(iso) / 1000) }, () => ({ person: "me", name: MNS.display(), handle: "grace.k", place: [-1_290_000, 36_800_000], far_m: 40_000, does: ["cameras", "gates"] }), lvDay()));
+/** Where My learning is: a course of the business, or one of LynkOmni's own ("free-" before it). */
+const lvAt = (): string => (LI.place() ? `free-${LI.place()}` : LV.place());
+function lvGo(at: string): void { if (at.startsWith("free-")) { LV.reset(); LI.learn.goto(at.slice(5)); } else { LI.learn.reset(); LV.goto(at); } }
 // My points, stamps, rewards and clubs (LynkRewards, SERVICES UPDATE 67.4): a sample café and pharmacy; in use the cloud sends them (services/rewards.py mine)
 const mrDec = (): number => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
 const mrMoney = (n: number): string => new Intl.NumberFormat(locale(), { style: "currency", currency: pack().currency }).format(n / 10 ** mrDec());
@@ -850,7 +857,7 @@ function page(): string {
     case "recover": return authRecover();
     case "checks": return `${pageTitle("checks")}${myChecksHtml(MCK, mcLook())}`;
     case "votes": return `${pageTitle("votes")}${mvPage()}`;
-    case "learning": S.learn = LV.place(); return `${pageTitle("learning")}<p class="note">${esc(t("ac_mine"))}</p>${LV.html()}`;
+    case "learning": S.learn = lvAt(); return pageTitle("learning") + (LI.place() ? LI.html() : `<p class="note">${esc(t("ac_mine"))}</p>${LV.html()}${LV.place() ? "" : LI.html()}`);
     case "documents": return `${pageTitle("documents")}<p class="muted xp-sample">${esc(t("ds_sample"))}</p>${MDS.html()}`;
     case "work": return `${pageTitle("work")}<p class="muted xp-sample">${esc(t("mw_sample"))}</p>${MWK.html()}<div class="actions"><button class="secondary" data-act="go:payslips">${esc(t("page_payslips"))}</button><button class="secondary" data-act="go:expenses">${esc(t("page_expenses"))}</button><button class="secondary" data-act="go:learning">${esc(t("page_learning"))}</button></div>`;
     case "essential": return `${pageTitle("essential")}<p class="muted xp-sample">${esc(t("es_sample"))}</p>${esView().html()}`;
@@ -1244,6 +1251,7 @@ function act(a: string): void {
     case "xp": XP.act(`xp:${v}`); draw(); return;   // My expenses
     case "mr": MR.act(`mr:${v}`); draw(); return;   // My points and rewards
     case "al": LV.act(`al:${v}`); draw(); return;   // My learning
+    case "ai": LI.act(`ai:${v}`); draw(); return;   // LynkOmni's own free courses
     case "mv": { const [what = "", id = ""] = v.split(":"), to = MV.act(what, id, S.link !== "offline"); if (S.screen === "messages") S.screen = "votes"; if (to) record("PageOpened", "device", { address: to }); draw(); return; }   // My votes: the ballot opens at vote.lynkomni.com
     case "mc": { const [what = "", id = ""] = v.split(":"), out = OUTPUT_KINDS.find((x) => x === id); if (what === "out" && out) { deliverOutput(mcDoc(MCK, mcLook(), t("page_checks"), isTest() ? "en" : S.lang, document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr"), out); return; } MCK.act(what, id, S.link !== "offline"); draw(); return; }   // My checks: every act is the person's own
     case "scan": {
@@ -1480,8 +1488,8 @@ function init(): void {
   sel.insertAdjacentHTML("afterbegin", Object.entries(PACKS).map(([code, p]) => `<option value="${esc(code)}" lang="${esc(code)}" dir="${p.dir}">${esc(p.native)}</option>`).join(""));
   sel.value = "en";
   sel.addEventListener("change", (e) => { S.lang = pick(Object.keys(PACKS).concat(["xx", "xx-rtl"]), (e.target as HTMLSelectElement).value, S.lang); draw(); });
-  $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k === "authorize" ? "Sign in to another app" : k === "code" ? "Sign in on another screen" : k === "showpass" ? "Show a pass" : k)}</button>`).join("");
-  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "showpass") PASSES.open(dateOf(T_NOW())); if (picked === "shopping") whenLate(() => { if (!MW.trip) { MW.sampleBag(); draw(); } });   // the review panel opens a bag that is already filled
+  $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k === "authorize" ? "Sign in to another app" : k === "code" ? "Sign in on another screen" : k === "showpass" ? "Show a pass" : k)}</button>`).join("") + '<button type="button" data-state="installer">Installer badge</button>';
+  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b?.dataset["state"] === "installer") { S.screen = "learning"; S.overlay = null; whenLate(() => { lvGo(""); LI.pass(lvDay()); draw(); }); draw(); return; } if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "showpass") PASSES.open(dateOf(T_NOW())); if (picked === "shopping") whenLate(() => { if (!MW.trip) { MW.sampleBag(); draw(); } });   // the review panel opens a bag that is already filled
      if (picked === "pay") S.pay = { step: "review", way: "", ref: "LOLST-2026-1222-0014", at: 0, trip: "", amount: 1850 }; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
   $("#display").addEventListener("click", (e) => {   // Ask now on the Permissions page (the gate shows LynkOmni's card first)
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pm^="ask:"]');
@@ -1522,6 +1530,7 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("ds:")) { MDS.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("xp:")) { XP.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("mr:")) { MR.input(el.dataset["in"], el.value); return; }
+    if (el.dataset["in"]?.startsWith("ai:")) { if (!LI.learn.redraws(el.dataset["in"])) LI.learn.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("al:")) { if (!LV.redraws(el.dataset["in"])) LV.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"] === "mc:yncode") { MCK.yes.typed = el.value; return; }
     if (el.dataset["in"] === "mc:words") { MCK.words = el.value; return; }
@@ -1568,9 +1577,9 @@ const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign
 const GUARD = new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k));
 function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
-    address: () => (S.screen === "messages" && (S.pcThread || S.ppThread) ? `${screenPath()}?step=chat` : S.screen === "learning" && lateReady() && LV.place() ? `${screenPath()}?step=${LV.place().replace(".", "-")}` : screenPath()),
+    address: () => (S.screen === "messages" && (S.pcThread || S.ppThread) ? `${screenPath()}?step=chat` : S.screen === "learning" && lateReady() && lvAt() ? `${screenPath()}?step=${lvAt().replace(".", "-")}` : screenPath()),
     snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
-    restore: (c) => { Object.assign(S, c); if (S.screen === "learning") whenLate(() => { LV.goto(S.learn); draw(); }); S.overlay = null; draw(); },
+    restore: (c) => { Object.assign(S, c); if (S.screen === "learning") whenLate(() => { lvGo(S.learn); draw(); }); S.overlay = null; draw(); },
     view: () => ({ scroll: document.getElementById("main")?.scrollTop ?? 0 }),
     putView: (v) => { requestAnimationFrame(() => { const m = document.getElementById("main"); if (m) m.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
     flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,

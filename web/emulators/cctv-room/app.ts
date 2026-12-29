@@ -23,6 +23,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { camDesk, CAM_DESK_VIEWS, CAM_DESK_WORD } from "../../../ts/src/camdesk.js";
 import { CAM_CASE_STATES } from "../../../ts/src/camcasedesk.js";
+import { insSample } from "../../../ts/src/installers.js";
 import { snHost } from "../../../ts/src/sitesign.js";
 import { formatMoney } from "../../../ts/src/pos.js";
 import { FleetMap } from "../../../ts/src/fleetmap.js";
@@ -57,7 +58,8 @@ const PATH = "/cctv/control", num = (n: number): string => new Intl.NumberFormat
 /** Everything a person sees and does here is the shared desk (ts/src/camdesk.ts); this page is its device. */
 /** This device's microphone, only to speak live through a camera (ts/src/permissions.ts); nothing is recorded. */
 const MIC = new AccessGate({ root: () => document.querySelector<HTMLElement>("#screen"), t: () => t, device: "shared", where: "android", screen: () => null, icon: (id) => icon(id), deviceOn: () => KIT.access, state: async () => "ask" });
-const D = camDesk({ map: true, signs: snHost({ t: (k, v) => t(k, v), esc, icon: (id) => icon(id), num, lang: () => S.lang, packs: DATA.i18n, zone: () => ({ country: C.pack().sample ? "" : C.pack().code, currency: C.pack().currency }), local: () => [C.pack().locale.split("-")[0] ?? "", C.pack().ui], money: (m, c, l) => formatMoney(m, c, l) }), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
+const FITTERS = insSample(new Date().toISOString().slice(0, 10));
+const D = camDesk({ fitters: { all: () => FITTERS, look: { t: (k, v) => t(k, v), esc, icon: (id) => icon(id), km: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer" }).format(n), day: (iso) => C.date(Date.parse(iso)) } }, map: true, signs: snHost({ t: (k, v) => t(k, v), esc, icon: (id) => icon(id), num, lang: () => S.lang, packs: DATA.i18n, zone: () => ({ country: C.pack().sample ? "" : C.pack().code, currency: C.pack().currency }), local: () => [C.pack().locale.split("-")[0] ?? "", C.pack().ui], money: (m, c, l) => formatMoney(m, c, l) }), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
 /** The business's own sites on LynkMap; its marks are put together again after every move. */
 const MAP: FleetMap = new FleetMap({ t: (k, v) => t(k, v), all: () => t("cv_mp_all"), dark: () => S.dark, locale: () => C.locale(), home: () => ({ country: C.pack().sample ? "" : C.pack().code, zone: C.pack().tz }), moved: () => onMap() });
 function onMap(): void { const slot = document.querySelector<HTMLElement>("#screen [data-cammap]"), h = { t: (k: string, v?: Record<string, string | number>) => t(k, v), name: D.camName, num, me }, open = N.open(null); if (!slot) return; const spots = cmpShow(CAMS, open, h, MAP); if (spots && MAP.ready(slot, spots.key, spots.fit)) MAP.show(slot, cmpShow(CAMS, open, h, MAP)!); }
