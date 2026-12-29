@@ -167,33 +167,6 @@ class Own(unittest.TestCase):
         finally:
             s.shutdown(); s.server_close()
 
-    def test_a_phone_is_heard_by_the_shops_computer(self):
-        import random
-        from unittest import mock
-        from services import rian_speech
-        got = []
-
-        def hear(samples, lang, model):
-            got.append((len(samples), samples[0], samples[-1], lang, model))
-            return {"ok": True, "text": "Two bags", "look": []}
-        r = random.Random(4)
-        noise = [r.randrange(-32768, 32768) for _ in range(40 * 16_000)]       # the longest and the hardest to make smaller
-        s = H.serve(self.h, "127.0.0.1")
-        try:
-            d = self.device("ama", send=H.over_wifi("127.0.0.1", s.server_port))
-            self.assertEqual("no_reader", d.voice("ama", [1, 2], "en")["why"])
-            self.h.speech = {"whisper-large-v3-turbo": "/models/speech.bin"}
-            self.assertEqual("language", d.voice("ama", [900, -900], "rw")["why"])       # Kinyarwanda has not passed its trial
-            with mock.patch.object(rian_speech, "hear", hear):
-                self.assertEqual("Two bags", d.voice("ama", noise, "en")["text"])
-                self.assertEqual([(640_000, noise[0], noise[-1], "en", {"whisper-large-v3-turbo": "/models/speech.bin"})], got)
-                self.assertEqual("too_long", d.voice("ama", noise + [0], "en")["why"])
-                self.assertEqual("too_long", d.call("ama", "voice", sound=H.base64.b64encode(H.zlib.compress(bytes(1_280_002))).decode(), lang="en")["why"])
-                self.assertEqual("broken", d.call("ama", "voice", sound=H.base64.b64encode(H.zlib.compress(b"abc")).decode(), lang="en")["why"])
-            self.assertEqual("machine", d.call("ama", "voice", sound="%%%", lang="en")["why"])
-        finally:
-            s.shutdown(); s.server_close()
-
     def test_one_download_for_the_whole_shop_over_its_wifi(self):
         import os as o, tempfile
         from identity.offline import DeviceKey

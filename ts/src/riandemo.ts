@@ -12,7 +12,6 @@ import { RIAN_DIGEST } from "./riandigest.generated.js";
 import { RIAN_EXPLAIN } from "./rianexplain.generated.js";
 import { rfRead } from "./riandocs.js";
 import { rqPassages, rqTell, rqWaits } from "./rianrecords.js";
-import { rjListen } from "./rianspeech.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
 import { esc } from "./shell.js";
@@ -25,8 +24,6 @@ export interface RoCtx {
   ready: () => readonly { id: string; q: string; also?: string[]; a: string; source: string }[];
   /** The business's own currency and, where the page has them, its real records; the rest of the one-tap tasks then show sample records. */
   currency?: () => string; locale?: () => string; records?: () => RkRecords;
-  /** Asks for the microphone on the page's own shared card (ts/src/permissions.ts AccessGate). */
-  mic?: () => Promise<boolean>;
   /** The answers this business wrote and approved for its customers (LynkChat's assistant): opening hours, returns, delivery. */
   answers?: () => readonly RzEntry[];
   waits?: RnHost["waits"];
@@ -76,7 +73,6 @@ export class RianDemo {
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
       records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roMoney(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: c.dayText, today: c.day, canRead: host.canRead, role }, before) : []), offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
-      ...(c.mic ? { ear: { listen: async () => ((await c.mic!()) ? rjListen() : null), hear: async () => { await roWait(RO_WAIT); return { ok: true, text: c.t("rn_crux_hint") }; } } } : {}),   // the sandbox hears a sample question
       ...(c.waits ? { waits: c.waits } : {}),
       ...(c.memory ? { memory: c.memory } : {}),
       ...(c.shop ? { shop: c.shop() } : {}),

@@ -12,16 +12,16 @@ for the business's own phones, tablets and tills over its own Wi-Fi, also with n
 - When it is off, removed or too busy the device simply uses its other ways (core/rian_choice.py): never a dead end.
 
 Needs a security review before real use (ledger: the attack testers also test this link)."""
-import base64, datetime, http.server, ipaddress, json, secrets, sqlite3, struct, threading, time, urllib.request, zlib
+import base64, datetime, http.server, ipaddress, json, secrets, sqlite3, threading, time, urllib.request, zlib
 
 from core import rian, rian_chat, rian_choice
 from core.emulators import new_code
 from identity.offline import DeviceKey, signature_ok
-from services import rian_reader, rian_speech, sealing
+from services import rian_reader, sealing
 from services.rian_chat_runner import Harmful
 from services.rian_guard import Sorter
 
-CODE_S, CODE_TRIES, MAX_BYTES, AT_ONCE, PHOTO_WIDTH, VOICE_S = 600, 5, 2_000_000, 4, 1600, 40
+CODE_S, CODE_TRIES, MAX_BYTES, AT_ONCE, PHOTO_WIDTH = 600, 5, 2_000_000, 4, 1600
 WORK = ("work_ready", "work_take", "work_save", "work_leave")                 # the only things a second computer may ask, and nobody else
 MOST_JOB = 20_000_000                                                       # letters of one question with its documents, unpacked
 NEEDS = {"flex": {"memory_gb": 8, "disk_gb": 6}, "volt": {"memory_gb": 16, "disk_gb": 12}, "crux": {"memory_gb": 24, "disk_gb": 36}}       # placeholders until each model is tested on real computers
@@ -64,11 +64,11 @@ def _minute():
 
 class Host:
     """people: {person: {"role", "branch"}}; models: {name: a chat model}; records(role, branch, person, question, the question before it) -> [{"name", "text"}] reads only what
-    that role may see; line: services/rian_line.py Line, for Crux; speech: {speech model: its file}; shelves: the models kept here that the
-    shop's other devices may copy (services/rian_package.py Shelf); ears: the speech models the owner chose for this computer (services/rian_ears.py)."""
-    def __init__(self, db, business, plan, people, models, records, clock, line=None, speech=None, shelves=(), minute=_minute, ears=None):
+    that role may see; line: services/rian_line.py Line, for Crux; shelves: the models kept here that the
+    shop's other devices may copy (services/rian_package.py Shelf); extras: the optional parts the owner chose for this computer (services/rian_extras.py)."""
+    def __init__(self, db, business, plan, people, models, records, clock, line=None, shelves=(), minute=_minute, extras=None):
         self.db, self.business, self.plan, self.people, self.models, self.records, self.clock, self.line = db, business, plan, people, models, records, clock, line
-        self.speech, self.shelves, self.minute, self.ears = speech, tuple(shelves), minute, ears
+        self.shelves, self.minute, self.extras = tuple(shelves), minute, extras
         self.beside, self.key, self.on, self.code, self.lock, self.room = 0, DeviceKey(), False, None, threading.RLock(), threading.BoundedSemaphore(AT_ONCE)
         self.eye = None                                                       # the second reader of photos (services/rian_eye.py), where the shop has one
         self.meaning = None                                                   # the meaning finder of the ready answers (services/rian_meaning.py), where the shop has one
@@ -233,8 +233,6 @@ class Host:
         if do == "part":
             part = next((p for p in (s.give(a.get("want")) for s in self.shelves) if p is not None), None)
             return reply(last=True, ok=part is not None, **({"part_64": base64.b64encode(part).decode()} if part is not None else {"why": "not_here"}))
-        if do == "voice":
-            return self._voice(a, reply)
         if do == "find":
             return self._find(a, reply)
         if do != "chat" or a.get("model") not in self.models:
@@ -269,24 +267,6 @@ class Host:
             near = self.meaning.near(a.get("question"), a.get("lang"))
             reply(last=True, ok=True, near=near)
         except Exception:                                                     # a finder that stops never stops the computer
-            reply(last=True, ok=False, why="machine")
-        finally:
-            self.room.release()
-
-    def _voice(self, a, reply):
-        speech = {**(self.speech or {}), **(self.ears.files() if self.ears else {})}
-        if not speech or not isinstance(a.get("sound"), str):
-            return reply(last=True, ok=False, why="no_reader")
-        if not self.room.acquire(blocking=False):
-            return reply(last=True, ok=False, why="busy")
-        try:
-            most = VOICE_S * rian_speech.SPEECH["rate"] * 2
-            d = zlib.decompressobj()
-            raw = d.decompress(base64.b64decode(a["sound"], validate=True), most + 1)
-            if len(raw) > most or len(raw) % 2 or not d.eof:
-                return reply(last=True, ok=False, why="too_long" if len(raw) > most else "broken")
-            reply(last=True, **rian_speech.hear(struct.unpack(f"<{len(raw) // 2}h", raw), a.get("lang"), speech))
-        except (OSError, ValueError, zlib.error):
             reply(last=True, ok=False, why="machine")
         finally:
             self.room.release()
@@ -357,12 +337,6 @@ class Device:
         """One part of a model from the shop's own computer, for services/rian_package.py Shelf.fetch, which checks its fingerprint."""
         r = self.call(person, "part", want=want)
         return base64.b64decode(r["part_64"]) if r["ok"] else None
-
-    def voice(self, person, samples, lang):
-        """What the person said (16-bit samples, 16,000 a second), as words to look at before they are sent; the computer keeps nothing."""
-        if len(samples) > VOICE_S * rian_speech.SPEECH["rate"]:
-            return {"ok": False, "why": "too_long"}
-        return self.call(person, "voice", sound=base64.b64encode(zlib.compress(struct.pack(f"<{len(samples)}h", *samples), 9)).decode(), lang=lang)
 
     def find(self, person, question, lang):
         """The near ready questions for rian_zap.ask(near=...); empty when the computer has no finder or does not answer."""

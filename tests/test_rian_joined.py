@@ -12,7 +12,7 @@ class Joined(unittest.TestCase):
             build = f.read()
         line = next(x for x in build.splitlines() if 'includes("ts/src/rianownview.js")' in x)
         for part in wanted:
-            self.assertTrue(f'"ts/src/{part}.js"' in line or part == "rianspeech.generated" and part in build, part)
+            self.assertTrue(f'"ts/src/{part}.js"' in line, part)
 
 
 if __name__ == "__main__":
