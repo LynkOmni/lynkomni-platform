@@ -140,6 +140,8 @@ function facts(): void {
     <dt>${esc(t("ws_f_data"))}</dt><dd><pre>${esc(JSON.stringify(f.data, null, 1) ?? "")}</pre></dd></dl>`;
   $("#factsHead").textContent = t("ws_facts");
 }
+/** What of the very first page is still to be drawn: everything below its opening. */
+let REST: (() => void) | null = null;
 function draw(): void {
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); if (light().on) el.setAttribute("data-mode", "lite"); else el.removeAttribute("data-mode");
   const due = docsDue(S.path) ? docsWait(el) : ""; if (due === null) return;
@@ -147,22 +149,19 @@ function draw(): void {
   const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${due ? due : S.path === "/feedback" ? feedbackPageHtml() : ((S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : docsHtml(S.path)) ?? sitePageHtml(DATA.site, look(), S.path) + productIdeas())}</main>`;
   // The footer stays where it is while only the header and the page change (speed budget: a tap never lays the footer out again);
   // a new language, theme or country draws everything.
+  // The very first time, only what stands above the fold is drawn: the header and the page's opening. The rest of a long home page and its footer follow right after (REST), before the page calls itself ready.
+  const opening = !el.firstElementChild && !HOSTED && S.path === "/" && !document.documentElement.dataset["shown"] ? top.indexOf("</section>", top.indexOf("<main ")) : -1, cut = opening < 0 ? 0 : opening + "</section>".length;
+  REST = null;
   const page = el.querySelector<HTMLElement>(":scope > .ws-page"), live = page?.querySelector<HTMLElement>(":scope > footer.mainfoot"), liveKey = `${S.lang}|${S.dark}|${C.pack().code}`;
   if (page && live && FOOT.live === liveKey) {
     const tpl = document.createElement("template"); tpl.innerHTML = top;
     [...page.children].forEach((c) => { if (c !== live) c.remove(); });
     page.insertBefore(tpl.content, live);
-  } else { el.innerHTML = `<div class="ws-page">${top}${footer()}</div>`; FOOT.live = liveKey; }
+  } else if (cut) { el.innerHTML = `<div class="ws-page">${top.slice(0, cut)}</main></div>`; REST = () => { el.querySelector("#main")!.insertAdjacentHTML("beforeend", top.slice(cut, -"</main>".length)); el.querySelector(".ws-page")!.insertAdjacentHTML("beforeend", footer()); FOOT.live = liveKey; REST = null; STOP?.(); wire(el, false); }; }
+  else { el.innerHTML = `<div class="ws-page">${top}${footer()}</div>`; FOOT.live = liveKey; }
   const again = DRAWN === `${S.path}|${S.lang}|${S.dark}`; DRAWN = `${S.path}|${S.lang}|${S.dark}`;
   if (HOSTED && FOLDER) for (const a of el.querySelectorAll<HTMLAnchorElement>("a[href^='/']")) { const h = a.getAttribute("href") ?? "/"; if (PATHS.inside(h) === h) a.setAttribute("href", PATHS.outside(h)); }   // links to copy or open in a new tab keep the language
-  STOP = wireSiteMotion({ root: el, scroller: el, still: () => light().on, locale: () => C.locale(), again,
-    onDemoTick: () => {                                               // the walkthrough moves to the next device; only it is redrawn
-      if (S.trying) return;
-      S.device = DEVICES_ORDER[(DEVICES_ORDER.indexOf(S.device) + 1) % DEVICES_ORDER.length] ?? "phone";
-      const box = el.querySelector("[data-demo] > .ws-dev"); if (box) box.outerHTML = productDemoHtml(DATA.site, look(), S.path);
-    } });
-  wireEmails(el, { t, onEmail: (id, v) => { if (id === "blEmail") { BP.sub.email = v.text; BP.sub.valid = v.valid; } else NEWS.text = v.text; } });
-  wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
+  wire(el, again);
   const win = $("#win"); win.dataset["device"] = S.shown; win.setAttribute("data-turn", S.shown === "phone" ? (S.turn ?? "upright") : "upright");
   applyLayout(el, layoutFor(DEVICES, SITE_VIEW ? { interface: S.shown === "phone" ? "phone.touch" : "computer.pointer", width: window.innerWidth, height: window.innerHeight }
     : S.shown === "phone" ? turnedShape(S.turn ?? "upright", { interface: "phone.touch", width: 390, height: 844 }) : { interface: "computer.pointer", width: 1280, height: 800 }));
@@ -171,6 +170,17 @@ function draw(): void {
   document.title = `${titleOf(DATA.site, S.path, t)} · LynkOmni Website`;
   facts();
   pageWaiting(WAIT, S, el, t, draw);
+}
+/** Movement, the email box and the links out, for everything that stands on the page now. */
+function wire(el: HTMLElement, again: boolean): void {
+  STOP = wireSiteMotion({ root: el, scroller: el, still: () => light().on, locale: () => C.locale(), again,
+    onDemoTick: () => {                                               // the walkthrough moves to the next device; only it is redrawn
+      if (S.trying) return;
+      S.device = DEVICES_ORDER[(DEVICES_ORDER.indexOf(S.device) + 1) % DEVICES_ORDER.length] ?? "phone";
+      const box = el.querySelector("[data-demo] > .ws-dev"); if (box) box.outerHTML = productDemoHtml(DATA.site, look(), S.path);
+    } });
+  wireEmails(el, { t, onEmail: (id, v) => { if (id === "blEmail") { BP.sub.email = v.text; BP.sub.valid = v.valid; } else NEWS.text = v.text; } });
+  wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
 }
 /** Back and Forward (NAVIGATION UPDATE 102): every page has its own address and every move goes through the one shared
  *  history part. The full-screen copy runs on the real browser's history (the address after the #); the framed emulator on
@@ -284,7 +294,8 @@ function main(): void {
   let kept: { lang?: string; country?: string; light?: string } = {};
   try { kept = JSON.parse(keptValue(KEPT) ?? "{}") as typeof kept; } catch { /* unreadable: the usual start */ }
   SET.choice = liteChoice(kept.light); if (kept.country && DATA.packs[kept.country]) S.country = kept.country;
-  const start = (): void => { panel(); draw(); fit(); void APP.start(); void freeSpace().then((mb) => { if (mb === undefined) return; const was = light().on; SET.facts = { ...SET.facts, storage_mb: mb }; if (light().on !== was) redraw(); }); };
+  // the visitor's page first: the review panel beside it is drawn right after it, before the page calls itself ready, so its lists of countries and languages never hold up the first screen
+  const beside = (): void => { REST?.(); panel(); $(".panel").style.visibility = ""; }, start = (): void => { $(".panel").style.visibility = "hidden"; draw(); fit(); if (document.documentElement.dataset["shown"]) beside(); else (window as Window & { __rest?: () => void }).__rest = beside; void APP.start(); void freeSpace().then((mb) => { if (mb === undefined) return; const was = light().on; SET.facts = { ...SET.facts, storage_mb: mb }; if (light().on !== was) redraw(); }); };
   // the published page speaks the language of its address; only the installed app opens in the language the person chose
   const byAddress = Object.keys(DATA.i18n).find((l) => folderOf(l) !== "" && folderOf(l) === FOLDER), mine = kept.lang && kept.lang in DATA.i18n ? kept.lang : "en";
   const own = HOSTED ? byAddress ?? (matchMedia("(display-mode: standalone)").matches ? mine : "en") : mine;
