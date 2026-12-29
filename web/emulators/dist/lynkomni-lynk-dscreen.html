@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-hJLdbeBXN41lZrvyAtUrThwPytzV/O536kwtf2Eg7oo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9f7ppzYcGFg7pr1MW8T2aaRIaM5Hwiypz95Ragk1Dmw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkDScreen</title>
 <meta name="description" content="Interactive emulator of LynkDScreen, the main calling screen of LynkQueue: the tickets being called and their counters, the chime and the voice, back soon, how many are waiting and the QR code to join, with or without internet.">
@@ -17506,7 +17506,7 @@ function tfBoard(b, stop, now, ahead_s = 7_200) {
             r.calls.forEach((c, i) => {
                 if (c.stop !== stop)
                     return;
-                const line = lines.get(r.line).short, ramp = names.get(stop).step_free === true ? { ramp: true } : {}, near = (t) => t >= now - 1_800 && t <= now + ahead_s;
+                const line = lines.get(r.line).short, ramp = r.calls.every((x) => names.get(x.stop).step_free === true) ? { ramp: true } : {}, near = (t) => t >= now - 1_800 && t <= now + ahead_s;
                 if (i > 0 && near(start + c.arrive))
                     out.push({ id: tfTrip(r.id, day, i, "in"), way: "in", line, place: names.get(r.calls[0].stop).name, bay: "", planned: (start + c.arrive) * 1000, ...ramp });
                 if (i < r.calls.length - 1 && near(start + c.leave))
