@@ -4,6 +4,7 @@ on:
   push: {branches: [main]}
   pull_request: {paths: ["mail/**", ".github/workflows/mail.yml", "tests/test_mail.py"]}
 permissions: {contents: read}
+env: {GIT_HTTP_LOW_SPEED_LIMIT: 50000, GIT_HTTP_LOW_SPEED_TIME: 60}   # a stuck download of the code is dropped after a minute and tried again, instead of using up the whole job
 concurrency: {group: "mail-${{ github.ref }}", cancel-in-progress: true}
 jobs:
   engine:                      # the owner's hard tests run at their full size
