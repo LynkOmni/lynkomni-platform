@@ -14,7 +14,7 @@ SPEAKS = {k["id"]: k["speaker"] for k in REG["kinds"] if "speaker" in k}
 class Register(unittest.TestCase):
     def test_who_speaks(self):
         self.assertEqual(SPEAKS, {"assist_fix_done": "assistant", "assist_needs_confirm": "assistant", "assist_morning_brief": "assistant", "assist_saved_answer": "assistant",
-                                  "support_request_received": "support", "support_answered": "support", "support_solved": "support"})
+                                  "support_request_received": "support", "support_answered": "support", "support_solved": "support", "support_time": "support"})
         self.assertLessEqual(set(SPEAKS.values()), set(REG["speakers"]))
 
     def test_everything_lynkassist_sends_says_so(self):
