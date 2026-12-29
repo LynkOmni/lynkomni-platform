@@ -2,9 +2,6 @@ name: lynkrian-contract
 # Tries LynkRian's reading of contracts on real free open models, on GitHub's free machine for public repositories. Testing only: it never serves people.
 on:
   workflow_dispatch:
-  push:
-    branches: ["lynkomni-rian-**"]
-    paths: [core/rian_contract.py, catalog/rian-contract.v1.json, tools/assist/contract_try.py, services/rian_program.py, tools/assist/program_try.py, .github/workflows/lynkrian-contract.yml]
 permissions: {contents: read}
 concurrency: {group: "lynkrian-contract-${{ github.ref }}", cancel-in-progress: true}
 jobs:

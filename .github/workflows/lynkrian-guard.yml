@@ -2,9 +2,6 @@ name: lynkrian-guard
 # Measures the small safety model behind LynkRian's open chat in every language, on GitHub's free machine for public repositories. Testing only: it never serves people.
 on:
   workflow_dispatch:
-  push:
-    branches: ["lynkomni-rian-**"]
-    paths: [core/rian_guard.py, services/rian_guard.py, catalog/rian-guard.v1.json, tools/assist/guard_try.py, .github/workflows/lynkrian-guard.yml]
 permissions: {contents: read}
 concurrency: {group: "lynkrian-guard-${{ github.ref }}", cancel-in-progress: true}
 jobs:

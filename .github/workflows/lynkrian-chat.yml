@@ -2,9 +2,6 @@ name: lynkrian-chat
 # Tries LynkRian's open chat on real free open models, on GitHub's free machine for public repositories. Testing only: it never serves people.
 on:
   workflow_dispatch:
-  push:
-    branches: ["lynkomni-rian-**"]
-    paths: [core/rian_chat.py, core/rian_digest.py, core/rian_explain.py, catalog/rian-explain.v1.json, tools/assist/explain_try.py, core/rian_trades.py, catalog/rian-chat.v1.json, services/rian_chat_runner.py, "tools/assist/chat_*", .github/workflows/lynkrian-chat.yml]
 permissions: {contents: read}
 concurrency: {group: "lynkrian-chat-${{ github.ref }}", cancel-in-progress: true}
 jobs:
