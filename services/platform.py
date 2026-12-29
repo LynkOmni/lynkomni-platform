@@ -183,6 +183,11 @@ class Platform(_Base):
         s.own_apps = OwnApps(s)                               # own apps and spaces of LynkOps and LynkSuite (build section 11)
         from services.track_automations import register as register_tracking_7
         register_tracking_7(s.flow, s)                        # the tracking automations of build section 7 (blueprint 72.4)
+        from services.plan_dues import PlanDues, register as register_plan_dues
+        s.plan_dues = PlanDues(s)                             # LynkOmni's own plan payments that failed (automation dunning, build section 12)
+        register_plan_dues(s.flow, s)
+        from services.agent_watch import register as register_agent_watch
+        register_agent_watch(s.flow, s)                       # unusual patterns at agent points, told to the partner alone (automation fraud-signal)
         from services.checkout import Checkout
         from services.checkout_automations import register as register_checkout_7
         s.checkout = Checkout(s)                              # LynkCart in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)

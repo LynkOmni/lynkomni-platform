@@ -1560,7 +1560,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": true,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/plan_dues.py PlanDues"
   },
   {
    "id": "ads-prescreen",
@@ -1610,7 +1611,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/agent_watch.py register"
   },
   {
    "id": "control-center-alerts",

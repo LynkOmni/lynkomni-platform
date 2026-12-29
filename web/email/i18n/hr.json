@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "6209d5d45acd20c1d01b0e9971b841044834eea1715a62ffb5e471a7f07a06f6",
  "texts": {
   "em_account_close_requested": "Vaš račun će biti zatvoren",
   "em_account_created": "Vaš LynkOmni račun je spreman",
@@ -87,6 +87,8 @@
   "em_vote_reminder": "Glasovanje se uskoro zatvara",
   "em_vote_results": "Objavljeni su rezultati glasovanja",
   "em_vote_rules_changed": "Promijenjeno je pravilo glasovanja",
-  "em_word": "Vaša tajna riječ: {word}"
+  "em_word": "Vaša tajna riječ: {word}",
+  "em_plan_payment_failed": "Plaćanje vašeg paketa nije uspjelo",
+  "em_plan_now_free": "Vaš je paket sada Free"
  }
 }

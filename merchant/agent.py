@@ -24,6 +24,7 @@ class PartnerGateway:
     def identity_check(self, service, customer_reference): raise NotImplementedError   # True when the partner accepts the customer
     def send(self, request): raise NotImplementedError                 # {"ok": bool, "reference": str, "commission": minor} or {"ok": False, "reason": code}
     def float_balance(self, agent_account): raise NotImplementedError  # minor units in the agent's own account at the partner
+    def tell_pattern(self, agent_account, day, sign, count): raise NotImplementedError   # unusual pattern, for the partner to look at; no customer is named
     def statement(self, period): raise NotImplementedError             # [{"request_id", "commission"}] as the partner reports it
 
 
@@ -32,7 +33,7 @@ class SandboxPartner(PartnerGateway):
     `fail_next` makes the next request fail with a reason code, so tests cover every state."""
     def __init__(self, partner_id, float_minor=500_000, per_transaction=200_000, per_day=2_000_000, commission_bps=100):
         self.id, self.float, self.per_tx, self.per_day, self.bps = partner_id, float_minor, per_transaction, per_day, commission_bps
-        self.confirmed, self.fail_next, self.rejects_identity = {}, None, set()
+        self.confirmed, self.fail_next, self.rejects_identity, self.patterns = {}, None, set(), []
     def limits(self, service): return {"per_transaction": self.per_tx, "per_day": self.per_day}
     def identity_check(self, service, customer_reference): return customer_reference not in self.rejects_identity
     def send(self, request):
@@ -46,6 +47,7 @@ class SandboxPartner(PartnerGateway):
         self.confirmed[request["request_id"]] = {"reference": ref, "commission": commission, "amount": request["amount"]}
         return {"ok": True, "reference": ref, "commission": commission}
     def float_balance(self, agent_account): return self.float
+    def tell_pattern(self, agent_account, day, sign, count): self.patterns.append((agent_account, day, sign, count))
     def statement(self, period): return [{"request_id": k, "commission": v["commission"]} for k, v in self.confirmed.items()]
 
 
@@ -55,6 +57,7 @@ class AgentPoint:
         s.partners, s.approved = {}, {}     # partner_id -> gateway; merchant -> set(partner_id) the partner approved as its agent
         s.db.executescript("""
         create table if not exists ag_requests(request_id text primary key, merchant text, partner text, service text, amount int, fee int, commission int, currency text, state text, reference text, day text, created real);
+        create table if not exists ag_who(request_id text primary key, code text);
         create table if not exists ag_float(merchant text, partner text, balance int, read_at real, primary key(merchant, partner));
         create table if not exists ag_cash(merchant text, count_id text primary key, difference int, kind text, at real);""")
     # ---- partners and approval (only approved agents; per-tier partner count)
@@ -85,6 +88,7 @@ class AgentPoint:
         now = _now(now); day = time.strftime("%Y-%m-%d", time.gmtime(now))
         s.db.execute("insert or ignore into ag_requests(request_id, merchant, partner, service, amount, fee, commission, currency, state, day, created) values(?,?,?,?,?,?,0,?,'sent',?,?)",
                      (rid, merchant, partner_id, service, p["amount"], p["fee"], p["currency"], day, now))
+        if p.get("customer_reference"): s.db.execute("insert or ignore into ag_who values(?,?)", (rid, s.who_code(partner_id, p["customer_reference"], day)))   # one day's own code: it never follows a person
         def fail(reason):
             s.db.execute("update ag_requests set state='failed' where request_id=?", (rid,))
             s.cloud.event(merchant, "AgentRequestFailed", {"request_id": rid, "reason_code": reason}, now=now, causes=[evt["event_id"]])
@@ -105,6 +109,24 @@ class AgentPoint:
         return {"state": r[0], "partner_reference": r[1]} if r else None
     @staticmethod
     def may_hand_over_cash(state): return state == "confirmed"     # never on "sent"
+    @staticmethod
+    def who_code(partner_id, reference, day):
+        from core.secrethash import lookup_digest
+        return lookup_digest(f"{partner_id}|{day}|{reference}")
+    # ---- unusual patterns, told to the partner alone (automation fraud-signal; core/agent_watch.py); never blocks a request
+    def look(s, merchant, day, now=None):
+        """One day of one agent point, for each partner: the signs told to that partner, once for a day and a sign. LynkOmni decides nothing."""
+        from core import agent_watch as W
+        s.db.execute("create table if not exists ag_told(merchant text, partner text, day text, sign text, primary key(merchant, partner, day, sign))")
+        out = []
+        for (pid,) in s.db.execute("select distinct partner from ag_requests where merchant=? and day=? order by partner", (merchant, day)).fetchall():
+            if pid not in s.partners: continue
+            rows = [{"service": r[0], "amount": r[1], "state": r[2], "customer": r[3], "at": int(r[4])} for r in s.db.execute("select q.service, q.amount, q.state, w.code, q.created from ag_requests q left join ag_who w on w.request_id=q.request_id where q.merchant=? and q.partner=? and q.day=?", (merchant, pid, day))]
+            past = [r[0] for r in s.db.execute("select sum(amount) from ag_requests where merchant=? and partner=? and state='confirmed' and day<? group by day order by day desc limit ?", (merchant, pid, day, W.R["past_days"]))]
+            limit = {x: s.partners[pid].limits(x)["per_transaction"] for x in {r["service"] for r in rows}}
+            for sign, n in W.signs(rows, past, limit):
+                if s.db.execute("insert or ignore into ag_told values(?,?,?,?)", (merchant, pid, day, sign)).rowcount: out.append({"partner_id": pid, "day": day, "sign": sign, "count": n})
+        return out
     # ---- float (read from the partner, never held) and the low-float warning (S2)
     def read_float(s, merchant, partner_id, now=None):
         bal, now = s.partners[partner_id].float_balance(merchant), _now(now)

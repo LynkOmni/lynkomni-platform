@@ -1,0 +1,9 @@
+{
+ "version": 1,
+ "agreed": "2026-12-29 (build section 12, lane M2; automation dunning)",
+ "rule": "What happens when the payment for a LynkOmni plan fails. The account is told at once and the payment is asked for again three times over ten days. Only the licensed provider takes the money and only its answer counts: while it has not answered, nothing is asked again. The amount is the month's own bill and never more. When the last try fails, every paid plan becomes Free. Selling never stops, nothing is deleted, no fee is added, and paying another way or choosing Free ends it at once.",
+ "tries_after_days": [3, 6, 10],
+ "hour_utc": 9,
+ "told": {"failed": "plan_payment_failed", "free": "plan_now_free"},
+ "account_only": ["insufficient_funds", "card_expired", "declined", "provider_error", "limit_reached", "other"]
+}

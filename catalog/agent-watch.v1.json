@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "agreed": "2026-12-29 (build section 12, lane M2; automation fraud-signal; blueprint 42 I)",
+ "rule": "Unusual patterns at an agent point are told to the licensed partner whose service it is, and to nobody else. It is information, never an accusation: nothing is blocked, slowed or taken away, and only the partner decides. A sign needs enough requests of its own; the agent point's own past is the measure, never another agent. No customer, name, phone number or customer reference leaves LynkOmni in it.",
+ "past_days": 28,
+ "past_least_days": 10,
+ "signs": {
+  "just_under_limit": {"from_bp": 9000, "count": 5, "note": "requests of nine tenths of the partner's limit for one transaction or more, on one day"},
+  "far_above_usual": {"times": 5, "count": 10, "note": "a day's confirmed total at least five times the middle of the agent point's own past days"},
+  "same_customer": {"count": 6, "note": "requests with one customer reference on one day"},
+  "many_failed": {"from_bp": 5000, "count": 10, "note": "half or more of a day's requests failed"},
+  "fast_in_and_out": {"minutes": 10, "count": 5, "note": "a deposit and a withdrawal of the same amount within ten minutes, on one day"}
+ },
+ "working_values": true
+}

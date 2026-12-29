@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "6209d5d45acd20c1d01b0e9971b841044834eea1715a62ffb5e471a7f07a06f6",
  "texts": {
   "em_account_close_requested": "Contul dvs. va fi închis",
   "em_account_created": "Contul dvs. LynkOmni este gata",
@@ -87,6 +87,8 @@
   "em_vote_reminder": "Votul se închide curând",
   "em_vote_results": "Rezultatele votului au apărut",
   "em_vote_rules_changed": "O regulă a votului s-a schimbat",
-  "em_word": "Cuvântul dvs. secret: {word}"
+  "em_word": "Cuvântul dvs. secret: {word}",
+  "em_plan_payment_failed": "Plata pentru planul dumneavoastră nu a reușit",
+  "em_plan_now_free": "Planul dumneavoastră este acum Free"
  }
 }

@@ -1441,6 +1441,27 @@
     "until"
    ],
    "note": "A season permit became free and is offered to the next in line until this time."
+  },
+  "SubscriptionPaymentFailed": {
+   "written_by": "cloud",
+   "payload": [
+    "period",
+    "amount",
+    "currency",
+    "reason",
+    "tries_left"
+   ],
+   "note": "The provider said that the month's payment for the plans failed; dunning tells the owner. Selling never stops."
+  },
+  "UnusualAgentPattern": {
+   "written_by": "cloud",
+   "payload": [
+    "partner_id",
+    "day",
+    "sign",
+    "count"
+   ],
+   "note": "An unusual pattern at an agent point, for the licensed partner alone; never a customer, never an accusation."
   }
  }
 }

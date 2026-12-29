@@ -248,6 +248,10 @@
     {
      "file": "core/providers.py",
      "token": "Simulator"
+    },
+    {
+     "file": "services/plan_dues.py",
+     "token": "SandboxPlanCollector"
     }
    ],
    "when_off": {

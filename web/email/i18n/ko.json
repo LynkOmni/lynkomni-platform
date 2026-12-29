@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "6209d5d45acd20c1d01b0e9971b841044834eea1715a62ffb5e471a7f07a06f6",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
@@ -87,6 +87,8 @@
   "em_vote_reminder": "투표가 곧 마감됩니다",
   "em_vote_results": "투표 결과가 나왔습니다",
   "em_vote_rules_changed": "투표 규칙이 바뀌었습니다",
-  "em_word": "나의 비밀 단어: {word}"
+  "em_word": "나의 비밀 단어: {word}",
+  "em_plan_payment_failed": "요금제 결제가 완료되지 않았습니다",
+  "em_plan_now_free": "이제 요금제가 Free입니다"
  }
 }

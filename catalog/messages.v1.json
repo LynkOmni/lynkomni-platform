@@ -3662,6 +3662,46 @@
    "note": "LynkSafety: your report was decided; only whether LynkOmni acted, nothing about the other side"
   },
   {
+   "id": "plan_payment_failed",
+   "area": "money",
+   "trigger": "SubscriptionPaymentFailed",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "billing@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "the payment for the LynkOmni plans failed: the plain reason, how many tries are left and how to pay another way; selling goes on"
+  },
+  {
+   "id": "plan_now_free",
+   "area": "money",
+   "trigger": "SubscriptionPaymentFailed",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "billing@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "no try worked, so the plans are Free now; nothing was deleted and selling goes on"
+  },
+  {
    "id": "subscription_payment_soon",
    "area": "money",
    "trigger": "CartPlanTold",

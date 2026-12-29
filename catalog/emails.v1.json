@@ -122,7 +122,7 @@
   "consent_ending": "/privacy",
   "app_unused": "/security",
   "app_leaving": "/security",
-  "renewal_reminder": "/billing",
+  "renewal_reminder": "/billing", "plan_payment_failed": "/billing", "plan_now_free": "/billing",
   "staff_role_changed": "/work",
   "confirm_your_number": "/profile",
   "number_removed_reassigned": "/profile",

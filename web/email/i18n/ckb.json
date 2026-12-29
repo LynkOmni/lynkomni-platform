@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "6209d5d45acd20c1d01b0e9971b841044834eea1715a62ffb5e471a7f07a06f6",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -87,6 +87,8 @@
   "em_vote_reminder": "دەنگدانەکە بەم زووانە دادەخرێت",
   "em_vote_results": "ئەنجامی دەنگدانەکە بڵاو کرایەوە",
   "em_vote_rules_changed": "ڕێسایەکی دەنگدانەکە گۆڕا",
-  "em_word": "وشەی نهێنیت: {word}"
+  "em_word": "وشەی نهێنیت: {word}",
+  "em_plan_payment_failed": "پارەدانی پلانەکەت سەرکەوتوو نەبوو",
+  "em_plan_now_free": "پلانەکەت ئێستا Free ە"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "6209d5d45acd20c1d01b0e9971b841044834eea1715a62ffb5e471a7f07a06f6",
  "texts": {
   "em_account_close_requested": "Ваш обліковий запис буде закрито",
   "em_account_created": "Ваш обліковий запис LynkOmni готовий",
@@ -87,6 +87,8 @@
   "em_vote_reminder": "Голосування скоро закриється",
   "em_vote_results": "Результати голосування оприлюднено",
   "em_vote_rules_changed": "Змінилося правило голосування",
-  "em_word": "Ваше секретне слово: {word}"
+  "em_word": "Ваше секретне слово: {word}",
+  "em_plan_payment_failed": "Оплата вашого тарифу не пройшла",
+  "em_plan_now_free": "Тепер у вас тариф Free"
  }
 }

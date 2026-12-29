@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "6209d5d45acd20c1d01b0e9971b841044834eea1715a62ffb5e471a7f07a06f6",
  "texts": {
   "em_account_close_requested": "החשבון שלך ייסגר",
   "em_account_created": "חשבון LynkOmni שלך מוכן",
@@ -87,6 +87,8 @@
   "em_vote_reminder": "ההצבעה נסגרת בקרוב",
   "em_vote_results": "תוצאות ההצבעה פורסמו",
   "em_vote_rules_changed": "כלל בהצבעה השתנה",
-  "em_word": "מילת הסוד שלך: {word}"
+  "em_word": "מילת הסוד שלך: {word}",
+  "em_plan_payment_failed": "התשלום על התוכנית שלך לא עבר",
+  "em_plan_now_free": "התוכנית שלך היא עכשיו Free"
  }
 }
