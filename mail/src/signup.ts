@@ -1,0 +1,19 @@
+/** A new customer of the app that is sold. Who somebody is, LynkOmni has settled already: their LynkOmni account has a confirmed email and phone, and one account opens one mail. Here they choose an address and are in. A company starts with one person and one mailbox on the free plan; its own domain, more people and a bigger plan come from inside. */
+import { MailError } from "./wrong.js"; import { plain } from "./address.js"; import { randomName } from "./bytes.js"; import { shardOf, type ApiWorld, type Read } from "./api.js"; import type { Far } from "./post.js"; import type { Open, SignIn, Where } from "./signin.js"; import { issuerOf } from "./sso.js";
+const need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
+/** Other names close to the wished one, for when it is gone. */
+export function near(name: string, wish: string): string[] {
+  const clean = (s: string): string => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/ß/g, "ss").replace(/ø/g, "o").replace(/ł/g, "l").replace(/[^a-z0-9]+/g, " ").trim(), p = clean(name).split(" ").filter(Boolean), a = p[0] ?? "", z = p.length > 1 ? p[p.length - 1]! : "", w = clean(wish).replace(/ /g, "."), n = String(10 + crypto.getRandomValues(new Uint8Array(1))[0]! % 90);
+  return [...new Set([a && z ? `${a}.${z}` : "", a && z ? `${z}.${a}` : "", a && z ? `${a[0]}.${z}` : "", a && z ? `${a}.${z[0]}` : "", w ? `${w}${n}` : "", w ? `${w}.mail` : "", a && z ? `${a}.${z}${n}` : "", a ? `${a}${n}${n}` : ""])].filter((x) => x.length >= 3 && x.length <= 30);
+}
+export async function signUp(w: ApiWorld, si: Far<SignIn>, call: string, a: Read, where: Where, now: number): Promise<{ v: unknown; open?: undefined } | { open: Open; shard: string }> {
+  const h = w.house!, reg = w.registry(), ticket = a.s("ticket", 100), wish = a.s("name", 64).trim().toLowerCase(), address = plain(`${wish}@${h.free}`), who = JSON.parse(await si.look(ticket, now)) as { sub: string; name: string }; await reg.brandAdd([...h.brands], now);
+  const why = address ? await reg.addressFree(address) : "wrong"; if (call === "up.look") { const like: string[] = []; if (why) for (const n of near(who.name, wish)) { if (like.length === 3) break; if (!await reg.addressFree(`${n}@${h.free}`)) like.push(n); } return { v: { free: !why, why, like } }; }
+  const had = await reg.houseOf(who.sub); need(!why || had?.address === address, why === "taken" ? "address_taken" : `name_${why}`, address); const person = a.s("person", 200).trim(); need(person, "name_missing");
+  // First the names that can be had only once; whoever is second hears it before anything else is made. Each step after it can run twice, so a sign-up that breaks off half way goes on where it was.
+  const company = await reg.openHouse(who.sub, address, `c${randomName(10)}`), id = `${wish.replace(/[^a-z0-9]+/g, "-").slice(0, 40)}-me`, co = w.company(company), shard = await shardOf(address), login = `${shard}-${company}-${id}`, there = w.signin(shard);
+  await co.born({ id, person, address, issuer: issuerOf(h.issuer), sub: who.sub }, now); await there.add(login, address, { company, person: id }, now).catch(async (e: unknown) => { if (await there.who(login).then((x) => x.company !== company, () => true)) throw e; });
+  await si.spent(ticket, now); const r = await there.byCompany(login, where, now, true); need(r.next === "in", "broke"); return { open: (r as { open: Open }).open, shard };
+}
+/** Asks LynkOmni which plan counts and remembers it. A line that is down changes nothing. */
+export async function planNow(w: ApiWorld, company: string, now: number, ask = false): Promise<void> { const co = w.company(company), h = await w.planHouse?.(company); if (!h || !(await co.planDue(now) || ask)) return; try { const a = await h.plan(company); await co.planKeep(a.plan, a.prices, now); } catch (e) { w.broke("plans", e); } }

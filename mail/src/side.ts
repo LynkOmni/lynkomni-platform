@@ -1,5 +1,5 @@
 /** A sealed line to another service of the same business. Each question carries its time and a seal made with a key only the two know. */
-import { mayAsk } from "./outside.js"; import { sealedHead, type Poster } from "./ticket.js"; import type { StopChange, StopHouse } from "./stops.js"; import { MARK_STATES, type MarkAnswer, type MarkHouse } from "./checked.js"; import { REFUSED } from "./filed.js"; import type { FileAsk, FileSaid } from "./work.js"; import { RECORD_STATES, WORKS, type Work, type WorkRecord, type WorkDraft, type WorkHouse } from "./work.js";
+import { mayAsk } from "./outside.js"; import { sealedHead, type Poster } from "./ticket.js"; import type { StopChange, StopHouse } from "./stops.js"; import { MARK_STATES, type MarkAnswer, type MarkHouse } from "./checked.js"; import { PLAN_NO, readPlan, readPrices, type PlanChange, type PlanHouse, type PlanPrices, type PlanSaid, type PlanWish } from "./plans.js"; import { MailError } from "./wrong.js"; import { REFUSED } from "./filed.js"; import type { FileAsk, FileSaid } from "./work.js"; import { RECORD_STATES, WORKS, type Work, type WorkRecord, type WorkDraft, type WorkHouse } from "./work.js";
 export interface SideOptions { url: string; key: string; post: Poster; now: () => number }
 class Side {
   constructor(private o: SideOptions, private name: string) { if (!/^https:/.test(o.url) || !mayAsk(o.url) || o.key.length < 32) throw new Error(`${name}_wrong`); }
@@ -14,6 +14,18 @@ class Side {
 export class StopLine extends Side implements StopHouse {
   constructor(o: SideOptions) { super(o, "stops"); }
   async trade(m: { company: string; since: string; changes: StopChange[] }): Promise<{ changes: StopChange[]; next: string; more: boolean }> { const a = await this.ask(m); if (!Array.isArray(a["changes"]) || typeof a["next"] !== "string") throw this.away(); return { changes: a["changes"] as StopChange[], next: a["next"], more: a["more"] === true }; }
+}
+/** LynkOmni's plans: which one a company has, the trial, and another one. A no comes back as its own word, never as a line that is down. */
+export class PlanLine extends Side implements PlanHouse {
+  constructor(o: SideOptions, private opens: string) { super(o, "plans"); }
+  private async say(m: object): Promise<Record<string, unknown>> { const a = await this.ask(m), no = PLAN_NO.find((x) => x === a["no"]); if (no) throw new MailError(`plan_${no}`); return a; }
+  private one(x: unknown): PlanSaid { const p = readPlan(x); if (!p) throw this.away(); return p; }
+  async plan(company: string): Promise<{ plan: PlanSaid; prices: PlanPrices | null }> { const a = await this.say({ ask: "plan", company }); return { plan: this.one(a["plan"]), prices: readPrices(a["prices"]) }; }
+  async try(company: string): Promise<PlanSaid> { return this.one((await this.say({ ask: "try", company }))["plan"]); }
+  async change(company: string, w: PlanWish): Promise<PlanChange> {
+    const a = await this.say({ ask: "change", company, ...w }); if (a["state"] === "done") return { state: "done", plan: this.one(a["plan"]) }; if (a["state"] === "later" && Number.isSafeInteger(a["from"])) return { state: "later", from: (a["from"] as number) * 1000, plan: this.one(a["plan"]) };
+    let link = ""; try { const u = new URL(String(a["link"])); if (u.protocol === "https:" && u.hostname === this.opens && !u.username) link = u.href; } catch { /* no page, no payment */ } if (a["state"] !== "pay" || !link || !Number.isSafeInteger(a["cents"]) || (a["cents"] as number) <= 0) throw this.away(); return { state: "pay", cents: a["cents"] as number, link };
+  }
 }
 /** LynkCheck, asked by a business about the mark on its own domains. */
 export class MarkLine extends Side implements MarkHouse {
