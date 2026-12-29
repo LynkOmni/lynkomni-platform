@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { ItemsDesk, type MidItem, type MidLook } from "../src/marketitemsdesk.js";
+
+const L: MidLook = { t: (k, v) => (v ? `${k}(${Object.values(v).join()})` : k), esc: (s) => s, num: String, lang: "en", money: (n) => String(n), parse: (x) => (/^\d+(\.\d{1,2})?$/.test(x) ? Math.round(Number(x) * 100) : null), decimals: 2, online: true };
+const it = (id: string, name: string, price: number, more: Partial<MidItem> = {}): MidItem => ({ id, name, text: "", category: "pantry", price, live: true, on_hand_milli: 5000, unit: null, ways: null, code: null, ...more });
+const desk = (): ItemsDesk => new ItemsDesk({ currency: "KES", items: [it("a", "Tea", 1000), it("b", "Rice", 500, { live: false })], stock: [{ code: "4006381333931", name: "Soda", price: 250 }] });
+test("one item: every problem at once, filled from the shop's own stock by barcode", () => {
+  const D = desk(); D.act("open:new", L); assert.equal(D.act("save", L), null); assert.match(D.html(L), /mkd_i_e_name[^]*mkd_i_e_kind[^]*mkd_o_e_price/);
+  assert.equal(D.input("code", "4006381333931"), true); assert.match(D.html(L), /mkd_i_found\(Soda\)/); D.act("fill", L); D.input("category", "pantry"); D.input("stock", "1.5"); assert.equal(D.act("save", L), null); assert.match(D.html(L), /mkd_o_e_stock/); D.input("stock", "4"); D.input("amount", "0.5"); D.input("per", "l"); D.act("way:delivery", L);
+  assert.deepEqual(D.act("save", L), { what: "items", one: true, rows: [{ name: "Soda", text: "", category: "pantry", price: 250, on_hand_milli: 4000, unit: { qty_milli: 500, per: "l" }, ways: ["pickup"], code: "4006381333931" }] });
+  D.act("way:pickup", L); assert.equal(D.act("save", L), null); assert.match(D.html(L), /mkd_i_e_ways/); assert.equal(D.act("save", { ...L, online: false }), null);
+});
+test("many: a file with or without its line of names; good rows go, the others stay with their reason", () => {
+  const D = desk(); D.file("Name,Kind,Price,Stock,Code\nOil,pantry,7,3,\n,pantry,2,,\noil,pantry,7,,\nSalt,pantry,1,,", "items.csv", L); const a = D.act("rows", L); assert.equal(a?.what, "items"); assert.deepEqual((a as { rows: { name: string }[] }).rows.map((x) => x.name), ["Oil", "Salt"]);
+  D.kept(L, false, [1]); assert.match(D.html(L), /mkd_i_kept\(1\) mkd_i_left\(3\)/); assert.match(D.html(L), /mkd_i_e_double/); assert.match(D.html(L), /mkd_i_e_here/);
+  const E = desk(); E.file("Oil;pantry;7;3;", "items.csv", L); assert.equal((E.act("rows", L) as { rows: unknown[] }).rows.length, 1);
+});
+test("changes to many are shown first, and only then made", () => {
+  const D = desk(); D.act("all", L); D.act("change", L); D.input("by", "10"); assert.equal(D.act("do", L), null); D.act("show", L); assert.match(D.html(L), /1100/); assert.deepEqual(D.act("do", L), { what: "items_change", ids: ["a", "b"], change: { what: "percent", by: 10 } });
+  D.input("by", "91"); D.act("show", L); assert.match(D.html(L), /mkd_i_e_by/); assert.equal(D.act("do", L), null); D.act("what:off", L); D.act("show", L); assert.match(D.html(L), /mkd_i_same\(1\)/); D.changed(L, 1); assert.match(D.html(L), /ms:i:undo/); assert.deepEqual(D.act("undo", L), { what: "items_undo" });
+});

@@ -9068,6 +9068,13 @@
      "where": "core/market_around.py, ts/src/marketaround.ts, ts/src/marketaroundview.ts"
     },
     {
+     "id": "seller_items",
+     "leader": "Items put on sale one by one or many from a file, changed many at once",
+     "lynkomni": "One page with every problem said at once and filled from the shop's own stock by barcode; rows typed, pasted or from a file, good rows kept; a change to many is shown before and after, and undone in one step",
+     "built": true,
+     "where": "core/market_items.py, services/market_items.py, ts/src/marketitemsdesk.ts"
+    },
+    {
      "id": "buyers_and_sellers",
      "leader": "754 million buyers and years of sales data",
      "lynkomni": "Not yet: Waits for real buyers and sellers; never claimed before",
