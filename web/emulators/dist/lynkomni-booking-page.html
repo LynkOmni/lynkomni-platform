@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7BtBmSb3zrKAUACT1VIxva21vy+ncnDkJUmIuMY28hU=' 'sha256-4llBaPAp0KGFBrdHQYDyBKLUOT+t6ByiWXmETBJ8ifc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7BtBmSb3zrKAUACT1VIxva21vy+ncnDkJUmIuMY28hU=' 'sha256-MK/lYFpEY4aALOui5T+iYQSiNHIMw9ZzyyhiRJ1US3s='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -37674,7 +37674,7 @@ class OfferPart extends ShopPart {
     start(svc, day) { if (this.cur !== this.h.currency() && !this.made1?.O.orders.length)
         this.made1 = null; this.lent = false; this.seating = null; this.S = this.fresh(svc); if (day && day > this.today())
         this.S.ask.day = day; this.part?.start(svc, day); }
-    orderOf(booking) { for (const o of this.O.orders) {
+    orderOf(booking) { for (const o of this.made1?.O.orders ?? []) {
         const i = o.refs.indexOf(booking);
         if (i >= 0)
             return { id: o.id, second: i > 0 };
@@ -38500,7 +38500,7 @@ class WheelPart extends ShopPart {
         this.S.ask.until = bkDay(day, n);
     } if (this.S.ask.day <= this.today())
         Object.assign(this.S.ask, { day: bkDay(this.today(), 1), until: bkDay(this.today(), 4) }); }
-    orderOf(shop, rental) { for (const [id, r] of this.W.rides)
+    orderOf(shop, rental) { for (const [id, r] of this.made1?.rides ?? [])
         if (r.shop === shop && r.rental === rental)
             return id; return null; }
     get shops() { return this.W.shops; }
@@ -39588,7 +39588,7 @@ class SleepPart extends MpPart {
     }
     orderOf(booking) { for (const [id, d] of this.daily)
         if (d.booking === booking)
-            return { id, second: false }; for (const o of this.E.orders) {
+            return { id, second: false }; for (const o of this.made1?.orders ?? []) {
         const i = o.rooms.findIndex((r) => r.booking === booking);
         if (i >= 0)
             return { id: o.id, second: i > 0 };

@@ -31,7 +31,12 @@ export function bsMoved(old: string): string {
 }
 
 /** One of our own drawings as a still picture beside words that say the same: hidden from a screen reader by what it stands in. */
-export const bsThumb = (svg: string): string => `<span class="bk-th" style="background-image:url(&quot;data:image/svg+xml,${encodeURIComponent(svg).replace(/['()]/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}&quot;)"></span>`;
+const BS_TH = new Map<string, number>(); let bsSheet: CSSStyleSheet | null = null;
+/** A picture is one rule of the page's own style, written the first time it is shown; what is drawn again and again is then only its short name. */
+export function bsThumb(svg: string): string {
+  let n = BS_TH.get(svg); if (n === undefined) { n = BS_TH.size + 1; BS_TH.set(svg, n); if (typeof document !== "undefined") { if (!bsSheet) { const s = document.createElement("style"); document.head.append(s); bsSheet = s.sheet; } bsSheet?.insertRule(`.bk-th${n} { background-image: url("data:image/svg+xml,${encodeURIComponent(svg).replace(/['()]/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}"); }`, bsSheet.cssRules.length); } }
+  return `<span class="bk-th bk-th${n}"></span>`;
+}
 const bsGo = (L: BsLook, act: string, inner: string, cls: string, more = ""): string => `<button type="button" class="${cls}" data-act="bk:${act}"${more}>${inner}</button>`;
 export function bsHeader(L: BsLook, now: string, sample: boolean): string {
   const { t, esc } = L, links = BS_PAGES.map((p, i) => `<li${i ? "" : ' data-place="first"'}>${bsGo(L, `page:${p.id}`, esc(t(`bs_n_${p.id}`)), "bk-nav", p.id === now ? ' aria-current="page"' : "")}</li>`).join("");
