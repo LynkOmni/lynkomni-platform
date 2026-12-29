@@ -124,3 +124,4 @@
   .qv-side td::before { content: attr(data-l) ": "; color: var(--text-secondary); }
 }
 @container qv (max-width: 520px) { .qv-row > .qv-main:has(+ .qv-btn + .qv-btn) > b { flex: 1 0 100%; } }
+.qv-card [role="status"] h3 { margin-block-start: 12px; }
