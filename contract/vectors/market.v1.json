@@ -28749,6 +28749,413 @@
    }
   ]
  },
+ "items": {
+  "one": [
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500
+    },
+    "out": []
+   },
+   {
+    "item": {},
+    "out": [
+     "name",
+     "category",
+     "price"
+    ]
+   },
+   {
+    "item": {
+     "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "category": "pantry",
+     "price": 500
+    },
+    "out": [
+     "name_long"
+    ]
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 0
+    },
+    "out": [
+     "price"
+    ]
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 1.5
+    },
+    "out": [
+     "price"
+    ]
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500,
+     "on_hand_milli": -1
+    },
+    "out": [
+     "stock"
+    ]
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500,
+     "on_hand_milli": 0,
+     "unit": {
+      "qty_milli": 500,
+      "per": "kg"
+     }
+    },
+    "out": []
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500,
+     "unit": {
+      "qty_milli": 0,
+      "per": "kg"
+     }
+    },
+    "out": [
+     "unit"
+    ]
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500,
+     "unit": {
+      "qty_milli": 5,
+      "per": "oz"
+     }
+    },
+    "out": [
+     "unit"
+    ]
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500,
+     "ways": [
+      "pickup"
+     ]
+    },
+    "out": []
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500,
+     "ways": []
+    },
+    "out": []
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500,
+     "ways": [
+      "online"
+     ]
+    },
+    "out": [
+     "ways"
+    ]
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500,
+     "code": "123"
+    },
+    "out": [
+     "code"
+    ]
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500,
+     "code": "5901234123457"
+    },
+    "out": []
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500,
+     "text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    },
+    "out": [
+     "text_long"
+    ]
+   },
+   {
+    "item": {
+     "name": "Tea",
+     "category": "moon",
+     "price": null
+    },
+    "out": [
+     "category",
+     "price"
+    ]
+   }
+  ],
+  "rows": {
+   "rows": [
+    {
+     "name": "Tea",
+     "category": "pantry",
+     "price": 500
+    },
+    {
+     "name": " tea ",
+     "category": "pantry",
+     "price": 500
+    },
+    {
+     "name": "Tea",
+     "category": "drinks",
+     "price": 500
+    },
+    {},
+    {
+     "name": "Rice",
+     "category": "pantry",
+     "price": 500
+    }
+   ],
+   "out": [
+    [],
+    [
+     "double"
+    ],
+    [],
+    [
+     "name",
+     "category",
+     "price"
+    ],
+    []
+   ]
+  },
+  "changes": [
+   {
+    "change": {
+     "what": "percent",
+     "by": 10
+    },
+    "why": null,
+    "out": [
+     {
+      "price": 1100
+     },
+     null,
+     {
+      "price": 366
+     }
+    ]
+   },
+   {
+    "change": {
+     "what": "percent",
+     "by": -15
+    },
+    "why": null,
+    "out": [
+     {
+      "price": 850
+     },
+     null,
+     {
+      "price": 283
+     }
+    ]
+   },
+   {
+    "change": {
+     "what": "percent",
+     "by": 0
+    },
+    "why": "by",
+    "out": null
+   },
+   {
+    "change": {
+     "what": "percent",
+     "by": 91
+    },
+    "why": "by",
+    "out": null
+   },
+   {
+    "change": {
+     "what": "percent",
+     "by": 1.5
+    },
+    "why": "by",
+    "out": null
+   },
+   {
+    "change": {
+     "what": "amount",
+     "by": -500
+    },
+    "why": null,
+    "out": [
+     {
+      "price": 500
+     },
+     null,
+     null
+    ]
+   },
+   {
+    "change": {
+     "what": "amount",
+     "by": 7
+    },
+    "why": null,
+    "out": [
+     {
+      "price": 1007
+     },
+     {
+      "price": 8
+     },
+     {
+      "price": 340
+     }
+    ]
+   },
+   {
+    "change": {
+     "what": "amount"
+    },
+    "why": "by",
+    "out": null
+   },
+   {
+    "change": {
+     "what": "stock",
+     "by": 0
+    },
+    "why": null,
+    "out": [
+     {
+      "on_hand_milli": 0
+     },
+     {
+      "on_hand_milli": 0
+     },
+     null
+    ]
+   },
+   {
+    "change": {
+     "what": "stock",
+     "by": null
+    },
+    "why": null,
+    "out": [
+     {
+      "on_hand_milli": null
+     },
+     null,
+     {
+      "on_hand_milli": null
+     }
+    ]
+   },
+   {
+    "change": {
+     "what": "stock",
+     "by": -1
+    },
+    "why": "by",
+    "out": null
+   },
+   {
+    "change": {
+     "what": "on"
+    },
+    "why": null,
+    "out": [
+     null,
+     {
+      "live": true
+     },
+     null
+    ]
+   },
+   {
+    "change": {
+     "what": "off"
+    },
+    "why": null,
+    "out": [
+     {
+      "live": false
+     },
+     null,
+     {
+      "live": false
+     }
+    ]
+   },
+   {
+    "change": {
+     "what": "gone"
+    },
+    "why": "what",
+    "out": null
+   }
+  ],
+  "goods": [
+   {
+    "id": "a",
+    "price": 1000,
+    "live": true,
+    "on_hand_milli": 5000
+   },
+   {
+    "id": "b",
+    "price": 1,
+    "live": false,
+    "on_hand_milli": null
+   },
+   {
+    "id": "c",
+    "price": 333,
+    "live": true,
+    "on_hand_milli": 0
+   }
+  ]
+ },
  "around": {
   "goods": [
    {

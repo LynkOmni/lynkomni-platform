@@ -298,6 +298,8 @@ class Platform(_Base):
         s.market_talk = MarketTalk(s)                         # reading reviews and public questions on an item (LynkMarket options, piece 3)
         from services.market_helps import MarketHelps
         s.market_helps = MarketHelps(s)                       # what a shop says goes well together (LynkMarket options, piece 4)
+        from services.market_items import MarketItems
+        s.market_items = MarketItems(s)                       # the shop's own items: one, many, changes to many (LynkMarket options, piece 9)
         from services.market_carry import MarketCarry
         s.market_carry = MarketCarry(s)                       # the buyer and whoever brings the order, without a number (LynkMarket options, piece 7)
         from services.market_ahead import MarketAhead

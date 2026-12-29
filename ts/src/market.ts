@@ -29,7 +29,7 @@ export interface MkAlert { kind: string; asked: number; price: number; currency:
 const F = MARKET.find, MK_DAY = 86_400;
 const CATS = MARKET.categories as Record<string, { group: string; kind: keyof typeof MARKET.kinds; rules?: string }>;
 /** Whole-number division rounded half up, exact for every amount (amounts are never negative). */
-const mkHalfUp = (top: bigint, bottom: bigint): number => Number((2n * top + bottom) / (2n * bottom));
+export const mkHalfUp = (top: bigint, bottom: bigint): number => Number((2n * top + bottom) / (2n * bottom));
 const mkWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
 type Key = readonly (number | string | boolean)[];
 const byKey = <T>(key: (x: T) => Key) => (a: T, b: T): number => {
