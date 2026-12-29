@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0ccdd66693f3bc4e5388224795b28e7b87b4d3378224ccf157b6e95776a0f14f",
+ "source_sha256": "b522a31c1d3385d3e53600b8263e2f60cc586aa6dcf0bcb14a92c25cb0815cc1",
  "texts": {
   "qy_ac": "Walichofanya wageni",
   "qy_ac_away": "Walienda tovuti nyingine",
@@ -617,6 +617,8 @@
   "qy_pv_worked": "Limefanya kazi",
   "qy_px": "Marekebisho yako yameleta nini",
   "qy_px_sub": "Kurasa zilizorekebishwa kando ya zisizorekebishwa, siku 28 kabla na baada.",
+  "qy_qp": "Maswali ambayo watu huuliza",
+  "qy_qp_sub": "Kutoka kwa maneno yako, kisanduku cha utafutaji cha tovuti yako na utafutaji mpya. Jibu kila moja kwenye ukurasa mmoja.",
   "qy_r_an_address": "Anwani ya wavuti",
   "qy_r_broken": "Herufi zilizoharibika",
   "qy_r_day": "Siku hii haisomeki",

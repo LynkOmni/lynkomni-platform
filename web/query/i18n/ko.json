@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0ccdd66693f3bc4e5388224795b28e7b87b4d3378224ccf157b6e95776a0f14f",
+ "source_sha256": "b522a31c1d3385d3e53600b8263e2f60cc586aa6dcf0bcb14a92c25cb0815cc1",
  "texts": {
   "qy_ac": "방문자가 한 일",
   "qy_ac_away": "다른 웹사이트로 이동함",
@@ -617,6 +617,8 @@
   "qy_pv_worked": "효과가 있었습니다",
   "qy_px": "수정으로 얻은 효과",
   "qy_px_sub": "수정한 페이지와 수정하지 않은 페이지의 전후 28일 비교.",
+  "qy_qp": "사람들이 묻는 질문",
+  "qy_qp_sub": "내 단어, 웹사이트 검색창, 새로운 검색에서 모았습니다. 각 질문에 어느 페이지에서든 답하세요.",
   "qy_r_an_address": "웹 주소",
   "qy_r_broken": "깨진 글자",
   "qy_r_day": "이 날짜를 읽을 수 없음",

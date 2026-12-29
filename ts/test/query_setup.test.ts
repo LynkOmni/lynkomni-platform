@@ -29,7 +29,7 @@ import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { LiveQuery, qyGoalState } from "../src/querylive.js";
 import { qsWorld } from "../src/querysample.js";
 import { qyAround, qyByDay } from "../src/querysee.js";
-import { qyTogether } from "../src/querywords.js";
+import { qyAsked, qyPageLangs, qyTogether } from "../src/querywords.js";
 import { qySameRival } from "../src/queryrivals.js";
 
 const W = Object.assign({}, ...["query", "querychecks", "emulators/query-app"].map((n) => JSON.parse(readFileSync(new URL(`../../../web/${n}/strings.en.json`, import.meta.url), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")))) as Record<string, string>;
@@ -523,4 +523,12 @@ test("pages that slowly lose visits: on Visitors, opened in one tap, in a report
   const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "visitors"; const h = plain(v.draw()); assert.ok(h.includes(W["qy_fa"]!) && h.includes("Visits in 28 days: 96, 71, 58, 33")); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("96, 71, 58, 33"));
   v.f["rpadd"] = "fading"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("96, 71, 58, 33")); v.page = "visitors"; v.act("onepage:/easter"); assert.deepEqual([v.page, v.f["tbin"]], ["tools", "/easter"]);
   w.fading = null; v.page = "visitors"; assert.ok(!plain(v.draw()).includes("Visits in 28 days: ")); w.fading = { all: 0, rows: [] }; assert.ok(v.draw().includes(W["qy_ps_none"]!));
+});
+test("questions people ask: by the question words of the website's own languages, and planned in one tap", () => {
+  const yes: [string, string][] = [["how to store sourdough", "en"], ["is rye bread healthy", "en"], ["gluten free cake?", "en"], ["como hacer pan", "es"], ["qué es la masa madre", "es"], ["wie lange hält brot", "de"], ["qu’est-ce que le levain", "fr"], ["как испечь хлеб", "ru"], ["كيف أصنع الخبز", "ar"], ["ब्रेड कैसे बनाएं", "hi"], ["パンはなぜふくらむ", "ja"], ["面包怎么保存", "zh"], ["ekmek nasıl saklanır", "tr"], ["mkate unapikwa vipi", "sw"], ["ขนมปังเก็บอย่างไร", "th"], ["빵은 어떻게 보관하나요", "ko"], ["da li je hleb posan", "sr"], ["làm thế nào để nướng bánh", "vi"]];
+  for (const [q, l] of yes) assert.ok(qyAsked(q, [l]), `${l}: ${q}`);
+  for (const [q, l] of [["rye bread", "en"], ["howard bakery", "en"], ["how", "en"], ["wie", "de"], ["pan de centeno", "es"], ["bread how", "en"], ["was ist brot", "en"], ["何", "ja"]] as const) assert.ok(!qyAsked(q, [l]), `${l}: ${q}`);
+  assert.deepEqual([qyPageLangs([{ lang: "no" }, { lang: "en-GB" }, { lang: "EN" }, {}]), qyPageLangs([])], [["nb", "en"], ["en"]]);
+  const { v, w } = make(), q = w.live, site = w.site; for (let i = 0; i < 6; i++) q.searched(site, "how to store sourdough", false); q.follow("Ama", site, ["what is rye flour"]); v.page = "words"; const h = v.draw(); assert.ok(h.includes('data-qy="take:how to store sourdough"') && h.includes('data-qy="planask:what is rye flour"')); assert.ok(h.includes(`${W["qy_nothing_found"]!}: 6`)); assert.ok(!h.includes('planask:rye bread'));
+  v.act("planask:what is rye flour"); assert.ok(q.writing(site).some((x) => x.word === "what is rye flour")); assert.ok(!v.draw().includes('data-qy="planask:what is rye flour"')); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("how to store sourdough")); v.who = "Lina"; assert.ok(!v.draw().includes("take:how to store"));
 });

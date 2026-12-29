@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "0ccdd66693f3bc4e5388224795b28e7b87b4d3378224ccf157b6e95776a0f14f",
+ "source_sha256": "b522a31c1d3385d3e53600b8263e2f60cc586aa6dcf0bcb14a92c25cb0815cc1",
  "texts": {
   "qy_ac": "Was Besucher getan haben",
   "qy_ac_away": "Zu einer anderen Website gegangen",
@@ -617,6 +617,8 @@
   "qy_pv_worked": "Sie hat gewirkt",
   "qy_px": "Was Ihre Korrekturen gebracht haben",
   "qy_px_sub": "Seiten mit Korrektur neben Seiten ohne, 28 Tage davor und danach.",
+  "qy_qp": "Fragen, die Menschen stellen",
+  "qy_qp_sub": "Aus Ihren Wörtern, dem Suchfeld Ihrer Website und neuen Suchen. Beantworten Sie jede auf einer Seite.",
   "qy_r_an_address": "Eine Webadresse",
   "qy_r_broken": "Beschädigte Buchstaben",
   "qy_r_day": "Dieser Tag ist nicht lesbar",

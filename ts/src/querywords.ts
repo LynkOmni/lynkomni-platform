@@ -51,6 +51,13 @@ export function qyGroups(rows: QyResults[]): QyGroup[] {
   return out;
 }
 
+/** Whether a search is a question, by the question words of the given languages (catalog "asked") or its question mark. */
+export function qyAsked(typed: string, langs: readonly string[]): boolean {
+  if (/[?\u061f\u037e\uff1f\u1367]\s*$/.test(typed)) return true; const w = qyNorm(typed).replace(/\u2019/g, "'"), A = QUERY_REG.asked, t = w.split(" "), of = (m: object, l: string): readonly string[] => (m as Record<string, readonly string[]>)[l] ?? [];
+  return langs.some((l) => { const inside = of(A.anywhere, l); return (t.length > 1 && of(A.start, l).includes(t[0]!)) || of(A.phrases, l).some((p) => (inside.length ? ` ${w} `.includes(` ${p} `) : w.startsWith(`${p} `))) || inside.some((x) => (QW_JOINED.test(x) ? w.length > x.length && w.includes(x) : t.length > 1 && t.includes(x))); });
+}
+/** The languages of the business's own pages, as the register names them; nothing said on a page counts as English. */
+export function qyPageLangs(pages: readonly { lang?: string }[]): string[] { const as: Record<string, string> = { no: "nb", nn: "nb", tl: "fil", iw: "he", ku: "ckb" }, l = [...new Set(pages.map((p) => (p.lang ?? "").toLowerCase().split(/[-_]/)[0]!).filter(Boolean).map((x) => as[x] ?? x))]; return l.length ? l : ["en"]; }
 export interface QyShare { term: string; words: string[] }
 /** The words of one text; writing without spaces is cut where the language's own rules cut it. */
 const QW_JOINED = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/;
