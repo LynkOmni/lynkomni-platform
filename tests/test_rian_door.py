@@ -33,6 +33,13 @@ class RianDoor(unittest.TestCase):
             self.assertEqual(404, e.exception.code); e.exception.close()
         self.assertEqual({"ok": False, "why": "role"}, self.call("state", person="ama")); self.assertEqual("role", self.call("turn", person="nobody", on=True)["why"]); self.assertEqual("unknown", self.call("rm")["why"]); self.assertEqual("unknown", self.call("turn")["why"])
 
+    def test_a_weak_computer_is_offered_only_the_small_parts_that_fit(self):
+        self.shop.facts = lambda: {"memory_gb": 3, "free_disk_gb": 100}; s = self.call("state")["state"]; self.assertEqual((True, []), (s["weak"], s["speech"]))
+        self.shop.host.ears.lists = lambda l=self.list: [l, P.make(l_path, E.FINDER, "1.1", 1, "a/b", "abc", "mit", "A maker", KEY, 100)]
+        with tempfile.NamedTemporaryFile(delete=False) as f: f.write(b"finder"); l_path = f.name
+        self.addCleanup(os.unlink, l_path); self.assertEqual([E.FINDER], [r["model"] for r in self.call("state")["state"]["speech"]])
+        self.shop.facts = lambda: {"memory_gb": 1, "free_disk_gb": 100}; self.assertEqual([], self.call("state")["state"]["speech"])
+
     def test_the_owner_lets_a_till_in_and_shuts_it_out(self):
         self.assertFalse(self.call("state")["state"]["on"]); self.assertEqual("off", self.call("device", name="Till", people=["ama"])["why"]); self.assertTrue(self.call("turn", on=True)["state"]["on"])
         inv, address, port = H.read_ticket(self.call("device", name="Till", people=["ama"])["ticket"]); d = H.Device(inv, H.over_wifi(address, port)); self.assertTrue(d.join(inv["code"])["ok"]); s = self.call("state")["state"]

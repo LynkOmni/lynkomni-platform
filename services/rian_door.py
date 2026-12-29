@@ -102,5 +102,6 @@ class Door:
     def state(self):
         """What ts/src/rianownview.ts RnOwnState holds."""
         s, h = self.shop, self.shop.host
-        out = {"on": h.on, "weak": not set(rian_host.strong_enough(s.facts())["models"]) & {"flex", "volt"}, "used": (1 if h.on else 0) + h.beside + len(h.computers()), "devices": h.devices(), "computers": h.computers(), "hours": s.line.hours()}
-        return {**out, "speech": [r for r in h.ears.rows() if s.facts()["memory_gb"] >= NEEDS.get(r["model"], 0)]} if h.ears else out
+        weak = not set(rian_host.strong_enough(s.facts())["models"]) & {"flex", "volt"}
+        out = {"on": h.on, "weak": weak, "used": (1 if h.on else 0) + h.beside + len(h.computers()), "devices": h.devices(), "computers": h.computers(), "hours": s.line.hours()}
+        return {**out, "speech": [r for r in h.ears.rows() if s.facts()["memory_gb"] >= NEEDS.get(r["model"], 0) and (not weak or r["model"] in NEEDS)]} if h.ears else out
