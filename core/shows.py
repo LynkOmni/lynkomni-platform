@@ -9,7 +9,7 @@ from core.bookings import SAFE, no, share
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = json.load(open(os.path.join(ROOT, "catalog", "shows.v1.json"), encoding="utf-8"))
-KINDS, SMALL = ("events", "orders", "tickets", "gives"), ("house",)
+KINDS, SMALL, P = ("events", "orders", "tickets", "gives", "plans", "passes"), ("house",), R["event"]["pass"]
 HOLD, CHOOSE, SOLD = R["hold_s"], R["event"]["choose_h"] * 3600, ("sold", "in", "out")
 
 
@@ -26,15 +26,18 @@ class Shows:
 
     def __init__(s, people, now, code, digest, state=None):
         s.people, s.now, s._code, s._digest = people, now, code, digest; s.s = state or {"n": 0, **{k: {} for k in KINDS}, **s.empty()}
-        s.made, s.touched, s.keys, s.codes, s.open, s.at, s.n, s.mine = [], set(), {}, {}, [], {}, {}, {}
+        s.made, s.touched, s.keys, s.codes, s.open, s.at, s.n, s.mine, s.used, s.wait = [], set(), {}, {}, [], {}, {}, {}, {}, []
         for o in s.s["orders"].values():
             s.keys[o["key"]] = o["id"]
             if o["state"] == "held": s.open.append(o["id"])
+        for p in s.s["passes"].values():
+            s.keys[p["key"]] = p["id"]
+            if p["state"] == "held": s.wait.append(p["id"])
         for t in s.s["tickets"].values():
             if t["digest"]: s.codes[t["digest"]] = t["id"]
             if t["state"] != "gone": s._count(t, 1)
     @staticmethod
-    def empty(): return {"house": {"most": 0, "in": 0, "gates": 1, "off": []}}
+    def empty(): return {"house": {"most": 0, "in": 0, "gates": 1, "off": [], "snacks": []}}
 
     # ---- small things
     def id(s, p):
@@ -53,14 +56,16 @@ class Shows:
     def is_seat(x, seat): return any(seat.startswith(r["id"]) and (n := seat[len(r["id"]):]).isascii() and n.isdigit() and 1 <= int(n) <= r["seats"] and int(n) not in (r.get("not") or []) for r in x["rows"])
     def _count(s, t, d):
         """Who has which place, how many of each phase are gone, and how many one person has over a whole tour."""
-        k = (s.event(t["event"])["tour"], t["owner"]); s.mine[k] = s.mine.get(k, 0) + d; p = s.n.setdefault((t["event"], t["section"]), {}); p[t["phase"]] = p.get(t["phase"], 0) + d
+        k = (s.event(t["event"])["tour"], t["owner"]); p = s.n.setdefault((t["event"], t["section"]), {}); p[t["phase"]] = p.get(t["phase"], 0) + d
+        if not t.get("season"): s.mine[k] = s.mine.get(k, 0) + d
+        if t.get("pass"): s.used[t["pass"]] = s.used.get(t["pass"], 0) + d
         if t["seat"]:
             if d > 0: s.at[(t["event"], t["seat"])] = t["id"]
             else: s.at.pop((t["event"], t["seat"]), None)
     def _put(s, t, **x):
         """A ticket changes, and every count with it."""
         if t["state"] != "gone": s._count(t, -1)
-        t.update(x); s._t("tickets", t["id"])
+        t.update(x); s._t("tickets", t["id"]); s._t("passes", t["pass"]) if t.get("pass") else None
         if t["state"] != "gone": s._count(t, 1)
 
     # ---- events
@@ -120,6 +125,34 @@ class Shows:
                 if len(run) == n: return run
         return None
 
+    # ---- snacks that are paid with the tickets
+    def add_snack(s, name, price, by):
+        name, l = str(name).strip()[:60], s.s["house"].setdefault("snacks", [])
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if not name: return no("name")
+        if not whole(price, 1) or len(l) >= R["event"]["snacks"]["most"]: return no("not_whole")
+        had = next((x for x in l if x["name"].casefold() == name.casefold()), None)
+        if had: had["price"] = price; return {"ok": True, "id": had["id"]}
+        i = s.id("x"); l.append({"id": i, "name": name, "price": price}); return {"ok": True, "id": i}
+    def end_snack(s, i, by):
+        l = s.s["house"].setdefault("snacks", [])
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if all(x["id"] != i for x in l): return no("state")
+        s.s["house"]["snacks"] = [x for x in l if x["id"] != i]; return {"ok": True}
+    def snack_list(s, want):
+        """What was asked for, at the prices of this moment; None when something of it is not there."""
+        l = {x["id"]: x for x in s.s["house"].get("snacks") or []}
+        return None if any(k not in l or not whole(n, 1) or n > R["event"]["snacks"]["each"] for k, n in want.items()) else [{"name": x["name"], "price": x["price"], "n": want[k]} for k, x in l.items() if k in want]
+    def hand(s, digest, by):
+        """A ticket shown at the counter: what was ordered with it is handed over, once."""
+        if not s.may(by, "see"): return no("not_allowed")
+        k = s.codes.get(digest)
+        if not k or s._given(k): return no("not_valid")
+        o = s.order(s.ticket(k)["order"])
+        if not o.get("snacks"): return no("no_snacks")
+        if o.get("handed"): return no("used")
+        o["handed"] = True; s._t("orders", o["id"]); return {"ok": True, "snacks": o["snacks"]}
+
     # ---- a sale
     def sweep(s):
         """Who did not pay in time keeps nothing; whoever passed a ticket on has it back to pass on again."""
@@ -129,6 +162,11 @@ class Shows:
             if o["state"] == "held" and o["until"] > s.now(): continue
             s.open.remove(i)
             if o["state"] == "held": s._drop(o); out.append(i)
+        for i in list(s.wait):
+            p = s.s["passes"][i]
+            if p["state"] == "held" and p["until"] > s.now(): continue
+            s.wait.remove(i)
+            if p["state"] == "held": p["state"] = "off"; s._t("passes", i); out.append(i)
         return out
     def _drop(s, o):
         o["state"] = "off"; s._t("orders", o["id"])
@@ -149,12 +187,15 @@ class Shows:
         if s.free(e, x) < n: return no("full")
         g = s.groups(v, n, a)
         if g is None: return no("less")
+        if a.get("pass") and (w := s._pass_ok(a["pass"], v, c, who, n, any(g))): return no(w)
+        extra = s.snack_list(a.get("snacks") or {})
+        if extra is None: return no("no_snacks")
         seats = [""] * n if c["kind"] == "stand" else [str(q) for q in want] if want else s.together(e, c, n)
         if not seats: return no("apart")
         if c["kind"] != "stand" and (len(set(seats)) < n or any((e, q) in s.at or not s.is_seat(c, q) for q in seats)): return no("taken")
-        i = s.id("o"); o = s.s["orders"][i] = {"id": i, "customer": who, "event": e, "tickets": [], "key": a["key"], "made": s.now(), "until": s.now() + HOLD, "state": "held", "total": 0, "source": a.get("source") or "front_desk", "ask": None, "give": None}; s.keys[a["key"]] = i; s.open.append(i); s._t("orders", i)
+        i = s.id("o"); o = s.s["orders"][i] = {"id": i, "customer": who, "event": e, "tickets": [], "key": a["key"], "made": s.now(), "until": s.now() + HOLD, "state": "held", "total": sum(x["price"] * x["n"] for x in extra), "source": a.get("source") or "front_desk", "ask": None, "give": None, **({"pass": a["pass"]} if a.get("pass") else {}), **({"snacks": extra} if extra else {})}; s.keys[a["key"]] = i; s.open.append(i); s._t("orders", i)
         for seat, who_for in zip(seats, g):
-            j = s.phase(e, c); k = s.id("t"); t = s.s["tickets"][k] = {"id": k, "event": e, "section": x, "seat": seat, "price": share(c["phases"][j]["price"], v["less"][who_for]) if who_for else c["phases"][j]["price"], "phase": j, "owner": who, "order": i, "digest": "", "state": "held", **({"group": who_for} if who_for else {})}; s._count(t, 1); s._t("tickets", k); o["tickets"].append(k); o["total"] += t["price"]
+            j = s.phase(e, c); k = s.id("t"); t = s.s["tickets"][k] = {"id": k, "event": e, "section": x, "seat": seat, "price": 0 if a.get("pass") else share(c["phases"][j]["price"], v["less"][who_for]) if who_for else c["phases"][j]["price"], "phase": j, "owner": who, "order": i, "digest": "", "state": "held", **({"group": who_for} if who_for else {}), **({"pass": a["pass"]} if a.get("pass") else {})}; s._count(t, 1); s._t("tickets", k); o["tickets"].append(k); o["total"] += t["price"]
         return {"ok": True, "id": i, "total": o["total"]}
     def book(s, i):
         """Paid in full, or for nothing: each ticket is its owner's now. A ticket that was passed on has a new code and leaves the order it came from."""
@@ -180,6 +221,87 @@ class Shows:
         o = s.order(i)
         if o["state"] != "held": return no("state")
         s._drop(o); return {"ok": True}
+    # ---- passes: so many visits for one price, or one place at every event of a season
+    def plan(s, i): return s.s["plans"].get(i)
+    def add_plan(s, x, by):
+        """What the house sells: visits and days for films or events, or the events of a season with the section the place is in."""
+        if not s.may(by, "set_up"): return no("not_allowed")
+        name, l, kind = str(x["name"]).strip()[:100], list(x.get("events") or []), "cinema" if x.get("kind") == "cinema" else "event"
+        if not name: return no("name")
+        if not whole(x["price"], 1) or not whole(x.get("most") or 0) or not whole(x.get("back_days") or 0): return no("not_whole")
+        if l:
+            if len(l) < 2 or len(l) > P["events_most"] or len(set(l)) < len(l) or any(not (v := s.event(e)) or v["stopped"] or v["at"] <= s.now() or not s.section(e, x.get("section") or "") for e in l): return no("no_event")
+        elif not whole(x.get("visits"), 1) or x["visits"] > P["visits_most"] or not whole(x.get("days"), 1) or x["days"] > P["days_most"]: return no("not_whole")
+        i = s.id("f"); s.s["plans"][i] = {"id": i, "name": name, "kind": s.event(l[0])["kind"] if l else kind, "price": x["price"], "visits": len(l) or x["visits"], "days": 0 if l else x["days"], "most": x.get("most") or 0, "events": l, "section": x["section"] if l else "", "back_days": x.get("back_days") or 0, "on": True}; s._t("plans", i); return {"ok": True, "id": i}
+    def end_plan(s, i, by):
+        """Nobody buys it any more; every pass that was sold stays good."""
+        if not s.may(by, "set_up"): return no("not_allowed")
+        p = s.plan(i)
+        if not p or not p["on"]: return no("state")
+        p["on"] = False; s._t("plans", i); return {"ok": True}
+    def plan_open(s, p): return p["on"] and all(not s.event(e)["stopped"] and s.now() < s.event(e)["at"] for e in p["events"])
+    def season_seat(s, i):
+        """A place that is free at every event of the season: a seat by its name, "" where people stand, None when there is none."""
+        p = s.plan(i); c = [s.section(e, p["section"]) for e in p["events"]]
+        if any(x is None for x in c) or any(s.free(e, p["section"]) < 1 for e in p["events"]): return None
+        if c[0]["kind"] == "stand": return "" if all(x["kind"] == "stand" for x in c) else None
+        return next((q for r in c[0]["rows"] for k in range(1, r["seats"] + 1) for q in [f"{r['id']}{k}"] if s._season_free(p, q)), None)
+    def _season_free(s, p, q): return all((c := s.section(e, p["section"])) and c["kind"] != "stand" and s.is_seat(c, q) and (e, q) not in s.at for e in p["events"])
+    def buy(s, i, who, a):
+        """A pass is somebody's once it is paid. The places of a season are held meanwhile, one at each event."""
+        s.sweep(); had = s.keys.get(a["key"])
+        if had: return {"ok": True, "id": had, "total": s.s["passes"][had]["total"]}
+        p = s.plan(i)
+        if not p or not s.plan_open(p): return no("no_event")
+        if any(s.event(e)["adult"] for e in p["events"]) and not a.get("adult"): return no("adult")
+        if p["events"] and s.section(p["events"][0], p["section"])["kind"] == "chair" and not a.get("needs_chair"): return no("chair_only")
+        q = ""
+        if p["events"]:
+            q = str(a["seat"]) if a.get("seat") else s.season_seat(i)
+            if q is None: return no("full")
+            if a.get("seat") and not s._season_free(p, q): return no("taken")
+        k = s.id("w"); until = s.now() + HOLD; s.s["passes"][k] = {"id": k, "plan": i, "name": p["name"], "kind": p["kind"], "customer": who, "key": a["key"], "made": s.now(), "until": until, "state": "held", "price": p["price"], "total": p["price"], "visits": p["visits"], "most": p["most"], "events": list(p["events"]), "seat": q, "section": p["section"], "ends": max(s.event(e)["at"] for e in p["events"]) if p["events"] else s.now() + p["days"] * 86400, "back_days": p["back_days"], "lost": 0, "source": a.get("source") or "front_desk"}
+        s.keys[a["key"]] = k; s.wait.append(k); s._t("passes", k)
+        for e in p["events"]:
+            j = s.id("o"); t = s.id("t"); s.s["orders"][j] = {"id": j, "customer": who, "event": e, "tickets": [t], "key": f"{a['key']}|{e}", "made": s.now(), "until": until, "state": "held", "total": 0, "source": a.get("source") or "front_desk", "ask": None, "give": None, "pass": k}; s.keys[f"{a['key']}|{e}"] = j; s.open.append(j); s._t("orders", j)
+            x = s.s["tickets"][t] = {"id": t, "event": e, "section": p["section"], "seat": q, "price": 0, "phase": s.phase(e, s.section(e, p["section"])), "owner": who, "order": j, "digest": "", "state": "held", "pass": k, "season": True}; s._count(x, 1); s._t("tickets", t)
+        return {"ok": True, "id": k, "total": p["price"]}
+    def _of(s, k, *st): return [o for o in s.s["orders"].values() if o.get("pass") == k and o["state"] in st]
+    def book_pass(s, k):
+        p = s.s["passes"][k]
+        if p["state"] == "booked": return {"ok": True}
+        if p["state"] != "held" or p["until"] <= s.now(): return no("time_over")
+        p["state"] = "booked"; s._t("passes", k); [s.book(o["id"]) for o in s._of(k, "held")]; return {"ok": True}
+    def left(s, k): p = s.s["passes"][k]; return 0 if p["events"] or p["state"] != "booked" or p["ends"] <= s.now() else p["visits"] - s.used.get(k, 0)
+    def _pass_ok(s, k, v, c, who, n, groups):
+        """Why this pass does not open these places, or None."""
+        p = s.s["passes"].get(k)
+        if not p or p["customer"] != who or p["state"] != "booked" or p["events"] or p["kind"] != v["kind"] or groups: return "pass"
+        if v["at"] > p["ends"]: return "pass_over"
+        if n > s.left(k): return "pass_used"
+        return "pass_most" if p["most"] and any(c["phases"][s.phase(v["id"], c, i)]["price"] > p["most"] for i in range(n)) else None
+    def pass_back_until(s, p):
+        """Until when the buyer may simply give a pass back, as they saw it; None when they cannot."""
+        return None if not p["back_days"] else min([p["made"] + p["back_days"] * 86400, *(s.event(e)["at"] for e in p["events"])])
+    def cancel_pass(s, k, who):
+        """A pass nobody has used yet goes back in full: by its owner in time, by the house at any time."""
+        p = s.s["passes"][k]; u = s.pass_back_until(p)
+        if p["state"] == "held" and who == p["customer"]: p["state"] = "off"; s._t("passes", k); [s._drop(o) for o in s._of(k, "held")]; return {"ok": True}
+        if p["state"] != "booked": return no("state")
+        l = s._of(k, "booked")
+        if (l and not p["events"]) or p["lost"] or any(s.ticket(t)["state"] in ("in", "out") or s.ticket(t)["owner"] != p["customer"] for o in l for t in o["tickets"]) or any(not o["tickets"] for o in l): return no("used")
+        if who == p["customer"] and not s.may(who, "desk"):
+            if u is None or s.now() > u: return no("too_late")
+        elif not s.may(who, "desk"): return no("not_allowed")
+        p["state"] = "off"; s._t("passes", k); [s._over(o) for o in l]; return {"ok": True}
+    def _fell(s, o):
+        """An event of a season that did not take place, or moved to a day its buyer cannot come: its share of the price goes back. A visit of a pass comes back by itself, with time to use it."""
+        p = s.s["passes"].get(o.get("pass") or "")
+        if not p or p["state"] != "booked": return
+        if p["events"]: p["lost"] += 1; p["total"] = p["price"] * (p["visits"] - p["lost"]) // p["visits"]
+        else: p["ends"] = max(p["ends"], s.now() + P["longer_days"] * 86400)
+        s._t("passes", p["id"])
+
     def _over(s, o): o["state"] = "off"; o["ask"] = None; s._t("orders", o["id"]); [s._put(s.ticket(k), state="gone") for k in o["tickets"]]; [s._stop(g) for g in s.s["gives"].values() if g["order"] == o["id"] and g["state"] == "open"]
     def _stop(s, g):
         g["state"] = "over"; s._t("gives", g["id"])
@@ -187,15 +309,16 @@ class Shows:
             if o["give"] == g["id"] and o["state"] == "held": o["state"] = "off"; s._t("orders", o["id"])
     def back_until(s, o):
         """Until when tickets can simply be given back, by the rule the buyer saw; None when they cannot."""
-        v = s.event(o["event"]); return None if v["back_h"] is None else v["at"] - v["back_h"] * 3600
+        v = s.event(o["event"]); p = s.s["passes"].get(o.get("pass") or ""); return None if v["back_h"] is None or (p and p["events"]) else v["at"] - v["back_h"] * 3600
     def cancel(s, i, who):
         """The buyer in time, or the business at any time: all of it goes back."""
         o = s.order(i); u = s.back_until(o)
         if o["state"] == "held" and who == o["customer"]: return s.let_go(i)
-        if o["state"] != "booked" or not o["tickets"] or any(s.ticket(k)["state"] in ("in", "out") for k in o["tickets"]): return no("state")
+        if o["state"] != "booked" or not o["tickets"] or o.get("handed") or any(s.ticket(k)["state"] in ("in", "out") for k in o["tickets"]): return no("state")
         if who == o["customer"] and not s.may(who, "desk"):
             if u is None or s.now() > u: return no("too_late")
         elif not s.may(who, "desk"): return no("not_allowed")
+        elif o.get("pass"): s._fell(o)
         s._over(o); return {"ok": True}
 
     # ---- an event that moves or falls away
@@ -206,7 +329,7 @@ class Shows:
         if not v or v["stopped"]: return no("state")
         v["stopped"] = True; s._t("events", e); l = [o for o in s.s["orders"].values() if o["event"] == e and o["state"] in ("held", "booked")]
         for o in l:
-            if o["state"] == "booked": s._over(o)
+            if o["state"] == "booked": s._fell(o); s._over(o)
             elif not o["give"]: s._drop(o)
         return {"ok": True, "told": len({o["customer"] for o in l})}
     def move(s, e, at, by):
@@ -222,8 +345,8 @@ class Shows:
         o = s.order(i)
         if o["customer"] != who or o["state"] != "booked" or not o["ask"] or s.now() >= o["ask"]["until"]: return no("state")
         if what == "money":
-            if any(s.ticket(k)["state"] in ("in", "out") for k in o["tickets"]): return no("state")
-            s._over(o)
+            if o.get("handed") or any(s.ticket(k)["state"] in ("in", "out") for k in o["tickets"]): return no("state")
+            s._fell(o); s._over(o)
         else: o["ask"] = None; s._t("orders", i)
         return {"ok": True}
 

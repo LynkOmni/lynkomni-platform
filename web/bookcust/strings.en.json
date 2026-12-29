@@ -945,5 +945,14 @@
  "bc_l_divides": "This train divides at {stop}. Sit in the part to {end}.",
  "bc_c_gone": "They have no car left for you. Call them, or take all your money back.",
  "bc_c_pick": "Pick it up at",
- "bc_x_w_over": "The time to pay is over. Please book again."
+ "bc_x_w_over": "The time to pay is over. Please book again.",
+ "bc_e_w_pass_used": "There are not enough visits left on your pass.",
+ "bc_e_w_pass_most": "This pass does not open these places.",
+ "bc_e_w_pass_over": "This day is after your pass ends.",
+ "bc_e_season": "One place at all {n} events. If one is called off, its share of the price comes back.",
+ "bc_e_pass_to": "Opens places up to {amount} each.",
+ "bc_e_pass_back": "You can give it back unused within {n} days.",
+ "bc_e_snacks": "Snacks and Drinks",
+ "bc_e_snack_how": "Show your ticket at the counter and take them.",
+ "bc_e_snack_had": "You have your snacks."
 }

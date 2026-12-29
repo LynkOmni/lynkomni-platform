@@ -11914,5 +11914,18 @@
  "sh_line": "Waiting line for many buyers",
  "sh_line_no": "No line",
  "sh_line_yes": "With a line",
- "sh_sell_rule": "Buyers can give tickets back until one hour before the show."
+ "sh_sell_rule": "Buyers can give tickets back until one hour before the show.",
+ "sh_p_films": "Film pass",
+ "sh_p_events": "Event pass",
+ "sh_p_season": "Season ticket",
+ "sh_f_most": "Highest price of a place it opens",
+ "sh_f_back": "Days to give it back unused",
+ "sh_p_rule": "A pass works once it is paid. When an event is called off, the visit comes back. A season ticket gets that event's share of the price back.",
+ "sh_why_most": "This pass does not open these places.",
+ "sh_snacks": "Snacks and Drinks",
+ "sh_snack_rule": "People order with their tickets and pay once. At the counter their ticket shows what they get.",
+ "sh_hand": "Hand over",
+ "sh_handed": "Give them: {list}.",
+ "sh_no_snacks": "Nothing was ordered with this ticket.",
+ "sh_eg_snack": "Popcorn"
 }

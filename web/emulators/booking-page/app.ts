@@ -175,7 +175,7 @@ const cabJoin = (V: CabPart, id: string): boolean => { const r = V.C.rides.get(i
 function cabBack(id: string, n: number): void { const V = cabs(); window.setTimeout(() => { if (S.fail || !V) return; V.refunded(id); LOG.emit("BookingRefunded", { booking_id: id, amount: n, currency: cur() }, "server"); draw(); }, 6000); }
 
 // ---- events, cinema and what follows (ts/src/bookhub.ts): one later part and one way to pay for all of them
-export const MORE_WORDS = ["co_unit_tickets", "hm_o_water", "bo_why_full", "bo_why_past", "bo_cancel_booking", "bo_s_confirmed", "bo_s_cancelled", "bo_cannot_book", "bo_guests_n", "bo_k_appointment", "bo_not_free", "bo_why_over", "bo_why_uses"] as const;
+export const MORE_WORDS = ["co_unit_tickets", "hm_o_water", "bo_why_full", "bo_why_past", "bo_cancel_booking", "bo_s_confirmed", "bo_s_cancelled", "bo_cannot_book", "bo_guests_n", "bo_k_appointment", "bo_not_free", "bo_why_over", "bo_why_uses", "bo_passes", "cs_f_seats"] as const;
 let MV: MoreHub | null = null, MORE = false;
 const more = (): MoreHub | null => { if (MV || !lateReady()) return MV; MV = late<typeof mpOpen>("mpOpen")({ look, me: WHO, by: BY, online: () => S.online, now, zone: () => C.pack().tz, currency: cur, unit: () => unit(1), code: () => ticketCode().slice(0, 6), find: () => F, open: (svc) => view().open(svc as BfSvc), keep: (id, code) => { CODES.set(id, code); }, under: (b) => workHtml(B, view(), look(), b) }); return MV; };
 const MORE_SVCS = ["event", "cinema", "tour", "table", "appointment", "appointment", "class", "space", "mix", "layout", "today", "stall", "trial", "invite"], MORE_STATES = ["show", "film", "tour", "dine", "visit", "clinic", "klass", "room", "mix", "layout", "today", "stall", "trial", "invite"];
