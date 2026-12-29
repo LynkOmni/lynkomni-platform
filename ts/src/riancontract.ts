@@ -15,7 +15,10 @@ export interface RtmJob { ok: true; state: "reading" | "seeking" | "checking" | 
 export interface RtmRead { text: string; title: string; party: string; fields: Partial<Record<RtmTerm, { value: string | number; sure: number; quote: string }>>; /** Sentences that speak of a term nobody could read. */ near?: Partial<Record<RtmTerm, string>> }
 
 /** The words people use for a term, in every finished language. */
-const RTM_NEAR = Object.entries(RTM.seek.words).map(([t, ws]) => [t, new RegExp((ws as readonly string[]).map((w) => riWordAt(riMarks(w.toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("|"), "u")] as const);
+const rtmWords = (ws: readonly string[]): RegExp => new RegExp(ws.map((w) => riWordAt(riMarks(w.toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("|"), "u");
+const RTM_NEAR = Object.entries(RTM.seek.words).map(([t, ws]) => [t, rtmWords(ws)] as const), RTM_PAYS = rtmWords(RTM.pays.words);
+/** Whether a sentence speaks of paying: "within 14 days" is then no notice. */
+export const rtmPays = (sentence: string): boolean => RTM_PAYS.test(riMarks(sentence.toLowerCase()));
 const rtmSentences = (text: string): string[] => text.split(/(?<=[.!?\u061f\u0964])\s+|(?<=[\u3002\uff01\uff1f])|\n/).map((s) => s.trim()).filter((s) => s);
 /** The sentences of a text that hold a word people use for this term. */
 export function rtmNear(term: string, text: string): string[] {
@@ -94,7 +97,7 @@ export function rtmTake(job: RtmJob, reply: string): RtmJob {
     const p = riNamed(rtmPart(job), passage, (y) => riMarks(y.text.replace(/\s+/g, " ")).includes(riMarks(q))); if (!p) continue;
     const whole = p.text.replace(/\s+/g, " "), at = riMarks(whole).indexOf(riMarks(q)); q = whole.slice(at, at + q.length);
     if (term === "party") { const name = typeof value === "string" ? riSpaces(value) : ""; if (name && Array.from(name).length <= RTM.party_chars_max && q.includes(name) && name.toLowerCase() !== job.us.toLowerCase()) job.party.push(name); }
-    else if ((RTM.fields as readonly string[]).includes(term)) { const v = rtmValue(term, q, value, job.decimal); if (v !== null) job.found.push({ reading: job.reading, term, value: v, quote: q, sentence: rtmSentence(p.text, q) }); }
+    else if ((RTM.fields as readonly string[]).includes(term)) { const v = rtmValue(term, q, value, job.decimal), sentence = rtmSentence(p.text, q); if (v !== null && !(term === "notice_days" && rtmPays(sentence))) job.found.push({ reading: job.reading, term, value: v, quote: q, sentence }); }
   }
   job.at += RTM.part_passages; if (job.at >= job.passages.length) { job.at = 0; if (job.state === "seeking") job.seek.shift(); else job.reading++; }
   if (job.reading >= RTM.readings && job.state === "reading") { job.seek = Object.keys(RTM.seek.asks).filter((t) => !job.found.some((f) => f.term === t)); job.state = "seeking"; }
@@ -113,7 +116,7 @@ export function rtmResult(job: RtmJob): RtmRead {
     const bp = rtmAgreed(found) && !job.doubt.includes(term) && !(RTM.always_a_person as readonly string[]).includes(term) ? RTM.sure_bp : RTM.unsure_bp;
     if (Array.isArray(one.value)) { fields.value = { value: one.value[0], sure: bp, quote: one.quote }; fields.currency = { value: one.value[1], sure: bp, quote: one.quote }; } else fields[term] = { value: one.value, sure: bp, quote: one.quote };
   }
-  if (fields.start && fields.end && fields.end.value < fields.start.value) { if (fields.start.sure >= RTM.sure_bp && fields.end.sure < RTM.sure_bp) delete fields.end; else fields.start.sure = fields.end.sure = RTM.unsure_bp; }   // the first day is checked: a day before it is the day of signing; else one of the two is another day
+  if (fields.start && fields.end && fields.end.value <= fields.start.value) { if (fields.end.value === fields.start.value || fields.start.sure >= RTM.sure_bp && fields.end.sure < RTM.sure_bp) delete fields.end; else fields.start.sure = fields.end.sure = RTM.unsure_bp; }   // one day read as both is the first; or the first day is checked: a day before it is the day of signing; else one of the two is another day
   const cut = (x: string): string => Array.from(x).slice(0, RTM.quote_chars_max).join("");
   if (!fields.start && !fields.end) {   // neither day was read: a sentence with two days in it probably names both, and the person says so
     const two = job.passages.flatMap((p) => rtmSentences(p.text)).find((x) => rtmDays(x).length === 2), [first, last] = two ? rtmDays(two).sort() : [];

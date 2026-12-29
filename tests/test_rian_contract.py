@@ -58,6 +58,15 @@ class Contract(unittest.TestCase):
         only = next(u for u in asked if "Look for one thing only" in u and '"term":"renewal"' in u); self.assertIn("[1] It goes on for 12 months", only); self.assertNotIn("14 days", only)   # only the sentence that speaks of it
         self.assertNotIn("near", self.go(P(*GOOD), P(*GOOD)))
 
+    def test_days_to_pay_are_never_notice_and_one_day_is_never_both_first_and_last(self):
+        text = "This agreement starts on 1 March 2027 and runs for 36 months.\nBills are paid within 14 days."
+        said = P(("start", "2027-03-01", 1, "starts on 1 March 2027"), ("end", "2027-03-01", 1, "starts on 1 March 2027"), ("notice_days", "14", 1, "paid within 14 days"))
+        f = K.read(text, "t", "Contoso", lambda s, u: said)["fields"]
+        self.assertEqual("2027-03-01", f["start"]["value"]); self.assertNotIn("end", f); self.assertNotIn("notice_days", f)
+        for lang, pack in [("en", "strings.en.json")] + [(x[:-5], os.path.join("i18n", x)) for x in sorted(os.listdir(os.path.join(ROOT, "web", "office", "i18n")))]:
+            with open(os.path.join(ROOT, "web", "office", pack), encoding="utf-8") as f: d = json.load(f)
+            self.assertTrue(K.pays(d.get("texts", d)["ct_hint_clause_text"]), lang)             # "Invoices are paid within 30 days.", in every finished language
+
     def test_two_days_nobody_read_are_still_shown_to_the_person(self):
         text = "Contrato assinado em 2 de março de 2027.\nO contrato vale de 1 de abril de 2027 a 31 de março de 2028. As faturas são pagas em 30 dias."
         r = K.read(text, "t", "Contoso", lambda s, u: "{}"); both = "O contrato vale de 1 de abril de 2027 a 31 de março de 2028."
