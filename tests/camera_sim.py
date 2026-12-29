@@ -64,7 +64,7 @@ class Sim:
 
     # ---- questions
     def _digest(self, auth, method):
-        q = dict(re.findall(r'(\w+)="?([^",]+)"?', auth))
+        q = dict(re.findall(r'(\w{1,20})="?([^",]{1,400})"?', auth[:4000]))
         f = (lambda s: hashlib.sha256(s.encode()).hexdigest()) if self.way == "digest256" else (lambda s: hashlib.md5(s.encode()).hexdigest())
         a, b = f(f"{self.user}:cam:{self.password}"), f(f"{method}:{q.get('uri', '')}")
         return q.get("response") == f(f"{a}:n1:{q.get('nc')}:{q.get('cnonce')}:auth:{b}")
@@ -107,7 +107,7 @@ class Sim:
         if name == "SetUser":
             if not self.takes:
                 return 400, no("ter:PasswordTooWeak"), []
-            self.password = re.search(r"<Password[^>]*>([^<]*)<", text)[1]
+            self.password = text.partition("<Password")[2].partition(">")[2].partition("<")[0]
             return 200, env("<R/>"), []
         if name == "StartFirmwareUpgrade":
             return (200, env(f"<R><UploadUri>http://127.0.0.1:{self.web.server_port}/new-software</UploadUri><UploadDelay>PT0S</UploadDelay><ExpectedDownTime>PT1S</ExpectedDownTime></R>"), []) if self.after else (400, no("ter:ActionNotSupported"), [])

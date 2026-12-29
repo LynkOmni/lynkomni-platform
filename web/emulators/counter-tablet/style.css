@@ -179,10 +179,10 @@ label input { font: inherit; padding: 4px 8px; border-radius: var(--radius-contr
 /* Sell by voice and Charge side by side under the total, so the basket lines keep room on the short tablet screen. The microphone
    button carries its name for screen readers and as a tooltip. */
 .basket ul { min-height: 40px; }
-.bact { display: flex; gap: 6px; margin-block-start: 6px; }
+.bact { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 6px; }
 .bact .mic { flex: none; width: 44px; min-height: 44px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--brand-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .bact .mic .ic { width: 20px; height: 20px; display: inline-flex; }
-.bact .primary { flex: 1; min-width: 0; margin: 0; }
+.bact .primary { flex: 1 1 0; min-width: min(100%, max-content); min-inline-size: min-content; margin: 0; }   /* a long word takes its own line, never squeezed beside the two small buttons */
 
 /* TURN UPDATE 76.8: the counter tablet turned upright keeps every screen; only the shape changes */
 .counter[data-turn="upright"] { grid-template-columns: 368px 150px; }
