@@ -7,7 +7,7 @@ const TIGHT = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u4db
 export const spaced = (s: string): string => s.normalize("NFKC").replace(TIGHT, " $& ");
 export const WORDS_TABLE = `CREATE VIRTUAL TABLE words USING fts5(subject, sender, people, body, files, tokenize = "unicode61 remove_diacritics 2 categories 'L* N* Co M*'")`;
 
-export interface Query { sql: string; values: Value[]; empty: boolean; wrong: string[]; files: string }
+export interface Query { sql: string; values: Value[]; empty: boolean; wrong: string[]; files: string; /** No email before this moment, and none from that one on, can be meant. */ from: number | null; to: number | null }
 interface Term { field: string; text: string; not: boolean; or: boolean }
 
 export function terms(q: string): Term[] {
@@ -49,6 +49,8 @@ export function compile(q: string, now: number, zone: string, labelId: (name: st
   const where: string[] = [], values: Value[] = [], wrong: string[] = [], all = terms(q); let place = false;
   let text: string[] = []; const anywhere: string[] = [];                                                                     // the questions for the word index, joined with AND
   const add = (sql: string, not: boolean, ...v: Value[]): void => { where.push(not ? `NOT (${sql})` : `(${sql})`); values.push(...v); };
+  let from: number | null = null, to: number | null = null;
+  const when = (before: boolean, not: boolean, at: number): void => { add(before ? "m.at < ?" : "m.at >= ?", not, at); if (before !== not) to = Math.min(to ?? at, at); else from = Math.max(from ?? at, at); };
   const word = (t: Term, col: string): void => {
     const p = ask(t.text); if (!p) { wrong.push(t.text); return; }
     const m = col ? `{${col}} : ${p}` : p; if (inside && !col && !t.not) { if (t.or && anywhere.length) anywhere[anywhere.length - 1] += ` OR ${p}`; else anywhere.push(p); return; }
@@ -79,9 +81,9 @@ export function compile(q: string, now: number, zone: string, labelId: (name: st
       }
       case "before": case "older": case "after": case "newer": {
         const at = dayStart(v, zone); if (at === null) { wrong.push(`${t.field}:${t.text}`); break; }
-        add(t.field === "before" || t.field === "older" ? "m.at < ?" : "m.at >= ?", t.not, at); break;
+        when(t.field === "before" || t.field === "older", t.not, at); break;
       }
-      case "older_than": case "newer_than": { const m = /^(\d{1,5})([dwmy])$/.exec(v); if (!m) { wrong.push(`${t.field}:${t.text}`); break; } add(t.field === "older_than" ? "m.at < ?" : "m.at >= ?", t.not, now - Number(m[1]) * AGE[m[2]!]!); break; }
+      case "older_than": case "newer_than": { const m = /^(\d{1,5})([dwmy])$/.exec(v); if (!m) { wrong.push(`${t.field}:${t.text}`); break; } when(t.field === "older_than", t.not, now - Number(m[1]) * AGE[m[2]!]!); break; }
       case "larger": case "size": case "smaller": { const m = /^(\d{1,9})(k|kb|m|mb|g|gb)?$/.exec(v); if (!m) { wrong.push(`${t.field}:${t.text}`); break; } add(t.field === "smaller" ? "m.size < ?" : "m.size >= ?", t.not, Number(m[1]) * SIZE[m[2] ?? ""]!); break; }
     }
   }
@@ -89,5 +91,5 @@ export function compile(q: string, now: number, zone: string, labelId: (name: st
   for (const m of anywhere.reverse()) { where.unshift("m.n IN (SELECT rowid FROM words WHERE words MATCH ? UNION SELECT rowid / 20 FROM inside WHERE inside MATCH ?)"); values.unshift(m, m); }
   const empty = where.length === 0;                                                            // in:anywhere alone is a question without words
   if (!place) where.push("m.place NOT IN ('trash','spam','held','door')");
-  return { sql: where.join(" AND ") || "1", values, empty: empty && !place, wrong, files: anywhere.map((m) => `(${m})`).join(" OR ") };
+  return { sql: where.join(" AND ") || "1", values, empty: empty && !place, wrong, files: anywhere.map((m) => `(${m})`).join(" OR "), from, to };
 }
