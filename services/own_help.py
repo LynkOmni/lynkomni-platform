@@ -20,7 +20,7 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "set_news", "file_article", "set_section", "remove_section", "set_label", "remove_label", "set_break", "remove_break", "take_break", "set_why", "remove_why", "set_mark", "remove_mark", "mark", "set_start", "remove_start", "set_idle", "rule_back", "drop_form", "read_named", "hide", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "ask_yes", "say_yes", "drop_ask", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
+         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "set_news", "file_article", "set_section", "remove_section", "set_label", "remove_label", "set_break", "remove_break", "take_break", "set_why", "remove_why", "set_mark", "remove_mark", "mark", "set_start", "remove_start", "step_done", "for_kinds", "set_basic", "set_known", "drop_known", "forget", "set_idle", "rule_back", "drop_form", "read_named", "hide", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "ask_yes", "say_yes", "drop_ask", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
 MOVES = ("change", "many", "remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from", "set_guide", "switch_guide", "remove_guide")         # after these a waiting ticket may have somebody new
 
 
@@ -32,7 +32,7 @@ def about(text, most=155):
 
 class OwnHelpDesks:
     def __init__(s, p, code_words=()):
-        s.p, s.db, s.words, s.signed, s.desks, s.last, s.about, s.told = p, p.c.store.db, tuple(code_words), (), {}, {}, {}, {}
+        s.p, s.db, s.words, s.signed, s.desks, s.last, s.about, s.told, s.placed = p, p.c.store.db, tuple(code_words), (), {}, {}, {}, {}, {}
         s.clock = time.time
         from services.own_help_mail import OwnHelpMail
         s.mail = OwnHelpMail(s)
@@ -121,8 +121,11 @@ class OwnHelpDesks:
         s._inside(business, by, now)
         d, at = s._desk(business), minute(time.time() if now is None else now)
         r = getattr(d, step)(by, *args, *([] if step == "read_named" else [at]), *([show is True] if step == "ask_expert" else [list(names)] if step == "note" else []))
+        files = r.pop("files", None)                                              # a customer asked to be forgotten: what they sent goes too
+        for f in files or (): s.p.attachments.drop(f)
         if r["ok"]:
             if step in MOVES: s._assign(business, d, at, now)
+            if step == "set_basic" and args[0] == "nets": s.placed = {k: v for k, v in s.placed.items() if k[0] != business}     # everybody says again where they are
             for t in ([d.find(i) for i in r["done"]] if step == "many" else [d.find(args[0])] if step == "solve" else [d.find(args[0]), *(t for t in d.tickets if t["main"] == args[0])] if step == "answer_all" else []):
                 if t["step"] == "solved" and t["solved"] == at: s._tell(business, t, "solved", now)
             for who in dict.fromkeys(names) if step == "note" else ():
@@ -130,7 +133,8 @@ class OwnHelpDesks:
             if step == "ask_yes" or (step == "ask_expert" and d._in(d.partners, args[1])):
                 t = d.find(args[0]); s.about[(args[1], "own_help_asked")] = (business, t["id"])
                 s.p.notifier.notify("own_help_asked", args[1], f"own_help_asked:{t['ref']}:{r['id']}", time.time() if now is None else now, record=t["ref"], business=business)
-            s._keep(business, step, s._number(d, args[0]) if args else s._number(d, r.get("id")), now, step in ("remove_kind", "go_live", "take_back"))
+            s._keep(business, step, s._number(d, args[0]) if args else s._number(d, r.get("id")), now, step in ("remove_kind", "go_live", "take_back") or files is not None)
+            if files is not None: s.mail.tidy(business)
         return r
 
     def say(s, business, by, ticket, text, read, origin=None, now=None, lang=""):
@@ -217,6 +221,11 @@ class OwnHelpDesks:
     def _inside(s, business, person, now):
         """A person of the desk who has not come in the way the company asks can do nothing; a stranger is refused by the desk itself."""
         if s._desk(business).person(person) and not s.let_in(business, person, now): raise PermissionError("sign in through your company first")
+        d = s._desk(business); p = d.person(person)
+        if p and p["role"] != "owner" and d.basics["nets"] and SP.has(d.tier, "stricter_rules") and not s.placed.get((business, person)): raise PermissionError("work from the business's own network")
+    def came_from(s, business, person, address):
+        """Said by the person's session each time its address changes: whether the business lets its helpers work from there. The address itself is kept nowhere."""
+        ok = s._desk(business).from_here(address); s.placed[(business, person)] = ok; return ok
     def directory_answer(s, business, ok, now=None): r = s._desk(business).sign_in_answer(bool(ok), minute(time.time() if now is None else now)); s._keep(business, "sign_in_live" if ok else "sign_in_refused", "", now); return r
     def directory_changes(s, business, changes, now=None):
         """What the company's directory says: people come, change, are stopped or leave. A stopped person is out at once."""
@@ -297,6 +306,11 @@ class OwnHelpDesks:
         d, at = s._desk(business), minute(time.time() if now is None else now); had = len(d.tickets); r = d.open(customer, name, how, text, lang, at, brand, kind, origin, country=country or s._country(customer))
         if r["ok"] and len(d.tickets) > had: s._assign(business, d, at, now); s._keep(business, "opened", s._number(d, r["id"]), now); s._tell(business, d.find(r["id"]), "received", now)
         return {**r, "promise": d.find(r["id"])["promise"] * 60} if r["ok"] else r
+    def me_too(s, business, customer, name, lang, known, brand=None, now=None):
+        """One press at the known problem on the help page: the customer's own ticket, tied to its main one."""
+        d, at = s._desk(business), minute(time.time() if now is None else now); had = len(d.tickets); r = d.me_too(customer, name, lang, known, at, brand, s._country(customer))
+        if r["ok"] and len(d.tickets) > had: s._keep(business, "opened", s._number(d, r["id"]), now); s._tell(business, d.find(r["id"]), "received", now)
+        return r
     def _country(s, person): r = s.p.account.db.execute("select country from acct_signup where person=?", (person,)).fetchone() if isinstance(person, str) else None; return r[0] if r and r[0] else None
     def first_note(s, business, ticket, text, now=None):
         """What a customer answered before the chat, for the helpers only; said once, by the page."""
@@ -417,19 +431,32 @@ class OwnHelpDesks:
         d = s._desk(business); mine = d.for_customer(person, ticket); t = d.find(ticket)
         if not mine and not d.sees(person, ticket): return []
         rows = [{**m, "source": m.get("lang", t["lang"]), "original": m["text"], "translated": False, "state": None} for m in (mine["messages"] if mine else [m for m in t["messages"] if m["from"] != "note"])]
-        s._put(rows, lang); return rows
-    def _put(s, rows, lang):
+        s._put(rows, lang, d.basics["words"]); return rows
+    @staticmethod
+    def _held(text, words):
+        """The business's own names stand behind a sign the engine leaves alone, the longest first; back gives them again."""
+        used = []
+        for w in sorted(words, key=len, reverse=True):
+            new = re.sub(rf"(?<!\w){re.escape(w)}(?!\w)", f"{{own_{len(used)}}}", text)
+            if new != text: text = new; used.append(w)
+        return text, used
+    @staticmethod
+    def _back(text, used):
+        for i, w in enumerate(used): text = text.replace(f"{{own_{i}}}", w)
+        return text
+    def _put(s, rows, lang, words=()):
         from services import translation
         base, engine, todo = lambda x: x.split("-")[0], s.p.chat_world.words, {}
         for m in rows:
             if m["text"] and "file" not in m and base(m["source"]) != base(lang): todo.setdefault(m["source"], []).append(m)
         for source, those in todo.items():
-            try: got = translation.run(engine, [m["text"] for m in those], source, lang) if engine else [(None, "", 0)] * len(those)
+            held = [s._held(m["text"], words) for m in those]
+            try: got = translation.run(engine, [x for x, _ in held], source, lang) if engine else [(None, "", 0)] * len(those)
             except Exception: got = [(None, "engine error", 0)] * len(those)
-            for m, g in zip(those, got): m.update(text=g[0], translated=True) if g[0] else m.update(state="failed" if engine else "queued")
-    def in_theirs(s, t, m):
+            for m, g, (_, used) in zip(those, got, held): m.update(text=s._back(g[0], used), translated=True) if g[0] else m.update(state="failed" if engine else "queued")
+    def in_theirs(s, t, m, business=""):
         """A helper's answer in the customer's language, for a way that holds one text only: email and the button phone. The original where no translation passed."""
-        row = {**m, "source": m.get("lang", t["lang"])}; s._put([row], t["lang"]); return row["text"]
+        row = {**m, "source": m.get("lang", t["lang"])}; s._put([row], t["lang"], s._desk(business).basics["words"] if business else ()); return row["text"]
     def search(s, business, text, lang): return [{"id": a["id"], "title": a["title"], "text": a["text"]} for a in s._desk(business).search(text, lang)]
 
     # ---- the business's own apps (LynkSupport API): by a ticket's public number, never with a name, a note or a contact

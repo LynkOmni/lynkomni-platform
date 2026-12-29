@@ -136,7 +136,7 @@ class OwnHelpTest(unittest.TestCase):
         t = self.ask()["id"]; mine = lambda: [x for x in self.p.notifier.lines.values() if x["kind"] == "own_help_given"]; self.assertEqual([x["person"] for x in mine()], ["ama"]); self.k.tick("kivu", MON + 60); self.assertEqual(len(mine()), 1); self.assertNotIn("delivery", json.dumps(mine(), default=str).lower())
 
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "starts", "old_tickets"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "starts", "basics", "known", "old_tickets"])); json.dumps(x)
 
     def test_a_small_form_inside_a_ticket_ready_forms_earlier_rules_and_going_off_shift_by_itself(self):
         """The form asks two things; the second only after 'Broken'. Its answers come as the customer's own message, and no event carries a word of it."""
@@ -152,6 +152,20 @@ class OwnHelpTest(unittest.TestCase):
         r = self.do("ama", "add_rule", {"when": "opened", "words": ["late"], "then": "urgent", "value": ""})["id"]; self.do("ama", "set_rule", r, {"when": "opened", "words": ["lost"], "then": "urgent", "value": ""}); self.do("ama", "rule_back", r, 0)
         rule = next(x for x in self.k.of("kivu").rules if x["id"] == r); self.assertEqual((rule["words"], len(rule["was"])), (["late"], 2))
         self.assertFalse(self.k.gone_quiet("kivu", "ama", MON)["ok"]); self.do("ama", "set_idle", 15); self.do("ama", "set_idle", 7, ok=False); self.assertTrue(self.k.gone_quiet("kivu", "ama", MON)["ok"]); self.assertFalse(self.k.of("kivu").person("ama")["online"])
+
+    def test_a_known_problem_own_networks_kept_words_and_forgetting_one_customer(self):
+        """Jean's ticket is behind the known problem; Kofi says he has it too, twice: one ticket, told once that it came. Ben works only from the shop's network and his address is
+        kept nowhere; the owner can always come in. "Kivu Fresh" reaches the engine as a sign and comes back as it was. Jean's request leaves no trace of him, his file included."""
+        self.p.billing.set_plan("kivu", "lynksupport", "max"); self.do("ama", "add_person", {"id": "ben", "name": "Ben", "role": "helper", "teams": ["t1"], "langs": ["en"]}); t = self.ask(text="The boat is late")["id"]
+        n = self.do("ama", "set_known", "", {"text": {"en": "The boat is late today", "fr": "Le bateau est en retard"}, "main": t, "brand": ""})["id"]
+        a = self.k.me_too("kivu", "kofi", "Kofi", "fr", n, "main", MON); self.assertEqual(self.k.me_too("kivu", "kofi", "Kofi", "fr", n, "main", MON)["id"], a["id"]); self.assertEqual(len(self.k.of("kivu").tickets), 2); self.assertEqual(self.k.of("kivu").find(a["id"])["main"], t)
+        self.do("ama", "answer_all", t, {"en": "It is here"}, True); self.assertEqual(self.k.of("kivu").known, []); self.assertFalse(self.k.me_too("kivu", "eva", "Eva", "en", n, "main", MON)["ok"])
+        self.do("ben", "set_basic", "nets", ["203.0.113.0/24"], ok=False); self.do("ama", "set_basic", "nets", ["203.0.113.0/24"]); self.do("ama", "set_basic", "open_days", 7)
+        with self.assertRaises(PermissionError): self.k.do("kivu", "ben", "step_done", a["id"], 0, now=MON)
+        self.assertFalse(self.k.came_from("kivu", "ben", "198.51.100.7")); self.assertTrue(self.k.came_from("kivu", "ben", "203.0.113.7")); self.do("ben", "step_done", a["id"], 0, ok=False)
+        for x in ("203.0.113.7", "198.51.100.7"): self.assertNotIn(x, self.log() + json.dumps(self.k.of("kivu").state()))
+        self.assertEqual(self.k._held("At Kivu Fresh, Kivu", ["Kivu", "Kivu Fresh"]), ("At {own_0}, {own_1}", ["Kivu Fresh", "Kivu"])); self.assertEqual(self.k._back("Chez {own_0}", ["Kivu Fresh"]), "Chez Kivu Fresh")
+        self.do("ben", "forget", "jean", ok=False); self.do("ama", "forget", "jean"); self.assertNotIn("jean", json.dumps(self.k.of("kivu").state()).lower()); self.assertNotIn("jean", self.log().lower())
 
     def test_a_change_is_tried_on_past_tickets_goes_live_and_comes_back_and_nothing_of_it_reaches_a_customer_or_the_log(self):
         """Worked by hand: 9 past tickets. The 6 about refunds were passed from Help to Money, which solved them; the 3 others stayed with Help. Now 3 of 9
