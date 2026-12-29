@@ -125,3 +125,7 @@ test("a photo with no reader here says so and offers a sample; a helper joins a 
   v.act("rn:hp:"); v.input("rn:pjname", "Bills"); v.input("rn:pjhow", "Answer about bills"); v.act("rn:pjsave"); v.act("rn:new"); await v.send("tell me a story"); v.act("rn:ask:more"); v.act("rn:ask:mate"); v.act("rn:with:helper-1"); v.act("rn:len:full"); await new Promise((r) => setTimeout(r, 20));
   assert.doesNotMatch(seen[0]!, /bills|in detail/); assert.match(seen[1]!, /in detail.*Answer about bills/); v.act("rn:with:helper-1"); assert.equal(v.chat.helper, undefined);
 });
+test("the larger model picked before asking: one question only, and a sure ready answer still comes first", async () => {
+  const { v, asked } = make("All is well."); v.act("rn:larger"); assert.match(v.html(), /rn-larger/); await v.send("What is LynkPOS?"); assert.deepEqual(asked, []);
+  v.act("rn:larger"); await v.send("how did we do"); assert.deepEqual(asked, ["volt"]); assert.doesNotMatch(v.html(), /rn-larger/); await v.send("and how was last week for us"); assert.deepEqual(asked, ["volt", "flex"]);
+});

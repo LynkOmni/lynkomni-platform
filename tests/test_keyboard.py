@@ -138,6 +138,20 @@ class Keyboard(unittest.TestCase):
                     pg.close()
             b.close()
 
+    def test_a_long_question_to_lynkassist_never_pushes_send_under_the_keys(self):
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg, errors = page(b, "merchant-phone")
+            pg.wait_for_function("document.documentElement.dataset.ready"); pg.wait_for_timeout(1200)
+            pg.evaluate("__go('assistant_chat')"); pg.wait_for_timeout(1200)
+            pg.locator("#rn-text").click(); pg.keyboard.type("Tell me a story about a green cat that lives beside a long river"); pg.wait_for_timeout(400)
+            send, keys = pg.locator('[data-act="rn:send"]').bounding_box(), pg.locator(".lkb").bounding_box()
+            self.assertLessEqual(send["y"] + send["height"], keys["y"] + 1, "Send stays above the keys")
+            pg.locator('[data-act="rn:send"]').click(); pg.wait_for_timeout(600)
+            self.assertEqual(pg.locator(".lkb").count(), 0, "the keys go away and leave the room to the answer")
+            self.assertEqual(errors, [])
+            b.close()
+
     def test_a_computer_keeps_its_own_keyboard(self):
         with sync_playwright() as p:
             b = p.chromium.launch()

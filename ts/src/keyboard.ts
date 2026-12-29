@@ -97,6 +97,10 @@ export class DeviceKeyboard {
       const n = e.target as HTMLElement;
       if (this.el && !this.el.contains(n) && !inApp(n)) this.hide();
     }, true);
+    // a box that grows while a person types stays whole above the keys
+    document.addEventListener("input", (e) => { if (this.el && e.target === this.target) requestAnimationFrame(() => { if (this.el) this.place(); }); });
+    // a button marked data-kb-done (Send in a chat) ends the typing: the keys go away and leave the room to the answer
+    document.addEventListener("click", (e) => { if (this.el && (e.target as HTMLElement).closest?.("[data-kb-done]")) setTimeout(() => { this.hide(); (document.activeElement as HTMLElement | null)?.blur?.(); }, 0); }, true);
     document.addEventListener("mousedown", (e) => {
       const n = e.target as HTMLElement;
       if (this.el && !this.el.contains(n) && inApp(n) && !n.matches?.(TYPING) && !n.closest?.("label,select")) e.preventDefault();
@@ -168,7 +172,7 @@ export class DeviceKeyboard {
     const f = this.target; if (!f) return;                               // the field being typed in always shows just above the keys
     let box: HTMLElement | null = f.parentElement;                       // scroll whichever part of the screen holds it
     while (box && box !== s && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
-    const sc = box ?? s, cr = sc.getBoundingClientRect(), fr = f.getBoundingClientRect();
+    const sc = box ?? s, cr = sc.getBoundingClientRect(), all = f.closest("[data-kb-whole]")?.getBoundingClientRect(), fr = all && all.height < room * k * 0.6 ? all : f.getBoundingClientRect();   // a part marked data-kb-whole (a box with its Send button under it) shows whole
     const bottom = Math.min(cr.bottom, sr.top + room * k) - 8 * k, top = Math.max(cr.top, sr.top) + 8 * k;
     if (fr.bottom > bottom) sc.scrollTop += (fr.bottom - bottom) / k;
     else if (fr.top < top) sc.scrollTop -= (top - fr.top) / k;

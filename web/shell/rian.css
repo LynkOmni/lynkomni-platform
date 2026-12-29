@@ -121,6 +121,7 @@
 .rn-foot { padding: 10px 16px 12px; border-block-start: 1px solid var(--border-subtle); background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; }
 .rn .rn-foot > * { inline-size: min(100%, 720px); margin-inline: auto; }
 .rn-write { display: flex; align-items: flex-end; gap: 6px; }
+.rn-larger { font-size: 14px; color: var(--brand-ink); gap: 6px; align-items: center; }
 .rn-write textarea { flex: 1; min-block-size: 48px; max-block-size: 140px; }
 .rn-write button { min-block-size: 48px; }
 .rn-write .rn-send { inline-size: 48px; padding: 0; }
@@ -189,6 +190,8 @@
 @keyframes rn-turn { to { transform: rotate(360deg); } }
 /* A phone keeps room for the name: its settings are on the page with the chats. */
 @container rn (max-width: 879.98px) { .rn-only-wide { display: none !important; } }
+/* On a phone the box takes the whole line and its buttons stand under it, so a question is never squeezed between them. */
+@container rn (max-width: 479.98px) { .rn-write { flex-wrap: wrap; gap: 4px; } .rn-write textarea { order: -1; flex: 1 0 100%; } .rn-write .rn-go, .rn-write button[data-act="rn:stop"] { margin-inline-start: auto; } .rn-foot { padding-block: 8px; } }
 @container rn (min-width: 880px) {
   .rn-side { display: flex; flex-direction: column; gap: 14px; inline-size: 288px; padding: 16px 12px; border-inline-end: 1px solid var(--border-subtle); background: var(--bg-surface); overflow-y: auto; }
   .rn-only-small { display: none !important; }
@@ -200,6 +203,8 @@
 /* With a whole phone screen to itself: the talk scrolls inside, the box to write in stays above the keyboard. */
 .rn-body { padding: 0 !important; gap: 0 !important; overflow: hidden !important; }
 .rn-body > .of-sample { margin: 8px 10px; }
+/* While the keys are open the room belongs to the box and the talk. */
+.kb-open .rn-body > .of-sample { display: none; }
 .rn-body > .rn-room { margin: 0; flex: 1; min-block-size: 0; display: flex; flex-direction: column; border: 0; border-block-start: 1px solid var(--border-subtle); border-radius: 0; }
 .rn-body > .rn-room > .rn { flex: 1; min-block-size: 0; }
 .rn-room > .rn { block-size: auto; }
