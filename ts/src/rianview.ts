@@ -53,8 +53,6 @@ export interface RnHost {
   ruleKnown?: () => boolean;
   /** The owner's page for this very computer (ts/src/rianownview.ts), on pages that run on a business's own computer. */
   shop?: { title: string; html: (counted: string) => string; act: (a: string) => void; input: (name: string, value: string) => void; leave: () => void; used: () => number };
-  /** The hand-over to a professional the person chooses (ts/src/prosview.ts): offered under an answer about something LynkAssist does not advise on. */
-  pro?: { word: string; go: (question: string, answer: string) => void };
   /** The quick starts people saved here, their own and those shared with the team. */
   saved?: RzTask[];
 }
@@ -173,7 +171,6 @@ export class RianView {
     else if (k === "file") this.pick((name, f) => { if (!f.ok) { this.note = t(`rn_doc_${f.why}`); h.change(); return; } const r = rhFile(this.chat, name, f.text); this.note = r.ok ? t(r.left_out ? "rn_file_part" : "rn_file_added", { name }) : t(r.why === "orders" ? "rn_file_bad" : r.why === "too_many" ? "rn_file_many" : "rn_file_empty", { n: RIAN_CHAT.files.max }) ; if (r.ok && f.left_out) this.note += ` ${t("rn_doc_part", { n: f.pages })}`; h.change(); });
     else if (k === "cruxfile") this.pick((name, f) => { if (f.ok) { const own = this.crux.docs.trim(); this.crux.docs = `${own ? `${own}\n\n` : ""}${name}\n${f.text}`; this.crux.why = null; this.note = f.left_out ? t("rn_doc_part", { n: f.pages }) : ""; } else this.note = t(`rn_doc_${f.why}`); h.change(); });
     else if (k === "into") { const kind = x as RzFormKind, said = this.chat.turns.filter((l) => l.who === "person").map((l) => l.text).join("\n"), d = rhTurnInto(this.chat, kind, h.offer(kind, said), {}); this.draft = { kind, saved: false, fields: Object.fromEntries(Object.keys(RIAN_ZAP.forms.kinds[kind]).map((f) => [f, d.fields[f]?.value ?? ""])) }; this.ask = ""; }
-    else if (k === "pro") { const l = this.chat.turns[Number(x)], q = this.chat.turns[Number(x) - 1]; if (l?.who === "assistant") h.pro?.go(q?.text ?? "", l.text); return true; }
     else if (k === "task") this.startTask(x);
     else if (k === "read") { const [i, v] = x.split(".").map(Number), l = this.chat.turns[i!]; if (l?.who === "assistant") { this.aloud.press(x, [...l.before, l.text][v!] ?? "", h.lang); return true; } }
     else if (k === "easy") easyAct("ra-easy");
@@ -294,7 +291,6 @@ export class RianView {
       out.push(`<div class="rn-src">${old ? "" : `<span>${esc(t(from))}</span>`}${!old && fig && x.check === "checked" ? `<span class="rn-ok">${this.ic("ui-check")}${esc(t("rn_checked"))}</span>` : !old && fig && x.check === "not_checked" ? `<span>${this.ic("ui-warning")}${esc(t("rn_not_checked"))}</span>` : ""}${versions.length > 1 ? `<span>${esc(t("rn_version", { n: v + 1, all: versions.length }))}</span>` : ""}</div>`);
     }
     if (x.state !== "writing" && !z && versions[v] && !this.h.ruleKnown?.() && rsTopic(this.chat.turns[i - 1]?.text ?? "", this.h.lang)) out.push(this.say(t("at_unconfirmed"), "warn", "ui-warning"));
-    if (x.state !== "writing" && !z && versions[v] && this.h.pro && rsTopic(this.chat.turns[i - 1]?.text ?? "", this.h.lang)) out.push(`<div class="rn-chips"><button type="button" class="secondary" data-act="rn:pro:${i}">${esc(this.h.pro.word)}</button></div>`);
     if (x.state !== "writing" && last && (versions[v] || x.state === "held" || x.state === "stopped")) out.push(`<div class="rn-acts">${versions.length > 1 && v > 0 ? this.iconB(`version:${i}.${v - 1}`, "ui-arrow-left", "rn_back") : ""}${old ? this.iconB(`version:${i}.${v + 1}`, "ui-chevron-right", "rn_try_again") : ""}${copyIconHtml(this.h.t, { name: "LynkAssist", value: x.text })}${versions[v] ? this.b("ask:read", "rn_reading", { cls: "rn-plain", pressed: this.ask === "read" }) : ""}${z ? "" : this.iconB("again", "ui-sync", "rn_try_again")}${x.model === "flex" ? this.b("bigger", "rn_try_bigger", { icon: "ui-bolt", cls: "rn-plain" }) : ""}${this.alone ? "" : this.b("ask:into", "rn_turn_into", { icon: "ui-doc", cls: "rn-plain" }) + this.b("ask:wrong", "rn_wrong", { icon: "ui-edit", cls: "rn-plain" })}</div>`);
     if (last && x.state !== "writing" && versions[v] && (this.ask === "read" || reading)) out.push(`<div class="rn-chips">${this.b(`read:${key}`, reading ? "ra_stop" : "ra_read", { pressed: reading }) + this.b("easy", "ra_easy", { pressed: easyReading() }) + (old ? "" : this.b("simpler", "rn_simpler"))}</div>`);
     if (last && this.ask === "into") out.push(`<div class="rn-chips" data-order="alpha">${["booking", "invoice", "order", "task"].map((k) => this.b(`into:${k}`, `rn_into_${k}`)).join("")}</div>`);
