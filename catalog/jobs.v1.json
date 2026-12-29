@@ -434,5 +434,52 @@
   "travel_most_minutes": 180,
   "ad_from": 5,
   "rule": "LynkJobs is whole on its own; each link works only when that service is there. LynkHR gets a new colleague's details only with the person's yes, and an owner or a manager adds them. A check starts only after an offer, is the same for everybody in that job, and needs the person's yes in LynkCheck; a result never moves anybody by itself. An offer letter is signed in LynkFiles by the person. Another job site shows a job only through its signed partner, only its answer counts, and the job leaves it the day it ends. An ad for a job stops with the job, and people who came through it are a total, never below five. The travel time is worked out on the person's own device, so their home never leaves it."
+ },
+ "team": {
+  "parts": [
+   "recruiter",
+   "interviewer"
+  ],
+  "give": [
+   "owner",
+   "manager"
+  ],
+  "note_most": 1000,
+  "label_long": 40,
+  "labels_each": 10,
+  "labels_most": 40,
+  "ready_for": [
+   "not_chosen",
+   "write"
+  ],
+  "ready_most": 50,
+  "questions_most": 20,
+  "question_long": 300,
+  "templates_most": 50,
+  "template_days": 30,
+  "searches_most": 20,
+  "meet_ways": [
+   "in_person",
+   "video",
+   "phone"
+  ],
+  "place_long": 200,
+  "by_hand": [
+   "walk_in",
+   "email"
+  ],
+  "job_sorts": [
+   "newest",
+   "last",
+   "people",
+   "title"
+  ],
+  "people_sorts": [
+   "waits",
+   "newest",
+   "name",
+   "stage"
+  ],
+  "rule": "What the team writes about somebody is about the work, only what they would show that person, and it goes when the person's details go. A note may name a colleague who may see the same application; nobody else is told. Labels are the business's own words and never move, hide or rank anybody. The questions of an interview are written before anybody was marked. A new job started from an old one keeps its words and never its days. Somebody of the business who sends a friend is named to the team and never judges that friend. A person who came without LynkOmni is put in only when they said yes, and somebody of the team tells them every answer. The business asks somebody it kept only once about one job. A kept search tells once a day, and only when somebody new fits. Nobody gives a part to themselves."
  }
 }

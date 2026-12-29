@@ -127,7 +127,7 @@ class JobLinks:
         t = _now(now); r = s.p.account.db.execute("select person from acct_people where username=? and status='active'", (handle.lstrip("@").lower(),)).fetchone()
         if not r: return J.no("nobody")
         x = s._mine(person, "ask_ref", person, r[0], s.p.account.shown_as(r[0], t)["name"], how, now=t)
-        if x["ok"]: s._put("ref", _who(r[0]), x["id"], {"person": person})
+        if x["ok"]: s._put("ref", _who(r[0]), x["id"], {"person": person}); s.p.notifier.notify("job_reference", r[0], f"reference|{x['id']}|asked", t, record=x["id"], facts={"step": "asked"})
         return x
 
     def asked_of(s, person, now=None):
@@ -139,7 +139,11 @@ class JobLinks:
         return out
 
     def say_ref(s, person, i, ok, words="", now=None):
-        b = s._get("ref", _who(person), i); return s._mine(b["person"], "say_ref", person, i, ok, words, now=now) if b else J.no("not_yours")
+        b = s._get("ref", _who(person), i)
+        if not b: return J.no("not_yours")
+        r = s._mine(b["person"], "say_ref", person, i, ok, words, now=now)
+        if r["ok"]: s.p.notifier.notify("job_reference", b["person"], f"reference|{i}|answered", _now(now), record=i, facts={"step": "answered"})
+        return r
     def end_ref(s, person, i, now=None):
         b = s._get("ref", _who(person), i); return s._mine(b["person"] if b else person, "end_ref", person, i, now=now)
 

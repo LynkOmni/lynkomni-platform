@@ -38,7 +38,7 @@ export interface JbApp {
   id: string; job: string; person: string; day: string; way: (typeof JR.apply.ways)[number]; agency: string | null; gave: JbShares; answers: Record<string, string>; stage: JbStage; end: JbEnd | null; reason: JbReason | null; words: string;
   log: JbLog[]; due: string; answered: string | null; second: { day: string; by: string | null; kept: boolean | null } | null; pool: string | null; gone: boolean; shown: boolean;
 }
-export interface JbMeet { id: string; app: string; panel: string[]; times: { from: number; to: number }[]; picked: number | null; off: boolean; /** The person asks for other times, in their words. */ asked?: string }
+export interface JbMeet { id: string; app: string; panel: string[]; times: { from: number; to: number }[]; picked: number | null; off: boolean; /** Where people meet, and the address when it is in person. */ how?: (typeof JR.team.meet_ways)[number]; place?: string; /** The person asks for other times, in their words. */ asked?: string }
 export interface JbOffer { id: string; app: string; amount: number; start: string; by: string; ok: string | null; state: (typeof JR.offer.states)[number]; until: string; share: boolean; /** What the person asks to change; kept: the business keeps the offer as it is. */ asked?: { amount: number | null; start: string | null; words: string; day: string; kept: boolean } }
 /** What a plan holds; the numbers come from services/billing.py. null: no limit. */
 export interface JbPlan { openJobs: number | null; contacts: number | null }
@@ -204,11 +204,11 @@ export class LiveJobs {
   pool(by: string, org: string): JbApp[] { if (!this.may(by, org, JR.apply.decide)) return []; const t = this.today(), seen = new Set<string>(); return [...this.apps].reverse().filter((a) => this.job(a.job)!.org === org && !a.gone && a.pool !== null && a.pool >= t && !seen.has(a.person) && !!seen.add(a.person)); }
 
   // ---- interviews and scores ----
-  meet(by: string, app: string, panel: string[], times: { from: number; to: number }[]): JbRes {
+  meet(by: string, app: string, panel: string[], times: { from: number; to: number }[], d: { how: string; place: string } | null = null): JbRes {
     const a = this.app(app), j = a && this.job(a.job), I = JR.interview; if (!a || !j || !this.may(by, j.org, JR.apply.decide)) return jbNo("not_allowed"); if (a.end || a.stage !== "interview") return jbNo("order");
     if (!panel.length || panel.length > I.panel_most || new Set(panel).size !== panel.length || panel.some((p) => !this.may(p, j.org, JR.roles))) return jbNo("panel"); if (panel.some((p) => this.tied(app, p))) return jbNo("tie");
-    if (!times.length || times.length > I.times_most || times.some((x) => !jbWhole(x.from) || !jbWhole(x.to) || x.from <= this.now() || x.to - x.from < I.shortest_minutes * 60 || x.to - x.from > I.longest_minutes * 60)) return jbNo("times"); if (times.some((x) => panel.some((p) => this.busy(p, x.from, x.to)))) return jbNo("busy");
-    for (const m of this.meets) if (m.app === app && !m.off && (m.picked === null || (m.asked !== undefined && m.times[m.picked]!.from > this.now()))) m.off = true; const id = this.next("m"); this.meets.push({ id, app, panel: [...panel], times: structuredClone(times), picked: null, off: false }); return { ok: true, id };
+    if (!times.length || times.length > I.times_most || times.some((x) => !jbWhole(x.from) || !jbWhole(x.to) || x.from <= this.now() || x.to - x.from < I.shortest_minutes * 60 || x.to - x.from > I.longest_minutes * 60)) return jbNo("times"); if (times.some((x) => panel.some((p) => this.busy(p, x.from, x.to)))) return jbNo("busy"); if (d && (!jbIn(JR.team.meet_ways, d.how) || [...d.place].length > JR.team.place_long || (d.how === "in_person" && !d.place.trim()))) return jbNo("where");
+    for (const m of this.meets) if (m.app === app && !m.off && (m.picked === null || (m.asked !== undefined && m.times[m.picked]!.from > this.now()))) m.off = true; const id = this.next("m"); this.meets.push({ id, app, panel: [...panel], times: structuredClone(times), picked: null, off: false, ...(d ? { how: d.how as NonNullable<JbMeet["how"]>, place: d.how === "in_person" ? d.place.trim() : "" } : {}) }); return { ok: true, id };
   }
   private busy(who: string, from: number, to: number, not = ""): boolean { return this.meets.some((m) => m.id !== not && !m.off && m.picked !== null && m.panel.includes(who) && m.times[m.picked]!.from < to && from < m.times[m.picked]!.to); }
   /** The times still free, for the person to pick from. */

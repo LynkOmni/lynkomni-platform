@@ -2306,6 +2306,94 @@
    "note": "LynkJobs: a step in freelance work or a shift you are part of; the step only, never a name, an amount or what somebody wrote"
   },
   {
+   "id": "job_reference",
+   "area": "jobs",
+   "trigger": "ReferenceStepTaken",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "see_references"
+   ],
+   "build_section": "8B",
+   "note": "LynkJobs: somebody asks this person for a reference, or a reference was answered; never what anybody wrote"
+  },
+  {
+   "id": "job_kept",
+   "area": "jobs",
+   "trigger": "KeptPersonAsked",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "see_job"
+   ],
+   "build_section": "8B",
+   "note": "LynkJobs: a business this person let keep their details asks about one job, once"
+  },
+  {
+   "id": "job_team_note",
+   "area": "jobs",
+   "trigger": "TeamNoteNamed",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "burst",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "see_application"
+   ],
+   "build_section": "8B",
+   "note": "LynkJobs: a colleague named this person in a note about an application; never the note or who it is about"
+  },
+  {
+   "id": "job_people_new",
+   "area": "jobs",
+   "trigger": "KeptSearchFound",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "burst",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "see_people"
+   ],
+   "build_section": "8B",
+   "note": "LynkJobs: a kept search for people found somebody new; once a day at most, never who"
+  },
+  {
    "id": "job_alert",
    "area": "jobs",
    "trigger": "JobAlertMatched",

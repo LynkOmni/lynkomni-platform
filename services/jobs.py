@@ -223,7 +223,7 @@ def register(flow, platform):
 
     def moved(f, m, p, now):
         person = jobs.person_of(m, p["application"], now)
-        if not person: return None
+        if not person or person.startswith("hand:"): return None                 # somebody put in by hand hears it from the team itself
         r = platform.notifier.notify("application_update", person, f"application|{m}|{p['application']}|{p['step']}|{int(now)}", now, business=m, record=f"{m}/{p['application']}", facts={"step": p["step"]})
         return {"told": r["state"] not in ("refused", "suppressed", "duplicate"), "why": "a person at the business decided a step of this application"}
 

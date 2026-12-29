@@ -347,8 +347,16 @@ class Jobs:
         if not whole(n) or n > APPLY["pool_days"]: return no("days")
         a["pool"] = add(s.today(), n) if n else None; return yes(id=i)
 
+    def pool(s, by, org):
+        """People who said yes to be kept for later jobs, each once, the newest application first."""
+        if not s.may(by, org, APPLY["decide"]): return []
+        t, seen, out = s.today(), set(), []
+        for a in reversed(s.apps):
+            if s.job(a["job"])["org"] == org and not a["gone"] and a["pool"] and a["pool"] >= t and a["person"] not in seen: seen.add(a["person"]); out.append(a)
+        return out
+
     # ---- interviews and scores
-    def meet(s, by, app, panel, times):
+    def meet(s, by, app, panel, times, d=None):
         a = s.app(app); j = a and s.job(a["job"])
         if not a or not s.may(by, j["org"], APPLY["decide"]): return no("not_allowed")
         if a["end"] or a["stage"] != "interview": return no("order")
@@ -356,9 +364,10 @@ class Jobs:
         if any(s.tied(app, p) for p in panel): return no("tie")
         if not times or len(times) > MEET["times_most"] or any(not whole(x["from"]) or not whole(x["to"]) or x["from"] <= s.now() or not MEET["shortest_minutes"] * 60 <= x["to"] - x["from"] <= MEET["longest_minutes"] * 60 for x in times): return no("times")
         if any(s._busy(p, x["from"], x["to"]) for x in times for p in panel): return no("busy")
+        if d is not None and (d["how"] not in JOBS["team"]["meet_ways"] or len(d["place"]) > JOBS["team"]["place_long"] or (d["how"] == "in_person" and not d["place"].strip())): return no("where")
         for m in s.meets:
             if m["app"] == app and not m["off"] and (m["picked"] is None or ("asked" in m and m["times"][m["picked"]]["from"] > s.now())): m["off"] = True
-        i = s.next("m"); s.meets.append({"id": i, "app": app, "panel": list(panel), "times": copy.deepcopy(times), "picked": None, "off": False}); return yes(id=i)
+        i = s.next("m"); s.meets.append({"id": i, "app": app, "panel": list(panel), "times": copy.deepcopy(times), "picked": None, "off": False, **({"how": d["how"], "place": d["place"].strip() if d["how"] == "in_person" else ""} if d else {})}); return yes(id=i)
 
     def _busy(s, who, a, b, but=""):
         return any(m["id"] != but and not m["off"] and m["picked"] is not None and who in m["panel"] and m["times"][m["picked"]]["from"] < b and a < m["times"][m["picked"]]["to"] for m in s.meets)
