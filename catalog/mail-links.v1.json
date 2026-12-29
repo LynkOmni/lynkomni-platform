@@ -1,0 +1,427 @@
+{
+ "version": 1,
+ "agreed": "Owner, 29 December 2026, 19:32 (Douala): the connections, the automations and everything else that LynkOmni's services have in place also belong to the mail service, inside LynkOmni and standalone, wherever they apply.",
+ "rule": "Every service of LynkOmni is in this list, with the ways it works with the mail or the reason why there is none. The same ways work at both addresses: inside LynkOmni and standalone. A business that uses no other service of LynkOmni sees none of it and misses nothing. A way that shows one service's records in the other waits for the business's yes (consent merchant in catalog/connections.v1.json), is asked over one sealed line and never copies a record. A way that goes on by itself is in catalog/automations.v1.json. A new service joins this list in the change that adds it. The group's own private mail is not in it.",
+ "ways": {
+  "cards": {
+   "what": "Its automatic emails arrive in the mailbox as neat cards",
+   "state": "built",
+   "code": "mail/src/card.ts",
+   "test": "mail/test/card.test.ts"
+  },
+  "answers": {
+   "what": "An answer to its email lands on the same record",
+   "state": "built",
+   "code": "mail/src/ticket.ts",
+   "test": "mail/test/ticket.test.ts"
+  },
+  "alerts": {
+   "what": "What needs somebody reaches the mailbox the business chose",
+   "state": "built",
+   "code": "mail/src/target.ts",
+   "test": "mail/test/target.test.ts"
+  },
+  "name": {
+   "what": "Its automatic emails leave from the business's own address",
+   "state": "built",
+   "code": "services/mail_name.py",
+   "test": "tests/test_mail_name.py"
+  },
+  "stop": {
+   "what": "A stop said in one place counts in the other",
+   "state": "built",
+   "code": "services/mail_stops.py",
+   "test": "tests/test_mail_stops.py"
+  },
+  "work": {
+   "what": "An email becomes a record there, once, after a person looked at it",
+   "state": "built",
+   "code": "services/mail_work.py",
+   "test": "tests/test_mail_work.py"
+  },
+  "facts": {
+   "what": "Its records stand beside the emails of the same person",
+   "state": "built",
+   "code": "services/mail_work.py",
+   "test": "tests/test_mail_work.py"
+  },
+  "files": {
+   "what": "A file of an email is kept there with one press",
+   "state": "built",
+   "code": "services/mail_work.py",
+   "test": "tests/test_mail_work.py"
+  },
+  "mark": {
+   "what": "A checked business shows its mark on its emails",
+   "state": "built",
+   "code": "services/mail_checked.py",
+   "test": "tests/test_mail_checked.py"
+  },
+  "follow": {
+   "what": "A customer follows a request from a link, without an account",
+   "state": "built",
+   "code": "mail/src/promise.ts",
+   "test": "mail/test/promise.test.ts"
+  },
+  "calendar": {
+   "what": "Its days stand in the calendar beside the mail, and never move there by themselves",
+   "state": "due"
+  },
+  "people": {
+   "what": "Who joins, is away or leaves there gets a mailbox, an away answer and duty hours, or a handover",
+   "state": "due"
+  },
+  "timeline": {
+   "what": "Emails with a customer stand on that customer's page, with permission: the subject and the time, never the words",
+   "state": "due"
+  },
+  "book": {
+   "what": "Its people are offered in the To line, with permission, and never copied",
+   "state": "due"
+  },
+  "inbox": {
+   "what": "The emails of a shared mailbox stand in the same inbox as its chats, and one answer counts in both",
+   "state": "due"
+  },
+  "flow": {
+   "what": "An email can start one of the business's automations, and an automation can prepare an email",
+   "state": "due"
+  },
+  "assist": {
+   "what": "The assistant answers from the mail and drafts in it, for the person who asks, and never sends",
+   "state": "due"
+  },
+  "bell": {
+   "what": "New mail rings in LynkOmni's bell, with its own quiet hours",
+   "state": "due"
+  },
+  "figures": {
+   "what": "How much came, left and waits stands in the reports, in sums only",
+   "state": "due"
+  },
+  "open": {
+   "what": "A number of LynkOmni in an email opens its record or its tracker",
+   "state": "due"
+  },
+  "place": {
+   "what": "An address in an email opens on the map",
+   "state": "due"
+  }
+ },
+ "services": {
+  "lynkpos": {
+   "ways": [
+    "cards",
+    "answers",
+    "name",
+    "alerts",
+    "flow",
+    "open"
+   ]
+  },
+  "lynkacc": {
+   "ways": [
+    "alerts",
+    "work",
+    "calendar",
+    "open"
+   ]
+  },
+  "lynkinv": {
+   "ways": [
+    "cards",
+    "answers",
+    "name",
+    "alerts",
+    "work",
+    "facts",
+    "calendar",
+    "open",
+    "flow"
+   ]
+  },
+  "lynkcrm": {
+   "ways": [
+    "work",
+    "facts",
+    "timeline",
+    "book",
+    "files",
+    "flow"
+   ]
+  },
+  "lynkstock": {
+   "ways": [
+    "cards",
+    "alerts",
+    "name",
+    "open"
+   ]
+  },
+  "lynkrewards": {
+   "ways": [
+    "cards",
+    "name",
+    "stop"
+   ]
+  },
+  "lynkstat": {
+   "ways": [
+    "figures"
+   ]
+  },
+  "lynkgrow": {
+   "ways": [
+    "stop",
+    "name",
+    "figures"
+   ]
+  },
+  "lynkchat": {
+   "ways": [
+    "inbox",
+    "follow"
+   ]
+  },
+  "lynksupport": {
+   "ways": [
+    "answers",
+    "work",
+    "follow",
+    "alerts",
+    "facts",
+    "open"
+   ]
+  },
+  "lynkassist": {
+   "ways": [
+    "assist"
+   ]
+  },
+  "lynkvcard": {
+   "ways": [
+    "cards",
+    "alerts"
+   ]
+  },
+  "lynkbooking": {
+   "ways": [
+    "cards",
+    "answers",
+    "name",
+    "alerts",
+    "work",
+    "calendar",
+    "open"
+   ]
+  },
+  "lynkessential": {
+   "ways": [
+    "cards",
+    "alerts"
+   ]
+  },
+  "lynkmotion_land": {
+   "ways": [
+    "alerts",
+    "calendar"
+   ]
+  },
+  "lynkmotion_sea": {
+   "ways": [
+    "alerts",
+    "calendar"
+   ]
+  },
+  "lynkmotion_air": {
+   "ways": [
+    "alerts",
+    "calendar"
+   ]
+  },
+  "lynkmap": {
+   "ways": [
+    "place"
+   ]
+  },
+  "lynktrace": {
+   "ways": [
+    "cards",
+    "alerts",
+    "open"
+   ]
+  },
+  "lynkguard": {
+   "ways": [
+    "alerts"
+   ]
+  },
+  "lynksentry": {
+   "ways": [
+    "alerts"
+   ]
+  },
+  "lynkcctv": {
+   "ways": [
+    "alerts"
+   ]
+  },
+  "lynkgate": {
+   "ways": [
+    "cards",
+    "alerts"
+   ]
+  },
+  "lynkattend": {
+   "ways": [
+    "people",
+    "calendar"
+   ]
+  },
+  "lynkqueue": {
+   "ways": [
+    "cards"
+   ]
+  },
+  "lynksurvey": {
+   "ways": [
+    "cards",
+    "stop"
+   ]
+  },
+  "lynkexchange": {
+   "ways": [
+    "cards",
+    "alerts"
+   ]
+  },
+  "lynkvote": {
+   "ways": [
+    "cards",
+    "name"
+   ]
+  },
+  "lynkcheck": {
+   "ways": [
+    "mark"
+   ]
+  },
+  "lynkhr": {
+   "ways": [
+    "people",
+    "calendar",
+    "files"
+   ]
+  },
+  "lynkproject": {
+   "ways": [
+    "work",
+    "calendar",
+    "open"
+   ]
+  },
+  "lynkschool": {
+   "ways": [
+    "cards",
+    "name",
+    "calendar",
+    "answers"
+   ]
+  },
+  "lynkacademy": {
+   "ways": [
+    "cards",
+    "calendar"
+   ]
+  },
+  "lynkproperty": {
+   "ways": [
+    "cards",
+    "name",
+    "calendar",
+    "answers"
+   ]
+  },
+  "lynkfiles": {
+   "ways": [
+    "files",
+    "cards"
+   ]
+  },
+  "lynkjobs": {
+   "ways": [
+    "cards",
+    "alerts",
+    "answers"
+   ]
+  },
+  "lynkmpay": {
+   "ways": [
+    "cards",
+    "alerts"
+   ]
+  },
+  "lynkcheckout": {
+   "ways": [
+    "cards",
+    "answers",
+    "alerts",
+    "open"
+   ]
+  },
+  "lynkrecover": {
+   "ways": [
+    "cards",
+    "alerts",
+    "stop"
+   ]
+  },
+  "support": {
+   "ways": [
+    "answers",
+    "work",
+    "alerts",
+    "follow"
+   ]
+  },
+  "storefront": {
+   "ways": [
+    "cards",
+    "answers",
+    "name",
+    "alerts",
+    "work",
+    "open"
+   ]
+  },
+  "track": {
+   "ways": [
+    "open",
+    "cards"
+   ]
+  },
+  "messages": {
+   "ways": [
+    "name",
+    "bell",
+    "cards",
+    "stop"
+   ]
+  },
+  "lynkdev": {
+   "none": "Programs of others reach no mail until the owner says so (the function Open door for programs waits for his word)"
+  },
+  "lynkbet": {
+   "none": "A betting slip or a payout never goes by email, and betting is never offered in one; the shop's own staff have mailboxes like any company"
+  },
+  "ads": {
+   "none": "Mail is never read for advertising and shows none"
+  },
+  "lynkops": {
+   "none": "A bundle: its services are connected one by one"
+  },
+  "lynksuite": {
+   "none": "A bundle: its services are connected one by one"
+  }
+ }
+}

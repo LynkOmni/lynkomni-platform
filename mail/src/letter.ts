@@ -13,7 +13,7 @@ export interface Letter {
   /** What the calendars of the people it goes to have to know. Only the engine writes this. */ calendar?: { method: string; text: string };
   /** Only a notice with a link travels; the email itself stays here and opens with a code or a password. */ lock?: LockWish; /** A question to everybody it goes to. */ poll?: PollWish;
   /** Somebody looks at it before it leaves: which check, and who was asked. Only the engine writes these four. */ check?: string; asks?: string[]; passed?: { by: string; at: number }; /** What the look for leaks found in one version of it. Only the engine writes this. */ leak?: LeakSeen; /** Sent back by whoever looked at it, with their words. */ back?: { by: string; words: string; at: number };
-  /** It waits although it was sent: over the number of today, or until a person has looked. */ waits?: "grow" | "look";
+  /** It waits although it was sent: over the number of today, or until a person has looked. */ waits?: "grow" | "look"; /** Written over the same draft as another email, on another device: which one. Only the engine writes this. */ apart?: string; /** The device that saved it last, by the name it gave for a copy of its own: when it asks again because an answer got lost, nobody else has changed anything. */ hand?: string;
   counted?: number; sent?: number;                       // filled in when it is sent
 }
 /** The lines above the words. */
@@ -35,7 +35,7 @@ export function checkLetter(l: Letter, mine: string[]): void {
   for (const p of [...l.to, ...l.cc, ...l.bcc, ...l.replyTo]) if (!isAddress(plain(p.address))) no("address_wrong", p.address);
   const n = addressesIn(l).length; if (!n) no("nobody"); if (n > MOST_PEOPLE) no("people_too_many", String(MOST_PEOPLE));
 }
-export interface Question { /** What stands in it that may not simply leave, and what happens then. */ found?: LeakFound[]; how?: LeakSeen["does"]; /** What the secrecy mark of the email asks for. */ marked?: Marked; ask: "answered" | "given" | "hole" | "leak" | "mark" | "open_line" | "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name" | "money"; address?: string; near?: string; count?: number; /** When that was. */ at?: number }
+export interface Question { /** What stands in it that may not simply leave, and what happens then. */ found?: LeakFound[]; how?: LeakSeen["does"]; /** What the secrecy mark of the email asks for. */ marked?: Marked; ask: "went" | "answered" | "given" | "hole" | "leak" | "mark" | "open_line" | "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name" | "money"; address?: string; near?: string; count?: number; /** When that was. */ at?: number }
 /** The next time for an email that repeats: the same hour on the person's own clock, also when the clocks change, and the last day of a
  * month that is too short. */
 export function nextTime(at: number, every: "day" | "week" | "month", zone: string): number {
