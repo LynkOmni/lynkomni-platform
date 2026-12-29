@@ -6,7 +6,7 @@
 import { CRM } from "./crm.generated.js";
 import type { Deal, LiveDeals, PlanStep } from "./deallive.js";
 
-const DR = (CRM as unknown as { deal_room: { scopes: string[]; note_max: number; task_max: number; title_max: number; meeting_minutes_max: number; messages: { mention: string; task: string } } }).deal_room;
+const DRM = (CRM as unknown as { deal_room: { scopes: string[]; note_max: number; task_max: number; title_max: number; meeting_minutes_max: number; messages: { mention: string; task: string } } }).deal_room;
 export type DrScope = "calendar" | "email";
 export interface DrRes { ok: boolean; why?: string; id?: string }
 export interface DrNote { id: string; deal: string; by: string; at: string; text: string; mentions: string[]; back: boolean }
@@ -31,7 +31,7 @@ export interface MailCalendar {
 /** SANDBOX: accepts a request, never claims a consent, hands over only the sample items put in it and keeps what is put in a calendar. */
 export class SandboxMailCalendar implements MailCalendar {
   sample: Record<string, DrRaw[]> = {}; calendars: Record<string, DrEvent[]> = {}; ended: string[] = [];
-  ask(requestId: string, scope: DrScope): { ok: boolean; state?: string } { return requestId && DR.scopes.includes(scope) ? { ok: true, state: "pending" } : { ok: false }; }
+  ask(requestId: string, scope: DrScope): { ok: boolean; state?: string } { return requestId && DRM.scopes.includes(scope) ? { ok: true, state: "pending" } : { ok: false }; }
   end(consentRef: string): { ok: boolean } { this.ended.push(consentRef); return { ok: !!consentRef }; }
   items(consentRef: string, _scope: DrScope, since: string): DrRaw[] { return (this.sample[consentRef] ?? []).filter((x) => x.at.slice(0, 10) >= since).map((x) => ({ ...x, people: [...x.people] })); }
   put(consentRef: string, e: DrEvent): { ok: boolean } { const c = (this.calendars[consentRef] ??= []), i = c.findIndex((x) => x.uid === e.uid); if (i >= 0) c[i] = { ...e }; else c.push({ ...e }); return { ok: true }; }
@@ -62,11 +62,11 @@ export class LiveDealRoom {
   note(deal: string, text: string, mentions: readonly string[], who: string): DrRes {
     const d = this.room(deal, who); if (!d) return { ok: false, why: "dl_why_access" };
     const x = text.trim(), m = [...new Set(mentions)];
-    if (!x || [...x].length > DR.note_max) return { ok: false, why: "dr_why_note" };
+    if (!x || [...x].length > DRM.note_max) return { ok: false, why: "dr_why_note" };
     if (m.some((p) => !this.onTeam(d, p))) return { ok: false, why: "dr_why_mention" };
     const id = this.id("NT");
     this.notes.push({ id, deal, by: who, at: this.now(), text: x, mentions: m, back: false }); this.say("note", id, who);
-    for (const p of m) if (p !== who) this.tell(p, DR.messages.mention, deal, id);
+    for (const p of m) if (p !== who) this.tell(p, DRM.messages.mention, deal, id);
     return { ok: true, id };
   }
   /** The writer takes a note back: its words go, and so do mentions nobody has read yet. */
@@ -88,11 +88,11 @@ export class LiveDealRoom {
   task(deal: string, o: { text: string; owner: string; due: string }, who: string): DrRes {
     const d = this.room(deal, who); if (!d) return { ok: false, why: "dl_why_access" };
     const x = o.text.trim();
-    if (!x || [...x].length > DR.task_max) return { ok: false, why: "dr_why_task" };
+    if (!x || [...x].length > DRM.task_max) return { ok: false, why: "dr_why_task" };
     if (!this.onTeam(d, o.owner)) return { ok: false, why: "dr_why_owner" };
     if (!drDayOk(o.due) || o.due < this.today()) return { ok: false, why: "dr_why_due" };
     const t: DrTask = { id: this.id("DT"), deal, text: x, owner: o.owner, due: o.due, by: who, at: this.now(), done: null, doneBy: null };
-    this.tasks.push(t); this.say("task", t.id, who); if (o.owner !== who) this.tell(o.owner, DR.messages.task, deal, t.id);
+    this.tasks.push(t); this.say("task", t.id, who); if (o.owner !== who) this.tell(o.owner, DRM.messages.task, deal, t.id);
     this.push(t, false); return { ok: true, id: t.id };
   }
   private mayTask = (t: DrTask, d: Deal, who: string): boolean => t.owner === who || t.by === who || d.owner === who;
@@ -105,7 +105,7 @@ export class LiveDealRoom {
     if (due !== undefined && (!drDayOk(due) || due < this.today())) return { ok: false, why: "dr_why_due" };
     const was = t.owner; if (was !== owner) this.push(t, true);
     t.owner = owner; if (due) t.due = due;
-    if (was !== owner && owner !== who) this.tell(owner, DR.messages.task, t.deal, t.id);
+    if (was !== owner && owner !== who) this.tell(owner, DRM.messages.task, t.deal, t.id);
     this.push(t, false); this.say("task_given", t.id, who); return { ok: true, id: t.id };
   }
   done(taskId: string, who: string, open = false): DrRes {
@@ -137,7 +137,7 @@ export class LiveDealRoom {
     if (by !== who) return { ok: false, why: "dr_why_own" };
     if (!this.available()) return { ok: false, why: "dr_soon" };
     const c = this.conn(who, scope);
-    if (c?.state === "asked" || c?.state === "live" || !DR.scopes.includes(scope)) return { ok: false, why: "fa_why_state" };
+    if (c?.state === "asked" || c?.state === "live" || !DRM.scopes.includes(scope)) return { ok: false, why: "fa_why_state" };
     const id = this.id("DC"); if (!this.door.ask(id, scope).ok) return { ok: false, why: "dr_soon" };
     this.conns.push({ id, who, scope, state: "asked", ref: "", from: "", endedOn: null }); this.say("asked", id, by); return { ok: true, id };
   }
@@ -221,7 +221,7 @@ export class LiveDealRoom {
   plan(deal: string, o: { title: string; at: string; minutes: number; contacts: string[] }, who: string): DrRes {
     const d = this.room(deal, who); if (!d) return { ok: false, why: "dl_why_access" };
     const title = o.title.trim(), known = new Set(this.D.crm.contactsAt(d.account).map((c) => c.id));
-    if (!title || [...title].length > DR.title_max || !drTimeOk(o.at) || o.at < this.now() || !Number.isInteger(o.minutes) || o.minutes < 1 || o.minutes > DR.meeting_minutes_max) return { ok: false, why: "dr_why_meeting" };
+    if (!title || [...title].length > DRM.title_max || !drTimeOk(o.at) || o.at < this.now() || !Number.isInteger(o.minutes) || o.minutes < 1 || o.minutes > DRM.meeting_minutes_max) return { ok: false, why: "dr_why_meeting" };
     if (o.contacts.some((c) => !known.has(c))) return { ok: false, why: "crl_why_missing" };
     const uid = `lynk:${this.id("MT")}`, x = this.join("meeting", { uid, seq: 0, subject: title, at: o.at, minutes: o.minutes, cancelled: false }, [...new Set(o.contacts)], d, who, true), c = this.live(who, "calendar");
     if (c) this.door.put(c.ref, { uid, title, at: o.at, minutes: o.minutes, cancelled: false });

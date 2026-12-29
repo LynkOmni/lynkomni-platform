@@ -10,6 +10,7 @@
 import { wireMenus } from "./menuorder.js";
 import { keptValue, keepValue } from "./storage.js";
 import { watchChoosers } from "./chooser.js";
+import { watchFocus } from "./focusback.js";
 import { NAMES_EN, NAMES_REG } from "./names.generated.js";
 
 export type Say = (key: string, vars?: Record<string, string | number>) => string;
@@ -217,6 +218,7 @@ export function watchNames(root: Element, say: () => Say | undefined, mode: () =
   // MENU ORDER (owner 2026-12-18): every marked menu is put in the reader's alphabet as soon as it is drawn, in the same task
   // (a mutation observer runs before the screen is painted), so a list never shows in another order first and never jumps.
   wireMenus(root, say());
+  watchFocus(root);                                                             // the place of a keyboard or a screen reader is never lost after a redraw
   if (Obs) {
     let sorting = false;
     const mo = new Obs((records) => {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Waiting list",
   "bo_waiting_rule": "When a place frees, the first person is offered it for half an hour.",
   "bo_waits": "Waiting for a free place",
+  "bo_way_eg": "From the entrance, go straight to the lift. Go to floor 2 and turn left. It is the third door on the right.",
+  "bo_way_in": "The way to this room, in words",
+  "bo_way_rule": "The guest sees it on the ticket after checking in. Write it so that somebody who cannot see can follow it: steps, turns, floors and doors.",
   "bo_what": "What",
   "bo_who_confirms": "When someone books",
   "bo_why_ahead": "That is further ahead than you allow.",

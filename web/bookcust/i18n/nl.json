@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Iets toevoegen",
   "bc_a_alone": "Als u een deel annuleert, blijven de andere.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Bedankt. Uw sterren zijn binnen.",
   "bc_reviews": "{n} van 5 sterren. Beoordelingen: {total}",
   "bc_reviews_new": "Nog geen beoordelingen",
+  "bc_room_eg": "Loop vanaf de ingang rechtdoor naar de lift. Ga naar verdieping 2 en sla linksaf. Het is de derde deur rechts.",
+  "bc_room_way": "De weg naar uw kamer",
   "bc_s_accommodation": "Huizen en appartementen",
   "bc_s_appointment": "Afspraken",
   "bc_s_bus": "Bus en touringcar",

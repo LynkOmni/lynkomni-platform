@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Ongeza kitu",
   "bc_a_alone": "Ukighairi sehemu moja, nyingine zinabaki.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Asante. Nyota zako zimefika.",
   "bc_reviews": "Nyota {n} kati ya 5. Maoni: {total}",
   "bc_reviews_new": "Bado hakuna maoni",
+  "bc_room_eg": "Kutoka mlangoni, nenda moja kwa moja hadi kwenye lifti. Panda ghorofa ya 2 kisha ugeuke kushoto. Ni mlango wa tatu kulia.",
+  "bc_room_way": "Njia ya kwenda chumbani kwako",
   "bc_s_accommodation": "Nyumba na vyumba",
   "bc_s_appointment": "Miadi",
   "bc_s_bus": "Basi",

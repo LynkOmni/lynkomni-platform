@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Suyaq lista",
   "bo_waiting_rule": "Huk sitio qhasiyaptinqa, ñawpaq runaman kuskan pachapaq qunku.",
   "bo_waits": "Qhasi sitiota suyachkan",
+  "bo_way_eg": "Haykunamanta chiqanta ascensorkama riy. 2 pisoman wichariy, lluqiman muyuy. Paña ladupi kimsa kaq punkum.",
+  "bo_way_in": "Kay kuartoman ñan, simikunapi",
+  "bo_way_rule": "Qurpaqa haykuspanña boletonpi qhawan. Mana rikuq runapas qatinanpaq hina qillqay: patakunata, muyuykunata, pisokunata, punkukunata.",
   "bo_what": "Ima",
   "bo_who_confirms": "Pipas waqaychachiptin",
   "bo_why_ahead": "Chayqa saqisqaykimanta aswan ñawpaqmi.",

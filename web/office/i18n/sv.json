@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Väntelista",
   "bo_waiting_rule": "När en plats blir ledig erbjuds den första personen den i en halvtimme.",
   "bo_waits": "Väntar på en ledig plats",
+  "bo_way_eg": "Gå rakt fram från ingången till hissen. Åk till våning 2 och gå till vänster. Det är tredje dörren till höger.",
+  "bo_way_in": "Vägen till det här rummet, i ord",
+  "bo_way_rule": "Gästen ser den på biljetten efter incheckningen. Skriv den så att även den som inte ser kan följa den: trappsteg, svängar, våningar och dörrar.",
   "bo_what": "Vad",
   "bo_who_confirms": "När någon bokar",
   "bo_why_ahead": "Det är längre fram än du tillåter.",

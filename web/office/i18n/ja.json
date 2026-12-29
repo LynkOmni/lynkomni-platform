@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "待ちリスト",
   "bo_waiting_rule": "空きが出ると、最初の方に30分間ご案内します。",
   "bo_waits": "空き待ち",
+  "bo_way_eg": "入口からまっすぐエレベーターへ進みます。2 階で左に曲がります。右側の3つ目のドアです。",
+  "bo_way_in": "この部屋への行き方（言葉で）",
+  "bo_way_rule": "チェックイン後、ゲストのチケットに表示されます。目の見えない方でもたどれるように、段差、曲がり角、階、ドアを書いてください。",
   "bo_what": "内容",
   "bo_who_confirms": "予約が入ったとき",
   "bo_why_ahead": "許可した日数より先です。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Magdagdag",
   "bc_a_alone": "Kung kanselahin mo ang isang bahagi, mananatili ang iba.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Salamat. Natanggap na ang iyong mga bituin.",
   "bc_reviews": "{n} sa 5 bituin. Mga review: {total}",
   "bc_reviews_new": "Wala pang review",
+  "bc_room_eg": "Mula sa pasukan, dumiretso sa elevator. Pumunta sa palapag 2 at kumaliwa. Ito ang ikatlong pinto sa kanan.",
+  "bc_room_way": "Ang daan papunta sa kuwarto mo",
   "bc_s_accommodation": "Mga bahay at apartment",
   "bc_s_appointment": "Mga appointment",
   "bc_s_bus": "Bus",

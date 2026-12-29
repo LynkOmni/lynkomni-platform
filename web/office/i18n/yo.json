@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Àtòkọ ìdúró",
   "bo_waiting_rule": "Tí ààyè bá ṣí, a ó fi lọ ẹni àkọ́kọ́ fún ìdajì wákàtí.",
   "bo_waits": "Ó ń dúró de ààyè",
+  "bo_way_eg": "Láti ẹnu ọ̀nà, lọ tààrà sí ẹ̀rọ agbéniròkè. Lọ sí àjà 2 kí o sì yà sí òsì. Ìlẹ̀kùn kẹta ni ní ọ̀tún.",
+  "bo_way_in": "Ọ̀nà sí yàrá yìí, ní ọ̀rọ̀",
+  "bo_way_rule": "Àlejò máa rí i lórí tíkẹ́ẹ̀tì lẹ́yìn tó bá wọlé. Kọ ọ́ kí ẹni tí kò ríran náà lè tẹ̀lé e: àtẹ̀gùn, ìyípadà, àjà àti ìlẹ̀kùn.",
   "bo_what": "Kí ni",
   "bo_who_confirms": "Nígbà tí ẹnìkan bá fi pamọ́",
   "bo_why_ahead": "Ìyẹn jìnnà ju bí o ṣe gbà láàyè lọ.",

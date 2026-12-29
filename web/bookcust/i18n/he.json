@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "להוסיף משהו",
   "bc_a_alone": "אם מבטלים חלק אחד, האחרים נשארים.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "תודה. הכוכבים שלך התקבלו.",
   "bc_reviews": "{n} מתוך 5 כוכבים. ביקורות: {total}",
   "bc_reviews_new": "אין עדיין ביקורות",
+  "bc_room_eg": "מהכניסה לכו ישר אל המעלית. עלו לקומה 2 ופנו שמאלה. זו הדלת השלישית מימין.",
+  "bc_room_way": "הדרך לחדר שלכם",
   "bc_s_accommodation": "בתים ודירות",
   "bc_s_appointment": "תורים מתואמים",
   "bc_s_bus": "אוטובוס",

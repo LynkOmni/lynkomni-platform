@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "대기 목록",
   "bo_waiting_rule": "자리가 나면 첫 번째 사람에게 30분 동안 제안합니다.",
   "bo_waits": "빈자리 대기 중",
+  "bo_way_eg": "입구에서 곧장 엘리베이터로 가세요. 2층에서 왼쪽으로 도세요. 오른쪽 세 번째 문입니다.",
+  "bo_way_in": "이 객실로 가는 길을 말로 설명",
+  "bo_way_rule": "체크인한 뒤 손님의 티켓에 보입니다. 앞을 보지 못하는 분도 따라갈 수 있게 계단, 방향, 층, 문을 적어 주세요.",
   "bo_what": "내용",
   "bo_who_confirms": "누군가 예약하면",
   "bo_why_ahead": "허용한 것보다 더 먼 날짜입니다.",

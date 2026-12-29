@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Listă de așteptare",
   "bo_waiting_rule": "Când se eliberează un loc, i se oferă primei persoane timp de o jumătate de oră.",
   "bo_waits": "Așteaptă un loc liber",
+  "bo_way_eg": "De la intrare, mergeți drept până la lift. Urcați la etajul 2 și faceți stânga. Este a treia ușă pe dreapta.",
+  "bo_way_in": "Drumul spre această cameră, în cuvinte",
+  "bo_way_rule": "Oaspetele îl vede pe bilet după check-in. Scrieți-l astfel încât să îl poată urma și cineva care nu vede: trepte, viraje, etaje și uși.",
   "bo_what": "Ce",
   "bo_who_confirms": "Când cineva rezervă",
   "bo_why_ahead": "Este mai din timp decât permiteți.",

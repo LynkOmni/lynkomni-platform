@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Add something",
   "bc_a_alone": "If you cancel one part, the others stay.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Thank you. Your stars are in.",
   "bc_reviews": "{n} of 5 stars. Reviews: {total}",
   "bc_reviews_new": "No reviews yet",
+  "bc_room_eg": "From the entrance, go straight to the lift. Go to floor 2 and turn left. It is the third door on the right.",
+  "bc_room_way": "The way to your room",
   "bc_s_accommodation": "Homes and Apartments",
   "bc_s_appointment": "Appointments",
   "bc_s_bus": "Bus and Coach",

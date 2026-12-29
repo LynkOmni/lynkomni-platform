@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "ほかのものを追加",
   "bc_a_alone": "1つを取り消しても、ほかは残ります。",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "ありがとうございます。星を受け取りました。",
   "bc_reviews": "5つ星中{n}。レビュー：{total}",
   "bc_reviews_new": "まだレビューはありません",
+  "bc_room_eg": "入口からまっすぐエレベーターへ進みます。2 階で左に曲がります。右側の3つ目のドアです。",
+  "bc_room_way": "お部屋への行き方",
   "bc_s_accommodation": "家とアパート",
   "bc_s_appointment": "予約受付",
   "bc_s_bus": "バス",

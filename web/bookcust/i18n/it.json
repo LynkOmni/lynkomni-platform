@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Aggiungi qualcosa",
   "bc_a_alone": "Se annulla una parte, le altre restano.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Grazie. Le tue stelle sono arrivate.",
   "bc_reviews": "{n} stelle su 5. Recensioni: {total}",
   "bc_reviews_new": "Ancora nessuna recensione",
+  "bc_room_eg": "Dall’ingresso vada dritto fino all’ascensore. Salga al piano 2 e giri a sinistra. È la terza porta a destra.",
+  "bc_room_way": "La strada per la sua camera",
   "bc_s_accommodation": "Case e appartamenti",
   "bc_s_appointment": "Appuntamenti",
   "bc_s_bus": "Autobus e pullman",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Senarai menunggu",
   "bo_waiting_rule": "Apabila ada tempat kosong, orang pertama ditawarkan selama setengah jam.",
   "bo_waits": "Menunggu tempat kosong",
+  "bo_way_eg": "Dari pintu masuk, jalan terus ke lif. Naik ke tingkat 2 dan belok kiri. Bilik anda pintu ketiga di sebelah kanan.",
+  "bo_way_in": "Jalan ke bilik ini, dalam perkataan",
+  "bo_way_rule": "Tetamu melihatnya pada tiket selepas daftar masuk. Tulis supaya orang yang tidak dapat melihat juga boleh mengikutinya: anak tangga, belokan, tingkat dan pintu.",
   "bo_what": "Apa",
   "bo_who_confirms": "Apabila seseorang menempah",
   "bo_why_ahead": "Itu lebih awal daripada yang anda benarkan.",

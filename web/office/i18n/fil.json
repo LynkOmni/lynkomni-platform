@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Listahan ng naghihintay",
   "bo_waiting_rule": "Kapag may nabakante, kalahating oras itong iaalok sa una sa listahan.",
   "bo_waits": "Naghihintay ng bakante",
+  "bo_way_eg": "Mula sa pasukan, dumiretso sa elevator. Pumunta sa palapag 2 at kumaliwa. Ito ang ikatlong pinto sa kanan.",
+  "bo_way_in": "Ang daan papunta sa kuwartong ito, sa salita",
+  "bo_way_rule": "Makikita ito ng bisita sa tiket pagkatapos mag-check in. Isulat ito para masundan din ng taong hindi nakakakita: mga baitang, liko, palapag at pinto.",
   "bo_what": "Ano",
   "bo_who_confirms": "Kapag may nag-book",
   "bo_why_ahead": "Mas maaga iyan kaysa pinapayagan mo.",

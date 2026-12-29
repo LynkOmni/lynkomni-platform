@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Danh sách chờ",
   "bo_waiting_rule": "Khi có chỗ trống, người đầu tiên được mời giữ trong nửa giờ.",
   "bo_waits": "Đang chờ chỗ trống",
+  "bo_way_eg": "Từ lối vào, đi thẳng đến thang máy. Lên tầng 2 rồi rẽ trái. Đó là cửa thứ ba bên phải.",
+  "bo_way_in": "Đường đến phòng này, bằng lời",
+  "bo_way_rule": "Khách thấy trên vé sau khi nhận phòng. Hãy viết để người không nhìn thấy cũng đi theo được: bậc thềm, chỗ rẽ, tầng và cửa.",
   "bo_what": "Việc gì",
   "bo_who_confirms": "Khi có người đặt",
   "bo_why_ahead": "Xa hơn mức bạn cho phép.",

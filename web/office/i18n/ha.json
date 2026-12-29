@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Jerin jira",
   "bo_waiting_rule": "Idan wuri ya samu, ana miƙa wa mutum na farko na rabin awa.",
   "bo_waits": "Yana jiran wuri",
+  "bo_way_eg": "Daga ƙofar shiga, ka tafi kai tsaye zuwa lif. Ka hau bene na 2 ka juya hagu. Ita ce ƙofa ta uku a dama.",
+  "bo_way_in": "Hanyar zuwa wannan ɗaki, a kalmomi",
+  "bo_way_rule": "Baƙo yana ganinta a kan tikiti bayan ya shiga. Rubuta ta yadda wanda ba ya gani ma zai iya bi: matakala, juyawa, benaye da ƙofofi.",
   "bo_what": "Me",
   "bo_who_confirms": "Idan wani ya ajiye",
   "bo_why_ahead": "Wannan ya fi abin da ka yarda da shi nisa.",

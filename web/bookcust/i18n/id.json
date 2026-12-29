@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Tambahkan sesuatu",
   "bc_a_alone": "Jika satu bagian dibatalkan, yang lain tetap ada.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Terima kasih. Bintang Anda sudah diterima.",
   "bc_reviews": "{n} dari 5 bintang. Ulasan: {total}",
   "bc_reviews_new": "Belum ada ulasan",
+  "bc_room_eg": "Dari pintu masuk, jalan lurus ke lift. Naik ke lantai 2 dan belok kiri. Kamar Anda pintu ketiga di kanan.",
+  "bc_room_way": "Jalan ke kamar Anda",
   "bc_s_accommodation": "Rumah dan apartemen",
   "bc_s_appointment": "Janji temu",
   "bc_s_bus": "Bus",

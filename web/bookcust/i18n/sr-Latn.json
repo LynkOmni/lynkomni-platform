@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Dodaj nešto",
   "bc_a_alone": "Ako otkažete jedan deo, ostali ostaju.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Hvala. Vaše zvezdice su stigle.",
   "bc_reviews": "{n} od 5 zvezdica. Recenzije: {total}",
   "bc_reviews_new": "Još nema recenzija",
+  "bc_room_eg": "Od ulaza idite pravo do lifta. Popnite se na sprat 2 i skrenite levo. To su treća vrata sa desne strane.",
+  "bc_room_way": "Put do vaše sobe",
   "bc_s_accommodation": "Kuće i apartmani",
   "bc_s_appointment": "Termini",
   "bc_s_bus": "Autobus",

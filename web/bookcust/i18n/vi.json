@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Thêm dịch vụ",
   "bc_a_alone": "Nếu bạn hủy một phần, các phần khác vẫn giữ.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Cảm ơn bạn. Số sao của bạn đã được nhận.",
   "bc_reviews": "{n} trên 5 sao. Đánh giá: {total}",
   "bc_reviews_new": "Chưa có đánh giá",
+  "bc_room_eg": "Từ lối vào, đi thẳng đến thang máy. Lên tầng 2 rồi rẽ trái. Đó là cửa thứ ba bên phải.",
+  "bc_room_way": "Đường đến phòng của bạn",
   "bc_s_accommodation": "Nhà và căn hộ",
   "bc_s_appointment": "Lịch hẹn",
   "bc_s_bus": "Xe buýt và xe khách",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "다른 것 추가",
   "bc_a_alone": "한 부분을 취소해도 나머지는 그대로입니다.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "감사합니다. 별점이 접수되었습니다.",
   "bc_reviews": "별 5개 중 {n}개. 후기: {total}",
   "bc_reviews_new": "아직 후기가 없습니다",
+  "bc_room_eg": "입구에서 곧장 엘리베이터로 가세요. 2층에서 왼쪽으로 도세요. 오른쪽 세 번째 문입니다.",
+  "bc_room_way": "객실로 가는 길",
   "bc_s_accommodation": "집과 아파트",
   "bc_s_appointment": "예약",
   "bc_s_bus": "버스",

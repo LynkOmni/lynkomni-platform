@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Lista čekanja",
   "bo_waiting_rule": "Kad se mjesto oslobodi, prvoj osobi se nudi pola sata.",
   "bo_waits": "Čeka slobodno mjesto",
+  "bo_way_eg": "Od ulaza idite pravo do lifta. Popnite se na sprat 2 i skrenite lijevo. To su treća vrata s desne strane.",
+  "bo_way_in": "Put do ove sobe, riječima",
+  "bo_way_rule": "Gost ga vidi na karti nakon prijave. Napišite ga tako da ga može pratiti i neko ko ne vidi: stepenice, skretanja, spratovi i vrata.",
   "bo_what": "Šta",
   "bo_who_confirms": "Kad neko rezerviše",
   "bo_why_ahead": "To je dalje unaprijed nego što dozvoljavate.",

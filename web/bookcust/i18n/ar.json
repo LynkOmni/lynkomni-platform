@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "أضف شيئًا",
   "bc_a_alone": "إذا ألغيت جزءًا تبقى الأجزاء الأخرى.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "شكرًا لك. وصلت نجومك.",
   "bc_reviews": "{n} من 5 نجوم. التقييمات: {total}",
   "bc_reviews_new": "لا تقييمات بعد",
+  "bc_room_eg": "من المدخل، اتجه مباشرة إلى المصعد. اصعد إلى الطابق 2 وانعطف يسارًا. إنه الباب الثالث على اليمين.",
+  "bc_room_way": "الطريق إلى غرفتك",
   "bc_s_accommodation": "المنازل والشقق",
   "bc_s_appointment": "المواعيد",
   "bc_s_bus": "الحافلات",

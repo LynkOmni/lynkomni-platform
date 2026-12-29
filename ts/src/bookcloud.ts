@@ -24,7 +24,9 @@ export interface BdPart { who: string; amount: number; paid: boolean }
 /** Something the business wrote down about a stay, that its guest answers: a damage, or an outage at the place. */
 export interface BdAsk { kind: "damage" | "outage"; id: string; booking: string; amount: number; state: string; taken?: number; here?: boolean; before?: number; after?: number }
 export class BookCloud {
-  private keeps = new Map<string, BdKeep>(); private asked_keep = new Map<string, number>();
+  private keeps = new Map<string, BdKeep>(); private rooms = new Map<string, { name: string; way: string }[]>();
+  /** The rooms of a stay and the way to each, once the guest has checked in. */ roomsOf(booking: string): { name: string; way: string }[] { return this.rooms.get(booking) ?? []; }
+  private asked_keep = new Map<string, number>();
   keepOf(booking: string): BdKeep | undefined { return this.keeps.get(booking); }
   /** What a stay in this service asks the guest to set aside; 0 for nothing. */ keepFor(service: string): number { return this.asked_keep.get(service) ?? 0; }
   async deposit(booking: string): Promise<{ code: string; amount: number } | null> { const r = await this.step(this.at.get(booking) ?? "", "deposit_ask", { booking }); return r ? { code: r["hold"] as string, amount: r["amount"] as number } : null; }
@@ -44,7 +46,7 @@ export class BookCloud {
   }
   /** What a business has and what is taken now, with the person's own bookings there. False when it could not be asked: what was shown before stays. */
   async open(m: string): Promise<boolean> {
-    const [x, mine] = await Promise.all([this.ask(m, "look", {}, true), this.ask(m, "mine", {}, true)]); if (!x || !mine) return false; const L = x as unknown as BdLook, p = (id: string): string => `${m}.${id}`, own = mine["bookings"] as (Bk & { shared?: BdPart[]; reviewed?: boolean; deposit?: BdKeep })[]; for (const b of own) if (b.deposit) this.keeps.set(b.id, b.deposit); else this.keeps.delete(b.id); for (const s of L.services) this.asked_keep.set(p(s.id), L.more?.deposits?.[s.id] ?? 0); this.passes.set(m, (mine["passes"] ?? []) as never); this.questions.set(m, (mine["asks"] ?? []) as BdAsk[]);
+    const [x, mine] = await Promise.all([this.ask(m, "look", {}, true), this.ask(m, "mine", {}, true)]); if (!x || !mine) return false; const L = x as unknown as BdLook, p = (id: string): string => `${m}.${id}`, own = mine["bookings"] as (Bk & { shared?: BdPart[]; reviewed?: boolean; deposit?: BdKeep; rooms?: { name: string; way: string }[] })[]; for (const b of own) this.rooms.set(b.id, b.rooms ?? []); for (const b of own) if (b.deposit) this.keeps.set(b.id, b.deposit); else this.keeps.delete(b.id); for (const s of L.services) this.asked_keep.set(p(s.id), L.more?.deposits?.[s.id] ?? 0); this.passes.set(m, (mine["passes"] ?? []) as never); this.questions.set(m, (mine["asks"] ?? []) as BdAsk[]);
     const others = L.sessions.filter((s) => s.taken).map((s): Bk => ({ id: p(`t-${s.id}`), service: p(s.service), units: [], session: p(s.id), seats: s.gone, from: s.from, to: s.to, guests: s.taken, customer: "", source: "own_link", quote: { lines: [], total: 0, currency: "", deposit: 0, late_fee: 0, no_show_fee: 0, rule: "flexible", free_until: null, start: s.from }, state: "confirmed", until: null, made: 0, digest: null, paid: [], back: [], owed_back: 0, cash: false, asked: null, coming: false, fee: 0, first: false, log: [], dispute: null, clash: null, ask: { guests: s.taken }, pass: null }));
     this.book.mirror(`${m}.`, {
       places: L.places.map((x) => ({ ...x, id: p(x.id) })), units: L.units.map((u) => ({ ...u, id: p(u.id), place: p(u.place) })), sessions: L.sessions.map((s) => ({ id: p(s.id), service: p(s.service), from: s.from, to: s.to, room: s.room, seats: s.seats, stopped: s.stopped })),

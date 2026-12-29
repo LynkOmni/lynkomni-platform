@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Liste d'attente",
   "bo_waiting_rule": "Quand une place se libère, elle est proposée à la première personne pendant une demi-heure.",
   "bo_waits": "En attente d'une place libre",
+  "bo_way_eg": "Depuis l’entrée, allez tout droit jusqu’à l’ascenseur. Montez à l’étage 2 et tournez à gauche. C’est la troisième porte à droite.",
+  "bo_way_in": "Le chemin vers cette chambre, en mots",
+  "bo_way_rule": "Le client le voit sur le billet après son arrivée. Écrivez-le pour qu’une personne qui ne voit pas puisse aussi le suivre : marches, virages, étages et portes.",
   "bo_what": "Quoi",
   "bo_who_confirms": "Quand quelqu'un réserve",
   "bo_why_ahead": "C'est plus loin à l'avance que ce que vous permettez.",

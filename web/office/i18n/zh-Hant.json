@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "候補名單",
   "bo_waiting_rule": "有空位時，先向第一位保留半小時。",
   "bo_waits": "正在等待空位",
+  "bo_way_eg": "從入口直走到電梯。上到 2 樓後左轉。右側第三扇門就是。",
+  "bo_way_in": "用文字說明前往此房間的路",
+  "bo_way_rule": "客人辦理入住後會在票上看到。請寫得讓看不見的人也能照著走：台階、轉彎、樓層和門。",
   "bo_what": "內容",
   "bo_who_confirms": "有人預訂時",
   "bo_why_ahead": "這超出了您允許的提前天數。",

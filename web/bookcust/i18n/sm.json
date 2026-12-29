@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Faʻafetai. Ua maua au fetu.",
   "bc_reviews": "{n} mai fetu e 5. Manatu: {total}",
   "bc_reviews_new": "E leʻi iai ni manatu",
+  "bc_room_eg": "Mai le faitotoʻa ulufale, savali saʻo i le siʻi. Alu i le fogafale 2 ma liliu i le agavale. O le faitotoʻa lona tolu i le itu taumatau.",
+  "bc_room_way": "O le ala i lou potu",
   "bc_s_accommodation": "Fale ma fale mautotogi",
   "bc_s_appointment": "Taimi ua tusia",
   "bc_s_bus": "Pasi",

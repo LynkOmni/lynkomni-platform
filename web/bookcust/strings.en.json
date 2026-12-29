@@ -979,5 +979,7 @@
  "bc_k_freed": "Your deposit of {amount} is free again.",
  "bc_k_taken": "{amount} was taken from your deposit. The rest is free again.",
  "bc_k_refused": "Your bank said no to the deposit. Please try again or use another card.",
- "bc_k_soon": "A deposit on your card is coming to your country soon. Ask the business how to leave it."
+ "bc_k_soon": "A deposit on your card is coming to your country soon. Ask the business how to leave it.",
+ "bc_room_way": "The way to your room",
+ "bc_room_eg": "From the entrance, go straight to the lift. Go to floor 2 and turn left. It is the third door on the right."
 }

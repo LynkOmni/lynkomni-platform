@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "添加其他",
   "bc_a_alone": "取消其中一项，其他的仍然保留。",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "谢谢，您的星级已收到。",
   "bc_reviews": "5 星中的 {n} 星。评价：{total}",
   "bc_reviews_new": "还没有评价",
+  "bc_room_eg": "从入口直走到电梯。上到 2 楼后左转。右侧第三扇门就是。",
+  "bc_room_way": "前往您房间的路",
   "bc_s_accommodation": "房屋和公寓",
   "bc_s_appointment": "预约",
   "bc_s_bus": "公交和长途客车",

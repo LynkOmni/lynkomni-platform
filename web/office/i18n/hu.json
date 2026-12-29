@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Várólista",
   "bo_waiting_rule": "Ha felszabadul egy hely, fél órára felajánljuk az első személynek.",
   "bo_waits": "Szabad helyre vár",
+  "bo_way_eg": "A bejárattól menjen egyenesen a lifthez. Menjen a 2-es emeletre, és forduljon balra. Jobbra a harmadik ajtó az.",
+  "bo_way_in": "Út ehhez a szobához, szavakkal",
+  "bo_way_rule": "A vendég bejelentkezés után látja a jegyen. Úgy írja le, hogy az is követni tudja, aki nem lát: lépcsők, fordulók, emeletek és ajtók.",
   "bo_what": "Mi",
   "bo_who_confirms": "Amikor valaki foglal",
   "bo_why_ahead": "Ez korábbi, mint amennyit Ön enged.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Fi nǹkan kún un",
   "bc_a_alone": "Tí o bá fagi lé apá kan, àwọn yòókù yóò wà.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "A dúpẹ́. Àwọn ìràwọ̀ rẹ ti dé.",
   "bc_reviews": "Ìràwọ̀ {n} nínú 5. Àgbéyẹ̀wò: {total}",
   "bc_reviews_new": "Kò tíì sí àgbéyẹ̀wò",
+  "bc_room_eg": "Láti ẹnu ọ̀nà, lọ tààrà sí ẹ̀rọ agbéniròkè. Lọ sí àjà 2 kí o sì yà sí òsì. Ìlẹ̀kùn kẹta ni ní ọ̀tún.",
+  "bc_room_way": "Ọ̀nà sí yàrá rẹ",
   "bc_s_accommodation": "Àwọn ilé àti yàrá",
   "bc_s_appointment": "Ìpàdé tí a ṣètò",
   "bc_s_bus": "Bọ́ọ̀sì",

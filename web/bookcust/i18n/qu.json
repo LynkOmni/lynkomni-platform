@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Imatapas yapay",
   "bc_a_alone": "Huk rakita sayachiptiyki, hukkunaqa qhipakun.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Añay. Quyllurniykikuna chayamunña.",
   "bc_reviews": "{n} quyllur 5-manta. Rimaykuna: {total}",
   "bc_reviews_new": "Manaraqmi rimaykuna kanchu",
+  "bc_room_eg": "Haykunamanta chiqanta ascensorkama riy. 2 pisoman wichariy, lluqiman muyuy. Paña ladupi kimsa kaq punkum.",
+  "bc_room_way": "Kuartuykiman ñan",
   "bc_s_accommodation": "Wasikuna, departamentokuna",
   "bc_s_appointment": "Citakuna",
   "bc_s_bus": "Omnibus",

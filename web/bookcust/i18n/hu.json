@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Adjon hozzá valamit",
   "bc_a_alone": "Ha egy részt lemond, a többi megmarad.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Köszönjük. A csillagai megérkeztek.",
   "bc_reviews": "{n} csillag az 5-ből. Értékelések: {total}",
   "bc_reviews_new": "Még nincs értékelés",
+  "bc_room_eg": "A bejárattól menjen egyenesen a lifthez. Menjen a 2-es emeletre, és forduljon balra. Jobbra a harmadik ajtó az.",
+  "bc_room_way": "Út a szobájához",
   "bc_s_accommodation": "Házak és lakások",
   "bc_s_appointment": "Időpontok",
   "bc_s_bus": "Busz és távolsági busz",

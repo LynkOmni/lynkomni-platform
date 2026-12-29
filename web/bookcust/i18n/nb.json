@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Legg til noe",
   "bc_a_alone": "Hvis du avbestiller én del, blir de andre stående.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Takk. Stjernene dine er mottatt.",
   "bc_reviews": "{n} av 5 stjerner. Vurderinger: {total}",
   "bc_reviews_new": "Ingen vurderinger ennå",
+  "bc_room_eg": "Gå rett frem fra inngangen til heisen. Ta den til etasje 2 og gå til venstre. Det er den tredje døren til høyre.",
+  "bc_room_way": "Veien til rommet ditt",
   "bc_s_accommodation": "Hus og leiligheter",
   "bc_s_appointment": "Avtaler",
   "bc_s_bus": "Buss",

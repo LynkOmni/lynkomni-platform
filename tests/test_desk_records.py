@@ -98,6 +98,11 @@ class Records(Base):
         [self.assertTrue(V.doubt(self.m, "+250788000001", "2026-12", self.t)["ok"]) for _ in "ab"]; self.assertFalse(V.doubt(self.m, "+250788000001", "2020-01", self.t)["ok"]); q = self.r.all(self.m, "homes", "doubts"); self.assertEqual(len(q), 1); (k, d), = q.items(); v = self.r.t.get(f"{self.m}|homes|doubts|{k}")["v"]
         self.assertEqual(self.why("dee", "doubts", k, {**d, "state": "settled", "by": "max"}, v, app="homes"), "not_allowed", "only in one's own name"); self.good("dee", "doubts", k, {**d, "state": "settled", "by": "dee"}, v, app="homes")
 
+    def test_only_who_checked_in_hears_the_way_to_the_room(self):
+        b = self.booked(); self.assertEqual(self.do("dee", "room_way", unit=self.rooms[0], way="x")["why"], "not_allowed"); self.assertEqual(self.do("max", "room_way", unit="nope", way="x")["why"], "not_allowed"); [self.ok("max", "room_way", unit=u, way=f"  Lift,   floor 2, door {i} ") for i, u in enumerate(self.rooms)]
+        mine = lambda: next(x for x in self.ok("cu1", "mine")["bookings"] if x["id"] == b); self.assertEqual(mine()["rooms"], []); self.assertNotIn("floor 2", json.dumps(self.ok("cu9", "look"))); at = self.rooms.index(mine()["units"][0])
+        self.t = mine()["from"]; self.ok("cu1", "self_in", booking=b); self.assertEqual(mine()["rooms"], [{"name": f"R{at}", "way": f"Lift, floor 2, door {at}"}]); self.ok("max", "room_way", unit=self.rooms[at], way=" "); self.assertEqual(mine()["rooms"][0]["way"], "")
+
     def test_who_cleans_sees_the_rooms_and_never_a_bill(self):
         b = self.booked(); self.good("dee", "items", "k1", self.item("k1", b)); self.good("dee", "rooms", self.rooms[0], {"unit": self.rooms[0], "state": "dirty", "by": "dee", "t": 1})
         self.assertEqual([r["c"] for r in self.r.call("cleo", self.m, "read", {"app": "hotel"}, self.t)["rows"]], ["rooms"]); self.assertEqual(self.why("cleo", "items", "k2", self.item("k2", b)), "not_allowed")

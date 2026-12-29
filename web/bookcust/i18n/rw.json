@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Ongeraho ikindi",
   "bc_a_alone": "Nuhagarika igice kimwe, ibindi bigumaho.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Murakoze. Inyenyeri zanyu zageze.",
   "bc_reviews": "Inyenyeri {n} kuri 5. Ibitekerezo: {total}",
   "bc_reviews_new": "Nta bitekerezo birahari",
+  "bc_room_eg": "Uvuye ku muryango winjira, komeza imbere ugere kuri asanseri. Jya mu igorofa rya 2 ukate ibumoso. Ni umuryango wa gatatu iburyo.",
+  "bc_room_way": "Inzira ijya mu cyumba cyawe",
   "bc_s_accommodation": "Inzu n’amacumbi",
   "bc_s_appointment": "Gahunda zo kubonana",
   "bc_s_bus": "Bisi",

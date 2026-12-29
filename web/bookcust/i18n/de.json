@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Etwas hinzufügen",
   "bc_a_alone": "Wenn Sie einen Teil stornieren, bleiben die anderen.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Danke. Ihre Sterne sind angekommen.",
   "bc_reviews": "{n} von 5 Sternen. Bewertungen: {total}",
   "bc_reviews_new": "Noch keine Bewertungen",
+  "bc_room_eg": "Vom Eingang geradeaus zum Aufzug. In Etage 2 nach links gehen. Es ist die dritte Tür rechts.",
+  "bc_room_way": "Der Weg zu Ihrem Zimmer",
   "bc_s_accommodation": "Häuser und Wohnungen",
   "bc_s_appointment": "Termine",
   "bc_s_bus": "Bus und Reisebus",

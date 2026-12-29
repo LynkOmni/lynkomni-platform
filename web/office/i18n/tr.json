@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Bekleme listesi",
   "bo_waiting_rule": "Bir yer boşalınca ilk kişiye yarım saat boyunca sunulur.",
   "bo_waits": "Boş yer bekliyor",
+  "bo_way_eg": "Girişten düz asansöre gidin. Kat 2’ye çıkın ve sola dönün. Sağdaki üçüncü kapı.",
+  "bo_way_in": "Bu odaya giden yol, sözle",
+  "bo_way_rule": "Misafir bunu giriş yaptıktan sonra biletinde görür. Görmeyen birinin de izleyebileceği gibi yazın: basamaklar, dönüşler, katlar ve kapılar.",
   "bo_what": "Ne",
   "bo_who_confirms": "Biri ayırttığında",
   "bo_why_ahead": "Bu, izin verdiğinizden daha ileride.",

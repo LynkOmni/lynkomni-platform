@@ -134,7 +134,7 @@ for (const e of EMULATORS) {
   // in the navigation part, and the shared menu part), ahead of the drop-downs and names that use them.
   const menu = ["ts/src/collation.generated.js", "ts/src/navigation.js", "ts/src/navigation.generated.js", "ts/src/menuorder.js"];
   for (const m of menu) { const k = e.modules.indexOf(m); if (k >= 0) e.modules.splice(k, 1); }
-  const add = ["ts/src/errorbox.js", ...fields, ...menu, "ts/src/chooser.js", "ts/src/devicenote.js", "ts/src/names.generated.js", "ts/src/names.js", ...(NAME_INFO.includes(e.id) ? ["ts/src/nameinfo.js"] : [])];
+  const add = ["ts/src/errorbox.js", ...fields, ...menu, "ts/src/chooser.js", "ts/src/focusback.js", "ts/src/devicenote.js", "ts/src/names.generated.js", "ts/src/names.js", ...(NAME_INFO.includes(e.id) ? ["ts/src/nameinfo.js"] : [])];
   e.modules.splice(at < 0 ? e.modules.length - 1 : at, 0, ...add);
   // EXTERNAL LINKS (owner 2026-12-08): a page that draws links leaving LynkOmni carries the one outside-link part, its QR and the
   // hosts inside LynkOmni (before the footer, which takes the part's link drawer)

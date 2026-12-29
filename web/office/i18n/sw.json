@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Orodha ya kusubiri",
   "bo_waiting_rule": "Nafasi ikipatikana, mtu wa kwanza hupewa nusu saa kuichukua.",
   "bo_waits": "Inasubiri nafasi iliyo wazi",
+  "bo_way_eg": "Kutoka mlangoni, nenda moja kwa moja hadi kwenye lifti. Panda ghorofa ya 2 kisha ugeuke kushoto. Ni mlango wa tatu kulia.",
+  "bo_way_in": "Njia ya kwenda chumba hiki, kwa maneno",
+  "bo_way_rule": "Mgeni anaiona kwenye tiketi baada ya kuingia. Iandike ili hata mtu asiyeona aweze kuifuata: ngazi, kona, ghorofa na milango.",
   "bo_what": "Nini",
   "bo_who_confirms": "Mtu anapoweka nafasi",
   "bo_why_ahead": "Hiyo ni mapema kuliko unavyoruhusu.",

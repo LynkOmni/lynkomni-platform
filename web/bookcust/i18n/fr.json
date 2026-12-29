@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Ajouter quelque chose",
   "bc_a_alone": "Si vous annulez une partie, les autres restent.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Merci. Vos étoiles sont bien arrivées.",
   "bc_reviews": "{n} étoiles sur 5. Avis : {total}",
   "bc_reviews_new": "Pas encore d’avis",
+  "bc_room_eg": "Depuis l’entrée, allez tout droit jusqu’à l’ascenseur. Montez à l’étage 2 et tournez à gauche. C’est la troisième porte à droite.",
+  "bc_room_way": "Le chemin vers votre chambre",
   "bc_s_accommodation": "Maisons et appartements",
   "bc_s_appointment": "Rendez-vous",
   "bc_s_bus": "Bus et car",

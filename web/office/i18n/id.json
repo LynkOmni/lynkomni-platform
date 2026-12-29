@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Daftar tunggu",
   "bo_waiting_rule": "Saat ada tempat kosong, orang pertama ditawari selama setengah jam.",
   "bo_waits": "Menunggu tempat kosong",
+  "bo_way_eg": "Dari pintu masuk, jalan lurus ke lift. Naik ke lantai 2 dan belok kiri. Kamar Anda pintu ketiga di kanan.",
+  "bo_way_in": "Jalan ke kamar ini, ditulis lengkap",
+  "bo_way_rule": "Tamu melihatnya di tiket setelah check-in. Tulislah agar orang yang tidak bisa melihat pun dapat mengikutinya: anak tangga, belokan, lantai, dan pintu.",
   "bo_what": "Apa",
   "bo_who_confirms": "Saat ada yang memesan",
   "bo_why_ahead": "Itu lebih jauh dari yang Anda izinkan.",

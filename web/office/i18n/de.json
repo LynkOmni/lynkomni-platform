@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Warteliste",
   "bo_waiting_rule": "Wird ein Platz frei, wird er der ersten Person eine halbe Stunde lang angeboten.",
   "bo_waits": "Wartet auf einen freien Platz",
+  "bo_way_eg": "Vom Eingang geradeaus zum Aufzug. In Etage 2 nach links gehen. Es ist die dritte Tür rechts.",
+  "bo_way_in": "Der Weg zu diesem Zimmer in Worten",
+  "bo_way_rule": "Der Gast sieht ihn nach dem Einchecken auf dem Ticket. Schreiben Sie ihn so, dass ihm auch ein blinder Mensch folgen kann: Stufen, Abbiegungen, Etagen und Türen.",
   "bo_what": "Was",
   "bo_who_confirms": "Wenn jemand bucht",
   "bo_why_ahead": "Das ist weiter im Voraus, als Sie erlauben.",

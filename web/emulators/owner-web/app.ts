@@ -224,13 +224,13 @@ function sharing(): string {
   return `<h1>${esc(t("data_sharing"))}</h1><p class="note">${esc(t("data_sharing_body"))}</p><ul class="rows">${sup.map(([id, w]) => `<li><span>${esc(t(w))}</span>${S.sharing.has(id) ? `${chip("confirmed")}<button class="secondary" data-act="unshare:${id}">${esc(t("stop_sharing"))}</button>` : `<button class="primary" data-act="share:${id}">${esc(t("share"))}</button>`}</li>`).join("")}</ul><p>${esc(t("sharing_with", { n: S.sharing.size }))}</p>`;
 }
 // ---- the control tower (TRACKING UPDATE 72.4, section 4 row 72.9): sample items run through the real engine (ts/src/tracking.ts) ----
-const ME = "m-sample", MIN = 60, T_NOW = Math.floor(now / 1000);
+const MINE_ID = "m-sample", MIN = 60, T_NOW = Math.floor(now / 1000);
 const TRK = new Tracking(REGISTER);
 const TRK_NAMES: Record<string, string> = {};
 const TRK_PRACTICE = new Set<string>();
 function trkSample(): void {
   const at = (minAgo: number): number => T_NOW - minAgo * MIN;
-  const e = (type: string, minAgo: number, id: string, payload: Record<string, unknown>): void => { TRK.apply({ type, payload, at: at(minAgo), id: `${id}-${type}` }, ME); };
+  const e = (type: string, minAgo: number, id: string, payload: Record<string, unknown>): void => { TRK.apply({ type, payload, at: at(minAgo), id: `${id}-${type}` }, MINE_ID); };
   // three deliveries: on time, late, and one where the rider marked delivered after the partner had reported a failure (two endings clash)
   e("DeliveryRequested", 6, "d1", { delivery_id: "d1", order_id: "o9", own_rider: true, price: 0, currency: C.pack().currency });
   e("DeliveryRequested", 90, "d2", { delivery_id: "d2", order_id: "o8", own_rider: true, price: 0, currency: C.pack().currency }); e("DeliveryPickedUp", 85, "d2", { delivery_id: "d2" });
@@ -261,20 +261,20 @@ function tlkAct(a: string): boolean {
   return true;
 }
 function tracking(): string {
-  const o = towerLook(), active = TRK.active(ME, T_NOW);
+  const o = towerLook(), active = TRK.active(MINE_ID, T_NOW);
   const items = active.map((v) => ({ kind: v.kind, record: v.record ?? "" })).filter((x) => x.record);
   const kind = TS.item.split("|")[0] ?? "delivery";
   const steps = Object.keys(REGISTER.kinds.find((k) => k.id === kind)?.scan ?? {});
   if (!steps.includes(TS.step)) TS.step = steps[0] ?? "";
-  return `<h1>${esc(t("trk_tower"))}</h1>${exceptionsHtml(TRK.exceptions(ME, T_NOW), o)}${trackRequestsHtml(TK.rows, deskLook())}${towerHtml(TRK.tower(ME, T_NOW), o, TRK_PRACTICE)}
+  return `<h1>${esc(t("trk_tower"))}</h1>${exceptionsHtml(TRK.exceptions(MINE_ID, T_NOW), o)}${trackRequestsHtml(TK.rows, deskLook())}${towerHtml(TRK.tower(MINE_ID, T_NOW), o, TRK_PRACTICE)}
     ${scanHtml(items, steps, o, TS)}${extraStepsHtml("order", TS.extra, REGISTER.engine?.extra_steps_max ?? 5, o, TS.draft)}${trackTakeHtml(TK.take, deskLook())}`;
 }
 function trkAct(a: string): boolean {
   if (!a.startsWith("trk:")) return false;
   const [, k = "", v = ""] = a.split(":");
   if (k === "scan") { const [kind = "", rec = ""] = TS.item.split("|"); TS.result = TRK.scan(kind, rec, TS.step, TS.proof || null); if (TS.result.ok && TS.result.event) LOG.emit(TS.result.event, { [REGISTER.kinds.find((x) => x.id === kind)?.key ?? "id"]: rec, ...(TS.proof ? { proof: TS.proof } : {}) }, "device"); }
-  if (k === "add" && TS.draft.trim()) { const id = `own_${TS.extra.length + 1}`; TS.extra = [...TS.extra, { id, label: TS.draft.trim() }]; TRK.setExtraSteps(ME, "order", TS.extra); TS.draft = ""; }
-  if (k === "drop") { TS.extra = TS.extra.filter((x) => x.id !== v); TRK.setExtraSteps(ME, "order", TS.extra); }
+  if (k === "add" && TS.draft.trim()) { const id = `own_${TS.extra.length + 1}`; TS.extra = [...TS.extra, { id, label: TS.draft.trim() }]; TRK.setExtraSteps(MINE_ID, "order", TS.extra); TS.draft = ""; }
+  if (k === "drop") { TS.extra = TS.extra.filter((x) => x.id !== v); TRK.setExtraSteps(MINE_ID, "order", TS.extra); }
   if (k === "pick") { TS.step = v; TS.result = null; setTimeout(() => document.getElementById("trkStep")?.focus(), 0); }   // a fix: mark the earlier step first
   return true;
 }

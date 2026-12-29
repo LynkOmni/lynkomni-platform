@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "a6e0482dba1152272e47dfcc6e2386a5e67148b93d64a9da8624c96db7b8df65",
+ "source_sha256": "ac1564def31e51ce423c32cd2adb91fec83f86a0f806a7d508514d6a06bf0b5d",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -1629,6 +1629,9 @@
   "bo_waiting_list": "Wachtlijst",
   "bo_waiting_rule": "Komt er een plek vrij, dan krijgt de eerste persoon hem een half uur aangeboden.",
   "bo_waits": "Wacht op een vrije plek",
+  "bo_way_eg": "Loop vanaf de ingang rechtdoor naar de lift. Ga naar verdieping 2 en sla linksaf. Het is de derde deur rechts.",
+  "bo_way_in": "De weg naar deze kamer, in woorden",
+  "bo_way_rule": "De gast ziet die op het ticket na het inchecken. Schrijf het zo dat ook iemand die niet ziet hem kan volgen: treden, bochten, verdiepingen en deuren.",
   "bo_what": "Wat",
   "bo_who_confirms": "Als iemand boekt",
   "bo_why_ahead": "Dat is verder vooruit dan u toestaat.",

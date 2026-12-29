@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "یو څه زیات کړئ",
   "bc_a_alone": "که یوه برخه لغوه کړئ، نورې پاتې کېږي.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "مننه. ستاسو ستوري راورسېدل.",
   "bc_reviews": "له 5 ستورو څخه {n}. نظرونه: {total}",
   "bc_reviews_new": "تر اوسه نظر نشته",
+  "bc_room_eg": "له ننوتلو ځایه نېغ لفټ ته لاړ شئ. 2 پوړ ته وخېژئ او کیڼ لور ته وګرځئ. ښي لور ته درېیمه دروازه ده.",
+  "bc_room_way": "ستاسو د کوټې لار",
   "bc_s_accommodation": "کورونه او اپارتمانونه",
   "bc_s_appointment": "ملاقاتونه",
   "bc_s_bus": "بس",

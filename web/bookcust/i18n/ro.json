@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "9e769edc8044d78247fdf4dc9f6164ae78d937ecfd6945fba388e3a5ea85e001",
+ "source_sha256": "0a53fc54fec2936ee4ea288ae469119b5258845a174e4ac3538dca458388a591",
  "texts": {
   "bc_a_add": "Adăugați ceva",
   "bc_a_alone": "Dacă anulați o parte, celelalte rămân.",
@@ -576,6 +576,8 @@
   "bc_rate_thanks": "Mulțumim. Stelele dumneavoastră au ajuns.",
   "bc_reviews": "{n} din 5 stele. Recenzii: {total}",
   "bc_reviews_new": "Încă nu sunt recenzii",
+  "bc_room_eg": "De la intrare, mergeți drept până la lift. Urcați la etajul 2 și faceți stânga. Este a treia ușă pe dreapta.",
+  "bc_room_way": "Drumul spre camera dumneavoastră",
   "bc_s_accommodation": "Case și apartamente",
   "bc_s_appointment": "Programări",
   "bc_s_bus": "Autobuz și autocar",
