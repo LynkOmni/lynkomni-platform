@@ -3,6 +3,7 @@
 import { MARKET } from "./market.generated.js";
 import type { MpdPage } from "./marketpagedesk.js";
 import { tokens } from "./tokens.js";
+import { abdMay, type AbdDesk } from "./marketabroaddesk.js";
 import { mpoOrders } from "./marketpayouts.js";
 import { mkCoach, mkMayMove, mkStanding } from "./market.js";
 import type { MkCoachFacts, MkStep } from "./market.js";
@@ -25,7 +26,7 @@ const DD_CODE = "123456";                                       // the sample co
 /** The words of the sample shirt, in the reader's language. */
 export interface DdWords { contents: string; keep: string; head: string; how: string; shirt: string; blue: string; white: string; ask: string; gift: string; note: string; firm: string }
 /** Sample orders, problems, returns, reviews and figures made from the shop's own sample goods, now. */
-export function ddSample(goods: readonly DdGoods[], currency: string, now: number, said: string, w: DdWords): MsDesk {
+export function ddSample(goods: readonly DdGoods[], currency: string, now: number, said: string, w: DdWords, home = ""): MsDesk {
   const g = (i: number): DdGoods => goods[i % goods.length]!, min = 60, hour = 3600, day = 86400, answer = MARKET.orders.answer_minutes * min, ask = MARKET.problems.answer_hours * hour;
   const o = (id: string, code: string, step: MkStep, way: string, cash: boolean, ago: number, lines: [number, number][], more: Partial<MsOrder> = {}): MsOrder => {
     const ls = lines.map(([i, qty]) => ({ name: g(i).name, qty, price: g(i).price }));
@@ -51,7 +52,9 @@ export function ddSample(goods: readonly DdGoods[], currency: string, now: numbe
   const line = (ref: string, i: number, qty: number, payout: string): { ref: string; amount: number; provider_fee: number; lynkomni_part: number; payout: string } => { const amount = g(i).price * qty; return { ref, amount, provider_fee: Math.round(amount * 0.015), lynkomni_part: Math.round(amount * 0.08), payout }; };
   const lines = [line("h1", 11, 1, "y1"), line("h2", 5, 4, "y1"), line("h3", 5, 1, "y2")], net = (y: string): number => lines.filter((l) => l.payout === y).reduce((a, l) => a + l.amount - l.provider_fee - l.lynkomni_part, 0);
   const paid = { currency, past, all: mpoOrders([{ id: "y1", expected_on: dayOf(8), day: dayOf(8), amount: net("y1"), currency, state: "arrived" }, { id: "y2", expected_on: dayOf(-1), day: dayOf(-1), amount: net("y2") + g(2).price, currency, state: "expected" }], lines, [...Object.keys(past).map((k) => ({ ref: k, order: k, paid: lines.find((l) => l.ref === k)!.amount })), ...orders.filter((x) => !x.cash && x.refund === "none").map((x) => ({ ref: x.id, order: x.id, paid: x.total }))]) };
-  return { standing: doing, paid, goods: { currency, items: shelf, stock: [{ code: "4006381333931", name: spare.name, price: spare.price }] }, orders, times: { currency, wrap: Math.max(1, Math.round(g(0).price / 5)), away: null, times: { hours: Object.fromEntries([1, 2, 3, 4, 5].map((d) => [String(d), [[540, 1080]]])), slot: 60, ahead: 7, lead: 60 } }, questions: [{ id: "q1", item: w.shirt, text: w.ask, answer: null, others: 1 }, { id: "q2", item: g(0).name, text: w.ask, answer: said, others: 0 }], offers: { currency, items, offers, orders: sold }, choices: { currency, items: [shirt] },
+  const travel = [...shelf.filter((x) => abdMay(x.category)).map((x) => ({ id: x.id, name: x.name, category: x.category })), { id: shirt.id, name: w.shirt, category: "fashion" }];
+  const abroad: AbdDesk = { home, currency, ready: true, rows: (["FR", "US", "JP"].filter((c) => c !== home).slice(0, 2)).map((to, i) => ({ to, fee: g(5).price * (2 + i), more: g(5).price, days: [6 + 2 * i, 12 + 2 * i] })), items: travel, facts: { [shirt.id]: { what: w.shirt, origin: home, grams: 250, code: "6105.10" } } };
+  return { standing: doing, paid, abroad, goods: { currency, items: shelf, stock: [{ code: "4006381333931", name: spare.name, price: spare.price }] }, orders, times: { currency, wrap: Math.max(1, Math.round(g(0).price / 5)), away: null, times: { hours: Object.fromEntries([1, 2, 3, 4, 5].map((d) => [String(d), [[540, 1080]]])), slot: 60, ahead: 7, lead: 60 } }, questions: [{ id: "q1", item: w.shirt, text: w.ask, answer: null, others: 1 }, { id: "q2", item: g(0).name, text: w.ask, answer: said, others: 0 }], offers: { currency, items, offers, orders: sold }, choices: { currency, items: [shirt] },
     problems: [{ id: "p1", order: "LOORD-8126-4470-9931", kind: "damaged", want: "refund", text: said, items: [g(5).name], most: g(5).price, currency, step: "open", answerBy: now - 3 * hour + ask }, { id: "p2", order: "LOORD-2749-6085-1138", kind: "missing_items", want: "replace", text: "", items: [g(6).name], most: 2 * g(6).price, currency, step: "offered", answerBy: null }],
     returns: [{ id: "r1", order: "LOORD-5530-2918-7745", item: `${w.shirt} (M, ${w.blue})`, to: `${w.shirt} (L, ${w.blue})`, step: "asked", shopPays: false }, { id: "r2", order: "LOORD-1174-8036-4498", item: g(11).name, step: "accepted", shopPays: true }],
     reviews: [{ id: "v1", item: g(0).name, stars: 5, text: "", answer: null, pictures: 1 }, { id: "v2", item: g(5).name, stars: 2, text: said, answer: null, pictures: 0 }],
@@ -63,7 +66,7 @@ export function ddSample(goods: readonly DdGoods[], currency: string, now: numbe
 
 export class DeskDemo {
   readonly desk: MarketDesk; private back: { x: MidItem; now: object; was: object }[] = []; private tries: number = MARKET.orders.code.most_tries; private n = 0;
-  constructor(goods: readonly DdGoods[], currency: string, private now: number, said: string, w: DdWords, private readonly redraw: () => void) { this.desk = new MarketDesk(ddSample(goods, currency, now, said, w)); const I = this.desk.I; I.draw = redraw; I.pics = (id, pictures) => { const x = this.desk.d.goods.items.find((y) => y.id === id); if (x?.page) x.page.pictures = pictures; }; }
+  constructor(goods: readonly DdGoods[], currency: string, private now: number, said: string, w: DdWords, private readonly redraw: () => void, home = "") { this.desk = new MarketDesk(ddSample(goods, currency, now, said, w, home)); const I = this.desk.I; I.draw = redraw; I.pics = (id, pictures) => { const x = this.desk.d.goods.items.find((y) => y.id === id); if (x?.page) x.page.pictures = pictures; }; }
   get waiting(): number { return MarketDesk.waiting(this.desk.d, this.now); }
   /** What waits is counted by the page's own clock. */
   left(o: DdLook): string { return this.desk.I.left(ddLook(o)); }
@@ -85,6 +88,7 @@ export class DeskDemo {
     if (a.what === "brand_withdraw") { b.reports.find((r) => r.id === a.id)!.step = "withdrawn"; return; }
     if (a.what === "brand_add") { b.brands.push({ id: `br${++this.n}`, name: a.record.name.trim(), kind: a.record.kind, until: a.record.day, state: "waiting" }); B.told = { level: "success", text: o.t("mkb_checking") }; return; }
     if (a.what === "brand_report") { b.reports.unshift({ id: `rp${++this.n}`, name: a.address.split("/").pop()!.replace(/-LOLST-.*/i, "").replace(/-/g, " "), reason: a.reason, step: "asked" }); B.told = { level: "success", text: o.t("mkb_after", { n: o.num(72) }) }; return; }
+    if (a.what === "abroad" || a.what === "abroad_facts") { if (a.what === "abroad") d.abroad.rows = a.rows; else d.abroad.facts = a.facts; this.desk.A.kept(); return; }
     if (a.what === "times" || a.what === "away" || a.what === "wrap") { if (a.what === "times") d.times.times = a.times; else if (a.what === "away") d.times.away = a.away; else d.times.wrap = a.wrap; this.desk.T.kept(this.desk.day(o)); return; }
     if (a.what === "items") {                                            // alcohol and pharmacy items wait for the country's law and the shop's licence
       const not = a.rows.flatMap((x, i) => ("rules" in (MARKET.categories as Record<string, object>)[x.category!]! ? [i] : []));
