@@ -11,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import type { QyFinding, QyPage, QyRead } from "../src/querycheck.js";
 import { qyFacts } from "../src/querycheck.js";
+import { qyNextPages } from "../src/querymore.js";
 import { qyRules, qyAcross, qyFinish, qyInsidePage, qyJob, qyKeep } from "../src/queryrun.js";
 import { qyOwnChanges } from "../src/queryrivals.js";
 import type { QyPrint } from "../src/queryrivals.js";
@@ -390,6 +391,14 @@ test("page data made from what a person types passes our own website check, and 
 });
 test("a language many visitors read and no page is written in stands among the three things to do", () => {
   const { v, w } = make(); w.things = []; w.drop = []; v.page = "home"; assert.ok(v.draw().includes(`rw: ${W["qy_wl_no"]}`)); w.did.tongues = [["en", 95, true], ["rw", 9, false]]; assert.ok(!v.draw().includes(`rw: ${W["qy_wl_no"]}`)); w.did.tongues = [["en", 90, true], ["rw", 10, false]]; assert.ok(v.draw().includes(`rw: ${W["qy_wl_no"]}`)); w.did.tongues = [["rw", 90, null]]; assert.ok(!v.draw().includes("rw: "));
+});
+test("which page to write when: ideas from own figures only, planned, finished, and told when its month is here", () => {
+  const cal = [{ word: "easter bread", peaks: [4], prepare: [2], wait: 1 }, { word: "summer rolls", peaks: [12], prepare: [10], wait: 9 }];
+  assert.deepEqual(qyNextPages(cal, ["rye bread"], [{ word: "rye bread", now: 0, searches: 900 }, { word: "bun", now: 0, searches: 40 }, { word: "roll", now: 0, searches: 300 }, { word: "cake", now: 31, searches: 9_000 }, { word: "tart", now: 0, searches: 0 }], ["Roll"], "2026-12-29", 5).map((x) => [x.word, x.month, x.why]), [["rye bread", "2026-12", "rising"], ["easter bread", "2027-01", "season"], ["bun", "2026-12", "missing"]]);
+  const { v, w } = make(), q = w.live, site = w.site, l = () => q.writing(site).map((x) => [x.word, x.month, x.page]); v.page = "words"; v.draw(); const h = v.draw(); assert.ok(h.includes(W["qy_wp"]!) && h.includes(W["qy_wp_now"]!)); const n = l().length;
+  assert.deepEqual([q.toWrite("Lina", site, "bread kigali", "2027-01"), q.toWrite("Ama", site, "bread kigali", "2020-01"), q.toWrite("Ama", site, "ama@x.example", "2027-01"), q.toWrite("Ama", site, "bread kigali", "2099-01")].map((r) => r.ok), [false, false, false, false]); assert.equal(q.toWrite("Ama", site, "Bread  KIGALI", "2027-01").ok, true); assert.equal(l().length, n + 1); assert.deepEqual(q.toWrite("Ama", site, "bread kigali", "2027-01"), { ok: false, why: "already_done" });
+  v.f["wpdone"] = "bread kigali"; v.f["wppage"] = "https://else.example/x"; v.act("plandone"); assert.equal(v.note?.box, "wppage"); v.f["wppage"] = "/rye"; v.act("plandone"); assert.equal(v.note?.ok, true); assert.ok(l().some((x) => x[0] === "bread kigali" && x[2] === "/rye"));
+  assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_wp"]!)); w.things = []; w.drop = []; w.did.tongues = []; v.page = "home"; assert.ok(v.draw().includes(W["qy_wp_now"]!)); v.page = "words"; for (let i = l().length; i > 0; i--) v.act("planout:0"); assert.deepEqual(l(), []);
 });
 test("speed month by month: a worse level is news, another step is not, and a missing month says nothing", () => {
   const r = (m: string, shown: number | null, tap: number | null): QyPaceRow => [m, 40, shown === null ? null : { within: shown, level: qySpeedLevel("shown", shown) }, tap === null ? null : { within: tap, level: qySpeedLevel("answered", tap) }, null], s = (...months: QyPaceRow[]) => qySlower({ months, devices: [] }, "2026-01-20");

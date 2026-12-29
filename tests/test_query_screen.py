@@ -53,7 +53,7 @@ def full():
     for i in range(20): q.check.step(T + 4000 + i * 20)
     from services.query_partners import SandboxSearchUpdates
     q.rivals.updates = SandboxSearchUpdates({"id": "s", "name": "Sample core update", "begin": "2026-12-01", "end": None}); q.rivals.engine(T)
-    go("home", cards=["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report", "web"])
+    go("home", cards=["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report", "web"]); go("writing", word="rye bread", month="2027-02", page="")
     go("rule", part="", how="say", words="Order")
     go("aside", id="share_kind", page="", why="We do not use social media", on=True)
     q.draft("m", "redirects", {"website": S, "redirects": [{"from": F + "old", "to": F + "rye"}], "ask": [F + "fair"]}, T)

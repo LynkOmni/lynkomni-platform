@@ -6,6 +6,7 @@ import html
 import hashlib
 import ipaddress
 import json
+import re
 import secrets
 import urllib.parse
 
@@ -19,12 +20,13 @@ SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
 
 
 class QuerySee:
-    TABLES = ("qy_mark", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
+    TABLES = ("qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
 
     def __init__(s, cloud, engines=None):
         s.q, s.db, s.engines = cloud, cloud.db, engines
         s.db.executescript("""
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
+        create table if not exists qy_writing(owner text, site text, word text, month text, page text, who text, primary key(owner, site, word));
         create table if not exists qy_tone(owner text, site text, word text, good integer, primary key(owner, site, word));
         create table if not exists qy_ad_result(id integer primary key, owner text, site text, day text, clicks integer, cost integer, orders integer, expected integer);
         create table if not exists qy_way(owner text, site text, day text, came text, page text, n integer, primary key(owner, site, day, came, page));
@@ -46,6 +48,21 @@ class QuerySee:
         site = s.q.keep._own(owner, d["site"])
         if not s.db.execute("delete from qy_mark where owner=? and site=? and day=? and text=?", (owner, site, d["day"], d["text"])).rowcount: raise Refused("not_found")
         return site
+
+    def _writing(s, owner, d, at, now):
+        """A page to write for a word, in a month; page: its path once it is written, else empty."""
+        W, site, word, month, page = Q.REG["to_write"], s.q.keep._own(owner, d["site"]), norm(d["word"]) if isinstance(d["word"], str) and not fault(d["word"]) else "", d["month"], d["page"]; old = s.db.execute("select month from qy_writing where owner=? and site=? and word=?", (owner, site, word)).fetchone()
+        n = lambda m: int(m[:4]) * 12 + int(m[5:7]); today = _today(now)
+        if not word or not isinstance(month, str) or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month) or (not (old and old[0] == month) and not 0 <= n(month) - n(today) <= W["months"]) or not isinstance(page, str) or (page and not page.startswith("/")) or len(page) > Q.COUNTER["page_max"]: raise Refused("not_complete")
+        if not old and s.db.execute("select count(*) from qy_writing where owner=? and site=?", (owner, site)).fetchone()[0] >= W["most"]: raise Refused("plan_limit")
+        s.db.execute("insert into qy_writing values(?,?,?,?,?,?) on conflict do update set month=excluded.month, page=excluded.page", (owner, site, word, month, page, s.q.keep.by)); return site
+
+    def _writing_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if not s.db.execute("delete from qy_writing where owner=? and site=? and word=?", (owner, site, d["word"])).rowcount: raise Refused("not_found")
+        return site
+
+    def writing(s, owner, site): return [dict(zip(("word", "month", "page", "who"), r)) for r in s.db.execute("select word, month, page, who from qy_writing where owner=? and site=? order by month, word", (owner, site))]
 
     def _tone(s, owner, d, at, now):
         site, w = s.q.keep._own(owner, d["site"]), " ".join(d["word"].split())

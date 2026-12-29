@@ -39,6 +39,12 @@ class See(unittest.TestCase):
         self.assertEqual(self.s.marks("m", S), [{"day": "2026-12-20", "text": "New oven"}]); self.assertEqual([self.go("mark_out", day="2026-12-20", text=x) for x in ("no", "New oven")], ["not_found", "accepted"])
         self.assertEqual([self.go("tone", word="fresh", good=True), self.go("tone", word="fresh", good=1), self.go("tone", role="viewer", word="x", good=True), self.go("announce", role="staff", on=True)], ["accepted", "not_complete", "not_allowed", "not_allowed"])
 
+    def test_a_page_planned_moved_finished_and_taken_out(self):
+        d = {"site": S, "word": "Rye  Bread", "month": "2027-02", "page": ""}; get = lambda: [tuple(x.values()) for x in self.s.writing("m", S)]
+        for bad in ({"month": "2027-13"}, {"month": "2026-11"}, {"month": "2029-01"}, {"month": 5}, {"word": "a@b.example"}, {"word": ""}, {"page": "rye"}, {"page": "/" + "x" * 300}, {"page": None}): self.assertEqual(self.go("writing", **{**d, **bad}), "not_complete", bad)
+        self.assertEqual(self.go("writing", **d), "accepted"); self.assertEqual(self.go("writing", **{**d, "month": "2027-01", "page": "/rye", "who": "Somebody else"}), "accepted"); self.assertEqual([x[:3] for x in get()], [("rye bread", "2027-01", "/rye")]); self.assertNotEqual(get()[0][3], "Somebody else", "who it is comes from the session")
+        self.assertEqual([self.go("writing_out", site=S, word="rye bread"), self.go("writing_out", site=S, word="rye bread")], ["accepted", "not_found"]); self.assertEqual(get(), [])
+
     def test_every_website_in_one_row_without_guessing(self):
         self.q.add_site("m", "https://empty.example"); ins = lambda day, n: self.q.db.execute("insert into qy_visit values('m',?,?,'/','search','phone',?,?)", (S, day, n, n))
         ins("2026-12-24", 30); ins("2026-11-27", 7); ins("2026-11-26", 9); ins("2026-12-25", 99)

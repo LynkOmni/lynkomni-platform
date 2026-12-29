@@ -247,6 +247,14 @@
       "text": "New oven"
      }
     ],
+    "writing": [
+     {
+      "word": "rye bread",
+      "month": "2027-02",
+      "page": "",
+      "who": "Ama"
+     }
+    ],
     "scope": {
      "leave": [],
      "most": null,
@@ -768,6 +776,12 @@
       "at": 1798156800,
       "who": "Keza",
       "what": "fix",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "writing",
       "about": "ama-cafe.example"
      },
      {
@@ -2228,6 +2242,14 @@
       "text": "New oven"
      }
     ],
+    "writing": [
+     {
+      "word": "rye bread",
+      "month": "2027-02",
+      "page": "",
+      "who": ""
+     }
+    ],
     "scope": {
      "leave": [],
      "most": null,
@@ -3570,6 +3592,7 @@
     "ad_results": [],
     "sheets": [],
     "marks": [],
+    "writing": [],
     "scope": {
      "leave": [],
      "most": null,

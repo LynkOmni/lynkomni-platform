@@ -25,6 +25,14 @@ export function qyCalendar(l: readonly QyHist[], words: readonly string[], month
   return [...out.values()].sort((a, b) => a.wait - b.wait || (a.word < b.word ? -1 : 1));
 }
 
+export interface QyIdea { word: string; month: string; why: "season" | "rising" | "missing"; /** For a season: the best months. */ peaks: number[] }
+/** Words worth a page next, only from the business's own followed words: a season to prepare for within the next months, a word that rises now, then words searched most for which the own website is not found. Nothing already planned. */
+export function qyNextPages(cal: readonly QyCalRow[], rising: readonly string[], words: readonly { word: string; now: number; searches: number }[], planned: readonly string[], today: string, most: number): QyIdea[] {
+  const had = new Set(planned.map(qyNorm)), out: QyIdea[] = [], at = (n: number): string => { const d = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 1 + n, 1)); return d.toISOString().slice(0, 7); }, add = (word: string, n: number, why: QyIdea["why"], peaks: number[] = []): void => { if (out.length < most && !had.has(word)) { had.add(word); out.push({ word, month: at(n), why, peaks }); } };
+  for (const w of rising) add(w, 0, "rising"); for (const c of cal) if (c.wait <= 2) add(c.word, c.wait, "season", c.peaks);
+  for (const w of [...words].filter((x) => !x.now && x.searches > 0).sort((a, b) => b.searches - a.searches || (a.word < b.word ? -1 : 1))) add(w.word, 0, "missing"); return out;
+}
+
 export type QyCover = "well" | "thin" | "none" | "no_data";
 /** How each website covers each word, only from pages that were read: in a title or heading of a full page, only in passing, or not at all. */
 export function qyTopicMap(words: readonly string[], sites: readonly { name: string; pages: readonly { title: string; heads: readonly string[]; words: number }[] }[]): { word: string; cover: { name: string; how: QyCover }[] }[] {
