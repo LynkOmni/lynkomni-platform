@@ -1,0 +1,29 @@
+// Writes LynkOmni's extension for code editors as one file, with its fingerprint: node sdk/editor/build.mjs (--check says when it is out of
+// date). The list of APIs comes from the kits' register and the pieces of code from LynkDoc, so neither is typed here. Run after `tsc -p ts`.
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { crc32 } from "node:zlib";
+import { docKit, docSet } from "../../ts/dist/src/docslive.js";
+const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, "..", ".."), SITE = join(ROOT, "web", "site", "developers", "editor"), read = (...p) => readFileSync(join(...p), "utf8");
+const P = JSON.parse(read(HERE, "package.json")), kit = read(ROOT, "sdk", "kits", "javascript", "lynkomni.mjs"), names = new Map(JSON.parse(read(ROOT, "catalog", "apis.v1.json")).apis.map((a) => [a.id, a.name]));
+const APIS = JSON.parse(`{${/const APIS = \{([^]*?)\n\};/.exec(kit)[1].replace(/,\s*$/, "")}}`), apis = { apis: Object.fromEntries(Object.entries(APIS).map(([id, records]) => [id, { name: names.get(id), records }])) };
+const safe = (s) => s.replace(/[\\$}]/g, "\\$&"), LANGS = { csharp: "C#", go: "Go", java: "Java", javascript: "JavaScript", php: "PHP", python: "Python", ruby: "Ruby" }, J = (v) => `${JSON.stringify(v, null, 1)}\n`;
+const snippets = (l) => J({ "LynkOmni: read and make records": { prefix: "lynk-kit", body: safe(docKit(l, "kit")).split("\n") }, "LynkOmni: a change without internet": { prefix: "lynk-outbox", body: safe(docKit(l, "box")).split("\n") }, "LynkOmni: proxy, time limit and every try": { prefix: "lynk-settings", body: safe(docSet(l)).split("\n") } });
+const inside = { "extension/package.json": read(HERE, "package.json"), "extension/extension.js": read(HERE, "extension.js"), "extension/apis.json": J(apis), "extension/README.md": read(HERE, "README.md"), "extension/icon.png": readFileSync(join(ROOT, "brand", "vendor", "web", "pwa-192.png")), ...Object.fromEntries(Object.entries(LANGS).map(([id, l]) => [`extension/snippets/${id}.json`, snippets(l)])) };
+const files = {
+  "extension.vsixmanifest": `<?xml version="1.0" encoding="utf-8"?>\n<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">\n  <Metadata>\n    <Identity Language="en-US" Id="${P.name}" Version="${P.version}" Publisher="${P.publisher}"/>\n    <DisplayName>${P.displayName}</DisplayName>\n    <Description xml:space="preserve">${P.description}</Description>\n    <Categories>${P.categories.join(",")}</Categories>\n    <Properties>\n      <Property Id="Microsoft.VisualStudio.Code.Engine" Value="${P.engines.vscode}"/>\n    </Properties>\n    <Icon>extension/icon.png</Icon>\n  </Metadata>\n  <Installation>\n    <InstallationTarget Id="Microsoft.VisualStudio.Code"/>\n  </Installation>\n  <Dependencies/>\n  <Assets>\n    <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>\n    <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>\n    <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/icon.png" Addressable="true"/>\n  </Assets>\n</PackageManifest>\n`,
+  "[Content_Types].xml": `<?xml version="1.0" encoding="utf-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension=".json" ContentType="application/json"/><Default Extension=".js" ContentType="application/javascript"/><Default Extension=".md" ContentType="text/markdown"/><Default Extension=".png" ContentType="image/png"/><Default Extension=".vsixmanifest" ContentType="text/xml"/></Types>\n`, ...inside };
+/** A zip file with nothing pressed together and one fixed day, so the same content always gives the same file. */
+function zip(all) {
+  const parts = [], list = []; let at = 0;
+  for (const [name, x] of Object.entries(all)) {
+    const n = Buffer.from(name), d = Buffer.from(x), h = Buffer.alloc(26); h.writeUInt16LE(20, 0); h.writeUInt16LE(0x0800, 2); h.writeUInt16LE(0, 4); h.writeUInt16LE(0, 6); h.writeUInt16LE(0x5b81, 8); h.writeUInt32LE(crc32(d), 10); h.writeUInt32LE(d.length, 14); h.writeUInt32LE(d.length, 18); h.writeUInt16LE(n.length, 22);
+    const own = Buffer.alloc(16); own.writeUInt32LE(at, 12); parts.push(Buffer.from("PK\x03\x04"), h, n, d); list.push(Buffer.from("PK\x01\x02\x14\x00", "latin1"), h, own.subarray(2, 16), n); at += 30 + n.length + d.length;
+  }
+  const dir = Buffer.concat(list), end = Buffer.alloc(18), many = Object.keys(all).length; end.writeUInt16LE(many, 4); end.writeUInt16LE(many, 6); end.writeUInt32LE(dir.length, 8); end.writeUInt32LE(at, 12); return Buffer.concat([...parts, dir, Buffer.from("PK\x05\x06"), end]);
+}
+const made = zip(files), out = { "lynkomni.vsix": made, "README.md": Buffer.from(`${read(HERE, "README.md")}\n## Put it in your editor\n\nDownload https://lynkomni.com/developers/editor/lynkomni.vsix and compare its fingerprint with sha256.txt beside it. Then choose "Install from VSIX" in the list of extensions, or type:\n\n\`\`\`\ncode --install-extension lynkomni.vsix\n\`\`\`\n`), "sha256.txt": Buffer.from(`${createHash("sha256").update(made).digest("hex")}  lynkomni.vsix\n`) };
+if (process.argv.includes("--check")) { const old = Object.keys(out).filter((n) => !existsSync(join(SITE, n)) || !readFileSync(join(SITE, n)).equals(out[n])); if (old.length) { console.error(`out of date: ${old.join(", ")} (node sdk/editor/build.mjs)`); process.exitCode = 1; } }
+else { mkdirSync(SITE, { recursive: true }); for (const [n, x] of Object.entries(out)) writeFileSync(join(SITE, n), x); console.log(`lynkomni.vsix ${made.length} bytes, ${Object.keys(apis.apis).length} APIs`); }

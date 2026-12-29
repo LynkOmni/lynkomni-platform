@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Dinheiro recebido: {amount}",
   "of_act_created": "Adicionado em {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Escolha um início antes do fim, nos últimos 30 dias.",
   "dp_why_alarm": "Escreva um número inteiro de 1 a 100000.",
   "dp_why_event": "Use letras minúsculas, números e pontos, como report.sent.",
-  "dp_own_time": "Início e fim à escolha"
+  "dp_own_time": "Início e fim à escolha",
+  "dp_x_address_blocked": "Este endereço está bloqueado. O proprietário da aplicação pode tirá-lo da lista.",
+  "dp_blocked_list": "Endereços bloqueados",
+  "dp_block": "Bloquear este endereço",
+  "dp_block_rule": "Nenhuma chave desta aplicação funciona a partir destes endereços.",
+  "dp_steps": "O que foi verificado, por ordem",
+  "dp_step_not": "Não alcançado",
+  "dp_step_yes": "O consentimento da empresa",
+  "dp_safe": "Verificação de segurança",
+  "dp_safe_networks": "Funciona a partir de qualquer endereço. Permita apenas os dos seus próprios servidores.",
+  "dp_safe_idle": "Sem uso há {n} dias. Pare-a se nada precisar dela.",
+  "dp_safe_many": "Usada a partir de {n} endereços num dia. Substitua-a se não forem todos seus.",
+  "dp_safe_ok": "Todas as chaves reais estão em ordem.",
+  "dp_x_body_too_big": "O conteúdo é demasiado grande ou tem níveis a mais. Envie menos num só pedido.",
+  "dp_pass": "Criar um passe curto",
+  "dp_pass_rule": "Um passe faz parte do que a sua chave faz e termina sozinho. Dê-o a um programa em vez da chave.",
+  "dp_pass_ready": "O passe está pronto.",
+  "dp_new_pass": "O seu novo passe",
+  "dp_log_out": "Registo de pedidos no seu próprio servidor",
+  "dp_log_rule": "O número, a hora, a permissão e a resposta de cada pedido vão para lá, nunca o seu conteúdo.",
+  "dp_did": "Quem mudou o quê",
+  "dp_did_rule": "Cada alteração a esta aplicação, às suas chaves, equipa e endereços. Guardada durante um ano."
  }
 }

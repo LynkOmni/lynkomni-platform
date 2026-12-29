@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Tiền mặt đã nhận: {amount}",
   "of_act_created": "Đã thêm ngày {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Chọn lúc bắt đầu trước lúc kết thúc, trong 30 ngày qua.",
   "dp_why_alarm": "Nhập một số nguyên từ 1 đến 100000.",
   "dp_why_event": "Dùng chữ thường, số và dấu chấm, như report.sent.",
-  "dp_own_time": "Tự chọn lúc bắt đầu và kết thúc"
+  "dp_own_time": "Tự chọn lúc bắt đầu và kết thúc",
+  "dp_x_address_blocked": "Địa chỉ này bị chặn. Chủ ứng dụng có thể bỏ nó khỏi danh sách.",
+  "dp_blocked_list": "Địa chỉ bị chặn",
+  "dp_block": "Chặn địa chỉ này",
+  "dp_block_rule": "Không khóa nào của ứng dụng này hoạt động từ các địa chỉ này.",
+  "dp_steps": "Những gì đã kiểm tra, theo thứ tự",
+  "dp_step_not": "Chưa tới",
+  "dp_step_yes": "Sự đồng ý của doanh nghiệp",
+  "dp_safe": "Kiểm tra an toàn",
+  "dp_safe_networks": "Hoạt động từ khắp nơi. Chỉ cho phép địa chỉ máy chủ của bạn.",
+  "dp_safe_idle": "Không dùng trong {n} ngày. Hãy dừng nếu không có gì cần đến.",
+  "dp_safe_many": "Được dùng từ {n} địa chỉ trong một ngày. Hãy thay khóa nếu không phải tất cả là của bạn.",
+  "dp_safe_ok": "Mọi khóa thật đều ổn.",
+  "dp_x_body_too_big": "Nội dung quá lớn hoặc lồng nhau quá sâu. Hãy gửi ít hơn trong một yêu cầu.",
+  "dp_pass": "Tạo thẻ ngắn hạn",
+  "dp_pass_rule": "Thẻ làm được một phần việc của khóa và tự hết hạn. Hãy đưa thẻ cho chương trình thay vì khóa.",
+  "dp_pass_ready": "Thẻ đã sẵn sàng.",
+  "dp_new_pass": "Thẻ mới của bạn",
+  "dp_log_out": "Nhật ký yêu cầu trên máy chủ của riêng bạn",
+  "dp_log_rule": "Số, thời gian, quyền và câu trả lời của mỗi yêu cầu được gửi đến đó, nội dung thì không bao giờ.",
+  "dp_did": "Ai đã thay đổi gì",
+  "dp_did_rule": "Mọi thay đổi của ứng dụng này, các khóa, nhóm và địa chỉ của nó. Được giữ trong một năm."
  }
 }

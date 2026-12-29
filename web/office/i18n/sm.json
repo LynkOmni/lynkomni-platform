@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Tupe ua maua: {amount}",
   "of_act_created": "Faaopoopo i le {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Filifili se amataga aʻo leʻi oʻo i le faʻaiʻuga, i totonu o aso e 30 ua tuanaʻi.",
   "dp_why_alarm": "Tusi se numera atoa mai le 1 i le 100000.",
   "dp_why_event": "Faʻaaoga mataʻitusi laiti, numera ma togi, pei o le report.sent.",
-  "dp_own_time": "Lau lava amataga ma le faʻaiʻuga"
+  "dp_own_time": "Lau lava amataga ma le faʻaiʻuga",
+  "dp_x_address_blocked": "Ua poloka lenei tuatusi. E mafai e le e ona le app ona aveese mai le lisi.",
+  "dp_blocked_list": "Tuatusi ua poloka",
+  "dp_block": "Poloka lenei tuatusi",
+  "dp_block_rule": "E leai se ki o lenei app e galue mai nei tuatusi.",
+  "dp_steps": "Mea na siaki, i le faʻasologa",
+  "dp_step_not": "E leʻi oʻo i ai",
+  "dp_step_yes": "Le ioe a le pisinisi",
+  "dp_safe": "Siaki o le saogalemu",
+  "dp_safe_networks": "E galue mai soʻo se tuatusi. Faʻataga naʻo tuatusi o au lava server.",
+  "dp_safe_idle": "E leʻi faʻaaogaina mo aso e {n}. Taofi pe a leai se mea e manaʻomia ai.",
+  "dp_safe_many": "Na faʻaaoga mai tuatusi e {n} i le aso e tasi. Sui pe a lē o oe uma.",
+  "dp_safe_ok": "Ua lelei uma ki moni.",
+  "dp_x_body_too_big": "Ua telē tele le anotusi pe ua loloto tele. Lafo se mea laʻititi i le talosaga e tasi.",
+  "dp_pass": "Fai se pasi puupuu",
+  "dp_pass_rule": "E fai e le pasi se vaega o le galuega a lona ki ma e muta e ia lava. Tuʻu atu i se polokalame nai lo le ki.",
+  "dp_pass_ready": "Ua sauni le pasi.",
+  "dp_new_pass": "Lau pasi fou",
+  "dp_log_out": "Faʻamaumauga o talosaga i lau lava server",
+  "dp_log_rule": "E alu iina le numera, taimi, faʻatagaga ma le tali o talosaga taʻitasi, ae lē alu lava mea o i totonu.",
+  "dp_did": "O ai na suia le ā",
+  "dp_did_rule": "O suiga uma i lenei app, ona ki, ʻau ma tuatusi. E teu mo le tausaga e tasi."
  }
 }

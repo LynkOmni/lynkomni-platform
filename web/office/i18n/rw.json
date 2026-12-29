@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Amafaranga mu ntoki yakiriwe: {amount}",
   "of_act_created": "Yongeweho ku wa {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Hitamo intangiriro ibanziriza iherezo, mu minsi 30 ishize.",
   "dp_why_alarm": "Andika umubare wuzuye kuva kuri 1 kugeza ku 100000.",
   "dp_why_event": "Koresha inyuguti nto, imibare n'utudomo, nka report.sent.",
-  "dp_own_time": "Intangiriro n'iherezo byawe"
+  "dp_own_time": "Intangiriro n'iherezo byawe",
+  "dp_x_address_blocked": "Iyi aderesi yarahagaritswe. Nyiri porogaramu ashobora kuyikura ku rutonde.",
+  "dp_blocked_list": "Aderesi zahagaritswe",
+  "dp_block": "Hagarika iyi aderesi",
+  "dp_block_rule": "Nta rufunguzo rw'iyi porogaramu rukora ruturutse kuri izi aderesi.",
+  "dp_steps": "Ibyagenzuwe, uko bikurikirana",
+  "dp_step_not": "Ntibyagezweho",
+  "dp_step_yes": "Uburenganzira bw'ikigo",
+  "dp_safe": "Igenzura ry'umutekano",
+  "dp_safe_networks": "Rukora ruturutse kuri aderesi yose. Emerera gusa iza seriveri zawe.",
+  "dp_safe_idle": "Rumaze iminsi {n} rudakoreshwa. Ruhagarike niba nta kirukeneye.",
+  "dp_safe_many": "Rwakoreshejwe ruturutse kuri aderesi {n} mu munsi umwe. Rusimbuze niba zose atari izawe.",
+  "dp_safe_ok": "Imfunguzo nyakuri zose zimeze neza.",
+  "dp_x_body_too_big": "Ibirimo ni binini cyane cyangwa byinjiranyemo cyane. Ohereza bike mu busabe bumwe.",
+  "dp_pass": "Kora uruhushya rw'igihe gito",
+  "dp_pass_rule": "Uruhushya rukora igice cy'ibyo urufunguzo rwarwo rukora kandi rukarangira ubwarwo. Ruhe porogaramu mu mwanya w'urufunguzo.",
+  "dp_pass_ready": "Uruhushya ruriteguye.",
+  "dp_new_pass": "Uruhushya rwawe rushya",
+  "dp_log_out": "Inyandiko y'ubusabe kuri seriveri yawe",
+  "dp_log_rule": "Nimero, igihe, uburenganzira n'igisubizo bya buri busabe bijyayo, ibikubiyemo ntibijyayo na rimwe.",
+  "dp_did": "Ni nde wahinduye iki",
+  "dp_did_rule": "Buri mpinduka kuri iyi porogaramu, imfunguzo zayo, itsinda n'aderesi byayo. Bibikwa umwaka umwe."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Kontanter mottatt: {amount}",
   "of_act_created": "Lagt til {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Velg en start før slutten, innen de siste 30 dagene.",
   "dp_why_alarm": "Skriv et helt tall fra 1 til 100000.",
   "dp_why_event": "Bruk små bokstaver, tall og punktum, som report.sent.",
-  "dp_own_time": "Egen start og slutt"
+  "dp_own_time": "Egen start og slutt",
+  "dp_x_address_blocked": "Denne adressen er blokkert. Appens eier kan ta den av listen.",
+  "dp_blocked_list": "Blokkerte adresser",
+  "dp_block": "Blokker denne adressen",
+  "dp_block_rule": "Ingen nøkkel til denne appen virker fra disse adressene.",
+  "dp_steps": "Hva som ble sjekket, i rekkefølge",
+  "dp_step_not": "Ikke nådd",
+  "dp_step_yes": "Bedriftens ja",
+  "dp_safe": "Sikkerhetssjekk",
+  "dp_safe_networks": "Virker fra alle adresser. Tillat bare adressene til dine egne servere.",
+  "dp_safe_idle": "Ikke brukt på {n} dager. Stopp den hvis ingenting trenger den.",
+  "dp_safe_many": "Brukt fra {n} adresser på én dag. Bytt den ut hvis ikke alle er dine.",
+  "dp_safe_ok": "Alle ekte nøkler er i orden.",
+  "dp_x_body_too_big": "Innholdet er for stort eller har for mange nivåer. Send mindre i én forespørsel.",
+  "dp_pass": "Lag et kort pass",
+  "dp_pass_rule": "Et pass gjør en del av det nøkkelen gjør, og slutter av seg selv. Gi det til et program i stedet for nøkkelen.",
+  "dp_pass_ready": "Passet er klart.",
+  "dp_new_pass": "Det nye passet ditt",
+  "dp_log_out": "Forespørselslogg på din egen server",
+  "dp_log_rule": "Nummeret, tiden, tillatelsen og svaret for hver forespørsel sendes dit, aldri innholdet.",
+  "dp_did": "Hvem endret hva",
+  "dp_did_rule": "Hver endring i denne appen, nøklene, teamet og adressene. Lagres i ett år."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Kontanter mottagna: {amount}",
   "of_act_created": "Tillagd {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Välj en start före slutet, inom de senaste 30 dagarna.",
   "dp_why_alarm": "Skriv ett heltal från 1 till 100000.",
   "dp_why_event": "Använd små bokstäver, siffror och punkter, som report.sent.",
-  "dp_own_time": "Egen start och eget slut"
+  "dp_own_time": "Egen start och eget slut",
+  "dp_x_address_blocked": "Den här adressen är blockerad. Appens ägare kan ta bort den från listan.",
+  "dp_blocked_list": "Blockerade adresser",
+  "dp_block": "Blockera den här adressen",
+  "dp_block_rule": "Ingen nyckel i den här appen fungerar från de här adresserna.",
+  "dp_steps": "Vad som kontrollerades, i ordning",
+  "dp_step_not": "Inte nått",
+  "dp_step_yes": "Företagets ja",
+  "dp_safe": "Säkerhetskontroll",
+  "dp_safe_networks": "Fungerar från alla adresser. Tillåt bara dina egna servrars adresser.",
+  "dp_safe_idle": "Inte använd på {n} dagar. Stoppa den om inget behöver den.",
+  "dp_safe_many": "Använd från {n} adresser på en dag. Byt ut den om inte alla är dina.",
+  "dp_safe_ok": "Alla skarpa nycklar är i ordning.",
+  "dp_x_body_too_big": "Innehållet är för stort eller har för många nivåer. Skicka mindre i en förfrågan.",
+  "dp_pass": "Skapa ett kort pass",
+  "dp_pass_rule": "Ett pass gör en del av det som dess nyckel gör och upphör av sig självt. Ge det till ett program i stället för nyckeln.",
+  "dp_pass_ready": "Passet är klart.",
+  "dp_new_pass": "Ditt nya pass",
+  "dp_log_out": "Förfrågningslogg på din egen server",
+  "dp_log_rule": "Varje förfrågans nummer, tid, behörighet och svar skickas dit, aldrig innehållet.",
+  "dp_did": "Vem ändrade vad",
+  "dp_did_rule": "Varje ändring av den här appen, dess nycklar, team och adresser. Sparas i ett år."
  }
 }

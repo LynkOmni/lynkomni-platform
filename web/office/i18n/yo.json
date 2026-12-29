@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Owó ọwọ́ tí a gbà: {amount}",
   "of_act_created": "A fi kún un ní {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Yan ìbẹ̀rẹ̀ tó ṣáájú òpin, láàárín ọjọ́ 30 tó kọjá.",
   "dp_why_alarm": "Tẹ nọ́ńbà odidi láti 1 dé 100000.",
   "dp_why_event": "Lo lẹ́tà kékeré, nọ́ńbà àti àmì ìdánudúró, bíi report.sent.",
-  "dp_own_time": "Ìbẹ̀rẹ̀ àti òpin tìrẹ"
+  "dp_own_time": "Ìbẹ̀rẹ̀ àti òpin tìrẹ",
+  "dp_x_address_blocked": "A ti dí àdírẹ́sì yìí. Olówó ètò náà lè yọ ọ́ kúrò nínú àkójọ.",
+  "dp_blocked_list": "Àwọn àdírẹ́sì tí a dí",
+  "dp_block": "Dí àdírẹ́sì yìí",
+  "dp_block_rule": "Kò sí kọ́kọ́rọ́ ètò yìí tó ń ṣiṣẹ́ láti àwọn àdírẹ́sì wọ̀nyí.",
+  "dp_steps": "Ohun tí a yẹ̀ wò, ní títẹ̀lé ara wọn",
+  "dp_step_not": "Kò dé ibẹ̀",
+  "dp_step_yes": "Ìfọwọ́sí ilé iṣẹ́ náà",
+  "dp_safe": "Àyẹ̀wò ààbò",
+  "dp_safe_networks": "Ó ń ṣiṣẹ́ láti gbogbo àdírẹ́sì. Ẹ gba ti àwọn sáfà tiyín nìkan láàyè.",
+  "dp_safe_idle": "A kò lò ó fún ọjọ́ {n}. Ẹ dá a dúró bí ohunkóhun kò bá nílò rẹ̀.",
+  "dp_safe_many": "A lò ó láti àdírẹ́sì {n} ní ọjọ́ kan. Ẹ pààrọ̀ rẹ̀ bí gbogbo wọn kò bá jẹ́ tiyín.",
+  "dp_safe_ok": "Gbogbo kọ́kọ́rọ́ gidi wà létòlétò.",
+  "dp_x_body_too_big": "Àkóónú náà ti tóbi jù tàbí ó ní ìpele púpọ̀ jù. Ẹ fi èyí tó kéré ránṣẹ́ nínú ìbéèrè kan.",
+  "dp_pass": "Ṣe ìwé àṣẹ kúkúrú",
+  "dp_pass_rule": "Ìwé àṣẹ ń ṣe apá kan ohun tí kọ́kọ́rọ́ rẹ̀ ń ṣe, ó sì ń parí fúnra rẹ̀. Ẹ fún ètò ní èyí dípò kọ́kọ́rọ́.",
+  "dp_pass_ready": "Ìwé àṣẹ ti ṣetán.",
+  "dp_new_pass": "Ìwé àṣẹ yín tuntun",
+  "dp_log_out": "Àkọsílẹ̀ ìbéèrè lórí sáfà tiyín",
+  "dp_log_rule": "Nọ́ńbà, àkókò, ìyọ̀ǹda àti ìdáhùn ìbéèrè kọ̀ọ̀kan ń lọ síbẹ̀, ohun inú rẹ̀ kì í lọ rárá.",
+  "dp_did": "Ta ló yí kí ni padà",
+  "dp_did_rule": "Gbogbo àyípadà sí ètò yìí, àwọn kọ́kọ́rọ́, ẹgbẹ́ àti àdírẹ́sì rẹ̀. A ń tọ́jú rẹ̀ fún ọdún kan."
  }
 }

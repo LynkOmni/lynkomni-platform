@@ -1,5 +1,5 @@
 # The types of LynkOmni's kit. Written by tools/sdk_kits.py: do not edit by hand.
-from typing import Any, Generic, Iterator, Literal, NotRequired, Sequence, TypedDict, TypeVar
+from typing import Any, Callable, Generic, Iterator, Literal, NotRequired, Sequence, TypedDict, TypeVar
 import os
 
 class StockTransfersLinesNew(TypedDict):
@@ -2004,56 +2004,106 @@ class Outbox:
     def send(self) -> Sent: ...
 class LynkOmni:
     pos: _Pos
+    """LynkPOS API: https://lynkomni.com/developers/api/pos"""
     accounting: _Accounting
+    """LynkAcc API: https://lynkomni.com/developers/api/accounting"""
     invoicing: _Invoicing
+    """LynkInv API: https://lynkomni.com/developers/api/invoicing"""
     crm: _Crm
+    """LynkCRM API: https://lynkomni.com/developers/api/crm"""
     stock: _Stock
+    """LynkStock API: https://lynkomni.com/developers/api/stock"""
     rewards: _Rewards
+    """LynkRewards API: https://lynkomni.com/developers/api/rewards"""
     analytics: _Analytics
+    """LynkStat API: https://lynkomni.com/developers/api/analytics"""
     growth: _Growth
+    """LynkGrow API: https://lynkomni.com/developers/api/growth"""
     chat: _Chat
+    """LynkChat API: https://lynkomni.com/developers/api/chat"""
     support: _Support
+    """LynkSupport API: https://lynkomni.com/developers/api/support"""
     payments: _Payments
+    """LynkMPay API: https://lynkomni.com/developers/api/payments"""
     recovery: _Recovery
+    """LynkRecover API: https://lynkomni.com/developers/api/recovery"""
     checkout: _Checkout
+    """LynkCart API: https://lynkomni.com/developers/api/checkout"""
     assistant: _Assistant
+    """LynkAssist API: https://lynkomni.com/developers/api/assistant"""
     cards: _Cards
+    """LynkVCard API: https://lynkomni.com/developers/api/cards"""
     developer: _Developer
+    """LynkDev API: https://lynkomni.com/developers/api/developer"""
     bookings: _Bookings
+    """LynkBooking API: https://lynkomni.com/developers/api/bookings"""
     essentials: _Essentials
+    """LynkEssential API: https://lynkomni.com/developers/api/essentials"""
     motion_land: _MotionLand
+    """LynkMotion API (Land): https://lynkomni.com/developers/api/motion-land"""
     motion_sea: _MotionSea
+    """LynkMotion API (Sea): https://lynkomni.com/developers/api/motion-sea"""
     motion_air: _MotionAir
+    """LynkMotion API (Air): https://lynkomni.com/developers/api/motion-air"""
     map: _Map
+    """LynkMap API: https://lynkomni.com/developers/api/map"""
     trace: _Trace
+    """LynkTrace API: https://lynkomni.com/developers/api/trace"""
     guard: _Guard
+    """LynkGuard API: https://lynkomni.com/developers/api/guard"""
     sentry: _Sentry
+    """LynkSentry API: https://lynkomni.com/developers/api/sentry"""
     cctv: _Cctv
+    """LynkCCTV API: https://lynkomni.com/developers/api/cctv"""
     gate: _Gate
+    """LynkGate API: https://lynkomni.com/developers/api/gate"""
     ops: _Ops
+    """Own apps: https://lynkomni.com/developers/api/ops"""
     storefront: _Storefront
+    """Storefront API: https://lynkomni.com/developers/api/storefront"""
     translation: _Translation
+    """Translation API: https://lynkomni.com/developers/api/translation"""
     identity: _Identity
+    """Identity check API: https://lynkomni.com/developers/api/identity"""
     usernames: _Usernames
+    """Usernames and public pages: https://lynkomni.com/developers/api/usernames"""
     documents: _Documents
+    """LynkFiles API: https://lynkomni.com/developers/api/documents"""
     attendance: _Attendance
+    """LynkAttend API: https://lynkomni.com/developers/api/attendance"""
     queue: _Queue
+    """LynkQueue API: https://lynkomni.com/developers/api/queue"""
     survey: _Survey
+    """LynkSurvey API: https://lynkomni.com/developers/api/survey"""
     exchange: _Exchange
+    """LynkExchange API: https://lynkomni.com/developers/api/exchange"""
     bet: _Bet
+    """LynkBet API: https://lynkomni.com/developers/api/bet"""
     voting: _Voting
+    """LynkVote API: https://lynkomni.com/developers/api/voting"""
     check: _Check
+    """LynkCheck API: https://lynkomni.com/developers/api/check"""
     hr: _Hr
+    """LynkHR API: https://lynkomni.com/developers/api/hr"""
     projects: _Projects
+    """LynkProj API: https://lynkomni.com/developers/api/projects"""
     school: _School
+    """LynkSchool API: https://lynkomni.com/developers/api/school"""
     academy: _Academy
+    """LynkAcademy API: https://lynkomni.com/developers/api/academy"""
     property: _Property
+    """LynkProperty API: https://lynkomni.com/developers/api/property"""
     jobs: _Jobs
+    """LynkJobs API: https://lynkomni.com/developers/api/jobs"""
     devices: _Devices
+    """Devices API: https://lynkomni.com/developers/api/devices"""
     base: str
     business: str
-    def __init__(self, key: str | None = None, base: str = ..., business: str = ..., version: str = ..., tries: int = ..., timeout_s: float = ..., first_wait_ms: int = ...) -> None: ...
+    def __init__(self, key: str | None = None, base: str = ..., business: str = ..., version: str = ..., tries: int = ..., timeout_s: float = ..., first_wait_ms: int = ..., proxy: str = ..., watch: Callable[[dict[str, Any]], object] | None = None, app: str = ..., opener: Callable[..., Any] | None = None) -> None: ...
+    def with_(self, **other: Any) -> LynkOmni: ...
+    aio: Any
     def request(self, method: str, path: str, query: dict[str, Any] | None = None, fields: Any = None, repeat_key: str | None = None) -> dict[str, Any]: ...
     def outbox(self, file: str | os.PathLike[str]) -> Outbox: ...
 def trusted(secret: str, header: str | None, body: str | bytes, now: float | None = None) -> bool: ...
+def sign(secret: str, body: str | bytes, now: float | None = None) -> str: ...
 def notice(secret: str, header: str | None, body: str | bytes, now: float | None = None) -> dict[str, Any]: ...

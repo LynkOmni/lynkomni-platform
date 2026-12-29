@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Kuɗin hannu da aka karɓa: {amount}",
   "of_act_created": "An ƙara a {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Zaɓi farko kafin ƙarshe, cikin kwanaki 30 da suka wuce.",
   "dp_why_alarm": "Rubuta cikakkiyar lamba daga 1 zuwa 100000.",
   "dp_why_event": "Yi amfani da ƙananan haruffa, lambobi da ɗigo, kamar report.sent.",
-  "dp_own_time": "Farko da ƙarshe na kanka"
+  "dp_own_time": "Farko da ƙarshe na kanka",
+  "dp_x_address_blocked": "An toshe wannan adireshin. Mai manhajar zai iya cire shi daga jerin.",
+  "dp_blocked_list": "Adireshin da aka toshe",
+  "dp_block": "Toshe wannan adireshin",
+  "dp_block_rule": "Babu maɓallin wannan manhajar da ke aiki daga waɗannan adireshin.",
+  "dp_steps": "Abin da aka bincika, bisa tsari",
+  "dp_step_not": "Ba a kai ba",
+  "dp_step_yes": "Yardar kasuwancin",
+  "dp_safe": "Binciken tsaro",
+  "dp_safe_networks": "Yana aiki daga kowane adireshi. Ba da izini ga na sabobin ku kawai.",
+  "dp_safe_idle": "Ba a yi amfani da shi ba har kwanaki {n}. Dakatar da shi idan babu abin da ke buƙatarsa.",
+  "dp_safe_many": "An yi amfani da shi daga adireshi {n} a rana ɗaya. Canza shi idan ba duka naku ba ne.",
+  "dp_safe_ok": "Duk maɓallan gaske suna daidai.",
+  "dp_x_body_too_big": "Abun da ke ciki ya yi girma ko ya yi zurfi da yawa. Aika kaɗan a buƙata ɗaya.",
+  "dp_pass": "Yi gajeren izini",
+  "dp_pass_rule": "Izini yana yin wani ɓangare na abin da maɓallinsa yake yi kuma yana ƙarewa da kansa. Ba da shi ga shiri maimakon maɓallin.",
+  "dp_pass_ready": "Izinin ya shirya.",
+  "dp_new_pass": "Sabon izininka",
+  "dp_log_out": "Rikodin buƙatu a sabarka",
+  "dp_log_rule": "Lamba, lokaci, izini da amsar kowace buƙata suna zuwa can, amma ba a taɓa aika abin da ke cikinta ba.",
+  "dp_did": "Wa ya canja me",
+  "dp_did_rule": "Kowane canji ga wannan manhajar, maɓallanta, ƙungiyarta da adireshinta. Ana ajiye shi shekara ɗaya."
  }
 }

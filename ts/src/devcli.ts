@@ -32,7 +32,7 @@ export const CLI_HELP: readonly (readonly [string, string])[] = [
   ["happen <api>.<records> [field=value...]", "Something happens in the shop itself"], ["record <record>", "Everything about one record"], ["log [--errors]", "Your requests, and how to fix those that failed"],
   ["listen <http://localhost:...> [event...]", "Send this app's notices to your own computer"], ["agent <name> [look|ask] [permission...]", "Let an AI tool work in this practice place, for you only"], ["agents", "Your agents, what they did and what waits for your yes"], ["yes <number>", "Say yes to a change an agent asked for"], ["no <number>", "Say no to it"], ["remove <agent>", "Take an agent away"], ["door", "The agents' door on this computer, for an AI tool to start by itself"],
   ["settings", "This app's settings as a file: lynkdev settings > lynkdev.json"], ["preview <file> [--remove]", "The steps from the app as it is to what the file says; nothing changes"], ["apply <file> [--remove]", "Do those steps. --remove also takes away what the file does not name"], ["batch <file>|results", "Many requests from one file, one a line, checked whole first"],
-  ["docs [page or error or words]", "Read the documentation here: a page, an error, or what fits your words"], ["resend", "Send the failed notices again"], ["verify <secret> <signature> <file>", "Is this notice really signed by LynkOmni?"], ["serve [--port 8787]", "Answer your own code at http://localhost, like the real API"], ["shell", "Type commands one after another"], ["help [command]", "This list"]];
+  ["docs [page or error or words]", "Read the documentation here: a page, an error, or what fits your words"], ["notices", "The notices of this app, newest first, and what became of each"], ["resend", "Send the failed notices again"], ["verify <secret> <signature> <file>", "Is this notice really signed by LynkOmni?"], ["serve [--port 8787]", "Answer your own code at http://localhost, like the real API"], ["sample [sales|invoice|notices] [language] [folder]", "Make a small project that already works, with its kit and your practice key"], ["run [--notices] [--port 8787] <your command>", "Start your program with the practice shop beside it"], ["shell", "Type commands one after another"], ["help [command]", "This list"]];
 
 /** Splits what was typed in the shell, with quotes kept together. */
 export function cliWords(line: string): string[] { const out: string[] = []; let now = "", on = false, q = ""; for (const c of line) { if (q) { if (c === q) q = ""; else now += c; } else if (c === "'" || c === '"') { q = c; on = true; } else if (/\s/.test(c)) { if (on) out.push(now); now = ""; on = false; } else { now += c; on = true; } } if (on) out.push(now); return out; }
@@ -99,6 +99,11 @@ export class DevCli {
     if (body) { try { b = JSON.parse(body); } catch { return { status: 400, body: { error: { code: "refused", message: "The body is not JSON.", fix: "Send a JSON object." } }, id: "" }; } }
     const a = this.X.call(key, s?.scope ?? "nothing:here", "practice", method, b, repeat, "127.0.0.1", s?.path ?? ""); if (a.status < 400) return { status: a.status, body: a.body, id: a.id };
     const e = (a.body as { error: { code: string; message?: string; fields?: string[] } }).error, [m, fix] = DEV_SAYS[e.code] ?? ["Refused.", ""]; return { status: a.status, body: { error: { code: e.code, message: devReason(m, e), fix, ...(e.fields ? { fields: e.fields } : {}), request_id: a.id } }, id: a.id };
+  }
+  /** What a program on this computer needs to run beside the practice shop; what is missing is made. `notices` is the address it listens at. */
+  given(notices: string | null): { key: string; secret: string; hook: string } | CliOut {
+    for (const [missing, cmd] of [[!this.app, ["start", "Sample"]], [!this.at.place, ["place", "Practice shop"]], [!this.at.key, ["key"]]] as [boolean, string[]][]) if (missing && !(cmd[0] !== "start" && this.at.key)) { const r = this.run(cmd); if (r.code) return r; }
+    if (!notices) return { key: this.at.key, secret: "", hook: "" }; const r = this.run(["listen", notices]); if (r.code) return r; const j = r.json as { secret: string; listening: string }; return { key: this.at.key, secret: j.secret, hook: j.listening };
   }
   /** The notices that are due for one address on this computer, signed; `settled` says what became of each. */
   due(hook: string, now = this.X.now()): CliDue[] {
@@ -189,6 +194,7 @@ export class DevCli {
         if (!one) return this.how(cmd); if (one === "results") { const j = a.jobs.at(-1); return j ? this.ok(LiveFiles.results(j).trimEnd(), j.rows.map((x) => ({ ref: x.ref, status: x.status, answer: x.answer }))) : this.no("No file was sent yet.", "gone"); } if (!p) return noPlace();
         const r = this.files().start(a.id, this.me, p.id, one); if (!r.ok) return this.no(CLI_WHY[r.why], r.why); if (!r.job) return { code: 1, text: `Nothing was sent.\n${this.table(r.problems.map(([n, why]) => [n ? `line ${n}` : "file", why]))}`, json: { problems: r.problems } }; return this.batchGo()!;
       }
+      case "notices": { const l = a.hooks.flatMap((h) => h.sends.map((s) => ({ number: s.n, type: s.type, state: s.state, tries: s.tries, to: h.url, said: s.said }))).sort((x, y) => y.number - x.number).slice(0, 50); return this.ok(l.length ? this.table(l.map((x) => [String(x.number), x.type, x.state, `tried: ${x.tries}`, x.to])) : "No notices yet. Try: lynkdev run --notices", l); }
       case "resend": { let n = 0; for (const h of a.hooks) { const r = X.resend(a.id, this.me, h.id); if (r.ok) n += r.n; } return this.ok(n ? `${n} notices are sent again.` : "No notice failed.", { again: n }); }
       default: return this.how(cmd);
     }

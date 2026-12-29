@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "받은 현금: {amount}",
   "of_act_created": "{date}에 추가됨",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "지난 30일 안에서 끝보다 앞선 시작을 고르세요.",
   "dp_why_alarm": "1부터 100000까지의 정수를 입력하세요.",
   "dp_why_event": "report.sent처럼 소문자, 숫자, 마침표를 사용하세요.",
-  "dp_own_time": "시작과 끝 직접 정하기"
+  "dp_own_time": "시작과 끝 직접 정하기",
+  "dp_x_address_blocked": "이 주소는 차단되었습니다. 앱 소유자가 목록에서 뺄 수 있습니다.",
+  "dp_blocked_list": "차단한 주소",
+  "dp_block": "이 주소 차단",
+  "dp_block_rule": "이 주소들에서는 이 앱의 어떤 키도 작동하지 않습니다.",
+  "dp_steps": "순서대로 확인한 것",
+  "dp_step_not": "여기까지 가지 않음",
+  "dp_step_yes": "업체의 동의",
+  "dp_safe": "안전 점검",
+  "dp_safe_networks": "모든 주소에서 작동합니다. 내 서버의 주소만 허용하세요.",
+  "dp_safe_idle": "{n}일 동안 쓰지 않았습니다. 필요한 곳이 없으면 중지하세요.",
+  "dp_safe_many": "하루에 {n}개 주소에서 쓰였습니다. 모두 내 것이 아니면 교체하세요.",
+  "dp_safe_ok": "실제 키가 모두 정상입니다.",
+  "dp_x_body_too_big": "내용이 너무 크거나 너무 깊게 중첩되어 있습니다. 한 요청에 더 적게 보내세요.",
+  "dp_pass": "단기 패스 만들기",
+  "dp_pass_rule": "패스는 키가 하는 일의 일부만 하고 저절로 끝납니다. 프로그램에는 키 대신 이것을 주세요.",
+  "dp_pass_ready": "패스가 준비되었습니다.",
+  "dp_new_pass": "새 패스",
+  "dp_log_out": "내 서버로 보내는 요청 기록",
+  "dp_log_rule": "각 요청의 번호, 시간, 권한, 답변이 그곳으로 전송되며 내용은 절대 보내지 않습니다.",
+  "dp_did": "누가 무엇을 바꿨는지",
+  "dp_did_rule": "이 앱과 키, 팀, 주소의 모든 변경 사항입니다. 1년 동안 보관됩니다."
  }
 }

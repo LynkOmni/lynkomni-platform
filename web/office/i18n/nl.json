@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Contant ontvangen: {amount}",
   "of_act_created": "Toegevoegd op {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Kies een begin vóór het einde, binnen de laatste 30 dagen.",
   "dp_why_alarm": "Typ een heel getal van 1 tot 100000.",
   "dp_why_event": "Gebruik kleine letters, cijfers en punten, zoals report.sent.",
-  "dp_own_time": "Eigen begin en einde"
+  "dp_own_time": "Eigen begin en einde",
+  "dp_x_address_blocked": "Dit adres is geblokkeerd. De eigenaar van de app kan het van de lijst halen.",
+  "dp_blocked_list": "Geblokkeerde adressen",
+  "dp_block": "Dit adres blokkeren",
+  "dp_block_rule": "Geen enkele sleutel van deze app werkt vanaf deze adressen.",
+  "dp_steps": "Wat is gecontroleerd, op volgorde",
+  "dp_step_not": "Niet bereikt",
+  "dp_step_yes": "Het akkoord van het bedrijf",
+  "dp_safe": "Veiligheidscontrole",
+  "dp_safe_networks": "Werkt vanaf elk adres. Sta alleen die van uw eigen servers toe.",
+  "dp_safe_idle": "{n} dagen niet gebruikt. Stop hem als niets hem nodig heeft.",
+  "dp_safe_many": "Op één dag vanaf {n} adressen gebruikt. Vervang hem als ze niet allemaal van u zijn.",
+  "dp_safe_ok": "Alle echte sleutels zijn in orde.",
+  "dp_x_body_too_big": "De inhoud is te groot of te diep genest. Stuur minder in één verzoek.",
+  "dp_pass": "Een korte pas maken",
+  "dp_pass_rule": "Een pas doet een deel van wat zijn sleutel doet en eindigt vanzelf. Geef die aan een programma in plaats van de sleutel.",
+  "dp_pass_ready": "De pas is klaar.",
+  "dp_new_pass": "Uw nieuwe pas",
+  "dp_log_out": "Verzoekenlogboek op uw eigen server",
+  "dp_log_rule": "Het nummer, de tijd, de toestemming en het antwoord van elk verzoek gaan daarheen, nooit de inhoud.",
+  "dp_did": "Wie wat heeft gewijzigd",
+  "dp_did_rule": "Elke wijziging van deze app, de sleutels, het team en de adressen. Eén jaar bewaard."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Espèces reçues : {amount}",
   "of_act_created": "Ajouté le {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Choisissez un début avant la fin, dans les 30 derniers jours.",
   "dp_why_alarm": "Saisissez un nombre entier de 1 à 100000.",
   "dp_why_event": "Utilisez des minuscules, des chiffres et des points, comme report.sent.",
-  "dp_own_time": "Début et fin au choix"
+  "dp_own_time": "Début et fin au choix",
+  "dp_x_address_blocked": "Cette adresse est bloquée. Le propriétaire de l'application peut la retirer de la liste.",
+  "dp_blocked_list": "Adresses bloquées",
+  "dp_block": "Bloquer cette adresse",
+  "dp_block_rule": "Aucune clé de cette application ne fonctionne depuis ces adresses.",
+  "dp_steps": "Ce qui a été vérifié, dans l'ordre",
+  "dp_step_not": "Non atteint",
+  "dp_step_yes": "L'accord de l'entreprise",
+  "dp_safe": "Contrôle de sécurité",
+  "dp_safe_networks": "Fonctionne depuis toute adresse. N'autorisez que celles de vos propres serveurs.",
+  "dp_safe_idle": "Inutilisée depuis {n} jours. Arrêtez-la si rien n'en a besoin.",
+  "dp_safe_many": "Utilisée depuis {n} adresses en un jour. Remplacez-la si elles ne sont pas toutes à vous.",
+  "dp_safe_ok": "Toutes les clés réelles sont en ordre.",
+  "dp_x_body_too_big": "Le contenu est trop grand ou a trop de niveaux. Envoyez-en moins par requête.",
+  "dp_pass": "Créer un laissez-passer court",
+  "dp_pass_rule": "Un laissez-passer fait une partie de ce que fait sa clé et se termine tout seul. Donnez-le à un programme à la place de la clé.",
+  "dp_pass_ready": "Le laissez-passer est prêt.",
+  "dp_new_pass": "Votre nouveau laissez-passer",
+  "dp_log_out": "Journal des requêtes sur votre propre serveur",
+  "dp_log_rule": "Le numéro, l’heure, l’autorisation et la réponse de chaque requête y sont envoyés, jamais son contenu.",
+  "dp_did": "Qui a changé quoi",
+  "dp_did_rule": "Chaque changement de cette application, de ses clés, de son équipe et de ses adresses. Conservé un an."
  }
 }

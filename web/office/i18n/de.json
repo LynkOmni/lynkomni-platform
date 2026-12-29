@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Bargeld erhalten: {amount}",
   "of_act_created": "Hinzugefügt am {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Wählen Sie einen Anfang vor dem Ende, innerhalb der letzten 30 Tage.",
   "dp_why_alarm": "Geben Sie eine ganze Zahl von 1 bis 100000 ein.",
   "dp_why_event": "Verwenden Sie Kleinbuchstaben, Ziffern und Punkte, etwa report.sent.",
-  "dp_own_time": "Eigener Anfang und eigenes Ende"
+  "dp_own_time": "Eigener Anfang und eigenes Ende",
+  "dp_x_address_blocked": "Diese Adresse ist gesperrt. Der Inhaber der App kann sie von der Liste nehmen.",
+  "dp_blocked_list": "Gesperrte Adressen",
+  "dp_block": "Diese Adresse sperren",
+  "dp_block_rule": "Von diesen Adressen funktioniert kein Schlüssel dieser App.",
+  "dp_steps": "Was der Reihe nach geprüft wurde",
+  "dp_step_not": "Nicht erreicht",
+  "dp_step_yes": "Zustimmung des Unternehmens",
+  "dp_safe": "Sicherheitsprüfung",
+  "dp_safe_networks": "Funktioniert von jeder Adresse. Erlauben Sie nur die Adressen Ihrer eigenen Server.",
+  "dp_safe_idle": "Seit {n} Tagen nicht benutzt. Stoppen Sie ihn, wenn ihn nichts braucht.",
+  "dp_safe_many": "An einem Tag von {n} Adressen benutzt. Ersetzen Sie ihn, wenn nicht alle Ihnen gehören.",
+  "dp_safe_ok": "Alle echten Schlüssel sind in Ordnung.",
+  "dp_x_body_too_big": "Der Inhalt ist zu groß oder zu tief verschachtelt. Senden Sie weniger in einer Anfrage.",
+  "dp_pass": "Einen Kurzzeitpass erstellen",
+  "dp_pass_rule": "Ein Pass kann einen Teil dessen, was sein Schlüssel kann, und endet von selbst. Geben Sie einem Programm ihn statt des Schlüssels.",
+  "dp_pass_ready": "Der Pass ist bereit.",
+  "dp_new_pass": "Ihr neuer Pass",
+  "dp_log_out": "Anfrageprotokoll auf Ihrem eigenen Server",
+  "dp_log_rule": "Nummer, Zeit, Berechtigung und Antwort jeder Anfrage gehen dorthin, niemals ihr Inhalt.",
+  "dp_did": "Wer was geändert hat",
+  "dp_did_rule": "Jede Änderung an dieser App, ihren Schlüsseln, ihrem Team und ihren Adressen. Ein Jahr lang aufbewahrt."
  }
 }

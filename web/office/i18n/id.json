@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Uang tunai diterima: {amount}",
   "of_act_created": "Ditambahkan pada {date}",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Pilih awal sebelum akhir, dalam 30 hari terakhir.",
   "dp_why_alarm": "Ketik bilangan bulat dari 1 sampai 100000.",
   "dp_why_event": "Gunakan huruf kecil, angka, dan titik, seperti report.sent.",
-  "dp_own_time": "Awal dan akhir sendiri"
+  "dp_own_time": "Awal dan akhir sendiri",
+  "dp_x_address_blocked": "Alamat ini diblokir. Pemilik aplikasi dapat menghapusnya dari daftar.",
+  "dp_blocked_list": "Alamat yang diblokir",
+  "dp_block": "Blokir alamat ini",
+  "dp_block_rule": "Tidak ada kunci aplikasi ini yang berfungsi dari daftar ini.",
+  "dp_steps": "Yang diperiksa, berurutan",
+  "dp_step_not": "Tidak tercapai",
+  "dp_step_yes": "Persetujuan bisnis",
+  "dp_safe": "Pemeriksaan keamanan",
+  "dp_safe_networks": "Berfungsi dari setiap alamat. Izinkan hanya alamat server Anda sendiri.",
+  "dp_safe_idle": "Tidak dipakai selama {n} hari. Hentikan jika tidak ada yang membutuhkannya.",
+  "dp_safe_many": "Dipakai dari {n} alamat dalam satu hari. Ganti jika tidak semuanya milik Anda.",
+  "dp_safe_ok": "Semua kunci asli beres.",
+  "dp_x_body_too_big": "Isinya terlalu besar atau bersarang terlalu dalam. Kirim lebih sedikit dalam satu permintaan.",
+  "dp_pass": "Buat pas singkat",
+  "dp_pass_rule": "Pas melakukan sebagian dari yang dilakukan kuncinya dan berakhir sendiri. Berikan pas ini ke program, bukan kuncinya.",
+  "dp_pass_ready": "Pas sudah siap.",
+  "dp_new_pass": "Pas baru Anda",
+  "dp_log_out": "Log permintaan di server Anda sendiri",
+  "dp_log_rule": "Nomor, waktu, izin, dan jawaban setiap permintaan dikirim ke sana, isinya tidak pernah.",
+  "dp_did": "Siapa mengubah apa",
+  "dp_did_rule": "Setiap perubahan pada aplikasi ini, kunci, tim, dan alamatnya. Disimpan selama satu tahun."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "9f2be3d5964566e1618b01c2c06981f65d6a813bb08d66dd8838c3915cacedce",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "of_act_cash": "Qullqi chaskisqa: {amount}",
   "of_act_created": "{date} nisqapi yapasqa",
@@ -14337,6 +14337,27 @@
   "dp_why_window": "Tukukuyninmanta ñawpaq qallariyta akllay, qhipa 30 p'unchaw ukhupi.",
   "dp_why_alarm": "1 manta 100000 kama hunt'a yupayta qillqay.",
   "dp_why_event": "Huch'uy qillqakunata, yupaykunata, iñukunatapas qillqay, report.sent hina.",
-  "dp_own_time": "Kikiykipa qallariyniyki tukukuyniykipas"
+  "dp_own_time": "Kikiykipa qallariyniyki tukukuyniykipas",
+  "dp_x_address_blocked": "Kay direccionqa harkasqam. Aplicacionpa dueñonmi listamanta hurquyta atin.",
+  "dp_blocked_list": "Harkasqa direccionkuna",
+  "dp_block": "Kay direccionta harkay",
+  "dp_block_rule": "Kay direccionkunamantaqa manam kay aplicacionpa ima llavenpas llamkanchu.",
+  "dp_steps": "Imakuna qawasqa, ordenninpi",
+  "dp_step_not": "Manam chayarqanchu",
+  "dp_step_yes": "Negociopa arininnin",
+  "dp_safe": "Allin waqaychasqa kayninta qaway",
+  "dp_safe_networks": "Lliw direccionmantam llamkan. Kikiykipa servidorniykikunallata saqiy.",
+  "dp_safe_idle": "{n} punchawña mana llamkachisqachu. Mana imapaqpas necesitasqa kaptinqa sayachiy.",
+  "dp_safe_many": "Huk punchawllapi {n} direccionmanta llamkachisqa. Mana llapan qampa kaptinqa huk llavewan tikray.",
+  "dp_safe_ok": "Lliw chiqap llavekuna allinmi kachkan.",
+  "dp_x_body_too_big": "Contenidoqa nishu hatunmi utaq nishu ukhunchasqam. Huk mañakuypi aswan pisillata kachay.",
+  "dp_pass": "Pisi pacha pase ruway",
+  "dp_pass_rule": "Paseqa llavenpa wakin ruwayninta ruwan, kikinmantataq tukukun. Programaman llavepa rantinpi quy.",
+  "dp_pass_ready": "Paseqa listo kachkan.",
+  "dp_new_pass": "Musuq paseyki",
+  "dp_log_out": "Mañakuykunapa qillqan kikiykipa servidorniykipi",
+  "dp_log_rule": "Sapa mañakuypa yupaynin, pachan, saqillaynin, kutichiyninpas chayman rin, ukhunpi kaqqa mana haykaqpas.",
+  "dp_did": "Pi imata tikrarqa",
+  "dp_did_rule": "Kay aplicacionpi, llavenkunapi, equiponpi, direccionninkunapipas sapa tikray. Huk wata waqaychasqa."
  }
 }
