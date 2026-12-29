@@ -134,5 +134,15 @@
  "sb_pause": "Pause {plan}",
  "sb_pause_says": "{plan} pauses on {date} and is back on {back}. It costs nothing in between.",
  "sb_wake": "Start {plan} again now",
- "sb_swap": "Swap {plan} for another plan"
+ "sb_swap": "Swap {plan} for another plan",
+ "sb_co": "Companies counted together",
+ "sb_co_lead": "Companies with the same owner can count their plans together. LynkCheck proves the owner first.",
+ "sb_co_on": "Counted together with this company",
+ "sb_co_off": "Counted alone",
+ "sb_co_prove": "Prove the owner with LynkCheck first",
+ "sb_co_join": "Count {company} together",
+ "sb_co_leave": "Count {company} alone",
+ "sb_co_join_says": "Together you pay {then} a month instead of {now}.",
+ "sb_co_leave_says": "{company} then pays {theirs} a month and you pay {mine}. Nothing more is charged today.",
+ "sb_co_back": "{amount} comes back for the days already paid."
 }

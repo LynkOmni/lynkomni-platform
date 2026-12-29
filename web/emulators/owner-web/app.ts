@@ -323,7 +323,7 @@ function sharedOwner(id: SharedPage): string {
 }
 /** LynkSaver (SAVER 9c and 10.6): the business's plans, a later part of the page; until it is here the page shows its waiting shape. */
 const PLP: PlansPage = madeLater<PlansPage>((): PlansPage => new (late<typeof PlansPage>("PlansPage"))(DATA.saverPlans, "2026-11-25",
-  [["2026-08-03", "lynkpos", "pro"], ["2026-08-20", "lynkinv", "plus"], ["2026-09-12", "lynkacc", "plus"], ["2026-10-01", "lynkcrm", "plus"]], () => DSH.pictures));
+  [["2026-08-03", "lynkpos", "pro"], ["2026-08-20", "lynkinv", "plus"], ["2026-09-12", "lynkacc", "plus"], ["2026-10-01", "lynkcrm", "plus"]], () => DSH.pictures, [{ id: "lake", name: "Lake Bakery", held: [["2026-11-03", "lynkpos", "plus"], ["2026-11-03", "lynkstock", "plus"]], proven: true }, { id: "hill", name: "Hill Tailors", held: [["2026-11-12", "lynkinv", "plus"]], proven: false }]));
 const plpLook = (): PpLook => ({ t: (k, v) => t(k, v), money: usd, locale: C.locale(), online: S.online, still: DSH.pictures, may: true, today: "2026-11-25", label: (f) => nameOf(f), tier: (x) => t(`card_${x}`), mark: (f) => { const id = iconOf(nameOf(f)); return id ? icon(id) : ""; }, esc, btn: "primary", ghost: "secondary" });
 /** What a tap on LynkSaver does; only the payment provider's own answer changes a plan that costs money now. */
 function plpAct(a: string): boolean {

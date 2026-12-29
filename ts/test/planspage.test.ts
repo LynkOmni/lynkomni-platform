@@ -28,3 +28,10 @@ test("a swap shows the difference first and keeps the number of plans", () => {
   const p = make(), n = p.clock.look("2026-11-25").count; p.act("pl:open:lynkinv", L); p.act("pl:swapping:lynkinv", L); assert.match(p.page(L), /pl:see:lynkcrm:plus/); p.act("pl:see:lynkcrm:pro", L); assert.deepEqual([p.ask!.act, p.ask!.old], ["swap", "lynkinv"]); const now = p.ask!.now, was = p.clock.charged; assert.ok(now > 0);
   assert.equal(p.act("pl:yes", L), "wait"); p.answer(true); assert.equal(p.clock.charged - was, now); assert.equal(p.clock.plans["lynkinv"], undefined); assert.equal(p.clock.look("2026-11-25").count, n); assert.equal(p.swapping, "");
 });
+test("companies of the same proven owner: the price of counting together is seen first, and going apart puts all back", () => {
+  const p = new PlansPage(P, "2026-11-25", [["2026-11-25", "lynkqueue", "plus"]], () => true, [{ id: "a", name: "Lake Bakery", held: [["2026-11-25", "lynkqueue", "plus"]], proven: true }, { id: "b", name: "Hill Tailors", held: [], proven: false }]);
+  assert.equal(p.clock.look("2026-11-25").price, 5500); p.act("pl:co:a", L); const html = p.page(L); assert.match(html, /sb_co_join_says.*110\.00.*99\.00/); assert.equal(p.clock.look("2026-11-25").price, 5500);   // 2 x 55.00 less 10%
+  p.act("pl:coyes:a", L); assert.equal(p.clock.look("2026-11-25").price, 9900); assert.match(p.page(L), /Lake Bakery/); assert.doesNotMatch(p.page(L), /data-act="pl:stop:a\|/);
+  p.act("pl:co:b", L); p.act("pl:coyes:b", L); assert.deepEqual([...p.inside], ["a"]);   // no proof, no counting
+  p.act("pl:co:a", L); assert.match(p.page(L), /sb_co_leave_says/); p.act("pl:coyes:a", L); assert.equal(p.clock.look("2026-11-25").price, 5500); assert.equal(p.clock.look("2026-11-25").count, 1);
+});
