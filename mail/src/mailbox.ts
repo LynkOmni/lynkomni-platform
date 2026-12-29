@@ -27,7 +27,7 @@ import { MailError, type Step } from "./company.js"; import type { Figures, Keep
 import { domainOf, plain, type Person } from "./address.js";
 import { randomName, utf8 } from "./bytes.js";
 import { checkDesign, type Design, type Signature } from "./signature.js";
-import { addressesIn, checkLetter, nextTime, noLetter, questions, type Question, type Head, type Letter, type LetterFile, type LetterRow, type LetterState, type SendLimits, type Trip } from "./letter.js";
+import { languageOf } from "./language.js"; import { addressesIn, checkLetter, nextTime, noLetter, questions, type Question, type Head, type Letter, type LetterFile, type LetterRow, type LetterState, type SendLimits, type Trip } from "./letter.js";
 import type { FileNote, Parcel, Proof } from "./parcel.js";
 
 export const DAY = 86_400_000, TRASH_DAYS = 30, THREAD_MAX = 300, UNDO_MS = 30 * 60_000;
@@ -546,6 +546,17 @@ export class Mailbox {
     const found = new Map<number, string>(); if (c.files && cut.length) for (const g of pieces(cut.map((r) => r["n"] as number))) for (const r of this.s.all<{ message: number; name: string }>(`SELECT rowid / 20 message, name FROM inside WHERE inside MATCH ? AND rowid / 20 IN (${marks(g.length)})`, c.files, ...g)) if (!found.has(r.message)) found.set(r.message, r.name);
     return { rows: cut.map((r) => { const f = found.get(r["n"] as number); return { ...this.row(r), ...(f ? { file: f } : {}) }; }), next: rows.length > limit ? String(cut[cut.length - 1]!["n"]) : "", wrong: c.wrong };
   }
+
+  /** The emails a question is most likely about, the best first: by their words, their names and the words in their files. What may be a trap, and what isn't sent or was thrown away, never helps to answer. */
+  near(match: string, opt: { after?: number; before?: number; limit?: number } = {}): { id: string; thread: number; at: number; mine: boolean; who: string; subject: string; raw: string; code: string; file: string; part: string }[] {
+    if (!match) return []; const where = `m.place NOT IN ('spam', 'trash', 'held', 'door', 'drafts', 'scheduled') AND m.at >= ? AND m.at < ?`, span = [opt.after ?? 0, opt.before ?? Number.MAX_SAFE_INTEGER], score = new Map<number, number>(), files = new Map<number, { name: string; row: number }>(), limit = Math.min(opt.limit ?? 12, 40);
+    this.s.all<{ n: number }>(`SELECT m.n FROM words JOIN messages m ON m.n = words.rowid WHERE words MATCH ? AND ${where} ORDER BY bm25(words, 5.0, 3.0, 1.0, 1.0, 3.0), m.at DESC LIMIT 60`, match, ...span).forEach((r, i) => score.set(r.n, 1 / (8 + i)));
+    this.s.all<{ n: number; row: number; name: string }>(`SELECT m.n, inside.rowid row, inside.name name FROM inside JOIN messages m ON m.n = inside.rowid / 20 WHERE inside MATCH ? AND ${where} ORDER BY bm25(inside), m.at DESC LIMIT 60`, match, ...span).forEach((r, i) => { if (files.has(r.n)) return; files.set(r.n, { name: r.name, row: r.row }); score.set(r.n, (score.get(r.n) ?? 0) + 1 / (8 + i)); });
+    const out: ReturnType<Mailbox["near"]> = []; for (const [n] of [...score].sort((a, b) => b[1] - a[1] || b[0] - a[0])) { if (out.length >= limit) break; const r = one(this.s, `SELECT ${COLS} FROM messages m WHERE m.n = ?`, n); if (!r) continue; const m = this.row(r), f = files.get(n); if (this.unsure(m.id).length) continue; out.push({ id: m.id, thread: m.thread, at: m.at, mine: m.mine, who: m.from.name || m.from.address, subject: m.subject, raw: m.raw, code: m.code, file: f?.name ?? "", part: f ? one<{ body: string }>(this.s, "SELECT body FROM inside WHERE rowid = ?", f.row)?.body ?? "" : "" }); }
+    return out;
+  }
+  /** The languages the newest emails are written in, so a question in one finds an email in another. */
+  tongues(): string[] { const c = new Map<string, number>(); for (const r of this.s.all<{ preview: string }>("SELECT preview FROM messages WHERE mine = 0 AND place NOT IN ('spam', 'trash', 'held', 'door') ORDER BY n DESC LIMIT 60")) { const l = languageOf(r.preview, ""); if (l) c.set(l, (c.get(l) ?? 0) + 1); } return [...c].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([l]) => l); }
 
   // ---- sorting the inbox ------------------------------------------------------------------------------------------------------------
   /** How the inbox is laid out; empty until the person chose. */

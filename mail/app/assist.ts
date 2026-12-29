@@ -8,7 +8,7 @@ import { plainOf } from "./net.js";
 import { skeletonHtml } from "../../ts/src/placeholder.js";
 import { LANGS } from "../src/smart.js";
 import type { Word } from "./words.js";
-interface State { /** Several people may write one email. */ together?: boolean; /** How many days the time machine goes back; 0 without it. */ past?: number; /** The open cases this person may search. */ cases?: number; paper?: boolean; sees?: boolean; voice?: boolean; hears?: boolean; talk?: boolean; ready: boolean; company: boolean; mine: boolean; used: number; most: number | null; again: number }
+interface State { /** Questions to the person's own emails are in the plan. */ asks?: boolean; /** Several people may write one email. */ together?: boolean; /** How many days the time machine goes back; 0 without it. */ past?: number; /** The open cases this person may search. */ cases?: number; paper?: boolean; sees?: boolean; voice?: boolean; hears?: boolean; talk?: boolean; ready: boolean; company: boolean; mine: boolean; used: number; most: number | null; again: number }
 interface Short { points: string[]; check: string[]; cut: boolean; count: number }
 interface Words { subject: string; text: string; from: string; check: string[] }
 export interface AssistHost { t: (w: Word, x?: Record<string, string | number>) => string; i: (n: string) => string; ask: Ask | undefined; door: Door; real(box: string): string; pop(html: string | null, from?: HTMLElement | null): void; toast(text: string, undo?: () => void): void; trouble(a: Answer): void; root(): HTMLElement; /** Whether real answers come; in the preview they are prepared ones, and it says so. */ live: boolean; reading(): void; prefs(): void
@@ -30,13 +30,14 @@ export class Assist {
   /** Asks once what is there; a screen that is open already shows it then. */
   look(again = false): Promise<void> { if (this.asked && !again) return this.asked; return this.asked = this.fetch(); }
   private async fetch(): Promise<void> { if (!this.h.ask) return; const a = await this.h.ask("smart"); if (a.error) { this.asked = null; return; } const was = this.on; this.st = a.v as State; if (this.on !== was) this.h.reading(); }
+  get asks(): boolean { return this.on && this.st?.asks === true; }
   get together(): boolean { return this.st?.together === true; }
   get past(): number { return this.st?.past ?? 0; }
   /** Whether the owner of the mail named this person for an open case. */ get cases(): boolean { return (this.st?.cases ?? 0) > 0; }
   /** Letters on paper are in the plan; a model may read a picture. */ paper(): { on: boolean; sees: boolean } { return { on: this.st?.paper === true, sees: this.on && this.st?.sees === true }; }
   /** Voice messages are in the plan; a model may write down what is said. */ voice(): { voice: boolean; hears: boolean } { return { voice: this.st?.voice === true, hears: this.on && this.st?.hears === true }; }
   get on(): boolean { return !!this.st && this.st.ready && this.st.company && this.st.mine; }
-  private sample(): string { return this.h.live ? "" : ` ${this.h.t("ht_sample")}`; }
+  sample(): string { return this.h.live ? "" : ` ${this.h.t("ht_sample")}`; }
   private left(): string { const s = this.st; return !s || s.most === null ? "" : this.h.t(s.used >= s.most ? "ht_none_left" : "ht_left", { n: s.used, m: s.most, t: new Date(s.again).toLocaleDateString([], { day: "numeric", month: "long", timeZone: "UTC" }) }); }
   /** What the settings say: whether it is there, on, and how much of it is left. */
   row(): { on: boolean; can: boolean; says: string } | null { const s = this.st; return !s ? null : { on: this.on, can: s.ready && s.company, says: !s.ready ? this.h.t("ht_soon") : !s.company ? this.h.t("ht_company_off") : `${this.h.t("ht_say")}${this.left() ? ` ${this.left()}` : ""}` }; }
@@ -50,7 +51,7 @@ export class Assist {
     return `<section class="aid" aria-label="${t("ht_short")}"><header><h2>${this.h.i("short")}${t("ht_short")}</h2><button class="ib" data-act="ht_shut" aria-label="${t("close")}">${this.h.i("close")}</button></header><ul>${s.points.map((p) => `<li dir="auto">${esc(p)}</li>`).join("")}</ul>${this.check(s.check)}<p class="hint">${t("ht_machine")}${s.cut ? ` ${t("ht_cut")}` : ""}${this.sample()}</p></section>`;
   }
   /** Figures that stand nowhere in what was read are named, so nobody trusts them unseen. */
-  private check(l: string[]): string { return l.length ? `<p class="note warn">${this.h.i("warning")}<span>${this.h.t(l.length === 1 ? "ht_check_one" : "ht_check", { x: `<b><bdi>${l.map(esc).join("</bdi></b>, <b><bdi>")}</bdi></b>` })}</span></p>` : ""; }
+  check(l: string[]): string { return l.length ? `<p class="note warn">${this.h.i("warning")}<span>${this.h.t(l.length === 1 ? "ht_check_one" : "ht_check", { x: `<b><bdi>${l.map(esc).join("</bdi></b>, <b><bdi>")}</bdi></b>` })}</span></p>` : ""; }
   private async short(c: Conv): Promise<void> {
     const k = this.key(c); if (this.shorts.has(k)) return; this.shorts.set(k, "busy"); this.h.reading(); const a = await this.h.ask!("smart.short", { box: this.h.real(c.box), thread: this.h.door.thread?.(c.id) ?? 0, lang: this.ui() }); if (a.error) { this.shorts.delete(k); this.h.trouble(a); } else { this.shorts.set(k, a.v as Short); void this.look(true); } this.h.reading();
   }

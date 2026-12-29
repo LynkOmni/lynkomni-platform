@@ -8,5 +8,10 @@ export function languageOf(text: string, own: string): string {
   const t = text.slice(0, 4000), letters = (t.match(/\p{L}/gu) ?? []).length; if (!letters) return own; for (const [r, l] of LETTERS) if ((t.match(r) ?? []).length > letters * 0.25) return OWN[l]?.find(([x]) => (t.match(x) ?? []).length > 1)?.[1] ?? l;
   const words = t.toLowerCase().match(/\p{L}+/gu) ?? []; let best = own, most = 1; for (const [l, s] of Object.entries(SMALL)) { const set = new Set(s.split(" ")), n = words.filter((w) => set.has(w)).length; if (n > most) { most = n; best = l; } } return best;
 }
+const EVERY = new Set(Object.values(SMALL).flatMap((l) => l.split(" ")));
+/** Whether this is one of the small words that stand in every sentence. */
+export const small = (w: string): boolean => EVERY.has(w) || ASKS.has(w);
+/** The words questions are made of. */
+const ASKS = new Set("what when where who whom whose which why how does did do has had was were will would can could should our us me my mine any there about from by at be been not or if it he she they them his her their an in on into quand quel quelle quels quelles comment pourquoi combien qui quoi où ce cette mon ma mes son sa ses wann was wer wie wo warum welche welcher welches mein meine unser unsere hat haben war wird cuándo cuando qué quién quien dónde donde cómo cuánto mi mis tu su quando quanto quem onde meu minha nosso nossa chi dove".split(" "));
 /** Every language that can be told apart here. */
 export const TOLD = [...new Set([...LETTERS.map(([, l]) => l), ...Object.keys(SMALL), ...Object.values(OWN).flatMap((l) => l.map(([, x]) => x))])].sort();
