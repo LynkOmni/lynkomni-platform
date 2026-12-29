@@ -60,7 +60,9 @@
 @keyframes bk-lit { 0%, 100% { opacity: .95; } 60% { opacity: .35; } } @keyframes bk-twinkle { from { opacity: .45; } to { opacity: 1; } } @keyframes bk-beam { from { transform: rotate(-7deg); } to { transform: rotate(8deg); } } @keyframes bk-eq { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
 @keyframes bk-fall { from { translate: 0 0; } to { translate: 40px 1060px; } } @keyframes bk-fire { from { transform: scale(.88, .9); } to { transform: scale(1.06, 1.1); } } @keyframes bk-swing { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
 /* Places to sleep (ts/src/stayshopview.ts): pictures, rooms and every way a room is sold. */
-.sl-open { align-items: flex-start; }
+.sl-open { align-items: flex-start; flex-wrap: wrap; }
+.sl-open .bc-txt { flex: 1 1 130px; }
+.sl-open .bc-price { flex: 1 1 100%; }
 .sl-pic { flex: none; display: grid; place-items: center; inline-size: 112px; block-size: 112px; border-radius: var(--radius-control); overflow: hidden; background: var(--bg-subtle); }
 .sl-pic img, .sl-shot img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
 .sl-pics { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-block: 8px; }
@@ -80,5 +82,5 @@
 .sl-cmp th, .sl-cmp td { text-align: start; padding: 8px 10px; border-block-end: 1px solid var(--border-subtle); min-inline-size: 110px; vertical-align: top; }
 .sl-bar { display: inline-block; inline-size: 90px; block-size: 6px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; vertical-align: middle; margin-inline-end: 8px; }
 .sl-bar i { display: block; block-size: 100%; background: var(--brand-ink); }
-@container (min-width: 700px) { .sl-pic { inline-size: 200px; block-size: 150px; } .sl-way { grid-template-columns: minmax(0, 1fr) auto auto; } .sl-way > button, .sl-way > .bc-f { grid-column: auto; } }
+@container (min-width: 700px) { .sl-open { flex-wrap: nowrap; } .sl-open .bc-price { flex: none; } .sl-pic { inline-size: 200px; block-size: 150px; } .sl-way { grid-template-columns: minmax(0, 1fr) auto auto; } .sl-way > button, .sl-way > .bc-f { grid-column: auto; } }
 .sl-open .bc-price { min-inline-size: 104px; }

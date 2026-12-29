@@ -96,7 +96,7 @@ export class LiveStays {
   }
   /** People over rooms of different sizes: everyone needs a bed, and each room a grown-up. */
   private over(rooms: readonly StRoom[], a: Pick<StAsk, "adults" | "young">): StGroup[] | null {
-    const g = rooms.map((): StGroup => ({ guests: 1, young: [] })); let left = a.adults - rooms.length; if (left < 0) return null; const place = (put: (x: StGroup) => StGroup): boolean => { const i = rooms.map((r, k) => ({ k, free: r.fits - g[k]!.guests - g[k]!.young.length, ok: stFits(r, put(g[k]!)) })).filter((x) => x.ok).sort((x, y) => y.free - x.free)[0]; if (!i) return false; g[i.k] = put(g[i.k]!); return true; };
+    const g = rooms.map((): StGroup => ({ guests: 1, young: [] })); let left = a.adults - rooms.length; if (left < 0) return null; const place = (put: (x: StGroup) => StGroup): boolean => { const i = rooms.map((r, k) => ({ k, free: r.fits - g[k]!.guests - g[k]!.young.length, ok: stFits(r, put(g[k]!)) })).filter((x) => x.ok).sort((x, y) => y.free - x.free || g[x.k]!.guests + g[x.k]!.young.length - g[y.k]!.guests - g[y.k]!.young.length)[0]; if (!i) return false; g[i.k] = put(g[i.k]!); return true; };
     for (; left > 0; left--) if (!place((x) => ({ ...x, guests: x.guests + 1 }))) return null; for (const y of [...a.young].sort((p, q) => q - p)) if (!place((x) => ({ ...x, young: [...x.young, y] }))) return null; return g;
   }
 
