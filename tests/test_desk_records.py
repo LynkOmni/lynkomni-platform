@@ -1,0 +1,83 @@
+"""What the desks of a hotel or a host keep together (services/desk_records.py), and what it changes for a customer (core/stay_rules.py). Every expected figure is worked by hand beside it."""
+import json, os, subprocess, sys, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from tests.test_bookings_cloud import Base, D, H, T0  # noqa: E402
+
+
+class Records(Base):
+    def setUp(self):
+        super().setUp(); self.r = self.p.desk_records; self.p.shared.set_role(self.m, "cleo", "auditor", self.m); self.p.shared.set_role(self.m, "mia", "manager", self.m)
+        self.inn = self.ok(self.m, "place", name="Inn", zone="Europe/Paris")["id"]; self.rooms = [self.ok(self.m, "unit", place=self.inn, name=f"R{i}", kind="room", fits=2)["id"] for i in range(3)]
+        self.room = self.ok(self.m, "service", place=self.inn, name="Room", way="nights", kind="stay", price=10000, currency="EUR", more={"needs": [self.rooms]})["id"]
+        self.stay = {"date": "2026-12-20", "nights": 2, "guests": 2}
+
+    def write(self, by, c, i, data, v=0, app="hotel", who=None): return self.r.call(who or by, self.m, "write", {"app": app, "list": [{"c": c, "id": i, "v": v, "by": by, "data": data}]}, self.t)["done"][0]
+    def good(self, *a, **k): x = self.write(*a, **k); self.assertTrue(x["ok"], x); return x["v"]
+    def why(self, *a, **k): return self.write(*a, **k).get("why")
+    def booked(self, cu="cu1", **ask): h = self.ok(cu, "hold", service=self.room, ask={**self.stay, **ask}); self.ok(cu, "book", booking=h["id"]); return h["id"]
+    def tax(self): self.good("max", "taxes", self.inn, [{"id": "tx1", "name": "City tax", "how": "guest_night", "amount": 250, "from": "2026-01-01", "to": None, "free_under": 16, "most_nights": 7, "counts": "night"}])
+    def item(self, key, b, amount=1500, n=2, **x): return {"key": key, "booking": b, "kind": "food", "name": "Breakfast", "n": n, "each": amount, "amount": n * amount, "t": T0, "by": "dee", "to": [{"who": "guest", "amount": n * amount}], **x}
+    def pay(self, key, b, way="card", ref=None): return {"key": key, "booking": b, "who": "guest", "way": way, "amount": 1000, "t": T0, "by": "dee", "ref": ref}
+    def home(self, **x): self.good("max", "homes", self.room, {"service": self.room, "owner": "hal", "manager": "max", "kind": "flat", "at": {"lat": 1, "lon": 2}, "street": "Rue A", "has": [], "limit": None, "licence": None, "hidden": None, "ends": None, **x}, app="homes")
+
+    def test_a_customer_sees_the_towns_tax_in_the_first_price(self):
+        self.tax(); q = self.ok("cu1", "hold", service=self.room, ask=self.stay)["quote"]; self.assertEqual(q["total"], 21000, "2 x 100.00 and 2 guests x 2 nights x 2.50")
+        self.assertEqual(self.ok("cu2", "hold", service=self.room, ask={**self.stay, "young": [9]})["quote"]["total"], 20500, "a child of 9 pays no tax")
+
+    def test_rooms_an_agent_holds_are_not_sold_to_others_until_they_go_back(self):
+        self.good("max", "holds", "ag1", {"id": "ag1", "agent": "Sun Travel", "service": self.room, "rooms": 2, "from": "2026-12-15", "to": "2026-12-31", "release_days": 5}); self.booked()
+        self.assertEqual(self.do("cu2", "hold", service=self.room, ask=self.stay)["why"], "full", "3 rooms, 1 sold, 2 held")
+        self.assertEqual(self.do("cu2", "hold", service=self.room, ask={**self.stay, "agent": "Sun Travel"})["why"], "full", "nobody gets them by saying so")
+        self.t = T0 + 8 * D; self.assertTrue(self.do("cu2", "hold", service=self.room, ask=self.stay)["ok"], "16 December: five days before the night of the 21st and the 20th they are free again")
+
+    def test_a_home_that_was_reported_or_is_out_of_nights_takes_nobody(self):
+        self.home(limit={"nights": 3, "per": "year"}); self.booked(); self.assertEqual(self.do("cu2", "hold", service=self.room, ask={**self.stay, "date": "2026-12-26"})["why"], "night_limit", "2 of 3 nights are used")
+        h = {**self.r.all(self.m, "homes", "homes")[self.room]}; v = self.r.call("dee", self.m, "read", {"app": "homes"}, self.t)["rows"][0]["v"]
+        self.assertEqual(self.why("dee", "homes", self.room, {**h, "limit": None}, v, app="homes"), "not_allowed"); v = self.good("dee", "homes", self.room, {**h, "hidden": "report"}, v, app="homes"); self.assertEqual(self.do("cu3", "hold", service=self.room, ask={**self.stay, "nights": 1, "date": "2026-12-28"})["why"], "not_open")
+        self.assertEqual(self.why("dee", "homes", self.room, {**h, "hidden": None}, v, app="homes"), "not_allowed", "who hid it at the desk does not bring it back"); self.good("max", "homes", self.room, {**h, "hidden": None}, v, app="homes")
+
+    def test_a_month_has_its_own_price(self):
+        self.home(); self.good("max", "long", self.room, {"week_bp": 1000, "month_bp": 2500}, app="homes"); self.assertEqual(self.ok("cu1", "hold", service=self.room, ask={**self.stay, "nights": 7})["quote"]["total"], 63000, "7 x 100.00 less 10%")
+        self.assertEqual(self.ok("cu2", "hold", service=self.room, ask={**self.stay, "nights": 28})["quote"]["total"], 210000, "28 x 100.00 less 25%")
+
+    def test_a_record_somebody_else_changed_is_never_written_over(self):
+        b = self.booked(); v = self.good("dee", "items", "k1", self.item("k1", b)); self.assertEqual(self.good("dee", "items", "k1", self.item("k1", b)), v, "the same twice is one")
+        x = self.write("max", "items", "k1", self.item("k1", b, 900)); self.assertEqual((x["why"], x["data"]["amount"], x["v"]), ("changed", 3000, v)); self.assertGreater(self.good("max", "items", "k1", self.item("k1", b, 900), v), v)
+
+    def test_a_page_never_says_that_a_provider_paid(self):
+        b = self.booked(); self.assertEqual(self.why("dee", "paid", "p1", self.pay("p1", b, ref="pay_9")), "provider"); v = self.good("dee", "paid", "p1", self.pay("p1", b)); self.good("dee", "paid", "p2", self.pay("p2", b, "cash", "p2"))
+        self.assertTrue(self.r.provider(self.m, "hotel", "paid", "p1", "pay_1")["ok"]); self.assertTrue(self.r.provider(self.m, "hotel", "paid", "p1", "pay_1")["ok"]); self.assertEqual(self.r.provider(self.m, "hotel", "paid", "p1", "pay_2")["why"], "paid_already")
+        v = max(r["v"] for r in self.r.call("dee", self.m, "read", {"app": "hotel"}, self.t)["rows"] if r["id"] == "p1"); self.assertEqual(self.why("max", "paid", "p1", None, v), "paid"); self.assertEqual(self.why("max", "paid", "p1", self.pay("p1", b), v), "paid")
+        plan = {"booking": b, "parts": [{"due": 1, "amount": 5, "ref": None, "t": None}, {"due": 2, "amount": 5, "ref": None, "t": None}], "grace_days": 1, "late_fee": 0, "fees": []}; self.good("dee", "plans", b, plan); self.assertTrue(self.r.provider(self.m, "hotel", "plans", b, "pay_3", 1)["ok"]); self.assertEqual(self.r.all(self.m, "hotel", "plans")[b]["parts"][1]["ref"], "pay_3")
+
+    def test_who_may_and_who_must_be_somebody_else(self):
+        b = self.booked(); pic = {"print": "a", "t": 1}; c = {"id": "dm1", "booking": b, "amount": 5000, "before": pic, "after": {"print": "b", "t": 2}, "by": "max", "t": T0, "state": "disputed", "settled": None, "taken": 0}
+        self.assertEqual(self.why("dee", "taxes", self.inn, []), "not_allowed"); self.assertEqual(self.r.call("cu1", self.m, "read", {"app": "hotel"}, self.t)["why"], "not_allowed"); v = self.good("max", "claims", "dm1", c); won = {**c, "state": "taken", "taken": 5000}
+        self.assertEqual(self.why("dee", "claims", "dm1", {**won, "settled": "dee"}, v), "not_allowed"); self.assertEqual(self.why("max", "claims", "dm1", {**won, "settled": "max"}, v), "someone_else"); self.assertEqual(self.why("dee", "claims", "dm1", {**won, "settled": "mia"}, v), "not_allowed", "nobody signs with another's name"); self.good("mia", "claims", "dm1", {**won, "settled": "mia"}, v)
+        n = self.rooms[0]; v = self.good("cleo", "rooms", n, {"unit": n, "state": "clean", "by": "cleo", "t": 1}); self.assertEqual(self.why("cleo", "rooms", n, {"unit": n, "state": "checked", "by": "cleo", "t": 2}, v), "someone_else"); self.good("dee", "rooms", n, {"unit": n, "state": "checked", "by": "dee", "t": 2}, v)
+        p = {"id": "po1", "owner": "hal", "to": "acct", "by": "max", "t": 1, "state": "waits_for_host"}; v = self.good("max", "payouts", "po1", p, app="homes"); self.assertEqual(self.why("max", "payouts", "po1", {**p, "state": "agreed"}, v, app="homes"), "not_allowed", "only the host's own yes")
+
+    def test_who_cleans_sees_the_rooms_and_never_a_bill(self):
+        b = self.booked(); self.good("dee", "items", "k1", self.item("k1", b)); self.good("dee", "rooms", self.rooms[0], {"unit": self.rooms[0], "state": "dirty", "by": "dee", "t": 1})
+        self.assertEqual([r["c"] for r in self.r.call("cleo", self.m, "read", {"app": "hotel"}, self.t)["rows"]], ["rooms"]); self.assertEqual(self.why("cleo", "items", "k2", self.item("k2", b)), "not_allowed")
+
+    def test_broken_figures_and_strangers_bookings_are_refused(self):
+        b = self.booked(); self.assertEqual(self.why("dee", "items", "k1", self.item("k1", b, 15.5)), "none"); self.assertEqual(self.why("dee", "items", "k1", {**self.item("k1", b), "amount": 1}), "parts"); self.assertEqual(self.why("dee", "items", "k1", self.item("other", b)), "none"); self.assertEqual(self.why("dee", "items", "k1", self.item("k1", "0192f0c1-0000-4000-8000-000000000009")), "no_booking")
+        self.assertEqual(self.why("dee", "nothing", "k1", {}), "none"); self.assertEqual(self.r.call("dee", self.m, "write", {"app": "hotel"}, self.t)["why"], "none")
+
+    def test_a_desk_gets_what_is_new_and_nothing_of_stays_long_gone(self):
+        b = self.booked(); v = self.good("dee", "items", "k1", self.item("k1", b)); r = self.r.call("dee", self.m, "read", {"app": "hotel", "since": v}, self.t); self.assertEqual((r["n"], r["rows"]), (v, [])); self.good("dee", "items", "k1", None, v)
+        self.assertEqual(self.r.call("dee", self.m, "read", {"app": "hotel", "since": v}, self.t)["rows"][0]["data"], None); self.good("dee", "items", "k3", self.item("k3", b)); self.t = T0 + 60 * D; self.assertEqual([x["id"] for x in self.r.call("dee", self.m, "read", {"app": "hotel"}, self.t)["rows"]], ["k1"])
+        a, c = (self.r.call("dee", self.m, "desk", {"app": "hotel", "device": d}, self.t)["desk"] for d in ("one", "two")); self.assertNotEqual(a, c); self.assertEqual(self.r.call("max", self.m, "desk", {"app": "homes", "device": "one"}, self.t)["desk"], a)
+
+    def test_no_name_leaves_the_vault(self):
+        b = self.booked(); self.good("dee", "groups", "gr1", {"id": "gr1", "name": "Acme", "company": "Acme", "bookings": [b], "names": {"$map": [[b, "Ada Eze"]]}, "route": {}, "changes": 0}); db = self.p.c.store.db
+        self.assertNotIn("Ada Eze", json.dumps([r[0] for r in db.execute("select v from imp_dr_records")])); self.assertNotIn("Ada Eze", json.dumps(self.p.c.store.since(self.m, 0), default=str)); self.assertIn("Ada Eze", json.dumps(self.r.all(self.m, "hotel", "groups")))
+
+    def test_the_page_and_the_cloud_still_agree(self):
+        for f in ("stay_rules_vectors", "desk_records_vectors", "desk_records_register"): self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", f + ".py"), "--check"], capture_output=True, text=True).returncode, 0, f)
+
+
+if __name__ == "__main__": unittest.main()

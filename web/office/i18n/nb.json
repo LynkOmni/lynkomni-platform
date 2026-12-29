@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Det er ingenting å gi tilbake.",
   "bo_why_notice": "Det er for snart.",
   "bo_why_number": "Et tall mangler eller stemmer ikke.",
+  "bo_why_other": "Dette ble endret på en annen enhet. Det du ser nå, er det nyeste.",
   "bo_why_over": "Det gjelder ikke den dagen.",
   "bo_why_past": "Den tiden er over.",
   "bo_why_pay_first": "Dette må betales først.",

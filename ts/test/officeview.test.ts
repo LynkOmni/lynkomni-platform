@@ -7,6 +7,7 @@ import { test } from "node:test";
 import { PORT_DOORS } from "../src/portview.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { DeskCloud } from "../src/deskcloud.js";
 import { OfficeView } from "../src/officeview.js";
 import { OFFICE_PAGES, OFFICE_SERVICES } from "../src/officepages.js";
 import { CRM_PAGES } from "../src/crmview.js";
@@ -1138,6 +1139,16 @@ test("LynkBooking on the way: platforms, help, money for a delay, and every limi
   put("yk", "truck"); put("yc", "5000"); act("sailput"); assert.equal(note(), EN["ln_why_deck"]); put("yk", "foot"); put("yc", ""); put("yw", ""); put("yp", "200"); act("sailput"); assert.equal(note(), EN["bo_why_full"]); put("gm", "790"); act("gatecm"); assert.match(note()!, /\$14\.00/);   // 4.20 m is 9 half metres, 7.90 m is 16, at 2.00 each
   act("rampclose"); assert.ok(clean("bk_boats").includes("Not on board yet: ")); put("zr", "Checked by hand"); act("rampclose"); assert.ok(clean("bk_boats").includes(EN["ln_ramp_closed"]!)); act("storm"); assert.equal(note(), EN["cm_why_reason"]); put("zq", "Strong wind"); act("storm"); assert.equal(note(), "Moved: 3. Still without a place: 0"); clean("bk_boats");
   put("zn", "Bird Island"); put("zt", "25:00"); act("sailadd"); assert.equal(note(), EN["bo_why_time"]); put("zt", "16:00"); put("zp", "50"); act("sailadd"); assert.ok(clean("bk_boats").includes("Bird Island"));
+});
+test("a hotel's rooms on a real business: a change waits on the device, then goes to the cloud with who did it, and another desk's change is shown", async () => {
+  const sent: { c: string; id: string; by: string; v: number; data: unknown }[] = [], room = { id: "un1", place: "pl1", name: "101", kind: "room", fits: 2, hours: null, stopped: false }; let on = true, other: unknown = null;
+  const base = { ok: true, n: 9, now: 1796720400, checked: true, places: [{ id: "pl1", name: "Inn", zone: "Europe/Paris" }], units: [room], services: [{ id: "sv2", place: "pl1", name: "Room", way: "nights", kind: "stay", per: "night", price: 10000, currency: "EUR", minutes: 60, before: 0, after: 0, step: 15, needs: [["un1"]], joins: [], rule: "flexible", late_bp: 0, no_show_bp: 0, deposit_bp: 0, cash: true, approve: false, long_hold_s: 0, per_person: null, groups: {}, seasons: [], codes: {}, enter: 900, leave: 660 }], sessions: [], busy: [], bookings: [], waits: [], old: [], plus: { rules: {}, last: {}, forms: {}, passes: [], kinds: [], gifts: [], reviews: [], answers: {}, stars: {} } };
+  const people = [{ id: "dee", role: "desk" }], cloud = new DeskCloud("biz", people, () => "CODE", async () => { if (!on) throw new Error("no net"); return structuredClone(base); }, { now: () => 1796720400, after: () => undefined, refused: () => undefined });
+  const records = async (op: string, a: Record<string, unknown>) => { if (!on) throw new Error("no net"); if (op === "desk") return { ok: true, desk: 4 }; if (op === "write") { const l = a["list"] as typeof sent; if (a["app"] === "hotel") sent.push(...l); return { ok: true, done: l.map((x) => (other ? { c: x.c, id: x.id, ok: false, why: "changed", v: 7, data: other } : { c: x.c, id: x.id, ok: true, v: 5 })) }; } return { ok: true, n: 5, rows: [] }; };
+  const v = new OfficeView({ t, money: (n) => String(n), icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role: "cashier", user: "dee", today: "2026-12-08", taxBp: () => 0, desk: { cloud, who: "dee", name: "Dee", people, now: () => 1796720400, records } }), draw = (): string => v.draw("lynkbooking", "bk_rooms"), rest = (): Promise<void> => new Promise((r) => setTimeout(r, 5));
+  draw(); assert.ok(await cloud.flush()); assert.ok(draw().includes("101")); on = false; v.act("of:bo:room:un1:dirty"); await rest(); assert.ok(draw().includes("[queued]"), "the page says that it waits"); assert.equal(sent.length, 0);
+  on = true; assert.ok(await cloud.flush()); assert.deepEqual(sent.map((x) => [x.c, x.id, x.by, x.v]), [["rooms", "un1", "dee", 0]]); assert.ok(!draw().includes("[queued]"));
+  other = { unit: "un1", state: "closed", by: "max", t: 1796720401 }; v.act("of:bo:room:un1:clean"); await rest(); assert.ok(draw().includes(EN["bo_why_other"]!)); assert.equal(v.bo.hotel.rooms.get("un1")!.state, "closed");
 });
 test("LynkBooking's rental desk: cars and prices, handing out, taking back, a bill with proof, a fine, a recall and a theft", () => {
   const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), note = (): string => B.note?.text ?? "", g = (r: number, k: string, x: string) => v.input(`of:bo:crgrid:cr:${r}:${k}`, x), C = () => B.rent.C;

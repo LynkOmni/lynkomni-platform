@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Akukho okungabuyiselwa.",
   "bo_why_notice": "Lokho kuseduze kakhulu.",
   "bo_why_number": "Inombolo ayikho noma ayilungile.",
+  "bo_why_other": "Lokhu kushintshwe kwenye enye idivayisi. Okubonayo manje kungokwakamuva.",
   "bo_why_over": "Akusebenzi ngalolo suku.",
   "bo_why_past": "Leso sikhathi sesidlulile.",
   "bo_why_pay_first": "Lokhu kufanele kukhokhelwe kuqala.",

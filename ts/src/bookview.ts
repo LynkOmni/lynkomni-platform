@@ -4,7 +4,9 @@
  *  product. Words live in web/office (prefix bo_). The host binds data-act (of:bo:...) and data-in (of:bo:...). */
 import { BOOKFIND } from "./bookfind.generated.js";
 import { BOOKINGS } from "./bookings.generated.js";
-import type { DeskCloud } from "./deskcloud.js";
+import type { DeskCloud, DkCall } from "./deskcloud.js";
+import { DeskRecords } from "./deskrecords.js";
+import type { DrHost } from "./deskrecords.js";
 import { LiveBooking, bkAt, bkDate, bkDay, bkMinute, bkShare, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkKind, BkRes, BkRule, BkService, BkUnit, BkWay } from "./booklive.js";
 import { LiveBookingPlus } from "./bookplus.js";
@@ -38,12 +40,12 @@ import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 type Bf = (k: string, v?: Record<string, string | number>) => string;
 /** A real business: its live bookings (ts/src/deskcloud.ts) and who is signed in here. */
-export interface BoDesk { cloud: DeskCloud; who: string; name: string; people: readonly { id: string; role: string }[]; now: () => number }
+export interface BoDesk { cloud: DeskCloud; who: string; name: string; people: readonly { id: string; role: string }[]; now: () => number; /** The records of a hotel or a host beside its bookings (services/desk_records.py). */ records?: DkCall; /** Keeps on this device what has not reached the cloud. */ box?: (app: string) => Pick<DrHost, "keep" | "kept">; /** What could not stand, and why. */ refused?: (c: string, why: string) => void }
 export interface BoCtx { /** Booking for work of a real business (services/booking_work.py). */ work?: WkCall; /** What was brought to a place and paid, for the till of this device. */ sold?: (sale: PvSale) => void; desk?: BoDesk; /** One of the five states, with its word (ts/src/officeview.ts). */ chip?: (state: "queued") => string; t: Bf; icon: (id: string) => string; today: string; /** The reader's language. */ locale: () => string; /** The time zone of the business's own country. */ zone: () => string; /** False while there is no internet. */ online?: () => boolean; /** The door to the cloud for the layouts of a real business (ts/src/layoutcloud.ts). */ layouts?: { call: LcCall; who: string }; /** The whole page once more, after the cloud answered. */ redraw?: () => void; currency: () => string; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null; /** The smaller parts of one unit of a currency. */ unit: (currency: string) => number }
 export const BO_PAGES = ["bk_day", "bk_calendar", "bk_waiting", ...HO_PAGES, ...HM_PAGES, ...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SHOWDESK_PAGES, ...VISITDESK_PAGES, ...HIRE_PAGES, "bk_plan", "bk_prices", "bk_passes", "bk_work", "bk_reviews", "bk_setup"] as const;
 const boEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const BO_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
-const BO_WHY: Record<string, string> = { too_much: "bo_why_number", parts: "bo_why_number", changed: "sd_why_state", full: "bo_why_full", past: "bo_why_past", guests: "bo_why_guests", not_whole: "bo_why_number", rules: "bo_why_number", share: "bo_why_number", times: "bo_why_number", limit: "bo_why_number", fits: "bo_why_number", name: "bo_why_name", customer: "bo_why_name", units: "bo_why_units", no_service: "bo_why_service", time: "bo_why_time", nights: "bo_why_time", hours: "bo_why_hours", season: "bo_why_time",
+const BO_WHY: Record<string, string> = { too_much: "bo_why_number", parts: "bo_why_number", changed: "sd_why_state", other: "bo_why_other", full: "bo_why_full", past: "bo_why_past", guests: "bo_why_guests", not_whole: "bo_why_number", rules: "bo_why_number", share: "bo_why_number", times: "bo_why_number", limit: "bo_why_number", fits: "bo_why_number", name: "bo_why_name", customer: "bo_why_name", units: "bo_why_units", no_service: "bo_why_service", time: "bo_why_time", nights: "bo_why_time", hours: "bo_why_hours", season: "bo_why_time",
   someone_else: "bo_why_someone_else", work_rules: "bo_w_why_rules", offline: "bo_w_lost", too_early: "bo_why_too_early", pay_first: "bo_why_pay_first", hold_over: "bo_why_hold_over", stay_too_short: "bo_why_nights", stay_too_long: "bo_why_nights", no_arrival: "bo_why_arrival", too_soon: "bo_why_notice", too_far: "bo_why_ahead", too_many_at_once: "bo_why_at_once", no_session: "bo_why_time", per_person: "bo_why_per_person", file: "bo_why_file", no_uses: "bo_why_uses", over: "bo_why_over", no_gift: "bo_why_gift", no_pass: "bo_why_uses", used: "bo_why_gift", currency: "bo_why_currency", form: "bo_why_name", already: "bo_why_already", free_now: "bo_why_free_now", seats: "bo_why_number", seat_taken: "bo_why_full", choose_seats: "bo_why_seats", nothing_owed: "bo_why_nothing" };
 const boInt = (s: string | undefined): number => (/^\d{1,9}$/.test((s ?? "").trim()) ? Number((s ?? "").trim()) : NaN);
 const boDate = (s: string | undefined): string | null => { const d = (s ?? "").trim(), t = Date.parse(`${d}T00:00:00Z`); return /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d ? d : null; };
@@ -67,7 +69,7 @@ export class BookView {
     const dg = (x: string): string => shaHex(sha256(shaUtf8(x.trim().toUpperCase())));
     this.B = this.c.desk?.cloud.book ?? new LiveBooking(this.people, () => this.now, { code: () => this.code(8), digest: dg });
     this.X = this.c.desk?.cloud.plus ?? new LiveBookingPlus(this.B, dg); this.H = new LiveHotel(this.B); this.hp = new HotelPages(this);
-    this.L = new LiveHomes(this.B, this.H, { digest: dg, commission: (b, n) => bkShare(n, ["lynkbooking", "partner"].includes(b.source) ? HOMES.commission.stay_bps : HOMES.commission.own_customers_bps) }); this.mp = new HomePages(this);
+    this.L = new LiveHomes(this.B, this.H, { digest: dg, commission: (b, n) => bkShare(n, ["lynkbooking", "partner"].includes(b.source) ? HOMES.commission.stay_bps : HOMES.commission.own_customers_bps) }); this.mp = new HomePages(this); this.beside();
     this.N = new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = new LineOps(this.N); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this); this.sv = new ShowPages(this); this.vt = new VisitPages(this); this.vm = new DeskExtra(this);
     this.ly = new LiveLayouts(this.people, () => this.now);
     this.pp = new PlanView({ t: this.t, esc: boEsc, num: (n) => new Intl.NumberFormat(this.c.locale()).format(n), lang: () => this.c.locale(), money: (n) => this.c.money(n, this.cur()), minor: (x) => this.minor(x), by: () => this.t(BO_STAFF.find((p) => p.id === this.who)!.word), now: () => this.now, act: "of:bo:pp", kinds: PL_KINDS.filter((k) => !plKind(k).staff), sample: () => (this.sampleOn && !this.c.layouts ? this.c.unit(this.cur()) : null), price: (x) => this.sy.price(x), places: () => this.B.places.map((p) => p.name), online: () => this.c.online?.() ?? true, ...(this.c.sold ? { sold: this.c.sold } : {}), currency: () => this.cur(), ...(this.c.layouts ? { cloud: this.c.layouts, ...(this.c.redraw ? { draw: this.c.redraw } : {}) } : {}) });
@@ -121,7 +123,7 @@ export class BookView {
   section(title: string, body: string, rule = ""): string { return `<section class="of-form"><h2>${boEsc(title)}</h2>${rule ? `<p class="note">${boEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
   top(page: string): string {
     const n = !this.note ? "" : this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.note.how ?? this.t("wf_fix") });
-    this.real(); const who = this.c.desk ? `<p class="note">${boEsc(this.t("acl_working_as"))}: <strong data-names="off">${boEsc(this.c.desk.name)}</strong></p>` : `<label class="of-field acl-who" for="boWho"><span>${boEsc(this.t("acl_working_as"))}</span><select id="boWho" data-in="of:bo:who">${BO_STAFF.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${boEsc(`${this.t(p.word)} · ${this.t(p.role_word)}`)}</option>`).join("")}</select></label>`;
+    this.real(); const who = this.c.desk ? `<p class="note">${boEsc(this.t("acl_working_as"))}: <strong data-names="off">${boEsc(this.c.desk.name)}</strong>${this.besideWaits ? ` ${this.c.chip?.("queued") ?? ""}` : ""}</p>` : `<label class="of-field acl-who" for="boWho"><span>${boEsc(this.t("acl_working_as"))}</span><select id="boWho" data-in="of:bo:who">${BO_STAFF.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${boEsc(`${this.t(p.word)} · ${this.t(p.role_word)}`)}</option>`).join("")}</select></label>`;
     const clock = this.sampleOn ? `<p class="note">${boEsc(this.when(this.now))}</p>${this.acts(this.btn("tick:3600", "sd_hour_later"), this.btn("tick:86400", "sd_day_later"))}` : "";
     return `<h1>${boEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${boEsc(this.t("bo_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div>${clock}${n}<p class="note">${boEsc(this.t(`bo_rule_${page.slice(3)}`))}</p>`;
   }
@@ -315,8 +317,19 @@ export class BookView {
   }
 
   // ---- actions -----------------------------------------------------------------------------------------------------------------
+  private recs: DeskRecords[] = [];
+  /** On a real business the bills, rooms, taxes and homes are kept together with the other desks. */
+  private beside(): void {
+    const d = this.c.desk, call = d?.records; if (!d || !call) return; const one = (app: string, e: object): DeskRecords => new DeskRecords(app, e, d.cloud.book, { refused: (c, why) => { this.said({ ok: false, why: why === "changed" ? "other" : why }); d.refused?.(c, why); }, ...d.box?.(app) });
+    this.recs = [one("hotel", this.H), one("homes", this.L)]; d.cloud.beside = this.recs.map((r) => ({ send: () => r.send(call) }));
+  }
+  /** Whether a bill, a room or a home changed here and the cloud does not have it yet. */
+  get besideWaits(): number { return this.recs.reduce((n, r) => n + r.waits, 0); }
   private stamp(s: string | undefined): number { const m = /^(\d{4}-\d\d-\d\d)[ T](\d{1,2}:\d\d)$/.exec((s ?? "").trim()), d = m && boDate(m[1]), h = m && boClock(m[2]); return d && h !== null ? bkAt(d, h as number, this.zone()) : NaN; }
   act(x: string): boolean {
+    const r = this.acted(x); if (r && this.recs.length) { for (const y of this.recs) y.note(); if (this.besideWaits) void this.c.desk!.cloud.flush(); } return r;
+  }
+  private acted(x: string): boolean {
     if (!x.startsWith("of:bo:")) return false;
     const p = x.split(":"), k = p[2] ?? "", v = p[3] ?? "", f = this.f, B = this.B, X = this.X, clear = (...ks: string[]): void => { for (const y of ks) f[y] = ""; };
     this.real(); if (this.c.desk && ["sample", "tick"].includes(k)) return true;

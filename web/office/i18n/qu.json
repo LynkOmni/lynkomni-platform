@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Manam kutichinapaq kanchu.",
   "bo_why_notice": "Chayqa nisyu utqaymi.",
   "bo_why_number": "Huk yupay pisin utaq mana allinchu.",
+  "bo_why_other": "Kayqa huk dispositivopi hukmanyasqam karqan. Kunan rikusqaykiqa aswan musuqmi.",
   "bo_why_over": "Chay p'unchawpiqa manam chaniyuqchu.",
   "bo_why_past": "Chay pachaqa pasarqunñam.",
   "bo_why_pay_first": "Kaytaqa ñawpaqta pagana.",

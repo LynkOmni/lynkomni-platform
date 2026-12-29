@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Es gibt nichts zurückzugeben.",
   "bo_why_notice": "Das ist zu bald.",
   "bo_why_number": "Eine Zahl fehlt oder stimmt nicht.",
+  "bo_why_other": "Das wurde auf einem anderen Gerät geändert. Sie sehen jetzt den neuesten Stand.",
   "bo_why_over": "An diesem Tag gilt es nicht.",
   "bo_why_past": "Diese Zeit ist vorbei.",
   "bo_why_pay_first": "Das muss zuerst bezahlt werden.",

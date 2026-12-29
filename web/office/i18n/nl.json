@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Er is niets om terug te geven.",
   "bo_why_notice": "Dat is te snel.",
   "bo_why_number": "Een getal ontbreekt of klopt niet.",
+  "bo_why_other": "Dit is op een ander apparaat gewijzigd. Wat u nu ziet, is het nieuwste.",
   "bo_why_over": "Het is op die dag niet geldig.",
   "bo_why_past": "Die tijd is voorbij.",
   "bo_why_pay_first": "Dit moet eerst betaald worden.",

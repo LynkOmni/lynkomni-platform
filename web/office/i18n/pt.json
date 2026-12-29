@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Não há nada para devolver.",
   "bo_why_notice": "É demasiado cedo.",
   "bo_why_number": "Falta um número ou não está certo.",
+  "bo_why_other": "Isto foi alterado noutro dispositivo. O que vê agora é o mais recente.",
   "bo_why_over": "Não é válido nesse dia.",
   "bo_why_past": "Essa hora já passou.",
   "bo_why_pay_first": "Isto tem de ser pago primeiro.",

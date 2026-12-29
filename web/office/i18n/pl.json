@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Nie ma czego oddawać.",
   "bo_why_notice": "To za wcześnie.",
   "bo_why_number": "Brakuje liczby lub jest nieprawidłowa.",
+  "bo_why_other": "Zmieniono to na innym urządzeniu. Teraz widzisz najnowszą wersję.",
   "bo_why_over": "Tego dnia nie jest ważne.",
   "bo_why_past": "Ten czas minął.",
   "bo_why_pay_first": "Najpierw trzeba za to zapłacić.",

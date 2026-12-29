@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Không có gì để trả lại.",
   "bo_why_notice": "Như vậy là quá gấp.",
   "bo_why_number": "Thiếu một con số hoặc số không đúng.",
+  "bo_why_other": "Mục này đã được thay đổi trên thiết bị khác. Nội dung bạn đang thấy là mới nhất.",
   "bo_why_over": "Không có hiệu lực vào ngày đó.",
   "bo_why_past": "Giờ đó đã qua.",
   "bo_why_pay_first": "Phải trả tiền cho mục này trước.",

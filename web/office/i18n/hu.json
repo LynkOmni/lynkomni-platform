@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Nincs mit visszaadni.",
   "bo_why_notice": "Ez túl korai.",
   "bo_why_number": "Hiányzik egy szám, vagy nem helyes.",
+  "bo_why_other": "Ezt egy másik eszközön módosították. Most a legfrissebbet látja.",
   "bo_why_over": "Ezen a napon nem érvényes.",
   "bo_why_past": "Ez az idő már elmúlt.",
   "bo_why_pay_first": "Ezt előbb ki kell fizetni.",

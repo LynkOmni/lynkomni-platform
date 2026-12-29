@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Tidak ada yang perlu dikembalikan.",
   "bo_why_notice": "Itu terlalu cepat.",
   "bo_why_number": "Ada angka yang kurang atau tidak benar.",
+  "bo_why_other": "Ini diubah di perangkat lain. Yang Anda lihat sekarang adalah yang terbaru.",
   "bo_why_over": "Tidak berlaku pada hari itu.",
   "bo_why_past": "Waktu itu sudah lewat.",
   "bo_why_pay_first": "Ini harus dibayar dulu.",

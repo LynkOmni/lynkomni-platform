@@ -8,7 +8,7 @@ import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
 import { HOTEL } from "./hotel.generated.js";
-import { HT_ADD, HT_KIND } from "./hotellive.js";
+import { HT_ADD, HT_KIND, htKey } from "./hotellive.js";
 import type { HtKind, HtWay } from "./hotellive.js";
 
 export const HO_PAGES = ["bk_bills", "bk_rooms", "bk_groups", "bk_close", "bk_house"] as const;
@@ -18,7 +18,7 @@ const hoDate = (s: string | undefined): string | null => { const d = (s ?? "").t
 const HO_WAY: Record<HtWay, string> = { cash: "acl_way_cash", card: "acl_way_card", mobile_money: "acl_way_mobile", bank: "acl_way_bank", company: "of_doc_invoice" };
 
 export class HotelPages {
-  private taxes = new DataGrid("ht", [], 0); private coming = new DataGrid("hc", [], 0); private why: (string | null)[] = []; private shut: { moved: string[]; stuck: string[] } | null = null; private ended: ReturnType<BookView["hotel"]["close"]> | null = null; private seq = 0;
+  private taxes = new DataGrid("ht", [], 0); private coming = new DataGrid("hc", [], 0); private why: (string | null)[] = []; private shut: { moved: string[]; stuck: string[] } | null = null; private ended: ReturnType<BookView["hotel"]["close"]> | null = null;
   constructor(private v: BookView) {}
   private get B() { return this.v.booking; }
   private get T() { return this.v.hotel; }
@@ -98,8 +98,8 @@ export class HotelPages {
   act(k: string, x: string[]): boolean {
     const v = this.v, T = this.T, B = this.B, f = v.f, [a = "", b = "", c = ""] = x, clear = (...l: string[]): void => { for (const y of l) delete f[y]; }, money = (s: string | undefined): number => v.minor(s ?? "") ?? NaN, say = (r: BkRes, w?: string): boolean => v.said(r, w);
     if (k === "see") return true;
-    if (k === "item") { const n = f["in"]?.trim() ? hoInt(f["in"]) : 1; if (say(T.add({ key: `desk${++this.seq}`, booking: a, kind: v.sel("ik", HT_ADD) as HtKind, name: (f["ia"] ?? "").trim() || this.t(HT_KIND[v.sel("ik", HT_ADD) as HtKind]), n, each: money(f["ip"]), by: v.who }))) clear("ia", "in", "ip"); return true; }
-    if (k === "paybill") { const bill = T.bill(a), who = v.sel("pw", bill.owes.filter((o) => o.left > 0).map((o) => o.who)), left = bill.owes.find((o) => o.who === who)?.left ?? 0, n = f["pm"]?.trim() ? money(f["pm"]) : left; if (say(n > left ? { ok: false, why: "too_much" } : T.pay({ key: `pay${++this.seq}`, booking: a, who, way: v.sel("py", HOTEL.bill.ways) as HtWay, amount: n, by: v.who }), "bo_ok_paid")) clear("pm", "pw"); return true; }
+    if (k === "item") { const n = f["in"]?.trim() ? hoInt(f["in"]) : 1; if (say(T.add({ key: htKey("desk"), booking: a, kind: v.sel("ik", HT_ADD) as HtKind, name: (f["ia"] ?? "").trim() || this.t(HT_KIND[v.sel("ik", HT_ADD) as HtKind]), n, each: money(f["ip"]), by: v.who }))) clear("ia", "in", "ip"); return true; }
+    if (k === "paybill") { const bill = T.bill(a), who = v.sel("pw", bill.owes.filter((o) => o.left > 0).map((o) => o.who)), left = bill.owes.find((o) => o.who === who)?.left ?? 0, n = f["pm"]?.trim() ? money(f["pm"]) : left; if (say(n > left ? { ok: false, why: "too_much" } : T.pay({ key: htKey("pay"), booking: a, who, way: v.sel("py", HOTEL.bill.ways) as HtWay, amount: n, by: v.who }), "bo_ok_paid")) clear("pm", "pw"); return true; }
     if (k === "splitroom") { const bp = hoPct(f["cp"]), who = (f["cn"] ?? "").trim(); if (!who) say({ ok: false, why: "name" }); else if (Number.isNaN(bp) || bp > 10000) say({ ok: false, why: "not_whole" }); else { for (const i of T.items.filter((y) => y.booking === a && y.kind === "room")) { const p = bkShare(i.amount, bp); say(T.split(i.key, [{ who, amount: p }, { who: "guest", amount: i.amount - p }].filter((y) => y.amount), v.who)); } clear("cn", "cp"); } return true; }
     if (k === "early") { const d = hoDate(f["ed2"]); if (d && say(T.leaveEarly(a, d, Number(b), v.who))) clear("ed2"); return true; }
     if (k === "noroom") { const bk = B.get(a)!, r = T.noRoom(a, { name: (f["wn"] ?? "").trim(), price: money(f["wp"]), ride: f["wr"]?.trim() ? money(f["wr"]) : 0, currency: bk.quote.currency }, v.who); if (say(r.ok ? r : { ok: false, why: "not_whole" })) { v.note = { ok: true, text: this.t("ho_no_room_done", { guest: this.m(r.guest_pays!), house: this.m(r.house_pays!), back: this.m(r.owed_back!) }) }; clear("wn", "wp", "wr"); } return true; }

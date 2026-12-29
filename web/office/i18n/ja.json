@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "返すものはありません。",
   "bo_why_notice": "早すぎます。",
   "bo_why_number": "数字がないか、正しくありません。",
+  "bo_why_other": "これは別の端末で変更されました。今表示されているのが最新です。",
   "bo_why_over": "その日は使えません。",
   "bo_why_past": "その時間は過ぎました。",
   "bo_why_pay_first": "先に支払いが必要です。",

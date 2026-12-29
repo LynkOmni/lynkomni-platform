@@ -16,6 +16,7 @@ import time
 
 from contract.tools.validate_contract import uuid4, uuid7
 from core import bookings as B
+from core.stay_rules import StayRules
 from core.bookings_plus import Plus
 from core.regions import countries_list
 from merchant.cloud import REGISTRY
@@ -79,6 +80,7 @@ class LiveBookings:
             state["bookings"] = {r["id"]: r for r in sorted((dict(r) for k, r in s.rows.items() if k.startswith(m + "|")), key=key)}
             state["waits"] = {r["id"]: r for r in sorted((dict(r) for k, r in s.waits.items() if k.startswith(m + "|")), key=key)}
             e = s.live[m] = B.Bookings(People(s.p, m), lambda: s.t, s.code, lambda c: c[1:] if c.startswith(GIVEN) else hashlib.sha256(f"{m}|{c}".encode()).hexdigest(), state); e.plus = Plus(e)
+            StayRules(e, lambda app, c: s.p.desk_records.all(m, app, c))                  # a hotel's taxes and agents' rooms, a home's closed days and long stays
         return e
 
     def _done(s, m, e, news=()):
@@ -413,10 +415,20 @@ class LiveBookings:
         r = e.block(who, a["unit"], a["from"], a["to"], str(a.get("why") or ""), a.get("outside")); return {**r, "clash": [e.get(i)["told"]["id"] for i in r["clash"]]} if r.get("clash") else r
 
     # ---- a desk of the business: the same engine runs on the device, also without internet (ts/src/deskcloud.ts)
+    def _at_desk(s, m, e):
+        """The bookings a desk holds: from yesterday on; a hotel's stays of the last weeks for its bills and days, and a home's of the last year for its months and the nights its town allows."""
+        homes = s.p.desk_records.all(m, "homes", "homes"); back = lambda b: 400 if b["service"] in homes else 35 if e.service(b["service"])["way"] == "nights" else 1
+        return [b for b in e.s["bookings"].values() if b.get("told") and (b["to"] > s.t - back(b) * B.DAY or b["owed_back"] or b["clash"]) and (b["state"] != "released" or b["owed_back"])]
+
+    def at_desk(s, m): return {b["told"]["id"] for b in s._at_desk(m, s.engine(m))}
+    def by_public(s, m, i):
+        """A booking of this business by the long id its desks know, or None."""
+        r = s.pub.get(str(i)); return s.engine(m).get(r["id"]) if r and r["m"] == m else None
+
     def _desk(s, e, m, who, a):
         """All a desk needs to go on by itself: what there is, the bookings of yesterday and later, and the digests of their tickets. A customer is only the reference the business knows."""
         if not e.may(who, "desk"): return B.no("not_allowed")
-        keep = [b for b in e.s["bookings"].values() if b.get("told") and (b["to"] > s.t - B.DAY or b["owed_back"] or b["clash"]) and (b["state"] != "released" or b["owed_back"])]
+        keep = s._at_desk(m, e)
         bare = lambda b: {k: v for k, v in b.items() if k not in ("told", "key", "record")} | {"id": b["told"]["id"], "customer": s._shown(b["customer"]), "log": [{**x, "by": "" if x["by"] == b["customer"] else x["by"]} for x in b["log"]]}
         ids = {b["id"] for b in keep}; w = [{**x, "customer": s._shown(x["customer"]), "offer": {**x["offer"], "booking": e.get(x["offer"]["booking"])["told"]["id"]} if x["offer"] and x["offer"]["booking"] in ids else None} for x in e.s["waits"].values() if not x["ended"]]
         return {"ok": True, "n": e.s["n"], "now": s.t, "checked": s.p.account.identity_confirmed(m), "places": list(e.s["places"].values()), "units": list(e.s["units"].values()), "services": list(e.s["services"].values()), "sessions": [x for x in e.s["sessions"].values() if x["to"] > s.t - B.DAY],
@@ -481,7 +493,7 @@ class LiveBookings:
 
     def _a_sell(s, e, m, by, a):
         if not e.may(by, "desk"): return B.no("not_allowed")
-        d = e._digest(e._code()); r = e.join([{"key": a["key"], "service": a["service"], "ask": s._ask(a), "customer": s._named(e, m, a["customer"]), "source": "front_desk", "t": s.t, "digest": d}]); i = [*r["added"], *r["clashes"]]
+        d = e._digest(e._code()); r = e.join([{"key": a["key"], "service": a["service"], "ask": {**s._ask(a), **({"agent": str(a["ask"]["agent"])[:80]} if a["ask"].get("agent") else {})}, "customer": s._named(e, m, a["customer"]), "source": "front_desk", "t": s.t, "digest": d}]); i = [*r["added"], *r["clashes"]]
         return {"ok": True, "id": i[0]} if i else B.no("no_service")
 
     def _a_door(s, e, m, by, a): r = e.door(GIVEN + str(a["digest"]), a["place"], by); return {**r, "ok": r["answer"] == "ok", "id": r.get("booking")}

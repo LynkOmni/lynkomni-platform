@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "沒有可退的款項。",
   "bo_why_notice": "時間太近了。",
   "bo_why_number": "缺少數字或數字不正確。",
+  "bo_why_other": "這已在另一部裝置上更改。您現在看到的是最新內容。",
   "bo_why_over": "那天無效。",
   "bo_why_past": "該時間已過。",
   "bo_why_pay_first": "需要先付款。",

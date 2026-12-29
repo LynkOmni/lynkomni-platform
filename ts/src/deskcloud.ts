@@ -32,6 +32,12 @@ export class DeskBooking extends LiveBooking {
   private act<T extends BkRes>(op: string, by: string, a: Record<string, unknown>, f: () => T, id?: string): T { const b = id ? this.get(id) : undefined; return this.one(f, (r) => { if (r.ok && !(id && this.fresh.has(id))) this.tell(op, by, a, id ? undefined : r.id, b && (r as { code?: string }).code ? b.digest : undefined); }); }
   /** What the cloud says of an act that made something: from now on it has the cloud's id. */
   known(key: string, id: string | null): void { for (const [l, k] of this.made) if (k === key) { this.made.delete(l); if (id) this.called.set(l, id); } }
+  /** What was made here and has the cloud's own id now, and what the cloud has not answered yet. */
+  get renamed(): ReadonlyMap<string, string> { return this.called; }
+  get names(): [string, string][] { return [...this.made]; }
+  /** After a restart: what was made here before it, by the act that made it. */
+  again(l: readonly [string, string][]): void { for (const [id, k] of l) this.made.set(id, k); }
+  open(id: string): boolean { return this.made.has(id) || this.fresh.has(id); }
   /** The act that made this, while the cloud has not answered it. */
   from(id: string): string | undefined { return this.made.get(id); }
   get selling(): string[] { return [...this.fresh].filter((x) => super.get(x)?.state === "held"); }
@@ -104,18 +110,18 @@ export class DeskPlus extends LiveBookingPlus {
 }
 interface DkMore { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes: (BpPass & { left: number })[]; kinds: BpKind[]; gifts: BpGift[]; reviews: BpReview[]; answers: Record<string, Record<string, string>>; stars: Record<string, { n: number; tenths: number | null }> }
 export class DeskCloud {
-  jobs: DkAct[] = []; loaded = false; /** The identity check of the owner is done: paid offers are shown to customers. */ checked = false; private busy = false; readonly book: DeskBooking; readonly plus: DeskPlus;
+  /** The records of a hotel or a host beside the bookings (ts/src/deskrecords.ts): sent after the acts, so that each has the cloud's own booking. */ beside: { send: () => Promise<boolean> }[] = []; jobs: DkAct[] = []; loaded = false; /** The identity check of the owner is done: paid offers are shown to customers. */ checked = false; private busy = false; readonly book: DeskBooking; readonly plus: DeskPlus;
   constructor(business: string, people: readonly { id: string; role: string }[], code: () => string, private call: DkCall, private h: DkHost) {
     this.book = new DeskBooking(people, h.now, { code, digest: dkDigest(business) }, (op, by, a, digest) => { const key = (h.key ?? dkKey)(); this.jobs.push({ key, t: h.now(), by, op, a, ...(digest ? { digest } : {}) }); this.store(); queueMicrotask(() => void this.flush()); return key; }); this.plus = new DeskPlus(this.book, dkDigest(business));
-    try { const l = JSON.parse(h.kept?.() ?? "[]") as DkAct[]; if (Array.isArray(l)) this.jobs = l.filter((j) => j && typeof j.op === "string" && typeof j.key === "string"); } catch { /* unreadable: nothing waits */ }
+    try { const l = JSON.parse(h.kept?.() ?? "{}") as { jobs?: DkAct[]; made?: [string, string][] }; if (Array.isArray(l.jobs)) { this.jobs = l.jobs.filter((j) => j && typeof j.op === "string" && typeof j.key === "string"); this.book.again((l.made ?? []).filter(([, k]) => this.jobs.some((j) => j.key === k))); } } catch { /* unreadable: nothing waits */ }
   }
   get waits(): number { return this.jobs.length; }
   /** Whether something about this booking has not reached the cloud yet. */
   waiting(id: string): boolean { const k = this.book.from(id), b = this.book.get(id); return this.jobs.some((j) => (!!k && (j.key === k || j.a["id"] === `key:${k}`)) || j.a["id"] === id || (!!b && j.a["id"] === b.id) || (j.op === "door" && !!b?.digest && j.a["digest"] === b.digest)); }
-  private store(): void { this.h.keep?.(this.jobs.length ? JSON.stringify(this.jobs) : null); }
+  private store(): void { this.h.keep?.(this.jobs.length ? JSON.stringify({ jobs: this.jobs, made: this.book.names }) : null); }
   /** Sends what waits, in its order, then takes the cloud's list. Called by itself after each act, and by the page when the connection is back or some seconds went by. */
   async flush(): Promise<boolean> {
-    if (this.busy) return false; this.busy = true;
+    if (this.busy) return false; this.busy = true; if (this.jobs.length) this.store();
     try {
       while (this.jobs.length) {
         const l = this.jobs.slice(0, DK_MOST), r = await this.call("acts", { list: l }); if (!r.ok) { this.h.refused("", r.why ?? ""); return false; }
@@ -123,7 +129,7 @@ export class DeskCloud {
         for (const j of l) { const x = done.get(j.key); if (!x) continue; this.book.known(j.key, x.id); if (!x.ok) this.h.refused(j.op, x.why ?? ""); else if (x.clash) this.h.refused(j.op, "clash"); }
       }
       const x = await this.call("desk", {}); if (!x.ok) { this.h.refused("", x.why ?? ""); return false; }
-      if (!this.jobs.length) { this.book.whole(x as unknown as Parameters<LiveBooking["whole"]>[0], this.book.selling); this.plus.whole(x["plus"] as DkMore); this.loaded = true; } this.checked = x["checked"] === true; return true;
+      if (!this.jobs.length) { this.book.whole(x as unknown as Parameters<LiveBooking["whole"]>[0], this.book.selling); this.plus.whole(x["plus"] as DkMore); this.loaded = true; } this.checked = x["checked"] === true; for (const r of this.beside) if (!(await r.send())) return false; return true;
     } catch { return false; } finally { this.busy = false; this.h.after(); }
   }
 }

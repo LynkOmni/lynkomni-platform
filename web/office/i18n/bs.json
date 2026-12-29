@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Nema se šta vratiti.",
   "bo_why_notice": "To je prerano.",
   "bo_why_number": "Broj nedostaje ili nije ispravan.",
+  "bo_why_other": "Ovo je promijenjeno na drugom uređaju. Sada vidite najnovije.",
   "bo_why_over": "Ne važi tog dana.",
   "bo_why_past": "To vrijeme je prošlo.",
   "bo_why_pay_first": "Ovo se prvo mora platiti.",

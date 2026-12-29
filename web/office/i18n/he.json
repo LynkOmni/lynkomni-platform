@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "אין מה להחזיר.",
   "bo_why_notice": "זה מוקדם מדי.",
   "bo_why_number": "מספר חסר או אינו נכון.",
+  "bo_why_other": "זה שונה במכשיר אחר. מה שמוצג עכשיו הוא העדכני ביותר.",
   "bo_why_over": "זה לא תקף ביום הזה.",
   "bo_why_past": "הזמן הזה עבר.",
   "bo_why_pay_first": "קודם צריך לשלם על זה.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "There is nothing to give back.",
   "bo_why_notice": "That is too soon.",
   "bo_why_number": "A number is missing or not right.",
+  "bo_why_other": "This was changed on another device. What you see now is the latest.",
   "bo_why_over": "It is not valid on that day.",
   "bo_why_past": "That time is over.",
   "bo_why_pay_first": "This has to be paid first.",

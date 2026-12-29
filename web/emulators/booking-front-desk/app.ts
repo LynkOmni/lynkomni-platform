@@ -23,7 +23,7 @@ import { turnDevice } from "../../../ts/src/turn.js";
 import type { BhLook } from "../../../ts/src/bookhouse.js";
 import { bkAt, bkDate } from "../../../ts/src/booklive.js";
 import type { Bk } from "../../../ts/src/booklive.js";
-import { HT_ADD, HT_KIND, LiveHotel, htMinor } from "../../../ts/src/hotellive.js";
+import { HT_ADD, HT_KIND, LiveHotel, htKey, htMinor } from "../../../ts/src/hotellive.js";
 import type { HtKind } from "../../../ts/src/hotellive.js";
 
 declare const DATA: Build & { brand: { body: string } };
@@ -60,7 +60,7 @@ function startHouse(): BookHouse {
 }
 const word = (w: string): string => t(w === "bo_k_event" ? "bo_k_event" : w === "bo_k_tour" ? "bo_k_tour" : w === "bo_k_class" ? "bo_k_class" : w === "bo_k_stay" ? "bo_k_stay" : "bo_k_appointment");
 const clock = (s: number): string => C.clock(s * 1000);
-let H: BookHouse, ROOMS: LiveHotel, ITEMS = 0;
+let H: BookHouse, ROOMS: LiveHotel;
 function clear(): void { Object.assign(N, { guests: 1, name: "", pick: "", code: "", sure: false, note: "", ok: true, look: null, kind: "food", item: "", many: "", each: "" }); S.typed = ""; }
 function seed(): void { H = startHouse(); ROOMS = new LiveHotel(H.B); H.B.units.filter((u) => u.kind === "room").forEach((u, i) => { ROOMS.room(u.id, i ? "dirty" : "clean", "o1"); }); clear(); }
 
@@ -193,7 +193,7 @@ function act(a: string): void {
   else if (k === "room") { const [u = "", x = ""] = v.split(":"), had = ROOMS.rooms.get(u), r = ROOMS.room(u, x as "dirty", who); if (r.ok) told(r, t("acl_ok_kept")); else { N.ok = false; N.note = t(had?.by === who && x === "checked" ? "bo_why_someone_else" : "sd_why_state"); } }
   else if (k === "item") {
     const many = N.many.trim() ? Number(/^\d{1,4}$/.test(N.many.trim()) ? N.many : NaN) : 1, each = htMinor(N.each, decimals()), kind = pick(HT_ADD, N.kind, "food") as HtKind;
-    const r = !each || !(many >= 1) ? { ok: false } : ROOMS.add({ key: `desk${++ITEMS}`, booking: S.open, kind, name: N.item.trim() || t(HT_KIND[kind]), n: many, each, by: who });
+    const r = !each || !(many >= 1) ? { ok: false } : ROOMS.add({ key: htKey("desk"), booking: S.open, kind, name: N.item.trim() || t(HT_KIND[kind]), n: many, each, by: who });
     N.ok = r.ok; N.note = r.ok ? t("acl_ok_kept") : t("bo_why_number"); if (r.ok) Object.assign(N, { item: "", many: "", each: "" });
   }
   else if (k === "absent") told(H.absent(S.open, who, S.online), t("bo_s_no_show"));

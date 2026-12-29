@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Non c'è nulla da restituire.",
   "bo_why_notice": "È troppo presto.",
   "bo_why_number": "Manca un numero o non è corretto.",
+  "bo_why_other": "Questo è stato modificato su un altro dispositivo. Ora vede la versione più recente.",
   "bo_why_over": "Non è valido quel giorno.",
   "bo_why_past": "Quell'ora è passata.",
   "bo_why_pay_first": "Prima va pagato.",

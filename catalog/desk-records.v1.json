@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "agreed": "2026-12-26 (build section 8, LynkBooking: the pages of a business on its live records)",
+ "rule": "What the desks of one business keep together beside its bookings: a hotel's bills and rooms, a host's homes and shares. Each record has its own number of changes; a change made on an older one is refused and the desk is shown what is true. The whole content is kept in the vault, because a room list or a bill can hold a person's name. A provider's reference is written by the cloud alone: a desk may only write its own cash and what goes on a company's invoice. services/desk_records.py and ts/src/deskrecords.ts read this file (python3 tools/desk_records_register.py after a change). Places and seats are never decided here: that is services/bookings.py.",
+ "max_bytes": 200000,
+ "most": 200,
+ "own_ref": "cash:",
+ "apps": {
+  "hotel": {
+   "engine": "ts/src/hotellive.ts LiveHotel",
+   "collections": {
+    "taxes": {"kind": "map", "write": "set_up"},
+    "items": {"kind": "list", "id": ["key"], "write": "desk", "booking": "booking", "adds": true},
+    "paid": {"kind": "list", "id": ["key"], "write": "desk", "provider": ["ref"], "own_ways": ["cash", "company"], "booking": "booking"},
+    "groups": {"kind": "list", "id": ["id"], "write": "desk"},
+    "holds": {"kind": "list", "id": ["id"], "write": "set_up"},
+    "plans": {"kind": "map", "write": "desk", "provider": ["parts.ref"], "booking": "key"},
+    "claims": {"kind": "list", "id": ["id"], "write": "desk", "booking": "booking", "signed": [{"field": "state", "values": ["taken", "dropped"], "name": "settled", "role": "decide", "not": "by"}]},
+    "rooms": {"kind": "map", "write": "see", "signed": [{"field": "state", "values": ["checked"], "name": "by", "role": "see", "not": "by"}]},
+    "early": {"kind": "map", "write": "set_up"},
+    "closed": {"kind": "list", "id": ["place", "date"], "write": "desk"},
+    "limits": {"kind": "map", "write": "set_up"}
+   }
+  },
+  "homes": {
+   "engine": "ts/src/homelive.ts LiveHomes",
+   "collections": {
+    "homes": {"kind": "map", "write": "set_up", "may": {"role": "desk", "field": "hidden", "from": [null], "to": ["report"]}},
+    "musts": {"kind": "map", "write": "desk", "booking": "key"},
+    "rules": {"kind": "map", "write": "set_up"},
+    "costs": {"kind": "list", "id": ["service", "date", "what", "amount"], "write": "desk"},
+    "long": {"kind": "map", "write": "set_up"},
+    "meters": {"kind": "map", "write": "set_up"},
+    "reads": {"kind": "list", "id": ["booking", "what", "t"], "write": "desk", "booking": "booking"},
+    "deposits": {"kind": "map", "write": "desk", "provider": ["ref"], "booking": "key"},
+    "helpers": {"kind": "list", "id": ["host", "who"], "write": "set_up", "only_by": {"field": "host"}},
+    "payouts": {"kind": "list", "id": ["id"], "write": "desk", "only_by": {"field": "owner", "when": {"state": ["agreed", "refused"]}}},
+    "refusals": {"kind": "list", "id": ["host", "service", "t"], "write": "desk"},
+    "looks": {"kind": "list", "id": ["host", "t"], "write": "desk", "signed": [{"field": "settled", "values": ["fair", "stopped"], "name": "by", "role": "decide", "not": "host"}]},
+    "reports": {"kind": "list", "id": ["id"], "write": "desk", "signed": [{"field": "state", "values": ["found", "nothing"], "name": "by", "role": "decide"}]},
+    "outages": {"kind": "list", "id": ["id"], "write": "desk"},
+    "terms": {"kind": "map", "write": "desk", "provider": ["parts.ref"], "booking": "key"},
+    "moves": {"kind": "map", "write": "desk", "booking": "key"},
+    "paidOut": {"kind": "map", "write": "decide"}
+   }
+  }
+ }
+}

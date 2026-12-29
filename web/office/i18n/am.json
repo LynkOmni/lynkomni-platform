@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "የሚመለስ ነገር የለም።",
   "bo_why_notice": "ይህ በጣም ቅርብ ነው።",
   "bo_why_number": "ቁጥር ጎድሏል ወይም ትክክል አይደለም።",
+  "bo_why_other": "ይህ በሌላ መሣሪያ ላይ ተቀይሯል። አሁን የሚያዩት የቅርብ ጊዜው ነው።",
   "bo_why_over": "በዚያ ቀን አይሠራም።",
   "bo_why_past": "ያ ሰዓት አልፏል።",
   "bo_why_pay_first": "መጀመሪያ ይህ መከፈል አለበት።",

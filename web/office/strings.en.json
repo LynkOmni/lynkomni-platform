@@ -10126,6 +10126,7 @@
  "bo_why_nights": "That is too few or too many nights.",
  "bo_why_nothing": "There is nothing to give back.",
  "bo_why_notice": "That is too soon.",
+ "bo_why_other": "This was changed on another device. What you see now is the latest.",
  "bo_why_number": "A number is missing or not right.",
  "bo_why_over": "It is not valid on that day.",
  "bo_why_past": "That time is over.",

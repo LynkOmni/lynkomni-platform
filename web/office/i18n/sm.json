@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "E leai se mea e toe faafoʻi.",
   "bo_why_notice": "Ua vave naua lena.",
   "bo_why_number": "Ua leai se numera pe ua le saʻo.",
+  "bo_why_other": "Na suia lenei mea i se isi masini. O le mea o loʻo e vaʻai i ai nei o le mea aupito fou lea.",
   "bo_why_over": "E le aoga i lena aso.",
   "bo_why_past": "Ua mavae lena taimi.",
   "bo_why_pay_first": "E tatau ona totogi muamua lenei.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Kò sí ohun tí a ó dá padà.",
   "bo_why_notice": "Ìyẹn ti yá jù.",
   "bo_why_number": "Nọ́ńbà kan kò sí tàbí kò tọ́.",
+  "bo_why_other": "A ti yí èyí padà lórí ẹ̀rọ mìíràn. Ohun tí ẹ ń rí báyìí ni ó tuntun jùlọ.",
   "bo_why_over": "Kò wúlò ní ọjọ́ náà.",
   "bo_why_past": "Àkókò náà ti kọjá.",
   "bo_why_pay_first": "A gbọ́dọ̀ kọ́kọ́ san èyí.",

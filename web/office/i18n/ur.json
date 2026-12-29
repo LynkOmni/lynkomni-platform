@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "{n} اکاؤنٹ شامل ہو گئے۔",
   "acl_accounts_how": "جتنے اکاؤنٹ چاہییں شامل کریں: ہر ایک کو ایک قطار میں لکھیں، قطاریں شامل کریں، یا اسپریڈشیٹ سے چسپاں کریں۔",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "واپس کرنے کو کچھ نہیں۔",
   "bo_why_notice": "یہ بہت جلدی ہے۔",
   "bo_why_number": "کوئی عدد نہیں ہے یا درست نہیں۔",
+  "bo_why_other": "یہ کسی دوسرے آلے پر بدلا گیا ہے۔ جو آپ اب دیکھ رہے ہیں وہ تازہ ترین ہے۔",
   "bo_why_over": "یہ اس دن درست نہیں۔",
   "bo_why_past": "وہ وقت گزر گیا۔",
   "bo_why_pay_first": "پہلے اس کی ادائیگی ضروری ہے۔",

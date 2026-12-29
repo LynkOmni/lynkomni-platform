@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "de6fcc2eac2d1279452a57bee8b689d8c1ba7f21f389f18e2a6bcd88529aa43e",
+ "source_sha256": "c9697cda4a282515d1513191b26f4a29c989fc5ebe8c7f8efab03cf1e9ecc291",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -1646,6 +1646,7 @@
   "bo_why_nothing": "Nta cyo gusubiza gihari.",
   "bo_why_notice": "Ibyo ni vuba cyane.",
   "bo_why_number": "Umubare urabura cyangwa si wo.",
+  "bo_why_other": "Ibi byahinduwe ku kindi gikoresho. Ibyo ubona ubu ni byo bishya.",
   "bo_why_over": "Ntibyemewe kuri uwo munsi.",
   "bo_why_past": "Icyo gihe cyarangiye.",
   "bo_why_pay_first": "Ibi bigomba kubanza kwishyurwa.",
