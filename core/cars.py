@@ -10,8 +10,9 @@ from core.bookings import SAFE, date_of, day_plus, minute_of, no, share
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "catalog", "cars.v1.json"), encoding="utf-8"))
 KINDS = ("branches", "cars", "rentals")
-SMALL = ("rates", "ages", "plan", "tolls", "reports")                              # small notes of a business, kept together
+SMALL = ("rates", "ages", "plan", "tolls", "reports", "shop")                              # small notes of a business, kept together
 H, DAY, WASH = 3600, 86400, C["wash_min"] * 60
+SHOP = C["shop"]
 RULES = {"currency": "", "tax_bp": 0, "young_day": 0, "seat_day": 0, "seat_most": 0, "seasons": [], "fuel_litre": 0, "charge_percent": 0, "clean_most": 0, "late_grace_min": C["grace_min"], "cancel_free_h": 24, "late_fee_bp": 0}
 LIVE, INF = ("held", "confirmed", "out"), float("inf")
 
@@ -57,6 +58,17 @@ class Cars:
         if not s.may(by, "set_up"): return no("not_allowed")
         if any(not whole(r[k]) for k in ("hour", "day", "week", "km_extra", "deposit", "excess")) or r["day"] < 1 or (r["km_day"] is not None and not whole(r["km_day"])): return no("not_whole")
         s.s["rates"][f"{kind}|{cls}"] = dict(r); return {"ok": True}
+    def set_shop(s, x, by):
+        """What the full page of a rental business needs beside its prices: covers and extras with their price, the deposit left with the full cover, paying at the desk, codes, and what each class is."""
+        if not s.may(by, "set_up"): return no("not_allowed")
+        own = lambda k: isinstance(k, str) and 0 < len(k) <= 40
+        if not whole(x["low_deposit"]) or x["there"] not in (True, False) or x["quick"] not in (True, False) or set(x["protect"]) != {"glass", "full"} or any(n is not None and not whole(n) for n in x["protect"].values()): return no("not_whole")
+        if len(x["extras"]) > 30 or len({e["kind"] for e in x["extras"]}) != len(x["extras"]) or any(not own(e["kind"]) or not str(e.get("name", "")).strip() or len(e["name"]) > 80 or e["per"] not in ("day", "stay") or not whole(e["price"]) or not whole(e["cap"]) or e["cap"] < e["price"] or not whole(e["most"], 1) or e["most"] > 9 for e in x["extras"]): return no("extras")
+        if len(x["codes"]) > 50 or any(not (k.isascii() and k.isalnum() and k == k.upper() and 4 <= len(k) <= 20) or not whole(n, 1) or n > 9000 for k, n in x["codes"].items()): return no("codes")
+        for k, m in x["models"].items():
+            if k not in s.s["rates"] or m["size"] not in SHOP["sizes"] or not (m["gear"] is None or m["gear"] in SHOP["gears"]) or not (m["fuel"] is None or m["fuel"] in SHOP["fuels"]) or any(not whole(m[n]) or m[n] > 99 for n in ("seats", "doors", "bags")) or m["air"] not in (True, False) or not (m["range_km"] is None or whole(m["range_km"])): return no("models")
+        if any(b not in s.s["branches"] or w["place"] not in SHOP["places"] or not str(w["town"]).strip() or len(w["town"]) > 80 for b, w in x["where"].items()): return no("no_branch")
+        s.s["shop"] = json.loads(json.dumps(x)); return {"ok": True}
     def add_car(s, x, by):
         if not s.may(by, "set_up"): return no("not_allowed")
         b = s.s["branches"].get(x["branch"])
@@ -88,7 +100,23 @@ class Cars:
         if a.get("seats"): lines.append({"what": "child_seat", "n": a["seats"], "amount": a["seats"] * min(R["seat_most"], charged * R["seat_day"])})
         fee = s.way_fee(a)
         if fee is not None and a["back"] != a["out"]: lines.append({"what": "one_way", "n": 1, "amount": fee})
-        net = sum(x["amount"] for x in lines); tax = share(net, R["tax_bp"]); return {"weeks": weeks, "days": days, "hours": hours, "lines": lines, "tax": tax, "total": net + tax, "km": None if r["km_day"] is None else r["km_day"] * charged, "rate": dict(r), "rules": json.loads(json.dumps(R)), "currency": R["currency"]}
+        net = sum(x["amount"] for x in lines); tax = share(net, R["tax_bp"]); S, add, rate = s.s["shop"], [], dict(r)
+        for x in a.get("adds") or []:                                               # the price of an extra and of a cover is the whole price, never above its most
+            k = next((e for e in S.get("extras", []) if e["kind"] == x["kind"]), None)
+            if k is None or not whole(x["n"], 1) or x["n"] > k["most"] or any(y["tag"] == x["kind"] for y in add): return "adds"
+            add.append({"what": "add", "tag": x["kind"], "n": x["n"], "amount": x["n"] * (k["price"] if k["per"] == "stay" else min(k["cap"], k["price"] * charged))})
+        p = a.get("protect") or "basic"
+        if p != "basic":
+            if S.get("protect", {}).get(p) is None: return "adds"
+            add.append({"what": "protect", "tag": p, "n": 1, "amount": S["protect"][p] * charged})
+        more = sum(x["amount"] for x in add)
+        if a.get("code"):
+            bp = S.get("codes", {}).get(str(a["code"]).upper())
+            if not bp: return "code"
+            add.append({"what": "code", "tag": str(a["code"]).upper(), "n": 1, "amount": -share(net + tax, bp)})
+        lines += add; all_km = any(x["tag"] == "unlimited_km" for x in add)
+        if "excess" in SHOP["protect"].get(p, []): rate["excess"], rate["deposit"] = 0, min(rate["deposit"], S["low_deposit"])
+        return {"weeks": weeks, "days": days, "hours": hours, "lines": lines, "tax": tax, "total": net + tax + sum(x["amount"] for x in add), "km": None if r["km_day"] is None or all_km else r["km_day"] * charged, "rate": rate, **({"adds": more} if add else {}), "rules": json.loads(json.dumps(R)), "currency": R["currency"]}
     def way_fee(s, a):
         """What it costs to give it back at another branch; None: this business does not do it. 0 where it started."""
         if a["back"] == a["out"]: return 0
@@ -206,8 +234,49 @@ class Cars:
         s.sweep(); r["paid"].append({"amount": amount, "ref": ref}); s._t("rentals", i)
         if r["state"] == "cancelled": r["owed_back"] += amount; return no("time_over")
         if r["state"] == "held" and s.paid_in(r) >= r["quote"]["total"]: r["state"] = "confirmed"
+        elif r["state"] == "confirmed" and r.get("want"):                            # a dearer change that waited for its money: done now, or the money goes back
+            w = r.pop("want"); x = s.change(i, w["ask"], True)
+            if x["ok"] and x["now"] == w["now"]: s.change(i, w["ask"])
+            else: r["owed_back"] += amount
         return {"ok": True, "id": i}
-    def fee(s, r): return 0 if s.now() <= r["ask"]["from"] - r["quote"]["rules"]["cancel_free_h"] * H else share(r["quote"]["total"], r["quote"]["rules"]["late_fee_bp"])
+    def fee(s, r):
+        """The share of the rental that was shown at booking; what was added comes back in full until a day before."""
+        q, more = r["quote"], r["quote"].get("adds", 0); late = 0 if s.now() <= r["ask"]["from"] - q["rules"]["cancel_free_h"] * H else share(q["total"] - more, q["rules"]["late_fee_bp"]); return late + (more if s.now() > r["ask"]["from"] - DAY else 0)
+    def promise(s, i):
+        """Booked without paying online: the money is taken at the desk."""
+        s.sweep(); r = s.rental(i)
+        if not r or r["state"] != "held": return no("state")
+        r["state"] = "confirmed"; s._t("rentals", i); return {"ok": True, "id": i}
+    def change(s, i, x, look=False):
+        """Other days, another class, another place to give it back, or something more with it, for the same rental. All of it fits, or nothing changes; `look` only tells the price."""
+        r = s.rental(i)
+        if not r or r["state"] != "confirmed": return no("state")
+        a = {**r["ask"], **x}; o, b = s.s["branches"].get(a["out"]), s.s["branches"].get(a["back"])
+        if not o or not b: return no("no_branch")
+        if a["from"] < s.now(): return no("past")
+        if o["country"] != b["country"]: a["countries"] = list(dict.fromkeys([o["country"], b["country"], *(a.get("countries") or [])]))
+        bad = s.problems(a); q = s.quote(a)
+        if bad: return no(bad[0])
+        if isinstance(q, str): return no(q)
+        if s.way_fee(a) is None: return no("way_home")
+        was, had = {k: r[k] for k in ("ask", "quote", "due", "home")}, s.paid_in(r) - sum(y["amount"] for y in r["back"]) - r["owed_back"]; r.update(ask=a, quote=q, due=a["to"], home=s._home(a)); p = s.work(a["out"], a.get("kind") or "car"); tell = {"was": was["quote"]["total"], "now": q["total"], "ask": max(0, q["total"] - had) if had else 0}
+        if not p["ok"] or look: r.update(was)
+        if not p["ok"]: return no("full")
+        if not look: s.s["plan"].update(p["cars"]); r.pop("ready", None); r["owed_back"] = max(0, s.paid_in(r) - sum(y["amount"] for y in r["back"]) - q["total"]); s._t("rentals", i)
+        return {"ok": True, "id": i, **tell}
+    def wants(s, i, x, now):
+        """A dearer change waits for its money; None: it was put aside."""
+        r = s.rental(i)
+        if not r or r["state"] != "confirmed": return no("state")
+        r.pop("want", None)
+        if x is not None: r["want"] = {"ask": x, "now": now}
+        s._t("rentals", i); return {"ok": True}
+    def ready(s, i, stated):
+        """Checking in from home in the last three days, once the terms are read. Where the business has it, the key waits without a desk."""
+        r = s.rental(i)
+        if not r or r["state"] != "confirmed" or not r["ask"]["from"] - 3 * DAY <= s.now() <= r["ask"]["from"] + H: return no("state")
+        if stated is not True: return no("not_read")
+        r["ready"] = r.get("ready") or ("key_box" if s.s["shop"].get("quick") else "desk"); s._t("rentals", i); return {"ok": True, "ready": r["ready"]}
     def _end(s, r, fee): r["state"] = "cancelled"; s.s["plan"].pop(r["id"], None); had = s.paid_in(r); r["owed_back"] = max(0, had - fee); s._t("rentals", r["id"]); return {"ok": True, "fee": min(fee, had), "owed_back": r["owed_back"]}
     def cancel(s, i, who):
         r = s.rental(i)

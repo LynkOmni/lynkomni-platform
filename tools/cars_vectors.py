@@ -59,7 +59,35 @@ def day(seed, zone, way):
     e.sweep(); return {"zone": zone, "steps": steps, "end": {"rentals": [[r["id"], r["state"], r["quote"]["total"], r["owed_back"], r["car"], r["due"], r["home"], [[u["what"], u["amount"], u["proof"]] for u in r["used"]]] for r in e.s["rentals"].values()], "plan": sorted(e.s["plan"].items()), "cars": [[c["id"], c["state"], c["km"], c["charge"]] for c in e.s["cars"].values()]}}
 
 
-def build(): return {"people": PEOPLE, "days": [day(i, z, x) for i, (z, x) in enumerate([("Africa/Kigali", {"near": 2500, "over": 8001, "home_h": 48}), ("Pacific/Auckland", None), ("America/New_York", {"near": 0, "over": None, "home_h": 5}), ("Asia/Kathmandu", {"near": 990, "over": 100, "home_h": 0})])]}
+
+def shop_day(seed, zone, tax):
+    """A business with a full page: covers, extras, codes, changes at the price seen, and paying at the desk."""
+    rnd = random.Random(seed); w = {"t": T}; steps = []; e = Cars(PEOPLE, lambda: w["t"])
+    def act(op, *a): a = json.loads(json.dumps(a)); r = getattr(e, op)(*json.loads(json.dumps(a))); steps.append({"t": w["t"], "op": op, "a": a, "out": json.loads(json.dumps(r))}); return r
+    rules = {"currency": "RWF", "tax_bp": tax, "young_day": 500, "seat_day": 300, "seat_most": 1500, "seasons": [], "fuel_litre": 173, "charge_percent": 41, "clean_most": 8000, "late_grace_min": 30, "cancel_free_h": rnd.choice([12, 24, 48]), "late_fee_bp": 3333, "way": {"near": 2500, "over": None, "home_h": 24}}
+    a, b = (act("set_branch", None, {"name": n, "country": "RW", "zone": zone, "open": 0, "close": 1440, "keybox": True}, "o")["id"] for n in ("Town", "Airport")); act("set_rules", rules, {"car": 21}, "o")
+    for n in (1, 2, 3): act("set_rate", "car", n, {"hour": 400 * n + 7, "day": 2001 * n, "week": 12000 * n, "km_day": 200 if n < 3 else None, "km_extra": 13, "deposit": 9000 * n, "excess": 30000 * n}, "o"); [act("add_car", {"branch": x, "cls": n, "kind": "car", "name": f"M{n} {x}{k}", "plate": f"P{n}{x}{k}", "model": f"M{n}"}, "o") for x in (a, b) for k in range(2)]
+    ex = lambda k, p, per, cap, most: {"kind": k, "name": k, "price": p, "per": per, "cap": cap, "most": most}; model = lambda s: {"size": s, "seats": 5, "doors": 5, "bags": 2, "gear": "manual", "fuel": "petrol", "air": True, "range_km": None}
+    shop = {"there": True, "quick": seed % 2 == 0, "low_deposit": 5000, "protect": {"glass": 301, "full": 907}, "extras": [ex("child_seat", 300, "day", 1100, 3), ex("unlimited_km", 700, "day", 7000, 1), ex("deliver", 1500, "stay", 1500, 1)], "codes": {"TEN10": 1000}, "models": {"car|1": model("small"), "car|2": model("family")}, "where": {a: {"town": "Central", "place": "town"}, b: {"town": "Airport", "place": "terminal"}}}
+    for bad in ({"low_deposit": -1}, {"extras": [ex("x", 5, "day", 4, 1)]}, {"extras": [shop["extras"][0]] * 2}, {"codes": {"ten": 5}}, {"models": {"car|9": model("small")}}, {"models": {"car|1": model("huge")}}, {"where": {"b99": {"town": "X", "place": "town"}}}): act("set_shop", {**shop, **bad}, "o")
+    act("set_shop", shop, "d"); act("set_shop", shop, "m"); ids = []; adds = lambda: rnd.choice([[], [], [{"kind": "child_seat", "n": rnd.choice([1, 2, 4])}], [{"kind": "unlimited_km", "n": 1}, {"kind": "child_seat", "n": 1}], [{"kind": "deliver", "n": 1}], [{"kind": "piano", "n": 1}], [{"kind": "deliver", "n": 1}] * 2])
+    more = lambda: {**({"adds": x} if (x := adds()) else {}), **({"protect": p} if (p := rnd.choice(["basic", "glass", "full"])) != "basic" else {})}
+    for n in range(170):
+        w["t"] += rnd.choice([300, 900, 2400, 7200]); k = rnd.random(); R = e.s["rentals"]; some = lambda *st: (l := [i for i in ids if R[i]["state"] in st]) and rnd.choice(l[-6:]) or "r99"
+        if k < .4:
+            start = w["t"] + rnd.choice([H, 5 * H, D, 3 * D]); r = act("book", {"cls": rnd.choice([1, 1, 2, 3]), "kind": "car", "out": a, "back": rnd.choice([a, a, b]), "from": start, "to": start + rnd.choice([5 * H, D, 3 * D, 8 * D]), "drivers": [{"who": f"p{n}", "age": rnd.choice([22, 40]), "licence": {"kinds": ["B"], "ends": "2030-01-01", "abroad": False}, "checked": None}], **more(), **({"code": rnd.choice(["ten10", "TEN10", "NOPE"])} if rnd.random() < .3 else {})}, {"customer": f"p{n}", "key": f"k{n}"})
+            if r["ok"]: ids.append(r["id"]); act("paid", r["id"], r["total"], f"x{n}") if rnd.random() < .7 else act("promise", r["id"])
+        elif k < .75:
+            i = some("confirmed"); r = R.get(i); f = (r["ask"]["from"] if r else w["t"]) + rnd.choice([0, 0, D, -D]); x = rnd.choice([{"cls": rnd.choice([1, 2, 3])}, {"from": f, "to": f + rnd.choice([D, 2 * D, 5 * D])}, {"back": rnd.choice([a, b])}, more() or {"protect": "full"}]); o = act("change", i, x, True)
+            if o["ok"] and o["ask"]: act("wants", i, x, o["now"] if rnd.random() < .9 else 1); act("cancel", i, "d") if rnd.random() < .1 else None; act("wants", i, None, 0) if rnd.random() < .1 else act("paid", i, o["ask"], f"c{n}")
+            elif o["ok"]: act("change", i, x); act("refunded", i, R[i]["owed_back"], f"b{n}")
+        elif k < .88: i = some("confirmed", "held"); act("cancel", i, R[i]["customer"] if i in R else "x"); act("refunded", i, R[i]["owed_back"] if i in R else 5, f"b{n}")
+        elif k < .94: act("ready", some("confirmed"), rnd.random() < .8)
+        else: act("no_show", some("confirmed"), "d")
+    e.sweep(); return {"zone": zone, "steps": steps, "end": {"rentals": [[r["id"], r["state"], r["quote"]["total"], r["owed_back"], r["car"], r["due"], r["home"], []] for r in e.s["rentals"].values()], "plan": sorted([k, v] for k, v in e.s["plan"].items()), "cars": [[c["id"], c["state"], c["km"], c["charge"]] for c in e.s["cars"].values()]}}
+
+
+def build(): return {"people": PEOPLE, "days": [*(shop_day(i + 50, z, x) for i, (z, x) in enumerate((("Africa/Kigali", 1800), ("Europe/Paris", 0), ("Asia/Kathmandu", 1234)))), *[day(i, z, x) for i, (z, x) in enumerate([("Africa/Kigali", {"near": 2500, "over": 8001, "home_h": 48}), ("Pacific/Auckland", None), ("America/New_York", {"near": 0, "over": None, "home_h": 5}), ("Asia/Kathmandu", {"near": 990, "over": 100, "home_h": 0})])]]}
 
 
 if __name__ == "__main__":
