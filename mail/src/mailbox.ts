@@ -867,7 +867,7 @@ export class Mailbox {
       const first = now + Math.min(60, Math.max(0, how.undo ?? 10)) * 1000, due = Math.max(at, first), out = addressesIn(letter).filter((a) => !(how.free ?? []).includes(a.slice(a.lastIndexOf("@") + 1))).length;
       if (out && how.limits) { const left = this.left(now, how.limits); need(left.day === null || left.day >= out, "day_full", String(left.day)); need(left.month === null || left.month >= out, "month_full", String(left.month)); }
       if (out) this.s.run("INSERT INTO went (day, n) VALUES (?, ?) ON CONFLICT (day) DO UPDATE SET n = n + excluded.n", Math.floor(now / DAY), out);
-      this.s.run("UPDATE letters SET state = 'waiting', due = ?, later = ?, who = ?, changed = ?, data = ? WHERE id = ?", due, how.at === undefined ? 0 : 1, how.who, now, JSON.stringify({ ...letter, back: undefined, counted: out, sent: now }), id);
+      this.s.run("UPDATE letters SET state = 'waiting', due = ?, later = ?, who = ?, changed = ?, data = ? WHERE id = ?", due, how.at === undefined ? 0 : 1, how.who, now, JSON.stringify({ ...letter, back: undefined, waits: undefined, counted: out, sent: now }), id);
       this.s.run("DELETE FROM jobs WHERE key = ?", `post:${id}`); this.job("post", `post:${id}`, { id }, how.check ? first : due); if (this.joint.has(id)) this.joint.end(id, "sent", how.who, now); return { id, due };
     });
   }
@@ -910,6 +910,8 @@ export class Mailbox {
   /** It waits until somebody has looked. False when the writer took it back in this moment. */
   asking(id: string, check: string, names: string[], now: number): boolean { return this.s.tx(() => { const l = this.letter(id); if (!l || l.state !== "waiting") return l?.letter.check === check; this.relet(id, "asking", { ...l.letter, check, asks: names }, now, l.due); this.job("check_again", `check:${check}:1`, { check, n: 1 }, now + DAY); return true; }); }
   /** Nobody has to look at this one. It leaves at its hour. */
+  /** It was sent and has to wait: it stands among the planned ones, can be stopped and changed there, and asks again by itself. */
+  letterWaits(id: string, why: "grow" | "look", at: number): void { this.s.tx(() => { const l = this.letter(id); if (l?.state !== "waiting") return; this.s.run("UPDATE letters SET due = ?, later = 1, data = ? WHERE id = ?", at, JSON.stringify({ ...l.letter, waits: why }), id); this.job("post", `post:${id}:g${at}`, { id }, at); }); }
   goesFree(id: string, by: string, now: number): boolean { return this.s.tx(() => { const l = this.letter(id); if (!l || l.state !== "waiting") return false; this.relet(id, "waiting", { ...l.letter, passed: { by, at: now } }, now, l.due); if ((l.due ?? now) > now) { this.job("post", `post:${id}:due`, { id }, l.due!); return false; } return true; }); }
   private asked(check: string): LetterRow[] { return this.s.all("SELECT * FROM letters WHERE state = 'asking'").map(this.letterRow).filter((l) => l.letter.check === check); }
   /** They said yes: it leaves now, or at the hour the writer chose. Gives how many. */

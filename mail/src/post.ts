@@ -2,7 +2,7 @@
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
 import type { RegionState } from "./region.js";
-import { linksIn, placeOf, pressable } from "./links.js";
+import { linksIn, placeOf, pressable, houseOf } from "./links.js"; import { linkSigns, signsOf, wordSigns } from "./rings.js";
 import { siteOf } from "./ownlook.js";
 import type { AutoMail, AutoNo, AutoSaid } from "./named.js"; import { ownerWords, trustMail, type TrustMail } from "./trust.js"; import { withMail } from "./withmail.js"; import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
 import { turned } from "./turn.js";
@@ -115,7 +115,7 @@ export class PostRoom {
           copies++; if (got) await this.w.wake(c, box.id);
         }
         const stays = says.place === "inbox" && await this.stays(co, parcel.secrecy, parcel.subject, [...h.outside.keys()], m.at);
-        for (const [o] of h.outside) if (says.place === "inbox" && !parcel.poll && !stays) await this.w.send(c, { key: `team:${parcel.family}:${o}`, mailbox: "", from: "", to: [o], raw: addTop(m.raw, [`${PASSED}: ${[...passed, ...h.boxes.keys()].join(" ")}`]) });
+        for (const [o] of h.outside) if (says.place === "inbox" && !parcel.poll && !stays) await this.out(c, { key: `team:${parcel.family}:${o}`, mailbox: "", from: "", to: [o], raw: addTop(m.raw, [`${PASSED}: ${[...passed, ...h.boxes.keys()].join(" ")}`]) }, m.at);
       }
       return { ok: true, family: parcel.family, copies };
     } catch (e) { return no(451, "busy", `Please try again in a few minutes.${e instanceof MailError ? ` (${e.code})` : ""}`); }
@@ -138,12 +138,12 @@ export class PostRoom {
   /** A message of the mail itself to one address, wherever it lies. */
   private async outOrHere(c: string, me: MailboxInfo, to: string, raw: Uint8Array, key: string, now: number): Promise<void> {
     if (await this.w.registry().companyOf(to) !== null) { const r = await this.receive({ from: me.address, to: [to], raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(me.address)] }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); return; }
-    await this.w.send(c, { key, mailbox: me.id, from: "", to: [to], raw });
+    await this.out(c, { key, mailbox: me.id, from: "", to: [to], raw }, now);
   }
   /** An automatic email of another service, from the business's own address. It goes out once; what can't go out this way is refused at once with its reason, so nobody waits for it. */
   async inName(c: string, m: AutoMail, now: number, most: { day: number | null; month: number | null }): Promise<AutoSaid> {
     const co = this.w.company(c), set = (await co.autos()).find((x) => x.kind === m.kind), no = (why: AutoNo): AutoSaid => ({ sent: false, no: why }); if (!set) return no("off"); const me = await co.mailbox(set.mailbox); if (me.state !== "on") return no("off"); if (!await co.autoReady(me.address)) return no("domain");
-    const host = domainOf(me.address), mid = `auto.${hex(new Uint8Array(await crypto.subtle.digest("SHA-256", utf8(m.key) as Uint8Array<ArrayBuffer>))).slice(0, 32)}@${host}`, took = await co.autoTake({ key: m.key, kind: m.kind, mid, about: m.about, link: m.link }, now, most); if (took !== "new") return took === "had" ? { sent: true, no: "" } : no("full");
+    const host = domainOf(me.address), mid = `auto.${hex(new Uint8Array(await crypto.subtle.digest("SHA-256", utf8(m.key) as Uint8Array<ArrayBuffer>))).slice(0, 32)}@${host}`, g = await co.growSays(now); if (g && g.left === 0) return no("full"); const took = await co.autoTake({ key: m.key, kind: m.kind, mid, about: m.about, link: m.link }, now, most); if (took !== "new") return took === "had" ? { sent: true, no: "" } : no("full");
     const from = { name: set.name || me.name, address: me.address }, raw = buildMail({ from, to: [m.to], subject: m.subject, text: m.text, ...(m.html ? { html: m.html } : {}), ...(m.files.length ? { files: m.files } : {}), date: now, mid, more: [["Auto-Submitted", "auto-generated"], ["X-Auto-Response-Suppress", "OOF, AutoReply"]] });
     try { await this.outOrHere(c, me, m.to.address, raw, `auto:${mid}`, now); } catch (e) { await co.autoBack(m.key); if (e instanceof MailError) return no("address"); throw e; } return { sent: true, no: "" };
   }
@@ -200,14 +200,14 @@ export class PostRoom {
         const raw = buildMail({ from: who, to, subject, text, date: now, mid, refs: [...m.info.refs, m.info.mid], ...(seen ? { report: seenPart(as, m.info.mid), more: [["Auto-Submitted", "auto-replied"]] } : { html: `<div>${escapeText(text)}</div>`, also: { type: REACTION, text: JSON.stringify({ version: 1, emoji }) } }) }), from = seen ? "" : as, here: string[] = [], far: string[] = [];
         for (const p of to) { const a = plain(p.address); if ((await this.w.registry().companyOf(a)) === null) far.push(a); else if (await this.knows(a)) here.push(a); }
         if (here.length) { const r = await this.receive({ from, to: here, raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(as)], locked: true }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); }
-        if (far.length) await this.w.send(c, { key: j.key, mailbox: me.id, from, to: far, raw }); return [];
+        if (far.length) await this.out(c, { key: j.key, mailbox: me.id, from, to: far, raw }, now); return [];
       }
       case "bring": await bringRound(this.w, c, me, String(d["move"]), now); return [];
       case "unbring": await box.moveOut(String(d["move"]), now); return [];
       case "poll_over": await box.pollDone(String(d["poll"]), now); return [];
       case "poll_again": {                                              // whoever is still missing: a colleague sees the email again, everybody else gets the question once more
         const id = String(d["poll"]), to = String(d["to"]), l = await box.pollLetter(id, to); if (!l || l.said || l.ends <= now || me.state !== "on") return []; if (l.inside) { const sent = (await box.pollFamily(id)); for (const b of (await co.route(to)).boxes) { await this.w.mailbox(c, b.id).mustBack(sent, now); await this.w.wake(c, b.id); } return []; }
-        const site = await this.home(c), raw = pollAgain(l, to, (n) => linkTo(site, `poll=${l.link}.${n}`), `${(await sha256Hex(utf8(j.key))).slice(0, 32)}@${domainOf(l.sender.address)}`, now), ours = (await this.w.registry().companyOf(to)) !== null; if (!ours) await this.w.send(c, { key: j.key, mailbox: me.id, from: l.sender.address, to: [to], raw }); else await this.receive({ from: l.sender.address, to: [to], raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(l.sender.address)], locked: true }, at: now }); return [];
+        const site = await this.home(c), raw = pollAgain(l, to, (n) => linkTo(site, `poll=${l.link}.${n}`), `${(await sha256Hex(utf8(j.key))).slice(0, 32)}@${domainOf(l.sender.address)}`, now), ours = (await this.w.registry().companyOf(to)) !== null; if (!ours) await this.out(c, { key: j.key, mailbox: me.id, from: l.sender.address, to: [to], raw }, now); else await this.receive({ from: l.sender.address, to: [to], raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(l.sender.address)], locked: true }, at: now }); return [];
       }
       case "back": { const gone = d["gone"] as Gone[], left = this.w.back ? await this.w.back(c, me.id, family, gone) : gone; if (left.length) await box.news(family, left.map((g) => ({ ...g, state: "refused" as const })), now); return []; }
       case "drop": if (k.mine(String(d["raw"]))) await k.letGo(String(d["raw"]), me.id, now); return [];
@@ -217,7 +217,7 @@ export class PostRoom {
         const who: Person = { name: me.name, address: as }, to = m.info.replyTo[0]?.address ? m.info.replyTo[0] : m.from;
         const sig = await this.signature(c, me, box, k, as, "", true, undefined, text), more = follow ? `<p>${escapeText(follow.words).replace(/\n/g, "<br>")}<br><a href="${follow.link}">${follow.link}</a></p>` : "", page = auto && !d["text"] && a.html ? clean(a.html, { keepCid: true }).html + more : follow ? `${auto ? `<div style="white-space:pre-wrap">${escapeText(String(d["text"] ?? "") || a.text)}</div><br>` : ""}${more}` : sig?.html ? `<div style="white-space:pre-wrap">${escapeText(text)}</div>` : "";
         const raw = buildMail({ from: who, to: [to], subject: auto && a.subject || `Re: ${m.subject}`, text: [text, sig?.text].filter(Boolean).join("\n\n"), ...(page ? { html: page + (sig?.html ? `<br>${sig.html}` : "") } : {}), files: page ? sig?.files ?? [] : [], date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
-        await this.w.send(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }); return [];
+        await this.out(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }, now); return [];
       }
       case "trust": {                                                    // a trusted person asked, or the time ran out: whoever it is for is told, unless it is over by now
         const id = String(d["trust"]), what = String(d["what"]) as TrustMail, asked = Number(d["asked"]), x = await co.trustAbout(id, what, asked); if (!x) return []; const host = domainOf(me.address);
@@ -240,7 +240,7 @@ export class PostRoom {
       case "lock_code": {                                               // the code for a locked email: made now, told once, and only to the reader's own address
         const to = String(d["to"]), l = await box.lockDigits(String(d["lock"]), to, now); if (!l) return []; const raw = codeMail(l, to, `code.${randomName(8)}@${domainOf(l.from.address)}`, now);
         if (await this.w.registry().companyOf(to) !== null) { const r = await this.receive({ from: l.from.address, to: [to], raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(l.from.address)] }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); return []; }
-        await this.w.send(c, { key: `code:${randomName(8)}`, mailbox: me.id, from: "", to: [to], raw }); return [];
+        await this.out(c, { key: `code:${randomName(8)}`, mailbox: me.id, from: "", to: [to], raw }, now); return [];
       }
       case "day": {                                                     // once a day, each mailbox at its own minute of the night
         const rules = await co.keepFor(me.id), held = await co.heldFor(me.id, now), n = await box.clearOld(rules, now); await box.pastTidy((await this.w.pastDays?.(c)) ?? 365, rules, now, held); await box.notesTidy(held); await this.w.hold?.(c, me.id, held.length > 0); if (n) await co.note({ who: "", what: "kept.over", about: { mailbox: me.id, count: String(n) }, device: "" }, now); if (n >= 3000) { await box.dayDone(now, true); return []; }
@@ -298,7 +298,7 @@ export class PostRoom {
       }
       case "files": await k.dropFile(String(d["key"])); return [];
       case "post": {
-        if (await this.looksFirst(c, me, String(d["id"]), now)) return []; const l = await box.leaves(String(d["id"]), now); if (!l) return [];
+        if (await this.looksFirst(c, me, String(d["id"]), now) || await this.growsFirst(c, me, String(d["id"]), now)) return []; const l = await box.leaves(String(d["id"]), now); if (!l) return [];
         const w = l.letter, from = plain(w.from), files: { name: string; type: string; bytes: Uint8Array; cid?: string }[] = [];
         for (const f of w.files) { const bytes = await k.readFile(f.key); if (!bytes) throw new MailError("file_missing", f.name); files.push({ name: f.name, type: f.type, bytes, ...(f.cid ? { cid: f.cid } : {}) }); }
         const secret = await co.isHidden(from);                                                     // an address without a name stays without one
@@ -361,6 +361,19 @@ export class PostRoom {
     if (x.state === "open") for (const p of x.people) if (!p.family) { const to = await co.mailbox(p.mailbox), family = await this.bringCheck(c, to, x.id, checkMail({ from, to: { name: to.name, address: to.address }, subject: x.subject }, `check.${(await sha256Hex(utf8(`${x.id} ${p.person}`))).slice(0, 32)}@${domainOf(me.address)}`, now), from.address, now); await co.checkMailed(x.id, p.person, family); }
     if (!await box.asking(id, x.id, x.names, now)) await co.checkGone(x.id, now); else if (x.state === "no") await box.checkNo(x.id, x.by, x.words, now); return true;
   }
+  private salt = "";
+  /** A new customer sends a little more every day. An email over today's number, or from an account that shares too much with many others, isn't refused: it waits and asks again. */
+  private async growsFirst(c: string, me: MailboxInfo, id: string, now: number): Promise<boolean> {
+    const co = this.w.company(c), says = await co.growSays(now); if (!says) return false; const box = this.w.mailbox(c, me.id), l = await box.letter(id), reg = this.w.registry(); if (l?.state !== "waiting") return false; if ((l.due ?? now) > now) return true;
+    const w = l.letter; let n = 0; for (const a of addressesIn(w)) if ((await reg.companyOf(a)) !== c) n++; if (!n) return false; let held = says.held;                              // other customers of ours are strangers too
+    if (!held && await co.ringYoung(now)) {
+      const own = (await co.domains()).map((x) => houseOf(x.name)), links = linkSigns([...linksIn(w.html), ...(w.text.match(/https?:\/\/[^\s<>"')]+/g) ?? [])], own), words = w.full || w.lock ? [] : wordSigns(gist(w.subject, w.text || htmlWords(w.html)));
+      this.salt ||= await reg.ringSalt(); const r = await reg.ringSee(c, await signsOf(this.salt, [...words.map((say) => ({ kind: "words" as const, say })), ...links.map((say) => ({ kind: "link" as const, say }))]), n, now); for (const f of new Set([...r.fresh, ...(r.held ? [c] : [])])) await this.w.company(f).growHold(true); held = r.held;
+    }
+    const at = await co.growTake(`post:${id}`, n, now); if (!at) return false; await box.letterWaits(id, held ? "look" : "grow", at); return true;
+  }
+  /** Everything else that leaves is counted too. What a person set going by hand can wait; what answers somebody can't. */
+  private async out(c: string, m: Outgoing, now: number, may: "wait" | "go" = "go"): Promise<void> { const at = await this.w.company(c).growTake(m.key, m.to.length, now); if (at && may === "wait") throw new MailError("grow_waits", String(at)); await this.w.send(c, m); }
   private async bringCheck(c: string, to: MailboxInfo, id: string, raw: Uint8Array, from: string, now: number): Promise<string> {
     const k = this.w.keeper(c, to.branch), { parcel } = await toParcel(raw, from, { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)] }, now), key = k.key(parcel.family); await k.hold(key, to.id, now); await k.save(key, raw);
     await this.w.mailbox(c, to.id).deliver({ ...parcel, raw: key }, { check: id, wroteTo: to.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [to.address, ...await this.w.company(c).addressesOf(to.id)], now }); await this.w.wake(c, to.id); return parcel.family;
@@ -372,14 +385,14 @@ export class PostRoom {
     const co = this.w.company(c), box = this.w.mailbox(c, me), m = await box.message(family); if (!m) return []; const k = this.w.keeper(c, (await co.mailbox(me)).branch);
     const raw = await k.read(m.raw); if (!raw) throw new MailError("email_missing", m.raw);
     const r = await co.route(to);
-    if (!r.found && await this.stays(co, m.info.secrecy, m.subject, [to], now)) return []; if (!r.found && tight) { await co.note({ who: "", what: "target.stays", about: { mailbox: me, to }, device: "" }, now); return []; } if (!r.found) { await this.w.send(c, { key: `climb:${family}:${to}`, mailbox: me, from: "", to: [to], raw: addTop(raw, [`${PASSED}: ${path.join(" ")}`]) }); return []; }
+    if (!r.found && await this.stays(co, m.info.secrecy, m.subject, [to], now)) return []; if (!r.found && tight) { await co.note({ who: "", what: "target.stays", about: { mailbox: me, to }, device: "" }, now); return []; } if (!r.found) { await this.out(c, { key: `climb:${family}:${to}`, mailbox: me, from: "", to: [to], raw: addTop(raw, [`${PASSED}: ${path.join(" ")}`]) }, now, "wait"); return []; }
     const { parcel } = await toParcel(raw, m.info.machine === "bounce" ? "" : m.from.address, m.info.proof, m.at), kids: { family: string; mailbox: string }[] = [];
     for (const next of r.boxes) {
       if (path.includes(next.id)) continue;                                                     // it was there already: no circles
       const got = await this.keep(c, next, raw, { ...parcel, machine: m.info.machine as typeof parcel.machine, ...(parcel.secrecy ? { secrecy: m.info.secrecy } : {}) } as typeof parcel, { wroteTo: wroteTo, steps: await co.stepsFrom(next.id), path, up: me, answered: answered, bill: m.info.bill, mine: await co.addressesOf(next.id), now: m.at > now ? m.at : now });
       kids.push({ family, mailbox: next.id }); if (got) await this.w.wake(c, next.id);
     }
-    if (!await this.stays(co, m.info.secrecy, m.subject, r.outside, now)) for (const o of r.outside) await this.w.send(c, { key: `climb:${family}:${o}`, mailbox: me, from: "", to: [o], raw: addTop(raw, [`${PASSED}: ${path.join(" ")}`]) });
+    if (!await this.stays(co, m.info.secrecy, m.subject, r.outside, now)) for (const o of r.outside) await this.out(c, { key: `climb:${family}:${o}`, mailbox: me, from: "", to: [o], raw: addTop(raw, [`${PASSED}: ${path.join(" ")}`]) }, now, "wait");
     return kids;
   }
 }

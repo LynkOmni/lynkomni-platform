@@ -5,7 +5,7 @@ const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw 
 
 const asked = <T>(p: Promise<T>): Promise<T> => p.catch((e: unknown) => { throw e instanceof MailError ? e : new MailError("plan_away"); });
 const seen = async (k: Kit): Promise<unknown> => { const l = await k.co.logo(), h = await k.co.webHost(); return { name: await k.co.named(), logo: l, rules: LOGO, host: h, target: k.w.places?.target ?? "", domains: (await k.co.domains()).filter((d) => d.state === "on").map((d) => d.name) }; };
-const planSeen = async (k: Kit): Promise<unknown> => ({ ...await k.co.planSaid(k.now), here: !!await k.w.planHouse?.(k.who.company), names: await k.co.domains().then((l) => l.map((d) => d.name)) });
+const planSeen = async (k: Kit): Promise<unknown> => ({ ...await k.co.planSaid(k.now), grow: await k.co.growSays(k.now), here: !!await k.w.planHouse?.(k.who.company), names: await k.co.domains().then((l) => l.map((d) => d.name)) });
 export const SOLD: Record<string, Call> = {
   // ---- the plan. Everybody's own company has one, also on the free plan, so these ask for no function of a bigger one.
   "plan": { fn: "many_mailboxes", may: "own", run: async (k) => { await planNow(k.w, k.who.company, k.now, true); return planSeen(k); } },

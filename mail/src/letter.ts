@@ -13,6 +13,7 @@ export interface Letter {
   /** What the calendars of the people it goes to have to know. Only the engine writes this. */ calendar?: { method: string; text: string };
   /** Only a notice with a link travels; the email itself stays here and opens with a code or a password. */ lock?: LockWish; /** A question to everybody it goes to. */ poll?: PollWish;
   /** Somebody looks at it before it leaves: which check, and who was asked. Only the engine writes these four. */ check?: string; asks?: string[]; passed?: { by: string; at: number }; /** What the look for leaks found in one version of it. Only the engine writes this. */ leak?: LeakSeen; /** Sent back by whoever looked at it, with their words. */ back?: { by: string; words: string; at: number };
+  /** It waits although it was sent: over the number of today, or until a person has looked. */ waits?: "grow" | "look";
   counted?: number; sent?: number;                       // filled in when it is sent
 }
 /** The lines above the words. */

@@ -1,5 +1,5 @@
 /** A new customer of the app that is sold. Who somebody is, LynkOmni has settled already: their LynkOmni account has a confirmed email and phone, and one account opens one mail. Here they choose an address and are in. A company starts with one person and one mailbox on the free plan; its own domain, more people and a bigger plan come from inside. */
-import { MailError } from "./wrong.js"; import { plain } from "./address.js"; import { randomName } from "./bytes.js"; import { shardOf, type ApiWorld, type Read } from "./api.js"; import type { Far } from "./post.js"; import type { Open, SignIn, Where } from "./signin.js"; import { issuerOf } from "./sso.js";
+import { MailError } from "./wrong.js"; import { plain } from "./address.js"; import { randomName } from "./bytes.js"; import { shardOf, type ApiWorld, type Read } from "./api.js"; import type { Far } from "./post.js"; import type { Open, SignIn, Where } from "./signin.js"; import { issuerOf } from "./sso.js"; import { network } from "./namereport.js"; import { signsOf } from "./rings.js";
 const need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
 /** Other names close to the wished one, for when it is gone. */
 export function near(name: string, wish: string): string[] {
@@ -13,6 +13,7 @@ export async function signUp(w: ApiWorld, si: Far<SignIn>, call: string, a: Read
   // First the names that can be had only once; whoever is second hears it before anything else is made. Each step after it can run twice, so a sign-up that breaks off half way goes on where it was.
   const company = await reg.openHouse(who.sub, address, `c${randomName(10)}`), id = `${wish.replace(/[^a-z0-9]+/g, "-").slice(0, 40)}-me`, co = w.company(company), shard = await shardOf(address), login = `${shard}-${company}-${id}`, there = w.signin(shard);
   await co.born({ id, person, address, issuer: issuerOf(h.issuer), sub: who.sub }, now); await there.add(login, address, { company, person: id }, now).catch(async (e: unknown) => { if (await there.who(login).then((x) => x.company !== company, () => true)) throw e; });
+  const net = network(where.net); if (net) await reg.ringNote(company, await signsOf(await reg.ringSalt(), [{ kind: "place", say: net }]), now);
   await si.spent(ticket, now); const r = await there.byCompany(login, where, now, true); need(r.next === "in", "broke"); return { open: (r as { open: Open }).open, shard };
 }
 /** Asks LynkOmni which plan counts and remembers it. A line that is down changes nothing. */

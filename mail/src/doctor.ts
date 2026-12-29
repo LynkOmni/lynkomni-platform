@@ -22,6 +22,8 @@ export class Doctor {
       if (n < 5 || told > now - 7 * DAY) return { fresh: true, tell: 0 }; this.s.run("INSERT INTO moans_told (domain, at) VALUES (?, ?) ON CONFLICT (domain) DO UPDATE SET at = excluded.at", domain, now); return { fresh: true, tell: n };
     });
   }
+  /** One day in three sums, for sending that grows. Late ones aren't counted: they still travel. */
+  dayWent(day: number): { there: number; back: number; moans: number } { const n = (q: string): number => one<{ n: number | null }>(this.s, q, day)!.n ?? 0; return { there: n("SELECT sum(n) n FROM went WHERE day = ? AND cause = ''"), back: n("SELECT sum(n) n FROM went WHERE day = ? AND cause IN ('nobody', 'spam', 'blocked')"), moans: n(`SELECT count(*) n FROM moans WHERE at / ${DAY} = ?`) }; }
   health(days: number, now: number, most = 40): Health {
     const from = Math.floor(now / DAY) - days, l = this.s.all<{ domain: string; cause: Cause | ""; day: number; n: number; words: string }>("SELECT domain, cause, max(day) day, sum(n) n, words FROM went WHERE day = 0 OR day > ? GROUP BY domain, cause, day = 0 ORDER BY day DESC", from), by = new Map<string, Service>(), all = new Map<Cause, { n: number; on: Map<string, number> }>(); let there = 0, back = 0, late = 0;
     for (const r of l) {
