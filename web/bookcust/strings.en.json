@@ -1834,5 +1834,11 @@
  "bc_of_h_three_d": "In 3D",
  "bc_of_c_show": "The show",
  "bc_of_c_film": "The film",
- "bc_of_c_sound": "Sound"
+ "bc_of_c_sound": "Sound",
+ "bc_sm_cal": "Put it in my calendar",
+ "bc_sm_flight": "Flight number, if you arrive by air",
+ "bc_sm_flight_how": "If your flight is late, the car is kept for you.",
+ "bc_sm_flight_on": "Flight {no}. If it is late, the car is kept for you.",
+ "bc_sm_free": "A place is free again.",
+ "bc_sm_mine": "Only what I saved"
 }

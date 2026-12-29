@@ -6,14 +6,15 @@ import { bkDay } from "./booklive.js";
 import { MpPart } from "./bookmore.js";
 import type { MpAsked, MpOrder } from "./bookmore.js";
 import { fsCode, fsLoans } from "./flightsample.js";
+import { calFile, calKeep } from "./calfile.js";
 import { deliverOutput } from "./outputs.js";
 import { qrSvg } from "./qr.js";
-import type { LiveShopOrders, SoHow, SoLine, SoOrder } from "./shoporder.js";
+import type { LiveShopOrders, SoHow, SoLine, SoOrder, SoRes } from "./shoporder.js";
 
 export interface SpState {
-  at: string; id: string; why: string; did: string; open: string; svc: string; filt: boolean; cmp: string[]; map: boolean; extras: Record<string, number>; cover: boolean | null; how: SoHow; code: string; noCode: boolean; off: { ref: string; amount: number } | null; gift: { card: string; left: number } | null; people: number; links: Record<string, string>; tx: Record<string, number>; q: string; bad: boolean; said: { sort: string; text: string };
+  at: string; id: string; why: string; did: string; open: string; svc: string; filt: boolean; cmp: string[]; map: boolean; extras: Record<string, number>; cover: boolean | null; how: SoHow; code: string; noCode: boolean; off: { ref: string; amount: number } | null; gift: { card: string; left: number } | null; people: number; links: Record<string, string>; tx: Record<string, number>; q: string; bad: boolean; said: { sort: string; text: string }; /** Only what was saved is shown. */ mine: boolean;
 }
-export const spState = (svc: string): SpState => ({ at: "list", id: "", why: "", did: "", open: "", svc, filt: false, cmp: [], map: false, extras: {}, cover: null, how: "now", code: "", noCode: false, off: null, gift: null, people: 2, links: {}, tx: {}, q: "", bad: false, said: { sort: "new", text: "" } });
+export const spState = (svc: string): SpState => ({ at: "list", id: "", why: "", did: "", open: "", svc, filt: false, cmp: [], map: false, extras: {}, cover: null, how: "now", code: "", noCode: false, off: null, gift: null, people: 2, links: {}, tx: {}, q: "", bad: false, said: { sort: "new", text: "" }, mine: false });
 export interface SpSaid { t: number; score: number; good: string; bad: string; lang: string; reply: string }
 export interface SpFollow { id: string; name: string; sub: string; under: number; told: number | null; until: string; low: () => number | null; back: () => void }
 export const SP_INSURER = "Safe Travel Cover", SP_COVER_BP = 600;
@@ -25,6 +26,11 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   /** The word of a line of the price that is this service's own. */ protected abstract lineWord(l: SoLine): string;
   protected whyWord(w: string): string { return SHP_WHY[w] ?? "bo_why_full"; }
 
+  /** The same thing at today's price, looked at like any other change; null: this service has none. */
+  protected relook(_o: SoOrder): SoRes | null { return null; }
+  /** When it ends and where it is, for the customer's own calendar. */
+  protected when2(_o: SoOrder): { to: number; where: string } | null { return null; }
+
   // ---- small parts
   protected dec(n: number): string { return new Intl.NumberFormat(this.k.locale, { maximumFractionDigits: 1 }).format(n); }
   protected span(a: string, b: string): string { return a === b ? this.date(a) : `${this.date(a)} – ${this.date(b)}`; }
@@ -35,7 +41,7 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   protected cmpBtn(id: string, most = 3): string { const l = this.S.cmp, on = l.includes(id); return `<button type="button" class="secondary" aria-pressed="${on}" data-act="mp:cmp:${this.e(id)}"${!on && l.length >= most ? ` disabled data-why="${this.e(this.t("bc_st_cmp_most", { n: this.num(most) }))}"` : ""}>${this.e(this.t(on ? "bc_st_cmp_off" : "bc_st_cmp"))}</button>`; }
   /** Things side by side: the first line of each column is its name. */
   protected table(names: readonly (readonly [string, string])[], lines: readonly (readonly [string, readonly string[]])[]): string { const e = this.e; return `<section class="bc-ask">${this.h2(this.t("bc_st_cmp_title"))}<div class="sl-cmp" tabindex="0" role="region" aria-label="${e(this.t("bc_st_cmp_title"))}"><table><thead><tr><td></td>${names.map(([, n]) => `<th scope="col" data-names="off">${e(n)}</th>`).join("")}</tr></thead><tbody>${lines.map(([w, l]) => `<tr><th scope="row">${e(w)}</th>${l.map((x) => `<td>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${this.acts(...names.map(([id, n]) => this.btn(`one:${id}`, n, "secondary", false)), this.btn("cmpoff", this.t("close"), "secondary", false))}</section>`; }
-  protected filterBox(set: number, body: () => string): string { const wide = this.h.wide?.() ?? false, open = wide || this.S.filt; return `<section class="sl-filt">${wide ? this.h2(this.t("bc_f_filters")) : `<button type="button" class="secondary" aria-expanded="${open}" data-act="mp:filt">${this.e(this.t("bc_f_filters"))}${set ? ` (${this.e(this.num(set))})` : ""}</button>`}${open ? body() : ""}${open && set ? this.acts(this.btn("clear", this.t("bc_st_clear"), "secondary", false)) : ""}</section>`; }
+  protected filterBox(set0: number, body0: () => string): string { const set = set0 + Number(this.S.mine), body = (): string => `${body0()}${this.saved.size || this.S.mine ? this.ticks(this.tick("mine", this.S.mine, this.t("bc_sm_mine"))) : ""}`, wide = this.h.wide?.() ?? false, open = wide || this.S.filt; return `<section class="sl-filt">${wide ? this.h2(this.t("bc_f_filters")) : `<button type="button" class="secondary" aria-expanded="${open}" data-act="mp:filt">${this.e(this.t("bc_f_filters"))}${set ? ` (${this.e(this.num(set))})` : ""}</button>`}${open ? body() : ""}${open && set ? this.acts(this.btn("clear", this.t("bc_st_clear"), "secondary", false)) : ""}</section>`; }
   protected foundBar(n: number): string { return `<div class="bc-acts sl-acts"><span class="bc-sub">${this.e(this.t("bc_found_n", { n: this.num(n) }))}</span><button type="button" class="secondary" aria-pressed="${this.S.map}" data-act="mp:map">${this.k.icon("ui-locate")}<span>${this.e(this.t("bc_map"))}</span></button></div>${this.S.map ? '<div class="bc-map" data-staymap></div>' : ""}`; }
   protected radios(name: string, label: string, on: string | null, l: readonly (readonly [string, string])[]): string { return `<div class="fv-yes" role="radiogroup" aria-label="${this.e(label)}">${l.map(([v, w]) => `<label class="fv-opt"><input type="radio" name="sp${name}" data-in="mp:${name}" value="${this.e(v)}"${v === on ? " checked" : ""}> <span>${this.e(w)}</span></label>`).join("")}</div>`; }
 
@@ -75,6 +81,11 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
     const x = o.next; if (!x) return o.asked === "no" ? this.info(this.t("bc_st_n_no")) : ""; const back = Math.max(0, x.was - x.now); if (x.paying) return `<section class="bc-ask">${this.info(this.t("bc_st_n_pay", { amount: this.money(x.ask) }))}${this.acts(this.btn("again", this.t("bc_pay_now"), "primary"), this.btn("drop", this.t("bc_not_now"), "secondary", false))}</section>`; if (o.asked === "sent") return this.info(this.t("bc_st_n_asked"));
     return `<section class="bc-ask">${this.h2(this.t("bc_st_n_title"))}${what ? this.big(what) : ""}<dl class="bc-sums"><div><dt>${this.e(this.t("bc_st_n_was"))}</dt><dd>${this.e(this.money(x.was))}</dd></div><div class="bc-total"><dt>${this.e(this.t("bc_st_n_now"))}</dt><dd>${this.e(this.money(x.now))}</dd></div></dl>${this.info(x.ask ? this.t("bc_st_n_pay", { amount: this.money(x.ask) }) : back && this.O.paidIn(o) ? this.t("bc_cancel_free", { amount: this.money(back) }) : this.t("bc_st_n_nothing"), "info", x.free ? {} : { how: this.t("bc_st_n_house") })}${this.acts(this.btn(`yes:${x.now}`, this.t(x.free ? "bc_st_n_yes" : "bc_st_n_ask"), "primary"), this.btn("drop", this.t("bc_not_now"), "secondary", false))}</section>`;
   }
+  /** It costs less today, and cancelling is still free: the ticket says so by itself, and the lower price is one yes away. */
+  protected lowerBox(o: SoOrder): string {
+    if (o.state !== "booked" || o.next || o.asked || this.S.open || o.at <= this.h.now() || this.O.cancelling(o.id)?.fee !== 0) return ""; const r = this.relook(o), x = o.next as SoOrder["next"]; o.next = null; return r?.ok && x && x.free && x.now < x.was ? `${this.info(this.t("bc_cheaper", { amount: this.money(x.was - x.now) }))}${this.acts(this.btn("lower", this.t("bc_cheaper_yes")))}` : "";
+  }
+  protected calBtn(o: SoOrder): string { return o.state === "booked" && o.at > this.h.now() && this.when2(o) ? this.btn("cal", this.t("bc_sm_cal"), "secondary", false) : ""; }
   protected cancelBox(o: SoOrder): string { const c = this.O.cancelling(o.id); return c ? this.box(this.t("bc_cancel"), c.fee ? this.info(this.t("bc_cancel_fee", { fee: this.money(c.fee) }), "warning", this.O.paidIn(o) ? { how: this.t("bc_cancel_free", { amount: this.money(c.back) }) } : {}) : this.info(this.t("bc_cancel_nothing"), "info", c.back ? { how: this.t("bc_cancel_free", { amount: this.money(c.back) }) } : {}), this.btn(`cancel:${c.back}`, this.t("bo_cancel_booking"), "primary")) : ""; }
   /** Afterwards: something extra for the people who did it. Nothing is chosen, and leaving it out costs nobody anything. */
   protected thankBox(o: SoOrder): string {
@@ -104,19 +115,20 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   // ---- steps every service has. True: done here.
   protected spInput(f: string, v: string, on: boolean): boolean {
     const S = this.S, n = Number(v) || 0, [a = "", b = ""] = f.split("."); if (f !== "code" && f !== "q") { S.why = ""; S.did = ""; }
-    if (a === "x") S.extras[b] = n; else if (a === "tx") S.tx[b] = n; else if (a === "said") { if (b === "sort") S.said.sort = v; else S.said.text = v; } else if (f === "cover") S.cover = v === "yes"; else if (f === "how") S.how = v as SoHow; else if (f === "code") { S.code = v; S.noCode = false; } else if (f === "people") S.people = n; else if (f === "q") { S.q = v; S.bad = false; } else { void on; return false; } return true;
+    if (a === "x") S.extras[b] = n; else if (a === "tx") S.tx[b] = n; else if (a === "said") { if (b === "sort") S.said.sort = v; else S.said.text = v; } else if (f === "mine") S.mine = on; else if (f === "cover") S.cover = v === "yes"; else if (f === "how") S.how = v as SoHow; else if (f === "code") { S.code = v; S.noCode = false; } else if (f === "people") S.people = n; else if (f === "q") { S.q = v; S.bad = false; } else { void on; return false; } return true;
   }
   protected clean(): void { Object.assign(this.S, { extras: {}, tx: {}, cover: null, how: "now", code: "", noCode: false, off: null, gift: null, q: "", bad: false, open: "" }); }
   /** undefined: this step is the service's own. */
   protected spAct(a: string): MpAsked | undefined {
     const S = this.S, O = this.O, i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), did = S.did; S.why = ""; S.did = ""; const o = S.at === "order" ? O.get(S.id) : undefined;
-    if (k === "filt") { S.filt = !S.filt; return null; } if (k === "map") { S.map = !S.map; return null; } if (k === "save") { if (!this.saved.delete(v)) this.saved.add(v); return null; } if (k === "cmp") { S.cmp = S.cmp.includes(v) ? S.cmp.filter((x) => x !== v) : [...S.cmp, v].slice(0, 3); return null; } if (k === "cmpoff") { S.cmp = []; return null; } if (k === "saidgo") return null;
+    if (k === "clear") S.mine = false; if (k === "filt") { S.filt = !S.filt; return null; } if (k === "map") { S.map = !S.map; return null; } if (k === "save") { if (!this.saved.delete(v)) this.saved.add(v); return null; } if (k === "cmp") { S.cmp = S.cmp.includes(v) ? S.cmp.filter((x) => x !== v) : [...S.cmp, v].slice(0, 3); return null; } if (k === "cmpoff") { S.cmp = []; return null; } if (k === "saidgo") return null;
     if (k === "unfollow") { this.follows = this.follows.filter((f) => f.id !== v); return null; } if (k === "followed") { this.follows.find((f) => f.id === v)?.back(); return null; }
-    if (k === "open") { S.open = v; if (!v) S.did = did; if (o?.asked === "no") o.asked = ""; return undefined; } if (k === "paper" && o) { this.paper(o); return null; } if (k === "drop" && o) { O.notPaid(o.id); O.drop(o.id); S.open = ""; return null; }
-    if (!this.h.online()) return ["code", "askq", "again", "share", "lend", "part", "yes", "cancel", "pay", "thanks"].includes(k) ? null : undefined;
+    if (k === "open") { S.open = v; if (!v) S.did = did; if (o?.asked === "no") o.asked = ""; return undefined; } if (k === "paper" && o) { this.paper(o); return null; } if (k === "cal" && o) { const w = this.when2(o), m = this.sync(o); if (w) calKeep(`${o.svc} ${o.id}`, calFile({ ref: `booking-${o.id}`, title: m.title, from: o.at, to: w.to, where: w.where, note: [m.by.name, m.what, ...o.codes.map((c) => c.code)].filter(Boolean).join("\n") }, this.h.now())); return null; } if (k === "drop" && o) { O.notPaid(o.id); O.drop(o.id); S.open = ""; return null; }
+    if (!this.h.online()) return ["code", "askq", "again", "share", "lend", "part", "yes", "cancel", "pay", "thanks", "lower"].includes(k) ? null : undefined;
     if (k === "code") { const c = S.code.trim() ? fsCode(S.code, this.h.unit(), this.h.now()) : null; S.noCode = !c; if (c && "off" in c) S.off = { ref: c.ref, amount: c.off }; else if (c) S.gift = { card: c.card, left: c.left }; return null; }
     if (k === "askq") { const q = S.q.trim().replace(/\s+/g, " "); S.bad = q.length < 3 || /@|www\.|https?:|(?:\d[\s().-]?){7,}/i.test(q); if (!S.bad) { this.questions.push({ id: `q${++this.fn}`, of: v, q, a: "" }); S.q = ""; } return null; }
     if (!o) return undefined; const no = (w: string | undefined): null => { S.why = this.whyWord(w ?? ""); this.sync(o); return null; };
+    if (k === "lower") { const r = this.relook(o); return r && !r.ok ? no(r.why) : null; }
     if (k === "again") { if (o.state === "paying" && !o.lender) return { do: "pay", order: o.id, amount: O.open(o) }; const r = O.pay(o.id); return r.ok ? { do: "pay", order: o.id, amount: r.ask! } : no(r.why); }
     if (k === "thanks") { const r = O.thanks(o.id, Number(v)); return r.ok ? { do: "pay", order: o.id, amount: r.ask! } : no(r.why); } if (k === "share") { O.notPaid(o.id); const r = O.share(o.id, ["me", ...Array.from({ length: S.people - 1 }, (_, n) => `friend${n + 2}`)]); if (!r.ok) return no(r.why); S.links[o.id] = `${this.h.code()}${this.h.code()}`; S.open = ""; return null; } if (k === "part") { const p = o.parts[0]; return p && !p.ref ? { do: "pay", order: o.id, amount: p.amount } : null; }
     if (k === "lend") { const x = fsLoans(O.total(o), this.h.unit()).find((y) => y.id === v); if (!x) return null; O.notPaid(o.id); const r = O.lend(o.id, x.lender); return r.ok ? null : no(r.why); }

@@ -28,7 +28,7 @@ export interface WsShop {
 export interface WsAsk { kind: CrKind; where: string; back: string; day: string; hour: number; until: string; end: number; age: number; more: number }
 export interface WsFilter { sizes: readonly WsSize[]; gear: WsGear | ""; fuel: WsFuel | ""; seats: number; place: WsPlace | ""; shop: string; most: number; deposit: number; score: number; free: boolean; unlimited: boolean; there: boolean; air: boolean }
 export interface WsRow { shop: WsShop; car: WsCar; out: string; back: string; quote: CrQuote; day: number }
-export interface WsRide { shop: string; car: WsCar; rental: string; ask: WsAsk; protect: WsProtect; out: string; back: string; ready: string; stated: boolean }
+export interface WsRide { shop: string; car: WsCar; rental: string; ask: WsAsk; protect: WsProtect; out: string; back: string; ready: string; stated: boolean; /** The flight the driver comes with: a late one keeps the car. */ flight: string }
 const wsNo = (why: string): SoRes => ({ ok: false, why }), wsWhole = (n: number, least = 1): boolean => Number.isSafeInteger(n) && n >= least;
 
 export class LiveWheels {
@@ -75,18 +75,18 @@ export class LiveWheels {
   due(r: WsRow, a: WsAsk): number | null { const t = this.ask(r.shop, r.car, r.out, r.back, a).from - r.quote.rules.cancel_free_h * 3600 - CARS.shop.later_before_s; return r.shop.later && t > this.now() ? t : null; }
 
   // ---- an order
-  start(r: WsRow, a: WsAsk, payer: string, x: { how: SoHow; protect: WsProtect; extras?: readonly { kind: WsExtraKind; n: number }[]; cover?: SoOrder["cover"]; off?: SoOrder["off"] }): SoRes {
+  start(r: WsRow, a: WsAsk, payer: string, x: { how: SoHow; protect: WsProtect; extras?: readonly { kind: WsExtraKind; n: number }[]; cover?: SoOrder["cover"]; off?: SoOrder["off"]; flight?: string }): SoRes {
     const s = r.shop, p = this.price(r, { extras: x.extras ?? [], protect: x.protect, cover: x.cover ?? null, off: x.off ?? null }), due = x.how === "later" ? this.due(r, a) : null; if (!p) return wsNo("extras"); if (x.how === "there" && !s.there) return wsNo("pay_first"); if (x.how === "later" && !due) return wsNo("too_near"); if (a.more > (x.extras?.find((e) => e.kind === "more_driver")?.n ?? 0)) return wsNo("extras");
     const q = this.ask(s, r.car, r.out, r.back, a), h = s.C.book(q, { customer: payer, key: `w-${payer}-${this.now()}-${++this.n}` }); if (!h.ok) return wsNo(h.why!); const k = s.C.rentals.get(h.id!)!, o = this.O.start({ svc: "car", shop: s.id, refs: [k.id], payer, at: q.from, until: k.until, base: p.base, extras: p.extras, cover: x.cover ?? null, off: x.off ?? null, how: x.how, due }); if (!o.ok) { s.C.cancel(k.id, payer); return o; }
-    this.rides.set(o.id!, { shop: s.id, car: r.car, rental: k.id, ask: { ...a }, protect: x.protect, out: r.out, back: r.back, ready: "", stated: false }); return o;
+    this.rides.set(o.id!, { shop: s.id, car: r.car, rental: k.id, ask: { ...a }, protect: x.protect, out: r.out, back: r.back, ready: "", stated: false, flight: x.flight ?? "" }); if (x.flight) k.keep = "flight"; return o;
   }
   /** Everything is paid: so is the company's own bill of the rental itself. */
   settle(id: string): void { const o = this.O.get(id); if (!o || o.state !== "booked" || this.O.open(o)) return; const { s, r } = this.of(o), n = r ? r.quote.total - s.C.paidIn(r) : 0; if (r && n > 0) s.C.paid(r.id, n, `order-${id}-${r.paid.length}`); }
   private bought(o: SoOrder): { kind: WsExtraKind; n: number }[] { return o.extras.filter((e) => !e.kind.startsWith("protect_")).map((e) => ({ kind: e.kind as WsExtraKind, n: e.n })); }
   private free(o: SoOrder): boolean { const { r } = this.of(o); return !!r && this.now() <= r.ask.from - r.quote.rules.cancel_free_h * 3600; }
   /** Other days or hours, another vehicle of the company, or another place to give it back: the new whole price beside the old one. */
-  other(id: string, a: Partial<WsAsk>, car?: WsCar): SoRes {
-    const o = this.O.get(id), x = this.rides.get(id); if (!o || !x || o.state !== "booked") return wsNo("not_now"); const s = this.shop(x.shop)!, ask = { ...x.ask, ...a }, c = car ?? x.car, back = this.home(s, x.out, ask.back); if (!back) return wsNo("way_home"); if (JSON.stringify([ask, c.model]) === JSON.stringify([x.ask, x.car.model])) return wsNo("same"); if (!this.open(s, x.out, back, ask)) return wsNo("closed"); const q = this.ask(s, c, x.out, back, ask), t = s.C.move(x.rental, q, true); if (!t.ok) return wsNo(t.why!); const extras = this.list(s, this.days(t.quote!), this.bought(o), x.protect); if (!extras) return wsNo("extras");
+  other(id: string, a: Partial<WsAsk>, car?: WsCar, /** The same again, at today's price. */ again = false): SoRes {
+    const o = this.O.get(id), x = this.rides.get(id); if (!o || !x || o.state !== "booked") return wsNo("not_now"); const s = this.shop(x.shop)!, ask = { ...x.ask, ...a }, c = car ?? x.car, back = this.home(s, x.out, ask.back); if (!back) return wsNo("way_home"); if (!again && JSON.stringify([ask, c.model]) === JSON.stringify([x.ask, x.car.model])) return wsNo("same"); if (!this.open(s, x.out, back, ask)) return wsNo("closed"); const q = this.ask(s, c, x.out, back, ask), t = s.C.move(x.rental, q, true); if (!t.ok) return wsNo(t.why!); const extras = this.list(s, this.days(t.quote!), this.bought(o), x.protect); if (!extras) return wsNo("extras");
     return this.O.look(id, { tag: car ? "car" : "days", base: this.base(t.quote!), extras, at: q.from, free: this.free(o), apply: () => { const m = s.C.move(x.rental, q); if (!m.ok) return m.why!; Object.assign(x, { ask, car: c, back, ready: "" }); this.fit(o); return null; } });
   }
   /** More things, or a better cover, after booking. What was bought is never made smaller here. */
