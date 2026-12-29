@@ -522,6 +522,7 @@ test("words that belong together: by what they share, in any script, and one tap
 test("pages that slowly lose visits: on Visitors, opened in one tap, in a report and in the files", () => {
   const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "visitors"; const h = plain(v.draw()); assert.ok(h.includes(W["qy_fa"]!) && h.includes("Visits in 28 days: 96, 71, 58, 33")); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("96, 71, 58, 33"));
   v.f["rpadd"] = "fading"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("96, 71, 58, 33")); v.page = "visitors"; v.act("onepage:/easter"); assert.deepEqual([v.page, v.f["tbin"]], ["tools", "/easter"]);
+  v.page = "visitors"; const g = plain(v.draw()); assert.ok(g.includes("oat bread recipe · Visits from search: 11 · A month ago: 26") && g.includes("/ · Link the words oat bread to /recipes/oats")); v.act("fadetask:/recipes/oats"); assert.equal(v.note!.text, W["qy_said_task"]); assert.ok(!v.draw().includes('data-qy="fadetask:/recipes/oats"') && v.draw().includes('data-qy="fadetask:/easter"')); v.who = "Lina"; assert.ok(!v.draw().includes("fadetask:")); v.who = "Ama";
   w.fading = null; v.page = "visitors"; assert.ok(!plain(v.draw()).includes("Visits in 28 days: ")); w.fading = { all: 0, rows: [] }; assert.ok(v.draw().includes(W["qy_ps_none"]!));
 });
 test("questions people ask: by the question words of the website's own languages, and planned in one tap", () => {

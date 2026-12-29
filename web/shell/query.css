@@ -20,7 +20,7 @@
 .qv-row:has(> .qv-main + .qv-btn) { align-items: center; }
 .qv-row > .qv-main:has(+ :is(strong, .qv-btn)) { display: contents; }
 .qv-row > .qv-main:has(+ :is(strong, .qv-btn)) > b { flex: 1 1 45%; }
-.qv-row > .qv-main:has(+ strong + .qv-btn) > b { flex-basis: 25%; }
+.qv-row > .qv-main:has(+ strong + .qv-btn, + .qv-btn + .qv-btn) > b { flex-basis: 25%; }
 .qv-row > .qv-main:has(+ :is(strong, .qv-btn)) > :not(b) { flex: 1 0 100%; order: 1; }
 .qv-row > .qv-main:has(+ :is(strong, .qv-btn)) > .qv-btn { flex: none; }
 .qv-at { margin: 6px 0 0; font-weight: 600; overflow-wrap: anywhere; }

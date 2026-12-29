@@ -3601,6 +3601,8 @@
   "days": 28,
   "least": 20,
   "fall_pct": 30,
+  "help": 3,
+  "word_least": 3,
   "shown": 10,
   "year": 364,
   "rule": "Pages whose visits fell in every one of the last four stretches of 28 whole days, from at least twenty visits and by at least three tenths in all. Told only when every day of the stretches was counted. Where the same weeks a year earlier are known and fell at every step too, it is the season and the page is left out. It says look whether the text is up to date, never that the text is the reason."
