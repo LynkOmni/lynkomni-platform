@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
+ "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
  "texts": {
   "em_account_close_requested": "Ο λογαριασμός σας θα κλείσει",
   "em_account_created": "Ο λογαριασμός σας στο LynkOmni είναι έτοιμος",
@@ -25,6 +25,7 @@
   "em_blog_weekly_digest": "Αυτή την εβδομάδα στο LynkBlog",
   "em_board_pack_ready": "Η αναφορά του συμβουλίου είναι έτοιμη",
   "em_booking_answered": "Απάντηση σε αυτό που είπατε ότι δεν πήγε καλά",
+  "em_booking_asks_you": "Η κράτησή σας έχει μια ερώτηση για εσάς",
   "em_booking_left_behind": "Νέα για αυτό που ξεχάσατε στο αυτοκίνητο",
   "em_booking_place_free": "Υπάρχει τώρα μια ελεύθερη θέση για εσάς",
   "em_booking_place_gone": "Επιλέξτε μια άλλη θέση",

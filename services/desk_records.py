@@ -44,6 +44,13 @@ def _kept(old, new):
     return not old.get("ref") or old == new
 
 
+def _guests(g, x):
+    """What only the guest may say in a record: their answer to a claim, or to an outage, by booking."""
+    if x is None: return {}
+    if g.get("rows"): return {r["booking"]: r[g["field"]] for r in x[g["rows"]] if r.get(g["field"])}
+    return {x["booking"]: x[g["field"]]} if x[g["field"]] in g["values"] else {}
+
+
 class DeskRecords:
     def __init__(s, platform): s.p, db = platform, platform.c.store.db; s.t, s.n, s.blocks = Table(db, "dr_records"), Table(db, "dr_count"), Table(db, "dr_desks"); s.seen = {}; s.books = Table(db, "dr_books")
     def _role(s, m, who): return s.p.bookings.engine(m).people.get(who)
@@ -99,6 +106,7 @@ class DeskRecords:
             if new is None or new.get(g["field"]) not in g["values"] or (old or {}).get(g["field"]) == new[g["field"]]: continue
             if new.get(g["name"]) != by or not has(g["role"]): return "not_allowed"
             if g.get("not") and (old is None or old.get(g["not"]) == by): return "someone_else"
+        if spec.get("guest") and new is not None and {**_guests(spec["guest"], old), **_guests(spec["guest"], new)} != _guests(spec["guest"], old): return "guest"
         b = None
         if spec.get("booking"):
             b = s.p.bookings.by_public(m, i if spec["booking"] == "key" else x.get("booking"))
@@ -123,9 +131,33 @@ class DeskRecords:
                 why = "changed" if int(x.get("v") or 0) != v else s._why_not(m, spec, i, str(x["by"]), old, new)
             except (KeyError, TypeError, ValueError, AttributeError): why, v, old = "none", 0, None
             out.append({"c": c, "id": i, "ok": False, "why": why, "v": v, "data": old} if why else {"c": c, "id": i, "ok": True, "v": s._put(m, app, c, i, new)})
+            if not why: s._ask_guests(m, app, c, i, old, new)
             if not why and app == "hotel" and c in ("paid", "items"): bills.add((new or old)["booking"])
         for b in sorted(bills): s._books(m, b)
         return {"ok": True, "done": out}
+
+    # ---- what a guest answers for themselves
+    def _ask_guests(s, m, app, c, i, old, new):
+        """Whoever has to answer is told, once for each question."""
+        if new is None or (app, c) not in (("hotel", "claims"), ("homes", "outages")): return
+        for b in ([new["booking"]] if c == "claims" and new["state"] == "asked" else [r["booking"] for r in new["rows"] if not r["answer"]] if c == "outages" else []):
+            x = s.p.bookings.by_public(m, b)
+            if x and not x["customer"].startswith("pii_") and "#" not in x["customer"]: s.p.notifier.notify("booking_asks_you", x["customer"], f"asks:{m}|{c}|{i}|{b}", s.p.bookings.t, business=m, record=b)
+    def asks(s, m, mine):
+        """The questions about these bookings, for the guest's own ticket. mine: the long ids of the guest's bookings."""
+        dm = [{"kind": "damage", "id": i, **{k: c[k] for k in ("booking", "amount", "state", "taken")}, "before": c["before"]["t"], "after": c["after"]["t"]} for i, c in s.all(m, "hotel", "claims").items() if c["booking"] in mine]
+        return dm + [{"kind": "outage", "id": i, "booking": r["booking"], "amount": r["back"], "here": r["here"], "state": r["answer"] or "asked"} for i, o in s.all(m, "homes", "outages").items() for r in o["rows"] if r["booking"] in mine]
+    def answer(s, m, booking, kind, i, how):
+        """The guest's own answer, once. services/bookings.py has made sure that it is their booking and does what it means for the price."""
+        app, c = {"damage": ("hotel", "claims"), "outage": ("homes", "outages")}[kind]; x = json.loads(json.dumps(s.all(m, app, c)[i]))
+        if kind == "damage":
+            if x["booking"] != booking or x["state"] != "asked" or how not in ("yes", "no"): return B.no("already")
+            x.update({"state": "accepted", "taken": x["amount"]} if how == "yes" else {"state": "disputed"})
+        else:
+            r = next(r for r in x["rows"] if r["booking"] == booking)
+            if r["answer"] or how not in ("stay", "leave"): return B.no("already")
+            r["answer"] = how
+        s._put(m, app, c, i, x); return {"ok": True}
 
     def all(s, m, app, c):
         """One kind of record as the cloud's own rules read it (core/stay_rules.py): id to content."""

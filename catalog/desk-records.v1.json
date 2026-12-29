@@ -15,7 +15,7 @@
     "groups": {"kind": "list", "id": ["id"], "write": "desk"},
     "holds": {"kind": "list", "id": ["id"], "write": "set_up"},
     "plans": {"kind": "map", "write": "desk", "provider": ["parts.ref"], "booking": "key"},
-    "claims": {"kind": "list", "id": ["id"], "write": "desk", "booking": "booking", "signed": [{"field": "state", "values": ["taken", "dropped"], "name": "settled", "role": "decide", "not": "by"}]},
+    "claims": {"kind": "list", "id": ["id"], "write": "desk", "booking": "booking", "guest": {"field": "state", "values": ["accepted", "disputed"]}, "signed": [{"field": "state", "values": ["taken", "dropped"], "name": "settled", "role": "decide", "not": "by"}]},
     "rooms": {"kind": "map", "write": "see", "signed": [{"field": "state", "values": ["checked"], "name": "by", "role": "see", "not": "by"}]},
     "early": {"kind": "map", "write": "set_up"},
     "closed": {"kind": "list", "id": ["place", "date"], "write": "desk"},
@@ -38,7 +38,7 @@
     "refusals": {"kind": "list", "id": ["host", "service", "t"], "write": "desk"},
     "looks": {"kind": "list", "id": ["host", "t"], "write": "desk", "signed": [{"field": "settled", "values": ["fair", "stopped"], "name": "by", "role": "decide", "not": "host"}]},
     "reports": {"kind": "list", "id": ["id"], "write": "desk", "signed": [{"field": "state", "values": ["found", "nothing"], "name": "by", "role": "decide"}]},
-    "outages": {"kind": "list", "id": ["id"], "write": "desk"},
+    "outages": {"kind": "list", "id": ["id"], "write": "desk", "guest": {"rows": "rows", "field": "answer"}},
     "terms": {"kind": "map", "write": "desk", "provider": ["parts.ref"], "booking": "key"},
     "moves": {"kind": "map", "write": "desk", "booking": "key"},
     "paidOut": {"kind": "map", "write": "decide"}

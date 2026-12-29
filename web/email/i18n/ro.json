@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
+ "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
  "texts": {
   "em_account_close_requested": "Contul dvs. va fi închis",
   "em_account_created": "Contul dvs. LynkOmni este gata",
@@ -25,6 +25,7 @@
   "em_blog_weekly_digest": "Săptămâna aceasta pe LynkBlog",
   "em_board_pack_ready": "Raportul pentru consiliu este gata",
   "em_booking_answered": "Un răspuns la ce ați spus că nu a fost în regulă",
+  "em_booking_asks_you": "Rezervarea are o întrebare pentru dumneavoastră",
   "em_booking_left_behind": "Vești despre ce ați uitat în mașină",
   "em_booking_place_free": "Acum există un loc liber pentru dvs.",
   "em_booking_place_gone": "Vă rugăm să alegeți alt loc",

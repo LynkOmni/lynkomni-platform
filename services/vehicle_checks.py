@@ -23,11 +23,12 @@ class VehicleChecks:
     def __init__(s, p, register=None, now=time.time, ready=None):
         s.p, s.now, s.register = p, now, register or SandboxVehicleRegister()
         s.rows = Table(p.c.store.db, "vehicle_checks")
+        s.prices, s.heard = {}, []                                              # what the partner charges, by country, as {"amount", "currency"}; who else wants to hear an answer
         s.ready = ready or (lambda country: providers.ready("vehicle_register", country)[0])
 
     def offer(s, country):
         """What the screen shows before asking."""
-        return {"open": True} if s.ready(country) else {"open": False, "message": "Coming to your country soon."}
+        return {"open": True, **({"price": s.prices[country]} if country in s.prices else {})} if s.ready(country) else {"open": False, "message": "Coming to your country soon."}
 
     def ask(s, m, unit, country, vehicle_ref, holder_ref, role, price_seen, online=True, now=None):
         if role not in ASK:
@@ -61,6 +62,7 @@ class VehicleChecks:
         state = "reported_stolen" if stolen else "differs" if in_its_name is False else "matches" if in_its_name and stolen is False else "not_known"
         r["state"], r["answered"] = state, int(s.now() if now is None else now)
         s.p.c.store.append(r["merchant"], "server", "vehicle_check.answered", {"lover": lover, "unit": r["unit"], "result": CK.result(KIND, state)})
+        for f in s.heard: f(r["merchant"], r["unit"], state, r["answered"])
         return CK.outcome(KIND, state)
 
     def look(s, m, lover, by, role, note, now=None):

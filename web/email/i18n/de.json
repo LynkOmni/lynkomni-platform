@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
+ "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
  "texts": {
   "em_account_close_requested": "Ihr Konto wird geschlossen",
   "em_account_created": "Ihr LynkOmni-Konto ist bereit",
@@ -25,6 +25,7 @@
   "em_blog_weekly_digest": "Diese Woche auf LynkBlog",
   "em_board_pack_ready": "Der Bericht für den Vorstand ist fertig",
   "em_booking_answered": "Eine Antwort auf das, was nicht in Ordnung war",
+  "em_booking_asks_you": "Ihre Buchung hat eine Frage an Sie",
   "em_booking_left_behind": "Neues zu dem, was Sie im Auto vergessen haben",
   "em_booking_place_free": "Jetzt ist ein Platz für Sie frei",
   "em_booking_place_gone": "Bitte wählen Sie einen anderen Platz",

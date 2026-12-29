@@ -15,9 +15,16 @@ export interface BdHost { me: string; /** Something changed: draw again. */ afte
 interface BdLook { more?: { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes?: BpKind[] }; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
 const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
-interface BdOffer { listing: string; business: string; service: string; svc: BfSvc; needs: BfNeed[]; name: string; handle: string; what: string; stars: BfListing["stars"] }
+interface BdOffer { listing: string; business: string; service: string; svc: BfSvc; needs: BfNeed[]; name: string; handle: string; what: string; stars: BfListing["stars"]; at?: [number, number]; rough?: boolean }
+/** Words a guest gave to everybody, never by whom. */
+export interface BdSaid { key: string; stars: number; words: string; reply: string | null; t: number }
 export interface BdPart { who: string; amount: number; paid: boolean }
+/** Something the business wrote down about a stay, that its guest answers: a damage, or an outage at the place. */
+export interface BdAsk { kind: "damage" | "outage"; id: string; booking: string; amount: number; state: string; taken?: number; here?: boolean; before?: number; after?: number }
 export class BookCloud {
+  private questions = new Map<string, BdAsk[]>();
+  asksOf(booking: string): BdAsk[] { return (this.questions.get(this.at.get(booking) ?? "") ?? []).filter((x) => x.booking === booking); }
+  async answer(q: BdAsk, how: "yes" | "no" | "stay" | "leave"): Promise<boolean> { return !!(await this.step(this.at.get(q.booking) ?? "", "answer_ask", { booking: q.booking, kind: q.kind, id: q.id, how })); }
   /** Asked, and not yet answered: the page shows that it waits, and a second press does nothing. */ busy = false; /** The person's own passes with visits left, by business. */ private passes = new Map<string, { id: string; name: string; services: string[]; left: number; until: number }[]>(); private rated = new Set<string>(); private kinds = new Map<string, BpKind[]>(); /** Who paid their part of a booking that several people pay. */ parts = new Map<string, BdPart[]>(); private at = new Map<string, string>(); private keys = new Map<string, string>();
   /** The business's own rules and last-minute offers, so the page and the cloud give the same price and the same free times. */ readonly plus: LiveBookingPlus;
   constructor(private call: BdCall, private h: BdHost, readonly book: LiveBooking) { this.plus = new LiveBookingPlus(book, () => ""); }
@@ -31,7 +38,7 @@ export class BookCloud {
   }
   /** What a business has and what is taken now, with the person's own bookings there. False when it could not be asked: what was shown before stays. */
   async open(m: string): Promise<boolean> {
-    const [x, mine] = await Promise.all([this.ask(m, "look", {}, true), this.ask(m, "mine", {}, true)]); if (!x || !mine) return false; const L = x as unknown as BdLook, p = (id: string): string => `${m}.${id}`, own = mine["bookings"] as (Bk & { shared?: BdPart[]; reviewed?: boolean })[]; this.passes.set(m, (mine["passes"] ?? []) as never);
+    const [x, mine] = await Promise.all([this.ask(m, "look", {}, true), this.ask(m, "mine", {}, true)]); if (!x || !mine) return false; const L = x as unknown as BdLook, p = (id: string): string => `${m}.${id}`, own = mine["bookings"] as (Bk & { shared?: BdPart[]; reviewed?: boolean })[]; this.passes.set(m, (mine["passes"] ?? []) as never); this.questions.set(m, (mine["asks"] ?? []) as BdAsk[]);
     const others = L.sessions.filter((s) => s.taken).map((s): Bk => ({ id: p(`t-${s.id}`), service: p(s.service), units: [], session: p(s.id), seats: s.gone, from: s.from, to: s.to, guests: s.taken, customer: "", source: "own_link", quote: { lines: [], total: 0, currency: "", deposit: 0, late_fee: 0, no_show_fee: 0, rule: "flexible", free_until: null, start: s.from }, state: "confirmed", until: null, made: 0, digest: null, paid: [], back: [], owed_back: 0, cash: false, asked: null, coming: false, fee: 0, first: false, log: [], dispute: null, clash: null, ask: { guests: s.taken }, pass: null }));
     this.book.mirror(`${m}.`, {
       places: L.places.map((x) => ({ ...x, id: p(x.id) })), units: L.units.map((u) => ({ ...u, id: p(u.id), place: p(u.place) })), sessions: L.sessions.map((s) => ({ id: p(s.id), service: p(s.service), from: s.from, to: s.to, room: s.room, seats: s.seats, stopped: s.stopped })),
@@ -48,7 +55,7 @@ export class BookCloud {
     const r = await this.ask("", "shelf", svc ? { svc } : {}, true); if (!r) return null; const rows = r["rows"] as BdOffer[], all = [...new Set(rows.map((x) => x.business))], there = new Set<string>();
     for (let i = 0; i < all.length; i += 6) await Promise.all(all.slice(i, i + 6).map(async (m) => { if (await this.open(m)) there.add(m); }));
     const twin = (x: BdOffer): boolean => rows.some((y) => y !== x && y.business === x.business && y.svc === x.svc);
-    return { more: !!r["more"], listings: rows.filter((x) => there.has(x.business)).map((x): BfListing => ({ id: x.listing.replace("/", "."), svc: x.svc, service: `${x.business}.${x.service}`, name: twin(x) ? `${x.name} · ${x.what}` : x.name, handle: x.handle, metres: null, stars: x.stars, source: "direct", checked: true, needs: x.needs })) };
+    return { more: !!r["more"], listings: rows.filter((x) => there.has(x.business)).map((x): BfListing => ({ id: x.listing.replace("/", "."), svc: x.svc, service: `${x.business}.${x.service}`, name: twin(x) ? `${x.name} · ${x.what}` : x.name, handle: x.handle, metres: null, stars: x.stars, source: "direct", checked: true, needs: x.needs, ...(x.at ? { at: x.at } : {}), ...(x.rough ? { rough: true } : {}) })) };
   }
   /** What a page found, by kind ("" is every kind): there, being asked, or not reached. */ sought = new Map<string, "asking" | "here" | "lost">(); more = false; private asks = 0;
   /** Looks on LynkBooking and puts what it finds into the page's list. What was found before shows meanwhile; only the newest look changes the page. */
@@ -85,6 +92,10 @@ export class BookCloud {
   reviewed(booking: string): boolean { return this.rated.has(booking); }
   /** A pass, a gift's code, or stars for a visit: use_pass, use_gift, review. What a gift has over comes back as a new code, given once. */
   async extra(op: "use_pass" | "use_gift" | "review", booking: string, a: Record<string, unknown>): Promise<BdAnswer | null> { const m = this.at.get(booking); return m ? this.step(m, op, { ...a, booking }) : null; }
+  private words = new Map<string, BdSaid[]>();
+  /** What guests say about a service: asked once when its page opens, and shown when it is there. */
+  said(service: string): BdSaid[] { const had = this.words.get(service); if (had) return had; this.words.set(service, []); const m = this.of(service); void this.ask(m, "said", { service: this.own(m, service) }, true).then((r) => { if (!r) { this.words.delete(service); return; } const l = r["said"] as BdSaid[]; this.words.set(service, l); if (l.length) this.h.after(); }); return []; }
+  async saidBad(service: string, key: string): Promise<boolean> { return !!(await this.ask(this.of(service), "said_bad", { key })); }
   async wait(service: string, a: BkAsk): Promise<boolean> { const m = this.of(service); return !!(await this.step(m, "wait", { service: this.own(m, service), ask: this.bare(m, a) })); }
   /** After the payment partner's page: the cloud says whether it is booked. */
   async paid(booking: string): Promise<Bk | undefined> { const m = this.at.get(booking); if (m) await this.open(m); this.h.after(); return this.book.get(booking); }

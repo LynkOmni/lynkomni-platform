@@ -153,7 +153,7 @@ class Events(LiveDesk):
         out = []
         for m, _ in s.meta.items():
             b, l = s.open_to_all(m), s._on(s.engine(m)); l += [p for p in s.engine(m).s["plans"].values() if p["on"] and not p["events"]]
-            if b and l: out.append({**b, "event": any(v["kind"] == "event" for v in l), "cinema": any(v["kind"] == "cinema" for v in l)})
+            if b and l: out.append({**b, "hall": any((v.get("listed") or {}).get("svc") == "space" and s.p.bookings._checked(m, v) for v in s.p.bookings.engine(m).s["services"].values()), "event": any(v["kind"] == "event" for v in l), "cinema": any(v["kind"] == "cinema" for v in l)})
         return sorted(out, key=lambda x: (x["name"].casefold(), x["business"]))
     def _look(s, e, m, who, a):
         """What is on, its prices and which places are taken: never by whom."""

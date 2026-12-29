@@ -11927,5 +11927,10 @@
  "sh_hand": "Hand over",
  "sh_handed": "Give them: {list}.",
  "sh_no_snacks": "Nothing was ordered with this ticket.",
- "sh_eg_snack": "Popcorn"
+ "sh_eg_snack": "Popcorn",
+ "cb_reg_ask": "Ask the vehicle register, {price}",
+ "cb_reg_sent": "The vehicle register was asked. Its answer comes here.",
+ "cb_reg_check": "Please check: the register's answer is not a clear yes. Look at the vehicle's papers yourself. It can also be late or wrong.",
+ "cb_reg_ok": "The vehicle register says yes.",
+ "cb_reg_soon": "Asking the official vehicle register is coming to your country soon. Until then, look at the papers yourself."
 }

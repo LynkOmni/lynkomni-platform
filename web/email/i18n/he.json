@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
+ "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
  "texts": {
   "em_account_close_requested": "החשבון שלך ייסגר",
   "em_account_created": "חשבון LynkOmni שלך מוכן",
@@ -25,6 +25,7 @@
   "em_blog_weekly_digest": "השבוע ב-LynkBlog",
   "em_board_pack_ready": "דוח הדירקטוריון מוכן",
   "em_booking_answered": "תשובה על מה שאמרתם שלא היה בסדר",
+  "em_booking_asks_you": "להזמנה שלכם יש שאלה אליכם",
   "em_booking_left_behind": "חדשות על מה ששכחתם ברכב",
   "em_booking_place_free": "יש עכשיו מקום פנוי בשבילך",
   "em_booking_place_gone": "נא לבחור מקום אחר",

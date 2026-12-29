@@ -959,5 +959,19 @@
  "bc_e_each_how": "Send each friend a link. Who does not pay by {time} loses only their own place.",
  "bc_e_each_paid": "Paid",
  "bc_e_each_open": "Not paid yet",
- "bc_e_each_free": "Not paid in time. The place is free again."
+ "bc_e_each_free": "Not paid in time. The place is free again.",
+ "bc_said": "What Guests Say",
+ "bc_said_reply": "Answer from {name}: {text}",
+ "bc_said_bad": "Report these words",
+ "bc_said_told": "Thank you. A person at LynkOmni reads them.",
+ "bc_rate_open": "Everybody may read my words, without my name",
+ "bc_rate_private": "Take out email addresses, links and phone numbers. Everybody can read these words.",
+ "bc_dm": "Something was broken?",
+ "bc_dm_how": "The business asks {amount} and has a picture from before and one from after your stay. You decide.",
+ "bc_dm_yes": "Yes, that was me",
+ "bc_dm_no": "I do not agree",
+ "bc_dm_disputed": "Somebody else at the business looks at it now. Nothing is taken meanwhile.",
+ "bc_dm_accepted": "You said yes to {amount}.",
+ "bc_dm_taken": "The business decided on {amount}. You can still ask LynkSupport to look at it.",
+ "bc_dm_dropped": "The business asks nothing any more."
 }

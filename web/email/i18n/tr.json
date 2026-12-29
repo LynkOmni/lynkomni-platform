@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
+ "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
  "texts": {
   "em_account_close_requested": "Hesabınız kapatılacak",
   "em_account_created": "LynkOmni hesabınız hazır",
@@ -25,6 +25,7 @@
   "em_blog_weekly_digest": "Bu hafta LynkBlog'da",
   "em_board_pack_ready": "Kurul raporu hazır",
   "em_booking_answered": "Yolunda gitmediğini söylediğiniz konuya yanıt",
+  "em_booking_asks_you": "Rezervasyonunuzun size bir sorusu var",
   "em_booking_left_behind": "Araçta unuttuğunuz eşya hakkında haber",
   "em_booking_place_free": "Şimdi sizin için boş bir yer var",
   "em_booking_place_gone": "Lütfen başka bir yer seçin",

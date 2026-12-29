@@ -42,6 +42,11 @@ class Base(unittest.TestCase):
 
 
 class Taxi(Base):
+    def test_the_vehicle_register_is_asked_only_after_the_price_and_only_a_clear_yes_counts(self):
+        V = self.p.vehicle_checks; self.assertEqual(self.ok("max", "desk")["register"], {"open": False, "message": "Coming to your country soon."}); self.assertEqual(self.do("max", "register", driver=self.ama)["why"], "soon"); V.ready = lambda c: c == "RW"; self.assertEqual(self.do("max", "register", driver=self.ama)["why"], "soon", "no price, no question")
+        V.prices["RW"] = price = {"amount": 1500, "currency": "RWF"}; self.assertEqual(self.do("max", "register", driver=self.ama)["why"], "price"); self.assertEqual(self.do("dee", "register", driver=self.ama, price=price)["why"], "not_allowed"); self.ok("max", "register", driver=self.ama, price=price); self.ok("max", "register", driver=self.ama, price=price); self.assertEqual(len(list(V.rows.items())), 1, "asked once, paid once")
+        d = lambda i: next(x for x in self.ok("max", "desk")["drivers"] if x["id"] == i); self.assertEqual((d(self.ama)["register"], d(self.ama)["papers"]["vehicle"]), ("waiting", "seen")); k = next(k for k, _ in V.rows.items()); V.answer(k, True, False, self.t); self.assertEqual((d(self.ama)["register"], d(self.ama)["papers"]["vehicle"]), ("passed", "ok"))
+        self.ok("max", "register", driver=self.jean, price=price); k = next(k for k, r in V.rows.items() if r["state"] == "sent"); V.answer(k, False, False, self.t); x = d(self.jean); self.assertEqual((x["register"], x["papers"]["vehicle"], x["stopped"]), ("please_check", "seen", ""), "nobody is stopped by a register alone"); self.assertNotIn("RAC", json.dumps(self.p.c.store.since(self.m, 0)))
     def test_the_price_before_the_yes_and_no_driver_before_the_money(self):
         # 5 km at 600 and 10 minutes at 100 on top of 1 000; Ama comes from the hotel in 10 minutes
         self.assertEqual([(x["kind"], x["price"]["total"], x["wait_min"]) for x in self.ok("cu1", "offers", **{"from": "Market", "to": "Hotel"})["offers"]], [("taxi", 5000, 10)]); a = self.ask(); self.assertEqual(a["amount"], 5000); self.assertEqual(self.mine()[0]["driver"], None); self.assertEqual(self.log(), []); self.paid(a["order"], 5000); x = self.mine()[0]

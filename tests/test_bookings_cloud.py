@@ -11,6 +11,9 @@ T0 = 1796720400                                                              # 8
 H, D = 3600, 86400
 
 
+from core import map_rules as _MR  # noqa: E402
+KIND = _MR.MAP["places"]["kinds"][0]
+
 class Base(unittest.TestCase):
     def setUp(self):
         os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
@@ -126,6 +129,17 @@ class PassesGiftsAndReviews(Base):
             i = self.went(h, who); code = self.ok(who, "book", booking=i)["code"]; self.assertEqual(self.do(who, "review", booking=i, stars=n)["why"], "not_there"); self.t = T0 + h * H; self.ok("dee", "door", code=code, place=self.place); self.ok(who, "review", booking=i, stars=n, words=words); self.assertEqual(self.do(who, "review", booking=i, stars=1)["why"], "already")
         self.assertEqual(self.ok("cu9", "look")["more"]["stars"][self.cut], {"n": 2, "tenths": 45}); self.assertEqual(self.do("cu1", "reviews")["why"], "not_allowed"); l = self.ok("dee", "reviews")["reviews"]; self.assertEqual((l[0]["words"], l[0]["reply"], l[1]["words"]), ("Very kind, call me on 555", None, None)); self.assertNotIn("555", json.dumps(self.do("cu9", "look")))
         self.ok("dee", "reply", booking=l[0]["booking"], words="Thank you"); self.assertEqual(self.ok("dee", "reviews")["reviews"][0]["reply"], "Thank you"); self.assertNotIn("Very kind", json.dumps([dict(v) for _, v in self.b.more.items()]))
+
+    def test_words_for_everybody_only_with_a_yes_never_by_whom_and_only_lynkomni_takes_them_away(self):
+        def came(who, h, words, **x): i = self.went(h, who); code = self.ok(who, "book", booking=i)["code"]; self.t = T0 + h * H; self.ok("dee", "door", code=code, place=self.place); return self.do(who, "review", booking=i, stars=5, words=words, **x), i
+        self.assertTrue(came("cu1", 24, "Only for you")[0]["ok"]); r, i = came("cu2", 26, "Call me on 0788 123 456", open=True); self.assertEqual(r["why"], "contact_details"); self.ok("cu2", "review", booking=i, stars=4, words="Quick and friendly", open=True)
+        l = self.ok("cu9", "said", service=self.cut)["said"]; self.assertEqual([(x["words"], x["stars"], x["reply"]) for x in l], [("Quick and friendly", 4, None)]); self.assertFalse("cu2" in json.dumps(l) or i in json.dumps(l)); k = l[0]["key"]
+        self.ok("cu9", "said_bad", key=k); self.ok("cu9", "said_bad", key=k); n = [e for e in self.p.c.store.of("_safety", "safety.report")]; self.assertEqual(len(n), 1); self.assertNotIn("cu9", json.dumps(n)); self.assertEqual(len(self.ok("cu8", "said", service=self.cut)["said"]), 1, "a report takes nothing away by itself"); self.assertEqual(self.do("cu9", "said_bad", key="x")["why"], "none")
+        with self.assertRaises(PermissionError): self.b.said_decided(self.m, k, True, "dee")
+        self.p.support.can = lambda who, what: who == "sam"; self.b.said_decided(self.m, k, True, "sam", self.t); self.assertEqual(self.ok("cu8", "said", service=self.cut)["said"], [])
+    def test_where_a_business_is_comes_from_the_map_and_a_home_only_roughly(self):
+        self.p.account.identity_confirmed = lambda who: True; put = self.p.map_cloud.put; put(self.m, KIND, "Storeroom", [-1_950_123, 30_060_456]); v = self.b.engine(self.m).s["services"][self.cut]; v["listed"] = {"svc": "class", "needs": []}
+        at = lambda: {k: x for k, x in self.b.shelf(None, self.t)[0].items() if k in ("at", "rough")}; self.assertEqual(at(), {}, "a place the business did not show"); put(self.m, KIND, "Main", [-1_950_123, 30_061_456], public=True); self.assertEqual(at(), {"at": [-1_950_123, 30_061_456]}); v["listed"]["svc"] = "accommodation"; self.assertEqual(at(), {"at": [-1_950_000, 30_060_000], "rough": True})
 
     def bal(self, account): return sum(l[1] - l[2] for e in self.p.c.store.since(self.m, 0) if e["type"] == "journal.posted" for l in e["payload"]["lines"] if l[0] == account)
 

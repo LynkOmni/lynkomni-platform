@@ -16,6 +16,7 @@ import time
 
 from contract.tools.validate_contract import uuid4, uuid7
 from core import bookings as B
+from core import market as MK
 from core.stay_rules import StayRules
 from core.bookings_plus import Plus
 from core.regions import countries_list
@@ -62,7 +63,7 @@ class LiveBookings:
         s.done, s.more = Table(db, "bk_acts"), Table(db, "bk_plus")
         s.plus = {"rules": s._rules, "last": s._last, "form": s._form, "pass_sell": s._pass_sell, "pass_cash": s._pass_cash, "gift_sell": s._gift_sell, "gift_cash": s._gift_cash, "pass_kind": s._pass_kind, "reply": s._reply,                      # the business
                   "use_pass": s._use_pass, "use_gift": s._use_gift, "gift_back": s._gift_back, "answers": s._answers, "review": s._review, "pass_buy": s._pass_buy, "gift_buy": s._gift_buy, "repeat": s._repeat, "calendar": s._calendar}                                                              # the customer
-        s.ops |= {**s.plus, "passes": s._passes, "reviews": s._reviews, "prices": s._prices}
+        s.ops |= {**s.plus, "said": s._said, "answer_ask": s._answer_ask, "said_bad": s._said_bad, "passes": s._passes, "reviews": s._reviews, "prices": s._prices}
         s.does = {"add_place": s._a_place, "add_unit": lambda e, m, by, a: e.add_unit(a["place"], a["name"], a["kind"], by, a.get("fits", 1), a.get("hours")), "add_service": lambda e, m, by, a: e.add_service(by, **a), "add_session": lambda e, m, by, a: e.add_session(by, a["service"], a["from"], a.get("minutes"), a.get("room", 0), a.get("seats")),
                   "block": lambda e, m, by, a: e.block(by, a["unit"], a["from"], a["to"], a.get("why") or "", a.get("outside")), "sell": s._a_sell, "book": lambda e, m, by, a: e.book(a["id"]), "cash": lambda e, m, by, a: e.paid(a["id"], a["amount"], CASH + a["ref"]), "cash_back": lambda e, m, by, a: e.refunded(a["id"], a["amount"], CASH + a["ref"]),
                   "answer": s._a_answer, "price_kept": lambda e, m, by, a: e.price_kept(a["id"], a["quote"], by), "cancel": lambda e, m, by, a: e.cancel(a["id"], "business", by), "call_off": lambda e, m, by, a: e.call_off(a["session"], by), "change": lambda e, m, by, a: e.change(a["id"], a["ask"], by), "no_show": lambda e, m, by, a: e.no_show(a["id"], by), "settle": lambda e, m, by, a: e.settle(a["id"], a["keep"], by), "clash": lambda e, m, by, a: e.settle_clash(a["id"], a["how"], by),
@@ -245,7 +246,19 @@ class LiveBookings:
         return i
 
     def _book(s, e, m, who, a): return s._out(e, e.book(s._mine_only(e, m, who, a)))
-    def _mine(s, e, m, who, a): return {"ok": True, "bookings": [s._card(m, e, b) for b in e.s["bookings"].values() if b["customer"] == who and b.get("told") and (b["state"] != "released" or b["owed_back"])], "waits": s._waits(e, m, who, a)["waits"], "passes": [x for x in s._passes(e, m, who, a)["passes"] if not e.may(who, "desk") and x["left"] and x["until"] > s.t]}
+    def _mine(s, e, m, who, a): return {"ok": True, "bookings": [s._card(m, e, b) for b in e.s["bookings"].values() if b["customer"] == who and b.get("told") and (b["state"] != "released" or b["owed_back"])], "waits": s._waits(e, m, who, a)["waits"], "passes": [x for x in s._passes(e, m, who, a)["passes"] if not e.may(who, "desk") and x["left"] and x["until"] > s.t], "asks": s.p.desk_records.asks(m, {b["told"]["id"] for b in e.s["bookings"].values() if b["customer"] == who and b.get("told")})}
+
+    def _answer_ask(s, e, m, who, a):
+        """A guest answers what the business wrote down: a damage, or an outage at the place. By nobody else, and once."""
+        i, kind, how = s._own(e, m, a), str(a["kind"]), str(a["how"]); b, pub = e.get(i), str(a["booking"])
+        if b["customer"] != who: return B.no("not_allowed")
+        q = next((x for x in s.p.desk_records.asks(m, {pub}) if (x["kind"], x["id"]) == (kind, str(a["id"]))), None)
+        if q is None or q["state"] != "asked": return B.no("already")
+        if kind == "outage":
+            if how == "leave" and q["here"]: return B.no("state")
+            r = e.cancel(i, "business", m) if how == "leave" else e.less(i, q["amount"], "outage", m) if how == "stay" and q["amount"] else {"ok": how == "stay", "why": "none"}
+            if not r["ok"]: return r
+        return s.p.desk_records.answer(m, pub, kind, q["id"], how)
 
     def _cancel(s, e, m, who, a):
         i = s._mine_only(e, m, who, a); return e.cancel(i, "customer" if e.get(i)["customer"] == who else "business", who)
@@ -307,9 +320,41 @@ class LiveBookings:
         return {"ok": True, "missing": e.plus.missing(i)}
 
     def _review(s, e, m, who, a):
-        i, words = s._own(e, m, a), str(a.get("words") or ""); r = e.plus.review(i, a["stars"], None, who)
-        if r["ok"] and words.strip(): e.s["plus"]["reviews"][i]["words"] = s._keep(m, "booking_review", words)
+        """Stars for a visit. The words are for the business alone, unless the guest said that everybody may read them."""
+        i, words = s._own(e, m, a), str(a.get("words") or "").strip(); shown = a.get("open") is True and bool(words)
+        if shown and MK.review_problem(5, words): return B.no("contact_details")
+        r = e.plus.review(i, a["stars"], None, who)
+        if r["ok"] and words: e.s["plus"]["reviews"][i].update({"words": s._keep(m, "booking_review", words)} | ({"open": True} if shown else {}))
         return r
+
+    # ---- what guests say, for whoever looks for a place: never by whom
+    @staticmethod
+    def _said_key(m, i): return hashlib.sha256(f"said|{m}|{i}".encode()).hexdigest()[:24]
+    def _open_words(s, e, m):
+        """Words a guest gave to everybody and that no person at LynkOmni took away. A visit to a health service is nobody's to read about."""
+        for i, r in e.s["plus"]["reviews"].items():
+            v = e.service(e.get(i)["service"])
+            if r.get("open") and not r.get("hidden") and (v.get("listed") or {}).get("svc") != "appointment": yield s._said_key(m, i), i, r, v
+    def _said(s, e, m, who, a):
+        l = sorted(((r["t"], k, r) for k, _, r, v in s._open_words(e, m) if v["id"] == a["service"]), key=lambda x: (-x[0], x[1]))[:20]
+        return {"ok": True, "said": [{"key": k, "stars": r["stars"], "words": s.p.vault.get(r["words"]), "reply": s.p.vault.get(r["reply"]) if r["reply"] else None, "t": t} for t, k, r in l]}
+    def _said_bad(s, e, m, who, a):
+        """Somebody says that words are not right. They stay until a person at LynkOmni decided; the business is not told who said it, and one person counts once."""
+        r = next((r for k, _, r, _ in s._open_words(e, m) if k == a["key"]), None)
+        if r is None: return B.no("none")
+        by = hashlib.sha256(f"{a['key']}|{who}".encode()).hexdigest()[:24]
+        if by not in r.setdefault("asked", []): r["asked"].append(by); r["report"] = r.get("report") or s.p.safety.report(by, "safety", {"about": m, "thing": "review", "ref": a["key"], "from": "booking"})
+        return {"ok": True}
+    def said_decided(s, m, key, hide, agent, now=None):
+        """LynkOmni's own staff alone: the words go away, or stay. No business can take away what a guest said."""
+        if not s.p.support.can(agent, "report.handle"): raise PermissionError("restricted: safety and security staff only")
+        s.t = int(time.time() if now is None else now); e = s.engine(m); i, r = next((i, r) for k, i, r, _ in s._open_words(e, m) if k == key); r["hidden"] = bool(hide); r["asked"] = []; r.pop("report", None); s.more.put(m, e.s["plus"])
+
+    def _spot(s, m, e, v, svc):
+        """Where this place is, when the business showed it on LynkMap. A home is shown only roughly: the exact door is for whoever booked."""
+        l = s.p.map_cloud.shown(m); name = e.s["places"][v["place"]]["name"].casefold(); hit = next((p for p in l if p["name"].casefold() == name), l[0] if len(l) == 1 else None)
+        if hit is None: return {}
+        return {"at": [round(x, -4) for x in hit["at"]], "rough": True} if svc == "accommodation" else {"at": list(hit["at"])}
 
     def _passes(s, e, m, who, a):
         """The person's own passes; at the desk every pass, with the name it was sold to."""
@@ -519,7 +564,7 @@ class LiveBookings:
             if b and b[2]: continue                                                              # a practice copy is never shown to a customer
             for v in e.s["services"].values():
                 x = v.get("listed")
-                if x and svc in (None, x["svc"]) and s._checked(m, v): out.append({"listing": f"{m}/{v['id']}", "business": m, "service": v["id"], "svc": x["svc"], "needs": x["needs"], "name": b[0] if b else "", "handle": (b[1] or "") if b else "", "what": v["name"], "stars": e.plus.stars(v["id"])})
+                if x and svc in (None, x["svc"]) and s._checked(m, v): out.append({"listing": f"{m}/{v['id']}", "business": m, "service": v["id"], "svc": x["svc"], "needs": x["needs"], "name": b[0] if b else "", "handle": (b[1] or "") if b else "", "what": v["name"], "stars": e.plus.stars(v["id"]), **s._spot(m, e, v, x["svc"])})
         return sorted(out, key=lambda x: (x["name"].casefold(), x["listing"]))
 
     # ---- LynkAssist's desk (services/assist_booking.py): what is free and what it costs, from here alone

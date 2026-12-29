@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
+ "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
  "texts": {
   "em_account_close_requested": "A fiókja be fog zárulni",
   "em_account_created": "A LynkOmni fiókja elkészült",
@@ -25,6 +25,7 @@
   "em_blog_weekly_digest": "Ezen a héten a LynkBlog oldalon",
   "em_board_pack_ready": "Elkészült az igazgatósági jelentés",
   "em_booking_answered": "Válasz arra, ami Ön szerint nem volt rendben",
+  "em_booking_asks_you": "A foglalásának kérdése van Önhöz",
   "em_booking_left_behind": "Hírek arról, amit az autóban hagyott",
   "em_booking_place_free": "Most van egy szabad hely az Ön számára",
   "em_booking_place_gone": "Kérjük, válasszon másik helyet",

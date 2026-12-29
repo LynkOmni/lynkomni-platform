@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "064cb795985ef0f059396b748581d26ddddc6372884d5f3440a0f212dac42f42",
+ "source_sha256": "7ea9cd20d461f7641140fc950bc70506c26d40727202df030135539c5813fcb9",
  "texts": {
   "em_account_close_requested": "Isasara ang iyong account",
   "em_account_created": "Handa na ang iyong LynkOmni account",
@@ -25,6 +25,7 @@
   "em_blog_weekly_digest": "Ngayong linggo sa LynkBlog",
   "em_board_pack_ready": "Handa na ang ulat para sa lupon",
   "em_booking_answered": "Sagot sa sinabi mong hindi tama",
+  "em_booking_asks_you": "May tanong sa iyo ang booking mo",
   "em_booking_left_behind": "Balita tungkol sa naiwan mo sa sasakyan",
   "em_booking_place_free": "May bakanteng puwesto na para sa iyo",
   "em_booking_place_gone": "Pumili po ng ibang puwesto",
