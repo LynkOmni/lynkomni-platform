@@ -115,6 +115,7 @@
 /* Every arrow follows the reading direction: back points to where the line starts, send to where it ends. */
 [dir="rtl"] .rn-head .rn-icon[data-act="rn:go:chat"] > .ic, [dir="rtl"] .rn-acts .rn-icon[data-act^="rn:version"] > .ic { transform: scaleX(-1); }
 [dir="rtl"] .rn-write .rn-send > .ic { transform: none; }
+[dir="rtl"] .rn-also button > .ic, [dir="rtl"] button[data-act="rn:goon"] > .ic { transform: scaleX(-1); }
 .rn-files { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
 .rn-files > span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow-wrap: anywhere; }
 .rn-files .ic { inline-size: 16px; block-size: 16px; }
