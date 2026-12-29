@@ -11,7 +11,7 @@ import type { Word } from "./words.js";
 interface State { /** Questions to the person's own emails are in the plan. */ asks?: boolean; /** Several people may write one email. */ together?: boolean; /** How many days the time machine goes back; 0 without it. */ past?: number; /** The open cases this person may search. */ cases?: number; paper?: boolean; sees?: boolean; voice?: boolean; hears?: boolean; talk?: boolean; ready: boolean; company: boolean; mine: boolean; used: number; most: number | null; again: number }
 interface Short { points: string[]; check: string[]; cut: boolean; count: number }
 interface Words { subject: string; text: string; from: string; check: string[] }
-export interface AssistHost { t: (w: Word, x?: Record<string, string | number>) => string; i: (n: string) => string; ask: Ask | undefined; door: Door; real(box: string): string; pop(html: string | null, from?: HTMLElement | null): void; toast(text: string, undo?: () => void): void; trouble(a: Answer): void; root(): HTMLElement; /** Whether real answers come; in the preview they are prepared ones, and it says so. */ live: boolean; reading(): void; prefs(): void
+export interface AssistHost { t: (w: Word, x?: Record<string, string | number>) => string; i: (n: string) => string; ask: Ask | undefined; door: Door; real(box: string): string; pop(html: string | null, from?: HTMLElement | null): void; toast(text: string, undo?: () => void): void; trouble(a: Answer): void; root(): HTMLElement; /** Whether real answers come; in the preview they are prepared ones, and it says so. */ live: boolean; reading(): void; /** The list of emails, where a question can be asked. */ list(): void; prefs(): void
   /** The email being written in window k, as it stands now; and its new words, shown at once. */ letter(k: number): { d: Draft; id: string } | null; put(id: string, html: string): void
   /** Languages this person reads without help. */ reads(): string[]; read(lang: string): void }
 type How = "write" | "reply" | "shorter" | "correct" | "tone";
@@ -23,13 +23,13 @@ const SHAPED = /<(?:img|table|ul|ol|a|b|i|u|strong|em|font|span)\b/i;
 const NEVER = new Set(["spam", "held", "trash", "door", "drafts", "scheduled"]);
 
 export class Assist {
-  private st: State | null = null; private asked: Promise<void> | null = null; /** An answer that was asked for before something newer happened is not taken any more. */ private lastAsk = 0;
+  private st: State | null = null; private asked: Promise<void> | null = null; /** An answer that was asked for before something newer happened is not taken any more. */ private lastAsk = 0; private since = 0;
   constructor(private h: AssistHost) {}
   private ui(): string { const l = document.documentElement.lang || "en"; return (LANGS as readonly string[]).includes(l) ? l : (LANGS as readonly string[]).includes(l.split("-")[0]!) ? l.split("-")[0]! : "en"; }
   private name(lang: string): string { try { const n = new Intl.DisplayNames([this.ui(), "en"], { type: "language" }).of(lang) ?? lang; return n; } catch { return lang; } }
   /** Asks once what is there; a screen that is open already shows it then. */
   look(again = false): Promise<void> { if (this.asked && !again) return this.asked; return this.asked = this.fetch(); }
-  private async fetch(): Promise<void> { if (!this.h.ask) return; const n = ++this.lastAsk, a = await this.h.ask("smart"); if (n !== this.lastAsk) return; if (a.error) { this.asked = null; return; } const was = this.on; this.st = a.v as State; if (this.on !== was) this.h.reading(); }
+  private async fetch(): Promise<void> { if (!this.h.ask) return; const n = ++this.lastAsk, a = await this.h.ask("smart"); if (n < this.since) return; this.since = n; if (a.error) { this.asked = null; return; } const was = this.on, asked = this.asks; this.st = a.v as State; if (this.on !== was) this.h.reading(); if (this.asks !== asked) this.h.list(); }
   get asks(): boolean { return this.on && this.st?.asks === true; }
   get together(): boolean { return this.st?.together === true; }
   get past(): number { return this.st?.past ?? 0; }
@@ -140,8 +140,8 @@ export class Assist {
       case "ht_translate": this.tongues(v, el); return true; case "ht_into": { const to = (document.getElementById("ht_to") as HTMLSelectElement).value; this.h.pop(null); void this.translate(v, to); return true; }
       case "ht_open": this.open(Number(el.closest<HTMLElement>(".win")?.dataset["k"] ?? 0)); return true; case "ht_tone": { const w = this.w!; w.told = (document.getElementById("ht_told") as HTMLTextAreaElement).value; w.tone = v; this.draw(); this.h.root().querySelector<HTMLElement>(`.helps [data-act=ht_tone][data-v="${v}"]`)?.focus(); return true; }
       case "ht_do": { const [how = "write", tone = ""] = v.split(" "); void this.go(how as How, tone || (how === "write" || how === "reply" ? this.w!.tone : "")); return true; } case "ht_more": this.w!.got = null; void this.go(...this.last); return true; case "ht_back": { const w = this.w!; w.busy = 0; w.got = null; this.draw(); return true; } case "ht_use": this.use(); return true;
-      case "ht_set": { const on = v === "1", s = this.st; this.lastAsk++; if (s) { s.mine = on; this.h.reading(); this.h.prefs(); }      // the switch turns under the finger; it goes back when the server says no
-        void this.h.ask!("smart.set", { on }).then(async (r) => { if (r.error) { if (s) s.mine = !on; this.h.reading(); this.h.prefs(); this.h.trouble(r); return; } await this.look(true); this.h.prefs(); }); return true; }
+      case "ht_set": { const on = v === "1", s = this.st; this.since = ++this.lastAsk; if (s) { s.mine = on; this.h.reading(); this.h.list(); this.h.prefs(); }      // the switch turns under the finger; it goes back when the server says no
+        void this.h.ask!("smart.set", { on }).then(async (r) => { if (r.error) { if (s) s.mine = !on; this.h.reading(); this.h.list(); this.h.prefs(); this.h.trouble(r); return; } await this.look(true); this.h.prefs(); }); return true; }
     }
     return false;
   }
