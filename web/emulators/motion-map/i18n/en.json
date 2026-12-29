@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "0f0de139f411d763f8f55a307a9c7ea1928567f75b1b5d249c18c54286f9411b",
+ "source_sha256": "4619a5078be91f7149ba0c497ec33270677ae02a19b9fba699aba11aa8568ba2",
  "texts": {
   "mmp_all": "Show all",
   "mmp_earlier": "Earlier",
@@ -44,6 +44,13 @@
   "mmp_tractor": "Tractor {n}",
   "mmp_visits": "Visits: {n}.",
   "mmp_visits_time": "In all {all}, the longest {long}",
-  "mmp_z_field": "Field"
+  "mmp_z_field": "Field",
+  "mmp_view_drop": "Remove",
+  "mmp_view_eg": "City centre",
+  "mmp_view_name": "Name of the view",
+  "mmp_view_rule": "Only you see your views.",
+  "mmp_view_save": "Save what the map shows now",
+  "mmp_view_why": "Type a name that is not used yet.",
+  "mmp_views": "Saved views"
  }
 }

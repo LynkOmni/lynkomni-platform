@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "0cd1f6cd38867a71dcd5ea87bb3b278765b6b38b1278bb5848ea424bb11b49f8",
+ "source_sha256": "b3b5a2e2f35efa1c4de2ceeb35d248d7b6d574395b46ee8c94fba5958f6ad30b",
  "texts": {
   "mdp_all_ok": "Nothing to report. You can drive.",
   "mdp_arrive": "I have arrived",
@@ -67,6 +67,22 @@
   "mdp_n_write": "Write a note",
   "mdp_note_eg": "Use the back gate",
   "mdp_note_rule": "Only the driver and the office read these.",
-  "mdp_notes": "Notes on this job"
+  "mdp_notes": "Notes on this job",
+  "mdp_m_boxes": "Take back empty boxes",
+  "mdp_m_temp": "Read the temperature",
+  "mdp_paper_add": "Choose a photo or a PDF",
+  "mdp_paper_kind": "What is it?",
+  "mdp_paper_rule": "Kept with this job for a year. Only you and the office see it.",
+  "mdp_paper_sent": "Sent to the office",
+  "mdp_paper_why": "Choose a photo or a PDF of up to 10 MB that was not sent before.",
+  "mdp_papers": "Papers",
+  "mdp_pk_damage": "Damage",
+  "mdp_pk_delivery_note": "Delivery note",
+  "mdp_pk_other": "Something else",
+  "mdp_pk_receipt": "Receipt",
+  "mdp_tl_first": "Do this first: {list}",
+  "mdp_tl_needed": "Must be done",
+  "mdp_tl_tasks": "Tasks",
+  "mdp_tl_tick": "Tick it in the list below."
  }
 }

@@ -3676,6 +3676,34 @@
      "lynkomni": "Adds up to the vehicle's own distance; a report, never a filed return",
      "built": true,
      "where": "ts/src/fleetahead.ts (ts/test/fleetahead.test.ts) and ts/src/fleetaheadview.ts"
+    },
+    {
+     "id": "weekly_plans",
+     "leader": "Routes that come back every week",
+     "lynkomni": "Made once for each of its days, only when a dispatcher says so, and the driver still answers",
+     "built": true,
+     "where": "ts/src/dispatchweek.ts (ts/test/dispatchweek.test.ts) and web/emulators/motion-dispatch-desk"
+    },
+    {
+     "id": "task_lists",
+     "leader": "Task lists on a job",
+     "lynkomni": "A task that must be done holds the job open, and nothing is ticked while driving",
+     "built": true,
+     "where": "ts/src/dispatchweek.ts (ts/test/dispatchweek.test.ts) and web/emulators/motion-driver-phone"
+    },
+    {
+     "id": "driver_papers",
+     "leader": "Papers and photos from the driver",
+     "lynkomni": "Kept with their job; the kind of file is read from the file itself and the same one joins once",
+     "built": true,
+     "where": "ts/src/dispatchweek.ts (ts/test/dispatchweek.test.ts) and web/emulators/motion-driver-phone"
+    },
+    {
+     "id": "map_views",
+     "leader": "Saved views of the map",
+     "lynkomni": "Each person's own; a place and a zoom, never a vehicle or a person",
+     "built": true,
+     "where": "ts/src/fleetmap.ts and web/emulators/motion-map"
     }
    ],
    "tasks_target": 20,
