@@ -1082,7 +1082,7 @@
   },
   {
    "id": "storefront",
-   "path": "/external/business",
+   "path": "/e/business",
    "items": [
     "side_switch",
     "storefront_plan",
@@ -1095,7 +1095,7 @@
   },
   {
    "id": "storefront_listings",
-   "path": "/external/pos/listings",
+   "path": "/e/pos/listings",
    "items": [
     "listings",
     "new_listing",
@@ -1105,7 +1105,7 @@
   },
   {
    "id": "storefront_new_listing",
-   "path": "/external/pos/listings/new",
+   "path": "/e/pos/listings/new",
    "items": [
     "product",
     "price",
@@ -1116,7 +1116,7 @@
   },
   {
    "id": "storefront_orders",
-   "path": "/external/business/orders",
+   "path": "/e/business/orders",
    "items": [
     "market_orders",
     "desk_orders",
@@ -1128,7 +1128,7 @@
   },
   {
    "id": "storefront_stock",
-   "path": "/external/stock/listings",
+   "path": "/e/stock/listings",
    "items": [
     "listings",
     "reserved_stock",
@@ -1137,7 +1137,7 @@
   },
   {
    "id": "storefront_chats",
-   "path": "/external/chat",
+   "path": "/e/chat",
    "items": [
     "buyer_chats",
     "filter_orders"
@@ -1145,7 +1145,7 @@
   },
   {
    "id": "storefront_payouts",
-   "path": "/external/business/money/payouts",
+   "path": "/e/business/money/payouts",
    "items": [
     "payouts",
     "share",
@@ -1455,7 +1455,7 @@
   },
   {
    "id": "storefront_pay_links",
-   "path": "/external/business/pay-links",
+   "path": "/e/business/pay-links",
    "items": [
     "cart_desk",
     "cart_links",
@@ -1568,7 +1568,7 @@
   },
   {
    "id": "storefront_public_page",
-   "path": "/external/business/public-page",
+   "path": "/e/business/public-page",
    "items": [
     "public_page",
     "public_address",

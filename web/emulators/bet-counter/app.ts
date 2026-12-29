@@ -3,7 +3,7 @@
  *  (catalog/betting.v1.json): the operator's system takes the bet, sets the odds, decides every result and amount, and answers
  *  each request; the counter only asks. Online a bet is sent at once; offline it is a queued slip only where the operator allows it
  *  (refused slips are refunded in full); payouts, referrals and cancelling are online only. Two sides: the counter (workspace,
- *  /pos/betting) and the shop's Storefront betting page it manages (/external/betting). No country, currency or operator is
+ *  /pos/betting) and the shop's Storefront betting page it manages (/e/betting). No country, currency or operator is
  *  written here: amounts are whole minor units of the chosen country's currency and the operators are sandbox samples. */
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
@@ -104,14 +104,14 @@ const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
   native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
   pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
-  screen: () => (S.view === "storefront" ? { id: "betting_storefront", title: shellTitle(), path: "/external/betting" } : { id: "betting", title: shellTitle(), path: "/pos/betting" }),
+  screen: () => (S.view === "storefront" ? { id: "betting_storefront", title: shellTitle(), path: "/e/betting" } : { id: "betting", title: shellTitle(), path: "/pos/betting" }),
   entries: (): Entry[] => [{ id: "bet", kind: "action", title: t("bt_place"), act: "go:games" }, { id: "check", kind: "action", title: t("bt_check"), act: "go:check" },
     { id: "refs", kind: "action", title: t("bt_refs"), act: "go:refs" }, { id: "shift", kind: "action", title: t("bt_shift"), act: "go:shift" }, { id: "safer", kind: "action", title: t("bt_safer"), act: "go:safer" },
     { id: "storefront", kind: "action", title: t("bt_storefront"), act: "go:storefront" }],
   account: () => sampleAccount(t, STAFF.find(S.who)?.role ?? "cashier", ["cashier", "manager", "owner"], t("bt_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
   run: (a) => { if (a.startsWith("ntf:")) { const nid = a.split(":")[2]; LINES.forEach((l) => { if (l.nid === nid || a === "ntf:allread") { l.read = true; l.acknowledged = true; } }); return; } act(a); },
   redraw: () => draw(), firstRun: true,
-  lines: () => LINES, knowledge: () => knowledgeFor(DATA.i18n, S.lang), packMade: () => packDay(C.locale()), crumbLabel: (p) => t(p === "/" ? "bt_shop" : p === "/pos" ? "sell" : p === "/external" ? "bt_storefront" : "bt_title"),
+  lines: () => LINES, knowledge: () => knowledgeFor(DATA.i18n, S.lang), packMade: () => packDay(C.locale()), crumbLabel: (p) => t(p === "/" ? "bt_shop" : p === "/pos" ? "sell" : p === "/e" ? "bt_storefront" : "bt_title"),
 });
 const shellTitle = (): string => document.querySelector("#screen h1, #screen h2")?.textContent?.trim() || t("bt_title");
 const bar = (title: string, back: View = "home"): string => `<div class="bbar"><button type="button" class="bback" data-act="go:${back}" aria-label="${esc(t("back"))}">${icon("ui-arrow-left")}</button><h2>${esc(title)}</h2></div>`;
@@ -243,7 +243,7 @@ function saferView(): string {
     ${S.kioskSaid === "ok" ? noticeHtml(t, { level: "success", text: t("bt_kiosk_done", { number: S.kioskWas }) }) : S.kioskSaid ? noticeHtml(t, { level: "error", text: t("bt_kiosk_type"), field: "btKiosk", how: t("fd_type_again") }) : ""}
     <div class="bactions"><button type="button" class="primary" data-act="kiosk"${S.online ? "" : ` disabled data-why="${esc(t("bt_payout_offline"))}"`}>${esc(t("bt_kiosk_open"))}</button></div>`;
 }
-/** The Storefront side (/external/betting): what the shop's public betting page shows, only where the law allows. */
+/** The Storefront side (/e/betting): what the shop's public betting page shows, only where the law allows. */
 function storefrontView(): string {
   const items = ["bt_sf_details", "bt_sf_operators", "bt_sf_check", "bt_sf_booking", "bt_sf_help"];
   return bar(t("bt_storefront")) + `<p class="sub">${esc(t("bt_sf_note"))}</p>${toggle("sf", S.sfOn, t("bt_sf_show"))}
@@ -384,7 +384,7 @@ function draw(): void { drawScreen(); KW.after($("#screen")); if (S.view === "lo
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
 function startTrail(): void {
   TRAIL = deviceTrail(HISTORY_RULES, {
-    where: () => (S.view === "lock" ? null : S.view === "storefront" ? { id: "betting_storefront", path: "/external/betting" } : { id: S.view, path: "/pos/betting", step: S.view === "home" ? undefined : S.view }),
+    where: () => (S.view === "lock" ? null : S.view === "storefront" ? { id: "betting_storefront", path: "/e/betting" } : { id: S.view, path: "/pos/betting", step: S.view === "home" ? undefined : S.view }),
     state: S, keys: ["view"], draw: () => draw(), hold: () => S.lock === "sent", scroll: () => $("#screen"), device: "tablet",
   });
 }
