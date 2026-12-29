@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-45d9H5L1tAHMxC6OE1hFCAD14j+6bZ82g0xgQe2lB84='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xSym0vdr+Fzu8uTHujIiSXTtqizU0OxcvsXopnbcaRU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMarket Shop Page</title>
 <meta name="description" content="Interactive emulator of LynkMarket and a shop page on a person's own phone (shop.lynkomni.com): every category a shop offers, search and filters, one item, comparing up to four items with the price for their size, a basket for each shop, pickup or delivery with the full amount before paying, then the payment. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -15840,7 +15840,7 @@ function load(k) {
         if (k === "run_failed")
             CLOUD.move(o, "failed", "shop", secs());
     }
-    if (k !== "compare_full")
+    if (k !== "compare_full" && k !== "together_sent")
         M.told = null;
 }
 function panel() {

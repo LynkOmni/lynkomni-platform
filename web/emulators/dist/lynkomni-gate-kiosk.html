@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nIy1MH5mUwD2FTvHerLM+B1w3v1fYJp0g/5rxuLiW9U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-b/uJ5qPvjXg5fWGXM7LSQGdAq+A7FzHkULQrsaiZd7A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Pay Kiosk on LynkKiosk</title>
 <meta name="description" content="Interactive emulator of the pay kiosk of a car park with LynkGate: scan the ticket or type the plate, see what is due, pay in cash, by card or by mobile money, take the change and the receipt, and call for help from any screen. Cash works with no connection.">
@@ -5954,7 +5954,7 @@ function explainRead(root) {
 }
 function explainHtml(lines, t, esc) {
     const part = (kind, key) => { const rows = lines.filter((l) => l.kind === kind); return rows.length === 0 ? "" : `<h3>${esc(t(key))}</h3><ul class="articles" data-order="fixed" data-why="own_order">${rows.map((l) => `<li><a href="#show" data-act="dsh:show:${l.at}"><span>${esc(l.label)}${l.more ? ` <small>${esc(t("ex_more", { n: l.more }))}</small>` : ""}${l.off ? ` <small>${esc(t("ex_off", { why: l.off }))}</small>` : ""}</span></a></li>`).join("")}</ul>`; };
-    return `<aside class="help-panel" role="dialog" aria-label="${esc(t("ex_title"))}"><h2>${esc(t("ex_title"))}</h2><p>${esc(t(lines.length ? "ex_tap" : "ex_none"))}</p>${part("press", "ex_press")}${part("fill", "ex_fill")}</aside>`;
+    return `<aside class="help-panel" role="dialog" aria-label="${esc(t("ex_title"))}"><h2>${esc(t("ex_title"))}</h2><p>${esc(t(lines.length ? "ex_tap" : "ex_empty"))}</p>${part("press", "ex_press")}${part("fill", "ex_fill")}</aside>`;
 }
 function explainShow(root, at) {
     const e = explainFind(root)[at];

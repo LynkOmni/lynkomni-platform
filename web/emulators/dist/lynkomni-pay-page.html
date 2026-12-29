@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2eVO2Tj3mlbKMkKbg4cz4faRRDZPyCKM1mCKriAXIiY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bj95uuMTAr02Vz2+naqIfnGFvy237ggkY4qIJ3z/hpg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Pay Page</title>
 <meta name="description" content="Interactive emulator of the page a person opens from a pay link, with no account (pay.lynkomni.com/link): a payment request paid in parts, a basket, a group collection, a donation page and digital goods, then the Fix my payment page and the download page. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -6391,7 +6391,7 @@ function explainRead(root) {
 }
 function explainHtml(lines, t, esc) {
     const part = (kind, key) => { const rows = lines.filter((l) => l.kind === kind); return rows.length === 0 ? "" : `<h3>${esc(t(key))}</h3><ul class="articles" data-order="fixed" data-why="own_order">${rows.map((l) => `<li><a href="#show" data-act="dsh:show:${l.at}"><span>${esc(l.label)}${l.more ? ` <small>${esc(t("ex_more", { n: l.more }))}</small>` : ""}${l.off ? ` <small>${esc(t("ex_off", { why: l.off }))}</small>` : ""}</span></a></li>`).join("")}</ul>`; };
-    return `<aside class="help-panel" role="dialog" aria-label="${esc(t("ex_title"))}"><h2>${esc(t("ex_title"))}</h2><p>${esc(t(lines.length ? "ex_tap" : "ex_none"))}</p>${part("press", "ex_press")}${part("fill", "ex_fill")}</aside>`;
+    return `<aside class="help-panel" role="dialog" aria-label="${esc(t("ex_title"))}"><h2>${esc(t("ex_title"))}</h2><p>${esc(t(lines.length ? "ex_tap" : "ex_empty"))}</p>${part("press", "ex_press")}${part("fill", "ex_fill")}</aside>`;
 }
 function explainShow(root, at) {
     const e = explainFind(root)[at];
@@ -9863,7 +9863,7 @@ function oneScanHtml(look, v) {
 const focusHeadHtml = (look, o) => `<header class="pn-focus" role="banner"><button type="button" class="pn-back" data-act="${pnEsc(o.act)}">${look.icon("ui-arrow-left", "ic flip")}<span>${pnEsc(look.t(o.cancel ? "cancel" : "nv_back"))}</span></button>${o.chip}</header>`;
 function payHtml(look, v) {
     const { t } = look;
-    const who = `<dl class="pn-bill"><div><dt>${pnEsc(t("pn_pay_to"))}</dt><dd><strong>${pnEsc(v.name)}</strong><span class="sub" dir="ltr">@${pnEsc(v.handle)}</span></dd></div><div><dt>${pnEsc(t("pn_pay_for"))}</dt><dd>${pnEsc(v.what)}</dd></div><div class="pn-total"><dt>${pnEsc(t("pn_pay_total"))}</dt><dd>${pnEsc(v.amount)}</dd></div></dl>`;
+    const who = `<dl class="pn-bill"><div><dt>${pnEsc(t("pn_pay_to"))}</dt><dd><strong>${pnEsc(v.name)}</strong>${v.handle ? `<span class="sub" dir="ltr">@${pnEsc(v.handle)}</span>` : ""}</dd></div><div><dt>${pnEsc(t("pn_pay_for"))}</dt><dd>${pnEsc(v.what)}</dd></div><div class="pn-total"><dt>${pnEsc(t("pn_pay_total"))}</dt><dd>${pnEsc(v.amount)}</dd></div></dl>`;
     const back = `<button type="button" class="secondary" data-act="pay:close">${pnEsc(t("close"))}</button>`;
     const step = v.step === "review"
         ? `<p class="muted">${pnEsc(t("pn_pay_check"))}</p><fieldset class="pn-ways" data-order="fixed" data-why="most_used"><legend>${pnEsc(t("pn_pay_way"))}</legend>${v.ways.map((w) => `<label><input type="radio" name="pnWay" value="${pnEsc(w.id)}" data-act="toggle:payway:${pnEsc(w.id)}"${w.id === v.way ? " checked" : ""}>${look.icon(w.icon)}<span>${pnEsc(w.label)}</span></label>`).join("")}</fieldset>${v.extra ?? ""}`
