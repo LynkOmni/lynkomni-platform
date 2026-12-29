@@ -12,6 +12,8 @@ class Driver {
       case "put" -> kit.outbox(file).put((String) c.get("method"), (String) c.get("path"), f); case "send" -> kit.outbox(file).send(); case "box" -> Map.of("waiting", kit.outbox(file).waiting(), "refused", kit.outbox(file).refused());
       case "trusted" -> LynkOmni.trusted((String) c.get("secret"), (String) c.get("header"), body, (Long) c.get("now")); case "notice" -> LynkOmni.notice((String) c.get("secret"), (String) c.get("header"), body, (Long) c.get("now")); case "show" -> kit.toString();
       case "many" -> { int n = ((Long) c.get("n")).intValue(); var l = new ArrayList<Thread>(); var ok = new java.util.concurrent.atomic.AtomicInteger(); for (int i = 0; i < n; i++) { var t = new Thread(() -> { try { rec(c).list(q); ok.incrementAndGet(); } catch (Exception e) { throw new RuntimeException(e); } }); t.start(); l.add(t); } for (var t : l) t.join(); yield ok.get(); }
+      case "sign" -> LynkOmni.sign((String) c.get("secret"), body, (Long) c.get("now")); case "raw" -> kit.request((String) c.get("method"), (String) c.get("path"), q, f, null); case "proxied" -> ((List<?>) kit.with((x) -> x.proxy((String) c.get("proxy"))).pos.sales.list().get("records")).size();
+      case "watched" -> { var l = new ArrayList<Object>(); var k = kit.with((x) -> x.business((String) c.get("business")).tries(((Long) c.get("tries")).intValue()).watch((t) -> { l.add(List.of(t.method(), t.path(), t.status(), t.attempt(), !t.requestId().isEmpty(), t.ms() >= 0)); throw new IllegalStateException("a watcher that breaks"); })); try { k.pos.sales.list(); } catch (LynkOmni.Problem e) { /* seen by the watcher */ } yield l; }
       default -> throw new IllegalArgumentException();
     };
   }

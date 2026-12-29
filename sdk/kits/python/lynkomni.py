@@ -1,13 +1,13 @@
 """LynkOmni's kit for Python (LynkSDK). For a server or a till, never for an app in a customer's hands: the key is a secret.
 Money is a whole number in the smallest unit of its currency; quantities are thousandths; time is seconds since 1970."""
-import hashlib, hmac, json, os, random, time, uuid
+import asyncio, base64, hashlib, hmac, json, os, random, time, uuid
 import urllib.error, urllib.parse, urllib.request
 from collections import OrderedDict
 
 # <register>
 # Written by tools/sdk_kits.py from LynkOmni's registers: do not edit by hand.
 API_VERSION = "2026-12-23"
-KIT_VERSION = "1.0.0"
+KIT_VERSION = "1.1.0"
 TRIES = 4
 FIRST_WAIT_MS = 500
 LONGEST_WAIT_MS = 8000
@@ -112,16 +112,40 @@ class Records:
 class _Api: pass
 
 
+class _Aio:
+    """Each call runs in a thread of its own, so the event loop goes on."""
+    def __init__(self, x): self._x = x
+    def __getattr__(self, name):
+        v = getattr(self._x, name)
+        if name == "each":
+            async def each(**query):
+                it, end = v(**query), object()
+                while (r := await asyncio.to_thread(next, it, end)) is not end: yield r
+            return each
+        if not callable(v): return _Aio(v)
+        async def call(*a, **k): return await asyncio.to_thread(v, *a, **k)
+        return call
+
+
 class LynkOmni:
-    def __init__(self, key=None, base="https://api.lynkomni.com", business="", version=API_VERSION, tries=TRIES, timeout_s=TIMEOUT_S, first_wait_ms=FIRST_WAIT_MS):
+    def __init__(self, key=None, base="https://api.lynkomni.com", business="", version=API_VERSION, tries=TRIES, timeout_s=TIMEOUT_S, first_wait_ms=FIRST_WAIT_MS, proxy="", watch=None):
         self._key = key or os.environ.get("LYNKOMNI_KEY")
         if not self._key: raise _own("no_key")
         self.base, self.business, self.version, self.tries, self.timeout_s, self.first_wait_ms, self._kept = base.rstrip("/"), business, version, tries, timeout_s, first_wait_ms, OrderedDict()
-        self._open = urllib.request.build_opener(_NoRedirect).open
+        self.proxy, self.watch = proxy, watch
+        self._open = urllib.request.build_opener(_NoRedirect, *([urllib.request.ProxyHandler({})] if proxy else [])).open
         for api, records in APIS.items():
             a = _Api(); setattr(self, api.replace("-", "_"), a)
             for n, ways in records.items(): setattr(a, n.replace(".", "_"), Records(self, api, n, ways))
     def __repr__(self): return f"LynkOmni(base={self.base!r}, business={self.business!r})"
+
+    def with_(self, **other):
+        """The same kit with something else for one call or one business: kit.with_(timeout_s=5).pos.sales.list(). The first one stays as it was."""
+        return LynkOmni(**{"key": self._key, **{k: getattr(self, k) for k in ("base", "business", "version", "tries", "timeout_s", "first_wait_ms", "proxy", "watch")}, **other})
+    @property
+    def aio(self):
+        """The same kit for asyncio: await kit.aio.pos.sales.list(), and async for sale in kit.aio.pos.sales.each()."""
+        return _Aio(self)
 
     def request(self, method, path, query=None, fields=None, repeat_key=None):
         """One request, tried again when that is safe: a change always carries one repeat key, so it is never done twice."""
@@ -134,9 +158,13 @@ class LynkOmni:
         if kept: headers["If-None-Match"] = kept[0]
         n = 0
         while True:
-            n += 1; told = None
+            n += 1; told, status, rid, began = None, 0, "", time.monotonic()
             try:
-                try: r = self._open(urllib.request.Request(url, method=method, headers=headers, data=None if fields is None else json.dumps(fields, ensure_ascii=False).encode()), timeout=self.timeout_s)
+                req = urllib.request.Request(url, method=method, headers=headers, data=None if fields is None else json.dumps(fields, ensure_ascii=False).encode())
+                if self.proxy:                                         # the proxy given here is always used, whatever the computer's own settings say
+                    p = urllib.parse.urlsplit(self.proxy); req.set_proxy(f"{p.hostname}:{p.port or 80}", "http")
+                    if p.username: req.add_unredirected_header("Proxy-authorization", "Basic " + base64.b64encode(urllib.parse.unquote(f"{p.username}:{p.password or ''}").encode()).decode())
+                try: r = self._open(req, timeout=self.timeout_s)
                 except urllib.error.HTTPError as e: r = e
                 with r: status, text, told = r.status, r.read().decode("utf-8", "replace"), r.headers.get("Retry-After"); mark, rid = r.headers.get("ETag"), r.headers.get("Request-Id") or ""
                 if status == 304 and kept: return json.loads(kept[1])
@@ -154,6 +182,10 @@ class LynkOmni:
                 import http.client
                 if not isinstance(e, http.client.HTTPException): raise
                 problem = _own("no_connection")
+            finally:
+                if self.watch:
+                    try: self.watch({"method": method, "path": path, "status": status, "ms": round((time.monotonic() - began) * 1000), "try": n, "request_id": rid})
+                    except Exception: pass                    # a watcher never breaks a request
             again = problem.code not in NEVER and (problem.status == 0 or problem.status in RETRY or problem.code in RETRY_CODES); wait = int(told) if told and told.isascii() and told.isdigit() else None
             if not again or n >= self.tries or (wait is not None and wait > TOLD_WAIT_S): raise problem from None
             time.sleep(wait if wait is not None else min(LONGEST_WAIT_MS, self.first_wait_ms * 2 ** (n - 1)) * (0.5 + random.random() / 2) / 1000)
@@ -195,6 +227,9 @@ def trusted(secret, header, body, now=None):
     body = body if isinstance(body, bytes) else body.encode(); parts = [p.split("=", 1) for p in (header or "").split(",") if "=" in p]; t = next((v for k, v in parts if k == "t"), "")
     if not (t.isascii() and t.isdigit() and len(t) <= 15) or abs(int(time.time() if now is None else now) - int(t)) > TOLERANCE_S: return False
     want = hmac.new(secret.encode(), f"{int(t)}.".encode() + body, hashlib.sha256).hexdigest().encode(); return any([hmac.compare_digest(want, v.encode()) for k, v in parts if k == "v1"])
+def sign(secret, body, now=None):
+    """A signature as LynkOmni makes it, for your own tests: send your server a notice with this header."""
+    t = int(time.time() if now is None else now); return f"t={t},v1=" + hmac.new(secret.encode(), f"{t}.".encode() + (body if isinstance(body, bytes) else body.encode()), hashlib.sha256).hexdigest()
 def notice(secret, header, body, now=None):
     """The notice itself, once its signature is right."""
     if not trusted(secret, header, body, now): raise _own("bad_notice")

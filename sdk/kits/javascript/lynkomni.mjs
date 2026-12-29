@@ -1,12 +1,15 @@
 /** LynkOmni's kit for JavaScript (LynkSDK). For a server or a till, never for a page in a customer's browser: the key is a secret.
  *  Money is a whole number in the smallest unit of its currency; quantities are thousandths; time is seconds since 1970. */
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import * as http from "node:http";
+import * as https from "node:https";
+import { connect } from "node:tls";
 import { closeSync, existsSync, fsyncSync, openSync, readFileSync, renameSync, writeSync } from "node:fs";
 
 // <register>
 // Written by tools/sdk_kits.py from LynkOmni's registers: do not edit by hand.
 export const API_VERSION = "2026-12-23";
-export const KIT_VERSION = "1.0.0";
+export const KIT_VERSION = "1.1.0";
 const TRIES = 4;
 const FIRST_WAIT_MS = 500;
 const LONGEST_WAIT_MS = 8000;
@@ -75,6 +78,17 @@ export class LynkOmniError extends Error {
 const own = (code) => new LynkOmniError(0, code, ...SAYS[code]);
 const whole = (v) => { if (typeof v === "number" ? !Number.isSafeInteger(v) : typeof v === "bigint") throw own("not_whole"); if (v && typeof v === "object") Object.values(v).forEach(whole); };
 
+/** The same request through a proxy: https goes through a tunnel, so the proxy never sees the key. */
+function through(proxy, url, { method, headers, body, signal }) {
+  const p = new URL(proxy), u = new URL(url), who = p.username ? { "Proxy-Authorization": `Basic ${Buffer.from(`${decodeURIComponent(p.username)}:${decodeURIComponent(p.password)}`).toString("base64")}` } : {}, host = p.hostname, port = Number(p.port) || 80, length = body === undefined ? {} : { "Content-Length": Buffer.byteLength(body) };
+  return new Promise((done, fail) => {
+    const send = (lib, options, close = () => {}) => { const q = lib.request({ method, signal, ...options }, (r) => { const l = []; r.on("data", (x) => l.push(x)); r.on("error", fail); r.on("aborted", () => fail(new Error("cut"))); r.on("end", () => { close(); done({ status: r.statusCode, headers: { get: (k) => r.headers[k] ?? null }, text: async () => Buffer.concat(l).toString("utf8") }); }); }); q.on("error", (e) => { close(); fail(e); }); q.end(body); };
+    if (u.protocol === "http:") return send(http, { host, port, path: url, headers: { ...headers, ...who, ...length, Host: u.host } });
+    const at = `${u.hostname}:${u.port || 443}`, c = http.request({ host, port, method: "CONNECT", path: at, signal, headers: { ...who, Host: at } }); c.on("error", fail);
+    c.on("connect", (r, socket) => { if (r.statusCode !== 200) { socket.destroy(); fail(new Error("refused")); return; } send(https, { host: u.hostname, path: u.pathname + u.search, headers: { ...headers, ...length, Host: u.host }, createConnection: () => connect({ socket, servername: u.hostname }) }, () => socket.destroy()); }); c.end();
+  });
+}
+
 class Records {
   #kit; #api; #name; #ways;
   constructor(kit, api, name, ways) { this.#kit = kit; this.#api = api; this.#name = name; this.#ways = ways; }
@@ -97,24 +111,26 @@ class Records {
 
 export class LynkOmni {
   #key; #kept = new Map();
-  constructor({ key = process.env.LYNKOMNI_KEY, base = "https://api.lynkomni.com", business = "", version = API_VERSION, tries = TRIES, timeoutMs = TIMEOUT_S * 1000, firstWaitMs = FIRST_WAIT_MS } = {}) {
-    if (!key) throw own("no_key"); this.#key = key; Object.assign(this, { base: base.replace(/\/+$/, ""), business, version, tries, timeoutMs, firstWaitMs });
+  constructor({ key = process.env.LYNKOMNI_KEY, base = "https://api.lynkomni.com", business = "", version = API_VERSION, tries = TRIES, timeoutMs = TIMEOUT_S * 1000, firstWaitMs = FIRST_WAIT_MS, proxy = "", watch = null } = {}) {
+    if (!key) throw own("no_key"); this.#key = key; Object.assign(this, { base: base.replace(/\/+$/, ""), business, version, tries, timeoutMs, firstWaitMs, proxy, watch });
     for (const [api, records] of Object.entries(APIS)) this[api.replaceAll("-", "_")] = Object.fromEntries(Object.entries(records).map(([n, ways]) => [n.replaceAll(".", "_"), new Records(this, api, n, ways)]));
   }
+  /** The same kit with something else for one call or one business: kit.with({ timeoutMs: 5000 }).pos.sales.list(). The first one stays as it was. */
+  with(other) { const { base, business, version, tries, timeoutMs, firstWaitMs, proxy, watch } = this; return new LynkOmni({ key: this.#key, base, business, version, tries, timeoutMs, firstWaitMs, proxy, watch, ...other }); }
   /** One request, tried again when that is safe: a change always carries one repeat key, so it is never done twice. */
   async request(method, path, { query = {}, fields, repeatKey } = {}) {
     if (fields !== undefined) whole(fields); if (/[\r\n]/.test(repeatKey ?? "")) throw own("not_this_way");
     const q = new URLSearchParams(Object.entries({ ...(this.business ? { business: this.business } : {}), ...query }).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => [k, String(v)])).toString(), url = `${this.base}${path}${q ? `?${q}` : ""}`, kept = method === "GET" ? this.#kept.get(url) : undefined;
     const headers = { Authorization: `Bearer ${this.#key}`, "LynkOmni-Version": this.version, "User-Agent": `lynkomni-javascript/${KIT_VERSION}`, ...(fields === undefined ? {} : { "Content-Type": "application/json" }), ...(method === "GET" ? {} : { "Idempotency-Key": repeatKey ?? randomUUID() }), ...(kept ? { "If-None-Match": kept.mark } : {}) };
     for (let n = 1; ; n++) {
-      let problem, told = null;
+      let problem, told = null, status = 0, id = ""; const began = performance.now();
       try {
-        const r = await fetch(url, { method, headers, body: fields === undefined ? undefined : JSON.stringify(fields), signal: AbortSignal.timeout(this.timeoutMs), redirect: "error" }), text = await r.text(); told = r.headers.get("retry-after");
+        const ask = { method, headers, body: fields === undefined ? undefined : JSON.stringify(fields), signal: AbortSignal.timeout(this.timeoutMs), redirect: "error" }, r = await (this.proxy ? through(this.proxy, url, ask) : fetch(url, ask)), text = await r.text(); status = r.status; id = r.headers.get("request-id") ?? ""; told = r.headers.get("retry-after");
         if (r.status === 304 && kept) return JSON.parse(kept.text);
         let out = null; try { out = JSON.parse(text); } catch { /* said below */ }
         if (r.status < 300 && out !== null) { const mark = r.headers.get("etag"); if (method === "GET" && mark) { this.#kept.delete(url); this.#kept.set(url, { mark, text }); if (this.#kept.size > KEPT) this.#kept.delete(this.#kept.keys().next().value); } return out; }
         const e = out?.error; problem = r.status < 300 ? own("bad_answer") : new LynkOmniError(r.status, e?.code ?? "refused", e?.message ?? `The answer was ${r.status}.`, e?.fix ?? "", e?.fields ?? [], e?.request_id ?? r.headers.get("request-id") ?? "");
-      } catch { problem = own("no_connection"); }
+      } catch { problem = own("no_connection"); } finally { if (this.watch) try { this.watch({ method, path, status, ms: Math.round(performance.now() - began), try: n, requestId: id }); } catch { /* a watcher never breaks a request */ } }
       const again = !NEVER.includes(problem.code) && (problem.status === 0 || RETRY.includes(problem.status) || RETRY_CODES.includes(problem.code)), wait = /^\d+$/.test(told ?? "") ? Number(told) : null;
       if (!again || n >= this.tries || (wait !== null && wait > TOLD_WAIT_S)) throw problem;
       await new Promise((go) => setTimeout(go, wait !== null ? wait * 1000 : Math.min(LONGEST_WAIT_MS, this.firstWaitMs * 2 ** (n - 1)) * (0.5 + Math.random() / 2)));
@@ -151,5 +167,7 @@ export function trusted(secret, header, body, now = Date.now() / 1000) {
   if (!/^[0-9]{1,15}$/.test(t) || Math.abs(Math.trunc(now) - Number(t)) > TOLERANCE_S) return false;
   const want = Buffer.from(createHmac("sha256", secret).update(`${Number(t)}.${body}`).digest("hex")); return parts.some(([k, v]) => k === "v1" && Buffer.byteLength(v) === want.length && timingSafeEqual(Buffer.from(v), want));
 }
+/** A signature as LynkOmni makes it, for your own tests: send your server a notice with this header. */
+export function sign(secret, body, now = Date.now() / 1000) { const t = Math.trunc(now); return `t=${t},v1=${createHmac("sha256", secret).update(`${t}.${body}`).digest("hex")}`; }
 /** The notice itself, once its signature is right. */
 export function notice(secret, header, body, now) { if (!trusted(secret, header, body, now)) throw own("bad_notice"); return JSON.parse(body); }

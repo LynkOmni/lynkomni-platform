@@ -24,7 +24,8 @@ type cmd struct {
 	Query                                                             map[string]string
 	Fields                                                            map[string]any
 	Now                                                               int64
-	N                                                                 int
+	N, Tries                                                          int
+	Business, Proxy                                                   string
 }
 
 func camel(s string) string {
@@ -57,7 +58,7 @@ func main() {
 			q.Set(k, v)
 		}
 		var r lynkomni.Records
-		if c.Api != "" {
+		if c.Api != "" && c.Rec != "" {
 			r = reflect.ValueOf(kit.Apis).FieldByName(camel(c.Api)).FieldByName(camel(c.Rec)).Interface().(lynkomni.Records)
 		}
 		var ok any
@@ -111,6 +112,32 @@ func main() {
 			ok, err = lynkomni.Notice(c.Secret, c.Header, []byte(c.Body), time.Unix(c.Now, 0))
 		case "show":
 			ok = fmt.Sprintf("%v %+v %#v %s", kit, kit, kit, kit)
+		case "sign":
+			ok = lynkomni.Sign(c.Secret, []byte(c.Body), time.Unix(c.Now, 0))
+		case "raw":
+			var f any
+			if c.Fields != nil {
+				f = c.Fields
+			}
+			ok, err = kit.Request(ctx, c.Method, c.Path, q, f, "")
+		case "proxied":
+			k, e := kit.With(func(o *lynkomni.Options) { o.Proxy = c.Proxy })
+			if err = e; e == nil {
+				var p lynkomni.Page
+				p, err = k.Pos.Sales.List(ctx, nil)
+				ok = len(p.Records)
+			}
+		case "watched":
+			l := []any{}
+			k, _ := kit.With(func(o *lynkomni.Options) {
+				o.Business, o.Tries = c.Business, c.Tries
+				o.Watch = func(t lynkomni.Tried) {
+					l = append(l, []any{t.Method, t.Path, t.Status, t.Try, t.RequestID != "", t.Took >= 0})
+					panic("a watcher that breaks")
+				}
+			})
+			k.Pos.Sales.List(ctx, nil)
+			ok = l
 		case "many":
 			var g sync.WaitGroup
 			var mu sync.Mutex

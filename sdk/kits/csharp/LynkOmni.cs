@@ -20,7 +20,7 @@ namespace LynkOmni;
 // Written by tools/sdk_kits.py from LynkOmni's registers: do not edit by hand.
 public static class Kit {
   public const string ApiVersion = "2026-12-23";
-  public const string KitVersion = "1.0.0";
+  public const string KitVersion = "1.1.0";
   public const int Tries = 4;
   public const int FirstWaitMs = 500;
   public const int LongestWaitMs = 8000;
@@ -159,14 +159,21 @@ public sealed class Records {
 }
 
 /// What the kit needs, all optional: the key comes from LYNKOMNI_KEY when it is not given.
-public sealed class LynkOmniOptions {
+/// One try of a request: status 0 means there was no connection.
+public sealed record Tried(string Method, string Path, int Status, long Ms, int Try, string RequestId);
+public sealed record LynkOmniOptions {
   public string? Key { internal get; init; } public string Base { get; init; } = "https://api.lynkomni.com"; public string Business { get; init; } = ""; public string Version { get; init; } = Kit.ApiVersion; public int Tries { get; init; } = Kit.Tries;
   public TimeSpan Timeout { get; init; } = TimeSpan.FromSeconds(Kit.TimeoutS); public TimeSpan FirstWait { get; init; } = TimeSpan.FromMilliseconds(Kit.FirstWaitMs);
+  /// The address of a proxy, such as http://proxy.example.com:3128.
+  public string Proxy { get; init; } = ""; /// Told of every try; it never sees the key, and it never breaks a request.
+  public Action<Tried>? Watch { get; init; }
+  public override string ToString() => $"LynkOmniOptions({Base})";
 }
 
 public sealed partial class LynkOmniClient {
   static readonly JsonSerializerOptions Json = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
-  static readonly HttpClient Http = new(new SocketsHttpHandler { AllowAutoRedirect = false, PooledConnectionLifetime = TimeSpan.FromMinutes(5) }) { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
+  static readonly System.Collections.Concurrent.ConcurrentDictionary<string, HttpClient> Lines = new();
+  static HttpClient Line(string proxy) => Lines.GetOrAdd(proxy, (p) => { var h = new SocketsHttpHandler { AllowAutoRedirect = false, PooledConnectionLifetime = TimeSpan.FromMinutes(5) }; if (p != "") { var u = new Uri(p); var w = new System.Net.WebProxy(u.GetLeftPart(UriPartial.Authority).Replace(u.UserInfo + "@", "")); if (u.UserInfo.Split(':') is [var name, var word]) w.Credentials = new System.Net.NetworkCredential(Uri.UnescapeDataString(name), Uri.UnescapeDataString(word)); h.Proxy = w; } return new(h) { Timeout = System.Threading.Timeout.InfiniteTimeSpan }; });
   readonly string key, at; readonly LynkOmniOptions o; readonly Dictionary<string, (string Mark, string Text)> kept = new(); readonly Queue<string> order = new();
   public LynkOmniClient(LynkOmniOptions? options = null) { o = options ?? new(); key = string.IsNullOrEmpty(o.Key) ? Environment.GetEnvironmentVariable("LYNKOMNI_KEY") ?? "" : o.Key; if (key == "") throw LynkOmniException.Own("no_key"); at = o.Base.TrimEnd('/'); Fill(); }
   public override string ToString() => $"LynkOmniClient({at})";
@@ -179,22 +186,25 @@ public sealed partial class LynkOmniClient {
   }
   static JsonNode? Read(string text) { try { return JsonNode.Parse(text); } catch (JsonException) { return null; } }
 
+  /// The same kit with something else for one call or one business: kit.With((x) => x with { Timeout = TimeSpan.FromSeconds(5) }). The first one stays as it was.
+  public LynkOmniClient With(Func<LynkOmniOptions, LynkOmniOptions> other) => new(other(o with { Key = key }));
   /// One request, tried again when that is safe: a change always carries one repeat key, so it is never done twice.
   public async Task<JsonObject> RequestAsync(string method, string path, IReadOnlyDictionary<string, string>? query = null, object? fields = null, string? repeatKey = null, CancellationToken stop = default) {
     var body = fields is null ? null : Write(fields); var q = new SortedDictionary<string, string>(StringComparer.Ordinal); if (o.Business != "") q["business"] = o.Business; foreach (var (k, v) in query ?? new Dictionary<string, string>()) if (v is not null) q[k] = v;
     var url = at + path + (q.Count == 0 ? "" : "?" + string.Join("&", q.Select((x) => $"{Uri.EscapeDataString(x.Key)}={Uri.EscapeDataString(x.Value)}"))); (string Mark, string Text) old = default; var has = false; if (method == "GET") lock (kept) has = kept.TryGetValue(url, out old); var repeat = repeatKey ?? Guid.NewGuid().ToString();
     for (var n = 1; ; n++) {
-      LynkOmniException problem; int? told = null;
+      LynkOmniException problem; int? told = null; var got = 0; var id = ""; var began = System.Diagnostics.Stopwatch.GetTimestamp();
       try {
         using var req = new HttpRequestMessage(new HttpMethod(method), url); var h = req.Headers; h.TryAddWithoutValidation("Authorization", $"Bearer {key}"); h.TryAddWithoutValidation("LynkOmni-Version", o.Version); h.TryAddWithoutValidation("User-Agent", $"lynkomni-csharp/{Kit.KitVersion}");
         if (body is not null) { req.Content = new ByteArrayContent(Encoding.UTF8.GetBytes(body)); req.Content.Headers.TryAddWithoutValidation("Content-Type", "application/json"); } if (method != "GET") h.Add("Idempotency-Key", repeat); if (has) h.TryAddWithoutValidation("If-None-Match", old.Mark);
-        using var late = CancellationTokenSource.CreateLinkedTokenSource(stop); late.CancelAfter(o.Timeout); using var r = await Http.SendAsync(req, late.Token); var text = await r.Content.ReadAsStringAsync(late.Token); var status = (int)r.StatusCode;
-        string First(string name) => r.Headers.TryGetValues(name, out var v) ? v.First() : ""; if (First("Retry-After") is { Length: > 0 and < 10 } w && w.All(char.IsAsciiDigit)) told = int.Parse(w);
+        using var late = CancellationTokenSource.CreateLinkedTokenSource(stop); late.CancelAfter(o.Timeout); using var r = await Line(o.Proxy).SendAsync(req, late.Token); var text = await r.Content.ReadAsStringAsync(late.Token); var status = (int)r.StatusCode;
+        string First(string name) => r.Headers.TryGetValues(name, out var v) ? v.First() : ""; got = status; id = First("Request-Id"); if (First("Retry-After") is { Length: > 0 and < 10 } w && w.All(char.IsAsciiDigit)) told = int.Parse(w);
         if (status == 304 && has) return JsonNode.Parse(old.Text!)!.AsObject();
         var v = Read(text) as JsonObject; if (status < 300 && v is not null) { if (method == "GET" && First("ETag") is { Length: > 0 } mark) lock (kept) { if (!kept.ContainsKey(url)) order.Enqueue(url); kept[url] = (mark, text); if (order.Count > Kit.Kept) kept.Remove(order.Dequeue()); } return v; }
         var e = v?["error"] as JsonObject; string Of(string k, string or) => e?[k] is JsonValue x && x.TryGetValue<string>(out var s) ? s : or;
         problem = status < 300 ? LynkOmniException.Own("bad_answer") : new(status, Of("code", "refused"), Of("message", $"The answer was {status}."), Of("fix", ""), (e?["fields"] as JsonArray)?.Select((x) => x!.ToString()).ToArray(), Of("request_id", First("Request-Id")));
       } catch (Exception e) when (e is HttpRequestException or IOException || (e is OperationCanceledException && !stop.IsCancellationRequested)) { problem = LynkOmniException.Own("no_connection"); }
+      finally { if (o.Watch is not null) try { o.Watch(new(method, path, got, (long)System.Diagnostics.Stopwatch.GetElapsedTime(began).TotalMilliseconds, n, id)); } catch (Exception) { /* a watcher never breaks a request */ } }
       var again = !Kit.Never.Contains(problem.Code) && (problem.Status == 0 || Kit.Retry.Contains(problem.Status) || Kit.RetryCodes.Contains(problem.Code)); if (!again || n >= o.Tries || told > Kit.ToldWaitS) throw problem;
       await Task.Delay(told is int s ? TimeSpan.FromSeconds(s) : TimeSpan.FromMilliseconds(Math.Min(Kit.LongestWaitMs, o.FirstWait.TotalMilliseconds * Math.Pow(2, n - 1)) * (0.5 + Random.Shared.NextDouble() / 2)), stop);
     }
@@ -235,6 +245,8 @@ public static class Notices {
     var want = Encoding.ASCII.GetBytes(Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.UTF8.GetBytes($"{long.Parse(t)}.").Concat(body).ToArray())).ToLowerInvariant()); var ok = false;
     foreach (var p in parts) if (p[0] == "v1") ok |= CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(p[1]), want); return ok;
   }
+  /// A signature as LynkOmni makes it, for your own tests: send your server a notice with this header.
+  public static string Sign(string secret, byte[] body, long? now = null) { var t = now ?? DateTimeOffset.UtcNow.ToUnixTimeSeconds(); return $"t={t},v1={Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.UTF8.GetBytes($"{t}.").Concat(body).ToArray())).ToLowerInvariant()}"; }
   /// The notice itself, once its signature is right.
   public static JsonObject Read(string secret, string? header, byte[] body, long? now = null) => Trusted(secret, header, body, now) ? JsonNode.Parse(body)!.AsObject() : throw LynkOmniException.Own("bad_notice");
 }

@@ -2,7 +2,7 @@
  "version": 1,
  "agreed": "owner, 23 December 2026 (leaders assigned) and 16 December 2026 (beat the leader, blueprint 112); built by lane M1 in section 11",
  "rule": "LynkSDK is one kit for each language, all with the same behaviour and no other package needed. The lists of APIs, records and fields inside every kit are written by tools/sdk_kits.py from the same registers the APIs run on. A kit is for a server or a till, never for a page or an app in a customer's hands: a key is a secret. The numbers here are the kits' own and the same in every language.",
- "kit_version": "1.0.0",
+ "kit_version": "1.1.0",
  "kits": [
   {"id": "csharp", "name": "C#", "files": ["LynkOmni.cs"], "needs": ".NET 8"},
   {"id": "go", "name": "Go", "files": ["lynkomni.go", "go.mod"], "needs": "Go 1.24"},

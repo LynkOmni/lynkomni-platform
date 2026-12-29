@@ -8,7 +8,7 @@ namespace LynkOmni;
 // <register>
 // Written by tools/sdk_kits.py from LynkOmni's registers: do not edit by hand.
 const API_VERSION = "2026-12-23";
-const KIT_VERSION = "1.0.0";
+const KIT_VERSION = "1.1.0";
 const TRIES = 4;
 const FIRST_WAIT_MS = 500;
 const LONGEST_WAIT_MS = 8000;
@@ -104,12 +104,14 @@ final class Records {
 
 final class Client {
   private array $kept = []; private array $apis = []; private \Closure $secret;
-  public function __construct(?string $key = null, public readonly string $base = "https://api.lynkomni.com", public readonly string $business = "", public readonly string $version = API_VERSION, private int $tries = TRIES, private int $timeoutS = TIMEOUT_S, private int $firstWaitMs = FIRST_WAIT_MS) {
+  public function __construct(?string $key = null, public readonly string $base = "https://api.lynkomni.com", public readonly string $business = "", public readonly string $version = API_VERSION, private int $tries = TRIES, private int $timeoutS = TIMEOUT_S, private int $firstWaitMs = FIRST_WAIT_MS, private string $proxy = "", private ?\Closure $watch = null) {
     $key = $key ?: (getenv("LYNKOMNI_KEY") ?: ""); if ($key === "") throw Problem::own("no_key"); $this->secret = static fn(): string => $key;
     foreach (APIS as $api => $records) { $a = []; foreach ($records as $n => $ways) $a[strtr($n, ".", "_")] = new Records($this, $api, $n, $ways); $this->apis[strtr($api, "-", "_")] = (object) $a; }
   }
   public function __get(string $api): object { return $this->apis[$api] ?? throw Problem::own("not_this_way"); }
   public function __debugInfo(): array { return ["base" => $this->base, "business" => $this->business]; }
+  /** The same kit with something else for one call or one business: $kit->with(timeoutS: 5)->pos->sales->list(). The first one stays as it was. */
+  public function with(mixed ...$other): self { return new self(...($other + ["key" => ($this->secret)(), "base" => $this->base, "business" => $this->business, "version" => $this->version, "tries" => $this->tries, "timeoutS" => $this->timeoutS, "firstWaitMs" => $this->firstWaitMs, "proxy" => $this->proxy, "watch" => $this->watch])); }
   /** One request, tried again when that is safe: a change always carries one repeat key, so it is never done twice. */
   public function request(string $method, string $path, array $query = [], ?array $fields = null, ?string $repeatKey = null): array {
     if ($fields !== null) whole($fields); if ($repeatKey !== null && preg_match('/[\r\n]/', $repeatKey)) throw Problem::own("not_this_way");
@@ -117,10 +119,11 @@ final class Client {
     $headers = ["Authorization: Bearer " . ($this->secret)(), "LynkOmni-Version: {$this->version}", "User-Agent: lynkomni-php/" . KIT_VERSION, "Expect:"];
     if ($fields !== null) $headers[] = "Content-Type: application/json"; if ($method !== "GET") $headers[] = "Idempotency-Key: " . ($repeatKey ?? bin2hex(random_bytes(16))); if ($kept) $headers[] = "If-None-Match: {$kept[0]}";
     for ($n = 1; ; $n++) {
-      $h = []; $c = curl_init($url);
+      $h = []; $c = curl_init($url); if ($this->proxy !== "") curl_setopt_array($c, [CURLOPT_PROXY => $this->proxy, CURLOPT_NOPROXY => ""]); $began = hrtime(true);
       curl_setopt_array($c, [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false, CURLOPT_TIMEOUT => $this->timeoutS, CURLOPT_HTTPHEADER => $headers, CURLOPT_HEADERFUNCTION => function ($_, $line) use (&$h) { $p = explode(":", $line, 2); if (count($p) === 2) $h[strtolower(trim($p[0]))] = trim($p[1]); return strlen($line); }]
         + ($fields === null ? [] : [CURLOPT_POSTFIELDS => json_encode($fields ?: new \stdClass(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]));
       $text = curl_exec($c); $status = curl_getinfo($c, CURLINFO_RESPONSE_CODE); $told = $h["retry-after"] ?? null;
+      if ($this->watch) try { ($this->watch)(["method" => $method, "path" => $path, "status" => $text === false ? 0 : $status, "ms" => (int) round((hrtime(true) - $began) / 1e6), "try" => $n, "request_id" => $h["request-id"] ?? ""]); } catch (\Throwable) { /* a watcher never breaks a request */ }
       if ($text === false) $problem = Problem::own("no_connection");
       else {
         if ($status === 304 && $kept) return json_decode($kept[1], true);
@@ -167,5 +170,7 @@ function trusted(string $secret, string $header, string $body, ?int $now = null)
   if ($t === null || !preg_match('/\A[0-9]{1,15}\z/', $t) || abs(($now ?? time()) - (int) $t) > TOLERANCE_S) return false;
   $want = hash_hmac("sha256", (int) $t . ".$body", $secret); foreach ($signs as $v) if (hash_equals($want, $v)) return true; return false;
 }
+/** A signature as LynkOmni makes it, for your own tests: send your server a notice with this header. */
+function sign(string $secret, string $body, ?int $now = null): string { $t = $now ?? time(); return "t=$t,v1=" . hash_hmac("sha256", "$t.$body", $secret); }
 /** The notice itself, once its signature is right. */
 function notice(string $secret, string $header, string $body, ?int $now = null): array { if (!trusted($secret, $header, $body, $now)) throw Problem::own("bad_notice"); return json_decode($body, true, 512, JSON_THROW_ON_ERROR); }

@@ -9,7 +9,7 @@ module LynkOmni
   # <register>
   # Written by tools/sdk_kits.py from LynkOmni's registers: do not edit by hand.
   API_VERSION = "2026-12-23".freeze
-  KIT_VERSION = "1.0.0".freeze
+  KIT_VERSION = "1.1.0".freeze
   TRIES = 4
   FIRST_WAIT_MS = 500
   LONGEST_WAIT_MS = 8000
@@ -111,15 +111,18 @@ module LynkOmni
   class Client
     LOST = [SystemCallError, SocketError, IOError, Timeout::Error, OpenSSL::SSL::SSLError, Net::ProtocolError, Net::HTTPBadResponse].freeze
     attr_reader :base, :business, :version
-    def initialize(key: ENV["LYNKOMNI_KEY"], base: "https://api.lynkomni.com", business: "", version: API_VERSION, tries: TRIES, timeout_s: TIMEOUT_S, first_wait_ms: FIRST_WAIT_MS)
+    def initialize(key: ENV["LYNKOMNI_KEY"], base: "https://api.lynkomni.com", business: "", version: API_VERSION, tries: TRIES, timeout_s: TIMEOUT_S, first_wait_ms: FIRST_WAIT_MS, proxy: "", watch: nil)
       raise LynkOmni.own("no_key") if key.to_s.empty?
       @key, @base, @business, @version, @tries, @timeout_s, @first_wait_ms, @kept = key, base.sub(%r{/+\z}, ""), business, version, tries, timeout_s, first_wait_ms, {}
+      @proxy, @watch = proxy.to_s, watch; w = URI(@proxy) unless @proxy.empty?; @way = w ? [w.host, w.port, w.user && URI.decode_www_form_component(w.user), w.password && URI.decode_www_form_component(w.password)] : [:ENV]
       APIS.each do |api, records|
         a = Object.new; records.each { |n, ways| r = Records.new(self, api, n, ways); a.define_singleton_method(n.tr(".", "_")) { r } }
         define_singleton_method(api.tr("-", "_")) { a }
       end
     end
     def inspect = "#<LynkOmni::Client base=#{@base.inspect} business=#{@business.inspect}>"
+    # The same kit with something else for one call or one business: kit.with(timeout_s: 5).pos.sales.list. The first one stays as it was.
+    def with(**other) = Client.new(**{ key: @key, base: @base, business: @business, version: @version, tries: @tries, timeout_s: @timeout_s, first_wait_ms: @first_wait_ms, proxy: @proxy, watch: @watch }, **other)
     # One request, tried again when that is safe: a change always carries one repeat key, so it is never done twice.
     def request(method, path, query = {}, fields = nil, repeat_key = nil)
       LynkOmni.whole(fields) unless fields.nil?
@@ -130,10 +133,10 @@ module LynkOmni
       headers["If-None-Match"] = kept[0] if kept
       n = 0
       loop do
-        n += 1; told = nil
+        n += 1; told = nil; status = 0; id = ""; began = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         begin
-          r = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: @timeout_s, read_timeout: @timeout_s, max_retries: 0) { |h| h.send_request(method, uri.request_uri, fields.nil? ? nil : JSON.generate(fields), headers) }
-          status, text, told = r.code.to_i, r.body.to_s.dup.force_encoding("UTF-8"), r["Retry-After"]
+          r = Net::HTTP.start(uri.host, uri.port, *@way, use_ssl: uri.scheme == "https", open_timeout: @timeout_s, read_timeout: @timeout_s, max_retries: 0) { |h| h.send_request(method, uri.request_uri, fields.nil? ? nil : JSON.generate(fields), headers) }
+          id = r["Request-Id"].to_s; status, text, told = r.code.to_i, r.body.to_s.dup.force_encoding("UTF-8"), r["Retry-After"]
           return JSON.parse(kept[1]) if status == 304 && kept
           out = begin
             JSON.parse(text)
@@ -146,11 +149,17 @@ module LynkOmni
           e = out.is_a?(Hash) && out["error"].is_a?(Hash) ? out["error"] : {}
           problem = status < 300 ? LynkOmni.own("bad_answer") : Error.new(status, e["code"] || "refused", e["message"] || "The answer was #{status}.", e["fix"] || "", e["fields"] || [], e["request_id"] || r["Request-Id"].to_s)
         rescue *LOST then problem = LynkOmni.own("no_connection")
+        ensure tell({ method: method, path: path, status: status, ms: ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - began) * 1000).round, try: n, request_id: id })
         end
         again = !NEVER.include?(problem.code) && (problem.status == 0 || RETRY.include?(problem.status) || RETRY_CODES.include?(problem.code)); wait = told.to_s.match?(/\A[0-9]+\z/) ? told.to_i : nil
         raise problem if !again || n >= @tries || (wait && wait > TOLD_WAIT_S)
         sleep(wait || [LONGEST_WAIT_MS, @first_wait_ms * 2**(n - 1)].min * (0.5 + rand / 2) / 1000.0)
       end
+    end
+    # A watcher never breaks a request.
+    private def tell(what)
+      @watch&.call(what)
+    rescue StandardError then nil
     end
     # Changes made without a connection, kept in one file and sent later in their order, each only once.
     def outbox(file) = Outbox.new(self, file)
@@ -190,6 +199,8 @@ module LynkOmni
     return false unless t.match?(/\A[0-9]{1,15}\z/) && (now.to_i - t.to_i).abs <= TOLERANCE_S
     want = OpenSSL::HMAC.hexdigest("SHA256", secret, "#{t.to_i}.".b + body.b); parts.any? { |k, v| k == "v1" && v.bytesize == want.bytesize && OpenSSL.fixed_length_secure_compare(v, want) }
   end
+  # A signature as LynkOmni makes it, for your own tests: send your server a notice with this header.
+  def self.sign(secret, body, now = Time.now.to_i) = "t=#{now.to_i},v1=#{OpenSSL::HMAC.hexdigest("SHA256", secret, "#{now.to_i}.".b + body.b)}"
   # The notice itself, once its signature is right.
   def self.notice(secret, header, body, now = Time.now.to_i)
     raise own("bad_notice") unless trusted(secret, header, body, now)

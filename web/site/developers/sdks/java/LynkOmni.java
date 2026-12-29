@@ -23,7 +23,7 @@ public final class LynkOmni {
   // <register>
   // Written by tools/sdk_kits.py from LynkOmni's registers: do not edit by hand.
   public static final String API_VERSION = "2026-12-23";
-  public static final String KIT_VERSION = "1.0.0";
+  public static final String KIT_VERSION = "1.1.0";
   static final int TRIES = 4;
   static final int FIRST_WAIT_MS = 500;
   static final int LONGEST_WAIT_MS = 8000;
@@ -139,18 +139,26 @@ public final class LynkOmni {
   }
   /** What the kit needs, all optional: the key comes from LYNKOMNI_KEY when it is not given. */
   public static final class Options {
-    String key = System.getenv("LYNKOMNI_KEY"), base = "https://api.lynkomni.com", business = "", version = API_VERSION; int tries = TRIES; long timeoutMs = TIMEOUT_S * 1000L, firstWaitMs = FIRST_WAIT_MS;
+    String key = System.getenv("LYNKOMNI_KEY"), base = "https://api.lynkomni.com", business = "", version = API_VERSION; int tries = TRIES; long timeoutMs = TIMEOUT_S * 1000L, firstWaitMs = FIRST_WAIT_MS; java.net.URI proxy; Consumer<Tried> watch;
+    private Options copy() { var c = new Options(); c.key = key; c.base = base; c.business = business; c.version = version; c.tries = tries; c.timeoutMs = timeoutMs; c.firstWaitMs = firstWaitMs; c.proxy = proxy; c.watch = watch; return c; }
+    /** The address of a proxy, such as http://proxy.example.com:3128. Java itself sends a proxy's name and word for https only when it is started with -Djdk.http.auth.tunneling.disabledSchemes= */ public Options proxy(String v) { proxy = v == null || v.isEmpty() ? null : java.net.URI.create(v); return this; }
+    /** Told of every try; it never sees the key, and it never breaks a request. */ public Options watch(Consumer<Tried> v) { watch = v; return this; }
     public Options key(String v) { key = v; return this; } public Options base(String v) { base = v.replaceAll("/+$", ""); return this; } public Options business(String v) { business = v; return this; } public Options version(String v) { version = v; return this; }
     public Options tries(int v) { tries = v; return this; } public Options timeoutMs(long v) { timeoutMs = v; return this; } public Options firstWaitMs(long v) { firstWaitMs = v; return this; }
   }
+
+  /** One try of a request: status 0 means there was no connection. */
+  public record Tried(String method, String path, int status, long ms, int attempt, String requestId) {}
 
   private final Options o; private final HttpClient http;
   private final Map<String, String[]> kept = Collections.synchronizedMap(new LinkedHashMap<>() { @Override protected boolean removeEldestEntry(Map.Entry<String, String[]> e) { return size() > KEPT; } });
   public LynkOmni() { this(new Options()); }
   public LynkOmni(Options o) {
     if (o.key == null || o.key.isEmpty()) throw Problem.own("no_key"); this.o = o;
-    http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofMillis(o.timeoutMs)).followRedirects(HttpClient.Redirect.NEVER).build();
+    var h = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofMillis(o.timeoutMs)).followRedirects(HttpClient.Redirect.NEVER); if (o.proxy != null) h.proxy(java.net.ProxySelector.of(new java.net.InetSocketAddress(o.proxy.getHost(), o.proxy.getPort() < 0 ? 80 : o.proxy.getPort()))); http = h.build();
   }
+  /** The same kit with something else for one call or one business: kit.with((x) -> x.timeoutMs(5000)).pos.sales.list(). The first one stays as it was. */
+  public LynkOmni with(java.util.function.UnaryOperator<Options> other) { return new LynkOmni(other.apply(o.copy())); }
   @Override public String toString() { return "LynkOmni(" + o.base + ")"; }
 
   /** The records of one kind, with the ways the API allows. */
@@ -185,19 +193,20 @@ public final class LynkOmni {
   @SuppressWarnings("unchecked") public Map<String, Object> request(String method, String path, Map<String, ?> query, Map<String, ?> fields, String repeatKey) {
     var q = new TreeMap<String, Object>(); if (!o.business.isEmpty()) q.put("business", o.business); q.putAll(query == null ? Map.of() : query); q.values().removeIf(Objects::isNull);
     var at = new StringJoiner("&"); q.forEach((k, v) -> at.add(enc(k) + "=" + enc(String.valueOf(v)))); var url = o.base + path + (q.isEmpty() ? "" : "?" + at); var get = method.equals("GET"); var old = get ? kept.get(url) : null;
-    var b = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofMillis(o.timeoutMs)).header("Authorization", "Bearer " + o.key).header("LynkOmni-Version", o.version).header("User-Agent", "lynkomni-java/" + KIT_VERSION);
+    var b = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofMillis(o.timeoutMs)).header("Authorization", "Bearer " + o.key).header("LynkOmni-Version", o.version).header("User-Agent", "lynkomni-java/" + KIT_VERSION); if (o.proxy != null && o.proxy.getUserInfo() != null) b.header("Proxy-Authorization", "Basic " + Base64.getEncoder().encodeToString(o.proxy.getUserInfo().getBytes(StandardCharsets.UTF_8)));
     if (fields != null) b.header("Content-Type", "application/json"); if (!get) b.header("Idempotency-Key", repeatKey == null ? UUID.randomUUID().toString() : repeatKey); if (old != null) b.header("If-None-Match", old[0]);
     var req = b.method(method, fields == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(write(fields))).build();
     for (int n = 1; ; n++) {
-      Problem problem; String told = "";
+      Problem problem; String told = "", id = ""; int got = 0; long began = System.nanoTime();
       try {
-        var r = http.send(req, HttpResponse.BodyHandlers.ofString()); int status = r.statusCode(); told = r.headers().firstValue("Retry-After").orElse("");
+        var r = http.send(req, HttpResponse.BodyHandlers.ofString()); int status = r.statusCode(); got = status; id = r.headers().firstValue("Request-Id").orElse(""); told = r.headers().firstValue("Retry-After").orElse("");
         if (status == 304 && old != null) return (Map<String, Object>) parse(old[1]);
         Object v = null; try { v = parse(r.body()); } catch (IllegalArgumentException e) { /* said below */ }
         if (status < 300 && v instanceof Map) { var mark = r.headers().firstValue("ETag"); if (get && mark.isPresent()) { kept.remove(url); kept.put(url, new String[] {mark.get(), r.body()}); } return (Map<String, Object>) v; }
         var e = v instanceof Map<?, ?> m && m.get("error") instanceof Map<?, ?> x ? (Map<String, Object>) x : Map.<String, Object>of(); var f = new ArrayList<String>(); if (e.get("fields") instanceof List<?> l) l.forEach((x) -> f.add(String.valueOf(x)));
         problem = status < 300 ? Problem.own("bad_answer") : new Problem(status, String.valueOf(e.getOrDefault("code", "refused")), String.valueOf(e.getOrDefault("message", "The answer was " + status + ".")), String.valueOf(e.getOrDefault("fix", "")), f, String.valueOf(e.getOrDefault("request_id", r.headers().firstValue("Request-Id").orElse(""))));
       } catch (IOException e) { problem = Problem.own("no_connection"); } catch (InterruptedException e) { Thread.currentThread().interrupt(); throw Problem.own("no_connection"); }
+      finally { if (o.watch != null) try { o.watch.accept(new Tried(method, path, got, (System.nanoTime() - began) / 1_000_000, n, id)); } catch (RuntimeException e) { /* a watcher never breaks a request */ } }
       boolean again = !NEVER.contains(problem.code) && (problem.status == 0 || RETRY.contains(problem.status) || RETRY_CODES.contains(problem.code)); long wait = told.matches("[0-9]{1,9}") ? Long.parseLong(told) : -1;
       if (!again || n >= o.tries || wait > TOLD_WAIT_S) throw problem;
       try { Thread.sleep(wait >= 0 ? wait * 1000 : (long) (Math.min(LONGEST_WAIT_MS, o.firstWaitMs << (n - 1)) * (0.5 + ThreadLocalRandom.current().nextDouble() / 2))); } catch (InterruptedException e) { Thread.currentThread().interrupt(); throw problem; }
@@ -241,6 +250,10 @@ public final class LynkOmni {
       var mac = javax.crypto.Mac.getInstance("HmacSHA256"); mac.init(new javax.crypto.spec.SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256")); mac.update((Long.parseLong(t) + ".").getBytes(StandardCharsets.UTF_8)); var want = HexFormat.of().formatHex(mac.doFinal(body)).getBytes(StandardCharsets.UTF_8);
       for (var p : header.split(",")) if (p.startsWith("v1=") && MessageDigest.isEqual(p.substring(3).getBytes(StandardCharsets.UTF_8), want)) return true; return false;
     } catch (java.security.GeneralSecurityException e) { throw new IllegalStateException(e); }
+  }
+  /** A signature as LynkOmni makes it, for your own tests: send your server a notice with this header. */
+  public static String sign(String secret, byte[] body, long now) {
+    try { var mac = javax.crypto.Mac.getInstance("HmacSHA256"); mac.init(new javax.crypto.spec.SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256")); mac.update((now + ".").getBytes(StandardCharsets.UTF_8)); return "t=" + now + ",v1=" + HexFormat.of().formatHex(mac.doFinal(body)); } catch (java.security.GeneralSecurityException e) { throw new IllegalStateException(e); }
   }
   /** The notice itself, once its signature is right. */
   @SuppressWarnings("unchecked") public static Map<String, Object> notice(String secret, String header, byte[] body, long now) { if (!trusted(secret, header, body, now)) throw Problem.own("bad_notice"); return (Map<String, Object>) parse(new String(body, StandardCharsets.UTF_8)); }

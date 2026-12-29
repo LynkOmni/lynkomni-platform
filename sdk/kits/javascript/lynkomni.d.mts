@@ -238,12 +238,16 @@ export interface Apis {
   jobs: { jobs: { list(query?: Query): Promise<Page<Record<string, unknown>>>; each(query?: Query): AsyncGenerator<Record<string, unknown>>; get(id: string, query?: Query): Promise<Record<string, unknown>>; make(fields: Record<string, unknown>, options?: { repeatKey?: string }): Promise<Record<string, unknown>>; change(id: string, fields: Record<string, unknown>, options?: { repeatKey?: string }): Promise<Record<string, unknown>> }; applications: { list(query?: Query): Promise<Page<Record<string, unknown>>>; each(query?: Query): AsyncGenerator<Record<string, unknown>>; get(id: string, query?: Query): Promise<Record<string, unknown>> }; offers: { make(fields: Record<string, unknown>, options?: { repeatKey?: string }): Promise<Record<string, unknown>>; change(id: string, fields: Record<string, unknown>, options?: { repeatKey?: string }): Promise<Record<string, unknown>> } };
   devices: { devices: { list(query?: Query): Promise<Page<DevicesDevices>>; each(query?: Query): AsyncGenerator<DevicesDevices>; get(id: string, query?: Query): Promise<DevicesDevices> }; connections: { list(query?: Query): Promise<Page<DevicesConnections>>; each(query?: Query): AsyncGenerator<DevicesConnections>; get(id: string, query?: Query): Promise<DevicesConnections>; make(fields: DevicesConnectionsNew, options?: { repeatKey?: string }): Promise<DevicesConnections>; change(id: string, fields: DevicesConnectionsChange, options?: { repeatKey?: string }): Promise<DevicesConnections> } };
 }
-export interface Options { key?: string; base?: string; business?: string; version?: string; tries?: number; timeoutMs?: number; firstWaitMs?: number }
+export interface Options { key?: string; base?: string; business?: string; version?: string; tries?: number; timeoutMs?: number; firstWaitMs?: number; /** The address of a proxy, such as http://proxy.example.com:3128. */ proxy?: string; /** Told of every try; it never sees the key. */ watch?: ((tried: Tried) => void) | null }
+/** One try of a request: status 0 means there was no connection. */
+export interface Tried { method: string; path: string; status: number; ms: number; try: number; requestId: string }
 export class LynkOmniError extends Error { status: number; code: string; reason: string; fix: string; fields: string[]; requestId: string }
 export interface Waiting { method: string; path: string; fields: Record<string, unknown>; repeat: string; code?: string; why?: string }
 export interface Outbox { put(method: "POST" | "PATCH", path: string, fields: object): string; readonly waiting: Waiting[]; readonly refused: Waiting[]; send(): Promise<{ accepted: { repeat: string; answer: Record<string, unknown> }[]; waiting: number; refused: number }> }
 export interface LynkOmni extends Apis {}
-export class LynkOmni { constructor(options?: Options); request(method: string, path: string, options?: { query?: Query; fields?: object; repeatKey?: string }): Promise<Record<string, unknown>>; outbox(file: string): Outbox }
+export class LynkOmni { constructor(options?: Options); with(other: Options): LynkOmni; request(method: string, path: string, options?: { query?: Query; fields?: object; repeatKey?: string }): Promise<Record<string, unknown>>; outbox(file: string): Outbox }
 export const API_VERSION: string; export const KIT_VERSION: string;
 export function trusted(secret: string, header: string | null | undefined, body: string, now?: number): boolean;
+/** A signature as LynkOmni makes it, for your own tests. */
+export function sign(secret: string, body: string, now?: number): string;
 export function notice(secret: string, header: string | null | undefined, body: string, now?: number): { id: string; type: string; [more: string]: unknown };
