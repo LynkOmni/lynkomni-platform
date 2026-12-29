@@ -19,7 +19,7 @@ export async function rxRead(bytes: Uint8Array, read: RxReader | null): Promise<
   if (!read) return { ok: false, why: "none" }; if (bytes.length > RX_MOST) return { ok: false, why: "too_big" };
   try {
     const pic = await createImageBitmap(new Blob([bytes as unknown as ArrayBuffer])), [w, h] = rxSize(pic.width, pic.height), c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d", { willReadFrequently: true })!; x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(pic, 0, 0, w, h);
-    const r = await read(w, h, rxGrey(x.getImageData(0, 0, w, h).data)); return r.ok ? { ok: true, text: "", pages: 1, left_out: 0, photo: r.rows, picture: c.toDataURL("image/jpeg", 0.8) } : { ok: false, why: "unclear" };
+    const r = await read(w, h, rxGrey(x.getImageData(0, 0, w, h).data)); return r.ok ? { ok: true, text: "", pages: 1, left_out: 0, photo: r.rows, picture: { src: c.toDataURL("image/jpeg", 0.8), ratio: `${w} / ${h}` } } : { ok: false, why: "unclear" };
   } catch { return { ok: false, why: "broken" }; }
 }
 
@@ -28,5 +28,5 @@ export function rxSample(): { name: string; file: RfResult } {
   const lines = [["Kivu", "Paper"], ["No", "1047"], ["Paper", "20", "650", "13,000"], ["Ink", "15", "420", "6,300"], ["Pens", "8", "95", "760"]], at = [40, 200, 330, 470];
   const words = (miss: Record<string, [string, number]>): RpWord[] => lines.flatMap((l, r) => l.map((text, i) => { const [says, sure] = miss[text] ?? [text, 96]; return { text: says, sure, x: at[i]!, y: 40 + 60 * r, w: 16 * text.length, h: 26, line: String(r) }; }));
   const r = rpRead(words({ 1047: ["1047", 61] }), words({ 1047: ["1041", 58] })), svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340"><rect width="620" height="340" fill="#f4f1ea"/><g font-family="monospace" font-size="27" fill="#333" transform="rotate(-1 300 170)">${lines.flatMap((l, n) => l.map((x, i) => `<text x="${at[i]}" y="${62 + 60 * n}">${x}</text>`)).join("")}</g><path d="M246 104l20 26" stroke="#8a8478" stroke-width="7" opacity=".7"/></svg>`;
-  return { name: "Sample.jpg", file: r.ok ? { ok: true, text: "", pages: 1, left_out: 0, photo: r.rows, picture: `data:image/svg+xml,${encodeURIComponent(svg)}` } : { ok: false, why: "unclear" } };
+  return { name: "Sample.jpg", file: r.ok ? { ok: true, text: "", pages: 1, left_out: 0, photo: r.rows, picture: { src: `data:image/svg+xml,${encodeURIComponent(svg)}`, ratio: "620 / 340" } } : { ok: false, why: "unclear" } };
 }

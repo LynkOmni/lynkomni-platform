@@ -87,7 +87,7 @@
 .rn-where dt { font-weight: 600; overflow-wrap: anywhere; }
 .rn-where dd { margin: 0; overflow-wrap: anywhere; }
 .rn-chips button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--brand-ink); }
-.rn-photo { inline-size: min(100%, 420px); block-size: auto; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); }
+.rn-photo { inline-size: min(100%, 420px); overflow: hidden; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); }
 .rn-seen { display: flex; flex-direction: column; gap: 6px; }
 .rn-seen > p { margin: 0; overflow-wrap: anywhere; }
 .rn-seen mark { background: var(--status-warning-bg); color: var(--status-warning-text); border-radius: var(--radius-small); padding-inline: 4px; }

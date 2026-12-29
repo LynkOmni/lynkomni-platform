@@ -5,7 +5,7 @@ import { readXlsx, stUnzip, stXml } from "./statements.js";
 
 export type RfWhy = "kind" | "locked" | "scan" | "too_big" | "broken" | "unclear" | /** a photo, and no computer here that reads it */ "none";
 import type { RpPiece } from "./rianphoto.js";
-export type RfResult = { ok: true; text: string; pages: number; left_out: number; photo?: RpPiece[][]; /** The photo itself, small, to look at while checking; it never leaves the device. */ picture?: string; /** The text of each page, where the file has pages. */ by_page?: string[] } | { ok: false; why: RfWhy };
+export type RfResult = { ok: true; text: string; pages: number; left_out: number; photo?: RpPiece[][]; /** The photo itself, small, to look at while checking; it never leaves the device. */ picture?: { src: string; ratio: string }; /** The text of each page, where the file has pages. */ by_page?: string[] } | { ok: false; why: RfWhy };
 const RF_BYTES = 40_000_000, RF_PAGES = 500, RF_OPEN = 120_000_000;
 
 export async function rfRead(bytes: Uint8Array): Promise<RfResult> {

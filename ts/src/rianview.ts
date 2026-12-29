@@ -10,6 +10,7 @@ import type { RcKind, RcMeter, RcNow, RcPerson, RcPlan, RcRules } from "./rianch
 import { rhAgain, rhAsked, rhAsText, rhBranch, rhGoOn, rhNext, rhOwnWords, rhPart, rhEdits, rhHelperDelete, rhHelperSave, rhHelperUse, rhLookBack, rhPlanSave, rhPlansDue, rhProjectDelete, rhProjectPut, rhProjectSave, rhVote, rhVotes, rhWay, rhDeleteAll, rhDropFile, rhKeep, rhMark, rhMarkAll, rhDaysBeside, rhBeside, rhChange, rhDelete, rhDoubt, rhFile, rhFinish, rhHistory, rhNew, rhOtherDay, rhOtherName, rhOtherPaper, rhOtherPerson, rhPercentBeside, rhPrompt, rhRemembered, rhRename, rhSay, rhStop, rhToRemember, rhTurnInto, rhWhere, rhWrite, rhWriting } from "./rianchat.js";
 import type { RhAnswer, RhChat, RhHelper, RhPlan, RhProject, RhProjects, RhSource, RhStores, RhVote, RhWay } from "./rianchat.js";
 import { rzAsk, rzOwnDecide, rzOwnEntries, rzOwnPropose, rzTasksFor, rzTaskSave } from "./rianzap.js";
+import { pictureHtml } from "./placeholder.js";
 import { rsTopic } from "./riansafe.js";
 import { RIAN_MEANS } from "./rianmeans.generated.js"; import { RxmHarm, rxmLooks } from "./rianmeans.js"; import { rwTell } from "./riantrades.js";
 import { rpText, rpToCheck } from "./rianphoto.js";
@@ -78,7 +79,7 @@ const RN_ROLES = ["manager", "cashier", "stock_staff", "accountant"] as const, R
 const rnLine = (text: string, value: string): string => { const lines = text.split("\n"); return lines.find((l) => riNumbersIn(l).some((v) => riPlain(v) === value)) ?? lines[0]!; };
 
 /** The keys on a computer (ts/src/riandemo.ts presses them), each with the word of what it does. */
-export const RN_KEYS = [["Enter", "rn_send"], ["Ctrl + /", "rn_keys"], ["Ctrl + K", "rn_search"], ["Ctrl + Shift + O", "rn_new"], ["Ctrl + Shift + ;", "rn_copy"], ["Shift + Esc", "rn_text_hint"], ["\u2191", "rn_change"], ["Esc", "rn_stop"]] as const;
+export const RN_KEYS = [["Enter", "rn_send"], ["Ctrl + /", "rn_keys"], ["Ctrl + K", "rn_search"], ["Ctrl + Shift + O", "rn_new"], ["Ctrl + Shift + ;", "rn_copy"], ["Shift + Esc", "rn_text_hint"], ["\u2191", "rn_change"], ["\u2192", "rn_next"], ["Esc", "rn_stop"]] as const;
 
 /** An example for each field of a draft that takes words. */
 const RN_HINT: Readonly<Record<string, string>> = { customer: "rn_h_name", who: "rn_h_name", supplier: "rn_h_supplier", what: "rn_task_chase_late" };
@@ -241,7 +242,7 @@ export class RianView {
   }
   private photoHtml(): string {
     const p = this.photo!, t = this.h.t;
-    return `<section class="rn-card"><h3>${esc(t("rn_ph_title"))}</h3><p class="rn-dim">${esc(t("rn_ph_lead"))}</p>${p.file.picture ? `<img class="rn-photo" src="${esc(p.file.picture)}" alt="${esc(p.name)}">` : ""}${rpToCheck(p.rows).map(([r, i]) => `<div class="rn-seen"><p dir="auto">${p.rows[r]!.map((w, n) => n === i ? `<mark>${esc(w.text)}</mark>` : esc(w.why === "check" ? RIAN_PHOTO.unread : w.text)).join(" ")}</p>${this.field(`ph:${r}.${i}`, t("rn_ph_saw", { n: p.rows[r]![i]!.text }), "0", p.answers[`${r}.${i}`] ?? "", { mode: "decimal" })}</div>`).join("")}<div class="rn-row">${this.b("photouse", "rn_ph_use", { cls: "rn-go" })}${this.b("photono", "rn_back", { cls: "rn-plain" })}</div></section>`;
+    return `<section class="rn-card"><h3>${esc(t("rn_ph_title"))}</h3><p class="rn-dim">${esc(t("rn_ph_lead"))}</p>${p.file.picture ? `<div class="rn-photo">${pictureHtml(p.file.picture.src, p.name, p.file.picture.ratio)}</div>` : ""}${rpToCheck(p.rows).map(([r, i]) => `<div class="rn-seen"><p dir="auto">${p.rows[r]!.map((w, n) => n === i ? `<mark>${esc(w.text)}</mark>` : esc(w.why === "check" ? RIAN_PHOTO.unread : w.text)).join(" ")}</p>${this.field(`ph:${r}.${i}`, t("rn_ph_saw", { n: p.rows[r]![i]!.text }), "0", p.answers[`${r}.${i}`] ?? "", { mode: "decimal" })}</div>`).join("")}<div class="rn-row">${this.b("photouse", "rn_ph_use", { cls: "rn-go" })}${this.b("photono", "rn_back", { cls: "rn-plain" })}</div></section>`;
   }
 
   // ---- taps ----
