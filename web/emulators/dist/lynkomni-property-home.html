@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WAugHvfCRslpH+Jzi8BWgXTXRpnPC8i6I9trxuO6a1w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ESM/o0Mr7lObr/AV8Nj7+X70QFkfIbm5yIMHNH3MYZA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkProperty for Tenants and Owners on LynkMobile</title>
 <meta name="description" content="Interactive emulator of LynkProperty on a person's own phone: the agreement, rent, the deposit and repairs of a tenant, and what an owner's property brought in.">
@@ -13435,7 +13435,6 @@ function wireBrowserBar(doc, ways) {
 // ---- ts/src/rentkiosk.js
 
 
-
 const RKR = PROPERTY.kiosk;
 function rkDoorFor(H) {
     return { today: () => H.today(), mayOpen: (by) => H.can(by, RKR.open), holds: (person, lease) => { const l = H.lease(lease); return !!l && l.tenants.includes(person) && H.signedAll(l); },
@@ -13515,64 +13514,6 @@ class LiveRentKiosk {
     }
     busy() { return this.shows()?.state === "sent"; }
     end() { this.visit = null; }
-}
-class RentKioskView {
-    K;
-    now;
-    typed = "";
-    why = "";
-    constructor(K, now) {
-        this.K = K;
-        this.now = now;
-    }
-    clear() { this.typed = this.why = ""; this.K.end(); }
-    input(k, v) { if (k !== "rk:code")
-        return false; this.typed = v.slice(0, 20); return true; }
-    act(a, online) {
-        if (!a.startsWith("rk:"))
-            return false;
-        const k = a.slice(3);
-        if (k === "go") {
-            if (this.typed.trim()) {
-                const r = this.K.enter(this.typed);
-                this.typed = "";
-                this.why = r.ok ? "" : r.why ?? "code";
-            }
-        }
-        else if (k === "pay") {
-            const r = this.K.pay(online);
-            this.why = r.ok ? "" : r.why ?? "";
-        }
-        return true;
-    }
-    html(L) {
-        const { t, esc } = L, wrap = (s) => `<div class="th kg" data-wait-area data-shape="form">${s}</div>`, off = L.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
-        if (!this.K.who())
-            return wrap(noticeHtml(t, { level: "info", text: t("kg_closed"), how: t("kg_window") }));
-        const s = this.K.shows();
-        if (!s) {
-            const wait = this.K.waits(), say = wait ? noticeHtml(t, { level: "warning", text: t("kg_pause"), how: t("kg_pause_how", { time: L.time(this.now() + wait * 1000) }) }) : this.why ? noticeHtml(t, { level: "error", field: "rk-code", text: t("kg_bad"), how: t("kg_bad_how") }) : "";
-            return wrap(`<label class="fld" for="rk-code"><span>${esc(t("kg_code_today"))}</span><input id="rk-code" type="text" inputmode="numeric" autocomplete="off" dir="ltr" data-sensitive data-in="rk:code" aria-label="${esc(t("kg_code_today"))}" placeholder="0000 0000" value="${esc(this.typed)}"></label>${say}<button type="button" class="primary" data-act="rk:go">${esc(t("kg_go"))}</button><p class="note">${esc(t("kg_rent_where"))}</p>`);
-        }
-        const say = (icon, title, more) => `<div class="kg-say" role="status">${L.icon(icon)}<h3>${title}</h3>${more}</div>`;
-        if (s.state === "sent")
-            return wrap(say("ui-pay-card", esc(t("kg_rent_tap")), `<p>${esc(t("kg_rent_wait"))}</p>`));
-        if (s.state === "confirmed" && s.paid)
-            return wrap(say("ui-check", esc(t("kg_rent_paid", { amount: L.money(s.paid, s.currency) })), ""));
-        if (s.due <= 0)
-            return wrap(say("ui-check", esc(t("kg_rent_none")), ""));
-        return wrap(`<h3 dir="auto">${esc(s.place)}</h3><p>${esc(t("kg_rent_due"))}</p><p class="kg-sum"><bdi>${esc(L.money(s.due, s.currency))}</bdi></p>${s.state === "failed" ? noticeHtml(t, { level: "warning", text: t("kg_rent_failed"), how: t("fd_check_retry") }) : ""}${off}<button type="button" class="primary" data-act="rk:pay"${L.online ? "" : " disabled"}>${esc(t("kg_rent_pay"))}</button>`);
-    }
-    slip(L, day) { const s = this.K.shows(); return s?.state === "confirmed" && s.paid ? [L.t("kg_rent_paid", { amount: L.money(s.paid, s.currency) }), s.place, day] : null; }
-}
-function rkSample(now, pick, place, currency, unit) {
-    const pays = [];
-    const paid = () => pays.filter((p) => p.state === "confirmed").reduce((n, p) => n + p.amount, 0);
-    const door = { today: () => new Date(now()).toISOString().slice(0, 10), mayOpen: (by) => by === "mia", holds: () => true, due: () => 450 * unit - paid(), currency: () => currency, place: () => place, pay: (_p, _l, amount) => { pays.push({ id: `y${pays.length + 1}`, amount, state: "sent" }); return { ok: true, id: `y${pays.length}` }; }, state: (id) => pays.find((p) => p.id === id)?.state ?? null, waiting: () => pays.find((p) => p.state === "sent")?.id ?? null };
-    const K = new LiveRentKiosk(door, now, pick, String(pick(2 ** 31)));
-    K.open("mia");
-    return { K, pass: () => K.pass("leo", "l1").code, answer: (ok) => { const p = pays.find((x) => x.state === "sent"); if (p)
-            p.state = ok ? "confirmed" : "failed"; } };
 }
 
 // ---- web/emulators/property-home/app.js

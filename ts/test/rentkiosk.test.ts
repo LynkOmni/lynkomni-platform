@@ -2,8 +2,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LiveProperty } from "../src/propertylive.js";
-import { LiveRentKiosk, RentKioskView, rkDoorFor, rkSample } from "../src/rentkiosk.js";
-import type { RkLook } from "../src/rentkiosk.js";
+import { LiveRentKiosk, rkDoorFor } from "../src/rentkiosk.js";
+import { RentKioskView, rkSample } from "../src/rentkioskview.js";
+import type { RkLook } from "../src/rentkioskview.js";
 
 const pick = (n: number): number => Math.floor(Math.random() * n), L: RkLook = { t: (k, v = {}) => [k, ...Object.values(v)].join(" "), esc: (s) => s, icon: () => "", money: (n, c) => `${n} ${c}`, time: String, online: true };
 function setup(): { H: LiveProperty; K: LiveRentKiosk; lease: string; day: { v: string }; clock: { v: number } } {

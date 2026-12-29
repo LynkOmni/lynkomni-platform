@@ -52,7 +52,7 @@ import { skeletonHtml } from "../../../ts/src/placeholder.js";
 import { VisitEnd } from "../../../ts/src/visitend.js";
 import type { VeLook } from "../../../ts/src/visitend.js";
 import { watchNames } from "../../../ts/src/names.js";
-import type { RentKioskView, rkSample, RkLook } from "../../../ts/src/rentkiosk.js";
+import type { RentKioskView, rkSample, RkLook } from "../../../ts/src/rentkioskview.js";
 import type { VsLook } from "../../../ts/src/votestationview.js";
 import type { VtLook } from "../../../ts/src/voteview.js";
 import type { VoteBooth } from "../../../ts/src/votebooth.js";
