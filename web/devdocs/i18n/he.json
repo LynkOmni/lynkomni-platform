@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "כל הדפים בקובץ אחד, לכלי בינה מלאכותית",
   "dc_answer": "תשובה",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "במחשב שלכם, כלי ה-AI מפעיל את הפקודה הזאת בעצמו.",
   "dc_c_batch_rule": "בקשה אחת בכל שורה. קודם נבדק כל הקובץ, ושום דבר לא נשלח כל עוד יש שורה שגויה.",
   "dc_c_changes": "מבצעת שינויים",
+  "dc_c_code": "קוד",
   "dc_c_code_language": "שפת קוד",
   "dc_c_copied": "הועתק",
   "dc_c_copy": "העתקה",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Alle sidene i én fil, for KI-verktøy",
   "dc_answer": "Svar",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "På din egen datamaskin starter KI-verktøyet denne kommandoen selv.",
   "dc_c_batch_rule": "Én forespørsel per linje. Hele filen sjekkes først, og ingenting sendes så lenge en linje er feil.",
   "dc_c_changes": "Gjør endringer",
+  "dc_c_code": "Kode",
   "dc_c_code_language": "Kodespråk",
   "dc_c_copied": "Kopiert",
   "dc_c_copy": "Kopier",

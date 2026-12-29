@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "5de151bcb1c3c3646e6e8e7d37bcf431fefd21c70c670012539dd96fb304de7e",
+ "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
  "texts": {
   "wy_activity_title": "Activité de sécurité",
   "wy_add_contact": "Ajouter une personne",
@@ -380,6 +380,7 @@
   "wy_su_act_recovery_contacts_change": "changer vos contacts de récupération",
   "wy_su_act_remove_passkey": "retirer une clé d'accès",
   "wy_su_act_remove_security_key": "retirer une clé de sécurité",
+  "wy_su_act_service_switch": "activer ou désactiver un service",
   "wy_su_act_sign_out_everywhere": "tout verrouiller et vous déconnecter partout",
   "wy_su_act_staff_role_change": "changer le rôle d'un membre de l'équipe",
   "wy_su_act_storefront_delete": "supprimer votre vitrine",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5de151bcb1c3c3646e6e8e7d37bcf431fefd21c70c670012539dd96fb304de7e",
+ "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
  "texts": {
   "wy_activity_title": "安全動態",
   "wy_add_contact": "新增聯絡人",
@@ -380,6 +380,7 @@
   "wy_su_act_recovery_contacts_change": "變更你的復原聯絡人",
   "wy_su_act_remove_passkey": "移除密碼金鑰",
   "wy_su_act_remove_security_key": "移除安全金鑰",
+  "wy_su_act_service_switch": "開啟或關閉服務",
   "wy_su_act_sign_out_everywhere": "鎖定一切並在所有地方登出",
   "wy_su_act_staff_role_change": "變更團隊成員的角色",
   "wy_su_act_storefront_delete": "刪除你的店面",

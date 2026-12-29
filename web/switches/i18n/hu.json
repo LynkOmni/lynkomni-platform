@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Újranyitás",
   "sw_agree": "Elfogadás",
@@ -42,6 +42,8 @@
   "sw_p_on": "Be",
   "sw_parts": "Kapcsolódó szolgáltatások, amelyek egy része kiesik: {n}. Bekapcsolva maradnak.",
   "sw_prepared": "Előkészítve. Egy második személynek jóvá kell hagynia.",
+  "sw_r_pay": "Függőben lévő fizetések: {n}",
+  "sw_r_way": "Úton lévő kiszállítások: {n}",
   "sw_ready": "Újra működik",
   "sw_role": "A szerepköre ezt nem engedi. Kérdezze a tulajdonost.",
   "sw_say_why": "Előbb mondja meg, miért.",
