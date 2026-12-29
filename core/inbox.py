@@ -6,6 +6,7 @@ event. Routing never reads a customer's value."""
 import glob, json, os, re
 
 from core import bizcal
+from core import chat_desk as D
 from core.chat import mask
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -138,7 +139,7 @@ class Inbox:
         i = s._id("m"); s._keep({"id": i, "conv": conv, "kind": "public", "author": ASSISTANT, "from_customer": False, "text": text, "at": at, "channel": c["channel"], "answers": [], "answered_by": None})
         c["last"] = max(c["last"], at); s._mark(c, at, "reminded", ASSISTANT); return {"ok": True, "id": i}
     def customer_view(s, conv): return [m for m in s.of(conv) if m["kind"] == "public"]
-    def first_answer(s, conv): return next((m["at"] for m in s.of(conv) if m["kind"] == "public" and not m["from_customer"] and m["author"] != ASSISTANT), None)
+    def first_answer(s, conv): return next((m["at"] for m in s.of(conv) if m["kind"] == "public" and not m["from_customer"] and m["author"] != ASSISTANT and not m.get("removed")), None)
     def set_state(s, conv, state, by, at):
         c = s.convs.get(conv)
         if not c: return no("conversation")
@@ -151,6 +152,62 @@ class Inbox:
         c["state"] = state; c["log"].append({"state": state, "at": at}); s._mark(c, at, state, by)
         if state == "solved": c["solved_at"] = at
         if c["offered"] and state not in OPEN: s._give(c, c["assignee"])
+    def _step(s, conv, by, live=True):
+        c = s.convs.get(conv); a = s.agents.get(by)
+        return no("conversation") if not c else no("observer") if a and (a["role"] == "observer" or a["gone"]) else no("closed") if live and c["state"] in ("solved", "closed") else None
+    def give_to(s, conv, person, by, at):
+        """A person takes a chat, or gives it to a colleague by name. An offer to someone else ends with it."""
+        why = s._step(conv, by); a = s.agents.get(person)
+        if why: return why
+        if not a or a["role"] == "observer" or a["gone"]: return no("agent")
+        c = s.convs[conv]
+        if c["assignee"] == person: return {"ok": True}
+        s.assign(conv, person, at); s._mark(c, at, "given", by); s._active(by, at); return {"ok": True}
+    def set_priority(s, conv, priority, by, at):
+        why = s._step(conv, by)
+        if why: return why
+        if priority not in CC["priorities"]: return no("priority")
+        c = s.convs[conv]
+        if c["priority"] != priority: c["priority"] = priority; s._mark(c, at, f"priority_{priority}", by)
+        return {"ok": True}
+    def add_label(s, conv, text, by):
+        why = s._step(conv, by, False)
+        if why: return why
+        c = s.convs[conv]; bad = D.label_why(text, c["tags"]); t = D.label(text)
+        if bad: return no(bad)
+        if t.casefold() not in [x.casefold() for x in c["tags"]]: c["tags"].append(t)
+        return {"ok": True}
+    def drop_label(s, conv, text, by):
+        why = s._step(conv, by, False)
+        if why: return why
+        c = s.convs[conv]; c["tags"] = [t for t in c["tags"] if t != text]; return {"ok": True}
+    def _said(s, m, person):
+        """What the rule asks of a message: the customer's own word after an answer counts as having answered it."""
+        ms = s.of(m["conv"]); after = ms[ms.index(m) + 1:]
+        return {"mine": m["author"] == person != ASSISTANT and not m["from_customer"], "words": m["kind"] in IN["message_kinds"], "at": m["at"], "removed": bool(m.get("removed")), "answered": m["kind"] == "public" and any(x["from_customer"] for x in after)}
+    def correct(s, conv, msg, person, text, at):
+        why = s._step(conv, person, False); m = s.by_msg.get(msg)
+        if why: return why
+        if not m or m["conv"] != conv: return no("conversation")
+        bad = D.fix_why(s._said(m, person), text, at) or ("placeholder" if LEFT.search(text) else "")
+        if bad: return no(bad)
+        safe, found = s._hide(s.convs[conv], text)
+        if safe != m["text"]: m["text"] = safe; m["edited"] = at
+        return {"ok": True, "id": msg, **({"masked": found} if found else {})}
+    def take_back(s, conv, msg, person, at):
+        """The words go for both sides; what it answered waits again, unless a later answer of a person stands."""
+        why = s._step(conv, person, False); m = s.by_msg.get(msg)
+        if why: return why
+        if not m or m["conv"] != conv: return no("conversation")
+        bad = D.back_why(s._said(m, person), at)
+        if bad: return no(bad)
+        ms = s.of(conv); m["text"] = ""; m["removed"] = at; m.pop("edited", None)
+        nxt = next((x for x in ms[ms.index(m) + 1:] if x["kind"] == "public" and not x["from_customer"] and x["author"] != ASSISTANT and not x.get("removed")), None)
+        for i in m["answers"]: s.by_msg[i]["answered_by"] = nxt["id"] if nxt else None
+        if nxt: nxt["answers"] = [*m["answers"], *nxt["answers"]]
+        waits = bool(m["answers"]) and not nxt; m["answers"] = []; c = s.convs[conv]
+        if waits and c["state"] in ("pending", "solved"): s._move(c, "open", at, person)
+        return {"ok": True, "id": msg, **({"waits": True} if waits else {})}
     def tag(s, conv, tags):
         c = s.convs.get(conv)
         if not c: return no("conversation")
@@ -325,7 +382,7 @@ class Inbox:
         ends = [x["at"] for x in c["log"][1:]] + [FAR]
         return sum(bizcal.minutes(s.cal(c["calendar"]), max(a, x["at"]), min(b, e)) for x, e in zip(c["log"], ends) if x["state"] in CC["metrics"][metric])
     def spans(s, c, metric):
-        ms = [m for m in s.of(c["id"]) if m["kind"] == "public" and m["author"] != ASSISTANT]; answers = [m for m in ms if not m["from_customer"]]; first = answers[0] if answers else None
+        ms = [m for m in s.of(c["id"]) if m["kind"] == "public" and m["author"] != ASSISTANT and not m.get("removed")]; answers = [m for m in ms if not m["from_customer"]]; first = answers[0] if answers else None
         done = c["solved_at"] if c["state"] in ("solved", "closed") else None
         if metric == "first_reply": return [] if not first and done is not None else [(c["opened"], first["at"] if first else None)]
         if metric == "resolution": return [(c["opened"], done)]

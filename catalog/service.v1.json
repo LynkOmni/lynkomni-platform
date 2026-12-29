@@ -243,7 +243,8 @@
    "in_app",
    "phone"
   ],
-  "offer_minutes": 1,
+"offer_minutes": 1,
+  "desk": {"labels_max": 10, "label_chars": 30, "rule": "A person corrects or takes back only their own message, inside the edit window of catalog/chat.v1.json. It is never corrected once the other side has answered it, both sides see that it changed, and the first words are not kept. An answer taken back leaves the customer's message waiting again, unless a later answer stands. A chat has at most 10 labels."},
   "inactive_minutes": 10,
   "skills_timeout_minutes": 5,
   "assignment": [

@@ -13,9 +13,9 @@ const OPS: Record<string, (b: any, a: any[]) => unknown> = {
   open: (b, [ch, cu, o, l, s, at, priority, tags, group, calendar]) => b.open(ch, cu, o, l, s, at, { priority, tags, group, calendar }),
   from_customer: (b, [c, t, at, ch, ref]) => b.fromCustomer(c, t, at, ch ?? undefined, ref ?? undefined), write: (b, a) => b.write(...a.slice(0, 6), a[6] ?? undefined), use_saved: (b, a) => b.useSaved(...a.slice(0, 6), a[6] ?? undefined),
   set_status: (b, a) => b.setStatus(...a), set_state: (b, a) => b.setState(...a), to_people: (b, a) => b.toPeople(...a), tick: (b, a) => b.tick(...a), accept: (b, a) => b.accept(...a), decline: (b, a) => b.decline(...a),
-  transfer: (b, a) => b.transfer(...a), to_lead: (b, a) => b.toLead(...a), assist: (b, a) => b.assist(...a), assign: (b, a) => b.assign(...a), leave: (b, a) => b.leave(...a), tag: (b, a) => b.tag(...a), remind: (b, a) => b.remind(...a),
+  transfer: (b, a) => b.transfer(...a), to_lead: (b, a) => b.toLead(...a), assist: (b, a) => b.assist(...a), assign: (b, a) => b.assign(...a), leave: (b, a) => b.leave(...a), tag: (b, a) => b.tag(...a), give_to: (b, a) => b.giveTo(...a), set_priority: (b, a) => b.setPriority(...a), add_label: (b, a) => b.addLabel(...a), drop_label: (b, a) => b.dropLabel(...a), correct: (b, a) => b.correct(...a), take_back: (b, a) => b.takeBack(...a), remind: (b, a) => b.remind(...a),
   picture: (b: LiveInbox, [now]) => ({ convs: b.convs.map((c) => [c.id, c.state, c.assignee, c.offered?.to ?? null, c.waitingSince, c.priority, c.history.length]), waiting: b.waiting(now).map((c) => c.id), nobody: b.nobody(now),
-    board: (({ queues, ...x }) => ({ ...x, queues: queues.map(({ atRisk, ...q }) => ({ ...q, at_risk: atRisk })) }))(b.board(now)), report: b.report(now),
+    board: (({ queues, ...x }) => ({ ...x, queues: queues.map(({ atRisk, ...q }) => ({ ...q, at_risk: atRisk })) }))(b.board(now)), report: b.report(now), words: b.messages.map((m) => [m.id, m.text, m.answeredBy, m.edited ?? null, m.removed ?? null]).slice(-40),
     sla: b.convs.flatMap((c) => CC_METRICS.flatMap((m) => b.slaAll(c.id, m, now).map((t) => [c.id, m, t.elapsed, t.state, t.due]))) }),
 };
 V.stories.forEach((s, n) => test(`contact centre story ${n + 1}: ${s.length} steps, the same on the device and in the cloud`, () => {

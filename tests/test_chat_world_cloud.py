@@ -277,5 +277,19 @@ class KnownProblem(unittest.TestCase):
         self.assertEqual(w.known("shop", "ama")[0]["told"], 2); self.assertEqual(w.known_fixed("shop", "lea", "lead", i, 110), {"ok": True, "told": 1, "left": [x]}); self.assertEqual(w.known_fixed("shop", "lea", "lead", i, 111)["why"], "state")
 
 
+class Change(unittest.TestCase):
+    def test_a_message_is_corrected_or_taken_back_by_its_writer_for_a_short_time_and_the_first_words_go(self):
+        w = Platform().chat_world; w.staff("shop", "ama", True, 0); link = w.add_link("shop", "window", "Window")["id"]; g = w.scan("shop", link, "phone-1", "en", 100)["guest"]; conv = w.guest_write(g, "1", "Two loafs", 100)["conv"]; key = f"{g}|1"
+        self.assertTrue(w.change("shop", conv, key, g, "Two loaves, card 4111 1111 1111 1111", 105)["ok"]); m = w.read("shop", conv)[0]; self.assertEqual(m["edited"], 105); self.assertNotIn("4111 1111", m["text"]); self.assertEqual(w.p.vault.db.execute("select count(*) from pii_vault where value like '%loafs%'").fetchone()[0], 0)
+        w.answer("shop", conv, "a1", "ama", "Ready at 5", 110, anyway=True); self.assertEqual(w.change("shop", conv, key, g, "Three", 111)["why"], "answered"); self.assertEqual(w.change("shop", conv, "a1", g, "No", 111)["why"], "not_yours")
+        self.assertEqual(w.change("shop", conv, "a1", "ama", None, 112), {"ok": True, "waits": True}); m = w.read("shop", conv); self.assertEqual((m[1]["text"], m[1]["removed"], m[0]["answered"]), ("", 112, False))
+        w.answer("shop", conv, "a2", "ama", "Ready at 6", 113, anyway=True); w.answer("shop", conv, "a3", "ama", "At 7, sorry", 114, anyway=True); self.assertEqual(w.change("shop", conv, "a2", "ama", None, 115), {"ok": True}); self.assertTrue(w.read("shop", conv)[0]["answered"])
+        self.assertEqual(w.change("shop", conv, "a3", "ama", "At 8", 200)["why"], "too_late"); w.staff("shop", "ama", False, 201); self.assertEqual(w.change("shop", conv, "a3", "ama", None, 116)["why"], "not_yours")
+
+    def test_a_correction_with_hurtful_words_is_still_reminded(self):
+        w = Platform().chat_world; link = w.add_link("shop", "window", "Window")["id"]; g = w.scan("shop", link, "phone-1", "en", 100)["guest"]; conv = w.guest_write(g, "1", "Hello", 100)["conv"]
+        self.assertTrue(w.change("shop", conv, f"{g}|1", g, "You idiot", 101)["told"])
+
+
 if __name__ == "__main__":
     unittest.main()

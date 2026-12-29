@@ -12,6 +12,7 @@ import re
 import secrets
 import time
 
+from core import chat_desk as D
 from core import chat_jobs as J
 from core import chat_cover as V
 from core import chat_figures as F
@@ -53,7 +54,7 @@ class ChatWorld:
         create table if not exists cw_link(business text, link text, place text, name text, is_on int default 1, uses int default 0, primary key(business, link));
         create table if not exists cw_guest(guest text primary key, business text, link text, device text, lang text, conv text, contact text, last int);
         create table if not exists cw_write(guest text, at int);
-        create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, unique(business, ref));
+        create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, edited int, removed int, unique(business, ref));
         create table if not exists cw_held(business text, ref text, conv text, by_whom text, words text, why text, primary key(business, ref));
         create table if not exists cw_use(business text, month text, used int default 0, extra int default 0, charged int default 0, told text default '[]', primary key(business, month));
         create table if not exists cw_agree(id text primary key, state text, a text, words text, business text, conv text);
@@ -206,8 +207,8 @@ class ChatWorld:
         return s.answer(business, h[0], ref, person, text, at, anyway=True) if send else {"ok": True}
 
     def read(s, business, conv):
-        return [{"ref": r, "customer": bool(c), "text": s.p.vault.get(w) or "", "at": t, "answered": bool(a)} for r, c, w, t, a in
-                s.db.execute("select ref, customer, words, at, answered from cw_msg where business=? and conv=? order by n", (business, conv))]
+        return [{"ref": r, "customer": bool(c), "text": s.p.vault.get(w) or "", "at": t, "answered": bool(a), **({"edited": e} if e else {}), **({"removed": x} if x else {})} for r, c, w, t, a, e, x in
+                s.db.execute("select ref, customer, words, at, answered, edited, removed from cw_msg where business=? and conv=? order by n", (business, conv))]
 
     def read_in(s, business, conv, lang, team_lang, own_words=()):
         """Both sides write in their own language (improvement 27): each message in the reader's language, with the original beside it.
@@ -236,6 +237,28 @@ class ChatWorld:
                 for n, w in enumerate(keep): text = text.replace("{lynkown%d}" % n, w["to"].get(lang, w["word"]))
                 rows[i].update(text=text, translated=True)
         return rows
+
+    def change(s, business, conv, ref, by, text, at):
+        """Who wrote a message corrects it, or takes it back with text None (core/chat_desk.py). Both sides see that it changed; the first words go."""
+        ms = s.db.execute("select ref, by_whom, customer, words, at, removed from cw_msg where business=? and conv=? order by n", (business, conv)).fetchall(); i = next((n for n, m in enumerate(ms) if m[0] == ref), None)
+        if i is None: return {"ok": False, "why": "conversation"}
+        _, who, customer, words, when, gone = ms[i]; later = ms[i + 1:]
+        m = {"mine": who == by != ASSISTANT and (bool(customer) or s.is_staff(business, by)), "words": True, "at": when, "removed": bool(gone), "answered": any(bool(x[2]) != bool(customer) and x[1] != ASSISTANT and not x[5] for x in later)}
+        why = D.back_why(m, at) if text is None else D.fix_why(m, text, at)
+        if why: return {"ok": False, "why": why}
+        safe = "" if text is None else mask(text.strip(), WORDS["en"])["text"]
+        if text is not None and customer and (wait := V.may_write(s._manner(business, by), at, safe)): return {"ok": False, "why": wait}
+        s.p.vault.replace(words, safe); out = {"ok": True}
+        with s.db:
+            if text is not None: s.db.execute("update cw_msg set edited=? where business=? and ref=?", (at, business, ref))
+        if text is not None: told = s._heard(business, conv, by, ref, safe, at) if customer else None; return {**out, **({"told": told} if told else {})}   # hurtful words are hurtful in a correction too
+        with s.db:
+            s.db.execute("update cw_msg set removed=?, edited=null where business=? and ref=?", (at, business, ref))
+            if not customer:                                        # what it answered waits again, unless a later answer of a person stands
+                nxt = next((x[0] for x in later if not x[2] and x[1] != ASSISTANT and not x[5]), None); n = s.db.execute("update cw_msg set answered=? where business=? and answered=?", (nxt, business, ref)).rowcount
+                if n and nxt is None: out["waits"] = True
+            s.db.execute("delete from cw_pin where business=? and ref=?", (business, ref))
+        return out
 
     def forget(s, business, conv):
         """A person asked for the chat to be deleted: the words go for good, the counts stay."""
@@ -302,7 +325,7 @@ class ChatWorld:
     def _came(s, business, frm, to, promised, offset, open_minutes=lambda a, b: b - a):
         rows = []
         for conv, at, who in s.db.execute("select conv, min(at), by_whom from cw_msg where business=? and customer=1 group by conv having min(at)>=? and min(at)<?", (business, frm, to)).fetchall():
-            got = s._one("select min(at) from cw_msg where business=? and conv=? and customer=0 and by_whom<>? and at>=?", business, conv, ASSISTANT, at)[0]
+            got = s._one("select min(at) from cw_msg where business=? and conv=? and customer=0 and removed is null and by_whom<>? and at>=?", business, conv, ASSISTANT, at)[0]
             lang = s._one("select lang from cw_guest where business=? and conv=?", business, conv)
             rows.append({"person": who, "at": at + offset, "channel": "chat", "lang": (lang and lang[0]) or "", "waited": open_minutes(at, got if got is not None else max(at, to)), "promised": promised, "answered": got is not None})
         desk = s._one("select id from cw_job where kind='phone' and business=?", business)

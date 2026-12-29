@@ -1505,6 +1505,37 @@
      "lynkomni": "Answers written without internet go in once each, in order, a second answer is held for its writer, and they stay on the device through a restart, sealed with a key the device never gives out (page cht_offline, CHT-22)",
      "built": true,
      "where": "ts/src/chatreach.ts OfflineDesk, ts/src/storageseal.ts keepSealed"
+    },
+    {
+     "id": "everyday_steps",
+     "leader": "Give a chat to a person, urgency, labels, one step for several chats, lists and their order, a large answer box; corrected and taken-back messages (WhatsApp Business)",
+     "lynkomni": "The same on the team inbox; an answer taken back leaves the customer's message waiting again; a message is never corrected once the other side has answered it; the customer corrects and takes back too",
+     "built": true,
+     "where": "ts/src/chatdesk.ts, core/chat_desk.py, inboxlive.ts giveTo, correct, takeBack; ts/src/ccview.ts; services/contact_centre.py desk; services/chat_world.py change"
+    },
+    {
+     "id": "files_and_order",
+     "leader": "Photos and files in an answer, small pictures, answer to one message, join two chats, own lists, save one chat, remove a sensitive part; for the customer search, marks, archive, lock, end, copy and rating",
+     "lynkomni": "Still to build, piece 3 of claude/lynkomni-options-lynkchat.md",
+     "built": false,
+     "build_in": "14",
+     "where": "claude/lynkomni-options-lynkchat.md"
+    },
+    {
+     "id": "writing_and_rules",
+     "leader": "Text styles, saved replies by /, naming a colleague, keys, own states, own opening days, the customer's time, starting a chat, rules",
+     "lynkomni": "Still to build, piece 4",
+     "built": false,
+     "build_in": "14",
+     "where": "claude/lynkomni-options-lynkchat.md"
+    },
+    {
+     "id": "chat_button",
+     "leader": "The website button's picture, side and words, asking the name first, writing first, sending a message on",
+     "lynkomni": "Still to build, piece 5",
+     "built": false,
+     "build_in": "14",
+     "where": "claude/lynkomni-options-lynkchat.md"
     }
    ],
    "tasks_target": 70,

@@ -127,5 +127,11 @@
  "ch_rude_send": "Send anyway",
  "ch_rude_mistake": "This was a mistake",
  "ch_rude_asked": "A person of the team will look at it.",
- "ch_rude_not": "Not hurtful"
+ "ch_rude_not": "Not hurtful",
+ "ch_fix": "Correct",
+ "ch_fix_send": "Send the correction",
+ "ch_fix_late": "This works only for {n} minutes after sending.",
+ "ch_fix_answered": "The other side has already answered. Please write a new message.",
+ "ch_take_back": "Take it back",
+ "ch_removed": "Message removed"
 }

@@ -13,10 +13,13 @@ import { ALWAYS, bizAdd, bizMinutes } from "./bizcal.js";
 import type { BizCalendar } from "./bizcal.js";
 import { CHAT } from "./chat.generated.js";
 import { mask } from "./chat.js";
+import { dkBackWhy, dkFixWhy, dkLabel, dkLabelWhy } from "./chatdesk.js";
+import type { DkMsg } from "./chatdesk.js";
 
 const IN = SERVICE.inbox;
 const IN_CODE_WORDS = SERVICE.code_words as Record<string, readonly string[]>;
 const CC = SERVICE.contact_centre;
+const IN_DESK = { ...CC.desk, fix_minutes: CHAT.edit.window_minutes };
 export type InChannel = (typeof SERVICE.channels)[number];
 export type InKind = (typeof IN.message_kinds)[number];
 export type CcStatus = (typeof CC.statuses)[number];
@@ -26,8 +29,8 @@ export type CcMetric = keyof typeof CC.metrics;
 export type CcRole = (typeof CC.agent_roles)[number];
 export type CcMode = (typeof CC.assignment)[number];
 export const CC_METRICS = Object.keys(CC.metrics) as CcMetric[];
-export interface InRes { ok: boolean; why?: string; id?: string; held?: boolean; answered?: number; /** This answer came before: nothing was added. */ again?: boolean; /** Customer messages that came after the writer looked and still wait. */ newer?: number; /** Card numbers or codes that were hidden. */ masked?: string[]; /** The conversation the message joined, when the old one was closed. */ conv?: string }
-export interface InMessage { id: string; conv: string; kind: InKind; author: string; fromCustomer: boolean; text: string; at: number; channel: InChannel; answers: string[]; answeredBy: string | null; /** The channel's own number for the message: a second delivery is the same message. */ ref?: string }
+export interface InRes { ok: boolean; why?: string; id?: string; held?: boolean; answered?: number; /** This answer came before: nothing was added. */ again?: boolean; /** Customer messages that came after the writer looked and still wait. */ newer?: number; /** Card numbers or codes that were hidden. */ masked?: string[]; /** The customer waits for an answer again. */ waits?: boolean; /** The conversation the message joined, when the old one was closed. */ conv?: string }
+export interface InMessage { id: string; conv: string; kind: InKind; author: string; fromCustomer: boolean; text: string; at: number; channel: InChannel; answers: string[]; answeredBy: string | null; /** The channel's own number for the message: a second delivery is the same message. */ ref?: string; /** When its writer corrected it, or took it back. */ edited?: number; removed?: number }
 export interface Conversation {
   id: string; seq: number; channel: InChannel; customer: string; org: string; lang: string; assignee: string | null; subject: string; opened: number; last: number;
   state: CcState; priority: CcPriority; tags: string[]; group: string | null; calendar: string; offered: { to: string; at: number } | null; declined: string[];
@@ -223,7 +226,7 @@ export class LiveInbox {
   /** What the customer sees on any channel or the portal: never a note. */
   customerView(conv: string): InMessage[] { return this.of(conv).filter((m) => m.kind === "public"); }
   /** The first public answer from the organisation, if any. */
-  firstAnswer(conv: string): number | null { const m = this.of(conv).find((x) => x.kind === "public" && !x.fromCustomer && x.author !== IN_ASSISTANT); return m ? m.at : null; }
+  firstAnswer(conv: string): number | null { const m = this.of(conv).find((x) => x.kind === "public" && !x.fromCustomer && x.author !== IN_ASSISTANT && !x.removed); return m ? m.at : null; }
 
   /** Moves a conversation between its states; pending (waiting on the customer) and solved stop every clock. */
   setState(conv: string, state: CcState, by: string, at: number): InRes {
@@ -239,6 +242,52 @@ export class LiveInbox {
     c.state = state; c.log.push({ state, at }); c.history.push({ at, what: state, by });
     if (state === "solved") c.solvedAt = at;
     if (c.offered && !OPEN_STATES.includes(state)) this.give(c, c.assignee);   // an offer ends with the conversation
+  }
+  private step(conv: string, by: string, live = true): InRes | null {
+    const c = this.conv(conv), a = this.agent(by);
+    return !c ? { ok: false, why: "conversation" } : a && (a.role === "observer" || a.gone) ? { ok: false, why: "observer" } : live && (c.state === "solved" || c.state === "closed") ? { ok: false, why: "closed" } : null;
+  }
+  /** A person takes a chat, or gives it to a colleague by name. An offer to someone else ends with it. */
+  giveTo(conv: string, person: string, by: string, at: number): InRes {
+    const why = this.step(conv, by), a = this.agent(person); if (why) return why;
+    if (!a || a.role === "observer" || a.gone) return { ok: false, why: "agent" };
+    const c = this.conv(conv)!; if (c.assignee === person) return { ok: true };
+    this.assign(conv, person, at); c.history.push({ at, what: "given", by }); this.active(by, at); return { ok: true };
+  }
+  setPriority(conv: string, priority: CcPriority, by: string, at: number): InRes {
+    const why = this.step(conv, by); if (why) return why;
+    if (!(CC.priorities as readonly string[]).includes(priority)) return { ok: false, why: "priority" };
+    const c = this.conv(conv)!; if (c.priority !== priority) { c.priority = priority; c.history.push({ at, what: `priority_${priority}`, by }); }
+    return { ok: true };
+  }
+  addLabel(conv: string, text: string, by: string): InRes {
+    const why = this.step(conv, by, false); if (why) return why;
+    const c = this.conv(conv)!, bad = dkLabelWhy(text, c.tags, IN_DESK), t = dkLabel(text); if (bad) return { ok: false, why: bad };
+    if (!c.tags.some((x) => x.toLowerCase() === t.toLowerCase())) c.tags.push(t);
+    return { ok: true };
+  }
+  dropLabel(conv: string, text: string, by: string): InRes { const why = this.step(conv, by, false); if (why) return why; const c = this.conv(conv)!; c.tags = c.tags.filter((t) => t !== text); return { ok: true }; }
+  /** What the rule asks of a message: a customer's message after an answer counts as having answered it. */
+  said(m: InMessage, person: string): DkMsg { const ms = this.of(m.conv); return { mine: m.author === person && person !== IN_ASSISTANT && !m.fromCustomer, words: true, at: m.at, removed: !!m.removed, answered: m.kind === "public" && ms.slice(ms.indexOf(m) + 1).some((x) => x.fromCustomer) }; }
+  correct(conv: string, msg: string, person: string, text: string, at: number): InRes {
+    const why = this.step(conv, person, false), m = this.byMsg.get(msg); if (why) return why;
+    if (!m || m.conv !== conv) return { ok: false, why: "conversation" };
+    const bad = dkFixWhy(this.said(m, person), text, at, IN_DESK) || (/\{\w+\}/.test(text) ? "placeholder" : ""); if (bad) return { ok: false, why: bad };
+    const safe = this.hide(this.conv(conv)!, text); if (safe.text !== m.text) { m.text = safe.text; m.edited = at; }
+    return { ok: true, id: msg, ...(safe.found.length ? { masked: safe.found } : {}) };
+  }
+  /** The words go for both sides; what it answered waits again, unless a later answer of a person stands. */
+  takeBack(conv: string, msg: string, person: string, at: number): InRes {
+    const why = this.step(conv, person, false), m = this.byMsg.get(msg); if (why) return why;
+    if (!m || m.conv !== conv) return { ok: false, why: "conversation" };
+    const bad = dkBackWhy(this.said(m, person), at, IN_DESK); if (bad) return { ok: false, why: bad };
+    const ms = this.of(conv), next = ms.slice(ms.indexOf(m) + 1).find((x) => x.kind === "public" && !x.fromCustomer && x.author !== IN_ASSISTANT && !x.removed);
+    m.text = ""; m.removed = at; delete m.edited;
+    for (const i of m.answers) this.byMsg.get(i)!.answeredBy = next?.id ?? null;
+    if (next) next.answers = [...m.answers, ...next.answers];
+    const waits = m.answers.length > 0 && !next, c = this.conv(conv)!; m.answers = [];
+    if (waits && (c.state === "pending" || c.state === "solved")) this.move(c, "open", at, person);
+    return { ok: true, id: msg, ...(waits ? { waits: true } : {}) };
   }
   tag(conv: string, tags: string[]): InRes { const c = this.conv(conv); if (!c) return { ok: false, why: "conversation" }; for (const t of tags) if (!c.tags.includes(t)) c.tags.push(t); return { ok: true }; }
 
@@ -441,7 +490,7 @@ export class LiveInbox {
   }
   /** Every time the metric's clock ran, from start to end (null while still running). */
   spans(c: Conversation, metric: CcMetric): { start: number; end: number | null }[] {
-    const ms = this.of(c.id).filter((m) => m.kind === "public" && m.author !== IN_ASSISTANT);
+    const ms = this.of(c.id).filter((m) => m.kind === "public" && m.author !== IN_ASSISTANT && !m.removed);
     const answers = ms.filter((m) => !m.fromCustomer);
     const first = answers[0];
     const solvedEnd = c.state === "solved" || c.state === "closed" ? c.solvedAt : null;

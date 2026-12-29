@@ -14,6 +14,7 @@ def picture(b, now):
     """Everything both engines must agree on after a step."""
     return {"convs": [[c["id"], c["state"], c["assignee"], (c["offered"] or {}).get("to"), c["waiting_since"], c["priority"], len(c["history"])] for c in b.convs.values()],
             "waiting": [c["id"] for c in b.waiting(now)], "nobody": b.nobody(now), "board": b.board(now), "report": b.report(now),
+            "words": [[m["id"], m["text"], m["answered_by"], m.get("edited"), m.get("removed")] for m in b.by_msg.values()][-40:],
             "sla": [[c, m, t["elapsed"], t["state"], t["due"]] for c in b.convs for m in METRICS for t in b.sla_all(c, m, now)]}
 
 
@@ -48,6 +49,14 @@ def story(seed, steps):
         elif k < .985: do("remind", r.choice([x["id"] for x in b.convs.values() if x["state"] == "pending"] or [c]), "Do you still need help?", now)
         elif k < .99: do("leave", p, "lea", now)
         else: do("tag", c, ["refund", "refund"])
+        if seed % 2 and r.random() < .22:                       # the everyday steps (core/chat_desk.py)
+            m = r.choice(b.of(c)[-3:])["id"] if c and b.of(c) else None; own = b.by_msg[m]["author"] if m and r.random() < .8 else p; j = r.random()
+            if j < .25: do("give_to", c, r.choice(["lea", *people]), p, now)
+            elif j < .4: do("set_priority", c, r.choice([*CC["priorities"], "none"]), p, now)
+            elif j < .5: do("add_label", c, r.choice(["Late  parcel", "late parcel", "", "x" * 31]), p)
+            elif j < .55: do("drop_label", c, "Late parcel", p)
+            elif m and j < .78: do("correct", c, m, own, r.choice(["It leaves today.", "Card 4111 1111 1111 1111", " ", "Dear {name}"]), now)
+            elif m: do("take_back", c, m, own, now)
         if _ % 10 == 9: out.append(["picture", [now], picture(b, now)])
     out.append(["picture", [now], picture(b, now)]); return out
 

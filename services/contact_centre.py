@@ -85,6 +85,16 @@ class ContactCentre:
             b.set_state(conv, state, by, at)
             if state == "closed": s._event(m, "ConversationClosed", conversation_id=conv, reason="solved")
         b.route(at); return c
+    def desk(s, m, conv, by, step, value=None, msg=None, now=None):
+        """The everyday steps of a person of the team (core/chat_desk.py): give, urgent, label, unlabel, correct, take_back. A changed message is told
+        with the fingerprint of what stands now; the first words are not kept."""
+        b, at = s.of(m), minute(time.time() if now is None else now)
+        r = {"give": lambda: b.give_to(conv, value, by, at), "urgent": lambda: b.set_priority(conv, value, by, at), "label": lambda: b.add_label(conv, value or "", by), "unlabel": lambda: b.drop_label(conv, value, by),
+             "correct": lambda: b.correct(conv, msg, by, value or "", at), "take_back": lambda: b.take_back(conv, msg, by, at)}[step]() if by in b.agents else {"ok": False, "why": "agent"}
+        x = b.by_msg.get(msg)
+        if r["ok"] and step in ("correct", "take_back") and x["kind"] == "public": s._event(m, "MessageEdited", message_id=msg, content_sha256=hashlib.sha256(x["text"].encode()).hexdigest())
+        if r["ok"]: b.route(at)
+        return r
     def status(s, m, person, status, custom=None, now=None):
         b, at = s.of(m), minute(time.time() if now is None else now)
         if person not in b.agents or b.agents[person]["gone"]: raise KeyError("there is no such record")

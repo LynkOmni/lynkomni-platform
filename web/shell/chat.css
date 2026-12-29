@@ -129,5 +129,11 @@
 .ch-shop > :first-child { inline-size: 24px; block-size: 24px; border-radius: 0; }
 /* a translated message in the team inbox: its language and the way to the original (LynkChat 27) */
 .cc-read { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 8px; }
+.acl-form > .cc-box { grid-column: 1 / -1; flex-basis: 100%; max-inline-size: none; }
+.cc-box textarea { inline-size: 100%; resize: vertical; }
+.cc-many { margin-block: 10px; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); }
+.cc-many > p { margin: 0 0 8px; }
+.cc-many > .acl-acts { margin-block-start: 10px; }
+:is(#screen, #display, #app) button[aria-pressed="true"][data-act^="of:cc:pick:"] { border-color: var(--brand-ink); background: var(--brand-subtle); color: var(--brand-ink); }
 .pc .lf-msg + .lf-msg { margin-block-start: 8px; }
 .ch-text a { color: inherit; font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; min-block-size: var(--touch-target); max-inline-size: 100%; overflow-wrap: anywhere; }   /* a link in a message is as easy to press as a button */

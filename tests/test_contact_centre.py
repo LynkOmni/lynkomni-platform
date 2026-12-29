@@ -45,6 +45,12 @@ class Centre(unittest.TestCase):
         r = self.k.receive("m1", "email", "LOCST-1", "Still broken", conv=c, now=T + 180); self.assertNotEqual(r["conv"], c); self.assertEqual(self.b.convs[r["conv"]]["follows"], c)
         self.assertEqual((len(self.events("ConversationOpened")), len(self.events("ConversationClosed"))), (2, 1))
 
+    def test_the_everyday_steps_and_a_corrected_message_is_told_by_its_fingerprint_only(self):
+        c = self.ask(); d = lambda *a, **k: self.k.desk("m1", c, "ama", *a, **k); self.assertTrue(d("give", "ama", now=T + 60)["ok"]); self.assertTrue(d("urgent", "urgent", now=T + 60)["ok"]); self.assertTrue(d("label", "Late parcel", now=T + 60)["ok"])
+        x = self.b.convs[c]; self.assertEqual((x["assignee"], x["priority"], x["tags"][-1]), ("ama", "urgent", "Late parcel")); a = self.k.answer("m1", c, "ama", "It leaves tomorow", confirm=True, now=T + 120)["id"]
+        self.assertTrue(d("correct", "It leaves tomorrow", msg=a, now=T + 180)["ok"]); self.assertEqual(len(self.events("MessageEdited")), 1); self.assertNotIn("tomorrow", str(self.events("MessageEdited")))
+        self.assertTrue(d("take_back", msg=a, now=T + 240)["waits"]); self.assertEqual(self.b.by_msg[a]["text"], ""); self.assertEqual(len(self.b.unanswered(c)), 1); self.assertEqual(self.k.desk("m1", c, "stranger", "give", "ama")["why"], "agent")
+
     def test_an_app_never_speaks_over_a_person(self):
         c = self.ask(); self.assertEqual(self.k.answer("m1", c, C.APP, "It leaves today", now=T + 60)["answered"], 1); self.assertEqual(self.k.answer("m1", c, C.APP, "At noon", now=T + 120)["answered"], 0)
         self.k.answer("m1", c, "ama", "I am here now", confirm=True, now=T + 1200)

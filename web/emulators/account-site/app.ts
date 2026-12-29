@@ -89,6 +89,8 @@ import type { RianDemo } from "../../../ts/src/riandemo.js";
 import { chatDigest, chatHeaderHtml, chatPictureHtml, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import { chatWords } from "../../../ts/src/chatlinks.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
+import { dkBackWhy, dkFixWhy } from "../../../ts/src/chatdesk.js";
+import type { DkMsg } from "../../../ts/src/chatdesk.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
 import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
@@ -194,7 +196,7 @@ const S = {
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
   contactChange: null as null | { until: number }, signupWay: "phone" as "phone" | "email",
   nset: { off: [] as string[], muted: [] as string[], paused: false, dnd: false, summary: false, lock: "neutral" as "neutral" | "full" | "none", deputy: null as null | number, tested: false, health: false, reminders: [] as { id: string; at: number }[] },
-  learn: "", pcThread: "", ppThread: "", pcDraft: "", pcWarn: [] as string[], pcDetails: "", pcReport: false,
+  learn: "", pcThread: "", ppThread: "", pcDraft: "", pcFix: "", pcNo: "", pcWarn: [] as string[], pcDetails: "", pcReport: false,
   lines: [] as Line[], sent: [] as Sent[], bellFilter: "all", lastOpened: 0, whyNid: "",
   history: [] as { id: string; action: string; ran: boolean; why: string; at: number; undone: boolean; was?: string }[], pendingAssist: null as null | string, assistFresh: false, ask: "",
 };
@@ -676,6 +678,18 @@ const PC = {
   muted: {} as Record<string, string | null>, stopped: new Set<string>(), blocked: new Set<string>(), reported: new Set<string>(), seq: 0,
 };
 const pcText = (x: string): string => (/^(ch|pc)_[a-z_]+$/.test(x) ? t(x) : x);
+/** A person corrects or takes back their own message for a short time (ts/src/chatdesk.ts), never once the other side has answered it. */
+const pcSaid = (th: PcThread, m: ChatMsg): DkMsg => ({ mine: m.out, words: !m.card, at: m.at / 60_000, removed: !!m.removed, answered: th.msgs.slice(th.msgs.indexOf(m) + 1).some((x) => !x.out && x.author !== "assistant") });
+const PC_FIX = { fix_minutes: CHAT.edit.window_minutes };
+const pcMine = (th: PcThread, m: ChatMsg): { fix: boolean; back: boolean } => ({ fix: dkFixWhy(pcSaid(th, m), "x", Date.now() / 60_000, PC_FIX) === "", back: dkBackWhy(pcSaid(th, m), Date.now() / 60_000, PC_FIX) === "" });
+function pcChange(th: PcThread, m: ChatMsg | undefined, text: string | null): void {
+  if (!m) return; const r = text === null ? null : prepareSend(CHAT, t, text), now = Date.now(), why = r ? dkFixWhy(pcSaid(th, m), r.text, now / 60_000, PC_FIX) : dkBackWhy(pcSaid(th, m), now / 60_000, PC_FIX);
+  if (why === "empty") return;
+  S.pcFix = ""; S.pcDetails = ""; S.pcDraft = "";
+  if (why) { S.pcNo = why === "answered" ? t("ch_fix_answered") : t("ch_fix_late", { n: PC_FIX.fix_minutes }); draw(); return; }
+  if (r) { if (r.text !== m.text) { m.text = r.text; m.edited = true; (m.times ??= {}).edited = now; } } else { m.text = ""; m.removed = true; m.edited = false; }
+  record("MessageEdited", "device", { message_id: m.id, content_sha256: chatDigest(m.text) }); draw();
+}
 const pcOnline = (): boolean => S.link !== "offline";
 const pcChip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const pcLook = (): PcLook => ({ words: (x) => chatWords(x, t("ol_new_tab")), t, icon: (id, cls) => icon(id, cls), chip: pcChip, clock: (at) => whenOf(at / 1000), esc, btn: { primary: "primary", secondary: "secondary" }, online: pcOnline(),
@@ -700,14 +714,17 @@ function pcSend(card?: { kind: string; label: string }, confirmed = false): void
   pcDeliver(m); draw();
 }
 function pcAct(rest: string): void {
-  const [k = "", id = ""] = rest.split(/:(.*)/s), th = pcOpen();
-  if (k === "open") { const x = PC.threads.find((y) => y.id === id); if (x) { S.pcThread = x.id; x.unread = 0; S.pcDraft = ""; S.pcWarn = []; S.pcDetails = ""; S.pcReport = false; } draw(); return; }
+  const [k = "", id = ""] = rest.split(/:(.*)/s), th = pcOpen(); S.pcNo = "";
+  if (k === "open") { const x = PC.threads.find((y) => y.id === id); if (x) { S.pcThread = x.id; x.unread = 0; S.pcDraft = ""; S.pcFix = ""; S.pcWarn = []; S.pcDetails = ""; S.pcReport = false; } draw(); return; }
   if (k === "back") { S.pcThread = ""; draw(); return; }
   if (k === "unblock") { if (pcOnline() && PC.blocked.delete(id)) record("BusinessUnblocked", "server", { business: id }); draw(); return; }
   if (!th) return;
   const m = th.msgs.find((x) => x.id === id), change = pcOnline();   // stop, block and report are asked of the cloud: online only
   switch (k) {
-    case "send": pcSend(); return;
+    case "send": if (S.pcFix) pcChange(th, th.msgs.find((x) => x.id === S.pcFix), S.pcDraft); else pcSend(); return;
+    case "fix": if (m) { S.pcFix = m.id; S.pcDraft = m.text; S.pcDetails = ""; } draw(); document.getElementById("chIn")?.focus(); return;
+    case "fixoff": S.pcFix = ""; S.pcDraft = ""; draw(); return;
+    case "back1": pcChange(th, m, null); return;
     case "sendmasked": pcSend(undefined, true); return;
     case "edit": S.pcWarn = []; draw(); document.getElementById("chIn")?.focus(); return;
     case "details": S.pcDetails = id; draw(); return;
@@ -740,9 +757,10 @@ function pcPage(): string {
   const me = { username: th.business, name: th.name, verified: th.verified }, like = th.support ? null : pcLookAlike(me, known);
   const blocked = !th.support && PC.blocked.has(th.business);
   const head = pcHeadHtml(me, look, { lookAlike: like ? known.find((x) => x.username === like) ?? null : null, whoHtml: th.support ? "" : chatHeaderHtml(CHAT, look, { who: "business", business: th.name, ...pcWho(th) }), firstContact: !th.support && pcFirstContact(th.startedBy, th.msgs.filter((m) => m.out).length, th.orders) });
-  const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: th.msgs.map((m) => ({ ...m, text: pcText(m.text) })),
+  const fixing = blocked ? "" : `${S.pcNo ? noticeHtml(t, { level: "warning", text: S.pcNo }) : ""}${S.pcFix ? `<p class="pc-fix" role="status"><strong>${esc(t("ch_fix"))}</strong> <button type="button" class="secondary" data-act="pc:fixoff">${esc(t("ch_cancel"))}</button></p>` : ""}`;
+  const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: th.msgs.map((m) => ({ ...m, text: m.removed ? t("ch_removed") : pcText(m.text), mine: pcMine(th, m) })),
     online: pcOnline(), queued: th.msgs.filter((m) => m.out && m.state === "queued").length, reader: th.support ? "support" : "business", draft: S.pcDraft, draftHint: t("ch_hint_message"),
-    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc", ...(th.support ? { identity: { who: "assistant" as const } } : {}) });
+    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc", beforeCompose: fixing, ...(th.support ? { identity: { who: "assistant" as const } } : {}) });
   const controls = pcControlsHtml(CHAT, { muted: PC.muted[th.id] ?? null, stopped: PC.stopped.has(th.business), blocked, reportOpen: S.pcReport, reported: PC.reported.has(th.business) }, look, !!th.support);
   return `<section class="card pc pc-thread" aria-label="${esc(th.name)}"><button type="button" class="linkbtn pc-back" data-act="pc:back">${icon("ui-chevron-right", "ic pc-bk")}<span>${esc(t("pc_all"))}</span></button>${head}${talk}</section><div class="card pc">${controls}</div>`;
 }
@@ -1554,7 +1572,7 @@ function init(): void {
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing && (e.target as HTMLElement).id === "rn-text") { e.preventDefault(); act("rn:send"); return; }
-    if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); if (S.ppThread) { PPL.input("chat", (e.target as HTMLInputElement).value); PPL.act("pp:send"); draw(); return; } S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }
+    if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); if (S.ppThread) { PPL.input("chat", (e.target as HTMLInputElement).value); PPL.act("pp:send"); draw(); return; } S.pcDraft = (e.target as HTMLInputElement).value; pcAct("send"); return; }
     if (e.key === "Escape" && S.overlay) { S.overlay = null; draw(); return; }
     const group = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".ash-bottom, .ash-rail, .pn-menu, .lgrid, .choices");
     if (group) arrowNav(e, group, $("#display").dir === "rtl");                   // keyboard, remote and switch access move inside a group

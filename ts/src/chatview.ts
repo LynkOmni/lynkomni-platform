@@ -60,7 +60,7 @@ export interface ChatField { id: string; kind: "date" | "option" | "place" | "ad
   hint?: string }
 export interface ChatMsg {
   id: string; author: string; out: boolean; text: string; at: number; state: ChatState;
-  edited?: boolean; replyTo?: string; card?: { kind: string; label: string };
+  edited?: boolean; /** Taken back by its writer: the words are gone for both sides. */ removed?: boolean; /** The reader may still correct it or take it back. */ mine?: { fix: boolean; back: boolean }; replyTo?: string; card?: { kind: string; label: string };
   choices?: readonly ChatChoice[]; chosen?: string; form?: readonly ChatField[]; answered?: boolean;
   /** LynkAssist's answer while it is written: its stage, then the words so far; stopped keeps what was written */
   stream?: { stage: string; done?: boolean; stopped?: boolean };
@@ -230,7 +230,7 @@ export function chatHeaderHtml(reg: ChatRegister, look: ChatLook, id: NonNullabl
 export function detailsHtml(reg: ChatRegister, look: ChatLook, m: ChatMsg, act = "ch"): string {
   const rows = (["written", "sent", "accepted", "confirmed", "edited"] as const).filter((k) => m.times?.[k] !== undefined);
   return `<div class="ch-details" role="dialog" aria-label="${chEsc(look.t("ch_details"))}"><h3>${chEsc(look.t("ch_details"))}</h3><dl>${rows.map((k) => `<dt>${chEsc(look.t(`ch_d_${k}`))}</dt><dd>${chEsc(look.clock(m.times![k]!))}</dd>`).join("")}</dl>
-    <button data-act="${act}:closedetails">${chEsc(look.t("ch_close"))}</button></div>`;
+    ${m.mine?.fix ? `<button data-act="${act}:fix:${chEsc(m.id)}">${chEsc(look.t("ch_fix"))}</button> ` : ""}${m.mine?.back ? `<button data-act="${act}:back1:${chEsc(m.id)}">${chEsc(look.t("ch_take_back"))}</button> ` : ""}<button data-act="${act}:closedetails">${chEsc(look.t("ch_close"))}</button></div>`;
 }
 
 /** The warning before a card number or code is sent: it will be hidden; LynkOmni and its staff never ask for it. */
