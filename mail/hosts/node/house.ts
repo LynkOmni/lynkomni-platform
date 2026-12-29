@@ -3,7 +3,7 @@ import { Company, Registry, NO_LIMITS, type Limits } from "../../src/company.js"
 import { Mailbox } from "../../src/mailbox.js";
 import { PostRoom, type Far, type Outgoing, type World } from "../../src/post.js";
 import { Keeper, type Blobs, type Sql } from "../../src/store.js";
-import { Office, laneOf, type Carrier } from "../../src/office.js";
+import { Office, laneOf, type Carrier, type Gone } from "../../src/office.js";
 import { Outbox } from "../../src/outbox.js";
 import type { Dial } from "../../src/old.js";
 import type { HelpDesk } from "../../src/ticket.js"; import type { StopHouse } from "../../src/stops.js"; import type { WorkHouse } from "../../src/work.js";
@@ -19,7 +19,7 @@ export class House implements World {
   private reg: Registry; private companies = new Map<string, Company>(); private boxes = new Map<string, { box: Mailbox; sql: Sql & { close?: () => void } }>();
   private queue = new Set<string>(); private going = new Set<string>(); private ways = new Map<string, Outbox>(); private office: Office | null = null; readonly post: PostRoom;
   constructor(private o: HouseOptions) { if (o.dial) this.dial = o.dial; this.reg = new Registry(o.sql("registry")); this.post = new PostRoom(this, o.maxMail ? { maxMail: o.maxMail } : {});
-    if (o.carrier) this.office = new Office({ blobs: o.blobs, carrier: o.carrier, seals: async (c, d) => (await o.seals?.(c, d)) ?? [], outbox: (c, l) => far(() => this.outboxHere(c, l)), mailbox: (c, id) => this.mailbox(c, id), wake: (c, id) => this.wake(c, id), ready: async (c, l) => { this.going.add(`${c}/${l}`); } }); }
+    if (o.carrier) this.office = new Office({ blobs: o.blobs, carrier: o.carrier, seals: async (c, d) => (await o.seals?.(c, d)) ?? [], outbox: (c, l) => far(() => this.outboxHere(c, l)), company: (c) => this.company(c), mailbox: (c, id) => this.mailbox(c, id), wake: (c, id) => this.wake(c, id), ready: async (c, l) => { this.going.add(`${c}/${l}`); } }); }
   outboxHere(company: string, lane: string): Outbox { const k = `${company}/${lane}`; let b = this.ways.get(k); if (!b) { b = new Outbox(this.o.sql(`co/${company}/out/${lane}`)); this.ways.set(k, b); } return b; }
   dial?: Dial;
   async work(company: string): Promise<WorkHouse | null> { return (await this.o.work?.(company)) ?? null; }
@@ -39,6 +39,7 @@ export class House implements World {
   company(id: string): Far<Company> { return far(() => this.companyHere(id)); }
   mailbox(company: string, id: string): Far<Mailbox> { return far(() => this.mailboxHere(company, id)); }
   keeper(company: string, branch: string): Keeper { return new Keeper(this.o.blobs, company, branch); }
+  async back(company: string, mailbox: string, family: string, gone: Gone[]): Promise<Gone[]> { return this.office ? this.office.back(company, mailbox, family, gone) : gone; }
   async send(company: string, m: Outgoing): Promise<void> { if (this.o.send) await this.o.send(company, m); else if (this.office) await this.office.send(company, m, (this.o.now ?? Date.now)()); else throw new Error("sending_off"); }
   async alert(company: string, mailbox: string, family: string, vip: boolean, only?: Parameters<World["alert"]>[4]): Promise<void> { await this.o.alert?.(company, mailbox, family, vip, only); }
   async pastDays(company: string): Promise<number | null> { return (await this.o.pastDays?.(company)) ?? null; }

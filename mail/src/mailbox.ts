@@ -1,7 +1,7 @@
 /** One mailbox: one database, on Cloudflare or on a server. Every change happens whole or not at all, and everything that must happen
  * next (a copy up the ladder, an automatic answer, an alert) is written down in the same moment as the email itself, as a job. So a
  * machine that stops half way loses nothing and does nothing twice. */
-import type { OnPaper } from "./paper.js";
+import type { CameBack } from "./doctor.js"; import type { OnPaper } from "./paper.js";
 import type { Turn } from "./turn.js";
 import { htmlWords } from "./mime.js"; import { Joints, JOINT_STEP, type Taken } from "./joint.js"; import type { Change as Piece, Writer } from "./together.js"; import { Past, PAST_STEP, type Back, type Change, type Lost, type Was } from "./past.js"; import { Moves, type Move, type MoveState, type OldHome } from "./moves.js"; import type { Marks } from "./bring.js"; import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson } from "./address.js";
 import { codeIn } from "./code.js";
@@ -40,7 +40,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** An alert of another service that the company sends to this mailbox. */ turn?: Turn; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -243,9 +243,10 @@ export class Mailbox {
         return { fresh: false, place: before.place, id: p.family, jobs: this.made - made };
       }
       if (one(this.s, "SELECT 1 FROM taken WHERE id = ?", p.family) || p.small && !how.up && (how.place ?? "inbox") === "inbox" && this.took(p.small, p, how.now)) { this.job("drop", `drop:${p.raw}`, { raw: p.raw }, how.now); return { fresh: false, place: "archive", id: p.family, jobs: 1 }; }
+      const gone = p.back && !how.up ? this.returned(p.back, how.now) : false;
       const from = plain(p.from.address), k = from ? one<{ vip: number; state: string; auto_at: number; came: number; went: number }>(this.s, "SELECT vip, state, auto_at, came, went FROM known WHERE address = ?", from) : undefined;
       const { doings, used } = decide(this.rules(), p), ask = (d: Doing["do"]): boolean => doings.some((x) => x.do === d);
-      let place: Place = how.place ?? "inbox", why = how.why ?? "";
+      let place: Place = gone ? "archive" : how.place ?? "inbox", why = gone ? "" : how.why ?? "";      // the email itself says that it came back, so the notice about it lies behind it
       if (place === "spam" && (ask("never_spam") || k?.state === "in") && !why.startsWith("fake")) { place = "inbox"; why = ""; }
       if (k?.state === "blocked" && place === "inbox") { place = "spam"; why = "blocked"; }
       const door = place === "inbox" && !how.up && this.get("door", false) && p.machine === "" && !k?.vip && k?.state !== "in" && !k?.went && !this.folk.has(from) && !this.answers(p);
@@ -834,7 +835,7 @@ export class Mailbox {
     });
   }
   private trip(family: string, t: Trip, now: number): boolean {
-    const old = one<{ state: string }>(this.s, "SELECT state FROM trips WHERE family = ? AND address = ?", family, t.address); if (old && (old.state === "there" || old.state === "refused" || t.state === "going" && old.state !== "going")) return false;
+    const old = one<{ state: string }>(this.s, "SELECT state FROM trips WHERE family = ? AND address = ?", family, t.address); if (old && (old.state === "there" && t.state !== "refused" || old.state === "refused" || t.state === "going" && old.state !== "going")) return false;
     this.s.run("INSERT INTO trips (family, address, hidden, state, code, words, at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (family, address) DO UPDATE SET state = excluded.state, code = excluded.code, words = excluded.words, at = excluded.at", family, t.address, t.hidden ? 1 : 0, t.state, t.code ?? 0, (t.words ?? "").slice(0, 500), now); return old?.state !== t.state;
   }
   /** The questions to ask before this draft goes. The words for "attached" come from the app, in the reader's languages. */
@@ -878,6 +879,11 @@ export class Mailbox {
     if (p.proof.dmarc !== "pass") return false; const m = one<{ id: string; mine: number }>(this.s, "SELECT m.id, m.mine FROM mids x JOIN messages m ON m.thread = x.thread WHERE x.mid = ? AND json_extract(m.info, '$.mid') = ? LIMIT 1", x.mid, x.mid); if (!m) return false; const from = plain(p.from.address);
     if (x.kind === "seen") return m.mine === 1 && (this.s.run("UPDATE trips SET seen = ? WHERE family = ? AND address IN (?, ?) AND seen = 0", now, m.id, x.who, from) > 0 || one(this.s, "SELECT 1 FROM trips WHERE family = ? AND address IN (?, ?)", m.id, x.who, from) !== undefined);
     this.nod(m.id, from, p.from.name, x.emoji, now); return true;
+  }
+  /** Another service took an email of ours and sent it back later. Only what we wrote to that person counts. */
+  private returned(b: CameBack, now: number): boolean {
+    const m = one<{ id: string }>(this.s, "SELECT m.id FROM mids x JOIN messages m ON m.thread = x.thread WHERE x.mid = ? AND m.mine = 1 AND json_extract(m.info, '$.mid') = ? LIMIT 1", b.mid, b.mid); if (!m) return false; const to = this.s.all<{ address: string }>("SELECT address FROM trips WHERE family = ?", m.id).map((t) => t.address);
+    const gone = b.gone.flatMap((g) => to.includes(g.address) ? [g] : to.length === 1 && b.gone.length === 1 ? [{ ...g, address: to[0]! }] : []); if (!gone.length) return false; this.job("back", `back:${m.id}:${gone.map((g) => g.address).join(",").slice(0, 200)}:${now}`, { family: m.id, gone }, now); return true;
   }
   private nod(id: string, address: string, name: string, emoji: string, now: number): boolean { if (one<{ c: number }>(this.s, "SELECT count(*) c FROM nods WHERE family = ? AND address = ?", id, address)!.c >= 20 || one<{ c: number }>(this.s, "SELECT count(*) c FROM nods WHERE family = ?", id)!.c >= 500) return false; return this.s.run("INSERT OR IGNORE INTO nods (family, address, emoji, name, at) VALUES (?, ?, ?, ?, ?)", id, address, emoji, name.slice(0, 200), now) > 0; }
   nods(ids: string[]): { id: string; emoji: string; address: string; name: string; at: number }[] { return [...pieces(ids)].flatMap((p) => this.s.all<{ id: string; emoji: string; address: string; name: string; at: number }>(`SELECT family AS id, emoji, address, name, at FROM nods WHERE family IN (${marks(p.length)}) ORDER BY at, address`, ...p)); }

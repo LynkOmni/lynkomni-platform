@@ -79,7 +79,7 @@ export class CloudCarrier implements Carrier {
 const here = <T extends object>(o: T): Far<T> => new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => (o as Record<string, (...x: unknown[]) => unknown>)[k as string]!(...a) }) as Far<T>;
 function office(env: Env, me?: { name: string; box: Outbox }): Office | null {
   if (!env.SENDER || !env.OUTBOX) return null; const ns = env.OUTBOX;
-  return new Office({ blobs: new CloudBlobs(env.MAIL), carrier: new CloudCarrier(env.SENDER), seals: async () => [], outbox: (c, l) => me?.name === `${c}/${l}` ? here(me.box) : far<Outbox>(ns, `${c}/${l}`), mailbox: (c, id) => far<Mailbox>(env.MAILBOX, `${c}/${id}`),
+  return new Office({ blobs: new CloudBlobs(env.MAIL), carrier: new CloudCarrier(env.SENDER), seals: async () => [], outbox: (c, l) => me?.name === `${c}/${l}` ? here(me.box) : far<Outbox>(ns, `${c}/${l}`), company: (c) => far<Company>(env.COMPANY, c), mailbox: (c, id) => far<Mailbox>(env.MAILBOX, `${c}/${id}`),
     ready: async (c, l) => { if (me?.name !== `${c}/${l}`) await far<{ poke(): void }>(ns, `${c}/${l}`).poke(); }, wake: async (c, id) => { await far<{ poke(): void }>(env.MAILBOX, `${c}/${id}`).poke(); } });
 }
 let own: { text: string; key: Promise<PushKey> } | null = null;
@@ -91,6 +91,7 @@ function world(env: Env, me?: { name: string; box: Mailbox }): World {
     dial: cloudDial, site: env.SITE ? homeOf(env.SITE) : "", reports: env.HOME ? (JSON.parse(env.HOME) as Home).reports : "", alertsFrom: (env.ALERTS ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean), registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
     mailbox: (c, id) => me?.name === `${c}/${id}` ? here(me.box) : far<Mailbox>(env.MAILBOX, `${c}/${id}`),
     send: async (c: string, m: Outgoing) => { const o = office(env); if (!o) throw new Error("sending_off"); await o.send(c, m, Date.now()); },              // while sending is not set up the job waits and nothing leaves
+    back: async (c, box, family, gone) => (await office(env)?.back(c, box, family, gone)) ?? gone,
     desk: async (c) => { const d = sideOf(env.DESKS, c); return d ? new DeskLine({ ...d, now: Date.now, post: sidePost }) : null; },
     work: async (c) => { const d = sideOf(env.WORKS, c); return d ? new WorkLine({ url: d.url, key: d.key, now: Date.now, post: sidePost }, d.opens ?? "") : null; },
     stops: async (c) => { const d = sideOf(env.STOPS, c); return d ? new StopLine({ ...d, now: Date.now, post: sidePost }) : null; },

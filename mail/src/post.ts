@@ -10,7 +10,7 @@ import type { Dial } from "./old.js"; import { bringRound } from "./move.js"; im
 import { readIcs, type IcsFile } from "./ics.js";
 import { READS, type Arrival, type Job, type Mailbox, type Mark } from "./mailbox.js"; import { seeInto } from "./see.js";
 import type { Keeper } from "./store.js";
-import { MAX_HOPS, NO_PROOF, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
+import type { Gone } from "./office.js"; import { moanIn } from "./doctor.js"; import { MAX_HOPS, NO_PROOF, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
 import { addressesIn, type Trip } from "./letter.js";
 import { htmlWords, readMail } from "./mime.js";
 import { isTicket, ticketsIn, withTicket, type HelpDesk } from "./ticket.js";
@@ -31,7 +31,7 @@ export async function wayOut(co: Far<Company>, l: { from: string; name: string; 
 export interface Outgoing { key: string; mailbox: string; from: string; to: string[]; raw: Uint8Array }
 export interface World {
   registry(): Far<Registry>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; keeper(company: string, branch: string): Keeper;
-  send(company: string, m: Outgoing): Promise<void>; alert(company: string, mailbox: string, family: string, vip: boolean, only?: { people?: string[]; key: string; /** An event of the calendar, not an email. */ event?: boolean; task?: boolean; /** An email the clock brings back to mind. */ mail?: boolean; /** The page for today. */ today?: boolean; /** An ordinary new email, told only to those who work now. */ fresh?: boolean }): Promise<void>;
+  send(company: string, m: Outgoing): Promise<void>; /** Another service sent an email back later. Gives whom the way out doesn't know. */ back?(company: string, mailbox: string, family: string, gone: Gone[]): Promise<Gone[]>; alert(company: string, mailbox: string, family: string, vip: boolean, only?: { people?: string[]; key: string; /** An event of the calendar, not an email. */ event?: boolean; task?: boolean; /** An email the clock brings back to mind. */ mail?: boolean; /** The page for today. */ today?: boolean; /** An ordinary new email, told only to those who work now. */ fresh?: boolean }): Promise<void>;
   /** The help desk of this mailbox's business. Null when it has none, or its plan has no tickets; an error when it can't be reached just now, and then it is asked again. */
   desk?(company: string, mailbox: string): Promise<HelpDesk | null>;
   /** The list of the business outside its mail, of everybody who stopped its offers. Null when there is none beside this mail. */
@@ -87,7 +87,7 @@ export class PostRoom {
         for (const box of r.boxes) if (!h.boxes.has(box.id)) h.boxes.set(box.id, { box, wroteTo: to });
         for (const o of r.outside) h.outside.set(o, to);
       }
-      if (!found) return no(550, "unknown", "There is no such address here."); if (report) await this.reported(m); if (report && !homes.size) return { ok: true, family: "", copies: 0 };
+      if (!found) return no(550, "unknown", "There is no such address here."); if (report) { await this.reported(m); await this.moaned(m); } if (report && !homes.size) return { ok: true, family: "", copies: 0 };
       const { parcel, hops, passed } = await toParcel(m.raw, m.from, m.proof, m.at);
       if (hops > MAX_HOPS) return no(554, "loop", "This email has gone round in a circle.");
       let copies = 0;
@@ -117,6 +117,12 @@ export class PostRoom {
       const c = await this.w.registry().companyOf(`postmaster@${r.domain}`); if (!c || this.w.has && !await this.w.has(c, "name_protection")) continue; const co = this.w.company(c), got = await co.nameReport(org, r, m.at); if (!got.tell) continue;
       for (const a of await co.admins()) for (const id of (await co.ownBoxes(a.person)).slice(0, 1)) await this.tell(c, id, `name:${r.domain}:${Math.floor(m.at / 86_400_000)}`, `Somebody sends emails as ${r.domain}`, `${got.tell} emails in the name of ${r.domain} came from senders you have not had before, and they could not prove that they belong to you. Open Company settings, Domains, ${r.domain}, Name protection. There you see who they are, and what to press so that other mail services refuse them.`, m.at);
     }
+  }
+  /** Somebody pressed "this is spam" and their service says so. It counts only from a service whose own name is proven. Whoever got the email through a list of ours is taken off by the link in it. */
+  private async moaned(m: Incoming): Promise<void> {
+    if (m.proof.dmarc !== "pass") return; const x = moanIn(readMail(m.raw)); if (!x) return; const c = await this.w.registry().companyOf(`postmaster@${x.domain}`); if (!c || this.w.has && !await this.w.has(c, "delivery_doctor")) return; const co = this.w.company(c), got = await co.moan(domainOf(m.from) || domainOf(readMail(m.raw).from[0]?.address ?? ""), x.id, x.domain, m.at);
+    const at = x.link ? await this.w.registry().linkAt(x.link) : null, [cc, box] = (at ?? "/").split("/") as [string, string]; if (cc === c && box) { const who = await this.w.mailbox(c, box).massBehind(x.link); if (who) { await co.stop(who, box, m.at); await this.w.mailbox(c, box).stopsGo(m.at); await this.w.wake(c, box); } }
+    if (got.tell) for (const a of await co.admins()) for (const id of (await co.ownBoxes(a.person)).slice(0, 1)) await this.tell(c, id, `moans:${x.domain}:${Math.floor(m.at / 86_400_000)}`, `Readers call emails from ${x.domain} spam`, `${got.tell} people pressed "this is spam" on emails from ${x.domain} in the last seven days. When many do, other mail services put all your emails into spam. Open Company settings, Delivery doctor. There you see what to do.`, m.at);
   }
   /** A message of the mail itself to one address, wherever it lies. */
   private async outOrHere(c: string, me: MailboxInfo, to: string, raw: Uint8Array, key: string, now: number): Promise<void> {
@@ -169,6 +175,7 @@ export class PostRoom {
       }
       case "bring": await bringRound(this.w, c, me, String(d["move"]), now); return [];
       case "unbring": await box.moveOut(String(d["move"]), now); return [];
+      case "back": { const gone = d["gone"] as Gone[], left = this.w.back ? await this.w.back(c, me.id, family, gone) : gone; if (left.length) await box.news(family, left.map((g) => ({ ...g, state: "refused" as const })), now); return []; }
       case "drop": if (k.mine(String(d["raw"]))) await k.letGo(String(d["raw"]), me.id, now); return [];
       case "answer": {
         const m = await box.message(family); if (!m || !(await co.claim(`answer:${family}`, me.id, now))) return [];

@@ -2,7 +2,7 @@
  * again for five days, more slowly each time. The same email is never written down twice, so nothing is sent twice by us; only when a
  * line breaks in the very moment the other side says yes can they get it again, with the same name, and every mail program shows it once. */
 import { one, shape, type Row, type Sql } from "./store.js";
-import { domainOf } from "./address.js";
+import { domainOf } from "./address.js"; import { causeOf, type Cause } from "./cause.js"; import type { WentRow } from "./doctor.js";
 
 export interface Out { key: string; mailbox: string; from: string; to: string[]; raw: string; size: number }
 /** handed: a sending service took it and will tell us later what became of it; `ref` is the name it gave the email. */
@@ -17,7 +17,7 @@ const SHAPE = [[
   "CREATE INDEX goes_tell ON goes (out) WHERE state != told AND state != 'open' AND state != 'handed'",
   "CREATE INDEX goes_ref ON goes (ref) WHERE ref != ''",
   "CREATE INDEX outs_over ON outs (over) WHERE over IS NOT NULL",
-]];
+], ["CREATE TABLE sums (day INTEGER NOT NULL, domain TEXT NOT NULL, cause TEXT NOT NULL, n INTEGER NOT NULL, words TEXT NOT NULL, fresh INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (day, domain, cause)) WITHOUT ROWID", "CREATE INDEX sums_fresh ON sums (day) WHERE fresh = 1", "CREATE INDEX goes_late ON goes (domain) WHERE state = 'open' AND told != ''", "CREATE TABLE sums_late (one INTEGER PRIMARY KEY CHECK (one = 1), was TEXT NOT NULL)"]];
 export class Outbox {
   constructor(private s: Sql) { shape(s, "outbox", SHAPE); }
   has(key: string): boolean { return one(this.s, "SELECT 1 FROM outs WHERE key = ?", key) !== undefined; }
@@ -66,10 +66,28 @@ export class Outbox {
     });
   }
   told(t: { out: number; news: { address: string; state: string }[]; over: boolean }, now: number): void {
-    this.s.tx(() => { for (const n of t.news) this.s.run("UPDATE goes SET told = ? WHERE out = ? AND address = ?", n.state, t.out, n.address); if (t.over) this.s.run("UPDATE outs SET over = ? WHERE n = ?", now, t.out); });
+    this.s.tx(() => {
+      for (const n of t.news) {                                                                       // the sums change in the same moment, so nothing counts twice
+        const g = one<{ domain: string; told: string; code: number; words: string }>(this.s, "SELECT domain, told, code, words FROM goes WHERE out = ? AND address = ?", t.out, n.address); if (!g) continue; const day = Math.floor(now / 86_400_000), add = (cause: Cause | "", c: number, words = ""): void => { this.s.run("INSERT INTO sums (day, domain, cause, n, words) VALUES (?, ?, ?, ?, ?) ON CONFLICT (day, domain, cause) DO UPDATE SET n = n + excluded.n, words = CASE WHEN excluded.words = '' THEN words ELSE excluded.words END, fresh = 1", day, g.domain, cause, c, words); };
+        if (n.state !== g.told && n.state !== "late") { if (n.state === "there") add("", 1); if (n.state === "refused") { if (g.told === "there") add("", -1); add(causeOf({ state: "refused", code: g.code, words: g.words }) || "other", 1, g.words); } }
+        this.s.run("UPDATE goes SET told = ? WHERE out = ? AND address = ?", n.state, t.out, n.address);
+      }
+      if (t.over) this.s.run("UPDATE outs SET over = ? WHERE n = ?", now, t.out); });
+  }
+  /** The sums that changed since they were last handed on, with how many wait for a slow service now. Null when nothing changed. */
+  tally(): { rows: WentRow[]; mark: string } | null {
+    const late = new Map<string, WentRow>(); for (const g of this.s.all<{ domain: string; code: number; words: string }>("SELECT domain, code, words FROM goes WHERE state = 'open' AND told != '' LIMIT 20000")) { const cause = causeOf({ state: "late", code: g.code, words: g.words }) || "late", k = `${g.domain} ${cause}`, r = late.get(k); if (r) r.n++; else late.set(k, { day: 0, domain: g.domain, cause, n: 1, words: g.words }); }
+    const waits = [...late.values()].sort((a, b) => a.domain.localeCompare(b.domain) || a.cause.localeCompare(b.cause)), mark = JSON.stringify(waits.map((r) => [r.domain, r.cause, r.n])), rows = this.s.all<WentRow>("SELECT day, domain, cause, n, words FROM sums WHERE fresh = 1 ORDER BY day LIMIT 2000").map((r) => ({ ...r }));
+    return rows.length || mark !== (one<{ was: string }>(this.s, "SELECT was FROM sums_late")?.was ?? "[]") ? { rows: [...rows, ...waits], mark } : null;
+  }
+  /** They were taken. A sum that grew meanwhile stays to be handed on. */
+  tallied(t: { rows: WentRow[]; mark: string }): void { this.s.tx(() => { for (const r of t.rows) if (r.day) this.s.run("UPDATE sums SET fresh = 0 WHERE day = ? AND domain = ? AND cause = ? AND n = ?", r.day, r.domain, r.cause, r.n); this.s.run("INSERT INTO sums_late (one, was) VALUES (1, ?) ON CONFLICT (one) DO UPDATE SET was = excluded.was", t.mark); }); }
+  /** Another service took an email and sent it back later. Gives whom it knew; whoever is not here any more is left to the mailbox. */
+  back(key: string, gone: { address: string; code: number; words: string }[]): string[] {
+    return this.s.tx(() => { const o = one<{ n: number }>(this.s, "SELECT n FROM outs WHERE key = ?", key); if (!o) return []; return gone.filter((g) => this.s.run("UPDATE goes SET state = 'refused', code = ?, words = ? WHERE out = ? AND address = ? AND state != 'refused'", g.code, g.words.replace(/[\x00-\x1f\x7f]+/g, " ").slice(0, 500), o.n, g.address) > 0 || one(this.s, "SELECT 1 FROM goes WHERE out = ? AND address = ?", o.n, g.address)).map((g) => g.address); });
   }
   /** After a month what is over is forgotten; until then its key stops a second sending. */
-  tidy(now: number): number { return this.s.tx(() => { this.s.run("UPDATE outs SET over = ? WHERE over IS NULL AND made < ? AND NOT EXISTS (SELECT 1 FROM goes g WHERE g.out = outs.n AND g.state = 'open')", now, now - 30 * 86_400_000); const l = this.s.all<{ n: number }>("SELECT n FROM outs WHERE over IS NOT NULL AND over < ? LIMIT 5000", now - 30 * 86_400_000); for (const { n } of l) { this.s.run("DELETE FROM goes WHERE out = ?", n); this.s.run("DELETE FROM outs WHERE n = ?", n); } return l.length; }); }
+  tidy(now: number): number { return this.s.tx(() => { this.s.run("DELETE FROM sums WHERE fresh = 0 AND day < ?", Math.floor(now / 86_400_000) - 40); this.s.run("UPDATE outs SET over = ? WHERE over IS NULL AND made < ? AND NOT EXISTS (SELECT 1 FROM goes g WHERE g.out = outs.n AND g.state = 'open')", now, now - 30 * 86_400_000); const l = this.s.all<{ n: number }>("SELECT n FROM outs WHERE over IS NOT NULL AND over < ? LIMIT 5000", now - 30 * 86_400_000); for (const { n } of l) { this.s.run("DELETE FROM goes WHERE out = ?", n); this.s.run("DELETE FROM outs WHERE n = ?", n); } return l.length; }); }
   nextWake(): number | null { if (one(this.s, "SELECT 1 FROM goes WHERE (state != told AND state != 'open' AND state != 'handed') OR told = 'say_late' LIMIT 1")) return 0; return one<{ t: number | null }>(this.s, "SELECT min(due) t FROM goes WHERE state = 'open'")!.t; }
   waiting(): Row[] { return this.s.all("SELECT o.key, o.mailbox, g.address, g.tries, g.due, g.code, g.words FROM goes g JOIN outs o ON o.n = g.out WHERE g.state = 'open' ORDER BY g.due LIMIT 500"); }
 }

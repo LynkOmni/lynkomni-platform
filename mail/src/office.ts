@@ -1,6 +1,6 @@
 /** The sending office: seals an email, writes it down in the way out, carries what is due, and tells the mailbox what became of it. */
 import type { Far, Outgoing } from "./post.js";
-import type { Mailbox } from "./mailbox.js";
+import type { Company } from "./company.js"; import type { Mailbox } from "./mailbox.js";
 import type { Answer, Load, Outbox } from "./outbox.js";
 import type { Blobs } from "./store.js";
 import { sign, type Seal } from "./dkim.js";
@@ -10,7 +10,8 @@ import { readMail } from "./mime.js";
 
 /** Takes one load to one place and says what happened to every person in it. */
 export interface Carrier { carry(l: Load, raw: Uint8Array): Promise<Answer[]> }
-export interface OfficeWorld { blobs: Blobs; carrier: Carrier; seals(company: string, domain: string): Promise<Seal[]>; outbox(company: string, lane: string): Far<Outbox>; mailbox(company: string, id: string): Far<Mailbox>; ready(company: string, lane: string): Promise<void>; wake(company: string, mailbox: string): Promise<void> }
+export interface OfficeWorld { blobs: Blobs; carrier: Carrier; seals(company: string, domain: string): Promise<Seal[]>; outbox(company: string, lane: string): Far<Outbox>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; ready(company: string, lane: string): Promise<void>; wake(company: string, mailbox: string): Promise<void> }
+export type Gone = { address: string; code: number; words: string };
 export const laneOf = (mailbox: string): string => mailbox || "_team";
 
 export class Office {
@@ -21,6 +22,8 @@ export class Office {
     const seals = await this.w.seals(company, domainOf(readMail(m.raw).from[0]?.address ?? "")), raw = seals.length ? await sign(m.raw, seals, now) : m.raw, at = `co/${company}/out/${await sha256Hex(utf8(m.key))}`;
     await this.w.blobs.put(at, raw); await box.add({ key: m.key, mailbox: m.mailbox, from: m.from, to: m.to, raw: at, size: raw.length }, now); await this.w.ready(company, lane);
   }
+  /** Another service sent an email back after it had taken it. Whom this way out doesn't know any more is given back. */
+  async back(company: string, mailbox: string, family: string, gone: Gone[]): Promise<Gone[]> { const lane = laneOf(mailbox), had = new Set(await this.w.outbox(company, lane).back(`post:${family}`, gone)); if (had.size) await this.w.ready(company, lane); return gone.filter((g) => !had.has(g.address)); }
   /** Carries everything that is due now. Returns how many people's copies were tried. */
   async work(company: string, lane: string, now: number, most = 200): Promise<number> {
     const box = this.w.outbox(company, lane); let n = 0;
@@ -37,6 +40,7 @@ export class Office {
       if (family && t.mailbox) await this.w.mailbox(company, t.mailbox).news(family, t.news.map((x) => ({ address: x.address, state: x.state, code: x.code, words: x.words })), now), await this.w.wake(company, t.mailbox);
       await box.told({ out: t.out, news: t.news, over: t.over }, now);
     }
+    for (let t = await box.tally(); t; t = await box.tally()) { await this.w.company(company).went(lane, t.rows, now); await box.tallied(t); }
     for (let done = await box.spent(); done.length; done = await box.spent()) for (const d of done) { await this.w.blobs.del(d.raw); await box.dropped(d.out); }
     return n;
   }

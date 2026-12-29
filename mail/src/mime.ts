@@ -23,6 +23,8 @@ function headerEnd(b: Uint8Array, from: number, to: number): { end: number; body
   }
   return { end: to, body: to };
 }
+/** The headers alone, as a report about an email brings them. */
+export const readHeadersOf = (b: Uint8Array): [string, string][] => readHeaders(b, 0, headerEnd(b, 0, b.length).end, new Set());
 function readHeaders(b: Uint8Array, from: number, end: number, problems: Set<Problem>): [string, string][] {
   let to = end;
   if (to - from > LIMITS.header_bytes) { to = from + LIMITS.header_bytes; problems.add("headers_cut"); }

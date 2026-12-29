@@ -153,7 +153,7 @@
   {"id": "fix_after_sending", "group": "What makes it one of a kind", "name": "Fix after sending", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "time_machine", "group": "What makes it one of a kind", "name": "Time machine", "for": "both", "step": 2, "tiers": [false, false, "30 days", "1 year"], "state": "engine"},
   {"id": "proof_of_sending", "group": "What makes it one of a kind", "name": "Proof of sending", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "to_build"},
-  {"id": "delivery_doctor", "group": "What makes it one of a kind", "name": "Delivery doctor", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "part"},
+  {"id": "delivery_doctor", "group": "What makes it one of a kind", "name": "Delivery doctor", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "quiet_hours", "group": "What makes it one of a kind", "name": "Quiet hours", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "codes_made_easy", "group": "What makes it one of a kind", "name": "Codes made easy", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "trusted_person", "group": "What makes it one of a kind", "name": "Trusted person", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
