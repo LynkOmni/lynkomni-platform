@@ -79,6 +79,8 @@ export class LiveWorkforce {
   constructor(public today: () => string) {}
   private next(prefix: string): string { this.n[prefix] = (this.n[prefix] ?? 1000) + 1; return `${prefix}-${this.n[prefix]}`; }
   private touch(): void { this.memo.clear(); }
+  /** A name was corrected: what was worked out from it is worked out again. */
+  renamed(): void { this.touch(); }
   user(id: string): WfUser | undefined { return this.users.find((u) => u.id === id); }
   private role(id: string): string { return this.user(id)?.role ?? "staff"; }
   /** The owner covers every country; HR the countries they look after (all, when none are named). */

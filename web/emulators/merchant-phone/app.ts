@@ -1883,7 +1883,7 @@ function officeHub(id: string, svc: OfficeService): string {
 }
 // ---- LynkHR, LynkProj and LynkFiles in the Business app (build section 4B step 4): the same pages as the browser, drawn by ts/src/workview.ts ----
 const WK_HUB: Record<string, WorkService> = { people: "lynkhr", projects: "lynkproject", documents: "lynkfiles" };
-const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ places: OV.places, country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), contractBook: () => OV.ct, books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), assist: (page) => OV.rd.draw(page), forecast: (page) => OV.fc.draw(page) }));
+const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ phone: adpHost.phone!, places: OV.places, country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), contractBook: () => OV.ct, books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), assist: (page) => OV.rd.draw(page), forecast: (page) => OV.fc.draw(page) }));
 let WKP = "";                                       // the page open inside its hub
 const WK_IDS = new Set(Object.values(WORK_PAGES).flatMap((ps) => ps.map((p) => p.id)));
 const wkCurrent = (svc: WorkService): string => (WORK_PAGES[svc].some((p) => p.id === WKP) ? WKP : WORK_PAGES[svc][0]!.id);
@@ -2395,7 +2395,7 @@ function fieldCtx(): FieldCtx {
 }
 function makeFieldCtx(): FieldCtx {
   return { t, lang: locale(), packs: DATA.packs as unknown as FieldCtx["packs"], packOrder: DATA.packOrder, countryName: countryNamer(locale(), DATA.packs as unknown as FieldCtx["packs"], t("sample_country")),
-    onPhone: (id, v) => { if (id.startsWith("adLdCall")) { adp().phoneTyped(id, v.country, v.digits); return; } if (id.startsWith("wy")) { WY_TYPED[id] = v.digits; S.phoneCc[id] = v.country; return; }   // sign-up keeps what is typed and never redraws on the last digit (owner report 2026-11-26)
+    onPhone: (id, v) => { if (id.startsWith("adLdCall")) { adp().phoneTyped(id, v.country, v.digits); return; } if (id === "lrCPhone") { WV.phoneTyped(id, v.country, v.digits); return; } if (id.startsWith("wy")) { WY_TYPED[id] = v.digits; S.phoneCc[id] = v.country; return; }   // sign-up keeps what is typed and never redraws on the last digit (owner report 2026-11-26)
       const was = phoneOk(id); S.phoneCc[id] = v.country; fieldState[id]?.(v.digits); if (was !== v.valid && id !== "phoneIn" && id !== "staffIn") draw(); } };
 }
 const phoneOk = (id: string, digits?: string): boolean => phoneValue(fieldCtx(), cc(id), digits ?? ({ phoneIn: S.phone, staffIn: S.staffPhone, momoIn: S.input, anumIn: S.number } as Record<string, string>)[id] ?? "").valid;
@@ -2467,7 +2467,7 @@ function act(a: string): void {
   if (sharedAct(SHV, a)) { draw(); return; }                      // the shared pages (CONNECT UPDATE 71.3)
   if (SGP.act(a, online())) { draw(); return; }                   // a suggestion card's choice (suggested connections)
   if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); hubPageInView(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
-  if (k === "wk" && lateReady() && WV.act(a)) { draw(); return; }
+  if (k === "wk" && lateReady() && WV.act(a)) { const j = WV.takeJump(); if (j) WKP = j; draw(); if (j) hubPageInView(); return; }
   if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); draw(); return; }   // LynkCart for the seller
   if ((k === "pb" || a.startsWith("toggle:pb:")) && lateReady()) { const r = pbDesk().act(a.slice(a.indexOf("pb:") + 3), online()); if (r.ask === "delete") stepUpOpen(WY, "storefront_delete", "go:sfdelete"); draw(); return; }   // the Storefront's public page
   if (k === "ot" && lateReady()) { otDesk().act(a.slice(3), { online: online(), now: nowS() }); draw(); return; }                 // an order from another sales channel

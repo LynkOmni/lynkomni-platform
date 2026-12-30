@@ -156,5 +156,127 @@
    "closed"
   ],
   "rule": "LynkHR's talent parts (section 6 leader gaps skills_mobility, succession, workforce_planning, pay_equity, handbook_ids, hr_agents). Internal moves, gigs and mentors are suggestions with their reason (the share of a position's skill needs a person's confirmed levels cover, at least match_min_bp), never a decision; a person may say they do not want to be suggested, only they offer themself as a mentor or show interest in a gig, and a manager or HR (never the person) picks. Succession benches, workforce plans and pay equity are seen only by HR and the owner. Pay equity compares the usual (median) full-time yearly pay of the organisation's own groups within one job title; groups under min_group people are only counted as hidden; gaps are whole basis points; nobody is named. The handbook keeps every version and each person acknowledges the version in force themself. An ID card carries the staff id, name, job and its valid-until day (card_months after issue); its check code is shown once and kept only as a fingerprint; a guard sees only valid, expired or not valid. LynkAssist only drafts a job post or a development plan from the records, always labelled a draft; it never decides about a person."
+ },
+ "people": {
+  "fields": [
+   "name_ref",
+   "role",
+   "manager",
+   "start_date",
+   "worker_kind",
+   "branch"
+  ],
+  "self_kept": [
+   "emergency_contact_ref",
+   "bank_ref",
+   "id_number_ref"
+  ],
+  "joining": {
+   "contract_signed": [
+    "hr",
+    0
+   ],
+   "documents": [
+    "hr",
+    0
+   ],
+   "equipment": [
+    "manager",
+    0
+   ],
+   "accounts": [
+    "hr",
+    0
+   ],
+   "training": [
+    "manager",
+    30
+   ],
+   "first_week_plan": [
+    "manager",
+    0
+   ],
+   "probation_dates": [
+    "hr",
+    0
+   ]
+  },
+  "leaving": {
+   "notice_recorded": [
+    "hr",
+    0
+   ],
+   "handover": [
+    "manager",
+    0
+   ],
+   "equipment_back": [
+    "manager",
+    0
+   ],
+   "access_closed": [
+    "hr",
+    0
+   ],
+   "final_pay_figures": [
+    "hr",
+    7
+   ],
+   "exit_interview": [
+    "hr",
+    0
+   ],
+   "certificate_of_service": [
+    "hr",
+    0
+   ]
+  },
+  "who": [
+   "hr",
+   "manager",
+   "person"
+  ],
+  "shown_after_days": 120,
+  "probation": {
+   "answers": [
+    "passed",
+    "extended",
+    "ended"
+   ],
+   "soon_days": 14,
+   "most_months": 12
+  },
+  "correction_states": [
+   "asked",
+   "corrected",
+   "unchanged"
+  ],
+  "bank_states": [
+   "waiting",
+   "in_use",
+   "refused"
+  ],
+  "case_open": {
+   "grievance": [
+    "staff"
+   ],
+   "concern": [
+    "staff"
+   ],
+   "discipline": [
+    "hr"
+   ],
+   "investigation": [
+    "hr"
+   ]
+  },
+  "case_answers": [
+   "upheld",
+   "partly",
+   "not_upheld"
+  ],
+  "calendar_days": 28,
+  "search_most": 60,
+  "rule": "The record of a person, joining and leaving, documents, cases and who is away, on the working records above. The directory shows everybody on staff to everybody on staff, only with their name, job, unit, manager and country. A record is read field by field by the rules of catalog/hr.v1.json fields. An emergency contact, a bank account and an identity number are kept only behind a reference in the private vault and never in an event, a list, a search or an export; an identity number and a bank account show only their last four characters. A person sets their own; a new bank account is used only once the owner, who is never the person paid, says yes, and the person is told either way. A person asks for a correction of a field; HR or the owner answers, always with a reason when nothing changes. Every step of a checklist has somebody who does it and a day counted from the first day (joining) or the last day (leaving); a late step is shown and blocks nothing except the final pay, as before. An organisation adds its own steps for the kinds of worker it chooses; its own step is never required for the final pay. The trial time ends on a day HR or the owner may move with a reason; somebody other than the person answers it, and an answer never ends a job by itself: leaving is entered as a change. A document is only its kind and its last day here (the file is in LynkFiles) and is seen by HR, the owner and the person, never by the manager. Grievances and concerns are raised by anybody on staff; a concern keeps nobody's name or number, not even for HR. A discipline or an investigation is opened by HR. A case is never seen or moved by the person it is about while it is handled, nor by somebody it names; the decision has a named person and a reason, and the person may appeal within the register's days to somebody who did not decide. Who is away shows the day and the name, never why."
  }
 }

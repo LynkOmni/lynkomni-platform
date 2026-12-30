@@ -5844,6 +5844,13 @@
      "lynkomni": "LynkAssist drafts job posts and development plans from the position and the person's confirmed skills, labelled drafts a person checks; it never decides about a person",
      "built": true,
      "where": "ts/src/talentlive.ts draftJobPost, draftDevelopment; ts/src/talentview.ts"
+    },
+    {
+     "id": "people_records",
+     "leader": "Employee profile with directory, organisation chart, emergency contact, bank details, documents with an end date, onboarding and offboarding tasks and cases (Workday, BambooHR)",
+     "lynkomni": "One working record for each person, read field by field by role; a directory and a chart for everybody on staff without anything private; private details behind the vault with only the last four characters shown; a new bank account used only after the owner's yes; every joining and leaving step with who does it and by when; trial time answered by a person; concerns that keep nobody's name",
+     "built": true,
+     "where": "ts/src/hrpeoplelive.ts, ts/src/hrpeopleview.ts (ts/test/hrpeople.test.ts)"
     }
    ],
    "tasks_target": 20,

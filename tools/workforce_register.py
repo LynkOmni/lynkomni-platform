@@ -42,6 +42,14 @@ def problems(r):
         out.append("talent: the top skill level, a match share in basis points, groups of 5 or more and readiness from now")
     if "never decides" not in tl.get("rule", "") or "only by HR and the owner" not in tl.get("rule", ""):
         out.append("talent: LynkAssist never decides and the sensitive parts are seen only by HR and the owner")
+    pp, with_hr = r.get("people", {}), json.load(open(os.path.join(ROOT, "catalog", "hr.v1.json"), encoding="utf-8"))
+    for which in ("joining", "leaving"):
+        if set(pp.get(which, {})) != {i["id"] for i in with_hr["checklists"][which]} or any(w not in pp["who"] or n < 0 for w, n in pp.get(which, {}).values()):
+            out.append(f"people: every step of the {which} checklist names who does it and its day")
+    if not set(pp.get("self_kept", [])) <= set(with_hr["fields"]["self_sees"]) or not set(pp.get("case_open", {})) <= set(with_hr["cases"]["kinds"]):
+        out.append("people: the kept fields and the kinds of case come from catalog/hr.v1.json")
+    if "never why" not in pp.get("rule", "") or "keeps nobody's name" not in pp.get("rule", ""):
+        out.append("people: who is away never says why and a concern keeps nobody's name")
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):

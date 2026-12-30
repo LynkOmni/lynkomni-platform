@@ -19,7 +19,7 @@ import { listToolbarHtml, saveBarHtml } from "./pagekit.js";
 import { noticeHtml } from "./errorbox.js";
 import { alertTagHtml } from "./alertcard.js";
 import { HR } from "./hr.generated.js";
-import { hrVisibleFields, leaveBalance, leaveClashes, leaveRequestOk, hrMayApprove, hrChecklist, finalPayReady, reviewShown, payChangeOk, payrollFigures, hrCaseMaySee, expiryStage, hrAssistMay } from "./hr.js";
+import { reviewShown, payChangeOk, payrollFigures, hrAssistMay } from "./hr.js";
 import type { HrRegister } from "./hr.js";
 import { PROJECT } from "./project.generated.js";
 import { taskMoveOk, taskDoneOk, projectSchedule, lateTasks, atRiskTasks, myWork, workloadFor, timeApproveOk, billableTime, projectMoney, guestSees, sprintStats } from "./project.js";
@@ -28,6 +28,8 @@ import { FILES } from "./files.generated.js";
 import { WorkforceView, WORKFORCE_PAGES } from "./workforceview.js";
 import { PayView, PAY_PAGES } from "./payview.js";
 import { TalentView, TALENT_PAGES } from "./talentview.js";
+import { HrPeopleView, HR_PEOPLE_PAGES } from "./hrpeopleview.js";
+import type { AdLeadPhone } from "./adleadview.js";
 import { PortView, PORT_PAGES, PORT_DOORS } from "./portview.js";
 import { DemandView, DEMAND_PAGES } from "./demandview.js";
 import { AgreeView, AGREE_PAGES } from "./agreeview.js";
@@ -72,13 +74,14 @@ export interface WorkCtx {
   assist?: (page: string) => string;
   /** LynkInv as LynkProj's billing door: an approved project bill becomes a LynkInv draft when its customer is kept there. */
   invoicer?: () => PfInvoicer | null;
+  /** The page's own phone field (ts/src/fields.ts), for an emergency contact. */
+  phone?: AdLeadPhone;
 }
 const WKH = HR as unknown as HrRegister, PJ = PROJECT as unknown as ProjectRegister, FL = FILES as unknown as FilesRegister;
 export const wkEsc = (s: unknown): string => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const WK_DAY = 20417;                    // the sample's "today" as a day number (tasks count days from here)
 
 interface Staff { id: string; name: string; kind: string; role: string; salary: number }
-interface Leave { id: string; staff: string; kind: string; half: number; first: string; last: string; state: string }
 
 export class WorkView {
   staff: Staff[] = [
@@ -87,12 +90,7 @@ export class WorkView {
     { id: "LOSTF-1003", name: "wk_sample_staff_3", kind: "volunteer", role: "staff", salary: 0 },
     { id: "LOSTF-1004", name: "wk_sample_staff_4", kind: "contractor", role: "staff", salary: 300000 },
   ];
-  leave: Leave[] = [
-    { id: "l1", staff: "LOSTF-1002", kind: "annual", half: 4, first: "2026-12-01", last: "2026-12-02", state: "asked" },
-    { id: "l2", staff: "LOSTF-1001", kind: "sick", half: 2, first: "2026-11-20", last: "2026-11-20", state: "approved" },
-  ];
-  joining: string[] = ["contract_signed", "documents"]; leaving: string[] = ["notice_recorded"];
-  viewAs = "manager"; payApproved = false; leaveNote = "";
+  payApproved = false;
   tasks: Task[] = [
     { id: "LOTSK-1", state: "done", days: 3, due: WK_DAY - 2, owner: "u1" }, { id: "LOTSK-2", state: "doing", days: 5, waits_on: ["LOTSK-1"], due: WK_DAY - 1, owner: "u1" },
     { id: "LOTSK-3", state: "todo", days: 2, waits_on: ["LOTSK-2"], due: WK_DAY + 3, owner: "u2" }, { id: "LOTSK-4", state: "waiting", days: 1, waits_on: ["LOTSK-3"], due: WK_DAY + 6, owner: "u1" },
@@ -108,6 +106,8 @@ export class WorkView {
   readonly pay: PayView;
   /** LynkHR's talent parts (section 6 leader gaps): moves, gigs, mentors, succession, plans, pay equity, handbook and ID cards. */
   readonly talent: TalentView;
+  /** LynkHR's people pages: directory, staff record, who is away, joining and leaving, cases, documents ending. */
+  readonly people: HrPeopleView;
   /** LynkProj's project portfolio (enterprise step 6c): portfolio, plan, shared people, money and billing. */
   readonly port: PortView;
   /** LynkProj's demand, scenarios, sprints in the plan and the risk forecast (section 6), on the same portfolio engine. */
@@ -118,6 +118,7 @@ export class WorkView {
     this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()), ...(c.places ? { places: c.places } : {}) });
     this.pay = new PayView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, ...(c.books ? { books: c.books } : {}) });
     this.talent = new TalentView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P });
+    this.people = new HrPeopleView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P, phone: () => c.phone, ...(c.country ? { country: c.country } : {}) });
     this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}), ...(c.places ? { places: c.places } : {}) });
     this.demand = new DemandView({ t: c.t, money: c.money, icon: c.icon, today: c.today, port: () => this.port });
     this.agree = new AgreeView({ t: c.t, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()), ...(c.contractBook ? { book: c.contractBook } : {}) });
@@ -145,6 +146,7 @@ export class WorkView {
     if ((WORKFORCE_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.wf.draw(page));
     if ((PAY_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.pay.draw(page));
     if ((TALENT_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.talent.draw(page));
+    if ((HR_PEOPLE_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.people.draw(page));
     if ((PORT_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.port.draw(page));
     if ((DEMAND_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.demand.draw(page));
     if ((AGREE_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.agree.draw(page));
@@ -158,14 +160,8 @@ export class WorkView {
     if (page === "hr_commission") return this.c.commission ? this.c.commission(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_commission_in_crm"))}</p>`;
     if (page === "hr_expenses" || page === "pj_expenses") return this.c.expenses ? this.c.expenses(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_expenses_in_acc"))}</p>`;
     switch (page) {
-      case "hr_people": return this.hrPeople();
-      case "hr_record": return this.hrRecord();
-      case "hr_leave": return this.hrLeave();
-      case "hr_joining": return this.hrJoining();
       case "hr_reviews": return this.hrReviews();
       case "hr_pay": return this.hrPay();
-      case "hr_cases": return this.hrCases();
-      case "hr_expiry": return this.hrExpiry();
       case "pj_projects": return this.pjProjects();
       case "pj_board": return this.pjBoard();
       case "pj_mywork": return this.pjMyWork();
@@ -184,44 +180,6 @@ export class WorkView {
   }
 
   // ---- LynkHR ------------------------------------------------------------------------------------------------------------------
-  private hrPeople(): string {
-    const rows = this.staff.map((x) => [`${this.nm(x.id)}<br><span class="of-why">${wkEsc(x.id)}</span>`, wkEsc(this.t(`wk_worker_${x.kind}`)), wkEsc(this.t(`wk_role_${x.role}`)),
-      WKH.on_payroll.includes(x.kind) ? wkEsc(this.t("wk_on_payroll")) : this.why("wk_not_on_payroll")]);
-    return `${this.head("hr_people", "wk_people_rule")}${listToolbarHtml(this.t, { hint: this.t("wk_hint_person"), chips: [], inputId: "wkSearch" })}${this.rows(rows, ["wk_col_person", "wk_col_kind", "wk_col_role", "wk_col_payroll"])}
-      <p class="note">${wkEsc(this.t("wk_assist_never"))}</p>`;
-  }
-  private hrRecord(): string {
-    const x = this.staff[1]!, self = this.viewAs === "self";
-    const shown = hrVisibleFields(WKH, self ? "staff" : this.viewAs, self);
-    const vals: Record<string, string> = { role: this.t(`wk_role_${x.role}`), worker_kind: this.t(`wk_worker_${x.kind}`), start_date: "2025-03-01", branch: this.t("wk_sample_branch"),
-      department: this.t("wk_sample_department"), manager: this.nm("LOSTF-1001"), salary: this.c.money(x.salary), pay_grade: "B2" };
-    const roles = ["owner", "hr", "manager", "staff", "self"];
-    return `${this.head("hr_record", "wk_record_rule")}<label class="of-field" for="wkViewAs"><span>${wkEsc(this.t("wk_view_as"))}</span><select id="wkViewAs" data-in="wk:viewas">${roles.map((r) =>
-      `<option value="${r}"${r === this.viewAs ? " selected" : ""}>${wkEsc(this.t(`wk_viewer_${r}`))}</option>`).join("")}</select></label>
-      <h2>${this.nm(x.id)}</h2>${this.rows(Object.keys(vals).filter((k) => shown.includes(k)).map((k) => [wkEsc(this.t(`wk_field_${k}`)), wkEsc(vals[k])]), ["wk_col_field", "wk_col_value"])}
-      <p class="note">${wkEsc(this.t(shown.includes("salary") ? "wk_record_pay_seen" : "wk_record_pay_hidden"))}</p>
-      ${self ? this.btn("wk_ask_correction", "wk:correct") : ""}`;
-  }
-  private hrLeave(): string {
-    const bal = leaveBalance(20, 6, 4);
-    const away: Record<string, number> = { "2026-12-01": 1, "2026-12-02": 1 };
-    const clash = leaveClashes(WKH, 3, away, ["2026-12-01", "2026-12-02"]);
-    const rows = this.leave.map((q) => [this.nm(q.staff), wkEsc(this.t(`wk_leave_${q.kind}`)), wkEsc(this.t("wk_half_days", { n: q.half })), `${wkEsc(q.first)} → ${wkEsc(q.last)}`,
-      q.state === "asked" ? `${hrMayApprove(q.staff, "LOSTF-1001") ? this.btn("wk_approve", `wk:leave:${q.id}:approved`, true) + this.btn("wk_decline", `wk:leave:${q.id}:declined`) : this.why("wk_not_own")}`
-        : `${this.c.chip(q.state === "approved" ? "confirmed" : "failed")} ${wkEsc(this.t(`wk_state_${q.state}`))}`]);
-    return `${this.head("hr_leave", "wk_leave_rule")}<p>${wkEsc(this.t("wk_balance", { n: bal, entitled: 20, taken: 6, carried: 4 }))}</p>
-      ${leaveRequestOk(WKH, "annual", 30, bal) ? "" : `<p class="note">${wkEsc(this.t("wk_over_balance"))}</p>`}
-      ${clash.length ? noticeHtml(this.t, { level: "warning", text: this.t("wk_clash", { days: clash.join(", ") }) }) : ""}
-      ${this.rows(rows, ["wk_col_person", "wk_col_kind", "wk_col_amount", "wk_col_dates", "wk_col_state"])}${this.leaveNote ? `<p class="note" role="status">${wkEsc(this.leaveNote)}</p>` : ""}`;
-  }
-  private hrJoining(): string {
-    const j = hrChecklist(WKH, "joining", this.joining), l = hrChecklist(WKH, "leaving", this.leaving);
-    const list = (kind: string, done: readonly string[]): string => `<ul class="rows">${(WKH.checklists[kind] ?? []).map((i) => `<li><span>${wkEsc(this.t(`wk_step_${i.id}`))}${i.must ? ` · ${wkEsc(this.t("wk_must"))}` : ""}</span>${done.includes(i.id)
-      ? `${this.c.chip("confirmed")}` : this.btn("wk_mark_done", `wk:step:${kind}:${i.id}`)}</li>`).join("")}</ul>`;
-    return `${this.head("hr_joining", "wk_checklist_rule")}<h2>${wkEsc(this.t("wk_joining", { done: j.done, total: j.total }))}</h2>${list("joining", this.joining)}
-      <h2>${wkEsc(this.t("wk_leaving", { done: l.done, total: l.total }))}</h2>${list("leaving", this.leaving)}
-      <p class="note">${wkEsc(this.t(finalPayReady(this.leaving) ? "wk_final_pay_ready" : "wk_final_pay_waits"))}</p>`;
-  }
   private hrReviews(): string {
     const counts: [string, number][] = [["self", 1], ["manager", 1], ["peer", 2], ["upward", 4], ["lesson_observation", 1]];   // a school's lesson observation (80.15): named, never anonymous
     return `${this.head("hr_reviews", "wk_reviews_rule")}${this.rows(counts.map(([k, n]) => [wkEsc(this.t(`wk_review_${k}`)), reviewShown(WKH, k, n) ? wkEsc(this.t("wk_answers", { n })) : this.why("wk_hidden_below", { n: WKH.reviews.min_answers })]), ["wk_col_kind", "wk_col_answers"])}
@@ -234,20 +192,6 @@ export class WorkView {
       <p>${wkEsc(this.t("wk_payroll_total", { amount: this.c.money(figs.reduce((a, f) => a + f.gross, 0)) }))}</p><p class="note">${wkEsc(this.t("wk_payroll_draft"))}</p>
       <div class="of-form"><h2>${wkEsc(this.t("wk_pay_review"))}</h2><p>${wkEsc(this.t("wk_pay_over_budget", { amount: this.c.money(60000), budget: this.c.money(50000) }))}</p>
       ${ok ? `<p class="note" role="status">${this.c.chip("confirmed")} ${wkEsc(this.t("wk_pay_approved"))}</p>` : saveBarHtml({ label: this.t("wk_second_approve"), act: "wk:pay2" })}</div>`;
-  }
-  private hrCases(): string {
-    const may = hrCaseMaySee(WKH, this.viewAs === "self" ? "staff" : this.viewAs, false);
-    const roles = ["owner", "hr", "manager", "staff"];
-    return `${this.head("hr_cases", "wk_cases_rule")}<label class="of-field" for="wkCaseAs"><span>${wkEsc(this.t("wk_view_as"))}</span><select id="wkCaseAs" data-in="wk:viewas">${roles.map((r) =>
-      `<option value="${r}"${r === this.viewAs ? " selected" : ""}>${wkEsc(this.t(`wk_viewer_${r}`))}</option>`).join("")}</select></label>
-      ${may ? this.rows([[wkEsc(this.t("wk_case_grievance")), wkEsc(this.t("wk_case_step_fact_finding")), "2026-12-04"], [wkEsc(this.t("wk_case_concern")), wkEsc(this.t("wk_case_step_opened")), "2026-11-30"]], ["wk_col_kind", "wk_col_step", "wk_col_due"])
-        : `<div class="of-empty"><p>${wkEsc(this.t("wk_cases_hidden"))}</p></div>`}`;
-  }
-  private hrExpiry(): string {
-    const docs: [string, string, string][] = [["LOSTF-1001", "work_permit", "2026-12-02"], ["LOSTF-1002", "licence", "2026-12-24"], ["LOSTF-1004", "contract", "2026-11-20"], ["LOSTF-1003", "medical_certificate", "2027-06-01"], ["LOSTF-1002", "teaching_licence", "2027-01-15"]];
-    return `${this.head("hr_expiry", "wk_expiry_rule")}${this.rows(docs.map(([p, k, d]) => { const st = expiryStage(WKH, d, this.c.today);
-      return [this.nm(p), wkEsc(this.t(`wk_doc_${k}`)), wkEsc(d), st === "expired" ? `${this.c.chip("failed")} ${wkEsc(this.t("wk_expired"))}` : st === null ? wkEsc(this.t("wk_not_yet")) : wkEsc(this.t("wk_days_left", { n: st }))]; }),
-      ["wk_col_person", "wk_col_document", "wk_col_ends", "wk_col_reminder"])}`;
   }
 
   // ---- LynkProj -------------------------------------------------------------------------------------------------------------
@@ -340,12 +284,10 @@ export class WorkView {
       if (d && (OUTPUT_KINDS as readonly string[]).includes(kind)) deliverOutput(d, kind as OutputKind);
       return true;
     }
-    if (this.wf.act(a) || this.pay.act(a) || this.talent.act(a) || this.port.act(a) || this.demand.act(a) || this.agree.act(a)) return true;
+    if (this.wf.act(a) || this.pay.act(a) || this.talent.act(a) || this.people.act(a) || this.port.act(a) || this.demand.act(a) || this.agree.act(a)) return true;
     if (!a.startsWith("wk:")) return false;
     const [, k = "", v = "", w = ""] = a.split(":");
-    if (k === "leave") { const q = this.leave.find((x) => x.id === v); if (q && q.state === "asked" && hrMayApprove(q.staff, "LOSTF-1001")) { q.state = w; this.leaveNote = this.t(`wk_leave_${w}_note`); } }
-    else if (k === "step") { const list = v === "joining" ? this.joining : this.leaving; if (!list.includes(w)) list.push(w); }
-    else if (k === "pay2") this.payApproved = true;
+    if (k === "pay2") this.payApproved = true;
     else if (k === "task") { const x = this.tasks.find((y) => y.id === v); if (x && taskMoveOk(PJ, x.state ?? "todo", w) && (w !== "done" || taskDoneOk(PJ, x, this.tasks))) x.state = w; }
     else if (k === "sheet") { for (const e of this.time) e.approved = true; this.sheetState = "approved"; }
     else if (k === "bill") { const b = billableTime(this.time); for (const e of this.time) if (b.ids.includes(e.id)) e.billed = true; this.billedNote = this.t("wk_billed_note", { amount: this.c.money(b.amount) }); }
@@ -353,13 +295,14 @@ export class WorkView {
     else if (k === "route") { if (this.routeStep < 2) this.routeStep += 1; else this.routeState = "approved"; }
     else if (k === "req") this.requestStateNow = v;
     else if (k === "stop") this.linkStopped = true;
-    else if (k === "correct") this.leaveNote = this.t("wk_correction_note");
     return true;
   }
   input(key: string, value: string): boolean {
-    if (this.wf.input(key, value) || this.pay.input(key, value) || this.talent.input(key, value) || this.port.input(key, value) || this.demand.input(key, value) || this.agree.input(key, value)) return true;
-    if (key === "wk:viewas") { this.viewAs = value; return true; }
+    if (this.wf.input(key, value) || this.pay.input(key, value) || this.talent.input(key, value) || this.people.input(key, value) || this.port.input(key, value) || this.demand.input(key, value) || this.agree.input(key, value)) return true;
     return key.startsWith("wk:");
   }
-  reset(): void { this.leaveNote = ""; this.billedNote = ""; }
+  phoneTyped(id: string, country: string, digits: string): boolean { return this.people.phoneTyped(id, country, digits); }
+  /** A page a button opened from another one (People to a record), once. */
+  takeJump(): string { return this.people.takeJump(); }
+  reset(): void { this.billedNote = ""; }
 }
