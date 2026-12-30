@@ -529,14 +529,14 @@ def lead_cases():
     r = random.Random(291); pick = lambda *a: r.choice(a)  # noqa: E731
     def value():
         v = {"page": pick("", "https://a.example/shop", "http://a.example", "https://a.example/x?y=1#z"), "tags": [[pick("utm_source", "utm_medium", "ad", "1x", " utm_term "), pick("spring", "a@b.example", "0788 123 456 7", "", "20261229", "café & té")] for _ in range(r.randrange(4))], "button": pick("", "shop", "buy"), "call": pick("", "+250788123456", "0788123456", "+2507881234567890"),
-             "chat": {"hello": pick("", "Hello", "x" * 301), "ready": pick([], ["When do you open?"], ["A", "a"], ["", "b"])}, "counts": pick("", "order", "basket", "moon"), "closed": pick([], ["share", "comments"], ["likes"]), "live": r.random() < .5}
+             "chat": {"hello": pick("", "Hello", "x" * 301), "ready": pick([], ["When do you open?"], ["A", "a"], ["", "b"])}, "counts": pick("", "order", "basket", "moon"), "closed": pick([], ["share", "comments"], ["likes"]), "live": r.random() < .5, "mine": r.random() < .3}
         if r.random() < .6: v["form"] = {"greet": pick("", "Welcome", "x" * 61), "asks": pick([], ["name", "phone"], ["passport"]), "own": pick([], [["Which bread?", []]], [["Which bread?", ["White", "Brown"]], ["which bread? ", []]], [["Q", ["One"]]], [["Q", ["A", "a"]]], [["x" * 81, []]]), "privacy": pick("", "https://a.example/privacy"), "end": pick("", "Thank you", "x" * 101)}
         if r.random() < .5: v["by"] = {"good": pick("", "Una Ltd ", "x" * 101), "pays": pick("Una Ltd", "")}
         return v
     out = {"wrong": [], "sent": [], "needs": [], "misses": [], "link": []}; ps = ["meta", "google", "tiktok", "x", "lynkomni", "microsoft"]
     for _ in range(300):
         v = value(); n = r.sample(["call", "form", "by"], r.randrange(4)); out["wrong"].append([v, n, LE.wrong(v, n)])
-        w = {"button": "shop", "call": "+250788123456", "form": {"greet": "", "asks": ["name"], "own": [], "privacy": "https://a.example/p"}, "by": {"good": " Una ", "pays": "Una"}, **{k: x for k, x in v.items() if k in ("chat", "live", "counts")}, "closed": pick([], ["share", "comments"])}
+        w = {"button": "shop", "call": "+250788123456", "form": {"greet": "", "asks": ["name"], "own": [], "privacy": "https://a.example/p"}, "by": {"good": " Una ", "pays": "Una"}, **{k: x for k, x in v.items() if k in ("chat", "live", "counts", "mine")}, "closed": pick([], ["share", "comments"])}
         a = [w, r.choice(ps), r.sample(["page", "call", "form", "chat"], r.randrange(3)), r.sample(["RW", "FR"], r.randrange(3))]; out["sent"].append([a, LE.sent(*a)])
         a = [r.sample(["page", "call", "form"], r.randrange(4)), r.sample(ps, r.randrange(4)), r.sample(["RW", "FR", "DE"], r.randrange(3))]; out["needs"].append([a, LE.needs(*a)]); a = [v, r.sample(ps, r.randrange(1, 5))]; out["misses"].append([a, LE.misses(*a)])
     for p in ("", "https://a.example", "https://a.example/x?y=1", "https://a.example/x?", "https://a.example/x#top", "https://a.example/x?y=1&"): out["link"].append([[p, t := [["utm_source", "Lynk Ads"], [" utm_term ", "café & té's (1)!*"]], c := "c1.meta"], LE.link(p, t, c)]); out["link"].append([[p, [], ""], LE.link(p, [], "")])

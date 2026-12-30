@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "7a560abd7d1292b1d8e913b7d1885d31a67baa3f2cdd0a1835b3278a7eec9845",
+ "source_sha256": "43303a653a2b1c5b5f18af4fae085be8848e2c707d79f9d88bade922e7dd63f3",
  "texts": {
   "adp_title": "आपके विज्ञापन",
   "adp_new": "नया विज्ञापन",
@@ -1380,6 +1380,8 @@
   "adp_ex_heading": "शीर्षक",
   "adp_hd_brands": "ब्रांड",
   "adp_hd_courses": "कोर्स",
-  "adp_hd_services": "सेवाएँ"
+  "adp_hd_services": "सेवाएँ",
+  "adp_ld_mine": "मेरे कारोबार का नाम और लोगो",
+  "adp_ex_prices": "कुछ उत्पाद और उनकी कीमतें"
  }
 }

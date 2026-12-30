@@ -23,6 +23,9 @@ class AdLead:
         if not c.get("lead"): return {}
         out = LEAD.sent(c["lead"], platform_of(k), F.FORMAT[f].get("opens", []), {x for g in c["of"].values() for x in g["who"].get("countries", [])})
         if "counts" in out and platform_of(k) not in self.x._row(c["org"]).get("tags", ()): del out["counts"]                     # without its own tag there a platform cannot see it; LynkOmni still counts it
+        if "mine" in out:                                                                                                       # the shop's own name where it fits, and the logo that the scan let through
+            name = str(self.x._row(c["org"]).get("shop") or ""); logo = [i["id"] for i in self.x.p.images.shown(c["org"], "logo")]; out["mine"] = {**({"name": name} if 0 < len(name) <= LEAD.R["mine"]["name"] else {}), **({"logo": logo[0]} if logo else {})}
+            if not out["mine"]: del out["mine"]
         return out
 
     def face(self, who, platform, ref=None):

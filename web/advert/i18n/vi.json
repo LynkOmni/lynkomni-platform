@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7a560abd7d1292b1d8e913b7d1885d31a67baa3f2cdd0a1835b3278a7eec9845",
+ "source_sha256": "43303a653a2b1c5b5f18af4fae085be8848e2c707d79f9d88bade922e7dd63f3",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -1380,6 +1380,8 @@
   "adp_ex_heading": "Tiêu đề",
   "adp_hd_brands": "Thương hiệu",
   "adp_hd_courses": "Khóa học",
-  "adp_hd_services": "Dịch vụ"
+  "adp_hd_services": "Dịch vụ",
+  "adp_ld_mine": "Tên và logo của doanh nghiệp tôi",
+  "adp_ex_prices": "Vài sản phẩm và giá của chúng"
  }
 }

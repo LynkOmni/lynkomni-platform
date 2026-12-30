@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "7a560abd7d1292b1d8e913b7d1885d31a67baa3f2cdd0a1835b3278a7eec9845",
+ "source_sha256": "43303a653a2b1c5b5f18af4fae085be8848e2c707d79f9d88bade922e7dd63f3",
  "texts": {
   "adp_title": "Àwọn ìpolówó yín",
   "adp_new": "Ìpolówó tuntun",
@@ -1380,6 +1380,8 @@
   "adp_ex_heading": "Àkọlé",
   "adp_hd_brands": "Àmì ọjà",
   "adp_hd_courses": "Ẹ̀kọ́ gígùn",
-  "adp_hd_services": "Iṣẹ́"
+  "adp_hd_services": "Iṣẹ́",
+  "adp_ld_mine": "Orúkọ àti àmì ìdánimọ̀ iṣẹ́ mi",
+  "adp_ex_prices": "Àwọn ọjà díẹ̀ àti iye owó wọn"
  }
 }

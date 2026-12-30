@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "7a560abd7d1292b1d8e913b7d1885d31a67baa3f2cdd0a1835b3278a7eec9845",
+ "source_sha256": "43303a653a2b1c5b5f18af4fae085be8848e2c707d79f9d88bade922e7dd63f3",
  "texts": {
   "adp_title": "ڕیکلامەکانت",
   "adp_new": "ڕیکلامی نوێ",
@@ -1380,6 +1380,8 @@
   "adp_ex_heading": "سەردێڕ",
   "adp_hd_brands": "براندەکان",
   "adp_hd_courses": "خولەکان",
-  "adp_hd_services": "خزمەتگوزارییەکان"
+  "adp_hd_services": "خزمەتگوزارییەکان",
+  "adp_ld_mine": "ناو و لۆگۆی کارەکەم",
+  "adp_ex_prices": "چەند بەرهەمێک و نرخەکانیان"
  }
 }

@@ -5,6 +5,8 @@
  "sources": {
   "tt_open": "https://ads.tiktok.com/resources/help/article/how-to-turn-off-comments-for-an-ad-group",
   "tt_button": "https://ads.tiktok.com/help/article?aid=10007090",
+  "google_mine": "https://support.google.com/google-ads/answer/14528220",
+  "microsoft_mine": "https://learn.microsoft.com/en-in/advertising/guides/entity-hierarchy-limits?view=bingads-13",
   "meta_counts": "https://developers.facebook.com/documentation/meta-pixel/reference",
   "google_counts": "https://developers.google.com/google-ads/api/reference/rpc/v22/ConversionActionCategoryEnum.ConversionActionCategory",
   "tt_counts": "https://ads.tiktok.com/help/article/standard-events-parameters",
@@ -69,6 +71,11 @@
  },
  "place": {
   "on": ["google"]
+ },
+ "mine": {
+  "name": 25,
+  "on": ["google", "microsoft"],
+  "why": "A search website shows the name and the logo of the business beside its ad once it has checked them; a longer name is refused there."
  },
  "by": {
   "name": 100,

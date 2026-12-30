@@ -1373,5 +1373,7 @@
  "adp_ex_heading": "Heading",
  "adp_hd_brands": "Brands",
  "adp_hd_courses": "Courses",
- "adp_hd_services": "Services"
+ "adp_hd_services": "Services",
+ "adp_ld_mine": "The name and logo of my business",
+ "adp_ex_prices": "A few products and their prices"
 }

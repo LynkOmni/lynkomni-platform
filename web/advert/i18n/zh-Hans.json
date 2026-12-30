@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "7a560abd7d1292b1d8e913b7d1885d31a67baa3f2cdd0a1835b3278a7eec9845",
+ "source_sha256": "43303a653a2b1c5b5f18af4fae085be8848e2c707d79f9d88bade922e7dd63f3",
  "texts": {
   "adp_title": "你的广告",
   "adp_new": "新广告",
@@ -1380,6 +1380,8 @@
   "adp_ex_heading": "标题",
   "adp_hd_brands": "品牌",
   "adp_hd_courses": "课程",
-  "adp_hd_services": "服务"
+  "adp_hd_services": "服务",
+  "adp_ld_mine": "我的商家名称和标志",
+  "adp_ex_prices": "几件商品及其价格"
  }
 }

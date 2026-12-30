@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "7a560abd7d1292b1d8e913b7d1885d31a67baa3f2cdd0a1835b3278a7eec9845",
+ "source_sha256": "43303a653a2b1c5b5f18af4fae085be8848e2c707d79f9d88bade922e7dd63f3",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -1380,6 +1380,8 @@
   "adp_ex_heading": "Naslov",
   "adp_hd_brands": "Brendovi",
   "adp_hd_courses": "Kursevi",
-  "adp_hd_services": "Usluge"
+  "adp_hd_services": "Usluge",
+  "adp_ld_mine": "Naziv i logotip mog poslovanja",
+  "adp_ex_prices": "Nekoliko proizvoda i njihove cijene"
  }
 }

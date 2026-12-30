@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "7a560abd7d1292b1d8e913b7d1885d31a67baa3f2cdd0a1835b3278a7eec9845",
+ "source_sha256": "43303a653a2b1c5b5f18af4fae085be8848e2c707d79f9d88bade922e7dd63f3",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -1380,6 +1380,8 @@
   "adp_ex_heading": "見出し",
   "adp_hd_brands": "ブランド",
   "adp_hd_courses": "講座",
-  "adp_hd_services": "サービス"
+  "adp_hd_services": "サービス",
+  "adp_ld_mine": "自分の店の名前とロゴ",
+  "adp_ex_prices": "いくつかの商品とその価格"
  }
 }

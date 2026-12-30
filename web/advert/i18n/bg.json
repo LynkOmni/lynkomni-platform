@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "7a560abd7d1292b1d8e913b7d1885d31a67baa3f2cdd0a1835b3278a7eec9845",
+ "source_sha256": "43303a653a2b1c5b5f18af4fae085be8848e2c707d79f9d88bade922e7dd63f3",
  "texts": {
   "adp_title": "Вашите обяви",
   "adp_new": "Нова обява",
@@ -1380,6 +1380,8 @@
   "adp_ex_heading": "Заглавие",
   "adp_hd_brands": "Марки",
   "adp_hd_courses": "Курсове",
-  "adp_hd_services": "Услуги"
+  "adp_hd_services": "Услуги",
+  "adp_ld_mine": "Името и логото на моя бизнес",
+  "adp_ex_prices": "Няколко продукта и техните цени"
  }
 }

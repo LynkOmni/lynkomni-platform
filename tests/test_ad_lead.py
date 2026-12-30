@@ -46,5 +46,13 @@ class Lead(Base):
         self.assertEqual([w("g_more", v) for v in (["Free delivery"], ["Free delivery", "Open on Sundays"], ["面" * 12, "b"], ["面" * 13, "b"])], [["few"], [], [], ["lines"]]); self.assertEqual((w("g_words", ["x" * 81]), w("m_words", ["x" * 81]), w("g_words_no", ["cheap"])), (["lines"], [], ["with"]))
         i, bad, _ = self.ad(["google_search"], None, extras={"g_words": ["fresh bread", "[bakery huye]"], "g_words_no": ["jobs"]}); self.assertEqual(bad, []); self.assertEqual(self.sent(i, "google")["extras"], {"g_words": ["fresh bread", "[bakery huye]"], "g_words_no": ["jobs"]})
 
+    def test_a_list_prices_an_offer_and_the_name_under_a_search_ad(self):
+        w = lambda i, v, **c: X.wrong(i, v, {"link": PAGE, **c})  # noqa: E731
+        self.assertEqual([w("g_list", {"head": h, "lines": v}) for h, v in (("types", ["Rye", "White", "Brown"]), ("types", ["Rye", "White"]), ("breads", ["Rye", "White", "Brown"]), ("brands", ["Rye", "rye", "White"]), ("types", ["x" * 26, "White", "Brown"]))], [[], ["few"], ["pick"], ["many"], ["lines"]])
+        g = {f"p{n}": True for n in range(9)}; self.assertEqual([w("g_price", v, goods=g) for v in (["p0", "p1", "p2"], ["p0", "p1"], list(g), ["p0", "p1", "gone"])], [[], ["few"], ["many"], ["gone"]])
+        i, bad, _ = self.ad(["google_search"], {"mine": True}); self.assertEqual(bad, []); self.assertEqual(self.sent(i, "google")["mine"], {"name": self.x._row("m1")["shop"]})
+        now = lambda: self.x.lead_._of(self.x.camps[i], "google", "google_search")  # noqa: E731
+        self.x._row("m1")["shop"] = "x" * 26; self.assertNotIn("mine", now()); self.x.p.images.shown = lambda o, k: [{"id": "pic7"}] if (o, k) == ("m1", "logo") else []; self.assertEqual(now()["mine"], {"logo": "pic7"})
+
 
 for n in [n for n in dir(Base) if n.startswith("test_")]: setattr(Lead, n, None)

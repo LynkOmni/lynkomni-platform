@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "7a560abd7d1292b1d8e913b7d1885d31a67baa3f2cdd0a1835b3278a7eec9845",
+ "source_sha256": "43303a653a2b1c5b5f18af4fae085be8848e2c707d79f9d88bade922e7dd63f3",
  "texts": {
   "adp_title": "Your ads",
   "adp_new": "New ad",
@@ -1380,6 +1380,8 @@
   "adp_ex_heading": "Heading",
   "adp_hd_brands": "Brands",
   "adp_hd_courses": "Courses",
-  "adp_hd_services": "Services"
+  "adp_hd_services": "Services",
+  "adp_ld_mine": "The name and logo of my business",
+  "adp_ex_prices": "A few products and their prices"
  }
 }

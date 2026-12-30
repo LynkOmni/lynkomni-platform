@@ -68,18 +68,19 @@ def sent(v, platform, opens, lands):
     if v.get("closed") and platform in R["closed"]["on"]: out["closed"] = [k for k in R["closed"]["what"] if k in v["closed"]]
     if v.get("counts") and platform in R["counts"]["on"]: out["counts"] = v["counts"]
     if v.get("live") and platform in R["place"]["on"]: out["live"] = True
+    if v.get("mine") and platform in R["mine"]["on"]: out["mine"] = True
     if v.get("by") and platform in BY["on"] and set(lands) & set(BY["lands"]): out["by"] = {k: v["by"][k].strip() for k in ("good", "pays")}
     return out
 
 
 def misses(v, platforms):
     """The platforms that keep their own way: {choice: [platform]}; the ad runs there without the choice."""
-    has = {"button": R["buttons"]["on"], "counts": R["counts"]["on"], "closed": R["closed"]["on"], "live": R["place"]["on"]}
+    has = {"button": R["buttons"]["on"], "counts": R["counts"]["on"], "closed": R["closed"]["on"], "live": R["place"]["on"], "mine": R["mine"]["on"]}
     return {k: [p for p in platforms if p not in on] for k, on in has.items() if v.get(k) and any(p not in on for p in platforms)}
 
 
 def problems():
     """What is wrong with the register itself."""
-    b = R["buttons"]; on = [*b["on"], *CHAT["on"], *R["closed"]["on"], *R["place"]["on"], *R["counts"]["on"], *BY["on"]]
+    b = R["buttons"]; on = [*b["on"], *CHAT["on"], *R["closed"]["on"], *R["place"]["on"], *R["counts"]["on"], *R["mine"]["on"], *BY["on"]]
     from core import ad_formats as F
     return [["button", g] for g, w in b["first"].items() if w not in b["words"] or g not in F.R["goals"]] + [["platform", p] for p in on if p not in F.PLATFORM]

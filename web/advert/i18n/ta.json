@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "7a560abd7d1292b1d8e913b7d1885d31a67baa3f2cdd0a1835b3278a7eec9845",
+ "source_sha256": "43303a653a2b1c5b5f18af4fae085be8848e2c707d79f9d88bade922e7dd63f3",
  "texts": {
   "adp_title": "உங்கள் விளம்பரங்கள்",
   "adp_new": "புதிய விளம்பரம்",
@@ -1380,6 +1380,8 @@
   "adp_ex_heading": "தலைப்பு",
   "adp_hd_brands": "பிராண்டுகள்",
   "adp_hd_courses": "பயிற்சிகள்",
-  "adp_hd_services": "சேவைகள்"
+  "adp_hd_services": "சேவைகள்",
+  "adp_ld_mine": "என் வணிகத்தின் பெயரும் லோகோவும்",
+  "adp_ex_prices": "சில பொருட்களும் அவற்றின் விலைகளும்"
  }
 }

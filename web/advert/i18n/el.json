@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "7a560abd7d1292b1d8e913b7d1885d31a67baa3f2cdd0a1835b3278a7eec9845",
+ "source_sha256": "43303a653a2b1c5b5f18af4fae085be8848e2c707d79f9d88bade922e7dd63f3",
  "texts": {
   "adp_title": "Οι διαφημίσεις σας",
   "adp_new": "Νέα διαφήμιση",
@@ -1380,6 +1380,8 @@
   "adp_ex_heading": "Τίτλος",
   "adp_hd_brands": "Επωνυμίες",
   "adp_hd_courses": "Σειρές μαθημάτων",
-  "adp_hd_services": "Υπηρεσίες"
+  "adp_hd_services": "Υπηρεσίες",
+  "adp_ld_mine": "Το όνομα και το λογότυπο της επιχείρησής μου",
+  "adp_ex_prices": "Μερικά προϊόντα και οι τιμές τους"
  }
 }
