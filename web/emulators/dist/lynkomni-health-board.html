@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oY/DbefpAw9KQ1Oq2DBEHSPVXtXafmLB6g957D21/l8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9El4sQpOs/D1cgxEGAoPJfL92CI9Gr+ZyL7Svc6TN+I='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waiting Room Screen on LynkDScreen</title>
 <meta name="description" content="Interactive emulator of a clinic's waiting room screen: which number goes to which room, how many wait and about how long, read aloud in up to two languages.">
@@ -7044,7 +7044,7 @@ function ideasSheetHtml(H, t, icon, serviceName) {
         const stars = IDEAS.rating.scale.map((s) => `<button type="button" class="fk-star" aria-pressed="${s <= H.stars && H.stars > 0}" data-act="fk:star:${s}" aria-label="${s}, ${idEsc(t(`fk_star_${idStarWord(s)}`))}"><strong aria-hidden="true">${s}</strong><span>${idEsc(t(`fk_star_${idStarWord(s)}`))}</span></button>`).join("");
         return `<section class="fk-sheet" aria-labelledby="fkT"><h2 id="fkT">${idEsc(t("fk_rate"))}</h2><p class="fk-for">${idEsc(t("fk_rate_q", { service: svc }))}</p>
       <div class="fk-stars" role="group" aria-label="${idEsc(t("fk_rate"))}">${stars}</div>${H.stars ? `<p class="fk-chosen">${idEsc(t(`fk_star_${idStarWord(H.stars)}`))}</p>` : ""}
-      ${idField("fkFollow", "fk:follow", t("fk_follow"), t("fk_follow_hint"), H.follow)}<p class="fk-note">${icon("ui-lock")}<span>${idEsc(t("fk_private_note"))}</span></p>${idErr(t, H.error)}
+      ${idField("fkFollow", "fk:follow", t("fk_follow"), t("fk_follow_hint"), H.follow)}${idErr(t, H.error)}
       <div class="fk-actions"><button type="button" class="fk-primary" data-act="fk:rated">${idEsc(t("fk_send"))}</button><button type="button" class="fk-secondary" data-act="fk:skip">${idEsc(t("fk_skip"))}</button></div></section>`;
     }
     if (H.mode === "sent")
