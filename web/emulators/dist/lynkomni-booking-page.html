@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-f7DidAcKanyhV0BSEn6vVplVE0q2KPC73Lod40uZ8XU=' 'sha256-4SjZR/79+gdYp3zGhu1ZC1qKxWHxFjINNzY0fqh1yio='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-f7DidAcKanyhV0BSEn6vVplVE0q2KPC73Lod40uZ8XU=' 'sha256-0p+S7ntjQ9pdPcu4mK6SOsEk8cDGwaenlVAQIUyD0Fw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -37285,6 +37285,57 @@ function calFile(x, made) {
 }
 function calKeep(name, text) { const u = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = `${name}.ics`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
 
+// ---- ts/src/followcloud.js
+const FC_MOST = 40;
+class FollowCloud {
+    tell;
+    kind;
+    rows = [];
+    constructor(tell, kind) {
+        this.tell = tell;
+        this.kind = kind;
+    }
+    async read() { const r = await this.tell("follows", {}); if (r)
+        this.rows = r["follows"].filter((x) => x.kind === this.kind); }
+    async add(w, under) { const r = await this.tell("follow", { ...w, list: w.list.slice(0, FC_MOST), kind: this.kind, under }); if (r)
+        await this.read(); return !!r; }
+    async stop(id) { if (await this.tell("unfollow", { id }))
+        this.rows = this.rows.filter((x) => x.id !== id); }
+}
+class PracticeFollows {
+    price;
+    l = [];
+    n = 0;
+    constructor(price) {
+        this.price = price;
+    }
+    low(l) { const p = l.flatMap((x) => this.price(x) ?? []); return p.length ? Math.min(...p) : null; }
+    answer(op, a) {
+        if (op === "follow") {
+            const w = a, low = this.low(w.list);
+            if (low === null)
+                return { ok: false, why: "full" };
+            if (low <= w.under)
+                return { ok: false, why: "cheaper" };
+            this.l = [...this.l.filter((x) => x.view !== w.view), { id: `f${++this.n}`, kind: w.kind, view: w.view, under: w.under, currency: w.currency, until: w.date, told: null, list: w.list }];
+            return { ok: true, id: `f${this.n}` };
+        }
+        if (op === "unfollow") {
+            this.l = this.l.filter((x) => x.id !== a["id"]);
+            return { ok: true };
+        }
+        if (op !== "follows")
+            return null;
+        for (const x of this.l)
+            if (x.told === null) {
+                const n = this.low(x.list);
+                if (n !== null && n <= x.under)
+                    x.told = n;
+            }
+        return { ok: true, follows: this.l.map(({ list: _l, ...x }) => x) };
+    }
+}
+
 // ---- ts/src/shoppart.js
 
 
@@ -37303,6 +37354,33 @@ class ShopPart extends MpPart {
     whyWord(w) { return SHP_WHY[w] ?? "bo_why_full"; }
     relook(_o) { return null; }
     when2(_o) { return null; }
+    /** The search as it stands, in the page's own words; "": it cannot be followed. */ viewNow() { return ""; }
+    wanted(_view) { return null; }
+    /** What the cloud should look at for this search; null: nothing to follow. */ wantNow() { return null; }
+    /** On a real page the prices are followed by the cloud. */ get followed() { return null; }
+    followRead() { const F = this.followed; if (F)
+        void F.read().then(() => { this.followFill(); this.h.did?.(null); }); }
+    followFill() { const F = this.followed; if (F)
+        this.follows = F.rows.flatMap((r) => { const w = this.wanted(r.view); return w ? [{ ...w, id: r.view, under: r.under + 1, told: r.told, until: r.until, low: () => null, at: r.id }] : []; }); }
+    followDo(k, v) {
+        const F = this.followed, view = this.viewNow(), w = this.wanted(view), done = () => { this.followFill(); this.h.did?.(null); };
+        if (k === "unfollow") {
+            const at = this.follows.find((f) => f.id === v)?.at;
+            this.follows = this.follows.filter((f) => f.id !== v);
+            if (F && at)
+                void F.stop(at).then(done);
+            return;
+        }
+        if (!w)
+            return;
+        if (!F) {
+            this.follow({ ...w, id: view, under: Number(v) });
+            return;
+        }
+        const x = this.wantNow();
+        if (x?.list.length)
+            void F.add({ ...x, view, currency: this.h.currency() }, Number(v) - 1).then(done);
+    }
     dec(n) { return new Intl.NumberFormat(this.k.locale, { maximumFractionDigits: 1 }).format(n); }
     span(a, b) { return a === b ? this.date(a) : `${this.date(a)} – ${this.date(b)}`; }
     thumb(name, cls = "sl-pic") { return `<span class="${cls}" aria-hidden="true">${this.h.pic?.(name) ?? this.k.icon("ui-home")}</span>`; }
@@ -37493,8 +37571,9 @@ class ShopPart extends MpPart {
         }
         if (k === "saidgo")
             return null;
-        if (k === "unfollow") {
-            this.follows = this.follows.filter((f) => f.id !== v);
+        if (k === "unfollow" || k === "follow") {
+            if (this.h.online())
+                this.followDo(k, v);
             return null;
         }
         if (k === "followed") {
@@ -37658,7 +37737,7 @@ class ShopPart extends MpPart {
     }
     ahead(n, from = 1) { return Array.from({ length: n }, (_, i) => { const d = bkDay(this.today(), i + from); return [d, this.date(d)]; }); }
 }
-const SHP_WHY = { over: "bo_why_over", not_now: "bo_why_over", changed: "bc_st_w_changed", same: "bc_st_w_same", too_near: "bc_st_w_near", pay_first: "bo_why_pay_first", past: "bo_why_past", time: "bo_why_time", closed: "bo_why_time" };
+const SHP_WHY = { plan: "bc_alert_pass", cheaper: "bc_alert_cheap", over: "bo_why_over", not_now: "bo_why_over", changed: "bc_st_w_changed", same: "bc_st_w_same", too_near: "bc_st_w_near", pay_first: "bo_why_pay_first", past: "bo_why_past", time: "bo_why_time", closed: "bo_why_time" };
 
 // ---- ts/src/wheelshop.js
 
@@ -38088,6 +38167,7 @@ class LiveOffers {
 // ---- ts/src/offercloud.js
 
 
+
 const OC_PIC = { tour: "walk", class: "yoga", table: "table", appointment: "hair", space: "meeting", ride: "car", event: "stage", cinema: "screen" };
 class OrderCloud {
     C;
@@ -38111,6 +38191,7 @@ class OrderCloud {
     async cancel(id, back) { const o = this.at(id); return !!o && !!(await this.C.go(o.m, "order_cancel", { order: id, back }).then((r) => { this.mirror(); return r; })); }
     async cost(id) { const o = this.at(id), r = o ? await this.C.tell(o.m, "cost", { order: id }) : null; return r ? { fee: r["fee"], back: r["back"] } : null; }
     say(booking, words, key, lang) { return this.C.say(booking, words, key, lang); }
+    follows(kind) { return new FollowCloud((op, a) => this.C.tell("", op, a), kind); }
     async kept() { const r = await this.C.tell("", "saved", {}); if (r)
         this.saved = new Set(r["saved"].map((x) => x.id)); }
     async keep(kind, id, on) { const r = await this.C.tell("", "save", { kind, id, on }); if (r) {
@@ -38130,6 +38211,7 @@ class OfferCloud extends OrderCloud {
         this.L = L;
         this.h = h;
     }
+    name(service) { return [this.C.business(service), this.C.own_id(service)]; }
     fill(rows) {
         const B = this.L.B;
         for (const r of rows) {
@@ -38464,6 +38546,7 @@ class StayCloud extends OrderCloud {
     } }
     async ask(h, words, lang) { const s = this.first(h), r = await this.C.tell(this.C.business(s), "ask_first", { service: this.C.own_id(s), words, key: this.h.key(), lang }); if (r)
         await this.read(h); return !!r; }
+    wantNow(where, a, kinds) { return this.E.find(where, a, { kinds }, "price").map((r) => ({ in: "bookings", business: this.C.business(r.house.place), ask: { list: r.best.rooms.map((x) => this.one(x.rate, a, x.group)) } })); }
     save(h, on) { return this.keep("hotel", h.id, on); }
 }
 
@@ -38697,7 +38780,7 @@ class OfferPart extends ShopPart {
             n.set(kind, m); return [...n].filter(([k]) => k !== "thanks").map(([kind, m]) => ({ kind, n: m })); }
     async toldSpot(id) { const s = this.spots.get(id), r = this.O.get(id)?.refs[0]; if (s && r && (await this.cloud?.say(r, `${this.t("bc_of_spot")}: ${s}`, `spot-${id}`, this.k.lang)))
         this.spots.delete(id); }
-    ready() { void this.cloud; }
+    ready() { void this.cloud; this.followRead(); }
     refusedBy(why) { this.S.why = why === "offline" ? "bc_offline" : this.whyWord(why); }
     async answered(id) { const was = this.O.get(id), next = was?.next?.paying ? "bc_st_n_done" : was?.state === "booked" ? "bc_of_thanked" : "", o = await this.cloud?.paid(id); if (!o)
         return false; if (next)
@@ -38780,9 +38863,16 @@ class OfferPart extends ShopPart {
     compare(rows) { const l = this.S.cmp.map((id) => rows.find((r) => r.item.id === id)).filter((r) => !!r), svc = this.S.svc, yes = (b) => this.t(b ? "bc_st_yes" : "bc_f_v_no"), has = [...new Set(l.flatMap((r) => r.item.facts))]; return l.length < 2 ? "" : this.table(l.map((r) => [r.item.id, r.item.name]), [[this.t("bc_full_price"), l.map((r) => r.low ? this.money(r.low) : this.t("bc_free"))], [this.t("bc_st_score"), l.map((r) => this.score(r.item.score))], [this.t("bc_v_how_long"), l.map((r) => this.long(this.L.way(r.item) === "hours" ? this.S.ask.minutes : r.item.options[0].minutes))], [this.t("bc_st_o_near"), l.map((r) => this.t("bc_st_km", { n: this.dec(Math.round(r.item.metres / 100) / 10) }))], [this.t("bc_st_free"), l.map((r) => yes(r.item.free_h === "flexible"))], ...has.map((k) => [this.fact(svc, k), l.map((r) => yes(r.item.facts.includes(k)))])]) + this.askBox(l.map((r) => r.item.id).join(), Object.fromEntries(l.map((r) => [r.item.id, r.item.name]))); }
     listPage() {
         const S = this.S, rows = this.rows(), low = rows.length ? Math.min(...rows.map((r) => r.low)) : 0, p = this.part, more = p ? p.html().replace(/^<div class="bc-head">.*?<\/div>/s, "") : "";
-        return `${this.head(this.t(OV_NAME[S.svc]))}${this.search()}${this.say()}${this.compare(rows)}<div class="fv-cols"><div class="fv-side">${this.filters()}</div><div class="fv-rest">${this.followBtn(low || null, this.key())}${rows.length ? `${this.foundBar(rows.length)}${this.pick("sort", this.t("bc_order"), S.sort, OFFERS.sorts.map((k) => [k, this.t(OV_SORT[k])]), "most_used")}<ul class="bc-list" data-order="fixed" data-why="most_used">${rows.map((r, i) => this.row1(r, S.map ? i + 1 : 0)).join("")}</ul>${this.sub(this.t("bc_st_no_pay"))}` : this.info(this.t("bc_of_none"), "info", { how: this.t("bc_none_how") })}</div></div>${this.followList()}${more ? `<section class="sl-more">${this.h2(this.t(`bc_of_also_${S.svc}`))}${more}</section>` : ""}`;
+        return `${this.head(this.t(OV_NAME[S.svc]))}${this.search()}${this.say()}${this.compare(rows)}<div class="fv-cols"><div class="fv-side">${this.filters()}</div><div class="fv-rest">${(this.real && !S.ask.day ? "" : this.followBtn(low || null, this.viewNow()))}${rows.length ? `${this.foundBar(rows.length)}${this.pick("sort", this.t("bc_order"), S.sort, OFFERS.sorts.map((k) => [k, this.t(OV_SORT[k])]), "most_used")}<ul class="bc-list" data-order="fixed" data-why="most_used">${rows.map((r, i) => this.row1(r, S.map ? i + 1 : 0)).join("")}</ul>${this.sub(this.t("bc_st_no_pay"))}` : this.info(this.t("bc_of_none"), "info", { how: this.t("bc_none_how") })}</div></div>${this.followList()}${more ? `<section class="sl-more">${this.h2(this.t(`bc_of_also_${S.svc}`))}${more}</section>` : ""}`;
     }
-    key() { const a = this.S.ask; return JSON.stringify([this.S.svc, a.day, a.n, a.groups, a.minutes, this.S.f]); }
+    fc = null;
+    get followed() { const C = this.cloud; return C ? (this.fc ??= C.follows(`offer-${this.svcs[0]}`)) : null; }
+    viewNow() { const S = this.S; return JSON.stringify([S.svc, S.ask, S.f]); }
+    wanted(view) {
+        const [svc, A, F] = JSON.parse(view), S = this.S;
+        return { name: this.t(F.cat ? `bc_of_k_${F.cat}` : OV_NAME[svc]), sub: `${A.day ? this.date(A.day) : this.t("bc_of_any_day")} · ${this.t("bc_people")}: ${this.num(this.people(A))}`, until: A.day || bkDay(this.today(), 60), low: () => { const l = this.L.find(svc, A, F, "price")[0]; return l ? l.low : null; }, back: () => { S.svc = svc; S.ask = { ...A }; S.f = { ...F }; S.sort = "price"; S.at = "list"; } };
+    }
+    wantNow() { const S = this.S, C = this.cloud; return { date: S.ask.day, list: this.L.find(S.svc, S.ask, S.f, "price").flatMap((r) => r.item.options.map((o) => { const [business, service] = C.name(this.L.svcOf(r.item, { ...S.ask, option: o.id })); return { in: "listing", business, ask: { service, date: S.ask.day, guests: this.people(S.ask), ...(Object.keys(S.ask.groups).length ? { groups: S.ask.groups } : {}), ...(S.svc === "space" && S.ask.minutes ? { minutes: S.ask.minutes } : {}) } }; })) }; }
     pins() { return !this.lent && this.S.at === "list" && this.S.map ? this.rows().map((r, i) => ({ id: r.item.id, name: r.item.name, at: r.item.at, no: this.num(i + 1) })) : []; }
     cards(svc) { return this.L.items.filter((x) => x.svc === svc).map((x) => ({ name: x.name, sub: this.t(`bc_of_k_${x.cat}`), price: x.options[0].price ? this.t("bs_from", { amount: this.money(x.options[0].price) }) : this.t("bc_free"), pic: x.pic, act: `bk:offer:${svc}~${x.id}` })); }
     offer(id) { const x = this.L.item(id); if (!x)
@@ -39028,11 +39118,6 @@ class OfferPart extends ShopPart {
             this.sameTable(S.to);
             return null;
         }
-        if (k === "follow") {
-            const A = { ...S.ask, groups: { ...S.ask.groups } }, F = { ...S.f }, svc = S.svc;
-            this.follow({ id: this.key(), name: this.t(F.cat ? `bc_of_k_${F.cat}` : OV_NAME[svc]), sub: `${A.day ? this.date(A.day) : this.t("bc_of_any_day")} · ${this.t("bc_people")}: ${this.num(this.people(A))}`, under: Number(v), until: A.day || bkDay(this.today(), 60), low: () => { const l = this.L.find(svc, A, F, "price")[0]; return l ? l.low : null; }, back: () => { S.svc = svc; S.ask = { ...A }; S.f = { ...F }; S.sort = "price"; S.at = "list"; } });
-            return null;
-        }
         if (k === "open" && o) {
             const b = this.L.books.get(o.id);
             S.to = { ...b.ask, groups: { ...b.ask.groups }, option: b.option };
@@ -39163,6 +39248,7 @@ class OfferPart extends ShopPart {
 
 
 
+
 const OP_WAYS = { session: "tickets", table: "table", time: "time", hours: "thing" };
 class OrderPractice {
     h;
@@ -39198,7 +39284,28 @@ class OrderPractice {
     want(w) { const pay = this.h.code(); for (const [k, v] of this.wants)
         if (v.order === w.order && v.kind === w.kind)
             this.wants.delete(k); this.wants.set(pay, w); return { ok: true, pay, amount: w.amount, until: this.E.now() + 900 }; }
+    follows = new PracticeFollows((x) => {
+        const E = this.E;
+        if (x.in === "bookings") {
+            let n = 0;
+            for (const y of x.ask["list"]) {
+                const q = E.quote(y.service, y.ask);
+                if (typeof q === "string" || E.can(y.service, y.ask) !== null)
+                    return null;
+                n += q.total;
+            }
+            return n;
+        }
+        const { service, date, guests, ...more } = x.ask, v = E.service(service);
+        if (!v)
+            return null;
+        const asks = ["seats", "tickets", "class"].includes(v.way) ? [...E.sessions.values()].filter((s) => s.service === service && bkDate(s.from, E.zone(v)) === date && s.from > E.now()).map((s) => ({ ...more, session: s.id, guests })) : E.free(service, date, guests, more.minutes ? { minutes: more.minutes } : {}).map((start) => ({ ...more, start, guests })), l = asks.flatMap((k) => { const q = E.quote(service, k); return typeof q === "string" ? [] : [q.total]; });
+        return l.length ? Math.min(...l) : null;
+    });
     answer(m, op, a) {
+        const followed = this.follows.answer(op, a);
+        if (followed)
+            return followed;
         const E = this.E, me = this.h.me, t = E.now(), here = this.rows.filter((r) => r.m === m), svc = new Set(here.map((r) => r.service)), no = (why, x = {}) => ({ ok: false, why, ...x }), service = String(a["service"] ?? ""), live = (b) => ["confirmed", "checked_in", "asked"].includes(b.state) || (b.state === "held" && b.until > t);
         E.tick();
         switch (op) {
@@ -39578,6 +39685,7 @@ class TripCloud {
 
 
 
+
 const LV_KIND = { low: -1_000, usual: 0, free: 1_500 }, LV_DAY = 86_400;
 const LV_WORD = { bus: "bc_s_bus", train: "bc_s_train", ferry: "bc_s_ferry" }, LV_FACTS = ["wifi", "power", "toilet", "air_con", "food", "quiet", "step_free", "bikes", "pets", "deck"];
 const LV_WHY = { bag_less: "bc_ln_bag_less", too_early: "bc_ln_too_early", with_car: "bc_ln_w_car", too_late: "bc_too_late", no_room: "bc_ln_w_room", hold_over: "bo_why_hold_over", over: "bo_why_over", offline: "bc_offline" };
@@ -39629,6 +39737,7 @@ class LinePart extends ShopPart {
     get real() { return !!this.lh.trips; }
     fill() { if (this.cloud && !this.asks0) {
         this.asks0 = true;
+        this.followRead();
         void this.cloud.kept().then(() => { this.routes = new Set(this.cloud.saved); this.h.did?.(null); });
     } this.cloud?.fill(); for (const o of this.O.orders)
         this.sync(o); }
@@ -39792,6 +39901,14 @@ class LinePart extends ShopPart {
                     this.R.gaveBack(ref, n, `order-${o.id}-${ref}-low-${o.log.length}`);
             } return null; } });
     }
+    fc = null;
+    get followed() { const C = this.cloud?.C; return C ? (this.fc ??= new FollowCloud((op, a) => C.tell("", op, a), "line")) : null; }
+    viewNow() { const { from, to, day, adults, kids, kind, card } = this.R.S; return JSON.stringify([this.S.svc, from, to, day, adults, kids, kind, card]); }
+    wanted(view) {
+        const [svc, from, to, day, adults, kids, kind, card] = JSON.parse(view), S = this.S, R = this.R, x = { ...lrStart(svc), from, to, day, adults, kids, kind, card };
+        return { name: `${from} – ${to}`, sub: `${this.t(LV_WORD[svc])} · ${this.date(day)}`, until: day, low: () => { const was = R.S; R.S = { ...x }; const n = this.lowOn(day); R.S = was; return n; }, back: () => { S.svc = svc; R.S = { ...x }; S.at = "list"; S.leg = 0; S.legs = []; } };
+    }
+    wantNow() { const R = this.R, S = R.S; return { date: S.day, list: R.found().filter((r) => r.enough).map((r) => { const [business, trip] = this.cloud.C.own(r.trip.id); return { in: "lines", business, ask: { trip, from: r.from, to: r.to, people: R.party(r.trip, r.from, r.to).people.map(({ seat: _s, ...p }) => p), ...(S.kind === "first" ? { first: true } : {}), ...(S.card ? { code: S.card } : {}) } }; }) }; }
     routes = new Set();
     routeNow() { const R = this.R.S; return `${this.S.svc}|${R.from}|${R.to}`; }
     keptBox() {
@@ -39854,7 +39971,7 @@ class LinePart extends ShopPart {
         const near = [-3, -2, -1, 0, 1, 2, 3].map((d) => bkDay(day, d)).filter((d) => d >= this.today() && (!second || d >= first.day)).map((d) => ({ d, n: this.lowOn(d) })), top = second ? `${this.head(`${R.S.from} – ${R.S.to}`)}${this.info(this.t("bc_ln_now_back"), "success", { how: `${first.from} – ${first.to}: ${this.when(this.trip(first).from)}, ${this.money(this.cost(first))}` })}` : `${this.head(this.t(LV_WORD[S.svc]))}${R.formHtml()}${this.form(this.pick("back", this.t("bc_ln_back"), S.back, [["", this.t("bc_ln_one_way")], ...this.ahead(60, 0).filter(([d]) => d >= day)]))}`;
         const row = (r) => { const f = this.firm(r.firm, r.id); return `<li class="bc-row sl-row"><button type="button" class="bc-open sl-open" data-act="mp:one:${this.e(r.id)}"${r.enough ? "" : ` disabled data-why="${this.e(this.t("bo_why_full"))}"`}><span class="bc-ic">${this.k.icon("ui-clock")}</span><span class="bc-txt"><strong>${this.e(`${this.clock(r.from)} – ${this.clock(r.to)}`)}</strong><span class="bc-sub">${this.e(this.long(r.min))} · <span data-names="off">${this.e(`${r.firm}, ${r.line}`)}</span></span><span class="bc-sub">${this.e(this.score(f.n ? f : null))}</span><span class="bc-sub">${this.e([...f.facts.slice(0, 4).map((k) => this.fact(k)), ...(r.enough ? [this.fullWord(r.id)] : []), ...(r.co2 ? [this.co2Word(r.co2)] : [])].join(" · "))}</span><span class="bc-when">${this.e([...(r.enough && !one_price && r.price === low ? [this.t("bc_o_price")] : []), ...(r.enough && !one_long && r.min === fast ? [this.t("bc_ln_fast")] : []), r.enough ? this.t("bo_left_n", { n: this.num(r.seats) }) : this.t("bo_why_full")].join(" · "))}</span></span><span class="bc-price"><strong>${this.e(this.money(r.price))}</strong><span class="bc-sub">${this.e(this.t("bc_full_price"))}</span></span></button><div class="bc-acts sl-acts">${r.enough ? this.namedFor(this.cmpBtn(r.id), this.t(this.S.cmp.includes(r.id) ? "bc_st_cmp_off" : "bc_st_cmp"), `${this.clock(r.from)}, ${r.firm}`) : this.real ? "" : this.queue.some((w) => w.trip === r.id) ? this.sub(this.t("bc_of_waits")) : this.btn(`wait:${r.id}`, this.t("bc_of_wait"), "secondary", false)}</div></li>`; };
         const cmp = S.cmp.flatMap((id) => rows.find((r) => r.id === id) ?? []), side = cmp.length > 1 ? this.table(cmp.map((r) => [r.id, `${this.clock(r.from)}, ${r.firm}`]), [[this.t("bc_full_price"), cmp.map((r) => this.money(r.price))], [this.t("bc_of_time"), cmp.map((r) => `${this.clock(r.from)} – ${this.clock(r.to)}`)], [this.t("bc_v_how_long"), cmp.map((r) => this.long(r.min))], ...(cmp.some((r) => r.co2) ? [[this.t("bc_ln_co2_row"), cmp.map((r) => (r.co2 ? `${this.dec(r.co2 / 1000)} kg` : "–"))]] : []), [this.t("bc_ln_firm"), cmp.map((r) => r.firm)], [this.t("bc_st_score"), cmp.map((r) => { const f = this.firm(r.firm, r.id); return this.score(f.n ? f : null); })], [this.t("bc_wh_included"), cmp.map((r) => this.firm(r.firm, r.id).facts.map((k) => this.fact(k)).join(", "))]]) : "";
-        return `${top}${this.say()}${this.freed()}${near.some((x) => x.n !== null) ? this.chips("day", this.t("bc_f_near"), near.map((x) => [x.d, this.date(x.d), x.n === null ? "–" : this.money(x.n)]), day) : ""}<div class="fv-cols"><div class="fv-side">${this.filters()}</div><div class="fv-rest">${second ? "" : this.keptBox()}${second || this.real ? "" : this.followBtn(low, `${S.svc}|${R.S.from}|${R.S.to}|${day}`)}${rows.length ? `${this.sub(this.t("bc_found_n", { n: this.num(rows.length) }))}${this.pick("sort", this.t("bc_order"), S.sort, [["soon", this.t("bc_ln_soon")], ["price", this.t("bc_o_price")], ["fast", this.t("bc_ln_fast")], ...(rows.some((r) => r.co2) ? [["co2", this.t("bc_ln_co2_least")]] : [])], "most_used")}${side}<ul class="bc-list" data-order="fixed" data-why="most_used">${rows.map(row).join("")}</ul>` : this.info(this.t("bc_none"), "info", { how: this.t("bc_none_how") })}</div></div>${second ? "" : `${R.besides()}${this.followList()}`}`;
+        return `${top}${this.say()}${this.freed()}${near.some((x) => x.n !== null) ? this.chips("day", this.t("bc_f_near"), near.map((x) => [x.d, this.date(x.d), x.n === null ? "–" : this.money(x.n)]), day) : ""}<div class="fv-cols"><div class="fv-side">${this.filters()}</div><div class="fv-rest">${second ? "" : this.keptBox()}${second ? "" : this.followBtn(low, this.viewNow())}${rows.length ? `${this.sub(this.t("bc_found_n", { n: this.num(rows.length) }))}${this.pick("sort", this.t("bc_order"), S.sort, [["soon", this.t("bc_ln_soon")], ["price", this.t("bc_o_price")], ["fast", this.t("bc_ln_fast")], ...(rows.some((r) => r.co2) ? [["co2", this.t("bc_ln_co2_least")]] : [])], "most_used")}${side}<ul class="bc-list" data-order="fixed" data-why="most_used">${rows.map(row).join("")}</ul>` : this.info(this.t("bc_none"), "info", { how: this.t("bc_none_how") })}</div></div>${second ? "" : `${R.besides()}${this.followList()}`}`;
     }
     extrasOf() { if (this.real) {
         const l = (this.S.at === "order" ? this.books.get(this.S.id)?.legs ?? [] : this.S.legs).map((x) => this.rules(x)), of = (f) => { const p = l.map((r) => (r ? f(r) : null)); return p.length && p.every((n) => n) ? p.reduce((n, x) => n + x, 0) : null; }, many = this.people();
@@ -40028,11 +40145,6 @@ class LinePart extends ShopPart {
             if (this.real && this.h.online())
                 for (const m of new Set(S.legs.map((y) => this.shopOf(y))))
                     void this.cloud?.read(m).then(() => { this.heard(m); this.h.did?.(null); });
-            return null;
-        }
-        if (k === "follow") {
-            const x = { ...R.S, seats: [] }, svc = S.svc;
-            this.follow({ id: `${svc}|${x.from}|${x.to}|${x.day}`, name: `${x.from} – ${x.to}`, sub: `${this.t(LV_WORD[svc])} · ${this.date(x.day)}`, under: Number(v), until: x.day, low: () => { const was = R.S; R.S = { ...x }; const n = this.lowOn(x.day); R.S = was; return n; }, back: () => { S.svc = svc; R.S = { ...x }; S.at = "list"; } });
             return null;
         }
         if (k === "open" && o) {
@@ -40487,7 +40599,7 @@ class WheelPart extends ShopPart {
     wc = null;
     get cloud() { return this.h.wheels ? (this.wc ??= this.h.wheels(this.W)) : null; }
     get real() { return !!this.h.wheels; }
-    ready() { void this.cloud; }
+    ready() { void this.cloud; this.followRead(); }
     refusedBy(why) { this.S.why = this.whyWord(why); }
     async answered(id) { const next = this.O.get(id)?.next?.paying, was = this.O.get(id)?.state, o = await this.cloud?.paid(id); if (!o)
         return false; if (next)
@@ -40680,6 +40792,11 @@ class WheelPart extends ShopPart {
         const S = this.S, f = S.f, u = this.h.unit(), any = this.t("bc_everything"), P = CARS.shop, set = f.sizes.length + [f.gear, f.fuel, f.seats, f.place, f.shop, f.most, f.deposit, f.score, f.free, f.unlimited, f.there, f.air].filter(Boolean).length, sums = (l) => [["0", any], ...l.map((n) => [String(n * u), this.money(n * u)])], sizes = P.sizes.filter((k) => this.W.shops.some((s) => s.cars.some((c) => c.kind === S.ask.kind && c.size === k)));
         return this.filterBox(set, () => `${sizes.length > 1 ? this.ticks(...sizes.map((k) => this.tick(`size.${k}`, f.sizes.includes(k), this.t(`bc_wh_s_${k}`)))) : ""}${this.form(this.pick("f.gear", this.t("bc_wh_gear"), f.gear, [["", any], ...P.gears.map((k) => [k, this.t(`bc_wh_g_${k}`)])], "most_used"), this.pick("f.fuel", this.t("ex_cat_fuel"), f.fuel, [["", any], ...P.fuels.map((k) => [k, this.t(`bc_wh_f_${k}`)])], "most_used"), this.pick("f.seats", this.t("bc_wh_seats_n"), String(f.seats), [["0", any], ...[4, 5, 7].map((n) => [String(n), this.t("bc_st_least", { n: this.num(n) })])]), this.pick("f.place", this.t("bc_wh_place"), f.place, [["", any], ...P.places.map((k) => [k, this.t(`bc_wh_at_${k}`)])], "most_used"), this.pick("f.shop", this.t("bc_wh_company"), f.shop, [["", any], ...this.W.shops.map((s) => [s.id, s.name])], "alpha"), this.pick("f.most", this.t("bc_wh_most_day"), String(f.most), sums([20, 30, 40, 60, 100])), this.pick("f.deposit", this.t("bc_wh_most_deposit"), String(f.deposit), sums([100, 150, 200, 300])), this.pick("f.score", this.t("bc_st_score"), String(f.score), [["0", any], ...[90, 80, 70].map((n) => [String(n), this.t("bc_st_least", { n: this.num(n / 10) })])]))}${this.ticks(this.tick("f.free", f.free, this.t("bc_st_free")), this.tick("f.unlimited", f.unlimited, this.t("bc_wh_km_all")), this.tick("f.there", f.there, this.t("bc_st_p_there")), this.tick("f.air", f.air, this.t("bc_st_r_air_con")))}`);
     }
+    fc = null;
+    get followed() { const C = this.cloud; return C ? (this.fc ??= C.follows()) : null; }
+    viewNow() { return JSON.stringify(this.S.ask); }
+    wanted(view) { const A = JSON.parse(view), S = this.S; return { name: this.t(WV_KIND[A.kind]) + (A.where ? `, ${A.where}` : ""), sub: this.span(A.day, A.until), until: A.day, low: () => this.W.find(A, {}, "price")[0]?.quote.total ?? null, back: () => { S.ask = { ...A }; S.sort = "price"; S.at = "list"; } }; }
+    wantNow() { const a = this.S.ask; return { date: a.day, list: this.W.find(a, {}, "price").map((r) => { const { drivers, ...ask } = this.W.ask(r.shop, r.car, r.out, r.back, a); return { in: "rentals", business: r.shop.id, ask: { ask, drivers: drivers.map((d) => ({ age: d.age, licence: d.licence })) } }; }) }; }
     rows() { const l = this.W.find(this.S.ask, this.S.f, this.S.sort); return this.S.mine ? l.filter((r) => this.saved.has(this.key(r))) : l; }
     carRow(r, no = 0) {
         const id = this.key(r);
@@ -40689,7 +40806,7 @@ class WheelPart extends ShopPart {
     near() { const a = this.S.ask, n = Math.round((Date.parse(a.until) - Date.parse(a.day)) / 86_400_000), l = [-3, -2, -1, 0, 1, 2, 3].map((d) => bkDay(a.day, d)).filter((d) => d > this.today()).map((d) => ({ d, x: this.W.find({ ...a, day: d, until: bkDay(d, n) }, {}, "price")[0]?.quote.total ?? null })); return l.some((x) => x.x !== null) ? this.chips("near", this.t("bc_f_near"), l.map((x) => [x.d, this.date(x.d), x.x === null ? "–" : this.money(x.x)]), a.day) : ""; }
     listPage() {
         const S = this.S, a = S.ask, rows = this.rows(), key = JSON.stringify(a), low = this.W.find(a, {}, "price")[0]?.quote.total ?? null;
-        return `${this.head(this.t("bc_s_car"))}${this.search()}${this.say()}${this.compare(rows)}<div class="fv-cols"><div class="fv-side">${this.filters()}</div><div class="fv-rest">${this.near()}${this.real ? "" : this.followBtn(low, key)}${rows.length ? `${this.foundBar(rows.length)}${this.pick("sort", this.t("bc_order"), S.sort, CARS.shop.sorts.map((k) => [k, this.t(WV_SORT[k])]), "most_used")}<ul class="bc-list" data-order="fixed" data-why="most_used">${rows.map((r, i) => this.carRow(r, S.map ? i + 1 : 0)).join("")}</ul>${this.sub(this.t("bc_st_no_pay"))}` : this.info(this.t(a.age < 21 && a.kind === "car" ? "bc_c_w_age" : "bc_wh_none"), "info", { how: this.t("bc_none_how") })}</div></div>${this.followList()}`;
+        return `${this.head(this.t("bc_s_car"))}${this.search()}${this.say()}${this.compare(rows)}<div class="fv-cols"><div class="fv-side">${this.filters()}</div><div class="fv-rest">${this.near()}${this.followBtn(low, this.viewNow())}${rows.length ? `${this.foundBar(rows.length)}${this.pick("sort", this.t("bc_order"), S.sort, CARS.shop.sorts.map((k) => [k, this.t(WV_SORT[k])]), "most_used")}<ul class="bc-list" data-order="fixed" data-why="most_used">${rows.map((r, i) => this.carRow(r, S.map ? i + 1 : 0)).join("")}</ul>${this.sub(this.t("bc_st_no_pay"))}` : this.info(this.t(a.age < 21 && a.kind === "car" ? "bc_c_w_age" : "bc_wh_none"), "info", { how: this.t("bc_none_how") })}</div></div>${this.followList()}`;
     }
     cards() { const seen = new Set(), day = bkDay(this.today(), 7), a = { ...this.fresh().ask, day, until: bkDay(day, 3) }; return this.W.find(a, {}, "price").filter((r) => !seen.has(r.car.pic) && !!seen.add(r.car.pic)).map((r) => ({ name: this.t(`bc_wh_s_${r.car.size}`), sub: r.car.model, price: this.t("bc_wh_day", { amount: this.money(r.day) }), pic: r.car.pic, act: `bk:car:${this.key(r)}` })); }
     car(id) { const day = bkDay(this.today(), 7); Object.assign(this.S.ask, { kind: "car", where: "", back: "", day, until: bkDay(day, 3) }); this.act(`one:${id}`); }
@@ -40890,11 +41007,6 @@ class WheelPart extends ShopPart {
         }
         if (k === "near") {
             this.input("a.day", v, false);
-            return null;
-        }
-        if (k === "follow") {
-            const A = { ...S.ask };
-            this.follow({ id: JSON.stringify(S.ask), name: this.t(WV_KIND[A.kind]) + (A.where ? `, ${A.where}` : ""), sub: `${this.span(A.day, A.until)}`, under: Number(v), until: A.day, low: () => this.W.find(A, {}, "price")[0]?.quote.total ?? null, back: () => { S.ask = { ...A }; S.sort = "price"; S.at = "list"; } });
             return null;
         }
         if (k === "open" && o) {
@@ -41786,7 +41898,10 @@ class SleepPart extends MpPart {
     yc = null;
     get cloud() { return this.h.stays ? (this.yc ??= this.h.stays(this.E)) : null; }
     get real() { return !!this.h.stays; }
-    ready() { void this.cloud; }
+    ready() { const C = this.cloud; if (C && !this.fc) {
+        this.fc = C.follows("stay");
+        void this.fc.read().then(() => this.followFill());
+    } }
     refusedBy(why) { this.S.why = SL_WHY[why] ?? "bo_why_full"; }
     async answered(id) { const C = this.cloud, next = this.E.get(id)?.next?.paying, o = await C?.paid(id); if (!o)
         return false; if (next)
@@ -42032,7 +42147,10 @@ class SleepPart extends MpPart {
         return `<ul class="bc-list" data-order="fixed" data-why="most_used">${l.map((x) => { const h = this.E.house(x.house), r = h.rooms.find((q) => q.id === x.room); return `<li class="bc-row sl-row"><div class="bc-open sl-open">${this.pic(h.pics[0] ?? "")}<span class="bc-txt"><strong data-names="off">${this.e(h.name)}</strong><span class="bc-sub">${this.e(this.score(h))}</span><span class="bc-sub"><span data-names="off">${this.e(r.name)}</span> · ${this.e(this.beds(r))}</span><span class="bc-sub">${this.e(this.t("bc_st_day_from", { a: at(x.from), b: at(x.to) }))}</span></span><span class="bc-price"><strong>${this.e(this.money(x.price))}</strong><span class="bc-sub">${this.e(this.t("bc_full_price"))}</span></span></div><div class="bc-acts sl-acts">${this.btn(`dayone:${x.service}`, this.t("bc_book"), "primary")}</div></li>`; }).join("")}</ul>`;
     }
     kinds() { return this.S.svc === "hotel" ? SL_HOTELS : SL_HOMES; }
-    followBox() { const S = this.S, low = this.E.find(S.where, this.ask(), { kinds: this.kinds() }, "price")[0]?.best.total; return low && !this.real && !this.M.follows.some((f) => f.where === S.where && f.ask.date === S.day && f.ask.nights === S.nights) ? this.acts(this.btn(`follow:${low}`, this.t("bc_f_follow", { amount: this.money(low) }))) : ""; }
+    fc = null;
+    followFill() { if (!this.fc)
+        return; this.M.follows = this.fc.rows.map((r) => { const [where, ask, svc] = JSON.parse(r.view); return { id: r.id, where, ask, kinds: svc === "hotel" ? SL_HOTELS : SL_HOMES, under: r.under + 1, told: r.told }; }); this.h.did?.(null); }
+    followBox() { const S = this.S, low = this.E.find(S.where, this.ask(), { kinds: this.kinds() }, "price")[0]?.best.total; return low && !this.M.follows.some((f) => f.where === S.where && f.ask.date === S.day && f.ask.nights === S.nights) ? this.acts(this.btn(`follow:${low}`, this.t("bc_f_follow", { amount: this.money(low) }))) : ""; }
     follows() { this.M.watch(this.today()); const l = this.M.follows; return l.length ? `${this.h2(this.t("bc_alerts"))}<ul class="bc-list" data-order="fixed" data-why="time_size">${l.map((f) => `<li class="bc-card"><strong data-names="off">${this.e(f.where || this.t("bc_st_all"))}</strong><span class="bc-sub">${this.e(`${this.span(f.ask.date, f.ask.nights)} · ${this.whom(f.ask)}`)}</span><p>${this.e(f.told !== null ? this.t("bc_alert_told", { price: this.money(f.told) }) : this.t("bc_f_followed", { amount: this.money(f.under) }))}</p>${this.acts(this.btn(`followed:${f.id}`, this.t("bc_open"), f.told !== null ? "primary" : "secondary", false), this.btn(`unfollow:${f.id}`, this.t("bc_alert_stop"), "secondary", false))}</li>`).join("")}</ul>` : ""; }
     groupsPage() {
         const S = this.S, g = S.g, G = STAYS.groups, l = this.E.houses.filter((h) => this.kinds().includes(h.kind)), days = Array.from({ length: 365 }, (_, i) => { const d = bkDay(this.today(), i + 1); return [d, this.date(d)]; });
@@ -42569,6 +42687,8 @@ class SleepPart extends MpPart {
             return null;
         if (k === "unfollow") {
             this.M.unfollow(v);
+            if (this.fc)
+                void this.fc.stop(v).then(() => this.followFill());
             return null;
         }
         if (k === "followed") {
@@ -42644,6 +42764,11 @@ class SleepPart extends MpPart {
         }
         if (k === "pay" && S.at === "extras")
             return this.hold();
+        if (k === "follow" && this.fc && this.cloud) {
+            const a = this.ask(), w = S.where;
+            void this.fc.add({ view: JSON.stringify([w, a, S.svc]), date: a.date, currency: this.h.currency(), list: this.cloud.wantNow(w, a, this.kinds()) }, Number(v) - 1).then(() => this.followFill());
+            return null;
+        }
         if (k === "follow") {
             if (!this.M.follow(S.where, this.ask(), this.kinds(), Number(v)).ok)
                 S.why = "bc_none";
@@ -43610,6 +43735,7 @@ class CarRide {
 
 // ---- ts/src/wheelcloud.js
 
+
 const wcPic = (size, fuel) => `car-${fuel === "electric" ? "electric" : size === "seven" ? "van" : size}`;
 class WheelCloud {
     C;
@@ -43624,6 +43750,7 @@ class WheelCloud {
         this.W = W;
         this.h = h;
     }
+    follows() { return new FollowCloud((op, a) => this.C.tell("", op, a), "car"); }
     fill() {
         for (const x of this.C.shops.values()) {
             const S = x.C.shop, on = [...x.C.cars.values()].filter((c) => c.state !== "stopped");
@@ -43654,7 +43781,7 @@ class WheelCloud {
         }
     }
     ride(s, r) {
-        const a = r.ask, z = s.C.branches.get(a.out)?.zone ?? "UTC", y = s.C.branches.get(a.back)?.zone ?? z, kind = a.kind ?? "car", town = (b) => s.where.get(b)?.town ?? "", model = [...s.C.cars.values()].find((c) => c.kind === kind && c.cls === a.cls)?.model ?? "", ask = { kind, where: town(a.out), back: a.back === a.out ? "" : town(a.back), day: bkDate(a.from, z), hour: Math.floor(bkMinute(a.from, z) / 60), until: bkDate(a.to, y), end: Math.floor(bkMinute(a.to, y) / 60), age: a.drivers[0]?.age ?? 30, more: Math.max(0, a.drivers.length - 1) };
+        const a = r.ask, z = s.C.branches.get(a.out).zone, y = s.C.branches.get(a.back)?.zone ?? z, kind = a.kind ?? "car", town = (b) => s.where.get(b)?.town ?? "", model = [...s.C.cars.values()].find((c) => c.kind === kind && c.cls === a.cls)?.model ?? "", ask = { kind, where: town(a.out), back: a.back === a.out ? "" : town(a.back), day: bkDate(a.from, z), hour: Math.floor(bkMinute(a.from, z) / 60), until: bkDate(a.to, y), end: Math.floor(bkMinute(a.to, y) / 60), age: a.drivers[0]?.age ?? 30, more: Math.max(0, a.drivers.length - 1) };
         return { shop: s.id, car: s.cars.find((c) => c.kind === kind && c.cls === a.cls) ?? { cls: a.cls, kind, size: "family", model, seats: 0, doors: 0, bags: 0, gear: null, fuel: null, air: false, range_km: null, pic: "car-family" }, rental: r.id, ask, protect: a.protect ?? "basic", out: a.out, back: a.back, ready: r.ready ?? "", stated: !!r.ready, flight: a.flight ?? "", spot: a.spot ?? "" };
     }
     order(s, r, old) {
@@ -43733,11 +43860,13 @@ class WheelCloud {
 
 
 
+
 const CP_LIVE = ["held", "confirmed", "out"];
 class PracticeCars {
     S;
     h;
     C;
+    F = new PracticeFollows((x) => { const E = this.S.find((y) => y.m === x.business)?.E, a = x.ask, q = E?.quote({ ...a.ask, drivers: a.drivers.map((d, i) => ({ who: this.who(i), age: d.age, licence: d.licence, checked: null })) }); return !q || typeof q === "string" ? null : q.total; });
     cards = new Map();
     holds = new Map();
     wants = new Map();
@@ -43748,7 +43877,7 @@ class PracticeCars {
         this.S = S;
         this.h = h;
         this.C = new CarRide(async (m, op, a) => { await new Promise((r) => setTimeout(r, h.wait ?? (op === "look" || op === "mine" ? 60 : 400))); if (!h.online())
-            throw new Error("offline"); const r = this.answer(m, op, a); if (!["look", "mine", "shelf", "longer", "answers_first", "saved"].includes(op))
+            throw new Error("offline"); const r = this.answer(m, op, a); if (!["look", "mine", "shelf", "longer", "answers_first", "saved", "follows"].includes(op))
             h.heard(op, r.ok); return structuredClone(r); }, { me: h.me, now: h.now, after: h.after, refused: h.refused });
     }
     at(order) { for (const x of this.S)
@@ -43767,6 +43896,9 @@ class PracticeCars {
         const x0 = this.S.find((y) => y.m === m), no = (why, x = {}) => ({ ok: false, why, ...x }), me = this.h.me, one = (m) => Object.fromEntries(m);
         if (op === "shelf")
             return { ok: true, rows: this.S.map((x) => ({ business: x.m, name: x.name, handle: x.handle })) };
+        const followed = this.F.answer(op, a);
+        if (followed)
+            return followed;
         if (op === "saved")
             return { ok: true, saved: [...this.saved].map((id) => ({ id, kind: "car" })) };
         if (op === "save") {
@@ -45022,6 +45154,7 @@ class LineRide {
 
 
 
+
 const YP_M = "town", YP_CARDS = ["student", "resident"];
 const YP_FIRMS = { "Green Hills Coach": { facts: ["wifi", "power", "air_con", "toilet", "step_free"], n: 640, tenths: 44, low: true }, "Border Coach": { facts: ["air_con", "toilet", "food"], n: 312, tenths: 42, low: true }, "City Rail": { facts: ["wifi", "power", "toilet", "air_con", "food", "quiet", "step_free", "bikes"], n: 2840, tenths: 46, low: true }, "Island Boat": { facts: ["toilet", "food", "deck", "bikes", "pets", "step_free"], n: 905, tenths: 45, low: false } };
 class PracticeLines {
@@ -45029,6 +45162,7 @@ class PracticeLines {
     h;
     C;
     J;
+    F = new PracticeFollows((x) => this.priceOf(x.ask));
     W;
     packs = new Map();
     keys = new Map();
@@ -45039,7 +45173,7 @@ class PracticeLines {
         this.W = new LineWays(T.L, h.me, h.by);
         this.sells();
         this.J = new PracticeTrips(T, { me: h.me, by: h.by, now: h.now, code: h.code, m: YP_M, hold: (a) => this.hold(a), told: () => h.told?.(), ...(h.wait === undefined ? {} : { wait: 3 }) });
-        this.C = new LineRide(async (_m, op, a) => { const quiet = ["shelf", "look", "mine", "ways", "codes", "trips", "trip_price", "answers_first", "saved"].includes(op); await new Promise((r) => setTimeout(r, h.wait ?? (quiet ? 120 : 450))); if (!h.online())
+        this.C = new LineRide(async (_m, op, a) => { const quiet = ["shelf", "look", "mine", "ways", "codes", "trips", "trip_price", "answers_first", "saved", "follows"].includes(op); await new Promise((r) => setTimeout(r, h.wait ?? (quiet ? 120 : 450))); if (!h.online())
             throw new Error("offline"); const r = this.answer(op, a); if (!quiet)
             h.heard(op, r.ok); return structuredClone(r); }, { me: h.me, after: h.after, refused: h.refused, code: h.ticket }, L, new LineOps(L));
     }
@@ -45073,6 +45207,14 @@ class PracticeLines {
         const { L, O, R, told } = this.T, l = o.tickets.map((k) => L.tickets.get(k)), has = (m) => Object.fromEntries(l.filter((t) => m.has(t.id)).map((t) => [t.id, m.get(t.id)])), money = (x) => x.map((p, n) => ({ amount: p.amount, ref: String(n) })), { key: _k, customer: _c, payer: _p, ...own } = o;
         return { ...own, pass: !!o.pass, paid: money(o.paid), back: money(o.back), tickets: l.map(({ digest: _d, seen_by: _s, order: _o, who, ...t }) => ({ ...t, who: who === this.h.me ? "" : who })), bags: [...O.bags.values()].filter((b) => o.tickets.includes(b.ticket)).map(({ claim: _x, ...b }) => b), way: o.way ?? "", waits: !!o.waits, told: has(told), claims: has(R.claims), helps: has(R.helps) };
     }
+    priceOf(x) { const L = this.T.L, taken = new Set(); if (L.trips.get(x.trip)?.state !== "planned")
+        return null; let n = 0; for (const p of x.people) {
+        const seat = L.free(x.trip, x.from, x.to, p, taken).find((s) => s.add > 0 === !!x.first);
+        if (!seat)
+            return null;
+        taken.add(seat.no);
+        n += L.price(x.trip, x.from, x.to, p, seat.add, x.code ?? "").total;
+    } return n; }
     left(p) { return this.T.L.passes.get(p.pass)?.left ?? p.trips; }
     packCard(p) { const L = this.T.L, { key: _k, pass: _p, ...own } = p; return { ...own, left: p.gone ? 0 : this.left(p), uses: (L.passes.get(p.pass)?.uses ?? []).map((u) => ({ trip: u.trip, start: L.trips.get(u.trip).start, zone: L.route(L.trips.get(u.trip)).stops[0].zone })) }; }
     look() {
@@ -45200,6 +45342,9 @@ class PracticeLines {
                 this.later(o);
             return l.length ? { ok: true } : no("state");
         }
+        const followed = this.F.answer(op, a);
+        if (followed)
+            return followed;
         const trip = this.J.answer(op, a);
         if (trip)
             return trip;
