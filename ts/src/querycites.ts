@@ -1,0 +1,28 @@
+/** How often own pages are a source in Microsoft's AI answers, from the owner's own file of Bing Webmaster Tools (AI Performance). Read on the device,
+ *  kept for this business alone. Microsoft promises no fixed columns, so they are found by their headings and never by their place. */
+import { QUERY_REG } from "./query.generated.js";
+import { asciiDigits } from "./codefield.js";
+import { qfNumber, qyLines } from "./queryfile.js";
+import { qyFault, qyNorm } from "./querywords.js";
+
+export type QyCiteKind = "search" | "page" | "day";
+/** [search, path or day, how often named, own part of all sources in basis points or null]. */
+export type QyCiteRow = [key: string, n: number, share: number | null];
+export interface QyCites { kind: QyCiteKind; day: string; rows: QyCiteRow[] }
+
+const qcDay = (x: string): string | null => { const s = asciiDigits(x.trim()), iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(s), us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s), d = iso ? `${iso[1]}-${iso[2]}-${iso[3]}` : us ? `${us[3]}-${us[1]!.padStart(2, "0")}-${us[2]!.padStart(2, "0")}` : null; return d && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d ? d : null; };
+const qcPart = (x: string): number | null => { const s = asciiDigits(x.trim()), m = /^(\d{1,3}(?:[.,]\d+)?)\s*%$/.exec(s); if (!m) return null; const v = Math.round(Number(m[1]!.replace(",", ".")) * 100); return v <= 10_000 ? v : null; };
+/** Reads the file; null when it is not one. Rows of one key are added up: a file can name each search once for every page or day. */
+export function qyReadCites(from: string | string[][], site: string): { kind: QyCiteKind; day: string | null; rows: QyCiteRow[]; out: number } | null {
+  const lines = qyLines(from), at0 = lines?.slice(0, 10).findIndex((l) => l.cells.some((c) => /citation/i.test(c))) ?? -1; if (!lines || at0 < 0) return null; const H = lines[at0]!.cells.map((x) => x.trim().toLowerCase()), at = (r: RegExp): number => H.findIndex((h) => r.test(h));
+  const n = H.findIndex((h) => /citation/.test(h) && !/share|%/.test(h)), share = at(/share/), word = at(/quer|phrase|keyword/), page = H.findIndex((h) => /^(page|url)s?\b/.test(h) || h === "cited page"), days = at(/^(date|day)$/), key = word >= 0 ? word : page >= 0 ? page : days; if (n < 0 || key < 0) return null;
+  const kind: QyCiteKind = key === word ? "search" : key === page ? "page" : "day", rows = new Map<string, QyCiteRow>(); let day: string | null = null, out = 0;
+  for (const l of lines.slice(at0 + 1)) {
+    const raw = (l.cells[key] ?? "").trim(), v = qfNumber(asciiDigits((l.cells[n] ?? "").trim())), d = days < 0 ? null : qcDay(l.cells[days] ?? ""); let k: string | null = null;
+    if (kind === "search") k = qyFault(raw) ? null : qyNorm(raw); else if (kind === "day") k = d; else try { const u = new URL(raw, `https://${site}/`); k = /^(https?:\/\/|\/)/i.test(raw) && u.host.replace(/^www\./, "") === site.replace(/^www\./, "") ? u.pathname : null; } catch { k = null; }
+    if (!k || v === null || (days >= 0 && !d)) { out++; continue; } if (d && (!day || d > day)) day = d; const had = rows.get(k); if (had) { had[1] += v; had[2] = null; } else rows.set(k, [k, v, share < 0 ? null : qcPart(l.cells[share] ?? "")]);
+  }
+  const l = [...rows.values()].sort((a, b) => (kind === "day" ? (a[0] < b[0] ? 1 : -1) : b[1] - a[1] || (a[0] < b[0] ? -1 : 1))), most = kind === "day" ? QUERY_REG.cites.days : QUERY_REG.cites.rows; return { kind, day, rows: l.slice(0, most), out: out + Math.max(0, l.length - most) };
+}
+/** A newer file of days adds to the older ones; the newer number of one day stays. */
+export function qyJoinDays(old: readonly QyCiteRow[], now: readonly QyCiteRow[]): QyCiteRow[] { const m = new Map(old.map((r) => [r[0], r])); for (const r of now) m.set(r[0], r); return [...m.values()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, QUERY_REG.cites.days); }

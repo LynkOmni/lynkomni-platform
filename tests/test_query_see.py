@@ -292,6 +292,11 @@ class See(unittest.TestCase):
         self.assertEqual(self.go("follow", words=["rye", "oats", "tea"]), "accepted"); self.assertEqual(sorted(x["word"] for x in k.words("m")), ["oats", "rye"]); self.assertEqual(self.go("follow", words=["tea"]), "site_full"); self.go("unfollow", word="oats"); self.go("follow", words=["tea"]); self.assertEqual(self.go("refollow", word="oats"), "site_full")
         self.assertEqual(self.go("cap", most=None), "accepted"); self.assertIsNone(k.cap("m", S)); self.assertEqual(self.go("refollow", word="oats"), "accepted")
 
+    def test_visits_from_searches_with_the_own_name(self):
+        k, db = self.q.keep, self.q.db.execute; k._spans = lambda *a: {"now": (day(29), day(2)), "2026-11": ("2026-11-01", "2026-11-30")}; put = lambda w, d, n: db("insert into qy_place values('m',?,?,'phone',?,10,5,?)", (S, w, d, n))
+        put("amas bread kigali", day(3), 7); put("rye bread", day(3), 20); put("amasbread", day(4), 2); put("rye", day(40), 90); r = k.name_visits("m", S, day(0), ["Amas Bread"])
+        self.assertEqual((r["now"], r["before"], r["months"][0][0]), ([7, 22], None, "2026-11"), "a word that only looks like the name does not count as it"); k._spans = lambda *a: {}; self.assertIsNone(k.name_visits("m", S, day(0), ["Amas Bread"]))
+
     def test_robots_published_addresses(self):
         L = Q.REG["logs"]["lists"]; ok = lambda x: {"status": 200, "body": json.dumps(x).encode()}
         self.web[L["Googlebot"]] = ok({"prefixes": [{"ipv4Prefix": "192.0.2.0/27"}, {"ipv6Prefix": "2001:db8::/64"}, {"ipv4Prefix": "rubbish"}]}); self.web[L["bingbot"]] = ok({"prefixes": [{"ipv4Prefix": "0.0.0.0/0"}]}); self.web[L["GPTBot"]] = ok([1]); self.web[L["CCBot"]] = {"status": 200, "body": b"<html>"}

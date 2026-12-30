@@ -407,6 +407,7 @@ class QueryDesk:
         for w, want in s.q.see.aims(owner, site).items():       # the page a person wants for a word, where search shows another one most
             if w in most and path(most[w][0][0][0]) != want: out["aim"].append({"word": w, "want": want, "path": path(most[w][0][0][0]), "shows": most[w][1]})
         out["aim"] = sorted(out["aim"], key=lambda r: (-r["shows"], r["word"]))[:R["shown"]]
+        out["named"] = s.q.keep.name_visits(owner, site, today, own + [site, site.split(".")[0].replace("-", " ")])
         S = s.q.keep._spans(owner, site, today)
         if "now" in S and "before" in S:                       # another own page is shown for most of a word's searches than in the stretch before; only when every day of both was read
             def tops(a, b):

@@ -35,6 +35,13 @@ class Start(unittest.TestCase):
             if not self.b.step(T + i): break
         return self.b.report("m", S)
 
+    def test_own_pages_in_microsofts_ai_answers(self):
+        go = lambda kind="search", day="2026-12-01", rows=(["Rye  Bread", 12, 240],), **x: self.go("cites", kind=kind, day=day, rows=[list(r) for r in rows], **x)
+        self.assertEqual(go(role="viewer"), "not_allowed"); self.assertEqual([go(rows=r) for r in ((), (["a", 1],), (["a", -1, None],), (["a", 1, 10001],), (["ama@x.example", 1, None],), (["Rye", 1, None], ["rye", 2, None]))] + [go("page", rows=(["https://x.example/a", 1, None],)), go("page", rows=(["/a?b=1", 1, None],)), go("day", rows=(["2999-01-01", 1, None],)), go("other"), go(day="2999-01-01")], ["not_complete"] * 11)
+        self.assertEqual([go(), go(day="2026-11-01"), go("page", rows=(["/rye", 7, None],)), go("day", rows=(["2026-12-01", 3, None], ["2026-12-02", 4, None])), go("day", rows=(["2026-12-02", 5, None], ["2026-12-03", 6, None]))], ["accepted"] * 5)
+        l = self.b.cites("m", S); self.assertEqual([(x["kind"], x["day"]) for x in l], [("day", "2026-12-03"), ("page", "2026-12-01"), ("search", "2026-12-01"), ("search", "2026-11-01")]); self.assertEqual(l[0]["rows"], [["2026-12-03", 6, None], ["2026-12-02", 5, None], ["2026-12-01", 3, None]], "a newer file of days adds to the older one"); self.assertEqual(l[2]["rows"], [["rye bread", 12, 240]])
+        [go(day=f"2026-10-{i:02d}") for i in range(1, 20)]; self.assertEqual(sum(x["kind"] == "search" for x in self.b.cites("m", S)), 13); self.assertEqual([self.go("cites_out", kind="page", day="2026-12-01") for _ in "ab"], ["accepted", "not_found"]); self.q.forget("m"); self.assertEqual(self.b.cites("m", S), [])
+
     def test_a_sellers_own_figures_from_amazon(self):
         row = ["Rye  Bread", 900, 80, 9, 2, 30]; go = lambda day="2026-12-19", rows=(row,), **x: self.go("stall", day=day, rows=[list(r) for r in rows], **x)
         for bad in (dict(day="2027-01-01"), dict(day="x"), dict(rows=[]), dict(rows=[row[:5]]), dict(rows=[["", 1, 1, 1, 1, 1]]), dict(rows=[["a", 1, 1, 1, 3, 2]]), dict(rows=[["a", 1.5, 1, 1, 1, 1]]), dict(rows=[row, ["rye bread", 1, 1, 1, 1, 1]]), dict(rows=[[f"w {i}", 1, 0, 0, 0, 0] for i in range(1001)])): self.assertEqual(go(**bad), "not_complete", str(bad)[:60])

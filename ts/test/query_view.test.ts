@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { qyReadTitles } from "../src/queryfile.js";
+import { qyReadCites } from "../src/querycites.js";
 import { qySift } from "../src/querysift.js";
 import { qyBranchSpots } from "../src/queryrank.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
@@ -83,4 +84,17 @@ test("words and labels beside each other, how fast the server answers, robots by
   assert.ok((v as unknown as { news(): { text: string }[] }).news().some((x) => x.text.startsWith(`${W["qy_tv"]!}: `))); v.act("go:words"); const m = v.draw(); assert.ok(m.includes(W["qy_my"]!)); v.act("tick:rye bread"); v.act("tick:birthday cake kigali"); v.act("go:ranks"); assert.ok(v.draw().includes(W["qy_lz"]!));
   const all = q.followed(w.site).length; assert.equal(q.setCap("Keza", w.site, 5).ok, false); assert.equal(q.setCap("Ama", w.site, 0).ok, false); assert.equal(q.setCap("Ama", w.site, all + 1).ok, true); const r = q.follow("Ama", w.site, ["one more", "and two more"]); assert.ok(r.ok && r.added === 1 && r.full === 1); assert.equal(q.room(w.site), 0);
   v.act("go:setup"); assert.ok(v.draw().includes(W["qy_cu"]!)); v.f["cumost"] = ""; v.act("cap"); assert.equal(q.cap(w.site), null); v.f["cumost"] = "x"; v.act("cap"); assert.equal(v.note!.ok, false);
+});
+test("the owner's file of Bing: by search, by page and by day, found by its headings, and nothing of another website", () => {
+  const S = "x.example", r = qyReadCites("Report,AI Performance\nGrounding query,Intent,Citations,Citation share\nHow to  store Rye,Research,\"1,200\",9.1%\nbest bakery,Local,40,\nhow to store rye,Research,5,1%\nama@x.example,Local,3,2%\nx,Local,no,2%\n", S)!;
+  assert.deepEqual(r, { kind: "search", day: null, rows: [["how to store rye", 1205, null], ["best bakery", 40, null]], out: 2 });
+  assert.deepEqual(qyReadCites("Page,Citations\nhttps://www.x.example/a?b=1,7\nhttps://other.example/a,9\n/b,8\n", S), { kind: "page", day: null, rows: [["/b", 8, null], ["/a", 7, null]], out: 1 });
+  assert.deepEqual(qyReadCites("Date,Citations,Cited pages\n2026-12-01,4,2\n12/2/2026,6,3\n2026-13-01,1,1\n", S), { kind: "day", day: "2026-12-02", rows: [["2026-12-02", 6, null], ["2026-12-01", 4, null]], out: 1 });
+  assert.equal(qyReadCites("Query,Clicks\na,1\n", S), null); assert.equal(qyReadCites("Citations,Clicks\n4,1\n", S), null);
+});
+test("own pages in Microsoft's AI answers beside the file before, one tap follows a search, and a client sees none of it", async () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); assert.match(plain(), /gluten free cake kigali/); assert.match(plain(), /Answers: 66 · [^<]*: 41 · Your part of all sources: 9\.1%/); assert.ok(plain().includes(W["qy_mz_pages"]!));
+  v.act("take:how to store rye bread"); assert.ok(q.followed(w.site).includes("how to store rye bread")); await v.file(new TextEncoder().encode("Date,Citations\n2026-12-01,4\n2026-12-02,6\n"), "cites"); assert.equal(v.note!.ok, true, v.note!.text); await v.file(new TextEncoder().encode("Date,Citations\n2026-12-03,9\n"), "cites"); assert.equal(q.cites(w.site).find((x) => x.kind === "day")!.rows.length, 3);
+  await v.file(new TextEncoder().encode("a,b\n1,2"), "cites"); assert.equal(v.note!.text, W["qy_mz_none"]); v.act("citesout:day:2026-12-03"); assert.equal(v.note!.ok, true); assert.ok(!q.cites(w.site).some((x) => x.kind === "day")); assert.equal(q.bringCites("Lina", w.site, { kind: "day", day: "2026-12-03", rows: [["2026-12-03", 1, null]] }).ok, false);
+  v.act("go:ranks"); const h = plain(); assert.ok(h.includes(W["qy_vy"]!)); assert.match(h, /Visits: 212\. Before: 198\./); assert.match(h, /Visits: 604\. Before: 521\./);
 });
