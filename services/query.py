@@ -31,6 +31,7 @@ LISTS = frozenset(REG["logs"]["lists"].values())      # the robots' owners publi
 AGENT = f"Mozilla/5.0 (compatible; {ROBOT['name']}/1.0; +https://lynkomni.com/robot)"
 COUNTER = REG["counter"]
 with open(os.path.join(ROOT, "contract", "time-zone-countries.v1.json"), encoding="utf-8") as _f: ZONES = {z: c for c, l in json.load(_f)["countries"].items() for z in l}
+with open(os.path.join(ROOT, "contract", "countries.v1.json"), encoding="utf-8") as _f: LANDS = set(json.load(_f)["countries"])          # the two-letter codes of the countries
 HOPS = 5
 DAY = 86400
 

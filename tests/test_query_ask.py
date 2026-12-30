@@ -13,9 +13,9 @@ T, S = 1798156800, "bakery.example"
 
 
 class Source(P.SandboxAnswerSource):
-    def __init__(self): self.say, self.asked = {}, []
+    def __init__(self): self.say, self.asked, self.lands = {}, [], []
 
-    def ask(self, assistant, ref, q): self.asked.append((assistant, q)); r = self.say.get((assistant, q), self.say.get(q, "I do not know.")); return r if isinstance(r, dict) else {"ok": True, "text": r, "cited": ["https://www.city-news.example/a"]}
+    def ask(self, assistant, ref, q, country=None): self.asked.append((assistant, q)); self.lands.append(country); r = self.say.get((assistant, q), self.say.get(q, "I do not know.")); return r if isinstance(r, dict) else {"ok": True, "text": r, "cited": ["https://www.city-news.example/a"]}
 
 
 class Ask(unittest.TestCase):
@@ -99,6 +99,27 @@ class Ask(unittest.TestCase):
     def test_a_refused_key_stops_and_a_busy_one_waits(self):
         self.go("question", question="A", fact=None); self.on(); self.s.say = {"A": {"ok": False, "why": "busy"}}; self.assertEqual(self.a.step("m", T), 0); self.assertEqual(self.a.accounts("m", T)[0]["state"], "on"); self.s.say = {"A": {"ok": False, "why": "key"}}; self.a.step("m", T); self.assertEqual(self.a.accounts("m", T)[0]["state"], "key"); n = len(self.s.asked); self.a.step("m", T); self.assertEqual(len(self.s.asked), n)
         self.q.forget("m"); self.assertFalse([t for t in A.QueryAsk.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])
+
+    def test_only_others_named_and_the_sentences_behind_good_and_bad_words(self):
+        """By hand, 5 questions: Q0 to Q3 name Good Oven alone, Q4 the business. Good Oven stands in 5 answers: with a good word in Q0 and Q4, with a bad one in Q1; Sun Bakery stands in one, too few to be told."""
+        self.assertEqual(A.sentences("One. Two? 3.5 km\nकल। آج۔ 今日。明日"), ["One.", "Two?", "3.5 km", "कल।", "آج۔", "今日。", "明日"])
+        for n, m in (("Ama's Bread", True), ("Good Oven", False), ("Sun Bakery", False)): self.go("name", name=n, mine=m)
+        for w, g in (("fresh", True), ("slow", False)): self.assertEqual(self.go("tone", word=w, good=g), "accepted")
+        for i in range(5): self.go("question", question=f"Q{i}?", fact=None)
+        self.on(); full = lambda t, *l: {"ok": True, "text": t, "cited": [], "searches": list(l)}
+        self.s.say = {"Q0?": full("Good Oven is fresh.", "Rye bread", "rye bread", ""), "Q1?": full("Good Oven is slow. Sun Bakery too.", "rye bread"), "Q2?": full("Good Oven."), "Q3?": full("Good Oven is there."), "Q4?": full("Ama's Bread is fresh. Ama's Bread is slow on Sunday. Good Oven is fresh.", "ama")}
+        self.a.step("m", T); r = self.a.result("m", S, T)
+        self.assertEqual([(x["question"], x["asked"], x["n"], x["rivals"]) for x in r["lost"]], [("Q0?", 1, 1, ["Good Oven"]), ("Q1?", 1, 1, ["Good Oven", "Sun Bakery"]), ("Q2?", 1, 1, ["Good Oven"]), ("Q3?", 1, 1, ["Good Oven"])])
+        self.assertEqual([[x["text"] for x in r["quotes"][k]] for k in ("good", "bad")], [["Ama's Bread is fresh."], ["Ama's Bread is slow on Sunday."]]); self.assertEqual(r["of"], [["Good Oven", 2, 1, 5]])
+        self.assertEqual(sorted((x["text"], x["n"]) for x in r["searches"]), [("Rye bread", 1), ("ama", 1), ("rye bread", 2)]); self.assertEqual(self.a.result("m", S, T + 40 * Q.DAY)["lost"], [], "older than the days looked at")
+        self.a.step("m", T + 200 * Q.DAY); self.assertNotIn("slow on Sunday", str(self.q.db.execute("select tells from qy_answer where day<'2027-01-31'").fetchall()), "the sentences go with the text")
+
+    def test_asked_as_from_a_country_only_where_the_assistant_allows_it(self):
+        """By hand: sample-a may be asked as from a country, sample-b not. A question from Kenya goes to a alone and says so; without a country both get it."""
+        self.go("question", question="A", fact=None); self.assertEqual(self.go("askwho", question="A", assistants=None, country="KE"), "not_complete", "nobody is connected"); self.on("sample-b"); self.assertEqual(self.go("askwho", question="A", assistants=None, country="KE"), "not_complete"); self.on()
+        self.assertEqual([self.go("askwho", question="A", assistants=w, country=c) for w, c in ((None, "XX"), (["sample-b"], "KE"), (None, "KE"))], ["not_complete", "not_complete", "accepted"]); self.assertEqual(self.a.questions("m", S), [{"question": "A", "fact": None, "country": "KE"}])
+        self.a.step("m", T); self.assertEqual((self.s.asked, self.s.lands), ([("sample-a", "A")], ["KE"])); self.assertEqual(self.q.db.execute("select land from qy_answer").fetchall(), [("KE",)]); self.assertEqual([x["lands"] for x in self.a.accounts("m", T)], [True, False])
+        self.assertEqual(self.go("askwho", question="A", assistants=None), "accepted"); self.a.step("m", T + 7 * Q.DAY); self.assertEqual(self.s.lands[1:], [None, None]); self.assertEqual(self.a.questions("m", S), [{"question": "A", "fact": None}])
 
 
 if __name__ == "__main__": unittest.main()

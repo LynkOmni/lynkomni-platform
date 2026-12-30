@@ -120,3 +120,11 @@ test("how early assistants name the business, its part of all names, and one ass
   v.f["aione"] = "Assistant A"; h = plain(); assert.match(h, /In 8 of 17 answers/); assert.match(h, /Your name before this one: 6 of 11/); assert.match(h, /45\.2%/); assert.match(h, /Positive words: 7 · Negative words: 1/);
   v.f["aione"] = "Assistant B"; h = plain(); assert.ok(!h.includes(W["qy_zg_sub"]!), "too few answers say nothing"); assert.match(h, /30%/); const all = (v as unknown as { airs(): { asked: number } }); assert.equal(all.airs().asked, 9); v.act("go:home"); assert.equal(all.airs().asked, 48, "other pages keep all assistants together");
 });
+test("questions where only others are named, the sentences behind the words, the searches behind answers, and asking as from a country", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); let h = plain();
+  assert.ok(h.includes(W["qy_zi"]!)); assert.match(h, /Which bakery opens on Sunday\?<\/b><span>Good Oven, Sun Bakery · In 5 of 6 answers/); assert.match(h, /In the last 28 days/); assert.match(h, /friendly staff and fresh rye loaves/); assert.match(h, /Some visitors find Ama(?:'|&#39;)s Bread expensive/); assert.match(h, /Positive words: 9 · Negative words: 6 · Answers: 21/);
+  assert.ok(h.includes('data-qy="take:bakery open sunday kigali"')); v.act("take:bakery open sunday kigali"); assert.ok(q.followed(S).includes("bakery open sunday kigali")); assert.ok(!plain().includes('data-qy="take:bakery open sunday kigali"'), "followed once");
+  const one = q.questions(S)[0]!.question; v.f["xsq"] = one; v.f["xsland"] = "KE"; q.log.length = 0; v.act("xsfrom"); assert.equal(q.questions(S)[0]!.country, "KE"); assert.match(plain(), /Then only these assistants get the question: Assistant A</); assert.deepEqual(q.askFrom("Ama", S, one, "XX"), { ok: false, why: "not_found" });
+  assert.equal(q.askWho("Ama", S, one, "sample-b", ["sample-a", "sample-b"]).ok, true); assert.equal(q.questions(S)[0]!.country, "KE", "the country stays"); v.act("xsq:x"); v.f["xsland"] = ""; v.act("xsfrom"); assert.equal("country" in q.questions(S)[0]!, false);
+  h = plain(); assert.ok(h.includes(W["qy_zm"]!));
+});

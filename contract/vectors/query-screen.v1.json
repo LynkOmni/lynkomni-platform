@@ -2567,7 +2567,8 @@
      "assistants": [
       {
        "id": "sample-a",
-       "name": "Sample assistant A"
+       "name": "Sample assistant A",
+       "lands": true
       },
       {
        "id": "sample-b",
@@ -2579,6 +2580,7 @@
        "elsewhere": 0,
        "assistant": "sample-a",
        "name": "Sample assistant A",
+       "lands": true,
        "most": 100,
        "state": "on",
        "used": 2
@@ -2617,6 +2619,28 @@
       ],
       "rivals": [],
       "weeks": [],
+      "lost": [],
+      "quotes": {
+       "good": [],
+       "bad": []
+      },
+      "of": [],
+      "searches": [
+       {
+        "text": "how much is rye",
+        "n": 1,
+        "questions": [
+         "How much is rye?"
+        ]
+       },
+       {
+        "text": "who bakes rye bread",
+        "n": 1,
+        "questions": [
+         "Who bakes rye bread?"
+        ]
+       }
+      ],
       "part": null,
       "place": null,
       "lead": {
@@ -4796,6 +4820,28 @@
       ],
       "rivals": [],
       "weeks": [],
+      "lost": [],
+      "quotes": {
+       "good": [],
+       "bad": []
+      },
+      "of": [],
+      "searches": [
+       {
+        "text": "how much is rye",
+        "n": 1,
+        "questions": [
+         "How much is rye?"
+        ]
+       },
+       {
+        "text": "who bakes rye bread",
+        "n": 1,
+        "questions": [
+         "Who bakes rye bread?"
+        ]
+       }
+      ],
       "part": null,
       "place": null,
       "lead": {
@@ -5134,6 +5180,13 @@
       "by": [],
       "rivals": [],
       "weeks": [],
+      "lost": [],
+      "quotes": {
+       "good": [],
+       "bad": []
+      },
+      "of": [],
+      "searches": [],
       "part": null,
       "place": null,
       "lead": null,

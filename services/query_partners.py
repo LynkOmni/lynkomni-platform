@@ -7,24 +7,24 @@ import hashlib
 
 class AnswerSource:
     def assistants(self):
-        """[{id, name}]: the assistants a customer can connect with an own account."""
+        """[{id, name, lands?}]: the assistants a customer can connect with an own account; lands: it can be asked as from another country."""
         raise NotImplementedError
 
-    def ask(self, assistant, secret_ref, question):
-        """{ok, text, cited: [address]} or {ok: False, why: key | limit | busy}."""
+    def ask(self, assistant, secret_ref, question, country=None):
+        """{ok, text, cited: [address], searches?: [what it searched for, where the provider says it]} or {ok: False, why: key | limit | busy}. country (two letters) only for an assistant with lands."""
         raise NotImplementedError
 
 
 class SandboxAnswerSource(AnswerSource):
     """SANDBOX: two made-up assistants whose answers depend only on the question, so tests and the emulator repeat."""
 
-    def assistants(self): return [{"id": "sample-a", "name": "Sample assistant A"}, {"id": "sample-b", "name": "Sample assistant B"}]
+    def assistants(self): return [{"id": "sample-a", "name": "Sample assistant A", "lands": True}, {"id": "sample-b", "name": "Sample assistant B"}]
 
-    def ask(self, assistant, secret_ref, question):
+    def ask(self, assistant, secret_ref, question, country=None):
         if not str(secret_ref).startswith("secret://"): return {"ok": False, "why": "key"}
         n = hashlib.sha256(f"{assistant}|{question}".encode()).digest()[0]
         who = ["Ama's Bread", "Good Oven", "Sun Bakery"][n % 3]
-        return {"ok": True, "text": f"Many people like {who}. (Sample answer)", "cited": ["https://city-news.example/bread"]}
+        return {"ok": True, "text": f"Many people like {who}. (Sample answer)", "cited": ["https://city-news.example/bread"], "searches": [question.strip("?").lower()]}
 
 
 class SearchFigures:
