@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "dce0f535a003bdc65649a9ab9838f248590b711b7fcbee80940221c604753c27",
+ "source_sha256": "c1619d4a513898e440842d4af3fb6dfb7cd76172e24ef5cd88868211555a8a78",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -15293,6 +15293,24 @@
   "prp_dk_wish_note": "Ask first, for example before you paint or drill. The answer is kept here.",
   "prp_dk_wishes": "Asking to change the home",
   "prp_dk_year": "Paid in one year",
-  "prp_dk_yes": "Yes, you may"
+  "prp_dk_yes": "Yes, you may",
+  "dvm_b_does": "What they do",
+  "dvm_b_does_eg": "Tyres and brakes",
+  "dvm_b_few": "There are not that many pieces left.",
+  "dvm_b_garages": "Garages",
+  "dvm_b_keep": "Keep as ready work",
+  "dvm_b_later": "Services soon or due",
+  "dvm_b_left": "Pieces left",
+  "dvm_b_number": "Part number",
+  "dvm_b_off": "Put off",
+  "dvm_b_off_eg": "The van is needed this week",
+  "dvm_b_off_note": "A service put off stays on this list. At most {n} days, with the reason.",
+  "dvm_b_part_eg": "Oil filter",
+  "dvm_b_parts": "Parts",
+  "dvm_b_pieces": "How many pieces",
+  "dvm_b_task_eg": "Yearly service",
+  "dvm_b_tasks": "Ready work, to use again",
+  "dvm_b_until": "Put off until {day}: {why}",
+  "dvm_b_use": "Put on the work order"
  }
 }

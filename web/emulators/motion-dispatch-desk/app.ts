@@ -29,6 +29,7 @@ import { LiveDispatch, dsRoute } from "../../../ts/src/dispatchlive.js";
 import type { DsDriver, DsFail, DsJob, DsPlan, DsState } from "../../../ts/src/dispatchlive.js";
 import { LiveDispatchDay } from "../../../ts/src/dispatchmore.js";
 import type { DmoQuick } from "../../../ts/src/dispatchmore.js";
+import { LiveOpenJobs } from "../../../ts/src/dispatchopen.js";
 import { LiveDispatchWeek } from "../../../ts/src/dispatchweek.js";
 import type { DwkPaper, DwkRow } from "../../../ts/src/dispatchweek.js";
 import { LiveFleetWork } from "../../../ts/src/fleetwork.js";
@@ -70,6 +71,7 @@ const LOW_CM = 210, LOW = ((): LocPlace | null => {
 const now = (): number => Math.floor(Date.now() / 1000);
 const me = (): string => (GATE.role() === "owner" ? "o1" : "m1");
 let D = new LiveDispatch(PEOPLE, now), X = new LiveDispatchDay(D), WEEK = new LiveDispatchWeek(X), F: Record<string, string> = {}, OKAY = "", NUM: Record<string, number> = {}, CREW: DsDriver[] = [];
+let OPEN = new LiveOpenJobs(D, X);
 const SIZE: Record<string, { h_cm: number }> = { d1: { h_cm: 260 }, d2: { h_cm: 190 } };   // 1048 is a garage 210 cm high: Jean's van is too high for it, Aline's car is not
 /** Buses whose round ended and whose seats nobody has looked at in time (ts/src/fleetwork.ts): the desk calls the driver. */
 let FLEET = new LiveMotion(PEOPLE, now), BUSES = new LiveFleetWork(FLEET, (c) => c);
@@ -90,6 +92,7 @@ function seed(): void {
     const id = D.add({ ref: `job-${n}`, place: SPOT[n]!, load, stay_s: 300, proof: "code", ...(n === 1045 ? { from: t0, to: t0 + 1800 } : {}), ...(n === 1048 ? { limit: { h_cm: 210 } } : {}), by: "m1" }).id!;
     NUM[id] = n;
   });
+  OPEN = new LiveOpenJobs(D, X);
   const [a, b, , , e] = D.jobs.map((j) => j.id);
   D.offer(a!, "d1", "m1"); D.answer(a!, "d1", true);                                   // 1042: Jean has it
   D.offer(b!, "d1", "m1");                                                              // 1043: offered, not answered yet
@@ -99,7 +102,7 @@ function seed(): void {
 function daySample(): void {
   let c = now() - 4 * 3600; D = new LiveDispatch(PEOPLE, () => c); X = new LiveDispatchDay(D, () => -new Date().getTimezoneOffset() * 60); WEEK = new LiveDispatchWeek(X); NUM = {}; const first = c, ids = [1042, 1043, 1044].map((n) => { const id = D.add({ ref: `job-${n}`, place: SPOT[n]!, proof: "code", by: "m1" }).id!; NUM[id] = n; D.offer(id, "d1", "m1"); D.answer(id, "d1", true); return id; });
   X.agree("m1", "d1", { stops: ids.map((job, i) => ({ job, arrive: first + (i + 1) * 2400, start: 0, leave: 0, late_s: 0, metres: 0 })), metres: 0, late_s: 0, ends: 0, left_out: [], tolls: [], estimate: true });
-  for (const [i, on, there] of [[1, 600, 2100], [0, 2400, 4500]] as const) { c = first + on; D.mark({ job: ids[i]!, driver: "d1", state: "on_the_way" }); c = first + there; D.mark({ job: ids[i]!, driver: "d1", state: "arrived" }); c += 300; D.mark({ job: ids[i]!, driver: "d1", state: "done", proof: { kind: "code", ok: true } }); }
+  OPEN = new LiveOpenJobs(D, X); for (const [i, on, there] of [[1, 600, 2100], [0, 2400, 4500]] as const) { c = first + on; D.mark({ job: ids[i]!, driver: "d1", state: "on_the_way" }); c = first + there; D.mark({ job: ids[i]!, driver: "d1", state: "arrived" }); c += 300; D.mark({ job: ids[i]!, driver: "d1", state: "done", proof: { kind: "code", ok: true } }); }
 }
 const AREA: Record<number, string> = { 1042: "area_1", 1043: "area_2", 1044: "area_3", 1045: "area_1", 1046: "area_2", 1047: "area_3", 1048: "area_1" };
 const job = (): DsJob | undefined => D.job(S.open);
@@ -129,7 +132,7 @@ const DSH = panelShell({
 });
 
 const backLink = (): string => `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button>`;
-const jobButton = (j: DsJob): string => `<li><button class="jb" data-act="open:${j.id}"><strong>${esc(num(j))}</strong><span>${esc(area(j))}${j.driver ? ` · ${esc(NAME[j.driver] ?? "")}` : ""}</span><span>${esc(stateWord(j.state))}</span></button></li>`;
+const jobButton = (j: DsJob): string => `<li><button class="jb" data-act="open:${j.id}"><strong>${esc(num(j))}</strong><span>${esc(area(j))}${j.driver ? ` · ${esc(NAME[j.driver] ?? "")}` : ""}</span><span>${esc(OPEN.isOpen(j.id) ? t("mdd_o_tag") : stateWord(j.state))}</span></button></li>`;
 function board(): string {
   const waiting = !S.online && LOG.pending().count ? designedState("sync_pending", t, DATA.statePictures, S.dark, null) : "";
   const all = shown();
@@ -137,9 +140,11 @@ function board(): string {
   const duty = GATE.limited ? [] : CREW.filter((d) => d.on_duty);   // the quiet duress view shows nobody
   return `${waiting}<h2>${esc(t("mdd_board"))}</h2>${OKAY ? noticeHtml(t, { level: "success", text: OKAY }) : ""}${seats()}<div class="acts"><button class="primary" data-act="view:new">${esc(t("mdd_add_job"))}</button><button class="secondary" data-act="view:beside">${esc(t("mdd_beside"))}</button><button class="secondary" data-act="view:week">${esc(t("mdd_week"))}</button></div>
     <div class="cols">${col("w", t("ppl_qu_state_waiting"), all.filter((j) => j.state === "waiting"))}${col("o", t("mdd_s_offered"), all.filter((j) => j.state === "offered"))}${col("d", t("mdd_with_driver"), all.filter((j) => ["accepted", "on_the_way", "arrived"].includes(j.state)))}${col("f", t("mdd_finished"), all.filter((j) => ["done", "failed", "cancelled"].includes(j.state)))}</div>
-    ${duty.length ? `<section class="card" aria-labelledby="c_dr"><h3 id="c_dr">${esc(t("mdd_drivers"))}</h3>${duty.map((d) => `<div class="row"><div><strong>${esc(NAME[d.id] ?? "")}</strong><span class="sub">${esc(t("mdd_jobs"))}: ${D.open(d.id).length}</span></div></div>`).join("")}
+    ${duty.length ? `<section class="card" aria-labelledby="c_dr"><h3 id="c_dr">${esc(t("mdd_drivers"))}</h3>${duty.map((d) => `<div class="row"><div><strong>${esc(NAME[d.id] ?? "")}</strong><span class="sub">${esc(t("mdd_jobs"))}: ${D.open(d.id).length}</span></div></div>${early(d.id)}`).join("")}
       <div class="acts"><button class="secondary" data-act="view:route">${esc(t("mdd_plan_route"))}</button></div></section>` : ""}`;
 }
+/** A stop made before an earlier one of the plan: what is still to do, never as a mistake. */
+function early(d: string): string { const x = GATE.limited ? null : OPEN.ahead(me(), d); return x ? noticeHtml(t, { level: "info", text: t("mdd_o_before", { name: NAME[d] ?? "", list: x.still.map((i) => num(D.job(i)!)).join(", ") }) }) : ""; }
 function detail(j: DsJob): string {
   const st = j.state, sug = st === "waiting" && !j.clash ? D.suggest(j.id, CREW) : null;
   const moves = MOTION.jobs.moves[st] as readonly string[];
@@ -153,7 +158,7 @@ function detail(j: DsJob): string {
     : `${moves.includes("waiting") && st !== "waiting" ? `<button class="secondary" data-act="change:waiting" data-saves>${esc(t("mdd_take_back"))}</button>` : ""}${moves.includes("cancelled") ? `<button class="secondary" data-act="change:cancelled" data-saves>${esc(t("mdd_cancel_job"))}</button>` : ""}`;
   const log = `<section class="card" aria-labelledby="c_log"><h3 id="c_log">${esc(t("ppl_qu_history"))}</h3>${[...j.log].reverse().map((l) => `<div class="row"><div><strong>${esc(stateWord(l.state))}</strong><span class="sub">${esc(C.clock(l.t * 1000))}${NAME[l.by] ? ` · ${esc(NAME[l.by] ?? "")}` : ""}${l.note ? ` · ${esc(reasonWord(l.note))}` : ""}</span></div></div>`).join("")}</section>`;
   return `${backLink()}<h2>${esc(num(j))}</h2><p>${esc(area(j))}${j.driver ? ` · ${esc(NAME[j.driver] ?? "")}` : ""}</p><p><span class="tag">${esc(stateWord(st))}</span></p>
-    ${clash}${offered}${who}${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "jobReason", how: t("mdd_reason_how") }) : ""}${reason}${acts ? `<div class="acts">${acts}</div>` : ""}${tasks(j)}${notes(j)}${papers(j)}${log}`;
+    ${clash}${offered}${st === "waiting" && !j.clash ? `${OPEN.isOpen(j.id) ? `<p role="status">${esc(t("mdd_o_note"))}</p>` : ""}<div class="acts"><button class="secondary" data-act="share:${OPEN.isOpen(j.id) ? "off" : "on"}">${esc(t(OPEN.isOpen(j.id) ? "mdd_o_stop" : "mdd_o_share"))}</button></div>` : ""}${who}${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "jobReason", how: t("mdd_reason_how") }) : ""}${reason}${acts ? `<div class="acts">${acts}</div>` : ""}${tasks(j)}${notes(j)}${papers(j)}${log}`;
 }
 /** The tasks of a job as its driver ticked them, and the list a dispatcher may still put on it. */
 function tasks(j: DsJob): string {
@@ -197,7 +202,7 @@ let BAD: { row: number; why: string }[] = [];
 /** The plan that was kept, beside the driver's own marks: a stop without a mark is not known, and nobody gets a score. */
 function besideView(): string {
   const b = GATE.limited ? null : X.beside(me(), S.who), at = (s: number): string => C.clock(s * 1000), n = (x: number): string => new Intl.NumberFormat(C.locale()).format(x);
-  return `${backLink()}<h2>${esc(t("mdd_beside"))}</h2><div class="acts" role="group" aria-label="${esc(t("mdd_drivers"))}">${(GATE.limited ? [] : CREW.filter((d) => d.on_duty)).map((d) => `<button class="secondary" data-act="who:${d.id}" aria-pressed="${S.who === d.id}">${esc(NAME[d.id] ?? "")}</button>`).join("")}</div>${b ? `<section class="card" aria-labelledby="c_bes"><h3 id="c_bes">${esc(t("mdd_ontime", { n: n(b.on_time), all: n(b.known) }))}</h3>${b.rows.map((r) => { const m = r.differs_s === null ? 0 : Math.round(r.differs_s / 60); return `<div class="row"><div><strong>${esc(num(D.job(r.job)!))}</strong><span class="sub">${esc([r.planned === null ? t("mdd_extra") : t("mdd_planned", { time: at(r.planned) }), r.came === null ? t("mdd_unknown") : t("mdd_came", { time: at(r.came) })].join(" · "))}</span></div>${m ? `<span class="tag">${esc(t(m > 0 ? "mdd_later" : "mdd_earlier", { n: n(Math.abs(m)) }))}</span>` : ""}</div>`; }).join("")}</section>` : `<p>${esc(t("mdd_noplan"))}</p><div class="acts"><button class="primary" data-act="view:route">${esc(t("mdd_plan_route"))}</button></div>`}`;
+  return `${backLink()}<h2>${esc(t("mdd_beside"))}</h2><div class="acts" role="group" aria-label="${esc(t("mdd_drivers"))}">${(GATE.limited ? [] : CREW.filter((d) => d.on_duty)).map((d) => `<button class="secondary" data-act="who:${d.id}" aria-pressed="${S.who === d.id}">${esc(NAME[d.id] ?? "")}</button>`).join("")}</div>${early(S.who)}${b ? `<section class="card" aria-labelledby="c_bes"><h3 id="c_bes">${esc(t("mdd_ontime", { n: n(b.on_time), all: n(b.known) }))}</h3>${b.rows.map((r) => { const m = r.differs_s === null ? 0 : Math.round(r.differs_s / 60); return `<div class="row"><div><strong>${esc(num(D.job(r.job)!))}</strong><span class="sub">${esc([r.planned === null ? t("mdd_extra") : t("mdd_planned", { time: at(r.planned) }), r.came === null ? t("mdd_unknown") : t("mdd_came", { time: at(r.came) })].join(" · "))}</span></div>${m ? `<span class="tag">${esc(t(m > 0 ? "mdd_later" : "mdd_earlier", { n: n(Math.abs(m)) }))}</span>` : ""}</div>`; }).join("")}</section>` : `<p>${esc(t("mdd_noplan"))}</p><div class="acts"><button class="primary" data-act="view:route">${esc(t("mdd_plan_route"))}</button></div>`}`;
 }
 function plan(): DsPlan | null {
   const d = CREW.find((x) => x.id === S.who && x.on_duty && x.place);
@@ -270,6 +275,7 @@ function act(a: string): void {
   else if (k === "open") { const ok = shown().some((y) => y.id === v); S.open = ok ? v : ""; S.view = ok ? "job" : "board"; S.typed = ""; S.msg = ""; }
   else if (k === "back") { back(); return; }
   else if (k === "who") { if (CREW.some((d) => d.id === v && d.on_duty)) S.who = v; }
+  else if (k === "share" && j && !GATE.limited) OPEN.share(me(), j.id, v === "on");
   else if (k === "offer" && j && !GATE.limited) { D.offer(j.id, v, me()); S.msg = ""; }
   else if ((k === "change" || k === "settle") && j && !GATE.limited) {
     const r = k === "change" ? D.change(j.id, v === "cancelled" ? "cancelled" : "waiting", me(), S.typed) : D.settle(j.id, v === "driver" ? "driver" : "office", me(), S.typed);
@@ -280,12 +286,13 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "waiting", "offered", "with_driver", "no_reason", "clash", "failed", "route", "seats", "add", "add_wrong", "agreed", "beside", "notes", "week", "week_wrong", "tasks"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "open", "waiting", "offered", "with_driver", "no_reason", "clash", "failed", "route", "seats", "add", "add_wrong", "agreed", "beside", "notes", "week", "week_wrong", "tasks"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "board"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); if (k === "seats") busSample(true); S.msg = ""; S.typed = ""; S.open = ""; S.who = "d1"; S.view = k === "route" || k === "agreed" ? "route" : k === "add" || k === "add_wrong" ? "new" : k === "beside" ? "beside" : k === "week" || k === "week_wrong" ? "week" : "board";
       const [a, b, c, , e] = D.jobs.map((x) => x.id);
       if (k === "add_wrong") { F = { ref: "2051", place: "own", at: "north", many: `A1; ${t("area_1")}; 09:00; 11:00; 2\nA2; ?; 9; ; ` }; S.msg = t("mdd_w_place"); BAD = X.paste("m1", F["many"]!, findPlace).bad; }
       if (k === "agreed") { const p = plan(); if (p) X.agree("m1", "d1", p); OKAY = t("mdd_agreed"); }
+      if (k === "open") { const w = D.jobs.find((j) => j.state === "waiting")!; OPEN.share("m1", w.id, true); }
       if (k === "beside") daySample();
       if (k === "week" || k === "week_wrong" || k === "tasks") { const l = WEEK.addList("m1", t("mdd_tl_name_eg"), [{ text: t("mdd_tl_must_eg"), must: true }, { text: t("mdd_tl_may_eg"), must: false }]).id!; WEEK.addPlan("m1", { name: t("mdd_wk_name_eg"), days: [1, 2, 3, 4, 5, 6, 7], driver: "d1", list: l, rows: [{ ref: "A1", place: PLACES[0]![1], from: 540, to: 690, load: 2 }, { ref: "A2", place: PLACES[2]![1], from: null, to: null, load: 0 }] });
         if (k === "week_wrong") { F = { wname: t("mdd_wk_name_eg"), wrows: `B1; ${t("area_1")}; 09:00; 11:00; 2\nB2; ?; 9; ; ` }; weekRows(); S.msg = t("mdd_w_name"); }

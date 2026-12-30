@@ -3,6 +3,7 @@
  *  here; figures come only from ts/src/fleetmore.ts. No position is shown. Words live in web/office (prefix dvm_); acts and inputs are
  *  of:dv:mr:... */
 import { flMilli } from "./fleetlive.js";
+import { LiveGarageBook } from "./garagebook.js";
 import { LiveFleetMore } from "./fleetmore.js";
 import type { FmoKind, FmoLine, FmoWarn } from "./fleetmore.js";
 import type { FvHost } from "./fleetview.js";
@@ -15,7 +16,7 @@ const FMR = MOTION.desk, fmvEsc = (s: unknown): string => String(s ?? "").replac
 const FMV_KIND: Record<FmoKind, string> = { speed: "dvm_k_speed", idle: "dvm_k_idle", hours: "dvm_k_hours", zone_enter: "dvm_k_enter", zone_leave: "dvm_k_leave", zone_stay: "dvm_k_stay" };
 const FMV_PART: Record<string, string> = { engine: "dvm_p_engine", chassis: "dvm_p_chassis", body: "dvm_p_body", wiring: "dvm_p_wiring", air_fuel: "dvm_p_air_fuel", ignition: "dvm_p_ignition", exhaust: "dvm_p_exhaust", speed_idle: "dvm_p_speed_idle", computer: "dvm_p_computer", gearbox: "dvm_p_gearbox" };
 const FMV_LINE: Record<FmoLine["kind"], string> = { part: "cpq_f_rule_part", hours: "sn_labour", other: "ex_cat_other" };
-const FMV_WHY: Record<string, string> = { name_missing: "crl_why_name", name_taken: "crl_why_name", zone: "dvm_why_zone", no_zone: "dvm_why_nozone", in_use: "dvm_why_used", code: "dvm_why_code", work_open: "dvm_why_open", put_away: "dvm_why_away", already_given: "dvm_why_given", no_lines: "dvm_why_lines", amount: "acl_why_amount", currency: "cf_why_currency", reason_missing: "ct_why_reason", rows: "dvm_why_rows", twice: "dvm_why_twice", no_unit: "dvm_why_unit", day: "acl_why_date", ref_missing: "acl_why_ref" };
+const FMV_WHY: Record<string, string> = { name_missing: "crl_why_name", name_taken: "crl_why_name", zone: "dvm_why_zone", no_zone: "dvm_why_nozone", in_use: "dvm_why_used", code: "dvm_why_code", work_open: "dvm_why_open", put_away: "dvm_why_away", already_given: "dvm_why_given", no_lines: "dvm_why_lines", amount: "acl_why_amount", currency: "cf_why_currency", reason_missing: "ct_why_reason", rows: "dvm_why_rows", twice: "dvm_why_twice", no_unit: "dvm_why_unit", too_few: "dvm_b_few", not_whole: "acl_why_amount", too_many: "prp_more_than_allowed", day: "acl_why_date", ref_missing: "acl_why_ref" };
 const fmvMin = (s: string): number => { const m = /^(\d{1,2}):([0-5]\d)$/.exec(s.trim()); return m && Number(m[1]) < 24 ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
 const fmvClock = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 /** A place typed as two figures, the way map apps copy it: whole micro-degrees, or null. */
@@ -23,10 +24,14 @@ const fmvPlace = (s: string): [number, number] | null => { const m = /^\s*(-?\d{
 
 export class FleetMoreView {
   F: LiveFleetMore; f: Record<string, string> = {}; kept: Record<string, LocKept[]> = {}; private tried: FmoWarn[] | null = null; private look: ReturnType<LiveFleetMore["lookCards"]> | null = null;
-  constructor(private h: FvHost) { this.F = new LiveFleetMore(h.motion(), () => h.offset()); }
+  /** Garages, parts, ready work and services put off, on the same records. */
+  book: LiveGarageBook;
+  constructor(private h: FvHost) { this.F = new LiveFleetMore(h.motion(), () => h.offset()); this.book = this.newBook(); }
   private t = (k: string, v?: Record<string, string | number>): string => this.h.t(k, v);
   private get E(): LiveFleetMore { if (this.F.M !== this.h.motion()) this.fresh(); return this.F; }
-  fresh(): void { this.F = new LiveFleetMore(this.h.motion(), () => this.h.offset()); this.f = {}; this.kept = {}; this.tried = null; this.look = null; }
+  fresh(): void { this.F = new LiveFleetMore(this.h.motion(), () => this.h.offset()); this.book = this.newBook(); this.f = {}; this.kept = {}; this.tried = null; this.look = null; }
+  private newBook(): LiveGarageBook { return new LiveGarageBook(this.F, () => new Date((this.h.now() + this.h.offset()) * 1000).toISOString().slice(0, 10)); }
+  get B(): LiveGarageBook { void this.E; return this.book; }
 
   private btn(act: string, w: string, cls = "secondary", v?: Record<string, string | number>): string { return `<button class="${cls}" data-act="of:dv:mr:${fmvEsc(act)}">${fmvEsc(this.t(w, v))}</button>`; }
   private field(key: string, label: string, eg: string, v?: Record<string, string>): string { return `<label class="of-field" for="fm${key}"><span>${fmvEsc(this.t(label, v))}</span><input id="fm${key}" data-in="of:dv:mr:f:${key}" autocomplete="off" value="${fmvEsc(this.f[key] ?? "")}" placeholder="${fmvEsc(this.t("of_grid_eg", { x: eg }))}"></label>`; }
@@ -79,6 +84,25 @@ export class FleetMoreView {
     return this.section("dvm_codes", `${codes}<p class="note">${fmvEsc(this.t("dvm_code_note"))}</p><div class="acl-form">${this.select("cunit", "ex_f_vehicle", this.units())}${this.field("code", "dvm_code", "P0301")}</div>${this.acts(this.btn("cadd", "acl_save"))}`)
       + this.section("dvm_work", `${w || this.none()}${boss ? `<div class="acl-form">${this.select("wunit", "ex_f_vehicle", this.units())}${this.field("wwhat", "of_col_what", this.t("dvm_work_eg"))}${this.field("wgarage", "dvm_garage", this.t("dvm_garage_eg"))}${this.field("wcur", "gl_f_currency", "EUR")}</div>${this.acts(this.btn("wadd", "dvm_open", "primary"))}` : ""}`);
   }
+  private bookHtml(): string {
+    const B = this.B, E = this.E, boss = this.h.boss(), money = (n: number, c: string): string => `<bdi>${fmvEsc(this.h.money(n, c))}</bdi>`, open = E.work.filter((w) => !w.done).map((w): [string, string] => [w.id, `${w.what} · ${this.h.motion().unit(w.unit)?.name ?? ""}`]), cur = this.f["bcur"] ??= this.h.motion().costs.at(-1)?.currency ?? "";
+    const g = B.garages.length ? this.table(["crl_f_name", "dvm_b_does", "of_col_action"], B.garages.map((x) => [`<strong dir="auto">${fmvEsc(x.name)}</strong>`, `<span dir="auto">${fmvEsc(x.does || "–")}</span>`, boss ? this.btn(`bgdrop:${x.id}`, "ex_remove", "link") : "–"])) : this.none();
+    const p = B.parts.length ? this.table(["crl_f_name", "dvm_b_left", "of_price", "of_col_action"], B.parts.map((x) => [`<strong dir="auto">${fmvEsc(x.name)}</strong>${x.number ? `<br><bdi class="note">${fmvEsc(x.number)}</bdi>` : ""}`, String(x.left), money(x.price, x.currency), boss ? `${open.length && x.left ? this.btn(`bpuse:${x.id}`, "dvm_b_use", "link") : ""}${this.btn(`bpdrop:${x.id}`, "ex_remove", "link")}` : "–"])) : this.none();
+    const k = B.tasks.length ? this.table(["crl_f_name", "of_col_what", "of_col_amount", "of_col_action"], B.tasks.map((x) => [`<strong dir="auto">${fmvEsc(x.name)}</strong>`, x.lines.map((l) => `<span dir="auto">${fmvEsc(l.name)}</span>`).join(", "), money(x.lines.reduce((n, l) => n + l.amount, 0), x.currency), boss ? `${open.length ? this.btn(`btuse:${x.id}`, "dvm_b_use", "link") : ""}${this.btn(`btdrop:${x.id}`, "ex_remove", "link")}` : "–"])) : this.none(), full = E.work.filter((w) => w.lines.length).slice(-20).reverse().map((w): [string, string] => [w.id, `${w.what} · ${w.day}`]);
+    const due = this.h.motion().due().filter((d) => d.state !== "ok"), later = due.length ? this.table(["ex_f_vehicle", "fa_mk_service", "of_col_state", "of_col_action"], due.map((d) => { const o = B.off(d.plan); return [this.unit(d.unit), `<span dir="auto">${fmvEsc(d.name)}</span>`, `${fmvEsc(this.t(d.state === "due" ? "dv_service_due" : "dv_service_soon"))}${o ? `<br><span dir="auto">${fmvEsc(this.t("dvm_b_until", { day: o.until, why: o.why }))}</span>` : ""}`, boss ? this.btn(`boff:${d.plan}`, "dvm_b_off", "link") : "–"]; })) : this.none();
+    return this.section("dvm_b_later", `<p class="note">${fmvEsc(this.t("dvm_b_off_note", { n: MOTION.book.off_days }))}</p>${later}${boss && due.length ? `<div class="acl-form">${this.field("bdays", "prp_days", "7")}${this.field("bwhy", "acl_f_reason", this.t("dvm_b_off_eg"))}</div>` : ""}`)
+      + this.section("dvm_b_parts", `${p}${boss ? `<div class="acl-form">${open.length ? this.select("bwork", "dvm_work", open) : ""}${open.length ? this.field("bpieces", "dvm_b_pieces", "1") : ""}</div><div class="acl-form">${this.field("bpname", "crl_f_name", this.t("dvm_b_part_eg"))}${this.field("bpno", "dvm_b_number", "OF-2210")}${this.field("bpprice", "of_price", "9.50")}${this.field("bcur", "gl_f_currency", cur || "EUR")}${this.field("bpleft", "dvm_b_left", "12")}</div>${this.acts(this.btn("bpadd", "acl_save"))}` : ""}`)
+      + this.section("dvm_b_tasks", `${k}${boss && full.length ? `<div class="acl-form">${this.select("btfrom", "dvm_work", full)}${this.field("btname", "crl_f_name", this.t("dvm_b_task_eg"))}</div>${this.acts(this.btn("btadd", "dvm_b_keep"))}` : ""}`)
+      + this.section("dvm_b_garages", `${g}${boss ? `<div class="acl-form">${this.field("bgname", "crl_f_name", this.t("dvm_garage_eg"))}${this.field("bgdoes", "dvm_b_does", this.t("dvm_b_does_eg"))}</div>${this.acts(this.btn("bgadd", "acl_save"))}` : ""}`);
+  }
+  private bookAct(k: string, a: string): boolean {
+    const B = this.B, f = this.f, by = this.h.who(), whole = (x: string): number => (/^\d{1,6}$/.test((f[x] ?? "").trim()) ? Number(f[x]) : NaN), wipe = (...x: string[]): void => { for (const y of x) f[y] = ""; };
+    if (k === "bgadd") { if (this.tell(B.addGarage(by, f["bgname"] ?? "", f["bgdoes"] ?? ""))) wipe("bgname", "bgdoes"); } else if (k === "bgdrop") this.tell(B.dropGarage(by, a));
+    else if (k === "bpadd") { const c = (f["bcur"] ?? "").trim().toUpperCase(); if (this.tell(B.setPart(by, { name: f["bpname"] ?? "", number: f["bpno"] ?? "", price: /^[A-Z]{3}$/.test(c) ? this.h.minor(f["bpprice"] ?? "", c) ?? NaN : 0, currency: c, left: whole("bpleft") }))) wipe("bpname", "bpno", "bpprice", "bpleft"); }
+    else if (k === "bpdrop") this.tell(B.dropPart(by, a)); else if (k === "bpuse") this.tell(B.usePart(by, f["bwork"] ?? "", a, (f["bpieces"] ?? "").trim() ? whole("bpieces") : 1));
+    else if (k === "btadd") { if (this.tell(B.saveTask(by, f["btname"] ?? "", f["btfrom"] ?? ""))) wipe("btname"); } else if (k === "btdrop") this.tell(B.dropTask(by, a)); else if (k === "btuse") this.tell(B.useTask(by, f["bwork"] ?? "", a));
+    else if (k === "boff") { if (this.tell(B.putOff(by, a, whole("bdays"), f["bwhy"] ?? ""))) wipe("bdays", "bwhy"); } else return false; return true;
+  }
   private standing(): string {
     const now = this.h.now(), rate = flMilli(this.f["ihour"] ?? ""), rows = this.E.idling(this.h.who(), now - 30 * 86_400, now, Object.fromEntries(rate ? this.units(true).map(([id]) => [id, rate]) : [])); if (!rows) return "";
     return this.section("dvm_idle", `<p class="note">${fmvEsc(this.t("hf_month"))}</p>${rows.length ? this.table(["ex_f_vehicle", "sn_f_minutes", "dvm_fuel", "of_col_amount"], rows.map((r) => [this.unit(r.unit), String(Math.round(r.s / 60)), r.fuel === null ? "–" : this.litres(r.fuel), r.cost === null ? "–" : `<bdi>${fmvEsc(this.h.money(r.cost, r.currency))}</bdi>`])) : this.none()}<div class="acl-form">${this.field("ihour", "dvm_idle_hour", "1.5")}</div>${this.acts(this.btn("idle", "dvm_reckon"))}`);
@@ -89,7 +113,7 @@ export class FleetMoreView {
   }
   draw(page: string): string {
     this.E.watch(this.kept); if (!this.h.motion().units.length) return `${this.h.top(page)}<div class="of-empty"><p>${fmvEsc(this.t("sd_none"))}</p><p class="note">${fmvEsc(this.t("dvm_first"))}</p><div class="acl-acts"><button class="secondary" data-act="of:go:dv_fleet">${fmvEsc(this.t("dv_add_vehicles"))}</button><button class="primary" data-act="of:dv:sample">${fmvEsc(this.t("so_load_sample"))}</button></div></div>`;
-    return `${this.h.top(page)}${page === "dv_desk" ? this.zonesHtml() + this.rulesHtml() : this.groupsHtml() + this.repairs() + this.standing() + this.cards()}`; }
+    return `${this.h.top(page)}${page === "dv_desk" ? this.zonesHtml() + this.rulesHtml() : this.groupsHtml() + this.repairs() + this.bookHtml() + this.standing() + this.cards()}`; }
 
   private tell(r: MoRes, word?: string): boolean { if (!r.ok && FMV_WHY[r.why ?? ""]) { this.h.tell(false, this.t(FMV_WHY[r.why!]!)); return false; } return this.h.said(r, word); }
   act(p: readonly string[]): boolean {
@@ -110,7 +134,7 @@ export class FleetMoreView {
     else if (k === "idle") { if (flMilli(f["ihour"] ?? "") === null) this.h.tell(false, this.t("dv_why_litres")); }
     else if (k === "clook") this.look = E.lookCards((f["cards"] ?? "").split(/\r?\n/).filter((x) => x.trim()).map((x) => { const [unit = "", when = "", l = "", c = "", cur = "", ref = ""] = (x.includes("\t") ? x.split("\t") : x.includes(";") ? x.split(";") : x.split(",")).map((y) => y.trim()), currency = cur.toUpperCase(); return { unit, when, amount: flMilli(l), cost: /^[A-Z]{3}$/.test(currency) ? this.h.minor(c, currency) : 0, currency, ref }; }));
     else if (k === "cjoin") { const l = this.look; this.look = null; if (l) { const r = E.takeCards(by, l); if (this.tell(r)) { wipe("cards"); this.h.tell(true, this.t("of_grid_added", { n: r.joined ?? 0 })); } } }
-    else return false; return true;
+    else return this.bookAct(k, a); return true;
   }
   input(key: string, value: string): boolean { if (!key.startsWith("f:")) return false; const k = key.slice(2); this.f[k] = value; if (k[0] === "r") this.tried = null; if (k === "cards") this.look = null; return k === "rkind"; }
 
@@ -122,5 +146,6 @@ export class FleetMoreView {
     this.kept = { [a]: way([[21_600, true], [25_200, false], [34_200, true]]), [b]: way([[25_200, false], [28_800, true], [30_600, false]]) };
     E.addGroup(by, this.t("dvm_group_eg"), [a, b], ["Paul"]); E.putAway(by, sold, this.t("dvm_away_eg")); E.fault(by, c, "P0301"); const w = E.addWork(by, { unit: c, what: this.t("dvm_work_eg"), garage: this.t("dvm_garage_eg"), currency: M.costs[0]?.currency ?? "EUR", codes: ["P0301"] }).id; if (w) E.addLine(by, w, { kind: "part", name: this.t("dvm_line_eg"), amount: this.h.minor("45", M.costs[0]?.currency ?? "EUR") ?? 0 });
     const t = M.trips.filter((x) => x.unit === a).at(-1); if (t && !t.idle_s) t.idle_s = 1500; E.addRule(by, { name: this.t("dvm_rule_eg"), kind: "hours", limit: 420, to: 1200, zone: null, group: null }); E.since(E.rules[0]!.id, day0);
+    const B = this.B, cur = M.costs[0]?.currency ?? "EUR"; B.addGarage(by, this.t("dvm_garage_eg"), this.t("dvm_b_does_eg")); B.setPart(by, { name: this.t("dvm_b_part_eg"), number: "OF-2210", price: this.h.minor("9.50", cur) ?? 0, currency: cur, left: 6 }); if (w) B.saveTask(by, this.t("dvm_b_task_eg"), w); const s = M.due().find((x) => x.state !== "ok"); if (s) B.putOff(by, s.plan, 5, this.t("dvm_b_off_eg"));
   }
 }

@@ -3711,6 +3711,48 @@
      "lynkomni": "What a driver must learn is read from LynkAcademy on the Driving page, and the office gives a course there; it never changes how the driving counts",
      "built": true,
      "where": "ts/src/coachview.ts, ts/src/officeview.ts training (ts/test/officeview.test.ts)"
+    },
+    {
+     "id": "land_open_jobs",
+     "leader": "A driver picks an unassigned route himself",
+     "lynkomni": "The office opens a job; a driver sees only what fits, nearest first, the first who takes it has it, three in hand at most, and nobody is counted for not taking one",
+     "built": true,
+     "where": "ts/src/dispatchopen.ts, ts/test/dispatchopen.test.ts"
+    },
+    {
+     "id": "land_out_of_order",
+     "leader": "A notice when stops are made out of the planned order",
+     "lynkomni": "Told with what is still to do, never as a mistake, and no reason is guessed",
+     "built": true,
+     "where": "ts/src/dispatchopen.ts, ts/test/dispatchopen.test.ts"
+    },
+    {
+     "id": "land_parts",
+     "leader": "A list of parts and vendors, put on work orders",
+     "lynkomni": "How many pieces are left is counted down; never more pieces than there are and never another currency",
+     "built": true,
+     "where": "ts/src/garagebook.ts, ts/test/dispatchopen.test.ts"
+    },
+    {
+     "id": "land_ready_work",
+     "leader": "Service tasks prepared with their parts and hours",
+     "lynkomni": "Kept from a real work order with its own lines",
+     "built": true,
+     "where": "ts/src/garagebook.ts, ts/test/dispatchopen.test.ts"
+    },
+    {
+     "id": "land_put_off",
+     "leader": "A service reminder is snoozed",
+     "lynkomni": "At most 30 days, with a reason; it stays on the list as due",
+     "built": true,
+     "where": "ts/src/garagebook.ts, ts/test/dispatchopen.test.ts"
+    },
+    {
+     "id": "land_fuel_receipt",
+     "leader": "A driver sends a fuel receipt from the phone",
+     "lynkomni": "Written down with or without internet, the photo kept with its fill for a year",
+     "built": true,
+     "where": "ts/src/garagebook.ts, web/emulators/motion-driver-phone/app.ts"
     }
    ],
    "tasks_target": 20,

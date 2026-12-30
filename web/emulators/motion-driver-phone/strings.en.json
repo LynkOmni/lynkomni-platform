@@ -76,5 +76,19 @@
  "mdp_pk_other": "Something else",
  "mdp_m_temp": "Read the temperature",
  "mdp_m_boxes": "Take back empty boxes",
- "mdp_tl_tick": "Tick it in the list below."
+ "mdp_tl_tick": "Tick it in the list below.",
+ "mdp_o_title": "Jobs you may take",
+ "mdp_o_note": "The first driver who takes a job has it.",
+ "mdp_o_take": "Take this job",
+ "mdp_o_gone": "Somebody else has taken this job.",
+ "mdp_o_many": "Finish a job before you take another one.",
+ "mdp_o_online": "Taking a job needs the internet.",
+ "mdp_f_title": "Fuel",
+ "mdp_f_amount": "How many litres",
+ "mdp_f_cost": "What it cost",
+ "mdp_f_full": "The tank is full now",
+ "mdp_f_photo": "Add a photo of the receipt",
+ "mdp_f_save": "Write it down",
+ "mdp_f_saved": "The fuel is written down.",
+ "mdp_f_why": "Write the litres and the price."
 }

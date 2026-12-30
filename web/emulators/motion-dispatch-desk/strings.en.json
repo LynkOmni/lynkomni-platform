@@ -131,5 +131,10 @@
  "mdd_w_name": "Type a name that is not used yet.",
  "mdd_w_items": "Type at least one task.",
  "mdd_w_used": "A weekly plan still uses this list.",
- "mdd_wk_new": "A new weekly plan"
+ "mdd_wk_new": "A new weekly plan",
+ "mdd_o_share": "Let drivers take it themselves",
+ "mdd_o_stop": "Keep it for the office",
+ "mdd_o_tag": "Open to drivers",
+ "mdd_o_note": "Drivers it fits can take this job. The first one has it.",
+ "mdd_o_before": "{name} went to a later stop first. Still to do: {list}"
 }

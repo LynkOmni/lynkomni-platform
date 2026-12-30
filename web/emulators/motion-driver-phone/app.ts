@@ -9,7 +9,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, plain, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, plain, randomBelow, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
@@ -23,11 +23,14 @@ import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { LiveMotion } from "../../../ts/src/motionlive.js";
 import type { MoCheckItem, MoFault } from "../../../ts/src/motionlive.js";
 import { LiveDispatch, dsWay } from "../../../ts/src/dispatchlive.js";
-import type { DsFail, DsJob, DsState } from "../../../ts/src/dispatchlive.js";
+import type { DsDriver, DsFail, DsJob, DsState } from "../../../ts/src/dispatchlive.js";
 import { LiveFleetWork } from "../../../ts/src/fleetwork.js";
 import type { FwRound } from "../../../ts/src/fleetwork.js";
 import { LiveDispatchDay } from "../../../ts/src/dispatchmore.js";
 import type { DmoQuick } from "../../../ts/src/dispatchmore.js";
+import { LiveOpenJobs } from "../../../ts/src/dispatchopen.js";
+import { LiveFleetMore } from "../../../ts/src/fleetmore.js";
+import { LiveGarageBook } from "../../../ts/src/garagebook.js";
 import { LiveDispatchWeek } from "../../../ts/src/dispatchweek.js";
 import type { DwkPaper } from "../../../ts/src/dispatchweek.js";
 import { MOTION } from "../../../ts/src/motion.generated.js";
@@ -58,6 +61,8 @@ const PEOPLE = [{ id: "o1", role: "owner" }, { id: "m1", role: "manager" }, { id
 const BACK = "K7P-24M";
 const now = (): number => Math.floor(Date.now() / 1000);
 let M = new LiveMotion(PEOPLE, now), D = new LiveDispatch(PEOPLE, now), F = new LiveFleetWork(M, (c) => c), VAN = "", BUS = "", CODES: Record<string, string> = {}, NUM: Record<string, number> = {}, CHECKED = false, X = new LiveDispatchDay(D), WEEK = new LiveDispatchWeek(X), NOTE = "", NOTE_BAD = "", PAPER_BAD = "", PKIND: DwkPaper = "delivery_note";
+let OPEN = new LiveOpenJobs(D, X), BOOK = new LiveGarageBook(new LiveFleetMore(M), () => new Date(now() * 1000).toISOString().slice(0, 10)), FUEL = { l: "", c: "", full: true, file: null as { name: string; data: Uint8Array } | null, bad: "", ok: "" };
+const driver = (): DsDriver => ({ id: ME, on_duty: true, place: DEPOT, room: 10, skills: [] });
 function seed(): void {
   M = new LiveMotion(PEOPLE, now); D = new LiveDispatch(PEOPLE, now); X = new LiveDispatchDay(D); WEEK = new LiveDispatchWeek(X); PAPER_BAD = ""; PKIND = "delivery_note"; NOTE = ""; NOTE_BAD = ""; CODES = {}; NUM = {}; CHECKED = false; S.marks = {};
   VAN = M.addUnit({ name: "Van 7", kind: "vehicle", tank: 60_000, reading_m: 48_200_000, by: "m1" }).id!;
@@ -70,8 +75,10 @@ function seed(): void {
     NUM[id] = n; CODES[id] = String(Math.floor(100000 + Math.random() * 900000));
     D.offer(id, ME, "m1"); if (i === 0) D.answer(id, ME, true);
   });
+  OPEN = new LiveOpenJobs(D, X); BOOK = new LiveGarageBook(new LiveFleetMore(M), () => new Date(now() * 1000).toISOString().slice(0, 10)); FUEL = { l: "", c: "", full: true, file: null, bad: "", ok: "" };
+  for (const [n, far] of [[1050, 2], [1051, 4]] as const) { const id = D.add({ ref: `job-${n}`, place: [0, far * 10_000], proof: "code", load: 1, by: "m1" }).id!; NUM[id] = n; CODES[id] = String(randomBelow(900_000) + 100_000); OPEN.share("m1", id, true); }
 }
-const AREA: Record<number, string> = { 1042: "area_1", 1043: "area_2", 1044: "area_3" };
+const AREA: Record<number, string> = { 1042: "area_1", 1043: "area_2", 1044: "area_3", 1050: "area_2", 1051: "area_3" };
 const mine = (): DsJob[] => D.jobs.filter((j) => j.driver === ME || j.log.some((l) => l.by === ME));
 const job = (): DsJob | undefined => D.job(S.open);
 const unsafe = (): boolean => M.blocks(VAN, ME).unsafe.length > 0;
@@ -101,7 +108,7 @@ function home(): string {
   return `${waiting}<h2>${esc(t("mdp_today"))}</h2>${unsafe() ? alertNoteHtml(t, { word: "please_check", text: t("mdp_unsafe_note"), how: t("fd_ask_manager") }) : ""}
     <section class="mcard" aria-labelledby="mVan"><h3 id="mVan">${esc(t("mdp_vehicle"))}</h3><p><strong>Van 7</strong></p><p>${esc(t("mdp_km", { n: new Intl.NumberFormat(C.locale()).format(km) }))}</p>
       <p>${esc(t(due === "due" ? "mdp_service_due" : due === "soon" ? "mdp_service_soon" : "mdp_service_ok"))}</p>${CHECKED ? `<p>${icon("ui-check")}${esc(t("mdp_checked"))}</p>` : ""}</section>
-    <div class="mgrid"><button class="${CHECKED ? "secondary" : "primary"}" data-act="view:check">${esc(t("mdp_check"))}</button><button class="${CHECKED ? "primary" : "secondary"}" data-act="view:jobs">${esc(t("mdp_jobs"))}</button></div>${bus()}${appShortFooter(C)}`;
+    <div class="mgrid"><button class="${CHECKED ? "secondary" : "primary"}" data-act="view:check">${esc(t("mdp_check"))}</button><button class="${CHECKED ? "primary" : "secondary"}" data-act="view:jobs">${esc(t("mdp_jobs"))}</button></div>${fuel()}${bus()}${appShortFooter(C)}`;
 }
 /** The bus on Today: the round that must be ended, or the seats nobody has looked at yet. */
 function bus(): string {
@@ -127,7 +134,25 @@ function check(): string {
 }
 function jobs(): string {
   const list = GATE.limited ? [] : mine();
-  return `${backLink()}<h2>${esc(t("mdp_jobs"))}</h2>${list.length ? `<ul class="jobs" data-order="fixed" data-why="time_size">${list.map((j) => `<li><button data-act="open:${j.id}"><strong>${esc(t("mdp_job", { n: NUM[j.id] ?? 0 }))}</strong><span>${esc(t(AREA[NUM[j.id] ?? 0] ?? "area_1"))}</span><span class="st st-${j.state}">${esc(stateWord(j.state))}</span>${icon("ui-chevron-right")}</button></li>`).join("")}</ul>` : `<p class="note">${esc(t("mdp_no_jobs"))}</p>`}`;
+  return `${backLink()}<h2>${esc(t("mdp_jobs"))}</h2>${list.length ? `<ul class="jobs" data-order="fixed" data-why="time_size">${list.map((j) => `<li><button data-act="open:${j.id}"><strong>${esc(t("mdp_job", { n: NUM[j.id] ?? 0 }))}</strong><span>${esc(t(AREA[NUM[j.id] ?? 0] ?? "area_1"))}</span><span class="st st-${j.state}">${esc(stateWord(j.state))}</span>${icon("ui-chevron-right")}</button></li>`).join("")}</ul>` : `<p class="note">${esc(t("mdp_no_jobs"))}</p>`}${taking()}`;
+}
+/** Jobs the office opened to its drivers: the first who takes one has it. */
+function taking(): string {
+  const l = GATE.limited ? [] : OPEN.list(driver()); if (!l.length) return "";
+  return `<section class="mcard" aria-labelledby="mOpen"><h3 id="mOpen">${esc(t("mdp_o_title"))}</h3><p class="hint">${esc(t("mdp_o_note"))}</p>${S.msg ? noticeHtml(t, { level: "warning", text: S.msg, how: t(S.online ? "fd_check_retry" : "fd_go_online") }) : ""}${l.map((x) => `<p><strong>${esc(t("mdp_job", { n: NUM[x.job] ?? 0 }))}</strong> · ${esc(t(AREA[NUM[x.job] ?? 0] ?? "area_1"))}</p><button class="secondary" data-act="take:${x.job}">${esc(t("mdp_o_take"))}</button>`).join("")}</section>`;
+}
+/** A fill written down where it happened, with a photo of the receipt. It works with no internet. */
+function fuel(): string {
+  if (GATE.limited) return ""; const box = (id: "l" | "c", word: string, eg: string): string => `<label class="notebox" for="fuel_${id}">${esc(t(word))}<input id="fuel_${id}" data-field="fuel_${id}" inputmode="decimal" autocomplete="off" value="${esc(FUEL[id])}" placeholder="${esc(eg)}"></label>`;
+  return `<section class="mcard" aria-labelledby="mFuel"><h3 id="mFuel">${esc(t("mdp_f_title"))}</h3>${FUEL.ok ? noticeHtml(t, { level: "success", text: FUEL.ok }) : ""}${FUEL.bad ? noticeHtml(t, { level: "error", text: FUEL.bad, field: "fuel_l", how: t("fd_type_again") }) : ""}${box("l", "mdp_f_amount", "42.5")}${box("c", "mdp_f_cost", "61.20")}
+    <button class="secondary" role="checkbox" aria-checked="${FUEL.full}" data-act="fuelfull">${FUEL.full ? icon("ui-check") : `<span class="mbox" aria-hidden="true"></span>`}<span>${esc(t("mdp_f_full"))}</span></button>${FUEL.file ? uploadHtml(FUEL.file.name, 100, S.online ? "sent" : "queued", t) : ""}
+    <div class="mfile"><input class="bd-file" id="fFile" type="file" data-field="ffile" accept=".jpg,.jpeg,.png,.webp,.pdf"><label class="secondary bd-upload" for="fFile">${icon("ui-plus")}<span>${esc(t("mdp_f_photo"))}</span></label></div><button class="primary" data-act="fuelsave" data-saves>${esc(t("mdp_f_save"))}</button></section>`;
+}
+/** Figures as people type them, to whole thousandths or whole minor units; null when it is no such figure. */
+const figure = (s: string, places: number): number | null => { const m = new RegExp(`^(\\d{1,7})${places ? `(?:[.,](\\d{1,${places}}))?` : ""}$`).exec(plain(s).trim()); return m ? Number(m[1]) * 10 ** places + Number((m[2] ?? "").padEnd(places, "0") || 0) : null; };
+function fuelSave(): void {
+  const cur = C.pack().currency, l = figure(FUEL.l, 3), c = figure(FUEL.c, new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 0); if (!l || c === null) { FUEL.bad = t("mdp_f_why"); FUEL.ok = ""; return; }
+  const r = M.addFill({ unit: VAN, amount: l, cost: c, currency: cur, full: FUEL.full, by: ME }), p = r.ok && FUEL.file ? BOOK.receipt(ME, r.id!, FUEL.file) : null; if (!r.ok) { FUEL.bad = t("mdp_f_why"); return; } FUEL = { l: "", c: "", full: true, file: null, bad: "", ok: t(p && !p.ok ? "mdp_paper_why" : "mdp_f_saved") };
 }
 function detail(j: DsJob): string {
   const st = j.state, blocked = unsafe();
@@ -206,6 +231,8 @@ function act(a: string): void {
   }
   else if (k === "endround") { F.endRound(BUS, ME); S.typed = ""; S.msg = ""; S.view = "seats"; }
   else if (k === "readback") { const r = round(), ok = !!r && F.readBack(r.id, S.typed).ok; S.msg = ok ? "" : t("mdp_b_wrong"); if (ok) S.typed = ""; }
+  else if (k === "take" && !GATE.limited) { const r = OPEN.take(v, driver(), S.online); if (r.ok) { S.msg = ""; S.view = "job"; S.open = v; } else S.msg = t(r.why === "online" ? "mdp_o_online" : r.why === "too_many" ? "mdp_o_many" : "mdp_o_gone"); }
+  else if (k === "fuelfull") FUEL.full = !FUEL.full; else if (k === "fuelsave" && !GATE.limited) fuelSave();
   else if (k === "answer" && j) { D.answer(j.id, ME, v === "yes"); if (v !== "yes") { S.view = "jobs"; S.open = ""; } }
   else if (k === "step" && j && (v === "on_the_way" || v === "arrived")) {
     if (v === "on_the_way" && unsafe()) { draw(); return; }
@@ -229,11 +256,12 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "home", "check", "unsafe", "jobs", "offer", "arrived", "wrong", "failing", "notes", "notes_way", "tasks", "tasks_first", "papers", "seats", "seats_late", "seats_wrong", "seats_done"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "home", "check", "unsafe", "jobs", "offline_take", "offer", "arrived", "wrong", "failing", "notes", "notes_way", "tasks", "tasks_first", "papers", "seats", "seats_late", "seats_wrong", "seats_done"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "home"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); S.msg = ""; S.typed = ""; S.failing = false; S.open = ""; S.view = k === "check" || k === "unsafe" ? "check" : k === "home" ? "home" : "jobs";
       const first = D.jobs[0]!, second = D.jobs[1]!;
       if (k === "unsafe") { S.marks = { brakes: "unsafe", mirrors: "minor" }; M.check(VAN, ME, [{ item: "brakes", fault: "unsafe", note: itemWord("brakes") }]); CHECKED = true; S.msg = t("mdp_unsafe_note"); }
+      if (k === "offline_take") S.msg = t("mdp_o_online");
       if (k === "offer") { S.view = "job"; S.open = second.id; }
       if (k === "arrived" || k === "wrong" || k === "failing") { D.mark({ job: first.id, driver: ME, state: "on_the_way" }); if (k !== "failing") D.mark({ job: first.id, driver: ME, state: "arrived" }); S.view = "job"; S.open = first.id; }
       if (k === "wrong") { S.typed = "000000"; S.msg = t("wrong_code"); }
@@ -253,10 +281,11 @@ function main(): void {
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return;
     if (el.dataset["field"] === "pkind") { PKIND = el.value as DwkPaper; return; }
+    if (el.dataset["field"] === "fuel_l" || el.dataset["field"] === "fuel_c") { FUEL[el.dataset["field"] === "fuel_l" ? "l" : "c"] = el.value.slice(0, 12); return; }
     if (el.dataset["field"] === "note") { NOTE = plain(el.value).slice(0, 200); return; }
     if (el.dataset["field"] === "back") { S.typed = el.value.slice(0, 12); const pos = el.selectionStart; draw(); const n = document.querySelector<HTMLInputElement>('[data-field="back"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } return; }
     if (el.dataset["field"] === "code") { S.typed = plain(el.value).replace(/\D/g, "").slice(0, 6); const pos = el.selectionStart; draw(); const n = document.querySelector<HTMLInputElement>('[data-field="code"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } } });
-  document.addEventListener("change", (e) => { const el = e.target as HTMLInputElement, f = el.files?.[0], j = job(); if (el.dataset["field"] === "pfile" && f && j) void takePaper(f, j.id); });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLInputElement, f = el.files?.[0], j = job(); if (el.dataset["field"] === "pfile" && f && j) void takePaper(f, j.id); if (el.dataset["field"] === "ffile" && f) void f.arrayBuffer().then((b) => { FUEL.file = { name: f.name, data: new Uint8Array(b) }; FUEL.ok = ""; draw(); }); });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); if (c.dataset["ctl"] === "turn") (window as unknown as { __refit: () => void }).__refit(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const late = F.tick().length; if (GATE.tick() || (late && document.activeElement?.getAttribute("data-field") !== "note")) draw(); }, 400);
