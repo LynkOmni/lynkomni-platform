@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "आपका खाता बंद कर दिया जाएगा",
   "em_account_created": "आपका LynkOmni खाता तैयार है",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "आपके संदेश धीमे भेजे जा रहे हैं",
   "em_health_appointment": "आपका अपॉइंटमेंट है",
   "em_health_appointment_missed": "आप अपने अपॉइंटमेंट पर नहीं आए",
+  "em_health_appointment_off": "आपका अपॉइंटमेंट रद्द हो गया",
   "em_health_appointment_time": "आपके अपॉइंटमेंट का नया समय है",
   "em_health_card_opened": "आपका आपातकालीन कार्ड खोला गया",
   "em_health_consent_asked": "आपकी हाँ या ना चाहिए",

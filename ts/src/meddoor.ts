@@ -7,6 +7,8 @@ import type { MedAnswer, MedCoverState } from "./medlink.js";
 import type { MedOp } from "./medcare.js";
 import type { MedAside, MedCardFacts, MedDeskDoor, MedElsewhere, MedNamesDoor } from "./medcloud.js";
 import type { MedDevice, MedDevicesDoor } from "./meddevices.js";
+import type { MedBooked, MedDayDoor } from "./meddayview.js";
+import type { MedStaffDoor, MedStaffRow } from "./medstaff.js";
 import type { MedLinkKind, MedLinksDoor, MedLinksPage } from "./medlinks.js";
 import type { MedDetails, MedDetailsDoor } from "./medchart.js";
 import type { MedTask, MedTodoDoor } from "./medtodo.js";
@@ -70,7 +72,7 @@ export interface MedCoverMemberRow { member: string; plan: string; from: number;
 /** A letter between a place and its insurer or supplier, as it stands now. */
 export interface MedLetter { n: number; kind: "claim" | "approval" | "supply" | "recall"; id: string; from: string; to: string; state: string; body: Record<string, unknown>; history: { state: string; at: number; by: string | null; d: Record<string, unknown> }[] }
 /** A tablet or computer of a health place, an insurer or a supplier. */
-export class MedDoor extends MedDoorBase implements MedDeskDoor, MedNamesDoor, MedTodoDoor, MedLinksDoor, MedDevicesDoor, MedDetailsDoor {
+export class MedDoor extends MedDoorBase implements MedDayDoor, MedStaffDoor, MedDeskDoor, MedNamesDoor, MedTodoDoor, MedLinksDoor, MedDevicesDoor, MedDetailsDoor {
   constructor(private readonly device: string, key: MedDoorKey, wire: MedDoorWire, now: () => number, ended?: () => void) { super(key, wire, now, ended); }
   protected async greet(ts: number, nonce: string) { return { what: "hello", body: { device: this.device, ts, nonce, sig: await this.key.sign(medDoorText({ what: "hello", device: this.device, ts, nonce })) } }; }
   /** A piece of a visit's sound, 16 bits, 16,000 a second; the words come back and are kept nowhere in the cloud. */
@@ -95,6 +97,10 @@ export class MedDoor extends MedDoorBase implements MedDeskDoor, MedNamesDoor, M
   names() { return this.ask<Record<string, string>>("names"); }
   async handDetails(by: string, p: string, details: MedDetails): Promise<void> { await this.ask("hand_details", { by, p, details }); }
   payLink(by: string, p: string, bill: string) { return this.ask<{ url: string; cents: number; ready: boolean }>("pay_link", { by, p, bill }); }
+  booked(by: string, start: number, until: number) { return this.ask<MedBooked[]>("booked", { by, start, until }); }
+  staff(by: string) { return this.ask<MedStaffRow[]>("staff", { by }); }
+  /** `person` is "@username" for somebody new, else who they are here; role "" ends their work here. */
+  async staffSet(by: string, person: string, role: string): Promise<void> { await this.ask("staff_set", { by, person, role }); }
   details(by: string) { return this.ask<Record<string, MedDetails>>("details", { by }); }
   asides(by: string) { return this.ask<MedAside[]>("asides", { by }); }
   async settle(by: string, ref: string, takeIn: boolean): Promise<void> { await this.ask("settle", { by, ref, take_in: takeIn }); }

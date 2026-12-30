@@ -167,6 +167,7 @@
   "health_appointment": "/health",
   "health_appointment_time": "/health",
   "health_appointment_missed": "/health",
+  "health_appointment_off": "/health",
   "health_visit_due": "/health",
   "health_place_offered": "/health",
   "health_referral_date": "/health",

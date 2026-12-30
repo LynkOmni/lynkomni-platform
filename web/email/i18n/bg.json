@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "Профилът ви ще бъде закрит",
   "em_account_created": "Профилът ви в LynkOmni е готов",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "Съобщенията ви се изпращат по-бавно",
   "em_health_appointment": "Имате записан час",
   "em_health_appointment_missed": "Не ви видяхме в записания час",
+  "em_health_appointment_off": "Записаният ви час е отменен",
   "em_health_appointment_time": "Вашият час е с ново време",
   "em_health_card_opened": "Картата ви за спешност беше отворена",
   "em_health_consent_asked": "Нужно е вашето да или не",

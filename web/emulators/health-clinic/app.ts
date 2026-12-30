@@ -43,6 +43,10 @@ import type { MedDetails, MedDetailField, MedLetterOut, MedNotePart, MedSignId }
 import { medClaimId, medBills, medPricesAdd } from "../../../ts/src/medbill.js";
 import { MedMoneyView } from "../../../ts/src/medmoney.js";
 import type { MedMoneyClaim } from "../../../ts/src/medmoney.js";
+import { medAppt } from "../../../ts/src/medday.js";
+import { MedDayView, MedSandBooked } from "../../../ts/src/meddayview.js";
+import { MedReportView } from "../../../ts/src/medreportview.js";
+import { MedSandStaff, MedStaffView } from "../../../ts/src/medstaff.js";
 import { deliverOutput } from "../../../ts/src/outputs.js";
 import type { DocSection } from "../../../ts/src/outputs.js";
 import { countryNamer, phoneDisplay, phoneFieldHtml, phoneValue, wireFields } from "../../../ts/src/fields.js";
@@ -67,7 +71,7 @@ import { SPEECH_LANGUAGES } from "../../../ts/src/speech.generated.js";
 import { MED_SAMPLE_LIMITS, MED_SAMPLE_SIGN_HINT, MED_SAMPLE_SIGNS, MED_SAMPLE_TALK, MED_SAMPLE_TESTS, medSampleTest } from "../../../ts/src/medsample.js";
 
 declare const DATA: Build & { brand: { body: string } };
-type View = "money" | "waiting" | "patient" | "tests" | "medicines" | "open" | "calls" | "tasks" | "links" | "devices";
+type View = "day" | "staff" | "reports" | "money" | "waiting" | "patient" | "tests" | "medicines" | "open" | "calls" | "tasks" | "links" | "devices";
 type Part = "visit" | "person" | "lines" | "papers";
 type Msg = { level: "error" | "warning" | "success" | "info"; text: string; how?: string; field?: string } | null;
 const S: PanelState & { view: View; p: string; part: Part; f: Record<string, string>; sure: boolean; msg: Msg; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "waiting", p: "", part: "visit", f: {}, sure: false, msg: null, ticks: 0 };
@@ -99,12 +103,16 @@ const ROOMS = ["1", "2", "3"] as const;
 let M: LiveMed, P: LivePharmacy, KIOSK: LiveCheckIn, BOARD: LiveBoard, DESK: LiveCoverDesk, COV: MedCoverAsk, LETTERS: MedSandPost, POST: LiveMedPost, BILLS: MedPlacePost, INSURER: MedCoverPost, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {};
 function seed(): void {
   let at = now() - 60; const c = () => at;
-  M = new LiveMed("tab", [...TEAM.map((x) => ({ id: x.id, role: x.role })), { id: "kiosk", role: "kiosk" as const }], () => (at ? c() : now()), { list: LIST(), codes: ILL_CODES(), limits: MED_SAMPLE_LIMITS, law: () => (C.pack().sample ? null : C.pack().hl ?? {}) }); P = new LivePharmacy(M);
+  ROSTER.splice(0, ROSTER.length, ...TEAM.map((x) => ({ id: x.id, role: x.role })), { id: "kiosk", role: "kiosk" });
+  M = new LiveMed("tab", ROSTER, () => (at ? c() : now()), { list: LIST(), codes: ILL_CODES(), limits: MED_SAMPLE_LIMITS, law: () => (C.pack().sample ? null : C.pack().hl ?? {}) }); P = new LivePharmacy(M);
   KIOSK = new LiveCheckIn(M, "kiosk", { section: "CLN", after: "A2K9P2", minutes: 12, rooms: () => BOARD.openRooms(), midnight: (x) => { const d = new Date(x * 60_000); d.setHours(0, 0, 0, 0); return Math.floor(d.getTime() / 60_000); } }); BOARD = new LiveBoard(M, KIOSK, { rooms: ROOMS, minutes: 12 }); NAMES = {}; TRACK = {}; sent = 0;
   // A month ago: somebody who comes back today, and a medicine that was given and may be prescribed again.
   const today0 = at; at = now() - 30 * CLINIC_DAY; for (const [item, batch, qty] of [["Ibuprofen", "I-019", 60]] as const) M.receive("paul", item, batch, qty, now() + 60 * CLINIC_DAY);
   const before = (name: string, born: string): string => { const r = M.register("rosa", { ref: `vault-${name}` }); if (!r.ok) return ""; NAMES[r.p] = name; M.setField("rosa", r.p, "born", born); M.arrive("rosa", r.p); M.seen("ama", r.p); at += 5; return r.p; };
-  before("Sam", "1984-05-30"); before("Samira", "2019"); const linaP = before("Lina", "1961-11-02"); { const o = M.prescribe("ama", linaP, "Ibuprofen", 30, undefined, t("hc_take_hint"), 10); if (o.ok) M.dispense("paul", o.id); } at = today0;
+  before("Sam", "1984-05-30"); before("Samira", "2019"); const linaP = before("Lina", "1961-11-02"); { const o = M.prescribe("ama", linaP, "Ibuprofen", 30, undefined, t("hc_take_hint"), 10); if (o.ok) M.dispense("paul", o.id); }
+  { const five = (m: number): number => Math.round((now() + m) / 5) * 5, book = (p: string, m: number, by: string, room: string): void => { medAppt(M, "rosa", { p, at: five(m), minutes: 20, who: by, room }); }, [samP = "", samiraP = ""] = M.patients(); book(samP, -30, "ama", "1"); book(samiraP, 90, "ama", "1"); book(linaP, CLINIC_DAY, "nia", "2");
+    BOOKED = new MedSandBooked(() => S.online, () => [{ at: five(150) * 60, p: samP }, { at: five(CLINIC_DAY + 60) * 60, p: samiraP }]); CREW = new MedSandStaff(() => S.online, () => Math.floor(Date.now() / 1000), TEAM.map((x, i) => ({ person: x.id, role: x.role, since: Math.floor(Date.now() / 1000) - (400 - 30 * i) * 86_400, name: x.name, username: `${x.id}.clinic` })), { "eva.nurse": { person: "eva", name: "Eva" } }); }
+  at = today0;
   BOARD.setRoom("ama", "1", "open"); BOARD.setRoom("nia", "2", "open");
   const add = (name: string, colour: MedColour | null, pulse: number): string => { const r = M.register("rosa", { ref: `vault-${name}` }); if (!r.ok) return ""; NAMES[r.p] = name; KIOSK.atDesk("rosa", r.p, { lang: "en" }); if (colour) M.signs("nia", r.p, { pulse }, colour); at += 6; return r.p; };
   for (const [item, batch, qty, days] of [["Amoxicillin", "A-114", 300, 200], ["Paracetamol", "P-220", 500, 90], ["Paracetamol", "P-198", 40, 20], ["Ibuprofen", "I-031", 200, 300], ["Warfarin", "W-007", 60, 150]] as const) M.receive("paul", item, batch, qty, now() + days * CLINIC_DAY);
@@ -202,10 +210,10 @@ function tell(): void {
   sent = all.length;
 }
 const role = (): MedRole => M.roleOf(me()) ?? "reception";
-const CLINIC_TABS: Partial<Record<MedRole, View[]>> = { owner: ["money", "links", "devices", "tasks"], clinical_lead: ["waiting", "tasks", "calls", "open", "money", "links", "devices"], doctor: ["waiting", "tasks", "calls", "open"], nurse: ["waiting", "tasks", "calls", "open"], reception: ["waiting", "tasks", "money", "links"], billing: ["money", "tasks"], pharmacist: ["medicines", "tasks", "calls", "links"], laboratory: ["tests"] };
+const CLINIC_TABS: Partial<Record<MedRole, View[]>> = { owner: ["money", "staff", "reports", "links", "devices", "tasks"], clinical_lead: ["waiting", "day", "tasks", "calls", "open", "money", "reports", "links", "devices"], doctor: ["waiting", "day", "tasks", "calls", "open"], nurse: ["waiting", "day", "tasks", "calls", "open"], reception: ["waiting", "day", "tasks", "money", "links"], billing: ["money", "tasks"], pharmacist: ["medicines", "tasks", "calls", "links"], laboratory: ["tests"] };
 const tabs = (): View[] => CLINIC_TABS[role()] ?? ["waiting"];
-const PATH: Record<View, string> = { money: "/health/money", waiting: "/health/waiting", patient: "/health/visit", tests: "/health/tests", medicines: "/health/medicines", open: "/health/open", calls: "/health/calls", tasks: "/health/for-you", links: "/health/connections", devices: "/health/devices" };
-const tabWord = (v: View): string => v === "tasks" ? TODO.tab() : v === "links" ? MEDLINKS.tab() : v === "devices" ? t("hd_tab") : t(v === "money" ? "mb_money" : v === "waiting" ? "hc_waiting" : v === "tests" ? "hc_tests" : v === "medicines" ? "hc_medicines" : v === "calls" ? "hc_cb" : "hc_open");
+const PATH: Record<View, string> = { day: "/health/calendar", staff: "/health/staff", reports: "/health/reports", money: "/health/money", waiting: "/health/waiting", patient: "/health/visit", tests: "/health/tests", medicines: "/health/medicines", open: "/health/open", calls: "/health/calls", tasks: "/health/for-you", links: "/health/connections", devices: "/health/devices" };
+const tabWord = (v: View): string => v === "tasks" ? TODO.tab() : v === "links" ? MEDLINKS.tab() : v === "devices" ? t("hd_tab") : v === "day" ? t("md_tab") : v === "staff" ? t("md_staff") : v === "reports" ? t("md_reports") : t(v === "money" ? "mb_money" : v === "waiting" ? "hc_waiting" : v === "tests" ? "hc_tests" : v === "medicines" ? "hc_medicines" : v === "calls" ? "hc_cb" : "hc_open");
 const name = (p: string): string => NAMES[p] ?? NAMES[M.id(p)] ?? String(M.of(p, "patient")[0]?.d["tag"] ?? "");
 const testWord = (x: string): string => t(x === "potassium" ? "hc_t_potassium" : x === "haemoglobin" ? "hc_t_haemoglobin" : "hc_t_glucose");
 /** A value with its unit, in the reader's own way of writing numbers. */
@@ -242,6 +250,15 @@ function partnerSays(): void {
   for (const x of ready) if (M.owed(x.bill) === x.cents) M.put("cloud", x.p, "paid", { bill: x.bill, cents: x.cents, ref: `SAMPLE-${PAYRUN}` });
   tell(); if (!GATE.open) return; if (S.view === "patient" && ready.some((x) => M.id(x.p) === M.id(S.p))) draw(); else medDrawSoon(() => $("#screen"), draw);   // the bill on the screen is paid: said at once, even with the finger in the cash box
 }
+
+/** The calendar, the owner's staff page and the monthly reports (ts/src/meddayview.ts, medstaff.ts, medreportview.ts). */
+const TZ = (): string => C.pack().tz, weekFirst = (): number => { try { const l = new Intl.Locale(C.locale()) as unknown as { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } }; return (l.getWeekInfo?.() ?? l.weekInfo)?.firstDay ?? 1; } catch { return 1; } };
+let BOOKED = new MedSandBooked(() => S.online, () => []), CREW = new MedSandStaff(() => S.online, () => 0, []);
+const ROSTER = TEAM.map((x): { id: string; role: MedRole; until?: number } => ({ id: x.id, role: x.role })), clinicians = (): { id: string; name: string }[] => TEAM.filter((x) => ["doctor", "nurse", "clinical_lead"].includes(M.roleOf(x.id) ?? "")).map((x) => ({ id: x.id, name: x.name }));
+const CALENDAR = new MedDayView({ t, esc, num: (n) => num(n), clock: (m) => C.clock(m * 60_000), locale: () => C.locale(), tz: TZ, firstDay: weekFirst, M: () => M, me: () => me(), hidden: () => hidden(), online: () => S.online, draw: () => draw(), later: () => medDrawSoon(() => $("#screen"), draw), f: () => S.f, plain, name: (p) => name(p), born: (p) => bornOf(p), open: () => tabs().includes("waiting"),
+  staff: clinicians, rooms: () => ROOMS, room: (r) => roomWord(r), known: (x) => knownAs(x), add: (n) => { const r = M.register(me(), { ref: `vault-${n}` }); if (!r.ok) return ""; NAMES[r.p] = n; return r.p; }, say: (m) => { S.msg = m; } }, () => BOOKED);
+const CREWPAGE = new MedStaffView({ t, esc, date: (s) => C.date(s * 1000), me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), f: () => S.f, role: (r) => t(`role_${r}`), saved: () => { S.msg = { level: "success", text: t("hc_saved") }; for (const x of ROSTER) { const y = CREW.all.find((z) => z.person === x.id); if (y) { x.role = y.role as MedRole; delete x.until; } else if (x.id !== "kiosk") x.until = now(); } } }, () => CREW);
+const REPORT = new MedReportView({ t, esc, num: (n) => num(n), money: (c) => C.money(c), locale: () => C.locale(), lang: () => S.lang, dir: () => W.dir(), tz: TZ, M: () => M, me: () => me(), hidden: () => hidden(), draw: () => draw(), who: (id) => who(id), test: (x) => testWord(x), place: () => t("hc_place"), out: (d, k) => deliverOutput(d, k) });
 
 /** The devices of this place, and the page of a new one (ts/src/meddevices.ts). */
 const DEVHOST: MedDevicesHost = { t, esc, hint: () => roomWord("2"), me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), f: () => S.f, saved: (text) => { S.msg = { level: "success", text }; },
@@ -472,6 +489,7 @@ function patient(): string {
   if (can("refer")) parts.push(card("refer", t("hc_refer"), `<div class="inline">${field("to", t("hc_refer_to"), t("hc_refer_hint"), { max: 80 })}${btn("refer", t("hc_send"))}</div>`));
   if (can("bill")) parts.push(MONEY.patient(p));
   if (can("prescribe") || can("question")) parts.push(planCard(p));
+  if (can("arrivals")) parts.push(CALENDAR.patient(p));
   if (can("cover")) parts.push(coverCard(p));
   if (can("register")) parts.push(codeCard(p));
   parts.push(twoCard(p));
@@ -514,7 +532,7 @@ function draw(): void {
   DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const top = (bar: string): string => `<header class="rtop"><strong>${esc(MEDJOIN.on ? "LynkOmni" : t("hc_place"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${MEDJOIN.on ? MEDJOIN.html(`<button class="link" data-act="hd:sample">${esc(t("hc_samples"))}</button>`) : GATE.view()}</div>${DSH.overlay()}`;
-  else { const T = tabs(), body = S.view === "patient" ? patient() : S.view === "medicines" ? medicines() : S.view === "tests" ? tests() : S.view === "open" ? open() : S.view === "calls" ? people() : S.view === "money" ? MONEY.page(notice()) : S.view === "tasks" ? TODO.html() : S.view === "links" ? notice() + MEDLINKS.html() : S.view === "devices" ? notice() + MEDDEVS.html() : waiting();
+  else { const T = tabs(), body = S.view === "patient" ? patient() : S.view === "medicines" ? medicines() : S.view === "tests" ? tests() : S.view === "open" ? open() : S.view === "calls" ? people() : S.view === "money" ? MONEY.page(notice()) : S.view === "day" && !hidden() ? CALENDAR.html(notice()) : S.view === "day" ? `<h2>${esc(t("md_tab"))}</h2>` : S.view === "staff" ? notice() + CREWPAGE.html() : S.view === "reports" ? REPORT.html() : S.view === "tasks" ? TODO.html() : S.view === "links" ? notice() + MEDLINKS.html() : S.view === "devices" ? notice() + MEDDEVS.html() : waiting();
     el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${T.length > 1 ? `<nav class="acts" aria-label="${esc(t("hc_place"))}" data-order="fixed" data-why="most_used">${T.map((v) => `<button class="secondary" data-act="view:${v}" aria-pressed="${S.view === v}">${esc(tabWord(v))}</button>`).join("")}</nav>` : ""}${calls()}${body}<p class="sub">${esc(t("hc_sample"))}</p></div>${DSH.overlay()}`; }
   $("#mark").innerHTML = DATA.brand.body; const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
   wireFields(el, fieldCtx()); wireNotices(el); if (GATE.open) pageWaiting(WAIT, S, el, t, draw);
@@ -534,9 +552,11 @@ const need = (k: string, text = t("hc_need")): void => { S.msg = { level: "error
 const done = (...k: string[]): void => { for (const x of k) delete S.f[x]; S.msg = { level: "success", text: t("hc_saved") }; };
 function act(a: string): void {
   if (a === "hd:sample") { void JOINDESK.deviceInvite("cleo", "staff", "").then((c) => { S.f.hd_code = c; draw(); }); return; } if (MEDJOIN.act(a)) return; if (MEDJOIN.on) return;
-  if (GATE.act(a)) { if (!GATE.open) { S.f = {}; S.msg = null; WARN = null; S.p = ""; S.view = "waiting"; SHOWN = {}; CDESK.clear(); MONEY.clear(); } draw(); return; }
+  if (GATE.act(a)) { if (!GATE.open) { S.f = {}; S.msg = null; WARN = null; S.p = ""; S.view = "waiting"; SHOWN = {}; CDESK.clear(); MONEY.clear(); CALENDAR.clear(); CREWPAGE.clear(); REPORT.clear(); } draw(); return; }
   if (!GATE.open || (hidden() && !a.startsWith("view:"))) { draw(); return; }
   if (PO.act(a)) return;
+  if (a === "md:book") { const p = S.p; act("view:day"); if (S.view === "day") { CALENDAR.choose(p); draw(); } return; }
+  if (a.startsWith("md:")) { if (S.view !== "day") return; S.msg = null; CALENDAR.act(a); tell(); return; } if (a.startsWith("st:")) { S.msg = null; CREWPAGE.act(a); return; } if (REPORT.act(a)) return;
   if (TODO.act(a)) return; if (a.startsWith("mb:")) { S.msg = null; MONEY.act(a); refresh(); tell(); draw(); void PO.kick(); return; } if (a.startsWith("hl:")) { S.msg = null; MEDLINKS.act(a); return; } if (a.startsWith("hd:")) { S.msg = null; MEDDEVS.act(a); return; }
   { const r = medAlertAct(KIOSK.calls().some((x) => a.split(":")[2] === x.number) ? KIOSK : BACKS.open().some((x) => a.split(":")[2] === x.id) ? BACKS : M, me(), a, S.f.al_text ?? ""); if (r) { BOX = r.box; if (!BOX) delete S.f.al_text; if (r.wrote) S.msg = null; tell(); draw(); return; } }
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), p = S.p, f = (x: string): string => (S.f[x] ?? "").trim();
@@ -618,7 +638,7 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "person", "over_time", "papers", "money", "bill", "heard", "cover", "cover_no", "insurer_asks", "waits_to_go", "not_accepted", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person", "parting", "parted", "for_you", "links", "devices", "new_device"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "person", "over_time", "papers", "calendar", "week", "staff", "reports", "money", "bill", "heard", "cover", "cover_no", "insurer_asks", "waits_to_go", "not_accepted", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person", "parting", "parted", "for_you", "links", "devices", "new_device"], (k) => {
     MEDJOIN.on = false; if (k === "new_device") { GATE.lockNow(); S.view = "waiting"; S.p = ""; S.f = {}; seed(); MEDJOIN.start(); draw(); return; }
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "waiting"; S.p = ""; draw(); return; }
     GATE.goAfterPin(() => { S.online = k !== "waits_to_go"; panel(); seed(); S.msg = null; S.f = {}; WARN = null; S.p = ""; S.view = k === "set_aside" ? "open" : (k === "medicines" || k === "tests" || k === "open" || k === "calls") ? k : k === "for_you" ? "tasks" : k === "links" ? "links" : k === "devices" ? "devices" : k === "feels_ill" ? "calls" : "waiting"; const byName = (x: string): string => M.patients().find((q) => NAMES[q] === x) ?? "", alma = byName("Alma"), omar = byName("Omar");
@@ -632,6 +652,7 @@ function panel(): void {
       if (k === "waits_to_go" || k === "not_accepted") { S.view = "patient"; S.p = alma; S.part = "visit"; const id = medClaimId("tab:1"); if (k === "not_accepted") LETTERS.no.set(id, "changed"); BILLS.claim("rosa", "sample", { id, member: "M-1041", code: "C1", day: coverDay(), cents: VISIT }); BILLS.approval("rosa", "sample", { id: "Q-M-1041", member: "M-1041", code: "S1", cents: 8 * VISIT, emergency: false }); look(); void PO.kick(); }
       if (k === "insurer_asks") { S.view = "patient"; S.p = omar; S.part = "visit"; const d = coverDay(); LETTERS.put("claim", "K-2", "north", "sample", { id: "K-2", member: "M-1042", code: "C1", day: d - 4, cents: VISIT }, [["sent", d - 3, null, {}], ["asked", d - 1, "Ines", { why: t("hc_cv_why") }]]); look(); void PO.kick(); }
       if (k === "cover" || k === "cover_no") { S.view = "patient"; S.p = k === "cover" ? alma : omar; S.part = "visit"; look(); }
+      if (k === "calendar" || k === "week") { act("view:day"); if (k === "week") act("md:week"); } if (k === "staff" || k === "reports") act(`view:${k}`);
       if (k === "money" || k === "bill") { if (k === "money") act("view:money"); else { const lina = byName("Lina"); act(`open:${lina}`); act(`mb:pay:${M.of(lina, "bill")[0]!.id}`); } }
       if (k === "critical") { M.order("ama", omar, "potassium"); M.result("leo", M.orders(omar).at(-1)!.id, 68); }
       tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
@@ -641,10 +662,10 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
-  const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; if (el.dataset?.["in"]) { MONEY.input(el.dataset["in"], el.value); return; } const k = el.dataset?.["field"]; if (k === "room") { const room = ROOMS.find((x) => x === el.value); if (e.type === "change" && room && ROOM_OF[me()] !== room) { ROOM_OF[me()] = room; S.msg = null; draw(); } return; } if (k && el.type === "checkbox") { S.f[k] = el.checked ? "1" : ""; return; } if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; if (k && Object.values(NOTE_BOX).includes(k)) S.f.n_last = k; if (k === "ill" && e.type === "input") { const b = document.getElementById("illCodes"); if (b) b.innerHTML = codesHtml(); } if (k === "name" && e.type === "input") { S.sure = false; const b = document.getElementById("known"); if (b) b.innerHTML = knownHtml(); } };
+  const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; if (el.dataset?.["in"]) { MONEY.input(el.dataset["in"], el.value); return; } const k = el.dataset?.["field"]; if (e.type === "change" && k && (CALENDAR.typed(k, (k === "md_only" || k === "rp_month") ? el.value : "") || REPORT.typed(k, el.value))) { if (k !== "md_name") return; } if (k === "room") { const room = ROOMS.find((x) => x === el.value); if (e.type === "change" && room && ROOM_OF[me()] !== room) { ROOM_OF[me()] = room; S.msg = null; draw(); } return; } if (k && el.type === "checkbox") { S.f[k] = el.checked ? "1" : ""; return; } if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; if (k && Object.values(NOTE_BOX).includes(k)) S.f.n_last = k; if (k === "ill" && e.type === "input") { const b = document.getElementById("illCodes"); if (b) b.innerHTML = codesHtml(); } if (k === "md_name" && e.type === "input") CALENDAR.typed(k, el.value); if (k === "name" && e.type === "input") { S.sure = false; const b = document.getElementById("known"); if (b) b.innerHTML = knownHtml(); } };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); MEDLINKS.tick(Date.now(), tabs().includes("links")); MEDDEVS.tick(Date.now(), tabs().includes("devices")); if (S.ticks % 15 === 0) void insurerSays(); PO.tick(Date.now()); if (S.ticks % 12 === 0) askCover(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) { CDESK.clear(); MONEY.clear(); draw(); } listening(); cloudRound(); partnerSays(); if (S.online && S.ticks % 5 === 0 && GATE.open && D.waits()) void D.round(me()); ringNow(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); MEDLINKS.tick(Date.now(), tabs().includes("links")); MEDDEVS.tick(Date.now(), tabs().includes("devices")); CREWPAGE.tick(Date.now(), tabs().includes("staff")); CALENDAR.tick(Date.now(), GATE.open && S.view === "day"); if (S.ticks % 15 === 0) void insurerSays(); PO.tick(Date.now()); if (S.ticks % 12 === 0) askCover(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) { CDESK.clear(); MONEY.clear(); CALENDAR.clear(); CREWPAGE.clear(); REPORT.clear(); draw(); } listening(); cloudRound(); partnerSays(); if (S.online && S.ticks % 5 === 0 && GATE.open && D.waits()) void D.round(me()); ringNow(); }, 400);
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "حساب شما بسته خواهد شد",
   "em_account_created": "حساب LynkOmni شما آماده است",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "ارسال پیام‌های شما کندتر شد",
   "em_health_appointment": "شما یک نوبت دارید",
   "em_health_appointment_missed": "در نوبتتان شما را ندیدیم",
+  "em_health_appointment_off": "نوبت شما لغو شد",
   "em_health_appointment_time": "نوبت شما زمان تازه‌ای دارد",
   "em_health_card_opened": "کارت اضطراری شما باز شد",
   "em_health_consent_asked": "به بله یا خیر شما نیاز است",

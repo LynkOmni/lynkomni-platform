@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "توهان جو کاتو بند ڪيو ويندو",
   "em_account_created": "توهان جو LynkOmni کاتو تيار آهي",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "توهان جا پيغام آهستي موڪليا پيا وڃن",
   "em_health_appointment": "توهان جي ملاقات مقرر آهي",
   "em_health_appointment_missed": "توهان پنهنجي ملاقات تي نه آيا",
+  "em_health_appointment_off": "توهان جي ملاقات منسوخ ٿي وئي",
   "em_health_appointment_time": "توهان جي ملاقات جو نئون وقت آهي",
   "em_health_card_opened": "توهان جو هنگامي ڪارڊ کوليو ويو",
   "em_health_consent_asked": "توهان جي ها يا نه گهرجي",

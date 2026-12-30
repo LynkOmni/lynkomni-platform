@@ -1417,6 +1417,27 @@
    "note": "the health service (MED), by the way the person chose; never an illness, a medicine, a result or the name of a place"
   },
   {
+   "id": "health_appointment_off",
+   "area": "bookings",
+   "trigger": "HealthTold",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email",
+    "text"
+   ],
+   "sender": "bookings@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": "9C",
+   "note": "the health service (MED), by the way the person chose; never an illness, a medicine, a result or the name of a place"
+  },
+  {
    "id": "health_visit_due",
    "area": "bookings",
    "trigger": "HealthTold",

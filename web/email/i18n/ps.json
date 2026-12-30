@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "ستاسو حساب به وتړل شي",
   "em_account_created": "ستاسو د LynkOmni حساب چمتو دی",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "ستاسو پیغامونه ورو لېږل کېږي",
   "em_health_appointment": "تاسو يوه ټاکلې ليدنه لرئ",
   "em_health_appointment_missed": "تاسو خپلې ليدنې ته رانغلئ",
+  "em_health_appointment_off": "ستاسو ټاکلې لیدنه لغوه شوه",
   "em_health_appointment_time": "ستاسو ليدنه نوی وخت لري",
   "em_health_card_opened": "ستاسو بیړنی کارت پرانیستل شو",
   "em_health_consent_asked": "ستاسو هو يا نه ته اړتيا ده",

@@ -231,6 +231,13 @@
    "owner",
    "clinical_lead",
    "billing"
+  ],
+  "staff": [
+   "owner"
+  ],
+  "reports": [
+   "owner",
+   "clinical_lead"
   ]
  },
  "always_together": [
@@ -1345,6 +1352,21 @@
     "patient",
     "reason"
    ]
+  },
+  "day": {
+   "note": "The calendar holds the time, the person, who sees them and the room, never what the visit is about. A time that is taken is said and never blocks the desk.",
+   "shortest": 5,
+   "usual": 20,
+   "longest": 480,
+   "most_days_ahead": 400,
+   "early_minutes": 240,
+   "late_minutes": 720,
+   "off": ["person", "place", "missed", "moved"]
+  },
+  "reports": {
+   "note": "Counts and amounts only, never a name; a count of a test or a medicine under the smallest group is not told.",
+   "smallest_group": 5,
+   "most_rows": 20
   }
  }
 }

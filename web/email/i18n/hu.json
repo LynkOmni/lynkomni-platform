@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "A fiókja be fog zárulni",
   "em_account_created": "A LynkOmni fiókja elkészült",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "Az üzenetei lassabban mennek ki",
   "em_health_appointment": "Önnek időpontja van",
   "em_health_appointment_missed": "Hiányoltuk Önt a megbeszélt időpontban",
+  "em_health_appointment_off": "Az időpontját lemondták",
   "em_health_appointment_time": "Az időpontja megváltozott",
   "em_health_card_opened": "Megnyitották a vészhelyzeti kártyáját",
   "em_health_consent_asked": "Szükségünk van az igen vagy nem válaszára",

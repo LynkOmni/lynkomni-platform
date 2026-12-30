@@ -1319,6 +1319,18 @@
    "side": "internal"
   },
   {
+   "address": "/health/calendar",
+   "side": "internal"
+  },
+  {
+   "address": "/health/staff",
+   "side": "internal"
+  },
+  {
+   "address": "/health/reports",
+   "side": "internal"
+  },
+  {
    "address": "/health/join",
    "side": "internal"
   },
@@ -2858,6 +2870,18 @@
   },
   {
    "path": "/health/devices",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/calendar",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/staff",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/reports",
    "kind": "workspace_only"
   },
   {

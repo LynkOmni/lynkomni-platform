@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "Kontoen din blir stengt",
   "em_account_created": "LynkOmni-kontoen din er klar",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "Meldingene dine sendes saktere",
   "em_health_appointment": "Du har en time",
   "em_health_appointment_missed": "Vi savnet deg på timen din",
+  "em_health_appointment_off": "Timen din er avlyst",
   "em_health_appointment_time": "Timen din har fått nytt tidspunkt",
   "em_health_card_opened": "Nødkortet ditt er åpnet",
   "em_health_consent_asked": "Vi trenger ditt ja eller nei",

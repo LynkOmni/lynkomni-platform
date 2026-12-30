@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "메시지 발송 속도를 늦췄습니다",
   "em_health_appointment": "예약이 있습니다",
   "em_health_appointment_missed": "예약 시간에 뵙지 못했습니다",
+  "em_health_appointment_off": "예약이 취소되었습니다",
   "em_health_appointment_time": "예약 시간이 바뀌었습니다",
   "em_health_card_opened": "회원님의 응급 카드가 열렸습니다",
   "em_health_consent_asked": "예 또는 아니요 답변이 필요합니다",

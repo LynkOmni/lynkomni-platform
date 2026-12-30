@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "I-akhawunti yakho izovalwa",
   "em_account_created": "I-akhawunti yakho ye-LynkOmni isilungile",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "Ukuthunyelwa kwemilayezo yakho kunciphisiwe",
   "em_health_appointment": "Unokuhlangana okuhleliwe",
   "em_health_appointment_missed": "Asikubonanga ngesikhathi osibekile",
+  "em_health_appointment_off": "Ukuhlangana kwakho kukhanseliwe",
   "em_health_appointment_time": "Ukuhlangana kwakho kunesikhathi esisha",
   "em_health_card_opened": "Ikhadi lakho lezimo eziphuthumayo livuliwe",
   "em_health_consent_asked": "Kudingeka uyebo noma ucha wakho",

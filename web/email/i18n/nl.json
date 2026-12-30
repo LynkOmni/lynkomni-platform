@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "Je account wordt gesloten",
   "em_account_created": "Je LynkOmni-account is klaar",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "Je berichten worden langzamer verzonden",
   "em_health_appointment": "U hebt een afspraak",
   "em_health_appointment_missed": "We hebben u gemist op uw afspraak",
+  "em_health_appointment_off": "Uw afspraak is afgezegd",
   "em_health_appointment_time": "Uw afspraak heeft een nieuwe tijd",
   "em_health_card_opened": "Uw noodkaart is geopend",
   "em_health_consent_asked": "Uw ja of nee is nodig",

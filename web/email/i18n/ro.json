@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "Contul dvs. va fi închis",
   "em_account_created": "Contul dvs. LynkOmni este gata",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "Mesajele dvs. sunt trimise mai lent",
   "em_health_appointment": "Aveți o programare",
   "em_health_appointment_missed": "Nu v-am văzut la programare",
+  "em_health_appointment_off": "Programarea dvs. a fost anulată",
   "em_health_appointment_time": "Programarea dvs. are o oră nouă",
   "em_health_card_opened": "Cardul dumneavoastră de urgență a fost deschis",
   "em_health_consent_asked": "Avem nevoie de un da sau un nu de la dvs.",

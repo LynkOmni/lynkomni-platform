@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "A sua conta será encerrada",
   "em_account_created": "A sua conta LynkOmni está pronta",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "O envio das suas mensagens está mais lento",
   "em_health_appointment": "Tem uma marcação",
   "em_health_appointment_missed": "Não o vimos na sua marcação",
+  "em_health_appointment_off": "A sua consulta foi cancelada",
   "em_health_appointment_time": "A sua marcação tem uma nova hora",
   "em_health_card_opened": "O seu cartão de emergência foi aberto",
   "em_health_consent_asked": "Precisamos do seu sim ou não",

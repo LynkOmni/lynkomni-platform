@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "Akaunti yako itafungwa",
   "em_account_created": "Akaunti yako ya LynkOmni iko tayari",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "Utumaji wa ujumbe wako umepunguzwa kasi",
   "em_health_appointment": "Una miadi",
   "em_health_appointment_missed": "Hatukukuona kwenye miadi yako",
+  "em_health_appointment_off": "Miadi yako imeghairiwa",
   "em_health_appointment_time": "Miadi yako ina saa mpya",
   "em_health_card_opened": "Kadi yako ya dharura imefunguliwa",
   "em_health_consent_asked": "Tunahitaji ndiyo au hapana yako",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "您的賬戶將被關閉",
   "em_account_created": "您的 LynkOmni 賬戶已就緒",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "您的訊息傳送已放慢",
   "em_health_appointment": "您有一個預約",
   "em_health_appointment_missed": "您沒有來赴約",
+  "em_health_appointment_off": "您的預約已取消",
   "em_health_appointment_time": "您的預約有了新時間",
   "em_health_card_opened": "您的急救卡已被開啟",
   "em_health_consent_asked": "需要您回答是或否",

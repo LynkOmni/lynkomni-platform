@@ -201,6 +201,37 @@ class HealthCloud:
         s.db.execute("update hc_staff set ends=? where place=? and person=? and ends is null", (t, place, person))
         s.db.commit()
 
+    def staff(s, place, by, now=None):
+        """Who works here now, for the owner: each by the display name and the username they chose, never the legal name."""
+        t = s._t(now)
+        if s.role_at(place, by, t) != "owner":
+            raise PermissionError("role")
+        a = getattr(s.p, "account", None)
+        at = {o["owner"]: u for u, o in a.usernames.owners.items()} if a else {}
+        rows = s.db.execute("select person, role, min(starts) from hc_staff where place=? and ends is null group by person", (place,)).fetchall()
+        return sorted(({"person": p, "role": r, "since": f, "name": s._shown_as(p), "username": at.get(p)} for p, r, f in rows), key=lambda x: (x["name"] or "", x["person"]))
+
+    def staff_set(s, place, by, person, role, now=None):
+        """The owner adds somebody by their username ("@ama"), changes a role, or ends it (role ""). The person is told; what they wrote stays."""
+        t = s._t(now)
+        if s.role_at(place, by, t) != "owner":
+            raise PermissionError("role")
+        if person.startswith("@"):
+            from core.usernames import normalize
+            o = s.p.account.usernames.owners.get(normalize(person))
+            if not o or o["kind"] != "person":
+                raise KeyError("unknown")
+            person = o["owner"]
+        elif s.role_at(place, person, t) is None:
+            raise KeyError("unknown")
+        if person == by:
+            raise PermissionError("role")
+        if role:
+            s.add_staff(place, person, role, by, now=t)
+        else:
+            s.end_staff(place, person, by, now=t)
+        s.p.notifier.notify("staff_role_changed", person, f"health-role|{place}|{person}|{t}", t, business=s._place(place)["merchant"])
+
     def role_at(s, place, person, t):
         r = s.db.execute("select role from hc_staff where place=? and person=? and starts<=? and (ends is null or ends>?) order by rowid desc", (place, person, t, t)).fetchone()
         return r[0] if r else None
@@ -867,6 +898,14 @@ class HealthCloud:
             who = s.p.health_auto.ref(place, p)
             out += [{"place": place, "at": b["at"]} for b in s.p.health_auto._facts(place, "BookingMade") if b["who"] == who and b["at"] > t]
         return sorted(out, key=lambda x: x["at"])
+
+    def booked(s, place, by, start, until, now=None):
+        """What LynkBooking brought into these days, for the place's own calendar beside its own lines: when, and who if the person is known here."""
+        t = s._t(now)
+        if s.role_at(place, by, t) not in H.CARE["can"]["arrivals"]:
+            raise PermissionError("role")
+        own = {r for r, in s.db.execute("select oid from hc_rows where place=?", (place,))}
+        return [{"at": b["at"], **s.p.health_auto._person(place, b["who"])} for b in s.p.health_auto._facts(place, "BookingMade") if start <= b["at"] < until and b["ref"] not in own]
 
     def my_all(s, account, now=None):
         """Everything the person's phone shows, in one answer, so a weak connection asks once: with the names of the places, the insurers and

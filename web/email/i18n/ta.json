@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "உங்கள் செய்திகள் மெதுவாக அனுப்பப்படுகின்றன",
   "em_health_appointment": "உங்களுக்கு ஒரு சந்திப்பு உள்ளது",
   "em_health_appointment_missed": "உங்கள் சந்திப்பில் உங்களைக் காணவில்லை",
+  "em_health_appointment_off": "உங்கள் சந்திப்பு ரத்து செய்யப்பட்டது",
   "em_health_appointment_time": "உங்கள் சந்திப்புக்குப் புதிய நேரம்",
   "em_health_card_opened": "உங்கள் அவசர அட்டை திறக்கப்பட்டது",
   "em_health_consent_asked": "உங்கள் ஆம் அல்லது இல்லை தேவை",

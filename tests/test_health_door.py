@@ -45,6 +45,29 @@ class Door(Case):
         ts, nonce, sig = sign_request(k[0], k[2], "POST", D.address(what, body), now=self.now)
         return self.d.handle(what, body, k[2], ts, nonce, sig)
 
+    def test_the_owner_adds_changes_and_ends_staff_and_the_person_is_told(self):
+        k = self.open()
+        self.p.account.usernames.take("eva.nurse", "p-eva", "person")
+        ok = lambda what, **x: self.ask(k, what, **x)
+        self.assertEqual(ok("staff_set", by="own", person="@eva.nurse", role="nurse")[0], 200)
+        row = next(x for x in ok("staff", by="own")[1]["ok"] if x["person"] == "p-eva")
+        self.assertEqual((row["role"], row["username"], row["since"]), ("nurse", "eva.nurse", self.now))
+        self.assertEqual(self.h.role_at(self.place, "p-eva", self.now), "nurse")
+        self.assertEqual(ok("staff_set", by="own", person="p-eva", role="doctor")[0], 200)
+        self.assertEqual(ok("staff_set", by="own", person="p-eva", role="")[0], 200)
+        self.assertIsNone(self.h.role_at(self.place, "p-eva", self.now))
+        self.assertEqual([ok("staff_set", by=b, person=p, role="nurse")[1]["why"] for b, p in (("own", "own"), ("cleo", "nia"), ("own", "@nobody.here"), ("own", "p-stranger"))], ["role", "role", "unknown", "unknown"])
+        self.assertEqual(ok("staff", by="cleo")[1]["why"], "role")
+
+    def test_what_lynkbooking_brought_shows_in_the_places_calendar(self):
+        k, day = self.open(), 86400
+        a = self.p.health_auto
+        a.fact(self.place, "BookingMade", "b1", self.now, who=a.ref(self.place, self.ben), at=self.now + day, important=False)
+        a.fact(self.place, "BookingMade", "b2", self.now, who="R-unknown", at=self.now + 2 * day, important=False)
+        self.assertEqual(self.ask(k, "booked", by="rex", start=self.now, until=self.now + 3 * day)[1]["ok"], [{"at": self.now + day, "p": self.ben}, {"at": self.now + 2 * day}])
+        self.assertEqual(self.ask(k, "booked", by="rex", start=self.now, until=self.now + day)[1]["ok"], [])
+        self.assertEqual(self.ask(k, "booked", by="pia", start=self.now, until=self.now + day)[1]["why"], "role")
+
     def test_a_device_joins_once_with_a_code_from_the_owner(self):
         for by in ("nia", "rex", "nobody"):
             with self.assertRaises(PermissionError):

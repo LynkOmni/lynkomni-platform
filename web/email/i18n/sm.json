@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "O le a tapunia lau teugatupe",
   "em_account_created": "Ua sauni lau teugatupe LynkOmni",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "Ua faʻagesegese le lafoina o au feʻau",
   "em_health_appointment": "E i ai lau taimi atofaina",
   "em_health_appointment_missed": "Matou te leʻi vaʻaia oe i lau atofaina",
+  "em_health_appointment_off": "Ua faʻaleaogaina lau atofaina",
   "em_health_appointment_time": "Ua i ai se taimi fou o lau atofaina",
   "em_health_card_opened": "Ua tatala lau kata faalavelave",
   "em_health_consent_asked": "E manaʻomia lau ioe poʻo le leai",

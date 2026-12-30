@@ -108,6 +108,32 @@ class Case(unittest.TestCase):
 
 
 class People(Case):
+    def test_the_places_own_calendar_reminds_moves_and_calls_off(self):
+        """The clinic's own appointment (kind appt): told at once, reminded a day before, moved without a second reminder, and called off."""
+        when = at(11, 10) // 60                                # Thursday 10:00, as a minute
+        a = self.add("rex", "appt", {"at": when, "minutes": 20, "who": "ama", "room": "1"}, self.ann)
+        self.assertEqual([p["at"] for p in self.told("appointment")], [when * 60])
+        self.assertEqual(self.h.coming("nobody"), [])
+        b = self.add("rex", "appt", {"at": when + 60, "minutes": 20, "who": "ama", "room": "1", "moves": a}, self.ann)
+        self.assertEqual([(f["ref"], f["at"]) for f in self.a._facts(self.place, "BookingMade")], [(b, (when + 60) * 60)])
+        self.clock(now=at(10, 11))                             # a day before 11:00
+        self.assertEqual(len(self.told("appointment")), 3, "booked, moved, and one reminder for the new time only")
+        self.add("rex", "appt_off", {"appt": b, "why": "place"}, self.ann)
+        self.assertEqual((len(self.told("appointment_off")), self.a._facts(self.place, "BookingMade"), self.a._facts(self.place, "BookingCancelled")), (1, [], []))
+        self.clock(now=at(11, 9))
+        self.assertEqual(len(self.told("appointment")), 3, "nobody is reminded of what was called off")
+        c = self.add("rex", "appt", {"at": at(12) // 60, "minutes": 20, "who": "", "room": ""}, self.ben)
+        self.now = at(12, 10)
+        self.add("rex", "appt_off", {"appt": c, "why": "missed"}, self.ben)
+        self.assertEqual(len(self.told("appointment_missed")), 1)
+        self.assertEqual(self.told("appointment_off")[0].keys() & {"why", "who"}, set(), "never why")
+
+    def test_an_appointment_called_off_on_another_tablet_first_is_never_told(self):
+        """The two came together, the calling off first: nothing is booked."""
+        i = [{"id": f"d1:{90 + n}", "at": self.now // 60, "by": "rex", "p": self.ann, "kind": k, "d": d} for n, (k, d) in enumerate((("appt_off", {"appt": "d1:91", "why": "person"}), ("appt", {"at": at(12) // 60, "minutes": 20, "who": "", "room": ""})))]
+        self.assertEqual(self.h.take("tab", i, now=self.now)["aside"], [])
+        self.assertEqual((self.a._facts(self.place, "BookingMade"), self.told("appointment")), ([], []))
+
     def test_reminders_a_day_and_two_hours_before_and_a_freed_place(self):
         when = at(11, 10)                                      # Thursday 10:00
         self.fact("BookingMade", "b1", who=self.ref(self.ann), at=when, ticket="A-K7M2QX")

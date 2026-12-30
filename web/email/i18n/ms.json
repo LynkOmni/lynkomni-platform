@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "Akaun anda akan ditutup",
   "em_account_created": "Akaun LynkOmni anda sudah sedia",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "Penghantaran mesej anda diperlahankan",
   "em_health_appointment": "Anda ada janji temu",
   "em_health_appointment_missed": "Kami tidak berjumpa anda pada janji temu",
+  "em_health_appointment_off": "Janji temu anda dibatalkan",
   "em_health_appointment_time": "Janji temu anda ada masa baharu",
   "em_health_card_opened": "Kad kecemasan anda telah dibuka",
   "em_health_consent_asked": "Ya atau tidak anda diperlukan",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "Hesabınız kapatılacak",
   "em_account_created": "LynkOmni hesabınız hazır",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "Mesajlarınız yavaşlatıldı",
   "em_health_appointment": "Bir randevunuz var",
   "em_health_appointment_missed": "Randevunuzda sizi göremedik",
+  "em_health_appointment_off": "Randevunuz iptal edildi",
   "em_health_appointment_time": "Randevunuzun yeni bir saati var",
   "em_health_card_opened": "Acil durum kartınız açıldı",
   "em_health_consent_asked": "Evet veya hayır demeniz gerekiyor",

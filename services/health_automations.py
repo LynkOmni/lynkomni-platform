@@ -246,7 +246,35 @@ class HealthAutomations:
             go("HealthVisitClosed")
         elif k == "discharged":
             go("HealthDischarged")
+        elif k in ("appt", "appt_off"):
+            s._appointment(place, op, who, now)
         s.db.commit()
+
+    def _appointment(s, place, op, who, now):
+        """The place's own calendar: a time that stands is reminded of like any booking; one that moved or was called off is not."""
+        d = op["d"]
+        one = op["id"] if op["kind"] == "appt" else str(d.get("appt"))
+        here = s.h._record(place, op["p"]) if op["p"] else []
+        if op["kind"] == "appt":
+            if type(d.get("at")) is not int or d["at"] * 60 <= now:
+                return
+            if d.get("moves"):
+                s._drop(place, "BookingMade", str(d["moves"]))
+            if any((o["kind"] == "appt_off" and o["d"].get("appt") == one) or (o["kind"] == "appt" and o["d"].get("moves") == one) for o in here):
+                return                                         # another tablet already called it off or moved it
+            s.fact(place, "BookingMade", one, now, who=who, at=d["at"] * 60, important=any(x["who"] == who for x in s._facts(place, "DateDue")))
+            return
+        b = s._fact(place, "BookingMade", one)
+        if b is None:
+            return
+        if d.get("why") == "person":
+            s.fact(place, "BookingCancelled", one, now, at=b["at"])
+            return
+        s._drop(place, "BookingMade", one)
+        if d.get("why") == "missed":
+            s.fact(place, "VisitMissed", one, now, who=b["who"], important=bool(b.get("important")))
+        elif b["at"] > now:                                    # called off by the place: the person hears it, and nobody is offered that hour
+            s._tell(s._merchant(place), b["who"], "appointment_off", "health-booking-made", now)
 
     @staticmethod
     def _quiet():

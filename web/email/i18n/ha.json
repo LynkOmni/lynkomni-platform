@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "Za a rufe asusunka",
   "em_account_created": "Asusunka na LynkOmni ya shirya",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "An rage saurin aika saƙonninka",
   "em_health_appointment": "Kuna da alƙawari",
   "em_health_appointment_missed": "Ba mu gan ku a lokacin alƙawari ba",
+  "em_health_appointment_off": "An soke alƙawarinku",
   "em_health_appointment_time": "Alƙawarinku yana da sabon lokaci",
   "em_health_card_opened": "An buɗe katin gaggawarka",
   "em_health_consent_asked": "Muna jiran amsarku: eh ko babu",

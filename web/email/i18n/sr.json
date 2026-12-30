@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "Ваш налог ће бити затворен",
   "em_account_created": "Ваш LynkOmni налог је спреман",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "Ваше поруке се шаљу спорије",
   "em_health_appointment": "Имате заказан термин",
   "em_health_appointment_missed": "Нисмо вас видели на термину",
+  "em_health_appointment_off": "Ваш термин је отказан",
   "em_health_appointment_time": "Ваш термин има ново време",
   "em_health_card_opened": "Ваша картица за хитне случајеве је отворена",
   "em_health_consent_asked": "Треба нам ваше да или не",

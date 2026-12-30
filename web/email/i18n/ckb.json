@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "ناردنی پەیامەکانت خاوتر کرایەوە",
   "em_health_appointment": "چاوپێکەوتنێکت هەیە",
   "em_health_appointment_missed": "لە چاوپێکەوتنەکەت نەهاتیت",
+  "em_health_appointment_off": "چاوپێکەوتنەکەت هەڵوەشێنرایەوە",
   "em_health_appointment_time": "چاوپێکەوتنەکەت کاتێکی نوێی هەیە",
   "em_health_card_opened": "کارتی فریاکەوتنی تۆ کرایەوە",
   "em_health_consent_asked": "پێویستمان بە بەڵێ یان نەخێری تۆیە",

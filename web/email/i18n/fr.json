@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "7b48b43728b5b4a5afd42454f0ab273090b86dfcc0f05e642fb1374ac48e41bd",
+ "source_sha256": "82276b24f869e66eddff5c54c470748a160bd3e6c4f56f7697df2b8fe47f9f3a",
  "texts": {
   "em_account_close_requested": "Votre compte sera fermé",
   "em_account_created": "Votre compte LynkOmni est prêt",
@@ -44,6 +44,7 @@
   "em_fair_use_warning": "L'envoi de vos messages est ralenti",
   "em_health_appointment": "Vous avez un rendez-vous",
   "em_health_appointment_missed": "Nous ne vous avons pas vu à votre rendez-vous",
+  "em_health_appointment_off": "Votre rendez-vous a été annulé",
   "em_health_appointment_time": "Votre rendez-vous a une nouvelle heure",
   "em_health_card_opened": "Votre carte d'urgence a été ouverte",
   "em_health_consent_asked": "Nous attendons votre oui ou votre non",
