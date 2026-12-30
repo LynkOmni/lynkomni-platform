@@ -3,6 +3,7 @@ person searches from 49 spots around it, where it is weak, and whose places stan
 
 Only LynkMap is asked, by the rules of its own search (core/map_find.py); no other search engine's map is ever read. It knows only what
 LynkMap shows everybody: places their owners chose to show. A spot is a number from 1 to 49, never a position."""
+import heapq
 import json
 import math
 from collections import Counter
@@ -99,6 +100,23 @@ class QueryNear:
         everyone = s.places.everyone() if todo else []
         for site, l in todo.items(): n += len(l); s._look(owner, site, l, everyone, t)
         s.db.commit(); return n
+
+    def who(s, owner, site, asked, line, now=None):
+        """The first ten at each of the 49 spots around one own branch, as LynkMap would show them now; nothing of it is kept."""
+        branch, _, w = asked.partition(":"); w, empty = norm(w), {"line": line, "kind": "no"}
+        if s.places is None or not w: return empty
+        s._site(owner, site); everyone = s.places.everyone(); me = next((p for o, p in everyone if o == owner and p["place_id"] == branch), None); own = {p["place_id"] for o, p in everyone if o == owner}
+        if not me or not s.db.execute("select 1 from qy_near where owner=? and site=? and word=?", (owner, site, w)).fetchone(): return empty
+        metres = lambda a, p: (distance_mm(a, tuple(p["at"])) + 500) // 1000; at = tuple(me["at"]); far = 2 * max(metres(x, me) for x in spots(at)) + 4; L, by = R["shown"], {}
+        for _, p in everyone:
+            if (n := map_find.score(w, p)): by.setdefault(n, []).append((metres(at, p), p["place_id"], p))
+        keep, better = [], 0
+        for n in sorted(by, reverse=True):          # a place can only be among the first ten when fewer than ten as good ones are nearer from everywhere
+            if better >= L: break
+            l = sorted(by[n], key=lambda x: x[:2]); edge = l[min(L, len(l)) - 1][0] + far; keep += [(n, p) for d, _, p in l if d <= edge]; better += len(l)
+        rows = [heapq.nsmallest(L, keep, key=lambda x: (-x[0], metres(q, x[1]), x[1]["place_id"])) for q in spots(at)]
+        ids = list(dict.fromkeys(p["place_id"] for l in rows for _, p in l)); at_ = {i: n for n, i in enumerate(ids)}; names = {p["place_id"]: p["name"] for _, p in keep}
+        return {"line": line, "kind": "near", "word": w, "name": me["name"], "who": [names[i] for i in ids], "mine": [at_[i] for i in ids if i in own], "spots": [[at_[p["place_id"]] for _, p in l] for l in rows]}
 
     # ---- for the screens
     def report(s, owner, site, most=R["rows"]):

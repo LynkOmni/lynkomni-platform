@@ -208,3 +208,9 @@ test("own groups and pages high in search beside AI answers, one question for se
   v.f["pqlist"] = "Kigali\n Huye \nKigali"; v.act("qplaces"); assert.equal(v.note?.ok, true); assert.deepEqual(q.questions(S).filter((x) => ["Kigali", "Huye"].includes(x.group ?? "")).map((x) => [x.question, x.group]), [["Where can I buy bread in Kigali?", "Kigali"], ["Where can I buy bread in Huye?", "Huye"]]); assert.equal(v.f["pqask"], "");
   v.act("go:ranks"); h = plain(); assert.match(h, /Compare with an earlier day/); assert.doesNotMatch(h, /▲ higher than/); const day = w.near!.words[0]!.branches[0]!.older![0]![0]; v.f["nbday"] = day; h = plain(); assert.ok(h.includes(`▲ higher than on ${day}, ▼ lower`)); assert.match(h, /<td class="[a-z ]*">\d+ [▲▼]<\/td>/);
 });
+test("who stands at each spot around a branch, and another business's spots beside", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:ranks"); assert.doesNotMatch(plain(), /Tap a spot/); v.act("nswho"); let h = plain(); assert.match(h, /Tap a spot/); assert.equal((h.match(/data-qy="nsat:/g) ?? []).length, 49);
+  assert.match(h, /Row 4 from the north, spot 4 from the west/); const b = w.near!.words[0]!.branches[0]!, first = (x: string): string[] => [...x.split("Row ").at(-1)!.split("</ol>")[0]!.matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1]!); assert.equal(first(h.slice(h.indexOf("Tap a spot")))[b.spots[24]! - 1], "Station Road");
+  v.act("nsat:0"); h = plain(); assert.match(h, /aria-pressed="true" aria-label="Row 1 from the north, spot 1 from the west: 5"/); v.f["nsriv"] = "1"; h = plain(); assert.ok(h.includes('aria-label="Sunrise Bakery: Spot by spot, north at the top"'));
+  v.f["nspick"] = `Old Market:${w.near!.words[0]!.word}`; v.act("nswho"); assert.match(plain(), /<h3>Old Market · /); assert.equal(v.f["nsriv"], "", "another branch begins anew");
+});

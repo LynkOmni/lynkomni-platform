@@ -53,6 +53,16 @@ class Near(unittest.TestCase):
         self.assertEqual([d for d, _ in old()], [day(n) for n in (7, 6, 5, 4, 3, 2)], "six earlier days, today's is not among them"); self.assertEqual(len(old()[0][1]), 49)
         self.go(on=False, now=T + 60 * 7 * Q.DAY); self.assertEqual(self.q.db.execute("select count(*) from qy_near_was").fetchone()[0], 0)
 
+    def test_who_stands_at_each_spot_is_the_maps_own_order(self):
+        """Beside LynkMap's own search at every spot; far, better named and hidden places among them."""
+        me = self.put("m", "Ama's Bread"); two = self.put("m", "Ama's Bread 2", 20_000); [self.put("n", f"Bread {i}", 3_000 * (i % 5) - 6_000, 2_500 * (i // 5) - 5_000) for i in range(20)]; self.put("n", "Bread", 900_000); self.put("n", "Hidden Bread", 10, public=False)
+        ask = lambda b=me, w="bread", site=S: self.q.near.who("m", site, f"{b}:{w}", "near:x", T); self.assertEqual(ask()["kind"], "no", "a word nobody chose is not looked up"); self.go()
+        r = ask(); shown = [p for _, p in self.q.near.places.everyone()]; name = {p["place_id"]: p["name"] for p in shown}; self.assertEqual([[r["who"][i] for i in l] for l in r["spots"]], [[name[i] for i in map_find.order("bread", shown, x)[:10]] for x in N.spots(AT)])
+        b = self.q.near.report("m", S)["words"][0]["branches"]; mine = next(x["spots"] for x in b if x["id"] == me); at = r["who"].index("Ama's Bread"); self.assertEqual([l.index(at) + 1 if at in l else 0 for l in r["spots"]], mine); self.assertEqual({r["who"][i] for i in r["mine"]} - {"Ama's Bread", "Ama's Bread 2"}, set())
+        self.assertNotIn("Hidden", json.dumps(r)); self.assertNotIn(str(AT[1]), json.dumps(r)); self.assertEqual([ask(b=shown[-1]["place_id"] if shown[-1]["place_id"] not in (me, two) else "x")["kind"], ask(b="x")["kind"]], ["no", "no"], "only an own branch")
+        with self.assertRaises(PermissionError): self.q.see.table("m", "client", S, [f"near:{me}:bread"], T)
+        self.assertEqual(self.q.see.table("m", "viewer", S, [f"near:{me}:bread"], T)[0]["kind"], "near")
+
     def test_who_may_ask_and_what_is_refused(self):
         self.assertEqual(self.go(), "no_branches"); self.put("m", "My Home", kind="home"); self.assertEqual(self.go(), "no_branches", "a home is never a branch"); self.put("m", "Ama's Bread")
         self.assertEqual(self.go(role="viewer"), "not_allowed"); self.assertEqual(self.go(word=" ?! "), "not_complete"); self.assertEqual(self.go(site="other.example"), "not_found"); self.assertEqual(self.go(), "accepted")

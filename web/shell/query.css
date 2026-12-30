@@ -99,6 +99,7 @@
 .qv-spots td.good { background: var(--status-success-bg); color: var(--status-success-text); }
 .qv-spots td.low { background: var(--status-warning-bg); color: var(--status-warning-text); }
 .qv-spots td.here { outline: 2px solid var(--brand-ink); font-weight: 700; }
+.qv-spots.qv-even { table-layout: fixed; inline-size: 100%; max-inline-size: 360px; } .qv-even td { padding: 0; min-inline-size: 0; } .qv-spots button { all: unset; min-inline-size: 0 !important; box-sizing: border-box; display: block; inline-size: 100%; min-block-size: 44px; line-height: 44px; text-align: center; cursor: pointer; border-radius: var(--radius-small); } .qv-spots button:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; }
 /* a last look, and a message beside the button it belongs to */
 .qv-form { display: grid; gap: 12px; }
 .qv-sure { flex: 1 0 100%; order: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-block: 8px; } .qv-sure p { flex: 1 0 100%; margin: 0; }
