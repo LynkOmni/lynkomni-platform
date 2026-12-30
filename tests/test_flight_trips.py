@@ -87,7 +87,7 @@ class Page(unittest.TestCase):
     def test_flc_09_credit_instead_of_money(self):
         # 455.00 less the change fee 50.00 = 405.00 of credit is not more than 405.00 back; where cancelling costs 120.00 the money back is 335.00 and the credit is more.
         i = self.bought(); self.t += 2 * DAY; self.assertIsNone(self.ok("ama", "cost", order=i)["credit"]); self.offers["f1"] = offer(**FULL, terms={**offer()["terms"], "cancel_fee": 12_000}, hold=None, ends=self.t + 9000); j = self.bought(); self.t += 2 * DAY; c = self.ok("ama", "cost", order=j); self.assertEqual((c["cost"]["back"], c["credit"]["amount"], c["credit"]["airline"]), (33_500, 40_500, "XA"))
-        self.no("changed", "ama", "keep_credit", order=j, amount=1); self.ok("ama", "keep_credit", order=j, amount=40_500); self.no("not_now", "ama", "keep_credit", order=j, amount=40_500); self.offers["f1"] = offer(**FULL, hold=None, ends=self.t + 9000); k = self.start(credit=True); self.assertEqual(self.paid(k), 5_500)
+        self.no("changed", "ama", "keep_credit", order=j, amount=1); self.ok("ama", "keep_credit", order=j, amount=40_500); self.no("not_now", "ama", "keep_credit", order=j, amount=40_500); self.offers["f1"] = offer(**FULL, hold=None, ends=self.t + 9000); k = self.start(use=["airline"]); self.assertEqual(self.paid(k), 5_500)
 
     def test_flc_10_help_a_name_two_bookings_and_check_in(self):
         i = self.bought(people=(AMA, KOFI), total=91_500); a, b = self.trip(i)["order"]["people"]; self.ok("ama", "name", order=i, who=a, given="Amma", family="Sample"); self.no("name", "ama", "name", order=i, who=b, given="Yaw", family="Other"); self.no("not_now", "ama", "name", order=i, who=b, given="Koffi", family="Sample"); self.assertEqual(self.trip(i)["names"][0], "Ama Sample")

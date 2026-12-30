@@ -18,6 +18,8 @@ export function tvCheaper(F: LiveFlights, o: TvOrder, now: TvOffer, fee: number)
 // ---- a trip of several cities, one flight gone
 export interface TvOther { id: string; legs: readonly TvLeg[]; seats: number; /** What the airline asks for it, for everyone. */ extra: number }
 export interface TvRepair { fits: TvOther[]; /** Why nothing fits: no seats for everyone, or the flight before or after is in the way. */ stuck: "" | "seats" | "before" | "after" | "none" }
+/** The flights that are not as they were booked and that the traveller has not said yes to. */
+export const tvOpen = (F: LiveFlights, o: TvOrder): ReturnType<LiveFlights["story"]> => F.story(o.id).filter((x) => !o.flown.includes(x.slice) && o.changes.some((c, i) => i >= o.accepted && c.slice === x.slice && c.leg === x.leg));
 /** The other flights that keep the whole trip whole: the same cities, seats for everyone who travels together, and enough time after the flight
  *  before and before the flight after. The cheapest first, then the one that lands nearest to the first time. */
 export function tvRepair(F: LiveFlights, o: TvOrder, slice: number, others: readonly TvOther[]): TvRepair {
@@ -32,8 +34,8 @@ export function tvRepair(F: LiveFlights, o: TvOrder, slice: number, others: read
 /** The airline confirmed the other flight: the trip has it in place of the one that is gone. The rest of the trip does not move. */
 export function tvRepaired(F: LiveFlights, o: TvOrder, slice: number, x: TvOther, at: number): TvRes {
   if (o.state !== "ticketed" || !tvRepair(F, o, slice, [x]).fits.length) return careNo("not_now");
-  o.offer = { ...o.offer, slices: o.offer.slices.map((s, i): TvSlice => (i === slice ? { ...s, legs: x.legs } : s)) }; o.changes = o.changes.filter((c) => c.slice !== slice);
-  o.log.push({ t: at, what: "repaired" }); o.right = F.story(o.id).some((s) => s.now === null); return { ok: true, id: o.id };
+  o.offer = { ...o.offer, slices: o.offer.slices.map((s, i): TvSlice => (i === slice ? { ...s, legs: x.legs } : s)) }; o.accepted = o.changes.slice(0, o.accepted).filter((c) => c.slice !== slice).length; o.changes = o.changes.filter((c) => c.slice !== slice);
+  o.log.push({ t: at, what: "repaired" }); o.right = tvOpen(F, o).some((s) => s.now === null); return { ok: true, id: o.id };
 }
 
 // ---- one booking becomes two

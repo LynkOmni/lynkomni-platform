@@ -226,7 +226,7 @@ export class LiveFlights {
   /** The provider's answer. The same reference twice changes nothing. A part of a shared cost names who paid it. */
   paid(id: string, amount: number, ref: string, x: { how?: "card" | "credit"; who?: string } = {}): TvRes {
     const o = this.get(id); if (!o) return tvNo("no_order"); if (!ref || this.seen.has(ref)) return ref ? { ok: true, id } : tvNo("ref"); if (!tvWhole(amount) || !amount) return tvNo("not_whole");
-    if (o.later?.state === "paying" && o.state === "ticketed") { if (amount !== o.later.ask) return tvNo("part"); this.seen.add(ref); o.later.ref = ref; o.later.state = "sent"; return { ok: true, id }; }
+    if (o.later?.state === "paying") { if (amount !== o.later.ask) return tvNo("part"); this.seen.add(ref); o.later.ref = ref; o.later.state = o.state === "ticketed" ? "sent" : "owed"; return { ok: true, id }; }
     if (o.parts.length) { const p = o.parts.find((y) => y.who === x.who); if (!p || p.ref || p.amount !== amount) return tvNo("part"); p.ref = ref; }
     this.seen.add(ref); o.paid.push({ amount, ref, how: x.how ?? "card", t: this.d.now() });
     const over = ["ended", "failed", "refund_due", "refunded", "cancelled"].includes(o.state); if (over) { this.owe(o, "late"); return tvNo("over"); }

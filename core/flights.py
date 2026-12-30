@@ -100,9 +100,22 @@ def pass_why(p, offer):
 def replaced(c): return c.get("answer") == "confirmed" and c.get("option") not in (None, "keep", "money_back")
 
 
+def kept(order):
+    """The changes up to the last one the traveller said yes to."""
+    l = [c for c in order["changes"] if not replaced(c)]; n = max((i + 1 for i, c in enumerate(l) if c.get("option") == "keep"), default=0); return l[:n]
+
+
 def times(order, i, j):
     c = next((c for c in reversed(order["changes"]) if (c["slice"], c["leg"]) == (i, j) and not replaced(c)), None); x = order["offer"]["slices"][i]["legs"][j]
     return (x["dep"], x["arr"]) if c is None else (c["new"]["dep"], c["new"]["arr"]) if c["new"] else (None, None)
+
+
+def fits(order, c, o):
+    """The legs of a way with another flight in it, when the whole trip still holds together: time enough after the flight before and before the one after. Else None."""
+    i, S, gap = c["slice"], order["offer"]["slices"], T["care"]["gap_min"] * 60; legs = [{**x, "number": o["number"], "dep": o["dep"], "arr": o["arr"]} if j == c["leg"] else x for j, x in enumerate(S[i]["legs"])]
+    if any(a["arr"] > b["dep"] for a, b in zip(legs, legs[1:])): return None
+    before = times(order, i - 1, len(S[i - 1]["legs"]) - 1)[1] if i else None; after = times(order, i + 1, 0)[0] if i + 1 < len(S) else None
+    return None if (before is not None and legs[0]["dep"] < before + gap) or (after is not None and legs[-1]["arr"] + gap > after) else legs
 
 
 # ---- something more, or another date, on a ticket

@@ -11,6 +11,7 @@ import hashlib
 import threading
 import time
 
+from core import flights as F
 from core import travel as K
 from services import travel_partners as P
 from services.improvements import Table
@@ -276,19 +277,37 @@ class Travel:
                 r = s._get(i)
                 leg = next(((a, b, x) for a, b, x in K.flights(r["offer"]) if (x["airline"], x["number"], x["dep"]) == (airline, number, dep)), None)
                 if r["state"] != "ticketed" or leg is None or leg[0] in r["flown"]: continue
-                last = r["changes"][-1] if r["changes"] else None
-                if last and last["key"] == key and last["new"] == new: continue
+                if F.times(r, leg[0], leg[1]) == ((new["dep"], new["arr"]) if new else (None, None)): continue       # nothing new
                 if new is None or max(abs(new["dep"] - leg[2]["dep"]), abs(new["arr"] - leg[2]["arr"])) >= r["offer"]["terms"]["moved_min"] * 60: r["right"] = True
                 r["changes"].append({"key": key, "slice": leg[0], "leg": leg[1], "new": new, "t": t, "answer": None, "option": None}); s._save(r)
                 s._tell(r, f"flight:{key}:{len(r['changes'])}", t); told.append(i)
         return told
 
+    def _opens(s, r):
+        """The changes the traveller has not answered, in the order of the flights: the last word on each flight that is not as it was booked."""
+        last = {}
+        for n, c in enumerate(r["changes"]):
+            if not F.replaced(c): last[c["slice"], c["leg"]] = n
+        out = []
+        for (i, j), n in sorted(last.items()):
+            c, x = r["changes"][n], r["offer"]["slices"][i]["legs"][j]
+            if i not in r["flown"] and c["answer"] is None and c["new"] != {"dep": x["dep"], "arr": x["arr"]}: out.append(n)
+        return out
+
+    def _sent(s, r): return next((n for n, c in enumerate(r["changes"]) if c["answer"] == "sent"), None)
+
+    def others(s, r):
+        """The airline's other flights for the first change that is open: with seats for everyone who travels together, and time enough after the flight before and before the one after."""
+        n = next(iter(s._opens(r)), None)
+        if n is None or s._sent(r) is not None: return None, []
+        c = r["changes"][n]; h = s.hits.get(c["key"])
+        return n, [(k, o, l) for k, o in h["options"].items() if s._left(h, k) >= s._size(r) and (l := F.fits(r, c, {**o, "number": o.get("number", o["id"])}))]
+
     def choices(s, person, trip):
         """What this group can really choose now. A flight without seats for everyone who travels together is not in it."""
-        r = s._get(trip, person); c = r["changes"][-1] if r["changes"] else None
-        if c is None or c["answer"]: return []
-        h = s.hits.get(c["key"]); out = [{"id": k, "dep": o["dep"], "arr": o["arr"]} for k, o in h["options"].items() if s._left(h, k) >= s._size(r)]
-        return sorted(out, key=lambda o: o["arr"]) + ([{"id": "keep"}] if c["new"] else []) + ([{"id": "money_back"}] if r["right"] else [])
+        r = s._get(trip, person); n, l = s.others(r)
+        if n is None: return []
+        return sorted(({"id": k, "dep": o["dep"], "arr": o["arr"]} for k, o, _ in l), key=lambda o: o["arr"]) + ([{"id": "keep"}] if all(r["changes"][x]["new"] for x in s._opens(r)) else []) + ([{"id": "money_back"}] if r["right"] else [])
 
     def _size(s, r): return sum(1 for a in r["ages"] if a[0] != "infant")                  # an infant sits on a lap
 
@@ -299,25 +318,34 @@ class Travel:
         t = _now(now)
         with s.lock:
             if option not in [x["id"] for x in s.choices(person, trip)]: return {"ok": False, "why": "not_there", "choices": s.choices(person, trip)}
-            r = s._get(trip, person); c = r["changes"][-1]
+            r = s._get(trip, person); n = s._opens(r)[0]; c = r["changes"][n]
             if option == "money_back":
-                back = K.cancelling(r, t)["back"]; r["changes"][-1] = {**c, "answer": "confirmed", "option": option}; s._save(r); s.cancel(person, trip, back, t); return {"ok": True, "state": "confirmed", "back": back}
-            if option == "keep": r["right"] = False; r["changes"][-1] = {**c, "answer": "confirmed", "option": option}; s._save(r); return {"ok": True, "state": "confirmed"}
-            h = s.hits.get(c["key"]); h["taken"] = {**h["taken"], trip: [option, s._size(r)]}
-            r["changes"][-1] = {**c, "answer": "sent", "option": option}; s._save(r); return {"ok": True, "state": "sent"}
+                back = K.cancelling(r, t)["back"]; r["changes"][n] = {**c, "answer": "confirmed", "option": option}; s._save(r); s.cancel(person, trip, back, t); return {"ok": True, "state": "confirmed", "back": back}
+            if option == "keep": return s.keep(r)
+            h = s.hits.get(c["key"]); h["taken"] = {**h["taken"], trip: [option, s._size(r)]}; s.hits.put(c["key"], h)
+            r["changes"][n] = {**c, "answer": "sent", "option": option}; s._save(r); return {"ok": True, "state": "sent"}
+
+    def keep(s, r):
+        """The traveller takes the trip as it is now."""
+        r["changes"] = [{**x, "answer": "confirmed", "option": "keep"} if x["answer"] is None else x for x in r["changes"]]; r["right"] = False; s._save(r); return {"ok": True, "state": "confirmed"}
+
+    def let_go(s, r):
+        """The trip goes another way: a flight that was asked for is free for others again."""
+        if (n := s._sent(r)) is not None: h = s.hits.get(r["changes"][n]["key"]); h["taken"].pop(r["id"], None); s.hits.put(r["changes"][n]["key"], h)
 
     def seat_answer(s, trip, ok, now=None):
         """The airline's own answer to the flight chosen. Only then is it theirs; a no gives the seats back and the choice again."""
-        t, r = _now(now), s._get(trip); c = r["changes"][-1]
-        if c["answer"] != "sent": return c["answer"]
-        h = s.hits.get(c["key"])
+        t, r = _now(now), s._get(trip); n = s._sent(r)
+        if n is None: return r["changes"][-1]["answer"]
+        c = r["changes"][n]; h = s.hits.get(c["key"])
         if ok:
             o, sl = h["options"][c["option"]], [dict(x) for x in r["offer"]["slices"]]; legs = [dict(x) for x in sl[c["slice"]]["legs"]]
             legs[c["leg"]] = {**legs[c["leg"]], "dep": o["dep"], "arr": o["arr"], "number": o.get("number", o["id"])}; sl[c["slice"]]["legs"] = legs
-            r["offer"] = {**r["offer"], "slices": sl}; r["right"] = False; r["changes"][-1] = {**c, "answer": "confirmed"}
+            r["offer"] = {**r["offer"], "slices": sl}
+            r["changes"] = [{**x, "answer": "confirmed", "option": c["option"]} if (x["slice"], x["leg"]) == (c["slice"], c["leg"]) else x for x in r["changes"]]; r["right"] = any(r["changes"][x]["new"] is None for x in s._opens(r))
         else:
-            h["taken"] = {k: v for k, v in h["taken"].items() if k != trip}; r["changes"][-1] = {**c, "answer": None, "option": None}
-        s._save(r); s._tell(r, f"seat:{len(r['changes'])}:{ok}:{t}", t); return r["changes"][-1]["answer"]
+            h["taken"] = {k: v for k, v in h["taken"].items() if k != trip}; s.hits.put(c["key"], h); r["changes"][n] = {**c, "answer": None, "option": None}
+        s._save(r); s._tell(r, f"seat:{len(r['changes'])}:{ok}:{t}", t); return r["changes"][n]["answer"]
 
     # ---- an airline stops flying
     def airline_stopped(s, airline, now=None):

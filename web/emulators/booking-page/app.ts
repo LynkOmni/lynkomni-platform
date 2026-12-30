@@ -48,7 +48,7 @@ import type { PracticeLines, yqOpen } from "../../../ts/src/linepractice.js";
 import type { trOpen } from "../../../ts/src/trippractice.js";
 import type { PracticeCabs, kqOpen } from "../../../ts/src/cabpractice.js";
 import type { bwOpen } from "../../../ts/src/bookwaypage.js";
-import type { fpOpen } from "../../../ts/src/flightpage.js";
+import type { fpOpen, fqOpen, FqLive } from "../../../ts/src/flightpage.js";
 import type { StayPart, hsOpen } from "../../../ts/src/bookstay.js";
 import type { CabPart, tpOpen } from "../../../ts/src/bookcab.js";
 import type { CbRide } from "../../../ts/src/cablive.js";
@@ -122,20 +122,26 @@ let FV: FlightView | null = null, FLYING = false, DEARER = false, LATER_S = 0;
 let FCTX: { key: string; ctx: FieldCtx } | null = null;
 function fieldCtx(): FieldCtx { const key = look().locale; if (FCTX?.key !== key) { const packs = DATA.packs as unknown as FieldCtx["packs"]; FCTX = { key, ctx: { t, lang: key, packs, packOrder: DATA.packOrder, countryName: countryNamer(key, packs, ""), onPhone: (id, x) => { if (WD && id === "wdtel") { WD.S.tel = x.digits; WD.S.land = x.country; WD.S.tel_ok = x.valid; } if (FV && id === "fvctel") { FV.S.ctel = x.digits; FV.S.ctel_ok = x.valid; } } } }; } return FCTX.ctx; }
 const lands = (): { v: string; w: string }[] => { const c = fieldCtx(); return c.packOrder.filter((x) => /^[A-Z]{2}$/.test(x) && !c.packs[x]?.sample).map((x) => ({ v: x, w: c.countryName(x) })).sort((a, b) => a.w.localeCompare(b.w, c.lang)); };
-const flights = (): FlightView | null => (FV ??= lateReady() ? late<typeof fpOpen>("fpOpen")({ look, wide: () => ($("#screen").clientWidth || 0) >= 900, issue, countries: lands, phone: (id, label, digits, tried) => phoneFieldHtml(fieldCtx(), { id, label, country: S.country, digits, submitted: tried }), email: (id, label, text, tried) => emailFieldHtml({ t }, { id, label, text, submitted: tried }), online: () => S.online, today: () => bkDate(now(), C.pack().tz),
+let FLY_LIVE: FqLive | null = null;
+const flights = (): FlightView | null => {
+  if (FV || !lateReady()) return FV; const host: Parameters<typeof fpOpen>[0] = { look, wide: () => ($("#screen").clientWidth || 0) >= 900, issue, countries: lands, phone: (id, label, digits, tried) => phoneFieldHtml(fieldCtx(), { id, label, country: S.country, digits, submitted: tried }), email: (id, label, text, tried) => emailFieldHtml({ t }, { id, label, text, submitted: tried }), online: () => S.online, today: () => bkDate(now(), C.pack().tz),
   answer: (then) => { ANSWERS.push(then); window.setTimeout(() => { if (!ANSWERS.includes(then)) return; ANSWERS.splice(ANSWERS.indexOf(then), 1); then(true); draw(); }, 1500 + ANSWERS.length * 1000); },
   again: (o) => { const s0 = o.offer.slices[0]!; return LESS ? { ...o.offer, id: `${o.offer.id}~`, ends: now() + LATER_S + 1800, hold: null, slices: [{ ...s0, fare: { ...s0.fare, adult: { ...s0.fare.adult, base: Math.round(s0.fare.adult.base * 0.7) } } }, ...o.offer.slices.slice(1)] } : null; },
   doors: { now: () => now() + LATER_S, partner_pay: true, fee: () => unit(5), entry: (_p, place) => (place.country === "FR" ? "unknown" : "not_needed"),
-    reprice: (id, off) => { const l = [...FV!.F.offers, ...FV!.F.orders.map((x) => x.offer)].filter((x) => x.id === id), o = (off ? l.find((x) => x.off?.ref === off) : l.find((x) => !x.off)) ?? null; if (!o || !DEARER) return o; DEARER = false; const s0 = o.slices[0]!; return { ...o, slices: [{ ...s0, fare: { ...s0.fare, adult: { ...s0.fare.adult, base: s0.fare.adult.base + unit(31) } } }, ...o.slices.slice(1)] }; } } }, cur, () => unit(1)) : null);
+    reprice: (id, off) => { const l = [...FV!.F.offers, ...FV!.F.orders.map((x) => x.offer)].filter((x) => x.id === id), o = (off ? l.find((x) => x.off?.ref === off) : l.find((x) => !x.off)) ?? null; if (!o || !DEARER) return o; DEARER = false; const s0 = o.slices[0]!; return { ...o, slices: [{ ...s0, fare: { ...s0.fare, adult: { ...s0.fare.adult, base: s0.fare.adult.base + unit(31) } } }, ...o.slices.slice(1)] }; } } };
+  if (!LIVE) return (FV = late<typeof fpOpen>("fpOpen")(host, cur, () => unit(1)));
+  // on the live bookings every step is asked of the practice cloud, and the page shows only what it answered
+  const L = FLY_LIVE = late<typeof fqOpen>("fqOpen")(host, cur, () => unit(1), { key: newId, draw: () => { if (!typing()) draw(); }, paying: (order, n) => { P.flight = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, refused: () => draw(), heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server"), fails: () => S.fail, code: () => ticketCode() }); return (FV = L.V);
+};
 const flyOpen = (): boolean => !S.realUser || (C.pack().ready["travel_flights"]?.ok ?? false);
 /** The provider and the supplier answer here as a sandbox: the payment first, then the airline's ticket. */
 function fly(): void {
   const V = flights(), o = V?.F.get(P.flight); if (P.step !== "review" || !S.online || !V || !o) return; P.step = payMove("review", "waiting"); P.id = newId(); const id = P.id, due = P.due;
   LOG.emit("CheckoutPaymentAsked", { payment_id: id, amount: due, currency: o.price.currency }, "server");
   window.setTimeout(() => {
-    if (S.fail) V.F.notPaid(o.id); else V.F.paid(o.id, due, id, o.parts.length ? { who: "me" } : {}); LOG.emit("PaymentStatusChanged", { payment_id: id, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server");
+    if (LIVE) FLY_LIVE!.paid(o.id, due, id); else if (S.fail) V.F.notPaid(o.id); else V.F.paid(o.id, due, id, o.parts.length ? { who: "me" } : {}); LOG.emit("PaymentStatusChanged", { payment_id: id, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server");
     if (P.id === id && P.step === "waiting") { P.step = payMove("waiting", S.fail ? "failed" : "done"); P.at = Date.now(); } draw();
-    if (!S.fail) { if (o.state === "ticketing" || o.later?.state === "sent") issue(o.id); }
+    if (!S.fail && !LIVE) { if (o.state === "ticketing" || o.later?.state === "sent") issue(o.id); }
   }, 1200);
 }
 
@@ -608,7 +614,7 @@ function act(a: string): void {
   if (k === "pay" && P.more) { if (v === "send") morePay(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { P.step = null; MORE = true; more()!.act(`order:${P.more}`); P.more = ""; } draw(); return; }
   if (k === "pay" && P.cab) { if (v === "send") cabPay(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { P.step = null; GOING = true; cabs()!.act(`trip:${cabs()!.C.rides.has(P.cab) ? "local" : "transfer"}:${P.cab}`); P.cab = ""; } draw(); return; }
   if (k === "pay" && P.car) { if (v === "send") carPay(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close" && wheels()?.orderOf(cars()!.S.shop, P.car)) { P.step = null; P.car = ""; MORE = true; } else if (v === "close") { P.step = null; RENTING = true; cars()!.act(`rental:${P.car}`); P.car = ""; } draw(); return; }
-  if (k === "pay" && P.flight) { if (v === "send") fly(); if (v === "again") { P.step = payMove("failed", "review"); FV!.F.pay(P.flight); } if (v === "close") { if (P.step === "review") FV!.F.notPaid(P.flight); P.step = null; FLYING = true; FV!.act(`order:${P.flight}`); P.flight = ""; } draw(); return; }
+  if (k === "pay" && P.flight) { if (v === "send") fly(); if (v === "again") { P.step = payMove("failed", "review"); if (LIVE) { P.step = null; P.flight = ""; FLYING = true; FV!.act("pay"); } else FV!.F.pay(P.flight); } if (v === "close") { if (P.step === "review" && !LIVE) FV!.F.notPaid(P.flight); P.step = null; FLYING = true; FV!.act(`order:${P.flight}`); P.flight = ""; } draw(); return; }
   if (k === "pay") { if (v === "send") send(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { P.step = null; B.place = { at: "ticket", id: P.booking }; } }
   draw();
 }
@@ -808,7 +814,7 @@ function main(): void {
   $("#screen").addEventListener("toggle", (e) => { const d = e.target as HTMLDetailsElement; if (d.dataset["more"] === "1") B.more = d.open; }, true);
   $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f === "chat") B.draft = el.value; else if ((f === "tp:near" || f === "tp:flight") && XV) XV.input(f.slice(3), el.value); else if (f === "mp:code") MV?.input("code", el.value); else if (f.startsWith("wd:") && el.tagName !== "SELECT" && el.type !== "checkbox") WD?.input(f.slice(3), el.value, false, false); else if (f.startsWith("fv:") && el.tagName !== "SELECT") FV?.input(f.slice(3), el.value); else if (f.startsWith("bc:") && el.tagName !== "SELECT") bcInput(B, view(), f.slice(3), el.value); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? "", k = e as KeyboardEvent; if (k.key === "Enter" && (f === "bc:text" || (f === "bc:most" && B.place.at !== "plan"))) { e.preventDefault(); act("bc:say"); } else if (k.key === "Enter" && f === "chat") { e.preventDefault(); act("ch:send"); } });
-  $("#panel").addEventListener("change", (e) => { const box = e.target as HTMLInputElement; if (box.id === "cLiveTry") { LIVE = box.checked; LV = null; CV = null; XV = null; RV = null; LINES_FULL = null; P.ride = ""; MV = null; P.more = ""; B = bcStart(); P.step = null; P.booking = ""; P.buy = null; FLYING = RIDING = GOING = MORE = RENTING = false; draw(); return; } const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA, TIERS)) panel(); if (S.country !== was) load("home_next"); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
+  $("#panel").addEventListener("change", (e) => { const box = e.target as HTMLInputElement; if (box.id === "cLiveTry") { LIVE = box.checked; LV = null; FV = null; P.flight = ""; CV = null; XV = null; RV = null; LINES_FULL = null; P.ride = ""; MV = null; P.more = ""; B = bcStart(); P.step = null; P.booking = ""; P.buy = null; FLYING = RIDING = GOING = MORE = RENTING = false; draw(); return; } const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA, TIERS)) panel(); if (S.country !== was) load("home_next"); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);
 }

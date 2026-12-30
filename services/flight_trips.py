@@ -31,6 +31,7 @@ class FlightTrips:
         # Doors to signed partners; none is signed, so practice partners are handed in.
         s.seek = lambda ask: []                             # {"from", "to", "out", "back", "cabin", "special"} or {"parts": [...], "cabin", "special"}: the suppliers' offers now
         s.seats = lambda offer, slice, leg: None            # the airline's seats on one flight now
+        s.find = lambda no, day: None                       # one flight by its number on a day
         s.status = lambda leg: None                         # how one flight is doing
         s.points = lambda airline, number: None             # {"left", "until"}: what a member's points are worth
         s.code = lambda text, offer, total: None            # {"off", "ref"} of the airline, or {"card", "left", "until"} of who issued a gift card
@@ -38,7 +39,7 @@ class FlightTrips:
         s.past = lambda offer: []                           # what this trip cost on the days before
         s.fraud = lambda trip: None                         # the fraud partner's word when it answers at once
         s.ask = lambda what, trip, **x: None                # asks an airline, a lender or a payment partner; the answer comes back through the methods below
-        s.ops = {k: getattr(s, f"_{k}") for k in ("offers", "seat_map", "how", "worth", "worth_code", "lenders", "before", "again", "others", "start", "yes", "share", "pay", "lend", "more", "move", "later_pay", "later_drop", "keep_credit",
+        s.ops = {k: getattr(s, f"_{k}") for k in ("offers", "seat_map", "how", "flight", "worth", "worth_code", "lenders", "before", "again", "others", "start", "yes", "share", "pay", "lend", "more", "move", "later_pay", "later_drop", "keep_credit",
             "keep", "cost", "cancel", "other", "help", "split", "name", "passport", "check_in", "group", "group_yes", "group_names", "follow", "unfollow", "mine", "save", "unsave")}
 
     def call(s, person, op, a, t):
@@ -64,7 +65,7 @@ class FlightTrips:
         o = r["owed"]; nxt = s.T._price(r, r["offer"]) if r["next"] else None
         order = {"id": r["id"], "offer": r["offer"], "people": [s._tag(x) for x in r["people"]], "ages": r["ages"], "bags": r["bags"], "price": r["price"] if not nxt else {**r["price"], "total": r["pay"]["amount"]}, "payer": "me", "state": r["state"], "made": r["made"],
             "until": r["until"], "route": r["route"], "next": nxt, "parts": r.get("parts") or [], "paid": [{k: x[k] for k in ("amount", "ref", "how", "t")} for x in r["paid"]], "paid_at": r["paid_at"], "tickets": [{"who": s._tag(x["who"]), "number": x["number"]} for x in r["tickets"]],
-            "reference": r["reference"], "changes": [{"t": c["t"], "slice": c["slice"], "leg": c["leg"], "dep": c["new"]["dep"] if c["new"] else None, "arr": c["new"]["arr"] if c["new"] else None} for c in r["changes"] if not F.replaced(c)], "right": r["right"], "accepted": 0,
+            "reference": r["reference"], "changes": [{"t": c["t"], "slice": c["slice"], "leg": c["leg"], "dep": c["new"]["dep"] if c["new"] else None, "arr": c["new"]["arr"] if c["new"] else None} for c in r["changes"] if not F.replaced(c)], "right": r["right"], "accepted": len(F.kept(r)),
             "flown": r["flown"], "back": [{"amount": x["amount"], "ref": x["ref"], "how": x.get("how") or "card", "t": x["t"]} for x in r["back"]], "owed": {"card": o["amount"] - o["credit"], "credit": o["credit"], "by": o["by"], "who": o["who"]} if o else None, "why": o["why"] if o else "",
             "log": [], "adds": r["adds"], "covers": r["covers"], "later": r.get("later"), **({"lender": r["lender"]} if r.get("lender") else {})}
         asked = r.get("asked") or next(({"other": c["option"]} for c in r["changes"] if c["answer"] == "sent"), None)
@@ -85,6 +86,7 @@ class FlightTrips:
         return o if o and o["ends"] > s.t else None
     def _seat_map(s, who, a): return {"ok": True, "map": s.seats(s._own(who, a)["offer"] if a.get("order") else s._offer(a["offer"]), a["slice"], a["leg"])}
     def _how(s, who, a): return {"ok": True, "status": s.status(a["leg"])}
+    def _flight(s, who, a): return {"ok": True, "leg": s.find(_text(a["no"], 20), _text(a["day"], 10))}
     def _worth(s, who, a): return {"ok": True, "points": s.points(_text(a["airline"], 3), _text(a["number"], 30))}
     def _worth_code(s, who, a): x = s.code(_text(a["code"], 20), s._offer(a["offer"]), a["total"]); return {"ok": True, "code": x} if x else no("code")
     def _lenders(s, who, a): return {"ok": True, "loans": s.loans(a["total"], a["currency"])}
@@ -92,14 +94,12 @@ class FlightTrips:
     def _again(s, who, a): r = s._own(who, a); return {"ok": True, "offer": s.T.offer(r["offer"]["id"]) if r["state"] == "ticketed" else None}
     def _others(s, who, a):
         """The airline's other flights in place of one that is gone or moved: only while they have seats for everybody who travels together."""
-        r = s._own(who, a); c = next((c for c in reversed(r["changes"]) if c["slice"] == a["slice"] and c["answer"] is None), None)
-        if c is None or c is not r["changes"][-1]: return {"ok": True, "others": []}
-        h, legs = s.T.hits.get(c["key"]), r["offer"]["slices"][c["slice"]]["legs"]
-        return {"ok": True, "others": [{"id": k, "extra": 0, "seats": s.T._left(h, k), "legs": [{**x, "number": o.get("number", o["id"]), "dep": o["dep"], "arr": o["arr"]} if j == c["leg"] else x for j, x in enumerate(legs)]} for k, o in h["options"].items() if s.T._left(h, k) >= s.T._size(r)]}
+        r = s._own(who, a); n, l = s.T.others(r) if not r.get("asked") else (None, [])
+        return {"ok": True, "others": [{"id": k, "extra": 0, "seats": s.T._left(s.T.hits.get(r["changes"][n]["key"]), k), "legs": x} for k, _, x in l] if n is not None and r["changes"][n]["slice"] == a["slice"] else []}
 
     # ---- buying
     def _start(s, who, a):
-        """people: [{"given", "family", "born", "pass"?: {"no", "from", "until"}, "ff"?, "brings"?, "meets"?}]. total: what the page showed. The same key twice is the same booking."""
+        """people: [{"given", "family", "born", "pass"?: {"no", "from", "until"}, "ff"?, "brings"?, "meets"?}]. total: what the page showed. use: the kinds of value (credit with the airline, gift cards, points) that pay before a card does. The same key twice is the same booking."""
         key = f"{who}|{a['key']}"
         if was := s.keys.get(key): return s._is(s.T._get(was["id"], who))
         o = s._offer(a["offer"]); l = a["people"]
@@ -114,14 +114,14 @@ class FlightTrips:
             if p.get("pass") and (why := F.pass_why(p["pass"], o)): return no(f"p:{why}")
         kinds = K.ages(o, [p["born"] for p in l]); adds = F.adds(o, kinds, a.get("picks") or [], s.seats)
         if isinstance(adds, str): return no(adds)
-        cover, use = F.covers(o, len(l), a.get("covers") or []), []
+        cover, use, with_ = F.covers(o, len(l), a.get("covers") or []), [], a.get("use") or []
         for text in a.get("codes") or []:
             x = s.code(_text(text, 20), o, K.price(o, kinds, a.get("bags", 0), s.T.fee(o), adds, cover)["total"])
             if not x: return no("code")
             if "off" in x: o = {**o, "off": {"ref": x["ref"], "amount": x["off"]}}
             else: use.append(s._value(who, x["card"], "gift", "", x, o["currency"]))
         for p in l:
-            if a.get("points") and p.get("ff") and (x := s.points(F.airline(o), _text(p["ff"], 30))): use.append(s._value(who, f"pt{p['ff']}", "points", F.airline(o), x, o["currency"]))
+            if "points" in with_ and p.get("ff") and (x := s.points(F.airline(o), _text(p["ff"], 30))): use.append(s._value(who, f"pt{p['ff']}", "points", F.airline(o), x, o["currency"]))
         if K.price(o, kinds, a.get("bags", 0), s.T.fee(o), adds, cover)["total"] != a["total"]: return no("price_changed")
         route = "supplier" if o["card"] else "partner"
         refs = [s._vault(who, "traveller_name", n) for n in names]
@@ -131,7 +131,7 @@ class FlightTrips:
         if a.get("contact"): r["contact"] = s._vault(who, "contact", _text(a["contact"], 300))
         if a.get("swap"): s.T._get(a["swap"], who); r["swap"] = a["swap"]
         s._put(r); s.keys.put(key, {"id": r["id"], "t": s.t})
-        if a.get("credit"): use += [i for i, c in s._credits(who, o) if c["kind"] == "airline"]
+        use += [i for i, c in s._credits(who, o) if c["kind"] in with_]
         if use: s._use(r, [i for i in dict.fromkeys(use) if i])
         return s._is(r)
 
@@ -186,7 +186,7 @@ class FlightTrips:
     def _lend(s, who, a):
         """A licensed lender is asked to pay the whole price now. LynkOmni lends nothing; a no leaves the trip as it was."""
         r = s._own(who, a); l = next((x for x in s.loans(r["price"]["total"], r["price"]["currency"]) if x["id"] == a["plan"]), None)
-        if l is None or r["paid"] or l["total"] != a["yes"]: return no("not_now")
+        if l is None or r["paid"] or r.get("parts") or l["total"] != a["yes"]: return no("not_now")
         x = s._pay(who, a)
         if not x["ok"]: return x
         r = s.T._get(r["id"]); r["lender"] = l["lender"]; s._put(r); s.ask("lend", r["id"], plan=l["id"], amount=r["price"]["total"]); return s._is(r)
@@ -218,17 +218,22 @@ class FlightTrips:
         r = s._own(who, a)
         if r["state"] != "ticketed": return no("not_now")
         if K.cancelling(r, s.t)["back"] != a["back"]: return {**no("changed"), **s.card(r)}
-        s.T.cancel(who, r["id"], a["back"], s.t); r = s.T._get(r["id"])
+        s.T.let_go(r); s.T.cancel(who, r["id"], a["back"], s.t); r = s.T._get(r["id"])
         if r["state"] == "refund_due": s.ask("refund", r["id"], amount=r["owed"]["amount"], credit=r["owed"]["credit"]); r = s.T._get(r["id"])
         return s._is(r)
     def _keep_credit(s, who, a):
         r = s._own(who, a); c = F.credit(r, s.t)
         if c is None: return no("not_now")
         if c["amount"] != a["amount"]: return no("changed")
-        s.T._to(r, "cancelled", "credit", s.t); s._put(r); s._value(who, f"cr{r['id']}", "airline", c["airline"], {"left": c["amount"], "until": c["until"]}, r["price"]["currency"]); return s._is(r)
-    def _keep(s, who, a): r = s._own(who, a); x = s.T.choose(who, r["id"], "keep", s.t); return s._is(s.T._get(r["id"])) if x["ok"] else no("not_now")
+        s.T.let_go(r); s.T._to(r, "cancelled", "credit", s.t); s._put(r); s._value(who, f"cr{r['id']}", "airline", c["airline"], {"left": c["amount"], "until": c["until"]}, r["price"]["currency"]); return s._is(r)
+    def _keep(s, who, a):
+        r = s._own(who, a)
+        if r["state"] != "ticketed" or not r["right"] or s.T._sent(r) is not None or any(r["changes"][n]["new"] is None for n in s.T._opens(r)): return no("not_now")
+        s.T.keep(r); return s._is(s.T._get(r["id"]))
     def _other(s, who, a):
-        r = s._own(who, a); x = s.T.choose(who, r["id"], a["id"], s.t)
+        r = s._own(who, a)
+        if r["state"] != "ticketed" or r.get("asked"): return no("gone")
+        x = s.T.choose(who, r["id"], a["id"], s.t)
         if not x["ok"]: return no("gone")
         s.ask("other", r["id"]); return s._is(s.T._get(r["id"]))
 
@@ -239,7 +244,7 @@ class FlightTrips:
         if any((h["who"], h["kind"]) == (w, kind) for h in had): return s._is(r)
         r["helps"] = had + [{"who": w, "kind": kind, "slice": i, "leg": j, "state": "sent", "airline": x["airline"]} for i, j, x in K.flights(r["offer"])]; s._put(r); s.ask("help", r["id"], who=w, kind=kind); return s._is(r)
     def _wait_for(s, r, x):
-        if r["state"] != "ticketed" or r.get("asked"): return no("not_now")
+        if r["state"] != "ticketed" or r.get("asked") or s.T._sent(r) is not None: return no("not_now")
         r["asked"] = x; s._put(r); s.ask(x["other"], r["id"]); return s._is(r)
     def _split(s, who, a):
         r = s._own(who, a); go = [s._who(r, x) for x in a["who"]]; why = F.may_split(r, go); return no(why) if why else s._wait_for(r, {"other": "split", "who": go})
@@ -304,7 +309,7 @@ class FlightTrips:
         return s._mine(who, a)
     def _mine(s, who, a):
         out = lambda k: k.partition("|")[2]
-        return {"ok": True, "trips": [s.card(r) for r in sorted(s.T.trips(who), key=lambda r: r["made"]) if not r["merchant"]], "groups": s._gs(who), "alerts": [{"id": out(k), "what": "", **x} for k, x in s.alerts.items() if k.startswith(f"{who}|")],
+        return {"ok": True, "trips": [s.card(r) for r in sorted(s.T.trips(who), key=lambda r: r["made"]) if not r["merchant"]], "groups": s._gs(who), "alerts": [{"id": out(k), "what": "", **{y: v for y, v in x.items() if y != "seen"}} for k, x in s.alerts.items() if k.startswith(f"{who}|")],
             "credits": [{"id": out(k), **c} for k, c in s._credits(who)], "saved": [{"id": out(k), **dict(zip(("given", "family", "born", "sex", "nat", "ff"), (s._read(r["ref"]) or "").split("|")))} for k, r in s.saved.items() if k.startswith(f"{who}|")]}
     def forget(s, who):
         """The account is closed: what was only kept for the next time goes. A trip that is still ahead stays with the airline."""
@@ -321,7 +326,8 @@ class FlightTrips:
         if not ref or ref in [x["ref"] for x in r["paid"]] or (l and l["ref"] == ref): return bool(ref)
         if l and l["state"] == "paying":
             if amount != l["ask"]: return False
-            r["later"] = {**l, "state": "sent", "ref": ref}; s._put(r); s.ask("later", trip); return True
+            still = r["state"] == "ticketed"                                                    # else the trip was cancelled meanwhile, and this payment goes back
+            r["later"] = {**l, "state": "sent" if still else "owed", "ref": ref}; s._put(r); s.ask(*(("later", trip) if still else ("later_back", trip))); return True
         if r.get("parts"):
             p = next((x for x in r["parts"] if x["who"] == who and not x["ref"]), None)
             if p is None or p["amount"] != amount: return False
@@ -353,9 +359,10 @@ class FlightTrips:
         if not l or l["state"] != "sent": return False
         if not ok:
             r["later"] = {**l, "state": "owed" if l["ask"] else "back"}; s._log(r, "change_refused"); s._put(r); s.T._tell(r, f"later_no:{s.t}", s.t)
-            if l["ask"]: s.ask("later_back", trip, amount=l["ask"])
+            if l["ask"]: s.ask("later_back", trip)
             return True
         if l["ask"]: s._in(r, l["ask"], l["ref"], "card")
+        if l["kind"] == "date": s.T.let_go(r)
         r = F.changed(r); r["pay"] = s.T._quoted(r, None); s._log(r, "new_date" if l["kind"] == "date" else "added"); s._put(r); s.T._tell(r, f"later:{s.t}", s.t); return True
     def later_back(s, trip, amount, now=None):
         s.t = int(now or s.t); r = s.T._get(trip); l = r.get("later")
@@ -376,7 +383,7 @@ class FlightTrips:
     def answered(s, trip, ok, now=None):
         """The airline's answer to the one thing that was asked of it: a name, a separate booking or checking in; else another flight."""
         s.t = int(now or s.t); r = s.T._get(trip); x = r.get("asked")
-        if not x: return s.T.seat_answer(trip, ok, s.t) if r["changes"] and r["changes"][-1]["answer"] == "sent" else None
+        if not x: return s.T.seat_answer(trip, ok, s.t) if s.T._sent(r) is not None else None
         r["asked"] = None
         if x["other"] == "name":
             keep, gone = (x["to"], x["who"]) if ok else (x["who"], x["to"])
