@@ -4,6 +4,7 @@ contract/vectors/query-screen.v1.json, from which ts/test/query_load.test.ts dra
     python3 tests/test_query_screen.py --write      writes them again after a change"""
 import json
 import os
+import re
 import sys
 import types
 import unittest
@@ -76,6 +77,11 @@ def cases():
 
 class Screen(unittest.TestCase):
     def setUp(self): self.c, self.q, self.client = cases()
+
+    def test_no_text_tells_a_rule_of_ours(self):
+        """The owner's hard rule of 30 December 2026, 09:29: who sees something, and how it is kept, counted or checked inside, is no text for a screen. Kept: qy_rv_club_sub, because a business must know what it shares before it joins the club."""
+        said = re.compile(r"(?i)nobody (else )?(sees|is followed)|only you see|is kept\b(?! by)|nothing is (sent|made up)|counted without|read on this device|shown from \d|once a week|\bstaff (draft|research|see)|manager approves|safe, where|never a guess|no single person")
+        with open(os.path.join(ROOT, "web", "query", "strings.en.json"), encoding="utf-8") as h: self.assertEqual([k for k, v in json.load(h).items() if said.search(v) and k != "qy_rv_club_sub"], [])
 
     def test_no_text_has_the_name_of_another(self):
         """A name given twice would show one text in the place of the other."""
