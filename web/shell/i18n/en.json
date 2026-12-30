@@ -486,6 +486,7 @@
   "emp_why_printer": "The printer is out of paper or low.",
   "emp_why_reapproval": "It needs approving again.",
   "emp_why_unsent": "Many records are still to be sent.",
+  "ex_empty": "There is nothing to press on this screen.",
   "ex_fill": "You can fill in or choose",
   "ex_more": "and {n} more",
   "ex_off": "Not available now: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Your business handle",
   "your_handle_partner": "Your partner handle",
   "your_handle_shop": "Your shop handle",
-  "your_handle_user": "Your username",
-  "ex_empty": "There is nothing to press on this screen."
+  "your_handle_user": "Your username"
  }
 }

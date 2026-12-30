@@ -57,6 +57,7 @@
   "nma_rewards": "Ba abokan ciniki masu aminci lada da maki, tayi da katunan kyauta.",
   "nma_rian": "AI ɗin da ke cikin LynkAssist, mai amsa buɗaɗɗun tambayoyi da duba lambobi.",
   "nma_safety": "Ba da rahoton matsalar tsaro kuma ka sami taimako da sauri.",
+  "nma_saver": "Ajiye ƙari da kowane tsari da ka ƙara.",
   "nma_school": "Gudanar da makaranta: azuzuwa, kuɗin makaranta, maki da iyaye.",
   "nma_sdk": "Kayan lambar shirye don gina manhajoji.",
   "nma_sentry": "Sami faɗakarwa game da sata, ɓarna da abubuwan da suka faru.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Katuna na kashe kuɗi, wanda abokin hulɗa mai lasisi ke bayarwa.",
   "nma_vote": "Gudanar da zaɓe masu tsaro ga kowace ƙungiya.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Menene {name}?",
-  "nma_saver": "Ajiye ƙari da kowane tsari da ka ƙara."
+  "nmi_what_q": "Menene {name}?"
  }
 }

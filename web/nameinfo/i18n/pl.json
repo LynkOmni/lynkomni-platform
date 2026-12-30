@@ -57,6 +57,7 @@
   "nma_rewards": "Nagradzaj wiernych klientów punktami, ofertami i kartami podarunkowymi.",
   "nma_rian": "AI wewnątrz LynkAssist, które odpowiada na otwarte pytania i sprawdza liczby.",
   "nma_safety": "Zgłoś problem z bezpieczeństwem i szybko uzyskaj pomoc.",
+  "nma_saver": "Oszczędzaj więcej z każdym dodanym planem.",
   "nma_school": "Prowadź szkołę: klasy, opłaty, oceny i rodzice.",
   "nma_sdk": "Gotowe zestawy kodu do tworzenia aplikacji.",
   "nma_sentry": "Otrzymuj alerty o kradzieży, ingerencji i zdarzeniach.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Karty do płacenia, wydawane przez licencjonowanego partnera.",
   "nma_vote": "Przeprowadzaj bezpieczne głosowania i wybory dla każdej grupy.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Czym jest {name}?",
-  "nma_saver": "Oszczędzaj więcej z każdym dodanym planem."
+  "nmi_what_q": "Czym jest {name}?"
  }
 }

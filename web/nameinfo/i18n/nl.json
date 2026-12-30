@@ -57,6 +57,7 @@
   "nma_rewards": "Beloon trouwe klanten met punten, aanbiedingen en cadeaukaarten.",
   "nma_rian": "De AI in LynkAssist die open vragen beantwoordt en cijfers controleert.",
   "nma_safety": "Meld een veiligheidsprobleem en krijg snel hulp.",
+  "nma_saver": "Bespaar meer met elk abonnement dat u toevoegt.",
   "nma_school": "Leid een school: klassen, schoolgeld, cijfers en ouders.",
   "nma_sdk": "Kant-en-klare codepakketten om apps te bouwen.",
   "nma_sentry": "Ontvang meldingen bij diefstal, sabotage en incidenten.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Kaarten om mee te betalen, uitgegeven door een erkende partner.",
   "nma_vote": "Organiseer veilige stemmingen en verkiezingen voor elke groep.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Wat is {name}?",
-  "nma_saver": "Bespaar meer met elk abonnement dat u toevoegt."
+  "nmi_what_q": "Wat is {name}?"
  }
 }

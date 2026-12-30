@@ -341,6 +341,7 @@
   "ws_ck_map": "Ou lanu o le faafanua, mamao ma le leo ua e filifilia",
   "ws_ck_map_areas": "O eria o le faafanua na e tusia, pe na e teuina mo le faaaogaina e aunoa ma le initaneti",
   "ws_ck_map_mine": "O au lava nofoaga ma lisi i le faafanua",
+  "ws_ck_map_wait": "Nofoaga ma eria na e suia i le faʻafanua, teuina i lenei masini seʻia maua e le ao",
   "ws_ck_menu_pins": "O mea na e faʻapipiʻi i lisi uumi",
   "ws_ck_menu_recent": "Pe faʻaali e lisi filifili le mea na e tatalaina talu ai nei",
   "ws_ck_menu_seen": "Pe na e tapunia le faʻasilasilaga e uiga i lisi mai le A i le Z ma ona togi",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Meafaigaluega e galue ma LynkOmni",
   "ws_wo_used": "Faʻaaogaina e",
   "ws_year": "{price} i le tausaga",
-  "ws_yearly": "Tausaga taʻitasi",
-  "ws_ck_map_wait": "Nofoaga ma eria na e suia i le faʻafanua, teuina i lenei masini seʻia maua e le ao"
+  "ws_yearly": "Tausaga taʻitasi"
  }
 }

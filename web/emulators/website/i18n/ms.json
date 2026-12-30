@@ -341,6 +341,7 @@
   "ws_ck_map": "Warna peta, jarak dan pilihan suara anda",
   "ws_ck_map_areas": "Kawasan peta yang anda lukis, atau simpan untuk kegunaan tanpa internet",
   "ws_ck_map_mine": "Tempat dan senarai anda sendiri pada peta",
+  "ws_ck_map_wait": "Tempat dan kawasan yang anda ubah pada peta, disimpan pada peranti ini sehingga awan menerimanya",
   "ws_ck_menu_pins": "Item yang anda semat dalam menu panjang",
   "ws_ck_menu_recent": "Sama ada menu menunjukkan yang baru anda buka",
   "ws_ck_menu_seen": "Sama ada anda telah menutup notis menu A hingga Z dan titiknya",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Perkakasan yang berfungsi dengan LynkOmni",
   "ws_wo_used": "Digunakan oleh",
   "ws_year": "{price} setahun",
-  "ws_yearly": "Tahunan",
-  "ws_ck_map_wait": "Tempat dan kawasan yang anda ubah pada peta, disimpan pada peranti ini sehingga awan menerimanya"
+  "ws_yearly": "Tahunan"
  }
 }

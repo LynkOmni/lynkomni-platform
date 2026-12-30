@@ -486,6 +486,7 @@
   "emp_why_printer": "Ẹ̀rọ ìtẹ̀wé kò ní bébà tàbí ó kù díẹ̀.",
   "emp_why_reapproval": "Ó nílò ìfọwọ́sí lẹ́ẹ̀kan sí i.",
   "emp_why_unsent": "Ọ̀pọ̀ àkọsílẹ̀ ṣì wà láti fi ránṣẹ́.",
+  "ex_empty": "Kò sí ohun tí ẹ máa tẹ̀ lórí ojú ìwòye yìí.",
   "ex_fill": "Ẹ lè kún tàbí yan",
   "ex_more": "àti {n} míràn",
   "ex_off": "Kò sí báyìí: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Orúkọ ìdánimọ̀ iṣẹ́ yín",
   "your_handle_partner": "Orúkọ ìdánimọ̀ alábàáṣiṣẹ́pọ̀ yín",
   "your_handle_shop": "Orúkọ ìdánimọ̀ ṣọ́ọ̀bù yín",
-  "your_handle_user": "Orúkọ olùmúlò yín",
-  "ex_empty": "Kò sí ohun tí ẹ máa tẹ̀ lórí ojú ìwòye yìí."
+  "your_handle_user": "Orúkọ olùmúlò yín"
  }
 }

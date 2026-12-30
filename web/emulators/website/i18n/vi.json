@@ -341,6 +341,7 @@
   "ws_ck_map": "Màu bản đồ, khoảng cách và lựa chọn giọng nói của bạn",
   "ws_ck_map_areas": "Các khu vực bản đồ bạn đã vẽ hoặc lưu để dùng khi không có internet",
   "ws_ck_map_mine": "Các nơi và danh sách của riêng bạn trên bản đồ",
+  "ws_ck_map_wait": "Các địa điểm và khu vực bạn đã đổi trên bản đồ, giữ trên thiết bị này đến khi đám mây nhận được",
   "ws_ck_menu_pins": "Những mục bạn đã ghim trong menu dài",
   "ws_ck_menu_recent": "Trình đơn có hiện những gì bạn vừa mở gần đây hay không",
   "ws_ck_menu_seen": "Bạn đã đóng thông báo menu A đến Z và các dấu chấm của nó chưa",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Thiết bị dùng được với LynkOmni",
   "ws_wo_used": "Được dùng bởi",
   "ws_year": "{price} mỗi năm",
-  "ws_yearly": "Hằng năm",
-  "ws_ck_map_wait": "Các địa điểm và khu vực bạn đã đổi trên bản đồ, giữ trên thiết bị này đến khi đám mây nhận được"
+  "ws_yearly": "Hằng năm"
  }
 }

@@ -341,6 +341,7 @@
   "ws_ck_map": "Rangi za ramani, umbali na chaguo lako la sauti",
   "ws_ck_map_areas": "Maeneo ya ramani uliyochora, au uliyohifadhi kwa matumizi bila intaneti",
   "ws_ck_map_mine": "Maeneo na orodha zako mwenyewe kwenye ramani",
+  "ws_ck_map_wait": "Mahali na maeneo uliyobadilisha kwenye ramani, yamehifadhiwa kwenye kifaa hiki hadi wingu liyapate",
   "ws_ck_menu_pins": "Vipengee ulivyobandika katika menyu ndefu",
   "ws_ck_menu_recent": "Kama menyu zinaonyesha ulichofungua hivi karibuni",
   "ws_ck_menu_seen": "Kama umefunga taarifa ya menyu za A hadi Z na nukta zake",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Vifaa vinavyofanya kazi na LynkOmni",
   "ws_wo_used": "Hutumiwa na",
   "ws_year": "{price} kwa mwaka",
-  "ws_yearly": "Kila mwaka",
-  "ws_ck_map_wait": "Mahali na maeneo uliyobadilisha kwenye ramani, yamehifadhiwa kwenye kifaa hiki hadi wingu liyapate"
+  "ws_yearly": "Kila mwaka"
  }
 }

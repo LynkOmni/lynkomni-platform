@@ -486,6 +486,7 @@
   "emp_why_printer": "A nyomtatóból kifogyott vagy kevés a papír.",
   "emp_why_reapproval": "Újra jóvá kell hagyni.",
   "emp_why_unsent": "Sok rekordot kell még elküldeni.",
+  "ex_empty": "Ezen a képernyőn nincs mit megnyomni.",
   "ex_fill": "Kitöltheti vagy kiválaszthatja",
   "ex_more": "és még {n}",
   "ex_off": "Most nem érhető el: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "A vállalkozása azonosítója",
   "your_handle_partner": "A partnerazonosítója",
   "your_handle_shop": "Az üzlete azonosítója",
-  "your_handle_user": "Felhasználóneve",
-  "ex_empty": "Ezen a képernyőn nincs mit megnyomni."
+  "your_handle_user": "Felhasználóneve"
  }
 }

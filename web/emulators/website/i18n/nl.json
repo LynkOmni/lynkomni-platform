@@ -341,6 +341,7 @@
   "ws_ck_map": "Uw kaartkleuren, afstanden en stemkeuze",
   "ws_ck_map_areas": "De kaartgebieden die u hebt getekend of bewaard voor gebruik zonder internet",
   "ws_ck_map_mine": "Uw eigen plaatsen en lijsten op de kaart",
+  "ws_ck_map_wait": "Plaatsen en gebieden die u op de kaart hebt gewijzigd, bewaard op dit apparaat tot de cloud ze heeft",
   "ws_ck_menu_pins": "Welke items u in lange menu’s hebt vastgezet",
   "ws_ck_menu_recent": "Of menu's tonen wat u onlangs hebt geopend",
   "ws_ck_menu_seen": "Of u de melding over menu’s van A tot Z en de stippen hebt gesloten",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Apparaten die met LynkOmni werken",
   "ws_wo_used": "Gebruikt door",
   "ws_year": "{price} per jaar",
-  "ws_yearly": "Jaarlijks",
-  "ws_ck_map_wait": "Plaatsen en gebieden die u op de kaart hebt gewijzigd, bewaard op dit apparaat tot de cloud ze heeft"
+  "ws_yearly": "Jaarlijks"
  }
 }

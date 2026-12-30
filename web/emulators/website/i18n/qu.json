@@ -341,6 +341,7 @@
   "ws_ck_map": "Mapaykipa llimp'inkuna, karu kaynin, akllasqayki kunkapas",
   "ws_ck_map_areas": "Mapapi siq'isqayki utaq mana internetwan llamk'anapaq waqaychasqayki k'itikuna",
   "ws_ck_map_mine": "Mapapi kikiykip kitiykikuna qillqaykikunapas",
+  "ws_ck_map_wait": "Mapapi tikrasqayki kitikuna suyukunapas, kay aparatopi waqaychasqa phuyu chaskinankama",
   "ws_ck_menu_pins": "Suni menukunapi takyachisqayki imakuna",
   "ws_ck_menu_recent": "Akllanakuna qayna kichasqaykita rikuchinqachus manachus",
   "ws_ck_menu_seen": "A nisqamanta Z nisqakama menukunamanta willakuyta chiqchinkunatapas wichqarqankichu",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "LynkOmni nisqawan llamk'aq herramientakuna",
   "ws_wo_used": "Kaykuna llamk'achin",
   "ws_year": "Watapi {price}",
-  "ws_yearly": "Watanpa",
-  "ws_ck_map_wait": "Mapapi tikrasqayki kitikuna suyukunapas, kay aparatopi waqaychasqa phuyu chaskinankama"
+  "ws_yearly": "Watanpa"
  }
 }

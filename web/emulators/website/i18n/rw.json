@@ -341,6 +341,7 @@
   "ws_ck_map": "Amabara y'ikarita, intera n'ijwi wahisemo",
   "ws_ck_map_areas": "Uduce two ku ikarita washushanyije, cyangwa wabitse two gukoresha nta interineti",
   "ws_ck_map_mine": "Ahantu hawe n'intonde zawe ku ikarita",
+  "ws_ck_map_wait": "Ahantu n’uturere wahinduye ku ikarita, bibitswe kuri iki gikoresho kugeza igicu kibyakiriye",
   "ws_ck_menu_pins": "Ibintu wafashe muri menu ndende",
   "ws_ck_menu_recent": "Niba ibikubiyemo byerekana ibyo uherutse gufungura",
   "ws_ck_menu_seen": "Niba warafunze itangazo rya menu kuva kuri A kugeza kuri Z n’udomo twaryo",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Ibikoresho bikorana na LynkOmni",
   "ws_wo_used": "Gikoreshwa na",
   "ws_year": "{price} ku mwaka",
-  "ws_yearly": "Buri mwaka",
-  "ws_ck_map_wait": "Ahantu n’uturere wahinduye ku ikarita, bibitswe kuri iki gikoresho kugeza igicu kibyakiriye"
+  "ws_yearly": "Buri mwaka"
  }
 }

@@ -486,6 +486,7 @@
   "emp_why_printer": "Máy in hết giấy hoặc sắp hết.",
   "emp_why_reapproval": "Cần được duyệt lại.",
   "emp_why_unsent": "Còn nhiều bản ghi chưa gửi.",
+  "ex_empty": "Không có gì để nhấn trên màn hình này.",
   "ex_fill": "Bạn có thể điền hoặc chọn",
   "ex_more": "và {n} mục nữa",
   "ex_off": "Hiện chưa dùng được: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Tên định danh doanh nghiệp của bạn",
   "your_handle_partner": "Tên định danh đối tác của bạn",
   "your_handle_shop": "Tên định danh cửa hàng của bạn",
-  "your_handle_user": "Tên người dùng của bạn",
-  "ex_empty": "Không có gì để nhấn trên màn hình này."
+  "your_handle_user": "Tên người dùng của bạn"
  }
 }

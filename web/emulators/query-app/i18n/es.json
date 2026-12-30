@@ -19,14 +19,14 @@
   "of_send_line_email": "{file} a {to}",
   "of_send_now": "Enviar ahora",
   "of_send_open": "Enviar",
-  "of_send_queued": "Listo para enviar. Sale en cuanto tengas conexión.",
+  "of_send_queued": "Listo para enviar. Sale en cuanto tenga conexión.",
   "of_send_sent": "Enviado. Aparece como aceptado cuando los servidores de LynkOmni lo reciben.",
   "of_send_to": "Enviar a",
   "of_send_way_chat": "En un chat con un cliente",
   "of_send_way_email": "Por correo",
-  "of_send_why_chat": "Elige el cliente.",
-  "of_send_why_email": "Escribe el correo completo, por ejemplo name@example.com.",
-  "of_send_why_file": "Elige un tipo de archivo.",
+  "of_send_why_chat": "Elija el cliente.",
+  "of_send_why_email": "Escriba el correo completo, por ejemplo name@example.com.",
+  "of_send_why_file": "Elija un tipo de archivo.",
   "title": "Investigación de palabras clave y posiciones"
  }
 }

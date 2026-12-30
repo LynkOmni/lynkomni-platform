@@ -486,6 +486,7 @@
   "emp_why_printer": "Ua uma pe toe itiiti pepa o le masini lolomi.",
   "emp_why_reapproval": "E manaomia ona toe faamaonia.",
   "emp_why_unsent": "E tele faamaumauga o loo totoe e lafo.",
+  "ex_empty": "E leai se mea e oomi i lenei lau.",
   "ex_fill": "E mafai ona e faatumu pe filifili",
   "ex_more": "ma le {n} isi",
   "ex_off": "E le avanoa nei: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Le faailoa o lau pisinisi",
   "your_handle_partner": "Lou faailoa paaga",
   "your_handle_shop": "Le faailoa o lau faleoloa",
-  "your_handle_user": "Lou igoa faʻaaoga",
-  "ex_empty": "E leai se mea e oomi i lenei lau."
+  "your_handle_user": "Lou igoa faʻaaoga"
  }
 }

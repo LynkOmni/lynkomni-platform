@@ -341,6 +341,7 @@
   "ws_ck_map": "Your map colours, distances and voice choice",
   "ws_ck_map_areas": "The map areas you drew, or saved for no internet",
   "ws_ck_map_mine": "Your own places and lists on the map",
+  "ws_ck_map_wait": "Places and areas you changed on the map, kept on this device until the cloud has them",
   "ws_ck_menu_pins": "Which items you pinned in long menus",
   "ws_ck_menu_recent": "Whether menus show what you opened recently",
   "ws_ck_menu_seen": "Whether you have closed the notice about menus in A to Z order and its dots",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Hardware that works with LynkOmni",
   "ws_wo_used": "Used by",
   "ws_year": "{price} a year",
-  "ws_yearly": "Yearly",
-  "ws_ck_map_wait": "Places and areas you changed on the map, kept on this device until the cloud has them"
+  "ws_yearly": "Yearly"
  }
 }

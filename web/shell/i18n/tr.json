@@ -486,6 +486,7 @@
   "emp_why_printer": "Yazıcıda kâğıt yok veya az.",
   "emp_why_reapproval": "Yeniden onaylanması gerekiyor.",
   "emp_why_unsent": "Gönderilecek çok kayıt var.",
+  "ex_empty": "Bu ekranda basılacak bir şey yok.",
   "ex_fill": "Doldurabilir veya seçebilirsiniz",
   "ex_more": "ve {n} tane daha",
   "ex_off": "Şu anda kullanılamıyor: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "İşletmenizin kullanıcı adı",
   "your_handle_partner": "Ortak kullanıcı adınız",
   "your_handle_shop": "Mağazanızın kullanıcı adı",
-  "your_handle_user": "Kullanıcı adınız",
-  "ex_empty": "Bu ekranda basılacak bir şey yok."
+  "your_handle_user": "Kullanıcı adınız"
  }
 }

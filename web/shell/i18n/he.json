@@ -486,6 +486,7 @@
   "emp_why_printer": "במדפסת אין נייר או שנשאר מעט.",
   "emp_why_reapproval": "צריך לאשר אותו מחדש.",
   "emp_why_unsent": "רשומות רבות עדיין לא נשלחו.",
+  "ex_empty": "אין על מה ללחוץ במסך הזה.",
   "ex_fill": "אפשר למלא או לבחור",
   "ex_more": "ועוד {n}",
   "ex_off": "לא זמין עכשיו: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "מזהה העסק שלך",
   "your_handle_partner": "מזהה השותף שלך",
   "your_handle_shop": "מזהה החנות שלך",
-  "your_handle_user": "שם המשתמש שלך",
-  "ex_empty": "אין על מה ללחוץ במסך הזה."
+  "your_handle_user": "שם המשתמש שלך"
  }
 }

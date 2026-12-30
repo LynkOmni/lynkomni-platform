@@ -57,6 +57,7 @@
   "nma_rewards": "Hemba abakiriya b'indahemuka amanota, poromosiyo n'amakarita y'impano.",
   "nma_rian": "AI iri muri LynkAssist isubiza ibibazo byisanzuye kandi igenzura imibare.",
   "nma_safety": "Menyesha ikibazo cy'umutekano kandi ubone ubufasha vuba.",
+  "nma_saver": "Zigama byinshi kuri buri gahunda wongeyeho.",
   "nma_school": "Cunga ishuri: amashuri, amafaranga y'ishuri, amanota n'ababyeyi.",
   "nma_sdk": "Ibikoresho bya kode biteguye byo gukora porogaramu.",
   "nma_sentry": "Bona imenyesha ry'ubujura, kwangiza n'ibibazo.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Amakarita yo gukoresha, atangwa n'umufatanyabikorwa ufite uruhushya.",
   "nma_vote": "Kora amatora atekanye ku itsinda iryo ari ryo ryose.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "{name} ni iki?",
-  "nma_saver": "Zigama byinshi kuri buri gahunda wongeyeho."
+  "nmi_what_q": "{name} ni iki?"
  }
 }

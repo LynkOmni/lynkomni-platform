@@ -341,6 +341,7 @@
   "ws_ck_map": "Culorile hărții, distanțele și alegerea vocii dvs.",
   "ws_ck_map_areas": "Zonele de pe hartă pe care le-ați desenat sau salvat pentru folosire fără internet",
   "ws_ck_map_mine": "Locurile și listele dvs. de pe hartă",
+  "ws_ck_map_wait": "Locuri și zone pe care le-ați schimbat pe hartă, păstrate pe acest dispozitiv până le primește cloudul",
   "ws_ck_menu_pins": "Elementele pe care le-ați fixat în meniurile lungi",
   "ws_ck_menu_recent": "Dacă meniurile arată ce ați deschis recent",
   "ws_ck_menu_seen": "Dacă ați închis anunțul despre meniurile de la A la Z și punctele lui",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Echipamente care funcționează cu LynkOmni",
   "ws_wo_used": "Folosit de",
   "ws_year": "{price} pe an",
-  "ws_yearly": "Anual",
-  "ws_ck_map_wait": "Locuri și zone pe care le-ați schimbat pe hartă, păstrate pe acest dispozitiv până le primește cloudul"
+  "ws_yearly": "Anual"
  }
 }

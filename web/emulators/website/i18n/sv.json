@@ -341,6 +341,7 @@
   "ws_ck_map": "Dina kartfärger, avstånd och röstval",
   "ws_ck_map_areas": "Kartområdena som du har ritat eller sparat för användning utan internet",
   "ws_ck_map_mine": "Dina egna platser och listor på kartan",
+  "ws_ck_map_wait": "Platser och områden du ändrat på kartan, sparade på den här enheten tills molnet har dem",
   "ws_ck_menu_pins": "Vilka objekt du har fäst i långa menyer",
   "ws_ck_menu_recent": "Om menyer visar vad du nyligen har öppnat",
   "ws_ck_menu_seen": "Om du har stängt meddelandet om menyer från A till Ö och dess prickar",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Utrustning som fungerar med LynkOmni",
   "ws_wo_used": "Används av",
   "ws_year": "{price} om året",
-  "ws_yearly": "Årsvis",
-  "ws_ck_map_wait": "Platser och områden du ändrat på kartan, sparade på den här enheten tills molnet har dem"
+  "ws_yearly": "Årsvis"
  }
 }

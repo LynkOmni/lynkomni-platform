@@ -486,6 +486,7 @@
   "emp_why_printer": "Imprimiqpaqa p'anqan tukukun utaq pisiñam.",
   "emp_why_reapproval": "Wakmanta arinikunanmi.",
   "emp_why_unsent": "Achka qillqakunaraqmi kachanapaq kachkan.",
+  "ex_empty": "Kay pantallapi manam ñit'inapaq kanchu.",
   "ex_fill": "Kayta hunt'ayta utaq akllayta atinki",
   "ex_more": "hinaspa {n} aswan",
   "ex_off": "Kunan mana kanchu: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Ruranaykipa riqsichiq sutin",
   "your_handle_partner": "Yanapakuq riqsichiq sutiyki",
   "your_handle_shop": "Tiendaykipa riqsichiq sutin",
-  "your_handle_user": "Usuario sutiyki",
-  "ex_empty": "Kay pantallapi manam ñit'inapaq kanchu."
+  "your_handle_user": "Usuario sutiyki"
  }
 }

@@ -341,6 +341,7 @@
   "ws_ck_map": "您的地图颜色、距离单位和语音选择",
   "ws_ck_map_areas": "您绘制的或为离线使用保存的地图区域",
   "ws_ck_map_mine": "您在地图上的地点和列表",
+  "ws_ck_map_wait": "您在地图上修改的地点和区域，在云端收到之前保存在此设备上",
   "ws_ck_menu_pins": "您在长菜单中固定的项目",
   "ws_ck_menu_recent": "菜单是否显示您最近打开的内容",
   "ws_ck_menu_seen": "您是否已关闭菜单按字母顺序排列的通知及其圆点",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "适用于 LynkOmni 的硬件",
   "ws_wo_used": "使用者",
   "ws_year": "每年 {price}",
-  "ws_yearly": "按年",
-  "ws_ck_map_wait": "您在地图上修改的地点和区域，在云端收到之前保存在此设备上"
+  "ws_yearly": "按年"
  }
 }

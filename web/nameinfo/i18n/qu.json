@@ -57,6 +57,7 @@
   "nma_rewards": "Hunt'aq rantiqkunata puntokunawan, ofertakunawan, regalo tarjetakunawanpas t'inkay.",
   "nma_rian": "LynkAssistpa ukhunpi AI, kichasqa tapuykunata kutichin, yupaykunatapas qhawan.",
   "nma_safety": "Amachaymanta sasachakuyta willay, usqhaytataq yanapayta tariy.",
+  "nma_saver": "Sapa plan yapasqaykiwan aswanta waqaychay.",
   "nma_school": "Yachay wasita kamachiy: aulakuna, qullqichaykuna, notakuna, tayta mamakunapas.",
   "nma_sdk": "Aplicacionkuna ruwanapaq listo codigo huñukuna.",
   "nma_sentry": "Suwakuymanta, llamiykachaymanta, imapas pasakusqanmantapas willapaykunata chaskiy.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Gastanapaq tarjetakuna, licenciayuq yanapaqpa qusqan.",
   "nma_vote": "Mayqin huñupaqpas amachasqa akllanakuykunata ruway.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "¿Imataq {name}?",
-  "nma_saver": "Sapa plan yapasqaykiwan aswanta waqaychay."
+  "nmi_what_q": "¿Imataq {name}?"
  }
 }

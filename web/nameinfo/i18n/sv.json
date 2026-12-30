@@ -57,6 +57,7 @@
   "nma_rewards": "Belöna trogna kunder med poäng, erbjudanden och presentkort.",
   "nma_rian": "AI:n i LynkAssist som svarar på öppna frågor och kontrollerar siffror.",
   "nma_safety": "Anmäl ett säkerhetsproblem och få hjälp snabbt.",
+  "nma_saver": "Spara mer för varje abonnemang du lägger till.",
   "nma_school": "Driv en skola: klasser, avgifter, betyg och föräldrar.",
   "nma_sdk": "Färdiga kodpaket för att bygga appar.",
   "nma_sentry": "Få larm om stöld, manipulering och incidenter.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Kort för utgifter, utfärdade av en licensierad partner.",
   "nma_vote": "Genomför säkra omröstningar och val för vilken grupp som helst.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Vad är {name}?",
-  "nma_saver": "Spara mer för varje abonnemang du lägger till."
+  "nmi_what_q": "Vad är {name}?"
  }
 }

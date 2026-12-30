@@ -341,6 +341,7 @@
   "ws_ck_map": "Vos couleurs de carte, vos distances et votre choix de voix",
   "ws_ck_map_areas": "Les zones de la carte que vous avez dessinées ou enregistrées pour l'usage sans Internet",
   "ws_ck_map_mine": "Vos propres lieux et listes sur la carte",
+  "ws_ck_map_wait": "Les lieux et zones que vous avez modifiés sur la carte, gardés sur cet appareil jusqu'à ce que le cloud les ait",
   "ws_ck_menu_pins": "Les éléments que vous avez épinglés dans les longs menus",
   "ws_ck_menu_recent": "Si les menus montrent ce que vous avez ouvert récemment",
   "ws_ck_menu_seen": "Si vous avez fermé l’avis sur les menus de A à Z et ses points",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Le matériel compatible avec LynkOmni",
   "ws_wo_used": "Utilisé par",
   "ws_year": "{price} par an",
-  "ws_yearly": "Annuel",
-  "ws_ck_map_wait": "Les lieux et zones que vous avez modifiés sur la carte, gardés sur cet appareil jusqu'à ce que le cloud les ait"
+  "ws_yearly": "Annuel"
  }
 }

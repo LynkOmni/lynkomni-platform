@@ -259,6 +259,7 @@
   "lb_subscribe": "Primiți articolele noi pe email",
   "lb_suggested": "Sugerat de LynkAssist",
   "lb_sv_all_saved": "Toate articolele de aici sunt deja salvate.",
+  "lb_sv_away": "Pune deoparte",
   "lb_sv_back": "Înapoi la articolele salvate",
   "lb_sv_count": "{n} din {most} salvate",
   "lb_sv_e_full": "Acest dispozitiv păstrează deja numărul maxim de articole salvate.",
@@ -271,7 +272,9 @@
   "lb_sv_facts_as_saved": "Prețurile și cifrele sunt cele din {date}.",
   "lb_sv_from_blog": "Din LynkBlog",
   "lb_sv_gone": "Acest articol nu mai este pe LynkBlog. Copia salvată de dumneavoastră rămâne până o eliminați.",
+  "lb_sv_home": "Arată articolele noi pe pagina mea de Acasă",
   "lb_sv_moved": "Acest articol a fost mutat. Când sunteți online, îl găsiți la {address}.",
+  "lb_sv_new": "Nou pe LynkBlog",
   "lb_sv_note_gone": "Nu mai este publicat",
   "lb_sv_note_moved": "Mutat",
   "lb_sv_note_updated": "Corectat",
@@ -316,9 +319,6 @@
   "lb_use": "Folosiți asta",
   "lb_waiting_for": "Așteaptă {part}",
   "lb_when": "Publicați pe",
-  "lb_yes": "Da",
-  "lb_sv_away": "Pune deoparte",
-  "lb_sv_home": "Arată articolele noi pe pagina mea de Acasă",
-  "lb_sv_new": "Nou pe LynkBlog"
+  "lb_yes": "Da"
  }
 }

@@ -341,6 +341,7 @@
   "ws_ck_map": "Imibala yemephu yakho, amabanga nokukhetha izwi",
   "ws_ck_map_areas": "Izindawo zemephu ozidwebile, noma ozigcinele ukusebenzisa ngaphandle kwe-inthanethi",
   "ws_ck_map_mine": "Izindawo nezinhlu zakho kumephu",
+  "ws_ck_map_wait": "Izindawo nezifunda ozishintshile emephini, zigcinwe kule divayisi kuze ifu lizithole",
   "ws_ck_menu_pins": "Izinto oziphinile kumamenyu amade",
   "ws_ck_menu_recent": "Ukuthi amamenyu abonisa yini okuvule kamuva nje",
   "ws_ck_menu_seen": "Ukuthi usuvalile yini isaziso samamenyu we-A kuya ku-Z namachashazi aso",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Izinto zokusebenza ezisebenza ne-LynkOmni",
   "ws_wo_used": "Kusetshenziswa yi",
   "ws_year": "{price} ngonyaka",
-  "ws_yearly": "Ngonyaka",
-  "ws_ck_map_wait": "Izindawo nezifunda ozishintshile emephini, zigcinwe kule divayisi kuze ifu lizithole"
+  "ws_yearly": "Ngonyaka"
  }
 }

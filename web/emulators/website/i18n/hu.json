@@ -341,6 +341,7 @@
   "ws_ck_map": "Az Ön térképszínei, távolságai és hangválasztása",
   "ws_ck_map_areas": "A térképen megrajzolt vagy internet nélküli használatra mentett területek",
   "ws_ck_map_mine": "Saját helyei és listái a térképen",
+  "ws_ck_map_wait": "A térképen módosított helyei és területei, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket",
   "ws_ck_menu_pins": "Mely elemeket tűzte ki a hosszú menükben",
   "ws_ck_menu_recent": "Mutassák-e a menük, mit nyitott meg nemrég",
   "ws_ck_menu_seen": "Bezárta-e az A-tól Z-ig rendezett menükről szóló értesítést és a pontokat",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "A LynkOmni rendszerrel működő eszközök",
   "ws_wo_used": "Ki használja",
   "ws_year": "{price} évente",
-  "ws_yearly": "Éves",
-  "ws_ck_map_wait": "A térképen módosított helyei és területei, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket"
+  "ws_yearly": "Éves"
  }
 }

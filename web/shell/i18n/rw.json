@@ -486,6 +486,7 @@
   "emp_why_printer": "Printa nta mpapuro ifite cyangwa ni nke.",
   "emp_why_reapproval": "Gikeneye kwemezwa bundi bushya.",
   "emp_why_unsent": "Inyandiko nyinshi ntiziroherezwa.",
+  "ex_empty": "Nta cyo gukanda kuri iyi ecran.",
   "ex_fill": "Ushobora kuzuza cyangwa guhitamo",
   "ex_more": "n’ibindi {n}",
   "ex_off": "Ntibiboneka ubu: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Irangamuntu y'ubucuruzi bwawe",
   "your_handle_partner": "Irangamuntu yawe y'umufatanyabikorwa",
   "your_handle_shop": "Irangamuntu y'iduka ryawe",
-  "your_handle_user": "Izina ukoresha",
-  "ex_empty": "Nta cyo gukanda kuri iyi ecran."
+  "your_handle_user": "Izina ukoresha"
  }
 }

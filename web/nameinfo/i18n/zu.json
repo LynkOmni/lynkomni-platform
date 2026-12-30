@@ -57,6 +57,7 @@
   "nma_rewards": "Klomelisa amakhasimende athembekile ngamaphuzu, iminikelo namakhadi esipho.",
   "nma_rian": "I-AI engaphakathi kwe-LynkAssist ephendula imibuzo evulekile futhi ihlole izinombolo.",
   "nma_safety": "Bika inkinga yokuphepha futhi uthole usizo ngokushesha.",
+  "nma_saver": "Onga okwengeziwe ngohlelo ngalunye olwengezayo.",
   "nma_school": "Phatha isikole: amakilasi, izimali zesikole, amamaki nabazali.",
   "nma_sdk": "Amaphakethe ekhodi alungele ukwakha izinhlelo zokusebenza.",
   "nma_sentry": "Thola izexwayiso mayelana nokwebiwa, ukuphazamiseka nezehlakalo.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Amakhadi okusebenzisa imali, akhishwa ngumlingani onelayisensi.",
   "nma_vote": "Yenza ukuvota nokhetho oluphephile kunoma yiliphi iqembu.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Yini i-{name}?",
-  "nma_saver": "Onga okwengeziwe ngohlelo ngalunye olwengezayo."
+  "nmi_what_q": "Yini i-{name}?"
  }
 }

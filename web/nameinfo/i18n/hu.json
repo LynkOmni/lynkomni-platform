@@ -57,6 +57,7 @@
   "nma_rewards": "Jutalmazza a hűséges ügyfeleket pontokkal, ajánlatokkal és ajándékkártyákkal.",
   "nma_rian": "A LynkAssist belsejében működő AI, amely nyílt kérdésekre válaszol, és ellenőrzi a számokat.",
   "nma_safety": "Jelentsen egy biztonsági problémát, és kapjon gyorsan segítséget.",
+  "nma_saver": "Minden hozzáadott csomaggal többet takarít meg.",
   "nma_school": "Iskola vezetése: osztályok, díjak, jegyek és szülők.",
   "nma_sdk": "Kész kódcsomagok alkalmazások készítéséhez.",
   "nma_sentry": "Kapjon riasztást lopásról, manipulálásról és eseményekről.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Költésre szolgáló kártyák, amelyeket egy engedélyes partner bocsát ki.",
   "nma_vote": "Biztonságos szavazások és választások bármilyen csoportnak.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Mi az a {name}?",
-  "nma_saver": "Minden hozzáadott csomaggal többet takarít meg."
+  "nmi_what_q": "Mi az a {name}?"
  }
 }

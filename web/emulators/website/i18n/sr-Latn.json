@@ -341,6 +341,7 @@
   "ws_ck_map": "Vaše boje mape, udaljenosti i izbor glasa",
   "ws_ck_map_areas": "Područja na mapi koja ste nacrtali ili sačuvali za rad bez interneta",
   "ws_ck_map_mine": "Vaša mesta i liste na mapi",
+  "ws_ck_map_wait": "Mesta i područja koja ste promenili na mapi, čuvana na ovom uređaju dok ih oblak ne primi",
   "ws_ck_menu_pins": "Koje ste stavke zakačili u dugim menijima",
   "ws_ck_menu_recent": "Da li meniji prikazuju šta ste nedavno otvarali",
   "ws_ck_menu_seen": "Da li ste zatvorili obaveštenje o menijima po azbučnom redu i njegove tačke",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Oprema koja radi sa LynkOmni",
   "ws_wo_used": "Koristi ga",
   "ws_year": "{price} godišnje",
-  "ws_yearly": "Godišnje",
-  "ws_ck_map_wait": "Mesta i područja koja ste promenili na mapi, čuvana na ovom uređaju dok ih oblak ne primi"
+  "ws_yearly": "Godišnje"
  }
 }

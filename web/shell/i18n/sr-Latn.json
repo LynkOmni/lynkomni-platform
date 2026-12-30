@@ -486,6 +486,7 @@
   "emp_why_printer": "Štampaču je nestalo papira ili ga je malo.",
   "emp_why_reapproval": "Treba ga ponovo odobriti.",
   "emp_why_unsent": "Još mnogo zapisa treba poslati.",
+  "ex_empty": "Na ovom ekranu nema šta da se pritisne.",
   "ex_fill": "Možete da popunite ili izaberete",
   "ex_more": "i još {n}",
   "ex_off": "Trenutno nije dostupno: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Identifikator vaše firme",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše prodavnice",
-  "your_handle_user": "Vaše korisničko ime",
-  "ex_empty": "Na ovom ekranu nema šta da se pritisne."
+  "your_handle_user": "Vaše korisničko ime"
  }
 }

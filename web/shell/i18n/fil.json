@@ -486,6 +486,7 @@
   "emp_why_printer": "Ubos na o paubos na ang papel ng printer.",
   "emp_why_reapproval": "Kailangan itong aprubahan ulit.",
   "emp_why_unsent": "Marami pang record na ipapadala.",
+  "ex_empty": "Walang mapipindot sa screen na ito.",
   "ex_fill": "Maaari mong punan o piliin",
   "ex_more": "at {n} pa",
   "ex_off": "Hindi available ngayon: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo",
-  "ex_empty": "Walang mapipindot sa screen na ito."
+  "your_handle_user": "Ang username mo"
  }
 }

@@ -486,6 +486,7 @@
   "emp_why_printer": "프린터 용지가 없거나 얼마 남지 않았습니다.",
   "emp_why_reapproval": "다시 승인해야 합니다.",
   "emp_why_unsent": "보낼 기록이 많이 남아 있습니다.",
+  "ex_empty": "이 화면에는 누를 것이 없습니다.",
   "ex_fill": "입력하거나 고를 수 있는 것",
   "ex_more": "외 {n}개",
   "ex_off": "지금은 쓸 수 없음: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "내 비즈니스 핸들",
   "your_handle_partner": "내 파트너 핸들",
   "your_handle_shop": "내 가게 핸들",
-  "your_handle_user": "내 사용자 이름",
-  "ex_empty": "이 화면에는 누를 것이 없습니다."
+  "your_handle_user": "내 사용자 이름"
  }
 }

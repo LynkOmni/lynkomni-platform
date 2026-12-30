@@ -486,6 +486,7 @@
   "emp_why_printer": "Firintar ba ta da takarda ko ta yi kaɗan.",
   "emp_why_reapproval": "Tana buƙatar sake amincewa.",
   "emp_why_unsent": "Bayanai da yawa ba a aika su ba tukuna.",
+  "ex_empty": "Babu abin dannawa a wannan allon.",
   "ex_fill": "Za ka iya cikawa ko zaɓa",
   "ex_more": "da ƙarin {n}",
   "ex_off": "Babu shi yanzu: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Sunan kasuwancinka",
   "your_handle_partner": "Sunanka na abokin hulɗa",
   "your_handle_shop": "Sunan shagonka",
-  "your_handle_user": "Sunan mai amfani naka",
-  "ex_empty": "Babu abin dannawa a wannan allon."
+  "your_handle_user": "Sunan mai amfani naka"
  }
 }

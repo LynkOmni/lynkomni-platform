@@ -341,6 +341,7 @@
   "ws_ck_map": "Sus colores del mapa, distancias y elección de voz",
   "ws_ck_map_areas": "Las zonas del mapa que dibujó o guardó para usar sin internet",
   "ws_ck_map_mine": "Sus propios lugares y listas en el mapa",
+  "ws_ck_map_wait": "Lugares y zonas que ha cambiado en el mapa, guardados en este dispositivo hasta que la nube los tenga",
   "ws_ck_menu_pins": "Los elementos que fijó en los menús largos",
   "ws_ck_menu_recent": "Si los menús muestran lo que abrió hace poco",
   "ws_ck_menu_seen": "Si cerró el aviso de los menús en orden alfabético y sus puntos",
@@ -666,7 +667,7 @@
   "ws_mk_law": "Los artículos con límite de edad, los medicamentos y la comida caliente siguen las normas de cada país.",
   "ws_mk_lead": "Encuentre tiendas, vendedores y proveedores, y compre a todos en un solo lugar.",
   "ws_mk_sell": "Venda en el mercado",
-  "ws_mk_sell_text": "Abra un Storefront y sus ofertas aparecen aquí.",
+  "ws_mk_sell_text": "Abra un escaparate y sus ofertas aparecen aquí.",
   "ws_month": "{price} al mes",
   "ws_monthly": "Mensual",
   "ws_months_free": "{n} meses gratis",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Equipos que funcionan con LynkOmni",
   "ws_wo_used": "Lo usan",
   "ws_year": "{price} al año",
-  "ws_yearly": "Anual",
-  "ws_ck_map_wait": "Lugares y zonas que ha cambiado en el mapa, guardados en este dispositivo hasta que la nube los tenga"
+  "ws_yearly": "Anual"
  }
 }

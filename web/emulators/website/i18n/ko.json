@@ -341,6 +341,7 @@
   "ws_ck_map": "지도 색상, 거리 단위, 음성 선택",
   "ws_ck_map_areas": "직접 그렸거나 인터넷 없이 쓰려고 저장한 지도 구역",
   "ws_ck_map_mine": "지도에 있는 나의 장소와 목록",
+  "ws_ck_map_wait": "지도에서 바꾼 장소와 구역, 클라우드가 받을 때까지 이 기기에 보관",
   "ws_ck_menu_pins": "긴 메뉴에서 고정한 항목",
   "ws_ck_menu_recent": "최근에 연 항목을 메뉴에 표시할지 여부",
   "ws_ck_menu_seen": "가나다순 메뉴 안내와 점을 닫았는지 여부",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "LynkOmni와 함께 작동하는 기기",
   "ws_wo_used": "사용하는 곳",
   "ws_year": "연 {price}",
-  "ws_yearly": "연간",
-  "ws_ck_map_wait": "지도에서 바꾼 장소와 구역, 클라우드가 받을 때까지 이 기기에 보관"
+  "ws_yearly": "연간"
  }
 }

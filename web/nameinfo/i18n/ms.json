@@ -57,6 +57,7 @@
   "nma_rewards": "Ganjari pelanggan setia dengan mata ganjaran, tawaran dan kad hadiah.",
   "nma_rian": "AI di dalam LynkAssist yang menjawab soalan terbuka dan menyemak angka.",
   "nma_safety": "Laporkan masalah keselamatan dan dapatkan bantuan dengan cepat.",
+  "nma_saver": "Jimat lebih banyak dengan setiap pelan yang anda tambah.",
   "nma_school": "Urus sekolah: kelas, yuran, markah dan ibu bapa.",
   "nma_sdk": "Kit kod sedia guna untuk membina aplikasi.",
   "nma_sentry": "Terima amaran tentang kecurian, gangguan dan insiden.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Kad untuk berbelanja, dikeluarkan oleh rakan kongsi berlesen.",
   "nma_vote": "Jalankan undian dan pilihan raya yang selamat untuk sebarang kumpulan.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Apakah {name}?",
-  "nma_saver": "Jimat lebih banyak dengan setiap pelan yang anda tambah."
+  "nmi_what_q": "Apakah {name}?"
  }
 }

@@ -57,6 +57,7 @@
   "nma_rewards": "Nagradite vjerne kupce bodovima, ponudama i poklon karticama.",
   "nma_rian": "AI unutar LynkAssist koji odgovara na otvorena pitanja i provjerava brojke.",
   "nma_safety": "Prijavite sigurnosni problem i brzo dobijte pomoć.",
+  "nma_saver": "Uštedite više sa svakim dodanim planom.",
   "nma_school": "Vodite školu: razrede, naknade, ocjene i roditelje.",
   "nma_sdk": "Gotovi kompleti koda za izradu aplikacija.",
   "nma_sentry": "Primajte upozorenja o krađi, neovlaštenom diranju i incidentima.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Kartice za potrošnju koje izdaje licencirani partner.",
   "nma_vote": "Provodite sigurna glasanja i izbore za bilo koju skupinu.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Što je {name}?",
-  "nma_saver": "Uštedite više sa svakim dodanim planom."
+  "nmi_what_q": "Što je {name}?"
  }
 }

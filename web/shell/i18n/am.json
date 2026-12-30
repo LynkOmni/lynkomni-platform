@@ -486,6 +486,7 @@
   "emp_why_printer": "አታሚው ወረቀት የለውም ወይም ጥቂት ቀርቷል።",
   "emp_why_reapproval": "እንደገና መጽደቅ አለበት።",
   "emp_why_unsent": "ብዙ መዝገቦች ገና አልተላኩም።",
+  "ex_empty": "በዚህ ማያ ገጽ ላይ የሚጫን ነገር የለም።",
   "ex_fill": "መሙላት ወይም መምረጥ የሚችሉት",
   "ex_more": "እና ሌሎች {n}",
   "ex_off": "አሁን አይገኝም፦ {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "የንግድዎ መለያ ስም",
   "your_handle_partner": "የአጋርነት መለያ ስምዎ",
   "your_handle_shop": "የሱቅዎ መለያ ስም",
-  "your_handle_user": "የእርስዎ የተጠቃሚ ስም",
-  "ex_empty": "በዚህ ማያ ገጽ ላይ የሚጫን ነገር የለም።"
+  "your_handle_user": "የእርስዎ የተጠቃሚ ስም"
  }
 }

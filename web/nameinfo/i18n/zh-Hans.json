@@ -57,6 +57,7 @@
   "nma_rewards": "用积分、优惠和礼品卡回馈老顾客。",
   "nma_rian": "LynkAssist 内部的 AI，回答开放问题并核对数字。",
   "nma_safety": "报告安全问题，快速获得帮助。",
+  "nma_saver": "每加一个套餐，就省得更多。",
   "nma_school": "管理学校：班级、学费、成绩和家长。",
   "nma_sdk": "用于开发应用的现成代码包。",
   "nma_sentry": "接收盗窃、篡改和事件提醒。",
@@ -70,7 +71,6 @@
   "nma_vcard": "由持牌合作伙伴发行的消费卡。",
   "nma_vote": "为任何团体举行安全的投票和选举。",
   "nmi_what_a": "{name}（{plain}）：{about}",
-  "nmi_what_q": "{name}是什么？",
-  "nma_saver": "每加一个套餐，就省得更多。"
+  "nmi_what_q": "{name}是什么？"
  }
 }

@@ -57,6 +57,7 @@
   "nma_rewards": "San ẹ̀san fún àwọn oníbàárà olóòótọ́ pẹ̀lú àmì, ìpèsè àti káàdì ẹ̀bùn.",
   "nma_rian": "AI inú LynkAssist tó ń dáhùn ìbéèrè ṣíṣí, tó sì ń ṣàyẹ̀wò iye.",
   "nma_safety": "Ẹ jábọ̀ ìṣòro ààbò kí ẹ sì gba ìrànlọ́wọ́ kíákíá.",
+  "nma_saver": "Fi púpọ̀ sí i pamọ́ pẹ̀lú ètò kọ̀ọ̀kan tí o bá fi kún un.",
   "nma_school": "Ẹ ṣàkóso ilé ìwé: kíláàsì, owó ilé ìwé, máàkì àti àwọn òbí.",
   "nma_sdk": "Àwọn ohun èlò kóòdù tó ti ṣetán fún kíkọ́ áàpù.",
   "nma_sentry": "Ẹ gba ìkìlọ̀ nípa olè, ìdàrúdàpọ̀ àti ìṣẹ̀lẹ̀.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Káàdì fún ìnáwó, tí alábàáṣiṣẹ́pọ̀ tó ní ìwé àṣẹ ń pèsè.",
   "nma_vote": "Ẹ ṣe ìdìbò àti ìbò tó ní ààbò fún ẹgbẹ́ èyíkéyìí.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Kí ni {name}?",
-  "nma_saver": "Fi púpọ̀ sí i pamọ́ pẹ̀lú ètò kọ̀ọ̀kan tí o bá fi kún un."
+  "nmi_what_q": "Kí ni {name}?"
  }
 }

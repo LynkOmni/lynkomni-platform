@@ -341,6 +341,7 @@
   "ws_ck_map": "Harita renkleriniz, mesafeleriniz ve ses seçiminiz",
   "ws_ck_map_areas": "Çizdiğiniz veya internetsiz kullanım için kaydettiğiniz harita bölgeleri",
   "ws_ck_map_mine": "Haritadaki kendi yerleriniz ve listeleriniz",
+  "ws_ck_map_wait": "Haritada değiştirdiğiniz yerler ve bölgeler, bulut alana kadar bu cihazda saklanır",
   "ws_ck_menu_pins": "Uzun menülerde sabitlediğiniz öğeler",
   "ws_ck_menu_recent": "Menülerin son açtıklarınızı gösterip göstermeyeceği",
   "ws_ck_menu_seen": "A’dan Z’ye menüler bildirimini ve noktalarını kapatıp kapatmadığınız",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "LynkOmni ile çalışan donanım",
   "ws_wo_used": "Kullanan ürünler",
   "ws_year": "Yılda {price}",
-  "ws_yearly": "Yıllık",
-  "ws_ck_map_wait": "Haritada değiştirdiğiniz yerler ve bölgeler, bulut alana kadar bu cihazda saklanır"
+  "ws_yearly": "Yıllık"
  }
 }

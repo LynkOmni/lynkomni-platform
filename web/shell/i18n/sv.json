@@ -486,6 +486,7 @@
   "emp_why_printer": "Skrivaren har slut på papper eller lite kvar.",
   "emp_why_reapproval": "Den behöver godkännas igen.",
   "emp_why_unsent": "Många poster återstår att skicka.",
+  "ex_empty": "Det finns inget att trycka på här.",
   "ex_fill": "Du kan fylla i eller välja",
   "ex_more": "och {n} till",
   "ex_off": "Inte tillgängligt nu: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Ditt företags identifierare",
   "your_handle_partner": "Din partneridentifierare",
   "your_handle_shop": "Din butiks identifierare",
-  "your_handle_user": "Ditt användarnamn",
-  "ex_empty": "Det finns inget att trycka på här."
+  "your_handle_user": "Ditt användarnamn"
  }
 }

@@ -486,6 +486,7 @@
   "emp_why_printer": "W drukarce brakuje papieru lub jest go mało.",
   "emp_why_reapproval": "Wymaga ponownego zatwierdzenia.",
   "emp_why_unsent": "Wiele wpisów czeka na wysłanie.",
+  "ex_empty": "Na tym ekranie nie ma nic do naciśnięcia.",
   "ex_fill": "Możesz wypełnić lub wybrać",
   "ex_more": "i jeszcze {n}",
   "ex_off": "Teraz niedostępne: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Nazwa Twojej firmy",
   "your_handle_partner": "Twoja nazwa partnera",
   "your_handle_shop": "Nazwa Twojego sklepu",
-  "your_handle_user": "Twoja nazwa użytkownika",
-  "ex_empty": "Na tym ekranie nie ma nic do naciśnięcia."
+  "your_handle_user": "Twoja nazwa użytkownika"
  }
 }

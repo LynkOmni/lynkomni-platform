@@ -57,6 +57,7 @@
   "nma_rewards": "Wazawadie wateja waaminifu kwa pointi, ofa na kadi za zawadi.",
   "nma_rian": "AI iliyo ndani ya LynkAssist inayojibu maswali ya wazi na kukagua takwimu.",
   "nma_safety": "Ripoti tatizo la usalama na upate msaada haraka.",
+  "nma_saver": "Okoa zaidi kwa kila mpango unaoongeza.",
   "nma_school": "Endesha shule: madarasa, ada, alama na wazazi.",
   "nma_sdk": "Vifurushi vya msimbo tayari kwa kutengeneza programu.",
   "nma_sentry": "Pata arifa za wizi, uchezewaji na matukio.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Kadi za matumizi, zinazotolewa na mshirika mwenye leseni.",
   "nma_vote": "Endesha kura na chaguzi salama kwa kundi lolote.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "{name} ni nini?",
-  "nma_saver": "Okoa zaidi kwa kila mpango unaoongeza."
+  "nmi_what_q": "{name} ni nini?"
  }
 }

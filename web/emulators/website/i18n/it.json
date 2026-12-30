@@ -341,6 +341,7 @@
   "ws_ck_map": "I suoi colori della mappa, le distanze e la scelta della voce",
   "ws_ck_map_areas": "Le zone della mappa che ha disegnato o salvato per l'uso senza internet",
   "ws_ck_map_mine": "I suoi luoghi ed elenchi sulla mappa",
+  "ws_ck_map_wait": "Luoghi e zone che ha cambiato sulla mappa, conservati su questo dispositivo finché il cloud li riceve",
   "ws_ck_menu_pins": "Gli elementi che ha fissato nei menu lunghi",
   "ws_ck_menu_recent": "Se i menu mostrano ciò che ha aperto di recente",
   "ws_ck_menu_seen": "Se ha chiuso l’avviso sui menu dalla A alla Z e i suoi punti",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Apparecchi che funzionano con LynkOmni",
   "ws_wo_used": "Usato da",
   "ws_year": "{price} all'anno",
-  "ws_yearly": "Annuale",
-  "ws_ck_map_wait": "Luoghi e zone che ha cambiato sulla mappa, conservati su questo dispositivo finché il cloud li riceve"
+  "ws_yearly": "Annuale"
  }
 }

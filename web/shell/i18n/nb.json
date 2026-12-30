@@ -486,6 +486,7 @@
   "emp_why_printer": "Skriveren er tom for papir eller har lite igjen.",
   "emp_why_reapproval": "Den må godkjennes igjen.",
   "emp_why_unsent": "Mange poster gjenstår å sende.",
+  "ex_empty": "Det er ingenting å trykke på her.",
   "ex_fill": "Du kan fylle ut eller velge",
   "ex_more": "og {n} til",
   "ex_off": "Ikke tilgjengelig nå: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Bedriftens identifikator",
   "your_handle_partner": "Partnerens identifikator",
   "your_handle_shop": "Butikkens identifikator",
-  "your_handle_user": "Brukernavnet ditt",
-  "ex_empty": "Det er ingenting å trykke på her."
+  "your_handle_user": "Brukernavnet ditt"
  }
 }

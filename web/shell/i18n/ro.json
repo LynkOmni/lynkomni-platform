@@ -486,6 +486,7 @@
   "emp_why_printer": "Imprimanta nu mai are hârtie sau are puțină.",
   "emp_why_reapproval": "Trebuie aprobat din nou.",
   "emp_why_unsent": "Multe înregistrări mai trebuie trimise.",
+  "ex_empty": "Nu este nimic de apăsat pe acest ecran.",
   "ex_fill": "Puteți completa sau alegeți",
   "ex_more": "și încă {n}",
   "ex_off": "Indisponibil acum: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele dvs. de utilizator",
-  "ex_empty": "Nu este nimic de apăsat pe acest ecran."
+  "your_handle_user": "Numele dvs. de utilizator"
  }
 }

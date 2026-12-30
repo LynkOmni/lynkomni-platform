@@ -486,6 +486,7 @@
   "emp_why_printer": "Kertas printer habis atau tinggal sedikit.",
   "emp_why_reapproval": "Perlu disetujui lagi.",
   "emp_why_unsent": "Banyak catatan belum terkirim.",
+  "ex_empty": "Tidak ada yang bisa ditekan di layar ini.",
   "ex_fill": "Anda dapat mengisi atau memilih",
   "ex_more": "dan {n} lainnya",
   "ex_off": "Tidak tersedia sekarang: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Handle bisnis Anda",
   "your_handle_partner": "Handle mitra Anda",
   "your_handle_shop": "Handle toko Anda",
-  "your_handle_user": "Nama pengguna Anda",
-  "ex_empty": "Tidak ada yang bisa ditekan di layar ini."
+  "your_handle_user": "Nama pengguna Anda"
  }
 }

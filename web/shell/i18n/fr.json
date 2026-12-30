@@ -486,6 +486,7 @@
   "emp_why_printer": "L'imprimante n'a plus de papier ou presque plus.",
   "emp_why_reapproval": "Il doit être approuvé à nouveau.",
   "emp_why_unsent": "Beaucoup d'enregistrements restent à envoyer.",
+  "ex_empty": "Il n’y a rien à activer sur cet écran.",
   "ex_fill": "Vous pouvez remplir ou choisir",
   "ex_more": "et {n} de plus",
   "ex_off": "Indisponible pour le moment : {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "L'identifiant de votre entreprise",
   "your_handle_partner": "Votre identifiant de partenaire",
   "your_handle_shop": "L'identifiant de votre boutique",
-  "your_handle_user": "Votre nom d'utilisateur",
-  "ex_empty": "Il n’y a rien à activer sur cet écran."
+  "your_handle_user": "Votre nom d'utilisateur"
  }
 }

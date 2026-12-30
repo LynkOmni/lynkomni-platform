@@ -486,6 +486,7 @@
   "emp_why_printer": "Kertas pencetak habis atau tinggal sedikit.",
   "emp_why_reapproval": "Perlu diluluskan semula.",
   "emp_why_unsent": "Banyak rekod belum dihantar.",
+  "ex_empty": "Tiada apa untuk ditekan pada skrin ini.",
   "ex_fill": "Anda boleh mengisi atau memilih",
   "ex_more": "dan {n} lagi",
   "ex_off": "Tidak tersedia sekarang: {why}",
@@ -1595,7 +1596,6 @@
   "your_handle_business": "Pengendali perniagaan anda",
   "your_handle_partner": "Pengendali rakan kongsi anda",
   "your_handle_shop": "Pengendali kedai anda",
-  "your_handle_user": "Nama pengguna anda",
-  "ex_empty": "Tiada apa untuk ditekan pada skrin ini."
+  "your_handle_user": "Nama pengguna anda"
  }
 }

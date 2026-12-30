@@ -57,6 +57,7 @@
   "nma_rewards": "Gantimpalaan ang tapat na customer ng puntos, alok at gift card.",
   "nma_rian": "Ang AI sa loob ng LynkAssist na sumasagot sa mga bukas na tanong at sumusuri ng mga numero.",
   "nma_safety": "Mag-ulat ng problema sa kaligtasan at makakuha agad ng tulong.",
+  "nma_saver": "Mas makatipid sa bawat planong idaragdag mo.",
   "nma_school": "Magpatakbo ng paaralan: klase, bayarin, marka at magulang.",
   "nma_sdk": "Handang code kit para gumawa ng app.",
   "nma_sentry": "Makatanggap ng alerto sa pagnanakaw, pakikialam at insidente.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Mga card na panggastos, inilalabas ng lisensyadong partner.",
   "nma_vote": "Magpatakbo ng ligtas na botohan at halalan para sa anumang grupo.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Ano ang {name}?",
-  "nma_saver": "Mas makatipid sa bawat planong idaragdag mo."
+  "nmi_what_q": "Ano ang {name}?"
  }
 }

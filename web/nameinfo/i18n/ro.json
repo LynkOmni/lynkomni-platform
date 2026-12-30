@@ -57,6 +57,7 @@
   "nma_rewards": "Răsplătește clienții fideli cu puncte, oferte și carduri cadou.",
   "nma_rian": "AI-ul din LynkAssist care răspunde la întrebări deschise și verifică cifrele.",
   "nma_safety": "Raportați o problemă de siguranță și primiți ajutor rapid.",
+  "nma_saver": "Economisiți mai mult cu fiecare plan adăugat.",
   "nma_school": "Conduceți o școală: clase, taxe, note și părinți.",
   "nma_sdk": "Kituri de cod gata făcute pentru a construi aplicații.",
   "nma_sentry": "Primiți alerte despre furt, manipulare și incidente.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Carduri pentru cheltuieli, emise de un partener autorizat.",
   "nma_vote": "Organizați voturi și alegeri sigure pentru orice grup.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Ce este {name}?",
-  "nma_saver": "Economisiți mai mult cu fiecare plan adăugat."
+  "nmi_what_q": "Ce este {name}?"
  }
 }

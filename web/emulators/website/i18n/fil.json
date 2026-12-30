@@ -341,6 +341,7 @@
   "ws_ck_map": "Ang mga kulay ng mapa, distansiya at pinili mong boses",
   "ws_ck_map_areas": "Ang mga lugar sa mapa na iginuhit ninyo, o itinabi para sa walang internet",
   "ws_ck_map_mine": "Ang sarili mong mga lugar at listahan sa mapa",
+  "ws_ck_map_wait": "Mga lugar at sakop na binago mo sa mapa, nakatago sa device na ito hanggang matanggap ng cloud",
   "ws_ck_menu_pins": "Ang mga item na ini-pin mo sa mahahabang menu",
   "ws_ck_menu_recent": "Kung ipinapakita ng mga menu ang mga kabubukas mo lang",
   "ws_ck_menu_seen": "Kung naisara mo na ang paalala tungkol sa A hanggang Z na menu at ang mga tuldok nito",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Mga kagamitang gumagana sa LynkOmni",
   "ws_wo_used": "Ginagamit ng",
   "ws_year": "{price} bawat taon",
-  "ws_yearly": "Taunan",
-  "ws_ck_map_wait": "Mga lugar at sakop na binago mo sa mapa, nakatago sa device na ito hanggang matanggap ng cloud"
+  "ws_yearly": "Taunan"
  }
 }

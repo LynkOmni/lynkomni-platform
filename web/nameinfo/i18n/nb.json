@@ -57,6 +57,7 @@
   "nma_rewards": "Belønn lojale kunder med poeng, tilbud og gavekort.",
   "nma_rian": "KI-en i LynkAssist som svarer på åpne spørsmål og kontrollerer tall.",
   "nma_safety": "Meld fra om et sikkerhetsproblem og få hjelp raskt.",
+  "nma_saver": "Spar mer for hvert abonnement du legger til.",
   "nma_school": "Driv en skole: klasser, avgifter, karakterer og foreldre.",
   "nma_sdk": "Ferdige kodepakker for å lage apper.",
   "nma_sentry": "Få varsler om tyveri, manipulering og hendelser.",
@@ -70,7 +71,6 @@
   "nma_vcard": "Kort for kjøp, utstedt av en lisensiert partner.",
   "nma_vote": "Gjennomfør sikre avstemninger og valg for enhver gruppe.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Hva er {name}?",
-  "nma_saver": "Spar mer for hvert abonnement du legger til."
+  "nmi_what_q": "Hva er {name}?"
  }
 }
