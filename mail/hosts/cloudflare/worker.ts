@@ -261,10 +261,10 @@ export class MoverMachine {
 }
 /** Brings the whole system into this house (removal.ts). One machine, and it says how far it is. */
 export class HouseMachine {
-  static slice = 20_000; private m: HouseMove | null = null; constructor(private state: State, private env: Env) {}
+  static slice = 20_000; /** How many companies are on their way at once. */ static many = 200; private m: HouseMove | null = null; constructor(private state: State, private env: Env) {}
   private move(): HouseMove {
     const env = this.env, t = twinOf(env); if (!t) throw new Error("house_none"); const reg = far<Registry>(env, "REGISTRY", "all"), told = async (place: string, body: string, room: Room, name: string): Promise<unknown> => { const g = await call(env, room, place, name, body); if (g.e !== undefined) throw new Error(g.e); return g.v; };
-    return this.m ??= new HouseMove(new CloudSql(this.state.storage), { now: () => Date.now(), told: TOLD, here: env.PLACE ?? "", there: t.place, older: !t.first, many: 200, signins: Array.from({ length: 256 }, (_x, i) => i.toString(16).padStart(2, "0")), registry: reg,
+    return this.m ??= new HouseMove(new CloudSql(this.state.storage), { now: () => Date.now(), told: TOLD, here: env.PLACE ?? "", there: t.place, older: !t.first, many: HouseMachine.many, signins: Array.from({ length: 256 }, (_x, i) => i.toString(16).padStart(2, "0")), registry: reg,
       ground: (place, kind, name, what, ...a) => told(place, pack({ do: "", move: what, a }), kind, name), go: (c, to) => sendOn(env, c, to), again: async (c) => { await carrying(env, c, await whereIs(env, c, true)); }, stop: async () => { await told(t.place, JSON.stringify({ do: "stop" }), "MOVING", "all"); },
       same: async () => { const [a, b] = await Promise.all([marksOf(env), across(env, { same: true }).then((x) => (unpack(x) as { v: Record<string, string> }).v)]); return Object.keys(a).find((k) => a[k] !== b?.[k]) ?? null; },
       bye: async (c, at) => { await told(env.PLACE ?? "", pack({ do: "ask", a: [at] }), "CLOSER", c); await told(t.place, pack({ do: "drop", a: [] }), "CLOSER", c); } });

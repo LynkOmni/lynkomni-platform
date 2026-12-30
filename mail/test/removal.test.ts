@@ -1,16 +1,10 @@
 /** The whole system moves to other servers and back, on two stand-ins for Cloudflare that speak over the sealed line only: nothing lost, doubled or left behind, whatever breaks. */
-import { test } from "node:test"; import assert from "node:assert/strict"; import worker, { CLOCK, HouseMachine, line, MoverMachine, PATIENCE } from "../hosts/cloudflare/worker.js"; import { cloud, letter, type Cloud, type Space } from "./cloud.js"; import { Ground, houseOf, regionIn, seenBy, HERE } from "../src/region.js"; import type { HouseState } from "../src/removal.js"; import { mail, who } from "./help.js";
-MoverMachine.slice = 0; HouseMachine.slice = 0; PATIENCE.ms = 1; CLOCK.nap = async () => undefined; const real = Date.now; let ahead = 0; Date.now = () => real() + ahead; const KEY = "k".repeat(40);
-export interface Pair { a: Cloud; b: Cloud; /** Called before each question over the line. */ fault: { f: (() => void) | null }; asked: { n: number } }
-export function pair(regions = ""): Pair {
-  const a = cloud(regions, { place: "", twin: { url: "https://two.example/.house", key: KEY, place: "b:" } }), b = cloud(regions, { place: "b:", twin: { url: "https://one.example/.house", key: KEY, place: "", first: true } }), fault: Pair["fault"] = { f: null }, asked = { n: 0 };
-  line.post = async (url, headers, body) => { asked.n++; fault.f?.(); const r = await worker.fetch(new Request(url, { method: "POST", headers, body }), url.includes("two.") ? b.env : a.env); return { status: r.status, text: await r.text() }; }; return { a, b, fault, asked };
-}
+import { test } from "node:test"; import assert from "node:assert/strict"; import worker, { CLOCK, HouseMachine, MoverMachine, PATIENCE } from "../hosts/cloudflare/worker.js"; import { letter, type Cloud, type Space } from "./cloud.js"; import { Ground, houseOf, regionIn, seenBy, HERE } from "../src/region.js"; import type { HouseState } from "../src/removal.js"; import { mail, who } from "./help.js"; import { pair, start, type Pair } from "./houses.js";
+MoverMachine.slice = 0; HouseMachine.slice = 0; PATIENCE.ms = 1; CLOCK.nap = async () => undefined; const real = Date.now; let ahead = 0; Date.now = () => real() + ahead; 
 const spaces = (x: Cloud): Space[] => [...x.all(), x.registry, x.signin], alive = (s: Space): string[] => [...s.stores].filter(([, x]) => { const g = new Ground(x.db); return !g.empty() && g.state(Date.now()).is !== "moved"; }).map(([n]) => n).sort();
 const state = async (x: Cloud): Promise<HouseState> => { const r = JSON.parse(await (await x.moving.get("all").fetch("https://mail/all", { body: JSON.stringify({ do: "state" }) })).text()) as { v: HouseState; e?: string }; assert.equal(r.e, undefined); return r.v; };
-export const start = async (x: Cloud): Promise<void> => { const r = JSON.parse(await (await x.moving.get("all").fetch("https://mail/all", { body: JSON.stringify({ do: "start" }) })).text()) as { e?: string }; if (r.e) throw new Error(r.e); };
 /** Lets both houses work: whoever's clock is next. */
-export async function step(p: Pair, to: Cloud): Promise<boolean> {
+async function step(p: Pair, to: Cloud): Promise<boolean> {
   if ((await state(to)).step === "done") return false; const l: { at: number; m: Space; n: string }[] = []; for (const x of [p.a, p.b]) for (const m of [x.mover, ...x.mover.other.values(), x.moving]) for (const [n, s] of m.stores) if (s.at !== null) l.push({ at: s.at, m, n }); assert.ok(l.length, "the move waits for nothing");
   const at = Math.min(...l.map((q) => q.at)); if (at > Date.now()) ahead += at - Date.now(); for (const q of l) if (q.at <= Date.now()) { q.m.stores.get(q.n)!.at = null; await q.m.machine(q.n).alarm!(); } return true;
 }
