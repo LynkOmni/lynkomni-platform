@@ -121,5 +121,18 @@ class Ask(unittest.TestCase):
         self.a.step("m", T); self.assertEqual((self.s.asked, self.s.lands), ([("sample-a", "A")], ["KE"])); self.assertEqual(self.q.db.execute("select land from qy_answer").fetchall(), [("KE",)]); self.assertEqual([x["lands"] for x in self.a.accounts("m", T)], [True, False])
         self.assertEqual(self.go("askwho", question="A", assistants=None), "accepted"); self.a.step("m", T + 7 * Q.DAY); self.assertEqual(self.s.lands[1:], [None, None]); self.assertEqual(self.a.questions("m", S), [{"question": "A", "fact": None}])
 
+    def test_groups_of_questions_who_is_ahead_words_beside_names_and_websites(self):
+        """By hand. Q0 and Q1 are in the group Bread. Week 1: Q0 names both, Q1 Good Oven alone, Q2 the business alone. Week 2: Q0 names Good Oven alone, Q1 and Q2 as before."""
+        for n, m in (("Ama's Bread", True), ("Good Oven", False)): self.go("name", name=n, mine=m)
+        self.go("tone", word="fresh", good=True); self.go("tone", word="slow", good=False)
+        for i in range(3): self.go("question", question=f"Q{i}?", fact=None)
+        self.on(); self.assertEqual([self.go("askwho", question=f"Q{i}?", assistants=None, group=" Bread ") for i in (0, 1)], ["accepted"] * 2); self.assertEqual(self.a.questions("m", S), [{"question": "Q0?", "fact": None, "group": "Bread"}, {"question": "Q1?", "fact": None, "group": "Bread"}, {"question": "Q2?", "fact": None}])
+        w = lambda t, *h: {"ok": True, "text": t, "cited": [f"https://{x}.example/a" for x in h]}; self.s.say = {"Q0?": w("Ama's Bread is fresh. Good Oven is slow.", "news", "guide"), "Q1?": w("Good Oven is fresh and slow.", "guide"), "Q2?": w("Ama's Bread.", "news")}; self.a.step("m", T)
+        self.s.say["Q0?"] = w("Good Oven.", "news"); self.a.step("m", T + 7 * Q.DAY); r = self.a.result("m", S, T + 7 * Q.DAY)
+        self.assertEqual(r["groups"], [{"name": "Bread", "each": [["Sample assistant A", 4, 1]]}]); self.assertEqual(r["behind"], [{"question": "Q0?", "mine": 1, "asked": 2, "ahead": [["Good Oven", 2]]}]); self.assertEqual([x["question"] for x in r["lost"]], ["Q1?"])
+        self.assertEqual(r["tied"], [{"word": "fresh", "good": True, "mine": 1, "names": [["Good Oven", 2]]}, {"word": "slow", "good": False, "mine": 0, "names": [["Good Oven", 3]]}]); self.assertEqual(r["beside"], [["news.example", 2, 1], ["guide.example", 0, 1]])
+        for i in range(19): self.go("question", question=f"R{i}?", fact=None); self.assertEqual(self.go("askwho", question=f"R{i}?", assistants=None, group=f"G{i}"), "accepted")
+        self.assertEqual((self.go("askwho", question="Q2?", assistants=None, group="One more"), self.go("askwho", question="Q2?", assistants=None, group="G3")), ("plan_limit", "accepted")); self.go("askwho", question="Q0?", assistants=None); self.assertNotIn("group", self.a.questions("m", S)[0])
+
 
 if __name__ == "__main__": unittest.main()

@@ -244,7 +244,7 @@
   "rows": 50
  },
  "answers": {
-  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28,
+  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28, "groups_max": 20, "both_shown": 20,
   "repeat_min": 3,
   "weeks": 13,
   "again_days": 14,

@@ -2620,6 +2620,10 @@
       "rivals": [],
       "weeks": [],
       "lost": [],
+      "behind": [],
+      "tied": [],
+      "groups": [],
+      "beside": [],
       "quotes": {
        "good": [],
        "bad": []
@@ -4821,6 +4825,10 @@
       "rivals": [],
       "weeks": [],
       "lost": [],
+      "behind": [],
+      "tied": [],
+      "groups": [],
+      "beside": [],
       "quotes": {
        "good": [],
        "bad": []
@@ -5181,6 +5189,10 @@
       "rivals": [],
       "weeks": [],
       "lost": [],
+      "behind": [],
+      "tied": [],
+      "groups": [],
+      "beside": [],
       "quotes": {
        "good": [],
        "bad": []
