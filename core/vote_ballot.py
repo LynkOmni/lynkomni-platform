@@ -59,11 +59,13 @@ def too_few_or_many(q, marked):
 
 def show_problems(show, qs):
     """[[question, name or None, part, why]] for the words, photos and papers of a ballot. show: one {title, words, photo, note, order,
-    names: [{about, photo, video, paper}]} for each question."""
+    papers: [{name, file}], names: [{about, photo, video, paper}]} for each question."""
     out = []
     if len(show) != len(qs): return [[0, None, "questions", "number"]]
     for i, (x, q) in enumerate(zip(show, qs)):
         if i and not _t(x.get("title")): out.append([i, None, "title", "empty"])
+        if len(x.get("papers") or []) > B["most_papers"]: out.append([i, None, "papers", "number"])
+        if any(len(_t(p.get("name"))) > L["paper"] or not _t(p.get("name")) for p in x.get("papers") or []): out.append([i, None, "papers", "long"])
         for k in ("title", "words", "note"):
             if len(str(x.get(k) or "").strip()) > L[k]: out.append([i, None, k, "long"])
         if (x.get("order") or "each") not in B["order_ways"]: out.append([i, None, "order", "kind"])

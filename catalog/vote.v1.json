@@ -581,6 +581,7 @@
   "agreed": "Every option on screen (owner, 29 December 2026), LynkVote piece 1.",
   "rule": "One ballot may hold several questions. Each is locked, proven and counted by itself, under one receipt; nothing says how the answers of one voter belong together. The organiser says how many may be chosen, and the ballot's own proof holds every voter to it. Words, a photo, a video address and a paper are for everybody alike: the same room and the same length, and the organiser is told when one candidate has less than the others. What a ballot shows never changes while voting is open. Names stand in a different order for each voter unless the organiser chooses otherwise.",
   "most_questions": 20,
+  "most_papers": 3,
   "longest": {
    "title": 160,
    "words": 1500,

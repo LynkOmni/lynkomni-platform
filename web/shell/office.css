@@ -340,3 +340,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .px-part > summary { min-block-size: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
 .px-send { border-block-start: 1px solid var(--border-subtle); padding-block: 10px; margin-block-start: 12px; }
 .of-form .kd-pick + .acl-acts, .of-form .note + .kd-pick { margin-block-start: 10px; }
+/* LynkVote: what stands beside the names of a ballot (ts/src/voteaskview.ts) */
+.vg-beside, .vg-one { display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; } .vg-one { padding-block-start: 12px; border-block-start: 1px solid var(--border-subtle); } .vg-one h3 { margin: 0; overflow-wrap: anywhere; }
+.vg-files { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; } .vg-pick { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; } .vg-pick:has([role="alert"]) { flex-basis: 100%; } .vg-pick .bd-upload { align-self: flex-start; } .vg-tick .ic, .vg-tick svg { margin-inline-end: 6px; }
+.vg-got { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .vg-pic { inline-size: 210px; max-inline-size: 100%; } .vg-face { inline-size: 64px; } .vg-face .ph-pic { border-radius: var(--radius-pill); } .vg-paper { display: inline-flex; align-items: center; gap: 6px; min-inline-size: 0; overflow-wrap: anywhere; } .vg-rules summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }

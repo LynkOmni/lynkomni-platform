@@ -783,6 +783,58 @@
   "shows": [
    {
     "show": [
+     {
+      "papers": [
+       {
+        "name": "By-laws",
+        "file": "f"
+       }
+      ]
+     },
+     {
+      "title": "Fee",
+      "papers": [
+       {
+        "name": "a",
+        "file": "f"
+       },
+       {
+        "name": "a",
+        "file": "f"
+       },
+       {
+        "name": "a",
+        "file": "f"
+       },
+       {
+        "name": "a",
+        "file": "f"
+       },
+       {
+        "name": " ",
+        "file": "f"
+       }
+      ]
+     }
+    ],
+    "problems": [
+     [
+      1,
+      null,
+      "papers",
+      "number"
+     ],
+     [
+      1,
+      null,
+      "papers",
+      "long"
+     ]
+    ],
+    "unequal": 0
+   },
+   {
+    "show": [
      {},
      {
       "title": "Fee"

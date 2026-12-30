@@ -8,7 +8,7 @@ export const VBALLOT = VOTE.ballot;
 const VBL = VBALLOT.longest;
 export interface VbQuestion { id: string; method: string; candidates: readonly string[]; seats?: number; least?: number | null; most?: number | null; blank?: boolean; top?: number | null; points?: number | null; majority?: string; costs?: Record<string, number> | null; budget_total?: number | null }
 export interface VbName { about?: string; photo?: string; video?: string; paper?: { name: string; file: string } | null }
-export interface VbShow { title?: string; words?: string; photo?: string; note?: string; order?: string; names?: VbName[] }
+export interface VbShow { title?: string; words?: string; photo?: string; note?: string; order?: string; papers?: { name: string; file: string }[]; names?: VbName[] }
 export type VbProblem = [number, number | null, string, string];
 const vbInt = (x: unknown, lo: number, hi: number): x is number => typeof x === "number" && Number.isInteger(x) && x >= lo && x <= hi;
 const vbText = (x: unknown): string => String(x ?? "").split(/\s+/).filter(Boolean).join(" ");
@@ -36,7 +36,7 @@ export const vbFewOrMany = (q: Pick<VbQuestion, "candidates" | "least" | "most" 
 export function vbShowProblems(show: readonly VbShow[], qs: readonly Pick<VbQuestion, "candidates">[]): VbProblem[] {
   const out: VbProblem[] = []; if (show.length !== qs.length) return [[0, null, "questions", "number"]];
   show.forEach((x, i) => {
-    if (i && !vbText(x.title)) out.push([i, null, "title", "empty"]); for (const k of ["title", "words", "note"] as const) if (vbLong(x[k]) > VBL[k]) out.push([i, null, k, "long"]);
+    if (i && !vbText(x.title)) out.push([i, null, "title", "empty"]); if ((x.papers ?? []).length > VBALLOT.most_papers) out.push([i, null, "papers", "number"]); if ((x.papers ?? []).some((p) => !vbText(p.name) || [...vbText(p.name)].length > VBL.paper)) out.push([i, null, "papers", "long"]); for (const k of ["title", "words", "note"] as const) if (vbLong(x[k]) > VBL[k]) out.push([i, null, k, "long"]);
     if (!(VBALLOT.order_ways as readonly string[]).includes(x.order || "each")) out.push([i, null, "order", "kind"]); if ((x.names ?? []).length > qs[i]!.candidates.length) out.push([i, null, "names", "number"]);
     (x.names ?? []).forEach((y, n) => { if (vbLong(y.about) > VBL.about) out.push([i, n, "about", "long"]); if (vbText(y.video) && !vbPage(vbText(y.video))) out.push([i, n, "video", "address"]); if ([...vbText(y.paper?.name)].length > VBL.paper) out.push([i, n, "paper", "long"]); });
   }); return out;
