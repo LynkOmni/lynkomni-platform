@@ -11,7 +11,7 @@ PNG = rian_eye.png(8, 8, bytes(64))
 FAKE = """#!%s
 import json, sys, zlib, struct
 a = sys.argv; open(a[a.index("--llm") + 1] + ".said", "a").write(json.dumps(a[1:]) + "\\n"); p = open(a[a.index("--vae") + 1], "rb").read()
-if p == b"stops": sys.exit(1)
+if p == b"stops": print("no such option", a[a.index("-p") + 1]); sys.exit(1)
 said = b"tEXtparameters\\0" + a[a.index("-p") + 1].encode(); open(a[a.index("-o") + 1], "wb").write(p[:33] + struct.pack(">I", len(said) - 4) + said + struct.pack(">I", zlib.crc32(said)) + p[33:])
 """ % sys.executable
 
@@ -60,7 +60,7 @@ class Drawing(unittest.TestCase):
         self.assertEqual("not_made", P.make(self.p, Model('{"kind": "real_person", "scene": "x"}'), "The mayor", "clay", "wide")["why"])
 
     def test_what_is_missing_or_stops_is_said(self):
-        self.vae(b"stops"); self.assertEqual("machine", P.make(self.p, Model(GOOD), "A desk", "clay", "wide")["why"]); self.vae(b"not a picture at all, but long enough to look like one"); self.assertEqual("machine", P.make(self.p, Model(GOOD), "A desk", "clay", "wide")["why"])
+        self.vae(b"stops"); self.assertEqual("machine", P.make(self.p, Model(GOOD), "A desk", "clay", "wide")["why"]); self.assertEqual("1: no such option ...", self.p.why.strip()); self.vae(b"not a picture at all, but long enough to look like one"); self.assertEqual("machine", P.make(self.p, Model(GOOD), "A desk", "clay", "wide")["why"])
         self.memory = 8; self.assertEqual("no_reader", P.make(self.p, Model(), "A desk", "clay", "wide")["why"]); self.memory = 32; blind = Model(); blind.sees = False; self.assertEqual("no_reader", P.make(self.p, blind, "A desk", "clay", "wide")["why"])
         with self.p.lock: self.assertEqual("busy", P.make(self.p, Model(), "A desk", "clay", "wide")["why"])
 

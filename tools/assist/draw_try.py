@@ -35,7 +35,7 @@ def main(chat, eye, folder, out):
     print("painter here", painter.here())
     for i, ((text, style, shape), r) in enumerate(zip(MAKE, scenes)):
         t0 = time.time(); png = painter.paint(D.words(r["scene"], style), shape) if r["ok"] else None; made.append(png)
-        print("made" if png else "NOT MADE", text, f"{time.time() - t0:.0f} s", len(png or b""), flush=True)
+        print("made" if png else "NOT MADE", text, f"{time.time() - t0:.0f} s", len(png or b""), "" if png else "\n" + painter.why, flush=True)
         if png:
             with open(os.path.join(out, f"{i + 1}.png"), "wb") as f:
                 f.write(png)

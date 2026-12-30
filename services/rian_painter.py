@@ -28,6 +28,7 @@ class Painter:
     def __init__(self, files, facts, program=PROGRAM, seed=lambda: int.from_bytes(os.urandom(4), "big") >> 1):
         self.files, self.facts, self.program, self.seed = files, facts, program, seed
         self.lock, self.process, self.halt = threading.Lock(), None, False
+        self.why = ""                                                         # what the program said when it failed, without the person's words
 
     def here(self):
         return self.files() is not None and self.facts()["memory_gb"] >= DRAW["model"]["memory_gb"] and shutil.which(self.program) is not None
@@ -39,18 +40,25 @@ class Painter:
             return None
         with tempfile.TemporaryDirectory() as box:
             out, said = os.path.join(box, "picture.png"), [os.path.join(at, f) for f in FILES]
-            self.process = subprocess.Popen([shutil.which(self.program) or self.program, "--diffusion-model", said[0], "--vae", said[1], "--llm", said[2], "-p", words, "-W", str(w), "-H", str(h), "--steps", str(DRAW["model"]["steps"]),
-                                             "--cfg-scale", "1.0", "--seed", str(self.seed()), "-o", out], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=box)
+            exe, log = shutil.which(self.program) or self.program, open(os.path.join(box, "log"), "w+b")
+            env = {**os.environ, "LD_LIBRARY_PATH": os.pathsep.join(x for x in (os.path.dirname(os.path.realpath(exe)), os.environ.get("LD_LIBRARY_PATH")) if x)}      # its own parts first, not those of the chat program
+            self.process = subprocess.Popen([exe, "--diffusion-model", said[0], "--vae", said[1], "--llm", said[2], "-p", words, "-W", str(w), "-H", str(h), "--steps", str(DRAW["model"]["steps"]),
+                                             "--cfg-scale", "1.0", "--seed", str(self.seed()), "-o", out], stdout=log, stderr=log, cwd=box, env=env)
             try:
                 code = self.process.wait(DRAW["model"]["seconds_max"])
             except subprocess.TimeoutExpired:
                 self.process.kill()
                 self.process.wait()
+                log.close()
                 return None
             finally:
                 self.process = None
             if code != 0 or self.halt or not os.path.isfile(out):
+                log.seek(0)
+                self.why = f"{code}: " + log.read()[-3000:].decode("utf-8", "replace").replace(words, "...")
+                log.close()
                 return None
+            log.close()
             with open(out, "rb") as f:
                 return marked(f.read())
 
