@@ -547,5 +547,38 @@
   "rule": "A lost thing with a tag is found by phones of people who chose to help; it is off until a person switches it on, and one tap ends it. A phone hears the tag, locks the place so that only the tag's owner can open it, and sends it without saying whose phone it was. LynkOmni cannot read the place. Nothing is sent near the places a person marked as their own, with a weak battery or from a rough position. A phone never helps to find a tag that travels with it: it warns its own person instead. What a phone heard waits ten minutes on it; when the tag has moved along with the phone by then, it is thrown away, so nobody learns where a followed person is, not even before the warning. After a warning the phone stops helping until its person has looked into it. A tag changes the number it calls out, every quarter of an hour near its owner and once a day when it is away, so that a followed person's phone can still notice it. Only the owner or a manager looks, only while the thing is marked as lost, and every look is written down. Whatever was sent is deleted after seven days. It is only for things, never for a person or a child, and LynkOmni never sends it to the police by itself.",
   "told_s": 3600,
   "hour_max": 60
+ },
+ "say": {
+  "send": ["owner", "manager"],
+  "send_ready": ["owner", "manager", "operator"],
+  "write": ["owner", "manager", "operator"],
+  "check": ["owner", "manager"],
+  "for_kinds": ["fire", "weather", "closed", "theft", "drill", "other"],
+  "text_max": 400,
+  "answers": [2, 6],
+  "answer_max": 60,
+  "ways": ["app", "email", "text", "call"],
+  "paid_ways": ["text", "call"],
+  "next_way_s": 300,
+  "rounds_max": 3,
+  "again_s": 300,
+  "late_s": 600,
+  "ahead_days": 366,
+  "screen_s": 14400,
+  "keep_days": 30,
+  "name_max": 80,
+  "rule": "A safety message goes to everyone or to chosen places, in each person's own language where it was written in it. A prepared text is checked by a second person beforehand, so on the day it goes at once. Free ways come first, and the next way is used only for a phone that did not take the message. Only totals are shown: how many read it and how many gave each answer, never who; who is safe is asked with Are you safe. Sending again reaches everyone, and a phone whose person answered stays quiet. Only practice may repeat by itself, and practice always says so. A message that could not leave within ten minutes of its time is not sent, because old news in an emergency misleads. After 30 days only the numbers stay."
+ },
+ "duty": {
+  "write": ["owner", "manager"],
+  "hours": [1, 24],
+  "ahead_s": 604800,
+  "rule": "Who is on duty is called first; when nobody on duty answers, the usual order goes on. Hours with nobody on duty are shown before they come. Shifts come from LynkHR when it is there, or are written here."
+ },
+ "drill": {
+  "lead": ["owner", "manager"],
+  "every_days": [7, 730],
+  "people_max": 100000,
+  "rule": "A drill is always marked as practice, on the phones and on the screens. Each place counts its people as a number, never by name. How long it took is shown beside the last time, for the place and never for a person."
  }
 }

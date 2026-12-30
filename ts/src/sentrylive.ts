@@ -24,11 +24,13 @@ export class LiveSentry {
   chain: string[] = [];
   /** What still holds an incident open, for example a step of its response plan (sentryplans.ts). */
   holds: (i: SnIncident) => string | null = () => null;
+  /** Who is on duty now (safetysay.ts); they are called before the usual order. */
+  first: () => string[] = () => [];
   private n = 0;
   constructor(public people: readonly { id: string; role: string }[], public now: () => number, public tell: (to: string, incident: SnIncident) => void = () => undefined) {}
 
   private may(who: string): boolean { return (SI.manage as readonly string[]).includes(this.people.find((p) => p.id === who)?.role ?? ""); }
-  private line(): string[] { const c = this.chain.filter((x) => this.people.some((p) => p.id === x)); return c.length ? c : this.people.filter((p) => p.role === "owner").map((p) => p.id); }
+  private line(): string[] { const c = this.chain.filter((x) => this.people.some((p) => p.id === x)), usual = c.length ? c : this.people.filter((p) => p.role === "owner").map((p) => p.id); return [...new Set([...this.first().filter((x) => this.people.some((p) => p.id === x)), ...usual])]; }
   incident(id: string): SnIncident | undefined { return this.incidents.find((i) => i.id === id); }
   private step(i: SnIncident, by: string, what: SnStep["what"], text = "", t = this.now()): void { i.steps.push({ t, by, what, text }); }
 
