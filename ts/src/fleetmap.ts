@@ -36,7 +36,7 @@ export function fmEdge(z: FmZone): LocPlace[] {
  *  Places that would cover each other on the screen, put together: each group starts at the first place not in one yet. */
 export function fmGroups(at: readonly ({ x: number; y: number } | null)[], px = 38, wide: readonly number[] = []): number[][] {
   const out: number[][] = [], done = new Set<number>();
-  at.forEach((p, i) => { if (!p || done.has(i)) return; const g = at.flatMap((q, j) => (j >= i && q && !done.has(j) && (Math.hypot(q.x - p.x, q.y - p.y) < px || (Math.abs(q.y - p.y) < 40 && Math.abs(q.x - p.x) < ((wide[i] ?? 0) + (wide[j] ?? 0)) / 2)) ? [j] : [])); for (const j of g) done.add(j); out.push(g); });
+  at.forEach((p, i) => { if (!p || done.has(i)) return; const g = at.flatMap((q, j) => (j >= i && q && !done.has(j) && (Math.hypot(q.x - p.x, q.y - p.y) < px || (Math.abs(q.y - p.y) < 48 && Math.abs(q.x - p.x) < ((wide[i] ?? 0) + (wide[j] ?? 0)) / 2 + 4)) ? [j] : [])); for (const j of g) done.add(j); out.push(g); });
   return out;
 }
 
