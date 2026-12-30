@@ -13067,6 +13067,45 @@
    "report": "tests/test_johnny_vot_forward.py; project doc claude/lynkomni-lynkvote-tasks.md"
   },
   {
+   "id": "VOT-45",
+   "title": "An address that came back",
+   "does": "The invitation reaches 5 of 6; the reminder goes to 2; two people give one voter a new address, the astray link opens nothing, and nobody votes twice: 3 ballots.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_running.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-46",
+   "title": "A candidate withdraws on the last day",
+   "does": "Nine put three names in order; Ben withdraws, his 4 votes move on and Cy wins 5 to 4; one person alone cannot do it and the book holds.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_running.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-47",
+   "title": "One ballot for two branches",
+   "does": "Eleven members, a question only for the 6 of North that needs more than half of its own members: 4 yes of 6 passes; the chair wins 5 to 4.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_running.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
    "id": "ACA-01",
    "title": "Safety training for 3,000 workers on 40 sites",
    "does": "Joiners, leavers, reminders and managers told once. due 3 February 40 sites of 75, all 30 days ahead 14 days left: nothing new to say 7 days left: 40 × 5 = 200, less the one who left, plus the newcomer's first reminder (due 24 February, 28 days) 3,000 - 1 left + 1 new; 2,800 of 3,000 = 93.33% a manager sees their own site only",

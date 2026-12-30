@@ -5427,9 +5427,9 @@
     {
      "id": "running_a_vote",
      "leader": "Own words and days for messages, messages to some, voters added or corrected, a question for some voters, observers, results published or taken back, an old vote put away",
-     "lynkomni": "Reminders, closing later with two people and the log are built; the rest is the options table's piece 3",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Own words and days for messages, each with the voter's own link and never a web address in the words; voters corrected or added after the start by two people; a question only for some groups; a name that steps back; lists of names; a book of every step whose lines are tied together; helpers and observers; results shown and taken back with a reason; old votes put away",
+     "built": true,
+     "where": "core/vote_running.py, services/vote_running.py, vote_automations.py, ts/src/voterunning.ts, voterun.ts, voterunview.ts"
     },
     {
      "id": "written_names",
@@ -5491,7 +5491,10 @@
     "VOT-41",
     "VOT-42",
     "VOT-43",
-    "VOT-44"
+    "VOT-44",
+    "VOT-45",
+    "VOT-46",
+    "VOT-47"
    ],
    "status": "compared",
    "compared": "2026-12-22"
