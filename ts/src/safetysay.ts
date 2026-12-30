@@ -108,7 +108,7 @@ export class LiveSafetySay {
     const now = this.desk.now(); let went = 0;
     for (const l of [...this.later]) {
       if (l.next > now) continue; if (now - l.next <= SY.late_s && this.go(l.by, l, l.plan, now).ok) went++; else l.missed++;
-      if (l.plan.every.length) { do l.next += 86_400; while (l.next <= now || !l.plan.every.includes(this.weekday(l.next))); } else if (!l.missed) this.later = this.later.filter((x) => x !== l); else l.next = Number.MAX_SAFE_INTEGER;
+      if (l.plan.every.length) { l.next += 86_400; while (l.next <= now || !l.plan.every.includes(this.weekday(l.next))) l.next += 86_400; } else if (!l.missed) this.later = this.later.filter((x) => x !== l); else l.next = Number.MAX_SAFE_INTEGER;
     }
     for (const [id, left] of this.waiting) {
       const m = this.sent.find((x) => x.id === id)!, stay: typeof left = [];

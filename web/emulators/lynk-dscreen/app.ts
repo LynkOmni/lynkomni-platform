@@ -39,6 +39,7 @@ import { spMinuteAt, spNew, spNow, spRestHtml, spTurn } from "../../../ts/src/sc
 import { MpScene } from "../../../ts/src/mapdraw.js";
 import type { MpRoadClass } from "../../../ts/src/mapdraw.js";
 import type { LocPlace } from "../../../ts/src/location.js";
+import { syScreenHtml } from "../../../ts/src/safetysayparts.js";
 import { LiveMapWall, MapWallCanvas, mwPlaceHtml, mwPrivateHtml, mwUnitsHtml } from "../../../ts/src/mapwall.js";
 import type { MwLook, MwUnit } from "../../../ts/src/mapwall.js";
 import { MAP_WALL_SAMPLE } from "../../../ts/src/mapwallsample.generated.js";
@@ -49,7 +50,7 @@ import { bfBoardHtml, bfSample } from "../../../ts/src/betself.js";
 
 declare const DATA: Build & { people: { queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
 const TIERS = ["free", "plus", "pro", "max"] as const;
-const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; many?: boolean; board: "" | AbWay | "notices" | "map" | "vehicles" | "check"; calls: string; bet?: boolean; check?: string; rates?: "rates" | "old"; page?: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
+const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; many?: boolean; board: "" | AbWay | "notices" | "map" | "vehicles" | "safety" | "safety-practice" | "check"; calls: string; bet?: boolean; check?: string; rates?: "rates" | "old"; page?: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel) as E;
@@ -221,6 +222,9 @@ function drawScreen(): void {
   if (S.board === "notices") { notices(); return; }
   if (S.board === "check") { checkWall(); return; }
   if (S.board === "map" || S.board === "vehicles") { wall(S.board); return; }
+  if (S.board === "safety" || S.board === "safety-practice") {   // LynkSentry's message comes before everything else here until it ends
+    el.innerHTML = syScreenHtml({ id: "m1", t: 0, by: "", main: S.lang, words: { [S.lang]: { text: t("sy_text_eg"), answers: [] } }, places: [], practice: S.board !== "safety", screens: true, paid: false, asked: 0, took: { app: 0, email: 0, text: 0, call: 0 }, rounds: 1, last: 0, ended: null, counted: null }, { t, esc: (s) => esc(String(s)), lang: S.lang, when: clock(Date.now()) }); $("#till").innerHTML = ""; return;
+  }
   if (S.board) { arrivals(S.board); return; }
   if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }
   el.innerHTML = quScreenView(Q, look(), speakIn, pairCodeAt(Math.floor(Date.now() / 180_000)))
@@ -249,8 +253,9 @@ function panel(): void {
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
       <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + (PLAN.direction === "free" ? "" : `<p class="help">${esc(t("sp_locked"))}</p>`) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "port-arrivals", "port-departures", "stop-times", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "check", "check-board", "check-answer", "bet-board", "rate-board", "rates-old"], (k) => {
+  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "port-arrivals", "port-departures", "stop-times", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "safety-message", "safety-practice", "check", "check-board", "check-answer", "bet-board", "rate-board", "rates-old"], (k) => {
     PLAN = spNew(); delete S.rates; if (["resting", "locked-upright", "by-the-clock"].includes(k)) { const m = minuteNow(); S.poll = false; S.board = ""; for (const c of Q.counters) if (c.serving) Q.finish(c.id, "served"); if (k === "resting") PLAN.rest = [m, (m + 60) % 1440]; if (k === "locked-upright") PLAN.direction = "upright"; if (k === "by-the-clock") { PLAN.slots = [{ view: "board", from: 0, until: 1440 }]; NOTES.items = []; } panel(); draw(); return; }
+    if (k.startsWith("safety")) { ADV.on = false; SIGN.stop(); STOP.stop(); S.poll = false; S.board = k === "safety-practice" ? k : "safety"; draw(); return; }
     if (k === "check") { ADV.on = false; S.poll = false; S.board = "check"; draw(); return; }
     if (k === "map" || k.startsWith("vehicles")) { ADV.on = false; SIGN.stop(); STOP.stop(); S.poll = false; S.board = k === "map" ? "map" : "vehicles"; wallSample(k); draw(); return; }
     ADV.on = k.endsWith("advert"); SIGN.stop(); STOP.stop(); if (ADV.on) { S.tier = "free"; SIGN.show(); STOP.show(); panel(); }

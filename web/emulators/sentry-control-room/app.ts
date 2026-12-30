@@ -35,6 +35,8 @@ import type { LocKept, LocPlace } from "../../../ts/src/location.js";
 import { tkAt, tkLast, tkReplay, tkWays } from "../../../ts/src/trackmap.js";
 import { LiveTeams } from "../../../ts/src/outteams.js";
 import type { OtCarry, OtMember, OtTeam } from "../../../ts/src/outteams.js";
+import { LiveSafetySay } from "../../../ts/src/safetysay.js";
+import { SafetySayPages, syWeekday } from "../../../ts/src/safetysayview.js";
 import type { SpCheck, SpLine, SpPlan, SpStep } from "../../../ts/src/sentryplans.js";
 import type { SnIncident, SnKind, SnOutcome, SnStep } from "../../../ts/src/sentrylive.js";
 import type { GdAlarmName } from "../../../ts/src/guardlive.js";
@@ -42,7 +44,7 @@ import { GUARDING } from "../../../ts/src/guarding.generated.js";
 
 
 declare const DATA: Build & { brand: { body: string } };
-type View = "board" | "incident" | "safe" | "plans" | "write" | "warnings" | "teams" | "map";
+type View = "board" | "incident" | "safe" | "plans" | "write" | "warnings" | "teams" | "map" | "say" | "duty";
 const S: PanelState & { view: View; open: string; typed: string; drafted: string; msg: string; how: string; at: string; ticks: number; kind: SnKind; steps: SpStep[]; stepText: string; stepWho: string; stepMin: string; stepMust: boolean; well: string; better: string; action: string; actWho: string; actDays: string; tePlace: string; teCarry: string; teFirst: string; teSecond: string; teEvery: string; teHours: string; teHow: string } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "board", open: "", typed: "", drafted: "", msg: "", how: "", at: "", ticks: 0, kind: "theft", steps: [], stepText: "", stepWho: "manager", stepMin: "10", stepMust: true, well: "", better: "", action: "", actWho: "m1", actDays: "14", tePlace: "", teCarry: "ballots", teFirst: "p4", teSecond: "p5", teEvery: "60", teHours: "8", teHow: "" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -90,6 +92,7 @@ function seed(): void {
   const c = P.askSafe("Depot 1", "m1", PLACES["Depot 1"]!).id ?? "";
   feed();
   P.answer(c, "p2", "safe"); P.answer(c, "p3", "safe"); P.answer(c, "d1", "need_help");
+  seedSay();
 }
 /** Two sample teams: one at a polling place where Paul has not been heard from, one that was asked and has not agreed yet. */
 function seedTeams(): void {
@@ -120,7 +123,7 @@ const alarmWord = (a: string): string => t(a === "moved_without_owner" ? "scr_a_
 const outcomeWord = (o: SnOutcome): string => t(o === "found" ? "scr_o_found" : o === "resolved" ? "scr_o_resolved" : o === "false_alarm" ? "scr_o_false_alarm" : "scr_o_handed_to_police");
 const level = (i: SnIncident): string => alertTagHtml(t, i.kind === "sos" ? "sos" : i.level === "urgent" ? "urgent" : "please_check");
 const stepWord = (s: SnStep, i?: SnIncident): string => (s.what === "alarm" ? (s.text === "gone_silent" && i && NAME[i.about] ? t("scr_a_not_heard") : alarmWord(s.text)) : s.what === "safe" && i && i.kind !== "sos" ? t("scr_te_heard") : s.what === "told" ? t("scr_s_told", { name: NAME[s.text] ?? "" }) : s.what === "has_it" ? t("scr_s_has_it", { name: NAME[s.by] ?? "" }) : s.what === "still" ? t("scr_s_has_it", { name: NAME[s.by] ?? "" }) : s.what === "accepted" ? t("scr_s_handed") : s.what === "quiet" ? t("al_again", { name: NAME[s.text] ?? "" }) : s.what === "handed" ? `${t("al_passing", { name: NAME[s.text.split(":")[0] ?? ""] ?? "" })}${s.text.includes(": ") ? ` · ${s.text.slice(s.text.indexOf(": ") + 2)}` : ""}` : s.what === "safe" ? t("scr_safe") : s.what === "closed" ? `${t("ppl_sv_state_closed")} · ${s.text}` : s.text);
-const PATH: Record<View, string> = { board: "/protection/incidents", incident: "/protection/incidents", safe: "/protection/incidents", plans: "/protection/incidents", write: "/protection/incidents", warnings: "/protection/incidents", teams: "/protection/incidents", map: "/protection/incidents" };
+const PATH: Record<View, string> = { board: "/protection/incidents", incident: "/protection/incidents", safe: "/protection/incidents", plans: "/protection/incidents", write: "/protection/incidents", warnings: "/protection/incidents", teams: "/protection/incidents", map: "/protection/incidents", say: "/protection/incidents", duty: "/protection/incidents" };
 const shown = (): SnIncident[] => (GATE.limited ? [] : X.incidents);
 
 // ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
@@ -130,18 +133,38 @@ const DSH = panelShell({
   native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
   pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
   screen: () => ({ id: S.view, title: shellTitle(), path: PATH[S.view] }),
-  entries: (): Entry[] => [{ id: "board", kind: "action", title: t("scr_board"), act: "view:board" }, { id: "safe", kind: "action", title: t("scr_sf_tab"), act: "view:safe" }, { id: "teams", kind: "action", title: t("scr_te_tab"), act: "view:teams" }, { id: "plans", kind: "action", title: t("scr_pl_tab"), act: "view:plans" }, { id: "warnings", kind: "action", title: t("scr_hz_tab"), act: "view:warnings" }, { id: "map", kind: "action", title: t("scr_mp_tab"), act: "view:map" },
+  entries: (): Entry[] => [{ id: "board", kind: "action", title: t("scr_board"), act: "view:board" }, { id: "safe", kind: "action", title: t("scr_sf_tab"), act: "view:safe" }, { id: "teams", kind: "action", title: t("scr_te_tab"), act: "view:teams" }, { id: "plans", kind: "action", title: t("scr_pl_tab"), act: "view:plans" }, { id: "warnings", kind: "action", title: t("scr_hz_tab"), act: "view:warnings" }, { id: "map", kind: "action", title: t("scr_mp_tab"), act: "view:map" }, { id: "say", kind: "action", title: t("sy_tab"), act: "view:say" }, { id: "duty", kind: "action", title: t("sy_duty_tab"), act: "view:duty" },
     ...shown().map((i): Entry => ({ id: i.id, kind: "order", title: THING[i.about] ?? "", subtitle: kindWord(i.kind), act: `open:${i.id}` }))],
   account: () => sampleAccount(t, GATE.role() || "manager", ["manager", "owner"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
   run: (a) => { act(a); }, redraw: () => draw(),
 });
 
 const backLink = (): string => `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button>`;
-const tabs = (): string => `<div class="acts" role="group" aria-label="${esc(t("scr_board"))}">${([["board", "scr_board"], ["safe", "scr_sf_tab"], ["plans", "scr_pl_tab"], ["teams", "scr_te_tab"], ["warnings", "scr_hz_tab"], ["map", "scr_mp_tab"]] as const).map(([v, w]) => `<button class="secondary" data-act="view:${v}" aria-pressed="${S.view === v}">${esc(t(w))}</button>`).join("")}</div>`;
+const tabs = (): string => `<div class="acts" role="group" aria-label="${esc(t("scr_board"))}">${([["board", "scr_board"], ["safe", "scr_sf_tab"], ["plans", "scr_pl_tab"], ["teams", "scr_te_tab"], ["say", "sy_tab"], ["duty", "sy_duty_tab"], ["warnings", "scr_hz_tab"], ["map", "scr_mp_tab"]] as const).map(([v, w]) => `<button class="secondary" data-act="view:${v}" aria-pressed="${S.view === v}">${esc(t(w))}</button>`).join("")}</div>`;
 const roleWord = (r: string): string => t(r === "owner" ? "role_owner" : "role_manager");
 const problem = (at: string): string => (S.msg && S.at === at ? noticeHtml(t, { level: "error", text: S.msg, how: S.how, ...(at ? { field: at } : {}) }) : "");
 const box = (id: string, key: string, label: string, hint: string, value: string, extra = ""): string => `<label class="field" for="${id}"><span>${esc(label)}</span><input id="${id}" data-field="${key}" value="${esc(value)}" placeholder="${esc(hint)}" autocomplete="off"${extra}></label>`;
 const choice = (id: string, key: string, label: string, list: readonly (readonly [string, string])[], value: string): string => `<label class="field" for="${id}"><span>${esc(label)}</span><select id="${id}" data-field="${key}" data-order="fixed" data-why="time_size">${list.map(([v, w]) => `<option value="${esc(v)}"${v === value ? " selected" : ""}>${esc(w)}</option>`).join("")}</select></label>`;
+
+// ---- messages, who is on duty and drills (ts/src/safetysay.ts LiveSafetySay): only totals, never who read or answered ----
+/** The languages the sample's people chose in their own account. */
+const SPEAKS: Record<string, string> = { p2: "sw", p5: "fr" };
+let Y = new LiveSafetySay(X, () => PLACES);
+const SY: Record<string, string> = {};
+const SAY = new SafetySayPages({ t, esc: (s) => esc(String(s)), f: SY, me: () => me(), name: (p) => NAME[p] ?? "", people: () => PEOPLE.filter((p) => p.role !== "driver").map((p) => [p.id, NAME[p.id] ?? ""] as const), zone: () => C.pack().tz, when: (s) => `${C.date(s * 1000)} ${C.clock(s * 1000)}`, day: (s) => C.date(s * 1000), lang: () => S.lang, langs: () => Object.keys(DATA.i18n).map((l) => [l, DATA.i18n[l]?.native ?? l] as const), notice: (at) => problem(at), problem: (at, text) => { S.at = at; S.msg = text; S.how = t("fd_type_again"); }, box: (...a) => box(...a), choice: (...a) => choice(...a) }, () => Y);
+SAY.shifts = () => { const n = now(); return [{ who: "o1", from: n + 6 * 3600, to: n + 14 * 3600 }, { who: "m1", from: n + 14 * 3600, to: n + 22 * 3600 }]; };
+/** Sample texts, one of them sent, a drill that is over and one that is running. */
+function seedSay(): void {
+  for (const k of Object.keys(SY)) delete SY[k];
+  const dead = new Set(["p4"]), got: { person: string; slip: string }[] = [];
+  Y = new LiveSafetySay(X, () => PLACES, (p) => SPEAKS[p] ?? S.lang, (g) => { if (g.way === "app" && dead.has(g.person)) return false; got.push(g); return true; }); Y.weekday = (s) => syWeekday(s, C.pack().tz);
+  const words = { [S.lang]: { text: t("sy_text_eg"), answers: t("sy_answers_eg").split(/[,،、,]/).map((x) => x.trim()) } }, fire = Y.write("m1", { name: t("sy_name_eg"), kind: "fire", main: S.lang, words }).id!; Y.check("o1", fire); Y.write("m1", { name: t("sy_k_weather"), kind: "weather", main: S.lang, words });
+  ago = 86_400 * 91; const d = Y.startDrill("m1", "Depot 1", 4, fire).id!; ago -= 260; Y.counted("m1", d, 4); Y.end("m1", Y.sent[0]!.id); Y.sent = []; Y.setEvery("m1", "Depot 1", 90);
+  ago = 240; const m = Y.send("m1", fire, { places: ["Depot 1"], practice: false, screens: true, paid: false, at: null, every: [] }).id!; got.slice(-3).forEach((g, i) => { if (i < 2) Y.back(m, g.slip, i); }); ago = 0;
+  Y.startDrill("m1", "Depot 2", 2); Y.addDuty("m1", "m1", now() - 3600, 5); Y.send("m1", fire, { places: [], practice: true, screens: true, paid: false, at: now() + 3 * 86_400, every: [Y.weekday(now() + 3 * 86_400)] });
+}
+const sayView = (): string => `${tabs()}<h2>${esc(t("sy_tab"))}</h2>${GATE.limited ? "" : SAY.sayPage()}`;
+const dutyView = (): string => `${tabs()}<h2>${esc(t("sy_duty_tab"))}</h2>${GATE.limited ? "" : SAY.dutyPage()}`;
 
 // ---- are you safe? ----
 function safeCard(c: SpCheck): string {
@@ -300,14 +323,14 @@ function drawScreen(): void {
   const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-sentry")}</span><strong>${esc(t("scr_board"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures); const i = inc();
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "incident" && i ? detail(i) : S.view === "safe" ? safeView() : S.view === "plans" ? plansView() : S.view === "warnings" ? warningsView() : S.view === "teams" ? teamsView() : S.view === "map" ? mapView() : S.view === "write" && !GATE.limited ? writeView() : board()}</div>${DSH.overlay()}`; const slot = el.querySelector<HTMLElement>("[data-map]"); if (slot) MAP.show(slot, onMap()); }
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "incident" && i ? detail(i) : S.view === "safe" ? safeView() : S.view === "plans" ? plansView() : S.view === "warnings" ? warningsView() : S.view === "teams" ? teamsView() : S.view === "map" ? mapView() : S.view === "say" ? sayView() : S.view === "duty" ? dutyView() : S.view === "write" && !GATE.limited ? writeView() : board()}</div>${DSH.overlay()}`; const slot = el.querySelector<HTMLElement>("[data-map]"); if (slot) MAP.show(slot, onMap()); }
   $("#mark").innerHTML = DATA.brand.body;
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
 function act(a: string): void {
   if (GATE.act(a)) return;
   const [k = "", v = ""] = a.split(":"); const i = inc();
-  if (k === "view") { S.view = v === "safe" || v === "plans" || v === "warnings" || v === "teams" || v === "map" ? v : "board"; S.open = ""; S.msg = ""; S.typed = ""; }
+  if (k === "view") { S.view = v === "safe" || v === "plans" || v === "warnings" || v === "teams" || v === "map" || v === "say" || v === "duty" ? v : "board"; S.open = ""; S.msg = ""; S.typed = ""; }
   else if (k === "open") { const ok = shown().some((y) => y.id === v); S.open = ok ? v : ""; S.view = ok ? "incident" : "board"; S.typed = ""; S.msg = ""; S.well = ""; S.better = ""; S.action = ""; }
   else if (k === "back") { back(); return; }
   else if (i && !GATE.limited && (k === "has" || k === "accept" || k === "note" || k === "hand" || k === "close")) {
@@ -318,7 +341,8 @@ function act(a: string): void {
     else if (r.why === "note_missing" || r.why === "reason_missing") { S.msg = t("scr_need_text"); S.how = t("scr_need_how"); }
     else if (r.why === "person_not_safe") { S.msg = t("scr_not_safe"); S.how = t("fd_ask_manager"); }
     else if (r.why === "steps_open") { S.msg = t("scr_pl_open"); S.how = t("scr_pl_open_how"); }
-  } else if (!GATE.limited) more(k, v, a, i);
+  } else if (!GATE.limited && k === "sy") { S.msg = ""; S.how = ""; SAY.act(a.slice(3)); }
+  else if (!GATE.limited) more(k, v, a, i);
   draw();
 }
 /** Response plans, safe checks and reviews. */
@@ -357,9 +381,9 @@ function more(k: string, v: string, a: string, i: SnIncident | undefined): void 
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "often_late", "urgent", "has_it", "quiet", "pass_on", "sos", "sos_safe", "sos_quiet", "sos_late", "warnings", "no_warnings", "map", "no_note", "closed", "steps_open", "safe_check", "teams_out", "team_alone", "plans", "write_plan", "own_plan", "review"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "often_late", "urgent", "has_it", "quiet", "pass_on", "sos", "sos_safe", "sos_quiet", "sos_late", "warnings", "no_warnings", "map", "no_note", "closed", "steps_open", "safe_check", "say", "say_later", "duty", "teams_out", "team_alone", "plans", "write_plan", "own_plan", "review"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "board"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); S.msg = ""; S.how = ""; S.typed = ""; S.open = ""; S.view = k === "board" || k === "often_late" ? "board" : k === "safe_check" ? "safe" : k === "teams_out" || k === "team_alone" ? "teams" : k === "plans" || k === "own_plan" ? "plans" : k === "write_plan" ? "write" : k === "warnings" || k === "no_warnings" ? "warnings" : k === "map" ? "map" : "incident";
+    GATE.goAfterPin(() => { seed(); S.msg = ""; S.how = ""; S.typed = ""; S.open = ""; S.view = k === "board" || k === "often_late" ? "board" : k === "safe_check" ? "safe" : k === "teams_out" || k === "team_alone" ? "teams" : k === "plans" || k === "own_plan" ? "plans" : k === "write_plan" ? "write" : k === "warnings" || k === "no_warnings" ? "warnings" : k === "map" ? "map" : k === "say" || k === "say_later" ? "say" : k === "duty" ? "duty" : "incident";
       const [theft, van, sos, old] = X.incidents.map((x) => x.id);
       if (k === "often_late") for (const n of [3, 2, 1]) { ago = n * 5000; const id = X.raise({ id: `o${n}`, about: "u3", alarm: "door_opened", level: "warning", t: now() }).id!; ago -= GUARDING.incidents.warning_step_s; X.tick(); X.hasIt(id, "o1"); X.close(id, "o1", "resolved", t("scr_note_hint")); ago = 0; }
       if (k === "urgent" || k === "no_note") S.open = theft!;
@@ -377,6 +401,7 @@ function panel(): void {
       if (k === "closed" || k === "review") S.open = old!;
       if (k === "steps_open") { S.open = theft!; S.at = "incNote"; S.msg = t("scr_pl_open"); S.how = t("scr_pl_open_how"); }
       if (k === "own_plan") { S.at = P.plans.find((p) => p.state === "draft")!.id; S.msg = t("scr_pl_own"); S.how = t("scr_pl_own_how"); }
+      if (k === "say_later") { SY["use"] = "own"; SY["when"] = "week"; }
       if (k === "teams_out") seedTeams();
       if (k === "team_alone") { S.teSecond = ""; S.tePlace = t("scr_te_eg"); more("teplan", "", "teplan", undefined); }
       if (k === "write_plan") more("newplan", "theft", "newplan:theft", undefined);
@@ -389,10 +414,11 @@ function main(): void {
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; const f = el.dataset["field"], v = plain(el.value).slice(0, 200);
+    if (f?.startsWith("sy:")) { SY[f.slice(3)] = plain(el.value).slice(0, 400); if (el.tagName === "SELECT") draw(); return; }
     if (f === "note") S.typed = v; else if (f === "stepText" || f === "stepMin" || f === "well" || f === "better" || f === "action" || f === "stepWho" || f === "actWho" || f === "actDays" || f === "tePlace" || f === "teCarry" || f === "teFirst" || f === "teSecond" || f === "teEvery" || f === "teHours" || f === "teHow") S[f] = v; });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const typing = !!document.activeElement?.getAttribute("data-field"); if (GATE.tick() || (!typing && X.tick() + P.follow() + P.tick() + O.tick() > 0)) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const typing = !!document.activeElement?.getAttribute("data-field"); if (GATE.tick() || (!typing && X.tick() + P.follow() + P.tick() + O.tick() + Y.tick() > 0)) draw(); }, 400);
   REFIT = fitRig($("#rig"), 760); turnNow();
 }
 main(); startTrail();

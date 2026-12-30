@@ -10,6 +10,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { syPhoneHtml } from "../../../ts/src/safetysayparts.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
@@ -34,7 +35,7 @@ import { GUARDING } from "../../../ts/src/guarding.generated.js";
 
 
 declare const DATA: Build;
-const S: PanelState & { moving: boolean; battery: number; said: string; ticks: number; asked: boolean; safe: "" | "safe" | "need_help"; went: boolean; sos: "" | "count" | "waiting" | "gone"; sosAt: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", moving: true, battery: 80, said: "", ticks: 0, asked: false, safe: "", went: false, sos: "", sosAt: 0 };
+const S: PanelState & { moving: boolean; battery: number; said: string; ticks: number; asked: boolean; say: "" | "asks" | "practice" | "read"; said_n: number | null; say_read: boolean; say_went: boolean; safe: "" | "safe" | "need_help"; went: boolean; sos: "" | "count" | "waiting" | "gone"; sosAt: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", moving: true, battery: 80, said: "", ticks: 0, asked: false, say: "", said_n: null, say_read: false, say_went: false, safe: "", went: false, sos: "", sosAt: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -86,6 +87,11 @@ const DSH = panelShell({
   run: (a) => { act(a); }, redraw: () => draw(),
 });
 
+/** A message from LynkSentry (ts/src/safetysay.ts): read or answered by the person signed in; the business gets totals only. */
+function sayPart(): string {
+  if (!S.say) return ""; const answers = t("sy_answers_eg").split(/[,،、,]/).map((x) => x.trim()), wait = S.said_n !== null || S.say_read;
+  return syPhoneHtml({ t, esc: (s) => esc(String(s)), shop: t("sample_shop"), words: { text: t("sy_text_eg"), answers: S.say === "read" ? [] : answers }, practice: S.say === "practice", said: S.said_n, read: S.say_read, waits: wait && !S.say_went, note: (level, text) => noticeHtml(t, { level, text }) });
+}
 /** "Are you safe?" (LynkSentry; services/safe_checks.py for_person and answer): asked of everyone in a place, answered by the person
  *  signed in, with or without sharing a position. The answer waits on the phone without internet and is never shown as sent before it is. */
 function safeAsk(): string {
@@ -230,7 +236,7 @@ function drawScreen(): void {
   const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-motion")}</span><strong>${esc(t("title"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${knockPart()}${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures);
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${knockPart()}${sosPart()}${outPart()}${safeAsk()}${home()}</div>${DSH.overlay()}`; }
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${knockPart()}${sosPart()}${outPart()}${sayPart()}${safeAsk()}${home()}</div>${DSH.overlay()}`; }
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
 function act(a: string): void {
@@ -244,6 +250,7 @@ function act(a: string): void {
   else if (a === "stop") { AGREED.delete(who); ON_SHIFT.delete(who); }        // one tap: nothing more is kept from now on
   else if (a === "start" && AGREED.has(who)) ON_SHIFT.add(who);
   else if (a === "end") ON_SHIFT.delete(who);
+  else if (a === "syread" || a.startsWith("syans:")) { S.say_read = true; if (a !== "syread") S.said_n = Number(a.slice(6)); S.say_went = S.online; }
   else if (a === "answer:safe" || a === "answer:need_help") { S.safe = a === "answer:safe" ? "safe" : "need_help"; S.went = S.online; }
   else if (a === "sos:ask") { S.sos = "count"; S.sosAt = now(); }
   else if (a === "sos:cancel") S.sos = "";
@@ -260,11 +267,11 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "device_off", "only_open", "phone_refused", "safe_ask", "safe_said", "safe_help", "safe_waiting", "team_asked", "team_out", "team_due", "team_late", "team_waiting", "sos_count", "sos_sent", "sos_has_it", "sos_waiting", "crash_asked", "crash_called", "crash_waiting"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "device_off", "only_open", "phone_refused", "message", "message_practice", "message_read", "message_answered", "message_waiting", "safe_ask", "safe_said", "safe_help", "safe_waiting", "team_asked", "team_out", "team_due", "team_late", "team_waiting", "sos_count", "sos_sent", "sos_has_it", "sos_waiting", "crash_asked", "crash_called", "crash_waiting"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); freshSos(); freshOut(k === "team_asked" ? 0 : k === "team_out" || k === "team_waiting" ? 900 : k === "team_due" ? 3700 : k === "team_late" ? 4400 : null); const who = me(); AGREED.delete(who); ON_SHIFT.delete(who); if (k !== "ask") AGREED.add(who); if (k !== "ask" && k !== "off_shift" && !k.startsWith("team_")) ON_SHIFT.add(who); S.moving = k !== "still"; KIT.access.location = k !== "device_off"; SCOPE = k === "only_open" ? "while_using" : k === "phone_refused" ? "none" : "always"; const was = S.battery = 80;
       S.battery = k === "low_battery" ? 15 : k === "last_message" ? 4 : 80; S.said = locBatterySays(was, S.battery) ?? "";
-      S.asked = k.startsWith("safe_"); S.safe = k === "safe_said" ? "safe" : k === "safe_help" || k === "safe_waiting" ? "need_help" : ""; S.went = k !== "safe_waiting"; const off = k === "safe_waiting" || k === "team_waiting" || k === "sos_waiting" || k === "crash_waiting"; if (off || !S.online) { S.online = !off; panel(); }
+      S.asked = k.startsWith("safe_"); S.say = k === "message_practice" ? "practice" : k === "message_read" ? "read" : k.startsWith("message") ? "asks" : ""; S.said_n = k === "message_answered" || k === "message_waiting" ? 0 : null; S.say_read = S.said_n !== null; S.say_went = k === "message_answered"; S.safe = k === "safe_said" ? "safe" : k === "safe_help" || k === "safe_waiting" ? "need_help" : ""; S.went = k !== "safe_waiting"; const off = k === "message_waiting" || k === "safe_waiting" || k === "team_waiting" || k === "sos_waiting" || k === "crash_waiting"; if (off || !S.online) { S.online = !off; panel(); }
       freshKnock(k.startsWith("crash_")); if (k.startsWith("crash_")) { sampleKnock(k === "crash_called" || k === "crash_waiting" ? 61 : 0); }
       if (k === "team_waiting") sayOut("fine");
       if (k.startsWith("sos_")) { S.sos = "count"; S.sosAt = now(); if (k !== "sos_count") sendSos(false); if (k === "sos_has_it") DESK.hasIt(DESK.incidents[0]!.id, "m1"); }
@@ -278,7 +285,7 @@ function main(): void {
   document.addEventListener("input", (e) => { DSH.input(e.target as HTMLInputElement); });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); if (c.dataset["ctl"] === "turn") (window as unknown as { __refit: () => void }).__refit(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (S.safe && !S.went && S.online && S.ticks % 5 === 0) { S.went = true; draw(); }
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (S.safe && !S.went && S.online && S.ticks % 5 === 0) { S.went = true; draw(); } if (S.say_read && !S.say_went && S.online && S.ticks % 5 === 0) { S.say_went = true; draw(); }
     if (S.sos === "count" && GATE.open) { if (now() - S.sosAt >= GUARDING.sos.countdown_s) sendSos(false); draw(); } else if ((S.sos === "waiting" || quietWaits) && S.online) { goSos(); draw(); } if (outWaits && S.online) { OUT.say(outId, "d1", outWaits.what, "app", outWaits.t); outWaits = null; draw(); }
     if (knockShown && S.ticks % 2 === 0) { const a = KNOCK.asks.at(-1), was = `${a?.what}${a?.gone}`; KNOCK.tick(Date.now()); if (a && (a.what === "asking" || was !== `${a.what}${a.gone}`)) draw(); }
     if (S.ticks % 5 === 0 && outId && OUT.tick() > 0) draw(); if (GATE.tick()) draw(); }, 400);
