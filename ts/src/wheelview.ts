@@ -63,7 +63,7 @@ export class WheelPart extends ShopPart<WvState> {
   /** Once the car is back: stars, and words for the company alone. */
   private rateBox(r: CrRental): string {
     const x = r.review; if (x) return `${this.sub(`${this.t("bo_stars_n", { n: this.num(x.stars) })}${x.words ? ` · ${x.words}` : ""}`)}${x.reply ? this.info(`${this.t("bc_st_reply")} ${x.reply}`) : ""}`; if (r.state !== "back") return "";
-    return `<section class="bc-ask">${this.h2(this.t("bc_rate"))}${this.form(this.pick("stars", this.t("bo_stars"), String(this.S.stars), [5, 4, 3, 2, 1].map((n): [string, string] => [String(n), this.t("bo_stars_n", { n: this.num(n) })])))}<label class="bc-f" for="mpwords"><span>${this.e(this.t("bc_rate_more"))}</span><textarea id="mpwords" rows="3" maxlength="1000" data-in="mp:words" placeholder="${this.e(this.t("bc_rate_eg"))}">${this.e(this.S.words)}</textarea></label>${this.acts(this.btn("rate", this.t("bc_rate_send"), "primary"))}</section>`;
+    return `<section class="bc-ask">${this.h2(this.t("bc_rate"))}${this.form(this.pick("stars", this.t("bo_stars"), String(this.S.stars), [5, 4, 3, 2, 1].map((n): [string, string] => [String(n), this.t("bo_stars_n", { n: this.num(n) })])))}<label class="bc-f" for="mpwords"><span>${this.e(this.t("bc_rate_more"))}</span><textarea id="mpwords" rows="3" maxlength="1000" data-in="mp:words" data-draft="car-stars" placeholder="${this.e(this.t("bc_rate_eg"))}">${this.e(this.S.words)}</textarea></label>${this.acts(this.btn("rate", this.t("bc_rate_send"), "primary"))}</section>`;
   }
   private brings(l: readonly { kind: string; n: number }[]): boolean { return l.some((e) => e.n > 0 && (e.kind === "deliver" || e.kind === "collect")); }
   /** What was typed is good enough to book with. */
