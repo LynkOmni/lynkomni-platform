@@ -24948,6 +24948,84 @@
    "report": "ts/test/johnny_ess_more.test.ts and tests/test_essential_links.py; project doc claude/lynkomni-options-lynkessential.md"
   },
   {
+   "id": "ESS-27",
+   "title": "Looking back by month",
+   "does": "Three purchases in January, one of which did not arrive, and one in February; read the sums, the months and what one meter cost over six months",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_keep.test.ts; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
+   "id": "ESS-28",
+   "title": "One purchase left out, another rhythm",
+   "does": "Leave out the next of a weekly purchase, try a limit under today's price, and change it to monthly",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_keep.test.ts; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
+   "id": "ESS-29",
+   "title": "Reminders of one's own",
+   "does": "Remind of the rent each week, stay away for 24 days, and say it is done once",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_keep.test.ts; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
+   "id": "ESS-30",
+   "title": "A plan that ends",
+   "does": "Buy seven days of data and be told three days before it ends, not sooner and not after",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_keep.test.ts; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
+   "id": "ESS-31",
+   "title": "Bills paid together, one paid elsewhere",
+   "does": "Pay two bills in one go where one payment fails, and say another was already paid elsewhere",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_keep.test.ts; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
+   "id": "ESS-32",
+   "title": "The code on a paper bill, all on screen",
+   "does": "Scan a bill, pay it, find it by month, take it as a file, keep a reminder and mark a bill as paid, with refusals for a day that does not exist",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_keep.test.ts; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
    "id": "BET-01",
    "title": "A derby Saturday",
    "does": "600 bets of 10.00 at odds of 2.00 × 1.50; 90 win 30.00 and are paid. The drawer: 1,000.00 + 6,000.00 − 2,700.00 = 4,300.00.",

@@ -3287,6 +3287,13 @@
      "lynkomni": "The providers themselves say whose number it is, never a guess; plans by what they hold and how long they last; what an operator adds with its last day; a bill, meter or number checked and saved before anything is paid; a link that asks somebody to pay shows only the last digits, is paid once and ends by itself; a voucher as a present opens on its day; words the person sends themselves; how to use each kind of code",
      "built": true,
      "where": "core/essential.py links and plans, services/essential_links.py, ts/src/essentialmore.ts, ts/src/essentialmoreview.ts"
+    },
+    {
+     "id": "keeping_track",
+     "leader": "Bills due are paid together or marked as paid elsewhere, payments are looked back on by month and kind and taken as a file, one's own reminders are kept, a plan's end is told, a regular payment is left out or changed, and the code on a paper bill is scanned",
+     "lynkomni": "Each bill stays its own payment, so one that fails gives back only its own money; money that came back is never counted as spent; what one meter or number cost is shown month by month; a changed limit is never below today's price; days missed do not come back one by one; the end of a plan comes only from the person's own purchase; a bill's code is read on the device and no picture is kept",
+     "built": true,
+     "where": "core/essential.py keep, services/essential_keep.py, ts/src/essentialkeep.ts, ts/src/essentialkeepview.ts"
     }
    ],
    "tasks_target": 20,
@@ -3316,7 +3323,13 @@
     "ESS-23",
     "ESS-24",
     "ESS-25",
-    "ESS-26"
+    "ESS-26",
+    "ESS-27",
+    "ESS-28",
+    "ESS-29",
+    "ESS-30",
+    "ESS-31",
+    "ESS-32"
    ],
    "status": "building",
    "compared": "2026-12-25"

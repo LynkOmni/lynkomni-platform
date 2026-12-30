@@ -26,7 +26,7 @@ test("ESS-21: the network comes from the providers, and plans are chosen by what
   const all = k.find("data", "RW").flatMap((p) => p.offers("data")); assert.deepEqual(esPlans(all, "all").map((o) => o.id), ["d3", "b5"]); assert.deepEqual(esPlans(all, "data", 28).map((o) => o.id), ["d10"], "30 days is at least 28; 7 days is not");
 });
 test("ESS-22: a bill is added before anything is paid, and the provider is asked first", () => {
-  const { k, L } = make(); assert.deepEqual(L.add("Home", "power_bill", "sp", "RW", "20260102", true), { refused: "not_known" }); assert.deepEqual(L.add(" ", "power_bill", "sp", "RW", "20260101", true), { refused: "name" });
+  const { k, L } = make(); assert.deepEqual(L.add("Home", "power_bill", "sp", "RW", "20260777", true), { refused: "not_known" }); assert.deepEqual(L.add(" ", "power_bill", "sp", "RW", "20260101", true), { refused: "name" });
   const r = L.add("Home", "power_bill", "sp", "RW", "20260101", true); assert.equal("holder" in r && r.holder, "A•• S•••"); assert.equal(k.buys.size, 0); assert.deepEqual(k.billsDue().map((x) => [x.total, x.day - DAY]), [[4200, 2]], "42.00, due in two days"); assert.ok(k.rename(k.saved[0]!.id, " Shop ")); assert.equal(k.saved[0]!.name, "Shop"); assert.equal(k.rename(k.saved[0]!.id, " "), false);
 });
 test("ESS-23: somebody pays for a number they never see whole, once", () => {
