@@ -35,6 +35,18 @@ class Register(unittest.TestCase):
             else:
                 self.assertEqual(u["use"], "drawing"); self.assertGreater(len(u["why"]), 20, u["id"])
 
+    def test_only_the_engines_nobody_sees_are_left_to_drawings(self):      # owner, 30 December 2026, 10:28
+        with open(os.path.join(ROOT, "catalog", "products.v1.json"), encoding="utf-8") as f:
+            engines = {e["family"] for e in json.load(f)["engines"]}
+        self.assertEqual({u["family"] for u in PH.uses("drawing")}, engines)
+
+    def test_the_careful_ones_stay_careful(self):
+        for use, tags in (("lynkbet", "football, stadium, money"), ("lynkbet", "casino, football, ball"), ("lynkvote", "vote, ballot, box, flag"),
+                          ("lynkvote", "vote, box, trump"), ("lynkvcard", "card, payment, visa"), ("lynkexchange", "coins, money, bitcoin")):
+            self.assertFalse(PH.match(PH.USES[use], tags)[0], (use, tags))
+        for use, tags in (("lynkbet", "football, stadium, grass"), ("lynkvote", "vote, ballot box"), ("lynkvcard", "card, contactless, payment")):
+            self.assertTrue(PH.match(PH.USES[use], tags)[0], (use, tags))
+
     def test_it_is_free_and_shows_no_face(self):
         self.assertIs(PH.P["source"]["paid"], False)
         self.assertIs(PH.P["people"]["faces"], False)
@@ -88,7 +100,7 @@ class Fallback(unittest.TestCase):
         self.assertEqual(self.show("again")["photo"]["id"], 7)
 
     def test_only_a_fitting_unchanged_photo_goes_in(self):
-        for pick in ("lynkvote:7", "booking_flights:7", "lynkpos:7"):
+        for pick in ("lynkmpay:7", "booking_flights:7", "lynkpos:7"):
             with self.assertRaises(ValueError):
                 K.keep(self.got, [pick], self.doc, self.root)
         with open(os.path.join(self.got, "a.webp"), "wb") as f:
@@ -101,7 +113,7 @@ class Fallback(unittest.TestCase):
         self.assertEqual(self.show()["kind"], "photo")
 
     def test_the_drawing_steps_in_every_other_time(self):
-        self.assertEqual(self.show("lynkvote")["why"], "decided")
+        self.assertEqual(self.show("lynkmpay")["why"], "decided")
         self.assertEqual(self.show("lynkpos")["why"], "none_approved")
         self.assertEqual(self.show("market")["why"], "none_approved")         # a video alone never stands without its photo
         self.assertEqual(self.show(screen="payment")["why"], "protected_screen")

@@ -1362,92 +1362,464 @@
   {
    "id": "lynkvcard",
    "family": "lynkvcard",
-   "use": "drawing",
-   "why": "A card photo would show a real bank's card or number; LynkOmni draws its own cards.",
+   "use": "photo",
+   "purpose": "Paying with a card held close to a reader, with no card brand, name or number to be read, for the page about cards",
+   "place": "section",
+   "search": [
+    "contactless payment card",
+    "card payment terminal shop"
+   ],
+   "needs": [
+    [
+     "card",
+     "payment",
+     "contactless"
+    ],
+    [
+     "payment",
+     "terminal",
+     "shopping",
+     "pay",
+     "contactless",
+     "purchase"
+    ]
+   ],
+   "refuse": [
+    "visa",
+    "mastercard",
+    "amex",
+    "bitcoin",
+    "crypto",
+    "playing",
+    "poker",
+    "greeting",
+    "casino"
+   ],
    "fallback": "product-vcard"
-  },
-  {
-   "id": "lynkops",
-   "family": "lynkops",
-   "use": "drawing",
-   "why": "A bundle of three services; its drawing shows the three together.",
-   "fallback": "product-ops"
-  },
-  {
-   "id": "lynksuite",
-   "family": "lynksuite",
-   "use": "drawing",
-   "why": "A bundle of nine services; its drawing shows the nine together.",
-   "fallback": "product-suite"
-  },
-  {
-   "id": "lynkstat",
-   "family": "lynkstat",
-   "use": "drawing",
-   "why": "A photo of a screen shows made-up figures and another company's program.",
-   "fallback": "product-stat"
-  },
-  {
-   "id": "lynkchat",
-   "family": "lynkchat",
-   "use": "drawing",
-   "why": "A photo of a phone shows another company's chat app.",
-   "fallback": "product-chat"
-  },
-  {
-   "id": "lynkassist",
-   "family": "lynkassist",
-   "use": "drawing",
-   "why": "An assistant is not a person or a robot, so neither may stand for it.",
-   "fallback": "product-assist"
-  },
-  {
-   "id": "lynkdev",
-   "family": "lynkdev",
-   "use": "drawing",
-   "why": "A photo of code shows someone else's code and program.",
-   "fallback": "product-dev"
-  },
-  {
-   "id": "lynksurvey",
-   "family": "lynksurvey",
-   "use": "drawing",
-   "why": "A photo of a form carries writing, which the picture scanner refuses.",
-   "fallback": "product-survey"
   },
   {
    "id": "lynkvote",
    "family": "lynkvote",
-   "use": "drawing",
-   "why": "Ballots, flags and crowds point to a real election or side.",
+   "use": "photo",
+   "purpose": "A ballot box or a hand casting a vote, with no party, flag, candidate or country, for the page about voting",
+   "place": "section",
+   "search": [
+    "ballot box vote",
+    "voting ballot"
+   ],
+   "needs": [
+    [
+     "vote",
+     "ballot",
+     "voting",
+     "election"
+    ],
+    [
+     "box",
+     "ballot",
+     "hand",
+     "democracy",
+     "choice",
+     "urn"
+    ]
+   ],
+   "refuse": [
+    "trump",
+    "president",
+    "party",
+    "protest",
+    "demonstration",
+    "candidate",
+    "parliament",
+    "communism",
+    "crowd"
+   ],
    "fallback": "product-vote"
   },
   {
    "id": "lynkbet",
    "family": "lynkbet",
-   "use": "drawing",
-   "why": "Betting is never made attractive; the law limits its pictures.",
+   "use": "photo",
+   "purpose": "A football on the grass or an empty stadium, the sport itself; never money, winning, a casino or a slip, for the page about betting shops",
+   "place": "section",
+   "search": [
+    "football stadium grass",
+    "soccer ball field"
+   ],
+   "needs": [
+    [
+     "football",
+     "soccer",
+     "stadium"
+    ],
+    [
+     "stadium",
+     "grass",
+     "field",
+     "ball",
+     "pitch",
+     "sport"
+    ]
+   ],
+   "refuse": [
+    "casino",
+    "money",
+    "poker",
+    "gambling",
+    "win",
+    "winner",
+    "bet",
+    "betting",
+    "club",
+    "fans",
+    "crowd",
+    "american"
+   ],
    "fallback": "product-bet"
+  },
+  {
+   "id": "lynkops",
+   "family": "lynkops",
+   "use": "photo",
+   "purpose": "A tidy work table from above, where a business is run, for the page about the office bundle",
+   "place": "section",
+   "search": [
+    "office desk top view work"
+   ],
+   "needs": [
+    [
+     "office",
+     "business",
+     "workplace"
+    ],
+    [
+     "desk",
+     "table",
+     "work",
+     "workspace"
+    ]
+   ],
+   "refuse": [
+    "apple",
+    "macbook",
+    "iphone"
+   ],
+   "fallback": "product-ops"
+  },
+  {
+   "id": "lynksuite",
+   "family": "lynksuite",
+   "use": "photo",
+   "purpose": "A modern business building, for the page about the bundle of nine services",
+   "place": "section",
+   "search": [
+    "modern office building architecture"
+   ],
+   "needs": [
+    [
+     "office",
+     "business",
+     "skyscraper"
+    ],
+    [
+     "building",
+     "architecture",
+     "modern",
+     "facade"
+    ]
+   ],
+   "refuse": [
+    "war",
+    "ruin",
+    "abandoned"
+   ],
+   "fallback": "product-suite"
+  },
+  {
+   "id": "lynkstat",
+   "family": "lynkstat",
+   "use": "photo",
+   "purpose": "Charts printed on paper on a desk, for the page about figures",
+   "place": "section",
+   "search": [
+    "charts paper analysis",
+    "statistics graph business"
+   ],
+   "needs": [
+    [
+     "chart",
+     "charts",
+     "graph",
+     "statistics",
+     "analysis"
+    ],
+    [
+     "business",
+     "paper",
+     "office",
+     "finance",
+     "data"
+    ]
+   ],
+   "refuse": [
+    "bitcoin",
+    "crypto",
+    "virus",
+    "corona",
+    "covid",
+    "trading"
+   ],
+   "fallback": "product-stat"
+  },
+  {
+   "id": "lynkchat",
+   "family": "lynkchat",
+   "use": "photo",
+   "purpose": "A hand holding a phone, with no other company's app to be seen, for the page about chatting with customers",
+   "place": "section",
+   "search": [
+    "hand holding smartphone",
+    "mobile phone message"
+   ],
+   "needs": [
+    [
+     "smartphone",
+     "phone",
+     "mobile"
+    ],
+    [
+     "hand",
+     "message",
+     "communication",
+     "hands",
+     "chat",
+     "typing"
+    ]
+   ],
+   "refuse": [
+    "whatsapp",
+    "facebook",
+    "instagram",
+    "tiktok",
+    "twitter",
+    "telegram",
+    "messenger",
+    "old",
+    "rotary"
+   ],
+   "fallback": "product-chat"
+  },
+  {
+   "id": "lynkassist",
+   "family": "lynkassist",
+   "use": "photo",
+   "purpose": "Two hands meeting to help, never a robot, for the page about help at work",
+   "place": "section",
+   "search": [
+    "helping hands support",
+    "hands teamwork"
+   ],
+   "needs": [
+    [
+     "help",
+     "support",
+     "helping",
+     "teamwork",
+     "assistance"
+    ],
+    [
+     "hands",
+     "hand",
+     "together"
+    ]
+   ],
+   "refuse": [
+    "robot",
+    "android",
+    "humanoid",
+    "prayer",
+    "elderly",
+    "hospital"
+   ],
+   "fallback": "product-assist"
+  },
+  {
+   "id": "lynkdev",
+   "family": "lynkdev",
+   "use": "photo",
+   "purpose": "Server racks or cables in order, for the page for developers",
+   "place": "section",
+   "search": [
+    "server rack data center",
+    "network cables"
+   ],
+   "needs": [
+    [
+     "server",
+     "network",
+     "datacenter",
+     "computer"
+    ],
+    [
+     "rack",
+     "cables",
+     "cable",
+     "data",
+     "technology",
+     "technik"
+    ]
+   ],
+   "refuse": [
+    "hacker",
+    "hacking",
+    "crime",
+    "bitcoin",
+    "mining"
+   ],
+   "fallback": "product-dev"
+  },
+  {
+   "id": "lynksurvey",
+   "family": "lynksurvey",
+   "use": "photo",
+   "purpose": "A pen and a form being filled in, for the page about surveys",
+   "place": "section",
+   "search": [
+    "checklist pen form",
+    "questionnaire pen"
+   ],
+   "needs": [
+    [
+     "checklist",
+     "survey",
+     "questionnaire",
+     "form",
+     "feedback"
+    ],
+    [
+     "pen",
+     "paper",
+     "list",
+     "check",
+     "office"
+    ]
+   ],
+   "refuse": [
+    "exam",
+    "medical",
+    "corona",
+    "tax"
+   ],
+   "fallback": "product-survey"
   },
   {
    "id": "lynkexchange",
    "family": "lynkexchange",
-   "use": "drawing",
-   "why": "Banknotes show real people, and copying them is limited by law.",
+   "use": "photo",
+   "purpose": "Coins of several countries, for the page about changing money; never a note with a person on it",
+   "place": "section",
+   "search": [
+    "foreign coins currency",
+    "coins world currency"
+   ],
+   "needs": [
+    [
+     "coins",
+     "coin"
+    ],
+    [
+     "currency",
+     "money",
+     "foreign",
+     "exchange",
+     "euro",
+     "cent"
+    ]
+   ],
+   "refuse": [
+    "bitcoin",
+    "crypto",
+    "cryptocurrency",
+    "ethereum",
+    "banknotes",
+    "notes",
+    "bills"
+   ],
    "fallback": "product-exchange"
   },
   {
    "id": "lynksentry",
    "family": "lynksentry",
-   "use": "drawing",
-   "why": "Theft and calls for help are never shown with a real scene.",
+   "use": "photo",
+   "purpose": "Lights of a watch room or a lit street at night, calm and safe, for the page about protection",
+   "place": "section",
+   "search": [
+    "street lights night city",
+    "padlock door security"
+   ],
+   "needs": [
+    [
+     "security",
+     "padlock",
+     "lock",
+     "lights",
+     "streetlight"
+    ],
+    [
+     "night",
+     "door",
+     "safety",
+     "protection",
+     "city",
+     "street",
+     "secure"
+    ]
+   ],
+   "refuse": [
+    "love",
+    "crime",
+    "thief",
+    "burglar",
+    "police",
+    "accident",
+    "prison"
+   ],
    "fallback": "product-sentry"
   },
   {
    "id": "lynkcheck",
    "family": "lynkcheck",
-   "use": "drawing",
-   "why": "A photo of an identity paper shows a real person's details.",
+   "use": "photo",
+   "purpose": "Something being looked at closely, with no person's paper to be read, for the page about checking",
+   "place": "section",
+   "search": [
+    "barcode scanner",
+    "magnifying glass document"
+   ],
+   "needs": [
+    [
+     "scanner",
+     "scan",
+     "magnifying",
+     "magnifier"
+    ],
+    [
+     "barcode",
+     "glass",
+     "document",
+     "search",
+     "check",
+     "package",
+     "warehouse"
+    ]
+   ],
+   "refuse": [
+    "medical",
+    "hospital",
+    "brain",
+    "detective",
+    "mri"
+   ],
    "fallback": "product-check"
   },
   {
