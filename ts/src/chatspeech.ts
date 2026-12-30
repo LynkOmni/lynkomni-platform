@@ -8,7 +8,7 @@ import { CHAT } from "./chat.generated.js";
 import { checkMeaning } from "./chatexact.js";
 import { CHAT_WORLD } from "./chatworld.generated.js";
 import { SERVICE } from "./service.generated.js";
-import type { CallDesk } from "./chatteam.js";
+import type { CallDesk } from "./chatcall.js";
 import type { CwRes } from "./chatreach.js";
 
 const SP_RULES = CHAT_WORLD.team.speech, SP_CODES = SERVICE.code_words as Record<string, readonly string[]>;

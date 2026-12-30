@@ -1,9 +1,9 @@
 /** LynkChat's page "Calls" (part 3; catalog/chat-world.v1.json 21 to 24, 26 and 37): a practice call that goes on after the line drops, captions in the reader's own language with the original beside them, a picture both sides mark, a sign
- *  language interpreter, and a call back; no call is ever recorded. It adds to ts/src/cwkeep.ts and uses only ts/src/chatteam.ts
+ *  language interpreter, and a call back; no call is ever recorded. It adds to ts/src/cwkeep.ts and uses only ts/src/chatcall.ts
  *  CallDesk and ts/src/chatspeech.ts. No call leaves the page: real calls and their words go through the licensed partners (ledger
  *  svc_call_partner and chat_speech), and until one is signed the page says so. */
-import { CallDesk } from "./chatteam.js";
-import type { ChatCall } from "./chatteam.js";
+import { CallDesk } from "./chatcall.js";
+import type { ChatCall } from "./chatcall.js";
 import { Interpreters, LiveCaptions } from "./chatspeech.js";
 import type { SpSeen, SpTurn } from "./chatspeech.js";
 import { CHAT_WORLD } from "./chatworld.generated.js";

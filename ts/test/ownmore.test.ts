@@ -1,0 +1,33 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { OwnMore, omMay } from "../src/ownmore.js";
+import type { ChatMsg } from "../src/chatview.js";
+
+let clock = Date.parse("2026-12-30T10:00:00Z"), online = true, open = ["a", "b", "c", "d", "e", "f", "g"];
+const more = (): OwnMore => new OwnMore({ t: (k, v) => (v ? `${k}(${Object.values(v).join(",")})` : k), icon: () => "", esc: (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;"), lang: () => "en", clock: () => "today", now: () => clock, chip: (s) => s, online: () => online,
+  chats: () => open.map((id) => ({ id, name: `Shop ${id}` })), name: (c) => `Shop ${c}`, said: () => ({ lang: "fr", text: "Nous ouvrons à 8 heures aujourd'hui." }), reads: (x) => (x.startsWith("Nous ouvrons à 8 heures") ? "We open at 8 today." : null) });
+const msg = (o: Partial<ChatMsg> = {}): ChatMsg => ({ id: "m1", author: "business", out: false, text: "Hi", at: clock, state: "accepted", ...o });
+
+test("only words, a photo or a file go on; never a bill, a vote, a place, a line or a removed message", () => {
+  assert.ok(omMay(msg())); for (const kind of ["photo", "file"]) assert.ok(omMay(msg({ text: "", card: { kind, label: "x" } }))); for (const kind of ["invoice", "poll", "place", "vote_invitation", "text"]) assert.ok(!omMay(msg({ card: { kind, label: "x" } })), kind);
+  assert.ok(!omMay(msg({ removed: true }))); assert.ok(!omMay(msg({ line: { kind: "left" } }))); assert.ok(!omMay(msg({ text: " " }))); assert.ok(!omMay(msg({ agentOnly: true })));
+});
+test("a message goes to at most five chats, never back to its own, and never to one that closed meanwhile", () => {
+  const v = more(); v.act("on:m1", "a"); assert.ok(!v.onHtml("a", "Hi").includes("oc:onto:a")); assert.deepEqual(v.act("onsend", "a"), {}); v.act("onto:a", "a"); v.act("onto:zz", "a"); assert.equal(v.onTo.size, 0);
+  for (const x of ["b", "c", "d", "e", "f", "g"]) v.act(`onto:${x}`, "a"); assert.deepEqual([...v.onTo], ["b", "c", "d", "e", "f"]); v.act("onto:c", "a"); open = open.filter((x) => x !== "d"); assert.deepEqual(v.act("onsend", "a").on, { msg: "m1", to: ["b", "e", "f"] }); assert.ok(v.onHtml("a", "").includes("Shop b, Shop e, Shop f")); v.act("call", "a"); assert.equal(v.onHtml("a", ""), "");
+  open = ["a", "b", "c", "d"]; v.sentOn.add("n"); assert.ok(v.onNote(msg({ id: "n" })).includes("oc_on_note")); assert.equal(v.onNote(msg({ id: "n", removed: true })), "");
+});
+test("one practice call: captions only when asked, checked translation, a dropped line goes on for 30 minutes, nothing left at the end", () => {
+  const v = more(); online = false; v.act("callnow", "a"); assert.equal(v.live(), undefined, "never offline"); online = true; v.act("call", "a"); assert.ok(v.callHtml("a").includes("oc_norec")); v.act("callnow", "a"); v.act("callvideo", "b"); assert.equal(v.desk.calls.size, 1, "one call at a time"); assert.ok(v.callHtml("b").includes("Shop a"), "the call says who it is with");
+  assert.ok(!v.callHtml("a").includes("Nous")); v.act("callcap", "a"); v.act("callnext", "a"); assert.ok(v.callHtml("a").includes("cw_sp_live")); v.act("callnext", "a"); assert.ok(v.callHtml("a").includes("We open at 8 today.") && v.callHtml("a").includes("Nous ouvrons"));
+  clock += 5 * 60_000; v.act("calldrop", "a"); clock += 10 * 60_000; assert.ok(v.callHtml("a").includes("cw_cl_dropped(20)")); v.act("callon", "a"); clock += 2 * 60_000; assert.ok(v.callHtml("a").includes("cw_cl_now(7)")); v.act("callend", "a"); assert.ok(!v.callHtml("a").includes("Nous")); assert.ok(v.callHtml("a").includes("7 minutes"));
+  v.act("callnow", "a"); v.act("calldrop", "a"); clock += 31 * 60_000; v.act("callon", "a"); assert.equal(v.live(), undefined, "after a long break it is a new call"); v.act("callnow", "a"); v.endHere("b"); assert.ok(v.live()); v.endHere("a"); assert.equal(v.live(), undefined);
+});
+test("being called back: one time for a chat, and it can be taken back", () => {
+  const v = more(); v.act("call", "a"); v.act("backin:45", "a"); assert.equal(v.desk.backs.length, 0, "only the times shown"); v.act("backin:30", "a"); v.act("backin:60", "a"); assert.equal(v.desk.backs.length, 1); assert.ok(v.callHtml("a").includes("cw_cl_backs(60)")); v.act("backno", "a"); assert.equal(v.desk.backs.length, 0);
+});
+test("asking everyone: two different answers, one vote each, only the asker ends it, and who left no longer counts", () => {
+  const v = more(), first = v.sample("s", { record: "Lunch", opener: "Grace", friend: "Paul", staff: "Ama", me: "You", question: "What?", options: ["Pizza", "Rice", "Salad"] }); assert.ok(v.groupHead("s").includes("oc_g_sub(4)")); assert.ok(v.pollHtml(first).includes("oc_p_lead(Pizza)")); assert.ok(!v.pollHtml(first).includes("pollend"), "not the asker"); v.act(`pollend:${first}`, "s"); v.act(`vote:${first}:1`, "s"); assert.ok(v.pollHtml(first).includes("oc_p_tie")); v.act(`vote:${first}:0`, "s"); assert.ok(v.pollHtml(first).includes("pp_n_votes(2)"));
+  v.act("poll", "s"); v.typed("pq", "Where?"); v.typed("po:0", "Office"); v.typed("po:1", "Office"); assert.deepEqual(v.act("pollsend", "s"), {}); assert.ok(v.groupBefore("s").includes("oc_p_why_how")); v.typed("po:1", "Park"); for (let i = 0; i < 9; i++) v.act("pollmore", "s"); assert.equal(v.asking!.o.length, 6); const id = v.act("pollsend", "s").card!.label; assert.equal(v.asking, null); v.others(id); assert.ok(v.pollHtml(id).includes("oc_p_tie"));
+  v.act(`pollend:${id}`, "s"); v.act(`vote:${id}:0`, "s"); assert.ok(v.pollHtml(id).includes("oc_p_over") && v.pollHtml(id).includes("disabled")); v.act("gleave", "s"); assert.ok(v.groupChoices("s").includes("oc_g_leave_ask")); v.act("gleaveyes", "s"); assert.ok(!v.isIn("s")); assert.ok(v.groupBefore("s").includes("oc_g_left")); assert.equal(v.groupChoices("s"), ""); assert.ok(v.pollHtml(first).includes("pp_n_votes(1)"), "my vote went with me");
+});

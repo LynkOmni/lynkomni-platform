@@ -11,7 +11,7 @@ export type ShAbout = (typeof SHA.about)[number];
 export interface ShPerson { id: string; name: string; staff: boolean; from: number; joined: number; until: number | null; left: number | null }
 export interface ShLine { n: number; by: string; kind: "text" | "joined" | "left" | "vote" | "ended"; text: string; at: number }
 export interface ShItem { id: string; by: string; sku: string; quantity: number; price: number }
-export interface ShVote { id: string; question: string; options: string[]; votes: Map<string, number>; closed: boolean }
+export interface ShVote { id: string; by: string; question: string; options: string[]; votes: Map<string, number>; closed: boolean }
 export interface SharedChat {
   id: string; about: ShAbout; record: string; opener: string; people: ShPerson[]; lines: ShLine[]; link: { code: string; ends: number } | null; asked: Set<string>;
   items: ShItem[]; currency: string; votes: ShVote[]; brings: { what: string; who: string | null }[]; paid: Map<string, number>; frozen: { person: string; owes: number }[] | null; ended: number | null;
@@ -101,9 +101,11 @@ export class LiveShared {
   ask(chat: string, by: string, question: string, options: string[], at: number): CwRes {
     const c = this.chats.get(chat); if (!c || c.ended !== null || !this.here(c, by)) return { ok: false, why: "chat" };
     const os = options.map((o) => o.trim()).filter(Boolean); if (!question.trim() || os.length < 2 || os.length > SHA.options_max || new Set(os).size !== os.length) return { ok: false, why: "options" };
-    const id = this.id("vt"); c.votes.push({ id, question: question.trim(), options: os, votes: new Map(), closed: false }); this.say(c, by, "vote", question.trim(), at); return { ok: true, id };
+    const id = this.id("vt"); c.votes.push({ id, by, question: question.trim(), options: os, votes: new Map(), closed: false }); this.say(c, by, "vote", question.trim(), at); return { ok: true, id };
   }
-  vote(chat: string, vote: string, who: string, option: number): CwRes { const c = this.chats.get(chat), v = c?.votes.find((x) => x.id === vote); if (!c || !v || v.closed || !this.here(c, who)) return { ok: false, why: "chat" }; if (!v.options[option]) return { ok: false, why: "options" }; v.votes.set(who, option); return { ok: true }; }
+  vote(chat: string, vote: string, who: string, option: number): CwRes { const c = this.chats.get(chat), v = c?.votes.find((x) => x.id === vote); if (!c || !v || v.closed || c.ended !== null || !this.here(c, who)) return { ok: false, why: "chat" }; if (!v.options[option]) return { ok: false, why: "options" }; v.votes.set(who, option); return { ok: true }; }
+  /** The person who asked ends the vote; the answers stay as they are. */
+  closeVote(chat: string, vote: string, by: string): CwRes { const c = this.chats.get(chat), v = c?.votes.find((x) => x.id === vote); if (!c || !v || v.closed || v.by !== by || !this.here(c, by)) return { ok: false, why: "chat" }; v.closed = true; return { ok: true }; }
   /** The counts, and the winner; null on a tie, which people settle themselves. Someone who left no longer counts. */
   result(chat: string, vote: string): { counts: number[]; winner: number | null } {
     const c = this.chats.get(chat)!, v = c.votes.find((x) => x.id === vote)!, counts = v.options.map(() => 0); for (const [who, o] of v.votes) if (this.here(c, who)) counts[o]!++;

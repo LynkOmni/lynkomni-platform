@@ -53,7 +53,7 @@ export function chatPictureHtml(reg: ChatRegister, who: "assistant" | "support",
 }
 /** Who wrote a message, beyond its author: an agent's display name (never the legal name), whether they are a supervisor, the
  *  business they answer for with its own logo, or a business's own assistant. */
-export interface ChatFrom { name?: string; supervisor?: boolean; business?: string; logoHtml?: string; ownAssistant?: boolean }
+export interface ChatFrom { name?: string; supervisor?: boolean; business?: string; logoHtml?: string; ownAssistant?: boolean; /** Another customer in a shared chat: their name alone. */ guest?: boolean }
 export interface ChatChoice { id: string; label: string }
 export interface ChatField { id: string; kind: "date" | "option" | "place" | "address_confirm" | "number" | "short_text"; label: string; options?: readonly string[];
   /** the host's own example when the field asks for something specific (a sample order number from the id registry) */
@@ -78,6 +78,7 @@ export interface ChatMsg {
 export interface ThreadView {
   /** What else the reader may do with one message (answer, mark, a quick word), shown with its details. */ moreFor?: (m: ChatMsg) => string;
   /** A search opened the chat at this message. */ here?: string;
+  /** Nothing more can be written here (a shared chat the person left). */ closed?: boolean;
   id: string; kind: string; title: string; side: "internal" | "external";
   msgs: readonly ChatMsg[];
   /** a live sign from the other side, while both sides are online */
@@ -169,6 +170,7 @@ function chTools(reg: ChatRegister, look: ChatLook, m: ChatMsg, act: string): st
  *  'Ama · Kivu Fresh Market' for a business's staff, a business's own assistant with the LynkAssist badge and 'Not a person'. */
 function chWho(reg: ChatRegister, look: ChatLook, m: ChatMsg): string {
   if (m.out) return "";
+  if (m.from?.guest) return `<span class="ch-who" data-who="guest" data-names="off"><span dir="auto">${chEsc(m.from.name ?? "")}</span></span>`;
   const lab = identityLabel(reg, m.author, { name: m.from?.name, supervisor: m.from?.supervisor, business: m.from?.business, ownAssistant: m.from?.ownAssistant });
   if (!lab) return "";
   const mark = lab.picture === "support" ? chatPictureHtml(reg, "support", "label") : lab.badge === "assistant" ? chatPictureHtml(reg, "assistant", "label")
@@ -267,7 +269,7 @@ export function threadHtml(reg: ChatRegister, look: ChatLook, v: ThreadView): st
   return `<div class="ch-thread" data-kind="${chEsc(v.kind)}">${top}
     <div class="ch-msgs" role="log" aria-label="${chEsc(v.title)}">${v.msgs.map((m) => `${m.id === v.unreadFrom ? `<p class="ch-unread"><span>${chEsc(look.t("ch_unread_line"))}</span></p>` : ""}${((x) => (x && m.id === v.here ? `<div class="ch-here" data-ch-here>${x}</div>` : x))(messageHtml(reg, look, m, v, m.replyTo ? byId.get(m.replyTo) : undefined))}`).join("")}</div>
     ${signHtml(reg, look, v)}${conn ? `<p class="ch-conn" role="status">${look.icon(v.online ? "ui-sync" : "ui-offline")}<span>${chEsc(look.t(conn.words, { n: conn.n }))}</span></p>` : ""}
-    ${details ? detailsHtml(reg, look, details, act, v.moreFor?.(details)) : ""}${warningHtml(look, v.warning ?? [], act)}${v.beforeCompose ?? ""}${composerHtml(look, v)}
+    ${details ? detailsHtml(reg, look, details, act, v.moreFor?.(details)) : ""}${warningHtml(look, v.warning ?? [], act)}${v.beforeCompose ?? ""}${v.closed ? "" : composerHtml(look, v)}
     ${v.local ? "" : `<p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p>`}</div>`;
 }
 

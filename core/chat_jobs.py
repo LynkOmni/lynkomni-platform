@@ -128,12 +128,17 @@ class Shared:
         if not s._open(by): return "chat"
         os_ = [o.strip() for o in options if o.strip()]
         if not question.strip() or not 2 <= len(os_) <= SHARED["options_max"] or len(set(os_)) != len(os_): return "options"
-        s.d["votes"].append({"question": question.strip(), "options": os_, "votes": {}}); s._say(by, "vote", question.strip(), at); return ""
+        s.d["votes"].append({"question": question.strip(), "options": os_, "votes": {}, "by": by, "closed": False}); s._say(by, "vote", question.strip(), at); return ""
 
     def vote(s, n, who, option):
-        if not 0 <= n < len(s.d["votes"]) or not s._here(who): return "chat"
+        if not 0 <= n < len(s.d["votes"]) or s.d["votes"][n].get("closed") or s.d["ended"] is not None or not s._here(who): return "chat"
         if not 0 <= option < len(s.d["votes"][n]["options"]): return "options"
         s.d["votes"][n]["votes"][who] = option; return ""
+
+    def close_vote(s, n, by):
+        """The person who asked ends the vote; the answers stay as they are."""
+        if not 0 <= n < len(s.d["votes"]) or s.d["votes"][n].get("closed") or s.d["votes"][n].get("by") != by or not s._here(by): return "chat"
+        s.d["votes"][n]["closed"] = True; return ""
 
     def result(s, n):
         v = s.d["votes"][n]; counts = [0] * len(v["options"])

@@ -200,7 +200,7 @@ def job_vectors():
         for n in range(3): steps.append(["order", f"p{n}", ["rice", n + 1, 333], at, x.order(f"p{n}", "rice", n + 1, 333)])
         if i % 3 == 0: steps.append(["agree", "p0", [101], at, x.agree("p0", 101)])
         for _ in range(r.randrange(10, 70)):
-            at += r.choice([0, 0, 1, 1, 30, 1500]); who = f"p{r.randrange(24 if i % 6 == 1 else 6)}"; k = r.choice(["invite", "join", "leave", "write", "write", "order", "order", "agree", "paid", "paid", "paid", "ask", "vote", "vote", "bring", "end", "stop"] if i % 6 != 1 else ["invite", "join", "join", "join", "join", "join"])
+            at += r.choice([0, 0, 1, 1, 30, 1500]); who = f"p{r.randrange(24 if i % 6 == 1 else 6)}"; k = r.choice(["invite", "join", "leave", "write", "write", "order", "order", "agree", "paid", "paid", "paid", "ask", "vote", "vote", "vote_end", "bring", "end", "stop"] if i % 6 != 1 else ["invite", "join", "join", "join", "join", "join"])
             if k == "agree" and r.random() < .6 or k == "end" and r.random() < .7: continue
             if k == "invite": a = []; why = x.invite(who, f"c{code + 1}", at); code += not why
             elif k == "stop": a = []; why = x.stop_link(who)
@@ -211,6 +211,7 @@ def job_vectors():
             elif k == "agree": who = r.choice(["p0", who]); a = [r.choice([0, 100, 101, -5])]; why = x.agree(who, a[0])
             elif k == "paid": owed = x.still_owed(); who = r.choice([who, *(o["person"] for o in owed)]); a = [r.choice([1, 333, 0, *(o["owes"] for o in owed if o["person"] == who)]), f"ref{r.randrange(8)}"]; why = x.paid(who, *a)
             elif k == "ask": a = [r.choice([["a", "b"], ["a", " a "], ["a"], ["x", "y", "z"]])]; why = x.ask(who, "Where? (sample)", a[0], at); votes += not why
+            elif k == "vote_end": a = [r.randrange(max(1, votes))]; why = x.close_vote(a[0], who)
             elif k == "vote": a = [r.randrange(max(1, votes)), r.randrange(3)]; why = x.vote(a[0], who, a[1])
             elif k == "bring": who = r.choice([who, None]); a = [r.choice(["cups", "ice"])]; why = x.bring(a[0], who)
             else: who = r.choice(["p0", who]); a = []; why = x.end(who, at)

@@ -147,6 +147,14 @@
 .oc-sign { inline-size: 44px; block-size: 44px; border: 0; border-radius: var(--radius-control); background: none; font-size: 24px; line-height: 1; cursor: pointer; }
 .oc-sign:hover { background: var(--bg-subtle); }
 .oc-chosen { justify-items: start; }
+.oc-poll { inline-size: min(320px, 100%); }
+.oc-opts { display: grid; gap: 6px; inline-size: 100%; }
+button.secondary.oc-opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; inline-size: 100%; min-block-size: 48px; text-align: start; overflow-wrap: anywhere; }
+.oc-count { color: inherit; font-weight: 400; font-size: var(--text-12); }
+.oc-opt .oc-bar { grid-column: 1 / -1; inline-size: 100%; block-size: 6px; accent-color: var(--brand-ink); }
+.oc-box .field { display: grid; gap: 4px; margin: 0; }
+.oc-box .field input { inline-size: 100%; margin: 0; padding-inline: 14px; }
+.oc-call p { overflow-wrap: anywhere; }
 .oc-photo { display: block; inline-size: min(240px, 100%); }
 .oc-chosen .oc-photo { inline-size: 160px; }
 .oc-photo .ph-pic { inline-size: 100%; border-radius: var(--radius-control); overflow: hidden; }

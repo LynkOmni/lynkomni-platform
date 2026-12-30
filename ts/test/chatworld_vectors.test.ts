@@ -58,7 +58,7 @@ test("shared chats go the same way, step by step", () => {
     let n = 0; const S = new LiveShared("max", () => `c${++n}`), id = S.open({ about: "order", record: "Lunch (sample)", by: "p0", name: "Ana", staff: c.staff, currency: "USD" }, 30_000_000).id!, ids = (): string[] => S.chats.get(id)!.votes.map((v) => v.id); let at = 0;
     for (const [k, who, a, t, want] of c.steps as Any[]) {
       at = t; const r = k === "invite" ? S.invite(id, who, t) : k === "stop" ? S.stopLink(id, who) : k === "join" ? S.join(a[0], { id: who, name: "N", staff: a[1] }, a[2], t) : k === "leave" ? S.leave(id, who, t) : k === "write" ? S.write(id, who, a[0], t) : k === "order" ? S.order(id, who, a[0], a[1], a[2])
-        : k === "agree" ? S.agree(id, who, a[0]) : k === "paid" ? S.paid(id, who, a[0], a[1]) : k === "ask" ? S.ask(id, who, "Where? (sample)", a[0], t) : k === "vote" ? S.vote(id, ids()[a[0]] ?? "", who, a[1]) : k === "bring" ? S.bring(id, a[0], who) : S.end(id, who, t); assert.equal(r.why ?? "", want, `${k} ${who} ${JSON.stringify(a)}`);
+        : k === "agree" ? S.agree(id, who, a[0]) : k === "paid" ? S.paid(id, who, a[0], a[1]) : k === "ask" ? S.ask(id, who, "Where? (sample)", a[0], t) : k === "vote" ? S.vote(id, ids()[a[0]] ?? "", who, a[1]) : k === "vote_end" ? S.closeVote(id, ids()[a[0]] ?? "", who) : k === "bring" ? S.bring(id, a[0], who) : S.end(id, who, t); assert.equal(r.why ?? "", want, `${k} ${who} ${JSON.stringify(a)}`);
     }
     assert.deepEqual(S.summary(id), c.summary); assert.deepEqual(S.owe(id), c.owe); assert.deepEqual(c.views.map((_: unknown, i: number) => S.view(id, `p${i}`, at).length), c.views); assert.equal(S.view(id, "p0", at + 31 * 1440).length, c.late); assert.deepEqual(ids().map((v) => S.result(id, v)), c.results);
   }

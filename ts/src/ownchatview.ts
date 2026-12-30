@@ -15,10 +15,12 @@ import type { OwnWord } from "./chatown.js";
 import { noticeHtml } from "./errorbox.js";
 import { OUTPUT_KINDS } from "./outputs.js";
 import type { OutDoc, OutputKind } from "./outputs.js";
+import { OwnMore } from "./ownmore.js";
+import type { OmDone, OmPort } from "./ownmore.js";
 import { uploadHtml } from "./placeholder.js";
 
 export interface OcMsg extends ChatMsg { conv: string }
-export interface OcPort {
+export interface OcPort extends Pick<OmPort, "chats" | "name" | "said" | "chip"> {
   t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string, cls?: string) => string; esc: (s: string) => string; lang: () => string; clock: (at: number) => string; bytes: (n: number) => string;
   now: () => number; draw: () => void; online: () => boolean; emit: (type: string, origin: "device" | "server", payload: Record<string, unknown>) => void;
   /** The words of a message as they are shown, and who wrote it. */ words: (m: ChatMsg) => string; by: (m: ChatMsg, conv: string) => string;
@@ -42,12 +44,14 @@ export class OwnChatView {
   readonly originals = new Set<string>(); readonly places = new Map<string, { conv: string; ends: number; name: string }>(); private why: string = OC_WHERE[0];
   readonly own = new OwnChats(); readonly files = new Map<string, ChatFile>();
   q = ""; list: OcList = "all"; answerTo = ""; here = ""; file: ChatFile | null = null; menu: "" | "add" | "signs" | "here" = ""; asking = false; copying = false; private bad = ""; private n = 0;
-  constructor(private p: OcPort) {}
+  /** Sending on, calls and shared chats. */
+  readonly more: OwnMore;
+  constructor(private p: OcPort) { this.more = new OwnMore({ ...p, reads: (x, from, to) => p.reads(x, from, to) }); }
   private t = (k: string, v?: Record<string, string | number>): string => this.p.t(k, v);
   private at = (): number => Math.floor(this.p.now() / OC_MIN);
   private btn(act: string, word: string, cls = "secondary", more = ""): string { return `<button type="button" class="${cls}" data-act="oc:${this.p.esc(act)}"${more}>${this.p.esc(word)}</button>`; }
   /** Leaving a chat: what was half chosen in it goes, so nothing lands in the wrong one. */
-  leave(): void { this.answerTo = ""; this.here = ""; this.file = null; this.menu = ""; this.asking = false; this.copying = false; this.bad = ""; }
+  leave(): void { this.answerTo = ""; this.here = ""; this.file = null; this.menu = ""; this.asking = false; this.copying = false; this.bad = ""; this.more.leave(); }
   may(conv: string): boolean { return this.own.may(conv, this.at()); }
   opened(conv: string): void { this.own.open(conv, true, this.at()); }
 
@@ -70,8 +74,8 @@ export class OwnChatView {
   lockedHtml(conv: string): string { return `<p class="pc-note" role="status">${this.p.icon("ui-lock")}<span>${this.p.esc(this.t("oc_locked"))}</span></p><div class="actions">${this.btn(`open:${conv}`, this.t("oc_open"), "primary")}</div>`; }
   /** The marks and quick words a message carries, under its words. */
   noteOf(m: ChatMsg): string {
-    const w = this.own.words.get(m.id), e = this.p.esc; if (!w && !this.own.marks.has(m.id)) return "";
-    return `<span class="oc-notes">${this.own.marks.has(m.id) ? `<span class="oc-note">${this.p.icon("ui-check")}<span>${e(this.t("oc_l_marked"))}</span></span>` : ""}${w ? `<span class="oc-note">${e(this.t(OC_WORD[w]))}</span>` : ""}</span>`;
+    const w = this.own.words.get(m.id), e = this.p.esc; if (!w && !this.own.marks.has(m.id)) return this.more.onNote(m);
+    return `${this.more.onNote(m)}<span class="oc-notes">${this.own.marks.has(m.id) ? `<span class="oc-note">${this.p.icon("ui-check")}<span>${e(this.t("oc_l_marked"))}</span></span>` : ""}${w ? `<span class="oc-note">${e(this.t(OC_WORD[w]))}</span>` : ""}</span>`;
   }
   // ---- in the person's own language ------------------------------------------------------------------------------------------------
   /** A message in another language, read in the person's own; the first words are one tap away. A translation that changes a number is never shown. */
@@ -93,7 +97,8 @@ export class OwnChatView {
     return this.isShared(id) ? `<span class="pc-card oc-bill"><strong>${this.p.icon("ui-locate")}${e(this.t("oc_until", { time: this.clockAt(w.ends) }))}</strong><span>${e(this.t("oc_here_who", { name: w.name }))}</span>${this.btn(`unshare:${id}`, this.t("oc_here_stop"))}</span>` : `<span class="pc-card oc-bill"><span>${e(this.t("oc_here_over"))}</span></span>`;
   }
   /** Sharing stops at once: by the person, when the chat is ended, deleted or the business blocked. */
-  stopHere(conv: string, id = ""): void { for (const [k, w] of this.places) if (w.conv === conv && (!id || id === k)) w.ends = Math.min(w.ends, this.at()); }
+  stopHere(conv: string, id = ""): void { this.stopPlace(conv, id); if (!id) this.more.endHere(conv); }
+  private stopPlace(conv: string, id = ""): void { for (const [k, w] of this.places) if (w.conv === conv && (!id || id === k)) w.ends = Math.min(w.ends, this.at()); }
   private hereHtml(): string {
     const e = this.p.esc, unit = (n: number): string => new Intl.NumberFormat(this.p.lang(), { style: "unit", unit: n < 60 ? "minute" : "hour", unitDisplay: "long" }).format(n < 60 ? n : n / 60);
     return `<div class="oc-box" role="group" aria-label="${e(this.t("oc_here"))}"><p id="oc-why-h"><strong>${e(this.t("oc_here"))}</strong></p><div class="pc-picks" role="group" aria-labelledby="oc-why-h" data-order="fixed" data-why="most_used">${OC_WHERE.map((x) => this.btn(`why:${x}`, this.t(`oc_w_${x}`), "secondary", ` aria-pressed="${this.why === x}"`)).join("")}</div><div class="pc-picks" role="group" aria-label="${e(this.t("oc_here"))}" data-order="fixed" data-why="time_size">${OC_TIMES.map((n) => this.btn(`share:${n}`, unit(n), "primary")).join("")}</div></div>`;
@@ -101,23 +106,25 @@ export class OwnChatView {
   /** The person says yes first; the place itself is never kept here and never in an event. The host puts the card into the chat. */
   async share(conv: string, name: string, minutes: number): Promise<string> {
     const ok = place(this.why, minutes, this.at()); if (!ok.ok) return ""; const no = await this.p.here(); if (no) { this.bad = no; this.p.draw(); return ""; }
-    this.stopHere(conv); const id = `oc-p${++this.n}`; this.places.set(id, { conv, ends: ok.ends!, name }); this.menu = ""; return id;
+    this.stopPlace(conv); const id = `oc-p${++this.n}`; this.places.set(id, { conv, ends: ok.ends!, name }); this.menu = ""; return id;
   }
 
   /** What may be done with one message, shown with its details. */
   moreFor(m: ChatMsg): string {
     if (m.removed) return ""; const w = this.own.words.get(m.id);
-    return `<div class="oc-more">${this.btn(`reply:${m.id}`, this.t("oc_reply"))}${this.btn(`mark:${m.id}`, this.t(this.own.marks.has(m.id) ? "oc_unmark" : "oc_mark"))}</div>${m.out ? "" : `<div class="oc-more" role="group" aria-label="${this.p.esc(this.t("oc_quick"))}">${(Object.keys(OC_WORD) as OwnWord[]).map((x) => this.btn(`word:${m.id}:${x}`, this.t(OC_WORD[x]), "secondary", ` aria-pressed="${w === x}"`)).join("")}</div>`}`;
+    return `<div class="oc-more">${this.btn(`reply:${m.id}`, this.t("oc_reply"))}${this.btn(`mark:${m.id}`, this.t(this.own.marks.has(m.id) ? "oc_unmark" : "oc_mark"))}${this.more.onButton(m)}</div>${m.out ? "" : `<div class="oc-more" role="group" aria-label="${this.p.esc(this.t("oc_quick"))}">${(Object.keys(OC_WORD) as OwnWord[]).map((x) => this.btn(`word:${m.id}:${x}`, this.t(OC_WORD[x]), "secondary", ` aria-pressed="${w === x}"`)).join("")}</div>`}`;
   }
   /** Above the message box: what is being answered, the photo or file chosen, the choices, and what went wrong. */
   beforeHtml(conv: string, msgs: readonly ChatMsg[]): string {
     const e = this.p.esc, q = msgs.find((m) => m.id === this.answerTo && !m.removed), f = this.file;
+    const on = msgs.find((m) => m.id === this.more.onMsg && !m.removed); if (on) return this.more.onHtml(conv, this.p.words(on) || this.files.get(on.card?.label ?? "")?.name || this.t("pc_card_photo"));
     if (this.own.isOver(conv)) return this.rateHtml(conv);
+    const shared = this.more.groups.has(conv) ? this.more.groupBefore(conv) : "";
     const pick = (word: string, accept: string, cam = ""): string => `<label class="secondary oc-pick"><span>${e(this.t(word))}</span><input type="file"${accept ? ` accept="${accept}"` : ""}${cam} data-file="oc:file"></label>`;
     const add = this.menu !== "add" ? "" : `<div class="oc-box" role="group" aria-label="${e(this.t("ch_attach"))}"><div class="pc-picks" data-order="fixed" data-why="most_used">${pick("oc_take", "image/*", ' capture="environment"')}${pick("oc_photo", "image/png,image/jpeg,image/webp")}${pick("oc_file", "")}${this.btn("signs", this.t("oc_signs"))}${this.p.online() ? this.btn("here", this.t("oc_here")) : ""}</div><p class="pc-sub">${e(this.t("oc_place_off"))}</p></div>`;
     const signs = this.menu !== "signs" ? "" : chatSignsHtml(this.p.t, e, "oc_", "oc:sign");
     const chosen = f ? `<div class="oc-box oc-chosen">${f.kind === "photo" ? this.fileHtml(f) : uploadHtml(f.name, 0, "queued", this.p.t)}${this.btn("drop", this.t("oc_drop"))}</div>` : "";
-    return `${this.bad ? noticeHtml(this.p.t, { level: "error", text: this.bad, how: this.t(this.menu === "here" ? "oc_here_else" : "oc_other") }) : ""}${q ? `<p class="pc-fix" role="status"><span><strong>${e(this.t("ch_reply_to"))}</strong> <span dir="auto">${e([...(this.p.words(q) || this.t("pc_card_photo"))].slice(0, 80).join(""))}</span></span> ${this.btn("noreply", this.t("ch_cancel"))}</p>` : ""}${chosen}${add}${signs}${this.menu === "here" ? this.hereHtml() : ""}`;
+    return `${shared}${this.more.onHtml(conv, "")}${this.bad ? noticeHtml(this.p.t, { level: "error", text: this.bad, how: this.t(this.menu === "here" ? "oc_here_else" : "oc_other") }) : ""}${q ? `<p class="pc-fix" role="status"><span><strong>${e(this.t("ch_reply_to"))}</strong> <span dir="auto">${e([...(this.p.words(q) || this.t("pc_card_photo"))].slice(0, 80).join(""))}</span></span> ${this.btn("noreply", this.t("ch_cancel"))}</p>` : ""}${chosen}${add}${signs}${this.menu === "here" ? this.hereHtml() : ""}`;
   }
   private rateHtml(conv: string): string {
     const n = this.own.rates.get(conv) ?? 0, e = this.p.esc;
@@ -130,7 +137,8 @@ export class OwnChatView {
     const e = this.p.esc, locked = this.own.isLocked(conv);
     const ask = this.asking ? noticeHtml(this.p.t, { level: "warning", text: this.t(support ? "oc_delete_support" : "oc_delete_ask", { name }), fix: { label: this.t("oc_delete"), act: `oc:gone:${conv}` }, also: [{ label: this.t("ch_cancel"), act: "oc:nodelete" }] }) : "";
     const copy = this.copying ? `<div class="pc-picks" role="group" aria-label="${e(this.t("oc_copy"))}" data-order="fixed" data-why="most_used">${OUTPUT_KINDS.map((k) => this.btn(`save:${conv}:${k}`, this.t(`of_out_${k}`))).join("")}</div>` : "";
-    return `<div class="oc-chat"><div class="pc-picks" data-order="fixed" data-why="most_used">${this.own.isOver(conv) ? "" : this.btn(`end:${conv}`, this.t("oc_end"))}${this.btn("copy", this.t("oc_copy"), "secondary", ` aria-expanded="${this.copying}"`)}${this.btn(`away:${conv}`, this.t(this.own.isAway(conv) ? "oc_unarchive" : "oc_archive"))}${this.btn(`lock:${conv}`, this.t(locked ? "oc_unlock" : "oc_lock"))}${this.btn("delete", this.t("oc_delete"))}</div>${copy}${ask}</div>`;
+    const shared = this.more.groups.has(conv), over = this.own.isOver(conv);
+    return `<div class="oc-chat">${shared ? this.more.groupChoices(conv) : ""}<div class="pc-picks" data-order="fixed" data-why="most_used">${shared || support || !this.p.chats().some((x) => x.id === conv) ? "" : this.more.callButton()}${over || shared ? "" : this.btn(`end:${conv}`, this.t("oc_end"))}${this.btn("copy", this.t("oc_copy"), "secondary", ` aria-expanded="${this.copying}"`)}${this.btn(`away:${conv}`, this.t(this.own.isAway(conv) ? "oc_unarchive" : "oc_archive"))}${this.btn(`lock:${conv}`, this.t(locked ? "oc_unlock" : "oc_lock"))}${this.btn("delete", this.t("oc_delete"))}</div>${shared ? "" : this.more.callHtml(conv)}${copy}${ask}</div>`;
   }
   doc(conv: string, name: string, msgs: readonly ChatMsg[]): OutDoc {
     const rows = msgs.filter((m) => !m.line).map((m) => [this.p.clock(m.at), this.p.by(m, conv), [m.removed ? this.t("ch_removed") : this.p.words(m), this.files.get(m.card?.label ?? "")?.name ?? (m.card ? this.t(`pc_card_${m.card.kind}`) : "")].filter(Boolean).join(" · ")]);
@@ -147,7 +155,7 @@ export class OwnChatView {
   takeOut(): { file: ChatFile | null; replyTo: string } { const x = { file: this.file, replyTo: this.answerTo }; if (this.file) this.files.set(this.file.id, this.file); this.file = null; this.answerTo = ""; this.menu = ""; this.here = ""; return x; }
 
   /** True when the page must be drawn again; what the host does itself comes back as words. */
-  act(a: string, conv: string): { go?: { conv: string; msg: string }; put?: string; back?: true; save?: OutputKind } {
+  act(a: string, conv: string): { go?: { conv: string; msg: string }; put?: string; back?: true; save?: OutputKind } & OmDone {
     const [k = "", x = "", y = ""] = a.split(":"); this.bad = "";
     switch (k) {
       case "list": this.list = OC_LISTS.find((l) => l === x) ?? "all"; break;
@@ -168,6 +176,7 @@ export class OwnChatView {
       case "gone": this.stopHere(conv); if (this.own.remove(conv, this.p.now() / OC_MIN).ok) { this.leave(); return { back: true }; } break;
       case "end": this.leave(); this.stopHere(conv); this.own.end(conv); this.p.emit("ConversationClosed", "device", { conversation_id: conv, reason: "customer_left" }); break;
       case "rate": this.own.rate(conv, Number(y)); break;
+      default: if (k === "on") this.menu = ""; return this.more.act(a, conv);
     }
     return {};
   }

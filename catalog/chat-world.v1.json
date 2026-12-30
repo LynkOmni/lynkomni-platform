@@ -53,6 +53,11 @@
     "no",
     "sorry"
    ],
+   "send_on": {
+    "rule": "A person sends a message on to a few of their own chats: written words, a photo or a file, never a bill, a vote, a place or a removed message, and never from or to a locked chat. Whoever gets it sees that it was sent on, never who wrote it or in which chat. Card numbers and codes are hidden again before it goes.",
+    "chats_max": 5,
+    "kinds": ["text", "photo", "file"]
+   },
    "folders_max": 20,
    "labels_max": 10,
    "name_max": 40,
@@ -1007,7 +1012,7 @@
    "name": "Call from the chat",
    "group": "team",
    "state": "screen",
-   "where": "chatteam.ts call; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
+   "where": "chatcall.ts call; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 22,
@@ -1021,7 +1026,7 @@
    "name": "Show it live",
    "group": "team",
    "state": "screen",
-   "where": "chatteam.ts draw; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
+   "where": "chatcall.ts draw; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 24,

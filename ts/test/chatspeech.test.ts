@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Interpreters, LiveCaptions, speechRead } from "../src/chatspeech.js";
 import type { SpTurn, SpWord } from "../src/chatspeech.js";
-import { CallDesk } from "../src/chatteam.js";
+import { CallDesk } from "../src/chatcall.js";
 
 const FR = "Pouvez-vous venir le 12 mai 2027 ? La pièce coûte 25 euros.", EN = "Can you come on 12 May 2027? The part costs 25 euros.";
 const turn: SpTurn = (t, from, to) => (from === "fr" && to === "en" ? (t === FR ? EN : t === "Il en faut 15." ? "It takes 50." : null) : null);
