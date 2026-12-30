@@ -7,9 +7,9 @@ const DAY = 86_400_000;
 /** So long an old sign-in is kept while the emails come over. It is forgotten the moment they are here, or when the person stops. */
 export const OLD_KEPT = 14 * DAY, /** So long the old mailbox is looked at again for what still arrives there, and how often. */ FOLLOW = 14 * DAY, FOLLOW_EACH = 15 * 60_000, LOOKS_HOUR = 10, LOOKS_DAY = 30;
 export type MoveState = "ready" | "going" | "stopped" | "failed" | "done" | "undone" | "follows";
-export interface OldPart { raw: string; way: string[]; use: string; count: number; last: number; valid: number; over: boolean }
-export interface OldHome { host: string; user: string; /** The old password, locked with a key that lies in another database. */ box: string; parts: OldPart[]; /** Also what still arrives there, for two weeks. */ follow?: boolean; until?: number }
-export interface Move { id: string; kind: "sign-in" | "file"; name: string; state: MoveState; at: number; ended: number | null; all: number; got: number; same: number; bad: number; /** Why it stopped by itself. */ why: string; /** How many emails of a file are up, so it goes on behind them. */ round: number }
+export interface OldPart { raw: string; way: string[]; use: string; count: number; last: number; valid: number; over: boolean; /** The page on which reading goes on, at a service that gives pages. */ next?: string }
+export interface OldHome { /** Opened with the key of the whole company, not with a password of this person. */ firm?: boolean; /** Contacts and calendars are here, or can't be had. */ books?: "in" | "shut";  host: string; user: string; /** The old password, locked with a key that lies in another database. */ box: string; parts: OldPart[]; /** Also what still arrives there, for two weeks. */ follow?: boolean; until?: number }
+export interface Move { id: string; kind: "sign-in" | "file" | "firm"; name: string; state: MoveState; at: number; ended: number | null; all: number; got: number; same: number; bad: number; /** Why it stopped by itself. */ why: string; /** How many emails of a file are up, so it goes on behind them. */ round: number }
 const COLS = "id, kind, name, state, at, ended, total \"all\", got, same, bad, why, round";
 export class Moves {
   constructor(private s: Sql) { shape(s, "moves", [["CREATE TABLE moves (id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, state TEXT NOT NULL, at INTEGER NOT NULL, ended INTEGER, total INTEGER NOT NULL DEFAULT 0, got INTEGER NOT NULL DEFAULT 0, same INTEGER NOT NULL DEFAULT 0, bad INTEGER NOT NULL DEFAULT 0, why TEXT NOT NULL DEFAULT '', round INTEGER NOT NULL DEFAULT 0, old TEXT NOT NULL DEFAULT '')", "CREATE TABLE moved (move TEXT NOT NULL, message INTEGER NOT NULL, PRIMARY KEY (move, message)) WITHOUT ROWID", "CREATE TABLE looks (at INTEGER NOT NULL)"]]); }
@@ -17,8 +17,10 @@ export class Moves {
   look(now: number): void { this.s.run("DELETE FROM looks WHERE at < ?", now - DAY); const n = (t: number): number => one<{ n: number }>(this.s, "SELECT count(*) n FROM looks WHERE at > ?", now - t)!.n; if (n(3_600_000) >= LOOKS_HOUR || n(DAY) >= LOOKS_DAY) throw new MailError("too_often", ""); this.s.run("INSERT INTO looks (at) VALUES (?)", now); }
   start(kind: Move["kind"], name: string, now: number, all = 0, old: OldHome | null = null): string {
     if (this.s.all("SELECT 1 FROM moves WHERE state = 'going' AND kind = ?", kind).length >= 3) throw new MailError("moves_full", ""); this.s.run("DELETE FROM moves WHERE state = 'ready'"); const id = `move${randomName(8)}`;
-    this.s.run("INSERT INTO moves (id, kind, name, state, at, total, old) VALUES (?, ?, ?, ?, ?, ?, ?)", id, kind, name.slice(0, 200), kind === "file" ? "going" : "ready", now, all, old ? JSON.stringify(old) : ""); return id;
+    this.s.run("INSERT INTO moves (id, kind, name, state, at, total, old) VALUES (?, ?, ?, ?, ?, ?, ?)", id, kind, name.slice(0, 200), kind === "sign-in" ? "ready" : "going", now, all, old ? JSON.stringify(old) : ""); return id;
   }
+  /** The last one with the company's key from this old mailbox. */
+  firm(name: string): Move | null { const r = one<Row>(this.s, `SELECT ${COLS} FROM moves WHERE kind = 'firm' AND name = ? ORDER BY at DESC, id DESC LIMIT 1`, name); return r ? { ...r } as unknown as Move : null; }
   list(): Move[] { return this.s.all<Row>(`SELECT ${COLS} FROM moves WHERE state != 'ready' ORDER BY at DESC, id LIMIT 50`).map((r) => ({ ...r }) as unknown as Move); }
   one(id: string): Move { const r = one<Row>(this.s, `SELECT ${COLS} FROM moves WHERE id = ?`, id); if (!r) throw new MailError("move_unknown", id); return { ...r } as unknown as Move; }
   old(id: string): OldHome | null { const o = one<{ old: string }>(this.s, "SELECT old FROM moves WHERE id = ?", id)?.old; return o ? JSON.parse(o) as OldHome : null; }

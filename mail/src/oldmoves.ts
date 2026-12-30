@@ -1,0 +1,37 @@
+/** Moving a whole company in: which mailbox takes over which old one, how far each is, and who starts next. Nobody runs a list of thousands at once: whoever starts, starts the next, up to as many as the old service bears. */
+import { one, shape, type Row, type Sql } from "./store.js"; import { mustBe as need } from "./deeds.js"; import type { FirmKind } from "./oldfirm.js";
+
+export type HouseState = "waiting" | "handed" | "going" | "follows" | "done" | "failed" | "stopped";
+export interface HouseMove { mailbox: string; address: string; state: HouseState; all: number; got: number; same: number; bad: number; people: number; events: number; why: string; at: number }
+export interface HouseTold { state: HouseState; all: number; got: number; same: number; bad: number; people?: number; events?: number; why: string }
+export interface OldSeenHere { on: boolean; kind: FirmKind | ""; who: string; at: number; follow: boolean; /** How many mailboxes stand where. */ states: Partial<Record<HouseState, number>>; all: number; got: number; same: number; bad: number; people: number; events: number }
+/** So many mailboxes at the same moment, and so long one that was told to start may be silent before another tells it again. */
+export const LANES = 200, SILENT = 10 * 60_000, KEEP_KEY = 7 * 86_400_000;
+const COLS = "mailbox, address, state, total \"all\", got, same, bad, people, events, why, at";
+export class OldMoves {
+  constructor(private s: Sql) { shape(s, "old_house", [["CREATE TABLE old_house (one INTEGER PRIMARY KEY CHECK (one = 1), kind TEXT NOT NULL, who TEXT NOT NULL, box TEXT NOT NULL, at INTEGER NOT NULL, follow INTEGER NOT NULL DEFAULT 1)", "CREATE TABLE old_moves (mailbox TEXT PRIMARY KEY, address TEXT NOT NULL, state TEXT NOT NULL, total INTEGER NOT NULL DEFAULT 0, got INTEGER NOT NULL DEFAULT 0, same INTEGER NOT NULL DEFAULT 0, bad INTEGER NOT NULL DEFAULT 0, people INTEGER NOT NULL DEFAULT 0, events INTEGER NOT NULL DEFAULT 0, why TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL, starter TEXT NOT NULL DEFAULT '') WITHOUT ROWID", "CREATE INDEX old_moves_state ON old_moves (state, at)", "CREATE INDEX old_moves_starter ON old_moves (starter) WHERE state = 'handed'"]]); }
+  /** Locked: the key to this box lies in another database. */
+  join(kind: FirmKind, who: string, box: string, now: number): void { this.s.run("INSERT INTO old_house (one, kind, who, box, at) VALUES (1, ?, ?, ?, ?) ON CONFLICT (one) DO UPDATE SET kind = excluded.kind, who = excluded.who, box = excluded.box, at = excluded.at", kind, who.slice(0, 320), box, now); }
+  box(): string { return one<{ box: string }>(this.s, "SELECT box FROM old_house")?.box ?? ""; }
+  part(): void { this.stop(); this.s.run("DELETE FROM old_house"); }
+  seen(): OldSeenHere { const h = one<{ kind: FirmKind; who: string; at: number; follow: number }>(this.s, "SELECT kind, who, at, follow FROM old_house"), states: OldSeenHere["states"] = {}, sum = { all: 0, got: 0, same: 0, bad: 0, people: 0, events: 0 }; for (const r of this.s.all<{ state: HouseState; n: number } & typeof sum>("SELECT state, count(*) n, sum(total) \"all\", sum(got) got, sum(same) same, sum(bad) bad, sum(people) people, sum(events) events FROM old_moves GROUP BY state")) { states[r.state] = r.n; for (const k of Object.keys(sum) as (keyof typeof sum)[]) sum[k] += r[k]; } return { on: !!h, kind: h?.kind ?? "", who: h?.who ?? "", at: h?.at ?? 0, follow: h?.follow !== 0, states, ...sum }; }
+  /** Those with a fault first, then by address. */
+  rows(state: HouseState | "", after: string, most: number): HouseMove[] { return this.s.all<Row>(`SELECT ${COLS} FROM old_moves WHERE address > ? ${state ? "AND state = ?" : ""} ORDER BY address LIMIT ?`, after, ...(state ? [state] : []), most).map((r) => ({ ...r }) as unknown as HouseMove); }
+  one(mailbox: string): HouseMove | null { const r = one<Row>(this.s, `SELECT ${COLS} FROM old_moves WHERE mailbox = ?`, mailbox); return r ? { ...r } as unknown as HouseMove : null; }
+  /** Puts them on the list. One that is moving, or that is here already from the same old mailbox, stays as it is. */
+  put(l: { mailbox: string; address: string }[], follow: boolean, now: number): number { need(this.box(), "firm_none"); this.s.run("UPDATE old_house SET follow = ?", follow ? 1 : 0); let n = 0; for (const x of l) n += this.s.run("INSERT INTO old_moves (mailbox, address, state, at) VALUES (?, ?, 'waiting', ?) ON CONFLICT (mailbox) DO UPDATE SET address = excluded.address, state = 'waiting', at = excluded.at, why = '', starter = '' WHERE old_moves.state IN ('failed', 'stopped') OR old_moves.state = 'done' AND old_moves.address != excluded.address", x.mailbox, x.address, now); return n; }
+  /** Those that stand still go on. */
+  on(now: number): number { need(this.box(), "firm_none"); return this.s.run("UPDATE old_moves SET state = 'waiting', at = ?, why = '', starter = '' WHERE state IN ('failed', 'stopped')", now); }
+  /** Whoever hasn't begun doesn't, and whoever is on the way hears it after the round it is in. */
+  stop(): void { this.s.run("UPDATE old_moves SET state = 'stopped', starter = '' WHERE state IN ('waiting', 'handed', 'going', 'follows')"); }
+  /** Who starts next, told to one that just started or ended. Asked again after a break it says the same. */
+  next(starter: string, lanes: number, now: number): { mailbox: string; address: string }[] {
+    if (!this.box()) return []; const same = this.s.all<{ mailbox: string; address: string }>("SELECT mailbox, address FROM old_moves WHERE state = 'handed' AND starter = ? LIMIT 2", starter); if (same.length) return same.map((r) => ({ ...r })); this.s.run("UPDATE old_moves SET state = 'waiting', starter = '' WHERE state = 'handed' AND at < ?", now - SILENT);
+    const busy = one<{ n: number }>(this.s, "SELECT count(*) n FROM old_moves WHERE state IN ('handed', 'going')")!.n, l = this.s.all<{ mailbox: string; address: string }>("SELECT mailbox, address FROM old_moves WHERE state = 'waiting' ORDER BY at, mailbox LIMIT ?", Math.max(0, Math.min(2, lanes - busy))); for (const r of l) this.s.run("UPDATE old_moves SET state = 'handed', at = ?, starter = ? WHERE mailbox = ?", now, starter, r.mailbox); return l.map((r) => ({ ...r }));
+  }
+  /** How far a mailbox is. Says whether it may go on. */
+  told(mailbox: string, t: HouseTold, now: number): boolean { const is = one<{ state: HouseState }>(this.s, "SELECT state FROM old_moves WHERE mailbox = ?", mailbox)?.state; if (!is) return false; const halt = is === "stopped" && (t.state === "going" || t.state === "follows"); this.s.run("UPDATE old_moves SET state = ?, total = ?, got = ?, same = ?, bad = ?, people = coalesce(?, people), events = coalesce(?, events), why = ?, at = ?, starter = '' WHERE mailbox = ?", halt ? "stopped" : t.state, t.all, t.got, t.same, t.bad, t.people ?? null, t.events ?? null, t.why, now, mailbox); return !halt; }
+  /** The key goes a week after the last one is over. Says true when it went. */
+  tidy(now: number): boolean { const h = one<{ at: number }>(this.s, "SELECT at FROM old_house"); if (!h || one(this.s, "SELECT 1 FROM old_moves WHERE state IN ('waiting', 'handed', 'going', 'follows') LIMIT 1")) return false; const last = one<{ at: number | null }>(this.s, "SELECT max(at) at FROM old_moves")?.at ?? 0; if (Math.max(h.at, last) > now - KEEP_KEY) return false; this.s.run("DELETE FROM old_house"); return true; }
+  gone(mailbox: string): void { this.s.run("DELETE FROM old_moves WHERE mailbox = ?", mailbox); }
+}

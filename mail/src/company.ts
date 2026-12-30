@@ -10,7 +10,7 @@ import { pushOk, type PushTo, type Ringer } from "./push.js";
 import { ordered, marks, one, pieces, shape, type Sql } from "./store.js";
 import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
 import { Deeds, type Deed, type DeedAsk, type Doneness, type Onward, type SealAt, SealsApart, type Whole } from "./deeds.js";
-import { domainIn, inside, Roles, RUNS, type Duty, type Role, type Touch } from "./roles.js";
+import { OldMoves, type HouseMove, type HouseState, type HouseTold, type OldSeenHere } from "./oldmoves.js"; import type { FirmKind } from "./oldfirm.js"; import { domainIn, inside, Roles, RUNS, type Duty, type Role, type Touch } from "./roles.js";
 import { faceOf, facesOf } from "./faces.js"; import { Smarts, type SmartState } from "./smart.js"; import { Shut, type Missed, type ShutBox } from "./shut.js"; import { Musts, type Must, type MustAsk, type MustReader } from "./must.js"; import { HouseRules, type Figures, type Flow, type Keep, type Report, type LineRule } from "./house.js";
 import { asciiDomain, domainOf, isAddress, localOf, plain, withoutPlus } from "./address.js";
 
@@ -68,8 +68,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private shut: Shut; private keys: Keys; private sso: SsoBook; private plan: PlanBook; private grow: GrowBook; private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private twos: Twos; private fences: FenceBook; private safe: SafeBook; private aims: TargetBook; private drill: DrillBook; private alikes: AlikeBook; private stoppedAt = new Map<string, number>(); private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private marks: Marks; private filed: Files; private auto: Named; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private linked: Linked; private doors: Doors; private webs: LinkBook;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); shape(s, "bye", [BYE_STEP]); this.shut = new Shut(s); this.deeds = new Deeds(s); this.keys = new Keys(s); this.sso = new SsoBook(s); this.plan = new PlanBook(s); this.grow = new GrowBook(s); shape(s, "shared_own", [["CREATE TABLE shared_own (address TEXT PRIMARY KEY)"]]); this.marks = new Marks(s); this.filed = new Files(s); this.auto = new Named(s); this.cases = new Cases(s); this.checks = new Checks(s); this.twos = new Twos(s); this.fences = new FenceBook(s); this.safe = new SafeBook(s); this.aims = new TargetBook(s); this.drill = new DrillBook(s); this.alikes = new AlikeBook(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.linked = new Linked(s); this.doors = new Doors(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private olds: OldMoves; private shut: Shut; private keys: Keys; private sso: SsoBook; private plan: PlanBook; private grow: GrowBook; private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private twos: Twos; private fences: FenceBook; private safe: SafeBook; private aims: TargetBook; private drill: DrillBook; private alikes: AlikeBook; private stoppedAt = new Map<string, number>(); private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private marks: Marks; private filed: Files; private auto: Named; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private linked: Linked; private doors: Doors; private webs: LinkBook;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); shape(s, "bye", [BYE_STEP]); this.olds = new OldMoves(s); this.shut = new Shut(s); this.deeds = new Deeds(s); this.keys = new Keys(s); this.sso = new SsoBook(s); this.plan = new PlanBook(s); this.grow = new GrowBook(s); shape(s, "shared_own", [["CREATE TABLE shared_own (address TEXT PRIMARY KEY)"]]); this.marks = new Marks(s); this.filed = new Files(s); this.auto = new Named(s); this.cases = new Cases(s); this.checks = new Checks(s); this.twos = new Twos(s); this.fences = new FenceBook(s); this.safe = new SafeBook(s); this.aims = new TargetBook(s); this.drill = new DrillBook(s); this.alikes = new AlikeBook(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.linked = new Linked(s); this.doors = new Doors(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -414,6 +414,19 @@ export class Company {
   }
 
   /** The first to ask gets it, everyone else hears no (and the first hears yes again after a broken line). This is how a sender gets one automatic answer from a whole ladder. */
+  // the old mail of the whole company
+  oldJoin(kind: FirmKind, who: string, box: string, now: number): void { this.olds.join(kind, who, box, now); }
+  oldBox(): string { return this.olds.box(); }
+  oldPart(): void { this.s.tx(() => { this.olds.part(); }); }
+  oldSeen(): OldSeenHere { return this.olds.seen(); }
+  oldRows(state: HouseState | "", after: string, most: number): HouseMove[] { return this.olds.rows(state, after, most); }
+  oldOne(mailbox: string): HouseMove | null { return this.olds.one(mailbox); }
+  oldPut(l: { mailbox: string; address: string }[], follow: boolean, now: number): number { return this.s.tx(() => this.olds.put(l, follow, now)); }
+  oldOn(now: number): number { return this.olds.on(now); }
+  oldStop(): void { this.olds.stop(); }
+  oldNext(starter: string, lanes: number, now: number): { mailbox: string; address: string }[] { return this.s.tx(() => this.olds.next(starter, lanes, now)); }
+  oldTold(mailbox: string, t: HouseTold, now: number): boolean { return this.olds.told(mailbox, t, now); }
+  oldTidy(now: number): boolean { return this.olds.tidy(now); }
   /** The key of something that lies locked in a mailbox. */
   keepKey(name: string, key: string, now: number): void { this.s.run("INSERT OR REPLACE INTO keys (name, key, at) VALUES (?, ?, ?)", name, key, now); }
   keyOf(name: string): string { return one<{ key: string }>(this.s, "SELECT key FROM keys WHERE name = ?", name)?.key ?? ""; }
@@ -726,7 +739,7 @@ export class Registry {
   private regions: RegionBook; private parts: CheckBook; private names: Brands; private rings: RingBook; private day: Allowance; private figures: FigureBook; private seals: SealsApart; private byes: ByeBook; constructor(private s: Sql) { this.byes = new ByeBook(s);
     this.seals = new SealsApart(s);
     this.parts = new CheckBook(s); this.names = new Brands(s); this.rings = new RingBook(s); this.day = new Allowance(s); this.figures = new FigureBook(s); shape(s, "houses", [["CREATE TABLE houses (sub TEXT PRIMARY KEY, company TEXT NOT NULL, address TEXT NOT NULL)", "CREATE TABLE shared_bare (bare TEXT PRIMARY KEY)"]]);
-    this.regions = new RegionBook(s); shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"], ["CREATE TABLE hosts (host TEXT PRIMARY KEY, company TEXT NOT NULL UNIQUE)"], ["CREATE TABLE marks (id TEXT PRIMARY KEY, company TEXT NOT NULL, domain TEXT NOT NULL)"]]);
+    this.regions = new RegionBook(s); shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"], ["CREATE TABLE hosts (host TEXT PRIMARY KEY, company TEXT NOT NULL UNIQUE)"], ["CREATE TABLE marks (id TEXT PRIMARY KEY, company TEXT NOT NULL, domain TEXT NOT NULL)"], ["CREATE TABLE old_keys (company TEXT PRIMARY KEY, key TEXT NOT NULL)"]]);
   }
   checkedAt(part: string): { text: string; got: number } | null { return this.parts.checkedAt(part); }
   checkedPut(part: string, text: string, at: number, got: number): boolean { return this.parts.checkedPut(part, text, at, got); }
@@ -738,6 +751,10 @@ export class Registry {
   /** Where a file link leads, so its address tells a stranger nothing about the company or the mailbox. Forgotten three months after its end. */
   putLink(id: string, place: string, ends: number, now: number): void { this.s.run("INSERT INTO links (id, place, ends) VALUES (?, ?, ?) ON CONFLICT (id) DO NOTHING", id, place, ends); this.s.run("DELETE FROM links WHERE id IN (SELECT id FROM links WHERE ends < ? LIMIT 50)", now - 90 * 86_400_000); }
   /** A web address that belongs to one company alone. */
+  /** Half of what opens a company's old mail; the other half lies with the company. */
+  oldKeyPut(company: string, key: string): void { this.s.run("INSERT INTO old_keys (company, key) VALUES (?, ?) ON CONFLICT (company) DO UPDATE SET key = excluded.key", company, key); }
+  oldKey(company: string): string { return one<{ key: string }>(this.s, "SELECT key FROM old_keys WHERE company = ?", company)?.key ?? ""; }
+  oldKeyDrop(company: string): void { this.s.run("DELETE FROM old_keys WHERE company = ?", company); }
   takeHost(host: string, company: string): void { const r = one<{ company: string }>(this.s, "SELECT company FROM hosts WHERE host = ?", host); need(!r || r.company === company, "host_taken", host); this.s.run("DELETE FROM hosts WHERE company = ?", company); this.s.run("INSERT INTO hosts (host, company) VALUES (?, ?)", host, company); }
   hostOf(host: string): string | null { return one<{ company: string }>(this.s, "SELECT company FROM hosts WHERE host = ?", host)?.company ?? null; }
   dropHost(host: string): void { this.s.run("DELETE FROM hosts WHERE host = ?", host); }
@@ -790,7 +807,7 @@ export class Registry {
   leave(company: string): string[] {
     need(this.byes.of(company)?.phase === "going", "bye_not_asked"); return this.s.tx(() => {
       for (const { address } of this.s.all<{ address: string }>("SELECT address FROM shared_addresses WHERE company = ?", company)) { const b = Registry.bare(address); this.byes.keep(b); this.s.run("DELETE FROM shared_bare WHERE bare = ?", b); } const hosts = this.s.all<{ host: string }>("SELECT host FROM hosts WHERE company = ?", company).map((r) => r.host);
-      for (const t of ["shared_addresses", "domains", "hosts", "marks", "houses", "figures", "seals_apart"]) this.s.run(`DELETE FROM ${t} WHERE company = ?`, company); this.s.run("DELETE FROM links WHERE substr(place, 1, ?) = ?", company.length + 1, `${company}/`); this.rings.leave(company); return hosts;
+      for (const t of ["shared_addresses", "domains", "hosts", "marks", "houses", "figures", "seals_apart", "old_keys"]) this.s.run(`DELETE FROM ${t} WHERE company = ?`, company); this.s.run("DELETE FROM links WHERE substr(place, 1, ?) = ?", company.length + 1, `${company}/`); this.rings.leave(company); return hosts;
     });
   }
   /** Everything of it is empty now. */
