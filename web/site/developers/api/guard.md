@@ -1,6 +1,6 @@
 # LynkGuard
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -56,7 +56,7 @@ curl "https://api.lynkomni.com/v1/guard/assets" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | TheftModeOn | subject_id |
 

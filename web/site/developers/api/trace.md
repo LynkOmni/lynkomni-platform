@@ -1,6 +1,6 @@
 # LynkTrace
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -107,7 +107,7 @@ curl -X POST "https://api.lynkomni.com/v1/trace/shipments" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | ShipmentCreated | shipment_id |
 | ShipmentHandedOver | handover_id |

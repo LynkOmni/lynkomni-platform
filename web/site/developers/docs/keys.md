@@ -1,6 +1,6 @@
 # Keys
 
-A practice key reaches sample data only. A live key reaches the businesses that said yes.
+A test key reaches sample data only. A live key reaches the businesses that said yes.
 
 Send the key in the Authorization header of every request.
 
@@ -8,11 +8,11 @@ Never put a key in public code or in an app that people install. A key seen in p
 
 It is shown only this once. Copy it and keep it in a safe place.
 
-When you replace a key, the old one works for 24 more hours.
+After you rotate a key, the old one works for 24 more hours.
 
-Optional. The key then works only from these addresses.
+Optional. The key then works only from these IP addresses.
 
-A pass does part of what its key does and ends by itself. Give it to a program instead of the key.
+A token does part of what its key does and expires by itself. Give it to a program instead of the key.
 
 ```json
 curl -X POST "https://api.lynkomni.com/v1/pass" \

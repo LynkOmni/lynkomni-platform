@@ -1,16 +1,16 @@
 # Your first request
 
-Practice shops and a practice server. Nothing here reaches a real business.
+Test mode. Nothing here reaches a real business.
 
 1. Make an app and choose what it may do.
 
-2. Make a practice place. It is a made-up business of your own.
+2. Create a sandbox. It is a test business of your own.
 
-3. Make a practice key for that place and copy it.
+3. Create a test key for that sandbox and copy it.
 
 Put the key in LYNKOMNI_KEY on your computer, so it is never written in your code.
 
-4. Send this request. It lists the products of your practice place.
+4. Send this request. It lists the products of your sandbox.
 
 ```
 curl "https://api.lynkomni.com/v1/pos/catalog" \

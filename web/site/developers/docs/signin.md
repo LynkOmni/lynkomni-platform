@@ -1,6 +1,6 @@
 # Continue with LynkOmni
 
-1. Save your app's addresses in LynkDev and practise one sign-in.
+1. Save your app's URLs in LynkDev and test one sign-in.
 
 2. Any OpenID Connect library works. It finds everything at https://account.lynkomni.com/.well-known/openid-configuration.
 

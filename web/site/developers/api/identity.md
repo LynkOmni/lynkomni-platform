@@ -1,6 +1,6 @@
 # Identity check
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|

@@ -1,8 +1,8 @@
 # What your server can hear about
 
-LynkOmni tells your server when a record is new or has changed. A notice carries the record's number only.
+LynkOmni sends an event to your server when a record is new or has changed.
 
-| Notice | Permission | Record |
+| Event | Permission | Record |
 |---|---|---|
 | BillApproved | accounting:books.read | bill_id |
 | BillPaymentConfirmed | accounting:books.read | bill_id |

@@ -1,6 +1,6 @@
 # LynkMotion API (Land)
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -68,7 +68,7 @@ curl "https://api.lynkomni.com/v1/motion-land/units" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | TripEnded | trip_id |
 

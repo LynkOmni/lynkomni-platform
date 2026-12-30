@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-t82kZPnCLm7zk2yADtsjyBwzW00e3AtKfXK+0fEYl+I='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lnb9KSjCWwrR5oVMmEnT/md7FnnhfaVbFR8E842IHuI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Safety Page</title>
 <meta name="description" content="Interactive emulator of the safety page: one report form for everything, danger first, and decisions explained with a way to ask for another look.">
@@ -8351,7 +8351,7 @@ function ideasSheetHtml(H, t, icon, serviceName) {
         const stars = IDEAS.rating.scale.map((s) => `<button type="button" class="fk-star" aria-pressed="${s <= H.stars && H.stars > 0}" data-act="fk:star:${s}" aria-label="${s}, ${idEsc(t(`fk_star_${idStarWord(s)}`))}"><strong aria-hidden="true">${s}</strong><span>${idEsc(t(`fk_star_${idStarWord(s)}`))}</span></button>`).join("");
         return `<section class="fk-sheet" aria-labelledby="fkT"><h2 id="fkT">${idEsc(t("fk_rate"))}</h2><p class="fk-for">${idEsc(t("fk_rate_q", { service: svc }))}</p>
       <div class="fk-stars" role="group" aria-label="${idEsc(t("fk_rate"))}">${stars}</div>${H.stars ? `<p class="fk-chosen">${idEsc(t(`fk_star_${idStarWord(H.stars)}`))}</p>` : ""}
-      ${idField("fkFollow", "fk:follow", t("fk_follow"), t("fk_follow_hint"), H.follow)}<p class="fk-note">${icon("ui-lock")}<span>${idEsc(t("fk_private_note"))}</span></p>${idErr(t, H.error)}
+      ${idField("fkFollow", "fk:follow", t("fk_follow"), t("fk_follow_hint"), H.follow)}${idErr(t, H.error)}
       <div class="fk-actions"><button type="button" class="fk-primary" data-act="fk:rated">${idEsc(t("fk_send"))}</button><button type="button" class="fk-secondary" data-act="fk:skip">${idEsc(t("fk_skip"))}</button></div></section>`;
     }
     if (H.mode === "sent")
@@ -8359,7 +8359,7 @@ function ideasSheetHtml(H, t, icon, serviceName) {
     if (H.mode === "rated")
         return `<section class="fk-sheet fk-done" aria-labelledby="fkT"><h2 id="fkT">${icon("ui-check")}<span>${idEsc(t("fk_rated"))}</span></h2>${H.low ? `<p>${idEsc(t("fk_low"))}</p><div class="fk-actions"><button type="button" class="fk-secondary" data-act="support:chat">${idEsc(t("fk_talk"))}</button><button type="button" class="fk-secondary" data-act="fk:suggest:${idEsc(H.service)}">${idEsc(t("fk_tell"))}</button></div>` : ""}<div class="fk-actions"><button type="button" class="fk-primary" data-act="fk:close">${idEsc(t("fk_done"))}</button></div></section>`;
     if (H.mode === "fault")
-        return `<section class="fk-sheet" aria-labelledby="fkT"><h2 id="fkT">${idEsc(t("fk_wrong"))}</h2><p>${idEsc(t("fk_wrong_note"))}</p><div class="fk-actions"><button type="button" class="fk-primary" data-act="support:case">${idEsc(t("fk_open_case"))}</button><button type="button" class="fk-secondary" data-act="fk:suggest:${idEsc(H.service)}">${idEsc(t("fk_back"))}</button></div></section>`;
+        return `<section class="fk-sheet" aria-labelledby="fkT"><h2 id="fkT">${idEsc(t("fk_wrong"))}</h2><div class="fk-actions"><button type="button" class="fk-primary" data-act="support:case">${idEsc(t("fk_open_case"))}</button><button type="button" class="fk-secondary" data-act="fk:suggest:${idEsc(H.service)}">${idEsc(t("fk_back"))}</button></div></section>`;
     return "";
 }
 const ideaTitle = (H, i, t) => (H.samples.has(i.id) ? t(H.samples.get(i.id)) : i.title);

@@ -1,16 +1,16 @@
 # Your first request
 
-Practice shops and a practice server. Nothing here reaches a real business.
+Test mode. Nothing here reaches a real business.
 
 1. Make an app and choose what it may do.
 
-2. Make a practice place. It is a made-up business of your own.
+2. Create a sandbox. It is a test business of your own.
 
-3. Make a practice key for that place and copy it.
+3. Create a test key for that sandbox and copy it.
 
 Put the key in LYNKOMNI_KEY on your computer, so it is never written in your code.
 
-4. Send this request. It lists the products of your practice place.
+4. Send this request. It lists the products of your sandbox.
 
 ```
 curl "https://api.lynkomni.com/v1/pos/catalog" \
@@ -33,7 +33,7 @@ Read next: https://lynkomni.com/developers/docs/numbers.md https://lynkomni.com/
 
 # Keys
 
-A practice key reaches sample data only. A live key reaches the businesses that said yes.
+A test key reaches sample data only. A live key reaches the businesses that said yes.
 
 Send the key in the Authorization header of every request.
 
@@ -41,11 +41,11 @@ Never put a key in public code or in an app that people install. A key seen in p
 
 It is shown only this once. Copy it and keep it in a safe place.
 
-When you replace a key, the old one works for 24 more hours.
+After you rotate a key, the old one works for 24 more hours.
 
-Optional. The key then works only from these addresses.
+Optional. The key then works only from these IP addresses.
 
-A pass does part of what its key does and ends by itself. Give it to a program instead of the key.
+A token does part of what its key does and expires by itself. Give it to a program instead of the key.
 
 ```json
 curl -X POST "https://api.lynkomni.com/v1/pass" \
@@ -78,11 +78,11 @@ Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/dev
 
 ---
 
-# Practice places
+# Sandboxes
 
-Each practice place is its own made-up business, with its own records and clock. One that nobody uses for 90 days is deleted.
+Each sandbox is its own test business, with its own records and clock. One that nobody uses for 90 days is deleted.
 
-Time only goes forward. Notices that wait for another try move with it.
+Time only goes forward. Events that wait for another attempt move with it.
 
 Each request of the last 30 days, with why it failed and what to do.
 
@@ -151,7 +151,7 @@ for await (const product of kit.pos.catalog.each()) console.log(product.name, pr
 console.log((await kit.pos.catalog.make({ name: "Sample soap", price_minor: 1500 })).id);
 ```
 
-Start from a small project that already works. Its folder holds the kit, the program and your practice key.
+Start from a small project that already works. Its folder holds the kit, the program and your test key.
 
 ```
 lynkdev sample invoice javascript
@@ -159,7 +159,7 @@ cd lynk-invoice-javascript
 lynkdev run node invoice.mjs
 ```
 
-Open that folder in your code editor. The practice shop and your program start together from there.
+Open that folder in your code editor. The sandbox and your program start together from there.
 
 There is also an extension for your code editor. It shows each request of your program and marks a key written in code.
 
@@ -202,7 +202,7 @@ Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/dev
 
 # Continue with LynkOmni
 
-1. Save your app's addresses in LynkDev and practise one sign-in.
+1. Save your app's URLs in LynkDev and test one sign-in.
 
 2. Any OpenID Connect library works. It finds everything at https://account.lynkomni.com/.well-known/openid-configuration.
 
@@ -228,11 +228,11 @@ Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/dev
 
 ---
 
-# Notices
+# Webhooks
 
-LynkOmni tells your server when a record is new or has changed. A notice carries the record's number only.
+LynkOmni sends an event to your server when a record is new or has changed.
 
-Check the signature of every notice before you trust it. Refuse one that is more than 5 minutes old.
+Check the signature of every event before you trust it. Refuse one that is more than 5 minutes old.
 
 ```
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -248,9 +248,9 @@ export function trusted(secret, header, body) {
 
 Answer with a status from 200 to 299 at once, and do the work afterwards. Otherwise LynkOmni tries again for 72 hours.
 
-This address failed for three days, so it was stopped.
+This endpoint failed for three days, so it was stopped.
 
-The same notice can come twice, or in another order. Keep the numbers you have seen.
+The same event can come twice, or in another order. Keep the numbers you have seen.
 
 Or the address of a queue, bus, stream or topic in your own cloud. LynkOmni never asks for its key.
 
@@ -451,7 +451,7 @@ Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/dev
 
 Some services need a licensed partner in each country. They switch on there by themselves once one is connected.
 
-No partner is connected yet. Practice places work everywhere now.
+No partner is connected yet. Sandboxes work everywhere now.
 
 Read next: https://lynkomni.com/developers/docs/practice.md
 
@@ -459,7 +459,7 @@ Read next: https://lynkomni.com/developers/docs/practice.md
 
 # Show your app
 
-Write your app's page, try it in practice, then send it to be checked.
+Write your app's page, test it in a sandbox, then submit it for review.
 
 LynkOmni looks at every app before anyone can join it. A check does not mean an app has no faults.
 
@@ -490,18 +490,18 @@ Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.
 | no_consent | 403 | The business has not allowed this. Ask it to say yes under Connected apps. |
 | no_fields | 422 | The request has no fields. Send at least one. |
 | no_key | 401 | The request has no key. Send your key with it. |
-| not_found | 404 | There is no such record in this practice place. Check its number. |
+| not_found | 404 | There is no such record in this sandbox. Check its number. |
 | our_side | 500 | Something went wrong on our side. Try again with the same Idempotency-Key. |
-| place_gone | 404 | The practice place of this key is gone. Make a key for another place. |
+| place_gone | 404 | The sandbox of this key is gone. Create a key for another one. |
 | plan_needed | 402 | The plan does not include this. Move to a plan that includes it. |
-| practice_only | 422 | This looks like a real card number. Practice places take made-up data only. |
+| practice_only | 422 | This looks like a real card number. Sandboxes take test data only. |
 | refused | 422 | The service itself said no. Read its reason and change the request. |
 | repeat_key_changed | 409 | This Idempotency-Key was used for another request. Use a new value. |
 | repeat_key_needed | 400 | A request that makes something needs an Idempotency-Key. Send a new value each time. |
 | repeat_running | 409 | The first request with this Idempotency-Key is still running. Try again in a moment. |
 | rule_day | 429 | This automation has run the most it may today. |
 | scope_missing | 403 | The key does not have this permission. Make a key that has it. |
-| too_big | 422 | This is more than a practice place holds. Send fewer or shorter fields. |
+| too_big | 422 | This is more than a sandbox holds. Send fewer or shorter fields. |
 | too_fast | 429 | Too many requests in one second. Wait a moment. |
 | unknown_api | 404 | There is no such API. Check the name. |
 | unknown_scope | 400 | This API has no such permission. Choose one from the list. |
@@ -511,7 +511,7 @@ Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.
 | wrong_method | 405 | At this address, GET reads, POST makes and PATCH changes a record. |
 | wrong_network | 403 | The key is not allowed from this network. Add the address to the key. |
 
-## How to cause an error in practice
+## How to cause an error in a sandbox
 
 401 no_key
 
@@ -590,9 +590,9 @@ Read next: https://lynkomni.com/developers/docs/repeat.md https://lynkomni.com/d
 
 # What your server can hear about
 
-LynkOmni tells your server when a record is new or has changed. A notice carries the record's number only.
+LynkOmni sends an event to your server when a record is new or has changed.
 
-| Notice | Permission | Record |
+| Event | Permission | Record |
 |---|---|---|
 | BillApproved | accounting:books.read | bill_id |
 | BillPaymentConfirmed | accounting:books.read | bill_id |
@@ -690,30 +690,30 @@ Nothing here asks you to change your code.
 | LynkAPI | Error | address_blocked, body_too_big, maintenance |
 | LynkAPI | Ready-made kits | csharp 1.1.0, go 1.1.0, java 1.1.0, javascript 1.1.0, php 1.1.0, python 1.1.0, ruby 1.1.0 |
 | LynkAcademy | Field | academy:courses.read (6), academy:courses.write (3), academy:courses.write lessons (3), academy:learners.read (7), academy:results.read (10) |
-| LynkAcademy | Notice | CertificateIssued, CourseCompleted |
+| LynkAcademy | Event | CertificateIssued, CourseCompleted |
 | LynkBet | Field | bet:bets.read (13), bet:payouts.read (6), bet:referrals.read (7), bet:settlements.read (9), bet:shops.read (4), bet:tickets.read (4) |
 | LynkBooking | Field | bookings:availability.read (9), bookings:bookings.write (4) |
 | LynkCCTV | Field | cctv:alarms.read (10), cctv:cameras.read (7), cctv:clips.read (6) |
-| LynkCCTV | Notice | CameraAlarmClosed, CameraAlarmRaised, CameraHealthChanged |
+| LynkCCTV | Event | CameraAlarmClosed, CameraAlarmRaised, CameraHealthChanged |
 | LynkCheck | Permission | check:helpers.ask |
 | LynkCheck | Field | check:checks.write (5) |
-| LynkCheck | Notice | CheckResultRecorded |
+| LynkCheck | Event | CheckResultRecorded |
 | LynkCRM | Permission | crm:tasks.read |
 | LynkCRM | Field | crm:tasks.write (4) |
 | LynkDev | Permission | developer:plans.read |
 | LynkEssential | Field | essentials:purchases.read (10) |
 | LynkExchange | Permission | exchange:requests.read, exchange:requests.write |
 | LynkExchange | Field | exchange:quotes.write (3), exchange:rates.read (6) |
-| LynkExchange | Notice | ExchangeAskStepped |
+| LynkExchange | Event | ExchangeAskStepped |
 | LynkGate | Field | gate:lanes.read (8), gate:passages.read (11), gate:passes.read (10), gate:passes.write (6) |
-| LynkGate | Notice | GatePassageRecorded, TollCharged |
+| LynkGate | Event | GatePassageRecorded, TollCharged |
 | LynkGrow | Field | growth:audiences.read (4), growth:campaigns.read (8) |
 | LynkGuard | Field | guard:assets.read (6), guard:rules.read (5) |
-| LynkGuard | Notice | TheftModeOn |
+| LynkGuard | Event | TheftModeOn |
 | LynkMotion API (Air) | Field | motion-air:flights.read (11), motion-air:units.read (5) |
-| LynkMotion API (Air) | Notice | FlightOverdue, FlightPlanFiled |
+| LynkMotion API (Air) | Event | FlightOverdue, FlightPlanFiled |
 | LynkMotion API (Land) | Field | motion-land:trips.read (8), motion-land:units.read (6) |
-| LynkMotion API (Land) | Notice | TripEnded |
+| LynkMotion API (Land) | Event | TripEnded |
 | LynkMotion API (Sea) | Field | motion-sea:units.read (3), motion-sea:voyages.read (10) |
 | LynkProperty | Field | property:leases.read (10), property:properties.read (6), property:repairs.read (5), property:repairs.write (4), property:units.read (7) |
 | LynkRecover | Field | recovery:retries.read (10) |
@@ -723,9 +723,9 @@ Nothing here asks you to change your code.
 | LynkStock | Permission | stock:transfers.read |
 | LynkStock | Field | stock:reorders.draft (2), stock:reorders.draft lines (3), stock:transfers.write (3), stock:transfers.write lines (2) |
 | Storefront | Permission | storefront:deliveries.read, storefront:deliveries.write |
-| Storefront | Notice | DeliveryJobMoved |
+| Storefront | Event | DeliveryJobMoved |
 | LynkTrace | Field | trace:proof.read (4), trace:shipments.read (11), trace:shipments.write (4), trace:shipments.write legs (8) |
-| LynkTrace | Notice | ShipmentScanned |
+| LynkTrace | Event | ShipmentScanned |
 
 ## 2026-12-26
 
@@ -746,17 +746,17 @@ Nothing here asks you to change your code.
 | LynkCheck | Field | check:checks.read (5) |
 | LynkDev | Field | developer:apps.read (5) |
 | Devices | Permission | devices:connections.read, devices:connections.write, devices:devices.read |
-| Devices | Notice | EmulatorConnected, EmulatorDisconnected |
+| Devices | Event | EmulatorConnected, EmulatorDisconnected |
 | LynkFiles | Field | documents:documents.read (8), documents:documents.write (4) |
 | LynkExchange | Field | exchange:recipients.read (1), exchange:transfers.read (9) |
 | LynkGate | Permission | gate:tracking.events, gate:tracking.read |
 | LynkHR | Field | hr:staff.write (6) |
 | Own apps | Permission | ops:apps.read, ops:records.read, ops:records.write |
-| Own apps | Notice | OwnRecordChanged |
+| Own apps | Event | OwnRecordChanged |
 | LynkMPay | Field | payments:payments.read (8) |
 | LynkPOS | Permission | pos:orders.read |
 | LynkPOS | Field | pos:catalog.read (1), pos:catalog.write (6), pos:orders.write (5), pos:orders.write lines (3) |
-| LynkPOS | Notice | OutsideOrderMoved, OutsideOrderPlaced |
+| LynkPOS | Event | OutsideOrderMoved, OutsideOrderPlaced |
 | LynkProj | Field | projects:time.read (6) |
 | LynkProperty | Permission | property:tracking.events, property:tracking.read |
 | LynkQueue | Field | queue:places.read (2), queue:tickets.read (7), queue:tickets.write (4), queue:waits.read (2), queue:waits.read sections (4) |
@@ -780,7 +780,7 @@ Read next: https://lynkomni.com/developers/docs/versions.md
 
 # LynkPOS
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -967,7 +967,7 @@ curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | SaleRecorded | sale_id |
 | SaleVoided | sale_id |
@@ -986,7 +986,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkAcc
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -1058,7 +1058,7 @@ curl -X POST "https://api.lynkomni.com/v1/accounting/journal" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | JournalPosted | journal_id |
 | BillApproved | bill_id |
@@ -1071,7 +1071,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkInv
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -1181,7 +1181,7 @@ curl -X POST "https://api.lynkomni.com/v1/invoicing/invoices" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | InvoiceIssued | invoice_id |
 | CreditNoteIssued | credit_note_id |
@@ -1196,7 +1196,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkCRM
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -1305,7 +1305,7 @@ curl -X POST "https://api.lynkomni.com/v1/crm/contacts" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | CustomerRecordCreated | record_id |
 | CustomerRecordsMerged | kept_id |
@@ -1319,7 +1319,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkStock
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -1456,7 +1456,7 @@ curl -X POST "https://api.lynkomni.com/v1/stock/holds" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | StockReceived | stock_receipt_id |
 | StockAdjusted | adjustment_id |
@@ -1469,7 +1469,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkRewards
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -1529,7 +1529,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkStat
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -1570,7 +1570,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkGrow
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -1626,7 +1626,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkChat
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -1781,7 +1781,7 @@ curl -X POST "https://api.lynkomni.com/v1/chat/conversations" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | ConversationOpened | conversation_id |
 | MessagePosted | message_id |
@@ -1793,7 +1793,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkSupport
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -1892,7 +1892,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkMPay
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -1940,7 +1940,7 @@ curl "https://api.lynkomni.com/v1/payments/payments" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | PaymentStatusChanged | payment_id |
 | PayoutConfirmed | payout_id |
@@ -1952,7 +1952,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkRecover
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2001,7 +2001,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkCart
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2068,7 +2068,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkAssist
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2109,7 +2109,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkVCard
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2148,7 +2148,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkDev
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2207,7 +2207,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkBooking
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2308,7 +2308,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkEssential
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2359,7 +2359,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkMotion API (Land)
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2427,7 +2427,7 @@ curl "https://api.lynkomni.com/v1/motion-land/units" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | TripEnded | trip_id |
 
@@ -2437,7 +2437,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkMotion API (Sea)
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2505,7 +2505,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkMotion API (Air)
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2572,7 +2572,7 @@ curl "https://api.lynkomni.com/v1/motion-air/units" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | FlightPlanFiled | flight_id |
 | FlightOverdue | flight_id |
@@ -2583,7 +2583,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkMap
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2692,7 +2692,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkTrace
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2799,7 +2799,7 @@ curl -X POST "https://api.lynkomni.com/v1/trace/shipments" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | ShipmentCreated | shipment_id |
 | ShipmentHandedOver | handover_id |
@@ -2812,7 +2812,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkGuard
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2868,7 +2868,7 @@ curl "https://api.lynkomni.com/v1/guard/assets" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | TheftModeOn | subject_id |
 
@@ -2878,7 +2878,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkSentry
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -2939,7 +2939,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkCCTV
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3013,7 +3013,7 @@ curl "https://api.lynkomni.com/v1/cctv/cameras" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | CameraHealthChanged | camera_id |
 | CameraAlarmRaised | alarm_id |
@@ -3025,7 +3025,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkGate
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3125,7 +3125,7 @@ curl -X POST "https://api.lynkomni.com/v1/gate/passes" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | GatePassageRecorded | passage_id |
 | TollCharged | passage_id |
@@ -3136,7 +3136,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # Own apps
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3290,7 +3290,7 @@ curl -X POST "https://api.lynkomni.com/v1/ops/records" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | OwnRecordChanged | record_id |
 
@@ -3300,7 +3300,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # Storefront
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3465,7 +3465,7 @@ curl -X POST "https://api.lynkomni.com/v1/storefront/listings" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | DeliveryJobMoved | job |
 
@@ -3475,7 +3475,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # Custody check
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3506,7 +3506,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # Translation
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3540,7 +3540,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # Identity check
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3574,7 +3574,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # Usernames and public pages
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3608,7 +3608,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkFiles
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3702,7 +3702,7 @@ curl -X POST "https://api.lynkomni.com/v1/documents/files" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | DocumentSigned | request_id |
 | SignatureCompleted | document_id |
@@ -3714,7 +3714,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkAttend
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3792,7 +3792,7 @@ curl "https://api.lynkomni.com/v1/attendance/people" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | CheckedIn | record_id |
 | CheckedOut | record_id |
@@ -3803,7 +3803,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkQueue
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3900,7 +3900,7 @@ curl -X POST "https://api.lynkomni.com/v1/queue/tickets" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | TicketIssued | ticket_id |
 | TicketCalled | ticket_id |
@@ -3913,7 +3913,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkSurvey
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -3983,7 +3983,7 @@ curl -X POST "https://api.lynkomni.com/v1/survey/surveys" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | SurveyAnswerReceived | answer_id |
 | SurveyResultsVerified | survey_id |
@@ -3994,7 +3994,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkExchange
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -4125,7 +4125,7 @@ curl -X POST "https://api.lynkomni.com/v1/exchange/quotes" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | ExchangeAskStepped | ask_id |
 
@@ -4135,7 +4135,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkBet
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -4258,7 +4258,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkVote
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -4323,7 +4323,7 @@ curl -X POST "https://api.lynkomni.com/v1/voting/votes" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | VoteOpened | vote_id |
 | VoteClosed | vote_id |
@@ -4336,7 +4336,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkCheck
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -4428,7 +4428,7 @@ curl -X POST "https://api.lynkomni.com/v1/check/checks" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | CheckResultRecorded | check |
 
@@ -4438,7 +4438,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkHR
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -4551,7 +4551,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkProj
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -4667,7 +4667,7 @@ curl -X POST "https://api.lynkomni.com/v1/projects/projects" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | TaskCreated | task_id |
 | TaskStateChanged | task_id |
@@ -4679,7 +4679,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkSchool
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -4778,7 +4778,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkAcademy
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -4868,7 +4868,7 @@ curl -X POST "https://api.lynkomni.com/v1/academy/courses" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | CourseCompleted | completion_id |
 | CertificateIssued | certificate_id |
@@ -4879,7 +4879,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkProperty
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -4989,7 +4989,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # LynkJobs
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -5030,7 +5030,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # Devices
 
-This API answers in practice today. Real businesses follow when the APIs open.
+This API works in test mode today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
@@ -5112,7 +5112,7 @@ curl -X POST "https://api.lynkomni.com/v1/devices/connections" \
 
 ## What your server can hear about
 
-| Notice | Record |
+| Event | Record |
 |---|---|
 | EmulatorConnected | device_id |
 | EmulatorDisconnected | device_id |

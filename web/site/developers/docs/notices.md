@@ -1,8 +1,8 @@
-# Notices
+# Webhooks
 
-LynkOmni tells your server when a record is new or has changed. A notice carries the record's number only.
+LynkOmni sends an event to your server when a record is new or has changed.
 
-Check the signature of every notice before you trust it. Refuse one that is more than 5 minutes old.
+Check the signature of every event before you trust it. Refuse one that is more than 5 minutes old.
 
 ```
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -18,9 +18,9 @@ export function trusted(secret, header, body) {
 
 Answer with a status from 200 to 299 at once, and do the work afterwards. Otherwise LynkOmni tries again for 72 hours.
 
-This address failed for three days, so it was stopped.
+This endpoint failed for three days, so it was stopped.
 
-The same notice can come twice, or in another order. Keep the numbers you have seen.
+The same event can come twice, or in another order. Keep the numbers you have seen.
 
 Or the address of a queue, bus, stream or topic in your own cloud. LynkOmni never asks for its key.
 

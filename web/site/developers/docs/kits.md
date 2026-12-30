@@ -22,7 +22,7 @@ for await (const product of kit.pos.catalog.each()) console.log(product.name, pr
 console.log((await kit.pos.catalog.make({ name: "Sample soap", price_minor: 1500 })).id);
 ```
 
-Start from a small project that already works. Its folder holds the kit, the program and your practice key.
+Start from a small project that already works. Its folder holds the kit, the program and your test key.
 
 ```
 lynkdev sample invoice javascript
@@ -30,7 +30,7 @@ cd lynk-invoice-javascript
 lynkdev run node invoice.mjs
 ```
 
-Open that folder in your code editor. The practice shop and your program start together from there.
+Open that folder in your code editor. The sandbox and your program start together from there.
 
 There is also an extension for your code editor. It shows each request of your program and marks a key written in code.
 

@@ -488,16 +488,16 @@
   "not_found": [
    404,
    "There is no such record here.",
-   "Check the record's number, and that it is in this practice place."
+   "Check the record's number, and that it is in this sandbox."
   ],
   "practice_only": [
    422,
    "This looks like a real card number.",
-   "A practice place takes made-up data only. Use a number that is not a card's."
+   "A sandbox takes made-up data only. Use a number that is not a card's."
   ],
   "too_big": [
    422,
-   "This is more than a practice place holds.",
+   "This is more than a sandbox holds.",
    "Send fewer or shorter fields, or empty the place first."
   ],
   "never_changes": [
@@ -523,8 +523,8 @@
   "wrong_method": [405, "This address cannot be used that way.", "Read with GET, make with POST, and change one record with PATCH."],
   "place_gone": [
    404,
-   "The practice place of this key is no longer there.",
-   "Make a key for another practice place."
+   "The sandbox of this key is no longer there.",
+   "Make a key for another sandbox."
   ],
   "rule_day": [429, "This automation has run its most for today in this business.", "Look at why it runs so often; it starts again tomorrow (UTC)."]
  },

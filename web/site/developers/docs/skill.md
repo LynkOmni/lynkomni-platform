@@ -5,17 +5,17 @@ description: Build on LynkOmni's APIs. Use it for any code that calls api.lynkom
 
 # Your first request
 
-Practice shops and a practice server. Nothing here reaches a real business.
+Test mode. Nothing here reaches a real business.
 
 1. Make an app and choose what it may do.
 
-2. Make a practice place. It is a made-up business of your own.
+2. Create a sandbox. It is a test business of your own.
 
-3. Make a practice key for that place and copy it.
+3. Create a test key for that sandbox and copy it.
 
 Put the key in LYNKOMNI_KEY on your computer, so it is never written in your code.
 
-4. Send this request. It lists the products of your practice place.
+4. Send this request. It lists the products of your sandbox.
 
 ```
 curl "https://api.lynkomni.com/v1/pos/catalog" \
@@ -35,7 +35,7 @@ curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
 
 # Keys
 
-A practice key reaches sample data only. A live key reaches the businesses that said yes.
+A test key reaches sample data only. A live key reaches the businesses that said yes.
 
 Send the key in the Authorization header of every request.
 
@@ -43,11 +43,11 @@ Never put a key in public code or in an app that people install. A key seen in p
 
 It is shown only this once. Copy it and keep it in a safe place.
 
-When you replace a key, the old one works for 24 more hours.
+After you rotate a key, the old one works for 24 more hours.
 
-Optional. The key then works only from these addresses.
+Optional. The key then works only from these IP addresses.
 
-A pass does part of what its key does and ends by itself. Give it to a program instead of the key.
+A token does part of what its key does and expires by itself. Give it to a program instead of the key.
 
 ```json
 curl -X POST "https://api.lynkomni.com/v1/pass" \
@@ -92,11 +92,11 @@ curl "https://api.lynkomni.com/v1/pos/catalog?after=sample-1" \
 ```
 
 
-# Notices
+# Webhooks
 
-LynkOmni tells your server when a record is new or has changed. A notice carries the record's number only.
+LynkOmni sends an event to your server when a record is new or has changed.
 
-Check the signature of every notice before you trust it. Refuse one that is more than 5 minutes old.
+Check the signature of every event before you trust it. Refuse one that is more than 5 minutes old.
 
 ```
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -112,9 +112,9 @@ export function trusted(secret, header, body) {
 
 Answer with a status from 200 to 299 at once, and do the work afterwards. Otherwise LynkOmni tries again for 72 hours.
 
-This address failed for three days, so it was stopped.
+This endpoint failed for three days, so it was stopped.
 
-The same notice can come twice, or in another order. Keep the numbers you have seen.
+The same event can come twice, or in another order. Keep the numbers you have seen.
 
 Or the address of a queue, bus, stream or topic in your own cloud. LynkOmni never asks for its key.
 
@@ -174,18 +174,18 @@ No API gives out card numbers, PINs, ID numbers or a customer's position. None m
 | no_consent | 403 | The business has not allowed this. Ask it to say yes under Connected apps. |
 | no_fields | 422 | The request has no fields. Send at least one. |
 | no_key | 401 | The request has no key. Send your key with it. |
-| not_found | 404 | There is no such record in this practice place. Check its number. |
+| not_found | 404 | There is no such record in this sandbox. Check its number. |
 | our_side | 500 | Something went wrong on our side. Try again with the same Idempotency-Key. |
-| place_gone | 404 | The practice place of this key is gone. Make a key for another place. |
+| place_gone | 404 | The sandbox of this key is gone. Create a key for another one. |
 | plan_needed | 402 | The plan does not include this. Move to a plan that includes it. |
-| practice_only | 422 | This looks like a real card number. Practice places take made-up data only. |
+| practice_only | 422 | This looks like a real card number. Sandboxes take test data only. |
 | refused | 422 | The service itself said no. Read its reason and change the request. |
 | repeat_key_changed | 409 | This Idempotency-Key was used for another request. Use a new value. |
 | repeat_key_needed | 400 | A request that makes something needs an Idempotency-Key. Send a new value each time. |
 | repeat_running | 409 | The first request with this Idempotency-Key is still running. Try again in a moment. |
 | rule_day | 429 | This automation has run the most it may today. |
 | scope_missing | 403 | The key does not have this permission. Make a key that has it. |
-| too_big | 422 | This is more than a practice place holds. Send fewer or shorter fields. |
+| too_big | 422 | This is more than a sandbox holds. Send fewer or shorter fields. |
 | too_fast | 429 | Too many requests in one second. Wait a moment. |
 | unknown_api | 404 | There is no such API. Check the name. |
 | unknown_scope | 400 | This API has no such permission. Choose one from the list. |
@@ -195,7 +195,7 @@ No API gives out card numbers, PINs, ID numbers or a customer's position. None m
 | wrong_method | 405 | At this address, GET reads, POST makes and PATCH changes a record. |
 | wrong_network | 403 | The key is not allowed from this network. Add the address to the key. |
 
-## How to cause an error in practice
+## How to cause an error in a sandbox
 
 401 no_key
 
