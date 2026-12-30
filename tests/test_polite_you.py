@@ -22,6 +22,13 @@ FAMILIAR = {
     "yo": rf"(?<![\w\u0300\u0301\u0323])(rẹ|ìwọ|tìrẹ|wàá)(?!\w)(?!{MARK})",
 }
 
+# short commands are fine on buttons, but a whole sentence speaks to a person: it never opens with a familiar command
+SENTENCES = {
+    "es": r"(?:^|[.;:!?] )(elige|escribe|añade|rellena|desconecta|contacta|haz|ponle|cámbialo|ábrelo|escríbelo|prueba con|sube el|acerca el|separa más)\b",
+    "it": r"(?:^|[.;:!?] )(scegli|scrivi|compila|aggiungi|correggi|incolla|invia un|digita|guarda|chiedi|leggi|metti|sei offline|non inviarlo)\b",
+}
+HE_OR_SHE = {"ah_rian_sums", "tl_gigs_rule"}   # Spanish: here the same word means "it writes" and "chooses"
+
 
 def texts(lang):
     for path in sorted(glob.glob(os.path.join(ROOT, "web", "**", "i18n", f"{lang}.json"), recursive=True)):
@@ -39,6 +46,13 @@ class PoliteYou(unittest.TestCase):
             wrong = [f"{p}: {k}: {t[:90]}" for p, k, t in texts(lang) if word.search(re.sub(r"\{\w+\}|\S+@\S+", " ", t))]
             with self.subTest(lang=lang):
                 self.assertEqual(wrong, [], f"{lang}: {len(wrong)} texts use the familiar form; write the polite one")
+
+    def test_a_sentence_never_opens_with_a_familiar_command(self):
+        for lang, pattern in SENTENCES.items():
+            word = re.compile(pattern, re.IGNORECASE)
+            wrong = [f"{p}: {k}: {t[:90]}" for p, k, t in texts(lang) if k not in HE_OR_SHE and t.rstrip().endswith((".", "!", "?")) and word.search(t)]
+            with self.subTest(lang=lang):
+                self.assertEqual(wrong, [], f"{lang}: {len(wrong)} sentences use a familiar command; write the polite one")
 
 
 if __name__ == "__main__":
