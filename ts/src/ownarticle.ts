@@ -17,7 +17,7 @@ const oatRow = (s: string): string[] | null => (/^\|.*\|$/.test(s.trim()) && s.t
 /** A table; where there is little room each row becomes a card with the name of every box beside it. */
 function oatTable(L: OatLook, rows: readonly string[][]): string {
   const [head = [], ...rest] = rows.filter((r) => !r.every((c) => /^:?-+:?$/.test(c))), body = rest.length ? rest : [head], top = rest.length ? head : [];
-  return `<div class="oat-tab"><table>${top.length ? `<thead><tr>${top.map((c) => `<th scope="col" dir="auto">${oatLine(L, c)}</th>`).join("")}</tr></thead>` : ""}<tbody>${body.map((r) => `<tr>${Array.from({ length: Math.max(top.length, r.length) }, (_, i) => `<td dir="auto">${top[i] ? `<span class="oat-th" aria-hidden="true">${oatLine(L, top[i])}</span>` : ""}<span>${oatLine(L, r[i] ?? "")}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="oat-tab"><table>${top.length ? `<thead><tr>${top.map((c) => `<th scope="col" dir="auto">${oatLine(L, c)}</th>`).join("")}</tr></thead>` : ""}<tbody>${body.map((r) => `<tr>${Array.from({ length: Math.max(top.length, r.length) }, (_, i) => `<td dir="auto">${top[i] ? `<span class="oat-th">${oatLine(L, top[i])}</span>` : ""}<span>${oatLine(L, r[i] ?? "")}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 /** `head`: the level of the article's own headings on this page. */
 export function oatHtml(L: OatLook, text: string, pics: readonly OatPicture[] = [], head = 4, /** The steps this reader ticked, by their number in the text; absent: they are only shown. */ ticked: readonly number[] | null = null): string {
