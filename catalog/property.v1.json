@@ -735,5 +735,31 @@
    "most": 200,
    "rule": "Who changed what is written down by itself when a change was accepted. Nobody can change or take away a line; it holds no amount, no contact and no words anybody wrote."
   }
+ },
+ "start": {
+  "set": [
+   "owner",
+   "manager",
+   "letting"
+  ],
+  "services": [
+   "power",
+   "water",
+   "gas",
+   "internet"
+  ],
+  "ways": [
+   "in_rent",
+   "yours"
+  ],
+  "company_most": 80,
+  "note_most": 200,
+  "rule": "The business says for each place whether power, water, gas and internet are in the rent or for the tenant to set up, with the company and the first step. A tenant sees it when they move in and ticks what is done for themself; the office never sees the ticks. A bill is paid in LynkEssential, and LynkProperty earns nothing from a company named here.",
+  "points": "A business may give the points of its own LynkRewards programme for rent. A tenant says yes first and may stop. Each payment counts once, when it is confirmed, the same whether it came early or late, and a payment that goes back takes its points back. Nothing about when somebody pays is told to LynkRewards or anybody else."
+ },
+ "video": {
+  "before_s": 600,
+  "seats": 2,
+  "rule": "A viewing may be by video when the business offers that time so. The room opens ten minutes before and closes at the end, for one person and one of the business. Nothing is recorded. The exact address and the smart doors stay closed to somebody who comes by video."
  }
 }

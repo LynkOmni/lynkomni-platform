@@ -1269,7 +1269,8 @@
    "kind": "infrastructure",
    "used_by": [
     "marketplace",
-    "queue_video"
+    "queue_video",
+    "property_video"
    ],
    "countries": "all",
    "status": "sandbox",
@@ -1292,7 +1293,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "LynkQueue uses it for being served by video (people/queue_video.py): a room for two, never recorded. Seat caps come from Storefront plans (services/billing.py). Questions go to the presenter only; never learner-to-learner chat. Never claim end-to-end encryption.",
+   "notes": "LynkQueue uses it for being served by video (people/queue_video.py): a room for two, never recorded. LynkProperty uses it for viewings by video (ts/src/propertyahead.ts, ts/src/viewroom.ts): a room for two, never recorded, and the visitor's camera stays off. Seat caps come from Storefront plans (services/billing.py). Questions go to the presenter only; never learner-to-learner chat. Never claim end-to-end encryption.",
    "integrate": [
     "Sign the agreement and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",

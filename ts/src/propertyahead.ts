@@ -8,14 +8,15 @@ import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 const LA_REG = PROPERTY.ahead;
 export interface LaBudget { place: string; year: string; lines: { kind: string; amount: number }[]; by: string; ok: string | null }
 export interface LaOffer { id: string; place: string; unit: string | null; person: string; amount: number; words: string; ends: string; state: "open" | "taken" | "not_taken" | "back"; reason: string }
-export interface LaView { id: string; unit: string; from: number; to: number; person: string | null; came: boolean | null }
+export interface LaView { id: string; unit: string; from: number; to: number; person: string | null; came: boolean | null; /** By video: never with the exact address or a door. */ video?: boolean; room?: { person: boolean; staff: string | null } }
 export interface LaRecord { person: string; made: string; currency: string; from: string; to: string | null; bills: number; on_time: number; late_days: number[]; owed: number; print: string }
 const laNo = (why: string): LetRes => ({ ok: false, why }), laWhole = (n: number, min = 0): boolean => Number.isSafeInteger(n) && n >= min;
 
 export class LiveAhead {
   budgets: LaBudget[] = []; offers: LaOffer[] = []; views: LaView[] = [];
   private n = 0;
-  constructor(public h: LiveProperty, public now: () => number) {}
+  /** video: whether the video partner is signed here (ledger live_video). */
+  constructor(public h: LiveProperty, public now: () => number, public video: () => boolean = () => false) {}
 
   /** Rent the signed agreements bring in each month to come, and how much of last year's rent has no agreement yet. */
   months(place: string, n = 12): { month: string; rent: number; leases: number }[] {
@@ -48,9 +49,14 @@ export class LiveAhead {
   }
 
   // ---- viewings ----
-  addView(by: string, unit: string, from: number, to: number): LetRes { if (!this.h.can(by, PROPERTY.places.set)) return laNo("not_allowed"); if (!this.h.unit(unit)) return laNo("place"); if (to <= from || from < this.now()) return laNo("days"); if (this.views.some((v) => v.unit === unit && v.from < to && v.to > from)) return laNo("taken"); const id = `v${++this.n}`; this.views.push({ id, unit, from, to, person: null, came: null }); return { ok: true, id }; }
+  addView(by: string, unit: string, from: number, to: number, video = false): LetRes { if (!this.h.can(by, PROPERTY.places.set)) return laNo("not_allowed"); if (!this.h.unit(unit)) return laNo("place"); if (video && !this.video()) return laNo("soon"); if (to <= from || from < this.now()) return laNo("days"); if (this.views.some((v) => v.unit === unit && v.from < to && v.to > from)) return laNo("taken"); const id = `v${++this.n}`; this.views.push({ id, unit, from, to, person: null, came: null, ...(video ? { video } : {}) }); return { ok: true, id }; }
+  /** Whether the room of a viewing by video is open now for this person: they booked it, or they work here. */
+  mayEnter(id: string, who: string): boolean { const v = this.views.find((x) => x.id === id), n = this.now(); return !!v?.video && !!v.person && n >= v.from - PROPERTY.video.before_s && n < v.to && (v.person === who || this.h.can(who, PROPERTY.places.set)); }
+  /** Going in and out. The room holds one person and one of the business; nothing of it is kept. */
+  enter(id: string, who: string): LetRes { if (!this.mayEnter(id, who)) return laNo("room_shut"); const v = this.views.find((x) => x.id === id)!, r = (v.room ??= { person: false, staff: null }); if (v.person === who) r.person = true; else { if (r.staff && r.staff !== who) return laNo("taken"); r.staff = who; } return { ok: true }; }
+  leaveRoom(id: string, who: string): LetRes { const v = this.views.find((x) => x.id === id), r = v?.room; if (!r) return laNo("nothing_waiting"); if (v!.person === who) r.person = false; else if (r.staff === who) r.staff = null; if (!r.person && !r.staff) delete v!.room; return { ok: true }; }
   takeView(id: string, person: string): LetRes { const v = this.views.find((x) => x.id === id); if (!v || v.from < this.now()) return laNo("days"); if (v.person) return laNo("taken"); if (this.views.some((x) => x.person === person && x.from < v.to && x.to > v.from)) return laNo("same_time"); if (this.views.some((x) => x.unit === v.unit && x.person === person && x.from >= this.now())) return laNo("already"); v.person = person; return { ok: true }; }
-  leaveView(id: string, person: string): LetRes { const v = this.views.find((x) => x.id === id); if (!v || v.person !== person || v.from < this.now()) return laNo("nothing_waiting"); v.person = null; return { ok: true }; }
+  leaveView(id: string, person: string): LetRes { const v = this.views.find((x) => x.id === id); if (!v || v.person !== person || v.from < this.now()) return laNo("nothing_waiting"); v.person = null; delete v.room; return { ok: true }; }
 
   // ---- offers to buy ----
   offer(person: string, d: { place: string; unit?: string; amount: number; words: string; ends: string }): LetRes { if (!this.h.place(d.place) || (d.unit && this.h.unit(d.unit)?.place !== d.place)) return laNo("place"); if (!laWhole(d.amount, 1)) return laNo("amount"); if (!letDayOk(d.ends) || d.ends < this.h.today()) return laNo("days"); const unit = d.unit ?? null; if (this.offers.some((o) => o.place === d.place && o.unit === unit && o.state === "taken")) return laNo("taken"); for (const o of this.offers) if (o.person === person && o.place === d.place && o.unit === unit && o.state === "open") o.state = "back"; const id = `f${++this.n}`; this.offers.push({ id, place: d.place, unit, person, amount: d.amount, words: d.words.trim(), ends: d.ends, state: "open", reason: "" }); return { ok: true, id }; }

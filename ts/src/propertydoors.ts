@@ -36,7 +36,7 @@ export class LiveDoors {
     const d = this.door(door), now = this.now; if (!d) return null;
     if (this.lives(who, d)) return "lives";
     const day = this.h.today(); if (this.passes.some((p) => !p.off && p.guest === who && p.from <= day && day <= p.to && this.lives(p.by, this.door(p.door)!) && (p.door === door || (!d.unit && this.door(p.door)!.place === d.place)))) return "guest";
-    const m = PDR.view_before_min * 60; if (this.ahead.views.some((v) => v.person === who && now >= v.from - m && now <= v.to && (d.unit ? d.unit === v.unit : this.h.unit(v.unit)!.place === d.place))) return "viewing";
+    const m = PDR.view_before_min * 60; if (this.ahead.views.some((v) => v.person === who && !v.video && now >= v.from - m && now <= v.to && (d.unit ? d.unit === v.unit : this.h.unit(v.unit)!.place === d.place))) return "viewing";
     const jobs = this.care.jobs.filter((j) => j.worker === who && j.state === "given" && j.place === d.place && (!d.unit || j.unit === d.unit));
     if (jobs.some((j) => j.haste === "urgent")) return "urgent"; if (jobs.some((j) => (!!j.visit?.yes && now >= j.visit.from && now <= j.visit.to) || (!d.unit && !j.unit))) return "repair";
     if (!this.h.can(who, PDR.open)) return null; if (!d.unit) return "shared"; if (!this.let_(d)) return "empty";

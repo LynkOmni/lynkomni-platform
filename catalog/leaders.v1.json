@@ -6926,6 +6926,27 @@
      "lynkomni": "Answered from the ad alone; what it does not say goes to a person, and everybody sees the answer without who asked",
      "built": true,
      "where": "ts/src/homeads.ts"
+    },
+    {
+     "id": "prp_video_viewing",
+     "leader": "A home is viewed by a live video call with the agent",
+     "lynkomni": "A viewing time may be by video: a room for two that opens ten minutes before and closes at the end. Nothing is recorded, the visitor's camera stays off, and neither the address nor a door is given",
+     "built": true,
+     "where": "ts/src/propertyahead.ts, ts/src/viewroom.ts, ts/test/homestart.test.ts"
+    },
+    {
+     "id": "prp_utilities_start",
+     "leader": "A new tenant is helped to set up power, water and internet",
+     "lynkomni": "The business says for each place what is in the rent and what the tenant sets up, with the company and the first step; only the tenant sees what they ticked, and nobody is paid for sending them to a company",
+     "built": true,
+     "where": "ts/src/homestart.ts, ts/test/homestart.test.ts"
+    },
+    {
+     "id": "prp_rent_points",
+     "leader": "Tenants earn points for paying rent",
+     "lynkomni": "The business's own LynkRewards points for each confirmed payment, only after the tenant's yes, the same whether early or late; when somebody pays is never passed on",
+     "built": true,
+     "where": "ts/src/homestart.ts, ts/test/homestart.test.ts"
     }
    ],
    "tasks_target": 20,

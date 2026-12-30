@@ -9,6 +9,7 @@ import { copyFieldHtml } from "./copyfield.js";
 import { deliverOutput, OUTPUT_KINDS, outputsHtml } from "./outputs.js";
 import type { OutDoc, OutputKind } from "./outputs.js";
 import { pictureHtml, uploadHtml } from "./placeholder.js";
+import type { HsService, LiveHomeStart } from "./homestart.js";
 import { PROPERTY } from "./property.generated.js";
 import { letDays } from "./propertylive.js";
 import type { LetLease, LetRes, LiveProperty } from "./propertylive.js";
@@ -19,13 +20,14 @@ import type { LiveTenant, TnPaper } from "./tenantlive.js";
 const TNR = PROPERTY.tenant;
 export interface TpHost {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; f: Record<string, string>;
-  H: () => LiveProperty; care: () => LiveUpkeep; T: () => LiveTenant; g: () => LiveTogether; L?: () => LivePropertyLinks; me: () => string; lease: () => LetLease | undefined; online: () => boolean;
+  H: () => LiveProperty; care: () => LiveUpkeep; T: () => LiveTenant; g: () => LiveTogether; L?: () => LivePropertyLinks; /** What to set up, and points for rent. */ X?: () => LiveHomeStart; me: () => string; lease: () => LetLease | undefined; online: () => boolean;
   money: (n: number) => string; date: (d: string) => string; when: (s: number) => string; clock: (s: number) => string; share: (bp: number) => string; seconds: (day: string, hour: number) => number; decimals: () => number; doc: () => { lang: string; dir: "ltr" | "rtl" };
   card: (id: string, title: string, body: string) => string; row: (a: string, b: string, more?: string) => string; ul: (rows: string[]) => string; btn: (a: string, word: string, kind?: string, off?: boolean) => string; box: (id: string, label: string, eg: string, more?: string) => string; tag: (x: string) => string;
   said: (r: LetRes, word?: string) => boolean; redraw: () => void;
 }
 export const TP_FIELDS = ["tpay", "tmost", "tday", "tfrom", "tto", "sday", "sfrom", "sto", "icname", "icuntil"] as const;
 export const TP_WHY: Record<string, string> = { more_than_open: "hom_pay_more", pay_waiting: "hom_pay_wait", not_100: "prp_shares_do_not_add", photos: "hom_photo_bad", taken: "prp_those_days_are_already", limit: "prp_more_than_allowed", too_long: "prp_more_than_allowed", already: "cs_why_twice" };
+const TP_SERVICE: Record<HsService, string> = { power: "prp_power", water: "prp_water", gas: "prp_gas", internet: "prp_h_internet" };
 const TP_PAPER: Record<TnPaper["kind"], string> = { agreement: "sc_col_agreement", change: "hom_change", receipt: "of_doc_receipt", written: "prp_look", deposit: "prp_rent_deposit" };
 const TP_BEGIN: Record<string, string> = { signed: "hom_s_signed", deposit: "hom_s_deposit", first_rent: "hom_s_first", written: "hom_s_written", keys: "hom_s_keys", meters: "hom_s_meters" };
 const TP_LEAVE: Record<string, string> = { notice: "hom_l_notice", looked: "hom_l_looked", keys: "hom_l_keys", meters: "hom_s_meters", deposit_back: "hom_l_deposit" };
@@ -74,6 +76,17 @@ export class TenantPage {
     if (!s) return o.card("auto", this.t("hom_auto"), `${this.note("hom_auto_note", { n })}${o.box("tmost", "hom_auto_most", "1000.00", TNR_DEC)}${o.btn("tp:auto", this.t("hom_auto_start"), "secondary", !o.online())}`);
     const open = s.told.filter((x) => (x.state === "told" || x.state === "held") && o.H().open(o.H().bills.find((b) => b.id === x.bill)!) > 0);
     return o.card("auto", this.t("hom_auto"), `${s.state === "asked" ? `<p>${this.e("hom_pay_wait")}</p>` : `<p>${this.e("hom_auto_is", { amount: o.money(s.most) })}</p>${open.map((x) => (x.state === "held" ? `<p>${this.e("hom_auto_held", { amount: o.money(x.amount) })}</p>` : `<p>${this.e("hom_auto_next", { amount: o.money(x.amount), day: o.date(x.day) })}</p>${o.btn(`tp:skip:${x.bill}`, this.t("hom_auto_skip"))}`)).join("")}${this.note("hom_auto_note", { n })}`}${o.btn("tp:autoend", this.t("hom_auto_end"), "secondary", !o.online())}`);
+  }
+
+  /** Points of the business's own LynkRewards programme: only after this person's own yes, and they may stop at any time. */
+  points(l: LetLease): string {
+    const o = this.o, X = o.X?.(), me = o.me(); if (!X?.offered(l)) return ""; const on = X.joined(me, l);
+    return o.card("points", this.t("prp_pt_title"), `${on ? `<p role="status"><strong>${this.e("prp_pt_have", { n: X.balance(me) })}</strong></p>` : ""}${this.note("prp_pt_tenant")}${o.btn(on ? "tp:ptno" : "tp:ptyes", this.t(on ? "prp_pt_stop" : "prp_pt_yes"), "secondary", !o.online())}`);
+  }
+  /** Power, water, gas and internet when moving in. What is ticked is seen by this person alone. */
+  setup(l: LetLease): string {
+    const o = this.o, list = o.X?.().list(o.me(), l) ?? []; if (!list.length) return "";
+    return o.card("setup", this.t("prp_st_title"), `${o.ul(list.map((x) => o.row(this.t(TP_SERVICE[x.service]), x.way === "in_rent" ? this.t("prp_st_in_rent") : [x.company, x.note].filter(Boolean).join(" · "), x.way === "in_rent" ? "" : `<button type="button" class="secondary" data-act="tp:set:${x.service}" aria-pressed="${x.done}">${this.e(x.done ? "of_done" : "of_to_do")}</button>`)))}${this.note("prp_st_mine")}${this.note("prp_st_bills")}`);
   }
 
   // ---- papers, receipts, moving in and out ----
@@ -150,6 +163,7 @@ export class TenantPage {
     else if (k === "come" && on) { if (o.said(T.come(me, v, x === "0" ? 0 : Number(o.f[`ev_${v}`] || 1)))) this.clear(`ev_${v}`); }
     else if (k === "insure" && on && o.L) o.said(o.L().askCover(me, "things", l.id), "hom_ins_wait"); else if (k === "cover" && on && o.L) o.said(o.L().takeCover(me, v, o.L().print(v)), "hom_ins_wait");
     else if (k === "proof" && on) { if (o.said(T.showProof(me, l.id, o.f["icname"] ?? "", (o.f["icuntil"] ?? "").trim()))) this.clear("icname", "icuntil"); } else if (k === "unproof" && on) o.said(T.dropProof(me, l.id));
+    else if (k === "set") o.X?.().tick(me, l, v as HsService); else if ((k === "ptyes" || k === "ptno") && on && o.X) o.said(o.X().join(me, l, k === "ptyes"));
     else if (k === "unbook" && on) o.said(T.unbook(me, o.g(), v));
   }
   /** The files a person chose; each is checked and made small on the device before it joins the report. */

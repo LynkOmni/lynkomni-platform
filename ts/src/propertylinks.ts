@@ -109,7 +109,7 @@ export class LivePropertyLinks {
   /** Where a home is, for this person now: the exact door only for an agreed viewing until it ends, its tenants and the office. */
   where(unit: string, person: string): (LkSpot & { exact: boolean }) | null {
     const u = this.h.unit(unit), s = u && this.spots[u.place]; if (!s) return null; const t = (this.d.now ?? ((): number => Math.floor(Date.now() / 1000)))(), day = this.h.today();
-    const exact = this.h.can(person, LK.map.set) || this.ahead.views.some((v) => v.unit === unit && v.person === person && v.to > t) || this.h.holding(unit, day, day).some((l) => l.tenants.includes(person) && this.h.signedAll(l)); return exact ? { ...s, exact } : { ...LivePropertyLinks.near(s), exact };
+    const exact = this.h.can(person, LK.map.set) || this.ahead.views.some((v) => v.unit === unit && v.person === person && !v.video && v.to > t) || this.h.holding(unit, day, day).some((l) => l.tenants.includes(person) && this.h.signedAll(l)); return exact ? { ...s, exact } : { ...LivePropertyLinks.near(s), exact };
   }
 
   // ---- adverts ----

@@ -22,6 +22,7 @@ import { LiveProperty, letAdd, letDayOk } from "../../../ts/src/propertylive.js"
 import type { LetRes, LetUnit } from "../../../ts/src/propertylive.js";
 import { LiveAhead } from "../../../ts/src/propertyahead.js";
 import { LivePropertyLinks } from "../../../ts/src/propertylinks.js";
+import { viewRoomHtml } from "../../../ts/src/viewroom.js";
 import { LiveHomes } from "../../../ts/src/propertyhomes.js";
 import { haPlanHtml, LiveHomeAds } from "../../../ts/src/homeads.js";
 import { LiveUpkeep } from "../../../ts/src/propertycare.js";
@@ -45,23 +46,23 @@ const HM_ASK: Record<string, string> = { income: "prp_proof_income", reference: 
 const HM_HAS: Record<HaHas, string> = { step_free: "prp_h_step_free", lift: "pp_lift", pets: "prp_h_pets", furnished: "prp_h_furnished", parking: "dv_c_parking", garden: "prp_garden", balcony: "pp_q_balc", internet: "prp_h_internet" };
 const LOOK = PROPERTY.links.look;
 const HM_BAD: Record<PhReport, string> = { not_real: "hms_r_real", wrong_price: "hms_r_price", money_first: "hms_r_money", unfair: "hms_r_unfair" };
-const HM_WHY: Record<string, string> = { sign_in: "hms_sign_in", too_many: "hms_many", same_time: "hms_same", already: "hms_same", not_open: "hms_closed", limit: "hms_wish_many" };
+const HM_WHY: Record<string, string> = { sign_in: "hms_sign_in", too_many: "hms_many", same_time: "hms_same", already: "hms_same", not_open: "hms_closed", room_shut: "prp_vd_shut", limit: "hms_wish_many" };
 const HM_Q: Record<HaTopic, string> = { cost: "hms_q_cost", free: "hms_q_free", pets: "hms_q_pets", step_free: "hms_q_step_free", parking: "hms_q_parking", internet: "hms_q_internet", visit: "hms_q_visit" };
 const HM_REPAIR: Record<LcKind, string> = { gas: "prp_gas_smell", fire: "prp_fire", flood: "prp_water_coming_in", no_power: "prp_no_power", no_water: "prp_no_water", locked_out: "prp_locked_out", heating: "prp_heating", plumbing: "prp_plumbing", electric: "prp_electric", appliance: "prp_appliance", door_window: "prp_door_window", pest: "prp_pests", shared_area: "prp_shared_area", other: "acl_bk_other" };
 const HM_JOB_WHY: Record<string, string> = { ended: "hmw_gone", no_yes_to_enter: "hmw_no", quote_waiting: "hmw_look", bill: "prp_check_what_you_typed", already: "cs_why_twice" };
 const F: { rooms: number; has: HaHas[]; open: boolean; pic: number; map: boolean; only: string[]; kind: string; most: string; tick: Record<string, boolean>; day: string; note: string; why: string; pets: string; cars: string; q: string; topic: HaTopic | ""; w: Record<string, string> } = { rooms: 0, has: [], open: false, pic: 0, map: false, only: [], kind: "", most: "", tick: {}, day: "", note: "", why: "not_real", pets: "", cars: "", q: "", topic: "", w: {} };
 const decimals = (): number => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0;
-let NOTE: { ok: boolean; text: string } | null = null, H: LiveProperty, P: LiveHomes, ADS: LiveHomeAds, CARE: LiveUpkeep, WORK: LiveWorkLinks, CODE = "", NEWS: { person: string; ad: string }[] = [], NO = 0;
+let NOTE: { ok: boolean; text: string } | null = null, H: LiveProperty, AHEAD: LiveAhead, P: LiveHomes, ADS: LiveHomeAds, CARE: LiveUpkeep, WORK: LiveWorkLinks, CODE = "", NEWS: { person: string; ad: string }[] = [], NO = 0;
 function seed(k = ""): void {
   NOTE = null; NEWS = []; Object.assign(F, { rooms: 0, has: [], open: k === "choices", pic: 0, map: k === "map", only: [], kind: "", most: k === "nofit" ? "1" : "", tick: {}, day: "", note: "", why: "not_real", pets: "", cars: "", q: "", topic: "", w: {} }); S.me = ["", "map", "signedout", "nofit", "choices"].includes(k) ? "" : "Zoe";
-  H = new LiveProperty([{ id: "mia", name: "Mia", role: "manager" }, { id: "leo", name: "Leo", role: "letting" }], TODAY); const A = new LiveAhead(H, nowS), L = new LivePropertyLinks(H, A, { now: nowS });
+  H = new LiveProperty([{ id: "mia", name: "Mia", role: "manager" }, { id: "leo", name: "Leo", role: "letting" }], TODAY); const A = AHEAD = new LiveAhead(H, nowS, () => true), L = new LivePropertyLinks(H, A, { now: nowS });
   P = new LiveHomes(H, A, L, () => `LORPT-${++NO}`); S.ad = ""; ADS = new LiveHomeAds(H); CARE = new LiveUpkeep(H, nowS); WORK = new LiveWorkLinks(CARE, nowS); CODE = "";
   const cur = C.pack().currency, unit = 10 ** decimals(), day = TODAY(), noon = (Math.floor(nowS() / 86_400) + 1) * 86_400 + 12 * 3600;
   const place = (name: string, hood: string, lat: number, lon: number): string => { const id = H.addPlace("mia", { name, kind: "building", currency: cur, country: S.country || "XX", owners: [{ owner: "Ann", bp: 10000 }], from: day }).id!; L.setSpot("mia", id, { lat, lon }); L.setHood("mia", id, hood); return id; };
   const river = place("River House", t("prp_hood_eg"), -1_286_400, 36_817_200), hill = place("Hill House", "Hillside", -1_262_300, 36_803_900);
   if (k === "empty") return;
   const add = (at: string, name: string, kind: LetUnit["kind"], area: number, rent: number, heat: number, from: number, words: string, asks: string[] | null, times: number): string => {
-    const u = H.addUnit("mia", { place: at, name, kind, area }).id!; if (asks) H.setAsks("leo", u, asks); for (let i = 0; i < times; i++) A.addView("mia", u, noon + i * 90_000, noon + i * 90_000 + 1800);
+    const u = H.addUnit("mia", { place: at, name, kind, area }).id!; if (asks) H.setAsks("leo", u, asks); for (let i = 0; i < times; i++) A.addView("mia", u, noon + i * 90_000, noon + i * 90_000 + 1800, i === 1);
     return L.advert("leo", { unit: u, rent: rent * unit, from: letAdd(day, from), words, deposit: rent * unit, ...(heat ? { costs: [{ name: t("prp_heating"), amount: heat * unit }] } : {}) }).id!;
   };
   const a = add(river, "A7", "home", 5200, 900, 80, 14, t("hms_words_1"), ["identity", "income", "deposit"], 3); add(river, "A9", "home", 7400, 1240, 110, 30, t("hms_words_2"), ["identity", "income"], 2);
@@ -78,6 +79,7 @@ function seed(k = ""): void {
   if (k === "wish" || k === "news") { ADS.wish("Zoe", { rooms: 2, has: ["pets"], most: { amount: 1000 * unit, currency: cur } }); if (k === "news") NEWS = ADS.tell(P).slice(0, 1); }
   if (["one", "signedout", "booked", "applied", "accepted", "refused", "asked"].includes(k)) S.ad = a;
   if (k === "booked" || k === "mine") P.book("Zoe", a, P.times(a)[0]!.id);
+  if (k === "video") { const n = nowS() + 120, v = A.addView("mia", L.adverts.find((x) => x.id === a)!.unit, n, n + 1800, true).id!; P.book("Zoe", a, v); S.ad = a; }
   if (["applied", "accepted", "refused"].includes(k)) { P.apply("Zoe", a, k === "applied" ? ["identity", "income"] : ["identity", "income", "deposit"]); const x = H.applied[0]!; if (k !== "applied") H.decide(x.id, "mia", k === "accepted", k === "refused" ? "let_to_another" : ""); }
 }
 /** A drawn room that stands in for a photo in this sample, in the page's own colours: no words and nobody in it. */
@@ -155,14 +157,20 @@ function one(): string {
   return `${gallery(h)}${card("cost", t("hms_month", { amount: money(h.monthly) }), `${note("hms_all_in")}${ul([row(t("prp_rent_each_month"), "", tag(money(h.rent))), ...h.costs.map((x) => row(x.name, "", tag(money(x.amount))))])}`)}
     ${card("what", h.hood || t("prp_hood"), `${ul([row(t("prp_rent_deposit"), "", tag(money(h.deposit))), row(t("hms_free", { day: date(h.from) }), "")])}<p dir="auto">${esc(h.words)}</p>${note("prp_advert_rule")}`)}
     ${having(h)}${plan(h)}
-    ${own ? card("own", t("hms_booked"), `<p>${esc(when(own.from))}</p><p><strong dir="auto">${esc(own.where)}</strong></p>${note("hms_address")}${btn(`cancel:${own.view}`, t("hms_cancel"), "secondary", !S.online)}`) : card("see", t("hms_times"), times.length ? `<div class="days">${times.map((x) => (S.me ? btn(`book:${x.id}`, when(x.from), "secondary", !S.online) : tag(when(x.from)))).join("")}</div>${S.me ? "" : signIn()}` : note("hms_no_times"))}
+    ${own ? card("own", t("hms_booked"), `<p>${esc(when(own.from))}</p><p><strong dir="auto">${esc(own.where)}</strong></p>${own.video ? room(own) : note("hms_address")}${btn(`cancel:${own.view}`, t("hms_cancel"), "secondary", !S.online)}`) : card("see", t("hms_times"), times.length ? `<div class="days">${times.map((x) => (S.me ? btn(`book:${x.id}`, seeAt(x), "secondary", !S.online) : tag(seeAt(x)))).join("")}</div>${S.me ? "" : signIn()}` : note("hms_no_times"))}
     ${asking(h)}${card("apply", t("hms_apply"), applying(h))}
     ${alertSafe()}${card("report", t("hms_report"), S.me ? (P.reports.some((r) => r.ad === h.id && r.person === S.me) ? `<p role="status">${esc(t("hms_reported"))}</p>` : `<label class="mfield" for="why"><span>${esc(t("mk_f_wrong"))}</span><select id="why">${PROPERTY.links.homes.reports.map((r) => `<option value="${r}"${F.why === r ? " selected" : ""}>${esc(t(HM_BAD[r]))}</option>`).join("")}</select></label>${btn("report", t("mk_report"), "secondary", !S.online)}`) : note("hms_sign_in"))}${offline()}`;
+}
+const seeAt = (x: { from: number; video: boolean }): string => (x.video ? `${when(x.from)} · ${t("prp_vd_by")}` : when(x.from));
+/** A viewing by video: when the room opens, the way in and out, and the room itself. */
+function room(x: { view: string; video: boolean }): string {
+  const v = AHEAD.views.find((y) => y.id === x.view)!, inside = v.room?.person === true; if (!AHEAD.mayEnter(v.id, S.me)) return `${note("prp_vd_shut")}${note("prp_vd_note")}`;
+  return `${inside ? viewRoomHtml(t, v, "visitor", { home: t("prp_home"), visitor: S.me }) : note("prp_vd_note")}${btn(`${inside ? "vout" : "vin"}:${v.id}`, t(inside ? "prp_vd_out" : "prp_vd_in"), inside ? "secondary" : "primary", !S.online)}`;
 }
 const alertSafe = (): string => noticeHtml(t, { level: "info", text: t("hms_safe") });
 function mine(): string {
   if (!S.me) return `<div class="mcard">${signIn()}</div>`; const v = P.mine(S.me), w = wishing(); if (!v.length) return `${w}<p>${esc(t("hms_no_mine"))}</p>${btn("view:list", t("hms_all"), "primary")}`;
-  return `${w}${note("hms_address")}${v.map((x) => card(x.view, x.where, `<p>${esc(when(x.from))}</p><div class="days">${x.ad ? btn(`one:${x.ad}`, t("bo_open")) : ""}${btn(`cancel:${x.view}`, t("hms_cancel"), "secondary", !S.online)}</div>`)).join("")}${myMap() ? MAPS.mine.html() : ""}${offline()}`;
+  return `${w}${v.some((x) => !x.video) ? note("hms_address") : ""}${v.map((x) => card(x.view, x.where, `<p>${esc(seeAt(x))}</p>${x.video ? room(x) : ""}<div class="days">${x.ad ? btn(`one:${x.ad}`, t("bo_open")) : ""}${btn(`cancel:${x.view}`, t("hms_cancel"), "secondary", !S.online)}</div>`)).join("")}${myMap() ? MAPS.mine.html() : ""}${offline()}`;
 }
 /** An outside worker's one job, opened by the link they were given: no account, no tenant's name, and only this job. */
 function job(): string {
@@ -212,6 +220,8 @@ function act(a: string): void {
   else if (k === "wish") { const r = ADS.wish(S.me || null, want()); if (r.why === "already") NOTE = { ok: true, text: t("hms_wish_ok") }; else said(r, "hms_wish_ok"); for (const w of ADS.mine(S.me)) if (w.id === r.id) w.told = ADS.list(P, w).map((x) => x.id); }
   else if (k === "nowish") { if (S.me) said(ADS.endWish(S.me, v), "hms_wish_off"); }
   else if (k === "book") said(P.book(S.me || null, S.ad, v), "hms_booked");
+  else if (k === "vin") { const r = AHEAD.enter(v, S.me); if (!r.ok) said(r, "prp_vd_shut"); else window.setTimeout(() => { if (AHEAD.enter(v, "leo").ok && AHEAD.views.find((y) => y.id === v)?.room?.person) draw(); }, 1500); }      // somebody of the practice business comes in too
+  else if (k === "vout") { AHEAD.leaveRoom(v, S.me); AHEAD.leaveRoom(v, "leo"); }
   else if (k === "cancel") said(P.back(S.me, v), "hms_cancelled");
   else if (k === "apply") { const day = F.day.trim(); if ((day && (!letDayOk(day) || day < TODAY())) || !/^\d{0,2}$/.test(F.cars.trim()) || Number(F.cars) > LOOK.cars_most) NOTE = { ok: false, text: t("prp_check_what_you_typed") }; else { const r = P.apply(S.me || null, S.ad, Object.keys(F.tick).filter((x) => F.tick[x])); if (r.id && (day || F.note.trim() || F.pets.trim() || F.cars.trim())) ADS.addTo(S.me, r.id, { from: day, note: F.note, pets: F.pets, cars: Number(F.cars || 0) }); if (r.ok) { F.day = ""; F.note = ""; F.pets = ""; F.cars = ""; } said(r, "hms_applied"); } }
   else if (k === "askown") { const r = ADS.ask(S.me || null, P, S.ad, F.q); NOTE = { ok: r.ok, text: t(r.ok ? "hms_ask_ok" : r.why === "contact" ? "hms_no_contact" : r.why === "limit" ? "hms_q_many" : r.why === "sign_in" ? "hms_sign_in" : "prp_check_what_you_typed", { n: LOOK.asks_open }) }; if (r.ok) F.q = ""; top(); }
@@ -222,7 +232,7 @@ function act(a: string): void {
   else if (k === "report") said(P.report(S.me || null, S.ad, F.why as PhReport), "hms_reported");
   draw();
 }
-const STATES = ["list", "map", "one", "signedout", "booked", "mine", "applied", "accepted", "refused", "nofit", "empty", "choices", "wish", "news", "asked", "job", "jobyes", "jobdone", "jobover"];
+const STATES = ["list", "map", "one", "signedout", "booked", "video", "mine", "applied", "accepted", "refused", "nofit", "empty", "choices", "wish", "news", "asked", "job", "jobyes", "jobdone", "jobover"];
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
   stateButtons($("#stateButtons"), STATES, (k) => { seed(k); S.view = ["list", "map", "nofit", "empty", "choices"].includes(k) ? "list" : k === "mine" || k === "wish" || k === "news" ? "mine" : k.startsWith("job") ? "job" : "one"; top(); draw(); });

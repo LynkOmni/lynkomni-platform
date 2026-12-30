@@ -25,15 +25,15 @@ export class LiveHomes {
   kinds(): string[] { return [...new Set(this.list().map((x) => x.kind))]; }
 
   // ---- viewings ----
-  times(id: string): { id: string; from: number; to: number }[] { const a = this.ad(id), now = this.ahead.now(); return a ? this.ahead.views.filter((v) => v.unit === a.unit && !v.person && v.from >= now).map(({ id: x, from, to }) => ({ id: x, from, to })).sort((x, y) => x.from - y.from) : []; }
+  times(id: string): { id: string; from: number; to: number; video: boolean }[] { const a = this.ad(id), now = this.ahead.now(); return a ? this.ahead.views.filter((v) => v.unit === a.unit && !v.person && v.from >= now).map(({ id: x, from, to, video }) => ({ id: x, from, to, video: video === true })).sort((x, y) => x.from - y.from) : []; }
   book(person: string | null, id: string, view: string): LetRes {
     if (!person) return phNo("sign_in"); if (!this.times(id).some((t) => t.id === view)) return phNo("gone");
     if (this.mine(person).length >= PH.views_most && !this.mine(person).some((v) => v.ad === id)) return phNo("too_many"); return this.ahead.takeView(view, person);
   }
   back(person: string, view: string): LetRes { return this.ahead.leaveView(view, person); }
-  /** A person's own viewings until each one ends, with the exact address: the place, the door and where it is. */
-  mine(person: string): { view: string; ad: string | null; from: number; to: number; where: string; spot: LkSpot | null }[] {
-    const now = this.ahead.now(); return this.ahead.views.filter((v) => v.person === person && v.to > now).sort((a, b) => a.from - b.from).map((v) => { const u = this.h.unit(v.unit)!, w = this.links.where(v.unit, person); return { view: v.id, ad: this.links.adverts.find((a) => a.unit === v.unit && a.state === "up")?.id ?? null, from: v.from, to: v.to, where: `${this.h.place(u.place)!.name} · ${u.name}`, spot: w?.exact ? { lat: w.lat, lon: w.lon } : null }; });
+  /** A person's own viewings until each one ends, with the exact address: the place, the door and where it is. By video only the neighbourhood. */
+  mine(person: string): { view: string; ad: string | null; from: number; to: number; where: string; spot: LkSpot | null; video: boolean }[] {
+    const now = this.ahead.now(); return this.ahead.views.filter((v) => v.person === person && v.to > now).sort((a, b) => a.from - b.from).map((v) => { const u = this.h.unit(v.unit)!, w = this.links.where(v.unit, person); return { view: v.id, ad: this.links.adverts.find((a) => a.unit === v.unit && a.state === "up")?.id ?? null, from: v.from, to: v.to, where: v.video ? this.links.adverts.filter((a) => a.unit === v.unit).map((a) => this.home(a.id)?.hood ?? "").find(Boolean) ?? "" : `${this.h.place(u.place)!.name} · ${u.name}`, spot: w?.exact && !v.video ? { lat: w.lat, lon: w.lon } : null, video: v.video === true }; });
   }
 
   // ---- applying ----
