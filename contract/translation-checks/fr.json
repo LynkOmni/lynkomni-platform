@@ -1675,7 +1675,6 @@
     "two_passes",
     "voice"
    ],
-<<<<<<< HEAD
    "date": "2026-12-29",
    "fingerprint": "de06f2f1f99f8d2910572c1a214aa1b4087095b1bb9c635493540c3bf222d81a",
    "retranslated": 22,
@@ -1705,13 +1704,8 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "a40ed3504a07cdec8c3b934f10dcb9db8547ec9194b8eab133a2774e550e9822",
+   "fingerprint": "ed3a1baa3cea6f666201ab5ed92d5f30297f43cee5346477c5d6f67bb264ca05",
    "retranslated": 470,
-=======
-   "date": "2026-12-30",
-   "fingerprint": "c7ffcb106b17f753df49f47d23884cfd5dc32ed902c04ffb19180adb96838a10",
-   "retranslated": 1,
->>>>>>> origin/t18c
    "texts": 470
   },
   "rider-phone": {

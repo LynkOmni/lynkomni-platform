@@ -131,7 +131,6 @@
   "hp_a_location_private_s": "Seulement les personnes avec qui vous partagez, pendant la durée que vous choisissez.",
   "hp_a_location_private_t": "Qui peut voir où je suis ?",
   "hp_a_location_private_w": "qui voit ma position / arrêter de partager ma position / est-ce qu'on me suit",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "La carte fonctionne aussi sans votre position : touchez le lieu d'où vous partez, puis « Partir d'ici ».",
   "hp_a_map_here_s": "Touchez « Ma position ». Si votre position est introuvable, LynkMap dit pourquoi et ce qu'il faut faire.",
   "hp_a_map_here_t": "LynkMap n'indique pas où je suis. Que faire ?",
@@ -148,12 +147,6 @@
   "hp_a_map_way_b1": "Vous pouvez aussi toucher la carte elle-même. LynkMap montre les trajets, la durée de chacun et l'heure d'arrivée.",
   "hp_a_map_way_s": "Ouvrez LynkMap, saisissez une rue, une ville, un code de lieu ou des coordonnées et touchez « Trouver ». Touchez ensuite « Aller ici ».",
   "hp_a_map_way_t": "Comment trouver un lieu et obtenir l'itinéraire ?",
-=======
-  "hp_a_map_offline_b1": "La dernière zone regardée reste aussi sur le téléphone. Une carte plus ancienne marche toujours et indique son âge.",
-  "hp_a_map_offline_s": "Oui. Téléchargez la zone sur votre téléphone tant que vous avez Internet.",
-  "hp_a_map_offline_t": "La carte fonctionne-t-elle sans Internet ?",
-  "hp_a_map_offline_w": "utiliser la carte hors ligne / télécharger une carte / navigation sans réseau / carte sans connexion",
->>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Dites à quelqu’un où vous allez. Payez en personne ou par LynkOmni, et n’envoyez jamais d’argent à l’avance à un inconnu. Si quelque chose vous semble anormal, partez et signalez-le.",
   "hp_a_meet_buyer_s": "Donnez rendez-vous de jour dans un lieu public fréquenté et vérifiez l’article avant de payer.",
   "hp_a_meet_buyer_t": "Comment rencontrer un acheteur ou un vendeur en sécurité ?",

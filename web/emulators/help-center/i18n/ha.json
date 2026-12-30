@@ -131,7 +131,6 @@
   "hp_a_location_private_s": "Mutanen da ka raba da su kawai, na tsawon lokacin da ka zaɓa.",
   "hp_a_location_private_t": "Wa zai iya ganin inda nake?",
   "hp_a_location_private_w": "wa yake ganin inda nake / daina raba inda nake / ana bin sawuna",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "Taswirar tana aiki ko ba tare da wurinku ba: ku taɓa wurin da za ku tashi, sannan “Fara daga nan”.",
   "hp_a_map_here_s": "Ku taɓa “Inda nake”. Idan ba a iya gano ku ba, LynkMap yana faɗin dalili da abin da za ku yi.",
   "hp_a_map_here_t": "LynkMap ba ya nuna inda nake. Me zan yi?",
@@ -148,12 +147,6 @@
   "hp_a_map_way_b1": "Kuna iya taɓa taswirar kanta ma. LynkMap yana nuna hanyoyi, tsawon lokacin kowacce da lokacin da za ku isa.",
   "hp_a_map_way_s": "Ku buɗe LynkMap, ku rubuta titi, gari, lambar wuri ko daidaitawar wuri sannan ku taɓa “Nemo”. Sannan ku taɓa “Je nan”.",
   "hp_a_map_way_t": "Ta yaya zan nemo wuri kuma in sami hanya?",
-=======
-  "hp_a_map_offline_b1": "Yankin ƙarshe da ka duba shi ma yana zama a wayar. Tsohuwar taswira tana aiki har yanzu kuma tana faɗin shekarunta.",
-  "hp_a_map_offline_s": "Eh. Sauke yankin a wayarka tun kana da intanet.",
-  "hp_a_map_offline_t": "Shin taswirar tana aiki ba tare da intanet ba?",
-  "hp_a_map_offline_w": "amfani da taswira ba layi / sauke taswira",
->>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Faɗa wa wani inda za ka je. Biya gaba da gaba ko ta LynkOmni, kuma kada ka taɓa aika kuɗi tun da wuri ga wanda ba ka sani ba. Idan wani abu bai yi maka daidai ba, tafi ka kai rahoto.",
   "hp_a_meet_buyer_s": "Ku haɗu da rana a wurin jama’a mai cunkoso, kuma ku duba kayan kafin ku biya.",
   "hp_a_meet_buyer_t": "Yaya zan haɗu da mai saye ko mai sayarwa lafiya?",

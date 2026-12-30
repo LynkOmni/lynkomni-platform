@@ -81,11 +81,7 @@
   "hp_a_device_keeps_t": "Was speichert LynkOmni auf meinem Gerät?",
   "hp_a_device_keeps_w": "Cookies / was ist auf meinem Handy gespeichert / Gespeichertes auf meinem Gerät löschen",
   "hp_a_exchange_money_b1": "Der erste Preis, den Sie sehen, ist der volle Preis. Ein Umtausch braucht Internet und wird nie für später gespeichert.",
-<<<<<<< HEAD
   "hp_a_exchange_money_s": "Nein. Ein lizenzierter Partner bewegt das Geld, und nur seine Antwort schließt einen Umtausch ab.",
-=======
-  "hp_a_exchange_money_s": "Nein. Ein zugelassener Partner bewegt das Geld, und nur seine Antwort schließt einen Umtausch ab.",
->>>>>>> origin/t18c
   "hp_a_exchange_money_t": "Hält LynkOmni mein Geld, wenn ich es umtausche?",
   "hp_a_exchange_money_w": "ist es sicher, hier Geld umzutauschen / wer hat mein Geld beim Umtausch / ist der Geldwechsel sicher / behalten Sie meine Euro",
   "hp_a_fake_email_b1": "Wenn Sie ein geheimes Wort festgelegt haben, zeigen echte E-Mails es an. Wirkt etwas falsch, öffnen Sie keine Links und melden Sie es auf der Sicherheitsseite.",
@@ -135,7 +131,6 @@
   "hp_a_location_private_s": "Nur die Menschen, mit denen Sie teilen, und nur so lange, wie Sie es wählen.",
   "hp_a_location_private_t": "Wer kann sehen, wo ich bin?",
   "hp_a_location_private_w": "wer sieht meinen Standort / werde ich verfolgt / Standort nicht mehr teilen",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "Die Karte funktioniert auch ohne Ihre Position: Tippen Sie auf den Ort, an dem Sie losfahren, dann auf „Hier starten“.",
   "hp_a_map_here_s": "Tippen Sie auf „Meine Position“. Wenn Sie nicht gefunden werden, sagt LynkMap, warum und was zu tun ist.",
   "hp_a_map_here_t": "LynkMap zeigt nicht, wo ich bin. Was kann ich tun?",
@@ -152,12 +147,6 @@
   "hp_a_map_way_b1": "Sie können auch direkt auf die Karte tippen. LynkMap zeigt die Wege, wie lange jeder dauert und wann Sie ankommen.",
   "hp_a_map_way_s": "Öffnen Sie LynkMap, geben Sie eine Straße, eine Stadt, einen Ortscode oder Koordinaten ein und tippen Sie auf „Finden“. Tippen Sie dann auf „Hierher“.",
   "hp_a_map_way_t": "Wie finde ich einen Ort und den Weg dorthin?",
-=======
-  "hp_a_map_offline_b1": "Auch das zuletzt angesehene Gebiet bleibt auf dem Telefon. Eine ältere Karte funktioniert weiter und sagt, wie alt sie ist.",
-  "hp_a_map_offline_s": "Ja. Laden Sie das Gebiet auf Ihr Telefon, solange Sie noch Internet haben.",
-  "hp_a_map_offline_t": "Funktioniert die Karte ohne Internet?",
-  "hp_a_map_offline_w": "Karte offline nutzen / Karte herunterladen / Karte ohne Daten / Navigation ohne Empfang",
->>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Sagen Sie jemandem, wohin Sie gehen. Zahlen Sie persönlich oder über LynkOmni und schicken Sie Fremden nie im Voraus Geld. Wenn sich etwas falsch anfühlt, gehen Sie und melden Sie es.",
   "hp_a_meet_buyer_s": "Treffen Sie sich tagsüber an einem belebten öffentlichen Ort und prüfen Sie die Ware, bevor Sie zahlen.",
   "hp_a_meet_buyer_t": "Wie treffe ich Käufer oder Verkäufer sicher?",
@@ -217,11 +206,7 @@
   "hp_a_sounds_choose_b1": "Wenn LynkOmni geschlossen ist, spielt der Browser den Standardton des Geräts. Ihr eigener Ton spielt, solange LynkOmni offen ist.",
   "hp_a_sounds_choose_s": "LynkOmni nutzt die Töne dieses Geräts. Wählen Sie für jede Gruppe einen Ton und ändern Sie ihn, wie Sie möchten. Ihre Töne bleiben auf diesem Gerät.",
   "hp_a_sounds_choose_t": "Eigene Töne wählen",
-<<<<<<< HEAD
   "hp_a_staff_pin_b1": "Der Inhaber oder ein Manager setzt sie am Gerät zurück. Niemand setzt die eigene zurück.",
-=======
-  "hp_a_staff_pin_b1": "Der Inhaber oder eine Führungskraft setzt sie am Gerät zurück. Niemand setzt die eigene zurück.",
->>>>>>> origin/t18c
   "hp_a_staff_pin_s": "Nach mehreren falschen Versuchen wartet eine Mitarbeiter-PIN und wird dann gesperrt. Auf dem Gerät wird nie etwas gelöscht.",
   "hp_a_staff_pin_t": "Eine Mitarbeiter-PIN ist gesperrt. Was nun?",
   "hp_a_staff_pin_w": "Mitarbeiter-PIN vergessen / zu oft falsche PIN / Mitarbeiter-PIN zurücksetzen",
@@ -267,11 +252,7 @@
   "hp_hk_steps": "Wenn es ausfällt, versuchen Sie diese Schritte der Reihe nach.",
   "hp_hk_ways": "Anschlüsse: {x}.",
   "hp_hr_another_registered_way": "Melden Sie sich auf einem anderen eingerichteten Weg an.",
-<<<<<<< HEAD
   "hp_hr_by_hand_with_pin": "Ein Manager oder der Inhaber lässt Personen von Hand durch und erfasst das mit der eigenen PIN.",
-=======
-  "hp_hr_by_hand_with_pin": "Eine Leitung oder der Inhaber lässt Personen von Hand durch und erfasst das mit der eigenen PIN.",
->>>>>>> origin/t18c
   "hp_hr_cloud_when_online": "Es ist ein anderes Telefon oder Tablet mit LynkOmni in der Nähe. Ohne es sendet Ihr Gerät, sobald das Internet zurück ist.",
   "hp_hr_country_rule": "Nichts ersetzt es. Folgen Sie der Regel Ihres Finanzamts, bis es wieder läuft.",
   "hp_hr_election_paper_process": "Nichts ersetzt es. Der eigene Papierablauf der Wahl gilt.",

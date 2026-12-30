@@ -131,7 +131,6 @@
   "hp_a_location_private_s": "Watu unaoshiriki nao tu, kwa muda unaochagua.",
   "hp_a_location_private_t": "Nani anaweza kuona nilipo?",
   "hp_a_location_private_w": "nani anaona mahali nilipo / acha kushiriki mahali nilipo / je, nafuatiliwa",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "Ramani hufanya kazi hata bila mahali ulipo: gusa mahali unapoanzia, kisha “Anzia hapa”.",
   "hp_a_map_here_s": "Gusa “Mahali pangu”. Usipopatikana, LynkMap husema kwa nini na la kufanya.",
   "hp_a_map_here_t": "LynkMap haionyeshi nilipo. Nifanye nini?",
@@ -148,12 +147,6 @@
   "hp_a_map_way_b1": "Unaweza pia kugusa ramani yenyewe. LynkMap huonyesha njia, muda wa kila moja na wakati utakaofika.",
   "hp_a_map_way_s": "Fungua LynkMap, andika barabara, mji, msimbo wa mahali au viwianishi kisha gusa “Tafuta”. Kisha gusa “Nenda hapa”.",
   "hp_a_map_way_t": "Ninawezaje kupata mahali na maelekezo ya njia?",
-=======
-  "hp_a_map_offline_b1": "Eneo la mwisho ulilotazama pia hubaki kwenye simu. Ramani ya zamani bado hufanya kazi na husema ina umri gani.",
-  "hp_a_map_offline_s": "Ndiyo. Pakua eneo kwenye simu yako ukiwa bado una intaneti.",
-  "hp_a_map_offline_t": "Je, ramani hufanya kazi bila intaneti?",
-  "hp_a_map_offline_w": "kutumia ramani nje ya mtandao / kupakua ramani / kuelekezwa bila mtandao / ramani bila data",
->>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Mwambie mtu unakoenda. Lipa ana kwa ana au kupitia LynkOmni, na usitume pesa mapema kwa mtu usiyemjua. Kitu kikionekana si sawa, ondoka na uripoti.",
   "hp_a_meet_buyer_s": "Kutaneni mchana mahali pa umma penye watu wengi, na ukague bidhaa kabla ya kulipa.",
   "hp_a_meet_buyer_t": "Nitakutanaje na mnunuzi au muuzaji kwa usalama?",

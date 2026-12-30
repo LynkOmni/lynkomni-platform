@@ -131,7 +131,6 @@
   "hp_a_location_private_s": "Na o tagata e te faasoa i ai, mo le taimi e te filifilia.",
   "hp_a_location_private_t": "O ai e mafai ona vaai pe o fea ou te i ai?",
   "hp_a_location_private_w": "o ai e vaʻai i le mea ou te iai / taofi le faʻasoa atu o le mea ou te iai / o mulimulitaʻia aʻu",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "E galue foʻi le faʻafanua e aunoa ma lou tulaga: oomi le mea e te alu ese ai, ona sosoʻo lea ma le “Amata mai iinei”.",
   "hp_a_map_here_s": "Oomi le “O loʻu tulaga”. Afai e lē maua oe, e taʻu atu e le LynkMap pe aiseā ma le mea e fai.",
   "hp_a_map_here_t": "E lē faʻaalia e le LynkMap po o fea ou te i ai. O le ā se mea e mafai ona ou faia?",
@@ -148,12 +147,6 @@
   "hp_a_map_way_b1": "E mafai foʻi ona e oomi i le faʻafanua lava ia. E faʻaalia e le LynkMap ala, le umi o ala taʻitasi ma le taimi e te taunuʻu ai.",
   "hp_a_map_way_s": "Tatala le LynkMap, tusi se auala, se taulaga, se code o le nofoaga po o faʻamaopoopoga, ona oomi lea o le “Suʻe”. Ona oomi lea o le “Alu iinei”.",
   "hp_a_map_way_t": "E faʻapefea ona ou maua se nofoaga ma ona faʻatonuga?",
-=======
-  "hp_a_map_offline_b1": "E tumau foʻi i le telefoni le eria mulimuli na e vaʻai i ai. E galue pea se faʻafanua tuai ma taʻu mai lona matua.",
-  "hp_a_map_offline_s": "Ioe. La mai le eria i lau telefoni a o iai pea le initaneti.",
-  "hp_a_map_offline_t": "E galue le faʻafanua e aunoa ma le initaneti?",
-  "hp_a_map_offline_w": "faʻaaoga le faʻafanua e aunoa ma se fesoʻotaʻiga / la mai se faʻafanua",
->>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Taʻu i se isi le mea e te alu i ai. Totogi faafesagaʻi pe ala i le LynkOmni, ma aua lava neʻi e lafo muamua se tupe i se tagata e te le iloa. Afai e i ai se mea e le saʻo, alu ese ma lipoti.",
   "hp_a_meet_buyer_s": "Feiloaʻi i le ao i se nofoaga e toʻatele ai tagata, ma siaki le mea ae e te leʻi totogia.",
   "hp_a_meet_buyer_t": "E faapefea ona ou feiloaʻi saogalemu ma se tagata faatau?",

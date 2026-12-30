@@ -131,7 +131,6 @@
   "hp_a_location_private_s": "Hanya orang yang Anda bagikan, selama waktu yang Anda pilih.",
   "hp_a_location_private_t": "Siapa yang bisa melihat lokasi saya?",
   "hp_a_location_private_w": "siapa yang melihat lokasi saya / berhenti berbagi lokasi / apakah saya dilacak",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "Peta juga berfungsi tanpa posisi Anda: ketuk tempat Anda berangkat, lalu “Mulai dari sini”.",
   "hp_a_map_here_s": "Ketuk “Posisi saya”. Jika Anda tidak dapat ditemukan, LynkMap memberi tahu alasannya dan apa yang harus dilakukan.",
   "hp_a_map_here_t": "LynkMap tidak menampilkan di mana saya berada. Apa yang bisa saya lakukan?",
@@ -148,12 +147,6 @@
   "hp_a_map_way_b1": "Anda juga dapat mengetuk petanya langsung. LynkMap menampilkan jalur, lama setiap jalur dan kapan Anda tiba.",
   "hp_a_map_way_s": "Buka LynkMap, ketik jalan, kota, kode tempat atau koordinat, lalu ketuk “Cari”. Kemudian ketuk “Pergi ke sini”.",
   "hp_a_map_way_t": "Bagaimana cara mencari tempat dan mendapat petunjuk arah?",
-=======
-  "hp_a_map_offline_b1": "Wilayah terakhir yang Anda lihat juga tetap ada di ponsel. Peta lama tetap berfungsi dan menyebutkan umurnya.",
-  "hp_a_map_offline_s": "Ya. Unduh wilayahnya ke ponsel Anda selagi masih ada internet.",
-  "hp_a_map_offline_t": "Apakah peta berfungsi tanpa internet?",
-  "hp_a_map_offline_w": "memakai peta secara luring / mengunduh peta",
->>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Beri tahu seseorang ke mana Anda pergi. Bayar langsung atau lewat LynkOmni, dan jangan pernah mengirim uang di muka kepada orang asing. Jika ada yang terasa janggal, pergi dan laporkan.",
   "hp_a_meet_buyer_s": "Bertemulah siang hari di tempat umum yang ramai, dan periksa barangnya sebelum membayar.",
   "hp_a_meet_buyer_t": "Bagaimana bertemu pembeli atau penjual dengan aman?",

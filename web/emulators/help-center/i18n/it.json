@@ -131,7 +131,6 @@
   "hp_a_location_private_s": "Solo le persone con cui condivide, per il tempo che sceglie.",
   "hp_a_location_private_t": "Chi può vedere dove sono?",
   "hp_a_location_private_w": "chi vede la mia posizione / smettere di condividere la mia posizione / mi stanno seguendo",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "La mappa funziona anche senza la sua posizione: tocchi il luogo da cui parte, poi «Parta da qui».",
   "hp_a_map_here_s": "Tocchi «La mia posizione». Se non è possibile trovarla, LynkMap dice perché e che cosa fare.",
   "hp_a_map_here_t": "LynkMap non mostra dove sono. Che cosa posso fare?",
@@ -148,12 +147,6 @@
   "hp_a_map_way_b1": "Può anche toccare direttamente la mappa. LynkMap mostra i percorsi, quanto dura ciascuno e quando arriva.",
   "hp_a_map_way_s": "Apra LynkMap, scriva una via, una città, un codice di luogo o delle coordinate e tocchi «Trova». Poi tocchi «Vai qui».",
   "hp_a_map_way_t": "Come trovo un luogo e le indicazioni per arrivarci?",
-=======
-  "hp_a_map_offline_b1": "Anche l'ultima zona guardata resta sul telefono. Una mappa più vecchia funziona ancora e dice quanto è vecchia.",
-  "hp_a_map_offline_s": "Sì. Scarichi la zona sul telefono finché ha ancora internet.",
-  "hp_a_map_offline_t": "La mappa funziona senza internet?",
-  "hp_a_map_offline_w": "usare la mappa offline / scaricare una mappa",
->>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Dica a qualcuno dove va. Paghi di persona o tramite LynkOmni e non mandi mai denaro in anticipo a uno sconosciuto. Se qualcosa non la convince, vada via e lo segnali.",
   "hp_a_meet_buyer_s": "Si incontri di giorno in un luogo pubblico frequentato e controlli l'oggetto prima di pagare.",
   "hp_a_meet_buyer_t": "Come incontro in sicurezza chi compra o vende?",

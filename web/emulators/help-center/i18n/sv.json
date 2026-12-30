@@ -131,7 +131,6 @@
   "hp_a_location_private_s": "Bara de du delar med, så länge du väljer.",
   "hp_a_location_private_t": "Vem kan se var jag är?",
   "hp_a_location_private_w": "vem ser min plats / sluta dela min plats / är jag spårad",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "Kartan fungerar även utan din position: tryck på platsen du åker från och sedan på ”Starta här”.",
   "hp_a_map_here_s": "Tryck på ”Min position”. Om du inte kan hittas säger LynkMap varför och vad du ska göra.",
   "hp_a_map_here_t": "LynkMap visar inte var jag är. Vad kan jag göra?",
@@ -148,12 +147,6 @@
   "hp_a_map_way_b1": "Du kan också trycka på själva kartan. LynkMap visar vägarna, hur lång tid varje väg tar och när du är framme.",
   "hp_a_map_way_s": "Öppna LynkMap, skriv en gata, en ort, en platskod eller koordinater och tryck på ”Hitta”. Tryck sedan på ”Åk hit”.",
   "hp_a_map_way_t": "Hur hittar jag en plats och får en vägbeskrivning?",
-=======
-  "hp_a_map_offline_b1": "Det senaste området du tittade på ligger också kvar i telefonen. En äldre karta fungerar fortfarande och säger hur gammal den är.",
-  "hp_a_map_offline_s": "Ja. Ladda ner området till telefonen medan du fortfarande har internet.",
-  "hp_a_map_offline_t": "Fungerar kartan utan internet?",
-  "hp_a_map_offline_w": "använda kartan offline / ladda ner en karta",
->>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Berätta för någon vart du ska. Betala på plats eller genom LynkOmni och skicka aldrig pengar i förväg till en främling. Om något känns fel, gå därifrån och rapportera det.",
   "hp_a_meet_buyer_s": "Träffas i dagsljus på en livlig offentlig plats och kontrollera varan innan du betalar.",
   "hp_a_meet_buyer_t": "Hur träffar jag en köpare eller säljare säkert?",

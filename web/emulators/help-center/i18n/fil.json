@@ -131,7 +131,6 @@
   "hp_a_location_private_s": "Ang mga taong binabahaginan mo lang, sa tagal na pinili mo.",
   "hp_a_location_private_t": "Sino ang makakakita kung nasaan ako?",
   "hp_a_location_private_w": "sino ang nakakakita ng lokasyon ko / itigil ang pagbabahagi ng lokasyon ko / sinusubaybayan ba ako",
-<<<<<<< HEAD
   "hp_a_map_here_b1": "Gumagana rin ang mapa kahit wala ang posisyon ninyo: pindutin ang pagsisimulan ninyo, at saka ang “Magsimula rito”.",
   "hp_a_map_here_s": "Pindutin ang “Posisyon ko”. Kung hindi kayo mahanap, sasabihin ng LynkMap kung bakit at ano ang gagawin.",
   "hp_a_map_here_t": "Hindi ipinapakita ng LynkMap kung nasaan ako. Ano ang magagawa ko?",
@@ -148,12 +147,6 @@
   "hp_a_map_way_b1": "Puwede ring pindutin ang mismong mapa. Ipinapakita ng LynkMap ang mga daan, gaano katagal ang bawat isa at kung kailan kayo darating.",
   "hp_a_map_way_s": "Buksan ang LynkMap, mag-type ng kalye, bayan, code ng lugar o coordinates at pindutin ang “Hanapin”. Pagkatapos, pindutin ang “Pumunta rito”.",
   "hp_a_map_way_t": "Paano ako maghahanap ng lugar at kukuha ng direksyon?",
-=======
-  "hp_a_map_offline_b1": "Nananatili rin sa telepono ang huling lugar na tiningnan mo. Gumagana pa rin ang mas lumang mapa at sinasabi kung gaano na ito kaluma.",
-  "hp_a_map_offline_s": "Oo. I-download ang lugar sa iyong telepono habang may internet ka pa.",
-  "hp_a_map_offline_t": "Gumagana ba ang mapa nang walang internet?",
-  "hp_a_map_offline_w": "gamitin ang mapa offline / mag-download ng mapa",
->>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Sabihin sa isang kakilala kung saan ka pupunta. Magbayad nang harapan o sa LynkOmni, at huwag magpadala ng paunang pera sa hindi mo kilala. Kung may kahina-hinala, umalis at iulat ito.",
   "hp_a_meet_buyer_s": "Magkita sa mataong pampublikong lugar habang maliwanag, at suriin ang gamit bago magbayad.",
   "hp_a_meet_buyer_t": "Paano ako makikipagkita nang ligtas sa bumibili o nagbebenta?",

@@ -341,7 +341,6 @@
   },
   {
    "@type": "Question",
-<<<<<<< HEAD
    "name": "จะหาสถานที่และขอเส้นทางได้อย่างไร",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -383,9 +382,6 @@
   {
    "@type": "Question",
    "name": "LynkSaver ทำงานอย่างไร",
-=======
-   "name": "วิธีทำงานของ LynkSaver",
->>>>>>> origin/t18c
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "ยิ่งมีแพ็กเกจแบบชำระเงินมาก แต่ละแพ็กเกจยิ่งถูกลง เริ่มเองเมื่อมีแพ็กเกจที่สอง"
