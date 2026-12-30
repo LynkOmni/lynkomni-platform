@@ -6,6 +6,8 @@ import { bkDate, bkMinute } from "./booklive.js";
 import type { CarRide } from "./carcloud.js";
 import { FollowCloud } from "./followcloud.js";
 import type { CrAsk, CrRental } from "./carlive.js";
+import { MoneyCloud, mnBack, mnLine, mnOwed, mnPaid } from "./moneycloud.js";
+import type { MnCard } from "./moneycloud.js";
 import type { OcPay, OcQuestion } from "./offercloud.js";
 import type { SoLine, SoOrder } from "./shoporder.js";
 import type { LiveWheels, WsAsk, WsCar, WsExtraKind, WsPlace, WsProtect, WsRow, WsShop } from "./wheelshop.js";
@@ -17,6 +19,9 @@ export class WheelCloud {
   /** What waits for its payment, by order. */ readonly waits = new Map<string, OcPay>(); saved = new Set<string>(); private looks = new Map<string, { ask: Partial<CrAsk>; now: number }>(); private asks = new Map<string, OcQuestion[]>();
   constructor(private C: CarRide, private W: LiveWheels, private h: { me: string; key: () => string; metres: (at: readonly [number, number]) => number }) {}
 
+  /** The cover, a lender and gifts beside the price. */
+  readonly money: MoneyCloud = new MoneyCloud({ tell: (id, op, a) => this.C.tell(this.C.shop(id) || id, op, a), go: async (id, op, a) => { const r = await this.C.go(this.C.shop(id) || id, op, a); this.fill(); return r; }, card: (id) => this.at(id), stale: (id) => this.waits.delete(id) });
+  private at(id: string): (CrRental & MnCard) | undefined { for (const s of this.W.shops) { const r = s.C.rentals.get(id); if (r) return r; } return undefined; }
   /** Prices the person follows. */
   follows(): FollowCloud { return new FollowCloud((op, a) => this.C.tell("", op, a), "car"); }
 
@@ -45,7 +50,7 @@ export class WheelCloud {
     const base: SoLine[] = [], extras: SoOrder["extras"] = [], given = r.back.reduce((n, b) => n + b.amount, 0), in_ = r.paid.reduce((n, p) => n + p.amount, 0), off_ = r.state === "cancelled"; let off: SoOrder["off"] = null;
     for (const l of r.quote.lines) if (l.what === "add") extras.push({ kind: l.tag!, n: l.n, amount: l.amount }); else if (l.what === "protect") extras.push({ kind: `protect_${l.tag!}`, n: 1, amount: l.amount }); else if (l.what === "code") off = { ref: l.tag!, amount: -l.amount }; else base.push({ what: "base", tag: l.what, n: l.n, amount: l.amount }); if (r.quote.tax) base.push({ what: "tax", tag: "", n: 1, amount: r.quote.tax });
     const state: SoOrder["state"] = r.state === "held" ? "held" : off_ ? (in_ || old?.state === "booked" || old?.state === "cancelled" ? "cancelled" : "ended") : "booked";
-    return { id: r.id, svc: "car", shop: s.id, refs: [r.id], payer: this.h.me, at: r.ask.from, made: r.made, until: r.until, base, extras, cover: null, off, how: r.state !== "held" && !in_ ? "there" : "now", due: null, state, codes: state === "booked" ? [{ name: "", code: r.id.toUpperCase() }] : [], paid: r.paid.map((p) => ({ amount: p.amount, ref: p.ref, how: "card" as const, t: r.made })), fee: off_ ? Math.max(0, in_ - given - r.owed_back) : 0, owed: r.owed_back, back: r.back.map((b) => ({ ...b, t: r.made })), parts: (this.C.parts.get(r.id) ?? []).map((p) => ({ who: p.who, amount: p.amount, ref: p.paid ? "paid" : "" })), lender: "", next: state === "booked" ? old?.next ?? null : null, asked: "", log: [{ t: r.made, what: "made" }] };
+    return { id: r.id, svc: "car", shop: s.id, refs: [r.id], payer: this.h.me, at: r.ask.from, made: r.made, until: r.until, base, extras, cover: mnLine(r as MnCard), off, how: r.state !== "held" && !in_ ? "there" : "now", due: null, state, codes: state === "booked" ? [{ name: "", code: r.id.toUpperCase() }] : [], paid: [...r.paid.map((p) => ({ amount: p.amount, ref: p.ref, how: p.ref.startsWith("gift:") ? "gift" as const : "card" as const, t: r.made })), ...(mnPaid(r as MnCard) ? [{ amount: mnPaid(r as MnCard), ref: "cover", how: "card" as const, t: r.made }] : [])], fee: off_ ? Math.max(0, in_ - given - r.owed_back) : 0, owed: r.owed_back + mnOwed(r as MnCard), back: [...r.back.map((b) => ({ ...b, t: r.made })), ...(mnBack(r as MnCard) ? [{ amount: mnBack(r as MnCard), ref: "cover", t: r.made }] : [])], parts: (this.C.parts.get(r.id) ?? []).map((p) => ({ who: p.who, amount: p.amount, ref: p.paid ? "paid" : "" })), lender: (r as MnCard).loan?.state === "asked" ? (r as MnCard).loan!.name : "", next: state === "booked" ? old?.next ?? null : null, asked: "", log: [{ t: r.made, what: "made" }] };
   }
 
   // ---- an order

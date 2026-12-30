@@ -2,6 +2,9 @@
  *  what is really in each price, covers and extras before paying, and afterwards other days, another car, more things, checking in from home and cancelling with the exact
  *  money first. What happens while it is rented (a late flight, a further driver, an accident, keeping it longer, the bill of the return) is drawn by ts/src/bookcar.ts,
  *  which the page hands in. Words bc_wh_, bc_st_ and bc_c_ (web/bookcust). */
+import { MN_ACTS, mnGiftOwed } from "./moneycloud.js";
+import type { MoneyCloud } from "./moneycloud.js";
+import { OFFERS } from "./offers.generated.js";
 import { bkAt, bkDate, bkDay } from "./booklive.js";
 import type { MpAsked, MpHost, MpOrder } from "./bookmore.js";
 import type { CrAsk, CrKind, CrRental } from "./carlive.js";
@@ -28,6 +31,7 @@ export class WheelPart extends ShopPart<WvState> {
   constructor(protected override h: WvHost) { super(h, ["car"]); this.S = this.fresh(); }
   // ---- on a real page every step that counts is the cloud's own answer
   protected override get reports(): WheelCloud | null { return this.cloud; } private wc: WheelCloud | null = null; private get cloud(): WheelCloud | null { return this.h.wheels ? (this.wc ??= this.h.wheels(this.W)) : null; }
+  protected override get beside(): MoneyCloud | null { return this.cloud?.money ?? null; }
   protected override get real(): boolean { return !!this.h.wheels; }
   ready(): void { void this.cloud; this.followRead(); }
   refusedBy(why: string): void { this.S.why = this.whyWord(why); }
@@ -35,17 +39,17 @@ export class WheelPart extends ShopPart<WvState> {
   async answered(id: string): Promise<boolean> { const next = this.O.get(id)?.next?.paying, was = this.O.get(id)?.state, o = await this.cloud?.paid(id); if (!o) return false; if (next) this.S.did = this.t("bc_st_n_done"); this.S.open = ""; if (o.state === "booked" && was === "held") this.made.push(id); this.sync(o); return o.state === "booked"; }
   /** True: the cloud was asked, and the page is drawn again with its answer. */
   private cloudDo(k: string, v: string): boolean {
-    const C = this.cloud, S = this.S, h = this.h; if (!this.real || !["pay", "code", "askq", "save", "again", "share", "part", "see", "lower", "yes", "drop", "cancel", "ready", "rate"].includes(k)) return false; if (!C || !h.online()) return true;
+    const C = this.cloud, S = this.S, h = this.h; if (!this.real || !["pay", "code", "askq", "save", "again", "share", "part", "see", "lower", "yes", "drop", "cancel", "ready", "rate", ...MN_ACTS].includes(k)) return false; if (!C || !h.online()) return true;
     const o = S.at === "order" ? this.O.get(S.id) : undefined, id = o?.id ?? "", tell = (r: MpAsked): void => h.did?.(r), done = (word = ""): void => { if (word) S.did = this.t(word); const w = this.O.get(id); if (w) this.sync(w); tell(null); }, money = (p: OcPay | null): void => { if (p) tell({ do: "pay", order: p.order, amount: p.amount }); else done(); }; S.why = ""; S.did = "";
     if (k === "save") { void C.save(v, !C.saved.has(v)).then(() => { this.saved.clear(); for (const i of C.saved) this.saved.add(i); done(); }); return true; }
     if (k === "askq") { const q = S.q.trim().replace(/\s+/g, " "); S.bad = !spAskOk(q); if (!S.bad) void C.ask(v, q, this.k.lang).then((ok) => { if (ok) S.q = ""; this.heard(v); done(); }); return true; }
     if (S.at === "one") {
       const r = this.pick1(); if (typeof r === "string") { S.why = this.whyWord(r); return true; } const x = { extras: this.bought(), protect: S.protect || "basic", flight: S.flight.replace(/\s+/g, "").toUpperCase(), spot: S.spot.trim(), club: this.clubNo(r.shop) } as const;
-      if (k === "code") { const c = S.code.trim(); if (!c) { S.noCode = true; return true; } void C.code(r, S.ask, x, c).then((n) => { S.noCode = !n; S.off = n ? { ref: c, amount: n } : null; done(); }); return true; }
-      if (k === "pay" && this.fits()) void C.start(r, S.ask, { ...x, ...(S.off ? { code: S.off.ref } : {}) }).then(async (i) => { const w = i ? this.O.get(i) : undefined; if (!i || !w) { done(); return; } S.at = "order"; S.id = i; S.open = ""; this.sync(w); if (S.how === "now" && this.O.total(w)) { money(await C.pay(i)); return; } if (await C.book(i)) this.made.push(i); this.sync(this.O.get(i)!); tell(null); });
+      if (k === "code") { const c = S.code.trim(); if (!c) { S.noCode = true; return true; } void C.code(r, S.ask, x, c).then(async (n) => { S.gift = n ? null : await C.money.worth(r.shop.id, c, this.h.currency()).then((g) => (g ? { card: c, left: g } : null)); S.noCode = !n && !S.gift; S.off = n ? { ref: c, amount: n } : null; done(); }); return true; }
+      if (k === "pay" && this.fits()) void C.start(r, S.ask, { ...x, ...(S.off ? { code: S.off.ref } : {}) }).then(async (i) => { const w = i ? this.O.get(i) : undefined; if (!i || !w) { done(); return; } S.at = "order"; S.id = i; S.open = ""; this.sync(w); if (S.how === "now" && this.O.total(w)) { if (S.gift) await C.money.gift(i, S.gift.card); if (this.O.get(i)?.state === "booked") { this.made.push(i); this.sync(this.O.get(i)!); tell(null); return; } if (await C.money.look(i)) { this.sync(this.O.get(i)!); tell(null); return; } money(await C.pay(i)); return; } if (await C.book(i)) this.made.push(i); this.sync(this.O.get(i)!); tell(null); });
       return true;
     }
-    const x = this.W.rides.get(id), s = x && this.W.shop(x.shop); if (!o || !x || !s) return true;
+    const x = this.W.rides.get(id), s = x && this.W.shop(x.shop); if (!o || !x || !s || this.mnDo(C.money, id, k, v, () => { const w = this.O.get(id); if (w) this.sync(w); done(); })) return true;
     if (k === "drop") { S.open = ""; S.to.model = ""; void C.drop(id).then(() => done()); } else if (k === "again") { const w = C.waits.get(id); if (w) money(w); else void C.pay(id).then(money); } else if (k === "part") { const p = o.parts[0]; if (p && !p.ref) tell({ do: "pay", order: id, amount: p.amount }); }
     else if (k === "share") void C.pay(id, S.people).then((p) => { if (p) { S.links[id] = p.code; S.open = ""; } done(); }); else if (k === "lower") void C.look(id, "days", {}).then(() => done());
     else if (k === "ready") { if (!S.terms) S.why = "bc_wh_read_first"; else void C.ready(id).then((ok) => { if (ok) S.open = ""; done(); }); }
@@ -56,7 +60,7 @@ export class WheelPart extends ShopPart<WvState> {
       else { const had = o.extras.filter((e) => !e.kind.startsWith("protect_")), adds = [...had.filter((e) => !((S.tx[e.kind] ?? 0) > e.n)).map((e) => ({ kind: e.kind, n: e.n })), ...Object.entries(S.tx).filter(([e, n]) => n > (had.find((y) => y.kind === e)?.n ?? 0) && s.extras.some((y) => y.kind === e)).map(([kind, n]) => ({ kind, n }))], full = T.model === "full" && x.protect !== "full"; if (!full && adds.every((e) => had.some((y) => y.kind === e.kind && y.n === e.n))) { S.why = this.whyWord("same"); return true; } if (this.brings(adds) && !x.spot && S.spot.trim().length < 3) { S.noSpot = true; return true; } ask = { adds, ...(full ? { protect: "full" as const } : {}), ...(S.spot.trim() ? { spot: S.spot.trim() } : {}) }; }
       void C.look(id, v === "days" ? "days" : v === "car" ? "car" : "extras", ask).then((ok) => { if (ok) S.open = ""; done(); });
     } else if (k === "yes") void C.yes(id).then((p) => { if (p && p !== "done") { money(p); return; } const w = this.O.get(id); if (p && w?.owed) { this.sync(w); S.did = this.t("bc_st_n_done"); tell({ do: "back", order: id, amount: w.owed }); } else done(p ? "bc_st_n_done" : ""); });
-    else if (k === "cancel") void C.cancel(id, Number(v)).then((ok) => { S.open = ""; const w = this.O.get(id); if (ok && w?.owed) { this.sync(w); tell({ do: "back", order: id, amount: w.owed }); } else done(); });
+    else if (k === "cancel") void C.cancel(id, Number(v)).then((ok) => { S.open = ""; const w = this.O.get(id); if (ok && w && w.owed > mnGiftOwed(w)) { this.sync(w); tell({ do: "back", order: id, amount: w.owed - mnGiftOwed(w) }); } else done(); });
     return true;
   }
   /** The person's own questions, with the answers the company gave. */
@@ -157,7 +161,7 @@ export class WheelPart extends ShopPart<WvState> {
   private spotBox(): string { const S = this.S; return `<label class="bc-f" for="mpspot"><span>${this.e(this.t("bc_of_spot"))}</span><input id="mpspot" type="text" autocomplete="off" data-recents="off" maxlength="80" placeholder="${this.e(this.t("bc_of_spot_eg"))}" data-in="mp:spot" value="${this.e(S.spot)}"${S.noSpot ? ' aria-invalid="true"' : ""}></label>${S.noSpot ? this.info(this.t("bc_of_spot_no"), "warning", { how: this.t("bc_of_spot_how"), field: "mpspot" }) : ""}`; }
 
   // ---- an order
-  protected override cancelBox(o: SoOrder): string { const c = this.real ? this.cloud?.cost(o.id) : null; return c ? this.cancelAsk(c.fee, c.back, this.O.paidIn(o) > 0) : this.real ? "" : super.cancelBox(o); }
+  protected override cancelBox(o: SoOrder): string { const c = this.real ? this.cloud?.cost(o.id) : null; return c ? this.cancelAsk(c.fee, c.back, this.O.paidIn(o) > 0, this.beside?.helps(o.id, c.fee, this.h.now(), o.at, OFFERS.cover.late_h * 3600) ?? 0) : this.real ? "" : super.cancelBox(o); }
   private changeBox(o: SoOrder): string {
     const S = this.S, T = S.to, x = this.W.rides.get(o.id)!, s = this.W.shop(x.shop)!, see = (act: string): string => this.btn(act, this.t("bc_x_see_price"), "primary"), days = this.W.days(s.C.rentals.get(x.rental)!.quote);
     if (S.open === "days") return this.box(this.t("bc_wh_o_days"), this.form(this.pick("t.day", this.t("bc_wh_from"), T.day, this.ahead(300)), this.pick("t.hour", this.t("bc_c_at"), String(T.hour), this.hours()), this.pick("t.until", this.t("bc_wh_until"), T.until, Array.from({ length: 91 }, (_, i): [string, string] => { const d = bkDay(T.day, i); return [d, this.date(d)]; })), this.pick("t.end", this.t("bc_c_back_at"), String(T.end), this.hours()), this.pick("t.back", this.t("bc_p_place"), T.back, [["", this.t("bc_wh_same_place")], ...[...new Set([...s.where.values()].map((w) => w.town))].map((w): [string, string] => [w, w])], "alpha")), see("see:days"));
@@ -169,7 +173,7 @@ export class WheelPart extends ShopPart<WvState> {
   private order(): string {
     const S = this.S, o = this.O.get(S.id); if (!o) { S.at = "list"; return this.listPage(); } if (o.state === "paying" && !o.next && !o.lender && this.h.now() >= o.until) this.O.notPaid(o.id); this.O.tick(); const m = this.sync(o); if (m.state === "held") return this.heldPage(o, m); const x = this.W.rides.get(o.id)!, s = this.W.shop(x.shop)!, r = s.C.rentals.get(x.rental)!, live = o.state === "booked", before = live && r.state === "confirmed" && o.at > this.h.now(), q = r.quote, soon = before && !S.open && !o.next, days3 = before && this.h.now() >= o.at - 3 * 86_400, n = o.next;
     const what = n ? (n.tag === "extras" ? n.extras.filter((e) => !o.extras.some((y) => y.kind === e.kind && y.n === e.n)).map((e) => this.lineWord({ what: "extra", tag: e.kind, n: e.n, amount: 0 })).join(", ") : n.tag === "car" ? S.to.model : `${this.when(n.at)} – ${this.when(bkAt(S.to.until, S.to.end * 60, this.h.zone()))}`) : "";
-    return `${this.head(this.t("bc_ticket"))}${this.say()}${this.card(m, [`${s.name} · ${this.t("bc_c_like", { car: x.car.model })}`, `${this.t("bc_c_pick")}: ${this.spot(s, x.out)}`, `${this.t("bc_p_place")}: ${this.spot(s, x.back)}`, ...(x.spot ? [`${this.t("bc_of_spot")}: ${x.spot}`] : []), ...(x.club ? [`${s.C.shop?.club ?? ""}: ${x.club}`] : []), ...(x.ask.lands ?? []).map((c) => this.t("bc_p_border", { country: this.land(c) }))], r.state === "out" ? "bc_c_s_out" : r.state === "back" ? "bc_c_s_back" : "")}${x.ready && before ? this.info(this.t(x.ready === "key_box" ? "bc_wh_is_box" : "bc_wh_is_desk"), "success") : ""}${x.flight && before ? this.info(this.t("bc_sm_flight_on", { no: x.flight })) : ""}${this.paidLine(m)}${this.dueBox(o)}${this.nextBox(o, what)}${this.lowerBox(o)}${!n && S.open ? this.changeBox(o) : ""}
+    return `${this.head(this.t("bc_ticket"))}${this.say()}${this.card(m, [`${s.name} · ${this.t("bc_c_like", { car: x.car.model })}`, `${this.t("bc_c_pick")}: ${this.spot(s, x.out)}`, `${this.t("bc_p_place")}: ${this.spot(s, x.back)}`, ...(x.spot ? [`${this.t("bc_of_spot")}: ${x.spot}`] : []), ...(x.club ? [`${s.C.shop?.club ?? ""}: ${x.club}`] : []), ...(x.ask.lands ?? []).map((c) => this.t("bc_p_border", { country: this.land(c) }))], r.state === "out" ? "bc_c_s_out" : r.state === "back" ? "bc_c_s_back" : "")}${x.ready && before ? this.info(this.t(x.ready === "key_box" ? "bc_wh_is_box" : "bc_wh_is_desk"), "success") : ""}${x.flight && before ? this.info(this.t("bc_sm_flight_on", { no: x.flight })) : ""}${this.paidLine(m)}${this.besideTicket(o)}${this.dueBox(o)}${this.nextBox(o, what)}${this.lowerBox(o)}${!n && S.open ? this.changeBox(o) : ""}
       ${soon ? this.acts(days3 && !x.ready ? this.btn("open:ready", this.t("bc_wh_ready"), "primary", false) : "", this.btn("open:days", this.t("bc_wh_o_days"), "secondary", false), this.btn("open:car", this.t("bc_wh_o_car"), "secondary", false), this.btn("open:more", this.t("bc_wh_add"), "secondary", false), this.btn("open:cancel", this.t("bo_cancel_booking"), "secondary", false)) : ""}${live && !S.open && !n ? this.h.rental?.(x.shop, x.rental) ?? "" : ""}${live ? this.rateBox(r) : ""}
       ${live ? `${before ? `${this.h2(this.t("bc_wh_included"))}${this.facts([q.km === null ? this.t("bc_wh_km_all") : this.t("bc_wh_km", { n: this.num(q.km) }), this.damage(q.rate.excess), this.t("bc_wh_deposit", { amount: this.money(q.rate.deposit) })])}` : ""}${this.billBox(o)}${this.askBox(s.id)}` : ""}${this.acts(this.calBtn(o), this.btn("rebook", this.t("bc_st_again"), "secondary", false))}`;
   }
@@ -180,6 +184,7 @@ export class WheelPart extends ShopPart<WvState> {
   // ---- steps
   private tidy(): void { const a = this.S.ask; if (a.day <= this.today()) a.day = bkDay(this.today(), 1); if (a.until < a.day) a.until = bkDay(a.day, 1); if (a.until === a.day && a.end <= a.hour) { a.end = a.hour + 3; if (a.end > 23) { a.end = a.hour; a.until = bkDay(a.day, 1); } } a.more = this.S.extras["more_driver"] ?? 0; }
   input(f: string, v: string, on: boolean): void {
+    if (f === "mncover") { this.cloudDo(f, v); return; }
     const S = this.S, n = Number(v) || 0, [a = "", b = ""] = f.split("."); if (this.spInput(f, v, on)) { this.tidy(); return; }
     if (a === "a") { const A = S.ask; if (b === "kind") { A.kind = v as CrKind; S.f = this.none(); } else if (b === "where" || b === "back") A[b] = v; else if (b === "day") { const d = Math.max(0, Math.round((Date.parse(A.until) - Date.parse(A.day)) / 86_400_000)); A.day = v; A.until = bkDay(v, d); } else if (b === "until") A.until = v; else if (b === "hour" || b === "end" || b === "age") A[b] = n; this.tidy(); return; }
     if (a === "land") { const l = (S.ask.lands ?? []).filter((c) => c !== b), next = on ? [...l, b].sort() : l; if (next.length) S.ask.lands = next; else delete S.ask.lands; return; }
