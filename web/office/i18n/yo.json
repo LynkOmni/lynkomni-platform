@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "4e6dd05fc00072725d985d3ce7856c2e430143df1bc73ae63b251299b092aa2a",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -14357,6 +14357,7 @@
   "whm_holds": "Ó ní",
   "whm_rule": "Àmì kọ̀ọ̀kan jẹ́ ilé ìpamọ́ tàbí ilé ìtajà. Ìlà tó gé ni ọjà tí a ti fi ránṣẹ́ tí a kò tíì gba gbogbo rẹ̀.",
   "whm_title": "Àwọn ilé ìpamọ́ lórí àwòrán ilẹ̀",
-  "whm_way": "Ó ń bọ̀ wá síbí: {in}. Ó ń kúrò níbí: {out}."
+  "whm_way": "Ó ń bọ̀ wá síbí: {in}. Ó ń kúrò níbí: {out}.",
+  "rd_near": "Bóyá níbí:"
  }
 }

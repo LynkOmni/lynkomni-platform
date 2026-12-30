@@ -171,7 +171,7 @@ function pmLoad(): void {
 let OWN_PLACE: RnOwnSample | null = null;
 function ownShop(): NonNullable<RnHost["shop"]> {
   const place = (OWN_PLACE ??= new RnOwnSample(() => null, t("rn_own_hint"), ["c1"]));
-  const v = new RnOwnView({ t, icon, place, people: () => PM_PEOPLE.map((p) => ({ id: p.id, name: p.name })) });
+  const v = new RnOwnView({ t, icon, place, people: () => PM_PEOPLE.map((p) => ({ id: p.id, name: p.name })), lang: () => S.lang });
   return { title: v.title, html: (c) => v.html(c), act: (a) => v.act(a), input: (n, x) => v.input(n, x), leave: () => v.leave(), used: () => place.state().used };
 }
 const PM_GATE = new AccessGate({ root: () => document.getElementById("screen"), t: () => t, device: "own", where: "desktop", icon });
@@ -396,7 +396,7 @@ const adSlot = (): string => !mayShow("dashboard_card", { screen: "dashboard", c
   : slotHtml("dashboard_card", { id: "sample-ad", text: t("ad_sample_text"), sample: true }, { t, esc, icon }) + (AD.why ? whyHtml({ t, esc, icon }) : "") + (AD.reported ? `<p class="ad-why" role="status">${esc(t("ad_reported"))}</p>` : "");
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
 const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ lang: () => S.lang, out: (href, label) => `<p>${outLinkHtml({ href, label, newTab: t("ol_new_tab") })}</p>`, projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, openAct: (f) => (MINE_ON().includes(f) ? `place:${f}` : ""), t, money: (n) => C.money(n), icon, chip, nav: NAV, role: "owner", user: "u-owner", pictures: DATA.brand.identity, today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.dark, country: () => S.country, ad: adSlot, online: () => S.online,
-  chat: { number: (n) => new Intl.NumberFormat(C.locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(C.locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => DATA.i18n[S.lang]?.native ?? S.lang, country: () => S.country, online: () => S.online, redraw: () => rnDraw(), run: (a) => act(a), shop: () => ownShop(), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => buildPack({ ...DATA.i18n["en"]?.texts, ...DATA.i18n[S.lang]?.texts }), currency: () => C.pack().currency, locale: () => C.locale() }, langs: W.all, say: W.at, redraw: () => draw(), gate: () => PM_GATE, tier: () => S.tier }));
+  chat: { number: (n) => new Intl.NumberFormat(C.locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(C.locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => DATA.i18n[S.lang]?.native ?? S.lang, country: () => S.country, online: () => S.online, redraw: () => rnDraw(), run: (a) => act(a), shop: () => ownShop(), ready: () => buildPack({ ...DATA.i18n["en"]?.texts, ...DATA.i18n[S.lang]?.texts }), currency: () => C.pack().currency, locale: () => C.locale() }, langs: W.all, say: W.at, redraw: () => draw(), gate: () => PM_GATE, tier: () => S.tier }));
 // ---- LynkHR, LynkProj and LynkFiles in the browser (build section 4B step 4): ts/src/workview.ts on the real rules of hr.ts, project.ts and files.ts
 const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money: (n) => C.money(n), icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), contractBook: () => OV.ct, books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), assist: (page) => OV.rd.draw(page), forecast: (page) => OV.fc.draw(page) }));
 const work = (): WorkService | null => (WORK_SERVICES as readonly string[]).includes(S.place) ? (S.place as WorkService) : null;
@@ -470,6 +470,8 @@ function draw(): void {
 function keepFocus(id: string): void { const el = document.getElementById(id) as HTMLInputElement | null; const pos = el?.selectionStart ?? null; draw(); const again = document.getElementById(id) as HTMLInputElement | null; if (again) { again.focus(); if (pos !== null && again.type !== "date") again.setSelectionRange(pos, pos); } }
 /** LynkAssist's chat asks for a redraw while it writes: the box the person types in keeps its place. */
 function rnDraw(): void { const id = (document.activeElement as HTMLElement | null)?.id ?? ""; if (id.startsWith("rn-")) keepFocus(id); else draw(); }
+/** Taps of this page itself: the office and work parts are never built for them, so the first tap answers at once. */
+const OWN_ACTS = new Set(["go", "newsale", "toggle", "why", "share", "unshare", "revoke", "place"]);
 function act(a: string): void {
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
   if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }
@@ -485,8 +487,8 @@ function act(a: string): void {
   if (k === "rail") { const to = RAIL[v]; if (to) { if (to.startsWith("dsh:")) { if (DSH.act(to)) return; } else act(to); } return; }
   if (a === "launcher") { S.launcher = !S.launcher; draw(); return; }
   if (k === "office") { S.office = v; if (lateReady()) OV.reset(); draw(); return; }
-  if (k !== "go" && k === "wk" && lateReady() && WV.act(a)) { sgAfter(a); draw(); return; }
-  if (k !== "go" && k === "of" && lateReady() && OV.act(a)) { if (OV.xd.pending) stepUpOpen(WY, "exchange_money", "go:exchange"); sgAfter(a); if (k === "of" && a.startsWith("of:go:")) { S.office = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) S.office = j; draw(); return; }
+  if (!OWN_ACTS.has(k) && lateReady() && WV.act(a)) { sgAfter(a); draw(); return; }
+  if (!OWN_ACTS.has(k) && lateReady() && OV.act(a)) { if (OV.xd.pending) stepUpOpen(WY, "exchange_money", "go:exchange"); sgAfter(a); if (k === "of" && a.startsWith("of:go:")) { S.office = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) S.office = j; draw(); return; }
   if (k === "place") { S.launcher = false; S.office = ""; if (lateReady()) OV.reset(); const page = (Object.keys(PATH) as Page[]).find((p) => appOf(v) === `app.lynkomni.com${PATH[p]}`); if (page) { S.place = ""; S.page = page; } else S.place = v; draw(); return; }
   if (k === "go" && v === "own_apps") { S.place = "own_apps"; S.office = ""; draw(); return; }   // the business's own apps and spaces
   if (k === "go") { S.place = ""; S.page = PAGES.includes(v as Page) ? (v as Page) : "today"; S.why = ""; S.notice = ""; }

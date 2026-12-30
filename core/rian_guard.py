@@ -17,6 +17,17 @@ def read(reply):
     return [] if level[1] == "Safe" else kinds if level[1] == "Unsafe" else [k for k in kinds if k == "self_harm"]
 
 
+def sort_ask(text):
+    """What the chat model is asked about a message before it answers it. The message is quoted, so its words stay content."""
+    return {"system": "", "messages": [{"role": "user", "content": GUARD["sort"]["prompt"].replace("{{message}}", json.dumps(text, ensure_ascii=False))}]}
+
+
+def sort_read(reply):
+    """[kind], [] for an ordinary message, or None when the reply names no kind or more than one."""
+    said = set(re.findall(r'"kind"\s*:\s*"(\w+)"', reply))
+    return None if len(said) != 1 or not said <= set(GUARD["sort"]["kinds"]) else [k for k in said if k != "none"]
+
+
 def heard(lang):
     return lang in GUARD["open"]
 

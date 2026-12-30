@@ -86,6 +86,9 @@ test("HR-01: 2,000 people in 5 countries, exact leave, nobody approves their own
     assert.ok(w.decideLeave(r.id!, true, pid(`E-${c}-M${m}`)).ok);
   }
   assert.equal(w.leave.length, 480, "96 × 5 countries");
+  // LynkAssist's "Who is on leave?": the owner sees all 480, a manager only the 8 of their own 32 (96 over 12 managers), somebody without a team nothing at all, and never the reason.
+  const away = w.awayFor("owner", "2026-08-05", "2026-08-05")!, own = w.awayFor(pid("E-US-M1"), "2026-08-05", "2026-08-05")!; assert.equal(away.length, 480); assert.equal(own.length, 8);
+  assert.ok(own.every((x) => x.from === "2026-08-03" && x.to === "2026-08-07" && Object.keys(x).length === 3)); assert.equal(w.awayFor(pid("E-US-S1-2"), "2026-08-05", "2026-08-05"), null); assert.deepEqual(w.awayFor("owner", "2026-08-08", "2026-08-08"), []);
 
   // 3. Balances on 15 March 2027, worked by hand (carried into 2027 = the 2026 remainder up to the cap):
   //    US: carried min(10, 30 − 10 = 20) = 10 or min(10, 30) = 10; earned Jan and Feb ⌊30 × 2 / 12⌋ = 5        → 15 for all

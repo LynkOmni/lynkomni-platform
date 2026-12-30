@@ -95,13 +95,15 @@ export function helpArticles(w: Record<string, string>): { id: string; q: string
 let kpMade: { pack: Entry[]; index: RzIndex } | null = null;
 /** The answers for a question, found by LynkRian Zap: the one that surely fits, a few to choose from, or none rather than a wrong one. */
 export function lookup(pack: Entry[], query: string): Entry[] {
-  if (kpMade?.pack !== pack) kpMade = { pack, index: rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source }))) };
+  if (kpMade?.pack !== pack) kpMade = { pack, index: rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), true) };
   return rzMatch(kpMade.index, query).ids.map((id) => pack.find((e) => e.id === id)!);
 }
 
 // ---------------------------------------------------------------- the parts on screen
 /** "Fix this": on any screen with a problem, one button that hands the problem to Ask and Resolve with the screen's context. */
 export const fixThis = (problem: string, t: T, icon: Icon): string => `<button type="button" class="secondary fixthis" data-act="assist:fix:${esc(problem)}">${icon("product-assist")}<span>${esc(t("as_fix_this"))}</span></button>`;
+/** An answer from the price list stands first and alone: "How much is LynkPOS?" beside what Pro gives would only repeat it. */
+export const kpMore = (first: Entry[], saved: Entry[]): Entry[] => (first.length ? first : saved);
 /** The Ask box in the help panel: answers come from the signed pack on this device when offline, and say so. */
 /** suggest: a few questions from the help pack, offered with recent questions while the box is empty (83.7). */
 export function askBox(o: { query: string; results: Entry[]; online: boolean; builtOn: string; suggest?: readonly string[] }, t: T, icon: Icon): string {

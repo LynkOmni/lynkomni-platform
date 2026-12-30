@@ -135,7 +135,7 @@ def compare(first, second):
     if same is None:
         return {"ok": False, "why": "too_long"}
     da, db = rian.own_decimal([first]), rian.own_decimal([second])
-    figures = lambda t, d: sorted(rian.numbers_in(t, d))  # noqa: E731
+    figures = lambda t, d: [*sorted(rian.numbers_in(t, d)), *sorted(rian.unsure(t, d))]  # noqa: E731
     left, right = set(range(len(a))) - {i for i, _ in same}, set(range(len(b))) - {j for _, j in same}
     moved, spare = {}, {}
     for i in sorted(left):
