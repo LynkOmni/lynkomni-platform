@@ -80,7 +80,7 @@ const PAPERS: Record<string, { id: string; kind: SpView["kind"]; st: string; pai
   paper_receipt: { id: paperId("RCP", "20261226004"), kind: "r", st: "real", paid: 0 }, paper_voided: { id: paperId("RCP", "20261226005"), kind: "r", st: "voided", paid: 0 }, paper_quote: { id: paperId("QUO", "20261226006"), kind: "q", st: "open", paid: 0 }, paper_standing: { id: paperId("SUB", "20261226007"), kind: "s", st: "active", paid: 0 } };
 const P = { at: "", typed: "", wrong: 0, open: "" };
 /** What the seller of a sample link set, and what the buyer typed: the cloud works it out again (services/checkout_links.py). */
-const LS = { setup: null as ClSetup | null, picked: {} as Record<string, number>, answers: {} as ClView["answers"], times: 0, short: "", newTerms: false, thanks: false, closed: "", receive: "", code: { typed: "", on: "", refused: "" }, reminded: false };
+const LS = { setup: null as ClSetup | null, picked: {} as Record<string, number>, answers: {} as ClView["answers"], times: 0, short: "", newTerms: false, thanks: false, closed: "", receive: "", code: { typed: "", on: "", refused: "" }, reminded: false, remindBad: false };
 const inOther = (n: number): Record<string, number> => ({ [otherMoney()]: n * 10 ** digits(otherMoney()) });
 const saleGoods = (): ClGood[] => [{ ref: "box", name: t("pp_box"), price: unit(18), least: 0, most: 6, prices: inOther(17) }, { ref: "tea", name: t("p_bread"), price: unit(4), least: 0, most: 12, prices: inOther(4) }];
 const saleSetup = (): ClSetup => ({ goods: saleGoods(), receive: [{ name: t("ck_c_delivery"), kind: "delivery", fee: unit(3), first: 2, last: 4 }, { name: t("ck_c_pickup"), kind: "pickup", fee: 0, first: 1, last: 1 }], asks: { name: "must", email: "may", phone: "must", address: "must", company: "may" }, questions: [{ text: t("ck_l_eg_card"), kind: "text" }, { text: t("ck_l_eg_when"), kind: "choice", must: true, choices: [t("ck_l_eg_morning"), t("ck_l_eg_evening")] }], agree: true, after: t("ck_l_eg_after"), page: "https://mamas-kitchen.example/thanks" });
@@ -90,7 +90,7 @@ function fields(): FieldCtx {
     onPhone: (_id, v) => { Object.assign(LS.answers, { phone: v.valid ? v.international : v.digits, phone_ok: v.valid, phoneCountry: v.country, phoneDigits: v.digits }); }, onEmail: (_id, v) => { LS.answers.email = v.text; } } }; return FCTX.ctx;
 }
 const linkSet = (): ClView | null => { const f = fields(), here = C.pack().code; return !LS.setup ? null : { setup: LS.setup, button: clButton(L.kind, LS.setup), policies: LS.setup.agree ? { terms: t("ck_l_eg_terms"), returns: t("ck_l_eg_returns"), reach: "hello@mamas-kitchen.example" } : {}, closed: LS.closed, countries: [here, ...DATA.packOrder.filter((c) => c !== here).slice(0, 2)].map((code) => ({ code, name: f.countryName(code) })),
-  picked: LS.picked, answers: { country: here, ...LS.answers }, tried: L.tried, num: (n) => new Intl.NumberFormat(W.htmlLang()).format(n), fields: f, newTerms: LS.newTerms, short: LS.short, reminded: LS.reminded, day: (n) => C.date(Date.now() + n * CK_DAY * 1000), ...(LS.setup.goods ? { receive: LS.receive, code: { ...LS.code, promo: LS.code.on ? code10 : null } } : {}) }; };
+  picked: LS.picked, answers: { country: here, ...LS.answers }, tried: L.tried, num: (n) => new Intl.NumberFormat(W.htmlLang()).format(n), fields: f, newTerms: LS.newTerms, short: LS.short, reminded: LS.reminded, remindBad: LS.remindBad, day: (n) => C.date(Date.now() + n * CK_DAY * 1000), ...(LS.setup.goods ? { receive: LS.receive, code: { ...LS.code, promo: LS.code.on ? code10 : null } } : {}) }; };
 const inPaper = (): boolean => S.sample.startsWith("paper_");
 function paperView(): SpView {
   const p = PAPERS[P.open], base = { shop: t("sample_shop"), online: S.online, typed: P.typed, soonHtml: linkView().comingSoonHtml, payReady: ready(), amount: unit(120), kind: p?.kind ?? "i", st: p?.st ?? "" };
@@ -204,7 +204,7 @@ Object.assign(B, { added: [], code: "", typed: "", refused: "", tries: 0, cards:
   if (sample === "donation") { L.kind = "donation"; L.total = null; L.paid = unit(1350); }
   if (sample === "digital" || sample.startsWith("download")) { L.kind = "digital"; L.total = unit(12); }
   if (inPaper()) { const p = PAPERS[sample]; P.open = p ? sample : ""; P.at = p ? new URL(shortAddress(p.id)!).pathname : ""; P.wrong = sample === "paper_wait" ? SHORT_PAY.wrong_tries : 1; P.typed = p ? "" : format("INV", "202612260000"); L.paid = unit(p?.paid ?? 0); }
-  Object.assign(LS, { setup: null, picked: {}, answers: {}, times: 0, short: "", newTerms: false, thanks: false, closed: "", receive: "", code: { typed: "", on: "", refused: "" }, reminded: false });
+  Object.assign(LS, { setup: null, picked: {}, answers: {}, times: 0, short: "", newTerms: false, thanks: false, closed: "", receive: "", code: { typed: "", on: "", refused: "" }, reminded: false, remindBad: false });
   if (sample.startsWith("sale")) {
     L.kind = "sale"; L.total = null; LS.setup = saleSetup(); LS.picked = clFirst(LS.setup.goods!);
     LS.code.on = sample === "sale" ? "SAVE10" : ""; if (sample !== "sale") { LS.picked = { box: 2, tea: 1 }; if (sample !== "sale_errors") LS.receive = t("ck_c_delivery"); }
@@ -241,7 +241,7 @@ function linkView(): CkLinkView {
 }
 /** The buyer's own currency on a link: the shop's price set by hand first, else the dated rate, held for a short time. */
 function linkOwn(v: CkLinkView): { amount: number; hand: boolean } | null {
-  const a = ckAmountOf(v), cur = otherMoney(), k = v.kind; if (!a || inBasket() || !(k === "pay_link" || k === "sale") || !v.payReady) return null;
+  const a = ckAmountOf(v), cur = otherMoney(), k = v.kind; if (!a || (v.due !== null && a > v.due) || inBasket() || !(k === "pay_link" || k === "sale") || !v.payReady) return null;
   const hand = clHandPrice(k, LS.setup ?? {}, cur, v.total, v.paid, a, LS.picked, LS.code.on ? code10 : null, (LS.setup?.receive ?? []).find((r) => r.name === LS.receive) ?? null); if (hand !== null) return { amount: hand, hand: true };
   const now = Math.floor(Date.now() / 1000); if (B.quoteOf !== a || !B.quote || (B.quote.until <= now && !B.own)) { B.quote = freshQuote(a); B.quoteOf = a; } return B.quote ? { amount: B.quote.amount, hand: false } : null;
 }
@@ -312,7 +312,7 @@ function act(a: string): void {
     if (v === "l" && x === "n" && LS.setup) { const [, , , ref = "", by = ""] = a.split(":"), g = LS.setup.goods?.find((y) => y.ref === ref); if (g && S.online) { LS.picked = { ...LS.picked, [ref]: Math.min(g.most, Math.max(g.least, (LS.picked[ref] ?? 0) + Number(by))) }; LS.short = ""; } }
     if (v === "l" && x === "nocode") LS.code.on = "";
     if (v === "l" && x === "usecode" && S.online) { const c = caCode(LS.code.typed), why = c === "OLD10" ? caCodeProblem({ off_bp: 1000, ends_at: 1 }, 1, 0, false, 2) : caCodeProblem(c === "SAVE10" ? code10 : null, 1, 0, false, 0); LS.code.refused = why ?? ""; if (!why) { LS.code.on = c!; LS.code.typed = ""; } }
-    if (v === "l" && x === "remind" && S.online) { if (emailCheck(EMAIL_DOMAINS, LS.answers.email ?? "").state === "ok") LS.reminded = true; else { document.getElementById("ckEmail")?.focus(); return; } }
+    if (v === "l" && x === "remind" && S.online) { if (emailCheck(EMAIL_DOMAINS, LS.answers.email ?? "").state === "ok") LS.reminded = true; else { LS.remindBad = true; window.setTimeout(() => document.getElementById("ckEmail")?.focus(), 60); } }
     if (v === "ch") choose(x, a.split(":")[3] ?? "");
     if (v === "paper" && S.online && P.wrong < SHORT_PAY.wrong_tries) openPaper();
     if (v === "paypaper" && S.online) { L.view = "pay"; L.step = "review"; }
@@ -335,7 +335,7 @@ function act(a: string): void {
 function typedLink(el: HTMLInputElement): void {
   const k = el.dataset["in"]!.slice(5), q = /^q:(\d)$/.exec(k); if (q) { const all = [...(LS.answers.answers ?? [])]; for (let i = 0; i <= Number(q[1]); i++) all[i] ??= ""; all[Number(q[1])] = el.value; LS.answers.answers = all; return; }
   if (k === "code") { LS.code.typed = el.value; return; }
-  if (k === "email" || k === "name" || k === "company" || k === "tax" || k === "address" || k === "country") LS.answers[k] = el.value;
+  if (k === "email" || k === "name" || k === "company" || k === "tax" || k === "address" || k === "country") { LS.answers[k] = el.value; if (k === "email") LS.remindBad = false; }
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "fail", "real", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);

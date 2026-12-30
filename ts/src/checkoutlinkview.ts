@@ -16,7 +16,7 @@ export interface ClView {
   setup: ClSetup; button: ClButton; policies: ClPolicies; closed: string; countries: readonly { code: string; name: string }[]; picked: Record<string, number>; answers: ClAnswers & { phoneCountry?: string; phoneDigits?: string };
   tried: boolean; num: (n: number) => string; fields: FieldCtx; newTerms?: boolean; short?: string;
   /** the name of the way chosen, the day it comes, the code in use, and whether this buyer asked to be reminded */
-  receive?: string; day?: (daysFromNow: number) => string; code?: { typed: string; on: string; promo: CaPromo | null; refused: string }; reminded?: boolean;
+  receive?: string; day?: (daysFromNow: number) => string; code?: { typed: string; on: string; promo: CaPromo | null; refused: string }; reminded?: boolean; remindBad?: boolean;
 }
 /** The whole sum as the page shows it; the cloud works it out again. */
 export const clSum = (v: ClView): ClOrder | null => clOrderTotal(v.setup.goods ?? [], v.picked, v.code?.promo ?? null, (v.setup.receive ?? []).find((r) => r.name === v.receive) ?? null);
@@ -40,7 +40,7 @@ export function clGoodsHtml(v: ClView, o: CkLook, online: boolean): string {
 /** For a buyer who cannot finish now: one message, at their own wish, and the address goes with it. */
 export function clRemindHtml(v: ClView, o: CkLook, online: boolean): string {
   const { t, esc } = o; if ((v.setup.asks?.["email"] ?? "off") === "off") return ""; if (v.reminded) return noticeHtml(t, { level: "success", text: t("ck_l_reminded") });
-  return `<div class="ck-remind"><button type="button" class="ck-text" data-act="ck:l:remind" data-wait${online ? "" : " disabled"}>${esc(t("ck_l_remind"))}</button><p class="ck-note">${esc(t("ck_l_remind_note"))}</p></div>`;
+  return `<div class="ck-remind"><button type="button" class="ck-text" data-act="ck:l:remind" data-wait${online ? "" : " disabled"}>${esc(t("ck_l_remind"))}</button>${v.remindBad ? noticeHtml(t, { level: "error", text: t("fd_email_format"), how: t("ck_l_remind_note") }) : `<p class="ck-note">${esc(t("ck_l_remind_note"))}</p>`}</div>`;
 }
 /** Said before typing: the least and the most of an open amount. */
 export const clRangeHtml = (s: ClSetup, o: CkLook): string => { const { t, money } = o, a = s.least ?? null, b = s.most ?? null, text = a !== null && b !== null ? t("ck_l_between", { least: money(a), most: money(b) }) : a !== null ? t("ck_l_least", { amount: money(a) }) : b !== null ? t("ck_e_most", { amount: money(b) }) : ""; return text ? `<p class="ck-note">${o.esc(text)}</p>` : ""; };
