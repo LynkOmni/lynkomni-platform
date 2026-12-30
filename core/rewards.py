@@ -18,6 +18,8 @@ def programme_problem(p):
         if pt.get("stay") and pt.get("months") is None: return "expire"
     bad = earn_problem(p)
     if bad: return bad
+    pl = p.get("places", [])
+    if len(pl) > R["run"]["places_most"] or len(set(pl)) != len(pl) or not all(isinstance(q, str) and q for q in pl): return "places"
     lv = p.get("levels", [])
     if len(lv) > R["levels"]["most"] or any(not whole(x.get("from")) or not x["from"] or not x.get("name") or not whole(x.get("bonus_bp")) or x["bonus_bp"] > R["levels"]["most_bonus_bp"] for x in lv): return "levels"
     if any(len(x.get("perk") or "") > R["levels"]["perk_most"] for x in lv): return "text"
@@ -128,3 +130,9 @@ def is_birthday(md, day):
 
 
 def until(day, months): return None if months is None else add_months(day, months)
+
+
+def level_now(x, lv, day):
+    """The level that counts today: the one earned, or a higher one given by hand until its end."""
+    h = x.get("hand"); return min(max(x["level"], h["level"]), len(lv) - 1) if h and day <= h["until"] else x["level"]
+def takes_part(p, place): return not p.get("places") or place is None or place in p["places"]

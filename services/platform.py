@@ -350,6 +350,8 @@ class Platform(_Base):
         s.recovery = Recovery(s)                              # LynkRecover in depth (blueprint 67.9; section 14)
         from services.reward_offers import RewardOffers
         s.reward_offers = RewardOffers(s)                     # offers, challenges, referrals, care, liability and trials (section 14)
+        from services.reward_run import RewardRun
+        s.reward_run = RewardRun(s)                           # running a programme: members, levels by hand, joining two, months, branches, shops together
         from services.recovery_automations import register as register_recovery_14
         register_recovery_14(s.flow, s)
         from services.mpay_automations import register as register_mpay_14

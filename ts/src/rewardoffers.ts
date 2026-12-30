@@ -88,12 +88,12 @@ export class LiveOffers {
   /** The till's sale: the programme's own points first, then the one best offer. The same sale never gives twice. */
   sale(id: string, person: string, total: number, day: string, x: { hour?: number; items?: Record<string, number>; parts?: Record<string, number>; place?: string; servedBy?: string | null } = {}): (RwGave & { offer?: string }) | null {
     const R = this.R, had = R.sales.get(id); if (had) return had.gave; const m = R.of(person); if (!m) return null; const first = ![...R.sales.values()].some((v) => v.member === m.id), gave: RwGave & { offer?: string } | null = R.sale(id, person, total, day, x.servedBy ?? null, x); if (!gave) return null;
-    const row: RoSale = { id, member: m.id, day, hour: x.hour ?? 12, total, items: { ...(x.items ?? {}) }, parts: { ...(x.parts ?? {}) }, place: x.place ?? this.home, back: 0, offer: null, extra: 0, taken: 0 }, mine = new Map([...this.used].filter(([k]) => k.startsWith(`${m.id}|`)).map(([k, v]) => [k.slice(m.id.length + 1), v] as const)), best = R.closed(day) ? null : roBest([...this.offers.values()], row, m.id, m.level, R.sales.get(id)!.base, mine, this.given, first);
+    const row: RoSale = { id, member: m.id, day, hour: x.hour ?? 12, total, items: { ...(x.items ?? {}) }, parts: { ...(x.parts ?? {}) }, place: x.place ?? this.home, back: 0, offer: null, extra: 0, taken: 0 }, mine = new Map([...this.used].filter(([k]) => k.startsWith(`${m.id}|`)).map(([k, v]) => [k.slice(m.id.length + 1), v] as const)), best = !R.gives(m, day, x.place) ? null : roBest([...this.offers.values()], row, m.id, R.levelOf(m, day), R.sales.get(id)!.base, mine, this.given, first);
     if (best) {
       const { offer: o, n } = best; this.used.set(`${m.id}|${o.id}`, (mine.get(o.id) ?? 0) + 1); this.given.set(o.id, (this.given.get(o.id) ?? 0) + (n || 1)); row.offer = o.id; row.extra = n; gave.offer = o.name;
       if (n) { this.points(m, n, day, `offer:${id}`); gave.points += n; } else gave.vouchers = [...gave.vouchers, R.voucher(m, o.reward!, "offer", rwAddDays(day, RW.rewards.voucher_days))];
     }
-    this.sales.set(id, row); if (!R.closed(day)) this.check(m, day); const f = this.friends.get(m.id); if (f && f.sale === null && total >= (this.referral?.least ?? 0)) { f.sale = id; f.day = day; f.state = "waiting"; if (this.referral?.present) f.present = R.voucher(m, this.referral.present, "friend", rwAddDays(day, RW.rewards.voucher_days)); } return gave;
+    this.sales.set(id, row); if (R.gives(m, day, x.place)) this.check(m, day); const f = this.friends.get(m.id); if (f && f.sale === null && total >= (this.referral?.least ?? 0)) { f.sale = id; f.day = day; f.state = "waiting"; if (this.referral?.present) f.present = R.voucher(m, this.referral.present, "friend", rwAddDays(day, RW.rewards.voucher_days)); } return gave;
   }
   private takeBack(m: RwMember, n: number, day: string): void { const have = Math.min(n, rwBalance(m.lots, day)); if (have) rwTake(m.lots, have, day); m.debt += n - have; this.R.log(m, -n, "refund", day); }
   refund(id: string, amount: number, day: string): number {
@@ -120,6 +120,13 @@ export class LiveOffers {
   standing(person: string, day: string): { id: string; name: string; kind: RoChallenge["kind"]; have: number; need: number; to: string; points: number; reward: string; won: boolean; in: boolean; steps: (RoStep & { won: boolean })[]; monthly: boolean }[] { const m = this.R.of(person); return !m ? [] : [...this.challenges.values()].filter((c) => day <= c.to).map((c) => ({ id: c.id, name: c.name, kind: c.kind, have: Math.min(c.need, roProgress(c, this.net(m), day)), need: c.need, to: c.to, points: c.points ?? 0, reward: c.reward ?? "", won: this.won.has(`${m.id}|${roKey(c, c.steps?.length ?? 0, day)}`), steps: (c.steps ?? []).map((x, i) => ({ ...x, won: this.won.has(`${m.id}|${roKey(c, i, day)}`) })), monthly: !!c.monthly, in: !!this.joined.get(c.id)?.has(m.id) })); }
 
   setReferral(role: string, mine: number, friend: number, least = 0, present = ""): RwRes { if (!this.leads(role)) return roNo("role"); if (![mine, friend, least].every(rwWhole) || !(mine || friend || present) || (friend && present)) return roNo("points"); this.referral = { mine, friend, least, ...(present ? { present } : {}) }; return roYes(); }
+  /** Everything kept for one membership goes to another (ts/src/rewardrun.ts). */
+  merge(keep: string, gone: string): void {
+    for (const [k, n] of [...this.used]) if (k.startsWith(`${gone}|`)) { const x = keep + k.slice(gone.length); this.used.set(x, (this.used.get(x) ?? 0) + n); this.used.delete(k); }
+    for (const k of [...this.won]) if (k.startsWith(`${gone}|`)) { this.won.add(keep + k.slice(gone.length)); this.won.delete(k); }
+    for (const j of this.joined.values()) if (j.delete(gone)) j.add(keep); for (const q of this.stock.values()) if (q.had.has(gone)) { q.had.set(keep, (q.had.get(keep) ?? 0) + q.had.get(gone)!); q.had.delete(gone); }
+    this.friends.delete(gone); for (const f of this.friends.values()) if (f.by === gone) f.by = keep; for (const v of [...this.sales.values(), ...this.careLog]) if (v.member === gone) v.member = keep;
+  }
   /** The code comes from the cloud; the device keeps who made it and until when. */
   invite(person: string, day: string, code: string): RwRes { const m = this.R.of(person); if (!m || !this.referral) return roNo("state"); this.codes.set(code, { by: m.id, until: rwAddDays(day, RW.referral.code_days) }); return roYes({ id: code }); }
   knows(code: string): boolean { return this.codes.has(code.toUpperCase().replace(/[^A-Z0-9]/g, "")); }
@@ -142,7 +149,7 @@ export class LiveOffers {
 
   setStock(role: string, reward: string, left: number | null, level: number | null = null, each: number | null = null): RwRes { if (!this.leads(role)) return roNo("role"); this.stock.set(reward, { left, level, each, had: new Map() }); return roYes(); }
   redeem(person: string, reward: string, day: string): RwRes {
-    const m = this.R.of(person), q = this.stock.get(reward); if (m && q) { if (q.left !== null && q.left <= 0) return roNo("none_left"); if (q.level !== null && m.level < q.level) return roNo("level"); if (q.each !== null && (q.had.get(m.id) ?? 0) >= q.each) return roNo("each"); }
+    const m = this.R.of(person), q = this.stock.get(reward); if (m && q) { if (q.left !== null && q.left <= 0) return roNo("none_left"); if (q.level !== null && this.R.levelOf(m, day) < q.level) return roNo("level"); if (q.each !== null && (q.had.get(m.id) ?? 0) >= q.each) return roNo("each"); }
     const r = this.R.redeem(person, reward, day); if (r.ok) { this.spent += this.R.programme.rewards!.find((x) => x.id === reward)!.cost; if (q) { if (q.left !== null) q.left -= 1; q.had.set(m!.id, (q.had.get(m!.id) ?? 0) + 1); } } return r;
   }
   /** Points put right by staff: alone up to the limit, above it a second person who did not ask; nobody changes their own. */

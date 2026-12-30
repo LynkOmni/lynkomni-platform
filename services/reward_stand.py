@@ -84,7 +84,7 @@ class RewardStand:
         t = _now(now); v = s._visit(stand, t)
         if not v: return None
         R, day = s.p.rewards, _day(t); x = R._of(v["person"], v["m"]); p = R.programmes[x["m"]]; have = R.balance(v["person"], v["m"], t)
-        return {"points": have, "card": v["person"].startswith("card:"), "level": p["levels"][x["level"]]["name"] if x["level"] >= 0 else None, "stamps": [{"reward": c["reward"], "have": x["stamps"].get(c["id"], 0), "need": c["need"]} for c in p.get("stamps") or []],
+        return {"points": have, "card": v["person"].startswith("card:"), "level": p["levels"][W.level_now(x, p.get("levels", []), day)]["name"] if W.level_now(x, p.get("levels", []), day) >= 0 else None, "stamps": [{"reward": c["reward"], "have": x["stamps"].get(c["id"], 0), "need": c["need"]} for c in p.get("stamps") or []],
                 "rewards": [{"id": r["id"], "name": r["name"], "cost": r["cost"], "enough": have >= r["cost"]} for r in p.get("rewards") or []],
                 "vouchers": [{"id": i, "what": y["what"], "until": y["until"]} for i, y in R.vouchers.items() if y["member"] == x["id"] and not y["used"] and y["until"] >= day]}
 

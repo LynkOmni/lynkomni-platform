@@ -12,6 +12,7 @@ from services import billing  # noqa: E402
 from services.rewards import Rewards  # noqa: E402
 from core import reward_offers as O  # noqa: E402
 from services.reward_offers import RewardOffers  # noqa: E402
+from services.reward_run import RewardRun  # noqa: E402
 
 DAY, T0 = 86400, 1_799_582_400                                                              # 10 January 2027, noon UTC
 PROG = {"points": {"every": 100, "give": 2, "months": 12}, "levels": [{"name": "Silver", "from": 100, "bonus_bp": 1000}, {"name": "Gold", "from": 500, "bonus_bp": 5000}],
@@ -133,6 +134,30 @@ def offers_story(seed, steps):
     trial = o.trial("m", "owner", {**PROG, "points": {"every": 100, "give": 1, "months": 12}}, 365, now=t); return {"steps": out, "trial": {"day": W.add_days("2027-01-10", (t - T0) // DAY), "out": trial}}
 
 
+def run_story(seed, steps):
+    """Running it: levels by hand, somebody left out, branches that take part, two memberships joined, old cards, and the figures at the end."""
+    r, w, out = random.Random(seed), _engine({**PROG, "places": ["main", "east"]}), []; P = type("P", (), {"rewards": w, "books": None}); o = P.reward_offers = RewardOffers(P); u = RewardRun(P)
+    for x in OFFERS: o.set_offer("m", "owner", x)
+    for x in CHALLENGES: o.set_challenge("m", "manager", x)
+    people = [f"p{i}" for i in range(9)]; ids = {p: w.join(p, "m", True, now=T0) for p in people}; back = {v: k for k, v in ids.items()}; t, n = T0, 0; u.bring_old("m", "owner", [{"card": f"old {i}", "points": 10 * i} for i in range(1, 9)]); at = lambda q: W.add_days("2027-01-10", (q - T0) // DAY)
+    for _ in range(steps):
+        t += r.choice((0, 0, 0, 1, 2, 9)) * DAY; who, to = r.choice(people), r.choice(people); a, got, ok = [], None, True
+        do = r.choice(("sale",) * 14 + ("refund", "joinch", "redeem", "redeem", "hand", "hand", "out", "in", "two", "say", "say", "say", "old"))
+        if do == "sale": n += 1; a = [f"s{n}", who, r.choice((99, 250, 4999, 20000)), r.choice(("main", "main", "east", "west"))]; ok, x = _tried(lambda: o.sale("m", a[0], a[1], a[2], place=a[3], now=t)); got = [x["points"], len(x["vouchers"]), x.get("offer")] if ok else None
+        elif do == "refund": a = [f"s{r.randint(1, max(1, n))}", r.choice((100, 2500, 99999))]; got = o.refund("m", *a, now=t)
+        elif do == "joinch": a = [who, r.choice(CHALLENGES)["id"]]; ok, _x = _tried(lambda: o.join_challenge(who, "m", a[1], now=t))
+        elif do == "redeem": a = [who]; ok, _x = _tried(lambda: o.redeem(who, "m", "mug", now=t))
+        elif do == "hand": a = [who, r.choice((0, 1, 2, None)), W.add_days(at(t), r.choice((-1, 20, 366))), r.choice(("sorry", "sorry", ""))]; ok, _x = _tried(lambda: u.hand("m", "owner", "p0", ids[who], a[1], a[2], a[3], now=t))
+        elif do in ("out", "in"): a = [who, None if do == "in" else r.choice(("staff", "nobody"))]; ok, _x = _tried(lambda: u.leave_out("m", "owner", ids[who], a[1], now=t))
+        elif do == "two": a = [who, to]; ok, _x = _tried(lambda: u.ask_two("m", "owner", ids[who], ids[to]))
+        elif do == "say": who = next((back[x] for q in u.two.items() for x in (q[0], q[1][0]) if x not in q[1][1]), who); a = [who, r.random() > .1]; ok, got = _tried(lambda: u.say_two(who, "m", a[1], now=t))
+        else: a = ["p1", who, f"OLD-{r.randint(1, 9)}"]; ok, got = _tried(lambda: u.take_old("m", "p1", ids[who], a[2], now=t))
+        people = [p for p in people if ids[p] in w.members]
+        out.append({"day": at(t), "do": do, "in": a, "ok": ok, "got": got, "stand": [[p, w.balance(p, "m", t), x["debt"], W.level_now(x, PROG["levels"], at(t)), x["stamps"].get("coffee", 0), sum(1 for v in w.vouchers.values() if v["member"] == x["id"] and not v["used"]), sum(l["n"] for l in x.get("log", [])), [c["have"] for c in o.standing(p, "m", t)]] for p in people for x in [w._of(p, "m")]]})
+    days = ("2027-01-10", at(t)); al = u.branches("m", "owner", *days); s_all = sum(1 for v in o.sales if v["total"] > v["back"]) + 40
+    return {"steps": out, "day": at(t), "months": u.months("m", "owner", now=t), "branches": al, "beside": {"in": [*days, s_all, 10 ** 7], "out": u.beside("m", "owner", *days, s_all, 10 ** 7)}}
+
+
 def offers_vectors():
     r = random.Random(7); L = lambda x, f: [{"in": i, "out": f(i)} for i in x]
     hold = {**OFFERS[1], "hold_bp": 2000}; spent = {f"M{i:04d}": r.choice((0, 500, 1200, 9000)) for i in range(1, 60)}; o0, c0 = OFFERS[0], CHALLENGES[0]
@@ -140,7 +165,7 @@ def offers_vectors():
             "offer_problem": L([o0, hold, {**o0, "value": 1}, {**o0, "kind": "x"}, {**o0, "to": "2026-01-01"}, {**o0, "from": "2027-02-30"}, {**o0, "weekdays": [7]}, {**o0, "hours": [9, 9]}, {**o0, "pot": 0}, {**o0, "hold_bp": 9999}, {**o0, "each": 0}, {**OFFERS[2], "reward": ""}, {**o0, "least": 1.5}], O.offer_problem),
             "challenge_problem": L([*CHALLENGES, {**c0, "need": 0}, {**c0, "need": 10 ** 6}, {**c0, "reward": "x"}, {**c0, "points": 0}, {**c0, "to": "2026-01-01"}, {**c0, "kind": "weeks", "to": "2027-01-20"}, {**c0, "name": ""}, {**c0, "steps": [{"need": 5, "points": 1}]}, {**c0, "steps": [{"need": 2}]}, {**c0, "steps": [{"need": 2, "points": 1}, {"need": 2, "points": 1}]}, {**c0, "steps": [{"need": i + 1, "points": 1} for i in range(6)], "need": 50}, {**CHALLENGES[3], "monthly": True}], O.challenge_problem),
             "held": {"offer": hold, "out": [[k, O.held_back(hold, k)] for k in spent]}, "proof": [{"offer": x, "spent": s, "out": O.proof(x, s)} for x, s in ((hold, spent), (hold, dict(list(spent.items())[:9])), (o0, spent))],
-            "liability": L([[1000, 0, 0, 50], [1000, 800, 200, 50], [12345, 700, 5000, 33], [7, 9 ** 6, 3, 1]], lambda i: O.liability(*i)), "stories": [offers_story(s, 110) for s in range(1, 5)]}
+            "liability": L([[1000, 0, 0, 50], [1000, 800, 200, 50], [12345, 700, 5000, 33], [7, 9 ** 6, 3, 1]], lambda i: O.liability(*i)), "stories": [offers_story(s, 110) for s in range(1, 5)], "run_stories": [run_story(s, 160) for s in range(1, 6)]}
 
 
 def lookup(code):
@@ -165,7 +190,7 @@ def files():
            {"levels": [{"name": "", "from": 5, "bonus_bp": 0}]}, {"levels": [{"name": "A", "from": 5, "bonus_bp": 20001}]}, {"stamps": [{"id": "a", "need": 2, "least": 0, "reward": "x"}]}, {"stamps": [{"id": "a", "need": 3, "least": 0, "reward": "x"}] * 2},
            {"rewards": [{"id": "a", "name": "x", "cost": 0}]}, {"cashback_bp": 2001}, {"cashback_bp": 1.5}, {}, PROG,
            PLUS, {"visit": 5}, *({**PLUS, **x} for x in ({"visit": 1001}, {"least": -1}, {"own": {"tea": 0}}, {"own": {"stamps": 2}}, {"none": ["a", "a"]}, {"hello": {}}, {"hello": {"points": 5, "reward": "x"}}, {"word": "b" * 21}, {"terms": "b" * 1001}, {"start": "2027-02-30"}, {"points": {"every": 100, "give": 1, "stay": True}}, {"points": {"every": 100, "give": 0}})), {"points": {"every": 100, "give": 0}},
-           *({**PROG, "rewards": [{"id": "a", "name": "x", "cost": 5, **x}]} for x in ({"kind": "gift"}, {"kind": "amount"}, {"kind": "percent", "bp": 1000}, {"kind": "percent", "bp": 10001, "most": 5}, {"basket": -1}, {"days": 29}, {"days": 366}, {"from": "2027-02-01", "to": "2027-01-01"}, {"from": "x"}, {"about": "b" * 301})), {"levels": [{"name": "A", "from": 5, "bonus_bp": 0, "perk": "b" * 201}]}]
+           *({**PROG, "rewards": [{"id": "a", "name": "x", "cost": 5, **x}]} for x in ({"kind": "gift"}, {"kind": "amount"}, {"kind": "percent", "bp": 1000}, {"kind": "percent", "bp": 10001, "most": 5}, {"basket": -1}, {"days": 29}, {"days": 366}, {"from": "2027-02-01", "to": "2027-01-01"}, {"from": "x"}, {"about": "b" * 301})), {"levels": [{"name": "A", "from": 5, "bonus_bp": 0, "perk": "b" * 201}]}, {**PROG, "places": ["a", "a"]}, {**PROG, "places": [""]}, {**PROG, "places": ["a", "b"]}]
     days = ("2027-02-27", "2027-02-28", "2027-03-01", "2028-02-28", "2028-02-29", "2027-06-15")
     rules = {k: v for k, v in W.R.items() if k not in ("version", "agreed", "rule")}
     return {

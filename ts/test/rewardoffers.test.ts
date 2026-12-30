@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { LiveRun } from "../src/rewardrun.js";
 import { LiveRewards, rwBalance } from "../src/rewardslive.js";
 import { LiveOffers, roChallengeProblem, roHeld, roLiability, roOfferProblem, roProof } from "../src/rewardoffers.js";
 
@@ -31,5 +32,23 @@ test("LynkRewards offers: four stories of a busy shop end the same on the device
       assert.deepEqual(V.offers.map((o: { id: string }) => O.given.get(o.id) ?? 0), x.given, at); assert.equal(R.vouchers.size, x.vouchers, at); assert.equal(R.checks.length, x.checks, at); assert.deepEqual(O.liability(d), x.liability, at);
     }
     assert.deepEqual(O.trial("owner", { ...V.programme, points: { every: 100, give: 1, months: 12 } }, 365, s.trial.day), s.trial.out);
+  }
+});
+
+test("LynkRewards: running it ends the same on the device and in the cloud, step by step", () => {
+  for (const [k, s] of V.run_stories.entries()) {
+    const R = new LiveRewards(); assert.ok(R.setProgramme("owner", { ...V.programme, places: ["main", "east"] }).ok); const O = new LiveOffers(R), U = new LiveRun(R, O); for (const o of V.offers) O.setOffer("owner", o); for (const c of V.challenges) O.setChallenge("manager", c);
+    const id: Record<string, string> = {}; for (let i = 0; i < 9; i++) id[`p${i}`] = R.join(`p${i}`, `p${i}`, true, "2027-01-10").id!; assert.equal(U.bringOld("owner", Array.from({ length: 8 }, (_, i) => ({ card: `old ${i + 1}`, points: 10 * (i + 1) }))).n, 8);
+    for (const [i, x] of s.steps.entries()) {
+      const a = x.in, d = x.day, at = `story ${k + 1}, step ${i + 1}: ${x.do} ${JSON.stringify(a)}`; let ok = true, got: unknown = null; const is = (r: { ok: boolean }): void => { ok = r.ok; };
+      switch (x.do) {
+        case "sale": { const g = O.sale(a[0], a[1], a[2], d, { place: a[3], hour: 12 }); ok = !!g; if (g) got = [g.points, g.vouchers.length, g.offer ?? null]; break; } case "refund": got = O.refund(a[0], a[1], d); break; case "joinch": is(O.joinChallenge(a[0], a[1], d)); break; case "redeem": is(O.redeem(a[0], "mug", d)); break;
+        case "hand": is(U.hand("owner", "p0", id[a[0]]!, a[1], a[2], a[3], d)); break; case "out": case "in": is(U.leaveOut("owner", id[a[0]]!, a[1], d)); break; case "two": is(U.askTwo("owner", id[a[0]]!, id[a[1]]!)); break;
+        case "say": { const r = U.sayTwo(id[a[0]]!, a[1], d); is(r); got = r.ok ? !!r.id : null; break; } default: { const r = U.takeOld("p1", id[a[1]]!, a[2], d); is(r); got = r.n ?? null; }
+      }
+      assert.equal(ok, x.ok, at); assert.deepEqual(got, x.got, at);
+      assert.deepEqual([...R.members.values()].map((m) => [m.person, R.balance(m.person, d), m.debt, R.levelOf(m, d), m.stamps["coffee"] ?? 0, [...R.vouchers.values()].filter((v) => v.member === m.id && !v.used).length, (m.log ?? []).reduce((n, l) => n + l.n, 0), O.standing(m.person, d).map((c) => c.have)]), x.stand, at);
+    }
+    assert.deepEqual(U.months(s.day), s.months, `story ${k + 1}, months`); assert.deepEqual(U.branches("2027-01-10", s.day), s.branches); const b = s.beside.in; assert.deepEqual(U.beside(b[0], b[1], b[2], b[3]), s.beside.out);
   }
 });

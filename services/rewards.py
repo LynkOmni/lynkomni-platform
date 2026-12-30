@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from core import rewards as W
 from core.secrethash import lookup_digest
 
-WHY = ("hello", "gift", "offer", "challenge", "referral", "care", "card", *W.R["actions"]["kinds"])
+WHY = ("hello", "gift", "offer", "challenge", "referral", "care", "card", "old", *W.R["actions"]["kinds"])
 
 
 def _now(n): return time.time() if n is None else n
@@ -46,6 +46,8 @@ class Rewards:
             if v["m"] == m: v["until"] = W.add_days(v["until"], n)
     def _later(s, m, until): return W.add_days(until, W.R["pause"]["most_days"]) if until and m in s.paused else until
     def closed(s, h, day): return h in s.paused or day < (s.programmes[h].get("start") or "")
+
+    def gives(s, x, day, place=None): return not s.closed(x["m"], day) and not x.get("out") and W.takes_part(s.programmes[x["m"]], place)
 
     def share(s, m, with_shop, yes_here, yes_there):
         """Two shops of one group use one programme, only when both say yes."""
@@ -92,15 +94,15 @@ class Rewards:
     def _unreach(s, x, key): x["reached"] = [r for r in x.get("reached", []) if r["key"] != key]
 
     # ---- buying
-    def sale(s, m, sale, person, total, served_by=None, now=None, items=None, parts=None):
+    def sale(s, m, sale, person, total, served_by=None, now=None, items=None, parts=None, place=None):
         """What a paid sale gives: points with the level's bonus, stamps, store credit and the present for joining. The same sale never gives
         twice. items is {goods: pieces} and parts {goods: amount}, needed only for goods with points of their own or none."""
         if (m, sale) in s.sales: return s.sales[(m, sale)]["gave"]
         if not W.whole(total): raise ValueError("an amount is whole minor units")
         x, t = s._of(person, m), _now(now); day, p = _day(t), s.programmes[x["m"]]; lv = p.get("levels", []); s._level(x, day, t)
-        if s.closed(x["m"], day): s.sales[(m, sale)] = {"member": x["id"], "day": day, "total": total, "base": 0, "points": 0, "gave": {"points": 0, "vouchers": [], "store_credit": 0}}; return s.sales[(m, sale)]["gave"]
-        mine = [v for v in s.sales.values() if v["member"] == x["id"]]
-        base = W.base_points(p, total, items, parts, not any(v["day"] == day for v in mine)); n = s._lot(x, base, W.bonus(base, lv[x["level"]]["bonus_bp"]) if x["level"] >= 0 else 0, day, sale) if base else 0
+        if not s.gives(x, day, place): s.sales[(m, sale)] = {"member": x["id"], "day": day, "total": total, "base": 0, "points": 0, "gave": {"points": 0, "vouchers": [], "store_credit": 0}}; return s.sales[(m, sale)]["gave"]
+        mine = [v for v in s.sales.values() if v["member"] == x["id"]]; at = W.level_now(x, lv, day)
+        base = W.base_points(p, total, items, parts, not any(v["day"] == day for v in mine)); n = s._lot(x, base, W.bonus(base, lv[at]["bonus_bp"]) if at >= 0 else 0, day, sale) if base else 0
         full = []
         for c in p.get("stamps", []):
             k = (c["id"], day)
@@ -278,7 +280,7 @@ class Rewards:
         for (h, who), i in s.by.items():
             if who != person: continue
             x, p = s.members[i], s.programmes[h]; lv = p.get("levels", []); e = W.earned_in(x["lots"], day); nxt = next((l for l in lv if l["from"] > e), None)
-            out.append({"business": h, "points": s.balance(person, h, now), "own_points": W.balance(x["lots"], day), "running_out": W.expiring(x["lots"], day), "level": lv[x["level"]]["name"] if x["level"] >= 0 else None,
+            out.append({"business": h, "points": s.balance(person, h, now), "own_points": W.balance(x["lots"], day), "running_out": W.expiring(x["lots"], day), "level": lv[W.level_now(x, lv, day)]["name"] if W.level_now(x, lv, day) >= 0 else None, "out": (x.get("out") or {}).get("kind"), "looked": sorted({q["day"] for q in x.get("looks", [])}, reverse=True), "places": p.get("places", []),
                         "to_next": nxt and nxt["from"] - e, "stamps": [{"id": c["id"], "have": x["stamps"].get(c["id"], 0), "need": c["need"], "reward": c["reward"]} for c in p.get("stamps", [])],
                         "vouchers": [{k: v[k] for k in ("id", "what", "until", "kind", "off", "bp", "most", "basket", "how") if k in v} for v in s.vouchers.values() if v["member"] == i and not v["used"] and v["until"] >= day],
                         "word": p.get("word"), "terms": p.get("terms"), "none": p.get("none", []), "paused": h in s.paused, "start": p.get("start"), "log": list(reversed(x.get("log", []))), "reached": list(x.get("reached", [])),

@@ -11,13 +11,13 @@ export type RwKind = "thing" | "amount" | "percent";
 export interface RwTerms { kind?: RwKind; off?: number; bp?: number; most?: number; basket?: number; how?: string }
 export interface RwReward extends RwTerms { id: string; name: string; cost: number; about?: string; picture?: string; from?: string; to?: string; days?: number }
 export interface RwCard { id: string; need: number; least: number; reward: string }
-export interface RwProgramme { points?: { every: number; give: number; months?: number | null; stay?: boolean }; visit?: number; own?: Record<string, number>; none?: string[]; least?: number; hello?: { points?: number; reward?: string }; word?: string; terms?: string; start?: string; levels?: RwLevel[]; stamps?: RwCard[]; rewards?: RwReward[]; cashback_bp?: number; birthday_reward?: string; club?: { month?: number; year?: number } }
+export interface RwProgramme { points?: { every: number; give: number; months?: number | null; stay?: boolean }; visit?: number; own?: Record<string, number>; none?: string[]; least?: number; hello?: { points?: number; reward?: string }; word?: string; terms?: string; start?: string; /** The branches that take part; none named means all of them. */ places?: string[]; levels?: RwLevel[]; stamps?: RwCard[]; rewards?: RwReward[]; cashback_bp?: number; birthday_reward?: string; club?: { month?: number; year?: number } }
 export interface RwLot { id: string; day: string; base: number; left: number; until: string | null; source: string }
-export interface RwMember { id: string; person: string; name: string; since: string; lots: RwLot[]; debt: number; level: number; level_until: string | null; stamps: Record<string, number>; stamped: Record<string, number>; birthday: { md: string; set: string; on: boolean; given: string | null } | null; gave: Record<string, number>; family: string | null; club: { until: string; renews: boolean } | null; hello?: boolean; level_gifts?: Record<number, string>; log?: RwLine[]; reached?: RwReached[] }
+export interface RwMember { id: string; person: string; name: string; since: string; lots: RwLot[]; debt: number; level: number; level_until: string | null; stamps: Record<string, number>; stamped: Record<string, number>; birthday: { md: string; set: string; on: boolean; given: string | null } | null; gave: Record<string, number>; family: string | null; club: { until: string; renews: boolean } | null; hello?: boolean; level_gifts?: Record<number, string>; log?: RwLine[]; reached?: RwReached[]; /** A higher level given by hand until a day (ts/src/rewardrun.ts). */ hand?: { level: number; until: string; why: string; by: string }; /** Earns nothing here, and is told so. */ out?: { kind: string; day: string }; looks?: { by: string; day: string }[] }
 /** One line of what a member earned or used; a name only for a reward or a cause. */
 export interface RwLine { day: string; n: number; what: string; name: string }
 export interface RwReached { what: "level" | "challenge"; name: string; day: string; key: string; need: number }
-const RW_WHY_LOT: readonly string[] = ["hello", "gift", "offer", "challenge", "referral", "care", "card", ...RW.actions.kinds];
+const RW_WHY_LOT: readonly string[] = ["hello", "gift", "offer", "challenge", "referral", "care", "card", "old", ...RW.actions.kinds];
 export interface RwVoucher extends RwTerms { id: string; member: string; what: string; source: string; until: string; used: string | null; /** Given away by its first owner; the code belongs to whoever holds it, until somebody puts it into their account. */ passed?: boolean; code?: string }
 export interface RwRes { ok: boolean; why?: string; n?: number; id?: string }
 export interface RwGave { points: number; vouchers: string[]; store_credit: number }
@@ -30,6 +30,7 @@ export function rwAddMonths(day: string, n: number): string { const [y, m, d] = 
 export function rwProblem(p: RwProgramme): string | null {
   const pt = p.points; if (pt) { if (!rwWhole(pt.every) || !pt.every || !rwWhole(pt.give) || pt.give < (p.visit || Object.keys(p.own ?? {}).length ? 0 : 1) || pt.give > RW.points.most_per_step) return "points"; if (pt.months != null && !(RW.points.expire_months as readonly number[]).includes(pt.months)) return "expire"; if (pt.stay && pt.months == null) return "expire"; }
   const odd = rwEarnProblem(p); if (odd) return odd;
+  const pl = p.places ?? []; if (pl.length > RW.run.places_most || new Set(pl).size !== pl.length || pl.some((x) => !x)) return "places";
   const lv = p.levels ?? []; if (lv.length > RW.levels.most || lv.some((x) => !rwWhole(x.from) || !x.from || !x.name || !rwWhole(x.bonus_bp) || x.bonus_bp > RW.levels.most_bonus_bp) || lv.some((b, i) => i > 0 && (b.from <= lv[i - 1]!.from || b.bonus_bp < lv[i - 1]!.bonus_bp))) return "levels"; if (lv.some((x) => (x.perk ?? "").length > RW.levels.perk_most)) return "text";
   const st = p.stamps ?? [], [lo, hi] = RW.stamps.need; if (st.length > RW.stamps.most_cards || new Set(st.map((x) => x.id)).size !== st.length || st.some((x) => !rwWhole(x.need) || x.need < lo || x.need > hi || !rwWhole(x.least) || !x.reward)) return "stamps";
   const rw = p.rewards ?? []; if (rw.length > RW.rewards.most || new Set(rw.map((x) => x.id)).size !== rw.length || rw.some((x) => !rwWhole(x.cost) || !x.cost || !x.name)) return "rewards"; for (const x of rw) { const b = rwRewardProblem(x); if (b) return b; }
@@ -71,6 +72,10 @@ export class LiveRewards {
   constructor(readonly most: number | null = null, private readonly told: { level?: (m: RwMember, up: boolean) => void; credit?: (m: RwMember, amount: number) => void } = {}) {}
   pausedOn: string | null = null;
   /** Before its first day and in a pause a programme gives nothing. */
+  /** Whether this sale gives this member anything: the programme is open, nobody left them out, and the branch takes part. */
+  gives(m: RwMember, day: string, place?: string): boolean { return !this.closed(day) && !m.out && (!this.programme.places?.length || place === undefined || this.programme.places.includes(place)); }
+  /** The level that counts today: the one earned, or a higher one given by hand until its end. */
+  levelOf(m: RwMember, day: string): number { const h = m.hand; return h && day <= h.until ? Math.min(Math.max(m.level, h.level), (this.programme.levels ?? []).length - 1) : m.level; }
   closed(day: string): boolean { return this.pausedOn !== null || day < (this.programme.start ?? ""); }
   /** In a pause nothing runs out: whatever ends is put off by the longest pause at once; what was not needed goes when it is over. */
   pause(role: string, on: boolean, day: string): RwRes {
@@ -106,10 +111,10 @@ export class LiveRewards {
   takeIn(person: string, name: string, text: string, yes: boolean, day: string): RwRes { const v = this.byCode(text); if (!v || v.used || v.member !== "" || v.until < day) return rwNo("code"); const r = this.join(person, name, yes, day); if (!r.ok) return r; v.member = r.id!; delete v.code; return rwYes({ id: v.id }); }
 
   // ---- buying ------------------------------------------------------------------------------------------------------------------------
-  sale(sale: string, person: string, total: number, day: string, servedBy: string | null = null, x: { items?: Record<string, number>; parts?: Record<string, number> } = {}): RwGave | null {
+  sale(sale: string, person: string, total: number, day: string, servedBy: string | null = null, x: { items?: Record<string, number>; parts?: Record<string, number>; place?: string } = {}): RwGave | null {
     const was = this.sales.get(sale); if (was) return was.gave; const m = this.of(person); if (!m || !rwWhole(total)) return null; const p = this.programme; this.level(m, day);
-    if (this.closed(day)) { const none = { points: 0, vouchers: [], store_credit: 0 }; this.sales.set(sale, { member: m.id, day, total, base: 0, points: 0, back: 0, taken: 0, gave: none }); return none; }
-    const base = rwPoints(p, total, x.items, x.parts, ![...this.sales.values()].some((v) => v.member === m.id && v.day === day)), bp = m.level >= 0 ? p.levels![m.level]!.bonus_bp : 0, full: string[] = []; let n = base ? this.lot(m, base, Math.floor((base * bp) / RW_FULL), day, sale) : 0;
+    if (!this.gives(m, day, x.place)) { const none = { points: 0, vouchers: [], store_credit: 0 }; this.sales.set(sale, { member: m.id, day, total, base: 0, points: 0, back: 0, taken: 0, gave: none }); return none; }
+    const base = rwPoints(p, total, x.items, x.parts, ![...this.sales.values()].some((v) => v.member === m.id && v.day === day)), at = this.levelOf(m, day), bp = at >= 0 ? p.levels![at]!.bonus_bp : 0, full: string[] = []; let n = base ? this.lot(m, base, Math.floor((base * bp) / RW_FULL), day, sale) : 0;
     for (const c of p.stamps ?? []) {
       const k = `${c.id}|${day}`; if (total < c.least || (m.stamped[k] ?? 0) >= RW.stamps.most_a_day) continue; m.stamped[k] = (m.stamped[k] ?? 0) + 1; m.stamps[c.id] = (m.stamps[c.id] ?? 0) + 1;
       if (m.stamps[c.id] === c.need) { m.stamps[c.id] = 0; full.push(this.voucher(m, c.reward, "stamps", rwAddDays(day, RW.stamps.reward_days))); }

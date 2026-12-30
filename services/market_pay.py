@@ -109,8 +109,10 @@ class MarketPay:
         """What an order of these goods would give, said before paying: at least so many points, and whether the person is in the programme already."""
         R = s.p.rewards; h = R.home(m); p = R.programmes.get(h); day = W.add_days("1970-01-01", int(_now(now) // 86400))
         if not p or R.closed(h, day): return None
-        i = R.by.get((h, person)); x = R.members.get(i); lv = p.get("levels", []); base = W.base_points(p, goods, items, parts, not any(v["member"] == i and v["day"] == day for v in R.sales.values()))
-        return {"points": base + (W.bonus(base, lv[x["level"]]["bonus_bp"]) if x and x["level"] >= 0 else 0), "member": x is not None, "word": p.get("word")}
+        i = R.by.get((h, person)); x = R.members.get(i)
+        if x and x.get("out"): return None
+        lv = p.get("levels", []); base = W.base_points(p, goods, items, parts, not any(v["member"] == i and v["day"] == day for v in R.sales.values()))
+        return {"points": base + (W.bonus(base, lv[W.level_now(x, lv, day)]["bonus_bp"]) if x and W.level_now(x, lv, day) >= 0 else 0), "member": x is not None, "word": p.get("word")}
     def _points(s, o, t):
         R, m = s.p.rewards, o["merchant"]; h = R.home(m)
         if h not in R.programmes: return

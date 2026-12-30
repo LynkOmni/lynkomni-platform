@@ -41,17 +41,17 @@ class RewardOffers:
         had = next((x for x in s.sales if x["m"] == m and x["id"] == sale), None)
         if had: return had["gave"]
         t = _now(now); day, h = _day(t), s.w.home(m); x = s._member(person, m); first = not any(v["member"] == x["id"] for v in s.w.sales.values())
-        gave = dict(s.w.sale(m, sale, person, total, served_by=served_by, now=t, items=items, parts=parts)); base = s.w.sales[(m, sale)]["base"]
+        gave = dict(s.w.sale(m, sale, person, total, served_by=served_by, now=t, items=items, parts=parts, place=place)); base = s.w.sales[(m, sale)]["base"]
         row = {"m": m, "home": h, "id": sale, "member": x["id"], "day": day, "hour": _hour(t), "total": total, "items": dict(items or {}), "place": place or m, "back": 0, "offer": None, "extra": 0}
         mine = {k[1]: v for k, v in s.used.items() if k[0] == x["id"]}; pots = {k[1]: v for k, v in s.given.items() if k[0] == h}
-        row["parts"] = dict(parts or {}); best = None if s.w.closed(h, day) else O.best_offer(list(s.offers.get(h, {}).values()), row, x["id"], x["level"], base, mine, pots, first)
+        row["parts"] = dict(parts or {}); best = None if not s.w.gives(x, day, place) else O.best_offer(list(s.offers.get(h, {}).values()), row, x["id"], W.level_now(x, s.w.programmes[h].get("levels", []), day), base, mine, pots, first)
         if best:
             o, n = best; s.used[(x["id"], o["id"])] = mine.get(o["id"], 0) + 1; s.given[(h, o["id"])] = pots.get(o["id"], 0) + (n or 1); row["offer"], row["extra"] = o["id"], n
             if n: s._points(x, n, day, f"offer:{sale}"); gave["points"] += n
             else: gave["vouchers"] = [*gave["vouchers"], s.w._voucher(x, o["reward"], "offer", W.add_days(day, W.R["rewards"]["voucher_days"]))]
             gave["offer"] = o["name"]
         row["gave"] = gave; s.sales.append(row)
-        if not s.w.closed(h, day): s._challenges(x, day)
+        if s.w.gives(x, day, place): s._challenges(x, day)
         s._first_buy(x, row); return gave
 
     def refund(s, m, sale, amount, now=None):
@@ -180,7 +180,7 @@ class RewardOffers:
         x = s._member(person, m); q = s.stock.get((x["m"], reward))
         if q:
             if q["left"] is not None and q["left"] <= 0: raise ValueError("none_left")
-            if q["level"] is not None and x["level"] < q["level"]: raise PermissionError("level")
+            if q["level"] is not None and W.level_now(x, s.w.programmes[x["m"]].get("levels", []), _day(_now(now))) < q["level"]: raise PermissionError("level")
             if q["each"] is not None and q["had"].get(x["id"], 0) >= q["each"]: raise PermissionError("each")
         v = s.w.redeem(person, m, reward, now); s._used(x["m"], next(r["cost"] for r in s.w.programmes[x["m"]]["rewards"] if r["id"] == reward))
         if q: q["left"] = None if q["left"] is None else q["left"] - 1; q["had"][x["id"]] = q["had"].get(x["id"], 0) + 1

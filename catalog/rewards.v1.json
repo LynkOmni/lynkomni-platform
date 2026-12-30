@@ -189,6 +189,25 @@
   "friend_letters": "F-",
   "rule": "A poster or a link only opens the question; the person says yes in their own account. The shop's name stands after the # of the address, and so does a friend's code."
  },
+ "run": {
+  "rule": "Running the programme: every look at one member's page is written down and the member sees the days; a level by hand has a reason and an end and brings no present; somebody left out earns nothing here, is told so with the reason and keeps the points they have; two memberships are joined only when both say yes; points from an older programme wait until the old card is handed in at the till; figures about fewer than five members are never shown.",
+  "looks_most": 500,
+  "reason_most": 120,
+  "hand_days": 365,
+  "out": ["staff", "reseller", "other"],
+  "places_most": 100,
+  "old_most": 5000,
+  "old_points_most": 1000000,
+  "smallest_group": 5,
+  "months": 12,
+  "messages": ["birthday_reward", "friend_points_given", "points_expiring", "reward_level_changed", "reward_nearly"],
+  "ready": {
+   "quiet": {"kind": "times", "value": 2, "days": 30, "hours": [14, 16], "pot": 5000},
+   "holiday": {"kind": "extra", "value": 25, "days": 1, "pot": 5000},
+   "thing": {"kind": "times", "value": 3, "days": 14, "items": 1, "pot": 5000},
+   "group": {"kind": "times", "value": 2, "days": 14, "items": 2, "pot": 5000}
+  }
+ },
  "causes": {
   "most": 10,
   "rule": "A member may give points to a cause the shop chose. The shop says beforehand what a point is worth to the cause and pays it itself; LynkOmni holds nothing."
