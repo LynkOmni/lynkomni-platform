@@ -51,5 +51,5 @@ test("a logo's colour is read whole, made lighter for dark pages until it reads,
   assert.deepEqual(["corner shop today", "amani", "متجر الزاوية", "दुकान घर", ""].map(logoLetters), ["CS", "A", "م", "दुघ", ""]);
 });
 test("the search and the tools never send or keep anything", () => {
-  for (const f of ["sitefind", "barmake", "sitephoto", "logomaker", "shoppolicy"]) assert.doesNotMatch(readFileSync(new URL(`../../src/${f}.ts`, import.meta.url), "utf8"), /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|indexedDB|keepValue/, f);
+  for (const f of ["sitefind", "barmake", "sitephoto", "logomaker", "shoppolicy", "sitetools"]) assert.doesNotMatch(readFileSync(new URL(`../../src/${f}.ts`, import.meta.url), "utf8"), /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|indexedDB|keepValue/, f);
 });

@@ -1,7 +1,7 @@
 /** LynkLetter on the staff desk, the Email tab of staff.lynkomni.com/blog (catalog/letter.v1.json, engine ts/src/letterlive.ts): the readers in totals only,
  *  the letters, writing one from its own parts, a post or the week's posts, its checks, a preview in every language, the test, approval, the day it goes,
  *  and its results. Drawn inside ts/src/blogview.ts, with the same parts editor as a post. Words lb_lt_ live in web/blog. */
-import type { Desk } from "./blogview.js";
+import type { Desk } from "./blogdesk.js";
 import { blNewPart, blPartTyped } from "./blogedit.js";
 import { BL_TIERS, blMarks } from "./bloglive.js";
 import { BLOG } from "./blog.generated.js";

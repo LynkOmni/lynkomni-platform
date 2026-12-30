@@ -8,7 +8,7 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
-import { PAGE_RETRY, PageWait, TIMING, showPictures, skeletonHtml } from "../../../ts/src/placeholder.js";
+import { PAGE_RETRY, PageWait, TIMING, skeletonHtml } from "../../../ts/src/placeholder.js";
 import { nameById, watchNames } from "../../../ts/src/names.js";
 import { clearMySettings, freeSpace, keepValue, keptValue } from "../../../ts/src/storage.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
@@ -21,17 +21,14 @@ import { LANGUAGE_FOLDERS, SITE_ORIGIN, addressIn, deviceHere, docsFrameHtml, li
 import type { SiteReal, DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
 import type { DemoVote } from "../../../ts/src/votedemo.js";
 import { SiteFind } from "../../../ts/src/sitefind.js";
-import { LogoMaker } from "../../../ts/src/logomaker.js";
-import { policyDoc } from "../../../ts/src/shoppolicy.js";
-import type { PolicyIn } from "../../../ts/src/shoppolicy.js";
-import { SitePhoto } from "../../../ts/src/sitephoto.js";
+import type { SiteTools as SiteToolsT } from "../../../ts/src/sitetools.js";
 import { LiveBlog } from "../../../ts/src/bloglive.js";
 import type { InstallHost, installCardHtml as installCardT, installedHtml as installedT, switchCardHtml as switchCardT } from "../../../ts/src/noticeinstall.js";
 import { qrSvg } from "../../../ts/src/qr.js";
 import { LiteApp, PathWindow, deviceFacts, languageReady, lightMode, liteChoice, liteFiles } from "../../../ts/src/lite.js";
 import type { LiteChoice } from "../../../ts/src/lite.js";
 import { TemplateDesk, type TplKind } from "../../../ts/src/doctemplates.js";
-import { deliverOutput, type OutDoc, type OutputKind } from "../../../ts/src/outputs.js";
+import { deliverOutput, type OutputKind } from "../../../ts/src/outputs.js";
 import { SiteChat, siteChatButton, siteChatPanel } from "../../../ts/src/sitechat.js";
 import { chatToEnd, setChatPictures, type ChatLook } from "../../../ts/src/chatview.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
@@ -78,7 +75,8 @@ const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
  *  phone or computer, with no frame or panel, and follows that browser's light or dark setting. */
 const SITE_VIEW = document.documentElement.dataset["view"] === "site";
 /** Search: what is typed stays here; the list of what can be found is made in the reader's language when the search page first opens. */
-const FIND = { q: "", lang: "", at: null as SiteFind | null }, WRITE: Record<string, string> = {}, POLICY: { v: PolicyIn; tried: boolean; doc: OutDoc | null } = { v: {}, tried: false, doc: null }, LOGO = new LogoMaker(() => document.getElementById("screen") ?? document.body), logoOut = (): void => { const box = document.getElementById("wsLogoOut"); if (box) { box.innerHTML = LOGO.out(t); showPictures(box); } }, PHOTO = new SitePhoto(() => { if (S.path === "/tools/picture-resizer") redraw(); });
+const FIND = { q: "", lang: "", at: null as SiteFind | null }, WRITE: Record<string, string> = {}, TOOLS_LATE = ["/tools/barcode-maker", "/tools/picture-resizer", "/tools/logo-maker", "/tools/shop-policy-maker"];
+const TOOLS = madeLater(() => new (late<typeof SiteToolsT>("SiteTools"))(() => { if (S.path === "/tools/picture-resizer") redraw(); }, () => document.getElementById("screen") ?? document.body)), toolHere = (): boolean => lateReady() && TOOLS_LATE.includes(S.path);
 function found(): string {
   if (!FIND.at || FIND.lang !== S.lang) {
     const q = FIND.q; FIND.q = ""; const P = blogPage(); FIND.q = q;    // the blog's page looks at this one, so nothing is asked while it is made
@@ -128,7 +126,7 @@ const orbitNow = (L: SiteLook): SiteLook["orbit"] => { if (lateReady()) { const 
   return { small: `<span class="ob-small" data-due><span class="ob-mini" aria-hidden="true"></span><span class="ob-words" data-names="off"><small>LynkSaver</small><strong>${esc(t("sb_short_zero", { pct: new Intl.NumberFormat(L.locale, { style: "percent" }).format(.25) }))}</strong></span></span>`, panel: "", band: S.path === "/" ? `<div class="ob-large"><div class="ob-stage"></div><div class="ob-cap ob-wait"></div></div>` : "", ...(S.path === "/pricing" ? { mix: `<div class="ob-mixer">${skeletonHtml("table", t("loading"), 8)}</div>` } : {}), ...(orbitHere() ? { beside: `<div class="ob-besidebox"></div>` } : {}) }; };
 const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, card: S.path === "/download" ? installCard() : "", installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
-  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, ...(lateReady() ? { vote: PRACTICE.view } : {}), tool: TOOL, photo: () => PHOTO.html(t, C.locale()), logoTool: () => LOGO.html(t), policy: POLICY, write: WRITE, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
+  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, ...(lateReady() ? { vote: PRACTICE.view } : {}), tool: TOOL, tools: (id) => (lateReady() ? TOOLS.html(id, t, C.locale()) : ""), write: WRITE, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
 /** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
  *  reader's own choices on its pages. */
 const EN = (k: string): string => W.english(k);
@@ -175,7 +173,7 @@ function footer(): string {
 // LynkDoc is this page's later part: nobody waits for it, or downloads it, before opening one of its pages.
 const DOCS = madeLater(() => new (late<typeof DocsView>("DocsView"))()), docsAt = (p: string): string | null => (lateReady() ? late<typeof docAtT>("docAt")(p) : null);
 // So is the practice vote with its security code: two pages use it, and nobody else downloads it.
-const docsDue = (p: string): boolean => (p.startsWith("/developers/") || p === "/voting/demo" || p === "/voting/verify") && !lateReady(); let docsSince = 0;
+const docsDue = (p: string): boolean => (p.startsWith("/developers/") || p === "/voting/demo" || p === "/voting/verify" || TOOLS_LATE.includes(p)) && !lateReady(); let docsSince = 0;
 /** One of its pages opened before the part is here: a page published ahead stays as it is, otherwise its outline shows and the page follows by itself. */
 function docsWait(el: HTMLElement): string | null {
   if (!docsSince) { docsSince = Date.now(); whenLate(draw); }
@@ -259,6 +257,7 @@ function bar(): void {
   set("hBack", "ws_back", TRAIL.trail.canBack()); set("hFwd", "ws_forward", TRAIL.trail.canForward()); set("hReload", "ws_reload", true);
 }
 function act(a: string): void {
+  if (toolHere()) { const r = TOOLS.act(a, t, { lang: S.lang, dir: W.dir(), locale: C.locale() }); if (r === "draw") redraw(); if (r) return; }
   if (a === "nc:switch:lite" || a === "nc:switch:full") { NOTE.desk.notNow("install_card"); act(`site:lite:${a.endsWith("lite") ? "on" : "off"}`); return; }
   if (a.startsWith("nc:") && lateReady()) { NOTE.actInstall(a.split(":")[1] ?? ""); return; }                                     // the install card (NOTICE)
   const [k = "", v = "", x = ""] = a.split(":");
@@ -295,8 +294,6 @@ function act(a: string): void {
     if (x === "check") REAL.asked = REAL.text.trim(); else if (x === "what") REAL.what = a.split(":")[3] ?? "";
     else REAL.state = REAL.what && REAL.where.trim() ? "sent" : "bad";
   }
-  else if (v === "policy") { POLICY.tried = true; POLICY.doc = policyDoc(POLICY.v, t, { lang: S.lang, dir: W.dir(), num: (n) => new Intl.NumberFormat(C.locale()).format(n) }); }
-  else if (v === "policyout") { if (POLICY.doc) deliverOutput(POLICY.doc, x as OutputKind); return; }
   else if (v === "tool") { TOOL.asked = { ...TOOL.v }; }
   else if (v === "vote") {
     const redraw = (): void => { if (!S.path.startsWith("/voting/")) return; const at = $("#screen").scrollTop; draw(); $("#screen").scrollTop = at; };
@@ -364,8 +361,8 @@ function main(): void {
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") TRAIL.back(); else if (w === "forward") TRAIL.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
   });
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (IPAGE.input(k, el.value)) return; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k.startsWith("dx:") && el.tagName !== "SELECT") { if (DOCS.input(docsHost(), k.slice(3), el.value) === "found") $("#dxFound").innerHTML = DOCS.found(docsHost()); } else if (k === "site:ask") S.ask.q = el.value; else if (k === "chat") CB.draft = el.value; else if (k === "site:real:text") REAL.text = el.value; else if (k === "site:real:where") REAL.where = el.value; else if (k === "site:track") S.track.q = el.value; else if (k === "site:find") { FIND.q = el.value; const box = document.getElementById("wsFound"); if (box) box.innerHTML = found(); } else if (k.startsWith("site:logo:")) { LOGO.set(k.slice(10), el.value); logoOut(); } else if (k.startsWith("site:policy:")) POLICY.v = { ...POLICY.v, [k.slice(12)]: el.value }; else if (k.startsWith("site:write:")) { WRITE[k.slice(11)] = el.value.slice(0, 1500); const go = document.getElementById("wsWriteGo"); if (go) go.setAttribute("href", writeAddress(contactOf(DATA.site, "/enterprise"), t, WRITE, S.country === "XX" ? "" : C.pack().name)); } else if (el.dataset["photoWidth"] !== undefined) PHOTO.width = el.value; else if (k.startsWith("site:tpl:v:")) TPLS.v[k.slice(11)] = el.value; else if (k.startsWith("site:tpl:g:")) TPLS.grid(tplHere()).input(k.slice(11), el.value); else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
-  document.addEventListener("change", (e) => { const el = e.target as HTMLInputElement, f = el.files?.[0]; if (el.dataset?.["file"] === "fk:pic" && f) IPIC.file(f); else if (el.dataset?.["photo"] !== undefined) PHOTO.pick(f); else if (el.dataset?.["logo"] !== undefined) { LOGO.set(el.dataset["logo"], el.value); logoOut(); } else if (el.dataset?.["policy"] !== undefined) POLICY.v = { ...POLICY.v, payer: el.value }; else if (el.dataset?.["photoUse"] !== undefined) PHOTO.set(el.value); else if (el.dataset?.["photoWidth"] !== undefined) { PHOTO.width = el.value; PHOTO.make(); } });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (IPAGE.input(k, el.value) || (toolHere() && TOOLS.input(el, t))) return; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k.startsWith("dx:") && el.tagName !== "SELECT") { if (DOCS.input(docsHost(), k.slice(3), el.value) === "found") $("#dxFound").innerHTML = DOCS.found(docsHost()); } else if (k === "site:ask") S.ask.q = el.value; else if (k === "chat") CB.draft = el.value; else if (k === "site:real:text") REAL.text = el.value; else if (k === "site:real:where") REAL.where = el.value; else if (k === "site:track") S.track.q = el.value; else if (k === "site:find") { FIND.q = el.value; const box = document.getElementById("wsFound"); if (box) box.innerHTML = found(); } else if (k.startsWith("site:write:")) { WRITE[k.slice(11)] = el.value.slice(0, 1500); const go = document.getElementById("wsWriteGo"); if (go) go.setAttribute("href", writeAddress(contactOf(DATA.site, "/enterprise"), t, WRITE, S.country === "XX" ? "" : C.pack().name)); } else if (k.startsWith("site:tpl:v:")) TPLS.v[k.slice(11)] = el.value; else if (k.startsWith("site:tpl:g:")) TPLS.grid(tplHere()).input(k.slice(11), el.value); else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLInputElement, f = el.files?.[0]; if (el.dataset?.["file"] === "fk:pic" && f) IPIC.file(f); else if (el.dataset && toolHere()) TOOLS.change(el, t); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, w = el.dataset?.["set"]; if (w === "country") { S.country = el.value; keepSite(); panel(); redraw(); } else if (w === "languages") void speak(el.value).then((ok) => { if (ok) { keepSite(); panel(); } redraw(); document.getElementById("wsSetLang")?.closest("label")?.querySelector("button")?.focus(); }); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.tagName === "SELECT" && el.dataset?.["in"]?.startsWith("dx:") && DOCS.input(docsHost(), el.dataset["in"].slice(3), el.value) === "draw") { if (el.dataset["in"] === "dx:code") { CODE = el.value; keepSite(); } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["in"] ?? ""; if (k === "nl:lang") { act(`nl:lang:${el.value}`); return; } if (k === "fk:svc" || k === "fk:kindof" || k === "fk:st" || k === "fk:sort") { if (k === "fk:svc") FB.service = el.value; else if (k === "fk:st") FB.status = el.value; else if (k === "fk:kindof") FB.kind = el.value; else FB.sort = el.value as BoardFilters["sort"]; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });   // typing on the blog is kept without drawing again

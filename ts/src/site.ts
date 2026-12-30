@@ -21,7 +21,6 @@ import { canRun, type EmulatorRegister } from "./emulators.js";
 import { checkResult, type CheckResult } from "./checks.js";
 import { verifyText } from "./verify.js";
 import type { VoteView } from "./votedemo.js";
-import { BAR_MAX, barMake, barSvg } from "./barmake.js";
 import type { FindItem, Found } from "./sitefind.js";
 import { LOAN_MAX_MONTHS, LOAN_MAX_RATE_BP, loan, margin, plainDigits, readHundredths, type ToolId, CAM_LIMITS, cameraPlan, cameraTier, type CamField, BUTTON_WORDS_MAX, buttonCode, offerAddress } from "./freetools.js";
 import { USERNAME_RULE } from "./usernames.generated.js";
@@ -29,8 +28,6 @@ import { check, handleFieldHtml, HANDLE_LABEL } from "./usernames.js";
 import type { LiteChoice, LiteState } from "./lite.js";
 import { TPL, TPL_LONG, type TemplateDesk, type TplKind } from "./doctemplates.js";
 import { outputsHtml } from "./outputs.js";
-import type { OutDoc } from "./outputs.js";
-import { POLICY_FIELDS, policyMissing, type PolicyField, type PolicyIn } from "./shoppolicy.js";
 import { QR_MAX_BYTES, qrSvg } from "./qr.js";
 import { format, luhnOk } from "./idformat.js";
 import { noticeHtml } from "./errorbox.js";
@@ -101,7 +98,7 @@ export interface SiteLook {
   /** The LynkSaver orbit (ts/src/orbitsite.ts, a later part): small in the top bar, and the large one of the home page's band. */
   orbit?: { small: string; panel: string; band: string; mix?: string; beside?: string };
   /** Search, the picture resizer and Tell us what you need: what the person typed, on this page only. */
-  find?: { q: string; html: string }; photo?: () => string; logoTool?: () => string; policy?: { v: PolicyIn; tried: boolean; doc: OutDoc | null }; write?: Record<string, string>;
+  find?: { q: string; html: string }; tools?: (id: ToolId) => string; write?: Record<string, string>;
   set?: SiteSettings; tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null; copied?: string }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
@@ -810,20 +807,10 @@ export function toolsHtml(d: SiteData, L: SiteLook): string {
   return plainHero(L, [["/", t("ws_home")], ["/tools", t("ws_tl_nav")]], t("ws_tl_nav"), t("ws_tl_title"), t("ws_tl_lead"))
     + reveal(`<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:tools">${cards}</ul>`);
 }
-/** The shop policy maker: six boxes, then the policy on paper with print and files. */
-function policyHtml(L: SiteLook): string {
-  const t = L.t, P = L.policy ?? { v: {}, tried: false, doc: null }, bad = P.tried ? policyMissing(P.v) : [], eg: Record<PolicyField, string> = { shop: t("ws_tp_eg_shop"), days: "14", payer: "", money: "7", delivery: "3", reach: "hello@example.com" };
-  const label = (k: PolicyField): string => t(`ws_po_${k}`);
-  const box = (k: PolicyField): string => k === "payer" ? `<label class="field" for="wsPol_payer"><span>${esc(label(k))}</span><select id="wsPol_payer" data-policy="payer">${["shop", "customer"].map((x) => `<option value="${x}"${(P.v.payer ?? "shop") === x ? " selected" : ""}>${esc(t(`ws_po_payer_${x}`))}</option>`).join("")}</select></label>`
-    : `<label class="field" for="wsPol_${k}"><span>${esc(label(k))}</span><input type="text" id="wsPol_${k}" data-in="site:policy:${k}"${k === "shop" || k === "reach" ? ' dir="auto"' : ' inputmode="numeric" dir="ltr"'} value="${esc(P.v[k] ?? "")}" placeholder="${esc(eg[k])}" autocomplete="off"${bad.includes(k) ? ' aria-invalid="true"' : ""}></label>`;
-  const say = bad.map((k) => noticeHtml(t, { level: "error", field: `wsPol_${k}`, text: `${label(k)}: ${t("ws_tl_bad")}`, how: k === "shop" || k === "reach" ? t("fd_must_type") : t("ws_tl_range", { min: num(k === "days" ? 0 : 1, L.locale), max: num(365, L.locale) }) })).join("");
-  const paper = !P.doc ? "" : `<div class="ws-paper ws-policy" role="status"><h2>${esc(P.doc.title)}</h2>${P.doc.about.map((x) => `<p dir="auto">${esc(x)}</p>`).join("")}${P.doc.sections.map((s) => `<h3>${esc(s.heading)}</h3>${(s.lines ?? []).map((x) => `<p dir="auto">${esc(x)}</p>`).join("")}`).join("")}</div>${outputsHtml(t, esc, "site:policyout", "ws-ghost")}<p class="ws-pfnote">${esc(t("ws_po_law"))}</p>`;
-  return `<div class="ws-tlfields">${POLICY_FIELDS.map(box).join("")}</div>${say}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:policy">${esc(t("ws_po_make"))}</button></p>${paper}`;
-}
 function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; family: string }): string {
   const t = L.t, st: NonNullable<SiteLook["tool"]> = L.tool ?? { v: {}, asked: null }, a = st.asked, p = d.products.find((y) => y.family === x.family);
-  if (x.id === "photo" || x.id === "logo" || x.id === "policy") return plainHero(L, [["/", t("ws_home")], ["/tools", t("ws_tl_nav")], [x.path, t(`ws_tl_${x.id}_nav`)]], t("ws_tl_nav"), t(`ws_tl_${x.id}_nav`), t(`ws_tl_${x.id}_lead`))
-    + reveal(`<article class="ws-panel ws-vt ws-tool">${x.id === "photo" ? L.photo?.() ?? "" : x.id === "logo" ? L.logoTool?.() ?? "" : policyHtml(L)}<p class="ws-pfnote">${esc(t("ws_tl_private"))}</p></article>`) + reveal(moreList(L, `web:tool-${x.id}`, [...(d.tools ?? []).filter((y) => y.id !== x.id).map((y): [string, string] => [y.path, t(`ws_tl_${y.id}_nav`)]), ...(p ? [[p.page, p.name] as [string, string]] : [])]));
+  if (x.id === "photo" || x.id === "logo" || x.id === "policy" || x.id === "barcode") return plainHero(L, [["/", t("ws_home")], ["/tools", t("ws_tl_nav")], [x.path, t(`ws_tl_${x.id}_nav`)]], t("ws_tl_nav"), t(`ws_tl_${x.id}_nav`), t(`ws_tl_${x.id}_lead`))
+    + reveal(`<article class="ws-panel ws-vt ws-tool">${L.tools?.(x.id) ?? ""}<p class="ws-pfnote">${esc(t("ws_tl_private"))}</p></article>`) + reveal(moreList(L, `web:tool-${x.id}`, [...(d.tools ?? []).filter((y) => y.id !== x.id).map((y): [string, string] => [y.path, t(`ws_tl_${y.id}_nav`)]), ...(p ? [[p.page, p.name] as [string, string]] : [])]));
   const bad = new Map<string, string>(), money = (h: number): string => { try { return siteFmt(L.locale, { minimumFractionDigits: h % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(h / 100); } catch { return String(h / 100); } };
   const share = (bp: number): string => { try { return siteFmt(L.locale, { style: "percent", maximumFractionDigits: 2 }).format(bp / 10000); } catch { return `${bp / 100}%`; } };
   const field = (id: string, hint: string, number = true): string => `<label class="field" for="wsTool_${id}"><span>${esc(t(`ws_tl_${id}`))}</span><input type="text" id="wsTool_${id}"${number ? ' inputmode="decimal"' : ""} dir="${number ? "ltr" : "auto"}" data-in="site:tool:${id}" value="${esc(st.v[id] ?? "")}" placeholder="${esc(hint)}" autocomplete="off"${bad.has(id) ? ' aria-invalid="true"' : ""}></label>`;
@@ -835,11 +822,6 @@ function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; f
     if (a && !text) bad.set("text", t("ws_tl_text_empty")); else if (a && new TextEncoder().encode(text).length > QR_MAX_BYTES) bad.set("text", t("ws_tl_text_long"));
     else if (a) { const svg = qrSvg(text, t("ws_tl_alt"), esc), file = svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace('class="qr-bg"', 'fill="white"').replace("currentColor", "black"); out = `<div class="ws-tlqr" role="status">${svg}<a class="ws-ghost" download="qr-code.svg" href="data:image/svg+xml,${encodeURIComponent(file)}">${esc(t("ws_tl_save"))}</a></div>`; }
     fields = [["text", SITE_ORIGIN]];
-  } else if (x.id === "barcode") {
-    const b = a ? barMake(a["digits"] ?? "") : null;
-    if (a && (!b || b === "check")) bad.set("digits", t("ws_tl_digits_how", { max: num(BAR_MAX, L.locale) }));
-    else if (b && b !== "check") { const svg = barSvg(b, `${t("ws_tl_barcode_nav")}: ${b.text}`, esc); out = `<div class="ws-tlqr ws-tlbar" role="status">${svg}<a class="ws-ghost" download="barcode-${esc(b.text.replace(/[^A-Za-z0-9]+/g, "-"))}.svg" href="data:image/svg+xml,${encodeURIComponent(svg)}">${esc(t("ws_tl_photo_save"))}</a>${b.kind === "product" ? `<p>${esc(t("ws_tl_gs1"))}</p>` : ""}</div>`; }
-    fields = [["digits", "400638133393"]];
   } else if (x.id === "margin") {
     if (a) { const c = read("cost", 1e13), s = read("price", 1e13, 1), m = c !== null && s !== null ? margin(c, s) : null; if (m) out = lines([["ws_tl_profit", money(m.profit)], ["ws_tl_margin", share(m.margin_bp)], ...(m.markup_bp === null ? [] : [["ws_tl_markup", share(m.markup_bp)] as [string, string]])]); }
     fields = [["cost", "0"], ["price", "0"]];
@@ -875,7 +857,7 @@ function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; f
   }
   const problems = [...bad].map(([id, how]) => noticeHtml(t, { level: "error", field: `wsTool_${id}`, text: `${t(id === "handle" ? HANDLE_LABEL.business : `ws_tl_${id}`)}: ${t("ws_tl_bad")}`, how })).join("");
   return plainHero(L, [["/", t("ws_home")], ["/tools", t("ws_tl_nav")], [x.path, t(`ws_tl_${x.id}_nav`)]], t("ws_tl_nav"), t(`ws_tl_${x.id}_nav`), t(`ws_tl_${x.id}_lead`))
-    + reveal(`<article class="ws-panel ws-vt ws-tool"><div class="ws-tlfields">${x.id === "chat" ? handleFieldHtml({ id: "wsTool_handle", kind: "business", value: st.v["handle"] ?? "", label: t(HANDLE_LABEL.business), attrs: `data-in="site:tool:handle"${bad.has("handle") ? ' aria-invalid="true"' : ""}` }) : ""}${fields.map(([id, h]) => field(id, h, !["qr", "chat", "buy", "barcode"].includes(x.id))).join("")}</div>${problems}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:tool">${esc(t(x.id === "qr" || x.id === "barcode" ? "ws_tl_make" : x.id === "chat" || x.id === "buy" ? "ws_tl_button_make" : "ws_tl_calc"))}</button></p>${out}${x.id === "loan" ? `<p class="ws-solopen">${esc(t("ws_tl_note"))}</p>` : ""}${x.id === "buy" && !(d.open[L.country] ?? []).includes("payments") ? `<p class="ws-soon" role="note">${L.icon("ui-info")}<span>${esc(t("ws_tl_pay_online"))}: ${esc(t("ws_coming"))}</span></p>` : ""}${x.id === "camera" ? `<p class="ws-solopen">${esc(t("ws_tl_camera_note"))} ${esc(t("ws_tl_camera_real"))}</p><p class="ws-solopen">${esc(t("ws_tl_law"))}</p>` : ""}<p class="ws-solopen">${esc(t("ws_tl_private"))}</p></article>`)
+    + reveal(`<article class="ws-panel ws-vt ws-tool"><div class="ws-tlfields">${x.id === "chat" ? handleFieldHtml({ id: "wsTool_handle", kind: "business", value: st.v["handle"] ?? "", label: t(HANDLE_LABEL.business), attrs: `data-in="site:tool:handle"${bad.has("handle") ? ' aria-invalid="true"' : ""}` }) : ""}${fields.map(([id, h]) => field(id, h, !["qr", "chat", "buy"].includes(x.id))).join("")}</div>${problems}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:tool">${esc(t(x.id === "qr" ? "ws_tl_make" : x.id === "chat" || x.id === "buy" ? "ws_tl_button_make" : "ws_tl_calc"))}</button></p>${out}${x.id === "loan" ? `<p class="ws-solopen">${esc(t("ws_tl_note"))}</p>` : ""}${x.id === "buy" && !(d.open[L.country] ?? []).includes("payments") ? `<p class="ws-soon" role="note">${L.icon("ui-info")}<span>${esc(t("ws_tl_pay_online"))}: ${esc(t("ws_coming"))}</span></p>` : ""}${x.id === "camera" ? `<p class="ws-solopen">${esc(t("ws_tl_camera_note"))} ${esc(t("ws_tl_camera_real"))}</p><p class="ws-solopen">${esc(t("ws_tl_law"))}</p>` : ""}<p class="ws-solopen">${esc(t("ws_tl_private"))}</p></article>`)
     + reveal(moreList(L, `web:tool-${x.id}`, [...(d.tools ?? []).filter((y) => y.id !== x.id).map((y): [string, string] => [y.path, t(`ws_tl_${y.id}_nav`)]), ...(p ? [[p.page, p.name] as [string, string]] : []), ...(x.id === "camera" ? [["/hardware/works-with", t("ws_wo_nav")] as [string, string]] : [])]));
 }
 /** The free templates (110.9): the everyday documents of a business, filled in here and printed or saved (ts/src/doctemplates.ts). */

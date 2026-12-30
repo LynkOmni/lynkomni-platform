@@ -48,7 +48,7 @@ class BlogRegister(unittest.TestCase):
 
     def test_every_word_exists(self):
         used = set()
-        for f in ("blogview.ts",):
+        for f in ("blogview.ts", "blogdesk.ts"):
             used |= set(re.findall(r'["`](lb_[a-z0-9_]+)["`]', read("ts", "src", f)))
         used |= set(re.findall(r'["`](lb_[a-z0-9_]+)["`]', read("web", "emulators", "blog-desk", "app.ts")))
         self.assertEqual(sorted(used - set(WORDS)), [])
