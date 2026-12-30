@@ -201,7 +201,7 @@
  "vt_meet": "Vote in this meeting",
  "vt_meet_rule": "Your own link comes to the address on the voter list. If you have it already, open it.",
  "vt_meet_ask": "Send me my link",
- "vt_home": "Votes",
+ "vt_votes_all": "Votes",
  "vt_home_none": "No vote is shown here now.",
  "vt_rm_code": "Type the code from the helper",
  "vt_rm_bad": "This code does not work. Ask the helper for a new one.",
