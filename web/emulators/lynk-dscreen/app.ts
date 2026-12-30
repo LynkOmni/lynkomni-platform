@@ -39,7 +39,7 @@ import { spMinuteAt, spNew, spNow, spRestHtml, spTurn } from "../../../ts/src/sc
 import { MpScene } from "../../../ts/src/mapdraw.js";
 import type { MpRoadClass } from "../../../ts/src/mapdraw.js";
 import type { LocPlace } from "../../../ts/src/location.js";
-import { syScreenHtml } from "../../../ts/src/safetysayparts.js";
+import { sfyScreenHtml } from "../../../ts/src/safetysayparts.js";
 import { LiveMapWall, MapWallCanvas, mwPlaceHtml, mwPrivateHtml, mwUnitsHtml } from "../../../ts/src/mapwall.js";
 import type { MwLook, MwUnit } from "../../../ts/src/mapwall.js";
 import { MAP_WALL_SAMPLE } from "../../../ts/src/mapwallsample.generated.js";
@@ -223,7 +223,7 @@ function drawScreen(): void {
   if (S.board === "check") { checkWall(); return; }
   if (S.board === "map" || S.board === "vehicles") { wall(S.board); return; }
   if (S.board === "safety" || S.board === "safety-practice") {   // LynkSentry's message comes before everything else here until it ends
-    el.innerHTML = syScreenHtml({ id: "m1", t: 0, by: "", main: S.lang, words: { [S.lang]: { text: t("sy_text_eg"), answers: [] } }, places: [], practice: S.board !== "safety", screens: true, paid: false, asked: 0, took: { app: 0, email: 0, text: 0, call: 0 }, rounds: 1, last: 0, ended: null, counted: null }, { t, esc: (s) => esc(String(s)), lang: S.lang, when: clock(Date.now()) }); $("#till").innerHTML = ""; return;
+    el.innerHTML = sfyScreenHtml({ id: "m1", t: 0, by: "", main: S.lang, words: { [S.lang]: { text: t("sy_text_eg"), answers: [] } }, places: [], practice: S.board !== "safety", screens: true, paid: false, asked: 0, took: { app: 0, email: 0, text: 0, call: 0 }, rounds: 1, last: 0, ended: null, counted: null }, { t, esc: (s) => esc(String(s)), lang: S.lang, when: clock(Date.now()) }); $("#till").innerHTML = ""; return;
   }
   if (S.board) { arrivals(S.board); return; }
   if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }

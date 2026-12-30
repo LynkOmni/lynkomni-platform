@@ -36,7 +36,7 @@ import { tkAt, tkLast, tkReplay, tkWays } from "../../../ts/src/trackmap.js";
 import { LiveTeams } from "../../../ts/src/outteams.js";
 import type { OtCarry, OtMember, OtTeam } from "../../../ts/src/outteams.js";
 import { LiveSafetySay } from "../../../ts/src/safetysay.js";
-import { SafetySayPages, syWeekday } from "../../../ts/src/safetysayview.js";
+import { SafetySayPages, sfyWeekday } from "../../../ts/src/safetysayview.js";
 import type { SpCheck, SpLine, SpPlan, SpStep } from "../../../ts/src/sentryplans.js";
 import type { SnIncident, SnKind, SnOutcome, SnStep } from "../../../ts/src/sentrylive.js";
 import type { GdAlarmName } from "../../../ts/src/guardlive.js";
@@ -150,14 +150,14 @@ const choice = (id: string, key: string, label: string, list: readonly (readonly
 /** The languages the sample's people chose in their own account. */
 const SPEAKS: Record<string, string> = { p2: "sw", p5: "fr" };
 let Y = new LiveSafetySay(X, () => PLACES);
-const SY: Record<string, string> = {};
-const SAY = new SafetySayPages({ t, esc: (s) => esc(String(s)), f: SY, me: () => me(), name: (p) => NAME[p] ?? "", people: () => PEOPLE.filter((p) => p.role !== "driver").map((p) => [p.id, NAME[p.id] ?? ""] as const), zone: () => C.pack().tz, when: (s) => `${C.date(s * 1000)} ${C.clock(s * 1000)}`, day: (s) => C.date(s * 1000), lang: () => S.lang, langs: () => Object.keys(DATA.i18n).map((l) => [l, DATA.i18n[l]?.native ?? l] as const), notice: (at) => problem(at), problem: (at, text) => { S.at = at; S.msg = text; S.how = t("fd_type_again"); }, box: (...a) => box(...a), choice: (...a) => choice(...a) }, () => Y);
+const SAYF: Record<string, string> = {};
+const SAY = new SafetySayPages({ t, esc: (s) => esc(String(s)), f: SAYF, me: () => me(), name: (p) => NAME[p] ?? "", people: () => PEOPLE.filter((p) => p.role !== "driver").map((p) => [p.id, NAME[p.id] ?? ""] as const), zone: () => C.pack().tz, when: (s) => `${C.date(s * 1000)} ${C.clock(s * 1000)}`, day: (s) => C.date(s * 1000), lang: () => S.lang, langs: () => Object.keys(DATA.i18n).map((l) => [l, DATA.i18n[l]?.native ?? l] as const), notice: (at) => problem(at), problem: (at, text) => { S.at = at; S.msg = text; S.how = t("fd_type_again"); }, box: (...a) => box(...a), choice: (...a) => choice(...a) }, () => Y);
 SAY.shifts = () => { const n = now(); return [{ who: "o1", from: n + 6 * 3600, to: n + 14 * 3600 }, { who: "m1", from: n + 14 * 3600, to: n + 22 * 3600 }]; };
 /** Sample texts, one of them sent, a drill that is over and one that is running. */
 function seedSay(): void {
-  for (const k of Object.keys(SY)) delete SY[k];
+  for (const k of Object.keys(SAYF)) delete SAYF[k];
   const dead = new Set(["p4"]), got: { person: string; slip: string }[] = [];
-  Y = new LiveSafetySay(X, () => PLACES, (p) => SPEAKS[p] ?? S.lang, (g) => { if (g.way === "app" && dead.has(g.person)) return false; got.push(g); return true; }); Y.weekday = (s) => syWeekday(s, C.pack().tz);
+  Y = new LiveSafetySay(X, () => PLACES, (p) => SPEAKS[p] ?? S.lang, (g) => { if (g.way === "app" && dead.has(g.person)) return false; got.push(g); return true; }); Y.weekday = (s) => sfyWeekday(s, C.pack().tz);
   const words = { [S.lang]: { text: t("sy_text_eg"), answers: t("sy_answers_eg").split(/[,،、,]/).map((x) => x.trim()) } }, fire = Y.write("m1", { name: t("sy_name_eg"), kind: "fire", main: S.lang, words }).id!; Y.check("o1", fire); Y.write("m1", { name: t("sy_k_weather"), kind: "weather", main: S.lang, words });
   ago = 86_400 * 91; const d = Y.startDrill("m1", "Depot 1", 4, fire).id!; ago -= 260; Y.counted("m1", d, 4); Y.end("m1", Y.sent[0]!.id); Y.sent = []; Y.setEvery("m1", "Depot 1", 90);
   ago = 240; const m = Y.send("m1", fire, { places: ["Depot 1"], practice: false, screens: true, paid: false, at: null, every: [] }).id!; got.slice(-3).forEach((g, i) => { if (i < 2) Y.back(m, g.slip, i); }); ago = 0;
@@ -401,7 +401,7 @@ function panel(): void {
       if (k === "closed" || k === "review") S.open = old!;
       if (k === "steps_open") { S.open = theft!; S.at = "incNote"; S.msg = t("scr_pl_open"); S.how = t("scr_pl_open_how"); }
       if (k === "own_plan") { S.at = P.plans.find((p) => p.state === "draft")!.id; S.msg = t("scr_pl_own"); S.how = t("scr_pl_own_how"); }
-      if (k === "say_later") { SY["use"] = "own"; SY["when"] = "week"; }
+      if (k === "say_later") { SAYF["use"] = "own"; SAYF["when"] = "week"; }
       if (k === "teams_out") seedTeams();
       if (k === "team_alone") { S.teSecond = ""; S.tePlace = t("scr_te_eg"); more("teplan", "", "teplan", undefined); }
       if (k === "write_plan") more("newplan", "theft", "newplan:theft", undefined);
@@ -414,7 +414,7 @@ function main(): void {
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; const f = el.dataset["field"], v = plain(el.value).slice(0, 200);
-    if (f?.startsWith("sy:")) { SY[f.slice(3)] = plain(el.value).slice(0, 400); if (el.tagName === "SELECT") draw(); return; }
+    if (f?.startsWith("sy:")) { SAYF[f.slice(3)] = plain(el.value).slice(0, 400); if (el.tagName === "SELECT") draw(); return; }
     if (f === "note") S.typed = v; else if (f === "stepText" || f === "stepMin" || f === "well" || f === "better" || f === "action" || f === "stepWho" || f === "actWho" || f === "actDays" || f === "tePlace" || f === "teCarry" || f === "teFirst" || f === "teSecond" || f === "teEvery" || f === "teHours" || f === "teHow") S[f] = v; });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });

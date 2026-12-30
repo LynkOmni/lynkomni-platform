@@ -9,18 +9,18 @@ export interface SyHost {
   zone: () => string; when: (s: number) => string; day: (s: number) => string; lang: () => string; langs: () => readonly (readonly [string, string])[]; notice: (at: string) => string; problem: (at: string, text: string) => void;
   box: (id: string, key: string, label: string, hint: string, value: string, extra?: string) => string; choice: (id: string, key: string, label: string, list: readonly (readonly [string, string])[], value: string) => string;
 }
-const SY_WHY: Record<string, string> = { text_missing: "sy_why_text", text_long: "sy_why_text", answers: "sy_why_answers", answers_differ: "sy_why_differ", time: "sy_why_time", time_missing: "sy_why_time", wait: "sy_why_wait", often: "sy_why_often", own_work: "sy_why_own", name_missing: "sy_why_name", twice: "sy_why_twice", hours: "sy_why_hours", people: "sy_why_people", days: "sy_why_days", running: "sy_why_running", not_allowed: "sy_why_role" };
-const SY_KIND: Record<SyFor, string> = { fire: "sy_k_fire", weather: "sy_k_weather", closed: "sy_k_closed", theft: "sy_k_theft", drill: "sy_k_drill", other: "sy_k_other" };
-const SY_CLOCK = new Map<string, Intl.DateTimeFormat>();
+const SFY_WHY: Record<string, string> = { text_missing: "sy_why_text", text_long: "sy_why_text", answers: "sy_why_answers", answers_differ: "sy_why_differ", time: "sy_why_time", time_missing: "sy_why_time", wait: "sy_why_wait", often: "sy_why_often", own_work: "sy_why_own", name_missing: "sy_why_name", twice: "sy_why_twice", hours: "sy_why_hours", people: "sy_why_people", days: "sy_why_days", running: "sy_why_running", not_allowed: "sy_why_role" };
+const SFY_KIND: Record<SyFor, string> = { fire: "sy_k_fire", weather: "sy_k_weather", closed: "sy_k_closed", theft: "sy_k_theft", drill: "sy_k_drill", other: "sy_k_other" };
+const SFY_CLOCK = new Map<string, Intl.DateTimeFormat>();
 /** What the clock on the wall says there, as if it were UTC, in seconds. */
-const syWall = (t: number, zone: string): number => { let c = SY_CLOCK.get(zone); if (!c) SY_CLOCK.set(zone, c = new Intl.DateTimeFormat("en-US-u-nu-latn", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" })); const p = Object.fromEntries(c.formatToParts(new Date(t * 1000)).map((x) => [x.type, Number(x.value)])) as Record<string, number>; return Date.UTC(p["year"]!, p["month"]! - 1, p["day"]!, p["hour"]!, p["minute"]!) / 1000; };
+const sfyWall = (t: number, zone: string): number => { let c = SFY_CLOCK.get(zone); if (!c) SFY_CLOCK.set(zone, c = new Intl.DateTimeFormat("en-US-u-nu-latn", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" })); const p = Object.fromEntries(c.formatToParts(new Date(t * 1000)).map((x) => [x.type, Number(x.value)])) as Record<string, number>; return Date.UTC(p["year"]!, p["month"]! - 1, p["day"]!, p["hour"]!, p["minute"]!) / 1000; };
 /** The moment of a typed day and time on that place's clock; null when it is no real day or time. */
-export function syAt(day: string, time: string, zone: string): number | null {
+export function sfyAt(day: string, time: string, zone: string): number | null {
   const d = Date.parse(`${day.trim()}T00:00:00Z`), h = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(time.trim()); if (!h || Number.isNaN(d) || new Date(d).toISOString().slice(0, 10) !== day.trim()) return null;
-  const want = d / 1000 + Number(h[1]) * 3600 + Number(h[2]) * 60; let t = want; for (let i = 0; i < 3; i++) t = want - (syWall(t, zone) - t); return t;
+  const want = d / 1000 + Number(h[1]) * 3600 + Number(h[2]) * 60; let t = want; for (let i = 0; i < 3; i++) t = want - (sfyWall(t, zone) - t); return t;
 }
-export const syWeekday = (t: number, zone: string): number => new Date(syWall(Math.floor(t / 60) * 60, zone) * 1000).getUTCDay();
-const syList = (s: string): string[] => s.split(/[,،、,;؛]/).map((x) => x.trim()).filter(Boolean);
+export const sfyWeekday = (t: number, zone: string): number => new Date(sfyWall(Math.floor(t / 60) * 60, zone) * 1000).getUTCDay();
+const sfyList = (s: string): string[] => s.split(/[,،、,;؛]/).map((x) => x.trim()).filter(Boolean);
 
 export class SafetySayPages {
   /** The languages written so far for the text that is being prepared. */
@@ -52,9 +52,9 @@ export class SafetySayPages {
     return this.card(`syc-${m.id}`, w.text, `${m.practice ? `<span class="tag">${this.h.esc(this.t("sy_practice_tag"))}</span>` : ""}${this.line([m.places.join(", ") || this.t("sy_all", { n: m.asked }), this.h.when(m.t)].join(" · "))}${this.h.notice(m.id)}<div class="tiles">${tile(this.t("sy_reached"), c.reached)}${tile(this.t("sy_read"), c.read)}${w.answers.map((a, i) => tile(a, c.answers[i] ?? 0)).join("")}</div>${c.reached < c.asked ? this.line(this.t("sy_not_reached", { n: c.asked - c.reached }), "") : ""}${m.ended === null ? `<div class="acts">${this.btn(`again:${m.id}`, this.t("sy_again"))}${this.btn(`end:${m.id}`, this.t("sy_end"))}</div>` : ""}`);
   }
   private textsPart(Y: LiveSafetySay): string {
-    const one = (x: SyText): string => { const no = Y.unwritten(x.id); return `<div class="row"><div><strong dir="auto">${this.h.esc(x.name)}</strong><span class="sub" dir="auto">${this.h.esc(this.shown(x).text)}</span><span class="sub">${this.h.esc([this.t(SY_KIND[x.kind]), this.t("sy_in", { list: Object.keys(x.words).map((l) => this.langName(l)).join(", ") }), no.length ? this.t("sy_not_in", { list: no.map((l) => this.langName(l)).join(", ") }) : ""].filter(Boolean).join(" · "))}</span></div>${x.state === "draft" ? this.btn(`check:${x.id}`, this.t("sy_check")) : ""}</div>${this.h.notice(x.id)}`; };
+    const one = (x: SyText): string => { const no = Y.unwritten(x.id); return `<div class="row"><div><strong dir="auto">${this.h.esc(x.name)}</strong><span class="sub" dir="auto">${this.h.esc(this.shown(x).text)}</span><span class="sub">${this.h.esc([this.t(SFY_KIND[x.kind]), this.t("sy_in", { list: Object.keys(x.words).map((l) => this.langName(l)).join(", ") }), no.length ? this.t("sy_not_in", { list: no.map((l) => this.langName(l)).join(", ") }) : ""].filter(Boolean).join(" · "))}</span></div>${x.state === "draft" ? this.btn(`check:${x.id}`, this.t("sy_check")) : ""}</div>${this.h.notice(x.id)}`; };
     const list = Y.texts.filter((x) => x.state !== "replaced"), done = Object.keys(this.words), L = this.h.langs().map(([k, n]) => [k, n] as const);
-    return `${list.length ? this.card("syc-ready", this.t("sy_ready"), list.map(one).join("")) : ""}${this.card("syc-write", this.t("sy_new_text"), `${this.line(this.t("sy_must_check"))}${this.h.notice("write")}${this.box("syN", "name", "sy_name", this.t("sy_name_eg"))}${this.pick("syK", "kind", "sy_kind", GUARDING.say.for_kinds.map((k) => [k, this.t(SY_KIND[k])]))}${this.pick("syL", "lang", "sy_lang", [...L.filter(([k]) => k === this.h.lang()), ...L.filter(([k]) => k !== this.h.lang())])}${this.box("syX", "wtext", "sy_text", this.t("sy_text_eg"))}${this.box("syY", "wans", "sy_answers", this.t("sy_answers_eg"))}${done.length ? this.line(this.t("sy_in", { list: done.map((l) => this.langName(l)).join(", ") })) : ""}<div class="acts">${this.btn("keep", this.t("sy_add_lang"), "secondary", " data-saves")}${this.btn("save", this.t("sy_save"), "primary", " data-saves")}</div>`)}`;
+    return `${list.length ? this.card("syc-ready", this.t("sy_ready"), list.map(one).join("")) : ""}${this.card("syc-write", this.t("sy_new_text"), `${this.line(this.t("sy_must_check"))}${this.h.notice("write")}${this.box("syN", "name", "sy_name", this.t("sy_name_eg"))}${this.pick("syK", "kind", "sy_kind", GUARDING.say.for_kinds.map((k) => [k, this.t(SFY_KIND[k])]))}${this.pick("syL", "lang", "sy_lang", [...L.filter(([k]) => k === this.h.lang()), ...L.filter(([k]) => k !== this.h.lang())])}${this.box("syX", "wtext", "sy_text", this.t("sy_text_eg"))}${this.box("syY", "wans", "sy_answers", this.t("sy_answers_eg"))}${done.length ? this.line(this.t("sy_in", { list: done.map((l) => this.langName(l)).join(", ") })) : ""}<div class="acts">${this.btn("keep", this.t("sy_add_lang"), "secondary", " data-saves")}${this.btn("save", this.t("sy_save"), "primary", " data-saves")}</div>`)}`;
   }
 
   dutyPage(): string {
@@ -70,15 +70,15 @@ export class SafetySayPages {
   private drillCard(d: SyDrill): string { return this.card(`syc-${d.id}`, d.place, `<span class="tag">${this.h.esc(this.t("sy_practice_tag"))}</span>${this.h.notice(d.id)}<div class="tiles"><div class="tile"><strong>${d.out}</strong><span>${this.h.esc(this.t("sy_out_of", { b: d.expected }))}</span></div></div>${this.box("syO", "out", "sy_out", String(d.expected), ' inputmode="numeric"')}<div class="acts">${this.btn(`count:${d.id}`, this.t("sy_count"), "primary", " data-saves")}${this.btn(`stop:${d.id}`, this.t("sy_stop"))}</div>`); }
   private drillRow(d: SyDrill): string { const k = this.Y().took(d.id); return `<div class="row"><div><strong dir="auto">${this.h.esc(d.place)}</strong><span class="sub">${this.h.esc(this.h.day(d.started))}</span></div><div><strong>${this.h.esc(k ? this.span("sy_took", k.s) : this.t("sy_stopped"))}</strong>${k?.before ? `<span class="sub">${this.h.esc(this.span("sy_before", k.before))}</span>` : ""}</div></div>`; }
 
-  private said(r: SnRes, at: string, ...clear: string[]): boolean { if (r.ok) { for (const k of clear) this.f[k] = ""; return true; } this.h.problem(at, this.t(SY_WHY[r.why ?? ""] ?? "sy_why_role")); return false; }
-  private at(day = "", time = ""): number | null { return syAt(day, time, this.h.zone()); }
-  private keep(): SnRes { const f = this.f, l = f["lang"] || this.h.lang(), text = (f["wtext"] ?? "").trim(); if (!text) return { ok: false, why: "text_missing" }; this.main ||= l; this.words[l] = { text, answers: syList(f["wans"] ?? "") }; f["wtext"] = f["wans"] = ""; return { ok: true }; }
+  private said(r: SnRes, at: string, ...clear: string[]): boolean { if (r.ok) { for (const k of clear) this.f[k] = ""; return true; } this.h.problem(at, this.t(SFY_WHY[r.why ?? ""] ?? "sy_why_role")); return false; }
+  private at(day = "", time = ""): number | null { return sfyAt(day, time, this.h.zone()); }
+  private keep(): SnRes { const f = this.f, l = f["lang"] || this.h.lang(), text = (f["wtext"] ?? "").trim(); if (!text) return { ok: false, why: "text_missing" }; this.main ||= l; this.words[l] = { text, answers: sfyList(f["wans"] ?? "") }; f["wtext"] = f["wans"] = ""; return { ok: true }; }
   act(a: string): void {
     const [k = "", v = ""] = a.split(":"), f = this.f, Y = this.Y(), by = this.h.me(), int = (s = ""): number => (/^\d{1,6}$/.test(s.trim()) ? Number(s) : NaN);
     if (k === "flip") f[v] = f[v] === "1" ? "" : "1";
     else if (k === "send") {
       const when = f["when"] || "now", at = when === "now" ? null : this.at(f["day"], f["time"]), ready = Y.texts.find((x) => x.id === f["use"] && x.state === "checked"); if (when !== "now" && at === null) { this.said({ ok: false, why: "time" }, "say"); return; }
-      const use = ready ? ready.id : { main: this.h.lang(), words: { [this.h.lang()]: { text: (f["text"] ?? "").trim(), answers: syList(f["answers"] ?? "") } } };
+      const use = ready ? ready.id : { main: this.h.lang(), words: { [this.h.lang()]: { text: (f["text"] ?? "").trim(), answers: sfyList(f["answers"] ?? "") } } };
       this.said(Y.send(by, use, { places: this.to(), practice: when === "week" || f["practice"] === "1", screens: f["screens"] === "1", paid: f["paid"] === "1", at, every: when === "week" ? [Y.weekday(at!)] : [] }), "say", "text", "answers", "day", "time");
     }
     else if (k === "cancel") Y.cancel(by, v); else if (k === "again") this.said(Y.again(by, v), v); else if (k === "end") this.said(Y.end(by, v), v);

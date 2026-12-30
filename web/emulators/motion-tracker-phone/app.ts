@@ -10,7 +10,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { syPhoneHtml } from "../../../ts/src/safetysayparts.js";
+import { sfyPhoneHtml } from "../../../ts/src/safetysayparts.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
@@ -90,7 +90,7 @@ const DSH = panelShell({
 /** A message from LynkSentry (ts/src/safetysay.ts): read or answered by the person signed in; the business gets totals only. */
 function sayPart(): string {
   if (!S.say) return ""; const answers = t("sy_answers_eg").split(/[,،、,]/).map((x) => x.trim()), wait = S.said_n !== null || S.say_read;
-  return syPhoneHtml({ t, esc: (s) => esc(String(s)), shop: t("sample_shop"), words: { text: t("sy_text_eg"), answers: S.say === "read" ? [] : answers }, practice: S.say === "practice", said: S.said_n, read: S.say_read, waits: wait && !S.say_went, note: (level, text) => noticeHtml(t, { level, text }) });
+  return sfyPhoneHtml({ t, esc: (s) => esc(String(s)), shop: t("sample_shop"), words: { text: t("sy_text_eg"), answers: S.say === "read" ? [] : answers }, practice: S.say === "practice", said: S.said_n, read: S.say_read, waits: wait && !S.say_went, note: (level, text) => noticeHtml(t, { level, text }) });
 }
 /** "Are you safe?" (LynkSentry; services/safe_checks.py for_person and answer): asked of everyone in a place, answered by the person
  *  signed in, with or without sharing a position. The answer waits on the phone without internet and is never shown as sent before it is. */
