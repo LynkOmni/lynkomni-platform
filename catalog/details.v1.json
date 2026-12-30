@@ -5,6 +5,7 @@
  "rule": "What LynkBooking asks a customer before a booking, service by service: only what that booking needs, with the reason beside it, and what may come later says so. A document's number, its country and its last day are asked where a border or a vehicle needs them; the document itself is looked at only at the border or the desk, never here. No name, contact, birth date or document is ever in an event or in the booking's own record: they are the business's own copy, held as references.",
  "fields": ["name", "born", "nat", "doc", "licence", "plate", "arrive", "occasion", "what", "note"],
  "later": ["doc", "licence", "names", "arrive"],
+ "keep_days": {"papers": 2, "rest": 30, "rule": "After the last day of the booking the documents are deleted first, the names and the contact later. The person reads and changes their own; only the desks of the business booked with read them, and each look at a document is written down."},
  "group_from": 10,
  "names_most": 60,
  "licence_from": 5,

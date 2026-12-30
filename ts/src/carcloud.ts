@@ -1,6 +1,7 @@
 /** Rented vehicles on the live bookings (section 8; blueprint 64.12.12; services/rentals.py).
  *  CarDesk: a rental business's desks, on the page's own engine (ts/src/carlive.ts, ts/src/carcare.ts), also without internet (ts/src/actdesk.ts).
  *  CarRide: a customer's page. It keeps a copy of every business's branches, prices and taken days, never by whom. Holding, paying, cancelling and changing are only ever the cloud's answer. */
+import type { WkPeople } from "./whodesk.js";
 import type { BdPhoto } from "./bookphoto.js";
 import { ActDesk, adKey } from "./actdesk.js";
 import type { ActOnce, AdHost } from "./actdesk.js";
@@ -54,13 +55,14 @@ export class CarDesk extends ActDesk<CcTold> {
   readonly C: LiveCars; readonly W: CarCare; private D: DeskCars;
   constructor(people: { id: string; role: string }[], private door: DkCall, private host: AdHost) { super(door, host); this.D = new DeskCars(people, host.now, this.once); this.C = this.D; this.W = new DeskCare(this.D); this.begin(this.D); }
   who(by: string): void { this.D.by = by; }
+  /** Who each rental is for, as the customer wrote it. */ whos = new Map<string, WkPeople>();
   /** Rentals that are back and whose deposit is on the customer's card. */ onCard = new Set<string>();
   /** What is open on the bill comes out of the deposit; it counts once the partner said so. */
   async takeDeposit(rental: string): Promise<boolean> { try { const r = await this.door("deposit_take", { rental }); if (r.ok) this.onCard.delete(rental); else this.host.refused("deposit_take", r.why ?? ""); this.host.after(); return r.ok; } catch { this.host.refused("deposit_take", "offline"); return false; } }
   /** The business answers what somebody wrote with their stars. */
   async reply(rental: string, words: string): Promise<boolean> { try { const r = await this.door("review_reply", { rental, words }); if (r.ok) { const y = this.C.rentals.get(rental)?.review; if (y) y.reply = words; } else this.host.refused("review_reply", r.why ?? ""); this.host.after(); return r.ok; } catch { this.host.refused("review_reply", "offline"); return false; } }
   protected take(x: Record<string, unknown>): void {
-    this.onCard = new Set(x["on_card"] as string[] | undefined); const C = this.C, by = <T extends { id: string }>(l: unknown): Map<string, T> => new Map((l as T[]).map((y) => [y.id, y])); C.branches = by<CrBranch>(x["branches"]); C.rates = new Map(Object.entries(x["rates"] as Record<string, CrRate>)); C.rules = x["rules"] as CrRules; C.shop = (x["shop"] as CrShop | undefined) ?? null; C.ages = new Map(Object.entries(x["ages"] as object)) as LiveCars["ages"];
+    this.onCard = new Set(x["on_card"] as string[] | undefined); this.whos = new Map(Object.entries((x["whos"] ?? {}) as Record<string, WkPeople>)); const C = this.C, by = <T extends { id: string }>(l: unknown): Map<string, T> => new Map((l as T[]).map((y) => [y.id, y])); C.branches = by<CrBranch>(x["branches"]); C.rates = new Map(Object.entries(x["rates"] as Record<string, CrRate>)); C.rules = x["rules"] as CrRules; C.shop = (x["shop"] as CrShop | undefined) ?? null; C.ages = new Map(Object.entries(x["ages"] as object)) as LiveCars["ages"];
     C.cars = new Map((x["cars"] as CcCar[]).map((c) => [c.id, { ...c, fitted: new Map(Object.entries(c.fitted)) }])); C.rentals = by<CrRental>(x["rentals"]); C.plan = new Map(Object.entries(x["plan"] as Record<string, string>)); this.W.known(x["tolls"] as string[]);
   }
 }

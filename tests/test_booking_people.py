@@ -33,5 +33,12 @@ class Journey(TripBase):
         last = max(r["until"] for _, r in self.p.booking_people.rows.items()); self.p.booking_people.tick(last + 2 * D); self.assertEqual(call("max", self.m, "papers_of", booking=l["order"])["papers"], []); self.assertEqual(call("max", self.m, "people_of", booking=l["order"])["people"]["people"][0]["given"], "Mariah")
 
 
+class Rental(unittest.TestCase):
+    def test_the_desk_that_hands_out_a_car_knows_who_drives(self):
+        from tests.test_rentals_cloud import Base as Cars
+        c = Cars("setUp"); c.setUp(); self.addCleanup(c.doCleanups); o = c.booked("cu1", start=3 * D); need = {"svc": "car", "n": 1, "kids": 0, "border": False, "vehicle": True, "first": "2026-12-11", "until": "2026-12-14"}
+        self.assertTrue(c.p.rentals.call("cu1", "", "details_save", {"booking": o, "need": need, "set": {**SET, "people": [{**MARIA, "nat": ""}], "note": "A quiet car"}}, c.t)["ok"]); x = list(c.p.rentals.call("dee", c.m, "desk", {}, c.t)["whos"].values()); self.assertEqual([(w["people"][0]["given"], w["people"][0]["paper"], w["note"]) for w in x], [("Maria", "yes", "A quiet car")]); self.assertNotIn("1234567", json.dumps(x))
+
+
 if __name__ == "__main__":
     unittest.main()

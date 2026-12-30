@@ -16,7 +16,7 @@ from core.bookings import DAY, no
 from services.improvements import Table
 
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "details.v1.json"), encoding="utf-8") as _f: D = json.load(_f)
-PAPERS_S, KEPT_S, FAR_S = 2 * DAY, 30 * DAY, 400 * DAY
+PAPERS_S, KEPT_S, FAR_S = D["keep_days"]["papers"] * DAY, D["keep_days"]["rest"] * DAY, 400 * DAY
 OF_PERSON = {"given": 60, "family": 60, "y": 4, "m": 2, "d": 2, "nat": 2, "kind": 8}
 OF_PAPER = {"no": 24, "from": 2, "ey": 4, "em": 2, "ed": 2}
 OF_ALL = {"names": 6000, "land": 2, "tel": 20, "mail": 200, "plate": 15, "arrive": 10, "occasion": 20, "what": 200, "note": 500}
