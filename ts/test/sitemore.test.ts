@@ -6,6 +6,9 @@ import { readBar } from "../src/barread.js";
 import { staysHere } from "../src/outlink.js";
 import { writeAddress } from "../src/site.js";
 import { oneSlip, SiteFind } from "../src/sitefind.js";
+import { logoColour, logoLetters, logoOnDark } from "../src/logomaker.js";
+import { contrastX100 } from "../src/branding.js";
+import { policyDoc, policyMissing } from "../src/shoppolicy.js";
 import { photoPlan } from "../src/sitephoto.js";
 
 const pixels = (b: Bar): { data: Uint8Array; width: number; height: number } => { const k = 3, w = (b.bars.length + 22) * k, h = 60, data = new Uint8Array(w * h * 4).fill(255); for (let y = 0; y < h; y++) for (let i = 0; i < b.bars.length * k; i++) if (b.bars[Math.floor(i / k)] === "1") data.fill(0, (y * w + 11 * k + i) * 4, (y * w + 11 * k + i) * 4 + 3); return { data, width: w, height: h }; };
@@ -35,4 +38,14 @@ test("Tell us what you need becomes the person's own email, with only what they 
 test("a picture the page drew is saved and a letter to LynkOmni opens; nothing else slips past the leaving notice", () => {
   assert.equal(staysHere("data:image/svg+xml,%3Csvg", true), true); assert.equal(staysHere("mailto:enterprise@lynkomni.com?subject=x", false), true);
   for (const [h, s] of [["data:image/svg+xml,%3Csvg", false], ["data:text/html,<b>", true], ["mailto:x@example.org", false], ["mailto:x@lynkomni.com.example.org", false], ["javascript:alert(1)", true], ["https://example.org", true]] as const) assert.equal(staysHere(h, s), false, h);
+});
+test("the shop policy says what was chosen, whole days only, and a faulty item always counts", () => {
+  const t = (k: string, v?: Record<string, string | number>): string => k + (v ? `:${v["n"]}` : ""), o = { lang: "en", dir: "ltr" as const, num: String }; assert.deepEqual(policyMissing({}), ["shop", "days", "money", "delivery", "reach"]); assert.deepEqual(policyMissing({ shop: "A", days: "2.5", money: "0", delivery: "366", reach: "x" }), ["days", "money", "delivery"]);
+  const v = { shop: "Amani", days: "٠", money: "7", delivery: "3", reach: "078" }; assert.deepEqual(policyDoc(v, t, o)!.sections.map((s) => s.lines), [["ws_po_none", "ws_po_faulty", "ws_po_shop_pays", "ws_po_back:7"], ["ws_po_takes:3"], ["078"]]);
+  assert.deepEqual(policyDoc({ ...v, days: "14", payer: "customer" }, t, o)!.sections[0]!.lines!.slice(0, 3), ["ws_po_yes:14", "ws_po_faulty", "ws_po_customer_pays"]); assert.equal(policyDoc({ ...v, shop: " " }, t, o), null);
+});
+test("a logo's colour is read whole, made lighter for dark pages until it reads, and its letters come from the name in any script", () => {
+  assert.deepEqual(logoColour("#0F766E"), [15, 118, 110]); assert.deepEqual(logoColour("0f766e"), [15, 118, 110]); for (const x of ["", "teal", "#12345", "#1234567"]) assert.equal(logoColour(x), null);
+  for (const c of [[15, 118, 110], [0, 0, 0], [90, 0, 120]] as [number, number, number][]) assert.ok(contrastX100(logoOnDark(c), [18, 18, 22]) >= 450, String(c)); assert.deepEqual(logoOnDark([255, 255, 255]), [255, 255, 255]);
+  assert.deepEqual(["corner shop today", "amani", "متجر الزاوية", "दुकान घर", ""].map(logoLetters), ["CS", "A", "م", "दुघ", ""]);
 });

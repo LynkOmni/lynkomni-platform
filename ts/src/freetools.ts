@@ -1,7 +1,7 @@
 /** LynkOmni's free tools on the website (ADDRESS SYSTEM 110.9, LynkReach free_tools): the sums behind the margin and loan
  *  calculators. Everything is worked out on the visitor's device in whole numbers (minor units, basis points), never floats, and
  *  nothing typed is kept or sent. The QR code maker draws with ts/src/qr.ts. */
-export type ToolId = "barcode" | "photo" | "qr" | "margin" | "loan" | "camera" | "chat" | "buy";
+export type ToolId = "barcode" | "photo" | "logo" | "policy" | "qr" | "margin" | "loan" | "camera" | "chat" | "buy";
 /** Digits of any script as 0 to 9: every script's ten digits stand next to each other in Unicode, starting with its zero. */
 export function plainDigits(text: string): string {
   return text.replace(/\p{Nd}/gu, (c) => { const cp = c.codePointAt(0)!; let n = 0; while (n < 60 && /\p{Nd}/u.test(String.fromCodePoint(cp - n - 1))) n++; return String(n % 10); });

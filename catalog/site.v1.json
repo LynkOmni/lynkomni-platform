@@ -80,6 +80,8 @@
   "/hardware/order",
   "/tools/loan-calculator",
   "/tools/barcode-maker",
+  "/tools/logo-maker",
+  "/tools/shop-policy-maker",
   "/tools/margin-calculator",
   "/tools/picture-resizer",
   "/tools/qr-code-maker",
@@ -515,6 +517,11 @@
     "family": "lynkacc"
    },
    {
+    "id": "logo",
+    "path": "/tools/logo-maker",
+    "family": "lynkpos"
+   },
+   {
     "id": "margin",
     "path": "/tools/margin-calculator",
     "family": "lynkstock"
@@ -527,6 +534,11 @@
    {
     "id": "qr",
     "path": "/tools/qr-code-maker",
+    "family": "lynkpos"
+   },
+   {
+    "id": "policy",
+    "path": "/tools/shop-policy-maker",
     "family": "lynkpos"
    }
   ]

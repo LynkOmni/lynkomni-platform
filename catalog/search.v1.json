@@ -1816,6 +1816,34 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/tools/logo-maker",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-logo-maker",
+   "description_key": "seo_desc_www-tools-logo-maker",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/logo-maker"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/shop-policy-maker",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-shop-policy-maker",
+   "description_key": "seo_desc_www-tools-shop-policy-maker",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/shop-policy-maker"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://lynkomni.com/tools/qr-code-maker",
    "kind": "page",
    "title_key": "seo_title_www-tools-qr-code-maker",
