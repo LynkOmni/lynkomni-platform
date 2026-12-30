@@ -712,12 +712,14 @@ def edits(chat, text, part=""):
     return True
 
 
-def pictured(chat, name):
-    """The question just asked is about a picture. The chat keeps the picture's name and never the picture."""
+def pictured(chat, name, film=0):
+    """The question just asked is about a picture, or a sheet with so many moments of a film. The chat keeps the picture's name and never the picture."""
     name = re.sub(r"\s+", " ", name).strip()[:CHAT["picture"]["name_chars"]]
     if not name or not writing(chat) or len(chat["turns"]) < 2:
         return False
     chat["turns"][-2]["picture"] = name
+    if film:
+        chat["turns"][-2]["film"] = film
     return True
 
 
@@ -894,7 +896,7 @@ def prompt(chat, lang_name, records=(), room=None, trade=""):
         note += "\n\n" + CHAT["doubts"][chat["turns"][-1]["doubt"]] if chat["turns"][-1].get("doubt") else ""
         last["content"] = f"Passages:\n{held}\n\nQuestion:\n{last['content']}{note}"
     if writing(chat) and len(chat["turns"]) > 1 and chat["turns"][-2].get("picture"):
-        next(m for m in reversed(messages) if m["role"] == "user")["content"] += "\n\n" + CHAT["picture"]["note"]
+        next(m for m in reversed(messages) if m["role"] == "user")["content"] += "\n\n" + CHAT["picture"]["note"] + (" " + CHAT["picture"]["film"]["note"].replace("{n}", str(chat["turns"][-2]["film"])) if chat["turns"][-2].get("film") else "")
     if chat["turns"] and chat["turns"][-1].get("lead") and writing(chat):
         messages.append({"role": "user", "content": CHAT["go_on"]["note"]})
     return {"system": system, "messages": messages}
