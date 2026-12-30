@@ -234,7 +234,7 @@ class QueryCloud:
     """Websites, whose turn it is, and what waits. visit: how a page is fetched (tests hand in their own)."""
 
     def __init__(s, platform, visit=fetch):
-        s.p, s.db, s.visit, s.maybe = platform, platform.c.store.db, visit, {}; s.own_host = None          # own_host(owner): the business's own web address, once its pages answer there (M sets it with the route)
+        s.p, s.db, s.visit, s.maybe, s.far = platform, platform.c.store.db, visit, {}, {}; s.own_host = None          # own_host(owner): the business's own web address, once its pages answer there (M sets it with the route)
         s.peek = look if visit is fetch else visit; s.wire = door if visit is fetch else None
         s.db.executescript("""
         create table if not exists qy_site(owner text, site text, front text, client text, proven integer, google_ref text, ill text, primary key(owner, site));
@@ -252,6 +252,7 @@ class QueryCloud:
         create table if not exists qy_land(owner text, site text, day text, kind text, value text, n integer, primary key(owner, site, day, kind, value));
         create table if not exists qy_done(owner text, site text, day text, page text, kind text, n integer, primary key(owner, site, day, page, kind));
         create table if not exists qy_find(owner text, site text, day text, word text, found integer, n integer, primary key(owner, site, day, word, found));
+        create table if not exists qy_elsewhere(owner text, site text, host text, day text, n integer, primary key(owner, site, host, day)) without rowid;
         create table if not exists qy_minute(site_key text primary key, minute integer, n integer);
         create table if not exists qy_key(site_key text primary key, owner text, site text, on_since integer);
         create table if not exists qy_list(owner text, address text, site text, title text, heads text, words text, read_at integer, primary key(owner, address));
@@ -508,11 +509,30 @@ class QueryCloud:
         s.db.execute("delete from qy_key where owner=? and site=?", (owner, site))
         if commit: s.db.commit()
 
-    def _from(s, key, origin, agent, now):
+    def _at_another(s, owner, site, host, now):
+        """The own counter runs at an address that is not the business's: a copy, a translation or a test. Only the address and a number are kept."""
+        E = REG["elsewhere"]
+        if not re.fullmatch(r"(?=.{4,100}$)[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z][a-z0-9-]*", host) or any(host == x or host.endswith("." + x) for x in [*E["leave"], "localhost", "local", "test", "invalid", "internal", *(x for x, in s.db.execute("select site from qy_site where owner=?", (owner,)))]): return
+        day = time.strftime("%Y-%m-%d", time.gmtime(now)); have = s.db.execute("select 1 from qy_elsewhere where owner=? and site=? and host=? limit 1", (owner, site, host)).fetchone()
+        if have or s.db.execute("select count(distinct host) from qy_elsewhere where owner=? and site=?", (owner, site)).fetchone()[0] < E["hosts"]: s.db.execute("insert into qy_elsewhere values(?,?,?,?,1) on conflict do update set n=n+1", (owner, site, host, day))
+
+    def elsewhere(s, owner, site, since):
+        """[address, first day, times in the last days], the busiest first; None when there is none."""
+        E = REG["elsewhere"]; mine = {x for x, in s.db.execute("select site from qy_site where owner=?", (owner,))}
+        l = [[h, d, n] for h, d, n in s.db.execute("select host, min(day), sum(case when day>=? then n else 0 end) k from qy_elsewhere where owner=? and site=? group by host having k>=? order by k desc, host", (since, owner, site, E["least"])) if h not in mine]
+        return {"all": len(l), "rows": l[:E["shown"]]} if l else None
+
+    def _from(s, key, origin, agent, now, tell=False):
         """Whose website this came from; None when it is not that website, a robot, or far too many at once."""
         r = s.db.execute("select owner, site from qy_key where site_key=?", (key,)).fetchone()
         host = (urllib.parse.urlsplit(origin or "").hostname or "").removeprefix("www.")
-        if not r or host != r[1] or re.search(r"bot|crawl|spider|headless|preview", agent or "", re.I): return None
+        if not r or re.search(r"bot|crawl|spider|headless|preview", agent or "", re.I): return None
+        if host != r[1]:
+            if tell and host:
+                was = s.far.get(key, (0, 0)); s.far[key] = (now // 60, was[1] + 1 if was[0] == now // 60 else 1)      # a stranger's flood is not written down
+                if len(s.far) > 10000: s.far.clear()
+                elif s.far[key][1] <= COUNTER["a_minute"]: s._at_another(*r, host, now)
+            return None
         s.db.execute("insert into qy_minute values(?,?,1) on conflict(site_key) do update set n=case when minute=excluded.minute then n+1 else 1 end, minute=excluded.minute", (key, now // 60))
         n = s.db.execute("select n from qy_minute where site_key=?", (key,)).fetchone()[0]
         return r if n <= COUNTER["a_minute"] else None
@@ -520,7 +540,7 @@ class QueryCloud:
     def count(s, key, origin, agent, body, now=None):
         """One visit, as a total. Only the listed parts are read; nothing about the visitor, their address or their device's name is kept. The answer is always the same, so nobody learns anything from it."""
         t = _now(now)
-        who = s._from(key, origin, agent, t)
+        who = s._from(key, origin, agent, t, True)
         b = _small(body)
         if who and b and set(b) <= {"page", "kind_of_source", "kind_of_device", "first", "before", "name", "zone", "language"} and b.get("kind_of_source") in COUNTER["sources"] and b.get("kind_of_device") in COUNTER["devices"] and isinstance(b.get("first"), bool) and isinstance(b.get("page"), str) and b["page"].startswith("/"):
             owner, site = who
@@ -642,6 +662,7 @@ class QueryCloud:
         if not s.once("", "", "tidy", today, t): return                                    # once a day, whichever business comes first
         for x in (s, s.site, s.logs, s.door, s.rest, s.show, s.share): x.tidy(now)
         old, K = t - COUNTER["keep_months"] * 31 * DAY, REG["keeping"]; day = time.strftime("%Y-%m-%d", time.gmtime(old))
+        s.db.execute("delete from qy_elsewhere where day<?", (time.strftime("%Y-%m-%d", time.gmtime(t - REG["elsewhere"]["days"] * DAY)),))
         for x in ("qy_place", "qy_shown", "qy_gday", "qy_answer", "qy_moved", "qy_own", "qy_wordday"): s.db.execute(f"delete from {x} where day<?", (day,))
         for x, at in (("qy_log", "at"), ("qy_text", "at"), ("qy_run", "ended"), ("qy_once", "at"), ("qy_robots", "read_at")): s.db.execute(f"delete from {x} where {at}<?", (old,))
         for x in ("qy_used", "qy_reported", "qy_band"): s.db.execute(f"delete from {x} where month<?", (day[:7],))

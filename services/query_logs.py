@@ -174,6 +174,13 @@ class QueryLogs:
         s.db.execute("insert into qy_log_seen values(?,?,?,?)", (*r, mark, t)); s.db.execute("delete from qy_log_seen where at<?", (t - (L["days_back"] + 1) * Q.DAY,)); s.db.commit()
         return {"lines": lines, "robots": sum(sums.values())}
 
+    def parts(s, owner, site, since):
+        """The parts of the website search robots read most: [part, visits, of these to gone or moved pages, own pages there]."""
+        L, own = Q.REG["logs"]["search"], {}
+        for p, in s.db.execute("select path from qy_web where owner=? and site=?", (owner, site)): k = "/" + p.split("/")[1][:100] if p.count("/") else "/"; own[k] = own.get(k, 0) + 1
+        l = s.db.execute(f"select part, sum(n), sum(wasted*n) from qy_robot_day where owner=? and site=? and day>=? and kind<>'fake' and robot in ({','.join('?' * len(L))}) group by part order by sum(n) desc, part", (owner, site, since, *L)).fetchall()
+        return {"all": len(l), "rows": [[p, n, w, own.get(p, 0)] for p, n, w in l[:Q.REG["robot_parts"]["shown"]]]} if l else None
+
     def pages(s, owner, site, since):
         """Paths of own pages search robots read in the four weeks from `since` on; None when the log does not reach back that far."""
         week = _week(dt.date.fromisoformat(since)); first = s.db.execute("select min(day) from qy_robot_day where owner=? and site=?", (owner, site)).fetchone()[0]

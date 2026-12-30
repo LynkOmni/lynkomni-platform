@@ -103,7 +103,7 @@ def alike_built(shapes):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_build", "qy_tongue", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy", "qy_weight", "qy_soon", "qy_phrase", "qy_counts", "qy_frame", "qy_daily")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_build", "qy_tongue", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy", "qy_weight", "qy_soon", "qy_phrase", "qy_counts", "qy_frame", "qy_daily", "qy_ms")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -126,6 +126,7 @@ class QueryCheck:
         create table if not exists qy_file(id integer primary key, owner text, site text, kind text, address text, status integer, bytes integer, seen_at integer, silent integer default 0, n integer default 0, pages text, loose integer, of_bytes integer, unique(owner, site, kind, address));
         create table if not exists qy_copy(owner text, site text, address text, day text, body blob, primary key(owner, site, address)) without rowid;
         create table if not exists qy_uses(owner text, site text, address text, html integer, files text, links text, total integer, primary key(owner, site, address)) without rowid;
+        create table if not exists qy_ms(owner text, site text, address text, ms integer, primary key(owner, site, address)) without rowid;
         create table if not exists qy_build(owner text, site text, address text, path text, grp integer, primary key(owner, site, address)) without rowid;
         create table if not exists qy_tongue(owner text, site text, address text, lang text, target text, primary key(owner, site, address, lang)) without rowid;
         create table if not exists qy_twin(owner text, site text, address text, path text, own integer, primary key(owner, site, address)) without rowid;
@@ -312,6 +313,7 @@ class QueryCheck:
         if got and got[0]: s._own(x, got[0].pop("kept", None), facts, t)
         page = got[0] if got else None
         if page: k = s.db.execute("select site_key from qy_key where owner=? and site=?", (x["owner"], x["site"])).fetchone(); page["counted"] = None if not k else k[0] in read["html"] or k[0] in (seen or "")
+        if a["status"] == 200 and not a["hops"] and type(a["ms"]) in (int, float): s.db.execute("insert or replace into qy_ms values(?,?,?,?)", (x["owner"], x["site"], x["address"], int(a["ms"])))
         later = page.pop("later", []) if page else []
         s.db.execute("delete from qy_rulehit where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"])); own = page.pop("rules", None) if page else None
         before = dict(s.db.execute("select rule, value from qy_taken where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"])))
@@ -478,8 +480,16 @@ class QueryCheck:
         files.update(looser={"all": len(free_), "rows": [[a, -(-x // 1000), -(-b // 1000), n] for a, x, b, n in free_[:L["shown"]]]}, phrases=[list(x) for x in said_], differ=s.differ(owner, site, came))
         P = Q.REG["power"]; heavy = one("select u.address, u.total, coalesce(v.n,0) from qy_uses u left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=(select path from qy_web w where w.owner=u.owner and w.site=u.site and w.address=u.address) where u.owner=? and u.site=? and u.total is not null order by u.total*(1+coalesce(v.n,0)) desc, u.address", owner, site, since, owner, site)
         files["power"] = {"all": len(heavy), "rows": [[urllib.parse.urlsplit(a).path or "/", -(-b // 1000), n] for a, b, n in heavy[:P["shown"]]]}
-        return {**s.q.alike.report(owner, site), **files, "builds": s.builds(owner, site, came), "tongues": s.tongues(owner, site, came), "risk": risk, "way": way, "cookies": jar, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
+        return {**s.q.alike.report(owner, site), **files, "answers": s.answers(owner, site), "robot_parts": s.q.logs.parts(owner, site, since), "elsewhere": s.q.elsewhere(owner, site, since), "builds": s.builds(owner, site, came), "tongues": s.tongues(owner, site, came), "risk": risk, "way": way, "cookies": jar, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
                 "far_n": one("select count(*) from qy_web where owner=? and site=? and taps>=?", owner, site, W["far_from"])[0][0], "alone_n": one("select count(*) from qy_web where owner=? and site=? and links=0 and taps is null", owner, site)[0][0]}
+
+    def answers(s, owner, site):
+        """How many pages answer within each range of milliseconds (catalog answer_times), and the slowest ones."""
+        A = Q.REG["answer_times"]; l = s.db.execute("select w.path, m.ms from qy_ms m join qy_web w on w.owner=m.owner and w.site=m.site and w.address=m.address where m.owner=? and m.site=? order by m.ms desc, w.path", (owner, site)).fetchall()
+        if not l: return None
+        at = [0] * (len(A["steps"]) + 1)
+        for _, ms in l: at[sum(ms > x for x in A["steps"])] += 1
+        return {"all": len(l), "ranges": at, "slow": [list(r) for r in l[:A["shown"]] if r[1] > A["steps"][0]]}
 
     def builds(s, owner, site, came):
         """Groups of pages that are built alike, those with most visits first, and the faults that stand on nearly all pages of a group."""
@@ -675,7 +685,7 @@ class QueryCheck:
         s.db.execute("delete from qy_twin where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_twin values(?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", i) for i, l in enumerate(res["twins"]) for a in l])
         s.db.execute("delete from qy_build where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_build values(?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", g) for a, g in alike_built(shapes)])
         s.db.execute("delete from qy_tongue where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_tongue values(?,?,?,?,?)", tongues)
-        for y in ("qy_rulehit", "qy_taken"): s.db.execute(f"delete from {y} where owner=? and site=? and address not in (select address from qy_web where owner=? and site=?)", (owner, site, owner, site))
+        for y in ("qy_rulehit", "qy_taken", "qy_ms"): s.db.execute(f"delete from {y} where owner=? and site=? and address not in (select address from qy_web where owner=? and site=?)", (owner, site, owner, site))
         s.db.execute("update qy_rule set seen=1 where owner=? and site=? and at<=(select began from qy_run where id=?)", (owner, site, run))
         s._frames(owner, site, facts, t); s._slips(owner, site); s._phrases(owner, site); s._count(owner, site, t); s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
         if not s.scope(owner, site)["only"] and s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone

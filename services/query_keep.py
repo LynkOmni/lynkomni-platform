@@ -20,11 +20,11 @@ WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
 LAND = r"([A-Z]{2}(:[^\W_][^:\n@<>]{0,39})?)?"                  # a country, or a city or region in it: "RW:Kigali"
-KINDS = {"refollow": "research", "home": "read", "scope": "approve", "rule": "research", "rule_out": "research", "bunch": "research", "bunch_out": "research", "view": "research", "view_out": "research", "view_tell": "research", "view_seen": "research", "aim": "research", "site_rest": "connect", "soon": "approve", "half": "draft", "matter": "research", "daily": "draft", "watching": "research", "askwho": "research", "tagrule": "research", "carry": "research", "wish": "research", "wish_out": "research", "lookat": "research", "board": "research", "board_out": "research", "apart": "research", "aside": "approve", "cut": "connect", "looked": "research", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "show_out": "approve", "pass_out": "research", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "advertiser": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "stall": "research", "stall_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "writing": "research", "writing_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
+KINDS = {"cap": "approve", "refollow": "research", "home": "read", "scope": "approve", "rule": "research", "rule_out": "research", "bunch": "research", "bunch_out": "research", "view": "research", "view_out": "research", "view_tell": "research", "view_seen": "research", "aim": "research", "site_rest": "connect", "soon": "approve", "half": "draft", "matter": "research", "daily": "draft", "watching": "research", "askwho": "research", "tagrule": "research", "carry": "research", "wish": "research", "wish_out": "research", "lookat": "research", "board": "research", "board_out": "research", "apart": "research", "aside": "approve", "cut": "connect", "looked": "research", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "show_out": "approve", "pass_out": "research", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "advertiser": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "stall": "research", "stall_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "writing": "research", "writing_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
 
 # One thing that two people may change while one of them is offline: the later change stays, whatever arrives last. Each kind names what makes
 # it one thing; taking away and adding are changes of the same thing. Facts, goals and fixes keep their own day or state.
-ONE = {"refollow": ("follow", "word"), "askwho": ("askwho", "question"), "tagrule": ("tagrule", "tag"), "watching": ("watching", "what", "way"), "scope": ("scope",), "rule": ("rule", "part", "how", "words"), "rule_out": ("rule", "part", "how", "words"), "bunch": ("bunch", "name"), "bunch_out": ("bunch", "name"), "view": ("view", "list", "name"), "view_out": ("view", "list", "name"), "view_tell": ("view_tell", "list", "name"), "aim": ("aim", "word"), "site_rest": ("site_rest",), "soon": ("soon", "id"), "half": ("half", "name"), "matter": ("matter", "word"), "daily": ("daily", "path"), "board": ("board", "name"), "board_out": ("board", "name"), "aside": ("aside", "id", "page"), "apart": ("apart", "term"), "near": ("near", "word"), "advertiser": ("advertiser", "rival"), "meaning": ("meaning", "word"), "sheet": ("sheet", "name"), "stall": ("stall", "day"), "stall_out": ("stall", "day"), "sheet_out": ("sheet", "name"), "tone": ("tone", "word"), "tone_out": ("tone", "word"), "announce": ("announce",), "limit": ("limit",), "tag": ("tag", "word", "tag"), "links": ("links", "of"), "links_out": ("links", "of"), "site_out": ("site_out",), "club": ("club",), "counter": ("counter",),
+ONE = {"cap": ("cap",), "refollow": ("follow", "word"), "askwho": ("askwho", "question"), "tagrule": ("tagrule", "tag"), "watching": ("watching", "what", "way"), "scope": ("scope",), "rule": ("rule", "part", "how", "words"), "rule_out": ("rule", "part", "how", "words"), "bunch": ("bunch", "name"), "bunch_out": ("bunch", "name"), "view": ("view", "list", "name"), "view_out": ("view", "list", "name"), "view_tell": ("view_tell", "list", "name"), "aim": ("aim", "word"), "site_rest": ("site_rest",), "soon": ("soon", "id"), "half": ("half", "name"), "matter": ("matter", "word"), "daily": ("daily", "path"), "board": ("board", "name"), "board_out": ("board", "name"), "aside": ("aside", "id", "page"), "apart": ("apart", "term"), "near": ("near", "word"), "advertiser": ("advertiser", "rival"), "meaning": ("meaning", "word"), "sheet": ("sheet", "name"), "stall": ("stall", "day"), "stall_out": ("stall", "day"), "sheet_out": ("sheet", "name"), "tone": ("tone", "word"), "tone_out": ("tone", "word"), "announce": ("announce",), "limit": ("limit",), "tag": ("tag", "word", "tag"), "links": ("links", "of"), "links_out": ("links", "of"), "site_out": ("site_out",), "club": ("club",), "counter": ("counter",),
        "name": ("name", "name"), "name_out": ("name", "name"), "question": ("question", "question"), "question_out": ("question", "question"), "law": ("law", "page"), "unfollow": ("follow", "word"), "writing": ("writing", "word"), "writing_out": ("writing", "word"), "mark": ("mark", "day", "text"), "mark_out": ("mark", "day", "text"), "listing": ("listing", "address"), "listing_out": ("listing", "address")}
 
 
@@ -86,11 +86,12 @@ _back = lambda day, n: (dt.date.fromisoformat(day) - dt.timedelta(days=n)).isofo
 
 
 class QueryKeep:
-    TABLES = ("qy_word", "qy_wordday", "qy_letgo", "qy_tag", "qy_tagrule", "qy_limit", "qy_home", "qy_board", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known", "qy_last")
+    TABLES = ("qy_cap", "qy_word", "qy_wordday", "qy_letgo", "qy_tag", "qy_tagrule", "qy_limit", "qy_home", "qy_board", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known", "qy_last")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
         s.db.executescript("""
+        create table if not exists qy_cap(owner text, site text, most integer, primary key(owner, site)) without rowid;
         create table if not exists qy_word(owner text, site text, word text, at integer, primary key(owner, site, word));
         create table if not exists qy_fig(owner text, word text, source text, day text, value integer, country text, primary key(owner, word, source, day, country));
         create table if not exists qy_price(owner text, word text, country text, day text, cents integer, low integer, comp integer, primary key(owner, word, country));
@@ -261,14 +262,28 @@ class QueryKeep:
         (s.q.switch_on(owner, site, "owner", now, False) if d["on"] else s.q.switch_off(owner, site, "owner", False))
         return site
 
+    def _room(s, owner, site):
+        """How many words may still be added here, and what stands in the way: the plan, or what the business allows this website."""
+        n = lambda more="", *a: s.db.execute("select count(*) from qy_word where owner=?" + more, (owner, *a)).fetchone()[0]; plan, cap = REG["plans"][s.q.tier(owner)]["keywords"] - n(), s.cap(owner, site)
+        here = plan if cap is None else cap - n(" and site=?", site); return (plan, "plan_limit") if plan <= here else (here, "site_full")
+
+    def cap(s, owner, site): r = s.db.execute("select most from qy_cap where owner=? and site=?", (owner, site)).fetchone(); return r and r[0]
+
+    def _cap(s, owner, d, at, now):
+        """How many words of the plan one website may take; none takes the own limit away. Words already followed stay."""
+        site, most = s._own(owner, d["site"]), d["most"]
+        if most is None: s.db.execute("delete from qy_cap where owner=? and site=?", (owner, site)); return site
+        if not _whole(most, 1): raise Refused("not_complete")
+        s.db.execute("insert or replace into qy_cap values(?,?,?)", (owner, site, most)); return site
+
     def _follow(s, owner, d, at, now):
         """As many as the plan still holds, in the order given; nothing of the rest is kept."""
-        site, room = s._own(owner, d["site"]), REG["plans"][s.q.tier(owner)]["keywords"] - s.db.execute("select count(*) from qy_word where owner=?", (owner,)).fetchone()[0]
+        site = s._own(owner, d["site"]); room, why = s._room(owner, site)
         words = list(dict.fromkeys(norm(w) for w in d["words"] if fault(w) is None))
         new = [w for w in words if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, w)).fetchone()]
         if not words: raise Refused("empty")
         new = [w for w in new if (s._last_of(owner, site, json.dumps(["follow", w], ensure_ascii=False)) or 0) <= at]                 # let go by somebody since
-        if new and room <= 0: raise Refused("plan_limit")
+        if new and room <= 0: raise Refused(why)
         s.db.executemany("insert into qy_word values(?,?,?,?)", [(owner, site, w, at) for w in new[:room]]); s._wordday(owner, site, at, len(new[:room]), 0); s.db.executemany("delete from qy_letgo where owner=? and site=? and word=?", [(owner, site, w) for w in new[:room]]); s.anew(owner, site)
         return site
 
@@ -378,7 +393,8 @@ class QueryKeep:
         """A word removed by mistake comes back with its own labels and the page wanted for it, while the plan has room."""
         site, w = s._own(owner, d["site"]), norm(d["word"]); r = s.db.execute("select tags, aim from qy_letgo where owner=? and site=? and word=?", (owner, site, w)).fetchone()
         if not r: raise Refused("not_found")
-        if s.db.execute("select count(*) from qy_word where owner=?", (owner,)).fetchone()[0] >= REG["plans"][s.q.tier(owner)]["keywords"]: raise Refused("plan_limit")
+        room, why = s._room(owner, site)
+        if room <= 0 and not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, w)).fetchone(): raise Refused(why)
         s._wordday(owner, site, at, 1, 0); s.db.execute("insert or ignore into qy_word values(?,?,?,?)", (owner, site, w, at)); have = {t for t, in s.db.execute("select tag from qy_tag where owner=? and site=? union select tag from qy_tagrule where owner=? and site=?", (owner, site, owner, site))}
         for t in json.loads(r[0]):
             if s.db.execute("select 1 from qy_tagrule where owner=? and site=? and tag=?", (owner, site, t)).fetchone() or t not in have and len(have) >= REG["hard"]["tags_most"]: continue

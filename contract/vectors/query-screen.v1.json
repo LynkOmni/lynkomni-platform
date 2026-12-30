@@ -302,6 +302,7 @@
      "deep": null
     },
     "soon": {},
+    "cap": null,
     "tries": [],
     "rules": [
      {
@@ -2033,6 +2034,19 @@
        ]
       ]
      },
+     "answers": {
+      "all": 3,
+      "ranges": [
+       3,
+       0,
+       0,
+       0,
+       0
+      ],
+      "slow": []
+     },
+     "robot_parts": null,
+     "elsewhere": null,
      "builds": {
       "all": 0,
       "rows": []
@@ -2983,6 +2997,7 @@
      "deep": null
     },
     "soon": {},
+    "cap": null,
     "tries": [],
     "rules": [
      {
@@ -4211,6 +4226,19 @@
        ]
       ]
      },
+     "answers": {
+      "all": 3,
+      "ranges": [
+       3,
+       0,
+       0,
+       0,
+       0
+      ],
+      "slow": []
+     },
+     "robot_parts": null,
+     "elsewhere": null,
      "builds": {
       "all": 0,
       "rows": []
@@ -4925,6 +4953,7 @@
      "deep": null
     },
     "soon": {},
+    "cap": null,
     "tries": [],
     "rules": [],
     "aims": {},

@@ -56,6 +56,10 @@ export class QyPut {
     el.innerHTML = `<div class="qscroll" data-wait-area data-shape="list">${v.draw()}</div>`; this.shown = v.page;
     const mend = this.ready(el, v); for (const x of el.querySelectorAll("details")) if (told.includes(x.querySelector("summary")?.textContent)) x.open = true; const nav = el.querySelector<HTMLElement>(".qv-nav"), now = nav?.querySelector<HTMLElement>("[aria-current]"), box = el.querySelector<HTMLElement>(".qscroll");
     if (nav && now) { nav.scrollLeft = menu; const n = nav.getBoundingClientRect(), x = now.getBoundingClientRect(); if (x.left < n.left) nav.scrollLeft += x.left - n.left - 12; else if (x.right > n.right) nav.scrollLeft += x.right - n.right + 12; }
+    if (v.jumped) {                                            // the part somebody looked for by its name
+      const h = [...el.querySelectorAll<HTMLElement>("#qv-page h2")].find((x) => x.textContent === v.jumped); v.jumped = "";
+      if (h && box) { const d = h.closest("details"); if (d) d.open = true; h.tabIndex = -1; h.focus({ preventScroll: true }); box.scrollTop = Math.max(0, h.getBoundingClientRect().top - box.getBoundingClientRect().top - 16); this.said = ""; return; }
+    }
     if (box) box.scrollTop = down; if (mend) mend.focus({ preventScroll: true }); else if (w) this.back(el, w);
     const text = v.note?.text ?? "", what = text || (fresh && !first ? now?.textContent ?? "" : ""), place = this.say(); if (place && what && (what !== this.said || w)) place.textContent = what === place.textContent ? `${what}\u00a0` : what; this.said = text;
   }

@@ -3840,6 +3840,27 @@
  "watches": {"most": 10, "figures": ["health", "visits", "faults", "sites"], "ways": ["below", "above"], "highest": 1000000000, "rule": "Figures a business wants to be told about: looked at once a day and when the limit is set. Told once when the limit is passed, and again only after the figure was back in between. A figure that is not known passes nothing."},
  "alike_build": {"parts_most": 80, "parts_least": 3, "letters": 60, "same_pct": 80, "pages_least": 3, "fault_pct": 80, "shown": 10, "faults": 5, "rule": "Pages are built alike when four fifths of the parts of their frame (boxes, lists, forms with their class names, without numbers) are the same. A fault that stands on four fifths of such a group most likely sits in what they share, so one mend helps all of them. It is a sign, not a proof."},
  "tongue_sets": {"links": 60, "shown": 20, "rule": "Pages that name each other as the same page in another language, each with whether it names all the others that name it. Only pages of the own website that were read are judged."},
+ "answer_times": {
+  "steps": [200, 500, 800, 1500],
+  "shown": 5,
+  "rule": "The time until the first part of a page arrives, measured once for each page when the website check reads it, sorted into ranges of milliseconds. Only pages that opened, without a move on the way."
+ },
+ "robot_parts": {
+  "shown": 10,
+  "rule": "Visits of search robots in 28 days by the first part of the address, from the server log. A false robot does not count. Beside it how many own pages stand there."
+ },
+ "elsewhere": {
+  "least": 5,
+  "hosts": 20,
+  "days": 90,
+  "shown": 10,
+  "leave": ["translate.goog", "googleusercontent.com", "web.archive.org", "bing.com", "yandex.net"],
+  "rule": "The own visitor counter names the address it runs at. An address that is no website of the business, no part below one, no address of numbers and no known translator or archive is kept with its number of visits, nothing about the visitors, and shown from the least number on. Somebody can make such an address up, so it is a reason to look, never a charge."
+ },
+ "words_beside": {
+  "most": 5,
+  "months": 12
+ },
  "word_days": {"days": 90},
  "titles_file": {"most": 500},
  "across": {"rows": 200, "twice": 20, "value_rows": 10, "own_near_x10": [10, 20], "own_least": 2, "places": 10, "rule": "The followed words of all own websites in one list, with the totals of each and the words for which two own websites are shown. What visits from search would cost as ads counts only words whose price of a click the business's own file holds, from the lowest to the highest price, and says how many visits that is. What words would bring at a chosen place comes from how the own words near it are really clicked (within one place on the first three places, within two below), two of them at least."},

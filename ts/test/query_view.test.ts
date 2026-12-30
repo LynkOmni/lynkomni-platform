@@ -73,3 +73,14 @@ test("pages built alike, pages in other languages, and words by two labels or wi
   assert.deepEqual(qySift(l, { tag: "x", and: "y" } as never).map((x) => (x as { word: string }).word), ["a"]); assert.deepEqual(qySift(l, { without: "x" } as never).map((x) => (x as { word: string }).word), ["c"]);
   const q = w.live, set = (limits: Record<string, number>): boolean => q.setScope("Ama", w.site, { leave: [], most: null, every: "week", limits } as never).ok; assert.equal(set({ total_heavy: 40000 }), true); assert.equal(set({ total_heavy: 50001 }), false);
 });
+test("a part of the service is found by its name on every page this person may see, and nothing else", () => {
+  const v = make(), look = (x: string): { page: string; title: string }[] => { v.f["jwfind"] = x; v.act("jump"); return (v as unknown as { jumps: { page: string; title: string }[] }).jumps; };
+  const l = look("cookies"); assert.equal(l[0]!.title, "Cookies your pages set"); assert.equal(l[0]!.page, "site"); assert.equal(v.page, "home"); v.act("jumpto:0"); assert.equal(v.page, "site"); assert.equal(v.jumped, "Cookies your pages set"); assert.ok(v.draw().includes("<h2>Cookies your pages set</h2>"));
+  assert.deepEqual(look("zzzz"), []); assert.match(v.draw(), /<p role="status">/); assert.deepEqual(look(" "), []); assert.ok(look("goals").some((x) => x.page === "setup"));
+});
+test("words and labels beside each other, how fast the server answers, robots by part, the counter elsewhere, and an own limit of words", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live; v.act("go:site"); const h = v.draw(); for (const k of ["qy_sy", "qy_sy_slow", "qy_rx", "qy_tv"]) assert.ok(h.includes(W[k]!), k); assert.match(h, /0 – 0\.2/); assert.match(h, /&gt; 1\.5/);
+  assert.ok((v as unknown as { news(): { text: string }[] }).news().some((x) => x.text.startsWith(`${W["qy_tv"]!}: `))); v.act("go:words"); const m = v.draw(); assert.ok(m.includes(W["qy_my"]!)); v.act("tick:rye bread"); v.act("tick:birthday cake kigali"); v.act("go:ranks"); assert.ok(v.draw().includes(W["qy_lz"]!));
+  const all = q.followed(w.site).length; assert.equal(q.setCap("Keza", w.site, 5).ok, false); assert.equal(q.setCap("Ama", w.site, 0).ok, false); assert.equal(q.setCap("Ama", w.site, all + 1).ok, true); const r = q.follow("Ama", w.site, ["one more", "and two more"]); assert.ok(r.ok && r.added === 1 && r.full === 1); assert.equal(q.room(w.site), 0);
+  v.act("go:setup"); assert.ok(v.draw().includes(W["qy_cu"]!)); v.f["cumost"] = ""; v.act("cap"); assert.equal(q.cap(w.site), null); v.f["cumost"] = "x"; v.act("cap"); assert.equal(v.note!.ok, false);
+});

@@ -18,6 +18,7 @@ def page(path, title="A", **x): return {"address": F + path, "title": title, "de
 
 
 def K_day(t): return Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t - 2 * 86400))
+def day(n): return Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - n * 86400))
 
 
 class See(unittest.TestCase):
@@ -272,6 +273,24 @@ class See(unittest.TestCase):
     def test_days_on_which_words_were_added_or_removed(self):
         self.go("follow", words=["rye", "oats"]); self.go("unfollow", word="oats"); self.assertEqual(self.q.keep.word_days("m", S, "2000-01-01"), [[Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T)), 2, 1]]); self.go("follow", words=["rye"]); self.assertEqual(self.q.keep.word_days("m", S, "2000-01-01")[0][1:], [2, 1], "a word that was there already is not added again")
         self.assertEqual(self.q.keep.word_days("m", S, "2999-01-01"), [])
+
+    def test_how_fast_pages_answer_and_what_robots_read(self):
+        db, C = self.q.db.execute, self.q.check; self.assertIsNone(C.answers("m", S)); self.assertIsNone(self.q.logs.parts("m", S, day(28)))
+        for i, ms in enumerate((90, 200, 201, 700, 1500, 1501)): db("insert into qy_web(owner, site, address, path) values('m',?,?,?)", (S, F + f"a/{i}", f"/a/{i}")); db("insert into qy_ms values('m',?,?,?)", (S, F + f"a/{i}", ms))
+        db("insert into qy_ms values('m',?,?,9000)", (S, F + "gone")); r = C.answers("m", S); self.assertEqual((r["all"], r["ranges"], r["slow"]), (6, [2, 1, 1, 1, 1], [["/a/5", 1501], ["/a/4", 1500], ["/a/3", 700], ["/a/2", 201]]), "a page that is gone does not count, and a page within the first range is not called slow")
+        for robot, part, kind, waste, n in (("Googlebot", "/a", "real", 0, 7), ("bingbot", "/a", "unchecked", 1, 2), ("Googlebot", "/a", "fake", 0, 50), ("GPTBot", "/a", "real", 0, 90), ("Googlebot", "/b", "real", 0, 8)): db("insert into qy_robot_day values('m',?,?,?,?,?,?,?)", (S, day(2), robot, part, kind, waste, n))
+        db("insert into qy_robot_day values('m',?,?,'Googlebot','/old','real',0,99)", (S, day(40))); self.assertEqual(self.q.logs.parts("m", S, day(28)), {"all": 2, "rows": [["/a", 9, 2, 6], ["/b", 8, 0, 0]]}, "no false robot, no robot of an AI company, nothing older")
+
+    def test_the_counter_at_another_address(self):
+        q = self.q; q.db.execute("insert into qy_key(owner, site, site_key) values('m',?,'k1')", (S,)); q.db.execute("insert into qy_site(owner, site) values('m','two.example')"); see = lambda host, n=1, ua="Mozilla/5.0": [q.count("k1", host, ua, json.dumps({"page": "/a", "kind_of_source": "direct", "kind_of_device": "phone", "first": True}).encode(), now=T) for _ in range(n)]
+        for h in ("https://www.copy-shop.example", "https://" + "test." + S, "http://localhost:3000", "https://10.0.0.1", "https://a-b.translate.goog", "https://two.example", "https://x.two.example", "null", ""): see(h, 6)
+        see("https://few.example", 4); see("https://robot.example", 9, "Googlebot/2.1"); self.assertEqual(q.elsewhere("m", S, day(28)), {"all": 1, "rows": [["copy-shop.example", K_day(T + 2 * 86400), 6]]}); self.assertEqual(q.db.execute("select count(*) from qy_visit").fetchone()[0], 0, "a copy's visits are never the business's own")
+        see("https://flood.example", 5000); self.assertLess(dict((h, n) for h, _, n in q.elsewhere("m", S, day(28))["rows"])["flood.example"], 4000); [see(f"https://h{i}.example") for i in range(40)]; self.assertLessEqual(q.db.execute("select count(distinct host) from qy_elsewhere").fetchone()[0], 20)
+
+    def test_how_many_words_one_website_may_take(self):
+        k = self.q.keep; self.assertEqual(self.go("cap", most=2, role="staff"), "not_allowed"); self.assertEqual([self.go("cap", most=x) for x in (0, True, "3")], ["not_complete"] * 3); self.assertEqual(self.go("cap", most=2), "accepted")
+        self.assertEqual(self.go("follow", words=["rye", "oats", "tea"]), "accepted"); self.assertEqual(sorted(x["word"] for x in k.words("m")), ["oats", "rye"]); self.assertEqual(self.go("follow", words=["tea"]), "site_full"); self.go("unfollow", word="oats"); self.go("follow", words=["tea"]); self.assertEqual(self.go("refollow", word="oats"), "site_full")
+        self.assertEqual(self.go("cap", most=None), "accepted"); self.assertIsNone(k.cap("m", S)); self.assertEqual(self.go("refollow", word="oats"), "accepted")
 
     def test_robots_published_addresses(self):
         L = Q.REG["logs"]["lists"]; ok = lambda x: {"status": 200, "body": json.dumps(x).encode()}
