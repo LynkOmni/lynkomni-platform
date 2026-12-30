@@ -107,13 +107,13 @@ export interface SiteLook {
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
   yearly?: boolean; yearlyMonths?: number;
   /** The product question box: what is typed and what was last asked (kept on the page only, never stored or sent). */
-  ask?: { q: string; asked: string };
+  ask?: { q: string; asked: string; none?: boolean };
   /** The sample ad on the advertiser page: whether its answer is open and whether it was reported (kept on the page only). */
   ad?: { why: boolean; reported: boolean };
   /** Is it real? and Report a fake: what is pasted, what was last checked, and the report being written (kept on the page only). */
   real?: SiteReal;
   /** The Track box: what is typed and what was last looked for (kept on the page only). */
-  track?: { q: string; asked: string };
+  track?: { q: string; asked: string; none?: boolean };
   /** Will It Work?: what the visitor says the device has. It starts from what this browser reports and stays on the page. */
   dev?: SiteDevice;
   /** How many settings Clear my settings just removed on this device (the Cookies page says so), or null before. */
@@ -264,7 +264,7 @@ function trackBoxHtml(d: SiteData, L: SiteLook, help = false): string {
   const t = L.t, k = d.track, a = L.track ?? { q: "", asked: "" };
   if (!k) return "";
   const id = a.asked ? trackNumber(k.kinds, a.asked) : null, url = id ? `${k.base}${id}` : "";
-  const out = !a.asked ? "" : id ? `<div class="bl-answer" role="status"><p class="ws-addr" translate="no">${esc(id)}</p>${link(url, esc(t("ws_tk_open")), "ws-primary")}</div>`
+  const out = !a.asked ? ("none" in a && a.none ? noticeHtml(t, { level: "error", field: "wsTrack", text: t("fd_must_type"), fix: { label: t("ws_tk_label"), focus: "wsTrack" } }) : "") : id ? `<div class="bl-answer" role="status"><p class="ws-addr" translate="no">${esc(id)}</p>${link(url, esc(t("ws_tk_open")), "ws-primary")}</div>`
     : noticeHtml(t, { level: "error", field: "wsTrack", text: t("ws_tk_bad"), how: t("ws_tk_how") });
   const more = help ? `<ul class="ws-tkhelp">${[1, 2, 3].map((i) => `<li>${esc(t(`ws_tk_${i}`))}</li>`).join("")}</ul><p>${link("/how-it-works", esc(t("ws_hiw_nav")), "ws-textlink")}</p>` : "";
   return `<section class="ws-panel ws-ask ws-track"><h2>${esc(t("ws_tk_title"))}</h2><p>${esc(t("ws_tk_lead"))}</p><div class="bl-askrow"><label class="field" for="wsTrack"><span>${esc(t("ws_tk_label"))}</span><input type="text" id="wsTrack" dir="ltr" data-in="site:track" value="${esc(a.q)}" placeholder="${esc(format("ORD", "123456789012"))}" autocomplete="off" autocapitalize="characters" spellcheck="false"${a.asked && !id ? ' aria-invalid="true"' : ""}></label><button type="button" class="ws-primary" data-act="site:track">${esc(t("ws_tk_btn"))}</button></div>${out}${more}</section>`;
@@ -799,8 +799,9 @@ export function writeAddress(to: string, t: T, v: Record<string, string>, countr
 }
 function writeHtml(L: SiteLook, to: string): string {
   const t = L.t, v = L.write ?? {}, eg: Record<string, string> = { name: t("ws_tp_eg_person"), org: t("ws_tp_eg_shop"), people: "250", places: "10", need: t("ws_ask_hint") };
-  const box = (k: (typeof WRITE_FIELDS)[number]): string => `<label class="field" for="wsWrite_${k}"><span>${esc(writeLabel(t, k))}</span>${k === "need" ? `<textarea id="wsWrite_need" rows="3" data-in="site:write:need" placeholder="${esc(eg[k]!)}" dir="auto">${esc(v[k] ?? "")}</textarea>` : `<input type="text" id="wsWrite_${k}"${k === "people" || k === "places" ? ' inputmode="numeric"' : ""} data-in="site:write:${k}" value="${esc(v[k] ?? "")}" placeholder="${esc(eg[k]!)}" autocomplete="${k === "name" ? "name" : k === "org" ? "organization" : "off"}" dir="auto">`}</label>`;
-  return `<section class="ws-panel ws-vt ws-tool ws-write"><h2>${esc(t("ws_en_form"))}</h2><div class="ws-tlfields">${WRITE_FIELDS.map(box).join("")}</div><p class="ws-ctas"><a class="ws-primary" id="wsWriteGo" href="${esc(writeAddress(to, t, v, L.country === "XX" ? "" : L.countryName ?? ""))}">${esc(t("ws_en_mail"))}</a></p><p class="ws-pfnote">${esc(t("ws_en_kept"))}</p></section>`;
+  const box = (k: "name" | "org" | "people" | "places"): string => `<label class="field" for="wsWrite_${k}"><span>${esc(writeLabel(t, k))}</span><input type="text" id="wsWrite_${k}"${k === "people" || k === "places" ? ' inputmode="numeric"' : ""} data-in="site:write:${k}" value="${esc(v[k] ?? "")}" placeholder="${esc(eg[k]!)}" autocomplete="${k === "name" ? "name" : k === "org" ? "organization" : "off"}" dir="auto"></label>`;
+  const need = `<label class="field" for="wsWrite_need"><span>${esc(t("ws_en_need"))}</span><textarea id="wsWrite_need" rows="3" data-in="site:write:need" placeholder="${esc(eg["need"]!)}" dir="auto">${esc(v["need"] ?? "")}</textarea></label>`;
+  return `<section class="ws-panel ws-vt ws-tool ws-write"><h2>${esc(t("ws_en_form"))}</h2><div class="ws-tlfields">${(["name", "org", "people", "places"] as const).map(box).join("")}${need}</div><p class="ws-ctas"><a class="ws-primary" id="wsWriteGo" href="${esc(writeAddress(to, t, v, L.country === "XX" ? "" : L.countryName ?? ""))}">${esc(t("ws_en_mail"))}</a></p><p class="ws-pfnote">${esc(t("ws_en_kept"))}</p></section>`;
 }
 /** The free tools (110.9, LynkReach): the QR code maker, the margin calculator and the loan calculator. Each works on the visitor's
  *  own device from what they typed when they pressed the button; nothing is kept or sent. */
@@ -1099,7 +1100,7 @@ export function askAnswer(d: SiteData, L: SiteLook, asked: string): { lines: str
 function askHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, s = d.sales, a = L.ask ?? { q: "", asked: "" };
   if (!s) return "";
-  let out = "";
+  let out = "none" in a && a.none ? noticeHtml(t, { level: "error", field: "wsAsk", text: t("fd_must_type"), fix: { label: t("lb_question"), focus: "wsAsk" } }) : "";
   if (a.asked) {
     const r = askAnswer(d, L, a.asked);
     const more = r.product ? `<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:ask">${solCard(L, r.product)}</ul>` : link(r.path, esc(r.label), "ws-ghost");

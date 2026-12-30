@@ -1,5 +1,6 @@
 /** The website against its leader: search, the barcode maker, the picture resizer and the letter that opens in a person's own email. */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { barMake, barSvg, type Bar } from "../src/barmake.js";
 import { readBar } from "../src/barread.js";
@@ -48,4 +49,7 @@ test("a logo's colour is read whole, made lighter for dark pages until it reads,
   assert.deepEqual(logoColour("#0F766E"), [15, 118, 110]); assert.deepEqual(logoColour("0f766e"), [15, 118, 110]); for (const x of ["", "teal", "#12345", "#1234567"]) assert.equal(logoColour(x), null);
   for (const c of [[15, 118, 110], [0, 0, 0], [90, 0, 120]] as [number, number, number][]) assert.ok(contrastX100(logoOnDark(c), [18, 18, 22]) >= 450, String(c)); assert.deepEqual(logoOnDark([255, 255, 255]), [255, 255, 255]);
   assert.deepEqual(["corner shop today", "amani", "متجر الزاوية", "दुकान घर", ""].map(logoLetters), ["CS", "A", "م", "दुघ", ""]);
+});
+test("the search and the tools never send or keep anything", () => {
+  for (const f of ["sitefind", "barmake", "sitephoto", "logomaker", "shoppolicy"]) assert.doesNotMatch(readFileSync(new URL(`../../src/${f}.ts`, import.meta.url), "utf8"), /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|indexedDB|keepValue/, f);
 });
