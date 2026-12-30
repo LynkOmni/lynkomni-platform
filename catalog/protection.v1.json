@@ -313,6 +313,50 @@
   },
   "rule": "The usual distance for each kind of thing is only a start; the owner changes it. An animal walks about, so it is protected by a zone and never by a spot. A person or a child is never a thing to protect."
  },
+ "plus": {
+  "set": [
+   "owner",
+   "manager"
+  ],
+  "areas_most": 50,
+  "tell": [
+   "arrives",
+   "leaves"
+  ],
+  "speed_mms": [
+   1389,
+   69444
+  ],
+  "battery_mv": [
+   1000,
+   900000
+  ],
+  "battery_twice_s": 3600,
+  "callers_most": 5,
+  "paper_kinds": [
+   "registration",
+   "insurance",
+   "purchase",
+   "service",
+   "photo",
+   "other"
+  ],
+  "papers_most": 100,
+  "packs": {
+   "insurer": [
+    "registration",
+    "insurance",
+    "purchase",
+    "photo"
+   ],
+   "buyer": [
+    "registration",
+    "service",
+    "photo"
+   ]
+  },
+  "rule": "An area has its own name and tells when one of its things arrives or leaves, once each time, after two positions in a row, and only from the moment it was made. A speed limit counts only once everybody who drives the vehicle has read about it, and its news names the vehicle, never judges the driver. The vehicle's own battery is told as low against the figure the owner types, after two readings, and once until it is well again. Plate, colour and chassis number are kept for the recovery link and shown there only while the thing is marked as stolen; they are never in an event. People are called in the order the owner chose. A pack for an insurer or a buyer holds only the papers the owner sees first."
+ },
  "loans": {
   "lend": [
    "owner",
