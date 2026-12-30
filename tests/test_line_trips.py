@@ -34,6 +34,12 @@ class Trips(TripBase):
         for op, a in (("trip_cancel", {"back": 0}), ("trip_pay", {}), ("trip_cost", {}), ("trip_drop", {})): self.assertEqual(self.one("cu2", op, trip=r["trip"], **a)["why"], "none")
         self.assertEqual(self.trips("cu2"), [])
 
+    def test_waiting_for_room_for_everybody_on_a_full_trip(self):
+        a = self.booked("cu8", trip=self.b1, n=2); b = self.booked("cu9", trip=self.b1, n=1); told = []; real = self.p.notifier.notify; self.p.notifier.notify = lambda kid, who, *x, **k: (told.append((kid, who)) if kid == "booking_place_free" else None, real(kid, who, *x, **k))[1]
+        w = lambda who="cu1", **x: self.one(who, "trip_wait", **{"business": self.m, "trip": self.b1, "from": 0, "to": 2, "adults": 2, "kids": 0, **x}); self.assertTrue(w()["ok"]); self.assertEqual(self.yes("cu1", "trips")["waits"][0]["free"], False, "one seat is left, two are needed"); self.assertEqual(self.yes("cu2", "trips")["waits"], []); self.assertNotIn("cu1", json.dumps(self.log()))
+        self.ok("cu9", "cancel", order=b); self.s.tick(self.t + 60); self.s.tick(self.t + 120); self.assertEqual(told, [("booking_place_free", "cu1")], "once"); self.assertTrue(self.yes("cu1", "trips")["waits"][0]["free"]); self.booked("cu9", trip=self.b1, n=1); self.s.tick(self.t + 180); self.assertFalse(self.yes("cu1", "trips")["waits"][0]["free"], "nothing was held")
+        self.ok("cu8", "cancel", order=a); self.s.tick(self.t + 240); self.assertEqual(len(told), 2); w(on=False); self.assertEqual(self.yes("cu1", "trips")["waits"], []); self.assertEqual([w(adults=0)["why"], w(trip="t999")["why"], w(to=9)["why"]], ["none"] * 3); w(); self.s.trips.forget("cu1"); self.assertEqual(self.yes("cu1", "trips")["waits"], [])
+
     def test_both_ways_or_none(self):
         for _ in range(2): self.booked("cu9", trip=self.b1, n=2)
         r = self.order(self.leg(self.t1), self.leg(self.b1)); self.assertEqual((r["why"], r["leg"]), ("full", 1)); self.assertEqual(self.ok("cu2", "look")["taken"].get(self.t1, {}), {}, "the seat there is free again")

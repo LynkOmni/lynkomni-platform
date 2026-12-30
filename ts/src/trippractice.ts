@@ -4,7 +4,7 @@ import type { BdAnswer } from "./bookcloud.js";
 import { bkShare } from "./booklive.js";
 import type { MpHost } from "./bookmore.js";
 import type { RidePart } from "./bookride.js";
-import type { LineRide } from "./linecloud.js";
+import type { LineRide, LrWait } from "./linecloud.js";
 import type { LnBagKind, LnKind, LnOrder, LnPerson, LnTicket, LnTo } from "./linelive.js";
 import type { OcQuestion } from "./offercloud.js";
 import { PracticeMoney } from "./moneypractice.js";
@@ -18,7 +18,7 @@ interface TrGroup { id: string; made: number; state: "held" | "confirmed" | "off
 export interface TrHost { me: string; by: string; now: () => number; code: () => string; m: string; hold: (a: Record<string, unknown>) => BdAnswer; /** A company answered a question. */ told: () => void; unit: number; /** An insurer and a lender are signed here, and answer by themselves. */ signed: boolean; answers: boolean; /** The page reads a journey again; `booked`: a lender paid it. */ after: (trip: string, booked: boolean) => void; /** How long the company thinks; the samples of the tests need less. */ wait?: number }
 
 export class PracticeTrips {
-  groups = new Map<string, TrGroup>(); private asked: OcQuestion[] = []; private saved = new Set<string>(); private n = 0;
+  groups = new Map<string, TrGroup>(); private asked: OcQuestion[] = []; private saved = new Set<string>(); private waits: Omit<LrWait, "free">[] = []; private n = 0;
   private mon: PracticeMoney; private lent = new Set<string>();
   constructor(private T: RidePart, private h: TrHost) {
     const l = (id: string): LnOrder[] => this.groups.get(id)!.refs.map((i) => this.o(i)), sum = (x: readonly { amount: number; ref: string }[]): number => x.filter((p) => p.ref.startsWith("gift:")).reduce((n, p) => n + p.amount, 0);
@@ -47,7 +47,8 @@ export class PracticeTrips {
     if (op === "ask_first") { const q: OcQuestion = { id: `q${++this.n}`, q: String(a["words"]), a: null, mine: true }; this.asked.push(q); setTimeout(() => { q.a = "Yes. We are happy to help."; this.h.told(); }, this.h.wait ?? 5000); return { ok: true, id: q.id }; }
     if (op === "review") { const o = L.orders.get(String(a["order"])), l = o && o.customer === me ? this.live(o) : []; if (!o || !l.length || o.review || now() < Math.max(...l.map((t) => L.at(t.trip, t.to, true)))) return TR_NO("state"); o.review = { stars: a["stars"] as number, t: now(), words: String(a["words"] ?? ""), reply: "" }; return { ok: true }; }
     if (!op.startsWith("trip")) return null;
-    if (op === "trips") return { ok: true, trips: [...this.groups.values()].flatMap((g) => { this.look(g); const l = g.refs.map((i) => this.o(i)); if (g.state === "off" && !l.some((o) => o.owed_back)) return []; const s = g.ask?.shares ?? []; return [{ id: g.id, state: g.state, made: g.made, legs: g.refs.map((order) => ({ business: this.h.m, order })), adds: this.has(l[0]!), ...this.mon.card(g.id), parts: s.length > 1 ? s.map((amount, i) => ({ who: String(i + 1), amount, paid: i < g.ask!.in })) : [] }]; }) };
+    if (op === "trip_wait") { const w = { business: String(a["business"]), trip: String(a["trip"]), from: a["from"] as number, to: a["to"] as number, adults: a["adults"] as number, kids: a["kids"] as number }, had = this.waits.findIndex((y) => y.trip === w.trip && y.from === w.from && y.to === w.to); if (had >= 0) this.waits.splice(had, 1); if (a["on"] !== false) this.waits.push(w); return { ok: true }; }
+    if (op === "trips") return { ok: true, waits: this.waits.filter((w) => L.trips.get(w.trip)?.state === "planned" && L.at(w.trip, w.from, true) > now()).map((w) => ({ ...w, free: L.free(w.trip, w.from, w.to, {}, new Set()).length >= w.adults + w.kids })), trips: [...this.groups.values()].flatMap((g) => { this.look(g); const l = g.refs.map((i) => this.o(i)); if (g.state === "off" && !l.some((o) => o.owed_back)) return []; const s = g.ask?.shares ?? []; return [{ id: g.id, state: g.state, made: g.made, legs: g.refs.map((order) => ({ business: this.h.m, order })), adds: this.has(l[0]!), ...this.mon.card(g.id), parts: s.length > 1 ? s.map((amount, i) => ({ who: String(i + 1), amount, paid: i < g.ask!.in })) : [] }]; }) };
     if (op === "trip_price") {
       const kind = String(a["kind"] ?? ""), code = String(a["code"] ?? ""), legs = a["legs"] as (LnTo & { people: LnPerson[] })[], R = legs.map((x) => L.route(L.trips.get(x.trip)!).rules); if (code && !R.some((r) => Object.hasOwn(r.codes, code))) return TR_NO("code"); let total = 0;
       for (const [i, x] of legs.entries()) { const bp = kind ? R[i]!.kinds?.[kind as LnKind] ?? null : 0, taken = new Set<string>(); if (bp === null) return TR_NO("kind"); for (const p of x.people) { const seat = p.lap ? null : L.free(x.trip, x.from, x.to, p, taken).find((s) => !p.seat || s.no === p.seat); if (seat === undefined) return TR_NO("full"); if (seat) taken.add(seat.no); const n = L.price(x.trip, x.from, x.to, p, seat?.add ?? 0, code).total; total += bp ? bkShare(n, 10_000 + bp) : n; } } return { ok: true, total };

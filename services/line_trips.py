@@ -18,13 +18,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "booking-find.v1.json"), encoding="utf-8") as f: STARS_FROM = json.load(f)["find"]["stars_from"]
 BAGS = {"big": 30, "bicycle": 15}                                    # what a thing of luggage is taken to weigh until it is on the scales
 APP = "lntrip"
-SHARE_S, REVIEW_S, PEOPLE_MOST, BAGS_MOST = 7200, 60 * DAY, 9, 9
+SHARE_S, REVIEW_S, PEOPLE_MOST, BAGS_MOST, WAITS_MOST = 7200, 60 * DAY, 9, 9, 10
 
 
 class LineTrips:
     def __init__(s, lines):
-        s.l, s.p = lines, lines.p; s.g = Table(s.p.c.store.db, "ln_trips")
-        lines.over |= {"trip_order": s._order, "trip_pay": s._pay, "trip_price": s._price, "trip_change": s._change, "trip_add": s._add, "trip_drop": s._drop, "trip_cost": s._cost, "trip_cancel": s._cancel, "trips": s._list, "trip_ways": s._ways, "trip_cover": s._cover, "trip_lend": s._lend, "trip_gift_worth": s._gift_worth, "trip_order_gift": s._gift, "trip_gift_return": s._gift_return}
+        s.l, s.p = lines, lines.p; s.g, s.w = Table(s.p.c.store.db, "ln_trips"), Table(s.p.c.store.db, "ln_wait")
+        lines.over |= {"trip_wait": s._wait, "trip_order": s._order, "trip_pay": s._pay, "trip_price": s._price, "trip_change": s._change, "trip_add": s._add, "trip_drop": s._drop, "trip_cost": s._cost, "trip_cancel": s._cancel, "trips": s._list, "trip_ways": s._ways, "trip_cover": s._cover, "trip_lend": s._lend, "trip_gift_worth": s._gift_worth, "trip_order_gift": s._gift, "trip_gift_return": s._gift_return}
         lines.ops |= {"review": s._review, "review_reply": s._reply, "ask_first": s._ask_first, "answers_first": s._answers}
         links = s.p.booking_links; before = links.paid_in_full
         links.paid_in_full = lambda m, i: s.paid(m, i[5:]) if i.startswith("trip:") else before(m, i)
@@ -182,7 +182,7 @@ class LineTrips:
             s._look(g); l = [s._part(x) for x in g["legs"]]
             if g["state"] == "off" and not any(o["owed_back"] for _, o in l): continue
             out.append({"id": g["id"], "state": g["state"], "made": g["made"], "legs": [{"business": x["m"], "order": x["order"]} for x in g["legs"]], "adds": s._has(*l[0]), **(s.m.card(APP, s._one(g), g["id"]) if s._one(g) else {}), "parts": next((p for m in {x["m"] for x in g["legs"]} if len(p := s.p.bookings._parts(m, f"trip:{g['id']}")) > 1), [])})
-        return {"ok": True, "trips": out}
+        return {"ok": True, "trips": out, "waits": [{k: w[k] for k in ("business", "trip", "from", "to", "adults", "kids", "free")} for _, w in s.w.items() if w["who"] == who]}
 
     # ---- paying: one payment for each company
     def _pay(s, who, a):
@@ -294,7 +294,27 @@ class LineTrips:
         if all(e.ticket(i)["state"] in ("cancelled", "moved") for x in g["legs"] for e, o in [s._part(x)] for i in o["tickets"]): g["state"] = "cancelled"
         if s._one(g): s.m.cancelled(APP, s._one(g), g["id"], fee, s.l.t)
         s._done(g); return {"ok": True, "fee": fee, "back": back}
+    # ---- waiting for room on a full trip: told once there is a seat for everybody, and nothing is held
+    def _wait(s, who, a):
+        x = {k: a[k] for k in ("from", "to", "adults", "kids")}; m, t = a["business"], str(a["trip"]); k = f"{who}|{m}|{t}|{x['from']}|{x['to']}"
+        if a.get("on") is False: s.w.pop(k); return {"ok": True}
+        n = x["adults"] + x["kids"]
+        if any(isinstance(y, bool) or not isinstance(y, int) or y < 0 for y in x.values()) or not 1 <= n <= PEOPLE_MOST: raise ValueError("people")
+        if s._legs({"legs": [{"business": m, "trip": t, "from": x["from"], "to": x["to"]}]}) is None or s.l.engine(m).at(t, x["from"], True) <= s.l.t: return no("no_trip")
+        if s.w.get(k) is None and sum(1 for _, w in s.w.items() if w["who"] == who) >= WAITS_MOST: return no("too_many")
+        s.w.put(k, {"who": who, "business": m, "trip": t, **x, "free": False, "n": 0}); s._room(k); return {"ok": True}
+    def _room(s, k):
+        w = s.w.get(k); e = s.l.engine(w["business"]); t = e.trip(w["trip"])
+        if not t or t["state"] != "planned" or e.at(w["trip"], w["from"], True) <= s.l.t: s.w.pop(k); return
+        e.sweep(); free = len(e.free(w["trip"], w["from"], w["to"])) >= w["adults"] + w["kids"]
+        if free == w["free"]: return
+        w = {**w, "free": free, "n": w["n"] + free}; s.w.put(k, w)
+        if free: s.p.notifier.notify("booking_place_free", w["who"], f"line-free:{k}:{w['n']}", s.l.t, business=w["business"], record=w["trip"])
+    def forget(s, who):
+        for k, w in list(s.w.items()):
+            if w["who"] == who: s.w.pop(k)
     def tick(s):
+        for k, _ in list(s.w.items()): s._room(k)
         for _, g in list(s.g.items()):
             if g["state"] == "held": s._look(g)
 
