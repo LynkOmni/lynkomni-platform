@@ -192,3 +192,13 @@ export function qyIdeas(seed: string, texts: { site: string; text: string }[]): 
   for (const t of texts) { const w = qyNorm(t.text).match(/[\p{L}\p{N}\p{M}]+/gu) ?? []; for (let i = 0; i + n <= w.length; i++) { if (w.slice(i, i + n).join(" ") !== s) continue; for (let a = Math.max(0, i - 2); a <= i; a++) for (let b = i + n; b <= Math.min(w.length, i + n + 2); b++) { const p = w.slice(a, b).join(" "); if (p === s) continue; (by.get(p) ?? by.set(p, new Set()).get(p)!).add(t.site); } } }
   return [...by].filter(([, x]) => x.size >= 2).map(([word, x]) => ({ word, sites: x.size })).sort((a, b) => b.sites - a.sites || a.word.length - b.word.length || (a.word < b.word ? -1 : 1));
 }
+/** A written text in its parts: "# " its name, "## " or a planned part on a line of its own a heading, every other line a paragraph. */
+export function qyTextBlocks(text: string, parts: readonly string[] = []): ["h1" | "h2" | "p", string][] {
+  const heads = new Set(parts.map((x) => qyNorm(x))); return text.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).map((x): ["h1" | "h2" | "p", string] => { const m = /^(#{1,6})\s+(.+)$/.exec(x); return m ? [m[1]!.length === 1 ? "h1" : "h2", m[2]!] : heads.has(qyNorm(x.replace(/[:：]$/, ""))) ? ["h2", x.replace(/[:：]$/, "")] : ["p", x]; });
+}
+/** The same text for a website, for Markdown and as plain words. Nothing typed can become code of the page. */
+export function qyTextFile(b: readonly ["h1" | "h2" | "p", string][], kind: "html" | "md" | "txt", lang: string, dir: "ltr" | "rtl"): string {
+  const e = (x: string): string => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"), name = b.find(([k]) => k === "h1")?.[1] ?? b[0]?.[1].slice(0, 80) ?? "";
+  if (kind === "html") return `<!doctype html>\n<html lang="${e(lang)}" dir="${dir}">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(name)}</title></head>\n<body>\n${b.map(([k, x]) => `<${k}>${e(x)}</${k}>`).join("\n")}\n</body>\n</html>\n`;
+  return `${b.map(([k, x]) => (kind === "md" ? `${k === "h1" ? "# " : k === "h2" ? "## " : ""}${x.replace(/([\\`*_[\]<>])/g, "\\$1").replace(/^([-+#])/, "\\$1").replace(/^(\d+)([.)])/, "$1\\$2")}` : x)).join("\n\n")}\n`;
+}

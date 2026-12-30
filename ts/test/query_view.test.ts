@@ -1,3 +1,4 @@
+import { QUERY_REG } from "../src/query.generated.js";
 /** LynkQuery's screens on the sample: every page draws, every word exists and is used, typed text never becomes code, and roles hold. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -8,7 +9,7 @@ import { qySift } from "../src/querysift.js";
 import { qyBranchSpots } from "../src/queryrank.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { qyFacts, qyGtin } from "../src/querycheck.js";
-import { qyAim, qyTextRuns } from "../src/querywords.js";
+import { qyAim, qyTextBlocks, qyTextFile, qyTextRuns } from "../src/querywords.js";
 import { qsWorld } from "../src/querysample.js";
 import { qyLow } from "../src/querylive.js";
 
@@ -188,4 +189,14 @@ test("a topic in search and in AI answers beside each other, and round numbers o
   assert.match(card(), /Bestseller Average place: 19 .*No question for AI assistants about it yet/); assert.match(card(), /Loaves Average place: 1\.2 .*Visits: 402\. Before: 351\. · AI answers that name you: 11 of 16 · Questions: 2/);
   assert.equal(q.tag("Ama", S, "birthday cake kigali", "Bestseller", false).ok, true); assert.doesNotMatch(card(), /Bestseller/, "a label nothing carries is no topic");
   v.act("go:home"); v.act("all:qy_nw"); assert.match(plain(), /1000 visits in 28 days/); assert.doesNotMatch(plain(), /500 visits in 28 days/); v.act("go:visitors"); const r = plain().split("Round numbers you reached")[1]!; assert.match(r, /1000 visits in 28 days/); assert.match(r, /250 visits from search in 28 days/); assert.match(r, /or before/);
+});
+test("what people look for on a kind of page, a question that rests, and the text as a file", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.f["ppword"] = "rye bread"; v.act("go:words"); let h = plain();
+  assert.match(h, /What people look for on this kind of page: One product/, "three of the four pages read say they are a product"); assert.match(h, /What it is made of, size and weight/); assert.match(h, /Whether you have it now, delivery and returns/);
+  v.f["ppkind"] = "compare"; h = plain(); assert.match(h, /this kind of page: Comparison/); assert.match(h, /A table with the differences/); v.f["ppword"] = "a word without a plan"; assert.match(plain(), /this kind of page: Comparison/, "a chosen kind helps before any page is read"); v.f["ppword"] = "rye bread"; v.f["ppkind"] = "none"; assert.doesNotMatch(plain(), /What people look for on this kind/);
+  const x = q.questions(S)[0]!.question; assert.equal(q.askEvery("Ama", S, x, 5).ok, false); assert.equal(q.askEvery("Ama", S, x, QUERY_REG.answers.paused).ok, true); v.act("go:answers"); assert.match(plain(), /Not asked for now, answers stay/);
+  const b = qyTextBlocks("# Rye <b>bread</b>\n\nPrices:\nA loaf costs 3*200.\n1. Fresh\n## Order\nCall us", ["prices"]); assert.deepEqual(b.map((y) => y[0]), ["h1", "h2", "p", "p", "h2", "p"]);
+  const html = qyTextFile(b, "html", "en", "ltr"); assert.match(html, /<title>Rye &lt;b&gt;bread&lt;\/b&gt;<\/title>/); assert.ok(!html.includes("<b>")); assert.match(html, /<h2>Prices<\/h2>\n<p>A loaf costs 3\*200\.<\/p>/); assert.match(qyTextFile(b, "html", "ar", "rtl"), /<html lang="ar" dir="rtl">/);
+  assert.equal(qyTextFile(b, "md", "en", "ltr"), "# Rye \\<b\\>bread\\</b\\>\n\n## Prices\n\nA loaf costs 3\\*200.\n\n1\\. Fresh\n\n## Order\n\nCall us\n"); assert.equal(qyTextFile(b, "txt", "en", "ltr").split("\n\n")[1], "Prices");
+  v.act("go:words"); assert.ok(!plain().includes('data-qy="save:text:html"')); v.f["mytext"] = "One line"; assert.ok(plain().includes('data-qy="save:text:html"'));
 });

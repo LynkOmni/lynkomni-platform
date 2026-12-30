@@ -5,6 +5,7 @@ nothing waits or the plan's pages are used. Every page is boiled down when it ar
 the one before: what is new, what is fixed, and what came back. A page that was not read this time is never called fixed.
 
 Pages from the web are read by a separate program (services/workers/query_check.mjs) without keys or network, with a time and memory limit."""
+import collections
 import calendar, codecs
 import datetime as dt
 import hashlib
@@ -54,6 +55,12 @@ def strip(address, drop):
     if not q: return address
     keep = [x for x in extra.split("&") if not any(x.partition("=")[0] == d or (d.endswith("*") and x.startswith(d[:-1])) for d in drop)]
     return p + ("?" + "&".join(keep) if keep else "")
+
+
+def apart(old, new):
+    """How many hundredths of a text are other words now, wherever they stand; None for a text too short to say. Scripts without blanks count letter by letter."""
+    cut = lambda x: collections.Counter(re.findall(r"[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]|[^\W\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]+", x.lower())); a, b = cut(old), cut(new); n = max(a.total(), b.total())
+    return None if n < Q.REG["scope"]["share_words"] else 100 - (a & b).total() * 100 // n
 
 
 def outside(address, scope):
@@ -330,8 +337,8 @@ class QueryCheck:
             s.db.executemany("insert into qy_own(owner, site, address, path, day, what, was, now) values(?,?,?,?,?,'taken',?,?)", [(x["owner"], x["site"], x["address"], path, day, before[i], v) for i, v in own.get("taken", []) if i in before and before[i] != v])
         if own: s.db.executemany("insert into qy_taken values(?,?,?,?,?)", [(x["owner"], x["site"], i, x["address"], v) for i, v in own.get("taken", [])])
         if own: s.db.executemany("insert into qy_rulehit values(?,?,?,?,?)", [(x["owner"], x["site"], i, x["address"], int(i in own["broken"])) for i in own["asked"]])
-        own = page.pop("list", None) if page else None
-        s.q._keep_page(x["owner"], x["address"], page["title"] if own else "", own["heads"] if own else "", own["text"] if own else "", own is None, t)
+        own = page.pop("list", None) if page else None; was = s.db.execute("select read_at from qy_list where owner=? and address=?", (x["owner"], x["address"])).fetchone()
+        s.q._keep_page(x["owner"], x["address"], page["title"] if own else "", own["heads"] if own else "", own["text"] if own else "", own is None, t); s._text_moved(x, was and _today(was[0]), t)
         s._names(x, page.pop("inside", []) if page else [], page)
         if page:
             s._uses(x["owner"], x["site"], x["address"], page.pop("uses", None)); goods = page.pop("goods", None) or []; s.db.execute("delete from qy_good where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"]))
@@ -374,6 +381,15 @@ class QueryCheck:
         path, day = urllib.parse.urlsplit(x["address"]).path or "/", Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t))
         s.db.executemany("insert into qy_own(owner, site, address, path, day, what, was, now) values(?,?,?,?,?,?,?,?)", [(*key, path, day, c["what"], c["was"], c["now"]) for c in kept["changes"] if facts.get("known") or c["what"] != "new"])
 
+    def _text_moved(s, x, was, t):
+        """More of a page's text changed at once than the owner wants to miss: told as one of the changes, with how much of it is another one now."""
+        key, day = (x["owner"], x["site"], x["address"]), _today(t); least = s.scope(*key[:2])["share"]
+        if not least or not was: return
+        r = s.db.execute("select w.words, l.words, p.kept from qy_was w join qy_list l on l.owner=w.owner and l.address=w.address join qy_print p on p.owner=w.owner and p.address=w.address where w.owner=? and w.site=? and w.address=? and w.day=?", (*key, day)).fetchone()
+        if not r or (json.loads(r[2]).get("since") or "") < was or s.db.execute("select 1 from qy_own where owner=? and site=? and address=? and day=? and what='text_much'", (*key, day)).fetchone(): return
+        n = apart(r[0], r[1])
+        if n is not None and n >= least: s.db.execute("insert into qy_own(owner, site, address, path, day, what, was, now) values(?,?,?,?,?,'text_much','',?)", (*key, urllib.parse.urlsplit(x["address"]).path or "/", day, f"{n}%"))
+
     def _since(s, old, now, t):
         """Since when a page's text is the same. Read once with its scripts and once without, the difference is ours, so the day stays."""
         old = json.loads(old[0]) if old else {}
@@ -413,7 +429,7 @@ class QueryCheck:
 
     # ---- what a check reads (through query_keep.apply)
     def scope(s, owner, site):
-        r = s.db.execute("select leave, most, every, more from qy_scope where owner=? and site=?", (owner, site)).fetchone(); plain = {"only": [], "exact": False, "drop": [], "slow": False, "day": None, "hour": None, "zone": "", "lang": "", "limits": {}, "copy": False, "deep": None, "still": Q.REG["scope"]["still_usual"], "few": 1}
+        r = s.db.execute("select leave, most, every, more from qy_scope where owner=? and site=?", (owner, site)).fetchone(); plain = {"only": [], "exact": False, "drop": [], "slow": False, "day": None, "hour": None, "zone": "", "lang": "", "limits": {}, "copy": False, "deep": None, "still": Q.REG["scope"]["still_usual"], "few": 1, "share": None}
         return {"leave": json.loads(r[0]), "most": r[1], "every": r[2], **plain, **json.loads(r[3] or "{}")} if r else {"leave": [], "most": None, "every": "week", **plain}
 
     def _scope(s, owner, d, at, now):
@@ -422,10 +438,10 @@ class QueryCheck:
         only, drop = ([str(x).strip() for x in d.get(k) or []] if isinstance(d.get(k) or [], list) else None for k in ("only", "drop")); day, hour, zone = d.get("day"), d.get("hour"), d.get("zone") or ""
         if only is None or drop is None or len(only) > R["only_most"] or len(drop) > R["drop_most"] or any(not x.startswith("/") or len(x) > R["letters"] for x in only) or any(not re.fullmatch(r"[\w.\[\]-]{1,60}\*?|\*", x) for x in drop): raise Refused("not_complete")
         if (day is not None and (type(day) is not int or not 0 <= day <= 6)) or (hour is not None and (type(hour) is not int or not 0 <= hour <= 23)) or ((day is None) != (hour is None)) or (day is not None and zone not in zoneinfo.available_timezones()): raise Refused("not_complete")
-        more = {"only": only, "exact": bool(d.get("exact")) and bool(only), "drop": drop, "slow": bool(d.get("slow")), "day": day, "hour": hour, "zone": zone if day is not None else "", "lang": d.get("lang") or "", "limits": d.get("limits") or {}, "copy": bool(d.get("copy")), "deep": d.get("deep"), "still": d.get("still", R["still_usual"]), "few": d.get("few", 1)}
+        more = {"only": only, "exact": bool(d.get("exact")) and bool(only), "drop": drop, "slow": bool(d.get("slow")), "day": day, "hour": hour, "zone": zone if day is not None else "", "lang": d.get("lang") or "", "limits": d.get("limits") or {}, "copy": bool(d.get("copy")), "deep": d.get("deep"), "still": d.get("still", R["still_usual"]), "few": d.get("few", 1), "share": d.get("share")}
         if not isinstance(more["limits"], dict) or not set(more["limits"]) <= set(R["limits"]) or any(type(v) is not int or not 2 <= v <= R["limits_kb"].get(k, R["limit_most"]) for k, v in more["limits"].items()): raise Refused("not_complete")
         if more["deep"] is not None and (type(more["deep"]) is not int or not 0 <= more["deep"] <= R["deep_most"]): raise Refused("not_complete")
-        if type(more["still"]) is not int or more["still"] not in R["still_months"] or type(more["few"]) is not int or not 1 <= more["few"] <= R["few_most"]: raise Refused("not_complete")
+        if type(more["still"]) is not int or more["still"] not in R["still_months"] or type(more["few"]) is not int or not 1 <= more["few"] <= R["few_most"] or more["share"] not in (None, *R["share"]): raise Refused("not_complete")
         if not more["copy"]: s.db.execute("delete from qy_copy where owner=? and site=?", (owner, site))
         if not isinstance(more["lang"], str) or not re.fullmatch(r"([a-z]{2,3}(-[A-Za-z]{2,4})?)?", more["lang"]): raise Refused("not_complete")
         s.db.execute("insert or replace into qy_scope values(?,?,?,?,?,?)", (owner, site, json.dumps(l), d["most"], d["every"], json.dumps(more))); s._left_out(owner, site); return site

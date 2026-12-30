@@ -75,6 +75,18 @@ class Check(unittest.TestCase):
         self.w.pages["/rye"] = self.w.pages["/rye"].replace(b"<h1>", b"<h2>").replace(b"</h1>", b"</h2>"); self.run_all(); self.assertEqual(self.c.report("m", SITE)["last"]["back"], len(came)); self.assertEqual(made()["gone"]["all"], 0, "what came back was not done"); self.assertEqual(len(self.c.report("m", SITE)["history"]), 4)
         row = next(r for r in self.c.rows("m") if r["id"] == f"{one} {AT}/rye"); self.assertEqual((row["state"], row["came_back"]), ("open", 1)); self.assertGreater(row["first_seen"], T)
 
+    def test_told_when_much_of_a_text_changed_at_once(self):
+        """By hand: 40 words, 10 of them other ones = 25 of 100; the order does not count; a short text says nothing. 40 of 80 words of a page are other ones: 50."""
+        W = lambda a, b: " ".join(f"word{i}" for i in range(a, b)); self.assertEqual([C.apart(W(0, 40), W(10, 50)), C.apart(W(0, 40), " ".join(reversed(W(0, 40).split()))), C.apart(W(0, 40), W(0, 40) + " " + W(50, 90)), C.apart("a b", "c d"), C.apart("今日は良い天気です" * 4, "明日は良い天気です" * 4)], [25, 0, 50, None, 12])
+        page = lambda a, b: f'<html lang="en"><head><title>Rye bread of the bakery</title></head><body><main><h1>Rye</h1><p>{W(a, b)}</p></main></body></html>'.encode()
+        n = [0]
+        def go(v): n[0] += 1; r = self.q.keep.apply("m", "Ama", "owner", "phone", [{"seq": n[0], "at": T + n[0], "kind": "scope", "data": {"site": SITE, "leave": [], "most": None, "every": "week", "share": v}}], T + 900)[0]; return r["why"] or r["state"]
+        told = lambda: self.q.db.execute("select path, now from qy_own where what='text_much' order by id").fetchall()
+        self.assertEqual([go(5), go("25"), go(25)], ["not_complete", "not_complete", "accepted"]); self.assertEqual(self.c.scope("m", SITE)["share"], 25)
+        self.w.pages["/rye"] = page(0, 80); self.run_all(); self.assertEqual(told(), []); self.t += 7 * 86400; self.w.pages["/rye"] = page(8, 88); self.run_all(); self.assertEqual(told(), [], "a tenth is under the limit")
+        self.t += 7 * 86400; self.w.pages["/rye"] = page(48, 128); self.run_all(); self.assertEqual(told(), [("/rye", "50%")]); self.t += 7 * 86400; self.run_all(); self.assertEqual(len(told()), 1, "told once")
+        self.assertIn("text_much", [r["what"] for r in self.c.own_changes("m", SITE, self.t)]); go(None); self.t += 7 * 86400; self.w.pages["/rye"] = page(300, 400); self.run_all(); self.assertEqual(len(told()), 1, "nothing is told when it was not asked for")
+
     def test_texts_nobody_changed_and_few_own_links(self):
         """The text counts from the day it was last different; a price that changes starts it again; menus do not count."""
         P = lambda text, menu="": f'<html lang="en"><head><title>Rye bread of the bakery</title></head><body><nav>{menu}</nav><main><h1>Rye</h1><p>{text}</p></main></body></html>'

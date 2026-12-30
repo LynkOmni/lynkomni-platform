@@ -133,7 +133,7 @@ class QueryAsk:
     def _askwho(s, owner, d, at, now):
         """Which assistants get this question: ids of connected ones, or None for every one that is connected, also later ones."""
         site, l, land = s.q.keep._own(owner, d["site"]), d["assistants"], d.get("country") or ""; group = " ".join(str(d.get("group") or "").split())[:40]; every = d.get("every") or R["every_days"]
-        if type(every) is not int or every not in R["every"]: raise Refused("not_complete")
+        if type(every) is not int or every not in (*R["every"], R["paused"]): raise Refused("not_complete")
         if not s.db.execute("select 1 from qy_question where owner=? and site=? and question=?", (owner, site, d["question"])).fetchone(): raise Refused("not_found")
         s.db.execute("delete from qy_askwho where owner=? and site=? and question=?", (owner, site, d["question"]))
         if land and (land not in Q.LANDS or not any(a["lands"] and (l is None or a["assistant"] in l) for a in s.accounts(owner, now))): raise Refused("not_complete")
@@ -186,8 +186,8 @@ class QueryAsk:
             if a["state"] != "on": continue
             ref, left = s.db.execute("select secret_ref from qy_ai where owner=? and assistant=?", (owner, a["assistant"])).fetchone()[0], a["most"] - a["used"]
             who = {(x, q): json.loads(l) for x, q, l in s.db.execute("select site, question, assistants from qy_askwho where owner=? and assistants is not null", (owner,))}; land = {(x, q): c for x, q, c in s.db.execute("select site, question, country from qy_askwho where owner=? and country<>''", (owner,))}; pause = {(x, q): _today(t - e * Q.DAY) for x, q, e in s.db.execute("select site, question, every from qy_askwho where owner=? and every<>?", (owner, R["every_days"]))}
-            due = s.db.execute("select q.site, q.question, q.fact, max(x.day) from qy_question q left join qy_answer x on x.owner=q.owner and x.site=q.site and x.question=q.question and x.assistant=? where q.owner=? group by q.site, q.question having max(x.day) is null or max(x.day)<=? order by max(x.day), q.at", (a["assistant"], owner, _today(t - R["every"][0] * Q.DAY))).fetchall(); usual = _today(t - R["every_days"] * Q.DAY)
-            due = [r for r in due if a["assistant"] in who.get((r[0], r[1]), [a["assistant"]]) and (a["lands"] or (r[0], r[1]) not in land) and (r[3] is None or r[3] <= pause.get((r[0], r[1]), usual))]          # an assistant that cannot answer as from that country is not asked, because its answer would be another one
+            due = s.db.execute("select q.site, q.question, q.fact, max(x.day) from qy_question q left join qy_answer x on x.owner=q.owner and x.site=q.site and x.question=q.question and x.assistant=? where q.owner=? group by q.site, q.question having max(x.day) is null or max(x.day)<=? order by max(x.day), q.at", (a["assistant"], owner, _today(t - R["every"][0] * Q.DAY))).fetchall(); usual = _today(t - R["every_days"] * Q.DAY); rests = {tuple(z) for z in s.db.execute("select site, question from qy_askwho where owner=? and every=?", (owner, R["paused"]))}          # not asked for now; its answers stay
+            due = [r for r in due if a["assistant"] in who.get((r[0], r[1]), [a["assistant"]]) and (a["lands"] or (r[0], r[1]) not in land) and (r[3] is None or r[3] <= pause.get((r[0], r[1]), usual)) and (r[0], r[1]) not in rests]          # an assistant that cannot answer as from that country is not asked, because its answer would be another one
             for site, question, fact, _ in due[:max(0, min(left, most - n))]:
                 c = land.get((site, question), ""); r = s.source.ask(a["assistant"], ref, question, **({"country": c} if c else {}))
                 if not r["ok"]:

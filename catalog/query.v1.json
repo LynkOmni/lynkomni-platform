@@ -244,7 +244,7 @@
   "rows": 50
  },
  "answers": {
-  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28, "groups_max": 20, "paths_shown": 50, "every": [1, 7, 14, 28], "window_most": 366, "window_shown": 10, "both_shown": 20,
+  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28, "groups_max": 20, "paths_shown": 50, "every": [1, 7, 14, 28], "paused": 36500, "window_most": 366, "window_shown": 10, "both_shown": 20,
   "repeat_min": 3,
   "weeks": 13,
   "again_days": 14,
@@ -371,6 +371,16 @@
  "rounds": {
   "figures": ["visits", "search"], "steps": [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000, 2500000, 5000000, 10000000, 100000000, 1000000000], "shown": 10,
   "rule": "Round numbers of visits in 28 whole days, all together and from search, looked at once a day. Each is told once, on the day it is reached for the first time; what a business had already when this began is kept without news. Nothing is said before 28 days were counted."
+ },
+ "page_kinds": {
+  "article": {"data": ["Article", "BlogPosting", "NewsArticle"], "parts": ["answer", "ask", "photos", "author", "sources"]},
+  "guide": {"data": ["HowTo", "Recipe"], "parts": ["answer", "steps", "photos", "ask", "author"]},
+  "product": {"data": ["Product"], "parts": ["price", "photos", "inside", "stock", "who", "reviews", "ask"]},
+  "service": {"data": ["Service", "ProfessionalService"], "parts": ["who", "steps", "price", "area", "reviews", "ask"]},
+  "place": {"data": ["LocalBusiness", "Bakery", "Restaurant", "Store", "Organization"], "parts": ["where", "photos", "price", "reviews", "ask"]},
+  "compare": {"data": [], "parts": ["answer", "table", "price", "pick", "sources"]},
+  "list": {"data": ["ItemList", "CollectionPage"], "parts": ["answer", "photos", "price", "pick"]},
+  "event": {"data": ["Event"], "parts": ["when", "where", "price", "photos", "ask"]}
  },
  "goods": {
   "of_page": 20, "shown": 30, "file_most": 20000, "name_most": 150, "about_most": 5000, "brand_most": 70, "id_most": 50, "file": "products.txt",
@@ -3775,6 +3785,8 @@
   "deep_most": 20,
   "still_months": [3, 6, 12, 24],
   "still_usual": 12,
+  "share": [10, 25, 50, 75],
+  "share_words": 30,
   "few_most": 20,
   "copies_most": 5000,
   "copy_bytes": 1000000,
