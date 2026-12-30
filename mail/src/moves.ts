@@ -20,7 +20,8 @@ export class Moves {
     this.s.run("INSERT INTO moves (id, kind, name, state, at, total, old) VALUES (?, ?, ?, ?, ?, ?, ?)", id, kind, name.slice(0, 200), kind === "sign-in" ? "ready" : "going", now, all, old ? JSON.stringify(old) : ""); return id;
   }
   /** The last one with the company's key from this old mailbox. */
-  firm(name: string): Move | null { const r = one<Row>(this.s, `SELECT ${COLS} FROM moves WHERE kind = 'firm' AND name = ? ORDER BY at DESC, id DESC LIMIT 1`, name); return r ? { ...r } as unknown as Move : null; }
+/** The newest one that the admin started for this old address. Compared here and not by the database: under our own lock a name looks different every time. */
+  firm(name: string): Move | null { return this.s.all<Row>(`SELECT ${COLS} FROM moves WHERE kind = 'firm' ORDER BY at DESC, id DESC`).map((r) => ({ ...r }) as unknown as Move).find((m) => m.name === name) ?? null; }
   list(): Move[] { return this.s.all<Row>(`SELECT ${COLS} FROM moves WHERE state != 'ready' ORDER BY at DESC, id LIMIT 50`).map((r) => ({ ...r }) as unknown as Move); }
   one(id: string): Move { const r = one<Row>(this.s, `SELECT ${COLS} FROM moves WHERE id = ?`, id); if (!r) throw new MailError("move_unknown", id); return { ...r } as unknown as Move; }
   old(id: string): OldHome | null { const o = one<{ old: string }>(this.s, "SELECT old FROM moves WHERE id = ?", id)?.old; return o ? JSON.parse(o) as OldHome : null; }

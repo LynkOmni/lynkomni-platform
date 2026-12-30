@@ -149,6 +149,19 @@ class Apart(unittest.TestCase):
             with open(p, encoding="utf-8") as f:
                 self.assertIsNone(re.search(r"@[a-z0-9.-]*omni\.com|@[a-z0-9.-]*shi\.com", f.read()), p)
 
+    def test_no_question_compares_what_is_locked(self):
+        """Under our own lock the same words look different every time, so the database can't compare them: it would find nothing and say nothing."""
+        locked = {t: re.findall(r'(\w+): "(?:all|file)"', cols) for t, cols in re.findall(r"(\w+): \{([^{}]*)\}", read("mail", "src", "hush.ts"))}
+        locked = {t: c for t, c in locked.items() if c}
+        self.assertGreater(len(locked), 50)
+        for p in code("src"):
+            if p.endswith("hush.ts"):
+                continue
+            with open(p, encoding="utf-8") as f:
+                for m in re.finditer(r"\b(?:FROM|UPDATE)\s+(" + "|".join(locked) + r")\b[^\"`]*?\bWHERE([^\"`]*)", f.read()):
+                    for c in locked[m.group(1)]:
+                        self.assertIsNone(re.search(r"\b" + c + r"\s*(?:=|!=|LIKE\b|IN\b)(?!\s*'')", m.group(2)), f"{os.path.basename(p)}: {m.group(0)[:160]}")
+
 
 if __name__ == "__main__":
     unittest.main()
