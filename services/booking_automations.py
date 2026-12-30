@@ -117,7 +117,7 @@ class BookingAutomations:
         for k, a in s.alerts.items():
             if a["person"] != person or a["state"] != "on": continue
             if a["ask"]["date"] < day: a["state"] = "over"; continue
-            q = s.quote(a["listing"], a["ask"])
+            q = s.quote(a["listing"], {**a["ask"], "now": now})
             if not q or q["currency"] != a["currency"] or q["total"] > a["under"]: continue          # another currency is never converted
             a["state"], a["at_price"] = "told", q["total"]; told += 1
             s.p.notifier.notify("booking_price_fell", person, f"price:{a['id']}", now, record=a["id"], facts={"amount_minor": q["total"], "currency": q["currency"]})

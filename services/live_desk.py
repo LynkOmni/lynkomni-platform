@@ -60,8 +60,7 @@ class LiveDesk:
         s.t = int(time.time() if now is None else now); a = a or {}
         if not person or not isinstance(a, dict): return no("none")
         if op == "shelf": return {"ok": True, "rows": s.shelf(s.t)}
-        if op in ("save", "saved") and not m:                             # what a person saved lies in one place for all of LynkBooking (services/booking_orders.py)
-            O = s.p.bookings.orders; return {"ok": True, "saved": O.saved(person)} if op == "saved" else O.save(person, a.get("kind"), a.get("id"), a.get("on") is not False)
+        if not m and (r := s.p.booking_person.call(person, op, a, s.t)) is not None: return r                             # saved things and followed prices lie with the person
         f = s.ops.get(op)
         if f is None or not m or s.p.business.db.execute("select 1 from biz where lynkoid=?", (m,)).fetchone() is None: return no("none")
         e = s.engine(m)

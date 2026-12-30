@@ -8,7 +8,7 @@ from tests.test_lines_cloud import D, H, RULES, Base as Lines
 KINDS = {"low": -1000, "free": 1500}
 
 
-class Trips(Lines):
+class TripBase(Lines):
     def setUp(self):
         super().setUp(); stops = [{"name": n, "min": i * 60, "zone": "Africa/Kigali"} for i, n in enumerate(("Huye", "Muhanga", "Kigali"))]
         self.act("max", "add_route", [{"svc": "bus", "name": "North", "company": "Volta", "currency": "RWF", "stops": stops, "rules": RULES, "fares": [{"from": 0, "upto": [0, 3000, 5000]}], "papers": None}]); self.north = list(self.e().s["routes"])[-1]
@@ -25,6 +25,7 @@ class Trips(Lines):
     def trips(self, who="cu1"): return self.yes(who, "trips")["trips"]
     def due_back(self): return sum(o["owed_back"] for o in self.e().s["orders"].values())
 
+class Trips(TripBase):
     def test_there_and_back_are_one_payment_and_nothing_is_booked_before_it(self):
         r = self.order(self.leg(self.t1, n=2), self.leg(self.b1, n=2), key="x", adds={"big": 1, "meal": 1}); self.assertTrue(r["ok"], r); self.assertEqual(r["total"], 2 * (2 * 5000 + 900 + 2 * 1500)); self.assertEqual(self.order(self.leg(self.t1, n=2), self.leg(self.b1, n=2), key="x")["trip"], r["trip"], "the same press twice is one journey"); self.assertEqual(len(self.e().s["orders"]), 2)
         x = self.trips()[0]; self.assertEqual((x["state"], x["adds"]), ("held", {"big": 1, "bicycle": 0, "meal": 1})); self.assertEqual(self.do("cu1", "pay", order=x["legs"][0]["order"])["why"], "state", "one way alone is never paid"); self.assertEqual(self.log(), [])

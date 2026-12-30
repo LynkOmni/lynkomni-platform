@@ -100,6 +100,7 @@ class LiveLines:
         s.t = int(time.time() if now is None else now); a = a or {}
         if not person or not isinstance(a, dict): return no("none")
         if op == "shelf": return {"ok": True, "rows": s.shelf(a.get("svc"), s.t, True)}
+        if not m and (r := s.p.booking_person.call(person, op, a, s.t)) is not None: return r
         if op in s.over:
             try: return s.over[op](person, a)
             except (KeyError, TypeError, ValueError, AttributeError, IndexError): s.live.clear(); return no("none")

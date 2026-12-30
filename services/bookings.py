@@ -143,7 +143,7 @@ class LiveBookings:
         """person: from the signed-in session, never from the page. m: the business the booking is with."""
         s.t = int(time.time() if now is None else now); f = s.ops.get(op)
         if op == "shelf" and person and isinstance(a or {}, dict): rows = s.shelf((a or {}).get("svc") or None, s.t); return {"ok": True, "rows": rows[:SHELF_MOST], "more": len(rows) > SHELF_MOST}      # of no single business
-        if op in ("saved", "save") and person and isinstance(a or {}, dict): return {"ok": True, "saved": s.orders.saved(person)} if op == "saved" else s.orders.save(person, (a or {}).get("kind"), (a or {}).get("id"), (a or {}).get("on") is not False)
+        if op not in s.ops and (r := s.p.booking_person.call(person, op, a or {}, s.t)) is not None: return r                             # saved things and followed prices lie with the person
         if f is None or not isinstance(a or {}, dict) or not person: return B.no("none")
         e = s.engine(m)
         try: r = f(e, m, person, a or {})

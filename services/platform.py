@@ -204,6 +204,8 @@ class Platform(_Base):
         from services.rentals import Rentals
         s.rentals = Rentals(s)                                      # rented vehicles on the live bookings (section 8)
         from services.rides import Rides
+        from services.booking_person import BookingPerson
+        s.booking_person = BookingPerson(s)                         # what lies with the person: saved things and followed prices, for all of LynkBooking (section 8)
         s.rides = Rides(s)                                          # taxis and airport transfers on the live bookings (section 8)
         from services.shows import Events
         s.shows = Events(s)                                         # events and cinema on the live bookings (section 8)
