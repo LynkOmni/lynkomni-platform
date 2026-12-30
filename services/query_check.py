@@ -429,7 +429,7 @@ class QueryCheck:
 
     # ---- what a check reads (through query_keep.apply)
     def scope(s, owner, site):
-        r = s.db.execute("select leave, most, every, more from qy_scope where owner=? and site=?", (owner, site)).fetchone(); plain = {"only": [], "exact": False, "drop": [], "slow": False, "day": None, "hour": None, "zone": "", "lang": "", "limits": {}, "copy": False, "deep": None, "still": Q.REG["scope"]["still_usual"], "few": 1, "share": None}
+        r = s.db.execute("select leave, most, every, more from qy_scope where owner=? and site=?", (owner, site)).fetchone(); plain = {"only": [], "exact": False, "drop": [], "slow": False, "day": None, "hour": None, "zone": "", "lang": "", "limits": {}, "copy": False, "deep": None, "still": Q.REG["scope"]["still_usual"], "few": 1, "share": None, "apart": []}
         return {"leave": json.loads(r[0]), "most": r[1], "every": r[2], **plain, **json.loads(r[3] or "{}")} if r else {"leave": [], "most": None, "every": "week", **plain}
 
     def _scope(s, owner, d, at, now):
@@ -438,7 +438,8 @@ class QueryCheck:
         only, drop = ([str(x).strip() for x in d.get(k) or []] if isinstance(d.get(k) or [], list) else None for k in ("only", "drop")); day, hour, zone = d.get("day"), d.get("hour"), d.get("zone") or ""
         if only is None or drop is None or len(only) > R["only_most"] or len(drop) > R["drop_most"] or any(not x.startswith("/") or len(x) > R["letters"] for x in only) or any(not re.fullmatch(r"[\w.\[\]-]{1,60}\*?|\*", x) for x in drop): raise Refused("not_complete")
         if (day is not None and (type(day) is not int or not 0 <= day <= 6)) or (hour is not None and (type(hour) is not int or not 0 <= hour <= 23)) or ((day is None) != (hour is None)) or (day is not None and zone not in zoneinfo.available_timezones()): raise Refused("not_complete")
-        more = {"only": only, "exact": bool(d.get("exact")) and bool(only), "drop": drop, "slow": bool(d.get("slow")), "day": day, "hour": hour, "zone": zone if day is not None else "", "lang": d.get("lang") or "", "limits": d.get("limits") or {}, "copy": bool(d.get("copy")), "deep": d.get("deep"), "still": d.get("still", R["still_usual"]), "few": d.get("few", 1), "share": d.get("share")}
+        more = {"only": only, "exact": bool(d.get("exact")) and bool(only), "drop": drop, "slow": bool(d.get("slow")), "day": day, "hour": hour, "zone": zone if day is not None else "", "lang": d.get("lang") or "", "limits": d.get("limits") or {}, "copy": bool(d.get("copy")), "deep": d.get("deep"), "still": d.get("still", R["still_usual"]), "few": d.get("few", 1), "share": d.get("share"), "apart": d.get("apart") or []}
+        if not isinstance(more["apart"], list) or len(more["apart"]) > R["drop_most"] or any(not isinstance(x, str) or not re.fullmatch(r"[\w.\[\]-]{1,60}\*?|\*", x) for x in more["apart"]): raise Refused("not_complete")
         if not isinstance(more["limits"], dict) or not set(more["limits"]) <= set(R["limits"]) or any(type(v) is not int or not 2 <= v <= R["limits_kb"].get(k, R["limit_most"]) for k, v in more["limits"].items()): raise Refused("not_complete")
         if more["deep"] is not None and (type(more["deep"]) is not int or not 0 <= more["deep"] <= R["deep_most"]): raise Refused("not_complete")
         if type(more["still"]) is not int or more["still"] not in R["still_months"] or type(more["few"]) is not int or not 1 <= more["few"] <= R["few_most"] or more["share"] not in (None, *R["share"]): raise Refused("not_complete")

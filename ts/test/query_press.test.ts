@@ -20,12 +20,12 @@ async function press(d: D, rounds = 3): Promise<{ n: number; wrong: string[]; ki
       const k = `${p} ${a.split(":")[0]}`; v.page = p; if (seen.has(k) || !v.draw().includes(`data-qy="${a.replace(/&/g, "&amp;")}"`)) continue; seen.add(k); Object.assign(v.f, BOXES); for (const x of d.link.world!.ai.result.look) v.f[`look_${x.id}`] = "4000";
       const live = d.link.world!.live, had = live.changes.length, waits = d.link.waits; v.act(a); const note = v.note, sent = live.changes.length - had + (d.link.waits - waits); v.draw();
       if (note && (note.text === undefined || [W["qy_why_no_door"], W["qy_why_not_allowed"], W["qy_why_only_owner"]].includes(note.text))) wrong.push(`${k}: ${note.text}`); if (note?.ok && DONE.includes(note.text) && !sent) wrong.push(`${k}: says done, and nothing was sent`);
-      d.link.refused.length = 0; if (await d.link.sync() === "closed") { wrong.push(`${k}: closed`); return { n: seen.size, wrong, kinds: seen }; } await tick(2); for (const c of d.link.world!.live.changes.filter((y) => y.state === "failed" && y.why !== "not_clear")) wrong.push(`${k}: ${c.kind} ${c.why}`); for (const c of d.link.refused) wrong.push(`${k}: ${c.kind} ${c.why}`); d.link.world!.live.changes.length = 0; v.fresh(d.link.world!);
+      d.link.refused.length = 0; if (await d.link.sync() === "closed") { wrong.push(`${k}: closed`); return { n: seen.size, wrong, kinds: seen }; } await tick(2); for (const c of d.link.world!.live.changes.filter((y) => y.state === "failed" && y.why !== "not_clear")) wrong.push(`${k}: ${c.kind} ${c.why}`); for (const c of d.link.refused.filter((y) => y.why !== "rests")) wrong.push(`${k}: ${c.kind} ${c.why}`); d.link.world!.live.changes.length = 0; v.fresh(d.link.world!);
     }
   }
   return { n: seen.size, wrong, kinds: seen };
 }
-/** "not_clear" is an honest answer: LynkAssist found nothing true that fits. */
+/** "not_clear" is an honest answer: LynkAssist found nothing true that fits. So is "rests", once the owner's button has put the website to rest. */
 const doors = { task: () => "task-1", taskOpen: () => true, ads: () => "LOAD-1" };
 
 test("a reader and a client's person find no button that is refused, and change nothing", async () => {

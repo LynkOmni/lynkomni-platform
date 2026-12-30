@@ -47,6 +47,7 @@
 .qv-field :is(input, textarea) { inline-size: 100%; box-sizing: border-box; min-block-size: 48px; padding: 10px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 16px/1.4 var(--font-body); }
 .qv-two { display: grid; gap: 12px; }
 .qv-runs p { white-space: normal; overflow-wrap: anywhere; } .qv-runs del { background: var(--status-danger-bg); color: var(--status-danger-text); } .qv-runs ins { background: var(--status-success-bg); color: var(--status-success-text); }
+.qv-fix del, .qv-fix ins { display: block; white-space: normal; overflow-wrap: anywhere; } .qv-fix del { background: var(--status-danger-bg); color: var(--status-danger-text); } .qv-fix ins { background: var(--status-success-bg); color: var(--status-success-text); text-decoration: none; }
 .qv-dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 124px), 1fr)); gap: 12px; }
 .qv-dl dt { color: var(--text-secondary); font-size: 14px; }
 .qv-dl dd { margin: 0; font: 700 20px var(--font-heading); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }

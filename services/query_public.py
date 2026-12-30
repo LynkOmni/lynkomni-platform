@@ -3,6 +3,7 @@
     status, headers, body = answer(cloud, method, path, headers, body)
 
 /lynk.js                      the script a business puts on its own website (web/query/lynk.js)
+/lynk-fix.js                  its second part, which it brings itself where approved changes are switched on (web/query/lynk-fix.js)
 /<key>/count, found, speed    a visit, a search in the website's box, how fast a page felt, and done (a call, an email, a file, a form): totals only; the answer is always the same
 /<key>/pages.json             the pages the search box reads
 /<key>/fixes.json             approved titles and descriptions
@@ -20,13 +21,13 @@ from services import query as Q
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY, TICKET = r"([A-Za-z0-9_-]{10,80})", r"([A-Za-z0-9_-]{10,80})"
 SAFE = {"access-control-allow-origin": "*", "cross-origin-resource-policy": "cross-origin", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer"}
-_SCRIPT = []
+_SCRIPT = {}
 
 
-def _script():
-    if not _SCRIPT:
-        with open(os.path.join(HERE, "web", "query", "lynk.js"), "rb") as f: _SCRIPT.append(f.read())
-    return _SCRIPT[0]
+def _script(name):
+    if name not in _SCRIPT:
+        with open(os.path.join(HERE, "web", "query", name), "rb") as f: _SCRIPT[name] = f.read()
+    return _SCRIPT[name]
 
 
 def _say(status, x=None, keep=0):
@@ -42,7 +43,7 @@ def answer(c, method, path, headers, body=b"", now=None):
     """c: QueryCloud. path without the host; what stands after ? is not read. headers: any mapping of names to texts."""
     h = {str(k).lower(): str(v) for k, v in dict(headers).items()}; path = path.split("?", 1)[0]; get, post = method in ("GET", "HEAD"), method == "POST"
     if method == "OPTIONS": return 204, {**SAFE, "access-control-allow-methods": "GET, POST", "access-control-max-age": "86400"}, b""
-    if path == "/lynk.js": return (200, {**SAFE, "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=3600"}, _script()) if get else _say(405)
+    if path in ("/lynk.js", "/lynk-fix.js"): return (200, {**SAFE, "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=3600"}, _script(path[1:])) if get else _say(405)
     if path == "/log":
         if not post: return _say(405)
         if (r := c.rest.at(None, now) or c.rest.at(c.logs.owner(h.get("authorization", "")), now)): return _later(r)

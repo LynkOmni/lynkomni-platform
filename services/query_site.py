@@ -122,7 +122,7 @@ class QuerySite:
         return site
 
     def _last(s, owner, page, part):
-        r = s.db.execute("select id, state, by_who, live_at from qy_fix where owner=? and page=? and part=? order by (part='link' and state='undone'), id desc limit 1", (owner, page, part)).fetchone()      # links are undone one step at a time, the newest first
+        r = s.db.execute("select id, state, by_who, live_at from qy_fix where owner=? and page=? and part=? order by (part in ('link','text') and state='undone'), id desc limit 1", (owner, page, part)).fetchone()      # links and sentences are undone one step at a time, the newest first
         return dict(zip(("id", "state", "by", "live_at"), r)) if r else None
 
     def _fix(s, owner, d, at, now):
@@ -130,17 +130,20 @@ class QuerySite:
         site, page, part = s.q.keep._own(owner, d["site"]), d["page"], d["check"]; was, to = d["before"], d["after"]
         if s.q.host_of(page) != site: raise Refused("not_yours")
         if part not in FIX["text_max"] or not isinstance(was, str) or not isinstance(to, str) or len(to) > FIX["text_max"][part] or to == was: raise Refused("not_complete")
-        if part in ("data", "link") and not s._proper(part, to, site): raise Refused("not_complete")
+        if part in ("data", "link", "text") and not s._proper(part, to, site): raise Refused("not_complete")
         r = s._last(owner, page, part)
         if r and r["state"] in ("draft", "approved"): raise Refused("already_done")
         s.db.execute("insert into qy_fix(owner, site, page, part, was, now, state, by_who, made) values(?,?,?,?,?,?,'draft',?,?)", (owner, site, page, part, was, to, "LynkAssist" if d.get("assist") else s.q.keep.who, now))
         return site
 
     def _proper(s, part, text, site):
-        """Page data is one object of the open words for page data; links lead only to own pages, from plain words, a few on one page."""
+        """Page data is one object of the open words for page data; links lead only to own pages, from plain words, a few on one page; a sentence is known by its old words, each once, and an empty new one takes it away."""
         try: x = json.loads(text)
         except ValueError: return False
         if part == "data": return isinstance(x, dict) and x.get("@context") == "https://schema.org" and isinstance(x.get("@type"), str)
+        if part == "text":
+            low, high = FIX["text_letters"]
+            return isinstance(x, list) and 0 < len(x) <= FIX["texts_most"] and all(isinstance(l, list) and len(l) == 2 and all(isinstance(v, str) and v == " ".join(v.split()) and len(v) <= high for v in l) and len(l[0]) >= low and l[0] != l[1] for l in x) and len({l[0] for l in x}) == len(x)
         return isinstance(x, list) and 0 < len(x) <= FIX["links_most"] and all(isinstance(l, list) and len(l) == 2 and all(isinstance(v, str) for v in l) and l[0].strip() and len(l[0]) <= FIX["link_letters"] and s.q.host_of(l[1]) == site for l in x)
 
     # ---- a title or description drafted by LynkAssist from a finding
@@ -208,9 +211,10 @@ class QuerySite:
         if not r: return None
         out, seen = {}, set()
         for page, part, to, state in s.db.execute("select page, part, now, state from qy_fix where owner=? and site=? and state in ('live','undone') order by id desc", r):
-            if part not in FIX["by_script"] or (page, part) in seen or part == "link" and state == "undone": continue
+            if part not in FIX["by_script"] or (page, part) in seen or part in ("link", "text") and state == "undone": continue
             seen.add((page, part))                                              # an undone fix gives the page its own words back
             if state == "live": out.setdefault(urllib.parse.urlsplit(page).path or "/", {})[part] = to
+        if out and (l := s.q.check.scope(*r)["apart"]): out["?"] = l                # versions of a page the changes stay away from; no page is called "?"
         return out
 
     # ---- old addresses after a move (44) and listings (53): read by the same polite visitor

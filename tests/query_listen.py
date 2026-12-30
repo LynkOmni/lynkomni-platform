@@ -1,6 +1,7 @@
 """LynkQuery for people who use only keys, listen to the screen, or spread the letters out: every page of the emulator in a real browser.
 It runs with tests/test_storage_browser.py, in the CI job that has a browser."""
 import importlib.util
+import json
 import os
 import unittest
 
@@ -91,6 +92,24 @@ class Listen(unittest.TestCase):
         for x in "ttfoiqcc": pg.click("#" + x)
         got = pg.evaluate("window.sent"); self.assertEqual(faults, []); self.assertEqual(ctx.cookies(), []); self.assertEqual((got[0][0], got[0][1]["page"], got[0][1]["name"]), ("count", "/order", "spring market")); self.assertIn("zone", got[0][1]); self.assertEqual(got[0][1]["language"], "en")
         self.assertEqual([x for x in got[1:] if x[0] != "speed"], [["done", {"page": "/order", "kind": k}] for k in ("call", "file", "away", "form")])
+
+    def test_the_second_script_puts_approved_changes_in(self):
+        """web/query/lynk-fix.js on a made-up shop: a sentence with a bold word, one behind blanks, one that goes, one across a link that stays, a link and a title; nothing on a version of the page a business left out, nothing without data-fix."""
+        files = {n: open(os.path.join(ROOT, "web", "query", n), encoding="utf-8").read() for n in ("lynk.js", "lynk-fix.js")}; asked = []
+        fixes = {"/rye": {"title": "Rye bread in Kigali", "text": json.dumps([["We bake at five every day.", "We bake at four every day."], ["Open until six.", "Open until seven."], ["Closed in May.", ""], ["Call us now or write.", "Never."], ["Not on the page.", "x"], ["Two parts", "x"], ["Order it", "Buy it"]]), "link": json.dumps([["oat bread", "https://shop.example/oats"]])}, "?": ["colour", "size*"]}
+        shop = """<title>Rye</title><p id=a>Good day. We bake at <b>five</b> every day. Come by.</p><p id=b>Open   until
+          six.</p><p id=c>Closed in May. Thanks.</p><p id=d>Call us <a href=/x>now or</a> write.</p><p id=e>Two</p><p id=g>parts</p><script id=h type=x>Closed in May.</script><p id=i>Try our oat bread too.</p><button id=j>Order it</button><script defer src="https://l.example/lynk.js" data-to="https://l.example/KEYKEYKEYKEY" DATA></script>"""
+        ctx = self.b.new_context(); self.addCleanup(ctx.close); pg = ctx.new_page(); faults = []; pg.on("pageerror", lambda e: faults.append(str(e))); more = {"DATA": "data-fix"}
+        def give(r):
+            n = r.request.url.split("/")[-1]; asked.append(n)
+            if n in files: r.fulfill(body=files[n], content_type="text/javascript")
+            elif n == "fixes.json": r.fulfill(body=json.dumps(fixes), content_type="application/json", headers={"access-control-allow-origin": "*"})
+            else: r.fulfill(body=shop.replace("DATA", more["DATA"]), content_type="text/html")
+        ctx.route("**/*", give); read = lambda: pg.evaluate("Object.fromEntries([...'abcdeghij'].map(x=>[x,document.getElementById(x).textContent.replace(/\\s+/g,' ').trim()]))")
+        pg.goto("https://shop.example/rye?utm_source=x"); pg.wait_for_function("document.title!=='Rye'"); pg.wait_for_timeout(50); got = read()
+        self.assertEqual(got, {"a": "Good day. We bake at four every day. Come by.", "b": "Open until seven.", "c": "Thanks.", "d": "Call us now or write.", "e": "Two", "g": "parts", "h": "Closed in May.", "i": "Try our oat bread too.", "j": "Buy it"}); self.assertEqual(pg.title(), "Rye bread in Kigali"); self.assertEqual(pg.get_attribute("#i a", "href"), "https://shop.example/oats")
+        for at in ("?colour=red", "?size_eu=40"): pg.goto(f"https://shop.example/rye{at}"); pg.wait_for_timeout(150); self.assertEqual((pg.title(), read()["b"]), ("Rye", "Open until six."), at)
+        asked.clear(); more["DATA"] = "data-count"; pg.goto("https://shop.example/rye"); pg.wait_for_timeout(150); self.assertFalse({"lynk-fix.js", "fixes.json"} & set(asked), "a website that only counts never asks for it"); self.assertEqual((faults, ctx.cookies()), ([], []))
 
 
 if __name__ == "__main__": unittest.main()

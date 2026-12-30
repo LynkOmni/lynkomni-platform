@@ -519,16 +519,14 @@
    "title",
    "description",
    "data",
-   "link"
-  ],
+   "link", "text"],
   "text_max": {
    "title": 300,
    "description": 600,
    "search": 40,
    "data": 5000,
-   "link": 1500
-  },
-  "links_most": 5,
+   "link": 1500, "text": 45000},
+  "links_most": 5, "texts_most": 20, "text_letters": [3, 1000],
   "link_letters": 120,
   "from_checks": {
    "title": [
@@ -3505,7 +3503,7 @@
   "pages_a_day": 5000,
   "a_minute": 3000,
   "keep_months": 25,
-  "script_max_bytes": 16384,
+  "script_max_bytes": 16384, "fix_script_max_bytes": 4096,
   "files": ["pdf", "doc", "docx", "xls", "xlsx", "csv", "ppt", "pptx", "zip", "epub", "ics", "mp3", "apk"],
   "names_a_day": 200, "own_a_day": 20,
   "finds_a_day": 2000,

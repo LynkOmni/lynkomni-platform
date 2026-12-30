@@ -69,6 +69,14 @@ class Site(unittest.TestCase):
         self.assertEqual(live(page=R, check="link", before=one, after=two), ok); self.assertEqual(self.s.shown(self.key)["/rye"]["link"], two); undo = lambda: self.go("fix_move", to="undone", page=R, check="link")
         self.assertEqual(undo(), "accepted"); self.assertEqual(self.s.shown(self.key)["/rye"]["link"], one, "one step back, the earlier link stays"); self.assertEqual(undo(), "accepted"); self.assertEqual(self.s.shown(self.key), {"/rye": {"data": data}})
 
+    def test_sentences_go_the_same_way_and_stay_off_versions_left_out(self):
+        def live(**x): return [self.go("fix", check="text", page=F + "rye", **x), *(self.go("fix_move", to=t, page=F + "rye", check="text") for t in ("approved", "live"))]
+        L, ok = lambda *l: json.dumps([list(x) for x in l]), ["accepted"] * 3
+        for bad in ("{}", L(), L(("Hi", "Hey")), L(("Same", "Same")), L(("Two  blanks", "x")), L(("Twice", "a"), ("Twice", "b")), L(("x" * 1001, "y")), L(("Good day", "y" * 1001)), L(*((f"Line {i}", "x") for i in range(21))), json.dumps([["Good day", 3]])): self.assertEqual(self.go("fix", check="text", page=F + "rye", before="", after=bad), "not_complete", bad[:60])
+        one, two = L(("We open at six.", "We open at five.")), L(("We open at six.", "We open at five."), ("Closed in May.", "")); self.assertEqual([live(before="", after=one), live(before=one, after=two)], [ok, ok]); self.assertEqual(self.s.shown(self.key), {"/rye": {"text": two}})
+        base = {"leave": [], "most": None, "every": "week"}; self.assertEqual(self.go("scope", **base, apart=["a b"]), "not_complete"); self.assertEqual(self.go("scope", **base, apart=["colour", "size*"]), "accepted"); self.assertEqual(self.s.shown(self.key), {"/rye": {"text": two}, "?": ["colour", "size*"]})
+        undo = lambda: self.go("fix_move", to="undone", page=F + "rye", check="text"); self.assertEqual(undo(), "accepted"); self.assertEqual(self.s.shown(self.key)["/rye"]["text"], one, "one step back"); self.assertEqual(undo(), "accepted"); self.assertEqual(self.s.shown(self.key), {}, "without a change there is nothing to stay away from")
+
     def test_lynkassist_drafts_only_what_is_true_and_fits(self):
         from services import query_partners as P
         class Pen(P.SandboxTextWriter):

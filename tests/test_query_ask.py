@@ -46,8 +46,8 @@ class Ask(unittest.TestCase):
         def one(i, named, rivals, cited): run("insert into qy_answer(owner, site, assistant, question, day, named, rivals, cited, own, text, tone) values('m',?,'a',?,?,?,?,?,'[]','',null)", (S, f"q{i}", day, named, json.dumps(rivals), json.dumps(cited)))
         N = "Nook Bread"; rows = [(1, [], [S, "forum.example"]), (1, [N], [f"shop.{S}", "nook-bread.example"]), (1, [], ["forum.example"]), (0, [N], ["www2.nookbread.example", "forum.example"]), (0, [N], ["news.example"])]
         for i, x in enumerate(rows[:4]): one(i, *x)
-        one(8, 1, [N], []); self.assertIsNone(self.a._cites("m", S, T), "four answers with sources say nothing"); one(4, *rows[4])
-        self.assertEqual(self.a._cites("m", S, T), {"of": 5, "rows": [["", 3, 2, [["forum.example", 2], ["nook-bread.example", 1]]], [N, 3, 2, [["forum.example", 1], ["news.example", 1], [f"shop.{S}", 1]]]]}); self.assertEqual(self.a.result("m", S, T)["cites"]["of"], 5)
+        one(8, 1, [N], []); self.assertIsNone(self.a._sourced("m", S, T), "four answers with sources say nothing"); one(4, *rows[4])
+        self.assertEqual(self.a._sourced("m", S, T), {"of": 5, "rows": [["", 3, 2, [["forum.example", 2], ["nook-bread.example", 1]]], [N, 3, 2, [["forum.example", 1], ["news.example", 1], [f"shop.{S}", 1]]]]}); self.assertEqual(self.a.result("m", S, T)["cites"]["of"], 5)
 
     def test_words_assistants_use_for_one_question(self):
         """By hand, four answers: opening hours in 3, sourdough in 2, rye in 1; bread stands in the question, Good Oven is a rival's name, "there" is a small word. /visit says both, /rye only one."""
