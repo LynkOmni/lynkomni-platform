@@ -29,6 +29,7 @@ with sync_playwright() as pw:
                 elif k == "to":                                                       # Tab, and nothing but Tab, until the right words are said; a page that sends it round in a circle never gets there
                     for n in range(MOST):
                         p.keyboard.press("Tab"); tabs += 1
+                        if ENGINE == "firefox": p.evaluate("() => { __blind.round(); }")
                         if fits(v): break
                     else: wrong = f"never reached: {v}"
                 elif k == "on":

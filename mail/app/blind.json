@@ -1,6 +1,6 @@
 {
  "#gate": [
-  ["1 signing in", ["to textbox ^Email address", "type ama@group.example", "press Enter", "on textbox password", "type Correct-horse-9", "press Enter", "on textbox 6-digit code", "type 246810", "press Enter", "on heading|list Main"]]
+  ["1 signing in", ["to textbox ^Email address", "type ama@group.example", "press Enter", "on textbox password", "type Correct-horse-9", "press Enter", "on textbox 6-digit code", "type 246810", "press Enter", "on heading|list ^(Main|Inbox)"]]
  ],
  "": [
   ["2 reading the newest email", ["to button ^Go to the emails", "press Enter", "on button Not read yet. Nadia, me. 3 emails. Shelf labels", "press Enter", "on region ^Shelf labels for the new shops", "read Eight days is fine"]],

@@ -32,7 +32,7 @@ export const forgetWords = (): void => words.clear();
 
 /** What reads an old mailbox: the language of mail programs, or Microsoft's own. */
 export interface OldReader { folders(): Promise<OldFolder[]>; read(folder: FolderAt, from: number, same: number, on: (m: OldMail, valid: number) => Promise<boolean>): Promise<{ last: number; valid: number; over: boolean }>; end(): void }
-export interface FolderAt { raw: string; way: string[]; use: string; /** The page over there on which reading goes on. */ next?: string }
+export interface FolderAt { raw: string; way: string[]; use: string; /** The page over there on which reading goes on. */ next?: string; /** How many of that page are here. A new page begins at none, and that is written down with the page itself: a line that breaks right after would otherwise begin in the middle of it. */ last?: number }
 export async function openFirm(f: OldFirm, user: string, x: { talk: Talk; dial: Dial; now: number }): Promise<OldReader> { const word = await firmWord(f, user, x.talk, x.now); return f.kind === "google" ? OldBox.open(x.dial, "imap.gmail.com", user, word, true) : new Graph(x.talk, user, word); }
 
 const GRAPH = "https://graph.microsoft.com/v1.0", WAYS: [string, string][] = [["inbox", ""], ["sentitems", "\\Sent"], ["deleteditems", "\\Trash"], ["junkemail", "\\Junk"], ["archive", "\\Archive"], ["drafts", "\\Drafts"]], LEFT_OUT = ["outbox", "syncissues", "conversationhistory", "recoverableitemsdeletions"];
@@ -58,9 +58,9 @@ export class Graph implements OldReader {
   async read(folder: FolderAt, from: number, _same: number, on: (m: OldMail, valid: number) => Promise<boolean>): Promise<{ last: number; valid: number; over: boolean }> {
     const first = `/mailFolders/${encodeURIComponent(folder.raw)}/messages/delta?changeType=created&$select=id,isRead,isDraft,flag`, marks = folderMarks(folder.way, folder.use); let last = from;
     for (let n = 0; n < 100_000; n++) {
-      const p = await this.page(folder.next || first, ["odata.maxpagesize=50"]); if (!p) { if (!folder.next) throw new OldError("folder"); folder.next = ""; last = 0; continue; } const l = list(p["value"]);
+      const p = await this.page(folder.next || first, ["odata.maxpagesize=50"]); if (!p) { if (!folder.next) throw new OldError("folder"); folder.next = ""; folder.last = last = 0; continue; } const l = list(p["value"]);
       for (let i = last; i < l.length; i++) { const m = l[i]!, id = str(m["id"]); last = i + 1; if (!id || m["@removed"]) continue; const read = m["isRead"] === true, star = str(part(m["flag"])["flagStatus"]) === "flagged"; let raw: Uint8Array | null; try { raw = await this.get(`/messages/${encodeURIComponent(id)}/$value`, BRING_MOST); if (!raw) continue; } catch (e) { if (!(e instanceof OldError) || e.said !== "too_large") throw e; raw = null; } if (!await on({ uid: last, size: raw?.length ?? 0, raw, marks: { ...marks, labels: [...marks.labels], read, star: star || marks.star } }, 1)) return { last, valid: 1, over: false }; }
-      const next = str(p["@odata.nextLink"]), end = str(p["@odata.deltaLink"]); if (!next && !end) throw new OldError("words"); folder.next = next || end; last = 0; if (!next) return { last: 0, valid: 1, over: true };
+      const next = str(p["@odata.nextLink"]), end = str(p["@odata.deltaLink"]); if (!next && !end) throw new OldError("words"); folder.next = next || end; folder.last = last = 0; if (!next) return { last: 0, valid: 1, over: true };
     } return { last, valid: 1, over: false };
   }
 }
