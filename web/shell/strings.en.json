@@ -1403,6 +1403,7 @@
  "bd_rule_types": "File type: PNG, JPEG or WebP",
  "bd_rule_square": "Shape: square",
  "bd_rule_wide": "Shape: three times wider than high",
+ "bd_rule_photo": "Shape: three wide to two high",
  "bd_rule_logo_shape": "Shape: square, or up to four times wider than high",
  "bd_rule_clean": "No writing, watermark, frame or code. Sharp, not blurry.",
  "bd_rule_clean_logo": "Your logo's own name is fine. No other writing, watermark or code. Sharp, not blurry.",

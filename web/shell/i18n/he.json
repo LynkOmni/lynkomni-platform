@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "צורה: ריבוע, או רוחב עד פי ארבעה מהגובה",
   "bd_rule_max": "הכי גדול: {w} × {h} פיקסלים",
   "bd_rule_min": "הכי קטן: {w} × {h} פיקסלים",
+  "bd_rule_photo": "צורה: רוחב שלוש על גובה שתיים",
   "bd_rule_square": "צורה: ריבוע",
   "bd_rule_types": "סוג הקובץ: PNG,‏ JPEG או WebP",
   "bd_rule_wide": "צורה: רוחב פי שלושה מהגובה",

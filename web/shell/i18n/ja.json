@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "形：正方形、または幅が高さの 4 倍まで",
   "bd_rule_max": "最大：{w} × {h} ピクセル",
   "bd_rule_min": "最小：{w} × {h} ピクセル",
+  "bd_rule_photo": "形：横3対縦2",
   "bd_rule_square": "形：正方形",
   "bd_rule_types": "ファイルの種類：PNG、JPEG、WebP",
   "bd_rule_wide": "形：幅が高さの 3 倍",

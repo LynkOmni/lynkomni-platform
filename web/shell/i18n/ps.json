@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "حساب",
   "action_add": "لومړی زیات کړئ",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "شکل: مربع، یا پلنوالی د لوړوالي تر څلور چنده",
   "bd_rule_max": "تر ټولو لوی: {w} × {h} پکسله",
   "bd_rule_min": "تر ټولو کوچنی: {w} × {h} پکسله",
+  "bd_rule_photo": "بڼه: درې پلنه، دوه لوړه",
   "bd_rule_square": "شکل: مربع",
   "bd_rule_types": "د فایل ډول: PNG، JPEG یا WebP",
   "bd_rule_wide": "شکل: پلنوالی د لوړوالي درې چنده",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Shape: square, or up to four times wider than high",
   "bd_rule_max": "Largest: {w} × {h} pixels",
   "bd_rule_min": "Smallest: {w} × {h} pixels",
+  "bd_rule_photo": "Shape: three wide to two high",
   "bd_rule_square": "Shape: square",
   "bd_rule_types": "File type: PNG, JPEG or WebP",
   "bd_rule_wide": "Shape: three times wider than high",

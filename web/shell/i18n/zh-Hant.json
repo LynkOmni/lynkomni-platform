@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "形狀：正方形，或寬最多是高的四倍",
   "bd_rule_max": "最大：{w} × {h} 像素",
   "bd_rule_min": "最小：{w} × {h} 像素",
+  "bd_rule_photo": "形狀：寬三高二",
   "bd_rule_square": "形狀：正方形",
   "bd_rule_types": "檔案類型：PNG、JPEG 或 WebP",
   "bd_rule_wide": "形狀：寬是高的三倍",

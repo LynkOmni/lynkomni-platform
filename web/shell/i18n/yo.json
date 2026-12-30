@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Ìrísí: onígun mẹ́rin dọ́gba, tàbí fífẹ̀ títí dé ìlọ́po mẹ́rin gíga",
   "bd_rule_max": "Èyí tó tóbi jù: píksẹ́lì {w} × {h}",
   "bd_rule_min": "Èyí tó kéré jù: píksẹ́lì {w} × {h}",
+  "bd_rule_photo": "Ìrísí: fífẹ̀ mẹ́ta sí gíga méjì",
   "bd_rule_square": "Ìrísí: onígun mẹ́rin dọ́gba",
   "bd_rule_types": "Irú fáìlì: PNG, JPEG tàbí WebP",
   "bd_rule_wide": "Ìrísí: fífẹ̀ ní ìlọ́po mẹ́ta gíga",

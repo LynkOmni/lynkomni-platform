@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "आकार: वर्गाकार, या ऊँचाई से चार गुना तक चौड़ा",
   "bd_rule_max": "सबसे बड़ा: {w} × {h} पिक्सल",
   "bd_rule_min": "सबसे छोटा: {w} × {h} पिक्सल",
+  "bd_rule_photo": "आकार: चौड़ाई तीन, ऊँचाई दो",
   "bd_rule_square": "आकार: वर्गाकार",
   "bd_rule_types": "फ़ाइल का प्रकार: PNG, JPEG या WebP",
   "bd_rule_wide": "आकार: ऊँचाई से तीन गुना चौड़ा",

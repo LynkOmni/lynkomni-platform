@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Form: quadratisch oder bis zu viermal so breit wie hoch",
   "bd_rule_max": "Größte: {w} × {h} Pixel",
   "bd_rule_min": "Kleinste: {w} × {h} Pixel",
+  "bd_rule_photo": "Form: drei breit zu zwei hoch",
   "bd_rule_square": "Form: quadratisch",
   "bd_rule_types": "Dateityp: PNG, JPEG oder WebP",
   "bd_rule_wide": "Form: dreimal so breit wie hoch",

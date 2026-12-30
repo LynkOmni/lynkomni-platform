@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Λογαριασμός",
   "action_add": "Προσθήκη του πρώτου",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Σχήμα: τετράγωνο ή έως τέσσερις φορές φαρδύτερο από ψηλό",
   "bd_rule_max": "Μέγιστο: {w} × {h} pixel",
   "bd_rule_min": "Ελάχιστο: {w} × {h} pixel",
+  "bd_rule_photo": "Σχήμα: τρία πλάτος προς δύο ύψος",
   "bd_rule_square": "Σχήμα: τετράγωνο",
   "bd_rule_types": "Τύπος αρχείου: PNG, JPEG ή WebP",
   "bd_rule_wide": "Σχήμα: τρεις φορές φαρδύτερο από ψηλό",

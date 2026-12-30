@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "לייגט צו דעם ערשטן",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "פֿאָרעם: קוואַדראַט, אָדער ביז פֿיר מאָל אַזוי ברייט ווי הויך",
   "bd_rule_max": "גרעסטע: {w} × {h} פּיקסלען",
   "bd_rule_min": "קלענסטע: {w} × {h} פּיקסלען",
+  "bd_rule_photo": "פֿאָרעם: דרייַ ברייט צו צוויי הויך",
   "bd_rule_square": "פֿאָרעם: קוואַדראַט",
   "bd_rule_types": "טעקע סאָרט: PNG,‏ JPEG אָדער WebP",
   "bd_rule_wide": "פֿאָרעם: דרײַ מאָל אַזוי ברייט ווי הויך",

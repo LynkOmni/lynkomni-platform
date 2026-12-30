@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Formă: pătrată sau de până la patru ori mai lată decât înaltă",
   "bd_rule_max": "Cea mai mare: {w} × {h} pixeli",
   "bd_rule_min": "Cea mai mică: {w} × {h} pixeli",
+  "bd_rule_photo": "Formă: trei pe lățime la două pe înălțime",
   "bd_rule_square": "Formă: pătrată",
   "bd_rule_types": "Tip de fișier: PNG, JPEG sau WebP",
   "bd_rule_wide": "Formă: de trei ori mai lată decât înaltă",

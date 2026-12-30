@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "모양: 정사각형, 또는 너비가 높이의 4배까지",
   "bd_rule_max": "가장 큰 크기: {w} × {h} 픽셀",
   "bd_rule_min": "가장 작은 크기: {w} × {h} 픽셀",
+  "bd_rule_photo": "모양: 가로 3 대 세로 2",
   "bd_rule_square": "모양: 정사각형",
   "bd_rule_types": "파일 형식: PNG, JPEG 또는 WebP",
   "bd_rule_wide": "모양: 너비가 높이의 3배",

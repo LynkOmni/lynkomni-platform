@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "هەژمار",
   "action_add": "یەکەم زیاد بکە",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "شێوە: چوارگۆشە، یان پانییەکەی تا چوار هێندەی بەرزییەکەی",
   "bd_rule_max": "گەورەترین: {w} × {h} پیکسڵ",
   "bd_rule_min": "بچووکترین: {w} × {h} پیکسڵ",
+  "bd_rule_photo": "شێوە: پانی سێ، بەرزی دوو",
   "bd_rule_square": "شێوە: چوارگۆشە",
   "bd_rule_types": "جۆری فایل: PNG، JPEG یان WebP",
   "bd_rule_wide": "شێوە: پانییەکەی سێ هێندەی بەرزییەکەی",

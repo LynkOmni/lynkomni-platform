@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "আকার: বর্গাকার, বা উচ্চতার চার গুণ পর্যন্ত চওড়া",
   "bd_rule_max": "সবচেয়ে বড়: {w} × {h} পিক্সেল",
   "bd_rule_min": "সবচেয়ে ছোট: {w} × {h} পিক্সেল",
+  "bd_rule_photo": "আকার: চওড়ায় তিন, উচ্চতায় দুই",
   "bd_rule_square": "আকার: বর্গাকার",
   "bd_rule_types": "ফাইলের ধরন: PNG, JPEG বা WebP",
   "bd_rule_wide": "আকার: উচ্চতার তিন গুণ চওড়া",

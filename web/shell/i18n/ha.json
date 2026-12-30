@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Siffa: murabba'i, ko faɗi har sau huɗu na tsayi",
   "bd_rule_max": "Mafi girma: pikisal {w} × {h}",
   "bd_rule_min": "Mafi ƙanƙanta: pikisal {w} × {h}",
+  "bd_rule_photo": "Siffa: faɗi uku zuwa tsayi biyu",
   "bd_rule_square": "Siffa: murabba'i",
   "bd_rule_types": "Nau'in fayil: PNG, JPEG ko WebP",
   "bd_rule_wide": "Siffa: faɗi sau uku na tsayi",

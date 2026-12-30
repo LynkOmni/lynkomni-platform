@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "கணக்கு",
   "action_add": "முதலாவதைச் சேர்க்கவும்",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "வடிவம்: சதுரம், அல்லது உயரத்தை விட நான்கு மடங்கு வரை அகலம்",
   "bd_rule_max": "மிகப் பெரியது: {w} × {h} பிக்சல்",
   "bd_rule_min": "மிகச் சிறியது: {w} × {h} பிக்சல்",
+  "bd_rule_photo": "வடிவம்: அகலம் மூன்று, உயரம் இரண்டு",
   "bd_rule_square": "வடிவம்: சதுரம்",
   "bd_rule_types": "கோப்பு வகை: PNG, JPEG அல்லது WebP",
   "bd_rule_wide": "வடிவம்: உயரத்தை விட மூன்று மடங்கு அகலம்",

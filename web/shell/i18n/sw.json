@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Umbo: mraba, au upana hadi mara nne ya urefu",
   "bd_rule_max": "Kubwa zaidi: pikseli {w} × {h}",
   "bd_rule_min": "Ndogo zaidi: pikseli {w} × {h}",
+  "bd_rule_photo": "Umbo: upana tatu kwa urefu mbili",
   "bd_rule_square": "Umbo: mraba",
   "bd_rule_types": "Aina ya faili: PNG, JPEG au WebP",
   "bd_rule_wide": "Umbo: upana mara tatu ya urefu",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "شکل: مربع، یا پهنا تا چهار برابر ارتفاع",
   "bd_rule_max": "بزرگ‌ترین: {w} × {h} پیکسل",
   "bd_rule_min": "کوچک‌ترین: {w} × {h} پیکسل",
+  "bd_rule_photo": "شکل: پهنا سه، بلندی دو",
   "bd_rule_square": "شکل: مربع",
   "bd_rule_types": "نوع فایل: PNG یا JPEG یا WebP",
   "bd_rule_wide": "شکل: پهنا سه برابر ارتفاع",

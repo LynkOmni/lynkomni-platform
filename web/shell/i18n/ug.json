@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "ھېسابات",
   "action_add": "تۇنجىسىنى قوشۇڭ",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "شەكىل: كۋادرات، ياكى كەڭلىكى ئېگىزلىكىنىڭ تۆت ھەسسىسىگىچە",
   "bd_rule_max": "ئەڭ چوڭ: {w} × {h} پىكسېل",
   "bd_rule_min": "ئەڭ كىچىك: {w} × {h} پىكسېل",
+  "bd_rule_photo": "شەكلى: كەڭلىكى ئۈچ، ئېگىزلىكى ئىككى",
   "bd_rule_square": "شەكىل: كۋادرات",
   "bd_rule_types": "ھۆججەت تىپى: PNG، JPEG ياكى WebP",
   "bd_rule_wide": "شەكىل: كەڭلىكى ئېگىزلىكىنىڭ ئۈچ ھەسسىسى",

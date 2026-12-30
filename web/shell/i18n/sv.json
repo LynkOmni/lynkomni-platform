@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Form: kvadratisk, eller upp till fyra gånger bredare än hög",
   "bd_rule_max": "Största: {w} × {h} pixlar",
   "bd_rule_min": "Minsta: {w} × {h} pixlar",
+  "bd_rule_photo": "Form: tre på bredden och två på höjden",
   "bd_rule_square": "Form: kvadratisk",
   "bd_rule_types": "Filtyp: PNG, JPEG eller WebP",
   "bd_rule_wide": "Form: tre gånger bredare än hög",

@@ -103,7 +103,7 @@ def with_late(src, path):
 
 def part_words_left_out(emulator):
     """The word prefixes of the parts this emulator does not import (true for every emulator, the full-shell ones included)."""
-    return tuple(p for m, prefixes in PART_WORDS.items() if not imports_part(emulator, m) and not (m == "brandview.ts" and _office(emulator)) for p in prefixes)
+    return tuple(p for m, prefixes in PART_WORDS.items() if not imports_part(emulator, m) for p in prefixes)
 
 
 def _office(emulator):
@@ -305,6 +305,13 @@ def language_packs(emulator):
             named = set(re.findall(r'"([a-z][a-z0-9_]*)"', f.read()))
         shell = _packs(os.path.join(ROOT, "web", "shell"))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k in named}, **own[lang]["texts"]}} for lang in own}
+    if _office(emulator):                                             # a business's own photos on the office pages: exactly the picture words they name, and why a picture is refused
+        import re
+        named = set()
+        for m in ("brandview.ts", "photoedit.ts"):
+            with open(os.path.join(ROOT, "ts", "src", m), encoding="utf-8") as f: named |= set(re.findall(r'"(bd_(?:rule|fix|how|ask|asked|add|remove)[a-z0-9_]*)"', f.read()))
+        shell = _packs(os.path.join(ROOT, "web", "shell"))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k in named or k.startswith("bd_why_")}, **own[lang]["texts"]}} for lang in own}
     carried = [m for m in ("devicenote.ts", "keyboard.ts") if imports_part(emulator, m)]
     if carried:                                                      # the panel's plain lines and the drawn keyboard travel with every page that shows them
         import re

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "شکل: مربع، یا اونچائی سے چار گنا تک چوڑی",
   "bd_rule_max": "سب سے بڑا: {w} × {h} پکسل",
   "bd_rule_min": "سب سے چھوٹا: {w} × {h} پکسل",
+  "bd_rule_photo": "شکل: چوڑائی تین، اونچائی دو",
   "bd_rule_square": "شکل: مربع",
   "bd_rule_types": "فائل کی قسم: PNG، JPEG یا WebP",
   "bd_rule_wide": "شکل: اونچائی سے تین گنا چوڑی",

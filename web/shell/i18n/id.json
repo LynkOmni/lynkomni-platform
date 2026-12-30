@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Akun",
   "action_add": "Tambahkan yang pertama",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Bentuk: persegi, atau sampai empat kali lebih lebar dari tingginya",
   "bd_rule_max": "Terbesar: {w} × {h} piksel",
   "bd_rule_min": "Terkecil: {w} × {h} piksel",
+  "bd_rule_photo": "Bentuk: lebar tiga banding tinggi dua",
   "bd_rule_square": "Bentuk: persegi",
   "bd_rule_types": "Jenis file: PNG, JPEG, atau WebP",
   "bd_rule_wide": "Bentuk: tiga kali lebih lebar dari tingginya",

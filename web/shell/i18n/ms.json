@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Bentuk: segi empat sama, atau hingga empat kali lebih lebar daripada tinggi",
   "bd_rule_max": "Terbesar: {w} × {h} piksel",
   "bd_rule_min": "Terkecil: {w} × {h} piksel",
+  "bd_rule_photo": "Bentuk: lebar tiga kepada tinggi dua",
   "bd_rule_square": "Bentuk: segi empat sama",
   "bd_rule_types": "Jenis fail: PNG, JPEG atau WebP",
   "bd_rule_wide": "Bentuk: tiga kali lebih lebar daripada tinggi",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Rikch'ay: tawa k'uchu kikin, utaq tawa kutikama aswan kinray sayayninmanta",
   "bd_rule_max": "Aswan hatun: {w} × {h} pixel",
   "bd_rule_min": "Aswan uchuy: {w} × {h} pixel",
+  "bd_rule_photo": "Rikchay: kimsa kinray, iskay sayay",
   "bd_rule_square": "Rikch'ay: tawa k'uchu kikin",
   "bd_rule_types": "Willakuy p'anqapa rikch'aynin: PNG, JPEG utaq WebP",
   "bd_rule_wide": "Rikch'ay: kimsa kuti aswan kinray, sayayninmanta",

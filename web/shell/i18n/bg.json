@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Профил",
   "action_add": "Добавете първия",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Форма: квадрат или до четири пъти по-широка, отколкото висока",
   "bd_rule_max": "Най-голям: {w} × {h} пиксела",
   "bd_rule_min": "Най-малък: {w} × {h} пиксела",
+  "bd_rule_photo": "Форма: три на ширина към две на височина",
   "bd_rule_square": "Форма: квадрат",
   "bd_rule_types": "Вид файл: PNG, JPEG или WebP",
   "bd_rule_wide": "Форма: три пъти по-широка, отколкото висока",

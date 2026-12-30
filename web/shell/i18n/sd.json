@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "شڪل: چورس، يا اوچائي کان چار ڀيرا تائين ويڪري",
   "bd_rule_max": "سڀ کان وڏي: {w} × {h} پڪسل",
   "bd_rule_min": "سڀ کان ننڍي: {w} × {h} پڪسل",
+  "bd_rule_photo": "شڪل: ويڪر ٽي، اوچائي ٻه",
   "bd_rule_square": "شڪل: چورس",
   "bd_rule_types": "فائل جو قسم: PNG، JPEG يا WebP",
   "bd_rule_wide": "شڪل: اوچائي کان ٽي ڀيرا ويڪري",

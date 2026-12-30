@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Hugis: parisukat, o hanggang apat na beses na mas malapad kaysa taas",
   "bd_rule_max": "Pinakamalaki: {w} × {h} pixel",
   "bd_rule_min": "Pinakamaliit: {w} × {h} pixel",
+  "bd_rule_photo": "Hugis: tatlong lapad sa dalawang taas",
   "bd_rule_square": "Hugis: parisukat",
   "bd_rule_types": "Uri ng file: PNG, JPEG o WebP",
   "bd_rule_wide": "Hugis: tatlong beses na mas malapad kaysa taas",

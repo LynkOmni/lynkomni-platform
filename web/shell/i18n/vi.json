@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Hình dạng: vuông, hoặc rộng tới bốn lần chiều cao",
   "bd_rule_max": "Lớn nhất: {w} × {h} điểm ảnh",
   "bd_rule_min": "Nhỏ nhất: {w} × {h} điểm ảnh",
+  "bd_rule_photo": "Hình dạng: rộng ba, cao hai",
   "bd_rule_square": "Hình dạng: vuông",
   "bd_rule_types": "Loại tệp: PNG, JPEG hoặc WebP",
   "bd_rule_wide": "Hình dạng: rộng gấp ba lần chiều cao",

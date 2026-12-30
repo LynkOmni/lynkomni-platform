@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Foliga: faatafafa tutusa, pe oo atu i le faafa le lautele nai lo le maualuga",
   "bd_rule_max": "Sili ona tele: {w} × {h} pixel",
   "bd_rule_min": "Sili ona laitiiti: {w} × {h} pixel",
+  "bd_rule_photo": "Foliga: tolu le lautele i le lua le maualuga",
   "bd_rule_square": "Foliga: faatafafa tutusa",
   "bd_rule_types": "Ituaiga faila: PNG, JPEG po o WebP",
   "bd_rule_wide": "Foliga: faatolu le lautele nai lo le maualuga",

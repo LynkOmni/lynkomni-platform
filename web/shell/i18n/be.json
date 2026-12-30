@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "687560ff4fad703207b917bbc08c30d9cffead3ee427623640b24662ae37a5f4",
  "texts": {
   "account_menu": "Уліковы запіс",
   "action_add": "Дадаць першы",
@@ -96,6 +96,7 @@
   "bd_rule_logo_shape": "Форма: квадрат або да чатырох разоў шырэйшая, чым вышэйшая",
   "bd_rule_max": "Найбольшы: {w} × {h} пікселяў",
   "bd_rule_min": "Найменшы: {w} × {h} пікселяў",
+  "bd_rule_photo": "Форма: тры ў шырыню на два ў вышыню",
   "bd_rule_square": "Форма: квадрат",
   "bd_rule_types": "Тып файла: PNG, JPEG або WebP",
   "bd_rule_wide": "Форма: у тры разы шырэйшая, чым вышэйшая",
