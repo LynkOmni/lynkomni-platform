@@ -270,7 +270,7 @@ class QueryAsk:
     # ---- reading
     def result(s, owner, site, now=None, days=90):
         """All answers together, and, where two assistants or more answered, each one alone by the same sums."""
-        out = s._result(owner, site, now, days); since = _today(Q._now(now) - days * Q.DAY); l = [a for a, in s.db.execute("select distinct assistant from qy_answer where owner=? and site=? and day>=? order by assistant", (owner, site, since))]; out["one"] = []; out["paths"] = s.paths(owner, site, now); out.update(s._inside(owner, site, now))
+        out = s._result(owner, site, now, days); since = _today(Q._now(now) - days * Q.DAY); l = [a for a, in s.db.execute("select distinct assistant from qy_answer where owner=? and site=? and day>=? order by assistant", (owner, site, since))]; out["one"] = []; out["paths"] = s.paths(owner, site, now); out.update(s._inside(owner, site, now)); out["cites"] = s._cites(owner, site, now)
         if len(l) < 2: return out
         for a in l:
             # the sums below read qy_answer; for one assistant they read a small copy of that name instead
@@ -303,6 +303,23 @@ class QueryAsk:
         tops.discard(None); low = sorted((p for p in used if p not in tops), key=lambda p: (-used[p], p))
         if seen or low: out["four"] = {"n": [len(tops & set(used)), len(tops - set(used)), len(low), len(set(seen) - tops - set(used))], "rows": [[p, used[p], seen.get(p, ""), at.get(seen.get(p, ""))] for p in low[:R["paths_shown"]]]}
         return out
+
+    def _cites(s, owner, site, now=None):
+        """Among the answers of 28 days that show sources: in how many each name stands, in how many its own website is a source, and the websites used most when it is named. The business first, under an empty name; silent under five answers. A rival's website is known by its address on the list, or because a part of it is spelled like one of the rival's names."""
+        since = _today(Q._now(now) - 27 * Q.DAY); l = [(n, json.loads(r), json.loads(c)) for n, r, c in s.db.execute("select named, rivals, cited from qy_answer where owner=? and site=? and day>=? and cited<>'[]'", (owner, site, since))]
+        if len(l) < Q.REG["privacy"]["min_group"]: return None
+        flat = lambda x: re.sub(r"[\W_]+", "", x.lower()); under = lambda h, x: h == x or h.endswith("." + x); them = [r for r, in s.db.execute("select rival from qy_rival where owner=? and site=?", (owner, site))]; rows = []
+        for name, mine, spelled in s.spelled(owner, site):
+            if mine: continue
+            say = {flat(y) for y in spelled} - {""}; hosts = [x for x in them if any(flat(p) in say for p in x.split(".")[:-1])]
+            rows.append((name, lambda h, say=say, hosts=hosts: any(under(h, x) for x in hosts) or any(flat(p) in say for p in h.split(".")[:-1])))
+        out = []
+        for name, its in [("", lambda h: under(h, site)), *rows]:
+            named = [c for n, r, c in l if (n if name == "" else name in r)]; used, own = {}, sum(any(its(h) for h in c) for _, _, c in l)
+            for c in named:
+                for h in {x for x in c if not its(x)}: used[h] = used.get(h, 0) + 1
+            if name == "" or named or own: out.append([name, len(named), own, [[h, n] for h, n in sorted(used.items(), key=lambda x: (-x[1], x[0]))[:3]]])
+        return {"of": len(l), "rows": out[:1] + sorted(out[1:], key=lambda x: (-x[1], -x[2], x[0]))[:R["window_shown"]]}
 
     def _clubs(s, owner, site, since, least):
         """The own part beside each group of names a business made: [group, own name, own name and the group's names together]."""

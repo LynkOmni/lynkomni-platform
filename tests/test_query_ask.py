@@ -39,6 +39,16 @@ class Ask(unittest.TestCase):
         self.assertEqual(self.a._inside("m", S, T), {"inside": [["Cakes", 3, 6]], "unused": {"all": 1, "rows": [["/buns", "cheap buns", 40]], "high": 3}, "four": {"n": [1, 1, 2, 2], "rows": [["/cakes/a", 2, "", None], ["/cakes/b", 2, "", None]]}}, "by hand: /rye is both, /buns high only, the two cakes a source only, / and /oats neither")
         run("insert into qy_shown(owner, site, page, word, day, shows, clicks) values('m',?,?,'oats',?,4,0)", (S, f"https://{S}/cakes/b", day)); self.assertEqual(self.a._inside("m", S, T)["four"]["rows"][1], ["/cakes/b", 2, "oats", 110], "with its word and place")
 
+    def test_who_is_named_and_whose_website_is_the_source(self):
+        """By hand, five answers with sources: the business in 3 and its website, a subdomain once, in 2; Nook in 3 and its website in 2, once by its address on the list; forum.example stands behind 2 of the 3 that name the business."""
+        run = self.q.db.execute; self.on(); day = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - Q.DAY)); run("insert into qy_rival(owner, site, rival, at) values('m',?,'nook-bread.example',?)", (S, T))
+        for n, m in (("Ama's Bakery", 1), ("Nook Bread", 0), ("Quiet Oven", 0)): run("insert into qy_name(owner, site, name, mine, also, near, grp) values('m',?,?,?,'[]','','')", (S, n, m))
+        def one(i, named, rivals, cited): run("insert into qy_answer(owner, site, assistant, question, day, named, rivals, cited, own, text, tone) values('m',?,'a',?,?,?,?,?,'[]','',null)", (S, f"q{i}", day, named, json.dumps(rivals), json.dumps(cited)))
+        N = "Nook Bread"; rows = [(1, [], [S, "forum.example"]), (1, [N], [f"shop.{S}", "nook-bread.example"]), (1, [], ["forum.example"]), (0, [N], ["www2.nookbread.example", "forum.example"]), (0, [N], ["news.example"])]
+        for i, x in enumerate(rows[:4]): one(i, *x)
+        one(8, 1, [N], []); self.assertIsNone(self.a._cites("m", S, T), "four answers with sources say nothing"); one(4, *rows[4])
+        self.assertEqual(self.a._cites("m", S, T), {"of": 5, "rows": [["", 3, 2, [["forum.example", 2], ["nook-bread.example", 1]]], [N, 3, 2, [["forum.example", 1], ["news.example", 1], [f"shop.{S}", 1]]]]}); self.assertEqual(self.a.result("m", S, T)["cites"]["of"], 5)
+
     def test_words_assistants_use_for_one_question(self):
         """By hand, four answers: opening hours in 3, sourdough in 2, rye in 1; bread stands in the question, Good Oven is a rival's name, "there" is a small word. /visit says both, /rye only one."""
         run = self.q.db.execute; self.go("name", name="Good Oven", mine=False); q = "Where is good bread?"
