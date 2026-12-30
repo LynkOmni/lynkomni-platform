@@ -1,5 +1,5 @@
 """What a guest needs beside one booking of a place to sleep (services/booking_stay.py). Figures by hand: a double is 100.00 a night with breakfast at 15.00 for a grown-up; leaving is at 11:00."""
-import copy, json, os, sys, unittest
+import copy, json, os, sys, unittest, unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tests.test_booking_houses import House as Houses  # noqa: E402
@@ -10,6 +10,14 @@ D = 86400
 class Stay(Houses):
     def setUp(self):
         super().setUp(); self.ok(self.m, "house", place=self.place, house=self.house)
+    def test_guests_give_each_part_stars_and_nothing_is_shown_from_fewer_than_five(self):
+        _, i = self.stay(); self.assertEqual(self.do("cu1", "review", booking=i, stars=5, parts={"pool": 5})["why"], "parts"); self.assertEqual(self.do("cu1", "review", booking=i, stars=5, parts={"clean": 6})["why"], "parts"); self.ok("cu1", "review", booking=i, stars=5, words="Quiet and warm", open=True, parts={"clean": 5, "quiet": 4}, **{"as": "couple"})
+        said = self.ok("cu9", "said", service=self.free)["said"]; self.assertEqual([(x["words"], x["as"]) for x in said], [("Quiet and warm", "couple")]); self.assertEqual(self.ok("cu9", "look")["more"]["scores"], {}, "one guest is not shown as a figure")
+        e = self.b.engine(self.m); p = e.service(self.free)["place"]; got = [5, 5, 4, 4, 4]
+        with unittest.mock.patch.object(e, "get", lambda i: {"service": self.free}):
+            e.s["plus"]["reviews"] = {f"b{i}": {"parts": {"clean": n, **({"quiet": 3} if i < 4 else {})}} for i, n in enumerate(got)}
+            self.assertEqual(self.b._part_scores(e, {p: {}}), {p: {"clean": 88}}, "4.4 of 5; quiet has only four"); e.s["plus"]["reviews"] = {}
+
     def stay(self, nights=3): o = self.booked(self.free, nights); i = next(iter(self.rooms())); self.t = self.rooms()[i]["from"] + 3600; self.ok("cu1", "self_in", booking=i); return o, i
     def told(self, kid): return [w for k, w in self.sent if k == kid]
 

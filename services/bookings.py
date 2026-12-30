@@ -233,7 +233,7 @@ class LiveBookings:
     def _stay_rules(s, m, e, who=""):
         """The taxes of each place and the price of a week or a month, so that a page's first price is already the whole one. Nothing for a business without places to sleep."""
         if not any(v["way"] == "nights" for v in e.s["services"].values()): return {}
-        get = s.p.desk_records.all; return {"taxes": {p: l for p, l in get(m, "hotel", "taxes").items() if p in e.s["places"]}, "long": {v: l for v, l in get(m, "homes", "long").items() if v in e.s["services"]}, "nights": {k: HOMES["long"][k] for k in ("week_nights", "month_nights")}, "houses": (hs := {p: h for p in e.s["places"] if (h := s.houses.of(m, p))}), "again": [p for p, h in hs.items() if h.get("regular_bp") and s.stays.again(e, who, p)]}
+        get = s.p.desk_records.all; return {"taxes": {p: l for p, l in get(m, "hotel", "taxes").items() if p in e.s["places"]}, "long": {v: l for v, l in get(m, "homes", "long").items() if v in e.s["services"]}, "nights": {k: HOMES["long"][k] for k in ("week_nights", "month_nights")}, "houses": (hs := {p: h for p in e.s["places"] if (h := s.houses.of(m, p))}), "scores": s._part_scores(e, hs), "again": [p for p, h in hs.items() if h.get("regular_bp") and s.stays.again(e, who, p)]}
 
     # ---- the customer
     @staticmethod
@@ -374,7 +374,10 @@ class LiveBookings:
         """Stars for a visit. The words are for the business alone, unless the guest said that everybody may read them."""
         i, words = s._own(e, m, a), str(a.get("words") or "").strip(); shown = a.get("open") is True and bool(words)
         if shown and MK.review_problem(5, words): return B.no("contact_details")
+        parts, came, night = a.get("parts") or {}, a.get("as") or "", e.service(e.get(i)["service"])["way"] == "nights"          # a place to sleep: stars for each part, and with whom
+        if not isinstance(parts, dict) or set(parts) - set(HOUSE["scores"]) or any(not B.whole(n) or not 1 <= n <= 5 for n in parts.values()) or came not in ("", *HOUSE["said_as"]) or ((parts or came) and not night): return B.no("parts")
         r = e.plus.review(i, a["stars"], None, who)
+        if r["ok"] and (parts or came): e.s["plus"]["reviews"][i].update({**({"parts": dict(parts)} if parts else {}), **({"as": came} if came else {})})
         if r["ok"] and words: e.s["plus"]["reviews"][i].update({"words": s._keep(m, "booking_review", words)} | ({"open": True} if shown else {}))
         return r
 
@@ -386,9 +389,17 @@ class LiveBookings:
         for i, r in e.s["plus"]["reviews"].items():
             v = e.service(e.get(i)["service"])
             if r.get("open") and not r.get("hidden") and (v.get("listed") or {}).get("svc") != "appointment": yield s._said_key(m, i), i, r, v
+    @staticmethod
+    def _part_scores(e, places):
+        """What guests give each part of a place, out of a hundred. Nothing is shown from fewer than five of them."""
+        out = {}
+        for i, r in e.s["plus"]["reviews"].items():
+            p = e.service(e.get(i)["service"])["place"]
+            if p in places: [out.setdefault(p, {}).setdefault(k, []).append(n) for k, n in r.get("parts", {}).items()]
+        return {p: x for p, l in out.items() if (x := {k: (sum(n) * 40 + len(n)) // (2 * len(n)) for k, n in sorted(l.items()) if len(n) >= HOUSE["score_min"]})}
     def _said(s, e, m, who, a):
         l = sorted(((r["t"], k, r) for k, _, r, v in s._open_words(e, m) if v["id"] == a["service"]), key=lambda x: (-x[0], x[1]))[:20]
-        return {"ok": True, "said": [{"key": k, "stars": r["stars"], "words": s.p.vault.get(r["words"]), "reply": s.p.vault.get(r["reply"]) if r["reply"] else None, "t": t} for t, k, r in l]}
+        return {"ok": True, "said": [{"key": k, "stars": r["stars"], "words": s.p.vault.get(r["words"]), "reply": s.p.vault.get(r["reply"]) if r["reply"] else None, "t": t, **({"as": r["as"]} if r.get("as") else {})} for t, k, r in l]}
     def _said_bad(s, e, m, who, a):
         """Somebody says that words are not right. They stay until a person at LynkOmni decided; the business is not told who said it, and one person counts once."""
         r = next((r for k, _, r, _ in s._open_words(e, m) if k == a["key"]), None)
