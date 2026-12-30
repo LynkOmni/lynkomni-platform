@@ -3,18 +3,21 @@
  *  later part: the first screen never waits for it. */
 import { rxmIsLook } from "./rianmeans.js";
 import { RianView } from "./rianview.js";
+import type { RhStores } from "./rianchat.js";
 import type { RnHost, RnModel } from "./rianview.js";
 import type { RzEntry } from "./rianfind.js";
 import { rcNewMeter } from "./rianchoice.js";
 import type { RcPlan } from "./rianchoice.js";
 import { riDays, riDigits } from "./rian.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
+import { RIAN_DRAW } from "./riandraw.generated.js";
 import { RIAN_EXPLAIN } from "./rianexplain.generated.js";
 import { rfRead } from "./riandocs.js";
+import { ryFilm, ryIs } from "./rianfilm.js";
 import { rqPassages, rqTell, rqWaits } from "./rianrecords.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
-import { rxIs, rxRead, rxSample } from "./rianpicture.js";
+import { rxIs, rxLook, rxMark, rxSampleMade, rxRead, rxSample } from "./rianpicture.js";
 import { deliverOutput } from "./outputs.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -38,8 +41,10 @@ export interface RoCtx {
 const RO_WAIT = 350, RO_LINES: readonly [string, number, number][] = [["A-1", 6500, 120], ["B-2", 4200, 40]];
 const roWait = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
 
+/** Somebody else signs in on the same device: they see what the person before shared with the team, never that person's own chats. */
+const roTeam = (s: RhStores, me: string): RhStores => { const out: RhStores = { chats: {} }; for (const k of ["shares", "helpers", "projects"]) out[k] = Object.fromEntries(Object.entries((s[k] ?? {}) as Record<string, { by: string; shared?: boolean }>).filter(([, x]) => k === "shares" || x.shared).map(([id, x]) => [id, { ...x, by: x.by === me ? "colleague" : x.by }])); return out; };
 export class RianDemo {
-  private made: { lang: string; role: string; view: RianView } | null = null; private readonly meter = rcNewMeter(); private readonly rules = {}; private stores = { chats: {} };
+  private made: { lang: string; role: string; view: RianView } | null = null; private readonly meter = rcNewMeter(); private readonly rules = {}; private stores: RhStores = { chats: {} };
   constructor(private readonly c: RoCtx) { if (typeof document === "undefined") return; const every = setInterval(() => { const d = new Date(); if (this.made) void this.made.view.tick(c.day, d.getHours() * 60 + d.getMinutes()); }, 20000); (every as unknown as { unref?: () => void }).unref?.(); /* a test's page may end */ }
   /** A question of the page's Ask box about a price, what is in stock or what a customer owes, from the page's own records; never from the samples. */
   asked(q: string): { q: string; a: string } | null {
@@ -67,14 +72,14 @@ export class RianDemo {
     };
   }
   get view(): RianView {
-    const c = this.c, lang = c.lang(), role = c.role?.() ?? "owner"; if (this.made?.lang === lang && this.made.role === role) return this.made.view; if (this.made && this.made.role !== role) this.stores = { chats: {} };   // the chats of the person before stay theirs
+    const c = this.c, lang = c.lang(), role = c.role?.() ?? "owner"; if (this.made?.lang === lang && this.made.role === role) return this.made.view; if (this.made && this.made.role !== role) this.stores = roTeam(this.stores, c.me ?? "me");   // the chats of the person before stay theirs
     const host: RnHost = {
       t: c.t, icon: c.icon, picture: c.picture, number: (p) => { const [w = "0", d = ""] = p.replace("-", "").split("."); return (p.startsWith("-") ? "−" : "") + c.number(Number(w)) + (/[1-9]/.test(d) ? `.${d}` : ""); },
       day: () => c.day, dayText: c.dayText, change: () => { const near = roNear(), top = roLog()?.scrollTop ?? 0; c.redraw(); if (view.screen !== "chat") return; if (near) roToNewest(); else roBack(top); }, me: { id: c.me ?? "me", adult: true, role, branch: "main", today: 0 }, plan: c.plan ?? "max", lang, langName: c.langName(), country: c.country(),
       get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => c.answers?.() ?? [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
       now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
-      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roPlain(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: (d) => roDayIn(d, c.dayText(d)), today: c.day, canRead: host.canRead, role }, before) : []), save: (name, text) => { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }, samplePhoto: rxSample, output: (doc, kind) => deliverOutput(doc, kind), offer: () => ({}), onDraft: () => undefined, flags: () => [], pickFile: (got) => roFile(got),
+      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roPlain(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: (d) => roDayIn(d, c.dayText(d)), today: c.day, canRead: host.canRead, role }, before) : []), save: (name, text) => { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }, samplePhoto: rxSample, keepPicture: (name, src) => { const e = document.createElement("a"); e.href = src; e.download = name; e.click(); }, draw: async (_idea, _style, shape, stage) => { stage("making"); await roWait(2 * RO_WAIT); stage("looking"); await roWait(RO_WAIT); const [w, h] = RIAN_DRAW.shapes[shape]; return { ok: true, ...(await rxMark(rxSampleMade(w, h), c.t("rn_dr_ai"))) }; }, output: (doc, kind) => deliverOutput(doc, kind), offer: () => ({}), onDraft: () => undefined, flags: () => [], pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
       ...(c.waits ? { waits: c.waits } : {}),
       ...(c.memory ? { memory: c.memory } : {}),
@@ -115,10 +120,12 @@ function roMinor(typed: string, cur: string): number | null {
 /** A document from the person's own device, read here (ts/src/riandocs.ts); nothing leaves it. */
 let roView: RianView | null = null;
 /** A photo goes to the business's own computer; a page of samples has none, and says so. */
-const roRead = (b: Uint8Array): Promise<RfResult> => (rxIs(b) ? rxRead(b, null) : rfRead(b));
+const roRead = async (b: Uint8Array): Promise<RfResult> => { if (!rxIs(b)) return rfRead(b); const look = await rxLook(b), f = await rxRead(b, null); return look ? { ...f, look } : { ok: false, why: "broken" }; };
+/** Only the parts of a film that are looked at are read, so a long one never fills the device. */
+const roOpen = async (f: File): Promise<RfResult> => (ryIs(new Uint8Array(await f.slice(0, 12).arrayBuffer())) ? ryFilm(f) : roRead(new Uint8Array(await f.arrayBuffer())));
 /** A file dropped on the chat or pasted into it is read like a chosen one. */
 function roTake(files: FileList | undefined, at: EventTarget | null): boolean {
-  const f = files?.[0], v = roView; if (!f || !v || v.screen !== "chat" || !(at as Element | null)?.closest?.(".rn")) return false; void f.arrayBuffer().then(async (b) => v.take(f.name, await roRead(new Uint8Array(b)))); return true;
+  const f = files?.[0], v = roView; if (!f || !v || v.screen !== "chat" || !(at as Element | null)?.closest?.(".rn")) return false; void roOpen(f).then((r) => v.handed(f.name, r)); return true;
 }
 if (typeof document !== "undefined") {
   document.addEventListener("dragover", (e) => { if (e.dataTransfer?.types.includes("Files") && (e.target as Element | null)?.closest?.(".rn")) e.preventDefault(); });
@@ -141,8 +148,8 @@ if (typeof document !== "undefined") {
   document.addEventListener("scroll", (e) => { const l = e.target as HTMLElement; if (l.id === "rn-log") l.parentElement?.toggleAttribute("data-up", l.scrollHeight - l.scrollTop - l.clientHeight > 160); }, { capture: true, passive: true });   // the way back to the newest answer shows only when it is out of sight
 }
 function roFile(got: (name: string, file: RfResult) => void): void {
-  const i = document.createElement("input"); i.type = "file"; i.accept = "image/jpeg,image/png,image/webp,.pdf,.docx,.xlsx,.txt,.md,.csv,text/plain,application/pdf";
-  i.onchange = () => { const f = i.files?.[0]; if (f) void f.arrayBuffer().then(async (b) => got(f.name, await roRead(new Uint8Array(b)))); }; i.click();
+  const i = document.createElement("input"); i.type = "file"; i.accept = "image/jpeg,image/png,image/webp,video/mp4,video/quicktime,.mov,.pdf,.docx,.xlsx,.txt,.md,.csv,text/plain,application/pdf";
+  i.onchange = () => { const f = i.files?.[0]; if (f) void roOpen(f).then((r) => got(f.name, r)); }; i.click();
 }
 /** The sandbox explains nothing: it repeats both sides of each change as they stand. */
 export function roSides(asked: string): string {

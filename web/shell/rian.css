@@ -29,6 +29,7 @@
 .rn-hello h2 { font-size: 26px; line-height: 1.2; }
 .rn-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .rn-me { align-self: flex-end; max-inline-size: 94%; display: flex; align-items: center; gap: 4px; color: var(--text-secondary); }
+.rn-meacts { display: flex; flex: none; gap: 4px; }
 .rn-me > p { background: var(--chat-own-bg); color: var(--chat-own-text); border-radius: var(--radius-card); padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .rn-it { display: flex; gap: 12px; align-items: flex-start; }
 .rn-it > .rn-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
@@ -103,7 +104,11 @@
 .rn-where dt { font-weight: 600; overflow-wrap: anywhere; }
 .rn-where dd { margin: 0; overflow-wrap: anywhere; }
 .rn-chips button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--brand-ink); }
+.rn-about.rn-look .rn-photo { inline-size: 48px; flex: none; }
+.rn-seen-name { align-self: flex-end; display: flex; align-items: center; gap: 6px; }
+.rn-mine { align-self: flex-end; inline-size: min(70%, 280px); }
 .rn-photo { inline-size: min(100%, 420px); overflow: hidden; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); }
+.rn-photo.rn-made { inline-size: min(100%, 560px); }
 .rn-seen { display: flex; flex-direction: column; gap: 6px; }
 .rn-seen > p { margin: 0; overflow-wrap: anywhere; }
 .rn-seen mark { background: var(--status-warning-bg); color: var(--status-warning-text); border-radius: var(--radius-small); padding-inline: 4px; }
@@ -197,7 +202,7 @@
 /* A phone keeps room for the name: its settings are on the page with the chats. */
 @container rn (max-width: 879.98px) { .rn-only-wide { display: none !important; } }
 /* On a phone the box takes the whole line and its buttons stand under it, so a question is never squeezed between them. */
-@container rn (max-width: 479.98px) { .rn-write { flex-wrap: wrap; gap: 4px; } .rn-write textarea { order: -1; flex: 1 0 100%; } .rn-write .rn-go, .rn-write button[data-act="rn:stop"] { margin-inline-start: auto; } .rn-foot { padding-block: 8px; } }
+@container rn (max-width: 479.98px) { .rn-me { flex-direction: column-reverse; align-items: flex-end; gap: 4px; } .rn-write { flex-wrap: wrap; gap: 4px; } .rn-write textarea { order: -1; flex: 1 0 100%; } .rn-write .rn-go, .rn-write button[data-act="rn:stop"] { margin-inline-start: auto; } .rn-foot { padding-block: 8px; } }
 @container rn (min-width: 880px) {
   .rn-side { display: flex; flex-direction: column; gap: 14px; inline-size: 288px; padding: 16px 12px; border-inline-end: 1px solid var(--border-subtle); background: var(--bg-surface); overflow-y: auto; }
   .rn-only-small { display: none !important; }

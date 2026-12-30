@@ -4,6 +4,10 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-30 | No picture, film or wish given to LynkRian is kept; a picture nobody looked at is never shown; never a real person, a known character, a logo or an official paper; every made picture says that AI made it. (v0.500.0) | catalog/rian-draw.v1.json, catalog/rian-chat.v1.json picture |
+| 2026-12-30 | A practice copy ends by itself after 14 days, at most 5 at once; the app's maker never learns whose copy it is. (v0.499.0) | catalog/hub.v1.json copy |
+| 2026-12-30 | The website's search and an idea's own page are never offered to search engines; saving a picture the page drew and a letter to an address at lynkomni.com pass without the leaving notice. (v0.498.0) | catalog/addresses.v1.json website_private_paths, ts/src/outlink.ts |
+| 2026-12-30 | Votes and ideas from support keep only the case number; comments are read by a person at LynkOmni before anyone sees them. (v0.497.0) | catalog/ideas.v1.json |
 | 2026-12-30 | Owner, 29 December: every option the leader has is on screen in every LynkOmni service, with an improvement. (v0.488.0 to v0.495.0) | claude/lynkomni-EVERY-OPTION.md, catalog/leaders.v1.json |
 | 2026-12-30 | LynkRian's screens show samples until a real model has passed; a figure is never guessed, and nothing in it records a voice. (v0.495.0) | catalog/rian*.v1.json, core/rian_*.py |
 | 2026-12-30 | The reader's choices page of LynkLetter is private: its address is in no register of search, and it shows no name or address. A deleted draft waits 30 days; a published post is never deleted. (v0.494.0) | catalog/addresses.v1.json website_private_paths, ts/src/letterpage.ts |

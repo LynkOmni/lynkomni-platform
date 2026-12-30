@@ -8,7 +8,7 @@
  *  and IndexNow follow every publish. Reading figures are own totals with groups under 5 hidden. Times are whole milliseconds
  *  since 1970; nothing here is a decimal. */
 import { blPlain } from "./blogmarks.js";
-import { BLOG, BLOG_COMPETITORS, BLOG_RETIRED } from "./blog.generated.js";
+import { BLOG, BLOG_RETIRED } from "./blog.generated.js";
 
 const BR = BLOG;
 const BLIM = BR.limits;
@@ -23,6 +23,8 @@ export type BlLetter = (typeof BR.letter.choices)[number];
 export interface BlRes { ok: boolean; why?: string; id?: string; problems?: BlProblem[] }
 export interface BlProblem { check: BlCheck; level: "error" | "warning"; block: number | null; detail: string }
 
+/** Leaders' names, refused in a post and a letter. They are internal, so a public page carries none: the staff's desk (ts/src/blogdesk.ts), where posts are checked, puts them here. */
+export const blRivals: { names: readonly string[] } = { names: [] };
 export type BlBlock =
   | { k: "heading"; level: 2 | 3; text: string }
   | { k: "paragraph"; text: string }
@@ -160,7 +162,7 @@ export function blChecks(p: BlPost, others: readonly BlPost[], facts: BlogFacts)
   for (const [i, t] of texts) {
     for (const w of BR.banned) if (has(t, w)) add("banned_words", i, w);
     if (TYPED.test(t)) add("typed_figures", i, (t.match(TYPED) ?? [""])[0]);
-    for (const c of BLOG_COMPETITORS) if (has(t, c)) add("competitor_names", i, c);
+    for (const c of blRivals.names) if (has(t, c)) add("competitor_names", i, c);
     for (const r of BLOG_RETIRED) if (has(t, r)) add("retired_names", i, r);
     for (const m of t.matchAll(LINK)) if (!facts.isAddress((m[1] ?? "").split(/[?#]/)[0]!)) add("inside_links", i, m[1] ?? "");
   }

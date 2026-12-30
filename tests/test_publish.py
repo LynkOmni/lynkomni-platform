@@ -120,6 +120,12 @@ class ThePublishedWebsite(unittest.TestCase):
                 if (h.strip("/") or "index") + ".html" not in known and h not in moves and not re.match(r"^(/ar)?/[^/]+/features/", h) and not re.match(r"^(/ar)?/(names|blog)(/|$)", h): bad.add((name, h))
         self.assertEqual(sorted(bad), [])
 
+    def test_a_private_page_opens_and_is_never_offered_to_search(self):
+        """Search, one idea and a letter's own link have no file of their own: the host hands them the app, marked noindex."""
+        rules, heads = self.read("_redirects").splitlines(), self.read("_headers")
+        for p in ("/search", "/ar/search", "/feedback/*", "/blog/newsletter/choices"):
+            self.assertIn(f"{p} /_lynk/shell.html 200", rules); self.assertIn(f"{p}\n  X-Robots-Tag: noindex\n", heads)
+
     def test_an_unknown_address_answers_not_found_in_the_design(self):
         ctx = self.b.new_context(java_script_enabled=False); pg = ctx.new_page(); r = pg.goto(self.at + "/nothing-here"); self.assertEqual(r.status, 404)
         self.assertTrue(pg.locator("h1").is_visible()); self.assertNotIn("this-page-does-not-exist", self.read("404.html")); self.assertTrue(os.path.isfile(os.path.join(self.site, "ar", "404.html"))); ctx.close()

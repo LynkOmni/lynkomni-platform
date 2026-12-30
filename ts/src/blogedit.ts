@@ -3,10 +3,10 @@
  *  the desk by ts/src/blogview.ts; words lb_ in web/blog. */
 import { BLOG } from "./blog.generated.js";
 import { BL_TIERS, blDiff, blRows, blTexts } from "./bloglive.js";
-import { blMarks } from "./blogmarks.js";
 import type { BlBlock, BlPost, BlRes, BlState } from "./bloglive.js";
 import { blockHtml, tx } from "./blogview.js";
-import type { BlogPage, Desk } from "./blogview.js";
+import type { BlogPage } from "./blogview.js";
+import type { Desk } from "./blogdesk.js";
 import { esc } from "./shell.js";
 import { link } from "./site.js";
 import type { SiteLook } from "./site.js";
@@ -20,10 +20,6 @@ const beDay = (D: Desk, ms: number): string => { try { return new Intl.DateTimeF
 const bePerson = (D: Desk, id: string): string => D.blog.staff.find((s) => s.id === id)?.name ?? id;
 const beSelect = (label: string, attr: string, opts: [string, string][], val: string, dis = "", order = ""): string => `<label class="field"><span>${esc(label)}</span><select data-in="${attr}"${dis || order}>${opts.map(([v, w]) => `<option value="${esc(v)}"${v === val ? " selected" : ""}${v === "" ? ' data-place="first"' : ""}>${esc(w)}</option>`).join("")}</select></label>`;
 
-/** A text with its marks drawn: bold, italic and links; a link to another website only where the page may draw one. */
-export function blInl(P: BlogPage, s: string): string {
-  return blMarks(s).map((x) => x.m === "link" ? (x.href.startsWith("/") ? link(x.href, esc(x.text)) : P.out ? P.out(x.href, x.text) : `${esc(x.text)} <code lang="en" dir="ltr">${esc(x.href.replace(/^https:\/\//, ""))}</code>`) : x.m === "bold" ? `<strong>${esc(x.text)}</strong>` : x.m === "italic" ? `<em>${esc(x.text)}</em>` : esc(x.text)).join("");
-}
 /** Puts a mark around the chosen words of a text box, or writes a link with the page's name when nothing is chosen. */
 export function blMarkText(value: string, from: number, to: number, how: string, name = ""): string {
   const a = Math.min(from, to), z = Math.max(from, to), w = value.slice(a, z), body = w.trim(), l = w.length - w.trimStart().length, r = w.length - w.trimEnd().length;

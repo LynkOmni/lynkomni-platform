@@ -689,6 +689,24 @@
      "marker": "def test_ntf35_no_browser_maker_can_read_a_word"
     }
    ]
+  },
+  "barcode_rules": {
+   "what": "The barcode maker takes 32 signs, works out a product number's last figure and refuses a wrong one",
+   "where": [
+    {
+     "file": "ts/test/sitemore.test.ts",
+     "marker": "a product barcode works out its last figure"
+    }
+   ]
+  },
+  "tools_on_device": {
+   "what": "The website's search and free tools have no way to send or keep what a person types or opens",
+   "where": [
+    {
+     "file": "ts/test/sitemore.test.ts",
+     "marker": "the search and the tools never send or keep anything"
+    }
+   ]
   }
  },
  "claims": {
@@ -974,6 +992,30 @@
    ],
    "ws_vt_own_text": [
     "vote_tool_offline"
+   ],
+   "ws_tl_digits_how": [
+    "barcode_rules"
+   ],
+   "ws_tl_gs1": [
+    "barcode_rules"
+   ],
+   "ws_tl_photo_lead": [
+    "tools_on_device"
+   ],
+   "seo_desc_www-tools-picture-resizer": [
+    "tools_on_device"
+   ],
+   "ws_tl_private": [
+    "tools_on_device"
+   ],
+   "ws_sf_lead": [
+    "tools_on_device"
+   ],
+   "ws_po_days": [
+    "tools_on_device"
+   ],
+   "ws_po_none": [
+    "plain_words"
    ]
   },
   "web/plans": {

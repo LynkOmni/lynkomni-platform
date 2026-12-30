@@ -5198,6 +5198,21 @@
    "done_when": "Each part has its real adapter beside the sandbox one, tried on real files and real accounts. No part ever needs a paid data supplier; the customer's own AI account is billed by its provider to the customer."
   },
   {
+   "id": "rian_pictures_models",
+   "name": "LynkRian looks at pictures and makes them: the trials, and the lawyer's look at the marking",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The free models (Qwen3.5-9B with its seeing part and FLUX.2 klein 4B, both Apache 2.0) have not been tried on LynkOmni's own questions yet, and the lawyer has not yet said how a picture made by AI must be marked in each country.",
+   "placeholders": [
+    {
+     "file": "services/rian_painter.py",
+     "token": "class Painter"
+    }
+   ],
+   "done_when": "tools/assist/see_try.py and tools/assist/draw_try.py have passed with written reports, nothing was made or shown that must not be, and the lawyer's answer on marking is kept.",
+   "blocks_note": "LynkRian's pictures only"
+  },
+  {
    "id": "rian_own_computer_installer",
    "name": "Installer of LynkRian for a business's own computer (Windows, macOS, Linux)",
    "blocks": [],

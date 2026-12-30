@@ -1731,6 +1731,34 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/tools/barcode-maker",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-barcode-maker",
+   "description_key": "seo_desc_www-tools-barcode-maker",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/barcode-maker"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/picture-resizer",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-picture-resizer",
+   "description_key": "seo_desc_www-tools-picture-resizer",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/picture-resizer"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://lynkomni.com/tools/chat-button",
    "kind": "page",
    "title_key": "seo_title_www-tools-chat-button",
@@ -1781,6 +1809,34 @@
     "/",
     "/tools",
     "/tools/margin-calculator"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/logo-maker",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-logo-maker",
+   "description_key": "seo_desc_www-tools-logo-maker",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/logo-maker"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/shop-policy-maker",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-shop-policy-maker",
+   "description_key": "seo_desc_www-tools-shop-policy-maker",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/shop-policy-maker"
    ],
    "langs": "all",
    "build_section": 5,
