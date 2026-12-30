@@ -1,7 +1,7 @@
 /* The pages a voter sees (ts/src/voteview.ts), on the vote's own page and where an organiser looks at the ballot first. Every colour is a design token. */
 .vt-card { padding: 14px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
 .vt-card h1 { margin: 0; font: 700 22px var(--font-heading); overflow-wrap: anywhere; } .vt-card h2 { margin: 0; font: 600 16px var(--font-heading); overflow-wrap: anywhere; } .vt-card p { margin: 0; overflow-wrap: anywhere; }
-.vt-head { display: flex; flex-direction: column; gap: 4px; } .vt-from { color: var(--text-secondary); font-size: 13px; }
+.vt-head { display: flex; flex-direction: column; gap: 4px; } .vt-from { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font-size: 13px; }
 .vt-note { display: flex; gap: 8px; align-items: flex-start; color: var(--text-secondary); font-size: 13px; } .vt-note .ic { flex: none; margin-block-start: 2px; } .vt-note span:last-child { min-inline-size: 0; overflow-wrap: anywhere; }
 .vt-lead { font-weight: 600; font-size: 15px; }
 .vt-acts { display: flex; flex-direction: column; gap: 8px; } .vt-acts button { inline-size: 100%; padding-block: 8px; overflow-wrap: anywhere; }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jPr88MnPPRjyg+0gtisS7UlGLgQjXSV+vJKNPUEMunM=' 'sha256-PQx8MGdCdj0Bd+CX1vAbTQUjMdkEH/9t0WwymevsQU0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jPr88MnPPRjyg+0gtisS7UlGLgQjXSV+vJKNPUEMunM=' 'sha256-EXefkFQqBtdYBjI8PiqZJCAOniiLP5GpyoJzVvSWQNU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -551,7 +551,7 @@ button.lo-eye:not(.lo-eyebox > *):is(.lo-eye, #lo-eye-strong) { flex: none; disp
 /* The pages a voter sees (ts/src/voteview.ts), on the vote's own page and where an organiser looks at the ballot first. Every colour is a design token. */
 .vt-card { padding: 14px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
 .vt-card h1 { margin: 0; font: 700 22px var(--font-heading); overflow-wrap: anywhere; } .vt-card h2 { margin: 0; font: 600 16px var(--font-heading); overflow-wrap: anywhere; } .vt-card p { margin: 0; overflow-wrap: anywhere; }
-.vt-head { display: flex; flex-direction: column; gap: 4px; } .vt-from { color: var(--text-secondary); font-size: 13px; }
+.vt-head { display: flex; flex-direction: column; gap: 4px; } .vt-from { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font-size: 13px; }
 .vt-note { display: flex; gap: 8px; align-items: flex-start; color: var(--text-secondary); font-size: 13px; } .vt-note .ic { flex: none; margin-block-start: 2px; } .vt-note span:last-child { min-inline-size: 0; overflow-wrap: anywhere; }
 .vt-lead { font-weight: 600; font-size: 15px; }
 .vt-acts { display: flex; flex-direction: column; gap: 8px; } .vt-acts button { inline-size: 100%; padding-block: 8px; overflow-wrap: anywhere; }
@@ -128319,7 +128319,7 @@ function vsVoters(f, have = new Set()) {
 
 
 const vtBtn = (o, act, word, main = false, more = "") => `<button type="button" class="${main ? "primary" : "secondary"}"${/^(pass|check|lost|sheet|argue)$/.test(act) ? " data-send" : ""} data-act="vt:${act}"${more}><span>${o.esc(word)}</span></button>`;
-const vtHead = (o, from, title) => `<header class="vt-head"><p class="vt-from" data-names="off">${o.esc(from)}</p><h1 data-names="off">${o.esc(title)}</h1></header>`;
+const vtHead = (o, from, title, logo) => `<header class="vt-head"><p class="vt-from" data-names="off">${logo ? avatarHtml({ name: from, src: logo, shape: "square", size: "m", label: "" }) : ""}<span dir="auto">${o.esc(from)}</span></p><h1 data-names="off">${o.esc(title)}</h1></header>`;
 const vtOff = (o) => (o.online ? "" : ` disabled data-why="${o.esc(o.t("fd_go_online"))}"`);
 const vtCard = (inner, cls = "") => `<section class="vt-card${cls ? ` ${cls}` : ""}" data-form>${inner}</section>`;
 const vtField = (o, id, label, value, hint, extra = "", err = null) => `<div class="vt-field"><label for="${id}">${o.esc(label)}</label><input id="${id}" class="text"${id === "vtPlace" ? "" : " data-must"} data-in="vt:${id}" value="${o.esc(value)}" placeholder="${o.esc(hint)}" autocomplete="off"${err ? ` aria-invalid="true" aria-describedby="${id}-msg"` : ""}${extra}>${err ? fieldMsgHtml(o.t, id, "error", err.text) : ""}</div>`;
@@ -128328,7 +128328,7 @@ function vtDoorHtml(v, o) {
     const { t } = o, may = !v.badCode && (v.when === "open" || v.when === "early") && (!v.voted || v.again);
     const state = v.badCode ? noticeHtml(t, { level: "error", text: t("vt_bad_code"), fix: { label: t("vt_lost"), act: "vt:go:lost" } }) : v.voted ? vtSay(o, "success", t("vt_voted")) : v.when === "closed" ? vtSay(o, "info", t("vt_closed")) : v.when === "soon" && v.opens !== null ? vtSay(o, "info", t("vt_opens", { when: o.when(v.opens) })) : v.when === "early" ? vtSay(o, "info", t("vt_early")) : "";
     const links = [["check", "vt_check"], ["talk", "vt_talk"], ["results", "vt_results"], ["problem", "vt_problem"], ...(v.badCode ? [] : [["lost", "vt_lost"]])];
-    return vtCard(`${vtHead(o, v.from, v.title)}${state}${may && v.closes !== null ? `<p class="vt-note">${o.icon("ui-info")}<span>${o.esc(t("vt_closes", { when: o.when(v.closes) }))}</span></p>` : ""}${may && v.again ? `<p class="vt-note"><span>${o.esc(t("vt_again"))}</span></p>` : ""}
+    return vtCard(`${vtHead(o, v.from, v.title, v.logo)}${state}${may && v.closes !== null ? `<p class="vt-note">${o.icon("ui-info")}<span>${o.esc(t("vt_closes", { when: o.when(v.closes) }))}</span></p>` : ""}${may && v.again ? `<p class="vt-note"><span>${o.esc(t("vt_again"))}</span></p>` : ""}
     ${may ? `<div class="vt-acts">${vtBtn(o, "go:ballot", t("vt_begin"), true)}${v.sheet ? vtBtn(o, "go:sheet", t("vt_sheet")) : ""}</div>` : ""}<p class="vt-note">${o.icon("ui-lock")}<span>${o.esc(t("vt_secret"))}</span></p>`)
         + (may && v.passing ? vtCard(`<h2>${o.esc(t("vt_pass"))}</h2>${v.pass ? `${vtSay(o, "info", t("vt_pass_asked"))}<div class="vt-acts">${vtBtn(o, "unpass", t("vt_pass_back"), false, vtOff(o))}</div>` : `${vtField(o, "vtPass", t("vt_ref"), "", "M-0412")}<div class="vt-acts">${vtBtn(o, "pass", t("vt_pass_ask"), false, vtOff(o))}</div>`}`) : "")
         + (may && v.pressure ? vtCard(`<details class="vt-press"${v.second ? " open" : ""}><summary>${o.esc(t("vt_press"))}</summary><p>${o.esc(t("vt_press_note"))}</p>${v.second ? `<p class="vt-code" dir="ltr">${o.esc(v.second)}</p>${vtSay(o, "warning", t("vt_press_once"))}` : `<div class="vt-acts">${vtBtn(o, "second", t("vt_press_make"), false, vtOff(o))}</div>`}</details>`) : "")
@@ -128424,8 +128424,8 @@ const vtBar = (o, bp) => `<span class="vt-bar" aria-hidden="true"><i style="inli
 function vtResultsHtml(v, o) {
     const { t, esc } = o;
     if (!v.ready)
-        return vtCard(`${vtHead(o, v.from, v.title)}${vtSay(o, "info", t("vt_wait"))}`);
-    return vtCard(`${vtHead(o, v.from, v.title)}${v.certified ? `<p class="vt-note">${o.icon("ui-check")}<span>${esc(t("vt_certified"))}</span></p>` : ""}<ul class="vt-res" role="list" data-order="fixed" data-why="numbered">${v.rows.map((r) => `<li><span class="vt-name" data-names="off">${esc(r.name)}</span><span class="vt-n">${esc(o.num(r.votes))} · ${esc(o.pct(r.share_bp))}${r.won ? ` · <strong>${esc(t("vt_won"))}</strong>` : ""}</span>${vtBar(o, r.share_bp)}</li>`).join("")}</ul>
+        return vtCard(`${vtHead(o, v.from, v.title, v.logo)}${vtSay(o, "info", t("vt_wait"))}`);
+    return vtCard(`${vtHead(o, v.from, v.title, v.logo)}${v.certified ? `<p class="vt-note">${o.icon("ui-check")}<span>${esc(t("vt_certified"))}</span></p>` : ""}<ul class="vt-res" role="list" data-order="fixed" data-why="numbered">${v.rows.map((r) => `<li><span class="vt-name" data-names="off">${esc(r.name)}</span><span class="vt-n">${esc(o.num(r.votes))} · ${esc(o.pct(r.share_bp))}${r.won ? ` · <strong>${esc(t("vt_won"))}</strong>` : ""}</span>${vtBar(o, r.share_bp)}</li>`).join("")}</ul>
     <dl class="vt-facts"><div><dt>${esc(t("vt_turnout"))}</dt><dd>${esc(o.pct(v.turnout_bp))}</dd></div>${v.blank === null ? "" : `<div><dt>${esc(t("vt_blank"))}</dt><dd>${esc(o.num(v.blank))}</dd></div>`}</dl><p class="vt-note"><span>${esc(t("vt_not_counted", { n: o.num(v.not_counted) }))}</span></p>`)
         + (v.groups.length || v.hidden ? vtCard(`<h2>${esc(t("vt_by_group"))} · ${esc(t("vt_turnout"))}</h2><ul class="vt-res" role="list" data-order="fixed" data-why="numbered">${v.groups.map((g) => `<li><span class="vt-name" data-names="off">${esc(g.name)}</span><span class="vt-n">${esc(o.pct(g.turnout_bp))}</span>${vtBar(o, g.turnout_bp)}</li>`).join("")}</ul>${v.hidden ? `<p class="vt-note"><span>${esc(t("vt_hidden"))}</span></p>` : ""}`) : "");
 }

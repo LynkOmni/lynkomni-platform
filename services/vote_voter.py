@@ -80,6 +80,10 @@ class VoterSide:
         s.v._emit(m, "VoteCredentialReissued", {"vote_id": vid, "reason": reason}); return code
 
     # ---- the second device -----------------------------------------------------------------------------------------------------------
+    def logo(s, m):
+        """The organisation's own logo for the first page and the results, only once it passed its check; never on the ballot."""
+        return next(iter(s.p.images.shown(m, "logo")), None)
+
     def test(s, m, vid, code, ballot, now=None):
         """The voter tests the device instead of casting: this ballot is spoilt for good. The second device reads it with the seed the first
         one shows it; the cloud never gets the seed, so it learns nothing."""

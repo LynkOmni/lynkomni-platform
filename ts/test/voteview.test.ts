@@ -58,3 +58,8 @@ test("several questions: which one it is, how many may be chosen, what stands be
   const r = vtReviewHtml([ballot("choose", [1], { question: "Chair", of: 3 }), { ...ballot("choose", []), question: "Fee", at: 1, of: 3 }, q2], o, false); assert.match(r, /vt:at:0/); assert.match(r, /vt:at:2/); assert.match(r, /blank vote/); assert.equal(r.match(/data-act="vt:cast"/g)?.length, 1);
   const p = vtReceiptPage({ title: "Chair", from: "Co-op", receipt: "abcdef0123456789", lang: "en", dir: "ltr" }, o); assert.match(p, /abcdef01 23456789/); assert.doesNotMatch(p, /Jean|Amina|Rose/); assert.match(p, /never how you voted/);
 });
+
+test("the organisation's logo stands on the first page and the results, and never on the ballot", () => {
+  const pic = "data:image/webp;base64,AA"; assert.ok(door({ logo: pic }).includes(pic)); assert.ok(!door().includes("<img"));
+  assert.ok(!/logo/.test(vtBallotHtml.toString()), "a ballot is never given one");
+});
