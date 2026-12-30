@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Sesiones activas",
   "ad_add": "Añadir una dirección",
@@ -365,7 +365,6 @@
   "oc_lock": "Bloquear este chat",
   "oc_locked": "Este chat está bloqueado. No aparece en la búsqueda ni en las vistas previas.",
   "oc_mark": "Marcar",
-  "oc_norec": "Las llamadas nunca se graban.",
   "oc_on": "Reenviar",
   "oc_on_note": "Reenviado desde otro chat",
   "oc_on_to": "¿A qué chats? Hasta {n}.",

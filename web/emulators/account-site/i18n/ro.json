@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Sesiuni active",
   "ad_add": "Adăugați o adresă",
@@ -365,7 +365,6 @@
   "oc_lock": "Blocați acest chat",
   "oc_locked": "Acest chat este blocat. Căutarea și previzualizările nu îl arată.",
   "oc_mark": "Marcați",
-  "oc_norec": "Apelurile nu sunt înregistrate niciodată.",
   "oc_on": "Redirecționați",
   "oc_on_note": "Redirecționat din alt chat",
   "oc_on_to": "În care chaturi? Cel mult {n}.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Izikhathi ezisebenzayo",
   "ad_add": "Engeza ikheli",
@@ -365,7 +365,6 @@
   "oc_lock": "Khiya le ngxoxo",
   "oc_locked": "Le ngxoxo ikhiyiwe. Ukusesha nokubuka kuqala akuyibonisi.",
   "oc_mark": "Maka",
-  "oc_norec": "Izingcingo azilokothi ziqoshwe.",
   "oc_on": "Dlulisela",
   "oc_on_note": "Udluliselwe usuka kwenye ingxoxo",
   "oc_on_to": "Kuziphi izingxoxo? Kufika ku-{n}.",

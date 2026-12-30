@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Sessions actives",
   "ad_add": "Ajouter une adresse",
@@ -365,7 +365,6 @@
   "oc_lock": "Verrouiller cette discussion",
   "oc_locked": "Cette discussion est verrouillée. La recherche et les aperçus ne la montrent pas.",
   "oc_mark": "Marquer",
-  "oc_norec": "Les appels ne sont jamais enregistrés.",
   "oc_on": "Transférer",
   "oc_on_note": "Transféré d'une autre discussion",
   "oc_on_to": "Vers quelles discussions ? {n} au maximum.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "使用中的工作階段",
   "ad_add": "新增地址",
@@ -365,7 +365,6 @@
   "oc_lock": "鎖定此聊天",
   "oc_locked": "此聊天已鎖定，不會出現在搜尋和預覽中。",
   "oc_mark": "標記",
-  "oc_norec": "通話絕不會被錄音。",
   "oc_on": "轉傳",
   "oc_on_note": "從其他聊天轉傳",
   "oc_on_to": "轉傳到哪些聊天？最多 {n} 個。",

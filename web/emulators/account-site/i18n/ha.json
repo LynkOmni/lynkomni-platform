@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Zaman da ke aiki",
   "ad_add": "Ƙara adireshi",
@@ -365,7 +365,6 @@
   "oc_lock": "Kulle wannan hirar",
   "oc_locked": "An kulle wannan hirar. Bincike da samfoti ba sa nuna ta.",
   "oc_mark": "Sa alama",
-  "oc_norec": "Ba a taɓa naɗar kira.",
   "oc_on": "Tura gaba",
   "oc_on_note": "An turo daga wata hira",
   "oc_on_to": "Waɗanne hirarraki? Har zuwa {n}.",

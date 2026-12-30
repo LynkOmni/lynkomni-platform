@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Aktív munkamenetek",
   "ad_add": "Cím hozzáadása",
@@ -365,7 +365,6 @@
   "oc_lock": "Csevegés zárolása",
   "oc_locked": "Ez a csevegés zárolva van. A keresés és az előnézet nem mutatja.",
   "oc_mark": "Megjelölés",
-  "oc_norec": "A hívásokat soha nem rögzítjük.",
   "oc_on": "Továbbítás",
   "oc_on_note": "Másik csevegésből továbbítva",
   "oc_on_to": "Melyik csevegésekbe? Legfeljebb {n}.",

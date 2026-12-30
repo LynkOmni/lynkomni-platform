@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Aktive økter",
   "ad_add": "Legg til en adresse",
@@ -365,7 +365,6 @@
   "oc_lock": "Lås denne chatten",
   "oc_locked": "Denne chatten er låst. Søk og forhåndsvisning viser den ikke.",
   "oc_mark": "Merk",
-  "oc_norec": "Samtaler blir aldri tatt opp.",
   "oc_on": "Send videre",
   "oc_on_note": "Sendt videre fra en annen chat",
   "oc_on_to": "Til hvilke chatter? Opptil {n}.",

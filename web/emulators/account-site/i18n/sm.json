@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Taimi ulufale o loʻo faʻagaoioia",
   "ad_add": "Faʻaopoopo se tuatusi",
@@ -365,7 +365,6 @@
   "oc_lock": "Loka lenei talanoaga",
   "oc_locked": "Ua loka lenei talanoaga. E lē faʻaalia i suʻega ma vaʻaiga muamua.",
   "oc_mark": "Faailoga",
-  "oc_norec": "E le faʻamaumauina lava ni vili.",
   "oc_on": "Lafo atu",
   "oc_on_note": "Na lafo mai i se isi talanoaga",
   "oc_on_to": "O fea talanoaga? E oʻo i le {n}.",

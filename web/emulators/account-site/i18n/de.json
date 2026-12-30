@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Aktive Sitzungen",
   "ad_add": "Adresse hinzufügen",
@@ -365,7 +365,6 @@
   "oc_lock": "Diesen Chat sperren",
   "oc_locked": "Dieser Chat ist gesperrt. Suche und Vorschau zeigen ihn nicht.",
   "oc_mark": "Markieren",
-  "oc_norec": "Anrufe werden nie aufgezeichnet.",
   "oc_on": "Weiterleiten",
   "oc_on_note": "Aus einem anderen Chat weitergeleitet",
   "oc_on_to": "An welche Chats? Höchstens {n}.",

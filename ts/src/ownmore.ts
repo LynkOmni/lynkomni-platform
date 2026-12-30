@@ -60,7 +60,7 @@ export class OwnMore {
   callButton(): string { return this.btn("call", this.t("oc_call"), "secondary", ` aria-expanded="${this.calling || !!this.live()}"`); }
   callHtml(conv: string): string {
     const c = this.live(); if (!c && (!this.calling || !this.p.chats().some((x) => x.id === conv))) return "";
-    const e = this.p.esc, now = this.at(), soon = `<p class="pc-note">${this.p.icon("ui-info")}<span>${e(this.t("cw_cl_soon"))} ${e(this.t("oc_norec"))}</span></p>`;
+    const e = this.p.esc, now = this.at(), soon = `<p class="pc-note">${this.p.icon("ui-info")}<span>${e(this.t("cw_cl_soon"))}</span></p>`;
     if (c) return `<div class="oc-box oc-call">${soon}${this.onCall(c, now)}</div>`;
     const off = this.p.online() ? "" : ` disabled data-why="${e(this.t("pn_needs_net"))}"`, wait = this.desk.backs.find((b) => b.conv === conv && !b.done && b.at > now), past = [...this.desk.calls.values()].filter((x) => x.conv === conv && x.ended !== null).slice(-3);
     return `<div class="oc-box oc-call">${soon}<div class="pc-picks" data-order="fixed" data-why="most_used">${this.btn("callnow", this.t("cw_cl_start"), "primary", off)}${this.btn("callvideo", this.t("cw_sp_video"), "secondary", off)}</div>${wait ? `<p role="status">${e(this.t("cw_cl_backs", { n: wait.at - now }))}</p><div class="actions">${this.btn("backno", this.t("ch_cancel"))}</div>`

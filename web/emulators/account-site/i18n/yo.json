@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Àwọn ìgbà tó ń ṣiṣẹ́",
   "ad_add": "Fi àdírẹ́sì kún un",
@@ -365,7 +365,6 @@
   "oc_lock": "Ti ìjíròrò yìí",
   "oc_locked": "Ìjíròrò yìí ti wà ní títì. Kò hàn nínú ìwákiri àti àkọ́wò.",
   "oc_mark": "Sàmì sí i",
-  "oc_norec": "A kì í gba ohùn ìpè sílẹ̀ láé.",
   "oc_on": "Fi ránṣẹ́ síwájú",
   "oc_on_note": "A fi ránṣẹ́ láti ìfọ̀rọ̀wérọ̀ mìíràn",
   "oc_on_to": "Sí àwọn ìfọ̀rọ̀wérọ̀ wo? Títí dé {n}.",

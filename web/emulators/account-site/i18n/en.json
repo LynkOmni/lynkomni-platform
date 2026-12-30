@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Active sessions",
   "ad_add": "Add an address",
@@ -365,7 +365,6 @@
   "oc_lock": "Lock this chat",
   "oc_locked": "This chat is locked. Search and previews leave it out.",
   "oc_mark": "Mark",
-  "oc_norec": "Calls are never recorded.",
   "oc_on": "Send on",
   "oc_on_note": "Sent on from another chat",
   "oc_on_to": "Which chats? Up to {n}.",

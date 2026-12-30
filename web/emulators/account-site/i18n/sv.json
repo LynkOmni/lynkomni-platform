@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "Aktiva sessioner",
   "ad_add": "Lägg till en adress",
@@ -365,7 +365,6 @@
   "oc_lock": "Lås den här chatten",
   "oc_locked": "Den här chatten är låst. Sökning och förhandsvisning visar den inte.",
   "oc_mark": "Markera",
-  "oc_norec": "Samtal spelas aldrig in.",
   "oc_on": "Skicka vidare",
   "oc_on_note": "Vidarebefordrat från en annan chatt",
   "oc_on_to": "Till vilka chattar? Högst {n}.",

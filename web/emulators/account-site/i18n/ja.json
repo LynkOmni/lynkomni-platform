@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "有効なセッション",
   "ad_add": "住所を追加",
@@ -365,7 +365,6 @@
   "oc_lock": "このチャットをロック",
   "oc_locked": "このチャットはロック中です。検索とプレビューには出ません。",
   "oc_mark": "印を付ける",
-  "oc_norec": "通話が録音されることはありません。",
   "oc_on": "転送する",
   "oc_on_note": "別のチャットから転送",
   "oc_on_to": "どのチャットに送りますか？最大{n}件です。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "活动会话",
   "ad_add": "添加地址",
@@ -365,7 +365,6 @@
   "oc_lock": "锁定此聊天",
   "oc_locked": "此聊天已锁定，不会出现在搜索和预览中。",
   "oc_mark": "标记",
-  "oc_norec": "通话绝不会被录音。",
   "oc_on": "转发",
   "oc_on_note": "从其他聊天转发",
   "oc_on_to": "转发到哪些聊天？最多 {n} 个。",

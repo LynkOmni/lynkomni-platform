@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "d968a11cdcc976b08978f64b361fce0f8c71e113c593e3f0900f5e054f86308d",
+ "source_sha256": "67a805da66b153b9575ceff5ef23e085aa0460ee6586971a1a8c0591ee3da1c3",
  "texts": {
   "active_sessions": "활성 세션",
   "ad_add": "주소 추가",
@@ -365,7 +365,6 @@
   "oc_lock": "이 채팅 잠그기",
   "oc_locked": "이 채팅은 잠겨 있습니다. 검색과 미리보기에 나오지 않습니다.",
   "oc_mark": "표시하기",
-  "oc_norec": "통화는 절대 녹음되지 않습니다.",
   "oc_on": "전달하기",
   "oc_on_note": "다른 채팅에서 전달됨",
   "oc_on_to": "어느 채팅으로 보낼까요? 최대 {n}개.",
