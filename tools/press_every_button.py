@@ -22,7 +22,9 @@ with sync_playwright() as p:
     PINS={'emails_set_aside':'1357','team_board':'1357','practice_to_read':'1357','change_tried':'1357','new_problem_lead':'1357','in_danger':'8024'}
     names2=names
     def stage(i):
-        global names; pg.evaluate("(i)=>document.querySelectorAll('#stateButtons button')[i].click()",i); pg.wait_for_timeout(60)
+        global names, pg
+        if page=='support-desk' and STG[i]=='signed_in': pg.close(); pg=fresh()      # signing in again keeps one's own work, so start anew
+        pg.evaluate("(i)=>document.querySelectorAll('#stateButtons button')[i].click()",i); pg.wait_for_timeout(60)
         if page=='support-desk' and STG[i] not in('lock_screen','duress'):
             for d in PINS.get(STG[i],'2468'):
                 if not pg.evaluate("(d)=>{const k=[...document.querySelectorAll('#screen button')].find(b=>b.textContent.trim()===d&&b.offsetParent);if(!k)return false;k.click();return true}",d): break
