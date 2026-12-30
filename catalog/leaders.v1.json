@@ -8244,7 +8244,7 @@
     {
      "id": "setting_pages",
      "leader": "Every setting named by Zendesk, Freshdesk, Salesforce and Intercom: ready forms, forms inside a ticket, helper plans, known problems, contracts with a number of tickets, networks and more",
-     "lynkomni": "Four rows wait for others and 13 from Intercom are built next (claude/lynkomni-options-lynksupport.md, pieces E to H); built: articles for certain readers, read again, texts used in many, files with an article, ready forms for tickets, a form inside a ticket, fields after an answer, use counts, earlier versions of a rule, off shift by itself, own records, a question for another business after the customer's yes, steps for the helper, known problems, contracts by number, own words, own networks, deleting one customer",
+     "lynkomni": "Four rows wait for others (claude/lynkomni-options-lynksupport.md, pieces E to G); built: pins, notes put right, an answer taken back, links to other programs, articles for certain readers, read again, texts used in many, files with an article, ready forms for tickets, a form inside a ticket, fields after an answer, use counts, earlier versions of a rule, off shift by itself, own records, a question for another business after the customer's yes, steps for the helper, known problems, contracts by number, own words, own networks, deleting one customer",
      "built": false,
      "build_in": "6"
     }

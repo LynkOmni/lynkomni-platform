@@ -64,5 +64,5 @@ export function otcFoundHtml(L: Pick<OtcLook, "t" | "esc">, all: readonly OtcAct
 export const otcFindBtn = (K: OhhKit, all: readonly OtcAct[] | null): string => (all ? "" : K.btn("ohv:actions:1", "otc_find"));
 export function otcFindHtml(L: OtcLook, K: OhhKit, all: readonly OtcAct[] | null, words: string): string {
   if (!all) return "";
-  return `<section class="sup-card" role="search"><label class="sup-field" for="otcFind"><span>${L.esc(L.t("otc_find"))}</span><input type="search" id="otcFind" data-in="ohv:actfind" data-suggest="actions" value="${L.esc(words)}" placeholder="${L.esc(L.t("ohv_hours"))}" autocomplete="off"></label><div id="otcFound">${otcFoundHtml(L, all, words)}</div><div class="sup-btns">${K.btn("ohv:actions:", "sul_stay")}</div></section>`;
+  return `<section class="sup-card" role="search"><label class="sup-field" for="otcFind"><span>${L.esc(L.t("otc_find"))}</span><input type="search" id="otcFind" data-in="ohv:actfind" data-recents="actions" value="${L.esc(words)}" placeholder="${L.esc(L.t("ohv_hours"))}" autocomplete="off"></label><div id="otcFound">${otcFoundHtml(L, all, words)}</div><div class="sup-btns">${K.btn("ohv:actions:", "sul_stay")}</div></section>`;
 }
