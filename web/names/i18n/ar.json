@@ -76,6 +76,7 @@
   "nm_rewards": "الولاء",
   "nm_rian": "عقل الذكاء الاصطناعي",
   "nm_safety": "السلامة والإبلاغ",
+  "nm_saver": "خصم على عدة خطط",
   "nm_say": "انطقه هكذا: {spoken}",
   "nm_school": "إدارة المدارس",
   "nm_sdk": "حزم برمجية",
@@ -91,7 +92,6 @@
   "nm_vcard": "بطاقات افتراضية",
   "nm_vote": "التصويت",
   "nm_welcome_start": "ابدأ من هنا",
-  "nm_welcome_title": "مرحبًا بك في {name}",
-  "nm_saver": "خصم على عدة خطط"
+  "nm_welcome_title": "مرحبًا بك في {name}"
  }
 }

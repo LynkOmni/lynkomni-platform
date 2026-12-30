@@ -44,7 +44,7 @@
   "hub_err_live_test_first": "请先添加正式密钥并测试。",
   "hub_err_mapping_first": "这里已全部就绪。接下来建立该服务自身的步骤，然后即可批准。",
   "hub_err_not_staff": "只有合作伙伴经理、安全审核员和所有者可以连接服务商。",
-  "hub_err_not_yours": "你的角色无法执行此操作。",
+  "hub_err_not_yours": "您的角色无法执行此操作。",
   "hub_err_papers_first": "必须先添加并核对每份必需证件。",
   "hub_err_reason_missing": "请说明断开服务商的原因。",
   "hub_err_same_person": "第二次批准必须来自另一个人。",

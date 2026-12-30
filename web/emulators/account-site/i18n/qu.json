@@ -362,7 +362,7 @@
   "pc_blocked": "Hark'asqakuna",
   "pc_blocked_note": "Rimanakuy willakuyninkunaqa manañam qamman chayamunqañachu. Ñawpaqña mañakusqaykimanta willakuykunaqa chayamunqapunim.",
   "pc_card_photo": "Foto",
-  "pc_card_product": "Rantina",
+  "pc_card_product": "Ruruy",
   "pc_card_voice_note": "Kunka willakuy",
   "pc_card_vote_invitation": "Votanapaq waqyay",
   "pc_chats": "Rimanakuykuna",
@@ -467,7 +467,7 @@
   "pd_title": "Pakasqa kaq qawariy",
   "pd_unread": "Manaraq ñawinchasqa",
   "pd_vis_businesses": "Rantinakusqayki qhatukuna",
-  "pd_vis_everyone": "Llapa runa",
+  "pd_vis_everyone": "Llapanku",
   "pd_why_law": "Kamachiymi nin hayk'aqkama qhatukuna pago masikunapas waqaychanankuta.",
   "pd_why_safety": "Allin kanaykipaq qhipan. Tukusqakunaqa huk watamanta chinkan.",
   "pd_yes": "Arí, pichay",
@@ -655,7 +655,7 @@
   "ws_organisation": "Huk organizacion",
   "ws_person": "Ñuqa kikiy",
   "ws_title": "Ruwanaykikunata kamachiy",
-  "yes": "Ari",
+  "yes": "Arí",
   "your_businesses": "Negocioykikuna",
   "your_lynkid": "LynkIDniyki"
  }

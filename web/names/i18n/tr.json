@@ -76,6 +76,7 @@
   "nm_rewards": "Sadakat",
   "nm_rian": "Yapay zekâ beyni",
   "nm_safety": "Güvenlik ve bildirim",
+  "nm_saver": "Birden çok plan indirimi",
   "nm_say": "Okunuşu: {spoken}",
   "nm_school": "Okul yönetimi",
   "nm_sdk": "Yazılım kitleri",
@@ -91,7 +92,6 @@
   "nm_vcard": "Sanal kartlar",
   "nm_vote": "Oylama",
   "nm_welcome_start": "Buradan başlayın",
-  "nm_welcome_title": "{name} uygulamasına hoş geldiniz",
-  "nm_saver": "Birden çok plan indirimi"
+  "nm_welcome_title": "{name} uygulamasına hoş geldiniz"
  }
 }

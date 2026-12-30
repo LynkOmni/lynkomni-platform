@@ -120,7 +120,7 @@
   "continue": "Ci gaba",
   "cooloff_note": "Sabuwar na'ura ta shiga. Har zuwa {when}, canjin biyan kuɗi, sauke bayanai, canjin hanyar tuntuɓa da cire maɓallin shiga suna jira.",
   "cooloff_title": "Sabuwar na'ura ta shiga",
-  "copy": "Kwafi",
+  "copy": "Kwafa",
   "create_account": "Ƙirƙiri asusu",
   "create_business": "Ƙirƙiri kasuwanci",
   "credit_note": "Ribar mai ba da bashi da kuɗaɗensa suna aiki.",
@@ -501,7 +501,7 @@
   "recover_question_device": "Kuna da wata waya ko kwamfuta da kuka shiga a ciki?",
   "recover_title": "Dawo da asusunku",
   "recovery_cancel_note": "Kowace na'ura da aka yi wa rajista ko mai tuntuɓarku na ajiya zai iya soke wannan.",
-  "recovery_code": "Lambar dawowa",
+  "recovery_code": "Lambar dawo da asusu",
   "recovery_code_confirm": "Na rubuta shi",
   "recovery_code_hint": "Ana nuna shi sau ɗaya. Rubuta shi a takarda ku ajiye nesa da wayarku. Ba za a sake aiko muku da shi ba.",
   "recovery_code_push": "Na gaba: yi wa na'ura ta biyu ko abokin mallaka rajista yau. Ita ce hanya mafi sauri ta dawowa.",
@@ -655,7 +655,7 @@
   "ws_organisation": "Ƙungiya",
   "ws_person": "Ni kaina",
   "ws_title": "Gudanar da al'amuranka",
-  "yes": "I",
+  "yes": "Ee",
   "your_businesses": "Kasuwancinku",
   "your_lynkid": "LynkID ɗinku"
  }

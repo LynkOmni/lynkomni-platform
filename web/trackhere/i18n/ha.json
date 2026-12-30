@@ -11,7 +11,6 @@
   "kt_go": "Nuna",
   "kt_how": "Riƙe lambar a gaban na'urar karatu, ko ka rubuta lambar da ke ƙasanta.",
   "kt_how_type": "Rubuta lambar da ke ƙasan code ɗin.",
-  "kth_none": "Ba mu sami wannan lambar ba.",
   "kt_none_how": "Duba ta ka sake rubutawa, ko ka tambayi ma'aikaci.",
   "kt_offline": "Wannan binciken yana buƙatar intanet.",
   "kt_offline_how": "Sake gwadawa bayan ɗan lokaci, ko ka tambayi ma'aikaci.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Yi masa sikanin da kyamarar wayarka.",
   "kt_private": "Matakai kaɗai ake nunawa a nan, ba suna ko adireshi ba.",
   "kt_sub": "Oda, kai kaya ko tikiti",
+  "kth_none": "Ba mu sami wannan lambar ba.",
   "kth_title": "Bibiyar oda"
  }
 }

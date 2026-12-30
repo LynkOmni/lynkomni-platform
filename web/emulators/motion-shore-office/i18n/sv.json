@@ -83,7 +83,7 @@
   "sho_port": "Hamn",
   "sho_r_ok": "Den planerade vilan uppfyller din regel.",
   "sho_r_short": "För lite vila är planerad: {n} timmar. Din regel kräver {m}.",
-  "sho_reason": "Anledning",
+  "sho_reason": "Orsak",
   "sho_reason_hint": "Vad båten sa till dig",
   "sho_ref": "Resans nummer",
   "sho_ref_how": "Skriv ett nummer som ingen annan resa har.",

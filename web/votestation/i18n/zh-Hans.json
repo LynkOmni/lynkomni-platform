@@ -68,7 +68,7 @@
   "vs_keys_how": "每位受托人制作密钥的一部分。任何部分都不会显示。",
   "vs_let_in": "入场投票人",
   "vs_night": "目前结果",
-  "vs_no": "没有",
+  "vs_no": "否",
   "vs_no_answer": "尚无答复",
   "vs_not_final": "非最终结果",
   "vs_not_passed": "未通过",
@@ -100,6 +100,6 @@
   "vs_waiting": "等待中",
   "vs_why_differs": "数字为何不同",
   "vs_why_not": "您为何不签名？",
-  "vs_yes": "有"
+  "vs_yes": "是"
  }
 }

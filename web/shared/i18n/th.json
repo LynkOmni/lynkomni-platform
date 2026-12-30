@@ -80,7 +80,7 @@
   "sv_kind_customer": "ลูกค้า",
   "sv_kind_file": "ไฟล์",
   "sv_kind_organisation": "องค์กร",
-  "sv_kind_supplier": "ผู้จำหน่าย",
+  "sv_kind_supplier": "ซัพพลายเออร์",
   "sv_lim_customers": "ข้อมูลลูกค้า",
   "sv_lim_invoices_per_month": "ใบแจ้งหนี้เดือนนี้",
   "sv_link_pair": "จาก {from} ไป {to}",

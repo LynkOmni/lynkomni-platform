@@ -102,7 +102,7 @@
   "pp_w_long": "Ova poruka je preduga.",
   "pp_w_many": "Dnevno možete pisati 20 novih ljudi. Pokušajte sutra.",
   "pp_w_now": "Ovo sada nije uspjelo.",
-  "pp_w_offline": "Za ovo je potreban internet.",
+  "pp_w_offline": "Za ovo treba internet.",
   "pp_w_person": "Niko nema ovo korisničko ime.",
   "pp_w_wait": "{name} prvo mora pristati.",
   "pp_waiting": "Čeka se da {name} pristane",

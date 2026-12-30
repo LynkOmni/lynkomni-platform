@@ -7,7 +7,7 @@
  "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Beli lagi",
-  "es_amount": "Jumlah",
+  "es_amount": "Amaun",
   "es_amount_due": "Jumlah (biar kosong untuk bayar yang terhutang)",
   "es_any": "Semua saiz",
   "es_b_done": "{done} daripada {all} dihantar. Wang yang dipulangkan: {back}.",

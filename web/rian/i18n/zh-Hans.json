@@ -71,7 +71,7 @@
   "rn_crux_lead": "慢而仔细。LynkOmni 会核对每个数字并完成计算。",
   "rn_crux_left": "这会用掉 1 个问题。您还会剩 {n} 个。",
   "rn_crux_none": "没能回答任何内容，因此已把问题退还给您。",
-  "rn_crux_q": "你的问题",
+  "rn_crux_q": "您的问题",
   "rn_crux_see": "查看会消耗什么",
   "rn_daily": "每天",
   "rn_days": "{n} 天",
@@ -118,7 +118,7 @@
   "rn_file_empty": "在此文件中没有找到文字。",
   "rn_file_many": "一个聊天最多可放 {n} 个文件。",
   "rn_file_part": "已添加 {name}。其中试图向助手下达命令的部分已略去。",
-  "rn_files": "你的文件",
+  "rn_files": "您的文件",
   "rn_files_none": "还没有文件。",
   "rn_files_note": "添加到聊天、项目或助手的文件会显示在这里。",
   "rn_from_business_computer": "来自您企业自己的电脑",
@@ -475,6 +475,6 @@
   "rn_wrong_send": "发送给所有者",
   "rn_wrong_sent": "谢谢。所有者批准后就会使用。",
   "rn_wrong_what": "正确的是什么？",
-  "rn_yours": "使用了你提供的数字，并非来自你的记录或文件"
+  "rn_yours": "使用了您提供的数字，并非来自您的记录或文件"
  }
 }

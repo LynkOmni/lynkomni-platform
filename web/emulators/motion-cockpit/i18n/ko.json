@@ -57,7 +57,7 @@
   "cpt_order": "각 단계는 앞 단계보다 뒤여야 합니다.",
   "cpt_planned": "아직 출발하지 않음",
   "cpt_press": "안전할 때만 단계를 누르세요. 시간은 나중에 고칠 수 있습니다.",
-  "cpt_reason": "사유",
+  "cpt_reason": "이유",
   "cpt_reason_hint": "무엇을 확인했고 왜 떠나는지",
   "cpt_report": "고장 신고",
   "cpt_rest": "휴식과 증명서",
@@ -73,7 +73,7 @@
   "cpt_way": "{a}에서 {b}까지",
   "cpt_what": "무엇이 문제인가요",
   "cpt_what_hint": "왼쪽 타이어가 닳음",
-  "cpt_whole": "정수로 쓰세요.",
+  "cpt_whole": "정수를 입력하세요.",
   "cpt_why_hint": "강한 맞바람",
   "role_staff": "직원",
   "title": "LynkMotion Air 조종실"

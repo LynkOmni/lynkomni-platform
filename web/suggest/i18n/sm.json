@@ -9,7 +9,7 @@
   "cx_adv_not_yet": "E te leʻi manaʻomia {service}. E na o le taimi e fesoasoani moni ai e fautuaina ai.",
   "cx_adv_on": "Ua uma ona soʻosoʻo {service}.",
   "cx_adv_yes": "Aoga le taumafai: semanu e faʻasaoina e {service} ni laasaga e {n} i le taimi nei.",
-  "cx_ask": "Fesili ia LynkAssist",
+  "cx_ask": "Fesili i le LynkAssist",
   "cx_by_service": "Fautuaga i auaunaga taʻitasi",
   "cx_c_never": "le toe",
   "cx_c_not_now": "e le o le taimi nei",
@@ -50,7 +50,7 @@
   "cx_title": "Fesoʻotaʻiga ua fautuaina",
   "cx_tried": "Ua soʻosoʻo nei {service}. O auaunaga uma e lua e teuina a latou faʻamaumauga uma, ma e mafai ona e tapeina i so o se taimi.",
   "cx_try": "Taumafai",
-  "cx_why": "Aisea ua ou vaʻaia ai lenei mea?",
+  "cx_why": "Aiseā ou te vaʻai ai i lenei mea?",
   "cx_why_text": "Na e faia iinei mea e {n} e mafai e {service} ona fai mo oe. Na o numera o lau lava galuega na faʻaaogaina.",
   "cx_yes": "Ki"
  }

@@ -11,7 +11,6 @@
   "kt_go": "Prikaži",
   "kt_how": "Prinesite kod čitaču ili upišite broj ispod njega.",
   "kt_how_type": "Upišite broj ispod koda.",
-  "kth_none": "Ne nalazimo ovaj broj.",
   "kt_none_how": "Provjerite ga i upišite ponovo ili pitajte osoblje.",
   "kt_offline": "Za ovu pretragu je potreban internet.",
   "kt_offline_how": "Pokušajte ponovo malo kasnije ili pitajte osoblje.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Skenirajte ga kamerom telefona.",
   "kt_private": "Ovdje se vide samo koraci, nikada ime ni adresa.",
   "kt_sub": "Narudžba, dostava ili broj u redu",
+  "kth_none": "Ne nalazimo ovaj broj.",
   "kth_title": "Prati narudžbu"
  }
 }

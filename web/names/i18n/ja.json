@@ -76,6 +76,7 @@
   "nm_rewards": "ポイント",
   "nm_rian": "AI の頭脳",
   "nm_safety": "安全と通報",
+  "nm_saver": "複数プランの割引",
   "nm_say": "読み方：{spoken}",
   "nm_school": "学校運営",
   "nm_sdk": "ソフトウェアキット",
@@ -91,7 +92,6 @@
   "nm_vcard": "バーチャルカード",
   "nm_vote": "投票",
   "nm_welcome_start": "ここから始める",
-  "nm_welcome_title": "{name} へようこそ",
-  "nm_saver": "複数プランの割引"
+  "nm_welcome_title": "{name} へようこそ"
  }
 }

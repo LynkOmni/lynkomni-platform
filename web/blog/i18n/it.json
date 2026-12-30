@@ -83,7 +83,7 @@
   "lb_err_own_issue": "Nessuno approva la propria lettera.",
   "lb_err_own_post": "Nessuno approva il proprio articolo.",
   "lb_err_reason": "Aggiunga un motivo.",
-  "lb_err_role": "Il suo ruolo non lo permette.",
+  "lb_err_role": "Il suo ruolo non può farlo.",
   "lb_err_same_person": "Serve un'altra persona.",
   "lb_err_slug": "Questo indirizzo è già usato o non è permesso.",
   "lb_err_state": "Questo passaggio non corrisponde allo stato dell'articolo.",

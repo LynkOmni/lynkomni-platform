@@ -57,7 +57,7 @@
   "cpt_order": "Varje steg måste komma efter det förra.",
   "cpt_planned": "Inte avgått än",
   "cpt_press": "Tryck på ett steg bara när det är säkert. Du kan rätta tiden senare.",
-  "cpt_reason": "Anledning",
+  "cpt_reason": "Orsak",
   "cpt_reason_hint": "Vad du har kontrollerat och varför du åker",
   "cpt_report": "Anmäl ett fel",
   "cpt_rest": "Vila och certifikat",

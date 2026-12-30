@@ -53,7 +53,7 @@
   "fk_none": "Wala pang tugmang ideya. Maging una sa pagmumungkahi.",
   "fk_not_a_rating": "Pumili ng numero mula 1 hanggang 5, o pindutin ang Laktawan.",
   "fk_not_found": "Wala na sa board ang ideyang ito.",
-  "fk_not_now": "Hindi ngayon",
+  "fk_not_now": "Hindi muna",
   "fk_note_done": "Natapos sa {version}",
   "fk_note_sample": "Halimbawang tala mula sa koponan ng LynkOmni.",
   "fk_open_case": "Magbukas ng support case",

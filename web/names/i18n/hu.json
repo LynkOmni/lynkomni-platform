@@ -76,6 +76,7 @@
   "nm_rewards": "Hűségprogram",
   "nm_rian": "AI-agy",
   "nm_safety": "Biztonság és bejelentés",
+  "nm_saver": "Kedvezmény több csomagra",
   "nm_say": "Mondja így: {spoken}",
   "nm_school": "Iskolaigazgatás",
   "nm_sdk": "Szoftvercsomagok",
@@ -91,7 +92,6 @@
   "nm_vcard": "Virtuális kártyák",
   "nm_vote": "Szavazás",
   "nm_welcome_start": "Kezdje itt",
-  "nm_welcome_title": "Üdvözöl a(z) {name}",
-  "nm_saver": "Kedvezmény több csomagra"
+  "nm_welcome_title": "Üdvözöl a(z) {name}"
  }
 }

@@ -9,7 +9,7 @@
   "ob_call": "Chemați din nou",
   "ob_cancel": "Anulați comanda",
   "ob_collected": "Ridicat",
-  "ob_look": "Numărul dumneavoastră este pe bon",
+  "ob_look": "Numărul dvs. este pe bon",
   "ob_mark_ready": "Gata",
   "ob_missed": "Întrebați la tejghea",
   "ob_new": "Comandă nouă",
@@ -21,7 +21,7 @@
   "ob_ready_none": "Încă nu este nimic gata",
   "ob_say": "Comanda {n} este gata. Vă rugăm să o ridicați.",
   "ob_stale": "Acest ecran nu este actualizat. Întrebați la tejghea.",
-  "ob_undo": "Anulează",
+  "ob_undo": "Anulați",
   "ob_wait": "Aproximativ {n} min"
  }
 }

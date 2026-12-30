@@ -76,6 +76,7 @@
   "nm_rewards": "Lojalitet",
   "nm_rian": "KI-hjerne",
   "nm_safety": "Sikkerhet og rapportering",
+  "nm_saver": "Rabatt for flere abonnementer",
   "nm_say": "Si det: {spoken}",
   "nm_school": "Skoleadministrasjon",
   "nm_sdk": "Programvarepakker",
@@ -91,7 +92,6 @@
   "nm_vcard": "Virtuelle kort",
   "nm_vote": "Avstemning",
   "nm_welcome_start": "Start her",
-  "nm_welcome_title": "Velkommen til {name}",
-  "nm_saver": "Rabatt for flere abonnementer"
+  "nm_welcome_title": "Velkommen til {name}"
  }
 }

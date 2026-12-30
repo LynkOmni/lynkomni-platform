@@ -72,7 +72,7 @@
   "brg_port_hint": "항구 이름",
   "brg_radius": "닻 둘레의 원, 미터",
   "brg_range": "원은 {a}에서 {b}미터여야 합니다.",
-  "brg_reason": "사유",
+  "brg_reason": "이유",
   "brg_reason_hint": "무엇을 확인했고 왜 떠나는지",
   "brg_rule": "이것은 도움일 뿐입니다. 무전기, 해도, 비상 신호기를 대신하지 않습니다.",
   "brg_sailed": "항해한 거리: {n}해리",

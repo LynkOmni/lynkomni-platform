@@ -614,7 +614,7 @@
   "ntf_act_open": "खोलें",
   "ntf_act_snooze": "बाद में याद दिलाएँ",
   "ntf_act_this_was_not_me": "यह मैं नहीं था",
-  "ntf_al_please_check": "कृपया जांचें",
+  "ntf_al_please_check": "कृपया जाँचें",
   "ntf_al_sos": "आपातकालीन मदद",
   "ntf_all": "सभी",
   "ntf_area_account": "खाता",
@@ -718,7 +718,7 @@
   "ppl_at_country_allows": "इस देश में चेहरा और उंगली मान्य हैं",
   "ppl_at_create_pin": "गुप्त अंक बनाएँ",
   "ppl_at_delete_details": "जानकारी मिटाएँ",
-  "ppl_at_delete_key": "मिटाएँ",
+  "ppl_at_delete_key": "हटाएँ",
   "ppl_at_device_limit": "यह प्लान दरवाज़े के {n} डिवाइस के लिए है।",
   "ppl_at_did_confirmed": "एक व्यक्ति की पुष्टि की",
   "ppl_at_did_corrected_missed_check_out": "छूटा हुआ जाने का समय ठीक किया",
@@ -1191,7 +1191,7 @@
   "ppl_sv_c_offer_a": "ऑफ़र A: सस्ता, कल तैयार",
   "ppl_sv_c_offer_b": "ऑफ़र B: महँगा, आज तैयार",
   "ppl_sv_c_over15": "15 मिनट से ज़्यादा",
-  "ppl_sv_c_price": "दाम",
+  "ppl_sv_c_price": "कीमत",
   "ppl_sv_c_speed": "तेज़ी",
   "ppl_sv_c_under5": "5 मिनट से कम",
   "ppl_sv_call_back": "वापस कॉल करें",
@@ -1389,7 +1389,7 @@
   "ppl_sv_text_slow": "सेवा धीमी थी",
   "ppl_sv_text_wait": "इंतज़ार बहुत लंबा था",
   "ppl_sv_theme_cleanliness": "सफ़ाई",
-  "ppl_sv_theme_price": "दाम",
+  "ppl_sv_theme_price": "कीमत",
   "ppl_sv_theme_staff_kindness": "कर्मचारियों का व्यवहार",
   "ppl_sv_theme_waiting_time": "इंतज़ार का समय",
   "ppl_sv_themes": "लिखित उत्तरों के विषय",
@@ -1596,6 +1596,6 @@
   "your_handle_business": "आपके व्यवसाय का हैंडल",
   "your_handle_partner": "आपका पार्टनर हैंडल",
   "your_handle_shop": "आपकी दुकान का हैंडल",
-  "your_handle_user": "आपका यूज़रनेम"
+  "your_handle_user": "आपका उपयोगकर्ता नाम"
  }
 }

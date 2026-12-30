@@ -8,7 +8,7 @@
  "texts": {
   "role_orders": "Ìbéèrè ọjà",
   "role_senior": "Ọ̀gá",
-  "role_warehouse": "Ilé ìkẹ́rùsí",
+  "role_warehouse": "Ilé ìpamọ́",
   "sy_accept": "Gbà",
   "sy_add": "Fi kún un",
   "sy_again": "Tún fi ránṣẹ́",
@@ -54,7 +54,7 @@
   "sy_n_of": "{n} nínú {all}",
   "sy_need": "Kọ́kọ́ kún èyí.",
   "sy_need_day": "Kọ ọjọ́ náà báyìí: 2028-06-30.",
-  "sy_need_how": "Tẹ̀ ẹ́ lẹ́ẹ̀kan sí i.",
+  "sy_need_how": "Ẹ tẹ̀ ẹ́ lẹ́ẹ̀kan sí i.",
   "sy_new": "Ọjà tuntun tó dé",
   "sy_new_recall": "Ìdápadà tuntun",
   "sy_no_hint": "A kà á lẹ́ẹ̀mejì níbí",
@@ -105,7 +105,7 @@
   "sy_total": "Àpapọ̀",
   "sy_until": "Títí di {day}",
   "sy_waiting": "Ń dúró de ìdáhùn",
-  "sy_whole": "Kọ odidi nọ́ńbà.",
+  "sy_whole": "Ẹ kọ nọ́mbà tó pé.",
   "sy_wrong_pack": "Páálí mìíràn ni èyí. Má ṣe lò ó.",
   "title": "Àwọn ìbéèrè oògùn"
  }

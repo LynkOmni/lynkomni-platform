@@ -18,7 +18,7 @@
   "of_send_line_chat": "{to}와의 채팅에 {file}",
   "of_send_line_email": "{file} → {to}",
   "of_send_now": "지금 보내기",
-  "of_send_open": "제출",
+  "of_send_open": "보내기",
   "of_send_queued": "보낼 준비가 됐습니다. 온라인이 되면 바로 보내집니다.",
   "of_send_sent": "보냈습니다. LynkOmni 서버가 받으면 접수됨으로 표시됩니다.",
   "of_send_to": "받는 사람",

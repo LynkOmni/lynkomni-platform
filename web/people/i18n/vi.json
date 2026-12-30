@@ -102,7 +102,7 @@
   "pp_w_long": "Tin nhắn này quá dài.",
   "pp_w_many": "Bạn có thể viết cho 20 người mới mỗi ngày. Hãy thử lại vào ngày mai.",
   "pp_w_now": "Lúc này chưa thực hiện được.",
-  "pp_w_offline": "Việc này cần Internet.",
+  "pp_w_offline": "Việc này cần internet.",
   "pp_w_person": "Không ai có tên người dùng này.",
   "pp_w_wait": "{name} phải đồng ý trước.",
   "pp_waiting": "Đang chờ {name} đồng ý",

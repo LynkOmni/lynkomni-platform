@@ -20,7 +20,7 @@
   "rm_lesson_of": "第 {n} 課，共 {all} 課",
   "rm_minutes": "{n} 分鐘",
   "rm_next": "下一頁",
-  "rm_no": "沒有",
+  "rm_no": "否",
   "rm_no_questions": "這裡還沒有問題。考試題絕不會在課堂上顯示。",
   "rm_page_of": "第 {n} 頁，共 {all} 頁",
   "rm_pause": "我們馬上繼續。",
@@ -50,6 +50,6 @@
   "rm_start": "開始上課",
   "rm_time_up": "時間到",
   "rm_title": "大螢幕課堂",
-  "rm_yes": "有"
+  "rm_yes": "是"
  }
 }

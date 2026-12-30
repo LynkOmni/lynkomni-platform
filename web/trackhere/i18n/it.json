@@ -11,7 +11,6 @@
   "kt_go": "Mostra",
   "kt_how": "Avvicini il codice al lettore oppure scriva il numero sotto.",
   "kt_how_type": "Scriva il numero sotto il codice.",
-  "kth_none": "Non troviamo questo numero.",
   "kt_none_how": "Lo controlli e lo scriva di nuovo, oppure chieda al personale.",
   "kt_offline": "Questa ricerca ha bisogno di Internet.",
   "kt_offline_how": "Riprovi tra poco, oppure chieda al personale.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Lo scansioni con la fotocamera del telefono.",
   "kt_private": "Qui si vedono solo i passaggi, mai un nome o un indirizzo.",
   "kt_sub": "Ordine, consegna o numero della fila",
+  "kth_none": "Non troviamo questo numero.",
   "kth_title": "Segui un ordine"
  }
 }

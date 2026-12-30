@@ -57,7 +57,7 @@
   "ohr_days_rule": "지난 {n}주를 바탕으로 한 추정치입니다. 실제 날은 다를 수 있습니다.",
   "ohr_few": "도우미의 평점은 평가 {n}개부터 보입니다.",
   "ohr_hour": "시간",
-  "ohr_month": "매달",
+  "ohr_month": "매월",
   "ohr_need": "필요한 인원",
   "ohr_nobody": "아직 없음",
   "ohr_not_now": "나중에",

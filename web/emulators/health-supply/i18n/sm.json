@@ -8,7 +8,7 @@
  "texts": {
   "role_orders": "Oka",
   "role_senior": "Pule sinia",
-  "role_warehouse": "Fale teu oloa",
+  "role_warehouse": "Faleteuoloa",
   "sy_accept": "Talia",
   "sy_add": "Faʻaopoopo",
   "sy_again": "Toe lafo",
@@ -81,7 +81,7 @@
   "sy_r_refused": "Ua teena",
   "sy_r_whole": "Ua atoa",
   "sy_read_again": "Toe faitau le numera i luga o le afīfī.",
-  "sy_reason": "Māfuaʻaga",
+  "sy_reason": "Mafuaʻaga",
   "sy_reason_hint": "O le vaega o totoe e sau i le vaiaso fou",
   "sy_recall_note": "E logoina loa nofoaga uma na mauaina.",
   "sy_recalls": "Vailaʻau ua toe aumai",

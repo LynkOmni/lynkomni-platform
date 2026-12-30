@@ -76,6 +76,7 @@
   "nm_rewards": "وفاداری",
   "nm_rian": "مغز AI",
   "nm_safety": "ایمنی و گزارش",
+  "nm_saver": "تخفیف برای چند طرح",
   "nm_say": "این‌طور گفته می‌شود: {spoken}",
   "nm_school": "مدیریت مدرسه",
   "nm_sdk": "کیت‌های نرم‌افزار",
@@ -91,7 +92,6 @@
   "nm_vcard": "کارت مجازی",
   "nm_vote": "رأی‌گیری",
   "nm_welcome_start": "از اینجا شروع کنید",
-  "nm_welcome_title": "به {name} خوش آمدید",
-  "nm_saver": "تخفیف برای چند طرح"
+  "nm_welcome_title": "به {name} خوش آمدید"
  }
 }

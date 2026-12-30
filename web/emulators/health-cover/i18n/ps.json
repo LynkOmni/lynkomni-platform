@@ -53,7 +53,7 @@
   "cv_paid": "تادیه شو",
   "cv_part": "یوه برخه ورکړئ",
   "cv_partner": "د ورکړې شریک ته انتظار",
-  "cv_pay": "تادیات",
+  "cv_pay": "تادیې",
   "cv_place": "کلینیک",
   "cv_plan_pays": "پلان ورکوي",
   "cv_prepare": "ورکړه چمتو کړئ",
@@ -63,7 +63,7 @@
   "cv_r_days": "د ځواب معمولي ورځې",
   "cv_r_refused": "رد شو",
   "cv_r_waiting": "د ځواب په تمه",
-  "cv_reason": "دلیل",
+  "cv_reason": "لامل",
   "cv_reason_hint": "ورځ نه ده لیکل شوې",
   "cv_reason_note": "کس ستاسو نوم او دلیل ویني.",
   "cv_refuse": "رد کړئ",
@@ -83,7 +83,7 @@
   "cv_yes": "هو",
   "role_claims": "غوښتنې",
   "role_members": "غړي",
-  "role_payments": "تادیات",
+  "role_payments": "تادیې",
   "role_senior": "مشر کارکوونکی",
   "title": "روغتیايي بیمه"
  }

@@ -11,7 +11,7 @@
   "ps_asks": "{name} cere să vadă asta",
   "ps_b_again": "Verificați altul",
   "ps_b_ask": "Cereți să îl vedeți",
-  "ps_b_cancel": "Anulează acest permis",
+  "ps_b_cancel": "Anulați acest permis",
   "ps_b_cancelled": "Anulat în toate telefoanele.",
   "ps_b_check": "Verificați un permis",
   "ps_b_give": "Ce oferi",
@@ -58,7 +58,7 @@
   "ps_never": "Nu primesc numele, numărul de telefon sau altceva despre dumneavoastră.",
   "ps_none": "Încă niciunul",
   "ps_not_now": "Nu acum",
-  "ps_on": "În telefonul dumneavoastră din {when}",
+  "ps_on": "În telefonul dvs. din {when}",
   "ps_once": "Funcționează o singură dată, timp de {n} minute.",
   "ps_optional": "Doar dacă doriți",
   "ps_s_added": "Telefonul meu l-a adăugat",
@@ -69,7 +69,7 @@
   "ps_scan": "Scanați asta cu telefonul, apoi scrieți acolo codul.",
   "ps_sees": "Ce va vedea {name}",
   "ps_shown": "{name} a văzut doar ce ați acceptat.",
-  "ps_take_off": "Scoate din telefonul meu",
+  "ps_take_off": "Scoateți din telefonul meu",
   "ps_taken": "Nu mai este în acel telefon și nu mai funcționează acolo.",
   "ps_ticket": "Bilet"
  }

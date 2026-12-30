@@ -20,7 +20,7 @@
   "rm_lesson_of": "第 {n} 课，共 {all} 课",
   "rm_minutes": "{n} 分钟",
   "rm_next": "下一页",
-  "rm_no": "没有",
+  "rm_no": "否",
   "rm_no_questions": "这里还没有问题。考试题绝不会在课堂上显示。",
   "rm_page_of": "第 {n} 页，共 {all} 页",
   "rm_pause": "我们马上继续。",
@@ -50,6 +50,6 @@
   "rm_start": "开始上课",
   "rm_time_up": "时间到",
   "rm_title": "大屏幕课堂",
-  "rm_yes": "有"
+  "rm_yes": "是"
  }
 }

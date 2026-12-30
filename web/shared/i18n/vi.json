@@ -30,7 +30,7 @@
   "sv_bin_empty": "Thùng rác trống.",
   "sv_bin_intro": "Mục đã xóa ở đây {days} ngày, sau đó bị xóa vĩnh viễn.",
   "sv_bin_left": "Còn {days} ngày",
-  "sv_bin_never": "Hóa đơn đã phát hành, giấy báo có, bút toán, thanh toán, phiếu bầu, văn bản đã ký và mọi thứ đang lưu giữ theo luật không bao giờ bị xóa.",
+  "sv_bin_never": "Hóa đơn đã phát hành, khoản điều chỉnh giảm, bút toán, thanh toán, phiếu bầu, văn bản đã ký và mọi thứ đang lưu giữ theo luật không bao giờ bị xóa.",
   "sv_box_bills": "Hóa đơn nhà cung cấp",
   "sv_box_bills_help": "Hóa đơn được chuyển tiếp thành bản nháp. Một người hoàn thiện, người khác duyệt.",
   "sv_box_cvs": "CV",

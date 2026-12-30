@@ -73,7 +73,7 @@
   "rn_crux_none": "Ni na šta nije bilo moguće odgovoriti, pa vam je pitanje vraćeno.",
   "rn_crux_q": "Vaše pitanje",
   "rn_crux_see": "Pogledajte šta troši",
-  "rn_daily": "Svakog dana",
+  "rn_daily": "Svaki dan",
   "rn_days": "Dana: {n}",
   "rn_delete": "Obriši",
   "rn_delete_all": "Obriši sve",
@@ -475,6 +475,6 @@
   "rn_wrong_send": "Pošalji vlasniku",
   "rn_wrong_sent": "Hvala. Koristiće se kada vlasnik odobri.",
   "rn_wrong_what": "Šta je tačno?",
-  "rn_yours": "Koristi brojke koje si ti naveo, a ne iz tvojih zapisa ili datoteka"
+  "rn_yours": "Koristi brojke koje ste vi naveli, a ne iz vaših zapisa ili datoteka"
  }
 }

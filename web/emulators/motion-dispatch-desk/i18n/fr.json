@@ -36,7 +36,7 @@
   "mdd_r_refused": "Refusé",
   "mdd_r_unit_problem": "Problème de véhicule",
   "mdd_r_unsafe_place": "Lieu dangereux",
-  "mdd_reason": "Raison",
+  "mdd_reason": "Motif",
   "mdd_reason_hint": "Le client a demandé un autre jour",
   "mdd_reason_how": "Écrivez la raison dans la case, puis réessayez.",
   "mdd_reason_need": "Il faut une raison.",

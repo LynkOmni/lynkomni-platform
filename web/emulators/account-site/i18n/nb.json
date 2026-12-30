@@ -414,7 +414,7 @@
   "pd_err_empty": "Adressen mangler.",
   "pd_err_file": "Dette er ikke LynkOmni-filen din, eller den er endret.",
   "pd_err_full": "Du kan ha {n} adresser.",
-  "pd_err_online": "Dette trenger internett.",
+  "pd_err_online": "Dette krever internett.",
   "pd_err_secret": "Dette ligner et kortnummer, så det blir ikke lagret.",
   "pd_err_unread": "En ulest sikkerhetsmelding blir her.",
   "pd_fine": "Sett {day}",

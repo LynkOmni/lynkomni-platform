@@ -71,7 +71,7 @@
   "rn_crux_lead": "慢而仔細。LynkOmni 會核對每個數字並完成計算。",
   "rn_crux_left": "這會用掉 1 個問題。您還會剩 {n} 個。",
   "rn_crux_none": "沒能回答任何內容，因此已把問題退還給您。",
-  "rn_crux_q": "你的問題",
+  "rn_crux_q": "您的問題",
   "rn_crux_see": "查看會消耗什麼",
   "rn_daily": "每天",
   "rn_days": "{n} 天",
@@ -118,7 +118,7 @@
   "rn_file_empty": "在此檔案中找不到文字。",
   "rn_file_many": "一個聊天最多可放 {n} 個檔案。",
   "rn_file_part": "已加入 {name}。其中試圖對助理下達命令的部分已略去。",
-  "rn_files": "你的檔案",
+  "rn_files": "您的檔案",
   "rn_files_none": "還沒有檔案。",
   "rn_files_note": "加入聊天、專案或助手的檔案會顯示在這裡。",
   "rn_from_business_computer": "來自您企業自己的電腦",
@@ -312,7 +312,7 @@
   "rn_saved": "已儲存。",
   "rn_search": "在您的聊天中尋找",
   "rn_search_hint": "租金",
-  "rn_send": "寄出",
+  "rn_send": "傳送",
   "rn_sign_in": "登入後會顯示此問題的回答。",
   "rn_simpler": "用更簡單的話說",
   "rn_start": "開始",
@@ -373,7 +373,7 @@
   "rn_tq_tomorrow_stock": "我該訂什麼貨, 什麼快賣完了",
   "rn_tq_week_summary": "這週怎麼樣, 生意怎麼樣",
   "rn_train": "您在這裡寫的內容絕不會用來訓練 LynkRian。",
-  "rn_try_again": "重試",
+  "rn_try_again": "再試一次",
   "rn_try_bigger": "問更大的模型",
   "rn_ts_full": "您的方案可儲存 {n} 個。請先移除一個。",
   "rn_ts_remove": "移除",
@@ -475,6 +475,6 @@
   "rn_wrong_send": "傳送給擁有者",
   "rn_wrong_sent": "謝謝。擁有者核准後就會使用。",
   "rn_wrong_what": "正確的是什麼？",
-  "rn_yours": "使用了你提供的數字，並非來自你的記錄或檔案"
+  "rn_yours": "使用了您提供的數字，並非來自您的記錄或檔案"
  }
 }

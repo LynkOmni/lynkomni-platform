@@ -26,7 +26,7 @@
   "bt_cancel_no": "这笔投注已无法取消。",
   "bt_cancelled": "已取消。请退还 {amount}。",
   "bt_check": "核对彩票",
-  "bt_checks": "请核查",
+  "bt_checks": "请核对",
   "bt_collect": "运营商已寄来现金。中奖者凭自己的码在此领取。",
   "bt_coming": "持牌运营商签约后，LynkBet 将在此启用。",
   "bt_commission_note": "这是估算。佣金由运营商支付，以其结算单为准。",

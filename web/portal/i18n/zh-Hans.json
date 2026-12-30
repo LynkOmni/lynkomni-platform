@@ -209,7 +209,7 @@
   "pt_valid_until": "有效期至 {day}",
   "pt_way_bank": "银行转账",
   "pt_way_card": "银行卡",
-  "pt_way_mobile": "移动支付",
+  "pt_way_mobile": "手机钱包",
   "pt_why_address": "请输入对方应付门户的地址。",
   "pt_why_amount": "请输入大于零且不超过未付余额的金额。",
   "pt_why_columns": "文件需要 {a} 和 {b} 两列。",

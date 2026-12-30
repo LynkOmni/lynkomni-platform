@@ -11,7 +11,6 @@
   "kt_go": "Show it",
   "kt_how": "Hold the code up to the reader, or type the number under it.",
   "kt_how_type": "Type the number under the code.",
-  "kth_none": "We cannot find this number.",
   "kt_none_how": "Check it and type it again, or ask a member of staff.",
   "kt_offline": "This search needs the internet.",
   "kt_offline_how": "Try again in a moment, or ask a member of staff.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Scan it with your phone's camera.",
   "kt_private": "Only the steps show here, never a name or an address.",
   "kt_sub": "Order, delivery or ticket",
+  "kth_none": "We cannot find this number.",
   "kth_title": "Track an order"
  }
 }

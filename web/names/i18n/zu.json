@@ -76,6 +76,7 @@
   "nm_rewards": "Ukwethembeka",
   "nm_rian": "Ubuchopho be-AI",
   "nm_safety": "Ukuphepha nokubika",
+  "nm_saver": "Isaphulelo sezinhlelo eziningi",
   "nm_say": "Iphinyiswa kanje: {spoken}",
   "nm_school": "Ukuphathwa kwesikole",
   "nm_sdk": "Amathuluzi ezinhlelo",
@@ -91,7 +92,6 @@
   "nm_vcard": "Amakhadi abonakalayo",
   "nm_vote": "Ukuvota",
   "nm_welcome_start": "Qala lapha",
-  "nm_welcome_title": "Siyakwamukela ku-{name}",
-  "nm_saver": "Isaphulelo sezinhlelo eziningi"
+  "nm_welcome_title": "Siyakwamukela ku-{name}"
  }
 }

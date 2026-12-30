@@ -76,6 +76,7 @@
   "nm_rewards": "وفاداری",
   "nm_rian": "AI دماغ",
   "nm_safety": "حفاظت اور رپورٹ",
+  "nm_saver": "کئی پلانز پر رعایت",
   "nm_say": "یوں بولیں: {spoken}",
   "nm_school": "اسکول کا انتظام",
   "nm_sdk": "سافٹ ویئر کٹس",
@@ -91,7 +92,6 @@
   "nm_vcard": "ورچوئل کارڈ",
   "nm_vote": "ووٹنگ",
   "nm_welcome_start": "یہاں سے شروع کریں",
-  "nm_welcome_title": "{name} میں خوش آمدید",
-  "nm_saver": "کئی پلانز پر رعایت"
+  "nm_welcome_title": "{name} میں خوش آمدید"
  }
 }

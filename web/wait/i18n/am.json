@@ -6,7 +6,7 @@
  "native": "አማርኛ",
  "source_sha256": "5a07b25367504973634ecb58df3a3e7452b533631c7e8cf8c3c731c377dfd1e2",
  "texts": {
-  "action_retry": "እንደገና ሞክር",
+  "action_retry": "እንደገና ይሞክሩ",
   "emk_first_open": "በዚህ መሣሪያ ላይ የመጀመሪያ መክፈት (ገና ምንም አልተቀመጠም)",
   "loading": "በመጫን ላይ",
   "ph_all_loaded": "ያ ነው ሁሉም",

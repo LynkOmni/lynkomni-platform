@@ -6,7 +6,7 @@
  "native": "Română",
  "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
  "texts": {
-  "rh_another": "Verifică altceva",
+  "rh_another": "Verificați altceva",
   "rh_box": "Ce doriți să verificați?",
   "rh_code_mistyped": "Codul are o greșeală. Scrieți-l din nou așa cum este tipărit.",
   "rh_code_written_right": "Codul este scris corect. Căutarea se deschide curând.",
@@ -24,7 +24,7 @@
   "rh_private": "Nimic din ce verificați aici nu se păstrează.",
   "rh_r_not_passed": "Netrecut",
   "rh_r_passed": "Trecut",
-  "rh_r_please_check": "De verificat",
+  "rh_r_please_check": "Verificați, vă rog",
   "rh_r_waiting": "În așteptare",
   "rh_sub": "Link, e-mail sau cod LynkOmni",
   "rh_title": "Este real?"

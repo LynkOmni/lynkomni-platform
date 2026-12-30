@@ -6,7 +6,7 @@
  "native": "Română",
  "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
  "texts": {
-  "sc_change": "Schimbă pasul",
+  "sc_change": "Schimbați pasul",
   "sc_code": "Codul clientului",
   "sc_count": "{n} marcate",
   "sc_how": "Alegeți pasul o dată, apoi scanați unul după altul.",

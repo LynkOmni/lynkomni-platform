@@ -15,7 +15,7 @@
   "sw_better": "{name}: 더 좋아지는 중입니다",
   "sw_cancel": "취소",
   "sw_checks": "모든 점검 통과",
-  "sw_confirm": "승인",
+  "sw_confirm": "확인",
   "sw_confirmed": "확인됨",
   "sw_country": "국가",
   "sw_decline": "거부",
@@ -26,7 +26,7 @@
   "sw_emergency": "긴급",
   "sw_emergency_how": "바로 적용됩니다. 두 번째 사람이 {n}분 안에 확인하지 않으면 소유자에게 알립니다.",
   "sw_every_on": "모든 서비스가 켜져 있습니다",
-  "sw_everyone": "모든 사람",
+  "sw_everyone": "모두",
   "sw_everywhere": "모든 국가",
   "sw_history": "기록",
   "sw_late": "계획보다 오래 걸리고 있습니다. 계속 작업 중입니다.",
@@ -66,7 +66,7 @@
   "sw_w_sos": "SOS와 실제 위험 알림",
   "sw_waits": "두 번째 사람을 기다리는 중",
   "sw_where": "지역",
-  "sw_why": "사유",
+  "sw_why": "이유",
   "sw_why_hint": "더 빠른 검색",
   "sw_works": "계속 작동하는 기능"
  }

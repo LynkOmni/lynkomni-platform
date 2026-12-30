@@ -64,7 +64,7 @@
   "rx_need": "請先填寫這裡。",
   "rx_need_day": "請這樣寫日期：2028-06-30。",
   "rx_need_how": "請重新輸入。",
-  "rx_need_whole": "請寫整數。",
+  "rx_need_whole": "請填寫整數。",
   "rx_new_delivery": "新到貨",
   "rx_new_recall": "新的召回",
   "rx_new_warning": "開藥之後的新情況",
@@ -73,7 +73,7 @@
   "rx_none": "沒有紀錄。",
   "rx_not_enough": "可以使用的數量不足。",
   "rx_not_enough_how": "請接收新庫存，或請醫師換藥。",
-  "rx_not_known": "不清楚",
+  "rx_not_known": "未知",
   "rx_notice": "通知內容",
   "rx_notice_hint": "生產商召回這一批",
   "rx_on_the_way": "在路上",
@@ -103,7 +103,7 @@
   "rx_saved": "已儲存。",
   "rx_second": "第二人",
   "rx_second_how": "由另一個人用自己的 PIN 簽名。",
-  "rx_send": "寄出",
+  "rx_send": "傳送",
   "rx_short": "這裡只有 {n}。其餘的以後再給。",
   "rx_soon": "即將在您的國家/地區推出。",
   "rx_stock": "庫存",
@@ -129,7 +129,7 @@
   "rx_waits_doctor": "等待醫師答覆",
   "rx_wrong_pack": "這是另一種包裝。請勿使用。",
   "rx_yes_door": "已同意送貨",
-  "rx_your_question": "你的問題",
+  "rx_your_question": "您的問題",
   "title": "藥局"
  }
 }

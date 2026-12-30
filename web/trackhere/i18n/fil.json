@@ -11,7 +11,6 @@
   "kt_go": "Ipakita",
   "kt_how": "Itapat ang code sa reader, o i-type ang numero sa ilalim nito.",
   "kt_how_type": "I-type ang numero sa ilalim ng code.",
-  "kth_none": "Hindi namin makita ang numerong ito.",
   "kt_none_how": "Suriin at i-type muli, o magtanong sa isang empleyado.",
   "kt_offline": "Kailangan ng internet ang paghahanap na ito.",
   "kt_offline_how": "Subukan muli mamaya-maya, o magtanong sa isang empleyado.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "I-scan ito gamit ang camera ng inyong telepono.",
   "kt_private": "Mga hakbang lang ang makikita rito, hindi kailanman pangalan o address.",
   "kt_sub": "Order, delivery o tiket",
+  "kth_none": "Hindi namin makita ang numerong ito.",
   "kth_title": "Subaybayan ang order"
  }
 }

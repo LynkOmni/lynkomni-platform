@@ -7,9 +7,9 @@
  "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
  "texts": {
   "wy_activity_title": "Aktivitas keamanan",
-  "wy_add_contact": "Tambahkan orang",
+  "wy_add_contact": "Tambah orang",
   "wy_add_key": "Tambahkan kunci keamanan",
-  "wy_add_passkey": "Tambahkan kunci sandi",
+  "wy_add_passkey": "Tambahkan passkey",
   "wy_age_blocked": "Kami tidak bisa membuat akun di perangkat ini.",
   "wy_age_checked": "Usia Anda sudah diperiksa.",
   "wy_age_id": "Periksa usia saya dengan kartu identitas",

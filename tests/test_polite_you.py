@@ -1,4 +1,4 @@
-"""Dutch, German, Spanish, Italian, Romanian and Yoruba speak to people politely, in every word list.
+"""Every language with a polite "you" that is checked here speaks to people politely, in every word list.
 
 The voice rule is in catalog/translation-quality.v1.json. Found 2026-12-25: the newer lists (academy, check,
 vote, market, account-site and others) used the familiar "you" while the older ones used the polite one.
@@ -19,6 +19,13 @@ FAMILIAR = {
     "es": r"\b(tú|tu|tus|tuyo|tuya|tuyos|tuyas|ti|contigo|puedes|pon|tienes|quieres|eres|debes|has|te)\b",
     "it": r"\b(tu|tuo|tua|tuoi|tue|puoi|hai|vuoi|devi|ti|sei stato|ti serve)\b",
     "ro": r"\b(te|îți|tu|tău|ta|tăi|tale|tine|ție|poți|vrei|ești|trebuie să faci|știi|vezi|primești|folosești)\b",
+    "hr": r"\b(tvoj\w*|tebe|tebi|tobom|odlučuješ|možeš|želiš|imaš|nemaš|dobivaš|plaćaš|vidiš)\b",
+    "bs": r"\b(tvoj\w*|tebe|tebi|tobom|odlučuješ|možeš|želiš|imaš|nemaš|dobijaš|plaćaš|vidiš)\b",
+    "sr": r"\b(твој\w*|тебе|теби|тобом|одлучујеш|можеш|желиш|имаш|немаш|добијаш|плаћаш|видиш)\b",
+    "tr": r"\b(sen|seni|sana|senin|sende|senden)\b",
+    "yi": r"(?<!\w)(דו|דיר|דיך|דײַן|דײַנע|דיין|דיינע)(?!\w)",
+    "zh-Hans": r"你",
+    "zh-Hant": r"你",
     "yo": rf"(?<![\w\u0300\u0301\u0323])(rẹ|ìwọ|tìrẹ|wàá)(?!\w)(?!{MARK})",
 }
 
@@ -27,6 +34,7 @@ SENTENCES = {
     "es": r"(?:^|[.;:!?] )(elige|escribe|añade|rellena|desconecta|contacta|haz|ponle|cámbialo|ábrelo|escríbelo|prueba con|sube el|acerca el|separa más)\b",
     "it": r"(?:^|[.;:!?] )(scegli|scrivi|compila|aggiungi|correggi|incolla|invia un|digita|guarda|chiedi|leggi|metti|sei offline|non inviarlo)\b",
 }
+PEOPLE_TYPE = {"hp_a_assist_how_w"}   # words people type to an assistant themselves
 HE_OR_SHE = {"ah_rian_sums", "tl_gigs_rule"}   # Spanish: here the same word means "it writes" and "chooses"
 
 
@@ -43,7 +51,7 @@ class PoliteYou(unittest.TestCase):
     def test_never_the_familiar_form(self):
         for lang, pattern in FAMILIAR.items():
             word = re.compile(pattern, re.IGNORECASE)
-            wrong = [f"{p}: {k}: {t[:90]}" for p, k, t in texts(lang) if word.search(re.sub(r"\{\w+\}|\S+@\S+", " ", t))]
+            wrong = [f"{p}: {k}: {t[:90]}" for p, k, t in texts(lang) if k not in PEOPLE_TYPE and word.search(re.sub(r"\{\w+\}|\S+@\S+", " ", t))]
             with self.subTest(lang=lang):
                 self.assertEqual(wrong, [], f"{lang}: {len(wrong)} texts use the familiar form; write the polite one")
 

@@ -116,7 +116,7 @@
   "ch_stop": "停止",
   "ch_stopped": "停止しました。ここまでの回答は残ります。",
   "ch_talk_person": "担当者と話す",
-  "ch_try_again": "再試行",
+  "ch_try_again": "もう一度試す",
   "ch_unmute": "サウンドオン",
   "ch_unread_line": "未読メッセージ",
   "ch_upload": "送信中… {pct}%",

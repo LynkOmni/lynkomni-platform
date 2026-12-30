@@ -11,7 +11,6 @@
   "kt_go": "Mutat",
   "kt_how": "Tartsa a kódot az olvasó elé, vagy írja be az alatta lévő számot.",
   "kt_how_type": "Írja be a kód alatti számot.",
-  "kth_none": "Nem találjuk ezt a számot.",
   "kt_none_how": "Ellenőrizze, és írja be újra, vagy kérdezzen meg egy munkatársat.",
   "kt_offline": "Ehhez a kereséshez internet kell.",
   "kt_offline_how": "Próbálja meg kicsit később, vagy kérdezzen meg egy munkatársat.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Olvassa be a telefonja kamerájával.",
   "kt_private": "Itt csak a lépések látszanak, név vagy cím soha.",
   "kt_sub": "Rendelés, kiszállítás vagy sorszám",
+  "kth_none": "Nem találjuk ezt a számot.",
   "kth_title": "Rendelés követése"
  }
 }

@@ -11,7 +11,6 @@
   "kt_go": "Tunjukkan",
   "kt_how": "Halakan kod ke pembaca, atau taip nombor di bawahnya.",
   "kt_how_type": "Taip nombor di bawah kod.",
-  "kth_none": "Kami tidak menjumpai nombor ini.",
   "kt_none_how": "Semak dan taip semula, atau tanya kakitangan.",
   "kt_offline": "Carian ini memerlukan internet.",
   "kt_offline_how": "Cuba lagi sebentar lagi, atau tanya kakitangan.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Imbas dengan kamera telefon anda.",
   "kt_private": "Di sini hanya langkah dipaparkan, tidak sekali-kali nama atau alamat.",
   "kt_sub": "Pesanan, penghantaran atau tiket",
+  "kth_none": "Kami tidak menjumpai nombor ini.",
   "kth_title": "Jejak pesanan"
  }
 }

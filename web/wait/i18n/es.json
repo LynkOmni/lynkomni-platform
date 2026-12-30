@@ -6,7 +6,7 @@
  "native": "Español",
  "source_sha256": "5a07b25367504973634ecb58df3a3e7452b533631c7e8cf8c3c731c377dfd1e2",
  "texts": {
-  "action_retry": "Intentar de nuevo",
+  "action_retry": "Reintentar",
   "emk_first_open": "Primera vez en este dispositivo (aún no hay nada guardado)",
   "loading": "Cargando",
   "ph_all_loaded": "Eso es todo",

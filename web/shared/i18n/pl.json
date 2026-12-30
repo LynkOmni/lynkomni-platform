@@ -30,7 +30,7 @@
   "sv_bin_empty": "Kosz jest pusty.",
   "sv_bin_intro": "Usunięte rzeczy czekają tu {days} dni, a potem znikają na zawsze.",
   "sv_bin_left": "Zostało dni: {days}",
-  "sv_bin_never": "Wystawione faktury, noty uznaniowe, zapisy w księgach, płatności, głosy, podpisane dokumenty i wszystko objęte blokadą prawną nigdy nie są usuwane.",
+  "sv_bin_never": "Wystawione faktury i korekty, zapisy w księgach, płatności, głosy, podpisane dokumenty i wszystko objęte blokadą prawną nigdy nie są usuwane.",
   "sv_box_bills": "Faktury od dostawców",
   "sv_box_bills_help": "Przekazana faktura staje się szkicem. Jedna osoba go uzupełnia, a inna zatwierdza.",
   "sv_box_cvs": "CV",

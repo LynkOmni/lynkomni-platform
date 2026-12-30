@@ -7,7 +7,7 @@
  "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Ongera ugure",
-  "es_amount": "Umubare w'amafaranga",
+  "es_amount": "Amafaranga",
   "es_amount_due": "Umubare w'amafaranga (reka ubusa kugira ngo wishyure umwenda)",
   "es_any": "Ingano iyo ari yo yose",
   "es_b_done": "{done} kuri {all} byagejejwe. Amafaranga agaruka: {back}.",
@@ -142,7 +142,7 @@
   "es_r_not_received": "Ntibyageze",
   "es_r_wrong_amount": "Umubare si wo",
   "es_r_wrong_detail": "Byagiye kuri nimero itari yo",
-  "es_receipt": "Inyemezabuguzi",
+  "es_receipt": "Inyemezabwishyu",
   "es_regular": "Ibigurwa buri gihe",
   "es_regular_ok": "Byashyizweho. Tubikubwira iminsi itatu mbere ya buri kugura.",
   "es_regular_rule": "Tubikubwira iminsi itatu mbere. Igiciro kizamutse, tubanza kukubaza ntitugire icyo tugura.",

@@ -9,7 +9,7 @@
   "cx_adv_not_yet": "Henüz {service} gerekmiyor. Yalnızca gerçekten yardımcı olacağı zaman önerilir.",
   "cx_adv_on": "{service} zaten bağlı.",
   "cx_adv_yes": "Denemeye değer: {service} şimdiye kadar size {n} adım kazandırırdı.",
-  "cx_ask": "LynkAssist'e sorun",
+  "cx_ask": "LynkAssist'e sor",
   "cx_by_service": "Hizmete göre öneriler",
   "cx_c_never": "bir daha asla",
   "cx_c_not_now": "şimdi değil",

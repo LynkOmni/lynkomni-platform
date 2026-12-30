@@ -64,7 +64,7 @@
   "rx_need": "먼저 이것을 채우세요.",
   "rx_need_day": "날짜를 2028-06-30처럼 적으세요.",
   "rx_need_how": "다시 입력하세요.",
-  "rx_need_whole": "정수로 적으세요.",
+  "rx_need_whole": "정수를 입력하세요.",
   "rx_new_delivery": "새 입고",
   "rx_new_recall": "새 회수",
   "rx_new_warning": "처방 뒤 새로 생긴 것",
@@ -129,7 +129,7 @@
   "rx_waits_doctor": "의사의 답을 기다리는 중",
   "rx_wrong_pack": "다른 상자입니다. 쓰지 마세요.",
   "rx_yes_door": "배송에 동의함",
-  "rx_your_question": "질문 내용",
+  "rx_your_question": "질문",
   "title": "약국"
  }
 }

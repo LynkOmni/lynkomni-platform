@@ -26,7 +26,7 @@
   "bt_cancel_no": "這筆投注已無法取消。",
   "bt_cancelled": "已取消。請退還 {amount}。",
   "bt_check": "核對彩票",
-  "bt_checks": "請核查",
+  "bt_checks": "請核對",
   "bt_collect": "營運商已寄來現金。中獎者憑自己的碼在此領取。",
   "bt_coming": "持牌營運商簽約後，LynkBet 將在此啟用。",
   "bt_commission_note": "這是估算。佣金由營運商支付，以其結算單為準。",

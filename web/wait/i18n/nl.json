@@ -6,7 +6,7 @@
  "native": "Nederlands",
  "source_sha256": "5a07b25367504973634ecb58df3a3e7452b533631c7e8cf8c3c731c377dfd1e2",
  "texts": {
-  "action_retry": "Probeer opnieuw",
+  "action_retry": "Opnieuw proberen",
   "emk_first_open": "Eerste keer openen op dit apparaat (nog niets bewaard)",
   "loading": "Laden",
   "ph_all_loaded": "Dat is alles",

@@ -102,7 +102,7 @@
   "pp_w_long": "Meddelandet är för långt.",
   "pp_w_many": "Du kan skriva till 20 nya personer om dagen. Försök igen i morgon.",
   "pp_w_now": "Det gick inte just nu.",
-  "pp_w_offline": "Det här kräver internet.",
+  "pp_w_offline": "Det här behöver internet.",
   "pp_w_person": "Ingen har det här användarnamnet.",
   "pp_w_wait": "{name} måste säga ja först.",
   "pp_waiting": "Väntar på ett ja från {name}",

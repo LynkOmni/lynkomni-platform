@@ -429,7 +429,7 @@
   "rn_w_report_card": "Karne",
   "rn_w_return": "İade",
   "rn_w_route": "Rota",
-  "rn_w_school_fees": "Okul ücreti",
+  "rn_w_school_fees": "Okul ücretleri",
   "rn_w_shift": "Vardiya",
   "rn_w_stock_on_hand": "Eldeki stok",
   "rn_w_student": "Öğrenci",
@@ -475,6 +475,6 @@
   "rn_wrong_send": "Sahibine gönder",
   "rn_wrong_sent": "Teşekkürler. İşletme sahibi onaylayınca kullanılacak.",
   "rn_wrong_what": "Doğrusu ne?",
-  "rn_yours": "Kayıtlarından veya dosyalarından değil, senin verdiğin rakamları kullanır"
+  "rn_yours": "Kayıtlarınızdaki veya dosyalarınızdaki değil, sizin verdiğiniz rakamları kullanır"
  }
 }

@@ -58,7 +58,7 @@
   "drn_permit": "Vem som gav tillstånd",
   "drn_permit_hint": "Namn eller tillståndets nummer",
   "drn_place": "Plats {n}",
-  "drn_reason": "Anledning",
+  "drn_reason": "Orsak",
   "drn_reason_hint": "Vad du har kontrollerat och varför du åker",
   "drn_report": "Anmäl ett fel",
   "drn_rest": "Vila och certifikat",

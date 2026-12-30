@@ -52,7 +52,7 @@
   "pm_right_post": "Contabilizar",
   "pm_right_prepare": "Preparar",
   "pm_right_view": "Ver",
-  "pm_role_accountant": "Contable",
+  "pm_role_accountant": "Contador",
   "pm_role_auditor": "Auditor",
   "pm_role_changed": "{name} ahora es {role}. Se le ha avisado.",
   "pm_role_manager": "Responsable",

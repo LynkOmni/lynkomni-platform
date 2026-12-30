@@ -177,7 +177,7 @@
   "ctr_g_documents": "دستاويز",
   "ctr_g_people": "ماڻهو",
   "ctr_g_results": "نتيجا",
-  "ctr_g_things": "پراڊڪٽس",
+  "ctr_g_things": "شيون",
   "ctr_g_tickets": "ٽڪيٽون",
   "ctr_in_time": "واعدي جي ڏينهن تائين جواب",
   "ctr_lead": "جاچون ڪيئن ختم ٿيون، غلطيون ڪيئن درست ٿيون ۽ ڊيٽا ڪنهن گهري.",
@@ -614,14 +614,14 @@
   "ntf_act_open": "کوليو",
   "ntf_act_snooze": "پوءِ ياد ڏياريو",
   "ntf_act_this_was_not_me": "اهو مان نه هوس",
-  "ntf_al_please_check": "مهرباني ڪري چيڪ ڪريو",
+  "ntf_al_please_check": "مهرباني ڪري جانچيو",
   "ntf_al_sos": "هنگامي مدد",
   "ntf_all": "سڀ",
   "ntf_area_account": "اڪائونٽ",
   "ntf_area_devices": "ڊوائيسون",
   "ntf_area_people": "حاضري، قطارون ۽ سروي",
   "ntf_area_safety": "تحفظ",
-  "ntf_area_security": "حفاظت",
+  "ntf_area_security": "سلامتي",
   "ntf_area_selling": "وڪرو",
   "ntf_area_stock": "اسٽاڪ",
   "ntf_basis_legal": "قانون يا شرطون ان جي گهرج ڪن ٿيون.",
@@ -718,7 +718,7 @@
   "ppl_at_country_allows": "هن ملڪ ۾ چهرو ۽ آڱر جائز آهن",
   "ppl_at_create_pin": "ذاتي نمبر ٺاهيو",
   "ppl_at_delete_details": "معلومات ختم ڪريو",
-  "ppl_at_delete_key": "ختم ڪريو",
+  "ppl_at_delete_key": "ڊاهيو",
   "ppl_at_device_limit": "هي منصوبو دروازي جي {n} اوزارن لاءِ آهي.",
   "ppl_at_did_confirmed": "هڪ شخص جي تصديق ڪئي",
   "ppl_at_did_corrected_missed_check_out": "رهجي ويل روانگي درست ڪئي",
@@ -1596,6 +1596,6 @@
   "your_handle_business": "توهان جي ڪاروبار جو هينڊل",
   "your_handle_partner": "توهان جو ڀائيوار هينڊل",
   "your_handle_shop": "توهان جي دڪان جو هينڊل",
-  "your_handle_user": "توهان جو يوزر نالو"
+  "your_handle_user": "توهان جو صارف نالو"
  }
 }

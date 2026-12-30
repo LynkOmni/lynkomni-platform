@@ -83,7 +83,7 @@
   "lb_err_own_issue": "Personne n'approuve sa propre lettre.",
   "lb_err_own_post": "Personne n'approuve son propre article.",
   "lb_err_reason": "Ajoutez un motif.",
-  "lb_err_role": "Votre rôle ne permet pas cela.",
+  "lb_err_role": "Votre rôle ne permet pas de faire cela.",
   "lb_err_same_person": "Cela demande une autre personne.",
   "lb_err_slug": "Cette adresse est prise ou non permise.",
   "lb_err_state": "Cette étape ne correspond pas à l'état de l'article.",

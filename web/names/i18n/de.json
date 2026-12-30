@@ -76,6 +76,7 @@
   "nm_rewards": "Treue",
   "nm_rian": "KI-Gehirn",
   "nm_safety": "Sicherheit und Meldungen",
+  "nm_saver": "Rabatt für mehrere Tarife",
   "nm_say": "Gesprochen: {spoken}",
   "nm_school": "Schulverwaltung",
   "nm_sdk": "Software-Kits",
@@ -91,7 +92,6 @@
   "nm_vcard": "Virtuelle Karten",
   "nm_vote": "Abstimmungen",
   "nm_welcome_start": "Hier beginnen",
-  "nm_welcome_title": "Willkommen bei {name}",
-  "nm_saver": "Rabatt für mehrere Tarife"
+  "nm_welcome_title": "Willkommen bei {name}"
  }
 }

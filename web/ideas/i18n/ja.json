@@ -53,7 +53,7 @@
   "fk_none": "一致するアイデアはまだありません。最初に提案してみましょう。",
   "fk_not_a_rating": "1 から 5 の数字を選ぶか、スキップを押してください。",
   "fk_not_found": "このアイデアはもうボードにありません。",
-  "fk_not_now": "あとで",
+  "fk_not_now": "今はしない",
   "fk_note_done": "{version} で完了",
   "fk_note_sample": "LynkOmni チームのサンプルメモ。",
   "fk_open_case": "サポートケースを開く",

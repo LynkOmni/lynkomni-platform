@@ -105,7 +105,7 @@
   "sy_total": "합계",
   "sy_until": "{day}까지",
   "sy_waiting": "응답 대기",
-  "sy_whole": "정수로 적으세요.",
+  "sy_whole": "정수를 입력하세요.",
   "sy_wrong_pack": "다른 상자입니다. 쓰지 마세요.",
   "title": "의약품 주문"
  }

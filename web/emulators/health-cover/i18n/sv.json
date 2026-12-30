@@ -63,7 +63,7 @@
   "cv_r_days": "Vanligt antal dagar till svar",
   "cv_r_refused": "Nekat",
   "cv_r_waiting": "Väntar på svar",
-  "cv_reason": "Skäl",
+  "cv_reason": "Orsak",
   "cv_reason_hint": "Dagen saknas",
   "cv_reason_note": "Personen ser ditt namn och ditt skäl.",
   "cv_refuse": "Avvisa",

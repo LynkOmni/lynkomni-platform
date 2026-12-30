@@ -76,6 +76,7 @@
   "nm_rewards": "Lojalitet",
   "nm_rian": "AI-hjärna",
   "nm_safety": "Säkerhet och anmälan",
+  "nm_saver": "Rabatt för flera abonnemang",
   "nm_say": "Säg det: {spoken}",
   "nm_school": "Skoladministration",
   "nm_sdk": "Programpaket",
@@ -91,7 +92,6 @@
   "nm_vcard": "Virtuella kort",
   "nm_vote": "Omröstning",
   "nm_welcome_start": "Börja här",
-  "nm_welcome_title": "Välkommen till {name}",
-  "nm_saver": "Rabatt för flera abonnemang"
+  "nm_welcome_title": "Välkommen till {name}"
  }
 }

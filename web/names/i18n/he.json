@@ -76,6 +76,7 @@
   "nm_rewards": "נאמנות",
   "nm_rian": "מוח AI",
   "nm_safety": "בטיחות ודיווח",
+  "nm_saver": "הנחה על כמה תוכניות",
   "nm_say": "הגייה: {spoken}",
   "nm_school": "ניהול בית ספר",
   "nm_sdk": "ערכות תוכנה",
@@ -91,7 +92,6 @@
   "nm_vcard": "כרטיסים וירטואליים",
   "nm_vote": "הצבעה",
   "nm_welcome_start": "מתחילים כאן",
-  "nm_welcome_title": "ברוכים הבאים ל־{name}",
-  "nm_saver": "הנחה על כמה תוכניות"
+  "nm_welcome_title": "ברוכים הבאים ל־{name}"
  }
 }

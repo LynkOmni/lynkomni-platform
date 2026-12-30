@@ -109,7 +109,7 @@
   "bd_rules": "یاساکانی وێنە",
   "bd_safe_note": "شتە گرنگەکان لەناو چوارچێوە خاڵدارەکەدا بهێڵەوە. ناو، لۆگۆ و دوگمەکانت دەکەونە سەر لێوارەکان.",
   "bd_sample": "نموونە",
-  "bd_save": "پاشەکەوتکردن",
+  "bd_save": "پاشەکەوت",
   "bd_saved": "ڕووخساری براند پاشەکەوت کرا.",
   "bd_second": "ڕەنگی دووەم",
   "bd_second_add": "زیادکردنی ڕەنگی دووەم",
@@ -718,7 +718,7 @@
   "ppl_at_country_allows": "دەموچاو و پەنجە لەم وڵاتەدا ڕێگەپێدراون",
   "ppl_at_create_pin": "ژمارەی نهێنی دروست بکە",
   "ppl_at_delete_details": "زانیارییەکان بسڕەوە",
-  "ppl_at_delete_key": "بسڕەوە",
+  "ppl_at_delete_key": "سڕینەوە",
   "ppl_at_device_limit": "ئەم پلانە {n} ئامێری دەرگا دەگرێتەوە.",
   "ppl_at_did_confirmed": "کەسێکی پشتڕاست کردەوە",
   "ppl_at_did_corrected_missed_check_out": "ڕۆیشتنێکی تۆمارنەکراوی ڕاست کردەوە",
@@ -1361,7 +1361,7 @@
   "ppl_sv_said_public": "لە پەڕەی گشتی پیشان درا، چونکە ڕاپرسییەکە بێناوە.",
   "ppl_sv_said_told": "بۆ {n} کەس نێردرا.",
   "ppl_sv_sample_sensitive": "چاودێریی تەندروستیت لەم کلینیکە چۆنە؟",
-  "ppl_sv_save": "پاشەکەوتکردن",
+  "ppl_sv_save": "پاشەکەوت",
   "ppl_sv_send": "ناردن",
   "ppl_sv_send_back": "گەڕاندنەوە",
   "ppl_sv_send_message": "ناردن",
@@ -1468,7 +1468,7 @@
   "read_in": "بە {lang} بخوێنەرەوە",
   "reading_in": "خوێندنەوە بە {lang}.",
   "region": "ناوچە",
-  "role_cashier": "سندوقدار",
+  "role_cashier": "کاشێر",
   "role_manager": "بەڕێوەبەر",
   "role_owner": "خاوەن",
   "sample_country": "وڵاتی نموونە",
@@ -1596,6 +1596,6 @@
   "your_handle_business": "ناسێنەری بازرگانییەکەت",
   "your_handle_partner": "ناسێنەری هاوبەشییەکەت",
   "your_handle_shop": "ناسێنەری دوکانەکەت",
-  "your_handle_user": "ناوی بەکارهێنەری تۆ"
+  "your_handle_user": "ناوی بەکارهێنەرت"
  }
 }

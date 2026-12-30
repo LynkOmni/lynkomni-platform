@@ -16,7 +16,7 @@
   "pb_back": "Mana apaykachasqa kutimurqan",
   "pb_blank": "Mana imapas marcasqa",
   "pb_check": "Makiwan qhaway",
-  "pb_confirm": "Takyachiy",
+  "pb_confirm": "Chiqaqchay",
   "pb_counted": "Yupasqa papilkuna",
   "pb_differs": "Yupasqayki: {n}. Iskanirpa ñawinchasqan: {m}.",
   "pb_done": "Kay qutu tukusqaña. Ñawinchasqa papilkuna: {n}, yupasqayki hinalla.",
@@ -100,6 +100,6 @@
   "vs_waiting": "Suyachkan",
   "vs_why_differs": "Imarayku yupaykuna hukniray",
   "vs_why_not": "Imarayku mana sutiykita churankichu?",
-  "vs_yes": "Ari"
+  "vs_yes": "Arí"
  }
 }

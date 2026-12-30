@@ -105,7 +105,7 @@
   "sy_total": "合计",
   "sy_until": "至 {day}",
   "sy_waiting": "等待回复",
-  "sy_whole": "请写整数。",
+  "sy_whole": "请填写整数。",
   "sy_wrong_pack": "这是另一种包装。请勿使用。",
   "title": "药品订单"
  }

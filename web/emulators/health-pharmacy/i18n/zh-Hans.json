@@ -64,7 +64,7 @@
   "rx_need": "请先填写这里。",
   "rx_need_day": "请这样写日期：2028-06-30。",
   "rx_need_how": "请重新输入。",
-  "rx_need_whole": "请写整数。",
+  "rx_need_whole": "请填写整数。",
   "rx_new_delivery": "新到货",
   "rx_new_recall": "新的召回",
   "rx_new_warning": "开药之后的新情况",
@@ -73,7 +73,7 @@
   "rx_none": "没有记录。",
   "rx_not_enough": "可以使用的数量不足。",
   "rx_not_enough_how": "请接收新库存，或请医生换药。",
-  "rx_not_known": "不清楚",
+  "rx_not_known": "未知",
   "rx_notice": "通知内容",
   "rx_notice_hint": "生产商召回这一批",
   "rx_on_the_way": "在路上",
@@ -129,7 +129,7 @@
   "rx_waits_doctor": "等待医生答复",
   "rx_wrong_pack": "这是另一种包装。请勿使用。",
   "rx_yes_door": "已同意送货",
-  "rx_your_question": "你的问题",
+  "rx_your_question": "您的问题",
   "title": "药店"
  }
 }

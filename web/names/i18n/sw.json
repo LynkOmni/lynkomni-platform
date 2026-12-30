@@ -76,6 +76,7 @@
   "nm_rewards": "Uaminifu",
   "nm_rian": "Ubongo wa AI",
   "nm_safety": "Usalama na kuripoti",
+  "nm_saver": "Punguzo la mipango mingi",
   "nm_say": "Hutamkwa hivi: {spoken}",
   "nm_school": "Usimamizi wa shule",
   "nm_sdk": "Vifaa vya programu",
@@ -91,7 +92,6 @@
   "nm_vcard": "Kadi pepe",
   "nm_vote": "Upigaji kura",
   "nm_welcome_start": "Anza hapa",
-  "nm_welcome_title": "Karibu kwenye {name}",
-  "nm_saver": "Punguzo la mipango mingi"
+  "nm_welcome_title": "Karibu kwenye {name}"
  }
 }

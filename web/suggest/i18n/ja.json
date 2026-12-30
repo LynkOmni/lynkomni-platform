@@ -9,7 +9,7 @@
   "cx_adv_not_yet": "まだ {service} は必要ありません。本当に役立つときだけおすすめします。",
   "cx_adv_on": "{service} はすでに連携しています。",
   "cx_adv_yes": "試す価値あり: {service} ならこれまでに {n} 手順を省けました。",
-  "cx_ask": "LynkAssist に聞く",
+  "cx_ask": "LynkAssist に質問する",
   "cx_by_service": "サービス別のおすすめ",
   "cx_c_never": "今後しない",
   "cx_c_not_now": "今はしない",

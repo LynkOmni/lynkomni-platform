@@ -76,6 +76,7 @@
   "nm_rewards": "Hunt'aq kay",
   "nm_rian": "AI ñutqu",
   "nm_safety": "Amachay willakuypas",
+  "nm_saver": "Achka plankunapaq pisiyachiy",
   "nm_say": "Kayhina niy: {spoken}",
   "nm_school": "Yachay wasita kamachiy",
   "nm_sdk": "Software huñukuna",
@@ -91,7 +92,6 @@
   "nm_vcard": "Virtual tarjetakuna",
   "nm_vote": "Akllanakuy",
   "nm_welcome_start": "Kaymanta qallariy",
-  "nm_welcome_title": "{name} nisqaman allinlla chayamuy",
-  "nm_saver": "Achka plankunapaq pisiyachiy"
+  "nm_welcome_title": "{name} nisqaman allinlla chayamuy"
  }
 }

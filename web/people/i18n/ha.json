@@ -40,7 +40,7 @@
   "pp_c_way": "{name}: kuɗi na kan hanya",
   "pp_child": "Yaro yana iya kasancewa cikin haɗari",
   "pp_d_add": "Ƙara",
-  "pp_d_amount": "Adadin kuɗi",
+  "pp_d_amount": "Adadi",
   "pp_d_count": "Guda nawa",
   "pp_d_day": "Rana, idan kun sani",
   "pp_d_item": "Kaya",
@@ -97,7 +97,7 @@
   "pp_w_code": "Rubuta lambar bin diddigi.",
   "pp_w_contact": "Fara hira da {name}, sannan ku gayyata.",
   "pp_w_day": "Rubuta ranar haka: 2027-05-14.",
-  "pp_w_empty": "Rubuta wani abu tukuna.",
+  "pp_w_empty": "Rubuta wani abu da farko.",
   "pp_w_ended": "Wannan gayyatar ta ƙare.",
   "pp_w_long": "Wannan saƙon ya yi tsayi.",
   "pp_w_many": "Kuna iya rubuta wa sababbin mutane 20 a rana. Sake gwadawa gobe.",
@@ -107,6 +107,6 @@
   "pp_w_wait": "Dole {name} ya ce i tukuna.",
   "pp_waiting": "Ana jiran {name} ya ce i",
   "pp_was_back": "An janye saƙon",
-  "pp_yes": "I"
+  "pp_yes": "Ee"
  }
 }

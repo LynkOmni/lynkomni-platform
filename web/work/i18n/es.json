@@ -574,7 +574,7 @@
   "po_why_project": "Elija un proyecto.",
   "po_why_reason": "Escriba el motivo.",
   "po_why_reference": "Escriba la prueba o la referencia.",
-  "po_why_role": "Su función no puede hacer esto en este proyecto.",
+  "po_why_role": "Su rol no puede hacer esto en este proyecto.",
   "po_why_state": "Esto no se puede hacer ahora.",
   "po_why_still_waiting": "Algo sigue esperando aprobación. Apruébelo o rechácelo primero.",
   "po_why_task": "Elija dos tareas distintas.",

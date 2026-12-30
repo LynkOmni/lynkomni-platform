@@ -26,7 +26,7 @@
   "bt_cancel_no": "Esta apuesta ya no se puede cancelar.",
   "bt_cancelled": "Cancelada. Devuelva {amount}.",
   "bt_check": "Comprobar un boleto",
-  "bt_checks": "Revise",
+  "bt_checks": "Revisar",
   "bt_collect": "El operador envió el efectivo. El ganador lo recoge aquí con su código.",
   "bt_coming": "LynkBet empieza aquí cuando se firma con un operador autorizado.",
   "bt_commission_note": "Una estimación. El operador paga la comisión y su extracto decide.",

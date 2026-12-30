@@ -83,7 +83,7 @@
   "sho_port": "항구",
   "sho_r_ok": "계획된 휴식이 규칙에 맞습니다.",
   "sho_r_short": "계획된 휴식이 너무 적습니다: {n}시간. 규칙은 {m}시간을 요구합니다.",
-  "sho_reason": "사유",
+  "sho_reason": "이유",
   "sho_reason_hint": "배에서 들은 말",
   "sho_ref": "항해 번호",
   "sho_ref_how": "다른 항해에 없는 번호를 쓰세요.",

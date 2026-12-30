@@ -81,7 +81,7 @@
   "vs_place_closed": "Ce bureau de vote est fermé.",
   "vs_places": "{n} bureaux sur {all} sont arrivés",
   "vs_ready": "La clé est prête. {n} des {all} dépositaires, quels qu’ils soient, peuvent ouvrir ensemble le décompte.",
-  "vs_reason": "Écrivez d'abord une raison.",
+  "vs_reason": "Indiquez d'abord un motif.",
   "vs_refuse": "Je ne signe pas",
   "vs_s_motion": "Une nouvelle aire de jeux",
   "vs_s_place": "Lieu d'exemple",

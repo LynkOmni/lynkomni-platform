@@ -370,7 +370,7 @@
   "owp_received": "Primljeno",
   "owp_reopen": "Ipak nije riješeno? Pišite ovdje prije {when} i isti se zahtjev ponovno otvara.",
   "owp_search": "Pretražite pomoć",
-  "owp_sent": "Poslano. Odgovor dobivaš do {day}.",
+  "owp_sent": "Poslano. Odgovor dobivate do {day}.",
   "owp_sign_in": "Prijava",
   "owp_thanks": "Hvala.",
   "owp_visitor": "Pitajte bez računa",

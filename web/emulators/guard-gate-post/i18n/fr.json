@@ -32,7 +32,7 @@
   "gpo_none": "Rien à afficher ici.",
   "gpo_ok": "Il peut partir.",
   "gpo_other": "C'est un autre conducteur.",
-  "gpo_reason": "Raison",
+  "gpo_reason": "Motif",
   "gpo_reason_hint": "Le conducteur a changé ce matin",
   "gpo_rule": "Vous décidez à l'entrée. LynkOmni n'ouvre ni ne ferme jamais une barrière de lui-même.",
   "gpo_seal": "Numéro du scellé",

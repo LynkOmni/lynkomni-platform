@@ -76,6 +76,7 @@
   "nm_rewards": "Faʻamaoni",
   "nm_rian": "Faiʻai o le AI",
   "nm_safety": "Saogalemu ma lipoti",
+  "nm_saver": "Faʻapaʻū mo fuafuaga e tele",
   "nm_say": "Fai mai: {spoken}",
   "nm_school": "Pulega o aʻoga",
   "nm_sdk": "Pusa polokalame",
@@ -91,7 +92,6 @@
   "nm_vcard": "Kata faʻafoliga",
   "nm_vote": "Palota",
   "nm_welcome_start": "Amata iinei",
-  "nm_welcome_title": "Afio mai i le {name}",
-  "nm_saver": "Faʻapaʻū mo fuafuaga e tele"
+  "nm_welcome_title": "Afio mai i le {name}"
  }
 }

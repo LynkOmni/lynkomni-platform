@@ -49,7 +49,7 @@
   "mp_ask_how": "A LynkAssist ezt az eszközön lévő térképből számolta. Az utazási idők becslések.",
   "mp_ask_map": "Kérdezze a LynkAssistot a térképről",
   "mp_ask_none": "A kérdésében nem található hely. Írja a nevét úgy, ahogy a térképen szerepel.",
-  "mp_ask_yours": "A kérdése",
+  "mp_ask_yours": "Az Ön kérdése",
   "mp_auto": "Mint ezen az eszközön",
   "mp_b_fare": "Általában {price}, várakozás {time}",
   "mp_b_flood": "Árvíz előttünk",

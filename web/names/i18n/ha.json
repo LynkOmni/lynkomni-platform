@@ -76,6 +76,7 @@
   "nm_rewards": "Aminci",
   "nm_rian": "Ƙwaƙwalwar AI",
   "nm_safety": "Tsaro da bayar da rahoto",
+  "nm_saver": "Rangwame don tsari fiye da ɗaya",
   "nm_say": "Ana fadarsa haka: {spoken}",
   "nm_school": "Gudanar da makaranta",
   "nm_sdk": "Kayan aikin manhaja",
@@ -91,7 +92,6 @@
   "nm_vcard": "Katunan intanet",
   "nm_vote": "Zaɓe",
   "nm_welcome_start": "Fara daga nan",
-  "nm_welcome_title": "Barka da zuwa {name}",
-  "nm_saver": "Rangwame don tsari fiye da ɗaya"
+  "nm_welcome_title": "Barka da zuwa {name}"
  }
 }

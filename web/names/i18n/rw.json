@@ -76,6 +76,7 @@
   "nm_rewards": "Ubudahemuka",
   "nm_rian": "Ubwonko bwa AI",
   "nm_safety": "Umutekano no gutanga raporo",
+  "nm_saver": "Igabanywa rya gahunda nyinshi",
   "nm_say": "Bivugwa gutya: {spoken}",
   "nm_school": "Gucunga ishuri",
   "nm_sdk": "Ibikoresho bya porogaramu",
@@ -91,7 +92,6 @@
   "nm_vcard": "Amakarita y'ikoranabuhanga",
   "nm_vote": "Amatora",
   "nm_welcome_start": "Tangirira hano",
-  "nm_welcome_title": "Murakaza neza kuri {name}",
-  "nm_saver": "Igabanywa rya gahunda nyinshi"
+  "nm_welcome_title": "Murakaza neza kuri {name}"
  }
 }

@@ -76,6 +76,7 @@
   "nm_rewards": "Loyaliteit",
   "nm_rian": "AI-brein",
   "nm_safety": "Veiligheid en melden",
+  "nm_saver": "Korting voor meer abonnementen",
   "nm_say": "Uitspraak: {spoken}",
   "nm_school": "Schoolbeheer",
   "nm_sdk": "Softwarekits",
@@ -91,7 +92,6 @@
   "nm_vcard": "Virtuele kaarten",
   "nm_vote": "Stemmen",
   "nm_welcome_start": "Begin hier",
-  "nm_welcome_title": "Welkom bij {name}",
-  "nm_saver": "Korting voor meer abonnementen"
+  "nm_welcome_title": "Welkom bij {name}"
  }
 }

@@ -11,7 +11,6 @@
   "kt_go": "Rikuchiy",
   "kt_how": "Kodigota ñawinchaqpa ñawpaqninman churay, utaq uraypi kaq yupayta qillqay.",
   "kt_how_type": "Kodigopa uraynin yupayta qillqay.",
-  "kth_none": "Kay yupayta manam tarinikuchu.",
   "kt_none_how": "Qawarispa musuqmanta qillqay, utaq llamkaqta tapuy.",
   "kt_offline": "Kay maskayqa internetta munan.",
   "kt_offline_how": "Aslla qipaman kutipay, utaq llamkaqta tapuy.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Telefonoykipa camaranwan escaneay.",
   "kt_private": "Kaypiqa ruwaykunallam rikurin, manam sutipas nitaq direccionpas.",
   "kt_sub": "Mañakuy, apachiy utaq ticket",
+  "kth_none": "Kay yupayta manam tarinikuchu.",
   "kth_title": "Mañakuyta qatiy"
  }
 }

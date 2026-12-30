@@ -39,14 +39,14 @@
   "method_card": "銀行卡",
   "method_cash": "現金",
   "method_mobile_money": "行動支付",
-  "mgr_needed": "此次作廢超出你的限額。經理以自己的 PIN 核准。",
+  "mgr_needed": "此次作廢超出您的限額。經理以自己的 PIN 核准。",
   "mgr_pin": "經理的 PIN",
   "new_pin": "新 PIN",
   "new_sale": "新銷售",
   "no_sales": "今天還沒有銷售。",
   "not_allowed": "只有擁有者可以這樣做，或由經理為收銀員和倉庫人員操作。",
   "not_enough": "現金還不夠",
-  "not_tax": "非稅務發票",
+  "not_tax": "不是稅務收據",
   "offline": "離線",
   "ok": "確定",
   "online": "線上",
@@ -72,8 +72,8 @@
   "reprint": "重印收據",
   "reset_done": "PIN 已重設。",
   "reset_pin": "重設 PIN",
-  "sales": "今日銷售",
-  "sample_country": "範例國家",
+  "sales": "今日銷售額",
+  "sample_country": "範例國家/地區",
   "sandbox": "沙盒",
   "scan_added": "已掃描",
   "scanning": "正在掃描",
@@ -109,6 +109,6 @@
   "waiting": "等待服務商",
   "wiped": "擁有者已清除這台裝置。裝置上已無法讀取任何內容。",
   "wrong_pin": "PIN 碼錯誤。請再試一次。",
-  "your_pin": "你的 PIN"
+  "your_pin": "您的 PIN"
  }
 }

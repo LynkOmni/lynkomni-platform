@@ -415,7 +415,7 @@
   "su_replace_bid": "Ganti penawaran saya",
   "su_role_bidder": "Penawar",
   "su_role_supplier_admin": "Admin pemasok",
-  "su_role_viewer": "Hanya melihat",
+  "su_role_viewer": "Hanya lihat",
   "su_rows_read": "Baris terbaca: {n}. Tekan Periksa dan kirim.",
   "su_sample_on": "Pemasok contoh ditampilkan sampai perusahaan yang Anda pasok mengundang Anda.",
   "su_sc_deliveries": "Berdasarkan {n} pengiriman.",

@@ -8,7 +8,7 @@
  "texts": {
   "role_orders": "الطلبات",
   "role_senior": "مشرف",
-  "role_warehouse": "المستودع",
+  "role_warehouse": "مستودع",
   "sy_accept": "قبول",
   "sy_add": "إضافة",
   "sy_again": "أرسل مرة أخرى",
@@ -44,7 +44,7 @@
   "sy_item": "الأدوية",
   "sy_kept": "مُحتجز: {n}",
   "sy_lake": "مستشفى البحيرة",
-  "sy_last_day": "آخر يوم",
+  "sy_last_day": "اليوم الأخير",
   "sy_late": "متأخرة",
   "sy_left": "المتبقي: {n}",
   "sy_less_note": "إذا أرسلت أقل فاكتب السبب. العميل يراه.",

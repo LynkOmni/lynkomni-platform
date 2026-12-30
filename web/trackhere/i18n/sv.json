@@ -11,7 +11,6 @@
   "kt_go": "Visa",
   "kt_how": "Håll koden framför läsaren eller skriv numret under den.",
   "kt_how_type": "Skriv numret under koden.",
-  "kth_none": "Vi hittar inte det här numret.",
   "kt_none_how": "Kontrollera det och skriv igen, eller fråga personalen.",
   "kt_offline": "Den här sökningen behöver internet.",
   "kt_offline_how": "Försök igen om en stund, eller fråga personalen.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Skanna den med telefonens kamera.",
   "kt_private": "Här syns bara stegen, aldrig ett namn eller en adress.",
   "kt_sub": "Beställning, leverans eller biljett",
+  "kth_none": "Vi hittar inte det här numret.",
   "kth_title": "Följ en beställning"
  }
 }

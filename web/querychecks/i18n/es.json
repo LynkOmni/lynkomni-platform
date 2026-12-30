@@ -363,7 +363,7 @@
   "qc_robots_slow_f": "Reduzca la espera",
   "qc_robots_slow_s": "El archivo robots hace esperar mucho a los robots de búsqueda",
   "qc_role_unknown_f": "Use una que exista",
-  "qc_role_unknown_s": "Una parte tiene una función que no existe",
+  "qc_role_unknown_s": "Una parte tiene un rol que no existe",
   "qc_safe_only_f": "Hay que activarlo",
   "qc_safe_only_s": "A los navegadores no se les dice que sigan en la dirección segura",
   "qc_same_mark_twice_f": "Dé a cada una la suya",

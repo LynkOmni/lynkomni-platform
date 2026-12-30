@@ -102,7 +102,7 @@
   "pp_w_long": "Pesan ini terlalu panjang.",
   "pp_w_many": "Anda dapat menulis ke 20 orang baru sehari. Coba lagi besok.",
   "pp_w_now": "Ini belum berhasil sekarang.",
-  "pp_w_offline": "Ini perlu internet.",
+  "pp_w_offline": "Ini memerlukan internet.",
   "pp_w_person": "Tidak ada yang memakai nama pengguna ini.",
   "pp_w_wait": "{name} harus setuju dulu.",
   "pp_waiting": "Menunggu persetujuan {name}",

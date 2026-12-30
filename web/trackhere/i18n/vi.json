@@ -11,7 +11,6 @@
   "kt_go": "Hiển thị",
   "kt_how": "Đưa mã trước đầu đọc, hoặc nhập số bên dưới mã.",
   "kt_how_type": "Nhập số bên dưới mã.",
-  "kth_none": "Chúng tôi không tìm thấy số này.",
   "kt_none_how": "Hãy kiểm tra và nhập lại, hoặc hỏi nhân viên.",
   "kt_offline": "Tìm kiếm này cần internet.",
   "kt_offline_how": "Thử lại sau giây lát, hoặc hỏi nhân viên.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Quét bằng máy ảnh điện thoại của bạn.",
   "kt_private": "Ở đây chỉ hiện các bước, không bao giờ hiện tên hay địa chỉ.",
   "kt_sub": "Đơn hàng, giao hàng hoặc phiếu",
+  "kth_none": "Chúng tôi không tìm thấy số này.",
   "kth_title": "Theo dõi đơn hàng"
  }
 }

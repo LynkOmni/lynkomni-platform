@@ -102,7 +102,7 @@
   "pp_w_long": "Ta wiadomość jest za długa.",
   "pp_w_many": "Możesz pisać do 20 nowych osób dziennie. Spróbuj jutro.",
   "pp_w_now": "Teraz się nie udało.",
-  "pp_w_offline": "Do tego potrzebny jest internet.",
+  "pp_w_offline": "To wymaga internetu.",
   "pp_w_person": "Nikt nie ma takiej nazwy użytkownika.",
   "pp_w_wait": "{name} musi najpierw się zgodzić.",
   "pp_waiting": "Czekamy na zgodę: {name}",

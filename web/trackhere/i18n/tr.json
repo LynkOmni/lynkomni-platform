@@ -11,7 +11,6 @@
   "kt_go": "Göster",
   "kt_how": "Kodu okuyucuya tutun veya altındaki numarayı yazın.",
   "kt_how_type": "Kodun altındaki numarayı yazın.",
-  "kth_none": "Bu numarayı bulamıyoruz.",
   "kt_none_how": "Kontrol edip yeniden yazın veya bir çalışana sorun.",
   "kt_offline": "Bu arama internet gerektirir.",
   "kt_offline_how": "Biraz sonra yeniden deneyin veya bir çalışana sorun.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Telefonunuzun kamerasıyla tarayın.",
   "kt_private": "Burada yalnızca adımlar görünür, asla ad veya adres görünmez.",
   "kt_sub": "Sipariş, teslimat veya bilet",
+  "kth_none": "Bu numarayı bulamıyoruz.",
   "kth_title": "Sipariş takip et"
  }
 }

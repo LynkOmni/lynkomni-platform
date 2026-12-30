@@ -76,6 +76,7 @@
   "nm_rewards": "ታማኝነት",
   "nm_rian": "የAI አእምሮ",
   "nm_safety": "ደህንነትና ሪፖርት",
+  "nm_saver": "ለብዙ ዕቅዶች ቅናሽ",
   "nm_say": "እንዲህ ይበሉት፦ {spoken}",
   "nm_school": "የትምህርት ቤት አስተዳደር",
   "nm_sdk": "የሶፍትዌር መሣሪያዎች",
@@ -91,7 +92,6 @@
   "nm_vcard": "ምናባዊ ካርዶች",
   "nm_vote": "ድምጽ መስጠት",
   "nm_welcome_start": "ከዚህ ይጀምሩ",
-  "nm_welcome_title": "እንኳን ወደ {name} በደህና መጡ",
-  "nm_saver": "ለብዙ ዕቅዶች ቅናሽ"
+  "nm_welcome_title": "እንኳን ወደ {name} በደህና መጡ"
  }
 }

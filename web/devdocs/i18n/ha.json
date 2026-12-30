@@ -177,7 +177,7 @@
   "dc_x_bad_key": "Ba a san maɓallin ba. Sake kwafa dukan maɓallin.",
   "dc_x_body_too_big": "Abun da ke ciki ya yi girma ko ya yi zurfi da yawa. Aika kaɗan a buƙata ɗaya.",
   "dc_x_cap_reached": "An kai iyakar watanka. Ƙara ta ko jira wata mai zuwa.",
-  "dc_x_coming_soon": "Zai zo ƙasarka nan ba da jimawa ba.",
+  "dc_x_coming_soon": "Yana zuwa ƙasarku nan ba da daɗewa ba.",
   "dc_x_day_used_up": "Kiran yau ya ƙare. Za a sake farawa da tsakar dare UTC.",
   "dc_x_key_ended": "Maɓallin ya ƙare. Yi sabo.",
   "dc_x_key_stopped": "An dakatar da maɓallin. Yi sabo.",
@@ -207,6 +207,6 @@
   "dc_x_wrong_fields": "Wasu filaye babu su, ba daidai ba ne ko ba a san su a nan ba. Duba jerin filayen wannan izini.",
   "dc_x_wrong_method": "A wannan adireshin, GET yana karantawa, POST yana ƙirƙira, PATCH kuma yana canza bayani.",
   "dc_x_wrong_network": "Ba a yarda da maɓallin daga wannan hanyar sadarwa ba. Ƙara adireshin a maɓallin.",
-  "dc_yes": "E"
+  "dc_yes": "Ee"
  }
 }

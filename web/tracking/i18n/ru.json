@@ -318,7 +318,7 @@
   "trk_waiting": "Ожидает",
   "trk_waiting_parts": "Ждём запчасти",
   "trk_waiting_period": "Период ожидания",
-  "trk_waiting_provider": "Ждём поставщика",
+  "trk_waiting_provider": "Ждём провайдера",
   "trk_why_clash": "Два исхода противоречат друг другу",
   "trk_why_stuck": "Застряло",
   "trk_why_waiting_on_customer": "Ждёт клиента"

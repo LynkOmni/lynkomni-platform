@@ -83,7 +83,7 @@
   "lb_err_own_issue": "Niemand keurt zijn eigen brief goed.",
   "lb_err_own_post": "Niemand keurt zijn eigen bericht goed.",
   "lb_err_reason": "Voeg een reden toe.",
-  "lb_err_role": "Uw rol mag dit niet.",
+  "lb_err_role": "Uw rol kan dit niet.",
   "lb_err_same_person": "Hiervoor is een andere persoon nodig.",
   "lb_err_slug": "Dit adres is bezet of niet toegestaan.",
   "lb_err_state": "Deze stap past niet bij de stand van het bericht.",

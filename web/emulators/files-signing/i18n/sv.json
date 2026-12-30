@@ -31,7 +31,7 @@
   "fs_pad_label": "Underskriftsruta",
   "fs_page": "Sida {n} av {total}",
   "fs_read_all": "Jag har läst varje sida",
-  "fs_reason": "Anledning",
+  "fs_reason": "Orsak",
   "fs_reason_declined": "Jag håller inte med",
   "fs_reason_not_me": "Det här är inte för mig",
   "fs_reason_wrong_document": "Fel dokument",

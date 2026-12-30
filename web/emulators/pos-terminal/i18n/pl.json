@@ -38,7 +38,7 @@
   "menu": "Menu",
   "method_card": "Karta",
   "method_cash": "Gotówka",
-  "method_mobile_money": "Pieniądze mobilne",
+  "method_mobile_money": "Pieniądz mobilny",
   "mgr_needed": "To anulowanie przekracza Twój limit. Kierownik zatwierdza je własnym PIN-em.",
   "mgr_pin": "PIN kierownika",
   "new_pin": "Nowy PIN",
@@ -106,7 +106,7 @@
   "voided": "Anulowano",
   "wait_card": "Odczyt karty. Nie wyjmuj jej.",
   "wait_momo": "Klient zatwierdza na swoim telefonie.",
-  "waiting": "Czekamy na dostawcę",
+  "waiting": "Czeka na dostawcę",
   "wiped": "Właściciel wyczyścił to urządzenie. Nie da się już nic z niego odczytać.",
   "wrong_pin": "Błędny PIN. Spróbuj ponownie.",
   "your_pin": "Twój PIN"

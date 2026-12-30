@@ -83,7 +83,7 @@
   "lb_err_own_issue": "Nikt nie zatwierdza własnego listu.",
   "lb_err_own_post": "Nikt nie zatwierdza własnego wpisu.",
   "lb_err_reason": "Dodaj powód.",
-  "lb_err_role": "Twoja rola na to nie pozwala.",
+  "lb_err_role": "Twoja rola tego nie może.",
   "lb_err_same_person": "Do tego potrzebna jest inna osoba.",
   "lb_err_slug": "Ten adres jest zajęty lub niedozwolony.",
   "lb_err_state": "Ten krok nie pasuje do stanu wpisu.",

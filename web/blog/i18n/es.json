@@ -83,7 +83,7 @@
   "lb_err_own_issue": "Nadie aprueba su propia carta.",
   "lb_err_own_post": "Nadie aprueba su propia publicación.",
   "lb_err_reason": "Añada un motivo.",
-  "lb_err_role": "Su función no permite hacer esto.",
+  "lb_err_role": "Su rol no permite hacer esto.",
   "lb_err_same_person": "Esto necesita otra persona.",
   "lb_err_slug": "Esta dirección está ocupada o no se permite.",
   "lb_err_state": "Este paso no encaja con el estado de la publicación.",

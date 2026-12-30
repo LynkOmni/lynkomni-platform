@@ -76,6 +76,7 @@
   "nm_rewards": "Lojalność",
   "nm_rian": "Mózg AI",
   "nm_safety": "Bezpieczeństwo i zgłoszenia",
+  "nm_saver": "Rabat za kilka planów",
   "nm_say": "Wymowa: {spoken}",
   "nm_school": "Zarządzanie szkołą",
   "nm_sdk": "Zestawy programistyczne",
@@ -91,7 +92,6 @@
   "nm_vcard": "Karty wirtualne",
   "nm_vote": "Głosowanie",
   "nm_welcome_start": "Zacznij tutaj",
-  "nm_welcome_title": "Witamy w {name}",
-  "nm_saver": "Rabat za kilka planów"
+  "nm_welcome_title": "Witamy w {name}"
  }
 }

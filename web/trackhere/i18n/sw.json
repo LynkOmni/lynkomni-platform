@@ -11,7 +11,6 @@
   "kt_go": "Onyesha",
   "kt_how": "Weka msimbo mbele ya kisomaji, au andika namba iliyo chini yake.",
   "kt_how_type": "Andika namba iliyo chini ya msimbo.",
-  "kth_none": "Hatuipati namba hii.",
   "kt_none_how": "Ikague na uiandike tena, au muulize mfanyakazi.",
   "kt_offline": "Utafutaji huu unahitaji intaneti.",
   "kt_offline_how": "Jaribu tena baada ya muda mfupi, au muulize mfanyakazi.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Uskani kwa kamera ya simu yako.",
   "kt_private": "Hapa huonekana hatua tu, kamwe si jina wala anwani.",
   "kt_sub": "Oda, usafirishaji au tiketi",
+  "kth_none": "Hatuipati namba hii.",
   "kth_title": "Fuatilia oda"
  }
 }

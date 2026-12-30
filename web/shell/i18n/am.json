@@ -10,7 +10,7 @@
   "action_add": "የመጀመሪያውን ያክሉ",
   "action_continue": "ቀጥል",
   "action_home": "ወደ መነሻ ሂድ",
-  "action_retry": "እንደገና ሞክር",
+  "action_retry": "እንደገና ይሞክሩ",
   "action_search": "ፈልግ",
   "action_status": "ሁኔታውን ይመልከቱ",
   "action_sync": "አሁን አመሳስል",
@@ -559,7 +559,7 @@
   "ln_finish": "ጨርስ",
   "ln_intro": "አጭር ትምህርት። የዚህን ገጽ እያንዳንዱን ክፍል በተራ ያሳያል፤ ምንም አይጫንም።",
   "ln_next": "ቀጣይ",
-  "ln_no": "የለም",
+  "ln_no": "አይ",
   "ln_of": "ደረጃ {n} ከ{total}",
   "ln_press": "ይህን ይጫኑታል።",
   "ln_q_name": "{name} ምንድን ነው?",
@@ -614,7 +614,7 @@
   "ntf_act_open": "ክፈት",
   "ntf_act_snooze": "በኋላ አስታውሰኝ",
   "ntf_act_this_was_not_me": "ይህ እኔ አልነበርኩም",
-  "ntf_al_please_check": "እባክዎ ይፈትሹ",
+  "ntf_al_please_check": "እባክዎ ያረጋግጡ",
   "ntf_al_sos": "የድንገተኛ ጥሪ",
   "ntf_all": "ሁሉም",
   "ntf_area_account": "መለያ",
@@ -1290,7 +1290,7 @@
   "ppl_sv_need_title": "ስንት ሰዎች ያስፈልጉኛል?",
   "ppl_sv_new": "አዲስ ዳሰሳ",
   "ppl_sv_next": "ቀጣይ",
-  "ppl_sv_no": "የለም",
+  "ppl_sv_no": "አይ",
   "ppl_sv_no_account": "መተግበሪያም መለያም አያስፈልግም።",
   "ppl_sv_not_asked": "ዳግመኛ አይጠየቁም",
   "ppl_sv_note_shorter": "እባክዎ ያሳጥሩት።",
@@ -1596,6 +1596,6 @@
   "your_handle_business": "የንግድዎ መለያ ስም",
   "your_handle_partner": "የአጋርነት መለያ ስምዎ",
   "your_handle_shop": "የሱቅዎ መለያ ስም",
-  "your_handle_user": "የእርስዎ የተጠቃሚ ስም"
+  "your_handle_user": "የተጠቃሚ ስምዎ"
  }
 }

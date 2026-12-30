@@ -11,7 +11,6 @@
   "kt_go": "Mostrar",
   "kt_how": "Acerque el código al lector o escriba el número que hay debajo.",
   "kt_how_type": "Escriba el número que hay debajo del código.",
-  "kth_none": "No encontramos este número.",
   "kt_none_how": "Compruébelo y escríbalo de nuevo, o pregunte al personal.",
   "kt_offline": "Esta búsqueda necesita internet.",
   "kt_offline_how": "Inténtelo de nuevo en un momento o pregunte al personal.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Escanéelo con la cámara de su teléfono.",
   "kt_private": "Aquí solo se ven los pasos, nunca un nombre ni una dirección.",
   "kt_sub": "Pedido, entrega o turno",
+  "kth_none": "No encontramos este número.",
   "kth_title": "Seguir un pedido"
  }
 }

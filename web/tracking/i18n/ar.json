@@ -40,7 +40,7 @@
   "tl_place": "غيّر مكان التوصيل",
   "tl_place_empty": "لم تكتب أي مكان بعد.",
   "tl_place_hint": "البوابة الزرقاء، شارع السوق",
-  "tl_problem": "أبلغ عن مشكلة",
+  "tl_problem": "الإبلاغ عن مشكلة",
   "tl_r_damaged": "إنه تالف",
   "tl_r_late": "تأخر الطلب",
   "tl_r_missing": "هناك شيء ناقص",
@@ -318,7 +318,7 @@
   "trk_waiting": "ينتظر",
   "trk_waiting_parts": "بانتظار القطع",
   "trk_waiting_period": "فترة انتظار",
-  "trk_waiting_provider": "بانتظار المزوّد",
+  "trk_waiting_provider": "في انتظار المزوّد",
   "trk_why_clash": "نهايتان متعارضتان",
   "trk_why_stuck": "متوقف",
   "trk_why_waiting_on_customer": "بانتظار العميل"

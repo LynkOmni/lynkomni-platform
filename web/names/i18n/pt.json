@@ -76,6 +76,7 @@
   "nm_rewards": "Fidelidade",
   "nm_rian": "Cérebro de IA",
   "nm_safety": "Segurança e denúncias",
+  "nm_saver": "Desconto para vários planos",
   "nm_say": "Pronuncia-se: {spoken}",
   "nm_school": "Gestão escolar",
   "nm_sdk": "Kits de software",
@@ -91,7 +92,6 @@
   "nm_vcard": "Cartões virtuais",
   "nm_vote": "Votação",
   "nm_welcome_start": "Comece aqui",
-  "nm_welcome_title": "Boas-vindas ao {name}",
-  "nm_saver": "Desconto para vários planos"
+  "nm_welcome_title": "Boas-vindas ao {name}"
  }
 }

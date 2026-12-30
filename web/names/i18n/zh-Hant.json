@@ -76,6 +76,7 @@
   "nm_rewards": "會員點數",
   "nm_rian": "AI 大腦",
   "nm_safety": "安全與檢舉",
+  "nm_saver": "多方案折扣",
   "nm_say": "讀法：{spoken}",
   "nm_school": "學校管理",
   "nm_sdk": "軟體開發套件",
@@ -91,7 +92,6 @@
   "nm_vcard": "虛擬卡",
   "nm_vote": "投票",
   "nm_welcome_start": "從這裡開始",
-  "nm_welcome_title": "歡迎使用 {name}",
-  "nm_saver": "多方案折扣"
+  "nm_welcome_title": "歡迎使用 {name}"
  }
 }

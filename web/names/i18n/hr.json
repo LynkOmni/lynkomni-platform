@@ -76,6 +76,7 @@
   "nm_rewards": "Vjernost",
   "nm_rian": "AI mozak",
   "nm_safety": "Sigurnost i prijave",
+  "nm_saver": "Popust za više planova",
   "nm_say": "Izgovor: {spoken}",
   "nm_school": "Upravljanje školom",
   "nm_sdk": "Programski paketi",
@@ -91,7 +92,6 @@
   "nm_vcard": "Virtualne kartice",
   "nm_vote": "Glasanje",
   "nm_welcome_start": "Počnite ovdje",
-  "nm_welcome_title": "Dobro došli u {name}",
-  "nm_saver": "Popust za više planova"
+  "nm_welcome_title": "Dobro došli u {name}"
  }
 }

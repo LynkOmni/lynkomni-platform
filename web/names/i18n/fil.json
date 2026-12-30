@@ -76,6 +76,7 @@
   "nm_rewards": "Loyalty",
   "nm_rian": "Utak ng AI",
   "nm_safety": "Kaligtasan at pag-uulat",
+  "nm_saver": "Diskuwento sa maraming plano",
   "nm_say": "Bigkasin: {spoken}",
   "nm_school": "Pamamahala ng paaralan",
   "nm_sdk": "Mga software kit",
@@ -91,7 +92,6 @@
   "nm_vcard": "Virtual na card",
   "nm_vote": "Pagboto",
   "nm_welcome_start": "Magsimula rito",
-  "nm_welcome_title": "Maligayang pagdating sa {name}",
-  "nm_saver": "Diskuwento sa maraming plano"
+  "nm_welcome_title": "Maligayang pagdating sa {name}"
  }
 }

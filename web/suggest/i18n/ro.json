@@ -36,7 +36,7 @@
   "cx_on": "Conectat",
   "cx_panel": "Ce altceva funcționează cu asta?",
   "cx_practice": "Exersați pe o copie",
-  "cx_practice_note": "Aceasta este o copie sigură a datelor dvs. Nu se trimite niciun mesaj și nu se mută niciun ban.",
+  "cx_practice_note": "Aceasta este o copie sigură a datelor dumneavoastră. Nu se trimite niciun mesaj și nu se mută niciun ban.",
   "cx_preview": "Previzualizare",
   "cx_preview_note": "Aceasta este o previzualizare a propriilor date. Nimic nu se salvează și nu se taxează.",
   "cx_quiet": "Cel mult {day} sugestie pe zi și {week} pe săptămână.",
@@ -51,7 +51,7 @@
   "cx_tried": "{service} este acum conectat. Ambele servicii își păstrează toate înregistrările și îl puteți opri oricând.",
   "cx_try": "Încercați",
   "cx_why": "De ce văd asta?",
-  "cx_why_text": "Ați făcut aici {n} lucruri pe care {service} le poate face pentru dvs. Au fost folosite doar numărători ale propriei munci.",
+  "cx_why_text": "Ați făcut aici {n} lucruri pe care {service} le poate face pentru dumneavoastră. Au fost folosite doar numărători ale propriei munci.",
   "cx_yes": "Activat"
  }
 }

@@ -83,7 +83,7 @@
   "hp_a_exchange_money_b1": "您看到的第一个价格就是全部价格。兑换需要网络，绝不会存起来以后再发送。",
   "hp_a_exchange_money_s": "不会。钱由持牌合作伙伴转移，只有该合作伙伴的答复才能完成兑换。",
   "hp_a_exchange_money_t": "兑换时LynkOmni会保管我的钱吗？",
-  "hp_a_exchange_money_w": "在这里换钱安全吗 / 兑换期间我的钱在谁手里 / 换汇安全吗 / 你们会保管我的美元吗",
+  "hp_a_exchange_money_w": "在这里换钱安全吗 / 兑换期间我的钱在谁手里 / 换汇安全吗 / 您会保管我的美元吗",
   "hp_a_fake_email_b1": "如果您设置了暗语，真正的邮件会显示它。如果有什么不对劲，请不要打开链接，并在安全页面上举报。",
   "hp_a_fake_email_s": "LynkOmni 绝不会在消息中索要您的密码、PIN 或验证码。",
   "hp_a_fake_email_t": "这封邮件真的来自 LynkOmni 吗？",
@@ -154,7 +154,7 @@
   "hp_a_money_b1": "付款只有在持牌合作伙伴确认后才算数。如果您已付款却没有收到所购物品，您应获得退款。",
   "hp_a_money_s": "不会。资金由持牌合作伙伴保管和转移，绝不是 LynkOmni。",
   "hp_a_money_t": "LynkOmni 会保管我的钱吗？",
-  "hp_a_money_w": "我的钱安全吗 / 你们把我的钱放在哪里 / 谁保管我的钱",
+  "hp_a_money_w": "我的钱安全吗 / 您把我的钱放在哪里 / 谁保管我的钱",
   "hp_a_move_in_b1": "只要报告显示错误，就不会添加任何内容。您也可以下载自己保存在 LynkOmni 中的所有内容。",
   "hp_a_move_in_s": "可以。发送一个文件，保存之前会有一份报告说明需要修正什么。",
   "hp_a_move_in_t": "我可以把记录从其他系统带过来吗？",
@@ -301,7 +301,7 @@
   "hp_hw_vehicle_tracker": "车辆追踪器",
   "hp_hw_video_recorder": "录像机",
   "hp_hw_weighbridge": "地磅",
-  "hp_no": "没有",
+  "hp_no": "否",
   "hp_none": "没有找到与这些词相关的内容。",
   "hp_none_next": "请换其他词试试，或打开一个问题并选择仍需帮助。",
   "hp_offline": "您处于离线状态。这些是 {day} 保存在此设备上的文章。",
@@ -326,7 +326,7 @@
   "hp_t_support": "支持",
   "hp_thanks": "谢谢。您的回答已计入一次。",
   "hp_why": "哪里不对？",
-  "hp_yes": "有",
+  "hp_yes": "是",
   "title": "帮助页面"
  }
 }

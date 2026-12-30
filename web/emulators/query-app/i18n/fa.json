@@ -18,7 +18,7 @@
   "of_send_line_chat": "{file} در گفتگو با {to}",
   "of_send_line_email": "{file} به {to}",
   "of_send_now": "همین حالا ارسال کن",
-  "of_send_open": "فرستادن",
+  "of_send_open": "ارسال",
   "of_send_queued": "آماده ارسال است. به محض آنلاین شدن شما فرستاده می‌شود.",
   "of_send_sent": "ارسال شد. وقتی سرورهای LynkOmni آن را بگیرند پذیرفته‌شده نشان داده می‌شود.",
   "of_send_to": "ارسال به",

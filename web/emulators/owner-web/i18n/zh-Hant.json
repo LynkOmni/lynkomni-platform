@@ -12,7 +12,7 @@
   "au_escalate": "{hours} 小時內未核准？將轉給下一位。",
   "au_limit": "每天最多 {n} 次",
   "au_owner": "負責人：{name}",
-  "au_paused": "已暫停：{name} 今天執行次數遠超平常。在你重新開啟之前它會保持關閉。",
+  "au_paused": "已暫停：{name} 今天執行次數遠超平常。在您重新開啟之前它會保持關閉。",
   "au_resume": "重新開啟",
   "au_role_manager": "經理",
   "au_role_owner": "擁有者",

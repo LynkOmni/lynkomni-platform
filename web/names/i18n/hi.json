@@ -76,6 +76,7 @@
   "nm_rewards": "लॉयल्टी",
   "nm_rian": "AI दिमाग",
   "nm_safety": "सुरक्षा और शिकायत",
+  "nm_saver": "कई प्लान पर छूट",
   "nm_say": "ऐसे बोलें: {spoken}",
   "nm_school": "स्कूल प्रबंधन",
   "nm_sdk": "सॉफ़्टवेयर किट",
@@ -91,7 +92,6 @@
   "nm_vcard": "वर्चुअल कार्ड",
   "nm_vote": "मतदान",
   "nm_welcome_start": "यहाँ से शुरू करें",
-  "nm_welcome_title": "{name} में आपका स्वागत है",
-  "nm_saver": "कई प्लान पर छूट"
+  "nm_welcome_title": "{name} में आपका स्वागत है"
  }
 }

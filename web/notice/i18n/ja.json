@@ -164,7 +164,7 @@
   "nx_t_silent_device": "{device} に通知が届いていません。",
   "nx_unlock_first": "この操作にはロック解除が必要です",
   "nx_v_bar": "電話、上部バー",
-  "nx_v_basic": "シンプルな電話",
+  "nx_v_basic": "通常の携帯電話",
   "nx_v_computer": "パソコン",
   "nx_v_cut": "この機器には長すぎます。大切な言葉を先頭に置いてください。",
   "nx_v_lock": "電話、ロック中",

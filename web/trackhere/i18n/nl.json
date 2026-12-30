@@ -11,7 +11,6 @@
   "kt_go": "Tonen",
   "kt_how": "Houd de code voor de lezer of typ het nummer eronder.",
   "kt_how_type": "Typ het nummer onder de code.",
-  "kth_none": "We vinden dit nummer niet.",
   "kt_none_how": "Kijk het na en typ het opnieuw, of vraag een medewerker.",
   "kt_offline": "Voor deze zoekopdracht is internet nodig.",
   "kt_offline_how": "Probeer het zo nog eens, of vraag een medewerker.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Scan de code met de camera van uw telefoon.",
   "kt_private": "Hier ziet u alleen de stappen, nooit een naam of adres.",
   "kt_sub": "Bestelling, bezorging of ticket",
+  "kth_none": "We vinden dit nummer niet.",
   "kth_title": "Bestelling volgen"
  }
 }

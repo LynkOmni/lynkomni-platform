@@ -7,10 +7,10 @@
  "source_sha256": "d823edefec5035e315f0498903a8a5d0624c7ca63e9ced6195711bf7db34f41a",
  "texts": {
   "ss_apply": "Scanați pentru a aplica",
-  "ss_approve": "Aprobă",
+  "ss_approve": "Aprobați",
   "ss_board": "Avizier",
   "ss_board_help": "Până la 4 odată, cel mai apropiat primul.",
-  "ss_dates": "Scrie o dată reală, cu ultima zi la sau după prima.",
+  "ss_dates": "Scrieți o dată reală, cu ultima zi la sau după prima.",
   "ss_e_end": "Alegeți ultima zi a ofertei.",
   "ss_e_full": "Pe ecrane încap {n} mesaje. Eliminați mai întâi unul.",
   "ss_e_text": "Scurtați textul la {n} caractere.",
@@ -33,9 +33,9 @@
   "ss_offer": "Ofertă",
   "ss_on": "Pornit",
   "ss_on_day": "Pe {date}",
-  "ss_remove": "Elimină",
-  "ss_save": "Salvează",
-  "ss_title": "Noutăți și oferte pe ecranele dumneavoastră",
+  "ss_remove": "Eliminați",
+  "ss_save": "Salvați",
+  "ss_title": "Noutăți și oferte pe ecranele dvs.",
   "ss_until": "Până la {date}",
   "ss_waiting": "Așteaptă aprobarea"
  }

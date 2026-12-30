@@ -11,7 +11,6 @@
   "kt_go": "Yerekane",
   "kt_how": "Ereka kode akuma kayisoma, cyangwa andika nimero iri munsi yayo.",
   "kt_how_type": "Andika nimero iri munsi ya kode.",
-  "kth_none": "Iyi nimero ntitwayibonye.",
   "kt_none_how": "Yigenzure wongere uyandike, cyangwa ubaze umukozi.",
   "kt_offline": "Uku gushakisha gukenera interineti.",
   "kt_offline_how": "Ongera ugerageze mu kanya, cyangwa ubaze umukozi.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Yisikanishe kamera ya telefone yawe.",
   "kt_private": "Hano hagaragara intambwe gusa, nta zina cyangwa aderesi.",
   "kt_sub": "Ibyatumijwe, ibyoherejwe cyangwa itike",
+  "kth_none": "Iyi nimero ntitwayibonye.",
   "kth_title": "Kurikirana ibyo watumije"
  }
 }

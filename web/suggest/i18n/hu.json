@@ -9,7 +9,7 @@
   "cx_adv_not_yet": "Még nincs szüksége erre: {service}. Csak akkor javasoljuk, ha valóban segítene.",
   "cx_adv_on": "A(z) {service} már kapcsolódik.",
   "cx_adv_yes": "Érdemes kipróbálni: a(z) {service} eddig {n} lépést spórolt volna meg.",
-  "cx_ask": "Kérdezze a LynkAssist-et",
+  "cx_ask": "Kérdezze a LynkAssistot",
   "cx_by_service": "Javaslatok szolgáltatásonként",
   "cx_c_never": "soha többé",
   "cx_c_not_now": "most nem",

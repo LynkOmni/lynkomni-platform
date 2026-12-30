@@ -56,7 +56,7 @@
   "nm_mesh": "离线中继",
   "nm_mobile": "手机",
   "nm_motion": "日常追踪",
-  "nm_mpay": "支付",
+  "nm_mpay": "付款",
   "nm_now_called": "{old} 现已更名为 {name}。",
   "nm_part_of": "{name}的一部分",
   "nm_pc": "电脑",
@@ -76,6 +76,7 @@
   "nm_rewards": "会员积分",
   "nm_rian": "AI 大脑",
   "nm_safety": "安全与举报",
+  "nm_saver": "多套餐折扣",
   "nm_say": "读法：{spoken}",
   "nm_school": "学校管理",
   "nm_sdk": "软件工具包",
@@ -91,7 +92,6 @@
   "nm_vcard": "虚拟卡",
   "nm_vote": "投票",
   "nm_welcome_start": "从这里开始",
-  "nm_welcome_title": "欢迎使用 {name}",
-  "nm_saver": "多套餐折扣"
+  "nm_welcome_title": "欢迎使用 {name}"
  }
 }

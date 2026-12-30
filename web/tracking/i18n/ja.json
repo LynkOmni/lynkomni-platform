@@ -318,7 +318,7 @@
   "trk_waiting": "待機中",
   "trk_waiting_parts": "部品待ち",
   "trk_waiting_period": "待機期間",
-  "trk_waiting_provider": "事業者の対応待ち",
+  "trk_waiting_provider": "決済事業者の確認待ち",
   "trk_why_clash": "2つの終わり方が食い違っています",
   "trk_why_stuck": "止まっています",
   "trk_why_waiting_on_customer": "お客様待ち"

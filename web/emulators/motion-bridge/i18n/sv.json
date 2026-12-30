@@ -72,7 +72,7 @@
   "brg_port_hint": "Hamnens namn",
   "brg_radius": "Cirkel runt ankaret, i meter",
   "brg_range": "Cirkeln måste vara {a} till {b} meter.",
-  "brg_reason": "Anledning",
+  "brg_reason": "Orsak",
   "brg_reason_hint": "Vad du har kontrollerat och varför du åker",
   "brg_rule": "Detta är bara ett hjälpmedel. Det ersätter inte radio, sjökort eller nödsändare.",
   "brg_sailed": "Seglad sträcka: {n} sjömil",

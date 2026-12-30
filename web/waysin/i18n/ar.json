@@ -7,7 +7,7 @@
  "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
  "texts": {
   "wy_activity_title": "نشاط الأمان",
-  "wy_add_contact": "إضافة شخص",
+  "wy_add_contact": "أضف شخصا",
   "wy_add_key": "إضافة مفتاح أمان",
   "wy_add_passkey": "إضافة مفتاح مرور",
   "wy_age_blocked": "لا يمكننا إنشاء حساب على هذا الجهاز.",
@@ -352,7 +352,7 @@
   "wy_step_phone": "رقم هاتفك",
   "wy_step_phone_code": "الرمز المرسل إلى هاتفك",
   "wy_step_recovery": "رمز الاسترداد والرموز الاحتياطية",
-  "wy_step_username": "اسم المستخدم",
+  "wy_step_username": "اسم المستخدم الخاص بك",
   "wy_stopped": "تم الإيقاف. لفترة سنطلب تحققًا إضافيًا عند كل تسجيل دخول.",
   "wy_strongest_note": "مفاتيح المرور ومفاتيح الأمان فقط. لا رموز عبر البريد أو الرسائل. تنتظر التغييرات 7 أيام.",
   "wy_strongest_title": "أقوى حماية",

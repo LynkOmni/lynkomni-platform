@@ -76,6 +76,7 @@
   "nm_rewards": "Fedeltà",
   "nm_rian": "Cervello IA",
   "nm_safety": "Sicurezza e segnalazioni",
+  "nm_saver": "Sconto per più piani",
   "nm_say": "Si pronuncia: {spoken}",
   "nm_school": "Gestione scolastica",
   "nm_sdk": "Kit software",
@@ -91,7 +92,6 @@
   "nm_vcard": "Carte virtuali",
   "nm_vote": "Votazioni",
   "nm_welcome_start": "Inizia da qui",
-  "nm_welcome_title": "Benvenuto in {name}",
-  "nm_saver": "Sconto per più piani"
+  "nm_welcome_title": "Benvenuto in {name}"
  }
 }

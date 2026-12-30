@@ -76,6 +76,7 @@
   "nm_rewards": "적립",
   "nm_rian": "AI 두뇌",
   "nm_safety": "안전 및 신고",
+  "nm_saver": "여러 요금제 할인",
   "nm_say": "읽는 법: {spoken}",
   "nm_school": "학교 관리",
   "nm_sdk": "소프트웨어 키트",
@@ -91,7 +92,6 @@
   "nm_vcard": "가상 카드",
   "nm_vote": "투표",
   "nm_welcome_start": "여기서 시작",
-  "nm_welcome_title": "{name}에 오신 것을 환영합니다",
-  "nm_saver": "여러 요금제 할인"
+  "nm_welcome_title": "{name}에 오신 것을 환영합니다"
  }
 }

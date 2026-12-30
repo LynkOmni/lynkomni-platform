@@ -76,6 +76,7 @@
   "nm_rewards": "وفاداري",
   "nm_rian": "AI دماغ",
   "nm_safety": "حفاظت ۽ رپورٽ",
+  "nm_saver": "ڪيترن پلانن تي رعايت",
   "nm_say": "ائين چئو: {spoken}",
   "nm_school": "اسڪول جو انتظام",
   "nm_sdk": "سافٽ ويئر ڪٽون",
@@ -91,7 +92,6 @@
   "nm_vcard": "ورچوئل ڪارڊ",
   "nm_vote": "ووٽنگ",
   "nm_welcome_start": "هتان شروع ڪريو",
-  "nm_welcome_title": "{name} ۾ ڀليڪار",
-  "nm_saver": "ڪيترن پلانن تي رعايت"
+  "nm_welcome_title": "{name} ۾ ڀليڪار"
  }
 }

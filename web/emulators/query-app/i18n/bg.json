@@ -18,7 +18,7 @@
   "of_send_line_chat": "{file} в чата с {to}",
   "of_send_line_email": "{file} до {to}",
   "of_send_now": "Изпращане сега",
-  "of_send_open": "Изпрати",
+  "of_send_open": "Изпращане",
   "of_send_queued": "Запазено за изпращане. Тръгва веднага щом сте онлайн.",
   "of_send_sent": "Изпратено. Показва се като прието, когато сървърите на LynkOmni го получат.",
   "of_send_to": "Изпращане до",

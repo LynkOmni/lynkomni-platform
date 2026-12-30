@@ -76,6 +76,7 @@
   "nm_rewards": "Ìdúróṣinṣin",
   "nm_rian": "Ọpọlọ AI",
   "nm_safety": "Ààbò àti ìròyìn",
+  "nm_saver": "Ẹ̀dínwó fún ètò púpọ̀",
   "nm_say": "Bí a ṣe ń pè é: {spoken}",
   "nm_school": "Ìṣàkóso ilé-ìwé",
   "nm_sdk": "Irinṣẹ́ ètò",
@@ -91,7 +92,6 @@
   "nm_vcard": "Káàdì orí ayélujára",
   "nm_vote": "Ìdìbò",
   "nm_welcome_start": "Bẹ̀rẹ̀ níbí",
-  "nm_welcome_title": "Ẹ káàbọ̀ sí {name}",
-  "nm_saver": "Ẹ̀dínwó fún ètò púpọ̀"
+  "nm_welcome_title": "Ẹ káàbọ̀ sí {name}"
  }
 }

@@ -11,7 +11,6 @@
   "kt_go": "Faʻaali",
   "kt_how": "Tuʻu le code i luma o le faitau, pe tusi le numera o loʻo i lalo.",
   "kt_how_type": "Tusi le numera o loʻo i lalo o le code.",
-  "kth_none": "Matou te lē maua lenei numera.",
   "kt_none_how": "Siaki ma toe tusi, pe fesili i se tagata faigaluega.",
   "kt_offline": "E manaʻomia le initaneti mo lenei sailiga.",
   "kt_offline_how": "Toe taumafai mulimuli ane, pe fesili i se tagata faigaluega.",
@@ -19,6 +18,7 @@
   "kt_phone_how": "Sikeni i le mea pueata o lau telefoni.",
   "kt_private": "E naʻo laasaga e vaʻaia iinei, e leai se igoa poʻo se tuatusi.",
   "kt_sub": "Oka, feʻaveaʻi poʻo le pepa",
+  "kth_none": "Matou te lē maua lenei numera.",
   "kth_title": "Siaki se oka"
  }
 }

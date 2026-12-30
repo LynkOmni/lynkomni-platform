@@ -69,7 +69,7 @@
   "sb_next": "再加一個方案，最多省 {pct}。",
   "sb_none": "沒有付費方案符合這個金額。免費方案不收費。",
   "sb_normal": "原價",
-  "sb_not_now": "以後再說",
+  "sb_not_now": "稍後再說",
   "sb_not_savings": "這是方案折扣，不是儲蓄帳戶。",
   "sb_now": "您現在為工具付多少？",
   "sb_now_less": "這個組合少 {amount}。",

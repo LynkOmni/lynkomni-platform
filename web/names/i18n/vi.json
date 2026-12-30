@@ -76,6 +76,7 @@
   "nm_rewards": "Khách hàng thân thiết",
   "nm_rian": "Bộ não AI",
   "nm_safety": "An toàn và báo cáo",
+  "nm_saver": "Giảm giá khi dùng nhiều gói",
   "nm_say": "Cách đọc: {spoken}",
   "nm_school": "Quản lý trường học",
   "nm_sdk": "Bộ công cụ phần mềm",
@@ -91,7 +92,6 @@
   "nm_vcard": "Thẻ ảo",
   "nm_vote": "Bỏ phiếu",
   "nm_welcome_start": "Bắt đầu tại đây",
-  "nm_welcome_title": "Chào mừng bạn đến với {name}",
-  "nm_saver": "Giảm giá khi dùng nhiều gói"
+  "nm_welcome_title": "Chào mừng bạn đến với {name}"
  }
 }
