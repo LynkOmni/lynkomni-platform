@@ -4612,6 +4612,13 @@
      "where": "ts/src/gateguardlive.ts, ts/src/gateguard.ts"
     },
     {
+     "id": "gate_reports",
+     "leader": "An owner searches every passage, reads money by day, lane and way of paying, how full the site was and how long cars stayed, gets reports by themselves and tells all residents something",
+     "lynkomni": "All of it on one screen and as print, PDF, Word, Excel and CSV from the same figures; every search is written down with who did it, a visitor is no longer named 30 days after the pass ended, and a weekly report never changes once it is made",
+     "built": true,
+     "where": "ts/src/gatereportlive.ts, ts/src/gatereport.ts"
+    },
+    {
      "id": "owner_setup",
      "leader": "An owner sets prices, opening hours, lanes, people, companies in the building, permits and what the desk sells",
      "lynkomni": "All of it on one screen; a new price shows what people would pay before it starts, a car inside keeps the price it saw, the last way out can never be removed, and only a code and the last two signs of a plate are kept",

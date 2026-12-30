@@ -8,7 +8,7 @@ import type { LiveGatePlace } from "./gateplacelive.js";
 import type { GuKind, LiveGateGuard } from "./gateguardlive.js";
 import type { LiveGateAsks } from "./gatehomelive.js";
 import { noticeHtml } from "./errorbox.js";
-import { pictureHtml } from "./placeholder.js";
+import { pictureHtml, uploadHtml } from "./placeholder.js";
 import { printPage } from "./outputs.js";
 import { qrSvg } from "./qr.js";
 
@@ -21,7 +21,7 @@ export interface GgHost {
   /** The person behind an account who can answer on their own phone, if there is one. */ person: (account: string) => string | null; G: () => LiveGate; H: () => LiveGatePlace; U: () => LiveGateGuard; A: () => LiveGateAsks; site: () => string; lanes: () => { in: string; out: string }; /** Somebody went through. */ through: (id: string) => void; redraw: () => void;
 }
 export function gateGuard(h: GgHost) {
-  const { t, esc, num } = h, F: Record<string, string> = {}; let host = "", asked = "", kind: GuKind = "damage", pics: string[] = [], reading = false, truck = "", day = 0, way: "in" | "out" = "in", done = "", why = false, bad: { word: string; how: string; id: string } | null = null;
+  const { t, esc, num } = h, F: Record<string, string> = {}; let host = "", asked = "", kind: GuKind = "damage", pics: string[] = [], reading = "", truck = "", day = 0, way: "in" | "out" = "in", done = "", why = false, bad: { word: string; how: string; id: string } | null = null;
   const wipe = (): void => { for (const k of Object.keys(F)) delete F[k]; host = ""; asked = ""; pics = []; truck = ""; why = false; bad = null; };
   const btn = (a: string, word: string, main = false, net = false): string => `<button type="button" class="${main ? "primary" : "secondary"}" data-act="gg:${a}"${net && !h.online() ? ` disabled data-why="${esc(t("fd_go_online"))}"` : ""}>${esc(t(word))}</button>`, small = (a: string, word: string, about: string): string => `<button type="button" class="secondary" data-act="gg:${a}" aria-label="${esc(`${t(word)}: ${about}`)}">${esc(t(word))}</button>`;
   const press = (a: string, words: string, on: boolean): string => `<button type="button" aria-pressed="${on}" data-act="gg:${a}">${esc(words)}</button>`, group = (word: string, inside: string, order = "most_used"): string => `<p id="gg_l_${word}">${esc(t(word))}</p><div class="mopts" role="group" aria-labelledby="gg_l_${word}" data-order="fixed" data-why="${order}">${inside}</div>`;
@@ -49,7 +49,7 @@ export function gateGuard(h: GgHost) {
     return `${said()}${err()}${field("name", "ga_p_name", "Esi Owusu")}${acc ? `<p>${esc(t("ga_g_visits"))}</p><div class="points"><div class="row"><div><strong><bdi>${esc(acc.name)}</bdi></strong></div>${btn("host:", "ga_st_change")}</div></div>` : `${field("host", "ga_g_visits", t("ga_st_find_eg"))}${found(F["host"] ?? "", true)}`}${field("plate", "ga_h_plate", "LK 317 B")}
       ${why ? reason() : ""}<div class="stack">${btn("ask", "ga_g_ask", !why, true)}${why ? btn("own", "ga_let_in", true) : btn("why", "ga_open_why")}</div><p class="hint">${esc(t("ga_g_ask_how"))}</p>`;
   }
-  const findView = (): string => `${field("find", "ga_st_find", t("ga_st_find_eg"), ' type="search"')}${found(F["find"] ?? "", false)}<p class="hint">${esc(t("ga_g_find_how"))}</p>`;
+  const findView = (): string => `${field("find", "ga_st_find", t("ga_st_find_eg"))}${found(F["find"] ?? "", false)}<p class="hint">${esc(t("ga_g_find_how"))}</p>`;
   const kg = (s: string): number => (/^\d{1,6}$/.test(s.trim()) ? Number(s.trim()) * 1_000 : 0);
   function trucksView(): string {
     const S = h.H().slots.filter((s) => s.site === h.site() && s.until > h.G().now() - 43_200).sort((a, b) => a.from - b.from), E = GATE_RULES.slots;
@@ -66,7 +66,7 @@ export function gateGuard(h: GgHost) {
       ${S.notes.length ? `<h3>${esc(t("ga_g_before"))}</h3><ul class="points" data-order="fixed" data-why="time_size">${S.notes.map((n) => `<li><div><strong>${esc(t(GG_KIND[n.kind]))}</strong><span><bdi>${esc(n.text)}</bdi></span><span class="sub">${esc(`${h.date(n.t)}, ${h.clock(n.t)} · ${h.name(n.by)}`)}${n.pics.length && !S.open ? ` · ${esc(t("ga_g_pics_n", { n: num(n.pics.length) }))}` : ""}</span>${S.open ? thumbs(n.pics) : ""}</div></li>`).join("")}</ul>` : ""}
       ${S.pics.length ? `<h3>${esc(t("ga_g_cars"))}</h3>${S.open ? S.pics.map((p) => `<p class="sub">${esc(`${h.date(p.t)}, ${h.clock(p.t)} · ${h.name(p.by)}`)}</p>${thumbs([p.src])}`).join("") : `<p class="hint">${esc(t("ga_g_pics_n", { n: num(S.pics.length) }))}</p>`}` : ""}`;
   }
-  const pick = (id: string, word: string): string => reading ? `<p role="status">${esc(t("ga_g_reading"))}</p>` : `<div class="cv-pick"><input id="${id}" type="file" accept="image/png,image/jpeg,image/webp" data-file="${id}"><label class="secondary" for="${id}">${esc(t(word))}</label></div>`;
+  const pick = (id: string, word: string): string => reading ? `<p role="status">${esc(t("ga_g_reading"))}</p>${uploadHtml(reading, 100, "queued", t)}` : `<div class="cv-pick"><input id="${id}" type="file" accept="image/png,image/jpeg,image/webp" data-file="${id}"><label class="secondary" for="${id}">${esc(t(word))}</label></div>`;
   /** After somebody went through: a picture of the car, if the guard wants one. */
   const car = (passed: string): string => (passed ? (h.U().pics.some((p) => p.passed === passed) ? `<p role="status">${esc(t("ga_g_car_kept"))}</p>` : `${err()}${pick("ggCar", "ga_g_car")}`) : "");
   const codeView = (): string => `${said()}${err()}<p>${esc(t("ga_g_code_how"))}</p>${field("code", "ga_g_code", t("ga_g_code_hint"), ' maxlength="14" autocapitalize="characters"')}${group("ga_st_way", (["in", "out"] as const).map((w) => press(`way:${w}`, t(w === "in" ? "ga_st_in" : "ga_st_out"), way === w)).join(""))}${field("why", "ga_reason", t("ga_g_code_eg"))}<div class="stack">${btn("glass", "ga_open", true)}</div>`;
@@ -96,12 +96,12 @@ export function gateGuard(h: GgHost) {
   const input = (key: string, value: string): boolean => { if (!key.startsWith("gg_")) return false; F[key.slice(3)] = value; return key === "gg_find" || key === "gg_host"; };
   /** A picture is read by its bytes, made smaller and drawn anew: where and with what it was taken does not come along. */
   function file(what: string, f: File, passed: string): void {
-    const fail = (): void => { reading = false; bad = { word: "ga_g_pic_bad", how: "ga_g_pic_bad_how", id: what }; h.redraw(); }; bad = null; done = ""; if (f.size > GGR.picture_bytes) { fail(); return; } reading = true; h.redraw();
+    const fail = (): void => { reading = ""; bad = { word: "ga_g_pic_bad", how: "ga_g_pic_bad_how", id: what }; h.redraw(); }; bad = null; done = ""; if (f.size > GGR.picture_bytes) { fail(); return; } reading = f.name; h.redraw();
     void f.arrayBuffer().then((buf) => {
       const b = new Uint8Array(buf), is = (l: number[], at = 0): boolean => l.every((x, i) => b[at + i] === x); if (!is([0x89, 0x50, 0x4e, 0x47]) && !is([0xff, 0xd8, 0xff]) && !(is([0x52, 0x49, 0x46, 0x46]) && is([0x57, 0x45, 0x42, 0x50], 8))) { fail(); return; }
-      const r = new FileReader(); r.onload = () => { const img = new Image(); img.onerror = fail; img.onload = () => { const s = Math.min(1, GGR.picture_side / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s)); c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height); const src = c.toDataURL("image/webp", 0.8); reading = false; if (what === "ggCar") ok(h.U().picture(passed, src, h.me())); else if (pics.length < GGR.pictures) pics.push(src); h.redraw(); }; img.src = String(r.result); }; r.onerror = fail; r.readAsDataURL(new Blob([buf], { type: "image/png" }));
+      const r = new FileReader(); r.onload = () => { const img = new Image(); img.onerror = fail; img.onload = () => { const s = Math.min(1, GGR.picture_side / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s)); c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height); const src = c.toDataURL("image/webp", 0.8); reading = ""; if (what === "ggCar") ok(h.U().picture(passed, src, h.me())); else if (pics.length < GGR.pictures) pics.push(src); h.redraw(); }; img.src = String(r.result); }; r.onerror = fail; r.readAsDataURL(new Blob([buf], { type: "image/png" }));
     }).catch(fail);
   }
-  return { act, input, file, pass, car, html: (v: GgView): string => (v === "new" ? newView() : v === "find" ? findView() : v === "trucks" ? trucksView() : v === "note" ? noteView() : codeView()), reset: (): void => { wipe(); done = ""; reading = false; },
+  return { act, input, file, pass, car, html: (v: GgView): string => (v === "new" ? newView() : v === "find" ? findView() : v === "trucks" ? trucksView() : v === "note" ? noteView() : codeView()), reset: (): void => { wipe(); done = ""; reading = ""; },
     /** For the sample answers beside the phone. */ asked: (): string => asked, typed: (x: Record<string, string>, pick_ = ""): void => { Object.assign(F, x); if (pick_) host = pick_; }, get said(): string { return done; } };
 }

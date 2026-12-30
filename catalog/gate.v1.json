@@ -451,6 +451,17 @@
   "book_hours": [1, 2, 4, 8, 12, 24],
   "book_days": 60
  },
+ "reports": {
+  "rule": "Reports are worked from the passages and payments themselves, for a chosen time, and every look is written down with who and when, never what was searched. Who a visitor was is no longer shown some days after the pass ended. How full a site was and how long cars stayed are counts only. A weekly report is made only when an owner or manager switched it on, once for each week that has ended, and a made report never changes.",
+  "days": [1, 7, 30],
+  "days_max": 92,
+  "forget_days": 30,
+  "rows_most": 200,
+  "stay_min": [30, 60, 120, 240, 480],
+  "weeks_kept": 26,
+  "tell_max": 300,
+  "tell_days": [1, 3, 7, 14]
+ },
  "guarding": {
   "rule": "A guard writes in a visitor nobody expected and asks the person they visit on that person's own phone; without a yes only a reason of the guard opens. What happened is written down with who and when and never changed. A picture is made smaller on the phone, which also takes out where it was taken; pictures of cars and of what happened are only for the site's managers and go by themselves after some days. A picture never knows a face.",
   "happened": ["damage", "accident", "found", "other"],

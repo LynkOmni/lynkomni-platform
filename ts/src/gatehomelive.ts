@@ -18,8 +18,13 @@ export class LiveGateAsks {
   asks: HoAsk[] = [];
   /** What each person wrote for their visitors; the guard reads it with the pass. */
   notes: Record<string, string> = {};
+  /** What an owner or manager tells everybody who lives or works at a site; it goes by itself after its days. */
+  told: { id: string; site: string; text: string; t: number; until: number; by: string }[] = [];
   private n = 0;
   constructor(public g: LiveGate) {}
+  tell(site: string, text: string, days: number, by: string): GtRes { const r = this.g.people.find((p) => p.id === by)?.role; if (!r || !(GATE_RULES.roles.manage as readonly string[]).includes(r)) return ghrNo("not_allowed"); if (!text.trim()) return ghrNo("text_missing"); if (!(GATE_RULES.reports.tell_days as readonly number[]).includes(days)) return ghrNo("times"); const id = `ht${++this.n}`, t = this.g.now(); this.told.push({ id, site, text: text.trim().slice(0, GATE_RULES.reports.tell_max), t, until: t + days * GHR_DAY, by }); return { ok: true, id }; }
+  untell(id: string, by: string): GtRes { const r = this.g.people.find((p) => p.id === by)?.role; if (!r || !(GATE_RULES.roles.manage as readonly string[]).includes(r)) return ghrNo("not_allowed"); this.told = this.told.filter((x) => x.id !== id); return { ok: true, id }; }
+  toldNow(site: string): LiveGateAsks["told"] { const t = this.g.now(); this.told = this.told.filter((x) => t < x.until); return this.told.filter((x) => x.site === site).reverse(); }
   /** The guard asks; only people who are at the site as staff may. */
   ask(site: string, name: string, host: string, by: string): GtRes { const r = this.g.people.find((p) => p.id === by)?.role; if (!r || !(GATE_RULES.roles.booth as readonly string[]).includes(r)) return ghrNo("not_allowed"); if (!name.trim()) return ghrNo("name_missing"); if (!this.g.people.some((p) => p.id === host)) return ghrNo("no_person"); const id = `ho${++this.n}`; this.asks.push({ id, site, name: name.trim().slice(0, 60), host, by, t: this.g.now(), state: "waiting", pass: null }); return { ok: true, id }; }
   /** Nobody answered in time: that is never a yes. */

@@ -31,6 +31,9 @@ import { LiveGateSpots } from "../../../ts/src/gatespotslive.js";
 import { LiveGateDesk } from "../../../ts/src/gatedesklive.js";
 import { LiveGatePlace } from "../../../ts/src/gateplacelive.js";
 import { LiveGateSetup } from "../../../ts/src/gatesetlive.js";
+import { gateReports } from "../../../ts/src/gatereport.js";
+import { LiveGateReports } from "../../../ts/src/gatereportlive.js";
+import { LiveGateAsks } from "../../../ts/src/gatehomelive.js";
 import { gateSettings } from "../../../ts/src/gateset.js";
 import { LiveGateWatch, gwWord, type GwAlert } from "../../../ts/src/gatewatchlive.js";
 import { plainDigits } from "../../../ts/src/freetools.js";
@@ -40,7 +43,7 @@ import { SignDesk, SN_PLATE, snGateLines, snHost, type SnSign } from "../../../t
 import { formatMoney } from "../../../ts/src/pos.js";
 
 declare const DATA: Build & { brand: { body: string } };
-const ROOM_TABS = ["now", "spaces", "wrong", "day", "setup"] as const, TAB_WORD = { now: "ga_r_now", spaces: "ga_r_spaces", wrong: "ga_d_wrong", day: "ga_p_today", setup: "ga_st_t" } as const;
+const ROOM_TABS = ["now", "spaces", "wrong", "day", "reports", "setup"] as const, TAB_WORD = { now: "ga_r_now", spaces: "ga_r_spaces", wrong: "ga_d_wrong", day: "ga_p_today", reports: "ga_x_t", setup: "ga_st_t" } as const;
 type View = (typeof ROOM_TABS)[number] | "lane";
 const S: PanelState & { view: View; lane: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "now", lane: "", ticks: 0 };
 /** What the person typed. "ask" is what is being done at a lane (open, shut) or the charge being decided. */
@@ -68,22 +71,34 @@ const PEOPLE = STAFF.staff.map((p) => ({ id: p.person, role: p.role })), H = 360
 let SHIFT = 0;                                                     // the sample's stays and calls began earlier
 const now = (): number => Math.floor(Date.now() / 1000) + SHIFT;
 const me = (): string => GATE.me()?.person ?? "";
-let SET: LiveGateSetup, HOME: LiveGatePlace, SHOP: LiveGateDesk;
+let SET: LiveGateSetup, HOME: LiveGatePlace, SHOP: LiveGateDesk, REP: LiveGateReports, TELL: LiveGateAsks;
 const LINE = (): string[] => SET.told;                             // who is called, in the order the owner set
-let P = new LiveGate(PEOPLE, "sample", now); const setUp = (): void => { SET = new LiveGateSetup(P); HOME = new LiveGatePlace(P); SHOP = new LiveGateDesk(P, HOME); SET.told = ["g1", "m1", "o1"]; }; setUp();
+let P = new LiveGate(PEOPLE, "sample", now); const setUp = (): void => { SET = new LiveGateSetup(P); HOME = new LiveGatePlace(P); SHOP = new LiveGateDesk(P, HOME); REP = new LiveGateReports(P, (ref) => SHOP.sales.find((s) => s.id === ref)?.site ?? null); TELL = new LiveGateAsks(P); SET.told = ["g1", "m1", "o1"]; }; setUp();
 let A = new LiveGateWatch(P, LINE), B = new LiveGateSpots(P), SITE = "", IN = "", OUT = "", BOTH = "", TICKET = "", POWER = new LivePower(now);
 /** The sample barriers answer a moment later; `busy`: the sample lane still has something in it. */
 let SOON: { lane: string; at: number; what: "opened" | "closed" }[] = [], busy = false;
 const PATH = "/gate/control", num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
 const money = (n: number): string => C.money(n), clock = (s: number): string => C.clock(s * 1000);
 function clear(): void { for (const k of ["reason", "note", "ticket", "plate", "ask", "msg", "how", "at", "found"] as const) F[k] = ""; OPEN = null; }
+/** The sample days before today: made-up cars that came, paid and left. */
+function past(): void {
+  for (let d = 9; d >= 1; d--) {
+    const day = REP.dayStart(Math.floor(Date.now() / 1000)) - d * 24 * H, at = (h: number): void => { SHIFT = Math.round(day + h * H - Date.now() / 1000); }, E: [number, "in" | "out", string][] = [];
+    for (let i = 0; i < 4 + (d * 5) % 4; i++) { const a = 7 + i * 1.6 + (d % 3) * 0.4, plate = `LK ${100 + d * 20 + i} ${"ABC"[i % 3]}`; E.push([a, "in", plate], [a + 0.3 + ((i * 7 + d) % 5) * 1.1, "out", plate]); }
+    at(6.5); const drawer = P.openDrawer(SITE, "g1", 0).id!; let sum = 0;
+    for (const [h, dir, plate] of E.sort((x, y) => x[0] - y[0])) { at(h); const l = dir === "in" ? IN : OUT; P.arrive(l, { plate }); const due = P.waitingAt(l); if (due) { P.payHere(l, "cash", "g1", due); sum += due; } const r = P.open(l, "g1", "", null); if (r.id) P.through(r.id, 1); }
+    at(23); P.closeDrawer(drawer, sum, "g1");
+  }
+  SHIFT = 0;
+}
 function seed(): void {
-  P = new LiveGate(PEOPLE, "sample", now); setUp(); A = new LiveGateWatch(P, LINE); B = new LiveGateSpots(P); SOON = []; busy = false; clear(); F.done = ""; F.urgent = false; SHIFT = 0; GS.reset();
+  P = new LiveGate(PEOPLE, "sample", now); setUp(); A = new LiveGateWatch(P, LINE); B = new LiveGateSpots(P); SOON = []; busy = false; clear(); F.done = ""; F.urgent = false; SHIFT = 0; GS.reset(); GX.clear(); GX.reset();
   SITE = P.addSite({ name: "City Car Park", kind: "parking", currency: C.pack().currency, spaces: 30, exit_s: 900, parking: { free_s: 900, steps: [{ up_to_s: H, price: 200 }, { up_to_s: 3 * H, price: 500 }], block_s: H, block: 100, day_max: 1500 } }, "m1").id!;
   SHOP.addItem({ site: SITE, kind: "pass", name: t("ga_d_month"), days: 30, entries: null, price: 3000 }, "m1"); SHOP.addItem({ site: SITE, kind: "valet", name: t("ga_d_vp"), days: 0, entries: null, price: 800 }, "m1"); HOME.addArea({ site: SITE, name: t("ga_st_area_eg"), permits: 12, days: 90, price: 6000 }, "m1"); HOME.addTenant({ site: SITE, name: "Kwame Tailors", people: ["kwame.tailors"], vehicles: 6, visitors_day: 10 }, "m1"); HOME.tenantVehicle("Van", "LK 777 T", "kwame.tailors");
   const lane = (name: string, dir: "in" | "out", turns = false): string => P.addLane({ site: SITE, name, dir, turns, types: ["plate", "qr", "manual"] }, "m1").id!;
   IN = lane("1", "in"); OUT = lane("2", "out"); BOTH = lane("3", "in", true);
   P.addAccount({ name: "Staff", kind: "allowed", site: SITE, plates: ["LK 900 Z"] }, "m1");
+  past();
   const goIn = (plate: string, h: number): string => { SHIFT = -h * H; P.arrive(IN, { plate }); const r = P.open(IN, "g1"); P.through(r.id!, 1); return r.ticket ?? ""; };
   TICKET = goIn("LK 204 A", 5.5); const ev = goIn("LK 317 B", 4); goIn("LK 588 C", 3);
   SHIFT = -2 * H; P.arrive(OUT, { plate: "LK 588 C" }); P.openDrawer(SITE, "g1", 5000); P.payHere(OUT, "cash", "g1", 500); const out = P.open(OUT, "g1"); if (out.id) { P.through(out.id, 1); P.dispute(out.id, "driver", t("ga_p_wrong_hint")); }
@@ -100,6 +115,7 @@ function seed(): void {
 const weekday = (d: number): string => new Intl.DateTimeFormat(C.locale(), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 5 + d)));
 const longOf = (m: number): string => { const [n, unit] = m < 60 ? [m, "minute"] : m < 1_440 || m % 1_440 ? [m / 60, "hour"] : [m / 1_440, "day"]; return new Intl.NumberFormat(C.locale(), { style: "unit", unit: unit as string, unitDisplay: "long" }).format(n as number); };
 const GS = gateSettings({ t: (k, v) => t(k, v), esc, num: (n) => num(n), money: (n) => money(n), unit: () => 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), when: (x) => `${C.date(x * 1000)} · ${clock(x)}`, hours: (m) => new Intl.DateTimeFormat(C.locale(), { timeStyle: "short", timeZone: "UTC" }).format(new Date(m * 60_000)), day: weekday, long: longOf, now: () => now(), me: () => me(), name: (id) => NAME[id] ?? "", lane: (id) => laneName(id), staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), redraw: () => draw(), random: (n) => randomBelow(n), owner: () => GATE.role() === "owner", siteName: () => P.site(SITE)?.name ?? "", dir: () => ({ lang: S.lang, dir: DATA.i18n[S.lang]?.dir ?? "ltr" }), G: () => P, S: () => SET, H: () => HOME, K: () => SHOP, B: () => B, site: () => SITE });
+const GX = gateReports({ t: (k, v) => t(k, v), esc, num: (n, d = 0) => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), money: (n) => money(n), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2, clock, date: (x) => C.date(x * 1000), hours: (m) => new Intl.DateTimeFormat(C.locale(), { timeStyle: "short", timeZone: "UTC" }).format(new Date(m * 60_000)), long: longOf, now: () => now(), me: () => me(), lane: (id) => laneName(id), staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), dir: () => ({ lang: S.lang, dir: DATA.i18n[S.lang]?.dir ?? "ltr" }), online: () => S.online, redraw: () => draw(), site: () => SITE, siteName: () => P.site(SITE)?.name ?? "", G: () => P, R: () => REP, A: () => TELL });
 /** The made-up backup power of the site. */
 function cut(percent: number, minutes: number, ago = 0, source: "battery" | "mains" = "battery"): void { POWER.says(SITE, { t: now() + ago, source, percent, minutes, low: false, worn: false }); }
 /** The sample spaces' sensors speak every few minutes, as real ones do. */
@@ -149,7 +165,7 @@ function urgentHtml(): string {
 const says = (l: GtLane): { word: string; icon: string; tone: string } => (l.turn ? { word: t("ppl_counter_closed"), icon: "ui-close", tone: "stop" } : gvSign(P.sign(l.id), { due: P.waitingAt(l.id), urgent: !!l.urgent, dir: l.dir }, t, money));
 function nowView(): string {
   const list = A.open(), left = P.spacesLeft(SITE), warn = pwWarn(POWER.of(SITE), t, num);
-  return `<h2>${esc(t("ga_r_now"))}</h2>${warn ? noticeHtml(t, { level: "warning", ...warn }) : ""}${list.length ? alertsHtml(list) : `<p class="sub">${esc(t("ga_r_calm"))}</p>`}
+  return `<h2>${esc(t("ga_r_now"))}</h2>${boss() ? GX.news() : ""}${warn ? noticeHtml(t, { level: "warning", ...warn }) : ""}${list.length ? alertsHtml(list) : `<p class="sub">${esc(t("ga_r_calm"))}</p>`}
     <section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("ga_lanes"))}${left === null ? "" : ` <span class="sub">${esc(t("ga_spaces", { n: num(left) }))}</span>`}</h3>${P.lanes.map((l) => { const s = says(l), n = list.filter((a) => a.lane === l.id).length;
       return `<div class="row"><div><strong>${esc(laneName(l.id))}</strong><span class="lane ${s.tone}">${icon(s.icon)}<span>${esc(s.word)}</span></span></div>${n ? `<span class="tag">${esc(t("ga_r_alerts", { n: num(n) }))}</span>` : ""}${btn(`lane:${l.id}`, "ga_r_lane")}</div>`; }).join("")}</section>${warn ? "" : `<section class="card" aria-labelledby="c_pw"><h3 id="c_pw">${esc(t("pw_t"))}</h3><p>${esc(pwWords(POWER.of(SITE), t, num))}</p></section>`}<div class="acts">${urgentHtml()}</div>`;
 }
@@ -229,7 +245,7 @@ function body(): string {
   if (S.view === "lane" && !P.lane(S.lane)) S.view = "now";
   const done = F.done ? noticeHtml(t, { level: "success", text: F.done }) : "";
   if (S.view === "lane") return `${done}${laneView()}`;
-  return `${tabsHtml()}${done}${S.view === "now" ? nowView() : S.view === "spaces" ? spacesView() : S.view === "wrong" ? wrongView() : S.view === "setup" ? (boss() ? GS.html() : `<h2>${esc(t("ga_st_t"))}</h2>${noticeHtml(t, { level: "info", text: t("fd_ask_manager") })}`) : dayView()}`;
+  return `${tabsHtml()}${done}${S.view === "now" ? nowView() : S.view === "spaces" ? spacesView() : S.view === "wrong" ? wrongView() : S.view === "reports" ? (boss() ? GX.html() : `<h2>${esc(t("ga_x_t"))}</h2>${noticeHtml(t, { level: "info", text: t("fd_ask_manager") })}`) : S.view === "setup" ? (boss() ? GS.html() : `<h2>${esc(t("ga_st_t"))}</h2>${noticeHtml(t, { level: "info", text: t("fd_ask_manager") })}`) : dayView()}`;
 }
 const tell = (at: string, word: string, how: string): void => { F.at = at; F.msg = t(word); F.how = t(how); };
 /** Why something was not done, said beside the box it is about. */
@@ -261,7 +277,8 @@ function act(a: string): void {
   if (k === "sn") { if (boss()) SIGNS.act(a, signs(), P.notices[SITE] ?? null, (n) => P.setNotice(SITE, n, me()).ok); draw(); return; }
   const lane = S.lane, turned = (r: GtRes): void => { if (!r.ok) no("turn", r); };
   if (k === "gs") { if (boss() && S.view === "setup") GS.act(v, a.split(":")[2] ?? "", a.split(":")[3] ?? ""); draw(); return; }
-  if (k === "view") { GS.clear(); clear(); S.view = v as View; S.lane = ""; }
+  if (k === "gx") { if (boss()) { if (GX.act(v, a.split(":")[2] ?? "")) { S.view = "reports"; S.lane = ""; } } draw(); return; }
+  if (k === "view") { GS.clear(); GX.clear(); clear(); S.view = v as View; S.lane = ""; }
   else if (k === "lane") { clear(); S.view = "lane"; S.lane = v; }
   else if (k === "ask") { clear(); F.ask = v; }
   else if (k === "open") { const r = S.online ? P.remote(lane, me(), F.reason) : { ok: false, why: "needs_internet" }; if (r.ok) { A.asked(lane); SOON.push({ lane, at: Date.now() + 900, what: "opened" }, { lane, at: Date.now() + 4000, what: "closed" }); clear(); F.done = t("ga_opened"); } else no("reason", r); }
@@ -283,17 +300,20 @@ function lanes(): boolean {
   const due = SOON.filter((x) => Date.now() >= x.at); SOON = SOON.filter((x) => !due.includes(x));
   for (const x of due) { A.says(x.lane, x.what); if (x.what === "closed") for (const p of P.passed) if (p.lane === x.lane && p.went === null) P.through(p.id, 1); }
   if (S.ticks % 150 === 0) { for (const l of P.lanes) A.says(l.id, "ok"); refresh(); POWER.still(); }
-  A.look(); ring(); return live() !== SHOWN;
+  A.look(); ring(); REP.tick(); return live() !== SHOWN;
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...ROOM_TABS, "calm", "going", "done_note", "pass_on", "forced", "not_opening", "quiet_lane", "one_lane", "open_reason", "lane_shut", "shut_ask", "turn_empty", "turn_full", "turn_second", "turn_confirm", "turn_lights", "service_due", "on_battery", "battery_low", "guard_view", "car_found", "car_not_found", "decide", "sign_sheet", "sign_plates", "sign_stickers", "sign_write", "sign_empty", "set_hours", "set_prices", "set_special", "set_lane", "set_hold", "set_people", "set_person", "set_groups", "set_file", "set_look", "set_told", "set_spaces", "set_firms", "set_sold", "set_permit", "emergency_ask", "emergency", "locked_emergency"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...ROOM_TABS, "calm", "going", "done_note", "pass_on", "forced", "not_opening", "quiet_lane", "one_lane", "open_reason", "lane_shut", "shut_ask", "turn_empty", "turn_full", "turn_second", "turn_confirm", "turn_lights", "service_due", "on_battery", "battery_low", "guard_view", "car_found", "car_not_found", "decide", "sign_sheet", "sign_plates", "sign_stickers", "sign_write", "sign_empty", "set_hours", "set_prices", "set_special", "set_lane", "set_hold", "set_people", "set_person", "set_groups", "set_file", "set_look", "set_told", "rep_passages", "rep_found", "rep_none", "rep_money", "rep_full", "rep_week", "rep_weeks", "rep_report", "rep_ready", "rep_tell", "rep_told", "set_spaces", "set_firms", "set_sold", "set_permit", "emergency_ask", "emergency", "locked_emergency"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     if (k === "locked_emergency") { GATE.lockNow(); clear(); act("urgent:ask"); return; }
     if (k === "guard_view") { GATE.lockNow(); GATE.goAfterPin(() => { seed(); act(`lane:${OUT}`); draw(); }); draw(); return; }   // sign in as Paul to see what a guard sees
     GATE.goAfterPin(() => { seed(); S.view = "now"; S.lane = ""; const help = A.alerts[0]!.id;
       if ((ROOM_TABS as readonly string[]).includes(k)) act(`view:${k}`);
+      if (k.startsWith("rep_")) { act("view:reports"); const since = (): void => { REP.weekly[SITE] = { since: now() - 15 * 24 * H, to: ["m1", "o1"], by: "o1" }; REP.tick(); };
+        if (k === "rep_passages") act("gx:span:7"); if (k === "rep_found") { GX.input("gx_text", "LK 204 A"); act("gx:find"); } if (k === "rep_none") { GX.input("gx_text", "Nobody"); act("gx:find"); } if (k === "rep_money") { act("gx:part:money"); act("gx:span:7"); } if (k === "rep_full") { act("gx:part:full"); act("gx:span:7"); }
+        if (k === "rep_week") { act("gx:part:week"); act("gx:weekly:on"); } if (k === "rep_weeks") { since(); act("gx:part:week"); } if (k === "rep_report") { since(); act(`gx:week:${REP.weeks.at(-1)!.id}`); } if (k === "rep_ready") { since(); act("view:now"); } if (k === "rep_tell") { act("gx:part:tell"); act("gx:tell"); } if (k === "rep_told") { TELL.tell(SITE, t("ga_x_tell_eg"), 3, "o1"); act("gx:part:tell"); } }
       if (k.startsWith("set_")) { act("view:setup"); const part = { set_hours: "site", set_prices: "prices", set_special: "prices", set_lane: "lanes", set_hold: "lanes", set_people: "people", set_person: "people", set_groups: "groups", set_file: "file", set_look: "look", set_told: "told", set_spaces: "bays", set_firms: "firms", set_sold: "sold", set_permit: "sold" }[k]!; act(`gs:part:${part}`);
         if (k === "set_hours") { SET.site(SITE, { hours: [{ days: [0, 1, 2, 3, 4], from_min: 360, to_min: 1_320 }] }, "o1"); act("gs:ask:hours"); act("gs:day:5"); } if (k === "set_prices") { GS.input("gs_first", "3"); act("gs:x"); } if (k === "set_special") { act("gs:ask:special"); act("gs:day:5"); act("gs:day:6"); GS.input("gs_spname", t("ga_st_special_eg")); act("gs:special"); act("gs:ask:special"); }
         if (k === "set_spaces") { B.allowWide("LK 317 B", "o1"); act("gs:ask:row"); } if (k === "set_firms") act("gs:ask:firm"); if (k === "set_sold") act("gs:ask:item"); if (k === "set_permit") { act(`gs:open:${HOME.areas[0]!.id}`); act("gs:ask:area"); }
@@ -319,9 +339,9 @@ function main(): void {
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; const f = el.dataset["field"] ?? "", v = plain(el.value).slice(0, 300);
-    if (f.startsWith("sn:")) { SIGNS.input(f, v); return; } if (f.startsWith("gs_")) { GS.input(f, v); return; }
+    if (f.startsWith("sn:")) { SIGNS.input(f, v); return; } if (f.startsWith("gs_")) { GS.input(f, v); return; } if (GX.input(f, v) || f.startsWith("gx_")) return;
     if (f === "al_text" && OPEN) OPEN.text = v; else if (f === "reason" || f === "note" || f === "ticket") F[f] = v; });
-  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, p = el.dataset?.["pick"] ?? "", f0 = (e.target as HTMLInputElement).files?.[0]; if (f0 && el.dataset["file"] === "people" && boss()) GS.file(f0); if ((p.startsWith("sn:") && SIGNS.input(p, el.value)) || (p.startsWith("gs_") && GS.input(p, el.value))) draw(); });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, p = el.dataset?.["pick"] ?? "", f0 = (e.target as HTMLInputElement).files?.[0]; if (f0 && el.dataset["file"] === "people" && boss()) GS.file(f0); if ((p.startsWith("sn:") && SIGNS.input(p, el.value)) || (p.startsWith("gs_") && GS.input(p, el.value)) || GX.input(p, el.value)) draw(); });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); P.online = S.online; if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const l = lanes(); if (GATE.tick() || (l && GATE.open && !(document.activeElement instanceof HTMLInputElement && $("#screen").contains(document.activeElement)))) draw(); }, 400);

@@ -67,7 +67,7 @@ function seed(): void {
   G.account(wallet)!.balance = 2000;
   for (const [back, hours] of [[50, 2], [26, 5]] as const) { SHIFT = -back * H; G.arrive(LANE.in, { plate: "LK 317 B" }); G.through(G.open(LANE.in).id!, 1); SHIFT = -(back - hours) * H; G.arrive(LANE.out, { plate: "LK 317 B" }); const o = G.open(LANE.out); if (o.id) G.through(o.id, 1); }
   SHIFT = -Math.round(2.4 * H); G.arrive(LANE.in, { plate: PLATE }); const s = G.open(LANE.in); G.through(s.id!, 1); M.stays.push(s.ticket!); SHIFT = 0;
-  PARK = park; B = new LiveGateSpots(G); B.addRow({ site: park, level: "1", row: "A", first: 1, count: 8, kind: "any", walk_m: 20 }, "m1"); B.addRow({ site: park, level: "1", row: "E", first: 1, count: 3, kind: "charging", walk_m: 15 }, "m1"); HOM = new LiveGateHome(M, B); GH.reset();
+  PARK = park; B = new LiveGateSpots(G); B.addRow({ site: park, level: "1", row: "A", first: 1, count: 8, kind: "any", walk_m: 20 }, "m1"); B.addRow({ site: park, level: "1", row: "E", first: 1, count: 3, kind: "charging", walk_m: 15 }, "m1"); HOM = new LiveGateHome(M, B); HOM.desk.tell(HOME!.site, t("ga_x_tell_eg"), 3, "m1"); GH.reset();
   PL.park({ site: park, code: "41", spot: "B4", before: ["1", "2", "3", "4"] }, "v1");
   SEQ = 0; QUEUE = []; RD = new LiveRoadCharge(ROADS, { classes: { car: 0 }, per_km: { car: 12 } }, who, now);
   AREA = PL.addArea({ site: park, name: "A", permits: 1, days: 30, price: 3000 }, "m1").id!; OTHER = PL.ask(AREA, "x", "LK 880 X").id!;
