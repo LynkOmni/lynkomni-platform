@@ -2,6 +2,7 @@
  *  The page keeps a copy of what each business has and what is taken, so free times and full prices show at once, also without internet, by the same rules (ts/src/booklive.ts and
  *  core/bookings.py give the same answers). Holding, booking, moving and cancelling are only ever the cloud's own answer: nothing is booked on the device, nothing waits here to be
  *  booked later, and a payment counts only when the cloud says the provider confirmed it. */
+import type { MnCard } from "./moneycloud.js";
 import type { BdPhoto } from "./bookphoto.js";
 import type { BfListing, BfNeed, BfSvc } from "./bookfind.js";
 import { LiveBooking } from "./booklive.js";
@@ -19,8 +20,8 @@ interface BdLook { more?: { photos?: Record<string, BdPhoto[]>; rules: Record<st
 const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 /** What a business wrote about its offer (services/booking_orders.py). */
-export interface BdPage { svc: string; cat?: string; about?: string; meet?: string; area?: string; facts?: string[]; langs?: string[]; inside?: string[]; outside?: string[]; bring?: string[]; rules?: string[]; /** Who is on stage. */ with?: string[]; /** The address of a film or trailer. */ film?: string; from_age?: number }
-export interface BdOrder { id: string; refs: string[]; /** Rooms given up, whose money still belongs to it. */ gone?: string[]; parts: BdPart[] }
+export interface BdPage { svc: string; cat?: string; about?: string; meet?: string; area?: string; facts?: string[]; langs?: string[]; inside?: string[]; outside?: string[]; bring?: string[]; rules?: string[]; /** Who is on stage. */ with?: string[]; /** The address of a film or trailer. */ film?: string; /** Customers may pay on a later day. */ later?: boolean; from_age?: number }
+export interface BdOrder extends MnCard { id: string; refs: string[]; /** Rooms given up, whose money still belongs to it. */ gone?: string[]; parts: BdPart[] }
 /** What a place to sleep is (services/booking_houses.py); its prices, units and taxes are its services' own. */
 export interface BdHouse { kind: string; stars: number; city: string; area: string; about: string; has: string[]; rules: { children: boolean; pets: boolean; smoking: boolean; parties: boolean; quiet: [number, number] | null; cards: boolean }; near: { name: string; m: number }[]; rooms: { id: string; name: string; beds: { kind: string; n: number }[]; m2: number; fits: number; young: number; view: string; has: string[] }[]; rates: { room: string; service: string; board: string; meal: number }[]; /** It may be paid later. */ later?: boolean; /** What a guest who slept there before pays less, in hundredths of a percent. */ regular_bp?: number; /** Rooms for the day only. */ days?: { room: string; service: string }[] }
 /** Ten rooms or more of one house, as the cloud has it (services/booking_stay.py). */

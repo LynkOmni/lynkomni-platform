@@ -1950,5 +1950,20 @@
  "bc_ev_none": "Nothing on sale fits these choices.",
  "bc_ev_doors": "Doors open at {time}",
  "bc_ev_ends": "Ends at about {time}",
- "bc_ev_other": "Other times"
+ "bc_ev_other": "Other times",
+ "bc_bm_asks": "Your lender is still deciding. Wait for the answer first.",
+ "bc_bm_no_cover": "The cover is not offered any more. Nothing was added.",
+ "bc_bm_no_plan": "The lender does not offer this any more. Nothing was asked.",
+ "bc_bm_loan_no": "{name} did not pay. Nothing was taken. You can pay another way while it is kept for you.",
+ "bc_bm_loan_yes": "{name} paid for it. You pay {name} {n} times {each}, one a month.",
+ "bc_bm_on": "Your cover from {name} stands: up to {most} back, whatever the reason.",
+ "bc_bm_refused": "{name} did not give the cover. Its price of {amount} comes back to you.",
+ "bc_bm_ended": "The price of your cover, {amount}, comes back to you.",
+ "bc_bm_claimed": "We asked {name} to pay you {amount}. The answer comes here.",
+ "bc_bm_settled": "{name} said yes and pays you {amount}.",
+ "bc_bm_denied": "{name} did not pay the {amount} we asked for.",
+ "bc_bm_denied_how": "Ask {name} for the reason. They decide, not LynkOmni.",
+ "bc_bm_helps": "Your cover pays you {amount} of this.",
+ "bc_bm_gift_back": "What your gift paid comes back as a new gift code.",
+ "bc_bm_gift_take": "Show my new code"
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "역 앞",
   "bo_pg_eg_rule": "실내 금연",
   "bo_pg_has": "갖춘 것",
+  "bo_pg_later": "고객은 나중에 결제할 수 있습니다. 무료 취소가 끝나기 이틀 전까지입니다",
   "bo_pg_lines": "한 줄에 하나씩 쓰세요.",
   "bo_pg_no_asks": "기다리는 질문이 없습니다.",
   "bo_pg_none": "먼저 방문, 테이블, 수업, 투어 또는 홀을 추가하세요.",

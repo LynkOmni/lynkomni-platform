@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "Trước nhà ga",
   "bo_pg_eg_rule": "Không hút thuốc bên trong",
   "bo_pg_has": "Có những gì",
+  "bo_pg_later": "Khách có thể trả sau, muộn nhất hai ngày trước khi hết hạn hủy miễn phí",
   "bo_pg_lines": "Mỗi dòng viết một thứ.",
   "bo_pg_no_asks": "Không có câu hỏi nào đang chờ.",
   "bo_pg_none": "Trước tiên hãy thêm một lịch hẹn, bàn, lớp học, chuyến tham quan hoặc hội trường.",

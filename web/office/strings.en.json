@@ -12074,5 +12074,6 @@
  "bo_vd_bad": "This is not a safe web address. Type one that begins with https://",
  "bo_ev_doors": "Minutes the doors open before the start",
  "bo_ev_same": "Customers read the same page for every time it is on.",
- "bo_ev_eg_about": "Two hours of songs, with a break."
+ "bo_ev_eg_about": "Two hours of songs, with a break.",
+ "bo_pg_later": "Customers can pay later, up to two days before free cancelling ends"
 }

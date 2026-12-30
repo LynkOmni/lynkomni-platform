@@ -48,7 +48,7 @@ class BookingMoney:
     def card(s, app, m, i):
         """What the person sees of it."""
         c, l = s.c.get(s._k(app, m, i)), s.l.get(s._k(app, m, i)); out = {}
-        if c: out["cover"] = {k: c[k] for k in ("price", "name", "state", "most", "back", "claim")}
+        if c: out["cover"] = {k: c[k] for k in ("price", "name", "state", "most", "back", "claim")} | ({"returned": True} if c.get("returned") else {})
         if l: out["loan"] = {k: l[k] for k in ("name", "n", "each", "total", "state")}
         return out
 

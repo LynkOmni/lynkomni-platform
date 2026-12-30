@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "Mbele ya kituo",
   "bo_pg_eg_rule": "Usivute sigara ndani",
   "bo_pg_has": "Kilichopo",
+  "bo_pg_later": "Wateja wanaweza kulipa baadaye, hadi siku mbili kabla ya kughairi bure kuisha",
   "bo_pg_lines": "Andika kitu kimoja kwenye kila mstari.",
   "bo_pg_no_asks": "Hakuna swali linalosubiri.",
   "bo_pg_none": "Kwanza ongeza miadi, meza, darasa, ziara au ukumbi.",

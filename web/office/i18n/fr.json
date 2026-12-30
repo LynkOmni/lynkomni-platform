@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "Devant la gare",
   "bo_pg_eg_rule": "Interdit de fumer à l’intérieur",
   "bo_pg_has": "Ce qu’on y trouve",
+  "bo_pg_later": "Les clients peuvent payer plus tard, jusqu’à deux jours avant la fin de l’annulation gratuite",
   "bo_pg_lines": "Écrivez une seule chose par ligne.",
   "bo_pg_no_asks": "Aucune question en attente.",
   "bo_pg_none": "Ajoutez d’abord un rendez-vous, une table, un cours, une visite ou une salle.",

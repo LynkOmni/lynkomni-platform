@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "Di hadapan stesen",
   "bo_pg_eg_rule": "Dilarang merokok di dalam",
   "bo_pg_has": "Apa yang ada",
+  "bo_pg_later": "Pelanggan boleh membayar kemudian, sehingga dua hari sebelum pembatalan percuma tamat",
   "bo_pg_lines": "Tulis satu perkara pada setiap baris.",
   "bo_pg_no_asks": "Tiada soalan menunggu.",
   "bo_pg_none": "Tambah dahulu janji temu, meja, kelas, lawatan atau dewan.",

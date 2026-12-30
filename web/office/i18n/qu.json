@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "Estacionpa ñawpaqninpi",
   "bo_pg_eg_rule": "Ukupi ama pitaychu",
   "bo_pg_has": "Imakuna kan",
+  "bo_pg_later": "Rantiqkuna qhipata quyta atinku, mana qullqiyuq hayt’ay tukukunanpaq iskay p’unchaw ñawpaqkama",
   "bo_pg_lines": "Sapa siqipi hukllata qillqay.",
   "bo_pg_no_asks": "Manam ima tapukuypas suyachkanchu.",
   "bo_pg_none": "Ñawpaqta huk watukuyta, mesata, yachachiyta, puriyta utaq hatun wasita yapay.",

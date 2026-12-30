@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "Níwájú ibùdókọ̀",
   "bo_pg_eg_rule": "Má ṣe mu sìgá nínú ilé",
   "bo_pg_has": "Ohun tó ní",
+  "bo_pg_later": "Àwọn oníbàárà lè sanwó nígbà mìíràn, títí di ọjọ́ méjì ṣáájú kí ìfagilé ọ̀fẹ́ tó parí",
   "bo_pg_lines": "Kọ ohun kan sí ìlà kọ̀ọ̀kan.",
   "bo_pg_no_asks": "Kò sí ìbéèrè tó ń dúró.",
   "bo_pg_none": "Kọ́kọ́ fi ìpàdé, tábìlì, kíláàsì, ìrìnàjò tàbí gbọ̀ngàn kún un.",

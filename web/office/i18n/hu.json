@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "Az állomás előtt",
   "bo_pg_eg_rule": "Bent tilos a dohányzás",
   "bo_pg_has": "Mi van itt",
+  "bo_pg_later": "A vásárlók később is fizethetnek, legkésőbb két nappal az ingyenes lemondás vége előtt",
   "bo_pg_lines": "Soronként egy dolgot írjon.",
   "bo_pg_no_asks": "Nem vár kérdés.",
   "bo_pg_none": "Először adjon hozzá egy időpontot, asztalt, órát, túrát vagy termet.",

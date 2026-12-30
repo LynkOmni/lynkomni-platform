@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "Framför stationen",
   "bo_pg_eg_rule": "Rök inte inomhus",
   "bo_pg_has": "Vad som finns",
+  "bo_pg_later": "Kunder kan betala senare, fram till två dagar innan gratis avbokning upphör",
   "bo_pg_lines": "Skriv en sak på varje rad.",
   "bo_pg_no_asks": "Ingen fråga väntar.",
   "bo_pg_none": "Lägg först till ett besök, ett bord, en klass, en tur eller en sal.",

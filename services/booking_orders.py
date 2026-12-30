@@ -134,15 +134,19 @@ class BookingOrders:
         """What cancelling costs now, and what comes back."""
         l = s._mine(e, m, who, a); fee = [0 if b["state"] in ("held", "asked") else min(e.fee_now(b), b["quote"]["total"]) for b in l]
         if any(b["state"] not in ("held", "asked", "confirmed") or b["from"] <= s.b.t for b in l): return B.no("state")
-        return {"ok": True, "fee": sum(fee), **({"helps": n} if (n := s.b.money.helps("order", m, a.get("order") or "", sum(fee), s.b.t)) else {}), "back": sum(max(0, e.paid_in(b) - e.given_back(b) - f) for b, f in zip(l, fee))}
+        return {"ok": True, "fee": sum(fee), **({"helps": n} if (n := s.b.money.helps("order", m, s._last(e, m, who, a) or "", sum(fee), s.b.t)) else {}), "back": sum(max(0, e.paid_in(b) - e.given_back(b) - f) for b, f in zip(l, fee))}
 
     def _cancel(s, e, m, who, a):
         c = s._cost(e, m, who, a)
         if not c["ok"]: return c
         if a.get("back") != c["back"]: return B.no("changed", back=c["back"], fee=c["fee"])
         for b in s._mine(e, m, who, a): e.cancel(b["id"], "customer", who)
-        if a.get("order"): s.b.money.cancelled("order", m, a["order"], c["fee"], s.b.t)
+        if (i := s._last(e, m, who, a)): s.b.money.cancelled("order", m, i, sum(e.get(s.b._own(e, m, {"booking": r}))["fee"] or 0 for r in s._of(m, who, i)["refs"]), s.b.t)
         return c
+    def _last(s, e, m, who, a):
+        """The order this ends, with the last of its bookings; None: something of it stays."""
+        on = lambda r: e.get(s.b._own(e, m, {"booking": r}))["state"] not in ("released", "cancelled") and r != a.get("booking")
+        return a["order"] if a.get("order") else next((k.split("|", 1)[1] for k, r in s.o.items() if k.startswith(m + "|") and r["who"] == who and a["booking"] in r.get("refs", []) and not any(on(x) for x in r["refs"])), None)
 
     # ---- the cover, a lender and a gift, before it is paid (services/booking_money.py)
     def _x(s, e, m, who, a):

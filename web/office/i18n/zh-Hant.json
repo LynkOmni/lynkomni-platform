@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "車站前",
   "bo_pg_eg_rule": "室內禁止吸菸",
   "bo_pg_has": "有什麼",
+  "bo_pg_later": "顧客可以稍後付款，最晚在免費取消截止前兩天",
   "bo_pg_lines": "每行寫一項。",
   "bo_pg_no_asks": "沒有等待回答的問題。",
   "bo_pg_none": "請先新增預約、餐桌、課程、遊覽或場地。",

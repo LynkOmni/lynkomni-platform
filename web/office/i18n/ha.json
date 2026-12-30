@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "A gaban tasha",
   "bo_pg_eg_rule": "Ba a shan taba a ciki",
   "bo_pg_has": "Abin da yake da shi",
+  "bo_pg_later": "Abokan ciniki na iya biya daga baya, har kwana biyu kafin ƙarshen sokewa kyauta",
   "bo_pg_lines": "Rubuta abu ɗaya a kowane layi.",
   "bo_pg_no_asks": "Babu tambayar da ke jira.",
   "bo_pg_none": "Da farko ƙara ziyara, tebur, aji, yawon buɗe ido ko zaure.",

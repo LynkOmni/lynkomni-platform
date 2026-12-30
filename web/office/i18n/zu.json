@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "Phambi kwesiteshi",
   "bo_pg_eg_rule": "Akubhenywa ngaphakathi",
   "bo_pg_has": "Okukhona",
+  "bo_pg_later": "Amakhasimende angakhokha kamuva, kuze kube yizinsuku ezimbili ngaphambi kokuphela kokukhansela kwamahhala",
   "bo_pg_lines": "Bhala into eyodwa emgqeni ngamunye.",
   "bo_pg_no_asks": "Awukho umbuzo olindile.",
   "bo_pg_none": "Qala wengeze ukuvakasha, itafula, ikilasi, uhambo noma ihholo.",

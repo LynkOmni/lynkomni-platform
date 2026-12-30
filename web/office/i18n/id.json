@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "Di depan stasiun",
   "bo_pg_eg_rule": "Dilarang merokok di dalam",
   "bo_pg_has": "Yang tersedia",
+  "bo_pg_later": "Pelanggan bisa membayar nanti, hingga dua hari sebelum pembatalan gratis berakhir",
   "bo_pg_lines": "Tulis satu hal di setiap baris.",
   "bo_pg_no_asks": "Tidak ada pertanyaan yang menunggu.",
   "bo_pg_none": "Tambahkan dulu janji temu, meja, kelas, tur, atau aula.",

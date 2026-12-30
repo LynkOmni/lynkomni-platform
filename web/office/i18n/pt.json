@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
+ "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -1548,6 +1548,7 @@
   "bo_pg_eg_meet": "Em frente à estação",
   "bo_pg_eg_rule": "Proibido fumar dentro",
   "bo_pg_has": "O que oferece",
+  "bo_pg_later": "Os clientes podem pagar mais tarde, até dois dias antes de acabar o cancelamento grátis",
   "bo_pg_lines": "Escreva uma coisa em cada linha.",
   "bo_pg_no_asks": "Nenhuma pergunta à espera.",
   "bo_pg_none": "Adicione primeiro uma consulta, uma mesa, uma aula, um passeio ou um salão.",

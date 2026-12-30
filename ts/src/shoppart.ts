@@ -6,6 +6,8 @@ import { bpGallery, bpThumb } from "./bookphoto.js";
 import { bkDay } from "./booklive.js";
 import { MpPart } from "./bookmore.js";
 import type { MpAsked, MpOrder } from "./bookmore.js";
+import { mnGiftOwed } from "./moneycloud.js";
+import type { MoneyCloud } from "./moneycloud.js";
 import { fsCode, fsLoans } from "./flightsample.js";
 import { calFile, calKeep } from "./calfile.js";
 import { deliverOutput } from "./outputs.js";
@@ -88,7 +90,10 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   // ---- an order
   protected sync(o: SoOrder): MpOrder { const x: MpOrder = this.orders.get(o.id) ?? { id: o.id, ...this.about(o), at: 0, total: 0, paid: 0, back: 0, back_done: false, until: 0, codes: [], state: "held" }, O = this.O; Object.assign(x, this.about(o), { at: o.at, total: O.total(o), paid: O.paidIn(o), back: o.back.reduce((n, b) => n + b.amount, 0) + o.owed, back_done: !o.owed, until: o.until, codes: o.codes, state: o.state === "booked" ? "booked" : o.state === "held" || o.state === "paying" ? "held" : "cancelled" }); this.orders.set(o.id, x); return x; }
   /** Held and not paid yet: alone, each their part, or through a licensed lender. */
-  protected heldPage(o: SoOrder, m: MpOrder): string { return `${this.head(m.title)}${this.say()}${this.heldLine(m)}${this.big(m.what)}${this.sums(this.words(this.O.lines(o)), m.total)}${this.shareBox(o)}`; }
+  /** On a real page: the cover, the lender and the gifts of the cloud (ts/src/moneycloud.ts). */
+  protected get beside(): MoneyCloud | null { return null; }
+  protected besideTicket(o: SoOrder): string { return this.beside?.ticket(o.id, mnGiftOwed(o) > 0, this.mnLook()) ?? ""; }
+  protected heldPage(o: SoOrder, m: MpOrder): string { return `${this.head(m.title)}${this.say()}${this.heldLine(m)}${this.big(m.what)}${this.sums(this.words(this.O.lines(o)), m.total)}${this.beside?.held(o.id, m.total, !o.paid.length && !o.parts.length, this.mnLook()) ?? ""}${this.beside?.waits(o.id) ? "" : this.shareBox(o)}`; }
   private shareBox(o: SoOrder): string {
     const S = this.S, mine = o.parts[0]; if (!o.parts.length) return `${S.open === "share" ? "" : this.acts(this.btn("again", this.t("bc_pay_now"), "primary"), o.paid.length ? "" : this.btn("open:share", this.t("bc_share"), "secondary", false))}${S.open === "share" ? this.box(this.t("bc_share"), this.form(this.count("people", this.t("bc_share_n"), S.people, 9, 2)), this.btn("share", this.t("bc_share_go"), "primary")) : ""}${this.loans(o)}`;
     const link = `https://pay.lynkomni.com/link#${S.links[o.id] ?? ""}`, paid = o.parts.filter((p) => p.ref).length; return `<section class="bc-ask">${this.h2(this.t("bc_share"))}<dl class="bc-sums">${o.parts.map((p, i) => `<div><dt>${this.e(i ? this.t("bc_person", { n: this.num(i + 1) }) : this.t("bc_you"))}</dt><dd>${this.e(this.money(p.amount))} ${p.ref ? this.k.icon("ui-check") : ""}</dd></div>`).join("")}</dl>${this.sub(this.t("bc_share_paid", { paid: this.num(paid), all: this.num(o.parts.length) }))}${mine && !mine.ref ? this.acts(this.btn("part", this.t("bc_pay_part", { amount: this.money(mine.amount) }), "primary")) : ""}<div class="bc-qr">${qrSvg(link, this.t("bc_share_link"), this.e)}</div><p>${this.e(this.t("bc_share_how"))}</p><p class="bc-link" dir="ltr">${this.e(link.slice(8))}</p></section>`;
@@ -110,7 +115,7 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   }
   protected calBtn(o: SoOrder): string { return o.state === "booked" && o.at > this.h.now() && this.when2(o) ? this.btn("cal", this.t("bc_sm_cal"), "secondary", false) : ""; }
   protected cancelBox(o: SoOrder): string { const c = this.O.cancelling(o.id); return c ? this.cancelAsk(c.fee, c.back, this.O.paidIn(o) > 0) : ""; }
-  protected cancelAsk(fee: number, back: number, paid: boolean): string { return this.box(this.t("bc_cancel"), fee ? this.info(this.t("bc_cancel_fee", { fee: this.money(fee) }), "warning", paid ? { how: this.t("bc_cancel_free", { amount: this.money(back) }) } : {}) : this.info(this.t("bc_cancel_nothing"), "info", back ? { how: this.t("bc_cancel_free", { amount: this.money(back) }) } : {}), this.btn(`cancel:${back}`, this.t("bo_cancel_booking"), "primary")); }
+  protected cancelAsk(fee: number, back: number, paid: boolean, helps = 0): string { return this.box(this.t("bc_cancel"), (helps ? this.info(this.t("bc_bm_helps", { amount: this.money(helps) }), "success") : "") + (fee ? this.info(this.t("bc_cancel_fee", { fee: this.money(fee) }), "warning", paid ? { how: this.t("bc_cancel_free", { amount: this.money(back) }) } : {}) : this.info(this.t("bc_cancel_nothing"), "info", back ? { how: this.t("bc_cancel_free", { amount: this.money(back) }) } : {})), this.btn(`cancel:${back}`, this.t("bo_cancel_booking"), "primary")); }
   /** Afterwards: something extra for the people who did it. Nothing is chosen, and leaving it out costs nobody anything. */
   protected thankBox(o: SoOrder): string {
     if (o.state !== "booked" || o.at > this.h.now() || o.next || this.h.now() > o.at + 14 * 86_400 || o.extras.some((e) => e.kind === "thanks")) return ""; const u = this.h.unit(), all = this.O.total(o), l = all >= 10 * u ? [500, 1000, 1500].map((bp) => Math.round((all * bp) / 10_000)) : [1, 2, 5].map((n) => n * u);
@@ -175,4 +180,4 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   }
   protected ahead(n: number, from = 1): [string, string][] { return Array.from({ length: n }, (_, i): [string, string] => { const d = bkDay(this.today(), i + from); return [d, this.date(d)]; }); }
 }
-const SHP_WHY: Record<string, string> = { plan: "bc_alert_pass", cheaper: "bc_alert_cheap", over: "bo_why_over", not_now: "bo_why_over", changed: "bc_st_w_changed", same: "bc_st_w_same", too_near: "bc_st_w_near", pay_first: "bo_why_pay_first", past: "bo_why_past", time: "bo_why_time", closed: "bo_why_time" };
+const SHP_WHY: Record<string, string> = { lender_asked: "bc_bm_asks", no_gift: "bc_gift_no", no_cover: "bc_bm_no_cover", no_plan: "bc_bm_no_plan", plan: "bc_alert_pass", cheaper: "bc_alert_cheap", over: "bo_why_over", not_now: "bo_why_over", changed: "bc_st_w_changed", same: "bc_st_w_same", too_near: "bc_st_w_near", pay_first: "bo_why_pay_first", past: "bo_why_past", time: "bo_why_time", closed: "bo_why_time" };

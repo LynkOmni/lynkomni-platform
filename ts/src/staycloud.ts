@@ -6,6 +6,7 @@ import { bkDate, bkDay } from "./booklive.js";
 import type { Bk, BkAsk } from "./booklive.js";
 import type { BdOrder, BookCloud } from "./bookcloud.js";
 import type { FcOffer } from "./followcloud.js";
+import { mnBack, mnLine, mnOwed, mnPaid } from "./moneycloud.js";
 import { OrderCloud } from "./offercloud.js";
 import type { OcPay, OcQuestion } from "./offercloud.js";
 import type { LiveStayMore, SmDay, SmGroup, SmGroupKind, SmWrong } from "./staymore.js";
@@ -32,6 +33,7 @@ export class StayCloud extends OrderCloud {
     this.mirror();
   }
   /** Rooms for the day only. */ private days: SmDay[] = []; /** What a guest asks for beside a booking: the page shows it from here (ts/src/staymore.ts). */ M: LiveStayMore | null = null;
+  /** The business of a house, for a gift of theirs. */ shop(h: StHouse): string { return this.C.business(h.place); }
   house(place: string): StHouse | undefined { return this.E.house(place); }
   mirror(): void {
     const E = this.E, had = new Map(E.orders.map((o) => [o.id, o])), seen = new Set<string>(); E.orders = [...this.C.orders].flatMap(([, l]) => l).flatMap((x): StOrder[] => { const o = this.order(x, had.get(x.id)); if (o) seen.add(o.id); return o ? [o] : []; });
@@ -44,7 +46,7 @@ export class StayCloud extends OrderCloud {
     const is = (l: readonly Bk[], ...s: string[]): boolean => l.every((b) => s.includes(b.state)), here = all.filter((b) => b.state !== "held"), bs = here.length ? here : all, state: StOrder["state"] = is(bs, "held") ? "held" : is(bs, "confirmed", "checked_in", "asked", "no_show") ? "booked" : is(bs, "released") ? "ended" : "cancelled", H = this.E.house(B.service(bs[0]!.service)!.place)!, z = B.place(H.place)!.zone, date = bkDate(bs[0]!.from, z), nights = Math.round((Date.parse(bkDate(bs[0]!.to, z)) - Date.parse(date)) / 86_400_000);
     const extras: StOrder["extras"] = []; for (const b of bs) for (const l of b.quote.lines) if (l.what === "add") { const e = extras.find((y) => y.kind === l.tag); if (e) { e.n += l.n; e.amount += l.amount; } else extras.push({ kind: l.tag as StExtraKind, n: l.n, amount: l.amount }); }
     const rooms = bs.map((b) => { const young = [...(b.ask.young ?? [])], c = this.h.code(b.id); return { booking: b.id, rate: this.E.rateOf(b.service)!.id, group: { guests: b.guests - young.length, young }, who: b.who ?? "", code: c && ["confirmed", "checked_in"].includes(b.state) ? c : "" }; }), sum = (f: (b: Bk) => number): number => money.reduce((n, b) => n + f(b), 0);
-    return { id: x.id, house: H.id, ask: { date, nights, rooms: bs.length, adults: rooms.reduce((n, r) => n + r.group.guests, 0), young: rooms.flatMap((r) => r.group.young), pets: false }, rooms, extras, cover: null, off: null, how: bs.some((b) => b.later) ? "later" : bs.some((b) => b.cash) ? "there" : "now", due: bs.reduce<number | null>((n, b) => (typeof b.later === "number" ? Math.min(n ?? b.later, b.later) : n), null), payer: this.h.me, state, arrive: "", wants: old?.wants ?? [], note: "", work: null, until: Math.min(...bs.map((b) => b.until ?? Number.MAX_SAFE_INTEGER)), made: bs[0]!.made, paid: money.flatMap((b) => b.paid.map((p) => ({ amount: p.amount, ref: p.ref, how: "card" as const, t: p.t }))), owed: sum((b) => b.owed_back), back: money.flatMap((b) => b.back.map((p) => ({ ...p }))), parts: x.parts.map((p) => ({ who: p.who, amount: p.amount, ref: p.paid ? "paid" : "" })), lender: "", next: state === "booked" ? old?.next ?? null : null, asked: "", log: [{ t: bs[0]!.made, what: "made" }] };
+    return { id: x.id, house: H.id, ask: { date, nights, rooms: bs.length, adults: rooms.reduce((n, r) => n + r.group.guests, 0), young: rooms.flatMap((r) => r.group.young), pets: false }, rooms, extras, cover: mnLine(x), off: null, how: bs.some((b) => b.later) ? "later" : bs.some((b) => b.cash) ? "there" : "now", due: bs.reduce<number | null>((n, b) => (typeof b.later === "number" ? Math.min(n ?? b.later, b.later) : n), null), payer: this.h.me, state, arrive: "", wants: old?.wants ?? [], note: "", work: null, until: Math.min(...bs.map((b) => b.until ?? Number.MAX_SAFE_INTEGER)), made: bs[0]!.made, paid: money.flatMap((b) => b.paid.map((p) => ({ amount: p.amount, ref: p.ref, how: p.ref.startsWith("gift:") ? "gift" as const : "card" as const, t: p.t }))).concat(mnPaid(x) ? [{ amount: mnPaid(x), ref: "cover", how: "card", t: bs[0]!.made }] : []), owed: sum((b) => b.owed_back) + mnOwed(x), back: money.flatMap((b) => b.back.map((p) => ({ ...p }))).concat(mnBack(x) ? [{ amount: mnBack(x), ref: "cover", t: bs[0]!.made }] : []), parts: x.parts.map((p) => ({ who: p.who, amount: p.amount, ref: p.paid ? "paid" : "" })), lender: "", next: state === "booked" ? old?.next ?? null : null, asked: "", log: [{ t: bs[0]!.made, what: "made" }] };
   }
 
   // ---- an order

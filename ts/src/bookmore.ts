@@ -1,5 +1,7 @@
 /** What the later parts of LynkBooking's customer page share (section 8; blueprint 64.12.12): small pieces of screen, one way to pay, to get money back and to go back.
  *  Each service (ts/src/bookshow.ts and those after it) adds its own steps on its own rules. Words bc_ (web/bookcust), ln_ and bo_ (web/office). */
+import { MN_ACTS } from "./moneycloud.js";
+import type { MnLook, MoneyCloud } from "./moneycloud.js";
 import type { BcLook } from "./bookcust.js";
 import type { LiveFind } from "./bookfind.js";
 import type { OfferCloud } from "./offercloud.js";
@@ -41,6 +43,10 @@ export abstract class MpPart<S extends { at: string; id: string; why: string; di
   protected ticks(...l: string[]): string { return `<div class="bc-needs">${l.join("")}</div>`; }
   protected form(...l: string[]): string { return `<div class="bc-form"><div class="bc-grid">${l.join("")}</div></div>`; }
   protected facts(l: readonly string[]): string { return `<ul class="bc-has">${l.map((f) => `<li>${this.k.icon("ui-check")}<span>${this.e(f)}</span></li>`).join("")}</ul>`; }
+  /** How the boxes of ts/src/moneycloud.ts are drawn here. */
+  protected mnLook(): MnLook { return { t: (k, v) => this.t(k, v), e: (x) => this.e(x), num: (n) => this.num(n), money: (n) => this.money(n), btn: (a, w, kind) => this.btn(a, w, kind === "primary" ? "primary" : "secondary"), info: (x, l, m) => this.info(x, l, m), radios: (n, label, on, l) => `<div class="fv-yes" role="radiogroup" aria-label="${this.e(label)}">${l.map(([v, w]) => `<label class="fv-opt"><input type="radio" name="sp${n}" data-in="mp:${n}" value="${this.e(v)}"${v === on ? " checked" : ""}> <span>${this.e(w)}</span></label>`).join("")}</div>` }; }
+  /** A press of one of those boxes: the page is drawn again with the answer. */
+  protected mnDo(M: MoneyCloud | null, id: string, k: string, v: string, done: () => void): boolean { if (!M || !MN_ACTS.includes(k)) return false; if (this.h.online()) void M.act(id, k, v).then(done); return true; }
   protected info(text: string, level: "info" | "warning" | "success" = "info", more: object = {}): string { return noticeHtml(this.t, { level, text, ...more }); }
   protected sub(text: string): string { return `<p class="bc-sub">${this.e(text)}</p>`; }
   protected h2(text: string): string { return `<h2 class="bc-g">${this.e(text)}</h2>`; }
