@@ -1563,6 +1563,69 @@
      "where": "ts/src/ownmore.ts, ts/src/chatcall.ts, ts/src/chatgroup.ts; web/emulators/account-site"
     },
     {
+     "id": "chat_visit",
+     "leader": "What a visitor finds beside writing: place in line, search in the answers, a notice for everybody, several matters, about the business, first words of a link, where the button stands, own website addresses, files or not",
+     "lynkomni": "Each is on the visitor's page and in the business's settings: the place in line only goes forward and a time is given only from enough answered chats; only approved answers are searched and nothing of the search is kept; a notice ends by itself on its day; each matter is a chat of its own and a pause for hurtful words holds for all; first words wait in the box and are never sent by themselves; the button is left out on chosen pages or while closed by a script that asks nobody; a visitor from another website is told, never refused",
+     "built": true,
+     "where": "catalog/chat-world.v1.json reach.site.visit; core/chat_visit.py; ts/src/chatvisit.ts; ts/src/guestchat.ts; ts/src/cwview.ts; services/chat_world.py visit, find_answers, new_matter; tests/test_chat_visit.py"
+    },
+    {
+     "id": "chat_news_later",
+     "leader": "News planned for a later time",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14",
+     "where": "claude/lynkomni-options-lynkchat.md"
+    },
+    {
+     "id": "chat_big_board",
+     "leader": "The live board on a big screen for the whole team",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14",
+     "where": "claude/lynkomni-options-lynkchat.md"
+    },
+    {
+     "id": "chat_person_hours",
+     "leader": "Working hours of each person, so the status changes by itself",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14",
+     "where": "claude/lynkomni-options-lynkchat.md"
+    },
+    {
+     "id": "chat_status_many",
+     "leader": "A lead sets the status of several people at once",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14",
+     "where": "claude/lynkomni-options-lynkchat.md"
+    },
+    {
+     "id": "chat_labels_proposed",
+     "leader": "Labels proposed from what was written",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14",
+     "where": "claude/lynkomni-options-lynkchat.md"
+    },
+    {
+     "id": "chat_orders_beside",
+     "leader": "The customer's orders beside the chat",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14",
+     "where": "claude/lynkomni-options-lynkchat.md"
+    },
+    {
+     "id": "chat_reword",
+     "leader": "Making an answer shorter or friendlier",
+     "lynkomni": "Waits for LynkRian",
+     "built": false,
+     "build_in": "14",
+     "where": "claude/lynkomni-options-lynkchat.md"
+    },
+    {
      "id": "chat_write_first",
      "leader": "Writing first to a website visitor",
      "lynkomni": "Waits for the owner's word",

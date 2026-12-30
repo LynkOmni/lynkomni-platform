@@ -7,6 +7,7 @@ import glob, json, os, re
 
 from core import bizcal
 from core import chat_desk as D
+from core import chat_visit as VI
 from core.chat import mask
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -407,6 +408,18 @@ class Inbox:
     def waiting(s, now):
         def due(c): t = s.reply(c, now); return FAR if not t or t["due"] is None else t["due"]
         return sorted((c for c in s.convs.values() if not c["assignee"] and not c["offered"] and c["state"] in ("new", "open")), key=lambda c: (due(c), -RANK[c["priority"]], c["waiting_since"], c["seq"]))
+    def place(s, conv, now):
+        """Where a waiting customer stands in line, and about how long: {"place", "minutes"}; None once somebody has the chat. Only chats that wait
+        for the same people count, and the place never goes back."""
+        l = [x for x in s.waiting(now) if not s._had_word(x["id"])]; c = next((x for x in l if x["id"] == conv), None)
+        if not c: return None
+        mine = s._groups(c, s.queue_for(c)); same = [x["id"] for x in l if s._groups(x, s.queue_for(x)) == mine]; had = c.get("place") or [None, None]
+        done = sorted((f, bizcal.minutes(s.cal(x["calendar"]), x["opened"], f)) for x in s.convs.values() if x["channel"] == c["channel"] and (f := s.first_answer(x["id"])) is not None)
+        r = VI.line(same.index(conv), [w for _, w in done], bizcal.minutes(s.cal(c["calendar"]), c["waiting_since"], now), had[1] if had[0] == c["waiting_since"] else None)
+        c["place"] = [c["waiting_since"], r["place"]]; return r
+    def _had_word(s, conv):
+        """The last word is from somebody of the team: nobody waits in line then."""
+        m = next((m for m in reversed(s.of(conv)) if m["kind"] == "public" and not m.get("removed")), None); return bool(m) and not m["from_customer"] and m["author"] != ASSISTANT
     @staticmethod
     def _speaks(a, lang): return not a["langs"] or any(l == lang or base(l) == base(lang) for l in a["langs"])
     def _could(s, a, c, q): return a["role"] != "observer" and not a["gone"] and s._speaks(a, c["lang"]) and all(k in a["skills"] for k in (q["skills"] if q else ()))

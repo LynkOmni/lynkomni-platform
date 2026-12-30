@@ -19,6 +19,7 @@ from core import chat_figures as F
 from core import chat_find as Q
 from core import chat_known as K
 from core import chat_later as T
+from core import chat_visit as VI
 from core import chat_lines as L
 from core import chat_world as W
 from core import emails as E
@@ -51,8 +52,10 @@ class ChatWorld:
         s.p, s.db = platform, platform.c.store.db
         s.words = None                                        # LynkOmni's own translation engine (services/translation.py), None until it is there
         s.db.executescript("""
-        create table if not exists cw_link(business text, link text, place text, name text, is_on int default 1, uses int default 0, primary key(business, link));
-        create table if not exists cw_guest(guest text primary key, business text, link text, device text, lang text, conv text, contact text, last int);
+        create table if not exists cw_link(business text, link text, place text, name text, is_on int default 1, uses int default 0, first text, primary key(business, link));
+        create table if not exists cw_guest(guest text primary key, business text, link text, device text, lang text, conv text, contact text, last int, next text);
+        create table if not exists cw_matter(n integer primary key autoincrement, guest text, conv text unique, subject text);
+        create index if not exists cw_matter_guest on cw_matter(guest);
         create table if not exists cw_write(guest text, at int);
         create table if not exists cw_guest_says(guest text primary key, name text, company text, yes_at int);
         create table if not exists cw_site(business text primary key, look text, privacy int default 0);
@@ -104,13 +107,15 @@ class ChatWorld:
         return s.p.billing.tier(business, "lynkchat")
 
     # ---- links and guests ------------------------------------------------------------------------------------------------------------
-    def add_link(s, business, place, name):
+    def add_link(s, business, place, name, first=""):
+        """first: words of the business that wait in the visitor's box; they are sent only by the visitor."""
+        if len(first.strip()) > VI.RULE["first_chars"]: return {"ok": False, "why": "first"}
         if place not in W.REACH["link_places"]: return {"ok": False, "why": "place"}
         if not name.strip(): return {"ok": False, "why": "empty"}
         most = CHAT_LIMITS[s._plan(business)]["links"]
         if most is not None and s._one("select count(*) from cw_link where business=? and is_on=1", business)[0] >= most: return {"ok": False, "why": "plan"}
         link = f"ln-{s._one('select count(*) from cw_link where business=?', business)[0] + 1}"
-        with s.db: s.db.execute("insert into cw_link(business, link, place, name) values(?,?,?,?)", (business, link, place, name.strip()))
+        with s.db: s.db.execute("insert into cw_link(business, link, place, name, first) values(?,?,?,?,?)", (business, link, place, name.strip(), first.strip()))
         s.p.cloud.fact(business, "ChatLinkAdded", {"link": link, "place": place})
         return {"ok": True, "id": link}
 
@@ -123,26 +128,77 @@ class ChatWorld:
     def scan(s, business, link, device, lang, at):
         """device is the phone's own random number, never a serial number. The same phone on the same link goes on with the same chat."""
         if not s._one("select 1 from cw_link where business=? and link=?", business, link): return {"ok": False, "why": "link"}
-        g = s._one("select guest from cw_guest where business=? and link=? and device=? and ?-last<=?", business, link, device, at, W.REACH["guest_days"] * W.DAY)
-        if g: return {"ok": True, "guest": g[0]}
+        first = s._one("select first from cw_link where business=? and link=?", business, link)[0] or ""
+        g = s._one("select guest, conv from cw_guest where business=? and link=? and device=? and ?-last<=?", business, link, device, at, W.REACH["guest_days"] * W.DAY)
+        if g: return {"ok": True, "guest": g[0], **({"first": first} if first and not g[1] else {})}
         guest = "gu-" + secrets.token_hex(8)
         with s.db:
-            s.db.execute("insert into cw_guest values(?,?,?,?,?,?,?,?)", (guest, business, link, device, lang, None, None, at))
+            s.db.execute("insert into cw_guest(guest, business, link, device, lang, conv, contact, last) values(?,?,?,?,?,?,?,?)", (guest, business, link, device, lang, None, None, at))
             s.db.execute("update cw_link set uses=uses+1 where business=? and link=?", (business, link))
-        return {"ok": True, "guest": guest}
+        return {"ok": True, "guest": guest, **({"first": first} if first else {})}
 
-    def set_site(s, business, look):
+    def set_site(s, business, look, today=None):
         """The chat button on a website and what a visitor is asked (chat-world.v1.json reach.site)."""
         R = W.REACH["site"]
         if look.get("picture") not in R["pictures"] or look.get("side") not in R["sides"] or look.get("size") not in R["sizes"]: return {"ok": False, "why": "choice"}
         words, closed = str(look.get("words") or "").strip(), str(look.get("closed") or "").strip()
         if len(words) > R["words_chars"] or len(closed) > R["closed_chars"]: return {"ok": False, "why": "long"}
-        kept = {**{k: look[k] for k in ("picture", "side", "size")}, "words": words, "closed": closed, **{k: bool(look.get(k)) for k in ("ask_name", "ask_company", "ask_privacy")}}
+        kept = {**{k: look[k] for k in ("picture", "side", "size")}, "words": words, "closed": closed, **{k: bool(look.get(k)) for k in ("ask_name", "ask_company", "ask_privacy")},
+                "lang": str(look.get("lang") or "en"), "hide_closed": bool(look.get("hide_closed")), "files": bool(look.get("files", True)), "find": bool(look.get("find", True)), "about": str(look.get("about") or "").strip(), "address": str(look.get("address") or "").strip()}
+        pages, hosts = (list(dict.fromkeys(f(x) for x in look.get(k) or [])) for f, k in ((VI.page, "pages"), (VI.host, "hosts"))); note = look.get("notice") or {"text": "", "ends": ""}
+        if max(len(kept["about"]), len(kept["address"])) > VI.RULE["about_chars"]: return {"ok": False, "why": "about"}
+        for x, most, why in ((pages, "pages_max", "page"), (hosts, "hosts_max", "host")):
+            if "" in x or len(x) > VI.RULE[most]: return {"ok": False, "why": why}
+        bad = VI.notice_why(note["text"], note["ends"], today or datetime.datetime.now(datetime.timezone.utc).date().isoformat())
+        if bad: return {"ok": False, "why": bad}
+        kept |= {"pages": pages, "hosts": hosts, "notice": {"text": note["text"].strip(), "ends": note["ends"]} if note["text"].strip() else None}
         with s.db: s.db.execute("insert into cw_site values(?,?,?) on conflict(business) do update set look=excluded.look, privacy=excluded.privacy", (business, json.dumps(kept, ensure_ascii=False), int(kept["ask_privacy"])))
         return {"ok": True}
     def site(s, business):
         r = s._one("select look from cw_site where business=?", business)
-        return json.loads(r[0]) if r else {"picture": "sign", "side": "right", "size": "medium", "words": "", "closed": "", "ask_name": False, "ask_company": False, "ask_privacy": False}
+        return {"picture": "sign", "side": "right", "size": "medium", "words": "", "closed": "", "ask_name": False, "ask_company": False, "ask_privacy": False, "hide_closed": False, "pages": [], "hosts": [], "files": True, "find": True, "notice": None, "about": "", "address": "", **(json.loads(r[0]) if r else {})}
+
+    # ---- what a visitor finds besides writing (core/chat_visit.py) and more than one matter with the same business
+    def visit(s, guest, at, came_from="", lang=None):
+        """Everything a visitor's page shows around the chat, read afresh: the notice of today in their language, the business in its own words, their
+        place in line, their matters, and whether they came from one of the business's own websites. Nothing of it is kept."""
+        g = s._one("select business, conv, lang from cw_guest where guest=?", guest)
+        if not g: return {"ok": False, "why": "guest"}
+        look, b = s.site(g[0]), s.p.contact.of(g[0]); cal = b.calendars[0]; off = next((c["offset"] for c in reversed(cal.get("changes") or []) if at >= c["from"]), cal["offset"])
+        say = VI.notice(look["notice"], datetime.date.fromordinal((at + off) // 1440 + 719163).isoformat())
+        return {"ok": True, "notice": s._in_words(say, look.get("lang") or "en", lang or g[2]), "about": look["about"], "address": look["address"], "hours": {k: cal[k] for k in ("days", "open", "close")}, "files": look["files"], "find": look["find"],
+                "line": s.p.contact.bridge.line(g[0], g[1], at) if g[1] else None, "matters": s.matters(guest), "own": VI.own(look["hosts"], came_from)}
+    def _in_words(s, text, source, lang):
+        """The same words in the reader's language where the engine is sure, else as they were written."""
+        from services import translation
+        if not text or not s.words or not lang or lang == source: return text
+        try: got = translation.run(s.words, [text], source, lang)
+        except Exception: return text
+        return got[0][0] or text
+    def find_answers(s, guest, text):
+        """Only answers the business wrote and somebody else approved, while its assistant is on; what was looked for is kept nowhere."""
+        g = s._one("select business, lang from cw_guest where guest=?", guest)
+        if not g or not s.site(g[0])["find"]: return []
+        a = s.p.chat_auto.answers(g[0]); lang = g[1] or "en"; cards = a.live["cards"] if a.on and a.live else []
+        return VI.find(cards, text, lang) or (VI.find(cards, text, lang.split("-")[0]) if "-" in lang else [])
+    def matters(s, guest):
+        now = s._one("select conv from cw_guest where guest=?", guest); now = now and now[0]
+        return [{"conv": c, "subject": (s.p.vault.get(w) or "") if w else "", "on": c == now} for c, w in s.db.execute("select conv, subject from cw_matter where guest=? order by n", (guest,)).fetchall()]
+    def new_matter(s, guest, subject):
+        """Another matter gets a chat of its own; it opens with its first message. A pause for hurtful words holds for all of them."""
+        g, x = s._one("select business, conv from cw_guest where guest=?", guest), subject.strip()
+        if not g: return {"ok": False, "why": "guest"}
+        if not g[1]: return {"ok": False, "why": "first_matter"}
+        if not x or len(x) > VI.RULE["matter_chars"]: return {"ok": False, "why": "long" if x else "empty"}
+        if sum(s.p.contact.bridge.is_open(g[0], m["conv"]) for m in s.matters(guest)) >= VI.RULE["matters_max"]: return {"ok": False, "why": "matters"}
+        with s.db: s.db.execute("update cw_guest set conv=null, next=? where guest=?", (s.p.vault.put(guest, "chat_matter", mask(x, WORDS["en"])["text"]), guest))
+        return {"ok": True}
+    def subject(s, conv): r = s._one("select subject from cw_matter where conv=?", conv); return (s.p.vault.get(r[0]) or "") if r and r[0] else ""
+    def go_matter(s, guest, conv):
+        with s.db: return {"ok": s.db.execute("update cw_guest set conv=?, next=null where guest=? and exists(select 1 from cw_matter where guest=? and conv=?)", (conv, guest, guest, conv)).rowcount == 1}
+    def _guest_of(s, business, conv):
+        """The visitor of any of their chats: (guest, language), or None."""
+        return s._one("select guest, lang from cw_guest where business=? and (conv=? or guest in (select guest from cw_matter where conv=?)) limit 1", business, conv, conv)
     def _yes(s, business, guest):
         """Is the yes to the privacy note there, where this business asks for it?"""
         r = s._one("select privacy from cw_site where business=?", business); return not (r and r[0]) or bool(s._one("select 1 from cw_guest_says where guest=? and yes_at is not null", guest))
@@ -167,12 +223,14 @@ class ChatWorld:
         if s._one("select count(*) from cw_write where guest=? and at>?", guest, at - 1)[0] >= W.REACH["guest_writes_per_minute"]: return {"ok": False, "why": "slow_down"}
         wait = V.may_write(s._manner(business, guest), at, text)
         if wait: return {"ok": False, "why": wait, "until": s._manner(business, guest)["until"]}
-        new = conv is None; conv = conv or uuid7()
+        new = conv is None; conv = conv or uuid7(); about = s._one("select next from cw_guest where guest=?", guest)[0] if new else None
+        if about: about = s.p.vault.put(conv, "chat_matter", s.p.vault.get(about) or "")   # kept under its own chat, so deleting that chat takes it
         with s.db:
             s.db.execute("delete from cw_write where guest=? and at<=?", (guest, at - 1))
             s.db.execute("insert into cw_write values(?,?)", (guest, at))
             s.db.execute("update cw_guest set conv=?, last=? where guest=?", (conv, at, guest))
-        bridge = s.p.contact.bridge; conv = s._now(business, conv); b, r, opened = bridge.heard(business, conv, guest, key, text, lang, at); alone = not bridge.with_person(business, guest, at)
+            if new: s.db.execute("insert into cw_matter(guest, conv, subject) values(?,?,?)", (guest, conv, about)); s.db.execute("update cw_guest set next=null where guest=?", (guest,))
+        bridge = s.p.contact.bridge; conv = s._now(business, conv); b, r, opened = bridge.heard(business, conv, guest, key, text, lang, at); alone = not bridge.with_person(business, conv, at)
         s._keep(business, conv, key, guest, True, b.by_msg[r["id"]]["text"], at); told = s._heard(business, conv, guest, key, text, at); known = "" if told or not alone else s._known_answer(business, conv, guest, text, lang, at)
         if new: s.p.cloud.fact(business, "GuestChatOpened", {"conversation_id": conv, "link": link, "language": lang})
         bridge.told(business, r, opened, at)
@@ -235,7 +293,7 @@ class ChatWorld:
         return done[-1] if done else True
 
     def _from_near(s, business, h):
-        conv = s._now(business, h["conv"]); g = s._one("select guest, lang from cw_guest where business=? and conv=?", business, conv); text = mask(h["text"], WORDS["en"])["text"]
+        conv = s._now(business, h["conv"]); g = s._guest_of(business, conv); text = mask(h["text"], WORDS["en"])["text"]
         s._keep(business, conv, h["ref"], g[0] if g else h["conv"], True, text, h["at"])
         if g: b = s.p.contact.bridge; _, r, opened = b.heard(business, conv, g[0], h["ref"], h["text"], g[1], h["at"]); b.told(business, r, opened or [], h["at"])
 
@@ -260,7 +318,7 @@ class ChatWorld:
         the original stands and says so. own_words are the business's: {"word", "to": {lang: ...}}, never the engine's guess. Nothing
         translated is kept."""
         from services import translation
-        g = s._one("select lang from cw_guest where business=? and conv=?", business, conv)
+        g = s._guest_of(business, conv); g = g and g[1:]
         rows, todo = s.read(business, conv), {}
         for i, m in enumerate(rows):
             m.update(source=(g[0] if g and g[0] else team_lang) if m["customer"] else team_lang, original=m["text"], translated=False, state=None)
@@ -318,6 +376,7 @@ class ChatWorld:
                 for row, w in s.db.execute(f"select rowid, words from {table} where business=? and conv=?", (business, other)).fetchall(): s.db.execute(f"update {table} set words=?, conv=? where rowid=?", (s.p.vault.put(conv, "chat_words", s.p.vault.get(w) or ""), conv, row))
             for table in ("cw_pin", "cw_told", "cw_side", "cw_manner", "cw_agree"): s.db.execute(f"update {table} set conv=? where business=? and conv=?", (conv, business, other))
             s.db.execute("update cw_known_told set conv=? where conv=?", (conv, other)); s.db.execute("update cw_guest set conv=? where business=? and conv=?", (conv, business, other))
+            s.db.execute("delete from cw_matter where conv=? and exists(select 1 from cw_matter where conv=?)", (other, conv)); s.db.execute("update cw_matter set conv=? where conv=?", (conv, other))
             s.db.execute("delete from cw_pin where business=? and conv=? and n not in (select n from cw_pin where business=? and conv=? order by n limit ?)", (business, conv, business, conv, W.RULES["team"]["pins_max"]))
             s.db.execute("delete from cw_aside where business=? and conv=?", (business, other)); s.db.execute("delete from cw_step where conv=?", (other,))
             s.db.execute("update cw_joined set conv=? where business=? and conv=?", (conv, business, other)); s.db.execute("insert into cw_joined values(?,?,?)", (business, other, conv))
@@ -345,11 +404,11 @@ class ChatWorld:
         conv = s._now(business, conv)
         if not s._one("select 1 from cw_msg where business=? and conv=?", business, conv): return {"ok": False, "why": "conversation"}
         n = s.p.vault.delete_subject(conv)
-        with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); [s.db.execute(f"delete from {x} where business=? and conv=?", (business, conv)) for x in ("cw_later", "cw_aside", "cw_task", "cw_pin", "cw_manner", "cw_told")]; s.db.execute("delete from cw_known_told where conv=?", (conv,)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
-        g = s._one("select guest from cw_guest where business=? and conv=?", business, conv)
+        with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); [s.db.execute(f"delete from {x} where business=? and conv=?", (business, conv)) for x in ("cw_later", "cw_aside", "cw_task", "cw_pin", "cw_manner", "cw_told")]; s.db.execute("delete from cw_known_told where conv=?", (conv,))
+        g = s._guest_of(business, conv)
         if g:                                                              # what a visitor said of themself goes with their words
             s.p.vault.delete_subject(g[0])
-            with s.db: s.db.execute("delete from cw_guest_says where guest=?", (g[0],))
+            with s.db: s.db.execute("delete from cw_guest_says where guest=?", (g[0],)); s.db.execute("update cw_guest set contact=null, next=null where guest=?", (g[0],)); s.db.execute("update cw_matter set subject=null where conv=?", (conv,))
         s.p.contact.bridge.erased(business, conv); return {"ok": True, "words": n}
 
     # ---- the phone lines (37) --------------------------------------------------------------------------------------------------------
@@ -411,7 +470,7 @@ class ChatWorld:
         rows = []
         for conv, at, who in s.db.execute("select conv, min(at), by_whom from cw_msg where business=? and customer=1 group by conv having min(at)>=? and min(at)<?", (business, frm, to)).fetchall():
             got = s._one("select min(at) from cw_msg where business=? and conv=? and customer=0 and removed is null and by_whom<>? and at>=?", business, conv, ASSISTANT, at)[0]
-            lang = s._one("select lang from cw_guest where business=? and conv=?", business, conv)
+            lang = s._guest_of(business, conv); lang = lang and lang[1:]
             rows.append({"person": who, "at": at + offset, "channel": "chat", "lang": (lang and lang[0]) or "", "waited": open_minutes(at, got if got is not None else max(at, to)), "promised": promised, "answered": got is not None})
         desk = s._one("select id from cw_job where kind='phone' and business=?", business)
         for c in s._job(desk[0], "phone")[1]["calls"] if desk else ():
@@ -509,7 +568,7 @@ class ChatWorld:
         got = s.db.execute("select n, conv, ref, words, at from cw_msg where business=? and n<? order by n desc limit ?", (business, before if before is not None else 1 << 62, most)).fetchall()
         for n, conv, ref, words, at in got:
             if conv not in who:
-                g = s._one("select contact from cw_guest where business=? and conv=?", business, conv); who[conv] = (g and g[0] and s.p.vault.get(g[0])) or ""
+                g = s._guest_of(business, conv); g = g and s._one("select contact from cw_guest where guest=?", g[0]); who[conv] = (g and g[0] and s.p.vault.get(g[0])) or ""
             rows.append({"conv": conv, "msg": ref, "at": at + offset, "text": s.p.vault.get(words) or "", "who": who[conv], "channel": "chat", "state": ""})
         return {"ok": True, "hits": Q.find(rows, ask)[:Q.RULE["max"]], "older": got[-1][0] if len(got) == most else None}
 
@@ -549,7 +608,7 @@ class ChatWorld:
         on = [{"id": i, "texts": json.loads(t), "until": u} for i, t, u in s.db.execute("select id, texts, until from cw_known where business=? and fixed=0 and until>? order by id", (business, at))]; i = K.fits(on, text, lang, at)
         if not i or s._one("select 1 from cw_known_told where known=? and who=?", i, who): return ""
         texts = next(n["texts"] for n in on if n["id"] == i); k = K.language(texts, lang); ref = f"known|{i}|{who}"
-        s._keep(business, conv, ref, ASSISTANT, False, texts[k]["say"], at); s.p.contact.bridge.assistant(business, who, ref, texts[k]["say"], at, True)
+        s._keep(business, conv, ref, ASSISTANT, False, texts[k]["say"], at); s.p.contact.bridge.assistant(business, conv, ref, texts[k]["say"], at, True)
         with s.db: s.db.execute("insert into cw_known_told values(?,?,?,?)", (i, conv, who, k)); s.db.execute("update cw_msg set answered=? where business=? and conv=? and customer=1 and answered is null", (ref, business, conv))
         return texts[k]["say"]
 
@@ -562,7 +621,7 @@ class ChatWorld:
         with s.db: s.db.execute("update cw_known set fixed=1, until=0 where id=?", (i,))
         for conv, who, k in s.db.execute("select conv, who, lang from cw_known_told where known=? order by rowid", (i,)).fetchall():
             if s._one("select 1 from cw_msg where business=? and conv=? and customer=0 and by_whom<>?", business, conv, ASSISTANT): left.append(conv); continue
-            if s._one("select 1 from cw_msg where business=? and conv=?", business, conv): s._keep(business, conv, f"fixed|{i}|{who}", ASSISTANT, False, texts[k]["done"], at); s.p.contact.bridge.assistant(business, who, f"fixed|{i}|{who}", texts[k]["done"], at); told += 1
+            if s._one("select 1 from cw_msg where business=? and conv=?", business, conv): s._keep(business, conv, f"fixed|{i}|{who}", ASSISTANT, False, texts[k]["done"], at); s.p.contact.bridge.assistant(business, conv, f"fixed|{i}|{who}", texts[k]["done"], at); told += 1
         return {"ok": True, "told": told, "left": left}
 
     def known(s, business, person):
@@ -572,7 +631,7 @@ class ChatWorld:
     def rush(s, business, person, at):
         """Words many more customers use in the last hour than in the week before. Only pointed out; read when asked and kept nowhere."""
         if not s.is_staff(business, person): return []
-        langs = dict(s.db.execute("select conv, lang from cw_guest where business=? and conv is not null", (business,)).fetchall())
+        langs = dict(s.db.execute("select m.conv, g.lang from cw_matter m join cw_guest g on g.guest=m.guest where g.business=?", (business,)).fetchall())
         return K.rush([{"person": w, "at": a, "text": s.p.vault.get(t) or "", "lang": langs.get(c) or ""} for c, w, t, a in s.db.execute("select conv, by_whom, words, at from cw_msg where business=? and customer=1 and at>? and at<=?", (business, at - 7 * W.DAY, at)).fetchall()], at)
 
     # ---- hurtful messages, covered for the team ----------------------------------------------------------------------------------------

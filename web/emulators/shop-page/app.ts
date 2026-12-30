@@ -52,6 +52,8 @@ import type { KtLook } from "../../../ts/src/checkpage.js";
 import { CkScan } from "../../../ts/src/scanview.js";
 import type { KtIssuer, KtPage } from "../../../ts/src/checktrustlive.js";
 import { GC_SIGN, GuestChat } from "../../../ts/src/guestchat.js";
+import { cvDays, cvFind } from "../../../ts/src/chatvisit.js";
+import { chatBytes, chatFileHtml } from "../../../ts/src/chatfiles.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import { countryNamer, phoneFieldHtml, wireFields } from "../../../ts/src/fields.js";
 import type { FieldCtx } from "../../../ts/src/fields.js";
@@ -147,14 +149,21 @@ function fieldCtx(): FieldCtx {
   const ctx: FieldCtx = { t, lang: W.htmlLang(), packs, packOrder: DATA.packOrder, countryName: countryNamer(W.htmlLang(), packs, t("sample_country")), onPhone: (_id, v) => { TEL.country = v.country; TEL.digits = v.digits; if (P.chat) talk(P.chat).c.typed("phone", v.valid ? v.international : ""); } };
   FCTX = { key, ctx }; return ctx;
 }
-const TALKS: Record<string, { c: GuestChat; msgs: ChatMsg[] }> = {};
+/** Each sample shop shows something else: the kitchen has a line, a notice, answers to search in and more than one matter; the corner shop's link brings first words; the music shop takes no files, and its visitor came from another website. */
+interface Talk { c: GuestChat; msgs: ChatMsg[]; all: { id: string; subject: string; msgs: ChatMsg[] }[]; on: string; next: string }
+const TALKS: Record<string, Talk> = {};
+const dayFrom = (n: number): string => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
 const opensAt = (): string => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return new Intl.DateTimeFormat(W.htmlLang(), { weekday: "long", hour: "2-digit", minute: "2-digit" }).format(d); };
-function talk(id: string): { c: GuestChat; msgs: ChatMsg[] } {
-  const had = TALKS[id]; if (had) return had; const msgs: ChatMsg[] = [], asks = id === "corner", open = id !== "music";
-  const c = new GuestChat({ look: () => ({ t, icon: (i) => icon(i), chip, clock: (m) => C.clock(m * 60_000) }), reg: CHAT, shop: () => world().shops.find((x) => x.id === id)?.name ?? "", site: () => ({ picture: "sign", side: "right", size: "medium", words: "", closed: "", askName: asks, askCompany: asks, askPrivacy: asks }),
-    now: () => Math.floor(Date.now() / 60_000), online: () => S.online, hours: () => ({ open, opens: open ? "" : opensAt(), answer: "" }), details: (d) => (asks && !d.yes ? { ok: false, why: "privacy" } : { ok: true }), msgs: () => msgs, phone: (i, label) => phoneFieldHtml(fieldCtx(), { id: i, label, country: TEL.country || S.country, digits: TEL.digits }), waits: () => !open && msgs.length > 0, reach: () => true,
-    write: (text, ref) => { const m: ChatMsg = { id: `g${ref}`, author: "customer", out: true, text, at: Math.floor(Date.now() / 60_000), state: S.online ? "sent" : "queued" }; msgs.push(m); if (S.online) later(() => { m.state = S.fail ? "failed" : "accepted"; }); return { ok: true }; } }, "gt");
-  c.open = true; return (TALKS[id] = { c, msgs });
+function talk(id: string): Talk {
+  const had = TALKS[id]; if (had) return had; const T: Talk = { c: null as unknown as GuestChat, msgs: [], all: [], on: "", next: "" }, hours = (): string[] => cvDays({ days: [1, 2, 3, 4, 5, 6], open: 480, close: 1080 }, W.htmlLang()), kitchen = id === "kitchen", asks = id === "corner", open = id !== "music";
+  const c = new GuestChat({ look: () => ({ t, icon: (i) => icon(i), chip, clock: (m) => C.clock(m * 60_000) }), reg: CHAT, shop: () => world().shops.find((x) => x.id === id)?.name ?? "", site: () => ({ picture: "sign", side: "right", size: "medium", words: "", closed: "", askName: asks, askCompany: asks, askPrivacy: asks,
+      hideClosed: false, pages: [], hosts: open ? [] : ["music.example"], files: open, find: kitchen, notice: kitchen ? { text: t("ch_g_notice_eg"), ends: dayFrom(3) } : null, about: t(kitchen ? "mk_c_restaurants" : asks ? "mk_g_groceries" : "mk_c_music_and_sound"), address: "12 Market Street" }),
+    today: () => dayFrom(0), lang: () => W.htmlLang(), days: hours, from: () => (open ? "" : "other-site.example"), first: () => (asks ? t("ch_g_message_eg") : ""),
+    line: () => (kitchen && T.msgs.length ? { place: 2, minutes: 5 } : null), find: (q) => cvFind([{ id: "sunday", title: t("ch_g_message_eg"), texts: { [W.htmlLang()]: { ask: [t("ch_g_a_open")], answer: hours().join(" ") } } }], q, W.htmlLang()),
+    matters: () => T.all.map((m) => ({ id: m.id, subject: m.subject, on: m.id === T.on })), newMatter: (s) => { if (!s.trim()) return { ok: false, why: "empty" }; if (T.all.length >= 5) return { ok: false, why: "matters" }; T.next = s.trim(); T.on = ""; T.msgs = []; return { ok: true }; }, goMatter: (m) => { const x = T.all.find((y) => y.id === m); if (x) { T.on = m; T.msgs = x.msgs; } },
+    now: () => Math.floor(Date.now() / 60_000), online: () => S.online, hours: () => ({ open, opens: open ? "" : opensAt(), answer: "" }), details: (d) => (asks && !d.yes ? { ok: false, why: "privacy" } : { ok: true }), msgs: () => T.msgs, phone: (i, label) => phoneFieldHtml(fieldCtx(), { id: i, label, country: TEL.country || S.country, digits: TEL.digits }), waits: () => !open && T.msgs.length > 0, reach: () => true,
+    write: (text, ref, files) => { const m: ChatMsg = { id: `g${ref}`, author: "customer", out: true, text, ...(files.length ? { noteHtml: files.map((f) => chatFileHtml(f, { photo: t("ch_attach"), bytes: (n) => chatBytes(n, W.htmlLang()), esc })).join("") } : {}), at: Math.floor(Date.now() / 60_000), state: S.online ? "sent" : "queued" }; if (!T.on) { T.on = `t${T.all.length + 1}`; T.all.push({ id: T.on, subject: T.next, msgs: T.msgs }); T.next = ""; } T.msgs.push(m); if (S.online) later(() => { m.state = S.fail ? "failed" : "accepted"; }); return { ok: true }; } }, "gt");
+  c.open = true; T.c = c; return (TALKS[id] = T);
 }
 const look = (): MkLook => ({ chat: (id) => `<button type="button" class="secondary" data-act="gt:to:${esc(id)}">${GC_SIGN}<span>${esc(t("ch_g_with_us"))}</span></button>`, link: (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab"), cls: "mk-link" }), t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
 /** Digits in any of the page's scripts, one decimal mark, whole minor units; null for anything else. */
@@ -432,6 +441,7 @@ function main(): void {
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && (b.tagName !== "INPUT" || b.id === "gc_yes")) act(b.dataset["act"] ?? ""); });
   $("#screen").addEventListener("change", (e) => {
+    if ((e.target as HTMLElement).dataset["file"] === "gt:file" && P.chat) { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) void talk(P.chat).c.take(f).then(draw); i.value = ""; return; }
     if ((e.target as HTMLElement).dataset["file"] === "mk:look") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) mlFile(f, (r) => { if (M.place.at !== "look") return; M.look = r; M.lookBad = !r; draw(); }); i.value = ""; return; }
     if ((e.target as HTMLElement).dataset["file"] === "mk:pic") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) pfRead("review_photo", f, f.name, prints(), chosen); i.value = ""; return; }
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";

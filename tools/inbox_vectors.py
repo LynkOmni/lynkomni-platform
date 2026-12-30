@@ -69,6 +69,7 @@ def story(seed, steps):
             elif j < .75 and m: do("hide_part", c, m, r.choice(["order", "Hello", " ", "nothing"]), r.choice(["card", "health", "none"]), r.choice(["lea", "lea", p]), now)
             elif j < .92: do("add_list", p, r.choice(["Late", "late", "Parcels", "", "x" * 31]), r.choice([{"words": "parcel"}, {"channel": "chat", "state": "open"}, {}]))
             elif b.lists: do("drop_list", r.choice([p, b.lists[0]["owner"]]), b.lists[0]["id"])
+        if seed % 2 and b.waiting(now) and r.random() < .2: do("place", r.choice([x["id"] for x in b.waiting(now)] + [c]), now)   # the place in line, as a visitor reads it
         if seed % 2 and r.random() < .1:                         # a colleague named in a note, saved replies of one's own
             j = r.random(); x = r.choice(b.saved)["id"] if b.saved else "sr-0"
             if j < .4 and c: do("write", c, p, "note", r.choice(["@Ama please look", "Ask @eva, @Ben and @Lea", "@Benno or me@ola.com", "@" + p.title()]), now, True, None)
@@ -90,6 +91,14 @@ def story(seed, steps):
         do("write", i, "lea", "public", "*Yes*, come by", now + 1, True, None, {"way": "email"}); do("write", i, "lea", "public", "Yes", now + 1, True, None, {"way": "text"}); do("set_state", i, "solved", "lea", now + 2)
         do("start", "zed", "chat", "cust-late", "org", "en", "News", now + 3); do("start", "lea", "text", "cust-late", "org", "en", "News", now + 3); do("start", "lea", "email", "cust-late", "org", "en", "Your *bread* is ready", now + 3); do("start", "lea", "email", "cust-late", "org", "en", "Again", now + 4)
         do("add_state", "lea", "On the road", "on_hold"); do("use_state", i, b.states[-1]["id"], "lea", now + 5); do("drop_state", "lea", b.states[-1]["id"])
+    if seed % 2:                                                    # the place in line: the last chats waited some minutes, three more wait now
+        for x in people: do("set_status", x, "offline", now, None)
+        for n, w in enumerate([8, 12, 9, 20, 11, 7]):
+            i = b.open("chat", f"line{n}", "org", "en", "", now)["id"]; out.append(["open", ["chat", f"line{n}", "org", "en", "", now], {"ok": True, "id": i}]); do("from_customer", i, "Hello", now, None, None); do("write", i, "lea", "public", "Hello", now + w, True, None); do("set_state", i, "solved", "lea", now + w)
+        do("set_status", "lea", "offline", now + 20, None); now += 20; ids = []
+        for n in range(3): i = b.open("chat", f"next{n}", "org", "en", "", now + n)["id"]; out.append(["open", ["chat", f"next{n}", "org", "en", "", now + n], {"ok": True, "id": i}]); do("from_customer", i, "Hello", now + n, None, None); ids.append(i)
+        for m in (3, 5, 9, 40): [do("place", i, now + m) for i in ids]
+        do("set_priority", ids[2], "urgent", "lea", now + 40); [do("place", i, now + 41) for i in ids]
     out.append(["picture", [now], picture(b, now)]); return out
 
 

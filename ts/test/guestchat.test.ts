@@ -7,6 +7,8 @@ import { CwOwn } from "../src/cwown.js";
 import { LiveInbox } from "../src/inboxlive.js";
 import { GuestChat } from "../src/guestchat.js";
 import type { GcPort } from "../src/guestchat.js";
+import { cvDays } from "../src/chatvisit.js";
+import { GC_SITE } from "../src/chatreach.js";
 import type { GcSite } from "../src/chatreach.js";
 import { CHAT } from "../src/chat.generated.js";
 import type { ChatMsg } from "../src/chatview.js";
@@ -19,10 +21,10 @@ const make = () => {
   const put = (k: string, x: string): void => { v.input(`of:cw:f:${k}`, x); }, tap = (a: string): boolean | null => { v.act(`of:cw:${a}`); return v.note ? v.note.ok : null; }; return { I, v, put, tap };
 };
 const t = (k: string, v: Record<string, string | number> = {}): string => `${k}${Object.values(v).map((x) => `(${x})`).join("")}`;
-const plain: GcSite = { picture: "sign", side: "right", size: "medium", words: "", closed: "", askName: false, askCompany: false, askPrivacy: false };
+const plain: GcSite = GC_SITE;
 function port(o: Partial<GcPort> & { s?: Partial<GcSite> } = {}): { g: GuestChat; msgs: ChatMsg[]; got: string[]; said: { name: string; company: string; yes: boolean }[] } {
   const msgs: ChatMsg[] = [], got: string[] = [], said: { name: string; company: string; yes: boolean }[] = [], s = { ...plain, ...o.s };
-  const g = new GuestChat({ look: () => ({ t, icon: () => "", chip: () => "", clock: String }), reg: CHAT, shop: () => "Corner <Shop>", site: () => s, now: () => 5, online: () => true, hours: () => ({ open: true, opens: "", answer: "10:05" }),
+  const g = new GuestChat({ look: () => ({ t, icon: () => "", chip: () => "", clock: String }), reg: CHAT, today: () => "2026-12-22", lang: () => "en", shop: () => "Corner <Shop>", site: () => s, now: () => 5, online: () => true, hours: () => ({ open: true, opens: "", answer: "10:05" }),
     details: (d) => { said.push(d); return s.askPrivacy && !d.yes ? { ok: false, why: "privacy" } : { ok: true }; }, write: (text, ref) => { msgs.push({ id: ref, author: "customer", out: true, text, at: 5, state: "accepted" }); return { ok: true }; }, msgs: () => msgs, waits: () => false, reach: (k, v) => { got.push(`${k}:${v}`); return true; }, ...o }, "x");
   return { g, msgs, got, said };
 }
@@ -53,4 +55,38 @@ test("the business tries it: the visitor's words land in the team's inbox with t
   const c = I.convs.at(-1)!; assert.equal(I.of(c.id).at(-1)!.text, "Do you open on Sunday?"); assert.equal(v.reach.guestName(c.customer), "Aline");
   g("reach"); box("email", "aline@example.com"); g("reach"); assert.ok(!JSON.stringify([...v.reach.guests.values()]).includes("@")); d = v.draw("cht_look"); assert.ok(d.includes("aline@example.com"));   // only the visitor sees it, on their own screen
   assert.deepEqual(v.reach.seenBy(c.id), { name: "Aline", reach: true, contact: null }); v.reach.forget(c.customer); assert.equal(v.reach.guestName(c.customer), ""); assert.equal(v.reach.seenBy(c.id).reach, false);
+});
+
+test("a notice until its day, the shop's own words about itself, and a word when the visitor came from elsewhere", () => {
+  const s = { notice: { text: "Closed <Friday>", ends: "2026-12-22" }, about: "Fresh bread", address: "12 Market Street", hosts: ["shop.example"] }, h = port({ s, days: () => ["Monday: 08:00"], from: () => "https://www.shop.example/a" }).g.html();
+  assert.ok(h.includes("Closed &lt;Friday&gt;") && h.includes("Fresh bread") && h.includes("Monday: 08:00") && h.includes("12 Market Street") && !h.includes("ch_g_elsewhere"));
+  assert.ok(port({ s, from: () => "https://other.example" }).g.html().includes("ch_g_elsewhere(other.example)(Corner &lt;Shop&gt;)")); assert.ok(!port({ s, today: () => "2026-12-23" }).g.html().includes("Friday")); assert.ok(!port().g.html().includes("ch_g_about"));
+});
+test("searching the shop's answers: only while it is on, and an answer opens and closes", () => {
+  const find = (q: string) => (q === "open" ? [{ id: "a", title: "When?", answer: "At 8" }] : []), { g } = port({ find }); assert.ok(g.html().includes("gc_find") && !g.html().includes("ch_g_find_none"));
+  g.typed("find", "zzz"); assert.ok(g.html().includes("ch_g_find_none")); g.typed("find", "open"); assert.ok(g.html().includes("At 8") && !g.html().includes("<details class=\"gc-more\" open")); g.doAct("seen:a"); assert.ok(g.html().includes('<details class="gc-more" open')); assert.ok(!port({ find, s: { find: false } }).g.html().includes("gc_find"));
+});
+test("the place in line is said with a time only when one is known; first words wait in the box and are never sent by themselves", () => {
+  assert.ok(port({ line: () => ({ place: 2, minutes: null }) }).g.html().includes("ch_g_line(2) ch_g_line_free")); assert.ok(port({ line: () => ({ place: 2, minutes: 5 }) }).g.html().includes("ch_line_waiting(2)(5)"));
+  const { g, msgs } = port({ first: () => "About table 4" }); assert.ok(g.html().includes(">About table 4</textarea>") && !msgs.length); g.typed("text", ""); assert.ok(!g.html().includes("About table 4"));
+});
+test("a file is taken only where the shop takes files, and can be left out again", async () => {
+  const pdf = { name: "order.pdf", size: 9, arrayBuffer: async () => new TextEncoder().encode("%PDF-1.4\n%").buffer } as unknown as File, no = port({ s: { files: false } }).g; assert.ok(no.html().includes("ch_g_no_files") && !no.html().includes('type="file"')); await no.take(pdf); assert.equal(no.bad, "ch_g_why_file");
+  const sent: number[] = [], { g } = port({ write: (_t, _r, f) => { sent.push(f.length); return { ok: true }; } }); await g.take(pdf); assert.equal(g.bad, ""); assert.ok(g.html().includes("ch_g_drop(order.pdf)")); g.doAct(`drop:${g.files[0]!.id}`); assert.equal(g.files.length, 0); await g.take(pdf); g.doAct("send"); assert.deepEqual(sent, [1]); assert.equal(g.files.length, 0);
+});
+test("in the business: every setting is checked, a second matter gets a chat of its own, and forgetting takes what it was about", () => {
+  const { I, v, put, tap } = make(), g = (a: string): void => { v.act(`of:cw:g:${a}`); }, box = (k: string, x: string): boolean => v.input(`of:cw:g:${k}`, x);
+  for (const [k, bad, good] of [["btpages", "contact", "/contact, /help"], ["bthosts", "shop", "https://www.shop.example/a"], ["btabout", "x".repeat(301), "Fresh bread"]] as const) { put(k, bad); assert.equal(tap("site"), false, k); put(k, good); assert.ok(tap("site"), k); }
+  put("btnotice", "Closed on Friday"); assert.equal(tap("site"), false); put("btends", "2027-06-01"); assert.equal(tap("site"), false); put("btends", "2026-12-24"); assert.ok(tap("site")); assert.deepEqual([v.reach.site.hosts, v.reach.site.pages], [["shop.example"], ["/contact", "/help"]]);
+  let d = v.draw("cht_look"); assert.ok(d.includes("Closed on Friday") && d.includes("Fresh bread") && d.includes("id=&quot;lynkchat&quot;") && /&lt;script/.test(d)); put("btpages", ""); assert.ok(tap("site")); assert.ok(!/&lt;script/.test(v.draw("cht_look"))); put("bthide", "yes"); assert.ok(tap("site")); assert.ok(!/timeZone/.test(v.draw("cht_look")), "open day and night"); I.calendars[0] = { ...I.calendars[0]!, days: [1, 2, 3, 4, 5, 6], open: 480, close: 1080 }; assert.ok(/timeZone/.test(v.draw("cht_look")));
+  put("place", "window"); put("name", "Table 4"); put("first", "x".repeat(201)); assert.equal(tap("addlink"), false); put("first", "I am at table 4"); assert.ok(tap("addlink")); assert.equal(v.reach.links.at(-1)!.first, "I am at table 4");
+  g("open"); box("text", "Is my cake ready?"); g("send"); const one = I.convs.at(-1)!; g("new"); g("make"); assert.ok(v.draw("cht_look").includes(EN["ch_g_why_subject"]!)); box("subject", "An invoice"); g("make"); assert.equal(I.convs.length, I.convs.indexOf(one) + 1); box("text", "Please send it"); g("send");
+  const two = I.convs.at(-1)!; assert.notEqual(two.id, one.id); assert.deepEqual([two.customer, two.subject, I.of(one.id).length], [one.customer, "An invoice", 1]); g(`go:${one.id}`); box("text", "And the candles?"); g("send"); assert.deepEqual([I.of(one.id).length, I.of(two.id).length], [2, 1]);
+  assert.ok(v.draw("cht_look").includes("An invoice")); v.reach.forget(one.customer); assert.ok(!JSON.stringify([...v.reach.guests.values()]).includes("invoice"));
+  for (let n = 3; n <= 5; n++) { g("new"); box("subject", `Matter ${n}`); g("make"); box("text", "Hello"); later += 2; g("send"); } g("new"); box("subject", "One more"); g("make"); assert.ok(v.draw("cht_look").includes(EN["ch_g_why_matters"]!)); later = 0;
+});
+
+test("opening hours are said the reader's own way", () => {
+  assert.deepEqual(cvDays({ days: [1, 2, 3, 4, 5, 6], open: 480, close: 1080 }, "en").map((x) => x.replace(/\s/g, " ")), ["Monday – Saturday: 8:00 AM – 6:00 PM"]); assert.match(cvDays({ days: [5, 1, 3], open: 480, close: 720 }, "fr")[0]!, /^lundi, mercredi et vendredi:/);
+  assert.equal(cvDays({ days: [1, 2, 3, 4, 5, 6, 7], open: 0, close: 1440 }, "en", "All day")[0]!.replace(/\s/g, " "), "Monday – Sunday: All day"); assert.deepEqual(cvDays({ days: [], open: 0, close: 0 }, "en"), []);
 });

@@ -18,6 +18,7 @@ import { findChats } from "../src/chatfind.js";
 import { kpFits, kpProblem, kpRush } from "../src/chatknown.js";
 import { cvKind, cvOwn, mnMay, mnMistake, mnNew, mnStep } from "../src/chatcover.js";
 import { chatStaff, chatFigures } from "../src/chatfigures.js";
+import { cvFind, cvHost, cvLine, cvNotice, cvNoticeWhy, cvOurs, cvPage } from "../src/chatvisit.js";
 import type { BizCalendar } from "../src/bizcal.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/chat-world.v1.json", import.meta.url).pathname, "utf8")) as Record<string, never[]>;
@@ -123,4 +124,15 @@ test("a shared problem is found, answered and refused the same", () => {
   for (const c of fits) assert.equal(kpFits(c.in[0], c.in[1], c.in[2], c.in[3]), c.out);
   for (const c of rush) assert.deepEqual(kpRush(c.rows.map(([person, at, text, lang]: Any) => ({ person, at, text, lang })), c.at), c.out);
   for (const c of V["known_problem"] as unknown as Any[]) assert.equal(kpProblem(c.in[0], c.in[1]), c.out, JSON.stringify(c.in));
+});
+
+test("what a visitor finds beside the chat is the same on the device and in the cloud", () => {
+  const v = V["visit"] as unknown as Record<string, Any[]>;
+  for (const [text, day, want] of v["why"]!) assert.equal(cvNoticeWhy(text, day, "2026-12-30"), want, `${text} ${day}`);
+  for (const [ends, today, want] of v["shown"]!) assert.equal(cvNotice({ text: "Hello", ends }, today), want, `${ends} ${today}`);
+  for (const [x, want] of v["host"]!) assert.equal(cvHost(x), want, x); for (const [x, want] of v["page"]!) assert.equal(cvPage(x), want, x);
+  for (const [hosts, from, want] of v["own"]!) assert.equal(cvOurs(hosts, from), want, from);
+  for (const [ahead, waits, waited, had, want] of v["line"]!) assert.deepEqual(cvLine(ahead, waits, waited, had), want);
+  for (const [text, lang, want] of v["find"]!) assert.deepEqual(cvFind(v["cards"] as never, text, lang), want, text);
+  assert.ok(v["find"]!.some((x) => x[2].length) && v["line"]!.some((x) => x[4].minutes) && v["why"]!.some((x) => x[2] === "day"));
 });

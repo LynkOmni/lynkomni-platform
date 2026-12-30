@@ -12,36 +12,38 @@ WAY = "chat"
 class ChatBridge:
     def __init__(s, p): s.p, s.wait = p, []
     def _guest(s, m, conv=None, guest=None):
-        """(guest, chat, language) of a website visitor of this business, or None."""
-        return s.p.chat_world._one(f"select guest, conv, lang from cw_guest where business=? and {'guest' if guest else 'conv'}=? limit 1", m, guest or s.p.chat_world._now(m, conv))
-    def _box(s, m, guest):
-        """The inbox and the visitor's newest chat in it, or None while they have none there."""
-        b = s.p.contact.of(m); i = b.newest.get(guest)
+        """(guest, chat, language) of a website visitor of this business, or None. Each matter of theirs is a chat of its own."""
+        w = s.p.chat_world
+        if guest: return w._one("select guest, conv, lang from cw_guest where business=? and guest=?", m, guest)
+        conv = w._now(m, conv); g = w._guest_of(m, conv); return (g[0], conv, g[1]) if g else None
+    def _box(s, m, page):
+        """The inbox and the newest chat in it for this chat of the visitor's page, or None while there is none."""
+        b = s.p.contact.of(m); i = b.pages.get(page)
         while i and b.convs[i].get("joined"): i = b.convs[i]["joined"]
         return b, i
 
     # ---- from the visitor to the team
     def heard(s, m, conv, guest, ref, text, lang, at):
         """A visitor's message comes into the inbox; nobody is told yet, so what LynkOmni already knows can be answered first."""
-        b, i = s._box(m, guest)
+        b, i = s._box(m, conv)
         if i is None: b.first = conv if conv not in b.convs else None
-        r, new = s.p.contact._in(m, WAY, guest, text, lang or "en", "", None, ref, i, at, ref=ref); return b, r, new
+        r, new = s.p.contact._in(m, WAY, guest, text, lang or "en", s.p.chat_world.subject(conv) if i is None else "", None, ref, i, at, ref=ref); b.shows(r["conv"], conv); return b, r, new
     def told(s, m, r, new, at): wait, s.wait = s.wait, []; s.p.contact._in_told(m, r, new or [], at, wait)
-    def assistant(s, m, guest, ref, text, at, answers=False):
+    def assistant(s, m, page, ref, text, at, answers=False):
         """What the business approved for everybody (a known problem) stands in the inbox too, as the assistant's. As an answer it is told right after
         the message it answers."""
-        b, i = s._box(m, guest)
+        b, i = s._box(m, page)
         if not i: return
         r = b.put_in(i, I.ASSISTANT, text, at, [x["id"] for x in b.unanswered(i)] if answers else []); b.fix(i, r["id"], ref=ref)
         if answers: s.wait.append((i, r))
         else: s.p.contact._said(m, i, "assistant", r)
-    def with_person(s, m, guest, at): b, i = s._box(m, guest); return bool(i) and b.with_person(i, at)
+    def with_person(s, m, page, at): b, i = s._box(m, page); return bool(i) and b.with_person(i, at)
 
     # ---- from a device of the team (written online or not) to both
     def answered(s, m, conv, ref, person, text, at, refs):
         g = s._guest(m, conv)
         if not g: return
-        b, i = s._box(m, g[0])
+        b, i = s._box(m, g[1])
         if not i: return
         r = b.put_in(i, person, text, at, [x["id"] for x in b.of(i) if x.get("ref") in refs]); b.fix(i, r["id"], ref=ref); s.p.contact._said(m, i, "business", r); s.p.contact._settle(m, at)
 
@@ -51,9 +53,10 @@ class ChatBridge:
         b = s.p.contact.of(m); c = b.convs[conv]
         if msg.get("ref") or msg["channel"] != WAY or not str(c["customer"]).startswith("gu-"): return
         g = s._guest(m, guest=c["customer"]); w = s.p.chat_world
-        if not g or not g[1]: return
-        ref = f"in|{msg['id']}"; b.fix(conv, msg["id"], ref=ref)
-        w._keep(m, g[1], ref, c["customer"] if msg["from_customer"] else msg["author"], msg["from_customer"], msg["text"], msg["at"]); s.to_visitor(m, conv)
+        page = c.get("page") or (g and g[1])
+        if not g or not page: return
+        b.shows(conv, page); ref = f"in|{msg['id']}"; b.fix(conv, msg["id"], ref=ref)
+        w._keep(m, page, ref, c["customer"] if msg["from_customer"] else msg["author"], msg["from_customer"], msg["text"], msg["at"]); s.to_visitor(m, conv)
     def to_visitor(s, m, conv):
         """The visitor's page shows each message as the inbox has it now: its words, what was corrected, taken back or hidden, and what is answered."""
         b, w = s.p.contact.of(m), s.p.chat_world; c = b.convs.get(conv)
@@ -75,7 +78,7 @@ class ChatBridge:
         g = s._guest(m, conv)
         if not g: return
         b, w = s.p.contact.of(m), s.p.chat_world; rows = {r: x for r, *x in w.db.execute("select ref, words, edited, removed, hidden, answered from cw_msg where business=? and conv=?", (m, g[1])).fetchall()}
-        for c in b.chats_of(g[0]):
+        for c in b.shown_on(g[1]):
             mine = [x for x in b.of(c["id"]) if x.get("ref") in rows]; name = {x["ref"]: x["id"] for x in mine}
             for x in mine:
                 words, *marks, answered = rows[x["ref"]]; text = s.p.vault.get(words) or ""; new = {"text": text, "answered_by": name.get(answered) if x["from_customer"] else None}
@@ -91,9 +94,12 @@ class ChatBridge:
         """The two chats of one visitor are one on the page; in the inbox too, where its own rule allows it. Otherwise both keep showing the one chat."""
         b = s.p.contact.of(m); i, o = (next((c["id"] for c in reversed(b.convs.values()) if c["id"] == x), None) for x in (keep, other))
         if i and o: b.join(i, o, person, at)
+        for c in b.shown_on(other): b.shows(c["id"], keep)
+    def line(s, m, page, at): b, i = s._box(m, page); return b.place(i, at) if i else None
+    def is_open(s, m, page): b, i = s._box(m, page); return bool(i) and b.convs[i]["state"] != "closed"
     def erased(s, m, conv):
         """A chat the customer had deleted: its words go out of the inbox too, notes included; the counts stay."""
         g = s._guest(m, conv)
         if not g: return
         b = s.p.contact.of(m)
-        for c in b.chats_of(g[0]): b.erase(c["id"])
+        for c in b.shown_on(g[1]): b.erase(c["id"])

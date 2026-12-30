@@ -8,7 +8,7 @@ from core import chat_rules as R
 from core import inbox as I
 from identity.arrive_safe import uuid7
 
-CHAT = ("open", "assign", "from_customer", "write", "assist", "to_people", "remind", "set_state", "use_state", "give_to", "set_priority", "add_label", "drop_label", "correct", "take_back", "join", "hide_part", "tag", "use_saved", "accept", "decline", "to_lead", "transfer", "put_in", "fix", "erase", "look", "start")
+CHAT = ("open", "assign", "from_customer", "write", "assist", "to_people", "remind", "set_state", "use_state", "give_to", "set_priority", "add_label", "drop_label", "correct", "take_back", "join", "hide_part", "tag", "use_saved", "accept", "decline", "to_lead", "transfer", "put_in", "fix", "erase", "look", "start", "shows", "place")
 SET = ("add_state", "drop_state", "set_hours", "add_list", "drop_list", "add_saved", "set_saved", "drop_saved", "add_agent", "add_custom", "leave", "set_status", "add_queue", "route", "tick")
 RULES = ("add", "try_", "ask", "yes", "pause", "resume", "remove", "look")
 ANSWERS = ("save_card", "remove_card", "set_words", "set_tests", "test", "approve", "switch_on", "handle", "pick", "ask_person", "helped", "tick")
@@ -72,7 +72,7 @@ class Refs(dict):
 class Centre(I.Inbox):
     """One business's inbox: the same engine, with the platform's own ids for what is kept and told."""
     def __init__(s, store=None, business=""):
-        s.deep, s.dirty, s.store, s.business, s.first, s.newest = 1, set(), store, business, None, {}; s.holds, s.busy = {}, {}
+        s.deep, s.dirty, s.store, s.business, s.first, s.pages = 1, set(), store, business, None, {}; s.holds, s.busy = {}, {}
         super().__init__(); s.refs = Refs()
         if store: store.load(s)
         s.deep = 0; s.dirty.clear()
@@ -98,10 +98,15 @@ class Centre(I.Inbox):
         return sum(1 for c in s.busy.get(agent, {}).values() if c["channel"] == ch and ((c["offered"] or {}).get("to") == agent or (c["state"] in ("new", "open") and not (quiet and now - c["last"] >= I.CC["inactive_minutes"]))))
     def open(s, channel, customer, *a, **k):
         r = super().open(channel, customer, *a, **k)
-        if r["ok"]: s.newest[customer] = r["id"]; s.dirty.add(r["id"])
+        if r["ok"]: s.dirty.add(r["id"])
         return r
+    def shows(s, conv, page):
+        """This chat stands on a visitor's page as that one; the newest is the one that goes on."""
+        c = s.convs[conv]; s.pages[page] = conv
+        if c.get("page") != page: c["page"] = page
+        return {"ok": True}
+    def shown_on(s, page): return [c for c in s.convs.values() if c.get("page") == page]
     def unanswered(s, conv): return [m for m in super().unanswered(conv) if not m.get("removed")]
-    def chats_of(s, customer): return [c for c in s.convs.values() if c["customer"] == customer]
     def put_in(s, conv, person, text, at, answers):
         """What already reached the customer stands here too, whatever state the chat is in."""
         c = s.convs[conv]; i = s._id("m"); mine = [m for m in s.unanswered(conv) if m["id"] in answers]
@@ -177,7 +182,7 @@ class ChatStore:
         if text is not None: s.last[(m, kind)] = text
         return unpack(text) if text else None
     @staticmethod
-    def settings(b): return {k: v for k, v in vars(b).items() if k not in (*PER_CHAT, "deep", "dirty", "store", "business", "first", "newest", "holds", "busy")}
+    def settings(b): return {k: v for k, v in vars(b).items() if k not in (*PER_CHAT, "deep", "dirty", "store", "business", "first", "pages", "holds", "busy")}
     def save(s, b):
         m = b.business; s.seal(m, "inbox", s.settings(b))
         for i in [c for c in b.dirty if c in b.convs]:
@@ -188,7 +193,8 @@ class ChatStore:
         for ref in s.db.execute("select sealed from cc_chat where business=? order by seq", (b.business,)).fetchall():
             text = s.p.vault.get(ref[0])
             if not text: continue
-            x = json.loads(text); c = x["c"]; b.convs[c["id"]] = c; b._has(c); b.newest[c["customer"]] = c["id"]
+            x = json.loads(text); c = x["c"]; b.convs[c["id"]] = c; b._has(c)
+            if c.get("page"): b.pages[c["page"]] = c["id"]
             b.msgs[c["id"]] = x["m"]
             for y in x["m"]:
                 b.by_msg[y["id"]] = y

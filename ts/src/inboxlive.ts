@@ -10,6 +10,7 @@
  *  an event. Routing never reads a customer's value. */
 import { SERVICE } from "./service.generated.js";
 import { ALWAYS, bizAdd, bizMinutes, bizProblems } from "./bizcal.js";
+import { cvLine } from "./chatvisit.js";
 import type { BizCalendar } from "./bizcal.js";
 import { CHAT } from "./chat.generated.js";
 import { mask } from "./chat.js";
@@ -35,6 +36,7 @@ export interface InMessage { id: string; conv: string; kind: InKind; author: str
 export interface InFile { id: string; kind: "photo" | "file"; name: string; size: number }
 export interface InList { id: string; owner: string; name: string; ask: { words: string; channel: string; state: string } }
 export interface Conversation {
+  /** Since when it waits, and the place in line its customer was shown last: it never goes back. */ place?: [number, number];
   id: string; seq: number; /** The business's own name for its state. */ own: string | null; channel: InChannel; customer: string; org: string; lang: string; assignee: string | null; subject: string; opened: number; last: number;
   state: CcState; priority: CcPriority; tags: string[]; group: string | null; calendar: string; offered: { to: string; at: number } | null; declined: string[];
   waitingSince: number; log: { state: CcState; at: number }[]; solvedAt: number | null; history: { at: number; what: string; by: string }[];
@@ -114,18 +116,18 @@ export class LiveInbox {
   /** The customer writes (on the conversation's channel or another one LynkOmni carries); waiting or solved conversations open again. */
   /** ref is the channel's own number for the message: the same one delivered again changes nothing. A conversation that is closed, or
    *  solved longer ago than reopen_days, stays closed and the message opens a new one that names it: no customer's words are lost. */
-  fromCustomer(conv: string, text: string, at: number, channel?: InChannel, ref?: string): InRes {
+  fromCustomer(conv: string, text: string, at: number, channel?: InChannel, ref?: string, files: InFile[] = []): InRes {
     const c = this.conv(conv); if (!c) return { ok: false, why: "conversation" };
-    if (c.joined) return this.fromCustomer(c.joined, text, at, channel, ref);     // the chat went into another one
-    if (!text.trim()) return { ok: false, why: "empty" };
+    if (c.joined) return this.fromCustomer(c.joined, text, at, channel, ref, files);     // the chat went into another one
+    if (!text.trim() && !files.length) return { ok: false, why: "empty" }; if (files.length > IN_DESK.files_max) return { ok: false, why: "files" };
     const key = ref ? `${channel ?? c.channel}|${ref}` : "", had = key ? this.refs.get(key) : undefined;
     if (had) return { ok: true, id: had.id, conv: had.conv };
     const wait = this.guard?.may(c, text, at); if (wait) return { ok: false, why: wait };
     if (c.state === "closed" || (c.state === "solved" && at - (c.solvedAt ?? at) > CC.reopen_days * 1440)) {
       const next = this.convs.find((x) => x.follows === conv && x.state !== "closed"), to = next?.id ?? this.open(channel ?? c.channel, c.customer, c.org, c.lang, c.subject, at, { priority: c.priority, tags: c.tags, group: c.group, calendar: c.calendar }).id!;
-      this.conv(to)!.follows = conv; return { ...this.fromCustomer(to, text, at, channel, ref), why: "closed" };
+      this.conv(to)!.follows = conv; return { ...this.fromCustomer(to, text, at, channel, ref, files), why: "closed" };
     }
-    const id = this.id("m"), safe = this.hide(c, text), m: InMessage = { id, conv, kind: "public", author: c.customer, fromCustomer: true, text: safe.text, at, channel: channel ?? c.channel, answers: [], answeredBy: null, ...(ref ? { ref } : {}) };
+    const id = this.id("m"), safe = this.hide(c, text), m: InMessage = { id, conv, kind: "public", author: c.customer, fromCustomer: true, text: safe.text, at, channel: channel ?? c.channel, answers: [], answeredBy: null, ...(ref ? { ref } : {}), ...(files.length ? { files } : {}) };
     this.keep(m); if (key) this.refs.set(key, m);
     c.last = Math.max(c.last, at);
     const again = c.state === "pending" || c.state === "on_hold" || c.state === "solved"; if (again) this.move(c, "open", at, "customer");
@@ -488,6 +490,15 @@ export class LiveInbox {
     const due = (c: Conversation): number => { const t = this.reply(c, now); return t?.due ?? Number.MAX_SAFE_INTEGER; };
     const list = this.convs.filter((c) => !c.assignee && !c.offered && (c.state === "new" || c.state === "open")), by = new Map(list.map((c) => [c, due(c)]));
     return list.sort((x, y) => by.get(x)! - by.get(y)! || CC_RANK[y.priority] - CC_RANK[x.priority] || x.waitingSince - y.waitingSince || x.seq - y.seq);
+  }
+  /** Where a waiting customer stands in line, and about how long; null once somebody has the chat. Only chats that wait for the same people count,
+   *  and the place never goes back. */
+  place(conv: string, now: number): { place: number; minutes: number | null } | null {
+    const had = (id: string): boolean => { const m = this.of(id).filter((x) => x.kind === "public" && !x.removed).at(-1); return !!m && !m.fromCustomer && m.author !== IN_ASSISTANT; };   // the last word is from the team: nobody waits in line then
+    const l = this.waiting(now).filter((x) => !had(x.id)), c = l.find((x) => x.id === conv); if (!c) return null; const who = (x: Conversation): string => JSON.stringify(this.groupsFor(x, this.queueFor(x))), mine = who(c);
+    const done = this.convs.filter((x) => x.channel === c.channel).flatMap((x) => { const f = this.firstAnswer(x.id); return f === null ? [] : [[f, bizMinutes(this.cal(x.calendar), x.opened, f)] as const]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const r = cvLine(l.filter((x) => who(x) === mine).indexOf(c), done.map((x) => x[1]), bizMinutes(this.cal(c.calendar), c.waitingSince, now), c.place?.[0] === c.waitingSince ? c.place[1] : null);
+    c.place = [c.waitingSince, r.place]; return r;
   }
   private speaks(a: CcAgent, lang: string): boolean { return !a.langs.length || a.langs.some((l) => l === lang || inBase(l) === inBase(lang)); }
   /** Could this person ever take it: their role, language and the skills it needs, whatever they are doing now. */

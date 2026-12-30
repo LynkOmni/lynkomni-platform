@@ -5,17 +5,20 @@
  *  with no other product; prices and stock come through a door. Times are whole minutes since 1970 (UTC), money whole minor units.
  *  No log line holds a customer's words, number or email address. */
 import { CHAT_WORLD } from "./chatworld.generated.js";
-import type { LiveInbox } from "./inboxlive.js";
+import { CVI, cvHost, cvNoticeWhy, cvPage } from "./chatvisit.js";
+import type { CvNotice } from "./chatvisit.js";
+import type { InFile, LiveInbox } from "./inboxlive.js";
 
 const RE = CHAT_WORLD.reach;
 export type CwPlan = keyof typeof CHAT_WORLD.plans;
 export type RePlace = (typeof RE.link_places)[number];
 export interface CwRes { ok: boolean; why?: string; id?: string }
-export interface ReLink { id: string; place: RePlace; name: string; group: string | null; branch: string | null; hello: Record<string, string>; on: boolean; uses: number }
+export interface ReLink { id: string; place: RePlace; name: string; group: string | null; branch: string | null; hello: Record<string, string>; /** Words that wait in the visitor's box; they change them or send them. */ first: string; on: boolean; uses: number }
 /** The chat button on a website and what a visitor is asked. */
-export interface GcSite { picture: "sign" | "logo"; side: "right" | "left"; size: "small" | "medium" | "large"; words: string; closed: string; askName: boolean; askCompany: boolean; askPrivacy: boolean }
+export interface GcSite { picture: "sign" | "logo"; side: "right" | "left"; size: "small" | "medium" | "large"; words: string; closed: string; askName: boolean; askCompany: boolean; askPrivacy: boolean; /** Left out while closed, and only on pages that begin so. */ hideClosed: boolean; pages: string[]; /** The business's own websites. */ hosts: string[]; /** May a visitor send photos and files. */ files: boolean; /** May a visitor search the approved answers. */ find: boolean; notice: CvNotice | null; about: string; address: string }
+export const GC_SITE: GcSite = { picture: "sign", side: "right", size: "medium", words: "", closed: "", askName: false, askCompany: false, askPrivacy: false, hideClosed: false, pages: [], hosts: [], files: true, find: true, notice: null, about: "", address: "" };
 const RE_SITE = RE.site;
-export interface ReGuest { /** What they chose to say of themselves, and when they said yes to the privacy note. */ name: string; company: string; yes: number | null; id: string; link: string; lang: string; conv: string | null; contact: { kind: "email" | "phone"; ref: string } | null; at: number; last: number; writes: number[] }
+export interface ReGuest { /** What they chose to say of themselves, and when they said yes to the privacy note. */ name: string; company: string; yes: number | null; id: string; link: string; lang: string; /** The chat they are in now, and each matter they opened, oldest first. */ conv: string | null; matters: { conv: string; subject: string }[]; /** What the next chat is about. */ next: string; contact: { kind: "email" | "phone"; ref: string } | null; at: number; last: number; writes: number[] }
 export interface ReItem { id: string; name: string; price: number; currency: string; per: string }
 export interface ReOrder { id: string; phone: string; item: string; quantity: number; total: number; currency: string; place: string; at: number }
 export interface ReCall { phone: string; way: "text" | "voice"; step: (typeof RE.phone_steps)[number]; item: string | null; quantity: number; price: number; currency: string; place: string; at: number; lastRef: string; lastOut: ReSay }
@@ -26,10 +29,15 @@ const RE_COLOURS = ["green", "yellow", "blue", "orange", "violet", "red", "grey"
 
 export class LiveReach {
   links: ReLink[] = []; guests = new Map<string, ReGuest>(); orders: ReOrder[] = []; calls = new Map<string, ReCall>();
-  site: GcSite = { picture: "sign", side: "right", size: "medium", words: "", closed: "", askName: false, askCompany: false, askPrivacy: false };
-  setSite(s: GcSite): CwRes {
+  site: GcSite = { ...GC_SITE };
+  /** today as 2026-12-31: a notice needs a last day from today on. */
+  setSite(s: GcSite, today: string): CwRes {
     if (![[s.picture, RE_SITE.pictures], [s.side, RE_SITE.sides], [s.size, Object.keys(RE_SITE.sizes)]].every(([v, l]) => (l as readonly string[]).includes(v as string))) return { ok: false, why: "choice" };
-    if ([...s.words].length > RE_SITE.words_chars || [...s.closed].length > RE_SITE.closed_chars) return { ok: false, why: "long" }; this.site = { ...s, words: s.words.trim(), closed: s.closed.trim() }; return { ok: true };
+    if ([...s.words].length > RE_SITE.words_chars || [...s.closed].length > RE_SITE.closed_chars) return { ok: false, why: "long" };
+    if ([...s.about].length > CVI.about_chars || [...s.address].length > CVI.about_chars) return { ok: false, why: "about" };
+    const pages = [...new Set(s.pages.map(cvPage))], hosts = [...new Set(s.hosts.map(cvHost))]; if (pages.includes("") || pages.length > CVI.pages_max) return { ok: false, why: "page" }; if (hosts.includes("") || hosts.length > CVI.hosts_max) return { ok: false, why: "host" };
+    const bad = s.notice ? cvNoticeWhy(s.notice.text, s.notice.ends, today) : ""; if (bad) return { ok: false, why: bad };
+    this.site = { ...s, words: s.words.trim(), closed: s.closed.trim(), about: s.about.trim(), address: s.address.trim(), pages, hosts, notice: s.notice?.text.trim() ? { text: s.notice.text.trim(), ends: s.notice.ends } : null }; return { ok: true };
   }
   /** What a visitor says of themself before writing. Both may be empty; a name is never an address, a number or one of LynkOmni's own. */
   details(guest: string, d: { name: string; company: string; yes: boolean }, at: number): CwRes {
@@ -39,7 +47,7 @@ export class LiveReach {
     g.name = name; g.company = company; if (d.yes && g.yes === null) g.yes = at; return { ok: true };
   }
   /** Their chat was deleted at their own ask: what they said of themself and the way to reach them go with it. */
-  forget(customer: string): void { const g = this.guests.get(customer); if (g) Object.assign(g, { name: "", company: "", yes: null, contact: null }); }
+  forget(customer: string): void { const g = this.guests.get(customer); if (g) { Object.assign(g, { name: "", company: "", yes: null, contact: null, next: "" }); for (const m of g.matters) m.subject = ""; } }
   /** The name of a guest as the team reads it, or "" when they left it out. */
   guestName(customer: string): string { const g = this.guests.get(customer); return g ? [g.name, g.company].filter(Boolean).join(" · ") : ""; }
   private byDevice = new Map<string, string>(); private byConv = new Map<string, string>(); private n = 0;
@@ -47,34 +55,44 @@ export class LiveReach {
   private id(p: string): string { this.n += 1; return `${p}-${this.n}`; }
 
   // ---- one link and one code ---------------------------------------------------------------------------------------------------
-  addLink(o: { place: RePlace; name: string; group?: string | null; branch?: string | null; hello?: Record<string, string> }): CwRes {
+  addLink(o: { place: RePlace; name: string; group?: string | null; branch?: string | null; hello?: Record<string, string>; first?: string }): CwRes {
     if (!(RE.link_places as readonly string[]).includes(o.place)) return { ok: false, why: "place" };
     if (!o.name.trim()) return { ok: false, why: "empty" };
+    if ([...(o.first ?? "").trim()].length > CVI.first_chars) return { ok: false, why: "first" };
     const max = CHAT_WORLD.plans[this.plan].links; if (max !== null && this.links.filter((l) => l.on).length >= max) return { ok: false, why: "plan" };
-    const id = this.id("ln"); this.links.push({ id, place: o.place, name: o.name.trim(), group: o.group ?? null, branch: o.branch ?? null, hello: { ...(o.hello ?? {}) }, on: true, uses: 0 }); return { ok: true, id };
+    const id = this.id("ln"); this.links.push({ id, place: o.place, name: o.name.trim(), group: o.group ?? null, branch: o.branch ?? null, hello: { ...(o.hello ?? {}) }, first: (o.first ?? "").trim(), on: true, uses: 0 }); return { ok: true, id };
   }
   /** The address behind the QR code (ts/src/qr.ts draws it): the business's own chat page, and which printed code it was. Never a customer's detail. */
   link(id: string): string | null { const l = this.links.find((x) => x.id === id); return l ? `https://shop.lynkomni.com/${this.handle}/chat?at=${l.id}` : null; }
   /** A person opens the link. The same phone on the same link goes on with the same chat; a code that was switched off still opens the business's chat. */
-  scan(link: string, device: string, lang: string, at: number): CwRes & { guest?: string; hello?: string } {
+  scan(link: string, device: string, lang: string, at: number): CwRes & { guest?: string; hello?: string; first?: string } {
     const l = this.links.find((x) => x.id === link); if (!l) return { ok: false, why: "link" };
     const key = `${link}|${device}`, had = this.byDevice.get(key), g0 = had ? this.guests.get(had) : undefined;
-    if (g0 && at - g0.last <= RE.guest_days * 1440) return { ok: true, guest: g0.id, hello: l.hello[lang] ?? l.hello["en"] ?? "" };
-    const id = this.id("gu"); this.guests.set(id, { id, link, lang, conv: null, contact: null, at, last: at, writes: [], name: "", company: "", yes: null }); this.byDevice.set(key, id); l.uses++;
-    return { ok: true, guest: id, hello: l.hello[lang] ?? l.hello["en"] ?? "" };
+    if (g0 && at - g0.last <= RE.guest_days * 1440) return { ok: true, guest: g0.id, hello: l.hello[lang] ?? l.hello["en"] ?? "", first: g0.conv ? "" : l.first };
+    const id = this.id("gu"); this.guests.set(id, { id, link, lang, conv: null, matters: [], next: "", contact: null, at, last: at, writes: [], name: "", company: "", yes: null }); this.byDevice.set(key, id); l.uses++;
+    return { ok: true, guest: id, hello: l.hello[lang] ?? l.hello["en"] ?? "", first: l.first };
   }
   /** A guest writes, with no account and nothing asked. ref is the phone's own number for the message, so a message sent twice on a weak network is kept once. */
-  guestWrite(guest: string, text: string, at: number, ref: string): CwRes & { conv?: string } {
+  guestWrite(guest: string, text: string, at: number, ref: string, files: InFile[] = []): CwRes & { conv?: string } {
     const g = this.guests.get(guest); if (!g) return { ok: false, why: "guest" };
     if (this.site.askPrivacy && g.yes === null) return { ok: false, why: "privacy" };
-    if (!text.trim()) return { ok: false, why: "empty" };
+    if (files.length && !this.site.files) return { ok: false, why: "no_files" };
+    if (!text.trim() && !files.length) return { ok: false, why: "empty" };
     g.writes = g.writes.filter((t) => at - t < 1); if (g.writes.length >= RE.guest_writes_per_minute) return { ok: false, why: "slow_down" };
     const l = this.links.find((x) => x.id === g.link)!;
-    if (!g.conv) { g.conv = this.I.open("chat", g.id, l.branch ?? this.handle, g.lang, "", at, { group: l.group, tags: [`link:${l.id}`] }).id!; this.byConv.set(g.conv, g.id); }
-    const r = this.I.fromCustomer(g.conv, text, at, "chat", `${g.id}|${ref}`); if (!r.ok) return r;
-    if (r.conv && r.conv !== g.conv) { g.conv = r.conv; this.byConv.set(r.conv, g.id); }
+    if (!g.conv) { g.conv = this.I.open("chat", g.id, l.branch ?? this.handle, g.lang, g.next, at, { group: l.group, tags: [`link:${l.id}`] }).id!; this.byConv.set(g.conv, g.id); g.matters.push({ conv: g.conv, subject: g.next }); g.next = ""; }
+    const r = this.I.fromCustomer(g.conv, text, at, "chat", `${g.id}|${ref}`, files); if (!r.ok) return r;
+    if (r.conv && r.conv !== g.conv) { const m = g.matters.find((x) => x.conv === g.conv); if (m) m.conv = r.conv; g.conv = r.conv; this.byConv.set(r.conv, g.id); }
     g.last = at; g.writes.push(at); return { ok: true, id: r.id!, conv: g.conv };
   }
+  /** Another matter with the same business gets a chat of its own; it opens with its first message. A pause for hurtful words holds for all of them. */
+  newMatter(guest: string, subject: string): CwRes {
+    const g = this.guests.get(guest), s = subject.trim(); if (!g) return { ok: false, why: "guest" }; if (!g.conv) return { ok: false, why: "first_matter" };
+    if (!s) return { ok: false, why: "empty" }; if ([...s].length > CVI.matter_chars) return { ok: false, why: "long" }; if (g.matters.filter((m) => this.I.conv(m.conv)?.state !== "closed").length >= CVI.matters_max) return { ok: false, why: "matters" };
+    g.conv = null; g.next = s; return { ok: true };
+  }
+  /** Back to one of their own chats. */
+  goMatter(guest: string, conv: string): CwRes { const g = this.guests.get(guest); if (!g?.matters.some((m) => m.conv === conv)) return { ok: false, why: "guest" }; g.conv = conv; g.next = ""; return { ok: true }; }
   /** Asked only when the answer must reach the guest later: something is still waiting and no way to reach them is known. */
   asksContact(guest: string): boolean { const g = this.guests.get(guest); return !!g && !!g.conv && !g.contact && this.I.unanswered(g.conv).length > 0; }
   /** Only the vault's reference is kept here, never the address or the number itself. */

@@ -149,7 +149,18 @@ def vectors():
     ends_ = []
     for _ in range(20):
         cs = [{"id": f"c{i}", "state": rnd.choice(["new", "open", "solved", "closed", "pending"]), "last": rnd.randrange(100), "waiting": rnd.random() < .7} for i in range(12)]; ends_.append({"convs": cs, "out": W.open_at_close(cs, 20, 80)})
-    return json.dumps({"register": "catalog/chat-world.v1.json", "branches": places, "closing": closes, "week": weeks, "at_close": ends_, "use": use, "day_end": ends, "fair_hour": fair, "scam": scams, "deals": deals, "offline": offline, "take_back": back,
+    from core import chat_visit as VI
+    words = {"en": ["When do you open on Sunday?", "Do you deliver?", "How do I give something back?", "Which payment ways do you take?"], "fr": ["Quand ouvrez-vous le dimanche ?", "Livrez-vous ?"], "th": ["ร้านเปิดวันไหน", "มีบริการจัดส่งไหม"]}
+    cards = [{"id": f"k{i}", "title": q, "texts": {"en": {"ask": [q], "answer": f"Answer {i}"}, **{l: {"ask": [w[i]], "answer": f"{l} {i}"} for l, w in words.items() if l != "en" and i < len(w)}}} for i, q in enumerate(words["en"])]
+    days_ = ["2026-12-30", "2026-12-31", "2027-03-30", "2027-03-31", "2026-12-29", "2026-02-30", "31.12.2026", ""]
+    visit = {"why": [[t_, d, VI.notice_why(t_, d, "2026-12-30")] for t_ in ("We are closed on Friday.", " ", "é" * 200, "é" * 201) for d in days_],
+             "shown": [[d, x, VI.notice({"text": "Hello", "ends": d}, x)] for d in days_ for x in ("2026-12-30", "2027-01-01")],
+             "host": [[x, VI.host(x)] for x in ("https://www.Contoso.com/page?x=1", "shop.contoso.com:8080", "contoso", "http://", "", "a b.com", "xn--bcher-kva.example", "-a.com", "contoso.com.", "ftp://files.contoso.com#top")],
+             "page": [[x, VI.page(x)] for x in ("/", "/contact", " /a/b ", "contact", "/a b", "/é", "/<script>", "/" + "x" * 99, "/" + "x" * 100)],
+             "own": [[h, x, VI.own(h, x)] for h in ([], ["contoso.com"]) for x in ("", "https://contoso.com/a", "https://shop.contoso.com", "https://notcontoso.com", "https://fabrikam.com", "nothing")],
+             "line": [[a, w, d, had, VI.line(a, w, d, had)] for a, d, had in [(rnd.randrange(9), rnd.randrange(40), rnd.choice([None, rnd.randrange(1, 9)])) for _ in range(40)] for w in [[rnd.randrange(60) for _ in range(rnd.choice([0, 4, 5, 12, 30]))]]],
+             "cards": cards, "find": [[x, l, VI.find(cards, x, l)] for x, l in [("sunday", "en"), ("do you open on sunday", "en"), ("deliver", "en"), ("payment ways", "en"), ("weather", "en"), ("", "en"), ("the", "en"), ("ouvrez dimanche", "fr"), ("livrez", "fr"), ("ร้านเปิดวันไหน", "th"), ("จัดส่ง", "th"), ("deliver", "sw")]]}
+    return json.dumps({"register": "catalog/chat-world.v1.json", "visit": visit, "branches": places, "closing": closes, "week": weeks, "at_close": ends_, "use": use, "day_end": ends, "fair_hour": fair, "scam": scams, "deals": deals, "offline": offline, "take_back": back,
                        "linked": [{"marks": m, "out": W.linked(m, "s0")} for m in marks], "daily": [{"days": d, "out": W.daily(0, d * 1440)} for d in (0, 6, 7, 29, 30, 89, 90, 1000)], **job_vectors()}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 

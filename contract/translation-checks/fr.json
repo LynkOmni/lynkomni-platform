@@ -150,9 +150,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "d63348186d88520fd15f88c33a2990a4e912dc59b3ef4ec894eaee82a04866b5",
-   "retranslated": 2,
-   "texts": 167
+   "fingerprint": "241a5eb5b57071addad962435cc97b8194f86c0b85e308dc1374ad9c0f0e4a95",
+   "retranslated": 1,
+   "texts": 193
   },
   "checkout": {
    "checks": [
@@ -514,9 +514,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "841bc7c07bcd5496b64af160f8368a06f32c9c50a0b3cfdc81af8692b496bc4d",
-   "retranslated": 10,
-   "texts": 14661
+   "fingerprint": "686252027388b91a04e45779616d40bcbcdf859ac07c5e008ec7ad605e3358d1",
+   "retranslated": 0,
+   "texts": 14680
   },
   "outlink": {
    "checks": [
