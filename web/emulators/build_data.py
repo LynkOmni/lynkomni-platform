@@ -103,7 +103,13 @@ def with_late(src, path):
 
 def part_words_left_out(emulator):
     """The word prefixes of the parts this emulator does not import (true for every emulator, the full-shell ones included)."""
-    return tuple(p for m, prefixes in PART_WORDS.items() if not imports_part(emulator, m) for p in prefixes)
+    return tuple(p for m, prefixes in PART_WORDS.items() if not imports_part(emulator, m) and not (m == "brandview.ts" and _office(emulator)) for p in prefixes)
+
+
+def _office(emulator):
+    """The office pages arrive as the later part and check a business's own photos (ts/src/photoedit.ts), so their picture words travel with the page."""
+    path = os.path.join(ROOT, "web", "emulators", emulator, "app.ts")
+    with open(path, encoding="utf-8") as f: return 'from "../../../ts/src/officeview.js"' in f.read()
 
 
 def imported_sources(emulator):
