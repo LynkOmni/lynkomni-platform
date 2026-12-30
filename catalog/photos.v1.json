@@ -137,7 +137,11 @@
   "veil_most": 88,
   "veil_step": 4,
   "blur_px": 10,
-  "words_share_pct": 55
+  "words_share_pct": {
+   "start": 55,
+   "end": 55,
+   "bottom": 38
+  }
  },
  "never_on": [
   "payment",

@@ -52,7 +52,7 @@ def veil(im, side, theme):
     """The least strength in percent that gives the words their contrast on this side, or None when it would be too much."""
     k = 120 / im.width
     s = im.resize((120, max(1, round(im.height * k)))).filter(ImageFilter.GaussianBlur(max(0.5, D["blur_px"] * k)))
-    n = D["words_share_pct"]
+    n = D["words_share_pct"][side]
     box = {"start": (0, 0, s.width * n // 100, s.height), "end": (s.width * (100 - n) // 100, 0, s.width, s.height),
            "bottom": (0, s.height * (100 - n) // 100, s.width, s.height)}[side]
     b = s.crop(box).tobytes(); px = [tuple(b[i:i + 3]) for i in range(0, len(b), 3)]
