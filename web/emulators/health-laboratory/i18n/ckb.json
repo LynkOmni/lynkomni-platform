@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "لە سەرووی ئاسایی",
   "lb_asked_by": "داواکار: {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "پاشەکەوت کرا.",
   "lb_seen_by": "{name} بینیویەتی",
   "lb_send": "ناردن",
-  "lb_stray_note": "ئەم ئەنجامانە لەگەڵ هیچ لوولەیەک ناگونجێن. مرۆڤ لوولەکە دەخوێنێتەوە؛ ئێمە هەرگیز مەزەندە ناکەین.",
+  "lb_stray_note": "ئەم ئەنجامانە لەگەڵ هیچ لوولەیەک ناگونجێن.",
   "lb_t_glucose": "گلوکۆز",
   "lb_t_haemoglobin": "هیمۆگلۆبین",
   "lb_t_potassium": "پۆتاسیۆم",

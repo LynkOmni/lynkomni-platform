@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "قبول ڪريو",
   "cv_appeals": "ٻيهر ڏسڻ لاءِ چيو ويو",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "پلان ادا ڪري ٿو",
   "cv_prepare": "ادائگي تيار ڪريو",
   "cv_quick": "تڪڙي ها",
-  "cv_quick_how": "توهان جو پنهنجو اصول: {amount} تائين معائنا جن ۾ ڏسڻ لاءِ ڪجهه نه هجي. اهو ڪڏهن به انڪار نٿو ڪري.",
+  "cv_quick_how": "توهان جو پنهنجو اصول: {amount} تائين معائنا جن ۾ ڏسڻ لاءِ ڪجهه نه هجي.",
   "cv_r_approved": "منظور ٿي",
   "cv_r_days": "جواب جا عام ڏينهن",
   "cv_r_refused": "رد ٿي",

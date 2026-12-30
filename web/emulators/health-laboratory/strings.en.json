@@ -15,7 +15,7 @@
  "lb_passed": "Passed",
  "lb_failed": "Not passed",
  "lb_machine": "From the machine",
- "lb_stray_note": "These results fit no tube. A person reads the tube; we never guess.",
+ "lb_stray_note": "These results fit no tube.",
  "lb_not_used": "Do not use this result",
  "lb_t_potassium": "Potassium",
  "lb_t_glucose": "Glucose",

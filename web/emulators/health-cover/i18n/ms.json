@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Terima",
   "cv_appeals": "Diminta melihat semula",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "Pelan membayar",
   "cv_prepare": "Sediakan bayaran",
   "cv_quick": "Ya pantas",
-  "cv_quick_how": "Peraturan anda sendiri: lawatan sehingga {amount} tanpa perkara untuk dilihat. Ia tidak pernah menolak.",
+  "cv_quick_how": "Peraturan anda sendiri: lawatan sehingga {amount} tanpa perkara untuk dilihat.",
   "cv_r_approved": "Diluluskan",
   "cv_r_days": "Hari biasa untuk menjawab",
   "cv_r_refused": "Ditolak",

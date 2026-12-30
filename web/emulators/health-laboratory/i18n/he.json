@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "מעל הרגיל",
   "lb_asked_by": "ביקש: {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "נשמר.",
   "lb_seen_by": "נצפה על ידי {name}",
   "lb_send": "שליחה",
-  "lb_stray_note": "התוצאות האלה לא מתאימות לאף מבחנה. אדם קורא את המבחנה; אנחנו אף פעם לא מנחשים.",
+  "lb_stray_note": "התוצאות האלה לא מתאימות לאף מבחנה.",
   "lb_t_glucose": "גלוקוז",
   "lb_t_haemoglobin": "המוגלובין",
   "lb_t_potassium": "אשלגן",

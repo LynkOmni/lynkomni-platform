@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "সাধারণের উপরে",
   "lb_asked_by": "অনুরোধ করেছেন {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "সংরক্ষিত হয়েছে।",
   "lb_seen_by": "{name} দেখেছেন",
   "lb_send": "পাঠান",
-  "lb_stray_note": "এই ফলগুলো কোনো টিউবের সঙ্গে মেলে না। একজন মানুষ টিউবটি পড়েন; আমরা কখনও অনুমান করি না।",
+  "lb_stray_note": "এই ফলগুলো কোনো টিউবের সঙ্গে মেলে না।",
   "lb_t_glucose": "গ্লুকোজ",
   "lb_t_haemoglobin": "হিমোগ্লোবিন",
   "lb_t_potassium": "পটাশিয়াম",

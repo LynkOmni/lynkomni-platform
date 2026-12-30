@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "Изнад уобичајеног",
   "lb_asked_by": "Затражио {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "Сачувано.",
   "lb_seen_by": "Видела особа: {name}",
   "lb_send": "Пошаљи",
-  "lb_stray_note": "Ови резултати не припадају ниједној епрувети. Човек очитава епрувету; ми никада не погађамо.",
+  "lb_stray_note": "Ови резултати не припадају ниједној епрувети.",
   "lb_t_glucose": "Глукоза",
   "lb_t_haemoglobin": "Хемоглобин",
   "lb_t_potassium": "Калијум",

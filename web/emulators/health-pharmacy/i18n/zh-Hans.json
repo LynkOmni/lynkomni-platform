@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
+ "source_sha256": "96022b0a828ce8180d953550217fca4eb49827433a92ccbb8a70558b004d8d07",
  "texts": {
   "ma_again": "再次开药",
   "ma_answer": "您的回复",
@@ -121,7 +121,6 @@
   "rx_title": "药店",
   "rx_todo": "待办",
   "rx_told": "已告知",
-  "rx_told_note": "只告诉本人有东西准备好了，绝不说是什么。",
   "rx_too_warm": "温度过高",
   "rx_unpack": "清点到货",
   "rx_unpack_how": "请清点每个批次。缺少或破损的会告知供应商。",

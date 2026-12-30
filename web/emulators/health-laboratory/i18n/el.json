@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "Πάνω από το σύνηθες",
   "lb_asked_by": "Ζητήθηκε από {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "Αποθηκεύτηκε.",
   "lb_seen_by": "Το είδε: {name}",
   "lb_send": "Αποστολή",
-  "lb_stray_note": "Αυτά τα αποτελέσματα δεν ταιριάζουν σε κανένα σωληνάριο. Ένας άνθρωπος διαβάζει το σωληνάριο· ποτέ δεν μαντεύουμε.",
+  "lb_stray_note": "Αυτά τα αποτελέσματα δεν ταιριάζουν σε κανένα σωληνάριο.",
   "lb_t_glucose": "Γλυκόζη",
   "lb_t_haemoglobin": "Αιμοσφαιρίνη",
   "lb_t_potassium": "Κάλιο",

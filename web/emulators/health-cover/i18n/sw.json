@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Kubali",
   "cv_appeals": "Imeombwa kuangaliwa tena",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "Mpango unalipa",
   "cv_prepare": "Andaa malipo",
   "cv_quick": "Ndiyo ya haraka",
-  "cv_quick_how": "Kanuni yako mwenyewe: ziara hadi {amount} zisizo na jambo la kuangalia. Haikatai kamwe.",
+  "cv_quick_how": "Kanuni yako mwenyewe: ziara hadi {amount} zisizo na jambo la kuangalia.",
   "cv_r_approved": "Limeidhinishwa",
   "cv_r_days": "Siku za kawaida za kujibu",
   "cv_r_refused": "Imekataliwa",

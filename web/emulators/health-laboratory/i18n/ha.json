@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "Sama da yadda aka saba",
   "lb_asked_by": "{name} ne ya nema",
@@ -61,7 +61,7 @@
   "lb_saved": "An ajiye.",
   "lb_seen_by": "{name} ya gani",
   "lb_send": "Aika",
-  "lb_stray_note": "Waɗannan sakamako ba su dace da kowane bututu ba. Mutum ne yake karanta bututun; ba ma taɓa yin zato.",
+  "lb_stray_note": "Waɗannan sakamako ba su dace da kowane bututu ba.",
   "lb_t_glucose": "Sukarin jini",
   "lb_t_haemoglobin": "Himoglobin",
   "lb_t_potassium": "Potassium ɗin jini",

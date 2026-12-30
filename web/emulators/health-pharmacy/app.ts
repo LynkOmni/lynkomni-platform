@@ -189,7 +189,7 @@ function pack(): string {
 const label = (r: MedRx): string => `<div class="rxlabel"><strong>${esc(`${r.item} · ${num(r.given.filter((g) => g.at === r.ready).reduce((n, g) => n + g.qty, 0))}`)}</strong><span>${esc(r.how ?? "")}</span><span>${esc(`${name(r.p)} · ${day(r.ready ?? 0)}`)}</span><span>${esc(t("rx_place"))}</span><span>${esc(t("rx_children"))}</span></div>`;
 function packed(): string {
   const all = hidden() ? [] : P.packed();
-  return `<h2>${esc(t("rx_packed"))} <span class="count">${esc(num(all.length))}</span></h2><p class="sub">${esc(t("rx_told_note"))}</p>${notice()}
+  return `<h2>${esc(t("rx_packed"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}
     ${all.map((r) => { const bad = P.bad(r), way = r.door !== null; return card(`k${r.id.replace(":", "")}`, name(r.p), `${label(r)}${way ? tag(t("rx_on_the_way")) : bad ? `${alertNoteHtml(t, { word: "please_check", text: t("rx_bad"), how: t("rx_put_back") })}<div class="acts">${btn(`unpack:${r.id}`, t("rx_put_back"), true)}</div>`
       : `${tickBox(`name:${r.id}`, t("rx_name_asked"))}<div class="acts">${btn(`hand:${r.id}`, t("rx_hand"), true)}</div>${M.allows("medicine_delivery") ? tickBox(`yes:${r.id}`, t("rx_yes_door")) : `<p class="sub">${esc(`${t("rx_door")}: ${t("rx_soon")}`)}</p>`}<div class="acts">${M.allows("medicine_delivery") ? btn(`door:${r.id}`, t("rx_door")) : ""}<button class="secondary" data-act="print:${esc(r.id)}">${esc(t("rx_print"))}</button>${btn(`unpack:${r.id}`, t("rx_put_back"))}</div>${S.printed === r.id ? `<p class="ok">${icon("ui-check")} ${esc(t("done"))}</p>` : ""}`}`); }).join("") || `<p class="sub">${esc(t("rx_nobody"))}</p>`}`;
 }

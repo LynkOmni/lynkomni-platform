@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "قبول",
   "cv_appeals": "طُلبت إعادة النظر",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "تدفع الخطة",
   "cv_prepare": "تحضير الدفعة",
   "cv_quick": "موافقة سريعة",
-  "cv_quick_how": "قاعدتك الخاصة: زيارات حتى {amount} لا شيء فيها يحتاج إلى نظر. لا ترفض أبدًا.",
+  "cv_quick_how": "قاعدتك الخاصة: زيارات حتى {amount} لا شيء فيها يحتاج إلى نظر.",
   "cv_r_approved": "تمت الموافقة",
   "cv_r_days": "أيام الرد المعتادة",
   "cv_r_refused": "رُفضت",

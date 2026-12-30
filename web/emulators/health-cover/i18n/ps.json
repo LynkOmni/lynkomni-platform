@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "منل",
   "cv_appeals": "بیا کتنه غوښتل شوې",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "پلان ورکوي",
   "cv_prepare": "ورکړه چمتو کړئ",
   "cv_quick": "چټک هو",
-  "cv_quick_how": "ستاسو خپل قانون: تر {amount} پورې معاینې چې د کتلو څه نه لري. هېڅکله نه ردوي.",
+  "cv_quick_how": "ستاسو خپل قانون: تر {amount} پورې معاینې چې د کتلو څه نه لري.",
   "cv_r_approved": "تایید شوه",
   "cv_r_days": "د ځواب معمولي ورځې",
   "cv_r_refused": "رد شو",

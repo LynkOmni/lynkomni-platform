@@ -43,7 +43,7 @@
  "ci_before": "People before you: {n}",
  "ci_wait": "About {n} min",
  "ci_visit_at": "Your visit is at {time}.",
- "ci_called": "We call your number, never your name.",
+ "ci_called": "We call your number.",
  "ci_danger_first": "People in danger go first.",
  "ci_take": "Take your ticket",
  "ci_write": "Write your number down.",

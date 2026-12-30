@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "보통보다 높음",
   "lb_asked_by": "요청자: {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "저장했습니다.",
   "lb_seen_by": "{name} 확인함",
   "lb_send": "보내기",
-  "lb_stray_note": "이 결과에 맞는 튜브가 없습니다. 튜브는 사람이 읽으며, 우리는 절대 추측하지 않습니다.",
+  "lb_stray_note": "이 결과에 맞는 튜브가 없습니다.",
   "lb_t_glucose": "포도당",
   "lb_t_haemoglobin": "헤모글로빈",
   "lb_t_potassium": "칼륨",

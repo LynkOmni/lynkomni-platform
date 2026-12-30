@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
+ "source_sha256": "96022b0a828ce8180d953550217fca4eb49827433a92ccbb8a70558b004d8d07",
  "texts": {
   "ma_again": "もう一度処方する",
   "ma_answer": "あなたの返答",
@@ -121,7 +121,6 @@
   "rx_title": "薬局",
   "rx_todo": "未着手",
   "rx_told": "伝えました",
-  "rx_told_note": "何かの用意ができたことだけを伝え、中身は決して伝えません。",
   "rx_too_warm": "温度が高すぎる",
   "rx_unpack": "届いた薬を数える",
   "rx_unpack_how": "ロットごとに数えてください。足りない数や壊れた数は仕入先に伝わります。",

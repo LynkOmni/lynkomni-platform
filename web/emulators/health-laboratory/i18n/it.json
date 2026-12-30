@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "Sopra l'abituale",
   "lb_asked_by": "Chiesto da {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "Salvato.",
   "lb_seen_by": "Visto da {name}",
   "lb_send": "Invia",
-  "lb_stray_note": "Questi risultati non corrispondono a nessuna provetta. Una persona legge la provetta; non indoviniamo mai.",
+  "lb_stray_note": "Questi risultati non corrispondono a nessuna provetta.",
   "lb_t_glucose": "Glucosio",
   "lb_t_haemoglobin": "Emoglobina",
   "lb_t_potassium": "Potassio",

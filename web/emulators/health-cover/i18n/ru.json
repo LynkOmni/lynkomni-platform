@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Принять",
   "cv_appeals": "Просят пересмотреть",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "План платит",
   "cv_prepare": "Подготовить платёж",
   "cv_quick": "Быстрое да",
-  "cv_quick_how": "Ваше правило: приёмы до {amount}, где нечего проверять. Оно никогда не отказывает.",
+  "cv_quick_how": "Ваше правило: приёмы до {amount}, где нечего проверять.",
   "cv_r_approved": "Одобрено",
   "cv_r_days": "Обычный срок ответа в днях",
   "cv_r_refused": "Отказано",

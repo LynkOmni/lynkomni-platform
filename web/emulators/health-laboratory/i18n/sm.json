@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "I luga o le masani",
   "lb_asked_by": "Na talosaga ai {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "Ua teu.",
   "lb_seen_by": "Vaʻaia e {name}",
   "lb_send": "Lafo",
-  "lb_stray_note": "E lē fetaui nei iʻuga ma se paipa. E faitau e se tagata le paipa; matou te lē taumateina lava.",
+  "lb_stray_note": "E lē fetaui nei iʻuga ma se paipa.",
   "lb_t_glucose": "Suka i le toto",
   "lb_t_haemoglobin": "Hemokolopini",
   "lb_t_potassium": "Potasiuma",

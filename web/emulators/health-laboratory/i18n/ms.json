@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "Di atas biasa",
   "lb_asked_by": "Diminta oleh {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "Disimpan.",
   "lb_seen_by": "Dilihat oleh {name}",
   "lb_send": "Hantar",
-  "lb_stray_note": "Keputusan ini tidak sepadan dengan tiub yang ada. Manusia membaca tiub itu; kami tidak pernah meneka.",
+  "lb_stray_note": "Keputusan ini tidak sepadan dengan tiub yang ada.",
   "lb_t_glucose": "Glukosa",
   "lb_t_haemoglobin": "Hemoglobin",
   "lb_t_potassium": "Kalium",

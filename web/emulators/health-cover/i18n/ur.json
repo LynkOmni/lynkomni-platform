@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "قبول کریں",
   "cv_appeals": "دوبارہ دیکھنے کو کہا گیا",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "پلان ادا کرتا ہے",
   "cv_prepare": "ادائیگی تیار کریں",
   "cv_quick": "فوری ہاں",
-  "cv_quick_how": "آپ کا اپنا اصول: {amount} تک کے معائنے جن میں دیکھنے کو کچھ نہ ہو۔ یہ کبھی انکار نہیں کرتا۔",
+  "cv_quick_how": "آپ کا اپنا اصول: {amount} تک کے معائنے جن میں دیکھنے کو کچھ نہ ہو۔",
   "cv_r_approved": "منظور ہوئی",
   "cv_r_days": "جواب کے معمول کے دن",
   "cv_r_refused": "مسترد",

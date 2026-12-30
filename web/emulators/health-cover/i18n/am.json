@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "ተቀበል",
   "cv_appeals": "እንደገና እንዲታይ ተጠይቋል",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "ዕቅዱ የሚከፍለው",
   "cv_prepare": "ክፍያውን አዘጋጅ",
   "cv_quick": "ፈጣን አዎ",
-  "cv_quick_how": "የራስዎ ደንብ: የሚታይ ነገር የሌላቸው እስከ {amount} ያሉ ጉብኝቶች። በጭራሽ እምቢ አይልም።",
+  "cv_quick_how": "የራስዎ ደንብ: የሚታይ ነገር የሌላቸው እስከ {amount} ያሉ ጉብኝቶች።",
   "cv_r_approved": "ጸድቋል",
   "cv_r_days": "የተለመዱ የመልስ ቀናት",
   "cv_r_refused": "ተቀባይነት አላገኘም",

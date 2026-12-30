@@ -22,7 +22,7 @@
  "cv_f_limit": "Above what is left this year",
  "cv_f_how": "Look at it before you decide. It may be right.",
  "cv_quick": "Quick yes",
- "cv_quick_how": "Your own rule: visits up to {amount} with nothing to look at. It never says no.",
+ "cv_quick_how": "Your own rule: visits up to {amount} with nothing to look at.",
  "cv_asks": "The clinic asks for",
  "cv_plan_pays": "The plan pays",
  "cv_day": "Day of care",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "수락",
   "cv_appeals": "재검토 요청됨",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "플랜 지급",
   "cv_prepare": "지급 준비",
   "cv_quick": "빠른 승인",
-  "cv_quick_how": "자체 규칙: 확인할 것이 없는 {amount} 이하 진료. 이 규칙은 거절하지 않습니다.",
+  "cv_quick_how": "자체 규칙: 확인할 것이 없는 {amount} 이하 진료.",
   "cv_r_approved": "승인됨",
   "cv_r_days": "평소 답변 일수",
   "cv_r_refused": "거절됨",

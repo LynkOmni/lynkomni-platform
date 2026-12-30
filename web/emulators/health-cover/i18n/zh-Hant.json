@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "接受",
   "cv_appeals": "已要求重新審查",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "方案支付",
   "cv_prepare": "準備付款",
   "cv_quick": "快速同意",
-  "cv_quick_how": "您自己的規則：{amount}以內且沒有疑點的就診。它從不拒絕。",
+  "cv_quick_how": "您自己的規則：{amount}以內且沒有疑點的就診。",
   "cv_r_approved": "已批准",
   "cv_r_days": "通常答覆天數",
   "cv_r_refused": "已拒絕",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "قبووڵکردن",
   "cv_appeals": "داوای سەیرکردنەوە کراوە",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "پلان دەیدات",
   "cv_prepare": "پارەدان ئامادە بکە",
   "cv_quick": "بەڵێی خێرا",
-  "cv_quick_how": "یاسای خۆت: سەردان تا {amount} کە هیچی تێدا نییە بۆ سەیرکردن. هەرگیز نا ناڵێت.",
+  "cv_quick_how": "یاسای خۆت: سەردان تا {amount} کە هیچی تێدا نییە بۆ سەیرکردن.",
   "cv_r_approved": "پەسەند کرا",
   "cv_r_days": "ڕۆژانی ئاسایی بۆ وەڵام",
   "cv_r_refused": "ڕەتکرایەوە",

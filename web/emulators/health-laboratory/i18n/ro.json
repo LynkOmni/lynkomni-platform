@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "Peste obișnuit",
   "lb_asked_by": "Cerut de {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "Salvat.",
   "lb_seen_by": "Văzut de {name}",
   "lb_send": "Trimite",
-  "lb_stray_note": "Aceste rezultate nu se potrivesc cu nicio eprubetă. O persoană citește eprubeta; nu ghicim niciodată.",
+  "lb_stray_note": "Aceste rezultate nu se potrivesc cu nicio eprubetă.",
   "lb_t_glucose": "Glucoză",
   "lb_t_haemoglobin": "Hemoglobină",
   "lb_t_potassium": "Potasiu",

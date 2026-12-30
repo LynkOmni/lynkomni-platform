@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Karɓa",
   "cv_appeals": "An nemi a sake dubawa",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "Tsari na biya",
   "cv_prepare": "Shirya biyan",
   "cv_quick": "I da sauri",
-  "cv_quick_how": "Dokarka: ziyara har zuwa {amount} da babu abin dubawa. Ba ta taɓa ƙi ba.",
+  "cv_quick_how": "Dokarka: ziyara har zuwa {amount} da babu abin dubawa.",
   "cv_r_approved": "An amince",
   "cv_r_days": "Kwanakin amsa na yau da kullum",
   "cv_r_refused": "An ƙi",

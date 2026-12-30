@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Accetta",
   "cv_appeals": "Riesame richiesto",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "Il piano paga",
   "cv_prepare": "Prepara il pagamento",
   "cv_quick": "Sì rapido",
-  "cv_quick_how": "La sua regola: visite fino a {amount} senza nulla da controllare. Non dice mai no.",
+  "cv_quick_how": "La sua regola: visite fino a {amount} senza nulla da controllare.",
   "cv_r_approved": "Approvato",
   "cv_r_days": "Giorni abituali per rispondere",
   "cv_r_refused": "Rifiutato",

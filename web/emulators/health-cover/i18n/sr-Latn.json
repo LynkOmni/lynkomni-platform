@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Prihvati",
   "cv_appeals": "Zatražen ponovni pregled",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "Plan plaća",
   "cv_prepare": "Pripremi isplatu",
   "cv_quick": "Brzo da",
-  "cv_quick_how": "Vaše pravilo: posete do {amount} bez ičega za proveru. Nikada ne kaže ne.",
+  "cv_quick_how": "Vaše pravilo: posete do {amount} bez ičega za proveru.",
   "cv_r_approved": "Odobreno",
   "cv_r_days": "Uobičajeni dani do odgovora",
   "cv_r_refused": "Odbijeno",

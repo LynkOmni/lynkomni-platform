@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Talia",
   "cv_appeals": "Ua talosagaina e toe vaʻai",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "E totogi e le fuafuaga",
   "cv_prepare": "Saunia le totogi",
   "cv_quick": "Ioe vave",
-  "cv_quick_how": "O lau lava tulafono: asiasiga e oʻo i le {amount} e leai se mea e vaʻai i ai. E lē teena lava.",
+  "cv_quick_how": "O lau lava tulafono: asiasiga e oʻo i le {amount} e leai se mea e vaʻai i ai.",
   "cv_r_approved": "Ua faʻamaonia",
   "cv_r_days": "Aso masani e tali ai",
   "cv_r_refused": "Ua teena",

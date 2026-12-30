@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "高於通常",
   "lb_asked_by": "申請人：{name}",
@@ -61,7 +61,7 @@
   "lb_saved": "已儲存。",
   "lb_seen_by": "{name} 已看過",
   "lb_send": "寄出",
-  "lb_stray_note": "這些結果與任何試管都不符。由人來讀試管；我們從不猜測。",
+  "lb_stray_note": "這些結果與任何試管都不符。",
   "lb_t_glucose": "葡萄糖",
   "lb_t_haemoglobin": "血紅蛋白",
   "lb_t_potassium": "鉀",

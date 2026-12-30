@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "ከተለመደው በላይ",
   "lb_asked_by": "የጠየቀው፦ {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "ተቀምጧል።",
   "lb_seen_by": "{name} አይተውታል",
   "lb_send": "ላክ",
-  "lb_stray_note": "እነዚህ ውጤቶች ከየትኛውም ቱቦ ጋር አይገጥሙም። ቱቦውን ሰው ያነባል፤ እኛ ፈጽሞ አንገምትም።",
+  "lb_stray_note": "እነዚህ ውጤቶች ከየትኛውም ቱቦ ጋር አይገጥሙም።",
   "lb_t_glucose": "ግሉኮስ",
   "lb_t_haemoglobin": "ሄሞግሎቢን",
   "lb_t_potassium": "ፖታሲየም",

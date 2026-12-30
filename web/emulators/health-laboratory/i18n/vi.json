@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "Trên mức thường",
   "lb_asked_by": "Do {name} đề xuất",
@@ -61,7 +61,7 @@
   "lb_saved": "Đã lưu.",
   "lb_seen_by": "{name} đã xem",
   "lb_send": "Gửi",
-  "lb_stray_note": "Các kết quả này không khớp với ống nào. Con người đọc ống; chúng tôi không bao giờ đoán.",
+  "lb_stray_note": "Các kết quả này không khớp với ống nào.",
   "lb_t_glucose": "Glucose (đường huyết)",
   "lb_t_haemoglobin": "Huyết sắc tố",
   "lb_t_potassium": "Kali",

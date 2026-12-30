@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "สูงกว่าปกติ",
   "lb_asked_by": "ขอโดย {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "บันทึกแล้ว",
   "lb_seen_by": "{name} เห็นแล้ว",
   "lb_send": "ส่ง",
-  "lb_stray_note": "ผลเหล่านี้ไม่ตรงกับหลอดใด คนเป็นผู้อ่านหลอด เราไม่เคยเดา",
+  "lb_stray_note": "ผลเหล่านี้ไม่ตรงกับหลอดใด",
   "lb_t_glucose": "กลูโคส",
   "lb_t_haemoglobin": "ฮีโมโกลบิน",
   "lb_t_potassium": "โพแทสเซียม",

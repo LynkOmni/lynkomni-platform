@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "Di atas biasanya",
   "lb_asked_by": "Diminta oleh {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "Tersimpan.",
   "lb_seen_by": "Dilihat oleh {name}",
   "lb_send": "Kirim",
-  "lb_stray_note": "Hasil ini tidak cocok dengan tabung mana pun. Manusia yang membaca tabungnya; kami tidak pernah menebak.",
+  "lb_stray_note": "Hasil ini tidak cocok dengan tabung mana pun.",
   "lb_t_glucose": "Glukosa",
   "lb_t_haemoglobin": "Hemoglobin",
   "lb_t_potassium": "Kalium",

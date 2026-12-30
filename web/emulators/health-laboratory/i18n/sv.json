@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "Över det vanliga",
   "lb_asked_by": "Begärt av {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "Sparat.",
   "lb_seen_by": "Sett av {name}",
   "lb_send": "Skicka",
-  "lb_stray_note": "De här svaren passar inget rör. En människa läser röret; vi gissar aldrig.",
+  "lb_stray_note": "De här svaren passar inget rör.",
   "lb_t_glucose": "Glukos",
   "lb_t_haemoglobin": "Hemoglobin",
   "lb_t_potassium": "Kalium",

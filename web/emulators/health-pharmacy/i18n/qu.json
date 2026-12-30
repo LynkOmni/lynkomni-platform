@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
+ "source_sha256": "96022b0a828ce8180d953550217fca4eb49827433a92ccbb8a70558b004d8d07",
  "texts": {
   "ma_again": "Hampita huktawan qillqay",
   "ma_answer": "Kutichiyniyki",
@@ -121,7 +121,6 @@
   "rx_title": "Hampi qhatu",
   "rx_todo": "Ruwanapaq",
   "rx_told": "Willasqaña",
-  "rx_told_note": "Runata willanku imapas listo kasqanta, mana haykapipas imachus kasqanta.",
   "rx_too_warm": "Nisyu quñi",
   "rx_unpack": "Chayamuqta yupay",
   "rx_unpack_how": "Sapa loteta yupay. Pisi utaq p'akisqa kaqta rantikuqman willakun.",

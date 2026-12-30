@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
+ "source_sha256": "96022b0a828ce8180d953550217fca4eb49827433a92ccbb8a70558b004d8d07",
  "texts": {
   "ma_again": "Recetar de nuevo",
   "ma_answer": "Tu respuesta",
@@ -121,7 +121,6 @@
   "rx_title": "Farmacia",
   "rx_todo": "Por hacer",
   "rx_told": "Avisado",
-  "rx_told_note": "A la persona se le dice que algo está listo, nunca qué.",
   "rx_too_warm": "Demasiado caliente",
   "rx_unpack": "Contar la entrega",
   "rx_unpack_how": "Cuente cada lote. Lo que falta o está roto se comunica al proveedor.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
+ "source_sha256": "96022b0a828ce8180d953550217fca4eb49827433a92ccbb8a70558b004d8d07",
  "texts": {
   "ma_again": "እንደገና እዘዝ",
   "ma_answer": "የእርስዎ መልስ",
@@ -121,7 +121,6 @@
   "rx_title": "ፋርማሲ",
   "rx_todo": "የሚሠራ",
   "rx_told": "ተነግሮታል",
-  "rx_told_note": "ሰውዬው የሆነ ነገር ዝግጁ መሆኑ ይነገረዋል፣ ምን እንደሆነ ግን ፈጽሞ አይነገርም።",
   "rx_too_warm": "በጣም ሞቃት",
   "rx_unpack": "የደረሰውን ቁጠር",
   "rx_unpack_how": "እያንዳንዱን ምርት ይቁጠሩ። የጎደለው ወይም የተሰበረው ለአቅራቢው ይነገራል።",

@@ -25,7 +25,6 @@
  "mh_allergies": "Allergies",
  "mh_contact": "Person to call",
  "mh_card_note": "Anybody helping you can scan this. It works with no internet.",
- "mh_share_note": "Only you decide who sees your record.",
  "mh_can_see": "Can see it now",
  "mh_until": "Until {day}",
  "mh_stop": "Stop",
@@ -60,7 +59,6 @@
  "mh_cv_look": "Ask them to look again",
  "mh_cv_pays": "The plan pays",
  "mh_cv_why": "Not in this plan",
- "mh_cv_note": "Only the insurer decides and pays.",
  "mh_cv_until": "Until {day}",
  "mh_cv_wait": "Waiting for an answer",
  "mh_cv_covered": "Covered now",
@@ -134,6 +132,5 @@
  "mb_due": "Still to pay",
  "mb_bills": "Bills",
  "mb_unpaid": "Unpaid",
- "mb_how": "You pay through a licensed payment provider. LynkOmni never holds your money.",
  "mb_off": "No longer valid"
 }

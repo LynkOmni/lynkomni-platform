@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
+ "source_sha256": "96022b0a828ce8180d953550217fca4eb49827433a92ccbb8a70558b004d8d07",
  "texts": {
   "ma_again": "Sake rubuta magani",
   "ma_answer": "Amsarka",
@@ -121,7 +121,6 @@
   "rx_title": "Kantin magani",
   "rx_todo": "Abin yi",
   "rx_told": "An gaya masa",
-  "rx_told_note": "Ana gaya wa mutum cewa wani abu ya shirya, ba a taɓa faɗin menene ba.",
   "rx_too_warm": "Zafi ya yi yawa",
   "rx_unpack": "Ƙirga kayan da suka iso",
   "rx_unpack_how": "Ƙirga kowane rukuni. Ana gaya wa mai kawo kaya abin da ya rage ko ya karye.",

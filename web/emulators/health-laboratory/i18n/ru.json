@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "Выше обычного",
   "lb_asked_by": "Запросил: {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "Сохранено.",
   "lb_seen_by": "Видел(а): {name}",
   "lb_send": "Отправить",
-  "lb_stray_note": "Эти результаты не подходят ни к одной пробирке. Пробирку читает человек; мы никогда не угадываем.",
+  "lb_stray_note": "Эти результаты не подходят ни к одной пробирке.",
   "lb_t_glucose": "Глюкоза",
   "lb_t_haemoglobin": "Гемоглобин",
   "lb_t_potassium": "Калий",

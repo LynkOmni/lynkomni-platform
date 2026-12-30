@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "له معمول لوړ",
   "lb_asked_by": "غوښتونکی: {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "خوندي شو.",
   "lb_seen_by": "{name} ولید",
   "lb_send": "لېږل",
-  "lb_stray_note": "دا پایلې له هېڅ ټیوب سره سمون نه لري. ټیوب انسان لولي؛ موږ هېڅکله اټکل نه کوو.",
+  "lb_stray_note": "دا پایلې له هېڅ ټیوب سره سمون نه لري.",
   "lb_t_glucose": "ګلوکوز",
   "lb_t_haemoglobin": "هیموګلوبین",
   "lb_t_potassium": "پوټاشیم",

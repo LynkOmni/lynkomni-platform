@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "אישור",
   "cv_appeals": "התבקשה בדיקה חוזרת",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "התוכנית משלמת",
   "cv_prepare": "להכין את התשלום",
   "cv_quick": "כן מהיר",
-  "cv_quick_how": "הכלל שלך: ביקורים עד {amount} שאין בהם מה לבדוק. הוא אף פעם לא מסרב.",
+  "cv_quick_how": "הכלל שלך: ביקורים עד {amount} שאין בהם מה לבדוק.",
   "cv_r_approved": "אושר",
   "cv_r_days": "ימים רגילים עד תשובה",
   "cv_r_refused": "נדחתה",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "بیشتر از معمول",
   "lb_asked_by": "درخواست‌کننده: {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "ذخیره شد.",
   "lb_seen_by": "دیده‌شده توسط {name}",
   "lb_send": "ارسال",
-  "lb_stray_note": "این نتایج با هیچ لوله‌ای جور نیست. یک انسان لوله را می‌خواند؛ ما هرگز حدس نمی‌زنیم.",
+  "lb_stray_note": "این نتایج با هیچ لوله‌ای جور نیست.",
   "lb_t_glucose": "گلوکز",
   "lb_t_haemoglobin": "هموگلوبین",
   "lb_t_potassium": "پتاسیم",

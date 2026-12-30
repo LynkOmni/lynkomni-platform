@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
+ "source_sha256": "96022b0a828ce8180d953550217fca4eb49827433a92ccbb8a70558b004d8d07",
  "texts": {
   "ma_again": "Ireseta ulit",
   "ma_answer": "Ang sagot mo",
@@ -121,7 +121,6 @@
   "rx_title": "Botika",
   "rx_todo": "Gagawin",
   "rx_told": "Nasabihan na",
-  "rx_told_note": "Sinasabihan ang tao na may handa na, pero hindi kung ano.",
   "rx_too_warm": "Sobrang init",
   "rx_unpack": "Bilangin ang dumating",
   "rx_unpack_how": "Bilangin ang bawat batch. Sinasabi sa tagatustos ang kulang o sira.",

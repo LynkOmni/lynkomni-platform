@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Приемане",
   "cv_appeals": "Поискан е нов преглед",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "Планът плаща",
   "cv_prepare": "Подготви плащането",
   "cv_quick": "Бързо да",
-  "cv_quick_how": "Вашето правило: прегледи до {amount} без нищо за проверка. Никога не казва не.",
+  "cv_quick_how": "Вашето правило: прегледи до {amount} без нищо за проверка.",
   "cv_r_approved": "Одобрено",
   "cv_r_days": "Обичайни дни до отговор",
   "cv_r_refused": "Отказано",

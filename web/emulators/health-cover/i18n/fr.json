@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Accepter",
   "cv_appeals": "Réexamen demandé",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "La formule paie",
   "cv_prepare": "Préparer le paiement",
   "cv_quick": "Oui rapide",
-  "cv_quick_how": "Votre propre règle : consultations jusqu’à {amount} sans rien à vérifier. Elle ne dit jamais non.",
+  "cv_quick_how": "Votre propre règle : consultations jusqu’à {amount} sans rien à vérifier.",
   "cv_r_approved": "Approuvé",
   "cv_r_days": "Délai de réponse habituel en jours",
   "cv_r_refused": "Refusé",

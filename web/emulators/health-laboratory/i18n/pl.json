@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "f7ad61fb9b0299afef5321362da72987eef3a1ab4a50478a30bebabecfc9c6ed",
+ "source_sha256": "0f0928023fe117f97ba2801c653ff656ab86ba0fb26fcd82f1433e62090b464a",
  "texts": {
   "lb_above": "Powyżej zwykłej",
   "lb_asked_by": "Wnioskuje: {name}",
@@ -61,7 +61,7 @@
   "lb_saved": "Zapisano.",
   "lb_seen_by": "Widział(a): {name}",
   "lb_send": "Wyślij",
-  "lb_stray_note": "Te wyniki nie pasują do żadnej probówki. Człowiek odczytuje probówkę; nigdy nie zgadujemy.",
+  "lb_stray_note": "Te wyniki nie pasują do żadnej probówki.",
   "lb_t_glucose": "Glukoza",
   "lb_t_haemoglobin": "Hemoglobina",
   "lb_t_potassium": "Potas",

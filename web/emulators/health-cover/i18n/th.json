@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "ยอมรับ",
   "cv_appeals": "ขอให้พิจารณาใหม่แล้ว",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "แผนจ่าย",
   "cv_prepare": "เตรียมการจ่าย",
   "cv_quick": "อนุมัติเร็ว",
-  "cv_quick_how": "กฎของคุณเอง: การมาตรวจไม่เกิน {amount} ที่ไม่มีอะไรต้องดู กฎนี้ไม่เคยปฏิเสธ",
+  "cv_quick_how": "กฎของคุณเอง: การมาตรวจไม่เกิน {amount} ที่ไม่มีอะไรต้องดู",
   "cv_r_approved": "อนุมัติแล้ว",
   "cv_r_days": "จำนวนวันตอบโดยปกติ",
   "cv_r_refused": "ปฏิเสธแล้ว",

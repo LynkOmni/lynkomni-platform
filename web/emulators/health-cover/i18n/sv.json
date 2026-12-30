@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Godta",
   "cv_appeals": "Ny granskning begärd",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "Planen betalar",
   "cv_prepare": "Förbered betalningen",
   "cv_quick": "Snabbt ja",
-  "cv_quick_how": "Din egen regel: besök upp till {amount} utan något att granska. Den säger aldrig nej.",
+  "cv_quick_how": "Din egen regel: besök upp till {amount} utan något att granska.",
   "cv_r_approved": "Godkänt",
   "cv_r_days": "Vanligt antal dagar till svar",
   "cv_r_refused": "Nekat",

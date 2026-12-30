@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Annehmen",
   "cv_appeals": "Erneute Prüfung erbeten",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "Der Tarif zahlt",
   "cv_prepare": "Zahlung vorbereiten",
   "cv_quick": "Schnelles Ja",
-  "cv_quick_how": "Ihre eigene Regel: Besuche bis {amount} ohne Auffälligkeit. Sie sagt nie Nein.",
+  "cv_quick_how": "Ihre eigene Regel: Besuche bis {amount} ohne Auffälligkeit.",
   "cv_r_approved": "Freigegeben",
   "cv_r_days": "Übliche Tage bis zur Antwort",
   "cv_r_refused": "Abgelehnt",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
+ "source_sha256": "96022b0a828ce8180d953550217fca4eb49827433a92ccbb8a70558b004d8d07",
  "texts": {
   "ma_again": "Opnieuw voorschrijven",
   "ma_answer": "Je antwoord",
@@ -121,7 +121,6 @@
   "rx_title": "Apotheek",
   "rx_todo": "Te doen",
   "rx_told": "Ingelicht",
-  "rx_told_note": "De persoon hoort dat er iets klaarligt, nooit wat.",
   "rx_too_warm": "Te warm",
   "rx_unpack": "Tel de levering",
   "rx_unpack_how": "Tel elke partij. Wat ontbreekt of kapot is, hoort de leverancier.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
+ "source_sha256": "96022b0a828ce8180d953550217fca4eb49827433a92ccbb8a70558b004d8d07",
  "texts": {
   "ma_again": "לרשום שוב",
   "ma_answer": "התשובה שלך",
@@ -121,7 +121,6 @@
   "rx_title": "בית מרקחת",
   "rx_todo": "לביצוע",
   "rx_told": "קיבל הודעה",
-  "rx_told_note": "מודיעים לאדם שמשהו מוכן, לעולם לא מה.",
   "rx_too_warm": "חם מדי",
   "rx_unpack": "לספור את המשלוח",
   "rx_unpack_how": "ספרו כל אצווה. הספק מקבל הודעה על מה שחסר או שבור.",

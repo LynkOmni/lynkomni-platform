@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "9837e5b802644007e9ecaba1e272973405402d08a02e68256da6f57b3e903a0f",
+ "source_sha256": "48679564bc9646064dd536a5153dc498ca6f1ff442faefac30a91d97dd6a83a4",
  "texts": {
   "cv_accept": "Elfogadás",
   "cv_appeals": "Újabb vizsgálatot kértek",
@@ -58,7 +58,7 @@
   "cv_plan_pays": "A csomag fizeti",
   "cv_prepare": "Kifizetés előkészítése",
   "cv_quick": "Gyors igen",
-  "cv_quick_how": "Saját szabálya: vizitek legfeljebb {amount} összegig, ha nincs mit ellenőrizni. Soha nem mond nemet.",
+  "cv_quick_how": "Saját szabálya: vizitek legfeljebb {amount} összegig, ha nincs mit ellenőrizni.",
   "cv_r_approved": "Jóváhagyva",
   "cv_r_days": "Válasz szokásos ideje napokban",
   "cv_r_refused": "Elutasítva",

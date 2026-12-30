@@ -57,7 +57,7 @@ export class MedLinksView {
   }
   async load(me: string): Promise<void> { const turn = this.turn; try { const p = await this.door.overview(me); if (turn === this.turn) { this.page = p; this.off = false; } } catch { if (turn === this.turn) this.off = true; } }
   html(): string {
-    const { t, esc, num } = this.h, p = this.mine(), off = this.off || !this.h.online(), head = `<h2>${esc(t("hl_tab"))}</h2><p class="sub">${esc(t("hl_note"))}</p>${off ? `<p class="sub" role="status">${esc(t("fd_go_online"))}</p>` : ""}`;
+    const { t, esc, num } = this.h, p = this.mine(), off = this.off || !this.h.online(), head = `<h2>${esc(t("hl_tab"))}</h2>${off ? `<p class="sub" role="status">${esc(t("fd_go_online"))}</p>` : ""}`;
     if (!p) return head;
     const links = p.links.filter((x) => HL_LINK[x.id]).map((x) => { const id = `hl_s_${x.id}`;
       return `<li class="row"><div><strong id="${id}">${esc(t(HL_LINK[x.id]!))}</strong></div>${p.may_switch ? `<button class="secondary" role="switch" aria-checked="${x.on}" aria-labelledby="${id}" data-act="hl:sw:${x.id}:${x.on ? 0 : 1}">${esc(t(x.on ? "emk_on" : "emk_off"))}</button>` : `<span class="sub">${esc(t(x.on ? "emk_on" : "emk_off"))}</span>`}</li>`; }).join("");
