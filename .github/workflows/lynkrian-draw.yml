@@ -1,0 +1,54 @@
+name: lynkrian-draw
+# Tries making pictures with a real free open model on GitHub's free machine for public repositories. Testing only: it never serves people.
+on:
+  workflow_dispatch:
+  push:
+    branches: [lynkomni-africa-try]
+    paths: [tools/assist/draw_try.py, .github/workflows/lynkrian-draw.yml]
+permissions: {contents: read}
+concurrency: {group: "lynkrian-draw-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  draw:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env: {MODEL_DIR: /tmp/lynkrian}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - name: the chat model with its seeing part (licence checked, version written down)
+        run: pip install huggingface_hub && for i in 1 2 3 4 5; do python tools/assist/install_model.py qwen3.5-9b "$MODEL_DIR" eye && break; sleep $((RANDOM % 60 + i * 60)); done; test -f "$MODEL_DIR/eye.gguf"
+      - name: the picture model, its licences checked
+        run: |
+          mkdir -p /tmp/draw; python - <<'P'
+          import os, shutil, sys
+          from huggingface_hub import HfApi, hf_hub_download
+          api = HfApi()
+          for repo in ("black-forest-labs/FLUX.2-klein-4B", "Qwen/Qwen3-4B"):
+              m = api.model_info(repo); lic = getattr(m.card_data, "license", None); print(repo, m.sha, lic)
+              if lic != "apache-2.0": sys.exit("refused: another licence")
+          def get(repo, want, to):
+              files = [s.rfilename for s in api.model_info(repo).siblings]; one = next((f for f in files if want in f.lower()), None)
+              if one is None: sys.exit(f"{repo}: {files}")
+              shutil.copy(hf_hub_download(repo, one), to); print(repo, one, os.path.getsize(to))
+          get("unsloth/FLUX.2-klein-4B-GGUF", "q4_k_m.gguf", "/tmp/draw/model.gguf")
+          get("Comfy-Org/vae-text-encorder-for-flux-klein-4b", "vae.safetensors", "/tmp/draw/vae.safetensors")
+          get("unsloth/Qwen3-4B-GGUF", "q4_k_m.gguf", "/tmp/draw/words.gguf")
+          P
+          ls -l /tmp/draw; rm -rf ~/.cache/huggingface; df -h /
+      - name: the open source programs that run them (llama.cpp and stable-diffusion.cpp, MIT)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p /tmp/llama /tmp/sd && cd /tmp/llama
+          for tag in $(gh api "repos/ggml-org/llama.cpp/releases?per_page=10" --jq '.[].tag_name'); do gh release download "$tag" -R ggml-org/llama.cpp -p "*-bin-ubuntu-x64.tar.gz" && echo "$tag" && break || true; done
+          tar xzf *.tar.gz; BIN=$(find . -name llama-server -type f | head -1); chmod +x "$BIN"; L=$(realpath "$(dirname "$BIN")")
+          cd /tmp/sd; gh api repos/leejet/stable-diffusion.cpp/releases/latest --jq '.tag_name, .assets[].name'
+          gh release download -R leejet/stable-diffusion.cpp -p "*Linux-Ubuntu-24.04-x86_64.zip"; for f in *.zip; do unzip -q -o "$f"; done; BIN=$(find . -name sd-cli -type f | head -1); chmod +x "$BIN"; S=$(realpath "$(dirname "$BIN")")
+          echo "$L" >> "$GITHUB_PATH"; echo "$S" >> "$GITHUB_PATH"; echo "LD_LIBRARY_PATH=$L:$S" >> "$GITHUB_ENV"
+      - name: make the pictures
+        run: python tools/assist/draw_try.py "$MODEL_DIR/model.gguf" "$MODEL_DIR/eye.gguf" /tmp/draw /tmp/made
+      - name: upload the pictures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: made-pictures, path: /tmp/made, if-no-files-found: warn}
