@@ -7,7 +7,7 @@ import { CwOwn } from "../src/cwown.js";
 import { LiveInbox } from "../src/inboxlive.js";
 import { GuestChat } from "../src/guestchat.js";
 import type { GcPort } from "../src/guestchat.js";
-import { cvDays } from "../src/chatvisit.js";
+import { cvDays, cvGreetCode } from "../src/chatvisit.js";
 import { GC_SITE } from "../src/chatreach.js";
 import type { GcSite } from "../src/chatreach.js";
 import { CHAT } from "../src/chat.generated.js";
@@ -89,4 +89,16 @@ test("in the business: every setting is checked, a second matter gets a chat of 
 test("opening hours are said the reader's own way", () => {
   assert.deepEqual(cvDays({ days: [1, 2, 3, 4, 5, 6], open: 480, close: 1080 }, "en").map((x) => x.replace(/\s/g, " ")), ["Monday – Saturday: 8:00 AM – 6:00 PM"]); assert.match(cvDays({ days: [5, 1, 3], open: 480, close: 720 }, "fr")[0]!, /^lundi, mercredi et vendredi:/);
   assert.equal(cvDays({ days: [1, 2, 3, 4, 5, 6, 7], open: 0, close: 1440 }, "en", "All day")[0]!.replace(/\s/g, " "), "Monday – Sunday: All day"); assert.deepEqual(cvDays({ days: [], open: 0, close: 0 }, "en"), []);
+});
+
+test("the shop writes first: once, the same for everybody, on its page, while it is open, and it says so", () => {
+  const s = { greet: { text: "Can we <help>?", page: "/shop", after: 15 } }, page = (at: string, seconds: number) => () => ({ at, seconds }); let got: boolean[] = [];
+  assert.equal(port({ s }).g.greet(), "", "a page that does not say where it is shows nothing"); assert.equal(port({ s, page: page("/shop", 14) }).g.greet(), ""); assert.equal(port({ s, page: page("/", 99) }).g.greet(), ""); assert.equal(port({ s, page: page("/shop", 99), hours: () => ({ open: false, opens: "", answer: "" }) }).g.greet(), "");
+  const a = port({ s, page: page("/shop/bread", 15), write: (_t, _r, _f, greeted) => { got.push(greeted); return { ok: true }; } }).g; assert.ok(a.greet().includes("Can we &lt;help&gt;?") && a.greet().includes("ch_g_hi_all")); a.doAct("hi"); assert.ok(a.open && a.greet() === "" && a.html().includes("Can we &lt;help&gt;?"));
+  a.typed("text", "Yes"); a.doAct("send"); a.typed("text", "please"); a.doAct("send"); assert.deepEqual(got, [true, false]); const b = port({ s, page: page("/shop", 99) }).g; b.doAct("nohi"); assert.equal(b.greet(), ""); b.doAct("open"); b.doAct("close"); assert.equal(b.greet(), "", "closed stays closed");
+});
+test("the shop's own website gets lines that ask nobody and keep nothing, whatever the message holds", () => {
+  const c = cvGreetCode({ text: 'Hi "you" </script><b>', page: "/a", after: 5 }, "left", "Close", "To all"); assert.equal(c.split("</script>").length, 2); assert.ok(c.includes("left:16px") && c.includes("textContent = text") && c.includes("To all")); assert.ok(!/cookie|localStorage|sessionStorage|fetch|XMLHttp|sendBeacon|referrer|innerHTML/i.test(c)); assert.ok(new Function(c.replace(/<\/?script>/g, ""))); assert.equal(cvGreetCode(null, "left", "x", "y"), "");
+  const { I, v, put, tap } = make(), g = (a: string): void => { v.act(`of:cw:g:${a}`); }; put("bthi", "x".repeat(161)); assert.equal(tap("site"), false); put("bthi", "Can we help you choose?"); put("bthipage", "cakes"); assert.equal(tap("site"), false); put("bthipage", "/cakes"); assert.ok(tap("site"));
+  let d = v.draw("cht_look"); assert.ok(d.includes('class="gc-hi"') && d.includes("&quot;/cakes&quot;")); assert.equal(I.convs.length, make().I.convs.length, "nothing reaches the business before an answer"); g("hi"); v.input("of:cw:g:text", "Yes please"); g("send"); assert.equal(I.convs.at(-1)!.subject, "Can we help you choose?"); d = v.draw("cht_look"); assert.ok(!d.includes('class="gc-hi"')); put("bthi", ""); assert.ok(tap("site")); assert.equal(v.reach.site.greet, null);
 });

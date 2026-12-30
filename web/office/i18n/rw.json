@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Umunsi wa nyuma",
   "cw_bt_files": "Abasura bashobora kohereza amafoto na dosiye",
   "cw_bt_find": "Abasura bashobora gushakisha mu bisubizo byanyu",
+  "cw_bt_hi": "Kubanza kwandikira abasura",
+  "cw_bt_hi_after": "Amasegonda mbere yo kugaragara",
+  "cw_bt_hi_rule": "Ubutumwa bumwe iruhande rwa buto, bumwe kuri bose. Ntibureba icyo usura akora, ntacyo bubika kandi ntibugaragara igihe mufunze.",
   "cw_bt_hide": "Hisha buto igihe mufunze",
   "cw_bt_hosts": "Imbuga zanyu bwite",
   "cw_bt_hosts_rule": "Abasura bavuye ku rundi rubuga babwirwa ko atari urwanyu.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Last day",
   "cw_bt_files": "Visitors may send photos and files",
   "cw_bt_find": "Visitors may search your answers",
+  "cw_bt_hi": "Write first to visitors",
+  "cw_bt_hi_after": "Seconds before it shows",
+  "cw_bt_hi_rule": "One message beside the button, the same for everybody. It looks at nothing a visitor does, keeps nothing and stays away while you are closed.",
   "cw_bt_hide": "Leave the button out while you are closed",
   "cw_bt_hosts": "Your own websites",
   "cw_bt_hosts_rule": "Visitors who come from another website are told that it is not yours.",

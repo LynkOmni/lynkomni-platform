@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "末日",
   "cw_bt_files": "訪客可以傳送照片和檔案",
   "cw_bt_find": "訪客可以搜尋您的回答",
+  "cw_bt_hi": "主動寫訊息給訪客",
+  "cw_bt_hi_after": "顯示前的秒數",
+  "cw_bt_hi_rule": "按鈕旁只有一則訊息，對所有人都一樣。它不查看訪客的任何行為，不儲存任何內容，在您休息時也不會顯示。",
   "cw_bt_hide": "休息時不顯示按鈕",
   "cw_bt_hosts": "您自己的網站",
   "cw_bt_hosts_rule": "從其他網站來的訪客會被告知那不是您的網站。",

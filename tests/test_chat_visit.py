@@ -46,6 +46,12 @@ class Visit(Base):
         self.assertTrue(self.c.forget(SHOP, two)["ok"]); self.assertNotIn("An invoice", "\n".join(self.p.c.store.db.iterdump()).replace("pii", "")); self.assertEqual(len([x for x in self.page(one) if x[0]]), 3, "the other matter stays")
     def facts_(self, t): return self.p.c.store.of(SHOP, t)
 
+    def test_the_business_writes_first_once_and_keeps_nothing(self):
+        hi = {"text": " Can we help you choose? ", "page": "/cakes", "after": 15}; self.assertEqual(self.site(greet={**hi, "page": "cakes"})["why"], "greet_page"); self.assertEqual(self.site(greet={**hi, "after": 3})["why"], "choice"); self.assertEqual(self.site(greet={**hi, "text": "x" * 161})["why"], "greet"); self.assertTrue(self.site(greet=hi)["ok"])
+        before = list(self.p.c.store.db.iterdump()); g = lambda *a, **k: self.c.greeting(SHOP, *a, **k); self.assertEqual([g("/cakes/new", 15, M), g("/cakes", 14, M), g("/", 99, M)], ["Can we help you choose?", "", ""])
+        self.b.calendars[0] = {**self.b.calendars[0], "days": [2], "open": 480, "close": 1080}; self.assertEqual([g("/cakes", 99, M), g("/cakes", 99, M + 1440 + 480), g("/cakes", 99, M + 1440 + 1080)], ["", "Can we help you choose?", ""]); self.assertEqual(before, list(self.p.c.store.db.iterdump()), "showing it is kept nowhere")
+        c = self.c.guest_write(self.g, "1", "Yes please", M + 2000, greeted=True)["conv"]; self.assertEqual(self.b.convs[self.b.pages[c]]["subject"], "Can we help you choose?"); self.assertEqual([x[0] for x in self.page(c)], ["Yes please"]); self.assertTrue(self.site()["ok"]); self.assertEqual(g("/cakes", 99, M + 1440 + 480), "")
+
     def test_only_so_many_open_matters_and_a_pause_holds_for_all_of_them(self):
         self.say("One")
         for n in range(2, 6): self.assertTrue(self.c.new_matter(self.g, f"Matter {n}")["ok"]); self.say("Hello", str(n), M + n * 2)

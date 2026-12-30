@@ -35,6 +35,17 @@ def own(hosts, came_from):
     h = host(came_from) if came_from else ""; return not hosts or not h or any(h == x or h.endswith("." + x) for x in hosts)
 
 
+def greet_why(g):
+    """What is wrong with a first message, or "". One without words takes it away."""
+    R = RULE["greet"]
+    if not g["text"].strip(): return ""
+    if len(g["text"].strip()) > R["chars"]: return "greet"
+    return "greet_page" if not page(g["page"]) else "" if g["after"] in R["after"] else "choice"
+def greets(g, at_page, seconds, is_open):
+    """The words that show on this page now, or "": the same for everybody."""
+    return g["text"] if g and is_open and seconds >= g["after"] and at_page.startswith(g["page"]) else ""
+
+
 def line(ahead, waits, waited, had):
     """The place in line and about how many minutes. waits: how long the last chats waited; had: the place shown before, never gone back behind."""
     place = ahead + 1 if had is None else min(ahead + 1, had); last = sorted(waits[-RULE["line_last"]:]); left = 0

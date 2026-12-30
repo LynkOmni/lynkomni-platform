@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Rana ta ƙarshe",
   "cw_bt_files": "Baƙi za su iya aika hotuna da fayiloli",
   "cw_bt_find": "Baƙi za su iya bincika amsoshinku",
+  "cw_bt_hi": "Fara rubuta wa baƙi",
+  "cw_bt_hi_after": "Daƙiƙoƙi kafin ya fito",
+  "cw_bt_hi_rule": "Saƙo ɗaya kusa da maɓallin, iri ɗaya ga kowa. Ba ya duban abin da baƙo yake yi, ba ya adana komai, kuma ba ya fitowa yayin da kuke rufe.",
   "cw_bt_hide": "Kada a nuna maɓallin yayin da kuke rufe",
   "cw_bt_hosts": "Shafukan yanar gizonku na kanku",
   "cw_bt_hosts_rule": "Ana gaya wa baƙin da suka zo daga wani shafin yanar gizo cewa ba naku ba ne.",

@@ -157,6 +157,8 @@ def vectors():
              "shown": [[d, x, VI.notice({"text": "Hello", "ends": d}, x)] for d in days_ for x in ("2026-12-30", "2027-01-01")],
              "host": [[x, VI.host(x)] for x in ("https://www.Contoso.com/page?x=1", "shop.contoso.com:8080", "contoso", "http://", "", "a b.com", "xn--bcher-kva.example", "-a.com", "contoso.com.", "ftp://files.contoso.com#top")],
              "page": [[x, VI.page(x)] for x in ("/", "/contact", " /a/b ", "contact", "/a b", "/é", "/<script>", "/" + "x" * 99, "/" + "x" * 100)],
+             "greet_why": [[x, p, n, VI.greet_why({"text": x, "page": p, "after": n})] for x in ("Can we help?", " ", "é" * 160, "é" * 161) for p in ("/", "/contact", "contact") for n in (5, 7)],
+             "greets": [[a, n, o, VI.greets({"text": "Hi", "page": "/shop", "after": 15}, a, n, o)] for a in ("/shop", "/shop/bread", "/", "/contact") for n in (14, 15) for o in (True, False)],
              "own": [[h, x, VI.own(h, x)] for h in ([], ["contoso.com"]) for x in ("", "https://contoso.com/a", "https://shop.contoso.com", "https://notcontoso.com", "https://fabrikam.com", "nothing")],
              "line": [[a, w, d, had, VI.line(a, w, d, had)] for a, d, had in [(rnd.randrange(9), rnd.randrange(40), rnd.choice([None, rnd.randrange(1, 9)])) for _ in range(40)] for w in [[rnd.randrange(60) for _ in range(rnd.choice([0, 4, 5, 12, 30]))]]],
              "cards": cards, "find": [[x, l, VI.find(cards, x, l)] for x, l in [("sunday", "en"), ("do you open on sunday", "en"), ("deliver", "en"), ("payment ways", "en"), ("weather", "en"), ("", "en"), ("the", "en"), ("ouvrez dimanche", "fr"), ("livrez", "fr"), ("ร้านเปิดวันไหน", "th"), ("จัดส่ง", "th"), ("deliver", "sw")]]}

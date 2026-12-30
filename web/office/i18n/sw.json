@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Siku ya mwisho",
   "cw_bt_files": "Wageni wanaweza kutuma picha na faili",
   "cw_bt_find": "Wageni wanaweza kutafuta katika majibu yenu",
+  "cw_bt_hi": "Kuwaandikia wageni kwanza",
+  "cw_bt_hi_after": "Sekunde kabla ya kuonekana",
+  "cw_bt_hi_rule": "Ujumbe mmoja kando ya kitufe, uleule kwa watu wote. Hautazami chochote anachofanya mgeni, hauhifadhi chochote na hauonekani mnapokuwa mmefunga.",
   "cw_bt_hide": "Ficha kitufe mkiwa mmefunga",
   "cw_bt_hosts": "Tovuti zenu wenyewe",
   "cw_bt_hosts_rule": "Wageni wanaotoka tovuti nyingine huambiwa kuwa si yenu.",

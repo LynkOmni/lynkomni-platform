@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Aso mulimuli",
   "cw_bt_files": "E mafai e tagata asiasi ona auina ata ma faila",
   "cw_bt_find": "E mafai e tagata asiasi ona suʻe i au tali",
+  "cw_bt_hi": "Tusi muamua i tagata asiasi",
+  "cw_bt_hi_after": "Sekone aʻo leʻi faʻaalia",
+  "cw_bt_hi_rule": "E tasi le feʻau i tafatafa o le faʻamau, e tutusa mo tagata uma. E le vaʻai i se mea e fai e le tagata asiasi, e leai se mea e teuina, ma e le faʻaalia aʻo tapunia.",
   "cw_bt_hide": "Nana le faʻamau aʻo outou tapuni",
   "cw_bt_hosts": "O au lava upega tafaʻilagi",
   "cw_bt_hosts_rule": "E taʻu atu i tagata asiasi mai se isi upega tafaʻilagi e lē o sau lea.",

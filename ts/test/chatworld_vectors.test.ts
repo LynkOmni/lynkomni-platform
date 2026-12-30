@@ -18,7 +18,7 @@ import { findChats } from "../src/chatfind.js";
 import { kpFits, kpProblem, kpRush } from "../src/chatknown.js";
 import { cvKind, cvOwn, mnMay, mnMistake, mnNew, mnStep } from "../src/chatcover.js";
 import { chatStaff, chatFigures } from "../src/chatfigures.js";
-import { cvFind, cvHost, cvLine, cvNotice, cvNoticeWhy, cvOurs, cvPage } from "../src/chatvisit.js";
+import { cvFind, cvGreets, cvGreetWhy, cvHost, cvLine, cvNotice, cvNoticeWhy, cvOurs, cvPage } from "../src/chatvisit.js";
 import type { BizCalendar } from "../src/bizcal.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/chat-world.v1.json", import.meta.url).pathname, "utf8")) as Record<string, never[]>;
@@ -131,6 +131,7 @@ test("what a visitor finds beside the chat is the same on the device and in the 
   for (const [text, day, want] of v["why"]!) assert.equal(cvNoticeWhy(text, day, "2026-12-30"), want, `${text} ${day}`);
   for (const [ends, today, want] of v["shown"]!) assert.equal(cvNotice({ text: "Hello", ends }, today), want, `${ends} ${today}`);
   for (const [x, want] of v["host"]!) assert.equal(cvHost(x), want, x); for (const [x, want] of v["page"]!) assert.equal(cvPage(x), want, x);
+  for (const [text, page, after, want] of v["greet_why"]!) assert.equal(cvGreetWhy({ text, page, after }), want, `${text} ${page} ${after}`); for (const [at, n, open, want] of v["greets"]!) assert.equal(cvGreets({ text: "Hi", page: "/shop", after: 15 }, at, n, open), want, `${at} ${n}`);
   for (const [hosts, from, want] of v["own"]!) assert.equal(cvOurs(hosts, from), want, from);
   for (const [ahead, waits, waited, had, want] of v["line"]!) assert.deepEqual(cvLine(ahead, waits, waited, had), want);
   for (const [text, lang, want] of v["find"]!) assert.deepEqual(cvFind(v["cards"] as never, text, lang), want, text);

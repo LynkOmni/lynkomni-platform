@@ -191,5 +191,9 @@
  "ch_g_new_eg": "Delivery",
  "ch_g_matter": "Chat {n}",
  "ch_g_why_file": "This file cannot be sent.",
- "ch_g_all_day": "All day"
+ "ch_g_all_day": "All day",
+ "ch_g_hi_all": "This message goes to everybody who opens this page.",
+ "ch_g_hi_close": "Close this message",
+ "ch_g_hi_eg": "Can we help you choose?",
+ "ch_g_hi_answer": "Reply"
 }

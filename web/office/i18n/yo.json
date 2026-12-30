@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Ọjọ́ ìkẹyìn",
   "cw_bt_files": "Àwọn àlejò lè fi fọ́tò àti fáìlì ránṣẹ́",
   "cw_bt_find": "Àwọn àlejò lè wá nínú àwọn ìdáhùn yín",
+  "cw_bt_hi": "Ẹ kọ́kọ́ kọ̀wé sí àwọn àlejò",
+  "cw_bt_hi_after": "Ìṣẹ́jú-àáyá kí ó tó hàn",
+  "cw_bt_hi_rule": "Ìfiránṣẹ́ kan ṣoṣo lẹ́gbẹ̀ẹ́ bọ́tìnnì, ọ̀kan náà fún gbogbo ènìyàn. Kò wo ohunkóhun tí àlejò ń ṣe, kò tọ́jú nǹkan kan, kò sì hàn nígbà tí ẹ bá ti pa.",
   "cw_bt_hide": "Ẹ má fi bọ́tìnì hàn nígbà tí ẹ tì",
   "cw_bt_hosts": "Àwọn ìkànnì tiyín",
   "cw_bt_hosts_rule": "A ń sọ fún àwọn àlejò tó wá láti ìkànnì mìíràn pé kì í ṣe tiyín.",

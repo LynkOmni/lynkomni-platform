@@ -5,8 +5,8 @@
  *  with no other product; prices and stock come through a door. Times are whole minutes since 1970 (UTC), money whole minor units.
  *  No log line holds a customer's words, number or email address. */
 import { CHAT_WORLD } from "./chatworld.generated.js";
-import { CVI, cvHost, cvNoticeWhy, cvPage } from "./chatvisit.js";
-import type { CvNotice } from "./chatvisit.js";
+import { CVI, cvGreetWhy, cvHost, cvNoticeWhy, cvPage } from "./chatvisit.js";
+import type { CvGreet, CvNotice } from "./chatvisit.js";
 import type { InFile, LiveInbox } from "./inboxlive.js";
 
 const RE = CHAT_WORLD.reach;
@@ -15,8 +15,8 @@ export type RePlace = (typeof RE.link_places)[number];
 export interface CwRes { ok: boolean; why?: string; id?: string }
 export interface ReLink { id: string; place: RePlace; name: string; group: string | null; branch: string | null; hello: Record<string, string>; /** Words that wait in the visitor's box; they change them or send them. */ first: string; on: boolean; uses: number }
 /** The chat button on a website and what a visitor is asked. */
-export interface GcSite { picture: "sign" | "logo"; side: "right" | "left"; size: "small" | "medium" | "large"; words: string; closed: string; askName: boolean; askCompany: boolean; askPrivacy: boolean; /** Left out while closed, and only on pages that begin so. */ hideClosed: boolean; pages: string[]; /** The business's own websites. */ hosts: string[]; /** May a visitor send photos and files. */ files: boolean; /** May a visitor search the approved answers. */ find: boolean; notice: CvNotice | null; about: string; address: string }
-export const GC_SITE: GcSite = { picture: "sign", side: "right", size: "medium", words: "", closed: "", askName: false, askCompany: false, askPrivacy: false, hideClosed: false, pages: [], hosts: [], files: true, find: true, notice: null, about: "", address: "" };
+export interface GcSite { picture: "sign" | "logo"; side: "right" | "left"; size: "small" | "medium" | "large"; words: string; closed: string; askName: boolean; askCompany: boolean; askPrivacy: boolean; /** Left out while closed, and only on pages that begin so. */ hideClosed: boolean; pages: string[]; /** The business's own websites. */ hosts: string[]; /** May a visitor send photos and files. */ files: boolean; /** May a visitor search the approved answers. */ find: boolean; notice: CvNotice | null; about: string; address: string; /** The one message shown first. */ greet: CvGreet | null }
+export const GC_SITE: GcSite = { picture: "sign", side: "right", size: "medium", words: "", closed: "", askName: false, askCompany: false, askPrivacy: false, hideClosed: false, pages: [], hosts: [], files: true, find: true, notice: null, about: "", address: "", greet: null };
 const RE_SITE = RE.site;
 export interface ReGuest { /** What they chose to say of themselves, and when they said yes to the privacy note. */ name: string; company: string; yes: number | null; id: string; link: string; lang: string; /** The chat they are in now, and each matter they opened, oldest first. */ conv: string | null; matters: { conv: string; subject: string }[]; /** What the next chat is about. */ next: string; contact: { kind: "email" | "phone"; ref: string } | null; at: number; last: number; writes: number[] }
 export interface ReItem { id: string; name: string; price: number; currency: string; per: string }
@@ -36,8 +36,8 @@ export class LiveReach {
     if ([...s.words].length > RE_SITE.words_chars || [...s.closed].length > RE_SITE.closed_chars) return { ok: false, why: "long" };
     if ([...s.about].length > CVI.about_chars || [...s.address].length > CVI.about_chars) return { ok: false, why: "about" };
     const pages = [...new Set(s.pages.map(cvPage))], hosts = [...new Set(s.hosts.map(cvHost))]; if (pages.includes("") || pages.length > CVI.pages_max) return { ok: false, why: "page" }; if (hosts.includes("") || hosts.length > CVI.hosts_max) return { ok: false, why: "host" };
-    const bad = s.notice ? cvNoticeWhy(s.notice.text, s.notice.ends, today) : ""; if (bad) return { ok: false, why: bad };
-    this.site = { ...s, words: s.words.trim(), closed: s.closed.trim(), about: s.about.trim(), address: s.address.trim(), pages, hosts, notice: s.notice?.text.trim() ? { text: s.notice.text.trim(), ends: s.notice.ends } : null }; return { ok: true };
+    const bad = s.notice ? cvNoticeWhy(s.notice.text, s.notice.ends, today) : ""; if (bad) return { ok: false, why: bad }; const no = s.greet ? cvGreetWhy(s.greet) : ""; if (no) return { ok: false, why: no };
+    this.site = { ...s, words: s.words.trim(), closed: s.closed.trim(), about: s.about.trim(), address: s.address.trim(), pages, hosts, notice: s.notice?.text.trim() ? { text: s.notice.text.trim(), ends: s.notice.ends } : null, greet: s.greet?.text.trim() ? { text: s.greet.text.trim(), page: cvPage(s.greet.page), after: s.greet.after } : null }; return { ok: true };
   }
   /** What a visitor says of themself before writing. Both may be empty; a name is never an address, a number or one of LynkOmni's own. */
   details(guest: string, d: { name: string; company: string; yes: boolean }, at: number): CwRes {
@@ -73,13 +73,14 @@ export class LiveReach {
     return { ok: true, guest: id, hello: l.hello[lang] ?? l.hello["en"] ?? "", first: l.first };
   }
   /** A guest writes, with no account and nothing asked. ref is the phone's own number for the message, so a message sent twice on a weak network is kept once. */
-  guestWrite(guest: string, text: string, at: number, ref: string, files: InFile[] = []): CwRes & { conv?: string } {
+  guestWrite(guest: string, text: string, at: number, ref: string, files: InFile[] = [], greeted = false): CwRes & { conv?: string } {
     const g = this.guests.get(guest); if (!g) return { ok: false, why: "guest" };
     if (this.site.askPrivacy && g.yes === null) return { ok: false, why: "privacy" };
     if (files.length && !this.site.files) return { ok: false, why: "no_files" };
     if (!text.trim() && !files.length) return { ok: false, why: "empty" };
     g.writes = g.writes.filter((t) => at - t < 1); if (g.writes.length >= RE.guest_writes_per_minute) return { ok: false, why: "slow_down" };
     const l = this.links.find((x) => x.id === g.link)!;
+    if (!g.conv && !g.next && greeted) g.next = this.site.greet?.text ?? "";   // a first message they answered names the chat for both
     if (!g.conv) { g.conv = this.I.open("chat", g.id, l.branch ?? this.handle, g.lang, g.next, at, { group: l.group, tags: [`link:${l.id}`] }).id!; this.byConv.set(g.conv, g.id); g.matters.push({ conv: g.conv, subject: g.next }); g.next = ""; }
     const r = this.I.fromCustomer(g.conv, text, at, "chat", `${g.id}|${ref}`, files); if (!r.ok) return r;
     if (r.conv && r.conv !== g.conv) { const m = g.matters.find((x) => x.conv === g.conv); if (m) m.conv = r.conv; g.conv = r.conv; this.byConv.set(r.conv, g.id); }

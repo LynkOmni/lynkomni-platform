@@ -240,3 +240,7 @@ button.secondary.oc-opt { display: grid; grid-template-columns: minmax(0, 1fr) a
 .gc-hits { margin: 0; padding: 0; list-style: none; }
 .gc-file { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-inline-size: 0; }
 .gc-file button.link { min-block-size: 44px; }
+.gc-hi { display: grid; gap: 8px; box-sizing: border-box; inline-size: min(300px, 100%); padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); overflow-wrap: anywhere; }
+.gc-hi p { margin: 0; }
+.gc-hi-at { position: sticky; inset-block-end: 0; display: grid; justify-items: end; padding-block: 8px; }
+.gc-hi-at:empty { display: none; }

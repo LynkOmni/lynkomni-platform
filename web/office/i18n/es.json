@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añada todas las cuentas que necesite: escriba una por fila, añada filas o péguelas desde una hoja de cálculo.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Último día",
   "cw_bt_files": "Los visitantes pueden enviar fotos y archivos",
   "cw_bt_find": "Los visitantes pueden buscar en sus respuestas",
+  "cw_bt_hi": "Escribir primero a los visitantes",
+  "cw_bt_hi_after": "Segundos antes de mostrarse",
+  "cw_bt_hi_rule": "Un solo mensaje junto al botón, el mismo para todos. No mira nada de lo que hace un visitante, no guarda nada y no aparece mientras está cerrado.",
   "cw_bt_hide": "Quitar el botón mientras está cerrado",
   "cw_bt_hosts": "Sus propios sitios web",
   "cw_bt_hosts_rule": "A quien llega desde otro sitio web se le dice que no es suyo.",

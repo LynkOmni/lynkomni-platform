@@ -1628,10 +1628,9 @@
     {
      "id": "chat_write_first",
      "leader": "Writing first to a website visitor",
-     "lynkomni": "Waits for the owner's word",
-     "built": false,
-     "build_in": "14",
-     "where": "claude/lynkomni-options-lynkchat.md"
+     "lynkomni": "One message of the business, the same for everybody who opens the page it chose, after 5 to 60 seconds and only while open; it says that it goes to everybody, looks at nothing a visitor does and keeps nothing; closed with one press; the team sees which message was answered (owner's yes, 30 December 2026)",
+     "built": true,
+     "where": "catalog/chat-world.v1.json reach.site.visit.greet; core/chat_visit.py greets; ts/src/chatvisit.ts cvGreets, cvGreetCode; ts/src/guestchat.ts greet; services/chat_world.py greeting; web/emulators/shop-page"
     }
    ],
    "tasks_target": 70,

@@ -10,7 +10,7 @@ import { EMAIL_DOMAINS } from "./phone.generated.js";
 import { noticeHtml } from "./errorbox.js";
 import { uploadHtml } from "./placeholder.js";
 import type { GcSite } from "./chatreach.js";
-import { CVI, cvHost, cvNotice, cvOurs } from "./chatvisit.js";
+import { CVI, cvGreets, cvHost, cvNotice, cvOurs } from "./chatvisit.js";
 import type { CvFound } from "./chatvisit.js";
 import { chatBytes, chatFileHtml, readChatFile } from "./chatfiles.js";
 import type { ChatFile, ChatFileIn, PictureAgain } from "./chatfiles.js";
@@ -20,7 +20,8 @@ export interface GcPort {
   /** Open now, when it opens next, and when an answer comes, in words; empty when it is not known. */ hours: () => { open: boolean; opens: string; answer: string };
   now: () => number; online: () => boolean;
   details: (d: { name: string; company: string; yes: boolean }) => { ok: boolean; why?: string };
-  write: (text: string, ref: string, files: ChatFile[]) => { ok: boolean; why?: string }; msgs: () => ChatMsg[];
+  /** greeted: the first message answers the one the business showed. */ write: (text: string, ref: string, files: ChatFile[], greeted: boolean) => { ok: boolean; why?: string }; msgs: () => ChatMsg[];
+  /** The page the button stands on and how many seconds it has been open; without it nothing is shown first. */ page?: () => { at: string; seconds: number };
   /** Today at the business, 2026-12-31. */ today: () => string; /** The page's language, for sizes. */ lang: () => string;
   /** The website the visitor came from, as the browser says it; "" when it does not. */ from?: () => string;
   /** The opening hours in words, one for each kind of day. */ days?: () => string[];
@@ -39,7 +40,7 @@ const gcE = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").repla
 export const GC_SIGN = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 
 export class GuestChat {
-  files: ChatFile[] = []; making = false; private seen = ""; private no = 0;
+  files: ChatFile[] = []; making = false; greeted = false; private shut = false; private seen = ""; private no = 0;
   open = false; f: Record<string, string> = {}; yes = false; bad = ""; begun = false; via: "email" | "phone" = "email"; left = ""; later = false; private n = 0;
   constructor(private p: GcPort, private act: string) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.p.look().t(k, v);
@@ -56,8 +57,15 @@ export class GuestChat {
     const L = p.look(), msgs = p.msgs(), view = { id: "guest", kind: "customer_business", title: shop, side: "external" as const, msgs, online: p.online(), draft: "", draftHint: "", act: `${this.act}:m`, local: true };
     const pre = !msgs.length && this.f["text"] === undefined ? p.first?.() ?? "" : ""; if (pre) this.f["text"] = pre;
     const list = msgs.length ? `<div class="ch-msgs" role="log" aria-label="${gcE(shop)}">${msgs.map((m) => messageHtml(p.reg, L, m, view)).join("")}</div>` : "";
-    return `<section class="gc" data-names="off">${top}${this.newsPart()}${bad}${this.aboutPart()}${this.findPart()}${this.matterPart()}${list}${this.linePart()}${this.reachPart()}<label class="gc-field" for="gc_text"><span>${gcE(t("ch_g_message"))}</span><textarea id="gc_text" class="gc-text" rows="3" maxlength="2000" data-in="${this.act}:text" data-draft placeholder="${gcE(t("ch_g_message_eg"))}">${gcE(this.f["text"] ?? "")}</textarea></label>${this.filePart()}<div class="gc-acts">${this.btn("send", "ch_send", "primary")}</div><p class="gc-note">${gcE(t("ch_g_never", { shop }))}</p></section>`;
+    return `<section class="gc" data-names="off">${top}${this.newsPart()}${bad}${this.aboutPart()}${this.findPart()}${this.matterPart()}${this.greetPart(msgs.length)}${list}${this.linePart()}${this.reachPart()}<label class="gc-field" for="gc_text"><span>${gcE(t("ch_g_message"))}</span><textarea id="gc_text" class="gc-text" rows="3" maxlength="2000" data-in="${this.act}:text" data-draft placeholder="${gcE(t("ch_g_message_eg"))}">${gcE(this.f["text"] ?? "")}</textarea></label>${this.filePart()}<div class="gc-acts">${this.btn("send", "ch_send", "primary")}</div><p class="gc-note">${gcE(t("ch_g_never", { shop }))}</p></section>`;
   }
+  /** The one message the business shows first, beside the button: the same for everybody, closed with one press, never twice on an open page. */
+  greet(): string {
+    const { p, t } = this, x = p.page?.(), say = x && !this.open && !this.shut && !p.msgs().length ? cvGreets(p.site().greet, x.at, x.seconds, p.hours().open) : "";
+    return say ? `<div class="gc-hi" role="status" data-names="off"><p dir="auto">${gcE(say)}</p><p class="gc-note">${gcE(t("ch_g_hi_all"))}</p><div class="gc-acts">${this.btn("hi", "ch_g_hi_answer", "primary")}${this.btn("nohi", "ch_g_hi_close", "link")}</div></div>` : "";
+  }
+  /** The same words above the empty chat, once somebody answers them. */
+  private greetPart(msgs: number): string { const g = this.p.site().greet; return this.greeted && g && !msgs ? `<p class="gc-say" dir="auto">${gcE(g.text)}</p>` : ""; }
   /** What everybody reads today, and a word when they came from a website the business did not name. */
   private newsPart(): string {
     const { p, t } = this, s = p.site(), say = cvNotice(s.notice, p.today()), from = p.from?.() ?? "";
@@ -110,11 +118,11 @@ export class GuestChat {
   /** An act without this chat's own beginning. */
   doAct(a: string): void {
     const p = this.p; this.bad = "";
-    if (a === "open") this.open = true; else if (a === "close") this.open = false; else if (a === "yes") this.yes = !this.yes; else if (a === "later") this.later = true; else if (a === "via:email" || a === "via:phone") this.via = a.slice(4) as "email" | "phone";
+    if (a === "open") this.open = this.shut = true; else if (a === "hi") { this.open = this.greeted = this.shut = true; } else if (a === "nohi") this.shut = true; else if (a === "close") this.open = false; else if (a === "yes") this.yes = !this.yes; else if (a === "later") this.later = true; else if (a === "via:email" || a === "via:phone") this.via = a.slice(4) as "email" | "phone";
     else if (a === "begin") { const r = p.details({ name: (this.f["name"] ?? "").trim(), company: (this.f["company"] ?? "").trim(), yes: this.yes }); if (r.ok) this.begun = true; else this.bad = r.why === "privacy" ? "ch_g_why_privacy" : "ch_g_why_name"; }
     else if (a === "send") {
       const text = (this.f["text"] ?? "").trim(), files = this.files; if (!text && !files.length) { this.bad = "ch_g_why_empty"; return; }
-      const r = p.write(prepareSend(p.reg, this.t, text).text, String(++this.n), files); if (r.ok) { this.f["text"] = ""; this.files = []; this.later = false; } else this.bad = r.why === "privacy" ? "ch_g_why_privacy" : "ch_g_why_slow";
+      const r = p.write(prepareSend(p.reg, this.t, text).text, String(++this.n), files, this.greeted); if (r.ok) { this.f["text"] = ""; this.files = []; this.later = this.greeted = false; } else this.bad = r.why === "privacy" ? "ch_g_why_privacy" : "ch_g_why_slow";
     } else if (a === "about") this.f["about"] = this.f["about"] === "open" ? "" : "open";
     else if (a.startsWith("seen:")) this.seen = this.seen === a.slice(5) ? "" : a.slice(5);
     else if (a.startsWith("drop:")) this.files = this.files.filter((f) => f.id !== a.slice(5));

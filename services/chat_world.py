@@ -145,18 +145,20 @@ class ChatWorld:
         if len(words) > R["words_chars"] or len(closed) > R["closed_chars"]: return {"ok": False, "why": "long"}
         kept = {**{k: look[k] for k in ("picture", "side", "size")}, "words": words, "closed": closed, **{k: bool(look.get(k)) for k in ("ask_name", "ask_company", "ask_privacy")},
                 "lang": str(look.get("lang") or "en"), "hide_closed": bool(look.get("hide_closed")), "files": bool(look.get("files", True)), "find": bool(look.get("find", True)), "about": str(look.get("about") or "").strip(), "address": str(look.get("address") or "").strip()}
+        hi = look.get("greet") or {"text": "", "page": "/", "after": VI.RULE["greet"]["after"][0]}; no = VI.greet_why(hi)
+        if no: return {"ok": False, "why": no}
         pages, hosts = (list(dict.fromkeys(f(x) for x in look.get(k) or [])) for f, k in ((VI.page, "pages"), (VI.host, "hosts"))); note = look.get("notice") or {"text": "", "ends": ""}
         if max(len(kept["about"]), len(kept["address"])) > VI.RULE["about_chars"]: return {"ok": False, "why": "about"}
         for x, most, why in ((pages, "pages_max", "page"), (hosts, "hosts_max", "host")):
             if "" in x or len(x) > VI.RULE[most]: return {"ok": False, "why": why}
         bad = VI.notice_why(note["text"], note["ends"], today or datetime.datetime.now(datetime.timezone.utc).date().isoformat())
         if bad: return {"ok": False, "why": bad}
-        kept |= {"pages": pages, "hosts": hosts, "notice": {"text": note["text"].strip(), "ends": note["ends"]} if note["text"].strip() else None}
+        kept |= {"pages": pages, "hosts": hosts, "notice": {"text": note["text"].strip(), "ends": note["ends"]} if note["text"].strip() else None, "greet": {"text": hi["text"].strip(), "page": VI.page(hi["page"]), "after": hi["after"]} if hi["text"].strip() else None}
         with s.db: s.db.execute("insert into cw_site values(?,?,?) on conflict(business) do update set look=excluded.look, privacy=excluded.privacy", (business, json.dumps(kept, ensure_ascii=False), int(kept["ask_privacy"])))
         return {"ok": True}
     def site(s, business):
         r = s._one("select look from cw_site where business=?", business)
-        return {"picture": "sign", "side": "right", "size": "medium", "words": "", "closed": "", "ask_name": False, "ask_company": False, "ask_privacy": False, "hide_closed": False, "pages": [], "hosts": [], "files": True, "find": True, "notice": None, "about": "", "address": "", **(json.loads(r[0]) if r else {})}
+        return {"picture": "sign", "side": "right", "size": "medium", "words": "", "closed": "", "ask_name": False, "ask_company": False, "ask_privacy": False, "hide_closed": False, "pages": [], "hosts": [], "files": True, "find": True, "notice": None, "about": "", "address": "", "greet": None, **(json.loads(r[0]) if r else {})}
 
     # ---- what a visitor finds besides writing (core/chat_visit.py) and more than one matter with the same business
     def visit(s, guest, at, came_from="", lang=None):
@@ -168,6 +170,9 @@ class ChatWorld:
         say = VI.notice(look["notice"], datetime.date.fromordinal((at + off) // 1440 + 719163).isoformat())
         return {"ok": True, "notice": s._in_words(say, look.get("lang") or "en", lang or g[2]), "about": look["about"], "address": look["address"], "hours": {k: cal[k] for k in ("days", "open", "close")}, "files": look["files"], "find": look["find"],
                 "line": s.p.contact.bridge.line(g[0], g[1], at) if g[1] else None, "matters": s.matters(guest), "own": VI.own(look["hosts"], came_from)}
+    def greeting(s, business, at_page, seconds, at, lang=None):
+        """The one message the business shows first on its own page, in the reader's language where the engine is sure. Asked without any name, and nothing is kept."""
+        b, look = s.p.contact.of(business), s.site(business); return s._in_words(VI.greets(look["greet"], at_page, seconds, W.bizcal.minutes(b.calendars[0], at, at + 1) > 0), look.get("lang") or "en", lang)
     def _in_words(s, text, source, lang):
         """The same words in the reader's language where the engine is sure, else as they were written."""
         from services import translation
@@ -213,7 +218,7 @@ class ChatWorld:
         put = lambda kind, x: s.p.vault.put(guest, kind, x) if x else None
         with s.db: s.db.execute("insert or replace into cw_guest_says values(?,?,?,?)", (guest, put("guest_name", name), put("guest_company", company), was if was is not None else at if yes else None))
         return {"ok": True}
-    def guest_write(s, guest, ref, text, at):
+    def guest_write(s, guest, ref, text, at, greeted=False):
         g = s._one("select business, conv, link, lang from cw_guest where guest=?", guest)
         if not g: return {"ok": False, "why": "guest"}
         if not s._yes(g[0], guest): return {"ok": False, "why": "privacy"}
@@ -224,7 +229,8 @@ class ChatWorld:
         wait = V.may_write(s._manner(business, guest), at, text)
         if wait: return {"ok": False, "why": wait, "until": s._manner(business, guest)["until"]}
         new = conv is None; conv = conv or uuid7(); about = s._one("select next from cw_guest where guest=?", guest)[0] if new else None
-        if about: about = s.p.vault.put(conv, "chat_matter", s.p.vault.get(about) or "")   # kept under its own chat, so deleting that chat takes it
+        words = (s.p.vault.get(about) or "") if about else (s.site(business)["greet"] or {}).get("text", "") if new and greeted else ""   # a first message they answered names the chat for both
+        about = s.p.vault.put(conv, "chat_matter", words) if words else None   # kept under its own chat, so deleting that chat takes it
         with s.db:
             s.db.execute("delete from cw_write where guest=? and at<=?", (guest, at - 1))
             s.db.execute("insert into cw_write values(?,?)", (guest, at))

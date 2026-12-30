@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Hari terakhir",
   "cw_bt_files": "Pelawat boleh menghantar foto dan fail",
   "cw_bt_find": "Pelawat boleh mencari dalam jawapan anda",
+  "cw_bt_hi": "Menulis dahulu kepada pelawat",
+  "cw_bt_hi_after": "Saat sebelum muncul",
+  "cw_bt_hi_rule": "Satu mesej di sebelah butang, sama untuk semua orang. Mesej ini tidak melihat perbuatan pelawat, tidak menyimpan data dan tidak muncul semasa anda tutup.",
   "cw_bt_hide": "Sembunyikan butang semasa anda ditutup",
   "cw_bt_hosts": "Laman web anda sendiri",
   "cw_bt_hosts_rule": "Pelawat dari laman web lain diberitahu bahawa laman itu bukan milik anda.",

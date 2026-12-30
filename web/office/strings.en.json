@@ -14678,5 +14678,8 @@
  "cw_why_notice_day": "Choose a last day within the next {n} days.",
  "cw_why_page": "Write the beginning of a page's address, such as /contact. At most {n}.",
  "cw_why_host": "Write only the name of a website, such as shop.example. At most {n}.",
- "cw_bt_ends": "Last day"
+ "cw_bt_ends": "Last day",
+ "cw_bt_hi": "Write first to visitors",
+ "cw_bt_hi_rule": "One message beside the button, the same for everybody. It looks at nothing a visitor does, keeps nothing and stays away while you are closed.",
+ "cw_bt_hi_after": "Seconds before it shows"
 }

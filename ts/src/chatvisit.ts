@@ -28,6 +28,20 @@ export const cvPage = (typed: string): string => { const p = typed.trim(); retur
 /** Did the visitor come from one of the business's own websites? Yes too when it named none, or when the browser does not say. */
 export const cvOurs = (hosts: readonly string[], cameFrom: string): boolean => { const h = cameFrom ? cvHost(cameFrom) : ""; return !hosts.length || !h || hosts.some((x) => h === x || h.endsWith(`.${x}`)); };
 
+/** The one message a business shows first, on pages that begin so, after some seconds (reach.site.visit.greet). */
+export interface CvGreet { text: string; page: string; after: number }
+/** What is wrong with it, or "". One without words takes it away. */
+export function cvGreetWhy(g: CvGreet): "" | "greet" | "greet_page" | "choice" {
+  const R = CVI.greet; if (!g.text.trim()) return ""; if ([...g.text.trim()].length > R.chars) return "greet"; return !cvPage(g.page) ? "greet_page" : (R.after as readonly number[]).includes(g.after) ? "" : "choice";
+}
+/** The words that show on this page now, or "": the same for everybody. */
+export const cvGreets = (g: CvGreet | null, atPage: string, seconds: number, open: boolean): string => (g && open && seconds >= g.after && atPage.startsWith(g.page) ? g.text : "");
+/** The lines for the business's own website that show it. They ask nobody and keep nothing. */
+export function cvGreetCode(g: CvGreet | null, side: string, shut: string, all: string): string {
+  if (!g) return ""; const js = (x: string): string => JSON.stringify(x).replace(/</g, "\\u003C").replace(/[\u2028\u2029]/g, " "), tag = "script", v: Record<string, string> = { s: `<${tag}>`, e: `</${tag}>`, page: js(g.page), text: js(g.text), wait: String(g.after), side, shut: js(shut), all: js(all) };
+  return CVI.greet.code.replace(/\{(s|e|page|text|wait|side|shut|all)\}/g, (_m, k: string) => v[k]!);
+}
+
 /** The place in line and about how many minutes. waits: how long the last chats waited; had: the place shown before, never gone back behind. */
 export function cvLine(ahead: number, waits: readonly number[], waited: number, had: number | null): { place: number; minutes: number | null } {
   const last = waits.slice(-CVI.line_last).sort((a, b) => a - b), left = last.length >= CVI.line_min ? last[Math.floor((last.length - 1) / 2)]! - waited : 0;

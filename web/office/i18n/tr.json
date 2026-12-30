@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Son gün",
   "cw_bt_files": "Ziyaretçiler fotoğraf ve dosya gönderebilir",
   "cw_bt_find": "Ziyaretçiler yanıtlarınızda arama yapabilir",
+  "cw_bt_hi": "Ziyaretçilere önce siz yazın",
+  "cw_bt_hi_after": "Görünmeden önceki saniye",
+  "cw_bt_hi_rule": "Düğmenin yanında, herkes için aynı olan tek bir mesaj. Ziyaretçinin yaptığı hiçbir şeye bakmaz, hiçbir şey saklamaz ve kapalıyken görünmez.",
   "cw_bt_hide": "Siz kapalıyken düğmeyi gösterme",
   "cw_bt_hosts": "Kendi web siteleriniz",
   "cw_bt_hosts_rule": "Başka bir web sitesinden gelen ziyaretçilere oranın sizin olmadığı söylenir.",

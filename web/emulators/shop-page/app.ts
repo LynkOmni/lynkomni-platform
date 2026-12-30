@@ -157,13 +157,14 @@ const opensAt = (): string => { const d = new Date(); d.setDate(d.getDate() + 1)
 function talk(id: string): Talk {
   const had = TALKS[id]; if (had) return had; const T: Talk = { c: null as unknown as GuestChat, msgs: [], all: [], on: "", next: "" }, hours = (): string[] => cvDays({ days: [1, 2, 3, 4, 5, 6], open: 480, close: 1080 }, W.htmlLang()), kitchen = id === "kitchen", asks = id === "corner", open = id !== "music";
   const c = new GuestChat({ look: () => ({ t, icon: (i) => icon(i), chip, clock: (m) => C.clock(m * 60_000) }), reg: CHAT, shop: () => world().shops.find((x) => x.id === id)?.name ?? "", site: () => ({ picture: "sign", side: "right", size: "medium", words: "", closed: "", askName: asks, askCompany: asks, askPrivacy: asks,
-      hideClosed: false, pages: [], hosts: open ? [] : ["music.example"], files: open, find: kitchen, notice: kitchen ? { text: t("ch_g_notice_eg"), ends: dayFrom(3) } : null, about: t(kitchen ? "mk_c_restaurants" : asks ? "mk_g_groceries" : "mk_c_music_and_sound"), address: "12 Market Street" }),
+      hideClosed: false, pages: [], hosts: open ? [] : ["music.example"], files: open, find: kitchen, notice: kitchen ? { text: t("ch_g_notice_eg"), ends: dayFrom(3) } : null, about: t(kitchen ? "mk_c_restaurants" : asks ? "mk_g_groceries" : "mk_c_music_and_sound"), address: "12 Market Street", greet: kitchen ? { text: t("ch_g_hi_eg"), page: "/", after: 5 } : null }),
+    page: () => ({ at: "/", seconds: HI.shop === id ? (Date.now() - HI.since) / 1000 : 0 }),
     today: () => dayFrom(0), lang: () => W.htmlLang(), days: hours, from: () => (open ? "" : "other-site.example"), first: () => (asks ? t("ch_g_message_eg") : ""),
     line: () => (kitchen && T.msgs.length ? { place: 2, minutes: 5 } : null), find: (q) => cvFind([{ id: "sunday", title: t("ch_g_message_eg"), texts: { [W.htmlLang()]: { ask: [t("ch_g_a_open")], answer: hours().join(" ") } } }], q, W.htmlLang()),
     matters: () => T.all.map((m) => ({ id: m.id, subject: m.subject, on: m.id === T.on })), newMatter: (s) => { if (!s.trim()) return { ok: false, why: "empty" }; if (T.all.length >= 5) return { ok: false, why: "matters" }; T.next = s.trim(); T.on = ""; T.msgs = []; return { ok: true }; }, goMatter: (m) => { const x = T.all.find((y) => y.id === m); if (x) { T.on = m; T.msgs = x.msgs; } },
     now: () => Math.floor(Date.now() / 60_000), online: () => S.online, hours: () => ({ open, opens: open ? "" : opensAt(), answer: "" }), details: (d) => (asks && !d.yes ? { ok: false, why: "privacy" } : { ok: true }), msgs: () => T.msgs, phone: (i, label) => phoneFieldHtml(fieldCtx(), { id: i, label, country: TEL.country || S.country, digits: TEL.digits }), waits: () => !open && T.msgs.length > 0, reach: () => true,
-    write: (text, ref, files) => { const m: ChatMsg = { id: `g${ref}`, author: "customer", out: true, text, ...(files.length ? { noteHtml: files.map((f) => chatFileHtml(f, { photo: t("ch_attach"), bytes: (n) => chatBytes(n, W.htmlLang()), esc })).join("") } : {}), at: Math.floor(Date.now() / 60_000), state: S.online ? "sent" : "queued" }; if (!T.on) { T.on = `t${T.all.length + 1}`; T.all.push({ id: T.on, subject: T.next, msgs: T.msgs }); T.next = ""; } T.msgs.push(m); if (S.online) later(() => { m.state = S.fail ? "failed" : "accepted"; }); return { ok: true }; } }, "gt");
-  c.open = true; T.c = c; return (TALKS[id] = T);
+    write: (text, ref, files, greeted) => { if (greeted && !T.on && !T.next) T.next = t("ch_g_hi_eg"); const m: ChatMsg = { id: `g${ref}`, author: "customer", out: true, text, ...(files.length ? { noteHtml: files.map((f) => chatFileHtml(f, { photo: t("ch_attach"), bytes: (n) => chatBytes(n, W.htmlLang()), esc })).join("") } : {}), at: Math.floor(Date.now() / 60_000), state: S.online ? "sent" : "queued" }; if (!T.on) { T.on = `t${T.all.length + 1}`; T.all.push({ id: T.on, subject: T.next, msgs: T.msgs }); T.next = ""; } T.msgs.push(m); if (S.online) later(() => { m.state = S.fail ? "failed" : "accepted"; }); return { ok: true }; } }, "gt");
+  T.c = c; return (TALKS[id] = T);
 }
 const look = (): MkLook => ({ chat: (id) => `<button type="button" class="secondary" data-act="gt:to:${esc(id)}">${GC_SIGN}<span>${esc(t("ch_g_with_us"))}</span></button>`, link: (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab"), cls: "mk-link" }), t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
 /** Digits in any of the page's scripts, one decimal mark, whole minor units; null for anything else. */
@@ -283,7 +284,7 @@ function body(): string {
 const nav = (["back", "forward"] as const).map((k) => `<button type="button" class="navb ${k === "back" ? "bk" : "fwd"}" id="${k === "back" ? "hBack" : "hFwd"}" data-hist="${k}"`);
 function page(): string {
   return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`shop.lynkomni.com${address()}`)}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
-    ${P.step ? "" : wayBackHtml({ t, name: placeName }, wayBackTo(TRAIL))}<div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}</div>`;
+    ${P.step ? "" : wayBackHtml({ t, name: placeName }, wayBackTo(TRAIL))}<div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}<div class="gc-hi-at" id="gcHi"></div></div>`;
 }
 setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
 type Copy = { M: MkState; P: typeof P };
@@ -297,6 +298,14 @@ function ownLook(el: HTMLElement): void {
   const p = M.place, id = P.chat || P.step || P.check ? P.chat : p.at === "shop" ? p.id : p.at === "receive" ? p.shop : p.at === "item" ? world().listings.find((x) => x.id === p.id)?.shop ?? "" : "", body = el.querySelector<HTMLElement>(".pwait");
   if (body && id) body.style.cssText = ownLookVars(p.at === "item" ? "product_page" : "storefront", { name: "", colour: COLOURS[id] ?? null }, S.dark ? "dark" : "light");
 }
+/** The shop writes first: which shop's page is open and since when. Only this open page knows it. */
+const HI = { shop: "", since: 0, timer: 0 };
+/** Puts the message in its own place at the foot of the page, without drawing the page again: nothing moves and nothing typed is lost. */
+function hiShow(): void { const el = document.getElementById("gcHi"); if (el) el.innerHTML = HI.shop ? talk(HI.shop).c.greet() : ""; }
+function hiPlace(): void {
+  const id = P.chat || P.step || P.check || M.place.at !== "shop" ? "" : M.place.id; if (id !== HI.shop) { HI.shop = id; HI.since = Date.now(); window.clearTimeout(HI.timer); if (id) HI.timer = window.setTimeout(hiShow, 5050); }
+  hiShow();
+}
 function draw(): void {
   const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const ae = document.activeElement, box = ae instanceof HTMLInputElement || ae instanceof HTMLTextAreaElement ? { id: ae.id, at: ae.selectionStart } : null;
@@ -309,7 +318,7 @@ function draw(): void {
   ownLook(el);
   shown = a; if (P.chat) wireFields(el, fieldCtx()); wireNotices(el); wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "", protectedNow: () => (P.step ? "payment" : null) });
   pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
-  TRAIL?.seen(); BAR?.();
+  hiPlace(); TRAIL?.seen(); BAR?.();
 }
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
@@ -321,7 +330,7 @@ function act(a: string): void {
     draw(); return;
   }
   if (k === "bf") { BETS.doAct(a); draw(); return; }
-  if (k === "gt") { if (v.startsWith("to:")) { P.chat = v.slice(3); talk(P.chat); } else if (v === "close") P.chat = ""; else if (P.chat) talk(P.chat).c.doAct(v); draw(); return; }
+  if (k === "gt") { if (v.startsWith("to:")) { P.chat = v.slice(3); talk(P.chat).c.doAct("open"); } else if (v === "close") P.chat = ""; else if (v === "hi") { const id = HI.shop; if (id) { talk(id).c.doAct(v); P.chat = id; } } else if (v === "nohi") { if (HI.shop) talk(HI.shop).c.doAct(v); hiShow(); return; } else if (P.chat) talk(P.chat).c.doAct(v); draw(); return; }
   if (k === "mk") { P.check = null; P.chat = ""; }
   if (k === "mk" && /^pic:(fit|shrink|trim)$/.test(v)) { if (LAST) pfFix("review_photo", v.slice(4), LAST, prints(), chosen); return; }
   if (k === "mk" && v === "pic:ask") { if (LAST) { M.care.pics = [...M.care.pics, { id: newId(), src: LAST.src, state: "held", print: LAST.print, name: LAST.name }]; M.care.why = null; LAST = null; } draw(); return; }
@@ -361,7 +370,7 @@ function load(k: Sample): void {
   if (k === "category") go({ at: "category", id: "pantry" });
   if (k === "item" || k === "out_of_stock") go({ at: "item", id: ID[k === "item" ? "rice" : "soap"]! });
   if (k === "shop") go({ at: "shop", id: "kitchen" });
-  if (k.startsWith("chat_")) { P.chat = k === "chat_asks" ? "corner" : k === "chat_open" ? "kitchen" : "music"; delete TALKS[P.chat]; const x = talk(P.chat); if (k === "chat_closed") { x.c.typed("text", t("ch_g_message_eg")); x.c.doAct("send"); } }
+  if (k.startsWith("chat_")) { P.chat = k === "chat_asks" ? "corner" : k === "chat_open" ? "kitchen" : "music"; delete TALKS[P.chat]; const x = talk(P.chat); x.c.doAct("open"); if (k === "chat_closed") { x.c.typed("text", t("ch_g_message_eg")); x.c.doAct("send"); } }
   if (k.startsWith("betting")) { P.check = "betting"; BETS.typed = ""; BETS.got = null; BETS.bad = ""; if (k === "betting_answer") { BETS.typed = "SAMPLEWIN1"; BETS.doAct("bf:check"); } }
   if (k.startsWith("check")) { P.check = k === "check_issuers" || k === "check_no_issuer" ? "issuers" : { shop: k === "check_empty" ? "corner" : k === "check_issuer" ? "music" : "kitchen" }; if (k === "check_no_issuer") P.find = "zzzz"; if (k === "check_answer") CKS.act("try:real"); if (k === "check_name") CKS.act("try:name"); if (k === "check_bad") CKS.act("try:recalled"); if (k === "check_tell") P.tell = true; }
   if (k === "compare") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!]; go({ at: "compare" }); }

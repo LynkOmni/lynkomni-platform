@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "末日",
   "cw_bt_files": "访客可以发送照片和文件",
   "cw_bt_find": "访客可以搜索您的回答",
+  "cw_bt_hi": "主动给访客写消息",
+  "cw_bt_hi_after": "显示前的秒数",
+  "cw_bt_hi_rule": "按钮旁只有一条消息，对所有人都一样。它不查看访客的任何行为，不保存任何内容，在您休息时也不会显示。",
   "cw_bt_hide": "休息时不显示按钮",
   "cw_bt_hosts": "您自己的网站",
   "cw_bt_hosts_rule": "从其他网站来的访客会被告知那不是您的网站。",

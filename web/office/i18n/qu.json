@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Qhipa p'unchaw",
   "cw_bt_files": "Watukuqkuna fotokunata archivokunatapas apachiyta atinku",
   "cw_bt_find": "Watukuqkuna kutichiyniykikunapi maskayta atinku",
+  "cw_bt_hi": "Watukuqkunaman ñawpaqta qillqay",
+  "cw_bt_hi_after": "Rikhurinanpaq sigundukuna",
+  "cw_bt_hi_rule": "Huk willaylla ñit'inap waqtanpi, llapapaq kaqlla. Watukuqpa ruwasqanta mana qhawanchu, mana imatapas waqaychanchu, wichq'asqa kaptiykichik mana rikhurinchu.",
   "cw_bt_hide": "Wichqasqa kachkaptiyki botonta ama rikuchiychu",
   "cw_bt_hosts": "Kikiyki web kitiykikuna",
   "cw_bt_hosts_rule": "Huk web kitimanta hamuq watukuqkunaman ninku mana qampachu kasqanta.",

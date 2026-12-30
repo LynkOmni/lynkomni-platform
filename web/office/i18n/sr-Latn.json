@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Poslednji dan",
   "cw_bt_files": "Posetioci smeju da šalju fotografije i datoteke",
   "cw_bt_find": "Posetioci smeju da pretražuju vaše odgovore",
+  "cw_bt_hi": "Prvi pišite posetiocima",
+  "cw_bt_hi_after": "Sekunde do pojavljivanja",
+  "cw_bt_hi_rule": "Jedna poruka pored dugmeta, ista za sve. Ne gleda ništa što posetilac radi, ne čuva ništa i ne pojavljuje se dok je zatvoreno.",
   "cw_bt_hide": "Bez dugmeta dok je zatvoreno",
   "cw_bt_hosts": "Vaši sopstveni sajtovi",
   "cw_bt_hosts_rule": "Posetiocima sa drugog sajta kaže se da on nije vaš.",

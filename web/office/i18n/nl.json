@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "974f9620f212c694631461274956550077b257ef13d580aa0e96989df9d891c2",
+ "source_sha256": "5e22d69d7f0409115cc611b0d55ce3b4c6bd04a34afd0040cc43b5ecc63f3cf1",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -3664,6 +3664,9 @@
   "cw_bt_ends": "Laatste dag",
   "cw_bt_files": "Bezoekers mogen foto's en bestanden sturen",
   "cw_bt_find": "Bezoekers mogen in uw antwoorden zoeken",
+  "cw_bt_hi": "Bezoekers als eerste schrijven",
+  "cw_bt_hi_after": "Seconden voordat het verschijnt",
+  "cw_bt_hi_rule": "Eén bericht naast de knop, voor iedereen hetzelfde. Het kijkt naar niets wat een bezoeker doet, bewaart niets en blijft weg terwijl u gesloten bent.",
   "cw_bt_hide": "Knop weglaten terwijl u gesloten bent",
   "cw_bt_hosts": "Uw eigen websites",
   "cw_bt_hosts_rule": "Bezoekers van een andere website krijgen te horen dat die niet van u is.",
