@@ -1140,6 +1140,12 @@ test("LynkMotion: a clip for the police is asked by one person, allowed by anoth
   act(`look:${own.id}`); assert.ok(!clean().includes(link[2]!), "only once"); act(`end:${s.id}`); assert.equal(D.open(link[1]!, link[2]!), null); assert.ok(clean().includes(EN["dv_v_ended"]!));
 });
 
+test("LynkGuard's areas, limits, police details, who to call and papers on screen", () => {
+  const v = view(), page = (p: "gd_areas" | "gd_file"): string => { const h = v.draw("lynkguard", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/.{30}(MISSING:\w+|undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:gd:x:${a}`), put = (k: string, x: string) => v.input(`of:gd:f:${k}`, x), note = () => v.gd.note?.text;
+  v.act("of:gd:sample"); let h = page("gd_areas"); assert.ok(h.includes(EN["gd_x_area_eg"]!) && h.includes("Its battery is low: 11.7 volts") && h.includes("Counts once these drivers have read it: Paul")); put("xn", "Shop"); put("xp", "north"); act("aadd"); assert.equal(note(), EN["gd_why_area"]); put("xp", "4.05, 9.7"); put("xr", "200"); act("aadd"); assert.ok(page("gd_areas").includes("Shop"));
+  v.input("of:gd:who", "Paul"); h = page("gd_areas"); assert.ok(h.includes(EN["gd_x_read"]!) && !h.includes(EN["gd_x_areas"]!)); act(h.match(/of:gd:x:(read:\d+)/)![1]!); v.input("of:gd:who", "grace"); assert.ok(page("gd_areas").includes(EN["gd_x_counts"]!)); put("xv", "12.05x"); act("volts"); assert.equal(note(), EN["gd_x_why_volts"]);
+  h = page("gd_file"); assert.ok(h.includes("KDA 123A") && h.includes("van-7.jpg") && h.includes("In the pack: 1") && h.includes("Still missing: ")); put("xca", "Kim, 0712345678"); act("call"); assert.equal(note(), EN["gd_x_why_contact"]); v.input("of:gd:who", "Paul"); assert.ok(!page("gd_file").includes("KDA 123A"), "a driver never reads the police details");
+});
 test("LynkTrace's papers, news for people outside, waiting, emissions and figures on screen", () => {
   const v = view(), page = (p: "tc_papers" | "tc_costs"): string => { const h = v.draw("lynktrace", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/.{30}(MISSING:\w+|undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:tc:x:${a}`), put = (k: string, x: string) => v.input(`of:tc:f:${k}`, x), note = () => v.tc.note?.text;
   v.act("of:tc:sample"); let h = page("tc_papers"); assert.ok(h.includes("waybill-1040.jpg") && h.includes(EN["tc_x_yes"]!) && h.includes(EN["tc_x_asked"]!)); v.tc.Xp.file("x.exe", new Uint8Array([0x4d, 0x5a])); assert.equal(note(), EN["tc_x_why_file"]);

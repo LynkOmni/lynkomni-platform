@@ -1494,6 +1494,8 @@
     "gd_lending",
     "gd_trackers",
     "gd_finding",
+    "gd_areas",
+    "gd_file",
     "gd_evidence"
    ],
    "path": "/guard"
