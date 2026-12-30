@@ -5,6 +5,7 @@ import json, secrets, uuid
 
 from core import attend_inside as I
 from core.secrethash import lookup_digest
+from people import common
 
 
 class Inside:
@@ -27,7 +28,7 @@ class Inside:
     def _here(s, m, place):
         if s.a._place(place)["merchant"] != m: raise KeyError("there is no such place")
     def _now(s, m, place, now):
-        d, minute = s.a._local(s.a._place(place)["tz"], s.a._at(now)); return d, minute
+        d, minute = s.a._local(common.zone_of(*(s.a._place(place)[k] for k in ("country", "tz"))), s.a._at(now)); return d, minute
 
     # ---- the roll at the meeting point
     def set_points(s, m, by, place, names, now=None):
@@ -100,7 +101,7 @@ class Inside:
     def report(s, m, by, how, first, last, place=""):
         s._boss(m, by)
         if how not in I.R["report_by"] or not 0 <= last - first < I.R["report_days"]: raise ValueError("report")
-        tz = {p: z or "UTC" for p, z in s.db.execute("select place_id, tz from at_places where merchant=?", (m,))}
+        tz = {p: common.zone_of(c, z) for p, c, z in s.db.execute("select place_id, country, tz from at_places where merchant=?", (m,))}
         rows = [{"person": who, "place": p, "day": s.a._local(tz[p], at)[0], "minutes": mins} for who, p, at, mins in s.db.execute("select member, place, in_at, minutes from at_records where merchant=? and record_id not in (select record_id from at_gone)", (m,)).fetchall()]
         return I.report(rows, how, first, last, place)
 
