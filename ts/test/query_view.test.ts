@@ -200,3 +200,11 @@ test("what people look for on a kind of page, a question that rests, and the tex
   assert.equal(qyTextFile(b, "md", "en", "ltr"), "# Rye \\<b\\>bread\\</b\\>\n\n## Prices\n\nA loaf costs 3\\*200.\n\n1\\. Fresh\n\n## Order\n\nCall us\n"); assert.equal(qyTextFile(b, "txt", "en", "ltr").split("\n\n")[1], "Prices");
   v.act("go:words"); assert.ok(!plain().includes('data-qy="save:text:html"')); v.f["mytext"] = "One line"; assert.ok(plain().includes('data-qy="save:text:html"'));
 });
+test("own groups and pages high in search beside AI answers, one question for several places, and an earlier day of the map", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""), box = (): string | undefined => (v.note as { box?: string } | null)?.box; v.act("go:answers"); let h = plain();
+  assert.match(h, /Your own groups of pages in AI answers/); assert.match(h, /In 5 of 15 answers/); assert.match(h, /birthday cake kigali · Place 9/);
+  v.f["pqask"] = "Where can I buy bread?"; v.act("qplaces"); assert.equal(box(), "pqask"); v.f["pqask"] = "Where can I buy bread in ...?"; v.f["pqlist"] = " "; v.act("qplaces"); assert.equal(box(), "pqlist");
+  v.f["pqlist"] = Array.from({ length: 21 }, (_, i) => `P${i}`).join("\n"); v.act("qplaces"); assert.equal(box(), "pqlist"); assert.equal(q.questions(S).some((x) => x.group === "P1"), false, "nothing is asked half");
+  v.f["pqlist"] = "Kigali\n Huye \nKigali"; v.act("qplaces"); assert.equal(v.note?.ok, true); assert.deepEqual(q.questions(S).filter((x) => ["Kigali", "Huye"].includes(x.group ?? "")).map((x) => [x.question, x.group]), [["Where can I buy bread in Kigali?", "Kigali"], ["Where can I buy bread in Huye?", "Huye"]]); assert.equal(v.f["pqask"], "");
+  v.act("go:ranks"); h = plain(); assert.match(h, /Compare with an earlier day/); assert.doesNotMatch(h, /▲ higher than/); const day = w.near!.words[0]!.branches[0]!.older![0]![0]; v.f["nbday"] = day; h = plain(); assert.ok(h.includes(`▲ higher than on ${day}, ▼ lower`)); assert.match(h, /<td class="[a-z ]*">\d+ [▲▼]<\/td>/);
+});

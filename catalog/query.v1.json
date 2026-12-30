@@ -238,13 +238,14 @@
   "good": 3,
   "weak": 10,
   "shown": 10,
+  "older": 6,
   "step_m": 500,
   "words": 5,
   "branches": 1000,
   "rows": 50
  },
  "answers": {
-  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28, "groups_max": 20, "paths_shown": 50, "every": [1, 7, 14, 28], "paused": 36500, "window_most": 366, "window_shown": 10, "both_shown": 20,
+  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28, "groups_max": 20, "paths_shown": 50, "unused_place": 100, "places_most": 20, "every": [1, 7, 14, 28], "paused": 36500, "window_most": 366, "window_shown": 10, "both_shown": 20,
   "repeat_min": 3,
   "weeks": 13,
   "again_days": 14,

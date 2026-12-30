@@ -49,11 +49,12 @@ def stands(place, fits):
 
 
 class QueryNear:
-    TABLES = ("qy_near",)
+    TABLES = ("qy_near", "qy_near_was")
 
     def __init__(s, cloud, places=None):
         s.q, s.db, s.places = cloud, cloud.db, places
-        s.db.executescript("""create table if not exists qy_near(owner text, site text, word text, branch text, name text, day text, at integer, spots text, above text, was integer, primary key(owner, site, word, branch));""")
+        s.db.executescript("""create table if not exists qy_near(owner text, site text, word text, branch text, name text, day text, at integer, spots text, above text, was integer, primary key(owner, site, word, branch));
+            create table if not exists qy_near_was(owner text, site text, word text, branch text, day text, spots text, primary key(owner, site, word, branch, day)) without rowid;""")
 
     def _site(s, owner, site):
         r = s.db.execute("select client from qy_site where owner=? and site=?", (owner, site)).fetchone()
@@ -65,10 +66,10 @@ class QueryNear:
     def _near(s, owner, d, at, now):
         site, w = s._site(owner, d["site"]), norm(d["word"])
         if not w or not map_find.fold(w) or type(d["on"]) is not bool: raise Refused("not_complete")
-        if not d["on"]: s.db.execute("delete from qy_near where owner=? and site=? and word=?", (owner, site, w)); return site
+        if not d["on"]: s.db.execute("delete from qy_near_was where owner=? and site=? and word=?", (owner, site, w)); s.db.execute("delete from qy_near where owner=? and site=? and word=?", (owner, site, w)); return site
         if s.places is None: raise Refused("no_door")
         have = [x for x, in s.db.execute("select word from qy_near where owner=? and site=? group by word order by max(at) desc, word", (owner, site)) if x != w]
-        for x in have[R["words"] - 1:]: s.db.execute("delete from qy_near where owner=? and site=? and word=?", (owner, site, x))
+        for x in have[R["words"] - 1:]: s.db.execute("delete from qy_near_was where owner=? and site=? and word=?", (owner, site, x)); s.db.execute("delete from qy_near where owner=? and site=? and word=?", (owner, site, x))
         if not s._look(owner, site, [w], s.places.everyone(), now): raise Refused("no_branches")
         return site
 
@@ -82,7 +83,10 @@ class QueryNear:
                 l, above = stands(p, fits); o = old.get(p["place_id"])
                 was = None if not o else o[2] if o[1] == day else good(o[0])
                 top = [names[i] for i, _ in sorted(((i, n) for i, n in above.items() if i not in own), key=lambda x: (-x[1], x[0]))[:3]]
+                if o and o[1] != day: s.db.execute("insert or replace into qy_near_was values(?,?,?,?,?,?)", (owner, site, w, p["place_id"], o[1], json.dumps(o[0])))
                 s.db.execute("insert into qy_near values(?,?,?,?,?,?,?,?,?,?)", (owner, site, w, p["place_id"], p["name"], day, now, json.dumps(l), json.dumps(top, ensure_ascii=False), was))
+            days = [x for x, in s.db.execute("select distinct day from qy_near_was where owner=? and site=? and word=? order by day desc", (owner, site, w))][R["older"]:]
+            if days: s.db.execute("delete from qy_near_was where owner=? and site=? and word=? and day<=?", (owner, site, w, days[0]))
         return len(mine)
 
     # ---- by itself
@@ -107,6 +111,7 @@ class QueryNear:
         out = []
         for x in sorted(words.values(), key=lambda x: (-x["at"], x["word"])):
             l = sorted(x["branches"], key=lambda b: (good(b["spots"]), b["name"]))
+            for b in l[:most]: b["older"] = [[d, json.loads(y)] for d, y in s.db.execute("select day, spots from qy_near_was where owner=? and site=? and word=? and branch=? order by day desc", (owner, site, x["word"], b["id"]))]
             out.append({"word": x["word"], "day": x["day"], "all": len(l), "good": sum(good(b["spots"]) for b in l), "branches": l[:most]})
         return {"branches": len(mine), "words": out}
 

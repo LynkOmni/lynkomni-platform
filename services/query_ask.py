@@ -10,6 +10,7 @@ import re
 import urllib.parse
 
 from services import query as Q
+from services.query_check import in_group
 from services.query_desk import _line, plain
 from services.query_keep import Refused, _today
 
@@ -251,7 +252,7 @@ class QueryAsk:
     # ---- reading
     def result(s, owner, site, now=None, days=90):
         """All answers together, and, where two assistants or more answered, each one alone by the same sums."""
-        out = s._result(owner, site, now, days); since = _today(Q._now(now) - days * Q.DAY); l = [a for a, in s.db.execute("select distinct assistant from qy_answer where owner=? and site=? and day>=? order by assistant", (owner, site, since))]; out["one"] = []; out["paths"] = s.paths(owner, site, now)
+        out = s._result(owner, site, now, days); since = _today(Q._now(now) - days * Q.DAY); l = [a for a, in s.db.execute("select distinct assistant from qy_answer where owner=? and site=? and day>=? order by assistant", (owner, site, since))]; out["one"] = []; out["paths"] = s.paths(owner, site, now); out.update(s._inside(owner, site, now))
         if len(l) < 2: return out
         for a in l:
             # the sums below read qy_answer; for one assistant they read a small copy of that name instead
@@ -267,6 +268,19 @@ class QueryAsk:
         came = dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and source='assistant' and day between ? and ? group by page having sum(visits)>0", (owner, site, since, till)))
         l = [[p, None if read is None else read.get(p, 0), used.get(p, 0), came.get(p, 0)] for p in {*(read or {}), *used, *came}]
         return {"all": len(l), "rows": sorted(l, key=lambda x: (-x[2], -x[3], -(x[1] or 0), x[0]))[:R["paths_shown"]]} if l else None
+
+    def _inside(s, owner, site, now=None):
+        """Among the answers of 28 days that show sources: in how many a page of each own group is one, and own pages high in search that none of them uses. Silent under five answers."""
+        since = _today(Q._now(now) - 27 * Q.DAY); l = [json.loads(o) for o, in s.db.execute("select own from qy_answer where owner=? and site=? and day>=? and cited<>'[]'", (owner, site, since))]; out = {"inside": [], "unused": None}
+        if len(l) < Q.REG["privacy"]["min_group"]: return out
+        out["inside"] = [[n, sum(any(in_group(json.loads(b), p) for p in x) for x in l), len(l)] for n, b in s.db.execute("select name, begins from qy_bunch where owner=? and site=? order by name", (owner, site))]
+        used, best = {p for x in l for p in x}, {}; at = s.q.keep.standing(owner, site, [w for w, in s.db.execute("select word from qy_word where owner=? and site=?", (owner, site))])
+        high = sorted(((n, w) for w, n in at.items() if n <= R["unused_place"]))
+        for n, w in high:
+            r = s.db.execute("select page, sum(shows) from qy_shown where owner=? and site=? and word=? and day>=? group by page order by sum(shows) desc, page limit 1", (owner, site, w, since)).fetchone(); p = r and (urllib.parse.urlsplit(r[0]).path or "/")
+            if p and p not in used and p not in best: best[p] = [p, w, n]
+        out["unused"] = {"all": len(best), "rows": list(best.values())[:R["paths_shown"]], "high": len(high)}
+        return out
 
     def _clubs(s, owner, site, since, least):
         """The own part beside each group of names a business made: [group, own name, own name and the group's names together]."""

@@ -47,6 +47,12 @@ class Near(unittest.TestCase):
         self.put("m", "Breat Shop"); [self.put("n", f"Bread {i}", 50_000 + i) for i in range(10)]; self.go("bread"); self.assertEqual(self.q.near.report("m", S)["words"][0]["branches"][0]["spots"], [0] * 49)
         self.go("shop", now=T + 1); self.assertEqual(self.q.near.report("m", S)["words"][0]["branches"][0]["spots"], [1] * 49)
 
+    def test_earlier_days_stay_to_compare_with(self):
+        self.put("m", "Ama's Bread"); self.go(); old = lambda: self.q.near.report("m", S)["words"][0]["branches"][0]["older"]; self.assertEqual(old(), []); day = lambda n: time.strftime("%Y-%m-%d", time.gmtime(T + n * 7 * Q.DAY)); self.put("n", "Bread Hill", 1_000)
+        for i in range(1, 9): self.q.near.week("m", T + i * 7 * Q.DAY); self.q.near.week("m", T + i * 7 * Q.DAY + 60)
+        self.assertEqual([d for d, _ in old()], [day(n) for n in (7, 6, 5, 4, 3, 2)], "six earlier days, today's is not among them"); self.assertEqual(len(old()[0][1]), 49)
+        self.go(on=False, now=T + 60 * 7 * Q.DAY); self.assertEqual(self.q.db.execute("select count(*) from qy_near_was").fetchone()[0], 0)
+
     def test_who_may_ask_and_what_is_refused(self):
         self.assertEqual(self.go(), "no_branches"); self.put("m", "My Home", kind="home"); self.assertEqual(self.go(), "no_branches", "a home is never a branch"); self.put("m", "Ama's Bread")
         self.assertEqual(self.go(role="viewer"), "not_allowed"); self.assertEqual(self.go(word=" ?! "), "not_complete"); self.assertEqual(self.go(site="other.example"), "not_found"); self.assertEqual(self.go(), "accepted")

@@ -27,6 +27,17 @@ class Ask(unittest.TestCase):
 
     def on(self, a="sample-a", most=100): self.a.connect("m", "owner", "Ama", a, "secret://k", most, True, T)
 
+    def test_own_groups_and_pages_high_in_search_beside_answers(self):
+        """By hand: 6 answers show sources; /cakes/a or /cakes/b stand in 3 of them; of three words in the first ten, /rye is used, /buns is not, and oats stand on place 11."""
+        run = self.q.db.execute; self.on(); day = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - Q.DAY)); run("insert into qy_bunch(owner, site, name, begins, at) values('m',?,'Cakes','[\"/cakes\"]',?)", (S, T)) if "at" in [r[1] for r in run("pragma table_info(qy_bunch)")] else run("insert into qy_bunch(owner, site, name, begins) values('m',?,'Cakes','[\"/cakes\"]')", (S,))
+        def answers(l):
+            for i, own in enumerate(l): run("insert into qy_answer(owner, site, assistant, question, day, named, rivals, cited, own, text, tone) values('m',?,'a',?,?,0,'[]',?,?,'','{}')", (S, f"q{i}", day, json.dumps(["x.example"]) if own is not None else "[]", json.dumps(own or [])))
+        answers([["/cakes/a"], ["/cakes/a", "/cakes/b"], ["/cakes/b", "/rye"], []]); self.assertEqual(self.a._inside("m", S, T), {"inside": [], "unused": None}, "four answers with sources say nothing")
+        run("delete from qy_answer"); answers([["/cakes/a"], ["/cakes/a", "/cakes/b"], ["/cakes/b", "/rye"], [], [], ["/rye"], None])
+        self.q.keep.standing = lambda *a: {"rye": 10, "buns": 100, "cheap buns": 40, "oats": 110}
+        for w, p, n in (("rye", "/rye", 9), ("buns", "/buns", 5), ("buns", "/", 2), ("cheap buns", "/buns", 3), ("oats", "/oats", 9)): run("insert into qy_shown(owner, site, page, word, day, shows, clicks) values('m',?,?,?,?,?,0)", (S, f"https://{S}{p}", w, day, n))
+        self.assertEqual(self.a._inside("m", S, T), {"inside": [["Cakes", 3, 6]], "unused": {"all": 1, "rows": [["/buns", "cheap buns", 40]], "high": 3}})
+
     def test_only_the_owner_connects_with_consent_and_a_reference(self):
         for role, ref, ok, most, e in (("manager", "secret://k", True, 9, PermissionError), ("owner", "secret://k", False, 9, PermissionError), ("owner", "sk-123", True, 9, ValueError), ("owner", "secret://k", True, 0, ValueError)):
             with self.assertRaises(e): self.a.connect("m", role, "Ama", "sample-a", ref, most, ok, T)
