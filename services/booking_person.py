@@ -23,7 +23,7 @@ class BookingPerson:
     def __init__(s, platform):
         s.p, a = platform, platform.booking_auto; one = s.one = a.quote
         a.quote = lambda listing, ask: s.lowest(ask) if listing == "search" else one(listing, ask)
-        s.ops = {"saved": s._saved, "save": s._save, "follow": s._follow, "unfollow": s._unfollow, "follows": s._follows, "places": s._places, "place_save": s._place_save, "place_drop": s._place_drop, "fan": s._fan, "fans": s._fans}; s.stars = Table(platform.c.store.db, "bp_stars"); s.spots = Table(platform.c.store.db, "bp_places")
+        s.ops = {"saved": s._saved, "save": s._save, "follow": s._follow, "unfollow": s._unfollow, "follows": s._follows, "places": s._places, "place_save": s._place_save, "place_drop": s._place_drop, "fan": s._fan, "fans": s._fans, "photo_report": lambda who, a, t: s.p.booking_photos.report(who, a["id"], a["reason"])}; s.stars = Table(platform.c.store.db, "bp_stars"); s.spots = Table(platform.c.store.db, "bp_places")
 
     def call(s, person, op, a, t):
         """None: not one of these. person: from the signed-in session, never from the page."""

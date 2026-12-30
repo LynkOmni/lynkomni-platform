@@ -40,6 +40,7 @@ import { VISITDESK_PAGES, VisitPages } from "./visitview.js";
 import { HIRE_PAGES, HirePages } from "./hireview.js";
 import { PAGE_PAGES, PageEdit } from "./pageedit.js";
 import { StayAskView } from "./stayaskview.js";
+import { PhotoEdit } from "./photoedit.js";
 import { WishView, WS_EG } from "./wishview.js";
 import { CV_PAGES, CarPages } from "./carview.js";
 import { LN_PAGES, LinePages } from "./lineview.js";
@@ -89,7 +90,7 @@ export class BookView {
   }
   t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   /** What this business hires out. */
-  readonly sy = new HirePages(this); /** What customers read about each offer. */ readonly pg = new PageEdit(this); /** What guests of a house wait for. */ readonly sk = new StayAskView(this); /** Who wants a price or a look first. */ readonly wi = new WishView(this); get day0(): string { return this.c.today; }
+  readonly sy = new HirePages(this); /** What customers read about each offer. */ readonly pg = new PageEdit(this); /** What guests of a house wait for. */ readonly sk = new StayAskView(this); /** Who wants a price or a look first. */ readonly wi = new WishView(this); /** The business's own photos. */ readonly ph = new PhotoEdit(this); get deskCloud(): DeskCloud | null { return this.c.desk?.cloud ?? null; } redraw(): void { this.c.redraw?.(); } get day0(): string { return this.c.today; }
   get booking(): LiveBooking { return this.B; }
   get more(): LiveBookingPlus { return this.X; }
   get hotel(): LiveHotel { return this.H; }
@@ -104,7 +105,7 @@ export class BookView {
   unit(): number { return this.c.unit(this.cur()); }
   /** Where homes, rooms and staff of this business belong: made the first time something is added. */
   placeId(): string { return this.B.places[0]?.id ?? this.B.addPlace(this.t("of_sample_business"), this.c.zone(), this.who).id!; }
-  fileIn(key: string, bytes: Uint8Array): boolean { return this.mp.fileIn(key, bytes); }
+  fileIn(key: string, bytes: Uint8Array): boolean { return this.ph.fileIn(key, bytes) || this.mp.fileIn(key, bytes); }
   money(n: number, currency: string): string { return this.c.money(n, currency); }
   minor(typed: string): number | null { return this.c.minor(typed, this.cur()); }
   /** On a real business: its bookings are the live ones and every desk has the same. */ get onLive(): boolean { return !!this.c.desk; }
@@ -439,7 +440,7 @@ export class BookView {
     else if (k === "unshelf") this.said(B.offer(v, null, [], this.who), "bo_ok_shelf_off");
     else if (k === "session") { const t = this.stamp(f["xt"]); if (this.said(Number.isNaN(t) ? { ok: false, why: "time" } : B.addSession({ service: this.sel("xs", this.svcs(["class", "tickets", "seats"]).map((y) => y[0])), from: t, room: boInt(f["xr"]), by: this.who }))) clear("xt", "xr"); }
     else if (this.wk.act(k, p.slice(3).join(":"))) return true;
-    else return this.hp.act(k, p.slice(3)) || this.mp.act(k, p.slice(3)) || this.lp.act(k, p.slice(3)) || this.cv.act(k, p.slice(3)) || this.cb.act(k, p.slice(3)) || this.sv.act(k, p.slice(3)) || this.vt.act(k, p.slice(3)) || this.sy.act(k, p.slice(3)) || this.sk.act(k, p.slice(3)) || this.wi.act(k, p.slice(3)) || this.pg.act(k, p.slice(3)) || this.vm.act(k, p.slice(3));
+    else return this.hp.act(k, p.slice(3)) || this.mp.act(k, p.slice(3)) || this.lp.act(k, p.slice(3)) || this.cv.act(k, p.slice(3)) || this.cb.act(k, p.slice(3)) || this.sv.act(k, p.slice(3)) || this.vt.act(k, p.slice(3)) || this.sy.act(k, p.slice(3)) || this.sk.act(k, p.slice(3)) || this.wi.act(k, p.slice(3)) || this.ph.act(k, p.slice(3)) || this.pg.act(k, p.slice(3)) || this.vm.act(k, p.slice(3));
     return true;
   }
   /** A code of letters and digits that cannot be mixed up, each picked evenly at random. */
@@ -450,7 +451,7 @@ export class BookView {
     if (k === "who" && this.c.desk) return false; if (k === "who") { this.who = value; this.note = null; return true; }
     if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }
     if (k.startsWith("pp:")) return this.pp.input(k.slice(3), value);
-    if (this.hp.input(k, value) || this.mp.input(k, value) || this.lp.input(k, value) || this.cv.input(k, value) || this.cb.input(k, value) || this.sv.input(k, value) || this.vt.input(k, value) || this.sy.input(k, value) || this.pg.input(k, value) || this.vm.input(k, value)) return false;
+    if (this.hp.input(k, value) || this.mp.input(k, value) || this.lp.input(k, value) || this.cv.input(k, value) || this.cb.input(k, value) || this.sv.input(k, value) || this.vt.input(k, value) || this.sy.input(k, value) || this.pg.input(k, value) || this.ph.input(k, value) || this.vm.input(k, value)) return false;
     if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["pgs", "fs", "wm", "ns", "ps", "qs", "sk", "hb", "ow", "oh", "mb", "gh", "lt", "la", "lb", "lw", "zs", "yk", "sk1", "dd", "bl", "cl2", "sy", "sw"].includes(k.slice(2)); }
     return false;
   }

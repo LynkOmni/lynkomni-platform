@@ -5,6 +5,7 @@
 import type { BdPage, BdHouse, BdWish } from "./bookcloud.js";
 import { hrWhy } from "./houserules.js";
 import { skPrice } from "./stayask.js";
+import type { PhCard } from "./photoedit.js";
 import type { SkGroup, SkPick, SkWrong } from "./stayask.js";
 import { BOOKINGS } from "./bookings.generated.js";
 import { bkAt, bkDate, bkDay, bkMinute, bkWeekday } from "./booklive.js";
@@ -260,6 +261,7 @@ export class LiveBookingPlus {
 
   // ---- a price of its own, and a look at the place first (services/booking_wishes.py)
   wishes: BdWish[] = [];
+  /** The business's own photos (services/booking_photos.py). */ photos: PhCard[] = [];
   /** A price is the whole price: the time is held for the person at exactly that. A look is booked at once and free. */
   wishYes(id: string, total: number, words: string, by: string): BkRes { if (!this.desk(by)) return bpNo("not_allowed"); const w = this.wishes.find((x) => x.id === id); if (!w || w.state !== "asked") return bpNo("state"); if (w.start <= this.book.now()) return bpNo("past"); if (w.kind === "price" && (!Number.isSafeInteger(total) || total < 1)) return bpNo("number"); if (!w.free) return bpNo("full"); w.state = w.kind === "visit" ? "booked" : "offered"; w.total = w.kind === "visit" ? 0 : total; w.word = words.trim(); return { ok: true }; }
   wishNo(id: string, words: string, by: string): BkRes { if (!this.desk(by)) return bpNo("not_allowed"); const w = this.wishes.find((x) => x.id === id); if (!w || w.state !== "asked") return bpNo("state"); w.state = "no"; w.word = words.trim(); return { ok: true }; }

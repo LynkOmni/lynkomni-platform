@@ -17,7 +17,7 @@ export type WsProtect = keyof typeof CARS.shop.protect;
 export type WsExtraKind = (typeof CARS.shop.extras)[number];
 export type WsScore = (typeof CARS.shop.scores)[number];
 export type WsSort = (typeof CARS.shop.sorts)[number];
-export interface WsCar { cls: number; kind: CrKind; size: WsSize; model: string; seats: number; doors: number; bags: number; gear: WsGear | null; fuel: WsFuel | null; air: boolean; range_km: number | null; pic: string }
+export interface WsCar { cls: number; kind: CrKind; size: WsSize; model: string; seats: number; doors: number; bags: number; gear: WsGear | null; fuel: WsFuel | null; air: boolean; range_km: number | null; pic: string; /** The business's own photos. */ pics?: readonly string[] }
 /** A price for the whole rental or for each day, with the most it can become. */
 export interface WsExtra { kind: WsExtraKind; /** The business's own word for a thing that is not on LynkBooking's list. */ name?: string; price: number; per: "day" | "stay"; cap: number; most: number }
 export interface WsSaid { t: number; score: number; good: string; bad: string; lang: string; reply: string }

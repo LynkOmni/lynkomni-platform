@@ -1,6 +1,7 @@
 /** Events and cinema on the live bookings (section 8; blueprint 64.12.12; services/shows.py).
  *  ShowDesk: an organiser's desk and doors, on the page's own engine (ts/src/showlive.ts), also without internet (ts/src/actdesk.ts).
  *  ShowRide: a customer's page. It keeps what is on and which places are taken, never by whom. Holding, paying, giving back and passing on are only ever the cloud's answer. */
+import type { BdPhoto } from "./bookphoto.js";
 import { FanCloud } from "./fancloud.js";
 import { ActDesk, adKey } from "./actdesk.js";
 import type { ActOnce, AdHost } from "./actdesk.js";
@@ -61,12 +62,13 @@ export interface ScOrder extends ScMoney { /** The pass it was taken from. */ pa
 export interface ScLink { name: string; zone: string; currency: string; event: Pick<ShEvent, "id" | "name" | "kind" | "at" | "minutes" | "adult">; price: number; tickets: { section: string; seat: string }[]; own: boolean; /** A friend's place is held only until then. */ until?: number }
 /** Where this person stands in the line of an event: before the opening place is 0; `until` is the end of their turn. */
 export interface ScStand { event: string; place: number; until: number | null }
-export interface ScShop { business: string; name: string; handle: string; event: boolean; cinema: boolean; zone: string; currency: string; E: FarShows; plans: ScPlan[]; /** This house also hires out its hall, as a space on LynkBooking. */ hall: boolean }
+export interface ScShop { photos?: Record<string, BdPhoto[]>; business: string; name: string; handle: string; event: boolean; cinema: boolean; zone: string; currency: string; E: FarShows; plans: ScPlan[]; /** This house also hires out its hall, as a space on LynkBooking. */ hall: boolean }
 type ScCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
 export class ShowRide {
   busy = false; state: "" | "asking" | "here" | "lost" = ""; readonly shops = new Map<string, ScShop>(); readonly orders = new Map<string, ScOrder & { shop: string }>(); readonly passes = new Map<string, ScPass & { shop: string }>(); /** The codes of this phone, new each time they are asked for. */ readonly codes = new Map<string, string>(); /** Links to pass on, by their name; only this phone has the code. */ readonly links = new Map<string, string>(); /** This person's places in lines, by business and event. */ readonly lines = new Map<string, ScStand>(); private read_at = new Map<string, number>(); private again = false; private keys = new Map<string, string>();
   constructor(private call: ScCall, private h: { now: () => number; after: () => void; refused: (why: string) => void; key?: () => string }) {}
   private async ask(m: string, op: string, a: Record<string, unknown> = {}, quiet = false): Promise<BdAnswer | null> { try { const r = await this.call(m, op, a); if (r.ok) return r; if (!quiet) this.h.refused(r.why ?? ""); return null; } catch { if (!quiet) this.h.refused("offline"); return null; } }
+  async reportPhoto(id: string, reason: string): Promise<boolean> { const r = await this.ask("", "photo_report", { id, reason }); this.h.after(); return !!r; }
   /** Those on stage whom the person follows. */ readonly fans = new FanCloud((op, a) => this.ask("", op, a), () => this.h.after());
   /** Every organiser with what is on. What was found before stays while nobody answers. */
   async seek(): Promise<void> {
@@ -75,7 +77,7 @@ export class ShowRide {
   }
   private async read(x: { business: string } & Partial<ScShop>): Promise<boolean> {
     const m = x.business, [a, b] = await Promise.all([this.ask(m, "look", {}, true), this.ask(m, "mine", {}, true)]); if (!a || !b) return false; const had = this.shops.get(m), E = had?.E ?? new FarShows([], this.h.now, { code: () => "", digest: (s) => s }); E.house.snacks = (a["snacks"] ?? []) as NonNullable<ShHouse["snacks"]>; E.far(a["events"] as Parameters<FarShows["far"]>[0]); for (const [i, o] of this.orders) if (o.shop === m) this.orders.delete(i); for (const k of this.lines.keys()) if (k.startsWith(`${m}|`)) this.lines.delete(k); for (const x of (b["lines"] ?? []) as ScStand[]) this.lines.set(`${m}|${x.event}`, x); this.read_at.set(m, this.h.now()); for (const o of b["orders"] as ScOrder[]) this.orders.set(o.id, { ...o, shop: m }); for (const [i, p] of this.passes) if (p.shop === m) this.passes.delete(i); for (const p of (b["passes"] ?? []) as ScPass[]) this.passes.set(p.id, { ...p, shop: m });
-    this.shops.set(m, { business: m, name: x.name ?? had?.name ?? "", handle: x.handle ?? had?.handle ?? "", event: x.event ?? had?.event ?? true, cinema: x.cinema ?? had?.cinema ?? true, zone: a["zone"] as string, currency: a["currency"] as string, E, plans: (a["plans"] ?? []) as ScPlan[], hall: x.hall ?? had?.hall ?? false }); return true;
+    this.shops.set(m, { business: m, name: x.name ?? had?.name ?? "", handle: x.handle ?? had?.handle ?? "", event: x.event ?? had?.event ?? true, cinema: x.cinema ?? had?.cinema ?? true, zone: a["zone"] as string, currency: a["currency"] as string, E, plans: (a["plans"] ?? []) as ScPlan[], hall: x.hall ?? had?.hall ?? false, photos: (a["photos"] ?? {}) as Record<string, BdPhoto[]> }); return true;
   }
   /** While somebody waits in a line the page asks again by itself, never more often than every 15 seconds. */
   watch(m: string): void { if (!this.again) { const id = setTimeout(() => { this.again = false; this.h.after(); }, 16000) as unknown as { unref?: () => void }; id.unref?.(); this.again = true; } if (this.busy || this.h.now() - (this.read_at.get(m) ?? 0) < 15) return; this.read_at.set(m, this.h.now()); void this.open(m); }

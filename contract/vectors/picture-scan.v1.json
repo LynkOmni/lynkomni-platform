@@ -813,6 +813,41 @@
     "webp"
    ]
   },
+  "booking_photo": {
+   "any_shape_up_to": null,
+   "best": [
+    2400,
+    1600
+   ],
+   "checks": [
+    "blank",
+    "too_dark",
+    "too_bright",
+    "blurry",
+    "text",
+    "watermark",
+    "code",
+    "duplicate"
+   ],
+   "max": [
+    6000,
+    4000
+   ],
+   "max_bytes": 8388608,
+   "min": [
+    900,
+    600
+   ],
+   "ratio": [
+    3,
+    2
+   ],
+   "types": [
+    "png",
+    "jpeg",
+    "webp"
+   ]
+  },
   "cover": {
    "any_shape_up_to": null,
    "best": [

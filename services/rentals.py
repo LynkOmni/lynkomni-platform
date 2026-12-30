@@ -103,7 +103,7 @@ class Rentals(LiveDesk):
 
     def _look(s, e, m, who, a):
         """Branches, prices, rules, the fleet without plates, and the days that are taken: never by whom."""
-        e.sweep(); return {"ok": True, "now": s.t, "branches": [{k: v for k, v in b.items() if k != "public"} for b in e.s["branches"].values()], "rates": e.s["rates"], "rules": e.s["rules"], "ages": e.s["ages"], "shop": {**e.s["shop"], "codes": {}} if e.s["shop"] else None, "stars": s.stars(e),
+        e.sweep(); return {"ok": True, "now": s.t, "branches": [{k: v for k, v in b.items() if k != "public"} for b in e.s["branches"].values()], "rates": e.s["rates"], "rules": e.s["rules"], "ages": e.s["ages"], "shop": {**e.s["shop"], "codes": {}} if e.s["shop"] else None, "stars": s.stars(e), "photos": s.p.booking_photos.shown(m),
                 "cars": [{k: c[k] for k in ("id", "kind", "cls", "branch", "model", "colour", "fitted", "countries", "state")} for c in e.s["cars"].values() if c["state"] != "sold"],
                 "taken": [{**{k: r["ask"][k] for k in ("cls", "kind", "out", "back", "from", "to", "needs", "colour", "countries") if k in r["ask"]}, "state": r["state"], "until": r["until"], "due": r["due"], "home": r["home"], "at": r["out"]["at"] if r["out"] else None, "car": r["car"] if r["state"] == "out" else None} for r in e.s["rentals"].values() if r["state"] in LIVE and r["customer"] != who]}
 

@@ -2,6 +2,7 @@
  *  The page keeps a copy of what each business has and what is taken, so free times and full prices show at once, also without internet, by the same rules (ts/src/booklive.ts and
  *  core/bookings.py give the same answers). Holding, booking, moving and cancelling are only ever the cloud's own answer: nothing is booked on the device, nothing waits here to be
  *  booked later, and a payment counts only when the cloud says the provider confirmed it. */
+import type { BdPhoto } from "./bookphoto.js";
 import type { BfListing, BfNeed, BfSvc } from "./bookfind.js";
 import { LiveBooking } from "./booklive.js";
 import type { HtTax } from "./hotellive.js";
@@ -14,7 +15,7 @@ export type BdAnswer = { ok: boolean; why?: string } & Record<string, unknown>;
 /** One call to the cloud; the person comes from the signed-in session, never from the page. It throws when there is no connection. */
 export type BdCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
 export interface BdHost { me: string; /** Something changed: draw again. */ after: () => void; /** Why the cloud did not do it: a short reason, or "offline". */ refused: (why: string) => void; /** The code of a ticket, given once: kept on the person's own device. */ code: (booking: string, code: string) => void; key?: () => string }
-interface BdLook { more?: { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes?: BpKind[]; deposits?: Record<string, number>; taxes?: Record<string, HtTax[]>; houses?: Record<string, BdHouse>; again?: string[]; long?: Record<string, { week_bp: number; month_bp: number }>; nights?: { week_nights: number; month_nights: number } }; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
+interface BdLook { more?: { photos?: Record<string, BdPhoto[]>; rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes?: BpKind[]; deposits?: Record<string, number>; taxes?: Record<string, HtTax[]>; houses?: Record<string, BdHouse>; again?: string[]; long?: Record<string, { week_bp: number; month_bp: number }>; nights?: { week_nights: number; month_nights: number } }; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
 const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 /** What a business wrote about its offer (services/booking_orders.py). */
@@ -40,7 +41,7 @@ export interface BdTalk { list: { key: string; from: "guest" | "desk"; t: number
 /** A room of a stay after checking in. `key`: what the phone can do at its door; "" when the house has no lock for phones. */
 export interface BdRoom { name: string; way: string; id?: string; key?: "" | "soon" | "stopped" | "ready" | "asked" | "open" | "no" }
 export class BookCloud {
-  /** The houses and rooms to sleep in, by place. */ readonly houses = new Map<string, BdHouse>(); /** The houses where this person slept before, and what they take off. */ readonly again = new Map<string, number>(); /** A code was typed: it stands beside no other lower price. */ coded = false; readonly groups = new Map<string, BdGroup[]>(); readonly wrongs = new Map<string, BdWrong[]>(); readonly wishes = new Map<string, BdWish[]>(); /** What each business wrote about an offer, by the offer's service. */ readonly pages = new Map<string, { page: BdPage; by: string }>(); /** The person's orders of several bookings, by business. */ readonly orders = new Map<string, BdOrder[]>();
+  /** The houses and rooms to sleep in, by place. */ readonly houses = new Map<string, BdHouse>(); /** The houses where this person slept before, and what they take off. */ readonly again = new Map<string, number>(); /** A code was typed: it stands beside no other lower price. */ coded = false; readonly groups = new Map<string, BdGroup[]>(); readonly wrongs = new Map<string, BdWrong[]>(); readonly wishes = new Map<string, BdWish[]>(); /** Own photos of a business, by `<business>|<what>:<id>`. */ readonly photos = new Map<string, BdPhoto[]>(); /** What each business wrote about an offer, by the offer's service. */ readonly pages = new Map<string, { page: BdPage; by: string }>(); /** The person's orders of several bookings, by business. */ readonly orders = new Map<string, BdOrder[]>();
   /** A step of the full pages (ts/src/offercloud.ts): `own` takes the business off an id of this page. */
   knows(booking: string): boolean { return this.at.has(booking); }
   own_id(id: string): string { return id.slice(id.indexOf(".") + 1); }
@@ -90,6 +91,7 @@ export class BookCloud {
       bookings: [...others, ...own.map(({ shared, reviewed, ...b }) => { this.at.set(b.id, m); if (reviewed) this.rated.add(b.id); if (shared?.length) this.parts.set(b.id, shared); else this.parts.delete(b.id); return { ...b, customer: this.h.me, digest: null, service: p(b.service), units: b.units.map(p), session: b.session ? p(b.session) : null, ask: { ...b.ask, ...(b.ask.session ? { session: p(b.ask.session) } : {}), ...(b.ask.prefer ? { prefer: p(b.ask.prefer) } : {}) } }; })],
     });
     for (const x of L.places) { const h = L.more?.houses?.[x.id]; if (h) this.houses.set(p(x.id), h); else this.houses.delete(p(x.id)); if (h?.regular_bp && L.more?.again?.includes(x.id)) this.again.set(p(x.id), h.regular_bp); else this.again.delete(p(x.id)); }
+    for (const k of [...this.photos.keys()]) if (k.startsWith(`${m}|`)) this.photos.delete(k); for (const [k, l] of Object.entries(L.more?.photos ?? {})) this.photos.set(`${m}|${k}`, l);
     this.groups.set(m, (mine["groups"] as BdGroup[] | undefined) ?? []); this.wrongs.set(m, (mine["wrongs"] as BdWrong[] | undefined) ?? []); this.wishes.set(m, (mine["wishes"] as BdWish[] | undefined) ?? []);
     for (const x of L.places) this.taxes.set(p(x.id), L.more?.taxes?.[x.id] ?? []); for (const s of L.services) { const l = L.more?.long?.[s.id]; if (l) this.long.set(p(s.id), l); else this.long.delete(p(s.id)); } if (L.more?.nights) this.nights = L.more.nights;
     this.kinds.set(m, L.more?.passes ?? []); this.orders.set(m, (mine["orders"] as BdOrder[] | undefined) ?? []);

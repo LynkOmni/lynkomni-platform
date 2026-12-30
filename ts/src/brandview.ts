@@ -75,7 +75,7 @@ export function sniffPicture(b: Uint8Array): { format: "png" | "jpeg" | "webp" }
 }
 
 // ---- the picture rules and what is wrong ----------------------------------------------------------------------------------------
-export type PicKind = "avatar" | "logo" | "cover" | "product_photo" | "review_photo";
+export type PicKind = "avatar" | "logo" | "cover" | "product_photo" | "review_photo" | "booking_photo";
 const KIND_RULES = BRANDING.pictures.kinds as Record<string, { best: readonly number[]; min: readonly number[]; max: readonly number[]; max_bytes: number; ratio: readonly number[]; max_ratio?: number }>;
 const SCAN = BRANDING.pictures.scan;
 const FIXES = BRANDING.pictures.reasons as Record<string, string>;

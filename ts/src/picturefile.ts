@@ -31,9 +31,9 @@ export function pfRead(kind: PicKind, file: Blob, name: string, prints: readonly
   });
 }
 /** Crop to fit, Make it smaller or Trim the edges, then every check again from the start. */
-export function pfFix(kind: PicKind, how: string, last: PfRead, prints: readonly string[], done: (r: PfRead) => void): void {
+export function pfFix(kind: PicKind, how: string, last: PfRead, prints: readonly string[], done: (r: PfRead, file: Blob) => void): void {
   if (!last.img) return;
   const W = last.img.naturalWidth, H = last.img.naturalHeight, box = how === "fit" ? fitBox(kind, W, H) : how === "trim" ? trimBox(last.problems, W, H) ?? pfFull(last.img) : pfFull(last.img);
   const [w, h] = how === "trim" ? [box[2], box[3]] : smallerSize(kind, box[2], box[3]);
-  pfDraw(last.img, box, w, h).toBlob((b) => { if (b) pfRead(kind, b, last.name, prints, done); }, "image/webp", 0.9);
+  pfDraw(last.img, box, w, h).toBlob((b) => { if (b) pfRead(kind, b, last.name, prints, (r) => done(r, b)); }, "image/webp", 0.9);
 }

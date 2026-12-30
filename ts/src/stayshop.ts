@@ -12,7 +12,7 @@ const SY = STAYS;
 export type StKind = (typeof SY.kinds)[number]; export type StHas = (typeof SY.has)[number]; export type StRoomHas = (typeof SY.room_has)[number]; export type StBed = (typeof SY.beds)[number];
 export type StBoard = (typeof SY.boards)[number]; export type StCancel = (typeof SY.cancel)[number]; export type StPay = (typeof SY.pay)[number]; export type StExtraKind = (typeof SY.extras.kinds)[number];
 export type StWant = (typeof SY.wants)[number]; export type StPart = (typeof SY.scores)[number]; export type StSort = (typeof SY.sorts)[number]; export type StAs = (typeof SY.said_as)[number];
-export interface StRoom { id: string; name: string; beds: readonly { kind: StBed; n: number }[]; m2: number; fits: number; /** Beds or cots that can be put in for children. */ young: number; view: (typeof SY.views)[number] | ""; has: readonly StRoomHas[]; units: string[] }
+export interface StRoom { id: string; name: string; beds: readonly { kind: StBed; n: number }[]; m2: number; fits: number; /** Beds or cots that can be put in for children. */ young: number; view: (typeof SY.views)[number] | ""; has: readonly StRoomHas[]; units: string[]; /** Its own photos. */ pics?: readonly string[] }
 /** One way a room is sold: its own price and rules on the engine, on the same units as the others. */
 export interface StRate { id: string; room: string; service: string; board: StBoard; /** What the meals cost for one grown-up and one night. */ meal: number; cancel: StCancel; there: boolean; later: boolean }
 export interface StExtra { kind: StExtraKind; /** The house's own name for it. */ name?: string; price: number; per: (typeof SY.extras.per)[number]; most: number }

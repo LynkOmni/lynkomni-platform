@@ -7,6 +7,7 @@ import type { BpGift, BpKind, BpPass, BpReview, BpRules, BtLine, BtTalk } from "
 import type { BdAnswer, BdHouse, BdPage, BdWish } from "./bookcloud.js";
 import { LiveBooking } from "./booklive.js";
 import type { Bk, BkAsk, BkDoor, BkDoors, BkQuote, BkRes, BkSource } from "./booklive.js";
+import type { PhCard } from "./photoedit.js";
 import type { SkGroup, SkPick, SkWrong } from "./stayask.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { keepValue, keptValue } from "./storage.js";
@@ -90,7 +91,7 @@ export class DeskPlus extends LiveBookingPlus {
   /** The averages the cloud counted: a desk has only the newest reviews. */ counted: Record<string, { n: number; tenths: number | null }> = {}; /** Uses left as the cloud counted them, with the uses this desk knew then. */ private left = new Map<string, number>();
   constructor(private at: DeskBooking, private dg: (code: string) => string) { super(at, dg); }
   whole(x: DkMore): void {
-    this.wrongs = x.wrongs ?? []; this.groups = x.groups ?? []; this.wishes = x.wishes ?? [];
+    this.wrongs = x.wrongs ?? []; this.groups = x.groups ?? []; this.wishes = x.wishes ?? []; this.photos = x.photos ?? [];
     const map = <T>(o: Record<string, T>): Map<string, T> => new Map(Object.entries(o)); this.ways.clear(); for (const [k, w] of Object.entries(x.ways ?? {})) this.ways.set(k, w); this.locks.clear(); for (const [k, w] of Object.entries(x.locks ?? {})) this.locks.set(k, w); this.stops.clear(); for (const b of x.stops ?? []) this.stops.add(b); this.talks.clear(); for (const [b, l] of Object.entries(x.talks ?? {})) this.talks.set(b, l); this.keepFree.clear(); for (const [k, n] of Object.entries(x.deposits ?? {})) this.keepFree.set(k, n); this.rules = map(x.rules); this.last = map(x.last); this.pages = map(x.pages ?? {}); this.houses = map(x.houses ?? {}); this.asks = x.asks ?? []; this.forms = map(x.forms); this.gifts = x.gifts; this.reviews = x.reviews; this.counted = x.stars; this.passes = x.passes; this.kinds = x.kinds; this.left.clear();
     for (const p of x.passes) this.left.set(p.id, p.left - super.usesLeft(p.id)); this.answers = new Map(Object.entries(x.answers).map(([b, a]) => [b, new Map(Object.entries(a).map(([n, r]) => [Number(n), r]))]));
   }
@@ -126,13 +127,15 @@ export class DeskPlus extends LiveBookingPlus {
   override answer(id: string, n: number, words: string, who: string): BkRes { return this.at.more("answer_for", this.at.by, { id, n, words }, () => super.answer(id, n, words, who), id); }
   override reply(id: string, words: string, by: string): BkRes { return this.at.more("reply", by, { id, words }, () => super.reply(id, words, by), id); }
 }
-interface DkMore { wishes?: BdWish[]; wrongs?: SkWrong[]; groups?: SkGroup[]; pages?: Record<string, BdPage>; houses?: Record<string, BdHouse>; asks?: LiveBookingPlus["asks"]; talks?: Record<string, BtTalk>; ways?: Record<string, string>; locks?: Record<string, string>; stops?: string[]; deposits?: Record<string, number>; rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes: (BpPass & { left: number })[]; kinds: BpKind[]; gifts: BpGift[]; reviews: BpReview[]; answers: Record<string, Record<string, string>>; stars: Record<string, { n: number; tenths: number | null }> }
+interface DkMore { photos?: PhCard[]; wishes?: BdWish[]; wrongs?: SkWrong[]; groups?: SkGroup[]; pages?: Record<string, BdPage>; houses?: Record<string, BdHouse>; asks?: LiveBookingPlus["asks"]; talks?: Record<string, BtTalk>; ways?: Record<string, string>; locks?: Record<string, string>; stops?: string[]; deposits?: Record<string, number>; rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes: (BpPass & { left: number })[]; kinds: BpKind[]; gifts: BpGift[]; reviews: BpReview[]; answers: Record<string, Record<string, string>>; stars: Record<string, { n: number; tenths: number | null }> }
 export class DeskCloud {
   /** The records of a hotel or a host beside the bookings (ts/src/deskrecords.ts): sent after the acts, so that each has the cloud's own booking. */ beside: { send: () => Promise<boolean> }[] = []; jobs: DkAct[] = []; loaded = false; /** The identity check of the owner is done: paid offers are shown to customers. */ checked = false; private busy = false; readonly book: DeskBooking; readonly plus: DeskPlus;
   constructor(business: string, people: readonly { id: string; role: string }[], code: () => string, private call: DkCall, private h: DkHost) {
     this.book = new DeskBooking(people, h.now, { code, digest: dkDigest(business) }, (op, by, a, digest) => { const key = (h.key ?? dkKey)(); this.jobs.push({ key, t: h.now(), by, op, a, ...(digest ? { digest } : {}) }); this.store(); queueMicrotask(() => void this.flush()); return key; }); this.plus = new DeskPlus(this.book, dkDigest(business));
     try { const l = JSON.parse(h.kept?.() ?? "{}") as { jobs?: DkAct[]; made?: [string, string][] }; if (Array.isArray(l.jobs)) { this.jobs = l.jobs.filter((j) => j && typeof j.op === "string" && typeof j.key === "string"); this.book.again((l.made ?? []).filter(([, k]) => this.jobs.some((j) => j.key === k))); } } catch { /* unreadable: nothing waits */ }
   }
+  /** One question that never waits here: a photo, which is only ever added with internet. */
+  ask(op: string, a: Record<string, unknown>): Promise<BdAnswer> { return this.call(op, a); }
   get waits(): number { return this.jobs.length; }
   /** Whether something about this booking has not reached the cloud yet. */
   waiting(id: string): boolean { const k = this.book.from(id), b = this.book.get(id); return this.jobs.some((j) => (!!k && (j.key === k || j.a["id"] === `key:${k}`)) || j.a["id"] === id || (!!b && j.a["id"] === b.id) || (j.op === "door" && !!b?.digest && j.a["digest"] === b.digest)); }

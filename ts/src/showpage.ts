@@ -6,6 +6,7 @@ import { MpPart } from "./bookmore.js";
 import type { MpAsked, MpHost, MpOrder } from "./bookmore.js";
 import type { EvSection } from "./eventlive.js";
 import { noticeHtml } from "./errorbox.js";
+import { bpGallery, bpNames } from "./bookphoto.js";
 import { fnList, fnStage } from "./fancloud.js";
 import { skeletonHtml } from "./placeholder.js";
 import { PlacePlan } from "./placeplan.js";
@@ -40,7 +41,8 @@ export class HousePart extends MpPart<SpState> {
 
   // ---- who is on stage
   private fanLook(): Parameters<typeof fnList>[1] { return { t: (k, v) => this.t(k, v), e: (x) => this.e(x), when: (s) => this.when(s), btn: (a, w) => this.btn(a, w), open: (n) => (n.in === "show" && this.C.shops.get(n.id.split(":")[0]!)?.E.events.has(n.id.split(":")[1]!) ? `mp:one:${n.id}` : "") }; }
-  private stage(): string { const e = this.ev(); return e?.with?.length ? fnStage(this.C.fans, e.with, this.fanLook()) : ""; }
+  private pho = { open: "", told: "" };
+  private stage(): string { const e = this.ev(), own = e ? bpNames(this.shop()?.photos?.[`event:${e.id}`]) : []; return `${bpGallery([{ title: "", pics: own }], { t: (k, v) => this.t(k, v), e: (x) => this.e(x), num: (n) => this.num(n), act: "mp", info: (x) => this.info(x, "success"), ...this.pho })}${e?.with?.length ? fnStage(this.C.fans, e.with, this.fanLook()) : ""}`; }
 
   // ---- what is on
   private events(): string {
@@ -96,7 +98,7 @@ export class HousePart extends MpPart<SpState> {
   input(f: string, v: string, on: boolean): void { const S = this.S; S.why = ""; if (f === "n") { S.n = Number(v) || 1; S.seats = S.seats.slice(0, S.n); } else if (f === "adults" || f === "kids" || f === "seniors") { const x = Number(v) || 0, a = f === "adults" ? x : S.n - S.kids - S.seniors; if (f !== "adults") S[f] = x; S.n = a + S.kids + S.seniors; if (!S.n) { S.n = 1; } S.seats = S.seats.slice(0, S.n); } else if (f === "adult") S.adult = on; else if (f === "seat") S.seat = v; else if (f.startsWith("food_")) { if (Number(v)) S.snacks[f.slice(5)] = Number(v); else delete S.snacks[f.slice(5)]; } else if (f.startsWith("pay_")) S.pay = on ? f.slice(4) : ""; else if (f === "price") S.price = v as SpState["price"]; else if (f === "give") S.give = Number(v) || 1; }
   act(a: string): MpAsked {
     const S = this.S, [k = "", ...r] = a.split(":"), v = r.join(":"), was = S.did; S.why = ""; S.did = ""; if (k === "back") { S.open = ""; if (S.at === "order") return { do: "mine" }; if (S.at === "list") return { do: "home" }; S.pay = ""; S.at = "list"; S.seats = []; return null; }
-    if (k === "fan") { if (this.h.online()) void this.C.fans.set(v.slice(2), v[0] === "1"); return null; } if (k === "one") { const [m = "", id = ""] = v.split(":"); Object.assign(S, spBegin(S.svc), { at: "one", shop: m, id }); this.seating = null; return null; } if (k === "hall") return { do: "open", svc: "space" }; if (k === "plan") { const [m = "", id = ""] = v.split(":"); Object.assign(S, spBegin(S.svc), { at: "plan", shop: m, id }); return null; } if (k === "pack") { this.show(v); return null; } if (k === "sec") { S.sec = v; S.seats = []; return null; } if (k === "open") { S.open = v as SpState["open"]; S.price = "all"; S.did = v ? "" : was; return null; } if (k === "order") { this.show(v); return null; }
+    if (k === "phr") { this.pho = { open: v, told: "" }; return null; } if (k === "phs") { const [id = "", why = ""] = v.split(":"); if (this.h.online()) void this.C.reportPhoto(id, why).then((ok) => { if (ok) this.pho = { open: "", told: id }; }); return null; } if (k === "fan") { if (this.h.online()) void this.C.fans.set(v.slice(2), v[0] === "1"); return null; } if (k === "one") { const [m = "", id = ""] = v.split(":"); Object.assign(S, spBegin(S.svc), { at: "one", shop: m, id }); this.seating = null; return null; } if (k === "hall") return { do: "open", svc: "space" }; if (k === "plan") { const [m = "", id = ""] = v.split(":"); Object.assign(S, spBegin(S.svc), { at: "plan", shop: m, id }); return null; } if (k === "pack") { this.show(v); return null; } if (k === "sec") { S.sec = v; S.seats = []; return null; } if (k === "open") { S.open = v as SpState["open"]; S.price = "all"; S.did = v ? "" : was; return null; } if (k === "order") { this.show(v); return null; }
     if (k === "pk") { const p = this.seating, e = this.ev(); if (!p || !e) return null; p.act(v); S.seats = p.seats; const of = (q: string): string => e.sections.find((c) => c.rows.some((y) => { const n = q.slice(y.id.length); return q.startsWith(y.id) && /^\d+$/.test(n) && Number(n) >= 1 && Number(n) <= y.seats && !y.not?.includes(Number(n)); }))?.id ?? ""; if (p.areas.size) { const to = p.P.title(p.P.part([...p.areas.keys()][0]!)!); p.areas.clear(); S.seats = []; if (e.sections.some((c) => c.id === to)) S.sec = to; } else if (S.seats.length) { S.sec = of(S.seats.at(-1)!); S.seats = S.seats.filter((q) => of(q) === S.sec); } return null; }
     if (this.h.online()) void this.ask(k, v); return null;
   }

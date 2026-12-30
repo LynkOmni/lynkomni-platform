@@ -12059,5 +12059,15 @@
  "bo_ws_no": "Not possible",
  "bo_ws_sent": "The customer has your answer.",
  "bo_fn_who": "Who is on stage (with commas between the names)",
- "bo_fn_eg": "The Harbour Strings"
+ "bo_fn_eg": "The Harbour Strings",
+ "bo_ph_title": "Your photos",
+ "bo_ph_rule": "Customers see your own photos instead of a drawing. The first one is the cover.",
+ "bo_ph_of": "Photos of",
+ "bo_ph_new": "New photo",
+ "bo_ph_alt": "What is to be seen, for people who cannot see it",
+ "bo_ph_eg": "Two chairs by a window",
+ "bo_ph_wait": "Customers see this photo once you wrote what is to be seen.",
+ "bo_ph_first": "Make it the cover",
+ "bo_ph_cover": "Cover",
+ "bo_ph_added": "The photo is added."
 }

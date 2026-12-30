@@ -1,6 +1,7 @@
 /** The full page of rented vehicles against the cloud (LynkBooking section 8; blueprint 64.12.12): the page's side of services/rentals.py. The page finds and prices with the copy it keeps of
  *  every company (ts/src/carcloud.ts, ts/src/wheelshop.ts); holding, paying, other days, another car, more things, checking in and cancelling are only ever the cloud's own answer, and a price
  *  is always seen before the yes. What needs a partner that is not signed, or that the cloud does not do yet, is not shown here. */
+import { bpNames, bpOr } from "./bookphoto.js";
 import { bkDate, bkMinute } from "./booklive.js";
 import type { CarRide } from "./carcloud.js";
 import { FollowCloud } from "./followcloud.js";
@@ -20,10 +21,11 @@ export class WheelCloud {
   follows(): FollowCloud { return new FollowCloud((op, a) => this.C.tell("", op, a), "car"); }
 
   // ---- the companies on LynkBooking
+  async reportPhoto(id: string, reason: string): Promise<boolean> { return !!(await this.C.tell("", "photo_report", { id, reason })); }
   fill(): void {
     for (const x of this.C.shops.values()) {
       const S = x.C.shop, on = [...x.C.cars.values()].filter((c) => c.state !== "stopped"); if (!S) continue;
-      const cars = Object.entries(S.models).flatMap(([k, m]): WsCar[] => { const [kind = "", cls = ""] = k.split("|"), c = on.find((y) => y.kind === kind && y.cls === Number(cls)); return c && x.C.rates.has(k as never) ? [{ cls: c.cls, kind: c.kind, size: m.size as WsCar["size"], model: c.model, seats: m.seats, doors: m.doors, bags: m.bags, gear: m.gear as WsCar["gear"], fuel: m.fuel as WsCar["fuel"], air: m.air, range_km: m.range_km, pic: wcPic(m.size, m.fuel) }] : []; });
+      const cars = Object.entries(S.models).flatMap(([k, m]): WsCar[] => { const [kind = "", cls = ""] = k.split("|"), c = on.find((y) => y.kind === kind && y.cls === Number(cls)); return c && x.C.rates.has(k as never) ? [{ cls: c.cls, kind: c.kind, size: m.size as WsCar["size"], model: c.model, seats: m.seats, doors: m.doors, bags: m.bags, gear: m.gear as WsCar["gear"], fuel: m.fuel as WsCar["fuel"], air: m.air, range_km: m.range_km, pic: bpOr(x.photos?.[`class:${k}`], [wcPic(m.size, m.fuel)])[0]!, pics: bpNames(x.photos?.[`class:${k}`]) }] : []; });
       const s: WsShop = { id: x.business, name: x.name, handle: x.handle, C: x.C, W: x.W, cars, where: new Map([...x.C.branches.values()].map((b) => { const w = S.where[b.id], at = w?.at ?? null; return [b.id, { town: w?.town ?? b.name, place: (w?.place ?? "town") as WsPlace, at, metres: at ? this.h.metres(at) : -1 }]; })), score: x.stars.tenths === null ? null : { n: x.stars.n, tenths: x.stars.tenths * 2, parts: {} }, said: [], extras: S.extras.map((e) => ({ kind: e.kind as WsExtraKind, name: e.name, price: e.price, per: e.per, cap: e.cap, most: e.most })), protect: { basic: 0, ...S.protect }, low_deposit: S.low_deposit, there: S.there, later: false, asks: this.questions(x.business).filter((q) => q.a && !q.mine).map((q) => ({ q: q.q, a: q.a! })), quick: S.quick }, i = this.W.shops.findIndex((y) => y.id === s.id);
       if (i < 0) this.W.add(s); else this.W.shops[i] = s;
     }

@@ -1,6 +1,7 @@
 /** The full page of places to sleep against the cloud (LynkBooking section 8; blueprint 64.12.12): the page's side of services/booking_houses.py and services/booking_orders.py. The page finds
  *  and prices with the copy it keeps (ts/src/stayshop.ts); holding, paying, other nights, another room, one more, leaving early and cancelling are only ever the cloud's own answer. A wish goes
  *  to the house as a message of the booking and is never shown as promised. What needs a partner that is not signed, or that the cloud does not do yet, is not shown here. */
+import { bpNames, bpOr } from "./bookphoto.js";
 import { bkDate, bkDay } from "./booklive.js";
 import type { Bk, BkAsk } from "./booklive.js";
 import type { BdOrder, BookCloud } from "./bookcloud.js";
@@ -25,7 +26,7 @@ export class StayCloud extends OrderCloud {
       const h: StHouse = { id: place.id, place: place.id, name: r.name.split(" · ")[0]!, handle: r.handle, kind: H.kind as StHouse["kind"], stars: H.stars, city: H.city, area: H.area, at: spot ?? [0, 0], middle_m: this.h.metres(spot), about: H.about, has: H.has as StHouse["has"], checked: true, rules: { ...H.rules, enter: s0.enter, leave: s0.leave, deposit: this.C.keepFor(s0.id) }, score: r.stars.n && r.stars.tenths !== null ? { n: r.stars.n, tenths: r.stars.tenths * 2, parts: {} } : null,
         said: stars.map((x) => ({ as: "", t: x.t, score: x.stars * 2, good: x.words, bad: "", lang: "", reply: x.reply ?? "" })), near: H.near, rooms: H.rooms.map((q) => ({ ...q, units: list.find(({ x }) => x.room === q.id)!.s.needs[0]! })) as unknown as StHouse["rooms"], rates: list.map(({ x, s, i }): StRate => ({ id: `${place.id}-${i + 1}`, room: x.room, service: s.id, board: x.board as StRate["board"], meal: x.meal, cancel: YC_CANCEL[s.rule as keyof typeof YC_CANCEL] ?? "free", there: s.cash, later: !!H.later && s.rule === "flexible" })), again_bp: this.C.again.get(at.place) ?? 0,
         extras: (s0.adds ?? []).map((x) => ({ kind: x.kind as StExtraKind, name: x.name, price: x.price, per: YC_PER[x.per], most: x.most })), asks: (this.asks.get(s0.id) ?? []).filter((q) => q.a).map((q) => ({ q: q.q, a: q.a! })), pics: [] };
-      this.E.put({ ...h, pics: this.h.pics?.(h) ?? [] });
+      const biz = this.C.business(place.id), key = this.C.own_id(place.id); for (const q of h.rooms) q.pics = bpNames(this.C.photos.get(`${biz}|room:${key}|${q.id}`)); this.E.put({ ...h, pics: [...bpOr(this.C.photos.get(`${biz}|place:${key}`), this.h.pics?.(h) ?? [])] });
       this.days = [...this.days.filter((d) => d.house !== place.id), ...(H.days ?? []).flatMap((d): SmDay[] => { const s = B.service(m + d.service); return s ? [{ house: place.id, room: d.room, service: s.id, from: STAYS.day_use.from, to: STAYS.day_use.from + s.minutes, price: s.price }] : []; })];
     }
     this.mirror();

@@ -1933,5 +1933,15 @@
  "bc_fn_how": "You are told once when something new with them is on sale.",
  "bc_fn_list": "Who you follow",
  "bc_fn_none": "Nothing is on sale now.",
- "bc_fn_stop": "Stop following {name}"
+ "bc_fn_stop": "Stop following {name}",
+ "bc_ph_all": "All photos ({n})",
+ "bc_ph_work": "Earlier work",
+ "bc_ph_report": "Report this photo",
+ "bc_ph_why": "What is wrong with it?",
+ "bc_ph_r_harmful": "It is harmful",
+ "bc_ph_r_adult": "It is only for adults",
+ "bc_ph_r_copies": "It copies a brand",
+ "bc_ph_r_theirs": "It is not their own photo",
+ "bc_ph_r_other": "Something else",
+ "bc_ph_told": "Thank you. A person at LynkOmni will look at it."
 }

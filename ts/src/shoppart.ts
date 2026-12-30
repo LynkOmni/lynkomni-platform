@@ -2,6 +2,7 @@
  *  cancelled in one way: what may be added, the cover, a code or a gift card, paying now, there or later, paying in parts, sharing the cost, the bill as a file, saving
  *  and comparing, a followed price, questions before booking and reviews. The money is ts/src/shoporder.ts; a service adds only what is its own. Words bc_st_ and bc_f_
  *  (web/bookcust). Nothing is chosen for the customer, Yes and No are equal and no countdown is shown. */
+import { bpGallery, bpThumb } from "./bookphoto.js";
 import { bkDay } from "./booklive.js";
 import { MpPart } from "./bookmore.js";
 import type { MpAsked, MpOrder } from "./bookmore.js";
@@ -52,7 +53,10 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   // ---- small parts
   protected dec(n: number): string { return new Intl.NumberFormat(this.k.locale, { maximumFractionDigits: 1 }).format(n); }
   protected span(a: string, b: string): string { return a === b ? this.date(a) : `${this.date(a)} – ${this.date(b)}`; }
-  protected thumb(name: string, cls = "sl-pic"): string { return `<span class="${cls}" aria-hidden="true">${this.h.pic?.(name) ?? this.k.icon("ui-home")}</span>`; }
+  protected thumb(name: string, cls = "sl-pic"): string { return bpThumb(name, cls, this.h.pic?.(name) ?? this.k.icon("ui-home")); }
+  // ---- the business's own photos
+  private pho = { open: "", told: "" }; protected get reports(): { reportPhoto(id: string, reason: string): Promise<boolean> } | null { return null; }
+  protected gallery(...groups: { title: string; pics: readonly string[] }[]): string { return bpGallery(groups, { t: (k, v) => this.t(k, v), e: this.e, num: (n) => this.num(n), act: "mp", info: (x) => this.info(x, "success"), ...this.pho }); }
   protected score(x: { n: number; tenths: number } | null): string { return x && x.n >= 5 ? this.t("bc_st_of10", { n: this.dec(x.tenths / 10), total: this.num(x.n) }) : this.t("bc_reviews_new"); }
   protected meters(l: readonly (readonly [string, number])[]): string { return `<dl class="bc-sums sl-score">${l.map(([w, n]) => `<div><dt>${this.e(w)}</dt><dd><span class="sl-bar" aria-hidden="true"><i style="inline-size:${Math.max(4, Math.min(100, n))}%"></i></span> ${this.e(this.dec(n / 10))}</dd></div>`).join("")}</dl>`; }
   protected heart(id: string): string { const on = this.saved.has(id); return `<button type="button" class="secondary" aria-pressed="${on}" data-act="mp:save:${this.e(id)}">${this.k.icon(on ? "ui-check" : "ui-plus")}<span>${this.e(this.t(on ? "bc_st_saved_one" : "bc_st_save"))}</span></button>`; }
@@ -143,6 +147,7 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   protected spAct(a: string): MpAsked | undefined {
     const S = this.S, O = this.O, i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), did = S.did; S.why = ""; S.did = ""; const o = S.at === "order" ? O.get(S.id) : undefined;
     if (k === "clear") S.mine = false; if (k === "filt") { S.filt = !S.filt; return null; } if (k === "map") { S.map = !S.map; return null; } if (k === "save") { if (!this.saved.delete(v)) this.saved.add(v); return null; } if (k === "cmp") { S.cmp = S.cmp.includes(v) ? S.cmp.filter((x) => x !== v) : [...S.cmp, v].slice(0, 3); return null; } if (k === "cmpoff") { S.cmp = []; return null; } if (k === "saidgo") return null;
+    if (k === "phr") { this.pho = { open: v, told: "" }; return null; } if (k === "phs") { const [id = "", why = ""] = v.split(":"); if (this.h.online()) void this.reports?.reportPhoto(id, why).then((ok) => { if (ok) this.pho = { open: "", told: id }; }); return null; }
     if (k === "unfollow" || k === "follow") { if (this.h.online()) this.followDo(k, v); return null; } if (k === "followed") { this.follows.find((f) => f.id === v)?.back(); return null; }
     if (k === "open") { S.open = v; if (!v) S.did = did; if (o?.asked === "no") o.asked = ""; return undefined; } if (k === "paper" && o) { this.paper(o); return null; } if (k === "cal" && o) { const w = this.when2(o), m = this.sync(o); if (w) calKeep(`${o.svc} ${o.id}`, calFile({ ref: `booking-${o.id}`, title: m.title, from: o.at, to: w.to, where: w.where, note: [m.by.name, m.what, ...o.codes.map((c) => c.code)].filter(Boolean).join("\n") }, this.h.now())); return null; } if (k === "drop" && o) { O.notPaid(o.id); O.drop(o.id); S.open = ""; return null; }
     if (!this.h.online()) return ["code", "askq", "again", "share", "lend", "part", "yes", "cancel", "pay", "thanks", "lower"].includes(k) ? null : undefined;

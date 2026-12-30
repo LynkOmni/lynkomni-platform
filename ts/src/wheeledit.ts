@@ -37,6 +37,8 @@ export class WheelEdit {
   }
   private land(c: string): string { try { return new Intl.DisplayNames([document.documentElement.lang || "en"], { type: "region" }).of(c) ?? c; } catch { return c; } }
   private field(D: WeDraft, key: string, label: string, eg: string): string { return `<label class="of-field" for="we_${key}"><span>${weEsc(label)}</span><input id="we_${key}" inputmode="decimal" autocomplete="off" data-in="of:bo:pgvf:${key}" value="${weEsc(D.f[key] ?? "")}" placeholder="${weEsc(this.t("of_grid_eg", { x: eg }))}"></label>`; }
+  /** What a photo can be of: each class that is on the page. */
+  things(): { of: string; name: string }[] { return Object.keys(this.C.shop?.models ?? {}).map((k) => { const [kind, cls] = k.split("|"), c = [...this.C.cars.values()].find((y) => y.kind === kind && y.cls === Number(cls)); return { of: `class:${k}`, name: c?.model ?? k }; }); }
   draw(): string {
     const v = this.v, D = this.now(), t = this.t, grid = (k: WeGrid): string => D.g[k].html(t, weEsc, `of:bo:pgvg:${k}`, D.why[k]), tick = (k: string, w: string): string => `<label class="of-check"><input type="checkbox" data-act="of:bo:pgvt:${k}"${D.on.has(k) ? " checked" : ""}><span>${weEsc(t(w))}</span></label>`, day = t("cr_price_day");
     return v.section(t("cr_pg_classes"), grid("models")) + v.section(t("bc_wh_place"), grid("where"))
