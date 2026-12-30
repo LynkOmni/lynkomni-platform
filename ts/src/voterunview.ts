@@ -5,7 +5,7 @@ import { noticeHtml } from "./errorbox.js";
 import type { LiveElections, VgElection } from "./voteorg.js";
 import { LiveRun } from "./voterun.js";
 import type { VrAsk } from "./voterun.js";
-import { VRUN, vrFill } from "./voterunning.js";
+import { VRUN, vrDayProblem, vrFill } from "./voterunning.js";
 import type { VmLook } from "./votenamesview.js";
 
 const VU_DAY = 86400, VU_KIND: Record<string, string> = { invitation: "vg_rm_invitation", reminder: "vg_rm_reminder", results: "vg_result" }, VU_STATE: Record<string, string> = { waiting: "sd_col_waiting", sent: "of_state_issued", stopped: "vg_stopped" }, VU_CHANGE: Record<string, string> = { contact: "vg_rc_contact", name: "vg_rc_name", add: "vg_rc_add" }, VU_RIGHT: Record<string, string> = { helper: "vg_rp_helper", observer: "vg_rp_observer" };
@@ -39,8 +39,9 @@ export class VoteRunView {
       ${kind === "results" ? `<p class="note">${e(t("vg_rm_results_rule"))}</p>` : kind === "reminder" ? `<p class="note">${e(t("vg_rm_reminder_rule"))}</p>` : ""}<div class="acl-form">${this.box("subject", "ca_f_title", "", t("vg_rm_h_subject"), "text", ` maxlength="${VRUN.messages.subject_most}"`)}</div><label class="of-field" for="vgr-words"><span>${e(t("vg_rm_words"))}</span><textarea id="vgr-words" class="of-note" data-in="of:vg:r:words" data-draft maxlength="${VRUN.messages.words.most}" placeholder="${e(t("vg_rm_h_words"))}">${e(this.f["words"] ?? "")}</textarea></label><p class="note">${e(t("vg_rm_fields", this.fields()))}</p>${see}
       <p>${e(t("vg_rm_reach", { n: int(g.send.length) }))}${g.no_address ? ` ${e(t("vg_rm_none", { n: int(g.no_address) }))}` : ""}</p>${acts(btn("r:mplan", "vg_rm_new", "primary"))}`, "vg_rm_rule")}`;
   }
-  /** The day a form starts from: an invitation at the opening, a reminder a day before the end. */
-  private first(v: VgElection, kind: string): number { const now = this.now(); if (kind === "invitation") return Math.max(v.opens, Math.ceil(now / 3600) * 3600); return Math.max(Math.ceil(now / 3600) * 3600 + 3600, v.closes - VU_DAY); }
+  /** The day a form starts from: an invitation at the opening, a reminder a day before the end, or the next free day before it. */
+  private first(v: VgElection, kind: string): number { const now = this.now(); if (kind === "invitation") return Math.max(v.opens, Math.ceil(now / 3600) * 3600); const has = this.R.of(v.id).msgs.filter((m) => m.kind === "reminder" && m.state !== "stopped").map((m) => m.at), day = Math.max(Math.ceil(now / 3600) * 3600, v.closes - VU_DAY);
+    for (const at of [day, day - VU_DAY, day - 2 * VU_DAY, day - 3 * VU_DAY, v.closes - 4 * 3600]) if (!vrDayProblem("reminder", at, now, v.opens, v.closes, has)) return at; return day; }
 
   // ---- the voter list after it was locked
   corrections(v: VgElection): string {
