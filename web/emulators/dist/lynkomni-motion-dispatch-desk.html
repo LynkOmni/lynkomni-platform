@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7qSrxQykyzrsz0AsqAlaC5syrxxpQC53uZHB6/fs2B0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ErPzxY8KggwtyZfJXakm2onJY+be7Ny1lNsJ8WmRbqE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Dispatch Desk on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet a dispatcher uses with LynkMotion: every job on one board, who could take it and why the others cannot, offers, reasons, clashes and a route as an estimate.">
@@ -12477,10 +12477,7 @@ class LiveDispatchDay {
     tidy() { const now = this.D.now(), before = this.notes.length + this.kept.length, over = (id) => { const j = this.D.job(id); return !j || (["done", "cancelled"].includes(j.state) && now - j.log.at(-1).t > DMO.notes.keep_days * 86_400); }; this.notes = this.notes.filter((n) => !over(n.job)); this.kept = this.kept.filter((k) => now - k.t <= DMO.plan.keep_days * 86_400); return before - this.notes.length - this.kept.length; }
 }
 
-// ---- ts/src/dispatchweek.js
-
-
-const DWK = MOTION.week, dwkNo = (why) => ({ ok: false, why });
+// ---- ts/src/paperkind.js
 function dwkType(b) {
     const at = (o, ...x) => x.every((v, i) => b[o + i] === v);
     if (at(0, 0xff, 0xd8, 0xff))
@@ -12491,6 +12488,12 @@ function dwkType(b) {
         return "image/webp";
     return at(0, 0x25, 0x50, 0x44, 0x46, 0x2d) ? "application/pdf" : null;
 }
+
+// ---- ts/src/dispatchweek.js
+
+
+
+const DWK = MOTION.week, dwkNo = (why) => ({ ok: false, why });
 class LiveDispatchWeek {
     X;
     plans = [];
