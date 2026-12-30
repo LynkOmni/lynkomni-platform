@@ -98,3 +98,4 @@ section.sl-filt > * + * { margin-block-start: 12px; }
 .sl-top .bc-acts .ic, .sl-top .bc-acts svg { margin-inline-end: 6px; }
 /* The foot is laid out when it comes near: a tap answers sooner on a weak phone. */
 .bk-foot { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+@container (min-width: 700px) { .bk .fv-turn { grid-column: auto; } }
