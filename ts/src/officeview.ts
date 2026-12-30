@@ -69,7 +69,7 @@ import { EB_PAGES, EbView } from "./essentialbulk.js";
 import { BX_PAGES, BxView } from "./betview.js";
 import { RC_PAGES, RecoveryView } from "./recoveryview.js";
 import { MQ_PAGES, MoneyView } from "./moneyview.js";
-import { CwFigures } from "./cwfigures.js";
+import { CwRules } from "./cwrules.js";
 import { cdRoad } from "./chatdoors.js";
 import { FB_PAGES, FbView } from "./feedview.js";
 import { AG_PAGES, AgView } from "./agentview.js";
@@ -248,7 +248,7 @@ export class OfficeView {
   /** LynkBet's office pages (ts/src/betview.ts). */
   readonly bx: BxView; readonly rcv: RecoveryView; readonly mq: MoneyView;
   /** LynkChat's CHAT pages (ts/src/cwview.ts): links and codes, what was agreed, shared chats, safe chats and the look. */
-  cw: CwFigures;
+  cw: CwRules;
   /** LynkSurvey's global feedback programme (ts/src/feedview.ts on LynkSurvey's engine): results by place and language, surveys in many languages and closing the loop. */
   fb: FbView;
   /** LynkAssist's agents (ts/src/agentview.ts on LynkAssist's engine): scoped agents, runs, the evaluation, the kill switch and the log. */
@@ -344,7 +344,7 @@ export class OfficeView {
         const had = L.customers.find((x) => x.name === name)?.id, made = had ? null : L.addCustomer({ name, currency: cur }); if (made && !made.ok) return { ok: false, why: made.why! };
         const d = L.draft({ customer: had ?? made!.id!, currency: cur, lines: [{ text: what, qty: 1000, unit: minor, tax_bp: 0 }] }, by); return d.ok ? { ok: true } : { ok: false, why: d.why! };
       } });
-    this.cw = new CwFigures({ ...(c.logo ? { logo: c.logo } : {}), ...(c.phoneField ? { phoneField: c.phoneField } : {}), person: (id) => this.cc.who2(id), sell: () => ({ road: cdRoad(this.pipe.leads, this.sales.sales), items: this.sales.sales.prices.map((p) => ({ sku: p.sku, what: this.sales.stock.item(p.sku)?.name ?? p.sku, price: p.price })), country: this.acc.books.gl.entity.jurisdiction || c.country?.() || "", by: this.sales.who }), assistant: () => ({ A: this.cc.assistant.A, who: this.cc.who }), currency: () => this.acc.books.gl.entity.currency, t: c.t, icon: c.icon, money: c.money, today: c.today, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, inbox: () => this.cc.X, now: () => this.cc.now, business: () => c.business?.() || "Kivu Fresh Market" });
+    this.cw = new CwRules({ ...(c.logo ? { logo: c.logo } : {}), ...(c.phoneField ? { phoneField: c.phoneField } : {}), person: (id) => this.cc.who2(id), sell: () => ({ road: cdRoad(this.pipe.leads, this.sales.sales), items: this.sales.sales.prices.map((p) => ({ sku: p.sku, what: this.sales.stock.item(p.sku)?.name ?? p.sku, price: p.price })), country: this.acc.books.gl.entity.jurisdiction || c.country?.() || "", by: this.sales.who }), assistant: () => ({ A: this.cc.assistant.A, who: this.cc.who }), currency: () => this.acc.books.gl.entity.currency, t: c.t, icon: c.icon, money: c.money, today: c.today, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, inbox: () => this.cc.X, now: () => this.cc.now, business: () => c.business?.() || "Kivu Fresh Market" });
     this.ac = new AcView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), online: () => c.online?.() ?? true, money: c.money, currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
     this.rw = new RewardsView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
     this.fb = new FbView({ places: this.places, t: c.t, icon: c.icon, today: c.today });
@@ -428,6 +428,7 @@ export class OfficeView {
    *  the file is built from the same figures on screen (outputs.ts screenDoc). */
   private outRow(page: string, html: string): string { return withOutputs(html, (k) => this.t(k), ofEsc, `of:out:${page}`); }
   draw(s: OfficeService, page: string): string {
+    if (page.startsWith("cht_")) this.cw.rules.look();   // LynkChat's rules act on what is new before the page is drawn
     if (page === "acc_claims" && this.exp.X.policies.length) return this.exp.draw("exp_claims");   // once a business sets its expense policy, claims go through the expense engine
     if ((EXP_PAGES as readonly string[]).includes(page)) return this.exp.draw(page);
     if ((COM_PAGES as readonly string[]).includes(page)) return this.com.draw(page);

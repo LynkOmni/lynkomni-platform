@@ -1544,10 +1544,9 @@
     {
      "id": "chat_rules",
      "leader": "Rules: when this happens in a chat, do that",
-     "lynkomni": "Still to build, piece 4",
-     "built": false,
-     "build_in": "14",
-     "where": "claude/lynkomni-options-lynkchat.md"
+     "lynkomni": "The same, in LynkFlow's builder; tried on past chats with nothing sent, switched on by a second person, each step once; an automatic answer goes once to each chat and never while a person has it; no run keeps the customer's words",
+     "built": true,
+     "where": "catalog/flows.v1.json chat; ts/src/chatrules.ts; ts/src/cwrules.ts; ts/src/flowlive.ts"
     },
     {
      "id": "chat_button",

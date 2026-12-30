@@ -6,7 +6,7 @@
  *  an edit makes a new draft version. Runs act as the person they run for, once per event and version; every step once per key,
  *  so retries never do anything twice; chains stop at the depth limit or when they come back to themselves; a step over many
  *  records waits for a person; passing failures are retried on fixed waits, then go to dead letters. The records a step touches
- *  belong to their own services and are reached only through doors handed in (fwMemoryDoor, fwCrmDoor, fwBooksDoor). */
+ *  belong to their own services and are reached only through doors handed in (fwMemoryDoor, fwCrmDoor, fwBooksDoor; LynkChat's is in ts/src/chatrules.ts). */
 import { FLOW_BUILDER } from "./flows.generated.js";
 import { ENTERPRISE } from "./enterprise.generated.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
@@ -31,8 +31,8 @@ export interface FwStep {
 }
 export type FwEvery = (typeof FW.schedule.every)[number];
 export type FwChange = (typeof FW.record_changes.changes)[number];
-/** A trigger's settings: a schedule, a sub-automation's inputs, or the record kind and change it listens for. */
-export interface FwOn { every?: FwEvery; at?: number; day?: number; inputs?: string[]; code?: string; change?: FwChange; fields?: string[] }
+/** A trigger's settings: a schedule, a sub-automation's inputs, the record kind and change it listens for, or how long a customer of LynkChat waits. */
+export interface FwOn { minutes?: number; every?: FwEvery; at?: number; day?: number; inputs?: string[]; code?: string; change?: FwChange; fields?: string[] }
 export type FwEnd = (typeof FW.tests.ends)[number];
 export interface FwExpect { end: FwEnd; paths: string[]; actions: Record<string, number> }
 export interface FwTest { id: string; flow: string; name: string; by: string; at: number; record: string; data: Record<string, unknown>; expect: FwExpect; last: { fp: string; pass: boolean; got: FwExpect } | null }
@@ -78,6 +78,7 @@ export function fwRight(role: string, area: string, right: string): boolean {
 export function fwPrint(trigger: string, steps: readonly FwStep[], on?: FwOn): string { return shaHex(sha256(shaUtf8(JSON.stringify(on ? { trigger, steps, on } : { trigger, steps })))); }
 const fwDeep = <T>(x: T): T => { if (x && typeof x === "object") { Object.freeze(x); for (const v of Object.values(x as object)) fwDeep(v); } return x; };
 const fwCmp = (a: unknown, op: FwOp, b: unknown): boolean => {
+  if (op === "has") return typeof b === "string" && b.trim() !== "" && (Array.isArray(a) ? a.some((x) => String(x).toLowerCase() === b.trim().toLowerCase()) : String(a ?? "").toLowerCase().includes(b.trim().toLowerCase()));   // a word in a text, or one of a list
   if (op === "eq") return a === b; if (op === "ne") return a !== b;
   if (typeof a !== "number" || typeof b !== "number") return false;
   return op === "gt" ? a > b : op === "gte" ? a >= b : op === "lt" ? a < b : a <= b;
@@ -138,6 +139,7 @@ export class LiveFlow {
   /** Whether a version's trigger takes this event: the same kind, and for a record change the same record kind, change and fields. */
   matches(v: FwVersion, e: FwEvent): boolean {
     if (e.kind !== v.trigger) return false;
+    if (v.trigger === "chat_waiting") return e.data?.["minutes"] === v.on?.minutes;
     if (v.trigger !== "record_changed") return true;
     const d = e.data ?? {}, on = v.on ?? {};
     if (d["code"] !== on.code || d["change"] !== on.change) return false;
@@ -174,6 +176,8 @@ export class LiveFlow {
       if (s.kind === "send_message" && !s.template) return "template";
       if (s.kind === "update_field" && (!s.field || s.value === undefined)) return "field";
       if (s.kind === "emit_event" && !s.emit) return "emit";
+      if (s.kind.startsWith("chat_") && !trigger.startsWith("chat_")) return "trigger";
+      if ((s.kind === "chat_reply" && !s.template) || (s.kind === "chat_note" && !s.text?.trim()) || (["chat_give", "chat_priority", "chat_label"].includes(s.kind) && !String(s.value ?? "").trim())) return "field";
     }
     return null;
   }
@@ -191,6 +195,7 @@ export class LiveFlow {
       if (!on || ins.length > FW.limits.max_inputs || new Set(ins).size !== ins.length || ins.some((x) => !/^[a-z][a-z0-9_]*$/.test(x))) return "inputs";
       return null;
     }
+    if (trigger === "chat_waiting") return (FW.chat.wait_minutes as readonly number[]).includes(on?.minutes ?? 0) ? null : "wait";
     if (trigger === "record_changed") {
       if (!on || !(FW.record_codes as readonly string[]).includes(on.code ?? "") || !(FW.record_changes.changes as readonly string[]).includes(on.change ?? "")) return "record";
       if (on.fields && (on.change !== "updated" || on.fields.some((x) => !x))) return "record";

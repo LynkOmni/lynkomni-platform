@@ -25,7 +25,8 @@
   ],
   "in_review": [
    "draft",
-   "approved"
+   "approved",
+   "retired"
   ],
   "approved": [
    "published",
@@ -58,6 +59,49 @@
   "accountant"
  ],
  "triggers": {
+  "chat_opened": {
+   "record": "chat",
+   "fields": [
+    "channel",
+    "lang",
+    "priority",
+    "open",
+    "label"
+   ]
+  },
+  "chat_message": {
+   "record": "chat",
+   "fields": [
+    "channel",
+    "lang",
+    "priority",
+    "open",
+    "label",
+    "words"
+   ]
+  },
+  "chat_waiting": {
+   "record": "chat",
+   "fields": [
+    "channel",
+    "lang",
+    "priority",
+    "open",
+    "label",
+    "words",
+    "minutes"
+   ]
+  },
+  "chat_solved": {
+   "record": "chat",
+   "fields": [
+    "channel",
+    "lang",
+    "priority",
+    "open",
+    "label"
+   ]
+  },
   "lead_created": {
    "record": "lead",
    "fields": [
@@ -121,6 +165,36 @@
   }
  },
  "steps": {
+  "chat_reply": {
+   "kind": "action",
+   "area": "chat",
+   "right": "prepare",
+   "money": false
+  },
+  "chat_give": {
+   "kind": "action",
+   "area": "chat",
+   "right": "prepare",
+   "money": false
+  },
+  "chat_priority": {
+   "kind": "action",
+   "area": "chat",
+   "right": "prepare",
+   "money": false
+  },
+  "chat_label": {
+   "kind": "action",
+   "area": "chat",
+   "right": "prepare",
+   "money": false
+  },
+  "chat_note": {
+   "kind": "action",
+   "area": "chat",
+   "right": "prepare",
+   "money": false
+  },
   "condition": {
    "kind": "logic",
    "area": null,
@@ -212,7 +286,8 @@
   "gt",
   "gte",
   "lt",
-  "lte"
+  "lte",
+  "has"
  ],
  "limits": {
   "max_depth": 3,
@@ -309,6 +384,18 @@
   "month_days_max": 28,
   "epoch": "2026-01-05",
   "rule": "A scheduled automation starts once for each due time (every day, a weekday from 1 Monday to 7 Sunday, or a day of the month from 1 to 28) at a minute of the day in the business's own time, counted from the engine's clock whose minute 0 is midnight at the start of the epoch day. Only times after publishing count; a time missed while paused or before publishing is skipped, never made up."
+ },
+ "chat": {
+  "wait_minutes": [
+   5,
+   15,
+   30,
+   60,
+   240
+  ],
+  "words_chars": 60,
+  "last_days": 90,
+  "rule": "Rules in LynkChat (owner 2026-12-29: every option the leader has, on screen): when a chat starts, a customer writes, a customer has waited for so many of the business's open minutes, or a chat is solved, and everything filled in is true, the chosen steps are done. A rule acts only on what happens after it is switched on; its own steps never start a rule. An answer by a rule is a saved reply without blanks, goes once to each chat, is marked as from the assistant, never counts as the team's answer and never goes while a person has the chat. A message's words are read for the test and kept in no run and no event."
  },
  "record_changes": {
   "changes": [

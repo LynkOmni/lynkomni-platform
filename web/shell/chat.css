@@ -211,3 +211,8 @@
 .cw-bt { display: inline-flex; align-items: center; gap: 10px; max-inline-size: 100%; min-block-size: 48px; padding: 0; padding-inline-end: 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
 .cw-bt > span:last-child { min-inline-size: 0; overflow-wrap: anywhere; text-align: start; }
 .cw-site:has(> .gc) { padding: 0; border: 0; background: none; }
+/* Rules in LynkChat (ts/src/cwrules.ts) */
+.cw-rules { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.cw-rules > li { min-inline-size: 0; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); overflow-wrap: anywhere; }
+.cw-rules > li p { margin: 0 0 6px; }
+.cw-rules ul { margin: 0 0 8px; padding-inline-start: 20px; }
