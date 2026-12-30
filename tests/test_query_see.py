@@ -116,6 +116,14 @@ class See(unittest.TestCase):
         self.assertEqual(a, {"sites": [{"site": S, "words": 3, "placed": 2, "place": 65, "visits": 35}, {"site": O, "words": 1, "placed": 1, "place": 70, "visits": 12}], "all": 4, "rows": [[S, "rye bread", 40, None, 30], [O, "rye bread", 70, None, 12], [S, "oat cake", 90, None, 5], [S, "plain bun", None, None, 0]], "twice": {"all": 1, "rows": [["rye bread", [[S, 40], [O, 70]]]]}})
         self.assertEqual(self.s.ad_value("m", S, today), {"visits": 35, "of": 42, "low": 650, "high": 1550, "words": 2, "rows": [["rye bread", 30, 600, 1500], ["oat cake", 5, 50, 50]]})
 
+    def test_a_word_removed_by_mistake_comes_back(self):
+        k, d = self.q.keep, self.q.db; self.go("follow", words=["rye bread", "oat cake"]); self.go("tag", word="rye bread", tag="By hand", on=True); self.go("tagrule", tag="Rye", rule={"has": ["rye"], "least": None, "first": None, "begins": ""}); self.go("aim", word="rye bread", page="/rye")
+        self.assertEqual(self.go("unfollow", word="rye bread"), "accepted"); self.assertEqual(k.let_go("m", S, T), [{"word": "rye bread", "day": "2026-12-25", "tags": ["By hand"], "aim": "/rye"}]); self.assertEqual(k.let_go("m", S, T + 31 * Q.DAY), [], "after 30 days")
+        self.assertEqual([self.go("refollow", word="rye bread", role="viewer"), self.go("refollow", word="bun"), self.go("refollow", word="rye bread"), self.go("refollow", word="rye bread")], ["not_allowed", "not_found", "accepted", "not_found"])
+        self.assertEqual(sorted(k.tags("m", S)["rye bread"]), ["By hand", "Rye"]); self.assertEqual(self.s.aims("m", S), {"rye bread": "/rye"}); self.assertEqual(k.let_go("m", S, T), [])
+        self.go("unfollow", word="oat cake"); self.go("follow", words=["oat cake"]); self.assertEqual(k.let_go("m", S, T), [], "followed again by hand")
+        self.go("unfollow", word="oat cake"); self.q.tidy_all(T + 31 * Q.DAY); self.assertEqual(d.execute("select count(*) from qy_letgo").fetchone()[0], 0)
+
     def test_own_groups_of_pages(self):
         """Cakes = /cakes and /easter; worked out by hand. A page counts once in a group and may stand in two."""
         db, day = self.q.db, lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - n * 86400))

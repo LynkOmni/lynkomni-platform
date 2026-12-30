@@ -33,6 +33,12 @@ class Ask(unittest.TestCase):
         self.go("question", question="Best bread?", fact=None); self.assertEqual(self.a.step("m", T), 0, "nothing is asked before the owner connects")
         self.on(); self.assertNotIn("secret", json.dumps(self.a.accounts("m", T))); self.a.end("m", "owner", "sample-a"); self.assertEqual(self.a.step("m", T), 0)
 
+    def test_single_pages_and_questions_with_the_own_name(self):
+        """By hand: 'Is Ama's Bread good?' holds the name and is answered with it; 'Who bakes rye?' does not and names nobody."""
+        self.go("name", name="Ama's Bread", mine=True); self.go("question", question="Who bakes rye?", fact=None); self.on(); self.s.say = {"Who bakes rye?": {"ok": True, "text": "Many.", "cited": ["https://city.example/rye?who=me#x", "https://city.example/rye", f"https://{S}/rye"]}, "Is Ama's Bread good?": {"ok": True, "text": "Ama's Bread is good.", "cited": ["https://city.example/rye"]}}
+        self.a.step("m", T); self.assertIsNone(self.a.result("m", S, T)["apart"], "one side alone says nothing"); self.go("question", question="Is Ama's Bread good?", fact=None); self.a.step("m", T); r = self.a.result("m", S, T)
+        self.assertEqual(r["pages"], [{"page": "city.example/rye", "n": 2, "questions": r["pages"][0]["questions"]}, {"page": f"{S}/rye", "n": 1, "questions": ["Who bakes rye?"]}]); self.assertEqual(sorted(r["pages"][0]["questions"]), ["Is Ama's Bread good?", "Who bakes rye?"]); self.assertNotIn("who=me", json.dumps(r)); self.assertEqual(r["apart"], [[1, 1], [1, 1]])
+
     def test_which_assistants_get_a_question(self):
         """By hand: A goes to both, B only to b; after a says nothing of it any more, both get B again."""
         for q in "AB": self.go("question", question=q, fact=None)

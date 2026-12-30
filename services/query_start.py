@@ -12,6 +12,7 @@ import urllib.parse
 import zlib
 
 from services import query as Q
+from services.query_ask import names_in
 from services.query_keep import LAND, Refused, _day, _today, _whole, fault, norm
 
 K = Q.REG["keywords"]
@@ -124,12 +125,13 @@ class QueryStart:
         """The same for the screens, kept small: for each list its whole size, and the days of the words that matter most (order puts the
         most used first; words with a label come before them, so a label is never worked out from a part of its words)."""
         tagged = {w for w, in s.db.execute("select distinct word from qy_tag where owner=? and site=?", (owner, site))}
+        named = [n["name"] for n in s.q.asks.names(owner, site)] + [x.removeprefix("www.").split(".")[0].replace("-", " ") for x in (site, *(r for r, in s.db.execute("select rival from qy_rival where owner=? and site=?", (owner, site))))]          # so are words with a name, for the searches of each name
         def one(tool, kind, table, land, value, where, args):
             whole = lambda: (*s.db.execute(f"select count(*), count(distinct word), min(day), max(day) from (select distinct word, day{land and ', country'} from {table} where {where})", args).fetchone(), [w for w, in s.db.execute(f"select distinct word from {table} where {where}", args)])
             n, m, a, b, have = s.q.keep.known(owner, site, "places", today, whole) if table == "qy_place" else whole()
             if not n: return None
             l, room = [], rows
-            for w in sorted(have, key=lambda w: (w not in tagged, order.get(w, len(order)), w))[:words]:
+            for w in sorted(have, key=lambda w: (w not in tagged and not (kind == "searches" and named and names_in(w, named)), order.get(w, len(order)), w))[:words]:
                 by = {}
                 for c, day, v in s.db.execute(f"select {land or 'null'}, day, {value} from {table} where {where} and word=? {'' if land else 'group by day'} order by 1, day", (*args, w)): by.setdefault(c or "", []).append((dt.date.fromisoformat(day).toordinal(), v))
                 size = sum(map(len, by.values()))

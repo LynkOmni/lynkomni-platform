@@ -3834,6 +3834,7 @@
  "looser": {"least": 1000, "pct": 10, "most": 1000000, "shown": 10, "rule": "Own styles and scripts are read once after a check when their size changed, to count blanks at the beginning and end of lines, empty lines and notes. Only the number is kept. A usual saving, before packing."},
  "watches": {"most": 10, "figures": ["health", "visits", "faults", "sites"], "ways": ["below", "above"], "highest": 1000000000, "rule": "Figures a business wants to be told about: looked at once a day and when the limit is set. Told once when the limit is passed, and again only after the figure was back in between. A figure that is not known passes nothing."},
  "across": {"rows": 200, "twice": 20, "value_rows": 10, "own_near_x10": [10, 20], "own_least": 2, "places": 10, "rule": "The followed words of all own websites in one list, with the totals of each and the words for which two own websites are shown. What visits from search would cost as ads counts only words whose price of a click the business's own file holds, from the lowest to the highest price, and says how many visits that is. What words would bring at a chosen place comes from how the own words near it are really clicked (within one place on the first three places, within two below), two of them at least."},
+ "months_together": {"spans": [24, 12, 6], "rivals": 3, "pages": 50, "rule": "Months are added up over the words that have a number for every month of the stretch, so a word that joins later never looks like growth. The longest stretch is taken for which at least half of the words count. A word with the own name counts for the business alone."},
  "label_rules": {"most": 20, "firsts": [3, 10, 20, 50], "words_most": 20, "letters": 60, "carry_most": 5000, "rule": "A label with a rule is given to every followed word for which all chosen conditions hold: words it holds, a lowest number of searches, a place it reaches, how the address of the page search shows begins. Looked at once a day and when the rule is saved; such a label is never given by hand. Labels, rules and own groups can be taken over from another own website; what is there already stays."},
  "daily": {
   "pages": 20,
@@ -3895,6 +3896,8 @@
  "cover": {"words": 30, "pages": 3, "on": 2, "month_days": 28, "rule": "A part is a heading that at least two of the pages a person listed for the word have, in the language of the own page. The own page has it when at least six tenths of its words stand in the page's title, headings or text. Which page belongs to the word: the one search showed most in the last 28 days, else the page planned for it. A page whose kept text was cut says nothing. Never a score, and never advice to repeat a word."},
  "keeping": {
   "gone_page_days": 180,
+  "word_back_days": 30,
+  "words_back_most": 100,
   "changes_a_device": 10000,
   "rule": "Figures, notes of who changed what, changes on own pages, drafts already decided, texts, answers and finished checks are kept for counter.keep_months and then deleted, once a day for everybody. A page that is gone stays gone_page_days, so that its visitors can be sent on. What a person set up is never deleted by time."
  },

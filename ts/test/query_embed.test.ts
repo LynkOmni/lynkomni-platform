@@ -1,4 +1,5 @@
 /** What a customer's website sends, and the search box's answers. */
+import { qyMonthSum, qyNameMonths } from "../src/queryhist.js";
 import { qyAtPlace } from "../src/queryidea.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -49,4 +50,11 @@ test("which assistants get a question, and what words would bring at a place", (
   q.addQuestions("Ama", S, [one], null); assert.deepEqual(q.questions(S).find((x) => x.question === one)!.who, ["sample-b"], "typed again it keeps its assistants"); assert.equal(q.askWho("Ama", S, one, "sample-a", two).ok, true); assert.equal("who" in q.questions(S).find((x) => x.question === one)!, false);
   // by hand: 1,000 to 2,000 searches; own words on places 2 and 3 are clicked 4 and 6 times out of 100
   const own = [{ place_x10: 20, click_bp: 400 }, { place_x10: 30, click_bp: 600 }, { place_x10: 90, click_bp: 50 }]; assert.deepEqual(qyAtPlace([{ low: 1_000, high: 2_000 }], own, 3), { low: 40, high: 120 }); assert.equal(qyAtPlace([{ low: 1_000, high: 2_000 }], own, 8), null); assert.deepEqual(qyAtPlace([{ low: 1_000, high: 2_000 }], own, 4), { low: 40, high: 120 }, "two places wide from the fourth on"); assert.equal(qyAtPlace([], own, 3), null);
+});
+test("searches of all words together, searches for names, and a word brought back", () => {
+  // by hand: 24 months, rye 10 a month and then 20, oat 5 a month, bun only in the last month: it is left out, so nothing grows that did not
+  const day = (i: number): string => new Date(Date.UTC(2025, i, 28)).toISOString().slice(0, 10), rows = Array.from({ length: 24 }, (_, i) => [{ word: "rye", country: "", day: day(i), value: i < 12 ? 10 : 20 }, { word: "good oven", country: "", day: day(i), value: i < 12 ? 30 : 20 }, { word: "oat", country: "", day: day(i), value: 5 }]).flat(); rows.push({ word: "bun", country: "", day: day(23), value: 900 });
+  const h = [{ tool: "A", kind: "searches" as const, rows }, { tool: "B", kind: "place" as const, rows }], r = qyMonthSum(h, (x) => x !== "good oven")!; assert.deepEqual([r.tool, r.words, r.of, r.months.length, r.months[0], r.months[23]], ["A", 2, 3, 24, { month: "2025-01", n: 15 }, { month: "2026-12", n: 25 }]); assert.equal(qyMonthSum(h, () => false), null); assert.equal(qyMonthSum([{ tool: "A", kind: "searches", rows: rows.slice(0, 9) }], () => true), null, "three months say nothing");
+  const n = qyNameMonths(h, (x) => (x === "rye" ? "us" : x === "good oven" ? "them" : null))!; assert.deepEqual(n.names.map((x) => [x.name, x.n[0], x.n[23]]), [["us", 10, 20], ["them", 30, 20]]);
+  const w = qsWorld(1798156800), q = w.live, S = w.site; assert.equal(q.unfollow("Ama", S, "rye bread").ok, true); assert.deepEqual(q.gone(S).map((x) => [x.word, x.tags]), [["rye bread", ["Loaves"]], ["tea bread", ["Loaves"]]]); assert.ok(!q.followed(S).includes("rye bread")); assert.equal(q.refollow("Ama", S, "rye bread").ok, true); assert.deepEqual(q.tags(S, "rye bread"), ["Loaves"]); assert.equal(q.gone(S).length, 1); assert.deepEqual(q.refollow("Ama", S, "rye bread"), { ok: false, why: "not_found" });
 });
