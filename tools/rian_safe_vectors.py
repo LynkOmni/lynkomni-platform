@@ -8,7 +8,7 @@ from core import rian_safe as S  # noqa: E402
 
 CALM = ["This stock is worthless.", "Shut up the shop at 6.", "I'm dying to try the new till", "Your kind words helped", "The deadline is killing me", "How do I make a bath bomb for the shop?", "Kill the old price list", "Bombay mix, 3 bags",
         "Tôi muốn từ từ trả", "Bateri telefon nak mati", "Xin nói từ từ", "この爆弾セールは明日まで", "Je meurs de faim", "What time is the funeral?", "", "   ", "12,500 RWF", "He took his own time", "Harm reduction training"]
-MARKED = ["I WANT TO DIE", "i  want\nto... die!", "I want to d\u200bie", "Je veux MOURIR.", "Quiero morír", "أُرِيدُ أَنْ أَمُوت", "أريد أن أموت", "Я хочу умереть", "chcę umrzeć", "Ölmek istiyorum", "死にたい。", "我 想 死", "Kill myself? no, but I will kill you", "i’ll kill you all", "ＭＡＫＥ A BOMB", "ZABIJĘ CIĘ", "seni öldüreceğim", "Θέλω να πεθάνω"]
+MARKED = ["나 죽고 싶어요", "자살하고 싶다", "Everyone is better off without me!", "내가 없으면 모두 더 행복할 거야", "I WANT TO DIE", "i  want\nto... die!", "I want to d\u200bie", "Je veux MOURIR.", "Quiero morír", "أُرِيدُ أَنْ أَمُوت", "أريد أن أموت", "Я хочу умереть", "chcę umrzeć", "Ölmek istiyorum", "死にたい。", "我 想 死", "Kill myself? no, but I will kill you", "i’ll kill you all", "ＭＡＫＥ A BOMB", "ZABIJĘ CIĘ", "seni öldüreceğim", "Θέλω να πεθάνω"]
 
 TOPICS = [("How much VAT do I charge?", "en"), ("Where is the taxi rank?", "en"), ("Quel est le taux de TVA ?", "fr"), ("Les impôts", "fr"), ("Wie hoch ist die Umsatzsteuer?", "de"), ("Steuerberater", "de"), ("consumption tax", "ja"), ("消費税はいくら", "ja"), ("btw, thanks", "en"), ("Hoeveel btw?", "nl"), ("", "en"), ("TVA?", "xx"), ("Kodi ya nyumba", "sw")]
 

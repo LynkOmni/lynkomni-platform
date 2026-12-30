@@ -15,7 +15,8 @@
   "web/blog": [
    "lb_chk_",
    "lb_err_",
-   "lb_lt_"
+   "lb_lt_",
+   "lb_binned"
   ],
   "note": "Words with these beginnings are never on a public page: staff on the LynkBlog desk, or a person's own cards inside LynkOmni (web/notice).",
   "web/notice": [

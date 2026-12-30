@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "4e6dd05fc00072725d985d3ce7856c2e430143df1bc73ae63b251299b092aa2a",
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -14357,6 +14357,7 @@
   "whm_holds": "Contiene",
   "whm_rule": "Ogni segno è un magazzino o un negozio. Una linea tratteggiata è merce spedita e non ancora ricevuta del tutto.",
   "whm_title": "I magazzini sulla mappa",
-  "whm_way": "In arrivo: {in}. In partenza: {out}."
+  "whm_way": "In arrivo: {in}. In partenza: {out}.",
+  "rd_near": "Forse qui:"
  }
 }

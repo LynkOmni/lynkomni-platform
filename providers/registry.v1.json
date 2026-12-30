@@ -5196,6 +5196,21 @@
     }
    ],
    "done_when": "Each part has its real adapter beside the sandbox one, tried on real files and real accounts. No part ever needs a paid data supplier; the customer's own AI account is billed by its provider to the customer."
+  },
+  {
+   "id": "rian_own_computer_installer",
+   "name": "Installer of LynkRian for a business's own computer (Windows, macOS, Linux)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "It is signed and packed with the desktop apps (section 14). Until then services/rian_shop.py runs from the code, and its two secret keys lie in a file only its own user may read.",
+   "placeholders": [
+    {
+     "file": "services/rian_shop.py",
+     "token": "class FileKeys"
+    }
+   ],
+   "done_when": "The installer brings llama.cpp with its licence, keeps the keys in the computer's own key store and encrypts shop.db (core/devicedb.py), and one real computer of each kind has passed the trial.",
+   "blocks_note": "LynkRian on a business's own computer only"
   }
  ],
  "user_actions": [

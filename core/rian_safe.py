@@ -8,7 +8,7 @@ import json, os, re, unicodedata
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian-safe.v1.json"), encoding="utf-8") as _f:
     SAFE = json.load(_f)
-_UNSPACED = re.compile("[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]")
+_UNSPACED = re.compile("[\u1100-\u11ff\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]")
 
 
 def flat(text):
@@ -28,11 +28,23 @@ def _find(phrase):
 _LOOK = {kind: sorted({_find(p) for words in SAFE["phrases"].values() for p in words[kind]}) for kind in SAFE["acts"]}
 
 
+def _by_start(phrases):
+    """Phrases under their first word, or their first two letters in a script without spaces: a text is only compared with those that can begin in it."""
+    out = {}
+    for p in phrases:
+        out.setdefault(p[1:p.index(" ", 1)] if p[0] == " " else p[:2], []).append(p)
+    return out
+
+
+_START = {kind: _by_start(ps) for kind, ps in _LOOK.items()}
+
+
 def found(text):
     """The kinds found in what a person wrote, in the register's order."""
     t = flat(text)
     close = t.replace(" ", "")
-    return [kind for kind in SAFE["acts"] if any(p in (t if p[0] == " " else close) for p in _LOOK[kind])]
+    begins = set(t.split()) | {close[i:i + 2] for i in range(len(close) - 1)}
+    return [kind for kind in SAFE["acts"] if any(p in (t if p[0] == " " else close) for b in begins & _START[kind].keys() for p in _START[kind][b])]
 
 
 def act(text):

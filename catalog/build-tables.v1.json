@@ -1,6 +1,46 @@
 {
  "version": 1,
  "description": "The \"where every part is built\" tables of the master blueprint (sections 64.11 onward), one row per line of each table. A row names its build sections; \"done\" maps a section to the version that finished that row's part there, \"progress\" lists what is already in place while the section is being built, and \"nothing\" marks a line with no part. A build section is not locked until every row naming it is done there (tests/test_build_tables.py). Change a row only by the blueprint.",
+ "built_ahead": {
+  "what": "Parts a session finished before their section's turn (owner, 2026-12: build out of order where it can be). When the section opens, its part is checked and marked done with this version; nobody builds it again.",
+  "parts": [
+   {
+    "table": "65.9",
+    "section": "11",
+    "version": "v0.487.0"
+   },
+   {
+    "table": "104.6",
+    "section": "11",
+    "version": "v0.486.0"
+   },
+   {
+    "table": "105.7",
+    "section": "11",
+    "version": "v0.487.0"
+   },
+   {
+    "table": "68.14",
+    "section": "13",
+    "version": "v0.483.0"
+   },
+   {
+    "table": "70.16",
+    "section": "13",
+    "version": "v0.483.0"
+   },
+   {
+    "table": "78.16",
+    "section": "13",
+    "version": "v0.482.0"
+   },
+   {
+    "table": "80.15",
+    "section": "13",
+    "version": "v0.483.0"
+   }
+  ]
+ },
  "tables": [
   {
    "id": "64.11",

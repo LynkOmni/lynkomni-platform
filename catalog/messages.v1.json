@@ -5882,6 +5882,27 @@
    "actions": [],
    "build_section": "9C",
    "note": "the health service (MED), by the way the person chose; never an illness, a medicine, a result or the name of a place"
+  },
+  {
+   "id": "print_report_ready",
+   "area": "office",
+   "trigger": "PrintReportScheduled",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "open_printing"
+   ],
+   "build_section": 5,
+   "note": "LynkDriver: a plan the owner or a manager set sends each person who may see the figures a link to the week's or the month's printing report, never the figures; nothing is sent for a time without printing"
   }
  ],
  "system": {

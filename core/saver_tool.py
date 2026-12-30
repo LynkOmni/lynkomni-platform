@@ -88,6 +88,13 @@ def price_with(rule, lines, tier, coin=1):
     return p, out
 
 
+def turn(trial, day):
+    """Whose day it is while two discounts are compared: "a", "b", or "" when nothing is compared (ts/src/savertool.ts stTurn)."""
+    if not trial or day < trial["from"]: return ""
+    n = (date.fromisoformat(day) - date.fromisoformat(trial["from"])).days
+    return "" if n >= trial["days"] else "b" if n % 2 else "a"
+
+
 def quote(rules, lines, *, day, tier, country, branch="", practice=False, first="", ceiling=None, coin=1, given=lambda rule, day: (0, 0)):
     """The basket's price under the best rule that may be used, never two together, and why the others were not used. rules carry `on`.
     `given` tells what a rule gave away that day and that month."""
