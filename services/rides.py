@@ -14,7 +14,7 @@ from core.cabs import KINDS, R, RULES, SMALL, XF, Cabs, whole
 from core.secrethash import lookup_digest
 from services.bookings import CASH, _ts
 from services.improvements import Table
-from services.live_desk import KEPT, LiveDesk, People
+from services.live_desk import CART, KEPT, LiveDesk, People
 
 PAY_S, LIVE_RIDE, LIVE_TRIP = 600, ("asked", "accepted", "on_way"), ("planned", "waiting", "on_way")
 SENDS = {"end", "drop", "cancel", "looked", "back_on", "face", "move", "add_driver", "set_way"}                 # after these somebody may be free for whoever waits
@@ -28,7 +28,7 @@ class Rides(LiveDesk):
 
     def __init__(s, platform):
         super().__init__(platform); act = lambda op: lambda e, by, a: getattr(e, op)(*a, by); role = lambda what, f: lambda e, by, a: f(e, by, a) if e.may(by, what) else no("not_allowed")
-        s.ops |= {"look": s._look, "offers": s._offers, "x_offer": s._x_offer, "mine": s._mine, "ask": s._ask_ride, "x_book": s._x_book, "shuttle": s._shuttle, "pay": s._pay, "cancel": s._cancel, "change": s._change, "agree": s._agree, "quiet": s._quiet, "flight": s._flight, "desk": s._desk, "lose": s._lose, "bring": s._bring, "say": s._say, "follow": s._follow, "unfollow": s._unfollow, "register": s._register}; platform.vehicle_checks.heard.append(s._registered); s.links = Table(platform.c.store.db, "cb_follow")
+        s.ops |= {"look": s._look, "offers": s._offers, "x_offer": s._x_offer, "mine": s._mine, "ask": s._ask_ride, "x_book": s._x_book, "shuttle": s._shuttle, "pay": s._pay, "cancel": s._cancel, "change": s._change, "agree": s._agree, "quiet": s._quiet, "flight": s._flight, "desk": s._desk, "lose": s._lose, "bring": s._bring, "say": s._say, "follow": s._follow, "unfollow": s._unfollow, "rate": s._rate, "thanks": s._thanks, "split": s._split, "register": s._register}; platform.vehicle_checks.heard.append(s._registered); s.links = Table(platform.c.store.db, "cb_follow")
         own = lambda e, i: s.rec(e, i).get("customer") or s.rec(e, i).get("guest")
         s.does = {**{op: act(op) for op in ("set_way", "set_rules", "back_on", "move", "x_go")}, "add_driver": s._a_driver, "add_xcar": lambda e, by, a: e.add_xcar({**{k: a[0][k] for k in ("id", "seats", "bags", "at", "has", "own") if k in a[0]}, "driver": s._keep(e.people.m, a[0]["driver"])}, by) if e.may(by, "set_up") else no("not_allowed"), "looked": lambda e, by, a: e.looked(a[0], by, a[1] is True), "face": role("desk", lambda e, by, a: e.face(a[0], a[1] is True, s.zone(e.people.m))),
                   "ask": s._a_ask, "match": role("desk", lambda e, by, a: {"ok": True, "sent": e.match()}), **{op: role("see", lambda e, by, a, op=op: getattr(e, op)(*a)) for op in ("drop", "at_door", "start", "end")}, "cash": role("see", s._a_cash), "cancel": role("desk", lambda e, by, a: s._off(e, a[0], own(e, a[0]), "business")),
@@ -49,12 +49,17 @@ class Rides(LiveDesk):
     def acct(r): return r.setdefault("acct", {"paid": [], "back": [], "owed_back": 0, "fee": 0, "way": "online"})
     def _in(s, r): return sum(p["amount"] for p in s.acct(r)["paid"])
     def _total(s, r): return r["price"]["total"] - r["credit"] + r.get("extra", 0) - r.get("less", 0) if "ask" in r else r["price"]
-    def due(s, r): return s._total(r) - s._in(r) + sum(b["amount"] for b in s.acct(r)["back"])
+    @staticmethod
+    def _parts_in(r):
+        """What the others paid of a shared fare: it goes back to the rider, who had paid it all."""
+        x = r.get("split"); return x["each"] * len(x["in"]) if x else 0
+    def due(s, r): p = s._parts_in(r); return s._total(r) - (s._in(r) - p) + max(0, sum(b["amount"] for b in s.acct(r)["back"]) - p)
+    def _owed(s, r, over): p = s._parts_in(r); own = s._in(r) - p; return max(0, p + max(0, own - (s.acct(r)["fee"] if over else s._total(r) if r["state"] == "done" else max(s._total(r), own))) - sum(b["amount"] for b in s.acct(r)["back"]))
 
     def tell(s, m, e, r, told):
         """What the log hears of a ride or a transfer: booked, paid, begun, cancelled, given back. Each once."""
         ride, a, cur = "ask" in r, s.acct(r), e.s["rules"]["currency"]; ev = lambda t, **x: s.p.cloud.event(m, t, {"booking_id": told["id"], **x}, now=s.t); r2 = {**a, "quote": {"currency": cur}}; who = r["customer"] if ride else r["guest"]
-        stands = r["driver"] is not None if ride else r["paid"] and r["state"] != "off"; over = r["state"] == ("cancelled" if ride else "off"); a["owed_back"] = max(0, s._in(r) - (a["fee"] if over else s._total(r) if r["state"] == "done" else max(s._total(r), s._in(r))) - sum(b["amount"] for b in a["back"]))
+        stands = r["driver"] is not None if ride else r["paid"] and r["state"] != "off"; over = r["state"] == ("cancelled" if ride else "off"); a["owed_back"] = s._owed(r, over)
         if stands and not told["state"]:
             told["state"] = "confirmed"; begins, w = (r["arrives"], r["price"]["s"]) if ride else (r["at"], (e.way(r["from"], r["to"]) or {"s": 60})["s"])
             ev("BookingConfirmed", kind="transfer", place_id=e.s["public"], starts_at=_ts(begins), minutes=max(1, w // 60), guests=(r["ask"].get("people") or 1) if ride else r["people"], source=r.get("source") if r.get("source") in ("lynkbooking", "own_link", "front_desk") else "front_desk", total=r["price"]["total"] if ride else r["price"], currency=cur)
@@ -95,7 +100,7 @@ class Rides(LiveDesk):
         r = s.rec(e, i); a = s.acct(r)
         if any(b["ref"] == ref for b in a["back"]): return {"ok": True}
         if not whole(amount, 1) or amount > a["owed_back"]: return no("not_whole")
-        a["back"].append({"amount": amount, "ref": ref}); e._t("rides" if "ask" in r else "trips", i); return {"ok": True}
+        apart = min(amount, max(0, s._parts_in(r) - sum(b.get("apart", 0) for b in a["back"]))); a["back"].append({"amount": amount, "ref": ref, **({"apart": apart} if apart else {})}); e._t("rides" if "ask" in r else "trips", i); return {"ok": True}
     def _off(s, e, i, who, by):
         r = s.rec(e, i); x = e.cancel(i, who) if "ask" in r else e.x_cancel(i, who)
         if x["ok"]: s.acct(r)["fee"] = x["fee"] = 0 if by == "business" else min(x["fee"], s._in(r)); r["off_by"] = by
@@ -118,9 +123,12 @@ class Rides(LiveDesk):
         n, needs = a.get("people") or 1, [str(x)[:20] for x in a.get("needs") or []][:4]
         if not whole(n, 1) or n > 30: raise ValueError("people")
         return {"from": str(a["from"]), "to": str(a["to"]), "people": n, "area": str(a["from"]), **({"shared": True} if a.get("shared") is True else {}), **({"needs": needs} if needs else {})}
+    def _again(s, e, who, a):
+        """The driver of an earlier ride whom this rider gave good stars; anybody else's name is not taken."""
+        r = s.pub.get(str(a.get("again") or "")); d = r and r["m"] == e.people.m and (x := e.ride(r["id"])) and x["customer"] == who and x["driver"]; return {"again": d} if d and d in e.liked(who) else {}
     def _offers(s, e, m, who, a):
         """For each kind: the price, and in how many minutes somebody is really there."""
-        e.sweep(); w = s._want(a); out = []
+        e.sweep(); w = {**s._want(a), **s._again(e, who, a)}; out = []
         for k in R["kinds"]:
             if not any(d["kind"] == k for d in e.s["drivers"].values()): continue
             o = e.offer({**w, "kind": k}); out.append({"kind": k, "why": None, "price": o["price"], "wait_min": o["wait_min"]} if o["ok"] else {"kind": k, "why": o["why"]})
@@ -131,10 +139,10 @@ class Rides(LiveDesk):
         return x
     def _x_offer(s, e, m, who, a): r = e.x_offer(s._x_want(a)); return {**r, "step": e.s["rules"]["xfer"]["step"]} if r["ok"] else r
     def _mine(s, e, m, who, a):
-        e.sweep(); return {"ok": True, "credit": e.s["credits"].get(who, 0), "rides": [s._card(e, r) for r in e.s["rides"].values() if r["customer"] == who and r["asked"] > s.t - KEPT and not (r["state"] == "cancelled" and not s._in(r) and not r["driver"])], "trips": [s._x_card(e, t) for t in e.s["trips"].values() if t["guest"] == who and t["at"] > s.t - KEPT and not (t["state"] == "off" and not s._in(t))]}
-    def _money(s, r): a = s.acct(r); return {"id": r["told"]["id"], "way": a["way"], "paid": s._in(r) - sum(b["amount"] for b in a["back"]), "fee": a["fee"], "owed": a["owed_back"], "due": max(0, s.due(r))}
+        e.sweep(); of = {r["driver"]: r["told"]["id"] for r in e.s["rides"].values() if r["customer"] == who and r.get("stars") and r["driver"]}; return {"ok": True, "credit": e.s["credits"].get(who, 0), "liked": [{"ride": of[d], "name": s.p.vault.get(e.s["drivers"][d]["name"]) or ""} for d in e.liked(who)][:5], "rides": [s._card(e, r) for r in e.s["rides"].values() if r["customer"] == who and r["asked"] > s.t - KEPT and not (r["state"] == "cancelled" and not s._in(r) and not r["driver"])], "trips": [s._x_card(e, t) for t in e.s["trips"].values() if t["guest"] == who and t["at"] > s.t - KEPT and not (t["state"] == "off" and not s._in(t))]}
+    def _money(s, r): a = s.acct(r); return {"id": r["told"]["id"], "way": a["way"], "paid": s._in(r) - s._parts_in(r) - sum(b["amount"] - b.get("apart", 0) for b in a["back"]), "fee": a["fee"], "owed": a["owed_back"], "due": max(0, s.due(r))}
     def _card(s, e, r):
-        d = e.s["drivers"].get(r["driver"] or ""); return {**{k: r[k] for k in ("ask", "price", "asked", "arrives", "state", "started", "ended", "next", "credit", "hold")}, **{k: r[k] for k in ("lost", "extra", "less", "said", "there") if k in r}, "followed": sum(1 for _, x in s.links.items() if x["pub"] == r["told"]["id"]), "steps": [{"t": x["t"], "what": x["what"]} for x in r["steps"]], "driver": d and {"name": s.p.vault.get(d["name"]) or "", "plate": d["plate"]}, "fee_now": e.cancel_fee(r["id"]), **s._money(r)}
+        d = e.s["drivers"].get(r["driver"] or ""); return {"ask": {k: v for k, v in r["ask"].items() if k != "again"}, **{k: r[k] for k in ("price", "asked", "arrives", "state", "started", "ended", "next", "credit", "hold")}, **{k: r[k] for k in ("lost", "extra", "less", "said", "there", "stars", "thanks", "split") if k in r}, "followed": sum(1 for _, x in s.links.items() if x["pub"] == r["told"]["id"]), "steps": [{"t": x["t"], "what": x["what"]} for x in r["steps"]], "driver": d and {"name": s.p.vault.get(d["name"]) or "", "plate": d["plate"]}, "fee_now": e.cancel_fee(r["id"]), **s._money(r)}
     def _x_card(s, e, t):
         c = e.s["xcars"].get(t["car"] or ""); return {**{k: t[k] for k in ("people", "bags", "needs", "from", "to", "flight", "at", "price", "code", "state", "free_min", "step_price", "asks", "until", "run") if k in t}, "booked": t["paid"], "no": t["id"][1:], "car": c and {"id": c["id"], "driver": s.p.vault.get(c["driver"]) or "", "seats": c["seats"], "bags": c["bags"]}, "fee_now": e.x_fee(t["id"]), **s._money(t)}
 
@@ -144,7 +152,7 @@ class Rides(LiveDesk):
         k = str(a.get("kind") or "taxi"); cash = a.get("way") == "cash"
         if k not in R["kinds"]: return no("none")
         if sum(1 for r in e.s["rides"].values() if r["customer"] == who and r["state"] in LIVE_RIDE) >= 5: return no("too_many")
-        r = e.ask({**s._want(a), "kind": k}, {"customer": who, "key": f"{who}|{str(a['key'])[:60]}", "source": a["source"] if a.get("source") in ("lynkbooking", "own_link") else "lynkbooking", **({} if cash else {"pay_by": s.t + PAY_S})})
+        r = e.ask({**s._want(a), **s._again(e, who, a), "kind": k}, {"customer": who, "key": f"{who}|{str(a['key'])[:60]}", "source": a["source"] if a.get("source") in ("lynkbooking", "own_link") else "lynkbooking", **({} if cash else {"pay_by": s.t + PAY_S})})
         if not r["ok"]: return r
         x = e.ride(r["id"])
         if "acct" not in x:
@@ -193,6 +201,29 @@ class Rides(LiveDesk):
     def _lose(s, e, m, who, a): return e.lose(s._own(e, m, who, a)["id"], str(a["what"]), who)
     def _bring(s, e, m, who, a): r = s._own(e, m, who, a); x = e.bring(r["id"], who); return {**x, "amount": max(0, s.due(r))} if x["ok"] else x
     def _say(s, e, m, who, a): return e.say(s._own(e, m, who, a)["id"], str(a["what"]), who)
+    def _rate(s, e, m, who, a): r = s._own(e, m, who, a); return e.rate(r["id"], who, a["stars"]) if "ask" in r else no("state")
+    def _thanks(s, e, m, who, a):
+        """Something extra for the driver, paid on LynkCart's own page; nothing is chosen beforehand and cash needs no page."""
+        r = s._own(e, m, who, a)
+        if "ask" not in r or s.acct(r)["way"] != "online" or s.due(r) > 0: return no("state")
+        x = e.thanks(r["id"], who, a["amount"]); return {**x, "amount": max(0, s.due(r))} if x["ok"] else x
+    def _split(s, e, m, who, a):
+        """Each of the others gets a page of their own at LynkCart for an equal part; whoever pays, it goes back to the rider, who paid the whole fare."""
+        r, L = s._own(e, m, who, a), s.p.booking_links; pub = r["told"]["id"]
+        if "ask" not in r or s.acct(r)["way"] != "online" or s.due(r) > 0: return no("state")
+        x = e.split(r["id"], who, a["n"])
+        if not x["ok"]: return x
+        try: codes = [L.make(m, f"fare:{pub}:{j}", x["each"], s.t + 14 * DAY, who, now=s.t)["code"] for j in range(2, a["n"] + 1)]
+        except (ValueError, KeyError): r.pop("split"); e._t("rides", r["id"]); return no("cannot_pay")
+        return {"ok": True, "each": x["each"], "codes": codes}
+    def fare_in(s, m, i):
+        """One of the others has paid, on the provider's own answer (services/booking_links.py)."""
+        pub, _, j = i.rpartition(":"); y = s.p.booking_links.t.get(f"{m}|fare:{i}"); ref = CART + y["link"]
+        def f(e, k):
+            r = s.rec(e, k)
+            if any(p["ref"] == ref for p in s.acct(r)["paid"]) or not e.split_in(k, int(j))["ok"]: return no("state")
+            s.acct(r)["paid"].append({"amount": y["amount"], "ref": ref}); s.p.booking_office.pass_money(m, sold=y["amount"]); e._t("rides", k); return {"ok": True}
+        return s._cloud(pub, s.t or None, f)
     def _follow(s, e, m, who, a):
         """A link for the family. Its code travels after the # of the address, is kept only as a digest and ends with the ride."""
         r = s._own(e, m, who, a); pub = r["told"]["id"]

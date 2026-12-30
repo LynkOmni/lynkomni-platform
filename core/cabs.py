@@ -133,14 +133,16 @@ class Cabs:
     # ---- who comes, and when
     def _fits(s, d, a): n, k = a.get("people") or 1, R["kinds"][d["kind"]]; return d["kind"] == (a.get("kind") or "taxi") and n <= min(d["seats"], k["seats_most"]) and (not k["helmet"] or d["helmets"] >= n) and all(x in d["needs"] for x in a.get("needs") or [])
     def best(s, a, but=()):
-        """The first who can really be there: when they are free, and the way from there."""
-        out = None
+        """The first who can really be there: when they are free, and the way from there. A driver the rider asked for comes instead if they are there at most a little later."""
+        out = want = None
         for d in s.s["drivers"].values():
             if d["id"] in but or not s._fits(d, a) or not s.can(d["id"])["ok"]: continue
             w = s.way(d["at"], a["from"])
             if not w: continue
             at = max(s.now(), d["free_at"]) + w["s"]
             if out is None or (at, d["idle_since"]) < out[:2]: out = (at, d["idle_since"], d["id"])
+            if d["id"] == a.get("again"): want = (at, d["idle_since"], d["id"])
+        if want and want[0] <= out[0] + R["again"]["wait_s"]: out = want
         return out and {"driver": out[2], "arrives": out[0]}
     def offer(s, a, surge_bp=0):
         if (a.get("people") or 1) > R["kinds"][a.get("kind") or "taxi"]["seats_most"]: return no("too_many")
@@ -273,6 +275,36 @@ class Cabs:
         s._step(r, "cash", r["driver"]); return {"ok": True, "kept": kept}
     # ---- after the ride: something left in the car, and something that was not right
     def _over(s, i, who): r = s.ride(i); return r if r and who == r["customer"] and r["state"] == "done" and s.now() - r["ended"] <= AFTER["days"] * 86400 else None
+    def rate(s, i, who, stars):
+        """Stars for the driver, once."""
+        r = s._over(i, who)
+        if not r or r.get("stars"): return no("state")
+        if not whole(stars, 1) or stars > 5: return no("not_whole")
+        r["stars"] = stars; r["steps"].append({"t": s.now(), "what": "rated", "by": who}); s._t("rides", i); return {"ok": True}
+    def thanks(s, i, who, amount):
+        """Something extra for the driver, only if the rider wants to, once; it counts once it is paid."""
+        r = s._over(i, who)
+        if not r or r.get("thanks"): return no("state")
+        if not whole(amount, 1): return no("not_whole")
+        r["thanks"] = amount; r["extra"] = r.get("extra", 0) + amount; s._t("rides", i); return {"ok": True}
+    def liked(s, who):
+        """Drivers this rider gave good stars, the newest first: only those can be asked for again."""
+        out = []
+        for r in sorted((r for r in s.s["rides"].values() if r["ended"]), key=lambda r: (r["ended"], len(r["id"]), r["id"]), reverse=True):
+            if r["customer"] == who and r["driver"] and r.get("stars", 0) >= R["again"]["stars"] and r["driver"] not in out and r["driver"] in s.s["drivers"]: out.append(r["driver"])
+        return out
+    def split(s, i, who, n):
+        """The fare in equal parts: the rider paid it all, each of the others pays a part later, and that goes back to the rider."""
+        r = s.ride(i)
+        if not r or who != r["customer"] or r["state"] not in ("accepted", "on_way", "done") or r.get("split") or (r["state"] == "done" and not s._over(i, who)): return no("state")
+        each = (r["price"]["total"] - r["credit"]) // n if whole(n, 2) and n <= R["split"]["people_most"] else 0
+        if each < 1: return no("not_whole")
+        r["split"] = {"n": n, "each": each, "in": []}; s._t("rides", i); return {"ok": True, "each": each}
+    def split_in(s, i, j):
+        """The part of one of the others has come, on the provider's own answer."""
+        x = (s.ride(i) or {}).get("split")
+        if not x or not whole(j, 2) or j > x["n"] or j in x["in"]: return no("state")
+        x["in"].append(j); s._t("rides", i); return {"ok": True}
     def lose(s, i, what, who):
         """Something stayed in the car. Bringing it back costs the way back at this ride's own prices; medicine costs nothing."""
         r = s._over(i, who)

@@ -8,18 +8,20 @@ converted, and a search of a day that is over is forgotten.
 Every answer is {"ok": True, ...} or {"ok": False, "why": a short reason}."""
 import json
 import re
+import secrets
 
 from core.bookings import date_of, no
+from services.improvements import Table
 from services.booking_automations import FIND
 
-LIST_MOST, VIEW_MOST = 40, 2000
+LIST_MOST, VIEW_MOST, PLACES_MOST = 40, 2000, 10
 
 
 class BookingPerson:
     def __init__(s, platform):
         s.p, a = platform, platform.booking_auto; one = s.one = a.quote
         a.quote = lambda listing, ask: s.lowest(ask) if listing == "search" else one(listing, ask)
-        s.ops = {"saved": s._saved, "save": s._save, "follow": s._follow, "unfollow": s._unfollow, "follows": s._follows}
+        s.ops = {"saved": s._saved, "save": s._save, "follow": s._follow, "unfollow": s._unfollow, "follows": s._follows, "places": s._places, "place_save": s._place_save, "place_drop": s._place_drop}; s.spots = Table(platform.c.store.db, "bp_places")
 
     def call(s, person, op, a, t):
         """None: not one of these. person: from the signed-in session, never from the page."""
@@ -29,6 +31,26 @@ class BookingPerson:
         except (KeyError, TypeError, ValueError, AttributeError, IndexError): return no("none")
     def _saved(s, who, a, t): return {"ok": True, "saved": s.p.bookings.orders.saved(who)}
     def _save(s, who, a, t): return s.p.bookings.orders.save(who, a.get("kind"), a.get("id"), a.get("on") is not False)
+
+    # ---- places for the next ride: home, work and others, in the vault; no business sees the list
+    def _places(s, who, a, t): return {"ok": True, "places": [{"id": k.partition("|")[2], "kind": r["kind"], "place": s.p.vault.get(r["ref"]) or ""} for k, r in s.spots.items() if k.startswith(f"{who}|")]}
+    def _place_save(s, who, a, t):
+        """There is one home and one work; a new one takes the place of the old."""
+        kind, place = a["kind"], " ".join(str(a["place"]).split())[:120]; l = [(k, r) for k, r in s.spots.items() if k.startswith(f"{who}|")]
+        if kind not in ("home", "work", "other") or not place: return no("none")
+        for k, r in l:
+            if (kind != "other" and r["kind"] == kind) or s.p.vault.get(r["ref"]) == place: s._gone(k, r); l = [x for x in l if x[0] != k]
+        if len(l) >= PLACES_MOST: return no("too_many")
+        s.spots.put(f"{who}|{secrets.token_hex(6)}", {"kind": kind, "ref": s.p.vault.put(f"person|{who}", "saved_place", place), "t": t}); return s._places(who, a, t)
+    def _gone(s, k, r): s.p.vault.delete(r["ref"]); s.spots.pop(k)
+    def _place_drop(s, who, a, t):
+        k = f"{who}|{a['id']}"; r = s.spots.get(k)
+        if r: s._gone(k, r)
+        return s._places(who, a, t)
+    def forget(s, who):
+        """The account is closed: no place of the person stays."""
+        for k, r in list(s.spots.items()):
+            if k.startswith(f"{who}|"): s._gone(k, r)
 
     # ---- the price of one offer now, from its own service
     def _open(s, m):

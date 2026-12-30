@@ -50,6 +50,7 @@ def day(seed, zone):
             a = {"from": at(), "to": rnd.choice(["Hotel", "Market", "School", "Lake", "Air", "Moon"]), "kind": rnd.choice(["taxi", "taxi", "taxi", "moto", "wheelchair", "minibus"]), "people": rnd.choice([1, 1, 2, 4, 5, 9]), "area": "Hotel"}
             if rnd.random() < .2: a["needs"] = [rnd.choice(["child_seat", "ramp"])]
             if rnd.random() < .2: a["stops"] = [at()]
+            if (l := act("liked", f"p{n % 7}")) and rnd.random() < .8: a["again"] = rnd.choice(l)
             if rnd.random() < .4: a["shared"] = True; a.pop("stops", None) if rnd.random() < .8 else None
             r = act("ask", a, {"customer": f"p{n % 7}", "key": f"k{n - (rnd.random() < .05)}", "surge_bp": rnd.choice([0, 0, 1000, 9000]), "source": rnd.choice(["lynkbooking", "own_link"]), **({"pay_by": w["t"] + 600} if rnd.random() < .15 else {})})
             if r["ok"] and r["id"] not in rides: rides.append(r["id"]); act("use_credit", r["id"])
@@ -65,6 +66,8 @@ def day(seed, zone):
         elif k < .82: i = some("done"); due = V[i]["price"]["total"] - V[i]["credit"] if i in V else 5; act("cash", i, due + rnd.choice([0, 100, -5]), rnd.choice([0, 0, 40]))
         elif k < .88:
             i = some("done"); c = V[i]["customer"] if i in V else "x"; act("lose", i, rnd.choice(["medicine", "bag", "phone", "cat"]), rnd.choice([c, c, c, "x"])); act("bring", i, c) if rnd.random() < .3 else None; act("lost_seen", i, rnd.random() < .8, "c"); act("bring", i, rnd.choice([c, c, "x"])); act("lost_back", i, "c") if rnd.random() < .8 else None
+            act("rate", i, c, rnd.choice([1, 4, 5, 5, 5, 6])); act("thanks", i, c, rnd.choice([0, 50, 75]))
+            j = some("accepted", "on_way", "done"); act("split", j, V[j]["customer"] if j in V else "x", rnd.choice([1, 2, 3, 3, 7, 8])); act("split_in", j, 2); act("split_in", j, rnd.choice([1, 2, 3, 9]))
             act("say", i, rnd.choice(["came_late", "came_late", "rude", "longer_way", "sad"]), c); act("answered", i, rnd.choice([0, 100, 100, 10 ** 9, -1]), rnd.choice("dod"))
         elif k < .90: i = rnd.choice(ds); act("worked", i); act("can", i, rnd.choice([0, 300])); act("looked", i, rnd.choice("dc"), rnd.random() < .8); act("back_on", i, "d"); act("move", i, at(), "c"); act("face", i, rnd.random() < .9, zone); act("back_on", i, "m")
         elif k < .945:
@@ -77,7 +80,7 @@ def day(seed, zone):
             elif p < .7: act("x_flight", i, t["at"] + rnd.choice([-H, H, 4 * H]), rnd.choice([t["from"], t["from"], "Air2"])); act("x_agree", i, g, rnd.random() < .7)
             elif p < .95: [act("x_go", i, y, "c") for y in ("waiting", "on_way", "done")]
             else: act("snow", w["t"] + 2 * H, 300)
-    e.sweep(); return {"zone": zone, "ways": WAYS, "steps": steps, "end": {"rides": [[r["id"], r["state"], r["driver"], r["arrives"], r["price"]["total"], r["credit"], r["hold"], r.get("there"), [x["what"] for x in r["steps"]]] for r in e.s["rides"].values()], "drivers": [[d["id"], d["at"], d["free_at"], d["idle_since"], d["stopped"]] for d in e.s["drivers"].values()], "trips": [[t["id"], t["state"], t["car"], t["at"], t["from"], t["price"], t["paid"], t["code"]] for t in e.s["trips"].values()], "credits": {k: v for k, v in e.s["credits"].items() if v}}}
+    e.sweep(); return {"zone": zone, "ways": WAYS, "steps": steps, "end": {"rides": [[r["id"], r["state"], r["driver"], r["arrives"], r["price"]["total"], r["credit"], r["hold"], r.get("there"), r.get("split"), [x["what"] for x in r["steps"]]] for r in e.s["rides"].values()], "drivers": [[d["id"], d["at"], d["free_at"], d["idle_since"], d["stopped"]] for d in e.s["drivers"].values()], "trips": [[t["id"], t["state"], t["car"], t["at"], t["from"], t["price"], t["paid"], t["code"]] for t in e.s["trips"].values()], "credits": {k: v for k, v in e.s["credits"].items() if v}}}
 
 
 def build(): return {"people": PEOPLE, "days": [day(i, z) for i, z in enumerate(["Africa/Kigali", "Pacific/Auckland", "America/New_York", "Asia/Kathmandu"])]}

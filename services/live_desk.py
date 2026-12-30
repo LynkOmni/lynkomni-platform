@@ -98,9 +98,10 @@ class LiveDesk:
             elif not x["ref"].startswith(CART): ev("BookingPaid", part="full" if had >= total and told["paid"] == 1 else "balance", amount=x["amount"], currency=r["quote"]["currency"], provider_reference=x["ref"])
     def returned(s, m, r, told):
         for x in r["back"][told["back"]:]:
-            told["back"] += 1
-            if x["ref"].startswith(CASH): s.p.booking_office.back(m, told["id"], x["amount"], "1000")
-            else: s.p.cloud.event(m, "BookingRefunded", {"booking_id": told["id"], "amount": x["amount"], "currency": r["quote"]["currency"], "provider_reference": x["ref"]}, now=s.t)
+            told["back"] += 1; n = x["amount"] - x.get("apart", 0)      # apart: what friends paid for their part of a fare only passes through and never was income
+            if x.get("apart"): s.p.booking_office.pass_back(m, x["apart"])
+            if n and x["ref"].startswith(CASH): s.p.booking_office.back(m, told["id"], n, "1000")
+            elif n: s.p.cloud.event(m, "BookingRefunded", {"booking_id": told["id"], "amount": n, "currency": r["quote"]["currency"], "provider_reference": x["ref"]}, now=s.t)
     def ask_money(s, m, who, pub, due, until, n=1):
         """LynkCart's own page for what is due now, for one person or in parts; an older one for the same thing stops."""
         K = s.p.booking_links
