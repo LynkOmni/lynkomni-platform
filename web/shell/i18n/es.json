@@ -878,7 +878,7 @@
   "ppl_door_sample_person": "Prueba {name}: PIN {pin}. {set}. IDCN {idcn}.",
   "ppl_door_see_manager": "Hable con un responsable.",
   "ppl_door_title": "Puerta",
-  "ppl_door_welcome": "Bienvenido, {name}. Entrada a las {time}.",
+  "ppl_door_welcome": "Hola, {name}. Entrada a las {time}.",
   "ppl_door_where": "La puerta funciona en {devices}.",
   "ppl_estimate": "Estimación",
   "ppl_flag_by_hand": "Entrada marcada a mano",
