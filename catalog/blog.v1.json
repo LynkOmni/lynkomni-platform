@@ -180,7 +180,9 @@
   "product",
   "fact",
   "code",
-  "divider"
+  "divider",
+  "button",
+  "table"
  ],
  "facts": [
   "price",

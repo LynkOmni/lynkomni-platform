@@ -10,7 +10,7 @@
  *  1970 and time zones whole minutes; nothing here is a decimal. */
 import { LETTER } from "./letter.generated.js";
 import { BLOG, BLOG_COMPETITORS, BLOG_RETIRED } from "./blog.generated.js";
-import { blBodyWords, blFactValue, blHas, blTyped } from "./bloglive.js";
+import { blBodyWords, blFactValue, blHas, blTyped, blMarks } from "./bloglive.js";
 import type { BlBlock, BlogFacts } from "./bloglive.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
@@ -72,7 +72,7 @@ export function ltChecks(i: LtIssue, facts: BlogFacts): LtProblem[] {
   i.blocks.forEach((b, n) => {
     if (b.k === "image") { const a = [...b.alt.trim()].length; if (a < LL.alt_min || a > LL.alt_max) add("alt_text", n, String(a)); }
   });
-  const texts: [number | null, string][] = [[null, i.subject], [null, i.subjectB ?? ""], [null, i.preheader], ...i.blocks.flatMap((b, n): [number, string][] => b.k === "list" ? b.items.map((x) => [n, x] as [number, string]) : b.k === "image" ? [[n, b.alt]] : b.k !== "code" && "text" in b ? [[n, b.text]] : [])];
+  const texts: [number | null, string][] = [[null, i.subject], [null, i.subjectB ?? ""], [null, i.preheader], ...i.blocks.flatMap((b, n): [number, string][] => b.k === "list" ? b.items.map((x) => [n, x] as [number, string]) : b.k === "image" ? [[n, b.alt]] : b.k === "table" ? b.rows.flat().map((x) => [n, x] as [number, string]) : b.k === "button" ? [[n, `[${b.text}](${b.href})`]] : b.k !== "code" && "text" in b ? [[n, b.text]] : [])];
   let links = 0;
   for (const [n, t] of texts) {
     for (const w of BLOG.banned) if (blHas(t, w)) add("banned_words", n, w);
@@ -406,12 +406,14 @@ export class LiveLetter {
   plainText(key: string, foot?: { past: string; choices: string; leave: string }): string {
     const i = this.get(key); if (!i) return "";
     const lines: string[] = [i.subject, ""];
-    const links = (t: string): string => t.replace(LT_LINK, (_m, a: string, b: string) => `${a} (https://lynkomni.com${b})`);
+    const links = (t: string): string => blMarks(t).map((x) => (x.m === "link" ? `${x.text} (${x.href.startsWith("/") ? "https://lynkomni.com" : ""}${x.href})` : x.text)).join("");
     for (const b of i.blocks) {
       if (b.k === "heading" || b.k === "paragraph" || b.k === "quote" || b.k === "callout") lines.push(links(b.text), "");
       else if (b.k === "list") lines.push(...b.items.map((x) => `- ${links(x)}`), "");
       else if (b.k === "product") lines.push(`${this.facts.name(b.family) ?? b.family} (https://lynkomni.com${this.facts.page(b.family) ?? ""})`, "");
       else if (b.k === "fact") { const v = blFactValue(b, this.facts); if (v) lines.push(v.kind === "price" ? `${v.family} ${v.tier}: ${v.cents}` : String(v.n), ""); }
+      else if (b.k === "button") lines.push(links(`[${b.text}](${b.href})`), "");
+      else if (b.k === "table") lines.push(...b.rows.map((r) => r.map(links).join(" | ")), "");
       else if (b.k === "image") lines.push(`[${b.alt}]`, "");
     }
     if (foot) lines.push(`${foot.past}: https://lynkomni.com/blog/newsletter/${i.key}`, `${foot.choices}, ${foot.leave}: https://lynkomni.com/blog/newsletter/choices`);

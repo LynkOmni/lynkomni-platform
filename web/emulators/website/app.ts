@@ -126,7 +126,7 @@ function letters(): NewsPage {
   return (NEWS_AT = newsPage(lt, HOSTED ? "" : "me", W.all().filter((x) => !x.code.startsWith("xx"))));
 }
 const isNews = (p: string): boolean => p === NEWS_PATH || p.startsWith(`${NEWS_PATH}/`);
-const blogPage = (): BlogPage => Object.assign(BP, { L: look(), art: S.dark ? DATA.blogArt.dark : DATA.blogArt.light }) as BlogPage;
+const blogPage = (): BlogPage => Object.assign(BP, { L: look(), art: S.dark ? DATA.blogArt.dark : DATA.blogArt.light, out: (href: string, label: string) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }) }) as BlogPage;
 /** LynkFeedback (FEEDBACK UPDATE, catalog/ideas.v1.json): Suggest an improvement and Rate this service on every product page and the
  *  public ideas board on /feedback, through the one shared part; the visitor is a signed-in sample person. */
 const IH = new IdeasHost("visitor", () => ({ service: IH.service, language: S.lang, country: C.pack().code }), HOSTED ? undefined : EN, Date.now());

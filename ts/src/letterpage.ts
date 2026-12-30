@@ -2,7 +2,7 @@
  *  letters, one letter's own page, and the reader's own choices behind the private link in every letter: lists, how often, language, a pause and leaving, without
  *  signing in. Drawn only here. Words lb_nl_ live in web/blog. Pages are plain strings (no DOM). */
 import type { BlogPage } from "./blogview.js";
-import { blockHtml, hero } from "./blogview.js";
+import { blockHtml, hero, tx } from "./blogview.js";
 import { emailFieldHtml } from "./emailfield.js";
 import { noticeHtml } from "./errorbox.js";
 import { LETTER } from "./letter.generated.js";
@@ -26,11 +26,9 @@ function nlJoin(P: BlogPage, N: NewsPage): string {
     <label class="bl-opt bl-consent"><input type="checkbox" id="nlConsent" data-act="nl:consent"${N.consent ? " checked" : ""}><span>${esc(t("lb_nl_consent"))}</span></label>${why}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="nl:join" data-needs-email>${esc(t("lb_sub_btn"))}</button></p><p class="bl-meta"><span>${esc(t("lb_sub_note"))}</span></p>`}</article>`;
 }
 function nlPast(P: BlogPage, N: NewsPage): string {
-  const t = P.L.t, l = N.lt.archive(); return `<h2 class="bl-h2">${esc(t("lb_nl_past"))}</h2>${l.length ? `<ul class="bl-rows" data-order="fixed" data-why="time_size">${l.map((i) => `<li>${link(`${NEWS_PATH}/${i.key}`, `<span class="bl-rowt"><strong>${esc(nlSay(P, i.subject))}</strong><span>${esc(t(`lb_lt_list_${i.list}`))} · ${esc(nlDate(P, i.sentAt ?? 0))}</span></span>`, "bl-row")}</li>`).join("")}</ul>` : `<p>${esc(t("lb_nl_none"))}</p>`}`;
+  const t = P.L.t, l = N.lt.archive(); return `<h2 class="bl-h2">${esc(t("lb_nl_past"))}</h2>${l.length ? `<ul class="bl-rows" data-order="fixed" data-why="time_size">${l.map((i) => `<li>${link(`${NEWS_PATH}/${i.key}`, `<span class="bl-rowt"><strong>${esc(tx(P, i.subject))}</strong><span>${esc(t(`lb_lt_list_${i.list}`))} · ${esc(nlDate(P, i.sentAt ?? 0))}</span></span>`, "bl-row")}</li>`).join("")}</ul>` : `<p>${esc(t("lb_nl_none"))}</p>`}`;
 }
-/** A letter's words as the page shows any post: in the reader's language where a translation is there. */
-const nlSay = (P: BlogPage, s: string): string => { const h = blockHtml(P, { k: "paragraph", text: s }); return h.slice(3, -4).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"); };
-function nlOne(P: BlogPage, i: LtIssue): string { const t = P.L.t; return `${hero(P, [["/", t("ws_home")], ["/blog", "LynkBlog"], [NEWS_PATH, "LynkLetter"], [`${NEWS_PATH}/${i.key}`, nlSay(P, i.subject)]], nlSay(P, i.subject), nlSay(P, i.preheader))}${reveal(`<div class="bl-main"><p class="bl-meta"><span>${esc(t(`lb_lt_list_${i.list}`))}</span><span>${esc(nlDate(P, i.sentAt ?? 0))}</span><span class="chip">${esc(t("lb_sample"))}</span></p><article class="bl-body">${i.blocks.map((b) => blockHtml(P, b)).join("")}</article></div>`)}`; }
+function nlOne(P: BlogPage, i: LtIssue): string { const t = P.L.t; return `${hero(P, [["/", t("ws_home")], ["/blog", "LynkBlog"], [NEWS_PATH, "LynkLetter"], [`${NEWS_PATH}/${i.key}`, tx(P, i.subject)]], tx(P, i.subject), tx(P, i.preheader))}${reveal(`<div class="bl-main"><p class="bl-meta"><span>${esc(t(`lb_lt_list_${i.list}`))}</span><span>${esc(nlDate(P, i.sentAt ?? 0))}</span><span class="chip">${esc(t("lb_sample"))}</span></p><article class="bl-body">${i.blocks.map((b) => blockHtml(P, b)).join("")}</article></div>`)}`; }
 /** The reader's own page: no name and no address on it, because whoever holds the link can open it. */
 function nlChoices(P: BlogPage, N: NewsPage): string {
   const t = P.L.t, r = N.lt.reader(N.ref), top = hero(P, [["/", t("ws_home")], ["/blog", "LynkBlog"], [NEWS_PATH, "LynkLetter"], [`${NEWS_PATH}/choices`, t("lb_nl_choices")]], t("lb_nl_choices"), t("lb_nl_private")), said = N.said ? noticeHtml(t, N.said.ok ? { level: "success", text: t(N.said.text) } : { level: "error", text: t(N.said.text), how: t("lb_nl_what") }) : "";
@@ -45,7 +43,7 @@ export function newsHtml(P: BlogPage, N: NewsPage, path: string): string | null 
   if (path === NEWS_PATH) return `${hero(P, [["/", t("ws_home")], ["/blog", "LynkBlog"], [NEWS_PATH, "LynkLetter"]], "LynkLetter", t("lb_nl_lead"))}${reveal(nlJoin(P, N))}${reveal(nlPast(P, N))}`;
   const i = N.lt.archive().find((x) => path === `${NEWS_PATH}/${x.key}`); return i ? nlOne(P, i) : null;
 }
-export function newsFacts(P: BlogPage, N: NewsPage, path: string): { title: string; description: string; canonical: string; data: null } { const i = N.lt.archive().find((x) => path === `${NEWS_PATH}/${x.key}`), t = P.L.t; return { title: i ? nlSay(P, i.subject) : path.endsWith("/choices") ? t("lb_nl_choices") : "LynkLetter", description: i ? nlSay(P, i.preheader) : t("lb_nl_lead"), canonical: `${SITE_ORIGIN}${path}`, data: null }; }
+export function newsFacts(P: BlogPage, N: NewsPage, path: string): { title: string; description: string; canonical: string; data: null } { const i = N.lt.archive().find((x) => path === `${NEWS_PATH}/${x.key}`), t = P.L.t; return { title: i ? tx(P, i.subject) : path.endsWith("/choices") ? t("lb_nl_choices") : "LynkLetter", description: i ? tx(P, i.preheader) : t("lb_nl_lead"), canonical: `${SITE_ORIGIN}${path}`, data: null }; }
 /** A list chosen by the page a person came from, such as the documentation for developers. */
 export function newsPick(N: NewsPage, list: string): void { if ((LETTER.lists as readonly string[]).includes(list) && !N.lists.includes(list as LtList)) N.lists.push(list as LtList); }
 /** One press. `here` is the page it is on: on the choices page each press is kept at once. True when the page is drawn again. */

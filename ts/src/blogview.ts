@@ -8,9 +8,11 @@
  *  post appears, labelled, with the English original one tap away. Pages are plain strings (no DOM). */
 import { copyFieldHtml } from "./copyfield.js";
 import { BLOG } from "./blog.generated.js";
-import { LiveBlog, blReadingMinutes, blToc, blFactValue, blSlug, blChecks, blNeedsClaims } from "./bloglive.js";
+import { BL_TIERS, LiveBlog, blPlain, blReadingMinutes, blToc, blFactValue, blSlug, blChecks, blNeedsClaims } from "./bloglive.js";
 import type { BlBlock, BlPost, BlogFacts, BlProblem, BlStaff, BlTopic, BlSubscriber, BlState, BlKind } from "./bloglive.js";
 import { esc } from "./shell.js";
+import { blDeskList, blInl, blMore, blPostPanels, blPostPreview, blTools } from "./blogedit.js";
+import type { BlogDeskMore } from "./blogedit.js";
 import { letterIssuesHtml, letterDraw } from "./letterdesk.js";
 import type { LetterDesk } from "./letterdesk.js";
 import { usd, link, eyebrow, crumbs, reveal, SITE_ORIGIN } from "./site.js";
@@ -73,14 +75,17 @@ export function sampleBlog(facts: BlogFacts, en: (k: string) => string): LiveBlo
  *  products' pictures and the reader's own choices on the page. */
 export interface BlogPage {
   L: SiteLook; site: SiteData; blog: LiveBlog; en: T; art: string;
+  /** How many posts a list shows; Show more adds a page. `out` draws a link to another website where the page may have one. */
+  shown?: number; out?: (href: string, label: string) => string;
   original: boolean; q: string; asked: { slug: string; q: string; answer: string | null } | null; voted: Record<string, boolean>;
   sub: { choice: "every_post" | "weekly"; topics: BlTopic[]; done: boolean; email: string; valid: boolean; consent: boolean; tried: boolean };
 }
 let EN_KEYS: Map<string, string> | null = null;
 /** A post's text in the reader's language: the sample posts' English text is found in web/blog and shown translated; a reader who
  *  chose the original sees the English. A staff-written post is shown as written (a real one through services/translation.run). */
-function tx(P: BlogPage, s: string): string {
+export function tx(P: BlogPage, s: string): string {
   if (P.original || P.L.lang === "en") return s;
+  const fixed = P.blog.say(P.L.lang, s); if (fixed) return fixed;
   if (!EN_KEYS) { EN_KEYS = new Map(); for (const k of Object.keys(BL_WORDS)) EN_KEYS.set(P.en(k), k); }
   const k = EN_KEYS.get(s); return k ? P.L.t(k) : s;
 }
@@ -99,7 +104,7 @@ const meta = (P: BlogPage, p: BlPost): string => `<p class="bl-meta"><span>${esc
 function blCard(P: BlogPage, p: BlPost, big = false): string {
   return `<li class="bl-card${big ? " big" : ""}">${link(`/blog/${p.slug}`, `${cover(P, p)}<span class="bl-cardtext"><span class="bl-topic">${esc(topicWord(P.L.t, p.topic))} · ${esc(P.L.t(`lb_kind_${p.kind}`))}</span><strong>${esc(tx(P, p.title))}</strong><span class="bl-desc">${esc(tx(P, p.description))}</span>${meta(P, p)}</span>`, "bl-cardlink")}</li>`;
 }
-const cards = (P: BlogPage, ps: BlPost[]): string => (ps.length ? `<ul class="bl-cards">${ps.map((p) => blCard(P, p)).join("")}</ul>`
+const cards = (P: BlogPage, ps: BlPost[]): string => (ps.length ? `<ul class="bl-cards">${ps.slice(0, P.shown ?? BV.limits.per_page).map((p) => blCard(P, p)).join("")}</ul>${ps.length > (P.shown ?? BV.limits.per_page) ? `<p class="ws-ctas"><button type="button" class="ws-ghost" data-act="bl:more">${esc(P.L.t("lb_more"))}</button></p>` : ""}`
   : `<div class="bl-empty">${P.art}<p>${esc(P.L.t("lb_none"))}</p>${link("/blog", esc(P.L.t("lb_see_all")), "ws-ghost")}</div>`);
 function topicsNav(P: BlogPage, on: string): string {
   const n = (t: BlTopic): number => P.blog.inTopic(t).length;
@@ -140,16 +145,20 @@ export function blogTopicsHtml(P: BlogPage): string {
   const t = P.L.t;
   return `${hero(P, [["/", t("ws_home")], ["/blog", "LynkBlog"], ["/blog/topics", t("lb_topics")]], t("lb_topics"), t("lb_lead"))}${reveal(topicsNav(P, "*"))}`;
 }
+/** Our own drawing: a product's picture, else the blog's. */
+function blPicture(P: BlogPage, id: string): string { const p = P.site.products.find((x) => `product-${x.family.replace(/_/g, "-")}` === id)?.picture; return p ? (P.L.dark ? p.dark : p.light) : P.art; }
 /** One part of a post on the page. Live facts are read from the registers now, never typed: a price from billing, a count. */
 export function blockHtml(P: BlogPage, b: BlBlock): string {
   const t = P.L.t;
   switch (b.k) {
     case "heading": return b.level === 2 ? `<h2 id="${esc(blSlug(b.text) || "part")}">${esc(tx(P, b.text))}</h2>` : `<h3>${esc(tx(P, b.text))}</h3>`;
-    case "paragraph": return `<p>${esc(tx(P, b.text))}</p>`;
-    case "list": return `<ul>${b.items.map((i) => `<li>${esc(tx(P, i))}</li>`).join("")}</ul>`;
-    case "quote": return `<blockquote>${esc(tx(P, b.text))}</blockquote>`;
-    case "callout": return `<p class="bl-callout ${b.tone}">${P.L.icon(b.tone === "warning" ? "ui-warning" : "ui-info")}<span>${esc(tx(P, b.text))}</span></p>`;
-    case "image": return `<figure class="bl-figure">${P.art}<figcaption class="bl-alt">${esc(tx(P, b.alt))}</figcaption></figure>`;
+    case "paragraph": return `<p>${blInl(P, tx(P, b.text))}</p>`;
+    case "list": return `<ul>${b.items.map((i) => `<li>${blInl(P, tx(P, i))}</li>`).join("")}</ul>`;
+    case "quote": return `<blockquote>${blInl(P, tx(P, b.text))}</blockquote>`;
+    case "callout": return `<p class="bl-callout ${b.tone}">${P.L.icon(b.tone === "warning" ? "ui-warning" : "ui-info")}<span>${blInl(P, tx(P, b.text))}</span></p>`;
+    case "button": return `<p class="ws-ctas">${link(b.href, esc(tx(P, b.text)), "ws-primary")}</p>`;
+    case "table": { const [h = [], ...r] = b.rows; return `<table class="bl-table"><thead><tr>${h.map((c) => `<th scope="col">${blInl(P, tx(P, c))}</th>`).join("")}</tr></thead><tbody>${r.map((x) => `<tr>${x.map((c, i) => `<td data-tier="${esc(blPlain(tx(P, h[i] ?? "")))}">${blInl(P, tx(P, c))}</td>`).join("")}</tr>`).join("")}</tbody></table>`; }
+    case "image": return `<figure class="bl-figure">${blPicture(P, b.visual)}<figcaption class="bl-alt">${esc(tx(P, b.alt))}</figcaption></figure>`;
     case "code": return `<pre class="bl-code" lang="en" dir="ltr"><code>${esc(b.text)}</code></pre>`;
     case "divider": return `<hr>`;
     case "product": {
@@ -159,7 +168,7 @@ export function blockHtml(P: BlogPage, b: BlBlock): string {
     }
     case "fact": {
       const v = blFactValue(b, P.blog.facts); if (!v) return "";
-      if (v.kind === "price") { const p = P.site.products.find((x) => x.family === v.family); return `<p class="bl-fact">${P.L.icon("ui-check")}<span><strong>${esc(p?.name ?? "")} ${esc(t(`ws_tier_${v.tier}`))}</strong> · ${esc(v.cents === 0 ? t("lb_free") : t("lb_price", { price: usd(v.cents, P.L.locale) }))}</span></p>`; }
+      if (v.kind === "price") { const p = P.site.products.find((x) => x.family === v.family); return `<p class="bl-fact">${P.L.icon("ui-check")}<span><strong>${esc(p?.name ?? "")} ${esc(t(BL_TIERS[v.tier] ?? "card_free"))}</strong> · ${esc(v.cents === 0 ? t("lb_free") : t("lb_price", { price: usd(v.cents, P.L.locale) }))}</span></p>`; }
       return `<p class="bl-fact">${P.L.icon("ui-check")}<span><strong>${esc(t(`lb_fact_${b.fact}`, { n: new Intl.NumberFormat(P.L.locale).format(v.n) }))}</strong></span></p>`;
     }
   }
@@ -182,8 +191,8 @@ export function blogPostHtml(P: BlogPage, slug: string): string {
   const answer = a ? (a.answer ? `<div class="bl-answer" role="status"><p class="bl-label">${esc(t("lb_ask_from"))}</p><p>${esc(tx(P, a.answer))}</p></div>` : `<div class="bl-answer" role="status"><p>${esc(t("lb_ask_none"))}</p>${link("/support", esc(t("lb_help")), "ws-ghost")}</div>`) : "";
   const ask = `<section class="bl-box"><h2>${esc(t("lb_ask"))}</h2><div class="bl-askrow"><label class="field" for="blAsk"><span>${esc(t("lb_question"))}</span><input type="text" id="blAsk" data-in="bl:ask" value="${esc(a?.q ?? "")}" placeholder="${esc(t("lb_ask_hint"))}" autocomplete="off"></label><button type="button" class="ws-primary" data-act="bl:ask">${esc(t("lb_ask_btn"))}</button></div>${answer}</section>`;
   const share = copyFieldHtml(t, { name: t("lb_copy"), value: `${SITE_ORIGIN}/blog/${p.slug}`, shown: `${SITE_ORIGIN}/blog/${p.slug}`.slice(8) });
-  const rel = P.blog.related(p.key);
-  return `${head}${reveal(`<div class="bl-post">${contents}<div class="bl-main">${body}${fixes}${share}<div class="bl-split">${helpful}${ask}</div></div></div>`)}${rel.length ? reveal(`<h2 class="bl-h2">${esc(t("lb_related"))}</h2>${cards(P, rel)}`) : ""}${reveal(subscribeHtml(P))}`;
+  const rel = P.blog.related(p.key), by = P.blog.beside(p.key), step = (o: BlPost | null, w: string): string => (o ? `<li><span class="bl-label">${esc(t(w))}</span>${link(`/blog/${o.slug}`, esc(tx(P, o.title)))}</li>` : ""), beside = by.newer || by.older ? `<nav class="bl-beside" aria-label="${esc(t("lb_latest"))}"><ul data-order="fixed" data-why="time_size">${step(by.newer, "lb_newer")}${step(by.older, "lb_older")}</ul></nav>` : "";
+  return `${head}${reveal(`<div class="bl-post">${contents}<div class="bl-main">${body}${fixes}${share}${beside}<div class="bl-split">${helpful}${ask}</div></div></div>`)}${rel.length ? reveal(`<h2 class="bl-h2">${esc(t("lb_related"))}</h2>${cards(P, rel)}`) : ""}${reveal(subscribeHtml(P))}`;
 }
 /** The page for a blog address, or null when the address is not the blog's. */
 export function blogPageHtml(P: BlogPage, path: string): string | null {
@@ -214,6 +223,7 @@ export function blogAct(P: BlogPage, path: string, a: string): boolean {
   else if (v === "consent") P.sub.consent = !P.sub.consent;
   else if (v === "subscribe") { P.sub.tried = true; P.sub.done = P.sub.valid && P.sub.consent; }   // the address and consent go through LynkLetter's double opt-in (catalog/automations.v1.json newsletter-double-opt-in)
   else if (v === "clear") P.q = "";
+  else if (v === "more") P.shown = (P.shown ?? BV.limits.per_page) + BV.limits.per_page;
   else if (v === "search") { /* the typed words are already kept */ }
   else return false;
   return true;
@@ -235,6 +245,8 @@ export interface Desk {
   subs: BlSubscriber[]; msg: { level: "success" | "error" | "info" | "warning"; text: string } | null; addKind: BlBlock["k"];
   /** LynkLetter's issues and readers (ts/src/letterlive.ts), with the issue open in the Email tab. */
   letter?: LetterDesk;
+  /** What the desk remembers around a post: finding, the preview, versions, notes, translations (ts/src/blogedit.ts). */
+  more?: BlogDeskMore;
 }
 export const deskForm = (p: BlPost): DeskForm => ({ title: p.title, description: p.description, slug: p.slug, kind: p.kind, topic: p.topic, blocks: JSON.parse(JSON.stringify(p.blocks)) as BlBlock[] });
 const stateChip = (D: Desk, s: BlState): string => `<span class="chip bl-st ${s}">${esc(D.t(`lb_state_${s}`))}</span>`;
@@ -242,18 +254,19 @@ const nameOfStaff = (D: Desk, id: string): string => D.blog.staff.find((s) => s.
 const dday = (D: Desk, ms: number): string => { try { return new Intl.DateTimeFormat(D.locale, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(ms); } catch { return new Date(ms).toISOString(); } };
 function deskList(D: Desk, ps: BlPost[]): string {
   if (!ps.length) return `<p class="bl-none">${esc(D.t("lb_none"))}</p>`;
-  return `<ul class="bl-rows">${ps.map((p) => `<li><button type="button" class="bl-row" data-act="bd:open:${p.key}"><span class="bl-rowt"><strong>${esc(p.title)}</strong><span>${esc(D.t(`lb_kind_${p.kind}`))} · ${esc(D.t(`lb_topic_${p.topic}`))} · ${esc(nameOfStaff(D, p.writer))}</span></span>${stateChip(D, p.state)}</button></li>`).join("")}</ul>`;
+  return `<ul class="bl-rows">${ps.map((p) => `<li><button type="button" class="bl-row" data-act="bd:open:${p.key}"><span class="bl-rowt"><strong>${esc(p.title)}</strong><span>${esc(D.t(`lb_kind_${p.kind}`))} · ${esc(D.t(`lb_topic_${p.topic}`))} · ${esc(nameOfStaff(D, p.writer))}${p.state === "scheduled" ? ` · ${esc(dday(D, p.scheduledAt ?? 0))}` : p.publishedAt ? ` · ${esc(dday(D, p.publishedAt))}` : ""}</span></span>${stateChip(D, p.state)}</button></li>`).join("")}</ul>`;
 }
 /** `ns` is bd for a post and bd:lt for a letter: the same parts, the same editor. */
 function blockEditor(D: Desk, b: BlBlock, i: number, n: number, locked: boolean, ns = "bd"): string {
   const t = D.t, dis = locked ? ' disabled data-why="shown"' : "";   // the post's state chip beside the heading says why it is locked
-  const area = (val: string): string => `<label class="field" for="blB${i}"><span>${esc(t("lb_text"))}</span><textarea id="blB${i}" data-in="${ns}:block:${i}" rows="3" placeholder="${esc(t("lb_hint_text"))}"${dis} data-draft>${esc(val)}</textarea></label>`;
+  const area = (val: string): string => `<label class="field" for="blB${i}"><span>${esc(t("lb_text"))}</span><textarea id="blB${i}" data-in="${ns}:block:${i}" rows="3" placeholder="${esc(t("lb_hint_text"))}"${dis} data-draft>${esc(val)}</textarea></label>${locked || b.k === "code" || b.k === "heading" ? "" : blTools(D, i, ns)}`;
   let inner = "";
-  if (b.k === "heading" || b.k === "paragraph" || b.k === "quote" || b.k === "callout" || b.k === "code") inner = area(b.text);
+  if (b.k === "button" || b.k === "table" || b.k === "heading" || b.k === "image" || b.k === "fact") inner = blMore(D, b, i, dis, ns);
+  if (b.k === "heading" || b.k === "paragraph" || b.k === "quote" || b.k === "callout" || b.k === "code") inner += area(b.text);
   else if (b.k === "list") inner = area(b.items.join("\n"));
-  else if (b.k === "image") inner = `<label class="field" for="blA${i}"><span>${esc(t("lb_alt"))}</span><input type="text" id="blA${i}" data-in="${ns}:alt:${i}" value="${esc(b.alt)}" placeholder="${esc(t("lb_s_alt"))}"${dis}></label>`;
+  else if (b.k === "image") inner += `<label class="field" for="blA${i}"><span>${esc(t("lb_alt"))}</span><input type="text" id="blA${i}" data-in="${ns}:alt:${i}" value="${esc(b.alt)}" placeholder="${esc(t("lb_s_alt"))}"${dis}></label>`;
   else if (b.k === "product") inner = `<label class="field"><span>${esc(t("lb_block_product"))}</span><select data-in="${ns}:family:${i}"${dis}>${D.site.products.map((p) => `<option value="${esc(p.family)}"${p.family === b.family ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>`;
-  else if (b.k === "fact") inner = `<label class="field"><span>${esc(t("lb_block_fact"))}</span><select data-in="${ns}:fact:${i}"${dis}>${[...BV.facts].map((f) => `<option value="${f}"${f === b.fact ? " selected" : ""}>${esc(f === "price" ? t("lb_price", { price: "…" }) : t(`lb_fact_${f}`, { n: "…" }))}</option>`).join("")}</select></label>`;
+  else if (b.k === "fact") inner = `<label class="field"><span>${esc(t("lb_block_fact"))}</span><select data-in="${ns}:fact:${i}"${dis}>${[...BV.facts].map((f) => `<option value="${f}"${f === b.fact ? " selected" : ""}>${esc(f === "price" ? t("lb_price", { price: "…" }) : t(`lb_fact_${f}`, { n: "…" }))}</option>`).join("")}</select></label>${inner}`;
   const tools = locked ? "" : `<span class="bl-tools"><button type="button" class="btn ghost" data-act="${ns}:up:${i}"${i === 0 ? " disabled" : ""}>${esc(t("lb_up"))}</button><button type="button" class="btn ghost" data-act="${ns}:down:${i}"${i === n - 1 ? " disabled" : ""}>${esc(t("lb_down"))}</button><button type="button" class="btn ghost" data-act="${ns}:remove:${i}">${esc(t("lb_remove"))}</button></span>`;
   return `<li class="bl-block" id="blk-${i}" tabindex="-1"><div class="bl-blockhead"><strong>${esc(t(`lb_block_${b.k}`))}</strong>${tools}</div>${inner}</li>`;
 }
@@ -273,7 +286,9 @@ function actionsHtml(D: Desk, p: BlPost): string {
   if (st === "scheduled" && R.publishes) out.push(b("bd:unschedule", "lb_unschedule", true), b("bd:publish", "lb_publish"));
   if (st === "published" && R.edits && !p.pending) out.push(`<label class="field" for="blNote"><span>${esc(t("lb_note"))}</span><input type="text" id="blNote" data-in="bd:note" value="${esc(D.note)}" placeholder="${esc(t("lb_hint_note"))}"></label>`, b("bd:correct", "lb_correct", true));
   if (st === "published" && p.pending && R.approves) out.push(b("bd:approvefix", "lb_approve_correction"));
-  if (st === "published" && R.publishes) out.push(b("bd:feature", "lb_feature", true), b("bd:archive", "lb_archive", true));
+  if (st === "published" && R.publishes) out.push(b("bd:feature", "lb_feature", true), `<label class="field"><span>${esc(t("lb_forward"))}</span><select data-in="bd:to"><option value="" data-place="first">LynkBlog</option>${D.blog.published().filter((x) => x.key !== p.key).map((x) => `<option value="${esc(x.slug)}"${D.more?.to === x.slug ? " selected" : ""}>${esc(x.title)}</option>`).join("")}</select></label>`, b("bd:archive", "lb_archive", true));
+  if (R.writes) out.push(b("bd:copy", "lb_lt_again", true));
+  if ((st === "draft" || st === "changes_asked") && R.edits) out.push(b("bd:bin", "lb_bin", true));
   return out.length ? `<div class="bl-actions">${out.join("")}</div>` : "";
 }
 function editorHtml(D: Desk, p: BlPost): string {
@@ -295,7 +310,7 @@ function editorHtml(D: Desk, p: BlPost): string {
     <section class="bl-panel"><h3>${esc(t("lb_ask_assist"))}</h3><div class="bl-actions">${(["titles", "description", "summary", "outline", "social"] as const).map((k) => `<button type="button" class="btn ghost" data-act="bd:suggest:${k}">${esc(t(`lb_draft_${k}`))}</button>`).join("")}</div>${sug}</section>
     ${trs.length ? `<section class="bl-panel"><h3>${esc(t("lb_languages"))}</h3><ul class="bl-tr-list">${trs.map(([l, s]) => `<li><code lang="en" dir="ltr">${esc(l)}</code><span>${esc(t(`lb_tr_${s}`))}</span></li>`).join("")}</ul></section>` : ""}
     ${p.pending ? `<section class="bl-panel"><h3>${esc(t("lb_correct"))}</h3><p>${esc(p.pending.note)} · ${esc(nameOfStaff(D, p.pending.by))}</p></section>` : ""}</div>
-    ${actionsHtml(D, p)}</section>`;
+    ${blPostPreview(D, { ...p, ...f })}${blPostPanels(D, p)}${actionsHtml(D, p)}</section>`;
 }
 function letterHtml(D: Desk): string {
   const t = D.t, hide = (n: number): string => (n < BV.limits.min_group ? t("lb_hidden") : new Intl.NumberFormat(D.locale).format(n));
@@ -323,8 +338,8 @@ export function deskHtml(D: Desk): string {
   const msg = D.msg ? `<p class="bl-msg ${D.msg.level}" role="status">${D.icon(D.msg.level === "error" ? "ui-warning" : D.msg.level === "success" ? "ui-check" : "ui-info")}<span>${esc(D.msg.text)}</span></p>` : "";
   const p = D.open ? D.blog.get(D.open) : null;
   let body = "";
-  if (D.tab === "posts") body = p && D.form ? editorHtml(D, p) : `<div class="bl-actions"><button type="button" class="btn" data-act="bd:new">${esc(t("lb_new"))}</button></div>${deskList(D, posts)}`;
-  else if (D.tab === "review") body = deskList(D, posts.filter((x) => x.state === "in_review" || !!x.pending));
+  if (D.tab === "posts") body = p && D.form ? editorHtml(D, p) : blDeskList(D, (l) => deskList(D, l));
+  else if (D.tab === "review") body = deskList(D, posts.filter((x) => x.binned === null && (x.state === "in_review" || !!x.pending)));
   else if (D.tab === "letter") body = letterHtml(D);
   else if (D.tab === "figures") body = figuresHtml(D);
   else body = logHtml(D);
