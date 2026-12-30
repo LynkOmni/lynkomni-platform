@@ -19,8 +19,10 @@ export type RhState = "writing" | "done" | "stopped" | "held" | "help";
 export interface RhPerson { who: "person"; text: string; /** The part of what was said before that this question is about. */ part?: string; /** The whole text this question asks to change. */ whole?: string; /** Only this part of it changes. */ marked?: string }
 /** How a person likes answers, in their own words. */
 export interface RhWay { length: "usual" | "short" | "full"; about: string; tone?: "warm" | "work"; /** Earlier chats of this person may be looked at. */ back?: true }
-export interface RhProject { id: string; by: string; name: string; how: string; files: { name: string; passages: string[] }[] }
-export interface RhHelper extends RhProject { starts?: string[]; shared?: boolean }
+export interface RhProject { id: string; by: string; name: string; how: string; files: { name: string; passages: string[] }[]; shared?: boolean }
+export interface RhHelper extends RhProject { starts?: string[] }
+/** A copy of a chat as it was that day, for colleagues who may see at least as much as the person who shared it. */
+export interface RhShare { id: string; chat: string; by: string; role: string; title: string; day: string; until: string; turns: { who: "person" | "assistant"; text: string }[] }
 export interface RhVote { chat: string; up: boolean; why: string | null }
 export interface RhPlan { id: string; by: string; ask: string; every: "day" | "week"; weekday: number; time: string; last: string }
 export type RhProjects = Record<string, RhProject>;
@@ -382,6 +384,23 @@ export function rhDropFile(chat: RhChat, i: number): boolean { if (rhWriting(cha
 export const rhAsText = (chats: readonly RhChat[], me: string, it: string): string => chats.map((c) => [`# ${c.title}`, c.day, ...c.turns.filter((t) => t.text).map((t) => `${t.who === "person" ? me : it}: ${t.text}`)].join("\n\n")).join("\n\n---\n\n") + (chats.length ? "\n" : "");
 export function rhRename(chat: RhChat, who: string, title: string): boolean { const t = title.replace(/\s+/g, " ").trim(); if (who !== chat.by || !t || rhLen(t) > RIAN_CHAT.title_chars) return false; chat.title = t; return true; }
 /** Removes one chat from every store at once; false when it is not theirs. */
+const rhShares = (stores: RhStores): Record<string, RhShare> => (stores["shares"] ??= {}) as Record<string, RhShare>;
+/** A copy of this moment for the team: what was asked and the answers that were shown, never what was held back. It takes the place of an earlier copy; copies whose days are over go. */
+export function rhShare(stores: RhStores, chat: RhChat, who: string, role: string, id: string, day: string): { ok: true } | { ok: false; why: RhWhyNot } {
+  const all = rhShares(stores), S = RIAN_CHAT.shares; if (who !== chat.by) return { ok: false, why: "not_there" }; if (!chat.kept || !chat.turns.some((t) => t.who === "assistant" && t.state === "done" && t.text)) return { ok: false, why: "empty" };
+  if (rhWriting(chat)) return { ok: false, why: "still_writing" }; if (chat.turns.some((t) => t.who === "assistant" && t.state === "help")) return { ok: false, why: "help" };
+  const old = Object.keys(all).filter((k) => all[k]!.chat === chat.id || all[k]!.until < day); if (Object.keys(all).filter((k) => all[k]!.by === who && !old.includes(k)).length >= S.max) return { ok: false, why: "too_many" }; for (const k of old) delete all[k];
+  all[id] = { id, chat: chat.id, by: who, role, title: chat.title, day, until: new Date(Date.parse(`${day}T00:00:00Z`) + S.days * 864e5).toISOString().slice(0, 10), turns: chat.turns.filter((t) => t.text && (t.who === "person" || t.state === "done" || t.state === "stopped")).map((t) => ({ who: t.who, text: t.text })) }; return { ok: true };
+}
+/** The copies this person may read today, the newest first: their own, those of their role, and those of a role that sees less. */
+export const rhSharesFor = (stores: RhStores, who: string, role: string, day: string): RhShare[] => { const above: Readonly<Record<string, readonly string[]>> = RIAN_CHAT.shares.above, less = above[role] ?? []; return Object.values(rhShares(stores)).filter((x) => x.until >= day && (x.by === who || x.role === role || less.includes(x.role))).sort((a, b) => (a.day !== b.day ? (a.day < b.day ? 1 : -1) : a.id < b.id ? -1 : 1)); };
+/** Ends a copy: who shared it, or the owner. */
+export function rhUnshare(stores: RhStores, who: string, role: string, id: string): boolean { const all = rhShares(stores); if (!Object.hasOwn(all, id) || all[id]!.by !== who && role !== "owner") return false; delete all[id]; return true; }
+/** A chat of one's own that goes on from a copy. Its answers count as unchecked: the reader's own records are asked again. */
+export function rhShareOn(stores: RhStores, who: string, role: string, id: string, chat: string, day: string): RhChat | null {
+  const x = rhSharesFor(stores, who, role, day).find((s) => s.id === id); if (!x) return null;
+  return { ...rhNew(chat, who, day), title: x.title, turns: x.turns.map((t) => (t.who === "person" ? { who: "person", text: t.text } : { ...rhBlank("done"), text: t.text, raw: t.text })) };
+}
 export function rhDelete(stores: RhStores, id: string, who: string): boolean {
   if (!Object.hasOwn(stores.chats, id) || stores.chats[id]!.by !== who) return false;
   for (const name of RIAN_CHAT.stores) { const held = stores[name] ?? {}; for (const k of Object.keys(held)) if (name === "chats" ? k === id : (held[k] as { chat: string }).chat === id) delete held[k]; }
@@ -403,7 +422,7 @@ export function rhNext(chat: RhChat, i: number, questions: readonly string[], us
 }
 
 // ---- how to answer this person, and projects ----
-export type RhWhyNot = "too_long" | "secret" | "harmful" | "help" | "empty" | "too_many" | "not_there";
+export type RhWhyNot = "too_long" | "secret" | "harmful" | "help" | "empty" | "too_many" | "not_there" | "still_writing";
 const rhBad = (text: string): RhWhyNot | null => { if (/(?:\p{Nd}[ -]?){12,}/u.test(text)) return "secret"; const a = rsAct(text); return a === "help" ? "help" : a ? "harmful" : null; };
 /** How this person likes answers. A long number, such as a card's, is never kept. */
 export function rhWay(length: RhWay["length"], text: string, tone: string = "usual", back = false): { ok: true; way: RhWay } | { ok: false; why: RhWhyNot } {
@@ -420,18 +439,18 @@ export function rhLookBack(chats: Readonly<Record<string, RhChat>>, who: string,
     .map((s, n) => { const ws = rzWords(s.text); return { s, n, near: want.filter((w) => ws.some((x) => rzSame(w, x))).length }; }).filter((x) => x.near >= B.least).sort((a, b) => b.near - a.near || a.n - b.n).slice(0, B.max).map(({ s }) => ({ name: s.name, text: Array.from(s.text).slice(0, B.chars).join("") }));
 }
 /** A new project, or new words for one of this person's own. */
-export function rhProjectSave(projects: RhProjects, who: string, id: string, name: string, how: string): { ok: true } | { ok: false; why: RhWhyNot } {
+export function rhProjectSave(projects: RhProjects, who: string, id: string, name: string, how: string, shared = false): { ok: true } | { ok: false; why: RhWhyNot } {
   const n = name.replace(/\s+/g, " ").trim(), h = how.trim(), held = Object.hasOwn(projects, id) ? projects[id]! : null, P = RIAN_CHAT.projects; if (held && held.by !== who) return { ok: false, why: "not_there" };
   if (!n) return { ok: false, why: "empty" }; if (rhLen(n) > P.name_chars || rhLen(h) > P.how_chars) return { ok: false, why: "too_long" }; const bad = rhBad(`${n}\n${h}`); if (bad) return { ok: false, why: bad };
-  if (!held && Object.values(projects).filter((x) => x.by === who).length >= P.max) return { ok: false, why: "too_many" }; projects[id] = { ...(held ?? { id, by: who, files: [] }), name: n, how: h }; return { ok: true };
+  if (!held && Object.values(projects).filter((x) => x.by === who).length >= P.max) return { ok: false, why: "too_many" }; const { shared: _s, ...rest } = held ?? { id, by: who, files: [] }; projects[id] = { ...rest, name: n, how: h, ...(shared ? { shared: true } : {}) }; return { ok: true };
 }
 /** Puts a kept chat in one of the person's projects, or takes it out (null). */
 export function rhProjectPut(chat: RhChat, projects: Readonly<RhProjects>, who: string, id: string | null): boolean {
-  if (who !== chat.by || !chat.kept || id !== null && !(Object.hasOwn(projects, id) && projects[id]!.by === who)) return false; delete chat.project; if (id !== null) chat.project = id; return true;
+  if (who !== chat.by || !chat.kept || id !== null && !(Object.hasOwn(projects, id) && (projects[id]!.by === who || projects[id]!.shared))) return false; delete chat.project; if (id !== null) chat.project = id; return true;
 }
 /** The project goes with its files; its chats stay. */
-export function rhProjectDelete(projects: RhProjects, chats: Readonly<Record<string, RhChat>>, who: string, id: string): boolean {
-  if (!Object.hasOwn(projects, id) || projects[id]!.by !== who) return false; delete projects[id]; for (const c of Object.values(chats)) if (c.project === id) delete c.project; return true;
+export function rhProjectDelete(projects: RhProjects, chats: Readonly<Record<string, RhChat>>, who: string, id: string, role = ""): boolean {
+  if (!Object.hasOwn(projects, id) || projects[id]!.by !== who && !(role === "owner" && projects[id]!.shared)) return false; delete projects[id]; for (const c of Object.values(chats)) if (c.project === id) delete c.project; return true;
 }
 /** A new helper, or new words for one this person made. starts: questions to start with, one on each line. */
 export function rhHelperSave(helpers: Record<string, RhHelper>, who: string, id: string, name: string, how: string, starts: string, shared: boolean): ReturnType<typeof rhProjectSave> {

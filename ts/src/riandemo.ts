@@ -3,6 +3,7 @@
  *  later part: the first screen never waits for it. */
 import { rxmIsLook } from "./rianmeans.js";
 import { RianView } from "./rianview.js";
+import type { RhStores } from "./rianchat.js";
 import type { RnHost, RnModel } from "./rianview.js";
 import type { RzEntry } from "./rianfind.js";
 import { rcNewMeter } from "./rianchoice.js";
@@ -38,8 +39,10 @@ export interface RoCtx {
 const RO_WAIT = 350, RO_LINES: readonly [string, number, number][] = [["A-1", 6500, 120], ["B-2", 4200, 40]];
 const roWait = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
 
+/** Somebody else signs in on the same device: they see what the person before shared with the team, never that person's own chats. */
+const roTeam = (s: RhStores, me: string): RhStores => { const out: RhStores = { chats: {} }; for (const k of ["shares", "helpers", "projects"]) out[k] = Object.fromEntries(Object.entries((s[k] ?? {}) as Record<string, { by: string; shared?: boolean }>).filter(([, x]) => k === "shares" || x.shared).map(([id, x]) => [id, { ...x, by: x.by === me ? "colleague" : x.by }])); return out; };
 export class RianDemo {
-  private made: { lang: string; role: string; view: RianView } | null = null; private readonly meter = rcNewMeter(); private readonly rules = {}; private stores = { chats: {} };
+  private made: { lang: string; role: string; view: RianView } | null = null; private readonly meter = rcNewMeter(); private readonly rules = {}; private stores: RhStores = { chats: {} };
   constructor(private readonly c: RoCtx) { if (typeof document === "undefined") return; const every = setInterval(() => { const d = new Date(); if (this.made) void this.made.view.tick(c.day, d.getHours() * 60 + d.getMinutes()); }, 20000); (every as unknown as { unref?: () => void }).unref?.(); /* a test's page may end */ }
   /** A question of the page's Ask box about a price, what is in stock or what a customer owes, from the page's own records; never from the samples. */
   asked(q: string): { q: string; a: string } | null {
@@ -67,7 +70,7 @@ export class RianDemo {
     };
   }
   get view(): RianView {
-    const c = this.c, lang = c.lang(), role = c.role?.() ?? "owner"; if (this.made?.lang === lang && this.made.role === role) return this.made.view; if (this.made && this.made.role !== role) this.stores = { chats: {} };   // the chats of the person before stay theirs
+    const c = this.c, lang = c.lang(), role = c.role?.() ?? "owner"; if (this.made?.lang === lang && this.made.role === role) return this.made.view; if (this.made && this.made.role !== role) this.stores = roTeam(this.stores, c.me ?? "me");   // the chats of the person before stay theirs
     const host: RnHost = {
       t: c.t, icon: c.icon, picture: c.picture, number: (p) => { const [w = "0", d = ""] = p.replace("-", "").split("."); return (p.startsWith("-") ? "−" : "") + c.number(Number(w)) + (/[1-9]/.test(d) ? `.${d}` : ""); },
       day: () => c.day, dayText: c.dayText, change: () => { const near = roNear(), top = roLog()?.scrollTop ?? 0; c.redraw(); if (view.screen !== "chat") return; if (near) roToNewest(); else roBack(top); }, me: { id: c.me ?? "me", adult: true, role, branch: "main", today: 0 }, plan: c.plan ?? "max", lang, langName: c.langName(), country: c.country(),

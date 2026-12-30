@@ -96,9 +96,13 @@ test("what to ask next, how to answer, and projects agree with the reference", (
   for (const [n, x, got] of V.ways) assert.deepEqual(R.rhWay(n, x), got);
   const projects = {}, chats = structuredClone(V.chats);
   for (const [act, a, got, after, list] of V.projects) {
-    const is = act === "save" ? R.rhProjectSave(projects, a[0], a[1], a[2], a[3]) : act === "file" ? R.rhFile((projects as Record<string, never>)[a[0]]!, a[1], a[2]) : act === "put" ? R.rhProjectPut(chats[a[0]], projects, a[1], a[2]) : R.rhProjectDelete(projects, chats, a[0], a[1]);
+    const is = act === "save" ? R.rhProjectSave(projects, a[0], a[1], a[2], a[3], a[4]) : act === "file" ? R.rhFile((projects as Record<string, never>)[a[0]]!, a[1], a[2]) : act === "put" ? R.rhProjectPut(chats[a[0]], projects, a[1], a[2]) : R.rhProjectDelete(projects, chats, a[0], a[1], a[2]);
     assert.deepEqual(is, got, `${act} ${a}`); assert.deepEqual(projects, after); assert.deepEqual(R.rhHistory(chats, "ama", "max", "2026-12-25"), list);
   }
+});
+test("a chat shared with the team agrees with the reference", () => {
+  const stores = { chats: structuredClone(V.share_start) } as unknown as R.RhStores, plain = (x: unknown): unknown => JSON.parse(JSON.stringify(x ?? null));
+  for (const [act, a, got, left] of V.sharing) { const is = act === "share" ? R.rhShare(stores, stores.chats[a[0]]!, a[1], a[2], a[3], a[4]) : act === "for" ? R.rhSharesFor(stores, a[0], a[1], a[2]) : act === "on" ? R.rhShareOn(stores, a[0], a[1], a[2], a[3], a[4]) : act === "unshare" ? R.rhUnshare(stores, a[0], a[1], a[2]) : R.rhDelete(stores, a[0], a[1]); assert.deepEqual(plain(is), got, `${act} ${a}`); assert.deepEqual(Object.keys(stores["shares"]!).sort(), left); }
 });
 test("helpers, votes, questions at a set time and changing a text agree with the reference", () => {
   const helpers = {}, chats = structuredClone(V.chats); chats.n = R.rhNew("n", "joe", "2026-12-29");

@@ -505,8 +505,8 @@ def look_back(chats, who, chat_id, question, usual=()):
     return [x for _, _, x in sorted(out, key=lambda x: (-x[0], x[1]))[:b["max"]]]
 
 
-def project_save(projects, who, project_id, name, how):
-    """A new project, or new words for one of this person's own. {"ok"} or {"ok": False, "why"}."""
+def project_save(projects, who, project_id, name, how, shared=False):
+    """A new project, or new words for one of this person's own. shared: the team may use it, each in chats of their own. {"ok"} or {"ok": False, "why"}."""
     name, how, p, held = re.sub(r"\s+", " ", name).strip(), how.strip(), CHAT["projects"], projects.get(project_id)
     if held and held["by"] != who:
         return {"ok": False, "why": "not_there"}
@@ -521,12 +521,16 @@ def project_save(projects, who, project_id, name, how):
     if not held and sum(x["by"] == who for x in projects.values()) >= p["max"]:
         return {"ok": False, "why": "too_many"}
     projects[project_id] = {**(held or {"id": project_id, "by": who, "files": []}), "name": name, "how": how}
+    projects[project_id].pop("shared", None)
+    if shared:
+        projects[project_id]["shared"] = True
     return {"ok": True}
 
 
 def project_put(chat, projects, who, project_id):
-    """Puts a kept chat in one of the person's projects, or takes it out (None)."""
-    if who != chat["by"] or not chat["kept"] or project_id is not None and projects.get(project_id, {}).get("by") != who:
+    """Puts a kept chat in one of the person's projects or one shared with the team, or takes it out (None)."""
+    p = projects.get(project_id, {})
+    if who != chat["by"] or not chat["kept"] or project_id is not None and p.get("by") != who and not p.get("shared"):
         return False
     chat.pop("project", None)
     if project_id is not None:
@@ -534,9 +538,10 @@ def project_put(chat, projects, who, project_id):
     return True
 
 
-def project_delete(projects, chats, who, project_id):
-    """The project goes with its files; its chats stay."""
-    if projects.get(project_id, {}).get("by") != who:
+def project_delete(projects, chats, who, project_id, role=""):
+    """The project goes with its files; its chats stay. Only who made it, or the owner for a shared one."""
+    p = projects.get(project_id)
+    if not p or p["by"] != who and not (role == "owner" and p.get("shared")):
         return False
     del projects[project_id]
     for c in chats.values():
@@ -923,6 +928,52 @@ def delete_all(stores, who):
     for k in mine:
         delete(stores, k, who)
     return len(mine)
+
+
+def share(stores, chat, who, role, share_id, day):
+    """A copy of this moment for the team: what was asked and the answers that were shown, never what was held back. It takes the place of an earlier copy; copies whose days are over go."""
+    s, shares = CHAT["shares"], stores.setdefault("shares", {})
+    if who != chat["by"]:
+        return {"ok": False, "why": "not_there"}
+    if not chat["kept"] or not any(t["who"] == "assistant" and t["state"] == "done" and t["text"] for t in chat["turns"]):
+        return {"ok": False, "why": "empty"}
+    if writing(chat):
+        return {"ok": False, "why": "still_writing"}
+    if any(t.get("state") == "help" for t in chat["turns"]):
+        return {"ok": False, "why": "help"}
+    old = [k for k, x in shares.items() if x["chat"] == chat["id"] or x["until"] < day]
+    if sum(x["by"] == who and k not in old for k, x in shares.items()) >= s["max"]:
+        return {"ok": False, "why": "too_many"}
+    for k in old:
+        del shares[k]
+    until = (datetime.date.fromisoformat(day) + datetime.timedelta(days=s["days"])).isoformat()
+    turns = [{"who": t["who"], "text": t["text"]} for t in chat["turns"] if t["text"] and (t["who"] == "person" or t["state"] in ("done", "stopped"))]
+    shares[share_id] = {"id": share_id, "chat": chat["id"], "by": who, "role": role, "title": chat["title"], "day": day, "until": until, "turns": turns}
+    return {"ok": True}
+
+
+def shares_for(stores, who, role, day):
+    """The copies this person may read today, the newest first: their own, those of their role, and those of a role that sees less."""
+    out = [x for x in stores.get("shares", {}).values() if x["until"] >= day and (x["by"] == who or x["role"] == role or x["role"] in CHAT["shares"]["above"].get(role, []))]
+    return sorted(sorted(out, key=lambda x: x["id"]), key=lambda x: x["day"], reverse=True)
+
+
+def unshare(stores, who, role, share_id):
+    """Ends a copy: who shared it, or the owner."""
+    x = stores.get("shares", {}).get(share_id)
+    if not x or x["by"] != who and role != "owner":
+        return False
+    del stores["shares"][share_id]
+    return True
+
+
+def share_on(stores, who, role, share_id, new_id, day):
+    """A chat of one's own that goes on from a copy. Its answers count as unchecked: the reader's own records are asked again. None when it may not be read."""
+    x = next((s for s in shares_for(stores, who, role, day) if s["id"] == share_id), None)
+    if not x:
+        return None
+    turns = [{"who": "person", "text": t["text"]} if t["who"] == "person" else {**_answer("done"), "text": t["text"], "raw": t["text"]} for t in x["turns"]]
+    return {**new_chat(new_id, who, day), "title": x["title"], "turns": turns}
 
 
 def branch(chat, i, new_id, day):
