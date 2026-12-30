@@ -230,7 +230,6 @@
   "chat:conversations.write state": ["open", "pending", "on_hold", "solved", "closed"],
   "chat:messages.write kind": "service.v1.json inbox message_kinds",
   "chat:statuses.write status": "service.v1.json contact_centre statuses",
-  "check:checks.write question": "checks.v1.json yes_no questions",
   "chat:notices.write kind": "notice.v1.json api kinds",
   "storefront:listings.write category": "market.v1.json categories",
   "pos:catalog.write unit": ["piece", "kg", "g", "litre", "ml", "pack", "box", "other"],

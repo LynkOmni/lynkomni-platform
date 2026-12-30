@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-U/G6KAM88wC8+y0OOup1oR471qz2kcQ7Q3ZZIUNPShI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lTmm5DLskyQ27I7PnX673PKc6Aj30iQH+X785dc7axU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMap</title>
 <meta name="description" content="Interactive emulator of LynkMap on a person's own phone, tablet or computer: look anywhere in the world, find a way, be guided with no internet, follow what moves and see the plans.">
@@ -14083,7 +14083,7 @@ class MapOpened {
         if (!this.state)
             return "";
         if (this.state === "wait")
-            return `<div id="mpOpened" data-wait-area data-shape="card" role="status">${this.X("loading")}</div>`;
+            return `<div id="mpOpened" data-wait-area data-shape="record" role="status">${this.X("loading")}</div>`;
         if (!x)
             return `<section id="mpOpened"><p role="status" class="mp-said">${this.X(this.state === "gone" ? "mp_op_gone" : "mp_op_offline")}</p>${this.state === "offline" ? `<div class="mp-row">${this.h.btn("op-again", this.h.t("action_retry"), { main: true })}</div>` : ""}${back}</section>`;
         const said = this.said ? `<p role="status" class="mp-said">${this.h.esc(this.said)}</p>` : "";

@@ -32,7 +32,7 @@ export class MapOpened {
   private show(): void { const x = this.thing; if (x) this.h.show(this.points()); }
   points(): LocPlace[] { const x = this.thing; return !x ? [] : x.kind === "list" ? x.places.map((p) => p.at) : x.at ? [x.at] : []; }
   html(): string {
-    const x = this.thing, back = `<div class="mp-row">${this.h.btn("op-close", this.h.t("mp_v_back"))}</div>`; if (!this.state) return ""; if (this.state === "wait") return `<div id="mpOpened" data-wait-area data-shape="card" role="status">${this.X("loading")}</div>`;
+    const x = this.thing, back = `<div class="mp-row">${this.h.btn("op-close", this.h.t("mp_v_back"))}</div>`; if (!this.state) return ""; if (this.state === "wait") return `<div id="mpOpened" data-wait-area data-shape="record" role="status">${this.X("loading")}</div>`;
     if (!x) return `<section id="mpOpened"><p role="status" class="mp-said">${this.X(this.state === "gone" ? "mp_op_gone" : "mp_op_offline")}</p>${this.state === "offline" ? `<div class="mp-row">${this.h.btn("op-again", this.h.t("action_retry"), { main: true })}</div>` : ""}${back}</section>`;
     const said = this.said ? `<p role="status" class="mp-said">${this.h.esc(this.said)}</p>` : "";
     if (x.kind === "place") return `<section id="mpOpened"><p class="mp-sub">${this.X("mp_op_place")}</p><h2>${this.h.esc(x.name)}</h2><p>${this.h.esc(x.landmark)}</p>${x.photo ? pictureHtml(x.photo, this.h.t("mp_ph_of", { name: x.name }), "4 / 3") : ""}${said}<div class="mp-row">${this.h.btn("op-go", this.h.t("mp_go_here"), { main: true })}${this.h.btn("op-keep", this.h.t("mp_save"))}</div>${back}</section>`;
