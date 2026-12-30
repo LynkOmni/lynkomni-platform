@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Sidene dine og KI-assistentene",
   "qy_aa_came": "Besøk fra KI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Siste 28 dager: {a} av {b}. De 28 dagene før: {c} av {d}.",
   "qy_ak": "Adresser som ligner på din",
   "qy_ak_sub": "De finnes og er bare litt annerledes enn din. De kan tilhøre hvem som helst, så se før du dømmer. Søkt etter:",
+  "qy_akq": "Spørsmål teamet ditt har lagret",
+  "qy_akq_do": "Lagre det for teamet",
   "qy_al": "Alle nettstedene dine",
   "qy_al_row": "Besøk: {a}. Før: {b}.",
   "qy_al_sub": "De siste 28 dagene ved siden av de 28 dagene før.",

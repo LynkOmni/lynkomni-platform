@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Halaman Anda dan asisten AI",
   "qy_aa_came": "Kunjungan dari AI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "28 hari terakhir: {a} dari {b}. 28 hari sebelumnya: {c} dari {d}.",
   "qy_ak": "Alamat yang mirip alamat Anda",
   "qy_ak_sub": "Alamat ini memang ada dan bedanya sedikit sekali. Bisa milik siapa saja, jadi lihat dulu sebelum menilai. Dicari pada:",
+  "qy_akq": "Pertanyaan yang disimpan tim Anda",
+  "qy_akq_do": "Simpan untuk tim",
   "qy_al": "Semua situs Anda",
   "qy_al_row": "Kunjungan: {a}. Sebelumnya: {b}.",
   "qy_al_sub": "28 hari terakhir di samping 28 hari sebelumnya.",

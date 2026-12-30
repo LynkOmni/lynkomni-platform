@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "您的页面和 AI 助手",
   "qy_aa_came": "来自 AI 的访问",
@@ -93,6 +93,8 @@
   "qy_aj_row": "过去 28 天：{b} 个中有 {a} 个。之前的 28 天：{d} 个中有 {c} 个。",
   "qy_ak": "与您的地址相似的网址",
   "qy_ak_sub": "这些网址确实存在，与您的只有细微差别。它们可能属于任何人，请先查看再判断。查找日期：",
+  "qy_akq": "您团队保存的问题",
+  "qy_akq_do": "为团队保存",
   "qy_al": "您的所有网站",
   "qy_al_row": "访问：{a}。之前：{b}。",
   "qy_al_sub": "最近 28 天与之前 28 天并列显示。",

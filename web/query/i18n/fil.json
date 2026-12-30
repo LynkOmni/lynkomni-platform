@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Ang iyong mga pahina at mga AI assistant",
   "qy_aa_came": "Mga bisita mula sa AI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Huling 28 araw: {a} sa {b}. Ang 28 araw bago nito: {c} sa {d}.",
   "qy_ak": "Mga address na kahawig ng sa iyo",
   "qy_ak_sub": "Totoong umiiral ang mga ito at kaunting-kaunti lang ang pagkakaiba sa iyo. Maaaring pag-aari ng kahit sino, kaya tingnan muna bago humusga. Hinanap noong:",
+  "qy_akq": "Mga tanong na itinabi ng iyong team",
+  "qy_akq_do": "Itabi para sa team",
   "qy_al": "Lahat ng website mo",
   "qy_al_row": "Mga pagbisita: {a}. Dati: {b}.",
   "qy_al_sub": "Ang huling 28 araw sa tabi ng 28 araw bago nito.",

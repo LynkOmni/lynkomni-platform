@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Vaše stranice i AI asistenti",
   "qy_aa_came": "Posjeti od AI-ja",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Zadnjih 28 dana: {a} od {b}. Prethodnih 28 dana: {c} od {d}.",
   "qy_ak": "Adrese koje nalikuju vašoj",
   "qy_ak_sub": "One postoje i vrlo se malo razlikuju od vaše. Mogu biti bilo čije, zato pogledajte prije nego što sudite. Traženo:",
+  "qy_akq": "Pitanja koja je spremio vaš tim",
+  "qy_akq_do": "Spremi za tim",
   "qy_al": "Sva vaša web-mjesta",
   "qy_al_row": "Posjeti: {a}. Prije: {b}.",
   "qy_al_sub": "Posljednjih 28 dana pokraj prethodnih 28 dana.",

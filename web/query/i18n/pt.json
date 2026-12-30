@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "As suas páginas e os assistentes de IA",
   "qy_aa_came": "Visitas vindas da IA",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Últimos 28 dias: {a} de {b}. Os 28 dias anteriores: {c} de {d}.",
   "qy_ak": "Endereços parecidos com o seu",
   "qy_ak_sub": "Existem e diferem muito pouco do seu. Podem ser de qualquer pessoa, por isso veja antes de julgar. Procurados em:",
+  "qy_akq": "Perguntas guardadas pela sua equipa",
+  "qy_akq_do": "Guardar para a equipa",
   "qy_al": "Todos os seus sites",
   "qy_al_row": "Visitas: {a}. Antes: {b}.",
   "qy_al_sub": "Os últimos 28 dias ao lado dos 28 dias anteriores.",

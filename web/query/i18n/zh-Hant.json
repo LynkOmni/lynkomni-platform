@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "您的頁面和 AI 助理",
   "qy_aa_came": "來自 AI 的造訪",
@@ -93,6 +93,8 @@
   "qy_aj_row": "過去 28 天：{b} 個中有 {a} 個。之前的 28 天：{d} 個中有 {c} 個。",
   "qy_ak": "與您的地址相似的網址",
   "qy_ak_sub": "這些網址確實存在，與您的只有細微差別。它們可能屬於任何人，請先查看再判斷。查找日期：",
+  "qy_akq": "您團隊儲存的問題",
+  "qy_akq_do": "為團隊儲存",
   "qy_al": "您的所有網站",
   "qy_al_row": "造訪：{a}。之前：{b}。",
   "qy_al_sub": "最近 28 天與之前 28 天並列顯示。",

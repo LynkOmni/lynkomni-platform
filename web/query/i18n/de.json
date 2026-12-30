@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Ihre Seiten und KI-Assistenten",
   "qy_aa_came": "Besuche durch KI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Letzte 28 Tage: {a} von {b}. Die 28 Tage davor: {c} von {d}.",
   "qy_ak": "Adressen, die Ihrer ähneln",
   "qy_ak_sub": "Sie gibt es wirklich, und sie weichen nur wenig von Ihrer ab. Sie können jedem gehören, also erst ansehen, dann urteilen. Gesucht am:",
+  "qy_akq": "Von Ihrem Team gespeicherte Fragen",
+  "qy_akq_do": "Für das Team speichern",
   "qy_al": "Alle Ihre Websites",
   "qy_al_row": "Besuche: {a}. Davor: {b}.",
   "qy_al_sub": "Die letzten 28 Tage neben den 28 Tagen davor.",

@@ -294,3 +294,8 @@ test("Google's file by countries and devices in the reader's own language, and t
   const v = make(), plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); let h = plain(); h = h.slice(h.indexOf("Your pages in Google's AI answers")); assert.match(h, /Countries<\/h3>.*?<b>(RW|Rwanda)<\/b><span>Shown: 2310 · Clicks: 48 \(2\.1%\)/s); assert.match(h, /What they use<\/h3>.*?<b>Phone<\/b><span>Shown: 2260/s);
   assert.doesNotMatch(plain(), /Words assistants use for this question/); v.act("xaread"); assert.match(plain(), /Words assistants use for this question<\/h3><p class="qv-sub">From at least 3 answers[^<]*<\/p>.*?<b>opening hours<\/b><span>In 4 of 5 answers · Not on your page \/rye<.*?<b>fresh<\/b><span>In 4 of 5 answers · On your page \/rye</s);
 });
+
+test("a question a person typed is kept for the whole team and answered anew each time", () => {
+  const v = make(), q = (v as unknown as { w: ReturnType<typeof qsWorld> }).w.live; v.act("who:Ama"); v.act("go:home"); v.f["ask"] = W["qy_ask_visits"]!; v.act("ask"); assert.ok(v.draw().includes('data-qy="askkeep"')); v.act("askkeep"); assert.deepEqual(q.views(q.sites.keys().next().value!).filter((x) => x.list === "ask").map((x) => x.set), [{ ask: W["qy_ask_visits"]! }]);
+  assert.ok(!v.draw().includes('data-qy="askkeep"'), "kept once"); v.act("who:Joel"); v.act("go:home"); v.f["ask"] = ""; const b = /data-qy="(askgo:\d+)"/.exec(v.draw()); assert.ok(b); v.act(b[1]!); assert.equal(v.f["ask"], W["qy_ask_visits"]); assert.ok(v.draw().includes('class="qv-ans"')); v.act("who:Ama"); v.act("go:home"); v.act(b[1]!.replace("askgo", "viewout")); assert.ok(!v.draw().includes("askgo:"));
+});

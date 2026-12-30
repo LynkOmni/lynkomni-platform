@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Az Ön oldalai és az AI-asszisztensek",
   "qy_aa_came": "Látogatások az AI-tól",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Elmúlt 28 nap: {b} közül {a}. Az azt megelőző 28 nap: {d} közül {c}.",
   "qy_ak": "Az Önéhez hasonló címek",
   "qy_ak_sub": "Ezek léteznek, és alig térnek el az Önétől. Bárkié lehetnek, ezért nézze meg, mielőtt ítél. Keresés napja:",
+  "qy_akq": "A csapata által megőrzött kérdések",
+  "qy_akq_do": "Megőrzés a csapatnak",
   "qy_al": "Az Ön összes webhelye",
   "qy_al_row": "Látogatások: {a}. Korábban: {b}.",
   "qy_al_sub": "Az utolsó 28 nap a megelőző 28 nap mellett.",

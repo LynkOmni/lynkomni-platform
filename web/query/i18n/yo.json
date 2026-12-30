@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Àwọn ojú ìwé yín àti àwọn olùrànlọ́wọ́ AI",
   "qy_aa_came": "Àbẹ̀wò láti AI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Ọjọ́ 28 tó kọjá: {a} lára {b}. Ọjọ́ 28 tó ṣáájú ìyẹn: {c} lára {d}.",
   "qy_ak": "Àwọn àdírẹ́sì tó jọ tiyín",
   "qy_ak_sub": "Wọ́n wà lóòótọ́, ìyàtọ̀ wọn sí tiyín kéré gan-an. Wọ́n lè jẹ́ ti ẹnikẹ́ni, nítorí náà ẹ wò ó kí ẹ tó dájọ́. Ọjọ́ tí a wá wọn:",
+  "qy_akq": "Àwọn ìbéèrè tí ẹgbẹ́ yín fi pamọ́",
+  "qy_akq_do": "Fi pamọ́ fún ẹgbẹ́",
   "qy_al": "Gbogbo ojúlé yín",
   "qy_al_row": "Ìbẹ̀wò: {a}. Tẹ́lẹ̀: {b}.",
   "qy_al_sub": "Ọjọ́ 28 tó kọjá lẹ́gbẹ̀ẹ́ ọjọ́ 28 tó ṣáájú rẹ̀.",

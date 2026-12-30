@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Twoje strony i asystenci AI",
   "qy_aa_came": "Wizyty od AI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Ostatnie 28 dni: {a} z {b}. Poprzednie 28 dni: {c} z {d}.",
   "qy_ak": "Adresy podobne do Twojego",
   "qy_ak_sub": "Istnieją i różnią się od Twojego tylko trochę. Mogą należeć do każdego, więc najpierw sprawdź, potem oceniaj. Szukano:",
+  "qy_akq": "Pytania zachowane przez zespół",
+  "qy_akq_do": "Zachowaj dla zespołu",
   "qy_al": "Wszystkie Twoje witryny",
   "qy_al_row": "Wizyty: {a}. Wcześniej: {b}.",
   "qy_al_sub": "Ostatnie 28 dni obok 28 dni wcześniejszych.",

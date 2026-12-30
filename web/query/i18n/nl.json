@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Uw pagina's en AI-assistenten",
   "qy_aa_came": "Bezoeken via AI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Laatste 28 dagen: {a} van {b}. De 28 dagen ervoor: {c} van {d}.",
   "qy_ak": "Adressen die op het uwe lijken",
   "qy_ak_sub": "Ze bestaan echt en wijken maar heel weinig af van het uwe. Ze kunnen van iedereen zijn, dus kijk eerst en oordeel dan. Gezocht op:",
+  "qy_akq": "Vragen die uw team bewaarde",
+  "qy_akq_do": "Bewaren voor het team",
   "qy_al": "Al uw websites",
   "qy_al_row": "Bezoeken: {a}. Daarvoor: {b}.",
   "qy_al_sub": "De laatste 28 dagen naast de 28 dagen ervoor.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Your pages and AI assistants",
   "qy_aa_came": "Visits from AI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Last 28 days: {a} of {b}. The 28 days before: {c} of {d}.",
   "qy_ak": "Addresses that look like yours",
   "qy_ak_sub": "They exist and differ from yours by very little. They can belong to anybody, so look before you judge. Looked for on:",
+  "qy_akq": "Questions your team kept",
+  "qy_akq_do": "Keep it for the team",
   "qy_al": "All your websites",
   "qy_al_row": "Visits: {a}. Before: {b}.",
   "qy_al_sub": "The last 28 days beside the 28 days before.",

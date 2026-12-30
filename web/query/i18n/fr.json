@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Vos pages et les assistants IA",
   "qy_aa_came": "Visites venues de l'IA",
@@ -93,6 +93,8 @@
   "qy_aj_row": "28 derniers jours : {a} sur {b}. Les 28 jours précédents : {c} sur {d}.",
   "qy_ak": "Adresses qui ressemblent à la vôtre",
   "qy_ak_sub": "Elles existent et diffèrent très peu de la vôtre. Elles peuvent être à n’importe qui : regardez avant de juger. Cherchées le :",
+  "qy_akq": "Questions gardées par votre équipe",
+  "qy_akq_do": "La garder pour l’équipe",
   "qy_al": "Tous vos sites",
   "qy_al_row": "Visites : {a}. Avant : {b}.",
   "qy_al_sub": "Les 28 derniers jours à côté des 28 jours d’avant.",

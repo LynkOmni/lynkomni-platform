@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Au itulau ma fesoasoani AI",
   "qy_aa_came": "Asiasiga mai le AI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Aso e 28 ua tuanaʻi: {a} mai le {b}. O aso e 28 na muamua atu: {c} mai le {d}.",
   "qy_ak": "Tuatusi e pei o lau tuatusi",
   "qy_ak_sub": "O loʻo iai nei tuatusi ma e laʻitiiti lava le eseesega ma lau tuatusi. Atonu e a soʻo se tasi, o lea vaʻai muamua. Aso na suʻe ai:",
+  "qy_akq": "Fesili na teu e lau ʻau",
+  "qy_akq_do": "Teu mo le ʻau",
   "qy_al": "Au upega tafailagi uma",
   "qy_al_row": "Asiasiga: {a}. Muamua: {b}.",
   "qy_al_sub": "O aso mulimuli e 28 i tafatafa o aso e 28 na muamua atu.",

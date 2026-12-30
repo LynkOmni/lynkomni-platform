@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Sayfalarınız ve yapay zekâ asistanları",
   "qy_aa_came": "Yapay zekâdan gelen ziyaretler",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Son 28 gün: {b} içinden {a}. Ondan önceki 28 gün: {d} içinden {c}.",
   "qy_ak": "Sizinkine benzeyen adresler",
   "qy_ak_sub": "Bunlar gerçekten var ve sizinkinden çok az farklı. Herkese ait olabilir, bu yüzden yargılamadan önce bakın. Arandığı gün:",
+  "qy_akq": "Ekibinizin sakladığı sorular",
+  "qy_akq_do": "Ekip için sakla",
   "qy_al": "Tüm siteleriniz",
   "qy_al_row": "Ziyaretler: {a}. Önceden: {b}.",
   "qy_al_sub": "Son 28 gün, ondan önceki 28 günün yanında.",

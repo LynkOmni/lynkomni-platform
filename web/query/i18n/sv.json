@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Dina sidor och AI-assistenterna",
   "qy_aa_came": "Besök från AI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Senaste 28 dagarna: {a} av {b}. De 28 dagarna före: {c} av {d}.",
   "qy_ak": "Adresser som liknar din",
   "qy_ak_sub": "De finns och skiljer sig mycket lite från din. De kan tillhöra vem som helst, så titta innan du dömer. Sökt den:",
+  "qy_akq": "Frågor som ditt team har sparat",
+  "qy_akq_do": "Spara den för teamet",
   "qy_al": "Alla dina webbplatser",
   "qy_al_row": "Besök: {a}. Före: {b}.",
   "qy_al_sub": "De senaste 28 dagarna bredvid de 28 dagarna före.",

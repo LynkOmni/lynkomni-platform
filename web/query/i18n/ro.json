@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Paginile dumneavoastră și asistenții AI",
   "qy_aa_came": "Vizite de la AI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "Ultimele 28 de zile: {a} din {b}. Cele 28 de zile dinainte: {c} din {d}.",
   "qy_ak": "Adrese care seamănă cu a dumneavoastră",
   "qy_ak_sub": "Ele există și diferă foarte puțin de a dumneavoastră. Pot fi ale oricui, așa că priviți înainte de a judeca. Căutate la:",
+  "qy_akq": "Întrebări păstrate de echipa dvs.",
+  "qy_akq_do": "Păstrează pentru echipă",
   "qy_al": "Toate site-urile dumneavoastră",
   "qy_al_row": "Vizite: {a}. Înainte: {b}.",
   "qy_al_sub": "Ultimele 28 de zile alături de cele 28 dinainte.",

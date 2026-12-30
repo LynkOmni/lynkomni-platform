@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Halaman anda dan pembantu AI",
   "qy_aa_came": "Lawatan daripada AI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "28 hari yang lalu: {a} daripada {b}. 28 hari sebelumnya: {c} daripada {d}.",
   "qy_ak": "Alamat yang mirip alamat anda",
   "qy_ak_sub": "Alamat ini memang wujud dan bezanya sedikit sahaja. Ia boleh jadi milik sesiapa, jadi lihat dahulu sebelum menilai. Dicari pada:",
+  "qy_akq": "Soalan yang disimpan pasukan anda",
+  "qy_akq_do": "Simpan untuk pasukan",
   "qy_al": "Semua laman web anda",
   "qy_al_row": "Lawatan: {a}. Sebelum ini: {b}.",
   "qy_al_sub": "28 hari terakhir di sebelah 28 hari sebelumnya.",

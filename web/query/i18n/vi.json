@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "4827dcc48091468ceaa3178aaa74385a098e88e17ae1a345add175b384e707f1",
+ "source_sha256": "704c9811b50fdcc6fb0bfce66d59fbd43661b52274cdd2154117cde2de197629",
  "texts": {
   "qy_aa": "Các trang của bạn và trợ lý AI",
   "qy_aa_came": "Lượt truy cập từ AI",
@@ -93,6 +93,8 @@
   "qy_aj_row": "28 ngày qua: {a} trên {b}. 28 ngày trước đó: {c} trên {d}.",
   "qy_ak": "Địa chỉ giống địa chỉ của bạn",
   "qy_ak_sub": "Các địa chỉ này có thật và chỉ khác một chút. Chúng có thể là của bất kỳ ai, nên hãy xem trước khi đánh giá. Tìm vào ngày:",
+  "qy_akq": "Câu hỏi nhóm bạn đã lưu",
+  "qy_akq_do": "Lưu cho cả nhóm",
   "qy_al": "Tất cả trang web của bạn",
   "qy_al_row": "Lượt truy cập: {a}. Trước đó: {b}.",
   "qy_al_sub": "28 ngày gần nhất bên cạnh 28 ngày trước đó.",
