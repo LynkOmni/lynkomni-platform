@@ -21,8 +21,8 @@ export const nodePush: PushAsk = (url, headers, body) => new Promise((ok, bad) =
 /** Asks a newsletter to stop: only out into the world, and nothing of the answer is kept but its number. */
 export const nodePoster: Poster = (url, type, body, more = {}) => nodePush(url, { ...more, "content-type": type, "user-agent": "Mozilla/5.0" }, new TextEncoder().encode(body));
 /** `site` is the address people type. `behind` says that our own machine in front tells who is calling; without it that word is not believed. */
-export function web(front: Front, o: { site: string; behind?: boolean; broke?: (e: unknown) => void }): Server {
-  const home = new URL(o.site), most = MOST_FILE + 1024;
+export function web(front: Front, o: { site: string; /** The largest question it takes. */ most?: number; behind?: boolean; broke?: (e: unknown) => void }): Server {
+  const home = new URL(o.site), most = o.most ?? MOST_FILE + 1024;
   return createServer((q: Incoming, a) => {
     void (async () => {
       if (Number(q.headers["content-length"] ?? 0) > most) { a.writeHead(413); a.end(); q.destroy(); return; } const parts: Uint8Array[] = []; let n = 0; for await (const b of q) { n += b.length; if (n > most) { a.writeHead(413); a.end(); q.destroy(); return; } parts.push(b); }
