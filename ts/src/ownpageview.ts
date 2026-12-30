@@ -175,7 +175,7 @@ export function ownPageHtml(L: OwpLook, st: OwpState): string {
 const owpSaid = (L: OwpLook, kind: string, a: string): string => (kind === "several" ? a.split("\n").join(", ") : kind === "yes" ? L.t(a === "yes" ? "owp_yes" : "owp_no") : a);
 export function ownPageAct(L: OwpLook, st: OwpState, act: string): boolean {
   const out = /^owpout:(print|pdf|docx|xlsx|csv)$/.exec(act); if (out) { const T = [...owpMine(st), ...owpAlong(st)].find((x) => x.id === st.open), n = owpWhole(st).look.name || st.looks.now.get("main")!.look.name; if (T) deliverOutput(ohhDoc({ ...L, business: n }, st.D, T, true, n), out[1] as OutputKind); return false; }
-  const m = /^owp:([a-z]+)(?::(.+))?$/.exec(act); if (!m || m[1] === "signin") return false; if (!st.online && !OWP_HERE.test(act)) { st.msg = { level: "info", text: L.t("ohj_needs") }; return true; } const what = m[1], a = m[2] ?? "", { t } = L; st.msg = null; const w = owpWhole(st);
+  const m = /^owp:([a-z]+)(?::(.*))?$/.exec(act); if (!m || m[1] === "signin") return false; if (!st.online && !OWP_HERE.test(act)) { st.msg = { level: "info", text: L.t("ohj_needs") }; return true; } const what = m[1], a = m[2] ?? "", { t } = L; st.msg = null; const w = owpWhole(st);
   if (what === "search") return true;
   if (what === "read") { st.article = a; return true; } if (what === "close") { st.article = ""; return true; }
   if (what === "yes" || what === "no") { if (!st.helped.includes(a)) { st.D.helped(a, what === "yes"); st.helped.push(a); } return true; }

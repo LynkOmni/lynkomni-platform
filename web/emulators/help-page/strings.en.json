@@ -210,5 +210,12 @@
  "cw_translation": "Translation",
  "ohj_needs": "This needs the internet. What you write waits here and goes by itself.",
  "ohj_held": "Not sent: this ticket changed while you were offline. Read it, then send it again.",
- "pt_pkind_news": "News"
+ "pt_pkind_news": "News",
+ "ohu_me_too": "I have this too",
+ "ohu_signed_in": "Only people who sign in may ask",
+ "ohz_sent": "Your question is now with {business}.",
+ "ohz_ask": "{business} can help you with this. May we send them your question?",
+ "ohz_only": "Only these words go:",
+ "ohz_yes": "Yes, send it",
+ "olb_files": "Files with the article"
 }

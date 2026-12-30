@@ -487,7 +487,7 @@ function deskAct(L: OhvLook, st: OhvState, act: string): boolean {
   m = /^ohrout:(print|pdf|docx|xlsx|csv)$/.exec(act); if (m) { const d = ohrDoc(L, st); if (d) deliverOutput(d, m[1] as OutputKind); return false; }
   m = /^ohtout:(print|pdf|docx|xlsx|csv)$/.exec(act); if (m) { const T = D.sees(st.me, st.open); if (T && !D.needsWhy(st.me, T.id, st.now)) deliverOutput(ohhDoc(L, D, T, false), m[1] as OutputKind); return false; }
   if (act.startsWith("ohb:")) { const r = ohhAct(L, st.h, ohvHost(L, st), act); if (!r) return false; if (r.open) { st.view = ""; deskAct(L, st, `ohv:open:${r.open}`); } st.msg = r.msg; st.read = D.find(st.open)?.messages.length ?? 0; return true; }
-  m = /^ohv:([a-z_]+)(?::(.+))?$/.exec(act); if (!m) return false; const what = m[1]!, a = m[2] ?? "", say = (r: OhRes, f = { label: "sul_to", focus: "ohvTo" }, done?: string): boolean => { st.msg = ohvSaid(t, r, f, done); return true; };
+  m = /^ohv:([a-z_]+)(?::(.*))?$/.exec(act); if (!m) return false; const what = m[1]!, a = m[2] ?? "", say = (r: OhRes, f = { label: "sul_to", focus: "ohvTo" }, done?: string): boolean => { st.msg = ohvSaid(t, r, f, done); return true; };
   st.msg = null; const T = st.open ? D.find(st.open) : undefined;
   if (what === "seek") { st.rows = 20; return true; }
   if (what === "open") { st.h = newOhhState(); st.open = a; st.draft = ""; st.own = true; st.tool = ""; st.note = ""; st.warn = []; st.details = ""; st.tie = []; st.all = ""; st.sure = false; st.whyOpen = ""; st.reply = {}; st.learn = ""; st.names = []; st.see = null; D.readNamed(st.me, a); st.read = D.find(a)?.messages.length ?? 0; return true; }

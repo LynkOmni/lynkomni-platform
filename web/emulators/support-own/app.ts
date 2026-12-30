@@ -97,6 +97,8 @@ function pageTab(): string {
 }
 
 /** A sample logo, drawn here: a basket with two leaves. */
+/** The same drawing as a file, so that a sample picture really opens. */
+function samplePicture(): Blob { const b = atob(sampleLogo().split(",")[1]!); return new Blob([Uint8Array.from(b, (x) => x.charCodeAt(0))], { type: "image/png" }); }
 function sampleLogo(): string {
   const c = document.createElement("canvas"); c.width = c.height = 160; const g = c.getContext("2d")!, css = getComputedStyle(document.documentElement), col = (k: string, or: string): string => css.getPropertyValue(k).trim() || or;
   g.fillStyle = col("--on-brand", "white"); g.fillRect(0, 0, 160, 160); g.fillStyle = col("--status-confirmed-text", "green"); g.beginPath(); g.moveTo(24, 78); g.lineTo(136, 78); g.lineTo(118, 134); g.lineTo(42, 134); g.closePath(); g.fill(); g.beginPath(); g.ellipse(62, 52, 26, 12, -0.7, 0, 7); g.ellipse(100, 50, 28, 12, 0.6, 0, 7); g.fill(); return c.toDataURL("image/png");
@@ -176,7 +178,7 @@ function stage(k: Stage): void {
 /** A sample of articles: one with a piece of text used in many and a file, and one for the helpers only. */
 function libraryOf(o: ReturnType<typeof newOhvState>): { D: OwnHelpDesk; lang: string } {
   const D = o.D, lang = W.htmlLang().split("-")[0]!, a = D.articles[0]!; D.setBlock("ama", "", t("ohv_hours"), { [lang]: V.hours || "08:00 – 18:00" }, at(8)); a.text = { [lang]: `${Object.values(a.text)[0]!}\n\n${t("ohv_hours")}: {{${t("ohv_hours")}}}` };
-  a.files = [{ id: "f1", name: "guide.pdf", size: 240000, state: "safe" }]; const b = D.addArticle("ama", { title: { [lang]: t("sup_is_order_wrong") }, text: { [lang]: t("ohg_hint") }, live: true }, at(8)).id!; D.showArticle("ama", b, true, at(8)); D.setReaders("ama", b, "team", at(8)); D.setCheck("ama", b, 6, at(8)); return { D, lang };
+  a.files = [{ id: "f1", name: "guide.pdf", size: 240000, state: "safe" }]; o.files.set("f1", new Blob(["%PDF-1.7 sample"], { type: "application/pdf" })); const b = D.addArticle("ama", { title: { [lang]: t("sup_is_order_wrong") }, text: { [lang]: t("ohg_hint") }, live: true }, at(8)).id!; D.showArticle("ama", b, true, at(8)); D.setReaders("ama", b, "team", at(8)); D.setCheck("ama", b, 6, at(8)); return { D, lang };
 }
 /** A help page with questions of its own, which a helper can also send in a ticket. */
 function formLook(): void {
@@ -330,7 +332,7 @@ function deskStage(k: Stage): boolean {
   }
   else if (k === "a_picture_large" || k === "an_answer_with_signs") {
     V.tab = "work"; press(`ohv:open:${jean}`); if (k === "an_answer_with_signs") { ownDeskSay(L, O, `**${t("ohg_eg")}**\n${t("ohg_hint").split("\n").map((x, i) => `${i + 1}. ${x}`).join("\n")}\n[example.com](https://example.com)`); press("ohv:put:list"); }
-    else { O.D.attach("jean", jean, { id: "f7", name: "box.png", size: 184_000 }, at(10)); O.D.checked(jean, "f7", "safe", at(10)); O.see = { id: "f7", src: sampleLogo() }; }
+    else { O.D.attach("jean", jean, { id: "f7", name: "box.png", size: 184_000 }, at(10)); O.D.checked(jean, "f7", "safe", at(10)); O.files.set("f7", samplePicture()); O.see = { id: "f7", src: sampleLogo() }; }
   }
   else if (k === "a_file_on_its_way") { V.tab = "work"; press(`ohv:open:${jean}`); const pdf = new TextEncoder().encode("%PDF-1.7 sample"); ownDeskFile(L, O, "f1", { name: "invoice-2101.pdf", size: 48_200, head: pdf, blob: new Blob([pdf]) }); }
   else if (k === "a_held_file") { V.tab = "work"; O.D.attach("jean", jean, { id: "f2", name: "photo.jpg", size: 2_340_000 }, at(10)); O.D.checked(jean, "f2", "held", at(10)); O.files.set("f2", new Blob(["%PDF-1.7 sample"])); press(`ohv:open:${jean}`); }
@@ -385,8 +387,8 @@ function deskStage(k: Stage): boolean {
 }
 /** An answer: what masking found is shown first, then the engine keeps it, or holds it when someone else wrote meanwhile. */
 function send(sure: boolean): void {
-  if (V.tab === "page" && P) { const r = prepareSend(CHAT, t, P.draft); if (r.text === "") return; if (r.found.length && !sure) P.warn = r.found; else if (ownPageSay(P, r.text).ok) LOG.emit("CustomerWrote", { conversation: P.open }, "server"); draw(); return; }
-  const r = prepareSend(CHAT, t, O.draft); if (r.text === "") return; if (r.found.length && !sure) O.warn = r.found; else if (ownDeskSay(olook(), O, r.text)) LOG.emit("ConversationReplied", { conversation: O.open }, "server"); draw(); }
+  if (V.tab === "page" && P) { const r = prepareSend(CHAT, t, P.draft); if (r.text === "") { document.getElementById("chIn")?.focus(); return; } if (r.found.length && !sure) P.warn = r.found; else if (ownPageSay(P, r.text).ok) LOG.emit("CustomerWrote", { conversation: P.open }, "server"); draw(); return; }
+  const r = prepareSend(CHAT, t, O.draft); if (r.text === "") { document.getElementById("chIn")?.focus(); return; } if (r.found.length && !sure) O.warn = r.found; else if (ownDeskSay(olook(), O, r.text)) LOG.emit("ConversationReplied", { conversation: O.open }, "server"); draw(); }
 /** Plays one set of tones, only because the person asked to hear it, at their own volume. */
 function listen(i: number): void { alertRing((SUPPORT_PLANS.look.parts.sounds[i] ?? []) as [number, number][], (SOUNDS.volume_gain as Readonly<Record<string, number>>)[loadPrefs().volume] ?? 0.06); }
 /** A change made by leaving a box is drawn once the press that left it is over, so that press is never lost, and the place typed in stays. */

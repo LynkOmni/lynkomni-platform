@@ -61,7 +61,7 @@ export function ohhLogHtml(L: OhhLook, K: OhhKit, D: OwnHelpDesk, h: OhhState, m
 export interface OhhHost { D: OwnHelpDesk; me: string; now: number; open: string; /** How many messages the helper has seen. */ read: number; forms: (brand: string, lang: string) => readonly OhhForm[]; say: (r: { ok: boolean; why?: string; limit?: number }, field?: { label: string; focus: string }, done?: string) => Notice }
 /** One press: the message to show, and the ticket to open. null: not one of these. */
 export function ohhAct(L: OhhLook, h: OhhState, H: OhhHost, act: string): { msg: Notice | null; open?: string } | null {
-  const m = /^ohb:([a-z]+)(?::(.+))?$/.exec(act); if (!m) return null; const what = m[1]!, a = m[2] ?? "", { D, me, now } = H, quiet = { msg: null };
+  const m = /^ohb:([a-z]+)(?::(.*))?$/.exec(act); if (!m) return null; const what = m[1]!, a = m[2] ?? "", { D, me, now } = H, quiet = { msg: null };
   if (what === "tool") { h.tool = h.tool === a ? "" : a as OhhState["tool"]; h.sure = ""; return quiet; }
   if (what === "urgent") return { msg: H.say(D.setUrgent(me, H.open, !D.find(H.open)?.urgent, now)) };
   if (what === "until") { const r = D.setAside(me, H.open, Number(a), now); if (r.ok) h.tool = ""; return { msg: H.say(r) }; }

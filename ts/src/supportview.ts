@@ -184,6 +184,7 @@ export function supportAct(H: LiveSupport, st: SupState, act: string, L?: SupLoo
   if (what === "thanks") { H.thanks(me, a, st.now); return true; }
   if (what === "file" && L) { const c = H.find(a); if (c && H.forPerson(me, a)) deliverOutput(scHistory(c, { t: L.t, when: L.when, name: L.first, lang: L.lang, dir: L.dir ?? "ltr", me }), b as OutputKind); return false; }
   if (what === "solved") return H.solvedByAssist(a, st.now).ok;
+  if (what === "notsolved") { if (!H.forPerson(me, a)) return false; const r = H.write(a, L ? L.t("sup_not_solved") : "Not solved", st.now, me); if (r.ok) st.open = r.id!; return r.ok; }      // the person's own words, as if typed: the same helper goes on
   if (what === "time") { const id = st.open; return timeChoiceAct(st.time, a, { choose: (at) => H.chooseTime(id, at, st.now).ok, back: () => H.giveBackTime(id, st.now).ok }); }
   if (what === "message") return H.messageMe(a, st.now).ok;
   if (what === "yes" || what === "no") return H.answerConsent(me, a, what === "yes", st.now).ok;

@@ -174,10 +174,10 @@ function act(a: string): void {
   if (area === "aw") { WD.me = V.me; if (wrongDeskAct(WR, WD, t, S.online, (s) => NEWEST[s] ?? 0, V.now, a)) draw(); return; }
   if (area === "adk") { AV.me = V.me; if (adDeskAct(AD, AV, t, S.online, V.now, a)) draw(); return; }
   if (area === "sas") { const n = H.cases.length; if (supportAsideAct(H, SAS, { t, esc, when: wlook().when }, V.me, S.online, S.lang, V.now, a)) { if (H.cases.length > n) LOG.emit("CustomerAsked", { conversation: H.cases.at(-1)!.id }, "server"); draw(); } return; }
-  if (area !== "sud") return;
+  if (area !== "sud" && area !== "stc") return;
   AV.msg = null;
   WD.msg = null;
-  if (what === "wait") { send(V.draft, false, true); return; }
+  if (area === "sud" && what === "wait") { send(V.draft, false, true); return; }
   const before = H.cases.flatMap((c) => c.lines).length;
   if (supportLeadAct(H, V, t, a) || supportDeskAct(H, A, V, t, a, Object.keys(DATA.i18n))) { if (H.cases.flatMap((c) => c.lines).length > before) LOG.emit("ConversationHandedOver", { from: "helper", to: "helper" }, "server"); draw(); }
 }

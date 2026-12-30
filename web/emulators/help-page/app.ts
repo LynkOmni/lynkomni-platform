@@ -12,6 +12,7 @@ import { OwnHelpDesk, ohAsks } from "../../../ts/src/ownhelp.js";
 import { OwnLooks, newOlMore } from "../../../ts/src/ownlook.js";
 import { newOwpState, owpKeepTicks, owpMayHtml, owpTicksOf, ownPageAct, ownPageBack, ownPageHtml, ownPageInput, ownPageSay } from "../../../ts/src/ownpageview.js";
 import type { OwpLook, OwpState } from "../../../ts/src/ownpageview.js";
+import { sfiSave } from "../../../ts/src/supportfile.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import { mask } from "../../../ts/src/chat.js";
 import { chatToEnd, prepareSend, setChatPictures } from "../../../ts/src/chatview.js";
@@ -27,7 +28,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["help_page", "help_page_search", "help_page_sections", "help_page_article", "help_page_news", "a_checklist", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_low_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes", "letting_somebody_in", "with_somebody", "asked_to_look", "two_languages", "without_internet"] as const;
+const STAGES = ["help_page", "help_page_search", "help_page_sections", "help_page_article", "help_page_news", "a_checklist", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_low_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes", "letting_somebody_in", "with_somebody", "asked_to_look", "two_languages", "known_problem", "another_business", "signed_in_only", "without_internet"] as const;
 type Stage = (typeof STAGES)[number];
 const SIZES = { phone: { interface: "phone.touch", width: 390, height: 844, rig: 400 }, tablet: { interface: "tablet.touch", width: 768, height: 1000, rig: 820 }, web: { interface: "computer.pointer", width: 1200, height: 780, rig: 1240 } } as const;
 let SIZE: keyof typeof SIZES = "phone";
@@ -55,7 +56,7 @@ function sampleLogo(): string {
 const SAID = ["sup_is_delivery_late", "ohv_article_hint"] as const, sampleRead = (text: string, from: string, to: string): string | undefined => { const k = SAID.find((x) => W.at(from, x) === text); return k && W.at(to, k); }, other = (): string => (W.htmlLang().startsWith("fr") ? "sw" : "fr");
 function sample(): OwpState {
   const lang = W.htmlLang(), D = new OwnHelpDesk("pro", { id: "ama", name: "Ama", langs: [lang] }, { team: t("sud_d_general"), hours: t("ohv_hours"), offset: 0 }, (s) => mask(CHAT, s).text), T0 = at(8);
-  D.addArticle("ama", { title: { [lang]: t("sup_is_order_wrong") }, text: { [lang]: t("ohv_article_hint") }, live: true }, T0); D.setOnline("ama", true, T0);
+  D.addArticle("ama", { title: { [lang]: t("sup_is_order_wrong") }, text: { [lang]: t("ohv_article_hint") }, live: true }, T0); D.articles[0]!.files = [{ id: "f1", name: "guide.pdf", size: 240000, state: "safe" }]; D.setOnline("ama", true, T0);
   const ask = (customer: string, name: string, key: string, h: number, m: number): string => { const id = D.open({ customer, name, way: "help_page", text: t(key), lang, at: at(h, m), brand: "main" }).id!; D.assign(at(h, m)); return id; };
   const old = ask("jean", "Jean", "sup_is_order_wrong", 9, 0); D.say("ama", old, t("ohv_article_hint"), at(9, 5), 1); D.solve("ama", old, at(9, 20)); ask("jean", "Jean", "sup_is_delivery_late", 9, 30);
   const L = new OwnLooks("pro", [{ look: { brand: "main", name: "Kivu Fresh Market", colour: "#0F766E", welcome: { [lang]: t("sow_welcome_hint") }, footer: [], address: "", powered: true, assistant: "", team: "Fresh Care" }, more: newOlMore() }]), p = newOwpState(D, L, at(10)); p.two.door = sampleRead; p.account = (u) => (["mia.k", "grace.n", "kofi.a"].includes(u) ? u : ""); p.logos = new Map([["main", sampleLogo()]]); p.me = { id: "jean", name: "Jean" }; p.ticks = owpTicksOf("kivufreshmarket"); return p;
@@ -85,6 +86,9 @@ const isTyping = (): boolean => !!document.activeElement?.closest("#screen")?.co
 function stage(k: Stage): void {
   if (S.stage === "without_internet" || k === "without_internet") { S.online = k !== "without_internet"; panel(); } S.stage = k; P = sample(); const L = look(), lang = W.htmlLang(), jean = P.D.tickets[1]!.id, w = P.looks.now.get("main")!;
   if (k === "help_page_search") { P.find = t("sup_is_order_wrong").split(" ").sort((x, y) => y.length - x.length)[0]!.slice(0, 16); ownPageAct(L, P, "owp:search"); }
+  else if (k === "known_problem") { P.D.setKnown("ama", "", { text: { [lang]: t("sup_is_delivery_late") }, main: P.D.tickets.find((x) => x.customer !== "jean")?.id ?? jean }, at(10)); }
+  else if (k === "another_business") { P.D.tier = "max"; const T = P.D.tickets.find((x) => x.customer === "jean" && x.step === "with_helper")!; P.D.offer("ama", T.id, "goma", "Goma Repairs", at(10)); ownPageAct(L, P, `owp:open:${T.id}`); }
+  else if (k === "signed_in_only") { P.D.setBasic("ama", "signed_in", true, at(10)); P.me = null; }
   else if (k === "help_page_sections" || k === "help_page_article") {
     const D = P.D, one = D.articles[0]!, steps = t("ohg_hint").split("\n").map((x, i) => `${i + 1}. ${x}`).join("\n"), c = D.setSection("ama", "", { [lang]: t("sud_t_orders") }, at(8)).id!; D.fileArticle("ama", one.id, c, at(8)); D.addArticle("ama", { title: { [lang]: t("ohg_eg") }, text: { [lang]: steps }, live: true }, at(8));
     const n = D.addPicture("ama", one.id, "sample", { [lang]: t("sow_v_text") }, at(8)).n!; P.pics = new Map([["sample", sampleLogo()]]); D.setArticle("ama", one.id, { title: one.title, text: { [lang]: `## ${t("ohg_eg")}\n${steps}\n[[${n}]]\n[example.com](https://example.com)` } }, at(8)); if (k === "help_page_article") ownPageAct(L, P, `owp:read:${one.id}`);
@@ -121,7 +125,7 @@ function stage(k: Stage): void {
   draw();
 }
 function send(sure: boolean): void {
-  const r = prepareSend(CHAT, t, P.draft); if (r.text === "") return; if (r.found.length && !sure) P.warn = r.found; else if (ownPageSay(P, r.text).ok) { LOG.emit("CustomerWrote", { conversation: P.open }, "server"); helper(P.open); } draw();
+  const r = prepareSend(CHAT, t, P.draft); if (r.text === "") { document.getElementById("chIn")?.focus(); return; } if (r.found.length && !sure) P.warn = r.found; else if (ownPageSay(P, r.text).ok) { LOG.emit("CustomerWrote", { conversation: P.open }, "server"); helper(P.open); } draw();
 }
 /** A customer's own file: judged here by its bytes first, so what can never go says why at once, and seen by the helper only after the cloud's check. */
 async function sendFile(f: File): Promise<void> {
@@ -140,6 +144,7 @@ async function askFile(f: File): Promise<void> {
 function drawSoon(): void { window.setTimeout(() => { const id = document.activeElement?.id ?? ""; draw(); if (id) document.getElementById(id)?.focus({ preventScroll: true }); }, 0); }
 function act(a: string): void {
   if (a === "owp:pickfile") { document.getElementById("owpAskFile")?.click(); return; } if (a.startsWith("owp:unfile:")) ASK.splice(Number(a.slice(11)), 1);
+  if (a.startsWith("owp:artfile:")) { const x = P.D.articles.flatMap((n) => n.files ?? []).find((n) => n.id === a.slice(12)); if (x) sfiSave(x.name, new Blob(["%PDF-1.7 sample"])); return; }      // SANDBOX: the cloud hands over the checked file
   if (a === "ch:attach") { document.getElementById("owpFile")?.click(); return; }
   if (a === "ch:send" || a === "ch:sendmasked") { send(a === "ch:sendmasked"); return; }
   if (a === "ch:edit") { P.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }

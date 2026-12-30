@@ -1,6 +1,6 @@
 """A business's own help desk in the cloud (SUPPORT): services/own_help.py on core/own_help.py, the same engine as the app's
 (contract/vectors/own-help.v1.json, replayed by ts/test/ownhelp_vectors.test.ts). Used alone: no other LynkOmni service is needed."""
-import json, unittest
+import json, os, unittest
 from core.own_help import OwnHelp
 from services.platform import Platform
 from tools import own_help_vectors as V, own_move_vectors as MV
@@ -381,6 +381,23 @@ class OpenApi(unittest.TestCase):
         b = self.b; a = b.ok("support:articles.write", "POST", body={"title": {"en": "Returns"}, "text": {"en": "Within 14 days"}, "live": True}); self.assertEqual(self.k.search("m1", "returns please", "en")[0]["id"], a["id"])
         c = b.ok("support:articles.write", "PATCH", f"/{a['id']}", {"title": {"fr": "Retours"}, "live": False}); self.assertEqual((c["title"], c["live"]), ({"en": "Returns", "fr": "Retours"}, False)); self.assertEqual(self.k.search("m1", "returns", "en"), [])
         self.assertEqual(b.ask("support:articles.write", "PATCH", f"/{a['id']}", {"title": {"en": " "}})[0], 422); self.assertEqual(b.ask("support:articles.write", "PATCH", "/p99", {"live": True})[0], 404)
+
+
+class HelpPageWords(unittest.TestCase):
+    """The customers' help page carries every word its own part names, in every language: a missing one would show as a code word
+    (found by pressing every button, 30 December 2026)."""
+    def test_every_word_the_page_part_names_is_carried(self):
+        import json, re, sys
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        sys.path.insert(0, os.path.join(root, "web", "emulators"))
+        import build_data
+        with open(os.path.join(root, "ts", "src", "ownpageview.ts"), encoding="utf-8") as f:
+            named = set(re.findall(r'"([a-z]{2,5}_[a-z0-9_]+)"', f.read()))
+        with open(os.path.join(root, "web", "emulators", "support-own", "strings.en.json"), encoding="utf-8") as f:
+            words = {k for k in named if k in json.load(open(f.name, encoding="utf-8"))}
+        words |= {"olb_files", "ohz_ask", "ohz_only", "ohz_yes"}                       # the pieces it draws from two other parts
+        for lang, pack in build_data.language_packs("help-page").items():
+            self.assertEqual(sorted(words - set(pack["texts"])), [], lang)
 
 
 if __name__ == "__main__":

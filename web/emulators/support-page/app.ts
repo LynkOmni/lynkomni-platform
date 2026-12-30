@@ -95,7 +95,7 @@ const goOn = (id: string): void => { const P = V.steps[id]; if (P?.state === "ru
 function follow(id: string): void { const c = H.find(id); if (!c || !S.online) return; if (V.steps[id]?.state === "running") { later(() => goOn(id)); return; } if (V.steps[id] && c.step === "assistant") return; if (c.step === "assistant") later(() => assistAnswers(id)); else if (c.step === "waiting") later(() => helperJoins(id)); }
 
 function send(text: string, confirmed = false): void {
-  const r = prepareSend(CHAT, t, text); if (r.text === "" || V.open === "") return;
+  const r = prepareSend(CHAT, t, text); if (r.text === "" || V.open === "") { document.getElementById("chIn")?.focus(); return; }
   if (r.found.length && !confirmed) { V.warn = r.found; draw(); return; }
   const w = H.write(V.open, r.text, V.now, V.who.account); if (w.ok && w.id) V.open = w.id; if (!S.online) V.queued += 1; V.draft = ""; V.warn = []; draw();
 }
