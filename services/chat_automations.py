@@ -11,8 +11,9 @@ import uuid
 
 from core import inbox as I
 from core.chat import mask
-from core.chat_answers import AF, Answers, harm
+from core.chat_answers import AF, harm
 from core.chat_world import DAY, RULES
+from services.chat_store import Answers
 from services.contact_centre import minute
 
 RATE = RULES["team"]["rating"]
@@ -35,22 +36,22 @@ class ChatAutomations:
         s.p.flow.on_event(m, {"id": f"chat:{ref}", "type": type_, "payload": dict(payload)}, now=s._when(m, payload["conversation_id"]))
     def _when(s, m, conv):
         """The conversation's own time, so a message that arrives late is judged by when it was written."""
-        c = s.p.contact.boxes[m].convs.get(conv) if m in s.p.contact.boxes else None
+        c = s.p.contact.of(m).convs.get(conv) if s.p.contact.has(m) else None
         return max(c["last"], c["log"][-1]["at"]) * 60 if c else None
     def _paid(s, m): return s.p.billing.tier(m, "lynkchat") != "free"
 
     # ---- the assistant
     def answers(s, m):
-        if m not in s.boxes: s.boxes[m] = Answers(s.p.contact.of(m))
+        if m not in s.boxes: s.boxes[m] = Answers(s.p.contact.of(m), s.p.contact.store)
         return s.boxes[m]
     def said(s, m, conv, act):
         """Runs one step of the assistant and tells each of its messages as a fact with its fingerprint."""
         b = s.p.contact.of(m); had = len(b.of(conv)); r = act(s.answers(m))
         for x in b.of(conv)[had:]: s.p.contact._said(m, conv, "assistant", {"id": x["id"]})
-        return r
+        s.p.contact.bridge.to_visitor(m, conv); return r
     def answer(s, f, m, pl, now):
         conv = pl["conversation_id"]
-        if not s._paid(m) or m not in s.p.contact.boxes or conv not in s.p.contact.of(m).convs: return None
+        if not s._paid(m) or not s.p.contact.has(m) or conv not in s.p.contact.of(m).convs: return None
         r = s.said(m, conv, lambda a: a.handle(conv, minute(now)))
         if not r["ok"]: return None
         did = r.get("did") or {"do": "settled"}
@@ -89,7 +90,7 @@ class ChatAutomations:
     # ---- the rating after a chat
     def ask_rating(s, f, m, pl, now):
         conv, at = pl["conversation_id"], minute(now)
-        c = s.p.contact.boxes[m].convs.get(conv) if m in s.p.contact.boxes else None
+        c = s.p.contact.of(m).convs.get(conv) if s.p.contact.has(m) else None
         if not c or not s._paid(m) or c["channel"] not in AF["channels"]: return None
         if f.is_on(m, "survey-after-chat") and s.p.survey.open_after(m, "lynkchat"): return None              # that survey asks instead, never both
         if c["priority"] == "urgent" or (s.answers(m).tracks.get(conv) or {}).get("reason") == "harmful": return None
@@ -115,4 +116,4 @@ def register(flow, platform):
     for aid, fn in {"chat-assistant-answer": a.answer, "chat-announcement": a.news_draft, "chat-rating": a.ask_rating}.items(): flow.handle(aid, fn)
     # paid advice (61): the clock ends talks that are used up and finds what is owed back; no automation, so nothing to switch off
     flow.on_tick.append(lambda kind, subjects, now: platform.chat_world.advice_tick(minute(now)) and [] if kind == "minutely" else [])
-    flow.on_tick.append(lambda kind, subjects, now: [a.boxes[m].tick(minute(now)) for m in subjects if m in a.boxes] and [] if kind == "hourly" else [])
+    flow.on_tick.append(lambda kind, subjects, now: [a.answers(m).tick(minute(now)) for m in subjects if m in a.boxes or platform.contact.store.open(m, "assistant")] and [] if kind == "hourly" else [])

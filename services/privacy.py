@@ -13,7 +13,7 @@ class PiiVault:
         r = s.db.execute("select value from pii_vault where ref=?", (ref,)).fetchone(); return r[0] if r else None
     def replace(s, ref, value):
         """The same reference, new words (a sealed record that goes on)."""
-        s.db.execute("update pii_vault set value=? where ref=?", (value, ref)); s.db.commit()
+        c = s.db.execute("update pii_vault set value=? where ref=?", (value, ref)); s.db.commit(); return c.rowcount == 1
     def delete_subject(s, subject):
         c = s.db.execute("delete from pii_vault where subject=?", (subject,)); s.db.commit(); return c.rowcount
     def scrub(s, subject, payload):

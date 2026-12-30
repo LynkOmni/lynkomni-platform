@@ -172,8 +172,10 @@ class ChatWorld:
             s.db.execute("delete from cw_write where guest=? and at<=?", (guest, at - 1))
             s.db.execute("insert into cw_write values(?,?)", (guest, at))
             s.db.execute("update cw_guest set conv=?, last=? where guest=?", (conv, at, guest))
-        s._keep(business, conv, key, guest, True, text, at); told = s._heard(business, conv, guest, key, text, at); known = "" if told else s._known_answer(business, conv, guest, text, lang, at)
+        bridge = s.p.contact.bridge; conv = s._now(business, conv); b, r, opened = bridge.heard(business, conv, guest, key, text, lang, at); alone = not bridge.with_person(business, guest, at)
+        s._keep(business, conv, key, guest, True, b.by_msg[r["id"]]["text"], at); told = s._heard(business, conv, guest, key, text, at); known = "" if told or not alone else s._known_answer(business, conv, guest, text, lang, at)
         if new: s.p.cloud.fact(business, "GuestChatOpened", {"conversation_id": conv, "link": link, "language": lang})
+        bridge.told(business, r, opened, at)
         return {"ok": True, "conv": conv, **({"told": told} if told else {}), **({"known": known} if known else {}), **({"use": s.conversation(business, at)} if new else {})}
 
     def leave_contact(s, guest, ref):
@@ -213,11 +215,11 @@ class ChatWorld:
                 with s.db: s.db.execute("insert into cw_held values(?,?,?,?,?,?)", (business, ref, conv, person, words, why))
                 s.p.cloud.fact(business, "OfflineAnswerHeld", {"conversation_id": conv, "answer": _key(ref), "reason": why})
             return {"ok": False, "why": why, "held": True}
-        s._keep(business, conv, ref, person, False, text, at)
+        text = mask(text, WORDS["en"])["text"]; s._keep(business, conv, ref, person, False, text, at)
         with s.db:
             s.db.executemany("update cw_msg set answered=? where business=? and ref=?", [(ref, business, r) for r in answers])
             s.db.execute("delete from cw_held where business=? and ref=?", (business, ref))
-        return {"ok": True, "answered": len(answers)}
+        s.p.contact.bridge.answered(business, conv, ref, person, text, at, answers); return {"ok": True, "answered": len(answers)}
 
     def from_mesh(s, business, _device, text):
         """What a device wrote without internet, brought by another device nearby (services/mesh.py MeshCloud hands it over once its seal and
@@ -228,9 +230,14 @@ class ChatWorld:
         good = lambda x, *keys: isinstance(x, dict) and all(isinstance(x.get(k), str) and 0 < len(x[k]) <= 4000 for k in ("ref", "conv", "text", *keys)) and type(x.get("at")) is int
         if not isinstance(p, dict) or p.get("v") != 1 or not isinstance(p.get("heard"), list) or not all(good(h) for h in p["heard"]) or not isinstance(p.get("answers"), list) or not all(good(a, "person") for a in p["answers"]): return False
         for h in sorted(p["heard"], key=lambda h: h["at"]):
-            if s._thread(business, h["conv"]) and not s._one("select 1 from cw_msg where business=? and ref=?", business, h["ref"]): s._keep(business, h["conv"], h["ref"], h["conv"], True, h["text"], h["at"])
+            if s._thread(business, h["conv"]) and not s._one("select 1 from cw_msg where business=? and ref=?", business, h["ref"]): s._from_near(business, h)
         done = [s.answer(business, a["conv"], a["ref"], a["person"], a["text"], a["at"], a.get("seen"))["ok"] for a in p["answers"]]   # in the order they were written; the last is the one this packet is for
         return done[-1] if done else True
+
+    def _from_near(s, business, h):
+        conv = s._now(business, h["conv"]); g = s._one("select guest, lang from cw_guest where business=? and conv=?", business, conv); text = mask(h["text"], WORDS["en"])["text"]
+        s._keep(business, conv, h["ref"], g[0] if g else h["conv"], True, text, h["at"])
+        if g: b = s.p.contact.bridge; _, r, opened = b.heard(business, conv, g[0], h["ref"], h["text"], g[1], h["at"]); b.told(business, r, opened or [], h["at"])
 
     def release(s, business, ref, person, send, at):
         """The writer sends the held answer anyway, or throws it away; nobody else can."""
@@ -284,19 +291,19 @@ class ChatWorld:
         if why: return {"ok": False, "why": why}
         safe = "" if text is None else mask(text.strip(), WORDS["en"])["text"]
         if text is not None and customer and (wait := V.may_write(s._manner(business, by), at, safe)): return {"ok": False, "why": wait}
-        s.p.vault.replace(words, safe); out = {"ok": True}
+        s.p.vault.replace(words, safe); out = {"ok": True}; team = lambda: s.p.contact.bridge.to_team(business, conv, by, at)
         with s.db:
             if text is not None: s.db.execute("update cw_msg set edited=? where business=? and ref=?", (at, business, ref))
-        if text is not None: told = s._heard(business, conv, by, ref, safe, at) if customer else None; return {**out, **({"told": told} if told else {})}   # hurtful words are hurtful in a correction too
+        if text is not None: team(); told = s._heard(business, conv, by, ref, safe, at) if customer else None; return {**out, **({"told": told} if told else {})}   # hurtful words are hurtful in a correction too
         with s.db:
             s.db.execute("update cw_msg set removed=?, edited=null where business=? and ref=?", (at, business, ref))
             if not customer:                                        # what it answered waits again, unless a later answer of a person stands
                 nxt = next((x[0] for x in later if not x[2] and x[1] != ASSISTANT and not x[5]), None); n = s.db.execute("update cw_msg set answered=? where business=? and answered=?", (nxt, business, ref)).rowcount
                 if n and nxt is None: out["waits"] = True
             s.db.execute("delete from cw_pin where business=? and ref=?", (business, ref))
-        return out
+        team(); return out
 
-    def join(s, business, conv, other, person):
+    def join(s, business, conv, other, person, at=None):
         """Two chats of one customer become one (the same rule as core/inbox.py join): every message, task, pin and side chat of the other moves here in
         the order it came, a planned answer or a pause of the other one ends, and its words are kept again under this chat, so forgetting it takes all."""
         if not s.is_staff(business, person): return {"ok": False, "why": "agent"}
@@ -314,7 +321,7 @@ class ChatWorld:
             s.db.execute("delete from cw_pin where business=? and conv=? and n not in (select n from cw_pin where business=? and conv=? order by n limit ?)", (business, conv, business, conv, W.RULES["team"]["pins_max"]))
             s.db.execute("delete from cw_aside where business=? and conv=?", (business, other)); s.db.execute("delete from cw_step where conv=?", (other,))
             s.db.execute("update cw_joined set conv=? where business=? and conv=?", (conv, business, other)); s.db.execute("insert into cw_joined values(?,?,?)", (business, other, conv))
-        s.p.vault.delete_subject(other); return {"ok": True, "id": conv}
+        s.p.vault.delete_subject(other); s.p.contact.bridge.joined(business, conv, other, person, int(time.time() // 60) if at is None else at); return {"ok": True, "id": conv}
 
     def hide(s, business, role, conv, ref, part, reason, at):
         """A lead hides a sensitive part of a message for good, on both sides, also where a task repeats it. What it was is kept nowhere."""
@@ -326,9 +333,12 @@ class ChatWorld:
         text, why = D.hide(s.p.vault.get(m[0]) or "", part, reason)
         if why: return {"ok": False, "why": why}
         s.p.vault.replace(m[0], text)
-        for (w,) in s.db.execute("select words from cw_task where business=? and conv=? and ref=?", (business, conv, ref)).fetchall(): s.p.vault.replace(w, (s.p.vault.get(w) or "").replace(part.strip(), D.HIDDEN))
+        s.hide_tasks(business, ref, part)
         with s.db: s.db.execute("update cw_msg set hidden=? where business=? and ref=?", (at, business, ref))
-        return {"ok": True, "id": ref}
+        s.p.contact.bridge.to_team(business, conv, "", at); return {"ok": True, "id": ref}
+    def hide_tasks(s, business, ref, part):
+        """A task made from the message repeats its words: the hidden part goes there too."""
+        for (w,) in s.db.execute("select words from cw_task where business=? and ref=?", (business, ref)).fetchall(): s.p.vault.replace(w, (s.p.vault.get(w) or "").replace(part.strip(), D.HIDDEN))
 
     def forget(s, business, conv):
         """A person asked for the chat to be deleted: the words go for good, the counts stay."""
@@ -340,7 +350,7 @@ class ChatWorld:
         if g:                                                              # what a visitor said of themself goes with their words
             s.p.vault.delete_subject(g[0])
             with s.db: s.db.execute("delete from cw_guest_says where guest=?", (g[0],))
-        return {"ok": True, "words": n}
+        s.p.contact.bridge.erased(business, conv); return {"ok": True, "words": n}
 
     # ---- the phone lines (37) --------------------------------------------------------------------------------------------------------
     # One desk for each business, sealed whole; the call partner tells what happens on the line, and every answer goes back to it.
@@ -539,7 +549,7 @@ class ChatWorld:
         on = [{"id": i, "texts": json.loads(t), "until": u} for i, t, u in s.db.execute("select id, texts, until from cw_known where business=? and fixed=0 and until>? order by id", (business, at))]; i = K.fits(on, text, lang, at)
         if not i or s._one("select 1 from cw_known_told where known=? and who=?", i, who): return ""
         texts = next(n["texts"] for n in on if n["id"] == i); k = K.language(texts, lang); ref = f"known|{i}|{who}"
-        s._keep(business, conv, ref, ASSISTANT, False, texts[k]["say"], at)
+        s._keep(business, conv, ref, ASSISTANT, False, texts[k]["say"], at); s.p.contact.bridge.assistant(business, who, ref, texts[k]["say"], at, True)
         with s.db: s.db.execute("insert into cw_known_told values(?,?,?,?)", (i, conv, who, k)); s.db.execute("update cw_msg set answered=? where business=? and conv=? and customer=1 and answered is null", (ref, business, conv))
         return texts[k]["say"]
 
@@ -552,7 +562,7 @@ class ChatWorld:
         with s.db: s.db.execute("update cw_known set fixed=1, until=0 where id=?", (i,))
         for conv, who, k in s.db.execute("select conv, who, lang from cw_known_told where known=? order by rowid", (i,)).fetchall():
             if s._one("select 1 from cw_msg where business=? and conv=? and customer=0 and by_whom<>?", business, conv, ASSISTANT): left.append(conv); continue
-            if s._one("select 1 from cw_msg where business=? and conv=?", business, conv): s._keep(business, conv, f"fixed|{i}|{who}", ASSISTANT, False, texts[k]["done"], at); told += 1
+            if s._one("select 1 from cw_msg where business=? and conv=?", business, conv): s._keep(business, conv, f"fixed|{i}|{who}", ASSISTANT, False, texts[k]["done"], at); s.p.contact.bridge.assistant(business, who, f"fixed|{i}|{who}", texts[k]["done"], at); told += 1
         return {"ok": True, "told": told, "left": left}
 
     def known(s, business, person):
@@ -1289,7 +1299,7 @@ class ChatWorld:
 
     def unanswered(s, business, frm, to):
         """The owner's day: chats where the customer's last words still wait, the longest wait first."""
-        out = [{"id": c, "last": t, "waiting": True, "state": "open"} for c, t in s.db.execute("select conv, max(at) from cw_msg where business=? and customer=1 and answered is null group by conv", (business,))]
+        out = [{"id": c, "last": t, "waiting": True, "state": "open"} for c, t in s.db.execute("select conv, max(at) from cw_msg where business=? and customer=1 and answered is null and removed is null group by conv", (business,))]
         return W.open_at_close(out, frm, to)
 
     def close_business(s, business, role, chats, goes, at):

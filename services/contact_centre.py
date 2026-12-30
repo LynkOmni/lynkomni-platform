@@ -6,10 +6,10 @@ answers a customer only while no person has the conversation, and otherwise leav
 codes in it; an alert names the conversation, never the customer or what was said."""
 import hashlib, re, time
 
-from core import chat_rules as R
 from core import inbox as I
 from core.api_fields import CHAT
-from identity.arrive_safe import uuid7
+from services.chat_bridge import ChatBridge
+from services.chat_store import Centre, ChatStore, Rules
 
 APP = "app"
 SAYS = {**CHAT["says"], "conversation": "there is no such conversation", "with_person": "a person is answering this customer: leave a note for them instead (kind note)", "state": "a conversation never goes back to new", "agent": "there is no such person"}
@@ -21,22 +21,23 @@ def cleared(text):
     return re.sub(r"(?<![A-Za-z0-9-])\+?\d(?:[\s().-]?\d){6,}(?![A-Za-z0-9])", "••••", re.sub(r"\S+@\S+", "••••", text))
 
 
-class Centre(I.Inbox):
-    """One business's inbox: the same engine, with the platform's own ids for what is kept and told."""
-    def _id(s, p): return uuid7() if p in ("cv", "m") else super()._id(p)
-
-
 class ContactCentre:
     def __init__(s, p):
-        s.p, s.boxes, s.reminders, s.told, s.ruled = p, {}, {}, set(), {}
+        s.p, s.boxes, s.reminders, s.told, s.ruled, s.store, s.bridge = p, {}, {}, set(), {}, ChatStore(p), ChatBridge(p)
     def of(s, m):
-        if m not in s.boxes: s.boxes[m] = Centre()
+        """The business's inbox, as it was when the cloud last stopped (services/chat_store.py keeps every step)."""
+        if m not in s.boxes:
+            s.boxes[m] = Centre(s.store, m); s.told.update(s.store.lines(m, "told")); r = s.store.open(m, "reminder")
+            if r: s.reminders[m] = r
+            if s.store.open(m, "rules"): s.rules(m)
         return s.boxes[m]
+    def has(s, m): return m in s.boxes or s.store.has(m)
     def rules(s, m):
         """The business's own rules (core/chat_rules.py): when this happens in a chat, do that. They act on their own after every step here and each minute."""
         if m not in s.ruled:
             def told(conv, kind, r): s._said(m, conv, "assistant", r) if kind == "reply" else s._event(m, "ConversationHandedOver", conversation_id=conv, **{"from": "staff", "to": "staff"})
-            s.ruled[m] = R.Rules(s.of(m), told)
+            box = s.of(m)
+            if m not in s.ruled: s.ruled[m] = Rules(box, told, s.store)
         return s.ruled[m]
     def _settle(s, m, at):
         """The rules first, so a chat they give to another group is offered there and to nobody else before."""
@@ -46,7 +47,8 @@ class ContactCentre:
     def _said(s, m, conv, author, r):
         """A new message is told as a fact with its fingerprint; a repeat told nothing."""
         msg = s.of(m).by_msg[r["id"]]
-        if msg["kind"] == "public": s._event(m, "MessagePosted", message_id=r["id"], conversation_id=conv, author=author, body="text", masked=bool(r.get("masked")), content_sha256=hashlib.sha256(msg["text"].encode()).hexdigest())
+        if msg["kind"] != "public": return
+        s.bridge.out(m, conv, msg); s._event(m, "MessagePosted", message_id=r["id"], conversation_id=conv, author=author, body="text", masked=bool(r.get("masked")), content_sha256=hashlib.sha256(msg["text"].encode()).hexdigest())
 
     def _told(s, m, conv, by, r):
         """Each colleague a note names is told once; the alert names the chat, never the note's words."""
@@ -55,19 +57,28 @@ class ContactCentre:
     # ---- customers
     def receive(s, m, channel, customer, text, lang="en", subject="", priority=None, ref=None, conv=None, now=None):
         """A customer writes: into their conversation when it is named, or into a new one. The channel's own number (ref) twice is one message."""
-        b, at = s.of(m), minute(time.time() if now is None else now)
+        at = minute(time.time() if now is None else now)
+        r, new = s._in(m, channel, customer, text, lang, subject, priority, ref, conv, at)
+        if new is not None: s._in_told(m, r, new, at)
+        return r
+    def _in(s, m, channel, customer, text, lang, subject, priority, key, conv, at, ref=None):
+        """The message stands in the inbox; which chats it opened, or None when it was there already. ref is its name on a visitor's page."""
+        b = s.of(m)
         if not str(text).strip(): raise ValueError("empty")
-        had = b.refs.get((channel, ref)) if ref else None
-        if had: return {"id": had["id"], "conv": had["conv"], "ok": True}
+        had = b.refs.get((channel, key)) if key else None
+        if had: return {"id": had["id"], "conv": had["conv"], "ok": True}, None
         before = set(b.convs)
         if conv is None:
             o = b.open(channel, customer, m, lang, subject, at, priority or "normal")
             if not o["ok"]: raise ValueError(o["why"])
             conv = o["id"]
         elif conv not in b.convs: raise KeyError("there is no such record")
-        r = b.from_customer(conv, text, at, channel, ref)
-        for c in [c for c in b.convs if c not in before]: s._event(m, "ConversationOpened", conversation_id=c, kind="customer_business", opened_by="customer")
-        s._said(m, r["conv"], "customer", r); s._settle(m, at); return r
+        r = b.from_customer(conv, text, at, channel, key)
+        if ref: b.fix(r["conv"], r["id"], ref=ref)
+        return r, [c for c in b.convs if c not in before]
+    def _in_told(s, m, r, new, at, after=()):
+        for c in new: s._event(m, "ConversationOpened", conversation_id=c, kind="customer_business", opened_by="customer")
+        s._said(m, r["conv"], "customer", r); [s._said(m, c, "assistant", x) for c, x in after]; s._settle(m, at)
 
     # ---- people and apps
     def taken(s, m, conv, at):
@@ -77,6 +88,7 @@ class ContactCentre:
     def answer(s, m, conv, person, text, kind="public", confirm=False, seen=None, now=None, files=(), reply_to=None, way=None):
         b, at = s.of(m), minute(time.time() if now is None else now)
         if person == APP and kind == "public" and conv in b.convs and s.taken(m, conv, at): raise ValueError("with_person")
+        if files and kind == "public" and conv in b.convs and str(b.convs[conv]["customer"]).startswith("gu-"): return {"ok": False, "why": "way_files"}   # a website visitor's page takes words only
         r = b.write(conv, person, kind, text, at, confirm, seen, {"files": list(files), "reply_to": reply_to, "way": way})
         if r["ok"]: s._said(m, conv, "business", r)
         s._told(m, conv, person, r)
@@ -115,6 +127,8 @@ class ContactCentre:
              "save_reply": lambda: s._save_reply(b, by, value), "drop_reply": lambda: {"ok": False, "why": "used"} if (s.reminders.get(m) or {}).get("saved") == value else b.drop_saved(by, value)}[step]() if by in b.agents else {"ok": False, "why": "agent"}
         x = b.by_msg.get(msg)
         if r["ok"] and step in ("correct", "take_back", "hide") and x["kind"] == "public": s._event(m, "MessageEdited", message_id=msg, content_sha256=hashlib.sha256(x["text"].encode()).hexdigest())
+        if r["ok"] and step == "hide": s.p.chat_world.hide_tasks(m, x.get("ref"), value)
+        if r["ok"] and step in ("correct", "take_back", "hide", "join"): s.bridge.to_visitor(m, conv)
         if r["ok"]: s._settle(m, at)
         return r
     def start(s, m, by, channel, customer, text, lang="en", now=None):
@@ -153,14 +167,14 @@ class ContactCentre:
         r = next((x for x in b.saved if x["id"] == saved and x["owner"] is None), None)
         if not r or any(I.LEFT.search(x) for x in (r["text"], *r["variants"].values())): raise ValueError("choose one of the team's saved replies with nothing left to fill in")
         if not isinstance(n, int) or isinstance(n, bool) or not 60 <= n <= 43200: raise ValueError("between an hour and 30 days")
-        s.reminders[m] = {"saved": saved, "after": n}
+        s.reminders[m] = {"saved": saved, "after": n}; s.store.seal(m, "reminder", s.reminders[m])
     def due(s, m, now):
         """Replies that are nearly late or late: each told once for its clock, to the person who has it or to the leads."""
         b, at, out = s.of(m), minute(now), []
         for c in b.convs.values():
             t = b.reply(c, at)
             if not t or t["state"] not in ("at_risk", "missed") or (key := (m, c["id"], t["metric"], t["start"], t["state"])) in s.told: continue
-            s.told.add(key); to = [c["assignee"]] if c["assignee"] else [a["id"] for a in b.agents.values() if a["role"] in ("lead", "admin") and not a["gone"]]
+            s.told.add(key); s.store.line(m, "told", [key]); to = [c["assignee"]] if c["assignee"] else [a["id"] for a in b.agents.values() if a["role"] in ("lead", "admin") and not a["gone"]]
             s._event(m, "AlertSent", kind="chat_reply_" + ("late" if t["state"] == "missed" else "due"), ref=c["id"], detail={"to": to, "metric": t["metric"], "minutes": t["elapsed"], "target": t["target"]}, by_automation="chat-reply-due"); out.append(c["id"])
         return out
     def remind(s, m, now):
@@ -177,9 +191,9 @@ def register(flow, p):
     k = p.contact
 
     def reply_due(f, m, pl, now):
-        ids = k.due(m, now) if m in k.boxes else []; return {"conversations": ids, "why": "a customer's reply is nearly late or late"} if ids else None
+        ids = k.due(m, now) if k.has(m) else []; return {"conversations": ids, "why": "a customer's reply is nearly late or late"} if ids else None
 
     def quiet(f, m, pl, now):
-        ids = k.remind(m, now) if m in k.boxes else []; return {"conversations": ids, "why": "the customer stayed quiet, so your own reminder went out once"} if ids else None
+        ids = k.remind(m, now) if k.has(m) else []; return {"conversations": ids, "why": "the customer stayed quiet, so your own reminder went out once"} if ids else None
     flow.handle("chat-reply-due", reply_due); flow.handle("chat-quiet-reminder", quiet)
-    flow.on_tick.append(lambda kind, subjects, now: [(k.rules(m).look(minute(now)) if m in k.ruled else 0, k.boxes[m].tick(minute(now))) for m in subjects if m in k.boxes] and [] if kind == "minutely" else [])
+    flow.on_tick.append(lambda kind, subjects, now: [(k.of(m), k.rules(m).look(minute(now)) if m in k.ruled else 0, k.of(m).tick(minute(now))) for m in subjects if k.has(m)] and [] if kind == "minutely" else [])
