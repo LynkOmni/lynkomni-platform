@@ -17,7 +17,7 @@ import type { Bk, BkAsk, BkKind, BkRes, BkRule, BkService, BkUnit, BkWay } from 
 import { LiveBookingPlus } from "./bookplus.js";
 import { BookTalk, btDraft } from "./booktalk.js";
 import type { BtAsk } from "./booktalk.js";
-import { whoDeskHtml } from "./whodesk.js";
+import { whoDeskHtml, whoSample } from "./whodesk.js";
 import type { BpReview } from "./bookplus.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
@@ -337,7 +337,7 @@ export class BookView {
     const make = (s: string, ask: BkAsk, who: string, pay: "cash" | "all" | "none"): string => { const id = B.hold(s, ask, { customer: who, source: "own_link" }).id; if (!id) return ""; const total = B.get(id)!.quote.total, r = pay === "all" && total ? B.paid(id, total, `sample:${id}`) : pay === "none" ? { ok: true } : B.book(id); if ("code" in r && r.code) this.codes.set(id, r.code); return id; };
     // two days ago somebody came and wrote a review
     const past = make(app, { start: at(-1, 600), guests: 1 }, c(3), "cash"); this.now = at(-1, 600); if (past) { B.door(this.codes.get(past)!, pl, by); X.review(past, 5, this.t("bo_eg_review"), c(3)); } this.now = bkAt(d, 480, z);
-    make(app, { start: at(0, 570), guests: 1 }, c(1), "cash"); make(app, { start: at(0, 660), guests: 1 }, c(2), "all"); make(dine, { start: at(0, 1140), guests: 2 }, c(3), "cash"); { const id = make(stay, { date: d, nights: 2, guests: 2 }, c(1), "all"), [given = "", ...rest] = c(1).split(" "); if (id) X.whos.set(id, { svc: "hotel", n: 2, people: [{ given, family: rest.join(" "), paper: null }], names: "", names_later: false, land: "", tel: "", mail: "guest@example.com", arrive: "18-20", note: this.t("bc_who_note_eg") }); } make(app, { start: at(1, 600), guests: 1 }, c(3), "cash");
+    make(app, { start: at(0, 570), guests: 1 }, c(1), "cash"); make(app, { start: at(0, 660), guests: 1 }, c(2), "all"); make(dine, { start: at(0, 1140), guests: 2 }, c(3), "cash"); { const id = make(stay, { date: d, nights: 2, guests: 2 }, c(1), "all"); if (id) X.whos.set(id, whoSample((k) => this.t(k))); } make(app, { start: at(1, 600), guests: 1 }, c(3), "cash");
     make(tour, { session: s1, guests: 2 }, c(2), "cash"); B.wait(tour, { session: s1, guests: 1 }, c(3));
     X.setLast(app, 86400, 2000, by); B.block({ unit: a, from: at(0, 780), to: at(0, 840), why: "break", by });
     const p = X.sellPass({ name: `10 × ${this.t("bo_k_appointment")}`, services: [app], uses: 10, days: 90, price: 240 * u1, currency: cur, customer: c(2), by }).id!; X.passPaid(p, 240 * u1, "sample:pass"); const g = X.gift({ amount: 50 * u1, currency: cur, days: 365, code: this.code(10) }).id!; X.giftPaid(g, 50 * u1, "sample:gift");
