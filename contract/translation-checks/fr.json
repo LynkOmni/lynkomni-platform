@@ -80,8 +80,8 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "47dc6f0ddefa26e123057053e0bb1540a06f7f39371b90219a170beab07d6fbb",
-   "retranslated": 0,
+   "fingerprint": "de6922815073a6acf19104f6b5c9cedfdeec3d48a16e4c140e15ea6b08ff875e",
+   "retranslated": 3,
    "texts": 377
   },
   "blog-desk": {
@@ -276,8 +276,8 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "bf8a9bc4f1b58d4b07ccdaac32e8b87258fb03bdd2061b67934a96c47137c9ec",
-   "retranslated": 0,
+   "fingerprint": "e1ec3116dd835498bf7695e2c56f1c31fd8deeeabc68f4dd05682982861fc814",
+   "retranslated": 3,
    "texts": 164
   },
   "help-center": {
@@ -304,8 +304,8 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "4f6c955df5102458b53be17b156ee1ebf9032a4c48873c7f5bdff4bc072921a0",
-   "retranslated": 0,
+   "fingerprint": "810628de00e7782157457ae649647b4aa80b4617f3219b7f31efc11dd1adac5d",
+   "retranslated": 3,
    "texts": 127
   },
   "kitchen-screen": {
@@ -514,8 +514,8 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "c7e8f02550724005948147cd5651938c385192f1c22fae109a882e33c8072025",
-   "retranslated": 25,
+   "fingerprint": "449092d4f158ceb96c9a34a9478481044c5352671ad5507affbd0fa43b091cbe",
+   "retranslated": 3,
    "texts": 14359
   },
   "outlink": {
@@ -710,8 +710,8 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "0d7e54319b3787a1c73bd281d829443c2aec500890765b7cbb4137e95636404c",
-   "retranslated": 0,
+   "fingerprint": "ce086e76b6ca113a952922cbd6b651e8baa1a358e454255995f809c8c9f2936f",
+   "retranslated": 3,
    "texts": 201
   },
   "shared": {
@@ -906,8 +906,8 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "9bfef8bb92a26e6660abd68b3ae19b770441c6c064095bfca83692b095f21508",
-   "retranslated": 0,
+   "fingerprint": "a8c0228fd594cf29bf9ac0d7e7f334c97ecdb233d3b68888d0298ff85b71b008",
+   "retranslated": 3,
    "texts": 1301
   },
   "work": {
