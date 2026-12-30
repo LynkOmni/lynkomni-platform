@@ -106,6 +106,13 @@ class CoverPartner:
     def bind(self, quote_id, traveller_refs):
         raise NotImplementedError
 
+    def claim(self, quote_id, amount_minor):
+        """What the business kept after a cancelled booking; the insurer decides and pays the traveller."""
+        raise NotImplementedError
+
+    def cancel(self, quote_id):
+        raise NotImplementedError
+
 
 class FraudPartner:
     """Checks an order before payment; its approval carries the partner's chargeback guarantee."""
@@ -161,11 +168,17 @@ class SandboxCoverPartner(CoverPartner):
     def quote(self, order_ref, total_minor, currency):
         if not _whole(total_minor):
             return {"ok": False, "reason": "amounts_must_be_whole"}
-        return {"ok": True, "quote_id": f"sample-cover-{order_ref}", "price_minor": total_minor // 20, "currency": currency, "sample": True}
+        return {"ok": True, "quote_id": f"sample-cover-{order_ref}", "price_minor": total_minor // 20, "currency": currency, "name": "Sample insurer", "sample": True}
 
     def bind(self, quote_id, traveller_refs):
         if not all(_ref(r) for r in traveller_refs):
             return {"ok": False, "reason": "travellers_must_be_vault_references"}
+        return {"ok": True, "state": "sent", "status": "sandbox"}
+
+    def claim(self, quote_id, amount_minor):
+        return {"ok": _whole(amount_minor), "state": "sent", "status": "sandbox"}
+
+    def cancel(self, quote_id):
         return {"ok": True, "state": "sent", "status": "sandbox"}
 
 

@@ -24,6 +24,7 @@ from merchant.cloud import REGISTRY
 from services.booking_automations import FIND
 from services.booking_houses import S as HOUSE
 from services.booking_houses import BookingHouses
+from services.booking_money import BookingMoney
 from services.booking_orders import KINDS, BookingOrders
 from services.booking_stay import BookingStay
 from services.booking_wishes import BookingWishes
@@ -70,7 +71,7 @@ class LiveBookings:
         s.plus = {"deposit_rule": s._deposit_rule, "room_way": s._room_way, "room_lock": s._room_lock, "key_stop": s._key_stop, "rules": s._rules, "last": s._last, "form": s._form, "pass_sell": s._pass_sell, "pass_cash": s._pass_cash, "gift_sell": s._gift_sell, "gift_cash": s._gift_cash, "pass_kind": s._pass_kind, "reply": s._reply,                      # the business
                   "use_pass": s._use_pass, "use_gift": s._use_gift, "gift_back": s._gift_back, "answers": s._answers, "review": s._review, "pass_buy": s._pass_buy, "gift_buy": s._gift_buy, "repeat": s._repeat, "calendar": s._calendar}                                                              # the customer
         s.ops |= {**s.plus, "said": s._said, "answer_ask": s._answer_ask, "deposit_ask": s._deposit_ask, "open_room": s._open_room, "talk": s._talk, "talk_read": s._talk_read, "said_bad": s._said_bad, "passes": s._passes, "reviews": s._reviews, "prices": s._prices}
-        s.orders, s.houses, s.stays, s.wishes = BookingOrders(s), BookingHouses(s), BookingStay(s), BookingWishes(s); s.ops |= s.orders.ops | s.houses.ops | s.stays.ops | s.wishes.ops
+        s.money = BookingMoney(s.p); s.orders, s.houses, s.stays, s.wishes = BookingOrders(s), BookingHouses(s), BookingStay(s), BookingWishes(s); s.ops |= s.orders.ops | s.houses.ops | s.stays.ops | s.wishes.ops
         s.does = {"add_place": s._a_place, "add_unit": lambda e, m, by, a: e.add_unit(a["place"], a["name"], a["kind"], by, a.get("fits", 1), a.get("hours")), "add_service": lambda e, m, by, a: e.add_service(by, **a), "add_session": lambda e, m, by, a: e.add_session(by, a["service"], a["from"], a.get("minutes"), a.get("room", 0), a.get("seats")),
                   "block": lambda e, m, by, a: e.block(by, a["unit"], a["from"], a["to"], a.get("why") or "", a.get("outside")), "sell": s._a_sell, "book": lambda e, m, by, a: e.book(a["id"]), "cash": lambda e, m, by, a: e.paid(a["id"], a["amount"], CASH + a["ref"]), "cash_back": lambda e, m, by, a: e.refunded(a["id"], a["amount"], CASH + a["ref"]),
                   "answer": s._a_answer, "price_kept": lambda e, m, by, a: e.price_kept(a["id"], a["quote"], by), "cancel": lambda e, m, by, a: e.cancel(a["id"], "business", by), "call_off": lambda e, m, by, a: e.call_off(a["session"], by), "change": lambda e, m, by, a: e.change(a["id"], a["ask"], by), "no_show": lambda e, m, by, a: e.no_show(a["id"], by), "settle": lambda e, m, by, a: e.settle(a["id"], a["keep"], by), "clash": lambda e, m, by, a: e.settle_clash(a["id"], a["how"], by),
@@ -153,7 +154,7 @@ class LiveBookings:
         e = s.engine(m)
         try: r = f(e, m, person, a or {})
         except (KeyError, TypeError, ValueError, AttributeError, IndexError): s.live.pop(m, None); return B.no("none")          # nothing is half done: what was kept before counts
-        if op in s.plus: s.more.put(m, e.s["plus"])
+        if op in s.plus or op in ("order_gift", "gift_return"): s.more.put(m, e.s["plus"])
         s._done(m, e); return r
 
     def paid(s, booking, amount, reference, now=None):
@@ -181,7 +182,7 @@ class LiveBookings:
                 for i in old: e.s["plus"][k].pop(i)
                 if old: s.more.put(m, e.s["plus"])
             if r["released"]: out.append({"business": m, "released": [e.get(i)["told"]["id"] for i in r["released"]]})
-        s.orders.tick(s.t)
+        s.orders.tick(s.t); s.money.tick(s.t)
         return out
 
     def owed(s, m): return [{"booking": b["told"]["id"], "amount": b["owed_back"], "currency": b["quote"]["currency"]} for b in s.engine(m).s["bookings"].values() if b["owed_back"]]

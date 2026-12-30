@@ -202,7 +202,7 @@ class BookingStay:
     # ---- paying later
     def due(s, e, l):
         """When the money of these stays is due, or None: not offered there, or free cancelling ends too soon."""
-        h = {b["service"]: (s.b.houses.of(e.people.m, e.service(b["service"])["place"]) or {}).get("later") for b in l}
+        h = {b["service"]: (s.b.houses.of(e.people.m, e.service(b["service"])["place"]) or s.b.orders.page_of(e.people.m, b["service"]) or {}).get("later") for b in l}
         if not all(h.values()) or any(b["quote"]["free_until"] is None or b["quote"]["rule"] != "flexible" for b in l): return None
         t = min(b["quote"]["free_until"] for b in l) - S["later"]["before_s"]; return t if t > s.b.t else None
 

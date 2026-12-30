@@ -36,8 +36,9 @@ class BookingOrders:
     def __init__(s, live):
         s.b, s.p = live, live.p; db = s.p.c.store.db
         s.o, s.pages, s.asks, s.kept = Table(db, "bo_orders"), Table(db, "bo_pages"), Table(db, "bo_asks"), Table(db, "bo_saved")
+        live.money.apps["order"] = s._lent
         s.ops = {"order": s._order, "order_pay": s._pay, "order_book": s._book, "cost": s._cost, "order_cancel": s._cancel, "seen_change": s._change, "order_more": s._more, "add": s._add, "tip": s._tip, "ticket": s._ticket,
-                 "adds": lambda e, m, who, a: e.set_adds(a["service"], a["adds"], who), "page": s._page, "ask_first": s._ask_first, "answers_first": s._answers, "answer_first": s._answer, "asked_first": s._asked}
+                 "adds": lambda e, m, who, a: e.set_adds(a["service"], a["adds"], who), "page": s._page, "ask_first": s._ask_first, "answers_first": s._answers, "ways": s._ways, "cover": s._cover, "lend": s._lend, "gift_worth": s._gift_worth, "order_gift": s._gift, "gift_return": s._gift_return, "answer_first": s._answer, "asked_first": s._asked}
 
     # ---- several bookings, one order
     def _mine(s, e, m, who, a):
@@ -55,7 +56,7 @@ class BookingOrders:
         """The person's own orders here: which bookings belong together, and who paid a part.
         `gone`: rooms that were given up, whose money is still part of the order."""
         e = s.b.engine(m); on = lambda r: [b["told"]["id"] for b in s._still([e.get(s.b._own(e, m, {"booking": x})) for x in r["refs"]])]
-        return [{"id": k.split("|", 1)[1], "refs": (l := on(r)), "gone": [x for x in r["refs"] if x not in l], "parts": s.b._parts(m, f"order:{k.split('|', 1)[1]}")} for k, r in s.o.items() if k.startswith(m + "|") and r["who"] == who and "refs" in r]
+        return [{"id": k.split("|", 1)[1], "refs": (l := on(r)), "gone": [x for x in r["refs"] if x not in l], "parts": s.b._parts(m, f"order:{k.split('|', 1)[1]}"), **s.b.money.card("order", m, k.split("|", 1)[1])} for k, r in s.o.items() if k.startswith(m + "|") and r["who"] == who and "refs" in r]
 
     def _of(s, m, who, i):
         r = s.o.get(f"{m}|{i}")
@@ -82,15 +83,16 @@ class BookingOrders:
 
     def _pay(s, e, m, who, a):
         """What is open of the whole order, by one person or in parts. Only the partner's answer books it."""
-        l, n = s._mine(e, m, who, a), a.get("n", 1)
+        l, n, M = s._mine(e, m, who, a), a.get("n", 1), s.b.money
         if not B.whole(n) or not 1 <= n <= B.R["plus"]["share_max"]: return B.no("guests")
+        if M.asks("order", m, a.get("order") or ""): return B.no("lender_asked")
         if any(b["state"] not in ("held", "confirmed") or (b["state"] == "held" and not e._held(b)) for b in l): return B.no("hold_over")
         if n > 1:
             if any(b["paid"] or b["state"] != "held" for b in l): return B.no("state")
             for b in l: e.keep(b["id"], who)
         parts = {b["told"]["id"]: x for b in l if (x := b["quote"]["total"] - e.paid_in(b) + e.given_back(b)) > 0}
         if not parts: return B.no("nothing_due")
-        i = a.get("order") or a["booking"]; return s._link(m, "order", i, sum(parts.values()), min(b["until"] or b["from"] for b in l), who, {"parts": parts}, n)
+        i = a.get("order") or a["booking"]; return s._link(m, "order", i, sum(parts.values()) + (M.due("order", m, i) if a.get("order") else 0), min(b["until"] or b["from"] for b in l), who, {"parts": parts}, n)
 
     def _link(s, m, kind, i, amount, until, who, x, n=1):
         """One payment of ours on LynkCart's own page. The newest asking counts: an older one that nobody paid stops."""
@@ -106,6 +108,7 @@ class BookingOrders:
         if r is None: return
         if what in ("order", "group"):
             for pub, n in r["parts"].items(): e.paid(s.b._own(e, m, {"booking": pub}), n, ref)
+            s.b.money.paid("order", m, i, ref, s.b.t)
         elif what == "tip": e.paid(s.b._own(e, m, {"booking": i}), r["amount"], ref)
         else:                                                        # a change or something added: done now, and what cannot be done any more is owed back
             for pub, ask, n in r["asks"]:
@@ -131,14 +134,55 @@ class BookingOrders:
         """What cancelling costs now, and what comes back."""
         l = s._mine(e, m, who, a); fee = [0 if b["state"] in ("held", "asked") else min(e.fee_now(b), b["quote"]["total"]) for b in l]
         if any(b["state"] not in ("held", "asked", "confirmed") or b["from"] <= s.b.t for b in l): return B.no("state")
-        return {"ok": True, "fee": sum(fee), "back": sum(max(0, e.paid_in(b) - e.given_back(b) - f) for b, f in zip(l, fee))}
+        return {"ok": True, "fee": sum(fee), **({"helps": n} if (n := s.b.money.helps("order", m, a.get("order") or "", sum(fee), s.b.t)) else {}), "back": sum(max(0, e.paid_in(b) - e.given_back(b) - f) for b, f in zip(l, fee))}
 
     def _cancel(s, e, m, who, a):
         c = s._cost(e, m, who, a)
         if not c["ok"]: return c
         if a.get("back") != c["back"]: return B.no("changed", back=c["back"], fee=c["fee"])
         for b in s._mine(e, m, who, a): e.cancel(b["id"], "customer", who)
+        if a.get("order"): s.b.money.cancelled("order", m, a["order"], c["fee"], s.b.t)
         return c
+
+    # ---- the cover, a lender and a gift, before it is paid (services/booking_money.py)
+    def _x(s, e, m, who, a):
+        l = s._mine(e, m, who, {"order": a["order"]}); return {"app": "order", "m": m, "id": a["order"], "who": who, "total": sum(b["quote"]["total"] for b in l), "open": sum(b["quote"]["total"] - e.paid_in(b) + e.given_back(b) for b in l), "currency": l[0]["quote"]["currency"], "from": min(b["from"] for b in l), "until": min(b["until"] or b["from"] for b in l), "held": all(b["state"] == "held" and e._held(b) for b in l), "now": s.b.t}
+    def _ways(s, e, m, who, a): return {"ok": True, **s.b.money.ways(s._x(e, m, who, a))}
+    def _cover(s, e, m, who, a):
+        if s.p.booking_links.state(m, f"order:{a['order']}") and not s.p.booking_links.drop(m, f"order:{a['order']}", who, s.b.t): return B.no("state")
+        return s.b.money.cover(s._x(e, m, who, a), a.get("price"))
+    def _lend(s, e, m, who, a):
+        x = s._x(e, m, who, a); r = s.b.money.lend(x, a["plan"], a.get("yes"))
+        if r["ok"]:
+            for b in s._mine(e, m, who, {"order": a["order"]}): e.keep(b["id"], who)
+        return r
+    def _lent(s, m, i, amount, reference, now):
+        """The lender paid the business: the same as any other payment, or nothing at all when the place is gone."""
+        s.b.t = int(now); e = s.b.engine(m); e.tick(); r = s.o.get(f"{m}|{i}"); l = [e.get(s.b._own(e, m, {"booking": b})) for b in r["refs"]]
+        ok = all(b["state"] == "held" for b in l) and sum(b["quote"]["total"] - e.paid_in(b) for b in l) == amount
+        if ok:
+            for b in l: e.paid(b["id"], b["quote"]["total"] - e.paid_in(b), reference)
+        s.b._done(m, e); return ok
+    def _gift_worth(s, e, m, who, a):
+        g = e.plus._gift(s.b._typed(a["code"])); return {"ok": True, "amount": g["amount"], "until": g["until"]} if g and g["paid"] and not g["used"] and s.b.t <= g["until"] and g["currency"] == a["currency"] else B.no("no_gift")
+    def _gift(s, e, m, who, a):
+        """A gift pays as much of the order as it can; what is over stays on a new code, given once."""
+        code, paid, left = s.b._typed(a["code"]), 0, 0; l = [b for b in s._mine(e, m, who, a) if b["state"] == "held" and e._held(b) and b["quote"]["total"] > e.paid_in(b)]
+        if not l or s.b.money.asks("order", m, a["order"]): return B.no("state")
+        if not s.p.booking_links.drop(m, f"order:{a['order']}", who, s.b.t): return B.no("state")
+        for b in l:
+            had, rest = e.paid_in(b), s.b.code(); r = e.plus.use_gift(b["id"], code, rest)
+            if not r["ok"]: return r if not paid else {"ok": True, "paid": paid, "left": 0}
+            paid += e.paid_in(b) - had; left = r["rest"]; code = rest
+            if not left: break
+        return {"ok": True, "paid": paid, "left": left, **({"gift": code} if left else {})}
+    def _gift_return(s, e, m, who, a):
+        """What a gift paid for something that is not taken comes back as gifts, never as money."""
+        out = []
+        for i in s._of(m, who, a["order"])["refs"]:
+            c = s.b.code(); r = e.plus.gift_back(s.b._own(e, m, {"booking": i}), c)
+            if r["ok"]: out.append({"code": c, "amount": e.s["plus"]["gifts"][r["id"]]["amount"]})
+        return {"ok": True, "gifts": out} if out else B.no("nothing_owed")
 
     def _change(s, e, m, who, a):
         """Another day, time or number for every booking of it; `now`: the new price that was seen. Without it the price is only told."""
@@ -188,9 +232,10 @@ class BookingOrders:
         """Kept beside the service. Its price, times and places are never written here: those are the service's own."""
         if not e.may(who, "set_up") or not e.service(a["service"]): return B.no("not_allowed")
         x, w = a["page"], (e.service(a["service"]).get("listed") or {}).get("svc") or a.get("svc") or a["page"].get("svc")
-        if set(x) - {*PAGE, *LISTS, "from_age", "svc"} or any(not isinstance(x.get(k, ""), str) or len(x.get(k, "")) > n for k, n in PAGE.items()): return B.no("page")
+        if set(x) - {*PAGE, *LISTS, "from_age", "later", "svc"} or any(not isinstance(x.get(k, ""), str) or len(x.get(k, "")) > n for k, n in PAGE.items()): return B.no("page")
         if any(not isinstance(x.get(k, []), list) or len(x.get(k, [])) > n or any(not isinstance(y, str) or not y.strip() or len(y) > 200 for y in x.get(k, [])) for k, n in LISTS.items()): return B.no("page")
         if w not in OF["ways"] or (x.get("cat") and x["cat"] not in OF["cats"][w]) or set(x.get("facts", [])) - set(OF["facts"][w]) or not B.whole(x.get("from_age", 0)) or x.get("from_age", 0) > 21: return B.no("page")
+        if x.get("later", False) not in (True, False): return B.no("page")
         if x.get("film") and not film_ok(x["film"]): return B.no("link")
         s.pages.put(f"{m}|{a['service']}", {**x, "svc": w}); return {"ok": True}
 

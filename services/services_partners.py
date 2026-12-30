@@ -63,12 +63,27 @@ class SandboxCallPartner(CallPartner):
 
 class PayInPartsLender:
     """Pay in parts through a licensed lender (67.8): the lender alone decides and pays the shop; LynkOmni never lends or holds money."""
+    def plans(self, amount_minor, currency):
+        """The lender's own offers for this amount: how many payments, each, and all of it together."""
+        raise NotImplementedError
+
     def apply(self, application_id, amount_minor, currency, customer_ref, consent_id):
+        raise NotImplementedError
+
+    def give_back(self, application_id, amount_minor):
+        """The place was gone when the lender said yes: its money goes back at once."""
         raise NotImplementedError
 
 
 class SandboxPayInParts(PayInPartsLender):
-    """SANDBOX: consent first; integers only; answers "pending" and never approves."""
+    """SANDBOX: consent first; integers only; answers "pending" and never approves. Its plans are labelled samples."""
+    def plans(self, amount_minor, currency):
+        _minor(amount_minor, "an amount")
+        return [{"id": f"parts{n}", "name": "Sample lender", "n": n, "each": -(-amount_minor * pc // (100 * n)), "total": amount_minor if pc == 100 else n * -(-amount_minor * pc // (100 * n))} for n, pc in ((3, 100), (6, 104), (12, 109))]
+
+    def give_back(self, application_id, amount_minor):
+        return _pending(application_id=application_id)
+
     def apply(self, application_id, amount_minor, currency, customer_ref, consent_id):
         _minor(amount_minor, "an amount")
         if not consent_id:

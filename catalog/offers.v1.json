@@ -42,5 +42,6 @@
  "people_most": 20,
  "score_min": 5,
  "ahead_days": 120,
+ "cover": {"late_h": 48, "think_days": 14},
  "wishes": {"svcs": ["space"], "at_once": 5, "open_most": 10, "people_most": 500, "offer_s": 172800, "visit_minutes": 30, "words_most": 500, "keep_days": 30}
 }

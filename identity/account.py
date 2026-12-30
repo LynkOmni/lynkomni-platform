@@ -610,7 +610,7 @@ class Account:
         r = s.db.execute("select status,closes_at,lynkid from acct_people where person=?", (person,)).fetchone()
         if r[0] != "closing" or _now(now) < r[1]: return False
         s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.idp.close_person(person); s.p.vault.delete_subject(person)
-        if hasattr(s.p, "bookings"): s.p.bookings.orders.forget(person); s.p.bookings.wishes.forget(person); s.p.booking_person.forget(person)                             # what they saved on LynkBooking, and that a question was theirs
+        if hasattr(s.p, "bookings"): s.p.bookings.orders.forget(person); s.p.bookings.wishes.forget(person); s.p.bookings.money.forget(person); s.p.booking_person.forget(person)                             # what they saved on LynkBooking, and that a question was theirs
         s.db.execute("update acct_people set status='closed' where person=?", (person,)); s.db.commit()
         s.emit(person, "AccountClosed", {"lynkid": r[2]}, now); return True                      # the LynkID and the username stay reserved for ever
     # ---- businesses and the accountant's client switcher
