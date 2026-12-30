@@ -30,7 +30,7 @@ export interface LtStaff { id: string; role: LtRole }
 export interface LtReader {
   ref: string; state: LtSubState; lists: LtList[]; freq: LtFreq; lang: string; tzMin: number; consentVersion: string;
   askedAt: number; confirmedAt: number | null; reconfirmAsked: number | null; pausedUntil: number | null; softBounces: number;
-  sentDays: string[]; lastTry: number;
+  sentDays: string[]; lastTry: number; /** When they joined and when they left, for the growth figures only. */ joinedAt: number | null; leftAt: number | null;
 }
 export interface LtResults { delivered: number; bounced: number; unsubscribed: number; complaints: number; visits: { a: number; b: number } }
 export interface LtIssue {
@@ -118,7 +118,7 @@ export class LiveLetter {
     const r = this.readers.get(ref);
     if (r?.state === "confirmed" || r?.state === "paused") return { ok: true, mail: false };
     if (r?.state === "pending" && at - r.lastTry < LR.consent.resend_wait_minutes * MIN) return { ok: true, mail: false };
-    this.readers.set(ref, { ref, state: "pending", lists: [...new Set(lists)], freq: "every_issue", lang, tzMin, consentVersion: LR.consent.version, askedAt: at, confirmedAt: null, reconfirmAsked: null, pausedUntil: null, softBounces: 0, sentDays: r?.sentDays ?? [], lastTry: at });
+    this.readers.set(ref, { ref, state: "pending", lists: [...new Set(lists)], freq: "every_issue", lang, tzMin, consentVersion: LR.consent.version, askedAt: at, confirmedAt: null, reconfirmAsked: null, pausedUntil: null, softBounces: 0, sentDays: r?.sentDays ?? [], lastTry: at, joinedAt: null, leftAt: null });
     this.emit("LetterSubscribed", { ref, lists: lists.join(",") });
     return { ok: true, mail: true };
   }
@@ -128,7 +128,7 @@ export class LiveLetter {
     const r = this.readers.get(ref);
     if (!r || r.state !== "pending") return { ok: false, why: "state" };
     if (at - r.askedAt > LR.consent.confirm_hours * HOUR) return { ok: false, why: "expired" };
-    r.state = "confirmed"; r.confirmedAt = at; r.reconfirmAsked = null;
+    r.state = "confirmed"; r.confirmedAt = r.joinedAt = at; r.reconfirmAsked = null;
     this.emit("LetterConfirmed", { ref });
     return { ok: true };
   }
@@ -163,7 +163,7 @@ export class LiveLetter {
   unsubscribe(ref: string, at: number): LtRes {
     const r = this.readers.get(ref); if (!r) return { ok: true };
     if (r.state === "unsubscribed") return { ok: true };
-    r.state = "unsubscribed"; this.emit("LetterUnsubscribed", { ref }); this.note(at, ref, "unsubscribe", ref, true);
+    r.state = "unsubscribed"; r.leftAt = at; this.emit("LetterUnsubscribed", { ref }); this.note(at, ref, "unsubscribe", ref, true);
     for (const i of this.issues) if (i.sentTo.has(ref) && i.sentAt !== null && at - i.sentAt < 30 * DAY) i.results.unsubscribed++;
     return { ok: true };
   }
@@ -207,6 +207,19 @@ export class LiveLetter {
     return Object.fromEntries(Object.entries(c).map(([k, v]) => [k, v < LL.min_group ? null : v])) as Record<LtSubState, number | null>;
   }
 
+  /** Confirmed readers of each list, and who joined and left in the last days; every number below min_group hidden (null). */
+  growth(by: string, at: number, days = 30): { lists: Record<LtList, number | null>; joined: number | null; left: number | null } | null {
+    if (!this.can(by, "reads_figures")) return null;
+    const h = (n: number): number | null => (n < LL.min_group ? null : n), all = [...this.readers.values()], since = at - days * DAY;
+    return { lists: Object.fromEntries(LR.lists.map((l) => [l, h(all.filter((r) => r.state === "confirmed" && r.lists.includes(l)).length)])) as Record<LtList, number | null>, joined: h(all.filter((r) => (r.joinedAt ?? 0) > since).length), left: h(all.filter((r) => (r.leftAt ?? 0) > since).length) };
+  }
+  /** Who would get this letter if it were sent at that time: at once, in their morning or next day, and not this time by their own choice. */
+  reach(by: string, key: string, at: number): { now: number | null; later: number | null; not: number | null } | null {
+    const i = this.get(key); if (!i || !this.can(by, "reads_figures")) return null; const h = (n: number): number | null => (n < LL.min_group ? null : n); let now = 0, later = 0, not = 0;
+    for (const r of this.readers.values()) { if (!r.lists.includes(i.list) || (r.state !== "confirmed" && r.state !== "paused")) continue; if (!this.wants(r, i, at)) not++; else if (ltQuietUntil(at, r.tzMin) !== null || r.sentDays.includes(ltLocal(at, r.tzMin).day)) later++; else now++; }
+    return { now: h(now), later: h(later), not: h(not) };
+  }
+
   // ---- issues --------------------------------------------------------------------------------------------------------------
   create(by: string, at: number, o: { list: LtList; subject: string; preheader?: string; blocks?: BlBlock[] }): LtRes {
     if (!this.can(by, "writes")) return { ok: false, why: "role" };
@@ -215,6 +228,8 @@ export class LiveLetter {
     this.issues.push(i); this.note(at, by, "create", i.key, true);
     return { ok: true, id: i.key };
   }
+  /** A new draft with the same words and list; approval, the test and the results do not come along. */
+  copy(by: string, at: number, key: string): LtRes { const i = this.get(key); return i ? this.create(by, at, { list: i.list, subject: i.subject, preheader: i.preheader, blocks: JSON.parse(JSON.stringify(i.blocks)) as BlBlock[] }) : { ok: false, why: "issue" }; }
   private move(i: LtIssue, to: LtState): boolean { if (!(LR.moves[i.state] as readonly string[]).includes(to)) return false; i.state = to; return true; }
   /** Edits a draft; an approved issue that is changed goes back to draft and needs approval and a test again. */
   edit(by: string, at: number, key: string, patch: Partial<Pick<LtIssue, "subject" | "subjectB" | "preheader" | "blocks" | "list">>): LtRes {
@@ -263,6 +278,13 @@ export class LiveLetter {
     if (i.state !== "approved" || !this.move(i, "scheduled")) return { ok: false, why: "state" };
     i.scheduledAt = when; this.note(at, by, "schedule", key, true);
     return { ok: true };
+  }
+  /** A scheduled letter waits again; its approval stays, because nothing in it changed. */
+  unschedule(by: string, at: number, key: string): LtRes {
+    const i = this.get(key); if (!i) return { ok: false, why: "issue" };
+    if (!this.can(by, "sends")) return { ok: false, why: "role" };
+    if (i.state !== "scheduled" || !this.move(i, "approved")) return { ok: false, why: "state" };
+    i.scheduledAt = null; this.note(at, by, "unschedule", key, true); return { ok: true };
   }
   cancel(by: string, at: number, key: string): LtRes {
     const i = this.get(key); if (!i) return { ok: false, why: "issue" };
@@ -381,7 +403,7 @@ export class LiveLetter {
     return { From: `LynkLetter <${LR.sender.address}>`, "List-Unsubscribe": `<${link}>, <mailto:${mailto}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click", "X-Letter": key };
   }
   /** The plain-text part, with live facts written in at sending time and links written out; every letter has one. */
-  plainText(key: string): string {
+  plainText(key: string, foot?: { past: string; choices: string; leave: string }): string {
     const i = this.get(key); if (!i) return "";
     const lines: string[] = [i.subject, ""];
     const links = (t: string): string => t.replace(LT_LINK, (_m, a: string, b: string) => `${a} (https://lynkomni.com${b})`);
@@ -392,6 +414,7 @@ export class LiveLetter {
       else if (b.k === "fact") { const v = blFactValue(b, this.facts); if (v) lines.push(v.kind === "price" ? `${v.family} ${v.tier}: ${v.cents}` : String(v.n), ""); }
       else if (b.k === "image") lines.push(`[${b.alt}]`, "");
     }
+    if (foot) lines.push(`${foot.past}: https://lynkomni.com/blog/newsletter/${i.key}`, `${foot.choices}, ${foot.leave}: https://lynkomni.com/blog/newsletter/choices`);
     return lines.join("\n").trim() + "\n";
   }
   /** The archive of sent issues (their web pages), newest first. */

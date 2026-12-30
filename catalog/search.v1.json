@@ -269,6 +269,35 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/blog/newsletter",
+   "kind": "company",
+   "title_key": "seo_title_www-blog-newsletter",
+   "description_key": "seo_desc_www-blog-newsletter",
+   "breadcrumb": [
+    "/",
+    "/blog",
+    "/blog/newsletter"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/blog/newsletter/{letter}",
+   "kind": "company",
+   "title_key": "seo_title_www-blog-newsletter-letter",
+   "description_key": "seo_desc_www-blog-newsletter-letter",
+   "breadcrumb": [
+    "/",
+    "/blog",
+    "/blog/newsletter",
+    "/blog/newsletter/{letter}"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
    "url": "https://lynkomni.com/blog/{post}",
    "kind": "company",
    "title_key": "seo_title_www-blog-post",

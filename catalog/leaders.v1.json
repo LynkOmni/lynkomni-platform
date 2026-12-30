@@ -8749,6 +8749,41 @@
      "lynkomni": "Every reader is asked once a year whether they still want it and leaves the list when they do not answer within 30 days",
      "built": true,
      "where": "ts/src/letterlive.ts reconfirmDue, stillWant, lapse (v0.217.0)"
+    },
+    {
+     "id": "write_own",
+     "leader": "Letters are written in a builder from empty, from a design or from a copy",
+     "lynkomni": "An empty letter, a letter from any post, the week's posts in one, or a copy of an earlier letter, all from the same live parts; a copy never brings its approval along",
+     "built": true,
+     "where": "ts/src/letterdesk.ts; tests ts/test/lettermore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "schedule_day",
+     "leader": "A letter is scheduled for a day and hour and can be stopped",
+     "lynkomni": "A day and hour up to 90 days ahead, taken back with its approval kept, each reader still only in their own morning",
+     "built": true,
+     "where": "ts/src/letterdesk.ts; tests ts/test/lettermore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "preview_language",
+     "leader": "Preview on a phone and a computer",
+     "lynkomni": "Preview on a phone, a computer and as plain text, in every language, saying which language stays in English",
+     "built": true,
+     "where": "ts/src/letterdesk.ts; tests ts/test/lettermore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "reach_before",
+     "leader": "The number of recipients is shown before sending",
+     "lynkomni": "Before sending: how many get it at once, how many in their morning, and how many not this time by their own choice; small numbers hidden",
+     "built": true,
+     "where": "ts/src/letterdesk.ts; tests ts/test/lettermore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "reader_pages",
+     "leader": "Sign-up form, archive page and preference centre on the leader's own address",
+     "lynkomni": "One page to join with lists and how often, past letters in the reader's language with today's facts, and a choices page behind the private link in every letter, with no name or address on it",
+     "built": true,
+     "where": "ts/src/letterpage.ts; services/newsletter.py choices, choose; tests/test_newsletter.py (EVERY OPTION, December 2026)"
     }
    ],
    "tasks_target": 20,

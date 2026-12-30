@@ -17,7 +17,8 @@ import { watchNames } from "../../../ts/src/names.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import type { SiteData } from "../../../ts/src/site.js";
-import { blogFactsFrom, deskForm, deskHtml, letterAct, letterTyped, sampleBlog } from "../../../ts/src/blogview.js";
+import { blogFactsFrom, deskForm, deskHtml, sampleBlog } from "../../../ts/src/blogview.js";
+import { letterAct, letterTyped } from "../../../ts/src/letterdesk.js";
 import { LiveLetter } from "../../../ts/src/letterlive.js";
 import type { Desk, DeskTab } from "../../../ts/src/blogview.js";
 import type { BlBlock, BlKind, BlSubscriber, BlTopic } from "../../../ts/src/bloglive.js";
@@ -57,12 +58,14 @@ for (let k = 1; k <= 33; k++) { const ref = `r${k}`; LETTERS.subscribe(ref, ["bl
 LETTERS.unsubscribe("r31", NOW - 8 * 86_400_000);
 {
   const p = BLOGS.published()[0]!;
-  const id = LETTERS.create("johnny", NOW - 2 * 86_400_000, { list: "blog", subject: p.title, preheader: p.description.slice(0, 110), blocks: p.blocks }).id!;
+  const id = LETTERS.create("johnny", NOW - 2 * 86_400_000, { list: "blog", subject: p.title, preheader: W.english("lb_lead"), blocks: p.blocks }).id!;
   LETTERS.submit("johnny", NOW - 2 * 86_400_000, id); LETTERS.review("ana", NOW - 2 * 86_400_000, id, true); LETTERS.test("johnny", NOW - 2 * 86_400_000, id, ["ana", "grace"]);
   LETTERS.send("grace", NOW - 2 * 86_400_000, id);
   for (let k = 0; k < 7; k++) LETTERS.visit(id, "a");
 }
-const D: Desk = { t, en: (k) => W.english(k), icon, locale: C.locale(), blog: BLOGS, site: DATA.site, me: "", now: NOW, tab: "posts", open: null, form: null, reason: "", note: "", when: "2026-12-18T09:00", drafts: {}, subs: SUBS, msg: null, addKind: "paragraph", letter: { lt: LETTERS, open: null } };
+/** The sample texts of this page and the word each one is, so a preview shows them in the reader's language. */
+const KEYS = new Map(["lb_hint_title", "lb_hint_desc", "lb_s_alt", ...["title", "desc", "h1", "h2", "h3", "p1", "p2", "p3", "l1", "l2", "l3"].flatMap((x) => [`lb_s1_${x}`, `lb_s2_${x}`])].map((k) => [W.english(k), k]));
+const D: Desk = { t, en: (k) => W.english(k), icon, locale: C.locale(), blog: BLOGS, site: DATA.site, me: "", now: NOW, tab: "posts", open: null, form: null, reason: "", note: "", when: "2026-12-18T09:00", drafts: {}, subs: SUBS, msg: null, addKind: "paragraph", letter: { lt: LETTERS, open: null, when: "2026-12-18T09:00", langs: W.all().filter((x) => !x.code.startsWith("xx")), inLang: (lang, s) => { const k = KEYS.get(s); return k ? W.at(lang, k) : s; } } };
 
 const OK: Record<string, string> = { save: "lb_ok_saved", submit: "lb_ok_submitted", approve: "lb_ok_approved", claims: "lb_ok_approved", back: "lb_ok_sent_back", schedule: "lb_ok_scheduled",
   publish: "lb_ok_published", correct: "lb_ok_correction", approvefix: "lb_ok_corrected", archive: "lb_ok_archived", feature: "lb_ok_featured", unschedule: "lb_ok_saved" };
@@ -165,7 +168,7 @@ function startTrail(): void {
 function typed(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement): void {
   const k = el.dataset["in"] ?? "", f = D.form; if (!k.startsWith("bd:")) return;
   const [, what = "", i = ""] = k.split(":"), n = Number(i), b = f?.blocks[n];
-  if (what === "lt") { letterTyped(D, i, el.value); return; }
+  if (what === "lt") { if (letterTyped(D, k.slice(6), el.value, (el as HTMLInputElement).checked)) draw(); return; }
   if (what === "reason") D.reason = el.value;
   else if (what === "note") D.note = el.value;
   else if (what === "when") D.when = el.value;
