@@ -40,11 +40,11 @@ export async function bringRound(w: Bringer, company: string, me: MailboxInfo, i
   const box = w.mailbox(company, me.id), co = w.company(company), m = await box.moveOne(id); if (m.state !== "going" && m.state !== "follows") return; const old: OldHome | null = await box.moveOld(id), firm = old?.firm === true, key = firm ? "" : await co.keyOf(id), again = m.state === "follows", got: { people?: number; events?: number } = {};
   /** The admin sees how far this one is, says whether it may go on, and the next ones start. */
   const tell = async (): Promise<void> => {
-    if (!firm) return; const n = await box.moveOne(id); if (!await co.oldTold(me.id, { state: n.state as HouseState, all: n.all, got: n.got, same: n.same, bad: n.bad, ...got, why: n.why || (old?.books === "shut" ? "old_book" : "") }, now) && (n.state === "going" || n.state === "follows")) await box.moveSet(id, "stopped", now);
+    if (!firm) return; const n = await box.moveOne(id); if (!await co.oldTold(me.id, { state: n.state as HouseState, all: n.all, got: n.got, same: n.same, bad: n.bad, ...got, why: n.why || (old?.books === "shut" ? "old_book" : "") }, now) && (n.state === "going" || n.state === "follows")) await box.moveSet(id, n.state === "follows" ? "done" : "stopped", now);
     const l = await co.oldNext(me.id, w.lanes ?? LANES, now); if (l.length) { const { follow } = await co.oldSeen(); for (const x of l) { await w.mailbox(company, x.mailbox).moveFirm(x.address, follow, now); await w.wake(company, x.mailbox); } }
   };
   const over = async (why: string): Promise<void> => { await box.moveSet(id, again ? "done" : "failed", now, why); if (!firm) await co.dropKey(id); await tell(); }, house = firm ? await firmOf(w, company) : null;
-  if (firm && (await co.oldOne(me.id))?.state === "stopped") { await box.moveSet(id, "stopped", now); return; }
+  if (firm) { const is = (await co.oldOne(me.id))?.state; if (is === "stopped" || is === "done") { await box.moveSet(id, again ? "done" : "stopped", now); return; } }
   if (!old || !w.dial || (firm ? !house || !w.talk : !key)) { await over("old_login"); return; } if (again) for (const p of old.parts) p.over = false;
   const mine = [me.address, plain(old.user), ...await co.addressesOf(me.id)], began = clock(); let n = 0, size = 0, line: OldReader;
   try {

@@ -1,8 +1,8 @@
 /** The mark of a checked business, for whoever runs a company's mail: which of its domains has the mark, until when, and how to get it. */
-import { esc } from "./app.js"; import { Placing } from "./placing.js"; import type { View } from "./laws.js"; import type { Word } from "./words.js"; import type { MarkAnswer, MarkState } from "../src/checked.js";
+import { esc } from "./app.js"; import { Housing } from "./housing.js"; import type { View } from "./laws.js"; import type { Word } from "./words.js"; import type { MarkAnswer, MarkState } from "../src/checked.js";
 interface Page { may: boolean; rows: ({ domain: string } & MarkAnswer)[]; link: string }
 const SAYS: Record<MarkState, Word> = { none: "kb_none", first: "kb_first", good: "kb_good", over: "kb_over", taken: "x_checked_taken" };
-export abstract class Marked extends Placing {
+export abstract class Marked extends Housing {
   private ck: Page | null = null;
   protected override lawLines(): [string, string, Word, string][] { return this.run!.has["checked"] && this.may("ways") && !this.run!.only.length ? [...super.lawLines(), ["checked", "badge", "kb_title", this.t("kb_row")]] : super.lawLines(); }
   protected override lawOpens(v: View): void { super.lawOpens(v); if (v === "checked") { this.ck = null; void this.gets<Page>("run.checked", {}, (x) => { this.ck = x; }); } }

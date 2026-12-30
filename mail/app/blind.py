@@ -20,6 +20,10 @@ with sync_playwright() as pw:
         for name, steps in jobs:
             heard, tabs, wrong, t0 = [], 0, "", time.time()
             for s in steps:
+                only, _, rest = s.partition(": ")                                     # a step that only one kind of screen needs: a phone shows one thing at a time
+                if only in ("phone", "computer"):
+                    if only != SIZE: continue
+                    s = rest
                 k, _, v = s.partition(" ")
                 if k == "fresh": fresh()
                 elif k == "to":                                                       # Tab, and nothing but Tab, until the right words are said; a page that sends it round in a circle never gets there
