@@ -4420,6 +4420,55 @@
      "lynkomni": "LynkSentry's API and notices for alerts and incidents; a call for help is in none of them",
      "built": true,
      "where": "services/move_api.py (tests/test_move_doors.py), through services/developers.py"
+    },
+    {
+     "id": "mass_message",
+     "leader": "A message to everyone or to chosen places, with answers to choose from",
+     "lynkomni": "Only totals come back, never who read or answered; each person reads it in their own language",
+     "built": true,
+     "where": "ts/src/safetysay.ts (ts/test/safetysay.test.ts) and ts/src/safetysayview.ts"
+    },
+    {
+     "id": "prepared_texts",
+     "leader": "Texts prepared for each kind of event",
+     "lynkomni": "Checked by a second person beforehand; the page says which languages of the staff are still missing",
+     "built": true,
+     "where": "ts/src/safetysay.ts (ts/test/safetysay.test.ts) and ts/src/safetysayview.ts"
+    },
+    {
+     "id": "later_repeat",
+     "leader": "Sent later or again on set days",
+     "lynkomni": "Only practice repeats; what is late in leaving is not sent at all",
+     "built": true,
+     "where": "ts/src/safetysay.ts (ts/test/safetysay.test.ts) and ts/src/safetysayview.ts"
+    },
+    {
+     "id": "ways_in_turn",
+     "leader": "App, email, text and call one after another",
+     "lynkomni": "Free ways first, the next only for a phone that did not take it, paid ones only when chosen",
+     "built": true,
+     "where": "ts/src/safetysay.ts (ts/test/safetysay.test.ts) and ts/src/safetysayview.ts"
+    },
+    {
+     "id": "building_screens",
+     "leader": "Shown on the screens in a building",
+     "lynkomni": "Practice always looks different and says so",
+     "built": true,
+     "where": "ts/src/safetysayparts.ts and web/emulators/lynk-dscreen/app.ts"
+    },
+    {
+     "id": "on_duty",
+     "leader": "Who is on duty by day and hour",
+     "lynkomni": "Called first, with LynkHR's shifts taken as they stand; hours with nobody are shown beforehand",
+     "built": true,
+     "where": "ts/src/safetysay.ts (ts/test/safetysay.test.ts) and ts/src/safetysayview.ts"
+    },
+    {
+     "id": "drills",
+     "leader": "Drills, with how they went",
+     "lynkomni": "People counted as a number, compared with the time before, always marked as practice",
+     "built": true,
+     "where": "ts/src/safetysay.ts (ts/test/safetysay.test.ts) and ts/src/safetysayview.ts"
     }
    ],
    "tasks_target": 20,

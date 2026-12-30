@@ -12,5 +12,5 @@ export function sfyPhoneHtml(o: { t: SyT; esc: (s: unknown) => string; shop: str
 /** The same message on a screen in the building: large, and always saying when it is practice. */
 export function sfyScreenHtml(m: SyMsg, o: { t: SyT; esc: (s: unknown) => string; lang: string; when: string }): string {
   const w = [m.words[o.lang] ?? m.words[m.main]!, ...Object.entries(m.words).filter(([l]) => l !== (m.words[o.lang] ? o.lang : m.main)).map(([, x]) => x)].slice(0, 3);
-  return `<section class="sy-screen${m.practice ? " sy-practice" : ""}" role="alert">${m.practice ? `<p class="sy-tag">${o.esc(o.t("sy_practice_tag"))}</p>` : ""}${w.map((x, i) => `<p class="${i ? "sy-also" : "sy-main"}" dir="auto">${o.esc(x.text)}</p>`).join("")}<p class="sy-when">${o.esc(o.when)}</p></section>`;
+  return `<section class="sy-screen${m.practice ? " sy-practice" : ""}" aria-live="assertive">${m.practice ? `<p class="sy-tag">${o.esc(o.t("sy_practice_tag"))}</p>` : ""}${w.map((x, i) => `<p class="${i ? "sy-also" : "sy-main"}" dir="auto">${o.esc(x.text)}</p>`).join("")}<p class="sy-when">${o.esc(o.when)}</p></section>`;
 }
