@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Añada lo que se puede reservar, o pruebe con reservas de ejemplo.",
   "bo_first_night": "Primera noche",
   "bo_fits": "Personas que caben",
+  "bo_fn_eg": "Las Cuerdas del Puerto",
+  "bo_fn_who": "Quién está en el escenario (nombres separados por comas)",
   "bo_form_missing": "Aún sin responder: {list}",
   "bo_free_times": "Horas libres",
   "bo_free_until": "Cancelación gratis hasta {time}.",

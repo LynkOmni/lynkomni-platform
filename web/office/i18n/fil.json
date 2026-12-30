@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Idagdag ang puwedeng i-book, o subukan gamit ang mga halimbawang booking.",
   "bo_first_night": "Unang gabi",
   "bo_fits": "Ilang tao ang kasya",
+  "bo_fn_eg": "Mga Kuwerdas ng Daungan",
+  "bo_fn_who": "Sino ang nasa entablado (may kuwit sa pagitan ng mga pangalan)",
   "bo_form_missing": "Hindi pa nasasagot: {list}",
   "bo_free_times": "Mga bakanteng oras",
   "bo_free_until": "Libreng magkansela hanggang {time}.",

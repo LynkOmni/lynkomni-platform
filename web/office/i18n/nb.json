@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Legg til det man kan bestille, eller prøv med eksempelbestillinger.",
   "bo_first_night": "Første natt",
   "bo_fits": "Plass til personer",
+  "bo_fn_eg": "Havnestrykerne",
+  "bo_fn_who": "Hvem som står på scenen (navn med komma mellom)",
   "bo_form_missing": "Ikke besvart ennå: {list}",
   "bo_free_times": "Ledige tider",
   "bo_free_until": "Gratis avbestilling til {time}.",

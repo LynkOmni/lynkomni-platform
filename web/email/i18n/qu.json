@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "872e9d90ca9da06228d34408f277c8962782d18d40c3c62f0f3c5030f4994fd6",
+ "source_sha256": "305978436df8036fd3f030a71bc0d7a442f92d3c079761feca0b18c55150eae6",
  "texts": {
   "em_account_close_requested": "Cuentayki wichqasqa kanqa",
   "em_account_created": "LynkOmni cuentayki listoña",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "Huk qillqasqata qhawana",
   "em_blog_weekly_digest": "Kay simana LynkBlog nisqapi",
   "em_board_pack_ready": "Umalliqkunapaq willakuy listoña",
+  "em_booking_act_on": "Qatisqayki runa kaqmanta pukllana patapi",
   "em_booking_answered": "Mana allinchu karqa nisqaykiman kutichiy",
   "em_booking_asks_you": "Reservaykipa tapuyninmi kan",
   "em_booking_deposit": "Garantiyaykimanta willakuy",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Ƙara abin da mutane za su iya ajiyewa, ko gwada da ajiyar misali.",
   "bo_first_night": "Daren farko",
   "bo_fits": "Mutum nawa zai ɗauka",
+  "bo_fn_eg": "Zaren Tashar Ruwa",
+  "bo_fn_who": "Wa ke kan dandamali (waƙafi tsakanin sunaye)",
   "bo_form_missing": "Ba a amsa ba tukuna: {list}",
   "bo_free_times": "Lokutan da babu kowa",
   "bo_free_until": "Sokewa kyauta har zuwa {time}.",

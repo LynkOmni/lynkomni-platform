@@ -18,7 +18,7 @@ interface BdLook { more?: { rules: Record<string, BpRules>; last: Record<string,
 const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 /** What a business wrote about its offer (services/booking_orders.py). */
-export interface BdPage { svc: string; cat?: string; about?: string; meet?: string; area?: string; facts?: string[]; langs?: string[]; inside?: string[]; outside?: string[]; bring?: string[]; rules?: string[]; from_age?: number }
+export interface BdPage { svc: string; cat?: string; about?: string; meet?: string; area?: string; facts?: string[]; langs?: string[]; inside?: string[]; outside?: string[]; bring?: string[]; rules?: string[]; /** Who is on stage. */ with?: string[]; from_age?: number }
 export interface BdOrder { id: string; refs: string[]; /** Rooms given up, whose money still belongs to it. */ gone?: string[]; parts: BdPart[] }
 /** What a place to sleep is (services/booking_houses.py); its prices, units and taxes are its services' own. */
 export interface BdHouse { kind: string; stars: number; city: string; area: string; about: string; has: string[]; rules: { children: boolean; pets: boolean; smoking: boolean; parties: boolean; quiet: [number, number] | null; cards: boolean }; near: { name: string; m: number }[]; rooms: { id: string; name: string; beds: { kind: string; n: number }[]; m2: number; fits: number; young: number; view: string; has: string[] }[]; rates: { room: string; service: string; board: string; meal: number }[]; /** It may be paid later. */ later?: boolean; /** What a guest who slept there before pays less, in hundredths of a percent. */ regular_bp?: number; /** Rooms for the day only. */ days?: { room: string; service: string }[] }

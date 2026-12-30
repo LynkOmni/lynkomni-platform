@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Ṣàfikún ohun tí ènìyàn lè fi pamọ́, tàbí gbìyànjú pẹ̀lú ìfipamọ́ àpẹẹrẹ.",
   "bo_first_night": "Alẹ́ àkọ́kọ́",
   "bo_fits": "Ènìyàn mélòó ló gbà",
+  "bo_fn_eg": "Okùn Èbúté",
+  "bo_fn_who": "Ta ni ó wà lórí ìtàgé (àmì ìdánudúró díẹ̀ láàárín orúkọ)",
   "bo_form_missing": "A kò tíì dáhùn: {list}",
   "bo_free_times": "Àkókò tó ṣófo",
   "bo_free_until": "Ìfagilé ọ̀fẹ́ títí di {time}.",

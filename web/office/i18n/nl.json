@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Voeg toe wat mensen kunnen boeken, of probeer het met voorbeeldboekingen.",
   "bo_first_night": "Eerste nacht",
   "bo_fits": "Plaats voor personen",
+  "bo_fn_eg": "De Havenstrijkers",
+  "bo_fn_who": "Wie er op het podium staat (namen met komma’s ertussen)",
   "bo_form_missing": "Nog niet beantwoord: {list}",
   "bo_free_times": "Vrije tijden",
   "bo_free_until": "Gratis annuleren tot {time}.",

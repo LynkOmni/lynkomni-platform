@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Adicione o que se pode reservar, ou experimente com reservas de exemplo.",
   "bo_first_night": "Primeira noite",
   "bo_fits": "Pessoas que cabem",
+  "bo_fn_eg": "As Cordas do Porto",
+  "bo_fn_who": "Quem está no palco (nomes separados por vírgulas)",
   "bo_form_missing": "Ainda sem resposta: {list}",
   "bo_free_times": "Horas livres",
   "bo_free_until": "Cancelamento grátis até {time}.",

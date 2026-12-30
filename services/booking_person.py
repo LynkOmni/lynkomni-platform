@@ -5,6 +5,8 @@ A followed price is a search: the page names up to forty offers it found, each i
 engine. The person is told once, when the lowest whole price reaches what they set (automation price-alert, services/booking_automations.py); nothing is booked, another currency is never
 converted, and a search of a day that is over is forgotten.
 
+Somebody on stage is followed by name: the person is told once for each new place and event with that name on sale (automation act-alert), and what was on sale when they began is not news.
+
 Every answer is {"ok": True, ...} or {"ok": False, "why": a short reason}."""
 import json
 import re
@@ -14,14 +16,14 @@ from core.bookings import date_of, no
 from services.improvements import Table
 from services.booking_automations import FIND
 
-LIST_MOST, VIEW_MOST, PLACES_MOST = 40, 2000, 10
+LIST_MOST, VIEW_MOST, PLACES_MOST, FANS_MOST = 40, 2000, 10, 50
 
 
 class BookingPerson:
     def __init__(s, platform):
         s.p, a = platform, platform.booking_auto; one = s.one = a.quote
         a.quote = lambda listing, ask: s.lowest(ask) if listing == "search" else one(listing, ask)
-        s.ops = {"saved": s._saved, "save": s._save, "follow": s._follow, "unfollow": s._unfollow, "follows": s._follows, "places": s._places, "place_save": s._place_save, "place_drop": s._place_drop}; s.spots = Table(platform.c.store.db, "bp_places")
+        s.ops = {"saved": s._saved, "save": s._save, "follow": s._follow, "unfollow": s._unfollow, "follows": s._follows, "places": s._places, "place_save": s._place_save, "place_drop": s._place_drop, "fan": s._fan, "fans": s._fans}; s.stars = Table(platform.c.store.db, "bp_stars"); s.spots = Table(platform.c.store.db, "bp_places")
 
     def call(s, person, op, a, t):
         """None: not one of these. person: from the signed-in session, never from the page."""
@@ -51,6 +53,39 @@ class BookingPerson:
         """The account is closed: no place of the person stays."""
         for k, r in list(s.spots.items()):
             if k.startswith(f"{who}|"): s._gone(k, r)
+        for k, _ in list(s.stars.items()):
+            if k.startswith(f"{who}|"): s.stars.pop(k)
+
+    # ---- somebody on stage who is followed by name
+    def on_stage(s, t):
+        """Everything on sale with somebody on stage, by the name in small letters: [{"what", "by", "at", "id", "in"}], the next one first."""
+        out, add = {}, lambda names, x: [out.setdefault(n.casefold(), []).append(x) for n in names]
+        for x in s.p.bookings.shelf("event", t):
+            days = [y["from"] for y in s.p.bookings.engine(x["business"]).s["sessions"].values() if y["service"] == x["service"] and not y["stopped"] and y["from"] > t]
+            if days and (x.get("page") or {}).get("with"): add(x["page"]["with"], {"what": x["what"], "by": x["name"], "at": min(days), "id": x["listing"], "in": "listing"})
+        S = s.p.shows; S.t = max(S.t, t)
+        for x in S.shelf():
+            for v in S._on(S.engine(x["business"])):
+                if v.get("with") and v["at"] > t: add(v["with"], {"what": v["name"], "by": x["name"], "at": v["at"], "id": f"{x['business']}:{v['id']}", "in": "show"})
+        return {k: sorted(l, key=lambda x: (x["at"], x["id"])) for k, l in out.items()}
+    def _fan(s, who, a, t):
+        name = " ".join(str(a["name"]).split())[:80]; k = f"{who}|{name.casefold()}"
+        if not name: return no("name")
+        if a.get("on") is False: s.stars.pop(k)
+        elif s.stars.get(k) is None:
+            if sum(1 for x, _ in s.stars.items() if x.startswith(f"{who}|")) >= FANS_MOST: return no("too_many")
+            s.stars.put(k, {"name": name, "seen": [x["id"] for x in s.on_stage(t).get(name.casefold(), [])]})
+        return s._fans(who, a, t)
+    def _fans(s, who, a, t):
+        on = s.on_stage(t); return {"ok": True, "fans": [{"name": r["name"], "next": on.get(k.partition("|")[2], [])[:3]} for k, r in s.stars.items() if k.startswith(f"{who}|")]}
+    def new_acts(s, who, t):
+        """What is new with the names this person follows: each place and event once."""
+        out, on = [], None
+        for k, r in s.stars.items():
+            if not k.startswith(f"{who}|"): continue
+            on = s.on_stage(t) if on is None else on; new = [x for x in on.get(k.partition("|")[2], []) if x["id"] not in r["seen"]]
+            if new: s.stars.put(k, {**r, "seen": [*r["seen"], *(x["id"] for x in new)][-200:]}); out += [x["id"] for x in new]
+        return list(dict.fromkeys(out))
 
     # ---- the price of one offer now, from its own service
     def _open(s, m):

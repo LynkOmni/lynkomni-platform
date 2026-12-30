@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "872e9d90ca9da06228d34408f277c8962782d18d40c3c62f0f3c5030f4994fd6",
+ "source_sha256": "305978436df8036fd3f030a71bc0d7a442f92d3c079761feca0b18c55150eae6",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "확인할 글이 있습니다",
   "em_blog_weekly_digest": "이번 주 LynkBlog",
   "em_board_pack_ready": "이사회 보고서가 준비되었습니다",
+  "em_booking_act_on": "팔로우하는 출연자가 다시 무대에 섭니다",
   "em_booking_answered": "말씀하신 문제에 대한 답변",
   "em_booking_asks_you": "예약에 관해 질문이 있습니다",
   "em_booking_deposit": "보증금 소식",

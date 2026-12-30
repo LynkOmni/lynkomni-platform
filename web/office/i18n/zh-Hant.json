@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -1428,6 +1428,8 @@
   "bo_first": "新增可以預訂的內容，或用範例預訂試一試。",
   "bo_first_night": "第一晚",
   "bo_fits": "可容納人數",
+  "bo_fn_eg": "海港弦樂團",
+  "bo_fn_who": "誰登台（名字之間用逗號）",
   "bo_form_missing": "尚未回答：{list}",
   "bo_free_times": "空閒時間",
   "bo_free_until": "{time} 前可免費取消。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "872e9d90ca9da06228d34408f277c8962782d18d40c3c62f0f3c5030f4994fd6",
+ "source_sha256": "305978436df8036fd3f030a71bc0d7a442f92d3c079761feca0b18c55150eae6",
  "texts": {
   "em_account_close_requested": "您的賬戶將被關閉",
   "em_account_created": "您的 LynkOmni 賬戶已就緒",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "有一篇文章需要核對",
   "em_blog_weekly_digest": "本週 LynkBlog",
   "em_board_pack_ready": "董事會報告已準備好",
+  "em_booking_act_on": "您關注的人再次登台",
   "em_booking_answered": "對您所反映問題的答覆",
   "em_booking_asks_you": "您的預訂有一個問題要問您",
   "em_booking_deposit": "有關您押金的消息",

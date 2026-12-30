@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Aggiunga ciò che si può prenotare, o provi con prenotazioni di esempio.",
   "bo_first_night": "Prima notte",
   "bo_fits": "Persone che ci stanno",
+  "bo_fn_eg": "Gli Archi del Porto",
+  "bo_fn_who": "Chi è sul palco (nomi separati da virgole)",
   "bo_form_missing": "Senza risposta: {list}",
   "bo_free_times": "Orari liberi",
   "bo_free_until": "Annullamento gratuito fino a {time}.",

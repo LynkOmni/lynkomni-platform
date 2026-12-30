@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Legen Sie an, was man buchen kann, oder probieren Sie es mit Beispielbuchungen.",
   "bo_first_night": "Erste Nacht",
   "bo_fits": "Platz für Personen",
+  "bo_fn_eg": "Die Hafenstreicher",
+  "bo_fn_who": "Wer auf der Bühne steht (Namen mit Komma trennen)",
   "bo_form_missing": "Noch nicht beantwortet: {list}",
   "bo_free_times": "Freie Zeiten",
   "bo_free_until": "Kostenlos stornierbar bis {time}.",

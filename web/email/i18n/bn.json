@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "872e9d90ca9da06228d34408f277c8962782d18d40c3c62f0f3c5030f4994fd6",
+ "source_sha256": "305978436df8036fd3f030a71bc0d7a442f92d3c079761feca0b18c55150eae6",
  "texts": {
   "em_account_close_requested": "আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে",
   "em_account_created": "আপনার LynkOmni অ্যাকাউন্ট তৈরি",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "একটি লেখা যাচাই করা দরকার",
   "em_blog_weekly_digest": "এই সপ্তাহে LynkBlog-এ",
   "em_board_pack_ready": "বোর্ডের প্রতিবেদন তৈরি",
+  "em_booking_act_on": "আপনি যাঁকে অনুসরণ করেন তিনি আবার মঞ্চে",
   "em_booking_answered": "যা ঠিক ছিল না বলেছিলেন, তার উত্তর",
   "em_booking_asks_you": "আপনার বুকিংয়ের একটি প্রশ্ন আছে",
   "em_booking_deposit": "আপনার জামানতের খবর",

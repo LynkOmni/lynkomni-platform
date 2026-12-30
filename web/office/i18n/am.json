@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -1428,6 +1428,8 @@
   "bo_first": "ሊያዝ የሚችለውን ያክሉ፣ ወይም በናሙና ምዝገባዎች ይሞክሩ።",
   "bo_first_night": "የመጀመሪያ ሌሊት",
   "bo_fits": "ስንት ሰው ይይዛል",
+  "bo_fn_eg": "የወደብ ክሮች",
+  "bo_fn_who": "በመድረክ ላይ ማን አለ (በስሞቹ መካከል ኮማ)",
   "bo_form_missing": "ገና ያልተመለሱ፦ {list}",
   "bo_free_times": "ነፃ ሰዓቶች",
   "bo_free_until": "እስከ {time} ድረስ በነፃ ይሰረዛል።",

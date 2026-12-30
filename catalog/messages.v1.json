@@ -2959,6 +2959,26 @@
    "note": "A followed price reached the amount the person set: told once, with the full price; nothing is booked (price-alert)"
   },
   {
+   "id": "booking_act_on",
+   "area": "bookings",
+   "trigger": "somebody on stage whom the person follows is on sale at a new place or event",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "Told once for each event, only to a person who follows the name; nothing is booked (act-alert)"
+  },
+  {
    "id": "booking_trip_changed",
    "area": "bookings",
    "trigger": "BookingDisrupted",

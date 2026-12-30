@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Ajoutez ce que l'on peut réserver, ou essayez avec des réservations d'exemple.",
   "bo_first_night": "Première nuit",
   "bo_fits": "Nombre de personnes possible",
+  "bo_fn_eg": "Les Cordes du port",
+  "bo_fn_who": "Qui est sur scène (noms séparés par des virgules)",
   "bo_form_missing": "Pas encore répondu : {list}",
   "bo_free_times": "Heures libres",
   "bo_free_until": "Annulation gratuite jusqu'au {time}.",

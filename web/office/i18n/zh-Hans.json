@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -1428,6 +1428,8 @@
   "bo_first": "添加可以预订的内容，或用示例预订试一试。",
   "bo_first_night": "第一晚",
   "bo_fits": "可容纳人数",
+  "bo_fn_eg": "海港弦乐团",
+  "bo_fn_who": "谁登台（名字之间用逗号）",
   "bo_form_missing": "尚未回答：{list}",
   "bo_free_times": "空闲时间",
   "bo_free_until": "{time} 前可免费取消。",

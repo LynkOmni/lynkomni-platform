@@ -2,6 +2,7 @@
 run by LynkFlow (services/flow.py):
 
 - booking-reminder: the day before, a guest is reminded; a text reply of YES says I am coming.
+- act-alert: a person is told once when somebody they follow is on stage somewhere new.
 - price-alert: a person is told once when a stay or a trip they follow reaches the price they set (LynkBooking Pass Plus and up).
 - disruption-rebook: a cancelled or late part finds the person's own bookings it breaks and drafts other times or the money back. The
   person chooses; nothing is moved, cancelled or paid by itself. What was paid and will not be given is refund_due.
@@ -40,7 +41,7 @@ class BookingAutomations:
         s.capture = None                                   # the licensed payment provider: fn(hold) -> None; its answer comes through capture_answer
         platform.c.store.observers.append(s._follow)
         platform.message_desk.on_yes["booking_reminder"] = s._yes
-        for aid, fn in {"booking-reminder": s._remind, "price-alert": s._price, "disruption-rebook": s._disrupted, "queue-appointments": s._queue,
+        for aid, fn in {"booking-reminder": s._remind, "price-alert": s._price, "act-alert": s._acts, "disruption-rebook": s._disrupted, "queue-appointments": s._queue,
                         "survey-after-stay": s._survey, "hold-capture": s._capture_draft}.items():
             flow.handle(aid, fn)
         flow.on_tick.append(s._completed)
@@ -122,6 +123,11 @@ class BookingAutomations:
             a["state"], a["at_price"] = "told", q["total"]; told += 1
             s.p.notifier.notify("booking_price_fell", person, f"price:{a['id']}", now, record=a["id"], facts={"amount_minor": q["total"], "currency": q["currency"]})
         return {"told": told, "why": "a price this person follows reached the amount they set; they are told once and nothing is booked"} if told else None
+
+    def _acts(s, f, person, p, now):
+        new = s.p.booking_person.new_acts(person, now)
+        for i in new: s.p.notifier.notify("booking_act_on", person, f"act:{i}", now, record=i)
+        return {"told": len(new), "why": "somebody this person follows is on sale again; told once for each event and nothing is booked"} if new else None
 
     # ---- a part of a journey is late or gone
     def late(s, person, merchant, booking, minutes, now=None):

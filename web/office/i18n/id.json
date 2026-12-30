@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Tambahkan yang bisa dipesan, atau coba dengan contoh pesanan.",
   "bo_first_night": "Malam pertama",
   "bo_fits": "Muat berapa orang",
+  "bo_fn_eg": "Senar Pelabuhan",
+  "bo_fn_who": "Siapa di panggung (nama dipisah koma)",
   "bo_form_missing": "Belum dijawab: {list}",
   "bo_free_times": "Waktu kosong",
   "bo_free_until": "Gratis dibatalkan sampai {time}.",

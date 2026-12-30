@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "872e9d90ca9da06228d34408f277c8962782d18d40c3c62f0f3c5030f4994fd6",
+ "source_sha256": "305978436df8036fd3f030a71bc0d7a442f92d3c079761feca0b18c55150eae6",
  "texts": {
   "em_account_close_requested": "حساب شما بسته خواهد شد",
   "em_account_created": "حساب LynkOmni شما آماده است",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "یک نوشته باید بررسی شود",
   "em_blog_weekly_digest": "این هفته در LynkBlog",
   "em_board_pack_ready": "گزارش هیئت‌مدیره آماده است",
+  "em_booking_act_on": "کسی که دنبال می‌کنید دوباره روی صحنه است",
   "em_booking_answered": "پاسخ به آنچه گفتید درست نبود",
   "em_booking_asks_you": "رزرو شما پرسشی از شما دارد",
   "em_booking_deposit": "خبری دربارهٔ ودیعهٔ شما",

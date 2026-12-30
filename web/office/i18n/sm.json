@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Faʻaopoopo mea e mafai ona tusi, pe taumafai i tusiga faʻataʻitaʻi.",
   "bo_first_night": "Po muamua",
   "bo_fits": "Toʻafia tagata e ofi ai",
+  "bo_fn_eg": "Manoa o le Taulaga",
+  "bo_fn_who": "O ai o i luga o le tulaga (koma i le va o igoa)",
   "bo_form_missing": "E leʻi taliina: {list}",
   "bo_free_times": "Taimi avanoa",
   "bo_free_until": "E leai se totogi e faʻaleaoga ai seʻia oʻo i le {time}.",

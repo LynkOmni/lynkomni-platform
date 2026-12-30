@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Adja meg, mit lehet foglalni, vagy próbálja ki mintafoglalásokkal.",
   "bo_first_night": "Első éjszaka",
   "bo_fits": "Hány főnek elég",
+  "bo_fn_eg": "Kikötői Vonósok",
+  "bo_fn_who": "Ki van a színpadon (a nevek között vessző)",
   "bo_form_missing": "Még nincs válasz: {list}",
   "bo_free_times": "Szabad időpontok",
   "bo_free_until": "Ingyen lemondható eddig: {time}.",

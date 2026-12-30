@@ -336,6 +336,8 @@ export class LiveBooking {
     b.log.push({ t: this.now(), what: state, by }); return true;
   }
   /** The ticket's code is given once, to the customer; only its digest stays here. */
+  /** A new code for the phone in the customer's hand; the one before stops opening doors. */
+  freshTicket(id: string): string | null { const b = this.get(id); return b?.state === "confirmed" ? this.ticket(b) : null; }
   private ticket(b: Bk): string { if (b.digest) this.old.add(b.digest); const c = this.doors.code(); b.digest = this.doors.digest(c); return c; }
   private isHeld(b: Bk): boolean { return b.state === "held" && b.until! > this.now(); }
   /** Paying at the place, or nothing to pay. A deposit or a business that says yes itself comes first. */

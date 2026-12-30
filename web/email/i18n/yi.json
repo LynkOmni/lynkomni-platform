@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "872e9d90ca9da06228d34408f277c8962782d18d40c3c62f0f3c5030f4994fd6",
+ "source_sha256": "305978436df8036fd3f030a71bc0d7a442f92d3c079761feca0b18c55150eae6",
  "texts": {
   "em_account_close_requested": "אײַער קאָנטע וועט ווערן פֿאַרמאַכט",
   "em_account_created": "אײַער LynkOmni קאָנטע איז גרייט",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "אַן אַרטיקל דאַרף מען קאָנטראָלירן",
   "em_blog_weekly_digest": "די וואָך אויף LynkBlog",
   "em_board_pack_ready": "דער באַריכט פֿאַר דער פֿאַרוואַלטונג איז גרייט",
+  "em_booking_act_on": "עמעצער וואָס איר פֿאָלגט נאָך איז ווידער אויף דער בינע",
   "em_booking_answered": "אַן ענטפֿער אויף וואָס איר האָט געזאָגט איז נישט געווען גוט",
   "em_booking_asks_you": "אײַער באַשטעלונג האָט אַ פֿראַגע צו אײַך",
   "em_booking_deposit": "נײַעס וועגן אײַער פֿאַרזאַץ",

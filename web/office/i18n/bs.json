@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Dodajte šta se može rezervisati ili probajte s primjerima rezervacija.",
   "bo_first_night": "Prva noć",
   "bo_fits": "Koliko osoba stane",
+  "bo_fn_eg": "Lučke žice",
+  "bo_fn_who": "Ko je na sceni (imena odvojena zarezom)",
   "bo_form_missing": "Još bez odgovora: {list}",
   "bo_free_times": "Slobodni termini",
   "bo_free_until": "Besplatno otkazivanje do {time}.",

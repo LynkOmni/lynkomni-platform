@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Dodaj to, co można zarezerwować, albo wypróbuj z przykładowymi rezerwacjami.",
   "bo_first_night": "Pierwsza noc",
   "bo_fits": "Ile osób się mieści",
+  "bo_fn_eg": "Smyczki z Portu",
+  "bo_fn_who": "Kto jest na scenie (imiona oddzielone przecinkami)",
   "bo_form_missing": "Jeszcze bez odpowiedzi: {list}",
   "bo_free_times": "Wolne godziny",
   "bo_free_until": "Bezpłatne odwołanie do {time}.",

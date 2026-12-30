@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "872e9d90ca9da06228d34408f277c8962782d18d40c3c62f0f3c5030f4994fd6",
+ "source_sha256": "305978436df8036fd3f030a71bc0d7a442f92d3c079761feca0b18c55150eae6",
  "texts": {
   "em_account_close_requested": "Akaun anda akan ditutup",
   "em_account_created": "Akaun LynkOmni anda sudah sedia",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "Satu catatan perlu disemak",
   "em_blog_weekly_digest": "Minggu ini di LynkBlog",
   "em_board_pack_ready": "Laporan lembaga sudah sedia",
+  "em_booking_act_on": "Seseorang yang anda ikuti kembali ke pentas",
   "em_booking_answered": "Jawapan kepada perkara yang anda katakan tidak kena",
   "em_booking_asks_you": "Tempahan anda ada soalan untuk anda",
   "em_booking_deposit": "Berita tentang deposit anda",

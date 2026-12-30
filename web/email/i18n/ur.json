@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "872e9d90ca9da06228d34408f277c8962782d18d40c3c62f0f3c5030f4994fd6",
+ "source_sha256": "305978436df8036fd3f030a71bc0d7a442f92d3c079761feca0b18c55150eae6",
  "texts": {
   "em_account_close_requested": "آپ کا اکاؤنٹ بند کر دیا جائے گا",
   "em_account_created": "آپ کا LynkOmni اکاؤنٹ تیار ہے",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "ایک تحریر کی جانچ ضروری ہے",
   "em_blog_weekly_digest": "اس ہفتے LynkBlog پر",
   "em_board_pack_ready": "بورڈ کی رپورٹ تیار ہے",
+  "em_booking_act_on": "جنہیں آپ فالو کرتے ہیں وہ دوبارہ اسٹیج پر ہیں",
   "em_booking_answered": "آپ نے جو ٹھیک نہ ہونے کا کہا، اس کا جواب",
   "em_booking_asks_you": "آپ کی بکنگ کا آپ سے ایک سوال ہے",
   "em_booking_deposit": "آپ کی ضمانت کے بارے میں خبر",

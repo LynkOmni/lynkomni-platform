@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "872e9d90ca9da06228d34408f277c8962782d18d40c3c62f0f3c5030f4994fd6",
+ "source_sha256": "305978436df8036fd3f030a71bc0d7a442f92d3c079761feca0b18c55150eae6",
  "texts": {
   "em_account_close_requested": "Ваш налог ће бити затворен",
   "em_account_created": "Ваш LynkOmni налог је спреман",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "Објаву треба проверити",
   "em_blog_weekly_digest": "Ове недеље на LynkBlog",
   "em_board_pack_ready": "Извештај за управу је спреман",
+  "em_booking_act_on": "Неко кога пратите поново је на сцени",
   "em_booking_answered": "Одговор на оно што сте рекли да није било у реду",
   "em_booking_asks_you": "Ваша резервација има питање за вас",
   "em_booking_deposit": "Новости о вашем депозиту",

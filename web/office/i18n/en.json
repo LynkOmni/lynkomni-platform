@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Add what people can book, or try it with sample bookings.",
   "bo_first_night": "First night",
   "bo_fits": "People it fits",
+  "bo_fn_eg": "The Harbour Strings",
+  "bo_fn_who": "Who is on stage (with commas between the names)",
   "bo_form_missing": "Not answered yet: {list}",
   "bo_free_times": "Free times",
   "bo_free_until": "Free to cancel until {time}.",

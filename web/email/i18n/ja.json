@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "872e9d90ca9da06228d34408f277c8962782d18d40c3c62f0f3c5030f4994fd6",
+ "source_sha256": "305978436df8036fd3f030a71bc0d7a442f92d3c079761feca0b18c55150eae6",
  "texts": {
   "em_account_close_requested": "アカウントは閉鎖されます",
   "em_account_created": "LynkOmniアカウントの準備ができました",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "確認が必要な記事があります",
   "em_blog_weekly_digest": "今週のLynkBlog",
   "em_board_pack_ready": "取締役会の報告書ができました",
+  "em_booking_act_on": "フォロー中の出演者が再び舞台に立ちます",
   "em_booking_answered": "お伝えいただいた問題へのお返事",
   "em_booking_asks_you": "ご予約について質問があります",
   "em_booking_deposit": "デポジットについてのお知らせ",

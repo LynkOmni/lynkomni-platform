@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "872e9d90ca9da06228d34408f277c8962782d18d40c3c62f0f3c5030f4994fd6",
+ "source_sha256": "305978436df8036fd3f030a71bc0d7a442f92d3c079761feca0b18c55150eae6",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "بابەتێک پێویستی بە پشکنینە",
   "em_blog_weekly_digest": "ئەم هەفتەیە لە LynkBlog",
   "em_board_pack_ready": "ڕاپۆرتی ئەنجوومەن ئامادەیە",
+  "em_booking_act_on": "کەسێک کە شوێنی کەوتوویت دیسان لەسەر شانۆیە",
   "em_booking_answered": "وەڵامێک بۆ ئەوەی گوتت باش نەبوو",
   "em_booking_asks_you": "حیجزەکەت پرسیارێکی لێت هەیە",
   "em_booking_deposit": "هەواڵ دەربارەی بارمتەکەت",

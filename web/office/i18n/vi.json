@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Thêm những gì có thể đặt, hoặc thử với các lượt đặt mẫu.",
   "bo_first_night": "Đêm đầu tiên",
   "bo_fits": "Số người chứa được",
+  "bo_fn_eg": "Dàn Dây Bến Cảng",
+  "bo_fn_who": "Ai trên sân khấu (dấu phẩy giữa các tên)",
   "bo_form_missing": "Chưa trả lời: {list}",
   "bo_free_times": "Giờ trống",
   "bo_free_until": "Hủy miễn phí đến {time}.",

@@ -1,6 +1,7 @@
 /** The full pages of tours, tables, visits, classes, halls and rides against the cloud (LynkBooking section 8; blueprint 64.12.12): the page's side of services/booking_orders.py. The page
  *  finds and prices with the copy it keeps (ts/src/offershop.ts); holding, paying, changing and cancelling are only ever the cloud's own answer, a price is always seen before
  *  the yes, and nothing is booked or kept for later on the device. What needs a partner that is not signed (a cover, a loan, paying later) is not shown here. */
+import { FanCloud } from "./fancloud.js";
 import { FollowCloud } from "./followcloud.js";
 import { bkAt, bkDate, bkDay, bkMinute } from "./booklive.js";
 import type { Bk, BkAsk } from "./booklive.js";
@@ -29,6 +30,8 @@ export abstract class OrderCloud {
   say(booking: string, words: string, key: string, lang: string): Promise<boolean> { return this.C.say(booking, words, key, lang); }
   /** Prices the person follows. */
   follows(kind: string): FollowCloud { return new FollowCloud((op, a) => this.C.tell("", op, a), kind); }
+  /** Those on stage whom the person follows. */
+  private fan: FanCloud | null = null; fans(): FanCloud { return (this.fan ??= new FanCloud((op, a) => this.C.tell("", op, a), () => this.C.draw())); }
   async kept(): Promise<void> { const r = await this.C.tell("", "saved", {}); if (r) this.saved = new Set((r["saved"] as { id: string }[]).map((x) => x.id)); }
   protected async keep(kind: string, id: string, on: boolean): Promise<void> { const r = await this.C.tell("", "save", { kind, id, on }); if (r) { if (on) this.saved.add(id); else this.saved.delete(id); } }
 }
@@ -46,7 +49,7 @@ export class OfferCloud extends OrderCloud {
     const B = this.L.B; for (const r of rows) {
       const g = this.C.pages.get(r.service), s = B.service(r.service), svc = r.svc as OfSvc; if (!s || !(svc in OFFERS.ways)) continue; const p = B.place(s.place)!, w = OFFERS.ways[svc], page = g?.page ?? { svc }, cat = page.cat ?? (OFFERS.cats[svc] as readonly string[])[0]!, at = Array.isArray(r.at) ? (r.at as [number, number]) : undefined;
       const units = B.units.filter((u) => s.needs.some((n) => n.includes(u.id))), sess = B.sessions.filter((x) => x.service === s.id && !x.stopped && x.from > B.now()), open = units.flatMap((u) => (u.hours ?? []).flat());
-      const item: OfItem = { real: true, id: r.id, svc, name: s.name, by: g?.by ?? r.name, handle: r.handle, cat, pic: this.h.pic?.(svc, cat) ?? OC_PIC[svc], area: page.area ?? p.name, at: at ?? [0, 0], metres: this.h.metres(at), about: page.about ?? "", facts: page.facts ?? [], langs: page.langs ?? [], options: [{ id: "o", name: s.name, note: "", price: s.price, minutes: s.minutes }], extras: (s.adds ?? []).map((x) => ({ kind: x.kind, name: x.name, price: x.price, per: x.per === "guest" ? "guest" as const : "order" as const, most: x.most })), inside: page.inside ?? [], outside: page.outside ?? [], bring: page.bring ?? [], meet: page.meet ?? "", rules: page.rules ?? [],
+      const item: OfItem = { real: true, id: r.id, svc, name: s.name, by: g?.by ?? r.name, handle: r.handle, cat, pic: this.h.pic?.(svc, cat) ?? OC_PIC[svc], area: page.area ?? p.name, at: at ?? [0, 0], metres: this.h.metres(at), about: page.about ?? "", facts: page.facts ?? [], langs: page.langs ?? [], options: [{ id: "o", name: s.name, note: "", price: s.price, minutes: s.minutes }], extras: (s.adds ?? []).map((x) => ({ kind: x.kind, name: x.name, price: x.price, per: x.per === "guest" ? "guest" as const : "order" as const, most: x.most })), inside: page.inside ?? [], outside: page.outside ?? [], bring: page.bring ?? [], ...(page.with ? { with: page.with } : {}), meet: page.meet ?? "", rules: page.rules ?? [],
         score: r.stars.n && r.stars.tenths !== null ? { n: r.stars.n, tenths: r.stars.tenths * 2, parts: {} } : null, said: this.C.said(s.id).map((x) => ({ t: x.t, score: x.stars * 2, good: x.words, bad: "", lang: "", reply: x.reply ?? "" })), asks: (this.asks.get(s.id) ?? []).filter((x) => x.a).map((x) => ({ q: x.q, a: x.a! })), groups: s.groups, from_age: page.from_age ?? 0, there: s.cash, later: false, ...(w === "session" ? { on: [...new Set(sess.map((x) => bkDate(x.from, p.zone)))].sort(), times: [...new Set(sess.map((x) => bkMinute(x.from, p.zone)))].sort((a, b) => a - b) } : { units: units.map((u) => ({ name: u.name, fits: u.fits })), ...(open.length ? { open: [Math.min(...open.map((x) => x[0])), Math.max(...open.map((x) => x[1]))] as [number, number] } : {}), step: s.step }), free_h: s.rule === "fixed" || s.rule === "standard" ? s.rule : "flexible", zone: p.zone, currency: s.currency, place: s.place, service: w === "session" ? { "": s.id } : { "o|": s.id }, unitIds: Object.fromEntries(units.map((u) => [u.name, u.id])) };
       this.L.put(item, sess);
     }

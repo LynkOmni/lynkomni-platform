@@ -22,7 +22,7 @@ with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 MOST = max(OF["weeks"])                                              # bookings in one order
 KINDS = ("order", "add", "move", "tip", "group")                              # what a link of ours pays for
 PAGE = {"cat": 40, "about": 2000, "meet": 300, "area": 80}            # a business's words about its offer, and how long each may be
-LISTS = {"facts": 30, "langs": 60, "inside": 30, "outside": 30, "bring": 30, "rules": 30}
+LISTS = {"facts": 30, "langs": 60, "inside": 30, "outside": 30, "bring": 30, "rules": 30, "with": 20}
 SAVED_MOST, ASKS_MOST, ASKED_A_DAY, KEPT = 200, 100, 10, 180 * B.DAY  # questions older than half a year and never answered are gone
 
 

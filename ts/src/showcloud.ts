@@ -1,6 +1,7 @@
 /** Events and cinema on the live bookings (section 8; blueprint 64.12.12; services/shows.py).
  *  ShowDesk: an organiser's desk and doors, on the page's own engine (ts/src/showlive.ts), also without internet (ts/src/actdesk.ts).
  *  ShowRide: a customer's page. It keeps what is on and which places are taken, never by whom. Holding, paying, giving back and passing on are only ever the cloud's answer. */
+import { FanCloud } from "./fancloud.js";
 import { ActDesk, adKey } from "./actdesk.js";
 import type { ActOnce, AdHost } from "./actdesk.js";
 import type { BdAnswer } from "./bookcloud.js";
@@ -66,6 +67,7 @@ export class ShowRide {
   busy = false; state: "" | "asking" | "here" | "lost" = ""; readonly shops = new Map<string, ScShop>(); readonly orders = new Map<string, ScOrder & { shop: string }>(); readonly passes = new Map<string, ScPass & { shop: string }>(); /** The codes of this phone, new each time they are asked for. */ readonly codes = new Map<string, string>(); /** Links to pass on, by their name; only this phone has the code. */ readonly links = new Map<string, string>(); /** This person's places in lines, by business and event. */ readonly lines = new Map<string, ScStand>(); private read_at = new Map<string, number>(); private again = false; private keys = new Map<string, string>();
   constructor(private call: ScCall, private h: { now: () => number; after: () => void; refused: (why: string) => void; key?: () => string }) {}
   private async ask(m: string, op: string, a: Record<string, unknown> = {}, quiet = false): Promise<BdAnswer | null> { try { const r = await this.call(m, op, a); if (r.ok) return r; if (!quiet) this.h.refused(r.why ?? ""); return null; } catch { if (!quiet) this.h.refused("offline"); return null; } }
+  /** Those on stage whom the person follows. */ readonly fans = new FanCloud((op, a) => this.ask("", op, a), () => this.h.after());
   /** Every organiser with what is on. What was found before stays while nobody answers. */
   async seek(): Promise<void> {
     if (this.state === "asking") return; const had = this.state === "here"; this.state = "asking"; this.h.after(); const r = await this.ask("", "shelf", {}, true); if (r) { const l = r["rows"] as Pick<ScShop, "business" | "name" | "handle" | "event" | "cinema" | "hall">[]; for (let i = 0; i < l.length; i += 6) await Promise.all(l.slice(i, i + 6).map((x) => this.read(x))); }

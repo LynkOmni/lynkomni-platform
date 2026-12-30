@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Lägg till det man kan boka, eller prova med exempelbokningar.",
   "bo_first_night": "Första natten",
   "bo_fits": "Plats för personer",
+  "bo_fn_eg": "Hamnstråkarna",
+  "bo_fn_who": "Vem som står på scen (namn med komma emellan)",
   "bo_form_missing": "Inte besvarat än: {list}",
   "bo_free_times": "Lediga tider",
   "bo_free_until": "Fri avbokning till {time}.",

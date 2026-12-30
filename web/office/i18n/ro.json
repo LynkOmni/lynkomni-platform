@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Adăugați ce se poate rezerva sau încercați cu rezervări de exemplu.",
   "bo_first_night": "Prima noapte",
   "bo_fits": "Câte persoane încap",
+  "bo_fn_eg": "Corzile Portului",
+  "bo_fn_who": "Cine este pe scenă (nume separate prin virgule)",
   "bo_form_missing": "Fără răspuns încă: {list}",
   "bo_free_times": "Ore libere",
   "bo_free_until": "Anulare gratuită până la {time}.",

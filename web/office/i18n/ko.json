@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -1428,6 +1428,8 @@
   "bo_first": "예약할 수 있는 것을 추가하거나 예시 예약으로 써 보세요.",
   "bo_first_night": "첫날 밤",
   "bo_fits": "수용 인원",
+  "bo_fn_eg": "항구 현악단",
+  "bo_fn_who": "출연자 (이름 사이에 쉼표)",
   "bo_form_missing": "아직 답변 없음: {list}",
   "bo_free_times": "빈 시간",
   "bo_free_until": "{time}까지 무료 취소.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "41d2a01b14f5d28b78a2df2187f6dcb7a387f816c801e4e42bf7001a1f164172",
+ "source_sha256": "a4b3502167aaeeacc2b5a242214408db5c3dee5bd97801513f9b32a5071e5b0e",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -1428,6 +1428,8 @@
   "bo_first": "Ayırtılabilecekleri ekleyin veya örnek rezervasyonlarla deneyin.",
   "bo_first_night": "İlk gece",
   "bo_fits": "Kaç kişilik",
+  "bo_fn_eg": "Liman Yaylıları",
+  "bo_fn_who": "Sahnede kim var (adların arasına virgül koyun)",
   "bo_form_missing": "Henüz yanıtlanmadı: {list}",
   "bo_free_times": "Boş saatler",
   "bo_free_until": "{time} zamanına kadar ücretsiz iptal.",

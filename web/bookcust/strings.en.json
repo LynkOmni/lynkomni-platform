@@ -1925,5 +1925,13 @@
  "bc_wi_open": "See and pay",
  "bc_wi_off": "Take it back",
  "bc_wi_same": "You asked this place already.",
- "bc_wi_open_most": "You wait for many answers already."
+ "bc_wi_open_most": "You wait for many answers already.",
+ "bc_held_long": "Kept for you until {time}.",
+ "bc_fn_title": "On stage",
+ "bc_fn_follow": "Follow {name}",
+ "bc_fn_on": "You follow {name}",
+ "bc_fn_how": "You are told once when something new with them is on sale.",
+ "bc_fn_list": "Who you follow",
+ "bc_fn_none": "Nothing is on sale now.",
+ "bc_fn_stop": "Stop following {name}"
 }

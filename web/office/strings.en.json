@@ -12057,5 +12057,7 @@
  "bo_ws_taken": "This time is taken now.",
  "bo_ws_yes": "Yes, come and look",
  "bo_ws_no": "Not possible",
- "bo_ws_sent": "The customer has your answer."
+ "bo_ws_sent": "The customer has your answer.",
+ "bo_fn_who": "Who is on stage (with commas between the names)",
+ "bo_fn_eg": "The Harbour Strings"
 }
