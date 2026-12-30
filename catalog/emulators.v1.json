@@ -474,7 +474,8 @@
    "needs": {
     "min_short_side_px": 600,
     "outputs": []
-   }
+   },
+   "contract_since": 30
   },
   {
    "id": "pay.till",
