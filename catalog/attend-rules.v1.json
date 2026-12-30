@@ -31,5 +31,24 @@
   "need": [1, 999],
   "groups": 60,
   "hand_days": 366
+ },
+ "inside_rule": "Everyone inside, staff and visitors, is ticked off at a meeting point: safe, missing or not known yet, the same on every device of the place, with the people a visitor brought counted. A practice drill keeps only the day, the time it took and the numbers, never who. An event has a name, days, sessions and people from a list; somebody is present at a session because a person marked it, and nothing is guessed. A certificate comes only after enough sessions, once every session is over. A device that has not been heard from for a while is shown, and it is a question to look at. One line may stand on the door screens, such as closing times or 'Please leave the building'. Reports count hours by person, day or place and never rank anybody.",
+ "inside": {
+  "marks": ["safe", "missing"],
+  "points": 12,
+  "point_name": 40,
+  "drills_kept": 24,
+  "line": 160,
+  "event_name": 80,
+  "event_days": 60,
+  "sessions": 60,
+  "session_name": 60,
+  "attendees": 500,
+  "attendee_name": 80,
+  "need_percent": [1, 100],
+  "device_name": 40,
+  "quiet_minutes": 15,
+  "report_by": ["person", "day", "place"],
+  "report_days": 366
  }
 }

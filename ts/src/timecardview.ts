@@ -34,6 +34,8 @@ export class TimecardPage {
   }
   private at(day: number, min: number): number { const want = day * TC_DAY + min * 60_000; let ms = want; for (let i = 0; i < 2; i++) { const l = this.local(ms); ms += want - (l.day * TC_DAY + l.min * 60_000); } return ms; }
   private today(): number { return this.local(this.now()).day; }
+  /** Every stay there is, at this door and of the weeks before, for the reports. */
+  stays(): (Rec & { place: string })[] { const at = this.d.placeId; return this.all().map((x) => ({ ...x, place: at })); }
   private all(): Rec[] {
     if (!this.past.length) { const t = this.today(); for (let day = t - 45; day < t; day++) if ((day + 3) % 7 < 5) this.d.people.forEach((p, i) => { if ((day + i * 3) % 11 === 0) return; const a = 475 + ((day * 7 + i * 13) % 14), b = 1015 + ((day * 5 + i * 11) % 23); this.past.push({ id: newId(), person: p.id, inAt: this.at(day, a), outAt: day === atcSpan("last_week", t)[1] - 2 && i === 1 ? null : this.at(day, b), means: "idcn", backup: null, checker: null, flags: [], old: [] }); }); }
     return [...this.d.recs, ...this.past];

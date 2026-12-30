@@ -20,6 +20,7 @@ from datetime import datetime
 from contract.tools.validate_contract import uuid4
 from core import attend_place as DOOR, attendance as R, regions, checks as CK
 from people import common
+from people.attend_inside import Inside
 from people.attend_plan import Plan
 from people.timecards import Timecards
 from people.common import EPOCH_DAY, NO_ZONE  # noqa: F401  (day numbers are counted from here)
@@ -71,6 +72,7 @@ class Attendance:
         create table if not exists at_door_says(device_id text primary key, merchant text, says text, at real);
         create table if not exists at_seen(event_id text primary key);""")
         s.plan = Plan(s)                                        # shifts, patterns, leave, groups and who looks after whom (people/attend_plan.py)
+        s.day = Inside(s)                                       # everyone inside, events, door devices and the report (people/attend_inside.py)
         s.cards = Timecards(s)                                  # a person's records as a card, with its two answers (people/timecards.py)
 
     # ---- small helpers
@@ -274,11 +276,12 @@ class Attendance:
         r = s.db.execute("select merchant, place, key, locked from at_devices where device_id=?", (device_id,)).fetchone()
         if not r or r[3]: raise PermissionError("device_not_registered")
         merchant, place, key, _ = r; pl = s._place(place); people = []
+        s.day.heard(device_id)
         for (member, set_name, pin_ref, idcn_ref, state, lang) in s.db.execute("select member_id, set_name, pin_ref, idcn_ref, pin_state, lang from at_members where group_id=? and deleted is null and pin_ref is not null", (pl["group"],)):
             people.append({"member_id": member, "set": set_name, "pin_check": pin_check(key, s.vault.get(pin_ref)), "idcn_check": idcn_check(key, member, s.vault.get(idcn_ref)), "blocked": state != "live", "lang": lang,
                            "open": (lambda o: {"record_id": o[0], "in_at": o[1]} if o else None)(s._open(member)),
                            "closed": (s.db.execute("select record_id from at_records where member=? and out_at is not null order by in_at desc limit 1", (member,)).fetchone() or [None])[0]})
-        return {"place_id": place, "key": key, "people": people, "checkers": s.checkers(place), "shift_end_min": pl["shift_end_min"], "door": s.door(place)}
+        return {"place_id": place, "key": key, "people": people, "checkers": s.checkers(place), "shift_end_min": pl["shift_end_min"], "door": s.door(place), "line": s.day.line(place)}
 
     # ---- records from the door
     def in_now(s, merchant):

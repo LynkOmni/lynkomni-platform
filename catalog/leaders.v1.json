@@ -4902,6 +4902,13 @@
      "lynkomni": "Kinds with their own questions and paper, an answer that asks for a manager and never refuses, weekly visits, groups, several hosts and people told, a pass with a QR and a calendar file, a badge with only what was chosen, sign-in without an invitation that never shows who works there, people with them counted in the fire list, sign-out with the same code, a list with search, corrections beside the old line, deleting at once when asked, and parcels handed over with a name; no photo, no copy of an ID document, no recording",
      "built": true,
      "where": "people/visitors.py, core/visitors.py, ts/src/visitorlive.ts, ts/src/visitdesk.ts (catalog/visitors.v1.json)"
+    },
+    {
+     "id": "inside_events_places",
+     "leader": "Emergency roll by meeting point with a drill timer, events with sessions and certificates, device names and health, a message on the clock, all sites on one page, and hours by person, day and site",
+     "lynkomni": "Everyone inside marked safe or missing at named meeting points with the people a visitor brought counted, drills that keep the time and the numbers and never who, events with days, sessions, people from a pasted list and certificates with a check code after enough sessions, door devices with a name, when they were last in touch, lock and unlock, one line on the door screens, all places at one look, and hours by person, day or place that rank nobody",
+     "built": true,
+     "where": "people/attend_inside.py, core/attend_inside.py, ts/src/attendinside.ts, ts/src/attendinsideview.ts (catalog/attend-rules.v1.json inside)"
     }
    ],
    "tasks_target": 20,

@@ -3,7 +3,7 @@
   python3 tools/attend_rules_vectors.py [--check]"""
 import json, os, random, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
-from core import attend_plan as P, attend_rules as X  # noqa: E402
+from core import attend_inside as I, attend_plan as P, attend_rules as X  # noqa: E402
 
 
 def cases():
@@ -23,7 +23,7 @@ def cases():
     for a in ([480, 1020, [], 2000, "wrong_time"], [480, 480, [], 2000, "double"], [480, None, [], 2000, "missed_check_in"], [480, 1020, [], 900, "other"], [100, 1200, [], 2000, "other"], [480, 1020, [[1000, 1100]], 2000, "other"], [480, 1020, [[1020, 1100], [100, 480]], 2000, "other"], [480, 1020, [[900, None]], 2000, "other"], [480, None, [[900, 950]], 2000, "other"], [480, 1020, [], 2000, "late"]): out["fix"].append([a, X.fix_no(*a)])
     for d in [0, 3, 4, 59, 60, 20880, 20817, 20818, 11016, 11017, 20453, 20454] + [r.randrange(30000) for _ in range(60)]:
         for s in X.R["spans"]: out["span"].append([s, d, X.span(s, d)])
-    out["plan"] = plan(r)
+    out["plan"] = plan(r); out["inside"] = inside(r)
     return out
 
 
@@ -55,8 +55,30 @@ def plan(r):
     return out
 
 
+def inside(r):
+    pick, out = r.choice, {k: [] for k in ("roll", "drill", "names", "event", "session", "earned", "heard", "report", "line")}
+    for _ in range(40):
+        ps = [{"id": f"p{i}", "with": pick([0, 0, 2]), "point": pick(["", "Gate", "Yard"])} for i in range(r.randrange(8))]; mk = {p["id"]: pick(["safe", "missing"]) for p in ps if r.random() < .6}; out["roll"].append([ps, mk, I.roll(ps, mk)])
+    for a in ((100, 100, 340, {"n": 3, "safe": 3, "missing": 0}), (100, 90, 340, {"n": 3, "safe": 2, "missing": 1}), (100, None, 340, {"n": 0, "safe": 0, "missing": 0})): out["drill"].append([a, I.drill(*a)])
+    for t in ("Ama Mensah\nKofi Boateng", "Ama Mensah, ama@example.org\r\n  AMA  mensah \n\n", "Name\tPhone\nEric\t078", "", "x" * 81, "\n".join(f"P {i}" for i in range(501)), "José Núñez;1\nJose Nunez;2", "\"Mensah, Ama\",x"): out["names"].append([t, I.names(t)])
+    e = {"name": "First aid", "from": 20800, "to": 20802}
+    for v in (e, {**e, "name": " "}, {**e, "name": "n" * 81}, {**e, "to": 20799}, {**e, "to": 20860}, {**e, "to": 20859}, {**e, "from": True}): out["event"].append([v, I.event_wrong(v)])
+    x = {"name": "Morning", "day": 20801, "start": 540, "end": 720}
+    for v in (x, {**x, "name": ""}, {**x, "day": 20803}, {**x, "end": 540}, {**x, "end": 1441}, {**x, "start": -1}, {**x, "name": "s" * 61}): out["session"].append([v, e, I.session_wrong(v, e)])
+    ss = [{"id": "a", "day": 5, "end": 600}, {"id": "b", "day": 6, "end": 600}, {"id": "c", "day": 6, "end": 720}]
+    for here in ([], ["a"], ["a", "b"], ["a", "b", "c"], ["a", "z"]):
+        for need in (50, 66, 67, 100):
+            for now in ((6, 719), (6, 720)): out["earned"].append([ss, here, need, now, I.earned(ss, here, need, *now)])
+    for a in ((None, 1000, False), (1000, 1000, False), (100, 1000, False), (99, 1000, False), (1000, 1000, True), (2000, 1000, False)): out["heard"].append([a, I.heard(*a)])
+    for _ in range(12):
+        rs = [{"person": pick("abc"), "place": pick("xy"), "day": 20800 + r.randrange(5), "minutes": pick([None, 0, 30, 480])} for _ in range(r.randrange(12))]
+        for by in I.R["report_by"]: out["report"].append([rs, by, 20801, 20803, pick(["", "x"]), None]); out["report"][-1][-1] = I.report(*out["report"][-1][:-1])
+    for v in ("", " We close at 17:00 ", "l" * 160, "l" * 161): out["line"].append([v, I.line_ok(v)])
+    return out
+
+
 def main():
-    reg = {k: v for k, v in X.R.items() if k not in ("version", "agreed", "rule", "day", "sources", "plan_rule")}
+    reg = {k: v for k, v in X.R.items() if k not in ("version", "agreed", "rule", "day", "sources", "plan_rule", "inside_rule")}
     files = {"ts/src/attendrules.generated.ts": "/** Made by tools/attend_rules_vectors.py from catalog/attend-rules.v1.json; never edit by hand. */\nexport const ATTEND_RULES = " + json.dumps(reg, separators=(",", ":")) + " as const;\n",
              "contract/vectors/attend-rules.v1.json": json.dumps(cases(), ensure_ascii=False, separators=(",", ":")) + "\n"}
     for f, want in files.items():

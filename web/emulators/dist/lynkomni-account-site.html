@@ -1550,6 +1550,8 @@ button.lo-copy:is(.lo-copy, #lo-copy-strong):focus-visible { outline: 3px solid 
 @container (max-width: 900px) { .ap-week td .ap-cell { inline-size: 100%; } }
 .ap-week .tag { border-radius: var(--radius-small); white-space: normal; }
 .ph-choices.ph-free { display: flex; flex-wrap: wrap; } .ph-choices.ph-free > .ph-choice { flex: 1 1 auto; }
+.ph-line { margin: 0; padding: 10px 12px; border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); overflow-wrap: anywhere; } .ph-line.urgent { background: var(--status-danger-bg); border: 1px solid var(--status-danger-border); color: var(--status-danger-text); font: 700 22px/1.3 var(--font-heading); }
+.ph-row > .ghost[aria-pressed="true"] { border-color: var(--brand-primary); box-shadow: inset 0 0 0 1px var(--brand-primary); background: var(--brand-subtle); color: var(--text-primary); } [data-item="device_names"] .field input { font: 400 16px/1.4 var(--font-body); }
 
 /* Loading skeletons and field hints (PLACEHOLDER UPDATE, blueprint section 83; ts/src/placeholder.ts). Tokens only. The
    skeleton keeps the real content's size, so nothing jumps when it arrives; it stays still under reduced motion and in lite mode. */
