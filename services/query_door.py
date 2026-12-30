@@ -57,6 +57,7 @@ class QueryDoor:
             elif kind == "outline": s.q.desk.outline(me.owner, me.role, site, d["word"], d["addresses"], t, d.get("country", ""))
             elif kind == "draft": s.q.write.draft(me.owner, me.role, site, d["plan"], t)
             elif kind == "log_key": more = {"key": s.q.logs.make_key(me.owner, me.role, me.name, site, t)}
+            elif kind == "gate" and "lines" in d: s.q.gate.lines(me.owner, me.role, me.name, site, d["lines"], d["consent"], t)
             elif kind == "gate": s.q.gate.set(me.owner, me.role, me.name, site, d["name"], d["password"], d["folder"], d["consent"], t)
             elif kind == "everything": more = {"ticket": s.q.leave.ticket(me.owner, me.role, site, t)}
             elif kind == "invite": more = {"invite": {"client": d["client"], "code": s.q.guests.invite(me.owner, me.role, me.name, d["client"], t)}}

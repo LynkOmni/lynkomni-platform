@@ -4,6 +4,7 @@ import http.server
 import json
 import socket
 import threading
+import time
 import types
 import unittest
 from unittest import mock
@@ -76,6 +77,41 @@ class Gate(unittest.TestCase):
                 a = Q.fetch(f"https://{S}/staff/old", resolve=lambda h, p, type=0: [(2, 1, 6, "", ("93.184.216.34", p))], connect=lambda a, t: socket.create_connection(srv.server_address, t), sign=(S, "/staff/", "Basic x"))
         finally: srv.shutdown(); srv.server_close()
         self.assertEqual((a["status"], [(p, s) for _, p, s in seen]), (200, [("/staff/old", "Basic x"), ("/staff/x", None)]))
+
+    def test_the_lines_a_shop_asks_for(self):
+        """Its server stops robots it does not know: the owner's lines go with every page of that website, open public pages, and a no is shown but locks nothing."""
+        L = [["Signature-Input", f'sig1=("@authority");expires={T + 40 * Q.DAY};tag="web-bot-auth"'], ["Signature", "sig1=:abc=:"]]; g = lambda l=L, role="owner", yes=True: self.g.lines("m", role, "Ama", S, l, yes, T)
+        with self.assertRaises(PermissionError): g()                                # not proven yet
+        self.own()
+        for k in ({"role": "manager"}, {"yes": False}):
+            with self.assertRaises(PermissionError): g(**k)
+        for l in ([], L * 3, [L[0], ["signature-input", "x"]], [["Host", "evil.example"]], [["Cookie", "a=b"]], [["User-Agent", "Googlebot"]], [["X-Forwarded-For", "1.2.3.4"]], [["X A", "b"]], [["X", "a\r\nHost: b"]], [["X", ""]], [["X", "é"]], [["X"]], [["X", 1]], "X"):
+            with self.assertRaises(ValueError): g(l)
+        self.assertEqual(self.box, {}); g(); self.assertEqual(self.g.state("m", S), {"folder": "/", "state": "on", "lines": ["Signature-Input", "Signature"], "until": time.strftime("%Y-%m-%d", time.gmtime(T + 40 * Q.DAY))}); self.assertNotIn("abc", "".join(self.q.db.iterdump()))
+        page = f"https://{S}/shop/a"; self.assertEqual(self.g.sign("m", S, page), (S, "/", L)); self.assertFalse(self.g.hidden("m", S, page)); self.assertIsNone(self.g.sign("m", S, "https://other.example/a")); self.assertIsNone(self.g.sign("other", S, page) if self.q.sites("other") else None)
+        for status, state in ((429, "key"), (404, "key"), (200, "on"), (403, "key")): self.g.answered("m", S, status); self.assertEqual(self.g.state("m", S)["state"], state)
+        self.assertEqual(self.g.sign("m", S, page)[2], L, "a no locks nothing: the next page asks again"); g([["X-Shop", "1"]]); self.assertIsNone(self.g.state("m", S)["until"]); self.put(); self.assertTrue(self.g.hidden("m", S, f"https://{S}/staff/")); self.assertNotIn("lines", self.g.state("m", S)); self.assertEqual(self.gone, ["secret://0", "secret://1"])
+        self.g.answered("m", S, 403); self.assertEqual(self.g.state("m", S)["state"], "on", "one closed page says nothing about a login")
+
+    def test_the_lines_travel_as_they_are_and_only_there(self):
+        seen = []
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(h):
+                seen.append((h.path, h.headers.get("Signature"), h.headers.get("Authorization"), h.headers["User-Agent"])); away = h.path == "/old"
+                h.send_response(302 if away else 200); h.send_header(*(("Location", "https://other.example/x") if away else ("Content-Type", "text/html"))); h.send_header("Content-Length", "0"); h.end_headers()
+            def log_message(h, *a): pass
+        srv = http.server.HTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            with mock.patch.object(Q.ssl, "create_default_context", lambda *a, **k: types.SimpleNamespace(wrap_socket=lambda c, server_hostname: c)):
+                Q.fetch(f"https://{S}/old", resolve=lambda h, p, type=0: [(2, 1, 6, "", ("93.184.216.34", p))], connect=lambda a, t: socket.create_connection(srv.server_address, t), sign=(S, "/", [["Signature", "sig1=:abc=:"]]))
+        finally: srv.shutdown(); srv.server_close()
+        self.assertEqual(seen, [("/old", "sig1=:abc=:", None, Q.AGENT), ("/x", None, None, Q.AGENT)])
+
+    def test_the_lines_through_the_door(self):
+        self.own(); me = types.SimpleNamespace(owner="m", name="Ama", role="owner", device="phone", team=[("Ama", "owner")], client=None)
+        r = self.q.door.call(me, {"visit": "visit" + "0" * 15, "site": S, "changes": [], "have": None, "asks": [{"id": 1, "kind": "gate", "data": {"site": S, "lines": [["X-Shop", "rye-secret"]], "consent": True}}]}, T)
+        self.assertEqual((r["asks"][0]["state"], [x["gate"] for x in r["screen"]["kept"]["sites"]]), ("accepted", [{"folder": "/", "state": "on", "lines": ["X-Shop"], "until": None}])); self.assertNotIn("rye-secret", json.dumps(r)); self.assertTrue(self.g._end("m", S)); self.assertEqual(self.gone, ["secret://0"])
 
     def test_the_door_the_end_and_leaving(self):
         self.own(); me = types.SimpleNamespace(owner="m", name="Ama", role="owner", device="phone", team=[("Ama", "owner")], client=None)

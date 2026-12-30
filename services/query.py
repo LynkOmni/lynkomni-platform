@@ -170,7 +170,7 @@ def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_conn
                 sock = tls.wrap_socket(sock, server_hostname=u.hostname)
             c = http.client.HTTPConnection(u.hostname, port, timeout=timeout)
             c.sock = sock
-            c.request(how, urllib.parse.quote(u.path or "/", safe="/%:@!$&'()*+,;=~-._") + (f"?{urllib.parse.quote(u.query, safe=chr(37) + '=&/?:@!$()*+,;~-._')}" if u.query else ""), headers={"User-Agent": AGENT, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5", "Accept-Encoding": "gzip", **({"Accept-Language": lang} if lang else {}), **({"Authorization": sign[2]} if sign and _signs(url, *sign[:2]) else {})})
+            c.request(how, urllib.parse.quote(u.path or "/", safe="/%:@!$&'()*+,;=~-._") + (f"?{urllib.parse.quote(u.query, safe=chr(37) + '=&/?:@!$()*+,;~-._')}" if u.query else ""), headers={"User-Agent": AGENT, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5", "Accept-Encoding": "gzip", **({"Accept-Language": lang} if lang else {}), **(({"Authorization": sign[2]} if isinstance(sign[2], str) else dict(sign[2])) if sign and _signs(url, *sign[:2]) else {})})
             r = c.getresponse()
             head = {}
             for k, v in r.getheaders(): k = k.lower(); head[k] = f"{head[k]}\n{v}" if k == "set-cookie" and k in head else v    # a page may set several cookies; each has its own line

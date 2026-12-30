@@ -371,7 +371,7 @@ class QueryCheck:
     def _copy(s, x, a, t):
         """The newest copy of an own page, for a business that asked for it; never of a page behind a password."""
         R, key = Q.REG["scope"], (x["owner"], x["site"], x["address"])
-        if a["status"] != 200 or a["hops"] or len(a["body"]) > R["copy_bytes"] or not s.scope(*key[:2])["copy"] or s.q.gate.sign(*key): return
+        if a["status"] != 200 or a["hops"] or len(a["body"]) > R["copy_bytes"] or not s.scope(*key[:2])["copy"] or s.q.gate.hidden(*key): return
         if s.db.execute("select count(*) from qy_copy where owner=? and site=? and address<>?", key).fetchone()[0] < R["copies_most"]: s.db.execute("insert or replace into qy_copy values(?,?,?,?,?)", (*key, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t)), zlib.compress(a["body"], 9)))
 
     def _own(s, x, kept, facts, t):

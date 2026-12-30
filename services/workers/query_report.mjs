@@ -3427,6 +3427,9 @@ const { qyAddress, qyHost, qyEngineHost, qySite } = PART["queryweb.js"];
 const { qyFault, qyNorm } = PART["querywords.js"];
 const { QyRankBook } = PART["queryrank.js"];
 const qyNo = (why) => ({ ok: false, why });
+/** What a visit says by itself, what would sign somebody in, and what would hide who is asking: never a line of the owner's (services/query_gate.py OWN). */
+const QY_OWN_LINES = new Set("host connection content-length transfer-encoding te trailer upgrade expect keep-alive accept accept-encoding accept-language user-agent authorization proxy-authorization cookie range referer origin from forwarded via x-forwarded-for x-real-ip".split(" "));
+const qyLineFits = (name, value) => /^[A-Za-z0-9][A-Za-z0-9-]{0,59}$/.test(name) && !QY_OWN_LINES.has(name.toLowerCase()) && /^[!-~](?:[ -~]{0,1998}[!-~])?$/.test(value);
 /** A figure to reach by a day. A place in search is better when it is smaller. */
 /** What a visitor can do on a website (catalog counter.acts). */
 const QY_ACTS = QUERY_REG.shared_links.acts;
@@ -4560,6 +4563,28 @@ class LiveQuery {
         this.note(by, "gate", site);
         return { ok: true };
     }
+    /** The lines a website's own server asks for (a shop that stops every robot it does not know): the same way as a login, straight to the safe. */
+    connectLines(by, site, lines, consent) {
+        if (this.role(by) !== "owner")
+            return qyNo("only_owner");
+        const s = this.sites.get(site);
+        if (!s)
+            return qyNo("not_found");
+        if (!s.proven && ![...this.sites.values()].some((x) => x.proven && site.endsWith(`.${x.id}`)))
+            return qyNo("prove_first");
+        if (!s.address.startsWith("https://") || !lines.length || lines.length > 5 || lines.some((l) => !qyLineFits(l[0], l[1])) || new Set(lines.map((l) => l[0].toLowerCase())).size !== lines.length)
+            return qyNo("fields");
+        if (!consent)
+            return qyNo("no_consent");
+        if (!this.online)
+            return qyNo("offline");
+        if (!this.doors.connectGate?.(site, { lines: lines.map(([a, b]) => [a, b]) }))
+            return qyNo("no_door");
+        const ends = lines.flatMap(([, v]) => [...v.matchAll(/(?:^|;)\s*expires=(\d{9,11})(?!\d)/g)].map((m) => Number(m[1])));
+        s.gate = { folder: "/", state: "on", lines: lines.map((l) => l[0]), until: ends.length ? new Date(Math.min(...ends) * 1000).toISOString().slice(0, 10) : null };
+        this.note(by, "gate", site);
+        return { ok: true };
+    }
     endGate(by, site) { if (this.role(by) !== "owner")
         return qyNo("only_owner"); const s = this.sites.get(site); if (!s?.gate)
         return qyNo("not_found"); s.gate = null; this.change("cut", { what: "gate", site }); return { ok: true }; }
@@ -4812,7 +4837,7 @@ function qyMonth(rows) {
         x.covered = x.server <= x.income;
     return { by, suppliers: 0, income, server };
 }
-return { QY_ACTS, qyGoalState, qyLow, qyInGroup, LiveQuery, QyPool, QyClub, qyMonth };
+return { qyLineFits, QY_ACTS, qyGoalState, qyLow, qyInGroup, LiveQuery, QyPool, QyClub, qyMonth };
 })();
 
 // ---- queryload.js
@@ -8664,7 +8689,7 @@ const { QyLogReader, QyRanges } = PART["queryrank.js"];
 const { qyCarries, qyNamed, qyWrongDesk } = PART["querydesk.js"];
 const { qyAdDraft, qyCopied, qyOldPages, qyPagePlan } = PART["querycontent.js"];
 const { QY_ASKS, qyAsk } = PART["queryask.js"];
-const { LiveQuery, qyGoalState, qyInGroup, qyLow } = PART["querylive.js"];
+const { LiveQuery, qyGoalState, qyInGroup, qyLineFits, qyLow } = PART["querylive.js"];
 const { QS_SAID, QS_REVIEWS, qsNear, qsPair, qsTable } = PART["querysample.js"];
 const { deliverOutput, outputsHtml } = PART["outputs.js"];
 const { qyBestPages, qyWordShares } = PART["querysift.js"];
@@ -8702,7 +8727,7 @@ const CR_BOXES = [...QUERY_REG.scope.limits.map((x) => `cr${x}`), "crshare", "cr
 const QV_CITY = "Kigali";
 const SIFTS = ["fifind", "filow", "fihigh", "ficlow", "fichigh", "fihas", "finot", "filevel", "fiwant", "fisize", "ficomp", "finame", "fitagtwo", "fitagno"];
 const QV_LISTS = { words: "words", places: "ranks", links: "links", faults: "site", pages: "site" };
-const QV_RIGHT = { ...Object.fromEntries(["go", "unshut", "reword", "xaread", "etplan", "aidays", "nswho", "nsat", "goods", "plaintext", "jump", "jumpto", "pin", "pinout", "pinto", "who", "line", "all", "ask", "find", "sift", "viewopen", "viewgo", "siftoff", "placesoff", "placesift", "lnshow", "tog", "fgshow", "fgoff", "apshow", "apfix", "apoff", "crmoreon", "lnmore", "lnoff", "lnone", "col", "tick", "tickall", "tickoff", "sum", "save", "read", "text", "clean", "copied", "mv", "pv", "ss", "themes", "table", "pair", "beside", "wayon", "onepage", "pageopen", "oneword", "onegroup", "onerival", "ideas", "groupopen", "sheet", "part", "partup", "partadd", "ready", "homeup", "homeout", "homeadd", "homeback", "out", "open", "seen", "hmout", "remarkon", "remark", "reviewtext"].map((k) => [k, "read"])), ...Object.fromEntries(["cap", "yes", "no", "live", "undo", "club", "law", "scope", "aside", "asidego", "soongo", "asideout", "slip", "announce", "hmsave", "hmfine"].map((k) => [k, "approve"])), ...Object.fromEntries(["ai", "aiyes", "aiend", "logkey", "prove", "counter", "siteout", "siterest", "sitekeep", "everything", "lgend", "gend", "gtask", "gtyes", "gtno", "gtend"].map((k) => [k, "connect"])), ...Object.fromEntries(["asktitle", "clashtask", "plantask", "fadetask", "twintask", "buildtask", "worktask", "askfix", "fact", "factout", "corrected", "draft", "noletter", "letters", "mvwatch", "site", "kinadd", "insidego", "linego", "daily", "dailyout", "datago", "halves", "halfgo", "halfstop"].map((k) => [k, "draft"])), ...Object.fromEntries(["shownew", "showend"].map((k) => [k, "approve"])), ...Object.fromEntries(["grouphide", "groupback", "passnew", "passend", "pagetext", "lines", "lineat", "linetake", "lineback", "again", "watching", "watchingout", "yrule", "yruleout", "ycarry", "xswho", "refollow"].map((k) => [k, "research"])), ...Object.fromEntries(["client", "gsdo", "gsout", "clsend", "clout"].map((k) => [k, "clients"])), dryes: "approve", drno: "approve", dropen: "read", accept: "read" };
+const QV_RIGHT = { ...Object.fromEntries(["go", "unshut", "reword", "xaread", "etplan", "aidays", "nswho", "nsat", "goods", "plaintext", "jump", "jumpto", "pin", "pinout", "pinto", "who", "line", "all", "ask", "find", "sift", "viewopen", "viewgo", "siftoff", "placesoff", "placesift", "lnshow", "tog", "fgshow", "fgoff", "apshow", "apfix", "apoff", "crmoreon", "lnmore", "lnoff", "lnone", "col", "tick", "tickall", "tickoff", "sum", "save", "read", "text", "clean", "copied", "mv", "pv", "ss", "themes", "table", "pair", "beside", "wayon", "onepage", "pageopen", "oneword", "onegroup", "onerival", "ideas", "groupopen", "sheet", "part", "partup", "partadd", "ready", "homeup", "homeout", "homeadd", "homeback", "out", "open", "seen", "hmout", "remarkon", "remark", "reviewtext"].map((k) => [k, "read"])), ...Object.fromEntries(["cap", "yes", "no", "live", "undo", "club", "law", "scope", "aside", "asidego", "soongo", "asideout", "slip", "announce", "hmsave", "hmfine"].map((k) => [k, "approve"])), ...Object.fromEntries(["ai", "aiyes", "aiend", "logkey", "prove", "counter", "siteout", "siterest", "sitekeep", "everything", "lgend", "gend", "gtask", "gtyes", "gtno", "gtend", "gladd", "glout", "glask", "glyes", "glno"].map((k) => [k, "connect"])), ...Object.fromEntries(["asktitle", "clashtask", "plantask", "fadetask", "twintask", "buildtask", "worktask", "askfix", "fact", "factout", "corrected", "draft", "noletter", "letters", "mvwatch", "site", "kinadd", "insidego", "linego", "daily", "dailyout", "datago", "halves", "halfgo", "halfstop"].map((k) => [k, "draft"])), ...Object.fromEntries(["shownew", "showend"].map((k) => [k, "approve"])), ...Object.fromEntries(["grouphide", "groupback", "passnew", "passend", "pagetext", "lines", "lineat", "linetake", "lineback", "again", "watching", "watchingout", "yrule", "yruleout", "ycarry", "xswho", "refollow"].map((k) => [k, "research"])), ...Object.fromEntries(["client", "gsdo", "gsout", "clsend", "clout"].map((k) => [k, "clients"])), dryes: "approve", drno: "approve", dropen: "read", accept: "read" };
 /** Buttons and boxes that show the same word but do different things also say what they belong to: the row's name, else the card's. What is seen stays. */
 function qvNamed(html) {
     const acts = new Map(), boxes = new Map(), box = /<(?:input|select|textarea) [^>]*?aria-label="([^"]*)"/g;
@@ -9274,8 +9299,9 @@ class QueryView {
         if (k !== "logkey")
             this.logkey = "";
         if (k === "go" || k === "who" || k === "open") {
-            this.f["gtpass"] = this.f["nlword"] = this.f["shword"] = "";
-            this.gateAsk = false;
+            this.f["gtpass"] = this.f["glval"] = this.f["nlword"] = this.f["shword"] = "";
+            this.gateAsk = this.lineAsk = false;
+            this.gateLines = [];
         }
         if (k !== "gsdo")
             this.invite = null;
@@ -9584,6 +9610,39 @@ class QueryView {
             this.wayOn = qyChosenWay(this.f["ywin"] ?? "");
             if (!this.wayOn)
                 this.note = { ok: false, text: t("qy_yw_why"), box: "ywin" };
+        }
+        else if (k === "gladd") {
+            // pasted as one piece, "name: what stands in it", it is taken apart
+            const typed = (this.f["glval"] ?? "").trim(), whole = /^([A-Za-z0-9-]{1,60}):\s*(.+)$/.exec(typed), name = (this.f["glname"] ?? "").trim() || (whole?.[1] ?? ""), value = whole && whole[1].toLowerCase() === name.toLowerCase() ? whole[2] : typed;
+            if (!qyLineFits(name, value) || (this.gateLines.length >= 5 && !this.gateLines.some((l) => l[0].toLowerCase() === name.toLowerCase())))
+                this.note = { ok: false, text: t("qy_lnp_why") };
+            else {
+                this.gateLines = [...this.gateLines.filter((l) => l[0].toLowerCase() !== name.toLowerCase()), [name, value]];
+                this.f["glname"] = this.f["glval"] = "";
+                this.lineAsk = false;
+            }
+        }
+        else if (k === "glout") {
+            this.gateLines.splice(Number(x), 1);
+            this.lineAsk = false;
+        }
+        else if (k === "glno")
+            this.lineAsk = false;
+        else if (k === "glask" || k === "glyes") {
+            const r = q.connectLines(this.who, this.w.site, this.gateLines, k === "glyes" && this.lineAsk);
+            if (k === "glask" && !r.ok && r.why === "no_consent")
+                this.lineAsk = true;
+            else {
+                this.lineAsk = false;
+                if (r.ok || r.why === "no_door")
+                    this.gateLines = [];
+                if (!r.ok && r.why === "no_door")
+                    this.note = { ok: false, text: t("qy_soon") };
+                else if (!r.ok && r.why === "fields")
+                    this.note = { ok: false, text: t("qy_lnp_why") };
+                else
+                    said(r, "qy_said_kept");
+            }
         }
         else if (k === "gtno")
             this.gateAsk = false;
@@ -11593,7 +11652,7 @@ ${this.jumpBox()}${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}
             ["found", t("qy_found", { n: this.many("findings") }), "site", wrong.map(([name, x]) => ({ name, text: `${this.said(x.f)[1]} · ${t("qy_oc_n", { n: x.pages.size })}` }))],
             ["facts", t("qy_fc"), "answers", q.facts(w.site).filter((f) => f.was?.length).map((f) => ({ name: f.name, text: this.oldFacts(f).join(" · ") }))],
             ["rules", t("qy_rl"), "site", this.ruleRows().filter((_, i) => this.figNow().rules[i].broken).map((x) => ({ name: x.name, text: [x.what, x.text, x.shown].filter(Boolean).join(" · ") }))],
-            ["gone", t("qc_link_out_broken_s"), "site", this.goneRows()], ["fading", t("qy_fa"), "visitors", this.fadingRows()], ["heavy", t("qc_picture_heavy_s"), "site", this.heavyRows()], ["twins", t("qy_tw"), "site", this.twinRows()], ["seldom", t("qy_kb"), "ranks", this.seldomRows()], ["clash", t("qy_ka"), "ranks", this.clashRows()], ["unsaid", t("qy_us"), "ranks", this.unsaidRows()], ["swapped", t("qy_swp"), "ranks", this.swappedRows()],
+            ["lines", t("qy_lnp"), "setup", this.gateRows()], ["gone", t("qc_link_out_broken_s"), "site", this.goneRows()], ["fading", t("qy_fa"), "visitors", this.fadingRows()], ["heavy", t("qc_picture_heavy_s"), "site", this.heavyRows()], ["twins", t("qy_tw"), "site", this.twinRows()], ["seldom", t("qy_kb"), "ranks", this.seldomRows()], ["clash", t("qy_ka"), "ranks", this.clashRows()], ["unsaid", t("qy_us"), "ranks", this.unsaidRows()], ["swapped", t("qy_swp"), "ranks", this.swappedRows()],
             ["write", t("qy_wp_now"), "words", q.writing(w.site).filter((x) => !x.page && x.month <= now).map((x) => ({ name: qvApart(x.word), text: this.monthName(x.month) }))]
         ];
         return all.filter(([, , go, l]) => l.length && this.pages().includes(go)).map(([id, name, go, l]) => ({ id, name, go, all: l.length, rows: l.slice(0, 3).map((x) => ({ name: x.name, text: x.text })) }));
@@ -11786,9 +11845,37 @@ ${this.jumpBox()}${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}
         const t = this.c.t, q = this.w.live, s = q.sites.get(this.w.site);
         if (!s || q.role(this.who) !== "owner")
             return "";
-        const g = s.gate;
+        const g = s.gate?.lines ? null : s.gate;
         const box = (id, label, hint) => `<label class="qv-field"><span>${qvEsc(label)}</span><input dir="ltr" autocapitalize="none" autocomplete="off" spellcheck="false" id="qin-${id}" data-in="qin-${id}" data-qin="${id}" data-sensitive aria-label="${qvEsc(label)}" value="${qvEsc(this.f[id] ?? "")}"${hint ? ` placeholder="${hint}"` : ""}></label>`;
         return this.card(t("qy_gt"), `${g ? `<ul class="qv-list"><li class="qv-row"><span class="qv-main"><b>${qvEsc(qvApart(this.w.site + g.folder))}</b><span>${qvEsc(t(g.state === "on" ? "qy_gt_on" : "qy_gt_key"))}</span></span>${this.btn("gtend", t("qy_ai_end"), "soft", ` aria-label="${qvEsc(`${t("qy_ai_end")}: ${t("qy_gt")}`)}"`)}</li></ul>` : ""}${g?.state === "on" ? "" : `${box("gtname", t("qy_gt_name"), "")}${this.secretBox("gtpass", t("qy_gt_pass"))}${box("gtfolder", t("qy_gt_folder"), "/")}${this.gateAsk ? `<p>${qvEsc(t("qy_gt_agree", { a: qvApart(this.w.site) }))}</p><div class="qv-acts">${this.btn("gtyes", t("qy_gt_yes"), "main")}${this.btn("gtno", t("qy_an_n"))}</div>` : this.btn("gtask", t("qy_gt_do"), "main")}`}`, t("qy_gt_sub"));
+    }
+    gateLines = [];
+    lineAsk = false;
+    /** What the lines of the website's own server do now: they go along, the website says no, or their day is near or over. */
+    lineSays() {
+        const t = this.c.t, g = this.w.live.sites.get(this.w.site)?.gate;
+        if (!g?.lines)
+            return [];
+        const over = !!g.until && g.until < this.w.today;
+        return [t(g.state === "on" ? "qy_lnp_on" : "qy_lnp_no"), ...(g.until ? [t(over ? "qy_lnp_over" : "qy_lnp_end", { d: this.c.day(g.until) })] : [])];
+    }
+    /** On the list of what to do: only when the lines stopped working or end within two weeks. */
+    gateRows() {
+        const w = this.w, g = w.live.role(this.who) === "owner" ? w.live.sites.get(w.site)?.gate : null;
+        if (!g?.lines || (g.state === "on" && (!g.until || Date.parse(g.until) - Date.parse(w.today) > 14 * 86_400_000)))
+            return [];
+        return [{ name: g.lines.map(qvApart).join(" · "), text: this.lineSays().join(" ") }];
+    }
+    /** A website whose server stops every robot it does not know: the owner gives the lines it asks for, and nobody sees them again. */
+    linesCardIn() {
+        const t = this.c.t, q = this.w.live, s = q.sites.get(this.w.site);
+        if (!s || q.role(this.who) !== "owner")
+            return "";
+        const g = s.gate?.lines ? s.gate : null, fresh = !g || !!this.gateRows().length;
+        const now = g ? `<ul class="qv-list"><li class="qv-row"><span class="qv-main"><b>${qvEsc(g.lines.map(qvApart).join(" · "))}</b>${this.lineSays().map((x) => `<span>${qvEsc(x)}</span>`).join("")}</span>${this.btn("gtend", t("qy_ai_end"), "soft", ` aria-label="${qvEsc(`${t("qy_ai_end")}: ${t("qy_lnp")}`)}"`)}</li></ul>` : "";
+        const l = this.gateLines, box = `<label class="qv-field"><span>${qvEsc(t("qy_lnp_name"))}</span><input dir="ltr" autocapitalize="none" autocomplete="off" spellcheck="false" id="qin-glname" data-in="qin-glname" data-qin="glname" data-sensitive aria-label="${qvEsc(t("qy_lnp_name"))}" value="${qvEsc(this.f["glname"] ?? "")}"></label>${this.secretBox("glval", t("qy_lnp_val"))}${this.btn("gladd", t("qy_lnp_add"), l.length ? "soft" : "main")}`;
+        const given = l.length ? `<ul class="qv-list">${l.map(([n], i) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(qvApart(n))}</b></span>${this.btn(`glout:${i}`, t("qy_old_remove"), "soft", ` aria-label="${qvEsc(`${t("qy_old_remove")}: ${n}`)}"`)}</li>`).join("")}</ul>${this.lineAsk ? `<p>${qvEsc(t("qy_lnp_agree", { a: qvApart(this.w.site) }))}</p><div class="qv-acts">${this.btn("glyes", t("qy_gt_yes"), "main")}${this.btn("glno", t("qy_an_n"))}</div>` : this.btn("glask", t("qy_lnp_do"), "main")}` : "";
+        return this.card(t("qy_lnp"), `${now}${fresh ? given + box : ""}`, t("qy_lnp_sub"));
     }
     tellBoxes() { const t = this.c.t, q = this.w.live, T = q.tell(this.w.site), g = q.bunches(this.w.site); this.f["lmpart"] ??= T.part; this.f["lmleast"] ||= T.least ? this.c.num(T.least) : ""; return `${g.length ? this.choose("lmpart", t("qy_lm_of"), [["", t("qy_sp_all")], ...g.map((x) => [x.name, x.name])]) : ""}<label class="qv-field"><span>${qvEsc(t("qy_lm_least"))}</span><input inputmode="numeric" id="qin-lmleast" data-in="qin-lmleast" data-qin="lmleast" aria-label="${qvEsc(t("qy_lm_least"))}" value="${qvEsc(this.f["lmleast"] ?? "")}" placeholder="${this.c.num(QUERY_REG.page_search.least)}"></label>`; }
     limitCard() { const t = this.c.t; return this.card(t("qy_lm"), `<label class="qv-field"><span>${qvEsc(t("qy_lm_label"))}</span><input inputmode="numeric" id="qin-limit" data-in="qin-limit" data-qin="limit" aria-label="${qvEsc(t("qy_lm_label"))}" value="${qvEsc(this.f["limit"] || this.c.num(this.w.live.limit(this.w.site)))}" placeholder="${this.c.num(3)}"></label>${this.tellBoxes()}${this.btn("limit", t("qy_keep_it"), "main")}`, t("qy_lm_sub")); }
@@ -13654,6 +13741,7 @@ ${this.goneCard()}
 ${this.card(t("qy_follow"), `<p class="qv-sub">${n.length ? qvEsc(n.slice(0, 12).join(", ")) + (n.length > 12 ? " …" : "") : qvEsc(t("qy_no_data"))}</p>${field("follow", t("qy_clean_label"), t("qy_clean_hint"), 4)}${this.btn("follow", t("qy_follow_do"), "main")}${n.length && this.can("unfollow") ? `${this.choose("ufword", t("qy_tn_word"), n.slice(0, 500).map((x) => [x, x]))}${this.btn("unfollow", t("qy_old_remove"), "soft", ` aria-label="${qvEsc(`${t("qy_old_remove")}: ${t("qy_h_word")}`)}"`)}` : ""}`, t("qy_follow_sub"))}
 ${this.limitCard()}${this.capCard()}${this.watchingCard()}
 ${this.gateCard()}
+${this.linesCardIn()}
 ${this.historyIn()}
 ${this.card(t("qy_file"), `<div class="qv-pick"><input type="file" id="qin-file" data-qfile aria-label="${qvEsc(t("qy_file_pick"))}" accept=".csv,.tsv,.txt,.xlsx"><label class="qv-btn soft" for="qin-file">${qvEsc(t("qy_file_pick"))}</label></div>${q.rivals(w.site).length ? this.choose("wordsof", t("qy_gp_of"), [["", t("qy_lk_mine")], ...q.rivals(w.site).map((x) => [x, x])]) : ""}${this.landBox("land")}${field("rows", t("qy_file_rows"), t("qy_file_hint"), 4)}${this.btn("rows", t("qy_file_check"), T ? "soft" : "main")}${T && r ? `<div class="qv-two">${pick("word", t("qy_col_word"))}${pick("count", t("qy_col_count"))}</div>${this.f["wordsof"] ? "" : `${pick("price", t("qy_col_price"))}${pick("tags", t("qy_tg_label"))}`}<p class="qv-sub">${qvEsc(t("qy_file_got", { a: r.rows, b: r.good.size, c: r.out.length }))}</p>${r.out.length ? `<ul class="qv-list">${r.out.slice(0, 20).map((o) => `<li class="qv-row"><span class="qv-lvl low">${qvEsc(t("qy_row", { n: o.at }))}</span><span>${qvEsc(t(`qy_r_${o.why}`))}</span></li>`).join("")}</ul>` : ""}${r.good.size ? `<div class="qv-acts">${this.btn("bring", t("qy_file_do"), "main")}${r.labels.size && !this.f["wordsof"] && this.can("bringtags") ? this.btn("bringtags", t("qy_za")) : ""}</div>` : ""}` : ""}`, t("qy_file_sub"))}
 ${this.card(t("qy_goals"), `${this.goalList(q.role(this.who) !== "viewer")}${q.role(this.who) === "viewer" ? "" : `${this.choose("goal", t("qy_goal"), [["visits", t("qy_goal_visits")], ...[...QUERY_REG.shared_links.acts, ...this.w.did.acts.map((x) => x[0]).filter((x) => x.startsWith("own:"))].map((x) => [`done:${x}`, this.actName(x)]), ...q.bunches(w.site).map((x) => [`group:${x.name}`, `${t("qy_goal_visits")}: ${x.name}`]), ...n.slice(0, 200).map((x) => [`place:${x}`, `${t("qy_goal_place")}: ${x}`])])}<div class="qv-two">${text("target", t("qy_goal_to"), this.c.num(500), "numeric")}${this.choose("until", t("qy_goal_by"), this.until().map((d) => [d, this.c.day(d)]))}</div>${this.btn("goal", t("qy_goal_add"), "main")}`}`, t("qy_goals_sub"))}

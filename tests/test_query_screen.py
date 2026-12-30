@@ -77,6 +77,13 @@ def cases():
 class Screen(unittest.TestCase):
     def setUp(self): self.c, self.q, self.client = cases()
 
+    def test_no_text_has_the_name_of_another(self):
+        """A name given twice would show one text in the place of the other."""
+        for d in ("query", "querychecks"):
+            twice = []
+            with open(os.path.join(ROOT, "web", d, "strings.en.json"), encoding="utf-8") as f: json.load(f, object_pairs_hook=lambda p: twice.extend(k for k, _ in p if [x for x, _ in p].count(k) > 1) or dict(p))
+            self.assertEqual(twice, [], d)
+
     def test_the_kept_answers_are_fresh(self):
         with open(OUT, encoding="utf-8") as f: self.assertEqual(json.load(f)["cases"], json.loads(json.dumps(self.c)), "run python3 tests/test_query_screen.py --write")
 
