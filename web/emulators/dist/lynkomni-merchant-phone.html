@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-gddDga4QyILdBcfTDoEOn0zj0xZakRBbS48MIiMtfKM=' 'sha256-1d83KQTbN2R2HS8ralSbrfE6aLIr9Zqf80lY4ibopt0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-gddDga4QyILdBcfTDoEOn0zj0xZakRBbS48MIiMtfKM=' 'sha256-eUhtJv3EF2cjGpsO4W+yeCHFseIyrYwb7GOmAgY/zqY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -166578,7 +166578,7 @@ function dsSay(where, why) {
 }
 const dsN = (d) => Number(d.f["qn"] ?? 0);
 const dsSelect = (o, k, word, items, on) => `<div class="ms-field"><label for="cd_${k}">${o.esc(o.t(word))}</label><select id="cd_${k}" data-in="cd:${k}">${items.map((x) => `<option value="${x.id}"${x.id === on ? " selected" : ""}>${o.esc(x.label)}</option>`).join("")}</select></div>`;
-const dsArea = (d, o, k, word, hint, max, rows = 3) => `<div class="ms-field"><label for="cd_${k}">${o.esc(o.t(word))}</label><textarea id="cd_${k}" data-in="cd:${k}" rows="${rows}" maxlength="${max}" placeholder="${o.esc(hint.includes("@") ? hint : o.t(hint))}"${d.told?.field === k ? ' aria-invalid="true"' : ""}>${o.esc(d.f[k] ?? "")}</textarea>${d.why(o, k)}</div>`;
+const dsArea = (d, o, k, word, hint, max, rows = 3) => `<div class="ms-field"><label for="cd_${k}">${o.esc(o.t(word))}</label><textarea id="cd_${k}" data-in="cd:${k}" data-draft="cd:${k}" rows="${rows}" maxlength="${max}" placeholder="${o.esc(hint.includes("@") ? hint : o.t(hint))}"${d.told?.field === k ? ' aria-invalid="true"' : ""}>${o.esc(d.f[k] ?? "")}</textarea>${d.why(o, k)}</div>`;
 function clfHtml(d, o) {
     const { t, esc } = o, f = d.f, kind = (f["kind"] ?? "pay_link"), many = CHECKOUT.kinds[kind].payers === "many", L = DS.longest;
     const goods = kind !== "sale" ? "" : `<fieldset class="ms-choose ck-pickgoods" data-order="fixed" data-why="most_used"><legend>${esc(t("ck_c_goods"))}</legend>${d.d.goods.slice(0, DS.most_goods).map((g, i) => `<div class="ck-pg"><label><input type="checkbox" data-act="toggle:cd:g_${i}:${f[`g_${i}`] ? "" : "1"}"${f[`g_${i}`] ? " checked" : ""}><span><span data-names="off">${esc(g.name)}</span> · ${esc(o.money(g.price))}</span></label>${f[`g_${i}`] ? `<div class="ck-two">${d.field(o, `gl_${i}`, "ckd_l_least_n", o.num(0), "numeric")}${d.field(o, `gm_${i}`, "ckd_l_most_n", o.num(DS.most_of_one), "numeric")}</div>` : ""}</div>`).join("")}</fieldset>${d.why(o, "goods")}`;
