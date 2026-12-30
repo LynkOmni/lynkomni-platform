@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
+ "source_sha256": "d77a1a291c89ebf7988889a137fc4a3ae614079a23d0812c45cbb99d0bdf14a4",
  "texts": {
   "cw_translation": "Превод",
   "hlp_size": "Величина екрана",
@@ -183,6 +183,7 @@
   "owp_sent": "Послато. Одговор добијате до {day}.",
   "owp_sign_in": "Пријава",
   "owp_thanks": "Хвала.",
+  "owp_web": "На нашем сајту",
   "owp_yes": "Да",
   "owp_you": "Чека вас",
   "pt_pkind_news": "Вест",

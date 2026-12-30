@@ -192,10 +192,10 @@ class OwnLooks:
         h, L = s._handle(business), s.of(business); return f"https://{HOST}/{h}/help" + ("" if brand == "main" else f"/{brand}") if h and L and brand in L.now else None
     def article_address(s, business, article):
         """The address of one shown article, the same for every brand, so search engines find one page and not five."""
-        h, d = s._handle(business), s.desks.of(business); return f"https://{HOST}/{h}/help/articles/{article}" if h and d and any(a["id"] == article and d.may_read(a, "") for a in d.articles) else None
+        h, d = s._handle(business), s.desks.of(business); return f"https://{HOST}/{h}/help/articles/{article}" if h and d and any(a["id"] == article and d.may_open(a, "") for a in d.articles) else None
     def _article_at(s, parts, bare):
         r = s.p.business.db.execute("select lynkoid from biz where username=?", (parts[0].lower().lstrip("@"),)).fetchone(); main = s.article_address(r[0], parts[3].lower()) if r else None
-        return {"status": 404} if not main else {"status": 200, "business": r[0], "brand": "main", "article": parts[3], **({"headers": {"X-Robots-Tag": "noindex"}} if next(a for a in s.desks.of(r[0]).articles if a["id"] == parts[3]).get("quiet") else {})} if main == f"https://{HOST}{bare}" else {"status": 301, "to": main}
+        return {"status": 404} if not main else {"status": 200, "business": r[0], "brand": "main", "article": parts[3], **({"headers": {"X-Robots-Tag": "noindex"}} if (x := next(a for a in s.desks.of(r[0]).articles if a["id"] == parts[3])).get("quiet") or x.get("for") == "link" else {})} if main == f"https://{HOST}{bare}" else {"status": 301, "to": main}
     def answer(s, path, host=HOST):
         """What an address answers: {status 200, business, brand}, {status 301, to} for another way of writing it, or {status 404}. A desk that is not open, a brand that
         left and a handle nobody has get the same answer."""

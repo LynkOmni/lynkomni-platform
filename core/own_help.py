@@ -121,7 +121,7 @@ BASICS = {"open_days": 14, "signed_in": False, "words": [], "nets": [], "undo": 
 
 
 class OwnHelp:
-    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts", "known", "sorts", "things", "blocks", "links", "quicks")
+    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts", "known", "sorts", "things", "blocks", "links", "pages", "binned", "quicks")
 
     def __init__(s, tier, owner, first, clean=lambda x: x, new_ref=None):
         """clean hides card numbers and codes before a text is kept; new_ref gives a ticket's public number (LOCASE-)."""
@@ -529,6 +529,10 @@ class OwnHelp:
         old = a["was"][n]; a.pop("next", None); return s.set_article(by, id_, {"title": dict(old["title"]), "text": dict(old["text"])}, at)
     # ---- who reads an article, whether it is still right, and pieces of text used in many
     @staticmethod
+    def may_open(a, who):
+        """Opened by its own address: also an article only for people who have the link, which no list and no search shows."""
+        return OwnHelp.may_read(a, who) or (a["live"] and a.get("for") == "link")
+    @staticmethod
     def may_read(a, who): return a["live"] and (a.get("for", "") == "" or (a["for"] == "signed" and who != "") or who == "team")
     @staticmethod
     def _fresh(a, at):
@@ -558,7 +562,7 @@ class OwnHelp:
     def near(s, id_, lang, who=""):
         """Other articles about the same thing, for below this one."""
         a = s._in(s.articles, id_)
-        if not a or not s.may_read(a, who): return []
+        if not a or not s.may_open(a, who): return []
         own = lambda r: r.get(lang, next(iter(r.values()), "")); L = R["library"]; ws = list(dict.fromkeys(w for w in plain(own(a["title"])).split() if len(w) >= R["touches"]["word_least"]))
         hit = [(spoken(own(x["title"]), ws) * 3 + spoken(own(x["text"]), ws) + (1 if a.get("section") and x.get("section") == a["section"] else 0), x) for x in s.articles if x is not a and s.may_read(x, who)]
         return [x["id"] for n, x in sorted((y for y in hit if y[0] > 0), key=lambda y: (-y[0], -y[1]["yes"], y[1]["id"]))][:L["near_max"]]
@@ -777,11 +781,11 @@ class OwnHelp:
         s._did(by, "article_changed", id_, at); return yes(id_)
     def moved_to(s, path, who=""):
         """The article an old address leads to, only one this reader may read."""
-        p = s.old_path(path); return next((a["id"] for a in s.articles if p and p in a.get("olds", ()) and s.may_read(a, who)), None)
+        p = s.old_path(path); return next((a["id"] for a in s.articles if p and p in a.get("olds", ()) and s.may_open(a, who)), None)
     def opened_article(s, id_, who=""):
         """Only a number: nobody's name and no moment is kept."""
         a = s._in(s.articles, id_)
-        if a and s.may_read(a, who): a["opens"] = a.get("opens", 0) + 1
+        if a and s.may_open(a, who): a["opens"] = a.get("opens", 0) + 1
     def move_rule(s, by, id_, up, at):
         """Rules run in this order."""
         if not s.may(by, "set_up"): return no("rights")
@@ -1234,6 +1238,30 @@ class OwnHelp:
             if len(u) > G["url_max"] or not LINK.fullmatch(u) or re.search(r"[{}]", u.replace(G["number"], "")): return no("link")
             if len(" ".join(name.split())) > G["name_max"]: return no("limit", limit=G["name_max"])
         return s._named(s.links, "l", by, id_, " ".join(name.split()), G["max"], "link", at, {"url": u})
+    def set_page(s, by, id_, name, url, about, at):
+        """A page of the business's own website, with words people may look for."""
+        G = R["pages"]; u, n, a = url.strip(), " ".join(name.split()), " ".join(about.split())
+        if s.may(by, "set_up"):
+            if not u: return no("empty")
+            if len(u) > G["url_max"] or not LINK.fullmatch(u) or re.search(r"[{}]", u): return no("link")
+            if len(n) > G["name_max"]: return no("limit", limit=G["name_max"])
+            if len(a) > G["about_max"]: return no("limit", limit=G["about_max"])
+        return s._named(s.pages, "w", by, id_, n, G["max"], "page", at, {"url": u, "about": a})
+    def remove_page(s, by, id_, at):
+        x = s._in(s.pages, id_); return no("rights") if not s.may(by, "set_up") else no("not_found") if not x else s._drop(s.pages, x, by, "page_removed", at)
+    def pages_for(s, text):
+        """Pages the search finds, the best first."""
+        w = list(dict.fromkeys(x for x in plain(text).strip().split(" ") if len(x) > 2)); hit = [(-(spoken(p["name"], w) * 3 + spoken(p["about"], w)), i) for i, p in enumerate(s.pages)]
+        return [s.pages[i] for n, i in sorted(hit) if n < 0][:R["pages"]["found"]]
+    def set_short(s, by, id_, text, at):
+        """Where a long ticket stands, in a few words for the team. No words take it away."""
+        t, x = s.sees(by, id_), s.clean(text.strip())
+        if not t: return no("not_found")
+        if len(x) > R["short"]["max"]: return no("limit", limit=R["short"]["max"])
+        if not x and "short" not in t: return no("empty")
+        if x: t["short"] = {"text": x, "by": by, "at": at}
+        else: del t["short"]
+        return yes(id_)
     def remove_link(s, by, id_, at):
         x = s._in(s.links, id_); return no("rights") if not s.may(by, "set_up") else no("not_found") if not x else s._drop(s.links, x, by, "link_removed", at)
     def links_for(s, by, id_):
@@ -1796,7 +1824,7 @@ class OwnHelp:
     def article_for(s, id_, ticket):
         """A help article as words for this customer's answer."""
         a, t = s._in(s.articles, id_), s.find(ticket)
-        if not a or not t or not s.may_read(a, "customer"): return None
+        if not a or not t or not s.may_open(a, "customer"): return None
         own = lambda r: r.get(t["lang"]) or r.get(t["lang"].split("-")[0]) or next(iter(r.values()), ""); return f"{own(a['title'])}\n{s.whole(own(a['text']), t['lang'])}"
 
     def tie(s, by, main, ids, at):
@@ -2111,6 +2139,7 @@ class OwnHelp:
         """Names and words of a ticket go; the figures stay. Gives the files that must be deleted too."""
         files, who = [m["file"]["id"] for m in t["messages"] if "file" in m], {t["customer"], *(w["who"] for w in t.pop("with", ()))}
         for i, m in enumerate(t["messages"]): s.seen.discard(m["origin"]); m.pop("file", None); m.update(who=gone if m["from"] == "customer" else m["who"], text="", origin=f"{gone}:{i}")
+        t.pop("short", None)
         for a in t["asks"]: a["text"], a["answer"] = "", a["answer"] and "-"
         for x in t["steps"]: x["by"] = gone if x["by"] in who else x["by"]; x.pop("why", None)
         if t["review"]: t["review"]["text"] = ""
@@ -2121,12 +2150,12 @@ class OwnHelp:
         if not s.may(by, "people"): return no("rights")
         mine = [t for t in s.tickets if customer and t["customer"] == customer]
         if any(s._is_open(t) for t in mine): return no("step")
-        if not customer or customer.startswith("kept:") or not (mine or any(y["what"] == "customer" and y["who"] == customer for y in s.times) or any(w["who"] == customer for t in s.tickets for w in t.get("with", ()))): return no("not_found")
+        if not customer or customer.startswith("kept:") or not (mine or any(x["ticket"]["customer"] == customer for x in s.binned) or any(y["what"] == "customer" and y["who"] == customer for y in s.times) or any(w["who"] == customer for t in s.tickets for w in t.get("with", ()))): return no("not_found")
         if s.strict["second_person"]: return s._wait(by, "forget", customer, at)
         return yes("", files=s._forget(customer, by, at))
     def _forget(s, customer, by, at):
-        files = [f for t in s.tickets if t["customer"] == customer and not s._is_open(t) for f in s.blank(t, f"kept:{t['id']}")]
-        s.forget_with(customer); s.times[:] = [y for y in s.times if not (y["what"] == "customer" and y["who"] == customer)]; s._did(by, "customer_forgotten", "", at); return files
+        out = s.unbin(lambda x: x["ticket"]["customer"] == customer); files = [f for t in s.tickets if t["customer"] == customer and not s._is_open(t) for f in s.blank(t, f"kept:{t['id']}")]
+        s.forget_with(customer); s.times[:] = [y for y in s.times if not (y["what"] == "customer" and y["who"] == customer)]; s._did(by, "customer_forgotten", "", at); return [*files, *(f for x in out for f in x["files"])]
 
     # ---- what the business sets once for its whole desk
     def set_basic(s, by, what, value, at):
@@ -2277,7 +2306,25 @@ class OwnHelp:
         def days(t): was = t.get("keep", now); return min([x for x in (own, 0 if was is None or now is None else max(was, now) * 31) if x], default=0)
         def end(t): return s.find(t["merged"]) if t.get("merged") else t                                       # one put together with another goes when that one goes
         old = [t for t in s.tickets if not s._is_open(t) and (e := end(t))["solved"] is not None and not s._is_open(e) and days(e) and at - e["solved"] > days(e) * 1440 and not t["customer"].startswith("kept:")]
-        return [{"id": t["id"], "files": s.blank(t, f"kept:{t['id']}")} for t in old]
+        return [{"id": t["id"], "files": s.blank(t, f"kept:{t['id']}")} for t in old] + s.unbin(lambda x: at - x["at"] > R["bin"]["days"] * 1440)
+    # ---- not a real question: out of the lists, back again for some days
+    def may_bin(s, by, id_):
+        """Only before anybody answered, never one that others hang on."""
+        t = s.sees(by, id_); return bool(t and s.may(by, "review") and s._is_open(t) and t["answered"] is None and not t["main"] and not t.get("merged") and not t["asks"] and not any(x["main"] == id_ or x.get("merged") == id_ for x in s.tickets))
+    def bin_ticket(s, by, id_, at):
+        t = s.sees(by, id_)
+        if not t: return no("not_found")
+        if not s.may(by, "review"): return no("rights")
+        if not s.may_bin(by, id_): return no("step")
+        s.tickets.remove(t); s.binned.append({"id": id_, "at": at, "by": by, "ticket": t}); s._did(by, "ticket_removed", t["ref"], at); return yes(id_)
+    def put_ticket_back(s, by, id_, at):
+        """Back in its place, with everybody free to take it again."""
+        if not s.may(by, "review"): return no("rights")
+        x = s._in(s.binned, id_)
+        if not x: return no("not_found")
+        s.binned.remove(x); t = x["ticket"]; s.tickets.insert(next((j for j, y in enumerate(s.tickets) if y["asked"] > t["asked"]), len(s.tickets)), t); s._did(by, "ticket_put_back", t["ref"], at); return yes(id_)
+    def unbin(s, gone):
+        out = [x for x in s.binned if gone(x)]; s.binned[:] = [x for x in s.binned if x not in out]; return [{"id": x["id"], "files": s.blank(x["ticket"], f"kept:{x['id']}")} for x in out]
 
     # ---- a business's own reports, the days to come and advice
     def _local(s, at): return at + s.hours[0]["cal"]["offset"]
@@ -2538,7 +2585,7 @@ class OwnHelp:
             w = next((w for w in s.waits if w["what"] == "take_data" and w["by"] == by and w["yes"] and w["till"] >= at), None)
             if not w: return None
             s.waits.remove(w)
-        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("basics", "known", "sorts", "things", "blocks", "links", "quicks", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts")}})
+        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("basics", "known", "sorts", "things", "blocks", "links", "pages", "binned", "quicks", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts")}})
 
     def finding(s, id_, at):
         """How the search for a person stands for this ticket, for the ring round the business's logo (chat register, identity.finding). "": nothing is

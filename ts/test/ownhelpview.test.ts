@@ -219,3 +219,12 @@ test("rows O at the desk: a rule with one condition that asks a team, silence pu
   t.helper = "ama"; t.step = "with_helper"; t.answered = AT; press(`ohv:open:${id}`, "ohb:norate"); assert.equal(t.norate, true); assert.equal(D.forCustomer("zoe", id)!.norate, true);
   D.tier = "pro"; const a = D.addArticle("ama", { title: { en: "Odd" }, text: { en: "T" }, live: true }, AT).id!; for (let i = 0; i < 5; i += 1) D.helped(a, false); assert.ok(D.toCheck(AT).includes(a)); type("part", "articles"); assert.ok(h("setup").includes("olb_poor")); press(`ohv:stillright:${a}`); assert.equal(D.toCheck(AT).includes(a), false);
 });
+
+test("rows P at the desk: pages of the website, a few words at the top, where a team is used, an article with its link only, not a real question", () => {
+  const st = start(), D = st.D, press = (...a: string[]): void => a.forEach((x) => { ownDeskAct(L, st, x); }), type = (k: string, v: string): void => { ownDeskInput(L, st, `ohv:${k}`, v); }, h = (tab: "work" | "setup"): string => ownDeskHtml(L, st, tab);
+  D.tier = "pro"; type("part", "pages"); press("ohv:add"); type("name", "Delivery"); type("url", "ftp:x"); press("ohv:save"); assert.equal(D.pages.length, 0); type("url", "https://shop.example/delivery"); type("pabout", "zone"); press("ohv:save"); assert.deepEqual(D.pagesFor("zone").map((x) => x.name), ["Delivery"]); assert.ok(h("setup").includes("https://shop.example/delivery"));
+  const team = D.teams[0]!.id; D.addKind("ama", { name: "Late", team, words: [] }, AT); type("part", "teams"); press(`ohv:edit:${team}`); assert.ok(h("setup").includes("ohv_used_in"));
+  const id = D.open({ customer: "zoe", name: "Zoe", way: "chat", text: "Win a prize", lang: "en", at: AT, brand: "main" }).id!; press(`ohv:open:${id}`, "ohv:shorton"); type("short", "Looks odd"); press("ohv:short"); assert.equal(D.find(id)!.short!.text, "Looks odd"); assert.ok(h("work").includes("Looks odd")); assert.ok(!JSON.stringify(D.forCustomer("zoe", id)).includes("Looks odd"));
+  press("ohb:tool:bin"); assert.ok(h("work").includes('data-act="ohv:bin"')); press("ohv:bin"); assert.equal(D.find(id), undefined); assert.equal(st.open, ""); assert.ok(h("work").includes(`ohv:unbin:${id}`)); press(`ohv:unbin:${id}`); assert.ok(D.find(id));
+  const a = D.addArticle("ama", { title: { en: "Odd" }, text: { en: "T" }, live: true }, AT).id!; D.setReaders("ama", a, "link", AT); const x = D.articles.find((y) => y.id === a)!; assert.deepEqual([D.mayRead(x, "customer"), D.mayOpen(x, ""), D.search("odd", "en").length], [false, true, 0]);
+});

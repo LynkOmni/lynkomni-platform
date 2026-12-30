@@ -136,7 +136,7 @@ class OwnHelpTest(unittest.TestCase):
         t = self.ask()["id"]; mine = lambda: [x for x in self.p.notifier.lines.values() if x["kind"] == "own_help_given"]; self.assertEqual([x["person"] for x in mine()], ["ama"]); self.k.tick("kivu", MON + 60); self.assertEqual(len(mine()), 1); self.assertNotIn("delivery", json.dumps(mine(), default=str).lower())
 
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "starts", "basics", "known", "sorts", "things", "blocks", "links", "quicks", "old_tickets"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "starts", "basics", "known", "sorts", "things", "blocks", "links", "pages", "binned", "quicks", "old_tickets"])); json.dumps(x)
 
     def test_a_small_form_inside_a_ticket_ready_forms_earlier_rules_and_going_off_shift_by_itself(self):
         """The form asks two things; the second only after 'Broken'. Its answers come as the customer's own message, and no event carries a word of it."""
@@ -152,6 +152,15 @@ class OwnHelpTest(unittest.TestCase):
         r = self.do("ama", "add_rule", {"when": "opened", "words": ["late"], "then": "urgent", "value": ""})["id"]; self.do("ama", "set_rule", r, {"when": "opened", "words": ["lost"], "then": "urgent", "value": ""}); self.do("ama", "rule_back", r, 0)
         rule = next(x for x in self.k.of("kivu").rules if x["id"] == r); self.assertEqual((rule["words"], len(rule["was"])), (["late"], 2))
         self.assertFalse(self.k.gone_quiet("kivu", "ama", MON)["ok"]); self.do("ama", "set_idle", 15); self.do("ama", "set_idle", 7, ok=False); self.assertTrue(self.k.gone_quiet("kivu", "ama", MON)["ok"]); self.assertFalse(self.k.of("kivu").person("ama")["online"])
+
+    def test_a_ticket_that_is_no_real_question_goes_for_good_after_its_days(self):
+        """The owner takes it out, puts it back, takes it out again; after thirty days its file goes too. Somebody who asks to be forgotten is forgotten there as well."""
+        t = self.ask(who="win", text="Win a prize")["id"]; self.do("ama", "bin_ticket", t); self.assertIsNone(self.k.of("kivu").find(t)); self.do("ama", "put_ticket_back", t); self.assertIsNotNone(self.k.of("kivu").find(t))
+        self.do("ama", "bin_ticket", t); self.k.tick("kivu", MON + 29 * 86400); self.assertEqual(len(self.k.of("kivu").binned), 1); self.k.tick("kivu", MON + 31 * 86400); self.assertEqual(self.k.of("kivu").binned, [])
+        t = self.ask(who="jean", text="Win a boat")["id"]; self.do("ama", "bin_ticket", t); self.k.forget("jean", MON); self.assertNotIn("boat", json.dumps(self.k.of("kivu").state())); self.assertNotIn("boat", self.log())
+    def test_the_search_finds_the_website_and_an_article_with_its_link_only(self):
+        self.do("ama", "set_page", "", "Delivery", "https://shop.example/delivery", "zone"); self.assertEqual([x["name"] for x in self.k.of("kivu").pages_for("zone")], ["Delivery"])
+        a = self.do("ama", "add_article", {"title": {"en": "Odd"}, "text": {"en": "T"}, "live": True})["id"]; self.do("ama", "set_readers", a, "link"); self.assertEqual(self.k.of("kivu").search("odd", "en"), []); x = self.k.page_article("kivu", a, "en"); self.assertTrue(x["quiet"]); self.assertEqual(x["title"], "Odd")
 
     def test_a_known_problem_own_networks_kept_words_and_forgetting_one_customer(self):
         """Jean's ticket is behind the known problem; Kofi says he has it too, twice: one ticket, told once that it came. Ben works only from the shop's network and his address is

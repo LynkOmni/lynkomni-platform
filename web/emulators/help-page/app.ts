@@ -28,7 +28,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["help_page", "help_page_search", "help_page_sections", "help_page_article", "a_table_in_an_article", "it_did_not_help", "how_long_it_takes", "an_answer_to_choose", "help_page_news", "a_checklist", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_low_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes", "letting_somebody_in", "with_somebody", "asked_to_look", "two_languages", "known_problem", "another_business", "signed_in_only", "without_internet"] as const;
+const STAGES = ["help_page", "help_page_search", "help_page_sections", "help_page_article", "a_table_in_an_article", "it_did_not_help", "how_long_it_takes", "an_answer_to_choose", "help_page_news", "a_checklist", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_low_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes", "letting_somebody_in", "with_somebody", "asked_to_look", "two_languages", "known_problem", "another_business", "signed_in_only", "website_pages_found", "without_internet"] as const;
 type Stage = (typeof STAGES)[number];
 const SIZES = { phone: { interface: "phone.touch", width: 390, height: 844, rig: 400 }, tablet: { interface: "tablet.touch", width: 768, height: 1000, rig: 820 }, web: { interface: "computer.pointer", width: 1200, height: 780, rig: 1240 } } as const;
 let SIZE: keyof typeof SIZES = "phone";
@@ -86,6 +86,7 @@ const isTyping = (): boolean => !!document.activeElement?.closest("#screen")?.co
 function stage(k: Stage): void {
   if (S.stage === "without_internet" || k === "without_internet") { S.online = k !== "without_internet"; panel(); } S.stage = k; P = sample(); const L = look(), lang = W.htmlLang(), jean = P.D.tickets[1]!.id, w = P.looks.now.get("main")!;
   if (k === "help_page_search") { P.find = t("sup_is_order_wrong").split(" ").sort((x, y) => y.length - x.length)[0]!.slice(0, 16); ownPageAct(L, P, "owp:search"); }
+  else if (k === "website_pages_found") { P.D.setPage("ama", "", t("sud_t_orders"), "https://shop.example/orders", t("sup_is_order_wrong"), at(8)); P.find = t("sup_is_order_wrong"); ownPageAct(L, P, "owp:search"); }
   else if (k === "known_problem") { P.D.setKnown("ama", "", { text: { [lang]: t("sup_is_delivery_late") }, main: P.D.tickets.find((x) => x.customer !== "jean")?.id ?? jean }, at(10)); }
   else if (k === "another_business") { P.D.tier = "max"; const T = P.D.tickets.find((x) => x.customer === "jean" && x.step === "with_helper")!; P.D.offer("ama", T.id, "goma", "Goma Repairs", at(10)); ownPageAct(L, P, `owp:open:${T.id}`); }
   else if (k === "signed_in_only") { P.D.setBasic("ama", "signed_in", true, at(10)); P.me = null; }

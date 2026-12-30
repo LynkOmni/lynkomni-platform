@@ -6,6 +6,7 @@
 import { OwnWaiting } from "./ownwait.js";
 import { newOrdSet, ordShow, ordTurn } from "./ownread.js";
 import type { OrdSet } from "./ownread.js";
+import { outLinkHtml } from "./outlink.js";
 import { oatChoices, oatHtml, oatSays } from "./ownarticle.js";
 import { copyIconHtml } from "./copyfield.js";
 import { ohhDoc, ohhOut } from "./ownticketdoc.js";
@@ -68,10 +69,10 @@ function owpArtList(L: OwpLook, list: readonly { id: string; title: Record<strin
   return `<ul class="sup-list" data-order="alpha">${list.map((a) => ({ id: a.id, name: owpOwn(a.title, L.lang) })).sort((x, y) => x.name.localeCompare(y.name, L.lang)).map((a) => `<li data-label="${L.esc(a.name)}"><button type="button" class="owp-link" data-act="owp:read:${L.esc(a.id)}"><span dir="auto">${L.esc(a.name)}</span></button></li>`).join("")}</ul>`;
 }
 function owpArticles(L: OwpLook, st: OwpState): string {
-  const { t, esc } = L, live = st.D.articles.filter((a) => st.D.mayRead(a, owpWho2(st))); if (!live.length) return ""; const words = st.find.trim(), list = words ? st.D.search(st.find, L.lang, owpWho2(st)) : [];
+  const { t, esc } = L, live = st.D.articles.filter((a) => st.D.mayRead(a, owpWho2(st))); if (!live.length && !st.D.pages.length) return ""; const words = st.find.trim(), web = words ? st.D.pagesFor(st.find) : [], list = words ? st.D.search(st.find, L.lang, owpWho2(st)) : [];
   const top = live.filter((a) => a.top), groups = words ? "" : (top.length ? `<h3>${esc(t("ohd_top"))}</h3>${owpArtList(L, top)}` : "") + olbShelf(L, st.D, live, (x) => owpArtList(L, x), t("sud_t_general"));
   return `<section class="sup-card"><form class="owp-find" data-owp="find"><label class="sup-field" for="owpFind"><span>${esc(t("owp_search"))}</span><input type="search" id="owpFind" data-in="owp:find" data-recents="help" value="${esc(st.find)}" placeholder="${esc(t("sup_is_order_wrong"))}" autocomplete="off"></label>${owpBtn(L, "owp:search", "owp_search")}</form>
-    ${!words ? groups : list.length ? owpArtList(L, list) : `<p>${esc(t("owp_nomatch"))}</p>`}</section>`;
+    ${!words ? groups : list.length ? owpArtList(L, list) : web.length ? "" : `<p>${esc(t("owp_nomatch"))}</p>`}${web.length ? `<h3>${esc(t("owp_web"))}</h3><ul class="sup-list" data-order="fixed" data-why="most_used">${web.map((p) => `<li class="sup-row otc-out">${outLinkHtml({ href: p.url, label: p.name })}</li>`).join("")}</ul>` : ""}</section>`;
 }
 /** Problems the business knows about: read first, and one press says "me too" instead of writing it all again. */
 function owpKnown(L: OwpLook, st: OwpState): string {
@@ -83,7 +84,7 @@ function owpNews(L: OwpLook, st: OwpState): string {
 }
 /** One article on its own page, with its own address (/help/articles/…). */
 function owpArticle(L: OwpLook, st: OwpState): string {
-  const { t, esc } = L, a = st.D.articles.find((x) => x.id === st.article && st.D.mayRead(x, owpWho2(st)))!;
+  const { t, esc } = L, a = st.D.articles.find((x) => x.id === st.article && st.D.mayOpen(x, owpWho2(st)))!;
   return `<div class="sup-btns">${owpBtn(L, "owp:close", "back")}</div><article class="sup-card owp-page"><h2 dir="auto">${esc(owpOwn(a.title, L.lang))}</h2>${otcContents(L, st.D.whole(owpOwn(a.text, L.lang), L.lang))}${oatHtml(L, st.D.whole(owpOwn(a.text, L.lang), L.lang), (a.pics ?? []).map((p) => ({ n: p.n, src: st.pics.get(p.id) ?? "", shows: owpOwn(p.shows, L.lang) })), 3, st.ticks[a.id] ?? [])}${olbFilesHtml(L, a)}${a.at ? `<p class="sup-ref">${esc(t("olb_changed", { date: L.dayAt(a.at) }))}</p>` : ""}${st.helped.includes(a.id) ? `<p role="status">${esc(t("owp_thanks"))}</p>${st.unhelped === a.id ? `<div class="sup-btns">${owpBtn(L, "owp:asknow", "owp_new", "sup-primary")}</div>` : ""}` : `<p>${esc(t("owp_helped"))}</p><div class="sup-btns">${owpBtn(L, `owp:yes:${a.id}`, "owp_yes")}${owpBtn(L, `owp:no:${a.id}`, "owp_no")}</div>`}</article>${otcNear(L, st.D.near(a.id, L.lang, st.me ? "customer" : "").map((id) => st.D.articles.find((x) => x.id === id)!), (r) => owpOwn(r, L.lang))}`;
 }
 /** While somebody writes their question: the help articles about the same thing, so they may not have to wait. The host puts it in its place without drawing the page again. */
@@ -174,7 +175,7 @@ function owpTicket(L: OwpLook, st: OwpState, T: OhTicket): string {
 }
 export function ownPageHtml(L: OwpLook, st: OwpState): string {
   const T = st.open ? [...owpMine(st), ...owpAlong(st)].find((x) => x.id === st.open) : undefined, said = st.msg ? noticeHtml(L.t, st.msg) : "", off = st.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("sow_offline") });
-  return owpFrame(L, st, `${off}${said}${st.D.articles.some((a) => a.id === st.article && st.D.mayRead(a, owpWho2(st))) ? owpArticle(L, st) : T ? owpTicket(L, st, T) : owpAsks(L, st) + owpKnown(L, st) + owpNews(L, st) + olvLay(owpWhole(st).more).order.map((x) => (x === "search" ? owpArticles(L, st) : x === "ask" ? (st.me ? owpAsk(L, st) : `${st.D.basics.signed_in ? `<p>${L.esc(L.t("ohu_signed_in"))}</p>` : visitorHtml(L, st.ask) + owpUsual(L, st)}<div class="sup-btns">${owpBtn(L, "owp:signin", "owp_sign_in")}</div>`) : st.me ? owpList(L, st) : "")).join("")}<p class="sup-ref">${L.esc(L.t("owp_never"))}</p>`);
+  return owpFrame(L, st, `${off}${said}${st.D.articles.some((a) => a.id === st.article && st.D.mayOpen(a, owpWho2(st))) ? owpArticle(L, st) : T ? owpTicket(L, st, T) : owpAsks(L, st) + owpKnown(L, st) + owpNews(L, st) + olvLay(owpWhole(st).more).order.map((x) => (x === "search" ? owpArticles(L, st) : x === "ask" ? (st.me ? owpAsk(L, st) : `${st.D.basics.signed_in ? `<p>${L.esc(L.t("ohu_signed_in"))}</p>` : visitorHtml(L, st.ask) + owpUsual(L, st)}<div class="sup-btns">${owpBtn(L, "owp:signin", "owp_sign_in")}</div>`) : st.me ? owpList(L, st) : "")).join("")}<p class="sup-ref">${L.esc(L.t("owp_never"))}</p>`);
 }
 /** One press. True: draw again. Signing in belongs to the host: it leads to the one account sign-in. */
 /** An answer as the helpers read it. */

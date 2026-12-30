@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
+ "source_sha256": "d77a1a291c89ebf7988889a137fc4a3ae614079a23d0812c45cbb99d0bdf14a4",
  "texts": {
   "cw_translation": "وەرگێڕان",
   "hlp_size": "قەبارەی شاشە",
@@ -183,6 +183,7 @@
   "owp_sent": "نێردرا. تا {day} وەڵامت پێ دەگات.",
   "owp_sign_in": "چوونەژوورەوە",
   "owp_thanks": "سوپاس.",
+  "owp_web": "لە ماڵپەڕەکەمان",
   "owp_yes": "بەڵێ",
   "owp_you": "چاوەڕێی تۆیە",
   "pt_pkind_news": "هەواڵ",

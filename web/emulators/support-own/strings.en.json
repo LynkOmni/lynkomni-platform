@@ -807,5 +807,14 @@
  "olv_up_from": "Distance from the bottom",
  "ohe_any": "One of these is enough",
  "ohb_norate": "Do not ask for a rating",
- "olb_poor": "It did not help most readers"
+ "olb_poor": "It did not help most readers",
+ "olp_title": "Pages of your website",
+ "olp_rule": "When somebody searches your help page, these pages are found too. They open in a new window.",
+ "owp_web": "On our website",
+ "ohd_short": "In short",
+ "olb_link": "Only people who have the link",
+ "ohv_used_in": "Used in: {names}",
+ "obn_title": "Not a real question",
+ "obn_rule": "It leaves the lists and figures for {days} and can be put back. Then it is deleted. Only for a ticket nobody has answered yet.",
+ "obn_out": "Taken out"
 }

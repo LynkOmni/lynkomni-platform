@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
+ "source_sha256": "d77a1a291c89ebf7988889a137fc4a3ae614079a23d0812c45cbb99d0bdf14a4",
  "texts": {
   "cw_translation": "Prijevod",
   "hlp_size": "Veličina zaslona",
@@ -183,6 +183,7 @@
   "owp_sent": "Poslano. Odgovor dobivaš do {day}.",
   "owp_sign_in": "Prijava",
   "owp_thanks": "Hvala.",
+  "owp_web": "Na našem web-mjestu",
   "owp_yes": "Da",
   "owp_you": "Čeka vas",
   "pt_pkind_news": "Vijest",

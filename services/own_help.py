@@ -20,8 +20,8 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "set_news", "file_article", "no_rating", "set_section", "remove_section", "set_label", "remove_label", "set_break", "remove_break", "take_break", "set_why", "remove_why", "set_mark", "remove_mark", "mark", "set_start", "remove_start", "step_done", "for_kinds", "set_basic", "set_known", "drop_known", "forget", "set_sort", "remove_sort", "set_thing", "remove_thing", "about", "take_offer", "edit_note", "pin", "set_link", "remove_link", "set_quiet", "set_again", "follow", "read_news", "set_quick", "set_about", "set_top", "set_also", "set_olds", "move_rule", "remove_quick", "do_quick", "set_readers", "set_check", "still_right", "flag", "set_block", "remove_block", "drop_article_file", "set_idle", "rule_back", "drop_form", "read_named", "hide", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "ask_yes", "say_yes", "drop_ask", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
-MOVES = ("change", "many", "do_quick", "remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from", "set_guide", "switch_guide", "remove_guide")         # after these a waiting ticket may have somebody new
+         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "set_news", "file_article", "no_rating", "set_page", "remove_page", "set_short", "bin_ticket", "put_ticket_back", "set_section", "remove_section", "set_label", "remove_label", "set_break", "remove_break", "take_break", "set_why", "remove_why", "set_mark", "remove_mark", "mark", "set_start", "remove_start", "step_done", "for_kinds", "set_basic", "set_known", "drop_known", "forget", "set_sort", "remove_sort", "set_thing", "remove_thing", "about", "take_offer", "edit_note", "pin", "set_link", "remove_link", "set_quiet", "set_again", "follow", "read_news", "set_quick", "set_about", "set_top", "set_also", "set_olds", "move_rule", "remove_quick", "do_quick", "set_readers", "set_check", "still_right", "flag", "set_block", "remove_block", "drop_article_file", "set_idle", "rule_back", "drop_form", "read_named", "hide", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "ask_yes", "say_yes", "drop_ask", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
+MOVES = ("change", "many", "do_quick", "remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "bin_ticket", "put_ticket_back", "away", "keep_from", "set_guide", "switch_guide", "remove_guide")         # after these a waiting ticket may have somebody new
 
 
 def about(text, most=155):
@@ -284,7 +284,7 @@ class OwnHelpDesks:
     def of_article(s, conv):
         """(business, article) of the place an article's files are kept under, or None."""
         p = conv.split(":") if isinstance(conv, str) else []; d = s.of(p[1]) if len(p) == 3 and p[0] == "help-article" else None; a = d._in(d.articles, p[2]) if d else None; return (p[1], a) if a else None
-    def may_read_file(s, conv, person): b, a = s.of_article(conv); return s.of(b).may_read(a, "customer" if person else "")
+    def may_read_file(s, conv, person): b, a = s.of_article(conv); return s.of(b).may_open(a, "customer" if person else "")
     def reads(s, business, person, ref):
         d = s.of(business)
         if s.of_article(ref): return s.let_in(business, person) and d.may(person, "answer")
@@ -540,16 +540,16 @@ class OwnHelpDesks:
     def page_article(s, business, article, lang, customer=None):
         """One shown article as its own page has it, in the reader's language or its first one, with only the pictures that passed their check; None for any other."""
         d = s.of(business); a = d._in(d.articles, article) if d else None
-        if not a or not d.may_read(a, "customer" if customer else ""): return None
+        if not a or not d.may_open(a, "customer" if customer else ""): return None
         own = lambda r: r.get(lang) or r.get(lang.split("-")[0]) or next(iter(r.values()), ""); text = d.whole(own(a["text"]), lang); shown = s.p.images.shown(business, "article_photo", article); sec = d._in(d.sections, a.get("section"))
-        return {"id": a["id"], "title": own(a["title"]), "text": text, "about": about(text), "changed": a.get("at", 0), "quiet": bool(a.get("quiet")), "near": [{"id": x["id"], "title": own(x["title"])} for i in d.near(article, lang.split("-")[0], "customer" if customer else "") for x in [d._in(d.articles, i)]], "section": own(sec["name"]) if sec else "", "within": [own(d._in(d.sections, i)["name"]) for i in reversed(d._above(sec["id"]))] if sec else [], "pictures": [{"n": x["n"], "picture": x["id"], "shows": own(x["shows"])} for x in a.get("pics", []) if x["id"] in shown], "files": [{"id": f["id"], "name": f["name"], "size": f["size"]} for f in a.get("files", []) if f["state"] in ("safe", "warned")], "langs": sorted(a["title"])}
+        return {"id": a["id"], "title": own(a["title"]), "text": text, "about": about(text), "changed": a.get("at", 0), "quiet": bool(a.get("quiet")) or a.get("for") == "link", "near": [{"id": x["id"], "title": own(x["title"])} for i in d.near(article, lang.split("-")[0], "customer" if customer else "") for x in [d._in(d.articles, i)]], "section": own(sec["name"]) if sec else "", "within": [own(d._in(d.sections, i)["name"]) for i in reversed(d._above(sec["id"]))] if sec else [], "pictures": [{"n": x["n"], "picture": x["id"], "shows": own(x["shows"])} for x in a.get("pics", []) if x["id"] in shown], "files": [{"id": f["id"], "name": f["name"], "size": f["size"]} for f in a.get("files", []) if f["state"] in ("safe", "warned")], "langs": sorted(a["title"])}
     def article_seen(s, business, article, customer=None, now=None):
         """A person opened a shown article: one more on its count, and nothing about who or when."""
         return s._counted(business, article, customer, lambda d, who: d.opened_article(article, who), now)
     def article_helped(s, business, article, good, customer=None, now=None): return s._counted(business, article, customer, lambda d, who: d.helped(article, good is True), now)
     def _counted(s, business, article, customer, do, now):
         d = s.of(business); a = d._in(d.articles, article) if d else None; who = "customer" if customer else ""
-        if not a or not d.may_read(a, who): return False
+        if not a or not d.may_open(a, who): return False
         do(d, who); s._keep(business, "article_counted", "", now); return True
     def app_articles(s, business): d = s.of(business); return [{"id": a["id"], "title": a["title"], "text": a["text"], "live": a["live"], "helped": a["yes"], "did_not_help": a["no"]} for a in d.articles] if d else []
     def app_article(s, business, id_=None, title=None, text=None, live=None, now=None):
@@ -570,8 +570,9 @@ class OwnHelpDesks:
                 for f in d.blank(t, f"forgotten:{t['id']}"): s.p.attachments.drop(f)
             times = [y for y in d.times if y["what"] == "customer" and y["who"] == customer]
             for y in times: d.times.remove(y)
-            along = d.forget_with(customer)
-            if had or times or along: s._keep(business, "customer_forgotten", "", now, True); n += len(had)
+            along, out = d.forget_with(customer), d.unbin(lambda x: x["ticket"]["customer"] == customer)
+            for f in (f for x in out for f in x["files"]): s.p.attachments.drop(f)
+            if out or had or times or along: s._keep(business, "customer_forgotten", "", now, True); n += len(had)
             s.mail.tidy(business)
         return n
 

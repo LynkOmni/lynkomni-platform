@@ -9,7 +9,7 @@ import type { OhArticle, OhTicket, OwnHelpDesk } from "./ownhelp.js";
 
 interface OlbLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; num: (n: number) => string; when: (at: number) => string }
 const olbOwn = (r: Record<string, string>, lang: string): string => r[lang.split("-")[0]!] ?? Object.values(r)[0] ?? "";
-const OLB_FOR: Readonly<Record<string, string>> = { "": "olb_all", signed: "olb_signed", team: "olb_team" };
+const OLB_FOR: Readonly<Record<string, string>> = { "": "olb_all", signed: "olb_signed", link: "olb_link", team: "olb_team" };
 const olbMonths = (L: OlbLook, n: number): string => new Intl.NumberFormat(L.lang, { style: "unit", unit: "month", unitDisplay: "long" }).format(n);
 /** Who may read it, in the list of articles; "" for everybody. */
 export const olbFor = (L: OlbLook, a: OhArticle): string => (a.for ? L.t(OLB_FOR[a.for]!) : "");
@@ -21,6 +21,8 @@ export function olbForm(L: OlbLook, K: OhhKit, f: Readonly<Record<string, string
     ${a ? `<fieldset class="sow-set" id="olbFiles" tabindex="-1"><legend>${esc(t("olb_files"))}</legend>${(a.files ?? []).map((x) => (x.state === "checking" ? uploadHtml(x.name, 100, "sent", t) : `<p><bdi>${esc(x.name)}</bdi>${ohSeen(x) ? "" : ` · ${esc(t(x.state === "held" ? "ohv_f_held" : "ohv_f_refused"))}`}</p>`) + `<div class="sup-btns">${K.btn(`ohv:unfile:${esc(x.id)}`, "olv_remove", "", ` aria-label="${esc(`${t("olv_remove")}: ${x.name}`)}"`)}</div>`).join("")}<div class="sup-btns">${K.btn("ohv:artfile", "ohv_f_add")}</div><input type="file" id="olbFile" class="ohv-file" data-in="ohv:artfile" tabindex="-1" aria-label="${esc(t("olb_files"))}"></fieldset>` : ""}`;
 }
 const olbFlags = (L: OlbLook, K: OhhKit, a: OhArticle): string => `<ul class="sup-list" data-order="fixed" data-why="time_size">${a.flags!.map((x) => `<li class="sup-row sup-k"><span class="sup-title" dir="auto">${L.esc(x.text)}</span><span dir="auto">${L.esc(K.name(x.by))} · ${L.esc(L.when(x.at))}</span></li>`).join("")}</ul>`;
+/** A page of the business's own website for the search of its help page. */
+export function olbPageForm(L: OlbLook, K: OhhKit, f: Readonly<Record<string, string>>): string { return `<p>${L.esc(L.t("olp_rule"))}</p>${K.box("ohvName", "name", "ohv_name", f["name"] ?? "", L.t("sud_t_orders"))}${K.box("otcUrl", "url", "gw_slug", f["url"] ?? "", "https://shop.example/delivery")}${K.box("olpAbout", "pabout", "ohv_words", f["pabout"] ?? "", L.t("ohv_words_hint"), true)}`; }
 /** Shown articles whose time has come, or that a helper says are wrong: read again, changed, or still right with one press. */
 export function olbDue(L: OlbLook, K: OhhKit, D: OwnHelpDesk, now: number): string {
   const list = D.toCheck(now).map((id) => D.articles.find((a) => a.id === id)!); if (!list.length) return ""; const { t, esc } = L;

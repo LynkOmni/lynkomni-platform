@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
+ "source_sha256": "d77a1a291c89ebf7988889a137fc4a3ae614079a23d0812c45cbb99d0bdf14a4",
  "texts": {
   "cw_translation": "الترجمة",
   "hlp_size": "حجم الشاشة",
@@ -183,6 +183,7 @@
   "owp_sent": "أُرسل. ستصلك إجابة قبل {day}.",
   "owp_sign_in": "تسجيل الدخول",
   "owp_thanks": "شكرًا.",
+  "owp_web": "على موقعنا",
   "owp_yes": "نعم",
   "owp_you": "بانتظارك",
   "pt_pkind_news": "خبر",

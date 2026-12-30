@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
+ "source_sha256": "d77a1a291c89ebf7988889a137fc4a3ae614079a23d0812c45cbb99d0bdf14a4",
  "texts": {
   "cw_translation": "अनुवाद",
   "hlp_size": "स्क्रीन का आकार",
@@ -183,6 +183,7 @@
   "owp_sent": "भेज दिया। {day} तक जवाब मिलेगा।",
   "owp_sign_in": "साइन इन",
   "owp_thanks": "धन्यवाद।",
+  "owp_web": "हमारी वेबसाइट पर",
   "owp_yes": "हाँ",
   "owp_you": "आपका इंतज़ार है",
   "pt_pkind_news": "समाचार",

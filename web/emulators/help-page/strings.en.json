@@ -223,5 +223,6 @@
  "olb_changed": "Last changed: {date}",
  "ore_usual": "Usual time to the first answer: {time}",
  "ohd_top": "Read these first",
- "ohd_pick": "Choose an answer"
+ "ohd_pick": "Choose an answer",
+ "owp_web": "On our website"
 }

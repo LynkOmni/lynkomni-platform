@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
+ "source_sha256": "d77a1a291c89ebf7988889a137fc4a3ae614079a23d0812c45cbb99d0bdf14a4",
  "texts": {
   "cw_translation": "译文",
   "hlp_size": "屏幕大小",
@@ -183,6 +183,7 @@
   "owp_sent": "已发送。您会在{day}前收到答复。",
   "owp_sign_in": "登录",
   "owp_thanks": "谢谢。",
+  "owp_web": "在我们的网站上",
   "owp_yes": "是",
   "owp_you": "等待您回复",
   "pt_pkind_news": "新闻",

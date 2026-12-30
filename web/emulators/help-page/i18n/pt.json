@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
+ "source_sha256": "d77a1a291c89ebf7988889a137fc4a3ae614079a23d0812c45cbb99d0bdf14a4",
  "texts": {
   "cw_translation": "Tradução",
   "hlp_size": "Tamanho do ecrã",
@@ -183,6 +183,7 @@
   "owp_sent": "Enviado. Terá resposta até {day}.",
   "owp_sign_in": "Iniciar sessão",
   "owp_thanks": "Obrigado.",
+  "owp_web": "No nosso site",
   "owp_yes": "Sim",
   "owp_you": "À sua espera",
   "pt_pkind_news": "Notícia",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
+ "source_sha256": "d77a1a291c89ebf7988889a137fc4a3ae614079a23d0812c45cbb99d0bdf14a4",
  "texts": {
   "cw_translation": "Ukuhumusha",
   "hlp_size": "Usayizi wesikrini",
@@ -183,6 +183,7 @@
   "owp_sent": "Kuthunyelwe. Uzothola impendulo ngaphambi kuka-{day}.",
   "owp_sign_in": "Ngena",
   "owp_thanks": "Ngiyabonga.",
+  "owp_web": "Kuwebhusayithi yethu",
   "owp_yes": "Yebo",
   "owp_you": "Kulinde wena",
   "pt_pkind_news": "Izindaba",
