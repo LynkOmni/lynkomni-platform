@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -6287,6 +6287,7 @@
   "gd_x_papers": "I suoi documenti",
   "gd_x_photo": "Una foto dell’oggetto",
   "gd_x_plate": "Targa",
+  "gd_x_press": "Premi un oggetto sulla mappa per mettere qui la sua posizione.",
   "gd_x_purchase": "Prova d’acquisto",
   "gd_x_read": "Ho letto questo",
   "gd_x_registration": "Libretto di circolazione",

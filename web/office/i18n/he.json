@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -6287,6 +6287,7 @@
   "gd_x_papers": "המסמכים שלו",
   "gd_x_photo": "תמונה שלו",
   "gd_x_plate": "מספר רישוי",
+  "gd_x_press": "יש ללחוץ על דבר במפה כדי להכניס לכאן את מקומו.",
   "gd_x_purchase": "הוכחת קנייה",
   "gd_x_read": "קראתי את זה",
   "gd_x_registration": "רישיון רכב",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -6287,6 +6287,7 @@
   "gd_x_papers": "De papieren ervan",
   "gd_x_photo": "Een foto ervan",
   "gd_x_plate": "Kenteken",
+  "gd_x_press": "Druk op een ding op de kaart om de plaats ervan hier in te vullen.",
   "gd_x_purchase": "Aankoopbewijs",
   "gd_x_read": "Ik heb dit gelezen",
   "gd_x_registration": "Kentekenbewijs",

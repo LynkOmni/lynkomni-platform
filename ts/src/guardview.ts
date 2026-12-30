@@ -47,7 +47,7 @@ export class GuardView {
   constructor(private c: GvCtx) { this.now = (gdvDay(c.today) ?? 0) + 10 * 3600; this.G = new LiveGuard(this.people, () => this.now); this.K = this.make(); this.F = this.search(); }
   /** Own areas and limits, police details, who to call and papers (ts/src/guardplus.ts). */
   Xp!: GuardPlusPages;
-  private make(): LiveGuardCare { this.Xp = new GuardPlusPages({ t: this.t, esc: gdvEsc, f: this.f, who: () => this.who, boss: () => this.boss(), drivers: () => [...new Set(this.K?.loans.map((l) => l.driver) ?? [])], kept: (u) => this.kept?.get(u) ?? [], field: (...a) => this.field(...a), select: (...a) => this.select(...a), btn: (...a) => this.btn(...a), table: (...a) => this.table(...a), section: (...a) => this.section(...a), top: (p) => this.top(p), when: (x) => this.when(x), said: (r, w) => this.said(r, w) }, this.G); return new LiveGuardCare(this.G, () => undefined, (u) => this.c.health?.(u) ?? null); }
+  private make(): LiveGuardCare { this.Xp = new GuardPlusPages({ t: this.t, esc: gdvEsc, f: this.f, who: () => this.who, boss: () => this.boss(), drivers: () => [...new Set(this.K?.loans.map((l) => l.driver) ?? [])], kept: (u) => this.kept?.get(u) ?? [], map: () => this.chart.html(), field: (...a) => this.field(...a), select: (...a) => this.select(...a), btn: (...a) => this.btn(...a), table: (...a) => this.table(...a), section: (...a) => this.section(...a), top: (p) => this.top(p), when: (x) => this.when(x), said: (r, w) => this.said(r, w) }, this.G); return new LiveGuardCare(this.G, () => undefined, (u) => this.c.health?.(u) ?? null); }
   /** The locked places are opened on this device alone; here the sample's own. A driver who has the thing on time is never searched for. */
   private search(): LiveFinder { return new LiveFinder(this.G, (tag) => this.seen[tag] ?? [], (u) => { const l = this.K.live(u); return !!l && l.until > this.now; }); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
@@ -103,7 +103,7 @@ export class GuardView {
     }
     if (!marks.length) return null; const way = one ? this.kept.get(one.unit) ?? [] : [];
     return { title: "gdm_title", rule: "gdm_rule", marks, ways: tkWays(way), replay: tkReplay(way), layers: [{ id: "own", name: this.t("of_page_gd_things") }, { id: "areas", name: this.t("vfm_areas") }],
-      zones: this.G.items.flatMap((i) => (i.zone && i.zone.shape !== "corridor" ? [{ zone: i.zone, layer: "areas" }] : [])).filter((z, n, all) => all.findIndex((y) => JSON.stringify(y.zone) === JSON.stringify(z.zone)) === n),
+      zones: this.G.items.flatMap((i) => (i.zone && i.zone.shape !== "corridor" ? [{ zone: i.zone, layer: "areas" }] : [])).concat(this.Xp.zones()).filter((z, n, all) => all.findIndex((y) => JSON.stringify(y.zone) === JSON.stringify(z.zone)) === n),
       card: (u) => { const i = this.G.item(u), x = tkLast(this.kept.get(u) ?? []), t = x?.t ?? i?.armed?.t; return i ? `<p><strong>${gdvEsc(u)}</strong> · ${gdvEsc(this.t(i.theft ? "gd_stolen" : this.K.live(u) ? "gd_lent" : i.armed || i.kind === "animal" ? "gd_watched" : "gd_resting"))}${t === undefined ? "" : `<br><span class="note">${gdvEsc(this.t("vf_heard", { n: Math.max(0, Math.floor((this.now - t) / 60)) }))}</span>`}</p>` : ""; } };
   }
 
@@ -264,7 +264,7 @@ export class GuardView {
     if (!a.startsWith("of:gd:")) return false;
     const p = a.split(":"), k = p[2] ?? "", v = p[3] ?? "", f = this.f, K = this.K, l = K.loan(this.open);
     const fm = this.findMap.act(a, this.who); if (fm) return true;
-    const on = this.chart.act(a, this.who); if (on) { if (on.note) this.note = on.note; if (this.chart.chosen) this.looks.push({ who: this.who, unit: this.chart.chosen, t: this.now }); return true; }
+    const on = this.chart.act(a, this.who); if (on) { this.Xp.here(this.chart.chosen); if (on.note) this.note = on.note; if (this.chart.chosen) this.looks.push({ who: this.who, unit: this.chart.chosen, t: this.now }); return true; }
     this.note = null;
     const day = (key: string): number | null => { const d = gdvDay((f[key] ?? "").trim()); return d === null ? null : d - (this.c.offset?.() ?? 0) * 60; };
     if (k === "sample") this.loadSample();

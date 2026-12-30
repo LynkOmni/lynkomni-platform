@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -6287,6 +6287,7 @@
   "gd_x_papers": "مدارک آن",
   "gd_x_photo": "عکسی از آن",
   "gd_x_plate": "شمارهٔ پلاک",
+  "gd_x_press": "روی وسیله‌ای در نقشه بزنید تا جای آن اینجا بیاید.",
   "gd_x_purchase": "مدرک خرید",
   "gd_x_read": "این را خواندم",
   "gd_x_registration": "کارت خودرو",

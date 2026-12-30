@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -6287,6 +6287,7 @@
   "gd_x_papers": "この物の書類",
   "gd_x_photo": "この物の写真",
   "gd_x_plate": "ナンバープレート",
+  "gd_x_press": "地図上の物を押すと、その場所がここに入ります。",
   "gd_x_purchase": "購入の証明",
   "gd_x_read": "読みました",
   "gd_x_registration": "車検証",

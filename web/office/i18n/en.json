@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -14977,6 +14977,7 @@
   "gd_x_why_tell": "Choose what you want to hear.",
   "gd_x_why_volts": "Type the volts with up to one decimal place, like 12.0.",
   "of_page_gd_areas": "Areas and Limits",
-  "of_page_gd_file": "Papers and Police Details"
+  "of_page_gd_file": "Papers and Police Details",
+  "gd_x_press": "Press a thing on the map to put its place here."
  }
 }

@@ -5,12 +5,14 @@ import { GUARDING } from "./guarding.generated.js";
 import type { GdRes, LiveGuard } from "./guardlive.js";
 import { LiveGuardPlus } from "./guardplus.js";
 import type { GxFor, GxNews, GxPaper, GxTell } from "./guardplus.js";
+import type { FmZone } from "./fleetmap.js";
 import type { LocKept } from "./location.js";
+import { tkAt, tkLast } from "./trackmap.js";
 import { uploadHtml } from "./placeholder.js";
 import { sha256, shaHex } from "./sha256.js";
 
 export interface GxHost {
-  t: (k: string, v?: Record<string, string | number>) => string; esc: (s: unknown) => string; f: Record<string, string>; who: () => string; boss: () => boolean; drivers: () => string[]; kept: (unit: string) => readonly LocKept[];
+  t: (k: string, v?: Record<string, string | number>) => string; esc: (s: unknown) => string; f: Record<string, string>; who: () => string; boss: () => boolean; drivers: () => string[]; kept: (unit: string) => readonly LocKept[]; /** The owner's own map of the things, already logged when somebody opens one. */ map: () => string;
   field: (id: string, key: string, label: string, eg: string) => string; select: (id: string, key: string, label: string, opts: readonly [string, string][]) => string; btn: (act: string, word: string, cls?: string) => string; table: (head: string[], rows: string[][], num?: number[]) => string;
   section: (title: string, body: string, rule?: string) => string; top: (page: string) => string; when: (s: number) => string; said: (r: GdRes, word?: string) => boolean;
 }
@@ -31,14 +33,17 @@ export class GuardPlusPages {
   private chooser(): string { return `<div class="acl-form">${this.h.select("gxU", "xu", "gd_thing", this.things())}</div>`; }
   private volts(mv: number): string { return (mv / 1000).toFixed(1); }
   private tell(n: GxNews): string { return this.t(GX_NEWS[n.what], n.what === "too_fast" ? { n: Math.round((n.value * 3600) / 1_000_000) } : n.what === "battery_low" ? { n: this.volts(n.value) } : { area: `\u2068${this.X.areas.find((a) => a.id === n.area)?.name ?? "–"}\u2069` }); }
+  /** The areas for the map, and a thing chosen on it: its place goes into the new area. */
+  zones(): { zone: FmZone; layer: string }[] { return this.X.areas.flatMap((a) => (a.zone.shape === "corridor" ? [] : [{ zone: a.zone, layer: "areas" }])); }
+  here(unit: string): void { const x = tkLast(this.h.kept(unit)), at = x ? tkAt(x) : null; if (at) this.h.f["xp"] = at.map((n) => (n / 1e6).toFixed(5)).join(", "); }
   areasPage(): string {
     const h = this.h, X = this.X, boss = h.boss(), who = h.who(), u = this.unit(); for (const i of this.G.items) X.watch(i.unit, h.kept(i.unit));
     const names = Object.entries(X.speeds).filter(([, s]) => s.drivers.includes(who) && !s.read.includes(who)).map(([unit, s]) => `<div role="note"><p><strong><bdi>${h.esc(unit)}</bdi>: ${h.esc(this.t("gd_x_kmh"))} ${Math.round((s.mms * 3600) / 1_000_000)}</strong></p><div class="acl-acts">${h.btn(`x:read:${this.G.items.findIndex((i) => i.unit === unit)}`, "gd_x_read", "primary")}</div></div>`).join("");
     const news = X.news.slice(-20).reverse(), list = h.section(this.t("gd_x_news"), news.length ? h.table(["gd_thing", "of_col_what", "of_col_date"], news.map((n) => [`<strong><bdi>${h.esc(n.unit)}</bdi></strong>`, h.esc(this.tell(n)), `<bdi class="sch-day">${h.esc(h.when(n.t))}</bdi>`])) : `<p class="note">${h.esc(this.t("sd_none"))}</p>`); if (!boss) return `${h.top("gd_areas")}${names || `<p class="note">${h.esc(this.t("sd_none"))}</p>`}`;
-    const areas = h.section(this.t("gd_x_areas"), `${X.areas.length ? h.table(["crl_f_name", "gd_thing", "gd_x_tell", "of_col_action"], X.areas.map((a) => [`<strong dir="auto">${h.esc(a.name)}</strong>`, a.units.map((x) => `<bdi>${h.esc(x)}</bdi>`).join(", "), h.esc(this.t(a.tell.length > 1 ? "gd_x_both" : a.tell[0] === "leaves" ? "gd_x_leaves" : "gd_x_arrives")), h.btn(`x:adrop:${a.id}`, "ex_remove", "link")])) : `<p class="note">${h.esc(this.t("sd_none"))}</p>`}<div class="acl-form">${h.field("gxN", "xn", "crl_f_name", this.t("gd_x_area_eg"))}${h.field("gxP", "xp", "dvm_place", "-1.28638, 36.81722")}${h.field("gxR", "xr", "dvm_radius", "200")}${h.select("gxW", "xw", "gd_x_which", [["", this.t("gd_x_all")], ...this.things(true)])}${h.select("gxT", "xt", "gd_x_tell", [["both", this.t("gd_x_both")], ["arrives", this.t("gd_x_arrives")], ["leaves", this.t("gd_x_leaves")]])}</div><div class="acl-acts">${h.btn("x:aadd", "acl_save", "primary")}</div>`);
+    const map = h.map(), areas = h.section(this.t("gd_x_areas"), `${X.areas.length ? h.table(["crl_f_name", "gd_thing", "gd_x_tell", "of_col_action"], X.areas.map((a) => [`<strong dir="auto">${h.esc(a.name)}</strong>`, a.units.map((x) => `<bdi>${h.esc(x)}</bdi>`).join(", "), h.esc(this.t(a.tell.length > 1 ? "gd_x_both" : a.tell[0] === "leaves" ? "gd_x_leaves" : "gd_x_arrives")), h.btn(`x:adrop:${a.id}`, "ex_remove", "link")])) : `<p class="note">${h.esc(this.t("sd_none"))}</p>`}<div class="acl-form">${h.field("gxN", "xn", "crl_f_name", this.t("gd_x_area_eg"))}${h.field("gxP", "xp", "dvm_place", "-1.28638, 36.81722")}${h.field("gxR", "xr", "dvm_radius", "200")}${h.select("gxW", "xw", "gd_x_which", [["", this.t("gd_x_all")], ...this.things(true)])}${h.select("gxT", "xt", "gd_x_tell", [["both", this.t("gd_x_both")], ["arrives", this.t("gd_x_arrives")], ["leaves", this.t("gd_x_leaves")]])}</div>${map ? `<p class="note">${h.esc(this.t("gd_x_press"))}</p>` : ""}<div class="acl-acts">${h.btn("x:aadd", "acl_save", "primary")}</div>`);
     const s = X.speeds[u], wait = s ? s.drivers.filter((d) => !s.read.includes(d)) : [], speed = `${s ? `<p><strong>${Math.round((s.mms * 3600) / 1_000_000)} km/h</strong> · ${h.esc(s.from === null ? this.t("gd_x_waits", { names: wait.join(", ") }) : this.t("gd_x_counts"))}</p>` : ""}<div class="acl-form">${h.field("gxS", "xs", "gd_x_kmh", "90")}${h.field("gxD", "xd", "gd_x_drivers", h.drivers()[0] ?? "Paul")}</div><div class="acl-acts">${h.btn("x:speed", "acl_save", "primary")}${s ? h.btn("x:nospeed", "ex_remove") : ""}</div>`;
     const b = X.volts.filter((x) => x.unit === u).at(-1), battery = `${b ? `<p>${h.esc(this.t("gd_x_last"))}: <strong>${h.esc(this.t("gd_x_volt_n", { n: this.volts(b.mv) }))}</strong> <bdi class="sch-day">${h.esc(h.when(b.t))}</bdi></p>` : ""}<div class="acl-form">${h.field("gxV", "xv", "gd_x_volts", X.low[u] ? this.volts(X.low[u]!) : "12.0")}</div><div class="acl-acts">${h.btn("x:volts", "acl_save", "primary")}</div>`;
-    return `${h.top("gd_areas")}${list}${areas}${this.things().length ? `${this.chooser()}${h.section(this.t("gd_x_speed"), speed)}${h.section(this.t("gd_x_battery"), battery)}` : ""}`;
+    return `${h.top("gd_areas")}${list}${map}${areas}${this.things().length ? `${this.chooser()}${h.section(this.t("gd_x_speed"), speed)}${h.section(this.t("gd_x_battery"), battery)}` : ""}`;
   }
   filePage(): string {
     const h = this.h, X = this.X, u = this.unit(), top = h.top("gd_file"); if (!h.boss() || !u) return `${top}<p class="note">${h.esc(this.t("sd_none"))}</p>`; const m = X.marksFor(h.who(), u), files = X.files.filter((f) => f.unit === u), call = X.callers[u] ?? [];

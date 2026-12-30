@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -6287,6 +6287,7 @@
   "gd_x_papers": "Dokumenty tej rzeczy",
   "gd_x_photo": "Zdjęcie tej rzeczy",
   "gd_x_plate": "Numer rejestracyjny",
+  "gd_x_press": "Naciśnij rzecz na mapie, aby wstawić tu jej miejsce.",
   "gd_x_purchase": "Dowód zakupu",
   "gd_x_read": "Przeczytałem to",
   "gd_x_registration": "Dowód rejestracyjny",

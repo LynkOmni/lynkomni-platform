@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -6287,6 +6287,7 @@
   "gd_x_papers": "Dokumennya",
   "gd_x_photo": "Gambarnya",
   "gd_x_plate": "Nombor plat",
+  "gd_x_press": "Tekan benda pada peta untuk meletakkan tempatnya di sini.",
   "gd_x_purchase": "Bukti pembelian",
   "gd_x_read": "Saya sudah membaca ini",
   "gd_x_registration": "Geran kenderaan",

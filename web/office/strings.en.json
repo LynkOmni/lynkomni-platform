@@ -9230,6 +9230,7 @@
  "of_page_gd_file": "Papers and Police Details",
  "gd_rule_areas": "News names the thing, never judges a driver. It counts only from the moment you set it.",
  "gd_rule_file": "Plate, colour and chassis number show on a recovery link only while the thing is marked as stolen.",
+ "gd_x_press": "Press a thing on the map to put its place here.",
  "gd_x_areas": "Your areas",
  "gd_x_area_eg": "Home",
  "gd_x_tell": "Tell me when it",

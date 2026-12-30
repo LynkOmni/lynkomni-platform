@@ -4125,6 +4125,13 @@
      "lynkomni": "Groups below five are never shown",
      "built": true,
      "where": "ts/src/traceplus.ts (ts/test/traceplus.test.ts) and ts/src/traceplusview.ts"
+    },
+    {
+     "id": "receiver_news",
+     "leader": "The receiver chooses the messages",
+     "lynkomni": "Every step, only delays and problems, only the delivery itself, or none, without an account",
+     "built": true,
+     "where": "web/emulators/track-page/app.ts"
     }
    ],
    "tasks_target": 20,
@@ -4244,6 +4251,48 @@
      "lynkomni": "Vehicles, tools, containers, cargo, boats, farm machines, and animals that share an area and are told on when one leaves it",
      "built": true,
      "where": "ts/src/guardcare.ts protectThing and ts/src/guardview.ts (ts/test/guardcare.test.ts, ts/test/officeview.test.ts)"
+    },
+    {
+     "id": "own_areas",
+     "leader": "Named areas, told on arriving and leaving",
+     "lynkomni": "Several areas with their own names, seen on the map, for one thing or all; news only names the thing",
+     "built": true,
+     "where": "ts/src/guardplus.ts (ts/test/guardplus.test.ts) and ts/src/guardplusview.ts"
+    },
+    {
+     "id": "own_speed",
+     "leader": "A speed the owner sets",
+     "lynkomni": "It counts only when everybody who drives it has read it",
+     "built": true,
+     "where": "ts/src/guardplus.ts (ts/test/guardplus.test.ts) and ts/src/guardplusview.ts"
+    },
+    {
+     "id": "car_battery",
+     "leader": "Low vehicle battery",
+     "lynkomni": "Told at the volts the owner sets, once each time it drops",
+     "built": true,
+     "where": "ts/src/guardplus.ts (ts/test/guardplus.test.ts) and ts/src/guardplusview.ts"
+    },
+    {
+     "id": "police_marks",
+     "leader": "Plate, colour and chassis number for the police",
+     "lynkomni": "On the recovery link only while the thing is marked as stolen",
+     "built": true,
+     "where": "ts/src/guardplus.ts (ts/test/guardplus.test.ts) and ts/src/guardplusview.ts"
+    },
+    {
+     "id": "callers",
+     "leader": "Who is called first",
+     "lynkomni": "Names from the owner's own address book, in order, never phone numbers typed here",
+     "built": true,
+     "where": "ts/src/guardplus.ts (ts/test/guardplus.test.ts) and ts/src/guardplusview.ts"
+    },
+    {
+     "id": "vehicle_papers",
+     "leader": "Papers of the vehicle kept together",
+     "lynkomni": "A pack for the insurer and one for a buyer, each saying what is still missing",
+     "built": true,
+     "where": "ts/src/guardplus.ts (ts/test/guardplus.test.ts) and ts/src/guardplusview.ts"
     }
    ],
    "tasks_target": 20,

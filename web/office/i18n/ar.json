@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "أُضيف {n} من الحسابات.",
   "acl_accounts_how": "أضف ما تحتاجه من حسابات: اكتب كل حساب في صف، أو أضف صفوفًا، أو الصقها من جدول بيانات.",
@@ -6287,6 +6287,7 @@
   "gd_x_papers": "مستنداته",
   "gd_x_photo": "صورة له",
   "gd_x_plate": "رقم اللوحة",
+  "gd_x_press": "اضغط على شيء في الخريطة لوضع مكانه هنا.",
   "gd_x_purchase": "إثبات الشراء",
   "gd_x_read": "قرأت هذا",
   "gd_x_registration": "رخصة المركبة",

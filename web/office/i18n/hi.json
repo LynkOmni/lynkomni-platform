@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "{n} खाते जोड़े गए।",
   "acl_accounts_how": "जितने खाते चाहिए जोड़ें: हर एक को एक पंक्ति में लिखें, पंक्तियाँ जोड़ें, या स्प्रेडशीट से चिपकाएँ।",
@@ -6287,6 +6287,7 @@
   "gd_x_papers": "इसके कागज़",
   "gd_x_photo": "इसकी तस्वीर",
   "gd_x_plate": "नंबर प्लेट",
+  "gd_x_press": "नक्शे पर किसी चीज़ को दबाएँ ताकि उसकी जगह यहाँ आ जाए।",
   "gd_x_purchase": "खरीद का सबूत",
   "gd_x_read": "मैंने यह पढ़ लिया",
   "gd_x_registration": "पंजीकरण",

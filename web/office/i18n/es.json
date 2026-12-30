@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añada todas las cuentas que necesite: escriba una por fila, añada filas o péguelas desde una hoja de cálculo.",
@@ -6287,6 +6287,7 @@
   "gd_x_papers": "Sus documentos",
   "gd_x_photo": "Una foto del objeto",
   "gd_x_plate": "Matrícula",
+  "gd_x_press": "Pulse un objeto en el mapa para poner aquí su lugar.",
   "gd_x_purchase": "Prueba de compra",
   "gd_x_read": "He leído esto",
   "gd_x_registration": "Permiso de circulación",

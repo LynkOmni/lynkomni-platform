@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "fdaa52936e5e647c9af6ea4f5659be70d264082f3207daa8cb4fb72e5edb073f",
+ "source_sha256": "6a82a886e11074e52af72c5c3d3e53f598117586b5ad6c4c50289b7af93e09dd",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -6287,6 +6287,7 @@
   "gd_x_papers": "它的文件",
   "gd_x_photo": "它的照片",
   "gd_x_plate": "車牌號碼",
+  "gd_x_press": "按地圖上的物品,即可將其位置填入此處。",
   "gd_x_purchase": "購買憑證",
   "gd_x_read": "我已閱讀",
   "gd_x_registration": "行車執照",
