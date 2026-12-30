@@ -2,6 +2,29 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.500.0 (2026-12-30)
+LynkRian: sharing and pictures (LynkRian session).
+- A project is shared with the team by one tick, and a chat as a copy for 30 days, read only by colleagues in the same role or one that sees more.
+- Questions about any picture or a film: made ready on the device, the place it was taken is removed, nothing is kept; a person is never named and a figure from a picture is never shown as checked.
+- Making a picture, always marked as made by AI. Off until its trial has passed; the screens show samples.
+
+## v0.499.0 (2026-12-30)
+LynkHub: a practice copy before joining an app (lane M1).
+- An app is tried on a practice copy of the business for 14 days: nobody is written to and no money moves. The business sees what the app asked for and did.
+- An app with terms of its own is joined only after a yes to them.
+
+## v0.498.0 (2026-12-30)
+The website, every option of its leader (lane M1).
+- A search over every product, page, answer and post, in the reader's language and forgiving a slip of the finger. What is typed is never sent or kept.
+- Four free tools that work on the visitor's own device: Barcode Maker, Picture Resizer, Logo Maker and Shop Policy Maker. Pricing ends with the questions people ask.
+- 492 KB on the first visit. The leaders' names no longer travel in the pages' code.
+- Mended: the search, one idea and a letter's own link had no page of their own on the published website; the host now opens the app for them, marked never to be indexed.
+
+## v0.497.0 (2026-12-30)
+LynkFeedback, every option of its leader (lane M1).
+- Each idea has its own page with its words, dated history and comments; a picture may be added with squares to cover; the plan stands in three columns.
+- For staff: comments to check, who looks after an idea, Worth doing first, votes and ideas from support cases.
+
 ## v0.496.0 (2026-12-30)
 LynkEmail has its own logo (brand release 1.18.0).
 - The logo shows in LynkEmail, its menus and its page; nothing else was drawn anew.

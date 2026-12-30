@@ -7172,10 +7172,56 @@
    ],
    "up": "/tools",
    "siblings": [
+    "/tools/barcode-maker",
+    "/tools/picture-resizer",
     "/tools/chat-button",
     "/tools/buy-button",
     "/tools/loan-calculator",
     "/tools/margin-calculator",
+    "/tools/logo-maker",
+    "/tools/shop-policy-maker",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/barcode-maker",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/barcode-maker"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/camera-planner",
+    "/tools/picture-resizer",
+    "/tools/chat-button",
+    "/tools/buy-button",
+    "/tools/loan-calculator",
+    "/tools/margin-calculator",
+    "/tools/logo-maker",
+    "/tools/shop-policy-maker",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/picture-resizer",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/picture-resizer"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/camera-planner",
+    "/tools/barcode-maker",
+    "/tools/chat-button",
+    "/tools/buy-button",
+    "/tools/loan-calculator",
+    "/tools/margin-calculator",
+    "/tools/logo-maker",
+    "/tools/shop-policy-maker",
     "/tools/qr-code-maker"
    ]
   },
@@ -7190,9 +7236,13 @@
    "up": "/tools",
    "siblings": [
     "/tools/camera-planner",
+    "/tools/barcode-maker",
+    "/tools/picture-resizer",
     "/tools/buy-button",
     "/tools/loan-calculator",
     "/tools/margin-calculator",
+    "/tools/logo-maker",
+    "/tools/shop-policy-maker",
     "/tools/qr-code-maker"
    ]
   },
@@ -7207,9 +7257,13 @@
    "up": "/tools",
    "siblings": [
     "/tools/camera-planner",
+    "/tools/barcode-maker",
+    "/tools/picture-resizer",
     "/tools/chat-button",
     "/tools/loan-calculator",
     "/tools/margin-calculator",
+    "/tools/logo-maker",
+    "/tools/shop-policy-maker",
     "/tools/qr-code-maker"
    ]
   },
@@ -7224,9 +7278,13 @@
    "up": "/tools",
    "siblings": [
     "/tools/camera-planner",
+    "/tools/barcode-maker",
+    "/tools/picture-resizer",
     "/tools/chat-button",
     "/tools/buy-button",
     "/tools/margin-calculator",
+    "/tools/logo-maker",
+    "/tools/shop-policy-maker",
     "/tools/qr-code-maker"
    ]
   },
@@ -7241,9 +7299,55 @@
    "up": "/tools",
    "siblings": [
     "/tools/camera-planner",
+    "/tools/barcode-maker",
+    "/tools/picture-resizer",
     "/tools/chat-button",
     "/tools/buy-button",
     "/tools/loan-calculator",
+    "/tools/logo-maker",
+    "/tools/shop-policy-maker",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/logo-maker",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/logo-maker"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/camera-planner",
+    "/tools/barcode-maker",
+    "/tools/picture-resizer",
+    "/tools/chat-button",
+    "/tools/buy-button",
+    "/tools/loan-calculator",
+    "/tools/margin-calculator",
+    "/tools/shop-policy-maker",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/shop-policy-maker",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/shop-policy-maker"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/camera-planner",
+    "/tools/barcode-maker",
+    "/tools/picture-resizer",
+    "/tools/chat-button",
+    "/tools/buy-button",
+    "/tools/loan-calculator",
+    "/tools/margin-calculator",
+    "/tools/logo-maker",
     "/tools/qr-code-maker"
    ]
   },
@@ -7258,10 +7362,14 @@
    "up": "/tools",
    "siblings": [
     "/tools/camera-planner",
+    "/tools/barcode-maker",
+    "/tools/picture-resizer",
     "/tools/chat-button",
     "/tools/buy-button",
     "/tools/loan-calculator",
-    "/tools/margin-calculator"
+    "/tools/margin-calculator",
+    "/tools/logo-maker",
+    "/tools/shop-policy-maker"
    ]
   },
   {

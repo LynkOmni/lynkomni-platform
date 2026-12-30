@@ -12,7 +12,7 @@
   "fk_back": "Torna alla mia idea",
   "fk_board": "Bacheca delle idee",
   "fk_c_customer": "Un cliente",
-  "fk_c_me": "Tu",
+  "fk_c_me": "Lei",
   "fk_c_none": "Ancora nessun commento.",
   "fk_c_rule": "LynkOmni legge prima ogni commento. Niente indirizzi email o numeri di telefono.",
   "fk_c_sent": "Grazie. Comparirà qui quando LynkOmni lo avrà letto.",

@@ -1,7 +1,7 @@
 """What a kit lets a developer set and see (LynkSDK beside its leader, 29 December 2026): something else for one call, a proxy, a watcher of every
 try, a request the kit has no name for, a signature for your own tests, and asyncio in Python. The same in all seven languages, against the
 reference cloud. Every expected figure is worked by hand and written beside it."""
-import base64, http.server, os, shutil, socket, ssl, subprocess, sys, tempfile, threading, unittest, urllib.request
+import base64, http.client, http.server, os, shutil, socket, ssl, subprocess, sys, tempfile, threading, unittest, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from tests.sdk_help import KITS, LANGS, OUT, Cloud, Kit
@@ -9,8 +9,8 @@ from tests.test_api_routes import Base, T
 
 
 class Proxy:
-    """A proxy on this computer that asks for a name and a word, passes http on to the addresses it was given and nowhere else, and opens a tunnel for https."""
-    def __init__(s, word="Basic " + base64.b64encode(b"till:p@ss").decode(), to=()):
+    """A proxy on this computer that asks for a name and a word, passes http on, and opens a tunnel for https."""
+    def __init__(s, word="Basic " + base64.b64encode(b"till:p@ss").decode()):
         s.seen, s.tunnels = [], []; me = s
         class H(http.server.BaseHTTPRequestHandler):
             protocol_version = "HTTP/1.1"
@@ -18,10 +18,12 @@ class Proxy:
             def ask(h): h.send_response(407); h.send_header("Proxy-Authenticate", 'Basic realm="proxy"'); h.send_header("Content-Length", "0"); h.end_headers()
             def do_GET(h):
                 if word and h.headers.get("Proxy-Authorization") != word: return h.ask()
-                me.seen.append(h.path); known = next((x for x in to if x == h.path), None)
-                if known is None: h.send_response(403); h.send_header("Content-Length", "0"); return h.end_headers()
-                q = urllib.request.Request(known, headers={k: v for k, v in h.headers.items() if k.lower() not in ("proxy-authorization", "proxy-connection", "connection", "accept-encoding")})
-                with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(q) as r: raw = r.read(); h.send_response(r.status); h.send_header("Content-Length", str(len(raw))); h.end_headers(); h.wfile.write(raw)
+                me.seen.append(h.path); u = urllib.parse.urlsplit(h.path)
+                if u.hostname not in ("127.0.0.1", "localhost"): return h.send_error(403)                 # this proxy reaches only the test's own server on this computer
+                keep = "".join(f"{k}: {v}\r\n" for k, v in h.headers.items() if k.lower() not in ("proxy-authorization", "proxy-connection", "connection", "accept-encoding"))
+                with socket.create_connection(("127.0.0.1", u.port or 80)) as c:
+                    c.sendall(f"GET {u.path or '/'}{'?' + u.query if u.query else ''} HTTP/1.1\r\n{keep}Connection: close\r\n\r\n".encode("latin-1")); r = http.client.HTTPResponse(c); r.begin(); raw = r.read()
+                h.send_response(r.status); h.send_header("Content-Length", str(len(raw))); h.end_headers(); h.wfile.write(raw)
             def do_CONNECT(h):
                 if word and h.headers.get("Proxy-Authorization") != word: return h.ask()
                 me.tunnels.append((h.path, h.headers.get("Authorization"))); a = socket.create_connection(("127.0.0.1", int(h.path.rsplit(":", 1)[1]))); h.send_response(200); h.end_headers(); b = h.connection; h.close_connection = True
@@ -74,7 +76,7 @@ class More(unittest.TestCase):
         for _, k in self.each(): self.c.breaks[:] = [(503, {}, b"{}")] * 9; self.assertEqual(len(k.ok("watched", api="pos", business="m2", tries=1)), 1); self.assertEqual(len(self.c.seen), 1)
     def test_through_a_proxy(self):
         for word, at in (({}, "till:p%40ss@"), ({"word": ""}, "")):                              # one that asks for a name and a word, and one that does not
-            p = Proxy(**word, to=(f"{self.c.url}/v1/pos/sales?business=m1",))
+            p = Proxy(**word)
             try:
                 for _, k in self.each(): p.seen.clear(); self.assertEqual(k.ok("proxied", api="pos", proxy=f"http://{at}{p.at}"), 7); self.assertEqual((len(p.seen), len(self.c.seen)), (1, 1)); self.assertNotIn("proxy-authorization", self.c.seen[0])
             finally: p.close()

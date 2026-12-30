@@ -17,3 +17,5 @@
 .lkb .lkb-k { min-width: 0 !important; min-inline-size: 0 !important; }
 .lkb-many .lkb-k { padding: 0; font-size: 15px; }
 .lkb-most .lkb-k { font-size: 13px; }
+.lkb .lkb-broad { font-size: 14px; padding: 0; }
+.lkb-most .lkb-broad { font-size: 11px; }
