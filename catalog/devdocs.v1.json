@@ -52,7 +52,10 @@
     {"kind": "line", "id": "dc_key_2"},
     {"kind": "line", "id": "dc_c_once"},
     {"kind": "line", "id": "dc_c_roll_rule"},
-    {"kind": "line", "id": "dc_c_networks_rule"}
+    {"kind": "line", "id": "dc_c_networks_rule"},
+    {"kind": "line", "id": "dc_c_pass_rule"},
+    {"kind": "json", "id": "pass"},
+    {"kind": "line", "id": "dc_c_did_rule"}
    ],
    "see": [
     "permissions",
@@ -117,9 +120,16 @@
     {"kind": "table", "id": "kits"},
     {"kind": "line", "id": "dc_kit_4"},
     {"kind": "code", "id": "kit"},
+    {"kind": "line", "id": "dc_kit_5"},
+    {"kind": "code", "id": "sample"},
+    {"kind": "line", "id": "dc_kit_6"},
+    {"kind": "line", "id": "dc_kit_8"},
+    {"kind": "code", "id": "editor"},
     {"kind": "line", "id": "dc_kit_2"},
     {"kind": "line", "id": "dc_kit_3"},
-    {"kind": "code", "id": "box"}
+    {"kind": "code", "id": "box"},
+    {"kind": "line", "id": "dc_kit_7"},
+    {"kind": "code", "id": "set"}
    ],
    "see": [
     "keys",
@@ -153,7 +163,9 @@
     {"kind": "line", "id": "dc_not_2"},
     {"kind": "line", "id": "dc_c_hook_stopped"},
     {"kind": "line", "id": "dc_not_3"},
-    {"kind": "line", "id": "dc_c_url_cloud"}
+    {"kind": "line", "id": "dc_c_url_cloud"},
+    {"kind": "line", "id": "dc_c_log_rule"},
+    {"kind": "json", "id": "log"}
    ],
    "see": [
     "events",
@@ -164,6 +176,7 @@
    "id": "limits",
    "lines": [
     {"kind": "line", "id": "dc_lim_1"},
+    {"kind": "line", "id": "dc_lim_2"},
     {"kind": "line", "id": "dc_c_rule_dev_usage"},
     {"kind": "line", "id": "dc_c_no_cap"}
    ],

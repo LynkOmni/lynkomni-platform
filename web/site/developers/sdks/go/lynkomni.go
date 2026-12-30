@@ -29,7 +29,7 @@ import (
 // <register>
 // Written by tools/sdk_kits.py from LynkOmni's registers: do not edit by hand.
 const APIVersion = "2026-12-23"
-const KitVersion = "1.0.0"
+const KitVersion = "1.1.0"
 const tries = 4
 const firstWaitMS = 500
 const longestWaitMS = 8000
@@ -1936,6 +1936,19 @@ type Options struct {
 	Key, Base, Business, Version string
 	Tries                        int
 	Timeout, FirstWait           time.Duration
+	Proxy                        string       // the address of a proxy, such as http://proxy.example.com:3128
+	Watch                        func(Tried)  // told of every try; it never sees the key
+	App                          string       // the name and version of your app, such as MyShop/1.2: LynkOmni sees it beside your requests
+	HTTP                         *http.Client // your own client, for your own certificates or tests; it never follows a redirect
+}
+
+// Tried is one try of a request: status 0 means there was no connection.
+type Tried struct {
+	Method, Path string
+	Status       int
+	Took         time.Duration
+	Try          int
+	RequestID    string
 }
 type kept struct {
 	mark string
@@ -1982,8 +1995,27 @@ func New(o Options) (*Client, error) {
 	c := &Client{key: key, opt: o, kept: map[string]kept{}, http: &http.Client{Timeout: o.Timeout, CheckRedirect: func(*http.Request, []*http.Request) error {
 		return errors.New("a key is never carried to another address")
 	}}}
+	if o.HTTP != nil {
+		c.http.Transport = o.HTTP.Transport
+	} else if o.Proxy != "" {
+		p, err := url.Parse(o.Proxy)
+		if err != nil {
+			return nil, err
+		}
+		t := http.DefaultTransport.(*http.Transport).Clone()
+		t.Proxy = http.ProxyURL(p)
+		c.http.Transport = t
+	}
 	c.Apis = apis(c)
 	return c, nil
+}
+
+// With gives the same kit with something else for one call or one business: kit.With(func(o *lynkomni.Options) { o.Timeout = 5 * time.Second }). The first one stays as it was.
+func (c *Client) With(other func(*Options)) (*Client, error) {
+	o := c.opt
+	o.Key = c.key
+	other(&o)
+	return New(o)
 }
 
 // String never shows the key.
@@ -2026,7 +2058,7 @@ func (c *Client) Request(ctx context.Context, method, path string, q url.Values,
 		}
 	}
 	for n := 1; ; n++ {
-		out, told, problem, err := c.once(ctx, method, at, body, repeatKey, old, has)
+		out, told, problem, err := c.once(ctx, method, path, at, body, repeatKey, old, has, n)
 		if err != nil {
 			return nil, err
 		}
@@ -2051,7 +2083,14 @@ func (c *Client) Request(ctx context.Context, method, path string, q url.Values,
 }
 func newKey() string { return crand.Text() }
 
-func (c *Client) once(ctx context.Context, method, at string, body []byte, repeatKey string, old kept, has bool) (Rec, string, *Error, error) {
+func (c *Client) once(ctx context.Context, method, path, at string, body []byte, repeatKey string, old kept, has bool, n int) (Rec, string, *Error, error) {
+	began, status, id := time.Now(), 0, ""
+	if c.opt.Watch != nil {
+		defer func() {
+			defer func() { _ = recover() }() // a watcher never breaks a request
+			c.opt.Watch(Tried{method, path, status, time.Since(began), n, id})
+		}()
+	}
 	req, err := http.NewRequestWithContext(ctx, method, at, bytes.NewReader(body))
 	if err != nil {
 		return nil, "", nil, err
@@ -2059,7 +2098,16 @@ func (c *Client) once(ctx context.Context, method, at string, body []byte, repea
 	h := req.Header
 	h.Set("Authorization", "Bearer "+c.key)
 	h.Set("LynkOmni-Version", c.opt.Version)
-	h.Set("User-Agent", "lynkomni-go/"+KitVersion)
+	agent := "lynkomni-go/" + KitVersion
+	if c.opt.App != "" {
+		agent += " " + strings.Map(func(r rune) rune {
+			if r < ' ' || r > '~' {
+				return -1
+			}
+			return r
+		}, c.opt.App)
+	}
+	h.Set("User-Agent", agent)
 	if body != nil {
 		h.Set("Content-Type", "application/json")
 	}
@@ -2081,6 +2129,7 @@ func (c *Client) once(ctx context.Context, method, at string, body []byte, repea
 	if err != nil {
 		return nil, "", own("no_connection"), nil
 	}
+	status, id = res.StatusCode, res.Header.Get("Request-Id")
 	if res.StatusCode == 304 && has {
 		text, res.StatusCode = old.text, 200
 	}
@@ -2266,6 +2315,15 @@ func Trusted(secret, header string, body []byte, now time.Time) bool {
 		}
 	}
 	return false
+}
+
+// Sign makes a signature as LynkOmni does, for your own tests: send your server a notice with this header.
+func Sign(secret string, body []byte, now time.Time) string {
+	t := strconv.FormatInt(now.Unix(), 10)
+	mac := hmac.New(sha256.New, []byte(secret))
+	mac.Write([]byte(t + "."))
+	mac.Write(body)
+	return "t=" + t + ",v1=" + hex.EncodeToString(mac.Sum(nil))
 }
 
 // Notice gives the notice itself, once its signature is right.

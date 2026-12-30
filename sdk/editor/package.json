@@ -1,0 +1,32 @@
+{
+  "name": "lynkomni",
+  "publisher": "lynkomni",
+  "displayName": "LynkOmni",
+  "description": "Practice shops, your requests, notices and the documentation of LynkOmni's APIs, inside your code editor. Works without internet.",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other", "Snippets"],
+  "homepage": "https://lynkomni.com/developers/docs",
+  "icon": "icon.png",
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:csharp", "onLanguage:go", "onLanguage:java", "onLanguage:javascript", "onLanguage:typescript", "onLanguage:php", "onLanguage:python", "onLanguage:ruby", "onLanguage:json"],
+  "capabilities": { "untrustedWorkspaces": { "supported": false, "description": "It starts the command line tool, so the folder has to be trusted." } },
+  "contributes": {
+    "commands": [
+      { "command": "lynkomni.sample", "category": "LynkOmni", "title": "Make a small project that already works" },
+      { "command": "lynkomni.practice", "category": "LynkOmni", "title": "Start the practice shop" },
+      { "command": "lynkomni.happen", "category": "LynkOmni", "title": "Make something happen in the practice shop" },
+      { "command": "lynkomni.docs", "category": "LynkOmni", "title": "Search the documentation" },
+      { "command": "lynkomni.refresh", "category": "LynkOmni", "title": "Read the lists again", "icon": "$(refresh)" },
+      { "command": "lynkomni.resend", "category": "LynkOmni", "title": "Send the failed notices again", "icon": "$(debug-restart)" }
+    ],
+    "configuration": { "title": "LynkOmni", "properties": { "lynkomni.tool": { "type": "string", "default": "lynkdev", "scope": "machine", "description": "Where the command line tool lynkdev is on this computer." } } },
+    "views": { "explorer": [{ "id": "lynkomni.requests", "name": "LynkOmni requests" }, { "id": "lynkomni.notices", "name": "LynkOmni notices" }] },
+    "menus": { "view/title": [{ "command": "lynkomni.refresh", "when": "view == lynkomni.requests || view == lynkomni.notices", "group": "navigation" }, { "command": "lynkomni.resend", "when": "view == lynkomni.notices", "group": "navigation" }] },
+    "snippets": [
+      { "language": "csharp", "path": "./snippets/csharp.json" }, { "language": "go", "path": "./snippets/go.json" }, { "language": "java", "path": "./snippets/java.json" }, { "language": "javascript", "path": "./snippets/javascript.json" },
+      { "language": "typescript", "path": "./snippets/javascript.json" }, { "language": "php", "path": "./snippets/php.json" }, { "language": "python", "path": "./snippets/python.json" }, { "language": "ruby", "path": "./snippets/ruby.json" }
+    ]
+  }
+}

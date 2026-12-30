@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { join } from "node:path";
-import { DOC_ASKS, DOC_CAUSES, DOC_LANGS, DocReaders, docBeside, docCause, docNew, docNewBlocks, docTerminal, docAll, docAnswer, docCheck, docCode, docKit, docSignin, docFind, docIds, docIndex, docOpenApi, docPage, docPath, docAt, docRequests, docText } from "../src/docslive.js";
+import { DOC_ASKS, DOC_CAUSES, DOC_LANGS, DocReaders, docBeside, docCause, docNew, docNewBlocks, docTerminal, docAll, docAnswer, docCheck, docCode, docKit, docSet, docSample, docSignin, docFind, docIds, docIndex, docOpenApi, docPage, docPath, docAt, docRequests, docText } from "../src/docslive.js";
 import { DIR, EN, ROOT, RUN, have, practice, run, runKit, t, words } from "./docs_help.js";
 import { devSign, devVerify } from "../src/devrules.js";
 
@@ -15,7 +15,7 @@ test("every sample runs in every language against the practice server and does w
 });
 test("the kit's samples run in every language: every product, a new one, and the outbox", async () => {
   const P = await practice(); let ran = 0;
-  for (const lang of DOC_LANGS) { if (!have(RUN[lang]!.needs) || (lang === "curl" && !have("node"))) continue; ran++; assert.match(await runKit(lang, docKit(lang, "kit", P.url), { LYNKOMNI_KEY: P.key }), /Sample coffee 250 g 4500[^]*sample-\d+/, lang); assert.equal((await runKit(lang, docKit(lang, "box", P.url), { LYNKOMNI_KEY: P.key })).trim(), "1 0 0", lang); assert.doesNotMatch(docKit(lang, "kit") + docKit(lang, "box"), /127\.0|lk_/); }
+  for (const lang of DOC_LANGS) { if (!have(RUN[lang]!.needs) || (lang === "curl" && !have("node"))) continue; ran++; assert.match(await runKit(lang, docKit(lang, "kit", P.url), { LYNKOMNI_KEY: P.key }), /Sample coffee 250 g 4500[^]*sample-\d+/, lang); assert.equal((await runKit(lang, docKit(lang, "box", P.url), { LYNKOMNI_KEY: P.key })).trim(), "1 0 0", lang); assert.match(await runKit(lang, docSet(lang, P.url), { LYNKOMNI_KEY: P.key, MY_PROXY: "" }), /GET \/v1\/pos\/catalog 200 \d+ ms\r?\n\d+/, lang); assert.match(docSample(lang), /^lynkdev sample invoice [a-z]+\ncd lynk-invoice-[a-z]+\n[^]*lynkdev run /); assert.doesNotMatch(docKit(lang, "kit") + docKit(lang, "box") + docSet(lang) + docSample(lang), /127\.0|lk_/); }
   assert.ok(ran >= 3); assert.equal(P.seen.filter((x) => x.method === "POST").length, ran * 2); P.close();
 });
 test("the sign-in sample swaps its code in every language, with every value in its place", async () => {

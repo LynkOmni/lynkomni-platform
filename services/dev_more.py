@@ -61,17 +61,21 @@ class DevMore:
     def http_own(s, key, body, address, t):
         """POST /v1/app/events with the app's own key: gives the status and the answer. Nothing is counted against the day's requests."""
         try:
-            r = s.db.execute("select key_id,app,env,networks,ends,stopped from dv_keys where digest=?", (lookup_digest(key),)).fetchone() if key and D.KEY_FORM.match(key) else None
-            if not r or s.d.agents.is_agent(r[0]): raise D.ApiError("bad_key" if key else "no_key")
-            a = s.d._app(r[1])
-            if r[5]: raise D.ApiError("key_stopped")
-            if r[4] <= t: raise D.ApiError("key_ended")
-            if not D.network_ok(s.d.desk.places(r[0], json.loads(r[3])), address): raise D.ApiError("wrong_network")
-            if a["state"] != "on": raise D.ApiError("app_stopped")
-            s.d._speed(a, r[0], r[2], t); b = body if isinstance(body, dict) else {}
+            i, env = s.key_of(key, address, t); app = s.db.execute("select app from dv_keys where key_id=?", (i,)).fetchone()[0]; b = body if isinstance(body, dict) else {}
             if set(b) - {"name", "about"}: raise D.ApiError("wrong_fields")
-            return 200, {"id": s.write(a["app"], r[2], r[0], b.get("name"), b.get("about", ""), t)}
+            return 200, {"id": s.write(app, env, i, b.get("name"), b.get("about", ""), t)}
         except D.ApiError as e: return e.status, e.body("req_" + secrets.token_hex(12))
+    def key_of(s, key, address, t):
+        """The app's own key on a request that names no permission: its id and whether it is live, or the reason it is refused."""
+        r = s.db.execute("select key_id,app,env,networks,ends,stopped from dv_keys where digest=?", (lookup_digest(key),)).fetchone() if key and D.KEY_FORM.match(key) else None
+        if not r or s.d.agents.is_agent(r[0]): raise D.ApiError("bad_key" if key else "no_key")
+        a = s.d._app(r[1])
+        if r[5]: raise D.ApiError("key_stopped")
+        if r[4] <= t: raise D.ApiError("key_ended")
+        if s.d.safe.is_blocked(a["app"], address): raise D.ApiError("address_blocked")
+        if not D.network_ok(s.d.desk.places(r[0], json.loads(r[3])), address): raise D.ApiError("wrong_network")
+        if a["state"] != "on": raise D.ApiError("app_stopped")
+        s.d._speed(a, r[0], r[2], t); return r[0], r[2]
     def write(s, app, env, key_id, name, about, t):
         O = M["own"]
         if not isinstance(name, str) or not re.fullmatch(O["name"].strip("^$"), name) or not isinstance(about, str) or about and not re.fullmatch(O["about"].strip("^$"), about): raise D.ApiError("wrong_fields")
@@ -123,7 +127,7 @@ class DevMore:
         s.d._need(app, by, "team"); t = s.d.now(now)
         if not NAME.fullmatch(to or ""): raise ValueError("this is not a username")
         if to == by: raise ValueError("this person already owns the app")
-        s.d._fresh(by, token, t); s.db.execute("insert or replace into dv_passing values(?,?,?,?)", (app, to, by, t + M["hand_over"]["days"] * DAY)); s.db.commit(); s.d._fact("dev.app.offered", now, app_id=app)
+        s.d._fresh(by, token, t); s.db.execute("insert or replace into dv_passing values(?,?,?,?)", (app, to, by, t + M["hand_over"]["days"] * DAY)); s.db.commit(); s.d._fact("dev.app.offered", now, app_id=app); s.d.watch.did(app, by, "app", "changed", f"@{to}", now)
         s.d.c.store.append(to, "server", "AlertSent", {"kind": "dev_app_offered", "ref": app, "detail": {"app": s.d._app(app)["name"], "days": M["hand_over"]["days"]}, "by_automation": "lynkdev"})
     def passing(s, app, now=None): r = s.db.execute("select to_,by_,until from dv_passing where app=? and until>?", (app, s.d.now(now))).fetchone(); return dict(zip(("to", "by", "until"), r)) if r else None
     def end_offer(s, app, by, now=None):
@@ -142,7 +146,7 @@ class DevMore:
         s.db.execute("update dv_apps set owner=? where app=?", (by, app)); s.db.execute("delete from dv_team where app=? and (person in (?,?) or role='owner')", (app, by, p["by"]))
         s.db.execute("insert into dv_team values(?,?,?)", (app, by, "owner")); s.db.execute("insert into dv_team values(?,?,?)", (app, p["by"], "developer"))
         s.db.execute("update dv_keys set ends=min(ends,?) where app=? and env='live' and stopped is null", (t + M["hand_over"]["keys_end_days"] * DAY, app)); s.db.execute("delete from dv_passing where app=?", (app,)); s.db.commit()
-        s.d._fact("dev.app.handed", now, app_id=app); name = s.d._app(app)["name"]
+        s.d._fact("dev.app.handed", now, app_id=app); s.d.watch.did(app, by, "team", "changed", f"@{by} owner", now); name = s.d._app(app)["name"]
         for (b,) in s.db.execute("select distinct business from dv_allowed where app=?", (app,)).fetchall(): s.d.c.store.append(b, "server", "AlertSent", {"kind": "dev_app_handed", "ref": app, "detail": {"app": name}, "by_automation": "lynkdev"})
     def tidy(s, t):
         s.db.execute("delete from dv_own where at<?", (t - D.REG["logs"]["keep_days"] * DAY,)); s.db.execute("delete from dv_passing where until<=?", (t,)); s.db.execute("delete from dv_try_ms where send not in (select send from dv_sends)")
