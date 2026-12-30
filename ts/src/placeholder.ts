@@ -315,6 +315,11 @@ export function pictureHtml(src: string, alt: string, ratio = "16 / 9"): string 
   return `<span class="ph-pic" role="img" aria-label="${phEsc(alt)}" style="aspect-ratio: ${phEsc(ratio)}" data-alt="${phEsc(alt)}" data-src="${phEsc(src)}"></span>`;
 }
 
+/** The same pictures on paper: a print window runs no code, so there each box already holds its picture. Only pictures carried inside. */
+export function printPictures(html: string): string {
+  return html.replace(/<span class="ph-pic"[^>]*data-alt="([^"]*)" data-src="([^"]*)"><\/span>/g, (_m, alt: string, src: string) => (src.startsWith("data:image/") ? `<img src="${src}" alt="${alt}">` : ""));
+}
+
 function phPicture(box: HTMLElement): void {
   if (box.firstElementChild) return;
   const src = box.dataset["src"] ?? "";

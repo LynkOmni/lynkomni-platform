@@ -243,6 +243,16 @@ export class LiveDeals {
     const from = d.close; d.close = date; this.step(d, who, date > from ? "slipped" : "close", { from, to: date });
     return { ok: true, id: String(n) };
   }
+  /** Changes a deal's name, amount or owner later; the new owner takes the earlier one's place on the team, and only the owner, a manager or the business owner hands it over. */
+  change(n: number, o: { name?: string; amount?: number; owner?: string }, who: string): Result {
+    const d = this.mine(n, who); if (typeof d === "string") return { ok: false, why: d };
+    if (o.name !== undefined && !o.name.trim()) return { ok: false, why: "dl_why_name" }; if (o.amount !== undefined && (!Number.isSafeInteger(o.amount) || o.amount < 0)) return { ok: false, why: "dl_why_amount" };
+    if (o.owner !== undefined && o.owner !== d.owner) { const r = this.person(who)?.role; if (!this.person(o.owner)) return { ok: false, why: "dl_why_person" }; if (who !== d.owner && r !== "owner" && r !== "manager") return { ok: false, why: "dl_why_access" }; }
+    if (o.name !== undefined && o.name.trim() !== d.name) { const from = d.name; d.name = o.name.trim(); this.step(d, who, "renamed", { from, to: d.name }); }
+    if (o.amount !== undefined && o.amount !== d.amount) { const from = String(d.amount); d.amount = o.amount; this.step(d, who, "amount", { from, to: String(o.amount) }); }
+    if (o.owner !== undefined && o.owner !== d.owner) { const from = d.owner; d.owner = o.owner; d.team = [{ who: o.owner, role: "owner" }, ...d.team.filter((m) => m.who !== o.owner && m.role !== "owner")]; this.step(d, who, "handed", { from, to: o.owner }); }
+    return { ok: true, id: String(n) };
+  }
   addCompetitor(n: number, name: string, who: string): Result {
     const d = this.mine(n, who);
     if (typeof d === "string") return { ok: false, why: d };

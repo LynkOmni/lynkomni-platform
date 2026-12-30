@@ -576,6 +576,27 @@
      "lynkomni": "Card surcharges only where the country's rule is confirmed, never above the business's own card cost or 4%, shown first, rounded once and posted once; level III card line data worked like the invoice",
      "built": true,
      "where": "portallive.ts setSurcharge, surchargeOn, confirm, cardDetail"
+    },
+    {
+     "id": "document_design",
+     "leader": "Own templates, logo, wording, custom fields, attachments and packing slips; numbering; several documents at once",
+     "lynkomni": "Three looks with the business's own logo, words, bank details, note and foot; own lines and files on an invoice; delivery note, receipt and draft on paper in the customer's language or two languages; the business's own numbers with none left out; many invoices from one table or file; kept goods and services with units and discounts",
+     "built": true,
+     "where": "invdoc.ts, invdocview.ts IvdView, invlive.ts setNumbering, keepItem, change, sendLater"
+    },
+    {
+     "id": "customer_care",
+     "leader": "Customer page, own email wording, reminder schedule per customer, early payment discount, reports of sales, tax and days to pay, cash coming in",
+     "lynkomni": "One customer with the people who get messages, language, usual discount and no reminders; own words for every message with the blanks filled; own reminder days; less when paid early with its credit note by itself; costs from the books passed on once; what was sold, tax by rate, days to pay and money that should come in, week by week",
+     "built": true,
+     "where": "invcare.ts LiveInvCare, invcareview.ts IvcView, invlive.ts changeCustomer, setReminders, paidEarly"
+    },
+    {
+     "id": "repeats_and_proposals",
+     "leader": "Recurring invoices with any rhythm, end and trial; proposals with several options",
+     "lynkomni": "Every day, week, month, quarter or year, or every so many days, several items, an end by day or number of times, a first part free or cheaper; proposals of own words and pictures round one to four quotes, where choosing one turns the others down",
+     "built": true,
+     "where": "invlive.ts ivStep, addSubscription, runSubscriptions; invcare.ts propose, choose"
     }
    ],
    "tasks_target": 20,
@@ -773,6 +794,13 @@
      "lynkomni": "Partners with their own CRM send registrations with their own reference through the LynkCRM API and read updates back; the same reference and content is the same registration",
      "built": true,
      "where": "partnerlive.ts importRegistration, exportUpdates; catalog/apis.v1.json crm"
+    },
+    {
+     "id": "daily_work",
+     "leader": "One person's page, notes, calls and meetings, tasks that repeat with reminders, a task calendar, files, labels and following a customer",
+     "lynkomni": "A page for one person and one company that can be changed; notes, calls, meetings, letters and own kinds, found, changed and kept on top; tasks with day, hour, owner, repeat and reminder; my day and the month; files, labels, follow, copy, what is still missing and where they said yes",
+     "built": true,
+     "where": "crmday.ts, crmdayview.ts; pages crm_person, crm_day, crm_month"
     }
    ],
    "tasks_target": 20,

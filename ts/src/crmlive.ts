@@ -132,6 +132,20 @@ export class LiveCRM {
     if (!a.team.includes(person)) { a.team.push(person); a.updated = this.today(); this.note(who, "team_added", id, { to: person }); }
     return { ok: true, id };
   }
+  /** Who looks after a company; the person joins its team. */
+  setOwner(id: string, person: string, who: string): Result {
+    const a = this.account(id); if (!a || !this.people.some((p) => p.id === person)) return { ok: false, why: "crl_why_missing" };
+    if (a.owner !== person) { const from = a.owner; a.owner = person; if (!a.team.includes(person)) a.team.push(person); a.updated = this.today(); this.note(who, "edited", id, { field: "owner", from, to: person }); }
+    return { ok: true, id };
+  }
+  /** Takes a record off every list, by the owner or a manager; it can be brought back whole. A company other companies or people still
+   *  belong to stays, and so does one the other services say is in use. */
+  takeOff(id: string, who: string, inUse: (id: string) => boolean = () => false): Result {
+    const x = this.account(id) ?? this.contact(id); if (!x) return { ok: false, why: "crl_why_missing" }; if (!this.mayMerge(who)) return { ok: false, why: "crd_why_role" };
+    if (this.children(id).length || this.contactsAt(id).length || inUse(id)) return { ok: false, why: "crw_why_in_use" }; x.gone = "off"; x.updated = this.today(); this.note(who, "taken_off", id); return { ok: true, id };
+  }
+  takenOff = (): (Account | Contact)[] => [...this.accounts, ...this.contacts].filter((x) => x.gone === "off");
+  bringBack(id: string, who: string): Result { const x = this.takenOff().find((y) => y.id === id); if (!x) return { ok: false, why: "crl_why_missing" }; if (!this.mayMerge(who)) return { ok: false, why: "crd_why_role" }; delete x.gone; x.updated = this.today(); this.note(who, "brought_back", id); return { ok: true, id }; }
   ancestors(id: string): string[] {
     const out: string[] = []; let cur = this.account(id)?.parent ?? null;
     while (cur && !out.includes(cur)) { out.push(cur); cur = this.account(cur)?.parent ?? null; }
@@ -193,7 +207,7 @@ export class LiveCRM {
   /** Deletes a person at their own request (catalog/customer-data.v1.json): their details leave the record, every record merged into it,
    *  the change history and the copies kept for undoing a merge. The lines of what happened stay, without the person's details. */
   eraseContact(id: string, who: string): Result {
-    if (!this.contact(id)) return { ok: false, why: "crl_why_missing" };
+    if (!this.contacts.some((c) => c.id === id && (!c.gone || c.gone === "off"))) return { ok: false, why: "crl_why_missing" };
     const all = new Set([id]); for (let grew = true; grew;) { grew = false; for (const c of this.contacts) if (c.gone && all.has(c.gone) && !all.has(c.id)) { all.add(c.id); grew = true; } }
     for (const c of this.contacts) {
       if (all.has(c.id)) Object.assign(c, { name: "", email: "", phone: "", title: "", lang: "", tz: "", reports_to: null, accounts: [], consents: [], gone: "erased" });

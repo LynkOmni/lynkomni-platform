@@ -80,7 +80,7 @@ export class TillView {
   }
 
   /** Which till was heard from, and which sells by itself; all it did joins once, in any order. */
-  private linksPart(): string { const L = this.O.links().filter((x) => x.heard !== null); return L.length ? this.part("tl_links", this.table(["tl_till", "of_col_state", "tl_heard"], L.map((x) => [`<bdi>${tillEsc(x.till)}</bdi>`, tillEsc(this.t(x.quiet ? "tl_quiet" : "dr_st_live")), tillEsc(new Intl.DateTimeFormat(this.c.lang?.() ?? undefined, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(x.heard! * 1000))])), "tl_links_rule") : ""; }
+  private linksPart(): string { const L = this.O.links().filter((x) => x.heard !== null); return L.length ? this.part("tl_links", this.table(["tl_till", "of_col_state", "tl_heard"], L.map((x) => [`<bdi>${tillEsc(x.till)}</bdi>`, tillEsc(this.t(x.quiet ? "tl_quiet" : "dr_st_live")), tillEsc(new Intl.DateTimeFormat(this.c.lang?.().replace(/^xx.*/, "en") ?? undefined, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(x.heard! * 1000))])), "tl_links_rule") : ""; }
 
   // ---- the till to practise on ------------------------------------------------------------------------------------------------------
   private tryPage(): string {
@@ -126,7 +126,7 @@ export class TillView {
   }
   private scalePart(): string {
     const O = this.O, L = O.shop.labels?.[0], F = this.f; F["lp"] ??= L?.prefix ?? "21"; F["li"] ??= String(L?.item ?? 5); F["lh"] ??= L?.value ?? "weight"; const seen = (F["ltry"] ?? "").trim() ? O.read(asciiDigits(F["ltry"]!)) : null;
-    const say = !L || !(F["ltry"] ?? "").trim() ? "" : seen ? `<p><strong>${tillEsc(seen.name)}</strong>${seen.grams === null ? "" : ` · ${tillEsc(new Intl.NumberFormat(this.c.lang?.() ?? undefined, { style: "unit", unit: "gram" }).format(seen.grams))}`}${seen.price === null ? "" : ` · ${this.m(seen.price)}`}</p>` : noticeHtml(this.t, { level: "error", text: this.t("tl_why_unread"), how: this.t("acl_fix_and_save") });
+    const say = !L || !(F["ltry"] ?? "").trim() ? "" : seen ? `<p><strong>${tillEsc(seen.name)}</strong>${seen.grams === null ? "" : ` · ${tillEsc(new Intl.NumberFormat(this.c.lang?.().replace(/^xx.*/, "en") ?? undefined, { style: "unit", unit: "gram" }).format(seen.grams))}`}${seen.price === null ? "" : ` · ${this.m(seen.price)}`}</p>` : noticeHtml(this.t, { level: "error", text: this.t("tl_why_unread"), how: this.t("acl_fix_and_save") });
     return this.part("tl_scale", `<div class="acl-form">${this.field("lp", "tl_l_start", "21", "numeric")}${this.field("li", "tl_l_digits", "5", "numeric")}${this.select("lh", "tl_l_holds", [["weight", this.t("cs_col_weight")], ["price", this.t("of_price")]])}</div>${this.acts(this.btn("label", "acl_save", "primary"))}${L ? `<div class="acl-form">${this.field("ltry", "tl_l_try", "2102345006391", "numeric")}</div>${this.acts(this.btn("tryit", "fw_try"))}${say}` : ""}`, "tl_scale_rule");
   }
 

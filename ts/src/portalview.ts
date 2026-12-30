@@ -44,6 +44,8 @@ export class PaView {
   constructor(private c: PaCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(PA_SAME[k] ?? k, v);
   /** The portal over LynkInv's records as they are now (a new engine only when LynkInv's list itself was replaced). */
+  /** The first day a buyer saw this invoice in the portal, from the portal's own log; empty when nobody has. */
+  seen(no: string): string { const i = this.c.inv().inv(no); return !i || !this.E || this.L !== this.c.inv() ? "" : this.E.log.find((x) => x.ok && x.customer === i.customer && ((x.what === "download" && x.ref === no) || (x.what === "view" && !!i.issued && x.day >= i.issued)))?.day ?? ""; }
   get X(): LivePortal { const L = this.c.inv(); if (!this.E || this.L !== L) { this.E = new LivePortal(L, this.c.sales()); this.L = L; } return this.E; }
   title(page: string): string { return this.t(`of_page_${page}`); }
   reset(): void { this.note = null; }

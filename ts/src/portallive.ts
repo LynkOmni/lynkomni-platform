@@ -57,7 +57,7 @@ export interface PtView {
 
 /** An invoice's lines as its buyer sees them: each line's share of the total with tax, together exactly the invoice's own total. */
 function ptLines(i: IvInvoice): { text: string; total: number }[] {
-  const w = i.lines.map((l) => BigInt(l.qty) * BigInt(l.unit) * BigInt(10_000 + l.tax_bp)), all = w.reduce((s, x) => s + x, 0n); let left = i.total;
+  const w = i.lines.map((l) => l.net !== undefined ? BigInt(l.net + (l.tax ?? 0)) : BigInt(l.qty) * BigInt(l.unit) * BigInt(10_000 + l.tax_bp)), all = w.reduce((s, x) => s + x, 0n); let left = i.total;
   return i.lines.map((l, k) => { const n = k === i.lines.length - 1 || all === 0n ? left : Number((BigInt(i.total) * w[k]! * 2n + all) / (all * 2n)); left -= n; return Object.freeze({ text: l.text, total: n }); });
 }
 export class LivePortal {
@@ -507,7 +507,7 @@ export class LivePortal {
   cardDetail(no: string): PtCardLine[] {
     const i = this.inv.inv(no); if (!i || !i.no) return [];
     // each line worked by the same totals as the invoice itself, so the lines add up to what was charged
-    return i.lines.map((l, n) => { const t = totals([{ qty: l.qty, unit_minor: l.unit, taxes: l.tax_bp ? [{ kind: "sales", rate_bp: l.tax_bp } as Tax] : [] }]); return Object.freeze({ line: n + 1, text: l.text, qty: l.qty, unit_price: l.unit, tax: t.total - t.net, total: t.total }); });
+    return i.lines.map((l, n) => { if (l.net !== undefined) return Object.freeze({ line: n + 1, text: l.text, qty: l.qty, unit_price: l.unit, tax: l.tax ?? 0, total: l.net + (l.tax ?? 0) }); const t = totals([{ qty: l.qty, unit_minor: l.unit, taxes: l.tax_bp ? [{ kind: "sales", rate_bp: l.tax_bp } as Tax] : [] }]); return Object.freeze({ line: n + 1, text: l.text, qty: l.qty, unit_price: l.unit, tax: t.total - t.net, total: t.total }); });
   }
 
   /** The business's list of requests still waiting for it. */

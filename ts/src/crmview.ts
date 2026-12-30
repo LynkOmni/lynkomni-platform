@@ -27,6 +27,8 @@ export interface CrmCtx {
   sales?: (name: string) => SalesStatus;
   /** The own fields a company holds (ts/src/shapelive.ts), read from the settings that are live. */
   ownFields?: (account: string) => [string, string][];
+  /** The daily work with a customer (ts/src/crmdayview.ts): what was said, what comes next, files, labels; and changing the company. */
+  daily?: (rec: string, recs: readonly string[]) => string; change?: (id: string) => string; dayNote?: () => string;
   /** Customer 360 (C360-003): each part a frozen copy from the service that owns it, with where it came from and when. */
   facets?: (customer: { name: string; emails: readonly string[] }) => C360Facet[];
 }
@@ -50,7 +52,7 @@ export class CrmView {
 
   // ---- small parts -----------------------------------------------------------------------------------------------------------
   private personName(id: string): string { const p = ACC_PEOPLE.find((x) => x.id === id); return p ? this.t(p.name) : id; }
-  private people(): string {
+  people(): string {
     return `<label class="of-field acl-who" for="crlWho"><span>${crlEsc(this.t("acl_working_as"))}</span><select id="crlWho" data-in="of:crm:who">${ACC_PEOPLE.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${crlEsc(p.role === "owner" ? this.t(p.name) : `${this.t(p.name)} · ${this.t(`of_role_${p.role}`)}`)}</option>`).join("")}</select></label>`;
   }
   private noteHtml(): string {
@@ -69,6 +71,7 @@ export class CrmView {
     return `<li class="crl-row" style="padding-inline-start:${depth * 1.25}rem"><button class="link" data-act="of:crm:open:${crlEsc(a.id)}">${crlEsc(a.name)}</button>
       <span class="note">${crlEsc([this.kindWord(a), a.country, a.territory, parent ? this.t("crl_part_of", { name: parent }) : "", this.t("crl_n_contacts", { n })].filter(Boolean).join(" · "))}</span></li>`;
   }
+  private person = (c: Contact): string => (this.c.daily ? `<button class="link" data-act="of:crd:to:${crlEsc(c.id)}">${crlEsc(c.name)}</button>` : `<strong>${crlEsc(c.name)}</strong>`);
   private outRow(page: string): string { return outputsHtml((k) => this.t(k), crlEsc, `of:crm:out:${page}`); }
 
   // ---- pages -----------------------------------------------------------------------------------------------------------------
@@ -123,7 +126,7 @@ export class CrmView {
     const shown = all.filter((c) => !q || `${c.name} ${c.title}`.toLowerCase().includes(q)).sort((x, y) => x.name.localeCompare(y.name));
     const where = (c: Contact): string => c.accounts.map((x) => this.crm.account(x.account)?.name ?? "").filter(Boolean).join(", ");
     const list = all.length ? `${listToolbarHtml(this.t, { query: this.query, hint: this.t("crl_hint_person"), chips: [], act: "of:crm:filter", inputId: "ofSearch" })}
-      <ul class="rows">${shown.map((c) => `<li class="crl-row"><span><strong>${crlEsc(c.name)}</strong>${c.title ? ` · ${crlEsc(c.title)}` : ""}</span><span class="note">${crlEsc(where(c))}</span></li>`).join("")}</ul>
+      <ul class="rows">${shown.map((c) => `<li class="crl-row"><span>${this.person(c)}${c.title ? ` · ${crlEsc(c.title)}` : ""}</span><span class="note">${crlEsc(where(c))}</span></li>`).join("")}</ul>
       <p class="note">${crlEsc(this.t("of_contacts_private"))}</p>${this.outRow("crm_contacts")}` : "";
     return `${this.top("crm_contacts")}<h2>${crlEsc(this.t("crl_add_contacts"))}</h2><p class="note">${crlEsc(this.t("crl_add_contacts_how"))}</p>
       ${this.gridOf("gc").html(this.c.t, crlEsc, "of:crm:grid", this.gcWhy)}
@@ -137,11 +140,12 @@ export class CrmView {
     const subs = this.crm.children(a.id), team = a.team.map((p) => this.personName(p)).join(", "), parent = a.parent ? this.crm.account(a.parent) : undefined;
     const facts: [string, string][] = [["crl_f_kind", this.kindWord(a)], ["crl_f_lifecycle", this.t(`crl_life_${a.lifecycle}`)], ["crl_f_country", a.country], ["crl_f_address", a.address], ["crl_f_territory", a.territory], ["crl_f_industry", a.industry], ["crl_team", team]];
     const contacts = this.crm.contactsAt(a.id);
-    return `<p><button class="link" data-act="of:crm:back">${crlEsc(this.t("of_back_to_list"))}</button></p><h1>${crlEsc(a.name)}</h1>${this.sampleLine()}${this.noteHtml()}
+    return `<p><button class="link" data-act="of:crm:back">${crlEsc(this.t("of_back_to_list"))}</button></p><h1>${crlEsc(a.name)}</h1>${this.sampleLine()}${this.noteHtml()}${this.c.dayNote?.() ?? ""}
       <p class="note">${crlEsc(a.id)}${parent ? ` · ${crlEsc(this.t("crl_part_of", { name: parent.name }))}` : ""}</p>
       <table class="of-table"><tbody>${facts.filter(([, v]) => v).map(([k, v]) => `<tr><th scope="row">${crlEsc(this.t(k))}</th><td>${crlEsc(v)}</td></tr>`).join("")}${(this.c.ownFields?.(a.id) ?? []).map(([k, v]) => `<tr><th scope="row">${crlEsc(k)}</th><td>${crlEsc(v)}</td></tr>`).join("")}</tbody></table>
+      ${this.c.change?.(a.id) ?? ""}${this.c.daily?.(a.id, [a.id, ...contacts.map((c) => c.id)]) ?? ""}
       <h2>${crlEsc(this.t("crl_owed"))}</h2>${money}<div class="acl-acts"><button class="secondary" data-act="of:crm:toacc">${crlEsc(this.t("crl_open_acc"))}</button></div>
-      <h2>${crlEsc(this.t("crl_contacts"))}</h2>${contacts.length ? `<ul class="rows">${contacts.map((c) => `<li class="crl-row"><span><strong>${crlEsc(c.name)}</strong>${c.title ? ` · ${crlEsc(c.title)}` : ""}${c.tz ? ` · ${crlEsc(c.tz)}` : ""}</span><span class="note">${crlEsc(this.t(this.crm.mayContact(c.id, "email") ? "crl_may_email" : "crl_no_consent"))}</span></li>`).join("")}</ul>` : `<p class="note">${crlEsc(this.t("crl_no_contacts"))}</p>`}
+      <h2>${crlEsc(this.t("crl_contacts"))}</h2>${contacts.length ? `<ul class="rows">${contacts.map((c) => `<li class="crl-row"><span>${this.person(c)}${c.title ? ` · ${crlEsc(c.title)}` : ""}${c.tz ? ` · ${crlEsc(c.tz)}` : ""}</span><span class="note">${crlEsc(this.t(this.crm.mayContact(c.id, "email") ? "crl_may_email" : "crl_no_consent"))}</span></li>`).join("")}</ul>` : `<p class="note">${crlEsc(this.t("crl_no_contacts"))}</p>`}
       ${this.salesHtml(a.name)}
       ${this.facetsHtml(a.name, contacts.map((c) => c.email).filter(Boolean))}
       ${subs.length ? `<h2>${crlEsc(this.t("crl_subs"))}</h2><ul class="rows">${subs.map((s) => this.accountRow(s)).join("")}</ul>` : ""}

@@ -54,13 +54,13 @@ export class LiveEInvoices {
   waitReason(): "pack" | "network" | null { return !this.pack().validated ? "pack" : !this.signed() ? "network" : null; }
   /** The document of an issued invoice or credit note, built from its own figures. */
   doc(i: Invoice): EiDoc {
-    const net = i.lines.map((l) => Math.round((l.qty * l.unit) / 1000)), sum = net.reduce((s, x) => s + x, 0);
+    const net = i.lines.map((l) => l.net ?? Math.round((l.qty * l.unit) / 1000)), sum = net.reduce((s, x) => s + x, 0);
     // Each line carries its own tax at its own rate; a rounding difference to the invoice's own tax goes on the last line.
-    const lines = i.lines.map((l, k) => { const tax = Math.round((net[k]! * l.tax_bp) / 10000); return { text: l.text, qty: l.qty, net: net[k]!, tax, total: net[k]! + tax }; });
+    const lines = i.lines.map((l, k) => { const tax = l.tax ?? Math.round((net[k]! * l.tax_bp) / 10000); return { text: l.text, qty: l.qty, net: net[k]!, tax, total: net[k]! + tax }; });
     const diff = i.tax - lines.reduce((s, l) => s + l.tax, 0), last = lines[lines.length - 1];
     if (diff && last) { last.tax += diff; last.total += diff; }
     if (!lines.length || sum !== i.net) { lines.length = 0; lines.push({ text: i.reason || i.ref || i.no!, qty: 1000, net: i.net, tax: i.tax, total: i.total }); }
-    return { no: i.no!, kind: i.kind, of: i.of, day: i.issued!, currency: i.currency, format: this.pack().format ?? "", seller_tax_number: this.sellerTax, buyer: this.inv.customer(i.customer)?.name ?? "", buyer_tax_number: this.buyerTax.get(i.customer) ?? "",
+    return { no: i.no!, kind: i.kind, of: i.of, day: i.issued!, currency: i.currency, format: this.pack().format ?? "", seller_tax_number: this.sellerTax, buyer: this.inv.customer(i.customer)?.name ?? "", buyer_tax_number: (this.buyerTax.get(i.customer) || this.inv.customer(i.customer)?.taxNo) ?? "",
       lines, net_minor: i.net, tax_minor: i.tax, total_minor: i.total };
   }
   /** The latest submission of a document. */

@@ -16,6 +16,8 @@ type Tf = (key: string, vars?: Record<string, string | number>) => string;
 
 export class DataGrid {
   rows: GridRow[];
+  /** True where the table holds one record being changed: no adding, removing or pasting of rows. */
+  one = false;
   constructor(readonly id: string, readonly cols: readonly GridCol[], start = 2, private fill: GridRow = {}) {
     this.rows = Array.from({ length: start }, () => this.blank());
   }
@@ -58,12 +60,12 @@ export class DataGrid {
     };
     const rows = this.rows.map((_, r) => {
       const why = problems[r];
-      return `<tr${why ? ' class="dg-bad"' : ""}>${this.cols.map((c) => `<td data-label="${esc(t(c.label))}">${box(c, r)}</td>`).join("")}<td class="dg-act"><button class="link" data-act="${prefix}:${this.id}:del:${r}" aria-label="${esc(t("of_grid_remove", { n: r + 1 }))}"${this.rows.length <= 1 ? ' disabled data-why="of_grid_last"' : ""}>${esc(t("of_grid_remove_short"))}</button></td></tr>${why ? `<tr class="dg-why"><td colspan="${this.cols.length + 1}">${esc(t("of_grid_row", { n: r + 1 }))}: ${esc(t(why))}</td></tr>` : ""}`;
+      return `<tr${why ? ' class="dg-bad"' : ""}>${this.cols.map((c) => `<td data-label="${esc(t(c.label))}">${box(c, r)}</td>`).join("")}${this.one ? "" : `<td class="dg-act"><button class="link" data-act="${prefix}:${this.id}:del:${r}" aria-label="${esc(t("of_grid_remove", { n: r + 1 }))}"${this.rows.length <= 1 ? ' disabled data-why="of_grid_last"' : ""}>${esc(t("of_grid_remove_short"))}</button></td>`}</tr>${why ? `<tr class="dg-why"><td colspan="${this.cols.length + 1}">${esc(t("of_grid_row", { n: r + 1 }))}: ${esc(t(why))}</td></tr>` : ""}`;
     }).join("");
-    return `<div class="dg-wrap${this.cols.length >= 5 || this.cols.length + this.cols.filter((c) => c.long).length >= 6 ? " dg-many" : ""}"><table class="of-table dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}<th><span class="sr-only">${esc(t("of_col_action"))}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
+    return `<div class="dg-wrap${this.cols.length >= 5 || this.cols.length + this.cols.filter((c) => c.long).length >= 6 ? " dg-many" : ""}"><table class="of-table dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}${this.one ? "" : `<th><span class="sr-only">${esc(t("of_col_action"))}</span></th>`}</tr></thead><tbody>${rows}</tbody></table></div>${this.one ? "" : `
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:add">${esc(t("of_grid_add"))}</button></div>
       <details class="dg-paste"${this.pasted ? " open" : ""}><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-draft data-in="${prefix}:${this.id}:paste" placeholder="${esc(this.cols.some((c) => c.eg) ? this.cols.map((c) => c.eg ?? (c.hint ? t(c.hint) : "")).join(", ") : t("of_grid_paste_hint"))}"></textarea></label>
-      <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:fill">${esc(t("of_grid_fill"))}</button></div></details>`;
+      <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:fill">${esc(t("of_grid_fill"))}</button></div></details>`}`;
   }
   private pasted = "";
   /** A press inside this grid (rest is what follows the host's prefix); returns the rows added by a paste, or -1 when not this grid's. */
