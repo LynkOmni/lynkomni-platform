@@ -311,7 +311,7 @@ const needsMap = (): boolean => !P.step && (stayPins().length > 0 || B.place.at 
 function start(): { name: string; at: LocPlace } | null {
   const [k, v = ""] = [B.from.slice(0, 1), B.from.slice(2)];
   if (B.from === "me") return HERE ? { name: t("bc_from_me"), at: HERE } : null;
-  if (k === "b") { const b = F.book.get(v), l = b && F.listings.find((x) => x.service === b.service); return l?.at ? { name: l.name, at: l.at } : null; }
+  if (k === "b") { const W = view().F, b = W.book.get(v), l = b && W.listings.find((x) => x.service === b.service); return l?.at ? { name: l.name, at: l.at } : null; }
   const s = k === "s" ? mapOpen()?.streets().find((x) => x.name === v) : undefined; return s ?? null;
 }
 /** Where I am now: LynkOmni's own card first, then the phone's question. The sample phone answers yes and stands at a sample corner. */
@@ -322,7 +322,7 @@ function drawMap(): void {
   if (!needsMap()) return; const M = mapOpen(), el = document.querySelector<HTMLElement>("#screen [data-bookmap], #screen [data-staymap]"); if (!M || !el) return;
   const pins = stayPins(); if (pins.length) { M.show(el, { key: pins.map((p) => p.id).join(), label: `${t("bc_map")}. ${pins.map((p) => `${p.no}: ${p.name}`).join(". ")}`, from: null, places: pins.map((p) => ({ id: p.id, at: p.at, text: p.no })) }); return; }
   const from = start()?.at ?? null, num = look().num;
-  if (B.place.at === "way") { const p = B.place, l = F.listing(p.id)!, way = from ? M.way(from, l.at!, B.mode, now()) : null; M.show(el, { key: `${p.id}/${B.from}/${B.mode}`, label: `${t("bc_way")}: ${l.name}`, from, places: [{ id: "to", at: l.at!, text: num(1) }], route: way?.line ?? null }); return; }
+  if (B.place.at === "way") { const p = B.place, l = view().F.listing(p.id); if (!l?.at) return; const way = from ? M.way(from, l.at, B.mode, now()) : null; M.show(el, { key: `${p.id}/${B.from}/${B.mode}`, label: `${t("bc_way")}: ${l.name}`, from, places: [{ id: "to", at: l.at, text: num(1) }], route: way?.line ?? null }); return; }
   const all = bcPlaced(B, view()), no = bcNumbers(all), rows = all.map((r, i) => ({ listing: r.listing, no: no[i]! })).filter((r, i) => no.indexOf(r.no) === i); M.show(el, { key: rows.map((r) => r.listing.id).join() + B.from, label: `${t("bc_map")}. ${rows.map((r) => `${num(r.no)}: ${r.listing.name}`).join(". ")}`, from, places: rows.map((r) => ({ id: r.listing.id, at: r.listing.at!, text: num(r.no) })) });
 }
 
