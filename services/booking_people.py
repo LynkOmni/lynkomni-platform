@@ -89,9 +89,13 @@ class BookingPeople:
         x = s.of.get(f"{m}|{a['booking']}"); r = s.rows.get(x["row"]) if x else None; return (r, None) if r else (None, "none")
     def _people(s, e, m, by, a):
         r, why = s._row(e, m, by, a)
-        if why: return no(why)
+        return no(why) if why else {"ok": True, "people": s._shown(r)}
+    def at_desk(s, m, pub):
+        """For the desks' own list (services/bookings.py): what is read every day, or None."""
+        x = s.of.get(f"{m}|{pub}"); r = s.rows.get(x["row"]) if x else None; return s._shown(r) if r else None
+    def _shown(s, r):
         x, papers = s._read(r["main"]), s._read(r["papers"]) or []; asks = bool(s.fields(r["need"]) & {"doc", "licence"})
-        return {"ok": True, "people": {**x, "svc": r["need"]["svc"], "n": r["need"]["n"], "people": [{**p, "paper": ("yes" if i < len(papers) and papers[i] else "later") if asks else None} for i, p in enumerate(x["people"])]}}
+        return {**x, "svc": r["need"]["svc"], "n": r["need"]["n"], "people": [{**p, "paper": ("yes" if i < len(papers) and papers[i] else "later") if asks else None} for i, p in enumerate(x["people"])]}
     def _papers(s, e, m, by, a):
         """The whole documents, for the border or the hand-over of a vehicle. Each look is written down."""
         r, why = s._row(e, m, by, a)

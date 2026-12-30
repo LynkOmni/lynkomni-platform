@@ -2,6 +2,7 @@
  *  offers, repeating bookings, passes, gifts, sharing the cost, several bookings made as one, forms before the visit, reviews, company
  *  rules and calendars kept in step with other sites. Only the provider's answer makes a pass, a gift or a share paid; codes are kept
  *  only as digests; words people write are kept only as references. It brings in no other service. */
+import type { WkPeople } from "./whodesk.js";
 import type { BdPage, BdHouse, BdWish } from "./bookcloud.js";
 import { hrWhy } from "./houserules.js";
 import { skPrice } from "./stayask.js";
@@ -50,7 +51,7 @@ export class LiveBookingPlus {
   /** The lock of a room in the business's own lock system, and the bookings whose phone key a desk stopped (services/room_keys.py). */ readonly locks = new Map<string, string>(); readonly stops = new Set<string>();
   setLock(unit: string, lock: string, by: string): BkRes { if (!this.sets(by) || this.book.units.find((u) => u.id === unit)?.kind !== "room") return bpNo("not_allowed"); const w = lock.trim().split(/\s+/).join(" ").slice(0, 80); if (w && [...this.locks].some(([u, l]) => l === w && u !== unit)) return bpNo("taken"); if (w) this.locks.set(unit, w); else this.locks.delete(unit); return { ok: true }; }
   stopKey(id: string, on: boolean, by: string): BkRes { if (!(BOOKINGS.roles.desk as readonly string[]).includes(this.role(by)) || !this.book.get(id)) return bpNo("not_allowed"); if (on) this.stops.add(id); else this.stops.delete(id); return { ok: true }; }
-  readonly talks = new Map<string, BtTalk>();
+  readonly talks = new Map<string, BtTalk>(); /** Who a booking is for, as the customer wrote it. */ readonly whos = new Map<string, WkPeople>();
   talkOpen(id: string): boolean { const b = this.book.get(id); return !!b && !["held", "released"].includes(b.state) && this.book.now() < b.to + BT_OPEN; }
   /** One message of the business to its guest. A key is one message, however often it is sent. */
   say(id: string, words: string, key: string, by: string, _lang = "en", from: BtLine["from"] = "desk"): BkRes { const w = words.trim().slice(0, 1000), x = this.talks.get(id) ?? { list: [], new: 0 }; if (from === "desk" && !(BOOKINGS.roles.desk as readonly string[]).includes(this.role(by))) return bpNo("not_allowed"); if (!w) return bpNo("name"); if (!this.talkOpen(id)) return bpNo("state"); if (!x.list.some((l) => l.key === key)) x.list = [...x.list, { key, from, t: this.book.now(), words: w }]; x.new = from === "desk" ? 0 : x.new + 1; this.talks.set(id, x); return { ok: true }; }
