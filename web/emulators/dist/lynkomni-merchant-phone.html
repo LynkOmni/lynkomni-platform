@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Sxh3ON+XFILCNw6GIcRb/ETyt7pwFLwVn6VJN7nG5Hc=' 'sha256-DApEHGJPV+17LbUTSrb4yrqeNP2ZZv3KNQGPaSL9qs8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Sxh3ON+XFILCNw6GIcRb/ETyt7pwFLwVn6VJN7nG5Hc=' 'sha256-zIST/r1Se/XMYEbIJCyz/qG/4cgxBsGgtZgEL890YQc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -2868,7 +2868,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .ak-cards h2, .ak-cards .ak-big { color: var(--text-primary); }
 .ak-big { font: 700 28px/1.2 var(--font-heading); margin: 4px 0; font-variant-numeric: tabular-nums; }
 /* LynkInv's paper (ts/src/invdoc.ts): the same drawing on screen and in print, always black on white like the sheet it becomes */
-.ivd-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: start; } .ivd-two > * { min-inline-size: 0; display: grid; gap: 12px; } .ivd-two h2, .ivd-two h3 { margin: 0; }
+.ivd-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: start; } .ivd-two > * { min-inline-size: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } .ivd-two h2, .ivd-two h3 { margin: 0; }
 .ivd-see { position: sticky; inset-block-start: 8px; }
 .ivd-ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0 12px; }
 .ivd-also { border: 1px solid var(--border-subtle); border-radius: var(--radius-control); padding: 8px 12px; margin: 0; } .ivd-also legend { padding-inline: 4px; font-weight: 600; }
@@ -2896,7 +2896,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .crd-ym { margin: 0; flex: 1 1 auto; text-align: center; } .crd-cal { inline-size: 100%; border-collapse: collapse; table-layout: fixed; } .crd-cal th, .crd-cal td { border: 1px solid var(--border-subtle); padding: 4px 6px; vertical-align: top; text-align: start; overflow-wrap: anywhere; } .crd-cal td { block-size: 76px; } .crd-cal .out { background: var(--bg-subtle); } .crd-cal .now { box-shadow: inset 0 0 0 2px var(--brand-ink); } .crd-cal .link { display: block; text-align: start; padding: 4px 0; min-block-size: 44px; } .crd-long { display: none; }
 @container (max-width: 640px) { .crd-cal thead, .crd-cal td.free:not(.now), .crd-cal td.out { display: none; } .crd-cal, .crd-cal tbody, .crd-cal tr { display: block; } .crd-cal td { display: block; block-size: auto; margin-block-end: 6px; border-radius: var(--radius-small); } .crd-long { display: inline; } }
 /* LynkCRM's lists (ts/src/crmlistview.ts): a line's tick beside its name, and column names that sort */
-.clv-name { display: flex; align-items: center; gap: 4px; min-inline-size: 0; } .clv-name .of-check { min-inline-size: 44px; } .of-table.clv-table td button.link, .of-board .clv-name button.link { white-space: normal; overflow-wrap: anywhere; text-align: start; min-inline-size: 0; } .clv-when { align-items: end; }
+.clv-name { display: flex; align-items: center; gap: 4px; min-inline-size: 0; } .clv-name .of-check { min-inline-size: 44px; } .of-table.clv-table td button.link, .of-table.clv-table th, .of-table.clv-table th button.link, .of-board .clv-name button.link { white-space: normal; overflow-wrap: anywhere; text-align: start; min-inline-size: 0; } .clv-when { align-items: end; }
 .of-board > .of-col.over { outline: 2px dashed var(--brand-ink); outline-offset: 2px; border-radius: var(--radius-card); } .of-col .card > select { inline-size: 100%; min-inline-size: 0; }
 /* The pictures of LynkStat's own reports (ts/src/statpics.ts). Four series at most, each with its number in the key and at the line's end. */
 .sp-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; min-inline-size: 0; }
@@ -69917,7 +69917,7 @@ class OfficeView {
         this.xd = new XdView({ t: c.t, icon: c.icon, today: c.today, currency: () => this.acc.books.gl.entity.currency, ...(c.online ? { online: c.online } : {}) });
         this.co = new CoView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, procure: () => this.buy.proc, ...(c.workforce ? { workforce: c.workforce } : {}) });
         this.fc = new FcView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, crm: () => this.crm.crm, deals: () => this.pipe.deals, base: () => this.acc.books.gl.entity.currency, ...(c.country ? { country: c.country } : {}), commission: () => this.com.X, partners: () => this.pt.X, ...(c.workforce ? { workforce: c.workforce } : {}) });
-        this.ipl = new InvPlacesView({ t: c.t, places: this.places, inv: () => this.inv.L, lang: () => c.lang?.() ?? "en", icon: c.icon, sample: () => this.inv.loadSample(), sampleOn: () => this.inv.sampleOn });
+        this.ipl = new InvPlacesView({ t: c.t, places: this.places, inv: () => this.inv.L, lang: () => (c.lang?.() ?? "en").replace(/^xx.*/, "en"), icon: c.icon, sample: () => this.inv.loadSample(), sampleOn: () => this.inv.sampleOn });
         this.aam = new AskMapView({ t: c.t, icon: c.icon, today: () => c.today, lang: () => c.lang?.() ?? "en", places: this.places, known: () => [...this.places.all(), ...this.fc.placed()].filter((x, i, l) => l.findIndex((y) => y.name === x.name) === i), stopped: () => this.ag.X.killed.has(AG_BUSINESS) });
         this.sla = new SalesAreaView({ t: c.t, money: c.money, icon: c.icon, places: this.places, currency: () => this.acc.books.gl.entity.currency, inv: () => this.inv.L });
         this.bd = new BdView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, deals: () => this.pipe.deals, service: () => this.sd.X, success: () => this.cs.X, ...(c.workforce ? { workforce: c.workforce } : {}) });
