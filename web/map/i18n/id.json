@@ -257,7 +257,7 @@
   "mp_dp_days": "Berapa hari",
   "mp_dp_full": "{name}: tidak ada waktu lagi. Pilih satu hari lagi.",
   "mp_dp_go": "Buat rencana",
-  "mp_dp_go_day": "Tampilkan rute hari ini",
+  "mp_dp_go_day": "Tampilkan rute untuk hari tersebut",
   "mp_dp_h": "Rencanakan harinya",
   "mp_dp_note": "Dari {from} sampai {to}, dengan jam buka yang diketahui.",
   "mp_dp_shut": "{name}: tutup pada hari yang dipilih.",

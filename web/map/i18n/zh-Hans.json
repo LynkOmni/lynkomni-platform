@@ -841,7 +841,7 @@
   "mp_v_use": "每 100 公里用油（升）",
   "mp_vb_add": "从这里经过",
   "mp_vb_at": "经过{place}",
-  "mp_vm": "多说几次",
+  "mp_vm": "更频繁地语音提示",
   "mp_vm_on": "继续前行 {km}。",
   "mp_voice": "语音",
   "mp_voice_on": "语音导航已开启。",

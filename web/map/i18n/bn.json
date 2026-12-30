@@ -759,7 +759,7 @@
   "mp_t_say": "{name} হ্যাঁ বলেছেন",
   "mp_t_track": "ট্র্যাক করুন",
   "mp_td_fuel": "{fuel} কম জ্বালানি",
-  "mp_td_km": "{km} ছোট",
+  "mp_td_km": "{km} কম পথ",
   "mp_td_longer": "{time} বেশি",
   "mp_tell": "LynkMap কে জানান",
   "mp_th_battery": "{name}: ট্র্যাকারের ব্যাটারি {part}। বাকি দিন: প্রায় {n}।",
