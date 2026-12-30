@@ -103,10 +103,12 @@ class Check(unittest.TestCase):
 
     def test_a_finding_set_aside_until_a_day(self):
         self.q.keep.apply("m", "Ama", "owner", "x", [], T); n = [0]; self.run_all(); one = self.c.report("m", SITE)["findings"][0]; health = self.c.report("m", SITE)["last"]["health"]; day = lambda d: time.strftime("%Y-%m-%d", time.gmtime(T + d * 86400))
-        def do(until): n[0] += 1; return self.q.keep.apply("m", "Ama", "owner", "phone", [{"seq": n[0], "at": T + n[0], "kind": "aside", "data": {"site": SITE, "id": one["id"], "page": "", "why": "New shop in spring", "on": True, "until": until}}], T + 900)[0]["why"]
+        def do(until, one=one): n[0] += 1; return self.q.keep.apply("m", "Ama", "owner", "phone", [{"seq": n[0], "at": T + n[0], "kind": "aside", "data": {"site": SITE, "id": one["id"], "page": "", "why": "New shop in spring", "on": True, "until": until}}], T + 900)[0]["why"]
         for bad in (day(0), day(-1), day(800), "soon", 7): self.assertEqual(do(bad), "not_complete", bad)
-        self.assertIsNone(do(day(10))); self.assertEqual(self.c.asides("m", SITE)[0]["until"], day(10)); self.assertGreater(self.c.report("m", SITE)["last"]["health"], health)
+        self.assertIsNone(do(day(10))); self.assertEqual(self.c.asides("m", SITE)[0]["until"], day(10)); self.assertGreaterEqual(self.c.report("m", SITE)["last"]["health"], health, "one light finding may be less than a whole point")
         self.c.aside_day("m", T + 9 * 86400); self.assertEqual(len(self.c.asides("m", SITE)), 1); self.c.aside_day("m", T + 10 * 86400); self.assertEqual((self.c.asides("m", SITE), self.c.report("m", SITE)["last"]["health"]), ([], health)); self.assertIn(one["id"], {f["id"] for f in self.c.report("m", SITE)["findings"]})
+        for f in self.c.report("m", SITE)["findings"]: self.assertIsNone(do(day(20), f))
+        self.assertGreater(self.c.report("m", SITE)["last"]["health"], health); self.c.aside_day("m", T + 20 * 86400); self.assertEqual(self.c.report("m", SITE)["last"]["health"], health, "all together move it, and all come back")
 
     def test_a_finding_set_aside_no_longer_counts(self):
         """The health is worked out by hand from the findings: high 5, medium 2, low 1, taken from what was asked."""
