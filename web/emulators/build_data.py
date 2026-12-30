@@ -245,7 +245,7 @@ def betting_words(emulator, words):
 def checkout_words(emulator, texts):
     """LynkCart's words a page can show: the pay page's are all but the seller's; the Business app's are those the seller's side (ts/src/cartdesk.ts) names."""
     import re
-    if "checkoutview" in imported_modules(emulator): return {k for k in texts if not k.startswith("ckd_")}
+    if "checkoutview" in imported_modules(emulator): return {k for k in texts if not k.startswith("ckd_") or k in imported_literals(emulator)}
     src = ""
     for name in ("cartdesk.ts", "cartlinkdesk.ts", "cartdemo.ts"):
         with open(os.path.join(ROOT, "ts", "src", name), encoding="utf-8") as f: src += f.read()
