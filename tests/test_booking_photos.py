@@ -2,6 +2,7 @@
 import base64, io, json, unittest
 
 from tests.test_booking_houses import House
+from tests.test_lines_cloud import Base as Lines
 from tools import picture_samples as PSM
 
 
@@ -23,6 +24,12 @@ class Photos(House):
 
     def test_anybody_reports_a_copied_one_and_it_is_hidden(self):
         of = f"service:{self.cut}"; a = self.add(of, alt="A chair")["id"]; self.assertEqual(self.b.call("cu1", "", "photo_report", {"id": a, "reason": "ugly"}, self.t)["why"], "none"); self.assertTrue(self.b.call("cu1", "", "photo_report", {"id": a, "reason": "copies_a_brand"}, self.t)["ok"]); self.assertEqual(self.ok("cu2", "look")["more"]["photos"], {}); self.assertNotIn("chair", json.dumps(self.log(), default=str))
+
+
+class Line(Lines):
+    def test_a_line_shows_its_own(self):
+        P = self.p; P.booking_photos.media = lambda i: f"https://media.example/{i}"; ask = lambda of, **x: P.booking_photos.call(self.m, self.m, "photo_add", {"of": of, "data": png(PSM.scene(1200, 800, seed=3)), "alt": "A white bus", **x}, True)
+        self.assertTrue(ask(f"line:{self.route}")["ok"]); self.assertEqual(ask("line:r99")["why"], "none"); self.assertEqual([x["alt"] for x in P.lines.call("cu1", self.m, "look", {}, self.t)["photos"][f"line:{self.route}"]], ["A white bus"])
 
 
 if __name__ == "__main__": unittest.main()

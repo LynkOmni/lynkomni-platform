@@ -3,6 +3,7 @@
  *  everything that happens on the road stay with ts/src/bookride.ts and its engine; the money is ts/src/shoporder.ts. Words bc_ln_, bc_of_ and bc_st_ (web/bookcust). */
 import { bkDate, bkDay, bkShare } from "./booklive.js";
 import type { MpAsked, MpHost, MpOrder } from "./bookmore.js";
+import { bpNames } from "./bookphoto.js";
 import { lrStart } from "./bookride.js";
 import type { LrState, LrSvc, RidePart } from "./bookride.js";
 import type { LnRules, LnTo } from "./linelive.js";
@@ -50,6 +51,7 @@ export class LinePart extends ShopPart<LvState> {
 
   // ---- on a real page every step that counts is the cloud's own answer
   private asks0 = false; private tc: TripCloud | null = null; private get cloud(): TripCloud | null { return this.lh.trips && this.lh.lines?.() ? (this.tc ??= this.lh.trips(this.O, this.books)) : null; }
+  protected override get reports(): { reportPhoto(id: string, reason: string): Promise<boolean> } | null { const C = this.cloud; return C && { reportPhoto: (id, reason) => C.reportPhoto(id, reason) }; }
   protected override get real(): boolean { return !!this.lh.trips; }
   /** The lines were read again: every journey as the cloud has it now. */
   fill(): void { if (this.cloud && !this.asks0) { this.asks0 = true; this.followRead(); void this.cloud.kept().then(() => { this.routes = new Set(this.cloud!.saved); this.h.did?.(null); }); } this.cloud?.fill(); for (const o of this.O.orders) this.sync(o); }
@@ -167,7 +169,7 @@ export class LinePart extends ShopPart<LvState> {
   private one(): string {
     const S = this.S, R = this.R; if (!S.legs.length || S.legs.some((x) => !this.trip(x))) { S.at = "list"; S.legs = []; S.leg = 0; return this.listPage(); } if (S.leg >= S.legs.length) S.leg = 0; if (!this.kindsOf(S.legs).includes(S.kind)) S.kind = "usual"; const x = R.S = S.legs[S.leg]!, t = this.trip(x)!, f = this.firm(t.firm, t.id), body = R.trip(true), base = this.base(S.legs, S.kind), sum0 = base.reduce((n, l) => n + l.amount, 0), extras = this.bought(S.extras), more = { base, extras, off: S.off, cover: this.coverOf(sum0) }, total = this.O.total(more), first = this.trip(S.legs[0]!)!, due = !this.real && first.from - 2 * LV_DAY > this.h.now() ? first.from - 2 * LV_DAY : null;
     const legs = S.legs.length > 1 ? this.chips("leg", this.t("bc_ln_ways"), S.legs.map((y, i) => [String(i), `${y.from} – ${y.to}`, this.when(this.trip(y)!.from)] as const), String(S.leg)) : "", own = this.kindsOf(S.legs), shops = [...new Set(S.legs.map((y) => this.shopOf(y)))], kinds = own.length < 2 ? "" : `${this.h2(this.t("bc_ln_kind"))}<div class="fv-yes sl-covers" role="radiogroup" aria-label="${this.e(this.t("bc_ln_kind"))}" data-order="fixed" data-why="time_size">${own.map((k) => `<label class="fv-opt"><input type="radio" name="spkind" data-in="mp:kind" value="${k}"${k === S.kind ? " checked" : ""}> <span><strong>${this.e(this.t(`bc_ln_k_${k}`))}</strong><span class="bc-sub">${this.e(this.money(this.base(S.legs, k).reduce((n, l) => n + l.amount, 0)))}</span><span class="bc-sub">${this.e(this.t(`bc_ln_kh_${k}`))}</span></span></label>`).join("")}</div>`;
-    return `${this.head(`${S.legs[0]!.from} – ${S.legs[0]!.to}`)}${legs}${this.say()}<p class="bc-sub"><strong data-names="off">${this.e(t.firm)}</strong> · ${this.e(this.score(f.n ? f : null))} · ${this.e(this.long(Math.round((t.to - t.from) / 60)))}${this.co2(t.id, t.a, t.b) ? ` · ${this.e(this.co2Word(this.co2(t.id, t.a, t.b)))}` : ""}</p>${this.facts(f.facts.map((k) => this.fact(k)))}${body}${kinds}${this.h2(this.t("bc_of_add"))}${this.real ? "" : this.sub(this.t("bc_st_add_how"))}${this.addBox(this.addList(), S.extras)}${this.coverBox(sum0)}${this.waysBox(false, due)}${this.codeBox()}${this.buyBox(this.O.lines(more), total)}${f.said.length ? `${this.h2(this.t("bc_of_said"))}${this.saidBox(f.said)}` : ""}${this.askedList(f.asks)}${this.askBox(this.real ? shops[Math.min(S.leg, shops.length - 1)]! : t.firm)}`;
+    return `${this.head(`${S.legs[0]!.from} – ${S.legs[0]!.to}`)}${legs}${this.say()}<p class="bc-sub"><strong data-names="off">${this.e(t.firm)}</strong> · ${this.e(this.score(f.n ? f : null))} · ${this.e(this.long(Math.round((t.to - t.from) / 60)))}${this.co2(t.id, t.a, t.b) ? ` · ${this.e(this.co2Word(this.co2(t.id, t.a, t.b)))}` : ""}</p>${this.facts(f.facts.map((k) => this.fact(k)))}${this.gallery({ title: "", pics: bpNames(this.R.photosOf(x.trip)) })}${body}${kinds}${this.h2(this.t("bc_of_add"))}${this.real ? "" : this.sub(this.t("bc_st_add_how"))}${this.addBox(this.addList(), S.extras)}${this.coverBox(sum0)}${this.waysBox(false, due)}${this.codeBox()}${this.buyBox(this.O.lines(more), total)}${f.said.length ? `${this.h2(this.t("bc_of_said"))}${this.saidBox(f.said)}` : ""}${this.askedList(f.asks)}${this.askBox(this.real ? shops[Math.min(S.leg, shops.length - 1)]! : t.firm)}`;
   }
 
   // ---- an order

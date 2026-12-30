@@ -2,6 +2,7 @@
  *  the trips with a seat on that part of the line, the seats, luggage, the tickets, and a choice when the operator changes something. A later part of
  *  LynkBooking's page (ts/src/later.ts) on ts/src/linelive.ts and ts/src/lineops.ts. Words bc_ (web/bookcust), ln_ and bo_ (web/office). */
 import type { BcLook } from "./bookcust.js";
+import type { BdPhoto } from "./bookphoto.js";
 import { LiveBoat } from "./boatlive.js";
 import type { BtKind } from "./boatlive.js";
 import { bkDate, bkDay, bkShare } from "./booklive.js";
@@ -41,6 +42,8 @@ export class RidePart {
   S: LrState = lrStart(); readonly L: LiveLine; readonly O: LineOps; readonly R: LiveRail; readonly boats: LiveBoat; /** Beds on night lines: how many cabins, what a bed costs, and who has asked for one. */ beds = new Map<string, { cabins: number; price: number; parties: Map<string, (RlSleeper & { order: string })[]> }>(); private cars = new Map<string, { trip: string; order: string }>(); private svc = new Map<string, LrSvc>(); private mine = new Map<string, LrTold>(); private W: LineWays; private packs_here = new Map<string, LrPass>(); private by_pass = new Map<string, string>();
   constructor(private h: LrHost) { this.L = h.live?.C.L ?? new LiveLine([{ id: h.by, role: "owner" }], h.now, { code: h.code, digest: h.digest }); this.O = h.live?.C.O ?? new LineOps(this.L); this.R = h.live?.C.R ?? new LiveRail(this.L); this.boats = new LiveBoat([{ id: h.by, role: "owner" }], h.now); this.W = new LineWays(this.L, h.me, h.by); }
   /** On a real page: the stars each company has from who travelled. */
+  /** The company's own photos of the line of a trip. */
+  photosOf(trip: string): readonly BdPhoto[] { return this.h.live?.C.photos.get(this.L.trips.get(trip)?.route ?? "") ?? []; }
   get live_stars(): ReadonlyMap<string, { n: number; tenths: number | null }> { return this.h.live?.C.stars ?? new Map<string, never>(); }
   get ways(): Map<string, LwWay> { if (!this.h.live) this.W.look(); return this.h.live?.C.ways ?? this.W.ways; }
   get packs(): Map<string, LrPass> { return this.h.live?.C.packs ?? this.packs_here; }
