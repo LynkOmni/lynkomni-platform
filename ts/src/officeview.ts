@@ -131,6 +131,7 @@ type Tf = (key: string, vars?: Record<string, string | number>) => string;
 export interface OfficeCtx {
   t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (state: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
   /** LynkAssist's and LynkSupport's pictures (brand.identity), for a page whose first part has no chat; the business's name beside its people's */ pictures?: IdentityPictures; business?: () => string;
+  /** The host's own act that opens another page of the same service. */ pageAct?: (page: string) => string;
   /** The host's own act that opens another service, or "" where this device has no such place (spaces). */ openAct?: (service: string) => string;
   nav: NavRegister; role: string; user: string; today: string; taxBp: () => number; layouts?: { call: LcCall; who: string }; /** The live bookings of a real business (ts/src/deskcloud.ts). */ desk?: BoDesk; /** Food brought to a place, for the till of this device to write as a sale. */ sold?: (sale: PvSale) => void; redraw?: () => void; online?: () => boolean;
   /** The page's own country code (examples in country fields). */
@@ -361,7 +362,7 @@ export class OfficeView {
     this.bl = new BizLinkView({ t: c.t, icon: c.icon, today: c.today, money: (n, cur) => ivMoney(n, cur), qty: (n) => new Intl.NumberFormat(ofLocale(c.lang?.()), { maximumFractionDigits: 3 }).format(n / 1000), day: (d) => new Intl.DateTimeFormat(ofLocale(c.lang?.()), { dateStyle: "medium", timeZone: "UTC" }).format(Date.parse(`${d}T00:00:00Z`)), currency: () => this.acc.books.gl.entity.currency,
       sales: () => this.sales.sales, stock: () => this.sales.stock, buying: () => this.buy.proc, suppliers: () => this.buy.sups.suppliers, samples: () => { this.sales.act("of:so:sample"); this.buy.act("of:bu:sample"); },
       bill: (d) => { this.linkBills.push(d); const got = this.bn.X.collect().taken; return got.length ? { ok: true, id: got[got.length - 1]! } : { ok: false, why: "acl_why_twice" }; } });
-    this.vg = new VoteOrgView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()) });
+    this.vg = new VoteOrgView({ ...(c.pageAct ? { pageAct: c.pageAct } : {}), t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()) });
     this.bx = new BxView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), role: () => "owner" });
     this.eb = new EbView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), currency: () => this.acc.books.gl.entity.currency, decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), me: () => ({ id: "me", role: "owner" }) });
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });

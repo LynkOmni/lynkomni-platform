@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Può votare di nuovo fino alla chiusura. Conta solo l’ultimo voto.",
   "vt_against": "Contro",
@@ -37,6 +37,7 @@
   "vt_contact": "La sua email o il telefono nell’elenco votanti",
   "vt_contest": "Un concorso, non un’elezione",
   "vt_copy": "Copia",
+  "vt_cost": "Un voto per una scelta costa 1, due costano 4 e tre costano 9. Mostra quanto le persone ci tengono.",
   "vt_done": "Il suo voto è nell’elenco pubblico.",
   "vt_e_points": "Usi tutti i {n} punti, non di più.",
   "vt_e_too_few": "Scegline uno per continuare.",

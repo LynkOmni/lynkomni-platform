@@ -53,6 +53,16 @@ LATE_EXCHANGE = ("owner-web", "merchant-phone")
 LATE_MAPS = ("owner-web", "merchant-phone", "booking-page")
 
 
+# A ballot as a voter sees it (ts/src/voteview.ts), shown to the organiser before the vote opens: only the words of the ballot itself travel there.
+LATE_BALLOT = ("owner-web", "merchant-phone")
+
+
+def ballot_words():
+    import re
+    with open(os.path.join(ROOT, "ts", "src", "voteview.ts"), encoding="utf-8") as f: src = f.read()
+    return set(re.findall(r'"(vt_[a-z0-9_]+)"', src[src.index("// ---- the ballot"):src.index("/** What the voter chose")]))
+
+
 def map_frame_words():
     """Every word the one map frame shows (ts/src/mapframe.ts, ts/src/fleetmap.ts): a page whose maps are in its later part carries them."""
     import re
@@ -69,7 +79,7 @@ def shared_folders(emulator):
         src = f.read()
     mods = imported_modules(emulator)
     deep = [folder for module, folder in DEEP_WORDS if module in mods]
-    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else []) + ([os.path.join("web", "exchange")] if emulator in LATE_EXCHANGE else []) + ([os.path.join("web", "alerts")] if emulator in LATE_ALERTS else []) + ([os.path.join("web", "pos")] if emulator == "account-site" else []) + ([os.path.join("web", "map")] if emulator in LATE_MAPS else [])))
+    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else []) + ([os.path.join("web", "exchange")] if emulator in LATE_EXCHANGE else []) + ([os.path.join("web", "alerts")] if emulator in LATE_ALERTS else []) + ([os.path.join("web", "vote")] if emulator in LATE_BALLOT else []) + ([os.path.join("web", "pos")] if emulator == "account-site" else []) + ([os.path.join("web", "map")] if emulator in LATE_MAPS else [])))
 
 
 def _packs(base):
@@ -342,8 +352,8 @@ def language_packs(emulator):
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not account_leaves(k)}} for lang, v in shared.items()}
         if folder.endswith("vote") and "voteview" not in imported_modules(emulator):   # My votes carries only its own words (size budget)
             import re
-            named = set()
-            for m in ("myvotes.ts", "votehost.generated.ts"):
+            named = ballot_words() if emulator in LATE_BALLOT else set()
+            for m in () if emulator in LATE_BALLOT else ("myvotes.ts", "votehost.generated.ts"):
                 with open(os.path.join(ROOT, "ts", "src", m), encoding="utf-8") as f: named |= set(re.findall(r'"(vt_[a-z0-9_]+)"', f.read()))
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named}} for lang, v in shared.items()}
         if folder.endswith("permissions") and not imports_part(emulator, "workapps.ts"):   # the owner's Work apps page: its words travel only with pages that have it

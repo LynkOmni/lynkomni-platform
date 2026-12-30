@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Kuna iya sake zaɓe har a rufe. Ƙuri’ar ƙarshe kaɗai ake ƙirgawa.",
   "vt_against": "Adawa",
@@ -37,6 +37,7 @@
   "vt_contact": "Imel ko wayarku a rajistar masu zaɓe",
   "vt_contest": "Gasa ce, ba zaɓen shugabanni ba",
   "vt_copy": "Kwafa",
+  "vt_cost": "Ƙuri'a ɗaya ga zaɓi tana cin 1, biyu 4, uku kuma 9. Tana nuna yadda mutane suke damuwa.",
   "vt_done": "Ƙuri’arku tana cikin jerin jama’a.",
   "vt_e_points": "Yi amfani da duk maki {n}, kada ya wuce.",
   "vt_e_too_few": "Zaɓi ɗaya don ci gaba.",

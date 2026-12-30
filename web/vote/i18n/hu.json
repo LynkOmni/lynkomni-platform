@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Zárásig újra szavazhat. Csak az utolsó szavazata számít.",
   "vt_against": "Ellene",
@@ -37,6 +37,7 @@
   "vt_contact": "A névjegyzékben szereplő e-mailje vagy telefonja",
   "vt_contest": "Verseny, nem választás",
   "vt_copy": "Másolás",
+  "vt_cost": "Egy szavazat egy választásra 1-be, kettő 4-be, három 9-be kerül. Megmutatja, mennyire fontos az embereknek.",
   "vt_done": "A szavazata a nyilvános listán van.",
   "vt_e_points": "Használja fel mind a {n} pontot, többet ne.",
   "vt_e_too_few": "A folytatáshoz válasszon egyet.",

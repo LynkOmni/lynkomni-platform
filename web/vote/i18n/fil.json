@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Puwede kang bumoto ulit hanggang magsara. Ang huling boto mo lang ang bibilangin.",
   "vt_against": "Tutol",
@@ -37,6 +37,7 @@
   "vt_contact": "Email o telepono mo sa listahan ng botante",
   "vt_contest": "Paligsahan, hindi eleksiyon",
   "vt_copy": "Kopyahin",
+  "vt_cost": "Ang isang boto sa pagpipilian ay 1, ang dalawa ay 4 at ang tatlo ay 9. Ipinapakita nito kung gaano ito kahalaga sa mga tao.",
   "vt_done": "Nasa pampublikong listahan ang boto mo.",
   "vt_e_points": "Gamitin ang lahat ng {n} puntos, huwag sumobra.",
   "vt_e_too_few": "Pumili ng isa para magpatuloy.",

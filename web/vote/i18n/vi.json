@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Bạn có thể bỏ phiếu lại cho đến khi đóng. Chỉ phiếu cuối được tính.",
   "vt_against": "Phản đối",
@@ -37,6 +37,7 @@
   "vt_contact": "Email hoặc số điện thoại của bạn trong danh sách cử tri",
   "vt_contest": "Một cuộc thi, không phải bầu cử",
   "vt_copy": "Sao chép",
+  "vt_cost": "Một phiếu cho một lựa chọn tốn 1, hai phiếu tốn 4, ba phiếu tốn 9. Điều đó cho thấy mọi người quan tâm đến đâu.",
   "vt_done": "Phiếu của bạn có trong danh sách công khai.",
   "vt_e_points": "Dùng hết {n} điểm, không hơn.",
   "vt_e_too_few": "Chọn một để tiếp tục.",

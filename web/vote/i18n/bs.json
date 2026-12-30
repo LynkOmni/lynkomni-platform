@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Do zatvaranja možeš glasati ponovo. Važi samo posljednji glas.",
   "vt_against": "Protiv",
@@ -37,6 +37,7 @@
   "vt_contact": "Tvoj e-mail ili telefon s liste",
   "vt_contest": "Takmičenje, ne izbori",
   "vt_copy": "Kopiraj",
+  "vt_cost": "Jedan glas za izbor košta 1, dva koštaju 4, a tri 9. Vidi se koliko je ljudima stalo.",
   "vt_done": "Tvoj glas je na javnoj listi.",
   "vt_e_points": "Iskoristi svih {n} bodova, ne više.",
   "vt_e_too_few": "Izaberi jedno za nastavak.",

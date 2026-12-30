@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Puede votar otra vez hasta el cierre. Solo cuenta su último voto.",
   "vt_against": "En contra",
@@ -37,6 +37,7 @@
   "vt_contact": "Su correo o teléfono en el censo",
   "vt_contest": "Un concurso, no una elección",
   "vt_copy": "Copiar",
+  "vt_cost": "Un voto para una opción cuesta 1, dos cuestan 4 y tres cuestan 9. Muestra cuánto le importa a la gente.",
   "vt_done": "Su voto está en la lista pública.",
   "vt_e_points": "Use los {n} puntos, ni uno más.",
   "vt_e_too_few": "Elija una para continuar.",

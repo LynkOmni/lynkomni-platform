@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "U kunt opnieuw stemmen tot de sluiting. Alleen uw laatste stem telt.",
   "vt_against": "Tegen",
@@ -37,6 +37,7 @@
   "vt_contact": "Uw e-mail of telefoon op de kiezerslijst",
   "vt_contest": "Een wedstrijd, geen verkiezing",
   "vt_copy": "Kopiëren",
+  "vt_cost": "Eén stem voor een keuze kost 1, twee kosten 4 en drie kosten 9. Zo ziet u hoe belangrijk mensen het vinden.",
   "vt_done": "Uw stem staat op de openbare lijst.",
   "vt_e_points": "Gebruik alle {n} punten, niet meer.",
   "vt_e_too_few": "Kies er één om door te gaan.",

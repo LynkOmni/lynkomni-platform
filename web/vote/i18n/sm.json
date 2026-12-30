@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "E mafai ona e toe palota seia tapuni. E naʻo le palota mulimuli e faitauina.",
   "vt_against": "Teteʻe",
@@ -37,6 +37,7 @@
   "vt_contact": "Lau imeli po o le telefoni i le lisi palota",
   "vt_contest": "O se tauvaga, e le o se palota filifili",
   "vt_copy": "Kopi",
+  "vt_cost": "O le palota e tasi mo se filifiliga e 1 le tau, e lua e 4, e tolu e 9. E faʻaalia ai le taua i tagata.",
   "vt_done": "O loʻo i le lisi faitele lau palota.",
   "vt_e_points": "Faʻaaoga uma togi e {n}, aua le sili atu.",
   "vt_e_too_few": "Filifili se tasi e faʻaauau ai.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "截止前可以重新投票，只計最後一票。",
   "vt_against": "反對",
@@ -37,6 +37,7 @@
   "vt_contact": "您在名冊上的電郵或電話",
   "vt_contest": "這是比賽，不是選舉",
   "vt_copy": "複製",
+  "vt_cost": "給同一選項投一票花費 1，兩票花費 4，三票花費 9。這能看出人們有多在意。",
   "vt_done": "您的票已在公開名單上。",
   "vt_e_points": "請用完全部 {n} 分，不要超出。",
   "vt_e_too_few": "請選擇一項再繼續。",

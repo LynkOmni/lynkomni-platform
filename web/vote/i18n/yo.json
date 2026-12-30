@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Ẹ lè tún dìbò títí yóò fi parí. Ìbò tó kẹ́yìn nìkan la ń kà.",
   "vt_against": "Mo takò ó",
@@ -37,6 +37,7 @@
   "vt_contact": "Ímeèlì tàbí fóònù yín nínú ìwé olùdìbò",
   "vt_contest": "Ìdíje ni, kì í ṣe ètò ìdìbò",
   "vt_copy": "Ṣàdàkọ",
+  "vt_cost": "Ìbò kan fún àṣàyàn jẹ́ 1, méjì jẹ́ 4, mẹ́ta jẹ́ 9. Ó fi bí ó ti ṣe pàtàkì tó fún ènìyàn hàn.",
   "vt_done": "Ìbò yín wà lórí àkójọ gbogbogbòò.",
   "vt_e_points": "Ẹ lo gbogbo ààmì {n}, ẹ má ṣe kọjá rẹ̀.",
   "vt_e_too_few": "Ẹ yan ọ̀kan láti tẹ̀síwájú.",

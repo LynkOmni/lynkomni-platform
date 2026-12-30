@@ -22,13 +22,13 @@ import { wireOutLinks } from "../../../ts/src/outlink.js";
 import { printPage } from "../../../ts/src/outputs.js";
 import { vbContest, vbStanding } from "../../../ts/src/voteballot.js";
 import type { VbQuestion } from "../../../ts/src/voteballot.js";
-import { VOTER, vvEqual, vvLockedWith, vvLook, vvOpenNumber, vvOrder, vvPrint, vvReadTest, vvSeal, vvSeed, vvTidy } from "../../../ts/src/votevoter.js";
+import { VOTER, vvCost, vvEqual, vvLockedWith, vvLook, vvOpenNumber, vvOrder, vvPrint, vvReadTest, vvSeal, vvSeed, vvTidy } from "../../../ts/src/votevoter.js";
 import type { VvBallot, VvLook } from "../../../ts/src/votevoter.js";
 import { vtBadgeSvg, vtBallotHtml, vtCheckHtml, vtContestHtml, vtDoneHtml, vtDoorHtml, vtLostHtml, vtPetitionHtml, vtProblemHtml, vtReceiptPage, vtResultsHtml, vtReviewHtml, vtSecondHtml, vtSheetHtml, vtTalkHtml, vtTestAddress, vtTestHtml } from "../../../ts/src/voteview.js";
 import type { VtBallotView, VtChoice, VtLook, VtPaper } from "../../../ts/src/voteview.js";
 
 declare const DATA: Build;
-const SAMPLES = ["open", "early", "soon", "closed", "voted", "bad_code", "ballot", "ballot_many", "ballot_rank", "ballot_points", "ballot_scores", "ballot_several", "ballot_several_2", "ballot_several_3", "review_several", "review", "review_blank", "test", "second", "done", "sheet", "sheet_wrong", "lost", "lost_sent", "check", "check_no", "talk", "talk_refused", "problem", "results", "results_wait", "petition", "petition_signed", "contest", "contest_paid"] as const;
+const SAMPLES = ["open", "early", "soon", "closed", "voted", "bad_code", "ballot", "ballot_many", "ballot_rank", "ballot_points", "ballot_scores", "ballot_credits", "ballot_several", "ballot_several_2", "ballot_several_3", "review_several", "review", "review_blank", "test", "second", "done", "sheet", "sheet_wrong", "lost", "lost_sent", "check", "check_no", "talk", "talk_refused", "problem", "results", "results_wait", "petition", "petition_signed", "contest", "contest_paid"] as const;
 type Sample = (typeof SAMPLES)[number];
 type View = "door" | "ballot" | "review" | "test" | "second" | "done" | "sheet" | "lost" | "check" | "talk" | "problem" | "results" | "petition" | "contest";
 const S: PanelState & { sample: Sample; ticks: number } = { online: true, fail: false, type: "no_till", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", sample: "open", ticks: 0 };
@@ -48,8 +48,8 @@ const V = { view: "door" as View, kind: "choose" as VvBallot, when: "open" as "s
 const FRESH = JSON.stringify(V);
 let VOTE_KEY: bigint | null = null;
 const key = (): bigint => (VOTE_KEY ??= jointKey([1, 2, 3].map((i) => trusteePart(i, 2, seededRng(`sample-${i}`), VOTE_ID).public)));
-const POINTS = 10, TOP = 5;
-const voteTitle = (): string => t(V.several ? "vp_big" : V.kind === "points" || V.kind === "scores" || V.kind === "rank" || V.kind === "approve" ? "vp_order" : "vp_chair");
+const POINTS = 10, TOP = 5, WISH = 3;
+const voteTitle = (): string => t(V.several ? "vp_big" : V.kind === "points" || V.kind === "scores" || V.kind === "credits" || V.kind === "rank" || V.kind === "approve" ? "vp_order" : "vp_chair");
 setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: "", cover: "", edit: "" });
 /** A sample photo drawn here (never a real person), and a sample paper: a real PDF of one page. */
 const photo = (n: number): string => { const c = (k: string): string => getComputedStyle($("#screen")).getPropertyValue(k).trim(), [bg, ink] = [["--brand-subtle", "--brand-primary"], ["--bg-subtle", "--text-secondary"], ["--status-success-bg", "--status-success-text"]][n % 3]!; return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="${c(bg!)}"/><circle cx="48" cy="38" r="${15 + n}" fill="${c(ink!)}"/><path d="M14 96c0-22 15-32 34-32s34 10 34 32z" fill="${c(ink!)}"/></svg>`)}`; };
@@ -59,22 +59,22 @@ const crest = (): string => { const c = (k: string): string => getComputedStyle(
 const paper = (name: string, as: string): VtPaper => { const text = "BT /F1 24 Tf 72 720 Td (Hillside Cooperative) Tj ET", parts = ["<</Type/Catalog/Pages 2 0 R>>", "<</Type/Pages/Kids[3 0 R]/Count 1>>", "<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>", "<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>", `<</Length ${text.length}>>stream\n${text}\nendstream`]; let out = "%PDF-1.4\n"; const at = parts.map((p, i) => { const n = out.length; out += `${i + 1} 0 obj${p}endobj\n`; return n; }), x = out.length; out += `xref\n0 6\n0000000000 65535 f \n${at.map((n) => `${String(n).padStart(10, "0")} 00000 n \n`).join("")}trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`; return { name, as, file: `data:application/pdf;base64,${btoa(out)}` }; };
 /** One question of the ballot as the organiser set it: its own title, words, picture and papers, how many may be chosen, how the names stand. */
 interface Ask extends Omit<VbQuestion, "candidates"> { kind: VvBallot; names: VtChoice[]; title: string; words?: string; photo?: string; note?: string; papers?: VtPaper[]; way?: string }
-const METHOD: Partial<Record<VvBallot, string>> = { choose: "plurality", approve: "approval", rank: "irv", points: "cumulative", scores: "score" };
+const METHOD: Partial<Record<VvBallot, string>> = { choose: "plurality", approve: "approval", rank: "irv", points: "cumulative", scores: "score", credits: "quadratic" };
 const asks = (): Ask[] => {
   const works = [1, 2, 3].map((i) => ({ name: t(`vp_s${i}`) })), people = PEOPLE.map((name, i) => ({ name, about: t(`vp_s${i + 1}`) }));
-  if (!V.several) return [{ id: "main", kind: V.kind, method: METHOD[V.kind]!, title: "", blank: true, top: TOP, points: POINTS, names: V.kind === "choose" ? people : works }];
+  if (!V.several) return [{ id: "main", kind: V.kind, method: METHOD[V.kind]!, title: "", blank: true, top: V.kind === "credits" ? WISH : TOP, points: POINTS, names: V.kind === "choose" ? people : works }];
   return [{ id: "main", kind: "choose", method: "plurality", title: t("vp_chair"), blank: true, names: people.map((p, i) => ({ ...p, photo: photo(i), paper: paper(t("vp_plan"), `plan-${i + 1}.pdf`), video: `https://video.example.org/hillside-${i + 1}` })) },
     { id: "q2", kind: "choose", method: "yes_no", title: t("vp_fee"), words: t("vp_fee_w"), photo: hall(), papers: [paper(t("vp_report"), "report.pdf")], note: t("vp_note"), blank: true, way: "fixed", names: [{ name: t("vp_yes") }, { name: t("vp_no") }] },
     { id: "q3", kind: "approve", method: "approval", title: t("vp_order"), least: 1, most: 2, way: "alphabet", names: works }];
 };
 const kept = (k: number): { picked: number[]; given: Record<number, number> } => (k === V.at ? { picked: V.picked, given: V.given } : V.marks[k] ?? { picked: [], given: {} });
-const lookAt = (a: Ask, k: number): VvLook => { const m = kept(k); return vvLook(a.kind, a.names.length, a.kind === "points" || a.kind === "scores" ? m.given : m.picked, { top: TOP, points: POINTS, blank: a.blank, least: a.least, most: a.most }); };
+const lookAt = (a: Ask, k: number): VvLook => { const m = kept(k); return vvLook(a.kind, a.names.length, a.kind === "points" || a.kind === "scores" || a.kind === "credits" ? m.given : m.picked, { top: a.top ?? TOP, points: POINTS, blank: a.blank, least: a.least, most: a.most }); };
 const look = (): VvLook => lookAt(asks()[V.at]!, V.at);
 const contests = (): Contest[] => asks().map((a) => vbContest({ ...a, candidates: a.names.map((n) => n.name) }, a.id));
 const goAt = (k: number): void => { V.marks[V.at] = { picked: V.picked, given: V.given }; const m = V.marks[k] ?? { picked: [], given: {} }; V.at = k; V.picked = m.picked; V.given = m.given; V.tried = false; };
 const num = (n: number): string => new Intl.NumberFormat(W.htmlLang()).format(n);
 const o = (): VtLook => ({ t, esc, icon, num, online: S.online, when: (at) => `${C.date(at)}, ${C.clock(at)}`, pct: (bp) => new Intl.NumberFormat(W.htmlLang(), { style: "percent", maximumFractionDigits: 1 }).format(bp / 10000) });
-const views = (): VtBallotView[] => { const all = asks(); return all.map((a, k) => ({ title: voteTitle(), from: ORG, ballot: a.kind, choices: a.names, order: vbStanding(a.names.map((n) => n.name), a.way, `${V.seed}${k || ""}`, (_n, seed) => vvOrder(a.names.map((_, i) => `n${i}`), seed)), ...kept(k), top: TOP, points: POINTS, look: lookAt(a, k), tried: V.tried, large: V.large, at: k, of: all.length, question: a.title, words: a.words, photo: a.photo, note: a.note, papers: a.papers, least: a.least, most: a.most, way: a.way })); };
+const views = (): VtBallotView[] => { const all = asks(); return all.map((a, k) => ({ title: voteTitle(), from: ORG, ballot: a.kind, choices: a.names, order: vbStanding(a.names.map((n) => n.name), a.way, `${V.seed}${k || ""}`, (_n, seed) => vvOrder(a.names.map((_, i) => `n${i}`), seed)), ...kept(k), top: a.top ?? TOP, points: POINTS, look: lookAt(a, k), tried: V.tried, large: V.large, at: k, of: all.length, question: a.title, words: a.words, photo: a.photo, note: a.note, papers: a.papers, least: a.least, most: a.most, way: a.way })); };
 const REASONS = { r1: "vp_r_for", r2: "vp_r_against" } as const;
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 
@@ -82,7 +82,7 @@ function load(sample: Sample): void {
   S.sample = sample; Object.assign(V, JSON.parse(FRESH) as typeof V, { seed: vvSeed() });
   if (sample === "early" || sample === "soon" || sample === "closed") V.when = sample;
   if (sample === "voted") V.voted = true; if (sample === "bad_code") V.badCode = true;
-  if (sample.startsWith("ballot")) { V.view = "ballot"; V.several = sample.startsWith("ballot_several"); if (V.several) { V.marks = [{ picked: [1], given: {} }, { picked: [0], given: {} }]; const k = Number(sample.slice(-1)) - 1 || 0; V.at = k; V.picked = V.marks[k]?.picked ?? []; } V.kind = ({ ballot: "choose", ballot_many: "approve", ballot_rank: "rank", ballot_points: "points", ballot_scores: "scores" } as Record<string, VvBallot>)[sample] ?? "choose"; if (sample === "ballot_points") { V.given = { 0: 6, 1: 3 }; V.tried = true; } if (sample === "ballot_rank") V.picked = [2, 0]; }
+  if (sample.startsWith("ballot")) { V.view = "ballot"; V.several = sample.startsWith("ballot_several"); if (V.several) { V.marks = [{ picked: [1], given: {} }, { picked: [0], given: {} }]; const k = Number(sample.slice(-1)) - 1 || 0; V.at = k; V.picked = V.marks[k]?.picked ?? []; } V.kind = ({ ballot: "choose", ballot_many: "approve", ballot_rank: "rank", ballot_points: "points", ballot_scores: "scores", ballot_credits: "credits" } as Record<string, VvBallot>)[sample] ?? "choose"; if (sample === "ballot_points") { V.given = { 0: 6, 1: 3 }; V.tried = true; } if (sample === "ballot_rank") V.picked = [2, 0]; if (sample === "ballot_credits") V.given = { 0: 2, 1: 1 }; }
   if (sample.startsWith("review")) { V.view = "review"; if (sample === "review") V.picked = [1]; if (sample === "review_several") { V.several = true; V.marks = [{ picked: [1], given: {} }, { picked: [], given: {} }]; V.at = 2; V.picked = [0, 2]; } }
   if (sample === "test" || sample === "second") { V.view = sample; V.test = { id: "aB3dE6gH9jKm", seed: "5e".repeat(32), ballot: [] }; V.read = [[0, 1, 0]]; }
   if (sample === "done") { V.view = "done"; V.voted = true; V.receipt = "3f9a0c2e81bd".repeat(6).slice(0, 64); V.list = [V.receipt]; }
@@ -149,7 +149,7 @@ function act(a: string): void {
   if (v === "go") { const to = x as View; if (to === "review") { V.tried = true; if (look().stop) { draw(); return; } if (V.at < asks().length - 1) { goAt(V.at + 1); draw(); atQuestion(); return; } } if (to === "ballot" && V.view !== "review") { V.marks = []; V.at = 0; V.picked = []; V.given = {}; V.tried = false; } V.view = to; }
   if (v === "at") { goAt(i); V.view = "ballot"; draw(); atQuestion(); return; }
   if (v === "pick") V.picked = kind === "choose" ? [i] : V.picked.includes(i) ? V.picked.filter((p) => p !== i) : [...V.picked, i];
-  if (v === "more" || v === "less") { const used = Object.values(V.given).reduce((p, q) => p + q, 0), n = V.given[i] ?? (v === "more" && kind === "scores" ? -1 : 0); if (v === "less" && n > 0) V.given = { ...V.given, [i]: n - 1 }; if (v === "more" && (kind === "scores" ? n < TOP : used < POINTS)) V.given = { ...V.given, [i]: n + 1 }; }
+  if (v === "more" || v === "less") { const used = Object.values(V.given).reduce((p, q) => p + q, 0), n = V.given[i] ?? (v === "more" && kind === "scores" ? -1 : 0); if (v === "less" && n > 0) V.given = { ...V.given, [i]: n - 1 }; if (v === "more" && (kind === "scores" ? n < TOP : kind === "credits" ? n < WISH && vvCost(Object.values({ ...V.given, [i]: n + 1 })) <= WISH ** 2 : used < POINTS)) V.given = { ...V.given, [i]: n + 1 }; }
   if (v === "print") { printPage(vtReceiptPage({ title: voteTitle(), from: ORG, receipt: V.receipt, lang: W.htmlLang(), dir: $("#screen").getAttribute("dir") ?? "ltr" }, o())); return; }
   if (v === "large") V.large = !V.large; if (v === "read") { readOut(); return; }
   if (v === "cast") { if (S.online) { lock((b) => { arrive(b); }); return; } V.queued = [1]; lock((b) => { waiting = b; V.view = "done"; }); return; }

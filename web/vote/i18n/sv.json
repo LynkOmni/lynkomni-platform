@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Du kan rösta igen tills det stänger. Bara din sista röst räknas.",
   "vt_against": "Emot",
@@ -37,6 +37,7 @@
   "vt_contact": "Din e-post eller telefon i röstlängden",
   "vt_contest": "En tävling, inte ett val",
   "vt_copy": "Kopiera",
+  "vt_cost": "En röst på ett val kostar 1, två kostar 4 och tre kostar 9. Det visar hur viktigt det är för folk.",
   "vt_done": "Din röst finns på den offentliga listan.",
   "vt_e_points": "Använd alla {n} poäng, inte fler.",
   "vt_e_too_few": "Välj en för att fortsätta.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Do zamknięcia możesz głosować ponownie. Liczy się tylko ostatni głos.",
   "vt_against": "Przeciw",
@@ -37,6 +37,7 @@
   "vt_contact": "Twój e-mail lub telefon ze spisu",
   "vt_contest": "Konkurs, nie wybory",
   "vt_copy": "Kopiuj",
+  "vt_cost": "Jeden głos na wybór kosztuje 1, dwa kosztują 4, a trzy 9. Widać, jak bardzo ludziom zależy.",
   "vt_done": "Twój głos jest na publicznej liście.",
   "vt_e_points": "Wykorzystaj wszystkie {n} punktów, nie więcej.",
   "vt_e_too_few": "Wybierz jedną, aby przejść dalej.",

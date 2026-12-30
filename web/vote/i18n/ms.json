@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Anda boleh mengundi semula sehingga ditutup. Hanya undi terakhir dikira.",
   "vt_against": "Bantah",
@@ -37,6 +37,7 @@
   "vt_contact": "E-mel atau telefon anda dalam daftar",
   "vt_contest": "Pertandingan, bukan pilihan raya",
   "vt_copy": "Salin",
+  "vt_cost": "Satu undi untuk satu pilihan berharga 1, dua berharga 4 dan tiga berharga 9. Ini menunjukkan betapa orang mengambil berat.",
   "vt_done": "Undi anda ada dalam senarai awam.",
   "vt_e_points": "Gunakan semua {n} mata, jangan lebih.",
   "vt_e_too_few": "Pilih satu untuk teruskan.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Puteți vota din nou până la închidere. Contează doar ultimul vot.",
   "vt_against": "Împotrivă",
@@ -37,6 +37,7 @@
   "vt_contact": "E-mailul sau telefonul dumneavoastră din listă",
   "vt_contest": "Un concurs, nu alegeri",
   "vt_copy": "Copiați",
+  "vt_cost": "Un vot pentru o alegere costă 1, două costă 4, iar trei costă 9. Se vede cât de mult le pasă oamenilor.",
   "vt_done": "Votul dumneavoastră este pe lista publică.",
   "vt_e_points": "Folosiți toate cele {n} puncte, nu mai multe.",
   "vt_e_too_few": "Alegeți una ca să continuați.",

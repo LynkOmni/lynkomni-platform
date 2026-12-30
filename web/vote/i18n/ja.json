@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "締め切りまで投票し直せます。数えるのは最後の一票だけです。",
   "vt_against": "反対",
@@ -37,6 +37,7 @@
   "vt_contact": "名簿にあるメールまたは電話番号",
   "vt_contest": "選挙ではなくコンテストです",
   "vt_copy": "コピー",
+  "vt_cost": "同じ候補に一票なら1、二票なら4、三票なら9かかります。人々の思いの強さが分かります。",
   "vt_done": "あなたの票は公開リストにあります。",
   "vt_e_points": "{n} 点をちょうど使い切ってください。",
   "vt_e_too_few": "続けるには一つ選んでください。",

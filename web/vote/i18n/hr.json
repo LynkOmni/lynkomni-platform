@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Do zatvaranja možeš glasati ponovno. Vrijedi samo zadnji glas.",
   "vt_against": "Protiv",
@@ -37,6 +37,7 @@
   "vt_contact": "Tvoja e-pošta ili telefon s popisa",
   "vt_contest": "Natjecanje, ne izbori",
   "vt_copy": "Kopiraj",
+  "vt_cost": "Jedan glas za izbor stoji 1, dva stoje 4, a tri 9. Vidi se koliko je ljudima stalo.",
   "vt_done": "Tvoj glas je na javnom popisu.",
   "vt_e_points": "Iskoristi svih {n} bodova, ne više.",
   "vt_e_too_few": "Odaberi jedno za nastavak.",

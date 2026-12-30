@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Du kan stemme på nytt til den stenger. Bare den siste stemmen teller.",
   "vt_against": "Imot",
@@ -37,6 +37,7 @@
   "vt_contact": "E-posten eller telefonen din i manntallet",
   "vt_contest": "En konkurranse, ikke et valg",
   "vt_copy": "Kopier",
+  "vt_cost": "Én stemme på et valg koster 1, to koster 4 og tre koster 9. Det viser hvor viktig det er for folk.",
   "vt_done": "Stemmen din står på den offentlige listen.",
   "vt_e_points": "Bruk alle {n} poeng, ikke flere.",
   "vt_e_too_few": "Velg én for å fortsette.",

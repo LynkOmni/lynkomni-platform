@@ -1356,6 +1356,51 @@
    }
   },
   {
+   "ballot": "credits",
+   "marks": {
+    "0": 2,
+    "1": 2,
+    "2": 1
+   },
+   "rules": {},
+   "expect": {
+    "values": [
+     2,
+     2,
+     1
+    ],
+    "stop": null,
+    "warn": null
+   }
+  },
+  {
+   "ballot": "credits",
+   "marks": {
+    "0": 2,
+    "1": 2,
+    "2": 2
+   },
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "credits_over",
+    "warn": null
+   }
+  },
+  {
+   "ballot": "credits",
+   "marks": {
+    "0": 3,
+    "1": 1
+   },
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "credits_over",
+    "warn": null
+   }
+  },
+  {
    "ballot": "scores",
    "marks": {
     "0": -1

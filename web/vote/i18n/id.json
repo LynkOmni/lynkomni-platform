@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Anda bisa memilih lagi sampai ditutup. Hanya suara terakhir yang dihitung.",
   "vt_against": "Menolak",
@@ -37,6 +37,7 @@
   "vt_contact": "Email atau telepon Anda di daftar pemilih",
   "vt_contest": "Lomba, bukan pemilihan umum",
   "vt_copy": "Salin",
+  "vt_cost": "Satu suara untuk satu pilihan bernilai 1, dua bernilai 4, dan tiga bernilai 9. Ini menunjukkan seberapa peduli orang.",
   "vt_done": "Suara Anda ada di daftar publik.",
   "vt_e_points": "Gunakan semua {n} poin, jangan lebih.",
   "vt_e_too_few": "Pilih satu untuk lanjut.",

@@ -36,6 +36,7 @@ def look(ballot, options, marks, seats=1, top=None, points=None, blank=False, le
         return out(None, "points_over") if used > have else out(None, "points_left") if used < have else out(vals)
     height = top or (3 if ballot == "credits" else 5)
     if max(vals) > height: return out(None, "not_allowed")
+    if ballot == "credits" and sum(v * v for v in vals) > height ** 2: return out(None, "credits_over")   # the count refuses such a ballot
     given = sum(i in marks for i in n)
     return out(vals, None, "blank" if not given else "only_some" if ballot != "credits" and given < options else None)
 

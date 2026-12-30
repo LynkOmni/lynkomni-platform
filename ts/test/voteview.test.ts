@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { VOTER, vvLook } from "../src/votevoter.js";
+import { VOTER, vvCost, vvLook } from "../src/votevoter.js";
 import type { VvBallot, VvMarks } from "../src/votevoter.js";
 import { vtBadgeSvg, vtBallotHtml, vtCheckHtml, vtContestHtml, vtDoneHtml, vtDoorHtml, vtLostHtml, vtPetitionHtml, vtProblemHtml, vtReceiptPage, vtResultsHtml, vtReviewHtml, vtSecondHtml, vtSheetHtml, vtTalkHtml, vtTestAddress, vtTestHtml } from "../src/voteview.js";
 import type { VtBallotView, VtDoor, VtLook } from "../src/voteview.js";
@@ -62,4 +62,10 @@ test("several questions: which one it is, how many may be chosen, what stands be
 test("the organisation's logo stands on the first page and the results, and never on the ballot", () => {
   const pic = "data:image/webp;base64,AA"; assert.ok(door({ logo: pic }).includes(pic)); assert.ok(!door().includes("<img"));
   assert.ok(!/logo/.test(vtBallotHtml.toString()), "a ballot is never given one");
+});
+test("strong wishes: the voter sees what each vote costs, and can never spend more than the count accepts", () => {
+  // 9 points: two votes (4) and one vote (1) leave 4; a third vote for the first would make 9 + 1 = 10
+  const at = (given: Record<number, number>): string => vtBallotHtml({ title: "Wishes", from: "Co-op", ballot: "credits", choices: [{ name: "Park" }, { name: "Well" }], order: [0, 1], picked: [], given, top: 3, points: 0, look: vvLook("credits", 2, given, { top: 3, blank: true }), tried: false, large: false } as VtBallotView, o);
+  const off = (h: string, i: number): boolean => new RegExp(`data-act="vt:more:${i}"[^>]* disabled`).test(h); assert.deepEqual([off(at({ 0: 2, 1: 1 }), 0), off(at({ 0: 2, 1: 1 }), 1), off(at({ 0: 2 }), 0)], [true, false, false]);
+  assert.deepEqual([vvCost([2, 1]), vvLook("credits", 2, { 0: 3, 1: 1 }).stop, vvLook("credits", 2, { 0: 2, 1: 2 }).values], [5, "credits_over", [2, 2]]);
 });

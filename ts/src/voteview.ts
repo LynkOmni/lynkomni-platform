@@ -8,7 +8,7 @@ import { fieldMsgHtml, noticeHtml } from "./errorbox.js";
 import { outLinkHtml } from "./outlink.js";
 import { pictureHtml } from "./placeholder.js";
 import { qrSvg } from "./qr.js";
-import { VOTER } from "./votevoter.js";
+import { VOTER, vvCost } from "./votevoter.js";
 import type { VvBallot, VvLook } from "./votevoter.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
@@ -23,7 +23,7 @@ export interface VtBallotView { title: string; from: string; ballot: VvBallot; c
 const vtBtn = (o: VtLook, act: string, word: string, main = false, more = ""): string => `<button type="button" class="${main ? "primary" : "secondary"}"${/^(pass|check|lost|sheet|argue)$/.test(act) ? " data-send" : ""} data-act="vt:${act}"${more}><span>${o.esc(word)}</span></button>`;
 /** The organisation on top, on the first page and the results with its own logo; never on the ballot, and never its colours: this is where a
  *  private code is used, so it looks the same for every vote and an imitation stands out. */
-const vtHead = (o: VtLook, from: string, title: string, logo?: string | null): string => `<header class="vt-head"><p class="vt-from" data-names="off">${logo ? avatarHtml({ name: from, src: logo, shape: "square", size: "m", label: "" }) : ""}<span dir="auto">${o.esc(from)}</span></p><h1 data-names="off">${o.esc(title)}</h1></header>`;
+const vtHead = (o: VtLook, from: string, title: string, logo?: string | null): string => `<header class="vt-head"><p class="vt-from" data-names="off">${logo ? `<span aria-hidden="true">${avatarHtml({ name: from, src: logo, shape: "square", size: "m", label: "" })}</span>` : ""}<span dir="auto">${o.esc(from)}</span></p><h1 data-names="off">${o.esc(title)}</h1></header>`;
 const vtOff = (o: VtLook): string => (o.online ? "" : ` disabled data-why="${o.esc(o.t("fd_go_online"))}"`);
 const vtCard = (inner: string, cls = ""): string => `<section class="vt-card${cls ? ` ${cls}` : ""}" data-form>${inner}</section>`;
 const vtField = (o: VtLook, id: string, label: string, value: string, hint: string, extra = "", err: { text: string } | null = null): string =>
@@ -51,7 +51,7 @@ export function vtHowMany(v: Pick<VtBallotView, "least" | "most" | "choices">, t
 }
 const vtLead = (v: VtBallotView, o: VtLook): string => {
   const used = Object.values(v.given).reduce((a, b) => a + b, 0), many = vtHowMany(v, o.t), chosen = many ? ` ${o.t("vt_chosen", { n: o.num(v.picked.length) })}` : "";
-  return v.ballot === "choose" ? o.t("vt_pick_one") : v.ballot === "approve" ? (many || o.t("vt_pick_many")) + chosen : v.ballot === "rank" ? `${o.t("vt_pick_rank")}${many ? ` ${many}` : ""}${chosen}` : v.ballot === "points" ? o.t("vt_pick_points", { n: v.points, left: v.points - used }) : o.t("vt_pick_scores", { n: v.top });
+  return v.ballot === "choose" ? o.t("vt_pick_one") : v.ballot === "approve" ? (many || o.t("vt_pick_many")) + chosen : v.ballot === "rank" ? `${o.t("vt_pick_rank")}${many ? ` ${many}` : ""}${chosen}` : v.ballot === "points" ? o.t("vt_pick_points", { n: v.points, left: v.points - used }) : v.ballot === "credits" ? `${o.t("vt_pick_points", { n: v.top ** 2, left: v.top ** 2 - vvCost(Object.values(v.given)) })} · ${o.t("vt_cost")}` : o.t("vt_pick_scores", { n: v.top });
 };
 function vtStop(v: VtBallotView, o: VtLook): string {
   const s = v.look.stop; return s === "fewer" && (v.least || 1) === 1 ? o.t("vt_e_too_few") : s === "fewer" || s === "more" ? vtHowMany(v, o.t) : !s ? "" : s === "too_many" || s === "not_allowed" ? o.t("vt_e_too_many") : s === "too_few" ? o.t("vt_e_too_few") : o.t("vt_e_points", { n: v.points });
@@ -69,8 +69,8 @@ export function vtBallotHtml(v: VtBallotView, o: VtLook): string {
   const row = (i: number): string => {
     if (v.ballot === "choose" || v.ballot === "approve") return `<li><label class="vt-row${v.picked.includes(i) ? " on" : ""}">${v.ballot === "choose" ? `<input type="radio"` : `<input type="checkbox"`} name="vtPick" data-act="vt:pick:${i}"${v.picked.includes(i) ? " checked" : ""}>${face(i)}<span class="vt-who">${name(i)}</span></label>${vtMore(v.choices[i]!, o)}</li>`;
     if (v.ballot === "rank") { const at = v.picked.indexOf(i); return `<li><button type="button" class="vt-row${at >= 0 ? " on" : ""}" data-act="vt:pick:${i}" aria-pressed="${at >= 0}"><span class="vt-place">${at >= 0 ? esc(o.num(at + 1)) : ""}</span>${face(i)}<span class="vt-who">${name(i)}</span></button>${vtMore(v.choices[i]!, o)}</li>`; }
-    const n = v.given[i], most = v.ballot === "points" ? v.points : v.top;
-    return `<li><div class="vt-row${n ? " on" : ""}" role="group" aria-label="${esc(v.choices[i]!.name)}">${face(i)}<span class="vt-who">${name(i)}</span><span class="vt-step"><button type="button" class="secondary" data-act="vt:less:${i}" aria-label="${esc(v.choices[i]!.name)} −"${!n ? " disabled" : ""}>−</button><output aria-live="polite">${n === undefined ? "–" : esc(o.num(n))}</output><button type="button" class="secondary" data-act="vt:more:${i}" aria-label="${esc(v.choices[i]!.name)} +"${(n ?? 0) >= most ? " disabled" : ""}>+</button></span></div>${vtMore(v.choices[i]!, o)}</li>`;
+    const n = v.given[i], full = (n ?? 0) >= (v.ballot === "points" ? v.points : v.top) || (v.ballot === "credits" && vvCost(Object.values({ ...v.given, [i]: (n ?? 0) + 1 })) > v.top ** 2);
+    return `<li><div class="vt-row${n ? " on" : ""}" role="group" aria-label="${esc(v.choices[i]!.name)}">${face(i)}<span class="vt-who">${name(i)}</span><span class="vt-step"><button type="button" class="secondary" data-act="vt:less:${i}" aria-label="${esc(v.choices[i]!.name)} −"${!n ? " disabled" : ""}>−</button><output aria-live="polite">${n === undefined ? "–" : esc(o.num(n))}</output><button type="button" class="secondary" data-act="vt:more:${i}" aria-label="${esc(v.choices[i]!.name)} +"${full ? " disabled" : ""}>+</button></span></div>${vtMore(v.choices[i]!, o)}</li>`;
   };
   const papers = v.papers?.length ? `<div class="vt-more">${v.papers.map((p) => vtPaper(p, o)).join("")}</div>` : "", order = v.way === "alphabet" ? "vt_order_abc" : v.way === "fixed" ? "vt_order_fixed" : "vt_order";
   return vtCard(`${vtHead(o, v.from, v.title)}${v.note ? `<p class="vt-between" data-names="off">${esc(v.note)}</p>` : ""}${vtOf(v, o)}${v.question ? `<h2 class="vt-q" data-names="off" tabindex="-1">${esc(v.question)}</h2>` : ""}${v.photo ? pictureHtml(v.photo, v.question || v.title) : ""}${v.words ? `<p class="vt-words" data-names="off">${esc(v.words)}</p>` : ""}${papers}<div class="vt-tools">${vtBtn(o, "read", t("vt_aloud"))}<label class="vt-large"><input type="checkbox" data-act="vt:large"${v.large ? " checked" : ""}><span>${esc(t("vt_large"))}</span></label></div><p class="vt-lead" id="vtLead" role="status">${esc(vtLead(v, o))}</p>

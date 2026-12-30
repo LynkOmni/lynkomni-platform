@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Bis zum Ende können Sie erneut abstimmen. Nur die letzte Stimme zählt.",
   "vt_against": "Dagegen",
@@ -37,6 +37,7 @@
   "vt_contact": "Ihre E-Mail oder Telefonnummer im Verzeichnis",
   "vt_contest": "Ein Wettbewerb, keine Wahl",
   "vt_copy": "Kopieren",
+  "vt_cost": "Eine Stimme für eine Wahl kostet 1, zwei kosten 4 und drei kosten 9. So zeigt sich, wie wichtig es den Leuten ist.",
   "vt_done": "Ihre Stimme steht auf der öffentlichen Liste.",
   "vt_e_points": "Verwenden Sie alle {n} Punkte, nicht mehr.",
   "vt_e_too_few": "Wählen Sie eine, um fortzufahren.",

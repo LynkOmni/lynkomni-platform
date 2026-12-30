@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Unaweza kupiga kura tena hadi ifungwe. Kura yako ya mwisho tu ndiyo inahesabiwa.",
   "vt_against": "Ninapinga",
@@ -37,6 +37,7 @@
   "vt_contact": "Barua pepe au simu yako kwenye daftari",
   "vt_contest": "Shindano, si uchaguzi",
   "vt_copy": "Nakili",
+  "vt_cost": "Kura moja kwa chaguo hugharimu 1, mbili 4 na tatu 9. Huonyesha jinsi watu wanavyojali.",
   "vt_done": "Kura yako iko kwenye orodha ya umma.",
   "vt_e_points": "Tumia pointi zote {n}, zisizidi.",
   "vt_e_too_few": "Chagua moja ili uendelee.",

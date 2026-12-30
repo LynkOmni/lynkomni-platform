@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Wisq'akunankama yapamanta votayta atinki. Qhipa votollam yupasqa.",
   "vt_against": "Mana nini",
@@ -37,6 +37,7 @@
   "vt_contact": "Listapi correoyki utaq telefonoyki",
   "vt_contest": "Atipanakuy, mana akllanakuychu",
   "vt_copy": "Copiay",
+  "vt_cost": "Huk akllay 1 chaniyuq, iskay 4, kimsa 9. Runakuna hayka munasqankutam qhawachin.",
   "vt_done": "Votoykiqa llapapaq listapi kachkan.",
   "vt_e_points": "Llapan {n} puntota llamk'achiy, ama yallispa.",
   "vt_e_too_few": "Qatipanaykipaq hukta akllay.",

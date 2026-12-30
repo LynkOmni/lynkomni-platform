@@ -15,6 +15,8 @@ export type VvBallot = "choose" | "approve" | "rank" | "points" | "scores" | "gr
 export type VvMarks = readonly number[] | Readonly<Record<number, number>>;
 export interface VvLook { values: number[] | null; stop: string | null; warn: string | null }
 export interface VvRules { top?: number | null; points?: number | null; blank?: boolean; least?: number | null; most?: number | null }
+/** What a ballot of strong wishes has spent: each number of votes costs its square. The count refuses a ballot over the credits, so the voter is held to them here. */
+export const vvCost = (vals: readonly number[]): number => vals.reduce((a, b) => a + b * b, 0);
 export function vvLook(ballot: VvBallot, options: number, marks: VvMarks, o: VvRules = {}): VvLook {
   const out = (values: number[] | null, stop: string | null = null, warn: string | null = null): VvLook => ({ values: stop ? null : values, stop, warn }), n = Array.from({ length: options }, (_, i) => i);
   if (ballot === "choose" || ballot === "approve" || ballot === "rank") {
@@ -30,6 +32,7 @@ export function vvLook(ballot: VvBallot, options: number, marks: VvMarks, o: VvR
   if (vals.some((v) => !Number.isInteger(v) || v < 0)) return out(null, "not_allowed");
   if (ballot === "points") { const have = o.points || options, used = vals.reduce((a, b) => a + b, 0); return used > have ? out(null, "points_over") : used < have ? out(null, "points_left") : out(vals); }
   if (Math.max(...vals) > (o.top || (ballot === "credits" ? 3 : 5))) return out(null, "not_allowed");
+  if (ballot === "credits" && vvCost(vals) > (o.top || 3) ** 2) return out(null, "credits_over");
   return out(vals, null, !given ? "blank" : ballot !== "credits" && given < options ? "only_some" : null);
 }
 export const vvOrder = (candidates: readonly string[], seed: string): number[] => candidates.map((c, i) => [vvHash("order", seed, c), i] as const).sort((a, b) => vvByText(a[0], b[0]) || a[1] - b[1]).map((x) => x[1]);

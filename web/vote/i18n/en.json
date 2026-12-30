@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "You can vote again until it closes. Only your last vote counts.",
   "vt_against": "Against",
@@ -37,6 +37,7 @@
   "vt_contact": "Your email or phone on the roll",
   "vt_contest": "A contest, not an election",
   "vt_copy": "Copy",
+  "vt_cost": "One vote for a choice costs 1, two cost 4 and three cost 9. It shows how much people care.",
   "vt_done": "Your vote is on the public list.",
   "vt_e_points": "Use all {n} points, and no more.",
   "vt_e_too_few": "Choose one to go on.",

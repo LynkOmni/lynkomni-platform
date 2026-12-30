@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "538a1a0643ffc771e934467cd8d71c8acd30a56f49468eb5a7f58ee92cd3cf1d",
+ "source_sha256": "b145722ece510baf44926ea83d63baef9d29c92aab23da226ba71dd8dd9a975c",
  "texts": {
   "vt_again": "Pode votar de novo até ao fecho. Só conta o último voto.",
   "vt_against": "Contra",
@@ -37,6 +37,7 @@
   "vt_contact": "O seu e-mail ou telefone nos cadernos",
   "vt_contest": "Um concurso, não uma eleição",
   "vt_copy": "Copiar",
+  "vt_cost": "Um voto numa escolha custa 1, dois custam 4 e três custam 9. Mostra quanto isso importa às pessoas.",
   "vt_done": "O seu voto está na lista pública.",
   "vt_e_points": "Use os {n} pontos, nem mais um.",
   "vt_e_too_few": "Escolha uma para continuar.",

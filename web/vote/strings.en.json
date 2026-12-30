@@ -129,5 +129,6 @@
  "vt_video": "Video of {name}",
  "vt_blank_one": "Left blank.",
  "vt_chosen": "Chosen: {n}.",
- "vt_print": "Print"
+ "vt_print": "Print",
+ "vt_cost": "One vote for a choice costs 1, two cost 4 and three cost 9. It shows how much people care."
 }
