@@ -410,6 +410,18 @@ export class LiveAir {
     return { out_s, out_n: Math.min(outs.length, L.history), air_s, air_n: air === null ? a.flights : Math.min(airs.length, L.history), in_s, in_n: Math.min(ins.length, L.history), from: air === null ? a.source : "confirmed_logs", take_off, landing, on_stand: in_s === null ? null : landing + in_s, late_s: Math.max(0, landing - f.deadline), estimate: true };
   }
 
+  /** Moves flights that have not left, all together or none: the aircraft must be free at each new time. */
+  retime(moves: readonly { flight: string; by_s: number }[], by: string): AvRes {
+    const list = moves.map((m) => ({ f: this.flight(m.flight), d: m.by_s }));
+    if (!this.may(by, "operate")) return avNo("not_allowed");
+    if (!list.length || list.some((x) => !x.f || x.f.state !== "planned")) return avNo("state");
+    if (list.some((x) => !Number.isSafeInteger(x.d) || Math.abs(x.d) > AV.plus.shift_max_s || x.f!.leave + x.d < this.now())) return avNo("times");
+    const at = (f: AvFlight): number => list.find((x) => x.f === f)?.d ?? 0, live = this.flights.filter((f) => f.state === "planned" || f.state === "airborne");
+    if (list.some((x) => live.some((g) => g !== x.f && g.craft === x.f!.craft && g.leave + at(g) < x.f!.deadline + x.d && x.f!.leave + x.d < g.deadline + at(g)))) return avNo("craft_taken");
+    for (const x of list) { x.f!.leave += x.d; x.f!.deadline += x.d; }
+    return { ok: true };
+  }
+
   // ---- weather, from the partner only
   setLimits(craft: string, x: AvLimits, by: string): AvRes {
     const c = this.craft(craft), v = Object.values(x).filter((n) => n !== undefined);

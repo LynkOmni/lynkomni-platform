@@ -138,5 +138,22 @@
    "unknown"
   ],
   "rule": "The forecast comes only from the weather partner with its source and time, for the place of take-off around the time of leaving and for the place of landing around the arrival. It is read against the limits the owner set for the aircraft. An old, missing or incomplete forecast, or a limit nobody set, is unknown. Within the limits is never called safe or allowed: the pilot decides."
+ },
+ "plus": {
+  "places_max": 500,
+  "routes_max": 200,
+  "stops": [2, 30],
+  "note_max": 200,
+  "past_days": [1, 3, 7],
+  "fuel_least": 3,
+  "turn_s": 1800,
+  "turn_range_s": [0, 43200],
+  "shift_max_s": 86400,
+  "field_m": 3000,
+  "slow_mms": 1000,
+  "taxi_mms": 20000,
+  "notices": ["moves", "took_off", "landed", "parked", "clash", "forecast", "paper"],
+  "always": ["late", "fuel", "grounded"],
+  "rule": "A day shows each aircraft's flights side by side with the time it needs on the ground between them. Moving a flight first shows every other flight of the same aircraft or pilot that would no longer fit, and nothing moves until a person says so. That a flight moves off, takes off, lands and parks is read from the aircraft's own tracker and is always an estimate; the pilot's log stays the record. Each person chooses the notices they want; what may mean danger can never be switched off."
  }
 }

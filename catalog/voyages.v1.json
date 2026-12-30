@@ -71,5 +71,17 @@
  "catches": {
   "differs_bp": 1000,
   "rule": "A catch is written by species in grams, kept and returned. What was landed is put beside what was kept, and a difference above ten percent says Please check."
+ },
+ "plus": {
+  "places_max": 500,
+  "routes_max": 200,
+  "stops": [2, 30],
+  "note_max": 200,
+  "past_days": [1, 3, 7],
+  "fuel_least": 3,
+  "stay_h_max": 720,
+  "notices": ["left_port", "arrived", "entered", "left_area", "stayed", "forecast", "paper"],
+  "always": ["late", "off_route", "silent", "overboard", "anchor"],
+  "rule": "A route is the business's own drawing between its own ports: distances and times are estimates at the boat's usual speed, and it is never a chart. An own area on the way is named before the voyage is planned. The fuel a route needs comes only from the boat's own ended voyages, and from fewer than three nothing is said. Each person chooses the notices they want; what may mean danger can never be switched off. Past days show only what the boat's own tracker sent, gaps shown as gaps, to the owner, a manager or the skipper of that voyage."
  }
 }
