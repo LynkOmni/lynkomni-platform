@@ -1,7 +1,6 @@
 /** What one ballot holds (LynkVote, every option on screen, piece 1; catalog/vote.v1.json ballot): several questions under one receipt, how many
  *  may be chosen, and the words, photos and papers beside the names. The port of core/vote_ballot.py, checked against
  *  contract/vectors/vote-voter.v1.json. */
-import { clPage } from "./checkoutlink.js";
 import { VOTE } from "./vote.generated.js";
 import type { Contest } from "./votecrypto.js";
 
@@ -14,6 +13,8 @@ export type VbProblem = [number, number | null, string, string];
 const vbInt = (x: unknown, lo: number, hi: number): x is number => typeof x === "number" && Number.isInteger(x) && x >= lo && x <= hi;
 const vbText = (x: unknown): string => String(x ?? "").split(/\s+/).filter(Boolean).join(" ");
 const vbLong = (x: unknown): number => [...String(x ?? "").trim()].length;
+/** A web address the leaving notice can open: https, a name with a full stop, nothing odd in it (core/checkout_link.py web_page). */
+const vbPage = (t: string): boolean => t.length <= 500 && /^https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?::443)?(\/[^\s<>"'\\]*)?$/i.test(t) && !/^https:\/\/[\d.]+(?::443)?(\/|$)/.test(t);
 const vbRange = (lo: number, hi: number): number[] => Array.from({ length: Math.max(0, hi - lo + 1) }, (_, i) => lo + i);
 
 export const vbKind = (method: string): string => (VOTE.methods as Record<string, { ballot: string }>)[method]?.ballot ?? "choose";
@@ -37,7 +38,7 @@ export function vbShowProblems(show: readonly VbShow[], qs: readonly Pick<VbQues
   show.forEach((x, i) => {
     if (i && !vbText(x.title)) out.push([i, null, "title", "empty"]); for (const k of ["title", "words", "note"] as const) if (vbLong(x[k]) > VBL[k]) out.push([i, null, k, "long"]);
     if (!(VBALLOT.order_ways as readonly string[]).includes(x.order || "each")) out.push([i, null, "order", "kind"]); if ((x.names ?? []).length > qs[i]!.candidates.length) out.push([i, null, "names", "number"]);
-    (x.names ?? []).forEach((y, n) => { if (vbLong(y.about) > VBL.about) out.push([i, n, "about", "long"]); if (vbText(y.video) && !clPage(y.video!)) out.push([i, n, "video", "address"]); if ([...vbText(y.paper?.name)].length > VBL.paper) out.push([i, n, "paper", "long"]); });
+    (x.names ?? []).forEach((y, n) => { if (vbLong(y.about) > VBL.about) out.push([i, n, "about", "long"]); if (vbText(y.video) && !vbPage(vbText(y.video))) out.push([i, n, "video", "address"]); if ([...vbText(y.paper?.name)].length > VBL.paper) out.push([i, n, "paper", "long"]); });
   }); return out;
 }
 /** How many names have less beside them than the others of their question. */

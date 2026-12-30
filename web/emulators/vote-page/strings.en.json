@@ -12,5 +12,11 @@
  "vp_pet_text": "Children cross a busy road every morning.",
  "vp_r_for": "Families are free that day.",
  "vp_r_against": "Staff need a day of rest.",
- "vp_con": "Best market stall"
+ "vp_con": "Best market stall",
+ "vp_big": "Yearly vote",
+ "vp_fee": "Raise the yearly fee?",
+ "vp_fee_w": "The fee pays for the hall and the evening classes.",
+ "vp_report": "Report for the year",
+ "vp_note": "Now two questions about next year.",
+ "vp_plan": "My plan"
 }

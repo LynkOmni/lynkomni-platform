@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { VOTER, vvLook } from "../src/votevoter.js";
 import type { VvBallot, VvMarks } from "../src/votevoter.js";
-import { vtBadgeSvg, vtBallotHtml, vtCheckHtml, vtContestHtml, vtDoneHtml, vtDoorHtml, vtLostHtml, vtPetitionHtml, vtProblemHtml, vtResultsHtml, vtReviewHtml, vtSecondHtml, vtSheetHtml, vtTalkHtml, vtTestAddress, vtTestHtml } from "../src/voteview.js";
+import { vtBadgeSvg, vtBallotHtml, vtCheckHtml, vtContestHtml, vtDoneHtml, vtDoorHtml, vtLostHtml, vtPetitionHtml, vtProblemHtml, vtReceiptPage, vtResultsHtml, vtReviewHtml, vtSecondHtml, vtSheetHtml, vtTalkHtml, vtTestAddress, vtTestHtml } from "../src/voteview.js";
 import type { VtBallotView, VtDoor, VtLook } from "../src/voteview.js";
 
 const pack = (p: string): Record<string, string> => JSON.parse(readFileSync(new URL(`../../../web/${p}/strings.en.json`, import.meta.url), "utf8")) as Record<string, string>;
-const WORDS: Record<string, string> = { ...pack("shell"), ...pack("fields"), ...pack("vote") };
+const WORDS: Record<string, string> = { ...pack("shell"), ...pack("fields"), ...pack("vote"), back: pack("pos")["back"]!, change: pack("pos")["change"] ?? "Change" };
 /** Every word a page asks for must exist, with every place in it filled. */
 const t = (k: string, v: Record<string, string | number> = {}): string => { const w = WORDS[k]; assert.ok(w, `the word ${k} exists`); const s = w.replace(/\{(\w+)\}/g, (_, n: string) => { assert.ok(n in v, `${k} is told ${n}`); return String(v[n]); }); return s; };
 const o: VtLook = { t, esc: (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), icon: (id) => `<i data-ic="${id}"></i>`, when: (at) => `day ${at}`, num: String, pct: (bp) => `${bp / 100}%`, online: true };
@@ -30,7 +30,7 @@ test("the review shows the choice before anything is locked, warns about a blank
 });
 test("the test's secret travels only after the #, and the second device shows what was locked", () => {
   const a = vtTestAddress("b1", "seed"); assert.ok(a.startsWith(`https://${VOTER.address.host}${VOTER.address.check}#`)); assert.equal(a.split("#")[1], "b1.seed"); assert.doesNotMatch(a.split("#")[0]!, /seed|\?/); assert.match(vtTestHtml(a, o), /<svg class="qr-code"/); assert.doesNotMatch(vtTestHtml(a, o).replace(/<svg[\s\S]*?<\/svg>/, ""), /seed/);
-  assert.match(vtSecondHtml({ ...ballot("choose", []), title: "Chair", read: [0, 1, 0] }, o), /Jean/); assert.doesNotMatch(vtSecondHtml({ ...ballot("choose", []), title: "Chair", read: null }, o), /Jean/);
+  assert.match(vtSecondHtml({ asked: [ballot("choose", [])], title: "Chair", read: [[0, 1, 0]] }, o), /Jean/); assert.doesNotMatch(vtSecondHtml({ asked: [ballot("choose", [])], title: "Chair", read: null }, o), /Jean/);
 });
 test("the receipt and the badge never carry a choice, and a vote kept offline is never called done", () => {
   const d = { title: "Chair", receipt: "abcdef0123456789", queued: false, kept: false, again: true, check: "", signedIn: true }, h = vtDoneHtml(d, o); assert.match(h, /abcdef01 23456789/); assert.doesNotMatch(h, /Jean|Rose|Amina/);
@@ -48,4 +48,13 @@ test("results wait for the count and say when small groups are left out; a petit
   const r = { title: "Chair", from: "Co-op", ready: true, certified: true, rows: [{ name: "Jean", votes: 212, share_bp: 5096, won: true }], blank: 9, turnout_bp: 6300, not_counted: 4, groups: [], hidden: 1 }; assert.match(vtResultsHtml(r, o), /212/); assert.match(vtResultsHtml(r, o), /Small groups/); assert.doesNotMatch(vtResultsHtml({ ...r, ready: false }, o), /212|Jean/);
   const p = { title: "Crossing", text: "x", signed: 1500, goal: 1500, mine: false, name: false, open: true }; assert.match(vtPetitionHtml(p, o), /goal is reached/); assert.match(vtPetitionHtml(p, o), /vt:sign/); assert.doesNotMatch(vtPetitionHtml({ ...p, open: false }, o), /vt:sign/); assert.match(vtPetitionHtml({ ...p, mine: true }, o), /vt:unsign/);
   const c = { title: "Stall", choices: [{ name: "A" }], picked: 0, free: true, count: 10, price: "$5.00", pay: "" as const, soon: "" }; assert.match(vtContestHtml(c, o), /not an election/); assert.doesNotMatch(vtContestHtml({ ...c, pay: "sent" }, o), /data-act="vt:buy"/); assert.match(vtContestHtml(c, off), /vt:buy" disabled/); assert.doesNotMatch(vtContestHtml({ ...c, soon: "<p>soon</p>" }, o), /\$5/);
+});
+
+test("several questions: which one it is, how many may be chosen, what stands beside the names, and a way back to each", () => {
+  const paper = { name: "By-laws <x>", file: "data:application/pdf;base64,AA==", as: "a.pdf" }, names = [{ name: "Amina", photo: "data:image/png;base64,AA==", video: "https://video.example/a", paper }, { name: "Jean" }, { name: "Rose" }];
+  const q2 = ballot("approve", [0], { at: 1, of: 3, question: "Which two?", words: "Read first", note: "Next part", papers: [paper], least: 2, most: 2, choices: names, look: vvLook("approve", 3, [0], { least: 2, most: 2 }), tried: true, way: "alphabet" }), h = vtBallotHtml(q2, o);
+  assert.match(h, /Question 2 of 3/); assert.match(h, /Which two\?/); assert.match(h, /Choose exactly 2\. Chosen: 1\./); assert.match(h, /alphabetical order/); assert.match(h, /data-act="vt:at:0"/); assert.match(h, /By-laws &#60;x/); assert.match(h, /https:\/\/video\.example\/a/); assert.equal(h.match(/vt-face/g)?.length, 3, "a name with no photo keeps the same room"); assert.match(h, /data-form/);
+  const words = (least: number | null, most: number | null): string => vtBallotHtml({ ...q2, tried: false, least, most }, o); assert.match(words(1, 2), /Choose up to 2/); assert.match(words(2, null), /Choose at least 2/); assert.doesNotMatch(words(null, null), /Chosen:/);
+  const r = vtReviewHtml([ballot("choose", [1], { question: "Chair", of: 3 }), { ...ballot("choose", []), question: "Fee", at: 1, of: 3 }, q2], o, false); assert.match(r, /vt:at:0/); assert.match(r, /vt:at:2/); assert.match(r, /blank vote/); assert.equal(r.match(/data-act="vt:cast"/g)?.length, 1);
+  const p = vtReceiptPage({ title: "Chair", from: "Co-op", receipt: "abcdef0123456789", lang: "en", dir: "ltr" }, o); assert.match(p, /abcdef01 23456789/); assert.doesNotMatch(p, /Jean|Amina|Rose/); assert.match(p, /never how you voted/);
 });

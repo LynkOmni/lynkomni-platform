@@ -118,5 +118,16 @@
  "vt_ask_who_a": "Only you decide. LynkAssist never suggests a choice.",
  "vt_ask_arrived": "Did my vote arrive?",
  "vt_ask_arrived_a": "Your receipt is on the public list. Check it whenever you like.",
- "vt_ask_code_a": "Ask for a new one on the vote’s page. The old one stops working."
+ "vt_ask_code_a": "Ask for a new one on the vote’s page. The old one stops working.",
+ "vt_question": "Question {n} of {all}",
+ "vt_exactly": "Choose exactly {n}.",
+ "vt_between": "Choose from {a} to {b}.",
+ "vt_at_least": "Choose at least {n}.",
+ "vt_up_to": "Choose up to {n}.",
+ "vt_order_abc": "The names are in alphabetical order.",
+ "vt_order_fixed": "The names are in the order the organiser wrote them.",
+ "vt_video": "Video of {name}",
+ "vt_blank_one": "Left blank.",
+ "vt_chosen": "Chosen: {n}.",
+ "vt_print": "Print"
 }
