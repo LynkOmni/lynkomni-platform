@@ -740,3 +740,8 @@ test("one company under several names, a name with a second meaning, pages as pl
   // by hand: 15 of 20 by the 10th goes on to 20 on day 14; 5 of 20 lasts the month; nothing is said in the first four days
   const day = (today: string, used: number): string => { w.today = today; w.ai.accounts = [{ assistant: "a", name: "A", most: 20, used, state: "on" }]; v.page = "setup"; return plain(v.draw()); }; assert.match(day("2026-12-10", 15), /At this pace it is used up on [^<]*14/); assert.ok(!day("2026-12-10", 5).includes("At this pace")); assert.ok(!day("2026-12-04", 15).includes("At this pace")); assert.ok(!day("2026-12-10", 20).includes("At this pace"));
 });
+test("whose websites assistants use, and a page planned from a question where only others are named", () => {
+  const { v, w } = make(), q = w.live, plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "answers"; const h = plain(v.draw()), i = h.indexOf(W["qy_vm"]!); assert.ok(i > 0); const c = h.slice(i, i + 4000);
+  for (const x of ["9 (21%)", "12 (29%)", "21 (50%)", W["qy_vp"]!, "4 / 11"]) assert.ok(c.replace(/\s%/g, "%").includes(x), x); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_vm"]!));
+  const lost = w.ai.result.lost![0]!.question, act = `planask:${lost}`; assert.ok(h.includes(`data-qy="${act}"`)); v.act(act); assert.equal(v.note!.ok, true); assert.ok(q.writing(w.site).some((x) => x.word === qyNorm(lost) && x.month === w.today.slice(0, 7))); assert.ok(!plain(v.draw()).includes(`data-qy="${act}"`)); v.who = "Lina"; assert.ok(!v.draw().includes("planask:"));
+});

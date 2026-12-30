@@ -118,6 +118,14 @@ class Ask(unittest.TestCase):
         try: self.go("name", name="Good Oven", mine=False, also=["GoodOven"]); self.assertEqual(self.q.db.execute("select count(*) from qy_answer where stale=1").fetchone()[0], 3); self.a.step("m", T); self.assertEqual(rows()["Q3?"][1], ["Good Oven"])
         finally: self.a._again.__globals__["R"]["recount"] = old
 
+    def test_whose_websites_stand_behind_the_answers(self):
+        """By hand: week 1 own 2 (one a subdomain), rival 2 (one by address, one spelled like a name), others 1; week 2 own 0, rival 1, others 4."""
+        self.go("question", question="A", fact=None); self.go("question", question="B", fact=None); self.go("name", name="Sun Bakery", mine=False, also=["SunBakes"]); self.go("rival", address="https://good-oven.example"); self.on()
+        w = lambda *l: {"ok": True, "text": "x", "cited": [f"https://{h}/p" for h in l]}
+        self.s.say = {"A": w(S, f"shop.{S}", "www.good-oven.example"), "B": w("sun-bakes.example", "news.example", "news.example")}; self.a.step("m", T); r = self.a.result("m", S, T)["whose"]; self.assertEqual((r["now"], [x[1:] for x in r["weeks"]]), ([2, 2, 1], [[2, 2, 1]]))
+        self.s.say = {"A": w("menu.good-oven.example", "a.example", "b.example"), "B": w("news.example", f"not{S}")}; self.a.step("m", T + 7 * Q.DAY); r = self.a.result("m", S, T + 7 * Q.DAY)["whose"]; self.assertEqual((r["now"], [x[1:] for x in r["weeks"]]), ([2, 3, 5], [[2, 2, 1], [0, 1, 4]]))
+        self.assertIsNone(self.a.result("m", S, T + 120 * Q.DAY)["whose"], "nothing in the time looked at")
+
     def test_a_refused_key_stops_and_a_busy_one_waits(self):
         self.go("question", question="A", fact=None); self.on(); self.s.say = {"A": {"ok": False, "why": "busy"}}; self.assertEqual(self.a.step("m", T), 0); self.assertEqual(self.a.accounts("m", T)[0]["state"], "on"); self.s.say = {"A": {"ok": False, "why": "key"}}; self.a.step("m", T); self.assertEqual(self.a.accounts("m", T)[0]["state"], "key"); n = len(self.s.asked); self.a.step("m", T); self.assertEqual(len(self.s.asked), n)
         self.q.forget("m"); self.assertFalse([t for t in A.QueryAsk.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])
