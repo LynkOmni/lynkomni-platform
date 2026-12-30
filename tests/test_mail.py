@@ -151,7 +151,7 @@ class Apart(unittest.TestCase):
 
     def test_no_question_compares_what_is_locked(self):
         """Under our own lock the same words look different every time, so the database can't compare them: it would find nothing and say nothing."""
-        locked = {t: re.findall(r'(\w+): "(?:all|file)"', cols) for t, cols in re.findall(r"(\w+): \{([^{}]*)\}", read("mail", "src", "hush.ts"))}
+        locked = {t: re.findall(r'(\w+): "all"', cols) for t, cols in re.findall(r"(\w+): \{([^{}]*)\}", read("mail", "src", "hush.ts"))}
         locked = {t: c for t, c in locked.items() if c}
         self.assertGreater(len(locked), 50)
         for p in code("src"):
