@@ -13,7 +13,7 @@ const lno = (why: string): LnRes => ({ ok: false, why }), lwhole = (n: number, l
 
 export class LineOps {
   bags = new Map<string, LnBag>(); contracts = new Map<string, LnContract>(); costs = new Map<string, LnCosts>(); asked = new Map<string, LnAsked>(); quiet = new Set<string>(); care: { ticket: string; by: string; t: number; luggage: string[] }[] = [];
-  constructor(public L: LiveLine) {}
+  constructor(public L: LiveLine) { L.bags_of = (ids) => { this.follow(); return [...this.bags.values()].filter((b) => ids.has(b.ticket)).map((b) => ({ price: b.price, handed: b.steps.length > 0, kg: b.steps.at(-1)?.step === "given" ? 0 : b.kg })); }; L.load_of = (trip, from, to) => this.load(trip, from, to); }
   private rules(t: LnTicket) { return this.L.route(this.L.trips.get(t.trip)!).rules; }
 
   // ---- luggage

@@ -108,11 +108,48 @@ def day(seed, zone, rules):
     return {"zone": zone, "steps": steps, "end": was}
 
 
+
+def offer_day(seed, zone, rules):
+    """Kinds of ticket, another trip at the price seen, and what giving it back costs."""
+    rnd = random.Random(seed); w = {"t": T, "c": 0}; steps = []
+    def code(): w["c"] += 1; return f"C{w['c']}"
+    e = Lines(PEOPLE, lambda: w["t"], code, lambda c: "#" + c)
+    def act(op, *a): a = json.loads(json.dumps(a)); r = getattr(e, op)(*json.loads(json.dumps(a))); steps.append({"t": w["t"], "op": op, "a": a, "out": json.loads(json.dumps(r))}); return r
+    names = ["Kigali", "Muhanga", "Huye", "Kabale"]; stops = [{"name": n, "min": i * 50, "zone": zone, "country": "RW"} for i, n in enumerate(names)]
+    r = [act("add_route", {"name": n, "company": c, "currency": "RWF", "stops": stops, "rules": rules, "fares": [{"from": 0, "upto": u}], "papers": None}, "o")["id"] for n, c, u in (("A", "Volta", [0, 1003, 2507, 6011]), ("B", "Volta", [0, 1503, 3001, 7001]), ("C", "Other", [0, 1, 2, 3]))]
+    kinds = {"low": -1000, "free": 1500}; act("set_offer", r[0], {"kinds": kinds, "facts": ["wifi", "toilet"]}, "o"); act("set_offer", r[1], {"kinds": {"low": None, "free": 777}, "facts": []}, "m"); [act("set_offer", r[0], x, by) for x, by in (({"kinds": kinds, "facts": ["pool"]}, "o"), ({"kinds": {"low": 5, "free": 1}, "facts": []}, "o"), ({"kinds": {"low": None}, "facts": []}, "o"), ({"kinds": kinds, "facts": []}, "d"))]
+    v = [act("add_vehicle", {"name": f"V{k}", "owner": "Ada", "seats": [{"no": str(i + 1), "kind": "wheelchair" if i == 0 else "normal", "add": 150 if i == 3 else 0} for i in range(k)], "lift": True, "hold_kg": 90}, "m")["id"] for k in (4, 7)]; act("set_night", r[0], None, 401, "m"); act("set_deck", v[1], 2000, 40000, "m"); act("set_cars", r[1], {"car": 150}, "m")
+    trips = [x["id"] for x in (act("add_trip", {"route": r[i % 5 // 2], "vehicle": v[i % 2], "driver": f"D{i}", "date": f"2026-12-{8 + i // 4:02d}", "minute": 12 * 60 + i % 4 * 95}, "o") for i in range(20)) if x["ok"]]; ids = []; O = e.s["orders"]
+    for n in range(260):
+        w["t"] += rnd.choice([60, 600, 1800, 3600]); k = rnd.random(); pool = [t for t in trips if e.at(t, 0) > w["t"]] or trips[-2:]; trip = rnd.choice(pool[:7]); some = lambda: rnd.choice(ids[-9:]) if ids else "or0"
+        if k < .4:
+            a = rnd.randrange(3); people = [{"who": f"p{n}-{j}", "age": rnd.choice([1, 8, 30, 70])} for j in range(rnd.choice([1, 1, 2, 3]))]
+            for p in people:
+                if p["age"] == 1 and len(people) > 1: p["lap"] = True
+            h = act("hold", trip, a, rnd.randrange(a + 1, 4), people, f"cu{n}", f"k{n}", "lynkbooking", None, rnd.choice(["", "TEN"]), None, rnd.choice(["", "low", "free", "free"]))
+            if h["ok"]:
+                ids.append(h["id"]); x = e.ticket(O[h["id"]]["tickets"][0])
+                if rnd.random() < .3: act("add_bag", x["id"], rnd.choice(["big", "bicycle"]), rnd.choice([15, 30]), "c")
+                if rnd.random() < .25: act("put_meal", h["id"], "c")
+                if rnd.random() < .06: act("put_car", x["id"], "car", 430, "c")
+                act("paid", h["id"], max(1, e.due(O[h["id"]])), f"r{n}")
+        elif k < .78:
+            i = some(); to = {"trip": trip, "from": (a := rnd.choice([0, 0, 1])), "to": rnd.randrange(a + 1, 4)}; x = act("change", i, to, True)
+            if x["ok"] and x["ask"]: act("wants", i, to, x["now"] if rnd.random() < .9 else 1); act("wants", i, None, 0) if rnd.random() < .1 else act("paid", i, x["ask"], f"c{n}")
+            elif x["ok"]: act("change", i, to)
+            if i in O and O[i]["owed_back"] and rnd.random() < .5: act("refunded", i, O[i]["owed_back"], f"b{n}")
+        elif k < .9: act("costs", some())
+        else:
+            i = some(); act("costs", i)
+            for t in list(O[i]["tickets"]) if i in O else []: act("cancel", t, "customer", O[i]["customer"])
+    e.follow(); return {"zone": zone, "steps": steps, "end": {"tickets": [[t["id"], t["trip"], t["from"], t["to"], t["seat"], t["price"], t["state"], t["moved"], t["fee"], (t.get("car") or {}).get("cm"), (t.get("bed") or {}).get("kind"), bool(t.get("meal"))] for t in e.s["tickets"].values()], "trips": [[t["id"], t["late_s"], t.get("number")] for t in e.s["trips"].values()], "orders": [[o["id"], o["state"], o["total"], o["owed_back"], o["extra"]] for o in e.s["orders"].values()], "bags": [[b["id"], b["ticket"], b["price"], len(b["steps"])] for b in e.s["bags"].values()]}}
+
+
 def build():
     bags = {"free": 1, "free_kg": 20, "price": {"bag": 500, "big": 900, "bicycle": 2000}, "most_kg": {"bag": 30}, "lost_most": 20000}
     a = {"cancel": "flexible", "late_bp": 5000, "moved_bp": 1000, "ages": {"baby": 0, "child": 5000, "senior": 8000}, "early": {"days": 1, "bp": 1000}, "seasons": [{"from": "2026-12-01", "to": "2026-12-20", "bp": 11000}], "weekdays": {"1": 9500}, "codes": {"TEN": 1000}, "women": "choice", "per_person": 5, "drive_max_min": 540, "bags": bags}
     b = {**a, "cancel": "fixed", "women": "law", "early": None, "per_person": None, "drive_max_min": 900, "full": {"steps": [{"from_bp": 0, "bp": 8000}, {"from_bp": 5000, "bp": 10000}, {"from_bp": 8000, "bp": 15000}], "least_bp": 8500, "most_bp": 13000}}
-    return {"people": PEOPLE, "days": [day(i, z, r) for i, (z, r) in enumerate([("Africa/Kigali", a), ("Africa/Kigali", b), ("America/New_York", a), ("Asia/Kolkata", b), ("Europe/London", a), ("Africa/Lagos", b)])]}
+    return {"people": PEOPLE, "days": [*(offer_day(i + 70, z, {**r, "seasons": [], "early": None}) for i, (z, r) in enumerate((("Africa/Kigali", a), ("Europe/Paris", {**b, "cancel": "standard"}), ("Asia/Kathmandu", b)))), *[day(i, z, r) for i, (z, r) in enumerate([("Africa/Kigali", a), ("Africa/Kigali", b), ("America/New_York", a), ("Asia/Kolkata", b), ("Europe/London", a), ("Africa/Lagos", b)])]]}
 
 
 if __name__ == "__main__":

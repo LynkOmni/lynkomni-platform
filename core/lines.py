@@ -76,6 +76,14 @@ class Lines:
         if not r: return no("no_route")
         if trips != 0 and (not whole(trips, 2) or trips > 100 or not whole(pays, 1) or pays >= trips): return no("not_whole")
         r["rules"] = {**r["rules"], "pass": {"trips": trips, "pays": pays} if trips else None}; s._t("routes", route); return {"ok": True}
+    def set_offer(s, route, x, by):
+        """The kinds of ticket this line sells beside the usual one, as a share more or less, and what its vehicles have."""
+        r = s.s["routes"].get(route); O = L["offer"]
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if not r: return no("no_route")
+        if set(x["kinds"]) != set(O["kinds"]) or any(n is not None and (isinstance(n, bool) or not isinstance(n, int) or not O["kinds"][k][0] <= n <= O["kinds"][k][1]) for k, n in x["kinds"].items()): return no("not_whole")
+        if len(set(x["facts"])) != len(x["facts"]) or set(x["facts"]) - set(O["facts"]): return no("facts")
+        r["rules"] = {**r["rules"], "kinds": dict(x["kinds"]), "facts": list(x["facts"])}; s._t("routes", route); return {"ok": True}
     def set_joined(s, route, on, by):
         """This line is also sold together with other companies' lines, as one journey. Who comes too late because of the first company gets a free seat on this line's next trip."""
         r = s.s["routes"].get(route)
@@ -194,7 +202,7 @@ class Lines:
         return [n for n in r["papers"].get(p["nation"], r["papers"].get("*", [])) if n not in (p.get("papers") or [])]
 
     # ---- holding, paying, being booked
-    def hold(s, trip, a, z, people, customer, key, source, payer=None, code="", t=None):
+    def hold(s, trip, a, z, people, customer, key, source, payer=None, code="", t=None, kind=""):
         """Everyone of a booking gets a seat, or nobody. The same key again gives the same booking."""
         if key in s.keys: o = s.order(s.keys[key]); return {"ok": True, "id": o["id"], "total": o["total"]}
         s.sweep(); x = s.trip(trip)
@@ -204,6 +212,7 @@ class Lines:
         if a in x["closed"] or z in x["closed"]: return no("stop_closed")
         if s.now() > s.at(trip, a, True): return no("past")
         if not people: return no("people")
+        if kind and (r["rules"].get("kinds") or {}).get(kind) is None: return no("kind")
         most = r["rules"]["per_person"]
         if most is not None:
             had = sum(1 for o in s.by_customer.get(customer, []) if o["state"] != "released" for k in o["tickets"] if (y := s.ticket(k))["trip"] == trip and s._live(y) and y["seat"])
@@ -223,7 +232,7 @@ class Lines:
             else: seat = next(iter(s.free(trip, a, z, p, taken)), None)
             if not seat: return no("needs_place" if p.get("chair") else "full", who=p["who"])
             taken.add(seat["no"]); got.append((p, seat))
-        return s._book(trip, a, z, got, customer, key, source, payer, code, t)
+        return s._book(trip, a, z, got, customer, key, source, payer, code, t, kind=kind)
 
     def stand(s, trip, a, z, people, customer, key, t):
         """A desk without internet sold it and gave the ticket already, and meanwhile the place is gone: it is kept, and the person is left out like somebody whose bus became smaller, and chooses."""
@@ -232,12 +241,14 @@ class Lines:
         seats = s.s["vehicles"][x["vehicle"]]["seats"]; got = [(p, None if p.get("lap") else next((y for y in seats if y["no"] == p.get("seat")), seats[0])) for p in sorted(people, key=lambda p: (not p.get("seat"), not p.get("chair")))]
         return s._book(trip, a, z, got, customer, key, "front_desk", None, "", t, off=True)
 
-    def _book(s, trip, a, z, got, customer, key, source, payer, code, t, off=False):
-        r = s.route(s.trip(trip)); i, made, tickets, total = s._id("or"), s.now() if t is None else t, [], 0; until = RULES["cancel"][r["rules"]["cancel"]]["free_until_s"]
+    def _book(s, trip, a, z, got, customer, key, source, payer, code, t, off=False, kind=""):
+        r = s.route(s.trip(trip)); bp = r["rules"]["kinds"][kind] if kind else 0; i, made, tickets, total = s._id("or"), s.now() if t is None else t, [], 0; until = RULES["cancel"][r["rules"]["cancel"]]["free_until_s"]
         o = s.s["orders"][i] = {"id": i, "key": key, "company": r["company"], "customer": customer, "payer": payer or customer, "source": source, "tickets": tickets, "total": 0, "currency": r["currency"], "rule": r["rules"]["cancel"], "free_until": None if until is None else s.at(trip, a) - until,
                                 "late_bp": 10000 if r["rules"]["cancel"] == "fixed" else r["rules"]["late_bp"], "state": "held", "until": s.now() + RULES["hold"]["pay_s"], "made": made, "paid": [], "back": [], "owed_back": 0, "extra": 0}
+        if kind: o["kind"], o["kind_bp"], o["free_until"], o["late_bp"] = kind, bp, None if kind == "low" else s.at(trip, a), 10000
+        if code in r["rules"]["codes"]: o["code"] = code
         for p, seat in got:
-            k = s._id("tk"); price = s.price(trip, a, z, p, seat["add"] if seat else 0, code, made)["total"]; total += price; tickets.append(k)
+            k = s._id("tk"); price = s.price(trip, a, z, p, seat["add"] if seat else 0, code, made)["total"]; price = share(price, 10000 + bp) if bp else price; total += price; tickets.append(k)
             s._add({"id": k, "order": i, "trip": trip, "from": a, "to": z, "seat": seat["no"] if seat else None, "who": p["who"], "age": age_of(p["age"]), "woman": bool(p.get("woman")), "chair": bool(p.get("chair")), "nation": p.get("nation") or "", "price": price, "state": "live", "digest": "", "seen": None, "seen_by": None, "pass": None, "moved": None, "fee": 0})
             if off: s._rise(s.ticket(k))
         o["total"] = total; s.by_customer.setdefault(customer, []).append(o); s.held.append(i); s.keys[key] = i; s._t("orders", i); return {"ok": True, "id": i, "total": total}
@@ -256,6 +267,9 @@ class Lines:
         s.sweep(); o["paid"].append({"amount": amount, "ref": ref})
         if o["state"] == "released": return no("hold_over", owed_back=s.settle(o))
         codes = {"codes": s._confirm(o)} if o["state"] == "held" and s.paid_in(o) >= o["total"] and not o.get("waits") else {}
+        if (w := o.pop("want", None)):                                               # a dearer trip that waited for its money: done now, or the money is owed back
+            x = s.change(order, w["to"], True)
+            if x["ok"] and x["now"] == w["now"]: s.change(order, w["to"])
         s.settle(o); return {"ok": True, "id": order, **codes}
     def goes(s, order):
         """Every part of a journey with several companies is paid now: this part is booked too."""
@@ -301,6 +315,53 @@ class Lines:
         if free and o.get("pass"): s.pass_back(o["pass"], t["trip"], t["who"])                       # the trip is on the pass again
         for b in [b for b in s.s["bags"].values() if b["ticket"] == ticket and not b["steps"]]: del s.s["bags"][b["id"]]; o["extra"] -= b["price"]; s._t("bags", b["id"])
         return {"ok": True, "fee": t["fee"], "owed_back": s.settle(o)}
+    def costs(s, order):
+        """What the traveller pays for giving all of it back now, and what comes back."""
+        o = s.order(order); s.follow(); l = [t for t in map(s.ticket, o["tickets"]) if t["state"] == "live"] if o else []
+        if not l or o["state"] != "confirmed" or any(s.now() >= s.at(t["trip"], t["from"], True) for t in l): return no("state")
+        ids, free = {t["id"] for t in l}, o["free_until"] is not None and s.now() <= o["free_until"]; adds = [t[k]["price"] for t in l for k in ADDS if t.get(k)]; bags = sum(b["price"] for b in s.s["bags"].values() if b["ticket"] in ids and not b["steps"])
+        fee = 0 if free else sum(share(t["price"], o["late_bp"]) for t in l) + sum(share(n, o["late_bp"]) for n in adds); had = s.paid_in(o) - sum(b["amount"] for b in o["back"]) - o["owed_back"]
+        after = s.due(o) - sum(t["price"] for t in l) - sum(adds) - bags + fee; back = max(0, had - after); return {"ok": True, "fee": max(0, had - back), "back": back}
+    def change(s, order, to, look=False):
+        """The traveller takes another trip for all who still travel: as long as giving it back is free. A new whole price; `look` only tells it. All of them get a seat, or nothing changes."""
+        o = s.order(order); s.follow(); l = [t for t in map(s.ticket, o["tickets"]) if s._live(t)] if o else []
+        if not l or o["state"] != "confirmed" or o.get("pass") or any(t["state"] != "live" for t in l) or len({(t["trip"], t["from"], t["to"]) for t in l}) != 1: return no("state")
+        if o["free_until"] is None or s.now() > o["free_until"]: return no("too_late")
+        if any(t.get("car") or t.get("bed") for t in l): return no("with_car")
+        trip, a, z = to["trip"], to["from"], to["to"]; x = s.trip(trip); r = x and s.route(x)
+        if not x or x["state"] != "planned" or r["currency"] != o["currency"] or r["company"] != o["company"]: return no("no_trip")
+        if not 0 <= a < z < len(r["stops"]): return no("stops")
+        if a in x["closed"] or z in x["closed"]: return no("stop_closed")
+        if s.now() > s.at(trip, a, True): return no("past")
+        if (trip, a, z) == (l[0]["trip"], l[0]["from"], l[0]["to"]): return no("same")
+        ids, taken, got = {t["id"] for t in l}, set(), []; bags = sum(b["kg"] for b in s.s["bags"].values() if b["ticket"] in ids and (not b["steps"] or b["steps"][-1]["step"] != "given"))
+        if trip == l[0]["trip"]:                                                      # other stops of the same trip: their own seats are free for them
+            for t in l: s._rise(t)
+        try:
+            if bags and s.load(trip, a, z) + (0 if trip == l[0]["trip"] else bags) > s.s["vehicles"][x["vehicle"]]["hold_kg"]: return no("no_room")
+            for t in sorted(l, key=lambda t: (not t["chair"], _num(t["id"]))):
+                if not t["seat"]: got.append((t, None)); continue
+                seat = next(iter(sorted((y for y in s.free(trip, a, z, t, taken)), key=lambda y: y["no"] != t["seat"])), None)
+                if not seat: return no("full")
+                taken.add(seat["no"]); got.append((t, seat))
+        finally:
+            if trip == l[0]["trip"]:
+                for t in l: s._sit(t)
+        A, meal = L["ages"], r["rules"].get("meal"); ages = {"baby": 0, "child": A["lap_under"], "adult": A["child_under"], "senior": A["senior_from"]}; bp = 10000 + o.get("kind_bp", 0)
+        price = [share(s.price(trip, a, z, {"age": ages[t["age"]], "lap": not t["seat"]}, seat["add"] if seat else 0, o.get("code") or "")["total"], bp) for t, seat in got]; dinner = sum((meal or 0) - t["meal"]["price"] for t in l if t.get("meal"))
+        was = s.due(o); now = was - sum(t["price"] for t in l) + sum(price) + dinner; had = s.paid_in(o) - sum(b["amount"] for b in o["back"]) - o["owed_back"]; tell = {"ok": True, "id": order, "was": was, "now": now, "ask": max(0, now - had) if had else 0}
+        if look: return tell
+        for (t, seat), n in zip(got, price):
+            s._rise(t); t["state"] = "moved"; s._stop(t); i = s._id("tk"); t["moved"] = i; s._t("tickets", t["id"])
+            s._add({**t, "id": i, "trip": trip, "from": a, "to": z, "seat": seat["no"] if seat else None, "price": n, "state": "live", "moved": None, **({"meal": {"price": meal} if meal else None} if t.get("meal") else {})}); o["tickets"].append(i)
+        until = RULES["cancel"][r["rules"]["cancel"]]["free_until_s"]; o["free_until"] = s.at(trip, a) if o.get("kind") else None if until is None else s.at(trip, a) - until; o["extra"] += dinner; o["total"] = now; s.follow(); s.settle(o); return tell
+    def wants(s, order, to, now):
+        """A dearer trip waits for its money; None: it was put aside."""
+        o = s.order(order)
+        if not o or o["state"] != "confirmed": return no("state")
+        o.pop("want", None)
+        if to is not None: o["want"] = {"to": dict(to), "now": now}
+        s._t("orders", order); return {"ok": True}
     def due_at(s, t): return max(s.now(), s.at(t["trip"], s.s["resume"].get(t["id"], t["from"])))
     def next(s, ticket, after, any_company=False, need=1):
         t = s.trip(ticket["trip"]); r = s.route(t); a, z, out = r["stops"][s.s["resume"].get(ticket["id"], ticket["from"])]["name"], r["stops"][ticket["to"]]["name"], []
