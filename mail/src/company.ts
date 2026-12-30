@@ -329,7 +329,7 @@ export class Company {
 
   /** Ready answers for everybody in the company, next to the ones of each mailbox. */
   saveReady(id: string, name: string, t: { subject: string; text: string; html: string }): void { need(name.trim(), "name_missing"); need(JSON.stringify(t).length < 1_000_000, "letter_too_long"); this.s.run("INSERT INTO ready (id, name, data) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, data = excluded.data", id, name.trim(), JSON.stringify(t)); }
-  ready(): { id: string; name: string; subject: string; text: string; html: string }[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM ready ORDER BY name, id").map((r) => ({ id: r.id, name: r.name, ...(JSON.parse(r.data) as { subject: string; text: string; html: string }) })); }
+  ready(): { id: string; name: string; subject: string; text: string; html: string }[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM ready ORDER BY id").sort(ordered("name")).map((r) => ({ id: r.id, name: r.name, ...(JSON.parse(r.data) as { subject: string; text: string; html: string }) })); }
   dropReady(id: string): void { this.s.run("DELETE FROM ready WHERE id = ?", id); }
   taken(addresses: string[]): string[] { return addresses.slice(0, 1000).map(plain).filter((a) => this.isTaken(a)); }
 

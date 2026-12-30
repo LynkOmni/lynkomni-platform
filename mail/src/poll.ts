@@ -1,5 +1,5 @@
 /** A question to everybody an email goes to. Colleagues answer in the email itself; whoever is outside has a link of their own for every answer, and says it with one more press, so a program that only looks at links answers nothing. */
-import { one, shape, type Sql } from "./store.js"; import { plain, type Person } from "./address.js"; import { MailError } from "./company.js"; import { randomName } from "./bytes.js"; import { escapeText } from "./clean.js"; import { buildMail } from "./build.js";
+import { one, ordered, shape, type Sql } from "./store.js"; import { plain, type Person } from "./address.js"; import { MailError } from "./company.js"; import { randomName } from "./bytes.js"; import { escapeText } from "./clean.js"; import { buildMail } from "./build.js";
 const DAY = 86_400_000, no = (code: string, x = ""): never => { throw new MailError(code, x); }, tidy = (s: unknown, most: number): string => typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, most) : "";
 /** The most answers to choose from, people asked, days it stays open; how many must have answered before a secret count is shown. */
 export const POLL_CHOICES = 10, POLL_PEOPLE = 200, POLL_DAYS = 90, SECRET_FROM = 3; export const POLL = "X-Mail-Poll";
@@ -33,7 +33,7 @@ export class Polls {
   private row(id: string): Row { return one<Row>(this.s, "SELECT * FROM polls WHERE id = ?", id) ?? no("poll_unknown"); }
   ofFamily(family: string): string { return one<{ id: string }>(this.s, "SELECT id FROM polls WHERE family = ?", family)?.id ?? ""; }
   familyOf(id: string): string { return this.row(id).family; }
-  private who(r: Row): Who[] { return this.s.all<Who>("SELECT * FROM poll_people WHERE poll = ? ORDER BY name, address", r.id); }
+  private who(r: Row): Who[] { return this.s.all<Who>("SELECT * FROM poll_people WHERE poll = ? ORDER BY address", r.id).sort(ordered("name")); }
   /** Whose answer it is: the first of these addresses that was asked. */
   private as(id: string, addresses: string[]): Who | undefined { for (const a of addresses) { const w = one<Who>(this.s, "SELECT * FROM poll_people WHERE poll = ? AND address = ?", id, plain(a)); if (w) return w; } return undefined; }
   private seen(r: Row, me: Who | undefined, own: boolean, now: number): PollSeen {

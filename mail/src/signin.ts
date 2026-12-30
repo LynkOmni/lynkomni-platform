@@ -113,7 +113,7 @@ export class SignIn {
   }
   private async proves(login: string, how: Second, w: Where, now: number): Promise<boolean> {
     if ("totp" in how) { const r = this.row(login), given = how.totp.replace(/\s/g, ""), step = Math.floor(now / 30_000); if (!r["totp"] || !/^\d{6}$/.test(given)) return false; for (const d of [0, -1, 1]) if (step + d > (r["totp_step"] as number) && same(await totp(r["totp"] as string, step + d), given)) return this.s.run("UPDATE logins SET totp_step = ? WHERE id = ? AND totp_step < ?", step + d, login, step + d) > 0; return false; }
-    if ("backup" in how) { const c = how.backup.toUpperCase().replace(/[^0-9A-Z]/g, ""); if (c.length !== 10 || !this.s.run("DELETE FROM backups WHERE login = ? AND code = ?", login, await digest(`${login}:${c}`))) return false; this.did(login, "backup_used", w.device, now); if (one<{ n: number }>(this.s, "SELECT count(*) n FROM backups WHERE login = ?", login)!.n <= 2) this.did(login, "backup_low", w.device, now); return true; }
+    if ("backup" in how) { const c = how.backup.toUpperCase().replace(/[^0-9A-Z]/g, ""); const kept = await digest(`${login}:${c}`); if (c.length !== 10 || !one(this.s, "SELECT code FROM backups WHERE login = ? AND code = ?", login, kept) || !this.s.run("DELETE FROM backups WHERE login = ? AND code = ?", login, kept)) return false; this.did(login, "backup_used", w.device, now); if (one<{ n: number }>(this.s, "SELECT count(*) n FROM backups WHERE login = ?", login)!.n <= 2) this.did(login, "backup_low", w.device, now); return true; }
     return (await this.byKey(how.passkey, now, login)) !== null;
   }
   /** A question for a device to sign. It can be answered once, within ten minutes. */

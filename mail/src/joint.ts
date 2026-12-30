@@ -1,5 +1,5 @@
 /** An email that several people write at once, as the mailbox keeps it: the words, every change in its order, who was asked, and who is here now. */
-import { one, type Sql } from "./store.js"; import { applied, lengthOf, moved, rowOf, tidy, type Change, type Writer } from "./together.js"; import { MailError } from "./wrong.js";
+import { one, ordered, type Sql } from "./store.js"; import { applied, lengthOf, moved, rowOf, tidy, type Change, type Writer } from "./together.js"; import { MailError } from "./wrong.js";
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
 
 export const JOINT_STEP = [
@@ -28,7 +28,7 @@ export class Joints {
   out(letter: string, person: string): void { this.s.run("DELETE FROM joint_people WHERE letter = ? AND person = ?", letter, person); }
   here(letter: string, who: { person: string; name: string; address: string }, pos: number, now: number): void { this.s.run("INSERT INTO joint_people (letter, person, name, address, asked, seen, pos) VALUES (?, ?, ?, ?, 0, ?, ?) ON CONFLICT (letter, person) DO UPDATE SET seen = excluded.seen, pos = excluded.pos, name = excluded.name", letter, who.person, who.name, who.address, now, pos); }
   gone(letter: string, person: string): void { this.s.run("UPDATE joint_people SET seen = 0, pos = -1 WHERE letter = ? AND person = ?", letter, person); }
-  people(letter: string, now: number): Writer[] { return this.s.all<{ person: string; name: string; address: string; asked: number; seen: number; pos: number }>("SELECT * FROM joint_people WHERE letter = ? ORDER BY name, person", letter).map((p) => ({ person: p.person, name: p.name, address: p.address, asked: p.asked === 1, here: now - p.seen < HERE, pos: now - p.seen < HERE ? p.pos : -1 })).filter((p) => p.asked || p.here); }
+  people(letter: string, now: number): Writer[] { return this.s.all<{ person: string; name: string; address: string; asked: number; seen: number; pos: number }>("SELECT * FROM joint_people WHERE letter = ? ORDER BY person", letter).sort(ordered("name")).map((p) => ({ person: p.person, name: p.name, address: p.address, asked: p.asked === 1, here: now - p.seen < HERE, pos: now - p.seen < HERE ? p.pos : -1 })).filter((p) => p.asked || p.here); }
 
   /** Takes a change made to version `rev` and gives back what the others changed since. The same `turn` twice, after a line that broke, counts once. */
   take(letter: string, person: string, turn: string, rev: number, op: Change | null, now: number): Taken {

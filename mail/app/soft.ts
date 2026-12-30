@@ -1,8 +1,8 @@
-/** Long addresses break where they are joined, before the @ and before a dot, and never inside a word. The places are only hints to the browser: what is copied stays the address. Where the words stand on one line that ends in "...", no place is put in: a browser would break the line there all the same. */
+/** Long addresses break where they are joined, before and after the @ and before a dot, and never inside a word. The places are only hints to the browser: what is copied stays the address. Where the words stand on one line that ends in "...", no place is put in: a browser would break the line there all the same. */
 const LONG = /\S{14}/, SKIP = "[contenteditable], textarea, script, style, option, .text, .paper";
 export function softSpots(s: string): number[] {
   const out: number[] = []; if (!LONG.test(s)) return out;
-  for (const m of s.matchAll(/\S{14,}/g)) if (/@|\.[A-Za-z]{2}/.test(m[0])) for (const k of m[0].matchAll(/[\w-](?:@|\.(?=[A-Za-z]))/g)) out.push(m.index + k.index + 1);
+  for (const m of s.matchAll(/\S{14,}/g)) if (/@|\.[A-Za-z]{2}/.test(m[0])) for (const k of m[0].matchAll(/[\w-](?:@|\.(?=[A-Za-z]))/g)) out.push(m.index + k.index + 1, ...(k[0].endsWith("@") ? [m.index + k.index + 2] : []));
   return out;
 }
 function soften(top: Node): void {

@@ -1,6 +1,6 @@
 /** The calendar of a mailbox: its events, the ones that come back, the people invited and what they answered, and when to be reminded.
  * A clock time stays what it was on the wall when the clocks change, and one time of a series can differ from the others without losing them. */
-import type { Lent } from "./doors.js"; import { one, shape, type Row, type Sql } from "./store.js";
+import type { Lent } from "./doors.js"; import { one, ordered, shape, type Row, type Sql } from "./store.js";
 import { domainOf, isAddress, plain, type Person } from "./address.js";
 import { MailError } from "./company.js";
 import { randomName } from "./bytes.js";
@@ -43,7 +43,7 @@ export class Diary {
   /** Which invitations go into the calendar by themselves, waiting for an answer: those of people we know, all, or none. */
   get takes(): "known" | "all" | "none" { return (one<{ v: string }>(this.s, "SELECT v FROM cal_about WHERE k = 'takes'")?.v ?? "known") as "known"; }
   setTakes(v: "known" | "all" | "none"): void { this.s.run("INSERT INTO cal_about (k, v) VALUES ('takes', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v", v); }
-  cals(now = 0): Cal[] { if (!one(this.s, "SELECT 1 FROM cals")) this.s.run("INSERT INTO cals (id, name, colour, main, made) VALUES ('main', '', 'blue', 1, ?)", now); return this.s.all<Row>("SELECT * FROM cals ORDER BY main DESC, name, id").map((r) => ({ id: r["id"] as string, name: r["name"] as string, colour: r["colour"] as string, main: r["main"] === 1 })); }
+  cals(now = 0): Cal[] { if (!one(this.s, "SELECT 1 FROM cals")) this.s.run("INSERT INTO cals (id, name, colour, main, made) VALUES ('main', '', 'blue', 1, ?)", now); return this.s.all<Row>("SELECT * FROM cals ORDER BY id").sort((a, b) => Number(b["main"]) - Number(a["main"]) || ordered("name")(a as { name: string }, b as { name: string })).map((r) => ({ id: r["id"] as string, name: r["name"] as string, colour: r["colour"] as string, main: r["main"] === 1 })); }
   saveCal(x: { name?: string; colour?: string }, now: number, id = ""): string {
     const all = this.cals(now), name = x.name === undefined ? undefined : text(x.name, 100); if (x.colour !== undefined) need((COLOURS as readonly string[]).includes(x.colour), "colour_wrong"); if (id) { const c = all.find((y) => y.id === id); need(c, "calendar_unknown", id); need(c!.main || name === undefined || name, "name_missing"); this.s.run("UPDATE cals SET name = ?, colour = ? WHERE id = ?", name ?? c!.name, x.colour ?? c!.colour, id); return id; }
     need(name, "name_missing"); need(all.length < MOST_CALS, "too_many"); need(!all.some((y) => y.name.toLowerCase() === name!.toLowerCase()), "name_taken"); const made = randomName(6); this.s.run("INSERT INTO cals (id, name, colour, made) VALUES (?, ?, ?, ?)", made, name!, x.colour ?? COLOURS[all.length % COLOURS.length]!, now); return made;

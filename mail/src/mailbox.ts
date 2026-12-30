@@ -15,7 +15,7 @@ import type { Card, Contact, Group, Loose } from "./book.js";
 import { FREE_MAIL, like, marksOf, weigh, type Sign } from "./spam.js";
 import { twinAmong } from "./twin.js";
 import { momentOf, wallOf } from "./when.js";
-import { marks, one, pieces, shape, type Row, type Sql, type Value } from "./store.js";
+import { marks, one, ordered, pieces, shape, type Row, type Sql, type Value } from "./store.js";
 import { oneEmoji, REACT_MOST, REACT_WAIT, whoGets, type Small } from "./small.js";
 import { compile, INSIDE_TABLE, ofGone, spaced, WORDS_TABLE } from "./search.js";
 import { emptyFor, letterFor, Masses, PACE, AT_ONCE, type Going, type Limited, type Mass, type Reader } from "./merge.js";
@@ -995,14 +995,14 @@ export class Mailbox {
     this.s.run(`INSERT INTO ${table} (id, name, data) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, data = excluded.data`, key, name.trim().slice(0, 200), data); return key;
   }
   saveSignature(id: string, name: string, design: Design, max: number | null = null): string { return this.saveNamed("signatures", id, name, JSON.stringify(checkDesign(design)), max); }
-  signatures(): Signature[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM signatures ORDER BY name, id").map((r) => ({ id: r.id, name: r.name, design: JSON.parse(r.data) as Design })); }
+  signatures(): Signature[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM signatures ORDER BY id").sort(ordered("name")).map((r) => ({ id: r.id, name: r.name, design: JSON.parse(r.data) as Design })); }
   dropSignature(id: string): void { this.s.run("DELETE FROM signatures WHERE id = ?", id); }
   /** Which signature an address uses, for new emails and for answers. "" means none. */
   useSignature(address: string, fresh: string, answer: string): void { const m = this.get<Record<string, { fresh: string; answer: string }>>("signs", {}); m[plain(address)] = { fresh, answer }; this.set("signs", m); }
   signaturesUsed(address: string): { fresh: string; answer: string } { return this.get<Record<string, { fresh: string; answer: string }>>("signs", {})[plain(address)] ?? { fresh: "", answer: "" }; }
   signatureFor(address: string, answer: boolean, chosen?: string): Signature | null { const u = this.get<Record<string, { fresh: string; answer: string }>>("signs", {})[plain(address)], id = chosen ?? (answer ? u?.answer : u?.fresh) ?? ""; return id ? this.signatures().find((x) => x.id === id) ?? null : null; }
   saveTemplate(id: string, name: string, t: { subject: string; text: string; html: string }, max: number | null = null): string { need(utf8(JSON.stringify(t)).length < 1_000_000, "letter_too_long"); return this.saveNamed("templates", id, name, JSON.stringify(t), max); }
-  templates(): { id: string; name: string; subject: string; text: string; html: string }[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM templates ORDER BY name, id").map((r) => ({ id: r.id, name: r.name, ...(JSON.parse(r.data) as { subject: string; text: string; html: string }) })); }
+  templates(): { id: string; name: string; subject: string; text: string; html: string }[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM templates ORDER BY id").sort(ordered("name")).map((r) => ({ id: r.id, name: r.name, ...(JSON.parse(r.data) as { subject: string; text: string; html: string }) })); }
   dropTemplate(id: string): void { this.s.run("DELETE FROM templates WHERE id = ?", id); }
 
   /** What the way out says about an email: there, late, or refused. When somebody will not get it, the conversation comes back to the

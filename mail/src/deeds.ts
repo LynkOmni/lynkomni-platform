@@ -38,12 +38,13 @@ export class Deeds {
     const most = Math.min(o.limit ?? 50, 1000), w: string[] = ["1 = 1"], v: (string | number)[] = [];
     if (o.who !== undefined) { w.push("who = ?"); v.push(o.who); } if (o.what?.length) { const l = o.what.slice(0, 100); w.push(`what IN (${l.map(() => "?").join(", ")})`); v.push(...l); }
     if (o.from !== undefined) { w.push("at >= ?"); v.push(o.from); } if (o.to !== undefined) { w.push("at < ?"); v.push(o.to); } if (o.before) { w.push("n < ?"); v.push(o.before); }
-    if (o.q) { w.push("about LIKE ? ESCAPE '!'"); v.push(`%${o.q.slice(0, 100).replace(/[!%_]/g, "!$&")}%`); }
-    const rows = this.s.all<Line>(`SELECT * FROM deeds WHERE ${w.join(" AND ")} ORDER BY n DESC LIMIT ?`, ...v, most + 1), more = rows.length > most; if (more) rows.pop();
+    const q = (o.q ?? "").slice(0, 100).toLowerCase(), look = (after: number, n: number): Line[] => this.s.all<Line>(`SELECT * FROM deeds WHERE ${w.join(" AND ")} AND n < ? ORDER BY n DESC LIMIT ?`, ...v, after, n), rows: Line[] = [];
+    if (!q) rows.push(...look(Number.MAX_SAFE_INTEGER, most + 1)); else for (let at = Number.MAX_SAFE_INTEGER; rows.length <= most;) { const l = look(at, 500); for (const r of l) if (r.about.toLowerCase().includes(q) && rows.length <= most) rows.push(r); if (l.length < 500) break; at = l.at(-1)!.n; } /* what a line is about is locked, so the words are looked for here */
+    const more = rows.length > most; if (more) rows.pop();
     return { rows: rows.map((r) => ({ n: r.n, at: r.at, who: r.who, name: r.who ? names(r.who) : "", what: r.what, about: JSON.parse(r.about) as Record<string, string>, device: r.device, seal: r.seal })), next: more ? rows.at(-1)!.n : 0 };
   }
   /** The seals another record of this mailbox left here, by their number: whoever changes that one has to change this one too. */
-  sealsOf(mailbox: string): { n: number; seal: string }[] { return this.s.all<{ about: string }>("SELECT about FROM deeds WHERE what = 'proof.sealed' AND json_extract(about, '$.mailbox') = ? ORDER BY n", mailbox).map((r) => { const a = JSON.parse(r.about) as { number: string; code: string }; return { n: Number(a.number), seal: a.code }; }); }
+  sealsOf(mailbox: string): { n: number; seal: string }[] { return this.s.all<{ about: string }>("SELECT about FROM deeds WHERE what = 'proof.sealed' ORDER BY n").map((r) => JSON.parse(r.about) as { mailbox: string; number: string; code: string }).filter((a) => a.mailbox === mailbox).map((a) => ({ n: Number(a.number), seal: a.code })); }
   /** The end of the record tonight, for the place that keeps it apart from the record itself. */
   last(): SealAt { return this.end(); }
   /** Goes through every line and its seal. `wrong` is the first number that doesn't fit, 0 when all of them do; `all` are the numbers of every line that was changed, put in or taken out, a hundred at most.
