@@ -516,6 +516,7 @@ const MCK = new MyChecks([
   { detail: "address", who: [{ id: "u1", name: "City Pharmacy" }, { id: "u2", name: "Hillside Homes" }], on: [] },
   [{ kind: "check_request", at: mcDay(0), name: "Mama's Kitchen" }, { kind: "check_dispute_open", at: mcDay(-1), day: mcDay(3) }, { kind: "check_not_passed", at: mcDay(-6) }, { kind: "check_paper_ending", at: mcDay(-9), day: mcDay(21) }],
   new YesAnswer((code) => { const q = { ADUT: { question: "adult", can: true }, WXRK: { question: "work", can: true }, QUAL: { question: "qualified", can: false } }[code.slice(0, 4)]; return q ? { name: "Corner Shop", handle: "corner.shop", country: S.country === "sample" ? "" : S.country, ...q } : null; }, () => true, ["ADUT-2345-6789", "WXRK-2345-6789", "QUAL-2345-6789"]));   // sample codes ADUT, WXRK and QUAL; in use the cloud reads the code (services/check_yes.py)
+if (/^#join=[\w-]{8,64}$/.test(location.hash)) pcLink(location.hash.slice(6));
 MCK.yes.typed = ynFromLink(location.hash);   // a business's Check button brings the code along; the person still sees who asks and says yes
 const mcLook = (): McLook => ({ t, esc, icon, prefix: "mc:", usd: spLook().usd, lang: isTest() ? "en" : S.lang, day: (iso) => dateOf(Date.parse(iso) / 1000) });
 // My votes (LynkVote, VOTE UPDATE 68.14): sample votes of this person; in use the cloud sends them (services/vote_voter.py mine)
@@ -749,6 +750,7 @@ function ocAct(rest: string): void {
   if (k === "pay") { if (PC.threads.some((x) => x.id === id && x.shared)) PC_BILLS[id] = { amount: OCV.more.mine(id), what: "oc_g_title", paid: false, name: "Mama's Kitchen", handle: "mamas.kitchen" }; const b = PC_BILLS[id]; if (b && !b.paid && pcOnline()) { S.pay = { step: "review", way: "", ref: `chat-${id}-${Date.now()}`, at: 0, trip: "", amount: b.amount, bill: id }; S.screen = "pay"; } draw(); return; }
   if (k === "share" && th && pcOnline()) { void OCV.share(th.id, th.name, Number(id)).then((got) => { if (!got) return; pcSend({ kind: "place", label: got }); window.setTimeout(() => { if (S.screen === "messages") draw(); }, Number(id) * 60_000 + 500); }); return; }
   if (g.save && th) deliverOutput(OCV.doc(th.id, th.name, pcLeft(th)), g.save);
+  if (g.joined) { const { id: at, about } = g.joined; if (!PC.threads.some((x) => x.id === at)) PC.threads.push({ id: at, business: "", get name(): string { return t(`oc_ab_${about}`); }, shared: true, startedBy: "me", orders: 0, unread: 0, msgs: [] }); pcAct(`open:${at}`); return; }
   if (g.on && th) { pcSendOn(th, g.on.msg, g.on.to); return; }
   if (g.card) { const label = g.card.label; pcSend(g.card); setTimeout(() => { OCV.more.others(label); if (S.screen === "messages") draw(); }, 1500); return; }
   if (g.back) { S.pcThread = ""; S.pcDetails = ""; }
@@ -790,6 +792,8 @@ function pcSendOn(from: PcThread, id: string, to: readonly string[]): void {
   }
   if (to.length === 1) pcAct(`open:${to[0]!}`); else draw();
 }
+/** Somebody's link to a shared chat was opened (#join=, which never reaches a server); without a code, the review panel's sample link. */
+function pcLink(code: string): void { S.screen = "messages"; S.overlay = null; S.pcThread = ""; whenLate(() => { OCV.more.opening = code || OCV.more.sampleLink("Nadia", t("oc_ab_trip")); draw(); }); }
 function pcAct(rest: string): void {
   const [k = "", id = ""] = rest.split(/:(.*)/s), th = pcOpen(); S.pcNo = "";
   if (k === "open") { const x = PC.threads.find((y) => y.id === id); if (x) { S.pcThread = x.id; if (lateReady()) { OCV.leave(); OCV.q = ""; if (OCV.may(x.id)) x.unread = 0; } else x.unread = 0; S.pcDraft = ""; S.pcFix = ""; S.pcWarn = []; S.pcDetails = ""; S.pcReport = false; } draw(); return; }
@@ -828,7 +832,7 @@ function pcPage(): string {
   const look = pcLook(), th = pcOpen();
   if (!th) {
     const rest = lateReady(), rows = PC.threads.map((x) => { const got = pcLeft(x).filter((m) => !m.line), last = got[got.length - 1]; return { id: x.id, business: x.business, name: x.name, support: x.support, verified: x.verified, last: ((w: string): string => (rest ? OCV.last(x.id, w) : w))(last ? last.removed ? t("ch_removed") : last.card ? t(`pc_card_${last.card.kind}`) : pcRead(last).text : ""), at: last?.at ?? null, unread: x.unread, muted: !!PC.muted[x.id] }; });
-    return `<section class="card pc" aria-labelledby="pc-h"><h2 id="pc-h">${esc(t("pc_chats"))}</h2>${rest ? OCV.topHtml(PC.threads.flatMap((x): OcMsg[] => pcLeft(x).filter((m) => !m.line).map((m) => ({ ...m, conv: x.id })))) : ""}${rest && OCV.q.trim() ? "" : pcInboxHtml(CHAT, rest ? OCV.shown(rows) : rows, rest && OCV.list !== "all" ? [] : [...PC.blocked], { ...look, clock: pcShort }, t("pc_pinned"))}</section>`;
+    return `<section class="card pc" aria-labelledby="pc-h"><h2 id="pc-h">${esc(t("pc_chats"))}</h2>${rest ? OCV.topHtml(PC.threads.flatMap((x): OcMsg[] => pcLeft(x).filter((m) => !m.line).map((m) => ({ ...m, conv: x.id })))) : ""}${rest ? OCV.more.joinHtml() : ""}${rest && OCV.q.trim() ? "" : pcInboxHtml(CHAT, rest ? OCV.shown(rows) : rows, rest && OCV.list !== "all" ? [] : [...PC.blocked], { ...look, clock: pcShort }, t("pc_pinned"))}</section>`;
   }
   for (const m of th.msgs) if (m.out && m.state === "queued") pcDeliver(m);
   const more = lateReady(), allBack = `<button type="button" class="linkbtn pc-back" data-act="pc:back">${icon("ui-chevron-right", "ic pc-bk")}<span>${esc(t("pc_all"))}</span></button>`, seen = pcLeft(th);
@@ -1603,8 +1607,8 @@ function init(): void {
   sel.insertAdjacentHTML("afterbegin", Object.entries(PACKS).map(([code, p]) => `<option value="${esc(code)}" lang="${esc(code)}" dir="${p.dir}">${esc(p.native)}</option>`).join(""));
   sel.value = "en";
   sel.addEventListener("change", (e) => { S.lang = pick(Object.keys(PACKS).concat(["xx", "xx-rtl"]), (e.target as HTMLSelectElement).value, S.lang); draw(); });
-  $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k === "authorize" ? "Sign in to another app" : k === "code" ? "Sign in on another screen" : k === "showpass" ? "Show a pass" : k)}</button>`).join("");
-  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "showpass") PASSES.open(dateOf(T_NOW())); if (picked === "shopping") whenLate(() => { if (!MW.trip) { MW.sampleBag(); draw(); } });   // the review panel opens a bag that is already filled
+  $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k === "authorize" ? "Sign in to another app" : k === "code" ? "Sign in on another screen" : k === "showpass" ? "Show a pass" : k)}</button>`).join("") + `<button type="button" data-state="chatlink">A link to a shared chat</button>`;
+  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (b.dataset["state"] === "chatlink") pcLink(""); if (picked) { S.screen = picked; S.overlay = null; if (picked === "showpass") PASSES.open(dateOf(T_NOW())); if (picked === "shopping") whenLate(() => { if (!MW.trip) { MW.sampleBag(); draw(); } });   // the review panel opens a bag that is already filled
      if (picked === "pay") S.pay = { step: "review", way: "", ref: "LOLST-2026-1222-0014", at: 0, trip: "", amount: 1850 }; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
   $("#display").addEventListener("click", (e) => {   // Ask now on the Permissions page (the gate shows LynkOmni's card first)
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pm^="ask:"]');

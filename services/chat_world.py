@@ -56,7 +56,8 @@ class ChatWorld:
         create table if not exists cw_write(guest text, at int);
         create table if not exists cw_guest_says(guest text primary key, name text, company text, yes_at int);
         create table if not exists cw_site(business text primary key, look text, privacy int default 0);
-        create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, edited int, removed int, unique(business, ref));
+        create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, edited int, removed int, hidden int, unique(business, ref));
+        create table if not exists cw_joined(business text, other text, conv text, primary key(business, other));
         create table if not exists cw_held(business text, ref text, conv text, by_whom text, words text, why text, primary key(business, ref));
         create table if not exists cw_use(business text, month text, used int default 0, extra int default 0, charged int default 0, told text default '[]', primary key(business, month));
         create table if not exists cw_agree(id text primary key, state text, a text, words text, business text, conv text);
@@ -187,16 +188,21 @@ class ChatWorld:
         return {"name": ((s.p.vault.get(n[0]) if n and n[0] else None) or "guest") if g else "", "reach": bool(g and g[0]), "contact": None}
 
     # ---- messages and answers written offline ----------------------------------------------------------------------------------------
+    def _now(s, business, conv):
+        """The chat a joined one lives on in; what is written to the old one lands there."""
+        r = s._one("select conv from cw_joined where business=? and other=?", business, conv); return r[0] if r else conv
     def _keep(s, business, conv, ref, by, customer, text, at):
-        words = s.p.vault.put(conv, "chat_words", text)
+        conv = s._now(business, conv); words = s.p.vault.put(conv, "chat_words", text)
         with s.db: s.db.execute("insert into cw_msg(business, conv, ref, by_whom, customer, words, at) values(?,?,?,?,?,?,?)", (business, conv, ref, by, int(customer), words, at))
 
     def _thread(s, business, conv):
+        conv = s._now(business, conv)
         return [{"ref": r, "customer": bool(c), "answered": a} for r, c, a in s.db.execute("select ref, customer, answered from cw_msg where business=? and conv=? order by n", (business, conv))]
 
     def answer(s, business, conv, ref, person, text, at, seen=None, anyway=False):
         """One answer from a device, written online or not, delivered once or many times. ref is the answer's own number."""
         if s._one("select 1 from cw_msg where business=? and ref=?", business, ref): return {"ok": True, "again": True}
+        conv = s._now(business, conv)
         if not text.strip(): return {"ok": False, "why": "empty"}
         thread = s._thread(business, conv)
         if not thread: return {"ok": False, "why": "conversation"}
@@ -237,8 +243,8 @@ class ChatWorld:
         return s.answer(business, h[0], ref, person, text, at, anyway=True) if send else {"ok": True}
 
     def read(s, business, conv):
-        return [{"ref": r, "customer": bool(c), "text": s.p.vault.get(w) or "", "at": t, "answered": bool(a), **({"edited": e} if e else {}), **({"removed": x} if x else {})} for r, c, w, t, a, e, x in
-                s.db.execute("select ref, customer, words, at, answered, edited, removed from cw_msg where business=? and conv=? order by n", (business, conv))]
+        conv = s._now(business, conv); return [{"ref": r, "customer": bool(c), "text": s.p.vault.get(w) or "", "at": t, "answered": bool(a), **({"edited": e} if e else {}), **({"removed": x} if x else {}), **({"hidden": h} if h else {})} for r, c, w, t, a, e, x, h in
+                s.db.execute("select ref, customer, words, at, answered, edited, removed, hidden from cw_msg where business=? and conv=? order by n", (business, conv))]
 
     def read_in(s, business, conv, lang, team_lang, own_words=()):
         """Both sides write in their own language (improvement 27): each message in the reader's language, with the original beside it.
@@ -290,8 +296,43 @@ class ChatWorld:
             s.db.execute("delete from cw_pin where business=? and ref=?", (business, ref))
         return out
 
+    def join(s, business, conv, other, person):
+        """Two chats of one customer become one (the same rule as core/inbox.py join): every message, task, pin and side chat of the other moves here in
+        the order it came, a planned answer or a pause of the other one ends, and its words are kept again under this chat, so forgetting it takes all."""
+        if not s.is_staff(business, person): return {"ok": False, "why": "agent"}
+        conv = s._now(business, conv); a, b = s._customer(business, conv), s._customer(business, other)
+        if s._now(business, other) != other: return {"ok": False, "why": "same" if s._now(business, other) == conv else "joined"}
+        if not a or not b: return {"ok": False, "why": "conversation"}
+        if conv == other: return {"ok": False, "why": "same"}
+        if a[0] != b[0]: return {"ok": False, "why": "customer"}
+        for i in [r[0] for r in s.db.execute("select id from cw_later where business=? and conv=? and state='waiting'", (business, other)).fetchall()]: s._stop_later(i, "joined")
+        with s.db:
+            for table in ("cw_msg", "cw_held", "cw_task"):
+                for row, w in s.db.execute(f"select rowid, words from {table} where business=? and conv=?", (business, other)).fetchall(): s.db.execute(f"update {table} set words=?, conv=? where rowid=?", (s.p.vault.put(conv, "chat_words", s.p.vault.get(w) or ""), conv, row))
+            for table in ("cw_pin", "cw_told", "cw_side", "cw_manner", "cw_agree"): s.db.execute(f"update {table} set conv=? where business=? and conv=?", (conv, business, other))
+            s.db.execute("update cw_known_told set conv=? where conv=?", (conv, other)); s.db.execute("update cw_guest set conv=? where business=? and conv=?", (conv, business, other))
+            s.db.execute("delete from cw_pin where business=? and conv=? and n not in (select n from cw_pin where business=? and conv=? order by n limit ?)", (business, conv, business, conv, W.RULES["team"]["pins_max"]))
+            s.db.execute("delete from cw_aside where business=? and conv=?", (business, other)); s.db.execute("delete from cw_step where conv=?", (other,))
+            s.db.execute("update cw_joined set conv=? where business=? and conv=?", (conv, business, other)); s.db.execute("insert into cw_joined values(?,?,?)", (business, other, conv))
+        s.p.vault.delete_subject(other); return {"ok": True, "id": conv}
+
+    def hide(s, business, role, conv, ref, part, reason, at):
+        """A lead hides a sensitive part of a message for good, on both sides, also where a task repeats it. What it was is kept nowhere."""
+        conv = s._now(business, conv)
+        if role not in ("lead", "owner", "manager"): return {"ok": False, "why": "role"}
+        m = s._one("select words, removed from cw_msg where business=? and conv=? and ref=?", business, conv, ref)
+        if not m: return {"ok": False, "why": "conversation"}
+        if m[1]: return {"ok": False, "why": "gone"}
+        text, why = D.hide(s.p.vault.get(m[0]) or "", part, reason)
+        if why: return {"ok": False, "why": why}
+        s.p.vault.replace(m[0], text)
+        for (w,) in s.db.execute("select words from cw_task where business=? and conv=? and ref=?", (business, conv, ref)).fetchall(): s.p.vault.replace(w, (s.p.vault.get(w) or "").replace(part.strip(), D.HIDDEN))
+        with s.db: s.db.execute("update cw_msg set hidden=? where business=? and ref=?", (at, business, ref))
+        return {"ok": True, "id": ref}
+
     def forget(s, business, conv):
         """A person asked for the chat to be deleted: the words go for good, the counts stay."""
+        conv = s._now(business, conv)
         if not s._one("select 1 from cw_msg where business=? and conv=?", business, conv): return {"ok": False, "why": "conversation"}
         n = s.p.vault.delete_subject(conv)
         with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); [s.db.execute(f"delete from {x} where business=? and conv=?", (business, conv)) for x in ("cw_later", "cw_aside", "cw_task", "cw_pin", "cw_manner", "cw_told")]; s.db.execute("delete from cw_known_told where conv=?", (conv,)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
@@ -851,8 +892,8 @@ class ChatWorld:
         if done: s.p.cloud.fact(s._one("select business from cw_job where id=?", i)[0], "SharedChatEnded", {"chat": _own(i), "why": why})
 
     def shared(s, i, step, *a):
-        """One step of a shared chat: leave, write, order, agree, ask, vote, bring, stop_link."""
-        if step not in ("leave", "write", "order", "agree", "ask", "vote", "bring", "stop_link"): raise ValueError(step)
+        """One step of a shared chat: leave, write, order, agree, ask, vote, close_vote, bring, stop_link."""
+        if step not in ("leave", "write", "order", "agree", "ask", "vote", "close_vote", "bring", "stop_link"): raise ValueError(step)
         r = s._do(i, "shared", J.Shared, lambda x: getattr(x, step)(*a), "chat")
         if step == "stop_link" and r["ok"]:
             with s.db: s.db.execute("update cw_job set link=null where id=?", (i,))

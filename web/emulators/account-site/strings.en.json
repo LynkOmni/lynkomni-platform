@@ -767,5 +767,16 @@
  "oc_g_who": "Who pays what",
  "oc_g_link": "This link works until {time}. Whoever opens it says yes before joining.",
  "oc_g_unlink": "Stop the link",
- "ck_due": "Still to pay"
+ "ck_due": "Still to pay",
+ "oc_j_who": "{name} invites you to a shared chat.",
+ "oc_j_see": "You see only what is written from now on. Everyone there sees your name.",
+ "oc_j_yes": "Join",
+ "oc_j_bad": "This link does not work.",
+ "oc_j_new": "Ask for a new link.",
+ "oc_ab_order": "Order",
+ "oc_ab_booking": "Booking",
+ "oc_ab_trip": "Trip",
+ "oc_ab_repair": "Repair",
+ "oc_ab_school_trip": "School trip",
+ "oc_ab_bill": "Bill"
 }

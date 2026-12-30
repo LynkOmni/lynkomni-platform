@@ -6,6 +6,7 @@ answers a customer only while no person has the conversation, and otherwise leav
 codes in it; an alert names the conversation, never the customer or what was said."""
 import hashlib, re, time
 
+from core import chat_rules as R
 from core import inbox as I
 from core.api_fields import CHAT
 from identity.arrive_safe import uuid7
@@ -27,10 +28,20 @@ class Centre(I.Inbox):
 
 class ContactCentre:
     def __init__(s, p):
-        s.p, s.boxes, s.reminders, s.told = p, {}, {}, set()
+        s.p, s.boxes, s.reminders, s.told, s.ruled = p, {}, {}, set(), {}
     def of(s, m):
         if m not in s.boxes: s.boxes[m] = Centre()
         return s.boxes[m]
+    def rules(s, m):
+        """The business's own rules (core/chat_rules.py): when this happens in a chat, do that. They act on their own after every step here and each minute."""
+        if m not in s.ruled:
+            def told(conv, kind, r): s._said(m, conv, "assistant", r) if kind == "reply" else s._event(m, "ConversationHandedOver", conversation_id=conv, **{"from": "staff", "to": "staff"})
+            s.ruled[m] = R.Rules(s.of(m), told)
+        return s.ruled[m]
+    def _settle(s, m, at):
+        """The rules first, so a chat they give to another group is offered there and to nobody else before."""
+        if m in s.ruled: s.ruled[m].look(at)
+        s.of(m).route(at)
     def _event(s, m, type_, **x): s.p.c.store.append(m, "server", type_, x)
     def _said(s, m, conv, author, r):
         """A new message is told as a fact with its fingerprint; a repeat told nothing."""
@@ -56,7 +67,7 @@ class ContactCentre:
         elif conv not in b.convs: raise KeyError("there is no such record")
         r = b.from_customer(conv, text, at, channel, ref)
         for c in [c for c in b.convs if c not in before]: s._event(m, "ConversationOpened", conversation_id=c, kind="customer_business", opened_by="customer")
-        s._said(m, r["conv"], "customer", r); b.route(at); return r
+        s._said(m, r["conv"], "customer", r); s._settle(m, at); return r
 
     # ---- people and apps
     def taken(s, m, conv, at):
@@ -90,7 +101,7 @@ class ContactCentre:
         if state:
             b.set_state(conv, state, by, at)
             if state == "closed": s._event(m, "ConversationClosed", conversation_id=conv, reason="solved")
-        b.route(at); return c
+        s._settle(m, at); return c
     def desk(s, m, conv, by, step, value=None, msg=None, now=None, why=None):
         """The everyday steps of a person of the team (core/chat_desk.py): give, urgent, label, unlabel, correct, take_back, join (value: the other chat),
         hide (value: the words, why: one of the reasons; a lead only), list (value: name and search), unlist, save_reply (value: title, text, variants, mine, id to change one) and drop_reply. A reply the reminder uses stays. state_add (value: name, base), state_drop and state are the business's own names for
@@ -104,7 +115,7 @@ class ContactCentre:
              "save_reply": lambda: s._save_reply(b, by, value), "drop_reply": lambda: {"ok": False, "why": "used"} if (s.reminders.get(m) or {}).get("saved") == value else b.drop_saved(by, value)}[step]() if by in b.agents else {"ok": False, "why": "agent"}
         x = b.by_msg.get(msg)
         if r["ok"] and step in ("correct", "take_back", "hide") and x["kind"] == "public": s._event(m, "MessageEdited", message_id=msg, content_sha256=hashlib.sha256(x["text"].encode()).hexdigest())
-        if r["ok"]: b.route(at)
+        if r["ok"]: s._settle(m, at)
         return r
     def start(s, m, by, channel, customer, text, lang="en", now=None):
         """The business writes first, only to a customer who wrote to it before (core/inbox.py start)."""
@@ -171,4 +182,4 @@ def register(flow, p):
     def quiet(f, m, pl, now):
         ids = k.remind(m, now) if m in k.boxes else []; return {"conversations": ids, "why": "the customer stayed quiet, so your own reminder went out once"} if ids else None
     flow.handle("chat-reply-due", reply_due); flow.handle("chat-quiet-reminder", quiet)
-    flow.on_tick.append(lambda kind, subjects, now: [k.boxes[m].tick(minute(now)) for m in subjects if m in k.boxes] and [] if kind == "minutely" else [])
+    flow.on_tick.append(lambda kind, subjects, now: [(k.rules(m).look(minute(now)) if m in k.ruled else 0, k.boxes[m].tick(minute(now))) for m in subjects if m in k.boxes] and [] if kind == "minutely" else [])

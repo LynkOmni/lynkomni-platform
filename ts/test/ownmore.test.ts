@@ -37,3 +37,9 @@ test("who pays what adds up, stays the same whoever leaves, and only the provide
   v.act("ginvite", "s"); assert.ok(v.groupChoices("s").includes("oc_g_link(today)")); const code = v.shared.chats.get(id)!.link!.code; v.act("ginvite", "s"); v.act("ginvite", "s"); assert.equal(v.shared.chats.get(id)!.link!.code, code, "opening it again keeps the link"); v.act("gunlink", "s"); assert.equal(v.shared.peek(code, 0), null); assert.ok(!v.groupChoices("s").includes("oc_g_link"));
   v.act("gleaveyes", "s"); assert.equal(v.mine("s"), 1266, "leaving does not cancel what was ordered"); assert.ok(v.groupChoices("s").includes("oc:pay:s")); v.mePaid("s", 1266, "r1"); v.mePaid("s", 1266, "r1"); assert.equal(v.mine("s"), 0); assert.ok(!v.groupChoices("s").includes("oc:pay"));
 });
+test("a link to a shared chat: who asks and what it is about, a yes first, only what is new, and one same answer for every link that does not work", () => {
+  const v = more(), code = v.sampleLink("Nadia", "Trip"); v.opening = code; const h = v.joinHtml(); assert.ok(h.includes("oc_j_who(Nadia)") && h.includes("oc_ab_trip") && !h.includes("Trip</"));
+  v.act("joinno", ""); assert.equal(v.joinHtml(), ""); v.opening = "wrong"; const bad = v.joinHtml(); assert.ok(bad.includes("oc_j_bad")); assert.deepEqual(v.act("joinyes", ""), {}); assert.equal(v.groups.size, 0);
+  v.opening = code; const j = v.act("joinyes", "").joined!; assert.deepEqual([j.about, j.from], ["trip", "Nadia"]); assert.ok(v.isIn(j.id)); v.opening = code; assert.equal(v.act("joinyes", "").joined!.id, j.id, "a second press joins nobody twice"); assert.equal(v.shared.chats.get(j.id)!.people.length, 2);
+  v.shared.stopLink(j.id, "g9"); v.opening = code; assert.equal(v.joinHtml(), bad);
+});

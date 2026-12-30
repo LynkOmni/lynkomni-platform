@@ -5,7 +5,7 @@
 import { CallDesk } from "./chatcall.js";
 import type { ChatCall } from "./chatcall.js";
 import { LiveShared } from "./chatgroup.js";
-import type { ShVote } from "./chatgroup.js";
+import type { ShAbout, ShVote } from "./chatgroup.js";
 import { LiveCaptions } from "./chatspeech.js";
 import type { ChatMsg } from "./chatview.js";
 import { CHAT_WORLD } from "./chatworld.generated.js";
@@ -13,6 +13,7 @@ import { copyFieldHtml } from "./copyfield.js";
 import { noticeHtml } from "./errorbox.js";
 
 export const OM_ME = "me";
+const OM_ABOUT: Readonly<Record<ShAbout, string>> = { order: "oc_ab_order", booking: "oc_ab_booking", trip: "oc_ab_trip", repair: "oc_ab_repair", school_trip: "oc_ab_school_trip", bill: "oc_ab_bill" };
 const OM_ON = CHAT_WORLD.deal.own.send_on, OM_SHARED = CHAT_WORLD.shared, OM_MIN = 60_000, OM_THEM = "them", OM_BACK = [30, 60, 180] as const;
 export interface OmPort {
   t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string, cls?: string) => string; esc: (s: string) => string; lang: () => string; clock: (at: number) => string; now: () => number; chip: (s: "sent" | "queued") => string; online: () => boolean;
@@ -22,7 +23,7 @@ export interface OmPort {
   said: () => { lang: string; text: string }; /** A code nobody can guess, for a link into a shared chat, and its whole address. */ code: () => string; link: (code: string) => string; money: (minor: number) => string; reads: (text: string, from: string, to: string) => string | null | undefined;
 }
 /** What the page does itself: sends a message on, or puts a card into the open chat. */
-export interface OmDone { on?: { msg: string; to: string[] }; card?: { kind: string; label: string } }
+export interface OmDone { /** The person joined a shared chat through a link: its own id and what it is about. */ joined?: { id: string; about: ShAbout; from: string }; on?: { msg: string; to: string[] }; card?: { kind: string; label: string } }
 
 /** A message may be sent on when it is words, a photo or a file, and still there. */
 export function omMay(m: ChatMsg): boolean { return !m.removed && !m.line && !m.agentOnly && (m.card ? m.card.kind !== "text" && (OM_ON.kinds as readonly string[]).includes(m.card.kind) : !!m.text.trim()); }
@@ -32,6 +33,7 @@ export class OwnMore {
   onMsg = ""; readonly onTo = new Set<string>(); /** The chats the last one went to, said until the next step. */ went: string[] = []; /** Messages that came from another chat, as both sides see it. */ readonly sentOn = new Set<string>();
   readonly desk = new CallDesk("max"); calling = false; private caps = new LiveCaptions((x, from, to) => this.p.reads(x, from, to) ?? null); private step = 0; private back: number = OM_BACK[0];
   readonly shared = new LiveShared("max", () => this.p.code()); /** The page's shared chats, by the chat's own id. */ readonly groups = new Map<string, string>();
+  /** The code of a link somebody sent, while the person has not answered yet. */ opening = "";
   asking: { q: string; o: string[] } | null = null; leaving = false; /** The link shown to pass on. */ inviting = false; private bad = "";
   constructor(private p: OmPort) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.p.t(k, v);
@@ -79,6 +81,14 @@ export class OwnMore {
     const v = S.ask(id, "g1", o.question, o.options, at + 1).id!; S.vote(id, v, "g2", 0);
     for (const [who, sku, price] of o.order) S.order(id, who, sku, 1, price); S.agree(id, "g1", o.shared); S.paid(id, "g1", S.owe(id)[0]!.owes, "sample-g1"); return v;
   }
+  /** A link to a shared chat was opened: what it is about and who sent it, and nothing else. Every link that does not work says the same. */
+  joinHtml(): string {
+    if (!this.opening) return ""; const e = this.p.esc, w = this.shared.peek(this.opening, this.at());
+    if (!w) return noticeHtml(this.p.t, { level: "error", text: this.t("oc_j_bad"), how: this.t("oc_j_new"), also: [{ label: this.t("ch_cancel"), act: "oc:joinno" }] });
+    return `<div class="oc-box oc-join" role="group" aria-labelledby="oc-j-h"><p id="oc-j-h"><strong>${e(this.t("oc_j_who", { name: w.from }))}</strong></p><p>${e(this.t(OM_ABOUT[w.about]))}</p><p class="pc-sub">${e(this.t("oc_j_see"))}</p><div class="actions">${this.btn("joinyes", this.t("oc_j_yes"), "primary", this.p.online() ? "" : ` disabled data-why="${e(this.t("pn_needs_net"))}"`)}${this.btn("joinno", this.t("ch_cancel"))}</div></div>`;
+  }
+  /** The page's sample link: somebody else's shared chat about a trip. */
+  sampleLink(from: string, record: string): string { const S = this.shared, at = this.at(), id = S.open({ about: "trip", record, by: "g9", name: from }, at).id!; return S.invite(id, "g9", at).code!; }
   private find(vote: string): { chat: string; v: ShVote } | null { for (const c of this.shared.chats.values()) { const v = c.votes.find((x) => x.id === vote); if (v) return { chat: c.id, v }; } return null; }
   isIn(conv: string): boolean { const c = this.shared.chats.get(this.groups.get(conv) ?? ""); return !!c && c.ended === null && c.people.some((x) => x.id === OM_ME && x.left === null); }
   /** The others answer the question (the practice version's sample people). */
@@ -139,6 +149,8 @@ export class OwnMore {
       case "pollmore": if (this.asking && this.asking.o.length < OM_SHARED.options_max) this.asking.o.push(""); break;
       case "pollsend": { if (!this.asking) break; const r = this.shared.ask(g, OM_ME, this.asking.q, this.asking.o, now); if (!r.ok) { this.bad = r.why ?? "options"; break; } this.asking = null; return { card: { kind: "poll", label: r.id! } }; }
       case "ginvite": this.inviting = !this.inviting; if (this.inviting && !(this.shared.chats.get(g)?.link && this.shared.chats.get(g)!.link!.ends > now)) this.shared.invite(g, OM_ME, now); break; case "gunlink": this.shared.stopLink(g, OM_ME); this.inviting = false; break;
+      case "joinno": this.opening = ""; break;
+      case "joinyes": { const w = this.shared.peek(this.opening, now), r = this.p.online() && w ? this.shared.join(this.opening, { id: OM_ME, name: this.t("oc_you") }, true, now) : null; if (!r?.ok) break; const had = [...this.groups].find(([, id]) => id === r.id)?.[0], id = had ?? r.id!; this.groups.set(id, r.id!); this.opening = ""; return { joined: { id, about: w!.about, from: w!.from } }; }
       case "gleave": this.leaving = true; break; case "gleaveno": this.leaving = false; break;
       case "gleaveyes": this.shared.leave(g, OM_ME, now); this.leave(); break;
     }
