@@ -11,7 +11,7 @@ import { marks, one, pieces, shape, type Sql } from "./store.js";
 import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
 import { Deeds, type Deed, type DeedAsk, type Doneness, type Onward, type SealAt, SealsApart, type Whole } from "./deeds.js";
 import { domainIn, inside, Roles, RUNS, type Duty, type Role, type Touch } from "./roles.js";
-import { Smarts, type SmartState } from "./smart.js"; import { Shut, type Missed, type ShutBox } from "./shut.js"; import { Musts, type Must, type MustAsk, type MustReader } from "./must.js"; import { HouseRules, type Figures, type Flow, type Keep, type Report, type LineRule } from "./house.js";
+import { faceOf, facesOf } from "./faces.js"; import { Smarts, type SmartState } from "./smart.js"; import { Shut, type Missed, type ShutBox } from "./shut.js"; import { Musts, type Must, type MustAsk, type MustReader } from "./must.js"; import { HouseRules, type Figures, type Flow, type Keep, type Report, type LineRule } from "./house.js";
 import { asciiDomain, domainOf, isAddress, localOf, plain, withoutPlus } from "./address.js";
 
 export type MailboxKind = "person" | "shared" | "desk" | "machine";
@@ -53,7 +53,7 @@ const SHAPE = [[
 ], [
   "ALTER TABLE access ADD COLUMN until INTEGER", "ALTER TABLE access ADD COLUMN by_person TEXT NOT NULL DEFAULT ''", "CREATE INDEX access_until ON access (until) WHERE until IS NOT NULL",
   "CREATE TABLE hands (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL, to_person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER, note TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0)",
-], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"], STOP_STEP, WORK_STEP, SIGN_STEP, SHIELD_STEP, LOOK_STEP, LINK_STEP, DOCTOR_STEP, MARK_STEP, FILED_STEP, NAMED_STEP];
+], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"], STOP_STEP, WORK_STEP, SIGN_STEP, SHIELD_STEP, LOOK_STEP, LINK_STEP, DOCTOR_STEP, MARK_STEP, FILED_STEP, NAMED_STEP, ["ALTER TABLE mailboxes ADD COLUMN face TEXT", "CREATE INDEX mailboxes_face ON mailboxes (face)"]];
 /** Somebody who helps in another person's mailbox, on that person's word. */
 export interface Helper { person: string; name: string; may: Right; until: number | null }
 /** A mailbox that went from one person to the next, for good or for some days. */
@@ -163,7 +163,11 @@ export class Company {
   private info = (r: Record<string, unknown>): MailboxInfo => ({ id: r["id"] as string, address: r["address"] as string, name: r["name"] as string, kind: r["kind"] as MailboxKind, state: r["state"] as MailboxInfo["state"], secret: r["secret"] === 1, branch: r["branch"] as string });
   mailbox(id: string): MailboxInfo { const r = one(this.s, "SELECT * FROM mailboxes WHERE id = ?", id); need(r, "mailbox_unknown", id); return this.info(r!); }
   /** The addresses of the people here who carry this name, when the email does not come from one of them: a stranger who signs as the boss. */
-  called(name: string, from: string): string[] { const n = name.normalize("NFKC").replace(/\s+/g, " ").trim(); if (n.length < 5 || !n.includes(" ") || one(this.s, "SELECT 1 FROM addresses WHERE address = ?", plain(from))) return []; return this.s.all<{ address: string }>("SELECT address FROM mailboxes WHERE name = ? COLLATE NOCASE AND kind = 'person' AND state = 'on' LIMIT 5", n).map((r) => r.address); }
+  called(name: string, from: string): string[] {
+    const l = facesOf(name); if (!l.length || one(this.s, "SELECT 1 FROM addresses WHERE address = ?", plain(from))) return [];
+    if (one(this.s, "SELECT 1 FROM mailboxes WHERE face IS NULL LIMIT 1")) this.s.tx(() => { for (const r of this.s.all<{ id: string; name: string }>("SELECT id, name FROM mailboxes WHERE face IS NULL")) this.s.run("UPDATE mailboxes SET face = ? WHERE id = ?", faceOf(r.name), r.id); });      // a new or changed name is read the first time somebody asks
+    return this.s.all<{ address: string }>(`SELECT address FROM mailboxes WHERE face IN (${marks(l.length)}) AND kind = 'person' AND state = 'on' LIMIT 5`, ...l).map((r) => r.address);
+  }
   mailboxes(): MailboxInfo[] { return this.s.all("SELECT * FROM mailboxes ORDER BY address").map(this.info); }
   /** Closing takes nothing away: everything in it stays, and so do its names, its rights and its rooms, until it opens again. */
   setState(id: string, state: MailboxInfo["state"], now = Date.now()): void { const was = this.mailbox(id).state; if (was === "closed" && state !== "closed") { this.openAgain([id], now, state); return; } this.s.run("UPDATE mailboxes SET state = ? WHERE id = ?", state, id); if (state === "closed" && was !== "closed") this.shut.put(id, now); }
@@ -635,7 +639,7 @@ export class Company {
   /** What the company's list says is so, also over what somebody wrote about themselves earlier: their next email carries it. */
   listSay(person: string, w: ScimWant): void {
     const p = this.person(person); if (!p) return; this.s.tx(() => {
-      this.s.run("UPDATE people SET name = ?, role = ?, phone = ? WHERE id = ?", w.name ?? p.name, w.role ?? p.role, w.phone ?? p.phone, person); if (w.name && w.name !== p.name) this.s.run("UPDATE mailboxes SET name = ? WHERE id = ? AND name = ?", w.name, person, p.name);
+      this.s.run("UPDATE people SET name = ?, role = ?, phone = ? WHERE id = ?", w.name ?? p.name, w.role ?? p.role, w.phone ?? p.phone, person); if (w.name && w.name !== p.name) this.s.run("UPDATE mailboxes SET name = ?, face = NULL WHERE id = ? AND name = ?", w.name, person, p.name);
       const box = this.ownBoxes(person)[0] ?? person, on = new Set(this.domains().filter((d) => d.state === "on").map((d) => d.name)), more = w.more?.filter((a) => on.has(asciiDomain(domainOf(a)))); for (const a of more ?? []) { const at = one<{ mailbox: string }>(this.s, "SELECT mailbox FROM addresses WHERE address = ?", plain(a)); if (at) need(at.mailbox === box, "address_taken", a); else this.addAlias(box, a); }
       const place = this.sso.about(person, { ...w, ...(more ? { more } : {}) }), d: Details = this.details(person); for (const k of ["name", "role", "phone"] as const) if (w[k] !== undefined) delete d[k]; if (w.place) d["address"] = placeText(place); if (w.department !== undefined) d["department"] = w.department; if (w.mobile !== undefined) d["mobile"] = w.mobile; if (w.place?.country !== undefined && (!w.place.country || landOk(w.place.country.toUpperCase()))) this.setLand(person, w.place.country.toUpperCase());
       this.s.run("INSERT INTO details (person, data) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET data = excluded.data", person, JSON.stringify(d));

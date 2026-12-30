@@ -1,6 +1,6 @@
 /** What the engine carries around once an email has been read: small, plain data that can travel between servers. The email itself
  * stays whole in the store, and `raw` says where (filled in by the post room). */
-import { TURN, turnOf, type Turn } from "./turn.js";
+import { paysIn, type PayTo } from "./money.js"; import { TURN, turnOf, type Turn } from "./turn.js";
 import { backIn, type CameBack } from "./doctor.js"; import { POLL } from "./poll.js"; import { isMark, MARK_HEAD, type Secrecy } from "./secrecy.js"; import { asksSeen, calledIn, smallIn, type Small } from "./small.js"; import { cardsIn, type CardKind } from "./card.js";
 import { base64, latin, sha256Hex, utf8, join } from "./bytes.js";
 import { headerOf, headersOf, htmlWords, readMail, type Mail, type Problem } from "./mime.js";
@@ -20,7 +20,7 @@ export interface FileNote { name: string; type: string; size: number; inline: bo
 export interface Parcel {
   family: string; raw: string; size: number; mid: string; refs: string[]; date: number; at: number;
   /** An alert of another service of the business, and what it is about. */ turn?: Turn; /** An order, a bill or a parcel stands in it, from a proven sender. */ buys?: boolean; /** A reaction, or the word that it was read. */ small?: Small; /** An email of ours came back after another service had taken it. */ back?: CameBack; /** A question of a colleague stands in it: the mailbox that asks, and its name there. */ poll?: string; /** The secrecy mark a colleague gave it. */ secrecy?: Secrecy; /** Who asks to be told when it is read. */ asks?: string; /** Fully locked: only the reader's own browser opens it. */ full?: "pgp" | "smime"; /** The writer's key, as their program hands it over: OpenPGP, or certificates. */ key?: string; paper?: string; /** The people called in by name. */ calls?: string[]; from: Person; replyTo: Person[]; to: Person[]; cc: Person[]; people: number;
-  subject: string; preview: string; words: string; files: FileNote[];
+  subject: string; preview: string; words: string; /** Places to pay to that stand only in the page, not in the plain words. */ pays?: PayTo[]; files: FileNote[];
   machine: Machine; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: Problem[]; bounce: string; /** What looks wrong in how it is made. */ signs: Sign[]; /** People talk to each other on this list: whoever is on it may write to it. */ forum: boolean;
 }
 export const MAX_WORDS = 200_000, MAX_HOPS = 50;
@@ -53,11 +53,12 @@ export async function toParcel(raw: Uint8Array, returnPath: string, proof: Proof
   const mail = readMail(raw), h = mail.headers, small = smallIn(mail), back = backIn(mail), calls = calledIn(mail.html);
   const from = mail.from.find((p) => p.address.includes("@")) ?? mail.sender ?? { name: mail.from[0]?.name ?? "", address: returnPath.replace(/^<|>$/g, "") };
   const body = (mail.text.trim() ? mail.text : htmlWords(mail.html)).replace(/\r\n?/g, "\n"), family = await familyOf(mail, raw, returnPath);
+  const told = new Set(mail.text.trim() && mail.html ? paysIn(body).map((x) => x.id) : []), pays = mail.text.trim() && mail.html ? paysIn(htmlWords(mail.html)).filter((x) => !told.has(x.id)) : [];      // the page may ask for money while the plain words beside it say nothing
   const date = mail.date !== null && mail.date < at + 86_400_000 ? mail.date : at;                 // a date from the future is a trick to stay on top
   const list = headerOf(h, "list-id").replace(/^.*<([^>]*)>.*$/, "$1").slice(0, 200);
   return { mail, hops: headersOf(h, "received").length, passed: headersOf(h, PASSED).flatMap((x) => x.split(/[\s,]+/)).filter(Boolean).slice(0, 200), parcel: {
     family, raw: "", size: raw.length, mid: mail.mid || family + "@none", refs: mail.refs, date, at, from, replyTo: mail.replyTo, to: mail.to, cc: mail.cc, people: mail.people,
-    subject: mail.subject, preview: previewOf(body), words: body.slice(0, MAX_WORDS), files: mail.files.map(({ bytes, ...f }) => ({ ...f, risk: riskOf(f, bytes) })),
+    subject: mail.subject, preview: previewOf(body), words: body.slice(0, MAX_WORDS), ...(pays.length ? { pays } : {}), files: mail.files.map(({ bytes, ...f }) => ({ ...f, risk: riskOf(f, bytes) })),
     machine: machineOf(mail, returnPath), list, unsubscribe: headerOf(h, "list-unsubscribe").slice(0, 2000), quiet: /oneclick/i.test(headerOf(h, "list-unsubscribe-post").replace(/[-\s]/g, "")),
     proof, problems: mail.problems, bounce: returnPath.replace(/^<|>$/g, "").slice(0, 320), forum: !!headerOf(h, "list-id") && /mailto:/i.test(headerOf(h, "list-post")), ...(proof.dmarc === "pass" && cardsIn(mail.html).some((c) => BOUGHT.includes(c.kind)) ? { buys: true } : {}), ...(turnOf(headerOf(h, TURN)) ? { turn: turnOf(headerOf(h, TURN)) as Turn } : {}), ...(small ? { small } : {}), ...(proof.locked && proof.dmarc === "pass" && /^[\w-]{1,80}\.[0-9a-f]{32}$/.test(headerOf(h, POLL)) ? { poll: headerOf(h, POLL) } : {}), ...(back && machineOf(mail, returnPath) === "bounce" && proof.dmarc !== "fail" ? { back } : {}), ...(asksSeen(mail, from) ? { asks: asksSeen(mail, from) } : {}), ...(calls.length ? { calls } : {}), ...(proof.dmarc === "pass" && isMark(headerOf(h, MARK_HEAD)) ? { secrecy: headerOf(h, MARK_HEAD) as Secrecy } : {}), ...(fullIn(mail) ? { full: fullIn(mail) as "pgp" | "smime" } : {}), ...(keyInHead(headerOf(h, "autocrypt"), from.address) ? { key: keyInHead(headerOf(h, "autocrypt"), from.address) } : {}), ...paperIn(mail), signs: signsOf({ html: mail.html, words: body, subject: mail.subject, from, replyTo: mail.replyTo }) } };
 }

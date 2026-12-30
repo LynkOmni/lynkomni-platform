@@ -1,7 +1,7 @@
 /** The money guard. It finds where somebody asks to be paid (a bank account, a mobile money number, a coin address), remembers it for each sender,
  * and notices when a new email from the same person or company asks for another one. That is how most stolen payments begin: a real mailbox is broken into, or
  * copied, and one bill goes out with a changed account. Everything stays in the one mailbox it was found in. */
-import { domainOf, plain, type Person } from "./address.js";
+import { domainOf, plain, type Person } from "./address.js"; import { faceOf } from "./faces.js";
 import { one, shape, type Row, type Sql } from "./store.js";
 
 export type PayKind = "iban" | "account" | "phone" | "coin";
@@ -41,17 +41,17 @@ export class Pays {
   constructor(private s: Sql) { shape(s, "pays", SHAPE); }
   /** Our own accounts, from what was sent from here: a customer who quotes them back is nobody's trick. */
   own(text: string, now: number): void { for (const p of paysIn(text)) if (!one(this.s, "SELECT 1 FROM pays WHERE id = ?", p.id)) this.put("", { name: "", address: "" }, p, "known", now); }
-  private put(who: string, from: Person, p: PayTo, state: Line["state"], now: number): void { this.s.run("INSERT INTO pays (who, id, kind, shown, domain, name, state, first, last) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (who, id) DO UPDATE SET last = excluded.last", who, p.id, p.kind, p.shown, who ? domainOf(who) : "", nameKey(from.name), state, now, now); }
+  private put(who: string, from: Person, p: PayTo, state: Line["state"], now: number): void { this.s.run("INSERT INTO pays (who, id, kind, shown, domain, name, state, first, last) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (who, id) DO UPDATE SET last = excluded.last", who, p.id, p.kind, p.shown, who ? domainOf(who) : "", faceOf(from.name), state, now, now); }
   isBad(l: PayTo[]): boolean { return l.some((p) => one(this.s, "SELECT 1 FROM pays WHERE id = ? AND state = 'bad'", p.id)); }
   /** What this mailbox knew of the same sender, the same company, or somebody of the same name. */
-  private kin(who: string, name: string): Line[] {
+  private kin(who: string, name: string, like: string): Line[] {
     const d = domainOf(who), crowd = one<{ n: number }>(this.s, "SELECT count(*) n FROM (SELECT 1 FROM known WHERE address LIKE ? LIMIT ?)", `%@${d}`, CROWD)!.n >= CROWD && one<{ n: number }>(this.s, "SELECT count(DISTINCT id) n FROM pays WHERE domain = ? AND state = 'known'", d)!.n > 3;
-    return this.s.all<Row>(`SELECT who, id, kind, shown, state, at FROM pays WHERE who = ? ${crowd ? "" : "OR domain = ?"} ${name ? "OR name = ?" : ""}`, who, ...(crowd ? [] : [d]), ...(name ? [name] : [])) as unknown as Line[];
+    return this.s.all<Row>(`SELECT who, id, kind, shown, state, at FROM pays WHERE who = ? ${crowd ? "" : "OR domain = ?"} ${name ? "OR name = ?" : ""} ${like ? "OR domain = ?" : ""}`, who, ...(crowd ? [] : [d]), ...(name ? [name] : []), ...(like ? [domainOf(like)] : [])) as unknown as Line[];
   }
-  /** An email from outside asks to be paid. `had` is what was said about it before, when its files are read a moment later. */
-  came(family: string, from: Person, l: PayTo[], now: number, had?: Money): Money | undefined {
+  /** An email from outside asks to be paid. `had` is what was said about it before, when its files are read a moment later; `like` is the address the sender could be mistaken for. */
+  came(family: string, from: Person, l: PayTo[], now: number, had?: Money, like = ""): Money | undefined {
     const who = plain(from.address); if (!who) return had; const mine = new Set(this.s.all<{ id: string }>("SELECT id FROM pays WHERE who = ''").map((r) => r.id)), asked = l.filter((p) => !mine.has(p.id)); if (!asked.length) return had;
-    const kin = this.kin(who, nameKey(from.name)), known = kin.filter((x) => x.state === "known"), knew = new Set(known.map((x) => x.id)), fresh = asked.filter((p) => !knew.has(p.id)), bad = this.isBad(asked);
+    const kin = this.kin(who, faceOf(from.name), like), known = kin.filter((x) => x.state === "known"), knew = new Set(known.map((x) => x.id)), fresh = asked.filter((p) => !knew.has(p.id)), bad = this.isBad(asked);
     for (const p of asked) this.s.run("INSERT OR IGNORE INTO pay_mail (family, id) VALUES (?, ?)", family, p.id);
     if (bad) return { state: "bad", now: asked.map((p) => p.shown), was: known.map((x) => x.shown) };
     const first = !known.length || had?.state === "first"; for (const p of asked) this.put(who, from, p, first || knew.has(p.id) ? "known" : "asked", now);
@@ -64,4 +64,3 @@ export class Pays {
   say(family: string, ok: boolean, by: string, now: number): void { this.s.run("UPDATE pays SET state = ?, by = ?, at = ? WHERE id IN (SELECT id FROM pay_mail WHERE family = ?) AND who != '' AND state != ?", ok ? "known" : "bad", by, now, family, ok ? "known" : "bad"); }
   gone(family: string): void { this.s.run("DELETE FROM pay_mail WHERE family = ?", family); }
 }
-const nameKey = (s: string): string => { const n = s.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); return n.length >= 5 && n.includes(" ") ? n : ""; };

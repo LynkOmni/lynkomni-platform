@@ -324,11 +324,11 @@ export class Mailbox {
       if (place === "inbox") { if (ask("trash")) place = "trash"; else if (ask("archive")) place = "archive"; }
       let signs: Sign[] = [], near: MessageInfo["near"]; const stranger = !k?.vip && k?.state !== "in" && !k?.went && !!from && p.machine !== "bounce" && !how.mine.includes(from) && !this.folk.has(from);
       if (stranger) {
-        const named = how.namesakes?.find((a) => a !== from), like_ = named ? "" : twinAmong(from, this.s.all<{ address: string }>("SELECT address FROM known WHERE went > 0 ORDER BY last DESC LIMIT 5000").map((x) => x.address)) || twinAmong(from, how.mine); if (named || like_) near = { address: named ?? like_, by: named ? "name" : "look" };
+        const named = how.namesakes?.find((a) => a !== from), like_ = named ? "" : twinAmong(from, this.s.all<{ address: string }>("SELECT address FROM known WHERE went > 0 ORDER BY last DESC LIMIT 5000").map((x) => x.address), p.machine === "" ? 5 : 0) || twinAmong(from, how.mine, 3); if (named || like_) near = { address: named ?? like_, by: named ? "name" : "look" };
         if ((place === "inbox" || place === "door") && !how.up && !this.answers(p) && !ask("never_spam")) { const seen = [...p.signs, ...(p.proof.dmarc !== "pass" && p.proof.spf !== "pass" && p.proof.dkim !== "pass" ? ["no_proof" as const] : []), ...(p.machine === "" && how.wroteTo && ![...p.to, ...p.cc].some((t) => how.mine.includes(t.address) || t.address === how.wroteTo) ? ["not_to_you" as const] : [])], w = weigh(seen, this.sayOf(p.subject, p.words)); signs = w.signs; if (w.spam) { place = "spam"; why = "looks_like_spam"; } }
       }
-      const asks = !how.mine.includes(from) && p.machine !== "bounce" ? paysIn(`${p.subject}\n${p.words}`) : []; if (asks.length && place !== "held" && this.pays.isBad(asks)) { place = "spam"; why = "bad_account"; }
-      const money = asks.length && (place !== "spam" && place !== "held" || why === "bad_account") ? this.pays.came(p.family, p.from, asks, how.now) : undefined; if (how.must || how.check || how.drill || how.warning) { place = "inbox"; why = ""; }
+      const asks = !how.mine.includes(from) && p.machine !== "bounce" ? [...new Map([...paysIn(`${p.subject}\n${p.words}`), ...(p.pays ?? [])].map((x) => [x.id, x])).values()] : []; if (asks.length && place !== "held" && this.pays.isBad(asks)) { place = "spam"; why = "bad_account"; }
+      const money = asks.length && (place !== "spam" && place !== "held" || why === "bad_account") ? this.pays.came(p.family, p.from, asks, how.now, undefined, near?.by === "look" ? near.address : "") : undefined; if (how.must || how.check || how.drill || how.warning) { place = "inbox"; why = ""; }
       else if (how.tight && !how.home && (place === "inbox" || place === "door" || place === "archive") && !gone && stranger && !ask("never_spam")) { const trap = trapIn({ near: !!near, pays: asks.length > 0, files: p.files, proof: p.proof }); if (trap) { place = "held"; why = trap; } }
       const thread = this.findThread(p), muted = one<{ muted: number }>(this.s, "SELECT muted FROM threads WHERE n = ?", thread)!.muted === 1;
       const called = !!p.calls?.some((a) => how.mine.includes(a) || a === how.wroteTo) && !how.mine.includes(from);
@@ -460,7 +460,7 @@ export class Mailbox {
       const m = one<{ n: number; mine: number; info: string; from_name: string; from_address: string; place: string }>(this.s, "SELECT n, mine, info, from_name, from_address, place FROM messages WHERE id = ?", family); if (!m) return; this.s.run("DELETE FROM inside WHERE rowid >= ? AND rowid < ?", m.n * 20, m.n * 20 + 20);
       files.slice(0, 20).forEach((f, i) => { if (f.text.trim()) this.s.run("INSERT INTO inside (rowid, name, body) VALUES (?, ?, ?)", m.n * 20 + i, f.name.slice(0, 300), spaced(f.text.slice(0, 200_000))); });
       const text = files.map((f) => f.text).join("\n"); if (m.mine) { this.pays.own(text, now); return; } const asks = paysIn(text); if (!asks.length) return;
-      const info = JSON.parse(m.info) as MessageInfo, money = this.pays.came(family, { name: m.from_name, address: m.from_address }, asks, now, info.money); if (money && money !== info.money) this.s.run("UPDATE messages SET info = ? WHERE n = ?", JSON.stringify({ ...info, money }), m.n);
+      const info = JSON.parse(m.info) as MessageInfo, money = this.pays.came(family, { name: m.from_name, address: m.from_address }, asks, now, info.money, info.near?.by === "look" ? info.near.address : ""); if (money && money !== info.money) this.s.run("UPDATE messages SET info = ? WHERE n = ?", JSON.stringify({ ...info, money }), m.n);
     });
   }
   /** The accounts in an email that a person still has to check before they are shown. */
