@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "LynkOmni は、ビジネス、お金、暮らしを 1 つのアプリで管理できるよう支えます。オンラインでもオフラインでも使えます。CruxOmni Group が開発。",
   "seo_desc_www-about-facts": "このページの数字はすべて当社の記録に基づいています。このページは引用できます。",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "LynkAssistは、ある言語でお手伝いする前に、その言語でこれらの確認に合格しなければなりません。",
   "seo_desc_www-availability": "多くのサービスは今日、すべての国で使えます。その他は、認可を受けたパートナーがその国で契約したときに始まります。",
   "seo_desc_www-blog": "LynkOmni から、製品ニュース、ガイド、ストーリーをあなたの言語でお届けします。",
-  "seo_desc_www-blog-newsletter": "LynkOmniのニュースをメールで。受け取る内容と頻度は自分で選べて、ワンタップでやめられます。",
-  "seo_desc_www-blog-newsletter-letter": "LynkLetterの過去の1通を、読者がメールで受け取ったままの形で。リンクと最新の情報も付いています。",
   "seo_desc_www-brand": "ロゴとエンブレム、その使い方、そして LynkOmni の語り口。",
   "seo_desc_www-careers": "LynkOmni をつくるうえで大切にしている価値観と、一緒に働くためのお問い合わせ方法。",
   "seo_desc_www-check-coverage": "お住まいの国の認可パートナーが必要な確認もあります。",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "LynkAssistの確認方法",
   "seo_title_www-availability": "LynkOmni が使える場所",
   "seo_title_www-blog": "LynkBlog: ニュース、ガイド、ストーリー",
-  "seo_title_www-blog-newsletter": "LynkLetter:メールで届くニュース",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter:1通のレター",
   "seo_title_www-brand": "LynkOmni ブランド",
   "seo_title_www-careers": "LynkOmni の採用情報",
   "seo_title_www-check-coverage": "確認が使える場所",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "LynkOmniで使える機器",
   "ws_wo_used": "使うサービス",
   "ws_year": "年 {price}",
-  "ws_yearly": "年払い"
+  "ws_yearly": "年払い",
+  "seo_desc_www-blog-newsletter": "LynkOmniのニュースをメールで。受け取る内容と頻度は自分で選べて、ワンタップでやめられます。",
+  "seo_desc_www-blog-newsletter-letter": "LynkLetterの過去の1通を、読者がメールで受け取ったままの形で。リンクと最新の情報も付いています。",
+  "seo_title_www-blog-newsletter": "LynkLetter:メールで届くニュース",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter:1通のレター"
  }
 }

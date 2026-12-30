@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "I-LynkOmni ikusiza ukuphatha ibhizinisi lakho, imali yakho nempilo yakho, konke ku-app eyodwa, uxhunyiwe noma ungaxhunyiwe. Yenziwe yi-CruxOmni Group.",
   "seo_desc_www-about-facts": "Sonke isibalo kuleli khasi sivela emarekhodini ethu. Ungalicaphuna leli khasi.",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "I-LynkAssist kufanele iphumelele kulokhu kuhlolwa ngolimi ngaphambi kokuba ikusize ngalo.",
   "seo_desc_www-availability": "Izinsizakalo eziningi zisebenza kuwo wonke amazwe namuhla. Ezinye zivulwa ezweni ngalinye lapho uzakwabo onelayisense esayina khona.",
   "seo_desc_www-blog": "Izindaba zemikhiqizo, imihlahlandlela nezindaba ezivela ku-LynkOmni, ngolimi lwakho.",
-  "seo_desc_www-blog-newsletter": "Izindaba ze-LynkOmni nge-imeyili. Ukhetha ukuthi utholani nokuthi kangaki, futhi uphuma ngokuthepha kanye.",
-  "seo_desc_www-blog-newsletter-letter": "Incwadi edlule ye-LynkLetter, njengoba abafundi bayithola nge-imeyili, nezixhumanisi zayo namaqiniso akamuva.",
   "seo_desc_www-brand": "Ilogo nophawu, indlela yokukusebenzisa, nezwi le-LynkOmni.",
   "seo_desc_www-careers": "Izimiso esakha ngazo i-LynkOmni, nokuthi ungasibhalela kanjani mayelana nokusebenza nathi.",
   "seo_desc_www-check-coverage": "Okunye ukuhlola kudinga uzakwethu onelayisensi ezweni lakho.",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "Ihlolwa Kanjani i-LynkAssist",
   "seo_title_www-availability": "Lapho i-LynkOmni isebenza khona",
   "seo_title_www-blog": "LynkBlog: Izindaba, imihlahlandlela nezinganekwane",
-  "seo_title_www-blog-newsletter": "LynkLetter: Izindaba nge-imeyili",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Incwadi eyodwa",
   "seo_title_www-brand": "Uphawu lwe-LynkOmni",
   "seo_title_www-careers": "Imisebenzi e-LynkOmni",
   "seo_title_www-check-coverage": "Lapho ukuhlola kusebenza khona",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "Izinto zokusebenza ezisebenza ne-LynkOmni",
   "ws_wo_used": "Kusetshenziswa yi",
   "ws_year": "{price} ngonyaka",
-  "ws_yearly": "Ngonyaka"
+  "ws_yearly": "Ngonyaka",
+  "seo_desc_www-blog-newsletter": "Izindaba ze-LynkOmni nge-imeyili. Ukhetha ukuthi utholani nokuthi kangaki, futhi uphuma ngokuthepha kanye.",
+  "seo_desc_www-blog-newsletter-letter": "Incwadi edlule ye-LynkLetter, njengoba abafundi bayithola nge-imeyili, nezixhumanisi zayo namaqiniso akamuva.",
+  "seo_title_www-blog-newsletter": "LynkLetter: Izindaba nge-imeyili",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Incwadi eyodwa"
  }
 }

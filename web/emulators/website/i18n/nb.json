@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjelper deg å drive bedriften din, styre pengene dine og livet ditt, alt i én app, på nett eller uten nett. Fra CruxOmni Group.",
   "seo_desc_www-about-facts": "Hvert tall på denne siden kommer fra våre egne registre. Du kan gjerne sitere siden.",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "LynkAssist må bestå disse kontrollene på et språk før det hjelper deg på det.",
   "seo_desc_www-availability": "Mange tjenester virker i alle land i dag. Andre åpner i hvert land når den lisensierte partneren deres har signert der.",
   "seo_desc_www-blog": "Produktnyheter, veiledninger og historier fra LynkOmni, på ditt språk.",
-  "seo_desc_www-blog-newsletter": "Nytt fra LynkOmni på e-post. Du velger hva du får og hvor ofte, og slutter med ett trykk.",
-  "seo_desc_www-blog-newsletter-letter": "Et tidligere brev fra LynkLetter, akkurat slik leserne fikk det på e-post, med lenker og ferske fakta.",
   "seo_desc_www-brand": "Logoen og emblemet, hvordan de brukes, og hvordan LynkOmni høres ut.",
   "seo_desc_www-careers": "Verdiene vi bygger LynkOmni etter, og hvordan du skriver til oss om å jobbe med oss.",
   "seo_desc_www-check-coverage": "Noen sjekker trenger en lisensiert partner i landet ditt.",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "Slik kontrolleres LynkAssist",
   "seo_title_www-availability": "Her virker LynkOmni",
   "seo_title_www-blog": "LynkBlog: Nyheter, veiledninger og historier",
-  "seo_title_www-blog-newsletter": "LynkLetter: Nytt på e-post",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Ett brev",
   "seo_title_www-brand": "Merkevaren LynkOmni",
   "seo_title_www-careers": "Jobb i LynkOmni",
   "seo_title_www-check-coverage": "Hvor sjekkene virker",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "Utstyr som fungerer med LynkOmni",
   "ws_wo_used": "Brukes av",
   "ws_year": "{price} i året",
-  "ws_yearly": "Årlig"
+  "ws_yearly": "Årlig",
+  "seo_desc_www-blog-newsletter": "Nytt fra LynkOmni på e-post. Du velger hva du får og hvor ofte, og slutter med ett trykk.",
+  "seo_desc_www-blog-newsletter-letter": "Et tidligere brev fra LynkLetter, akkurat slik leserne fikk det på e-post, med lenker og ferske fakta.",
+  "seo_title_www-blog-newsletter": "LynkLetter: Nytt på e-post",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Ett brev"
  }
 }

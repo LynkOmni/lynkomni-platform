@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "LynkOmni עוזר לכם לנהל את העסק, את הכסף ואת החיים, הכול מאפליקציה אחת, עם חיבור או בלעדיו. מבית CruxOmni Group.",
   "seo_desc_www-about-facts": "כל מספר בדף הזה מגיע מהרשומות שלנו. מותר לצטט את הדף הזה.",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "LynkAssist חייב לעבור את הבדיקות האלה בשפה לפני שהוא עוזר לכם בה.",
   "seo_desc_www-availability": "שירותים רבים פועלים היום בכל מדינה. אחרים נפתחים בכל מדינה כשהשותף המורשה שלהם חותם שם.",
   "seo_desc_www-blog": "חדשות מוצרים, מדריכים וסיפורים מ־LynkOmni, בשפה שלך.",
-  "seo_desc_www-blog-newsletter": "חדשות מ-LynkOmni בדוא\"ל. אתם בוחרים מה תקבלו ובאיזו תדירות, ויוצאים בנגיעה אחת.",
-  "seo_desc_www-blog-newsletter-letter": "מכתב קודם של LynkLetter, כפי שהקוראים קיבלו אותו בדוא\"ל, עם הקישורים והעובדות העדכניות שלו.",
   "seo_desc_www-brand": "הלוגו והסמל, איך להשתמש בהם, ואיך LynkOmni נשמעת.",
   "seo_desc_www-careers": "הערכים שלפיהם אנחנו בונים את LynkOmni, ואיך לכתוב לנו כדי לעבוד איתנו.",
   "seo_desc_www-check-coverage": "יש בדיקות שדורשות שותף מורשה במדינה שלכם.",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "איך בודקים את LynkAssist",
   "seo_title_www-availability": "איפה LynkOmni עובדת",
   "seo_title_www-blog": "LynkBlog: חדשות, מדריכים וסיפורים",
-  "seo_title_www-blog-newsletter": "LynkLetter: חדשות בדוא\"ל",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: מכתב אחד",
   "seo_title_www-brand": "המותג LynkOmni",
   "seo_title_www-careers": "קריירה ב־LynkOmni",
   "seo_title_www-check-coverage": "איפה הבדיקות עובדות",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "ציוד שעובד עם LynkOmni",
   "ws_wo_used": "בשימוש אצל",
   "ws_year": "{price} לשנה",
-  "ws_yearly": "שנתי"
+  "ws_yearly": "שנתי",
+  "seo_desc_www-blog-newsletter": "חדשות מ-LynkOmni בדוא\"ל. אתם בוחרים מה תקבלו ובאיזו תדירות, ויוצאים בנגיעה אחת.",
+  "seo_desc_www-blog-newsletter-letter": "מכתב קודם של LynkLetter, כפי שהקוראים קיבלו אותו בדוא\"ל, עם הקישורים והעובדות העדכניות שלו.",
+  "seo_title_www-blog-newsletter": "LynkLetter: חדשות בדוא\"ל",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: מכתב אחד"
  }
 }

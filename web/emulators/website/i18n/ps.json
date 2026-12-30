@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "LynkOmni له تاسو سره مرسته کوي چې خپله سوداګري، پیسې او ژوند له یوه اپلیکیشن څخه اداره کړئ، آنلاین وي که آفلاین. د CruxOmni Group جوړ کړی.",
   "seo_desc_www-about-facts": "د دې پاڼې هر شمېر زموږ له خپلو ثبتونو راځي. تاسو د دې پاڼې حواله ورکولی شئ.",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "LynkAssist باید په یوه ژبه کې له دې ازموینو بریالی شي، تر دې چې په هغې کې مرسته وکړي.",
   "seo_desc_www-availability": "ډېر خدمات نن په هر هېواد کې کار کوي. نور په هر هېواد کې هغه وخت پرانیستل کېږي چې جواز لرونکی شریک یې هلته لاسلیک وکړي.",
   "seo_desc_www-blog": "د LynkOmni له خوا د محصولاتو خبرونه، لارښوونې او کیسې، ستاسو په ژبه.",
-  "seo_desc_www-blog-newsletter": "د LynkOmni خبرونه په برېښنالیک. تاسو ټاکئ چې څه او څومره ځله ترلاسه کړئ، او په یوه ټپ وځئ.",
-  "seo_desc_www-blog-newsletter-letter": "د LynkLetter یو پخوانی لیک، لکه څنګه چې لوستونکو په برېښنالیک ترلاسه کړ، له لینکونو او تازه معلوماتو سره.",
   "seo_desc_www-brand": "لوګو او نښان، د دوی د کارولو طریقه، او د LynkOmni غږ.",
   "seo_desc_www-careers": "هغه ارزښتونه چې LynkOmni پرې جوړوو، او له موږ سره د کار لپاره څنګه موږ ته ولیکئ.",
   "seo_desc_www-check-coverage": "ځینې کتنې ستاسو په هېواد کې د جواز لرونکي ملګري ته اړتیا لري.",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "LynkAssist څنګه کتل کېږي",
   "seo_title_www-availability": "LynkOmni چېرته کار کوي",
   "seo_title_www-blog": "LynkBlog: خبرونه، لارښوونې او کیسې",
-  "seo_title_www-blog-newsletter": "LynkLetter: خبرونه په برېښنالیک",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: یو لیک",
   "seo_title_www-brand": "د LynkOmni برانډ",
   "seo_title_www-careers": "په LynkOmni کې دندې",
   "seo_title_www-check-coverage": "کتنې چېرته کار کوي",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "هغه وسایل چې له LynkOmni سره کار کوي",
   "ws_wo_used": "کاروونکي یې",
   "ws_year": "په کال کې {price}",
-  "ws_yearly": "کلنی"
+  "ws_yearly": "کلنی",
+  "seo_desc_www-blog-newsletter": "د LynkOmni خبرونه په برېښنالیک. تاسو ټاکئ چې څه او څومره ځله ترلاسه کړئ، او په یوه ټپ وځئ.",
+  "seo_desc_www-blog-newsletter-letter": "د LynkLetter یو پخوانی لیک، لکه څنګه چې لوستونکو په برېښنالیک ترلاسه کړ، له لینکونو او تازه معلوماتو سره.",
+  "seo_title_www-blog-newsletter": "LynkLetter: خبرونه په برېښنالیک",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: یو لیک"
  }
 }

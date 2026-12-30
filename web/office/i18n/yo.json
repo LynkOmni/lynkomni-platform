@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
-<<<<<<< HEAD
- "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
-=======
- "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
->>>>>>> origin/t18b
+ "source_sha256": "e626293d448a9fab173bc93214a815fccc2be9cea8ea4f6dd2371c3cdfddc594",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",

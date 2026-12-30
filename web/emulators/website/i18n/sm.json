@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "E fesoasoani LynkOmni iā te oe e pulea lau pisinisi, au tupe ma lou olaga, mai le polokalame e tasi, i luga o le initaneti pe leai. Na faia e CruxOmni Group.",
   "seo_desc_www-about-facts": "O fuainumera uma i lenei itulau e sau mai a matou lava faʻamaumauga. E mafai ona e sii mai upu o lenei itulau.",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "E tatau ona pasia e LynkAssist nei siaki i se gagana aʻo leʻi fesoasoani iā te oe i lena gagana.",
   "seo_desc_www-availability": "E tele auaunaga e galulue i atunuʻu uma i le asō. O isi e tatala i atunuʻu taʻitasi pe a saini ai la latou paaga ua laiseneina.",
   "seo_desc_www-blog": "Tala fou o oloa, taʻiala ma tala mai LynkOmni, i lau gagana.",
-  "seo_desc_www-blog-newsletter": "Tala fou a LynkOmni i le imeli. E te filifili mea e te maua ma le tele o taimi, ma e te alu ese i le tasi paʻi.",
-  "seo_desc_www-blog-newsletter-letter": "O se tusi ua tuanaʻi a le LynkLetter, e pei ona maua e tagata faitau i le imeli, ma ona sootaga ma faamatalaga fou.",
   "seo_desc_www-brand": "O le logo ma le faʻailoga, le auala e faʻaaoga ai, ma le leo o le LynkOmni.",
   "seo_desc_www-careers": "O faatauaina matou te fausia ai LynkOmni, ma le auala e tusi mai ai iā i matou e uiga i le galulue faatasi ma i matou.",
   "seo_desc_www-check-coverage": "O nisi siaki e manaʻomia se paʻaga laiseneina i lou atunuʻu.",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "Le Siakiina o LynkAssist",
   "seo_title_www-availability": "Mea e galue ai LynkOmni",
   "seo_title_www-blog": "LynkBlog: Tala fou, taʻiala ma tala",
-  "seo_title_www-blog-newsletter": "LynkLetter: Tala fou i le imeli",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Tusi e tasi",
   "seo_title_www-brand": "Le faʻailoga a le LynkOmni",
   "seo_title_www-careers": "Galuega i LynkOmni",
   "seo_title_www-check-coverage": "Mea e galue ai siaki",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "Meafaigaluega e galue ma LynkOmni",
   "ws_wo_used": "Faʻaaogaina e",
   "ws_year": "{price} i le tausaga",
-  "ws_yearly": "Tausaga taʻitasi"
+  "ws_yearly": "Tausaga taʻitasi",
+  "seo_desc_www-blog-newsletter": "Tala fou a LynkOmni i le imeli. E te filifili mea e te maua ma le tele o taimi, ma e te alu ese i le tasi paʻi.",
+  "seo_desc_www-blog-newsletter-letter": "O se tusi ua tuanaʻi a le LynkLetter, e pei ona maua e tagata faitau i le imeli, ma ona sootaga ma faamatalaga fou.",
+  "seo_title_www-blog-newsletter": "LynkLetter: Tala fou i le imeli",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Tusi e tasi"
  }
 }

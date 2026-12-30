@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "LynkOmni یارمەتیت دەدات کار، پارە و ژیانت لە یەک ئەپەوە بەڕێوەببەیت، ئۆنلاین یان ئۆفلاین. دروستکراوی CruxOmni Group.",
   "seo_desc_www-about-facts": "هەموو ژمارەیەکی ئەم پەڕەیە لە تۆمارەکانی خۆمانەوە دێت. دەتوانیت ئەم پەڕەیە بگوازیتەوە.",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "LynkAssist دەبێت لە زمانێکدا ئەم پشکنینانە تێپەڕێنێت پێش ئەوەی پێی یارمەتیت بدات.",
   "seo_desc_www-availability": "زۆر خزمەتگوزاری ئەمڕۆ لە هەموو وڵاتێک کار دەکەن. ئەوانی تر لە هەر وڵاتێک دەکرێنەوە کاتێک هاوبەشە مۆڵەتدارەکەیان لەوێ واژۆ دەکات.",
   "seo_desc_www-blog": "هەواڵی بەرهەمەکان، ڕێنماییەکان و چیرۆکەکان لە LynkOmni ەوە، بە زمانی خۆت.",
-  "seo_desc_www-blog-newsletter": "هەواڵی LynkOmni بە ئیمەیڵ. تۆ هەڵدەبژێریت چیت پێ بگات و چەند جار، و بە یەک دەستلێدان دەڕۆیتە دەرەوە.",
-  "seo_desc_www-blog-newsletter-letter": "نامەیەکی پێشووی LynkLetter، وەک ئەوەی خوێنەرانی بە ئیمەیڵ پێیان گەیشت، لەگەڵ بەستەر و زانیارییە زیندووەکانی.",
   "seo_desc_www-brand": "لۆگۆ و هێما، چۆنیەتیی بەکارهێنانیان، و دەنگی LynkOmni.",
   "seo_desc_www-careers": "ئەو بەهایانەی LynkOmni ـیان پێ دروست دەکەین، و چۆن بۆ کارکردن لەگەڵمان بۆمان بنووسیت.",
   "seo_desc_www-check-coverage": "هەندێک پشکنین هاوبەشێکی مۆڵەتداری لە وڵاتەکەت دەوێت.",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "LynkAssist چۆن دەپشکنرێت",
   "seo_title_www-availability": "LynkOmni لە کوێ کار دەکات",
   "seo_title_www-blog": "LynkBlog: هەواڵ، ڕێنمایی و چیرۆک",
-  "seo_title_www-blog-newsletter": "LynkLetter: هەواڵ بە ئیمەیڵ",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: یەک نامە",
   "seo_title_www-brand": "براندی LynkOmni",
   "seo_title_www-careers": "کار لە LynkOmni",
   "seo_title_www-check-coverage": "پشکنین لە کوێ کار دەکات",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "ئەو ئامێرانەی لەگەڵ LynkOmni کار دەکەن",
   "ws_wo_used": "بەکار دێت لە",
   "ws_year": "{price} لە ساڵێکدا",
-  "ws_yearly": "ساڵانە"
+  "ws_yearly": "ساڵانە",
+  "seo_desc_www-blog-newsletter": "هەواڵی LynkOmni بە ئیمەیڵ. تۆ هەڵدەبژێریت چیت پێ بگات و چەند جار، و بە یەک دەستلێدان دەڕۆیتە دەرەوە.",
+  "seo_desc_www-blog-newsletter-letter": "نامەیەکی پێشووی LynkLetter، وەک ئەوەی خوێنەرانی بە ئیمەیڵ پێیان گەیشت، لەگەڵ بەستەر و زانیارییە زیندووەکانی.",
+  "seo_title_www-blog-newsletter": "LynkLetter: هەواڵ بە ئیمەیڵ",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: یەک نامە"
  }
 }

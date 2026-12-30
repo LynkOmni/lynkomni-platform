@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "LynkOmni ช่วยให้คุณจัดการธุรกิจ การเงิน และชีวิตได้จากแอปเดียว ทั้งออนไลน์และออฟไลน์ สร้างโดย CruxOmni Group",
   "seo_desc_www-about-facts": "ตัวเลขทุกตัวในหน้านี้มาจากบันทึกของเราเอง คุณอ้างอิงหน้านี้ได้",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "LynkAssist ต้องผ่านการตรวจเหล่านี้ในภาษาหนึ่งก่อนจะช่วยคุณในภาษานั้น",
   "seo_desc_www-availability": "บริการจำนวนมากใช้งานได้ในทุกประเทศวันนี้ บริการอื่นเปิดในแต่ละประเทศเมื่อพันธมิตรที่มีใบอนุญาตลงนามที่นั่น",
   "seo_desc_www-blog": "ข่าวผลิตภัณฑ์ คู่มือ และเรื่องราวจาก LynkOmni ในภาษาของคุณ",
-  "seo_desc_www-blog-newsletter": "ข่าวจาก LynkOmni ทางอีเมล คุณเลือกได้ว่าจะรับอะไรและบ่อยแค่ไหน และเลิกรับได้ด้วยการแตะครั้งเดียว",
-  "seo_desc_www-blog-newsletter-letter": "จดหมายฉบับก่อนของ LynkLetter ตามที่ผู้อ่านได้รับทางอีเมล พร้อมลิงก์และข้อมูลล่าสุด",
   "seo_desc_www-brand": "โลโก้และตราสัญลักษณ์ วิธีใช้ และน้ำเสียงของ LynkOmni",
   "seo_desc_www-careers": "ค่านิยมที่เราใช้สร้าง LynkOmni และวิธีเขียนถึงเราเพื่อร่วมงานกัน",
   "seo_desc_www-check-coverage": "การตรวจบางอย่างต้องมีพันธมิตรที่มีใบอนุญาตในประเทศของคุณ",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "เราตรวจ LynkAssist อย่างไร",
   "seo_title_www-availability": "LynkOmni ใช้ได้ที่ไหน",
   "seo_title_www-blog": "LynkBlog: ข่าว คู่มือ และเรื่องราว",
-  "seo_title_www-blog-newsletter": "LynkLetter: ข่าวทางอีเมล",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: จดหมายหนึ่งฉบับ",
   "seo_title_www-brand": "แบรนด์ LynkOmni",
   "seo_title_www-careers": "ร่วมงานกับ LynkOmni",
   "seo_title_www-check-coverage": "การตรวจใช้ได้ที่ไหน",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "อุปกรณ์ที่ใช้ได้กับ LynkOmni",
   "ws_wo_used": "ใช้โดย",
   "ws_year": "ปีละ {price}",
-  "ws_yearly": "รายปี"
+  "ws_yearly": "รายปี",
+  "seo_desc_www-blog-newsletter": "ข่าวจาก LynkOmni ทางอีเมล คุณเลือกได้ว่าจะรับอะไรและบ่อยแค่ไหน และเลิกรับได้ด้วยการแตะครั้งเดียว",
+  "seo_desc_www-blog-newsletter-letter": "จดหมายฉบับก่อนของ LynkLetter ตามที่ผู้อ่านได้รับทางอีเมล พร้อมลิงก์และข้อมูลล่าสุด",
+  "seo_title_www-blog-newsletter": "LynkLetter: ข่าวทางอีเมล",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: จดหมายหนึ่งฉบับ"
  }
 }

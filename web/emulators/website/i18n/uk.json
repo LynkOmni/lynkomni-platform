@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "LynkOmni допомагає вести бізнес, гроші й життя в одному застосунку, в мережі й без неї. Створено CruxOmni Group.",
   "seo_desc_www-about-facts": "Кожна цифра на цій сторінці взята з наших власних записів. Цю сторінку можна цитувати.",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "LynkAssist має пройти ці перевірки мовою, перш ніж допомагати вам нею.",
   "seo_desc_www-availability": "Багато сервісів уже сьогодні працюють у будь-якій країні. Інші відкриваються в країні, коли там підписано їхнього ліцензованого партнера.",
   "seo_desc_www-blog": "Новини продуктів, посібники та історії від LynkOmni вашою мовою.",
-  "seo_desc_www-blog-newsletter": "Новини LynkOmni електронною поштою. Ви обираєте, що й як часто отримувати, і відписуєтеся одним дотиком.",
-  "seo_desc_www-blog-newsletter-letter": "Минулий лист LynkLetter таким, яким його отримали читачі електронною поштою, з посиланнями й живими фактами.",
   "seo_desc_www-brand": "Логотип та емблема, як ними користуватися і як звучить LynkOmni.",
   "seo_desc_www-careers": "Цінності, за якими ми створюємо LynkOmni, і як написати нам про спільну роботу.",
   "seo_desc_www-check-coverage": "Для деяких перевірок потрібен ліцензований партнер у вашій країні.",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "Як перевіряють LynkAssist",
   "seo_title_www-availability": "Де працює LynkOmni",
   "seo_title_www-blog": "LynkBlog: Новини, посібники та історії",
-  "seo_title_www-blog-newsletter": "LynkLetter: Новини поштою",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Один лист",
   "seo_title_www-brand": "Бренд LynkOmni",
   "seo_title_www-careers": "Робота в LynkOmni",
   "seo_title_www-check-coverage": "Де працюють перевірки",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "Обладнання, яке працює з LynkOmni",
   "ws_wo_used": "Хто використовує",
   "ws_year": "{price} на рік",
-  "ws_yearly": "Щороку"
+  "ws_yearly": "Щороку",
+  "seo_desc_www-blog-newsletter": "Новини LynkOmni електронною поштою. Ви обираєте, що й як часто отримувати, і відписуєтеся одним дотиком.",
+  "seo_desc_www-blog-newsletter-letter": "Минулий лист LynkLetter таким, яким його отримали читачі електронною поштою, з посиланнями й живими фактами.",
+  "seo_title_www-blog-newsletter": "LynkLetter: Новини поштою",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Один лист"
  }
 }

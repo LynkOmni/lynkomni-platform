@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "LynkOmni는 하나의 앱으로 사업, 돈, 생활을 온라인이든 오프라인이든 관리하도록 돕습니다. CruxOmni Group이 만듭니다.",
   "seo_desc_www-about-facts": "이 페이지의 모든 숫자는 저희 기록에서 나옵니다. 이 페이지를 인용하셔도 됩니다.",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "LynkAssist는 어떤 언어로 돕기 전에 그 언어로 이 확인을 통과해야 합니다.",
   "seo_desc_www-availability": "많은 서비스가 오늘 모든 나라에서 작동합니다. 다른 서비스는 허가받은 파트너가 그 나라에서 계약하면 열립니다.",
   "seo_desc_www-blog": "LynkOmni의 제품 소식, 가이드, 이야기를 여러분의 언어로 전합니다.",
-  "seo_desc_www-blog-newsletter": "LynkOmni 소식을 이메일로 받아 보세요. 무엇을 얼마나 자주 받을지 직접 고르고, 한 번 눌러 그만둘 수 있습니다.",
-  "seo_desc_www-blog-newsletter-letter": "독자가 이메일로 받은 그대로, 링크와 최신 사실이 함께 있는 지난 LynkLetter 한 통입니다.",
   "seo_desc_www-brand": "로고와 엠블럼, 사용 방법, 그리고 LynkOmni의 말투.",
   "seo_desc_www-careers": "LynkOmni를 만드는 가치와 함께 일하기 위해 연락하는 방법.",
   "seo_desc_www-check-coverage": "일부 확인에는 해당 국가의 허가받은 파트너가 필요합니다.",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "LynkAssist를 확인하는 방법",
   "seo_title_www-availability": "LynkOmni 를 쓸 수 있는 곳",
   "seo_title_www-blog": "LynkBlog: 소식, 가이드, 이야기",
-  "seo_title_www-blog-newsletter": "LynkLetter: 이메일 소식",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: 레터 한 통",
   "seo_title_www-brand": "LynkOmni 브랜드",
   "seo_title_www-careers": "LynkOmni 채용",
   "seo_title_www-check-coverage": "확인을 쓸 수 있는 곳",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "LynkOmni와 함께 작동하는 기기",
   "ws_wo_used": "사용하는 곳",
   "ws_year": "연 {price}",
-  "ws_yearly": "연간"
+  "ws_yearly": "연간",
+  "seo_desc_www-blog-newsletter": "LynkOmni 소식을 이메일로 받아 보세요. 무엇을 얼마나 자주 받을지 직접 고르고, 한 번 눌러 그만둘 수 있습니다.",
+  "seo_desc_www-blog-newsletter-letter": "독자가 이메일로 받은 그대로, 링크와 최신 사실이 함께 있는 지난 LynkLetter 한 통입니다.",
+  "seo_title_www-blog-newsletter": "LynkLetter: 이메일 소식",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: 레터 한 통"
  }
 }

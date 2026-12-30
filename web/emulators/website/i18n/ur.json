@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "LynkOmni آپ کو اپنا کاروبار، اپنا پیسہ اور اپنی زندگی ایک ہی ایپ سے چلانے میں مدد دیتا ہے، آن لائن ہوں یا آف لائن۔ CruxOmni Group کا بنایا ہوا۔",
   "seo_desc_www-about-facts": "اس صفحے کا ہر عدد ہمارے اپنے ریکارڈ سے آتا ہے۔ آپ اس صفحے کا حوالہ دے سکتے ہیں۔",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "LynkAssist کو کسی زبان میں مدد کرنے سے پہلے اس زبان میں یہ جانچیں پاس کرنی ہوتی ہیں۔",
   "seo_desc_www-availability": "بہت سی خدمات آج ہر ملک میں کام کرتی ہیں۔ دوسری ہر ملک میں تب کھلتی ہیں جب ان کا لائسنس یافتہ شراکت دار وہاں دستخط کرے۔",
   "seo_desc_www-blog": "LynkOmni کی طرف سے پروڈکٹ کی خبریں، رہنما اور کہانیاں، آپ کی زبان میں۔",
-  "seo_desc_www-blog-newsletter": "LynkOmni کی خبریں ای میل پر۔ کیا ملے اور کتنی بار، یہ آپ چنتے ہیں، اور ایک ٹیپ سے نکل سکتے ہیں۔",
-  "seo_desc_www-blog-newsletter-letter": "LynkLetter کا ایک پچھلا خط، بالکل ویسا جیسا قارئین کو ای میل پر ملا، اپنے لنکس اور تازہ حقائق کے ساتھ۔",
   "seo_desc_www-brand": "لوگو اور نشان، ان کا استعمال، اور LynkOmni کا لہجہ۔",
   "seo_desc_www-careers": "وہ اقدار جن پر ہم LynkOmni بناتے ہیں، اور ہمارے ساتھ کام کے لیے ہمیں کیسے لکھیں۔",
   "seo_desc_www-check-coverage": "کچھ جانچوں کے لیے آپ کے ملک میں لائسنس یافتہ شراکت دار چاہیے۔",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "LynkAssist کی جانچ کیسے ہوتی ہے",
   "seo_title_www-availability": "LynkOmni کہاں کام کرتا ہے",
   "seo_title_www-blog": "LynkBlog: خبریں، رہنما اور کہانیاں",
-  "seo_title_www-blog-newsletter": "LynkLetter: ای میل پر خبریں",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: ایک خط",
   "seo_title_www-brand": "LynkOmni برانڈ",
   "seo_title_www-careers": "LynkOmni میں ملازمت",
   "seo_title_www-check-coverage": "جانچ کہاں کام کرتی ہے",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "وہ آلات جو LynkOmni کے ساتھ کام کرتے ہیں",
   "ws_wo_used": "استعمال کرنے والے",
   "ws_year": "{price} سالانہ",
-  "ws_yearly": "سالانہ"
+  "ws_yearly": "سالانہ",
+  "seo_desc_www-blog-newsletter": "LynkOmni کی خبریں ای میل پر۔ کیا ملے اور کتنی بار، یہ آپ چنتے ہیں، اور ایک ٹیپ سے نکل سکتے ہیں۔",
+  "seo_desc_www-blog-newsletter-letter": "LynkLetter کا ایک پچھلا خط، بالکل ویسا جیسا قارئین کو ای میل پر ملا، اپنے لنکس اور تازہ حقائق کے ساتھ۔",
+  "seo_title_www-blog-newsletter": "LynkLetter: ای میل پر خبریں",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: ایک خط"
  }
 }

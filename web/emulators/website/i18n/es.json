@@ -4,11 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
-<<<<<<< HEAD
- "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
-=======
- "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
->>>>>>> origin/t18b
+ "source_sha256": "f1ccbb32d11692b0cf6953f3ec559901037016ce4c2e3f3dfd87e77b9dc95363",
  "texts": {
   "seo_desc_www-about": "LynkOmni le ayuda a llevar su negocio, su dinero y su vida desde una sola aplicación, con o sin conexión. Creado por CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada cifra de esta página viene de nuestros propios registros. Puede citar esta página.",
@@ -18,8 +14,6 @@
   "seo_desc_www-assistant-quality": "LynkAssist debe pasar estas pruebas en un idioma antes de ayudarle en él.",
   "seo_desc_www-availability": "Muchos servicios funcionan hoy en todos los países. Otros abren en cada país cuando su socio con licencia firma allí.",
   "seo_desc_www-blog": "Novedades de producto, guías e historias de LynkOmni, en su idioma.",
-  "seo_desc_www-blog-newsletter": "Noticias de LynkOmni por correo. Usted elige qué recibe y con qué frecuencia, y se da de baja con un toque.",
-  "seo_desc_www-blog-newsletter-letter": "Una carta anterior de LynkLetter, tal como la recibieron sus lectores por correo, con enlaces y datos al día.",
   "seo_desc_www-brand": "El logotipo y el emblema, cómo usarlos y cómo suena LynkOmni.",
   "seo_desc_www-careers": "Los valores con los que construimos LynkOmni y cómo escribirnos para trabajar con nosotros.",
   "seo_desc_www-check-coverage": "Algunas comprobaciones necesitan un socio autorizado en su país.",
@@ -116,8 +110,6 @@
   "seo_title_www-assistant-quality": "Cómo se comprueba LynkAssist",
   "seo_title_www-availability": "Dónde funciona LynkOmni",
   "seo_title_www-blog": "LynkBlog: Novedades, guías e historias",
-  "seo_title_www-blog-newsletter": "LynkLetter: Noticias por correo",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Una carta",
   "seo_title_www-brand": "La marca LynkOmni",
   "seo_title_www-careers": "Empleo en LynkOmni",
   "seo_title_www-check-coverage": "Dónde funcionan las comprobaciones",
@@ -1237,6 +1229,10 @@
   "ws_wo_title": "Equipos que funcionan con LynkOmni",
   "ws_wo_used": "Lo usan",
   "ws_year": "{price} al año",
-  "ws_yearly": "Anual"
+  "ws_yearly": "Anual",
+  "seo_desc_www-blog-newsletter": "Noticias de LynkOmni por correo. Usted elige qué recibe y con qué frecuencia, y se da de baja con un toque.",
+  "seo_desc_www-blog-newsletter-letter": "Una carta anterior de LynkLetter, tal como la recibieron sus lectores por correo, con enlaces y datos al día.",
+  "seo_title_www-blog-newsletter": "LynkLetter: Noticias por correo",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Una carta"
  }
 }
