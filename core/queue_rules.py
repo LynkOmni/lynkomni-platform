@@ -1,0 +1,90 @@
+"""What the owner sets for a section and for the place in LynkQueue (EVERY OPTION, piece 1), on catalog/queue-rules.v1.json. The page's twin is
+ts/src/queuerules.ts (contract/vectors/queue-rules.v1.json). A rule is a dict with only what was chosen; {} is everything as it always was.
+Section: days: seven of [opens, closes] or None (Monday first), stop: no new tickets, most, usual, goal, near, note, group, kiosk: False.
+Place: order: one of R["order"], hours: [[from, to, order]]."""
+import json, os
+
+from core import queue_tickets as Q
+
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "queue-rules.v1.json"), encoding="utf-8") as _f: R = json.load(_f)
+FIELDS = ("days", "stop", "most", "usual", "goal", "near", "note", "group", "kiosk")
+
+
+def _whole(v, span): return type(v) is int and span[0] <= v <= span[1]
+def _pair(p): return isinstance(p, list) and len(p) == 2 and all(type(m) is int and 0 <= m <= 1440 for m in p)
+
+
+def wrong(r):
+    """What is wrong with a section's rule: its fields, in the order of the page."""
+    out = [k for k in r if k not in FIELDS]
+    d = r.get("days")
+    if d is not None and not (isinstance(d, list) and len(d) == 7 and all(p is None or _pair(p) for p in d) and any(d)): out.append("days")
+    out += [k for k in ("most", "usual", "goal", "near") if r.get(k) is not None and not _whole(r[k], R[k])]
+    out += [k for k in ("note", "group") if r.get(k) is not None and not (isinstance(r[k], str) and len(r[k].strip()) <= R[k])]
+    return out + [k for k in ("stop", "kiosk") if r.get(k) is not None and type(r[k]) is not bool]
+
+
+def place_wrong(p):
+    out = [] if p.get("order", "list") in R["order"] else ["order"]
+    h = p.get("hours") or []
+    if len(h) > R["order_hours"] or any(not (isinstance(x, list) and len(x) == 3 and _pair(x[:2]) and x[0] != x[1] and x[2] in R["order"]) for x in h): out.append("hours")
+    return out
+
+
+def minutes_left(sec, days, weekday, minute):
+    """Minutes until the section closes, or None when it is closed now. With days, last night's late hours still count after midnight."""
+    if not days: return Q.minutes_left(sec["opens_min"], sec["closes_min"], minute)
+    y, d = days[(weekday - 1) % 7], days[weekday]
+    if y and y[1] % 1440 < y[0] and minute < y[1] % 1440: return y[1] % 1440 - minute
+    if not d: return None
+    o, c = d
+    if o % 1440 == c % 1440: return 1440 if days[(weekday + 1) % 7] and days[(weekday + 1) % 7][0] % 1440 == days[(weekday + 1) % 7][1] % 1440 else 1440 - minute
+    if o < c: return c - minute if o <= minute < c else None
+    return 1440 - minute + c if minute >= o else None
+
+
+def opens_in(sec, days, weekday, minute):
+    """Whole minutes until the section opens the next time (never now); a ticket is for its own day and ends then."""
+    if not days: return 1440 - (minute - sec["opens_min"]) % 1440
+    for k in range(8):
+        d = days[(weekday + k) % 7]
+        if d and k * 1440 + d[0] > minute: return k * 1440 + d[0] - minute
+    return 7 * 1440
+
+
+def open_since(sec, days, weekday, minute):
+    """Minutes since the section opened, for one that is open now."""
+    if not days: return (minute - sec["opens_min"]) % 1440
+    y = days[(weekday - 1) % 7]
+    return minute + 1440 - y[0] if y and y[1] % 1440 < y[0] and minute < y[1] % 1440 else minute - days[weekday][0]
+
+
+def why(sec, r, left, given):
+    """Why no ticket can be given now, or "". given: tickets of this section so far today."""
+    if left is None: return "section_closed"
+    if r.get("stop"): return "no_new_tickets"
+    if r.get("most") and given >= r["most"]: return "day_full"
+    if left < 1440 and sec.get("last_ticket_before_min", 0) > 0 and left <= sec["last_ticket_before_min"]: return "after_last_ticket_time"
+    return ""
+
+
+def way(p, minute):
+    """Who is called next at this minute of the day: the way of the hours it falls in, else the place's own."""
+    for a, b, w in p.get("hours") or []:
+        if (a <= minute < b) if a < b else (minute >= a or minute < b): return w
+    return p.get("order", "list")
+
+
+def counter_order(lines, how):
+    """The line of a counter that serves several sections. lines: [{"ids": [in the section's own fair order], "at": {id: minute it was given},
+    "goal": minutes or None}] in the order the manager set. list: one section after the other. longest: whoever is first in a section and has
+    waited longest. goal: whoever is first and is nearest to (or furthest past) the section's goal; a section without one comes after."""
+    if how == "list" or len(lines) < 2: return [i for x in lines for i in x["ids"]]
+    at, out = [0] * len(lines), []
+    while True:
+        heads = [(n, x) for n, x in enumerate(lines) if at[n] < len(x["ids"])]
+        if not heads: return out
+        def key(h):
+            n, x = h; t = x["at"][x["ids"][at[n]]]
+            return (0, t, n) if how == "longest" else (0, t + x["goal"], n) if x.get("goal") else (1, t, n)
+        n, x = min(heads, key=key); out.append(x["ids"][at[n]]); at[n] += 1

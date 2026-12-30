@@ -133,6 +133,7 @@ import type { OcFull, OcLook, OcStay } from "../../../ts/src/occupancylive.js";
 import type { PublicDemo } from "../../../ts/src/marketpublic.js";
 import { LiveVisits, vpAct, vpInput, vpManageHtml } from "../../../ts/src/visitorlive.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
+import { QueueRulesPage } from "../../../ts/src/queuerulesview.js";
 
 interface BuildData {
   people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> };
@@ -403,7 +404,9 @@ const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
  *  on a tablet on a stand or any screen with a browser; LynkKiosk, LynkDScreen and LynkCDisplay have their own emulators. */
 /** Being served by video (ts/src/queuevideo.ts): the manager's switch for each section, and the counter's side of it. */
 const QV = new QueueVideo({ t, now: Date.now, ready: () => !S.realUser, find: (id) => PH.q.tk(id), may: () => S.role === "owner" || S.role === "manager" });
-const quLook = (): QuLook => ({ ...atLook(), video: { phone: (id) => QV.phoneHtml(id), counter: (id) => QV.counterHtml(id), setup: () => QV.setupHtml(PH.q.sections.map((s) => ({ code: s.code, name: quSecName(s, t) }))) }, place: shop(), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, journeys: (d) => quJourneysHtml(d, quLook()) });
+/** The owner's own rules for the sections, counters and calling. */
+let QL_PAGE: QueueRulesPage | null = null; const qlPage = (): QueueRulesPage => (QL_PAGE ??= new QueueRulesPage(PH.q, () => locale()));
+const quLook = (): QuLook => ({ ...atLook(), rules: { section: (sc) => qlPage().section(sc, quLook()), counter: (id) => qlPage().counter(id, quLook()), calling: () => qlPage().calling(quLook()) }, video: { phone: (id) => QV.phoneHtml(id), counter: (id) => QV.counterHtml(id), setup: () => QV.setupHtml(PH.q.sections.map((s) => ({ code: s.code, name: quSecName(s, t) }))) }, place: shop(), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, journeys: (d) => quJourneysHtml(d, quLook()) });
 /** Visitors invited before the day (ts/src/visitorlive.ts): expected visitors, the paper they sign and, for managers, the names to check. */
 const VISIT = new LiveVisits({ now: Date.now, tz: () => pack().tz, id: newId, digits: (n) => Array.from({ length: n }, () => randomBelow(10)).join(""), people: () => PH.att.people,
   signIn: (v, doc, waits) => { PH.att.vdraft = { name: v.name, host: v.host, doc, guardian: false }; PH.att.visitorIn(waits); return PH.att.visitors[0]!.id; }, emit: (type, payload) => { emit(type, payload, "server"); } });
@@ -2487,7 +2490,7 @@ function act(a: string): void {
   if (abAct(a, ARR, Date.now(), newId, ARR_FORM, (h) => abWall(h, 0, pack().tz, Date.now()))) { draw(); return; }
   if (ssAct(a, SHOW, SHOW_FORM, showWho(), Date.now(), showToday())) { draw(); return; }
   if (QV.act(a)) { draw(); return; }
-  if (a.startsWith("qu:")) { PH.q.act(a, { online: online(), partner: !S.realUser, pairCode, redraw: draw }); draw(); return; }
+  if (a.startsWith("qu:")) { PH.q.mayManage = atLook().mayManage; PH.q.act(a, { online: online(), partner: !S.realUser, pairCode, redraw: draw }); draw(); return; }
   if (a.startsWith("sv:")) { PH.s.act(a, { online: online(), partner: !S.realUser, redraw: draw }); if (a === "sv:new" || a.startsWith("sv:edit:")) S.hub = "survey_new"; draw(); return; }
   if (a.startsWith("ch:")) { chatAct(a.slice(3)); return; }
   if (a.startsWith("la:")) { laAct(a.slice(3)); return; }

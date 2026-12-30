@@ -11,8 +11,7 @@ the cloud; the cloud checks the plan and passes the request to the place's queue
 import hashlib, hmac, json, time
 
 from contract.tools.validate_contract import uuid4
-from core import queue_tickets as R, checks as CK
-from core import queue_tickets as R
+from core import queue_rules as X, queue_tickets as R, checks as CK
 from people import common
 from services import billing
 
@@ -42,6 +41,7 @@ class Queue:
         create table if not exists qu_early(ticket text, at real, evt text, eid text);
         create table if not exists qu_voids(block int primary key, first text, at real);
         create table if not exists qu_retired(place text, code text, last_code text, primary key(place, code));
+        create table if not exists qu_rules(place text, code text, rule text, primary key(place, code));
         create table if not exists qu_usual(place text, code text, hundredths int, primary key(place, code));
         create table if not exists qu_sections(place text, code text, opens_min int, closes_min int, last_before int, avg_minutes int, last_code text, primary key(place, code));
         create table if not exists qu_counters(counter_id text primary key, place text, sections text, state text, staff text, serving text);
@@ -68,8 +68,12 @@ class Queue:
         r = s.db.execute("select merchant, country, join_from, balance, keeper, public_page, mark_key, opened, tz from qu_places where place_id=?", (place,)).fetchone()
         if not r: raise KeyError("no such place")
         return dict(zip(("merchant", "country", "join_from", "balance", "keeper", "public_page", "mark_key", "opened", "tz"), r))
-    def _sections(s, place): return [dict(zip(("code", "opens_min", "closes_min", "last_ticket_before_min", "average_minutes"), r)) for r in s.db.execute("select code, opens_min, closes_min, last_before, avg_minutes from qu_sections where place=? order by rowid", (place,))]
-    def _counters(s, place): return [{"counter_id": r[0], "sections": json.loads(r[1])} for r in s.db.execute("select counter_id, sections from qu_counters where place=? order by rowid", (place,))]
+    def _rules(s, place): return {c: json.loads(r) for c, r in s.db.execute("select code, rule from qu_rules where place=?", (place,))}
+    def _sections(s, place):
+        rules = s._rules(place)
+        return [{**x, **({"rules": rules[x["code"]]} if rules.get(x["code"]) else {})} for x in s._plain_sections(place)]
+    def _plain_sections(s, place): return [dict(zip(("code", "opens_min", "closes_min", "last_ticket_before_min", "average_minutes"), r)) for r in s.db.execute("select code, opens_min, closes_min, last_before, avg_minutes from qu_sections where place=? order by rowid", (place,))]
+    def _counters(s, place): rules = s._rules(place); return [{"counter_id": r[0], "sections": json.loads(r[1]), **rules.get(r[0], {})} for r in s.db.execute("select counter_id, sections from qu_counters where place=? order by rowid", (place,))]
 
     # ---- setting up: managers, places, sections, counters
     def add_manager(s, merchant, manager): s.db.execute("insert or ignore into qu_managers values(?,?)", (merchant, manager))
@@ -99,13 +103,35 @@ class Queue:
         s._need_manager(merchant, by)
         s.db.execute("update qu_sections set opens_min=?, closes_min=?, last_before=coalesce(?, last_before) where place=? and code=?", (opens_min, closes_min, last_ticket_before_min, place, code))
         s._log(merchant, place, by, f"hours_changed:{code}", now=now)
+    def set_rules(s, merchant, place, code, rules, by, now=None):
+        """The owner's own rules for a section (core/queue_rules.py), all of them each time; {} is as it always was. A usual time typed here is
+        where the learning starts again."""
+        s._need_manager(merchant, by)
+        if s._place(place)["merchant"] != merchant or code not in {x["code"] for x in s._plain_sections(place)}: raise ValueError("unknown section")
+        rules = {k: v for k, v in rules.items() if v is not None}
+        if bad := X.wrong(rules): return bad
+        s.db.execute("insert or replace into qu_rules values(?,?,?)", (place, code, json.dumps(rules, ensure_ascii=False)))
+        if rules.get("usual"): s.db.execute("update qu_sections set avg_minutes=? where place=? and code=?", (rules["usual"], place, code)); s.db.execute("insert or replace into qu_usual values(?,?,?)", (place, code, rules["usual"] * 100))
+        s._log(merchant, place, by, f"rules_changed:{code}", now=now); return []
+    def set_calling(s, merchant, place, rule, by, now=None):
+        """Who is called next at a counter with several sections: one way for everybody, and other ways at certain hours."""
+        s._need_manager(merchant, by)
+        if s._place(place)["merchant"] != merchant: raise ValueError("unknown place")
+        if bad := X.place_wrong(rule): return bad
+        s.db.execute("insert or replace into qu_rules values(?,'',?)", (place, json.dumps(rule))); s._log(merchant, place, by, "calling_changed", now=now); return []
+    def name_counter(s, merchant, counter, name, by, now=None):
+        """The counter's own name on every screen ("Room 4"); empty takes it away."""
+        s._need_manager(merchant, by); r = s.db.execute("select c.place from qu_counters c join qu_places p on p.place_id=c.place where c.counter_id=? and p.merchant=?", (counter, merchant)).fetchone(); name = " ".join(str(name).split())
+        if not r: raise ValueError("unknown counter")
+        if len(name) > X.R["counter"]: return ["name"]
+        s.db.execute("insert or replace into qu_rules values(?,?,?)", (r[0], counter, json.dumps({"name": name} if name else {}, ensure_ascii=False))); s._log(merchant, r[0], by, "counter_named", now=now); return []
     def remove_section(s, merchant, place, code, by, now=None):
         """A section is removed only when no one waits there; its codes are closed and never reused."""
         s._need_manager(merchant, by)
         if s.db.execute("select 1 from qu_tickets where place=? and section=? and state in ('waiting','called')", (place, code)).fetchone(): raise ValueError("people_still_waiting")
         s.db.execute("insert or replace into qu_retired select place, code, last_code from qu_sections where place=? and code=?", (place, code))
         s.db.execute("update qu_blocks set voided=1 where place=? and section=?", (place, code))
-        s.db.execute("delete from qu_sections where place=? and code=?", (place, code)); s._log(merchant, place, by, f"section_removed:{code}", now=now)
+        s.db.execute("delete from qu_rules where place=? and code=?", (place, code)); s.db.execute("delete from qu_sections where place=? and code=?", (place, code)); s._log(merchant, place, by, f"section_removed:{code}", now=now)
     def add_counter(s, merchant, place, sections, by, now=None):
         """A desk, window, room or chair. It may serve several sections, in the order the manager sets."""
         s._need_manager(merchant, by); ent = s._ent(merchant)
@@ -166,7 +192,7 @@ class Queue:
                 b = {"first": start, "count": R.index(last) - R.index(start) + 1}
                 if sec in blocks: later.setdefault(sec, []).append(b)
                 else: blocks[sec] = b
-        return {"place_id": place, "sections": s._sections(place), "counters": s._counters(place), "priority_balance": pl["balance"], "join_from": pl["join_from"], "blocks": blocks, "later_blocks": later, "tz": pl["tz"],
+        return {"place_id": place, "sections": s._sections(place), "counters": s._counters(place), "priority_balance": pl["balance"], **({"calling": c} if (c := s._rules(place).get("")) else {}), "join_from": pl["join_from"], "blocks": blocks, "later_blocks": later, "tz": pl["tz"],
                 "keeper": pl["keeper"], "free_limit_reached": s._free_limit_reached(merchant, place, _now(now)), "appointments": s._appointments(place, pl["tz"], _now(now))}
     def _appointments(s, place, tz, n):
         """Today's booked times from LynkBooking (services/booking_automations.py): the booking, its section and its minute, never a customer."""
@@ -292,7 +318,7 @@ class Queue:
         if t["state"] != "waiting" or not done or done[0]: return
         s._move(ticket, R.running_late(s._order(t["place"], t["section"]), ticket)); s.db.execute("update qu_line set late=1 where ticket=?", (ticket,))
     def _today(s, place, n): tz = s._place(place)["tz"]; return common.midnight(tz, common.local(tz, n)[0])
-    def _left(s, tz, sec, n): return R.minutes_left(sec["opens_min"], sec["closes_min"], common.local(tz, n)[1])
+    def _left(s, tz, sec, n): d, m = common.local(tz, n); return X.minutes_left(sec, sec.get("rules", {}).get("days"), common.weekday(d), m)
     def _in_block(s, rowid, code):
         first, last = s.db.execute("select first, last from qu_blocks where rowid=?", (rowid,)).fetchone()
         return R.valid_code(code) and R.index(first) <= R.index(code) <= R.index(last)
@@ -339,8 +365,9 @@ class Queue:
             if not ready("people_messages", pl["country"])[0]: return {"state": "coming_soon"}        # "Coming to your country soon."
         if pl["join_from"] == "only_at_the_place" and not at_the_place: return {"state": "refused", "reason": "only_at_the_place"}
         sec = next((x for x in s._sections(place) if x["code"] == section), None); left = sec and s._left(pl["tz"], sec, n)
-        if not left: return {"state": "refused", "reason": "section_closed", **({"opens_min": sec["opens_min"]} if sec else {})}
-        if left < 1440 and left <= sec["last_ticket_before_min"]: return {"state": "refused", "reason": "after_last_ticket_time"}
+        if not sec: return {"state": "refused", "reason": "section_closed"}
+        given = s.db.execute("select count(*) from qu_tickets where place=? and first_section=? and issued>=?", (place, section, s._today(place, n))).fetchone()[0] if sec.get("rules", {}).get("most") else 0
+        if refused := X.why(sec, sec.get("rules", {}), left, given): return {"state": "refused", "reason": refused, **({"opens_min": sec["opens_min"]} if refused == "section_closed" else {})}
         if s._free_limit_reached(merchant, place, n): return {"state": "refused", "reason": "free_limit_reached"}
         mark = s.mark(place, contact)
         if s.db.execute("select 1 from qu_joins j join qu_tickets t on t.ticket_id=j.ticket where j.place=? and j.mark=? and t.section=? and t.state='waiting'", (place, mark, section)).fetchone(): return {"state": "refused", "reason": "one_waiting_ticket_per_phone"}
@@ -422,7 +449,7 @@ class Queue:
             for x in s._sections(pl):
                 left = s._left(tz, x, n)
                 if left is None: continue
-                since = n - DAY if left == 1440 else n - (common.local(tz, n)[1] - x["opens_min"]) % 1440 * 60 - 60
+                d, m = common.local(tz, n); since = n - DAY if left == 1440 else n - X.open_since(x, x.get("rules", {}).get("days"), common.weekday(d), m) * 60 - 60
                 for (tk,) in s.db.execute("select ticket_id from qu_tickets where place=? and section=? and state in ('waiting','missed') and issued<?", (pl, x["code"], since)).fetchall(): s._not_served(merchant, pl, tk, n); out.append(tk)
                 s._drop_requests(pl, since, x["code"])
         return out
@@ -454,7 +481,7 @@ class Queue:
             rows = s.db.execute("select issued from qu_tickets where place=? and section=? and state='waiting'", (place, x["code"])).fetchall()
             longest = int((n - min(r[0] for r in rows)) // 60) if rows else 0
             out.append({"section": x["code"], "waiting": len(rows), "longest_wait_minutes": longest, "open_counters": s._open(place, x["code"]),
-                        "suggest_open_counter": longest > LONG_WAIT_MINUTES})          # LynkAssist only suggests; the manager decides
+                        "suggest_open_counter": longest > (x.get("rules", {}).get("goal") or LONG_WAIT_MINUTES)})          # LynkAssist only suggests; the manager decides
         counters = [dict(zip(("counter_id", "state", "staff", "serving"), r)) for r in s.db.execute("select counter_id, state, staff, serving from qu_counters where place=? order by rowid", (place,))]
         return {"sections": out, "counters": counters, "devices": s.devices(merchant, place), "keeper": s._place(place)["keeper"], "please_check": s.please_check(merchant, n)}
     def forecast(s, merchant, place, weekday, now=None):

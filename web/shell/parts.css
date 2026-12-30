@@ -201,3 +201,9 @@
 /* The door speaks the person's language: a small line says which, with one button back to the device's own (owner 2026-11-28) */
 .ph-langline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; font-size: var(--text-12); color: var(--text-secondary); }
 .ph-langline button { min-block-size: 44px; }
+/* LynkQueue: the owner's rules of a section (ts/src/queuerulesview.ts) */
+.ql { display: grid; gap: 14px; margin-block: 8px; min-inline-size: 0; }
+.ql > * { margin: 0; min-inline-size: 0; }
+.ql > .field + .sub { margin-block-start: -8px; }
+.ql > .primary { justify-self: start; }
+.ql .ph-row > .field { flex: 1 1 6rem; min-inline-size: 0; }

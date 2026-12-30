@@ -26,10 +26,10 @@ const PARTS_MODULES = ["ts/src/parts.generated.js", "ts/src/signin.js", "ts/src/
 // NEW UPDATE 4 (section 1): the shared parts of LynkAttend, LynkQueue and LynkSurvey with the rules they draw from
 const PEOPLE_MODULES = ["ts/src/attendance.js", "ts/src/queue.js", "ts/src/peopleparts.js"];
 // NEW UPDATE 4 (section 3): the Business app devices also run the people engine (setup, Add a device, door, reception, counter, rating)
-const PEOPLE_DEVICE = ["ts/src/sharedscreens.generated.js", "ts/src/screenname.js", "ts/src/attendance.js", "ts/src/queue.js", "ts/src/survey.js", "ts/src/peopleparts.js", "ts/src/afterpay.js", "ts/src/attenddesk.js", "ts/src/queuedesk.js", "ts/src/queuejourneys.js", "ts/src/surveydesk.js", "ts/src/peoplehub.js"];
+const PEOPLE_DEVICE = ["ts/src/sharedscreens.generated.js", "ts/src/screenname.js", "ts/src/attendance.js", "ts/src/queue.js", "ts/src/survey.js", "ts/src/peopleparts.js", "ts/src/afterpay.js", "ts/src/attenddesk.js", "ts/src/queuerules.generated.js", "ts/src/queuerules.js", "ts/src/queuedesk.js", "ts/src/queuejourneys.js", "ts/src/surveydesk.js", "ts/src/peoplehub.js"];
 // the customer display carries only the rating after payment (ts/src/afterpay.js), not the whole people engine
 // LynkDScreen, LynkCDisplay and the page on a person's phone carry only the queue engine and its words
-const QUEUE_ONLY = ["ts/src/attendance.js", "ts/src/queue.js", "ts/src/peopleparts.js", "ts/src/queuedesk.js"];
+const QUEUE_ONLY = ["ts/src/attendance.js", "ts/src/queue.js", "ts/src/peopleparts.js", "ts/src/queuerules.generated.js", "ts/src/queuerules.js", "ts/src/queuedesk.js"];
 /** The screens that show LynkQueue and LynkSurvey on a wall or above a counter (LynkDScreen, LynkCDisplay). */
 const SCREENS = [...QUEUE_ONLY, "ts/src/survey.js", "ts/src/surveydesk.js"];
 /** The person's phone answering a survey (no app, no account). */
@@ -196,6 +196,7 @@ for (const e of EMULATORS) {
     e.modules.splice(foot < 0 ? e.modules.length - 1 : foot, 0, ...top, ...(e.modules.includes("ts/src/qr.js") ? [] : ["ts/src/qr.js"]), "ts/src/outlink.generated.js", "ts/src/outlink.js");
   }
   // LynkRian on a business's own computer: the owner's page for it (its code is drawn by the QR part above)
+  if (appSrc.includes("ts/src/queuerulesview.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/queuerulesview.js");   // LynkQueue: the owner's rules of a section and a counter
   if (appSrc.includes("ts/src/rianownview.js")) e.modules.splice(e.modules.length - 1, 0, ...(e.modules.includes("ts/src/qr.js") ? [] : ["ts/src/qr.js"]), "ts/src/rianownview.js");
   // PERMISSIONS UPDATE (owner 2026-12-08): a page that asks for device access or shows team roles carries the one permissions part
   if (appSrc.includes("ts/src/permissions.js") && !e.modules.includes("ts/src/permissions.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/permissions.generated.js", "ts/src/permissions.js");

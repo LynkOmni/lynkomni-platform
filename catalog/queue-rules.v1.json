@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "agreed": "Owner, 29 December 2026 (EVERY OPTION: every option the leader has, with improvements)",
+ "rule": "What the owner or a manager sets for each section of LynkQueue: a line of text and a group for the customer, its own hours for each day of the week, the most tickets of a day, no new tickets from now on, the usual time, a goal for the wait, how early the person hears that the turn is near, and whether the kiosk offers it; and for the place who is called next. Without a choice everything stays as it was. Staff never choose who is next: a way of calling is a rule for everybody. Working values.",
+ "day": "2026-12-30",
+ "sources": {
+  "rules": "https://experience-cloud.docs.qmatic.io/queue-management/working-with-calling-rules-and-conditions",
+  "service": "https://experience-cloud.docs.qmatic.io/service-and-branch-configuration/service-configuration",
+  "mobile": "https://experience-cloud.docs.qmatic.io/arrival-and-check-in/mobile-ticket"
+ },
+ "order": ["list", "longest", "goal"],
+ "order_hours": 6,
+ "note": 120,
+ "group": 30,
+ "counter": 20,
+ "most": [1, 5000],
+ "usual": [1, 240],
+ "goal": [5, 240],
+ "near": [1, 20]
+}
