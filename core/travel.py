@@ -33,23 +33,32 @@ def ages(offer, borns):
     return [[age(b, day_at(s["legs"][0]["dep"], s["legs"][0]["from"]["zone"])) for s in offer["slices"]] for b in borns]
 
 
-def price(offer, kinds, bags, fee):
-    """The whole price: every person, every tax, the bags asked for beyond those in the price, and LynkOmni's own fee."""
+def off(offer, kinds):
+    """What the airline's code takes off: never more than its own part of the fares, and nothing off the taxes."""
+    x = offer.get("off"); return min(x["amount"], sum(s["fare"][a[i]]["base"] for a in kinds for i, s in enumerate(offer["slices"]))) if x else 0
+
+
+def price(offer, kinds, bags, fee, adds=(), covers=()):
+    """The whole price: every person, every tax, the bags asked for beyond those in the price, seats and extras, the cover, and LynkOmni's own fee."""
     lines = [{"what": "person", "who": w, "slice": i, "age": a[i], "amount": s["fare"][a[i]]["base"] + s["fare"][a[i]]["tax"]} for w, a in enumerate(kinds) for i, s in enumerate(offer["slices"])]
     more = max(0, bags - offer["bags"] * sum(1 for a in kinds if a[0] != "infant")) * offer["bag_price"] * len(offer["slices"])
     if more: lines.append({"what": "bags", "who": -1, "slice": -1, "age": None, "amount": more})
-    fare = sum(x["amount"] for x in lines)
+    lines += [{"what": "add", "who": x["who"], "slice": x["slice"], "age": None, "amount": x["amount"], "kind": x["kind"]} for x in adds if x["amount"]]
+    fare, cover, less = sum(x["amount"] for x in lines), sum(x["amount"] for x in covers), off(offer, kinds)
+    lines += [{"what": "cover", "who": -1, "slice": -1, "age": None, "amount": x["amount"], "kind": x["kind"]} for x in covers]
+    if less: fare -= less; lines.append({"what": "off", "who": -1, "slice": -1, "age": None, "amount": -less})
     if fee: lines.append({"what": "fee", "who": -1, "slice": -1, "age": None, "amount": fee})
-    return {"lines": lines, "fare": fare, "fee": fee, "total": fare + fee, "currency": offer["currency"]}
+    return {"lines": lines, "fare": fare, "fee": fee, **({"cover": cover} if cover else {}), "total": fare + fee + cover, "currency": offer["currency"]}
 
 
 def unused(order):
-    """The fare, taxes and bags of the directions not flown yet."""
+    """The fare less a code, the taxes and the bags of the directions not flown yet."""
     o, left = order["offer"], [i for i in range(len(order["offer"]["slices"])) if i not in order["flown"]]
     fare = sum(o["slices"][i]["fare"][a[i]]["base"] for a in order["ages"] for i in left)
     tax = sum(o["slices"][i]["fare"][a[i]]["tax"] for a in order["ages"] for i in left)
     bags = next((x["amount"] for x in order["price"]["lines"] if x["what"] == "bags"), 0) // len(o["slices"]) * len(left)
-    return fare, tax, bags
+    less, n = off(o, order["ages"]), len(o["slices"])
+    return max(0, fare - (less - less * len(order["flown"]) // n)), tax, bags
 
 
 def cancelling(order, now):
@@ -60,7 +69,9 @@ def cancelling(order, now):
     fare, tax, bags = unused(order)
     keep = not free and T["cancel"] == "taxes"
     cut = 0 if free or T["cancel"] != "fee" else min(fare + bags, T["cancel_fee"] * len(order["ages"]))
-    lines = [x for x in ({"what": "fare", "amount": 0 if keep else fare}, {"what": "tax", "amount": tax}, {"what": "bags", "amount": 0 if keep else bags},
+    adds = sum(x["amount"] for x in order.get("adds") or () if x["slice"] not in order["flown"]) if free else 0
+    cover = sum(x["amount"] for x in order.get("covers") or ()) if not order["flown"] and now < order["made"] + TRAVEL["covers"]["free_s"] else 0
+    lines = [x for x in ({"what": "fare", "amount": 0 if keep else fare}, {"what": "tax", "amount": tax}, {"what": "bags", "amount": 0 if keep else bags}, {"what": "adds", "amount": adds}, {"what": "cover", "amount": cover},
                          {"what": "fee", "amount": order["price"]["fee"] if free else 0}, {"what": "airline_fee", "amount": -cut}) if x["amount"]]
     back, had = sum(x["amount"] for x in lines), {h: sum(p["amount"] for p in order["paid"] if p["how"] == h) for h in ("card", "credit")}
     first = "credit" if T["back_order"] == "credit_first" else "card"

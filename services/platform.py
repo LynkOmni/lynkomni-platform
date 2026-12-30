@@ -229,7 +229,9 @@ class Platform(_Base):
         s.flow.on_tick.append(lambda kind, subjects, now: s.booking_links.tick(now) and [])  # a link whose place is no longer kept stops by itself
         from services.travel import Travel
         s.travel = Travel(s)                                  # LynkBooking's flights in the cloud (blueprint 64.12, section 8); no supplier is signed
-        s.flow.on_tick.append(lambda kind, subjects, now: s.travel.tick(now) and [])  # paid with no ticket in time is owed back; a hold that ran out ends
+        from services.flight_trips import FlightTrips
+        s.flight_trips = FlightTrips(s)                       # what a traveller does with a flight, on the same trips
+        s.flow.on_tick.append(lambda kind, subjects, now: s.flight_trips.tick(now) and [])  # paid with no ticket in time is owed back; a hold that ran out ends
         from services.cold_goods import ColdGoods, register as register_cold
         s.cold = ColdGoods(s)                                 # cold goods in LynkStock: limits, readings and the alert (67.3; section 7B)
         register_cold(s.flow, s)

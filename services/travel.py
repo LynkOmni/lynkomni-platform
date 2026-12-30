@@ -69,13 +69,25 @@ class Travel:
         if not refs or len(refs) > T["party_max"] or len(set(refs)) != len(refs) or not all(P._ref(x) for x in refs): raise ValueError("travellers are vault references, at most nine")
         if not K.whole(bags) or (agency and not K.whole(agency["fee"])): raise ValueError("whole numbers only")
         kinds = K.ages(o, [x["born"] for x in travellers])
+        return s.record(person, o, route, refs, kinds, bags, merchant, agency, pay_currency, t)["id"]
+
+    def record(s, person, o, route, refs, kinds, bags, merchant, agency, pay_currency, t, adds=(), covers=()):
+        """One new trip as it is kept. adds, covers: seats, extras and cover at the airline's and the insurer's own prices (core/flights.py)."""
         with s.lock:
             i = (s.n.get("trip") or {"n": 0})["n"] + 1; s.n.put("trip", {"n": i})
-            r = {"id": s.p.ids.assign("TRP", f"travel-{i}"), "person": person, "merchant": merchant, "offer": o, "people": refs, "ages": kinds, "bags": bags, "price": K.price(o, kinds, bags, s.fee(o)),
+            r = {"id": s.p.ids.assign("TRP", f"travel-{i}"), "person": person, "merchant": merchant, "offer": o, "people": refs, "ages": kinds, "bags": bags, "price": K.price(o, kinds, bags, s.fee(o), adds, covers), "adds": list(adds), "covers": list(covers),
                  "agency": agency, "route": route, "state": "held" if o["hold"] else "ready", "made": t, "until": min(o["hold"]["until"], o["ends"]) if o["hold"] else o["ends"], "next": None, "fraud": "none", "tries": 0,
                  "names": None, "pay": None, "ask": None, "paid": [], "paid_at": None, "tickets": [], "reference": "", "right": False, "flown": [], "back": [], "owed": None, "changes": [], "log": [], "mistake": None, "stopped": None}
             r["pay"] = s._quoted(r, pay_currency)
-            return s._save(r)["id"]
+            return s._save(r)
+
+    def _price(s, r, o): return K.price(o, r["ages"], r["bags"], r["fee"] if r.get("fee") is not None else s.fee(o), r.get("adds") or (), r.get("covers") or ())
+
+    def _in(s, r): return sum(x["amount"] for x in r["paid"])                              # what was paid already: credit, a gift, parts of a shared cost
+
+    def _now(s, r):
+        """The offer as the supplier has it at this moment, with the code that was taken."""
+        o = s.offer(r["offer"]["id"]); return {**o, "off": r["offer"]["off"]} if o and r["offer"].get("off") else o
 
     def _total(s, r): return r["price"]["total"] + (r["agency"]["fee"] if r["agency"] else 0)
 
@@ -92,9 +104,9 @@ class Travel:
         if r["state"] not in OPEN: raise ValueError("not now")
         if t >= r["until"]: s._to(r, "ended", "over", t); s._save(r); return {"ok": False, "why": "over"}
         kept = r["offer"]["hold"] and r["offer"]["hold"]["price_kept"]
-        o = r["offer"] if kept else s.offer(r["offer"]["id"])
+        o = r["offer"] if kept else s._now(r)
         if o is None: s._to(r, "ended", "gone", t); s._save(r); return {"ok": False, "why": "gone"}
-        seen, r["offer"], r["price"] = r["pay"], o, K.price(o, r["ages"], r["bags"], s.fee(o))
+        seen, r["offer"], r["price"] = r["pay"], o, s._price(r, o)
         same_total = s._quoted(r, None)["amount"]
         if seen["currency"] == r["price"]["currency"]: new = s._quoted(r, None)
         elif seen["until"] and seen["until"] > t and same_total == r.get("seen_total", same_total): new = seen
@@ -168,7 +180,7 @@ class Travel:
             if not x["ok"]: return x
             r = s._get(trip, person); s._to(r, "paying", "asked", t)
             r["asks"] = r.get("asks", 0) + 1
-            r["ask"] = {"key": hashlib.sha256(f"{r['id']}|{r['asks']}".encode()).hexdigest()[:24], "amount": r["pay"]["amount"], "currency": r["pay"]["currency"], "how": how}
+            r["ask"] = {"key": hashlib.sha256(f"{r['id']}|{r['asks']}".encode()).hexdigest()[:24], "amount": r["pay"]["amount"] - s._in(r), "currency": r["pay"]["currency"], "how": how}
             s._save(r); return {**r["ask"], "state": "sent"}
 
     def payment_answer(s, trip, key, ok, ref, now=None):
@@ -178,9 +190,9 @@ class Travel:
             if not r["ask"] or r["ask"]["key"] != key: raise ValueError("not a request of this trip")
             if not s._once(f"pay:{ref}"): return r["state"]
             if not ok:
-                if r["state"] == "paying" and not r["paid"]: r["state"] = "held" if r["offer"]["hold"] else "ready"; r["log"].append({"t": t, "what": "not_paid"}); s._save(r)
+                if r["state"] == "paying" and not any(x["how"] == "card" for x in r["paid"]): r["state"] = "held" if r["offer"]["hold"] else "ready"; r["log"].append({"t": t, "what": "not_paid"}); s._save(r)
                 return r["state"]
-            r["paid"].append({"amount": s._total(r), "charged": r["ask"]["amount"], "currency": r["ask"]["currency"], "ref": ref, "how": "card", "from": r["ask"]["how"], "t": t})
+            r["paid"].append({"amount": s._total(r) - s._in(r), "charged": r["ask"]["amount"], "currency": r["ask"]["currency"], "ref": ref, "how": "card", "from": r["ask"]["how"], "t": t})
             s._books(r, "paid", r["paid"][-1]["charged"], t)
             if r["state"] != "paying": s._owe(r, "late", t); return s._save(r)["state"]                  # it came after the end: all of it goes back
             r["paid_at"] = t; s._to(r, "ticketing", "paid", t); return s._save(r)["state"]
@@ -197,9 +209,11 @@ class Travel:
             s._to(r, "ticketed", "ticket", t); s._save(r); s._books(r, "ticket", r["paid"][0]["charged"], t); s._tell(r, "ticket", t); return "ticketed"
 
     # ---- money back
-    def _owe(s, r, why, now, amount=None):
+    def _owe(s, r, why, now, amount=None, credit=None):
+        """credit: how much of it goes back to credit or a gift; by itself, all of that which was paid with it."""
         paid = sum(x["amount"] for x in r["paid"]) - sum(x["amount"] for x in r["back"])
-        r["owed"] = {"amount": paid if amount is None else amount, "of": paid, "by": now + r["offer"]["terms"]["refund_days"] * 86400, "who": "airline" if r["route"] == "supplier" else "partner", "why": why}
+        if credit is None: credit = sum(x["amount"] for x in r["paid"] if x["how"] == "credit") - sum(x["amount"] for x in r["back"] if x.get("how") == "credit")
+        r["owed"] = {"credit": credit, "amount": paid if amount is None else amount, "of": paid, "by": now + r["offer"]["terms"]["refund_days"] * 86400, "who": "airline" if r["route"] == "supplier" else "partner", "why": why}
         if r["state"] == "refunded": r["state"] = "refund_due"; r["log"].append({"t": now, "what": f"refund_due:{why}"})
         elif r["state"] != "refund_due": r["state"] = "refund_due"; r["log"].append({"t": now, "what": f"refund_due:{why}"})
         s._tell(r, f"owed:{why}", now, {"amount_minor": r["owed"]["amount"], "currency": r["price"]["currency"]})
@@ -215,20 +229,22 @@ class Travel:
         if c is None or c["back"] != back: raise ValueError("the amount changed")
         s._to(r, "cancelled", "cancelled", t)
         if back:
-            s._owe(r, "cancelled", t, back); s._books(r, "owed", s._charged(r, back), t)
+            s._owe(r, "cancelled", t, back, c["credit"]); s._books(r, "owed", s._charged(r, back), t)
         s._save(r); return r["state"]
 
     def _charged(s, r, amount):
         """A part of the fare in the money that was really taken: the same share of it, so all parts together are the whole."""
         x = r["paid"][0]; return amount if x["currency"] == r["price"]["currency"] else x["charged"] * amount // x["amount"]
 
-    def refunded(s, trip, amount, ref, now=None):
+    def refunded(s, trip, amount, ref, now=None, how=None):
         """The provider confirmed that money went back; never more than is owed."""
         with s.lock:
             t, r = _now(now), s._get(trip)
             if ref in [b["ref"] for b in r["back"]]: return r["state"]
             if r["state"] != "refund_due" or not K.whole(amount) or not 0 < amount <= r["owed"]["amount"]: raise ValueError("more than is owed")
-            r["back"].append({"amount": amount, "ref": ref, "t": t}); r["owed"] = {**r["owed"], "amount": r["owed"]["amount"] - amount}
+            left = {"credit": r["owed"]["credit"], "card": r["owed"]["amount"] - r["owed"]["credit"]}
+            if how and amount > left[how]: raise ValueError("more than is owed")
+            r["back"].append({"amount": amount, "ref": ref, "t": t, "how": how or "card"}); r["owed"] = {**r["owed"], "amount": r["owed"]["amount"] - amount, "credit": left["credit"] - (amount if how == "credit" else 0)}
             s._books(r, "back", s._charged(r, amount), t)
             if not r["owed"]["amount"]: s._to(r, "refunded", "refunded", t); s._tell(r, "back", t)
             s._save(r); return r["state"]
@@ -242,7 +258,10 @@ class Travel:
         for i, _ in s.t.items():
             r = s._get(i)
             if r["state"] == "ticketing" and t - r["paid_at"] > T["ticketing_wait_s"]: s._owe(r, "no_ticket", t); s._save(r); out["refund_due"].append(i)
-            elif r["state"] in OPEN and t >= r["until"]: s._to(r, "ended", "over", t); s._save(r); out["ended"].append(i)
+            elif r["state"] in OPEN and t >= r["until"]:
+                s._to(r, "ended", "over", t); out["ended"].append(i)
+                if r["paid"]: s._owe(r, "not_all_paid", t)                                       # a shared cost that not everybody paid
+                s._save(r)
         return out
 
     # ---- an airline changes a flight
