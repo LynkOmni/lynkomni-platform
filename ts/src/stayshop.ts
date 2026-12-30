@@ -12,13 +12,13 @@ const SY = STAYS;
 export type StKind = (typeof SY.kinds)[number]; export type StHas = (typeof SY.has)[number]; export type StRoomHas = (typeof SY.room_has)[number]; export type StBed = (typeof SY.beds)[number];
 export type StBoard = (typeof SY.boards)[number]; export type StCancel = (typeof SY.cancel)[number]; export type StPay = (typeof SY.pay)[number]; export type StExtraKind = (typeof SY.extras.kinds)[number];
 export type StWant = (typeof SY.wants)[number]; export type StPart = (typeof SY.scores)[number]; export type StSort = (typeof SY.sorts)[number]; export type StAs = (typeof SY.said_as)[number];
-export interface StRoom { id: string; name: string; beds: readonly { kind: StBed; n: number }[]; m2: number; fits: number; /** Beds or cots that can be put in for children. */ young: number; view: (typeof SY.views)[number] | ""; has: readonly StRoomHas[]; units: string[]; /** Its own photos. */ pics?: readonly string[] }
+export interface StRoom { id: string; name: string; beds: readonly { kind: StBed; n: number }[]; m2: number; fits: number; /** Beds or cots that can be put in for children. */ young: number; view: (typeof SY.views)[number] | ""; has: readonly StRoomHas[]; units: string[]; /** Its own photos. */ pics?: readonly string[]; /** Of a flat or a house: how many bedrooms and bathrooms. */ bedrooms?: number; baths?: number }
 /** One way a room is sold: its own price and rules on the engine, on the same units as the others. */
 export interface StRate { id: string; room: string; service: string; board: StBoard; /** What the meals cost for one grown-up and one night. */ meal: number; cancel: StCancel; there: boolean; later: boolean }
 export interface StExtra { kind: StExtraKind; /** The house's own name for it. */ name?: string; price: number; per: (typeof SY.extras.per)[number]; most: number }
 export interface StSaid { /** With whom, when the guest said it. */ as: StAs | ""; t: number; score: number; good: string; bad: string; lang: string; reply: string; at?: string }
 export interface StHouse {
-  id: string; place: string; name: string; handle?: string; kind: StKind; stars: number; city: string; area: string; at: readonly [number, number]; middle_m: number; about: string; has: readonly StHas[]; checked: boolean;
+  id: string; place: string; name: string; handle?: string; kind: StKind; stars: number; city: string; area: string; at: readonly [number, number]; middle_m: number; about: string; has: readonly StHas[]; checked: boolean; /** The hotel group it belongs to, and its certificate for looking after the earth, as the house itself says. */ chain?: string; green?: string;
   rules: { enter: number; leave: number; children: boolean; pets: boolean; smoking: boolean; parties: boolean; quiet: readonly [number, number] | null; deposit: number; cards: boolean };
   score: { n: number; tenths: number; parts: Readonly<Partial<Record<StPart, number>>> } | null; said: readonly StSaid[]; near: readonly { name: string; m: number }[]; rooms: StRoom[]; rates: StRate[]; extras: readonly StExtra[]; asks: readonly { q: string; a: string }[]; pics: readonly string[]; /** On a real page: what the cloud takes off for this guest, who slept there before; it is in the price already. */ again_bp?: number; /** What the house takes off for a guest who slept there before, in hundredths of a percent. */ regular_bp?: number;
 }
@@ -27,7 +27,7 @@ export interface StGroup { guests: number; young: number[] }
 export interface StPick { rate: string; n: number }
 export interface StWhole { rooms: { rate: string; group: StGroup; quote: BkQuote }[]; total: number; night: number; currency: string }
 export interface StRow { house: StHouse; best: StWhole; /** The day it is free on, when that is not the day asked for. */ date: string; other_day: boolean; left: number }
-export interface StFilter { most: number; stars: readonly number[]; kinds: readonly StKind[]; score: number; has: readonly StHas[]; room: readonly StRoomHas[]; board: boolean; free: boolean; there: boolean; area: string; near_m: number }
+export interface StFilter { most: number; stars: readonly number[]; kinds: readonly StKind[]; score: number; has: readonly StHas[]; room: readonly StRoomHas[]; board: boolean; free: boolean; there: boolean; area: string; near_m: number; /** Only these parts of town, these hotel groups; what guests score highly; at least so many bedrooms and bathrooms; no children; with a certificate. */ areas: readonly string[]; chains: readonly string[]; parts: readonly StPart[]; bedrooms: number; baths: number; grown: boolean; green: boolean }
 export type StState = "held" | "paying" | "booked" | "ended" | "cancelled";
 export interface StLine { what: "rooms" | "tax" | "meal" | "extra" | "cover" | "code"; tag: string; n: number; amount: number }
 export interface StOrder {
@@ -110,9 +110,10 @@ export class LiveStays {
   // ---- finding
   /** Every house that can really take this party. A house that is full on the day is shown on the nearest day it is free, when the guest can move. */
   find(where: string, a: StAsk, f: Partial<StFilter> = {}, sort: StSort = "best", flex = 0): StRow[] {
-    const rows: StRow[] = [], ok = (r: StRate, room: StRoom): boolean => (!f.board || r.board !== "none") && (!f.free || r.cancel === "free") && (!f.there || r.there) && (f.room ?? []).every((k) => room.has.includes(k));
+    const rows: StRow[] = [], ok = (r: StRate, room: StRoom): boolean => (!f.board || r.board !== "none") && (!f.free || r.cancel === "free") && (!f.there || r.there) && (f.room ?? []).every((k) => room.has.includes(k)) && (room.bedrooms ?? 0) >= (f.bedrooms ?? 0) && (room.baths ?? 0) >= (f.baths ?? 0);
     for (const h of this.houses) {
       if (where && ![h.city, h.area, h.name, h.id].includes(where) && !h.near.some((x) => x.name === where)) continue; if (f.kinds?.length && !f.kinds.includes(h.kind)) continue; if (f.stars?.length && !f.stars.includes(h.stars)) continue; if (f.score && (h.score?.tenths ?? 0) < f.score) continue; if (f.area && h.area !== f.area) continue; if (f.near_m && h.middle_m > f.near_m) continue; if (!(f.has ?? []).every((k) => h.has.includes(k))) continue;
+      if ((f.areas?.length && !f.areas.includes(h.area)) || (f.chains?.length && !f.chains.includes(h.chain ?? "")) || (f.grown && h.rules.children) || (f.green && !h.green) || !(f.parts ?? []).every((k) => (h.score?.parts[k] ?? 0) >= SY.score_high)) continue;
       for (const d of Array.from({ length: flex * 2 + 1 }, (_, i) => (i % 2 ? (i + 1) / 2 : -i / 2))) { const date = bkDay(a.date, d), best = this.cheapest(h, { ...a, date }, ok); if (!best) continue; if (f.most && best.night > f.most) break; rows.push({ house: h, best, date, other_day: d !== 0, left: Math.min(...best.rooms.map((r) => this.left(h, this.rate(r.rate)!.r.room, { ...a, date }))) }); break; }
     }
     const low = Math.min(...rows.map((r) => r.best.total), Number.MAX_SAFE_INTEGER), worth = (r: StRow): number => r.best.total / Math.max(1, low) - (r.house.score?.tenths ?? 60) / 40 + r.house.middle_m / 20_000 + (r.other_day ? 0.3 : 0);      // price, score and distance; nobody pays to come first

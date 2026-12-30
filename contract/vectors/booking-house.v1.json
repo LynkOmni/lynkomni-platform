@@ -2426,6 +2426,429 @@
       "view": "",
       "has": [
        "tv"
+      ],
+      "bedrooms": 2,
+      "baths": 1
+     },
+     {
+      "id": "r2",
+      "name": "r2",
+      "beds": [
+       {
+        "kind": "double",
+        "n": 1
+       }
+      ],
+      "m2": 20,
+      "fits": 2,
+      "young": 0,
+      "view": "",
+      "has": [
+       "tv"
+      ]
+     }
+    ],
+    "rates": [
+     {
+      "room": "r1",
+      "service": "sv5",
+      "board": "none",
+      "meal": 0
+     },
+     {
+      "room": "r1",
+      "service": "sv6",
+      "board": "half",
+      "meal": 900
+     },
+     {
+      "room": "r2",
+      "service": "sv7",
+      "board": "breakfast",
+      "meal": 0
+     }
+    ],
+    "chain": "Sample Group",
+    "green": "Sample Leaf"
+   },
+   "why": null
+  },
+  {
+   "house": {
+    "kind": "hotel",
+    "stars": 3,
+    "city": "",
+    "area": "Old Town",
+    "about": "",
+    "has": [
+     "wifi"
+    ],
+    "rules": {
+     "children": true,
+     "pets": false,
+     "smoking": false,
+     "parties": true,
+     "quiet": null,
+     "cards": true
+    },
+    "near": [
+     {
+      "name": "Station",
+      "m": 0
+     }
+    ],
+    "rooms": [
+     {
+      "id": "r1",
+      "name": "r1",
+      "beds": [
+       {
+        "kind": "double",
+        "n": 1
+       }
+      ],
+      "m2": 20,
+      "fits": 2,
+      "young": 0,
+      "view": "",
+      "has": [
+       "tv"
+      ]
+     },
+     {
+      "id": "r2",
+      "name": "r2",
+      "beds": [
+       {
+        "kind": "double",
+        "n": 1
+       }
+      ],
+      "m2": 20,
+      "fits": 2,
+      "young": 0,
+      "view": "",
+      "has": [
+       "tv"
+      ]
+     }
+    ],
+    "rates": [
+     {
+      "room": "r1",
+      "service": "sv5",
+      "board": "none",
+      "meal": 0
+     },
+     {
+      "room": "r1",
+      "service": "sv6",
+      "board": "half",
+      "meal": 900
+     },
+     {
+      "room": "r2",
+      "service": "sv7",
+      "board": "breakfast",
+      "meal": 0
+     }
+    ],
+    "chain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "why": "page"
+  },
+  {
+   "house": {
+    "kind": "hotel",
+    "stars": 3,
+    "city": "",
+    "area": "Old Town",
+    "about": "",
+    "has": [
+     "wifi"
+    ],
+    "rules": {
+     "children": true,
+     "pets": false,
+     "smoking": false,
+     "parties": true,
+     "quiet": null,
+     "cards": true
+    },
+    "near": [
+     {
+      "name": "Station",
+      "m": 0
+     }
+    ],
+    "rooms": [
+     {
+      "id": "r1",
+      "name": "r1",
+      "beds": [
+       {
+        "kind": "double",
+        "n": 1
+       }
+      ],
+      "m2": 20,
+      "fits": 2,
+      "young": 0,
+      "view": "",
+      "has": [
+       "tv"
+      ]
+     },
+     {
+      "id": "r2",
+      "name": "r2",
+      "beds": [
+       {
+        "kind": "double",
+        "n": 1
+       }
+      ],
+      "m2": 20,
+      "fits": 2,
+      "young": 0,
+      "view": "",
+      "has": [
+       "tv"
+      ]
+     }
+    ],
+    "rates": [
+     {
+      "room": "r1",
+      "service": "sv5",
+      "board": "none",
+      "meal": 0
+     },
+     {
+      "room": "r1",
+      "service": "sv6",
+      "board": "half",
+      "meal": 900
+     },
+     {
+      "room": "r2",
+      "service": "sv7",
+      "board": "breakfast",
+      "meal": 0
+     }
+    ],
+    "green": 3
+   },
+   "why": "page"
+  },
+  {
+   "house": {
+    "kind": "hotel",
+    "stars": 3,
+    "city": "",
+    "area": "Old Town",
+    "about": "",
+    "has": [
+     "wifi"
+    ],
+    "rules": {
+     "children": true,
+     "pets": false,
+     "smoking": false,
+     "parties": true,
+     "quiet": null,
+     "cards": true
+    },
+    "near": [
+     {
+      "name": "Station",
+      "m": 0
+     }
+    ],
+    "rooms": [
+     {
+      "id": "r1",
+      "name": "r1",
+      "beds": [
+       {
+        "kind": "double",
+        "n": 1
+       }
+      ],
+      "m2": 20,
+      "fits": 2,
+      "young": 0,
+      "view": "",
+      "has": [
+       "tv"
+      ],
+      "bedrooms": 31
+     },
+     {
+      "id": "r2",
+      "name": "r2",
+      "beds": [
+       {
+        "kind": "double",
+        "n": 1
+       }
+      ],
+      "m2": 20,
+      "fits": 2,
+      "young": 0,
+      "view": "",
+      "has": [
+       "tv"
+      ]
+     }
+    ],
+    "rates": [
+     {
+      "room": "r1",
+      "service": "sv5",
+      "board": "none",
+      "meal": 0
+     },
+     {
+      "room": "r1",
+      "service": "sv6",
+      "board": "half",
+      "meal": 900
+     },
+     {
+      "room": "r2",
+      "service": "sv7",
+      "board": "breakfast",
+      "meal": 0
+     }
+    ]
+   },
+   "why": "rooms"
+  },
+  {
+   "house": {
+    "kind": "hotel",
+    "stars": 3,
+    "city": "",
+    "area": "Old Town",
+    "about": "",
+    "has": [
+     "wifi"
+    ],
+    "rules": {
+     "children": true,
+     "pets": false,
+     "smoking": false,
+     "parties": true,
+     "quiet": null,
+     "cards": true
+    },
+    "near": [
+     {
+      "name": "Station",
+      "m": 0
+     }
+    ],
+    "rooms": [
+     {
+      "id": "r1",
+      "name": "r1",
+      "beds": [
+       {
+        "kind": "double",
+        "n": 1
+       }
+      ],
+      "m2": 20,
+      "fits": 2,
+      "young": 0,
+      "view": "",
+      "has": [
+       "tv"
+      ],
+      "baths": -1
+     },
+     {
+      "id": "r2",
+      "name": "r2",
+      "beds": [
+       {
+        "kind": "double",
+        "n": 1
+       }
+      ],
+      "m2": 20,
+      "fits": 2,
+      "young": 0,
+      "view": "",
+      "has": [
+       "tv"
+      ]
+     }
+    ],
+    "rates": [
+     {
+      "room": "r1",
+      "service": "sv5",
+      "board": "none",
+      "meal": 0
+     },
+     {
+      "room": "r1",
+      "service": "sv6",
+      "board": "half",
+      "meal": 900
+     },
+     {
+      "room": "r2",
+      "service": "sv7",
+      "board": "breakfast",
+      "meal": 0
+     }
+    ]
+   },
+   "why": "rooms"
+  },
+  {
+   "house": {
+    "kind": "hotel",
+    "stars": 3,
+    "city": "",
+    "area": "Old Town",
+    "about": "",
+    "has": [
+     "wifi"
+    ],
+    "rules": {
+     "children": true,
+     "pets": false,
+     "smoking": false,
+     "parties": true,
+     "quiet": null,
+     "cards": true
+    },
+    "near": [
+     {
+      "name": "Station",
+      "m": 0
+     }
+    ],
+    "rooms": [
+     {
+      "id": "r1",
+      "name": "r1",
+      "beds": [
+       {
+        "kind": "double",
+        "n": 1
+       }
+      ],
+      "m2": 20,
+      "fits": 2,
+      "young": 0,
+      "view": "",
+      "has": [
+       "tv"
       ]
      },
      {

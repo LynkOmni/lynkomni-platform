@@ -159,6 +159,7 @@
   "rule": "Other nights, another room or one more room: the new whole price is shown beside the old one first. While cancelling is free the change is done at once, a dearer price is paid and a cheaper one gives the difference back. After that the house is asked."
  },
  "score_min": 5,
+ "score_high": 85,
  "leave_early": {
   "keeps": {
    "free": 1,

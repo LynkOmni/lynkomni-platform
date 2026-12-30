@@ -14,7 +14,8 @@ with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 KEEPS = {r: S["leave_early"]["keeps"][k] for r, k in (("flexible", "free"), ("standard", "part"), ("fixed", "none"))}      # nights of the rest that the house keeps
 WORDS = {"area": 80, "city": 80, "about": 2000}
 ROOMS_MOST, NEAR_MOST, HALF_UNDER = 60, 12, 12
-MAY = ("later", "regular_bp", "days")                                   # what a house may leave out: paying later, the price of a guest who slept there before, rooms for the day only
+MAY = ("later", "regular_bp", "days", "chain", "green")                                   # what a house may leave out: paying later, the price of a guest who slept there before, rooms for the day only, its hotel group and its certificate
+ROOM_MAY = ("bedrooms", "baths")                                         # of a flat or a house
 
 
 def _bool(x): return x is True or x is False
@@ -30,7 +31,7 @@ def _may_ok(e, place, x):
     """days: a service that sells one kind of room between two hours of a day, on the very units of its nights, so it is never sold for the day and the night at once."""
     units = {t["room"]: set(e.service(t["service"])["needs"][0]) for t in x.get("rates", []) if e.service(t.get("service")) and e.service(t["service"])["needs"]}
     def day(y): v = e.service(y.get("service")); return set(y) == {"room", "service"} and v and v["place"] == place and v["way"] == "thing" and v["kind"] == "space" and len(v["needs"]) == 1 and set(v["needs"][0]) == units.get(y["room"])
-    return _bool(x.get("later", False)) and B.whole(x.get("regular_bp", 0)) and x.get("regular_bp", 0) <= 5000 and isinstance(x.get("days", []), list) and len({y.get("room") for y in x.get("days", [])}) == len(x.get("days", [])) and all(day(y) for y in x.get("days", []))
+    return all(isinstance(x.get(k, ""), str) and len(x.get(k, "")) <= 80 for k in ("chain", "green")) and _bool(x.get("later", False)) and B.whole(x.get("regular_bp", 0)) and x.get("regular_bp", 0) <= 5000 and isinstance(x.get("days", []), list) and len({y.get("room") for y in x.get("days", [])}) == len(x.get("days", [])) and all(day(y) for y in x.get("days", []))
 
 
 class BookingHouses:
@@ -85,7 +86,8 @@ class BookingHouses:
         if len(x["near"]) > NEAR_MOST or any(set(n) != {"name", "m"} or not str(n["name"]).strip() or len(n["name"]) > 80 or not B.whole(n["m"]) for n in x["near"]): return "page"
         if not 1 <= len(x["rooms"]) <= ROOMS_MOST or len({q["id"] for q in x["rooms"]}) != len(x["rooms"]): return "rooms"
         for q in x["rooms"]:
-            if set(q) != {"id", "name", "beds", "m2", "fits", "young", "view", "has"} or not str(q["name"]).strip() or len(q["name"]) > 80 or not B.whole(q["m2"]) or not B.whole(q["fits"]) or not 1 <= q["fits"] <= 30 or not B.whole(q["young"]) or q["young"] > 6 or q["view"] not in ("", *S["views"]) or not _listed(q["has"], S["room_has"]): return "rooms"
+            if any(not B.whole(q.get(k, 0)) or q.get(k, 0) > 30 for k in ROOM_MAY): return "rooms"
+            if set(q) - set(ROOM_MAY) != {"id", "name", "beds", "m2", "fits", "young", "view", "has"} or not str(q["name"]).strip() or len(q["name"]) > 80 or not B.whole(q["m2"]) or not B.whole(q["fits"]) or not 1 <= q["fits"] <= 30 or not B.whole(q["young"]) or q["young"] > 6 or q["view"] not in ("", *S["views"]) or not _listed(q["has"], S["room_has"]): return "rooms"
             if not q["beds"] or any(set(b) != {"kind", "n"} or b["kind"] not in S["beds"] or not B.whole(b["n"]) or not 1 <= b["n"] <= 20 for b in q["beds"]): return "rooms"
         rooms, seen, on = {q["id"]: q for q in x["rooms"]}, set(), {}
         for t in x["rates"]:

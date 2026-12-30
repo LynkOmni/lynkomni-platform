@@ -1976,5 +1976,16 @@
  "bc_f_inside": "What is in the price",
  "bc_f_turn": "Swap the two cities",
  "bc_f_tell": "Share this flight",
- "bc_f_tell_how": "Whoever opens this link sees this flight at today's price. Nothing about you is in it."
+ "bc_f_tell_how": "Whoever opens this link sees this flight at today's price. Nothing about you is in it.",
+ "bc_st_grown": "Adults only",
+ "bc_st_green": "Nature certificate",
+ "bc_st_green_n": "Nature certificate, as the place says: {name}",
+ "bc_st_beds_n": "Bedrooms",
+ "bc_st_baths_n": "Bathrooms",
+ "bc_st_area": "Part of town",
+ "bc_st_high": "Guests score this highly",
+ "bc_st_chain": "Hotel group",
+ "bc_st_big": "Big pictures",
+ "bc_st_eg_chain": "Sunrise Hotels",
+ "bc_st_eg_green": "Green Leaf"
 }
