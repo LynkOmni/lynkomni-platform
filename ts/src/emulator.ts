@@ -1,3 +1,4 @@
+import { calPlace } from "./calendar.js";
 import type { BrandPlaces } from "./brand.js";
 import type { IdentityPictures } from "./brand.js";
 import { markFor } from "./brand.js";
@@ -76,7 +77,7 @@ export class Words {
 
 /** The country shown: read from the pack and the provider ledger; nothing about a country lives in emulator code. */
 export class Country {
-  constructor(private data: Build, private code: () => string, private lang: () => string) {}
+  constructor(private data: Build, private code: () => string, private lang: () => string) { calPlace.of = () => ({ locale: this.locale(), tz: this.pack().tz }); }   // CALENDAR writes dates the way this country does
   pack(): CountryPack { return this.data.packs[this.code()] ?? (this.data.packs[this.data.packOrder[0] ?? ""] as CountryPack); }
   locale(): string { return `${(TEST_LANGS as readonly string[]).includes(this.lang()) ? "en" : this.lang()}-${this.pack().code}`; }
   money(minor: number, currency = this.pack().currency): string { return formatMoney(minor, currency, this.locale()); }

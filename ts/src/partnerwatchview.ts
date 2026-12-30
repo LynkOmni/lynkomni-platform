@@ -40,7 +40,7 @@ export function hwPapersHtml(L: HwLook, d: HwData, v: HwView, role: string, day:
     <label class="field"><span>${esc(t("hub_pp_partner"))}</span><select data-in="hw:on">${d.partners.map((p) => `<option value="${esc(p.id)}"${p.id === v.on ? " selected" : ""}>${esc(hwName(L, d, p.id))}</option>`).join("")}</select></label>
     <label class="field"><span>${esc(t("hub_pp_kind"))}</span><select data-in="hw:kind">${PW_PAPERS.map((k) => `<option value="${k}"${k === v.kind ? " selected" : ""}>${esc(t(HW_KIND[k]))}</option>`).join("")}</select></label>
     <label class="field"><span>${esc(t("hub_pp_doc"))}</span><input type="text" id="hwDoc" aria-label="${esc(t("hub_pp_doc"))}" data-in="hw:doc" value="${esc(v.doc)}" placeholder="LODOC-4820-5137-3967" autocomplete="off"></label>
-    <label class="field"><span>${esc(t("hub_pp_ends"))}</span><input type="date" id="hwEnds" aria-label="${esc(t("hub_pp_ends"))}" placeholder="2027-12-31" data-in="hw:ends" value="${esc(v.ends)}"></label></div>${hwBtn(L, "file", "hub_pp_add", false)}</section>` : "";
+    <label class="field"><span>${esc(t("hub_pp_ends"))}</span><input type="text" data-date="day" id="hwEnds" aria-label="${esc(t("hub_pp_ends"))}" placeholder="2027-12-31" data-in="hw:ends" value="${esc(v.ends)}"></label></div>${hwBtn(L, "file", "hub_pp_add", false)}</section>` : "";
   return `<section class="hub-pane" aria-labelledby="hwPapers"><h2 id="hwPapers">${esc(t("hub_papers"))}</h2><p class="hub-meta">${esc(t("hub_pp_lead"))}</p><ul class="hw-rows">${list}</ul></section>${file}`;
 }
 

@@ -54,7 +54,7 @@ export class DataGrid {
       const mode = c.kind === "amount" ? "decimal" : c.kind === "date" ? "numeric" : "text";
       const eg = r !== 0 ? "" : c.eg ? c.eg : c.hint ? t(c.hint) : c.format ? hintFor(c.format, t, undefined, c.example) : "";
       if (c.long) return `<textarea id="${id}" class="dg-long" rows="${Math.min(5, Math.max(2, Math.ceil(v.length / 18)))}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" autocomplete="off"${eg ? ` placeholder="${esc(t("of_grid_eg", { x: eg }))}"` : ""}>${esc(v)}</textarea>`;
-      return `<input id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" inputmode="${mode}" autocomplete="off" value="${esc(v)}"${eg ? ` placeholder="${esc(t("of_grid_eg", { x: eg }))}"` : ""}>`;   // examples only on the first row, marked as examples, so an empty table never looks like real lines
+      return `<input id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}"${c.kind === "date" ? ' data-date="day"' : ""} inputmode="${mode}" autocomplete="off" value="${esc(v)}"${eg ? ` placeholder="${esc(t("of_grid_eg", { x: eg }))}"` : ""}>`;   // examples only on the first row, marked as examples, so an empty table never looks like real lines
     };
     const rows = this.rows.map((_, r) => {
       const why = problems[r];

@@ -13,6 +13,7 @@
 type Say = (k: string, v?: Record<string, string | number>) => string;
 import { menuLetter } from "./navigation.js";
 import { sortedOptions } from "./menuorder.js";
+import { enhanceDates } from "./calendar.js";
 
 const LO_LONG = 10;   // a list longer than this gets a Find box (catalog/navigation.v1.json menu_order find_over)
 const LO_HEADINGS = 25;   // and longer than this a heading at each first letter (headings_over)
@@ -245,7 +246,7 @@ function loToggle(sel: HTMLSelectElement, say: () => Say | undefined): void {
 export function watchChoosers(root: Element, say: () => Say | undefined, mark?: (el: Element) => void): void {
   if (mark) loMark = mark;
   const view = root.ownerDocument?.defaultView as (Window & typeof globalThis) | null;
-  enhanceChoosers(root, say);
+  enhanceChoosers(root, say); enhanceDates(root, say);               // CALENDAR: every date box beside every drop-down
   const Obs = view?.MutationObserver;
   if (!Obs) return;
   new Obs((records) => {
@@ -254,7 +255,11 @@ export function watchChoosers(root: Element, say: () => Say | undefined, mark?: 
         if (n.nodeType !== 1) continue;
         const el = n as Element;
         if (el.tagName === "SELECT") { if (el.parentElement) enhanceChoosers(el.parentElement, say); }
-        else if (!el.classList.contains("lo-pop") && !el.classList.contains("lo-sel") && el.getElementsByTagName("select").length) enhanceChoosers(el, say);
+        else if (el.tagName === "INPUT") { if (el.parentElement && !el.classList.contains("cd-src")) enhanceDates(el.parentElement, say); }
+        else if (!el.classList.contains("lo-pop") && !el.classList.contains("lo-sel") && !el.classList.contains("cd-pop") && !el.classList.contains("cd-box")) {
+          if (el.getElementsByTagName("select").length) enhanceChoosers(el, say);
+          if (el.getElementsByTagName("input").length) enhanceDates(el, say);
+        }
       }
     }
   }).observe(root, { childList: true, subtree: true });

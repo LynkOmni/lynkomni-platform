@@ -54,5 +54,20 @@
  "fd_must_type": "Fill this in first.",
  "fd_must_choose": "Choose one",
  "fd_must_tick": "Tick this to go on.",
- "fd_must_file": "Add a file."
+ "fd_must_file": "Add a file.",
+ "fd_cal_open": "Choose a date",
+ "fd_cal_prev": "One month back",
+ "fd_cal_next": "One month forward",
+ "fd_cal_type": "Type the date",
+ "fd_cal_bad": "This is not a whole date. Write it like {x}.",
+ "fd_cal_from": "The first day you can choose is {date}.",
+ "fd_cal_until": "The last day you can choose is {date}.",
+ "fd_cal_closed": "This day cannot be chosen.",
+ "fd_cal_time_bad": "Write the time like 14:30.",
+ "fd_cal_month": "Month",
+ "fd_cal_year": "Year",
+ "fd_cal_today": "Today",
+ "fd_cal_clear": "Clear",
+ "fd_cal_time": "Time",
+ "fd_cal_done": "Choose"
 }

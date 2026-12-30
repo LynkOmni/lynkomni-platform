@@ -3,6 +3,7 @@
  *  decision function, with the owner's Change view on top. In a non-touch version the screen ignores taps: everything is reached
  *  with the device's own keys (arrows or a navigation pad, OK, Back), focus is always visible and moves to the nearest control in
  *  the direction pressed (mirrored right-to-left). */
+import { calBack } from "./calendar.js";
 import { chooseInterface } from "./interfaces.js";
 import type { Choice, DeviceRegister, Version } from "./interfaces.js";
 
@@ -117,6 +118,11 @@ function openList(cur: HTMLElement | null): HTMLElement | null {
  *  drop-down's list is open, the keys work inside it: up and down move through the choices, OK picks one and Back closes the list,
  *  as on a real kiosk or TV. */
 export function padPress(root: HTMLElement, what: Dir | "ok" | "back", back: () => void, rtl = false): void {
+  const cal = root.querySelector<HTMLElement>(".cd-pop");            // CALENDAR: while it is open the pad moves inside it, and Back closes it
+  if (cal) {
+    if (what === "back") calBack(); else if (what === "ok") { if (cal.contains(document.activeElement)) (document.activeElement as HTMLElement).click(); else moveFocus(cal, "down", rtl); if (!root.contains(document.activeElement)) refocus(root, undefined, rtl); } else moveFocus(cal, what, rtl);
+    return;
+  }
   const cur0 = current(root);
   if (openList(cur0)) {
     const key = what === "up" ? "ArrowUp" : what === "down" ? "ArrowDown" : what === "ok" ? "Enter" : what === "back" ? "Escape" : null;

@@ -1,0 +1,43 @@
+/* CALENDAR (owner 2026-12-29): every date box with its calendar (ts/src/calendar.ts). The icon stands inside the box at its end, in the same
+   family as the eye and the copy icon; every measure is logical, so it follows right-to-left languages by itself. */
+.cd-box { position: relative; display: block; min-inline-size: 0; max-inline-size: 100%; inline-size: 100%; }
+.cd-box > input.cd-src:is(.cd-src, #cd-strong) { inline-size: 100%; min-inline-size: 0; box-sizing: border-box; padding-inline-end: 48px; font-variant-numeric: tabular-nums; }
+.cd-box > button.cd-open:is(.cd-open, #cd-strong), .cd-box > button.cd-open:is(.cd-open, #cd-strong):is(:hover, :active, :focus) { position: absolute; inset-inline-end: 0; inset-block-start: 0; display: grid; place-items: center; inline-size: 48px; block-size: 48px; min-inline-size: 48px; min-block-size: 48px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; box-shadow: none; color: var(--text-secondary); cursor: pointer; }
+.cd-box > button.cd-open:is(.cd-open, #cd-strong):hover { color: var(--brand-ink); }
+.cd-box > button.cd-open:is(.cd-open, #cd-strong):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+.cd-box > button.cd-open:disabled { opacity: 0.55; cursor: not-allowed; }
+.cd-pic { inline-size: 24px; block-size: 24px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.cd-pic .cd-line { stroke: var(--brand-ink); } .cd-pic .cd-dot { fill: var(--brand-ink); stroke: none; }
+.cd-why { display: block; margin-block-start: 4px; color: var(--status-danger-text); font-size: 0.9em; overflow-wrap: anywhere; }
+.cd-pop { position: absolute; inset-inline-start: 0; inset-block-start: calc(100% + 4px); z-index: 45; inline-size: 324px; max-inline-size: calc(100vw - 8px); box-sizing: border-box; padding: 8px; border: 1px solid var(--border-input); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 16px 40px -16px color-mix(in srgb, var(--text-primary) 45%, transparent); font-size: 16px; font-weight: 400; line-height: 1.3; text-align: center; cursor: default; }
+.cd-pop.cd-up { inset-block-start: auto; inset-block-end: calc(100% + 4px); }
+.cd-pop button:is(button, #cd-strong) { display: grid; place-items: center; min-inline-size: 0; min-block-size: 44px; margin: 0; padding: 0 8px; border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; box-shadow: none; color: var(--text-primary); font: inherit; cursor: pointer; }
+.cd-pop button:is(button, #cd-strong):hover { background: var(--bg-subtle); }
+.cd-pop button:is(button, #cd-strong):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -2px; }
+.cd-pop button:is(button, #cd-strong):is(:disabled, [aria-disabled="true"]) { color: var(--text-secondary); opacity: 0.55; cursor: not-allowed; background: transparent; }
+.cd-pop button:is(button, #cd-strong)[aria-disabled="true"] { text-decoration: line-through; }
+.cd-pop button:is(button, #cd-strong)[aria-current="date"] { border-color: var(--brand-ink); }
+.cd-pop button:is(button, #cd-strong)[aria-pressed="true"] { background: var(--brand-primary); color: var(--on-brand); font-weight: 600; }
+.cd-head { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 4px; }
+.cd-head:not(:has(.cd-step)) { grid-template-columns: minmax(0, 1fr); }
+.cd-names { display: flex; justify-content: center; gap: 4px; min-inline-size: 0; }
+.cd-pop .cd-pick:is(button, #cd-strong) { border-color: var(--border-subtle); font-weight: 600; padding-inline: 12px; overflow-wrap: anywhere; }
+.cd-pop .cd-pick:is(button, #cd-strong)[aria-expanded="true"] { border-color: var(--brand-ink); color: var(--brand-ink); }
+.cd-step svg { inline-size: 22px; block-size: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .cd-step svg { transform: scaleX(-1); }
+.cd-grid:is(table, #cd-strong) { inline-size: 100%; margin: 4px 0 0; border: 0; border-collapse: collapse; table-layout: fixed; background: transparent; }
+.cd-grid:is(table, #cd-strong) :is(th, td) { display: table-cell; inline-size: auto; min-inline-size: 0; padding: 0; border: 0; background: transparent; text-align: center; }
+.cd-grid:is(table, #cd-strong) tr { display: table-row; } .cd-grid:is(table, #cd-strong) thead { display: table-header-group; } .cd-grid:is(table, #cd-strong) td::before { content: none; }
+.cd-grid:is(table, #cd-strong) th { block-size: 28px; color: var(--text-secondary); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.cd-grid td button:is(button, #cd-strong) { inline-size: 100%; padding: 0; font-variant-numeric: tabular-nums; }
+.cd-grid:is(table, #cd-strong) td.in { background: var(--brand-subtle); }
+.cd-grid:is(table, #cd-strong) td.in.a { border-start-start-radius: var(--radius-control); border-end-start-radius: var(--radius-control); } .cd-grid:is(table, #cd-strong) td.in.z { border-start-end-radius: var(--radius-control); border-end-end-radius: var(--radius-control); }
+.cd-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-block-start: 8px; }
+.cd-list button:is(button, #cd-strong) { overflow-wrap: anywhere; padding-inline: 4px; }
+.cd-years { position: relative; max-block-size: 240px; overflow-y: auto; overscroll-behavior: contain; }
+.cd-note { margin: 4px 0 0; color: var(--text-primary); font-size: 14px; } .cd-note:empty { display: none; }
+.cd-time { display: grid; grid-template-columns: minmax(0, 1fr) 112px; align-items: center; gap: 8px; margin-block-start: 8px; text-align: start; }
+.cd-time input:is(input, #cd-strong) { inline-size: 100%; min-block-size: 48px; box-sizing: border-box; padding-inline: 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; text-align: center; }
+.cd-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; margin-block-start: 4px; }
+.cd-foot button:is(button, #cd-strong) { flex: 1 1 auto; color: var(--brand-ink); font-weight: 600; }
+.cd-foot .cd-main:is(button, #cd-strong) { background: var(--brand-primary); color: var(--on-brand); }
