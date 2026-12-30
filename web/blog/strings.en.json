@@ -374,5 +374,9 @@
  "lb_settled": "Done",
  "lb_versions": "Earlier versions",
  "lb_changed": "What changed",
- "lb_more": "Show more"
+ "lb_more": "Show more",
+ "lb_tier_free": "Free",
+ "lb_tier_plus": "Plus",
+ "lb_tier_pro": "Pro",
+ "lb_tier_max": "Max"
 }

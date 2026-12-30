@@ -146,7 +146,8 @@
 .bl-panel .bl-opts { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .bl-marks { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-block-start: 8px; } .bl-marks .field { flex: 1 1 180px; min-inline-size: 0; }
 .bl-gone { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .bl-gone > span:first-child { flex: 1 1 200px; overflow-wrap: anywhere; } .bl-rows > li.bl-gone { padding-block: 6px; }
-.bl-diff { margin: 8px 0; padding: 0; list-style: none; display: grid; gap: 6px; } .bl-diff del { color: var(--text-secondary); } .bl-diff ins { font-weight: 600; text-decoration-thickness: 2px; } .bl-panels { grid-column: 1 / -1; }
+.bl-diff { margin: 8px 0; padding: 0; list-style: none; display: grid; gap: 6px; } .bl-diff del { color: var(--text-secondary); } .bl-diff ins { font-weight: 600; text-decoration-thickness: 2px; }
 .bl-beside ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 16px; margin: 24px 0; padding: 0; list-style: none; } .bl-beside li { display: grid; gap: 4px; align-content: start; } .bl-beside a { min-block-size: var(--touch-target); display: flex; align-items: center; }
 .bl-mail .bl-body { font-size: 1em; } .bl-mtable { inline-size: 100%; border-collapse: collapse; } .bl-mtable th, .bl-mtable td { padding: 6px; border-block-end: 1px solid var(--border-subtle); text-align: start; overflow-wrap: anywhere; } .bl-body .bl-table { margin: 0 0 16px; } .bl-figure svg { max-inline-size: 100%; }
-.bl-editor > .bl-panels { grid-column: 1; grid-row: auto; } .bl-add > .field, .bl-marks > .field { margin-block: 0; } .bl-look .btn[aria-pressed="true"] { border-color: var(--brand-ink); background: var(--brand-subtle); color: var(--brand-ink); }
+.bl-block > .field + .field, .bl-editor > .bl-panel > .field { margin-block-start: 12px; } .bl-add > .field, .bl-marks > .field { margin-block: 0; } .bl-look .btn[aria-pressed="true"] { border-color: var(--brand-ink); background: var(--brand-subtle); color: var(--brand-ink); }
+.bl-add > .btn, .bl-marks > .btn { align-self: flex-end; }

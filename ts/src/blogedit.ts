@@ -44,7 +44,7 @@ export function blMore(D: Desk, b: BlBlock, i: number, dis: string, ns: string):
   if (b.k === "button") return `<label class="field" for="blW${i}"><span>${esc(t("lb_text"))}</span><input type="text" id="blW${i}" data-in="${ns}:block:${i}" value="${esc(b.text)}" placeholder="${esc(t("lb_see_all"))}"${dis}></label>${beSelect(t("lb_btn_to"), `${ns}:href:${i}`, bePages(D), b.href, dis)}`;
   if (b.k === "table") return `<label class="field" for="blB${i}"><span>${esc(t("lb_table_how"))}</span><textarea id="blB${i}" data-in="${ns}:rows:${i}" rows="4" placeholder="${esc(`${t("lb_block_product")} | ${t("lb_f_desc")}`)}"${dis} data-draft>${esc(b.rows.map((r) => r.join(" | ")).join("\n"))}</textarea></label>`;
   if (b.k === "image") return beSelect(t("lb_block_image"), `${ns}:visual:${i}`, [["spot-blog", "LynkBlog"], ...D.site.products.map((p): [string, string] => [`product-${p.family.replace(/_/g, "-")}`, p.name])], b.visual, dis);
-  if (b.k === "fact") { const p = D.site.products.find((x) => x.family === b.family); return b.fact !== "price" ? "" : `${beSelect(t("lb_block_product"), `${ns}:family:${i}`, D.site.products.map((x) => [x.family, x.name]), b.family ?? "", dis)}${p ? beSelect(t("lb_plan"), `${ns}:tier:${i}`, p.tiers.map((x) => [x, t(BL_TIERS[x] ?? "card_free")]), b.tier ?? "", dis, ' data-order="fixed" data-why="time_size"') : ""}`; }
+  if (b.k === "fact") { const p = D.site.products.find((x) => x.family === b.family); return b.fact !== "price" ? "" : `${beSelect(t("lb_block_product"), `${ns}:family:${i}`, D.site.products.map((x) => [x.family, x.name]), b.family ?? "", dis)}${p ? beSelect(t("lb_plan"), `${ns}:tier:${i}`, p.tiers.map((x) => [x, t(BL_TIERS[x] ?? "lb_tier_free")]), b.tier ?? "", dis, ' data-order="fixed" data-why="time_size"') : ""}`; }
   return "";
 }
 /** The list of posts with Find and State above it, and the deleted drafts under it. */
@@ -64,7 +64,7 @@ export function blPostPreview(D: Desk, p: BlPost): string {
     <div class="bl-mail${v.wide ? " wide" : ""}" lang="${esc(v.lang)}" dir="${la?.dir ?? "ltr"}" data-names="off" inert><h3>${esc(tx(P, p.title))}</h3><p class="bl-alt">${esc(tx(P, p.description))}</p><div class="bl-body">${p.blocks.map((b) => blockHtml(P, b)).join("")}</div></div></section>`;
 }
 /** Earlier versions, the team's notes and corrected translations. */
-export function blPostPanels(D: Desk, p: BlPost): string {
+export function blPostPanels(D: Desk, p: BlPost): { side: string; main: string } {
   const t = D.t, M = D.more ?? BE_NONE, R = BLOG.roles[D.blog.staff.find((s) => s.id === D.me)?.role ?? "support"], old = [...p.versions].reverse(), edits = R.edits && (p.state === "draft" || p.state === "changes_asked" || p.state === "published");
   const line = (tag: "del" | "ins", xs: string[]): string => xs.map((s) => `<li><${tag}>${esc(s)}</${tag}></li>`).join("");
   const versions = old.length ? `<section class="bl-panel"><h3>${esc(t("lb_versions"))}</h3><ul class="bl-rows" data-order="fixed" data-why="time_size">${old.map((v) => { const open = M.cmp === v.version, d = open ? blDiff(v, D.form ? { ...p, ...D.form } : p) : null; return `<li><div class="bl-gone"><span><strong>${esc(v.title || p.slug)}</strong><br>${esc(beDay(D, v.at))} · ${esc(bePerson(D, v.by))}</span><button type="button" class="btn ghost" data-act="bd:cmp:${v.version}" aria-expanded="${open}">${esc(t("lb_changed"))}</button>${edits ? `<button type="button" class="btn ghost" data-act="bd:putback:${v.version}">${esc(t("lb_put_back"))}</button>` : ""}</div>${d ? `<ul class="bl-diff">${line("del", d.gone)}${line("ins", d.came)}</ul>` : ""}</li>`; }).join("")}</ul></section>` : "";
@@ -72,7 +72,7 @@ export function blPostPanels(D: Desk, p: BlPost): string {
   const langs = (M.langs ?? []).filter((x) => x.code !== "en"), lang = M.trLang ?? "", la = langs.find((x) => x.code === lang), W = lang ? M.wordsIn?.(lang) : null;
   const P = W ? { L: { t: W, lang }, blog: D.blog, en: D.en, original: false } as unknown as BlogPage : null, texts = [...new Set(blTexts(p).filter((s) => s.trim()))];
   const fix = R.edits && Object.keys(p.translations).length ? `<section class="bl-panel"><h3>${esc(t("lb_tr_fix"))}</h3>${beSelect(t("language"), "bd:trlang", [["", t("lb_link_none")], ...langs.map((x): [string, string] => [x.code, x.name])], lang)}${P ? `${texts.map((s, i) => `<label class="field" for="blTr${i}"><span lang="en">${esc(s)}</span><textarea id="blTr${i}" data-in="bd:tr:${i}" rows="2" lang="${esc(lang)}" dir="${la?.dir ?? "ltr"}" placeholder="${esc(s)}" data-draft>${esc(M.fixes?.[s] ?? tx(P, s))}</textarea></label>`).join("")}<div class="bl-actions"><button type="button" class="btn" data-act="bd:trsave">${esc(t("lb_save"))}</button></div>` : ""}</section>` : "";
-  return `<div class="bl-side bl-panels">${versions}${notes}${fix}</div>`;
+  return { side: `${versions}${notes}`, main: fix };
 }
 /** The desk's steps of this part; null when the step is not one of them. `say` marks an answer to show as saved or as a refusal. */
 export function blogEditAct(D: Desk, k: string, v: string): { res: BlRes | null; keep: boolean } | null {

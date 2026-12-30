@@ -117,6 +117,12 @@
    "forward": "https://lynkomni.com/jobs"
   }
  ],
+ "website_private_paths": {
+  "why": "Pages of the website that open only through a person's own link: never listed, never in the sitemap, never indexed.",
+  "paths": [
+   "/blog/newsletter/choices"
+  ]
+ },
  "website_paths": [
   "/",
   "/about",
@@ -131,7 +137,6 @@
   "/betting",
   "/blog",
   "/blog/newsletter",
-  "/blog/newsletter/choices",
   "/blog/newsletter/{letter}",
   "/blog/{post}",
   "/blog/topics",

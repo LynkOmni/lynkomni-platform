@@ -51,7 +51,7 @@ export interface BlPost {
 export interface BlVersion { version: number; by: string; at: number; title: string; description: string; blocks: BlBlock[] }
 export interface BlNote { id: number; by: string; at: number; text: string; done: string | null }
 /** The plan names' word names. */
-export const BL_TIERS: Record<string, string> = { free: "card_free", plus: "card_plus", pro: "card_pro", max: "card_max" };
+export const BL_TIERS: Record<string, string> = { free: "lb_tier_free", plus: "lb_tier_plus", pro: "lb_tier_pro", max: "lb_tier_max" };
 export const BL_VERSIONS = 30, BL_BIN_DAYS = 30;
 export interface BlLog { at: number; by: string; what: string; post: string; ok: boolean }
 export interface BlEvent { type: keyof typeof BR.events; payload: Record<string, string | number> }

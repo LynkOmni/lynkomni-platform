@@ -168,7 +168,7 @@ export function blockHtml(P: BlogPage, b: BlBlock): string {
     }
     case "fact": {
       const v = blFactValue(b, P.blog.facts); if (!v) return "";
-      if (v.kind === "price") { const p = P.site.products.find((x) => x.family === v.family); return `<p class="bl-fact">${P.L.icon("ui-check")}<span><strong>${esc(p?.name ?? "")} ${esc(t(BL_TIERS[v.tier] ?? "card_free"))}</strong> · ${esc(v.cents === 0 ? t("lb_free") : t("lb_price", { price: usd(v.cents, P.L.locale) }))}</span></p>`; }
+      if (v.kind === "price") { const p = P.site.products.find((x) => x.family === v.family); return `<p class="bl-fact">${P.L.icon("ui-check")}<span><strong>${esc(p?.name ?? "")} ${esc(t(BL_TIERS[v.tier] ?? "lb_tier_free"))}</strong> · ${esc(v.cents === 0 ? t("lb_free") : t("lb_price", { price: usd(v.cents, P.L.locale) }))}</span></p>`; }
       return `<p class="bl-fact">${P.L.icon("ui-check")}<span><strong>${esc(t(`lb_fact_${b.fact}`, { n: new Intl.NumberFormat(P.L.locale).format(v.n) }))}</strong></span></p>`;
     }
   }
@@ -296,7 +296,7 @@ function editorHtml(D: Desk, p: BlPost): string {
   const sel = (key: string, label: string, opts: readonly string[], val: string, word: (o: string) => string): string => `<label class="field"><span>${esc(t(label))}</span><select data-in="bd:${key}"${locked ? ' disabled data-why="shown"' : ""}>${opts.map((o) => `<option value="${o}"${o === val ? " selected" : ""}>${esc(word(o))}</option>`).join("")}</select></label>`;
   const approvals = `<p class="bl-meta">${p.editor ? `<span>${esc(t("lb_approved_by", { name: nameOfStaff(D, p.editor.by) }))}</span>` : `<span>${esc(t("lb_waiting_for", { part: t("lb_part_editor") }))}</span>`}${blNeedsClaims(p) ? (p.claims ? `<span>${esc(t("lb_approved_by", { name: nameOfStaff(D, p.claims.by) }))}</span>` : `<span>${esc(t("lb_waiting_for", { part: t("lb_part_claims") }))}</span>`) : ""}</p>`;
   const sug = Object.entries(D.drafts).map(([k, xs]) => `<div class="bl-sug"><p class="bl-label">${D.icon("ui-bolt")}<span>${esc(t("lb_suggested"))} · ${esc(t(`lb_draft_${k}`))}</span></p><ul>${xs.map((x) => `<li><span>${esc(x)}</span>${(k === "titles" || k === "description") && !locked ? `<button type="button" class="btn ghost" data-act="bd:use:${k === "titles" ? "title" : "description"}:${xs.indexOf(x)}:${k}">${esc(t("lb_use"))}</button>` : ""}</li>`).join("")}</ul></div>`).join("");
-  const trs = Object.entries(p.translations);
+  const trs = Object.entries(p.translations), panels = blPostPanels(D, p);
   return `<section class="bl-editor" aria-labelledby="blEd"><div class="bl-edhead"><button type="button" class="btn ghost" data-act="bd:close">${D.icon("ui-arrow-left")}<span>${esc(t("lb_back"))}</span></button><h2 id="blEd">${esc(p.title)}</h2>${stateChip(D, p.state)}</div>${approvals}
     ${p.state === "published" ? `<p class="bl-meta"><span>${esc(t("lb_published", { date: dday(D, p.publishedAt ?? 0) }))}</span><span><code lang="en" dir="ltr">lynkomni.com/blog/${esc(p.slug)}</code></span></p>` : ""}
     ${p.state === "scheduled" ? `<p class="bl-meta"><span>${esc(t("lb_ok_scheduled"))}</span><span>${esc(dday(D, p.scheduledAt ?? 0))}</span></p>` : ""}
@@ -309,8 +309,8 @@ function editorHtml(D: Desk, p: BlPost): string {
     <div class="bl-side"><section class="bl-panel"><h3>${esc(t("lb_checks"))}</h3>${checksHtml(D, probs)}</section>
     <section class="bl-panel"><h3>${esc(t("lb_ask_assist"))}</h3><div class="bl-actions">${(["titles", "description", "summary", "outline", "social"] as const).map((k) => `<button type="button" class="btn ghost" data-act="bd:suggest:${k}">${esc(t(`lb_draft_${k}`))}</button>`).join("")}</div>${sug}</section>
     ${trs.length ? `<section class="bl-panel"><h3>${esc(t("lb_languages"))}</h3><ul class="bl-tr-list">${trs.map(([l, s]) => `<li><code lang="en" dir="ltr">${esc(l)}</code><span>${esc(t(`lb_tr_${s}`))}</span></li>`).join("")}</ul></section>` : ""}
-    ${p.pending ? `<section class="bl-panel"><h3>${esc(t("lb_correct"))}</h3><p>${esc(p.pending.note)} · ${esc(nameOfStaff(D, p.pending.by))}</p></section>` : ""}</div>
-    ${blPostPreview(D, { ...p, ...f })}${blPostPanels(D, p)}${actionsHtml(D, p)}</section>`;
+    ${p.pending ? `<section class="bl-panel"><h3>${esc(t("lb_correct"))}</h3><p>${esc(p.pending.note)} · ${esc(nameOfStaff(D, p.pending.by))}</p></section>` : ""}${panels.side}</div>
+    ${blPostPreview(D, { ...p, ...f })}${panels.main}${actionsHtml(D, p)}</section>`;
 }
 function letterHtml(D: Desk): string {
   const t = D.t, hide = (n: number): string => (n < BV.limits.min_group ? t("lb_hidden") : new Intl.NumberFormat(D.locale).format(n));
