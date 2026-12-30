@@ -5198,7 +5198,7 @@
    "name": "LynkRian looks at pictures and makes them: the trials, and the lawyer's look at the marking",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "The free models (Qwen3.5-9B with its seeing part and FLUX.2 klein 4B, both Apache 2.0) have not been tried on LynkOmni's own questions yet, and the lawyer has not yet said how a picture made by AI must be marked in each country.",
+   "why_not_now": "The free models (Qwen3.5-9B with its seeing part and FLUX.2 klein 4B, both Apache 2.0) passed a first small trial on 30 December 2026, with drawn pictures and six wishes only: no real photo, no real shop computer, and no person has looked at the made pictures. The lawyer has not yet said how a picture made by AI must be marked in each country.",
    "placeholders": [
     {
      "file": "services/rian_painter.py",
