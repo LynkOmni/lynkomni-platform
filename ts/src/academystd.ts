@@ -71,7 +71,9 @@ export function asQuestionsOut(X: LiveAcademy, by: string, id: string, yes: stri
 }
 
 export type AsLeft = { name: string; why: (typeof AS.left_reasons)[number] };
-const asPlain = (s: string): string => stXml(s.replace(/<[!]--[\s\S]*?-->|<(scrip[t]|style)\b[\s\S]*?<\/\1>/gi, "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;")).replace(/<[^>]*>/g, " ").replace(/&#x([0-9a-f]{1,6});/gi, (_, h: string) => asChar(parseInt(h, 16))).replace(/&#(\d{1,7});/g, (_, d: string) => asChar(Number(d)))).replace(/\s+/g, " ").trim();
+/** Comments, scripts and styles out, again and again until nothing is left to take: what stands around a part that was taken out can form a new one. */
+const asBare = (s: string): string => { for (let was = ""; was !== s;) { was = s; s = s.replace(/<[!]--[\s\S]*?-->|<(scrip[t]|style)\b[\s\S]*?<\/\1>/gi, ""); } return s; };
+const asPlain = (s: string): string => stXml(asBare(s).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;")).replace(/<[^>]*>/g, " ").replace(/&#x([0-9a-f]{1,6});/gi, (_, h: string) => asChar(parseInt(h, 16))).replace(/&#(\d{1,7});/g, (_, d: string) => asChar(Number(d)))).replace(/\s+/g, " ").trim();
 const asChar = (n: number): string => (n > 31 && n < 0x110000 && !(n >= 0xD800 && n < 0xE000) ? String.fromCodePoint(n) : " ");
 const asAttr = (tag: string, name: string): string => new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i").exec(tag)?.slice(1).find((x) => x !== undefined) ?? "";
 /** Questions from another system's files (QTI 2 or 3), read as text only: nothing in them runs. What cannot be read exactly is left out with its reason. */

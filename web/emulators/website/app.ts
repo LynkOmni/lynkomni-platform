@@ -126,7 +126,7 @@ const orbitHere = (): string | undefined => DATA.site.products.find((p) => (p.pa
  *  mixer takes its kept place right after. Back and Forward draw it at once, so the page stands where it stood. */
 let MIX_SOON = false;
 const MIX_WAIT = (): string => `<div class="ob-mixer">${skeletonHtml("table", t("loading"), 8)}</div>`, mixNow = (o: OrbitSiteLook): string => ORBIT.mixer(o, DATA.site.groups.map((g) => ({ id: g.id, name: t(`ws_g_${g.id}`), families: g.families })));
-function mixSoon(): void { requestAnimationFrame(() => setTimeout(() => { if (!MIX_SOON) return; MIX_SOON = false; const mix = $("#screen").querySelector(".ob-mixer"); if (mix && S.path === "/pricing" && lateReady()) { mix.outerHTML = mixNow(orbitLook(lookNow())); ORBIT.wire($("#screen")); } })); }
+function mixSoon(): void { requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { if (!MIX_SOON) return; MIX_SOON = false; const mix = $("#screen").querySelector(".ob-mixer"); if (mix && S.path === "/pricing" && lateReady()) { mix.outerHTML = mixNow(orbitLook(lookNow())); ORBIT.wire($("#screen")); } }))); }
 const orbitNow = (L: SiteLook): SiteLook["orbit"] => { if (lateReady()) { const o = orbitLook(L); return { small: ORBIT.small(o), panel: ORBIT.panel(o), band: S.path === "/" ? ORBIT.band(o) : "", ...(S.path === "/pricing" ? { mix: MIX_SOON ? MIX_WAIT() : mixNow(o) } : {}), ...(orbitHere() ? { beside: `<div class="ob-besidebox">${ORBIT.beside(o, orbitHere()!)}</div>` } : {}) }; }
   return { small: `<span class="ob-small" data-due><span class="ob-mini" aria-hidden="true"></span><span class="ob-words" data-names="off"><small>LynkSaver</small><strong>${esc(t("sb_short_zero", { pct: new Intl.NumberFormat(L.locale, { style: "percent" }).format(.25) }))}</strong></span></span>`, panel: "", band: S.path === "/" ? `<div class="ob-large"><div class="ob-stage"></div><div class="ob-cap ob-wait"></div></div>` : "", ...(S.path === "/pricing" ? { mix: MIX_WAIT() } : {}), ...(orbitHere() ? { beside: `<div class="ob-besidebox"></div>` } : {}) }; };
 const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, card: S.path === "/download" ? installCard() : "", installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
@@ -247,8 +247,8 @@ let TRAIL: BrowserTrail;
 function open(path: string, scroll: number): void {
   TOOL.v = {}; TOOL.asked = null; Object.assign(REAL, { text: "", asked: null, what: "", where: "", state: "" });
   S.path = path; S.menu = false; SET.open = false; CB.open = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; MIX_SOON = path === "/pricing" && lateReady(); draw(); if (MIX_SOON) mixSoon();
-  $("#main")?.focus({ preventScroll: true });
-  restoreScroll(scroll);
+  // Once the lists stand in the reader's alphabet (a watcher sorts them right after this): asking for focus or the scroll place makes the browser lay the page out, and it does that once now, not twice.
+  queueMicrotask(() => { if (S.path !== path) return; $("#main")?.focus({ preventScroll: true }); restoreScroll(scroll); });
 }
 /** Back puts the page where it was: the place is set again while the page is still filling in (waiting parts, pictures), never past 1.5 s. */
 let RESTORE = 0;
@@ -264,7 +264,7 @@ function go(path: string): void {
   open(path, 0);
 }
 /** A link to a page, or to one part of it ("/trust/security#notifications"). */
-function goPart(to: string): void { const [path = "/", part] = to.split("#"); if (path === NEWS_PATH && part) newsPick(letters(), part); go(path || S.path); if (part) { const d = document.getElementById(part); if (d instanceof HTMLDetailsElement) d.open = true; } if (part) { const show = (): void => document.getElementById(part)?.scrollIntoView({ block: "start" }); show(); setTimeout(show, 250); } }
+function goPart(to: string): void { const [path = "/", part] = to.split("#"); if (path === NEWS_PATH && part) newsPick(letters(), part); go(path || S.path); if (part) { const d = document.getElementById(part); if (d instanceof HTMLDetailsElement) d.open = true; } if (part) { const show = (): void => document.getElementById(part)?.scrollIntoView({ block: "start" }); queueMicrotask(show); setTimeout(show, 250); } }
 /** The browser bar's buttons follow what Back and Forward can do; their names are in the visitor's language. */
 function bar(): void {
   if (!TRAIL) return;
