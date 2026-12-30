@@ -55,7 +55,7 @@
 .tscreen .tile { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); background: var(--bg-base); min-inline-size: 0; }
 .tscreen .tile strong { font: 700 20px/1.2 var(--font-heading); } .tscreen .tile span { font-size: 13px; }
 .gs-one { display: grid; gap: 8px; padding-block: 12px; border-block-start: 1px solid var(--border-subtle); } .gs-one p { margin: 0; } .gs-one .card { margin: 0; }
-.gs-try { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; } .gs-try li { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); } .gs-try strong { font-feature-settings: var(--font-feature-tabular); }
+.tscreen .gs-try { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; } .gs-try li { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); } .gs-try strong { font-feature-settings: var(--font-feature-tabular); }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; align-items: end; }
 .cv-pick { position: relative; display: flex; } .cv-pick input[type="file"] { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; min-block-size: 0; padding: 0; opacity: 0; clip-path: inset(50%); } .cv-pick label { display: inline-flex; align-items: center; } .cv-pick input:focus-visible + label { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 /* The reports (ts/src/gatereport.ts): one table shape, wide enough to read, that scrolls inside itself */
@@ -65,3 +65,6 @@
 .gx-bar { display: block; block-size: 6px; margin-block-start: 4px; min-inline-size: 90px; background: var(--bg-subtle); border-radius: var(--radius-pill); overflow: hidden; } .gx-bar > span { display: block; block-size: 100%; background: var(--brand-primary); }
 .tscreen textarea { box-sizing: border-box; inline-size: 100%; padding: 8px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
 .tscreen .out-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block: 8px; }
+/* What a road camera saw, sign by sign; a blurred box is a sign it could not read (ts/src/gateroads.ts) */
+.gr-plate { display: inline-flex; gap: 4px; align-items: center; padding: 8px 14px; border: 2px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-base); font: 700 24px/1 var(--font-heading); justify-self: start; } .gr-blur { inline-size: 16px; block-size: 24px; background: var(--border-strong); opacity: .5; filter: blur(3px); }
+.tscreen h4 { margin: 12px 0 4px; font: 700 14px var(--font-heading); }

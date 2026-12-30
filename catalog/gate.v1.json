@@ -364,7 +364,29 @@
    "paid",
    "cancelled"
   ],
-  "rule": "The driver is told before any late fee, and a late fee is only what the operator set."
+  "parts": {
+   "most": [
+    2,
+    3,
+    4
+   ],
+   "every_days": 30,
+   "first_days": 3,
+   "tell_days": 3,
+   "grace_days": 3
+  },
+  "rule": "The driver is told before any late fee, and a late fee is only what the operator set. Where the operator allows it, a driver pays in parts at no extra cost: each part counts only on the provider's answer, a reminder comes before each one, and a part missed after its days of grace makes what is left due again as an ordinary bill, never with a fee at once."
+ },
+ "shops": {
+  "give_hours": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "keep_days": 30,
+  "low_s": 18000,
+  "rule": "A shop buys free parking hours ahead and gives them to its customers by ticket or number plate. Each shop gives once for a ticket. Hours the car did not use go back to the shop when it leaves. A shop sees only what it gave itself, never where or how long somebody parked before or after, and the owner sees only counts for each shop. Which ticket it was is forgotten after some days."
  },
  "dispute": {
   "states": [
@@ -475,6 +497,7 @@
   "glass_new": 10
  },
  "setting_up": {
+  "tolls_rule": "A new toll or zone price starts at the time it is given and a passage pays the price of its own moment. Prices are whole, a percent is never above the toll limit, and a zone always keeps at least one time when it costs money.",
   "rule": "The owner and the managers set a site up on the screen. A new parking price is tried on the screen before it starts and starts on a day to come or at once; a car always pays the price that was shown when it came in. A lane can be kept open for some time or every week, with who said so and why; what passes is still written down and nobody is asked to pay. Of a plate or a tag only its one-way code and its last two signs are kept. A group gives many people the same rights at once. A list from a file is checked row by row and shown before anything is added.",
   "hold_hours": [1, 4, 12, 24],
   "prices_ahead": 12,

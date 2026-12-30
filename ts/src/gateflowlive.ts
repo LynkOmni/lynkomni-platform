@@ -10,7 +10,9 @@ export interface GfPoint { id: string; at_m: number }
 export interface GfRead { id: string; point: string; t: number; tag: string | null; plate: string | null; state: "read" | "waiting" | "cannot_read"; picture: string | null; cls: string; by: string | null }
 export interface GfAccount { id: string; codes: string[]; home: string | null; discount_bp: number }
 export interface GfTrip { key: string; who: string; reads: string[]; from: string; to: string; came: number; left: number; metres: number; missed: string[]; marked: boolean; cls: string; price: number; held: "impossible" | null; home: string | null }
-export interface GfBill { id: string; trip: string; who: string; home: string | null; amount: number; fee: number; made: number; due: number; reminded: number | null; state: (typeof GATE_RULES.later.steps)[number]; reason: string }
+export interface GfBill { id: string; trip: string; who: string; home: string | null; amount: number; fee: number; made: number; due: number; reminded: number | null; state: (typeof GATE_RULES.later.steps)[number]; reason: string; /** What parts already paid of it, and the plan it is in. */ got: number; plan: string | null }
+/** Bills paid in parts, at no extra cost. A missed part ends the plan and what is left is due again as ordinary bills. */
+export interface GfPlan { id: string; bills: string[]; parts: { amount: number; due: number; paid: number | null; told: boolean }[]; state: "open" | "done" | "ended"; made: number }
 
 const gfNo = (why: string): GtRes => ({ ok: false, why });
 const gfOk = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
@@ -20,9 +22,10 @@ export class LiveFreeFlow {
   accounts: GfAccount[] = [];
   bills: GfBill[] = [];
   told: { t: number; bill: string; what: "reminder" | "late" }[] = [];
+  plans: GfPlan[] = [];
   private n = 0;
   /** road: points along it, the price, metres charged when only one point read the vehicle, days to pay, the reminder and the late fee. */
-  constructor(public points: readonly GfPoint[], public toll: GtToll, public rules: { single_m: number; pay_days: number; remind_days: number; late_fee: number }, private key: string, public people: readonly { id: string; role: string }[], public now: () => number) {
+  constructor(public points: readonly GfPoint[], public toll: GtToll, public rules: { single_m: number; pay_days: number; remind_days: number; late_fee: number; /** The most parts a driver may choose; none when left out. */ parts?: number }, private key: string, public people: readonly { id: string; role: string }[], public now: () => number) {
     if (!points.length || rules.pay_days < GATE_RULES.later.pay_days_min || rules.remind_days >= rules.pay_days || ![rules.single_m, rules.pay_days, rules.remind_days, rules.late_fee, ...points.map((p) => p.at_m)].every(gfOk)) throw new Error("rules");
   }
   private may(who: string, roles: readonly string[]): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && roles.includes(r); }
@@ -75,7 +78,7 @@ export class LiveFreeFlow {
     const done: string[] = [], t = this.now(), open = this.waiting();
     for (const x of this.trips()) {
       if (x.held || !x.price || t - x.left <= GATE_RULES.free_flow.gap_s || this.bills.some((b) => b.trip === x.key) || open.some((r) => r.t >= x.came - GATE_RULES.free_flow.gap_s && r.t <= x.left + GATE_RULES.free_flow.gap_s)) continue;
-      const id = `gfb${++this.n}`; this.bills.push({ id, trip: x.key, who: x.who, home: x.home, amount: x.price, fee: 0, made: t, due: t + this.rules.pay_days * 86_400, reminded: null, state: "due", reason: "" }); done.push(id);
+      const id = `gfb${++this.n}`; this.bills.push({ id, trip: x.key, who: x.who, home: x.home, amount: x.price, fee: 0, made: t, due: t + this.rules.pay_days * 86_400, reminded: null, state: "due", reason: "", got: 0, plan: null }); done.push(id);
     }
     return done;
   }
@@ -83,16 +86,42 @@ export class LiveFreeFlow {
   changed(): { bill: string; billed: number; now: number }[] { const T = this.trips(); return this.bills.flatMap((b) => { const x = T.find((y) => y.key === b.trip); return b.state !== "cancelled" && x && x.price !== b.amount ? [{ bill: b.id, billed: b.amount, now: x.price }] : []; }); }
   /** Reminders first, then the late fee; never a fee without a reminder at least the reminder time before it. */
   tick(): void {
-    const t = this.now(), before = (this.rules.pay_days - this.rules.remind_days) * 86_400;
+    const t = this.now(), before = (this.rules.pay_days - this.rules.remind_days) * 86_400, R = GATE_RULES.later.parts;
+    for (const p of this.plans) {
+      const x = p.state === "open" ? p.parts.find((q) => q.paid === null) : undefined; if (!x) continue;
+      if (!x.told && t >= x.due - R.tell_days * 86_400) { x.told = true; x.due = Math.max(x.due, t + (x === p.parts[0] ? 0 : R.tell_days * 86_400)); }
+      else if (t >= x.due + R.grace_days * 86_400) { p.state = "ended"; for (const id of p.bills) { const b = this.bills.find((q) => q.id === id)!; if (b.state !== "paid" && b.state !== "cancelled") Object.assign(b, { state: "due", due: t + this.rules.pay_days * 86_400, reminded: null }); } }
+    }
     for (const b of this.bills) {
-      if (b.home) continue;
+      if (b.home || this.inPlan(b)) continue;
       if (b.state === "due" && t >= b.due - before) { b.state = "reminded"; b.reminded = t; b.due = Math.max(b.due, t + before); this.told.push({ t, bill: b.id, what: "reminder" }); }
       else if (b.state === "reminded" && t >= b.due) { b.state = "late"; b.fee = this.rules.late_fee; this.told.push({ t, bill: b.id, what: "late" }); }
     }
   }
   /** Only the provider's own answer pays a bill. */
-  paid(id: string, amount: number): GtRes { const b = this.bills.find((x) => x.id === id); if (!b) return gfNo("no_bill"); if (b.state === "paid") return { ok: true, id }; if (b.state === "cancelled") return gfNo("cancelled"); if (amount !== b.amount + b.fee) return gfNo("amount"); b.state = "paid"; return { ok: true, id }; }
-  cancel(id: string, reason: string, by: string): GtRes { const b = this.bills.find((x) => x.id === id); if (!b) return gfNo("no_bill"); if (!this.may(by, GATE_RULES.roles.decide)) return gfNo("needs_manager"); if (!reason.trim()) return gfNo("reason_missing"); if (b.state === "paid") return gfNo("paid_already"); b.state = "cancelled"; b.reason = reason.trim(); return { ok: true, id }; }
+  paid(id: string, amount: number): GtRes { const b = this.bills.find((x) => x.id === id); if (!b) return gfNo("no_bill"); if (b.state === "paid") return { ok: true, id }; if (b.state === "cancelled") return gfNo("cancelled"); if (this.inPlan(b)) return gfNo("in_parts"); if (amount !== this.left(id)) return gfNo("amount"); b.got += amount; b.state = "paid"; return { ok: true, id }; }
+  cancel(id: string, reason: string, by: string): GtRes { const b = this.bills.find((x) => x.id === id); if (!b) return gfNo("no_bill"); if (!this.may(by, GATE_RULES.roles.decide)) return gfNo("needs_manager"); if (!reason.trim()) return gfNo("reason_missing"); if (b.state === "paid") return gfNo("paid_already"); if (this.inPlan(b)) return gfNo("in_parts"); b.state = "cancelled"; b.reason = reason.trim(); return { ok: true, id }; }
+  // ---- paying in parts
+  private inPlan(b: GfBill): boolean { return this.plans.some((p) => p.id === b.plan && p.state === "open"); }
+  /** What is still to pay of a bill. */
+  left(id: string): number { const b = this.bills.find((x) => x.id === id); return !b || b.state === "paid" || b.state === "cancelled" ? 0 : b.amount + b.fee - b.got; }
+  /** The bills of one vehicle that are still open. */
+  of(plate: string): GfBill[] { const c = gtPlateCode(this.key, plate), a = c ? this.accounts.find((x) => x.codes.includes(c)) : undefined; return c ? this.bills.filter((b) => !b.home && (b.who === c || b.who === a?.id)) : []; }
+  /** How a sum falls into parts: whole coins, the first part carries what does not divide. */
+  split(total: number, parts: number): number[] { const each = Math.floor(total / parts); return Array.from({ length: parts }, (_, i) => each + (i ? 0 : total - each * parts)); }
+  /** The driver chooses parts. A bill gets one plan in its life. */
+  inParts(ids: readonly string[], parts: number): GtRes {
+    const R = GATE_RULES.later.parts, B = ids.map((id) => this.bills.find((b) => b.id === id)); if (!B.length || new Set(ids).size !== ids.length || B.some((b) => !b)) return gfNo("no_bill");
+    if (!(R.most as readonly number[]).includes(parts) || parts > (this.rules.parts ?? 0)) return gfNo("parts"); if (B.some((b) => b!.home || b!.who !== B[0]!.who)) return gfNo("not_yours"); if (B.some((b) => b!.plan)) return gfNo("already");
+    const total = ids.reduce((n, id) => n + this.left(id), 0); if (B.some((b) => !this.left(b!.id)) || total < parts) return gfNo("nothing_due");
+    const id = `gfp${++this.n}`, t = this.now(); this.plans.push({ id, bills: [...ids], parts: this.split(total, parts).map((amount, i) => ({ amount, due: t + (i ? i * R.every_days : R.first_days) * 86_400, paid: null, told: false })), state: "open", made: t }); for (const b of B) b!.plan = id; return { ok: true, id };
+  }
+  /** Only the provider's own answer pays a part, in order. The bills are paid one after the other, the oldest first. */
+  partPaid(plan: string, part: number, amount: number): GtRes {
+    const p = this.plans.find((x) => x.id === plan), x = p?.parts[part]; if (!p || !x) return gfNo("no_bill"); if (x.paid !== null) return { ok: true, id: plan }; if (p.state !== "open" || p.parts.findIndex((q) => q.paid === null) !== part) return gfNo("not_open"); if (amount !== x.amount) return gfNo("amount");
+    x.paid = this.now(); let rest = amount; for (const id of p.bills) { const n = Math.min(rest, this.left(id)); if (!n) continue; const b = this.bills.find((q) => q.id === id)!; b.got += n; rest -= n; if (!this.left(id)) b.state = "paid"; }
+    if (p.parts.every((q) => q.paid !== null)) p.state = "done"; return { ok: true, id: plan };
+  }
   /** What each other operator owes for its own customers' trips here, each trip once. */
   operators(from: number, until: number): { home: string; trips: number; amount: number }[] {
     const m = new Map<string, { trips: number; amount: number }>(); for (const b of this.bills) if (b.home && b.state !== "cancelled" && b.made >= from && b.made < until) { const x = m.get(b.home) ?? { trips: 0, amount: 0 }; x.trips++; x.amount += b.amount; m.set(b.home, x); }

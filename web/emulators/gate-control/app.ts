@@ -31,10 +31,15 @@ import { LiveGateSpots } from "../../../ts/src/gatespotslive.js";
 import { LiveGateDesk } from "../../../ts/src/gatedesklive.js";
 import { LiveGatePlace } from "../../../ts/src/gateplacelive.js";
 import { LiveGateSetup } from "../../../ts/src/gatesetlive.js";
+import { gateRoads } from "../../../ts/src/gateroads.js";
+import { gateTolls } from "../../../ts/src/gatetoll.js";
+import { LiveGateShops } from "../../../ts/src/gateshoplive.js";
+import { gateShopSet } from "../../../ts/src/gateshop.js";
+import { LiveFreeFlow } from "../../../ts/src/gateflowlive.js";
 import { gateReports } from "../../../ts/src/gatereport.js";
 import { LiveGateReports } from "../../../ts/src/gatereportlive.js";
 import { LiveGateAsks } from "../../../ts/src/gatehomelive.js";
-import { gateSettings } from "../../../ts/src/gateset.js";
+import { gateSettings, type GsHost } from "../../../ts/src/gateset.js";
 import { LiveGateWatch, gwWord, type GwAlert } from "../../../ts/src/gatewatchlive.js";
 import { plainDigits } from "../../../ts/src/freetools.js";
 import { gvSign } from "../../../ts/src/gateview.js";
@@ -43,7 +48,7 @@ import { SignDesk, SN_PLATE, snGateLines, snHost, type SnSign } from "../../../t
 import { formatMoney } from "../../../ts/src/pos.js";
 
 declare const DATA: Build & { brand: { body: string } };
-const ROOM_TABS = ["now", "spaces", "wrong", "day", "reports", "setup"] as const, TAB_WORD = { now: "ga_r_now", spaces: "ga_r_spaces", wrong: "ga_d_wrong", day: "ga_p_today", reports: "ga_x_t", setup: "ga_st_t" } as const;
+const ROOM_TABS = ["now", "spaces", "wrong", "day", "roads", "reports", "setup"] as const, TAB_WORD = { now: "ga_r_now", spaces: "ga_r_spaces", wrong: "ga_d_wrong", day: "ga_p_today", roads: "ga_y_t", reports: "ga_x_t", setup: "ga_st_t" } as const;
 type View = (typeof ROOM_TABS)[number] | "lane";
 const S: PanelState & { view: View; lane: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "now", lane: "", ticks: 0 };
 /** What the person typed. "ask" is what is being done at a lane (open, shut) or the charge being decided. */
@@ -91,10 +96,12 @@ function past(): void {
   }
   SHIFT = 0;
 }
+let KS: LiveGateShops;
 function seed(): void {
-  P = new LiveGate(PEOPLE, "sample", now); setUp(); A = new LiveGateWatch(P, LINE); B = new LiveGateSpots(P); SOON = []; busy = false; clear(); F.done = ""; F.urgent = false; SHIFT = 0; GS.reset(); GX.clear(); GX.reset();
+  P = new LiveGate(PEOPLE, "sample", now); setUp(); A = new LiveGateWatch(P, LINE); B = new LiveGateSpots(P); SOON = []; busy = false; clear(); F.done = ""; F.urgent = false; SHIFT = 0; GS.reset(); GX.clear(); GX.reset(); GT.reset(); GZ.reset(); GR.clear(); road();
   SITE = P.addSite({ name: "City Car Park", kind: "parking", currency: C.pack().currency, spaces: 30, exit_s: 900, parking: { free_s: 900, steps: [{ up_to_s: H, price: 200 }, { up_to_s: 3 * H, price: 500 }], block_s: H, block: 100, day_max: 1500 } }, "m1").id!;
   SHOP.addItem({ site: SITE, kind: "pass", name: t("ga_d_month"), days: 30, entries: null, price: 3000 }, "m1"); SHOP.addItem({ site: SITE, kind: "valet", name: t("ga_d_vp"), days: 0, entries: null, price: 800 }, "m1"); HOME.addArea({ site: SITE, name: t("ga_st_area_eg"), permits: 12, days: 90, price: 6000 }, "m1"); HOME.addTenant({ site: SITE, name: "Kwame Tailors", people: ["kwame.tailors"], vehicles: 6, visitors_day: 10 }, "m1"); HOME.tenantVehicle("Van", "LK 777 T", "kwame.tailors");
+  KS = new LiveGateShops(P); SHOP.also = (x, a, b) => KS.income(x, a, b); for (const [n, p] of [[10, 1500], [50, 6000]] as const) KS.addPack({ site: SITE, hours: n, price: p }, "m1"); KS.addShop({ site: SITE, name: "Esi Books", people: ["esi.books"] }, "m1"); KS.answered(KS.buy(KS.packs[1]!.id, "mobile_money", "esi.books").id!, true);
   const lane = (name: string, dir: "in" | "out", turns = false): string => P.addLane({ site: SITE, name, dir, turns, types: ["plate", "qr", "manual"] }, "m1").id!;
   IN = lane("1", "in"); OUT = lane("2", "out"); BOTH = lane("3", "in", true);
   P.addAccount({ name: "Staff", kind: "allowed", site: SITE, plates: ["LK 900 Z"] }, "m1");
@@ -114,7 +121,20 @@ function seed(): void {
 /** What an owner or a manager sets; every rule is in ts/src/gatesetlive.ts. */
 const weekday = (d: number): string => new Intl.DateTimeFormat(C.locale(), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 5 + d)));
 const longOf = (m: number): string => { const [n, unit] = m < 60 ? [m, "minute"] : m < 1_440 || m % 1_440 ? [m / 60, "hour"] : [m / 1_440, "day"]; return new Intl.NumberFormat(C.locale(), { style: "unit", unit: unit as string, unitDisplay: "long" }).format(n as number); };
-const GS = gateSettings({ t: (k, v) => t(k, v), esc, num: (n) => num(n), money: (n) => money(n), unit: () => 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), when: (x) => `${C.date(x * 1000)} · ${clock(x)}`, hours: (m) => new Intl.DateTimeFormat(C.locale(), { timeStyle: "short", timeZone: "UTC" }).format(new Date(m * 60_000)), day: weekday, long: longOf, now: () => now(), me: () => me(), name: (id) => NAME[id] ?? "", lane: (id) => laneName(id), staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), redraw: () => draw(), random: (n) => randomBelow(n), owner: () => GATE.role() === "owner", siteName: () => P.site(SITE)?.name ?? "", dir: () => ({ lang: S.lang, dir: DATA.i18n[S.lang]?.dir ?? "ltr" }), G: () => P, S: () => SET, H: () => HOME, K: () => SHOP, B: () => B, site: () => SITE });
+const GSH: Omit<GsHost, "T"> = { t: (k, v) => t(k, v), esc, num: (n) => num(n), money: (n) => money(n), unit: () => 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), when: (x) => `${C.date(x * 1000)} · ${clock(x)}`, hours: (m) => new Intl.DateTimeFormat(C.locale(), { timeStyle: "short", timeZone: "UTC" }).format(new Date(m * 60_000)), day: weekday, long: longOf, now: () => now(), me: () => me(), name: (id) => NAME[id] ?? "", lane: (id) => laneName(id), staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), redraw: () => draw(), random: (n) => randomBelow(n), owner: () => GATE.role() === "owner", siteName: () => P.site(SITE)?.name ?? "", dir: () => ({ lang: S.lang, dir: DATA.i18n[S.lang]?.dir ?? "ltr" }), G: () => P, S: () => SET, H: () => HOME, K: () => SHOP, B: () => B, site: () => SITE };
+const GZ = gateShopSet({ ...GSH, K2: () => KS });
+const GT = gateTolls({ ...GSH, currency: () => C.pack().currency, pickSite: (id) => { SITE = id; GS.clear(); GX.clear(); } }), GS = gateSettings({ ...GSH, T: () => ({ price: () => GT.price(), sites: () => GT.sites(), shops: () => GZ.html() }) });
+/** A made-up road of three points with its own customers, another company's customer and two plates the camera could not read. */
+let ROAD: LiveFreeFlow; const BLUR: Record<string, string> = {};
+function road(): void {
+  ROAD = new LiveFreeFlow([{ id: "a", at_m: 0 }, { id: "b", at_m: 12_000 }, { id: "c", at_m: 20_000 }], { classes: { car: 0, van: 0, truck_3: 0 }, per_km: { car: 25, van: 35, truck_3: 90 } }, { single_m: 6_000, pay_days: 21, remind_days: 10, late_fee: 100 }, "sample", PEOPLE, now);
+  ROAD.addAccount({ plates: ["LK 204 A"] }); ROAD.addAccount({ plates: ["LK 317 B"] }); ROAD.addAccount({ plates: ["NL 77 X"], home: "Nile Tolls" }); ROAD.addAccount({ plates: ["NL 81 Y"], home: "Nile Tolls" }); let n = 0;
+  const go = (plate: string, h: number, pts: string, cls = "car"): void => { [...pts].forEach((p) => { ROAD.read({ id: `s${++n}`, point: p, t: Math.floor(Date.now() / 1000 - h * H + "abc".indexOf(p) * 420), plate, sure: 99, cls }); }); };
+  go("LK 204 A", 30, "abc"); go("LK 317 B", 26, "ac", "van"); go("NL 77 X", 24, "ab"); go("NL 81 Y", 20, "abc", "truck_3"); go("LK 900 Z", 9, "b"); go("LK 552 D", 7, "abc"); go("LK 204 A", 5, "bc");
+  for (const [id, h, p, x] of [["u1", 3, "a", "LK 3?7 B"], ["u2", 2.5, "c", "?? 5?2 ?"]] as const) { ROAD.read({ id, point: p, t: Math.floor(Date.now() / 1000 - h * H), plate: x.replace(/\?/g, "8"), sure: 40, picture: id }); BLUR[id] = x; }
+}
+const POINTS = (id: string): string => ({ a: "Hill Road", b: "River Bridge", c: "Airport" })[id] ?? id, CLASSES: Record<string, string> = { bicycle: "ga_y_bicycle", motorbike: "ga_c_motorbike", car: "ga_c_car", van: "ga_c_van", bus: "ga_c_bus" };
+const GR = gateRoads({ t: (k, v) => t(k, v), esc, num: (n, d = 0) => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), money: (n) => money(n), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2, when: (x) => `${C.date(x * 1000)}, ${clock(x)}`, date: (x) => C.date(x * 1000), now: () => now(), offset: () => 0, me: () => me(), manager: () => boss(), dir: () => ({ lang: S.lang, dir: DATA.i18n[S.lang]?.dir ?? "ltr" }), redraw: () => draw(), F: () => ROAD, roadName: () => "Hill Road – Airport", point: POINTS, cls: (c) => (CLASSES[c] ? t(CLASSES[c]!) : t("ga_y_truck", { n: num(Number(c.slice(6))) })), who: (id) => { const i = ROAD.accounts.findIndex((x) => x.id === id); return i === 0 ? "Ama Mensah" : i === 1 ? "Kivu Foods" : null; }, seen: (r) => BLUR[r.id] ?? "" });
 const GX = gateReports({ t: (k, v) => t(k, v), esc, num: (n, d = 0) => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), money: (n) => money(n), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2, clock, date: (x) => C.date(x * 1000), hours: (m) => new Intl.DateTimeFormat(C.locale(), { timeStyle: "short", timeZone: "UTC" }).format(new Date(m * 60_000)), long: longOf, now: () => now(), me: () => me(), lane: (id) => laneName(id), staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), dir: () => ({ lang: S.lang, dir: DATA.i18n[S.lang]?.dir ?? "ltr" }), online: () => S.online, redraw: () => draw(), site: () => SITE, siteName: () => P.site(SITE)?.name ?? "", G: () => P, R: () => REP, A: () => TELL });
 /** The made-up backup power of the site. */
 function cut(percent: number, minutes: number, ago = 0, source: "battery" | "mains" = "battery"): void { POWER.says(SITE, { t: now() + ago, source, percent, minutes, low: false, worn: false }); }
@@ -156,7 +176,7 @@ const btn = (a: string, word: string, main = false, off = false): string => `<bu
 const field = (id: string, key: string, word: string, hint: string, value: string, mode = ""): string => `<label class="field" for="${id}"><span>${esc(t(word))}</span><input id="${id}" data-field="${key}" value="${esc(value)}" placeholder="${esc(hint)}" autocomplete="off"${mode ? ` inputmode="${mode}"` : ""}></label>`;
 const error = (where: string, id: string): string => (F.msg && F.at === where ? noticeHtml(t, { level: "error", text: F.msg, field: id, how: F.how }) : "");
 const facts = (...l: string[]): string => l.filter(Boolean).map((x) => `<bdi>${esc(x)}</bdi>`).join(" · ");
-const tabsHtml = (): string => `<div class="tabs" role="tablist" data-order="fixed" data-why="most_used">${ROOM_TABS.map((v) => `<button type="button" role="tab" aria-selected="${S.view === v}" data-act="view:${v}">${esc(t(TAB_WORD[v]))}</button>`).join("")}</div>`;
+const tabsHtml = (): string => `${P.sites.length > 1 ? `<label class="field" for="gSite"><span>${esc(t("ga_st_site"))}</span><select id="gSite" data-pick="site" data-order="fixed" data-why="most_used">${P.sites.map((s) => `<option value="${s.id}"${s.id === SITE ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>` : ""}<div class="tabs" role="tablist" data-order="fixed" data-why="most_used">${ROOM_TABS.map((v) => `<button type="button" role="tab" aria-selected="${S.view === v}" data-act="view:${v}">${esc(t(TAB_WORD[v]))}</button>`).join("")}</div>`;
 /** The one opening that needs no PIN: it shows on the lock screen too, asks which lane, and writes down that it was used. */
 function urgentHtml(): string {
   if (!F.urgent) return `<button class="secondary urgent" data-act="urgent:ask">${icon("ui-warning")}${esc(t("ga_urgent"))}</button>`;
@@ -166,7 +186,7 @@ const says = (l: GtLane): { word: string; icon: string; tone: string } => (l.tur
 function nowView(): string {
   const list = A.open(), left = P.spacesLeft(SITE), warn = pwWarn(POWER.of(SITE), t, num);
   return `<h2>${esc(t("ga_r_now"))}</h2>${boss() ? GX.news() : ""}${warn ? noticeHtml(t, { level: "warning", ...warn }) : ""}${list.length ? alertsHtml(list) : `<p class="sub">${esc(t("ga_r_calm"))}</p>`}
-    <section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("ga_lanes"))}${left === null ? "" : ` <span class="sub">${esc(t("ga_spaces", { n: num(left) }))}</span>`}</h3>${P.lanes.map((l) => { const s = says(l), n = list.filter((a) => a.lane === l.id).length;
+    <section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("ga_lanes"))}${left === null ? "" : ` <span class="sub">${esc(t("ga_spaces", { n: num(left) }))}</span>`}</h3>${P.lanes.filter((l) => l.site === SITE).map((l) => { const s = says(l), n = list.filter((a) => a.lane === l.id).length;
       return `<div class="row"><div><strong>${esc(laneName(l.id))}</strong><span class="lane ${s.tone}">${icon(s.icon)}<span>${esc(s.word)}</span></span></div>${n ? `<span class="tag">${esc(t("ga_r_alerts", { n: num(n) }))}</span>` : ""}${btn(`lane:${l.id}`, "ga_r_lane")}</div>`; }).join("")}</section>${warn ? "" : `<section class="card" aria-labelledby="c_pw"><h3 id="c_pw">${esc(t("pw_t"))}</h3><p>${esc(pwWords(POWER.of(SITE), t, num))}</p></section>`}<div class="acts">${urgentHtml()}</div>`;
 }
 const STEPS = ["ga_r_t_closed", "ga_r_t_empty", "ga_r_t_second", "ga_r_t_lights", "ga_r_t_open"] as const;
@@ -245,7 +265,7 @@ function body(): string {
   if (S.view === "lane" && !P.lane(S.lane)) S.view = "now";
   const done = F.done ? noticeHtml(t, { level: "success", text: F.done }) : "";
   if (S.view === "lane") return `${done}${laneView()}`;
-  return `${tabsHtml()}${done}${S.view === "now" ? nowView() : S.view === "spaces" ? spacesView() : S.view === "wrong" ? wrongView() : S.view === "reports" ? (boss() ? GX.html() : `<h2>${esc(t("ga_x_t"))}</h2>${noticeHtml(t, { level: "info", text: t("fd_ask_manager") })}`) : S.view === "setup" ? (boss() ? GS.html() : `<h2>${esc(t("ga_st_t"))}</h2>${noticeHtml(t, { level: "info", text: t("fd_ask_manager") })}`) : dayView()}`;
+  return `${tabsHtml()}${done}${S.view === "now" ? nowView() : S.view === "spaces" ? spacesView() : S.view === "wrong" ? wrongView() : S.view === "roads" ? GR.html() : S.view === "reports" ? (boss() ? GX.html() : `<h2>${esc(t("ga_x_t"))}</h2>${noticeHtml(t, { level: "info", text: t("fd_ask_manager") })}`) : S.view === "setup" ? (boss() ? GS.html() : `<h2>${esc(t("ga_st_t"))}</h2>${noticeHtml(t, { level: "info", text: t("fd_ask_manager") })}`) : dayView()}`;
 }
 const tell = (at: string, word: string, how: string): void => { F.at = at; F.msg = t(word); F.how = t(how); };
 /** Why something was not done, said beside the box it is about. */
@@ -276,9 +296,12 @@ function act(a: string): void {
   if (alertAct(a)) { draw(); return; }
   if (k === "sn") { if (boss()) SIGNS.act(a, signs(), P.notices[SITE] ?? null, (n) => P.setNotice(SITE, n, me()).ok); draw(); return; }
   const lane = S.lane, turned = (r: GtRes): void => { if (!r.ok) no("turn", r); };
-  if (k === "gs") { if (boss() && S.view === "setup") GS.act(v, a.split(":")[2] ?? "", a.split(":")[3] ?? ""); draw(); return; }
+  if (k === "gs") { GT.said(); if (boss() && S.view === "setup") GS.act(v, a.split(":")[2] ?? "", a.split(":")[3] ?? ""); draw(); return; }
   if (k === "gx") { if (boss()) { if (GX.act(v, a.split(":")[2] ?? "")) { S.view = "reports"; S.lane = ""; } } draw(); return; }
-  if (k === "view") { GS.clear(); GX.clear(); clear(); S.view = v as View; S.lane = ""; }
+  if (k === "gz") { if (boss() && S.view === "setup") GZ.act(v, a.split(":")[2] ?? ""); draw(); return; }
+  if (k === "gt") { if (boss() && S.view === "setup") GT.act(v, a.split(":")[2] ?? ""); draw(); return; }
+  if (k === "gr") { if (S.view === "roads") GR.act(v, a.split(":")[2] ?? ""); draw(); return; }
+  if (k === "view") { GS.clear(); GX.clear(); GR.clear(); GT.reset(); clear(); S.view = v as View; S.lane = ""; }
   else if (k === "lane") { clear(); S.view = "lane"; S.lane = v; }
   else if (k === "ask") { clear(); F.ask = v; }
   else if (k === "open") { const r = S.online ? P.remote(lane, me(), F.reason) : { ok: false, why: "needs_internet" }; if (r.ok) { A.asked(lane); SOON.push({ lane, at: Date.now() + 900, what: "opened" }, { lane, at: Date.now() + 4000, what: "closed" }); clear(); F.done = t("ga_opened"); } else no("reason", r); }
@@ -305,12 +328,17 @@ function lanes(): boolean {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...ROOM_TABS, "calm", "going", "done_note", "pass_on", "forced", "not_opening", "quiet_lane", "one_lane", "open_reason", "lane_shut", "shut_ask", "turn_empty", "turn_full", "turn_second", "turn_confirm", "turn_lights", "service_due", "on_battery", "battery_low", "guard_view", "car_found", "car_not_found", "decide", "sign_sheet", "sign_plates", "sign_stickers", "sign_write", "sign_empty", "set_hours", "set_prices", "set_special", "set_lane", "set_hold", "set_people", "set_person", "set_groups", "set_file", "set_look", "set_told", "rep_passages", "rep_found", "rep_none", "rep_money", "rep_full", "rep_week", "rep_weeks", "rep_report", "rep_ready", "rep_tell", "rep_told", "set_spaces", "set_firms", "set_sold", "set_permit", "emergency_ask", "emergency", "locked_emergency"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...ROOM_TABS, "calm", "going", "done_note", "pass_on", "forced", "not_opening", "quiet_lane", "one_lane", "open_reason", "lane_shut", "shut_ask", "turn_empty", "turn_full", "turn_second", "turn_confirm", "turn_lights", "service_due", "on_battery", "battery_low", "guard_view", "car_found", "car_not_found", "decide", "sign_sheet", "sign_plates", "sign_stickers", "sign_write", "sign_empty", "set_hours", "set_prices", "set_special", "set_lane", "set_hold", "set_people", "set_person", "set_groups", "set_file", "set_look", "set_told", "rep_passages", "rep_found", "rep_none", "rep_money", "rep_full", "rep_week", "rep_weeks", "rep_report", "rep_ready", "rep_tell", "rep_told", "road_read", "road_no_plate", "road_trips", "road_bills", "road_cancel", "road_firms", "toll_site", "toll_busy", "toll_heavy", "way_site", "zone_site", "zone_time", "free_site", "shops", "shop_add", "shop_pack", "add_site", "set_spaces", "set_firms", "set_sold", "set_permit", "emergency_ask", "emergency", "locked_emergency"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     if (k === "locked_emergency") { GATE.lockNow(); clear(); act("urgent:ask"); return; }
     if (k === "guard_view") { GATE.lockNow(); GATE.goAfterPin(() => { seed(); act(`lane:${OUT}`); draw(); }); draw(); return; }   // sign in as Paul to see what a guard sees
     GATE.goAfterPin(() => { seed(); S.view = "now"; S.lane = ""; const help = A.alerts[0]!.id;
       if ((ROOM_TABS as readonly string[]).includes(k)) act(`view:${k}`);
+      if (k.startsWith("road_")) { act("view:roads"); if (k === "road_no_plate") act("gr:look:u1"); if (k === "road_trips") act("gr:part:trips"); if (k === "road_bills" || k === "road_cancel") { act("gr:part:bills"); act("gr:make"); } if (k === "road_cancel") { const x = ROAD.bills.at(-1)!.id; act(`gr:ask:${x}`); act(`gr:cancel:${x}`); } if (k === "road_firms") { ROAD.billTrips(); act("gr:part:firms"); } }
+      if (k === "shops" || k.startsWith("shop_")) { act("view:setup"); act("gs:part:shops"); if (k === "shop_add") { act("gz:ask:shop"); act("gz:shop"); } if (k === "shop_pack") act("gz:ask:pack"); }
+      if (["toll_site", "toll_busy", "toll_heavy", "way_site", "zone_site", "zone_time", "free_site", "add_site"].includes(k)) {
+        act("view:setup"); act("gs:part:site"); act("gt:ask:site"); const kind = k.startsWith("toll") ? "toll" : k === "way_site" ? "road" : k.startsWith("zone") ? "zone" : k === "free_site" ? "private" : ""; if (kind) act(`gt:kind:${kind}`);
+        if (kind) { GT.input("gt_sname", "Hill Road"); GT.input("gt_sprice", "3"); if (kind === "zone") for (const d of [0, 1, 2, 3, 4]) act(`gt:day:${d}`); act("gt:site"); act("gs:part:prices"); } if (k === "toll_busy") { act("gt:ask:busy"); act("gt:day:0"); GT.input("gt_pct", "150"); act("gt:busy"); act("gt:ask:busy"); } if (k === "toll_heavy") { act("gt:ask:heavy"); GT.input("gt_kg", "12000"); GT.input("gt_add", "5"); act("gt:heavy"); GT.input("gt_clean", "50"); act("gt:x"); } if (k === "zone_time") act("gt:ask:zone"); }
       if (k.startsWith("rep_")) { act("view:reports"); const since = (): void => { REP.weekly[SITE] = { since: now() - 15 * 24 * H, to: ["m1", "o1"], by: "o1" }; REP.tick(); };
         if (k === "rep_passages") act("gx:span:7"); if (k === "rep_found") { GX.input("gx_text", "LK 204 A"); act("gx:find"); } if (k === "rep_none") { GX.input("gx_text", "Nobody"); act("gx:find"); } if (k === "rep_money") { act("gx:part:money"); act("gx:span:7"); } if (k === "rep_full") { act("gx:part:full"); act("gx:span:7"); }
         if (k === "rep_week") { act("gx:part:week"); act("gx:weekly:on"); } if (k === "rep_weeks") { since(); act("gx:part:week"); } if (k === "rep_report") { since(); act(`gx:week:${REP.weeks.at(-1)!.id}`); } if (k === "rep_ready") { since(); act("view:now"); } if (k === "rep_tell") { act("gx:part:tell"); act("gx:tell"); } if (k === "rep_told") { TELL.tell(SITE, t("ga_x_tell_eg"), 3, "o1"); act("gx:part:tell"); } }
@@ -339,9 +367,9 @@ function main(): void {
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; const f = el.dataset["field"] ?? "", v = plain(el.value).slice(0, 300);
-    if (f.startsWith("sn:")) { SIGNS.input(f, v); return; } if (f.startsWith("gs_")) { GS.input(f, v); return; } if (GX.input(f, v) || f.startsWith("gx_")) return;
+    if (f.startsWith("sn:")) { SIGNS.input(f, v); return; } if (f.startsWith("gs_")) { GS.input(f, v); return; } if (GX.input(f, v) || f.startsWith("gx_")) return; if (f.startsWith("gt_")) { GT.input(f, v); return; } if (GZ.input(f, v)) return; if (f.startsWith("gr_")) { GR.input(f, v); return; }
     if (f === "al_text" && OPEN) OPEN.text = v; else if (f === "reason" || f === "note" || f === "ticket") F[f] = v; });
-  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, p = el.dataset?.["pick"] ?? "", f0 = (e.target as HTMLInputElement).files?.[0]; if (f0 && el.dataset["file"] === "people" && boss()) GS.file(f0); if ((p.startsWith("sn:") && SIGNS.input(p, el.value)) || (p.startsWith("gs_") && GS.input(p, el.value)) || GX.input(p, el.value)) draw(); });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, p = el.dataset?.["pick"] ?? "", f0 = (e.target as HTMLInputElement).files?.[0]; if (f0 && el.dataset["file"] === "people" && boss()) GS.file(f0); if ((p.startsWith("sn:") && SIGNS.input(p, el.value)) || (p.startsWith("gs_") && GS.input(p, el.value)) || GX.input(p, el.value) || GT.input(p, el.value)) draw(); if (p === "site" && P.site(el.value) && !GATE.limited) { SITE = el.value; clear(); GT.reset(); draw(); } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); P.online = S.online; if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const l = lanes(); if (GATE.tick() || (l && GATE.open && !(document.activeElement instanceof HTMLInputElement && $("#screen").contains(document.activeElement)))) draw(); }, 400);

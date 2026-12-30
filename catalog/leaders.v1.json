@@ -4619,6 +4619,20 @@
      "where": "ts/src/gatereportlive.ts, ts/src/gatereport.ts"
     },
     {
+     "id": "roads_screen",
+     "leader": "A road company reads unsure plates, sees trips and bills, settles with other road companies, and sets prices by kind of vehicle, distance, time, weight and emissions, zones included",
+     "lynkomni": "All of it in the control room; a price shows what a car, a truck, a busy hour and a clean car would pay before it starts, a picture nobody can read is never charged, each trip gets one bill, a late picture never changes it, and one more site is added in the same place",
+     "built": true,
+     "where": "ts/src/gateroads.ts, ts/src/gatetoll.ts"
+    },
+    {
+     "id": "shops_and_parts",
+     "leader": "Shops pay for their customers' parking, and a road bill can be paid in parts",
+     "lynkomni": "A shop buys hours ahead on its own phone and gives them by ticket or plate, once for each car; hours a car did not use come back by themselves; the car park sees only counts. Road bills are paid at once or in up to four parts at no extra cost, each on the provider's answer, and a missed part makes the rest an ordinary bill again without a fee",
+     "built": true,
+     "where": "ts/src/gateshoplive.ts, ts/src/gateflowlive.ts, ts/src/gateshop.ts"
+    },
+    {
      "id": "owner_setup",
      "leader": "An owner sets prices, opening hours, lanes, people, companies in the building, permits and what the desk sells",
      "lynkomni": "All of it on one screen; a new price shows what people would pay before it starts, a car inside keeps the price it saw, the last way out can never be removed, and only a code and the last two signs of a plate are kept",

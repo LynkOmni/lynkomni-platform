@@ -20,6 +20,8 @@ export class LiveGateDesk {
   sales: GkSale[] = [];
   shares: Record<string, GkPart[]> = {};
   months: GkMonth[] = [];
+  /** What else was sold for a site in a time, such as a shop's parking hours (ts/src/gateshoplive.ts). */
+  also: (site: string, from: number, until: number) => number = () => 0;
   private n = 0;
   constructor(public g: LiveGate, public h: LiveGatePlace) {}
   private id(p: string): string { return `${p}${++this.n}`; }
@@ -93,7 +95,7 @@ export class LiveGateDesk {
     if (!this.may(by, "money")) return gkNo("not_allowed"); const parts = this.shares[site]; if (!parts) return gkNo("shares"); if (![from, until].every(gkOk) || until <= from) return gkNo("times"); if (until > this.g.now()) return gkNo("not_over");
     const mine = this.months.filter((m) => m.site === site); if (mine.some((m) => m.from < until && from < m.until)) return gkNo("already"); if (mine.some((m) => m.from > from) || mine.some((m) => !m.approved)) return gkNo("order");
     const inside = (t: number): boolean => t >= from && t < until, S = this.sales.filter((s) => s.site === site), gates = this.g.income(site, from, until, by).taken!;
-    const sales = S.filter((s) => !["waiting", "failed"].includes(s.state) && inside(this.g.paidAt(s.pay) ?? s.t)).reduce((n, s) => n + s.amount, 0);
+    const sales = S.filter((s) => !["waiting", "failed"].includes(s.state) && inside(this.g.paidAt(s.pay) ?? s.t)).reduce((n, s) => n + s.amount, 0) + this.also(site, from, until);
     const back = S.filter((s) => s.back && inside(s.back.t)).reduce((n, s) => n + s.amount, 0) + this.g.settledBack(site, from, until), carried = mine.at(-1)?.carry ?? 0, total = gates + sales - back + carried, share = this.g.share(Math.max(0, total), parts);
     const id = this.id("gkm"); this.months.push({ id, site, from, until, gates, sales, back, carried, total, parts: parts.map((p, i) => ({ ...p, amount: share[i]!.amount })), carry: Math.min(0, total), by, approved: null }); return { ok: true, id };
   }

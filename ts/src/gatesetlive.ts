@@ -3,7 +3,7 @@
  *  keeping a lane open, the people and companies with their vehicles, groups with the same rights, many at once from a file, vehicles to
  *  look out for, and who is told. It stands on LiveGate, whose answers at the lanes follow at once. */
 import { GATE_RULES } from "./gate.generated.js";
-import { gtInHours, gtLocal, gtParkingPrice, gtParkingProblem, type GtHours, type GtParking } from "./gate.js";
+import { gtInHours, gtLocal, gtParkingPrice, gtParkingProblem, gtTollPrice, type GtHours, type GtParking, type GtPassage, type GtToll } from "./gate.js";
 import { gtMark, LiveGate, type GtAccount, type GtAccountKind, type GtRes, type GtSite } from "./gatelive.js";
 
 const SU = GATE_RULES.setting_up, sNo = (why: string): GtRes => ({ ok: false, why }), sWhole = (n: unknown, most = Number.MAX_SAFE_INTEGER): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0 && n <= most;
@@ -51,6 +51,26 @@ export class LiveGateSetup {
     const id = `su${++this.n}`; s.special = [...(s.special ?? []), { id, name: x.name.trim().slice(0, 40), days: [...new Set(x.days)].sort(), from: x.from, until: x.until, parking: x.parking }]; this.note("site_set", by, site); return { ok: true, id };
   }
   unspecial(site: string, id: string, by: string): GtRes { const s = this.g.site(site); if (!s || !this.may(by)) return sNo("not_allowed"); s.special = (s.special ?? []).filter((x) => x.id !== id); return this.note("site_set", by, site); }
+
+  // ---- tolls, distance and zones
+  /** Every price is whole and not below nothing, weights rise, and a percent stays inside the register's limit. */
+  private tollBad(p: GtToll): string | null {
+    const all = [...Object.values(p.classes), ...Object.values(p.per_km ?? {}), ...(p.weight ?? []).map((w) => w.price), ...(p.max == null ? [] : [p.max])], most = GATE_RULES.toll.max_factor_bp, bps = [...(p.times ?? []).map((x) => x.bp), ...(p.space ?? []).map((x) => x.bp), ...Object.values(p.emission ?? {}), ...(p.trailer_bp === undefined ? [] : [p.trailer_bp])];
+    if (!Object.keys(p.classes).length || !all.every((n) => sWhole(n, 1_000_000_000)) || Object.keys({ ...p.classes, ...p.per_km }).some((c) => !(GATE_RULES.classes as readonly string[]).includes(c))) return "price_not_right"; if (!bps.every((b) => sWhole(b, most))) return "price_factor"; if (p.times?.length && !suHours(p.times)) return "times";
+    const w = p.weight ?? []; return w.some((x, i) => (x.up_to_g === null) !== (i === w.length - 1) || (i > 0 && x.up_to_g !== null && x.up_to_g <= w[i - 1]!.up_to_g!)) ? "price_steps" : null;
+  }
+  private tollPlan(p: GtToll): boolean { return (!p.weight?.length || this.g.has("weight")) && (!(p.times?.length || p.space?.length) || this.g.has("dynamic")) && (!p.emission || this.g.has("emission")); }
+  tryToll(p: GtToll, x: GtPassage): number | null { return this.tollBad(p) || !Object.hasOwn(p.classes, x.cls) ? null : gtTollPrice({ ...p, offset_s: this.g.offset }, x).price; }
+  /** A new toll from now (`from` null) or from a time to come; a passage pays the price of its own moment. */
+  toll(site: string, p: GtToll, from: number | null, by: string): GtRes {
+    const s = this.g.site(site); if (!s?.toll) return sNo("no_site"); if (!this.may(by)) return sNo("not_allowed"); const b = this.tollBad(p); if (b) return sNo(b); if (!this.tollPlan(p)) return sNo("higher_plan"); const t = this.g.now(), at = from ?? t; if (at < t) return sNo("times");
+    const l = (s.tolls ?? []).filter((x) => x.from !== at); if (l.filter((x) => x.from > t).length >= SU.prices_ahead) return sNo("too_many"); s.tolls = [...l, { from: at, toll: p }].sort((x, y) => x.from - y.from); return this.note("site_set", by, site);
+  }
+  untoll(site: string, from: number, by: string): GtRes { const s = this.g.site(site); if (!s || !this.may(by)) return sNo("not_allowed"); if (from <= this.g.now() || !s.tolls?.some((x) => x.from === from)) return sNo("already"); s.tolls = s.tolls.filter((x) => x.from !== from); return this.note("site_set", by, site); }
+  /** When a zone costs money; without hours it would charge nobody, so one stays. */
+  zone(site: string, hours: GtHours[], by: string): GtRes { const s = this.g.site(site); if (s?.kind !== "zone") return sNo("no_site"); if (!this.may(by)) return sNo("not_allowed"); if (!hours.length) return sNo("last_one"); if (!suHours(hours)) return sNo("times"); s.zone = hours; return this.note("site_set", by, site); }
+  /** One more site; it opens nothing before it has lanes. */
+  addSite(x: Omit<GtSite, "id">, by: string): GtRes { const b = x.toll ? this.tollBad(x.toll) : null; if (b) return sNo(b); if (x.spaces !== undefined && !sWhole(x.spaces, 100_000)) return sNo("not_whole"); if (x.zone && !suHours(x.zone)) return sNo("times"); const r = this.g.addSite({ ...x, name: x.name.trim().slice(0, 60) }, by); if (r.ok) this.note("site_set", by, r.id!); return r; }
 
   // ---- lanes
   lane(id: string, x: { name?: string; types?: string[] }, by: string): GtRes {

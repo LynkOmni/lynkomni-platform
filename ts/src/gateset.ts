@@ -15,9 +15,9 @@ import { printPage } from "./outputs.js";
 import { splitCsv } from "./statements.js";
 import { handleFieldHtml } from "./usernames.js";
 
-export const GS_PARTS = ["site", "prices", "lanes", "bays", "people", "firms", "groups", "file", "sold", "look", "told"] as const;
+export const GS_PARTS = ["site", "prices", "lanes", "bays", "people", "firms", "groups", "file", "sold", "shops", "look", "told"] as const;
 export type GsPart = (typeof GS_PARTS)[number];
-const GS_WORD: Record<GsPart, string> = { site: "ga_st_site", prices: "ga_st_prices", lanes: "ga_lanes", bays: "ga_r_spaces", people: "ga_st_people", firms: "ga_st_firms", sold: "ga_st_sold", groups: "ga_st_groups", file: "ga_st_file", look: "ga_st_look", told: "ga_st_told" };
+const GS_WORD: Record<GsPart, string> = { site: "ga_st_site", prices: "ga_st_prices", lanes: "ga_lanes", bays: "ga_r_spaces", people: "ga_st_people", firms: "ga_st_firms", sold: "ga_st_sold", shops: "ga_z_t", groups: "ga_st_groups", file: "ga_st_file", look: "ga_st_look", told: "ga_st_told" };
 const GS_WAY: Record<string, string> = { plate: "ga_plate", tag: "ga_st_w_tag", qr: "ga_st_w_qr", contactless: "ga_st_w_card", manual: "ga_st_w_person" };
 const GS_BAD: Record<"name" | "plate" | "group" | "twice", string> = { name: "ga_st_need_name", plate: "ga_st_p_plate", group: "ga_st_p_group", twice: "ga_st_p_twice" };
 const GS_KIND: Record<GsKind, string> = { any: "ga_st_k_any", wide: "ga_st_k_wide", family: "ga_st_k_family", charging: "ga_r_bays", motorbike: "ga_st_k_moto", bicycle: "ga_st_k_bike" };
@@ -25,7 +25,7 @@ const GS_FIX = 'data-order="fixed" data-why="most_used"', GS_TIME = 'data-order=
 const gsSpaced = (c: string): string => `${c.slice(0, 5)} ${c.slice(5)}`;
 export interface GsHost {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; num: (n: number) => string; money: (n: number) => string; /** How many of the smallest coins one unit of the site's money has. */ unit: () => number; when: (s: number) => string; hours: (minute: number) => string; day: (weekday: number) => string; long: (minutes: number) => string; now: () => number; me: () => string; name: (id: string) => string; lane: (id: string) => string; staff: () => readonly { id: string; name: string }[]; redraw: () => void;
-  /** A random whole number below this one, from the device's own secure source. */ random: (below: number) => number; owner: () => boolean; siteName: () => string; dir: () => { lang: string; dir: "ltr" | "rtl" }; G: () => LiveGate; S: () => LiveGateSetup; /** Permits and companies, the desk, and the spaces. */ H: () => LiveGatePlace; K: () => LiveGateDesk; B: () => LiveGateSpots; site: () => string;
+  /** A random whole number below this one, from the device's own secure source. */ random: (below: number) => number; owner: () => boolean; siteName: () => string; dir: () => { lang: string; dir: "ltr" | "rtl" }; G: () => LiveGate; S: () => LiveGateSetup; /** Tolls, distance, zones and one more site (ts/src/gatetoll.ts). */ T: () => { price: () => string; sites: () => string; /** Shops that give free parking (ts/src/gateshop.ts). */ shops: () => string }; /** Permits and companies, the desk, and the spaces. */ H: () => LiveGatePlace; K: () => LiveGateDesk; B: () => LiveGateSpots; site: () => string;
 }
 export function gateSettings(h: GsHost) {
   const { t, esc, num, money } = h; let part: GsPart = "site", codes: string[] = [], open = "", ask = "", reading = "", done = "", days = new Set<number>(), lanes = new Set<string>(), bad: { at: string; word: string; how: string } | null = null;
@@ -51,7 +51,8 @@ export function gateSettings(h: GsHost) {
   function siteHtml(): string {
     const s = h.G().site(h.site())!; return card("gs_s", s.name, `${error("site", "gs_name")}${field("name", "ga_st_name", "City Car Park", s.name)}<div class="two">${field("spaces", "ga_st_spaces", "120", s.spaces === undefined ? "" : String(s.spaces), "numeric")}${field("exit", "ga_st_exit", "15", String(Math.round((s.exit_s ?? 0) / 60)), "numeric")}</div>${field("say", "ga_st_say", t("ga_st_say_eg"), s.say ?? "")}<div class="acts">${btn("save_site", "save", true)}</div>`)
       + card("gs_h", t("ga_st_hours"), `${s.hours?.length ? s.hours.map((x, i) => `<div class="row"><div><strong>${esc(hoursWord(x))}</strong></div>${one(`hour_out:${i}`, "ga_st_remove", hoursWord(x))}</div>`).join("") : `<p>${esc(t("ga_st_always"))}</p>`}${ask === "hours" ? `${error("hours", "gs_from")}${dayPick()}${hourPick()}<div class="acts">${btn("hour_add", "save", true)}${btn("ask:", "cancel")}</div>` : `<div class="acts">${add("ask:hours", "ga_st_hours")}</div>`}<p class="sub">${esc(t("ga_st_hours_how"))}</p>`)
-      + card("gs_p", t("ga_st_pass"), `${error("pass", "gs_visitor")}${field("visitor", "ga_st_pass_days", "7", String(h.G().longest(s.id, "visitor")), "numeric")}${field("weekly", "ga_st_pass_weekly", "84", String(h.G().longest(s.id, "weekly")), "numeric")}${field("family", "ga_st_pass_family", "30", String(h.G().longest(s.id, "family")), "numeric")}${field("own", "ga_st_own_cars", "2", String(s.own_cars ?? GATE_RULES.home.own_cars), "numeric")}<p class="sub">${esc(t("ga_st_zero"))}</p><div class="acts">${btn("save_pass", "save", true)}</div>`);
+      + card("gs_p", t("ga_st_pass"), `${error("pass", "gs_visitor")}${field("visitor", "ga_st_pass_days", "7", String(h.G().longest(s.id, "visitor")), "numeric")}${field("weekly", "ga_st_pass_weekly", "84", String(h.G().longest(s.id, "weekly")), "numeric")}${field("family", "ga_st_pass_family", "30", String(h.G().longest(s.id, "family")), "numeric")}${field("own", "ga_st_own_cars", "2", String(s.own_cars ?? GATE_RULES.home.own_cars), "numeric")}<p class="sub">${esc(t("ga_st_zero"))}</p><div class="acts">${btn("save_pass", "save", true)}</div>`)
+      + h.T().sites();
   }
   // ---- prices
   /** The price typed on the screen, or null while a box is empty or wrong. */
@@ -61,6 +62,7 @@ export function gateSettings(h: GsHost) {
   }
   const TRY = [30, 60, 120, 300, 720, 1_440] as const, priceLine = (p: GtParking): string => TRY.slice(1, 4).map((m) => `${h.long(m)}: ${money(h.S().tryPrice(p, m) ?? 0)}`).join(" · ");
   function pricesHtml(): string {
+    if (h.G().site(h.site())!.kind !== "parking") return h.T().price();
     const G = h.G(), s = G.site(h.site())!, now = h.now(), p = G.parkingAt(s.id, now), x = typed(), next = (s.prices ?? []).filter((q) => q.from > now);
     return card("gs_n", t("ga_st_price_now"), `<p>${esc(priceLine(p))}</p><p class="sub">${facts(t("ga_st_free_n", { x: h.long(Math.round(p.free_s / 60)) }), t("ga_st_most_n", { x: money(p.day_max) }))}</p>${next.map((q) => `<div class="row"><div><strong>${esc(t("ga_st_from_day", { time: h.when(q.from) }))}</strong><span class="sub">${esc(priceLine(q.parking))}</span></div>${one(`unprice:${q.from}`, "ga_st_remove", h.when(q.from))}</div>`).join("")}`)
       + card("gs_c", t("ga_st_price_new"), `${error("price", "gs_free")}<div class="two">${field("free", "ga_st_free", "15", String(Math.round(p.free_s / 60)), "numeric")}${field("first", "ga_st_first", plain(200), plain(p.steps[0]!.price), "decimal")}${field("next", "ga_st_next", plain(100), plain(p.block), "decimal")}${field("most", "ga_st_most", plain(1_500), plain(p.day_max), "decimal")}</div>
@@ -125,8 +127,8 @@ export function gateSettings(h: GsHost) {
       ${ask === "area" ? `${field("aname", "ga_st_name", t("ga_st_area_eg"), "")}${boxes()}<div class="acts">${btn("area", "save", true)}${btn("ask:", "cancel")}</div>` : `<div class="acts">${add("ask:area", "ga_d_permits")}</div>`}`);
   }
   function html(): string {
-    const PART: Record<GsPart, () => string> = { site: siteHtml, prices: pricesHtml, lanes: lanesHtml, bays: baysHtml, firms: firmsHtml, sold: soldHtml, people: peopleHtml, groups: groupsHtml, file: fileHtml, look: lookHtml, told: toldHtml };
-    return `<h2>${esc(t("ga_st_t"))}</h2><div class="acts" role="group" aria-label="${esc(t("ga_st_t"))}" ${GS_FIX}>${GS_PARTS.map((p) => press(`part:${p}`, t(GS_WORD[p]), part === p)).join("")}</div>${done ? noticeHtml(t, { level: "success", text: done }) : ""}${PART[part]()}`;
+    const PART: Record<GsPart, () => string> = { site: siteHtml, prices: pricesHtml, lanes: lanesHtml, bays: baysHtml, firms: firmsHtml, sold: soldHtml, shops: h.T().shops, people: peopleHtml, groups: groupsHtml, file: fileHtml, look: lookHtml, told: toldHtml };
+    return `<h2>${esc(t("ga_st_t"))}</h2><div class="acts" role="group" aria-label="${esc(t("ga_st_t"))}" ${GS_FIX}>${GS_PARTS.filter((p) => p !== "shops" || h.G().site(h.site())?.kind === "parking").map((p) => press(`part:${p}`, t(GS_WORD[p]), part === p)).join("")}</div>${done ? noticeHtml(t, { level: "success", text: done }) : ""}${PART[part]()}`;
   }
 
   function act(k: string, v: string, x: string): void {
