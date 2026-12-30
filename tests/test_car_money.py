@@ -23,6 +23,12 @@ class Beside(Base):
         r = self.go("order_gift", code="giftone"); self.assertEqual((r["paid"], r["left"], self.one()["state"]), (90000, 10000, "confirmed")); self.assertEqual(self.ok("cu1", "gift_worth", code=r["gift"], currency="RWF")["amount"], 10000); self.assertEqual(self.do("cu1", "gift_worth", code="giftone", currency="RWF")["why"], "no_gift"); self.assertEqual({k: v for k, v in self.books().items() if k in ("2200", "2500")}["2500"], -90000)
         self.go("cancel", back=90000); q = self.go("gift_return")["gifts"][0]; self.assertEqual(q["amount"], 90000); self.assertEqual(self.ok("cu1", "gift_worth", code=q["code"], currency="RWF")["amount"], 90000); self.assertNotIn("2500", self.books()); self.assertEqual(self.do("cu1", "gift_return", order=self.o)["why"], "nothing_owed"); self.assertEqual(self.s.owed(self.m), [])
 
+    def test_paid_later_is_due_before_free_cancelling_ends(self):
+        shop = {"there": False, "quick": False, "low_deposit": 0, "protect": {"glass": None, "full": None}, "extras": [], "codes": {}, "models": {}, "where": {}}; self.act("max", "set_rules", [{**RULES, "cancel_free_h": 24}, {"car": 21}]); self.act("max", "set_shop", [shop]); o = self.hold("cu2", start=9 * D)["order"]; bk = lambda **a: self.do("cu2", "book", order=o, **a); self.assertEqual(bk(later=True)["why"], "pay_first", "the business does not offer it")
+        self.act("max", "set_shop", [{**shop, "later": True}]); self.assertEqual(bk()["why"], "pay_first", "nor at the desk"); self.assertTrue(bk(later=True)["ok"]); x = lambda: next(iter(self.mine("cu2")), None); self.assertEqual((x()["state"], x()["pay_by"] - self.t), ("confirmed", 6 * D), "nine days less one free and two before it")
+        f = x()["ask"]["from"]; near = {"from": self.t + 2 * D, "to": self.t + 5 * D}; self.assertEqual(self.do("cu2", "change", order=o, ask=near)["why"], "pay_first", "too near to pay later"); self.t += 5 * D + 60; self.s.tick(self.t); self.assertEqual([k for k, w in self.sent if w == "cu2" and k == "booking_pay_by"], ["booking_pay_by"]);
+        p = self.ok("cu2", "pay", order=o); self.pays(p["pay"]); self.assertNotIn("pay_by", x()); self.t += 2 * D; self.s.tick(self.t); self.assertEqual(x()["state"], "confirmed"); b = self.hold("cu3", start=12 * D)["order"]; self.ok("cu3", "book", order=b, later=True); self.t += 3 * D; self.s.tick(self.t); self.assertEqual([y["owed_back"] for y in self.mine("cu3")], [], "nothing was paid and nothing is owed"); self.assertEqual(f, x()["ask"]["from"])
+
 
 del Base
 if __name__ == "__main__": unittest.main()

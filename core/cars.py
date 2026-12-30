@@ -62,7 +62,7 @@ class Cars:
         """What the full page of a rental business needs beside its prices: covers and extras with their price, the deposit left with the full cover, paying at the desk, codes, and what each class is."""
         if not s.may(by, "set_up"): return no("not_allowed")
         own = lambda k: isinstance(k, str) and 0 < len(k) <= 40
-        if not whole(x["low_deposit"]) or x["there"] not in (True, False) or x["quick"] not in (True, False) or set(x["protect"]) != {"glass", "full"} or any(n is not None and not whole(n) for n in x["protect"].values()): return no("not_whole")
+        if not whole(x["low_deposit"]) or x.get("later", False) not in (True, False) or x["there"] not in (True, False) or x["quick"] not in (True, False) or set(x["protect"]) != {"glass", "full"} or any(n is not None and not whole(n) for n in x["protect"].values()): return no("not_whole")
         if len(x["extras"]) > 30 or len({e["kind"] for e in x["extras"]}) != len(x["extras"]) or any(not own(e["kind"]) or not str(e.get("name", "")).strip() or len(e["name"]) > 80 or e["per"] not in ("day", "stay") or not whole(e["price"]) or not whole(e["cap"]) or e["cap"] < e["price"] or not whole(e["most"], 1) or e["most"] > 9 for e in x["extras"]): return no("extras")
         if len(x["codes"]) > 50 or any(not (k.isascii() and k.isalnum() and k == k.upper() and 4 <= len(k) <= 20) or not whole(n, 1) or n > 9000 for k, n in x["codes"].items()): return no("codes")
         for k, m in x["models"].items():
@@ -259,6 +259,9 @@ class Cars:
         s.sweep(); r = s.rental(i)
         if not r or r["state"] != "held": return no("state")
         r["state"] = "confirmed"; s._t("rentals", i); return {"ok": True, "id": i}
+    def pay_by(s, r, start=None):
+        """When the money of a rental that is paid later is due; None: this business does not offer it, or free cancelling ends too soon."""
+        t = (start or r["ask"]["from"]) - r["quote"]["rules"]["cancel_free_h"] * H - SHOP["later_before_s"]; return t if s.s["shop"].get("later") and t > s.now() else None
     def change(s, i, x, look=False):
         """Other days, another class, another place to give it back, or something more with it, for the same rental. All of it fits, or nothing changes; `look` only tells the price."""
         r = s.rental(i)

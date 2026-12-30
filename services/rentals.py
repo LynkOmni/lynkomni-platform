@@ -116,7 +116,7 @@ class Rentals(LiveDesk):
     def _card(s, e, r):
         c = e.car(r["car"]) if r["car"] else None; me = lambda w: w.partition("#")[2]; bare = lambda x: x and {k: x[k] for k in ("km", "fuel", "at")}
         return {**{k: r[k] for k in ("quote", "state", "until", "made", "due", "accident", "home", "owed_back", "keep")}, "id": r["told"]["id"], "ask": {**r["ask"], **s._spot(r), "drivers": [{"n": me(d["who"]), "age": d["age"], "licence": d["licence"], "checked": d["checked"]} for d in r["ask"]["drivers"]]}, "car": c and {"id": c["id"], "name": c["name"], "plate": c["plate"]}, "out": bare(r["out"]), "in": bare(r["in"]),
-                "used": [{**u, "proof": u["proof"] if u["what"] not in ("damage", "cleaning") else ""} for u in r["used"]], "deposits": [{k: d[k] for k in ("amount", "state", "free_on")} for d in r["deposits"]], **s.p.bookings.money.card(s.PREFIX, s.pub.get(r["told"]["id"])["m"], r["told"]["id"]), "paid": [{"amount": p["amount"], "ref": f"gift:{n}" if p["ref"].startswith("gift:") else str(n)} for n, p in enumerate(r["paid"])], "back": [{"amount": p["amount"], "ref": f"gift:{n}" if p["ref"].startswith("gift:") else str(n)} for n, p in enumerate(r["back"])], "why": "no_show" if r["why"] == "no_show" else "", "told": e.s["told"].get(r["id"]), "review": s._said(r), "ready": r.get("ready"), "parts": s.p.bookings._parts(e.people.m, r["told"]["id"]) if r["state"] == "held" else [], "card": {"ready": s.p.deposits.ready(e.people.m), "now": s.p.deposits.shown(e.people.m, r["told"]["id"])}}
+                "used": [{**u, "proof": u["proof"] if u["what"] not in ("damage", "cleaning") else ""} for u in r["used"]], "deposits": [{k: d[k] for k in ("amount", "state", "free_on")} for d in r["deposits"]], **s.p.bookings.money.card(s.PREFIX, s.pub.get(r["told"]["id"])["m"], r["told"]["id"]), "paid": [{"amount": p["amount"], "ref": f"gift:{n}" if p["ref"].startswith("gift:") else str(n)} for n, p in enumerate(r["paid"])], "back": [{"amount": p["amount"], "ref": f"gift:{n}" if p["ref"].startswith("gift:") else str(n)} for n, p in enumerate(r["back"])], "why": "no_show" if r["why"] == "no_show" else "", "told": e.s["told"].get(r["id"]), **({"pay_by": s._due_on(r)} if r.get("later") and not r["paid"] else {}), "review": s._said(r), "ready": r.get("ready"), "parts": s.p.bookings._parts(e.people.m, r["told"]["id"]) if r["state"] == "held" else [], "card": {"ready": s.p.deposits.ready(e.people.m), "now": s.p.deposits.shown(e.people.m, r["told"]["id"])}}
 
     # ---- stars once the vehicle is back: only who had it, once; the words are for the business alone
     @staticmethod
@@ -200,7 +200,20 @@ class Rentals(LiveDesk):
         r["until"] = max(r["until"], min(s.t + SHARE_S, r["ask"]["from"])); e._t("rentals", r["id"]); return s.ask_money(m, who, r["told"]["id"], r["quote"]["total"], r["until"], n)
     def _book(s, e, m, who, a):
         """Paid at the desk: only where the business takes that."""
-        r = s._own(e, m, who, a); return no("pay_first") if not e.s["shop"].get("there") else e.promise(r["id"])
+        r = s._own(e, m, who, a)
+        if a.get("later") is not True: return no("pay_first") if not e.s["shop"].get("there") else e.promise(r["id"])
+        if not e.pay_by(r): return no("pay_first")                              # nothing today: due on its day, or it ends and costs nothing
+        x = e.promise(r["id"]); r["later"] = bool(x["ok"]) or r.get("later", False); return x
+    @staticmethod
+    def _due_on(r): return r["ask"]["from"] - r["quote"]["rules"]["cancel_free_h"] * 3600 - SHOP["later_before_s"]
+    def clock(s, m, e):
+        """Paid later: the person is told the day before; not paid by its time, the rental ends and costs nothing."""
+        for i, r in list(e.s["rentals"].items()):
+            if not r.get("later") or r["state"] != "confirmed" or r["paid"]: continue
+            left = s._due_on(r) - s.t; k = r["told"]["id"]
+            if left <= 0: r["off_by"] = "customer"; e.cancel(i, r["customer"]); s.p.notifier.notify("booking_pay_by", r["customer"], f"late:{k}", s.t, business=m, record=k)
+            elif left <= DAY: s.p.notifier.notify("booking_pay_by", r["customer"], f"soon:{k}:{r['ask']['from']}", s.t, business=m, record=k)
+        return super().clock(m, e)
     def _change(s, e, m, who, a):
         """Another day, class or place, more with it or a better cover: the price first (`now` is the one that was seen). A dearer one counts once the partner confirmed the money."""
         r, x = s._own(e, m, who, a), a["ask"]; ask = {**{k: str(x[k]) for k in ("out", "back") if k in x}, **{k: x[k] for k in ("cls", "from", "to") if k in x}, **s._with({**r["ask"], **{k: x[k] for k in ("adds", "protect") if k in x}})}
@@ -214,6 +227,7 @@ class Rentals(LiveDesk):
         if s.t > r["ask"]["from"] - r["quote"]["rules"]["cancel_free_h"] * 3600 and set(x) - {"adds", "protect"}: return no("too_late")      # as long as cancelling is free
         t = e.change(r["id"], ask, True); tell = {k: t.get(k) for k in ("was", "now", "ask")}
         if not t["ok"]: return t
+        if r.get("later") and not r["paid"] and start < r["ask"]["from"] and not e.pay_by(r, start): return no("pay_first")
         if a.get("now") is None: return {"ok": True, **tell}
         if a["now"] != t["now"]: return no("changed", **tell)
         if not t["ask"]: return {"ok": True, **tell, "done": True} if e.change(r["id"], ask)["ok"] else no("full")
