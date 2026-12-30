@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { blogFactsFrom, sampleBlog, type BlogPage, type Desk } from "../src/blogview.js";
+import { blogFactsFrom, sampleBlog, type BlogPage } from "../src/blogview.js";
+import type { Desk } from "../src/blogdesk.js";
 import { ldLine, letterAct, letterIssuesHtml, letterTyped, type LetterDesk } from "../src/letterdesk.js";
 import { LiveLetter } from "../src/letterlive.js";
 import { newsAct, newsHtml, newsPage, newsPick } from "../src/letterpage.js";

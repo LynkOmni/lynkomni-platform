@@ -105,6 +105,8 @@ export function noticeCardHtml(t: Tf, c: OutLink, icon?: (id: string) => string)
 /** Wire every outside link inside root once: a click, a middle click or Enter shows the notice; Continue opens the new tab with
  *  no opener and no referrer; Stay, Escape or a click outside the card closes it and puts the focus back on the link. On a
  *  protected screen (payment, PIN, cash count, void, refund, signature, fiscal) nothing opens and no notice shows. */
+/** Two links that leave no page: saving a picture the page itself drew, and a letter to LynkOmni that opens in the person's own email. */
+export const staysHere = (href: string, saves: boolean): boolean => (saves && /^data:image\/(?:svg\+xml|png|jpeg|webp)[;,]/.test(href)) || /^mailto:[a-z0-9.+-]+@lynkomni\.com(?:\?|$)/.test(href);
 export function wireOutLinks(root: HTMLElement, o: { t: () => Tf; icon?: (id: string) => string; protectedNow?: () => ProtectedScreen | null; open?: (url: string) => void }): void {
   const w = root as HTMLElement & { __outLinks?: boolean };
   if (w.__outLinks) return;
@@ -142,6 +144,7 @@ export function wireOutLinks(root: HTMLElement, o: { t: () => Tf; icon?: (id: st
   const catchClick = (ev: MouseEvent): void => {
     const a = (ev.target as HTMLElement | null)?.closest?.<HTMLAnchorElement>("a[href]");
     if (!a || !root.contains(a) || a.closest(".ol-ask")) return;
+    if (staysHere(a.getAttribute("href") ?? "", a.hasAttribute("download"))) return;
     const c = classifyLink(a.getAttribute("href"));
     if (!c.ok) { ev.preventDefault(); return; }                       // never follow a javascript:, data: or other address
     if (c.inside) return;

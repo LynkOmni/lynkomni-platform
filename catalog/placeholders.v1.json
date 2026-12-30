@@ -153,7 +153,8 @@
  },
  "fields": {
   "built": "v0.95.0: counters on fields with a limit (never on sensitive ones), the reason beside a disabled field (data-why, shown once per card), recent searches and suggestions in an empty search box (data-recents, data-suggest), drafts kept on the device (data-draft; long digit runs masked first) and offered back after a crash, a timeout or going offline; all added by ts/src/placeholder.ts enhanceFields after every draw.",
-  "no_upload": {"ts/src/academyview.ts": "a question file from another system is read on the device and never uploaded; only the questions a person keeps join the draft", 
+  "no_upload": {"ts/src/sitephoto.ts": "The picture a visitor resizes with the website's free tool is opened, made smaller and saved on their own device and never sent, so there is no upload to show.",
+   "ts/src/academyview.ts": "a question file from another system is read on the device and never uploaded; only the questions a person keeps join the draft", 
    "ts/src/marketlook.ts": "The picture a person searches with is read on their own device and never sent, so there is no upload to show (catalog/market.v1.json picture).",
    "ts/src/takedata.ts": "The person's own earlier file is opened on their device and only its settings are used, so there is no upload to show (catalog/my-data.v1.json download).",
    "ts/src/planmine.ts": "A layout kept as a file is read on the person's own device and never sent, so there is no upload to show (LynkLayout).",
@@ -162,7 +163,7 @@
    "ts/src/soundview.ts": "The sound a person picks is read, edited and kept on their own device and never sent, so there is no upload to show (catalog/notice.v1.json sound_groups).",
    "ts/src/queryview.ts": "A person's own list of search words is read on their own device and never sent, so there is no upload to show (ts/src/queryfile.ts)."
   },
-  "no_draft": {
+  "no_draft": {"id=\"wsWrite_need\"": "What a larger buyer writes to LynkOmni goes into their own email only; the page says it keeps nothing, so no draft is kept either.", 
    "id=\"kp-file\"": "The card partner's own file of payments, pasted to compare it with the books: it is read on the screen and never kept, not even as a draft.",
    "id=\"cw_list\"": "A customer list pasted from another tool holds other people's names and addresses: it is read once and never kept on the device, not even as a draft.",
    "data-field=\"paste\"": "A list of cameras from another system can hold passwords: it is checked on the screen and never kept, not even as a draft (catalog/cctv.v1.json moving_in).",

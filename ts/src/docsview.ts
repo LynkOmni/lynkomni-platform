@@ -1,5 +1,6 @@
 /** LynkDoc on screen (build section 11): the first page, every page, the search, the answers and the code in the reader's language of choice.
  *  Drawn only here, for the website and for the Business app; words dc_ in web/devdocs. */
+import { noticeHtml } from "./errorbox.js";
 import { copyFieldHtml, copyIconHtml } from "./copyfield.js";
 import { DOC_LANGS, DOC_SITE, DOC_LISTS, DocReaders, docAll, docAnswer, docCodeOf, docBeside, docFind, docIds, docKindWord, docNewBlocks, DOC_KINDS, DOC_REASONS, docIndex, docOpenApi, docPage, docText } from "./docslive.js";
 import type { DocBlock, DocIndex, DocT } from "./docslive.js";
@@ -17,7 +18,7 @@ const DX_CODE = /^(?:(?:GET|POST|PATCH) \/|[a-z-]+:[a-z_.]+$|[A-Z][A-Za-z]+$|[a-
 const DX_CELLS = new Set(["dc_c_mk_kind", "dc_c_mk_standard", "dc_c_mk_ways", "dc_col_error", "dc_col_status", "dc_col_notice", "dc_col_permission", "dc_col_record", "dc_col_request", "dc_col_field"]);
 
 export class DocsView {
-  q = ""; ask = ""; code = DOC_LANGS[0]!; answers: { page: string; title: string; line: string }[] | null = null; voted: Record<string, boolean> = {}; because: Record<string, string> = {}; private at = ""; private which = { product: "", kind: "", must: false }; readonly readers = new DocReaders();
+  q = ""; ask = ""; none = false; code = DOC_LANGS[0]!; answers: { page: string; title: string; line: string }[] | null = null; voted: Record<string, boolean> = {}; because: Record<string, string> = {}; private at = ""; private which = { product: "", kind: "", must: false }; readonly readers = new DocReaders();
   private made: { lang: string; X: DocIndex } | null = null;
   private X(h: DocsHost): DocIndex { if (this.made?.lang !== h.lang) this.made = { lang: h.lang, X: docIndex(h.t, h.lang) }; return this.made.X; }
   private btn(h: DocsHost, act: string, word: string): string { return `<button type="button" class="dx-btn" data-act="${dxEsc(h.act + act)}">${dxEsc(h.t(word))}</button>`; }
@@ -31,7 +32,7 @@ export class DocsView {
   }
   private findBox(h: DocsHost): string { return `<section class="dx-box"><div class="dx-form"><label for="dxFind"><span>${dxEsc(h.t("dc_find"))} <kbd aria-hidden="true">/</kbd></span><input id="dxFind" type="search" aria-keyshortcuts="/" data-in="${h.act}q" data-recents="docs" autocomplete="off" value="${dxEsc(this.q)}" placeholder="${dxEsc(h.t("dc_eg", { x: "Idempotency-Key" }))}"></label></div><div id="dxFound" aria-live="polite">${this.found(h)}</div></section>`; }
   private askBox(h: DocsHost, at: string): string {
-    const said = this.answers === null || this.at !== at ? "" : this.answers.length ? `<p class="dx-line"><strong>${dxEsc(h.t("dc_ask_from"))}</strong></p><ul class="dx-hits" data-order="fixed" data-why="most_used">${this.answers.map((a) => `<li class="dx-hit"><p class="dx-line">${dxEsc(a.line)}</p>${h.go(a.page, a.title)}</li>`).join("")}</ul>` : `<p class="dx-line">${dxEsc(h.t("dc_ask_none"))}</p>`;
+    const said = this.none && this.at === at ? noticeHtml(h.t, { level: "error", field: "dxAsk", text: h.t("fd_must_type"), fix: { label: h.t("dc_ask"), focus: "dxAsk" } }) : this.answers === null || this.at !== at ? "" : this.answers.length ? `<p class="dx-line"><strong>${dxEsc(h.t("dc_ask_from"))}</strong></p><ul class="dx-hits" data-order="fixed" data-why="most_used">${this.answers.map((a) => `<li class="dx-hit"><p class="dx-line">${dxEsc(a.line)}</p>${h.go(a.page, a.title)}</li>`).join("")}</ul>` : `<p class="dx-line">${dxEsc(h.t("dc_ask_none"))}</p>`;
     return `<section class="dx-box"><div class="dx-form"><label for="dxAsk"><span>${dxEsc(h.t("dc_ask"))}</span><input id="dxAsk" data-in="${h.act}ask" autocomplete="off" maxlength="200" value="${dxEsc(this.ask)}" placeholder="${dxEsc(h.t("dc_ask_eg"))}"></label>${this.btn(h, "ask", "dc_send")}</div><div aria-live="polite">${said}</div></section>`;
   }
   home(h: DocsHost): string {
@@ -68,7 +69,7 @@ export class DocsView {
   /** What a button does. Text to copy or a file to keep is handed back; the page does the rest. */
   act(h: DocsHost, id: string | null, a: string): { copy?: string; file?: { name: string; type: string; text: string } } | null {
     const [k = "", x = ""] = a.split(":");
-    if (k === "ask") { this.at = id ?? ""; const q = this.ask.trim(); if (!q) return {}; const l = docAnswer(this.X(h), q); this.answers = l.map((y) => ({ page: y.page.id, title: y.page.title, line: y.line })); if (!l.length) this.readers.missed(q, "me"); return {}; }
+    if (k === "ask") { this.at = id ?? ""; const q = this.ask.trim(); this.none = !q; if (!q) { this.answers = null; return {}; } const l = docAnswer(this.X(h), q); this.answers = l.map((y) => ({ page: y.page.id, title: y.page.title, line: y.line })); if (!l.length) this.readers.missed(q, "me"); return {}; }
     if (k === "vote" && id) { this.voted[id] = x === "yes"; this.readers.vote(id, x === "yes", "me"); return {}; }
     if (k === "because" && id) { if (this.readers.because(id, x, "me")) this.because[id] = x; return {}; }
     if (k === "chmust") { this.which.must = !this.which.must; return {}; }
