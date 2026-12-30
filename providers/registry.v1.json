@@ -2623,6 +2623,7 @@
    "sandbox": "services.services_partners:SandboxCallPartner",
    "needed_from_provider": [
     "licensed voice calls in each country",
+    "several phones joined in one call, each only after its person pressed a key, with nothing recorded (LynkSentry, catalog/protection.v1.json calls)",
     "call recording only where the law allows it",
     "speech written out with how clearly it was heard, for voice messages and live captions, keeping no copy and training on nothing",
     "sign language interpreters where the partner offers them, with the price first",

@@ -60,6 +60,7 @@ import { SD_PAGES, SdView } from "./serviceview.js";
 import { CU_PAGES, CuView } from "./communityview.js";
 import { GV_PAGES, GvView } from "./goliveview.js";
 import { AC_PAGES, AcView } from "./academyview.js";
+import type { MvTraining } from "./coachview.js";
 import { RW_PAGES, RewardsView } from "./rewardsview.js";
 import { KD_PAGES, KdView } from "./checkview.js";
 import type { AccessGate } from "./permissions.js";
@@ -303,6 +304,12 @@ export class OfficeView {
   fa: FixView;
   /** Where the business's places are: put in once, known to LynkCRM, LynkStock, LynkSurvey and LynkTrace alike (MAP). */
   readonly places = new PlaceBook((n) => this.fc.placeOfName(n), mwTown);
+  /** LynkMotion's door to LynkAcademy. The same people run both; the course, its days and its proof stay in LynkAcademy. */
+  private training(): MvTraining {
+    const day = (): string => this.ac.day, at = (name: string): string | null => [...this.ac.X.people.values()].find((p) => !p.left && p.name.trim().toLowerCase() === name.trim().toLowerCase())?.id ?? null, boss = (): string => [...this.ac.X.people.values()].find((p) => p.role === "owner")?.id ?? "", courses = (): [string, string][] => this.ac.X.courses.filter((c) => c.versions.length && c.state !== "archived").map((c) => [c.id, alSay(this.c.t, c.title)] as [string, string]);
+    const give = (name: string, course: string, days: number): { ok: boolean; why?: string } => { let id = at(name); if (!id) { id = `driver:${name}`; const r = this.ac.X.addPerson({ id, name }); if (!r.ok) return r; } return this.ac.X.duties(id, day()).some((x) => x.course === course && x.state !== "renew") ? { ok: true } : this.ac.X.assign(boss(), { courses: [course], to: { kind: "person", id }, days, day: day() }); };
+    return { of: (name) => { const id = at(name); return id ? this.ac.X.duties(id, day()).map((x) => ({ course: alSay(this.c.t, this.ac.X.course(x.course)!.title), state: x.state, due: x.due, until: x.until })) : null; }, courses, give, sample: (names) => { if (!this.ac.X.courses.length) this.ac.loadSample(); const c = courses(); for (const n of names.slice(0, 2)) if (c[0]) give(n, c[0][0], 14); } };
+  }
   constructor(private c: OfficeCtx) {
     this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, keep: { get: keptValue, set: keepValue }, ...(c.online ? { online: c.online } : {}), ...(c.country ? { country: c.country } : {}) });
     this.gl = new GlView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, group: { list: () => this.acc.otherCompanies(), open: (id) => this.acc.companyBooks(id), keep: (id, b) => this.acc.keepCompany(id, b) }, ...(c.country ? { country: c.country } : {}),
@@ -358,8 +365,8 @@ export class OfficeView {
     this.gd = new GuardView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), health: (name) => { const M = this.dv.motion, q = M.units.filter((u) => u.name.trim().toLowerCase() === name.trim().toLowerCase()), h = q.length === 1 ? M.statusFor(q[0]!.id) : null; return h ? { service: h.service, unsafe: h.unsafe } : null; }, recalls: () => this.dv.recalls() });
     this.kp = new CardView({ t: c.t, icon: c.icon, today: c.today, money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency });
     this.tl = new TillView({ t: c.t, icon: c.icon, today: c.today, money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency });
-    this.sea = new SeaView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) }); this.air = new AirView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
-    this.dv = new DriveView({ t: c.t, handle: () => c.handle?.() ?? "", icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), books: () => this.acc.books, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0) });
+    this.sea = new SeaView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) }); this.air = new AirView({ t: c.t, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
+    this.dv = new DriveView({ t: c.t, training: this.training(), handle: () => c.handle?.() ?? "", icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), books: () => this.acc.books, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.tc = new TraceView({ places: this.places, t: c.t, out: (h, l) => c.out?.(h, l) ?? "", icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => Number(x) * 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.makeBo = () => new BookView({ chip: (s) => c.chip(s), ...(c.desk ? { desk: c.desk } : {}), ...(c.sold ? { sold: c.sold } : {}), ...(c.online ? { online: c.online } : {}), ...(c.layouts ? { layouts: c.layouts, ...(c.redraw ? { redraw: c.redraw } : {}) } : {}), locale: () => { const l = c.lang?.() ?? "en"; return l === "xx-rtl" ? "ar" : l; }, t: c.t, icon: c.icon, today: c.today, zone: () => glCountryDefaults(c.country?.() ?? "")?.time_zone ?? this.acc.books.gl.entity.time_zone, currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), unit: (cur) => 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });

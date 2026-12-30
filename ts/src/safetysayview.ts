@@ -2,6 +2,7 @@
  *  in the building (section 7B), all from ts/src/safetysay.ts. Words: sy_ in web/safetysay. Nothing here shows who read or answered. */
 import { GUARDING } from "./guarding.generated.js";
 import type { LiveSafetySay, SyDrill, SyFor, SyMsg, SyText, SyWords } from "./safetysay.js";
+import type { LiveSafetyCall, ScFor } from "./safetycall.js";
 import type { SnRes } from "./sentrylive.js";
 
 export interface SyHost {
@@ -9,7 +10,7 @@ export interface SyHost {
   zone: () => string; when: (s: number) => string; day: (s: number) => string; lang: () => string; langs: () => readonly (readonly [string, string])[]; notice: (at: string) => string; problem: (at: string, text: string) => void;
   box: (id: string, key: string, label: string, hint: string, value: string, extra?: string) => string; choice: (id: string, key: string, label: string, list: readonly (readonly [string, string])[], value: string) => string;
 }
-const SFY_WHY: Record<string, string> = { text_missing: "sy_why_text", text_long: "sy_why_text", answers: "sy_why_answers", answers_differ: "sy_why_differ", time: "sy_why_time", time_missing: "sy_why_time", wait: "sy_why_wait", often: "sy_why_often", own_work: "sy_why_own", name_missing: "sy_why_name", twice: "sy_why_twice", hours: "sy_why_hours", people: "sy_why_people", days: "sy_why_days", running: "sy_why_running", not_allowed: "sy_why_role" };
+const SFY_WHY: Record<string, string> = { text_missing: "sy_why_text", text_long: "sy_why_text", answers: "sy_why_answers", answers_differ: "sy_why_differ", time: "sy_why_time", time_missing: "sy_why_time", wait: "sy_why_wait", often: "sy_why_often", own_work: "sy_why_own", name_missing: "sy_why_name", twice: "sy_why_twice", hours: "sy_why_hours", people: "sy_why_people", days: "sy_why_days", running: "sy_why_running", call_about: "sy_why_call_about", call_open: "sy_why_call_open", call_many: "sy_why_call_many", call_wait: "sy_why_call_wait", nobody: "sy_why_call_nobody", not_allowed: "sy_why_role" };
 const SFY_KIND: Record<SyFor, string> = { fire: "sy_k_fire", weather: "sy_k_weather", closed: "sy_k_closed", theft: "sy_k_theft", drill: "sy_k_drill", other: "sy_k_other" };
 const SFY_CLOCK = new Map<string, Intl.DateTimeFormat>();
 /** What the clock on the wall says there, as if it were UTC, in seconds. */
@@ -25,7 +26,7 @@ const sfyList = (s: string): string[] => s.split(/[,،、,;؛]/).map((x) => x.tr
 export class SafetySayPages {
   /** The languages written so far for the text that is being prepared. */
   private words: Record<string, SyWords> = {}; private main = "";
-  constructor(private h: SyHost, private Y: () => LiveSafetySay) {}
+  constructor(private h: SyHost, private Y: () => LiveSafetySay, private C: () => LiveSafetyCall | null = () => null) {}
   private t(k: string, v?: Record<string, string | number>): string { return this.h.t(k, v); }
   private get f(): Record<string, string> { return this.h.f; }
   private btn(act: string, word: string, cls = "secondary", more = ""): string { return `<button class="${cls}" data-act="sy:${act}"${more}>${this.h.esc(word)}</button>`; }
@@ -45,7 +46,13 @@ export class SafetySayPages {
     const send = this.card("syc-new", this.t("sy_send_title"), `${h.notice("say")}${ready.length ? this.pick("syU", "use", "sy_what", [...ready.map((r) => [r.id, r.name] as const), ["own", this.t("sy_now_text")] as const]) : ""}${words}${this.pick("syTo", "to", "sy_to", [["", this.t("sy_all", { n: Y.who([]).length })], ...Object.keys(all).map((p) => [p, `${p} (${Y.who([p]).length})`] as const)])}${this.pick("syW", "when", "sy_when", [["now", this.t("sy_when_now")], ["at", this.t("sy_when_at")], ["week", this.t("sy_when_week")]])}${when === "now" ? "" : `${this.box("syD", "day", "sy_day", "2026-12-30")}${this.box("syH", "time", "sy_time", "14:00")}`}
       <div class="acts" role="group" aria-label="${h.esc(this.t("sy_how"))}">${when === "week" ? "" : this.tick("practice", "sy_practice")}${this.tick("screens", "sy_screens")}${this.tick("paid", "sy_paid")}</div><div class="acts">${this.btn("send", this.t(when === "now" ? "sy_send" : "sy_plan_it", { n }), "primary", " data-saves")}</div>`);
     const later = Y.later.length ? this.card("syc-later", this.t("sy_left"), Y.later.map((l) => `<div class="row"><div><strong dir="auto">${h.esc(this.shown(l).text)}</strong><span class="sub">${h.esc(l.next < Number.MAX_SAFE_INTEGER ? [l.plan.places.join(", ") || this.t("sy_all", { n: Y.who([]).length }), h.when(l.next), l.plan.every.length ? this.t("sy_when_week") : ""].filter(Boolean).join(" · ") : this.t("sy_missed"))}</span></div>${this.btn(`cancel:${l.id}`, this.t("sy_cancel"))}</div>`).join("")) : "";
-    return `${this.line(this.t("sy_lead"))}${send}${later}${[...Y.sent].reverse().filter((m) => m.words[m.main]!.text).slice(0, 10).map((m) => this.sentCard(m)).join("")}${this.textsPart(Y)}`;
+    return `${this.line(this.t("sy_lead"))}${send}${this.callPart(Y)}${later}${[...Y.sent].reverse().filter((m) => m.words[m.main]!.text).slice(0, 10).map((m) => this.sentCard(m)).join("")}${this.textsPart(Y)}`;
+  }
+  /** One phone call for everybody who answers: numbers only, and never a word about what was said. */
+  private callPart(Y: LiveSafetySay): string {
+    const C = this.C(), h = this.h; if (!C) return ""; C.tick(); const c = C.open(), over = [...C.calls].reverse().filter((x) => x.ended !== null).slice(0, 3).map((x) => this.line([x.about, h.when(x.t), this.t("sy_call_over", { n: x.joined, m: x.asked })].filter(Boolean).join(" · "))).join("");
+    if (c) { const n = C.count(c.id)!, tile = (word: string, k: number): string => `<div class="tile"><strong>${k}</strong><span>${h.esc(this.t(word))}</span></div>`; return this.card("syc-call", c.about, `${c.practice ? `<span class="tag">${h.esc(this.t("sy_practice_tag"))}</span>` : ""}${this.line(`${this.t("sy_call_lead")}`)}${h.notice("call")}<div class="tiles" role="status">${tile("sy_call_in", n.in)}${tile("sy_call_rings", n.rings)}${tile("sy_call_out", n.out)}</div><div class="acts">${n.out + n.rings ? this.btn(`cagain:${c.id}`, this.t("sy_call_again")) : ""}${this.btn(`cend:${c.id}`, this.t("sy_call_end"), "primary")}</div>${over}`); }
+    return this.card("syc-call", this.t("sy_call"), `${this.line(this.t("sy_call_lead"))}${h.notice("call")}${this.box("syCa", "cabout", "sy_call_about", this.t("sy_call_eg"))}${this.pick("syCf", "cfor", "sy_to", [["", this.t("sy_all", { n: Y.who([]).length })], ["duty", this.t("sy_call_duty", { n: Y.on(Y.desk.now()).length })], ...Object.keys(Y.places()).map((p) => [`p:${p}`, `${p} (${Y.who([p]).length})`] as const)])}<div class="acts" role="group" aria-label="${h.esc(this.t("sy_how"))}">${this.tick("cpractice", "sy_practice")}</div><div class="acts">${this.btn("call", this.t("sy_call_start"), "primary", " data-saves")}</div>${over}`);
   }
   private sentCard(m: SyMsg): string {
     const c = this.Y().count(m.id)!, w = this.shown(m), tile = (word: string, k: number): string => `<div class="tile"><strong>${k}</strong><span dir="auto">${this.h.esc(word)}</span></div>`;
@@ -80,6 +87,10 @@ export class SafetySayPages {
       const when = f["when"] || "now", at = when === "now" ? null : this.at(f["day"], f["time"]), ready = Y.texts.find((x) => x.id === f["use"] && x.state === "checked"); if (when !== "now" && at === null) { this.said({ ok: false, why: "time" }, "say"); return; }
       const use = ready ? ready.id : { main: this.h.lang(), words: { [this.h.lang()]: { text: (f["text"] ?? "").trim(), answers: sfyList(f["answers"] ?? "") } } };
       this.said(Y.send(by, use, { places: this.to(), practice: when === "week" || f["practice"] === "1", screens: f["screens"] === "1", paid: f["paid"] === "1", at, every: when === "week" ? [Y.weekday(at!)] : [] }), "say", "text", "answers", "day", "time");
+    }
+    else if (k === "call" || k === "cagain" || k === "cend") {
+      const C = this.C(), to = f["cfor"] ?? ""; if (!C) return; if (k === "cagain") this.said(C.again(by, v), "call"); else if (k === "cend") this.said(C.end(by, v), "call");
+      else this.said(C.start(by, { about: f["cabout"] ?? "", for: (to.startsWith("p:") ? "places" : to === "duty" ? "duty" : "all") as ScFor, places: to.startsWith("p:") ? [to.slice(2)] : [], practice: f["cpractice"] === "1" }), "call", "cabout", "cpractice");
     }
     else if (k === "cancel") Y.cancel(by, v); else if (k === "again") this.said(Y.again(by, v), v); else if (k === "end") this.said(Y.end(by, v), v);
     else if (k === "keep") this.said(this.keep(), "write");

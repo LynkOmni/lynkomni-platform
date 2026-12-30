@@ -155,5 +155,24 @@
   "notices": ["moves", "took_off", "landed", "parked", "clash", "forecast", "paper"],
   "always": ["late", "fuel", "grounded"],
   "rule": "A day shows each aircraft's flights side by side with the time it needs on the ground between them. Moving a flight first shows every other flight of the same aircraft or pilot that would no longer fit, and nothing moves until a person says so. That a flight moves off, takes off, lands and parks is read from the aircraft's own tracker and is always an estimate; the pilot's log stays the record. Each person chooses the notices they want; what may mean danger can never be switched off."
+ },
+ "ground": {
+  "wants": [
+   "fuel",
+   "parking",
+   "hangar",
+   "ground_power",
+   "towing",
+   "cleaning",
+   "food",
+   "de_icing",
+   "transport",
+   "customs"
+  ],
+  "wants_most": 10,
+  "asks_most": 500,
+  "note_max": 200,
+  "price_max_minor": 100000000,
+  "rule": "Help on the ground is asked for a flight at one of its two airfields. It is certain only on the company's own answer. A company that names a price or another time waits for a yes from the owner's side. When the flight moves afterwards, the page says that the time changed and the company is asked again; an old yes never stands for a new time. LynkOmni pays nobody and takes nothing for it."
  }
 }

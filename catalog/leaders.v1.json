@@ -3704,6 +3704,13 @@
      "lynkomni": "Each person's own; a place and a zoom, never a vehicle or a person",
      "built": true,
      "where": "ts/src/fleetmap.ts and web/emulators/motion-map"
+    },
+    {
+     "id": "driver_training",
+     "leader": "Training for drivers",
+     "lynkomni": "What a driver must learn is read from LynkAcademy on the Driving page, and the office gives a course there; it never changes how the driving counts",
+     "built": true,
+     "where": "ts/src/coachview.ts, ts/src/officeview.ts training (ts/test/officeview.test.ts)"
     }
    ],
    "tasks_target": 20,
@@ -4028,6 +4035,13 @@
      "lynkomni": "On any LynkDScreen, never who flies",
      "built": true,
      "where": "ts/src/airfieldboard.ts (ts/test/airfieldboard.test.ts) and web/emulators/lynk-dscreen/app.ts"
+    },
+    {
+     "id": "ground_help",
+     "leader": "Booking ground handling",
+     "lynkomni": "Ten kinds of help at either airfield, certain only on the company's own answer; when the flight moves an old yes no longer counts and the company is asked again",
+     "built": true,
+     "where": "ts/src/groundhelp.ts (ts/test/groundhelp.test.ts), ts/src/groundhelpview.ts"
     }
    ],
    "tasks_target": 20,
@@ -4581,6 +4595,13 @@
      "lynkomni": "People counted as a number, compared with the time before, always marked as practice",
      "built": true,
      "where": "ts/src/safetysay.ts (ts/test/safetysay.test.ts) and ts/src/safetysayview.ts"
+    },
+    {
+     "id": "call_everyone",
+     "leader": "A call for everybody who answers",
+     "lynkomni": "Every phone rings and only who presses 1 is in the call; numbers and never names, nothing recorded, everyone or only who is on duty, the others rung again",
+     "built": true,
+     "where": "ts/src/safetycall.ts (ts/test/safetycall.test.ts), ts/src/safetysayview.ts"
     }
    ],
    "tasks_target": 20,

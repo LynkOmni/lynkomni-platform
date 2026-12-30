@@ -36,6 +36,7 @@ import { tkAt, tkLast, tkReplay, tkWays } from "../../../ts/src/trackmap.js";
 import { LiveTeams } from "../../../ts/src/outteams.js";
 import type { OtCarry, OtMember, OtTeam } from "../../../ts/src/outteams.js";
 import { LiveSafetySay } from "../../../ts/src/safetysay.js";
+import { LiveSafetyCall } from "../../../ts/src/safetycall.js";
 import { SafetySayPages, sfyWeekday } from "../../../ts/src/safetysayview.js";
 import type { SpCheck, SpLine, SpPlan, SpStep } from "../../../ts/src/sentryplans.js";
 import type { SnIncident, SnKind, SnOutcome, SnStep } from "../../../ts/src/sentrylive.js";
@@ -150,12 +151,16 @@ const choice = (id: string, key: string, label: string, list: readonly (readonly
 /** The languages the sample's people chose in their own account. */
 const SPEAKS: Record<string, string> = { p2: "sw", p5: "fr" };
 let Y = new LiveSafetySay(X, () => PLACES);
+/** The practice call partner: phones ring here only; after a moment the first people press 1 and one does not answer. */
+let CALL: LiveSafetyCall;
+const freshCall = (): LiveSafetyCall => { let n = 0; const made: LiveSafetyCall = new LiveSafetyCall(X, (p) => Y.who(p), () => Y.on(now()).map((d) => d.who), (r) => { const i = n++; window.setTimeout(() => { if (made !== CALL) return; CALL.back(r.call, r.leg, i % 3 === 2 ? "no_answer" : "pressed_1"); if (S.view === "say") draw(); }, 1200 + i * 700); return true; }); return made; };
 const SAYF: Record<string, string> = {};
-const SAY = new SafetySayPages({ t, esc: (s) => esc(String(s)), f: SAYF, me: () => me(), name: (p) => NAME[p] ?? "", people: () => PEOPLE.filter((p) => p.role !== "driver").map((p) => [p.id, NAME[p.id] ?? ""] as const), zone: () => C.pack().tz, when: (s) => `${C.date(s * 1000)} ${C.clock(s * 1000)}`, day: (s) => C.date(s * 1000), lang: () => S.lang, langs: () => Object.keys(DATA.i18n).map((l) => [l, DATA.i18n[l]?.native ?? l] as const), notice: (at) => problem(at), problem: (at, text) => { S.at = at; S.msg = text; S.how = t("fd_type_again"); }, box: (...a) => box(...a), choice: (...a) => choice(...a) }, () => Y);
+const SAY = new SafetySayPages({ t, esc: (s) => esc(String(s)), f: SAYF, me: () => me(), name: (p) => NAME[p] ?? "", people: () => PEOPLE.filter((p) => p.role !== "driver").map((p) => [p.id, NAME[p.id] ?? ""] as const), zone: () => C.pack().tz, when: (s) => `${C.date(s * 1000)} ${C.clock(s * 1000)}`, day: (s) => C.date(s * 1000), lang: () => S.lang, langs: () => Object.keys(DATA.i18n).map((l) => [l, DATA.i18n[l]?.native ?? l] as const), notice: (at) => problem(at), problem: (at, text) => { S.at = at; S.msg = text; S.how = t("fd_type_again"); }, box: (...a) => box(...a), choice: (...a) => choice(...a) }, () => Y, () => CALL);
+CALL = freshCall();
 SAY.shifts = () => { const n = now(); return [{ who: "o1", from: n + 6 * 3600, to: n + 14 * 3600 }, { who: "m1", from: n + 14 * 3600, to: n + 22 * 3600 }]; };
 /** Sample texts, one of them sent, a drill that is over and one that is running. */
 function seedSay(): void {
-  for (const k of Object.keys(SAYF)) delete SAYF[k];
+  for (const k of Object.keys(SAYF)) delete SAYF[k]; CALL = freshCall();
   const dead = new Set(["p4"]), got: { person: string; slip: string }[] = [];
   Y = new LiveSafetySay(X, () => PLACES, (p) => SPEAKS[p] ?? S.lang, (g) => { if (g.way === "app" && dead.has(g.person)) return false; got.push(g); return true; }); Y.weekday = (s) => sfyWeekday(s, C.pack().tz);
   const words = { [S.lang]: { text: t("sy_text_eg"), answers: t("sy_answers_eg").split(/[,،、,]/).map((x) => x.trim()) } }, fire = Y.write("m1", { name: t("sy_name_eg"), kind: "fire", main: S.lang, words }).id!; Y.check("o1", fire); Y.write("m1", { name: t("sy_k_weather"), kind: "weather", main: S.lang, words });

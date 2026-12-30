@@ -97,5 +97,22 @@
  "sy_you_said": "Your answer: {answer}",
  "sy_thanks": "Thank you.",
  "sy_total_only": "{shop} sees how many people answered, never that it was you.",
- "sy_waits": "No internet: this goes as soon as there is a link."
+ "sy_waits": "No internet: this goes as soon as there is a link.",
+ "sy_call": "Call people together",
+ "sy_call_lead": "Every phone rings. Only somebody who presses 1 joins. Nothing is recorded, and you see how many joined, never who.",
+ "sy_call_about": "What the call is about",
+ "sy_call_eg": "No power at the depot",
+ "sy_call_duty": "People on duty now ({n})",
+ "sy_call_start": "Start the call",
+ "sy_call_in": "In the call",
+ "sy_call_rings": "Ringing",
+ "sy_call_out": "Not in the call",
+ "sy_call_again": "Ring the others again",
+ "sy_call_end": "End the call",
+ "sy_call_over": "Joined: {n} of {m}",
+ "sy_why_call_about": "Say what the call is about, in up to 120 characters.",
+ "sy_why_call_open": "End the call that is running first.",
+ "sy_why_call_many": "A call holds up to 200 people. Choose one place.",
+ "sy_why_call_wait": "Let the phones ring for a minute first.",
+ "sy_why_call_nobody": "Nobody is there to call. Choose somebody else."
 }

@@ -16,6 +16,8 @@ import type { PlMark, PlShow } from "./placemap.js";
 import type { FmZone } from "./fleetmap.js";
 import { tkAt, tkLast, tkReplay, tkWays } from "./trackmap.js";
 import { PassagePages } from "./passageview.js";
+import type { PvHost } from "./passageview.js";
+import { GroundPage } from "./groundhelpview.js";
 import { tiScaled } from "./trackerin.js";
 import { flMilli } from "./fleetlive.js";
 import { DataGrid } from "./datagrid.js";
@@ -25,9 +27,9 @@ import { maAir, maSea } from "./moveassist.js";
 import type { MaFact } from "./moveassist.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface VfCtx { t: Tf; icon: (id: string) => string; today: string; offset?: () => number; /** Where the business's own places are (MAP). */ places?: PlaceBook }
+export interface VfCtx { t: Tf; icon: (id: string) => string; today: string; offset?: () => number; /** Where the business's own places are (MAP). */ places?: PlaceBook; /** An amount in its own currency, as the reader sees it. */ money?: (minor: number, currency: string) => string }
 export const SEA_PAGES = ["vf_voyages", "vf_routes", "vf_areas", "vf_past", "vf_ships"] as const;
-export const AIR_PAGES = ["vf_flights", "vf_day", "vf_fields", "vf_pastair", "vf_planes"] as const;
+export const AIR_PAGES = ["vf_flights", "vf_day", "vf_ground", "vf_fields", "vf_pastair", "vf_planes"] as const;
 type VfRes = { ok: boolean; why?: string; id?: string };
 const vfEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const vfApart = (s: string): string => `\u2068${s}\u2069`;
@@ -54,8 +56,11 @@ abstract class WaterAir {
   /** Routes, areas, notices, past days and the day of flights (ts/src/passageview.ts); made when first needed. */
   private more: PassagePages | null = null;
   get pg(): PassagePages {
-    return this.more ??= new PassagePages({ t: (k, v) => this.t(k, v), esc: vfEsc, f: this.f, who: () => this.who, boss: () => this.boss(), now: () => this.now, kept: (u) => this.kept.get(u) ?? [], book: () => this.book, place: (s) => vfPlace(s), field: (...a) => this.field(...a), select: (...a) => this.select(...a), pick: (...a) => this.pick(...a), btn: (a, w, c) => this.btn(a, w, c), table: (...a) => this.table(...a), section: (...a) => this.section(...a), rows: (l) => this.rows(l), row: (...a) => this.row(...a), top: (...a) => this.top(...a),
-      when: (s) => this.when(s), near: (s) => this.near(s), dayStart: (s) => Math.floor((s + this.off()) / 86_400) * 86_400 - this.off(), said: (r, w) => this.said(r, w), looked: (what) => { this.looks.push({ who: this.who, what, t: this.now }); }, person: (n) => this.person(n) }, this.service, () => this.boats(), () => this.planes(), `of:vf:${this.hand}`, this.hand);
+    return this.more ??= new PassagePages(this.hostOf(), this.service, () => this.boats(), () => this.planes(), `of:vf:${this.hand}`, this.hand);
+  }
+  protected hostOf(): PvHost {
+    return { t: (k, v) => this.t(k, v), esc: vfEsc, f: this.f, who: () => this.who, boss: () => this.boss(), now: () => this.now, kept: (u) => this.kept.get(u) ?? [], book: () => this.book, place: (s) => vfPlace(s), field: (...a) => this.field(...a), select: (...a) => this.select(...a), pick: (...a) => this.pick(...a), btn: (a, w, c) => this.btn(a, w, c), table: (...a) => this.table(...a), section: (...a) => this.section(...a), rows: (l) => this.rows(l), row: (...a) => this.row(...a), top: (...a) => this.top(...a),
+      when: (s) => this.when(s), near: (s) => this.near(s), dayStart: (s) => Math.floor((s + this.off()) / 86_400) * 86_400 - this.off(), said: (r, w) => this.said(r, w), looked: (what) => { this.looks.push({ who: this.who, what, t: this.now }); }, person: (n) => this.person(n) };
   }
   protected boats(): LiveSea | null { return null; } protected planes(): LiveAir | null { return null; }
   // ---- on the map --------------------------------------------------------------------------------------------------------------
@@ -325,7 +330,10 @@ export class AirView extends WaterAir {
   private craft(f: AvFlight): string { return this.A.craft(f.craft)!.name; }
   private state(f: AvFlight): string { return this.t({ planned: "vf_planned", airborne: "vf_flying", landed: "vf_landed", cancelled: "so_o_cancelled", handed_to_rescue: "vf_handed" }[f.state]); }
   protected override planes(): LiveAir { return this.A; }
-  draw(page: string): string { return page === "vf_day" || page === "vf_fields" || page === "vf_pastair" ? (this.A.crafts.length ? this.pg.draw(page) : `${this.top(page, "vf_rule_air")}${this.empty()}`) : page === "vf_planes" ? this.aroundPage(page) : page === "vf_flights" ? this.every(page) + this.help(maAir(this.A, this.today())) + this.papers(this.A.certificates) : ""; }
+  /** Help on the ground (ts/src/groundhelp.ts). */
+  private groundP: GroundPage | null = null;
+  get gr(): GroundPage { return this.groundP ??= new GroundPage(this.hostOf(), () => this.A, () => this.sampleOn, this.c.money ? { show: this.c.money } : {}); }
+  draw(page: string): string { return page === "vf_ground" ? (this.A.crafts.length ? this.gr.page() : `${this.top(page, "vf_g_rule")}${this.empty()}`) : page === "vf_day" || page === "vf_fields" || page === "vf_pastair" ? (this.A.crafts.length ? this.pg.draw(page) : `${this.top(page, "vf_rule_air")}${this.empty()}`) : page === "vf_planes" ? this.aroundPage(page) : page === "vf_flights" ? this.every(page) + this.help(maAir(this.A, this.today())) + this.papers(this.A.certificates) : ""; }
   private every(page: string): string {
     const A = this.A, top = this.top(page, "vf_rule_air"), add = this.boss() ? this.addMany("vf_add_craft") : "", live = A.flights.filter((f) => f.state === "planned" || f.state === "airborne");
     if (!A.crafts.length) return `${top}${this.empty()}${add}`;
@@ -348,7 +356,8 @@ export class AirView extends WaterAir {
   }
   protected doing(k: string, v: string): boolean {
     const A = this.A, f = this.f, why = this.why, W = this.who;
-    if (k === "start") { if (this.said(A.start(v, this.now, W, f["reason"] ?? ""), why)) this.clear("reason"); }
+    if (k === "g") this.gr.act(v);
+    else if (k === "start") { if (this.said(A.start(v, this.now, W, f["reason"] ?? ""), why)) this.clear("reason"); }
     else if (k === "cancel") this.said(A.cancel(v, W), why);
     else if (k === "land") this.said(A.land(v, this.now, W), why);
     else if (k === "extend") { const m = this.whole("more"), x = A.flight(v)!; if (this.said(!m ? { ok: false, why: "not_whole" } : A.extend(v, Math.max(this.now, x.deadline) + m * 60, f["moreWhy"] ?? "", W), why)) this.clear("more", "moreWhy"); }
@@ -378,7 +387,7 @@ export class AirView extends WaterAir {
     for (const [c, off, last] of [[a, 550, 600], [b, 425, 485]] as const) this.kept.set(c, Array.from({ length: Math.floor((last - off) / 5) + 1 }, (_, i) => ({ device: c, seq: i, t: day0 + (off + i * 5) * 60, lat: Math.round(K[0] + (N[0] - K[0]) * i * 5 / 98), lon: Math.round(K[1] + (N[1] - K[1]) * i * 5 / 98), acc_m: 15, state: "ok" as const })));
     const g = this.pg.P; for (const [n, at] of [["HRYR", K], ["HKNW", N]] as const) if (!g.places.some((x) => x.name === n)) g.place("grace", n, at, n === "HRYR" ? this.t("vf_x_note_air") : "");
     plan(b, "F-207", "Chantal", 940, 100);                                                                                          // ten minutes after F-206 must be down: the day shows that they do not fit
-    this.f["here"] = "-1.97, 30.13"; this.f["reach"] = "120";
+    this.f["here"] = "-1.97, 30.13"; this.f["reach"] = "120"; this.gr.sample();
     this.hear("aircraft_json", '{"aircraft":[{"hex":"06a1e3","flight":"SAMPLE1","alt_baro":12000,"gs":301,"track":80,"lat":-1.81,"lon":30.61,"seen_pos":4},{"hex":"04c0f1","flight":"SAMPLE2","alt_baro":35000,"gs":455,"track":172,"lat":-2.42,"lon":29.72,"seen_pos":1}]}');
   }
 }

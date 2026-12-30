@@ -23,7 +23,9 @@ import type { GridCol } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface MvCtx { t: Tf; /** The business's username, or nothing yet. */ handle?: () => string; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; /** The country's confirmed driving hours, or nothing. */ law?: () => Partial<HoLimits> | null; books: () => LiveBooks; money: (n: number, cur: string) => string; minor: (text: string, cur: string) => number | null }
+export interface MvCtx { t: Tf; /** The business's username, or nothing yet. */ handle?: () => string; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; /** The country's confirmed driving hours, or nothing. */ law?: () => Partial<HoLimits> | null; /** LynkAcademy, when the business uses it: what a driver must learn, and giving them a course. LynkMotion keeps none of it. */ training?: MvTraining; books: () => LiveBooks; money: (n: number, cur: string) => string; minor: (text: string, cur: string) => number | null }
+export interface MvTraining { /** null: this driver is not known there. */ of: (name: string) => { course: string; state: "to_do" | "late" | "done" | "exempt" | "renew"; due: string; until: string | null }[] | null; courses: () => [string, string][]; give: (name: string, course: string, days: number) => { ok: boolean; why?: string }; sample?: (names: readonly string[]) => void }
+const MV_TRAIN: Record<string, string> = { to_do: "of_to_do", late: "of_case_late", done: "of_done", exempt: "dvt_exempt", renew: "dvt_renew" };
 export const DV_PAGES = ["dv_drive", "dv_hours", "dv_fleet", "dv_costs", "dv_desk", "dv_shop", "dv_cover", "dv_power", "dv_work", "dv_lines", "dv_video", "dv_ask"] as const;
 const mvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const MV_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
@@ -120,7 +122,14 @@ export class DriveView {
     const mine = C.tips.filter((x) => x.driver === d), tips = mine.length ? `<ul class="rows">${mine.map((x) => { const s = C.since(x.id, this.who); return `<li><span><div><strong>${mvEsc(this.t(`dv_t_${x.tip}`))}</strong><br><span class="note">${mvEsc(this.t(x.agreed === null ? "gd_st_waiting" : "of_agreed"))}${s && s.before !== null && s.now !== null ? ` · ${mvEsc(this.t("dv_before_now", { a: s.before, b: s.now }))}` : ""}</span></div></span>${x.agreed === null && x.driver === this.who ? `<span class="acl-acts">${this.btn(`agree:${x.id}`, "gd_agree")}</span>` : ""}</li>`; }).join("")}</ul>` : "";
     const give = `<div class="acl-form">${this.select("moTip", "tip", "pt_pkind_tip", MOTION.coaching.tips.map((x) => [x, this.t(`dv_t_${x}`)]))}</div><div class="acl-acts">${this.btn("tip", this.boss() ? "dv_give_tip" : "dv_choose_tip")}</div>`;
     const team = this.boss() ? C.team(from, this.who) : null;
-    return `${pick}${this.section(d, body)}${happened}${this.section(this.t("dv_tips"), tips + give)}${this.boss() ? `<p class="note">${mvEsc(team ? this.t("dv_team", { n: team.score, d: team.drivers }) : this.t("dv_team_few"))}</p>` : ""}`;
+    return `${pick}${this.section(d, body)}${happened}${this.section(this.t("dv_tips"), tips + give)}${this.trainPart(d)}${this.boss() ? `<p class="note">${mvEsc(team ? this.t("dv_team", { n: team.score, d: team.drivers }) : this.t("dv_team_few"))}</p>` : ""}`;
+  }
+
+  /** What this driver must learn, read from LynkAcademy each time. A driver sees their own; only the office gives a course. */
+  private trainPart(d: string): string {
+    const T = this.c.training; if (!T) return ""; const l = T.of(d) ?? [], cs = T.courses(), rows = l.map((x) => [`<strong dir="auto">${mvEsc(x.course)}</strong>`, x.state === "late" ? `<strong>${mvEsc(this.t(MV_TRAIN[x.state]!))}</strong>` : mvEsc(this.t(MV_TRAIN[x.state]!)), `<bdi class="sch-day">${mvEsc(x.state === "done" ? (x.until && x.until !== "ever" ? x.until : "–") : x.due)}</bdi>`]);
+    const give = !this.boss() ? "" : cs.length ? `<div class="acl-form">${this.select("moCourse", "course", "sch_z_course", cs)}${this.field("moDays", "cdays", "dvt_days", "14")}</div><div class="acl-acts">${this.btn("course", "dvt_give")}</div>` : `<p class="note">${mvEsc(this.t("dvt_none_yet"))}</p>`;
+    return this.section(this.t("cs_step_training"), `${rows.length ? this.table(["sch_z_course", "of_col_state", "dvt_by"], rows) : `<p class="note">${mvEsc(this.t("dvt_nothing"))}</p>`}${give}`, "dvt_rule");
   }
 
   private lim(k: HoLimit): string { return this.t(`dv_l_${k}`); }
@@ -167,7 +176,7 @@ export class DriveView {
   private loadSample(): void {
     const names = ["Paul", "Chantal", "Rose", "Samuel", "Aline"], H = 3600, day0 = Math.floor(Date.parse(`${this.c.today}T00:00:00Z`) / 1000) - this.off();
     this.people = [...MV_STAFF.map((p) => ({ id: p.id as string, role: p.role as string })), ...names.map((id) => ({ id, role: "driver" }))];
-    this.now = day0 + 10 * H; this.M = new LiveMotion(this.people, () => this.now); this.C = this.make(); this.sampleOn = true;
+    this.now = day0 + 10 * H; this.M = new LiveMotion(this.people, () => this.now); this.C = this.make(); this.sampleOn = true; this.c.training?.sample?.(names);
     const M = this.M, C = this.C, last = C.weekOf(this.now) - MV_WEEK;
     let n = 0;
     names.forEach((driver, i) => {
@@ -197,6 +206,7 @@ export class DriveView {
     else if (k === "tick") this.now += Number(v);
     else if (k === "say") { const e = C.seen[Number(v)]; if (e) this.said(C.say(e.id, this.who, f[`say${v}`] ?? "")); }
     else if (k === "answer") { const e = C.seen[Number(p[4])]; if (e) this.said(C.answer(e.id, this.who, v === "yes", f[`why${p[4]}`] ?? "")); }
+    else if (k === "course" && this.c.training) { const n = Number((this.f["cdays"] ?? "").trim() || "14"), cs = this.c.training.courses(), id = cs.some(([a]) => a === this.f["course"]) ? this.f["course"]! : cs[0]?.[0] ?? "", r = !this.boss() ? { ok: false } : !Number.isInteger(n) || n < 1 || n > 365 ? { ok: false, why: "days" } : this.c.training.give(this.about(), id, n); this.note = r.ok ? { ok: true, text: this.t("dvt_given") } : { ok: false, text: this.t("why" in r && r.why === "days" ? "dvt_why_days" : "dvt_why") }; if (r.ok) this.f["cdays"] = ""; }
     else if (k === "tip") this.said(C.tip(this.about(), (f["tip"] || MOTION.coaching.tips[0]) as CoTip, this.who));
     else if (k === "agree") this.said(C.agreeTip(v, this.who));
     else if (k === "confirm") { const d = (f["day"] ?? "").trim() || this.when(this.now - MV_DAY).slice(0, 10); if (this.said(C.confirmDay(this.who, d, this.who, f["dreason"] ?? ""))) clear("dreason"); }

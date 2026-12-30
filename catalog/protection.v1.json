@@ -601,5 +601,20 @@
    1439
   ],
   "rule": "A maker's recall is kept with its number and where it was read, for the things it is about, until somebody says where and when it was put right. A garage visit is only asked for until the garage itself answers; the garage may offer another time, and the owner says yes or no. Places nearby are looked for from where the thing is, by the straight line, and each look is written down like any other. LynkOmni sells nothing here and puts nobody first for money."
+ },
+ "calls": {
+  "start": [
+   "owner",
+   "manager",
+   "operator"
+  ],
+  "people_most": 200,
+  "ring_s": 60,
+  "rounds_most": 3,
+  "hours_most": 4,
+  "keep_days": 30,
+  "about_max": 120,
+  "recorded": false,
+  "rule": "One phone call for everybody who answers. The licensed call partner rings each phone; a person hears who calls and what about, and is in the call only after pressing 1. Nothing is recorded or written down, ever. The page shows how many are in the call, never who; people say their own names. It ends when somebody in charge ends it, when the last person hangs up, or by itself after four hours. After 30 days only the numbers stay."
  }
 }

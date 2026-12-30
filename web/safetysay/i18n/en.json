@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "9280ae7f11a0add391a74efba735739f25a6b906792cf1d8d3bfaf90860da30e",
+ "source_sha256": "7bdfb9060a2cffeebdcd9d4c63cac3000c393128ac6b78f24638ad1147aa91c1",
  "texts": {
   "sy_add_duty": "Add a duty",
   "sy_add_lang": "Keep this language",
@@ -104,6 +104,23 @@
   "sy_why_time": "Type a day and a time that are still to come.",
   "sy_why_twice": "This person already has a duty then. Choose another time.",
   "sy_why_wait": "Wait five minutes before you send it again.",
-  "sy_you_said": "Your answer: {answer}"
+  "sy_you_said": "Your answer: {answer}",
+  "sy_call": "Call people together",
+  "sy_call_about": "What the call is about",
+  "sy_call_again": "Ring the others again",
+  "sy_call_duty": "People on duty now ({n})",
+  "sy_call_eg": "No power at the depot",
+  "sy_call_end": "End the call",
+  "sy_call_in": "In the call",
+  "sy_call_lead": "Every phone rings. Only somebody who presses 1 joins. Nothing is recorded, and you see how many joined, never who.",
+  "sy_call_out": "Not in the call",
+  "sy_call_over": "Joined: {n} of {m}",
+  "sy_call_rings": "Ringing",
+  "sy_call_start": "Start the call",
+  "sy_why_call_about": "Say what the call is about, in up to 120 characters.",
+  "sy_why_call_many": "A call holds up to 200 people. Choose one place.",
+  "sy_why_call_nobody": "Nobody is there to call. Choose somebody else.",
+  "sy_why_call_open": "End the call that is running first.",
+  "sy_why_call_wait": "Let the phones ring for a minute first."
  }
 }
