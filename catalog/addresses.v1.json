@@ -118,10 +118,11 @@
   }
  ],
  "website_private_paths": {
-  "why": "Pages of the website that open only through a person's own link, or hold what people wrote (one idea on the ideas board): never listed, never in the sitemap, never indexed.",
+  "why": "Pages of the website that open only through a person's own link, or hold what people wrote (one idea on the ideas board), or answer only what one person types (search): never listed, never in the sitemap, never indexed.",
   "paths": [
    "/blog/newsletter/choices",
-   "/feedback/{LOFBK}"
+   "/feedback/{LOFBK}",
+   "/search"
   ]
  },
  "website_paths": [
@@ -239,6 +240,8 @@
   "/{product}/features/{feature}",
   "/tools",
   "/tools/camera-planner",
+  "/tools/barcode-maker",
+  "/tools/picture-resizer",
   "/tools/chat-button",
   "/tools/buy-button",
   "/tools/loan-calculator",

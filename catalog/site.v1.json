@@ -79,7 +79,9 @@
   "/hardware/guides",
   "/hardware/order",
   "/tools/loan-calculator",
+  "/tools/barcode-maker",
   "/tools/margin-calculator",
+  "/tools/picture-resizer",
   "/tools/qr-code-maker",
   "/glossary",
   "/industries",
@@ -488,19 +490,24 @@
   "rule": "The free tools of the website (LynkReach free_tools): each works on the visitor's own device, keeps and sends nothing, and names the product it belongs to.",
   "list": [
    {
+    "id": "barcode",
+    "path": "/tools/barcode-maker",
+    "family": "lynkstock"
+   },
+   {
     "id": "buy",
     "path": "/tools/buy-button",
     "family": "lynkpos"
    },
    {
-    "id": "chat",
-    "path": "/tools/chat-button",
-    "family": "lynkchat"
-   },
-   {
     "id": "camera",
     "path": "/tools/camera-planner",
     "family": "lynkcctv"
+   },
+   {
+    "id": "chat",
+    "path": "/tools/chat-button",
+    "family": "lynkchat"
    },
    {
     "id": "loan",
@@ -511,6 +518,11 @@
     "id": "margin",
     "path": "/tools/margin-calculator",
     "family": "lynkstock"
+   },
+   {
+    "id": "photo",
+    "path": "/tools/picture-resizer",
+    "family": "lynkpos"
    },
    {
     "id": "qr",

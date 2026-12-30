@@ -499,3 +499,13 @@
 .ws-mvfacts.ws-panel { max-inline-size: none; margin-block-end: 16px; } .ws-mvfacts .ws-soon { margin: 0; } .ws-mvfacts ~ .ws-pfnote { margin-block-start: 16px; }
 .ws-part { scroll-margin-block-start: 88px; }
 .ws-install { margin-block-end: 16px; }
+/* Search, the barcode maker, the picture resizer and Tell us what you need */
+.ws-findbtn { padding-inline: 12px; min-inline-size: 44px; justify-content: center; } .ws-findbtn svg { inline-size: 20px; block-size: 20px; }
+.ws-found { list-style: none; padding: 0; margin-block: 12px 24px; display: grid; gap: 12px; } .ws-found h2 { margin: 0; font-size: 1.1rem; } .ws-found p { margin-block: 4px 0; }
+.ws-tlbar svg { inline-size: min(100%, 26rem); block-size: auto; display: block; border-radius: var(--radius-small); }
+.ws-photo { display: grid; gap: 12px; margin-block-start: 16px; } .ws-photopic { inline-size: min(100%, 22rem); } .ws-photopic .ph-pic { display: block; } .ws-photopic img { object-fit: contain; }
+.ws-write { margin-block-start: 24px; } .ws-write textarea { inline-size: 100%; }
+.ws-faq[id] { scroll-margin-block-start: 88px; } .ws-photobtn { position: relative; margin-block-end: 16px; } .ws-photobtn label { display: inline-flex; align-items: center; min-block-size: 48px; cursor: pointer; }
+.ws-photobtn input { position: absolute; inline-size: 1px; block-size: 1px; min-block-size: 0; padding: 0; opacity: 0; overflow: hidden; clip-path: inset(50%); } .ws-photobtn input:focus-visible + label { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.ws-write { margin-block: 24px; } .ws-write .field:has(textarea) { grid-column: 1 / -1; } .ws-write textarea { font: inherit; font-weight: 400; padding: 12px; box-sizing: border-box; } .ws-write .field { align-content: end; }
+.ws-nav .ws-navfind { display: none; } [data-columns="1"] .ws-findbtn { display: none; } [data-columns="1"] .ws-nav .ws-navfind { display: inline-flex; margin-block-end: 8px; }
