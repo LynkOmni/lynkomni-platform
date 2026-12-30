@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-gfL5s0VJBRxAtovXJLY/mdUo6z8PugQzeupx/glOeL4=' 'sha256-+2qni2ehS6l8G0XwCHUrb7lOvHECoC+Df4i4OBAjIg0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-UeqsIHiykLoLbG76gp7+oFSBVNuNQ5ytt3Pvwqng1Sc=' 'sha256-ScNhAC7ljh8DGl98yUW30g768Mh9QEvAF58b0esjAt0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -26609,7 +26609,7 @@ function vpProblems(v, today) {
         out.push("names");
     if (!v.host)
         out.push("host");
-    if (a === null || z === null || a < t || z < a || z - a >= VISITORS.longest_days || a - t > VISITORS.ahead_days)
+    if (a === null || z === null || a < t || z < a || z - a >= VISITORS.longest_days || a - t > VISITORS.ahead_days || (!!v.every && z - a < v.every))
         out.push("days");
     if (!(v.start >= 0 && v.start < v.end && v.end <= 1439))
         out.push("times");
@@ -160818,7 +160818,7 @@ class VisitDesk {
         const form = f.open ? `<div class="vp-form">${this.long("names", "vp_names", f.names, t("hint_name"), 3)}${n("names") ? this.bad("names", t("vp_names"), t("vp_e_names", { n: VISITORS.names_at_once })) : ""}
         ${this.pick("vhost", "ppl_at_host", f.host, this.staff(), t("ppl_at_host"))}${n("host") ? this.bad("vhost", t("ppl_at_host"), t("vp_e_host")) : ""}${s.set.kinds.length > 1 ? this.pick("vkind", "ppl_vk_kind", f.kind, s.set.kinds.map((k) => [k.id, vpKindName(k, t)])) : ""}
         ${this.text("from", "vp_first", f.from, this.say(today), "date")}${this.text("until", "vp_last", f.until, this.say(today), "date")}${n("days") ? this.bad("until", t("vp_last"), t("vp_e_days", { n: VISITORS.longest_days })) : ""}<div class="vp-two">${this.text("start", "vp_from", f.start, "09:00", "time")}${this.text("end", "vp_to", f.end, "17:00", "time")}</div>${n("times") ? this.bad("end", t("vp_to"), t("vp_e_times")) : ""}
-        ${paper ? this.tog("paper", "vp_need", f.paper) : ""}${more}${this.btn("save", "vp_invite", "primary", "data-saves")}<div class="vp-acts">${this.btn("more", f.more ? "close" : "ppl_ql_more", "ghost", `aria-expanded="${f.more}"`)}${this.btn("shut", "vp_cancel", "ghost")}</div></div>` : `<button type="button" class="ghost" data-act="at:v:new">+ ${esc(t("vp_invite"))}</button>`;
+        ${paper ? this.tog("paper", "vp_need", f.paper) : ""}${more}${this.btn("save", "vp_invite", "primary", "data-saves")}<div class="vp-acts">${this.btn("more", "ppl_ql_more", "ghost", `aria-expanded="${f.more}"`)}${this.btn("shut", "vp_cancel", "ghost")}</div></div>` : `<button type="button" class="ghost" data-act="at:v:new">+ ${esc(t("vp_invite"))}</button>`;
         return this.card("visits_expected", "vp_expected", `${rows ? `<ul class="vp-list">${rows}</ul>` : `<p class="sub">${esc(t("ppl_at_no_visitors"))}</p>`}${form}`);
     }
     rows() { return this.d.visitors.filter((v) => vdMatch({ name: v.name, day: this.dayOf(v.at ?? this.now()), state: v.state }, this.words, this.day, this.state)).sort((a, b) => (b.at ?? 0) - (a.at ?? 0)); }
@@ -160826,7 +160826,7 @@ class VisitDesk {
         return false; const x = v.visit ? this.s.visits.find((y) => y.id === v.visit) : undefined; return this.dayOf(v.at) < today || (x !== undefined && m > x.end); }); }
     list() {
         const { t } = this.h.look(), l = this.rows(), late = this.late(), one = this.d.visitors.find((v) => v.id === this.open), name = (v) => (v.gone ? t("ppl_vk_gone") : v.name), st = ["inside", "waiting_for_manager", "left", "refused"];
-        const body = l.map((v) => `<tr><td data-label="${esc(t("ppl_at_name"))}"><button type="button" class="ghost small" data-act="at:v:open:${v.id}" aria-expanded="${v.id === this.open}"><bdi>${esc(name(v))}</bdi></button>${v.with ? ` ${esc(t("ppl_vk_with_n", { n: v.with }))}` : ""}</td><td data-label="${esc(t("ppl_at_host"))}">${esc(this.who(v.host))}</td><td data-label="${esc(t("ppl_qm_by_day"))}">${esc(this.say(this.dayOf(v.at ?? this.now())))}</td><td data-label="${esc(t("ppl_tc_inout"))}" dir="ltr">${v.at ? this.clock(v.at) : ""}${v.out ? ` – ${this.clock(v.out)}` : ""}</td><td data-label="${esc(t("of_col_state"))}">${esc(t(`ppl_at_vstate_${v.state}`))}</td></tr>`).join("");
+        const body = l.map((v) => `<tr><td data-label="${esc(t("ppl_at_name"))}"><bdi>${esc(name(v))}</bdi>${v.with ? ` ${esc(t("ppl_vk_with_n", { n: v.with }))}` : ""} <button type="button" class="ghost small" data-act="at:v:open:${v.id}" aria-expanded="${v.id === this.open}" aria-label="${esc(`${t("ntf_act_open")}: ${name(v)}`)}">${esc(t("ntf_act_open"))}</button></td><td data-label="${esc(t("ppl_at_host"))}">${esc(this.who(v.host))}</td><td data-label="${esc(t("ppl_qm_by_day"))}">${esc(this.say(this.dayOf(v.at ?? this.now())))}</td><td data-label="${esc(t("ppl_tc_inout"))}" dir="ltr">${v.at ? this.clock(v.at) : ""}${v.out ? ` – ${this.clock(v.out)}` : ""}</td><td data-label="${esc(t("of_col_state"))}">${esc(t(`ppl_at_vstate_${v.state}`))}</td></tr>`).join("");
         const heads = ["ppl_at_name", "ppl_at_host", "ppl_qm_by_day", "ppl_tc_inout", "of_col_state"];
         return this.card("visitor_list", "ppl_at_visitors", `${late.length ? `<div class="vp-code" role="status"><p>${esc(t("ppl_vk_late", { n: late.length }))}</p><div class="vp-acts">${this.btn("outall", "ppl_vk_out_all")}</div></div>` : ""}
       <div class="vp-two">${this.text("find", "ppl_vk_find", this.words, t("hint_name"))}${this.pick("fstate", "of_col_state", this.state, st.map((x) => [x, t(`ppl_at_vstate_${x}`)]), t("ntf_all"))}</div>${this.text("fday", "ppl_qm_by_day", this.day, this.say(this.s.today()), "date")}

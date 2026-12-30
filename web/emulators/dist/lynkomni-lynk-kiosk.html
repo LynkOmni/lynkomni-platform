@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-t1oMvYvvH433PfGJHnghnI/90ktcGFExvn/tRjZWwXU=' 'sha256-9VXQfEj94G4G/svZxrTWWik1bEBk3xwHKzjJI0DDxK4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-M+w3cPmv9WWNxc4XYux4JKNOQi29VwIFSHkqH7a/fFg=' 'sha256-9VXQfEj94G4G/svZxrTWWik1bEBk3xwHKzjJI0DDxK4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkKiosk</title>
 <meta name="description" content="Interactive emulator of LynkKiosk, the self-service kiosk: check in or out with LynkAttend, take a ticket with LynkQueue and give an answer with LynkSurvey, by touch or by buttons only, with or without internet.">
@@ -18002,7 +18002,7 @@ function vpProblems(v, today) {
         out.push("names");
     if (!v.host)
         out.push("host");
-    if (a === null || z === null || a < t || z < a || z - a >= VISITORS.longest_days || a - t > VISITORS.ahead_days)
+    if (a === null || z === null || a < t || z < a || z - a >= VISITORS.longest_days || a - t > VISITORS.ahead_days || (!!v.every && z - a < v.every))
         out.push("days");
     if (!(v.start >= 0 && v.start < v.end && v.end <= 1439))
         out.push("times");
@@ -18242,7 +18242,7 @@ function vpKioskHtml(s, people, L) {
     if (k.step === "code") {
         const why = !k.say || k.say === "ok" ? "" : k.say === "pause" ? t("ppl_door_paused") : (k.say === "early" || k.say === "other_day") && v ? t("vp_k_when", { when: vpWhen(v, L) }) : t("vp_k_no"), cam = L.camera?.();
         return kiosk(`${s.set.welcome ? `<h3 dir="auto">${vpE(s.set.welcome)}</h3>` : ""}${cam?.state === "on" ? `<video id="${cam.video}" class="vp-cam" muted playsinline aria-label="${vpE(t("ppl_vk_camera"))}"></video>` : ""}<h3>${vpE(t("vp_k_type"))}</h3><p class="vp-dots" dir="ltr" role="status" aria-label="${k.typed.length}">${Array.from({ length: VISITORS.code_digits }, (_, i) => `<span>${vpE(k.typed[i] ?? "")}</span>`).join("")}</p>${why ? `<p class="notice" role="status">${vpE(why)}</p>` : ""}
-      <div class="ph-keys" dir="ltr">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-act="vp:d:${n}">${n}</button>`).join("")}<button type="button" data-act="vp:back" aria-label="${vpE(t("ppl_at_delete_key"))}">${L.icon("ui-arrow-left")}</button><button type="button" data-act="vp:d:0">0</button><span></span></div>${cam ? vpBtn("vc:cam", t(cam.state === "on" ? "close" : "ppl_vk_camera"), "ghost") : ""}${s.set.walk_in ? vpBtn("vp:walk", t("ppl_vk_no_code"), "ghost") : ""}`);
+      <div class="ph-keys" dir="ltr">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-act="vp:d:${n}">${n}</button>`).join("")}<button type="button" data-act="vp:back" aria-label="${vpE(t("ppl_at_delete_key"))}">${L.icon("ui-arrow-left")}</button><button type="button" data-act="vp:d:0">0</button><span></span></div>${cam ? vpBtn("vc:cam", t(cam.state === "on" ? "close" : "ppl_vk_camera"), "ghost") : ""}${cam?.state === "none" ? `<p class="sub" role="status">${vpE(t("pm_in_scan_or_type"))}</p>` : ""}${s.set.walk_in ? vpBtn("vp:walk", t("ppl_vk_no_code"), "ghost") : ""}`);
     }
     if (k.step === "who")
         return kiosk(`<h3>${vpE(t("ppl_vk_no_code"))}</h3>${s.set.kinds.length > 1 ? `<div class="vp-kinds">${s.set.kinds.map((x) => vpBtn(`vp:kkind:${x.id}`, vpKindName(x, t), "ghost", `aria-pressed="${k.kind === x.id}"`)).join("")}</div>` : ""}

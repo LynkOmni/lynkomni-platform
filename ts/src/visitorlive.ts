@@ -26,7 +26,7 @@ export function vpProblems(v: VpDraft, today: string): string[] {
   const names = v.names.map((n) => n.trim()).filter(Boolean), a = vpDayNo(v.from), z = vpDayNo(v.until), t = vpDayNo(today)!, out: string[] = [];
   if (!names.length || names.length > VISITORS.names_at_once || names.some((n) => [...n].length > VISITORS.name_max)) out.push("names");
   if (!v.host) out.push("host");
-  if (a === null || z === null || a < t || z < a || z - a >= VISITORS.longest_days || a - t > VISITORS.ahead_days) out.push("days");
+  if (a === null || z === null || a < t || z < a || z - a >= VISITORS.longest_days || a - t > VISITORS.ahead_days || (!!v.every && z - a < v.every)) out.push("days");
   if (!(v.start >= 0 && v.start < v.end && v.end <= 1439)) out.push("times");
   if (!(VISITORS.every as readonly number[]).includes(v.every ?? 0)) out.push("every");
   if ([...(v.group ?? "")].length > VISITORS.group_max) out.push("group");
@@ -177,7 +177,7 @@ export function vpKioskHtml(s: LiveVisits, people: { id: string; name: string }[
   if (k.step === "code") {
     const why = !k.say || k.say === "ok" ? "" : k.say === "pause" ? t("ppl_door_paused") : (k.say === "early" || k.say === "other_day") && v ? t("vp_k_when", { when: vpWhen(v, L) }) : t("vp_k_no"), cam = L.camera?.();
     return kiosk(`${s.set.welcome ? `<h3 dir="auto">${vpE(s.set.welcome)}</h3>` : ""}${cam?.state === "on" ? `<video id="${cam.video}" class="vp-cam" muted playsinline aria-label="${vpE(t("ppl_vk_camera"))}"></video>` : ""}<h3>${vpE(t("vp_k_type"))}</h3><p class="vp-dots" dir="ltr" role="status" aria-label="${k.typed.length}">${Array.from({ length: VISITORS.code_digits }, (_, i) => `<span>${vpE(k.typed[i] ?? "")}</span>`).join("")}</p>${why ? `<p class="notice" role="status">${vpE(why)}</p>` : ""}
-      <div class="ph-keys" dir="ltr">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-act="vp:d:${n}">${n}</button>`).join("")}<button type="button" data-act="vp:back" aria-label="${vpE(t("ppl_at_delete_key"))}">${L.icon("ui-arrow-left")}</button><button type="button" data-act="vp:d:0">0</button><span></span></div>${cam ? vpBtn("vc:cam", t(cam.state === "on" ? "close" : "ppl_vk_camera"), "ghost") : ""}${s.set.walk_in ? vpBtn("vp:walk", t("ppl_vk_no_code"), "ghost") : ""}`);
+      <div class="ph-keys" dir="ltr">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-act="vp:d:${n}">${n}</button>`).join("")}<button type="button" data-act="vp:back" aria-label="${vpE(t("ppl_at_delete_key"))}">${L.icon("ui-arrow-left")}</button><button type="button" data-act="vp:d:0">0</button><span></span></div>${cam ? vpBtn("vc:cam", t(cam.state === "on" ? "close" : "ppl_vk_camera"), "ghost") : ""}${cam?.state === "none" ? `<p class="sub" role="status">${vpE(t("pm_in_scan_or_type"))}</p>` : ""}${s.set.walk_in ? vpBtn("vp:walk", t("ppl_vk_no_code"), "ghost") : ""}`);
   }
   if (k.step === "who") return kiosk(`<h3>${vpE(t("ppl_vk_no_code"))}</h3>${s.set.kinds.length > 1 ? `<div class="vp-kinds">${s.set.kinds.map((x) => vpBtn(`vp:kkind:${x.id}`, vpKindName(x, t), "ghost", `aria-pressed="${k.kind === x.id}"`)).join("")}</div>` : ""}
       ${text("name", t("ppl_vk_your_name"), k.name, t("hint_name"))}${missing("name")}${text("host", t("ppl_vk_whom"), k.host, t("hint_name"))}${missing("host")}${vpBtn("vp:walkon", t("ppl_sv_next"), "primary")}`);

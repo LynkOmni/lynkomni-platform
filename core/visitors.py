@@ -17,7 +17,7 @@ def problems(v, today):
     names = [n.strip() for n in v["names"] if n.strip()]; a, z, t = day_no(v["from"]), day_no(v["until"]), day_no(today); out = []
     if not 1 <= len(names) <= R["names_at_once"] or any(len(n) > R["name_max"] for n in names): out.append("names")
     if not v["host"]: out.append("host")
-    if a is None or z is None or a < t or z < a or z - a >= R["longest_days"] or a - t > R["ahead_days"]: out.append("days")
+    if a is None or z is None or a < t or z < a or z - a >= R["longest_days"] or a - t > R["ahead_days"] or (v.get("every") and z - a < v["every"]): out.append("days")
     if not 0 <= v["start"] < v["end"] <= 1439: out.append("times")
     if v.get("every", 0) not in R["every"] or type(v.get("every", 0)) is not int: out.append("every")
     if len(v.get("group", "")) > R["group_max"]: out.append("group")
