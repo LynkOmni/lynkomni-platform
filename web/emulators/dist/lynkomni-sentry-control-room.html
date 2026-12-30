@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-GQVNkj+rVMHoqB/HwkCVds9nL5lAG3LK/soLpU6qypo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-c+LIB/2TdwlcOHNrfwdqBKoPT046yU1DW0LWUIAljq4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSentry Control Room on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet a control room uses with LynkSentry: every open incident, who has it, notes, hand-over, closing with an outcome, and the review afterwards.">
@@ -13611,6 +13611,7 @@ class LiveSafetyCall {
 // ---- ts/src/safetysayview.js
 
 const SFY_WHY = { text_missing: "sy_why_text", text_long: "sy_why_text", answers: "sy_why_answers", answers_differ: "sy_why_differ", time: "sy_why_time", time_missing: "sy_why_time", wait: "sy_why_wait", often: "sy_why_often", own_work: "sy_why_own", name_missing: "sy_why_name", twice: "sy_why_twice", hours: "sy_why_hours", people: "sy_why_people", days: "sy_why_days", running: "sy_why_running", call_about: "sy_why_call_about", call_open: "sy_why_call_open", call_many: "sy_why_call_many", call_wait: "sy_why_call_wait", nobody: "sy_why_call_nobody", not_allowed: "sy_why_role" };
+const SFY_HOW = { wait: "fd_wait_retry", call_wait: "fd_wait_retry", often: "fd_ask_manager", own_work: "fd_ask_manager", running: "fd_check_retry", not_allowed: "fd_ask_manager", call_open: "fd_check_retry", call_many: "fd_choose_other", nobody: "fd_choose_other" };
 const SFY_KIND = { fire: "sy_k_fire", weather: "sy_k_weather", closed: "sy_k_closed", theft: "sy_k_theft", drill: "sy_k_drill", other: "sy_k_other" };
 const SFY_CLOCK = new Map();
 const sfyWall = (t, zone) => { let c = SFY_CLOCK.get(zone); if (!c)
@@ -13658,6 +13659,7 @@ class SafetySayPages {
         const later = Y.later.length ? this.card("syc-later", this.t("sy_left"), Y.later.map((l) => `<div class="row"><div><strong dir="auto">${h.esc(this.shown(l).text)}</strong><span class="sub">${h.esc(l.next < Number.MAX_SAFE_INTEGER ? [l.plan.places.join(", ") || this.t("sy_all", { n: Y.who([]).length }), h.when(l.next), l.plan.every.length ? this.t("sy_when_week") : ""].filter(Boolean).join(" · ") : this.t("sy_missed"))}</span></div>${this.btn(`cancel:${l.id}`, this.t("sy_cancel"))}</div>`).join("")) : "";
         return `${this.line(this.t("sy_lead"))}${send}${this.callPart(Y)}${later}${[...Y.sent].reverse().filter((m) => m.words[m.main].text).slice(0, 10).map((m) => this.sentCard(m)).join("")}${this.textsPart(Y)}`;
     }
+    callTiles() { const C = this.C(), c = C?.open(), n = c ? C.count(c.id) : null; return n ? [["sy_call_in", n.in], ["sy_call_rings", n.rings], ["sy_call_out", n.out]].map(([w, k]) => `<div class="tile"><strong>${k}</strong><span>${this.h.esc(this.t(w))}</span></div>`).join("") : ""; }
     callPart(Y) {
         const C = this.C(), h = this.h;
         if (!C)
@@ -13665,8 +13667,8 @@ class SafetySayPages {
         C.tick();
         const c = C.open(), over = [...C.calls].reverse().filter((x) => x.ended !== null).slice(0, 3).map((x) => this.line([x.about, h.when(x.t), this.t("sy_call_over", { n: x.joined, m: x.asked })].filter(Boolean).join(" · "))).join("");
         if (c) {
-            const n = C.count(c.id), tile = (word, k) => `<div class="tile"><strong>${k}</strong><span>${h.esc(this.t(word))}</span></div>`;
-            return this.card("syc-call", c.about, `${c.practice ? `<span class="tag">${h.esc(this.t("sy_practice_tag"))}</span>` : ""}${this.line(`${this.t("sy_call_lead")}`)}${h.notice("call")}<div class="tiles" role="status">${tile("sy_call_in", n.in)}${tile("sy_call_rings", n.rings)}${tile("sy_call_out", n.out)}</div><div class="acts">${n.out + n.rings ? this.btn(`cagain:${c.id}`, this.t("sy_call_again")) : ""}${this.btn(`cend:${c.id}`, this.t("sy_call_end"), "primary")}</div>${over}`);
+            const n = C.count(c.id);
+            return this.card("syc-call", c.about, `${c.practice ? `<span class="tag">${h.esc(this.t("sy_practice_tag"))}</span>` : ""}${this.line(`${this.t("sy_call_lead")}`)}${h.notice("call")}<div class="tiles" role="status">${this.callTiles()}</div><div class="acts">${n.out + n.rings ? this.btn(`cagain:${c.id}`, this.t("sy_call_again")) : ""}${this.btn(`cend:${c.id}`, this.t("sy_call_end"), "primary")}</div>${over}`);
         }
         return this.card("syc-call", this.t("sy_call"), `${this.line(this.t("sy_call_lead"))}${h.notice("call")}${this.box("syCa", "cabout", "sy_call_about", this.t("sy_call_eg"))}${this.pick("syCf", "cfor", "sy_to", [["", this.t("sy_all", { n: Y.who([]).length })], ["duty", this.t("sy_call_duty", { n: Y.on(Y.desk.now()).length })], ...Object.keys(Y.places()).map((p) => [`p:${p}`, `${p} (${Y.who([p]).length})`])])}<div class="acts" role="group" aria-label="${h.esc(this.t("sy_how"))}">${this.tick("cpractice", "sy_practice")}</div><div class="acts">${this.btn("call", this.t("sy_call_start"), "primary", " data-saves")}</div>${over}`);
     }
@@ -13695,7 +13697,7 @@ class SafetySayPages {
         for (const k of clear)
             this.f[k] = "";
         return true;
-    } this.h.problem(at, this.t(SFY_WHY[r.why ?? ""] ?? "sy_why_role")); return false; }
+    } this.h.problem(at, this.t(SFY_WHY[r.why ?? ""] ?? "sy_why_role"), SFY_HOW[r.why ?? ""]); return false; }
     at(day = "", time = "") { return sfyAt(day, time, this.h.zone()); }
     keep() { const f = this.f, l = f["lang"] || this.h.lang(), text = (f["wtext"] ?? "").trim(); if (!text)
         return { ok: false, why: "text_missing" }; this.main ||= l; this.words[l] = { text, answers: sfyList(f["wans"] ?? "") }; f["wtext"] = f["wans"] = ""; return { ok: true }; }
@@ -18037,11 +18039,15 @@ const choice = (id, key, label, list, value) => `<label class="field" for="${id}
 const SPEAKS = { p2: "sw", p5: "fr" };
 let Y = new LiveSafetySay(X, () => PLACES);
 let CALL;
+const callMoved = () => { const at = document.activeElement, tiles = $("#screen").querySelector("#syc-call")?.closest("section")?.querySelector(".tiles"); if (CALL.open() && tiles && at && $("#screen").contains(at) && /^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName))
+    tiles.innerHTML = SAY.callTiles();
+else
+    draw(); };
 const freshCall = () => { let n = 0; const made = new LiveSafetyCall(X, (p) => Y.who(p), () => Y.on(now()).map((d) => d.who), (r) => { const i = n++; window.setTimeout(() => { if (made !== CALL)
     return; CALL.back(r.call, r.leg, i % 3 === 2 ? "no_answer" : "pressed_1"); if (S.view === "say")
-    draw(); }, 1200 + i * 700); return true; }); return made; };
+    callMoved(); }, 1200 + i * 700); return true; }); return made; };
 const SAYF = {};
-const SAY = new SafetySayPages({ t, esc: (s) => esc(String(s)), f: SAYF, me: () => me(), name: (p) => NAME[p] ?? "", people: () => PEOPLE.filter((p) => p.role !== "driver").map((p) => [p.id, NAME[p.id] ?? ""]), zone: () => C.pack().tz, when: (s) => `${C.date(s * 1000)} ${C.clock(s * 1000)}`, day: (s) => C.date(s * 1000), lang: () => S.lang, langs: () => Object.keys(DATA.i18n).map((l) => [l, DATA.i18n[l]?.native ?? l]), notice: (at) => problem(at), problem: (at, text) => { S.at = at; S.msg = text; S.how = t("fd_type_again"); }, box: (...a) => box(...a), choice: (...a) => choice(...a) }, () => Y, () => CALL);
+const SAY = new SafetySayPages({ t, esc: (s) => esc(String(s)), f: SAYF, me: () => me(), name: (p) => NAME[p] ?? "", people: () => PEOPLE.filter((p) => p.role !== "driver").map((p) => [p.id, NAME[p.id] ?? ""]), zone: () => C.pack().tz, when: (s) => `${C.date(s * 1000)} ${C.clock(s * 1000)}`, day: (s) => C.date(s * 1000), lang: () => S.lang, langs: () => Object.keys(DATA.i18n).map((l) => [l, DATA.i18n[l]?.native ?? l]), notice: (at) => problem(at), problem: (at, text, how) => { S.at = at; S.msg = text; S.how = t(how ?? "fd_type_again"); }, box: (...a) => box(...a), choice: (...a) => choice(...a) }, () => Y, () => CALL);
 CALL = freshCall();
 SAY.shifts = () => { const n = now(); return [{ who: "o1", from: n + 6 * 3600, to: n + 14 * 3600 }, { who: "m1", from: n + 14 * 3600, to: n + 22 * 3600 }]; };
 function seedSay() {
