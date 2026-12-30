@@ -23,7 +23,7 @@ test("where visits begin and end, and a way a person chooses", () => {
 });
 test("on the screens", () => {
   const { v, w } = make(); v.act("go:words"); let h = v.draw(); assert.ok(h.includes(W["qy_sd"]!.replace("'", "&#39;")) || h.includes(W["qy_sd"]!)); for (const k of ["missing", "weak", "strong", "shared", "unique", "some"]) { v.f["sdkind"] = k; assert.doesNotMatch(v.draw(), /MISSING:|undefined|NaN/); }
-  v.act("go:links"); h = v.draw(); assert.ok(h.includes(W["qy_sk"]!)); v.act("onerival:good-oven.example"); assert.ok(v.draw().includes("Place now: 1. Before: 4."));
+  v.act("go:links"); h = v.draw(); assert.ok(h.includes(W["qy_sk"]!)); v.act("onerival:good-oven.example"); assert.ok(v.draw().includes("Position now: 1. Before: 4."));
   v.act("go:visitors"); assert.ok(v.draw().includes(W["qy_fw"]!)); v.act("wayon"); assert.equal(v.note?.text, W["qy_yw_why"]); v.f["ywin"] = "/\n/rye\n/order\n/none"; v.act("wayon"); h = v.draw(); assert.match(h, /Went straight on: 210 of 402[^<]*52/); assert.match(h, /Went straight on: 140 of 292/); assert.ok(h.includes("Fewer than 5")); assert.ok(!w.live.changes.some((c) => JSON.stringify(c.data).includes("ywin")));
   v.act("go:tools"); v.f["tbin"] = "good-oven.example"; w.table = [{ line: "good-oven.example", kind: "site", site: "good-oven.example", band: 100_000, links: 0 }, { line: "x.example", kind: "site", site: "x.example", band: null, links: null }]; h = v.draw(); assert.ok(h.includes("Links to you: 0")); assert.doesNotMatch(h, /MISSING:/);
 });
