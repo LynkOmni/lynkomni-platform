@@ -49,13 +49,16 @@ export class HrPeopleView extends HrPage {
       ${this.section("lr_chart", `<ul class="lr-tree">${tree.map((x) => { const p = by.get(x.id)!; return `<li class="lr-d${Math.min(x.depth, 6)}"><strong>${hrEsc(p.name)}</strong><span>${hrEsc(p.title)}</span>${x.below ? `<small>${hrEsc(this.t("lr_below", { n: x.below }))}</small>` : ""}</li>`; }).join("")}</ul>`)}`;
   }
 
+  /** Whose record is open: the one chosen, else one's own, else the first. */
+  shownPerson(): string { const opts = this.mine(); return opts.some(([a]) => a === this.person) ? this.person : opts.some(([a]) => a === this.who) ? this.who : opts[0]?.[0] ?? ""; }
   // ---- staff record ------------------------------------------------------------------------------------------------------------
   private record(): string {
     const P = this.P, E = this.E, opts = this.mine(), all = P.fixesFor(this.who);
     if (!opts.length) return this.none();
-    const id = opts.some(([a]) => a === this.person) ? this.person : opts.some(([a]) => a === this.who) ? this.who : opts[0]![0], e = E.person(id)!, at = E.placed(id), see = P.fields(this.who, id), self = id === this.who, pay = this.c.pay().payOn(id, this.c.today);
+    const id = this.shownPerson(), e = E.person(id)!, at = E.placed(id), see = P.fields(this.who, id), self = id === this.who, pay = this.c.pay().payOn(id, this.c.today);
     const vals: [string, string][] = [["role", E.position(at?.position ?? "")?.title ?? ""], ["worker_kind", this.t(`wk_worker_${e.kind}`)], ["start_date", e.joined], ["branch", E.unit(at?.unit ?? "")?.name ?? ""], ["manager", at?.manager ? this.name(at.manager) : "—"], ["salary", pay ? moneyIn(this.c.money, pay.yearly, pay.currency, this.c.wf.currency()) : "—"]];
-    const rows = vals.filter(([k]) => see.includes(k)).map(([k, v]) => [hrEsc(this.t(`wk_field_${k}`)), k === "start_date" ? this.day(v) : hrEsc(v)]);
+    const legal = this.c.legal?.(this.who, id) ?? "", rows = vals.filter(([k]) => see.includes(k)).map(([k, v]) => [hrEsc(this.t(`wk_field_${k}`)), k === "start_date" ? this.day(v) : hrEsc(v)]);
+    if (legal) rows.unshift([hrEsc(this.t("bu_f_legal_name")), hrEsc(legal)]);
     if (see.includes("emergency_contact_ref")) { const k = P.contact(this.who, id); rows.push([hrEsc(this.t("lr_contact")), k ? `${hrEsc(k.name)} <bdi dir="ltr">${hrEsc(k.phone)}</bdi>` : hrEsc(this.t("lr_empty"))]); }
     if (see.includes("bank_ref")) { const b = P.bank(this.who, id), w = P.bankWaiting(this.who, id)[0]; rows.push([hrEsc(this.t("lr_bank")), hrEsc(b ? this.t("lr_ends_in", { x: b.last4 }) : this.t("lr_empty")) + (w ? `<br>${`<span class="of-why">${hrEsc(this.t("lr_bank_waits", { x: w.last4 }))}</span>`}` : "")]); }
     if (see.includes("id_number_ref")) { const n = P.idNumber(this.who, id); rows.push([hrEsc(this.t("lr_id")), hrEsc(n ? this.t("lr_ends_in", { x: n }) : this.t("lr_empty"))]); }
@@ -111,9 +114,10 @@ export class HrPeopleView extends HrPage {
       ${this.section("lr_trials", trials.length ? this.table(["wf_f_name", "wf_f_to", "wf_col_state", "of_col_action"], trials) : this.none(), "lr_trial_rule")}${this.reasonBox()}
       ${this.section("lr_own_steps", `${own.length ? this.table(["pl_f_step", "lr_who", "lr_days", "of_col_action"], own) : this.none()}${boss ? `<div class="acl-form">${this.field("lrStText", "sttext", "pl_f_step", "lr_hint_step")}${this.select("lrStWhich", "stwhich", "wf_f_kind", whichs)}${this.select("lrStWho", "stwho", "lr_who", whos)}${this.field("lrStDays", "stdays", "lr_days", "wf_hint_days", { mode: "numeric" })}${this.select("lrStKind", "stkind", "wk_field_worker_kind", kinds)}</div>${this.bar([this.btn("own", "fw_add_step", "primary")])}` : ""}`, "lr_own_rule")}`;
   }
+  private whyN(word: string, n: number): string { return `<span class="of-why">${hrEsc(this.t(word, { n }))}</span>`; }
   private stepsHtml(person: string, which: PlWhich, steps: readonly PlStep[]): string {
     const ready = which === "leaving" ? `<p class="note">${hrEsc(this.t(this.P.payReady(person) ? "wk_final_pay_ready" : "wk_final_pay_waits"))}</p>` : "";
-    return `<h3>${hrEsc(this.name(person))}</h3>${this.table(["pl_f_step", "lr_who", "wk_col_due", "wf_col_state"], steps.map((s) => [hrEsc(s.own ? s.text : this.t(`wk_step_${s.id}`)) + (s.must ? ` · ${hrEsc(this.t("wk_must"))}` : ""), hrEsc(this.t(HPV_WHO[s.who])), this.day(s.due) + (s.late ? ` · ${hrEsc(this.t("of_state_overdue"))}` : ""),
+    return `<h3>${hrEsc(this.name(person))}</h3>${this.table(["pl_f_step", "lr_who", "wk_col_due", "wf_col_state"], steps.map((s) => [hrEsc(s.own ? s.text : this.t(`wk_step_${s.id}`)) + (s.id === "equipment_back" && this.c.out?.(person) ? `<br>${this.whyN("lr_still_out", this.c.out(person))}` : "") + (s.must ? ` · ${hrEsc(this.t("wk_must"))}` : ""), hrEsc(this.t(HPV_WHO[s.who])), this.day(s.due) + (s.late ? ` · ${hrEsc(this.t("of_state_overdue"))}` : ""),
       s.done ? hrEsc(this.t("of_done")) : this.P.mayTick(person, s, this.who) ? this.btn(`tick:${which}:${person}:${s.id}`, "wk_mark_done", "link") : hrEsc(this.t("wk_not_yet"))]))}${ready}`;
   }
 

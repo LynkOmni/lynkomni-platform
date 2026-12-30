@@ -7,7 +7,7 @@ import type { AdLeadPhone } from "./adleadview.js";
 import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface HrPageCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; wf: WorkforceView; pay: () => LivePay; phone?: () => AdLeadPhone | undefined; country?: () => string }
+export interface HrPageCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; wf: WorkforceView; pay: () => LivePay; phone?: () => AdLeadPhone | undefined; country?: () => string; /** things a person still has (ts/src/hrdesklive.ts) */ out?: (person: string) => number; legal?: (viewer: string, person: string) => string }
 export const hrEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export abstract class HrPage {
   note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; open = ""; private noteAt = ""; private as = "";
@@ -17,11 +17,16 @@ export abstract class HrPage {
   protected get who(): string { return this.c.wf.who; }
   protected get E(): WorkforceView["E"] { return this.c.wf.E; }
   protected name(id: string): string { return id === "owner" ? this.t("wf_u_owner") : id === "hr" ? this.t("wf_u_hr") : id === "hr-de" ? this.t("wf_u_hr_de") : this.E.person(id)?.name ?? id; }
-  // ---- parts -----------------------------------------------------------------------------------------------------------------
-  protected top(page: string, rule: string): string {
+  protected fresh(page: string): void {
     // another person at the same screen starts clean: nothing typed, opened or told to the one before stays
     if (this.as && this.as !== this.who) { this.f = {}; this.open = ""; this.note = null; } this.as = this.who;
     if (this.note && this.noteAt && this.noteAt !== page) this.note = null; this.noteAt = this.note ? page : "";
+  }
+  /** A message of a part drawn on this page by another view. */
+  take(note: { ok: boolean; text: string } | null): void { this.note = note; this.noteAt = ""; }
+  // ---- parts -----------------------------------------------------------------------------------------------------------------
+  protected top(page: string, rule: string): string {
+    this.fresh(page);
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
     const opts = [...this.E.users.map((u) => u.id), ...this.E.staff.filter((e) => this.E.placed(e.id)).slice(0, 12).map((e) => e.id)];
     return `<h1>${hrEsc(this.t(`wk_page_${page}`))}</h1>${this.c.wf.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${hrEsc(this.t("wf_sample_on"))}</span></p>` : ""}

@@ -298,5 +298,53 @@
    "dropped"
   ],
   "rule": "Feedback is asked with one question from named colleagues (peer) or from the people somebody leads (upward), by the person themself, their manager or HR; at least as many are asked as LynkHR's rules need answers. An answer is kept without who wrote it and in no order; only who has answered is known, so nobody answers twice. Answers show from the least number of answers in catalog/hr.v1.json reviews: feedback a person asked for themself is seen by that person alone, the rest by the person and by whoever asked. A goal is set by the person or their manager; only the person says how far it is; a dropped goal needs a reason. A comment in a review cycle is written with the rating; the manager's is read by the person once the cycle is released. A thank-you is read by the person thanked, who alone may show it to everybody; there are never points, counts or a ranking."
+ },
+ "desk": {
+  "question_keep_days": 180,
+  "help_shown": 3,
+  "letters": {
+   "work": [],
+   "salary": [
+    "pay"
+   ],
+   "service": [
+    "end"
+   ],
+   "contract": [
+    "pay"
+   ]
+  },
+  "letter_ask": [
+   "work",
+   "salary",
+   "service"
+  ],
+  "letter_words": [
+   "name",
+   "job",
+   "unit",
+   "kind",
+   "start",
+   "end",
+   "pay",
+   "organisation",
+   "today"
+  ],
+  "thing_ends": [
+   "back",
+   "lost"
+  ],
+  "home_most_days": 31,
+  "absence": {
+   "holiday": [
+    "annual",
+    "time_off_in_lieu"
+   ],
+   "min_group": 5,
+   "most_days": 366
+  },
+  "stand_in_most_days": 92,
+  "longer_most": 6,
+  "rule": "One list shows what waits for a person's answer, from every page, the oldest first; an answer is given with the same checks as on its own page. A manager may name one colleague to answer for them between two days; it ends by itself, covers only the people below that manager (leave, days at home, shifts and timesheets), never pay, never the stand-in's own requests, and is never handed on. A question to HR first shows the answers everybody may read; it is seen by the person and by HR of their country, never by a manager, and is deleted after the keep days; an answer becomes one everybody may read only in words HR writes for it, without a name. News is written by HR or the owner for everybody or for a unit, only in the countries they look after, between two days; how many have read it is a total, never a name, and is hidden for fewer than the smallest group. A letter is written from the organisation's own model, filled from the record; a missing fact is named and never guessed; a letter once made never changes; a salary letter and a contract need the pay in force, a certificate of service a last day; a contract is always a draft a person checks. A thing given to a person has its name and number, is confirmed by the person and is given back or written off with a reason; what is still out is shown beside the leaving steps and blocks nothing. A person at home is only days, asked and answered like leave, never a place or a position. The name people use is chosen by the person and shown everywhere; the legal name stays in the private vault, seen by the person, HR and the owner, and is used only in letters. Joiners, leavers, turnover and absence are counts and shares for a group, hidden below the smallest group, and never say who or why; illness is never shown on its own. Leave may grow after years of service: the longer rule counts from the first month that begins after the anniversary."
  }
 }

@@ -38,6 +38,8 @@ export class LivePeople {
   private ticks: Record<string, string[]> = {}; private trials: PlTrial[] = []; private contacts: Record<string, string> = {}; private idNumbers: Record<string, string> = {};
   /** What a person is told (their own bell): the words' key, never the value. */
   told: { person: string; word: string; day: string }[] = [];
+  /** A corrected name is the legal one (ts/src/hrdesklive.ts keeps it apart from the name people use). */
+  legalName?: (person: string, name: string, by: string) => void;
   private n = 1000;
   constructor(readonly w: LiveWorkforce, private vault: PlVault, private leavingDoor: PlLeaving) {}
   private next(p: string): string { this.n += 1; return `${p}-${this.n}`; }
@@ -117,7 +119,7 @@ export class LivePeople {
   /** HR or the owner answers. A new name is typed here; the other fields are changed in Changes over time, so the history stays whole. */
   answerFix(id: string, yes: boolean, by: string, reason = "", name = ""): WfRes {
     const f = this.fixes.find((x) => x.id === id); if (!f || f.state !== "asked") return hlNo("wf_why_state"); if (!this.lookAfter(by, f.person)) return hlNo(by === f.person ? "wf_why_own" : "wf_why_role");
-    if (!yes && !reason.trim()) return hlNo("wf_why_reason"); if (yes && f.field === "name_ref") { if (!name.trim()) return hlNo("crl_why_name"); this.w.person(f.person)!.name = name.trim(); this.w.renamed(); }
+    if (!yes && !reason.trim()) return hlNo("wf_why_reason"); if (yes && f.field === "name_ref") { if (!name.trim()) return hlNo("crl_why_name"); if (this.legalName) this.legalName(f.person, name.trim(), by); else { this.w.person(f.person)!.name = name.trim(); this.w.renamed(); } }
     f.state = yes ? "corrected" : "unchanged"; f.by = by; f.reason = reason.trim(); this.tell(f.person, "lr_told_fixed"); return hlOk;
   }
   fixesFor(viewer: string): PlFix[] { return this.fixes.filter((f) => f.person === viewer || this.lookAfter(viewer, f.person)); }

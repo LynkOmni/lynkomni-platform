@@ -50,6 +50,11 @@ def problems(r):
         out.append("people: the kept fields and the kinds of case come from catalog/hr.v1.json")
     if "never why" not in pp.get("rule", "") or "keeps nobody's name" not in pp.get("rule", ""):
         out.append("people: who is away never says why and a concern keeps nobody's name")
+    dk = r.get("desk", {})
+    if set(dk.get("letter_ask", [])) - set(dk.get("letters", {})) or dk.get("absence", {}).get("min_group", 0) < 5 or not set(dk["absence"]["holiday"]) <= set(with_hr["leave"]["kinds"]):
+        out.append("desk: only known letters are asked for, groups of 5 or more, and the kinds of leave come from catalog/hr.v1.json")
+    if "never a name" not in dk.get("rule", "") or "never pay" not in dk.get("rule", "") or "illness is never shown on its own" not in dk.get("rule", ""):
+        out.append("desk: reading is never shown by name, a stand-in never answers for pay, illness is never shown on its own")
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):

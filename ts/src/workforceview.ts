@@ -167,6 +167,12 @@ export class WorkforceView {
   }
 
   // ---- leave (HCM-003) -------------------------------------------------------------------------------------------------------
+  /** More leave after years of service, for each country's annual leave. */
+  private longerHtml(): string {
+    const pols = this.E.policies.filter((p) => p.kinds["annual"] && p.kinds["annual"].perYear !== null); if (!pols.length || !this.E.user(this.who)) return "";
+    const rows = pols.flatMap((p) => (p.kinds["annual"]!.longer ?? []).map((x) => [wfEsc(p.country), wfEsc(String(x.years)), wfEsc(this.t("wk_half_days", { n: x.perYear })), this.btn(`nolonger:${p.country}:${x.years}`, "bd_remove", "link")]));
+    return this.section("lr_longer", `${rows.length ? this.table(["wf_f_country", "lr_longer_years", "wf_col_per_year", "of_col_action"], rows, [1]) : ""}<div class="acl-form">${this.select("wfLgCountry", "lgc", "wf_f_country", pols.map((p) => [p.country, p.country] as [string, string]))}${this.field("wfLgYears", "lgy", "lr_longer_years", "wf_hint_months", "numeric")}${this.field("wfLgDays", "lgd", "wf_f_days_year", "wf_hint_days", "decimal")}</div><div class="acl-acts">${this.btn("longer", "acl_save", "primary")}</div>`, "lr_longer_rule");
+  }
   private leavePage(): string {
     const E = this.E, day = this.asOf(), people = this.scoped(day);
     const pols = E.policies.map((p) => { const a = p.kinds["annual"]; return [wfEsc(p.country), wfEsc(p.week.map((d) => this.t(`wf_day_${d}`)).join(", ")), wfEsc(String(p.holidays.length)),
@@ -185,7 +191,7 @@ export class WorkforceView {
     const accr = WFV.leave.accruals.map((a) => [a, this.t(`wf_acc_${a}`)] as [string, string]);
     const pol = this.section("wf_set_policy", `<div class="acl-form">${this.field("wfPolCountry", "pc", "wf_f_country", "wf_hint_country")}${this.field("wfPolDays", "pdays", "wf_f_days_year", "wf_hint_days", "decimal")}${this.select("wfPolAcc", "pacc", "wf_f_accrual", accr)}
       ${this.field("wfPolCap", "pcap", "wf_f_carry_cap", "wf_hint_days", "decimal")}${this.field("wfPolWait", "pwait", "wf_f_waiting", "wf_hint_months", "numeric")}${this.field("wfPolHol", "phol", "wf_f_holidays", "wf_hint_holidays")}</div>
-      <div class="acl-acts">${this.btn("policy", "acl_save", "primary")}</div>`, "wf_policy_rule");
+      <div class="acl-acts">${this.btn("policy", "acl_save", "primary")}</div>`, "wf_policy_rule") + this.longerHtml();
     return `${this.top("hr_balances", "wf_rule_hr_balances", true)}${this.section("wf_policies", E.policies.length ? this.table(["wf_f_country", "wf_col_week", "wf_col_holidays", "wf_col_per_year", "wf_f_accrual", "wf_f_carry_cap", "wf_f_waiting"], pols) : this.none())}
       ${this.section("wf_balances", `${this.select("wfBalKind", "bk", "wf_f_leave_kind", kinds)}<p class="note">${wfEsc(this.t("wf_balance_note"))}</p>${bal.length ? this.table(["wf_f_name", "wf_col_carried", "wf_col_earned", "wf_col_taken", "wf_col_asked", "wf_col_available"], bal.slice(0, 60), [1, 2, 3, 4, 5]) : this.none()}`)}
       ${this.section("wf_requests", reqs.length ? this.table(["wf_f_name", "wf_f_leave_kind", "wf_col_dates", "wf_col_half_days", "wf_col_state", "of_col_action"], reqs, [3]) : this.none())}
@@ -349,8 +355,14 @@ export class WorkforceView {
       const days = wfHalfOf(f["pdays"]), cap = wfHalfOf(f["pcap"]), wait = Number.parseInt((f["pwait"] ?? "0").trim() || "0", 10), country = (f["pc"] ?? "").trim().toUpperCase();
       const old = E.policies.find((p) => p.country === country);
       const r = days === null || cap === null || Number.isNaN(wait) ? { ok: false, why: "wf_why_number" } : E.setPolicy({ id: `POL-${country}`, country, week: old?.week ?? ["mon", "tue", "wed", "thu", "fri"], holidays: (f["phol"] ?? "").split(",").map((s) => s.trim()).filter(Boolean),
-        kinds: { ...(old?.kinds ?? {}), annual: { perYear: days, accrual: (f["pacc"] ?? "monthly") as Accrual, carryCap: cap, waitingMonths: wait } } }, who);
+        kinds: { ...(old?.kinds ?? {}), annual: { ...(old?.kinds["annual"]?.longer ? { longer: old.kinds["annual"].longer } : {}), perYear: days, accrual: (f["pacc"] ?? "monthly") as Accrual, carryCap: cap, waitingMonths: wait } } }, who);
       if (this.said(r, "wf_ok_saved")) for (const q of ["pc", "pdays", "pcap", "pwait", "phol"]) f[q] = "";
+    }
+    else if (k === "longer" || k === "nolonger") {
+      const pols = E.policies.filter((p) => p.kinds["annual"]), old = pols.find((p) => p.country === (k === "longer" ? f["lgc"] || pols[0]?.country : v)), a = old?.kinds["annual"], years = Number.parseInt((k === "longer" ? f["lgy"] ?? "" : x).trim() || "0", 10), days = k === "longer" ? wfHalfOf(f["lgd"]) : 0;
+      const rest = (a?.longer ?? []).filter((q) => q.years !== years), list = k === "longer" ? [...rest, { years, perYear: days ?? -1 }].sort((p, q) => p.years - q.years) : rest;
+      const r = !old || !a ? { ok: false, why: "wf_why_no_policy" } : E.setPolicy({ id: old.id, country: old.country, week: old.week, holidays: old.holidays, kinds: { ...old.kinds, annual: { perYear: a.perYear, accrual: a.accrual, carryCap: a.carryCap, waitingMonths: a.waitingMonths, ...(list.length ? { longer: list } : {}) } } }, who);
+      if (this.said(r, "wf_ok_saved")) { f["lgy"] = ""; f["lgd"] = ""; }
     }
     else if (k === "askleave") { const r = E.requestLeave({ person: f["lp"] ?? this.personOpts()[0]?.[0] ?? "", kind: f["lk"] ?? "annual", from: (f["lfrom"] ?? "").trim(), to: (f["lto"] ?? "").trim(), halfStart: f["lhs"] === "yes", halfEnd: f["lhe"] === "yes" }, who); if (this.said(r, "wf_ok_leave", { n: r.value ?? 0 })) { f["lfrom"] = ""; f["lto"] = ""; } }
     else if (k === "lvyes") this.said(E.decideLeave(v, true, who), "wf_ok_saved");

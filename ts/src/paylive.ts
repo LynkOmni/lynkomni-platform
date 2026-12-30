@@ -227,6 +227,8 @@ export class LivePay {
     if (this.projects.some((p) => p.code === code.trim())) return { ok: false, why: "wf_why_twice" };
     this.projects.push({ code: code.trim(), name: name.trim() }); return { ok: true, id: code.trim() };
   }
+  /** Day-to-day answers may also be given by a colleague named to stand in. */
+  mayAnswer(by: string, person: string, day: string): boolean { return this.mayManage(by, person, day) || this.w.standsFor(by, person, day); }
   private mayManage(by: string, person: string, day: string): boolean { return this.boss(by) || this.w.above(by, person, day); }
   /** The minutes a shift is worked (its length less its break). */
   private worked(s: { start: number; end: number; breakMinutes?: number }): number { return s.end - s.start - (s.breakMinutes ?? 0); }
@@ -273,7 +275,7 @@ export class LivePay {
   planShift(o: { person: string; day: string; start: number; end: number; agreed?: boolean; breakMinutes?: number }, by: string): PayRes {
     const e = this.w.person(o.person); if (!e) return { ok: false, why: "wf_why_person" };
     if (!payDayOk(o.day) || !this.w.placed(e.id, o.day)) return { ok: false, why: "wf_why_not_on_staff" };
-    if (!this.mayManage(by, e.id, o.day)) return { ok: false, why: "wf_why_scope" };
+    if (!this.mayAnswer(by, e.id, o.day)) return { ok: false, why: "wf_why_scope" };
     const brk = o.breakMinutes ?? 0, chk = this.shiftProblem(e.id, { day: o.day, start: o.start, end: o.end, breakMinutes: brk }, !!o.agreed);
     if (chk.why) return { ok: false, why: chk.why };
     const id = this.next("SHF"); this.shifts.push({ id, person: e.id, day: o.day, start: o.start, end: o.end, by, agreed: !!o.agreed, shortRest: chk.short, breakMinutes: brk }); return { ok: true, id };
@@ -301,7 +303,7 @@ export class LivePay {
   decideClaim(id: string, yes: boolean, by: string): PayRes {
     const o = this.openShifts.find((x) => x.id === id); if (!o || o.state !== "claimed" || !o.claimant) return { ok: false, why: "wf_why_state" };
     if (o.claimant === by) return { ok: false, why: "wf_why_own" };
-    if (!this.mayManage(by, o.claimant, o.day)) return { ok: false, why: "wf_why_scope" };
+    if (!this.mayAnswer(by, o.claimant, o.day)) return { ok: false, why: "wf_why_scope" };
     if (!yes) { o.state = "open"; o.claimant = null; return { ok: true, id }; }
     const r = this.planShift({ person: o.claimant, day: o.day, start: o.start, end: o.end, breakMinutes: o.breakMinutes }, by);
     if (!r.ok) return r;
@@ -334,7 +336,7 @@ export class LivePay {
     const w = this.swaps.find((x) => x.id === id); if (!w || w.state !== "accepted") return { ok: false, why: "wf_why_state" };
     const s = this.shifts.find((x) => x.id === w.shift); if (!s) return { ok: false, why: "wf_why_state" };
     if (by === w.from || by === w.to) return { ok: false, why: "wf_why_own" };
-    if (!this.mayManage(by, w.from, s.day) || !this.mayManage(by, w.to, s.day)) return { ok: false, why: "wf_why_scope" };
+    if (!this.mayAnswer(by, w.from, s.day) || !this.mayAnswer(by, w.to, s.day)) return { ok: false, why: "wf_why_scope" };
     if (!yes) { if (!reason.trim()) return { ok: false, why: "wf_why_reason" }; w.state = "refused"; w.decidedBy = by; w.why = reason.trim(); return { ok: true, id }; }
     const chk = this.shiftProblem(w.to, s, false, s.id); if (chk.why) return { ok: false, why: chk.why };
     s.person = w.to; s.by = by; s.shortRest = chk.short; w.state = "approved"; w.decidedBy = by; return { ok: true, id };
@@ -403,7 +405,7 @@ export class LivePay {
     const s = this.sheets.find((x) => x.id === id); if (!s || s.state !== "submitted") return { ok: false, why: "wf_why_state" };
     if (by === s.person) return { ok: false, why: "wf_why_own" };
     // the last day worked, so somebody who joined in the middle of the week has a manager on it
-    if (!this.mayManage(by, s.person, s.lines.map((l) => l.day).sort().pop()!)) return { ok: false, why: "wf_why_approver" };
+    if (!this.mayAnswer(by, s.person, s.lines.map((l) => l.day).sort().pop()!)) return { ok: false, why: "wf_why_approver" };
     if (!yes && !why.trim()) return { ok: false, why: "wf_why_reason" };
     s.state = yes ? "approved" : "returned"; s.decidedBy = by; s.why = why.trim(); return { ok: true };
   }

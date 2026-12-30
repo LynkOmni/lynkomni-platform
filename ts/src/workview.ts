@@ -26,6 +26,7 @@ import { WorkforceView, WORKFORCE_PAGES } from "./workforceview.js";
 import { PayView, PAY_PAGES } from "./payview.js";
 import { TalentView, TALENT_PAGES } from "./talentview.js";
 import { HrPeopleView, HR_PEOPLE_PAGES } from "./hrpeopleview.js";
+import { HrDeskView, HR_DESK_PAGES } from "./hrdeskview.js";
 import { HrGrowthView, HR_GROWTH_PAGES } from "./hrgrowthview.js";
 import type { AdLeadPhone } from "./adleadview.js";
 import { PortView, PORT_PAGES, PORT_DOORS } from "./portview.js";
@@ -100,6 +101,8 @@ export class WorkView {
   readonly people: HrPeopleView;
   /** LynkHR's Reviews and Pay pages: feedback, goals, thanks; pay rounds, one-time payments, advances, bands. */
   readonly grow: HrGrowthView;
+  /** LynkHR's desk: what waits for me, news and questions, letters, equipment, numbers, and its parts on three other pages. */
+  readonly desk: HrDeskView;
   /** LynkProj's project portfolio (enterprise step 6c): portfolio, plan, shared people, money and billing. */
   readonly port: PortView;
   /** LynkProj's demand, scenarios, sprints in the plan and the risk forecast (section 6), on the same portfolio engine. */
@@ -110,8 +113,9 @@ export class WorkView {
     this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()), ...(c.places ? { places: c.places } : {}) });
     this.pay = new PayView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, ...(c.books ? { books: c.books } : {}) });
     this.talent = new TalentView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P });
-    this.people = new HrPeopleView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P, phone: () => c.phone, ...(c.country ? { country: c.country } : {}) });
+    this.people = new HrPeopleView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P, phone: () => c.phone, ...(c.country ? { country: c.country } : {}), out: (p) => this.desk.desk.out(p), legal: (v, p) => this.desk.desk.legalName(v, p) });
     this.grow = new HrGrowthView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P, phone: () => c.phone, ...(c.country ? { country: c.country } : {}) });
+    this.desk = new HrDeskView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P, people: () => this.people, grow: () => this.grow, handbook: (who) => { const h = this.talent.L.handbookOn(); return h && !h.acks[who] ? { title: h.title, from: h.from } : null; }, lang: () => ({ lang: document.documentElement.lang || "en", dir: document.documentElement.dir === "rtl" ? "rtl" : "ltr" }) });
     this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}), ...(c.places ? { places: c.places } : {}) });
     this.demand = new DemandView({ t: c.t, money: c.money, icon: c.icon, today: c.today, port: () => this.port });
     this.agree = new AgreeView({ t: c.t, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()), ...(c.contractBook ? { book: c.contractBook } : {}) });
@@ -138,7 +142,8 @@ export class WorkView {
     if ((WORKFORCE_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.wf.draw(page));
     if ((PAY_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.pay.draw(page));
     if ((TALENT_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.talent.draw(page));
-    if ((HR_PEOPLE_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.people.draw(page));
+    if ((HR_PEOPLE_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.people.draw(page) + this.desk.part(page));
+    if ((HR_DESK_PAGES as readonly string[]).includes(page)) return page === "hr_letters" ? this.desk.draw(page) : this.outRow(page, this.desk.draw(page));
     if ((HR_GROWTH_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.grow.draw(page));
     if ((PORT_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.port.draw(page));
     if ((DEMAND_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.demand.draw(page));
@@ -262,7 +267,7 @@ export class WorkView {
       if (d && (OUTPUT_KINDS as readonly string[]).includes(kind)) deliverOutput(d, kind as OutputKind);
       return true;
     }
-    if (this.wf.act(a) || this.pay.act(a) || this.talent.act(a) || this.people.act(a) || this.grow.act(a) || this.port.act(a) || this.demand.act(a) || this.agree.act(a)) return true;
+    if (this.wf.act(a) || this.pay.act(a) || this.talent.act(a) || this.people.act(a) || this.grow.act(a) || this.desk.act(a) || this.port.act(a) || this.demand.act(a) || this.agree.act(a)) return true;
     if (!a.startsWith("wk:")) return false;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "task") { const x = this.tasks.find((y) => y.id === v); if (x && taskMoveOk(PJ, x.state ?? "todo", w) && (w !== "done" || taskDoneOk(PJ, x, this.tasks))) x.state = w; }
@@ -275,11 +280,11 @@ export class WorkView {
     return true;
   }
   input(key: string, value: string): boolean {
-    if (this.wf.input(key, value) || this.pay.input(key, value) || this.talent.input(key, value) || this.people.input(key, value) || this.grow.input(key, value) || this.port.input(key, value) || this.demand.input(key, value) || this.agree.input(key, value)) return true;
+    if (this.wf.input(key, value) || this.pay.input(key, value) || this.talent.input(key, value) || this.people.input(key, value) || this.grow.input(key, value) || this.desk.input(key, value) || this.port.input(key, value) || this.demand.input(key, value) || this.agree.input(key, value)) return true;
     return key.startsWith("wk:");
   }
   phoneTyped(id: string, country: string, digits: string): boolean { return this.people.phoneTyped(id, country, digits); }
   /** A page a button opened from another one (People to a record), once. */
-  takeJump(): string { return this.people.takeJump(); }
+  takeJump(): string { return this.people.takeJump() || this.desk.takeJump(); }
   reset(): void { this.billedNote = ""; }
 }

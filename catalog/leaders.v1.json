@@ -5858,6 +5858,13 @@
      "lynkomni": "A pay review within a budget where nobody approves the one they are in and a second person is asked above it; one-time payments; advances taken back in equal parts and never more than the net pay; overtime as pay or time off, chosen by the person; everything a year adds up to; feedback whose answers carry no name and show only from three; goals only the person moves; thanks without points",
      "built": true,
      "where": "ts/src/paylive.ts, ts/src/payroundlive.ts, ts/src/hrgrowthlive.ts, ts/src/hrgrowthview.ts (ts/test/hrgrowth.test.ts)"
+    },
+    {
+     "id": "hr_desk",
+     "leader": "One inbox of tasks with delegation, a help desk for staff, company news, letters from templates, asset tracking, onboarding welcome, days at home, turnover and absence reports, leave by years of service (Workday, BambooHR)",
+     "lynkomni": "Every request of every page in one list, answered with the same checks; a colleague who answers for a manager between two days, never for pay; questions to HR answered from what everybody may read first and deleted after 180 days; news whose reading is only a total; letters filled from the record that name what is missing; things confirmed by the person; days at home without a place; counts hidden for groups under 5, also by subtraction; leave that grows with service",
+     "built": true,
+     "where": "ts/src/hrdesklive.ts, ts/src/hrdeskview.ts, ts/src/workforcelive.ts (ts/test/hrdesk.test.ts)"
     }
    ],
    "tasks_target": 20,

@@ -28,7 +28,10 @@ export interface ChangeData { position?: string; fte?: number; country?: string;
 export interface Change { id: string; seq: number; person: string; kind: ChangeKind; day: string; entered: string; by: string; reason: string; data: ChangeData; state: "waiting" | "in_force" | "refused" | "corrected"; approvedBy: string | null; corrects: string | null }
 export interface Employee { id: string; ref: string; name: string; kind: string; joined: string; joining: string[] }
 export interface Placed { id: string; ref: string; name: string; kind: string; position: string; unit: string; country: string; fte: number; manager: string | null; away: boolean; ended: boolean }
-export interface LeaveKindRule { perYear: number | null; accrual: Accrual; carryCap: number; waitingMonths: number }
+/** `longer`: more half days a year once somebody has been on staff that many years, the fewest years first. */
+export interface LeaveKindRule { perYear: number | null; accrual: Accrual; carryCap: number; waitingMonths: number; longer?: { years: number; perYear: number }[] }
+/** A colleague who answers for a manager between two days, both included. */
+export interface StandIn { id: string; from: string; to: string; start: string; end: string; by: string; stopped: boolean }
 /** An organisation's leave rules for a country. `since` is the calendar year they start in (the year they were set, when not given):
  *  a change never touches the years before it. */
 export interface Policy { id: string; country: string; since?: number; week: string[]; holidays: string[]; kinds: Record<string, LeaveKindRule> }
@@ -53,6 +56,8 @@ export function wfAddMonths(day: string, months: number): string {
   const t = m - 1 + months, ny = y + Math.floor(t / 12), nm = ((t % 12) + 12) % 12, last = new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate();
   return `${ny}-${String(nm + 1).padStart(2, "0")}-${String(Math.min(d, last)).padStart(2, "0")}`;
 }
+/** Half days a year in a month that begins on `day`: the longest service reached by then counts. */
+export function wfYearly(r: LeaveKindRule, joined: string, day: string): number { let n = r.perYear ?? 0; for (const x of r.longer ?? []) if (wfAddMonths(joined, x.years * 12) <= day) n = x.perYear; return n; }
 const wfMonthStart = (y: number, m: number): string => `${y}-${String(m).padStart(2, "0")}-01`;
 const wfMonthEnd = (y: number, m: number): string => fromDayNumber(dayNumber(m === 12 ? `${y + 1}-01-01` : wfMonthStart(y, m + 1)) - 1);
 /** A random staff id from the id registry (LOSTF-), never sequential and never reused. */
@@ -74,6 +79,7 @@ export class LiveWorkforce {
   /** Half days added to or taken off a balance by hand (with a reason, by HR or the owner), or time off earned by overtime. */
   credits: { person: string; kind: string; year: number; half: number; reason: string; by: string; day: string }[] = [];
   reqs: Requisition[] = []; apps: Applicant[] = []; offers: Offer[] = []; cycles: Cycle[] = [];
+  standIns: StandIn[] = [];
   skills: { id: string; name: string }[] = []; levels: { person: string; skill: string; level: number; by: string; day: string }[] = [];
   courses: Course[] = []; done: { person: string; course: string; day: string; by: string }[] = [];
   private ids = new Set<string>(); private seq = 0; private byPerson = new Map<string, Change[]>(); private n: Record<string, number> = {};
@@ -236,6 +242,21 @@ export class LiveWorkforce {
     while (m && !seen.has(m)) { if (m === manager) return true; seen.add(m); m = all.get(m)?.manager ?? null; }
     return false;
   }
+  /** A manager names one colleague to answer for them for a while: never themself, never two at once. */
+  nameStandIn(o: { from: string; to: string; start: string; end: string }, by: string): WfRes {
+    if (by !== o.from && !this.boss(by)) return { ok: false, why: "wf_why_own_only" };
+    if (!this.placed(o.from) || !this.placed(o.to) || o.from === o.to) return { ok: false, why: "wf_why_person" };
+    if (by !== o.from && !this.covers(by, this.placed(o.from)!.country)) return { ok: false, why: "wf_why_scope" };
+    if (!this.scope(o.from).some((p) => this.above(o.from, p.id))) return { ok: false, why: "lr_why_no_team" };
+    if (!wfDayOk(o.start) || !wfDayOk(o.end) || o.start < this.today() || o.end < o.start || dayNumber(o.end) - dayNumber(o.start) >= WFR.desk.stand_in_most_days) return { ok: false, why: "lr_why_days" };
+    if (this.standIns.some((s) => !s.stopped && s.from === o.from && s.start <= o.end && o.start <= s.end)) return { ok: false, why: "wf_why_twice" };
+    const id = this.next("SUB"); this.standIns.push({ id, from: o.from, to: o.to, start: o.start, end: o.end, by, stopped: false }); return { ok: true, id };
+  }
+  stopStandIn(id: string, by: string): WfRes { const s = this.standIns.find((x) => x.id === id); if (!s || s.stopped || s.end < this.today()) return { ok: false, why: "wf_why_state" }; if (by !== s.from && by !== s.to && !this.boss(by)) return { ok: false, why: "wf_why_own_only" }; s.stopped = true; return { ok: true }; }
+  /** Does this colleague answer today for somebody above the person? Only day-to-day requests ask this, never pay. */
+  standsFor(by: string, person: string, day = this.today()): boolean {
+    const t = this.today(); return by !== person && !!this.placed(by) && this.standIns.some((s) => !s.stopped && s.to === by && s.start <= t && t <= s.end && s.from !== person && this.above(s.from, person, day));
+  }
   inScope(viewer: string, person: string, day = this.today()): boolean {
     if (viewer === person) return true;
     const u = this.user(viewer);
@@ -259,6 +280,7 @@ export class LiveWorkforce {
       if (!WFH.leave.kinds.includes(k)) return { ok: false, why: "wf_why_kind" };
       if ((r.perYear !== null && (!Number.isInteger(r.perYear) || r.perYear < 0)) || !Number.isInteger(r.carryCap) || r.carryCap < 0 || !Number.isInteger(r.waitingMonths) || r.waitingMonths < 0) return { ok: false, why: "wf_why_number" };
       if (!(WFR.leave.accruals as readonly string[]).includes(r.accrual)) return { ok: false, why: "wf_why_accrual" };
+      if (r.longer && (r.perYear === null || r.longer.length > WFR.desk.longer_most || r.longer.some((x, i) => !Number.isInteger(x.years) || x.years < 1 || x.years > 60 || !Number.isInteger(x.perYear) || x.perYear < 0 || (i > 0 && x.years <= r.longer![i - 1]!.years)))) return { ok: false, why: "lr_why_longer" };
     }
     const since = p.since ?? +this.today().slice(0, 4), old = this.policies.find((x) => x.country === p.country);
     if (!Number.isInteger(since)) return { ok: false, why: "wf_why_number" };
@@ -309,7 +331,7 @@ export class LiveWorkforce {
       const a = wfMonthStart(year, m), z = wfMonthEnd(year, m); if (a < e.joined || !this.placed(person, a)) continue;
       const at = this.placed(person, z); if (!at) continue;
       const r = this.policyOf(at.country, year)?.kinds[kind]; if (!r || r.perYear === null) continue;
-      if (r.accrual === "monthly" ? z <= day : at.country === now || a <= day) sum += r.perYear;
+      if (r.accrual === "monthly" ? z <= day : at.country === now || a <= day) sum += wfYearly(r, e.joined, a);
     }
     return Math.floor(sum / 12);
   }
@@ -365,7 +387,7 @@ export class LiveWorkforce {
   mayDecideLeave(id: string, by: string): boolean {
     const q = this.leave.find((x) => x.id === id); if (!q || by === q.person) return false;
     const r = this.role(by);
-    return r === "owner" || (r === "hr" && this.inScope(by, q.person, q.from)) || this.above(by, q.person, q.from);
+    return r === "owner" || (r === "hr" && this.inScope(by, q.person, q.from)) || this.above(by, q.person, q.from) || this.standsFor(by, q.person, q.from);
   }
   decideLeave(id: string, yes: boolean, by: string, reason = ""): WfRes {
     const q = this.leave.find((x) => x.id === id); if (!q || q.state !== "asked") return { ok: false, why: "wf_why_state" };
