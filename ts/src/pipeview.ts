@@ -8,8 +8,8 @@
 import type { LiveCRM } from "./crmlive.js";
 import { LiveLeads, LEAD_DQ, LEAD_PRIORITIES, LEAD_SOURCES, ROUTE_METHODS } from "./leadlive.js";
 import type { Lead, RouteRule } from "./leadlive.js";
-import { LiveDeals, DEAL_RULES, LOSS_REASONS, OPEN_STAGES, STAGES, WIN_REASONS } from "./deallive.js";
-import type { Deal, DealPerson } from "./deallive.js";
+import { LiveDeals, DEAL_RULES, DL_LIMITS, dealLine, LOSS_REASONS, OPEN_STAGES, STAGES, WIN_REASONS } from "./deallive.js";
+import type { Deal, DealGood, DealPerson } from "./deallive.js";
 import { ACC_PEOPLE } from "./accview.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
@@ -24,8 +24,10 @@ export interface PipeCtx { t: Tf; icon: (id: string) => string; today: string; c
   /** The business's own currency (its books, else its country's): sample deals are in it. */
   currency: () => string;
   /** The deal room of ts/src/dealroomview.ts: notes, tasks, meetings and emails, drawn inside an open deal. */
-  room?: (d: Deal) => string }
-export const PIPE_PAGES = ["crm_leads", "crm_routing", "crm_deals", "crm_pipeline"] as const;
+  room?: (d: Deal) => string;
+  /** The last day a note or call was written on a deal, and the day of its next task ("" for none). */
+  written?: (d: Deal) => { last: string; next: string } }
+export const PIPE_PAGES = ["crm_leads", "crm_routing", "crm_deals", "crm_pipeline", "crm_figures"] as const;
 /** The people of the sample business, each in the one sales team (the owner sees everything). */
 export const PIPE_PEOPLE: readonly DealPerson[] = ACC_PEOPLE.map((p) => ({ id: p.id, role: p.role, team: p.role === "owner" ? "" : "sales" }));
 const SIGNALS = Object.keys((CRM as unknown as { lead_score: { signals: Record<string, number> } }).lead_score.signals);
@@ -33,8 +35,8 @@ const CHANNELS = (CRM as unknown as { consent: { channels: string[] } }).consent
 const plEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const list = (s: string): string[] => s.split(/[,;]/).map((x) => x.trim()).filter(Boolean);
 /** How many digits after the point a currency has (from the device's own currency data). */
-const digitsOf = (cur: string): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
-const majorText = (minor: number, cur: string): string => {
+export const digitsOf = (cur: string): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
+export const majorText = (minor: number, cur: string): string => {
   const d = digitsOf(cur), per = 10 ** d, w = Math.trunc(minor / per), f = Math.abs(minor % per);
   return `${w.toLocaleString("en").replace(/,/g, " ")}${d ? `.${String(f).padStart(d, "0")}` : ""} ${cur}`;
 };
@@ -42,10 +44,12 @@ const majorText = (minor: number, cur: string): string => {
 export class PipeView {
   leads: LiveLeads; deals: LiveDeals; who = "u-owner"; f: Record<string, string> = {}; note: { ok: boolean; text: string; how?: string } | null = null;
   sampleOn = false; dealOpen = 0; jump: string | null = null; sim: string | null = null;
+  /** What a card on the board shows, and the goods being typed on the open deal. */
+  private card = new Set(["account", "amount", "close", "quiet"]); private gg: { n: number; g: DataGrid } | null = null;
   gl = new DataGrid("gl", [], 0); gm = new DataGrid("gm", [], 0); gr = new DataGrid("gr", [], 0); glWhy: (string | null)[] = [];
   constructor(private c: PipeCtx) {
     const now = c.now ?? ((): string => new Date().toISOString().slice(0, 16) + "Z");
-    this.leads = new LiveLeads(c.crm(), now); this.deals = new LiveDeals(c.crm(), PIPE_PEOPLE);
+    this.leads = new LiveLeads(c.crm(), now); this.deals = new LiveDeals(c.crm(), PIPE_PEOPLE); wireDealDrag();
   }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   takeJump(): string | null { const j = this.jump; this.jump = null; return j; }
@@ -62,11 +66,11 @@ export class PipeView {
   }
   private sampleLine(): string { return this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${plEsc(this.t("pl_sample_on"))}</span></p>` : ""; }
   private top(page: string): string { return `<h1>${plEsc(this.t(`of_page_${page}`))}</h1>${this.sampleLine()}${this.people()}${this.noteHtml()}`; }
-  private field(id: string, key: string, label: string, hint: string, mode = "text"): string {
-    return `<label class="of-field" for="${id}"><span>${plEsc(this.t(label))}</span><input id="${id}" data-in="of:pl:f:${key}" inputmode="${mode}" autocomplete="off" value="${plEsc(this.f[key] ?? "")}" placeholder="${plEsc(this.t("of_grid_eg", { x: this.t(hint) }))}"></label>`;
+  private field(id: string, key: string, label: string, hint: string, mode = "text", now = ""): string {
+    return `<label class="of-field" for="${id}"><span>${plEsc(this.t(label))}</span><input id="${id}" data-in="of:pl:f:${key}"${mode === "date" ? ' type="date"' : ` inputmode="${mode}"`} autocomplete="off" value="${plEsc(this.f[key] ?? now)}" placeholder="${plEsc(mode === "date" ? this.t(hint) : this.t("of_grid_eg", { x: this.t(hint) }))}"></label>`;
   }
-  private area(id: string, key: string, label: string, hint: string): string {
-    return `<label class="of-field" for="${id}"><span>${plEsc(this.t(label))}</span><textarea id="${id}" data-in="of:pl:f:${key}" data-draft="pl:${key}" rows="3" autocomplete="off" placeholder="${plEsc(this.t("of_grid_eg", { x: this.t(hint) }))}">${plEsc(this.f[key] ?? "")}</textarea></label>`;
+  private area(id: string, key: string, label: string, hint: string, now = ""): string {
+    return `<label class="of-field" for="${id}"><span>${plEsc(this.t(label))}</span><textarea id="${id}" data-in="of:pl:f:${key}" data-draft="pl:${key}" rows="3" autocomplete="off" placeholder="${plEsc(this.t("of_grid_eg", { x: this.t(hint) }))}">${plEsc(this.f[key] ?? now)}</textarea></label>`;
   }
   private select(id: string, key: string, label: string, opts: readonly (readonly [string, string])[], fallback = ""): string {
     const v = this.f[key] ?? fallback ?? opts[0]?.[0] ?? "";
@@ -91,6 +95,7 @@ export class PipeView {
       case "crm_routing": return this.routingPage();
       case "crm_deals": return this.dealsPage();
       case "crm_pipeline": return this.board();
+      case "crm_figures": return this.figures();
       default: return "";
     }
   }
@@ -200,9 +205,14 @@ export class PipeView {
   }
 
   // ---- deals -------------------------------------------------------------------------------------------------------------------
+  /** A step's own name in the deal's pipeline, else the register's word; and a reason of the business's own as it was written. */
+  private stage(pipeline: string, s: string): string { return this.deals.stepName(pipeline, s) || this.t(`of_stage_${s}`); }
+  private reason(r: string): string { return [...WIN_REASONS, ...LOSS_REASONS].includes(r) ? this.t(`dl_r_${r}`) : r; }
+  private reasonsFor(out: string): [string, string][] { return [...(out === "won" ? [...WIN_REASONS, ...this.deals.ownReasons.won] : [...LOSS_REASONS, ...this.deals.ownReasons.lost])].map((r) => [r, this.reason(r)]); }
+  private quiet(d: Deal): string { const n = this.deals.quietDays(d, this.c.written?.(d).last ?? ""); return n === null ? "" : `<span class="of-tag of-warn">${plEsc(this.t("dlx_quiet_for", { n }))}</span>`; }
   private dealRow(d: Deal): string[] {
     const slipped = d.slips.reduce((s, x) => s + x.days, 0);
-    return [`<button class="link" data-act="of:pl:deal:${d.id}">${plEsc(d.name)}</button><br><span class="note">${plEsc(`${d.id} · ${this.crm().account(d.account)?.name ?? ""}`)}</span>`, plEsc(this.t(`of_stage_${d.stage}`)),
+    return [`<button class="link" data-act="of:pl:deal:${d.id}">${plEsc(d.name)}</button><br><span class="note">${plEsc(`${d.id} · ${this.crm().account(d.account)?.name ?? ""}`)}</span> ${this.quiet(d)}`, plEsc(this.stage(d.pipeline, d.stage)),
       `<span class="of-nowrap">${plEsc(majorText(d.amount, d.currency))}</span>`, `<span class="of-nowrap">${plEsc(d.close)}</span>${slipped ? `<br><span class="note">${plEsc(this.t("dl_slipped_days", { n: slipped }))}</span>` : ""}`];
   }
   private dealsPage(): string {
@@ -211,44 +221,70 @@ export class PipeView {
     const newDeal = pipes.length && accounts.length ? `<section class="of-form" aria-label="${plEsc(this.t("pl_new_deal"))}"><h2>${plEsc(this.t("pl_new_deal"))}</h2>
       ${this.field("plDName", "d_name", "pl_f_deal", "pl_hint_deal")}${this.select("plDAcc", "d_account", "crl_f_account", accounts.map((a) => [a.id, a.name] as [string, string]))}
       ${this.select("plDPipe", "d_pipeline", "pl_f_pipeline", pipes)}${this.field("plDAmt", "d_amount", "acl_f_amount_plain", "of_hint_price", "decimal")}
-      ${this.field("plDCur", "d_currency", "gl_f_currency", "pl_hint_currency")}${this.field("plDClose", "d_close", "pl_f_close", "of_hint_date", "numeric")}
+      ${this.select("plDSrc", "d_source", "pl_f_source", [["", this.t("dlx_unknown")], ...this.words("ld_src_", LEAD_SOURCES)])}${this.field("plDCur", "d_currency", "gl_f_currency", "pl_hint_currency")}${this.field("plDClose", "d_close", "pl_f_close", "of_hint_date", "date")}
       <div class="acl-acts"><button class="primary" data-act="of:pl:opendeal">${plEsc(this.t("pl_open_deal"))}</button></div></section>` : "";
     const comp = this.deals.competitors(this.who);
-    const pipeRows = this.deals.pipelines.map((p) => [plEsc(p.name), plEsc(OPEN_STAGES.map((s) => `${this.t(`of_stage_${s}`)} ${Math.floor((p.chances[s] ?? (CRM as unknown as { pipelines: { default_chance_bp: Record<string, number> } }).pipelines.default_chance_bp[s]!) / 100)}%`).join(" · ")),
-      plEsc(OPEN_STAGES.map((s) => (p.exit[s] ?? []).length).reduce((a, b) => a + b, 0).toString())]);
+    const pipeRows = this.deals.pipelines.map((p) => [plEsc(p.name), plEsc(OPEN_STAGES.map((s) => `${this.stage(p.id, s)} ${Math.floor((p.chances[s] ?? (CRM as unknown as { pipelines: { default_chance_bp: Record<string, number> } }).pipelines.default_chance_bp[s]!) / 100)}%`).join(" · ")),
+      plEsc(OPEN_STAGES.map((s) => (p.exit[s] ?? []).length).reduce((a, b) => a + b, 0).toString()), `<button class="link" data-act="of:pl:editpipe:${plEsc(p.id)}" aria-label="${plEsc(`${this.t("bu_change")}: ${p.name}`)}">${plEsc(this.t("bu_change"))}</button>`]);
     if (!seen.length && !this.deals.pipelines.length) return `${this.top("crm_deals")}<p class="note">${plEsc(this.t("pl_deals_how"))}</p>${this.pipeForm()}<div class="of-empty"><p>${plEsc(this.t("pl_deals_empty"))}</p><div class="acl-acts"><button class="secondary" data-act="of:pl:sample">${plEsc(this.t("pl_load_sample"))}</button></div></div>`;
     return `${this.top("crm_deals")}<p class="note">${plEsc(this.t("pl_deals_how"))}</p>
       <h2>${plEsc(this.t("pl_deals"))}</h2>${seen.length ? this.table(["pl_f_deal", "of_col_stage", "acl_f_amount_plain", "pl_f_close"], seen.map((d) => this.dealRow(d))) + this.out("crm_deals") : `<p class="note">${plEsc(this.t("pl_deals_none"))}</p>`}
       ${newDeal}
       <h2>${plEsc(this.t("pl_competitors"))}</h2>${comp.length ? this.table(["pl_col_competitor", "pl_col_open", "pl_col_won", "pl_col_lost"], comp.map((x) => [plEsc(x.name), String(x.open), String(x.won), String(x.lost)])) : `<p class="note">${plEsc(this.t("pl_competitors_none"))}</p>`}
-      <h2>${plEsc(this.t("pl_pipelines"))}</h2>${pipeRows.length ? this.table(["pl_f_pipeline", "pl_col_chances", "pl_col_questions"], pipeRows) : ""}${this.pipeForm()}`;
+      <h2>${plEsc(this.t("pl_pipelines"))}</h2>${pipeRows.length ? this.table(["pl_f_pipeline", "pl_col_chances", "pl_col_questions", "of_col_action"], pipeRows) : ""}${this.pipeForm()}${this.reasonForm()}`;
   }
   private pipeForm(): string {
-    return `<details class="of-form"><summary>${plEsc(this.t("pl_new_pipeline"))}</summary>${this.field("plPName", "p_name", "pl_f_pipeline", "pl_hint_pipeline")}
-      ${OPEN_STAGES.map((s) => `<h3>${plEsc(this.t(`of_stage_${s}`))}</h3>${this.field(`plPC${s}`, `p_chance_${s}`, "pl_f_chance", "of_hint_percent", "decimal")}${this.area(`plPE${s}`, `p_exit_${s}`, "pl_f_exit", "pl_hint_exit")}${this.area(`plPB${s}`, `p_book_${s}`, "pl_f_playbook", "pl_hint_playbook")}`).join("")}
-      <div class="acl-acts"><button class="primary" data-act="of:pl:savepipe">${plEsc(this.t("pl_save_pipeline"))}</button></div></details>`;
+    const p = this.deals.pipeline(this.f["p_id"] ?? ""), pct = (s: string): string => { const v = p?.chances[s]; return v === undefined ? "" : `${Math.floor(v / 100)}${v % 100 ? `.${String(v % 100).padStart(2, "0")}` : ""}`; };
+    return `<details class="of-form"${p ? " open" : ""}><summary>${plEsc(p ? `${this.t("dlx_change_pipe")}: ${p.name}` : this.t("pl_new_pipeline"))}</summary>${this.field("plPName", "p_name", "pl_f_pipeline", "pl_hint_pipeline", "text", p?.name ?? "")}${this.field("plPQuiet", "p_quiet", "dlx_quiet", "dlx_eg_quiet", "numeric", p?.quiet ? String(p.quiet) : "")}
+      ${STAGES.map((s) => `<h3>${plEsc(this.t(`of_stage_${s}`))}</h3>${this.field(`plPN${s}`, `p_step_${s}`, "dlx_names", "dlx_eg_step", "text", p?.names?.[s] ?? "")}${OPEN_STAGES.includes(s) ? `${this.field(`plPC${s}`, `p_chance_${s}`, "pl_f_chance", "of_hint_percent", "decimal", pct(s))}${this.area(`plPE${s}`, `p_exit_${s}`, "pl_f_exit", "pl_hint_exit", (p?.exit[s] ?? []).join("\n"))}${this.area(`plPB${s}`, `p_book_${s}`, "pl_f_playbook", "pl_hint_playbook", (p?.playbook[s] ?? []).join("\n"))}` : ""}`).join("")}
+      <div class="acl-acts"><button class="primary" data-act="of:pl:savepipe">${plEsc(this.t("pl_save_pipeline"))}</button>${p ? `<button class="link" data-act="of:pl:leavepipe">${plEsc(this.t("of_cancel"))}</button>` : ""}</div></details>`;
+  }
+  private reasonForm(): string {
+    const R = this.deals.ownReasons; return `<details class="of-form"><summary>${plEsc(this.t("dlx_reasons"))}</summary>${this.area("plRW", "r_won", "dlx_r_won", "dlx_eg_won", R.won.join("\n"))}${this.area("plRL", "r_lost", "dlx_r_lost", "dlx_eg_lost", R.lost.join("\n"))}<div class="acl-acts"><button class="primary" data-act="of:pl:reasons">${plEsc(this.t("acl_save"))}</button></div></details>`;
+  }
+  private pipeChoice(id: string, key: string): string { const P = this.deals.pipelines; return P.length > 1 ? this.select(id, key, "pl_f_pipeline", [["", this.t("of_filter_all")], ...P.map((p) => [p.id, p.name] as [string, string])]) : ""; }
+  private boardCard(d: Deal): string {
+    const has = (k: string): boolean => this.card.has(k), w = this.c.written?.(d), to = (C_MOVES[d.stage] ?? []);
+    return `<div class="card" draggable="${to.length ? "true" : "false"}" data-deal-card="${d.id}"><button class="link" data-act="of:pl:deal:${d.id}">${plEsc(d.name)}</button>${has("account") ? `<span class="note">${plEsc(this.crm().account(d.account)?.name ?? "")}</span>` : ""}${has("amount") ? `<strong class="of-nowrap">${plEsc(majorText(d.amount, d.currency))}</strong>` : ""}
+      ${has("close") ? `<span class="note">${plEsc(this.t("pl_f_close"))}: ${plEsc(d.close)}</span>` : ""}${has("owner") ? `<span class="note">${plEsc(this.t("crw_owner"))}: ${plEsc(this.name(d.owner))}</span>` : ""}${has("next") && w?.next ? `<span class="note">${plEsc(this.t("crw_next"))}: ${plEsc(w.next)}</span>` : ""}${has("quiet") ? this.quiet(d) : ""}
+      ${to.length ? `<select id="plMv${d.n}" aria-label="${plEsc(`${this.t("dlx_move")}: ${d.name}`)}" data-in="of:pl:cardmove:${d.id}"><option value="">${plEsc(this.t("dlx_move"))}</option>${to.map((x) => `<option value="${x}">${plEsc(this.stage(d.pipeline, x))}</option>`).join("")}</select>` : ""}</div>`;
   }
   private board(): string {
     const seen = this.deals.visible(this.who), f = this.deals.forecast(this.who);
     if (!seen.length) return `${this.top("crm_pipeline")}<div class="of-empty"><p>${plEsc(this.t("pl_deals_empty"))}</p><div class="acl-acts"><button class="secondary" data-act="of:pl:go:crm_deals">${plEsc(this.t("pl_new_deal"))}</button></div></div>`;
-    const cols = STAGES.map((st) => `<section class="of-col"><h2>${plEsc(this.t(`of_stage_${st}`))}</h2>${seen.filter((d) => d.stage === st).map((d) => `<div class="card"><button class="link" data-act="of:pl:deal:${d.id}">${plEsc(d.name)}</button><span class="note">${plEsc(this.crm().account(d.account)?.name ?? "")}</span><strong class="of-nowrap">${plEsc(majorText(d.amount, d.currency))}</strong></div>`).join("")}</section>`).join("");
+    const only = this.f["b_pipe"] ?? "", one = only || (this.deals.pipelines.length === 1 ? this.deals.pipelines[0]!.id : ""), shown = seen.filter((d) => !only || d.pipeline === only);
+    const cols = STAGES.map((st) => { const L = shown.filter((d) => d.stage === st); return `<section class="of-col" data-deal-drop="${st}"><h2>${plEsc(one ? this.stage(one, st) : this.t(`of_stage_${st}`))} (${L.length})</h2>${L.map((d) => this.boardCard(d)).join("")}</section>`; }).join("");
+    const ticks = ([["account", "crl_f_account"], ["amount", "acl_f_amount_plain"], ["close", "pl_f_close"], ["owner", "crw_owner"], ["next", "crw_next"], ["quiet", "dlx_quiet_word"]] as const).map(([k, w]) => `<label class="of-check"><input type="checkbox" data-act="of:pl:card:${k}"${this.card.has(k) ? " checked" : ""}><span>${plEsc(this.t(w))}</span></label>`).join("");
     const byCur = new Map<string, number>();
-    for (const row of f.deals) { const d = this.deals.deal(Number(row.id))!; byCur.set(d.currency, (byCur.get(d.currency) ?? 0) + row.weighted); }
+    for (const row of f.deals) { const d = this.deals.deal(Number(row.id))!; if (only && d.pipeline !== only) continue; byCur.set(d.currency, (byCur.get(d.currency) ?? 0) + row.weighted); }
     const likely = [...byCur.entries()].map(([cur, v]) => majorText(v, cur)).join(" + ") || majorText(0, seen[0]!.currency);
-    return `${this.top("crm_pipeline")}<p class="note">${plEsc(this.t("of_forecast", { amount: likely }))} · ${plEsc(this.t("of_estimate"))}</p><div class="of-board">${cols}</div>`;
+    return `${this.top("crm_pipeline")}<p class="note">${plEsc(this.t("of_forecast", { amount: likely }))} · ${plEsc(this.t("of_estimate"))}</p>${this.pipeChoice("plBP", "b_pipe")}<p class="note">${plEsc(this.t("dlx_drag"))}</p><div class="of-board">${cols}</div>
+      <details class="of-form"${this.f["o_card"] ? " open" : ""}><summary>${plEsc(this.t("dlx_card"))}</summary><div class="ivd-ticks">${ticks}</div></details>`;
+  }
+  private sourceWord(x: string): string { return !x ? this.t("dlx_unknown") : LEAD_SOURCES.includes(x) ? this.t(`ld_src_${x}`) : x; }
+  private figureAsk(): { from?: string; to?: string; pipeline?: string } { return { ...(this.f["g_from"] ? { from: this.f["g_from"] } : {}), ...(this.f["g_to"] ? { to: this.f["g_to"] } : {}), ...(this.f["g_pipe"] ? { pipeline: this.f["g_pipe"] } : {}) }; }
+  /** How the deals went: each step, won against lost, the days they took and where they came from. */
+  private figures(): string {
+    const F = this.deals.figures(this.who, this.figureAsk()), only = this.f["g_pipe"] || (this.deals.pipelines.length === 1 ? this.deals.pipelines[0]!.id : ""), dash = (n: number | null): string => (n === null ? "–" : String(n));
+    if (!this.deals.visible(this.who).length) return `${this.top("crm_figures")}<div class="of-empty"><p>${plEsc(this.t("pl_deals_empty"))}</p><div class="acl-acts"><button class="secondary" data-act="of:pl:go:crm_deals">${plEsc(this.t("pl_new_deal"))}</button></div></div>`;
+    const card = (k: string, v: string): string => `<div class="acl-card"><span>${plEsc(this.t(k))}</span><strong class="of-num">${plEsc(v)}</strong></div>`, pct = (bp: number | null): string => (bp === null ? "–" : `${Math.round(bp / 100)}%`);
+    return `${this.top("crm_figures")}<section class="of-form ivc-grid" aria-label="${plEsc(this.t("tc_find"))}">${this.pipeChoice("plGP", "g_pipe")}${this.field("plGF", "g_from", "dlx_from", "of_hint_date", "date")}${this.field("plGT", "g_to", "dlx_to", "of_hint_date", "date")}</section>
+      ${F.deals ? `<div class="acl-cards">${card("pl_deals", String(F.deals))}${card("of_stage_won", String(F.won))}${card("of_stage_lost", String(F.lost))}${card("dlx_rate", pct(F.winBp))}${card("dlx_d_won", dash(F.daysWon))}${card("dlx_d_lost", dash(F.daysLost))}</div>
+      <h2>${plEsc(this.t("dlx_steps"))}</h2>${this.table(["of_col_stage", "gr_col_reached", "dlx_went_on", "dlx_lost_here", "dlx_waiting", "dlx_days"], F.steps.map((x) => [plEsc(only ? this.stage(only, x.stage) : this.t(`of_stage_${x.stage}`)), String(x.reached), String(x.on), String(x.lost), String(x.waiting), dash(x.days)]))}
+      <h2>${plEsc(this.t("dlx_where"))}</h2>${this.table(["pl_f_source", "pl_deals", "of_stage_won", "dlx_won_sum"], F.sources.map((x) => [plEsc(this.sourceWord(x.source)), String(x.deals), String(x.won), plEsc(Object.entries(x.amounts).map(([c, v]) => majorText(v, c)).join(" + ") || "–")]))}${this.out("crm_figures")}` : `<p class="note">${plEsc(this.t("dlx_none"))}</p>`}`;
   }
 
   // ---- the deal room ---------------------------------------------------------------------------------------------------------
   private room(d: Deal): string {
     const D = this.deals, p = D.pipeline(d.pipeline)!, g = D.guide(d), contacts = this.crm().contactsAt(d.account), cname = (id: string): string => this.crm().contact(id)?.name ?? "";
-    const facts: [string, string][] = [["crl_f_account", this.crm().account(d.account)?.name ?? ""], ["pl_f_pipeline", p.name], ["of_col_stage", this.t(`of_stage_${d.stage}`)], ["acl_f_amount_plain", majorText(d.amount, d.currency)],
+    const facts: [string, string][] = [["crl_f_account", this.crm().account(d.account)?.name ?? ""], ["pl_f_pipeline", p.name], ["of_col_stage", this.stage(d.pipeline, d.stage)], ["acl_f_amount_plain", majorText(d.amount, d.currency)],
       ["pl_f_close", d.close], ["gl_f_owner", this.name(d.owner)]];
-    const exits = OPEN_STAGES.flatMap((s) => (p.exit[s] ?? []).map((q) => [plEsc(this.t(`of_stage_${s}`)), plEsc(q), d.answers[q] ? plEsc(this.t("dl_answered_by", { who: this.name(d.answers[q]!.by), date: d.answers[q]!.at }))
+    const exits = OPEN_STAGES.flatMap((s) => (p.exit[s] ?? []).map((q) => [plEsc(this.stage(d.pipeline, s)), plEsc(q), d.answers[q] ? plEsc(this.t("dl_answered_by", { who: this.name(d.answers[q]!.by), date: d.answers[q]!.at }))
       : `<button class="secondary" data-act="of:pl:ask:${encodeURIComponent(q)}">${plEsc(this.t("pl_mark_answered"))}</button>`]));
     const moves = (C_MOVES[d.stage] ?? []).filter((to) => to !== "won" && to !== "lost");
     const closing = d.stage === "won" ? "" : `<section class="of-form" aria-label="${plEsc(this.t("pl_close_deal"))}"><h3>${plEsc(this.t("pl_close_deal"))}</h3>
-      ${this.select("plOut", "c_outcome", "pl_f_outcome", [["won", this.t("of_stage_won")], ["lost", this.t("of_stage_lost")]])}
-      ${this.select("plReason", "c_reason", "acl_f_reason", this.words("dl_r_", [...new Set([...(this.pick("c_outcome", [["won", ""]]) === "won" ? WIN_REASONS : LOSS_REASONS)])]))}
+      ${this.select("plOut", "c_outcome", "pl_f_outcome", [["won", this.stage(d.pipeline, "won")], ["lost", this.stage(d.pipeline, "lost")]])}
+      ${this.select("plReason", "c_reason", "acl_f_reason", this.reasonsFor(this.pick("c_outcome", [["won", ""]])))}
       ${this.field("plComp", "c_competitor", "pl_col_competitor", "pl_hint_competitor")}${this.field("plCNote", "c_note", "pl_f_review", "pl_hint_review")}
       <div class="acl-acts"><button class="primary" data-act="of:pl:close">${plEsc(this.t("pl_close_deal"))}</button></div></section>`;
     const map = D.committeeMap(d.n)!, sh = (id: string) => d.committee.find((x) => x.contact === id)!;
@@ -265,24 +301,48 @@ export class PipeView {
     const team = `<ul class="rows">${d.team.map((m) => `<li class="crl-row"><span>${plEsc(this.name(m.who))}</span><span class="note">${plEsc(this.t(`dl_tr_${m.role}`))}</span></li>`).join("")}</ul>
       <div class="acl-acts">${this.select("plTW", "t_who", "pl_f_person", this.personOpts().filter(([id]) => !d.team.some((m) => m.who === id)))}${this.select("plTR", "t_role", "of_col_role", this.words("dl_tr_", DEAL_RULES.team_roles.filter((r) => r !== "owner")))}<button class="secondary" data-act="of:pl:member">${plEsc(this.t("pl_add_member"))}</button></div>`;
     return `<p><button class="link" data-act="of:pl:back">${plEsc(this.t("of_back_to_list"))}</button></p><h1>${plEsc(d.name)}</h1><p class="note">${plEsc(d.id)}</p>${this.sampleLine()}${this.people()}${this.noteHtml()}
-      <table class="of-table"><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${plEsc(this.t(k))}</th><td>${plEsc(v)}</td></tr>`).join("")}</tbody></table>
+      <table class="of-table"><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${plEsc(this.t(k))}</th><td>${plEsc(v)}</td></tr>`).join("")}</tbody></table>${this.quiet(d)}
+      ${this.changeForm(d)}${this.goodsForm(d)}
       ${d.stage === "won" || d.stage === "lost" ? "" : `<h2>${plEsc(this.t("pl_next"))}</h2>${g.steps.length ? `<ul class="rows">${g.steps.map((s) => `<li>${plEsc(s)}</li>`).join("")}</ul>` : `<p class="note">${plEsc(this.t("pl_no_playbook"))}</p>`}`}
       <h2>${plEsc(this.t("pl_gate"))}</h2><p class="note">${plEsc(this.t("pl_gate_how"))}</p>${exits.length ? this.table(["of_col_stage", "pl_col_question", "of_col_state"], exits) : `<p class="note">${plEsc(this.t("pl_no_questions"))}</p>`}
-      ${moves.length ? `<div class="acl-acts">${moves.map((to) => `<button class="secondary" data-act="of:pl:move:${to}">${plEsc(this.t("of_move_to", { stage: this.t(`of_stage_${to}`) }))}</button>`).join("")}</div>` : ""}${closing}
-      ${d.reviews.length ? `<h2>${plEsc(this.t("pl_reviews"))}</h2><ul class="rows">${d.reviews.map((r) => `<li><span>${plEsc([this.t(`of_stage_${r.outcome}`), this.t(`dl_r_${r.reason}`), r.competitor, r.note].filter(Boolean).join(" · "))}</span><span class="note">${plEsc(`${this.name(r.by)} · ${r.at}`)}</span></li>`).join("")}</ul>` : ""}
+      ${moves.length ? `<div class="acl-acts">${moves.map((to) => `<button class="secondary" data-act="of:pl:move:${to}">${plEsc(this.t("of_move_to", { stage: this.stage(d.pipeline, to) }))}</button>`).join("")}</div>` : ""}${closing}
+      ${d.reviews.length ? `<h2>${plEsc(this.t("pl_reviews"))}</h2><ul class="rows">${d.reviews.map((r) => `<li><span>${plEsc([this.stage(d.pipeline, r.outcome), this.reason(r.reason), r.competitor, r.note].filter(Boolean).join(" · "))}</span><span class="note">${plEsc(`${this.name(r.by)} · ${r.at}`)}</span></li>`).join("")}</ul>` : ""}
       <h2>${plEsc(this.t("pl_team"))}</h2><p class="note">${plEsc(this.t("pl_team_how"))}</p>${team}
       ${this.c.room?.(d) ?? ""}
       <h2>${plEsc(this.t("pl_committee"))}</h2>${committee}${committeeForm}
       <h2>${plEsc(this.t("pl_plan"))}</h2><p class="note">${plEsc(this.t("pl_plan_how"))}</p>${plan}
-      <section class="of-form" aria-label="${plEsc(this.t("pl_add_step"))}">${this.select("plPS", "ps_side", "pl_f_side", this.words("dl_side_", DEAL_RULES.plan_sides))}${this.field("plPT", "ps_text", "pl_f_step", "pl_hint_step")}${this.field("plPD", "ps_due", "pl_f_due", "of_hint_date", "numeric")}
+      <section class="of-form" aria-label="${plEsc(this.t("pl_add_step"))}">${this.select("plPS", "ps_side", "pl_f_side", this.words("dl_side_", DEAL_RULES.plan_sides))}${this.field("plPT", "ps_text", "pl_f_step", "pl_hint_step")}${this.field("plPD", "ps_due", "pl_f_due", "of_hint_date", "date")}
       <div class="acl-acts"><button class="secondary" data-act="of:pl:addstep">${plEsc(this.t("pl_add_step"))}</button></div></section>
       <h2>${plEsc(this.t("pl_docs"))}</h2>${d.docs.length ? `<ul class="rows">${d.docs.map((x) => `<li>${plEsc(x)}</li>`).join("")}</ul>` : `<p class="note">${plEsc(this.t("pl_docs_none"))}</p>`}
       <div class="acl-acts">${this.field("plDoc", "doc", "pl_f_doc", "pl_hint_doc")}<button class="secondary" data-act="of:pl:attach">${plEsc(this.t("pl_attach"))}</button></div>
       <h2>${plEsc(this.t("pl_close_date"))}</h2>${d.slips.length ? `<ul class="rows">${d.slips.map((s) => `<li><span>${plEsc(this.t("dl_slip_line", { from: s.from, to: s.to, n: s.days, reason: this.t(`dl_sl_${s.reason}`) }))}</span><span class="note">${plEsc(`${this.name(s.by)} · ${s.at}`)}</span></li>`).join("")}</ul>` : ""}
-      <section class="of-form" aria-label="${plEsc(this.t("pl_change_close"))}">${this.field("plNC", "nc_date", "pl_f_close", "of_hint_date", "numeric")}${this.select("plNR", "nc_reason", "pl_f_slip", [["", this.t("pl_slip_earlier")], ...this.words("dl_sl_", DEAL_RULES.slip_reasons)])}
+      <section class="of-form" aria-label="${plEsc(this.t("pl_change_close"))}">${this.field("plNC", "nc_date", "pl_f_close", "of_hint_date", "date")}${this.select("plNR", "nc_reason", "pl_f_slip", [["", this.t("pl_slip_earlier")], ...this.words("dl_sl_", DEAL_RULES.slip_reasons)])}
       <div class="acl-acts"><button class="secondary" data-act="of:pl:setclose">${plEsc(this.t("pl_change_close"))}</button></div></section>
       <h2>${plEsc(this.t("pl_competitors"))}</h2>${d.competitors.length ? `<ul class="rows">${d.competitors.map((x) => `<li>${plEsc(x)}</li>`).join("")}</ul>` : `<p class="note">${plEsc(this.t("pl_competitors_none"))}</p>`}
       <div class="acl-acts">${this.field("plCo", "co", "pl_col_competitor", "pl_hint_competitor")}<button class="secondary" data-act="of:pl:addcomp">${plEsc(this.t("pl_add_competitor"))}</button></div>`;
+  }
+
+  private changeForm(d: Deal): string {
+    return `<details class="of-form"${this.f["o_change"] ? " open" : ""}><summary>${plEsc(this.t("dlx_change"))}</summary><div class="ivc-grid">${this.field("plXN", "x_name", "pl_f_deal", "pl_hint_deal", "text", d.name)}${d.goods?.length ? "" : this.field("plXA", "x_amount", "acl_f_amount_plain", "of_hint_price", "decimal", majorText(d.amount, d.currency).replace(/ [A-Z]{3}$/, "").replace(/ /g, ""))}${this.select("plXO", "x_owner", "crw_owner", this.personOpts(), d.owner)}</div><div class="acl-acts"><button class="primary" data-act="of:pl:change">${plEsc(this.t("acl_save"))}</button></div></details>
+      <details class="of-form"><summary>${plEsc(this.t("dlx_copy"))}</summary><div class="ivc-grid">${this.field("plYN", "y_name", "pl_f_deal", "pl_hint_deal")}${this.field("plYC", "y_close", "pl_f_close", "of_hint_date", "date")}</div><div class="acl-acts"><button class="secondary" data-act="of:pl:copydeal">${plEsc(this.t("pl_open_deal"))}</button></div></details>`;
+  }
+  private goodsGrid(d: Deal): DataGrid {
+    if (this.gg?.n === d.n) return this.gg.g; const plain = (v: number, by: number, digits: number): string => { const w = Math.trunc(v / by), r = String(v % by).padStart(digits, "0").replace(/0+$/, ""); return r ? `${w}.${r}` : String(w); }, dig = digitsOf(d.currency);
+    const g = new DataGrid("gg", [{ key: "text", label: "of_item", kind: "text", hint: "pl_hint_product" }, { key: "qty", label: "of_quantity", kind: "amount", example: "2" }, { key: "price", label: "of_price", kind: "amount", example: "49.90" }, { key: "off", label: "so_f_disc", kind: "amount", example: "10" }], 1);
+    if (d.goods?.length) g.rows = d.goods.map((x) => ({ text: x.text, qty: plain(x.qty, 1000, 3), price: plain(x.price, 10 ** dig, dig), off: x.off ? plain(x.off, 100, 2) : "" })); this.gg = { n: d.n, g }; return g;
+  }
+  private goodsForm(d: Deal): string {
+    const L = d.goods ?? []; if (d.stage === "won") return L.length ? `<h2>${plEsc(this.t("dlx_goods"))}</h2><ul class="rows">${L.map((x) => `<li><span><bdi>${plEsc(x.text)}</bdi></span><span class="of-nowrap">${plEsc(majorText(dealLine(x), d.currency))}</span></li>`).join("")}</ul>` : "";
+    return `<h2>${plEsc(this.t("dlx_goods"))}</h2><p class="note">${plEsc(this.t("dlx_goods_how"))}</p>${this.goodsGrid(d).html(this.c.t, plEsc, "of:pl:grid")}<div class="acl-acts"><button class="secondary" data-act="of:pl:goods">${plEsc(this.t("acl_save"))}</button></div>`;
+  }
+  private saveGoods(d: Deal): void {
+    const dig = digitsOf(d.currency), rows = this.goodsGrid(d).filled(), L = rows.map((r): DealGood => ({ text: r["text"] ?? "", qty: parseAmount((r["qty"] ?? "").trim() || "1", 3) ?? 0, price: parseAmount(r["price"] ?? "", dig) ?? -1, off: (r["off"] ?? "").trim() ? parseAmount(r["off"]!, 2) ?? -1 : 0 }));
+    const r = this.deals.setGoods(d.n, L, this.who); this.why(r, "acl_ok_kept"); if (r.ok) this.gg = null;
+  }
+  /** A card dropped on, or sent to, another step; won and lost open the deal to say why. */
+  private moveTo(id: string, to: string): void {
+    const d = this.deals.byId(id); this.note = null; if (!d || !to || d.stage === to) return; if (to === "won" || to === "lost") { if (d.stage === "won") { this.note = { ok: false, text: this.t("dl_why_won") }; return; } this.dealOpen = d.n; this.f["c_outcome"] = to; delete this.f["c_reason"]; return; }
+    this.why(this.deals.move(d.n, to, this.who), "acl_ok_kept");
   }
 
   // ---- a sample, entered through the same actions ------------------------------------------------------------------------------
@@ -325,6 +385,11 @@ export class PipeView {
           rows: this.leads.leads.map((l) => [l.id, l.name, l.company, l.country, l.owner ? this.name(l.owner) : "", this.t(`ld_st_${l.state}`)]) } }]
       : [{ heading: this.t("pl_deals"), table: { head: [this.t("pl_f_deal"), this.t("crl_f_account"), this.t("of_col_stage"), this.t("acl_f_amount_plain"), this.t("pl_f_close")],
           rows: this.deals.visible(this.who).map((d) => [`${d.name} (${d.id})`, this.crm().account(d.account)?.name ?? "", this.t(`of_stage_${d.stage}`), majorText(d.amount, d.currency), d.close]) } }];
+    if (page === "crm_figures") {
+      const F = this.deals.figures(this.who, this.figureAsk()), dash = (n: number | null): string => (n === null ? "" : String(n));
+      sections.splice(0, 1, { heading: this.t("dlx_steps"), table: { head: ["of_col_stage", "gr_col_reached", "dlx_went_on", "dlx_lost_here", "dlx_waiting", "dlx_days"].map((k) => this.t(k)), rows: F.steps.map((x) => [this.t(`of_stage_${x.stage}`), String(x.reached), String(x.on), String(x.lost), String(x.waiting), dash(x.days)]) } },
+        { heading: this.t("dlx_where"), table: { head: ["pl_f_source", "pl_deals", "of_stage_won", "dlx_won_sum"].map((k) => this.t(k)), rows: F.sources.map((x) => [this.sourceWord(x.source), String(x.deals), String(x.won), Object.entries(x.amounts).map(([c, v]) => majorText(v, c)).join(" + ")]) } });
+    }
     return { title: this.t(`of_page_${page}`), about: [this.t("of_out_made", { date: this.c.today })], sections, lang: root?.lang || "en", dir: root?.dir === "rtl" ? "rtl" : "ltr", file: `${this.t(`of_page_${page}`)} ${this.c.today}` };
   }
 
@@ -345,7 +410,7 @@ export class PipeView {
   private openDeal(): void {
     const cur = (this.f["d_currency"] ?? "").trim().toUpperCase() || this.c.currency(), amount = parseAmount(this.f["d_amount"] ?? "", digitsOf(cur));
     const accounts = this.crm().liveAccounts(), pipes = this.deals.pipelines;
-    const r = this.deals.open({ name: this.f["d_name"] ?? "", account: this.f["d_account"] ?? accounts[0]?.id ?? "", pipeline: this.f["d_pipeline"] ?? pipes[0]?.id ?? "", amount: amount ?? -1, currency: cur, close: (this.f["d_close"] ?? "").trim(), owner: this.who }, this.who);
+    const r = this.deals.open({ name: this.f["d_name"] ?? "", account: this.f["d_account"] ?? accounts[0]?.id ?? "", pipeline: this.f["d_pipeline"] ?? pipes[0]?.id ?? "", amount: amount ?? -1, currency: cur, close: (this.f["d_close"] ?? "").trim(), owner: this.who, source: this.f["d_source"] ?? "" }, this.who);
     this.why(r, "pl_deal_opened");
     if (r.ok) { for (const k of ["d_name", "d_amount", "d_close"]) delete this.f[k]; this.dealOpen = Number(r.id); }
   }
@@ -356,7 +421,9 @@ export class PipeView {
       const c = (this.f[`p_chance_${s}`] ?? "").trim(); if (c) { const v = bp(c); chances[s] = v ?? -1; }
       exit[s] = (this.f[`p_exit_${s}`] ?? "").split("\n"); playbook[s] = (this.f[`p_book_${s}`] ?? "").split("\n");
     }
-    const id = `P${this.deals.pipelines.length + 1}`, r = this.deals.savePipeline({ id, name: this.f["p_name"] ?? "", chances, exit, playbook }, this.who);
+    const old = this.deals.pipeline(this.f["p_id"] ?? ""), id = old?.id ?? `P${this.deals.pipelines.length + 1}`, q = (this.f["p_quiet"] ?? (old?.quiet ? String(old.quiet) : "")).trim(), names = Object.fromEntries(STAGES.map((s) => [s, this.f[`p_step_${s}`] ?? old?.names?.[s] ?? ""]));
+    if (old) for (const s of OPEN_STAGES) { if (this.f[`p_chance_${s}`] === undefined && old.chances[s] !== undefined) chances[s] = old.chances[s]!; if (this.f[`p_exit_${s}`] === undefined) exit[s] = old.exit[s] ?? []; if (this.f[`p_book_${s}`] === undefined) playbook[s] = old.playbook[s] ?? []; }
+    const r = this.deals.savePipeline({ id, name: this.f["p_name"] ?? old?.name ?? "", chances, exit, playbook, names, quiet: q ? (/^\d{1,4}$/.test(q) ? Number(q) : 0) : null }, this.who);
     this.why(r, "acl_ok_kept");
     if (r.ok) for (const k of Object.keys(this.f)) if (k.startsWith("p_")) delete this.f[k];
   }
@@ -367,6 +434,17 @@ export class PipeView {
     if (k !== "grid") this.note = null;
     if (k === "sample") { this.loadSample(); this.jump = "crm_leads"; }
     else if (k === "go") this.jump = v;
+    else if (k === "grid" && v === "gg") { const d = this.deals.deal(n); if (d) this.goodsGrid(d).act(a.split(":").slice(3).join(":")); }
+    else if (k === "goods") { const d = this.deals.deal(n); if (d) this.saveGoods(d); }
+    else if (k === "change") {
+      const d = this.deals.deal(n)!, amount = this.f["x_amount"] === undefined ? undefined : parseAmount(this.f["x_amount"], digitsOf(d.currency)) ?? -1, r = this.deals.change(n, { ...(this.f["x_name"] === undefined ? {} : { name: this.f["x_name"] }), ...(amount === undefined ? {} : { amount }), ...(this.f["x_owner"] === undefined ? {} : { owner: this.f["x_owner"] }) }, who);
+      this.why(r, "acl_ok_kept"); if (r.ok) for (const x of ["x_name", "x_amount", "x_owner", "o_change"]) delete this.f[x]; else this.f["o_change"] = "1";
+    }
+    else if (k === "copydeal") { const r = this.deals.copy(n, this.f["y_name"] ?? "", (this.f["y_close"] ?? "").trim(), who); this.why(r, "pl_deal_opened"); if (r.ok) { delete this.f["y_name"]; delete this.f["y_close"]; this.dealOpen = Number(r.id); this.gg = null; } }
+    else if (k === "drop") this.moveTo(v, w);
+    else if (k === "card") { this.f["o_card"] = "1"; if (!this.card.delete(v)) this.card.add(v); }
+    else if (k === "editpipe" || k === "leavepipe") { for (const x of Object.keys(this.f)) if (x.startsWith("p_")) delete this.f[x]; if (v) this.f["p_id"] = v; }
+    else if (k === "reasons") { const R = this.deals.ownReasons, r = this.deals.setReasons({ won: (this.f["r_won"] ?? R.won.join("\n")).split("\n"), lost: (this.f["r_lost"] ?? R.lost.join("\n")).split("\n") }, who); this.why(r, "acl_ok_kept"); if (r.ok) { delete this.f["r_won"]; delete this.f["r_lost"]; } }
     else if (k === "grid") { const g = this.grid(v === "gm" ? "gm" : v === "gr" ? "gr" : "gl"), added = g.act(a.split(":").slice(3).join(":")); if (added > 0) this.note = { ok: true, text: this.t("of_grid_added", { n: added }) }; }
     else if (k === "saveleads") this.saveLeads();
     else if (k === "saverouting") this.saveRouting();
@@ -381,14 +459,14 @@ export class PipeView {
     else if (k === "convert") this.why(this.leads.convert(Number(v), who), "pl_converted");
     else if (k === "dq") this.why(this.leads.disqualify(Number(v), this.pick("dq", [[LEAD_DQ[0]!, ""]]), who), "acl_ok_kept");
     else if (k === "score") this.leads.score(Number(v));
-    else if (k === "deal") this.dealOpen = this.deals.byId(v)?.n ?? 0;   // a deal opens by its address (LODEAL-)
+    else if (k === "deal") { this.dealOpen = this.deals.byId(v)?.n ?? 0; for (const x of Object.keys(this.f)) if (/^[xy]_/.test(x)) delete this.f[x]; }   // a deal opens by its address (LODEAL-)
     else if (k === "back") this.dealOpen = 0;
     else if (k === "opendeal") this.openDeal();
     else if (k === "savepipe") this.savePipe();
     else if (k === "ask") this.why(this.deals.answer(n, decodeURIComponent(a.split(":").slice(3).join(":")), who), "acl_ok_kept");
     else if (k === "move") this.why(this.deals.move(n, v, who), "acl_ok_kept");
     else if (k === "close") {
-      const outcome = this.pick("c_outcome", [["won", ""]]), reasons = outcome === "won" ? WIN_REASONS : LOSS_REASONS, reason = reasons.includes(this.f["c_reason"] ?? "") ? this.f["c_reason"]! : reasons[0]!;
+      const outcome = this.pick("c_outcome", [["won", ""]]), reasons = this.reasonsFor(outcome).map(([r]) => r), reason = reasons.includes(this.f["c_reason"] ?? "") ? this.f["c_reason"]! : reasons[0]!;
       this.why(this.deals.move(n, outcome, who, { reason, competitor: this.f["c_competitor"] ?? "", note: this.f["c_note"] ?? "" }), "acl_ok_kept");
     }
     else if (k === "member") {
@@ -413,9 +491,21 @@ export class PipeView {
     if (!key.startsWith("of:pl:")) return false;
     const rest = key.slice("of:pl:".length);
     if (rest === "who") { if (ACC_PEOPLE.some((p) => p.id === value)) { this.who = value; this.dealOpen = this.dealOpen && this.deals.deal(this.dealOpen) && this.deals.maySee(value, this.deals.deal(this.dealOpen)!) ? this.dealOpen : 0; } return true; }
+    if (rest.startsWith("cardmove:")) { this.moveTo(rest.slice(9), value); return true; }
+    if (rest.startsWith("grid:gg:")) { const d = this.deals.deal(this.dealOpen); if (d) this.goodsGrid(d).input(rest.slice(5), value); return true; }
     if (rest.startsWith("grid:")) { const id = rest.slice(5, 7) as "gl" | "gm" | "gr"; this.grid(id).input(rest.slice(5), value); return true; }
     if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
     return true;
   }
+}
+/** A deal's card may be dragged to another step with a mouse; every card has the same choice as a list, for keys, touch and screen
+ *  readers. A drop presses "of:pl:drop", so it goes through the same rules as every other move. */
+let dealDragged = "", dealDragOn = false;
+function wireDealDrag(): void {
+  if (dealDragOn || typeof document === "undefined") return; dealDragOn = true; const near = (e: Event, sel: string): HTMLElement | null => (e.target instanceof Element ? e.target.closest<HTMLElement>(sel) : null), clear = (): void => { for (const x of document.querySelectorAll(".of-col.over")) x.classList.remove("over"); };
+  document.addEventListener("dragstart", (e) => { const c = near(e, "[data-deal-card]"); dealDragged = c?.dataset["dealCard"] ?? ""; if (dealDragged) e.dataTransfer?.setData("text/plain", dealDragged); });
+  document.addEventListener("dragover", (e) => { const c = near(e, "[data-deal-drop]"); if (!c || !dealDragged) return; e.preventDefault(); clear(); c.classList.add("over"); });
+  document.addEventListener("dragend", () => { dealDragged = ""; clear(); });
+  document.addEventListener("drop", (e) => { const c = near(e, "[data-deal-drop]"), id = dealDragged; dealDragged = ""; clear(); if (!c || !id) return; e.preventDefault(); const b = document.createElement("button"); b.hidden = true; b.dataset["act"] = `of:pl:drop:${id}:${c.dataset["dealDrop"]}`; c.append(b); b.click(); b.remove(); });
 }
 const C_MOVES = (CRM as unknown as { pipelines: { moves: Record<string, string[]> } }).pipelines.moves;

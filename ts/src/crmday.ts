@@ -6,7 +6,7 @@
  *  a person or counts what a member of staff does. */
 import type { LiveCRM } from "./crmlive.js";
 
-export const CD_TYPES = ["note", "call", "meeting", "letter"] as const;
+export const CD_TYPES = ["note", "call", "meeting", "email", "letter"] as const;
 export const CD_LIMITS = { text: 2000, labels: 12, label: 40, files: 50, file_bytes: 10_485_760, repeat: 366, remind_days: 60, kinds: 20 } as const;
 export const CD_REPEATS = ["day", "week", "month", "year"] as const;
 export type CdRepeat = { unit: typeof CD_REPEATS[number]; n: number };

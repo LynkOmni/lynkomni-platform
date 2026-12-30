@@ -22,7 +22,14 @@ export const WIN_REASONS = DL.pipelines.reasons["won"] ?? [];
 export const LOSS_REASONS = DL.pipelines.reasons["lost"] ?? [];
 
 export interface DealPerson { id: string; role: string; team: string }
-export interface Pipeline { id: string; name: string; chances: Record<string, number>; exit: Record<string, string[]>; playbook: Record<string, string[]> }
+export interface Pipeline { id: string; name: string; chances: Record<string, number>; exit: Record<string, string[]>; playbook: Record<string, string[]>;
+  /** Own names for the steps (the register's name where none is given), and after how many days without a word an open deal is quiet (never, when empty). */
+  names?: Record<string, string>; quiet?: number | null }
+/** One line of goods on a deal: whole thousandths of a piece, whole minor units, whole basis points off. */
+export interface DealGood { text: string; qty: number; price: number; off: number }
+export const DL_LIMITS = { goods: 100, text: 200, name: 40, quiet: 365, reasons: 30 } as const;
+/** What one line comes to: rounded once, half away from nothing. */
+export const dealLine = (g: DealGood): number => Number((BigInt(g.qty) * BigInt(g.price) * BigInt(10000 - g.off) + 5_000_000n) / 10_000_000n);
 export interface Stakeholder { contact: string; role: string; influence: number; stance: string; reports_to: string | null }
 export interface PlanStep { n: number; side: string; text: string; due: string; owner: string; done: string | null }
 export interface Slip { from: string; to: string; days: number; reason: string; by: string; at: string }
@@ -32,7 +39,7 @@ export interface Deal {
   id: string;
   n: number; name: string; account: string; pipeline: string; stage: string; amount: number; currency: string; close: string; owner: string;
   team: { who: string; role: string }[]; committee: Stakeholder[]; plan: PlanStep[]; docs: string[]; answers: Record<string, { by: string; at: string }>;
-  competitors: string[]; slips: Slip[]; reviews: Review[]; history: { at: string; who: string; kind: string; from?: string; to?: string }[]; source: string;
+  competitors: string[]; slips: Slip[]; reviews: Review[]; history: { at: string; who: string; kind: string; from?: string; to?: string }[]; source: string; goods?: DealGood[];
 }
 /** What LynkProj may show of a deal's mutual action plan: a frozen copy. */
 export interface DealPlanCopy { readonly deal: string; readonly account: string; readonly close: string; readonly steps: readonly Readonly<PlanStep>[] }
@@ -40,6 +47,11 @@ export interface DealPlanCopy { readonly deal: string; readonly account: string;
 const dlDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 const dlDaysBetween = (a: string, b: string): number => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const idx = (s: string): number => STAGES.indexOf(s);
+
+export interface DealFigures {
+  deals: number; won: number; lost: number; open: number; daysWon: number | null; daysLost: number | null; winBp: number | null;
+  steps: { stage: string; reached: number; on: number; lost: number; waiting: number; days: number | null }[]; sources: { source: string; deals: number; won: number; amounts: Record<string, number> }[];
+}
 
 export class LiveDeals {
   deals: Deal[] = []; pipelines: Pipeline[] = [];
@@ -62,11 +74,22 @@ export class LiveDeals {
     if (!p.name.trim()) return { ok: false, why: "dl_why_name" };
     for (const [s, v] of Object.entries(p.chances)) if (!STAGES.includes(s) || !Number.isInteger(v) || v < 0 || v > 10000) return { ok: false, why: "dl_why_chance" };
     if ([...Object.keys(p.exit), ...Object.keys(p.playbook)].some((s) => !OPEN_STAGES.includes(s))) return { ok: false, why: "dl_why_stage" };
-    const copy: Pipeline = { id: p.id, name: p.name.trim(), chances: { ...p.chances }, exit: Object.fromEntries(Object.entries(p.exit).map(([k, v]) => [k, v.map((q) => q.trim()).filter(Boolean)])),
+    if (Object.entries(p.names ?? {}).some(([s, v]) => !STAGES.includes(s) || v.trim().length > DL_LIMITS.name)) return { ok: false, why: "dl_why_names" };
+    if (p.quiet !== undefined && p.quiet !== null && (!Number.isSafeInteger(p.quiet) || p.quiet < 1 || p.quiet > DL_LIMITS.quiet)) return { ok: false, why: "dl_why_quiet" };
+    const copy: Pipeline = { names: Object.fromEntries(Object.entries(p.names ?? {}).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v)), quiet: p.quiet ?? null, id: p.id, name: p.name.trim(), chances: { ...p.chances }, exit: Object.fromEntries(Object.entries(p.exit).map(([k, v]) => [k, v.map((q) => q.trim()).filter(Boolean)])),
       playbook: Object.fromEntries(Object.entries(p.playbook).map(([k, v]) => [k, v.map((q) => q.trim()).filter(Boolean)])) };
     const at = this.pipelines.findIndex((x) => x.id === p.id);
     if (at >= 0) this.pipelines[at] = copy; else this.pipelines.push(copy);
     return { ok: true, id: p.id };
+  }
+  /** The step's own name in this pipeline, or "" to use the register's word. */
+  stepName = (pipeline: string, stage: string): string => this.pipeline(pipeline)?.names?.[stage] ?? "";
+  /** Reasons of the business's own beside the register's, for deals won and lost; only an owner or manager sets them. */
+  ownReasons: { won: string[]; lost: string[] } = { won: [], lost: [] };
+  setReasons(o: { won: readonly string[]; lost: readonly string[] }, who: string): Result {
+    const r = this.person(who)?.role; if (r !== "owner" && r !== "manager") return { ok: false, why: "dl_why_access" };
+    const tidy = (L: readonly string[], reg: readonly string[]): string[] => [...new Set(L.map((x) => x.trim()).filter((x) => x && !reg.includes(x)))], won = tidy(o.won, WIN_REASONS), lost = tidy(o.lost, LOSS_REASONS);
+    if ([won, lost].some((L) => L.length > DL_LIMITS.reasons || L.some((x) => x.length > DL_LIMITS.name))) return { ok: false, why: "dl_why_reasons" }; this.ownReasons = { won, lost }; return { ok: true };
   }
   pipeline = (id: string): Pipeline | undefined => this.pipelines.find((p) => p.id === id);
 
@@ -214,7 +237,7 @@ export class LiveDeals {
     const missing = this.gate(d, to);
     if (missing.length) return { ok: false, why: "dl_why_gate", missing };
     if (to === "won" || to === "lost") {
-      const reasons = to === "won" ? WIN_REASONS : LOSS_REASONS;
+      const reasons = to === "won" ? [...WIN_REASONS, ...this.ownReasons.won] : [...LOSS_REASONS, ...this.ownReasons.lost];
       if (!close || !reasons.includes(close.reason)) return { ok: false, why: "dl_why_reason" };
       const competitor = (close.competitor ?? "").trim();
       if (to === "lost" && close.reason === "competitor" && !competitor) return { ok: false, why: "dl_why_competitor" };
@@ -252,6 +275,39 @@ export class LiveDeals {
     if (o.amount !== undefined && o.amount !== d.amount) { const from = String(d.amount); d.amount = o.amount; this.step(d, who, "amount", { from, to: String(o.amount) }); }
     if (o.owner !== undefined && o.owner !== d.owner) { const from = d.owner; d.owner = o.owner; d.team = [{ who: o.owner, role: "owner" }, ...d.team.filter((m) => m.who !== o.owner && m.role !== "owner")]; this.step(d, who, "handed", { from, to: o.owner }); }
     return { ok: true, id: String(n) };
+  }
+  /** The goods of a deal; its amount becomes their sum. No goods leaves the amount as it was typed. */
+  setGoods(n: number, goods: readonly DealGood[], who: string): Result {
+    const d = this.mine(n, who); if (typeof d === "string") return { ok: false, why: d }; if (d.stage === "won") return { ok: false, why: "dl_why_won" }; if (goods.length > DL_LIMITS.goods) return { ok: false, why: "dl_why_goods" };
+    if (goods.some((g) => !g.text.trim() || g.text.length > DL_LIMITS.text || !Number.isSafeInteger(g.qty) || g.qty < 1 || !Number.isSafeInteger(g.price) || g.price < 0 || !Number.isInteger(g.off) || g.off < 0 || g.off > 10000)) return { ok: false, why: "dl_why_goods" };
+    d.goods = goods.map((g) => ({ ...g, text: g.text.trim() })); return goods.length ? this.change(n, { amount: d.goods.reduce((s, g) => s + dealLine(g), 0) }, who) : { ok: true, id: String(n) };
+  }
+  /** A new deal with the same customer, goods and amount; a won deal is final, so the next sale starts like this. */
+  copy(n: number, name: string, close: string, who: string): Result {
+    const d = this.mine(n, who); if (typeof d === "string") return { ok: false, why: d }; const r = this.open({ name, account: d.account, pipeline: d.pipeline, amount: d.amount, currency: d.currency, close, source: d.source }, who); if (r.ok && d.goods) this.deal(Number(r.id))!.goods = d.goods.map((g) => ({ ...g })); return r;
+  }
+  /** The last day something happened on a deal; written notes and calls are handed in. */
+  lastWord(d: Deal, written = ""): string { const h = d.history.at(-1)?.at ?? ""; return written > h ? written : h; }
+  /** Days without a word, when that is longer than the pipeline allows an open deal; else null. */
+  quietDays(d: Deal, written = ""): number | null { const q = this.pipeline(d.pipeline)?.quiet; if (!q || !OPEN_STAGES.includes(d.stage)) return null; const n = dlDaysBetween(this.lastWord(d, written), this.today()); return n > q ? n : null; }
+
+  // ---- figures ---------------------------------------------------------------------------------------------------------------------
+  /** How the deals a person sees went, for those opened from one day to another: each step with how many reached it, went on, were lost
+   *  there and wait there, and the whole days spent in it; won against lost; the days from opening to closing; and where they came from. */
+  figures(who: string, f: { from?: string; to?: string; pipeline?: string } = {}): DealFigures {
+    const L = this.visible(who).filter((d) => { const at = d.history[0]?.at ?? ""; return (!f.pipeline || d.pipeline === f.pipeline) && (!f.from || at >= f.from) && (!f.to || at <= f.to); }), steps = OPEN_STAGES.map((stage) => ({ stage, reached: 0, on: 0, lost: 0, waiting: 0, days: 0, left: 0 }));
+    let won = 0, lost = 0, daysWon = 0, daysLost = 0; const src = new Map<string, { source: string; deals: number; won: number; amounts: Record<string, number> }>();
+    for (const d of L) {
+      const path = d.history.filter((h) => ["opened", "stage"].includes(h.kind)).map((h) => ({ at: h.at, to: h.to ?? "new" })), seen = new Set<string>(), end = path.at(-1)!;
+      path.forEach((p, i) => {
+        const s = steps.find((x) => x.stage === p.to), next = path[i + 1]; if (!s) return; if (!seen.has(p.to)) { seen.add(p.to); s.reached++; } if (!next) { s.waiting++; return; }
+        s.days += dlDaysBetween(p.at, next.at); s.left++; if (next.to === "lost") s.lost++; else if (idx(next.to) > idx(p.to)) s.on++;
+      });
+      const days = dlDaysBetween(path[0]!.at, end.at); if (d.stage === "won") { won++; daysWon += days; } else if (d.stage === "lost") { lost++; daysLost += days; }
+      const row = src.get(d.source) ?? { source: d.source, deals: 0, won: 0, amounts: {} }; row.deals++; if (d.stage === "won") { row.won++; row.amounts[d.currency] = (row.amounts[d.currency] ?? 0) + d.amount; } src.set(d.source, row);
+    }
+    return { deals: L.length, won, lost, open: L.length - won - lost, daysWon: won ? Math.round(daysWon / won) : null, daysLost: lost ? Math.round(daysLost / lost) : null, winBp: won + lost ? Math.round((won * 10000) / (won + lost)) : null,
+      steps: steps.map(({ left, days, ...s }) => ({ ...s, days: left ? Math.round(days / left) : null })), sources: [...src.values()].sort((a, b) => b.deals - a.deals || a.source.localeCompare(b.source)) };
   }
   addCompetitor(n: number, name: string, who: string): Result {
     const d = this.mine(n, who);

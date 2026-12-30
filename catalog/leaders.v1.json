@@ -801,6 +801,27 @@
      "lynkomni": "A page for one person and one company that can be changed; notes, calls, meetings, letters and own kinds, found, changed and kept on top; tasks with day, hour, owner, repeat and reminder; my day and the month; files, labels, follow, copy, what is still missing and where they said yes",
      "built": true,
      "where": "crmday.ts, crmdayview.ts; pages crm_person, crm_day, crm_month"
+    },
+    {
+     "id": "lists_views",
+     "leader": "Lists with chosen columns, sorting, several filters, kept and shared views, boards and changes to many records at once",
+     "lynkomni": "Companies, people and deals in one table or board with chosen columns, sorting, filters that hold together or one by one and count days from today, kept lists for oneself or everyone that fill themselves; many changed at once and taken back where nobody changed them since; tasks for many, all work of one person given to another, records taken off and brought back",
+     "built": true,
+     "where": "crmlists.ts, crmlistview.ts; page crm_lists"
+    },
+    {
+     "id": "deal_daily",
+     "leader": "Deals dragged across a board, quiet deals marked, goods on a deal, own step names and reasons, and figures on steps, time to close and sources",
+     "lynkomni": "Cards dragged with a mouse or sent by the choice on the card, a chosen card content, quiet deals after the pipeline's own days, goods whose sum is the amount, own names for steps and own reasons, a deal changed or copied, and how deals go: each step, won against lost, days and where they came from",
+     "built": true,
+     "where": "deallive.ts, pipeview.ts; pages crm_pipeline, crm_deals, crm_figures"
+    },
+    {
+     "id": "reach",
+     "leader": "Email and call from a person's page, signature, several steps as one button, a person from a photo of a business card",
+     "lynkomni": "One email from the writer's own joined mailbox, only where they said yes, with their signature; a call through the call partner, written down by itself and never recorded; buttons of up to five steps, for oneself or everyone; a business card read into a person that somebody checks, the photo not kept. On practice partners until one is signed",
+     "built": true,
+     "where": "crmreach.ts, crmreachview.ts; pages crm_person, crm_contacts, crm_quick"
     }
    ],
    "tasks_target": 20,

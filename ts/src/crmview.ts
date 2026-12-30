@@ -28,6 +28,8 @@ export interface CrmCtx {
   /** The own fields a company holds (ts/src/shapelive.ts), read from the settings that are live. */
   ownFields?: (account: string) => [string, string][];
   /** The daily work with a customer (ts/src/crmdayview.ts): what was said, what comes next, files, labels; and changing the company. */
+  /** The photo of a business card (ts/src/crmreachview.ts). */
+  card?: () => string;
   daily?: (rec: string, recs: readonly string[]) => string; change?: (id: string) => string; dayNote?: () => string;
   /** Customer 360 (C360-003): each part a frozen copy from the service that owns it, with where it came from and when. */
   facets?: (customer: { name: string; emails: readonly string[] }) => C360Facet[];
@@ -35,11 +37,11 @@ export interface CrmCtx {
 export const CRM_PAGES = ["crm_list", "crm_orgs", "crm_contacts", "crm_duplicates", "crm_history"] as const;
 const crlEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const FIELD_WORD: Record<string, string> = { name: "crl_f_name", kind: "crl_f_kind", country: "crl_f_country", address: "crl_f_address", tz: "crl_f_tz", territory: "crl_f_territory", industry: "crl_f_industry",
-  lifecycle: "crl_f_lifecycle", plan: "crl_f_plan", parent: "crl_f_parent", email: "crl_f_email", phone: "crl_f_phone", title: "crl_f_title", channel: "crl_f_channel", lang: "crl_f_lang" };
+  lifecycle: "crl_f_lifecycle", plan: "crl_f_plan", parent: "crl_f_parent", owner: "crw_owner", email: "crl_f_email", phone: "crl_f_phone", title: "crl_f_title", channel: "crl_f_channel", lang: "crl_f_lang" };
 
 /** Lines other LynkCRM engines write on a customer's timeline (deals, their room and converted leads), said with the words those
  *  pages already use. The deal's own details stay with its team. */
-const DEAL_LINE: Record<string, string[]> = { deal_opened: ["pl_open_deal"], deal_team: ["pl_team"], deal_team_out: ["pl_team"], deal_committee: ["pl_committee"], deal_plan: ["pl_plan"], deal_plan_done: ["pl_plan", "of_done"], deal_document: ["pl_docs"],
+const DEAL_LINE: Record<string, string[]> = { deal_renamed: ["crl_f_name"], deal_amount: ["of_col_amount"], deal_handed: ["crw_owner"], deal_opened: ["pl_open_deal"], deal_team: ["pl_team"], deal_team_out: ["pl_team"], deal_committee: ["pl_committee"], deal_plan: ["pl_plan"], deal_plan_done: ["pl_plan", "of_done"], deal_document: ["pl_docs"],
   deal_answered: ["pl_gate"], deal_stage: ["of_col_stage"], deal_slipped: ["pl_close_date"], deal_close: ["pl_close_date"], deal_competitor: ["pl_competitors"], deal_meeting: ["dr_meeting"], deal_email: ["of_field_email"],
   lead_source: ["pl_col_lead", "pl_f_source"], lead_activity: ["pl_col_lead", "pt_col_activity"], converted_from_lead: ["pl_col_lead", "ld_st_converted"] };
 export class CrmView {
@@ -130,7 +132,7 @@ export class CrmView {
       <p class="note">${crlEsc(this.t("of_contacts_private"))}</p>${this.outRow("crm_contacts")}` : "";
     return `${this.top("crm_contacts")}<h2>${crlEsc(this.t("crl_add_contacts"))}</h2><p class="note">${crlEsc(this.t("crl_add_contacts_how"))}</p>
       ${this.gridOf("gc").html(this.c.t, crlEsc, "of:crm:grid", this.gcWhy)}
-      <div class="acl-acts"><button class="primary" data-act="of:crm:savecontacts">${crlEsc(this.t("crl_check_add"))}</button></div>${list}`;
+      <div class="acl-acts"><button class="primary" data-act="of:crm:savecontacts">${crlEsc(this.t("crl_check_add"))}</button></div>${this.c.card?.() ?? ""}${list}`;
   }
   private account360(a: Account): string {
     const owed = this.c.owedBy ? this.c.owedBy(a.name) : null;

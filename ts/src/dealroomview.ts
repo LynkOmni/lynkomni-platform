@@ -85,7 +85,6 @@ export class DrView {
     const X = this.X, who = this.who, dealName = (id: string): string => this.P.deals.byId(id)?.name ?? "";
     const top = `<h1>${drEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${drEsc(this.t("dr_sample_on"))}</span></p>` : ""}
       <label class="of-field acl-who" for="drWho"><span>${drEsc(this.t("acl_working_as"))}</span><select id="drWho" data-in="of:dr:who">${ACC_PEOPLE.map((p) => `<option value="${p.id}"${p.id === who ? " selected" : ""}>${drEsc(p.role === "owner" ? this.t(p.name) : `${this.t(p.name)} · ${this.t(`of_role_${p.role}`)}`)}</option>`).join("")}</select></label>${this.notice()}`;
-    if (!this.P.deals.deals.length) return `${top}<div class="of-empty"><p>${drEsc(this.t("dr_empty"))}</p>${this.acts([this.btn("sample", "bu_load_sample", "primary"), this.btn("go:crm_deals", "of_page_crm_deals")])}</div>`;
     const al = X.alertsFor(who).map((a) => [`${drEsc(this.t(a.message === "deal_mention" ? "dr_mentioned" : "dr_task_given"))}<br><span class="note">${this.when(a.at)}</span>`, `<button class="link" data-act="of:dr:open:${drEsc(a.id)}">${drEsc(dealName(a.deal))}</button>`, a.read ? drEsc(this.t("dr_read")) : `<strong>${drEsc(this.t("dr_new"))}</strong>`]);
     const tasks = X.mine(who).map((x) => this.taskRow(x, dealName(x.deal)));
     const conn = (["calendar", "email"] as const).map((s) => {
@@ -94,11 +93,13 @@ export class DrView {
       if (st === "none" || st === "ended" || st === "refused") a.push(this.btn(`ask:${s}`, "dr_connect", "primary")); else a.push(this.btn(`end:${s}`, "dr_end", "link"));
       return [drEsc(this.t(s === "email" ? "of_field_email" : "dr_calendar")), drEsc(this.t(DR_STATE[st]!)), X.available() ? `<span class="acl-acts">${a.join("")}</span>` : ""];
     });
+    const links = `<h2>${drEsc(this.t("dr_connections"))}</h2><p class="note">${drEsc(this.t("dr_consent_rule"))}</p>${this.table(["of_col_what", "of_col_state", "of_col_action"], conn)}`;
+    if (!this.P.deals.deals.length) return `${top}<div class="of-empty"><p>${drEsc(this.t("dr_empty"))}</p>${this.acts([this.btn("sample", "bu_load_sample", "primary"), this.btn("go:crm_deals", "of_page_crm_deals")])}</div>${X.available() ? links : ""}`;
     const last = X.pulls.filter((p) => p.who === who).at(-1), live = (["calendar", "email"] as const).some((s) => X.conn(who, s)?.state === "live");
     const wait = X.waiting.filter((w) => w.who === who).map((w) => `<section class="of-form"><p><strong>${drEsc(w.raw.subject)}</strong><br><span class="note">${drEsc(this.contacts(w.contacts))} · ${this.when(w.raw.at)}</span></p><p class="note">${drEsc(this.t("dr_choose"))}</p>${this.acts([...w.deals.map((d) => `<button class="secondary" data-act="of:dr:choose:${drEsc(w.id)}:${drEsc(d)}">${drEsc(dealName(d))}</button>`), `<button class="link" data-act="of:dr:choose:${drEsc(w.id)}:">${drEsc(this.t("dr_leave_out"))}</button>`])}</section>`).join("");
     return `${top}<h2>${drEsc(this.t("dr_messages"))}</h2>${al.length ? this.table(["of_col_what", "pl_f_deal", "of_col_state"], al) : `<p class="note">${drEsc(this.t("so_none"))}</p>`}
       <h2>${drEsc(this.t("dr_my_tasks"))}</h2>${tasks.length ? this.table(["ag_case_task", "gl_f_owner", "iv_col_due", "of_col_state"], tasks) : `<p class="note">${drEsc(this.t("so_none"))}</p>`}
-      <h2>${drEsc(this.t("dr_connections"))}</h2><p class="note">${drEsc(this.t("dr_consent_rule"))}</p>${this.table(["of_col_what", "of_col_state", "of_col_action"], conn)}
+      ${links}
       ${X.available() ? "" : `<p class="note">${drEsc(this.t("dr_soon"))}</p>`}${live ? this.acts([this.btn("pull", "dr_pull", "primary")]) : ""}${last ? `<p class="note">${drEsc(this.t("dr_pulled", { joined: last.joined, already: last.already + last.updated, left: last.left }))}</p>` : ""}
       ${wait ? `<h2>${drEsc(this.t("dr_waiting"))}</h2>${wait}` : ""}
       ${this.acts([this.btn("go:crm_deals", "of_page_crm_deals"), ...(this.sampleOn ? [] : [this.btn("sample", "bu_load_sample")])])}`;

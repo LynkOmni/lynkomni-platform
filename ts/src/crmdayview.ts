@@ -11,7 +11,9 @@ import { uploadHtml } from "./placeholder.js";
 import { sniffType } from "./drivers.js";
 
 type CrT = (k: string, v?: Record<string, string | number>) => string;
-export interface CrdCtx { t: CrT; icon: (id: string) => string; today: () => string; crm: () => LiveCRM; who: () => string; people: () => string; staff: () => [string, string][]; langs: () => [string, string][]; locale: () => string; openAccount: (id: string) => void; sample: () => void; deal: (id: string, who: string) => boolean }
+export interface CrdCtx { t: CrT; icon: (id: string) => string; today: () => string; crm: () => LiveCRM; who: () => string; people: () => string; staff: () => [string, string][]; langs: () => [string, string][]; locale: () => string; openAccount: (id: string) => void; sample: () => void; deal: (id: string, who: string) => boolean;
+  /** Writing to and calling this person, and the buttons that do several steps (ts/src/crmreachview.ts). */
+  reach?: { person: (id: string) => string; press: (rec: string) => string; note: () => string } }
 export const CRD_PAGES = ["crm_person", "crm_day", "crm_month"] as const;
 const crdEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CRD_MISS: Record<string, string> = { country: "gl_f_jurisdiction", address: "crl_f_address", industry: "crl_f_industry", territory: "gv_col_area", contact: "of_kind_contact", email: "of_field_email", phone: "crl_f_phone", title: "crl_f_title", lang: "crl_f_lang" };
@@ -40,7 +42,7 @@ export class CrdView {
   sections(rec: string, recs: readonly string[] = [rec]): string {
     const D = this.D, who = this.c.who(), L = D.labelsOf(rec), miss = D.missing(rec), E = D.about(recs, { type: this.f["w_type"] ?? "", words: this.f["w_words"] ?? "" }), many = D.about(recs).length > 0, T = D.open({ recs }), F = D.filesOf(rec); D.looked(rec, who);
     const kinds: [string, string][] = [...CD_TYPES, ...D.kinds].map((k) => [k, this.typeWord(k)]);
-    return `<div class="acl-acts">${this.btn(`follow:${rec}`, D.following(rec, who) ? "crd_unfollow" : "crd_follow")}</div>${L.length ? `<p class="crd-labels">${L.map((x) => `<span class="of-tag"><bdi>${crdEsc(x)}</bdi></span>`).join(" ")}</p>` : ""}
+    return `<div class="acl-acts">${this.btn(`follow:${rec}`, D.following(rec, who) ? "crd_unfollow" : "crd_follow")}</div>${this.c.reach?.press(rec) ?? ""}${L.length ? `<p class="crd-labels">${L.map((x) => `<span class="of-tag"><bdi>${crdEsc(x)}</bdi></span>`).join(" ")}</p>` : ""}
       ${miss.length ? `<p class="note">${crdEsc(this.t("crd_missing", { list: miss.map((k) => this.t(CRD_MISS[k]!)).join(", ") }))}</p>` : ""}
       <h2>${crdEsc(this.t("crd_next"))}</h2>${T.length ? this.taskList(T, false) : `<p class="note">${crdEsc(this.t("crd_no_tasks"))}</p>`}${this.taskForm(rec)}
       <h2>${crdEsc(this.t("crd_done_said"))}</h2><section class="of-form ivc-grid" aria-label="${crdEsc(this.t("crd_write"))}">${this.select("n_type", "crl_f_kind", kinds, "note")}${this.field("n_day", "of_col_date", this.t("of_hint_date"), this.c.today(), "date")}
@@ -70,7 +72,7 @@ export class CrdView {
   // ---- pages -----------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
     if (page !== this.shown) { if (this.shown) this.note = null; this.shown = page; this.f = {}; }
-    const top = `<h1>${crdEsc(this.t(`of_page_${page}`))}</h1>${this.c.people()}${this.noteHtml()}`; return page === "crm_person" ? this.onePerson(top) : page === "crm_day" ? this.day(top) : this.month(top);
+    const top = `<h1>${crdEsc(this.t(`of_page_${page}`))}</h1>${this.c.people()}${this.noteHtml()}${this.c.reach?.note() ?? ""}`; return page === "crm_person" ? this.onePerson(top) : page === "crm_day" ? this.day(top) : this.month(top);
   }
   private empty(): string { return `<div class="of-empty"><p>${crdEsc(this.t("crl_empty"))}</p><div class="acl-acts"><button class="primary" data-act="of:crm:go:crm_contacts">${crdEsc(this.t("crl_add_contacts"))}</button>${this.btn("sample", "crl_load_sample")}</div></div>`; }
   private grid(id: string): DataGrid {
@@ -85,7 +87,7 @@ export class CrdView {
       ${at.length ? `<ul class="rows">${at.map((x) => `<li><button class="link" data-act="of:crd:to:${crdEsc(x.a!.id)}"><bdi>${crdEsc(x.a!.name)}</bdi></button>${x.role ? `<span class="note"><bdi>${crdEsc(x.role)}</bdi></span>` : ""}</li>`).join("")}</ul>` : ""}
       <h2>${crdEsc(this.t("crd_details"))}</h2>${g.html(this.t, crdEsc, "of:crd:grid")}<section class="of-form ivc-grid" aria-label="${crdEsc(this.t("crd_details"))}">${this.select("c_lang", "crl_f_lang", [["", this.t("gl_none")], ...this.c.langs()], c.lang)}${this.select("c_channel", "crd_best", CRM_CHANNELS.map((k) => [k, this.t(`crd_ch_${k}`)]), c.channel)}${this.field("c_tz", "crl_f_tz", "Africa/Kigali", c.tz)}
         ${this.select("c_boss", "pl_f_reports", [["", this.t("gl_none")], ...all.filter((x) => x.id !== c.id && !this.under(x.id, c.id) && x.accounts.some((y) => c.accounts.some((z) => z.account === y.account))).map((x) => [x.id, x.name] as [string, string])], c.reports_to ?? "")}<div class="acl-acts">${this.btn("saveperson", "acl_save", "primary")}</div></section>
-      <h2>${crdEsc(this.t("crd_may"))}</h2><p class="note">${crdEsc(this.t("crd_may_how"))}</p><ul class="rows">${say}</ul>${this.sections(c.id)}`;
+      <h2>${crdEsc(this.t("crd_may"))}</h2><p class="note">${crdEsc(this.t("crd_may_how"))}</p><ul class="rows">${say}</ul>${this.c.reach?.person(c.id) ?? ""}${this.sections(c.id)}`;
   }
   private day(top: string): string {
     const who = this.c.who(), M = this.D.mine(who), N = this.D.news(who), part = (word: string, L: readonly CdTask[]): string => L.length ? `<h2>${crdEsc(this.t(word))} (${L.length})</h2>${this.taskList(L)}` : "";
