@@ -22,11 +22,11 @@ export class QyPut {
     try { from = i.selectionStart; to = i.selectionEnd; } catch { /* a control without a caret */ }
     return { act: a.dataset["qy"], id: a.id, card: card?.querySelector("h2")?.textContent ?? "", at: card ? [...card.querySelectorAll(CAN)].indexOf(a) : -1, from, to };
   }
-  /** The same control; when it is gone, such as a fix that was just approved, the next one of its card; at last the card's title. Never the start of the page. */
+  /** The same control; when it is gone, such as a fix that was just approved, the next one of its card that is not folded away; at last the card's title. Never the start of the page. */
   private back(el: HTMLElement, w: QpFocus): void {
     const same = w.act !== undefined ? [...el.querySelectorAll<HTMLElement>("[data-qy]")].find((x) => x.dataset["qy"] === w.act && !x.hasAttribute("disabled")) : w.id ? el.querySelector<HTMLElement>(`[id="${w.id}"]`) : null;
     if (same) { same.focus({ preventScroll: true }); if (w.from !== null) try { (same as HTMLInputElement).setSelectionRange(w.from, w.to); } catch { /* no caret here */ } return; }
-    const cards = [...el.querySelectorAll<HTMLElement>(".qv-card")], card = cards.find((x) => x.querySelector("h2")?.textContent === w.card), l = card ? [...card.querySelectorAll<HTMLElement>(CAN)] : [], next = l[Math.min(w.at, l.length - 1)], title = card?.querySelector("h2") ?? el.querySelector<HTMLElement>("h1, [role=heading]");
+    const cards = [...el.querySelectorAll<HTMLElement>(".qv-card")], card = cards.find((x) => x.querySelector("h2")?.textContent === w.card), l = card ? [...card.querySelectorAll<HTMLElement>(CAN)] : [], open = (x: HTMLElement): boolean => !x.closest("details:not([open])"), next = l.slice(Math.max(0, w.at)).find(open) ?? l.filter(open).pop(), title = card?.querySelector("h2") ?? el.querySelector<HTMLElement>("h1, [role=heading]");
     if (next) next.focus({ preventScroll: true }); else if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
   }
   /** What is required is said beforehand, what cannot be undone is asked once more, and a message stands beside the button it belongs to. */
