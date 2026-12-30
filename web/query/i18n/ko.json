@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "내 페이지와 AI 도우미",
   "qy_aa_came": "AI에서 온 방문",
@@ -30,6 +30,8 @@
   "qy_add": "내 웹사이트에 추가하기",
   "qy_add_code": "붙여 넣을 코드",
   "qy_add_sub": "한 번만 붙여 넣으세요. 웹사이트 모양에 맞는 방문자 집계기와 검색창이 생깁니다.",
+  "qy_adf": "AI 답변을 위해 먼저 할 일",
+  "qy_adf_sub": "로봇을 막는 것이 먼저, 그다음은 가장 많은 답변에 관련된 것입니다.",
   "qy_ae": "AI 답변 속 내 사실",
   "qy_ae_row": "답변 {b}개 중 {a}개가 맞음",
   "qy_ae_sub": "여기서는 내 사실 하나를 분명히 말한 답변만 셉니다.",

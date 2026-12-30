@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Halaman Anda dan asisten AI",
   "qy_aa_came": "Kunjungan dari AI",
@@ -30,6 +30,8 @@
   "qy_add": "Tambahkan ini ke situs Anda",
   "qy_add_code": "Kode untuk ditempel",
   "qy_add_sub": "Tempelkan ini sekali. Anda mendapat penghitung pengunjung dan kotak pencarian dengan gaya situs Anda.",
+  "qy_adf": "Yang dilakukan lebih dulu untuk jawaban AI",
+  "qy_adf_sub": "Yang menahan robot ada di depan, lalu yang menyangkut paling banyak jawaban.",
   "qy_ae": "Fakta Anda dalam jawaban AI",
   "qy_ae_row": "Benar dalam {a} dari {b} jawaban",
   "qy_ae_sub": "Di sini hanya dihitung jawaban yang dengan jelas menyebut salah satu fakta Anda.",

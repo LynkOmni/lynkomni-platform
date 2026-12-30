@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Au itulau ma fesoasoani AI",
   "qy_aa_came": "Asiasiga mai le AI",
@@ -30,6 +30,8 @@
   "qy_add": "Faʻaopoopo lenei mea i lau upega tafailagi",
   "qy_add_code": "Code e faʻapipiʻi",
   "qy_add_sub": "Faʻapipiʻi lenei mea na o le taimi e tasi. E te maua se faitau o tagata asiasi ma se pusa suʻesuʻe e foliga i lau upega tafailagi.",
+  "qy_adf": "Mea e muamua ona fai mo tali a le AI",
+  "qy_adf_sub": "E muamua le mea e taofi ai se roboti, ona sosoʻo lea ma le mea e aʻafia ai le tele o tali.",
   "qy_ae": "Au mea moni i tali a le AI",
   "qy_ae_row": "Saʻo i tali e {a} mai le {b}",
   "qy_ae_sub": "E na o tali e taʻu manino mai se tasi o au mea moni e faitauina iinei.",

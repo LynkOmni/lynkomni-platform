@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Kurasa zako na wasaidizi wa AI",
   "qy_aa_came": "Ziara kutoka AI",
@@ -30,6 +30,8 @@
   "qy_add": "Ongeza hii kwenye tovuti yako",
   "qy_add_code": "Msimbo wa kubandika",
   "qy_add_sub": "Bandika hii mara moja. Unapata kihesabu cha wageni na kisanduku cha utafutaji chenye mwonekano wa tovuti yako.",
+  "qy_adf": "Cha kufanya kwanza kwa majibu ya AI",
+  "qy_adf_sub": "Kinachozuia roboti huja kwanza, kisha kinachogusa majibu mengi zaidi.",
   "qy_ae": "Ukweli wako katika majibu ya AI",
   "qy_ae_row": "Sahihi katika majibu {a} kati ya {b}",
   "qy_ae_sub": "Hapa huhesabiwa tu majibu yanayotaja wazi ukweli wako mmoja.",

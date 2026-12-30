@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Az Ön oldalai és az AI-asszisztensek",
   "qy_aa_came": "Látogatások az AI-tól",
@@ -30,6 +30,8 @@
   "qy_add": "Tegye ki a webhelyére",
   "qy_add_code": "A beillesztendő kód",
   "qy_add_sub": "Illessze be ezt egyszer. Kap egy látogatásszámlálót és egy keresőmezőt a webhelye saját stílusában.",
+  "qy_adf": "Mit tegyen először az MI-válaszokért",
+  "qy_adf_sub": "Elöl áll, ami kizár egy robotot, utána az, ami a legtöbb választ érinti.",
   "qy_ae": "Az Ön tényei az AI-válaszokban",
   "qy_ae_row": "{b} válaszból {a} helyes",
   "qy_ae_sub": "Itt csak azok a válaszok számítanak, amelyek világosan kimondják az Ön egyik tényét.",

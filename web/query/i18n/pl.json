@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Twoje strony i asystenci AI",
   "qy_aa_came": "Wizyty od AI",
@@ -30,6 +30,8 @@
   "qy_add": "Dodaj to do swojej witryny",
   "qy_add_code": "Kod do wklejenia",
   "qy_add_sub": "Wklej to raz. Dostaniesz licznik odwiedzin i pole wyszukiwania w stylu Twojej witryny.",
+  "qy_adf": "Co zrobić najpierw dla odpowiedzi AI",
+  "qy_adf_sub": "Najpierw to, co nie wpuszcza robota, potem to, co dotyczy najwięcej odpowiedzi.",
   "qy_ae": "Twoje fakty w odpowiedziach AI",
   "qy_ae_row": "Poprawnie w {a} z {b} odpowiedzi",
   "qy_ae_sub": "Liczą się tu tylko odpowiedzi, które jasno podają jeden z Twoich faktów.",

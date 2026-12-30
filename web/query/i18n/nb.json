@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Sidene dine og KI-assistentene",
   "qy_aa_came": "Besøk fra KI",
@@ -30,6 +30,8 @@
   "qy_add": "Legg det til på nettstedet ditt",
   "qy_add_code": "Koden å lime inn",
   "qy_add_sub": "Lim inn dette én gang. Du får besøkstelleren og et søkefelt i nettstedets egen stil.",
+  "qy_adf": "Hva du bør gjøre først for AI-svar",
+  "qy_adf_sub": "Først det som stenger en robot ute, så det som berører flest svar.",
   "qy_ae": "Faktaene dine i KI-svar",
   "qy_ae_row": "Riktig i {a} av {b} svar",
   "qy_ae_sub": "Her teller bare svar som tydelig nevner ett av faktaene dine.",

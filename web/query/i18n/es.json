@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Sus páginas y los asistentes de IA",
   "qy_aa_came": "Visitas desde la IA",
@@ -30,6 +30,8 @@
   "qy_add": "Añádalo a su sitio web",
   "qy_add_code": "El código para pegar",
   "qy_add_sub": "Pegue esto una vez. Le da el contador de visitantes y un cuadro de búsqueda con el aspecto de su sitio web.",
+  "qy_adf": "Qué hacer primero para las respuestas de IA",
+  "qy_adf_sub": "Primero lo que deja fuera a un robot, luego lo que afecta a más respuestas.",
   "qy_ae": "Sus datos en las respuestas de IA",
   "qy_ae_row": "Correcto en {a} de {b} respuestas",
   "qy_ae_sub": "Aquí solo cuentan las respuestas que dicen con claridad uno de sus datos.",

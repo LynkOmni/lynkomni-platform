@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Shafukanka da mataimakan AI",
   "qy_aa_came": "Ziyarori daga AI",
@@ -30,6 +30,8 @@
   "qy_add": "Ƙara wannan a gidan yanar gizonka",
   "qy_add_code": "Lambar da za a liƙa",
   "qy_add_sub": "Liƙa wannan sau ɗaya. Za ka sami mai ƙidayar baƙi da akwatin bincike mai kama da shafinka.",
+  "qy_adf": "Abin da za a fara yi don amsoshin AI",
+  "qy_adf_sub": "Abin da yake hana robot shiga ne na farko, sannan abin da ya shafi amsoshi mafi yawa.",
   "qy_ae": "Bayananka a amsoshin AI",
   "qy_ae_row": "Daidai a amsoshi {a} daga {b}",
   "qy_ae_sub": "Amsoshin da suka fadi daya daga cikin bayananka a fili ne kadai ake kirgawa a nan.",

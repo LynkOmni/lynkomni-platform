@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Ang iyong mga pahina at mga AI assistant",
   "qy_aa_came": "Mga bisita mula sa AI",
@@ -30,6 +30,8 @@
   "qy_add": "Idagdag ito sa website mo",
   "qy_add_code": "Code na ipe-paste",
   "qy_add_sub": "Isang beses lang i-paste ito. Magkakaroon ka ng tagabilang ng bisita at search box na bagay sa website mo.",
+  "qy_adf": "Ano ang unang gagawin para sa mga sagot ng AI",
+  "qy_adf_sub": "Una ang humaharang sa isang robot, saka ang may kinalaman sa pinakamaraming sagot.",
   "qy_ae": "Ang iyong mga katotohanan sa mga sagot ng AI",
   "qy_ae_row": "Tama sa {a} sa {b} sagot",
   "qy_ae_sub": "Mga sagot lang na malinaw na nagsasabi ng isa sa iyong mga katotohanan ang binibilang dito.",

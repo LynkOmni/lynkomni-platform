@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "您的頁面和 AI 助理",
   "qy_aa_came": "來自 AI 的造訪",
@@ -30,6 +30,8 @@
   "qy_add": "新增到您的網站",
   "qy_add_code": "要貼上的程式碼",
   "qy_add_sub": "只需貼上一次。您會得到與網站風格一致的訪客計數器和搜尋框。",
+  "qy_adf": "為 AI 回答先做什麼",
+  "qy_adf_sub": "先是擋住機器人的問題，再是涉及最多回答的問題。",
   "qy_ae": "AI 回答中關於您的事實",
   "qy_ae_row": "{b} 個回答中有 {a} 個正確",
   "qy_ae_sub": "這裡只統計明確說出您某項事實的回答。",

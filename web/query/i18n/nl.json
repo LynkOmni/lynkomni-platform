@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Uw pagina's en AI-assistenten",
   "qy_aa_came": "Bezoeken via AI",
@@ -30,6 +30,8 @@
   "qy_add": "Zet het op uw website",
   "qy_add_code": "De code om te plakken",
   "qy_add_sub": "Plak dit één keer. U krijgt de bezoekersteller en een zoekvak in de stijl van uw website.",
+  "qy_adf": "Wat eerst te doen voor AI-antwoorden",
+  "qy_adf_sub": "Eerst wat een robot buitenhoudt, daarna wat de meeste antwoorden raakt.",
   "qy_ae": "Uw feiten in AI-antwoorden",
   "qy_ae_row": "Juist in {a} van {b} antwoorden",
   "qy_ae_sub": "Hier tellen alleen antwoorden die een van uw feiten duidelijk noemen.",

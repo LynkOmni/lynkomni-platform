@@ -1410,6 +1410,8 @@
  "qy_lnp_over": "They ended on {d}. Ask your website for new ones and give them here.",
  "qy_lnp_why": "A line needs a name without spaces and a value. Five lines at most, and the website's address must begin with https.",
  "qy_yq_many": "Up to five groups, with a comma between them.",
+ "qy_adf": "What to do first for AI answers",
+ "qy_adf_sub": "What keeps a robot out stands first, then what touches most answers.",
  "qy_tb": "Many at once, side by side",
  "qy_tb_sub": "Your own pages, words and other websites, all in one list. No page is read for it.",
  "qy_tb_in": "One page or word on each line",

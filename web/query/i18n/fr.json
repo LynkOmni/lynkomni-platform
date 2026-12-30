@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Vos pages et les assistants IA",
   "qy_aa_came": "Visites venues de l'IA",
@@ -30,6 +30,8 @@
   "qy_add": "Ajoutez-le à votre site",
   "qy_add_code": "Le code à coller",
   "qy_add_sub": "Collez ceci une fois. Vous obtenez le compteur de visiteurs et un champ de recherche au style de votre site.",
+  "qy_adf": "Que faire d’abord pour les réponses de l’IA",
+  "qy_adf_sub": "D’abord ce qui bloque un robot, puis ce qui touche le plus de réponses.",
   "qy_ae": "Vos informations dans les réponses des IA",
   "qy_ae_row": "Juste dans {a} réponses sur {b}",
   "qy_ae_sub": "Seules comptent ici les réponses qui donnent clairement une de vos informations.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Impapuro zawe n'abafasha ba AI",
   "qy_aa_came": "Abasuye bavuye kuri AI",
@@ -30,6 +30,8 @@
   "qy_add": "Ongera ibi ku rubuga rwawe",
   "qy_add_code": "Kode yo gushyiraho",
   "qy_add_sub": "Bishyireho rimwe gusa. Ubona ikibara abashyitsi n'agasanduku k'ishakisha bisa n'urubuga rwawe.",
+  "qy_adf": "Icyo gukora mbere ku bisubizo bya AI",
+  "qy_adf_sub": "Ibibuza robo kwinjira biza mbere, hanyuma ibireba ibisubizo byinshi.",
   "qy_ae": "Amakuru yawe mu bisubizo bya AI",
   "qy_ae_row": "Ni byo mu bisubizo {a} kuri {b}",
   "qy_ae_sub": "Hano habarwa gusa ibisubizo bivuga neza rimwe mu makuru yawe.",

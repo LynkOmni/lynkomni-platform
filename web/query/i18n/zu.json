@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Amakhasi akho nabasizi be-AI",
   "qy_aa_came": "Ukuvakasha okuvela ku-AI",
@@ -30,6 +30,8 @@
   "qy_add": "Engeza lokhu kuwebhusayithi yakho",
   "qy_add_code": "Ikhodi yokunamathisela",
   "qy_add_sub": "Namathisela lokhu kanye. Uthola isibali sezivakashi nebhokisi losesho elifana newebhusayithi yakho.",
+  "qy_adf": "Okufanele kwenziwe kuqala ngezimpendulo ze-AI",
+  "qy_adf_sub": "Okuvimba irobhothi kuza kuqala, bese kuba okuthinta izimpendulo eziningi kakhulu.",
   "qy_ae": "Amaqiniso akho ezimpendulweni ze-AI",
   "qy_ae_row": "Kulungile ezimpendulweni ezingu-{a} kwezingu-{b}",
   "qy_ae_sub": "Lapha kubalwa kuphela izimpendulo ezisho ngokucacile elinye lamaqiniso akho.",

@@ -9156,6 +9156,7 @@ class QueryView {
             shares(t("qy_vm"), this.whoseBars());
             if (this.whoseWeeks().length > 1)
                 shares(t("qy_vp"), this.whoseWeeks());
+            shares(t("qy_adf"), this.firstForAi());
             shares(t("qy_xb"), this.bareRows());
             shares(t("qy_xc"), this.fadeRows());
             shares(t("qy_xd"), this.openedRows());
@@ -10013,6 +10014,14 @@ class QueryView {
             const i = this.nextPages()[Number(x)];
             if (i)
                 said(q.toWrite(this.who, this.w.site, i.word, i.month), "qy_said_kept");
+        }
+        else if (k === "aidogo") {
+            const y = this.firstForAi()[Number(x)];
+            if (y) {
+                this.page = y.page;
+                if (y.card)
+                    this.jumped = qvNamed(t(y.card));
+            }
         }
         else if (k === "planask")
             said(q.toWrite(this.who, this.w.site, a.slice(8), this.w.today.slice(0, 7)), "qy_said_kept");
@@ -11679,7 +11688,7 @@ ${this.jumpBox()}${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}
             ["found", t("qy_found", { n: this.many("findings") }), "site", wrong.map(([name, x]) => ({ name, text: `${this.said(x.f)[1]} · ${t("qy_oc_n", { n: x.pages.size })}` }))],
             ["facts", t("qy_fc"), "answers", q.facts(w.site).filter((f) => f.was?.length).map((f) => ({ name: f.name, text: this.oldFacts(f).join(" · ") }))],
             ["rules", t("qy_rl"), "site", this.ruleRows().filter((_, i) => this.figNow().rules[i].broken).map((x) => ({ name: x.name, text: [x.what, x.text, x.shown].filter(Boolean).join(" · ") }))],
-            ["lines", t("qy_lnp"), "setup", this.gateRows()], ["gone", t("qc_link_out_broken_s"), "site", this.goneRows()], ["fading", t("qy_fa"), "visitors", this.fadingRows()], ["heavy", t("qc_picture_heavy_s"), "site", this.heavyRows()], ["twins", t("qy_tw"), "site", this.twinRows()], ["seldom", t("qy_kb"), "ranks", this.seldomRows()], ["clash", t("qy_ka"), "ranks", this.clashRows()], ["unsaid", t("qy_us"), "ranks", this.unsaidRows()], ["swapped", t("qy_swp"), "ranks", this.swappedRows()],
+            ["lines", t("qy_lnp"), "setup", this.gateRows()], ["aido", t("qy_adf"), "answers", this.firstForAi()], ["gone", t("qc_link_out_broken_s"), "site", this.goneRows()], ["fading", t("qy_fa"), "visitors", this.fadingRows()], ["heavy", t("qc_picture_heavy_s"), "site", this.heavyRows()], ["twins", t("qy_tw"), "site", this.twinRows()], ["seldom", t("qy_kb"), "ranks", this.seldomRows()], ["clash", t("qy_ka"), "ranks", this.clashRows()], ["unsaid", t("qy_us"), "ranks", this.unsaidRows()], ["swapped", t("qy_swp"), "ranks", this.swappedRows()],
             ["write", t("qy_wp_now"), "words", q.writing(w.site).filter((x) => !x.page && x.month <= now).map((x) => ({ name: qvApart(x.word), text: this.monthName(x.month) }))]
         ];
         return all.filter(([, , go, l]) => l.length && this.pages().includes(go)).map(([id, name, go, l]) => ({ id, name, go, all: l.length, rows: l.slice(0, 3).map((x) => ({ name: x.name, text: x.text })) }));
@@ -12527,6 +12536,33 @@ ${this.card(t("qy_lk_in"), `${this.choose("lkof", t("qy_lk_of"), [["", t("qy_lk_
     }
     /** In what role each name stands, by the order of the names and the business's own words; the five numbers add up to all answers. */
     roleRows() { const t = this.c.t; return (this.airs().roles?.rows ?? []).map(([name, ...n]) => ({ name: name ? qvApart(name) : t("qy_lk_mine"), text: n.map((v, i) => `${t(`qy_fo_${["only", "first", "among", "bad", "not"][i]}`)}: ${this.c.num(v)}`).join(" · ") })); }
+    /** What can be done so that AI assistants name the business more often and rightly, taken from the cards of this page: what keeps a robot out stands first, then what touches most answers, last what no answer can tell the size of. */
+    firstForAi() {
+        const t = this.c.t, R = this.airs(), n = (v) => this.c.num(v), shut = new Map(), wrong = new Map(), taken = new Set(this.w.live.writing(this.w.site).map((x) => x.word)), lost = new Set((R.lost ?? []).map((x) => x.question));
+        for (const f of this.finds)
+            if (f.id === "closed_to_ai" || (f.id.startsWith("reader_") && f.group === "assistants")) {
+                const [a, b] = this.said(f), y = shut.get(a) ?? shut.set(a, { text: b, n: 0 }).get(a);
+                y.n++;
+            }
+        for (const { row, state } of this.wrongs())
+            if (row.state !== "right_now" && row.state !== "sent") {
+                const k = `${row.fact}: ${t("qy_wr_said", { a: qvApart(row.said), b: qvApart(row.right) })}`, y = wrong.get(k) ?? wrong.set(k, { text: state, n: 0 }).get(k);
+                y.n++;
+            }
+        const of = (kind, what, v) => [t(kind), what, t("qy_ai_own_n", { n: n(v) })].filter(Boolean).join(" · ");
+        const rest = [...[...wrong].map(([name, x]) => ({ name, text: of("qy_wrong", x.text, x.n), page: "answers", card: "qy_wrong", n: x.n })),
+            ...(R.lost ?? []).map((x) => ({ name: qvApart(x.question), text: of("qy_zi", x.rivals.map(qvApart).join(", "), x.asked), page: "answers", card: "qy_zi", n: x.asked, ...(taken.has(qyNorm(x.question)) ? {} : { plan: x.question }) })),
+            ...(R.behind ?? []).filter((x) => !lost.has(x.question)).map((x) => { const far = Math.max(...x.ahead.map((y) => y[1])) - x.mine; return { name: qvApart(x.question), text: of("qy_yg", x.ahead.map((y) => qvApart(y[0])).join(", "), far), page: "answers", card: "qy_yg", n: far }; }),
+            ...(R.bare?.n ? [{ name: t("qy_xb"), text: t("qy_ai_own_n", { n: n(R.bare.n) }), page: "answers", card: "qy_xb", n: R.bare.n }] : []),
+            ...(R.fades?.rows ?? []).map(([p, now, before]) => ({ name: qvApart(p), text: of("qy_xc", "", before - now), page: "answers", card: "qy_xc", n: before - now }))].filter((x) => x.n > 0).sort((a, b) => b.n - a.n || (a.name < b.name ? -1 : 1));
+        return [...[...shut].map(([name, x]) => ({ name, text: [x.text, ...(x.n > 1 ? [t("qy_oc_n", { n: n(x.n) })] : [])].join(" · "), page: "site", card: "", n: 0 })), ...rest, ...(R.unused?.rows ?? []).map(([p, w]) => ({ name: qvApart(p), text: `${t("qy_ev")} · ${qvApart(w)}`, page: "answers", card: "qy_ev", n: 0 }))].slice(0, 30);
+    }
+    firstCard() {
+        const t = this.c.t, l = this.firstForAi(), may = this.can("planask"), task = this.workList().some((x) => x.id === "aido") && this.w.live.hasTasks && this.can("worktask");
+        if (!l.length)
+            return "";
+        return this.card(t("qy_adf"), `${this.long("qy_adf", l.map((x, i) => { const body = `<b>${qvEsc(x.name)}</b><span>${qvEsc(x.text)}</span>`, open = this.btn(`aidogo:${i}`, t("qy_open"), "soft", ` aria-label="${qvEsc(`${t("qy_open")}: ${x.name}, ${t("qy_adf")}`)}"`); return x.plan && may ? `<li class="qv-fix"><b>${qvEsc(x.name)}</b><p class="qv-sub">${qvEsc(x.text)}</p><div class="qv-acts">${this.btn(`planask:${x.plan}`, t("qy_wp_do"), "main", ` aria-label="${qvEsc(`${t("qy_wp_do")}: ${x.name}, ${t("qy_adf")}`)}"`)}${open}</div></li>` : `<li class="qv-row"><span class="qv-main">${body}</span>${open}</li>`; }))}${!task ? "" : this.w.live.tasked(`work|${this.w.site}|aido`) ? `<p><span class="qv-lvl good">${qvEsc(t("qy_in_task"))}</span></p>` : this.btn("worktask:aido", t("qy_to_task"), "soft", ` aria-label="${qvEsc(`${t("qy_to_task")}: ${t("qy_adf")}`)}"`)}`, t("qy_adf_sub"));
+    }
     roleCard() { const t = this.c.t, l = this.roleRows(); return l.length ? this.card(t("qy_fo"), this.listOf(l), t("qy_fo_sub", { n: this.c.num(this.airs().roles.of) })) : ""; }
     citeCard() { const t = this.c.t, l = this.nameCites(); return l.length ? this.card(t("qy_ex"), this.listOf(l), t("qy_ex_sub")) : ""; }
     /** For each label: at how many of its words a rival stands higher than the business, and at how many lower, by the places in the lists brought in; a word counts only when both places are known. */
@@ -12637,7 +12673,7 @@ ${this.card(t("qy_lk_in"), `${this.choose("lkof", t("qy_lk_of"), [["", t("qy_lk_
     namedBars() { const auto = this.airs().assistants, own = this.page === "answers" && this.f["aione"] ? [] : qyNamed(this.w.live.noted(this.w.site)).filter((x) => !auto.some((y) => y.assistant === x.assistant)); return [...auto, ...own].map((x) => ({ name: qvApart(x.assistant), bp: x.high_bp ?? 0, text: x.low_bp === null || x.high_bp === null ? this.c.t("qy_no_data") : x.low_bp === x.high_bp ? this.pct(x.low_bp) : `${this.pct(x.low_bp)} – ${this.pct(x.high_bp)}` })); }
     answers() {
         const t = this.c.t, q = this.w.live, facts = q.facts(this.w.site), wrong = this.wrongs(), named = this.namedBars(), fact = facts.some((x) => x.name === this.f["anfact"]);
-        return `<div class="qv-cols">${this.card(t("qy_wrong"), wrong.length ? `<ul class="qv-list">${wrong.map(({ row, on, state }, i) => `<li class="qv-row qv-find"><span class="qv-main"><b>${qvEsc(qvApart(row.assistant))}: ${qvEsc(row.fact)}</b><span>${qvEsc(t("qy_wr_said", { a: qvApart(row.said), b: qvApart(row.right) }))}</span>${row.state === "right_now" ? "" : `<span>${qvEsc(on.length ? t("qy_wr_on", { p: on.map((p) => qvApart(new URL(p).pathname)).join(", ") }) : t("qy_wr_off"))}</span>`}<span>${qvEsc(state)}</span></span>${row.state === "draft" || row.state === "still_wrong" ? this.btn(`corrected:${i}`, t("qy_wr_do"), "soft", ` aria-label="${qvEsc(`${t("qy_wr_do")}: ${row.assistant}, ${row.fact}`)}"`) : ""}</li>`).join("")}</ul>` : `<p>${qvEsc(t("qy_wr_none"))}</p>`)}
+        return `<div class="qv-cols">${this.firstCard()}${this.card(t("qy_wrong"), wrong.length ? `<ul class="qv-list">${wrong.map(({ row, on, state }, i) => `<li class="qv-row qv-find"><span class="qv-main"><b>${qvEsc(qvApart(row.assistant))}: ${qvEsc(row.fact)}</b><span>${qvEsc(t("qy_wr_said", { a: qvApart(row.said), b: qvApart(row.right) }))}</span>${row.state === "right_now" ? "" : `<span>${qvEsc(on.length ? t("qy_wr_on", { p: on.map((p) => qvApart(new URL(p).pathname)).join(", ") }) : t("qy_wr_off"))}</span>`}<span>${qvEsc(state)}</span></span>${row.state === "draft" || row.state === "still_wrong" ? this.btn(`corrected:${i}`, t("qy_wr_do"), "soft", ` aria-label="${qvEsc(`${t("qy_wr_do")}: ${row.assistant}, ${row.fact}`)}"`) : ""}</li>`).join("")}</ul>` : `<p>${qvEsc(t("qy_wr_none"))}</p>`)}
 ${this.card(t("qy_named"), `${(this.w.ai.result.one?.length ?? 0) > 1 ? this.choose("aione", t("qy_an_who"), [["", t("qy_fi_all")], ...this.w.ai.result.one.map((x) => [x.name, qvApart(x.name)])]) : ""}` + (named.length ? this.bars(named) : `<p>${qvEsc(t("qy_no_data"))}</p>`), t("qy_nm_few", { n: QUERY_REG.answers.repeat_min }))}${this.spotRows().length ? this.card(t("qy_zg"), `${this.bars(this.spotRows())}${this.listOf(this.beforeRows())}`, t("qy_zg_sub")) : ""}${this.shareWeeks().length ? this.card(t("qy_zh"), this.bars(this.shareWeeks()), t("qy_zh_sub")) : ""}
 ${this.aiCards()}${this.seenCard()}${this.citesCard()}
 ${this.card(t("qy_an"), `${this.input("anwho", t("qy_an_who"), "LynkAssist")}${this.input("anq", t("qy_ask_label"), t("qy_an_q_h"))}${this.choose("annamed", t("qy_an_named"), [["yes", t("qy_an_y")], ["no", t("qy_an_n")]])}${facts.length ? this.choose("anfact", t("qy_an_fact"), [["", t("qy_an_none")], ...facts.map((x) => [x.name, x.name])]) : ""}${fact ? this.input("ansaid", t("qy_an_val"), this.c.num(3_000)) : ""}${this.btn("note", t("qy_keep_it"), "main")}`, t("qy_an_sub"))}

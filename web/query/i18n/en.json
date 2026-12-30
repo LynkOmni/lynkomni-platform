@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Your pages and AI assistants",
   "qy_aa_came": "Visits from AI",
@@ -30,6 +30,8 @@
   "qy_add": "Add it to your website",
   "qy_add_code": "The code to paste",
   "qy_add_sub": "Paste this once. It gives you the visitor counter and a search box in your website's own look.",
+  "qy_adf": "What to do first for AI answers",
+  "qy_adf_sub": "What keeps a robot out stands first, then what touches most answers.",
   "qy_ae": "Your facts in AI answers",
   "qy_ae_row": "Right in {a} of {b} answers",
   "qy_ae_sub": "Only answers that clearly state one of your facts count here.",

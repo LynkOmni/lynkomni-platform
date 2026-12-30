@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "P'anqaykikuna, AI yanapaqkunapas",
   "qy_aa_came": "AI nisqamanta watukuykuna",
@@ -30,6 +30,8 @@
   "qy_add": "Kayta web p'anqaykiman yapay",
   "qy_add_code": "K'askachina codigo",
   "qy_add_sub": "Kayta huk kutilla k'askachiy. Watukuq yupaqta, web p'anqayki hina rikchakuq maskana cajatapas chaskinki.",
+  "qy_adf": "AI kutichiykunapaq ñawpaqta imata ruwana",
+  "qy_adf_sub": "Robotta hark'aqmi ñawpaqpi, chaymantataq aswan achka kutichiykunata tupaq.",
   "qy_ae": "Chiqaqniykikuna AI kutichiykunapi",
   "qy_ae_row": "{b} kutichiymanta {a} allin",
   "qy_ae_sub": "Kaypiqa huk chiqaqniykita sut'ita niq kutichiykunallam yupasqa.",

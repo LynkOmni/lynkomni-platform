@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Ihre Seiten und KI-Assistenten",
   "qy_aa_came": "Besuche durch KI",
@@ -30,6 +30,8 @@
   "qy_add": "Auf Ihrer Website einbauen",
   "qy_add_code": "Der Code zum Einfügen",
   "qy_add_sub": "Fügen Sie dies einmal ein. Sie bekommen den Besucherzähler und ein Suchfeld im Stil Ihrer Website.",
+  "qy_adf": "Was für KI-Antworten zuerst zu tun ist",
+  "qy_adf_sub": "Zuerst steht, was einen Roboter aussperrt, danach, was die meisten Antworten betrifft.",
   "qy_ae": "Ihre Fakten in KI-Antworten",
   "qy_ae_row": "Richtig in {a} von {b} Antworten",
   "qy_ae_sub": "Hier zählen nur Antworten, die einen Ihrer Fakten eindeutig nennen.",

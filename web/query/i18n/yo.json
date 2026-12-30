@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Àwọn ojú ìwé yín àti àwọn olùrànlọ́wọ́ AI",
   "qy_aa_came": "Àbẹ̀wò láti AI",
@@ -30,6 +30,8 @@
   "qy_add": "Ẹ fi èyí kún ojúlé yín",
   "qy_add_code": "Kóòdù láti lẹ̀",
   "qy_add_sub": "Ẹ lẹ èyí lẹ́ẹ̀kan. Ẹ máa rí ẹ̀rọ ìkà àlejò àti àpótí ìwádìí tó bá ìrísí ojúlé yín mu.",
+  "qy_adf": "Ohun tó yẹ kí ẹ kọ́kọ́ ṣe fún ìdáhùn AI",
+  "qy_adf_sub": "Ohun tó ń dí róbọ́ọ̀tì lọ́wọ́ ló ṣáájú, lẹ́yìn náà ohun tó kan ìdáhùn tó pọ̀ jù.",
   "qy_ae": "Òtítọ́ yín nínú àwọn ìdáhùn AI",
   "qy_ae_row": "Ó tọ́ nínú ìdáhùn {a} lára {b}",
   "qy_ae_sub": "Àwọn ìdáhùn tó sọ ọ̀kan nínú òtítọ́ yín ní kedere nìkan ni a ń kà níbí.",

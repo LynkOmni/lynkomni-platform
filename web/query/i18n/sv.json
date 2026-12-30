@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Dina sidor och AI-assistenterna",
   "qy_aa_came": "Besök från AI",
@@ -30,6 +30,8 @@
   "qy_add": "Lägg till det på din webbplats",
   "qy_add_code": "Koden att klistra in",
   "qy_add_sub": "Klistra in detta en gång. Du får besöksräknaren och en sökruta i din webbplats egen stil.",
+  "qy_adf": "Vad du bör göra först för AI-svar",
+  "qy_adf_sub": "Först det som stänger ute en robot, sedan det som berör flest svar.",
   "qy_ae": "Dina fakta i AI-svar",
   "qy_ae_row": "Rätt i {a} av {b} svar",
   "qy_ae_sub": "Här räknas bara svar som tydligt säger något av dina fakta.",

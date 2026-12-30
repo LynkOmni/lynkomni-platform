@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Vaše stranice i VI asistenti",
   "qy_aa_came": "Posete od VI",
@@ -30,6 +30,8 @@
   "qy_add": "Dodajte to na svoj sajt",
   "qy_add_code": "Kod za lepljenje",
   "qy_add_sub": "Nalepite ovo jednom. Dobijate brojač posetilaca i polje za pretragu u izgledu vašeg sajta.",
+  "qy_adf": "Šta prvo uraditi za AI odgovore",
+  "qy_adf_sub": "Prvo stoji ono što ne pušta robota, a zatim ono što se tiče najviše odgovora.",
   "qy_ae": "Vaše činjenice u VI odgovorima",
   "qy_ae_row": "Tačno u {a} od {b} odgovora",
   "qy_ae_sub": "Ovde se broje samo odgovori koji jasno navode neku od vaših činjenica.",

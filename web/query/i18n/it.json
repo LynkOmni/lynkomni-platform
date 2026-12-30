@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
+ "source_sha256": "8d669361b716e61ce1861ce066bb2a728fa0e6ce7bc7dd3cf6a584426420a381",
  "texts": {
   "qy_aa": "Le Sue pagine e gli assistenti IA",
   "qy_aa_came": "Visite dall'IA",
@@ -30,6 +30,8 @@
   "qy_add": "Lo aggiunga al Suo sito",
   "qy_add_code": "Il codice da incollare",
   "qy_add_sub": "Lo incolli una volta. Le dà il contatore di visitatori e una casella di ricerca con l’aspetto del Suo sito.",
+  "qy_adf": "Che cosa fare prima per le risposte dell’IA",
+  "qy_adf_sub": "Prima ciò che tiene fuori un robot, poi ciò che tocca più risposte.",
   "qy_ae": "I Suoi dati nelle risposte dell'IA",
   "qy_ae_row": "Giusto in {a} risposte su {b}",
   "qy_ae_sub": "Qui contano solo le risposte che dicono chiaramente uno dei Suoi dati.",
