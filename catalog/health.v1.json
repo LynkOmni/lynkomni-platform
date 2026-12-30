@@ -9,7 +9,8 @@
   "danger_signs": "the clinical lead",
   "vaccine_dates": "the country's ministry",
   "cold_range": "the maker, on the product",
-  "tariff": "the insurer or the place"
+  "tariff": "the insurer or the place",
+  "illness_codes": "the owner of the classification, under its licence"
  },
  "roles": {
   "owner": [
@@ -221,6 +222,10 @@
    "clinical_lead",
    "nurse",
    "doctor"
+  ],
+  "letter": [
+   "doctor",
+   "clinical_lead"
   ]
  },
  "always_together": [
@@ -1254,5 +1259,75 @@
    "plan_heard",
    "dose_said"
   ]
+ },
+ "chart": {
+  "note": "What a clinic writes about a person beside the visit (section 121): details, signs, the note in parts, letters and a yes to a treatment. What a value may be is handed in; only its unit and how many places it has stand here.",
+  "details": [
+   "phone",
+   "address",
+   "own_no",
+   "id_no",
+   "call_name",
+   "call_who",
+   "call_phone"
+  ],
+  "longest": 200,
+  "details_never_in_the_record": true,
+  "sexes": [
+   "female",
+   "male",
+   "other"
+  ],
+  "signs": [
+   {
+    "id": "pulse",
+    "unit": "",
+    "places": 0
+   },
+   {
+    "id": "breaths",
+    "unit": "",
+    "places": 0
+   },
+   {
+    "id": "temp",
+    "unit": "°C",
+    "places": 1
+   },
+   {
+    "id": "upper",
+    "unit": "mmHg",
+    "places": 0
+   },
+   {
+    "id": "lower",
+    "unit": "mmHg",
+    "places": 0
+   },
+   {
+    "id": "oxygen",
+    "unit": "%",
+    "places": 0
+   },
+   {
+    "id": "weight",
+    "unit": "kg",
+    "places": 1
+   },
+   {
+    "id": "height",
+    "unit": "cm",
+    "places": 0
+   }
+  ],
+  "note_parts": [
+   "said",
+   "found",
+   "think",
+   "plan"
+  ],
+  "most_ready": 40,
+  "sick_note_never_says_why": true,
+  "a_yes_can_be_taken_back": true
  }
 }

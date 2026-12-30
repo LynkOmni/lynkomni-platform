@@ -54,6 +54,8 @@ class HealthDoor:
             "rules": (both, {}, lambda d, t, x: h().rules_for(d["id"], now=t)),
             "hand_name": (both, {"p": str, "name": str, "born": str}, lambda d, t, x: h().hand_name(d["id"], x["p"], x["name"], x["born"], now=t)),
             "names": (staff, {}, lambda d, t, x: h().names(d["id"], now=t)),
+            "hand_details": (staff, {"by": str, "p": str, "details": dict}, lambda d, t, x: h().hand_details(d["id"], x["by"], x["p"], x["details"], now=t)),
+            "details": (staff, {"by": str}, lambda d, t, x: h().details(d["id"], x["by"], now=t)),
             "asides": (staff, {"by": str}, lambda d, t, x: h().set_aside(d["place"], x["by"], now=t)),
             "settle": (staff, {"by": str, "ref": str, "take_in": bool}, lambda d, t, x: h().settle_aside(d["place"], x["by"], x["ref"], x["take_in"], now=t)),
             "person_code": (staff, {"by": str, "p": str}, lambda d, t, x: h().person_code(d["place"], x["by"], x["p"], now=t)),

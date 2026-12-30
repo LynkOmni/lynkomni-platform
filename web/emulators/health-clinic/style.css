@@ -60,3 +60,6 @@
 .tscreen .pcode { font: 700 26px/1.3 var(--font-heading); overflow-wrap: anywhere; }
 .tscreen .whose { display: flex; flex-direction: column; gap: 6px; padding-block: 6px; border-block-end: 1px solid var(--border-subtle); } .tscreen .whose .secondary { flex: 1 1 140px; }
 .tscreen .hd-code { font-size: 28px; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.sline { inline-size: 100%; max-inline-size: 420px; block-size: auto; } .sline polyline { fill: none; stroke: var(--brand-ink); stroke-width: 3; } .sline circle { fill: var(--brand-ink); }
+.tscreen .two { row-gap: 4px; } .tscreen .two > .field { grid-row: span 3; grid-template-rows: subgrid; row-gap: 4px; } .tscreen .two > .field > span:first-child { align-self: end; }   /* boxes in one row stand level, however long a label is */
+.tscreen .lines { columns: 260px; column-gap: 12px; } .tscreen .lines > .card { break-inside: avoid; margin-block-end: 12px; }

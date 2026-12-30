@@ -75,6 +75,7 @@ class HealthCloud:
         create table if not exists hc_fresh(n integer primary key autoincrement, owner text, box blob);
         create table if not exists hc_rows(place text, n integer, oid text, owner text, box blob, bh text, chain text, primary key(place, n), unique(place, oid));
         create table if not exists hc_names(place text, p text, box blob, primary key(place, p));
+        create table if not exists hc_details(place text, p text, box blob, primary key(place, p));
         create table if not exists hc_joined(place text, gone text, keep text, at integer, dev text, num integer, primary key(place, gone));
         create table if not exists hc_moved(place text, oid text, owner text, box blob, primary key(place, oid));
         create table if not exists hc_parted(place text, p text, primary key(place, p));
@@ -472,6 +473,14 @@ class HealthCloud:
         same = {p} | {x for x in set(up) | set(up.values()) if root(x) == root(p)}
         return [op for _, op in sorted(((n, dict(op, p=x)) for x in same for n, op in s._rows(place, owner=s._owner(place, x))), key=lambda r: r[0])]
 
+    def _root(s, place, p):
+        """The record that was kept, when this one was joined to another."""
+        up, seen = dict(s.db.execute("select gone, keep from hc_joined where place=? and keep is not null", (place,)).fetchall()), set()
+        while p in up and p not in seen:
+            seen.add(p)
+            p = up[p]
+        return p
+
     # ---- names, beside the record and never in it
     def hand_name(s, device, p, name, born="", now=None):
         """A device hands in the name of a person it registered. The answer is always the same, so a kiosk never learns who is known. When
@@ -514,6 +523,49 @@ class HealthCloud:
         if dev["kind"] != "staff":
             raise PermissionError("device")
         return s._names(dev["place"])
+
+    # ---- details, beside the record and never in it
+    def _staff_may(s, device, by, act, t):
+        dev = s._device(device, t)
+        if dev["kind"] != "staff" or s.role_at(dev["place"], by, t) not in H.CARE["can"][act]:
+            raise PermissionError("role")
+        return dev["place"]
+
+    def hand_details(s, device, by, p, details, now=None):
+        """Phone, address, numbers and the person to call: {field: {"v": words, "at": when}}. The newest of each wins, so a tablet that was
+        offline for days never puts an old number back. An empty one takes it away."""
+        t, R = s._t(now), H.CARE["chart"]
+        place = s._staff_may(device, by, H.REG["details"]["act"], t)
+        if not s._record(place, p):
+            raise KeyError("unknown")
+        for f, x in details.items():
+            if f not in R["details"] or not isinstance(x, dict) or set(x) != {"v", "at"} or not isinstance(x["v"], str) or len(x["v"]) > R["longest"] or type(x["at"]) is not int:
+                raise ValueError("details")
+        r = s.db.execute("select box from hc_details where place=? and p=?", (place, p)).fetchone()
+        have = json.loads((r and s._open(s._owner(place, p), r[0])) or "{}")
+        for f, x in details.items():
+            at = min(x["at"], (t + 600) * 1000)                # a clock that runs far ahead never wins for ever
+            if f not in have or have[f]["at"] <= at:
+                have[f] = {"v": " ".join(x["v"].split()), "at": at}
+        s.db.execute("insert or replace into hc_details values(?,?,?)", (place, p, s._lock(s._owner(place, p), json.dumps(have))))
+        s.db.commit()
+        return {"ok": True}
+
+    def _details(s, place, only=None):
+        """Of records that were joined, the newest of each detail counts."""
+        out = {}
+        for p, b in s.db.execute("select p, box from hc_details where place=? order by p", (place,)).fetchall():
+            root = s._root(place, p)
+            if only is not None and root != only:
+                continue
+            for f, y in json.loads(s._open(s._owner(place, p), b) or "{}").items():
+                if f not in out.setdefault(root, {}) or out[root][f]["at"] < y["at"]:
+                    out[root][f] = y
+        return out
+
+    def details(s, device, by, now=None):
+        """Only for a role that writes them down; the pharmacy and the laboratory never get them."""
+        return s._details(s._staff_may(device, by, H.REG["details"]["act"], s._t(now)))
 
     # ---- the person
     def person_code(s, place, by, p, now=None):
@@ -685,6 +737,11 @@ class HealthCloud:
                     medicines.add(op["d"]["item"])
                 elif op["kind"] == "field" and op["d"]["field"] in E["fields"]:
                     facts.setdefault(op["d"]["field"], set()).add(op["d"]["value"])
+            root = s._root(other, q)
+            d = s._details(other, root).get(root, {})
+            call = " · ".join(d[f]["v"] for f in ("call_name", "call_who", "call_phone") if d.get(f, {}).get("v"))
+            if call:
+                facts.setdefault("contact", set()).add(call)
         s._look(place, by, role, None, r[0], t, "emergency", str(why).strip())
         s.db.commit()
         s._tell_opened(r[0], t)
@@ -754,7 +811,8 @@ class HealthCloud:
             s.db.execute("update hc_rows set box=null where owner=?", (o,))
             s.db.execute("update hc_moved set box=null where owner=?", (o,))
             s.db.execute("delete from hc_keys where owner=?", (o,))
-            s.db.execute("delete from hc_names where place=? and p=?", (place, o.rsplit("/", 1)[1]))
+            for table in ("hc_names", "hc_details"):
+                s.db.execute(f"delete from {table} where place=? and p=?", (place, o.rsplit("/", 1)[1]))
         s.db.execute("delete from hc_links where place=? and p=?", (place, p))
         for f in s.on_erase:
             f(place, {o.rsplit("/", 1)[1] for o in owners} | {p})

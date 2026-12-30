@@ -117,5 +117,11 @@
  "mh_wrong_asked": "The clinic is asked to correct it.",
  "mh_cv_card": "Show my cover card",
  "mh_more": "Ask the doctor for more",
- "mh_more_wait": "Waiting for the doctor's answer"
+ "mh_more_wait": "Waiting for the doctor's answer",
+ "mh_temp": "Temperature",
+ "mh_upper": "Blood pressure, upper",
+ "mh_lower": "Blood pressure, lower",
+ "mh_oxygen": "Oxygen in the blood",
+ "mh_weight": "Weight",
+ "mh_height": "Height"
 }

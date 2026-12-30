@@ -306,6 +306,29 @@ class ThePerson(Case):
             self.assertEqual(h._record(place, A["one"]), [])
             self.assertTrue(h.verify(place))
 
+    def test_details_stand_beside_the_record_under_the_persons_own_key(self):
+        x = {"phone": {"v": "+250 720 123 456", "at": 5}, "call_name": {"v": "Bea  Uwase", "at": 5}, "call_phone": {"v": "+250 720 000 111", "at": 5}}
+        for who, d, e in (("pia", x, PermissionError), ("rex", {"diagnosis": {"v": "x", "at": 1}}, ValueError), ("rex", {"phone": "x"}, ValueError), ("rex", {"phone": {"v": "x" * 201, "at": 1}}, ValueError)):
+            with self.assertRaises(e):
+                self.h.hand_details("dev-d1", who, ALMA, d, now=T)
+        with self.assertRaises(KeyError):
+            self.h.hand_details("dev-d1", "rex", "nobody", x, now=T)
+        self.h.hand_details("dev-d1", "rex", ALMA, x, now=T)
+        self.h.hand_details("dev-d1", "nia", ALMA, {"phone": {"v": "+250 720 999 999", "at": 4}, "address": {"v": "12 Market Street", "at": 9}}, now=T)
+        d = self.h.details("dev-d1", "rex", now=T)[ALMA]
+        self.assertEqual({k: v["v"] for k, v in d.items()}, {"phone": "+250 720 123 456", "call_name": "Bea Uwase", "call_phone": "+250 720 000 111", "address": "12 Market Street"})
+        with self.assertRaises(PermissionError):
+            self.h.details("dev-d1", "pia", now=T)             # the pharmacy never gets them
+        raw = b"".join(bytes(r[0]) for r in self.h.db.execute("select box from hc_details").fetchall())
+        self.assertNotIn(b"Market", raw)
+        self.assertNotIn("Market", json.dumps([o["d"] for o in self.h._record(self.place, ALMA)]))
+        self.h.hand_details("dev-d1", "rex", ALMA, {"phone": {"v": "", "at": 10 ** 15}}, now=T)       # a clock years ahead
+        self.h.hand_details("dev-d1", "rex", ALMA, {"phone": {"v": "+1", "at": (T + 700) * 1000}}, now=T + 700)
+        self.assertEqual(self.h.details("dev-d1", "rex", now=T)[ALMA]["phone"]["v"], "+1")
+        self.assertEqual(self.h.emergency(self.place, "nia", self.h.emergency_code("acc-alma"), "Unconscious")["contact"], ["Bea Uwase · +250 720 000 111"])
+        self.h.erase(self.place, ALMA, "own", "cl")
+        self.assertEqual(self.h.db.execute("select count(*) from hc_details").fetchone()[0], 0)
+
     def test_the_same_name_is_only_ever_a_question(self):
         for a, b, same in ((("Jean Paul", "1961-02-03"), ("PAUL, Jéan", "1961-02-03"), True), (("Ama", "1961"), ("Ama", "1961-05-05"), True), (("Ama", "1961-05-06"), ("Ama", "1961-05-05"), False),
                            (("Ama", ""), ("Ama", "1961"), False), (("Ama", "1961"), ("Amy", "1961"), False), (("...", "1961"), ("!", "1961"), False)):

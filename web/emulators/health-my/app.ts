@@ -17,6 +17,7 @@ import { turnDevice } from "../../../ts/src/turn.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { qrSvg } from "../../../ts/src/qr.js";
 import { LiveMed } from "../../../ts/src/medcare.js";
+import { HEALTH_REG } from "../../../ts/src/health.generated.js";
 import { deliverOutput, outputsHtml } from "../../../ts/src/outputs.js";
 import type { DocSection, OutDoc, OutputKind } from "../../../ts/src/outputs.js";
 import type { MedWrong } from "../../../ts/src/medmine.js";
@@ -135,7 +136,7 @@ function visit(): string {
     ${part("vnotes", t("mh_notes"), x.notes.map((n) => row(n.text, n.by ?? "")))}
     ${part("vmeds", t("mh_medicines"), x.medicines.map((m) => row(`${m.item} · ${num(m.qty)}`, m.how ?? "")))}
     ${part("vtests", t("mh_tests"), x.tests.map(testRow))}
-    ${sg ? part("vsigns", t("mh_signs"), [...(sg["pulse"] ? [row(t("mh_pulse"), num(sg["pulse"]))] : []), ...(sg["breaths"] ? [row(t("mh_breaths"), num(sg["breaths"]))] : [])]) : ""}
+    ${sg ? part("vsigns", t("mh_signs"), [...(sg["pulse"] ? [row(t("mh_pulse"), num(sg["pulse"]))] : []), ...(sg["breaths"] ? [row(t("mh_breaths"), num(sg["breaths"]))] : []), ...HEALTH_REG.chart.signs.filter((y) => y.unit && sg[y.id]).map((y) => row(t(`mh_${y.id}`), `\u2066${new Intl.NumberFormat(C.locale(), { minimumFractionDigits: y.places }).format(sg[y.id]! / 10 ** y.places)} ${y.unit}\u2069`))]) : ""}
     ${part("vvac", t("mh_vaccines"), x.vaccines.map((v) => row(vaccineWord(v), "")))}${part("vref", t("mh_refer"), x.referrals.map((v) => row(v, "")))}${wrongPart(x.place, x.entry)}${outputsHtml(t, esc, "one")}${back("visits")}`;
 }
 /** Something here is wrong: one of three ways, nothing typed. The clinic's clinical lead looks; the old entry always stays readable. */

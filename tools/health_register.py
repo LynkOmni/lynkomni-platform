@@ -73,6 +73,9 @@ def problems(r):
     bo = r["board"]
     if not all(bo[k] is True for k in ("never_shows_a_name", "never_says_why", "never_calls_somebody_in_danger", "nobody_is_dropped")) or not 1 <= bo["voices"] <= 2:
         out.append("board: numbers only, never a name or a reason, staff go to somebody in danger, nobody is dropped, and at most two languages are read")
+    ch = r["chart"]
+    if not all(ch[x] is True for x in ("details_never_in_the_record", "sick_note_never_says_why", "a_yes_can_be_taken_back")) or any(set(x) != {"id", "unit", "places"} for x in ch["signs"]):
+        out.append("chart: details stay beside the record, a sick note never says why, a yes can be taken back, and no limit of a sign is written here")
     sd = r["supply_desk"]
     if not all(sd[x] is True for x in ("licence_stops", "a_flag_is_a_question", "ends_first_leaves_first", "every_batch_read", "two_people_for_controlled", "courier_never_told_what", "less_says_why", "recall_open_until_all_answer")):
         out.append("supply_desk: an ended licence stops, every batch is read, two people pack a controlled medicine, and a recall stays open until every place has answered")

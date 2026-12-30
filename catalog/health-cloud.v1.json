@@ -110,6 +110,12 @@
   },
     "problem": {"act": ["note"], "part": "notes"},
     "problem_over": {"act": ["note"], "part": "notes"},
+    "letter": {"act": ["letter"], "part": "notes"},
+    "letter_off": {"act": ["letter"], "part": "notes"},
+    "was_here": {"act": ["register"], "part": "visit"},
+    "consent": {"act": ["note"], "part": "notes"},
+    "ready": {"act": ["note"], "part": "stock"},
+    "ready_off": {"act": ["note"], "part": "stock"},
   "order": {
    "act": [
     "order"
@@ -881,6 +887,7 @@
  "kiosk_own_people": [
   "field"
  ],
+ "details": {"rule": "A person's phone, address, numbers and the person to call never enter the record's log. They are kept beside it, encrypted under the person's own key, and only a role that writes them down gets them. The newest of each detail wins, also from a tablet that was offline.", "act": "field"},
  "names": {
   "rule": "A name never enters the record's log. It is kept beside it, encrypted under the person's own key, and only the place's own staff devices get it. A kiosk hands a name in and always hears the same answer. A likely match is only shown to the desk, and a person says whether it is the same person.",
   "most": 5,

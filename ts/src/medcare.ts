@@ -59,7 +59,7 @@ export interface MedRx { id: string; p: string; item: string; qty: number; by: s
  *  law). null is a practice place: every part is there, on invented people only. A missing answer is never a yes. */
 export type MedLawPart = (typeof HEALTH_REG.law)[number];
 export type MedLaw = Readonly<Record<string, boolean | number>> | null;
-export interface MedOptions { law?: () => MedLaw; list?: MedList; limits?: MedLimits; tests?: readonly { id: string; unit: string; places: number; usual: { low: number; high: number } }[]; danger?: (signs: Record<string, number>) => MedColour | null }
+export interface MedOptions { law?: () => MedLaw; codes?: readonly { code: string; what: string }[]; list?: MedList; limits?: MedLimits; tests?: readonly { id: string; unit: string; places: number; usual: { low: number; high: number } }[]; danger?: (signs: Record<string, number>) => MedColour | null }
 
 export class LiveMed {
   readonly log: MedLog;
@@ -193,15 +193,15 @@ export class LiveMed {
     return out.sort((x, y) => rank[x.colour] - rank[y.colour] || x.at - y.at || (x.p < y.p ? -1 : 1));
   }
   /** A note is signed by the person who writes it. A correction shows the old one, who changed it and why. */
-  note(by: string, p: string, text: string, o: { topic?: string; fixes?: string; why?: string } = {}): MedR<{ id: string }> {
+  note(by: string, p: string, text: string, o: { topic?: string; fixes?: string; why?: string; parts?: Record<string, string> } = {}): MedR<{ id: string }> {
     if (!this.can(by, "note")) return mcNo("role");
     if (o.fixes && !o.why?.trim()) return mcNo("reason");
-    return { ok: true, id: this.put(by, p, "note", { text, topic: o.topic ?? null, fixes: o.fixes ?? null, why: o.why ?? null }).id };
+    return { ok: true, id: this.put(by, p, "note", { text, topic: o.topic ?? null, fixes: o.fixes ?? null, why: o.why ?? null, ...(o.parts ? { parts: o.parts } : {}) }).id };
   }
   /** A long illness, in the clinician's own words, until somebody writes that it is over. Extra-locked topics stay locked here too. */
-  problem(by: string, p: string, what: string, topic?: string): MedR<{ id: string }> { if (!this.can(by, "note")) return mcNo("role"); const w = what.trim(); if (!w) return mcNo("empty"); const old = this.problems(p).find((x) => x.over === null && x.what.toLowerCase() === w.toLowerCase()); return { ok: true, id: old?.id ?? this.put(by, p, "problem", { what: w, topic: topic ?? null }).id }; }
+  problem(by: string, p: string, what: string, topic?: string, code?: string): MedR<{ id: string }> { if (!this.can(by, "note")) return mcNo("role"); const w = what.trim(); if (!w) return mcNo("empty"); if (code !== undefined && !this.opt.codes?.some((x) => x.code === code)) return mcNo("not_on_list"); const old = this.problems(p).find((x) => x.over === null && x.what.toLowerCase() === w.toLowerCase()); return { ok: true, id: old?.id ?? this.put(by, p, "problem", { what: w, topic: topic ?? null, ...(code === undefined ? {} : { code }) }).id }; }
   problemOver(by: string, id: string): MedR { if (!this.can(by, "note")) return mcNo("role"); const o = this.all().find((x) => x.id === id && x.kind === "problem"); if (!o || this.problems(o.p).find((x) => x.id === id)?.over !== null) return mcNo("unknown"); this.put(by, o.p, "problem_over", { id }); return { ok: true }; }
-  problems(p: string): { id: string; what: string; by: string; since: number; over: number | null; locked: boolean }[] { const end = new Map(this.of(p, "problem_over").map((o) => [mcS(o.d.id), o.at])); return this.of(p, "problem").map((o) => ({ id: o.id, what: mcS(o.d.what), by: o.by, since: o.at, over: end.get(o.id) ?? null, locked: (HEALTH_REG.locked_topics as readonly string[]).includes(mcS(o.d.topic)) })); }
+  problems(p: string): { id: string; what: string; by: string; since: number; over: number | null; locked: boolean; code: string | null }[] { const end = new Map(this.of(p, "problem_over").map((o) => [mcS(o.d.id), o.at])); return this.of(p, "problem").map((o) => ({ id: o.id, what: mcS(o.d.what), by: o.by, since: o.at, over: end.get(o.id) ?? null, code: (o.d.code as string | undefined) ?? null, locked: (HEALTH_REG.locked_topics as readonly string[]).includes(mcS(o.d.topic)) })); }
   /** Every note as it reads today: a corrected one shows its newest words. */
   notes(p: string): { id: string; text: string; by: string; at: number }[] { const l = this.of(p, "note"), old = new Set(l.map((o) => o.d.fixes).filter(Boolean)); return l.filter((o) => !old.has(o.id)).map((o) => ({ id: o.id, text: mcS(o.d.text), by: o.by, at: o.at })); }
   seen(by: string, p: string): MedR { if (!this.can(by, "note")) return mcNo("role"); this.put(by, p, "seen", {}); return { ok: true }; }
