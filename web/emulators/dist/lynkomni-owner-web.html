@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8Umwqb3MksDLKmQB82JbaZuE51SEt7Mvtda8yHsLz0o=' 'sha256-b/xTUKyiq1HLffiPFSjj7+bpQIODZSyz5QW1HqOJN/E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8Umwqb3MksDLKmQB82JbaZuE51SEt7Mvtda8yHsLz0o=' 'sha256-b+cOb2wXf3EwLjAuO5FKC3OzEJlbjtkM1BA0WXQ3LdM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -151687,7 +151687,7 @@ function kalDraw(el, say, focus = false) {
             box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2;
     }
     if (focus || held)
-        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
+        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? `[data-cd="day:${o.at}"]` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
 }
 function kalPlace(pop, wrap) {
     pop.style.insetInlineStart = "0px";

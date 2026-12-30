@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-j0RHk+yWoxLc0KYTUKBpo/hSxhNNb+Qa9UwMyKy16oo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-a0MI9tPKcN2Ac0gI6pfuBl1dKVnZvWWKwRfSa7AwLUc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBet Betting Counter</title>
 <meta name="description" content="Interactive emulator of the LynkBet Betting Counter on LynkPOS: take a bet for a licensed operator, print its ticket, scan a ticket to check it, pay a small win from the drawer and refer a big win to head office.">
@@ -13328,7 +13328,7 @@ function kalDraw(el, say, focus = false) {
             box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2;
     }
     if (focus || held)
-        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
+        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? `[data-cd="day:${o.at}"]` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
 }
 function kalPlace(pop, wrap) {
     pop.style.insetInlineStart = "0px";

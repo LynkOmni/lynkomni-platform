@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-EZO23uX79pJ+DkPzVQ9HZQ1oP+jGSfwZkAYfR8fGgB4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xrsniVSn/Qu3bOCI7F7Ap7jGRs56jlZGiYdSrLxwjSc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Guard on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a guard carries at a gate with LynkGate: sign in with your own PIN, see who is expected, scan a visitor's pass, let the person in or out, open with a reason, and let a child leave school only with an adult the parents listed. A pass is checked with no connection, and LynkOmni recognises nobody by their face.">
@@ -14529,7 +14529,7 @@ function kalDraw(el, say, focus = false) {
             box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2;
     }
     if (focus || held)
-        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
+        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? `[data-cd="day:${o.at}"]` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
 }
 function kalPlace(pop, wrap) {
     pop.style.insetInlineStart = "0px";

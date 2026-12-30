@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-tPZiiqvKJPOaumAbGAwre8ZU3LexqGrm6Vaz5/mwKuk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NdPcJWsemss7jrryxHArSFsX3F7RToMJvsJ7R+7+4rA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCheck Scanner and Inspector on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone staff use to check with LynkCheck: sign in with your own PIN, scan or type the code on a paper, a ticket or a product label, let people in at a gate, and inspect what is due, with pictures and a signature. A code is checked on the phone with no connection, and a name is compared, never shown.">
@@ -14472,7 +14472,7 @@ function kalDraw(el, say, focus = false) {
             box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2;
     }
     if (focus || held)
-        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
+        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? `[data-cd="day:${o.at}"]` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
 }
 function kalPlace(pop, wrap) {
     pop.style.insetInlineStart = "0px";

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QYejq/qCq0DlWVY55CWDJMWok5jgu0HIwua/Vqenoog='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-V/A48h8A80gvmCtTEFhpTaqLG7IPSe7gLrumhD5es78='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Air Hangar on LynkTab</title>
 <meta name="description" content="Interactive emulator of the hangar tablet with LynkMotion Air: sign in with your own PIN, see which aircraft must stay on the ground, report a fault, write the repair, let a second person check it or send it back, sign inspections and see the hours of every aircraft. It works with no connection. It is advisory: the maintenance manual and the law decide.">
@@ -14014,7 +14014,7 @@ function kalDraw(el, say, focus = false) {
             box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2;
     }
     if (focus || held)
-        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
+        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? `[data-cd="day:${o.at}"]` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
 }
 function kalPlace(pop, wrap) {
     pop.style.insetInlineStart = "0px";
