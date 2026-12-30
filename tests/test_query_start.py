@@ -35,6 +35,12 @@ class Start(unittest.TestCase):
             if not self.b.step(T + i): break
         return self.b.report("m", S)
 
+    def test_what_chatgpt_says_about_the_business(self):
+        """By hand: all mentions and clicks first, then topics with their number; anything else is refused."""
+        good = [["*", 130, 17], ["Fresh bread", 58, None]]; go = lambda rows, day="2026-12-01": self.go("cites", site=S, kind="chat", day=day, rows=rows)
+        self.assertEqual(go(good), "accepted"); self.assertEqual(self.b.cites("m", S), [{"kind": "chat", "day": "2026-12-01", "rows": good}]); self.assertEqual(go([["*", 3, 900]], "2026-12-02"), "accepted")
+        for bad in ([["Fresh bread", 58, None]], [["*", 130, None]], [["*", 130, 17], ["Bread", 5, 2]], [["*", 130, 17], ["a@b.example", 5, None]], [["*", -1, 0]], [["*", 1, 1]] + [[f"t{i}", 1, None] for i in range(21)]): self.assertEqual(go(bad), "not_complete", bad)
+
     def test_own_pages_in_microsofts_ai_answers(self):
         go = lambda kind="search", day="2026-12-01", rows=(["Rye  Bread", 12, 240],), **x: self.go("cites", kind=kind, day=day, rows=[list(r) for r in rows], **x)
         self.assertEqual(go(role="viewer"), "not_allowed"); self.assertEqual([go(rows=r) for r in ((), (["a", 1],), (["a", -1, None],), (["a", 1, 10001],), (["ama@x.example", 1, None],), (["Rye", 1, None], ["rye", 2, None]))] + [go("page", rows=(["https://x.example/a", 1, None],)), go("page", rows=(["/a?b=1", 1, None],)), go("day", rows=(["2999-01-01", 1, None],)), go("other"), go(day="2999-01-01")], ["not_complete"] * 11)

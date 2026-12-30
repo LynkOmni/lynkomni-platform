@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { qyReadTitles } from "../src/queryfile.js";
-import { qyReadCites, qyReadSeen } from "../src/querycites.js";
+import { qyReadChat, qyReadCites, qyReadSeen } from "../src/querycites.js";
 import { qySift } from "../src/querysift.js";
 import { qyBranchSpots } from "../src/queryrank.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
@@ -298,4 +298,11 @@ test("Google's file by countries and devices in the reader's own language, and t
 test("a question a person typed is kept for the whole team and answered anew each time", () => {
   const v = make(), q = (v as unknown as { w: ReturnType<typeof qsWorld> }).w.live; v.act("who:Ama"); v.act("go:home"); v.f["ask"] = W["qy_ask_visits"]!; v.act("ask"); assert.ok(v.draw().includes('data-qy="askkeep"')); v.act("askkeep"); assert.deepEqual(q.views(q.sites.keys().next().value!).filter((x) => x.list === "ask").map((x) => x.set), [{ ask: W["qy_ask_visits"]! }]);
   assert.ok(!v.draw().includes('data-qy="askkeep"'), "kept once"); v.act("who:Joel"); v.act("go:home"); v.f["ask"] = ""; const b = /data-qy="(askgo:\d+)"/.exec(v.draw()); assert.ok(b); v.act(b[1]!); assert.equal(v.f["ask"], W["qy_ask_visits"]); assert.ok(v.draw().includes('class="qv-ans"')); v.act("who:Ama"); v.act("go:home"); v.act(b[1]!.replace("askgo", "viewout")); assert.ok(!v.draw().includes("askgo:"));
+});
+
+test("what to do at each website assistants use, and what ChatGPT says about the business", () => {
+  assert.deepEqual(qyReadChat("1,200", "17", "Fresh bread in Kigali; 58\n\nTop 10 cakes 22"), [["*", 1200, 17], ["Fresh bread in Kigali", 58, null], ["Top 10 cakes", 22, null]]); for (const [a, b, c] of [["x", "1", ""], ["1", "", ""], ["1", "1", "Bread"], ["1", "1", "a@b.example 4"]] as const) assert.equal(qyReadChat(a, b, c), null);
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live; v.act("who:Ama"); v.act("go:answers"); const html = v.draw(); assert.ok(html.includes(W["qy_sra_links"]!)); assert.ok(html.includes(W["qy_sch_row"]!.replace("{a}", "130").replace("{b}", "17"))); assert.ok(html.includes("58")); 
+  w.ai.result.cited.push({ name: "oven-notes.example", n: 6 }); assert.ok(v.draw().includes(W["qy_sra_ask"]!)); v.act("srcwish:oven-notes.example"); assert.ok(q.wishes(w.site).some((x) => x.host === "oven-notes.example")); assert.ok(v.draw().includes(W["qy_sra_noted"]!));
+  v.f["schm"] = "few"; v.act("chatkeep"); assert.equal(v.note!.box, "schm"); v.f["schm"] = "150"; v.f["schc"] = "20"; v.f["scht"] = "Rye bread; 9"; v.act("chatkeep"); assert.equal(v.note!.ok, true); assert.deepEqual(q.cites(w.site).find((x) => x.kind === "chat")!.rows, [["*", 150, 20], ["Rye bread", 9, null]]);
 });

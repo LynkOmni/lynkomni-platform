@@ -4030,6 +4030,7 @@
  "tongue_sets": {"links": 60, "shown": 20, "rule": "Pages that name each other as the same page in another language, each with whether it names all the others that name it. Only pages of the own website that were read are judged."},
  "cites": {
   "often": 100,
+  "topics": 20,
   "rows": 1000,
   "kept": 13,
   "days": 400,

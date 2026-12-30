@@ -5,9 +5,15 @@ import { asciiDigits } from "./codefield.js";
 import { qfNumber, qyLines } from "./queryfile.js";
 import { qyFault, qyNorm } from "./querywords.js";
 
-export type QyCiteKind = "search" | "page" | "day" | "gpage" | "gday" | "gland" | "gdev";
+export type QyCiteKind = "search" | "page" | "day" | "gpage" | "gday" | "gland" | "gdev" | "chat";
 /** [search, path or day, how often named, own part of all sources in basis points or null]; for Google (gpage, gday, gland, gdev): [path, day, country or device, how often shown, clicks or null]. */
 export type QyCiteRow = [key: string, n: number, share: number | null];
+/** What a person read off ChatGPT's own page about the business: "*" holds its mentions and clicks, every other row a topic with its number. null: something is no number, or a line has none. */
+export function qyReadChat(named: string, clicks: string, topics: string): QyCiteRow[] | null {
+  const whole = (x: string): number | null => { const n = asciiDigits(x).replace(/[\s.,\u066c\u202f'\u2019]/g, ""); return /^\d{1,9}$/.test(n) ? Number(n) : null; }, a = whole(named), b = whole(clicks); if (a === null || b === null) return null; const rows = new Map<string, QyCiteRow>([["*", ["*", a, b]]]);
+  for (const l of topics.split("\n").map((x) => x.trim()).filter(Boolean)) { const m = /^(.*?)[\s;,:\u061b\u060c\u3001\uff0c\uff1a\uff1b-]+(\p{Nd}[\p{Nd}.,\u066c\u202f'\u2019]*)$/u.exec(l), k = m ? m[1]!.replace(/\s+/g, " ").trim() : "", n = m ? whole(m[2]!) : null; if (!k || k === "*" || k.length > 60 || n === null || /[\\/@]/.test(k)) return null; rows.set(k, [k, n, null]); }
+  return rows.size > QUERY_REG.cites.topics + 1 ? null : [...rows.values()];
+}
 export const qyCiteDays = (k: string): boolean => k === "day" || k === "gday";
 export interface QyCites { kind: QyCiteKind; day: string; rows: QyCiteRow[] }
 
