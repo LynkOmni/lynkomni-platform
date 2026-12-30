@@ -7,7 +7,7 @@ import { LiveIdeas } from "../src/ideaslive.js";
 
 const DAY = 86400000, HOUR = 3600000, NOW = 1000 * DAY;
 const t = (k: string, v: Record<string, string | number> = {}): string => `${k}${Object.values(v).length ? `(${Object.values(v).join("|")})` : ""}`;
-const L: CcLook = { t, esc: (s) => s, lang: "en", day: (at) => `d${Math.floor(at / DAY)}`, service: (s) => s, country: (c) => c, title: (i) => i.title };
+const L: CcLook = { t, esc: (s) => s, lang: "en", day: (at) => `d${Math.floor(at / DAY)}`, service: (s) => s, country: (c) => c, person: (id: string) => id, title: (i) => i.title };
 const team = (): LiveIdeas => { const D = new LiveIdeas(); D.staff.set("noor", "feedback_lead"); D.staff.set("ben", "feedback_staff"); return D; };
 const add = (D: LiveIdeas, who: string, title: string, at: number, pub = true): string => { const r = D.suggest(who, { kind: "idea", service: "lynkpos", title, text: "", lang: "en", country: "RW", public: pub }, at); assert.ok(r.ok && "id" in r.value); return r.value.id; };
 

@@ -17,11 +17,12 @@ import { watchNames } from "../../../ts/src/names.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import type { SiteData } from "../../../ts/src/site.js";
-import { blogFactsFrom, deskForm, deskHtml, sampleBlog } from "../../../ts/src/blogview.js";
+import { blogFactsFrom, sampleBlog } from "../../../ts/src/blogview.js";
+import { deskForm, deskHtml } from "../../../ts/src/blogdesk.js";
 import { blMarkText, blNewPart, blPageName, blogEditAct, blogEditTyped } from "../../../ts/src/blogedit.js";
 import { letterAct, letterTyped } from "../../../ts/src/letterdesk.js";
 import { LiveLetter } from "../../../ts/src/letterlive.js";
-import type { Desk, DeskTab } from "../../../ts/src/blogview.js";
+import type { Desk, DeskTab } from "../../../ts/src/blogdesk.js";
 import type { BlBlock, BlKind, BlSubscriber, BlTopic } from "../../../ts/src/bloglive.js";
 
 declare const DATA: Build & { site: SiteData; blogArt: { light: string; dark: string } };

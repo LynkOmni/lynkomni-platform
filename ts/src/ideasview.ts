@@ -14,7 +14,7 @@ export type IdMode = "" | "suggest" | "rate" | "sent" | "rated" | "fault";
 
 /** The sample ideas a demo page shows on the board (labelled Sample), from words so they read in every language. */
 /** The words for what went wrong; a person never meets a staff-only refusal, so anything else reads as "no longer on the board". */
-const ID_ERR_WORDS = ["too_many", "signed_in_only", "empty", "no_screenshot_here", "not_found", "not_a_rating"];
+const ID_ERR_WORDS = ["too_many", "signed_in_only", "empty", "no_screenshot_here", "not_found", "not_a_rating", "private_words", "already_moving"];
 const idErrWord = (code: string): string => (ID_ERR_WORDS.includes(code) ? `fk_${code}` : "fk_not_found");
 const ID_SAMPLES: { key: string; service: string; status: IdStatus; votes: number; country: string; kind: IdKind }[] = [
   { key: "fk_s1", service: "lynkpos", status: "in_progress", votes: 41, country: "RW", kind: "idea" },
@@ -35,6 +35,11 @@ export class IdeasHost {
   ref = "";
   low = false;
   L = new LiveIdeas();
+  /** A page that can take a picture sets these (ts/src/ideaspage.ts); everywhere else an idea is sent in words. */
+  pictureBox: (() => string) | null = null;
+  picture: (() => string | null) | null = null;
+  /** The idea's own page, where the host has one. */
+  ideaLink: ((id: string, label: string) => string) | null = null;
   /** A sample idea's word key, so it reads in the visitor's language whatever language it was made in. */
   samples = new Map<string, string>();
   constructor(public person = "you", public context: () => IdContext = () => ({ service: "" }), en?: (key: string) => string, at = 0) {
@@ -55,7 +60,7 @@ export class IdeasHost {
     });
     this.L.told = []; this.L.credits = [];
   }
-  open(mode: "suggest" | "rate", service: string): void { this.mode = mode; this.service = service; this.error = ""; this.stars = 0; this.low = false; }
+  open(mode: "suggest" | "rate", service: string): void { this.mode = mode; this.service = service || "lynkomni"; this.error = ""; this.stars = 0; this.low = false; }
   close(): void { this.mode = ""; this.error = ""; this.title = ""; this.text = ""; this.follow = ""; this.stars = 0; this.kind = "idea"; }
   /** fk:<what>[:<value>]. True when the action was LynkFeedback's (the page then just redraws). */
   act(a: string, at: number): boolean {
@@ -76,7 +81,7 @@ export class IdeasHost {
       case "send": {
         if (!this.title.trim()) { this.error = "fk_need_title"; return true; }
         const c = this.context();
-        const r = this.L.suggest(this.person, { kind: this.kind, service: this.service, title: this.title, text: this.text, lang: c.language ?? "en", country: c.country ?? "", public: this.pub, anonymous: this.anon, contextYes: this.ctxYes, context: { ...c, service: this.service } }, at);
+        const r = this.L.suggest(this.person, { kind: this.kind, service: this.service, title: this.title, text: this.text, lang: c.language ?? "en", country: c.country ?? "", public: this.pub, anonymous: this.anon, contextYes: this.ctxYes, context: { ...c, service: this.service }, picture: this.picture?.() ?? null }, at);
         if (!r.ok) { this.error = idErrWord(r.error); return true; }
         this.ref = "id" in r.value ? r.value.id : ""; this.mode = "sent"; this.title = ""; this.text = ""; this.error = ""; return true;
       }
@@ -130,7 +135,7 @@ export function ideasSheetHtml(H: IdeasHost, t: T, icon: Icon, serviceName: (s: 
     return `<section class="fk-sheet" aria-labelledby="fkT"><h2 id="fkT">${idEsc(t("fk_suggest"))}</h2><p class="fk-for">${idEsc(svc)}</p>
       <fieldset class="fk-kinds"><legend>${idEsc(t("fk_what"))}</legend>${kinds}</fieldset>
       <p class="fk-wrong"><button type="button" class="fk-textbtn" data-act="fk:wrong">${icon("ui-warning")}<span>${idEsc(t("fk_wrong"))}</span></button></p>
-      ${idField("fkTitle", "fk:title", t("fk_title"), t("fk_title_hint"), H.title)}${idField("fkText", "fk:text", t("fk_text"), t("fk_text_hint"), H.text, true)}${simHtml}
+      ${idField("fkTitle", "fk:title", t("fk_title"), t("fk_title_hint"), H.title)}${idField("fkText", "fk:text", t("fk_text"), t("fk_text_hint"), H.text, true)}${simHtml}${H.pictureBox?.() ?? ""}
       <div class="fk-switches">${idSwitch("fk:public", H.pub, t("fk_public"))}${H.pub ? idSwitch("fk:anon", H.anon, t("fk_anon")) : ""}${idSwitch("fk:ctx", H.ctxYes, t("fk_ctx"))}</div>${idErr(t, H.error)}
       <div class="fk-actions"><button type="button" class="fk-primary" data-act="fk:send">${idEsc(t("fk_send"))}</button><button type="button" class="fk-secondary" data-act="fk:notnow">${idEsc(t("fk_not_now"))}</button></div></section>`;
   }
@@ -147,16 +152,18 @@ export function ideasSheetHtml(H: IdeasHost, t: T, icon: Icon, serviceName: (s: 
   return "";
 }
 
-function ideaRow(H: IdeasHost, i: Idea, t: T, icon: Icon, serviceName: (s: string) => string, small = false): string {
+/** A sample idea reads in the visitor's language; a real one as its author wrote it. */
+export const ideaTitle = (H: IdeasHost, i: Idea, t: T): string => (H.samples.has(i.id) ? t(H.samples.get(i.id)!) : i.title);
+export function ideaRow(H: IdeasHost, i: Idea, t: T, icon: Icon, serviceName: (s: string) => string, small = false, titled = true): string {
   const voted = i.votes.has(H.person), following = i.followers.has(H.person), last = i.notes[i.notes.length - 1];
   const sample = H.samples.has(i.id) ? `<span class="fk-sample">${idEsc(t("fk_sample"))}</span>` : "";
   const extra = last?.status === "done" && last.version ? `<span>${idEsc(t("fk_note_done", { version: last.version }))}</span>` : last?.status === "not_planned" && last.reason ? `<span>${idEsc(t("fk_reason", { reason: last.reason }))}</span>` : "";
   return `<li class="fk-idea${small ? " small" : ""}"><button type="button" class="fk-vote" aria-pressed="${voted}" data-act="fk:vote:${idEsc(i.id)}" aria-label="${idEsc(t(voted ? "fk_voted" : "fk_vote"))}, ${idEsc(t("fk_votes", { n: i.votes.size }))}">${icon("ui-plus")}<strong>${i.votes.size}</strong></button>
-    <div class="fk-ideabody"><strong class="fk-ideat">${idEsc(H.samples.has(i.id) ? t(H.samples.get(i.id)!) : i.title)}</strong><span class="fk-meta"><span>${idEsc(serviceName(i.service))}</span><span class="fk-status st-${i.status}">${idEsc(t(`fk_status_${i.status}`))}</span>${extra}${sample}</span></div>
+    <div class="fk-ideabody">${titled ? `<strong class="fk-ideat">${H.ideaLink ? H.ideaLink(i.id, ideaTitle(H, i, t)) : idEsc(ideaTitle(H, i, t))}</strong>` : ""}<span class="fk-meta"><span>${idEsc(serviceName(i.service))}</span><span class="fk-status st-${i.status}">${idEsc(t(`fk_status_${i.status}`))}</span>${extra}${sample}</span></div>
     ${small ? "" : `<button type="button" class="fk-follow" aria-pressed="${following}" data-act="fk:follow:${idEsc(i.id)}">${idEsc(t(following ? "fk_following" : "fk_follow_btn"))}</button>`}</li>`;
 }
 
-export interface BoardFilters { service: string; status: string; sort: (typeof IDEAS.board.sorts)[number]; q: string }
+export interface BoardFilters { service: string; status: string; kind?: string; view?: "all" | "next"; sort: (typeof IDEAS.board.sorts)[number]; q: string }
 /** Similar ideas for what has been typed so far: shown while typing, so a person votes instead of sending a copy. */
 export function ideasSimilarHtml(H: IdeasHost, t: T, icon: Icon, serviceName: (s: string) => string): string {
   const sim = H.title.trim().length >= 3 ? H.L.similar(H.title + " " + H.text) : [];
@@ -173,7 +180,7 @@ export function ideasTyped(root: ParentNode, H: IdeasHost, name: string, t: T, i
 /** The board's list for the filters, with its empty state and a way to suggest the first idea. */
 function ideasListHtml(H: IdeasHost, f: BoardFilters, t: T, icon: Icon, services: { id: string; name: string }[]): string {
   const name = (s: string): string => services.find((x) => x.id === s)?.name ?? s;
-  const xs = H.L.board({ service: f.service || undefined, status: (f.status || undefined) as IdStatus | undefined, sort: f.sort, q: f.q });
+  const xs = H.L.board({ service: f.service || undefined, status: (f.status || undefined) as IdStatus | undefined, kind: (f.kind || undefined) as IdKind | undefined, sort: f.sort, q: f.q });
   return xs.length ? `<ul class="fk-list">${xs.map((i) => ideaRow(H, i, t, icon, name)).join("")}</ul>`
     : `<div class="fk-none"><p>${idEsc(t("fk_none"))}</p><button type="button" class="fk-primary" data-act="fk:suggest:${idEsc(f.service)}">${idEsc(t("fk_suggest"))}</button></div>`;
 }
@@ -190,10 +197,13 @@ export function ideasBoardHtml(H: IdeasHost, f: BoardFilters, t: T, icon: Icon, 
   const filters = `<div class="fk-filters">${idField("fkQ", "fk:q", t("fk_search"), t("fk_search_hint"), f.q, "search")}
     ${sel("fkSvc", "fk:svc", t("fk_service"), opt("", t("fk_filter_all"), f.service) + services.map((s) => opt(s.id, s.name, f.service)).join(""))}
     ${sel("fkSt", "fk:st", t("fk_status"), opt("", t("fk_filter_all"), f.status) + IDEAS.board.statuses.map((s) => opt(s, t(`fk_status_${s}`), f.status)).join(""))}
+    ${sel("fkKind", "fk:kindof", t("fk_what"), opt("", t("fk_filter_all"), f.kind ?? "") + IDEAS.kinds.map((k) => opt(k, t(`fk_kind_${k}`), f.kind ?? "")).join(""))}
     ${sel("fkSort", "fk:sort", t("fk_sort"), IDEAS.board.sorts.map((s) => opt(s, t(`fk_sort_${s}`), f.sort)).join(""))}</div>`;
   const list = ideasListHtml(H, f, t, icon, services);
   const coming = next.length ? `<section class="fk-coming" aria-labelledby="fkNext"><h3 id="fkNext">${idEsc(t("fk_coming"))}</h3><ul class="fk-list">${next.map((i) => ideaRow(H, i, t, icon, name, true)).join("")}</ul></section>` : "";
+  const views = f.view ? `<nav class="fk-views" aria-label="${idEsc(t("fk_board"))}" data-order="fixed" data-why="most_used">${(["all", "next"] as const).map((v) => `<button type="button" class="fk-chip" aria-pressed="${f.view === v}" data-act="fk:view:${v}">${idEsc(t(v === "all" ? "fk_all_ideas" : "fk_coming"))}</button>`).join("")}</nav>` : "";
+  if (f.view === "next") { const col = (s: IdStatus): string => { const xs = H.L.board({ status: s, sort: s === "done" ? "recently_done" : "most_voted" }).slice(0, 12); return `<section class="fk-col" aria-labelledby="fkC_${s}"><h3 id="fkC_${s}">${idEsc(t(`fk_status_${s}`))}</h3>${xs.length ? `<ul class="fk-list">${xs.map((i) => ideaRow(H, i, t, icon, name, true)).join("")}</ul>` : `<p class="fk-note">${idEsc(t("fk_col_none"))}</p>`}</section>`; }; return `<div class="fk-board">${views}<p class="fk-note">${idEsc(t("fk_plan_note"))}</p><div class="fk-next">${col("planned")}${col("in_progress")}${col("done")}</div></div>`; }
   const mine = H.L.mine(H.person).ideas;
-  const mineHtml = mine.length ? `<section class="fk-mine" aria-labelledby="fkMine"><h3 id="fkMine">${idEsc(t("fk_mine"))}</h3><ul class="fk-list">${mine.map((i) => `<li class="fk-idea small"><div class="fk-ideabody"><strong class="fk-ideat">${idEsc(i.title)}</strong><span class="fk-meta"><span>${idEsc(name(i.service))}</span><span class="fk-status st-${i.status}">${idEsc(t(`fk_status_${i.status}`))}</span><code lang="en" dir="ltr">${idEsc(i.id)}</code></span></div></li>`).join("")}</ul></section>` : "";
-  return `<div class="fk-board">${heading ? `<h2>${idEsc(t("fk_board"))}</h2>` : ""}${filters}${idErr(t, H.error)}<div class="fk-cols"><div id="fkList" aria-live="polite">${list}</div><aside>${coming}${mineHtml}</aside></div></div>`;
+  const mineHtml = mine.length ? `<section class="fk-mine" aria-labelledby="fkMine"><h3 id="fkMine">${idEsc(t("fk_mine"))}</h3><ul class="fk-list">${mine.map((i) => `<li class="fk-idea small"><div class="fk-ideabody"><strong class="fk-ideat">${H.ideaLink ? H.ideaLink(i.id, i.title) : idEsc(i.title)}</strong><span class="fk-meta"><span>${idEsc(name(i.service))}</span><span class="fk-status st-${i.status}">${idEsc(t(`fk_status_${i.status}`))}</span><code lang="en" dir="ltr">${idEsc(i.id)}</code></span></div></li>`).join("")}</ul></section>` : "";
+  return `<div class="fk-board">${heading ? `<h2>${idEsc(t("fk_board"))}</h2>` : ""}${views}${filters}${idErr(t, H.error)}<div class="fk-cols"><div id="fkList" aria-live="polite">${list}</div><aside>${coming}${mineHtml}</aside></div></div>`;
 }

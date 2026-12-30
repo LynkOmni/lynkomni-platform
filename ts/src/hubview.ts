@@ -16,6 +16,7 @@ import { noticeHtml } from "./errorbox.js";
 import type { HcAsk } from "./hubcare.js";
 import { HubCare, hcApis, hcNext, hcSeek, hcSpread } from "./hubcare.js";
 import { devApi } from "./devrules.js";
+import { HubCopy } from "./hubcopy.js";
 
 const HVR = DEVELOPERS.hub;
 const hvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -30,9 +31,10 @@ const HV_LEFT: Record<string, string> = { price: "of_price", no_need: "dl_r_no_n
 const HV_SAID: Record<number, string> = { 5: "It saves me an hour a day.", 4: "Good, and easy to start.", 3: "It works, but it is slow." };      // samples, never translated
 
 export class HbView {
-  private L: LiveHub | null = null; private open = ""; private ticks = new Set<string>(); private sure = ""; private made = false; private filled = ""; private C: HubCare | null = null; private asBusiness = false; private more: HbMore = hbMore(); private sent = ""; private refused: { kind: "logo" | "app_screen"; r: PfRead; asked: boolean } | null = null;
+  private L: LiveHub | null = null; private open = ""; private ticks = new Set<string>(); private sure = ""; private made = false; private filled = ""; private C: HubCare | null = null; private Y: HubCopy | null = null; private terms = false; private asBusiness = false; private more: HbMore = hbMore(); private sent = ""; private refused: { kind: "logo" | "app_screen"; r: PfRead; asked: boolean } | null = null;
   constructor(private v: DpView) {}
   get hub(): LiveHub { if (!this.L) { this.L = new LiveHub(this.v.X); this.L.langs = HVR.languages; } return this.L; }
+  get copies(): HubCopy { return (this.Y ??= new HubCopy(this.v.X, this.hub)); }
   get care(): HubCare { return (this.C ??= new HubCare(this.v.X, this.hub)); }
   private t(k: string, x?: Record<string, string | number>): string { return this.v.t(k, x); }
   private day(at: number): string { return new Date(at * 1000).toISOString().slice(0, 10); }
@@ -97,12 +99,18 @@ export class HbView {
     const kept = (this.care.saved.get(this.shop) ?? []).includes(x.app), mine = this.care.asks.filter((q) => q.app === x.app && q.business === this.shop);
     const m = p.more, w = this.words(p);
     return `<section class="of-form">${this.logo(p, x.name)}<h2 data-names="off">${hvEsc(x.name)}</h2><p class="hv-p">${text(w.short)}</p>${m?.shots.length ? `<div class="hv-shots" tabindex="0" role="group" aria-label="${hvEsc(this.t("hb_screens"))}">${m.shots.map((s) => pictureHtml(s.src, s.alt, "16 / 10")).join("")}</div>` : ""}<p class="hv-p">${text(w.long)}</p>${m?.langs.length ? `<p class="of-why">${hvEsc(this.t("hb_app_langs"))}: ${hvEsc(m.langs.map((l) => this.langName(l)).join(", "))}</p>` : ""}<p class="hv-p"><strong>${hvEsc(this.price(this.hub.priceFor(x.app, this.shop)))}</strong> · ${hvEsc(this.stars(x))} · ${hvEsc(this.t(`hb_risk_${x.risk}`))}</p>${x.quality ? `<p><strong>${hvEsc(this.t("hb_quality"))}</strong> ${hvEsc(this.t("hb_quality_rule"))}</p>` : ""}${p.price ? `<p class="note">${hvEsc(this.t("hb_charge"))}</p>` : ""}<p class="of-why">${hvEsc(this.t("dp_role_developer"))}: <span data-names="off">@${hvEsc(by)}</span> · ${hvEsc(this.t("hb_works"))}: ${hvEsc(hcApis(x).map((a) => this.apiName(a)).join(", "))}</p>${copyFieldHtml((k) => this.t(k), { name: this.t("gl_col_link"), value: hvWeb("app.lynkomni.com", "developers", "apps", x.app) })}<div class="acl-acts">${this.v.btn("hub:list", "dp_all")}${this.flip(`keep:${x.app}`, "hb_keep", kept)}</div></section>
-      ${this.v.box("dp_permissions", `<ul class="rows dp-list" data-order="alpha">${asks}</ul>${m?.plans.length && !inside && !this.hub.offers.some((o) => o.app === x.app && o.business === this.shop && o.state === "accepted") ? `<div class="acl-form">${this.v.pick("hbPlan", "hb_plan", "hb_which_plan", [["", this.price(p.price)], ...m.plans.map((q) => [q.name, `${q.name} · ${this.price(q)}`] as [string, string])], true)}</div>` : ""}<div class="acl-acts">${inside ? `${this.v.btn("hub:change", "acl_save", "primary")}${this.v.btn("hub:mine", "of_page_hub_mine")}` : `${this.v.btn("hub:join", "hb_join", "primary")}${this.v.btn("hub:joinall", "hb_join_all")}${was ? "" : `<button type="button" class="secondary" data-act="of:dp:hub:try">${hvEsc(this.t("hb_try", { n: HVR.trial.days }))}</button>`}`}</div>${inside || was ? "" : `<p class="note">${hvEsc(this.t("hb_try_rule"))}</p>`}`)}
+      ${this.v.box("dp_permissions", `<ul class="rows dp-list" data-order="alpha">${asks}</ul>${m?.plans.length && !inside && !this.hub.offers.some((o) => o.app === x.app && o.business === this.shop && o.state === "accepted") ? `<div class="acl-form">${this.v.pick("hbPlan", "hb_plan", "hb_which_plan", [["", this.price(p.price)], ...m.plans.map((q) => [q.name, `${q.name} · ${this.price(q)}`] as [string, string])], true)}</div>` : ""}${m?.terms && !inside ? `<label class="dp-tick"><input type="checkbox" data-act="of:dp:hub:terms"${this.terms ? " checked" : ""}>${hvEsc(this.t("hb_terms_yes"))}</label><p class="hv-p">${addr(m.terms)}</p>` : ""}<div class="acl-acts">${inside ? `${this.v.btn("hub:change", "acl_save", "primary")}${this.v.btn("hub:mine", "of_page_hub_mine")}` : `${this.v.btn("hub:join", "hb_join", "primary")}${this.v.btn("hub:joinall", "hb_join_all")}${was ? "" : `<button type="button" class="secondary" data-act="of:dp:hub:try">${hvEsc(this.t("hb_try", { n: HVR.trial.days }))}</button>`}`}</div>${inside || was ? "" : `<p class="note">${hvEsc(this.t("hb_try_rule"))}</p>`}${inside ? "" : this.copyOffer(x)}`)}
       ${this.v.box("hb_looked", `<p class="hv-p">${hvEsc(this.t("hb_checked", { day: this.day(x.looked) }))}</p><ul class="rows" data-order="fixed" data-why="steps">${HVR.people.questions.map((q) => `<li>${hvEsc(this.t(`hb_q_${q}`))}</li>`).join("")}</ul>`)}
       ${this.v.box("hb_f_notes", `<ul class="rows" data-order="fixed" data-why="time_size">${x.news.map((n) => `<li><strong>${hvEsc(this.day(n.at))}</strong> ${text(n.notes)}</li>`).join("")}</ul><p class="hv-p">${hvEsc(this.t("hb_f_privacy"))}: ${addr(p.privacy)}</p><p class="hv-p">${hvEsc(this.t("hb_f_help"))}: ${addr(p.help)}</p>${m?.terms ? `<p class="hv-p">${hvEsc(this.t("hb_f_terms"))}: ${addr(m.terms)}</p>` : ""}${m?.demo ? `<p class="hv-p">${hvEsc(this.t("hb_f_demo"))}: ${addr(m.demo)}</p>` : ""}${m?.video ? `<p class="hv-p">${hvEsc(this.t("hb_f_video"))}: ${addr(m.video)}</p>` : ""}`)}
       ${this.reviewsBox(x, inside !== undefined || was)}
       ${this.v.box("hb_ask_dev", `${mine.length ? this.talk(mine, false) : ""}<p class="note">${hvEsc(this.t("hb_q_private"))}</p><div class="acl-form">${this.v.field("hbAsk", "hb_ask", "bd_ask_title", this.t("of_grid_eg", { x: "Does it work with two tills?" }))}</div><div class="acl-acts">${this.v.btn("hub:ask", "bd_ask")}</div>`)}${others.length ? this.v.box("hb_more_by", this.rows(others)) : ""}
       ${this.v.box("hb_report", `<div class="acl-form">${this.v.pick("hbWhy", "hb_why", "of_credit_reason", HVR.reports.map((r) => [r, this.t(`hb_r_${r}`)] as const))}</div><div class="acl-acts">${this.v.btn("hub:report", "of_send_open")}</div>`)}`;
+  }
+  private copyOffer(x: HbShown): string { return this.copies.on(this.shop, x.app) ? `<div class="acl-acts">${this.v.btn("hub:mine", "hb_copy_on")}</div>` : `<div class="acl-acts">${this.v.btn("hub:copy", "hb_copy_try")}</div><p class="note">${hvEsc(this.t("hb_copy_rule", { n: HVR.copy.days }))}</p>`; }
+  /** Each app on a practice copy: how long still, what it asked for, and every record it made or changed. */
+  private copyBox(): string {
+    const l = this.copies.of(this.shop); if (!l.length) return "";
+    return this.v.box("hb_copy_on", l.map((c) => { const did = this.copies.did(c); return `<section class="of-form"><h3 data-names="off">${hvEsc(this.hub.row(c.app)?.live?.name)}</h3><p class="of-why">${hvEsc(this.t("hb_trial_ends", { day: this.day(c.ends) }))}</p><ul class="rows" data-order="alpha">${this.copies.asked(c).map((a) => `<li data-label="${hvEsc(a.scope)}">${this.v.scope(a.scope)} <strong>${hvEsc(a.times)} ×</strong></li>`).join("")}</ul>${did.length ? this.v.table(["sc_f_day", "khp_record", "cm_details"], did.map((d) => [hvEsc(this.day(d.at)), `<strong>${hvEsc(this.t(d.did === "made" ? "gl_col_made" : "fw_log_edited"))}</strong> <code data-names="off" dir="ltr">${hvEsc(d.kind)}</code>`, `<span data-names="off" dir="ltr">${d.fields.map(hvEsc).join("<br>")}</span>`])) : ""}<div class="acl-acts">${this.v.btn(`hub:show:${c.app}`, "hb_join", "primary")}${this.v.btn(`hub:copyend:${c.app}`, "ag_stop")}</div></section>`; }).join(""));
   }
   /** Stars by number, a choice of them, each review with how long the app was in use, who it helped and the developer's answer. */
   private reviewsBox(x: HbShown, was: boolean): string {
@@ -119,7 +127,7 @@ export class HbView {
     const rows = l.map((j) => [`<strong data-names="off">${name(j.app)}</strong>`, hvEsc(j.ends === null ? this.t("hb_since", { day: this.day(j.at) }) : this.t("hb_trial_ends", { day: this.day(j.ends) })), `${hvEsc(this.price(j.price))}${j.price ? `<br><span class="of-why">${hvEsc(this.t("iv_col_next"))}: ${hvEsc(this.day(hcNext(j.at, j.price.period, this.v.X.now())))}</span>` : ""}`, `<div class="acl-acts">${this.v.btn(`hub:show:${j.app}`, "cm_details")}${this.v.btn(`hub:leave:${j.app}`, "hb_leave")}</div>`]);
     const sure = this.sure ? `<section class="of-form" role="group"><p class="hv-p">${hvEsc(this.t("hb_leave_sure", { name: h.row(this.sure)?.live?.name ?? "" }))}</p><div class="acl-form">${this.v.pick("hbLeft", "hb_left_why", "hb_why_leave", [["", "–"], ...HVR.care.left_because.map((r) => [r, this.t(HV_LEFT[r]!)] as const)])}</div><div class="acl-acts">${this.v.btn(`hub:gone:${this.sure}`, "hb_leave", "primary")}${this.v.btn("hub:stay", "dp_cancel")}</div></section>` : "";
     const left = h.gone.filter((g) => g.business === this.shop).map((g) => [`<strong data-names="off">${name(g.app)}</strong>`, hvEsc(g.done !== null ? this.t("hb_lf_deleted", { day: this.day(g.done) }) : g.late ? this.t("hb_lf_late") : this.t("hb_lf_waiting", { day: this.day(h.deleteBy(g)) })), g.done === null ? this.v.btn(`hub:answers:${g.id}`, "dp_answer") : ""]);
-    return `${this.v.top("hub_mine", false)}${this.shopPick()}${this.offersBox()}${sure}${rows.length ? this.v.box("of_page_hub_mine", this.v.table(["dp_app", "of_col_state", "of_price", "of_col_action"], rows)) : `<div class="of-empty"><p class="hv-p">${hvEsc(this.t("hb_no_apps"))}</p><div class="acl-acts">${this.v.btn("hub:list", "of_page_hub_find", "primary")}</div></div>`}${left.length ? this.v.box("hb_left", this.v.table(["dp_app", "of_col_state", "of_col_action"], left)) : ""}`;
+    return `${this.v.top("hub_mine", false)}${this.shopPick()}${this.offersBox()}${sure}${rows.length ? this.v.box("of_page_hub_mine", this.v.table(["dp_app", "of_col_state", "of_price", "of_col_action"], rows)) : `<div class="of-empty"><p class="hv-p">${hvEsc(this.t("hb_no_apps"))}</p><div class="acl-acts">${this.v.btn("hub:list", "of_page_hub_find", "primary")}</div></div>`}${this.copyBox()}${left.length ? this.v.box("hb_left", this.v.table(["dp_app", "of_col_state", "of_col_action"], left)) : ""}`;
   }
 
   // ---- the developer
@@ -203,7 +211,7 @@ export class HbView {
   act(k: string, x: string, who: string): string | null {
     const h = this.hub, app = this.v.app, open = this.open, name = h.row(open)?.live?.name ?? "";
     switch (k) {
-      case "show": { this.open = x; this.care.count("open", x); this.v.f["hb_only"] = this.v.f["hb_plan"] = ""; const p = h.row(x)?.live, j = h.inside(x, this.shop); this.ticks = new Set(j ? [...this.v.X.gives(this.shop, x)] : Object.entries(p?.permissions ?? {}).filter(([, a]) => a.needed).map(([s]) => s)); return "hub_find"; }
+      case "show": { this.open = x; this.terms = false; this.care.count("open", x); this.v.f["hb_only"] = this.v.f["hb_plan"] = ""; const p = h.row(x)?.live, j = h.inside(x, this.shop); this.ticks = new Set(j ? [...this.v.X.gives(this.shop, x)] : Object.entries(p?.permissions ?? {}).filter(([, a]) => a.needed).map(([s]) => s)); return "hub_find"; }
       case "list": this.open = ""; return "hub_find";
       case "mine": this.open = ""; return "hub_mine";
       case "search": this.care.searched(this.v.f["hb_words"] ?? "", h.find(this.shop, this.v.f["hb_words"] ?? "")); break;
@@ -235,11 +243,14 @@ export class HbView {
       case "playclose": if (app) h.remove(app.id); break;
       case "appeal": if (app) this.said(this.care.appeal(app.id, who, this.v.f["hs_appeal"] ?? ""), "bu_run_sent"); break;
       case "tick": if (this.ticks.has(x)) this.ticks.delete(x); else this.ticks.add(x); break;
-      case "join": this.said(h.join(this.shop, open, [...this.ticks], false, this.v.f["hb_plan"] ?? ""), "hb_joined", { name }); break;
-      case "joinall": this.said(h.joinAll(this.v.shops.map((s) => s.id), open, [...this.ticks]), "hb_joined", { name }); break;
+      case "join": this.said(h.join(this.shop, open, [...this.ticks], false, this.v.f["hb_plan"] ?? "", this.agreed(open)), "hb_joined", { name }); if (h.inside(open, this.shop)) this.copies.end(this.shop, open); break;
+      case "terms": this.terms = !this.terms; break;
+      case "copy": { const r = this.copies.start(this.shop, open, [...this.ticks]); if (this.said(r, "hb_copy_ready", { name }) && r.ok) { this.copies.work(r.copy); this.open = ""; return "hub_mine"; } break; }
+      case "copyend": this.copies.end(this.shop, x); this.v.note = { ok: true, text: this.t("gl_ok_removed") }; break;
+      case "joinall": this.said(h.joinAll(this.v.shops.map((s) => s.id), open, [...this.ticks], this.agreed(open)), "hb_joined", { name }); break;
       case "take": case "refuse": this.said(h.answer(x, k === "take"), "dp_saved"); break;
       case "offer": if (app) { const m = /^(\d{1,6})(?:[.,](\d{1,2}))?$/.exec((this.v.f["hs_offer"] ?? "").trim()), r = h.offer(app.id, who, this.v.f["hs_offer_to"] ?? "", { cents: m ? Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0")) : 0, period: "month" }); if (this.said(r, "hb_offer_sent")) this.v.f["hs_offer"] = ""; else this.v.note = { ok: false, text: this.t("dp_why_cents") }; } break;
-      case "try": { const r = h.join(this.shop, open, [...this.ticks], true); this.said(r, "hb_trial_ends", { day: r.ok && r.ends ? this.day(r.ends) : "" }); break; }
+      case "try": { const r = h.join(this.shop, open, [...this.ticks], true, "", this.agreed(open)); this.said(r, "hb_trial_ends", { day: r.ok && r.ends ? this.day(r.ends) : "" }); break; }
       case "review": if (this.said(h.review(this.shop, open, Number(this.v.f["hb_give"] ?? 5), this.v.f["hb_say"] ?? ""), "dp_saved")) this.v.f["hb_say"] = ""; else if (this.v.note!.text === this.t("hb_mend")) this.v.note = { ok: false, text: this.t("hb_p_reach_outside") }; break;
       case "report": this.said(h.report(this.shop, open, this.v.f["hb_why"] ?? "other", ""), "hb_reported"); break;
       case "leave": this.sure = x; break;
@@ -255,6 +266,7 @@ export class HbView {
     }
     return "";
   }
+  private agreed(app: string): string { return this.terms ? this.hub.row(app)?.live?.more?.terms ?? "" : ""; }
   private answered(r: HbDone<object>): void { if (!this.said(r, "bu_run_sent") && r.ok === false && r.why === "mend") this.v.note = { ok: false, text: this.t("hb_p_reach_outside") }; }
   redraws(key: string): boolean { return ["hb_group", "hb_kind", "hb_give", "hb_why", "hb_works", "hb_risk", "hb_pay", "hb_star", "hb_good", "hb_sort", "hb_only", "hb_left_why", "hs_invite", "hb_plan", "hs_lang", "hs_text_lang", "hs_plan_period", "hs_over"].includes(key) || /^hs_(kind|group|seen_by|leave_hook|offer_to|need_.*)$/.test(key); }
 }

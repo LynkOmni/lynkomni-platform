@@ -4,6 +4,7 @@ of it like of a real one. A place never touches a real business, and no real rec
 import json, secrets, time, uuid
 from urllib.parse import parse_qs, urlsplit
 from core import api_fields as F, developers as D, practice as P
+from services.hub_copy import is_copy
 
 DAY = 86400
 
@@ -17,7 +18,9 @@ class PracticePlaces:
         if not r: raise D.ApiError("place_gone")
         return {"place": place, "app": r[0], "doc": json.loads(r[2]), "used": r[3]}
     def _mine(s, place, by, what="build"):
-        x = s._place(place); s.dev._need(x["app"], by, what); return x
+        x = s._place(place); s.dev._need(x["app"], by, what)
+        if is_copy(place): raise D.ApiError("place_gone")                       # a business's own copy: the developer reaches it only through the API
+        return x
     def _keep(s, place, doc, t):
         s.db.execute("update dv_places set doc=?, name=?, used=? where place=?", (json.dumps(doc, ensure_ascii=False), doc["name"], t, place)); s.db.commit()
 
@@ -25,7 +28,7 @@ class PracticePlaces:
         """A new place, empty, filled with a sample, or a copy of another place of the same app."""
         s.dev._need(app, by, "build"); t = time.time() if now is None else now; name = (name or "").strip()
         if not 1 <= len(name) <= 50: raise ValueError("a practice place's name has 1 to 50 characters")
-        rows = s.db.execute("select name from dv_places where app=?", (app,)).fetchall()
+        rows = s.db.execute("select name from dv_places where app=? and place not like 'bt~_%' escape '~'", (app,)).fetchall()
         if len(rows) >= P.P["per_app"]: raise ValueError(f"an app has at most {P.P['per_app']} practice places: delete one first")
         if name.casefold() in {r[0].casefold() for r in rows}: raise ValueError("another practice place has this name")
         if copy_of:
@@ -40,7 +43,7 @@ class PracticePlaces:
         s.dev._fact("dev.place.made", now, app_id=app, place=place); return place
     def of(s, app, by):
         s.dev._need(app, by, "read")
-        return [{"place": r[0], "name": r[1], "records": len(json.loads(r[2])["records"]), "ahead": json.loads(r[2])["ahead"]} for r in s.db.execute("select place,name,doc from dv_places where app=? order by at, rowid", (app,))]
+        return [{"place": r[0], "name": r[1], "records": len(json.loads(r[2])["records"]), "ahead": json.loads(r[2])["ahead"]} for r in s.db.execute("select place,name,doc from dv_places where app=? and place not like 'bt~_%' escape '~' order by at, rowid", (app,))]
     def fill(s, place, by, rows, now=None):
         """Records from a file: all or none, with every problem by its row. Nothing is told to the app's server: it is where the place starts from."""
         x = s._mine(place, by); t = time.time() if now is None else now; bad, n = P.fill(x["doc"], rows, "person", int(t))
@@ -112,8 +115,8 @@ class PracticePlaces:
         if not type_ or a["state"] != "on" or D.full(D.EVENTS[type_]["api"], D.EVENTS[type_]["scope"]) not in a["scopes"]: return
         at = P.time_of(x["doc"], int(t))
         e = {"id": uuid.uuid4().hex, "type": type_, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(at)), "payload": {D.EVENTS[type_]["record"]: r["id"]}}
-        for (h,) in s.db.execute("select hook from dv_hooks where app=? and env='test' and state in ('on','stopped')", (x["app"],)).fetchall():
-            h = s.dev._hook(h)
+        for (h,) in s.db.execute("select hook from dv_hooks where app=? and env=? and state in ('on','stopped')", (x["app"], "live" if is_copy(x["place"]) else "test")).fetchall():
+            h = {**s.dev._hook(h), "env": "test"}                                # the notice itself says that nothing in it is real
             if type_ in h["events"]: s.dev._line_up(h, x["place"], e, t)
         s.dev.rules.heard(x["app"], x["place"], e, t, False)
         s.db.commit()

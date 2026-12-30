@@ -9,8 +9,8 @@
  *  letter's tag, each hidden below 5. A subject test picks its winner only by those visits. Times are whole milliseconds since
  *  1970 and time zones whole minutes; nothing here is a decimal. */
 import { LETTER } from "./letter.generated.js";
-import { BLOG, BLOG_COMPETITORS, BLOG_RETIRED } from "./blog.generated.js";
-import { blBodyWords, blFactValue, blHas, blTyped } from "./bloglive.js";
+import { BLOG, BLOG_RETIRED } from "./blog.generated.js";
+import { blRivals, blBodyWords, blFactValue, blHas, blTyped } from "./bloglive.js";
 import { blMarks } from "./blogmarks.js";
 import type { BlBlock, BlogFacts } from "./bloglive.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
@@ -78,7 +78,7 @@ export function ltChecks(i: LtIssue, facts: BlogFacts): LtProblem[] {
   for (const [n, t] of texts) {
     for (const w of BLOG.banned) if (blHas(t, w)) add("banned_words", n, w);
     if (blTyped(t)) add("typed_figures", n, t);
-    for (const c of BLOG_COMPETITORS) if (blHas(t, c)) add("competitor_names", n, c);
+    for (const c of blRivals.names) if (blHas(t, c)) add("competitor_names", n, c);
     for (const r of BLOG_RETIRED) if (blHas(t, r)) add("retired_names", n, r);
     for (const m of t.matchAll(LT_LINK)) {
       links++;
