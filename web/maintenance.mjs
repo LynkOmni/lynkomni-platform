@@ -6,12 +6,15 @@
  *  the answer 503 with the time to try again, never by a mark in the page that could take an address out of search.
  *      node web/maintenance.mjs            writes web/site/maintenance/index.html (after tsc of ts/)
  *      node web/maintenance.mjs --check    fails when it is out of date (tests/test_maintenance_page.py) */
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), read = (...p) => readFileSync(join(ROOT, ...p), "utf8");
+/** The logo of the place web-header, from the brand module. */
+const logo = (theme) => execFileSync("python3", ["-c", "import brand,sys; a = brand.for_surface('web-header', sys.argv[1], 140); print(brand.svg_text(a.id, a.variant), end='')", theme], { cwd: ROOT, encoding: "utf8" });
 const { maintenanceHtml } = await import("../ts/dist/src/maintview.js"), { SWITCHES } = await import("../ts/dist/src/switches.generated.js");
 const scripts = JSON.parse(read("design", "fonts", "scripts.v1.json")).languages;
 const words = {}; for (const f of readdirSync(join(ROOT, "web", "switches", "i18n")).sort()) { const p = JSON.parse(read("web", "switches", "i18n", f)); words[p.lang] = p.texts; }
