@@ -14,7 +14,7 @@ with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 KEEPS = {r: S["leave_early"]["keeps"][k] for r, k in (("flexible", "free"), ("standard", "part"), ("fixed", "none"))}      # nights of the rest that the house keeps
 WORDS = {"area": 80, "city": 80, "about": 2000}
 ROOMS_MOST, NEAR_MOST, HALF_UNDER = 60, 12, 12
-MAY = ("later", "regular_bp", "days", "chain", "green")                                   # what a house may leave out: paying later, the price of a guest who slept there before, rooms for the day only, its hotel group and its certificate
+MAY = ("later", "regular_bp", "days", "chain", "green", "speaks", "age")                                   # what a house may leave out: paying later, the price of a guest who slept there before, rooms for the day only, its hotel group and its certificate, the languages its people speak, the youngest age to check in
 ROOM_MAY = ("bedrooms", "baths")                                         # of a flat or a house
 
 
@@ -31,7 +31,7 @@ def _may_ok(e, place, x):
     """days: a service that sells one kind of room between two hours of a day, on the very units of its nights, so it is never sold for the day and the night at once."""
     units = {t["room"]: set(e.service(t["service"])["needs"][0]) for t in x.get("rates", []) if e.service(t.get("service")) and e.service(t["service"])["needs"]}
     def day(y): v = e.service(y.get("service")); return set(y) == {"room", "service"} and v and v["place"] == place and v["way"] == "thing" and v["kind"] == "space" and len(v["needs"]) == 1 and set(v["needs"][0]) == units.get(y["room"])
-    return all(isinstance(x.get(k, ""), str) and len(x.get(k, "")) <= 80 for k in ("chain", "green")) and _bool(x.get("later", False)) and B.whole(x.get("regular_bp", 0)) and x.get("regular_bp", 0) <= 5000 and isinstance(x.get("days", []), list) and len({y.get("room") for y in x.get("days", [])}) == len(x.get("days", [])) and all(day(y) for y in x.get("days", []))
+    return all(isinstance(x.get(k, ""), str) and len(x.get(k, "")) <= 80 for k in ("chain", "green")) and _listed(x.get("speaks", []), S["speaks"]) and B.whole(x.get("age", 0)) and x.get("age", 0) <= S["age_most"] and _bool(x.get("later", False)) and B.whole(x.get("regular_bp", 0)) and x.get("regular_bp", 0) <= 5000 and isinstance(x.get("days", []), list) and len({y.get("room") for y in x.get("days", [])}) == len(x.get("days", [])) and all(day(y) for y in x.get("days", []))
 
 
 class BookingHouses:

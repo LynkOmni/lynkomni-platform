@@ -160,6 +160,8 @@
  },
  "score_min": 5,
  "score_high": 85,
+ "speaks": ["am", "ar", "bn", "de", "el", "en", "es", "fa", "fil", "fr", "ha", "he", "hi", "id", "ig", "it", "ja", "ko", "lg", "ln", "ms", "nl", "om", "pl", "ps", "pt", "ro", "ru", "rw", "sn", "so", "sv", "sw", "ta", "th", "ti", "tr", "uk", "ur", "vi", "wo", "xh", "yo", "zh", "zu"],
+ "age_most": 30,
  "leave_early": {
   "keeps": {
    "free": 1,

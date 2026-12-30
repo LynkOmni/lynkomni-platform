@@ -1987,5 +1987,10 @@
  "bc_st_chain": "Hotel group",
  "bc_st_big": "Big pictures",
  "bc_st_eg_chain": "Sunrise Hotels",
- "bc_st_eg_green": "Green Leaf"
+ "bc_st_eg_green": "Green Leaf",
+ "bc_st_speaks": "Languages spoken",
+ "bc_st_ru_age": "Whoever checks in is at least {n} years old",
+ "bc_st_age_l": "Youngest age to check in",
+ "bc_st_tell": "Share this place",
+ "bc_st_tell_how": "Whoever opens this link sees this place. Nothing about you is in it."
 }
