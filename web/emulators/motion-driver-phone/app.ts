@@ -139,12 +139,12 @@ function jobs(): string {
 /** Jobs the office opened to its drivers: the first who takes one has it. */
 function taking(): string {
   const l = GATE.limited ? [] : OPEN.list(driver()); if (!l.length) return "";
-  return `<section class="mcard" aria-labelledby="mOpen"><h3 id="mOpen">${esc(t("mdp_o_title"))}</h3><p class="hint">${esc(t("mdp_o_note"))}</p>${S.msg ? noticeHtml(t, { level: "warning", text: S.msg, how: t(S.online ? "fd_check_retry" : "fd_go_online") }) : ""}${l.map((x) => `<p><strong>${esc(t("mdp_job", { n: NUM[x.job] ?? 0 }))}</strong> · ${esc(t(AREA[NUM[x.job] ?? 0] ?? "area_1"))}</p><button class="secondary" data-act="take:${x.job}">${esc(t("mdp_o_take"))}</button>`).join("")}</section>`;
+  return `<section class="mcard roomy" aria-labelledby="mOpen"><h3 id="mOpen">${esc(t("mdp_o_title"))}</h3><p class="hint">${esc(t("mdp_o_note"))}</p>${S.msg ? noticeHtml(t, { level: "warning", text: S.msg, how: t(S.online ? "fd_check_retry" : "fd_go_online") }) : ""}${l.map((x) => `<p><strong>${esc(t("mdp_job", { n: NUM[x.job] ?? 0 }))}</strong> · ${esc(t(AREA[NUM[x.job] ?? 0] ?? "area_1"))}</p><button class="secondary" data-act="take:${x.job}">${esc(t("mdp_o_take"))}</button>`).join("")}</section>`;
 }
 /** A fill written down where it happened, with a photo of the receipt. It works with no internet. */
 function fuel(): string {
   if (GATE.limited) return ""; const box = (id: "l" | "c", word: string, eg: string): string => `<label class="notebox" for="fuel_${id}">${esc(t(word))}<input id="fuel_${id}" data-field="fuel_${id}" inputmode="decimal" autocomplete="off" value="${esc(FUEL[id])}" placeholder="${esc(eg)}"></label>`;
-  return `<section class="mcard" aria-labelledby="mFuel"><h3 id="mFuel">${esc(t("mdp_f_title"))}</h3>${FUEL.ok ? noticeHtml(t, { level: "success", text: FUEL.ok }) : ""}${FUEL.bad ? noticeHtml(t, { level: "error", text: FUEL.bad, field: "fuel_l", how: t("fd_type_again") }) : ""}${box("l", "mdp_f_amount", "42.5")}${box("c", "mdp_f_cost", "61.20")}
+  return `<section class="mcard roomy" aria-labelledby="mFuel"><h3 id="mFuel">${esc(t("mdp_f_title"))}</h3>${FUEL.ok ? noticeHtml(t, { level: "success", text: FUEL.ok }) : ""}${FUEL.bad ? noticeHtml(t, { level: "error", text: FUEL.bad, field: "fuel_l", how: t("fd_type_again") }) : ""}${box("l", "mdp_f_amount", "42.5")}${box("c", "mdp_f_cost", "61.20")}
     <button class="secondary" role="checkbox" aria-checked="${FUEL.full}" data-act="fuelfull">${FUEL.full ? icon("ui-check") : `<span class="mbox" aria-hidden="true"></span>`}<span>${esc(t("mdp_f_full"))}</span></button>${FUEL.file ? uploadHtml(FUEL.file.name, 100, S.online ? "sent" : "queued", t) : ""}
     <div class="mfile"><input class="bd-file" id="fFile" type="file" data-field="ffile" accept=".jpg,.jpeg,.png,.webp,.pdf"><label class="secondary bd-upload" for="fFile">${icon("ui-plus")}<span>${esc(t("mdp_f_photo"))}</span></label></div><button class="primary" data-act="fuelsave" data-saves>${esc(t("mdp_f_save"))}</button></section>`;
 }
@@ -253,6 +253,8 @@ function act(a: string): void {
   }
   draw();
 }
+/** The review state with no internet puts the phone back online when it is left. */
+let AWAY = false;
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
@@ -261,7 +263,7 @@ function panel(): void {
     GATE.goAfterPin(() => { seed(); S.msg = ""; S.typed = ""; S.failing = false; S.open = ""; S.view = k === "check" || k === "unsafe" ? "check" : k === "home" ? "home" : "jobs";
       const first = D.jobs[0]!, second = D.jobs[1]!;
       if (k === "unsafe") { S.marks = { brakes: "unsafe", mirrors: "minor" }; M.check(VAN, ME, [{ item: "brakes", fault: "unsafe", note: itemWord("brakes") }]); CHECKED = true; S.msg = t("mdp_unsafe_note"); }
-      if (k === "offline_take") S.msg = t("mdp_o_online");
+      if (k === "offline_take") { S.msg = t("mdp_o_online"); S.online = false; AWAY = true; panel(); } else if (AWAY) { S.online = true; AWAY = false; panel(); }
       if (k === "offer") { S.view = "job"; S.open = second.id; }
       if (k === "arrived" || k === "wrong" || k === "failing") { D.mark({ job: first.id, driver: ME, state: "on_the_way" }); if (k !== "failing") D.mark({ job: first.id, driver: ME, state: "arrived" }); S.view = "job"; S.open = first.id; }
       if (k === "wrong") { S.typed = "000000"; S.msg = t("wrong_code"); }

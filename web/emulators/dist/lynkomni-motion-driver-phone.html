@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-sLSzbRw4/ukSMW50U0R1BRClHxx2lud/EKl4bcTzDBI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-y8xlem/HUW5kjdeX/nHkxQT1SFR8fTe73BpEkrQkV1Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Driver App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a driver uses with LynkMotion: sign in with your own PIN, check the vehicle before the trip, take jobs, drive, arrive and finish each job with the customer&#39;s code or a photo of the parcel, all offline and sent when a link exists.">
@@ -1670,6 +1670,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .mreasons button{min-height:44px;text-align:start}
 .backcode input{letter-spacing:.12em}
 .mcard button{margin-block:6px 2px}
+.mcard.roomy{display:grid;gap:8px}.mcard.roomy button,.mcard.roomy .bd-upload{padding-inline:12px;justify-content:center}.mcard.roomy>*{margin:0;max-inline-size:100%}.mcard.roomy .notebox{inline-size:100%}.mcard.roomy .notebox input{margin-block-start:4px}
 .notebox{display:flex;flex-direction:column;gap:6px;font-weight:600}
 .notebox input{min-block-size:48px;padding:8px 10px;border-radius:var(--radius-control);border:1px solid var(--border-input);background:var(--bg-base);color:var(--text-primary);font:inherit;font-weight:400}
 .mtasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -14481,13 +14482,13 @@ function taking() {
     const l = GATE.limited ? [] : OPEN.list(driver());
     if (!l.length)
         return "";
-    return `<section class="mcard" aria-labelledby="mOpen"><h3 id="mOpen">${esc(t("mdp_o_title"))}</h3><p class="hint">${esc(t("mdp_o_note"))}</p>${S.msg ? noticeHtml(t, { level: "warning", text: S.msg, how: t(S.online ? "fd_check_retry" : "fd_go_online") }) : ""}${l.map((x) => `<p><strong>${esc(t("mdp_job", { n: NUM[x.job] ?? 0 }))}</strong> · ${esc(t(AREA[NUM[x.job] ?? 0] ?? "area_1"))}</p><button class="secondary" data-act="take:${x.job}">${esc(t("mdp_o_take"))}</button>`).join("")}</section>`;
+    return `<section class="mcard roomy" aria-labelledby="mOpen"><h3 id="mOpen">${esc(t("mdp_o_title"))}</h3><p class="hint">${esc(t("mdp_o_note"))}</p>${S.msg ? noticeHtml(t, { level: "warning", text: S.msg, how: t(S.online ? "fd_check_retry" : "fd_go_online") }) : ""}${l.map((x) => `<p><strong>${esc(t("mdp_job", { n: NUM[x.job] ?? 0 }))}</strong> · ${esc(t(AREA[NUM[x.job] ?? 0] ?? "area_1"))}</p><button class="secondary" data-act="take:${x.job}">${esc(t("mdp_o_take"))}</button>`).join("")}</section>`;
 }
 function fuel() {
     if (GATE.limited)
         return "";
     const box = (id, word, eg) => `<label class="notebox" for="fuel_${id}">${esc(t(word))}<input id="fuel_${id}" data-field="fuel_${id}" inputmode="decimal" autocomplete="off" value="${esc(FUEL[id])}" placeholder="${esc(eg)}"></label>`;
-    return `<section class="mcard" aria-labelledby="mFuel"><h3 id="mFuel">${esc(t("mdp_f_title"))}</h3>${FUEL.ok ? noticeHtml(t, { level: "success", text: FUEL.ok }) : ""}${FUEL.bad ? noticeHtml(t, { level: "error", text: FUEL.bad, field: "fuel_l", how: t("fd_type_again") }) : ""}${box("l", "mdp_f_amount", "42.5")}${box("c", "mdp_f_cost", "61.20")}
+    return `<section class="mcard roomy" aria-labelledby="mFuel"><h3 id="mFuel">${esc(t("mdp_f_title"))}</h3>${FUEL.ok ? noticeHtml(t, { level: "success", text: FUEL.ok }) : ""}${FUEL.bad ? noticeHtml(t, { level: "error", text: FUEL.bad, field: "fuel_l", how: t("fd_type_again") }) : ""}${box("l", "mdp_f_amount", "42.5")}${box("c", "mdp_f_cost", "61.20")}
     <button class="secondary" role="checkbox" aria-checked="${FUEL.full}" data-act="fuelfull">${FUEL.full ? icon("ui-check") : `<span class="mbox" aria-hidden="true"></span>`}<span>${esc(t("mdp_f_full"))}</span></button>${FUEL.file ? uploadHtml(FUEL.file.name, 100, S.online ? "sent" : "queued", t) : ""}
     <div class="mfile"><input class="bd-file" id="fFile" type="file" data-field="ffile" accept=".jpg,.jpeg,.png,.webp,.pdf"><label class="secondary bd-upload" for="fFile">${icon("ui-plus")}<span>${esc(t("mdp_f_photo"))}</span></label></div><button class="primary" data-act="fuelsave" data-saves>${esc(t("mdp_f_save"))}</button></section>`;
 }
@@ -14716,6 +14717,7 @@ function act(a) {
     }
     draw();
 }
+let AWAY = false;
 function panel() {
     $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
     $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
@@ -14741,8 +14743,17 @@ function panel() {
                 CHECKED = true;
                 S.msg = t("mdp_unsafe_note");
             }
-            if (k === "offline_take")
+            if (k === "offline_take") {
                 S.msg = t("mdp_o_online");
+                S.online = false;
+                AWAY = true;
+                panel();
+            }
+            else if (AWAY) {
+                S.online = true;
+                AWAY = false;
+                panel();
+            }
             if (k === "offer") {
                 S.view = "job";
                 S.open = second.id;
