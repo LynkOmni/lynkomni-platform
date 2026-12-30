@@ -28,5 +28,6 @@ div.vt-row { cursor: default; flex-wrap: wrap; } .vt-row.on { border-color: var(
 .vt-res li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; } .vt-bar { display: block; grid-column: 1 / -1; block-size: 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; } .vt-bar i { display: block; block-size: 100%; background: var(--brand-primary); }
 .vt-facts { margin: 0; display: flex; flex-direction: column; gap: 6px; } .vt-facts div { display: flex; justify-content: space-between; gap: 12px; } .vt-facts dd { margin: 0; font-weight: 600; }
 .vt-big { font-size: 18px; } .vt-big h1 { font-size: 26px; } .vt-big .vt-row, .vt-big .vt-lead { font-size: 20px; } .vt-big .vt-about, .vt-big .vt-note { font-size: 16px; }
+div.vt-gone { background: var(--bg-subtle); color: var(--text-primary); } .vt-mate { display: inline-block; margin-inline-end: 8px; } .vt-res li > .vt-about { grid-column: 1 / -1; }
 /* LynkVote on the organiser's page: the ballot as a voter meets it */
 .vg-see { display: grid; gap: 12px; max-inline-size: 420px; } .vg-see .vt-card h1 { font-size: 20px; }

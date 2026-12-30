@@ -9,12 +9,12 @@ export const VRUN = VOTE.running;
 export type VrRight = keyof typeof VRUN.rights;
 export type VrTask = "setup" | "voters" | "messages" | "run" | "results" | "people" | "book" | "turnout";
 const VR_DAY = 86400, VR_ADDRESS = /:\/\/|\bwww\.|[^\s@.]\.[a-z]{2,}\/|@[^\s@]+\.[a-z]{2,}|[a-z0-9-]\.(?:com|org|net|info|io|app|link|ly|me|co|xyz|online|site|page|web)\b/i;
-const vrText = (x: unknown): string => String(x ?? "").split(/\s+/).filter(Boolean).join(" "), vrKey = (x: unknown): string => vrText(x).toLowerCase(), vrLong = (x: string): number => [...x].length;
+const vrTidy = (x: unknown): string => String(x ?? "").split(/\s+/).filter(Boolean).join(" "), vrKey = (x: unknown): string => vrTidy(x).toLowerCase(), vrLong = (x: string): number => [...x].length;
 export const vrMay = (right: string, what: VrTask): boolean => ((VRUN.rights as Record<string, readonly string[]>)[right] ?? []).includes(what);
 
 /** Why own words cannot go like this, or null. Empty words mean: ours, in each voter's language. */
 export function vrWordsProblem(subject: string, words: string): string | null {
-  const M = VRUN.messages, s = vrText(subject), w = words.trim(); if (!s && !w) return null; if (!s || vrLong(s) > M.subject_most) return "subject"; if (vrLong(w) < M.words.least || vrLong(w) > M.words.most) return "words";
+  const M = VRUN.messages, s = vrTidy(subject), w = words.trim(); if (!s && !w) return null; if (!s || vrLong(s) > M.subject_most) return "subject"; if (vrLong(w) < M.words.least || vrLong(w) > M.words.most) return "words";
   if (VR_ADDRESS.test(s) || VR_ADDRESS.test(w)) return "address"; return [...`${s} ${w}`.matchAll(/\{([^{}]*)\}/g)].some((f) => !(M.fields as readonly string[]).includes(f[1]!)) ? "field" : null;
 }
 /** Own words with the voter's own name, the vote's title and its end in their places. */
@@ -26,12 +26,12 @@ export function vrDayProblem(kind: string, at: number, now: number, opens: numbe
 export interface VrPerson { ref: string; group?: string | null; voted: boolean; contact?: string | null; failed?: boolean }
 /** Who gets a message: never by what somebody voted. */
 export function vrToWhom(kind: string, to: string, group: string, people: readonly VrPerson[]): { send: string[]; no_address: number } {
-  const want = people.filter((x) => (to !== "group" || vrKey(x.group) === vrKey(group)) && !(kind === "reminder" && x.voted)), good = want.filter((x) => vrText(x.contact) && !x.failed); return { send: good.map((x) => x.ref), no_address: want.length - good.length };
+  const want = people.filter((x) => (to !== "group" || vrKey(x.group) === vrKey(group)) && !(kind === "reminder" && x.voted)), good = want.filter((x) => vrTidy(x.contact) && !x.failed); return { send: good.map((x) => x.ref), no_address: want.length - good.length };
 }
 export const vrDayOf = (opens: number, now: number): number => Math.max(0, Math.floor((now - opens) / VR_DAY)) + 1;
 /** How many voted on each day; a day with fewer than five is not shown, nor the one that would give it away. */
 export function vrDays(days: Record<string, number>): { days: [number, number][]; hidden: number } { const g = vvGroups(days); return { days: Object.entries(g.shown).filter(([, n]) => n).map(([k, n]): [number, number] => [Number(k), n]).sort((a, b) => a[0] - b[0]), hidden: g.hidden }; }
-export function vrReason(reason: string): string | null { const n = vrLong(vrText(reason)); return n >= VRUN.changes.reason.least && n <= VRUN.changes.reason.most ? null : "reason"; }
+export function vrReason(reason: string): string | null { const n = vrLong(vrTidy(reason)); return n >= VRUN.changes.reason.least && n <= VRUN.changes.reason.most ? null : "reason"; }
 export interface VrChange { kind: "add" | "contact" | "name"; ref: string; name?: string; contact?: string; group?: string; reason: string }
 export function vrChangeProblem(c: { kind: string; ref?: string; name?: string; contact?: string; reason?: string }, refs: readonly string[]): string | null {
   if (!(VRUN.changes.kinds as readonly string[]).includes(c.kind)) return "kind"; if (!vrKey(c.ref)) return "ref"; const on = refs.some((r) => vrKey(r) === vrKey(c.ref)); if (on === (c.kind === "add")) return on ? "same_ref" : "not_on_roll";
@@ -52,7 +52,7 @@ export function vrLeaveOut(candidates: readonly string[], mode: "totals" | "rows
   return { names, values: out, had };
 }
 export interface VrLine { n: number; at: number; by: string; kind: string; words: string; print: string }
-export const vrPrint = (before: string, n: number, at: number, by: string, kind: string, words: string): string => shaHex(sha256(new TextEncoder().encode([before, n, Math.trunc(at), vrText(by), kind, vrText(words)].join("\n"))));
+export const vrPrint = (before: string, n: number, at: number, by: string, kind: string, words: string): string => shaHex(sha256(new TextEncoder().encode([before, n, Math.trunc(at), vrTidy(by), kind, vrTidy(words)].join("\n"))));
 /** The number of the first line that does not fit the one before it, or 0. */
 export function vrBookWrong(lines: readonly VrLine[]): number { let before = ""; for (const [i, x] of lines.entries()) { if (x.n !== i + 1 || x.print !== vrPrint(before, i + 1, x.at, x.by, x.kind, x.words)) return i + 1; before = x.print; } return 0; }
 export function vrShowProblem(state: string, shown: boolean, on: boolean, reason: string): string | null { if (state !== "certified") return "confirm_first"; if (on === shown) return "state"; return on ? null : vrReason(reason); }

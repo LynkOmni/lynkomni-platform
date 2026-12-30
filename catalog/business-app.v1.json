@@ -1792,9 +1792,11 @@
     "vg_setup",
     "vg_voters",
     "vg_names",
+    "vg_messages",
     "vg_trustees",
     "vg_sheets",
-    "vg_count"
+    "vg_count",
+    "vg_book"
    ],
    "path": "/voting"
   },

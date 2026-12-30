@@ -175,5 +175,15 @@
  "vt_fw_take": "Withdraw my support",
  "vt_me_over": "The time to answer is over.",
  "vt_change": "Change",
- "vt_me_e_big": "This file is too large. Use one under 10 MB."
+ "vt_me_e_big": "This file is too large. Use one under 10 MB.",
+ "vt_gone": "Stepped back. This name can no longer be chosen.",
+ "vt_pd_title": "Somebody asks you to vote for them",
+ "vt_pd_rule": "You vote for them on a ballot of its own. They can still vote themselves, and then only their own vote counts.",
+ "vt_pd_yes": "Yes, I will vote for them",
+ "vt_pd_no": "No, I will not",
+ "vt_pd_vote": "Vote for {name}",
+ "vt_pd_for": "This is the vote of {name}.",
+ "vt_si_note": "Sign in with your organisation first. It tells us only that you are on the list of voters.",
+ "vt_si_go": "Sign in with my organisation",
+ "vt_taken": "The organiser took the results back."
 }
