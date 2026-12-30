@@ -138,6 +138,7 @@ class LiveBookings:
             elif b["state"] == "no_show": ev("BookingNoShow", fee=b["fee"], currency=q["currency"])
             elif b["state"] in ("cancelled", "released"): ev("BookingCancelled", by="customer" if b["log"][-1]["by"] == b["customer"] else "business", fee=b["fee"], currency=q["currency"])
             told["state"] = b["state"]
+            if b["state"] == "cancelled" and b["log"][-1]["by"] != b["customer"] and (i := s.orders._last(e, m, b["customer"], {"booking": pub})): s.money.off("order", m, i)
         for x in b["back"][told["back"]:]:
             told["back"] += 1
             if x["ref"].startswith((CASH, "back:")): s.p.booking_office.back(m, pub, x["amount"], "1000" if x["ref"].startswith(CASH) else "2200")

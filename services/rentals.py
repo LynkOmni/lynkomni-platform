@@ -51,7 +51,9 @@ class Rentals(LiveDesk):
         if r["state"] == "cancelled" and told["state"] == "confirmed":
             told["state"] = "cancelled"; fee = e.paid_in(r) - r["owed_back"] - sum(b["amount"] for b in r["back"])
             if r["why"] == "no_show": ev("BookingNoShow", fee=fee, currency=q["currency"])
-            else: ev("BookingCancelled", by="customer" if r.get("off_by") == "customer" else "business", fee=fee, currency=q["currency"])
+            else:
+                ev("BookingCancelled", by="customer" if r.get("off_by") == "customer" else "business", fee=fee, currency=q["currency"])
+                if r.get("off_by") != "customer": s.p.bookings.money.off(s.PREFIX, m, told["id"])
         s.returned(m, r, told)
 
     def fee(s, m, pub): e = s.engine(m); return e.fee(e.rental(s.pub[pub]["id"]))
@@ -108,7 +110,7 @@ class Rentals(LiveDesk):
                 "taken": [{**{k: r["ask"][k] for k in ("cls", "kind", "out", "back", "from", "to", "needs", "colour", "countries") if k in r["ask"]}, "state": r["state"], "until": r["until"], "due": r["due"], "home": r["home"], "at": r["out"]["at"] if r["out"] else None, "car": r["car"] if r["state"] == "out" else None} for r in e.s["rentals"].values() if r["state"] in LIVE and r["customer"] != who]}
 
     def beside(s, e, m, who, a):
-        r = a.get("rec") or s._own(e, m, who, a); t = r["quote"]["total"]; return r, {"total": t, "open": t - e.paid_in(r) + sum(b["amount"] for b in r["back"]), "currency": r["quote"]["currency"], "from": r["ask"]["from"], "until": r["until"], "held": r["state"] == "held" and r["until"] > s.t}
+        r = a.get("rec") or s._own(e, m, who, a); t = r["quote"]["total"]; return r, {"total": t, "open": t - e.paid_in(r) + sum(b["amount"] for b in r["back"]), "currency": r["quote"]["currency"], "from": r["ask"]["from"], "until": r["until"], "free": r["ask"]["from"] - (q["cancel_free_h"] * 3600 if (q := r["quote"]["rules"])["late_fee_bp"] else 0), "held": r["state"] == "held" and r["until"] > s.t}
     def _mine(s, e, m, who, a):
         e.sweep(); return {"ok": True, "orders": [s._card(e, r) for r in e.by_customer.get(who, []) if not (r["state"] == "cancelled" and not r["owed_back"] and not r["paid"]) and r["due"] > s.t - KEPT]}
     def _card(s, e, r):

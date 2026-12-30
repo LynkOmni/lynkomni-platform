@@ -28,7 +28,8 @@ class BookingMoney:
         s.p, s.insurer, s.lender = platform, insurer or SandboxCoverPartner(), lender or SandboxPayInParts()
         s.c, s.l, s.apps = Table(platform.c.store.db, "bm_cover"), Table(platform.c.store.db, "bm_loan"), {}
 
-    # ---- x: {"app", "m", "id", "who", "total", "open", "currency", "from", "until", "held"}
+    # ---- x: {"app", "m", "id", "who", "total", "open", "currency", "from", "until", "held", "free"}; free: until when cancelling costs nothing anyway, 0: never.
+    # A cover that could never pay is not offered.
     @staticmethod
     def _k(app, m, i): return f"{app}|{m}|{i}"
     def _on(s, m, what): return enabled(s.p.bookings._home(m)[0] or "", what)
@@ -37,7 +38,7 @@ class BookingMoney:
         """What the partners offer for this order now; nothing where none is signed."""
         out = {"cover": None, "plans": []}
         if not x["held"] or x["open"] != x["total"] or x["total"] < 1: return out
-        if x["from"] - LATE > s._t(x) and s._on(x["m"], "travel_cover"):
+        if x["from"] - LATE > max(s._t(x), x["free"]) and s._on(x["m"], "travel_cover"):
             q = s.insurer.quote(x["id"], x["total"], x["currency"])
             if q.get("ok"): out["cover"] = {"price": q["price_minor"], "most": x["total"], "name": q["name"]}
         if s._on(x["m"], "pay_in_parts") and not s.due(x["app"], x["m"], x["id"]): out["plans"] = s.lender.plans(x["total"], x["currency"])
@@ -99,6 +100,11 @@ class BookingMoney:
             return
         c |= {"state": "ended", "back": c["price"] if not fee and now <= c["t"] + THINK else 0}; s.c.put(k, c)
         if c["back"]: s.insurer.cancel(c["quote"])
+
+    def off(s, app, m, i):
+        """The business itself could not keep the booking: there is nothing left to cover, and all of the cover's price goes back."""
+        k = s._k(app, m, i); c = s.c.get(k)
+        if c and c["state"] in ("asked", "on"): c |= {"state": "ended", "back": c["price"]}; s.c.put(k, c); s.insurer.cancel(c["quote"])
 
     def claim_answer(s, app, m, i, yes):
         k = s._k(app, m, i); c = s.c.get(k)

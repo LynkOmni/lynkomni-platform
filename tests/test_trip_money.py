@@ -1,4 +1,5 @@
-"""The cover, a lender and a gift beside a journey (services/line_trips.py on services/booking_money.py). Worked by hand: there and back are 10,000; the cover is a twentieth, 500."""
+"""The cover, a lender and a gift beside a journey (services/line_trips.py on services/booking_money.py). Worked by hand: there and back are 10,000; as a fixed ticket 9,000, and its cover is
+a twentieth, 450."""
 import unittest
 
 from tests.test_line_trips import D, TripBase
@@ -7,15 +8,21 @@ from tests.test_line_trips import D, TripBase
 class Beside(TripBase):
     def setUp(self):
         super().setUp(); self.act("max", "add_trip", [{"route": self.route, "vehicle": self.mid, "driver": "Eric", "date": "2026-12-20", "minute": 600}]); a = list(self.e().s["trips"])[-1]; b = self.go(self.north, "2026-12-21", 600)
-        self.i = self.order(self.leg(a), self.leg(b))["trip"]; self.M = self.p.bookings.money
+        self.legs = self.leg(a), self.leg(b); self.i = self.order(*self.legs)["trip"]; self.M = self.p.bookings.money
     def ask(self, op, **a): return self.one("cu1", f"trip_{op}", trip=self.i, **a)
     def got(self, op, **a): r = self.ask(op, **a); self.assertTrue(r["ok"], (op, r)); return r
     def it(self): return self.trips()[0]
 
     def test_the_cover_is_paid_with_the_journey_and_is_no_money_of_the_company(self):
-        w = self.got("ways"); self.assertEqual((w["cover"]["price"], w["plans"][0]["each"]), (500, 3334)); self.assertEqual(self.ask("cover", price=499)["why"], "changed"); self.got("cover", price=500); p = self.got("pay"); self.assertEqual(p["amount"], 10500); self.money(p["pay"])
-        x = self.it(); self.assertEqual((x["state"], x["cover"]["state"]), ("confirmed", "asked")); self.assertEqual(self.books()["1010"], 10000); self.assertEqual(self.due_back(), 0)
-        self.M.cover_answer("lntrip", self.m, self.i, True); c = self.got("cost"); self.assertEqual((c["fee"], c["back"]), (0, 10000)); self.got("cancel", back=10000); self.assertEqual((self.it()["cover"]["state"], self.it()["cover"]["back"]), ("ended", 500))
+        self.assertIsNone(self.got("ways")["cover"], "a ticket that can be given back for nothing until the evening before needs no cover"); self.i = self.order(*self.legs, kind="low")["trip"]
+        w = self.got("ways"); self.assertEqual((w["cover"]["price"], w["plans"][0]["each"]), (450, 3000)); self.assertEqual(self.ask("cover", price=449)["why"], "changed"); self.got("cover", price=450); p = self.got("pay"); self.assertEqual(p["amount"], 9450); self.money(p["pay"])
+        it = lambda: next(x for x in self.trips() if x["id"] == self.i); self.assertEqual((it()["state"], it()["cover"]["state"]), ("confirmed", "asked")); self.assertEqual(self.books()["1010"], 9000); self.assertEqual(self.due_back(), 0)
+        self.M.cover_answer("lntrip", self.m, self.i, True); c = self.got("cost"); self.assertEqual((c["fee"], c["back"], c["helps"]), (9000, 0, 9000)); self.got("cancel", back=0); self.assertEqual((it()["cover"]["state"], it()["cover"]["claim"]), ("claimed", 9000))
+
+    def test_a_company_that_cancels_gives_the_cover_back_too(self):
+        self.i = self.order(*self.legs, kind="low")["trip"]; self.got("cover", price=450); self.money(self.got("pay")["pay"]); self.M.cover_answer("lntrip", self.m, self.i, True); st = lambda: self.M.card("lntrip", self.m, self.i)["cover"]
+        go = lambda n: [self.act("max", *x) for x in (("cancel_trip", [self.legs[n]["trip"]]), ("cancel", [next(i for i, t in self.e().s["tickets"].items() if t["trip"] == self.legs[n]["trip"] and t["state"] == "live" and self.e().order(t["order"])["state"] == "confirmed")]))]
+        go(0); self.assertEqual(st()["state"], "on", "the way back still stands"); go(1); self.assertEqual((st()["state"], st()["back"]), ("ended", 450))
 
     def test_a_lender_pays_both_ways_or_none(self):
         self.assertEqual(self.ask("lend", plan="parts3")["why"], "consent"); self.got("lend", plan="parts3", yes=True); self.assertEqual(self.ask("pay")["why"], "lender_asked"); self.t += 3600; self.assertEqual(self.it()["state"], "held", "kept while the lender decides")

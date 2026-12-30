@@ -378,6 +378,12 @@ class Shows:
         elif o.get("pass"): s._fell(o)
         s._over(o); return {"ok": True}
 
+    def give_up(s, i, who):
+        """The buyer cannot come and an insurer pays: the places are free again, and the price stays with the house."""
+        o = s.order(i)
+        if o["customer"] != who or o["state"] != "booked" or not o["tickets"] or o.get("handed") or o.get("pass") or any(s.ticket(k)["state"] in ("in", "out") or s._given(k) for k in o["tickets"]) or s.now() >= s.event(o["event"])["at"]: return no("state")
+        o["kept"] = o["total"]; s._over(o); return {"ok": True}
+
     # ---- an event that moves or falls away
     def off(s, e, by):
         """It does not take place: every buyer has all of it back."""

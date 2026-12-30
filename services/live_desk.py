@@ -18,11 +18,11 @@ def words(x):
     return [w for v in x for w in words(v)] if isinstance(x, list) else []
 
 
-LEND_S = 7200                                                             # how long a place is kept while a lender decides
 
 
 class LiveDesk:
     PREFIX, KINDS, META, RECORD = "", (), (), ""
+    LEND_S = 7200                                                         # how long a place is kept while a lender decides
 
     def __init__(s, platform):
         s.p, db = platform, platform.c.store.db; s.rows, s.meta, s.pub, s.done, s.desks = (Table(db, f"{s.PREFIX}_{k}") for k in ("rows", "meta", "public", "acts", "desks")); s.live, s.t = {}, 0; s.over, s.ops, s.does = {}, {"number": s._number, "acts": s._acts}, {}
@@ -85,6 +85,8 @@ class LiveDesk:
 
     # ---- the cover, a lender and a gift beside something held (services/booking_money.py). `beside` says what it is: a desk that has it names its record
     beside = None
+    def put_in(s, e, i, amount, ref): return e.paid(i, amount, ref)
+    def put_out(s, e, i, amount, ref): return e.refunded(i, amount, ref)
     def money_ops(s): s.p.bookings.money.apps[s.PREFIX] = s._lent; return {"ways": s._ways, "cover": s._cover, "lend": s._lend, "gift_worth": s._gift_worth, "order_gift": s._gift, "gift_return": s._gift_return}
     def _besides(s, e, m, who, a): r, x = s.beside(e, m, who, a); return r, {"app": s.PREFIX, "m": m, "id": r["told"]["id"], "who": who, "now": s.t, **x}
     def _ways(s, e, m, who, a): return {"ok": True, **s.p.bookings.money.ways(s._besides(e, m, who, a)[1])}
@@ -95,7 +97,7 @@ class LiveDesk:
         r, x = s._besides(e, m, who, a)
         if not s.p.booking_links.drop(m, x["id"], who, s.t): return no("state")
         got = s.p.bookings.money.lend(x, a["plan"], a.get("yes"))
-        if got["ok"]: r["until"] = max(r["until"], min(s.t + LEND_S, x["from"])); e._t(s._kind(e, r["id"]), r["id"])
+        if got["ok"]: r["until"] = max(r["until"], min(s.t + s.LEND_S, x["from"])); e._t(s._kind(e, r["id"]), r["id"])
         return got
     def _kind(s, e, i): return next(k for k in s.records() if i in e.s[k])
     def _lent(s, m, pub, amount, reference, now):
@@ -108,12 +110,12 @@ class LiveDesk:
         if not x["held"] or x["open"] < 1 or b.money.asks(s.PREFIX, m, x["id"]) or not s.p.booking_links.drop(m, x["id"], who, s.t): return no("state")
         P, rest = b.engine(m), b.code(); g = P.plus.take(b._typed(a["code"]), x["open"], x["currency"], rest, x["id"])
         if not g["ok"]: return g
-        b.more.put(m, P.s["plus"]); e.paid(r["id"], g["amount"], f"gift:{g['id']}"); return {"ok": True, "paid": g["amount"], "left": g["rest"], **({"gift": rest} if g["rest"] else {})}
+        b.more.put(m, P.s["plus"]); s.put_in(e, r["id"], g["amount"], f"gift:{g['id']}"); return {"ok": True, "paid": g["amount"], "left": g["rest"], **({"gift": rest} if g["rest"] else {})}
     def _gift_return(s, e, m, who, a):
         """What a gift paid for something that is not taken comes back as a gift, never as money."""
         r, x = s._besides(e, m, who, a); sum_ = lambda l: sum(y["amount"] for y in l if y["ref"].startswith("gift:")); acct = s.acct(r) if hasattr(s, "acct") else r; n = min(acct["owed_back"], sum_(acct["paid"]) - sum_(acct["back"]))
         if n < 1: return no("nothing_owed")
-        b = s.p.bookings; b.t = s.t; P, code = b.engine(m), b.code(); i = P.plus._new(code, n, x["currency"], s.t + 365 * 86400, f"gift:back-{x['id']}"); b.more.put(m, P.s["plus"]); e.refunded(r["id"], n, f"gift:back-{i}"); return {"ok": True, "gifts": [{"code": code, "amount": n}]}
+        b = s.p.bookings; b.t = s.t; P, code = b.engine(m), b.code(); i = P.plus._new(code, n, x["currency"], s.t + 365 * 86400, f"gift:back-{x['id']}"); b.more.put(m, P.s["plus"]); s.put_out(e, r["id"], n, f"gift:back-{i}"); return {"ok": True, "gifts": [{"code": code, "amount": n}]}
 
     def tick(s, now=None):
         """The clock: what nobody paid for in time is free again."""

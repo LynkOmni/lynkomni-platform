@@ -150,7 +150,7 @@ class BookingOrders:
 
     # ---- the cover, a lender and a gift, before it is paid (services/booking_money.py)
     def _x(s, e, m, who, a):
-        l = s._mine(e, m, who, {"order": a["order"]}); return {"app": "order", "m": m, "id": a["order"], "who": who, "total": sum(b["quote"]["total"] for b in l), "open": sum(b["quote"]["total"] - e.paid_in(b) + e.given_back(b) for b in l), "currency": l[0]["quote"]["currency"], "from": min(b["from"] for b in l), "until": min(b["until"] or b["from"] for b in l), "held": all(b["state"] == "held" and e._held(b) for b in l), "now": s.b.t}
+        l = s._mine(e, m, who, {"order": a["order"]}); return {"app": "order", "m": m, "id": a["order"], "who": who, "total": sum(b["quote"]["total"] for b in l), "open": sum(b["quote"]["total"] - e.paid_in(b) + e.given_back(b) for b in l), "currency": l[0]["quote"]["currency"], "from": min(b["from"] for b in l), "until": min(b["until"] or b["from"] for b in l), "held": all(b["state"] == "held" and e._held(b) for b in l), "free": min((q["free_until"] or 0) if (q := b["quote"])["late_fee"] else b["from"] for b in l), "now": s.b.t}
     def _ways(s, e, m, who, a): return {"ok": True, **s.b.money.ways(s._x(e, m, who, a))}
     def _cover(s, e, m, who, a):
         if s.p.booking_links.state(m, f"order:{a['order']}") and not s.p.booking_links.drop(m, f"order:{a['order']}", who, s.b.t): return B.no("state")

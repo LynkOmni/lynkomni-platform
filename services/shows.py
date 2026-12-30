@@ -24,11 +24,11 @@ def draw(): return secrets.token_hex(16)
 
 
 class Events(LiveDesk):
-    PREFIX, KINDS, META, RECORD = "sw", KINDS, ("n", "odd", "public", *SMALL), ("orders", "passes")
+    PREFIX, KINDS, META, RECORD, LEND_S = "sw", KINDS, ("n", "odd", "public", *SMALL), ("orders", "passes"), 900     # places are few: a lender has a quarter of an hour
 
     def __init__(s, platform):
         super().__init__(platform); act = lambda op: lambda e, by, a: getattr(e, op)(*a, by); role = lambda what, f: lambda e, by, a: f(e, by, a) if e.may(by, what) else no("not_allowed")
-        s.ops |= {"look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "codes": s._codes, "cancel": s._cancel, "choose": s._choose, "give": s._give, "ungive": s._ungive, "link": s._link, "take": s._take, "desk": s._desk, "join": s._join, "leave": s._leave, "buy_pass": s._buy_pass, "pass_back": s._pass_back, "split": s._split}; s.lines = Table(platform.c.store.db, "sw_line")
+        s.ops |= {**s.money_ops(), "cost": s._cost, "look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "codes": s._codes, "cancel": s._cancel, "choose": s._choose, "give": s._give, "ungive": s._ungive, "link": s._link, "take": s._take, "desk": s._desk, "join": s._join, "leave": s._leave, "buy_pass": s._buy_pass, "pass_back": s._pass_back, "split": s._split}; s.lines = Table(platform.c.store.db, "sw_line")
         s.does = {"add_event": lambda e, by, a: e.add_event(s._drawn(a[0]), by), "layout": lambda e, by, a: e.layout(a[0], s._drawn({"sections": a[1], "plan": a[2] if len(a) > 2 else None})["sections"], by, a[2] if len(a) > 2 else None), "off": act("off"), "move": act("move"), "say": act("say"), "sell": role("desk", s._a_sell), "cancel": role("desk", lambda e, by, a: s._off(e, a[0], by, "business")),
                   "add_plan": act("add_plan"), "end_plan": act("end_plan"), "sell_pass": role("desk", s._a_pass), "pass_off": role("desk", lambda e, by, a: e.cancel_pass(a[0], by)), "cash_back": role("desk", lambda e, by, a: s._back(e, a[0], a[1], CASH + str(a[2]))), "scan": lambda e, by, a: e.scan(str(a[0]), a[1], by, "out" if a[2] == "out" else "in", a[3]), "gates": act("gates"), "gate_net": act("gate_net"), "add_snack": act("add_snack"), "end_snack": act("end_snack"), "hand": lambda e, by, a: e.hand(str(a[0]), by), "most": act("most"), "people_in": act("people_in")}
 
@@ -50,7 +50,7 @@ class Events(LiveDesk):
     @staticmethod
     def acct(o): return o.setdefault("acct", {"paid": [], "back": [], "owed_back": 0, "way": "online"})
     @staticmethod
-    def _kept(o): return sum(x["price"] * x["n"] for x in o["snacks"]) if o.get("handed") else 0          # what somebody already had at the counter is paid
+    def _kept(o): return o["kept"] if o.get("kept") else sum(x["price"] * x["n"] for x in o["snacks"]) if o.get("handed") else 0          # what somebody already had at the counter is paid
     def _in(s, o): return sum(p["amount"] for p in s.acct(o)["paid"])
     def _out(s, o): return sum(b["amount"] for b in s.acct(o)["back"])
     def due(s, o): return max(0, o["total"] - s._in(o) + s._out(o)) if o["state"] != "off" else 0
@@ -68,7 +68,7 @@ class Events(LiveDesk):
         r = {**a, "quote": {"currency": cur}}; s.money(m, r, told, o["total"])
         if not told["in"] and any(e.ticket(k)["state"] in ("in", "out") for k in o["tickets"]): told["in"] = True; ev("BookingCheckedIn")
         news = f"moved{v['moved']}" if o["ask"] else ""                      # what is cancelled is told by the booking automations
-        if o["state"] == "off" and told["state"] == "confirmed": told["state"] = "cancelled"; ev("BookingCancelled", by=o.get("off_by") or "business", fee=s._kept(o), currency=cur)
+        if o["state"] == "off" and told["state"] == "confirmed": told["state"] = "cancelled"; ev("BookingCancelled", by=o.get("off_by") or "business", fee=s._kept(o), currency=cur); o.get("off_by") == "customer" or s.p.bookings.money.off(s.PREFIX, m, told["id"])
         if news and news != told.get("news"):
             told["news"] = news
             if s._person(who): s.p.notifier.notify("booking_trip_changed", who, f"show:{told['id']}:{news}", s.t, business=m, record=told["id"], facts={"parts": 1})
@@ -77,7 +77,7 @@ class Events(LiveDesk):
     def owed(s, m): e = s.engine(m); return [{"booking": o["told"]["id"], "amount": s.acct(o)["owed_back"], "currency": s.cur(m)} for o in (*e.s["orders"].values(), *e.s["passes"].values()) if s.acct(o)["owed_back"]]
     def _pass_books(s, m, e, p, told):
         """A pass in the books: received in advance when it is paid, income visit by visit, what goes back was never income, and what nobody used is income when it ends."""
-        a, O, box = s.acct(p), s.p.booking_office, lambda ref: "1000" if ref.startswith(CASH) else "1010"; a["owed_back"] = max(0, s._in(p) - (0 if p["state"] == "off" else p["total"]) - s._out(p))
+        a, O, box = s.acct(p), s.p.booking_office, lambda ref: "1000" if ref.startswith(CASH) else "2200" if ref.startswith("gift:") else "1010"; a["owed_back"] = max(0, s._in(p) - (0 if p["state"] == "off" else p["total"]) - s._out(p))
         for x in a["paid"][told["paid"]:]: told["paid"] += 1; O.pass_money(m, sold=x["amount"], account=box(x["ref"]))
         for x in a["back"][told["back"]:]: told["back"] += 1; O.pass_back(m, x["amount"], box(x["ref"]))
         if p["state"] != "booked": return
@@ -160,13 +160,31 @@ class Events(LiveDesk):
         e.sweep(); return {"ok": True, "now": s.t, "photos": s.p.booking_photos.shown(m), "zone": s.zone(m), "currency": s.cur(m), "snacks": e.s["house"].get("snacks") or [], "events": [{**v, "sold": {x["id"]: [e.n.get((v["id"], x["id"]), {}).get(j, 0) for j in range(len(x["phases"]))] for x in v["sections"]}, "taken": e.seats(v["id"])} for v in s._on(e)], "plans": [{**p, "place": e.season_seat(p["id"]) if p["events"] else ""} for p in e.s["plans"].values() if e.plan_open(p)]}
     def _mine(s, e, m, who, a):
         e.sweep(); l = [o for o in e.s["orders"].values() if o["customer"] == who and o["made"] > s.t - KEPT and not (o["state"] == "off" and not s._in(o))]; return {"ok": True, "orders": [s._card(e, o) for o in l], "passes": [s._pass_card(e, p) for p in e.s["passes"].values() if p["customer"] == who and (p["state"] != "off" or s.acct(p)["owed_back"]) and p["ends"] > s.t - 30 * DAY], "lines": [y for v in s._on(e) if v.get("line") and (y := s._stand(e, m, who, v))]}
-    def _pass_card(s, e, p): return {**{k: p[k] for k in ("plan", "name", "kind", "until", "state", "price", "total", "visits", "most", "events", "seat", "section", "ends", "lost", "made")}, "left": e.left(p["id"]), "back_until": e.pass_back_until(p), **s._money(p)}
+    def _pass_card(s, e, p): return {**{k: p[k] for k in ("plan", "name", "kind", "until", "state", "price", "total", "visits", "most", "events", "seat", "section", "ends", "lost", "made")}, "left": e.left(p["id"]), "back_until": e.pass_back_until(p), **s._money(p), **s._mcard(p)}
     @staticmethod
     def _season(e, o): p = e.s["passes"].get(o.get("pass") or ""); return bool(p and p["events"])
     def _card(s, e, o):
-        v = e.event(o["event"]); return {"with": [{"id": f["told"]["id"], "seat": t["seat"] or t["section"], "price": t["price"], "state": f["state"], "taken": not f["friend"]} for f in e.s["orders"].values() if f.get("with") == o["id"] for t in [e.ticket(f["tickets"][0] if f["tickets"] else o["tickets"][0])]], "snacks": o.get("snacks") or [], "handed": bool(o.get("handed")), "pass": o.get("pass") and e.s["passes"][o["pass"]]["told"]["id"], "season": s._season(e, o), **{k: o[k] for k in ("until", "state", "total", "ask", "made")}, "event": {k: v[k] for k in ("id", "name", "kind", "at", "minutes", "stopped")}, "back_until": e.back_until(o), **s._money(o),
+        v = e.event(o["event"]); return {"with": [{"id": f["told"]["id"], "seat": t["seat"] or t["section"], "price": t["price"], "state": f["state"], "taken": not f["friend"]} for f in e.s["orders"].values() if f.get("with") == o["id"] for t in [e.ticket(f["tickets"][0] if f["tickets"] else o["tickets"][0])]], "snacks": o.get("snacks") or [], "handed": bool(o.get("handed")), "pass": o.get("pass") and e.s["passes"][o["pass"]]["told"]["id"], "season": s._season(e, o), **{k: o[k] for k in ("until", "state", "total", "ask", "made")}, "event": {k: v[k] for k in ("id", "name", "kind", "at", "minutes", "stopped")}, "back_until": e.back_until(o), **s._money(o), **s._mcard(o),
                 "tickets": [{k: t[k] for k in ("id", "section", "seat", "price", "state", "group") if k in t} for t in map(e.ticket, o["tickets"])], "gives": [{k: g[k] for k in ("id", "tickets", "price", "taker")} | {"taker": bool(g["taker"])} for g in e.s["gives"].values() if g["order"] == o["id"] and g["state"] == "open"]}
-    def _money(s, o): a = s.acct(o); return {"id": o["told"]["id"], "way": a["way"], "paid": s._in(o) - s._out(o), "owed": a["owed_back"], "due": s.due(o)}
+    def _mcard(s, o): i = o["told"]["id"]; return s.p.bookings.money.card(s.PREFIX, s.pub.get(i)["m"], i)
+    def _money(s, o): a = s.acct(o); return {"id": o["told"]["id"], "way": a["way"], "paid": s._in(o) - s._out(o), "owed": a["owed_back"], "due": s.due(o), "gift": s._gifted(o)}
+
+    # ---- the cover, a lender and a gift beside places (services/booking_money.py)
+    def put_in(s, e, i, amount, ref): return s._got(e, i, amount, ref)
+    def put_out(s, e, i, amount, ref): return s._back(e, i, amount, ref)
+    def _gifted(s, o):
+        """What a gift paid and is owed back: it comes back as a gift."""
+        a, f = s.acct(o), lambda l: sum(y["amount"] for y in l if y["ref"].startswith("gift:")); return max(0, min(a["owed_back"], f(a["paid"]) - f(a["back"])))
+    def beside(s, e, m, who, a):
+        o = a.get("rec") or s._own(e, m, who, a); pack = "visits" in o; v = None if pack else e.event(o["event"]); at = o["ends"] if pack else v["at"]
+        return o, {"total": o["total"], "open": s.due(o), "currency": s.cur(m), "from": at, "until": o["until"], "free": at if pack or o.get("friend") or o.get("pass") else e.back_until(o) or 0, "held": o["state"] == "held" and o["until"] > s.t}
+    def _helps(s, e, m, o): return s.p.bookings.money.helps(s.PREFIX, m, o["told"]["id"], o["total"], s.t) if "visits" not in o else 0
+    def _cost(s, e, m, who, a):
+        """What giving the places back costs now. Too late for the house's own rule, only an insurer helps."""
+        o = s._own(e, m, who, a)
+        if o["state"] != "booked": return no("state")
+        if (u := e.back_until(o)) is not None and s.t <= u: return {"ok": True, "fee": 0, "back": s._in(o) - s._out(o)}
+        h = s._helps(e, m, o); return {"ok": True, "fee": o["total"], "back": 0, "helps": h} if h else no("too_late")
 
     # ---- the customer's steps
     def _begun(s, e, m, r):
@@ -202,8 +220,11 @@ class Events(LiveDesk):
         """The codes for the phone in the person's hand now. Each time they are new, and the ones before stop: a picture of an old ticket opens nothing."""
         r = e.codes_of(s._own(e, m, who, a)["id"]); return r
     def _cancel(s, e, m, who, a):
-        o = s._own(e, m, who, a); r = s._off(e, o["id"], who, "customer")
-        if r["ok"]: s._done(m, e); return {"ok": True, "owed_back": s.acct(o)["owed_back"]}
+        o = s._own(e, m, who, a); f = 0; r = s._off(e, o["id"], who, "customer")
+        if r.get("why") == "too_late" and a.get("fee") == o["total"] and s._helps(e, m, o):
+            r = e.give_up(o["id"], who); f = o["total"]
+            if r["ok"]: o["off_by"] = "customer"
+        if r["ok"]: s.p.bookings.money.cancelled(s.PREFIX, m, o["told"]["id"], f, s.t); s._done(m, e); return {"ok": True, "owed_back": s.acct(o)["owed_back"]}
         return r
     def _choose(s, e, m, who, a):
         o = s._own(e, m, who, a); r = e.choose(o["id"], who, "money" if a["what"] == "money" else "day")

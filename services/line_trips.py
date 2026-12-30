@@ -37,7 +37,7 @@ class LineTrips:
     def _one(s, g): l = {x["m"] for x in g["legs"]}; return l.pop() if len(l) == 1 else None
     def _x(s, g):
         l = [s._part(x) for x in g["legs"]]; return {"app": APP, "m": s._one(g), "id": g["id"], "who": g["who"], "now": s.l.t, "total": sum(e.due(o) for e, o in l), "open": sum(s._open(e, o) for e, o in l), "currency": l[0][1]["currency"],
-            "from": min((e.at(t["trip"], t["from"], True) for e, o in l for t in s._live(e, o)), default=0), "until": min(o["until"] for _, o in l), "held": g["state"] == "held" and s._one(g) is not None}
+            "from": min((e.at(t["trip"], t["from"], True) for e, o in l for t in s._live(e, o)), default=0), "until": min(o["until"] for _, o in l), "free": min(o["free_until"] or 0 for _, o in l), "held": g["state"] == "held" and s._one(g) is not None}
     def _ways(s, who, a): g = s._own(who, a); return {"ok": True, **s.m.ways(s._x(g))}
     def _free(s, g, who): m = s._one(g); return m is not None and s.p.booking_links.drop(m, f"trip:{g['id']}", who, s.l.t)
     def _cover(s, who, a): g = s._own(who, a); return s.m.cover(s._x(g), a.get("price")) if s._free(g, who) else no("state")
@@ -73,6 +73,10 @@ class LineTrips:
             if (n := min(o["owed_back"], sum_(o["paid"]) - sum_(o["back"]))) > 0: e.refunded(o["id"], n, f"gift:back-{o['id']}-{len(o['back'])}"); out += n; cur = o["currency"]
         if not out: return no("nothing_owed")
         P, code = b.engine(m), b.code(); P.plus._new(code, out, cur, s.l.t + 365 * DAY, f"gift:back-{g['id']}"); b.more.put(m, P.s["plus"]); s._done(g); return {"ok": True, "gifts": [{"code": code, "amount": out}]}
+    def off(s, i):
+        """The company cancelled every way of it: the cover's price goes back too."""
+        g = s.g.get(i)
+        if g and s._one(g) and not any(s._live(*s._part(x)) for x in g["legs"]): s.m.off(APP, s._one(g), i)
     def _goes(s, g):
         """Everything of a held journey is paid: it is booked, all of it."""
         l = [s._part(y) for y in g["legs"]]

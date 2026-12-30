@@ -80,6 +80,7 @@ class LiveLines:
         if not live and told["state"] == "confirmed":
             told["state"] = "cancelled"
             if not told["in"]: ev("BookingCancelled", by="customer" if o.get("off_by") == "customer" else "business", fee=min(e.due(o), e.paid_in(o)), currency=o["currency"])
+            if o.get("trip_of") and o.get("off_by") != "customer": s.trips.off(o["trip_of"])
         for x in o["back"][told["back"]:]:
             told["back"] += 1
             if x["ref"].startswith(CASH): O.back(m, told["id"], x["amount"], "1000")

@@ -1,11 +1,11 @@
 """The cover, a lender and a gift beside a rented car (services/live_desk.py on services/booking_money.py). Worked by hand: 3 days at 30,000 are 90,000; the cover is a twentieth, 4,500."""
 import unittest
 
-from tests.test_rentals_cloud import D, Base
+from tests.test_rentals_cloud import D, RULES, Base
 
 
 class Beside(Base):
-    def setUp(self): super().setUp(); self.o = self.hold(start=5 * D)["order"]; self.M = self.p.bookings.money; self.n = 0
+    def setUp(self): super().setUp(); self.act("max", "set_rules", [{**RULES, "cancel_free_h": 96}, {"car": 21}]); self.o = self.hold(start=5 * D)["order"]; self.M = self.p.bookings.money; self.n = 0
     def go(self, op, **a): return self.ok("cu1", op, order=self.o, **a)
     def one(self): return next(r for r in self.mine() if r["id"] == self.o)
     def pays(self, code): self.n += 1; C = self.p.checkout; C.provider_answer(C.ask(code, now=self.t + 5), True, reference=f"CAR-{self.n}", now=self.t + 6)
