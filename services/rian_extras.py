@@ -2,6 +2,7 @@
 chooses which are downloaded and takes them away with one tap (services/rian_package.py does the travelling and the checking)."""
 import os, shutil, threading
 
+from core.rian_chat import CHAT
 from core.rian_photo import PHOTO
 from core.rian_zap import ZAP
 from services import rian_eye
@@ -10,9 +11,11 @@ from services.rian_package import PACKAGE, Shelf, genuine
 EYE = PHOTO["second"]["id"]                                                   # the second reader of photographed bills is chosen on the same page
 FINDER = ZAP["finder"]["id"]                                                  # so is the finder of ready answers by meaning
 
+SEE = CHAT["picture"]["eye"]["id"]                                            # and the part with which Volt looks at any picture
+
 
 def ours(model):
-    return model in (EYE, FINDER)
+    return model in (EYE, FINDER, SEE)
 
 
 class Extras:
@@ -29,7 +32,7 @@ class Extras:
 
     def shelves_all(self):
         """Every part's shelf, for the shop's other computers to copy from."""
-        return [self._shelf(m) for m in (EYE, FINDER)]
+        return [self._shelf(m) for m in (EYE, FINDER, SEE)]
 
     def _offered(self):
         out = {}
@@ -66,7 +69,7 @@ class Extras:
         look = self._shelf(model).offer(m)
         if not look["ok"]:
             return {"ok": False, "why": look["why"]}
-        twice = m["size"] if model != FINDER else 0                             # an archive is opened beside itself
+        twice = m["size"] if model == EYE else 0                             # an archive is opened beside itself
         return {"ok": True, "why": None} if self.free(self.folder) >= look["download"] + twice + PACKAGE["room_left"] else {"ok": False, "why": "no_room"}
 
     def fetch(self, role, model, sources):
@@ -119,6 +122,11 @@ class Extras:
         """The second reader's (archive, step) that is in use, or None, for services/rian_eye.py."""
         now = self._shelf(EYE).current()
         return (self._shelf(EYE).file(now), now["step"]) if now else None
+
+    def see(self):
+        """The (file, step) with which Volt sees pictures, or None, for services/rian_shop.py."""
+        now = self._shelf(SEE).current()
+        return (self._shelf(SEE).file(now), now["step"]) if now else None
 
     def finder(self):
         """The meaning finder's (file, step) that is in use, or None, for services/rian_meaning.py."""

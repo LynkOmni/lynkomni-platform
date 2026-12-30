@@ -56,6 +56,7 @@ class ShopComputer:
         self.folder, self.clock, self.minute, self.facts, self.make, self.wifi = folder, clock, minute, facts, make, None
         self.shelves = {m: Shelf(os.path.join(folder, m), public) for m in (*CHAT, CAREFUL)}
         self.eye = Eye(os.path.join(extras.folder, EYE), extras.eye, facts, make) if extras else None
+        self.see = extras.see if extras else lambda: None
         self.finder = Finder(extras.finder, facts, make) if extras else None
         self.programs = {}
         db = rian_host.connect(os.path.join(folder, "shop.db"))
@@ -116,11 +117,12 @@ class ShopComputer:
         now = self.shelves[m].current()
         file = self.shelves[m].file(now)
         p = self.programs.get(m)
-        if p is not None and p.model != file:                                 # a newer version took over on the shelf
+        eye = (self.see() or (None,))[0] if m == "volt" else None
+        if p is not None and (p.model != file or p.eye != eye):               # a newer version took over on the shelf, or it may see from now on
             p.stop()
             p = None
         if p is None:
-            p = self.programs[m] = self.make(file)
+            p = self.programs[m] = self.make(file, eye=eye) if eye else self.make(file)
         return p.start()["why"]
 
     def _offer(self):
@@ -133,7 +135,7 @@ class ShopComputer:
         if not self.host.on:
             return 0
         for m, p in list(self.programs.items()):
-            if m in CHAT:
+            if m in CHAT and (m != "volt" or p.eye == (self.see() or (None,))[0] or self._run(m)):
                 p.watch()
         self._offer()
         if self.eye:

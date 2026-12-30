@@ -163,6 +163,7 @@ _ROW = re.compile(r"\s*(?:[-*\u2022]\s|\d+[.)]\s|\||#{1,4}\s)")                 
 
 def _show(chat, whole, subject, records, known):
     t = chat["turns"][-1]
+    seen = len(chat["turns"]) > 1 and "picture" in chat["turns"][-2]
     stands = sources({**chat, "turns": chat["turns"][:-1]}, records)
     if "days" not in t:
         days = _counted(chat, len(chat["turns"]) - 1, records, chat["day"])
@@ -186,7 +187,7 @@ def _show(chat, whole, subject, records, known):
             done = [done[0].lstrip()] + done[1:]
     for s in done:
         c = rian_choice.check(s, stands + _dated(s, t, chat["day"]), subject, known, dec)
-        if c["state"] == "held" or rude(c["show"]) or t.get("doubt") and c["sums"]:   # a profit worked out where no costs stand is no profit
+        if c["state"] == "held" or seen and _LONG.search(c["show"]) or rude(c["show"]) or t.get("doubt") and c["sums"]:   # a profit worked out where no costs stand is no profit
             state = "held"
             break
         text += c["show"]
@@ -194,6 +195,8 @@ def _show(chat, whole, subject, records, known):
         stands = stands + [{"name": "you" if c["yours"] else "answer", "text": c["show"]}] if c["state"] == "checked" else stands   # a figure already worked out may be said again
         if c["state"] == "not_checked" or c["yours"] and state == "checked":
             state = "not_checked" if c["state"] == "not_checked" else "yours"   # a figure only the person gave is never shown as checked in the records
+    if seen and state in ("checked", "yours") and rian.numbers_in(text):
+        state = "not_checked"                                                # what stands in a picture stands in no record
     t["text"], t["check"] = text.strip(), state
     if sums:
         t["sums"] = sums                                                     # how each worked-out figure came about, for "Check this"
@@ -709,6 +712,20 @@ def edits(chat, text, part=""):
     return True
 
 
+def pictured(chat, name):
+    """The question just asked is about a picture. The chat keeps the picture's name and never the picture."""
+    name = re.sub(r"\s+", " ", name).strip()[:CHAT["picture"]["name_chars"]]
+    if not name or not writing(chat) or len(chat["turns"]) < 2:
+        return False
+    chat["turns"][-2]["picture"] = name
+    return True
+
+
+def picture_type(head):
+    """The kind of picture by its first bytes, never by its name; None for anything else."""
+    return "image/jpeg" if head[:3] == b"\xff\xd8\xff" else "image/png" if head[:8] == b"\x89PNG\r\n\x1a\n" else "image/webp" if head[:4] == b"RIFF" and head[8:12] == b"WEBP" else None
+
+
 def change(chat, n, text, day, adult, flags=()):
     """The person changes an earlier question: everything after it goes, because it answered something else."""
     if writing(chat) or not 0 <= n < len(chat["turns"]) or chat["turns"][n]["who"] != "person":
@@ -876,6 +893,8 @@ def prompt(chat, lang_name, records=(), room=None, trade=""):
         note = notes(asked, [t for _, t in ps], chat["day"])
         note += "\n\n" + CHAT["doubts"][chat["turns"][-1]["doubt"]] if chat["turns"][-1].get("doubt") else ""
         last["content"] = f"Passages:\n{held}\n\nQuestion:\n{last['content']}{note}"
+    if writing(chat) and len(chat["turns"]) > 1 and chat["turns"][-2].get("picture"):
+        next(m for m in reversed(messages) if m["role"] == "user")["content"] += "\n\n" + CHAT["picture"]["note"]
     if chat["turns"] and chat["turns"][-1].get("lead") and writing(chat):
         messages.append({"role": "user", "content": CHAT["go_on"]["note"]})
     return {"system": system, "messages": messages}

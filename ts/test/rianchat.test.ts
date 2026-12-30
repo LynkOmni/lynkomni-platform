@@ -100,6 +100,10 @@ test("what to ask next, how to answer, and projects agree with the reference", (
     assert.deepEqual(is, got, `${act} ${a}`); assert.deepEqual(projects, after); assert.deepEqual(R.rhHistory(chats, "ama", "max", "2026-12-25"), list);
   }
 });
+test("a question about a picture agrees with the reference", () => {
+  const plain = (x: unknown): unknown => JSON.parse(JSON.stringify(x)), c = R.rhNew("p", "ama", "2026-12-29"); R.rhSay(c, "Are these 3 desks?", "2026-12-29", true); assert.deepEqual([R.rhPictured(c, "  my  desk.jpg "), R.rhPictured(R.rhNew("q", "ama", "2026-12-29"), "x")], V.seen[0]); assert.deepEqual(plain(R.rhPrompt(c, "English")), V.seen[1]);
+  R.rhWrite(c, "Yes, I see 3 brown desks and 12 chairs. The card says 4111 1111 1111 1111. More. ", "ideas", []); R.rhFinish(c, "ideas", "volt", "business_computer", []); R.rhSay(c, "And the wall?", "2026-12-29", true); R.rhWrite(c, "It is white. ", "ideas", []); R.rhFinish(c, "ideas", "volt", "business_computer", []); assert.deepEqual(plain(c.turns), V.seen[2]);
+});
 test("a chat shared with the team agrees with the reference", () => {
   const stores = { chats: structuredClone(V.share_start) } as unknown as R.RhStores, plain = (x: unknown): unknown => JSON.parse(JSON.stringify(x ?? null));
   for (const [act, a, got, left] of V.sharing) { const is = act === "share" ? R.rhShare(stores, stores.chats[a[0]]!, a[1], a[2], a[3], a[4]) : act === "for" ? R.rhSharesFor(stores, a[0], a[1], a[2]) : act === "on" ? R.rhShareOn(stores, a[0], a[1], a[2], a[3], a[4]) : act === "unshare" ? R.rhUnshare(stores, a[0], a[1], a[2]) : R.rhDelete(stores, a[0], a[1]); assert.deepEqual(plain(is), got, `${act} ${a}`); assert.deepEqual(Object.keys(stores["shares"]!).sort(), left); }

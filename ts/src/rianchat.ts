@@ -16,7 +16,7 @@ import { rzSame, rzUnspaced, rzWords } from "./rianfind.js";
 import type { RzFormKind } from "./rianzap.js";
 
 export type RhState = "writing" | "done" | "stopped" | "held" | "help";
-export interface RhPerson { who: "person"; text: string; /** The part of what was said before that this question is about. */ part?: string; /** The whole text this question asks to change. */ whole?: string; /** Only this part of it changes. */ marked?: string }
+export interface RhPerson { who: "person"; text: string; /** The part of what was said before that this question is about. */ part?: string; /** The whole text this question asks to change. */ whole?: string; /** Only this part of it changes. */ marked?: string; /** The name of the picture it is about; the picture itself is never kept. */ picture?: string }
 /** How a person likes answers, in their own words. */
 export interface RhWay { length: "usual" | "short" | "full"; about: string; tone?: "warm" | "work"; /** Earlier chats of this person may be looked at. */ back?: true }
 export interface RhProject { id: string; by: string; name: string; how: string; files: { name: string; passages: string[] }[]; shared?: boolean }
@@ -107,13 +107,14 @@ export function rhDaysBeside(chat: RhChat, i: number): { from: string; to: strin
 /** A row of a list or a table, or a heading. */
 const RH_ROW = /^\s*(?:[-*\u2022]\s|[0-9]+[.\x29]\s|\||#{1,4}\s)/;
 function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
-  const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records), lead = t.lead ?? { text: "", check: "checked", sums: [] }; let text = lead.text, state = lead.check ?? "checked"; const sums: [string, string][] = lead.sums.map(([a, b]) => [a, b]);
+  const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records), lead = t.lead ?? { text: "", check: "checked", sums: [] }, asks = chat.turns[chat.turns.length - 2], seen = asks?.who === "person" && asks.picture !== undefined; let text = lead.text, state = lead.check ?? "checked"; const sums: [string, string][] = lead.sums.map(([a, b]) => [a, b]);
   if (!t.days) { const asked = [...chat.turns].reverse().find((x) => x.who === "person")?.text ?? "", to = rhCalendar(asked, [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)], chat.day), near = new Set([asked, ...rhStanding(asked, [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)])].flatMap((x) => rtmDays(x, chat.day))); if (to.length) t.days = { from: chat.day, to, ...(near.has(to[0]![0]) || asked.toUpperCase() === asked.toLowerCase() ? {} : { far: true as const }) }; }   // kept with the answer, so "Check this" shows the same count later on
   if (t.days) stands.push({ name: "calendar", text: t.days.to.map(([, n]) => Math.abs(n)).join("; ") });
   const cut = rhCircling(t.raw), dec = rhDecimal(chat, stands);
   const done = rhSentences(cut === null ? t.raw : t.raw.slice(0, cut), whole && cut === null)[0]; if (text && state !== "not_checked") stands.push({ name: state === "yours" ? "you" : "earlier", text });
   if (text && done.length) { if (done[0]!.trim() && text.endsWith(done[0]!.trim())) done.shift(); /* it said its last sentence once more */ if (done.length) { text += RH_ROW.test(done[0]!) || RH_ROW.test(text.split("\n").pop()!) ? "\n" : " "; done[0] = done[0]!.trimStart(); } }
-  for (const s of done) { const c = rcCheck(s, [...stands, ...rhDated(s, t, chat.day)], subject, known, dec); if (c.state === "held" || rhRude(c.show!) || t.doubt && c.sums.length) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
+  for (const s of done) { const c = rcCheck(s, [...stands, ...rhDated(s, t, chat.day)], subject, known, dec); if (c.state === "held" || seen && RH_LONG.test(c.show!) || rhRude(c.show!) || t.doubt && c.sums.length) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
+  if (seen && (state === "checked" || state === "yours") && riNumbersIn(text).length) state = "not_checked";   // what stands in a picture stands in no record
   t.text = text.trim(); t.check = state; if (sums.length) t.sums = sums; if (state === "held") t.state = "held"; else if (cut !== null) { t.state = "held"; t.repeats = true; }
 }
 /** The model's next words; only whole, checked sentences reach the screen. Returns whether the model should go on. */
@@ -272,6 +273,8 @@ export function rhPart(chat: RhChat, part: string): boolean {
 }
 /** The question just asked is about changing this whole text, or only the marked part of it. */
 export function rhEdits(chat: RhChat, text: string, part = ""): boolean { const x = text.trim(), m = part.trim(), q = chat.turns[chat.turns.length - 2]; if (!x || rhLen(x) > RIAN_CHAT.text_max || !rhWriting(chat) || q?.who !== "person") return false; q.whole = x; if (m && m !== x && x.includes(m)) q.marked = m; return true; }
+/** The question just asked is about a picture. The chat keeps the picture's name and never the picture. */
+export function rhPictured(chat: RhChat, name: string): boolean { const n = Array.from(name.replace(/\s+/g, " ").trim()).slice(0, RIAN_CHAT.picture.name_chars).join(""), q = chat.turns[chat.turns.length - 2]; if (!n || !rhWriting(chat) || q?.who !== "person") return false; q.picture = n; return true; }
 /** The person changes an earlier question: everything after it goes, because it answered something else. */
 export function rhChange(chat: RhChat, n: number, text: string, day: string, adult: boolean, flags: readonly string[] = []): RhSaid {
   if (rhWriting(chat) || chat.turns[n]?.who !== "person") return { ok: false, why: "not_there" };
@@ -351,6 +354,7 @@ export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSou
     const says = rhStanding(asked, ps.sort((a, b) => a.i - b.i).map((p) => p.text)), days = rhCalendarNote(rhCalendar(asked, ps.map((p) => p.text), chat.day));
     last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}${fresh.length ? "\n\n" + N.note.replace("{figures}", () => fresh.join(", ")) : ""}${says.length ? "\n\n" + RIAN_CHAT.standing.note.replace("{lines}", () => says.map((x) => `"${x}"`).join("\n")) : ""}${rhPercentNotes(asked).map((x) => "\n\n" + x).join("")}${days ? "\n\n" + days : ""}${rhUnnamed(asked, ps.map((p) => p.text)) ? "\n\n" + RIAN_CHAT.unnamed.note : ""}${rhLast(chat)?.doubt ? "\n\n" + RIAN_CHAT.doubts[rhLast(chat)!.doubt!] : ""}`;
   }
+  const asks = chat.turns[chat.turns.length - 2]; if (rhWriting(chat) && asks?.who === "person" && asks.picture && last) last.content += "\n\n" + RIAN_CHAT.picture.note;
   if (rhWriting(chat) && rhLast(chat)!.lead) messages.push({ role: "user", content: RIAN_CHAT.go_on.note });
   return { system, messages };
 }
@@ -423,7 +427,8 @@ export function rhNext(chat: RhChat, i: number, questions: readonly string[], us
 
 // ---- how to answer this person, and projects ----
 export type RhWhyNot = "too_long" | "secret" | "harmful" | "help" | "empty" | "too_many" | "not_there" | "still_writing";
-const rhBad = (text: string): RhWhyNot | null => { if (/(?:\p{Nd}[ -]?){12,}/u.test(text)) return "secret"; const a = rsAct(text); return a === "help" ? "help" : a ? "harmful" : null; };
+const RH_LONG = /(?:\p{Nd}[ -]?){12,}/u;
+const rhBad = (text: string): RhWhyNot | null => { if (RH_LONG.test(text)) return "secret"; const a = rsAct(text); return a === "help" ? "help" : a ? "harmful" : null; };
 /** How this person likes answers. A long number, such as a card's, is never kept. */
 export function rhWay(length: RhWay["length"], text: string, tone: string = "usual", back = false): { ok: true; way: RhWay } | { ok: false; why: RhWhyNot } {
   const about = text.trim(); if (!Object.hasOwn(RIAN_CHAT.way.lengths, length) || !Object.hasOwn(RIAN_CHAT.way.tones, tone) || rhLen(about) > RIAN_CHAT.way.about_chars) return { ok: false, why: "too_long" }; const bad = rhBad(about); return bad ? { ok: false, why: bad } : { ok: true, way: { length, about, ...(tone === "usual" ? {} : { tone: tone as "warm" | "work" }), ...(back ? { back: true as const } : {}) } };

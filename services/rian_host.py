@@ -57,6 +57,16 @@ def _a_day(x):
         return None
 
 
+def _picture(text):
+    """The kind of the picture a device sent, or None for anything else: judged by its bytes, never by its name."""
+    if not isinstance(text, str) or len(text) > rian_chat.CHAT["picture"]["bytes_max"] * 4 // 3 + 4:
+        return None
+    try:
+        return rian_chat.picture_type(base64.b64decode(text, validate=True)[:12])
+    except ValueError:
+        return None
+
+
 def _minute():
     t = time.localtime()
     return t.tm_hour * 60 + t.tm_min
@@ -219,7 +229,7 @@ class Host:
         who, do, a = body["person"], body["do"], body["args"]
         me = self.people[who]
         if do == "ready":
-            return reply(last=True, ok=True, models=sorted(self.models) + (["crux"] if self.line and (self.crux_here or self.computers()) else []))
+            return reply(last=True, ok=True, sees=any(getattr(m, "sees", False) for m in self.models.values()), models=sorted(self.models) + (["crux"] if self.line and (self.crux_here or self.computers()) else []))
         if do.startswith("crux_") and self.line:
             line = self.line
             with self.lock:
@@ -237,10 +247,18 @@ class Host:
             return self._find(a, reply)
         if do != "chat" or a.get("model") not in self.models:
             return reply(last=True, ok=False, why="unknown")
+        picture = a.get("picture")
+        if picture is not None:
+            if not getattr(self.models[a["model"]], "sees", False):
+                return reply(last=True, ok=False, why="no_reader")
+            if (kind := _picture(picture)) is None:
+                return reply(last=True, ok=False, why="broken")
         if not self.room.acquire(blocking=False):
             return reply(last=True, ok=False, why="busy")                     # the device's other ways answer
         try:
-            p = dict(a["prompt"], messages=[dict(x) for x in a["prompt"]["messages"]])
+            p = {"system": a["prompt"]["system"], "messages": [dict(x) for x in a["prompt"]["messages"]]}
+            if picture is not None:                                           # held only while it is looked at
+                p["picture"] = f"data:{kind};base64,{picture}"
             earlier = [x["content"] for x in p["messages"] if x["role"] == "user"][:-1]   # "Write her a reminder" goes on with whom the question before it named
             read = self.records(me["role"], me["branch"], who, a["question"], earlier[-1] if earlier else "")
             if read:
@@ -346,15 +364,15 @@ class Device:
             return []
         return r["near"] if r["ok"] else []
 
-    def chat(self, person, model, question, lang=None):
-        """A model for services/rian_chat_runner.answer; what it was allowed to read is in .read."""
+    def chat(self, person, model, question, lang=None, picture=None):
+        """picture: the bytes of one picture the question is about; the computer keeps nothing of it. A model for services/rian_chat_runner.answer; what it was allowed to read is in .read."""
         d = self
 
         class Far:
             read = []
 
             def ask(self, prompt, more=None):
-                for b in d._ask("chat", person=person, args={"model": model, "question": question, "prompt": prompt, "lang": lang}):
+                for b in d._ask("chat", person=person, args={"model": model, "question": question, "prompt": prompt, "lang": lang, **({"picture": base64.b64encode(picture).decode()} if picture else {})}):
                     if "records" in b:
                         self.read.extend(b["records"])
                     elif "piece" in b:

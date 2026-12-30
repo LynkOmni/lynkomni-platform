@@ -15,7 +15,7 @@ import { rfRead } from "./riandocs.js";
 import { rqPassages, rqTell, rqWaits } from "./rianrecords.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
-import { rxIs, rxRead, rxSample } from "./rianpicture.js";
+import { rxIs, rxLook, rxRead, rxSample } from "./rianpicture.js";
 import { deliverOutput } from "./outputs.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -118,10 +118,10 @@ function roMinor(typed: string, cur: string): number | null {
 /** A document from the person's own device, read here (ts/src/riandocs.ts); nothing leaves it. */
 let roView: RianView | null = null;
 /** A photo goes to the business's own computer; a page of samples has none, and says so. */
-const roRead = (b: Uint8Array): Promise<RfResult> => (rxIs(b) ? rxRead(b, null) : rfRead(b));
+const roRead = async (b: Uint8Array): Promise<RfResult> => { if (!rxIs(b)) return rfRead(b); const look = await rxLook(b), f = await rxRead(b, null); return look ? { ...f, look } : { ok: false, why: "broken" }; };
 /** A file dropped on the chat or pasted into it is read like a chosen one. */
 function roTake(files: FileList | undefined, at: EventTarget | null): boolean {
-  const f = files?.[0], v = roView; if (!f || !v || v.screen !== "chat" || !(at as Element | null)?.closest?.(".rn")) return false; void f.arrayBuffer().then(async (b) => v.take(f.name, await roRead(new Uint8Array(b)))); return true;
+  const f = files?.[0], v = roView; if (!f || !v || v.screen !== "chat" || !(at as Element | null)?.closest?.(".rn")) return false; void f.arrayBuffer().then(async (b) => v.handed(f.name, await roRead(new Uint8Array(b)))); return true;
 }
 if (typeof document !== "undefined") {
   document.addEventListener("dragover", (e) => { if (e.dataTransfer?.types.includes("Files") && (e.target as Element | null)?.closest?.(".rn")) e.preventDefault(); });
