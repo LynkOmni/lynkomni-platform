@@ -35,6 +35,12 @@ class LetterRegister(unittest.TestCase):
         self.assertFalse(REG["consent"]["imports"])
         self.assertGreaterEqual(REG["limits"]["min_group"], 5)
 
+    def test_the_choices_page_is_private(self):
+        import json
+        addr = json.load(open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8")); search = read("catalog", "search.v1.json"); sitemap = read("web", "site", "sitemap.xml")
+        self.assertIn("/blog/newsletter/choices", addr["website_private_paths"]["paths"]); self.assertNotIn("newsletter/choices", search); self.assertNotIn("newsletter/choices", sitemap)
+        self.assertIn("https://lynkomni.com/blog/newsletter", sitemap)
+
     def test_every_word_exists(self):
         for s in REG["subscriber_states"]:
             self.assertIn(f"lb_lt_st_{s}", WORDS)

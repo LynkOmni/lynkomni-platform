@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "fbca68917db4243233a793678943e9edfade6f5c783d2c39841b6fddd1b3c001",
  "texts": {
   "em_account_close_requested": "Ihr Konto wird geschlossen",
   "em_account_created": "Ihr LynkOmni-Konto ist bereit",
@@ -98,6 +98,7 @@
   "em_passkey_removed": "Aus Ihrem Konto wurde ein Passkey entfernt",
   "em_payout_change_requested": "Eine Änderung des Kontos, auf das Ihr Geld geht, wartet",
   "em_please_sign": "Ein Dokument wartet auf Ihre Unterschrift",
+  "em_print_report_ready": "Der Druckbericht ist fertig",
   "em_receipt": "Ihr Beleg",
   "em_recovery_attempts_blocked": "Wir haben Zugriffsversuche auf Ihr Konto blockiert",
   "em_recovery_cancelled": "Die Kontowiederherstellung wurde gestoppt",

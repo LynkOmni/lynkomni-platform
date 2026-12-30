@@ -191,6 +191,6 @@
     ],
     "most_steps": 5,
     "warn_after_days": 60,
-    "trial_days": 31
+    "trial_days": 31, "trial_lengths": [14, 28], "trial_sales": 10
   }
 }

@@ -65,7 +65,7 @@ import { DeviceShell, screenArticles } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
 import { Reservations } from "../../../ts/src/reservations.js";
 import { practiceShop } from "../../../ts/src/hwlive.js";
-import { practicePrinting, printingAct, printingHtml } from "../../../ts/src/printview.js";
+import { practicePrinting, printingAct, printingFile, printingHtml, printingInput, printingOpened } from "../../../ts/src/printview.js";
 import { dvState, hardwareAct, hardwarePageHtml } from "../../../ts/src/hwview.js";
 import { driverFallback, driverState, needsInstall } from "../../../ts/src/drivers.js";
 import { DRIVERS } from "../../../ts/src/drivers.generated.js";
@@ -1417,6 +1417,7 @@ const HOLDS = new Reservations((type, payload) => { emit(type, payload, "server"
 const DRV = { installed: "1.4.0" as string | null, days: 0, attached: ["receipt_printer", "barcode_scanner", "cash_drawer"] };
 /** All hardware of the business (DRIVER UPDATE D26), on practice hardware here. */
 const HWL = practiceShop(nowS), HWS = dvState(), PRT = practicePrinting(nowS, "me");
+printingOpened(PRT, location.search);
 const drvNow = (): number => DRIVERS.pack.released_at + DRV.days * 86400;
 const drv = () => driverState(DRIVERS, DRV.installed, drvNow());
 const SF_VIEW: Record<string, string> = { storefront: "storefront", storefront_listings: "sflistings", storefront_new_listing: "sfnew", storefront_orders: "sforders", storefront_pay_links: "sfcart", storefront_public_page: "sfpublic", storefront_stock: "sfstock", storefront_chats: "sfchats", storefront_payouts: "sfpayouts", driver: "driver", brand_settings: "brand", assistant_chat: "aichat" };
@@ -1813,15 +1814,16 @@ let SX_MADE: SaverTool | null = null;
 function sxt(): SaverTool {
   const cur = pack().currency; if (SX_MADE?.currency === cur) return SX_MADE;
   const g: [string, string, number, number][] = [["rice", t("p_rice"), 1800, 1350], ["beans", t("p_beans"), 2000, 1500], ["oil", t("p_oil"), 3500, 2800], ["sugar", t("p_sugar"), 1900, 1450], ["soap", t("p_soap"), 800, 500], ["water", t("p_water"), 1000, 600]];
-  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts", "lynkstock.orders"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"));
+  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => { const group = id === "soap" ? "home" : id === "water" ? "drinks" : "food"; return { id, name, price, cost, group, groupName: t(`cat_${group}`) }; }), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts", "lynkstock.orders"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-09-20", t("sx_name_hint"), t("sx_rd_pair"));
   OV.inv.L.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkinv.contracts");
   OV.sales.sales.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkstock.orders");          // the same rules price a client's subscriptions in LynkInv
+  SX_MADE.branches = [{ id: "one", name: t("ppl_sv_place_a") }, { id: "two", name: t("ppl_sv_place_b") }];
   SX_MADE.shops = [{ id: "lake", name: "Lake Bakery" }, { id: "hill", name: "Hill Tailors" }];
   return SX_MADE;
 }
 const sxLook = (): SxLook => ({ t: (k, v) => t(k, v), money, locale: locale(), today: "2026-11-25", may: S.role === "owner" || S.role === "manager", label: (f) => forFamily(f) ?? nameById(f) ?? f, esc, per: 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), btn: "primary inline", ghost: "ghost inline" });
 function saverToolPhone(): string { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("list", t("loading")); } return sxt().page(sxLook()); }
-const plpLook = (): PpLook => ({ t: (k, v) => t(k, v), money: (c) => formatMoney(c, "USD", locale()), locale: locale(), online: online(), still: S.toggles.has("lite_mode"), may: S.role === "owner", today: "2026-11-25", label: (f) => forFamily(f) ?? f, tier: (x) => t(`card_${x}`), mark: (f) => { const id = iconOf(forFamily(f) ?? f); return id ? icon(id) : ""; }, esc, btn: "primary inline", ghost: "ghost inline" });
+const plpLook = (): PpLook => ({ t: (k, v) => t(k, v), money: (c) => formatMoney(c, "USD", locale()), locale: locale(), online: online(), still: S.toggles.has("lite_mode"), may: S.role === "owner", me: "me.k", today: "2026-11-25", label: (f) => forFamily(f) ?? f, tier: (x) => t(`card_${x}`), mark: (f) => { const id = iconOf(forFamily(f) ?? f); return id ? icon(id) : ""; }, esc, btn: "primary inline", ghost: "ghost inline" });
 function plpAct(a: string): boolean {
   if (!lateReady() || !/^(ob|pl):/.test(a)) return false; const p = plp(), r = p.act(a, plpLook()); if (!r) return false;
   if (r === "page") { S.tab = "business"; S.view = "setting"; S.hub = "settings"; S.setting = "plans_billing"; }
@@ -1910,7 +1912,7 @@ function hubBody(id: string): string {
     case "team": extra = `<label class="switch"><span>${esc(t("staff_profit"))}</span><input type="checkbox" data-in="perm" ${S.perms.staffSeeProfit ? "checked" : ""} ${canChangeSettings(S.role) ? "" : 'disabled data-why="owner_only"'}></label>
       ${canChangeSettings(S.role) ? "" : `<p>${esc(t("owner_only"))}</p>`}<ul class="list card">${S.staff.map((x) => row(x.name, t("role_" + x.role))).join("")}</ul>
       <button class="ghost inline" data-act="invite">${esc(t("invite_staff"))}</button><button class="ghost inline" data-act="clock">${esc(t(S.clockedIn ? "clock_out" : "clock_in"))}</button>${pmTeam()}`; break;
-    case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; extra += `<h2>${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x) })}${printingHtml(PRT, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x), me: "me", money, team: (x) => t(`dv_p_${x}`) })}`; extra += nearBox(); break;
+    case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; extra += `<h2>${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x) })}${printingHtml(PRT, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x), me: "me", day: (x) => dateOnly(x * 1000), money, decimals: mdDecimals(), team: (x) => t(`dv_p_${x}`) })}`; extra += nearBox(); break;
     case "plans_billing": extra = shvPlans() + `<p class="sub">${esc(t("prices_usd_note"))}</p>
       <div class="card" data-item="storefront_plans"><h2>${esc(t("sf_plan"))}</h2><ul class="list">${(DATA.storefront?.tiers ?? []).filter((k) => k in (DATA.storefront?.prices_usd ?? {})).map((k) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.storefront?.prices_usd[k] ?? 0) * 100, "USD", locale()) }))} · ${esc(new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps[k] ?? 0) / 10000))}</span></span></div></li>`).join("")}</ul></div>`; break;
     case "automations": extra = `<ul class="list card">${DATA.automations.map((a) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("auto_" + key(a.id)))}</span><span class="sub">${esc(t("level_" + a.level))}</span></span><label class="switch mini"><span class="sr">${esc(t("it_off_switch"))}</span><input type="checkbox" data-in="auto:${a.id}" ${S.autoOff.has(a.id) ? "" : "checked"}></label></div></li>`).join("")}</ul>
@@ -2437,7 +2439,7 @@ function act(a: string): void {
   if (S.screen === "app" && staffTill() && GATE.limited && duressBlocks(k ?? "", v)) return;   // the quiet duress view only sells for cash
   if (TABLES.act(a)) { if (S.tab === "tables") { const x = TABLES.said(); if (x) { toast(x); return; } } draw(); return; }
   if (PART.act(a)) { if (PART.goesOn()) S.view = "pay"; else if (["main", "basket"].includes(S.view) && !S.cart.lines().length) S.view = "main"; const x = PART.said(); if (x) toast(x); else draw(); return; }   // the shared selling part
-  if (hardwareAct(HWL, HWS, a, S.role) || printingAct(PRT, a, "me", S.role)) { draw(); return; }        // the Hardware page (DRIVER UPDATE D26)
+  if (hardwareAct(HWL, HWS, a, S.role) || printingAct(PRT, a, "me", S.role, { t, decimals: mdDecimals() })) { draw(); return; }        // the Hardware page (DRIVER UPDATE D26)
   if (lateReady() && a.startsWith("sx:") && sxt().act(a, sxLook())) { draw(); document.querySelector<HTMLElement>(`#app [data-act="${CSS.escape(a)}"]`)?.focus({ preventScroll: true }); return; }
   if (plpAct(a)) return;                                          // LynkSaver: the orbit and the Plans page
   if (a.startsWith("adp:") && a !== "adp:support" && adp().act(a, t, adpMoney, S.lang)) { draw(); return; }
@@ -2649,6 +2651,7 @@ function rnDraw(): void { const id = (document.activeElement as HTMLElement | nu
 function keepOf(id: string): void { if (!id) return; const el = document.getElementById(id) as HTMLInputElement | null; if (el) { const n = el.value.length; el.focus(); try { el.setSelectionRange(n, n); } catch { /* not a text field */ } } }
 function onInput(el: HTMLInputElement): void {
   const k = el.dataset["in"] ?? "", digits = (n: number): string => asciiDigits(el.value).replace(/[^0-9]/g, "").slice(0, n);
+  if (k.startsWith("dq:")) { if (el.tagName !== "SELECT") printingInput(PRT, k, el.value); return; }
   if (k.startsWith("ps:")) { if (el.tagName !== "SELECT") PD.input(k.slice(3), el.value); return; }
   if (el.dataset["waIn"]) { if (el.type !== "checkbox" && el.tagName !== "SELECT") WA.input(el.dataset["waIn"], el.value, el.checked); return; }
   if (el.id.startsWith("wy") && !k && !el.closest("[data-phone]")) WY_TYPED[el.id] = el.value;   // sign-up email and code boxes keep their text
@@ -2663,7 +2666,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (plp().input(el.dataset["in"] ?? "", el.value)) draw(); return; }
-  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value); return; }
+  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; if (sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value) && c.type === "search") { const at = c.selectionStart; draw(); const n = document.getElementById(c.id) as HTMLInputElement | null; n?.focus(); n?.setSelectionRange(at, at); } return; }
   if (k.startsWith("adp:")) { if (el.tagName !== "SELECT" && adp().input(k, el.value) === "redraw") draw(); else { adp().left(document, { t }); if (/^adp:stu_(x|y|zoom)$/.test(k)) adp().desk.moved(document, esc); } return; }
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
@@ -2703,6 +2706,7 @@ function m3Change(k: string, el: HTMLInputElement & HTMLSelectElement): void {
 function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   const k = el.dataset["in"] ?? "";
   if ((el.dataset["act"] ?? "").startsWith("ps:")) { psAct((el.dataset["act"] ?? "").slice(3)); return; }
+  if (k.startsWith("dq:")) { if (printingInput(PRT, k, el.value)) draw(); return; }
   if (k.startsWith("ps:")) { if (PD.input(k.slice(3), el.value)) draw(); return; }
   if (el.dataset["waIn"]) { if (WA.input(el.dataset["waIn"], el.value, (el as HTMLInputElement).checked)) draw(); return; }
   if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el); return; }   // PERMISSIONS UPDATE: this device's access, a team member's role
@@ -2710,12 +2714,13 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   if ((el.dataset["act"] ?? "") === "ppl:checker") { PH.pickChecker(el.value); draw(); return; }
   if (k === "la:brief") { AX.brief = (el as HTMLInputElement).checked; draw(); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, (el as HTMLInputElement).checked); if ((el as HTMLInputElement).type === "checkbox" || el.tagName === "SELECT") draw(); return; }   // typing already updated in place
+  if ((el.dataset["file"] ?? "").startsWith("dq:")) { const x = (el as HTMLInputElement).files?.[0]; if (x) printingFile(PRT, el.dataset["file"] ?? "", x, draw); return; }
   if ((el.dataset["file"] ?? "").startsWith("adp:")) { late<typeof studioFile>("studioFile")(el as HTMLInputElement, adp().desk, () => draw()); return; }
   if ((el.dataset["file"] ?? "").startsWith("bd:")) { bdFile(el as HTMLInputElement); return; }
   if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f && inp.dataset["file"] === "of:ac:std") { void f.arrayBuffer().then((b) => OV.ac.file("of:ac:std", f.name, new Uint8Array(b))).then(() => draw()); return; } if (f && inp.dataset["file"]!.startsWith("of:hb:")) { OV.dp.hb.file(inp.dataset["file"]!, f, f.name, draw); return; } if (f && inp.dataset["file"]!.startsWith("of:kd:")) { void f.arrayBuffer().then((b) => { OV.kd.file(inp.dataset["file"]!, new Uint8Array(b), f.name); draw(); }); return; } if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); draw(); return; }   // a colour typed in full, or the zoom let go
   if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (plp().input(el.dataset["in"] ?? "", el.value)) draw(); return; }
-  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value); return; }
+  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; if (sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value)) draw(); return; }
   if (k.startsWith("adp:")) { if (el.tagName === "SELECT" && adp().input(k, el.value) === "redraw") draw(); return; }
   if (k.startsWith("shv:")) { if (el.tagName === "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }
   if (k.startsWith("of:")) { if (el.tagName === "SELECT" && lateReady() && OV.input(k, el.value)) draw(); return; }

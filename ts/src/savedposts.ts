@@ -4,6 +4,7 @@
  *  screen. Only the device holds them: nothing about what a person saved or read is sent. Rules: catalog/blog.v1.json saved.
  *  Words: web/blog (prefix lb_sv_). */
 import type { BlBlock, BlSaved } from "./bloglive.js";
+import { blPlain } from "./bloglive.js";
 import { BLOG } from "./blog.generated.js";
 import { keepValue, keptValue, storageItemFor } from "./storage.js";
 import { noticeHtml } from "./errorbox.js";
@@ -100,7 +101,7 @@ export const spWhy = (why: string): [string, string] => WHY[why] ?? WHY["not_pub
 const FACT: Record<string, string> = { languages: "lb_fact_languages", products: "lb_fact_products", countries: "lb_fact_countries" };
 
 function blockHtml(o: SpLook, p: SpKept, b: BlBlock, i: number): string {
-  const { t, esc, tx } = o;
+  const { t, esc } = o, tx = (s: string): string => blPlain(o.tx(s));
   switch (b.k) {
     case "heading": return b.level === 2 ? `<h2>${esc(tx(b.text))}</h2>` : `<h3>${esc(tx(b.text))}</h3>`;
     case "paragraph": return `<p>${esc(tx(b.text))}</p>`;
@@ -110,6 +111,8 @@ function blockHtml(o: SpLook, p: SpKept, b: BlBlock, i: number): string {
     case "image": return `<p class="sp-alt">${o.icon("ui-doc")}<span>${esc(tx(b.alt))}</span></p>`;        // offline and Lite: the picture's words, never a broken picture
     case "code": return `<pre class="sp-code" lang="en" dir="ltr"><code>${esc(b.text)}</code></pre>`;
     case "divider": return `<hr>`;
+    case "button": return `<p><strong>${esc(tx(b.text))}</strong> <span lang="en" dir="ltr">lynkomni.com${esc(b.href)}</span></p>`;
+    case "table": return `<dl>${b.rows.slice(1).map((r) => `<div>${r.map((c, n) => `<dt>${esc(tx(b.rows[0]![n] ?? ""))}</dt><dd>${esc(tx(c))}</dd>`).join("")}</div>`).join("")}</dl>`;
     case "product": { const nm = forFamily(b.family); return nm ? `<p class="sp-product"><strong>${esc(nm)}</strong> <span>(${esc(plainOf(nm, t))})</span></p>` : ""; }
     case "fact": {
       const v = p.facts[i]; if (v === undefined) return "";

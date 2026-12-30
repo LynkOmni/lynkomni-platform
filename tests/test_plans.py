@@ -27,6 +27,13 @@ class Plans(unittest.TestCase):
         r = self.d.accept(a, who, q["id"])
         return self.d.provider_answer(a, q["id"], paid, day) if r["state"] == "sent" else r
 
+    def test_the_team_asks_the_owner_for_a_plan_and_nothing_is_bought(self):
+        a = self.shop("asks", "US"); d = self.d; d.want(a, "eva", "lynkhr", "plus"); d.want(a, "ben", "lynkhr", "pro"); self.assertEqual([(x["plan"], x["tier"], x["by"]) for x in d.wants(a)], [("lynkhr", "plus", "eva")]); self.assertEqual(d.look(a, "ana", J1)["price"], 0)
+        with self.assertRaises(PermissionError): d.want(a, "stranger", "lynkhr", "plus")
+        with self.assertRaises(ValueError): d.want(a, "eva", "lynkhr", "gold")
+        with self.assertRaises(PermissionError): d.want_done(a, "eva", "lynkhr")
+        d.want_done(a, "ana", "lynkhr"); self.assertEqual(d.wants(a), []); d.want(a, "ben", "lynkhr", "pro"); self.assertEqual(d.wants(a)[0]["by"], "ben")
+
     def test_the_basic_phone_page_has_the_number_the_real_saving_and_the_next_payment(self):
         a = self.shop("short", "US")
         self.do(a, "buy", "lynkqueue", "pro")                    # 115.00
