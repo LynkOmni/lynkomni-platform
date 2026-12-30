@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-see-${{ github.ref }}", cancel-in-progress: true}
 jobs:
   see:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, max-parallel: 1, matrix: {model: [qwen3.5-9b, gemma-4-e2b]}}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {model: [qwen3.5-9b]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env: {MODEL_DIR: /tmp/lynkrian}
@@ -32,7 +32,7 @@ jobs:
           for i in $(seq 150); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done
           curl -sf http://127.0.0.1:8080/health || (tail -50 /tmp/llama.log; exit 1)
       - name: questions about pictures
-        run: python tools/assist/see_try.py 8080 ${{ matrix.model }} see-report.json
+        run: python tools/assist/see_try.py 8080 ${{ matrix.model }} see-report.json see-pictures hard
       - if: always()
         run: tail -n 5 /tmp/llama.log || true; free -g
       - name: upload the report
