@@ -12019,5 +12019,21 @@
  "cr_pg_codes": "Discount codes",
  "cr_pg_flight": "Flight {no}",
  "cr_pg_home": "Checked in from home",
- "cr_pg_to": "Bring it to: {place}"
+ "cr_pg_to": "Bring it to: {place}",
+ "bo_sr_title": "Guests who wait for you",
+ "bo_sr_until": "Put it right by {time}",
+ "bo_sr_go": "The time is over: this guest may leave and pays only for the nights slept",
+ "bo_sr_eg_word": "Somebody is on the way to your room.",
+ "bo_sr_each": "Your price for a room and night, before taxes and meals",
+ "bo_sr_free": "{name}: {n} free. How many?",
+ "bo_sr_see": "See the whole price",
+ "bo_sr_total": "In all {total}. The guest pays {first} with the yes and the rest by {date}.",
+ "bo_sr_total_now": "In all {total}. The guest pays all of it with the yes.",
+ "bo_sr_offer": "Send this price",
+ "bo_sr_no": "We cannot take this group",
+ "bo_why_group_rooms": "The rooms do not add up to what the guest asked for.",
+ "bo_why_group_people": "Not everybody fits into these rooms.",
+ "bo_ho_again": "Less for guests who stayed here before, in %",
+ "bo_ho_day": "Price for the day only",
+ "bo_ho_day_name": "day only"
 }

@@ -4,6 +4,8 @@
  *  only as digests; words people write are kept only as references. It brings in no other service. */
 import type { BdPage, BdHouse } from "./bookcloud.js";
 import { hrWhy } from "./houserules.js";
+import { skPrice } from "./stayask.js";
+import type { SkGroup, SkPick, SkWrong } from "./stayask.js";
 import { BOOKINGS } from "./bookings.generated.js";
 import { bkAt, bkDate, bkDay, bkMinute, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkRes, BkService, BkSource, LiveBooking } from "./booklive.js";
@@ -248,6 +250,13 @@ export class LiveBookingPlus {
   /** What a place to sleep is, by place (services/booking_houses.py). */ houses = new Map<string, BdHouse>();
   setHouse(place: string, house: BdHouse, by: string): BkRes { if (!this.sets(by)) return bpNo("not_allowed"); const why = hrWhy(this.book, place, house); if (why) return bpNo(why); this.houses.set(place, house); return { ok: true }; }
   answerFirst(id: string, words: string, by: string): BkRes { if (!this.desk(by)) return bpNo("not_allowed"); const q = this.asks.find((x) => x.id === id); if (!q) return bpNo("no_booking"); if (!words.trim()) return bpNo("answer"); q.a = words.trim(); return { ok: true }; }
+
+  // ---- what guests of a hotel or a home ask the house for (services/booking_stay.py)
+  wrongs: SkWrong[] = []; groups: SkGroup[] = [];
+  answerWrong(order: string, words: string, by: string): BkRes { if (!this.desk(by)) return bpNo("not_allowed"); const x = this.wrongs.find((w) => w.order === order); if (!x || x.state !== "sent") return bpNo("state"); if (!words.trim()) return bpNo("answer"); x.word = words.trim(); x.state = "coming"; return { ok: true }; }
+  /** One price for all rooms of a group, for the whole price that was shown first. */
+  groupOffer(id: string, each: number, rooms: readonly SkPick[], now: number, by: string): BkRes { if (!this.desk(by)) return bpNo("not_allowed"); const g = this.groups.find((x) => x.id === id); if (!g || g.state !== "asked") return bpNo("state"); const p = skPrice(this.book, this.houses.get(g.place), g, each, rooms); if (typeof p === "string") return bpNo(p); if (p.total !== now) return bpNo("changed"); if (rooms.some((x) => x.n > (g.free.find((f) => f.service === x.service)?.n ?? 0))) return bpNo("full"); Object.assign(g, { state: "offered", each, total: p.total, ask: p.first, due: p.due }); return { ok: true }; }
+  groupNo(id: string, by: string): BkRes { if (!this.desk(by)) return bpNo("not_allowed"); const g = this.groups.find((x) => x.id === id); if (!g || g.state !== "asked") return bpNo("state"); g.state = "no"; return { ok: true }; }
 
   // ---- forms before the visit
   setForm(service: string, form: readonly { q: string; must: boolean }[], by: string): BkRes {

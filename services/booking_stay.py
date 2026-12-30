@@ -56,6 +56,9 @@ class BookingStay:
         ref = s._words(m, a)
         if ref is None: return B.no("name")
         s.w.put(k, {**r, "word": ref, "state": "coming"}); s._tell("booking_message", r["who"], f"wrong-word:{k}:{r['t']}", m, r["refs"][0]); return {"ok": True}
+    def _at_desk(s, e, m, by, a):
+        """From a desk, whose ids are the engine's own."""
+        b = e.get(a["order"]); return s._answer(e, m, by, {**a, "order": b["told"]["id"] if b else a["order"]})
     def _fixed(s, e, m, who, a):
         """Only the guest says that it is right again, or still wrong."""
         k = s._key(m, a); r = s.w.get(k)
