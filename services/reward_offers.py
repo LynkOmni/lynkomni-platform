@@ -5,13 +5,18 @@ import secrets, uuid
 from core import reward_offers as O
 from core import rewards as W
 from core.secrethash import lookup_digest
+from merchant.automations import _tz
 from services.rewards import _day, _now
 
 LEADS = ("owner", "manager")
 DAY = 86400
 
 
-def _hour(t): from datetime import datetime, timezone; return datetime.fromtimestamp(t, timezone.utc).hour
+def _hour(t, zone="UTC"):
+    """The shop's own clock: quiet hours are its hours, not the cloud's."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.fromtimestamp(t, ZoneInfo(zone)).hour
 
 
 class RewardOffers:
@@ -24,6 +29,8 @@ class RewardOffers:
     def _lead(s, role):
         if role not in LEADS: raise PermissionError("only the owner or a manager")
 
+    def _zone(s, m):
+        b = getattr(s.p, "business", None); return _tz(b, m) if b else "UTC"
     def _member(s, person, m): return s.w._of(person, m)
     def _points(s, x, n, day, source): return s.w._lot(x, 0, n, day, source)          # never counts towards a level: only buying does
 
@@ -42,7 +49,7 @@ class RewardOffers:
         if had: return had["gave"]
         t = _now(now); day, h = _day(t), s.w.home(m); x = s._member(person, m); first = not any(v["member"] == x["id"] for v in s.w.sales.values())
         gave = dict(s.w.sale(m, sale, person, total, served_by=served_by, now=t, items=items, parts=parts, place=place)); base = s.w.sales[(m, sale)]["base"]
-        row = {"m": m, "home": h, "id": sale, "member": x["id"], "day": day, "hour": _hour(t), "total": total, "items": dict(items or {}), "place": place or m, "back": 0, "offer": None, "extra": 0}
+        row = {"m": m, "home": h, "id": sale, "member": x["id"], "day": day, "hour": _hour(t, s._zone(m)), "total": total, "items": dict(items or {}), "place": place or m, "back": 0, "offer": None, "extra": 0}
         mine = {k[1]: v for k, v in s.used.items() if k[0] == x["id"]}; pots = {k[1]: v for k, v in s.given.items() if k[0] == h}
         row["parts"] = dict(parts or {}); best = None if not s.w.gives(x, day, place) else O.best_offer(list(s.offers.get(h, {}).values()), row, x["id"], W.level_now(x, s.w.programmes[h].get("levels", []), day), base, mine, pots, first)
         if best:

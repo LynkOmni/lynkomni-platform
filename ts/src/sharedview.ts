@@ -68,7 +68,7 @@ const AUD_WORD: Record<string, string> = { staff: "sv_aud_staff", guardians: "sv
 const BOX_WORD: Record<string, string> = { bills: "sv_box_bills", files: "sv_box_files", cvs: "sv_box_cvs" };
 const BOX_HELP: Record<string, string> = { bills: "sv_box_bills_help", files: "sv_box_files_help", cvs: "sv_box_cvs_help" };
 /** Customer messages of the sections built so far; each later section adds its kinds' words when it is built. */
-const MK_WORD: Record<string, string> = { receipt: "sv_mk_receipt", document: "sv_mk_document", queue_your_turn: "sv_mk_queue_your_turn", queue_next_section: "sv_mk_queue_next_section", queue_missed: "sv_mk_queue_missed", survey_invite: "sv_mk_survey_invite", survey_you_said: "sv_mk_survey_you_said" };
+const MK_WORD: Record<string, string> = { receipt: "sv_mk_receipt", document: "sv_mk_document", queue_your_turn: "sv_mk_queue_your_turn", queue_next_section: "sv_mk_queue_next_section", queue_missed: "sv_mk_queue_missed", survey_invite: "sv_mk_survey_invite", survey_you_said: "sv_mk_survey_you_said", points_expiring: "sv_mk_points_expiring", reward_level_changed: "sv_mk_reward_level_changed", birthday_reward: "sv_mk_birthday_reward", friend_points_given: "sv_mk_friend_points_given", reward_nearly: "sv_mk_reward_nearly" };
 const MG_WHY_WORD: Record<string, string> = { empty: "sv_mw_why_empty", too_long: "sv_mw_why_too_long", unknown_placeholder: "sv_mw_why_unknown", missing_placeholder: "sv_mw_why_missing", not_allowed: "sv_mw_why_not_allowed", per_day: "sv_bc_why_per_day" };
 /** Why a message cannot go yet, with the field to fix (section 4C point 2); the day's limit says when it can go again. */
 function svWhyNotice(o: SharedLook, why: string, field: string, label: string): Notice {

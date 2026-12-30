@@ -149,5 +149,10 @@
  "sv_until": "Until {date}",
  "sv_used": "{used} of {limit}",
  "sv_used_by": "Used by {services}",
- "sv_withdraw": "Withdraw"
+ "sv_withdraw": "Withdraw",
+ "sv_mk_points_expiring": "Points running out soon",
+ "sv_mk_reward_level_changed": "A new level",
+ "sv_mk_birthday_reward": "Birthday gift",
+ "sv_mk_friend_points_given": "Bring a friend",
+ "sv_mk_reward_nearly": "Nearly there"
 }

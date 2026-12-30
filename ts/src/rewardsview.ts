@@ -14,6 +14,8 @@ import { REWARDS_MOST } from "./rewards.generated.js";
 import { LiveRewards, RW, rwBalance, rwExpiring, rwOff } from "./rewardslive.js";
 import type { RwMember, RwProgramme, RwRes } from "./rewardslive.js";
 import { LiveOffers } from "./rewardoffers.js";
+import { RP_OUT, RewardsPeople } from "./rewardspeople.js";
+import { LiveRun } from "./rewardrun.js";
 import { RewardsMore } from "./rewardsmore.js";
 import { RewardsSetup } from "./rewardssetup.js";
 
@@ -25,12 +27,13 @@ type RvRow = Record<string, string>;
 
 export class RewardsView {
   who = "marie"; sampleOn = false; note: { ok: boolean; text: string } | null = null; private E: LiveRewards | null = null; private X: LiveOffers | null = null; f: Record<string, string> = {}; private g: Record<string, DataGrid> = {}; private shown = ""; private why: Record<string, (string | null)[]> = {}; private filled = false; private no = 0;
-  private readonly more: RewardsMore; private readonly setup: RewardsSetup;
-  constructor(private readonly c: RvCtx) { this.more = new RewardsMore(this, () => this.O); this.setup = new RewardsSetup(this); }
+  private readonly folk: RewardsPeople; private V: LiveRun | null = null; private readonly more: RewardsMore; private readonly setup: RewardsSetup;
+  constructor(private readonly c: RvCtx) { this.more = new RewardsMore(this, () => this.O, () => this.folk.figuresHtml()); this.setup = new RewardsSetup(this); this.folk = new RewardsPeople(this, () => this.U); }
   t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   say = (s: string): string => rwSay(this.c.t, s);
   readonly staff = RV_STAFF; get today(): string { return this.c.today; } lang = (): string => rwLang(this.c.lang());
   get O(): LiveOffers { return (this.X = this.X?.R === this.R ? this.X : new LiveOffers(this.R)); }
+  get U(): LiveRun { return (this.V = this.V?.R === this.R && this.V.O === this.O ? this.V : new LiveRun(this.R, this.O)); }
   get R(): LiveRewards { return (this.E ??= new LiveRewards(REWARDS_MOST[this.c.tier?.() ?? "pro"] ?? null)); }
   private get dec(): number { return new Intl.NumberFormat("en", { style: "currency", currency: this.c.currency() }).resolvedOptions().maximumFractionDigits ?? 2; }
   get unit(): number { return this.dec ? 10 ** this.dec : 100; }
@@ -43,11 +46,11 @@ export class RewardsView {
   plain(minor: number): string { return this.dec ? (minor / 10 ** this.dec).toFixed(minor % 10 ** this.dec ? this.dec : 0) : String(minor); }
   percent(text: string | undefined): number { return parseAmount(asciiDigits(text ?? ""), 2) ?? NaN; }
   icon = (id: string): string => this.c.icon(id); redraw = (): void => this.c.redraw?.();
-  gridHtml(id: string): string { return this.grid(id).html(this.c.t, rwEsc, "of:rw:grid", this.why[id] ?? []); }
+  gridHtml(id: string): string { return this.grid(id).html(this.c.t, rwEsc, "of:rw:grid", id === "ol" ? this.folk.why : this.why[id] ?? []); }
   refill(): void { this.filled = false; this.why = {}; }
   long(key: string, word: string, eg: string, most: number, titled = false): string { return `<label class="of-field rw-long" for="rv-${key}">${titled ? "" : `<span>${rwEsc(this.t(word))}</span>`}<textarea id="rv-${key}"${titled ? ` aria-label="${rwEsc(this.t(word))}"` : ""} class="of-note" rows="3" maxlength="${most}" data-in="of:rw:f:${key}" data-draft placeholder="${rwEsc(this.t("rw_eg", { x: this.t(eg) }))}">${rwEsc(this.f[key] ?? "")}</textarea></label>`; }
   reset(): void { this.note = null; this.f = {}; this.g = {}; this.why = {}; this.filled = false; }
-  loadSample(): void { const s = rwSample(this.c.today, this.unit)[0]!; this.E = s.R; this.X = s.O ?? null; this.reset(); this.sampleOn = true; }
+  loadSample(): void { const s = rwSample(this.c.today, this.unit)[0]!; this.E = s.R; this.X = s.O ?? null; this.V = s.U ?? null; this.folk.open = ""; this.reset(); this.sampleOn = true; }
 
   // ---- parts ------------------------------------------------------------------------------------------------------------------------
   btn(act: string, word: string, cls = "secondary", name = ""): string { return `<button class="${cls}" data-act="of:rw:${rwEsc(act)}"${name ? ` aria-label="${rwEsc(`${this.t(word)}: ${name}`)}"` : ""}>${rwEsc(this.t(word))}</button>`; }
@@ -68,6 +71,7 @@ export class RewardsView {
     const COLS: Record<string, GridCol[]> = {
       lv: [{ key: "name", label: "rw_f_level", kind: "text", hint: "rw_s_silver" }, { key: "from", label: "rw_f_from", kind: "amount", eg: "100" }, { key: "bonus", label: "rw_f_bonus", kind: "amount", eg: "10" }, { key: "gift", label: "rw_f_lgift", kind: "text", hint: "rw_s_cake" }, { key: "perk", label: "rw_f_perk", kind: "text", hint: "rw_f_perk_eg" }],
       cs: [{ key: "need", label: "rw_f_how_many", kind: "amount", eg: "3" }, { key: "points", label: "rw_col_points", kind: "amount", eg: "10" }, { key: "reward", label: "rw_f_reward", kind: "text", hint: "rw_s_coffee" }],
+      ol: [{ key: "card", label: "rw_ol_card", kind: "text", eg: "A-1204" }, { key: "points", label: "rw_col_points", kind: "amount", eg: "120" }],
       ow: [{ key: "name", label: "rw_e_goods", kind: "text", hint: "rw_s_coffee" }, { key: "give", label: "rw_e_each", kind: "amount", eg: "5" }],
       st: [{ key: "reward", label: "rw_f_reward", kind: "text", hint: "rw_s_coffee" }, { key: "need", label: "rw_f_need", kind: "amount", eg: "10" }, { key: "least", label: "rw_f_least", kind: "amount", eg: this.plain(3 * this.unit) }],
       re: [{ key: "name", label: "rw_f_reward", kind: "text", hint: "rw_s_cake" }, { key: "cost", label: "rw_f_cost", kind: "amount", eg: "200" }] };
@@ -112,11 +116,11 @@ export class RewardsView {
     const R = this.R; if (!this.started) return this.empty("rw_till"); const ps = this.people(), join = this.joinPart(); if (!ps.length) return `${this.top("rw_till")}<p class="note">${rwEsc(this.t("rw_no_members"))}</p>${join}`;
     const pick = this.select("who", "rw_f_who", ps), m = R.of(this.f["who"]!)!, d = this.c.today, have = R.balance(m.person, d), lv = R.programme.levels ?? [], vs = R.mine(m.person, d), can = (R.programme.rewards ?? []).filter((r) => r.cost <= have && rwOpen(r, d)), st = (R.programme.stamps ?? []).map((c) => this.t("rw_stamps_of", { n: m.stamps[c.id] ?? 0, all: c.need, reward: this.say(c.reward) }));
     const sales = [...R.sales].filter(([, v]) => v.member === m.id).slice(-8).reverse().map(([k, v]) => [`<bdi>${rwEsc(k)}</bdi>`, rwEsc(this.day(v.day)), rwEsc(this.money(v.total)), String(v.points), v.back >= v.total ? rwEsc(this.t("rw_refunded")) : this.btn(`refund:${k}`, "rw_refund", "link", k)]);
-    return `${this.top("rw_till")}<div class="acl-form">${pick}${this.field("find", "rw_tl_find", "M0002", "text")}${this.field("vcode", "rw_tl_code", "ABCD-EFGH-JKMN", "text")}</div><div class="acl-acts">${this.btn("find", "rw_tl_open")}</div>${this.coded()}<section class="of-form"><h2 data-names="off"><bdi>${rwEsc(m.name)}</bdi></h2><p><strong>${rwEsc(rwPts(this.t, R.programme, have))}</strong>${R.closed(d) ? ` · ${rwEsc(R.pausedOn ? this.t("rw_z_on") : this.t("rw_starts", { day: this.day(R.programme.start!) }))}` : ""}${m.level >= 0 ? ` · ${rwEsc(this.say(lv[m.level]!.name))}` : ""}</p>${st.map((x) => `<p class="note">${rwEsc(x)}</p>`).join("")}</section>
-      ${this.part("rw_sale", `<div class="acl-form">${this.field("total", "rw_f_total", this.plain(25 * this.unit))}${this.field("ref", "rw_f_ref", "R-1204", "text")}${Object.keys(R.programme.own ?? {}).map((k, i) => this.goods(`piece${i}`, "rw_f_how_many", k, "2")).join("")}${(R.programme.none ?? []).map((k, i) => this.goods(`part${i}`, "rw_f_total", k, this.plain(5 * this.unit))).join("")}</div><div class="acl-acts">${this.btn("sale", "rw_sale_do", "primary")}</div>`, "rw_sale_rule")}
+    return `${this.top("rw_till")}<div class="acl-form">${pick}${this.field("find", "rw_tl_find", "M0002", "text")}${this.field("vcode", "rw_tl_code", "ABCD-EFGH-JKMN", "text")}</div><div class="acl-acts">${this.btn("find", "rw_tl_open")}</div>${this.coded()}<section class="of-form"><h2 data-names="off"><bdi>${rwEsc(m.name)}</bdi></h2><p><strong>${rwEsc(rwPts(this.t, R.programme, have))}</strong>${R.closed(d) ? ` · ${rwEsc(R.pausedOn ? this.t("rw_z_on") : this.t("rw_starts", { day: this.day(R.programme.start!) }))}` : ""}${R.levelOf(m, d) >= 0 ? ` · ${rwEsc(this.say(lv[R.levelOf(m, d)]!.name))}` : ""}</p>${m.out ? `<p class="note">${rwEsc(`${this.t("rw_pp_out")}: ${this.t(RP_OUT[m.out.kind]!)}`)}</p>` : ""}${st.map((x) => `<p class="note">${rwEsc(x)}</p>`).join("")}</section>
+      ${this.part("rw_sale", `<div class="acl-form">${this.field("total", "rw_f_total", this.plain(25 * this.unit))}${this.field("ref", "rw_f_ref", "R-1204", "text")}${this.O.placeList().length > 1 ? this.select("place", "rw_br_name", this.O.placeList().map((x) => [x, this.say(x)])) : ""}${Object.keys(R.programme.own ?? {}).map((k, i) => this.goods(`piece${i}`, "rw_f_how_many", k, "2")).join("")}${(R.programme.none ?? []).map((k, i) => this.goods(`part${i}`, "rw_f_total", k, this.plain(5 * this.unit))).join("")}</div><div class="acl-acts">${this.btn("sale", "rw_sale_do", "primary")}</div>`, "rw_sale_rule")}
       ${vs.length ? this.part("rw_vouchers", `${this.table(["rw_f_reward", "rw_until_col", "of_col_action"], vs.map((v) => [`<strong>${rwEsc(this.say(v.what))}</strong>${rwTakes(this.t, this.money, this.lang(), v).map((x) => ` <span class="note">${rwEsc(x)}</span>`).join("")} <bdi class="rw-code">${rwEsc(v.id)}</bdi>${copyIconHtml(this.t, { name: this.say(v.what), value: v.id })}`, rwEsc(this.day(v.until)), this.btn(`use:${v.id}`, "rw_use", "link", `${this.say(v.what)} ${v.id}`)]))}${vs.some((v) => v.kind || v.basket) ? `<div class="acl-form">${this.field("bill", "rw_l_bill", this.plain(25 * this.unit))}</div>` : ""}`, "rw_use_rule") : ""}
       ${can.length ? this.part("rw_can", this.table(["rw_f_reward", "rw_f_cost", "of_col_action"], can.map((r) => [rwEsc(this.say(r.name)), String(r.cost), this.btn(`redeem:${r.id}`, "rw_get", "link", this.say(r.name))]), [1])) : ""}
-      ${sales.length ? this.part("rw_sales", `${this.table(["rw_f_ref", "of_col_date", "of_col_amount", "rw_col_points", "of_col_action"], sales, [2, 3])}<div class="acl-form">${this.field("backpart", "rw_f_backpart", this.plain(5 * this.unit))}</div>`, "rw_refund_rule") : ""}${join}`;
+      ${sales.length ? this.part("rw_sales", `${this.table(["rw_f_ref", "of_col_date", "of_col_amount", "rw_col_points", "of_col_action"], sales, [2, 3])}<div class="acl-form">${this.field("backpart", "rw_f_backpart", this.plain(5 * this.unit))}</div>`, "rw_refund_rule") : ""}${this.folk.oldHtml()}${join}`;
   }
   /** A voucher shown by its code, whoever it belongs to. */
   private coded(): string {
@@ -136,17 +140,17 @@ export class RewardsView {
 
   // ---- members ----------------------------------------------------------------------------------------------------------------------
   private membersPage(): string {
-    const R = this.R; if (!this.started) return this.empty("rw_members"); const d = this.c.today, all = [...R.members.values()], lv = R.programme.levels ?? [], sum = (g: (m: RwMember) => number): number => all.reduce((n, m) => n + g(m), 0), soon = sum((m) => Object.values(rwExpiring(m.lots, d)).reduce((a, b) => a + b, 0)), checks = R.checks.filter((c) => !c.settled);
-    const rows = all.map((m) => [`<strong data-names="off"><bdi>${rwEsc(m.name)}</bdi></strong> <bdi class="rw-code">${rwEsc(m.id)}</bdi>`, String(rwBalance(m.lots, d)), rwEsc(m.level >= 0 ? this.say(lv[m.level]!.name) : "—"), rwEsc(this.day(m.since)), rwEsc(this.t(R.inClub(m.person, d) ? "rw_in_club" : "rw_not_club"))]);
-    return `${this.top("rw_members")}${all.length ? this.table(["crl_f_name", "rw_col_points", "rw_f_level", "rw_col_since", "rw_club"], rows, [1]) : `<p class="note">${rwEsc(this.t("rw_no_members"))}</p>`}
-      ${this.leads ? this.poster() : ""}
+    const R = this.R; if (!this.started) return this.empty("rw_members"); const d = this.c.today, all = [...R.members.values()], sum = (g: (m: RwMember) => number): number => all.reduce((n, m) => n + g(m), 0), soon = sum((m) => Object.values(rwExpiring(m.lots, d)).reduce((a, b) => a + b, 0)), checks = R.checks.filter((c) => !c.settled);
+    if (this.folk.open && this.leads) { const page = this.folk.pageHtml(); if (page) return `${this.top("rw_members")}${page}`; }
+    return `${this.top("rw_members")}${this.folk.listHtml()}
+      ${this.leads ? this.poster() + this.folk.sidesHtml() : ""}
       ${this.leads && checks.length ? this.part("rw_checks", this.table(["crl_f_name", "acl_f_reason", "rw_f_ref", "of_col_action"], checks.map((c) => [`<bdi>${rwEsc(R.members.get(c.member)?.name ?? "—")}</bdi>`, rwEsc(this.t(`rw_check_${c.why}`, { n: c.why === "many_friends" ? RW.referral.most_a_month : RW.watch.sales_a_day })), `<bdi>${rwEsc(c.sale)}</bdi>`, this.btn(`fine:${R.checks.indexOf(c)}`, "rw_fine", "link", c.sale)])), "rw_checks_rule") : ""}
       ${this.leads ? this.part("rw_figures", all.length < 5 ? `<p class="note">${rwEsc(this.t("rw_few_members"))}</p>` : `<ul class="rows"><li>${rwEsc(this.t("rw_fig_members", { n: all.length }))}</li><li>${rwEsc(this.t("rw_fig_points", { n: sum((m) => rwBalance(m.lots, d)) }))}</li><li>${rwEsc(this.t("rw_fig_soon", { n: soon, days: RW.points.tell_days }))}</li><li>${rwEsc(this.t("rw_fig_vouchers", { n: [...R.vouchers.values()].filter((v) => !v.used && v.until >= d).length }))}</li></ul>`) : ""}${this.joinPart()}`;
   }
 
   // ---- presses and typing -----------------------------------------------------------------------------------------------------------
   act(a: string): boolean {
-    if (!a.startsWith("of:rw:")) return false; const [k = "", ...rest] = a.slice(6).split(":"), v = rest.join(":"), R = this.R, d = this.c.today, who = this.f["who"] ?? ""; if (k === "grid") { for (const g of Object.values(this.g)) g.act(v); return true; } this.note = null; if (k === "m") { this.more.act(v); return true; } if (k === "s") { this.setup.act(v); return true; }
+    if (!a.startsWith("of:rw:")) return false; const [k = "", ...rest] = a.slice(6).split(":"), v = rest.join(":"), R = this.R, d = this.c.today, who = this.f["who"] ?? ""; if (k === "grid") { for (const g of Object.values(this.g)) g.act(v); return true; } this.note = null; if (k === "m") { this.more.act(v); return true; } if (k === "s") { this.setup.act(v); return true; } if (k === "p") { this.folk.act(v); return true; }
     switch (k) {
       case "find": {
         const text = (this.f["find"] ?? "").trim().toUpperCase().replace(RW_TILL_CODE, ""), code = (this.f["vcode"] ?? "").trim(), m = text ? R.members.get(text) : undefined, x = code ? R.byCode(code) : undefined; this.shown = "";
@@ -158,7 +162,7 @@ export class RewardsView {
       case "sale": {
         const n = this.amount(this.f["total"]); let ref = (this.f["ref"] ?? "").trim(); if (!n || n < 0) { this.said({ ok: false, why: "amount" }, ""); break; } if (!ref) do ref = `T-${String(++this.no).padStart(4, "0")}`; while (R.sales.has(ref)); if (R.sales.has(ref)) { this.said({ ok: false, why: "twice" }, ""); break; }
         const items: Record<string, number> = {}, parts: Record<string, number> = {}, bad = [...Object.keys(R.programme.own ?? {}).map((g, i): boolean => { const t = (this.f[`piece${i}`] ?? "").trim(), q = t ? this.int(t) : 0; if (q) items[g] = q; return !(q >= 0); }), ...(R.programme.none ?? []).map((g, i): boolean => { const t = (this.f[`part${i}`] ?? "").trim(), q = t ? this.amount(t) : 0; if (q) parts[g] = q; return q === null || q < 0 || q > n; })].some(Boolean);
-        if (bad) { this.said({ ok: false, why: "number" }, ""); break; } const g = this.O.sale(ref, who, n, d, { items, parts }); if (!g) break; for (const x of Object.keys(this.f)) if (x === "total" || x === "ref" || /^(piece|part)\d+$/.test(x)) delete this.f[x];
+        if (bad) { this.said({ ok: false, why: "number" }, ""); break; } const g = this.O.sale(ref, who, n, d, { hour: new Date().getHours(), items, parts, ...(this.O.placeList().length > 1 && this.f["place"] ? { place: this.f["place"] } : {}) }); if (!g) break; for (const x of Object.keys(this.f)) if (x === "total" || x === "ref" || /^(piece|part)\d+$/.test(x)) delete this.f[x];
         this.note = { ok: true, text: [this.t("rw_sold", { n: g.points }), g.offer ? this.t("rw_offer_used", { name: this.say(g.offer) }) : "", ...g.vouchers.map((x) => { const v = R.vouchers.get(x)!; return this.t(v.source === "stamps" ? "rw_full" : "rw_new_voucher", { reward: this.say(v.what) }); }), g.store_credit ? this.t("rw_credit", { money: this.money(g.store_credit) }) : ""].filter(Boolean).join(" ") }; break;
       }
       case "refund": { const s = R.sales.get(v), part = (this.f["backpart"] ?? "").trim(), n = !s ? null : part ? this.amount(part) : s.total - s.back; if (!s || !n || n < 0 || n > s.total - s.back) { this.said({ ok: false, why: "back" }, ""); break; } this.note = { ok: true, text: this.t("rw_took_back", { n: this.O.refund(v, n, d), sale: v }) }; delete this.f["backpart"]; break; }

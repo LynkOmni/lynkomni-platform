@@ -38,8 +38,8 @@ export class RewardsSetup {
 
   /** What is saved now, in the boxes, each time something was saved. */
   private fill(): void {
-    const h = this.h, p = h.R.programme, key = JSON.stringify([p.visit, p.least, p.none, p.word, p.hello, p.start, p.terms, p.points?.stay, p.own]); if (this.loaded === key) return; this.loaded = key;
-    this.put("visit", p.visit ? String(p.visit) : ""); this.put("least", p.least ? h.plain(p.least) : ""); this.put("none", (p.none ?? []).map(h.say).join(", ")); this.put("word", p.word ? h.say(p.word) : ""); this.put("stay", p.points?.stay ? "stay" : "months");
+    const h = this.h, p = h.R.programme, key = JSON.stringify([p.visit, p.least, p.places, p.none, p.word, p.hello, p.start, p.terms, p.points?.stay, p.own]); if (this.loaded === key) return; this.loaded = key;
+    this.put("visit", p.visit ? String(p.visit) : ""); this.put("least", p.least ? h.plain(p.least) : ""); this.put("none", (p.none ?? []).map(h.say).join(", ")); this.put("places", (p.places ?? []).map(h.say).join(", ")); this.put("word", p.word ? h.say(p.word) : ""); this.put("stay", p.points?.stay ? "stay" : "months");
     this.put("hello", p.hello?.points ? "points" : p.hello?.reward ? "reward" : "no"); this.put("hellov", p.hello?.points ? String(p.hello.points) : p.hello?.reward ? h.say(p.hello.reward) : ""); this.put("first", p.start ?? ""); this.put("terms", p.terms ?? "");
     const g = h.grid("ow"), own = Object.entries(p.own ?? {}); if (own.length) g.rows = own.map(([k, n]) => ({ name: h.say(k), give: String(n) })); else g.reset(1);
   }
@@ -52,7 +52,7 @@ export class RewardsSetup {
   html(): string {
     const h = this.h, t = h.t, p = h.R.programme; rwsListen(this); this.fill(); const hello = h.f["s-hello"] ?? "no", r = this.reward();
     const earn = h.part("rw_e_earn", `${this.form(h.field("s-visit", "rw_e_visit", "5", "numeric"), h.field("s-least", "rw_e_least", h.plain(2 * h.unit)), h.select("s-stay", "rw_f_months", [["months", t("rw_e_after")], ["stay", t("rw_e_stay")]]), h.field("s-word", "rw_e_word", "rw_e_word_eg", "text"),
-      h.select("s-hello", "rw_e_hello", [["no", t("rw_e_nohello")], ["points", t("rw_col_points")], ["reward", t("rw_f_reward")]]), hello === "no" ? "" : hello === "points" ? h.field("s-hellov", "rw_col_points", "50", "numeric") : h.field("s-hellov", "rw_f_reward", "rw_s_cake", "text"), h.field("s-first", "rw_f_starts", h.today, "text"), h.field("s-none", "rw_e_none", "rw_s_giftcards", "text"))}
+      h.select("s-hello", "rw_e_hello", [["no", t("rw_e_nohello")], ["points", t("rw_col_points")], ["reward", t("rw_f_reward")]]), hello === "no" ? "" : hello === "points" ? h.field("s-hellov", "rw_col_points", "50", "numeric") : h.field("s-hellov", "rw_f_reward", "rw_s_cake", "text"), h.field("s-first", "rw_f_starts", h.today, "text"), h.field("s-none", "rw_e_none", "rw_s_giftcards", "text"), h.field("s-places", "rw_e_places", "rw_s_main", "text"))}
       <h3>${this.e(t("rw_e_own"))}</h3>${h.gridHtml("ow")}${this.acts(h.btn("s:earn", "rw_save", "primary", t("rw_e_earn")))}`, "rw_e_rule");
     const about = !r ? "" : (this.fillReward(r), this.about(r));
     const terms = h.part("rw_t_terms", `${h.long("s-terms", "rw_t_terms", "rw_t_eg", RW.earn.terms_most, true)}${this.acts(h.btn("s:terms", "rw_save", "primary", t("rw_t_terms")))}`);
@@ -74,9 +74,9 @@ export class RewardsSetup {
     if (a === "starter") { if (h.said(h.R.setProgramme(h.role, rwsStarter(f("start0") || "cafe", h.unit)), "rw_x_done")) { this.loaded = ""; this.which = ""; h.refill(); } return; }
     if (a === "earn") {
       const own: Record<string, number> = {}, g = h.grid("ow"), was = Object.keys(p.own ?? {}); for (const r of g.filled()) own[keep((r["name"] ?? "").trim(), was)] = h.int(r["give"]);
-      const none = this.words(f("none")).map((x) => keep(x, p.none ?? [])), kind = f("hello"), v = f("hellov"), visit = whole("visit"), least = money("least"), start = f("first"), word = f("word"), { visit: _a, least: _b, own: _c, none: _d, hello: _e, start: _f, word: _g, ...rest } = p, any = visit || Object.keys(own).length;
+      const none = this.words(f("none")).map((x) => keep(x, p.none ?? [])), kind = f("hello"), v = f("hellov"), visit = whole("visit"), least = money("least"), start = f("first"), word = f("word"), { visit: _a, least: _b, own: _c, none: _d, hello: _e, start: _f, word: _g, places: _h, ...rest } = p, places = this.words(f("places")).map((x) => keep(x, p.places ?? [])), any = visit || Object.keys(own).length;
       if (kind !== "no" && !v) { h.said({ ok: false, why: "empty" }, ""); return; }
-      const points = p.points ?? (any ? { every: h.unit, give: 0, months: null } : undefined), set: RwProgramme = { ...rest, ...(points ? { points: { every: points.every, give: points.give, months: points.months ?? null, ...(f("stay") === "stay" ? { stay: true } : {}) } } : {}), ...(visit ? { visit } : {}), ...(least ? { least } : {}), ...(Object.keys(own).length ? { own } : {}), ...(none.length ? { none } : {}), ...(word ? { word: keep(word, [p.word]) } : {}), ...(start ? { start } : {}), ...(kind === "points" ? { hello: { points: whole("hellov") } } : kind === "reward" ? { hello: { reward: keep(v, [p.hello?.reward]) } } : {}) };
+      const points = p.points ?? (any ? { every: h.unit, give: 0, months: null } : undefined), set: RwProgramme = { ...rest, ...(points ? { points: { every: points.every, give: points.give, months: points.months ?? null, ...(f("stay") === "stay" ? { stay: true } : {}) } } : {}), ...(visit ? { visit } : {}), ...(least ? { least } : {}), ...(Object.keys(own).length ? { own } : {}), ...(none.length ? { none } : {}), ...(places.length ? { places } : {}), ...(word ? { word: keep(word, [p.word]) } : {}), ...(start ? { start } : {}), ...(kind === "points" ? { hello: { points: whole("hellov") } } : kind === "reward" ? { hello: { reward: keep(v, [p.hello?.reward]) } } : {}) };
       if (this.set(set)) { this.loaded = ""; h.refill(); } return;
     }
     if (a === "terms") { const { terms: _t, ...rest } = p, x = f("terms"); if (this.set({ ...rest, ...(x ? { terms: x } : {}) })) this.loaded = ""; return; }

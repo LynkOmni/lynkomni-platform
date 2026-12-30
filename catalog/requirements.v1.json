@@ -25689,6 +25689,97 @@
    "report": "ts/test/johnny_rwd_member.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
   },
   {
+   "id": "RWD-32",
+   "title": "A level by hand, and somebody left out",
+   "does": "A manager gives Gold for three months with a reason: 75 points on its last day and 50 the day after, and no present. A reseller earns nothing, is told why and keeps his 10 points.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_run.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-33",
+   "title": "Two memberships of one person joined",
+   "does": "Both memberships say yes, then points, stamps, vouchers, challenges and purchases are one: 131 points, one full card, and a purchase given back later still takes its points.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_run.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-34",
+   "title": "Points from an older programme",
+   "does": "400 paper cards with 2399 points come over in one list, a double card refuses the whole list, nobody becomes a member, and each card gives its points once at the till.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_run.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-35",
+   "title": "One member's page, with every look written down",
+   "does": "A cashier cannot open it; a manager's look is written down first, and the member sees the day.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_run.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-36",
+   "title": "Branches and quiet hours",
+   "does": "A branch outside the programme gives nothing; an offer from 14:00 to 16:00 in one branch counts only there and then; ready offers are filled in, changed and copied.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_run.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-37",
+   "title": "The months, the branches and members beside others",
+   "does": "Worked by hand: 210 points given in January, 150 in February, 35.00 beside 20.00 for an average purchase, and nothing about fewer than five.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_run.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-38",
+   "title": "Shops that share one programme, and message switches",
+   "does": "Another shop joins only with both yeses and is shown to members only then; each kind of message is switched off and on by the owner or a manager.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_run.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
    "id": "REC-01",
    "title": "No money on monday paid a week later",
    "does": "Failed 1 March at noon. Tries on day 3 (4 March), 5 more (9 March): the second goes through. One case, two requests, won after 7 whole days.",

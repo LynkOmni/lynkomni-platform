@@ -1046,6 +1046,13 @@
      "lynkomni": "All of it on the member's own page and at the till: every line adds up to the balance, a voucher given away gets a new code that works once, a poster or link only asks and never joins by itself, a present for a friend comes only with a real purchase, and an order on LynkMarket gives its points once received",
      "built": true,
      "where": "ts/src/myrewards.ts, ts/src/rewardsview.ts, ts/src/rewardslive.ts, ts/src/rewardoffers.ts, services/market_pay.py"
+    },
+    {
+     "id": "running_in_full",
+     "leader": "Finding a member and one member's page, a level given by hand, somebody left out, two memberships joined, points brought from an older programme, offers by hour and branch with ready ones to start from, several shops in one programme, months and branches in the results",
+     "lynkomni": "All of it on screen for the owner and managers: every look at a member's page is written down and the member sees the day, a level by hand has a reason and an end, somebody left out is told why and keeps the points, nobody becomes a member from a list, and figures about fewer than five members are never shown",
+     "built": true,
+     "where": "ts/src/rewardspeople.ts, ts/src/rewardrun.ts, services/reward_run.py, ts/src/rewardsmore.ts"
     }
    ],
    "tasks_target": 20,
@@ -1080,7 +1087,14 @@
     "RWD-28",
     "RWD-29",
     "RWD-30",
-    "RWD-31"
+    "RWD-31",
+    "RWD-32",
+    "RWD-33",
+    "RWD-34",
+    "RWD-35",
+    "RWD-36",
+    "RWD-37",
+    "RWD-38"
    ],
    "status": "building",
    "compared": "2026-12-25"

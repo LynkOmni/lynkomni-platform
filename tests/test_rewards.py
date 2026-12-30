@@ -103,6 +103,25 @@ class Members(unittest.TestCase):
         with self.assertRaises(PermissionError): self.w.share(other, self.m, True, False)
         self.w.share(other, self.m, True, True); self.assertEqual(self.w.balance("ann", other, T0), 0); self.p.rewards.gone("ann"); self.assertEqual(self.w.mine("ann"), [])
 
+    def test_running_it_by_hand_and_together(self):
+        u, w, m = self.p.reward_run, self.w, self.m; day = "2027-01-10"; w.join("ben", m, True, now=T0); ben = w._of("ben", m)["id"]
+        with self.assertRaises(PermissionError): u.look(m, "cashier", "tom", ben, now=T0)
+        self.assertNotIn("looks", w.members[ben]); u.look(m, "owner", "eve", ben, now=T0); self.assertEqual(w.members[ben]["looks"], [{"by": "eve", "day": day}]); self.assertEqual(next(x for x in w.mine("ben", now=T0))["looked"], [day])
+        u.leave_out(m, "owner", ben, "staff", now=T0); self.assertEqual(w.sale(m, "x1", "ben", 9000, now=T0)["points"], 0); self.assertEqual(w.mine("ben", now=T0)[0]["out"], "staff"); u.leave_out(m, "owner", ben, None, now=T0)
+        self.assertEqual(u.bring_old(m, "owner", [{"card": "A-1", "points": 40}]), 1); self.assertNotIn("A1", repr(u.old))                                             # the card's number is kept only as a digest
+        with self.assertRaises(PermissionError): u.take_old(m, "ben", ben, "a 1", now=T0)
+        self.assertEqual(u.take_old(m, "eve", ben, "a 1", now=T0), 40); self.assertEqual(w.balance("ben", m, T0), 40)
+        with self.assertRaises(ValueError): u.take_old(m, "eve", ben, "a 1", now=T0)
+        u.ask_two(m, "owner", self.ann, ben); self.assertFalse(u.say_two("ann", m, True, now=T0)); self.assertTrue(u.say_two("ben", m, True, now=T0)); self.assertEqual(w.balance("ann", m, T0), 40); self.assertEqual(w.mine("ben", now=T0), [])
+        u.set_messages(m, "owner", ["points_expiring"]); self.assertFalse(u.may_tell(m, "points_expiring")); self.assertTrue(u.may_tell(m, "reward_nearly"))
+        other = str(uuid.uuid4()); u.ask_share(other, "owner", m); self.assertEqual(w.home(other), other)
+        with self.assertRaises(PermissionError): u.answer_share(m, "cashier", other, True)
+        self.assertTrue(u.answer_share(m, "owner", other, True)); self.assertEqual(w.home(other), m); u.stop_share(other, "owner", other); self.assertEqual(w.home(other), other)
+
+    def test_an_offer_for_quiet_hours_goes_by_the_shop_s_own_clock(self):
+        from services import reward_offers as RO
+        self.assertEqual([RO._hour(T0, z) for z in ("UTC", "Africa/Kigali", "Asia/Tokyo")], [12, 14, 21])
+
     def test_the_copies_for_devices_are_current(self):
         from tools import rewards_vectors as V
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
