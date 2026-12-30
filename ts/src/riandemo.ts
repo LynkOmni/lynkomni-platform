@@ -10,13 +10,14 @@ import { rcNewMeter } from "./rianchoice.js";
 import type { RcPlan } from "./rianchoice.js";
 import { riDays, riDigits } from "./rian.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
+import { RIAN_DRAW } from "./riandraw.generated.js";
 import { RIAN_EXPLAIN } from "./rianexplain.generated.js";
 import { rfRead } from "./riandocs.js";
 import { ryFilm, ryIs } from "./rianfilm.js";
 import { rqPassages, rqTell, rqWaits } from "./rianrecords.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
-import { rxIs, rxLook, rxRead, rxSample } from "./rianpicture.js";
+import { rxIs, rxLook, rxMark, rxSampleMade, rxRead, rxSample } from "./rianpicture.js";
 import { deliverOutput } from "./outputs.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -78,7 +79,7 @@ export class RianDemo {
       get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => c.answers?.() ?? [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
       now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
-      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roPlain(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: (d) => roDayIn(d, c.dayText(d)), today: c.day, canRead: host.canRead, role }, before) : []), save: (name, text) => { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }, samplePhoto: rxSample, output: (doc, kind) => deliverOutput(doc, kind), offer: () => ({}), onDraft: () => undefined, flags: () => [], pickFile: (got) => roFile(got),
+      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roPlain(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: (d) => roDayIn(d, c.dayText(d)), today: c.day, canRead: host.canRead, role }, before) : []), save: (name, text) => { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }, samplePhoto: rxSample, keepPicture: (name, src) => { const e = document.createElement("a"); e.href = src; e.download = name; e.click(); }, draw: async (_idea, _style, shape, stage) => { stage("making"); await roWait(2 * RO_WAIT); stage("looking"); await roWait(RO_WAIT); const [w, h] = RIAN_DRAW.shapes[shape]; return { ok: true, ...(await rxMark(rxSampleMade(w, h), c.t("rn_dr_ai"))) }; }, output: (doc, kind) => deliverOutput(doc, kind), offer: () => ({}), onDraft: () => undefined, flags: () => [], pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
       ...(c.waits ? { waits: c.waits } : {}),
       ...(c.memory ? { memory: c.memory } : {}),

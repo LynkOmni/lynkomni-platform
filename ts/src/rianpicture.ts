@@ -25,6 +25,16 @@ export async function rxRead(bytes: Uint8Array, read: RxReader | null): Promise<
 }
 
 /** A made-up bill to try the check with: two readings of it as a reader gives them, one figure in doubt, one sum that proves itself. No reader runs here; the check of the readings is the real one. */
+/** The finished picture with the line that says AI made it, drawn on the picture itself, so it goes with every copy. */
+export async function rxMark(src: string, label: string): Promise<{ src: string; ratio: string }> {
+  const pic = new Image(); pic.src = src; await pic.decode(); const w = pic.naturalWidth, h = pic.naturalHeight, c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d")!, px = Math.round(Math.min(w, h) / 28); x.drawImage(pic, 0, 0, w, h);
+  x.font = `600 ${px}px sans-serif`; const wide = x.measureText(label).width + px * 1.4; x.fillStyle = "rgba(0,0,0,0.62)"; x.fillRect(w - wide, h - px * 2, wide, px * 2); x.fillStyle = "#fff"; x.fillText(label, w - wide + px * 0.7, h - px * 0.65); return { src: c.toDataURL("image/png"), ratio: `${w} / ${h}` };
+}
+/** The sandbox's one sample picture: a desk with a lamp and two books, in the asked shape. It is the same for every wish. */
+export function rxSampleMade(w: number, h: number): string {
+  const s = Math.min(w, h) / 768, scene = `<g transform="translate(${w / 2} ${h * 0.62}) scale(${s})"><rect x="-260" y="0" width="520" height="26" rx="8" fill="#2f5fa8"/><rect x="-236" y="26" width="24" height="170" fill="#24508f"/><rect x="212" y="26" width="24" height="170" fill="#24508f"/><path d="M-150 0v-14h70v14zM-119 -14v-130l60 -50" fill="none" stroke="#3b3b45" stroke-width="10" stroke-linejoin="round"/><path d="M-90 -214l62 -34 34 70z" fill="#f2b632"/><rect x="40" y="-34" width="150" height="34" rx="4" fill="#c8553d"/><rect x="54" y="-66" width="124" height="32" rx="4" fill="#4b9b7a"/></g>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#f4e9da"/><rect y="${h * 0.62 + 196 * s}" width="${w}" height="${h}" fill="#e2cfb4"/>${scene}</svg>`)}`;
+}
 /** Any picture for a question about it: at most side_max wide and high, drawn afresh, so the place and camera it was made with are gone. Null when it cannot be opened. */
 export async function rxLook(bytes: Uint8Array): Promise<RfLook | null> {
   if (bytes.length > RX_MOST) return null; const P = RIAN_CHAT.picture;

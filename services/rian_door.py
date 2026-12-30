@@ -9,7 +9,7 @@ from core.rian_zap import ZAP
 from services import rian_extras, rian_host
 
 MOST = 100_000
-NEEDS = {rian_extras.EYE: PHOTO["second"]["memory_gb"], rian_extras.FINDER: ZAP["finder"]["memory_gb"], rian_extras.SEE: CHAT["picture"]["eye"]["memory_gb"]}   # what this computer is too small for is not offered
+NEEDS = {rian_extras.EYE: PHOTO["second"]["memory_gb"], rian_extras.FINDER: ZAP["finder"]["memory_gb"], rian_extras.SEE: CHAT["picture"]["eye"]["memory_gb"], rian_extras.DRAWER: rian_extras.rian_painter.DRAW["model"]["memory_gb"]}   # what this computer is too small for is not offered
 
 
 class Door:

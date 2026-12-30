@@ -18,14 +18,14 @@ def png(w, h, grey):
     return b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 0, 0, 0, 0)) + part(b"IDAT", zlib.compress(b"".join(b"\0" + raw[y * w:(y + 1) * w] for y in range(h)), 6)) + part(b"IEND", b"")
 
 
-def unpack(path, folder):
-    """The reader travels as one plain archive of its two files; anything else in it is refused."""
+def unpack(path, folder, names=FILES):
+    """The reader travels as one plain archive of its two files, as every part with more than one file does; anything else in it is refused."""
     shutil.rmtree(folder, ignore_errors=True)
     if not tarfile.is_tarfile(path):
         return False
     with tarfile.open(path, "r:") as t:
         files = t.getmembers()
-        if sorted(f.name for f in files) != sorted(FILES) or any(not f.isfile() for f in files):
+        if sorted(f.name for f in files) != sorted(names) or any(not f.isfile() for f in files):
             return False
         os.makedirs(folder)
         for f in files:

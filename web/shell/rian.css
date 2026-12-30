@@ -108,6 +108,7 @@
 .rn-seen-name { align-self: flex-end; display: flex; align-items: center; gap: 6px; }
 .rn-mine { align-self: flex-end; inline-size: min(70%, 280px); }
 .rn-photo { inline-size: min(100%, 420px); overflow: hidden; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); }
+.rn-photo.rn-made { inline-size: min(100%, 560px); }
 .rn-seen { display: flex; flex-direction: column; gap: 6px; }
 .rn-seen > p { margin: 0; overflow-wrap: anywhere; }
 .rn-seen mark { background: var(--status-warning-bg); color: var(--status-warning-text); border-radius: var(--radius-small); padding-inline: 4px; }

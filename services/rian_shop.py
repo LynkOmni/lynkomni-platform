@@ -15,6 +15,7 @@ from services.rian_eye import Eye
 from services.rian_line import Line
 from services.rian_meaning import Finder, Meaning
 from services.rian_package import Shelf
+from services.rian_painter import Painter
 from services.rian_program import Program
 from services.rian_runner import LocalModel, Pair
 
@@ -66,6 +67,7 @@ class ShopComputer:
         h.key, h.priv = _Kept(sign), seal
         h.pub = X25519PrivateKey.from_private_bytes(seal).public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
         h.eye = self.eye.read if self.eye else None
+        h.painter = Painter(extras.drawer, facts) if extras else None
         h.meaning = Meaning(self.finder.encode, packs, self.finder.here, self.finder.step) if self.finder and packs else None
         self.line.accept("owner", ITSELF)
         kept = self._kept()
@@ -165,4 +167,5 @@ class ShopComputer:
         if self.eye:
             self.eye.stop()
             self.finder.stop()
+            self.host.painter.stop()
         self.host.models = {}

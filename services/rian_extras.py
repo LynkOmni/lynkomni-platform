@@ -5,17 +5,19 @@ import os, shutil, threading
 from core.rian_chat import CHAT
 from core.rian_photo import PHOTO
 from core.rian_zap import ZAP
-from services import rian_eye
+from services import rian_eye, rian_painter
 from services.rian_package import PACKAGE, Shelf, genuine
 
 EYE = PHOTO["second"]["id"]                                                   # the second reader of photographed bills is chosen on the same page
 FINDER = ZAP["finder"]["id"]                                                  # so is the finder of ready answers by meaning
 
 SEE = CHAT["picture"]["eye"]["id"]                                            # and the part with which Volt looks at any picture
+DRAWER = rian_painter.DRAW["model"]["id"]                                     # and the model that makes pictures
+ARCHIVES = {EYE: rian_eye.FILES, DRAWER: rian_painter.FILES}                  # parts of more than one file travel as one archive
 
 
 def ours(model):
-    return model in (EYE, FINDER, SEE)
+    return model in (EYE, FINDER, SEE, DRAWER)
 
 
 class Extras:
@@ -32,7 +34,7 @@ class Extras:
 
     def shelves_all(self):
         """Every part's shelf, for the shop's other computers to copy from."""
-        return [self._shelf(m) for m in (EYE, FINDER, SEE)]
+        return [self._shelf(m) for m in (EYE, FINDER, SEE, DRAWER)]
 
     def _offered(self):
         out = {}
@@ -69,7 +71,7 @@ class Extras:
         look = self._shelf(model).offer(m)
         if not look["ok"]:
             return {"ok": False, "why": look["why"]}
-        twice = m["size"] if model == EYE else 0                             # an archive is opened beside itself
+        twice = m["size"] if model in ARCHIVES else 0                             # an archive is opened beside itself
         return {"ok": True, "why": None} if self.free(self.folder) >= look["download"] + twice + PACKAGE["room_left"] else {"ok": False, "why": "no_room"}
 
     def fetch(self, role, model, sources):
@@ -87,7 +89,7 @@ class Extras:
             if not got["ok"]:
                 return {"ok": False, "why": got["why"]}
             before, opened = shelf.current(), self._unpacked(model, m)
-            done = shelf.switch(m, lambda path: rian_eye.unpack(path, opened) and self.works(model, opened) if model == EYE else self.works(model, path))
+            done = shelf.switch(m, lambda path: rian_eye.unpack(path, opened, ARCHIVES[model]) and self.works(model, opened) if model in ARCHIVES else self.works(model, path))
             if not done["ok"]:
                 shutil.rmtree(opened, ignore_errors=True)
             elif before:
@@ -122,6 +124,12 @@ class Extras:
         """The second reader's (archive, step) that is in use, or None, for services/rian_eye.py."""
         now = self._shelf(EYE).current()
         return (self._shelf(EYE).file(now), now["step"]) if now else None
+
+    def drawer(self):
+        """The folder with the files of the model that makes pictures, or None, for services/rian_painter.py."""
+        now = self._shelf(DRAWER).current()
+        at = self._unpacked(DRAWER, now) if now else None
+        return at if at and all(os.path.isfile(os.path.join(at, f)) for f in ARCHIVES[DRAWER]) else None
 
     def see(self):
         """The (file, step) with which Volt sees pictures, or None, for services/rian_shop.py."""
