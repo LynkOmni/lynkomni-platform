@@ -2219,7 +2219,7 @@
   "cc_queues": "Code",
   "cc_queues_rule": "Una conversazione va nella prima coda adatta. Nessuno libero nel suo gruppo: la prende il gruppo di riserva.",
   "cc_refused": "Questo file non si può inviare.",
-  "cc_reply": "Risposta",
+  "cc_reply": "Rispondi",
   "cc_role_agent": "Agente",
   "cc_role_lead": "Capo team",
   "cc_role_observer": "Solo note",

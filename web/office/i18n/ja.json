@@ -2219,7 +2219,7 @@
   "cc_queues": "キュー",
   "cc_queues_rule": "会話は最初に当てはまるキューに入ります。グループに空いている人がいない場合は予備グループが受けます。",
   "cc_refused": "このファイルは送信できません。",
-  "cc_reply": "返信",
+  "cc_reply": "返信する",
   "cc_role_agent": "代理店",
   "cc_role_lead": "チームリーダー",
   "cc_role_observer": "メモのみ",

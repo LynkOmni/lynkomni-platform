@@ -2219,7 +2219,7 @@
   "cc_queues": "Redovi",
   "cc_queues_rule": "Razgovor ide u prvi red koji mu odgovara. Nitko slobodan u grupi: preuzima ga rezervna grupa.",
   "cc_refused": "Ova se datoteka ne može poslati.",
-  "cc_reply": "Odgovor",
+  "cc_reply": "Odgovorite",
   "cc_role_agent": "Agent",
   "cc_role_lead": "Voditelj tima",
   "cc_role_observer": "Samo bilješke",

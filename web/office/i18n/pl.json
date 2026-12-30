@@ -2219,7 +2219,7 @@
   "cc_queues": "Kolejki",
   "cc_queues_rule": "Rozmowa trafia do pierwszej pasującej kolejki. Nikt w grupie nie jest wolny: przejmuje ją grupa zapasowa.",
   "cc_refused": "Tego pliku nie można wysłać.",
-  "cc_reply": "Odpowiedź",
+  "cc_reply": "Odpowiedz",
   "cc_role_agent": "Agent",
   "cc_role_lead": "Lider zespołu",
   "cc_role_observer": "Tylko notatki",

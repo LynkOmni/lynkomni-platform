@@ -37,7 +37,7 @@ class HardwarePage(unittest.TestCase):
         self.assertEqual([k for k in need if k not in en], [])
         for page in ("merchant-phone", "owner-web"):
             app = read("web", "emulators", page, "app.ts")
-            self.assertIn("hardwarePageHtml(", app); self.assertIn("hardwareAct(", app); self.assertNotIn('class="dv-', app.replace('<h2 class="dv-top">', ""))
+            [self.assertRegex(app, rf'late<typeof {f}>\("{f}"\)\(') for f in ("hardwarePageHtml", "hardwareAct")]; self.assertNotIn('class="dv-', app.replace('<h2 class="dv-top">', ""))
 
     def test_low_paper_drafts_one_order_and_sends_nothing(self):
         p = Platform(); m = str(uuid.uuid4()); now = time.time()

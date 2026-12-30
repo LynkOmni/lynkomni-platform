@@ -2219,7 +2219,7 @@
   "cc_queues": "Warteschlangen",
   "cc_queues_rule": "Eine Unterhaltung kommt in die erste Warteschlange, zu der sie passt. Niemand frei in ihrer Gruppe: Die Ersatzgruppe übernimmt sie.",
   "cc_refused": "Diese Datei kann nicht gesendet werden.",
-  "cc_reply": "Antwort",
+  "cc_reply": "Antworten",
   "cc_role_agent": "Agentur",
   "cc_role_lead": "Teamleitung",
   "cc_role_observer": "Nur Notizen",

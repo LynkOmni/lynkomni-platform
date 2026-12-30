@@ -2219,7 +2219,7 @@
   "cc_queues": "Wachtrijen",
   "cc_queues_rule": "Een gesprek gaat naar de eerste wachtrij waar het in past. Niemand vrij in de groep: de reservegroep neemt het over.",
   "cc_refused": "Dit bestand kan niet worden verzonden.",
-  "cc_reply": "Antwoord",
+  "cc_reply": "Antwoorden",
   "cc_role_agent": "Agent",
   "cc_role_lead": "Teamleider",
   "cc_role_observer": "Alleen notities",

@@ -2219,7 +2219,7 @@
   "cc_queues": "Colas",
   "cc_queues_rule": "Una conversación va a la primera cola que le corresponde. Nadie libre en su grupo: la toma el grupo de respaldo.",
   "cc_refused": "Este archivo no se puede enviar.",
-  "cc_reply": "Respuesta",
+  "cc_reply": "Responder",
   "cc_role_agent": "Agente",
   "cc_role_lead": "Jefe de equipo",
   "cc_role_observer": "Solo notas",

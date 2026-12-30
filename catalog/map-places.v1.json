@@ -227,7 +227,10 @@
     "route",
     "near_me"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/ccview.ts"
+   ]
   },
   "assist-map": {
    "service": "lynkassist",

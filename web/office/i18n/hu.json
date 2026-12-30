@@ -2219,7 +2219,7 @@
   "cc_queues": "Sorok",
   "cc_queues_rule": "A beszélgetés az első illő sorba kerül. Ha a csoportjában senki sem szabad, a tartalékcsoport veszi át.",
   "cc_refused": "Ez a fájl nem küldhető el.",
-  "cc_reply": "Válasz",
+  "cc_reply": "Válaszolás",
   "cc_role_agent": "Ügynök",
   "cc_role_lead": "Csapatvezető",
   "cc_role_observer": "Csak megjegyzések",

@@ -2219,7 +2219,7 @@
   "cc_queues": "대기열",
   "cc_queues_rule": "대화는 맞는 첫 대기열로 갑니다. 그룹에 여유 있는 사람이 없으면 예비 그룹이 맡습니다.",
   "cc_refused": "이 파일은 보낼 수 없습니다.",
-  "cc_reply": "답글",
+  "cc_reply": "답장하기",
   "cc_role_agent": "여행사",
   "cc_role_lead": "팀장",
   "cc_role_observer": "메모만",

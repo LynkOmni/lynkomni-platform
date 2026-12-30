@@ -2219,7 +2219,7 @@
   "cc_queues": "Köer",
   "cc_queues_rule": "Ett samtal hamnar i den första kö det passar i. Ingen ledig i gruppen: reservgruppen tar det.",
   "cc_refused": "Den här filen kan inte skickas.",
-  "cc_reply": "Svar",
+  "cc_reply": "Svara",
   "cc_role_agent": "Agent",
   "cc_role_lead": "Teamledare",
   "cc_role_observer": "Bara anteckningar",

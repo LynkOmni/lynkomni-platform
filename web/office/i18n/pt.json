@@ -2219,7 +2219,7 @@
   "cc_queues": "Filas",
   "cc_queues_rule": "Uma conversa vai para a primeira fila que lhe corresponde. Ninguém livre no seu grupo: o grupo de reserva fica com ela.",
   "cc_refused": "Este ficheiro não pode ser enviado.",
-  "cc_reply": "Resposta",
+  "cc_reply": "Responder",
   "cc_role_agent": "Agente",
   "cc_role_lead": "Chefe de equipa",
   "cc_role_observer": "Só notas",

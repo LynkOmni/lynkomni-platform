@@ -2219,7 +2219,7 @@
   "cc_queues": "Antrean",
   "cc_queues_rule": "Percakapan masuk ke antrean pertama yang cocok. Tidak ada yang bebas di grupnya: grup cadangan mengambilnya.",
   "cc_refused": "Berkas ini tidak dapat dikirim.",
-  "cc_reply": "Balasan",
+  "cc_reply": "Balas",
   "cc_role_agent": "Agen",
   "cc_role_lead": "Ketua tim",
   "cc_role_observer": "Hanya catatan",

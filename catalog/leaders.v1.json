@@ -1508,14 +1508,14 @@
     },
     {
      "id": "everyday_steps",
-     "leader": "Give a chat to a person, urgency, labels, one step for several chats, lists and their order, a large answer box; corrected and taken-back messages (WhatsApp Business)",
+     "leader": "Give a chat to a person, urgency, labels, one step for several chats, lists and their order, a large answer box; corrected and taken-back messages",
      "lynkomni": "The same on the team inbox; an answer taken back leaves the customer's message waiting again; a message is never corrected once the other side has answered it; the customer corrects and takes back too",
      "built": true,
      "where": "ts/src/chatdesk.ts, core/chat_desk.py, inboxlive.ts giveTo, correct, takeBack; ts/src/ccview.ts; services/contact_centre.py desk; services/chat_world.py change"
     },
     {
      "id": "own_chats",
-     "leader": "The customer's own chats: search, photos and files, small pictures, answer to one message, quick signs, marks, archive, delete, lock, end, rate, a copy, own language, a person, the writing sign, paying, sharing a place (WhatsApp Business, Zendesk)",
+     "leader": "The customer's own chats: search, photos and files, small pictures, answer to one message, quick signs, marks, archive, delete, lock, end, rate, a copy, own language, a person, the writing sign, paying, sharing a place",
      "lynkomni": "The same on the account page, private to the person; where a photo was taken is removed before it is sent; a locked chat is left out of search and opens only after password, passkey or 2FA",
      "built": true,
      "where": "ts/src/ownchatview.ts, ts/src/chatown.ts"
