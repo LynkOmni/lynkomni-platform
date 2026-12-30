@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XZyTxyGuzezmF2wTg7xMEqHbS5OxYQru4SGbbtDmYzY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oc5aJNP2R/pJgFEU6dqShnumCDW0xh6Y9pmWFSl5LfQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMap</title>
 <meta name="description" content="Interactive emulator of LynkMap on a person's own phone, tablet or computer: look anywhere in the world, find a way, be guided with no internet, follow what moves and see the plans.">
@@ -17033,6 +17033,7 @@ class MapView extends MapFrame {
     later = null;
     planned = "";
     hourOf(p, day, hour) { const now = this.h.now(), z = this.land.zones(p, now)[0], off = (t) => mpOffsetMin(z, t) * 60, local = Math.floor((now + off(now)) / 86_400) * 86_400 + day * 86_400 + hour * 3600; return local - off(local - off(now)); }
+    isoDay(p) { const t = this.hourOf(p, 0, 12); return new Intl.DateTimeFormat("en-CA", { timeZone: this.land.zones(p, t)[0], year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t * 1000)); }
     leaves() { const now = this.h.now(); return this.later ? Math.max(now, this.hourOf(this.from.at, this.later.day, this.later.hour)) : now; }
     dateOf(p, t) { return new Intl.DateTimeFormat(this.h.locale(), { timeZone: this.land.zones(p, t)[0], weekday: "long", day: "numeric", month: "long" }).format(new Date(t * 1000)); }
     dayList(p, n) { return Array.from({ length: n + 1 }, (_, i) => [String(i), this.dateOf(p, this.hourOf(p, i, 12))]); }
@@ -17064,7 +17065,7 @@ class MapView extends MapFrame {
             }
         }
         else {
-            const t = this.hourOf(c.at, 0, 12), z = this.land.zones(c.at, t)[0], since = new Intl.DateTimeFormat("en-CA", { timeZone: z, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t * 1000));
+            const since = this.isoDay(c.at);
             if (this.days.market({ at: c.at, name: c.name, every: Number(this.typed["every"] ?? 7), since }).ok)
                 this.said = `${this.T("mp_dy_market", { name: c.name })}. ${this.T("mp_dy_every", { n: this.num(Number(this.typed["every"] ?? 7)) })}.`;
         }
@@ -18021,7 +18022,7 @@ class MapView extends MapFrame {
                 const r = this.days.plan({ road: l.road, from: this.hourOf(this.from.at, 2, 0), to: this.hourOf(this.from.at, 4, 0), by: "me" }, this.h.now());
                 if (r.ok)
                     this.days.confirm(r.id, "sample");
-                this.days.market({ at: this.to.at, name: this.to.name, every: 2, since: new Date(this.h.now() * 1000).toISOString().slice(0, 10) });
+                this.days.market({ at: this.to.at, name: this.to.name, every: 2, since: this.isoDay(this.to.at) });
             }
             this.later = { day: 2, hour: 8 };
             this.route(true);
