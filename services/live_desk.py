@@ -18,6 +18,9 @@ def words(x):
     return [w for v in x for w in words(v)] if isinstance(x, list) else []
 
 
+LEND_S = 7200                                                             # how long a place is kept while a lender decides
+
+
 class LiveDesk:
     PREFIX, KINDS, META, RECORD = "", (), (), ""
 
@@ -77,7 +80,40 @@ class LiveDesk:
         return s._cloud(pub, now, lambda e, i: e.paid(i, amount, reference))
     def refunded(s, pub, amount, reference, now=None): return s._cloud(pub, now, lambda e, i: e.refunded(i, amount, reference))
     def _all_paid(s, m, pub):
-        x = s.p.booking_links.state(m, pub); s.paid(pub, x["amount"], CART + x["link"], s.t or None)
+        x = s.p.booking_links.state(m, pub); s.paid(pub, x["amount"] - x["apart"], CART + x["link"], s.t or None)
+        if x["apart"]: s.p.bookings.money.paid(s.PREFIX, m, pub, CART + x["link"], s.t)
+
+    # ---- the cover, a lender and a gift beside something held (services/booking_money.py). `beside` says what it is: a desk that has it names its record
+    beside = None
+    def money_ops(s): s.p.bookings.money.apps[s.PREFIX] = s._lent; return {"ways": s._ways, "cover": s._cover, "lend": s._lend, "gift_worth": s._gift_worth, "order_gift": s._gift, "gift_return": s._gift_return}
+    def _besides(s, e, m, who, a): r, x = s.beside(e, m, who, a); return r, {"app": s.PREFIX, "m": m, "id": r["told"]["id"], "who": who, "now": s.t, **x}
+    def _ways(s, e, m, who, a): return {"ok": True, **s.p.bookings.money.ways(s._besides(e, m, who, a)[1])}
+    def _cover(s, e, m, who, a):
+        r, x = s._besides(e, m, who, a)
+        return s.p.bookings.money.cover(x, a.get("price")) if s.p.booking_links.drop(m, x["id"], who, s.t) else no("state")
+    def _lend(s, e, m, who, a):
+        r, x = s._besides(e, m, who, a)
+        if not s.p.booking_links.drop(m, x["id"], who, s.t): return no("state")
+        got = s.p.bookings.money.lend(x, a["plan"], a.get("yes"))
+        if got["ok"]: r["until"] = max(r["until"], min(s.t + LEND_S, x["from"])); e._t(s._kind(e, r["id"]), r["id"])
+        return got
+    def _kind(s, e, i): return next(k for k in s.records() if i in e.s[k])
+    def _lent(s, m, pub, amount, reference, now):
+        s.t = int(now); e = s.engine(m); i = s.pub.get(pub)["id"]; e.sweep(); r = s.rec(e, i); x = s.beside(e, m, None, {"order": pub, "rec": r})[1]
+        return bool(x["held"] and x["open"] == amount and s.paid(pub, amount, reference, now)["ok"])
+    def _gift_worth(s, e, m, who, a): b = s.p.bookings; b.t = s.t; return b.orders._gift_worth(b.engine(m), m, who, a)
+    def _gift(s, e, m, who, a):
+        """A gift of this business pays what it can; what is over stays on a new code, given once."""
+        r, x = s._besides(e, m, who, a); b = s.p.bookings; b.t = s.t
+        if not x["held"] or x["open"] < 1 or b.money.asks(s.PREFIX, m, x["id"]) or not s.p.booking_links.drop(m, x["id"], who, s.t): return no("state")
+        P, rest = b.engine(m), b.code(); g = P.plus.take(b._typed(a["code"]), x["open"], x["currency"], rest, x["id"])
+        if not g["ok"]: return g
+        b.more.put(m, P.s["plus"]); e.paid(r["id"], g["amount"], f"gift:{g['id']}"); return {"ok": True, "paid": g["amount"], "left": g["rest"], **({"gift": rest} if g["rest"] else {})}
+    def _gift_return(s, e, m, who, a):
+        """What a gift paid for something that is not taken comes back as a gift, never as money."""
+        r, x = s._besides(e, m, who, a); sum_ = lambda l: sum(y["amount"] for y in l if y["ref"].startswith("gift:")); acct = s.acct(r) if hasattr(s, "acct") else r; n = min(acct["owed_back"], sum_(acct["paid"]) - sum_(acct["back"]))
+        if n < 1: return no("nothing_owed")
+        b = s.p.bookings; b.t = s.t; P, code = b.engine(m), b.code(); i = P.plus._new(code, n, x["currency"], s.t + 365 * 86400, f"gift:back-{x['id']}"); b.more.put(m, P.s["plus"]); e.refunded(r["id"], n, f"gift:back-{i}"); return {"ok": True, "gifts": [{"code": code, "amount": n}]}
 
     def tick(s, now=None):
         """The clock: what nobody paid for in time is free again."""
@@ -95,18 +131,21 @@ class LiveDesk:
         for x in r["paid"][told["paid"]:]:
             told["paid"] += 1; had = sum(p["amount"] for p in r["paid"][:told["paid"]])
             if x["ref"].startswith(CASH): O.taken(m, told["id"], x["amount"], "1000")
+            elif x["ref"].startswith("gift:"): O.taken(m, told["id"], x["amount"], "2200")
             elif not x["ref"].startswith(CART): ev("BookingPaid", part="full" if had >= total and told["paid"] == 1 else "balance", amount=x["amount"], currency=r["quote"]["currency"], provider_reference=x["ref"])
     def returned(s, m, r, told):
         for x in r["back"][told["back"]:]:
             told["back"] += 1; n = x["amount"] - x.get("apart", 0)      # apart: what friends paid for their part of a fare only passes through and never was income
             if x.get("apart"): s.p.booking_office.pass_back(m, x["apart"])
             if n and x["ref"].startswith(CASH): s.p.booking_office.back(m, told["id"], n, "1000")
+            elif n and x["ref"].startswith("gift:"): s.p.booking_office.back(m, told["id"], n, "2200")
             elif n: s.p.cloud.event(m, "BookingRefunded", {"booking_id": told["id"], "amount": n, "currency": r["quote"]["currency"], "provider_reference": x["ref"]}, now=s.t)
     def ask_money(s, m, who, pub, due, until, n=1):
         """LynkCart's own page for what is due now, for one person or in parts; an older one for the same thing stops."""
-        K = s.p.booking_links
+        K, M = s.p.booking_links, s.p.bookings.money; c = M.due(s.PREFIX, m, pub); due += c                       # the insurer's price is asked for with it, and is no money of the business
+        if M.asks(s.PREFIX, m, pub): return no("lender_asked")
         if not K.drop(m, pub, who, s.t): return no("state")
-        try: got = K.make(m, pub, due, until, who, people=[str(j + 1) for j in range(n)] if n > 1 else None, now=s.t)
+        try: got = K.make(m, pub, due, until, who, people=[str(j + 1) for j in range(n)] if n > 1 else None, now=s.t, apart=c)
         except (ValueError, KeyError): return no("cannot_pay")
         return {"ok": True, "order": pub, "pay": got["code"], "amount": due, "until": until}
 

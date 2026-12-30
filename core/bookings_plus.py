@@ -144,6 +144,14 @@ class Plus:
         if over: s._new(rest, over, g["currency"], g["until"], f"gift:{g['id']}")
         return {**r, "rest": over}
 
+    def take(s, code, amount, currency, rest, ref):
+        """A gift pays up to this much of something in another engine of the same business; what is over stays on a new code."""
+        g = s._gift(code)
+        if not g or not g["paid"] or g["used"] or s.b.now() > g["until"] or g["currency"] != currency or not ok(amount, 1): return B.no("no_gift")
+        n = min(amount, g["amount"]); over = g["amount"] - n; g["used"] = ref
+        if over: s._new(rest, over, currency, g["until"], f"gift:{g['id']}")
+        return {"ok": True, "id": g["id"], "amount": n, "rest": over}
+
     def gift_back(s, booking, code):
         """What a gift paid goes back as a gift, never as money to somebody else."""
         b = s.b.get(booking)

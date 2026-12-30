@@ -26,6 +26,7 @@ export const MN_ACTS: readonly string[] = ["mncover", "mnlend", "mnback"];
 
 export class MoneyCloud {
   private offered = new Map<string, MnWays>(); /** Gifts that stay with the person: each code is shown once, here. */ private codes = new Map<string, { code: string; amount: number }[]>();
+  /** They said no to the cover: until then neither answer is chosen. */ private none = new Set<string>();
   constructor(private h: MnHost) {}
   /** What the partners offer for this order; true: there is something to choose before paying. */
   async look(id: string): Promise<boolean> { const r = await this.h.tell(id, "ways", { order: id }); if (!r) { this.offered.delete(id); return false; } const w = { cover: r["cover"] as MnWays["cover"], plans: r["plans"] as MnPlan[] }; this.offered.set(id, w); return !!w.cover || !!w.plans.length; }
@@ -36,7 +37,7 @@ export class MoneyCloud {
   private keep(id: string, l: { code: string; amount: number }[]): void { this.codes.set(id, [...(this.codes.get(id) ?? []), ...l]); }
   /** One of the presses of these boxes; null: it is not one. */
   async act(id: string, k: string, v: string): Promise<boolean | null> {
-    if (k === "mncover") { const w = this.offered.get(id)?.cover; if (v === "yes" && !w) return false; this.h.stale(id); const r = await this.h.go(id, "cover", { order: id, price: v === "yes" ? w!.price : null }); await this.look(id); return !!r; }
+    if (k === "mncover") { if (v === "yes") this.none.delete(id); else this.none.add(id); if (v !== "yes" && this.h.card(id)?.cover?.state !== "chosen") return true; const w = this.offered.get(id)?.cover; if (v === "yes" && !w) return false; this.h.stale(id); const r = await this.h.go(id, "cover", { order: id, price: v === "yes" ? w!.price : null }); await this.look(id); return !!r; }
     if (k === "mnlend") { this.h.stale(id); return !!(await this.h.go(id, "lend", { order: id, plan: v, yes: true })); }
     if (k === "mnback") { const r = await this.h.go(id, "gift_return", { order: id }); if (r) this.keep(id, r["gifts"] as { code: string; amount: number }[]); return !!r; }
     return null;
@@ -47,7 +48,7 @@ export class MoneyCloud {
   /** Before it is paid, above the pay button. `fresh`: nothing was paid yet. */
   held(id: string, total: number, fresh: boolean, u: MnLook): string {
     const c = this.h.card(id), w = this.offered.get(id), L = c?.loan, on = c?.cover?.state === "chosen" ? c.cover : null, x = on ?? w?.cover; if (L?.state === "asked") return this.gifts(id, u) + u.info(u.t("bc_f_parts_wait", { name: L.name }));
-    const cover = fresh && x ? `<section class="bc-card"><h2 class="bc-g">${u.e(u.t("bc_f_v_cancel"))}</h2><p class="bc-sub">${u.e(u.t("bc_st_cover_how", { most: u.money(x.most) }))}</p><p class="bc-sub" data-names="off">${u.e(x.name)}</p>${u.radios("mncover", u.t("bc_f_v_cancel"), on ? "yes" : "no", [["yes", `${u.t("bc_f_v_yes")} (${u.money(x.price)})`], ["no", u.t("bc_f_v_no")]])}</section>` : "";
+    const cover = fresh && x ? `<section class="bc-card"><h2 class="bc-g">${u.e(u.t("bc_f_v_cancel"))}</h2><p class="bc-sub">${u.e(u.t("bc_st_cover_how", { most: u.money(x.most) }))}</p><p class="bc-sub" data-names="off">${u.e(x.name)}</p>${u.radios("mncover", u.t("bc_f_v_cancel"), on ? "yes" : this.none.has(id) ? "no" : null, [["yes", `${u.t("bc_f_v_yes")} (${u.money(x.price)})`], ["no", u.t("bc_f_v_no")]])}</section>` : "";
     return `${this.gifts(id, u)}${L?.state === "no" || L?.state === "late" ? u.info(u.t("bc_bm_loan_no", { name: L.name }), "warning") : ""}${cover}`;
   }
   /** Below the pay button: paying in parts through a lender. */
