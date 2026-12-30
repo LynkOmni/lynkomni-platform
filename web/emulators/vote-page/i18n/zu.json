@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
+ "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
  "texts": {
   "title": "Ikhasi lokuvota",
   "vp_big": "Ivoti yonyaka",
@@ -13,6 +13,8 @@
   "vp_con": "Isitolo semakethe esihle kakhulu",
   "vp_fee": "Kukhushulwe imali yonyaka?",
   "vp_fee_w": "Imali ikhokhela ihholo nezifundo zakusihlwa.",
+  "vp_list1": "Uhlu loMfula",
+  "vp_list2": "Uhlu lweGquma",
   "vp_motion": "Ukuvula ngeSonto",
   "vp_no": "Cha",
   "vp_note": "Manje imibuzo emibili ngonyaka ozayo.",
@@ -26,6 +28,7 @@
   "vp_s1": "Amakilasi amaningi akusihlwa",
   "vp_s2": "Izimali zonyaka eziphansi",
   "vp_s3": "Inkundla yokudlala entsha",
+  "vp_taken": "Abantu ababili bebesohlwini kabili",
   "vp_why": "Yinina enicwaninga amabhuku ezimali.",
   "vp_yes": "Yebo"
  }

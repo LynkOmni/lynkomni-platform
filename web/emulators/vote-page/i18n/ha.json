@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
+ "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
  "texts": {
   "title": "Shafin zaɓe",
   "vp_big": "Zaɓen shekara",
@@ -13,6 +13,8 @@
   "vp_con": "Rumfar kasuwa mafi kyau",
   "vp_fee": "A ƙara kuɗin shekara?",
   "vp_fee_w": "Kuɗin yana biyan ɗakin taro da darussan yamma.",
+  "vp_list1": "Jerin Kogi",
+  "vp_list2": "Jerin Tudu",
   "vp_motion": "Buɗewa ranar Lahadi",
   "vp_no": "Aʼa",
   "vp_note": "Yanzu tambayoyi biyu game da shekara mai zuwa.",
@@ -26,6 +28,7 @@
   "vp_s1": "Ƙarin darussan yamma",
   "vp_s2": "Rage kuɗin shekara",
   "vp_s3": "Sabon filin wasa",
+  "vp_taken": "Mutum biyu sun fito sau biyu a jerin",
   "vp_why": "Ku ne ke binciken littattafan kuɗi.",
   "vp_yes": "I"
  }

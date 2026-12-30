@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
+ "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
  "texts": {
   "title": "Szavazóoldal",
   "vp_big": "Éves szavazás",
@@ -13,6 +13,8 @@
   "vp_con": "A legjobb piaci stand",
   "vp_fee": "Emeljük az éves tagdíjat?",
   "vp_fee_w": "A tagdíj a termet és az esti tanfolyamokat fizeti.",
+  "vp_list1": "Lista a Folyóért",
+  "vp_list2": "Lista a Dombért",
   "vp_motion": "Nyitva vasárnap",
   "vp_no": "Nem",
   "vp_note": "Most két kérdés a jövő évről.",
@@ -26,6 +28,7 @@
   "vp_s1": "Több esti tanfolyam",
   "vp_s2": "Alacsonyabb éves díj",
   "vp_s3": "Új játszótér",
+  "vp_taken": "Két ember kétszer szerepelt a listán",
   "vp_why": "Ön ellenőrzi a könyvelést.",
   "vp_yes": "Igen"
  }

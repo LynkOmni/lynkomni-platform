@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
+ "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
  "texts": {
   "title": "Strona głosowania",
   "vp_big": "Coroczne głosowanie",
@@ -13,6 +13,8 @@
   "vp_con": "Najlepsze stoisko targowe",
   "vp_fee": "Podnieść składkę roczną?",
   "vp_fee_w": "Składka opłaca salę i zajęcia wieczorowe.",
+  "vp_list1": "Lista dla Rzeki",
+  "vp_list2": "Lista dla Wzgórza",
   "vp_motion": "Otwarcie w niedziele",
   "vp_no": "Nie",
   "vp_note": "Teraz dwa pytania o przyszły rok.",
@@ -26,6 +28,7 @@
   "vp_s1": "Więcej zajęć wieczornych",
   "vp_s2": "Niższe składki roczne",
   "vp_s3": "Nowy plac zabaw",
+  "vp_taken": "Dwie osoby były na liście dwa razy",
   "vp_why": "Bada Pani/Pan księgi.",
   "vp_yes": "Tak"
  }

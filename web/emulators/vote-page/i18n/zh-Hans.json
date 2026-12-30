@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
+ "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
  "texts": {
   "title": "投票页面",
   "vp_big": "年度投票",
@@ -13,6 +13,8 @@
   "vp_con": "最佳集市摊位",
   "vp_fee": "要提高年费吗？",
   "vp_fee_w": "年费用于礼堂和夜校课程。",
+  "vp_list1": "河流名单",
+  "vp_list2": "山丘名单",
   "vp_motion": "周日开放",
   "vp_no": "没有",
   "vp_note": "接下来是关于明年的两个问题。",
@@ -26,6 +28,7 @@
   "vp_s1": "增加晚间课程",
   "vp_s2": "降低年费",
   "vp_s3": "新建游乐场",
+  "vp_taken": "有两个人在名单上出现了两次",
   "vp_why": "您负责审计账目。",
   "vp_yes": "有"
  }

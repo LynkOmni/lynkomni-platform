@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
+ "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
  "texts": {
   "title": "Pagina di voto",
   "vp_big": "Votazione annuale",
@@ -13,6 +13,8 @@
   "vp_con": "Miglior bancarella del mercato",
   "vp_fee": "Aumentare la quota annuale?",
   "vp_fee_w": "La quota paga la sala e i corsi serali.",
+  "vp_list1": "Lista per il Fiume",
+  "vp_list2": "Lista per la Collina",
   "vp_motion": "Aprire la domenica",
   "vp_no": "No",
   "vp_note": "Ora due domande sul prossimo anno.",
@@ -26,6 +28,7 @@
   "vp_s1": "Più corsi serali",
   "vp_s2": "Quote annuali più basse",
   "vp_s3": "Un nuovo parco giochi",
+  "vp_taken": "Due persone erano due volte nell’elenco",
   "vp_why": "Lei controlla i conti.",
   "vp_yes": "Sì"
  }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
+ "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
  "texts": {
   "title": "Stempagina",
   "vp_big": "Jaarlijkse stemming",
@@ -13,6 +13,8 @@
   "vp_con": "Beste marktkraam",
   "vp_fee": "De jaarlijkse bijdrage verhogen?",
   "vp_fee_w": "De bijdrage betaalt de zaal en de avondlessen.",
+  "vp_list1": "Lijst voor de Rivier",
+  "vp_list2": "Lijst voor de Heuvel",
   "vp_motion": "Op zondag open",
   "vp_no": "Nee",
   "vp_note": "Nu twee vragen over volgend jaar.",
@@ -26,6 +28,7 @@
   "vp_s1": "Meer avondlessen",
   "vp_s2": "Lagere jaarbijdrage",
   "vp_s3": "Een nieuwe speeltuin",
+  "vp_taken": "Twee mensen stonden dubbel op de lijst",
   "vp_why": "U controleert de boeken.",
   "vp_yes": "Ja"
  }

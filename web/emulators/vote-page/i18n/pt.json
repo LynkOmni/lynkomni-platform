@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
+ "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
  "texts": {
   "title": "Página de votação",
   "vp_big": "Votação anual",
@@ -13,6 +13,8 @@
   "vp_con": "Melhor banca do mercado",
   "vp_fee": "Aumentar a quota anual?",
   "vp_fee_w": "A quota paga o salão e as aulas noturnas.",
+  "vp_list1": "Lista pelo Rio",
+  "vp_list2": "Lista pela Colina",
   "vp_motion": "Abrir ao domingo",
   "vp_no": "Não",
   "vp_note": "Agora, duas perguntas sobre o próximo ano.",
@@ -26,6 +28,7 @@
   "vp_s1": "Mais aulas à noite",
   "vp_s2": "Quotas anuais mais baixas",
   "vp_s3": "Um parque infantil novo",
+  "vp_taken": "Duas pessoas estavam duas vezes na lista",
   "vp_why": "Faz a auditoria das contas.",
   "vp_yes": "Sim"
  }

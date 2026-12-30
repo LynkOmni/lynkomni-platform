@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
+ "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
  "texts": {
   "title": "Halaman undi",
   "vp_big": "Undian tahunan",
@@ -13,6 +13,8 @@
   "vp_con": "Gerai pasar terbaik",
   "vp_fee": "Naikkan yuran tahunan?",
   "vp_fee_w": "Yuran membayar dewan dan kelas malam.",
+  "vp_list1": "Senarai untuk Sungai",
+  "vp_list2": "Senarai untuk Bukit",
   "vp_motion": "Buka pada hari Ahad",
   "vp_no": "Tidak",
   "vp_note": "Sekarang dua soalan tentang tahun depan.",
@@ -26,6 +28,7 @@
   "vp_s1": "Lebih banyak kelas malam",
   "vp_s2": "Yuran tahunan lebih rendah",
   "vp_s3": "Taman permainan baharu",
+  "vp_taken": "Dua orang ada dua kali dalam senarai",
   "vp_why": "Anda mengaudit akaun.",
   "vp_yes": "Ya"
  }

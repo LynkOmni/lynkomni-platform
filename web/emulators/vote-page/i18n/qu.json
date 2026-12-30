@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
+ "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
  "texts": {
   "title": "Votana p'anqa",
   "vp_big": "Watapi akllay",
@@ -13,6 +13,8 @@
   "vp_con": "Aswan allin qhatu",
   "vp_fee": "Watapi qullqi churayta yapasunchu?",
   "vp_fee_w": "Kay qullqiqa hatun wasipaq, tuta yachaykunapaq.",
+  "vp_list1": "Mayupaq lista",
+  "vp_list2": "Urqupaq lista",
   "vp_motion": "Domingopi kichay",
   "vp_no": "Manam",
   "vp_note": "Kunan iskay tapukuy hamuq watamanta.",
@@ -26,6 +28,7 @@
   "vp_s1": "Aswan ch'isi yachaykuna",
   "vp_s2": "Aswan pisi wata qullqi",
   "vp_s3": "Musuq pukllana pampa",
+  "vp_taken": "Iskay runa iskay kutita listapi karqanku",
   "vp_why": "Qam qullqi qillqakunata qawanki.",
   "vp_yes": "Ari"
  }

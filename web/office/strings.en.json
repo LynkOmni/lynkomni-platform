@@ -14691,7 +14691,7 @@
  "vg_rm_empty": "No message is planned yet.",
  "vg_rm_results_rule": "It goes when you show the results.",
  "vg_rm_reminder_rule": "A reminder never goes to somebody who has voted. A vote has up to 5 reminders, with at least 20 hours between two.",
- "vg_rn_words": "Write a subject and between 10 and 1,500 letters of text, or leave both empty.",
+ "vg_rn_words": "Write a subject and between {least} and {most} letters of text, or leave both empty.",
  "vg_rn_address": "Leave out web and email addresses. The voter's own private link is added by itself, so nobody can be sent to a false page.",
  "vg_rn_dates": "Choose a time from now until the vote closes. A reminder goes only after the vote opens.",
  "vg_rn_twice": "This message is already planned.",

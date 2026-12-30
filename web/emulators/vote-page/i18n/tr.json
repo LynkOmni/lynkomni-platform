@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
+ "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
  "texts": {
   "title": "Oylama sayfası",
   "vp_big": "Yıllık oylama",
@@ -13,6 +13,8 @@
   "vp_con": "En iyi pazar tezgâhı",
   "vp_fee": "Yıllık aidat artırılsın mı?",
   "vp_fee_w": "Aidat salonu ve akşam derslerini karşılar.",
+  "vp_list1": "Nehir Listesi",
+  "vp_list2": "Tepe Listesi",
   "vp_motion": "Pazar günleri açık",
   "vp_no": "Hayır",
   "vp_note": "Şimdi gelecek yıl hakkında iki soru.",
@@ -26,6 +28,7 @@
   "vp_s1": "Daha çok akşam dersi",
   "vp_s2": "Daha düşük yıllık aidat",
   "vp_s3": "Yeni bir oyun alanı",
+  "vp_taken": "İki kişi listede iki kez vardı",
   "vp_why": "Defterleri siz denetliyorsunuz.",
   "vp_yes": "Evet"
  }
