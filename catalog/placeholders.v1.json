@@ -166,6 +166,7 @@
    "ts/src/voteforwardview.ts": "The photo and paper of a person who was put forward are checked on their own device and go only with their yes, whose button shows its state (LynkVote)."
   },
   "no_draft": {
+   "data-in=\"vt:vtComment\"": "A comment in a secret vote is locked with the ballot: no copy is ever left on the device, not even as a draft (catalog/vote.v1.json written).",
    "data-in=\"ck:l:address\"": "A buyer's delivery address on a pay page: the page may be open on a shared phone, so no copy is left on the device; the phone fills in its own saved address.",
    "rows=\"2\" maxlength=\"${most}\" dir=\"auto\"": "The words for a gift and the note for the shop belong to one order and are deleted after it (catalog/market.v1.json wishes), so no copy is left on the device; what is typed stays while the order is made.",
    "id=\"kp-file\"": "The card partner's own file of payments, pasted to compare it with the books: it is read on the screen and never kept, not even as a draft.",
