@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ZH+8Rus/a+Ks85iPs3II/0yYsGx4uF3d+2dypDdvPWk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5F3BPGG3KG1L7DCoVPZWip3KMqujDpP3q/vYXvpbXkA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waiting Room Screen on LynkDScreen</title>
 <meta name="description" content="Interactive emulator of a clinic's waiting room screen: which number goes to which room, how many wait and about how long, read aloud in up to two languages.">
@@ -10616,7 +10616,8 @@ function pmRoleChange(actorId, actorRole, targetId, targetRole, newRole, own = [
     return null;
 }
 const pEsc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
-let pickedEmail = "";
+let pickedEmail = "", pickedPhone = "";
+const takeContactPhone = () => { const p = pickedPhone; pickedPhone = ""; return p; };
 const takeContactEmail = () => { const e = pickedEmail; pickedEmail = ""; return e; };
 const hasApi = (kind) => {
     if (typeof navigator === "undefined")
@@ -10666,8 +10667,9 @@ async function askDevice(kind) {
                 await n.bluetooth.requestDevice({ acceptAllDevices: true });
                 return true;
             case "contacts": {
-                const got = await n.contacts.select(["name", "email"], { multiple: false });
+                const got = await n.contacts.select(["name", "email", "tel"], { multiple: false });
                 pickedEmail = got?.[0]?.email?.[0] ?? "";
+                pickedPhone = got?.[0]?.tel?.[0] ?? "";
                 return got.length > 0;
             }
             case "nfc": {

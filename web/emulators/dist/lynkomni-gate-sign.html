@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jMHOkodUUFHwhaa5/RAO6ynJ1bKbbKFmBmtOznQ5W10='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yfI5hkRU/cmD9Wqa3cFzbn3xRZAOOBWT0tuFAWuDpkw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Lane Sign on LynkDScreen</title>
 <meta name="description" content="Interactive emulator of the sign over a lane with LynkGate, on any TV with a browser or display board: Welcome, Go, what to pay, Please wait, Full, or Closed with the lane to use instead, with the spaces left and the prices before anyone drives in. The buttons beside it play what happens at the lane. Never a plate or a name.">
@@ -10604,7 +10604,8 @@ function pmRoleChange(actorId, actorRole, targetId, targetRole, newRole, own = [
     return null;
 }
 const pEsc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
-let pickedEmail = "";
+let pickedEmail = "", pickedPhone = "";
+const takeContactPhone = () => { const p = pickedPhone; pickedPhone = ""; return p; };
 const takeContactEmail = () => { const e = pickedEmail; pickedEmail = ""; return e; };
 const hasApi = (kind) => {
     if (typeof navigator === "undefined")
@@ -10654,8 +10655,9 @@ async function askDevice(kind) {
                 await n.bluetooth.requestDevice({ acceptAllDevices: true });
                 return true;
             case "contacts": {
-                const got = await n.contacts.select(["name", "email"], { multiple: false });
+                const got = await n.contacts.select(["name", "email", "tel"], { multiple: false });
                 pickedEmail = got?.[0]?.email?.[0] ?? "";
+                pickedPhone = got?.[0]?.tel?.[0] ?? "";
                 return got.length > 0;
             }
             case "nfc": {

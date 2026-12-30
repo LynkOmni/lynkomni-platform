@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bZHzIfl7vmoBphzKp5t8H1u8RYIsUmivxStmwFG1w8c='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yiEetQZR7P2jJ4brbbHp5a8/ZAIZQXxJzpPZf1VW/Oc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Camera on LynkMobile</title>
 <meta name="description" content="Interactive emulator of an old phone used as a LynkCCTV camera: sign in with your own PIN, put it where it sees the door, say yes to its camera and start. It tells everybody in front of it that the place is filmed, tells you when something moves, sends still pictures on slow internet, rests when it is too hot, and needs a PIN to stop. This emulator never uses the camera of your device.">
@@ -10659,7 +10659,8 @@ function pmRoleChange(actorId, actorRole, targetId, targetRole, newRole, own = [
     return null;
 }
 const pEsc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
-let pickedEmail = "";
+let pickedEmail = "", pickedPhone = "";
+const takeContactPhone = () => { const p = pickedPhone; pickedPhone = ""; return p; };
 const takeContactEmail = () => { const e = pickedEmail; pickedEmail = ""; return e; };
 const hasApi = (kind) => {
     if (typeof navigator === "undefined")
@@ -10709,8 +10710,9 @@ async function askDevice(kind) {
                 await n.bluetooth.requestDevice({ acceptAllDevices: true });
                 return true;
             case "contacts": {
-                const got = await n.contacts.select(["name", "email"], { multiple: false });
+                const got = await n.contacts.select(["name", "email", "tel"], { multiple: false });
                 pickedEmail = got?.[0]?.email?.[0] ?? "";
+                pickedPhone = got?.[0]?.tel?.[0] ?? "";
                 return got.length > 0;
             }
             case "nfc": {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-21yJJEGWdoo4OeTXdfcce+5jmoQa34ddb5ZvBNfp/NQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Zn48e+Xp89kRzwhfJwFdMyCYk3um4ZqhhLawJ53f6xA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkRewards Stand</title>
 <meta name="description" content="Interactive emulator of the rewards stand on a counter: a member reads its code with their own phone, says yes there and sees points, stamps and rewards; a person with no phone takes a paper card. Nothing is typed on it and nobody is named.">
@@ -13454,9 +13454,9 @@ class LiveRewardStand {
 // ---- ts/src/rewardrun.js
 
 
-const RNQ = RW.run, rnNo = (why) => ({ ok: false, why }), rnYes = (x = {}) => ({ ok: true, ...x });
-const rnCard = (text) => text.toUpperCase().replace(/[^\p{L}\p{N}]/gu, "");
-class LiveRun {
+const RWR_RULES = RW.run, rwrNo = (why) => ({ ok: false, why }), rwrYes = (x = {}) => ({ ok: true, ...x });
+const rwrCard = (text) => text.toUpperCase().replace(/[^\p{L}\p{N}]/gu, "");
+class LiveRewardRun {
     R;
     O;
     two = new Map();
@@ -13469,57 +13469,57 @@ class LiveRun {
     }
     leads = (role) => role === "owner" || role === "manager";
     look(role, staff, member, day) { const m = this.R.members.get(member); if (!this.leads(role))
-        return rnNo("role"); if (!m)
-        return rnNo("to"); (m.looks ??= []).push({ by: staff, day }); m.looks.splice(0, m.looks.length - RNQ.looks_most); return rnYes(); }
+        return rwrNo("role"); if (!m)
+        return rwrNo("to"); (m.looks ??= []).push({ by: staff, day }); m.looks.splice(0, m.looks.length - RWR_RULES.looks_most); return rwrYes(); }
     hand(role, staff, member, level, until, why, day) {
         const m = this.R.members.get(member);
         if (!this.leads(role))
-            return rnNo("role");
+            return rwrNo("role");
         if (!m)
-            return rnNo("to");
+            return rwrNo("to");
         if (m.person === staff)
-            return rnNo("own");
+            return rwrNo("own");
         if (level === null) {
             delete m.hand;
-            return rnYes();
+            return rwrYes();
         }
         if (!Number.isInteger(level) || level < 0 || level >= (this.R.programme.levels ?? []).length)
-            return rnNo("levels");
-        if (!rwDayOk(until) || until < day || until > rwAddDays(day, RNQ.hand_days))
-            return rnNo("until");
-        if (!why || why.length > RNQ.reason_most)
-            return rnNo("say_why");
+            return rwrNo("levels");
+        if (!rwDayOk(until) || until < day || until > rwAddDays(day, RWR_RULES.hand_days))
+            return rwrNo("until");
+        if (!why || why.length > RWR_RULES.reason_most)
+            return rwrNo("say_why");
         m.hand = { level, until, why, by: staff };
-        return rnYes();
+        return rwrYes();
     }
     leaveOut(role, member, kind, day) { const m = this.R.members.get(member); if (!this.leads(role))
-        return rnNo("role"); if (!m)
-        return rnNo("to"); if (kind === null) {
+        return rwrNo("role"); if (!m)
+        return rwrNo("to"); if (kind === null) {
         delete m.out;
-        return rnYes();
-    } if (!RNQ.out.includes(kind))
-        return rnNo("say_why"); m.out = { kind, day }; return rnYes(); }
+        return rwrYes();
+    } if (!RWR_RULES.out.includes(kind))
+        return rwrNo("say_why"); m.out = { kind, day }; return rwrYes(); }
     askTwo(role, keep, gone) { if (!this.leads(role))
-        return rnNo("role"); if (keep === gone || !this.R.members.has(keep) || !this.R.members.has(gone))
-        return rnNo("to"); this.two.set(gone, { keep, yes: new Set() }); return rnYes(); }
+        return rwrNo("role"); if (keep === gone || !this.R.members.has(keep) || !this.R.members.has(gone))
+        return rwrNo("to"); this.two.set(gone, { keep, yes: new Set() }); return rwrYes(); }
     askedTwo(member) { for (const [gone, q] of this.two)
         if (gone === member || q.keep === member)
             return { keep: q.keep, gone }; return null; }
     sayTwo(member, yes, day) {
         const q = this.askedTwo(member);
         if (!q)
-            return rnNo("state");
+            return rwrNo("state");
         if (yes !== true) {
             this.two.delete(q.gone);
-            return rnYes();
+            return rwrYes();
         }
         const y = this.two.get(q.gone).yes;
         y.add(member);
         if (y.size < 2)
-            return rnYes();
+            return rwrYes();
         this.two.delete(q.gone);
         this.merge(q.keep, q.gone, day);
-        return rnYes({ id: q.keep });
+        return rwrYes({ id: q.keep });
     }
     merge(keep, gone, day) {
         const R = this.R, a = R.members.get(keep), b = R.members.get(gone);
@@ -13531,7 +13531,7 @@ class LiveRun {
         a.debt = j.debt;
         a.log = [...(a.log ?? []), ...(b.log ?? [])].map((x, i) => [x, i]).sort(([x, i], [y, k]) => (x.day < y.day ? -1 : x.day > y.day ? 1 : i - k)).map(([x]) => x).slice(-RW.log.most);
         a.reached = [...(a.reached ?? []), ...(b.reached ?? [])];
-        a.looks = [...(a.looks ?? []), ...(b.looks ?? [])].slice(-RNQ.looks_most);
+        a.looks = [...(a.looks ?? []), ...(b.looks ?? [])].slice(-RWR_RULES.looks_most);
         if (b.since < a.since)
             a.since = b.since;
         a.birthday ??= b.birthday;
@@ -13568,52 +13568,52 @@ class LiveRun {
     }
     bringOld(role, rows) {
         if (!this.leads(role))
-            return rnNo("role");
+            return rwrNo("role");
         const add = new Map();
         for (const [i, r] of rows.entries()) {
-            const c = rnCard(r.card);
+            const c = rwrCard(r.card);
             if (!c || add.has(c) || this.old.has(c))
-                return { ...rnNo("old"), row: i };
-            if (!rwWhole(r.points) || !r.points || r.points > RNQ.old_points_most)
-                return { ...rnNo("number"), row: i };
+                return { ...rwrNo("old"), row: i };
+            if (!rwWhole(r.points) || !r.points || r.points > RWR_RULES.old_points_most)
+                return { ...rwrNo("number"), row: i };
             add.set(c, r.points);
         }
         if (!add.size)
-            return rnNo("empty");
-        if (add.size + this.old.size > RNQ.old_most)
-            return rnNo("most");
+            return rwrNo("empty");
+        if (add.size + this.old.size > RWR_RULES.old_most)
+            return rwrNo("most");
         for (const [c, n] of add)
             this.old.set(c, n);
-        return rnYes({ n: add.size });
+        return rwrYes({ n: add.size });
     }
-    takeOld(staff, member, card, day) { const m = this.R.members.get(member), c = rnCard(card), n = this.old.get(c); if (!m)
-        return rnNo("to"); if (m.person === staff)
-        return rnNo("own"); if (n === undefined)
-        return rnNo("old"); this.old.delete(c); return rnYes({ n: this.R.lot(m, 0, n, day, "old") }); }
+    takeOld(staff, member, card, day) { const m = this.R.members.get(member), c = rwrCard(card), n = this.old.get(c); if (!m)
+        return rwrNo("to"); if (m.person === staff)
+        return rwrNo("own"); if (n === undefined)
+        return rwrNo("old"); this.old.delete(c); return rwrYes({ n: this.R.lot(m, 0, n, day, "old") }); }
     oldWaiting() { return { cards: this.old.size, points: [...this.old.values()].reduce((a, b) => a + b, 0) }; }
     askShop(role, shop) { if (!this.leads(role))
-        return rnNo("role"); if (!shop || this.shops.has(shop))
-        return rnNo("shop"); if (this.shops.size + 1 >= RW.shared.most_shops)
-        return rnNo("most"); this.shops.set(shop, "asked"); return rnYes(); }
+        return rwrNo("role"); if (!shop || this.shops.has(shop))
+        return rwrNo("shop"); if (this.shops.size + 1 >= RW.shared.most_shops)
+        return rwrNo("most"); this.shops.set(shop, "asked"); return rwrYes(); }
     answerShop(role, shop, yes) { if (!this.leads(role))
-        return rnNo("role"); if (this.shops.get(shop) !== "asks")
-        return rnNo("state"); if (yes)
+        return rwrNo("role"); if (this.shops.get(shop) !== "asks")
+        return rwrNo("state"); if (yes)
         this.shops.set(shop, "on");
     else
-        this.shops.delete(shop); return rnYes(); }
+        this.shops.delete(shop); return rwrYes(); }
     stopShop(role, shop) { if (!this.leads(role))
-        return rnNo("role"); return this.shops.delete(shop) ? rnYes() : rnNo("state"); }
+        return rwrNo("role"); return this.shops.delete(shop) ? rwrYes() : rwrNo("state"); }
     setMessages(role, off) { if (!this.leads(role))
-        return rnNo("role"); if (off.some((k) => !RNQ.messages.includes(k)))
-        return rnNo("state"); this.quiet = new Set(off); return rnYes(); }
+        return rwrNo("role"); if (off.some((k) => !RWR_RULES.messages.includes(k)))
+        return rwrNo("state"); this.quiet = new Set(off); return rwrYes(); }
     sales() { return [...this.O.sales.values()].filter((v) => this.R.members.has(v.member)); }
     months(day) {
         const out = [], xs = [...this.R.members.values()], rows = this.sales(), y = Number(day.slice(0, 4)) * 12 + Number(day.slice(5, 7)) - 1;
-        for (let i = 0; i < RNQ.months; i++) {
+        for (let i = 0; i < RWR_RULES.months; i++) {
             const k = `${String(Math.floor((y - i) / 12)).padStart(4, "0")}-${String(((y - i) % 12) + 1).padStart(2, "0")}`, here = rows.filter((v) => v.day.startsWith(k)), came = new Set(here.map((v) => v.member)), log = xs.flatMap((x) => (x.log ?? []).filter((l) => l.day.startsWith(k))), joined = xs.filter((x) => x.since.startsWith(k)).length;
             if (!here.length && !log.length && !joined)
                 continue;
-            if (came.size < RNQ.smallest_group) {
+            if (came.size < RWR_RULES.smallest_group) {
                 out.push({ month: k, few: true });
                 continue;
             }
@@ -13636,13 +13636,13 @@ class LiveRun {
                 q.total += v.total - v.back;
                 out.set(v.place, q);
             }
-        return [...out].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([place, q]) => (q.members.size < RNQ.smallest_group ? { place, few: true } : { place, few: false, members: q.members.size, sales: q.sales, total: q.total }));
+        return [...out].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([place, q]) => (q.members.size < RWR_RULES.smallest_group ? { place, few: true } : { place, few: false, members: q.members.size, sales: q.sales, total: q.total }));
     }
     beside(first, last, allSales, allTotal) {
         const v = this.sales().filter((q) => q.day >= first && q.day <= last && q.total > q.back), n = v.length, t = v.reduce((a, q) => a + q.total - q.back, 0);
         if (!rwWhole(allSales) || !rwWhole(allTotal) || allSales < n || allTotal < t)
             return "number";
-        return n < RNQ.smallest_group || allSales - n < RNQ.smallest_group ? null : { members: Math.floor(t / n), others: Math.floor((allTotal - t) / (allSales - n)) };
+        return n < RWR_RULES.smallest_group || allSales - n < RWR_RULES.smallest_group ? null : { members: Math.floor(t / n), others: Math.floor((allTotal - t) / (allSales - n)) };
     }
 }
 
@@ -13730,6 +13730,547 @@ function wireCodes(root, look) {
     });
 }
 
+// ---- ts/src/tokens.js
+const tokens = {
+    fonts: { "heading": "'Montserrat', 'Noto Kufi Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif", "body": "'Inter', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', sans-serif", "mono": "ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace", "feature_tabular": "\"tnum\" 1, \"lnum\" 1, \"cv05\" 1", "scale_px": [12, 14, 16, 20, 24, 32, 40, 56], "first_load_budget_kb": 100, "scripts_registry": "design/fonts/scripts.v1.json", "device_classes": { "watch": { "type_factor": 0.875, "min_text_px": 14, "space_factor": 0.75 }, "phone": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 }, "tablet": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 }, "computer": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 }, "tv": { "type_factor": 1.5, "min_text_px": 24, "space_factor": 1.5 }, "eink": { "type_factor": 1.125, "min_text_px": 16, "space_factor": 1 }, "voice": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 } } },
+    "light": {
+        "vcard-hub-bg": "#0C2470",
+        "vcard-core-bg": "#320B73",
+        "vcard-omni-bg": "#0B0906",
+        "vcard-edge-bg": "#0A4E54",
+        "on-vcard-edge": "#FFFFFF",
+        "on-vcard-hub": "#FFFFFF",
+        "on-vcard-core": "#FFFFFF",
+        "on-vcard-omni": "#F3DFA2",
+        "on-brand": "#FFFFFF",
+        "on-accent-booking": "#18181B",
+        "on-accent-essential": "#18181B",
+        "on-accent-exchange": "#18181B",
+        "device-shell": "#27272A",
+        "device-shell-edge": "#3F3F46",
+        "device-glass": "#09090B",
+        "device-key": "#52525B",
+        "on-device-key": "#FFFFFF",
+        "device-key-cancel": "#B91C1C",
+        "on-device-key-cancel": "#FFFFFF",
+        "device-key-clear": "#F59E0B",
+        "on-device-key-clear": "#18181B",
+        "device-key-enter": "#047857",
+        "on-device-key-enter": "#FFFFFF",
+        "device-paper": "#FFFFFF",
+        "on-device-paper": "#18181B",
+        "vcard-edge-deep": "#04252A",
+        "vcard-edge-light": "#138A86",
+        "vcard-edge-accent": "#7FF5E0",
+        "vcard-hub-deep": "#050E2B",
+        "vcard-hub-light": "#2950E8",
+        "vcard-hub-accent": "#D6E3FF",
+        "vcard-core-deep": "#10031F",
+        "vcard-core-light": "#6E2BF2",
+        "vcard-core-accent": "#E07BFF",
+        "vcard-omni-deep": "#000000",
+        "vcard-omni-light": "#1A140A",
+        "vcard-omni-accent": "#E8C766",
+        "vcard-gold-light": "#FBEFC4",
+        "vcard-gold-dark": "#B8892F",
+        "vcard-silver-light": "#F4F6FA",
+        "vcard-silver-dark": "#8F9AAA",
+        "vcard-stripe": "#050505",
+        "vcard-panel": "#F4F2EC",
+        "bg-base": "#FAFAFA",
+        "bg-surface": "#FFFFFF",
+        "bg-subtle": "#F4F4F5",
+        "border-subtle": "#E4E4E7",
+        "border-strong": "#A1A1AA",
+        "border-input": "#71717A",
+        "text-primary": "#18181B",
+        "text-secondary": "#71717A",
+        "text-muted": "#A1A1AA",
+        "brand-primary": "#7C4DFF",
+        "brand-hover": "#651FFF",
+        "brand-subtle": "#F3E8FF",
+        "brand-glow": "rgba(124, 77, 255, 0.15)",
+        "brand-ink": "#6D3FE8",
+        "logo-ink": "#18181B",
+        "focus-ring": "#651FFF",
+        "accent-vcard": "#9E75FF",
+        "accent-booking": "#0EA5E9",
+        "accent-essential": "#10B981",
+        "accent-exchange": "#F59E0B",
+        "accent-hub": "#18181B",
+        "accent-vcard-ink": "#6D3FE8",
+        "accent-booking-ink": "#0369A1",
+        "accent-essential-ink": "#047857",
+        "accent-exchange-ink": "#B45309",
+        "status-success-bg": "#ECFDF5",
+        "status-success-border": "#A7F3D0",
+        "status-success-text": "#047857",
+        "status-warning-bg": "#FFFBEB",
+        "status-warning-border": "#FDE68A",
+        "status-warning-text": "#B45309",
+        "status-danger-bg": "#FEF2F2",
+        "status-danger-border": "#FECACA",
+        "status-danger-text": "#B91C1C",
+        "status-info-bg": "#F3E8FF",
+        "status-info-border": "#D8B4FE",
+        "status-info-text": "#6B21A8",
+        "status-neutral-bg": "#F4F4F5",
+        "status-neutral-border": "#D4D4D8",
+        "status-neutral-text": "#3F3F46",
+        "ad-label-bg": "#F4F4F5",
+        "ad-label-text": "#3F3F46",
+        "on-brand-hover": "#FFFFFF",
+        "chat-own-bg": "#E6DDFF",
+        "chat-own-text": "#18181B",
+        "chat-other-bg": "#FFFFFF",
+        "chat-other-border": "#E4E4E7",
+        "chat-line": "#5B33D6",
+        "chat-line-rule": "#B9A6FF",
+        "chat-ring": "#7C4DFF"
+    },
+    "dark": {
+        "vcard-hub-bg": "#0C2470",
+        "vcard-core-bg": "#320B73",
+        "vcard-omni-bg": "#0B0906",
+        "vcard-edge-bg": "#0A4E54",
+        "on-vcard-edge": "#FFFFFF",
+        "on-vcard-hub": "#FFFFFF",
+        "on-vcard-core": "#FFFFFF",
+        "on-vcard-omni": "#F3DFA2",
+        "on-brand": "#FFFFFF",
+        "on-accent-booking": "#18181B",
+        "on-accent-essential": "#18181B",
+        "on-accent-exchange": "#18181B",
+        "device-shell": "#27272A",
+        "device-shell-edge": "#3F3F46",
+        "device-glass": "#09090B",
+        "device-key": "#52525B",
+        "on-device-key": "#FFFFFF",
+        "device-key-cancel": "#B91C1C",
+        "on-device-key-cancel": "#FFFFFF",
+        "device-key-clear": "#F59E0B",
+        "on-device-key-clear": "#18181B",
+        "device-key-enter": "#047857",
+        "on-device-key-enter": "#FFFFFF",
+        "device-paper": "#FFFFFF",
+        "on-device-paper": "#18181B",
+        "vcard-edge-deep": "#04252A",
+        "vcard-edge-light": "#138A86",
+        "vcard-edge-accent": "#7FF5E0",
+        "vcard-hub-deep": "#050E2B",
+        "vcard-hub-light": "#2950E8",
+        "vcard-hub-accent": "#D6E3FF",
+        "vcard-core-deep": "#10031F",
+        "vcard-core-light": "#6E2BF2",
+        "vcard-core-accent": "#E07BFF",
+        "vcard-omni-deep": "#000000",
+        "vcard-omni-light": "#1A140A",
+        "vcard-omni-accent": "#E8C766",
+        "vcard-gold-light": "#FBEFC4",
+        "vcard-gold-dark": "#B8892F",
+        "vcard-silver-light": "#F4F6FA",
+        "vcard-silver-dark": "#8F9AAA",
+        "vcard-stripe": "#050505",
+        "vcard-panel": "#F4F2EC",
+        "bg-base": "#09090B",
+        "bg-surface": "#18181B",
+        "bg-subtle": "#27272A",
+        "border-subtle": "#3F3F46",
+        "border-strong": "#52525B",
+        "border-input": "#71717A",
+        "text-primary": "#FAFAFA",
+        "text-secondary": "#A1A1AA",
+        "text-muted": "#71717A",
+        "brand-primary": "#7C4DFF",
+        "brand-hover": "#9E75FF",
+        "brand-subtle": "#1F1047",
+        "brand-glow": "rgba(124, 77, 255, 0.35)",
+        "brand-ink": "#9E75FF",
+        "logo-ink": "#FFFFFF",
+        "focus-ring": "#9E75FF",
+        "accent-vcard": "#B388FF",
+        "accent-booking": "#38BDF8",
+        "accent-essential": "#34D399",
+        "accent-exchange": "#FBBF24",
+        "accent-hub": "#FAFAFA",
+        "accent-vcard-ink": "#B388FF",
+        "accent-booking-ink": "#38BDF8",
+        "accent-essential-ink": "#34D399",
+        "accent-exchange-ink": "#FBBF24",
+        "status-success-bg": "#064E3B",
+        "status-success-border": "#059669",
+        "status-success-text": "#34D399",
+        "status-warning-bg": "#451A03",
+        "status-warning-border": "#D97706",
+        "status-warning-text": "#FBBF24",
+        "status-danger-bg": "#450A0A",
+        "status-danger-border": "#DC2626",
+        "status-danger-text": "#FCA5A5",
+        "status-info-bg": "#2E1065",
+        "status-info-border": "#7C4DFF",
+        "status-info-text": "#D8B4FE",
+        "status-neutral-bg": "#27272A",
+        "status-neutral-border": "#52525B",
+        "status-neutral-text": "#D4D4D8",
+        "ad-label-bg": "#27272A",
+        "ad-label-text": "#D4D4D8",
+        "on-brand-hover": "#18181B",
+        "chat-own-bg": "#352A6B",
+        "chat-own-text": "#FFFFFF",
+        "chat-other-bg": "#27272A",
+        "chat-other-border": "#3F3F46",
+        "chat-line": "#C4B5FD",
+        "chat-line-rule": "#6A5CA8",
+        "chat-ring": "#C4B5FD"
+    },
+    "contrast-light": {
+        "vcard-hub-bg": "#0C2470",
+        "vcard-core-bg": "#320B73",
+        "vcard-omni-bg": "#0B0906",
+        "vcard-edge-bg": "#0A4E54",
+        "on-vcard-edge": "#FFFFFF",
+        "on-vcard-hub": "#FFFFFF",
+        "on-vcard-core": "#FFFFFF",
+        "on-vcard-omni": "#F3DFA2",
+        "on-brand": "#FFFFFF",
+        "on-accent-booking": "#18181B",
+        "on-accent-essential": "#18181B",
+        "on-accent-exchange": "#18181B",
+        "device-shell": "#27272A",
+        "device-shell-edge": "#3F3F46",
+        "device-glass": "#09090B",
+        "device-key": "#52525B",
+        "on-device-key": "#FFFFFF",
+        "device-key-cancel": "#B91C1C",
+        "on-device-key-cancel": "#FFFFFF",
+        "device-key-clear": "#F59E0B",
+        "on-device-key-clear": "#18181B",
+        "device-key-enter": "#047857",
+        "on-device-key-enter": "#FFFFFF",
+        "device-paper": "#FFFFFF",
+        "on-device-paper": "#18181B",
+        "vcard-edge-deep": "#04252A",
+        "vcard-edge-light": "#138A86",
+        "vcard-edge-accent": "#7FF5E0",
+        "vcard-hub-deep": "#050E2B",
+        "vcard-hub-light": "#2950E8",
+        "vcard-hub-accent": "#D6E3FF",
+        "vcard-core-deep": "#10031F",
+        "vcard-core-light": "#6E2BF2",
+        "vcard-core-accent": "#E07BFF",
+        "vcard-omni-deep": "#000000",
+        "vcard-omni-light": "#1A140A",
+        "vcard-omni-accent": "#E8C766",
+        "vcard-gold-light": "#FBEFC4",
+        "vcard-gold-dark": "#B8892F",
+        "vcard-silver-light": "#F4F6FA",
+        "vcard-silver-dark": "#8F9AAA",
+        "vcard-stripe": "#050505",
+        "vcard-panel": "#F4F2EC",
+        "bg-base": "#FFFFFF",
+        "bg-surface": "#FFFFFF",
+        "bg-subtle": "#F4F4F5",
+        "border-subtle": "#E4E4E7",
+        "border-strong": "#3F3F46",
+        "border-input": "#3F3F46",
+        "text-primary": "#000000",
+        "text-secondary": "#3F3F46",
+        "text-muted": "#A1A1AA",
+        "brand-primary": "#4C1D95",
+        "brand-hover": "#3B0F7A",
+        "brand-subtle": "#F3E8FF",
+        "brand-glow": "rgba(124, 77, 255, 0.15)",
+        "brand-ink": "#4C1D95",
+        "logo-ink": "#000000",
+        "focus-ring": "#4C1D95",
+        "accent-vcard": "#9E75FF",
+        "accent-booking": "#0EA5E9",
+        "accent-essential": "#10B981",
+        "accent-exchange": "#F59E0B",
+        "accent-hub": "#18181B",
+        "accent-vcard-ink": "#6D3FE8",
+        "accent-booking-ink": "#0369A1",
+        "accent-essential-ink": "#047857",
+        "accent-exchange-ink": "#B45309",
+        "status-success-bg": "#ECFDF5",
+        "status-success-border": "#A7F3D0",
+        "status-success-text": "#047857",
+        "status-warning-bg": "#FFFBEB",
+        "status-warning-border": "#FDE68A",
+        "status-warning-text": "#B45309",
+        "status-danger-bg": "#FEF2F2",
+        "status-danger-border": "#FECACA",
+        "status-danger-text": "#B91C1C",
+        "status-info-bg": "#F3E8FF",
+        "status-info-border": "#D8B4FE",
+        "status-info-text": "#6B21A8",
+        "status-neutral-bg": "#F4F4F5",
+        "status-neutral-border": "#D4D4D8",
+        "status-neutral-text": "#3F3F46",
+        "ad-label-bg": "#F4F4F5",
+        "ad-label-text": "#3F3F46",
+        "on-brand-hover": "#FFFFFF",
+        "chat-own-bg": "#E6DDFF",
+        "chat-own-text": "#000000",
+        "chat-other-bg": "#FFFFFF",
+        "chat-other-border": "#000000",
+        "chat-line": "#4C1D95",
+        "chat-line-rule": "#4C1D95",
+        "chat-ring": "#4C1D95"
+    },
+    "contrast-dark": {
+        "vcard-hub-bg": "#0C2470",
+        "vcard-core-bg": "#320B73",
+        "vcard-omni-bg": "#0B0906",
+        "vcard-edge-bg": "#0A4E54",
+        "on-vcard-edge": "#FFFFFF",
+        "on-vcard-hub": "#FFFFFF",
+        "on-vcard-core": "#FFFFFF",
+        "on-vcard-omni": "#F3DFA2",
+        "on-brand": "#000000",
+        "on-accent-booking": "#18181B",
+        "on-accent-essential": "#18181B",
+        "on-accent-exchange": "#18181B",
+        "device-shell": "#27272A",
+        "device-shell-edge": "#3F3F46",
+        "device-glass": "#09090B",
+        "device-key": "#52525B",
+        "on-device-key": "#FFFFFF",
+        "device-key-cancel": "#B91C1C",
+        "on-device-key-cancel": "#FFFFFF",
+        "device-key-clear": "#F59E0B",
+        "on-device-key-clear": "#18181B",
+        "device-key-enter": "#047857",
+        "on-device-key-enter": "#FFFFFF",
+        "device-paper": "#FFFFFF",
+        "on-device-paper": "#18181B",
+        "vcard-edge-deep": "#04252A",
+        "vcard-edge-light": "#138A86",
+        "vcard-edge-accent": "#7FF5E0",
+        "vcard-hub-deep": "#050E2B",
+        "vcard-hub-light": "#2950E8",
+        "vcard-hub-accent": "#D6E3FF",
+        "vcard-core-deep": "#10031F",
+        "vcard-core-light": "#6E2BF2",
+        "vcard-core-accent": "#E07BFF",
+        "vcard-omni-deep": "#000000",
+        "vcard-omni-light": "#1A140A",
+        "vcard-omni-accent": "#E8C766",
+        "vcard-gold-light": "#FBEFC4",
+        "vcard-gold-dark": "#B8892F",
+        "vcard-silver-light": "#F4F6FA",
+        "vcard-silver-dark": "#8F9AAA",
+        "vcard-stripe": "#050505",
+        "vcard-panel": "#F4F2EC",
+        "bg-base": "#000000",
+        "bg-surface": "#000000",
+        "bg-subtle": "#27272A",
+        "border-subtle": "#3F3F46",
+        "border-strong": "#A1A1AA",
+        "border-input": "#A1A1AA",
+        "text-primary": "#FFFFFF",
+        "text-secondary": "#D4D4D8",
+        "text-muted": "#71717A",
+        "brand-primary": "#C4B5FD",
+        "brand-hover": "#DDD6FE",
+        "brand-subtle": "#1F1047",
+        "brand-glow": "rgba(124, 77, 255, 0.35)",
+        "brand-ink": "#C4B5FD",
+        "logo-ink": "#FFFFFF",
+        "focus-ring": "#C4B5FD",
+        "accent-vcard": "#B388FF",
+        "accent-booking": "#38BDF8",
+        "accent-essential": "#34D399",
+        "accent-exchange": "#FBBF24",
+        "accent-hub": "#FAFAFA",
+        "accent-vcard-ink": "#B388FF",
+        "accent-booking-ink": "#38BDF8",
+        "accent-essential-ink": "#34D399",
+        "accent-exchange-ink": "#FBBF24",
+        "status-success-bg": "#064E3B",
+        "status-success-border": "#059669",
+        "status-success-text": "#34D399",
+        "status-warning-bg": "#451A03",
+        "status-warning-border": "#D97706",
+        "status-warning-text": "#FBBF24",
+        "status-danger-bg": "#450A0A",
+        "status-danger-border": "#DC2626",
+        "status-danger-text": "#FCA5A5",
+        "status-info-bg": "#2E1065",
+        "status-info-border": "#7C4DFF",
+        "status-info-text": "#D8B4FE",
+        "status-neutral-bg": "#27272A",
+        "status-neutral-border": "#52525B",
+        "status-neutral-text": "#D4D4D8",
+        "ad-label-bg": "#27272A",
+        "ad-label-text": "#D4D4D8",
+        "on-brand-hover": "#000000",
+        "chat-own-bg": "#352A6B",
+        "chat-own-text": "#FFFFFF",
+        "chat-other-bg": "#000000",
+        "chat-other-border": "#FFFFFF",
+        "chat-line": "#C4B5FD",
+        "chat-line-rule": "#C4B5FD",
+        "chat-ring": "#C4B5FD"
+    },
+    states: { "queued": { "label": "Queued", "icon": "clock", "tone": "neutral", "meaning": "Saved on this device, not sent yet." }, "sent": { "label": "Sent", "icon": "arrow-up", "tone": "info", "meaning": "Left this device, awaiting the cloud. Relayed items stay here until the cloud accepts." }, "accepted": { "label": "Accepted", "icon": "check", "tone": "info", "meaning": "The cloud stored it. A provider has not confirmed any money." }, "confirmed": { "label": "Confirmed", "icon": "double-check", "tone": "success", "meaning": "The provider or issuer confirmed it." }, "failed": { "label": "Failed", "icon": "cross", "tone": "danger", "meaning": "It did not go through. Nothing was charged unless a refund is shown." } },
+    modes: { "touch_target_px": 44, "min_text_scale_percent": 200, "lite": "System fonts only, no animation, no decorative images, smaller first load.", "sunlight": "Uses the high-contrast token set on demand, for bright outdoor screens." },
+    sounds: { "volume_gain": { "low": 0.03, "medium": 0.06, "high": 0.12 }, "tones": { "key": [[1100, 25]], "confirm": [[784, 60], [0, 30], [1047, 90]], "cancel": [[523, 80]], "error": [[330, 120], [0, 40], [262, 160]], "scan": [[1568, 50]], "paid": [[659, 70], [0, 30], [880, 70], [0, 30], [1319, 120]], "printer": [[440, 40], [0, 20], [440, 40]], "pin_same": [[1209, 40]], "clear": [[659, 45]], "nav": [[880, 18]], "tab": [[988, 22]], "toggle_on": [[880, 25], [0, 15], [1175, 30]], "toggle_off": [[1175, 25], [0, 15], [880, 30]], "chat_sent": [[1320, 18]], "chat_received": [[660, 30], [0, 10], [990, 40]], "chat_assist": [[587, 30], [0, 10], [784, 45]], "chat_joined": [[523, 70], [0, 30], [784, 90]], "chat_record_start": [[440, 40], [0, 10], [660, 60]], "chat_record_stop": [[660, 40], [0, 10], [440, 60]], "chat_record_cancel": [[262, 90]], "chat_failed": [[294, 80], [0, 50], [247, 110]], "chat_your_turn": [[698, 90], [0, 40], [1047, 140]], "chat_counter": [[1047, 120], [0, 60], [784, 160]], "group_danger": [[988, 140], [0, 60], [1319, 140], [0, 60], [988, 140], [0, 60], [1319, 220]], "group_security": [[784, 90], [0, 50], [784, 90], [0, 50], [1175, 160]], "group_call": [[659, 160], [0, 40], [880, 160], [0, 120], [659, 160], [0, 40], [880, 160]], "group_messages": [[880, 60], [0, 30], [1175, 90]], "group_orders": [[698, 70], [0, 30], [880, 70], [0, 30], [1047, 140]], "group_money": [[1047, 60], [0, 30], [1319, 60], [0, 30], [1568, 160]], "group_work": [[523, 110], [0, 60], [523, 110]], "group_reminders": [[988, 180], [0, 80], [784, 240]], "group_other": [[587, 120]] }, "vibrate": { "key": [10], "confirm": [20, 40, 20], "cancel": [30], "error": [60, 40, 60], "scan": [15], "paid": [30, 40, 30, 40, 60], "printer": [10, 30, 10], "pin_same": [10], "digit": [12], "clear": [14], "nav": [8], "tab": [8], "toggle_on": [15], "toggle_off": [15], "chat_sent": [8], "chat_received": [12], "chat_notify": [40], "chat_joined": [18, 80, 18], "chat_assist": [10], "chat_record_start": [35], "chat_record_stop": [22], "chat_record_cancel": [12, 40, 12], "chat_failed": [60, 50, 60], "chat_your_turn": [50, 60, 50, 60, 80], "group_danger": [200, 80, 200, 80, 200], "group_security": [60, 40, 60, 40, 160], "group_call": [180, 60, 180, 160, 180], "group_messages": [40, 40, 60], "group_orders": [50, 40, 50, 40, 90], "group_money": [30, 30, 30, 30, 120], "group_work": [90, 70, 90], "group_reminders": [150, 80, 220], "group_other": [80] }, "keypad": { "1": [697, 1209], "2": [697, 1336], "3": [697, 1477], "4": [770, 1209], "5": [770, 1336], "6": [770, 1477], "7": [852, 1209], "8": [852, 1336], "9": [852, 1477], "0": [941, 1336], "*": [941, 1209], "#": [941, 1477] }, "keypad_ms": 70 },
+};
+
+// ---- ts/src/branding.generated.js
+const BRANDING = { "avatar_visibility": { "choices": ["everyone", "businesses", "nobody"], "default": "businesses", "note": "Anyone who may not see the picture sees the person placeholder. businesses means the businesses the person deals with." }, "defaults": { "avatar": "placeholder_person", "cover": "placeholder_lynkomni", "logo": "placeholder_lynkomni", "product": "category_picture", "theme": "neutral" }, "initials": { "colours": { "bg": "brand-subtle", "text": "brand-ink" }, "max_letters": 2, "note": "The first letter of the first word and of the last word, each with its marks; a script without spaces between words (Chinese, Japanese, Thai) takes its first letter only. Letters keep their own case." }, "never_themed": ["app_chrome", "staff_screens", "payment", "refund", "void", "cash_count", "fiscal", "pin", "sign_in", "security"], "palette": { "ink_on": ["bg-base", "bg-surface", "bg-subtle"], "modes": { "dark": { "on_dark": "#FFFFFF", "page": "bg-base", "text": "text-primary", "toward": "#FFFFFF" }, "light": { "on_dark": "#FFFFFF", "page": "bg-base", "text": "text-primary", "toward": "#000000" } }, "near_lynkomni_distance_sq": 2400, "note": "One colour becomes fill (buttons and bars), on_fill (text on the fill), ink (text and links in the colour on the page, on a card and on a tinted box: ink_on), subtle (a tinted surface) and on_subtle (text on it), for light and for dark. Text always reaches 4.5:1 and the fill 3:1 against the page (WCAG 2.2 AA); a colour that does not is moved step by step toward black in light mode and toward white in dark mode, and adjusted says so. Whole numbers only: the colour mix and the contrast use the shared table, so every language gives the same answer. near_lynkomni only flags a colour close to LynkOmni's own violet; a hold for review needs the name or logo too (staff review, section 12).", "roles": ["fill", "on_fill", "ink", "subtle", "on_subtle"], "step_pct": 2, "subtle_mix_pct": { "dark": 80, "light": 88 }, "text_min_x10": 45, "ui_min_x10": 30 }, "pictures": { "accept": ["png", "jpeg", "webp"], "keep_as": "webp", "kinds": { "ad_photo": { "best": [1920, 1920], "count": 60, "default": "none", "max": [6000, 6000], "max_bytes": 8388608, "max_ratio": 4, "min": [600, 600], "needs_description": true, "note": "Owner, 2026-12-25: photos in adverts (LynkAds Studio). One photo of any shape is kept whole; core/ad_media.py cuts it for each place by the shapes of catalog/ad-sales.v1.json media. It is no part of a business's look and writes no brand event.", "ratio": [1, 1], "shape": "any", "sizes": [480, 1080, 1920], "who": "advertiser", "whole": true }, "avatar": { "best": [1024, 1024], "count": 1, "default": "placeholder_person", "max": [6000, 6000], "max_bytes": 8388608, "min": [256, 256], "ratio": [1, 1], "shape": "circle", "shape_tolerance_pct": 2, "sizes": [64, 128, 256, 512], "who": "person" }, "cover": { "best": [2400, 800], "count": 1, "crops": { "computer": [3, 1], "phone": [16, 9] }, "default": "placeholder_lynkomni", "max": [6000, 2000], "max_bytes": 8388608, "min": [1200, 400], "note": "The name, logo and buttons never sit over the outer edges; both crops are previewed before saving.", "ratio": [3, 1], "safe_area_pct": { "block": 18, "inline": 12 }, "shape": "wide", "shape_tolerance_pct": 2, "sizes": [960, 1920, 2880], "who": "business" }, "gate_photo": { "best": [1600, 1200], "count": 1, "default": "none", "max": [6000, 6000], "max_bytes": 8388608, "max_ratio": 3, "min": [480, 480], "note": "MAP (LynkMap): a photo of the gate or door of a place somebody saved, so a driver finds it. for_id is the place. Writing is refused like on every picture; a house number the person wants to keep goes through Ask for a check. Only the owner of the place and the people they send its link to see it; location and camera data are removed like every picture's. It writes no event.", "ratio": [4, 3], "shape": "any", "sizes": [480, 1080], "who": "place", "whole": true }, "logo": { "also_checked_by": "services/merchant_logo.validate", "best": [512, 512], "count": 1, "default": "placeholder_lynkomni", "max": [2048, 2048], "max_bytes": 262144, "max_ratio": 4, "min": [64, 64], "ratio": [1, 1], "shape": "rounded_square", "sizes": [64, 128, 256, 512], "who": "business" }, "product_photo": { "best": [2048, 2048], "count": 10, "default": "category_picture", "first_is_cover": true, "max": [6000, 6000], "max_bytes": 8388608, "min": [600, 600], "needs_description": true, "per_variant": true, "ratio": [1, 1], "shape": "square", "shape_tolerance_pct": 2, "sizes": [256, 768, 1536], "who": "business" }, "review_photo": { "best": [2048, 2048], "count": 4, "default": "none", "max": [6000, 6000], "max_bytes": 8388608, "min": [600, 600], "note": "Lane M3, LynkMarket (section 7): pictures a buyer adds to their own review. for_id is the review. It is no part of a business's look and writes no brand event: services/market.py signals it. The review never says who wrote it, and location and camera data are removed like every picture's.", "ratio": [1, 1], "shape": "square", "shape_tolerance_pct": 2, "sizes": [256, 768, 1536], "who": "buyer" } }, "never_for_faces": "Pictures are never used to recognise a face or confirm who someone is.", "reasons": { "animated": "another", "blank": "another", "blurry": "another", "code": "another", "damaged": "another", "duplicate": "another", "empty": "another", "frame": "trim", "gif": "another", "logo_rules": "another", "not_a_picture": "another", "not_allowed": "another", "program": "another", "svg_or_markup": "another", "text": "another", "too_big": "smaller", "too_bright": "another", "too_dark": "another", "too_heavy": "smaller", "too_many": "another", "too_small": "another", "watermark": "another", "wrong_shape": "crop" }, "refuse": ["svg", "gif", "animated", "program", "archive", "markup"], "remove": ["location", "camera", "comments", "colour_profile_names"], "report": true, "rules_note": "Owner, 2026-12-01: every picture upload shows its best size, smallest and largest size, file size limit, shape and file types before a file is chosen, and that pictures carry no writing, watermark, frame or code. A picture that breaks any rule is refused and every reason is said at once with its fix. The device checks first so nothing is sent for nothing; the cloud checks again and only its answer counts.", "scan": { "ask_for_check": ["text", "watermark", "code", "frame", "blurry"], "ask_note": "When the person believes the scan is wrong, Ask for a check keeps the picture hidden for a person at LynkOmni to decide (staff review, section 12); it never shows before that.", "barcode": { "min_width": 48, "rows": 12, "stripes": 24, "widths": 3 }, "blank_var": 16, "blur_active": 2, "blur_energy": 30, "blur_min_active_per_mille": 10, "blurry_note": "Owner, 2026-12-01: blurry pictures are not allowed, for every kind, logos included.", "bright_mean": 245, "bright_var": 400, "char": { "fill_pct": [12, 90], "max_h_pct": 30, "max_w_x10": 20, "min_area": 10, "min_h": 5 }, "checks": { "ad_photo": ["blank", "too_dark", "too_bright", "blurry", "frame", "text", "watermark", "code"], "avatar": ["blank", "too_dark", "too_bright", "blurry", "frame", "text", "watermark", "code"], "cover": ["blank", "too_dark", "too_bright", "blurry", "frame", "text", "watermark", "code"], "gate_photo": ["blank", "too_dark", "too_bright", "blurry", "text", "watermark", "code"], "logo": ["blank", "blurry", "text", "watermark", "code"], "product_photo": ["blank", "too_dark", "too_bright", "blurry", "text", "watermark", "code", "duplicate"], "review_photo": ["blank", "too_dark", "too_bright", "blurry", "text", "watermark", "code", "duplicate"] }, "contrast": 28, "corner_height_pct": 6, "corner_min_chars": 5, "corner_pct": 22, "dark_mean": 20, "duplicate_bits": 5, "faint": [8, 28], "frame_pct": 6, "frame_tolerance": 6, "keeps": "A refused picture keeps nothing; only a count by reason, for staff to tune the scanner.", "line": { "centre_x10": 5, "faint_min_chars": 6, "faint_min_width_pct": 12, "gap_x10": 12, "height_x10": 18, "min_chars": 4, "widths": 3 }, "logo_lettering_lines": 2, "logo_note": "A logo's own lettering (up to two lines, like the business name) is part of the mark and allowed; small writing in a corner, faint writing over it and codes are still refused.", "not_pictures": "Documents, photos of paper forms, receipts and chat files are documents, not display pictures: they go through LynkFiles and hardware intake and may carry writing.", "qr": { "clear": 14, "corner_x100": 15, "finders": 3, "min_total": 14, "size_x10": 13, "square_x100": 30 }, "size": 480, "who_runs": "LynkOmni's own scanner (core/picture_scan.py, ts/src/picturescan.ts) on every picture of every kind, in every country; no partner. The device runs it first, the cloud again before anything is kept.", "window_div": 20, "window_min": 4 }, "scan_before_show": true }, "placeholders": { "agreed": "Owner, 2026-12-01: profiles and cover photos show a placeholder picture or LynkOmni across the whole ecosystem until the person or business adds its own, and are easy to change.", "business": "The LynkOmni emblem in one colour on a muted tint (brand place placeholder-picture), always with the business's own name written beside it, so it never reads as an official LynkOmni page.", "change": "Wherever the owner sees their own placeholder or picture, a Change button on it opens the picture step at once (Brand look for a business, the profile picture for a person).", "cover": "The designed pattern in the business's colour (or the neutral tint) with the LynkOmni emblem as a faint watermark (brand place placeholder-cover).", "fallback": "Initials from the display name only where a picture cannot be drawn (plain text, a message, a button phone).", "person": "The person placeholder (brand icon ui-user) on the token tint: everywhere a person has no picture or the viewer may not see it." }, "screens": { "brand_settings": { "app_path": "/business/settings/brand", "section": "5", "shows": ["logo", "cover", "colours", "preview_light", "preview_dark", "reset"] } }, "themed_places": ["storefront", "product_page", "service_page", "booking_page", "queue_page", "survey_page", "tracking_page", "kiosk", "customer_display", "queue_screen", "customer_email", "receipt_logo", "invoice_logo", "lynkmarket_card", "customer_portal", "pay_link_page", "member_card"] };
+const BRAND_LIGHT = [0, 3035, 6071, 9106, 12141, 15176, 18212, 21247, 24282, 27317, 30353, 33465, 36765, 40247, 43914, 47770, 51815, 56054, 60488, 65121, 69954, 74990, 80232, 85681, 91341, 97212, 103298, 109601, 116122, 122865, 129830, 137021, 144438, 152085, 159963, 168074, 176420, 185002, 193824, 202886, 212190, 221739, 231534, 241576, 251869, 262412, 273209, 284260, 295568, 307134, 318960, 331048, 343398, 356013, 368895, 382044, 395462, 409152, 423114, 437350, 451862, 466651, 481718, 497066, 512695, 528606, 544803, 561285, 578054, 595112, 612461, 630100, 648033, 666259, 684782, 703601, 722719, 742136, 761854, 781874, 802198, 822827, 843762, 865005, 886556, 908417, 930590, 953075, 975873, 998987, 1022417, 1046165, 1070231, 1094617, 1119324, 1144354, 1169707, 1195384, 1221388, 1247718, 1274377, 1301365, 1328683, 1356333, 1384316, 1412633, 1441285, 1470273, 1499598, 1529262, 1559265, 1589608, 1620294, 1651322, 1682694, 1714411, 1746474, 1778884, 1811642, 1844750, 1878208, 1912017, 1946178, 1980693, 2015563, 2050787, 2086369, 2122308, 2158605, 2195262, 2232280, 2269659, 2307400, 2345506, 2383976, 2422811, 2462013, 2501583, 2541521, 2581829, 2622507, 2663556, 2704978, 2746773, 2788943, 2831487, 2874408, 2917706, 2961383, 3005438, 3049873, 3094689, 3139887, 3185468, 3231432, 3277781, 3324515, 3371636, 3419144, 3467041, 3515326, 3564001, 3613068, 3662526, 3712377, 3762621, 3813260, 3864294, 3915725, 3967552, 4019778, 4072402, 4125426, 4178851, 4232677, 4286905, 4341536, 4396572, 4452012, 4507858, 4564110, 4620770, 4677838, 4735315, 4793202, 4851499, 4910208, 4969330, 5028865, 5088813, 5149177, 5209956, 5271151, 5332764, 5394795, 5457245, 5520114, 5583404, 5647115, 5711248, 5775804, 5840784, 5906188, 5972018, 6038273, 6104956, 6172066, 6239604, 6307571, 6375969, 6444797, 6514056, 6583748, 6653873, 6724432, 6795425, 6866853, 6938718, 7011019, 7083758, 7156935, 7230551, 7304607, 7379104, 7454042, 7529422, 7605245, 7681511, 7758222, 7835378, 7912979, 7991027, 8069523, 8148466, 8227858, 8307699, 8387990, 8468732, 8549926, 8631572, 8713671, 8796224, 8879231, 8962694, 9046612, 9130987, 9215819, 9301109, 9386857, 9473065, 9559734, 9646862, 9734453, 9822506, 9911021, 10000000];
+
+// ---- ts/src/branding.js
+
+
+const SCALE = 10_000_000, LUM = 10_000, OFF = (SCALE * LUM) / 20;
+const PAL = BRANDING.palette;
+const KINDS = BRANDING.pictures.kinds;
+const tokenOf = (name, mode) => (tokens[mode][name] ?? "").toUpperCase();
+function parseColour(hex) {
+    const m = /^#?([0-9a-fA-F]{6})$/.exec((hex ?? "").trim());
+    if (!m)
+        return null;
+    const s = m[1] ?? "";
+    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+}
+const hexOf = (c) => "#" + c.map((x) => x.toString(16).toUpperCase().padStart(2, "0")).join("");
+const lightOf = (x) => BRAND_LIGHT[x] ?? 0;
+const luminance = (c) => 2126 * lightOf(c[0]) + 7152 * lightOf(c[1]) + 722 * lightOf(c[2]);
+function contrastX100(a, b) {
+    const la = luminance(a), lb = luminance(b);
+    const hi = Math.max(la, lb), lo = Math.min(la, lb);
+    return Math.floor(((hi + OFF) * 100) / (lo + OFF));
+}
+function passes(a, b, minX10) {
+    const la = luminance(a), lb = luminance(b);
+    return (Math.max(la, lb) + OFF) * 10 >= minX10 * (Math.min(la, lb) + OFF);
+}
+const mix = (a, b, pctB) => [Math.floor((a[0] * (100 - pctB) + b[0] * pctB + 50) / 100), Math.floor((a[1] * (100 - pctB) + b[1] * pctB + 50) / 100), Math.floor((a[2] * (100 - pctB) + b[2] * pctB + 50) / 100)];
+function toward(colour, target, ok) {
+    for (let pct = 0; pct <= 100; pct += PAL.step_pct) {
+        const c = mix(colour, target, pct);
+        if (ok(c))
+            return [c, pct > 0];
+    }
+    return [target, true];
+}
+function modePalette(rgb, mode) {
+    const m = PAL.modes[mode];
+    const page = parseColour(tokenOf(m.page, mode)), text = parseColour(tokenOf(m.text, mode)), target = parseColour(m.toward);
+    const white = [255, 255, 255], black = [0, 0, 0], t = PAL.text_min_x10, u = PAL.ui_min_x10;
+    const [fill, movedFill] = toward(rgb, target, (c) => passes(c, page, u) && (passes(white, c, t) || passes(black, c, t)));
+    const onFill = passes(white, fill, t) && contrastX100(white, fill) >= contrastX100(black, fill) ? white : passes(black, fill, t) ? black : white;
+    const [ink, movedInk] = toward(rgb, target, (c) => PAL.ink_on.every((b) => passes(c, parseColour(tokenOf(b, mode)), t)));
+    const [subtle] = toward(mix(rgb, page, PAL.subtle_mix_pct[mode]), page, (c) => passes(text, c, t));
+    return [{ fill: hexOf(fill), on_fill: hexOf(onFill), ink: hexOf(ink), subtle: hexOf(subtle), on_subtle: hexOf(text) }, movedFill || movedInk];
+}
+function nearLynkomni(c) {
+    const v = parseColour(tokenOf("brand-primary", "light"));
+    return (c[0] - v[0]) ** 2 + (c[1] - v[1]) ** 2 + (c[2] - v[2]) ** 2 <= PAL.near_lynkomni_distance_sq;
+}
+function palette(hex) {
+    const rgb = parseColour(hex);
+    if (!rgb)
+        return null;
+    const [light, a] = modePalette(rgb, "light");
+    const [dark, b] = modePalette(rgb, "dark");
+    return { colour: hexOf(rgb), light, dark, adjusted: a || b, near_lynkomni: nearLynkomni(rgb) };
+}
+function paletteVars(p, mode) {
+    if (!p)
+        return "";
+    const m = p[mode];
+    return `--brand-fill:${m.fill};--brand-on-fill:${m.on_fill};--brand-ink:${m.ink};--brand-subtle:${m.subtle};--brand-on-subtle:${m.on_subtle};`;
+}
+const NO_SPACE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
+function firstLetter(word) {
+    let out = "";
+    for (const ch of word) {
+        if (!out) {
+            if (/[\p{L}\p{N}]/u.test(ch))
+                out = ch;
+            continue;
+        }
+        if (/\p{M}/u.test(ch))
+            out += ch;
+        else
+            break;
+    }
+    return out;
+}
+function initials(name) {
+    const words = (name ?? "").trim().split(/\s+/u).filter((w) => /[\p{L}\p{N}]/u.test(w));
+    if (!words.length)
+        return "";
+    const first = firstLetter(words[0] ?? "");
+    if (!first)
+        return "";
+    if (NO_SPACE.test(first) || words.length === 1 || BRANDING.initials.max_letters < 2)
+        return first;
+    return first + firstLetter(words[words.length - 1] ?? "");
+}
+function pictureProblems(kind, width, height, sizeBytes) {
+    const k = KINDS[kind];
+    if (!k)
+        return [{ reason: "unknown_kind" }];
+    const out = [];
+    if (sizeBytes > k.max_bytes)
+        out.push({ reason: "too_heavy", have: sizeBytes, limit: k.max_bytes });
+    if (width < (k.min[0] ?? 0) || height < (k.min[1] ?? 0))
+        out.push({ reason: "too_small", have: [width, height], need: [...k.min] });
+    if (width > (k.max[0] ?? 0) || height > (k.max[1] ?? 0))
+        out.push({ reason: "too_big", have: [width, height], limit: [...k.max] });
+    const rw = k.ratio[0] ?? 1, rh = k.ratio[1] ?? 1;
+    const longer = Math.max(width * rh, height * rw), shorter = Math.min(width * rh, height * rw);
+    if ((k.max_ratio !== undefined && longer > shorter * k.max_ratio) || (k.shape_tolerance_pct !== undefined && (longer - shorter) * 100 > shorter * k.shape_tolerance_pct))
+        out.push({ reason: "wrong_shape", have: [width, height], need: [...k.ratio] });
+    return out;
+}
+function pictureProblem(kind, width, height, sizeBytes) {
+    return pictureProblems(kind, width, height, sizeBytes)[0]?.reason ?? null;
+}
+const idiv = (a, b) => Math.floor(a / b);
+function cropBox(kind, width, height, zoomPct = 100, xPct = 50, yPct = 50, ratio = null) {
+    const r = ratio ?? KINDS[kind]?.ratio ?? [1, 1];
+    const rw = r[0] ?? 1, rh = r[1] ?? 1;
+    let bw, bh;
+    if (width * rh >= height * rw) {
+        bh = height;
+        bw = idiv(height * rw, rh);
+    }
+    else {
+        bw = width;
+        bh = idiv(width * rh, rw);
+    }
+    const zoom = Math.min(400, Math.max(100, zoomPct));
+    bw = Math.max(1, idiv(bw * 100, zoom));
+    bh = Math.max(1, idiv(bh * 100, zoom));
+    const x = Math.min(100, Math.max(0, xPct)), y = Math.min(100, Math.max(0, yPct));
+    return [idiv((width - bw) * x, 100), idiv((height - bh) * y, 100), bw, bh];
+}
+function safeArea(width, height) {
+    const s = KINDS["cover"]?.safe_area_pct ?? { inline: 0, block: 0 };
+    const dx = idiv(width * s.inline, 100), dy = idiv(height * s.block, 100);
+    return [dx, dy, width - 2 * dx, height - 2 * dy];
+}
+function themed(place) {
+    if (BRANDING.never_themed.includes(place))
+        return false;
+    return BRANDING.themed_places.includes(place);
+}
+function visible(visibility, viewer) {
+    if (viewer === "self")
+        return true;
+    if (visibility === "everyone")
+        return true;
+    if (visibility === "businesses")
+        return viewer === "business";
+    return false;
+}
+
 // ---- ts/src/myrewards.js
 
 
@@ -13761,7 +14302,7 @@ const MR_OUT = { staff: "rw_pp_out_staff", reseller: "rw_pp_out_reseller", other
 function rwSample(day, unit) {
     const cafe = { points: { every: unit, give: 1, months: 12 }, levels: [{ name: "rw_s_silver", from: 100, bonus_bp: 1000 }, { name: "rw_s_gold", from: 500, bonus_bp: 2500, gift: "rw_s_cake", perk: "rw_f_perk_eg" }], stamps: [{ id: "coffee", need: 8, least: 3 * unit, reward: "rw_s_coffee" }],
         rewards: [{ id: "coffee", name: "rw_s_coffee", cost: 50 }, { id: "breakfast", name: "rw_s_breakfast", cost: 200 }, { id: "cake", name: "rw_s_cake", cost: 400 }, { id: "five", name: "rw_s_five_off", cost: 250, kind: "amount", off: 5 * unit, basket: 20 * unit }], none: ["rw_s_giftcards"], cashback_bp: 100, birthday_reward: "rw_s_cake", club: { month: 5 * unit, year: 50 * unit } };
-    const A = new LiveRewards(), B = new LiveRewards(), X = new LiveOffers(A, "rw_s_main"), U = new LiveRun(A, X), d = (n) => rwAddDays(day, -n);
+    const A = new LiveRewards(), B = new LiveRewards(), X = new LiveOffers(A, "rw_s_main"), U = new LiveRewardRun(A, X), d = (n) => rwAddDays(day, -n);
     A.setProgramme("owner", cafe);
     B.setProgramme("owner", { points: { every: unit, give: 2, months: 6 }, rewards: [{ id: "check", name: "rw_s_pressure", cost: 100 }] });
     for (const [i, n] of ["Amina", "Ben", "Chloé", "Daniel", "Esther", "Farid"].entries()) {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-fNi8GR58Bz7WYSqTRKAp5KJaBhLGO8v6Oowuwg4Q5Go='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bsbh+vuqLDFx40rHn6pYwOos14qcyGnG7N9sOirp/Fw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Operator Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of the desk where a car park, an estate or a toll road sells to the public with LynkGate: sign in with your own PIN, sell a pass, a season permit or valet parking for cash or a card, give money back, settle a charge a driver says is wrong, and share a month's income between the landlord and the operator.">
@@ -10846,7 +10846,8 @@ function pmRoleChange(actorId, actorRole, targetId, targetRole, newRole, own = [
     return null;
 }
 const pEsc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
-let pickedEmail = "";
+let pickedEmail = "", pickedPhone = "";
+const takeContactPhone = () => { const p = pickedPhone; pickedPhone = ""; return p; };
 const takeContactEmail = () => { const e = pickedEmail; pickedEmail = ""; return e; };
 const hasApi = (kind) => {
     if (typeof navigator === "undefined")
@@ -10896,8 +10897,9 @@ async function askDevice(kind) {
                 await n.bluetooth.requestDevice({ acceptAllDevices: true });
                 return true;
             case "contacts": {
-                const got = await n.contacts.select(["name", "email"], { multiple: false });
+                const got = await n.contacts.select(["name", "email", "tel"], { multiple: false });
                 pickedEmail = got?.[0]?.email?.[0] ?? "";
+                pickedPhone = got?.[0]?.tel?.[0] ?? "";
                 return got.length > 0;
             }
             case "nfc": {

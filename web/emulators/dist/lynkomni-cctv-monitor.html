@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-BYNPoTe7VGrQPYKG9Uq48AX3VGMGGpQQb4N0NHY8so4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jsW5C0hluMt42gsRkWrBSglNGIJA1AGE30SzbbIWeTg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Monitoring Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of the LynkCCTV monitoring desk of a security company: sign in with your own PIN, see the alarms of every client that opened cameras to you, take one, look at the video first, call the client's people in their order, send your guard where the client agreed, and close it with what it was. A client can read every look.">
@@ -10967,7 +10967,8 @@ function pmRoleChange(actorId, actorRole, targetId, targetRole, newRole, own = [
     return null;
 }
 const pEsc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
-let pickedEmail = "";
+let pickedEmail = "", pickedPhone = "";
+const takeContactPhone = () => { const p = pickedPhone; pickedPhone = ""; return p; };
 const takeContactEmail = () => { const e = pickedEmail; pickedEmail = ""; return e; };
 const hasApi = (kind) => {
     if (typeof navigator === "undefined")
@@ -11017,8 +11018,9 @@ async function askDevice(kind) {
                 await n.bluetooth.requestDevice({ acceptAllDevices: true });
                 return true;
             case "contacts": {
-                const got = await n.contacts.select(["name", "email"], { multiple: false });
+                const got = await n.contacts.select(["name", "email", "tel"], { multiple: false });
                 pickedEmail = got?.[0]?.email?.[0] ?? "";
+                pickedPhone = got?.[0]?.tel?.[0] ?? "";
                 return got.length > 0;
             }
             case "nfc": {

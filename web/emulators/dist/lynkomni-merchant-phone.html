@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-iyBFVXCj55bdldA8N/1uR13C+yNExZ5M1r9aPodv8H0=' 'sha256-3uxRKyXbbssfoecdzy7m8xHpnd1Jrd+3DN3Kk680/fo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-iyBFVXCj55bdldA8N/1uR13C+yNExZ5M1r9aPodv8H0=' 'sha256-jK76XJWAQaBShLnGq1BI3Gxp+qHO1xSt/hwTBjvBo98='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -83984,7 +83984,7 @@ class CourseMaker {
         const a = acAbout(c), say = this.c.say, j = (l) => l.map((x) => say(x)).join("\n"), topics = CMK_RULES.shop.topics.map((x) => [x, this.t(`cs_t_${x}`)]);
         const shown = this.reading ? uploadHtml(this.reading, 50, "queued", this.c.t) : this.pic?.problems.length ? pictureProblemsHtml(this.c.t, this.pic.problems, "of:ac:cm:pic", "cmPic") : a.picture ? `<div class="cm-pic">${pictureHtml(a.picture, say(c.title), "1 / 1")}</div>` : "";
         const X = this.c.X(), teach = [...X.people.values()].filter((p) => !p.left && CMK_RULES.roles[p.role].marks);
-        return `${this.part("cm_about", `<div class="acl-form">${this.field("title", "ac_f_title", say(c.title), "ac_eg_title")}${this.field("months", "ac_f_months", c.months === null ? "" : String(c.months), "12", ' inputmode="numeric"')}${this.yes("openall", "ac_f_open", c.open)}${this.select("topic", "cm_topic", [["", "—"], ...topics], a.topic)}${this.select("level", "cs_level", [["", "—"], ...CMK_RULES.shop.levels.map((x) => [x, this.t(`cs_l_${x}`)])], a.level, "steps")}</div>
+        return `${this.part("cm_about", `<div class="acl-form"><div>${this.field("title", "ac_f_title", say(c.title), "ac_eg_title")}</div>${this.field("months", "ac_f_months", c.months === null ? "" : String(c.months), "12", ' inputmode="numeric"')}${this.yes("openall", "ac_f_open", c.open)}${this.select("topic", "cm_topic", [["", "—"], ...topics], a.topic)}${this.select("level", "cs_level", [["", "—"], ...CMK_RULES.shop.levels.map((x) => [x, this.t(`cs_l_${x}`)])], a.level, "steps")}</div>
       ${this.area("text", "cm_short", say(a.text), "ac_eg_about", 3)}${this.area("learn", "cs_learn", j(a.learn), "ac_eg_lesson", 3)}${this.area("needs", "cs_needs", j(a.needs), "ac_eg_title", 2)}${this.area("for", "cs_who", j(a.who), "ac_eg_job", 2)}<p class="note">${cmkEsc(this.t("cm_lines_rule"))}</p>
       ${this.area("teacher", "cm_teacher", say(a.teacher), "cm_teacher_eg", 2)}${this.area("welcome", "cm_welcome", say(a.welcome), "cm_welcome_eg", 2)}${this.area("bye", "cm_bye", say(a.bye), "cm_bye_eg", 2)}<div class="acl-acts">${this.btn("about", "bd_save", "primary")}</div>`)}
       ${this.part("cm_picture", `${pictureRulesHtml(this.c.t, "product_photo")}${shown}<div class="acl-acts"><label class="secondary bd-upload" for="cmPic">${this.c.icon("ui-plus")}<span>${cmkEsc(this.t("cm_picture_add"))}</span></label><input class="bd-file" id="cmPic" type="file" data-cmpic accept="image/png,image/jpeg,image/webp">${a.picture ? this.btn("nopic", "bd_remove") : ""}</div>`)}
@@ -84940,6 +84940,10 @@ class AcView {
 const REWARDS_RULES = { "points": { "most_per_step": 1000, "expire_months": [6, 12, 18, 24, 36], "expire_months_min": 6, "tell_days": 14, "undo": "a refunded sale takes its points back; what was already spent is taken from the next points, never from money" }, "earn": { "goods_most": 50, "piece_most": 1000, "visit_most": 1000, "word_most": 20, "terms_most": 1000, "rule": "Beside the amount, a visit gives points once a day, some goods give points for each piece, and the amount of goods the shop named gives none; a sale under the shop's smallest sale gives none at all. With stay, every purchase makes all points good for the full time again. The members read all of it, so nobody is surprised at the till." }, "hello": { "most_points": 100000, "rule": "The present for joining is points or a reward, and comes with the first purchase, so nobody joins only to take it." }, "pause": { "most_days": 365, "rule": "Before its first day and in a pause a programme gives nothing. In a pause nothing runs out: every day of it is added to points, vouchers and levels. Rewards can still be taken." }, "levels": { "most": 5, "perk_most": 200, "gift_days": 365, "gift_rule": "A level's present is given when it is reached, at most once in 365 days for the same level.", "window_days": 365, "most_bonus_bp": 20000, "rule": "The level follows the points earned in the last 365 days, bonus points left out. A level that was reached stays for 365 days." }, "stamps": { "most_cards": 10, "need": [3, 20], "most_a_day": 3, "reward_days": 90 }, "rewards": { "most": 50, "voucher_days": 90, "days": [30, 365], "kinds": ["thing", "amount", "percent"], "text_most": 300, "pass_most_a_month": 5, "code_letters": 12, "pass_rule": "A voucher is given to somebody else with a new code, once: the old one stops working at that moment. Whoever holds the code uses it at the till or puts it into their own account. The code is shown once and kept only scrambled.", "rule": "A reward costs points, gives one voucher and is used once. A voucher may take an amount or a percent off the bill, at most what the shop said beforehand and never more than the bill; it keeps the terms it had when it was taken." }, "cashback": { "most_bp": 2000, "rule": "Given as store credit of the same shop, rounded down to a whole minor unit" }, "birthday": { "change_after_days": 365, "voucher_days": 30, "rule": "Day and month only, never the year, only when the member chose it, once a year, and not in the first 7 days after it was set", "wait_days": 7 }, "give": { "most_a_day": 3, "rule": "Points given to another member keep the day they run out; nobody gives to themselves" }, "family": { "most": 6, "rule": "Each person says yes for themselves and may leave at any time with the points they still hold" }, "club": { "periods": ["month", "year"], "rule": "A paid club counts only from the provider's confirmation until its paid day; no payment, no benefits, and what was paid for is never cut short" }, "shared": { "most_shops": 50, "rule": "Shops share a programme only when each of them says yes" }, "watch": { "sales_a_day": 10, "rule": "Many sales for one member in a day, or a sale served by the member themselves, is a please check for the owner, never an accusation; nothing is taken away by itself" }, "offers": { "kinds": ["times", "extra", "voucher"], "most": 100, "times": [2, 10], "most_extra": 100000, "most_hold_bp": 2000, "rule": "A bonus offer has its days, hours, least amount, items, places and levels, and its own pot of points. A sale takes the one best offer for the member, never several on top of each other. When the pot is empty the offer ends by itself, and points already given stay." }, "challenges": { "kinds": ["sales", "spend", "items", "places", "weeks"], "most": 50, "most_need": 1000, "most_steps": 5, "steps_rule": "A challenge may have steps on the way, each with its own points or reward; the last one is the goal. A monthly one starts again on the first day of each month and counts only that month; weeks in a row cannot be monthly.", "rule": "A challenge says what to do and by when before it starts, and never changes for a member who joined it. A streak counts weeks with a purchase; a missed week starts it again, and nobody is told off for it. Never a draw, a wheel or a prize by luck." }, "referral": { "wait_days": 14, "most_a_month": 20, "code_days": 90, "gift_rule": "Instead of points the friend may get a present: it comes with their first purchase and goes again when that purchase is given back and the present was not used.", "rule": "The friend joins with their own yes and buys; both get their points once that purchase is past its days and was not given back. Nobody brings themselves, a member of the last year or somebody who was brought before." }, "actions": { "kinds": ["review", "survey", "visit", "profile", "event"], "most_a_day": 3, "rule": "Points for something other than buying are given only when the service that owns it says it happened, once for each. A review earns the same whatever its stars." }, "claim": { "days": 30, "most_a_month": 5, "rule": "A purchase made without showing the membership is claimed with the receipt's code, once. The amount comes from the shop's own record, never from what a person types." }, "care": { "alone": 500, "reasons": ["missing_points", "wrong_amount", "goodwill", "complaint", "mistake"], "rule": "Staff add or take off points with a reason; above the limit a second person who did not ask says yes, and nobody changes their own membership." }, "liability": { "min_history": 100, "rule": "What the outstanding points are worth at the shop's own value, less the share that history says is never used. With too little history nothing is left off. LynkAcc gets a draft; a second person posts it." }, "trial": { "most_days": 366, "rule": "A changed programme is tried on the shop's past sales first. The trial writes nothing and tells nobody." }, "proof": { "smallest_group": 5, "rule": "A part of the members, chosen by chance and kept, does not get an offer. The difference between both groups is shown as a view, never as proof, and never for fewer than five members." }, "nudges": { "near_bp": 8000, "again_days": 30, "rule": "Only to a member who agreed to messages, only when something is really close, and once in thirty days." }, "log": { "most": 500, "rule": "Everything a member earned and used, day by day, seen by that member and by the shop's owner and managers. It goes with the membership." }, "join": { "letters": "J-", "friend_letters": "F-", "rule": "A poster or a link only opens the question; the person says yes in their own account. The shop's name stands after the # of the address, and so does a friend's code." }, "run": { "rule": "Running the programme: every look at one member's page is written down and the member sees the days; a level by hand has a reason and an end and brings no present; somebody left out earns nothing here, is told so with the reason and keeps the points they have; two memberships are joined only when both say yes; points from an older programme wait until the old card is handed in at the till; figures about fewer than five members are never shown.", "looks_most": 500, "reason_most": 120, "hand_days": 365, "out": ["staff", "reseller", "other"], "places_most": 100, "old_most": 5000, "old_points_most": 1000000, "smallest_group": 5, "months": 12, "messages": ["birthday_reward", "friend_points_given", "points_expiring", "reward_level_changed", "reward_nearly"], "ready": { "quiet": { "kind": "times", "value": 2, "days": 30, "hours": [14, 16], "pot": 5000 }, "holiday": { "kind": "extra", "value": 25, "days": 1, "pot": 5000 }, "thing": { "kind": "times", "value": 3, "days": 14, "items": 1, "pot": 5000 }, "group": { "kind": "times", "value": 2, "days": 14, "items": 2, "pot": 5000 } } }, "causes": { "most": 10, "rule": "A member may give points to a cause the shop chose. The shop says beforehand what a point is worth to the cause and pays it itself; LynkOmni holds nothing." }, "starters": { "cafe": { "points": { "every": 1, "give": 1, "months": 12 }, "stamps": [{ "id": "s1", "need": 10, "least": 2, "reward": "rw_s_coffee" }], "rewards": [{ "id": "r1", "name": "rw_s_coffee", "cost": 50 }, { "id": "r2", "name": "rw_s_breakfast", "cost": 150 }] }, "hair": { "points": { "every": 1, "give": 1, "months": 24 }, "rewards": [{ "id": "r1", "name": "rw_s_care", "cost": 150 }, { "id": "r2", "name": "rw_s_ten_off", "cost": 300, "kind": "percent", "bp": 1000, "most": 20 }], "birthday_reward": "rw_s_care" }, "pharmacy": { "points": { "every": 1, "give": 1, "months": 24 }, "rewards": [{ "id": "r1", "name": "rw_s_pressure", "cost": 100 }], "none": ["rw_s_medicine"] }, "shop": { "points": { "every": 1, "give": 1, "months": 24 }, "levels": [{ "name": "rw_s_silver", "from": 300, "bonus_bp": 1000 }, { "name": "rw_s_gold", "from": 1000, "bonus_bp": 2500 }], "rewards": [{ "id": "r1", "name": "rw_s_five_off", "cost": 200, "kind": "amount", "off": 5, "basket": 20 }] } }, "stand": { "rule": "A stand on the counter where a member sees points and takes a reward without asking anybody. It shows a code; the member's own phone reads it and says yes there. Nothing is typed on it and it never shows a name. A person with no phone takes a paper card with a secret code, worth what is on it, like cash; its points can be put into an account later, once. The visit ends by itself (catalog/shared-screens.v1.json); idle_seconds is when the cloud ends it if the stand itself stops. Showing points and giving cards work with no internet; taking a reward waits until the cloud can say the points are still there.", "code_seconds": 120, "idle_seconds": 120, "card_letters": 12, "cards_a_day": 200, "wrong_most": 5, "wrong_minutes": 10, "phone_path": "/loyalty" } };
 const REWARDS_MOST = { "free": 50, "plus": 500, "pro": 5000, "max": null };
 
+// ---- ts/src/rewardoff.js
+function rwOff(v, total) { if (total < (v.basket ?? 0))
+    return { why: "basket" }; const n = v.kind === "amount" ? v.off : v.kind === "percent" ? Math.min(Number((BigInt(total) * BigInt(v.bp)) / BigInt(10_000)), v.most) : 0; return { off: Math.min(n, total) }; }
+
 // ---- ts/src/rewardslive.js
 
 
@@ -85014,8 +85018,6 @@ function rwRewardProblem(x) {
 function rwTerms(x) { const out = {}; for (const k of ["kind", "off", "bp", "most", "basket", "how"])
     if (x[k])
         out[k] = x[k]; return out; }
-function rwOff(v, total) { if (total < (v.basket ?? 0))
-    return { why: "basket" }; const n = v.kind === "amount" ? v.off : v.kind === "percent" ? Math.min(Number((BigInt(total) * BigInt(v.bp)) / BigInt(RW_FULL)), v.most) : 0; return { off: Math.min(n, total) }; }
 function rwPoints(p, total, items = {}, parts = {}, firstToday = false) {
     const pt = p.points;
     if (!pt || total <= 0 || total < (p.least ?? 0))
@@ -85878,6 +85880,201 @@ class LiveRewardStand {
     end() { this.who = null; this.shows = null; }
 }
 
+// ---- ts/src/rewardrun.js
+
+
+const RWR_RULES = RW.run, rwrNo = (why) => ({ ok: false, why }), rwrYes = (x = {}) => ({ ok: true, ...x });
+const rwrCard = (text) => text.toUpperCase().replace(/[^\p{L}\p{N}]/gu, "");
+class LiveRewardRun {
+    R;
+    O;
+    two = new Map();
+    old = new Map();
+    quiet = new Set();
+    shops = new Map();
+    constructor(R, O) {
+        this.R = R;
+        this.O = O;
+    }
+    leads = (role) => role === "owner" || role === "manager";
+    look(role, staff, member, day) { const m = this.R.members.get(member); if (!this.leads(role))
+        return rwrNo("role"); if (!m)
+        return rwrNo("to"); (m.looks ??= []).push({ by: staff, day }); m.looks.splice(0, m.looks.length - RWR_RULES.looks_most); return rwrYes(); }
+    hand(role, staff, member, level, until, why, day) {
+        const m = this.R.members.get(member);
+        if (!this.leads(role))
+            return rwrNo("role");
+        if (!m)
+            return rwrNo("to");
+        if (m.person === staff)
+            return rwrNo("own");
+        if (level === null) {
+            delete m.hand;
+            return rwrYes();
+        }
+        if (!Number.isInteger(level) || level < 0 || level >= (this.R.programme.levels ?? []).length)
+            return rwrNo("levels");
+        if (!rwDayOk(until) || until < day || until > rwAddDays(day, RWR_RULES.hand_days))
+            return rwrNo("until");
+        if (!why || why.length > RWR_RULES.reason_most)
+            return rwrNo("say_why");
+        m.hand = { level, until, why, by: staff };
+        return rwrYes();
+    }
+    leaveOut(role, member, kind, day) { const m = this.R.members.get(member); if (!this.leads(role))
+        return rwrNo("role"); if (!m)
+        return rwrNo("to"); if (kind === null) {
+        delete m.out;
+        return rwrYes();
+    } if (!RWR_RULES.out.includes(kind))
+        return rwrNo("say_why"); m.out = { kind, day }; return rwrYes(); }
+    askTwo(role, keep, gone) { if (!this.leads(role))
+        return rwrNo("role"); if (keep === gone || !this.R.members.has(keep) || !this.R.members.has(gone))
+        return rwrNo("to"); this.two.set(gone, { keep, yes: new Set() }); return rwrYes(); }
+    askedTwo(member) { for (const [gone, q] of this.two)
+        if (gone === member || q.keep === member)
+            return { keep: q.keep, gone }; return null; }
+    sayTwo(member, yes, day) {
+        const q = this.askedTwo(member);
+        if (!q)
+            return rwrNo("state");
+        if (yes !== true) {
+            this.two.delete(q.gone);
+            return rwrYes();
+        }
+        const y = this.two.get(q.gone).yes;
+        y.add(member);
+        if (y.size < 2)
+            return rwrYes();
+        this.two.delete(q.gone);
+        this.merge(q.keep, q.gone, day);
+        return rwrYes({ id: q.keep });
+    }
+    merge(keep, gone, day) {
+        const R = this.R, a = R.members.get(keep), b = R.members.get(gone);
+        R.leaveFamily(b.person);
+        R.asks.delete(gone);
+        const j = rsJoinCard(a, b, R.programme, day);
+        a.lots = j.lots;
+        a.stamps = j.stamps;
+        a.debt = j.debt;
+        a.log = [...(a.log ?? []), ...(b.log ?? [])].map((x, i) => [x, i]).sort(([x, i], [y, k]) => (x.day < y.day ? -1 : x.day > y.day ? 1 : i - k)).map(([x]) => x).slice(-RW.log.most);
+        a.reached = [...(a.reached ?? []), ...(b.reached ?? [])];
+        a.looks = [...(a.looks ?? []), ...(b.looks ?? [])].slice(-RWR_RULES.looks_most);
+        if (b.since < a.since)
+            a.since = b.since;
+        a.birthday ??= b.birthday;
+        if (b.hello)
+            a.hello = true;
+        const g = (a.level_gifts ??= {});
+        for (const [i, d] of Object.entries(b.level_gifts ?? {}))
+            if (!g[Number(i)] || g[Number(i)] < d)
+                g[Number(i)] = d;
+        for (const [k, n] of Object.entries(b.stamped))
+            a.stamped[k] = Math.max(a.stamped[k] ?? 0, n);
+        if (b.level > a.level) {
+            a.level = b.level;
+            a.level_until = b.level_until;
+        }
+        if (b.club && (!a.club || b.club.until > a.club.until))
+            a.club = b.club;
+        a.hand ??= b.hand;
+        a.out ??= b.out;
+        if (!a.hand)
+            delete a.hand;
+        if (!a.out)
+            delete a.out;
+        for (const v of [...R.vouchers.values(), ...R.sales.values(), ...R.checks, ...R.pays.values()])
+            if (v.member === gone)
+                v.member = keep;
+        this.O.merge(keep, gone);
+        for (const what of j.full)
+            R.voucher(a, what, "stamps", rwAddDays(day, RW.stamps.reward_days));
+        R.members.delete(gone);
+        for (const [g, q] of [...this.two])
+            if (g === gone || q.keep === gone)
+                this.two.delete(g);
+    }
+    bringOld(role, rows) {
+        if (!this.leads(role))
+            return rwrNo("role");
+        const add = new Map();
+        for (const [i, r] of rows.entries()) {
+            const c = rwrCard(r.card);
+            if (!c || add.has(c) || this.old.has(c))
+                return { ...rwrNo("old"), row: i };
+            if (!rwWhole(r.points) || !r.points || r.points > RWR_RULES.old_points_most)
+                return { ...rwrNo("number"), row: i };
+            add.set(c, r.points);
+        }
+        if (!add.size)
+            return rwrNo("empty");
+        if (add.size + this.old.size > RWR_RULES.old_most)
+            return rwrNo("most");
+        for (const [c, n] of add)
+            this.old.set(c, n);
+        return rwrYes({ n: add.size });
+    }
+    takeOld(staff, member, card, day) { const m = this.R.members.get(member), c = rwrCard(card), n = this.old.get(c); if (!m)
+        return rwrNo("to"); if (m.person === staff)
+        return rwrNo("own"); if (n === undefined)
+        return rwrNo("old"); this.old.delete(c); return rwrYes({ n: this.R.lot(m, 0, n, day, "old") }); }
+    oldWaiting() { return { cards: this.old.size, points: [...this.old.values()].reduce((a, b) => a + b, 0) }; }
+    askShop(role, shop) { if (!this.leads(role))
+        return rwrNo("role"); if (!shop || this.shops.has(shop))
+        return rwrNo("shop"); if (this.shops.size + 1 >= RW.shared.most_shops)
+        return rwrNo("most"); this.shops.set(shop, "asked"); return rwrYes(); }
+    answerShop(role, shop, yes) { if (!this.leads(role))
+        return rwrNo("role"); if (this.shops.get(shop) !== "asks")
+        return rwrNo("state"); if (yes)
+        this.shops.set(shop, "on");
+    else
+        this.shops.delete(shop); return rwrYes(); }
+    stopShop(role, shop) { if (!this.leads(role))
+        return rwrNo("role"); return this.shops.delete(shop) ? rwrYes() : rwrNo("state"); }
+    setMessages(role, off) { if (!this.leads(role))
+        return rwrNo("role"); if (off.some((k) => !RWR_RULES.messages.includes(k)))
+        return rwrNo("state"); this.quiet = new Set(off); return rwrYes(); }
+    sales() { return [...this.O.sales.values()].filter((v) => this.R.members.has(v.member)); }
+    months(day) {
+        const out = [], xs = [...this.R.members.values()], rows = this.sales(), y = Number(day.slice(0, 4)) * 12 + Number(day.slice(5, 7)) - 1;
+        for (let i = 0; i < RWR_RULES.months; i++) {
+            const k = `${String(Math.floor((y - i) / 12)).padStart(4, "0")}-${String(((y - i) % 12) + 1).padStart(2, "0")}`, here = rows.filter((v) => v.day.startsWith(k)), came = new Set(here.map((v) => v.member)), log = xs.flatMap((x) => (x.log ?? []).filter((l) => l.day.startsWith(k))), joined = xs.filter((x) => x.since.startsWith(k)).length;
+            if (!here.length && !log.length && !joined)
+                continue;
+            if (came.size < RWR_RULES.smallest_group) {
+                out.push({ month: k, few: true });
+                continue;
+            }
+            const top = new Map();
+            for (const l of log)
+                if (l.what === "reward" && l.name)
+                    top.set(l.name, (top.get(l.name) ?? 0) + 1);
+            const sum = (f) => log.reduce((n, l) => n + (f(l) ? l.n : 0), 0);
+            out.push({ month: k, few: false, joined, came: came.size, again: [...came].filter((q) => rows.some((v) => v.member === q && v.day.slice(0, 7) < k)).length, given: sum((l) => l.n > 0 && l.what !== "gift"), used: Math.abs(sum((l) => l.what === "reward" || l.what === "cause")), top: [...top].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 3) });
+        }
+        return out;
+    }
+    branches(first, last) {
+        const out = new Map();
+        for (const v of this.sales())
+            if (v.day >= first && v.day <= last) {
+                const q = out.get(v.place) ?? { members: new Set(), sales: 0, total: 0 };
+                q.members.add(v.member);
+                q.sales += 1;
+                q.total += v.total - v.back;
+                out.set(v.place, q);
+            }
+        return [...out].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([place, q]) => (q.members.size < RWR_RULES.smallest_group ? { place, few: true } : { place, few: false, members: q.members.size, sales: q.sales, total: q.total }));
+    }
+    beside(first, last, allSales, allTotal) {
+        const v = this.sales().filter((q) => q.day >= first && q.day <= last && q.total > q.back), n = v.length, t = v.reduce((a, q) => a + q.total - q.back, 0);
+        if (!rwWhole(allSales) || !rwWhole(allTotal) || allSales < n || allTotal < t)
+            return "number";
+        return n < RWR_RULES.smallest_group || allSales - n < RWR_RULES.smallest_group ? null : { members: Math.floor(t / n), others: Math.floor((allTotal - t) / (allSales - n)) };
+    }
+}
+
 // ---- ts/src/myrewards.js
 
 
@@ -85909,7 +86106,7 @@ const MR_OUT = { staff: "rw_pp_out_staff", reseller: "rw_pp_out_reseller", other
 function rwSample(day, unit) {
     const cafe = { points: { every: unit, give: 1, months: 12 }, levels: [{ name: "rw_s_silver", from: 100, bonus_bp: 1000 }, { name: "rw_s_gold", from: 500, bonus_bp: 2500, gift: "rw_s_cake", perk: "rw_f_perk_eg" }], stamps: [{ id: "coffee", need: 8, least: 3 * unit, reward: "rw_s_coffee" }],
         rewards: [{ id: "coffee", name: "rw_s_coffee", cost: 50 }, { id: "breakfast", name: "rw_s_breakfast", cost: 200 }, { id: "cake", name: "rw_s_cake", cost: 400 }, { id: "five", name: "rw_s_five_off", cost: 250, kind: "amount", off: 5 * unit, basket: 20 * unit }], none: ["rw_s_giftcards"], cashback_bp: 100, birthday_reward: "rw_s_cake", club: { month: 5 * unit, year: 50 * unit } };
-    const A = new LiveRewards(), B = new LiveRewards(), X = new LiveOffers(A, "rw_s_main"), U = new LiveRun(A, X), d = (n) => rwAddDays(day, -n);
+    const A = new LiveRewards(), B = new LiveRewards(), X = new LiveOffers(A, "rw_s_main"), U = new LiveRewardRun(A, X), d = (n) => rwAddDays(day, -n);
     A.setProgramme("owner", cafe);
     B.setProgramme("owner", { points: { every: unit, give: 2, months: 6 }, rewards: [{ id: "check", name: "rw_s_pressure", cost: 100 }] });
     for (const [i, n] of ["Amina", "Ben", "Chloé", "Daniel", "Esther", "Farid"].entries()) {
@@ -86470,6 +86667,186 @@ function rwsListen(o) {
         RWS_LIVE.at?.took(f); i.value = ""; });
 }
 
+// ---- ts/src/rewardspeople.js
+
+
+
+const RP_PAGE = 50;
+const RP_OUT = { staff: "rw_pp_out_staff", reseller: "rw_pp_out_reseller", other: "rw_pp_out_other" };
+const RP_KIND = { birthday_reward: "rw_f_gift", friend_points_given: "rw_friends", points_expiring: "rw_pp_soon", reward_level_changed: "rw_ms_level", reward_nearly: "rw_nearly" };
+class RewardsPeople {
+    h;
+    U;
+    open = "";
+    shown = RP_PAGE;
+    bad = [];
+    seen = null;
+    constructor(h, U) {
+        this.h = h;
+        this.U = U;
+    }
+    e = rwEsc;
+    t = (k, v) => this.h.t(k, v);
+    acts(...b) { return `<div class="acl-acts">${b.join("")}</div>`; }
+    form(...x) { return `<div class="acl-form">${x.join("")}</div>`; }
+    name(m) { return `<strong data-names="off"><bdi>${this.e(m.name)}</bdi></strong> <bdi class="rw-code">${this.e(m.id)}</bdi>`; }
+    level(m) { const at = this.U().R.levelOf(m, this.h.today); return at >= 0 ? this.h.say(this.U().R.programme.levels[at].name) : "—"; }
+    staff(id) { return this.h.staff.find(([x]) => x === id)?.[1] ?? id; }
+    f = (k) => (this.h.f[`p-${k}`] ?? "").trim();
+    clear(...k) { for (const x of k)
+        delete this.h.f[`p-${x}`]; }
+    found() {
+        const R = this.U().R, d = this.h.today, q = this.f("find").toLocaleLowerCase(), show = this.f("show"), sort = this.f("sort"), has = (m) => rwBalance(m.lots, d);
+        return [...R.members.values()].filter((m) => (!q || m.name.toLocaleLowerCase().includes(q) || m.id.toLowerCase().includes(q)) && (!show || (show === "out" ? !!m.out : show === "club" ? R.inClub(m.person, d) : show === "soon" ? Object.keys(rwExpiring(m.lots, d)).length > 0 : R.levelOf(m, d) === Number(show))))
+            .sort((a, b) => (sort === "points" ? has(b) - has(a) : sort === "since" ? (a.since < b.since ? 1 : a.since > b.since ? -1 : 0) : 0) || a.name.localeCompare(b.name, this.h.lang()));
+    }
+    listHtml() {
+        const h = this.h, R = this.U().R, d = h.today;
+        if (!R.members.size)
+            return `<p class="note">${this.e(this.t("rw_no_members"))}</p>`;
+        const all = this.found(), lv = R.programme.levels ?? [];
+        const rows = all.slice(0, this.shown).map((m) => [this.name(m) + (m.out ? ` <span class="note">${this.e(this.t("rw_pp_out"))}</span>` : ""), String(rwBalance(m.lots, d)), this.e(this.level(m)), this.e(h.day(m.since)), ...(h.leads ? [h.btn(`p:open:${m.id}`, "rw_pp_open", "link", `${m.name} ${m.id}`)] : [])]);
+        const find = this.form(h.field("p-find", "rw_pp_find", "M0002", "text"), h.select("p-show", "rw_pp_show", [["", this.t("rw_all_members")], ...lv.map((l, i) => [String(i), h.say(l.name)]), ["soon", this.t("rw_pp_soon")], ["club", this.t("rw_club")], ["out", this.t("rw_pp_out")]]), h.select("p-sort", "rw_pp_sort", [["name", this.t("crl_f_name")], ["points", this.t("rw_col_points")], ["since", this.t("rw_col_since")]])) + this.acts(h.btn("p:find", "rw_tl_open"));
+        return `${find}${rows.length ? h.table(["crl_f_name", "rw_col_points", "rw_f_level", "rw_col_since", ...(h.leads ? ["of_col_action"] : [])], rows, [1]) : `<p class="note">${this.e(this.t("rw_pp_none"))}</p>`}${all.length > this.shown ? this.acts(h.btn("p:more", "rw_pp_more"), h.leads ? `<button type="button" class="secondary" data-act="of:rw:p:file"><span>${this.e(`${this.t("rw_all_members")} · CSV`)}</span></button>` : "") : ""}`;
+    }
+    file() {
+        const h = this.h, t = this.t, d = h.today;
+        if (!h.leads)
+            return;
+        const head = ["rw_f_member", "crl_f_name", "rw_col_points", "rw_f_level", "rw_col_since"].map((k) => t(k)), rows = this.found().map((m) => [m.id, m.name, String(rwBalance(m.lots, d)), this.level(m), m.since]);
+        deliverOutput({ title: t("rw_all_members"), about: [h.day(d)], sections: [{ heading: "", table: { head, rows } }], lang: h.lang(), dir: "ltr", file: t("rw_all_members") }, "csv");
+    }
+    pageHtml() {
+        const h = this.h, U = this.U(), R = U.R, d = h.today, m = R.members.get(this.open), e = this.e, t = this.t;
+        if (!m) {
+            this.open = "";
+            return "";
+        }
+        const p = R.programme, lv = p.levels ?? [], vs = R.mine(m.person, d), lines = rwLines(m, d).slice(0, 50), two = U.askedTwo(m.id), li = (x) => `<ul class="rows">${x.map((q) => `<li>${q}</li>`).join("")}</ul>`;
+        const facts = [`${e(t("rw_f_level"))}: ${e(this.level(m))}`, `${e(t("rw_col_since"))}: ${e(h.day(m.since))}`, ...(R.inClub(m.person, d) ? [e(t("rw_club_until", { day: h.day(m.club.until) }))] : []), ...(m.family ? [e(t("rw_family_in", { n: R.families.get(m.family).members.length, most: RW.family.most }))] : []), ...(p.stamps ?? []).map((c) => e(t("rw_stamps_of", { n: m.stamps[c.id] ?? 0, all: c.need, reward: h.say(c.reward) }))), ...vs.map((v) => `${e(h.say(v.what))} · ${e(t("rw_until", { day: h.day(v.until) }))}`)];
+        const hand = !lv.length ? "" : h.part("rw_pp_hand", `${m.hand && d <= m.hand.until ? `<p>${e(t("rw_pp_hand_is", { level: h.say(lv[m.hand.level]?.name ?? ""), day: h.day(m.hand.until), why: m.hand.why }))} · ${e(this.staff(m.hand.by))}</p>${this.acts(h.btn("p:unhand", "rw_pp_hand_off"))}` : ""}${this.form(h.select("p-hlevel", "rw_f_level", lv.map((l, i) => [String(i), h.say(l.name)])), h.field("p-huntil", "rw_f_ends", rwAddDays(d, 90), "text"), h.field("p-hwhy", "acl_f_reason", "rw_pp_why_eg", "text"))}${this.acts(h.btn("p:hand", "rw_save", "primary", t("rw_pp_hand")))}`, "rw_pp_hand_rule");
+        const out = h.part("rw_pp_out_h", m.out ? `<p><strong>${e(t(RP_OUT[m.out.kind]))}</strong> · ${e(h.day(m.out.day))}</p>${this.acts(h.btn("p:in", "rw_pp_out_back"))}` : `${this.form(h.select("p-owhy", "acl_f_reason", RW.run.out.map((k) => [k, t(RP_OUT[k])])))}${this.acts(h.btn("p:out", "rw_pp_out_do"))}`, "rw_pp_out_rule");
+        const join = h.part("rw_pp_two_h", two ? `<p>${e(t("rw_pp_two_wait", { a: two.keep, b: two.gone }))}</p>${this.acts(...[two.keep, two.gone].filter((x) => !U.two.get(two.gone).yes.has(x)).map((x) => h.btn(`p:twoyes:${x}`, "rw_said_yes", "secondary", x)), h.btn("p:twono", "rw_family_no"))}` : `${this.form(h.field("p-two", "rw_f_member", "M0002", "text"))}${this.acts(h.btn("p:two", "rw_family_ask"))}`, "rw_pp_two_rule");
+        return `${this.acts(h.btn("p:close", "rw_pp_back"))}<section class="of-form"><h2 data-names="off"><bdi>${e(m.name)}</bdi> <bdi class="rw-code">${e(m.id)}</bdi></h2><p><strong>${e(rwPts(h.t, p, rwBalance(m.lots, d)))}</strong></p>${li(facts)}<p class="note">${e(t("rw_pp_rule"))}</p></section>
+      ${lines.length ? h.part("rw_lg_h", h.table(["of_col_date", "of_col_what", "rw_col_points"], lines.map((l) => [e(h.day(l.day)), e(`${t(RW_LINE[l.what] ?? "rw_lg_sale")}${l.name ? `: ${h.say(l.name)}` : ""}`), `<bdi>${l.n > 0 ? "+" : "−"}${Math.abs(l.n)}</bdi>`]), [2])) : ""}${hand}${out}${join}${h.part("rw_pp_looks", li([...(m.looks ?? [])].reverse().slice(0, 20).map((x) => `<bdi data-names="off">${e(this.staff(x.by))}</bdi> · ${e(h.day(x.day))}`)))}`;
+    }
+    sidesHtml() {
+        const h = this.h, U = this.U(), e = this.e, t = this.t, w = U.oldWaiting(), S = { asked: "rw_sh_asked", asks: "rw_sh_asks", on: "rw_sh_on" };
+        const old = h.part("rw_ol_h", `${w.cards ? `<p>${e(t("rw_ol_wait", { cards: w.cards, points: w.points }))}</p>` : ""}${h.gridHtml("ol")}${this.acts(h.btn("p:old", "rw_add", "primary", t("rw_ol_h")))}`, "rw_ol_rule");
+        const shops = [...U.shops].map(([k, v]) => [`<bdi data-names="off">${e(h.say(k))}</bdi> <span class="note">${e(t(S[v]))}</span>`, v === "asks" ? h.btn(`p:shopyes:${k}`, "rw_agree", "link", h.say(k)) + h.btn(`p:shopno:${k}`, "rw_family_no", "link", h.say(k)) : h.btn(`p:shopend:${k}`, "rw_sh_stop", "link", h.say(k))]);
+        const share = h.part("rw_sh_h", `${shops.length ? h.table(["rw_sh_name", "of_col_action"], shops) : ""}${this.form(h.field("p-shop", "rw_sh_name", "cafe.lune", "text"))}${this.acts(h.btn("p:shop", "rw_sh_ask", "primary"))}`, "rw_sh_rule");
+        const told = h.part("rw_ms_h", h.table(["of_col_what", "of_col_action"], RW.run.messages.map((k) => { const off = U.quiet.has(k), what = t(RP_KIND[k]); return [`${e(what)} <span class="note">${e(t(off ? "rw_ms_off" : "rw_ms_on"))}</span>`, h.btn(`p:msg:${k}`, off ? "rw_ms_turn_on" : "rw_ms_turn_off", "link", what)]; })), "rw_ms_rule");
+        return old + share + told;
+    }
+    oldHtml() { return this.U().old.size ? this.h.part("rw_ol_take", `${this.form(this.h.field("p-card", "rw_ol_card", "A-1204", "text"))}${this.acts(this.h.btn("p:take", "rw_ol_take_do"))}`, "rw_ol_take_rule") : ""; }
+    figuresHtml() {
+        const h = this.h, U = this.U(), e = this.e, t = this.t, d = h.today, few = e(t("rw_mo_few")), month = (m) => new Intl.DateTimeFormat(h.lang(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${m}-15T12:00:00Z`)), from = this.f("from") || rwAddDays(d, -89), to = this.f("to") || d, days = this.form(h.field("p-from", "rw_f_starts", from, "text"), h.field("p-to", "rw_f_ends", to, "text"));
+        const all = U.months(d), thin = all.filter((x) => x.few).map((x) => month(x.month)), mo = all.flatMap((x) => (x.few ? [] : [[e(month(x.month)), String(x.came), String(x.again), String(x.joined), String(x.given), String(x.used), e(x.top.map(([n, k]) => `${h.say(n)} (${k})`).join(", ") || "—")]]));
+        const br = U.branches(from, to).map((x) => (x.few ? [e(h.say(x.place)), few, "—", "—"] : [e(h.say(x.place)), String(x.members), String(x.sales), e(h.money(x.total))])), b = this.seen;
+        const beside = `${this.form(h.field("p-alln", "rw_be_sales", "420", "numeric"), h.field("p-allt", "rw_be_total", h.plain(9000 * h.unit)))}${this.acts(h.btn("p:beside", "rw_be_do", "primary"))}${b ? (b.out ? `<ul class="rows"><li>${e(t("rw_be_members"))}: <strong>${e(h.money(b.out.members))}</strong></li><li>${e(t("rw_be_others"))}: <strong>${e(h.money(b.out.others))}</strong></li><li class="note">${e(`${h.day(b.from)} – ${h.day(b.to)}`)}</li></ul>` : `<p class="note">${e(t("rw_be_few"))}</p>`) : ""}`;
+        return `${all.length ? h.part("rw_mo_h", `${mo.length ? h.table(["rw_mo_month", "rw_mo_came", "rw_mo_again", "rw_mo_joined", "rw_mo_given", "rw_mo_used", "rw_mo_top"], mo, [1, 2, 3, 4, 5]) : ""}${thin.length ? `<p class="note">${few}: ${e(thin.join(", "))}</p>` : ""}`, "rw_mo_rule") : ""}${h.part("rw_br_h", `${days}${this.acts(h.btn("p:days", "rw_br_do"))}${br.length ? h.table(["rw_br_name", "rw_mo_came", "rw_c_sales", "rw_f_total"], br, [1, 2, 3]) : `<p class="note">${e(t("rw_br_none"))}</p>`}`)}${h.part("rw_be_h", beside, "rw_be_rule")}`;
+    }
+    act(a) {
+        const h = this.h, U = this.U(), [k = "", ...r] = a.split(":"), v = r.join(":"), d = h.today, id = this.open, said = (x, word = "rw_saved", n) => h.said(x, word, n);
+        switch (k) {
+            case "find":
+                this.shown = RP_PAGE;
+                break;
+            case "more":
+                this.shown += RP_PAGE;
+                break;
+            case "close":
+                this.open = "";
+                break;
+            case "file":
+                this.file();
+                break;
+            case "days":
+                if (!this.daysOk())
+                    said({ ok: false, why: "days" });
+                break;
+            case "open": {
+                const x = U.look(h.role, h.who, v, d);
+                if (x.ok)
+                    this.open = v;
+                else
+                    said(x);
+                break;
+            }
+            case "hand":
+                if (said(U.hand(h.role, h.who, id, Number(this.f("hlevel")), this.f("huntil"), this.f("hwhy"), d)))
+                    this.clear("huntil", "hwhy");
+                break;
+            case "unhand":
+                said(U.hand(h.role, h.who, id, null, "", "", d));
+                break;
+            case "out":
+                said(U.leaveOut(h.role, id, this.f("owhy") || RW.run.out[0], d));
+                break;
+            case "in":
+                said(U.leaveOut(h.role, id, null, d));
+                break;
+            case "two":
+                if (said(U.askTwo(h.role, id, this.f("two").toUpperCase())))
+                    this.clear("two");
+                break;
+            case "twono":
+                said(U.sayTwo(id, false, d));
+                break;
+            case "twoyes": {
+                const x = U.sayTwo(v, true, d);
+                if (said(x) && x.id)
+                    this.open = x.id;
+                break;
+            }
+            case "old": {
+                const g = h.grid("ol"), rows = g.filled();
+                this.bad = [];
+                const x = U.bringOld(h.role, rows.map((q) => ({ card: q["card"] ?? "", points: h.int(q["points"]) })));
+                if (said(x, "rw_ol_done", { n: x.n ?? 0 }))
+                    g.reset(1);
+                else if (x.row !== undefined)
+                    this.bad[g.rows.indexOf(rows[x.row])] = this.t(x.why === "old" ? "rw_why_old" : "rw_why_number");
+                break;
+            }
+            case "take": {
+                const x = U.takeOld(h.who, U.R.of(h.f["who"] ?? "")?.id ?? "", this.f("card"), d);
+                if (said(x, "rw_sold", { n: x.n ?? 0 }))
+                    this.clear("card");
+                break;
+            }
+            case "shop":
+                if (said(U.askShop(h.role, this.f("shop").replace(/^@/, "").toLowerCase())))
+                    this.clear("shop");
+                break;
+            case "shopyes":
+            case "shopno":
+                said(U.answerShop(h.role, v, k === "shopyes"));
+                break;
+            case "shopend":
+                said(U.stopShop(h.role, v));
+                break;
+            case "msg":
+                said(U.setMessages(h.role, U.quiet.has(v) ? [...U.quiet].filter((x) => x !== v) : [...U.quiet, v]));
+                break;
+            case "beside": {
+                if (!this.daysOk()) {
+                    said({ ok: false, why: "days" });
+                    break;
+                }
+                const from = this.f("from") || rwAddDays(d, -89), to = this.f("to") || d, out = U.beside(from, to, h.int(this.f("alln")), h.amount(this.f("allt")) ?? NaN);
+                if (out === "number")
+                    said({ ok: false, why: "beside" });
+                else
+                    this.seen = { from, to, out };
+                break;
+            }
+        }
+    }
+    get why() { return this.bad; }
+    daysOk() { return [this.f("from"), this.f("to")].every((x) => !x || rwDayOk(x)) && (this.f("from") || rwAddDays(this.h.today, -89)) <= (this.f("to") || this.h.today); }
+}
+
 // ---- ts/src/rewardsmore.js
 
 
@@ -86671,6 +87048,7 @@ class RewardsMore {
 
 
 
+
 const RW_PAGES = ["rw_programme", "rw_till", "rw_members", "rw_offers", "rw_results"];
 const RV_STAFF = [["marie", "Marie", "owner"], ["jean", "Jean", "manager"], ["tom", "Tom", "cashier"]];
 class RewardsView {
@@ -86702,7 +87080,7 @@ class RewardsView {
     get today() { return this.c.today; }
     lang = () => rwLang(this.c.lang());
     get O() { return (this.X = this.X?.R === this.R ? this.X : new LiveOffers(this.R)); }
-    get U() { return (this.V = this.V?.R === this.R && this.V.O === this.O ? this.V : new LiveRun(this.R, this.O)); }
+    get U() { return (this.V = this.V?.R === this.R && this.V.O === this.O ? this.V : new LiveRewardRun(this.R, this.O)); }
     get R() { return (this.E ??= new LiveRewards(REWARDS_MOST[this.c.tier?.() ?? "pro"] ?? null)); }
     get dec() { return new Intl.NumberFormat("en", { style: "currency", currency: this.c.currency() }).resolvedOptions().maximumFractionDigits ?? 2; }
     get unit() { return this.dec ? 10 ** this.dec : 100; }
