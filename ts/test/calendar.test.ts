@@ -18,7 +18,7 @@ test("a day with a time, and a month", () => {
   assert.equal(calParse("06/2027", "month", "fr-CM", T), "2027-06"); assert.equal(calParse("2027-13", "month", "fr-CM", T), null);
 });
 test("what is shown is read back as the same date in every language", () => {
-  for (const l of "am ar be bg bn bs ckb de el en es fa fil fr ha he hi hr hu id it ja ko ms nb nl pl ps pt qu ro ru rw sd sm sr sr-Latn sv sw ta th tr ug uk ur vi yi yo zh-Hans zh-Hant zu".split(" ")) for (const [k, v] of [["day", "2027-02-01"], ["when", "2027-02-01T09:05"], ["month", "2027-02"]] as const) assert.equal(calParse(calShow(v, k, l), k, l, T), v, `${l} ${k} ${calShow(v, k, l)}`);
+  for (const l of "am ar be bg bn bs ckb de el en es fa fil fr ha he hi hr hu id it ja ko ms nb nl pl ps pt qu ro ru rw sd sm sr sr-Latn sv sw ta th tr ug uk ur vi yi yo zh-Hans zh-Hant zu".split(" ")) for (const [k, v] of [["day", "2027-02-01"], ["when", "2027-02-01T09:05"], ["month", "2027-02"], ["days", "2027-02-01, 2027-12-25"]] as const) assert.equal(calParse(calShow(v, k, l), k, l, T), v, `${l} ${k} ${calShow(v, k, l)}`);
 });
 test("months of unequal length, weeks from the country's own first day, and why a day is closed", () => {
   assert.equal(calMove("2027-01-31", { months: 1 }), "2027-02-28"); assert.equal(calMove("2028-02-29", { months: 12 }), "2029-02-28"); assert.equal(calMove("2027-01-01", { days: -1 }), "2026-12-31");

@@ -6,11 +6,11 @@
  *  2027-01-31T14:30, 2027-01), while the person sees and types it the way their language and country write a date. min and max say what may
  *  be chosen, data-off lists closed days; a day that may not be chosen is grey and says why. Two boxes of one period (ids ending in from and
  *  until, to, end or last, or data-date-to naming the second) are chosen one after the other on the same calendar.
- *  Rules: catalog/calendar.v1.json. Words: web/fields (prefix fd_cal). Styles: web/shell/calendar.css. */
+ *  data-year lets a year alone stand (a birth date nobody knows exactly). Rules: catalog/calendar.v1.json. Words: web/fields (prefix fd_cal). Styles: web/shell/calendar.css. */
 import { CAL_NAMES, CAL_RULES } from "./calendar.generated.js";
 
 type CalT = (key: string, vars?: Record<string, string | number>) => string;
-export type CalKind = "day" | "when" | "month";
+export type CalKind = "day" | "when" | "month" | "days";
 /** Where the page is: its language with its country, and its time zone (ts/src/emulator.ts Country hands them over). */
 export const calPlace: { of?: () => { locale: string; tz: string } } = {};
 const kalEsc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -51,6 +51,7 @@ export function calFirstDay(locale: string): number {
 const kalNumber = (locale: string, n: number, wide = 0): string => { if (kalBase(locale)) return String(n).padStart(wide, "0"); try { return new Intl.NumberFormat(locale, { useGrouping: false, minimumIntegerDigits: Math.max(1, wide) }).format(n); } catch { return String(n).padStart(wide, "0"); } };
 /** A value the way the person reads and types it: 31/01/2027, 1/31/2027 or 31.01.2027, in their digits. */
 export function calShow(value: string, kind: CalKind, locale: string): string {
+  if (kind === "days") return value.split(/[,;\s]+/).filter(Boolean).map((d) => calShow(d, "day", locale)).join(", ");
   if (kind === "month") { const [y, m] = value.split("-").map(Number) as [number, number]; return calOrder(locale).startsWith("y") ? `${kalNumber(locale, y, 4)}-${kalNumber(locale, m, 2)}` : `${kalNumber(locale, m, 2)}/${kalNumber(locale, y, 4)}`; }
   const [y, m, d] = value.slice(0, 10).split("-").map(Number) as [number, number, number], own = (CAL_RULES.order as Record<string, string>)[kalBase(locale)];
   const day = own ? own.replace("d", kal2(d)).replace("m", kal2(m)).replace("y", String(y)) : kalIntl(locale, { year: "numeric", month: "2-digit", day: "2-digit" }).format(kalAt(value));
@@ -63,6 +64,9 @@ export function calSay(iso: string, locale: string): string {
 }
 /** What was typed, in the one form the services read; null while it is not a whole date. done completes a two-digit year, and a day and a month alone. */
 export function calParse(typed: string, kind: CalKind, locale: string, today: string, done = false): string | null {
+  if (kind === "days") {                                             // several days, with commas between them
+    const each = typed.split(/[,;\u060c\u3001\uff0c]/).map((x) => x.trim()).filter(Boolean).map((x) => calParse(x, "day", locale, today, done)); return each.length && each.every((d) => d) ? [...new Set(each as string[])].sort().join(", ") : null;
+  }
   const s = calDigits(typed).trim(), all = s.match(/[0-9]+/g) ?? [], order = calOrder(locale), nowY = Number(today.slice(0, 4));
   const year = (t: string): number => { const n = Number(t); if (t.length !== 2) return t.length === 4 ? n : NaN; if (!done) return NaN; const c = nowY - (nowY % 100) + n; return c > nowY + CAL_RULES.near_years ? c - 100 : c; };
   if (kind === "month") {
@@ -86,6 +90,11 @@ export function calParse(typed: string, kind: CalKind, locale: string, today: st
   } else if (done && g.length === 2 && g.every((x) => x.length <= 2)) out = order === "dmy" ? day(nowY, +g[1]!, +g[0]!) : day(nowY, +g[0]!, +g[1]!);
   return out && out + time;
 }
+/** A sentence that shows a date as an example ("like 2027-01-31") shows it the way the reader's language and country write it. */
+export function calWords(text: string): string {
+  const loc = calPlace.of?.().locale; if (!loc || !/[0-9]{4}-/.test(text)) return text;
+  return text.replace(/(?<![\w-])((?:19|20)[0-9]{2}-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01])(?:[T ](?:[01][0-9]|2[0-3]):[0-5][0-9])?)?)(?![\w-]|:[0-9])/g, (d) => calShow(d, d.length > 10 ? "when" : d.length > 7 ? "day" : "month", loc));
+}
 export interface CalLimits { min?: string; max?: string; off?: readonly string[] }
 /** Why a day may not be chosen: before the first, after the last, closed; null when it may. */
 export const calWhy = (iso: string, o: CalLimits): "from" | "until" | "closed" | null => (o.min && iso < o.min.slice(0, iso.length) ? "from" : o.max && iso > o.max.slice(0, iso.length) ? "until" : o.off?.includes(iso) ? "closed" : null);
@@ -97,10 +106,10 @@ export function calWeeks(y: number, m: number, first: number): (string | null)[]
 }
 
 // ---- on the page ----------------------------------------------------------------------------------------------------------------------
-const KAL_DAY = /(?:^|[^0-9])([0-9]{4}-[0-9]{2}-[0-9]{2}(?:[T ][0-9]{2}:[0-9]{2})?)(?![0-9])/, KAL_MONTH = /^[0-9]{4}-(?:0[1-9]|1[0-2])$/;
+const KAL_DAYS = /(?<![0-9-])[0-9]{4}-[0-9]{2}-[0-9]{2}(?:[T ][0-9]{2}:[0-9]{2})?(?![0-9-])/g, KAL_MONTH = /^[0-9]{4}-(?:0[1-9]|1[0-2])$/;
 type ClInput = HTMLInputElement & { calKind?: CalKind };
 /** The calendar that is open. It is kept beside the page, so a screen that draws itself anew keeps it open where it was. */
-let kalOpen: { key: string; view: "days" | "months" | "years"; at: string; pick: string | null; time: string; keys: boolean } | null = null;
+let kalOpen: { key: string; view: "days" | "months" | "years"; at: string; pick: string | null; many: string[]; time: string; keys: boolean } | null = null;
 let kalSeq = 0;
 const kalNative = typeof HTMLInputElement === "undefined" ? undefined : Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
 const kalRaw = (el: HTMLInputElement): string => kalNative!.get!.call(el) as string, kalPut = (el: HTMLInputElement, v: string): void => { if (kalRaw(el) !== v) kalNative!.set!.call(el, v); };
@@ -118,11 +127,15 @@ const kalTouch = (el: Element): boolean => { const v = el.closest("[data-interfa
 const kalPic = (): string => `<svg class="cd-pic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.2 5.4H17.8A2.8 2.8 0 0 1 20.6 8.2V17.8A2.8 2.8 0 0 1 17.8 20.6H6.2A2.8 2.8 0 0 1 3.4 17.8V8.2A2.8 2.8 0 0 1 6.2 5.4Z"/><path d="M8.2 3.2V7M15.8 3.2V7"/><path class="cd-line" d="M7.4 11H16.6"/><circle class="cd-dot" cx="15.4" cy="15.6" r="1.7"/></svg>`;
 
 function kalKindOf(el: HTMLInputElement): CalKind | null {
-  const d = el.dataset["date"]; if (d === "off") return null; if (d === "day" || d === "when" || d === "month") return d; if (d !== undefined) return "day";
+  const d = el.dataset["date"]; if (d === "off") return null; if (d === "day" || d === "when" || d === "month" || d === "days") return d; if (d !== undefined) return "day";
   if (el.type === "date") return "day"; if (el.type === "datetime-local") return "when"; if (el.type === "month") return "month";
   if (el.type !== "text") return null;
-  const eg = KAL_DAY.exec(calDigits(el.placeholder)); if (eg && calDigits(el.placeholder).replace(eg[1]!, "").length < 12) return eg[1]!.length > 10 ? "when" : "day";
-  return KAL_MONTH.test(calDigits(el.placeholder)) ? "month" : null;
+  const hint = calDigits(el.placeholder), days = hint.match(KAL_DAYS) ?? [];
+  if (days.length > 1) return hint.replace(KAL_DAYS, "").replace(/[,;\s]/g, "").length < 14 ? "days" : null;
+  if (days.length) return hint.replace(days[0]!, "").length < 24 ? (days[0]!.length > 10 ? "when" : "day") : null;
+  if (KAL_MONTH.test(/(?:^|\s)([0-9]{4}-[0-9]{2})$/.exec(hint)?.[1] ?? "")) return "month";
+  // the other rows of a typing table carry no example: they are what the first row's box of that column is
+  const cell = hint ? null : el.closest<HTMLTableCellElement>("td"), top = cell?.closest("tbody")?.querySelector<HTMLTableRowElement>("tr")?.cells[cell.cellIndex]?.querySelector<ClInput>("input"); return top && top !== el ? top.calKind ?? null : null;
 }
 /** Every date box under root becomes the calendar, once each. */
 export function enhanceDates(root: ParentNode, say: () => CalT | undefined): void {
@@ -132,12 +145,12 @@ export function enhanceDates(root: ParentNode, say: () => CalT | undefined): voi
   }
 }
 function kalMake(el: ClInput, kind: CalKind, say: () => CalT | undefined): void {
-  const was = el.value, had = document.activeElement === el, loc = (): string => kalLocale(el), eg = calDigits(el.placeholder);
+  const was = el.value, had = document.activeElement === el, loc = (): string => kalLocale(el), eg = calDigits(el.placeholder); KAL_DAYS.lastIndex = 0;
   el.calKind = kind; if (el.type !== "text") el.type = "text";
   el.classList.add("cd-src"); el.autocomplete = "off"; if (!el.dataset["kbMode"]) el.inputMode = kind === "when" ? "text" : "numeric"; el.spellcheck = false; el.setAttribute("aria-haspopup", "dialog"); el.setAttribute("aria-expanded", "false");
-  const canon = (v: string): string => v.replace(/^([0-9]{4}-[0-9]{2}-[0-9]{2}) ([0-9]{2}:[0-9]{2})/, "$1T$2"), shown = (v: string): string => { const c = canon(v.trim()), ok = kind === "day" ? /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(c) : kind === "month" ? KAL_MONTH.test(c) : /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}/.test(c); return ok ? calShow(c, kind, loc()) : v; };
-  const m = KAL_DAY.exec(eg)?.[1] ?? (KAL_MONTH.test(eg) ? eg : ""), model = m || (kind === "month" ? calToday().slice(0, 7) : kind === "when" ? `${calToday()}T09:00` : calToday());
-  el.placeholder = m && eg !== m ? el.placeholder.replace(new RegExp(`.{${m.length}}(?=.{${[...eg].length - eg.indexOf(m) - m.length}}$)`, "u"), shown(m)) : shown(model);
+  const canon = (v: string): string => v.replace(/^([0-9]{4}-[0-9]{2}-[0-9]{2}) ([0-9]{2}:[0-9]{2})/, "$1T$2"), shown = (v: string): string => { const c = canon(v.trim()), ok = kind === "days" ? !!calParse(c, "days", loc(), calToday()) : kind === "day" ? /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(c) : kind === "month" ? KAL_MONTH.test(c) : /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}/.test(c); return ok ? calShow(c, kind, loc()) : v; };
+  const model = kind === "month" ? calToday().slice(0, 7) : kind === "when" ? `${calToday()}T09:00` : calToday(), part: CalKind = kind === "days" ? "day" : kind;
+  el.placeholder = KAL_DAYS.test(eg) || kind === "month" && /[0-9]{4}-[0-9]{2}$/.test(eg) ? eg.replace(kind === "month" ? /[0-9]{4}-[0-9]{2}$/ : KAL_DAYS, (d) => calShow(canon(d), part, loc())) : el.placeholder && el.dataset["date"] ? el.placeholder : el.closest("td") ? "" : calShow(model, part, loc()); KAL_DAYS.lastIndex = 0;
   if (kalNative) Object.defineProperty(el, "value", { configurable: true, get: () => { const raw = kalRaw(el); return raw === "" ? "" : calParse(raw, kind, loc(), calToday()) ?? raw; }, set: (v: string) => { kalPut(el, shown(String(v))); } });
   kalPut(el, shown(was));
   const wrap = document.createElement("span"); wrap.className = "cd-box"; el.parentElement!.insertBefore(wrap, el); wrap.append(el);
@@ -146,13 +159,13 @@ function kalMake(el: ClInput, kind: CalKind, say: () => CalT | undefined): void 
   if (had) el.focus({ preventScroll: true });
   // finishing a typed date: before any screen hears of the change, the box holds the whole date
   const finish = (): void => {
-    const raw = kalRaw(el).trim(), done = raw ? calParse(raw, kind, loc(), calToday(), true) : null, before = el.value;
+    const raw = kalRaw(el).trim(), year = el.dataset["year"] !== undefined && /^(?:19|20)[0-9]{2}$/.test(calDigits(raw)), done = raw && !year ? calParse(raw, kind, loc(), calToday(), true) : null, before = el.value;
     if (done) { kalPut(el, calShow(done, kind, loc())); if (before !== done) kalTell(el, "input"); }
-    kalSayWhy(el, say, raw && !done ? "bad" : null);
+    kalSayWhy(el, say, raw && !done && !year ? "bad" : null);
   };
   el.addEventListener("change", (e) => { if (e.isTrusted) finish(); });
   el.addEventListener("blur", () => { if (kalRaw(el).trim() && !wrap.contains(document.activeElement)) finish(); });
-  el.addEventListener("input", () => { if (kalOpen?.key !== kalKey(el) || !wrap.querySelector(".cd-pop")) return; const v = calParse(kalRaw(el), kind, loc(), calToday()); if (v) { kalOpen.at = `${v.slice(0, 7)}-${v.slice(8, 10) || "01"}`; kalOpen.pick = v.slice(0, 10); kalDraw(el, say); } });
+  el.addEventListener("input", () => { if (kalOpen?.key !== kalKey(el) || !wrap.querySelector(".cd-pop")) return; const v = calParse(kalRaw(el), kind, loc(), calToday()); if (v) { kalOpen.at = `${v.slice(0, 7)}-${v.slice(8, 10) || "01"}`; if (kind === "days") kalOpen.many = v.split(", "); else kalOpen.pick = v.slice(0, 10); kalDraw(el, say); } });
   let quiet = false;
   el.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch" || kalTouch(el)) { if (!quiet) e.preventDefault(); } });
   el.addEventListener("mousedown", (e) => { if (kalTouch(el) && !quiet) e.preventDefault(); });
@@ -168,7 +181,7 @@ function kalMake(el: ClInput, kind: CalKind, say: () => CalT | undefined): void 
 /** Why a typed date does not count, or may not be chosen, right under the box, with what to do. */
 function kalSayWhy(el: ClInput, say: () => CalT | undefined, bad: "bad" | null): void {
   const wrap = el.closest(".cd-box"), t = say(); if (!wrap || !t) return;
-  const v = el.value, why = bad ?? (v ? calWhy(v.slice(0, el.calKind === "month" ? 7 : 10), kalLimits(el)) : null); let p = wrap.querySelector<HTMLElement>(":scope > .cd-why");
+  const v = el.value, why = bad ?? (v && el.calKind !== "days" ? calWhy(v.slice(0, el.calKind === "month" ? 7 : 10), kalLimits(el)) : null); let p = wrap.querySelector<HTMLElement>(":scope > .cd-why");
   if (!why) { if (p) { p.remove(); el.removeAttribute("aria-invalid"); } return; }
   if (!p) { p = document.createElement("span"); p.className = "cd-why"; p.id = `cdw-${++kalSeq}`; p.setAttribute("role", "status"); wrap.append(p); }
   p.textContent = kalWords(el, t, why); el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", p.id);
@@ -193,7 +206,7 @@ function kalShow(el: ClInput, say: () => CalT | undefined, keys: boolean): void 
   if (el.disabled) return; kalShut(false);
   const v = el.value, k = el.calKind!, l = kalLimits(el), mate = kalMate(el), today = calToday(), has = /^[0-9]{4}-[0-9]{2}/.test(v), base = has ? v : mate.start?.value || mate.end?.value || today, day = `${base.slice(0, 7)}-${base.slice(8, 10) || "01"}`;
   const at = l.min && day < l.min.slice(0, 10) ? `${l.min}-01`.slice(0, 10) : l.max && day > l.max.slice(0, 10) ? `${l.max}-01`.slice(0, 10) : day;
-  kalOpen = { key: kalKey(el), view: k === "month" ? "months" : "days", at, pick: has ? v.slice(0, 10) : null, time: k === "when" && has ? v.slice(11, 16) : "09:00", keys }; kalDraw(el, say, keys);
+  kalOpen = { key: kalKey(el), view: k === "month" ? "months" : "days", at, pick: has && k !== "days" ? v.slice(0, 10) : null, many: k === "days" && has ? v.split(", ") : [], time: k === "when" && has ? v.slice(11, 16) : "09:00", keys }; kalDraw(el, say, keys);
 }
 function kalSet(el: ClInput, value: string): void {
   const key = kalKey(el), end = kalMate(el).end, next = end && (!end.value || end.value < value) ? kalKey(end) : ""; kalShut(!next);
@@ -211,11 +224,11 @@ function kalDraw(el: ClInput, say: () => CalT | undefined, focus = false): void 
   let body = "";
   if (o.view === "days") {
     const short = calDays(loc, true), long = calDays(loc), turn = <T>(l: T[]): T[] => [...l.slice(first - 1), ...l.slice(0, first - 1)], weeks = calWeeks(y, m, first), all = weeks.flat().filter((d): d is string => !!d), stop = all.includes(o.at) ? o.at : all[0]!;
-    body = `<table class="cd-grid" role="grid" aria-label="${cap(`${months[m - 1]!} ${kalNumber(loc, y)}`)}"><thead><tr>${turn(short).map((d, i) => `<th scope="col" abbr="${cap(turn(long)[i]!)}">${cap(d)}</th>`).join("")}</tr></thead><tbody>${weeks.map((w) => `<tr>${w.map((d) => { if (!d) return "<td></td>"; const why = calWhy(d, lim), on = d === o.pick; return `<td${within(d) ? ` class="in${d === from.slice(0, 10) ? " a" : ""}${d === till.slice(0, 10) ? " z" : ""}"` : ""}><button type="button" data-cd="day:${d}" tabindex="${pads ? (why ? -1 : 0) : d === stop ? 0 : -1}"${why ? ` aria-disabled="true"` : ""}${on ? ' aria-pressed="true"' : ""}${d === today ? ' aria-current="date"' : ""} aria-label="${cap(calSay(d, loc))}">${kalNumber(loc, Number(d.slice(8)))}</button></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+    body = `<table class="cd-grid" role="grid" aria-label="${cap(`${months[m - 1]!} ${kalNumber(loc, y)}`)}"><thead><tr>${turn(short).map((d, i) => `<th scope="col" abbr="${cap(turn(long)[i]!)}">${cap(d)}</th>`).join("")}</tr></thead><tbody>${weeks.map((w) => `<tr>${w.map((d) => { if (!d) return "<td></td>"; const why = calWhy(d, lim), on = d === o.pick || o.many.includes(d); return `<td${within(d) ? ` class="in${d === from.slice(0, 10) ? " a" : ""}${d === till.slice(0, 10) ? " z" : ""}"` : ""}><button type="button" data-cd="day:${d}" tabindex="${pads ? (why ? -1 : 0) : d === stop ? 0 : -1}"${why ? ` aria-disabled="true"` : ""}${on ? ' aria-pressed="true"' : ""}${d === today ? ' aria-current="date"' : ""} aria-label="${cap(calSay(d, loc))}">${kalNumber(loc, Number(d.slice(8)))}</button></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
   } else if (o.view === "months") body = `<div class="cd-list" role="group" aria-label="${cap(t("fd_cal_month"))}">${months.map((n, i) => { const v = `${o.at.slice(0, 4)}-${kal2(i + 1)}`, no = !!((lim.min && v < lim.min.slice(0, 7)) || (lim.max && v > lim.max.slice(0, 7))); return b(`m:${i + 1}`, cap(n), "", `${no ? " disabled" : ""}${(kind === "month" ? (o.pick ?? "").slice(0, 7) === v : i + 1 === m) ? ' aria-pressed="true"' : ""}`); }).join("")}</div>`;
   else { const a = Math.max(CAL_RULES.years[0], lim.min ? Number(lim.min.slice(0, 4)) : 0), z = Math.min(CAL_RULES.years[1], lim.max ? Number(lim.max.slice(0, 4)) : 9999); body = `<div class="cd-list cd-years" role="group" aria-label="${cap(t("fd_cal_year"))}" tabindex="-1">${Array.from({ length: Math.max(0, z - a + 1) }, (_, i) => b(`y:${a + i}`, kalNumber(loc, a + i), "", a + i === y ? ' aria-pressed="true"' : "")).join("")}</div>`; }
   const time = kind === "when" ? `<label class="cd-time"><span>${cap(t("fd_cal_time"))}</span><input type="text" inputmode="numeric" data-cd="time" data-date="off" maxlength="5" data-count="off" dir="ltr" placeholder="14:30" value="${o.time}"></label>` : "", nowOk = !calWhy(kind === "month" ? today.slice(0, 7) : today, lim);
-  const foot = `<p class="cd-note" role="status"></p>${time}<div class="cd-foot">${kind === "month" ? "" : b("today", cap(t("fd_cal_today")), "", nowOk ? "" : " disabled")}${el.required || el.dataset["must"] !== undefined || !el.value ? "" : b("clear", cap(t("fd_cal_clear")), "")}${pads ? "" : b("type", cap(t("fd_cal_type")), "")}${kind === "when" ? b("done", cap(t("fd_cal_done")), "", `${o.pick ? "" : " disabled"} class="cd-main"`) : ""}</div>`;
+  const foot = `<p class="cd-note" role="status"></p>${time}<div class="cd-foot">${kind === "month" ? "" : b("today", cap(t("fd_cal_today")), "", nowOk ? "" : " disabled")}${el.required || el.dataset["must"] !== undefined || !el.value ? "" : b("clear", cap(t("fd_cal_clear")), "")}${pads ? "" : b("type", cap(t("fd_cal_type")), "")}${kind === "when" || kind === "days" ? b("done", cap(t("fd_cal_done")), "", `${o.pick || o.many.length ? "" : " disabled"} class="cd-main"`) : ""}</div>`;
   let pop = wrap.querySelector<HTMLElement>(".cd-pop"); const was = (document.activeElement as HTMLElement | null)?.dataset?.["cd"], held = !!pop?.contains(document.activeElement);
   if (!pop) {
     pop = document.createElement("div"); pop.className = "cd-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", `${t("fd_cal_open")}: ${kalLabel(el)}`); pop.dataset["names"] = "off"; wrap.append(pop); wrap.classList.add("on"); el.setAttribute("aria-expanded", "true");
@@ -248,11 +261,12 @@ function kalAct(el: ClInput, say: () => CalT | undefined, a: string): void {
   else if (a.startsWith("y:")) { o.at = calMove(o.at, { months: (Number(a.slice(2)) - Number(o.at.slice(0, 4))) * 12 }); o.view = kind === "month" ? "months" : "days"; kalDraw(el, say, true); return; }
   else if (a === "clear") { kalSet(el, ""); return; }
   else if (a === "type") { (el as ClInput & { calType?: () => void }).calType?.(); return; }
+  else if (a === "done" && kind === "days") { kalSet(el, o.many.join(", ")); return; }
   else if (a === "done") { const v = whole(), n = el.closest(".cd-box")?.querySelector<HTMLElement>(".cd-note"); if (!o.pick) return; if (!v) { if (n) n.textContent = say()?.("fd_cal_time_bad") ?? ""; return; } kalSet(el, v); return; }
   else if (a === "today" || a.startsWith("day:")) {
     const d = a === "today" ? calToday() : a.slice(4), why = calWhy(d, kalLimits(el));
     if (why) { const n = el.closest(".cd-box")?.querySelector<HTMLElement>(".cd-note"); if (n) n.textContent = kalWords(el, say()!, why); return; }
-    if (kind === "day") { kalSet(el, d); return; } o.pick = d; o.at = d; o.view = "days";
+    if (kind === "day") { kalSet(el, d); return; } if (kind === "days") { o.many = o.many.includes(d) ? o.many.filter((x) => x !== d) : [...o.many, d].sort(); } else o.pick = d; o.at = d; o.view = "days";
   }
   kalDraw(el, say, true);
 }

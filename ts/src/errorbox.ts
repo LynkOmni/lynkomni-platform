@@ -5,6 +5,8 @@
 // shape and a word, never colour alone. An error can never be drawn without its fix: the types refuse it, and
 // tests/test_errors.py refuses any screen that draws its own error or warning box. Words in web/fields (prefix fd_).
 
+import { calWords } from "./calendar.js";
+
 type T = (k: string, v?: Record<string, string | number>) => string;
 export type Level = "error" | "warning" | "info" | "success";
 /** A way out: a button that does the fix (`act`, handled by the screen), or one that takes the person to the field to fix (`focus`). */
@@ -35,15 +37,15 @@ function ebxFix(fix: Fix | undefined): string {
 /** The message under a field (phone, email, code): empty until there is something to say; its fix button is handled by the field. */
 export function fieldMsgHtml(t: T, id: string, level: Level | null, text: string, fix?: { label: string; act: string }): string {
   if (!level) return `<p class="lf-msg" id="${ebxEsc(id)}-msg" aria-live="polite"></p>`;
-  return `<p class="lf-msg lf-${level}" id="${ebxEsc(id)}-msg" role="${level === "error" ? "alert" : "status"}">${EBX_MARK[level]}<strong class="lf-word">${ebxEsc(t(`fd_${level}`))}</strong> <span>${ebxEsc(text)}</span>${fix ? ` <button type="button" class="lf-fix" data-lf-fix="${ebxEsc(fix.act)}">${ebxEsc(fix.label)}</button>` : ""}</p>`;
+  return `<p class="lf-msg lf-${level}" id="${ebxEsc(id)}-msg" role="${level === "error" ? "alert" : "status"}">${EBX_MARK[level]}<strong class="lf-word">${ebxEsc(t(`fd_${level}`))}</strong> <span>${ebxEsc(calWords(text))}</span>${fix ? ` <button type="button" class="lf-fix" data-lf-fix="${ebxEsc(fix.act)}">${ebxEsc(fix.label)}</button>` : ""}</p>`;
 }
 /** One message. Errors are read out at once (alert); the others politely (status). */
 export function noticeHtml(t: T, n: Notice): string {
   const id = n.id ?? (n.field ? `${n.field}-msg` : "");
   const fixes = n.also?.length ? `<div class="ebx-acts">${[n.fix, ...n.also].map(ebxFix).join("")}</div>` : ebxFix(n.fix);
   return `<div class="lf-msg lf-${n.level} ebx${n.cls ? ` ${ebxEsc(n.cls)}` : ""}" data-level="${n.level}"${id ? ` id="${ebxEsc(id)}"` : ""}${n.field ? ` data-field="${ebxEsc(n.field)}"` : ""} role="${n.level === "error" ? "alert" : "status"}">`
-    + `<p class="ebx-line">${EBX_MARK[n.level]}<strong class="lf-word">${ebxEsc(t(`fd_${n.level}`))}</strong> <span>${ebxEsc(n.text)}</span></p>`
-    + `${n.how ? `<p class="ebx-how">${ebxEsc(n.how)}</p>` : ""}${fixes}</div>`;
+    + `<p class="ebx-line">${EBX_MARK[n.level]}<strong class="lf-word">${ebxEsc(t(`fd_${n.level}`))}</strong> <span>${ebxEsc(calWords(n.text))}</span></p>`
+    + `${n.how ? `<p class="ebx-how">${ebxEsc(calWords(n.how))}</p>` : ""}${fixes}</div>`;
 }
 /** A problem on LynkOmni's side, with Try again and the reference to quote to support. */
 export function ourSideHtml(t: T, o: OurSide): string {

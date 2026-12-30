@@ -4,6 +4,7 @@
  *  part for every service that needs it (LynkAcc journal lines, opening balances and bank lines first). Words: of_grid_* in
  *  web/office. Acts and inputs carry the host's prefix, so the host routes them as its own. */
 
+import { calParse, calPlace, calToday } from "./calendar.js";
 import { hintFor } from "./hints.js";
 import type { HintKind } from "./hints.js";
 
@@ -36,7 +37,7 @@ export class DataGrid {
       this.cols.forEach((c, i) => {
         const v = (c.rest ? cells.slice(i).join(",") : cells[i] ?? "").trim();
         if (!v) return;
-        row[c.key] = c.kind === "choice" ? (c.options?.find(([val, lab]) => val === v || lab === v || lab.startsWith(`${v} `))?.[0] ?? row[c.key]!) : v;
+        row[c.key] = c.kind === "choice" ? (c.options?.find(([val, lab]) => val === v || lab === v || lab.startsWith(`${v} `))?.[0] ?? row[c.key]!) : c.kind === "date" ? calParse(v, "day", calPlace.of?.().locale ?? "en-GB", calToday(), true) ?? v : v;   // a spreadsheet writes dates its own way
       });
       const emptyAt = this.rows.findIndex((r) => this.isBlank(r));
       if (emptyAt >= 0) this.rows[emptyAt] = row; else this.rows.push(row);

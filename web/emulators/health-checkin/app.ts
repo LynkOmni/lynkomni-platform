@@ -67,7 +67,7 @@ const SIGNS = ["ci_s_chest", "ci_s_breath", "ci_s_bleed", "ci_s_faint"] as const
 const signWords = (): string[] => SIGNS.map((x) => t(x === "ci_s_chest" ? "ci_s_chest" : x === "ci_s_breath" ? "ci_s_breath" : x === "ci_s_bleed" ? "ci_s_bleed" : "ci_s_faint"));
 
 // ---- the screens
-const field = (id: "code" | "name" | "born", label: string, hint: string, max: number): string => `<label class="field" for="f_${id}"><span>${esc(label)}</span><input id="f_${id}" data-field="${id}" value="${esc(V[id])}" placeholder="${esc(hint)}" aria-label="${esc(label)}" maxlength="${max}" autocomplete="off"></label>`;
+const field = (id: "code" | "name" | "born", label: string, hint: string, max: number): string => `<label class="field" for="f_${id}"><span>${esc(label)}</span><input id="f_${id}" data-field="${id}"${id === "born" ? " data-year" : ""} value="${esc(V[id])}" placeholder="${esc(hint)}" aria-label="${esc(label)}" maxlength="${max}" autocomplete="off"></label>`;
 const big = (a: string, word: string, more = "", ic = ""): string => `<button type="button" class="kchoice" data-act="${a}">${ic ? icon(ic) : ""}<span><strong>${esc(word)}</strong>${more ? `<span>${esc(more)}</span>` : ""}</span></button>`;
 const ciTitle = (word: string): string => `<h2>${esc(word)}</h2>`;
 const notice = (): string => (V.msg ? noticeHtml(t, { level: "error", text: V.msg.text, how: V.msg.how, ...(V.msg.field ? { field: V.msg.field } : {}) } as Parameters<typeof noticeHtml>[1]) : "");

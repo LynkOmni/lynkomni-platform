@@ -19,6 +19,8 @@ export interface AgreeCtx { t: Tf; icon: (id: string) => string; today: string; 
   /** The business's own currency (its books, else its country's): a sample agreement is in it. */
   currency: () => string }
 /** A template field as a person reads it: the name as written in the template, its underscores shown as spaces. */
+/** A blank of a contract that asks for a day is chosen from the calendar. */
+const AG_DAY = /(?:^|_)(?:day|date)$/;
 const agShown = (f: string): string => f.replace(/_/g, " ");
 export const AGREE_PAGES = ["fl_review", "fl_search", "fl_templates", "fl_bulk"] as const;
 const agrEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -129,7 +131,7 @@ export class AgreeView {
     if (tops.length) {
       const tid = this.pick("gt", tops), fields = agFields(A.template(tid)!.versions.at(-1)!.body), cops = this.contractOpts();
       gen = this.section("agr_generate", `<div class="acl-form">${this.select("agGt", "gt", "agr_f_template", tops)}${cops.length ? this.select("agGc", "gc", "agr_f_agreement", cops) : ""}</div>
-        ${cops.length ? `<div class="acl-acts">${this.btn("fill", "agr_fill_from")}</div>` : ""}<div class="acl-form">${fields.map((f, i) => this.field(`agV${i}`, `v_${f}`, agShown(f), agShown(f), "text", true)).join("")}</div>
+        ${cops.length ? `<div class="acl-acts">${this.btn("fill", "agr_fill_from")}</div>` : ""}<div class="acl-form">${fields.map((f, i) => this.field(`agV${i}`, `v_${f}`, agShown(f), AG_DAY.test(f) ? "2027-12-31" : agShown(f), "text", true)).join("")}</div>
         <div class="acl-acts">${this.btn("generate", "agr_generate_do", "primary")}</div>`, "agr_generate_rule");
     }
     const docs = A.docs.slice(-5).reverse().map((d) => [agrEsc(d.title), agrEsc(String(d.v)), agrEsc(d.at), `<span dir="ltr">${agrEsc(d.hash.slice(0, 12))}</span>`]);
@@ -140,7 +142,7 @@ export class AgreeView {
 
   // ---- bulk send and forms -------------------------------------------------------------------------------------------------------------
   private bulkGrid(fields: readonly string[]): DataGrid {
-    const cols: GridCol[] = [{ key: "signer", label: "ct_f_signer", kind: "text", format: "email" }, ...fields.map((f) => ({ key: `v_${f}`, label: `field:${f}`, kind: "text" as const }))];
+    const cols: GridCol[] = [{ key: "signer", label: "ct_f_signer", kind: "text", format: "email" }, ...fields.map((f) => ({ key: `v_${f}`, label: `field:${f}`, kind: AG_DAY.test(f) ? "date" as const : "text" as const }))];
     const same = this.bg.cols.length === cols.length && this.bg.cols.every((c, i) => c.key === cols[i]!.key);
     if (!same) { const g = new DataGrid("agb", cols, 2); this.bg = g; this.bgWhy = []; }
     return this.bg;
