@@ -340,7 +340,7 @@ WORDS = r"""() => {
     if (!b.getClientRects().length || b.closest('.ash-first, [aria-hidden="true"]')) continue;
     const walk = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-      const re = /\S+/g; let m;
+      const re = /[^\s-]+-?/g; let m;                          // a line may end after a hyphen (Step-free), never inside a word
       while ((m = re.exec(n.data))) {
         if (m[0].length < 2) continue;
         const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);

@@ -1314,7 +1314,7 @@
  "bs_q_offline": "Does my ticket work without internet?",
  "bs_a_offline": "Yes. Open it once, and it stays on your phone.",
  "bc_st_where": "Destination",
- "bc_st_all": "All destinations",
+ "bc_st_all": "Anywhere",
  "bc_st_arrive": "Check-in date",
  "bc_st_age": "Age of child {n}",
  "bc_st_rooms": "Rooms",
