@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "Да закрыцця можна прагаласаваць зноў. Лічыцца толькі апошні голас.",
   "vt_against": "Супраць",
@@ -29,6 +29,7 @@
   "vt_by_group": "Па групах",
   "vt_cast": "Аддаць голас",
   "vt_certified": "Засведчаны вынік",
+  "vt_change": "Рэшта",
   "vt_check": "Праверыць мой голас",
   "vt_check_no": "У спісе няма голасу з такой квітанцыяй.",
   "vt_chosen": "Выбрана: {n}.",

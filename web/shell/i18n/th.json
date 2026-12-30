@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -144,6 +144,7 @@
   "bd_zoom": "ซูม",
   "case_opened": "เปิดเรื่องขอความช่วยเหลือแล้ว คำตอบจะมาในแชท",
   "change": "เปลี่ยน",
+  "change_choice": "เปลี่ยน",
   "change_view": "เปลี่ยนมุมมอง",
   "chart_down": "ลดลง {pct}% จากต้นช่วงเวลา",
   "chart_flat": "ไม่เปลี่ยนแปลงจากต้นช่วงเวลา",

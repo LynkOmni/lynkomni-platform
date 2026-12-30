@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "Μπορείτε να ψηφίσετε ξανά ως το κλείσιμο. Μετρά μόνο η τελευταία ψήφος.",
   "vt_against": "Κατά",
@@ -29,6 +29,7 @@
   "vt_by_group": "Ανά ομάδα",
   "vt_cast": "Υποβολή της ψήφου μου",
   "vt_certified": "Πιστοποιημένο αποτέλεσμα",
+  "vt_change": "Ρέστα",
   "vt_check": "Έλεγχος της ψήφου μου",
   "vt_check_no": "Δεν υπάρχει ψήφος με αυτή την απόδειξη στη λίστα.",
   "vt_chosen": "Επιλεγμένοι: {n}.",

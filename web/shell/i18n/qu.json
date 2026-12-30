@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -144,6 +144,7 @@
   "bd_zoom": "Hatunyachiy",
   "case_opened": "Yanapay mañakuy kichasqa. Kutichiykunaqa Rimanakuykunapim chayamun.",
   "change": "Tikray",
+  "change_choice": "Vuelto",
   "change_view": "Qhawayta tikray",
   "chart_down": "Pachapa qallariyninmanta {pct}% uraykun.",
   "chart_flat": "Pachapa qallariyninmanta mana tikrasqa.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "אפשר להצביע שוב עד הסגירה. רק ההצבעה האחרונה נספרת.",
   "vt_against": "נגד",
@@ -29,6 +29,7 @@
   "vt_by_group": "לפי קבוצה",
   "vt_cast": "שליחת ההצבעה שלי",
   "vt_certified": "תוצאה מאושרת",
+  "vt_change": "שינוי",
   "vt_check": "בדיקת ההצבעה שלי",
   "vt_check_no": "אין ברשימה הצבעה עם הקבלה הזאת.",
   "vt_chosen": "נבחרו: {n}.",

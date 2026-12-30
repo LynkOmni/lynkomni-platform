@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "Pode votar de novo até ao fecho. Só conta o último voto.",
   "vt_against": "Contra",
@@ -29,6 +29,7 @@
   "vt_by_group": "Por grupo",
   "vt_cast": "Entregar o meu voto",
   "vt_certified": "Resultado certificado",
+  "vt_change": "Alterar",
   "vt_check": "Verificar o meu voto",
   "vt_check_no": "Nenhum voto com este recibo está na lista.",
   "vt_chosen": "Escolhidos: {n}.",

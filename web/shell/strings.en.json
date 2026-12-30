@@ -1638,5 +1638,6 @@
  "ip_c_not_understood": "I do not understand.",
  "ip_c_help": "I need help.",
  "ip_card": "Card",
- "ip_cash": "Cash"
+ "ip_cash": "Cash",
+ "change_choice": "Change"
 }

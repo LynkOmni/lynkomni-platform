@@ -160,7 +160,10 @@
    "ts/src/planmore.ts": "A photo of the hall to draw a layout on is read on the person's own device and never sent, so there is no upload to show (LynkLayout).",
    "ts/src/planview.ts": "A guest list is read on the host's own device into the layout, so there is no upload to show (LynkLayout).",
    "ts/src/soundview.ts": "The sound a person picks is read, edited and kept on their own device and never sent, so there is no upload to show (catalog/notice.v1.json sound_groups).",
-   "ts/src/queryview.ts": "A person's own list of search words is read on their own device and never sent, so there is no upload to show (ts/src/queryfile.ts)."
+   "ts/src/queryview.ts": "A person's own list of search words is read on their own device and never sent, so there is no upload to show (ts/src/queryfile.ts).",
+   "ts/src/voteaskview.ts": "Pictures and papers beside a question are checked on the organiser's own device and go only with Save, whose button shows its state (LynkVote).",
+   "ts/src/voteorgview.ts": "A list of voters is read on the organiser's own device into the table, so there is no upload to show (LynkVote).",
+   "ts/src/voteforwardview.ts": "The photo and paper of a person who was put forward are checked on their own device and go only with their yes, whose button shows its state (LynkVote)."
   },
   "no_draft": {
    "data-in=\"ck:l:address\"": "A buyer's delivery address on a pay page: the page may be open on a shared phone, so no copy is left on the device; the phone fills in its own saved address.",

@@ -613,7 +613,8 @@
     "approve",
     "rank"
    ]
-  }
+  },
+  "paper_mb": 10
  },
  "forward": {
   "agreed": "Every option on screen (owner, 29 December 2026), LynkVote piece 2.",

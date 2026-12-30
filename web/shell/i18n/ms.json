@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -144,6 +144,7 @@
   "bd_zoom": "Zum",
   "case_opened": "Kes sokongan dibuka. Jawapan akan masuk dalam Sembang.",
   "change": "Tukar",
+  "change_choice": "Tukar",
   "change_view": "Tukar paparan",
   "chart_down": "Turun {pct}% dari awal tempoh.",
   "chart_flat": "Tidak berubah dari awal tempoh.",

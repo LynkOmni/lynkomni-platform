@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Акаунт",
   "action_add": "Додати перший",
@@ -144,6 +144,7 @@
   "bd_zoom": "Масштаб",
   "case_opened": "Звернення до підтримки відкрито. Відповіді надійдуть у Чати.",
   "change": "Змінити",
+  "change_choice": "Змінити",
   "change_view": "Змінити вигляд",
   "chart_down": "Зниження на {pct}% від початку періоду.",
   "chart_flat": "Без змін від початку періоду.",

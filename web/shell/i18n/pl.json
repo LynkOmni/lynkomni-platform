@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -144,6 +144,7 @@
   "bd_zoom": "Powiększenie",
   "case_opened": "Zgłoszenie do pomocy otwarte. Odpowiedzi przyjdą w Czatach.",
   "change": "Zmień",
+  "change_choice": "Zmień",
   "change_view": "Zmień widok",
   "chart_down": "Spadek o {pct}% od początku okresu.",
   "chart_flat": "Bez zmian od początku okresu.",

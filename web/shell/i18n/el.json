@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Λογαριασμός",
   "action_add": "Προσθήκη του πρώτου",
@@ -144,6 +144,7 @@
   "bd_zoom": "Ζουμ",
   "case_opened": "Ανοίχτηκε υπόθεση υποστήριξης. Οι απαντήσεις έρχονται στις Συνομιλίες.",
   "change": "Αλλαγή",
+  "change_choice": "Ρέστα",
   "change_view": "Αλλαγή προβολής",
   "chart_down": "Μείωση {pct}% από την αρχή της περιόδου.",
   "chart_flat": "Αμετάβλητο από την αρχή της περιόδου.",

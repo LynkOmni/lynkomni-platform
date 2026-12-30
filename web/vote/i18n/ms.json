@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "Anda boleh mengundi semula sehingga ditutup. Hanya undi terakhir dikira.",
   "vt_against": "Bantah",
@@ -29,6 +29,7 @@
   "vt_by_group": "Mengikut kumpulan",
   "vt_cast": "Hantar undi saya",
   "vt_certified": "Keputusan disahkan",
+  "vt_change": "Tukar",
   "vt_check": "Semak undi saya",
   "vt_check_no": "Tiada undi dengan resit ini dalam senarai.",
   "vt_chosen": "Dipilih: {n}.",

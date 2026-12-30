@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "বন্ধ হওয়া পর্যন্ত আবার ভোট দিতে পারেন। শুধু শেষ ভোটটি গোনা হয়।",
   "vt_against": "বিপক্ষে",
@@ -29,6 +29,7 @@
   "vt_by_group": "দল অনুযায়ী",
   "vt_cast": "আমার ভোট জমা দিন",
   "vt_certified": "প্রত্যয়িত ফলাফল",
+  "vt_change": "পরিবর্তন করুন",
   "vt_check": "আমার ভোট যাচাই করুন",
   "vt_check_no": "এই রসিদের কোনো ভোট তালিকায় নেই।",
   "vt_chosen": "বাছাই করা হয়েছে: {n}।",

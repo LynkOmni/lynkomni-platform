@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "بند ٿيڻ تائين ٻيهر ووٽ ڏئي سگهو ٿا. رڳو آخري ووٽ ڳڻبو.",
   "vt_against": "خلاف",
@@ -29,6 +29,7 @@
   "vt_by_group": "گروپ موجب",
   "vt_cast": "منهنجو ووٽ وجهو",
   "vt_certified": "تصديق ٿيل نتيجو",
+  "vt_change": "تبديل ڪريو",
   "vt_check": "منهنجو ووٽ جانچيو",
   "vt_check_no": "هن رسيد وارو ڪو ووٽ فهرست ۾ ناهي.",
   "vt_chosen": "چونڊيل: {n}.",

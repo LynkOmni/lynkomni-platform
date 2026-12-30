@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Профил",
   "action_add": "Добавете първия",
@@ -144,6 +144,7 @@
   "bd_zoom": "Мащаб",
   "case_opened": "Случаят за поддръжка е отворен. Отговорите идват в Чатове.",
   "change": "Промени",
+  "change_choice": "Ресто",
   "change_view": "Смяна на изгледа",
   "chart_down": "Спад с {pct}% от началото на периода.",
   "chart_flat": "Без промяна от началото на периода.",

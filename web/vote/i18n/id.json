@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "Anda bisa memilih lagi sampai ditutup. Hanya suara terakhir yang dihitung.",
   "vt_against": "Menolak",
@@ -29,6 +29,7 @@
   "vt_by_group": "Menurut kelompok",
   "vt_cast": "Kirim suara saya",
   "vt_certified": "Hasil yang disahkan",
+  "vt_change": "Ubah",
   "vt_check": "Periksa suara saya",
   "vt_check_no": "Tidak ada suara dengan tanda terima ini di daftar.",
   "vt_chosen": "Dipilih: {n}.",

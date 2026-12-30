@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -144,6 +144,7 @@
   "bd_zoom": "Zoom",
   "case_opened": "Nabuksan ang support case. Darating ang mga sagot sa Chats.",
   "change": "Baguhin",
+  "change_choice": "Baguhin",
   "change_view": "Palitan ang view",
   "chart_down": "Bumaba nang {pct}% mula sa simula ng panahon.",
   "chart_flat": "Walang pagbabago mula sa simula ng panahon.",

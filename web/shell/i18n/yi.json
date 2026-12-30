@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "לייגט צו דעם ערשטן",
@@ -144,6 +144,7 @@
   "bd_zoom": "פֿאַרגרעסערן",
   "case_opened": "אַ הילף־פֿאַל איז געעפֿנט. ענטפֿערס קומען אין שמועסן.",
   "change": "ענדערן",
+  "change_choice": "ענדערן",
   "change_view": "ענדערן דעם אויסזע",
   "chart_down": "אַראָפּ {pct}% פֿון אָנהייב פּעריאָד.",
   "chart_flat": "ניט געביטן פֿון אָנהייב פּעריאָד.",

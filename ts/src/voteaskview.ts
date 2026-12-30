@@ -27,7 +27,7 @@ const vaMoney = (s: string): number => { const x = s.trim(); return /^(\d{1,12}|
 export const vaIsPdf = (b: Uint8Array): boolean => b.length > 8 && String.fromCharCode(...b.slice(0, 5)) === "%PDF-";
 
 export class VoteAsks {
-  rows: VaRow[] = [vaRow()]; private from: string | null = null; /** what was wrong with a chosen file, by its place */ private why = new Map<string, PfRead | null>(); /** pictures a person at LynkOmni looks at first: hidden until then */ private asked = new Set<string>();
+  rows: VaRow[] = [vaRow()]; private from: string | null = null; /** what was wrong with a chosen file, by its place */ private why = new Map<string, PfRead | null>(); /** pictures a person at LynkOmni looks at first: hidden until then */ private asked = new Set<string>(); private big = new Set<string>();
   constructor(private readonly L: VaLook) {}
   /** The questions of a vote that is being changed, or one empty question for a new vote. */
   load(v: VgElection | null, from: Omit<VgSetup, "opens" | "closes"> | null = null): void {
@@ -47,7 +47,7 @@ export class VoteAsks {
   private sel(k: number, f: string, label: string, on: string, all: readonly (readonly [string, string])[]): string { const { e, t } = this.L; return `<label class="of-field" for="${this.id(k, f)}"><span>${e(label)}</span><select id="${this.id(k, f)}" data-in="of:vg:q:${k}:${f}">${all.map(([x, w]) => `<option value="${e(x)}"${x === on ? " selected" : ""}>${e(t(w))}</option>`).join("")}</select></label>`; }
   private pick(k: number, f: string, label: string, pdf: boolean): string {
     const { e, t } = this.L, at = `${k}:${f}`, id = this.id(k, f), bad = this.why.get(at);
-    return `<div class="vg-pick"><label class="secondary bd-upload" for="${id}">${this.L.icon("ui-plus")}<span>${e(label)}</span></label><input class="bd-file" id="${id}" type="file" data-file="of:vg:q:${at}" accept="${pdf ? ".pdf" : ".png,.jpg,.jpeg,.webp"}">${this.asked.has(at) ? noticeHtml(t, { level: "info", text: t("bd_asked") }) : ""}${bad === undefined ? "" : bad ? pictureProblemsHtml(t, bad.problems, `of:vg:qfix:${at.replace(/:/g, ".")}`, id) : noticeHtml(t, { level: "error", text: t("vg_n_paper"), field: id, how: t("vg_n_paper_how") })}</div>`;
+    return `<div class="vg-pick"><label class="secondary bd-upload" for="${id}">${this.L.icon("ui-plus")}<span>${e(label)}</span></label><input class="bd-file" id="${id}" type="file" data-file="of:vg:q:${at}" accept="${pdf ? ".pdf" : ".png,.jpg,.jpeg,.webp"}">${this.asked.has(at) ? noticeHtml(t, { level: "info", text: t("bd_asked") }) : ""}${bad === undefined ? "" : bad ? pictureProblemsHtml(t, bad.problems, `of:vg:qfix:${at.replace(/:/g, ".")}`, id) : noticeHtml(t, { level: "error", text: t(this.big.has(at) ? "bi_why_size" : "vg_n_paper"), field: id, how: t("vg_n_paper_how") })}</div>`;
   }
   private got(k: number, f: string, inner: string, name: string): string { return `<div class="vg-got">${inner}${this.L.btn(`qdrop:${k}:${f}`, "of_grid_remove_short", "link", name)}</div>`; }
   private paper(p: VaPaper): string { return `<span class="vg-paper">${this.L.icon("ui-doc")}<bdi data-names="off">${this.L.e(p.name)}</bdi></span>`; }
@@ -98,7 +98,7 @@ export class VoteAsks {
     this.drawn = draw; const [a = "", f = "", n = ""] = rest.split(":"), r = this.rows[Number(a)]; if (!r) return;
     if (f === "photo") { this.asked.delete(rest); pfRead(n === "" ? "cover" : "avatar", file, file.name, [], (got) => { this.took(rest, got); draw(); }); return; }
     void file.arrayBuffer().then((buf) => {
-      const b = new Uint8Array(buf); if (!vaIsPdf(b)) { this.why.set(rest, null); draw(); return; } this.why.delete(rest); let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
+      const b = new Uint8Array(buf), heavy = b.length > VBALLOT.paper_mb * 1048576; if (heavy) this.big.add(rest); else this.big.delete(rest); if (heavy || !vaIsPdf(b)) { this.why.set(rest, null); draw(); return; } this.why.delete(rest); let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
       const p = { name: [...file.name.replace(/\.pdf$/i, "")].slice(0, VBALLOT.longest.paper).join(""), file: `data:application/pdf;base64,${btoa(s)}` }; if (n === "") { if (r.papers.length < VBALLOT.most_papers) r.papers.push(p); } else { while (r.names.length <= Number(n)) r.names.push(vaName()); r.names[Number(n)]!.paper = p; } draw();
     });
   }

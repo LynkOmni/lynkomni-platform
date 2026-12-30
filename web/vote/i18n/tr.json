@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "Kapanana kadar yeniden oy verebilirsiniz. Yalnızca son oyunuz sayılır.",
   "vt_against": "Aleyhte",
@@ -29,6 +29,7 @@
   "vt_by_group": "Gruba göre",
   "vt_cast": "Oyumu gönder",
   "vt_certified": "Onaylı sonuç",
+  "vt_change": "Değiştir",
   "vt_check": "Oyumu kontrol et",
   "vt_check_no": "Listede bu belgeyle bir oy yok.",
   "vt_chosen": "Seçilen: {n}.",

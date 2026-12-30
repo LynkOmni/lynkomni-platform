@@ -13028,6 +13028,45 @@
    "report": "tests/test_johnny_vot_ballot.py; project doc claude/lynkomni-lynkvote-tasks.md"
   },
   {
+   "id": "VOT-42",
+   "title": "A board of two, from the first name to the count",
+   "does": "Three supporters are needed: three people are asked, two say yes, the ballot has 2 of 4 names, and six votes end 4 to 2.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_forward.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-43",
+   "title": "A snooper looks for members",
+   "does": "Ten names, five of members and five invented: the same answer 10 times; only the organiser sees the five invented ones.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_forward.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-44",
+   "title": "A late change of mind",
+   "does": "A listed person steps back: she is off the ballot, nobody can bring her yes back, and nothing about her stays on it.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_forward.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
    "id": "ACA-01",
    "title": "Safety training for 3,000 workers on 40 sites",
    "does": "Joiners, leavers, reminders and managers told once. due 3 February 40 sites of 75, all 30 days ahead 14 days left: nothing new to say 7 days left: 40 × 5 = 200, less the one who left, plus the newcomer's first reminder (due 24 February, 28 days) 3,000 - 1 left + 1 new; 2,800 of 3,000 = 93.33% a manager sees their own site only",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "Do zamknięcia możesz głosować ponownie. Liczy się tylko ostatni głos.",
   "vt_against": "Przeciw",
@@ -29,6 +29,7 @@
   "vt_by_group": "Według grup",
   "vt_cast": "Oddaj mój głos",
   "vt_certified": "Wynik poświadczony",
+  "vt_change": "Zmień",
   "vt_check": "Sprawdź mój głos",
   "vt_check_no": "Na liście nie ma głosu z tym potwierdzeniem.",
   "vt_chosen": "Wybrano: {n}.",

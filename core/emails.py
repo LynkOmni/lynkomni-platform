@@ -261,9 +261,10 @@ def problems():
     for k in KINDS.values():
         if k["basis"] in ("security", "safety") and "email" in k["channels"] and stream_of(k["sender"])["optional"]:
             out.append(f"{k['id']}: a safety message never shares the news stream")
-    known = {"account": _ADDR["account_paths"], "app": _ADDR["app_paths"], "staff": _ADDR["staff_paths"], "": _ADDR["website_paths"]}
+    known = {"account": _ADDR["account_paths"], "app": _ADDR["app_paths"], "staff": _ADDR["staff_paths"], "": _ADDR["website_paths"],
+             "vote": list(_load("catalog", "vote.v1.json")["forward"]["address"].values())}
     for p in [b[1] for b in REG["buttons"].values()] + list(REG["open_at"].values()):
-        m = re.fullmatch(r"https://(?:(app|staff)\.)?lynkomni\.com(/.*)", p)
+        m = re.fullmatch(r"https://(?:(app|staff|vote)\.)?lynkomni\.com(/.*)", p)
         if (m.group(2) if m else p) not in known[(m.group(1) or "") if m else "account"]:
             out.append(f"{p}: no such page")
     out += [f"{k}: no such message" for k in REG["open_at"] if k not in KINDS]

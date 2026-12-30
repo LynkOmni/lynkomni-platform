@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -144,6 +144,7 @@
   "bd_zoom": "확대",
   "case_opened": "지원 요청이 접수되었습니다. 답변은 채팅으로 옵니다.",
   "change": "변경",
+  "change_choice": "변경",
   "change_view": "보기 변경",
   "chart_down": "기간 시작 대비 {pct}% 감소.",
   "chart_flat": "기간 시작 대비 변동 없음.",

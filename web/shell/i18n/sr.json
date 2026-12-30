@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Налог",
   "action_add": "Додај први",
@@ -144,6 +144,7 @@
   "bd_zoom": "Зумирање",
   "case_opened": "Случај подршке отворен. Одговори стижу у Разговоре.",
   "change": "Промени",
+  "change_choice": "Кусур",
   "change_view": "Промени приказ",
   "chart_down": "Мање за {pct}% од почетка периода.",
   "chart_flat": "Непромењено од почетка периода.",

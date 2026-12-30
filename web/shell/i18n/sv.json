@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -144,6 +144,7 @@
   "bd_zoom": "Zooma",
   "case_opened": "Supportärende öppnat. Svaren kommer i Chattar.",
   "change": "Ändra",
+  "change_choice": "Växel",
   "change_view": "Byt vy",
   "chart_down": "Ned {pct}% från periodens början.",
   "chart_flat": "Oförändrat från periodens början.",

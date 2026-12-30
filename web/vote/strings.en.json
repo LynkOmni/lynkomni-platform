@@ -173,5 +173,6 @@
  "vt_fw_name": "Name",
  "vt_me_reason": "Reason",
  "vt_fw_take": "Withdraw my support",
- "vt_me_over": "The time to answer is over."
+ "vt_me_over": "The time to answer is over.",
+ "vt_change": "Change"
 }

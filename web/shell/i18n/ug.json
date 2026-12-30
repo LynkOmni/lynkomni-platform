@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "ھېسابات",
   "action_add": "تۇنجىسىنى قوشۇڭ",
@@ -144,6 +144,7 @@
   "bd_zoom": "چوڭايتىش",
   "case_opened": "قوللاش ئىلتىماسى ئېچىلدى. جاۋابلار پاراڭلاردا كېلىدۇ.",
   "change": "ئۆزگەرتىش",
+  "change_choice": "ئۆزگەرتىش",
   "change_view": "كۆرۈنۈشنى ئۆزگەرتىش",
   "chart_down": "مەزگىل بېشىدىن {pct}% چۈشتى.",
   "chart_flat": "مەزگىل بېشىدىن ئۆزگەرمىدى.",

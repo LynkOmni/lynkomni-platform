@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -144,6 +144,7 @@
   "bd_zoom": "জুম",
   "case_opened": "সহায়তা অনুরোধ খোলা হয়েছে। উত্তর চ্যাটে আসবে।",
   "change": "পরিবর্তন করুন",
+  "change_choice": "পরিবর্তন করুন",
   "change_view": "দৃশ্য বদলান",
   "chart_down": "সময়কালের শুরু থেকে {pct}% কমেছে।",
   "chart_flat": "সময়কালের শুরু থেকে অপরিবর্তিত।",

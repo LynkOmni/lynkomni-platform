@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -144,6 +144,7 @@
   "bd_zoom": "አጉላ",
   "case_opened": "የድጋፍ ጉዳይ ተከፍቷል። መልሶች በውይይቶች ውስጥ ይመጣሉ።",
   "change": "ቀይር",
+  "change_choice": "ቀይር",
   "change_view": "እይታን ይቀይሩ",
   "chart_down": "ከወቅቱ መጀመሪያ {pct}% ቀንሷል።",
   "chart_flat": "ከወቅቱ መጀመሪያ አልተለወጠም።",

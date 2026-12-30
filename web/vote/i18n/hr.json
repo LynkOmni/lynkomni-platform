@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "Do zatvaranja možeš glasati ponovno. Vrijedi samo zadnji glas.",
   "vt_against": "Protiv",
@@ -29,6 +29,7 @@
   "vt_by_group": "Po skupini",
   "vt_cast": "Predaj moj glas",
   "vt_certified": "Potvrđen rezultat",
+  "vt_change": "Ostatak",
   "vt_check": "Provjeri moj glas",
   "vt_check_no": "Na popisu nema glasa s ovom potvrdom.",
   "vt_chosen": "Odabrano: {n}.",

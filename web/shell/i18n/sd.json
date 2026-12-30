@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -144,6 +144,7 @@
   "bd_zoom": "زوم",
   "case_opened": "مدد جو ڪيس کلي ويو. جواب چيٽن ۾ ايندا.",
   "change": "تبديل ڪريو",
+  "change_choice": "تبديل ڪريو",
   "change_view": "ڏيک بدلايو",
   "chart_down": "مدت جي شروعات کان {pct}% گهٽتائي.",
   "chart_flat": "مدت جي شروعات کان ڪا تبديلي ناهي.",

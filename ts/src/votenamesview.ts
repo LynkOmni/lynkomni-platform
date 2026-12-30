@@ -56,7 +56,7 @@ export class VoteNamesView {
     const add = r.made || !before ? "" : part("vg_fw_add", `<div class="acl-form">${qs.length > 1 ? `<label class="of-field" for="vgn-q"><span>${e(t("vg_q_ask"))}</span><select id="vgn-q" data-in="of:vg:n:q">${qs.map((q) => `<option value="${e(q.id)}"${this.f["q"] === q.id ? " selected" : ""}>${e(q.title)}</option>`).join("")}</select></label>` : ""}${this.box("ref", "vg_fw_person", "", "Amina", "text", " data-must")}</div>${acts(btn("nadd", "vg_fw_ask", "primary"))}`, "vg_fw_add_rule");
     const make = r.made ? noticeHtml(t, { level: "success", text: t("vg_fw_made") }) : before ? part("vg_fw_make", acts(btn("nballot", "vg_fw_make", "primary")), "vg_fw_make_rule") : "";
     const try_ = this.sample && !r.made && before ? `<section class="of-form">${acts(w === "open" ? btn("nsome", "vg_fw_some") : "", w !== "over" ? btn("njump", "vg_skip") : "")}</section>` : "";
-    return `${rule}${facts}${refuse}${lists}${lost}${add}${make}${try_}`;
+    return `${rule}${v.roll.length || r.made ? "" : noticeHtml(t, { level: "warning", text: t("vg_f_empty_roll") })}${facts}${refuse}${lists}${lost}${add}${make}${try_}`;
   }
   sample = false;
   input(k: string, value: string): void { this.f[k] = value; }

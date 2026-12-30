@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "Bạn có thể bỏ phiếu lại cho đến khi đóng. Chỉ phiếu cuối được tính.",
   "vt_against": "Phản đối",
@@ -29,6 +29,7 @@
   "vt_by_group": "Theo nhóm",
   "vt_cast": "Gửi phiếu của tôi",
   "vt_certified": "Kết quả đã chứng nhận",
+  "vt_change": "Đổi",
   "vt_check": "Kiểm tra phiếu của tôi",
   "vt_check_no": "Không có phiếu nào với biên nhận này trong danh sách.",
   "vt_chosen": "Đã chọn: {n}.",

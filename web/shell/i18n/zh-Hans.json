@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -144,6 +144,7 @@
   "bd_zoom": "缩放",
   "case_opened": "已提交支持请求。回复将显示在聊天中。",
   "change": "更改",
+  "change_choice": "更改",
   "change_view": "更改视图",
   "chart_down": "比期初下降 {pct}%。",
   "chart_flat": "与期初持平。",

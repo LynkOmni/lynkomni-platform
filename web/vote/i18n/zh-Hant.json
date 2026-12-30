@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "截止前可以重新投票，只計最後一票。",
   "vt_against": "反對",
@@ -29,6 +29,7 @@
   "vt_by_group": "依群體",
   "vt_cast": "投出我的票",
   "vt_certified": "經認證的結果",
+  "vt_change": "變更",
   "vt_check": "查核我的投票",
   "vt_check_no": "名單上沒有此回執的選票。",
   "vt_chosen": "已選：{n}。",

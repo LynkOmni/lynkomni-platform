@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "Wisq'akunankama yapamanta votayta atinki. Qhipa votollam yupasqa.",
   "vt_against": "Mana nini",
@@ -29,6 +29,7 @@
   "vt_by_group": "Qutunkama",
   "vt_cast": "Votoyta churay",
   "vt_certified": "Chiqaqchasqa tukusqan",
+  "vt_change": "Vuelto",
   "vt_check": "Votoyta qhaway",
   "vt_check_no": "Kay chaskisqa rapiyuq voto manam listapi kanchu.",
   "vt_chosen": "Akllasqa: {n}.",

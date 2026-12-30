@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Compte",
   "action_add": "Ajouter le premier",
@@ -144,6 +144,7 @@
   "bd_zoom": "Zoom",
   "case_opened": "Demande d'assistance ouverte. Les réponses arrivent dans Discussions.",
   "change": "Modifier",
+  "change_choice": "Modifier",
   "change_view": "Changer l'affichage",
   "chart_down": "En baisse de {pct} % depuis le début de la période.",
   "chart_flat": "Inchangé depuis le début de la période.",

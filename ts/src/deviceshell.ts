@@ -106,7 +106,7 @@ export class DeviceShell {
     if (p === "locale") {
       const l = this.h.locale();
       body = `<div class="dsh-locale" role="dialog" aria-modal="true" aria-labelledby="dshLocaleT"><h2 id="dshLocaleT">${SH.esc(t("locale_title"))}</h2><dl><dt>${SH.esc(t("language"))}</dt><dd>${SH.esc(l.language)}</dd><dt>${SH.esc(t("region"))}</dt><dd>${SH.esc(l.region)}</dd><dt>${SH.esc(t("currency"))}</dt><dd>${SH.esc(l.currency)}</dd></dl>
-        <button class="dsh-primary" data-act="dsh:localeok">${SH.esc(t("looks_right"))}</button>${l.english ? "" : `<button class="dsh-secondary" data-act="dsh:english" lang="en" dir="ltr">English</button>`}<button class="dsh-link" data-act="dsh:localechange">${SH.esc(t("change"))}</button><p class="dsh-note">${SH.esc(t("presentation_only"))}</p></div>`;
+        <button class="dsh-primary" data-act="dsh:localeok">${SH.esc(t("looks_right"))}</button>${l.english ? "" : `<button class="dsh-secondary" data-act="dsh:english" lang="en" dir="ltr">English</button>`}<button class="dsh-link" data-act="dsh:localechange">${SH.esc(t("change_choice"))}</button><p class="dsh-note">${SH.esc(t("presentation_only"))}</p></div>`;
     } else if (p === "search") {
       // MENU ORDER part 6 point 4: LynkAssist's "Where is …?" opens the menu at that item and highlights it once
       const where = this.q.trim() ? [{ id: "where", kind: "action" as const, title: t("mo_where_is", { thing: this.q.trim() }), act: `dsh:where:${this.q.trim()}`, icon: "product-assist" }] : [];

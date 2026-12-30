@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "До затварања можете гласати поново. Важи само последњи глас.",
   "vt_against": "Против",
@@ -29,6 +29,7 @@
   "vt_by_group": "По групи",
   "vt_cast": "Предај мој глас",
   "vt_certified": "Потврђен резултат",
+  "vt_change": "Кусур",
   "vt_check": "Провери мој глас",
   "vt_check_no": "На списку нема гласа са овом потврдом.",
   "vt_chosen": "Изабрано: {n}.",

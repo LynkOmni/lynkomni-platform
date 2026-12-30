@@ -87,9 +87,9 @@ export function vtReviewHtml(v: VtBallotView | readonly VtBallotView[], o: VtLoo
   const { t } = o, all = Array.isArray(v) ? (v as readonly VtBallotView[]) : [v as VtBallotView], one = all.length === 1, a = all[0]!;
   const part = (x: VtBallotView, k: number): string => {
     const warn = x.look.warn === "blank" ? vtSay(o, "warning", t("vt_w_blank")) : x.look.warn ? vtSay(o, "info", t("vt_w_some")) : "", got = vtPickedHtml(x, x.look.values ?? [], o);
-    return one ? `${got}${warn}` : `<div class="vt-part"><div class="vt-top"><h2 data-names="off">${o.esc(x.question || x.title)}</h2>${busy ? "" : `<button type="button" class="vt-link" data-act="vt:at:${k}" aria-label="${o.esc(`${t("change")}: ${x.question || x.title}`)}">${o.esc(t("change"))}</button>`}</div>${got}${warn}</div>`;
+    return one ? `${got}${warn}` : `<div class="vt-part"><div class="vt-top"><h2 data-names="off">${o.esc(x.question || x.title)}</h2>${busy ? "" : `<button type="button" class="vt-link" data-act="vt:at:${k}" aria-label="${o.esc(`${t("vt_change")}: ${x.question || x.title}`)}">${o.esc(t("change"))}</button>`}</div>${got}${warn}</div>`;
   };
-  return vtCard(`${vtHead(o, a.title, t("vt_review"))}${all.map(part).join("")}${busy ? `<p class="vt-note" role="status">${o.icon("ui-lock")}<span>${o.esc(t("vt_locking"))}</span></p>` : `<div class="vt-acts">${vtBtn(o, "cast", t("vt_cast"), true)}${one ? vtBtn(o, "go:ballot", t("change")) : ""}${vtBtn(o, "test", t("vt_test"), false, vtOff(o))}</div>`}<p class="vt-note">${o.icon("ui-lock")}<span>${o.esc(t("vt_secret"))}</span></p>`, a.large ? "vt-big" : "");
+  return vtCard(`${vtHead(o, a.title, t("vt_review"))}${all.map(part).join("")}${busy ? `<p class="vt-note" role="status">${o.icon("ui-lock")}<span>${o.esc(t("vt_locking"))}</span></p>` : `<div class="vt-acts">${vtBtn(o, "cast", t("vt_cast"), true)}${one ? vtBtn(o, "go:ballot", t("vt_change")) : ""}${vtBtn(o, "test", t("vt_test"), false, vtOff(o))}</div>`}<p class="vt-note">${o.icon("ui-lock")}<span>${o.esc(t("vt_secret"))}</span></p>`, a.large ? "vt-big" : "");
 }
 
 // ---- the test on a second device, and the receipt ------------------------------------------------------------------------------------

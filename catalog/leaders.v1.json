@@ -5420,9 +5420,9 @@
     {
      "id": "put_forward",
      "leader": "Voters put people forward, who accept and add words and a photo",
-     "lynkomni": "The rules are drawn up in the options table; each person says yes themselves before they are listed",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Voters put names forward for each question; nobody stands without their own yes on their own private address; each adds words, a photo, a video and a paper in the same room; a refusal carries its reason; a name on no list is told to the organiser alone; one press makes the ballot and deletes who supported whom",
+     "built": true,
+     "where": "core/vote_forward.py, services/vote_forward.py, vote_automations.py, ts/src/voteforward.ts, voteforwardview.ts, votenamesview.ts"
     },
     {
      "id": "running_a_vote",
@@ -5488,7 +5488,10 @@
     "VOT-38",
     "VOT-39",
     "VOT-40",
-    "VOT-41"
+    "VOT-41",
+    "VOT-42",
+    "VOT-43",
+    "VOT-44"
    ],
    "status": "compared",
    "compared": "2026-12-22"

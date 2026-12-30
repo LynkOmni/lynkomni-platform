@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "تا پایان می‌توانید دوباره رأی بدهید. فقط آخرین رأی شمرده می‌شود.",
   "vt_against": "مخالف",
@@ -29,6 +29,7 @@
   "vt_by_group": "بر پایه گروه",
   "vt_cast": "ثبت رأی من",
   "vt_certified": "نتیجه تأییدشده",
+  "vt_change": "تغییر",
   "vt_check": "بررسی رأی من",
   "vt_check_no": "رأیی با این رسید در فهرست نیست.",
   "vt_chosen": "انتخاب‌شده: {n}.",

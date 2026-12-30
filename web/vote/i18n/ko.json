@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "마감 전까지 다시 투표할 수 있습니다. 마지막 표만 셉니다.",
   "vt_against": "반대",
@@ -29,6 +29,7 @@
   "vt_by_group": "집단별",
   "vt_cast": "내 표 보내기",
   "vt_certified": "인증된 결과",
+  "vt_change": "변경",
   "vt_check": "내 표 확인하기",
   "vt_check_no": "이 접수증의 표가 목록에 없습니다.",
   "vt_chosen": "선택됨: {n}.",

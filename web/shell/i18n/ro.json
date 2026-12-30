@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -144,6 +144,7 @@
   "bd_zoom": "Zoom",
   "case_opened": "Caz de asistență deschis. Răspunsurile vin în Conversații.",
   "change": "Schimbați",
+  "change_choice": "Rest",
   "change_view": "Schimbați vizualizarea",
   "chart_down": "În scădere cu {pct}% față de începutul perioadei.",
   "chart_flat": "Neschimbat față de începutul perioadei.",

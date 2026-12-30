@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -144,6 +144,7 @@
   "bd_zoom": "بزرگ‌نمایی",
   "case_opened": "درخواست پشتیبانی باز شد. پاسخ‌ها در گفتگوها می‌آیند.",
   "change": "تغییر",
+  "change_choice": "تغییر",
   "change_view": "تغییر نما",
   "chart_down": "{pct}٪ کاهش از ابتدای دوره.",
   "chart_flat": "بدون تغییر از ابتدای دوره.",

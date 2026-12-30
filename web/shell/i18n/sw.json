@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "e2e7b390ed9401bb7f10efc9c2341d1d453c7fd36edfa16137bea8480d19843f",
+ "source_sha256": "f1ad49c5cf4deac6106138903c25c173a5fe1d2f16f87bf75100d6575560b639",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -144,6 +144,7 @@
   "bd_zoom": "Kuza",
   "case_opened": "Ombi la msaada limefunguliwa. Majibu yanakuja kwenye Mazungumzo.",
   "change": "Badilisha",
+  "change_choice": "Badilisha",
   "change_view": "Badili mwonekano",
   "chart_down": "Imeshuka {pct}% tangu mwanzo wa kipindi.",
   "chart_flat": "Haijabadilika tangu mwanzo wa kipindi.",

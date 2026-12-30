@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "325a1e03f00adac93954f1a9d084ad44dd569f8ef0baa8bdb7f47cead9ce6f1f",
+ "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
  "texts": {
   "vt_again": "U kunt opnieuw stemmen tot de sluiting. Alleen uw laatste stem telt.",
   "vt_against": "Tegen",
@@ -29,6 +29,7 @@
   "vt_by_group": "Per groep",
   "vt_cast": "Mijn stem uitbrengen",
   "vt_certified": "Bevestigd resultaat",
+  "vt_change": "Wijzigen",
   "vt_check": "Mijn stem controleren",
   "vt_check_no": "Er staat geen stem met dit bewijs op de lijst.",
   "vt_chosen": "Gekozen: {n}.",
