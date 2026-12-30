@@ -22,15 +22,15 @@ export class LiveGateSetup {
   private note(what: "site_set" | "people_set" | "held_open", by: string, ref: string): GtRes { this.g.log.push({ t: this.g.now(), what, by, ref }); return { ok: true, id: ref }; }
 
   // ---- the site
-  site(id: string, x: { name?: string; spaces?: number | null; exit_min?: number; hours?: GtHours[] | null; say?: string }, by: string): GtRes {
+  site(id: string, x: { name?: string; spaces?: number | null; exit_min?: number; own_cars?: number; hours?: GtHours[] | null; say?: string }, by: string): GtRes {
     const s = this.g.site(id); if (!s) return sNo("no_site"); if (!this.may(by)) return sNo("not_allowed"); if (x.name !== undefined && !x.name.trim()) return sNo("name_missing");
-    if ((x.spaces != null && !sWhole(x.spaces, 100_000)) || (x.exit_min !== undefined && !sWhole(x.exit_min, 120))) return sNo("not_whole"); if (x.hours && !suHours(x.hours)) return sNo("times");
+    if ((x.spaces != null && !sWhole(x.spaces, 100_000)) || (x.exit_min !== undefined && !sWhole(x.exit_min, 120)) || (x.own_cars !== undefined && !sWhole(x.own_cars, 20))) return sNo("not_whole"); if (x.hours && !suHours(x.hours)) return sNo("times");
     if (x.name !== undefined) s.name = x.name.trim().slice(0, 60); if (x.spaces === null) delete s.spaces; else if (x.spaces !== undefined) s.spaces = x.spaces; if (x.exit_min !== undefined) s.exit_s = x.exit_min * 60;
-    if (x.hours === null) delete s.hours; else if (x.hours) s.hours = x.hours; if (x.say !== undefined) { const w = x.say.trim().slice(0, 60); if (w) s.say = w; else delete s.say; } return this.note("site_set", by, id);
+    if (x.own_cars !== undefined) s.own_cars = x.own_cars; if (x.hours === null) delete s.hours; else if (x.hours) s.hours = x.hours; if (x.say !== undefined) { const w = x.say.trim().slice(0, 60); if (w) s.say = w; else delete s.say; } return this.note("site_set", by, id);
   }
   /** The longest a visitor's pass of this kind lasts here, in days; only shorter than LynkGate's own limit. */
   passDays(site: string, kind: string, days: number, by: string): GtRes {
-    const s = this.g.site(site), most = (GATE_RULES.pass.max_days as Record<string, number>)[kind]; if (!s || most === undefined) return sNo("no_site"); if (!this.may(by)) return sNo("not_allowed"); if (!sWhole(days, most) || !days) return sNo("not_whole");
+    const s = this.g.site(site), R = GATE_RULES.pass, most = kind === "weekly" ? R.weekly_days : kind === "family" ? R.family_days : (R.max_days as Record<string, number>)[kind]; if (!s || most === undefined) return sNo("no_site"); if (!this.may(by)) return sNo("not_allowed"); if (!sWhole(days, most) || (!days && kind !== "weekly" && kind !== "family")) return sNo("not_whole");
     s.pass_days = { ...(s.pass_days ?? {}), [kind]: days }; return this.note("site_set", by, site);
   }
   // ---- prices

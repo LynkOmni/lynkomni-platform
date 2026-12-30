@@ -54,6 +54,10 @@ export class LiveGatePlace {
     if (paid !== this.due(p)) return ghNo("amount"); const until = this.g.now() + a.days * 86_400, r = this.g.addAccount({ name: p.who, kind: "allowed", site: a.site, plates: [this.plates.get(id)!], until }, by); if (!r.ok) return r;
     p.state = "held"; p.until = until; p.account = r.id!; this.plates.delete(id); return { ok: true, id };
   }
+  /** From when a permit may be kept for another time, and what it costs then: the price of today. */
+  renewFrom(p: GhPermit): number { return (p.until ?? 0) - GATE_RULES.home.renew_s; }
+  /** Kept for another time: paid first, and the new time begins when the old one ends, so no day is lost. */
+  renew(id: string, paid: number): GtRes { const p = this.permits.find((x) => x.id === id), a = p && this.areas.find((x) => x.id === p.area); this.tick(); if (!p || !a || p.state !== "held") return ghNo("no_permit"); if (this.g.now() < this.renewFrom(p)) return ghNo("not_yet"); if (paid !== a.price) return ghNo("amount"); p.until = p.until! + a.days * 86_400; const c = this.g.account(p.account!); if (c) c.until = p.until; return { ok: true, id }; }
   stop(id: string, by: string): GtRes { const p = this.permits.find((x) => x.id === id); if (!p || !["waiting", "offered", "held"].includes(p.state)) return ghNo("no_permit"); if (p.who !== by && !this.may(by, "manage")) return ghNo("not_allowed"); this.finish(p, "ended"); this.tick(); return { ok: true, id }; }
   private finish(p: GhPermit, s: "ended" | "passed_on"): void { p.state = s; this.plates.delete(p.id); const a = p.account && this.g.account(p.account); if (a) a.closed = true; }
   /** Permits that ended and offers nobody answered go to the next in line. */

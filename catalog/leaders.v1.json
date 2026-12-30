@@ -4598,6 +4598,13 @@
    ],
    "gaps": [
     {
+     "id": "resident_side",
+     "leader": "Residents invite for any day, a delivery or every week, share keys, look after their vehicles and answer when somebody is at the gate",
+     "lynkomni": "All of it from the phone; a hired car and a family key end by themselves, no answer is never a yes, a person sees that a visitor came in and never where they are, and a company in the building looks after its own vehicles",
+     "built": true,
+     "where": "ts/src/gatehomelive.ts, ts/src/gatehome.ts"
+    },
+    {
      "id": "owner_setup",
      "leader": "An owner sets prices, opening hours, lanes, people, companies in the building, permits and what the desk sells",
      "lynkomni": "All of it on one screen; a new price shows what people would pay before it starts, a car inside keeps the price it saw, the last way out can never be removed, and only a code and the last two signs of a plate are kept",

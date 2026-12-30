@@ -18,6 +18,10 @@ import { LiveGate } from "../../../ts/src/gatelive.js";
 import { LiveGatePlace } from "../../../ts/src/gateplacelive.js";
 import { LiveMyGates } from "../../../ts/src/gatemine.js";
 import { LiveRoadCharge } from "../../../ts/src/gateroadlive.js";
+import { LiveGateHome } from "../../../ts/src/gatehomelive.js";
+import { gateHome } from "../../../ts/src/gatehome.js";
+import { LiveGateSpots } from "../../../ts/src/gatespotslive.js";
+import { wireEmails } from "../../../ts/src/emailfield.js";
 import { gpAct, gpFresh, gpHtml } from "../../../ts/src/gatepass.js";
 import type { GpLook, GpTab } from "../../../ts/src/gatepass.js";
 import { FleetMap } from "../../../ts/src/fleetmap.js";
@@ -42,7 +46,7 @@ let SHIFT = 0;
 const now = (): number => Math.floor(Date.now() / 1000) + SHIFT;
 /** The country's own clock, as seconds from UTC, so a visitor's day starts and ends where the gate is. */
 const offset = (): number => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: C.pack().tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(now() * 1000).map((x) => [x.type, Number(x.value)])); return Math.round((Date.UTC(p["year"]!, p["month"]! - 1, p["day"], p["hour"], p["minute"]) / 1000 - now()) / 900) * 900; };
-let G: LiveGate, PL: LiveGatePlace, M: LiveMyGates, HOME: GpLook["home"], AREA = "", OTHER = "", SITES: Record<string, string> = {}, LANE = { in: "", out: "" };
+let G: LiveGate, PL: LiveGatePlace, M: LiveMyGates, HOME: GpLook["home"], AREA = "", OTHER = "", PARK = "", B: LiveGateSpots, HOM: LiveGateHome, SITES: Record<string, string> = {}, LANE = { in: "", out: "" };
 /** Toll roads by phone. The sample roads have made-up names; the drives come from the buttons beside the phone. */
 const ROADS = [{ id: "r1", name: "Hill Road", metres: 11_132 }, { id: "r2", name: "River Bridge", metres: 2_400 }, { id: "r3", name: "Coast Road", metres: 24_800 }];
 let RD: LiveRoadCharge, SEQ = 0, QUEUE: { seq: number; stretch: string; t: number; sure: boolean }[] = [];
@@ -63,6 +67,7 @@ function seed(): void {
   G.account(wallet)!.balance = 2000;
   for (const [back, hours] of [[50, 2], [26, 5]] as const) { SHIFT = -back * H; G.arrive(LANE.in, { plate: "LK 317 B" }); G.through(G.open(LANE.in).id!, 1); SHIFT = -(back - hours) * H; G.arrive(LANE.out, { plate: "LK 317 B" }); const o = G.open(LANE.out); if (o.id) G.through(o.id, 1); }
   SHIFT = -Math.round(2.4 * H); G.arrive(LANE.in, { plate: PLATE }); const s = G.open(LANE.in); G.through(s.id!, 1); M.stays.push(s.ticket!); SHIFT = 0;
+  PARK = park; B = new LiveGateSpots(G); B.addRow({ site: park, level: "1", row: "A", first: 1, count: 8, kind: "any", walk_m: 20 }, "m1"); B.addRow({ site: park, level: "1", row: "E", first: 1, count: 3, kind: "charging", walk_m: 15 }, "m1"); HOM = new LiveGateHome(M, B); GH.reset();
   PL.park({ site: park, code: "41", spot: "B4", before: ["1", "2", "3", "4"] }, "v1");
   SEQ = 0; QUEUE = []; RD = new LiveRoadCharge(ROADS, { classes: { car: 0 }, per_km: { car: 12 } }, who, now);
   AREA = PL.addArea({ site: park, name: "A", permits: 1, days: 30, price: 3000 }, "m1").id!; OTHER = PL.ask(AREA, "x", "LK 880 X").id!;
@@ -75,7 +80,10 @@ function onMap(el: HTMLElement): void {
   const slot = el.querySelector<HTMLElement>("[data-gatemap]"); if (!slot) return; LINES ??= Object.fromEntries(ROADS.map((r) => [r.id, mrWay(mwLand(), ...ENDS[r.id]!, now()).line]));
   const show = gmShow(ROADS.map((r) => ({ id: r.id, name: r.name, line: LINES![r.id]! })), Object.values(SITES).map((n) => ({ id: n, name: n, at: SPOTS[n]! })), t); if (show) MAP.show(slot, show);
 }
-const look = (): GpLook => ({ map: true, t, esc, icon: (id) => icon(id), money: (n) => C.money(n), clock: (s) => C.clock(s * 1000), date: (s) => C.date(s * 1000), online: S.online, home: HOME, area: AREA, siteName: (id) => SITES[id] ?? "",
+/** What a person looks after by themselves; every rule is in ts/src/gatehomelive.ts. */
+const MAIL = { t }, GH = gateHome({ t: (k, v) => t(k, v), esc, num: (n) => new Intl.NumberFormat(C.locale()).format(n), money: (n) => C.money(n), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2, clock: (s) => C.clock(s * 1000), date: (s) => C.date(s * 1000), hours: (m) => new Intl.DateTimeFormat(C.locale(), { timeStyle: "short", timeZone: "UTC" }).format(new Date(m * 60_000)), weekday: (d) => new Intl.DateTimeFormat(C.locale(), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 5 + d))), long: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "hour", unitDisplay: "long" }).format(n), chip: (s) => chip(s),
+  online: () => S.online, siteName: (id) => SITES[id] ?? "", home: () => ({ site: HOME!.site, account: HOME!.account }), park: () => PARK, email: MAIL, out: () => ({ lang: S.lang, dir: document.getElementById("screen")?.dir === "rtl" ? "rtl" : "ltr" }), redraw: () => draw(), H: () => HOM });
+const look = (): GpLook => ({ more: GH, map: true, t, esc, icon: (id) => icon(id), money: (n) => C.money(n), clock: (s) => C.clock(s * 1000), date: (s) => C.date(s * 1000), online: S.online, home: HOME, area: AREA, siteName: (id) => SITES[id] ?? "",
   road: { r: RD, vehicle: PLATE, name: (id) => ROADS.find((x) => x.id === id)?.name ?? "", km: (m) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(m / 1000), waiting: QUEUE.length, start: startRoad },
   ways: ([["contactless", "method_card", "card", "ui-pay-card"], ["mobile_money", "method_mobile_money", "mobile_money", "ui-pay-mobile-money"]] as const).filter(([, , m]) => C.methodOk(m, S.realUser)).map(([way, label, , i]) => ({ way, label, icon: i })) });
 
@@ -88,36 +96,44 @@ function draw(): void {
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   el.innerHTML = `<p class="qp-addr" dir="ltr">account.lynkomni.com/passes</p>${S.online ? "" : `<p class="notice" role="status">${esc(t("ga_p_offline"))}</p>`}${gpHtml(M, F, look())}`;
-  onMap(el); el.scrollTop = top; wireNotices(el);
+  onMap(el); el.scrollTop = top; wireNotices(el); wireEmails(el, MAIL);
   const car = M.car(), open = M.trips().some((p) => M.dispute(p.id)?.state === "open") || !!roadAsked(), joined = RD.vehicles.some((v) => v.id === PLATE && v.stopped === null), tl = $("#till"); applyRoot(tl, W);
   const b = (a: string, k: string, off: boolean): string => `<button type="button" data-act="site:${a}"${off ? " disabled" : ""}>${esc(t(k))}</button>`;
-  tl.innerHTML = `<h3>${esc(t("ga_p_play"))}</h3><div class="tbtns">${b("car", "ga_p_pl_car", car?.state !== "asked")}${b("permit", "ga_p_pl_permit", !PL.permits.some((p) => p.id === OTHER && p.state !== "ended"))}${b("drive", "ga_o_pl_drive", !joined)}${b("weak", "ga_o_pl_weak", !joined)}${b("back", "ga_p_pl_back", !open)}${b("keep", "ga_p_pl_keep", !open)}</div>`;
+  tl.innerHTML = `<h3>${esc(t("ga_p_play"))}</h3><div class="tbtns">${b("ask", "ga_h_pl_ask", HOM.waiting().length > 0)}${b("came", "ga_h_pl_came", !M.invited().some((q) => !q.cancelled && !q.weekly && !q.used.length && q.from - 1800 <= now() && now() < q.until))}${b("car", "ga_p_pl_car", car?.state !== "asked")}${b("permit", "ga_p_pl_permit", !PL.permits.some((p) => p.id === OTHER && p.state !== "ended"))}${b("drive", "ga_o_pl_drive", !joined)}${b("weak", "ga_o_pl_weak", !joined)}${b("back", "ga_p_pl_back", !open)}${b("keep", "ga_p_pl_keep", !open)}</div>`;
   pageWaiting(WAIT, S, el, t, draw);
 }
 function act(a: string): void {
   if (a.startsWith("site:")) { F.good = ""; F.msg = ""; }
-  if (a.startsWith("gp:")) { const id = gpAct(a, M, F, look(), PLATE); if (id) PAY = { id, at: Date.now() }; }
+  if (GH.act(a)) { const id = GH.fresh(); if (id) { F.open = id; F.good = "ga_p_made"; F.msg = ""; } else if (F.tab === "passes") F.good = ""; }
+  else if (a === "site:ask") { HOM.ask(HOME!.site, "Yaw Boateng", "v1"); F.tab = "gate"; }
+  else if (a === "site:came") { const p = M.invited().find((q) => !q.cancelled && !q.weekly && !q.used.length && q.from - 1800 <= now() && now() < q.until); if (p) { G.turnBack(HOME!.lane, "v1"); G.arrive(HOME!.lane, { qr: G.passQr(p.id)! }); const o = G.open(HOME!.lane); if (o.id) G.through(o.id, 1); F.tab = "gate"; } }
+  else if (a.startsWith("gp:")) { if (F.tab === "gate" && a.startsWith("gp:tab:") && a !== "gp:tab:gate") HOM.read(); const id = gpAct(a, M, F, look(), PLATE); if (id) PAY = { id, at: Date.now() }; }
   else if (a === "site:car") { const c = G.codeOf("VALET41"), v = PL.valet.find((x) => x.code === c && x.state === "asked"); if (v) PL.brought(v.id, ["1", "2", "3", "4"], "v1"); }
   else if (a === "site:permit") PL.stop(OTHER, "m1");
   else if (a === "site:drive" || a === "site:weak") { const n = SEQ % ROADS.length; SHIFT += 1200; drive(ROADS[n]!.id, now() - 60, a === "site:drive"); F.tab = "road"; }
   else if ((a === "site:back" || a === "site:keep") && roadAsked()) { const l = roadAsked()!; RD.settle(l.id, a === "site:back", `${ROADS.find((x) => x.id === l.stretch)!.name}, ${C.clock(l.t * 1000)}`, "m1"); }
   else if (a === "site:back" || a === "site:keep") { const d = G.disputes.find((x) => x.state === "open"); if (d) G.settle(d.id, a === "site:back", t("ga_l_out", { time: C.clock(G.passed.find((p) => p.id === d.passed)!.t * 1000) }), "m1"); }
-  draw(); if (/^gp:(invite|show)/.test(a)) document.querySelector(".gp-qr")?.scrollIntoView({ block: "nearest" });
+  draw(); if (/^(gh:make|gp:show)/.test(a)) document.querySelector(".gp-qr")?.scrollIntoView({ block: "nearest" });
 }
 /** The provider's answer, a moment later (a sample answer here): only that pays, adds money or makes a permit. */
 function provider(): boolean {
   if (!PAY || !S.online || Date.now() - PAY.at < 1800) return false;
   const ok = !S.fail, id = PAY.id; PAY = null; F.way = "";
-  if (id === "permit") { const p = M.permit(AREA); if (ok && p) PL.take(p.id, 3000, "m1"); } else G.answered(id, ok);
+  if (id === "renew") { const p = M.permit(AREA); if (ok && p) PL.renew(p.id, p.price ?? 3000); } else if (id === "permit") { const p = M.permit(AREA); if (ok && p) PL.take(p.id, 3000, "m1"); } else G.answered(id, ok);
   if (ok) Object.assign(F, { pay: "", adding: false, text: "" }); else F.msg = "ga_k_failed";
   return true;
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "fail", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + deviceChoiceHtml(DM, t) + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["passes", "gate_opened", "visitor", "no_name", "top_up", "how_to_pay", "paying", "failed", "permit_line", "permit_free", "my_car", "place_kept", "paid", "car_coming", "car_ready", "no_car", "road_ask", "road_no", "road_on", "road_sure", "road_not", "road_wrong", "road_sent", "road_back", "road_stopped", "road_offline", "my_trips", "wrong", "sent", "given_back", "stays", "offline"], (k) => {
+  stateButtons($("#stateButtons"), ["passes", "gate_opened", "visitor", "no_name", "delivery", "every_week", "family_key", "send_pass", "pass_sent", "my_gate", "at_gate", "came_in", "hired_car", "company", "keep_space", "space_kept", "permit_renew", "permit_stop", "top_up", "how_to_pay", "paying", "failed", "permit_line", "permit_free", "my_car", "place_kept", "paid", "car_coming", "car_ready", "no_car", "road_ask", "road_no", "road_on", "road_sure", "road_not", "road_wrong", "road_sent", "road_back", "road_stopped", "road_offline", "my_trips", "wrong", "sent", "given_back", "stays", "offline"], (k) => {
     S.online = true; S.fail = false; seed(); const go = (tab: GpTab): void => act(`gp:tab:${tab}`), acc = M.accounts().find((a) => a.kind === "prepaid")!.id, charge = M.trips().find((p) => p.price > 0)!.id;
-    if (k === "gate_opened") act("gp:gate"); if (k === "visitor") { F.name = "Esi Owusu"; act("gp:invite"); } if (k === "no_name") act("gp:invite");
+    if (k === "gate_opened") act("gp:gate"); const who = (): void => { GH.input("name", "Esi Owusu"); act("gh:make"); }; if (["visitor", "send_pass", "pass_sent", "came_in"].includes(k)) who(); if (k === "no_name") act("gh:make");
+    if (k === "delivery") { act("gh:kind:delivery"); act("gh:day:other"); } if (k === "every_week") { act("gh:kind:weekly"); act("gh:wd:1"); act("gh:wd:4"); who(); act("gh:kind:weekly"); } if (k === "family_key") { act("gh:kind:family"); who(); }
+    if (k === "send_pass") act(`gh:send:${M.invited()[0]!.id}`); if (k === "pass_sent") { act(`gh:send:${M.invited()[0]!.id}`); GH.input("email", "esi@example.com"); act(`gh:mail:${M.invited()[0]!.id}`); }
+    if (k === "came_in") act("site:came"); if (k === "at_gate") act("site:ask"); if (["my_gate", "hired_car", "company"].includes(k)) { if (k === "company") { PL.addTenant({ site: HOME!.site, name: "Kwame Tailors", people: ["me"], vehicles: 4, visitors_day: 6 }, "m1"); PL.tenantVehicle(t("ga_h_van"), "LK 777 T", "me"); } go("gate"); } if (k === "hired_car") { GH.input("cplate", "LK 555 H"); GH.input("clong", "3"); act("gh:car"); }
+    if (k === "keep_space" || k === "space_kept") { go("car"); act("gh:ask:keep"); } if (k === "space_kept") { act("gh:day:tomorrow"); GH.input("kplate", "LK 555 H"); act("gh:keep"); }
+    if (k === "permit_renew" || k === "permit_stop") { act("gp:ask"); act("site:permit"); const p = M.permit(AREA)!; PL.take(p.id, 3000, "m1"); if (k === "permit_renew") SHIFT = 25 * 24 * H; else act("gp:permitstop"); draw(); }
     if (["top_up", "how_to_pay", "paying", "failed"].includes(k)) act(`gp:top:${acc}`); if (["how_to_pay", "paying", "failed"].includes(k)) act("gp:add:2000"); if (k === "paying") act("gp:way:mobile_money"); if (k === "failed") F.msg = "ga_k_failed";
     if (k === "permit_line" || k === "permit_free") act("gp:ask"); if (k === "permit_free") act("site:permit");
     if (["my_car", "place_kept", "paid", "car_coming", "car_ready", "no_car"].includes(k)) go("car"); if (k === "place_kept") { F.spot = t("ga_p_spot_hint"); act("gp:spot"); }
@@ -136,13 +152,14 @@ function panel(): void {
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = /^gp:(name|spot|text)$/.exec(el.dataset["in"] ?? "")?.[1] as "name" | "spot" | "text" | undefined; if (k) F[k] = plain(el.value).slice(0, 200); });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, g = /^gh:(\w+)$/.exec(el.dataset["in"] ?? "")?.[1]; if (g) { GH.input(g, plain(el.value)); if (g === "note") { const b = document.querySelector<HTMLButtonElement>("[data-act=\"gh:note\"]"); if (b) b.classList.add("primary"); } return; } const k = /^gp:(spot|text)$/.exec(el.dataset["in"] ?? "")?.[1] as "spot" | "text" | undefined; if (k) F[k] = plain(el.value).slice(0, 200); });
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["pick"]; if (k?.startsWith("gh:")) GH.input(k.slice(3), el.value); });
   $("#panel").addEventListener("change", (e) => {
     const el = e.target as HTMLInputElement & HTMLSelectElement; if (DEV.change(el)) return;
     const was = S.country; if (panelChange(el, S, DATA)) panel(); if (S.country !== was) seed(); draw();
   });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (provider()) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const sent = S.ticks % 5 === 0 && GH.taken(); if (provider() || sent) draw(); }, 400);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 380);
   $("#panel").addEventListener("change", () => fitToWidth($("#rig"), S.turn === "sideways" ? 700 : Number($("#rig").dataset["width"]) || 380));
 }

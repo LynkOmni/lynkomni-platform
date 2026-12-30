@@ -452,8 +452,8 @@
   "gate-pass": {
    "first_tap": "#screen [data-act=\"gp:tab:car\"]",
    "root": "#screen",
-   "file_kb": 2520,
-   "file_kb_reason": "Raised from 2485 to 2520 KB on 30 December 2026 (build section 9, lane M5): LynkGate's engine now also carries prices to come, lanes kept open and rights of groups, and the shared hardware part the joystick, with its words in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 2390 to 2485 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
+   "file_kb": 2640,
+   "file_kb_reason": "Raised from 2520 to 2640 KB on 30 December 2026 (build section 9, lane M5): what a person looks after at their gate (visitors for any day, a key for family, own vehicles, a note, a space kept ahead, trips as a file), with the shared files part and 52 texts in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 2485 to 2520 KB on 30 December 2026 (build section 9, lane M5): LynkGate's engine now also carries prices to come, lanes kept open and rights of groups, and the shared hardware part the joystick, with its words in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 2390 to 2485 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
   },
   "station-driver": {
    "first_tap": "[data-act=\"tab:order\"]",

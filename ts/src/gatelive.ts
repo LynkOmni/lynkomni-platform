@@ -18,10 +18,10 @@ export type GtUrgent = (typeof GATE_RULES.emergency.kinds)[number];
 type GtTurnStep = (typeof GATE_RULES.reversible.steps)[number];
 export interface GtRes { ok: boolean; why?: string; id?: string }
 export interface GtPayParts { change?: number }
-export interface GtSite { id: string; name: string; kind: GtSiteKind; currency: string; parking?: GtParking; toll?: GtToll; exit_s?: number; spaces?: number; hours?: GtHours[]; /** Prices that start on a day to come, and prices for some days: a car pays what was shown when it came in. */ prices?: { from: number; parking: GtParking }[]; special?: { id: string; name: string; days: number[]; from: number | null; until: number | null; parking: GtParking }[]; /** The longest a pass of each kind lasts here, in days; never longer than the register. */ pass_days?: Record<string, number>; /** The site's own words on its signs. */ say?: string; zone?: GtHours[]; passback?: boolean; missing_metres?: number; max_grams?: number; second?: boolean; offline_passages?: number }
+export interface GtSite { id: string; name: string; kind: GtSiteKind; currency: string; parking?: GtParking; toll?: GtToll; exit_s?: number; spaces?: number; hours?: GtHours[]; /** Prices that start on a day to come, and prices for some days: a car pays what was shown when it came in. */ prices?: { from: number; parking: GtParking }[]; special?: { id: string; name: string; days: number[]; from: number | null; until: number | null; parking: GtParking }[]; /** The longest a pass of each kind lasts here, in days; never longer than the register. */ pass_days?: Record<string, number>; /** The site's own words on its signs. */ say?: string; /** How many vehicles each person may add by themselves; 0 is none. */ own_cars?: number; zone?: GtHours[]; passback?: boolean; missing_metres?: number; max_grams?: number; second?: boolean; offline_passages?: number }
 export interface GtLane { id: string; site: string; name: string; dir: "in" | "out"; turns: boolean; types: GtType[]; people: boolean; at_m: number; shut: { from: number; until: number; note: string } | null; urgent: { kind: GtUrgent; t: number } | null; turn: { step: GtTurnStep; to: "in" | "out"; by: string; t: number; second: string | null } | null }
-export interface GtAccount { id: string; name: string; kind: GtAccountKind; site: string | null; plates: string[]; tags: string[]; balance: number; low: number; discount_bp: number; cls: string | null; hours: GtHours[] | null; per_day: number | null; until: number | null; exempt_why: string | null; unsent: number; closed: boolean; /** The last two signs of each plate or tag, so that a manager knows which is which; the whole is never kept. */ marks?: Record<string, string>; group?: string | null }
-export interface GtPass { id: string; kind: GtPassKind; site: string; name: string; from: number; until: number; entries: number | null; plate: string | null; host: string; cancelled: boolean; used: number[] }
+export interface GtAccount { id: string; name: string; kind: GtAccountKind; site: string | null; plates: string[]; tags: string[]; balance: number; low: number; discount_bp: number; cls: string | null; hours: GtHours[] | null; per_day: number | null; until: number | null; exempt_why: string | null; unsent: number; closed: boolean; /** The last two signs of each plate or tag, so that a manager knows which is which; the whole is never kept. */ marks?: Record<string, string>; group?: string | null; /** A hired or borrowed car: until when its plate counts. */ ends?: Record<string, number> }
+export interface GtPass { id: string; kind: GtPassKind; site: string; name: string; from: number; until: number; entries: number | null; plate: string | null; host: string; cancelled: boolean; used: number[]; /** Comes back every week in these hours. */ weekly?: GtHours; /** A key for family or a friend, for some days. */ family?: boolean }
 export interface GtStay { id: string; site: string; came: number; lane: string; plate: string | null; account: string | null; given: number; given_by: string[]; paid: number; paid_t: number | null; left: number | null; cls: string }
 export interface GtPay { id: string; for: string; way: GtWay; amount: number; change: number; t: number; by: string; state: "waiting" | "paid" | "failed" }
 export interface GtSeen { cls?: string; plate?: string; sure?: number; tag?: string; qr?: string; ticket?: string; lost?: boolean; grams?: number; goods?: boolean; used_bp?: number; emission?: string; trailer?: boolean; camera?: { cls: string; sure: number }; sensor?: GtAxles }
@@ -117,18 +117,20 @@ export class LiveGate {
   /** Whether this month's plan has room for one more pass. */
   passRoom(): boolean { const cap = GATE_RULES.visitor_passes_month[this.plan], month = (t: number): string => new Date((t + this.offset) * 1000).toISOString().slice(0, 7); return cap === null || this.log.filter((l) => l.what === "issued" && month(l.t) === month(this.now())).length < cap; }
   /** A pass for a visitor, a delivery, a taxi or a member of staff. Its QR is checked at the gate without the internet. */
-  invite(x: { kind: GtPassKind; site: string; name: string; from: number; until: number; entries?: number | null; plate?: string }, host: string): GtRes & { qr?: string } {
+  invite(x: { kind: GtPassKind; site: string; name: string; from: number; until: number; entries?: number | null; plate?: string; weekly?: GtHours; family?: boolean }, host: string): GtRes & { qr?: string } {
     if (!this.people.some((p) => p.id === host)) return gtNo("not_allowed");
     if (!this.site(x.site)) return gtNo("no_site");
     if (!x.name.trim()) return gtNo("name_missing");
     if (!gtOk(x.from) || !gtOk(x.until) || x.until <= x.from || x.until <= this.now()) return gtNo("times");
-    const most = (GATE_RULES.pass.max_days as Record<string, number>)[x.kind], own = this.site(x.site)!.pass_days?.[x.kind], days = own === undefined ? most : most === undefined ? own : Math.min(own, most); if (days && x.until - x.from > days * DAY_S) return gtNo("too_long");
+    const most = (GATE_RULES.pass.max_days as Record<string, number>)[x.kind], own = this.site(x.site)!.pass_days?.[x.kind], days = x.weekly || x.family ? this.longest(x.site, x.weekly ? "weekly" : "family") : own === undefined ? most : most === undefined ? own : Math.min(own, most); if ((x.weekly || x.family) && !days) return gtNo("not_here"); if (days && x.until - x.from > days * DAY_S) return gtNo("too_long");
     if (["season", "fleet", "exempt", "resident", "staff"].includes(x.kind) && !this.may(host, "manage")) return gtNo("not_allowed");
     if (!this.passRoom()) return gtNo("month_full");
     const plate = x.plate ? this.code(x.plate) : null; if (x.plate && !plate) return gtNo("plate");
-    const id = this.id("gp"); this.passes.push({ id, kind: x.kind, site: x.site, name: x.name.trim(), from: x.from, until: x.until, entries: x.entries === undefined ? 1 : x.entries, plate, host, cancelled: false, used: [] });
+    const id = this.id("gp"); this.passes.push({ id, kind: x.kind, site: x.site, name: x.name.trim(), from: x.from, until: x.until, entries: x.entries === undefined ? 1 : x.entries, plate, host, cancelled: false, used: [], ...(x.weekly ? { weekly: x.weekly } : {}), ...(x.family ? { family: true } : {}) });
     this.note("issued", host, id); return { ok: true, id, qr: gtPassToken(this.key, id, x.from, x.until) };
   }
+  /** The longest a pass of this kind lasts at a site, in days; 0 is not at all. */
+  longest(site: string, kind: "visitor" | "weekly" | "family"): number { const R = GATE_RULES.pass, most = kind === "weekly" ? R.weekly_days : kind === "family" ? R.family_days : R.max_days.visitor; return Math.min(most, this.site(site)?.pass_days?.[kind] ?? most); }
   /** A pass as eight digits, for a visitor or a host with a basic phone: typed at the gate, checked like the QR. */
   shortCode(id: string): string | null { const p = this.passes.find((q) => q.id === id); return p ? gtPassShort(this.key, p.id, p.from, p.until) : null; }
   /** The pass as its QR again, for the person it belongs to. */
@@ -173,7 +175,7 @@ export class LiveGate {
   }
   /** What a group of people may do here (ts/src/gatesetlive.ts), when a site uses groups: why this account may not use this lane now, or null. */
   rights: ((account: string, lane: string) => string | null) | null = null;
-  private findAccount(site: string, code: string, by: "plates" | "tags"): GtAccount | undefined { return this.accounts.find((a) => !a.closed && (a.site === null || a.site === site) && a[by].includes(code)); }
+  private findAccount(site: string, code: string, by: "plates" | "tags"): GtAccount | undefined { return this.accounts.find((a) => !a.closed && (a.site === null || a.site === site) && a[by].includes(code) && !(a.ends?.[code] !== undefined && a.ends[code]! <= this.now())); }
   arrive(lane: string, seen: GtSeen): GtAnswer | GtRes {
     const l = this.lane(lane); if (!l) return gtNo("no_lane");
     if (!this.isOpen(lane)) return gtNo("lane_closed");
@@ -262,7 +264,7 @@ export class LiveGate {
   private passWhy(p: GtPass, t: number, dir: "in" | "out"): string | null {
     if (p.cancelled) return "pass_cancelled";
     if (dir === "out") return this.inside(p.id, p.site) ? null : "pass_used";            // someone inside may always leave
-    if (t < p.from - GATE_RULES.pass.early_s) return "pass_early"; if (t >= p.until) return "pass_ended";
+    if (t < p.from - GATE_RULES.pass.early_s) return "pass_early"; if (t >= p.until) return "pass_ended"; if (p.weekly && !gtInHours(p.weekly, t, this.offset)) return "outside_hours";
     return p.entries !== null && p.used.length >= p.entries ? "pass_used" : null;
   }
   /** The ways to pay at a lane now. Cash is always one where a person or a machine takes money. */
