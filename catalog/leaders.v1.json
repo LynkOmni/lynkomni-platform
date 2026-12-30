@@ -6196,6 +6196,34 @@
      "lynkomni": "Not yet: Matched through signed content partners; waits for them and is never claimed before",
      "built": false,
      "build_in": "14"
+    },
+    {
+     "id": "find_and_buy",
+     "leader": "Finding, looking at and buying a course: search, topics, filters, a page for each course, reviews, codes, presents and places for a team",
+     "lynkomni": "Courses in LynkMarket: search with topics, level, language, length, stars and free ones; a page that says what you learn, for whom and who teaches; a free first lesson; buying for yourself, as a present or for a team with the full amount first; a seller's code; money back with the amount shown before; reviews only from learners. Money never moves a result and no price is crossed out",
+     "built": true,
+     "where": "ts/src/courseshop.ts, ts/src/academyshop.ts, catalog/academy.v1.json shop, web/emulators/shop-page"
+    },
+    {
+     "id": "lesson_player",
+     "leader": "The lesson itself: film and sound with speed and words, papers, notes at a moment, timed practice tests, reminders, a certificate page and a way to check it",
+     "lynkomni": "Not yet: piece 2 of LynkAcademy's options",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "course_details",
+     "leader": "Making a course in full: what it is about, sections, films and papers, days when a lesson opens, every kind of question, other teachers, seeing it as a learner",
+     "lynkomni": "Not yet: piece 3 of LynkAcademy's options",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "learning_office",
+     "leader": "Paths built on screen, a learner's record on one page, training done somewhere else, the look of the certificate",
+     "lynkomni": "Not yet: piece 4 of LynkAcademy's options",
+     "built": false,
+     "build_in": "7"
     }
    ],
    "tasks_target": 20,
@@ -6219,7 +6247,11 @@
     "ACA-17",
     "ACA-18",
     "ACA-19",
-    "ACA-20"
+    "ACA-20",
+    "ACA-21",
+    "ACA-22",
+    "ACA-23",
+    "ACA-24"
    ],
    "status": "compared",
    "compared": "2026-12-22"

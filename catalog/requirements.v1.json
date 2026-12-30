@@ -13444,6 +13444,58 @@
    "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
   },
   {
+   "id": "ACA-21",
+   "title": "Finding a course",
+   "does": "A buyer searches, sorts and narrows the list; money never moves a result, a course with fewer than five reviews shows none, and a search that finds nothing says how to go on.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_courseshop.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-22",
+   "title": "A code, a team and money back",
+   "does": "Three places at 12.00 with 10 % off cost 32.40; two are used, so 10.80 may come back; an old code, a wrong one and one used up are refused with the reason.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_courseshop.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-23",
+   "title": "A present",
+   "does": "The code opens the course for one person once, a lost code is replaced and the old one stops, and an opened present is no longer the buyer's to give back.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_courseshop.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-24",
+   "title": "Reviews, reports and a payment that fails",
+   "does": "Only somebody who learned some of it reviews, a report counts once for each person, and a refused payment opens nothing and may be tried again.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_courseshop.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
    "id": "OPS-01",
    "title": "One sale, four services, one figure",
    "does": "Three deals, two won and billed, one part paid, read in LynkCRM, LynkInv, LynkAcc and LynkStat",
