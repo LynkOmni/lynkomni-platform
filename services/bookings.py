@@ -399,7 +399,11 @@ class LiveBookings:
     def said_decided(s, m, key, hide, agent, now=None):
         """LynkOmni's own staff alone: the words go away, or stay. No business can take away what a guest said."""
         if not s.p.support.can(agent, "report.handle"): raise PermissionError("restricted: safety and security staff only")
-        s.t = int(time.time() if now is None else now); e = s.engine(m); i, r = next((i, r) for k, i, r, _ in s._open_words(e, m) if k == key); r["hidden"] = bool(hide); r["asked"] = []; r.pop("report", None); s.more.put(m, e.s["plus"])
+        s.t = int(time.time() if now is None else now); e = s.engine(m); i, r = next(((i, r) for k, i, r, _ in s._open_words(e, m) if k == key), (None, None))
+        if r is None:                                                    # said about a rental or a journey
+            if not any(d.said_decided(m, key, hide, s.t) for d in (s.p.rentals, s.p.lines)): raise KeyError("no such words")
+            return
+        r["hidden"] = bool(hide); r["asked"] = []; r.pop("report", None); s.more.put(m, e.s["plus"])
 
     def _spot(s, m, e, v, svc):
         """Where this place is, when the business showed it on LynkMap. A home is shown only roughly: the exact door is for whoever booked."""

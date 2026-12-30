@@ -12,20 +12,22 @@ import json
 import os
 
 from core.bookings import DAY, no
+from services import booking_words as BW
 from services.improvements import Table
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "booking-find.v1.json"), encoding="utf-8") as f: STARS_FROM = json.load(f)["find"]["stars_from"]
 BAGS = {"big": 30, "bicycle": 15}                                    # what a thing of luggage is taken to weigh until it is on the scales
 APP = "lntrip"
+LATER_S = 2 * DAY                                                    # paid later: due this long before free cancelling ends
 SHARE_S, REVIEW_S, PEOPLE_MOST, BAGS_MOST, WAITS_MOST = 7200, 60 * DAY, 9, 9, 10
 
 
 class LineTrips:
     def __init__(s, lines):
         s.l, s.p = lines, lines.p; s.g, s.w = Table(s.p.c.store.db, "ln_trips"), Table(s.p.c.store.db, "ln_wait")
-        lines.over |= {"trip_wait": s._wait, "trip_order": s._order, "trip_pay": s._pay, "trip_price": s._price, "trip_change": s._change, "trip_add": s._add, "trip_drop": s._drop, "trip_cost": s._cost, "trip_cancel": s._cancel, "trips": s._list, "trip_ways": s._ways, "trip_cover": s._cover, "trip_lend": s._lend, "trip_gift_worth": s._gift_worth, "trip_order_gift": s._gift, "trip_gift_return": s._gift_return}
-        lines.ops |= {"review": s._review, "review_reply": s._reply, "ask_first": s._ask_first, "answers_first": s._answers}
+        lines.over |= {"trip_wait": s._wait, "trip_later": s._later, "trip_order": s._order, "trip_pay": s._pay, "trip_price": s._price, "trip_change": s._change, "trip_add": s._add, "trip_drop": s._drop, "trip_cost": s._cost, "trip_cancel": s._cancel, "trips": s._list, "trip_ways": s._ways, "trip_cover": s._cover, "trip_lend": s._lend, "trip_gift_worth": s._gift_worth, "trip_order_gift": s._gift, "trip_gift_return": s._gift_return}
+        lines.ops |= {"review": s._review, "review_reply": s._reply, "said_bad": s._said_bad, "ask_first": s._ask_first, "answers_first": s._answers}
         links = s.p.booking_links; before = links.paid_in_full
         links.paid_in_full = lambda m, i: s.paid(m, i[5:]) if i.startswith("trip:") else before(m, i)
 
@@ -181,7 +183,7 @@ class LineTrips:
             if g["who"] != who or g["made"] < s.l.t - 400 * DAY: continue
             s._look(g); l = [s._part(x) for x in g["legs"]]
             if g["state"] == "off" and not any(o["owed_back"] for _, o in l): continue
-            out.append({"id": g["id"], "state": g["state"], "made": g["made"], "legs": [{"business": x["m"], "order": x["order"]} for x in g["legs"]], "adds": s._has(*l[0]), **(s.m.card(APP, s._one(g), g["id"]) if s._one(g) else {}), "parts": next((p for m in {x["m"] for x in g["legs"]} if len(p := s.p.bookings._parts(m, f"trip:{g['id']}")) > 1), [])})
+            out.append({"id": g["id"], "state": g["state"], "made": g["made"], "legs": [{"business": x["m"], "order": x["order"]} for x in g["legs"]], "adds": s._has(*l[0]), **({"pay_by": g["later"]} if s._owes(g) else {}), **(s.m.card(APP, s._one(g), g["id"]) if s._one(g) else {}), "parts": next((p for m in {x["m"] for x in g["legs"]} if len(p := s.p.bookings._parts(m, f"trip:{g['id']}")) > 1), [])})
         return {"ok": True, "trips": out, "waits": [{k: w[k] for k in ("business", "trip", "from", "to", "adults", "kids", "free")} for _, w in s.w.items() if w["who"] == who]}
 
     # ---- paying: one payment for each company
@@ -196,7 +198,7 @@ class LineTrips:
             if n > 1:
                 if g["state"] != "held" or len({x["m"] for x in g["legs"]}) > 1 or any(o["paid"] for _, o in l): return no("state")
                 for e, o in l: o["until"] = max(o["until"], min(s.l.t + SHARE_S, *(e.at(t["trip"], t["from"], True) for t in s._live(e, o)))); e._t("orders", o["id"])
-            until = min(o["until"] if o["state"] == "held" else max(e.at(t["trip"], t["from"], True) for t in s._live(e, o)) for e, o in l); c = s.m.due(APP, m, g["id"]); return s._link(g, m, sum(parts.values()) + c, until, who, {"what": "pay", "parts": parts}, n, c)
+            until = min(o["until"] if o["state"] == "held" else max(e.at(t["trip"], t["from"], True) for t in s._live(e, o)) for e, o in l); until = g["later"] if s._owes(g) else until; c = s.m.due(APP, m, g["id"]); return s._link(g, m, sum(parts.values()) + c, until, who, {"what": "pay", "parts": parts}, n, c)
         return no("nothing_due")
     def _link(s, g, m, amount, until, who, x, n=1, apart=0):
         L, k = s.p.booking_links, f"trip:{g['id']}"
@@ -217,6 +219,25 @@ class LineTrips:
         s._goes(g); s._done(g)
         if x["what"] == "pay": s.m.paid(APP, m, i, ref, s.l.t)
 
+    # ---- nothing today: booked, and paid by its day, or it ends and costs nothing
+    def _due_on(s, l): return min(o["free_until"] or 0 for _, o in l) - LATER_S
+    def _later(s, who, a):
+        g = s._own(who, a); l = [s._part(x) for x in g["legs"]]
+        if g["state"] != "held" or any(o["paid"] for _, o in l): return no("state")
+        if not all(e.route(e.trip(e.ticket(o["tickets"][0])["trip"]))["rules"].get("later") for e, o in l) or s._due_on(l) <= s.l.t: return no("pay_first")
+        for m in {x["m"] for x in g["legs"]}:
+            if not s.p.booking_links.drop(m, f"trip:{g['id']}", who, s.l.t): return no("state")
+        for e, o in l: e.promise(o["id"])
+        g["state"], g["later"] = "confirmed", s._due_on(l); s._done(g); return s._shown(g) | {"pay_by": g["later"]}
+    def _owes(s, g): return g["state"] == "confirmed" and g.get("later") and not any(s._part(x)[1]["paid"] for x in g["legs"])
+    def _soon(s, g):
+        if not s._owes(g): return
+        left = g["later"] - s.l.t; m = g["legs"][0]["m"]
+        if left <= 0:
+            for x in g["legs"]: s.l._cancel(s.l.engine(x["m"]), x["m"], g["who"], {"order": x["order"]})
+            g["state"] = "cancelled"; s._done(g); s.p.notifier.notify("booking_pay_by", g["who"], f"late:{g['id']}", s.l.t, business=m, record=g["legs"][0]["order"])
+        elif left <= DAY: s.p.notifier.notify("booking_pay_by", g["who"], f"soon:{g['id']}", s.l.t, business=m, record=g["legs"][0]["order"])
+
     # ---- the price first, then the yes
     def _seen(s, a, was, now, ask):
         tell = {"was": was, "now": now, "ask": ask}
@@ -224,6 +245,7 @@ class LineTrips:
     def _change(s, who, a):
         """Another trip for one of the ways. leg: 0 there, 1 back."""
         g, to = s._own(who, a), {k: a["to"][k] for k in ("trip", "from", "to")}; n = a["leg"]
+        if s._owes(g): return no("pay_first")
         if g["state"] != "confirmed" or n not in range(len(g["legs"])) or any(isinstance(to[k], bool) or not isinstance(to[k], int) for k in ("from", "to")): return no("state")
         x = g["legs"][n]; e, o = s._part(x); r = e.change(o["id"], to, True)
         if not r["ok"]: return r
@@ -237,7 +259,9 @@ class LineTrips:
         e.wants(o["id"], to, r["now"]); return s._link(g, x["m"], r["ask"], min(s.l.t + 600, e.at(to["trip"], to["from"], True)), who, {"what": "change", "parts": {x["order"]: r["ask"]}}) | tell
     def _add(s, who, a):
         """More luggage, or dinner, on every way. What is there already is never made smaller here."""
-        g, adds = s._own(who, a), s._adds(a["adds"]); l, was, parts = [s._part(x) for x in g["legs"]], 0, {}
+        g, adds = s._own(who, a), s._adds(a["adds"])
+        if s._owes(g): return no("pay_first")
+        l, was, parts = [s._part(x) for x in g["legs"]], 0, {}
         if g["state"] != "confirmed" or any(not s._live(e, o) or any(t["state"] != "live" or s.l.t >= e.at(t["trip"], t["from"], True) for t in s._live(e, o)) for e, o in l): return no("state")
         for x, (e, o) in zip(g["legs"], l):
             had, r, live = s._has(e, o), e.route(e.trip(s._live(e, o)[0]["trip"]))["rules"], [t for t in s._live(e, o) if t["seat"]]; was += e.due(o); n = kg = 0
@@ -315,6 +339,7 @@ class LineTrips:
             if w["who"] == who: s.w.pop(k)
     def tick(s):
         for k, _ in list(s.w.items()): s._room(k)
+        for _, g in list(s.g.items()): s._soon(g)
         for _, g in list(s.g.items()):
             if g["state"] == "held": s._look(g)
 
@@ -331,7 +356,20 @@ class LineTrips:
         o, n, w = s.l._own(e, m, who, a), a["stars"], str(a.get("words") or "").strip()[:1000]; l = s._live(e, o)
         if o["state"] != "confirmed" or o.get("review") or not l or not s.l.t >= (end := max(e.at(t["trip"], t["to"], True) for t in l)) or s.l.t > end + REVIEW_S: return no("state")
         if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= 5: return no("stars")
-        o["review"] = {"stars": n, "t": s.l.t, "words": s.p.vault.put(f"line|{m}", "booking_review", w) if w else None, "reply": None}; e._t("orders", o["id"]); return {"ok": True}
+        shown, why = BW.given(a, w)
+        if why: return no(why)
+        o["review"] = {**({"open": True} if shown else {}), "stars": n, "t": s.l.t, "words": s.p.vault.put(f"line|{m}", "booking_review", w) if w else None, "reply": None}; e._t("orders", o["id"]); return {"ok": True}
+    def open_words(s, e, m):
+        """What travellers gave everybody to read, by company."""
+        out = {}
+        for i, o in BW.rows(e, "orders"): out.setdefault(o["company"], []).append((i, o))
+        return {c: BW.shown(s.p, m, l) for c, l in out.items()}
+    def decided(s, e, m, key, hide):
+        i = BW.decided(m, BW.rows(e, "orders"), key, hide)
+        if i: e._t("orders", i)
+        return i
+    def _said_bad(s, e, m, who, a):
+        i = BW.bad(s.p, m, BW.rows(e, "orders"), a["key"], who); return e._t("orders", i) or {"ok": True} if i else no("none")
     def _reply(s, e, m, who, a):
         o, w = e.order(str(a["order"])), str(a["words"]).strip()[:1000]
         if not e.may(who, "desk"): return no("not_allowed")

@@ -11,6 +11,7 @@ import json, os
 from contract.tools.validate_contract import uuid4
 from core.bookings import DAY, at, date_of, no
 from core.cars import KINDS, LIVE, RULES, SHOP, SMALL, C, Cars
+from services import booking_words as BW
 from services.bookings import CASH, _ts
 from services.live_desk import KEPT, LiveDesk, People
 
@@ -24,7 +25,7 @@ class Rentals(LiveDesk):
 
     def __init__(s, platform):
         super().__init__(platform); desk = lambda f: lambda e, by, a: f(e, by, a) if e.may(by, "desk") else no("not_allowed"); act = lambda op: lambda e, by, a: getattr(e, op)(*a, by)
-        s.ops |= {**s.money_ops(), "look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "cancel": s._cancel, "say": s._say, "longer": s._longer, "extend": s._extend, "flight": s._flight, "driver": s._driver, "accident": s._accident, "deposit_ask": s._deposit_ask, "deposit_take": s._deposit_take, "desk": s._desk, "price": s._price, "share": s._share, "book": s._book, "change": s._change, "drop": s._drop, "cost": s._cost, "ready": s._ready, "ask_first": s._ask_first, "answers_first": s._answers, "review": s._review, "review_reply": s._reply}
+        s.ops |= {**s.money_ops(), "look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "cancel": s._cancel, "say": s._say, "longer": s._longer, "extend": s._extend, "flight": s._flight, "driver": s._driver, "accident": s._accident, "deposit_ask": s._deposit_ask, "deposit_take": s._deposit_take, "desk": s._desk, "price": s._price, "share": s._share, "book": s._book, "change": s._change, "drop": s._drop, "cost": s._cost, "ready": s._ready, "ask_first": s._ask_first, "answers_first": s._answers, "review": s._review, "review_reply": s._reply, "said_bad": s._said_bad}
         s.does = {**{op: act(op) for op in ("set_rules", "set_rate", "set_shop", "fixed", "seen", "no_show", "late", "damage", "cleaning", "toll", "stolen", "recall", "swap")}, "set_branch": s._a_branch, "add_car": s._a_car, "sell": s._a_sell,
                   "cash": desk(lambda e, by, a: e.paid(a[0], a[1], CASH + str(a[2]))), "cash_back": desk(lambda e, by, a: e.refunded(a[0], a[1], CASH + str(a[2]))), "deposit": desk(lambda e, by, a: e.deposit(*a)), "released": desk(s._a_released), "cancel": desk(lambda e, by, a: e.cancel(a[0], by)),
                   "out": lambda e, by, a: e.out(a[0], a[1], by, a[2] if len(a) > 2 else None), "back": lambda e, by, a: e.back(a[0], a[1], by), "accident": desk(lambda e, by, a: e.accident(*a)), "again": desk(lambda e, by, a: {"ok": True})}
@@ -105,7 +106,7 @@ class Rentals(LiveDesk):
 
     def _look(s, e, m, who, a):
         """Branches, prices, rules, the fleet without plates, and the days that are taken: never by whom."""
-        e.sweep(); return {"ok": True, "now": s.t, "branches": [{k: v for k, v in b.items() if k != "public"} for b in e.s["branches"].values()], "rates": e.s["rates"], "rules": e.s["rules"], "ages": e.s["ages"], "shop": {**e.s["shop"], "codes": {}} if e.s["shop"] else None, "stars": s.stars(e), "photos": s.p.booking_photos.shown(m),
+        e.sweep(); return {"ok": True, "now": s.t, "branches": [{k: v for k, v in b.items() if k != "public"} for b in e.s["branches"].values()], "rates": e.s["rates"], "rules": e.s["rules"], "ages": e.s["ages"], "shop": {**e.s["shop"], "codes": {}} if e.s["shop"] else None, "stars": s.stars(e), "said": BW.shown(s.p, m, BW.rows(e, "rentals")), "photos": s.p.booking_photos.shown(m),
                 "cars": [{k: c[k] for k in ("id", "kind", "cls", "branch", "model", "colour", "fitted", "countries", "state")} for c in e.s["cars"].values() if c["state"] != "sold"],
                 "taken": [{**{k: r["ask"][k] for k in ("cls", "kind", "out", "back", "from", "to", "needs", "colour", "countries") if k in r["ask"]}, "state": r["state"], "until": r["until"], "due": r["due"], "home": r["home"], "at": r["out"]["at"] if r["out"] else None, "car": r["car"] if r["state"] == "out" else None} for r in e.s["rentals"].values() if r["state"] in LIVE and r["customer"] != who]}
 
@@ -128,7 +129,16 @@ class Rentals(LiveDesk):
         r, n, w = s._own(e, m, who, a), a["stars"], str(a.get("words") or "").strip()[:1000]
         if r["state"] != "back" or r.get("review") or s.t > r["in"]["at"] + REVIEW_S: return no("state")
         if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= 5: return no("stars")
-        r["review"] = {"stars": n, "t": s.t, "words": s.p.vault.put(f"booking|{m}", "booking_review", w) if w else None, "reply": None}; e._t("rentals", r["id"]); return {"ok": True}
+        shown, why = BW.given(a, w)
+        if why: return no(why)
+        r["review"] = {**({"open": True} if shown else {}), "stars": n, "t": s.t, "words": s.p.vault.put(f"booking|{m}", "booking_review", w) if w else None, "reply": None}; e._t("rentals", r["id"]); return {"ok": True}
+    def _said_bad(s, e, m, who, a):
+        i = BW.bad(s.p, m, BW.rows(e, "rentals"), a["key"], who); return e._t("rentals", i) or {"ok": True} if i else no("none")
+    def said_decided(s, m, key, hide, now):
+        """LynkOmni's own staff alone, through services/bookings.py said_decided."""
+        s.t = now; e = s.engine(m); i = BW.decided(m, BW.rows(e, "rentals"), key, hide)
+        if i: e._t("rentals", i); s._done(m, e)
+        return bool(i)
     def _reply(s, e, m, who, a):
         r, w = e.rental(str(a["rental"])), str(a["words"]).strip()[:1000]
         if not e.may(who, "desk"): return no("not_allowed")

@@ -36,6 +36,14 @@ class Beside(TripBase):
         r = self.got("order_gift", code="giftone"); self.assertEqual((r["paid"], r["left"], self.it()["state"]), (7000, 0, "held")); p = self.got("pay"); self.assertEqual(p["amount"], 3000); self.money(p["pay"]); self.assertEqual(self.it()["state"], "confirmed")
         self.got("cancel", back=10000); q = self.got("gift_return")["gifts"][0]; self.assertEqual((q["amount"], self.due_back()), (7000, 3000), "the card's part waits for the payment partner"); self.assertEqual(self.ask("gift_return")["why"], "nothing_owed")
 
+    def test_paid_later_or_it_ends_and_costs_nothing(self):
+        self.assertEqual(self.ask("later")["why"], "pay_first", "the company does not offer it")
+        for r in (self.route, self.north): self.act("max", "set_offer", [r, {"kinds": {"low": -1000, "free": 1500}, "facts": [], "later": True}])
+        r = self.got("later"); self.assertEqual((r["state"], self.it()["pay_by"]), ("confirmed", r["pay_by"])); self.assertEqual(self.ask("change", leg=0, to={"trip": self.legs[0]["trip"], "from": 0, "to": 1})["why"], "pay_first"); self.assertEqual(self.ask("add", adds={"big": 1})["why"], "pay_first")
+        b = self.order(*self.legs, who="cu2")["trip"]; self.yes("cu2", "trip_later", trip=b); self.t = r["pay_by"] - 3600; self.s.tick(self.t); p = self.got("pay"); self.assertEqual(p["until"], r["pay_by"]); self.money(p["pay"]); self.assertNotIn("pay_by", self.it()); self.t = r["pay_by"] + 60; self.s.tick(self.t)
+        self.assertEqual(self.it()["state"], "confirmed"); self.assertEqual([x for x in self.trips("cu2") if x["state"] == "confirmed"], []); self.assertEqual(self.due_back(), 0)
+        c = self.order(self.legs[0], who="cu3", kind="low")["trip"]; self.assertEqual(self.one("cu3", "trip_later", trip=c)["why"], "pay_first", "a fixed ticket is paid now")
+
     def test_somebody_else_never_sees_it(self): self.assertEqual({self.one("cu2", f"trip_{o}", trip=self.i, price=500, plan="parts3", yes=True, code="X")["why"] for o in ("ways", "cover", "lend", "order_gift", "gift_return")}, {"none"})
 
 

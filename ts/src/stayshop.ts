@@ -16,7 +16,7 @@ export interface StRoom { id: string; name: string; beds: readonly { kind: StBed
 /** One way a room is sold: its own price and rules on the engine, on the same units as the others. */
 export interface StRate { id: string; room: string; service: string; board: StBoard; /** What the meals cost for one grown-up and one night. */ meal: number; cancel: StCancel; there: boolean; later: boolean }
 export interface StExtra { kind: StExtraKind; /** The house's own name for it. */ name?: string; price: number; per: (typeof SY.extras.per)[number]; most: number }
-export interface StSaid { /** With whom, when the guest said it. */ as: StAs | ""; t: number; score: number; good: string; bad: string; lang: string; reply: string }
+export interface StSaid { /** With whom, when the guest said it. */ as: StAs | ""; t: number; score: number; good: string; bad: string; lang: string; reply: string; at?: string }
 export interface StHouse {
   id: string; place: string; name: string; handle?: string; kind: StKind; stars: number; city: string; area: string; at: readonly [number, number]; middle_m: number; about: string; has: readonly StHas[]; checked: boolean;
   rules: { enter: number; leave: number; children: boolean; pets: boolean; smoking: boolean; parties: boolean; quiet: readonly [number, number] | null; deposit: number; cards: boolean };

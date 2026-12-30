@@ -13,7 +13,7 @@ export type OfPart = keyof typeof OFFERS.day_parts;
 /** One way to take the offer: its own length, or only something more for each person. */
 export interface OfOption { id: string; name: string; note: string; price: number; minutes: number; most?: number; /** A part of the hall: so many rows, from the front. */ rows?: number }
 export interface OfExtra { kind: string; name: string; price: number; per: "guest" | "order"; most: number }
-export interface OfSaid { t: number; score: number; good: string; bad: string; lang: string; reply: string }
+export interface OfSaid { t: number; score: number; good: string; bad: string; lang: string; reply: string; at?: string }
 /** What a business writes about its offer. `who`: the people, tables or rooms by name; `area`: where a table stands. */
 export interface OfNew {
   id: string; svc: OfSvc; name: string; by: string; handle: string; cat: string; pic: string; pics?: readonly string[]; area: string; at: readonly [number, number]; metres: number; about: string; facts: readonly string[]; langs: readonly string[]; options: readonly OfOption[]; extras: readonly OfExtra[]; inside: readonly string[]; outside: readonly string[]; bring: readonly string[]; /** Who is on stage. */ with?: readonly string[]; /** The address of a film or trailer. */ film?: string; meet: string; rules: readonly string[];

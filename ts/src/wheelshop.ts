@@ -20,7 +20,7 @@ export type WsSort = (typeof CARS.shop.sorts)[number];
 export interface WsCar { cls: number; kind: CrKind; size: WsSize; model: string; seats: number; doors: number; bags: number; gear: WsGear | null; fuel: WsFuel | null; air: boolean; range_km: number | null; pic: string; /** The business's own photos. */ pics?: readonly string[] }
 /** A price for the whole rental or for each day, with the most it can become. */
 export interface WsExtra { kind: WsExtraKind; /** The business's own word for a thing that is not on LynkBooking's list. */ name?: string; price: number; per: "day" | "stay"; cap: number; most: number }
-export interface WsSaid { t: number; score: number; good: string; bad: string; lang: string; reply: string }
+export interface WsSaid { t: number; score: number; good: string; bad: string; lang: string; reply: string; at?: string }
 export interface WsShop {
   id: string; name: string; /** Its public name, when it has one. */ handle?: string; C: LiveCars; W: CarCare; cars: WsCar[]; where: Map<string, { town: string; place: WsPlace; /** Null, and below 0: not told. */ at: readonly [number, number] | null; metres: number }>; score: { n: number; tenths: number; parts: Readonly<Partial<Record<WsScore, number>>> } | null; said: WsSaid[]; extras: readonly WsExtra[]; /** The price of a day for each cover; null: the company does not sell it. */ protect: Record<WsProtect, number | null>;
   /** The deposit that is left with the full cover. */ low_deposit: number; there: boolean; later: boolean; asks: readonly { q: string; a: string }[]; /** The key without a desk, for who checked in before. */ quick: boolean;

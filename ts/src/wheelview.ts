@@ -53,7 +53,7 @@ export class WheelPart extends ShopPart<WvState> {
     if (k === "drop") { S.open = ""; S.to.model = ""; void C.drop(id).then(() => done()); } else if (k === "again") { const w = C.waits.get(id); if (w) money(w); else void C.pay(id).then(money); } else if (k === "part") { const p = o.parts[0]; if (p && !p.ref) tell({ do: "pay", order: id, amount: p.amount }); }
     else if (k === "share") void C.pay(id, S.people).then((p) => { if (p) { S.links[id] = p.code; S.open = ""; } done(); }); else if (k === "lower") void C.look(id, "days", {}).then(() => done());
     else if (k === "ready") { if (!S.terms) S.why = "bc_wh_read_first"; else void C.ready(id).then((ok) => { if (ok) S.open = ""; done(); }); }
-    else if (k === "rate") void C.review(id, S.stars, S.words.trim()).then((ok) => { if (ok) S.words = ""; done(ok ? "bc_rate_thanks" : ""); });
+    else if (k === "rate") { if (this.rateOk(S.words)) void C.review(id, S.stars, S.words.trim(), S.pub).then((ok) => { if (ok) S.words = ""; done(ok ? "bc_rate_thanks" : ""); }); }
     else if (k === "see") {
       const T = S.to, z = s.C.branches.get(x.out)!.zone; let ask: Partial<CrAsk>; if (v === "days") { const back = T.back ? [...s.where].filter(([, w]) => w.town === T.back).sort((a, b) => a[1].metres - b[1].metres)[0]?.[0] ?? x.out : x.out; ask = { from: bkAt(T.day, T.hour * 60, z), to: bkAt(T.until, T.end * 60, s.C.branches.get(back)!.zone), back }; if (ask.from === o.at && ask.to === s.C.rentals.get(id)!.ask.to && back === x.back) { S.why = this.whyWord("same"); return true; } }
       else if (v === "car") ask = { cls: s.cars.find((c) => c.model === T.model)!.cls };
@@ -68,7 +68,7 @@ export class WheelPart extends ShopPart<WvState> {
   /** Once the car is back: stars, and words for the company alone. */
   private rateBox(r: CrRental): string {
     const x = r.review; if (x) return `${this.sub(`${this.t("bo_stars_n", { n: this.num(x.stars) })}${x.words ? ` · ${x.words}` : ""}`)}${x.reply ? this.info(`${this.t("bc_st_reply")} ${x.reply}`) : ""}`; if (r.state !== "back") return "";
-    return `<section class="bc-ask">${this.h2(this.t("bc_rate"))}${this.form(this.pick("stars", this.t("bo_stars"), String(this.S.stars), [5, 4, 3, 2, 1].map((n): [string, string] => [String(n), this.t("bo_stars_n", { n: this.num(n) })])))}<label class="bc-f" for="mpwords"><span>${this.e(this.t("bc_rate_more"))}</span><textarea id="mpwords" rows="3" maxlength="1000" data-in="mp:words" data-draft="car-stars" placeholder="${this.e(this.t("bc_rate_eg"))}">${this.e(this.S.words)}</textarea></label>${this.acts(this.btn("rate", this.t("bc_rate_send"), "primary"))}</section>`;
+    return this.rateForm(this.S.stars, this.S.words, "bc_rate_eg", "car-stars");
   }
   private brings(l: readonly { kind: string; n: number }[]): boolean { return l.some((e) => e.n > 0 && (e.kind === "deliver" || e.kind === "collect")); }
   /** What was typed is good enough to book with. */

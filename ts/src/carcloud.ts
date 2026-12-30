@@ -64,11 +64,13 @@ export class CarDesk extends ActDesk<CcTold> {
   }
 }
 
-export interface CdShop { business: string; name: string; handle: string; C: LiveCars; W: CarCare; /** Of five, from the people who had a vehicle; null: too few to say. */ stars: { n: number; tenths: number | null }; /** Own photos, by class. */ photos?: Record<string, BdPhoto[]> }
+export interface CdShop { business: string; name: string; handle: string; C: LiveCars; W: CarCare; /** Of five, from the people who had a vehicle; null: too few to say. */ said: CdSaid[]; stars: { n: number; tenths: number | null }; /** Own photos, by class. */ photos?: Record<string, BdPhoto[]> }
 export interface CdLonger { pays: number; same: boolean; others: { id: string; name: string; kind: CrCar["kind"]; cls: number }[]; why?: string }
-interface CdLook { photos?: Record<string, BdPhoto[]>; branches: CrBranch[]; rates: Record<string, CrRate>; rules: CrRules; ages: Record<string, number>; shop: CrShop | null; stars?: { n: number; tenths: number | null }; cars: CcCar[]; taken: (Pick<CrAsk, "cls" | "kind" | "out" | "back" | "from" | "to" | "needs" | "colour" | "countries"> & { state: CrRental["state"]; until: number; due: number; home: number | null; at: number | null; car: string | null })[] }
+interface CdLook { photos?: Record<string, BdPhoto[]>; branches: CrBranch[]; rates: Record<string, CrRate>; rules: CrRules; ages: Record<string, number>; shop: CrShop | null; stars?: { n: number; tenths: number | null }; said?: CdSaid[]; cars: CcCar[]; taken: (Pick<CrAsk, "cls" | "kind" | "out" | "back" | "from" | "to" | "needs" | "colour" | "countries"> & { state: CrRental["state"]; until: number; due: number; home: number | null; at: number | null; car: string | null })[] }
 /** The deposit on the customer's own card, by rental. */
 interface CdMine extends Pick<CrRental, "id" | "quote" | "state" | "until" | "made" | "due" | "accident" | "home" | "owed_back" | "keep" | "why" | "paid" | "back"> { card?: { ready: boolean; now: BdKeep["now"] }; ask: Omit<CrAsk, "drivers"> & { drivers: { n: string; age: number; licence: CrDriver["licence"]; checked: number | null }[] }; car: { id: string; name: string; plate: string } | null; out: { km: number; fuel: number; at: number } | null; in: { km: number; fuel: number; at: number } | null; used: CrRental["used"]; deposits: Omit<CrRental["deposits"][number], "ref">[]; told: CcTold | null; ready?: CrRental["ready"] | null; parts?: CdPart[]; review?: CrReview | null }
+/** What somebody gave everybody to read, never by whom. */
+export interface CdSaid { key: string; stars: number; words: string; reply: string; t: number }
 export interface CdPart { who: string; amount: number; paid: boolean }
 type CdCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
 export class CarRide {
@@ -90,7 +92,7 @@ export class CarRide {
       this.at.set(r.id, x.business); this.parts.set(r.id, parts ?? []); if (r.card) this.cards.set(r.id, r.card); if (told) this.told.set(r.id, told); else this.told.delete(r.id); if (car && C.cars.has(car.id)) Object.assign(C.cars.get(car.id)!, { name: car.name, plate: car.plate });
       C.rentals.set(r.id, { ...none, ...r, key: r.id, customer: me, payer: me, ask: { ...ask, drivers: ask.drivers.map(({ n, ...d }) => ({ ...d, who: n ? `${me}-${n}` : me })) }, car: car?.id ?? null, out: out && { ...out, photos: [] }, in: back && { ...back, photos: [] }, deposits: deposits.map((d, i) => ({ ...d, ref: String(i) })), ...(ready ? { ready } : {}), ...(review ? { review } : {}) });
     }
-    this.shops.set(x.business, { business: x.business, name: x.name ?? had?.name ?? "", handle: x.handle ?? had?.handle ?? "", C, W, photos: k.photos ?? {}, stars: k.stars ?? { n: 0, tenths: null } }); return true;
+    this.shops.set(x.business, { business: x.business, name: x.name ?? had?.name ?? "", handle: x.handle ?? had?.handle ?? "", C, W, photos: k.photos ?? {}, stars: k.stars ?? { n: 0, tenths: null }, said: k.said ?? [] }); return true;
   }
   /** Whose rental this is. */
   shop(order: string): string { return this.at.get(order) ?? ""; }

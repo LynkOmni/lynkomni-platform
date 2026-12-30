@@ -187,6 +187,14 @@ class FullPage(Base):
         self.assertEqual(self.do("cleo", "review_reply", rental=i, words="Thanks")["why"], "not_allowed"); self.ok("dee", "review_reply", rental=i, words="Thank you."); self.assertEqual(self.mine()[0]["review"]["reply"], "Thank you."); self.assertEqual(next(r for r in self.ok("dee", "desk")["rentals"] if r["id"] == i)["review"]["words"], "Clean and quiet.")
         E = type("E", (), {"s": {"rentals": {n: {"review": {"stars": x}} for n, x in enumerate((5, 5, 3, 4, 4))}}}); self.assertEqual(self.s.stars(E), {"n": 5, "tenths": 42}, "21 stars of 5 people")
 
+    def test_words_for_everybody_only_with_a_yes_and_only_a_person_at_lynkomni_takes_them_away(self):
+        o = self.given("cu1"); self.t = T0 + 2 * D; self.act("max", "back", [self.id(o), self.meter(1300)]); self.assertEqual(self.do("cu1", "review", order=o, stars=4, words="Write to me at a@b.com", open=True)["why"], "contact_details")
+        self.ok("cu1", "review", order=o, stars=4, words="Clean and quiet.", open=True); l = self.ok("cu2", "look")["said"]; self.assertEqual([(x["words"], x["stars"], x["reply"]) for x in l], [("Clean and quiet.", 4, "")]); self.assertNotIn("cu1", json.dumps(l)); self.assertNotIn(o, json.dumps(l)); k = l[0]["key"]
+        for _ in range(2): self.ok("cu2", "said_bad", key=k)
+        n = self.p.c.store.of("_safety", "safety.report"); self.assertEqual(len(n), 1); self.assertNotIn("cu2", json.dumps(n[0]["payload"])); self.assertEqual(self.do("cu2", "said_bad", key="x")["why"], "none"); self.assertEqual(len(self.ok("cu2", "look")["said"]), 1, "a report takes nothing away by itself")
+        with self.assertRaises(PermissionError): self.p.bookings.said_decided(self.m, k, True, "dee")
+        self.p.support.can = lambda who, what: who == "sam"; self.p.bookings.said_decided(self.m, k, True, "sam", self.t); self.assertEqual(self.ok("cu2", "look")["said"], []); self.assertEqual(self.mine()[0]["review"]["words"], "Clean and quiet.", "the person still sees their own")
+
     def test_a_question_first_and_what_was_saved(self):
         self.ok("cu1", "ask_first", words="Can I pay the deposit with a debit card?", key="q1"); l = self.ok("cu1", "answers_first")["asks"]; self.assertEqual([(q["a"], q["mine"]) for q in l], [(None, True)]); self.assertEqual(self.ok("cu2", "answers_first")["asks"], [], "nobody else sees it before it is answered")
         call = lambda op, **a: self.s.call("cu1", "", op, a, self.t); self.assertTrue(call("save", kind="car", id=f"{self.m}~1~b0")["ok"]); self.assertEqual([x["id"] for x in call("saved")["saved"]], [f"{self.m}~1~b0"]); call("save", kind="car", id=f"{self.m}~1~b0", on=False); self.assertEqual(call("saved")["saved"], [])

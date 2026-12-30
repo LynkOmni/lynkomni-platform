@@ -114,6 +114,11 @@ class LiveLines:
         except (KeyError, TypeError, ValueError, AttributeError, IndexError): s.live.pop(m, None); return no("none")               # nothing is half done
         s._done(m, e); return r
 
+    def said_decided(s, m, key, hide, now):
+        """LynkOmni's own staff alone, through services/bookings.py said_decided."""
+        s.t = now; e = s.engine(m); i = s.trips.decided(e, m, key, hide)
+        if i: s._done(m, e)
+        return bool(i)
     def paid(s, order, amount, reference, now=None):
         """The provider's own answer, written by the cloud alone; the same answer twice changes nothing."""
         return s._cloud(order, now, lambda e, i: e.paid(i, amount, reference))
@@ -193,7 +198,7 @@ class LiveLines:
         e.sweep(); own = e.by_customer.get(who, []); mine, been = {o["id"] for o in own}, {e.ticket(k)["trip"] for o in own for k in o["tickets"]}
         trips = [t for t in e.s["trips"].values() if t["id"] in been or (t["state"] == "planned" and s.t < e.end(t) + t["late_s"] and t["start"] < s.t + SHOWN_DAYS * DAY)]
         rules = lambda r: {**r, "codes": {k: v for k, v in r["codes"].items() if k in CARDS}}
-        return {"ok": True, "now": s.t, "photos": s.p.booking_photos.shown(m), "stars": s.trips.stars(e), "platforms": {k: v for k, v in e.s["platforms"].items() if k.split("|")[0] in {t["id"] for t in trips}}, "routes": [{**{k: v for k, v in r.items() if k != "public"}, "rules": rules(r["rules"])} for r in e.s["routes"].values()], "vehicles": [{k: v[k] for k in ("id", "name", "seats", "lift", "hold_kg", "deck", "cabins") if k in v} for v in e.s["vehicles"].values()],
+        return {"ok": True, "now": s.t, "photos": s.p.booking_photos.shown(m), "stars": s.trips.stars(e), "said": s.trips.open_words(e, m), "platforms": {k: v for k, v in e.s["platforms"].items() if k.split("|")[0] in {t["id"] for t in trips}}, "routes": [{**{k: v for k, v in r.items() if k != "public"}, "rules": rules(r["rules"])} for r in e.s["routes"].values()], "vehicles": [{k: v[k] for k in ("id", "name", "seats", "lift", "hold_kg", "deck", "cabins") if k in v} for v in e.s["vehicles"].values()],
                 "trips": [{k: t[k] for k in ("id", "route", "vehicle", "start", "state", "closed", "late_s", "number") if k in t} for t in trips],
                 "beds": {t["id"]: l for t in trips if (l := [{"ref": "", "kind": x["kind"], "n": x["n"]} for x in e.parties(t["id"]) if x["ref"] not in mine])},
                 "decks": {t["id"]: l for t in trips if (l := [{"from": x["from"], "to": x["to"], "cm": x["car"]["cm"], "kg": x["car"]["kg"]} for x in e.by_trip.get(t["id"], []) if e._on_deck(x) and e.order(x["order"])["state"] != "released" and x["order"] not in mine])},

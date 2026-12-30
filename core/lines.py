@@ -87,6 +87,8 @@ class Lines:
         codes = x.get("codes")                                                      # a code of the company, in capitals: how much less; a card such as a student's stays as it is
         if codes is not None and any(not re.fullmatch("[A-Z0-9]{3,20}", c) or isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= 10000 for c, n in codes.items()): return no("code")
         if codes is not None: r["rules"] = {**r["rules"], "codes": {**{c: n for c, n in r["rules"]["codes"].items() if c != c.upper()}, **codes}}
+        if x.get("later", False) not in (True, False): return no("not_whole")
+        if "later" in x: r["rules"] = {**r["rules"], "later": x["later"]}                # booked without money today, paid before free cancelling ends
         if "co2" in x:                                                                # grams for one person on the whole line, as the company itself says; None: it says nothing
             if x["co2"] is not None and (isinstance(x["co2"], bool) or not isinstance(x["co2"], int) or not 1 <= x["co2"] <= 1_000_000): return no("not_whole")
             r["rules"] = {**r["rules"], "co2": x["co2"]}
@@ -284,6 +286,11 @@ class Lines:
         if not o or not o.get("waits"): return no("state")
         o["waits"] = False; s._t("orders", order)
         return {"ok": True, "codes": s._confirm(o)} if o["state"] == "held" and s.paid_in(o) >= o["total"] else no("hold_over")
+    def promise(s, order):
+        """A part of a journey that is paid later: booked now, without money."""
+        o = s.order(order); s.sweep()
+        if not o or o["state"] != "held" or o["paid"]: return no("state")
+        o["waits"] = False; s._t("orders", order); s._confirm(o); return {"ok": True}
     def agree(s, order, by):
         o = s.order(order)
         if not s.may(by, "desk"): return no("not_allowed")
