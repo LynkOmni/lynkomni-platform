@@ -70,7 +70,7 @@
   "stu_s_slow": "Langsam",
   "stu_sample": "Beispiel",
   "stu_sc_few": "Weniger als 5, daher keine Zahl",
-  "stu_sc_kept": "{kept} von {n} gehalten ({percent}%)",
+  "stu_sc_kept": "{kept} von {n} gehalten ({percent} %)",
   "stu_sc_less": "Nur diesen Monat zeigen",
   "stu_sc_m_review": "Was passiert ist, wird rechtzeitig veröffentlicht",
   "stu_sc_m_safety": "Ein Mensch sieht sich eine Sicherheitsmeldung rechtzeitig an",

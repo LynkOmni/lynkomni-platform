@@ -200,7 +200,7 @@
   "bc_f_others": "Andere Flüge",
   "bc_f_out": "Hinflug",
   "bc_f_owed_airline": "Die Fluggesellschaft zahlt {amount} bis {date} zurück.",
-  "bc_f_owed_late": "Diese Rückzahlung ist verspätet. LynkSupport fordert sie ein.",
+  "bc_f_owed_late": "Diese Erstattung ist verspätet. LynkSupport fordert sie ein.",
   "bc_f_owed_partner": "Der Zahlungspartner zahlt {amount} bis {date} zurück.",
   "bc_f_price_not": "Der Preis kann sich noch ändern.",
   "bc_f_price_now": "Der Preis hat sich von {a} auf {b} geändert. Es ist noch nichts bezahlt.",

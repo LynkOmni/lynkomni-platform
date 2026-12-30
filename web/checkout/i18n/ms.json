@@ -53,6 +53,9 @@
   "ck_c_start": "Mulakan langganan",
   "ck_c_stop": "Hentikan langganan",
   "ck_c_stopped": "Langganan anda sudah berhenti. Tiada bayaran lagi akan diambil.",
+  "ck_c_sv_code": "LynkSaver memotong lebih banyak daripada kod ini. Oleh itu kod tidak digunakan.",
+  "ck_c_sv_next": "Barang untuk ditambah bagi tahap seterusnya: {n}. Potongannya hingga {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: anda jimat {amount} ({pct})",
   "ck_c_tax": "Cukai",
   "ck_c_tax_in": "Cukai sudah termasuk dalam harga",
   "ck_c_told": "Kami memberitahu anda sebelum setiap bayaran. Anda boleh berhenti pada setiap masa.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Mulakan ujian",
   "ckd_t_title": "Uji dua susun atur",
   "ckd_t_win": "Susun atur {x} lebih baik.",
-  "ckd_uses": "Digunakan: {n}",
-  "ck_c_sv_code": "LynkSaver memotong lebih banyak daripada kod ini. Oleh itu kod tidak digunakan.",
-  "ck_c_sv_next": "Barang untuk ditambah bagi tahap seterusnya: {n}. Potongannya hingga {pct}.",
-  "ck_c_sv_on": "LynkSaver {n}: anda jimat {amount} ({pct})"
+  "ckd_uses": "Digunakan: {n}"
  }
 }

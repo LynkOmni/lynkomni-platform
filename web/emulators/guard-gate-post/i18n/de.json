@@ -6,7 +6,7 @@
  "native": "Deutsch",
  "source_sha256": "3cd0027a7bba56669d0afbba408ef9674f87dd8cc280732bbe1817b5dae628fa",
  "texts": {
-  "gpo_allow": "Leitung um Ausfahrt bitten",
+  "gpo_allow": "Manager um Ausfahrt bitten",
   "gpo_allowed": "Genehmigt von {name}",
   "gpo_away": "Draußen",
   "gpo_back_in": "Es ist zurück",

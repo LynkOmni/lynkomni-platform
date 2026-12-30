@@ -8,7 +8,7 @@
  "texts": {
   "drn_again": "Weiteren Flug vorbereiten",
   "drn_air": "Zeit in der Luft: {n}",
-  "drn_ask": "Eine Leitungsperson muss sich hier anmelden und den Grund angeben.",
+  "drn_ask": "Ein Manager muss sich hier anmelden und den Grund angeben.",
   "drn_b_duty": "Das überschreitet die Flug- oder Ruhezeit Ihrer Organisation.",
   "drn_b_expired": "Das Zeugnis des Piloten ist abgelaufen.",
   "drn_b_inspection": "Eine Prüfung ist fällig.",

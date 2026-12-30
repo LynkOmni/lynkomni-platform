@@ -22,7 +22,7 @@
   "bt_booking_code": "Buchungscode laden",
   "bt_booking_loaded": "Buchungscode {code} geladen.",
   "bt_cancel": "Wette stornieren",
-  "bt_cancel_manager": "Ein Vorgesetzter genehmigt die Stornierung",
+  "bt_cancel_manager": "Ein Manager genehmigt die Stornierung",
   "bt_cancel_no": "Diese Wette kann nicht mehr storniert werden.",
   "bt_cancelled": "Storniert. Geben Sie {amount} zurück.",
   "bt_check": "Schein prüfen",

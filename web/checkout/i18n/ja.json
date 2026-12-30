@@ -53,6 +53,9 @@
   "ck_c_start": "定期購入を始める",
   "ck_c_stop": "定期購入をやめる",
   "ck_c_stopped": "定期購入を停止しました。今後の支払いはありません。",
+  "ck_c_sv_code": "LynkSaver の割引がこのコードより大きいため、コードは使われません。",
+  "ck_c_sv_next": "次の段階までに追加する点数：{n}。最大 {pct} 引きになります。",
+  "ck_c_sv_on": "LynkSaver {n}：{amount} ({pct})お得です",
   "ck_c_tax": "税",
   "ck_c_tax_in": "価格は税込みです",
   "ck_c_told": "支払いのたびに前もってお知らせします。いつでもやめられます。",
@@ -187,9 +190,6 @@
   "ckd_t_start": "テストを始める",
   "ckd_t_title": "2 つの配置を試す",
   "ckd_t_win": "配置 {x} のほうが好調です。",
-  "ckd_uses": "使用回数：{n}",
-  "ck_c_sv_code": "LynkSaver の割引がこのコードより大きいため、コードは使われません。",
-  "ck_c_sv_next": "次の段階までに追加する点数：{n}。最大 {pct} 引きになります。",
-  "ck_c_sv_on": "LynkSaver {n}：{amount} ({pct})お得です"
+  "ckd_uses": "使用回数：{n}"
  }
 }

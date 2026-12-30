@@ -7,7 +7,7 @@
  "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Zeit in der Luft: {n}",
-  "cpt_ask": "Eine Leitungsperson muss sich hier anmelden und den Grund angeben.",
+  "cpt_ask": "Ein Manager muss sich hier anmelden und den Grund angeben.",
   "cpt_b_duty": "Das überschreitet die Flug- oder Ruhezeit Ihrer Organisation.",
   "cpt_b_expired": "Das Zeugnis des Piloten ist abgelaufen.",
   "cpt_b_grounded": "Ein schwerer Mangel ist nicht behoben. Dieses Flugzeug bleibt am Boden.",

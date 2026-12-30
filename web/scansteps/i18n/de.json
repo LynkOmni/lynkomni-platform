@@ -11,7 +11,7 @@
   "sc_count": "{n} markiert",
   "sc_how": "Wählen Sie den Schritt einmal, dann scannen Sie eins nach dem anderen.",
   "sc_same": "{item} ist schon als {step} markiert.",
-  "sc_stop": "Zu viele falsche Codes. Fragen Sie eine Führungskraft.",
+  "sc_stop": "Zu viele falsche Codes. Fragen Sie ein Manager.",
   "sc_unknown": "Dieser Code gehört zu nichts, was Sie hier markieren können.",
   "sc_wrong": "Dieser Code stimmt nicht. Versuchen Sie es noch einmal."
  }

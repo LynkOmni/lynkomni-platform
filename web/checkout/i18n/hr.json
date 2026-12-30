@@ -53,6 +53,9 @@
   "ck_c_start": "Započni pretplatu",
   "ck_c_stop": "Zaustavi pretplatu",
   "ck_c_stopped": "Vaša pretplata je zaustavljena. Više se ništa neće naplatiti.",
+  "ck_c_sv_code": "LynkSaver snižava cijenu više od ovog koda. Zato se kod ne koristi.",
+  "ck_c_sv_next": "Stvari za dodati do sljedećeg stupnja: {n}. On snižava do {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: štedite {amount} ({pct})",
   "ck_c_tax": "Porez",
   "ck_c_tax_in": "Porez uključen u cijene",
   "ck_c_told": "Javljamo vam prije svakog plaćanja. Možete prestati u bilo kojem trenutku.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Započni test",
   "ckd_t_title": "Isprobajte dva rasporeda",
   "ckd_t_win": "Raspored {x} radi bolje.",
-  "ckd_uses": "Korištenja: {n}",
-  "ck_c_sv_code": "LynkSaver snižava cijenu više od ovog koda. Zato se kod ne koristi.",
-  "ck_c_sv_next": "Stvari za dodati do sljedećeg stupnja: {n}. On snižava do {pct}.",
-  "ck_c_sv_on": "LynkSaver {n}: štedite {amount} ({pct})"
+  "ckd_uses": "Korištenja: {n}"
  }
 }

@@ -53,6 +53,9 @@
   "ck_c_start": "Zacznij subskrypcję",
   "ck_c_stop": "Zatrzymaj subskrypcję",
   "ck_c_stopped": "Twoja subskrypcja została zatrzymana. Nie pobierzemy więcej płatności.",
+  "ck_c_sv_code": "LynkSaver obniża cenę bardziej niż ten kod. Dlatego kod nie jest używany.",
+  "ck_c_sv_next": "Rzeczy do dodania do następnego progu: {n}. Obniża cenę do {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: oszczędzasz {amount} ({pct})",
   "ck_c_tax": "Podatek",
   "ck_c_tax_in": "Podatek zawarty w cenach",
   "ck_c_told": "Powiemy Ci przed każdą płatnością. Możesz przestać w każdej chwili.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Zacznij test",
   "ckd_t_title": "Przetestuj dwa układy",
   "ckd_t_win": "Układ {x} działa lepiej.",
-  "ckd_uses": "Użycia: {n}",
-  "ck_c_sv_code": "LynkSaver obniża cenę bardziej niż ten kod. Dlatego kod nie jest używany.",
-  "ck_c_sv_next": "Rzeczy do dodania do następnego progu: {n}. Obniża cenę do {pct}.",
-  "ck_c_sv_on": "LynkSaver {n}: oszczędzasz {amount} ({pct})"
+  "ckd_uses": "Użycia: {n}"
  }
 }

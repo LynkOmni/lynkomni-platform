@@ -53,6 +53,9 @@
   "ck_c_start": "구독 시작",
   "ck_c_stop": "구독 중단",
   "ck_c_stopped": "구독이 중단되었습니다. 더 이상 결제되지 않습니다.",
+  "ck_c_sv_code": "LynkSaver가 이 코드보다 더 많이 할인하므로 코드는 쓰이지 않습니다.",
+  "ck_c_sv_next": "다음 단계까지 더 넣을 물건: {n}. 최대 {pct} 할인됩니다.",
+  "ck_c_sv_on": "LynkSaver {n}: {amount} ({pct}) 절약 중",
   "ck_c_tax": "세금",
   "ck_c_tax_in": "가격에 세금이 포함되어 있습니다",
   "ck_c_told": "결제할 때마다 미리 알려 드립니다. 언제든지 중단할 수 있습니다.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "시험 시작",
   "ckd_t_title": "두 가지 배치 시험",
   "ckd_t_win": "배치 {x}가 더 좋습니다.",
-  "ckd_uses": "사용 횟수: {n}",
-  "ck_c_sv_code": "LynkSaver가 이 코드보다 더 많이 할인하므로 코드는 쓰이지 않습니다.",
-  "ck_c_sv_next": "다음 단계까지 더 넣을 물건: {n}. 최대 {pct} 할인됩니다.",
-  "ck_c_sv_on": "LynkSaver {n}: {amount} ({pct}) 절약 중"
+  "ckd_uses": "사용 횟수: {n}"
  }
 }

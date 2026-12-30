@@ -53,6 +53,9 @@
   "ck_c_start": "Tangira ifatabuguzi",
   "ck_c_stop": "Hagarika ifatabuguzi",
   "ck_c_stopped": "Ifatabuguzi ryawe ryahagaze. Nta bundi bwishyu buzafatwa.",
+  "ck_c_sv_code": "LynkSaver igabanya kurusha iyi kode. Ni yo mpamvu kode idakoreshwa.",
+  "ck_c_sv_next": "Ibintu byo kongeraho ngo ugere ku rwego rukurikira: {n}. Rugabanya kugeza kuri {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: uzigama {amount} ({pct})",
   "ck_c_tax": "Umusoro",
   "ck_c_tax_in": "Umusoro uri mu biciro",
   "ck_c_told": "Turakumenyesha mbere ya buri bwishyu. Ushobora guhagarika igihe icyo ari cyo cyose.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Tangira igerageza",
   "ckd_t_title": "Gerageza imiterere ibiri",
   "ckd_t_win": "Imiterere {x} ikora neza kurushaho.",
-  "ckd_uses": "Inshuro yakoreshejwe: {n}",
-  "ck_c_sv_code": "LynkSaver igabanya kurusha iyi kode. Ni yo mpamvu kode idakoreshwa.",
-  "ck_c_sv_next": "Ibintu byo kongeraho ngo ugere ku rwego rukurikira: {n}. Rugabanya kugeza kuri {pct}.",
-  "ck_c_sv_on": "LynkSaver {n}: uzigama {amount} ({pct})"
+  "ckd_uses": "Inshuro yakoreshejwe: {n}"
  }
 }

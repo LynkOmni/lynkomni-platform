@@ -14,7 +14,7 @@
   "au_owner": "Zuständig: {name}",
   "au_paused": "Pausiert: {name} lief heute viel öfter als üblich. Sie bleibt aus, bis Sie die Automation erneut aktivieren.",
   "au_resume": "Wieder einschalten",
-  "au_role_manager": "Leitung",
+  "au_role_manager": "Manager",
   "au_role_owner": "Inhaber",
   "au_sample": "Beispiel",
   "au_settings": "Einstellungen",

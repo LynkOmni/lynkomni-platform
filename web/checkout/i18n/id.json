@@ -53,6 +53,9 @@
   "ck_c_start": "Mulai langganan",
   "ck_c_stop": "Hentikan langganan",
   "ck_c_stopped": "Langganan Anda sudah berhenti. Tidak ada pembayaran lagi yang diambil.",
+  "ck_c_sv_code": "LynkSaver memotong lebih banyak daripada kode ini. Karena itu kode tidak dipakai.",
+  "ck_c_sv_next": "Barang yang perlu ditambah untuk tingkat berikutnya: {n}. Potongannya hingga {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: anda hemat {amount} ({pct})",
   "ck_c_tax": "Pajak",
   "ck_c_tax_in": "Pajak sudah termasuk dalam harga",
   "ck_c_told": "Kami memberi tahu Anda sebelum setiap pembayaran. Anda bisa berhenti kapan saja.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Mulai uji",
   "ckd_t_title": "Uji dua tata letak",
   "ckd_t_win": "Tata letak {x} lebih baik.",
-  "ckd_uses": "Dipakai: {n}",
-  "ck_c_sv_code": "LynkSaver memotong lebih banyak daripada kode ini. Karena itu kode tidak dipakai.",
-  "ck_c_sv_next": "Barang yang perlu ditambah untuk tingkat berikutnya: {n}. Potongannya hingga {pct}.",
-  "ck_c_sv_on": "LynkSaver {n}: anda hemat {amount} ({pct})"
+  "ckd_uses": "Dipakai: {n}"
  }
 }

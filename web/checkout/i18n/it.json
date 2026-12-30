@@ -53,6 +53,9 @@
   "ck_c_start": "Inizia l’abbonamento",
   "ck_c_stop": "Ferma l’abbonamento",
   "ck_c_stopped": "Il suo abbonamento è fermo. Non verrà preso nessun altro pagamento.",
+  "ck_c_sv_code": "LynkSaver toglie più di questo codice. Il codice quindi non viene usato.",
+  "ck_c_sv_next": "Cose da aggiungere per il prossimo gradino: {n}. Toglie fino a {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: risparmia {amount} ({pct})",
   "ck_c_tax": "Imposta",
   "ck_c_tax_in": "Imposta compresa nei prezzi",
   "ck_c_told": "La avvisiamo prima di ogni pagamento. Può fermarsi in qualsiasi momento.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Inizia la prova",
   "ckd_t_title": "Prova due disposizioni",
   "ckd_t_win": "La disposizione {x} va meglio.",
-  "ckd_uses": "Usi: {n}",
-  "ck_c_sv_code": "LynkSaver toglie più di questo codice. Il codice quindi non viene usato.",
-  "ck_c_sv_next": "Cose da aggiungere per il prossimo gradino: {n}. Toglie fino a {pct}.",
-  "ck_c_sv_on": "LynkSaver {n}: risparmia {amount} ({pct})"
+  "ckd_uses": "Usi: {n}"
  }
 }

@@ -53,6 +53,9 @@
   "ck_c_start": "Start the subscription",
   "ck_c_stop": "Stop the subscription",
   "ck_c_stopped": "Your subscription has stopped. No more payments will be taken.",
+  "ck_c_sv_code": "LynkSaver takes off more than this code. So the code is not used.",
+  "ck_c_sv_next": "Things to add for the next step: {n}. It takes up to {pct} off.",
+  "ck_c_sv_on": "LynkSaver {n}: you save {amount} ({pct})",
   "ck_c_tax": "Tax",
   "ck_c_tax_in": "Tax inside the prices",
   "ck_c_told": "We tell you before each payment. You can stop at any time.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Start the test",
   "ckd_t_title": "Test two layouts",
   "ckd_t_win": "Layout {x} does better.",
-  "ckd_uses": "Uses: {n}",
-  "ck_c_sv_code": "LynkSaver takes off more than this code. So the code is not used.",
-  "ck_c_sv_next": "Things to add for the next step: {n}. It takes up to {pct} off.",
-  "ck_c_sv_on": "LynkSaver {n}: you save {amount} ({pct})"
+  "ckd_uses": "Uses: {n}"
  }
 }

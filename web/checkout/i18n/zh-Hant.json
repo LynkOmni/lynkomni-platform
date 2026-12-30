@@ -53,6 +53,9 @@
   "ck_c_start": "開始訂閱",
   "ck_c_stop": "停止訂閱",
   "ck_c_stopped": "您的訂閱已停止。不會再收取任何款項。",
+  "ck_c_sv_code": "LynkSaver 比此優惠碼減得更多，因此未使用此碼。",
+  "ck_c_sv_next": "到下一級還需加入的件數：{n}。最多減 {pct}。",
+  "ck_c_sv_on": "LynkSaver {n}：您省了 {amount} ({pct})",
   "ck_c_tax": "稅",
   "ck_c_tax_in": "價格已含稅",
   "ck_c_told": "每次付款前我們都會告訴您。您可以隨時停止。",
@@ -187,9 +190,6 @@
   "ckd_t_start": "開始測試",
   "ckd_t_title": "測試兩種版面",
   "ckd_t_win": "版面 {x} 效果更好。",
-  "ckd_uses": "已使用：{n}",
-  "ck_c_sv_code": "LynkSaver 比此優惠碼減得更多，因此未使用此碼。",
-  "ck_c_sv_next": "到下一級還需加入的件數：{n}。最多減 {pct}。",
-  "ck_c_sv_on": "LynkSaver {n}：您省了 {amount} ({pct})"
+  "ckd_uses": "已使用：{n}"
  }
 }

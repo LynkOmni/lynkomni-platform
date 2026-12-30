@@ -53,6 +53,9 @@
   "ck_c_start": "Fara rajistar biya",
   "ck_c_stop": "Dakatar da rajistar biya",
   "ck_c_stopped": "Rajistar biyanka ta tsaya. Ba za a ƙara karɓar wani biya ba.",
+  "ck_c_sv_code": "LynkSaver yana ragewa fiye da wannan lambar. Don haka ba a yi amfani da lambar ba.",
+  "ck_c_sv_next": "Abubuwan da za a ƙara don mataki na gaba: {n}. Yana rage har {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: kana ajiye {amount} ({pct})",
   "ck_c_tax": "Haraji",
   "ck_c_tax_in": "Haraji yana cikin farashin",
   "ck_c_told": "Muna gaya maka kafin kowane biya. Za ka iya tsayawa a kowane lokaci.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Fara gwajin",
   "ckd_t_title": "Gwada tsari biyu",
   "ckd_t_win": "Tsari {x} ya fi kyau.",
-  "ckd_uses": "An yi amfani: {n}",
-  "ck_c_sv_code": "LynkSaver yana ragewa fiye da wannan lambar. Don haka ba a yi amfani da lambar ba.",
-  "ck_c_sv_next": "Abubuwan da za a ƙara don mataki na gaba: {n}. Yana rage har {pct}.",
-  "ck_c_sv_on": "LynkSaver {n}: kana ajiye {amount} ({pct})"
+  "ckd_uses": "An yi amfani: {n}"
  }
 }

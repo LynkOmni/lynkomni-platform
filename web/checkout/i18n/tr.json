@@ -53,6 +53,9 @@
   "ck_c_start": "Aboneliği başlat",
   "ck_c_stop": "Aboneliği durdur",
   "ck_c_stopped": "Aboneliğiniz durdu. Başka ödeme alınmayacak.",
+  "ck_c_sv_code": "LynkSaver bu koddan daha çok indirim yapıyor. Bu yüzden kod kullanılmadı.",
+  "ck_c_sv_next": "Sonraki basamak için eklenecek şey sayısı: {n}. En çok {pct} indirir.",
+  "ck_c_sv_on": "LynkSaver {n}: tasarrufunuz: {amount} ({pct})",
   "ck_c_tax": "Vergi",
   "ck_c_tax_in": "Vergi fiyatlara dahildir",
   "ck_c_told": "Her ödemeden önce size haber veririz. İstediğiniz zaman durdurabilirsiniz.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Denemeyi başlat",
   "ckd_t_title": "İki düzeni dene",
   "ckd_t_win": "Düzen {x} daha iyi gidiyor.",
-  "ckd_uses": "Kullanım: {n}",
-  "ck_c_sv_code": "LynkSaver bu koddan daha çok indirim yapıyor. Bu yüzden kod kullanılmadı.",
-  "ck_c_sv_next": "Sonraki basamak için eklenecek şey sayısı: {n}. En çok {pct} indirir.",
-  "ck_c_sv_on": "LynkSaver {n}: tasarrufunuz: {amount} ({pct})"
+  "ckd_uses": "Kullanım: {n}"
  }
 }

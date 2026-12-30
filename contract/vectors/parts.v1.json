@@ -44139,19 +44139,6 @@
     "source": "catalog/help.v1.json"
    },
    {
-    "id": "help-map_offline",
-    "topic": "how_to",
-    "q": "Does LynkMap work without internet?",
-    "also": [
-     "use the map offline",
-     "download a map",
-     "maps with no data",
-     "navigation without a signal"
-    ],
-    "a": "Yes. While you have internet, zoom to where you are going, tap “More” and then “Save this area”. Search and directions there then work on the device alone. LynkMap shows the day the area was saved.",
-    "source": "catalog/help.v1.json"
-   },
-   {
     "id": "help-map_mistake",
     "topic": "how_to",
     "q": "How do I report a mistake on the map?",
@@ -45053,7 +45040,7 @@
     "id": "what-market",
     "topic": "how_to",
     "q": "ما هو LynkMarket؟",
-    "a": "LynkMarket (السوق): ابحث واشترِ من كل Storefront: المتاجر والبائعون والموردون في مكان واحد.",
+    "a": "LynkMarket (السوق): ابحث واشترِ من كل واجهة متجر: المتاجر والبائعون والموردون في مكان واحد.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -45822,19 +45809,6 @@
     "topic": "how_to",
     "q": "كيف أجد مكانًا وأحصل على الاتجاهات؟",
     "a": "افتح LynkMap واكتب شارعًا أو مدينة أو رمز مكان أو إحداثيات واضغط «البحث». ثم اضغط «اذهب إلى هنا». يمكنك أيضًا الضغط على الخريطة نفسها. يعرض LynkMap الطرق ومدة كل منها ووقت وصولك.",
-    "source": "catalog/help.v1.json"
-   },
-   {
-    "id": "help-map_offline",
-    "topic": "how_to",
-    "q": "هل يعمل LynkMap من دون إنترنت؟",
-    "also": [
-     "استخدام الخريطة دون اتصال",
-     "تنزيل خريطة",
-     "الخريطة بدون بيانات",
-     "الملاحة دون إشارة"
-    ],
-    "a": "نعم. ما دام لديك إنترنت، قرّب الخريطة إلى وجهتك واضغط «المزيد» ثم «حفظ هذه المنطقة». بعدها يعمل البحث والاتجاهات هناك على الجهاز وحده. ويعرض LynkMap يوم حفظ المنطقة.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -46739,7 +46713,7 @@
     "id": "what-market",
     "topic": "how_to",
     "q": "LynkMarketとは何ですか？",
-    "a": "LynkMarket（マーケットプレイス）：すべての Storefront で探して買えます：お店、販売者、仕入れ先が一か所に。",
+    "a": "LynkMarket（マーケットプレイス）：すべてのストアフロントで探して買えます：お店、販売者、仕入れ先が一か所に。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -47499,17 +47473,6 @@
     "topic": "how_to",
     "q": "場所を探して道順を調べるには？",
     "a": "LynkMap を開き、通り、町、場所コード、または座標を入力して「探す」をタップします。次に「ここへ行く」をタップします。 地図を直接タップすることもできます。LynkMap は道順、それぞれの所要時間、到着時刻を表示します。",
-    "source": "catalog/help.v1.json"
-   },
-   {
-    "id": "help-map_offline",
-    "topic": "how_to",
-    "q": "LynkMap はインターネットなしで使えますか？",
-    "also": [
-     "地図をオフラインで使う",
-     "地図をダウンロード"
-    ],
-    "a": "はい。インターネットにつながっている間に行き先を拡大し、「その他」、次に「この範囲を保存」をタップします。 その後、その範囲の検索と道順は端末だけで動きます。LynkMap は範囲を保存した日を表示します。",
     "source": "catalog/help.v1.json"
    },
    {
@@ -49186,19 +49149,6 @@
     "source": "catalog/help.v1.json"
    },
    {
-    "id": "help-map_offline",
-    "topic": "how_to",
-    "q": "LynkMap fonctionne-t-il sans internet ?",
-    "also": [
-     "utiliser la carte hors ligne",
-     "télécharger une carte",
-     "navigation sans réseau",
-     "carte sans connexion"
-    ],
-    "a": "Oui. Tant que vous avez internet, zoomez sur votre destination, touchez « Plus », puis « Enregistrer cette zone ». La recherche et l'itinéraire y fonctionnent ensuite sur l'appareil seul. LynkMap indique le jour où la zone a été enregistrée.",
-    "source": "catalog/help.v1.json"
-   },
-   {
     "id": "help-map_mistake",
     "topic": "how_to",
     "q": "Comment signaler une erreur sur la carte ?",
@@ -50100,7 +50050,7 @@
     "id": "what-market",
     "topic": "how_to",
     "q": "LynkMarket ni nini?",
-    "a": "LynkMarket (Soko la mtandaoni): Tafuta na ununue kutoka kila Storefront: maduka, wauzaji na wasambazaji mahali pamoja.",
+    "a": "LynkMarket (Soko la mtandaoni): Tafuta na ununue kutoka kila duka la mtandaoni: maduka, wauzaji na wasambazaji mahali pamoja.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -50869,19 +50819,6 @@
     "topic": "how_to",
     "q": "Ninawezaje kupata mahali na maelekezo ya njia?",
     "a": "Fungua LynkMap, andika barabara, mji, msimbo wa mahali au viwianishi kisha gusa “Tafuta”. Kisha gusa “Nenda hapa”. Unaweza pia kugusa ramani yenyewe. LynkMap huonyesha njia, muda wa kila moja na wakati utakaofika.",
-    "source": "catalog/help.v1.json"
-   },
-   {
-    "id": "help-map_offline",
-    "topic": "how_to",
-    "q": "Je, LynkMap hufanya kazi bila intaneti?",
-    "also": [
-     "kutumia ramani nje ya mtandao",
-     "kupakua ramani",
-     "kuelekezwa bila mtandao",
-     "ramani bila data"
-    ],
-    "a": "Ndiyo. Ukiwa na intaneti, kuza mahali unapokwenda, gusa “Zaidi” kisha “Hifadhi eneo hili”. Baada ya hapo utafutaji na maelekezo ya hapo hufanya kazi kwenye kifaa pekee. LynkMap huonyesha siku eneo lilipohifadhiwa.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -51786,7 +51723,7 @@
     "id": "what-market",
     "topic": "how_to",
     "q": "LynkMarket是什么？",
-    "a": "LynkMarket（在线市场）：在每个 Storefront 查找和购买：商店、卖家和供应商汇聚一处。",
+    "a": "LynkMarket（在线市场）：在每个店面查找和购买：商店、卖家和供应商汇聚一处。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -52555,19 +52492,6 @@
     "topic": "how_to",
     "q": "如何查找地点并获取路线？",
     "a": "打开 LynkMap，输入街道、城市、地点代码或坐标，然后点按“查找”。接着点按“去这里”。 您也可以直接点按地图。LynkMap 会显示各条路线、每条路线所需的时间以及您的到达时间。",
-    "source": "catalog/help.v1.json"
-   },
-   {
-    "id": "help-map_offline",
-    "topic": "how_to",
-    "q": "LynkMap 没有网络也能用吗？",
-    "also": [
-     "离线使用地图",
-     "下载地图",
-     "没有流量看地图",
-     "没有信号导航"
-    ],
-    "a": "可以。有网络时，放大您要去的地方，点按“更多”，再点按“保存此区域”。 之后，那里的搜索和路线只在设备上运行。LynkMap 会显示该区域的保存日期。",
     "source": "catalog/help.v1.json"
    },
    {
@@ -53472,7 +53396,7 @@
     "id": "what-market",
     "topic": "how_to",
     "q": "LynkMarket क्या है?",
-    "a": "LynkMarket (मार्केटप्लेस): हर Storefront से खोजें और खरीदें: दुकानें, विक्रेता और सप्लायर एक ही जगह।",
+    "a": "LynkMarket (मार्केटप्लेस): हर स्टोरफ़्रंट से खोजें और खरीदें: दुकानें, विक्रेता और सप्लायर एक ही जगह।",
     "source": "catalog/names.v1.json"
    },
    {
@@ -54232,17 +54156,6 @@
     "topic": "how_to",
     "q": "मैं कोई जगह कैसे खोजूँ और रास्ता कैसे पाऊँ?",
     "a": "LynkMap खोलें, सड़क, शहर, जगह का कोड या निर्देशांक लिखें और “खोजें” दबाएँ। फिर “यहाँ जाएँ” दबाएँ। आप सीधे नक्शे पर भी दबा सकते हैं। LynkMap रास्ते, हर एक में लगने वाला समय और आपके पहुँचने का समय दिखाता है।",
-    "source": "catalog/help.v1.json"
-   },
-   {
-    "id": "help-map_offline",
-    "topic": "how_to",
-    "q": "क्या LynkMap बिना इंटरनेट के चलता है?",
-    "also": [
-     "नक्शा ऑफ़लाइन चलाना",
-     "नक्शा डाउनलोड करना"
-    ],
-    "a": "हाँ। इंटरनेट हो तब अपनी मंज़िल पर ज़ूम करें, “और” दबाएँ, फिर “यह इलाका सहेजें”। इसके बाद वहाँ खोज और रास्ता सिर्फ़ डिवाइस पर चलते हैं। LynkMap दिखाता है कि इलाका किस दिन सहेजा गया था।",
     "source": "catalog/help.v1.json"
    },
    {

@@ -53,6 +53,9 @@
   "ck_c_start": "Start abonnementet",
   "ck_c_stop": "Stopp abonnementet",
   "ck_c_stopped": "Abonnementet ditt er stoppet. Ingen flere betalinger blir trukket.",
+  "ck_c_sv_code": "LynkSaver trekker fra mer enn denne koden. Derfor brukes den ikke.",
+  "ck_c_sv_next": "Ting å legge til for neste trinn: {n}. Det gir opptil {pct} rabatt.",
+  "ck_c_sv_on": "LynkSaver {n}: du sparer {amount} ({pct})",
   "ck_c_tax": "Skatt",
   "ck_c_tax_in": "Avgift er med i prisene",
   "ck_c_told": "Vi sier fra før hver betaling. Du kan stoppe når som helst.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Start testen",
   "ckd_t_title": "Test to oppsett",
   "ckd_t_win": "Oppsett {x} gjør det bedre.",
-  "ckd_uses": "Brukt: {n}",
-  "ck_c_sv_code": "LynkSaver trekker fra mer enn denne koden. Derfor brukes den ikke.",
-  "ck_c_sv_next": "Ting å legge til for neste trinn: {n}. Det gir opptil {pct} rabatt.",
-  "ck_c_sv_on": "LynkSaver {n}: du sparer {amount} ({pct})"
+  "ckd_uses": "Brukt: {n}"
  }
 }

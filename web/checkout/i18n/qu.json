@@ -53,6 +53,9 @@
   "ck_c_start": "Suscripcionta qallariy",
   "ck_c_stop": "Suscripcionta sayachiy",
   "ck_c_stopped": "Suscripcionniykiqa sayarqunñam. Manañam huk qullqitapas hurqunqakuchu.",
+  "ck_c_sv_code": "LynkSaver kay codigomanta aswanta pisiyachin. Chayrayku codigoqa manam llamkachisqachu.",
+  "ck_c_sv_next": "Qatiq patapaq yapana kaqkuna: {n}. {pct} kama pisiyachin.",
+  "ck_c_sv_on": "LynkSaver {n}: {amount} ({pct}) waqaychanki",
   "ck_c_tax": "Impuesto",
   "ck_c_tax_in": "Impuestoqa chaninkunapiñam kachkan",
   "ck_c_told": "Sapa qullqi quymanta ñawpaqta willasqayki. Mayqin pachapas sayachiyta atinki.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Pruebata qallariy",
   "ckd_t_title": "Iskay churayta pruebay",
   "ckd_t_win": "Churay {x} aswan allinmi.",
-  "ckd_uses": "Llamkachisqa: {n}",
-  "ck_c_sv_code": "LynkSaver kay codigomanta aswanta pisiyachin. Chayrayku codigoqa manam llamkachisqachu.",
-  "ck_c_sv_next": "Qatiq patapaq yapana kaqkuna: {n}. {pct} kama pisiyachin.",
-  "ck_c_sv_on": "LynkSaver {n}: {amount} ({pct}) waqaychanki"
+  "ckd_uses": "Llamkachisqa: {n}"
  }
 }

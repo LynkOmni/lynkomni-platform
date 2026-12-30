@@ -53,6 +53,9 @@
   "ck_c_start": "Começar a assinatura",
   "ck_c_stop": "Parar a assinatura",
   "ck_c_stopped": "A sua assinatura parou. Nenhum outro pagamento será cobrado.",
+  "ck_c_sv_code": "O LynkSaver desconta mais do que este código. Por isso o código não é usado.",
+  "ck_c_sv_next": "Coisas a adicionar para o degrau seguinte: {n}. Desconta até {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: poupa {amount} ({pct})",
   "ck_c_tax": "Imposto",
   "ck_c_tax_in": "Imposto incluído nos preços",
   "ck_c_told": "Avisamos você antes de cada pagamento. Você pode parar quando quiser.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Começar o teste",
   "ckd_t_title": "Testar dois layouts",
   "ckd_t_win": "O layout {x} funciona melhor.",
-  "ckd_uses": "Usos: {n}",
-  "ck_c_sv_code": "O LynkSaver desconta mais do que este código. Por isso o código não é usado.",
-  "ck_c_sv_next": "Coisas a adicionar para o degrau seguinte: {n}. Desconta até {pct}.",
-  "ck_c_sv_on": "LynkSaver {n}: poupa {amount} ({pct})"
+  "ckd_uses": "Usos: {n}"
  }
 }

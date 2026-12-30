@@ -53,6 +53,9 @@
   "ck_c_start": "Előfizetés indítása",
   "ck_c_stop": "Előfizetés leállítása",
   "ck_c_stopped": "Az előfizetése leállt. Több fizetést nem vonunk le.",
+  "ck_c_sv_code": "A LynkSaver többet enged, mint ez a kód. Ezért a kódot nem használjuk fel.",
+  "ck_c_sv_next": "A következő lépcsőhöz hozzáadandó dolgok: {n}. Legfeljebb {pct} kedvezményt ad.",
+  "ck_c_sv_on": "LynkSaver {n}: megtakarítása: {amount} ({pct})",
   "ck_c_tax": "Adó",
   "ck_c_tax_in": "Az árak tartalmazzák az adót",
   "ck_c_told": "Minden fizetés előtt szólunk. Bármikor leállíthatja.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Próba indítása",
   "ckd_t_title": "Két elrendezés kipróbálása",
   "ckd_t_win": "A(z) {x} elrendezés jobban működik.",
-  "ckd_uses": "Felhasználva: {n}",
-  "ck_c_sv_code": "A LynkSaver többet enged, mint ez a kód. Ezért a kódot nem használjuk fel.",
-  "ck_c_sv_next": "A következő lépcsőhöz hozzáadandó dolgok: {n}. Legfeljebb {pct} kedvezményt ad.",
-  "ck_c_sv_on": "LynkSaver {n}: megtakarítása: {amount} ({pct})"
+  "ckd_uses": "Felhasználva: {n}"
  }
 }

@@ -53,6 +53,9 @@
   "ck_c_start": "Amata le totogi faʻaauau",
   "ck_c_stop": "Taofi le totogi faʻaauau",
   "ck_c_stopped": "Ua taofi lau totogi faʻaauau. E leai se isi totogi o le a ave.",
+  "ck_c_sv_code": "E sili atu le faʻaitiitia a LynkSaver nai lo lenei code. O lea e lē faʻaaogaina ai le code.",
+  "ck_c_sv_next": "Mea e faʻaopoopo mo le isi laʻasaga: {n}. E faʻaitiitia e oʻo i le {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: o loʻo e faʻasaosao le {amount} ({pct})",
   "ck_c_tax": "Lafoga",
   "ck_c_tax_in": "O loʻo aofia le lafoga i tau",
   "ck_c_told": "Matou te taʻu atu ia te oe aʻo lumanaʻi totogi taʻitasi. E mafai ona e taofi i soʻo se taimi.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Amata le faʻataʻitaʻiga",
   "ckd_t_title": "Faʻataʻitaʻi faʻatulagaga e lua",
   "ckd_t_win": "E sili atu le lelei o le faʻatulagaga {x}.",
-  "ckd_uses": "Faʻaaogaga: {n}",
-  "ck_c_sv_code": "E sili atu le faʻaitiitia a LynkSaver nai lo lenei code. O lea e lē faʻaaogaina ai le code.",
-  "ck_c_sv_next": "Mea e faʻaopoopo mo le isi laʻasaga: {n}. E faʻaitiitia e oʻo i le {pct}.",
-  "ck_c_sv_on": "LynkSaver {n}: o loʻo e faʻasaosao le {amount} ({pct})"
+  "ckd_uses": "Faʻaaogaga: {n}"
  }
 }

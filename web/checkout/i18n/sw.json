@@ -53,6 +53,9 @@
   "ck_c_start": "Anza usajili",
   "ck_c_stop": "Simamisha usajili",
   "ck_c_stopped": "Usajili wako umesimama. Hakuna malipo mengine yatakayochukuliwa.",
+  "ck_c_sv_code": "LynkSaver inapunguza zaidi ya msimbo huu. Kwa hiyo msimbo hautumiki.",
+  "ck_c_sv_next": "Vitu vya kuongeza kufikia ngazi inayofuata: {n}. Inapunguza hadi {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: unaokoa {amount} ({pct})",
   "ck_c_tax": "Kodi",
   "ck_c_tax_in": "Kodi imejumuishwa kwenye bei",
   "ck_c_told": "Tunakuambia kabla ya kila malipo. Unaweza kusimamisha wakati wowote.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Anza jaribio",
   "ckd_t_title": "Jaribu mipangilio miwili",
   "ckd_t_win": "Mpangilio {x} unafanya vizuri zaidi.",
-  "ckd_uses": "Matumizi: {n}",
-  "ck_c_sv_code": "LynkSaver inapunguza zaidi ya msimbo huu. Kwa hiyo msimbo hautumiki.",
-  "ck_c_sv_next": "Vitu vya kuongeza kufikia ngazi inayofuata: {n}. Inapunguza hadi {pct}.",
-  "ck_c_sv_on": "LynkSaver {n}: unaokoa {amount} ({pct})"
+  "ckd_uses": "Matumizi: {n}"
  }
 }

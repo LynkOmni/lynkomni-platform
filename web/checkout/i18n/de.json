@@ -53,6 +53,9 @@
   "ck_c_start": "Abonnement beginnen",
   "ck_c_stop": "Abonnement beenden",
   "ck_c_stopped": "Ihr Abonnement ist beendet. Es wird nichts mehr abgebucht.",
+  "ck_c_sv_code": "LynkSaver zieht mehr ab als dieser Code. Der Code wird daher nicht verwendet.",
+  "ck_c_sv_next": "Noch nötige Dinge bis zur nächsten Stufe: {n}. Sie bringt bis zu {pct} Rabatt.",
+  "ck_c_sv_on": "LynkSaver {n}: Sie sparen {amount} ({pct})",
   "ck_c_tax": "Steuer",
   "ck_c_tax_in": "Steuer in den Preisen enthalten",
   "ck_c_told": "Wir sagen Ihnen vor jeder Zahlung Bescheid. Sie können jederzeit aufhören.",
@@ -96,7 +99,7 @@
   "ck_files_after": "Ihre Dateien kommen, sobald die Zahlung bestätigt ist.",
   "ck_fix_ended": "Dieser Link ist abgelaufen. Öffnen Sie die Zahlungsanfrage erneut, um zu zahlen.",
   "ck_fix_no_more": "Keine weiteren Versuche über diesen Link. Bitten Sie das Unternehmen um eine neue Zahlungsanfrage.",
-  "ck_fix_title": "Meine Zahlung beheben",
+  "ck_fix_title": "Meine Zahlung in Ordnung bringen",
   "ck_fix_used": "Dieser Link wurde bereits benutzt. Sehen Sie in Ihren Nachrichten nach dem neuesten.",
   "ck_from": "Von {shop}",
   "ck_goal": "Ziel: {goal}",
@@ -119,8 +122,8 @@
   "ck_r_stopped_for_safety": "Der Anbieter hat die Zahlung gestoppt, um Ihr Konto zu schützen.",
   "ck_r_unknown": "Der Anbieter hat keinen Grund genannt.",
   "ck_reached": "Bisher gegeben: {amount}",
-  "ck_receipt": "Quittung an mich senden",
-  "ck_receipt_note": "Es ist eine Zahlungsquittung, keine Steuerquittung.",
+  "ck_receipt": "Beleg an mich senden",
+  "ck_receipt_note": "Es ist ein Zahlungsbeleg, kein Steuerbeleg.",
   "ck_safe": "Sie zahlen über einen lizenzierten Zahlungsanbieter. LynkOmni verwahrt Ihr Geld nie.",
   "ck_share": "Ihr Anteil",
   "ck_soon_done": "Vielen Dank. Wir sagen Ihnen Bescheid, sobald Sie hier zahlen können.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Test beginnen",
   "ckd_t_title": "Zwei Anordnungen testen",
   "ckd_t_win": "Anordnung {x} läuft besser.",
-  "ckd_uses": "Verwendet: {n}",
-  "ck_c_sv_code": "LynkSaver zieht mehr ab als dieser Code. Der Code wird daher nicht verwendet.",
-  "ck_c_sv_next": "Noch nötige Dinge bis zur nächsten Stufe: {n}. Sie bringt bis zu {pct} Rabatt.",
-  "ck_c_sv_on": "LynkSaver {n}: Sie sparen {amount} ({pct})"
+  "ckd_uses": "Verwendet: {n}"
  }
 }

@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Supervisor",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Verificado",
+  "ch_line_business_joined": "{name} se unió al chat",
   "ch_line_joined": "{name} de LynkSupport se ha unido al chat",
   "ch_line_left": "{name} ha salido del chat. LynkAssist ha vuelto.",
   "ch_line_passed": "{from} le ha pasado con {to} de {team}. {to} tiene toda la conversación, así que no tendrá que repetir nada.",
@@ -123,7 +124,6 @@
   "ch_what_order": "su pedido",
   "ch_who_helps": "¿Quién me ayuda?",
   "ch_why_got_chat": "¿Por qué recibí esta conversación?",
-  "ch_write": "Mensaje",
-  "ch_line_business_joined": "{name} se unió al chat"
+  "ch_write": "Mensaje"
  }
 }

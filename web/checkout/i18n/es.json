@@ -53,6 +53,9 @@
   "ck_c_start": "Empezar la suscripción",
   "ck_c_stop": "Parar la suscripción",
   "ck_c_stopped": "Su suscripción se ha parado. No se cobrará nada más.",
+  "ck_c_sv_code": "LynkSaver descuenta más que este código. Por eso el código no se usa.",
+  "ck_c_sv_next": "Cosas que añadir para el siguiente paso: {n}. Descuenta hasta {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: usted ahorra {amount} ({pct})",
   "ck_c_tax": "Impuesto",
   "ck_c_tax_in": "Impuesto incluido en los precios",
   "ck_c_told": "Le avisamos antes de cada pago. Puede parar en cualquier momento.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Empezar la prueba",
   "ckd_t_title": "Probar dos diseños",
   "ckd_t_win": "El diseño {x} funciona mejor.",
-  "ckd_uses": "Usos: {n}",
-  "ck_c_sv_code": "LynkSaver descuenta más que este código. Por eso el código no se usa.",
-  "ck_c_sv_next": "Cosas que añadir para el siguiente paso: {n}. Descuenta hasta {pct}.",
-  "ck_c_sv_on": "LynkSaver {n}: usted ahorra {amount} ({pct})"
+  "ckd_uses": "Usos: {n}"
  }
 }

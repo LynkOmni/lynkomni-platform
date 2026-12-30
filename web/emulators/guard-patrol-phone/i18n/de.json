@@ -7,7 +7,7 @@
  "source_sha256": "35e5df17e35467a90c6d7f10cac8436006ede81e2e8985fce9dc086be9403cc5",
  "texts": {
   "pat_alarms": "Alarme",
-  "pat_ask": "Jetzt Inhaber, Leitung und Leitstelle benachrichtigen?",
+  "pat_ask": "Jetzt Inhaber, Manager und Leitstelle benachrichtigen?",
   "pat_count": "Gesehene Punkte: {n} von {m}",
   "pat_done": "Rundgang beendet um {time}",
   "pat_due": "Fällig um {time}",

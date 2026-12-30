@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Alábòójútó",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "A ti fìdí rẹ̀ múlẹ̀",
+  "ch_line_business_joined": "{name} dara pọ̀ mọ́ ìjíròrò náà",
   "ch_line_joined": "{name} láti LynkSupport ti wọ inú ìtàkùrọ̀sọ",
   "ch_line_left": "{name} ti kúrò nínú ìtàkùrọ̀sọ. LynkAssist ti padà.",
   "ch_line_passed": "{from} ti fi yín lé {to} lọ́wọ́ ní {team}. {to} ní gbogbo ìjíròrò náà, nítorí náà ẹ kò ní láti tún ohunkóhun sọ.",
@@ -123,7 +124,6 @@
   "ch_what_order": "ọjà tí ẹ béèrè",
   "ch_who_helps": "Ta ló ń ràn mí lọ́wọ́?",
   "ch_why_got_chat": "Kí ló dé tí ìjíròrò yìí fi wá sọ́dọ̀ mi?",
-  "ch_write": "Ìfiránṣẹ́",
-  "ch_line_business_joined": "{name} dara pọ̀ mọ́ ìjíròrò náà"
+  "ch_write": "Ìfiránṣẹ́"
  }
 }

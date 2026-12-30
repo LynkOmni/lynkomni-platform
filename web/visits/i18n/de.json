@@ -8,8 +8,8 @@
  "texts": {
   "vp_add": "Hinzufügen",
   "vp_approve": "Genehmigen",
-  "vp_cancel": "Stornieren",
-  "vp_cancelled": "Storniert",
+  "vp_cancel": "Absagen",
+  "vp_cancelled": "Abgesagt",
   "vp_code": "Code für {name}: {code}. Er wird nur einmal gezeigt; bitte weitergeben.",
   "vp_e_days": "Wählen Sie Tage ab heute, höchstens {n}.",
   "vp_e_host": "Wählen Sie, wen sie besuchen.",
@@ -33,7 +33,7 @@
   "vp_k_when": "Ihr Besuch: {when}",
   "vp_last": "Letzter Tag",
   "vp_list": "Zu prüfende Namen",
-  "vp_list_help": "Nur die Leitung sieht diese Namen. Ein Besucher mit demselben Namen wartet auf die Leitung.",
+  "vp_list_help": "Nur der Manager sieht diese Namen. Ein Besucher mit demselben Namen wartet auf den Manager.",
   "vp_names": "Namen, einer pro Zeile",
   "vp_need": "Sie unterschreiben zuerst Ihr Dokument",
   "vp_new_code": "Neuen Code erstellen",
@@ -41,6 +41,6 @@
   "vp_reason": "Grund",
   "vp_sign": "Unterschreiben",
   "vp_to": "Weggang bis",
-  "vp_waiting": "Wartet auf Genehmigung"
+  "vp_waiting": "Wartet auf Freigabe"
  }
 }

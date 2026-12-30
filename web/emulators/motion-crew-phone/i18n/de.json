@@ -50,7 +50,7 @@
   "crw_mob_recovered": "Wieder an Bord",
   "crw_mob_spot": "Markierte Position",
   "crw_mob_told": "Der Alarm ertönt an Bord. Das Büro an Land wird verständigt, sobald es eine Verbindung gibt.",
-  "crw_mob_who": "Der Schiffsführer, eine Leitung oder der Inhaber meldet sich an, um dies zu schließen.",
+  "crw_mob_who": "Der Schiffsführer, ein Manager oder der Inhaber meldet sich an, um dies zu schließen.",
   "crw_moving": "Absichtlich bewegt",
   "crw_next": "Nächste Wache: {day}, {a} bis {b}",
   "crw_no_watch": "Für Sie ist keine Wache geplant.",

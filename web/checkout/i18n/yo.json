@@ -53,6 +53,9 @@
   "ck_c_start": "Bẹ̀rẹ̀ ìforúkọsílẹ̀ ìsanwó",
   "ck_c_stop": "Dá ìforúkọsílẹ̀ ìsanwó dúró",
   "ck_c_stopped": "Ìforúkọsílẹ̀ ìsanwó yín ti dúró. A kò ní gba ìsanwó kankan mọ́.",
+  "ck_c_sv_code": "LynkSaver ń dín owó kù ju kóòdù yìí lọ. Nítorí náà a kò lo kóòdù náà.",
+  "ck_c_sv_next": "Nǹkan láti fi kún un fún ìpele tó kàn: {n}. Ó ń dín tó {pct} kù.",
+  "ck_c_sv_on": "LynkSaver {n}: o ń fi {amount} ({pct}) pamọ́",
   "ck_c_tax": "Owó orí",
   "ck_c_tax_in": "Owó orí wà nínú àwọn iye owó",
   "ck_c_told": "A máa ń sọ fún yín kí ìsanwó kọ̀ọ̀kan tó wáyé. Ẹ lè dá a dúró nígbàkigbà.",
@@ -187,9 +190,6 @@
   "ckd_t_start": "Bẹ̀rẹ̀ ìdánwò",
   "ckd_t_title": "Dán ètò méjì wò",
   "ckd_t_win": "Ètò {x} ń ṣe dáadáa jù.",
-  "ckd_uses": "Ìlò: {n}",
-  "ck_c_sv_code": "LynkSaver ń dín owó kù ju kóòdù yìí lọ. Nítorí náà a kò lo kóòdù náà.",
-  "ck_c_sv_next": "Nǹkan láti fi kún un fún ìpele tó kàn: {n}. Ó ń dín tó {pct} kù.",
-  "ck_c_sv_on": "LynkSaver {n}: o ń fi {amount} ({pct}) pamọ́"
+  "ckd_uses": "Ìlò: {n}"
  }
 }
