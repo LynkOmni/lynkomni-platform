@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Tumetuma msimbo kwa simu hii. Baada ya saa 24, piga menyu kuweka PIN mpya. Vifaa vyako vingine vinaweza kuisimamisha.",
   "bp_pin_reset_shop": "{n}. Sasa hivi dukani au kwa wakala, na kitambulisho",
   "bp_pin_rule": "Bila kujirudia wala kufuatana.",
+  "bp_pl_next": "Malipo yajayo {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: unaokoa {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: mmoja zaidi ili kuokoa",
+  "bp_pl_zero": "LynkSaver: okoa hadi {pct}",
+  "bp_plans": "{n}. Mipango yako",
   "bp_read_more": "Piga menyu ya LynkOmni kisha chagua Ujumbe ili kusoma zaidi.",
   "bp_recovery": "Andika msimbo wako wa kurejesha na uuhifadhi salama: {code}",
   "bp_sign_in": "{n}. Ingia",
@@ -118,11 +123,6 @@
   "ch_text": "Tuma SMS",
   "ch_voice": "Piga menyu ya sauti",
   "ch_working": "Subiri kidogo, tunashughulikia.",
-  "title": "LynkPOS kwenye simu ya vitufe",
-  "bp_pl_next": "Malipo yajayo {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: unaokoa {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: mmoja zaidi ili kuokoa",
-  "bp_pl_zero": "LynkSaver: okoa hadi {pct}",
-  "bp_plans": "{n}. Mipango yako"
+  "title": "LynkPOS kwenye simu ya vitufe"
  }
 }

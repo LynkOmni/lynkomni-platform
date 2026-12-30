@@ -7,7 +7,7 @@
  "source_sha256": "35e5df17e35467a90c6d7f10cac8436006ede81e2e8985fce9dc086be9403cc5",
  "texts": {
   "pat_alarms": "Alarmas",
-  "pat_ask": "¿Avisar ahora al propietario, a los gerentes y a la sala de control?",
+  "pat_ask": "¿Avisar ahora al propietario, a los responsables y a la sala de control?",
   "pat_count": "Puntos vistos: {n} de {m}",
   "pat_done": "Ronda terminada a las {time}",
   "pat_due": "Prevista a las {time}",

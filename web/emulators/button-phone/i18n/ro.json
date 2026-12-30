@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Am trimis un cod pe acest telefon. Peste 24 de ore, formați meniul ca să setați un PIN nou. Celelalte dispozitive ale dumneavoastră îl pot opri.",
   "bp_pin_reset_shop": "{n}. La un magazin sau punct de agent acum, cu actul de identitate",
   "bp_pin_rule": "Nu un număr repetat sau consecutiv.",
+  "bp_pl_next": "Următoarea plată la {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: economisiți {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: încă unul pentru a economisi",
+  "bp_pl_zero": "LynkSaver: economisiți până la {pct}",
+  "bp_plans": "{n}. Planurile mele",
   "bp_read_more": "Formați meniul LynkOmni și alegeți Mesaje ca să citiți mai mult.",
   "bp_recovery": "Notați codul de recuperare și păstrați-l în siguranță: {code}",
   "bp_sign_in": "{n}. Autentificare",
@@ -118,11 +123,6 @@
   "ch_text": "Trimiteți un SMS",
   "ch_voice": "Sunați la meniul vocal",
   "ch_working": "O clipă, lucrez la asta.",
-  "title": "LynkPOS pe un telefon cu butoane",
-  "bp_pl_next": "Următoarea plată la {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: economisiți {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: încă unul pentru a economisi",
-  "bp_pl_zero": "LynkSaver: economisiți până la {pct}",
-  "bp_plans": "{n}. Planurile mele"
+  "title": "LynkPOS pe un telefon cu butoane"
  }
 }

@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "دې ټیلیفون ته مو کوډ ولېږه. له 24 ساعتونو وروسته مینو ونیسئ او نوی PIN جوړ کړئ. نورې وسیلې مو یې درولی شي.",
   "bp_pin_reset_shop": "{n}. همدا اوس په پلورنځي یا استازي کې، د تذکرې سره",
   "bp_pin_rule": "نه تکرار، نه پرله‌پسې.",
+  "bp_pl_next": "بله تادیه په {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: تاسو {amount} ({pct}) سپموئ",
+  "bp_pl_one": "LynkSaver 1: د سپما لپاره یو بل",
+  "bp_pl_zero": "LynkSaver: تر {pct} پورې سپما وکړئ",
+  "bp_plans": "{n}. ستاسو پلانونه",
   "bp_read_more": "د LynkOmni مېنو ډایل کړئ او د نورو لوستلو لپاره پیغامونه وټاکئ.",
   "bp_recovery": "د بیا ترلاسه کولو کوډ ولیکئ او خوندي یې وساتئ: {code}",
   "bp_sign_in": "{n}. ننوتل",
@@ -118,11 +123,6 @@
   "ch_text": "لنډ پیغام ولېږئ",
   "ch_voice": "غږیز مېنو ته زنګ ووهئ",
   "ch_working": "یوه شېبه، کار پرې روان دی.",
-  "title": "په تڼۍ لرونکي تلیفون کې LynkPOS",
-  "bp_pl_next": "بله تادیه په {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: تاسو {amount} ({pct}) سپموئ",
-  "bp_pl_one": "LynkSaver 1: د سپما لپاره یو بل",
-  "bp_pl_zero": "LynkSaver: تر {pct} پورې سپما وکړئ",
-  "bp_plans": "{n}. ستاسو پلانونه"
+  "title": "په تڼۍ لرونکي تلیفون کې LynkPOS"
  }
 }

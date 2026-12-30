@@ -7,7 +7,7 @@
  "source_sha256": "3e107c219e8dd73ccd0aafebc6e955e7e3831b6c344c953b2c666d7a53fdd651",
  "texts": {
   "fd_add_item": "Añada primero un artículo a la cesta.",
-  "fd_ask_manager": "Un encargado o el propietario puede ayudar.",
+  "fd_ask_manager": "Un responsable o el propietario puede ayudar.",
   "fd_check_retry": "Revíselo y vuelva a intentarlo.",
   "fd_choose_other": "Elija otra opción de la lista.",
   "fd_code_new": "Enviar un código nuevo",

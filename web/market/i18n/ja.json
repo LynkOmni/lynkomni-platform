@@ -13,6 +13,11 @@
   "mk_again_add": "これらをかごに入れる",
   "mk_again_empty": "まだ何も注文していません。",
   "mk_again_none": "今買えるものはありません。",
+  "mk_all": "すべての店をまとめて",
+  "mk_all_go": "すべての店に注文",
+  "mk_all_note": "お店ごとに注文と支払いが分かれ、各店に見えるのはその店で買うものだけです。",
+  "mk_all_save": "まとめて買うと{amount}（{pct}）お得です。",
+  "mk_all_sent": "ご注文が各店に届きました。",
   "mk_any": "すべて",
   "mk_ask_return": "返品を申し込む",
   "mk_away": "店から {distance}",
@@ -362,11 +367,6 @@
   "mkd_up": "以前より{n}%増",
   "mkd_visits": "訪問：{n}",
   "mkd_wants": "購入者の希望：{what}",
-  "mkd_words_few": "言葉は{n}回の訪問後に表示されます。",
-  "mk_all": "すべての店をまとめて",
-  "mk_all_go": "すべての店に注文",
-  "mk_all_note": "お店ごとに注文と支払いが分かれ、各店に見えるのはその店で買うものだけです。",
-  "mk_all_save": "まとめて買うと{amount}（{pct}）お得です。",
-  "mk_all_sent": "ご注文が各店に届きました。"
+  "mkd_words_few": "言葉は{n}回の訪問後に表示されます。"
  }
 }

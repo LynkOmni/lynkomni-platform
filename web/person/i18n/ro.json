@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Conectați acest dispozitiv la o afacere",
   "pn_k_gift": "Deschideți un card cadou",
   "pn_k_join_queue": "Intrați la coadă",
+  "pn_k_keep_paper": "Păstrați un bon sau un bilet",
   "pn_k_open": "Deschideți o pagină LynkOmni",
   "pn_k_open_ballot": "Deschideți un buletin de vot",
   "pn_k_pay": "Plătiți",
@@ -37,7 +38,6 @@
   "pn_scan_help": "Țineți telefonul deasupra codului sau scrieți adresa de sub el.",
   "pn_stop_camera": "Închideți camera",
   "pn_unknown": "Acesta nu este un cod LynkOmni sau este deteriorat.",
-  "pn_unknown_fix": "Scanați-l din nou într-o lumină mai bună sau cereți un cod nou.",
-  "pn_k_keep_paper": "Păstrați un bon sau un bilet"
+  "pn_unknown_fix": "Scanați-l din nou într-o lumină mai bună sau cereți un cod nou."
  }
 }

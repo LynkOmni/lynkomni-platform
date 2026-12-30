@@ -14,7 +14,7 @@
   "au_owner": "Responsable: {name}",
   "au_paused": "En pausa: {name} se ejecutó mucho más de lo normal hoy. Seguirá apagada hasta que la vuelva a activar.",
   "au_resume": "Volver a activar",
-  "au_role_manager": "Encargado",
+  "au_role_manager": "Responsable",
   "au_role_owner": "Propietario",
   "au_sample": "Ejemplo",
   "au_settings": "Ajustes",

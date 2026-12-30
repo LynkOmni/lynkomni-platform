@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "أرسلنا رمزًا إلى هذا الهاتف. بعد 24 ساعة اطلب القائمة لتعيين رقم سري جديد. يمكن لأجهزتك الأخرى إيقاف ذلك.",
   "bp_pin_reset_shop": "{n}. الآن في متجر أو نقطة وكيل مع هويتك",
   "bp_pin_rule": "بلا تكرار وبلا تسلسل.",
+  "bp_pl_next": "الدفعة القادمة في {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: توفّر {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: خطة أخرى لتبدأ التوفير",
+  "bp_pl_zero": "LynkSaver: وفّر حتى {pct}",
+  "bp_plans": "{n}. خططك",
   "bp_read_more": "اطلب قائمة LynkOmni واختر الرسائل لقراءة المزيد.",
   "bp_recovery": "اكتب رمز الاسترداد واحفظه في مكان آمن: {code}",
   "bp_sign_in": "{n}. تسجيل الدخول",
@@ -118,11 +123,6 @@
   "ch_text": "أرسل رسالة نصية",
   "ch_voice": "اتصل بالقائمة الصوتية",
   "ch_working": "لحظة من فضلك، جارٍ العمل على ذلك.",
-  "title": "LynkPOS على هاتف بأزرار",
-  "bp_pl_next": "الدفعة القادمة في {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: توفّر {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: خطة أخرى لتبدأ التوفير",
-  "bp_pl_zero": "LynkSaver: وفّر حتى {pct}",
-  "bp_plans": "{n}. خططك"
+  "title": "LynkPOS على هاتف بأزرار"
  }
 }

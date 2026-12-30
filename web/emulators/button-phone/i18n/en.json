@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "We sent a code to this phone. In 24 hours, dial the menu to set a new PIN. Your other devices can stop it.",
   "bp_pin_reset_shop": "{n}. At a shop or agent point now, with your ID",
   "bp_pin_rule": "Not a repeated or running number.",
+  "bp_pl_next": "Next payment on {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: you save {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: one more to save",
+  "bp_pl_zero": "LynkSaver: save up to {pct}",
+  "bp_plans": "{n}. Your plans",
   "bp_read_more": "Dial the LynkOmni menu and choose Messages to read more.",
   "bp_recovery": "Write down your recovery code and keep it safe: {code}",
   "bp_sign_in": "{n}. Sign in",
@@ -118,11 +123,6 @@
   "ch_text": "Send a text message",
   "ch_voice": "Call the voice menu",
   "ch_working": "One moment, working on it.",
-  "title": "LynkPOS on a button phone",
-  "bp_pl_next": "Next payment on {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: you save {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: one more to save",
-  "bp_pl_zero": "LynkSaver: save up to {pct}",
-  "bp_plans": "{n}. Your plans"
+  "title": "LynkPOS on a button phone"
  }
 }

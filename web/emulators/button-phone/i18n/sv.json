@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Vi skickade en kod till den här telefonen. Om 24 timmar ringer du menyn för att ange en ny PIN. Dina andra enheter kan stoppa det.",
   "bp_pin_reset_shop": "{n}. I en butik eller hos ett ombud nu, med legitimation",
   "bp_pin_rule": "Inte ett upprepat eller löpande nummer.",
+  "bp_pl_next": "Nästa betalning {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: du sparar {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: ett till för att spara",
+  "bp_pl_zero": "LynkSaver: spara upp till {pct}",
+  "bp_plans": "{n}. Dina abonnemang",
   "bp_read_more": "Ring LynkOmni-menyn och välj Meddelanden för att läsa mer.",
   "bp_recovery": "Skriv ned din återställningskod och förvara den säkert: {code}",
   "bp_sign_in": "{n}. Logga in",
@@ -118,11 +123,6 @@
   "ch_text": "Skicka ett sms",
   "ch_voice": "Ring röstmenyn",
   "ch_working": "Ett ögonblick, jag arbetar på det.",
-  "title": "LynkPOS på en knapptelefon",
-  "bp_pl_next": "Nästa betalning {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: du sparar {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: ett till för att spara",
-  "bp_pl_zero": "LynkSaver: spara upp till {pct}",
-  "bp_plans": "{n}. Dina abonnemang"
+  "title": "LynkPOS på en knapptelefon"
  }
 }

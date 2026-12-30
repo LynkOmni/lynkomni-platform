@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Wysłaliśmy kod na ten telefon. Po 24 godzinach wybierz menu i ustaw nowy PIN. Twoje inne urządzenia mogą to zatrzymać.",
   "bp_pin_reset_shop": "{n}. Od razu w sklepie lub punkcie agenta, z dokumentem",
   "bp_pin_rule": "Bez powtórzeń i bez ciągów.",
+  "bp_pl_next": "Następna płatność {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: oszczędzasz {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: jeszcze jeden, aby oszczędzać",
+  "bp_pl_zero": "LynkSaver: oszczędź do {pct}",
+  "bp_plans": "{n}. Twoje plany",
   "bp_read_more": "Wybierz menu LynkOmni, a potem Wiadomości, aby przeczytać więcej.",
   "bp_recovery": "Zapisz swój kod odzyskiwania i przechowuj go bezpiecznie: {code}",
   "bp_sign_in": "{n}. Zaloguj się",
@@ -118,11 +123,6 @@
   "ch_text": "Wyślij SMS",
   "ch_voice": "Zadzwoń do menu głosowego",
   "ch_working": "Chwileczkę, trwa przetwarzanie.",
-  "title": "LynkPOS na telefonie z klawiszami",
-  "bp_pl_next": "Następna płatność {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: oszczędzasz {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: jeszcze jeden, aby oszczędzać",
-  "bp_pl_zero": "LynkSaver: oszczędź do {pct}",
-  "bp_plans": "{n}. Twoje plany"
+  "title": "LynkPOS na telefonie z klawiszami"
  }
 }

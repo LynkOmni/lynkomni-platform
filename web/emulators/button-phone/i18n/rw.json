@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Twohereje kode kuri iyi telefone. Nyuma y'amasaha 24, kanda ku rutonde ushyireho PIN nshya. Ibindi bikoresho byawe bishobora kubihagarika.",
   "bp_pin_reset_shop": "{n}. Ubu ku iduka cyangwa ku mukozi, ufite indangamuntu",
   "bp_pin_rule": "Nta gusubiramo kandi nta gukurikirana.",
+  "bp_pl_next": "Ubwishyu bukurikira ku wa {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: uzigama {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: indi imwe kugira ngo uzigame",
+  "bp_pl_zero": "LynkSaver: zigama kugeza kuri {pct}",
+  "bp_plans": "{n}. Gahunda zawe",
   "bp_read_more": "Kanda menu ya LynkOmni uhitemo Ubutumwa kugira ngo usome ibindi.",
   "bp_recovery": "Andika kode yawe yo kugarura konti uyibike neza: {code}",
   "bp_sign_in": "{n}. Injira",
@@ -118,11 +123,6 @@
   "ch_text": "Ohereza ubutumwa bugufi",
   "ch_voice": "Hamagara ibikubiyemo by'ijwi",
   "ch_working": "Akanya gato, turimo kubikora.",
-  "title": "LynkPOS kuri telefone ifite utubuto",
-  "bp_pl_next": "Ubwishyu bukurikira ku wa {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: uzigama {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: indi imwe kugira ngo uzigame",
-  "bp_pl_zero": "LynkSaver: zigama kugeza kuri {pct}",
-  "bp_plans": "{n}. Gahunda zawe"
+  "title": "LynkPOS kuri telefone ifite utubuto"
  }
 }

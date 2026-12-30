@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Kami menghantar kod ke telefon ini. Selepas 24 jam, dail menu untuk menetapkan PIN baharu. Peranti anda yang lain boleh menghentikannya.",
   "bp_pin_reset_shop": "{n}. Sekarang di kedai atau titik ejen, dengan kad pengenalan",
   "bp_pin_rule": "Tiada ulangan dan tiada urutan.",
+  "bp_pl_next": "Bayaran seterusnya pada {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: anda jimat {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: satu lagi untuk jimat",
+  "bp_pl_zero": "LynkSaver: jimat hingga {pct}",
+  "bp_plans": "{n}. Pelan anda",
   "bp_read_more": "Dail menu LynkOmni dan pilih Mesej untuk membaca lagi.",
   "bp_recovery": "Tulis kod pemulihan anda dan simpan dengan selamat: {code}",
   "bp_sign_in": "{n}. Log masuk",
@@ -118,11 +123,6 @@
   "ch_text": "Hantar SMS",
   "ch_voice": "Hubungi menu suara",
   "ch_working": "Sebentar, sedang diproses.",
-  "title": "LynkPOS pada telefon butang",
-  "bp_pl_next": "Bayaran seterusnya pada {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: anda jimat {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: satu lagi untuk jimat",
-  "bp_pl_zero": "LynkSaver: jimat hingga {pct}",
-  "bp_plans": "{n}. Pelan anda"
+  "title": "LynkPOS pada telefon butang"
  }
 }

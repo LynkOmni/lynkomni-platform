@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Nous avons envoyé un code à ce téléphone. Dans 24 heures, composez le menu pour choisir un nouveau PIN. Vos autres appareils peuvent l'arrêter.",
   "bp_pin_reset_shop": "{n}. Tout de suite dans une boutique ou un point agent, avec votre pièce d'identité",
   "bp_pin_rule": "Pas une suite ni une répétition.",
+  "bp_pl_next": "Prochain paiement le {date} : {price}",
+  "bp_pl_on": "LynkSaver {n} : vous économisez {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1 : encore une pour économiser",
+  "bp_pl_zero": "LynkSaver : économisez jusqu’à {pct}",
+  "bp_plans": "{n}. Vos formules",
   "bp_read_more": "Composez le menu LynkOmni et choisissez Messages pour en lire plus.",
   "bp_recovery": "Notez votre code de récupération et gardez-le en lieu sûr : {code}",
   "bp_sign_in": "{n}. Se connecter",
@@ -118,11 +123,6 @@
   "ch_text": "Envoyer un SMS",
   "ch_voice": "Appeler le menu vocal",
   "ch_working": "Un instant, nous y travaillons.",
-  "title": "LynkPOS sur un téléphone à touches",
-  "bp_pl_next": "Prochain paiement le {date} : {price}",
-  "bp_pl_on": "LynkSaver {n} : vous économisez {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1 : encore une pour économiser",
-  "bp_pl_zero": "LynkSaver : économisez jusqu’à {pct}",
-  "bp_plans": "{n}. Vos formules"
+  "title": "LynkPOS sur un téléphone à touches"
  }
 }

@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Poslali smo kod na ovaj telefon. Za 24 sata pozovite meni da postavite novi PIN. Vaši drugi uređaji to mogu zaustaviti.",
   "bp_pin_reset_shop": "{n}. Sada u prodavnici ili agentskom mestu, sa ličnom kartom",
   "bp_pin_rule": "Ne ponovljen ni uzastopan broj.",
+  "bp_pl_next": "Sledeće plaćanje {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: štedite {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: još jedan za uštedu",
+  "bp_pl_zero": "LynkSaver: uštedite do {pct}",
+  "bp_plans": "{n}. Vaši planovi",
   "bp_read_more": "Pozovite LynkOmni meni i izaberite Poruke da pročitate više.",
   "bp_recovery": "Zapišite kod za oporavak i čuvajte ga na sigurnom: {code}",
   "bp_sign_in": "{n}. Prijava",
@@ -118,11 +123,6 @@
   "ch_text": "Pošaljite SMS",
   "ch_voice": "Pozovite glasovni meni",
   "ch_working": "Trenutak, radim na tome.",
-  "title": "LynkPOS na telefonu sa tasterima",
-  "bp_pl_next": "Sledeće plaćanje {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: štedite {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: još jedan za uštedu",
-  "bp_pl_zero": "LynkSaver: uštedite do {pct}",
-  "bp_plans": "{n}. Vaši planovi"
+  "title": "LynkPOS na telefonu sa tasterima"
  }
 }

@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "ወደዚህ ስልክ ኮድ ልከናል። ከ 24 ሰዓት በኋላ ምናሌውን ደውለው አዲስ PIN ያዘጋጁ። ሌሎች መሣሪያዎችዎ ሊያስቆሙት ይችላሉ።",
   "bp_pin_reset_shop": "{n}. አሁኑኑ በሱቅ ወይም በወኪል፣ ከመታወቂያ ጋር",
   "bp_pin_rule": "መደጋገም እና ተከታታይነት የለም።",
+  "bp_pl_next": "ቀጣይ ክፍያ {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: {amount} ({pct}) ይቆጥባሉ",
+  "bp_pl_one": "LynkSaver 1: ለመቆጠብ አንድ ተጨማሪ",
+  "bp_pl_zero": "LynkSaver: እስከ {pct} ይቆጥቡ",
+  "bp_plans": "{n}. ዕቅዶችዎ",
   "bp_read_more": "ተጨማሪ ለማንበብ የLynkOmni ምናሌን ይደውሉ እና መልዕክቶችን ይምረጡ።",
   "bp_recovery": "የመልሶ ማግኛ ኮድዎን ጽፈው በደህና ያስቀምጡ፦ {code}",
   "bp_sign_in": "{n}. ግባ",
@@ -118,11 +123,6 @@
   "ch_text": "የጽሑፍ መልዕክት ይላኩ",
   "ch_voice": "የድምፅ ምናሌውን ይደውሉ",
   "ch_working": "ትንሽ ይጠብቁ፣ እየተሰራ ነው።",
-  "title": "LynkPOS በአዝራር ስልክ ላይ",
-  "bp_pl_next": "ቀጣይ ክፍያ {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: {amount} ({pct}) ይቆጥባሉ",
-  "bp_pl_one": "LynkSaver 1: ለመቆጠብ አንድ ተጨማሪ",
-  "bp_pl_zero": "LynkSaver: እስከ {pct} ይቆጥቡ",
-  "bp_plans": "{n}. ዕቅዶችዎ"
+  "title": "LynkPOS በአዝራር ስልክ ላይ"
  }
 }

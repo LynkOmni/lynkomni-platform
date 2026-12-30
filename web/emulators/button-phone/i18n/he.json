@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "שלחנו קוד לטלפון הזה. בעוד 24 שעות חייגו לתפריט כדי לקבוע קוד חדש. המכשירים האחרים שלכם יכולים לעצור את זה.",
   "bp_pin_reset_shop": "{n}. עכשיו בחנות או בנקודת סוכן, עם תעודה מזהה",
   "bp_pin_rule": "בלי חזרה ובלי רצף.",
+  "bp_pl_next": "התשלום הבא ב־{date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: החיסכון שלך: {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: עוד אחת כדי לחסוך",
+  "bp_pl_zero": "LynkSaver: חיסכון עד {pct}",
+  "bp_plans": "{n}. התוכניות שלך",
   "bp_read_more": "חייגו לתפריט LynkOmni ובחרו הודעות כדי לקרוא עוד.",
   "bp_recovery": "רשמו את קוד השחזור ושמרו אותו במקום בטוח: {code}",
   "bp_sign_in": "{n}. כניסה",
@@ -118,11 +123,6 @@
   "ch_text": "שליחת הודעת טקסט",
   "ch_voice": "התקשרות לתפריט הקולי",
   "ch_working": "רגע אחד, אנחנו מטפלים בזה.",
-  "title": "LynkPOS בטלפון מקשים",
-  "bp_pl_next": "התשלום הבא ב־{date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: החיסכון שלך: {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: עוד אחת כדי לחסוך",
-  "bp_pl_zero": "LynkSaver: חיסכון עד {pct}",
-  "bp_plans": "{n}. התוכניות שלך"
+  "title": "LynkPOS בטלפון מקשים"
  }
 }

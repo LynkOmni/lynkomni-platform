@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Abbiamo inviato un codice a questo telefono. Tra 24 ore chiami il menu per impostare un nuovo PIN. Gli altri suoi dispositivi possono fermarlo.",
   "bp_pin_reset_shop": "{n}. Subito in un negozio o punto agente, con il documento",
   "bp_pin_rule": "Niente cifre ripetute o in sequenza.",
+  "bp_pl_next": "Prossimo pagamento il {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: risparmia {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: ancora uno per risparmiare",
+  "bp_pl_zero": "LynkSaver: risparmi fino al {pct}",
+  "bp_plans": "{n}. I suoi piani",
   "bp_read_more": "Componga il menu LynkOmni e scelga Messaggi per leggere altro.",
   "bp_recovery": "Annoti il suo codice di recupero e lo conservi con cura: {code}",
   "bp_sign_in": "{n}. Accedi",
@@ -118,11 +123,6 @@
   "ch_text": "Invia un SMS",
   "ch_voice": "Chiama il menu vocale",
   "ch_working": "Un momento, ci stiamo lavorando.",
-  "title": "LynkPOS su un telefono a tasti",
-  "bp_pl_next": "Prossimo pagamento il {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: risparmia {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: ancora uno per risparmiare",
-  "bp_pl_zero": "LynkSaver: risparmi fino al {pct}",
-  "bp_plans": "{n}. I suoi piani"
+  "title": "LynkPOS su un telefono a tasti"
  }
 }

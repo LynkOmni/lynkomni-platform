@@ -50,7 +50,7 @@
   "crw_mob_recovered": "De nuevo a bordo",
   "crw_mob_spot": "Posición marcada",
   "crw_mob_told": "La alarma suena a bordo. Se avisa a la oficina en tierra en cuanto hay conexión.",
-  "crw_mob_who": "El patrón, un encargado o el propietario inicia sesión para cerrar esto.",
+  "crw_mob_who": "El patrón, un responsable o el propietario inicia sesión para cerrar esto.",
   "crw_moving": "Movimiento a propósito",
   "crw_next": "Próxima guardia: {day}, entre {a} y {b}",
   "crw_no_watch": "No tiene ninguna guardia prevista.",

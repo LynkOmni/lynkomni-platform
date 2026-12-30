@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "A ti rán kóòdù sí fóònù yìí. Lẹ́yìn wákàtí 24, pe mẹ́nù láti ṣètò PIN tuntun. Àwọn ẹ̀rọ yín mìíràn lè dá a dúró.",
   "bp_pin_reset_shop": "{n}. Báyìí ní ṣọ́ọ̀bù tàbí ibi aṣojú, pẹ̀lú káàdì ìdánimọ̀",
   "bp_pin_rule": "Kò gbọdọ̀ tún ara rẹ̀ ṣe tàbí tẹ̀lé ara wọn.",
+  "bp_pl_next": "Ìsanwó tó kàn ní {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: o ń fi {amount} ({pct}) pamọ́",
+  "bp_pl_one": "LynkSaver 1: ọ̀kan sí i láti fi owó pamọ́",
+  "bp_pl_zero": "LynkSaver: fi tó {pct} pamọ́",
+  "bp_plans": "{n}. Àwọn ètò yín",
   "bp_read_more": "Ẹ pe àtòjọ LynkOmni kí ẹ sì yan Àwọn ìfiránṣẹ́ láti ka sí i.",
   "bp_recovery": "Ẹ kọ kóòdù ìmúpadà yín sílẹ̀, kí ẹ sì pa á mọ́ dáadáa: {code}",
   "bp_sign_in": "{n}. Ẹ wọlé",
@@ -118,11 +123,6 @@
   "ch_text": "Fi àtẹ̀jíṣẹ́ ránṣẹ́",
   "ch_voice": "Pe àkójọ ohùn",
   "ch_working": "Ẹ dúró díẹ̀, à ń ṣiṣẹ́ lé e lórí.",
-  "title": "LynkPOS lórí fóònù oníbọ́tìnnì",
-  "bp_pl_next": "Ìsanwó tó kàn ní {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: o ń fi {amount} ({pct}) pamọ́",
-  "bp_pl_one": "LynkSaver 1: ọ̀kan sí i láti fi owó pamọ́",
-  "bp_pl_zero": "LynkSaver: fi tó {pct} pamọ́",
-  "bp_plans": "{n}. Àwọn ètò yín"
+  "title": "LynkPOS lórí fóònù oníbọ́tìnnì"
  }
 }

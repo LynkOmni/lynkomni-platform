@@ -13,6 +13,11 @@
   "mk_again_add": "Kaykunata canastayman churay",
   "mk_again_empty": "Manaraqmi imatapas mañakurqankichu.",
   "mk_again_none": "Kunanqa manam mayqinninpas rantiy atinachu.",
+  "mk_all": "Llapan qhatukuna huk kutillapi",
+  "mk_all_go": "Llapan qhatukunamanta mañakuy",
+  "mk_all_note": "Sapa qhatu kikin mañakuynintam, kikin qullqintam chaskin, paymanta rantisqallaykitam qawan.",
+  "mk_all_save": "Kuska rantispa {amount} ({pct}) waqaychanki.",
+  "mk_all_sent": "Mañakuyniykikuna qhatukunapiñam kachkan.",
   "mk_any": "Mayqinpas",
   "mk_ask_return": "Kutichiyta mañakuy",
   "mk_away": "Tiendamanta {distance}",
@@ -362,11 +367,6 @@
   "mkd_up": "Ñawpaqmanta {n}% aswan",
   "mkd_visits": "Watukuykuna: {n}",
   "mkd_wants": "Rantiqqa munan: {what}",
-  "mkd_words_few": "Huk simiqa {n} watukuy qipallam rikurin.",
-  "mk_all": "Llapan qhatukuna huk kutillapi",
-  "mk_all_go": "Llapan qhatukunamanta mañakuy",
-  "mk_all_note": "Sapa qhatu kikin mañakuynintam, kikin qullqintam chaskin, paymanta rantisqallaykitam qawan.",
-  "mk_all_save": "Kuska rantispa {amount} ({pct}) waqaychanki.",
-  "mk_all_sent": "Mañakuyniykikuna qhatukunapiñam kachkan."
+  "mkd_words_few": "Huk simiqa {n} watukuy qipallam rikurin."
  }
 }

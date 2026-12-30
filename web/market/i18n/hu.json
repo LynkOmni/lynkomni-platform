@@ -13,6 +13,11 @@
   "mk_again_add": "Ezeket a kosaramba",
   "mk_again_empty": "Még nem rendelt semmit.",
   "mk_again_none": "Ezek közül most egyik sem vásárolható meg.",
+  "mk_all": "Minden bolt egyszerre",
+  "mk_all_go": "Rendelés minden boltból",
+  "mk_all_note": "Minden bolt a saját rendelését és fizetését kapja, és csak azt látja, amit tőle vásárol.",
+  "mk_all_save": "Együtt vásárolva {amount} ({pct}) a megtakarítása.",
+  "mk_all_sent": "A rendelései megérkeztek a boltokhoz.",
   "mk_any": "Bármelyik",
   "mk_ask_return": "Visszaküldés kérése",
   "mk_away": "{distance} az üzlettől",
@@ -362,11 +367,6 @@
   "mkd_up": "{n}%-kal több, mint korábban",
   "mkd_visits": "Látogatások: {n}",
   "mkd_wants": "A vásárló ezt szeretné: {what}",
-  "mkd_words_few": "Egy szó csak {n} látogatás után jelenik meg.",
-  "mk_all": "Minden bolt egyszerre",
-  "mk_all_go": "Rendelés minden boltból",
-  "mk_all_note": "Minden bolt a saját rendelését és fizetését kapja, és csak azt látja, amit tőle vásárol.",
-  "mk_all_save": "Együtt vásárolva {amount} ({pct}) a megtakarítása.",
-  "mk_all_sent": "A rendelései megérkeztek a boltokhoz."
+  "mkd_words_few": "Egy szó csak {n} látogatás után jelenik meg."
  }
 }

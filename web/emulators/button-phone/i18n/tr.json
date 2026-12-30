@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Bu telefona bir kod gönderdik. 24 saat sonra menüyü arayıp yeni PIN belirleyin. Diğer cihazlarınız bunu durdurabilir.",
   "bp_pin_reset_shop": "{n}. Şimdi bir mağazada veya acente noktasında, kimlikle",
   "bp_pin_rule": "Tekrar yok, sıra yok.",
+  "bp_pl_next": "Sonraki ödeme: {date}, {price}",
+  "bp_pl_on": "LynkSaver {n}: tasarrufunuz: {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: tasarruf için bir tane daha",
+  "bp_pl_zero": "LynkSaver: {pct} oranına kadar tasarruf",
+  "bp_plans": "{n}. Planlarınız",
   "bp_read_more": "Daha fazlasını okumak için LynkOmni menüsünü arayın ve Mesajlar'ı seçin.",
   "bp_recovery": "Kurtarma kodunuzu yazın ve güvenli bir yerde saklayın: {code}",
   "bp_sign_in": "{n}. Giriş yap",
@@ -118,11 +123,6 @@
   "ch_text": "SMS gönder",
   "ch_voice": "Sesli menüyü ara",
   "ch_working": "Bir dakika, üzerinde çalışılıyor.",
-  "title": "Tuşlu telefonda LynkPOS",
-  "bp_pl_next": "Sonraki ödeme: {date}, {price}",
-  "bp_pl_on": "LynkSaver {n}: tasarrufunuz: {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: tasarruf için bir tane daha",
-  "bp_pl_zero": "LynkSaver: {pct} oranına kadar tasarruf",
-  "bp_plans": "{n}. Planlarınız"
+  "title": "Tuşlu telefonda LynkPOS"
  }
 }

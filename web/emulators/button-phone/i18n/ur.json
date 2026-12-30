@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "ہم نے اس فون پر کوڈ بھیجا ہے۔ 24 گھنٹے بعد مینو ملا کر نیا پن بنائیں۔ آپ کے دوسرے آلات اسے روک سکتے ہیں۔",
   "bp_pin_reset_shop": "{n}. ابھی کسی دکان یا ایجنٹ پوائنٹ پر، شناختی کارڈ کے ساتھ",
   "bp_pin_rule": "نہ تکرار، نہ ترتیب۔",
+  "bp_pl_next": "اگلی ادائیگی {date} کو: {price}",
+  "bp_pl_on": "LynkSaver {n}: آپ {amount} ({pct}) بچاتے ہیں",
+  "bp_pl_one": "LynkSaver 1: بچت کے لیے ایک اور",
+  "bp_pl_zero": "LynkSaver: {pct} تک بچت کریں",
+  "bp_plans": "{n}. آپ کے پلان",
   "bp_read_more": "مزید پڑھنے کے لیے LynkOmni مینو ڈائل کریں اور پیغامات چنیں۔",
   "bp_recovery": "اپنا بحالی کوڈ لکھ لیں اور محفوظ رکھیں: {code}",
   "bp_sign_in": "{n}. سائن ان",
@@ -118,11 +123,6 @@
   "ch_text": "ٹیکسٹ پیغام بھیجیں",
   "ch_voice": "آواز والے مینو پر کال کریں",
   "ch_working": "ایک لمحہ، اس پر کام ہو رہا ہے۔",
-  "title": "بٹن والے فون پر LynkPOS",
-  "bp_pl_next": "اگلی ادائیگی {date} کو: {price}",
-  "bp_pl_on": "LynkSaver {n}: آپ {amount} ({pct}) بچاتے ہیں",
-  "bp_pl_one": "LynkSaver 1: بچت کے لیے ایک اور",
-  "bp_pl_zero": "LynkSaver: {pct} تک بچت کریں",
-  "bp_plans": "{n}. آپ کے پلان"
+  "title": "بٹن والے فون پر LynkPOS"
  }
 }

@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Enviámos um código para este telemóvel. Daqui a 24 horas, marque o menu para definir um novo PIN. Os seus outros dispositivos podem pará-lo.",
   "bp_pin_reset_shop": "{n}. Já numa loja ou ponto de agente, com o documento",
   "bp_pin_rule": "Sem números repetidos ou em sequência.",
+  "bp_pl_next": "Próximo pagamento em {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: poupa {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: mais um para poupar",
+  "bp_pl_zero": "LynkSaver: poupe até {pct}",
+  "bp_plans": "{n}. Os seus planos",
   "bp_read_more": "Disque o menu LynkOmni e escolha Mensagens para ler mais.",
   "bp_recovery": "Anote o seu código de recuperação e guarde-o bem: {code}",
   "bp_sign_in": "{n}. Entrar",
@@ -118,11 +123,6 @@
   "ch_text": "Enviar um SMS",
   "ch_voice": "Ligar para o menu de voz",
   "ch_working": "Um momento, estamos a tratar disso.",
-  "title": "LynkPOS num telemóvel de teclas",
-  "bp_pl_next": "Próximo pagamento em {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: poupa {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: mais um para poupar",
-  "bp_pl_zero": "LynkSaver: poupe até {pct}",
-  "bp_plans": "{n}. Os seus planos"
+  "title": "LynkPOS num telemóvel de teclas"
  }
 }

@@ -13,6 +13,11 @@
   "mk_again_add": "Shyira ibi mu gaseke kanjye",
   "mk_again_empty": "Nturatumiza ikintu na kimwe.",
   "mk_again_none": "Nta na kimwe muri ibi gishobora kugurwa ubu.",
+  "mk_all": "Amaduka yose icyarimwe",
+  "mk_all_go": "Tumiza mu maduka yose",
+  "mk_all_note": "Buri duka ribona itumizwa ryaryo n’ubwishyu bwaryo, kandi ribona gusa ibyo uriguzemo.",
+  "mk_all_save": "Uguriye hamwe uzigama {amount} ({pct}).",
+  "mk_all_sent": "Ibyo watumije byageze ku maduka.",
   "mk_any": "Icyo ari cyo cyose",
   "mk_ask_return": "Saba gusubiza",
   "mk_away": "{distance} uvuye ku iduka",
@@ -362,11 +367,6 @@
   "mkd_up": "{n}% hejuru ya mbere",
   "mkd_visits": "Inshuro basuye: {n}",
   "mkd_wants": "Umuguzi arifuza: {what}",
-  "mkd_words_few": "Ijambo rigaragara gusa nyuma yo gusurwa inshuro {n}.",
-  "mk_all": "Amaduka yose icyarimwe",
-  "mk_all_go": "Tumiza mu maduka yose",
-  "mk_all_note": "Buri duka ribona itumizwa ryaryo n’ubwishyu bwaryo, kandi ribona gusa ibyo uriguzemo.",
-  "mk_all_save": "Uguriye hamwe uzigama {amount} ({pct}).",
-  "mk_all_sent": "Ibyo watumije byageze ku maduka."
+  "mkd_words_few": "Ijambo rigaragara gusa nyuma yo gusurwa inshuro {n}."
  }
 }

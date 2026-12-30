@@ -13,6 +13,11 @@
   "mk_again_add": "Dodaj ovo u moju korpu",
   "mk_again_empty": "Još ništa niste naručili.",
   "mk_again_none": "Ništa od ovoga se sada ne može kupiti.",
+  "mk_all": "Sve prodavnice odjednom",
+  "mk_all_go": "Naruči iz svih prodavnica",
+  "mk_all_note": "Svaka prodavnica dobija svoju narudžbu i svoje plaćanje i vidi samo ono što kupujete od nje.",
+  "mk_all_save": "Kupovinom zajedno štedite {amount} ({pct}).",
+  "mk_all_sent": "Vaše narudžbe su kod prodavnica.",
   "mk_any": "Bilo koji",
   "mk_ask_return": "Zatraži povrat",
   "mk_away": "{distance} od prodavnice",
@@ -362,11 +367,6 @@
   "mkd_up": "{n}% više nego prije",
   "mkd_visits": "Posjete: {n}",
   "mkd_wants": "Kupac želi: {what}",
-  "mkd_words_few": "Riječ se prikazuje tek kad ima barem {n} posjeta.",
-  "mk_all": "Sve prodavnice odjednom",
-  "mk_all_go": "Naruči iz svih prodavnica",
-  "mk_all_note": "Svaka prodavnica dobija svoju narudžbu i svoje plaćanje i vidi samo ono što kupujete od nje.",
-  "mk_all_save": "Kupovinom zajedno štedite {amount} ({pct}).",
-  "mk_all_sent": "Vaše narudžbe su kod prodavnica."
+  "mkd_words_few": "Riječ se prikazuje tek kad ima barem {n} posjeta."
  }
 }

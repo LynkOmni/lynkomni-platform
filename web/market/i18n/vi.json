@@ -13,6 +13,11 @@
   "mk_again_add": "Thêm các món này vào giỏ của tôi",
   "mk_again_empty": "Bạn chưa đặt món nào.",
   "mk_again_none": "Hiện không mua được món nào trong số này.",
+  "mk_all": "Tất cả cửa hàng một lần",
+  "mk_all_go": "Đặt hàng từ tất cả cửa hàng",
+  "mk_all_note": "Mỗi cửa hàng nhận đơn và khoản thanh toán riêng, và chỉ thấy những gì bạn mua ở đó.",
+  "mk_all_save": "Mua chung, bạn tiết kiệm {amount} ({pct}).",
+  "mk_all_sent": "Đơn hàng của bạn đã đến các cửa hàng.",
   "mk_any": "Bất kỳ",
   "mk_ask_return": "Yêu cầu trả hàng",
   "mk_away": "Cách cửa hàng {distance}",
@@ -362,11 +367,6 @@
   "mkd_up": "Nhiều hơn trước {n}%",
   "mkd_visits": "Lượt xem: {n}",
   "mkd_wants": "Người mua muốn: {what}",
-  "mkd_words_few": "Một từ chỉ hiện sau {n} lượt xem.",
-  "mk_all": "Tất cả cửa hàng một lần",
-  "mk_all_go": "Đặt hàng từ tất cả cửa hàng",
-  "mk_all_note": "Mỗi cửa hàng nhận đơn và khoản thanh toán riêng, và chỉ thấy những gì bạn mua ở đó.",
-  "mk_all_save": "Mua chung, bạn tiết kiệm {amount} ({pct}).",
-  "mk_all_sent": "Đơn hàng của bạn đã đến các cửa hàng."
+  "mkd_words_few": "Một từ chỉ hiện sau {n} lượt xem."
  }
 }

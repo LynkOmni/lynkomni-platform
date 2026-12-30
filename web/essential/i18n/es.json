@@ -16,7 +16,7 @@
   "es_b_none": "Rellene al menos una fila.",
   "es_b_number": "Teléfono, contador o referencia",
   "es_b_other": "Debe aprobarla alguien distinto de quien la preparó.",
-  "es_b_role": "Solo aprueba el propietario o un encargado.",
+  "es_b_role": "Solo aprueba el propietario o un responsable.",
   "es_b_rows": "Filas",
   "es_b_rule": "Hasta {n} filas en una lista. Cada fila se comprueba primero con el proveedor, y no se paga nada hasta que otra persona lo apruebe.",
   "es_b_sample": "Mostrar una lista de ejemplo",

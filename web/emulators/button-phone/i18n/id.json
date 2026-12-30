@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Kami mengirim kode ke ponsel ini. Setelah 24 jam, hubungi menu untuk membuat PIN baru. Perangkat Anda yang lain bisa menghentikannya.",
   "bp_pin_reset_shop": "{n}. Sekarang di toko atau titik agen, dengan identitas",
   "bp_pin_rule": "Tanpa pengulangan dan tanpa urutan.",
+  "bp_pl_next": "Pembayaran berikutnya {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: anda hemat {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: satu lagi untuk hemat",
+  "bp_pl_zero": "LynkSaver: hemat hingga {pct}",
+  "bp_plans": "{n}. Paket Anda",
   "bp_read_more": "Tekan menu LynkOmni lalu pilih Pesan untuk membaca lebih lanjut.",
   "bp_recovery": "Tulis kode pemulihan Anda dan simpan dengan aman: {code}",
   "bp_sign_in": "{n}. Masuk",
@@ -118,11 +123,6 @@
   "ch_text": "Kirim SMS",
   "ch_voice": "Telepon menu suara",
   "ch_working": "Sebentar, sedang diproses.",
-  "title": "LynkPOS di ponsel tombol",
-  "bp_pl_next": "Pembayaran berikutnya {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: anda hemat {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: satu lagi untuk hemat",
-  "bp_pl_zero": "LynkSaver: hemat hingga {pct}",
-  "bp_plans": "{n}. Paket Anda"
+  "title": "LynkPOS di ponsel tombol"
  }
 }

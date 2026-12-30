@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "この電話にコードを送りました。24 時間後にメニューを呼び出して新しい PIN を設定してください。ほかの端末から止めることもできます。",
   "bp_pin_reset_shop": "{n}. 今すぐ店舗か代理店で、身分証を持って",
   "bp_pin_rule": "繰り返しや連番は使えません。",
+  "bp_pl_next": "次回のお支払い：{date}、{price}",
+  "bp_pl_on": "LynkSaver {n}：{amount} ({pct})お得です",
+  "bp_pl_one": "LynkSaver 1：あと一つでお得に",
+  "bp_pl_zero": "LynkSaver：最大{pct}お得",
+  "bp_plans": "{n}. ご利用中のプラン",
   "bp_read_more": "LynkOmni メニューに発信し、メッセージを選ぶと続きを読めます。",
   "bp_recovery": "復旧コードを書き留めて大切に保管してください：{code}",
   "bp_sign_in": "{n}. サインイン",
@@ -118,11 +123,6 @@
   "ch_text": "SMS を送る",
   "ch_voice": "音声メニューに電話する",
   "ch_working": "少々お待ちください。処理しています。",
-  "title": "ボタン式携帯電話の LynkPOS",
-  "bp_pl_next": "次回のお支払い：{date}、{price}",
-  "bp_pl_on": "LynkSaver {n}：{amount} ({pct})お得です",
-  "bp_pl_one": "LynkSaver 1：あと一つでお得に",
-  "bp_pl_zero": "LynkSaver：最大{pct}お得",
-  "bp_plans": "{n}. ご利用中のプラン"
+  "title": "ボタン式携帯電話の LynkPOS"
  }
 }

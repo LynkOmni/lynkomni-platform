@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Chúng tôi đã gửi mã đến điện thoại này. Sau 24 giờ, gọi menu để đặt mã PIN mới. Các thiết bị khác của bạn có thể dừng việc này.",
   "bp_pin_reset_shop": "{n}. Ngay tại cửa hàng hoặc điểm đại lý, mang giấy tờ tùy thân",
   "bp_pin_rule": "Không lặp và không liên tiếp.",
+  "bp_pl_next": "Lần thanh toán tới: {date}, {price}",
+  "bp_pl_on": "LynkSaver {n}: bạn tiết kiệm {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: thêm một gói để tiết kiệm",
+  "bp_pl_zero": "LynkSaver: tiết kiệm tới {pct}",
+  "bp_plans": "{n}. Các gói của bạn",
   "bp_read_more": "Hãy gọi menu LynkOmni và chọn Tin nhắn để đọc thêm.",
   "bp_recovery": "Hãy ghi lại mã khôi phục và cất giữ an toàn: {code}",
   "bp_sign_in": "{n}. Đăng nhập",
@@ -118,11 +123,6 @@
   "ch_text": "Gửi tin nhắn",
   "ch_voice": "Gọi menu thoại",
   "ch_working": "Xin chờ một chút, đang xử lý.",
-  "title": "LynkPOS trên điện thoại bàn phím",
-  "bp_pl_next": "Lần thanh toán tới: {date}, {price}",
-  "bp_pl_on": "LynkSaver {n}: bạn tiết kiệm {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: thêm một gói để tiết kiệm",
-  "bp_pl_zero": "LynkSaver: tiết kiệm tới {pct}",
-  "bp_plans": "{n}. Các gói của bạn"
+  "title": "LynkPOS trên điện thoại bàn phím"
  }
 }

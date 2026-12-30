@@ -13,6 +13,11 @@
   "mk_again_add": "Legg disse i kurven min",
   "mk_again_empty": "Du har ikke bestilt noe ennå.",
   "mk_again_none": "Ingen av disse kan kjøpes nå.",
+  "mk_all": "Alle butikkene på én gang",
+  "mk_all_go": "Bestill fra alle butikkene",
+  "mk_all_note": "Hver butikk får sin egen bestilling og sin egen betaling, og ser bare det du kjøper hos den.",
+  "mk_all_save": "Kjøpt sammen sparer du {amount} ({pct}).",
+  "mk_all_sent": "Bestillingene dine er hos butikkene.",
   "mk_any": "Alle",
   "mk_ask_return": "Be om retur",
   "mk_away": "{distance} fra butikken",
@@ -362,11 +367,6 @@
   "mkd_up": "{n} % mer enn før",
   "mkd_visits": "Besøk: {n}",
   "mkd_wants": "Kjøperen vil ha: {what}",
-  "mkd_words_few": "Et ord vises først etter {n} besøk.",
-  "mk_all": "Alle butikkene på én gang",
-  "mk_all_go": "Bestill fra alle butikkene",
-  "mk_all_note": "Hver butikk får sin egen bestilling og sin egen betaling, og ser bare det du kjøper hos den.",
-  "mk_all_save": "Kjøpt sammen sparer du {amount} ({pct}).",
-  "mk_all_sent": "Bestillingene dine er hos butikkene."
+  "mkd_words_few": "Et ord vises først etter {n} besøk."
  }
 }

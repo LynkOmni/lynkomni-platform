@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "我們已向此手機傳送驗證碼。24 小時後撥打選單設定新 PIN。你的其他裝置可以停止此操作。",
   "bp_pin_reset_shop": "{n}. 現在到門市或代理點，帶上證件",
   "bp_pin_rule": "不能重複，不能連續。",
+  "bp_pl_next": "下次付款：{date}，{price}",
+  "bp_pl_on": "LynkSaver {n}：您省了 {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1：再加一個即可省錢",
+  "bp_pl_zero": "LynkSaver：最多省 {pct}",
+  "bp_plans": "{n}. 您的方案",
   "bp_read_more": "撥打 LynkOmni 選單並選擇訊息即可閱讀更多。",
   "bp_recovery": "請記下復原碼並妥善保管：{code}",
   "bp_sign_in": "{n}. 登入",
@@ -118,11 +123,6 @@
   "ch_text": "傳送簡訊",
   "ch_voice": "撥打語音選單",
   "ch_working": "請稍候，正在處理。",
-  "title": "按鍵手機上的 LynkPOS",
-  "bp_pl_next": "下次付款：{date}，{price}",
-  "bp_pl_on": "LynkSaver {n}：您省了 {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1：再加一個即可省錢",
-  "bp_pl_zero": "LynkSaver：最多省 {pct}",
-  "bp_plans": "{n}. 您的方案"
+  "title": "按鍵手機上的 LynkPOS"
  }
 }

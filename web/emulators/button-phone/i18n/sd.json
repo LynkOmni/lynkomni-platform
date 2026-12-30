@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "اسان هن فون تي ڪوڊ موڪليو. 24 ڪلاڪن بعد مينيو ملائي نئون پن ٺاهيو. توهان جون ٻيون ڊوائيسون ان کي روڪي سگهن ٿيون.",
   "bp_pin_reset_shop": "{n}. هاڻي ڪنهن دڪان يا ايجنٽ وٽ، شناختي ڪارڊ سان",
   "bp_pin_rule": "نه ورجاءُ، نه ترتيب.",
+  "bp_pl_next": "ايندڙ ادائيگي {date} تي: {price}",
+  "bp_pl_on": "LynkSaver {n}: توهان {amount} ({pct}) بچايو ٿا",
+  "bp_pl_one": "LynkSaver 1: بچت لاءِ هڪ ٻيو",
+  "bp_pl_zero": "LynkSaver: {pct} تائين بچت ڪريو",
+  "bp_plans": "{n}. توهان جا پلان",
   "bp_read_more": "وڌيڪ پڙهڻ لاءِ LynkOmni مينيو ڊائل ڪريو ۽ پيغام چونڊيو.",
   "bp_recovery": "پنهنجو بحالي ڪوڊ لکي محفوظ رکو: {code}",
   "bp_sign_in": "{n}. سائن ان",
@@ -118,11 +123,6 @@
   "ch_text": "ٽيڪسٽ پيغام موڪليو",
   "ch_voice": "آواز واري مينيو کي ڪال ڪريو",
   "ch_working": "هڪ لمحو، ان تي ڪم ٿي رهيو آهي.",
-  "title": "بٽڻن واري فون تي LynkPOS",
-  "bp_pl_next": "ايندڙ ادائيگي {date} تي: {price}",
-  "bp_pl_on": "LynkSaver {n}: توهان {amount} ({pct}) بچايو ٿا",
-  "bp_pl_one": "LynkSaver 1: بچت لاءِ هڪ ٻيو",
-  "bp_pl_zero": "LynkSaver: {pct} تائين بچت ڪريو",
-  "bp_plans": "{n}. توهان جا پلان"
+  "title": "بٽڻن واري فون تي LynkPOS"
  }
 }

@@ -13,6 +13,11 @@
   "mk_again_add": "Bunları sepetime ekle",
   "mk_again_empty": "Henüz bir şey sipariş etmediniz.",
   "mk_again_none": "Bunların hiçbiri şu anda satın alınamıyor.",
+  "mk_all": "Tüm mağazalar tek seferde",
+  "mk_all_go": "Tüm mağazalardan sipariş verin",
+  "mk_all_note": "Her mağaza kendi siparişini ve kendi ödemesini alır, yalnızca ondan aldıklarınızı görür.",
+  "mk_all_save": "Birlikte alınca {amount} ({pct}) tasarruf edersiniz.",
+  "mk_all_sent": "Siparişleriniz mağazalara ulaştı.",
   "mk_any": "Herhangi biri",
   "mk_ask_return": "İade iste",
   "mk_away": "Mağazaya {distance}",
@@ -362,11 +367,6 @@
   "mkd_up": "Öncekinden %{n} fazla",
   "mkd_visits": "Ziyaretler: {n}",
   "mkd_wants": "Alıcının isteği: {what}",
-  "mkd_words_few": "Bir kelime ancak {n} ziyaretten sonra görünür.",
-  "mk_all": "Tüm mağazalar tek seferde",
-  "mk_all_go": "Tüm mağazalardan sipariş verin",
-  "mk_all_note": "Her mağaza kendi siparişini ve kendi ödemesini alır, yalnızca ondan aldıklarınızı görür.",
-  "mk_all_save": "Birlikte alınca {amount} ({pct}) tasarruf edersiniz.",
-  "mk_all_sent": "Siparişleriniz mağazalara ulaştı."
+  "mkd_words_few": "Bir kelime ancak {n} ziyaretten sonra görünür."
  }
 }

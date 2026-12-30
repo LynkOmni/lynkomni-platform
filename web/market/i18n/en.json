@@ -13,6 +13,11 @@
   "mk_again_add": "Add these to my basket",
   "mk_again_empty": "You have not ordered anything yet.",
   "mk_again_none": "None of these can be bought now.",
+  "mk_all": "All shops in one go",
+  "mk_all_go": "Order from all shops",
+  "mk_all_note": "Each shop gets its own order and its own payment, and sees only what you buy from it.",
+  "mk_all_save": "Bought together you save {amount} ({pct}).",
+  "mk_all_sent": "Your orders are with the shops.",
   "mk_any": "Any",
   "mk_ask_return": "Ask to return",
   "mk_away": "{distance} from the shop",
@@ -362,11 +367,6 @@
   "mkd_up": "{n}% more than before",
   "mkd_visits": "Visits: {n}",
   "mkd_wants": "The buyer would like: {what}",
-  "mkd_words_few": "A word shows only after {n} visits.",
-  "mk_all": "All shops in one go",
-  "mk_all_go": "Order from all shops",
-  "mk_all_note": "Each shop gets its own order and its own payment, and sees only what you buy from it.",
-  "mk_all_save": "Bought together you save {amount} ({pct}).",
-  "mk_all_sent": "Your orders are with the shops."
+  "mkd_words_few": "A word shows only after {n} visits."
  }
 }

@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Kay telefonoman huk codigota kachamurqayku. 24 horaspi menúta waqyay musuq PIN churanaykipaq. Huk aparatoykikunaqa sayachinmanmi.",
   "bp_pin_reset_shop": "{n}. Kunan huk tiendapi utaq agente kitipi, riqsichikuy qillqaykiwan",
   "bp_pin_rule": "Mana kutipakuq nitaq qatinakuq yupaychu.",
+  "bp_pl_next": "Qatiq qullqi quy {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: {amount} ({pct}) waqaychanki",
+  "bp_pl_one": "LynkSaver 1: huk astawan waqaychanapaq",
+  "bp_pl_zero": "LynkSaver: {pct} kama waqaychay",
+  "bp_plans": "{n}. Plankunayki",
   "bp_read_more": "LynkOmni menúta waqyay, Willakuykunata akllaytaq aswan ñawinchanaykipaq.",
   "bp_recovery": "Kutichina codigoykita qillqay, allintataq waqaychay: {code}",
   "bp_sign_in": "{n}. Yaykuy",
@@ -118,11 +123,6 @@
   "ch_text": "Willakuy qillqata kachay",
   "ch_voice": "Kunka menúta waqyay",
   "ch_working": "Huk ratulla, ruwachkani.",
-  "title": "LynkPOS botonniyuq telefonopi",
-  "bp_pl_next": "Qatiq qullqi quy {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: {amount} ({pct}) waqaychanki",
-  "bp_pl_one": "LynkSaver 1: huk astawan waqaychanapaq",
-  "bp_pl_zero": "LynkSaver: {pct} kama waqaychay",
-  "bp_plans": "{n}. Plankunayki"
+  "title": "LynkPOS botonniyuq telefonopi"
  }
 }

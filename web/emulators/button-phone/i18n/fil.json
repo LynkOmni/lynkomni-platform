@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Nagpadala kami ng code sa teleponong ito. Pagkalipas ng 24 oras, i-dial ang menu para magtakda ng bagong PIN. Maaari itong itigil ng iba mong device.",
   "bp_pin_reset_shop": "{n}. Ngayon sa tindahan o agent point, dala ang ID",
   "bp_pin_rule": "Walang ulit at walang sunud-sunod.",
+  "bp_pl_next": "Susunod na bayad sa {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: nakakatipid ka ng {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: isa pa para makatipid",
+  "bp_pl_zero": "LynkSaver: makatipid ng hanggang {pct}",
+  "bp_plans": "{n}. Mga plano mo",
   "bp_read_more": "I-dial ang LynkOmni menu at piliin ang Mga mensahe para magbasa pa.",
   "bp_recovery": "Isulat ang iyong recovery code at itago nang ligtas: {code}",
   "bp_sign_in": "{n}. Mag-sign in",
@@ -118,11 +123,6 @@
   "ch_text": "Magpadala ng text",
   "ch_voice": "Tawagan ang voice menu",
   "ch_working": "Sandali lang, inaasikaso na.",
-  "title": "LynkPOS sa teleponong de-pindot",
-  "bp_pl_next": "Susunod na bayad sa {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: nakakatipid ka ng {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: isa pa para makatipid",
-  "bp_pl_zero": "LynkSaver: makatipid ng hanggang {pct}",
-  "bp_plans": "{n}. Mga plano mo"
+  "title": "LynkPOS sa teleponong de-pindot"
  }
 }

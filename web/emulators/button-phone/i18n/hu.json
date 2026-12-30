@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Kódot küldtünk erre a telefonra. 24 óra múlva hívja a menüt az új PIN-kód beállításához. A többi eszköze leállíthatja.",
   "bp_pin_reset_shop": "{n}. Most egy üzletben vagy ügynöki ponton, személyivel",
   "bp_pin_rule": "Ne ismétlődő vagy egymást követő szám legyen.",
+  "bp_pl_next": "Következő fizetés: {date}, {price}",
+  "bp_pl_on": "LynkSaver {n}: megtakarítása: {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: még egy a megtakarításhoz",
+  "bp_pl_zero": "LynkSaver: akár {pct} megtakarítás",
+  "bp_plans": "{n}. Csomagjai",
   "bp_read_more": "Hívja a LynkOmni menüt, és válassza az Üzeneteket a továbbiakhoz.",
   "bp_recovery": "Írja le a helyreállítási kódját, és őrizze biztonságban: {code}",
   "bp_sign_in": "{n}. Bejelentkezés",
@@ -118,11 +123,6 @@
   "ch_text": "SMS küldése",
   "ch_voice": "Hangmenü hívása",
   "ch_working": "Egy pillanat, dolgozom rajta.",
-  "title": "LynkPOS nyomógombos telefonon",
-  "bp_pl_next": "Következő fizetés: {date}, {price}",
-  "bp_pl_on": "LynkSaver {n}: megtakarítása: {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: még egy a megtakarításhoz",
-  "bp_pl_zero": "LynkSaver: akár {pct} megtakarítás",
-  "bp_plans": "{n}. Csomagjai"
+  "title": "LynkPOS nyomógombos telefonon"
  }
 }

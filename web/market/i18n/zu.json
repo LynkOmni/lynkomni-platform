@@ -13,6 +13,11 @@
   "mk_again_add": "Faka lezi kubhasikidi wami",
   "mk_again_empty": "Awukaze u-ode lutho okwamanje.",
   "mk_again_none": "Akukho kulezi okungathengwa manje.",
+  "mk_all": "Zonke izitolo ngesikhathi esisodwa",
+  "mk_all_go": "Oda kuzo zonke izitolo",
+  "mk_all_note": "Isitolo ngasinye sithola i-oda laso nenkokhelo yaso, futhi sibona kuphela okuthenga kuso.",
+  "mk_all_save": "Uma uthenga ndawonye wonga u-{amount} ({pct}).",
+  "mk_all_sent": "Ama-oda akho asefikile ezitolo.",
   "mk_any": "Noma iyiphi",
   "mk_ask_return": "Cela ukubuyisela",
   "mk_away": "{distance} ukusuka esitolo",
@@ -362,11 +367,6 @@
   "mkd_up": "{n}% ngaphezu kwakuqala",
   "mkd_visits": "Ukuvakasha: {n}",
   "mkd_wants": "Umthengi ufuna: {what}",
-  "mkd_words_few": "Igama livela kuphela ngemva kokuvakasha okungu-{n}.",
-  "mk_all": "Zonke izitolo ngesikhathi esisodwa",
-  "mk_all_go": "Oda kuzo zonke izitolo",
-  "mk_all_note": "Isitolo ngasinye sithola i-oda laso nenkokhelo yaso, futhi sibona kuphela okuthenga kuso.",
-  "mk_all_save": "Uma uthenga ndawonye wonga u-{amount} ({pct}).",
-  "mk_all_sent": "Ama-oda akho asefikile ezitolo."
+  "mkd_words_few": "Igama livela kuphela ngemva kokuvakasha okungu-{n}."
  }
 }

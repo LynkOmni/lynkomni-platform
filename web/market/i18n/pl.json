@@ -13,6 +13,11 @@
   "mk_again_add": "Dodaj je do mojego koszyka",
   "mk_again_empty": "Nic jeszcze nie zamówiono.",
   "mk_again_none": "Żadnego z nich nie można teraz kupić.",
+  "mk_all": "Wszystkie sklepy naraz",
+  "mk_all_go": "Zamów we wszystkich sklepach",
+  "mk_all_note": "Każdy sklep dostaje własne zamówienie i własną płatność i widzi tylko to, co u niego kupujesz.",
+  "mk_all_save": "Kupując razem, oszczędzasz {amount} ({pct}).",
+  "mk_all_sent": "Twoje zamówienia są już w sklepach.",
   "mk_any": "Dowolny",
   "mk_ask_return": "Poproś o zwrot",
   "mk_away": "{distance} od sklepu",
@@ -362,11 +367,6 @@
   "mkd_up": "O {n}% więcej niż wcześniej",
   "mkd_visits": "Odwiedziny: {n}",
   "mkd_wants": "Kupujący chce: {what}",
-  "mkd_words_few": "Słowo pojawia się dopiero, gdy odwiedzin jest co najmniej {n}.",
-  "mk_all": "Wszystkie sklepy naraz",
-  "mk_all_go": "Zamów we wszystkich sklepach",
-  "mk_all_note": "Każdy sklep dostaje własne zamówienie i własną płatność i widzi tylko to, co u niego kupujesz.",
-  "mk_all_save": "Kupując razem, oszczędzasz {amount} ({pct}).",
-  "mk_all_sent": "Twoje zamówienia są już w sklepach."
+  "mkd_words_few": "Słowo pojawia się dopiero, gdy odwiedzin jest co najmniej {n}."
  }
 }

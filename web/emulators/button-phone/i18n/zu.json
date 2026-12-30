@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Sithumele ikhodi kulolu cingo. Ngemva kwamahora angu 24, shayela imenyu ukuze usethe i-PIN entsha. Ezinye izidivayisi zakho zingakumisa lokhu.",
   "bp_pin_reset_shop": "{n}. Manje esitolo noma kumenzeli, nomazisi",
   "bp_pin_rule": "Akukho ukuphinda noma ukulandelana.",
+  "bp_pl_next": "Inkokhelo elandelayo ngo-{date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: wonga u-{amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: okukodwa ukuze wonge",
+  "bp_pl_zero": "LynkSaver: onga kuze kufike ku-{pct}",
+  "bp_plans": "{n}. Izinhlelo zakho",
   "bp_read_more": "Shayela imenyu ye-LynkOmni bese ukhetha Imilayezo ukuze ufunde okwengeziwe.",
   "bp_recovery": "Bhala phansi ikhodi yakho yokubuyisa futhi uyigcine iphephile: {code}",
   "bp_sign_in": "{n}. Ngena",
@@ -118,11 +123,6 @@
   "ch_text": "Thumela umlayezo",
   "ch_voice": "Shayela imenyu yezwi",
   "ch_working": "Umzuzwana, kusasetshenzwa.",
-  "title": "I-LynkPOS efonini enezinkinobho",
-  "bp_pl_next": "Inkokhelo elandelayo ngo-{date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: wonga u-{amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: okukodwa ukuze wonge",
-  "bp_pl_zero": "LynkSaver: onga kuze kufike ku-{pct}",
-  "bp_plans": "{n}. Izinhlelo zakho"
+  "title": "I-LynkPOS efonini enezinkinobho"
  }
 }

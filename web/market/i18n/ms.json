@@ -13,6 +13,11 @@
   "mk_again_add": "Masukkan ini ke bakul saya",
   "mk_again_empty": "Anda belum membuat pesanan.",
   "mk_again_none": "Tiada satu pun daripada ini boleh dibeli sekarang.",
+  "mk_all": "Semua kedai sekali gus",
+  "mk_all_go": "Pesan daripada semua kedai",
+  "mk_all_note": "Setiap kedai menerima pesanan dan bayarannya sendiri, dan hanya melihat apa yang anda beli daripadanya.",
+  "mk_all_save": "Dengan membeli bersama, anda jimat {amount} ({pct}).",
+  "mk_all_sent": "Pesanan anda sudah diterima oleh kedai.",
   "mk_any": "Apa sahaja",
   "mk_ask_return": "Minta pemulangan",
   "mk_away": "{distance} dari kedai",
@@ -362,11 +367,6 @@
   "mkd_up": "{n}% lebih daripada sebelumnya",
   "mkd_visits": "Lawatan: {n}",
   "mkd_wants": "Pembeli mahu: {what}",
-  "mkd_words_few": "Sesuatu perkataan muncul hanya selepas {n} lawatan.",
-  "mk_all": "Semua kedai sekali gus",
-  "mk_all_go": "Pesan daripada semua kedai",
-  "mk_all_note": "Setiap kedai menerima pesanan dan bayarannya sendiri, dan hanya melihat apa yang anda beli daripadanya.",
-  "mk_all_save": "Dengan membeli bersama, anda jimat {amount} ({pct}).",
-  "mk_all_sent": "Pesanan anda sudah diterima oleh kedai."
+  "mkd_words_few": "Sesuatu perkataan muncul hanya selepas {n} lawatan."
  }
 }

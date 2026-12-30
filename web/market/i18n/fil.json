@@ -13,6 +13,11 @@
   "mk_again_add": "Idagdag ang mga ito sa basket ko",
   "mk_again_empty": "Wala ka pang na-order.",
   "mk_again_none": "Wala sa mga ito ang mabibili ngayon.",
+  "mk_all": "Lahat ng tindahan nang sabay",
+  "mk_all_go": "Umorder sa lahat ng tindahan",
+  "mk_all_note": "May sariling order at sariling bayad ang bawat tindahan, at ang binili mo lang sa kanila ang nakikita nila.",
+  "mk_all_save": "Kapag sabay na binili, makakatipid ka ng {amount} ({pct}).",
+  "mk_all_sent": "Nasa mga tindahan na ang mga order mo.",
   "mk_any": "Kahit alin",
   "mk_ask_return": "Humiling ng pagbabalik",
   "mk_away": "{distance} mula sa tindahan",
@@ -362,11 +367,6 @@
   "mkd_up": "{n}% higit kaysa dati",
   "mkd_visits": "Mga bisita: {n}",
   "mkd_wants": "Gusto ng bumili: {what}",
-  "mkd_words_few": "Lalabas lang ang isang salita pagkatapos ng {n} bisita.",
-  "mk_all": "Lahat ng tindahan nang sabay",
-  "mk_all_go": "Umorder sa lahat ng tindahan",
-  "mk_all_note": "May sariling order at sariling bayad ang bawat tindahan, at ang binili mo lang sa kanila ang nakikita nila.",
-  "mk_all_save": "Kapag sabay na binili, makakatipid ka ng {amount} ({pct}).",
-  "mk_all_sent": "Nasa mga tindahan na ang mga order mo."
+  "mkd_words_few": "Lalabas lang ang isang salita pagkatapos ng {n} bisita."
  }
 }

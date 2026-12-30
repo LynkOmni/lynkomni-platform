@@ -460,7 +460,7 @@
   "cv_x_how": "Escriba qué debe avisarle. Vea primero cuántas veces habría avisado en los últimos 7 días.",
   "cv_x_is_off": "Desactivada",
   "cv_x_is_on": "Activada",
-  "cv_x_label": "Avísame cuando veas",
+  "cv_x_label": "Avíseme cuando vea",
   "cv_x_learn": "Aprendido de falsas alarmas",
   "cv_x_learn_how": "LynkCCTV tiene más cuidado en estos sitios. Una persona vista con claridad sigue dando aviso.",
   "cv_x_many": "Son muchos avisos. Con palabras más exactas avisa menos.",

@@ -13,6 +13,11 @@
   "mk_again_add": "把這些加入我的購物籃",
   "mk_again_empty": "您還沒有下過訂單。",
   "mk_again_none": "這些商品現在都無法購買。",
+  "mk_all": "所有店鋪一次完成",
+  "mk_all_go": "向所有店鋪下單",
+  "mk_all_note": "每家店鋪都有各自的訂單和付款，而且只能看到您在該店購買的商品。",
+  "mk_all_save": "一起購買可節省 {amount}（{pct}）。",
+  "mk_all_sent": "您的訂單已送達各店鋪。",
   "mk_any": "任意",
   "mk_ask_return": "申請退貨",
   "mk_away": "距商店 {distance}",
@@ -362,11 +367,6 @@
   "mkd_up": "比之前多 {n}%",
   "mkd_visits": "造訪次數：{n}",
   "mkd_wants": "買家希望：{what}",
-  "mkd_words_few": "造訪達到 {n} 次後才會顯示該詞。",
-  "mk_all": "所有店鋪一次完成",
-  "mk_all_go": "向所有店鋪下單",
-  "mk_all_note": "每家店鋪都有各自的訂單和付款，而且只能看到您在該店購買的商品。",
-  "mk_all_save": "一起購買可節省 {amount}（{pct}）。",
-  "mk_all_sent": "您的訂單已送達各店鋪。"
+  "mkd_words_few": "造訪達到 {n} 次後才會顯示該詞。"
  }
 }

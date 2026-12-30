@@ -54,7 +54,7 @@
   "bp_no_messages": "No hay mensajes nuevos.",
   "bp_pay": "Pagar a un proveedor",
   "bp_pin_again": "Introduzca el mismo PIN otra vez:",
-  "bp_pin_help": "El PIN de un empleado lo restablece el dueño o un encargado en el dispositivo. Para el PIN de su cuenta, elija Restablecer mi PIN.",
+  "bp_pin_help": "El PIN de un empleado lo restablece el dueño o un responsable en el dispositivo. Para el PIN de su cuenta, elija Restablecer mi PIN.",
   "bp_pin_mismatch": "Los PIN no coincidían.",
   "bp_pin_reset": "Restablecer el PIN de la cuenta:",
   "bp_pin_reset_at_shop": "Lleve su documento a una tienda o punto agente de LynkOmni. Restablecen su PIN al momento.",
@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "Enviamos un código a este teléfono. En 24 horas, marque el menú para poner un PIN nuevo. Sus otros dispositivos pueden detenerlo.",
   "bp_pin_reset_shop": "{n}. Ahora en una tienda o punto agente, con su documento",
   "bp_pin_rule": "Sin números repetidos ni seguidos.",
+  "bp_pl_next": "Próximo pago el {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: usted ahorra {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: uno más para ahorrar",
+  "bp_pl_zero": "LynkSaver: ahorre hasta {pct}",
+  "bp_plans": "{n}. Sus planes",
   "bp_read_more": "Marque el menú LynkOmni y elija Mensajes para leer más.",
   "bp_recovery": "Anote su código de recuperación y guárdelo bien: {code}",
   "bp_sign_in": "{n}. Iniciar sesión",
@@ -118,11 +123,6 @@
   "ch_text": "Enviar un SMS",
   "ch_voice": "Llamar al menú de voz",
   "ch_working": "Un momento, estamos en ello.",
-  "title": "LynkPOS en un teléfono de teclas",
-  "bp_pl_next": "Próximo pago el {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: usted ahorra {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: uno más para ahorrar",
-  "bp_pl_zero": "LynkSaver: ahorre hasta {pct}",
-  "bp_plans": "{n}. Sus planes"
+  "title": "LynkPOS en un teléfono de teclas"
  }
 }

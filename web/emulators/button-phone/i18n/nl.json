@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "We hebben een code naar deze telefoon gestuurd. Bel over 24 uur het menu om een nieuwe pincode in te stellen. Uw andere apparaten kunnen dit stoppen.",
   "bp_pin_reset_shop": "{n}. Meteen in een winkel of agentpunt, met uw identiteitsbewijs",
   "bp_pin_rule": "Geen herhaling en geen reeks.",
+  "bp_pl_next": "Volgende betaling op {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: u bespaart {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: nog één om te besparen",
+  "bp_pl_zero": "LynkSaver: bespaar tot {pct}",
+  "bp_plans": "{n}. Uw abonnementen",
   "bp_read_more": "Kies het LynkOmni-menu en dan Berichten om meer te lezen.",
   "bp_recovery": "Schrijf uw herstelcode op en bewaar hem veilig: {code}",
   "bp_sign_in": "{n}. Inloggen",
@@ -118,11 +123,6 @@
   "ch_text": "Een sms sturen",
   "ch_voice": "Het spraakmenu bellen",
   "ch_working": "Een moment, we zijn ermee bezig.",
-  "title": "LynkPOS op een toetsentelefoon",
-  "bp_pl_next": "Volgende betaling op {date}: {price}",
-  "bp_pl_on": "LynkSaver {n}: u bespaart {amount} ({pct})",
-  "bp_pl_one": "LynkSaver 1: nog één om te besparen",
-  "bp_pl_zero": "LynkSaver: bespaar tot {pct}",
-  "bp_plans": "{n}. Uw abonnementen"
+  "title": "LynkPOS op een toetsentelefoon"
  }
 }

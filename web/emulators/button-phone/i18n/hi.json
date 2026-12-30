@@ -62,6 +62,11 @@
   "bp_pin_reset_sent": "हमने इस फ़ोन पर कोड भेजा है। 24 घंटे बाद मेनू डायल करके नया PIN बनाएँ। आपके दूसरे डिवाइस इसे रोक सकते हैं।",
   "bp_pin_reset_shop": "{n}. अभी किसी दुकान या एजेंट केंद्र पर, पहचान पत्र के साथ",
   "bp_pin_rule": "न दोहराव, न क्रम।",
+  "bp_pl_next": "अगला भुगतान {date} को: {price}",
+  "bp_pl_on": "LynkSaver {n}: आप {amount} ({pct}) बचाते हैं",
+  "bp_pl_one": "LynkSaver 1: बचत के लिए एक और",
+  "bp_pl_zero": "LynkSaver: {pct} तक बचाएँ",
+  "bp_plans": "{n}. आपके प्लान",
   "bp_read_more": "और पढ़ने के लिए LynkOmni मेनू डायल करें और संदेश चुनें।",
   "bp_recovery": "अपना रिकवरी कोड लिख लें और सुरक्षित रखें: {code}",
   "bp_sign_in": "{n}. साइन इन",
@@ -118,11 +123,6 @@
   "ch_text": "SMS भेजें",
   "ch_voice": "आवाज़ मेनू पर कॉल करें",
   "ch_working": "एक क्षण, इस पर काम हो रहा है।",
-  "title": "बटन वाले फ़ोन पर LynkPOS",
-  "bp_pl_next": "अगला भुगतान {date} को: {price}",
-  "bp_pl_on": "LynkSaver {n}: आप {amount} ({pct}) बचाते हैं",
-  "bp_pl_one": "LynkSaver 1: बचत के लिए एक और",
-  "bp_pl_zero": "LynkSaver: {pct} तक बचाएँ",
-  "bp_plans": "{n}. आपके प्लान"
+  "title": "बटन वाले फ़ोन पर LynkPOS"
  }
 }
