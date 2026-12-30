@@ -5894,7 +5894,7 @@
     "bell",
     "email"
    ],
-   "sender": "notifications@notify.lynkomni.com",
+   "sender": "notifications@mail.lynkomni.com",
    "group": "none",
    "can_turn_off": true,
    "lock_screen": "neutral",
