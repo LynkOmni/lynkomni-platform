@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Tên trong câu trả lời của AI",
   "qy_ab_row": "Trong {a} trên {b} câu trả lời",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Từ tệp nhật ký máy chủ của bạn. Tệp được đọc trên thiết bị này và không giữ địa chỉ của khách nào.",
   "qy_li_description_long": "Mô tả dài nhất, tính bằng chữ cái",
   "qy_li_description_short": "Mô tả ngắn nhất, tính bằng chữ cái",
+  "qy_li_own": "Báo từ con số của riêng bạn trở đi",
   "qy_li_title_long": "Tiêu đề dài nhất, tính bằng chữ cái",
   "qy_li_title_short": "Tiêu đề ngắn nhất, tính bằng chữ cái",
   "qy_lk": "Trang web dẫn liên kết đến bạn",

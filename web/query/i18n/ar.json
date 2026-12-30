@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "الأسماء في إجابات الذكاء الاصطناعي",
   "qy_ab_row": "في {a} من أصل {b} إجابات",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "من ملف سجل خادمك. يُقرأ على هذا الجهاز، ولا يُحفظ عنوان أي زائر.",
   "qy_li_description_long": "أطول وصف، بالأحرف",
   "qy_li_description_short": "أقصر وصف، بالأحرف",
+  "qy_li_own": "نبّهني ابتداءً من رقمي الخاص",
   "qy_li_title_long": "أطول عنوان، بالأحرف",
   "qy_li_title_short": "أقصر عنوان، بالأحرف",
   "qy_lk": "مواقع تضع روابط إليك",

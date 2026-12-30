@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Mga pangalan sa mga sagot ng AI",
   "qy_ab_row": "Sa {a} sa {b} sagot",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Mula sa log file ng server mo. Binabasa ito sa device na ito, at walang address ng bisita ang itinatabi.",
   "qy_li_description_long": "Pinakamahabang paglalarawan, sa titik",
   "qy_li_description_short": "Pinakamaikling paglalarawan, sa titik",
+  "qy_li_own": "Sabihin mula sa sarili mong bilang",
   "qy_li_title_long": "Pinakamahabang pamagat, sa titik",
   "qy_li_title_short": "Pinakamaikling pamagat, sa titik",
   "qy_lk": "Mga website na nagli-link sa iyo",

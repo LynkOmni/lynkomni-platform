@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Nama dalam jawaban AI",
   "qy_ab_row": "Dalam {a} dari {b} jawaban",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Dari berkas log server Anda. Dibaca di perangkat ini, dan tidak ada alamat pengunjung yang disimpan.",
   "qy_li_description_long": "Deskripsi terpanjang, dalam huruf",
   "qy_li_description_short": "Deskripsi terpendek, dalam huruf",
+  "qy_li_own": "Beri tahu mulai dari angka Anda sendiri",
   "qy_li_title_long": "Judul terpanjang, dalam huruf",
   "qy_li_title_short": "Judul terpendek, dalam huruf",
   "qy_lk": "Situs yang menautkan ke Anda",

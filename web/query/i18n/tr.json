@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Yapay zekâ yanıtlarındaki adlar",
   "qy_ab_row": "{b} yanıtın {a} tanesinde",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Sunucunuzun günlük dosyasından. Bu cihazda okunur ve hiçbir ziyaretçinin adresi saklanmaz.",
   "qy_li_description_long": "En uzun açıklama, harf olarak",
   "qy_li_description_short": "En kısa açıklama, harf olarak",
+  "qy_li_own": "Kendi sayınızdan itibaren bildir",
   "qy_li_title_long": "En uzun başlık, harf olarak",
   "qy_li_title_short": "En kısa başlık, harf olarak",
   "qy_lk": "Size bağlantı veren siteler",

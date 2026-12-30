@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Nume în răspunsurile AI",
   "qy_ab_row": "În {a} din {b} răspunsuri",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Din fișierul jurnal al serverului dumneavoastră. Se citește pe acest dispozitiv și nu se păstrează adresa niciunui vizitator.",
   "qy_li_description_long": "Cea mai lungă descriere, în litere",
   "qy_li_description_short": "Cea mai scurtă descriere, în litere",
+  "qy_li_own": "Anunță începând de la numărul dumneavoastră",
   "qy_li_title_long": "Cel mai lung titlu, în litere",
   "qy_li_title_short": "Cel mai scurt titlu, în litere",
   "qy_lk": "Site-uri care trimit la dumneavoastră",

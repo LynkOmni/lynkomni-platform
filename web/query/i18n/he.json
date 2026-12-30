@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "שמות בתשובות AI",
   "qy_ab_row": "ב־{a} מתוך {b} תשובות",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "מקובץ היומן של השרת שלכם. הוא נקרא במכשיר הזה ולא נשמרת כתובת של אף מבקר.",
   "qy_li_description_long": "התיאור הארוך ביותר, באותיות",
   "qy_li_description_short": "התיאור הקצר ביותר, באותיות",
+  "qy_li_own": "להודיע החל מהמספר שלכם",
   "qy_li_title_long": "הכותרת הארוכה ביותר, באותיות",
   "qy_li_title_short": "הכותרת הקצרה ביותר, באותיות",
   "qy_lk": "אתרים שמקשרים אליכם",

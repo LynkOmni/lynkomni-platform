@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Igoa i tali a le AI",
   "qy_ab_row": "I tali e {a} mai le {b}",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Mai le faila faʻamaumauga a lau server. E faitau i lenei masini, ma e leai se tuatusi o se tagata asiasi e teuina.",
   "qy_li_description_long": "Faʻamatalaga umi, i mataitusi",
   "qy_li_description_short": "Faʻamatalaga puʻupuʻu, i mataitusi",
+  "qy_li_own": "Taʻu mai e amata i lau lava numera",
   "qy_li_title_long": "Ulutala umi, i mataitusi",
   "qy_li_title_short": "Ulutala puʻupuʻu, i mataitusi",
   "qy_lk": "Upega tafailagi e fesoʻotaʻi mai iā te oe",

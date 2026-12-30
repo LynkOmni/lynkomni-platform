@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Imena u odgovorima AI",
   "qy_ab_row": "U {a} od {b} odgovora",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Iz dnevnika vašeg servera. Čita se na ovom uređaju i ne čuva se adresa nijednog posetioca.",
   "qy_li_description_long": "Najduži opis, u slovima",
   "qy_li_description_short": "Najkraći opis, u slovima",
+  "qy_li_own": "Javljaj od vašeg sopstvenog broja",
   "qy_li_title_long": "Najduži naslov, u slovima",
   "qy_li_title_short": "Najkraći naslov, u slovima",
   "qy_lk": "Sajtovi koji vode do vas",

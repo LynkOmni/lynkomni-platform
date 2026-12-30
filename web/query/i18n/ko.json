@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "AI 답변 속 이름",
   "qy_ab_row": "답변 {b}개 중 {a}개",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "서버의 로그 파일에서 읽습니다. 이 기기에서만 읽으며 방문자 주소는 보관하지 않습니다.",
   "qy_li_description_long": "가장 긴 설명(글자 수)",
   "qy_li_description_short": "가장 짧은 설명(글자 수)",
+  "qy_li_own": "직접 정한 수부터 알리기",
   "qy_li_title_long": "가장 긴 제목(글자 수)",
   "qy_li_title_short": "가장 짧은 제목(글자 수)",
   "qy_lk": "나를 링크하는 웹사이트",

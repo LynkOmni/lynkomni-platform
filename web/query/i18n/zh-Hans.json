@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "AI 回答中的名称",
   "qy_ab_row": "{b} 个回答中有 {a} 个",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "来自您服务器的日志文件。仅在此设备上读取，不保留任何访客地址。",
   "qy_li_description_long": "最长描述（字母数）",
   "qy_li_description_short": "最短描述（字母数）",
+  "qy_li_own": "从您自定的数字起提示",
   "qy_li_title_long": "最长标题（字母数）",
   "qy_li_title_short": "最短标题（字母数）",
   "qy_lk": "链接到您的网站",

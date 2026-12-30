@@ -456,5 +456,19 @@
  "qc_name_points_nowhere_s": "A name points to a part that is not there",
  "qc_name_points_nowhere_f": "Point it to a part of this page",
  "qc_direction_missing_s": "The writing direction is not said",
- "qc_direction_missing_f": "Say in the code that this page is written from right to left"
+ "qc_direction_missing_f": "Say in the code that this page is written from right to left",
+ "qc_page_cut_off_s": "The page is so long that search engines read only a part of it",
+ "qc_page_cut_off_f": "Cut code that is not needed",
+ "qc_link_counted_s": "Links to your own pages marked as if they came from an ad",
+ "qc_link_counted_f": "Remove the mark",
+ "qc_leaves_search_s": "The page names a day on which it leaves search",
+ "qc_leaves_search_f": "Remove that if people should find it",
+ "qc_search_page_open_s": "A results page of your own search box can appear in search",
+ "qc_search_page_open_f": "Ask search to leave it out",
+ "qc_share_twice_s": "The details for sharing are written twice",
+ "qc_share_twice_f": "Keep one",
+ "qc_share_picture_broken_s": "The sharing picture does not open",
+ "qc_share_picture_broken_f": "Fix or remove the file",
+ "qc_linked_by_hidden_only_s": "Only pages hidden from search link to this one",
+ "qc_linked_by_hidden_only_f": "Link to it from a page people visit"
 }

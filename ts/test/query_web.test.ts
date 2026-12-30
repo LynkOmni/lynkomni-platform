@@ -83,12 +83,15 @@ test("every check of the register fires on a page or a website that has the faul
   run(qyFacts(read("https://bad.example/heavy", `<title>t</title><p>${words(20)}</p><!--${"x".repeat(160_000)}-->`))); run(qyFacts(read("https://bad.example/data", "<title>t</title><script type='application/ld+json'>{\"name\":\"x\"}</script><video muted></video>")));
   run(qyFacts(read("https://bad.example/app", "<title>Wait</title><link rel=canonical href=/app>", { rendered: `<title>App</title><link rel=canonical href=/other><meta name=robots content=noindex><h1>App</h1><a href=/z>z</a>${words(100)}<script type='application/ld+json'>{}</script>` })));
   for (const s of [404, 403, 429, 0, 500]) run(qyFacts(read(`https://bad.example/s${s}`, "", { status: s })));
+  // too long to be read whole, marked links, a last day, the own search box, sharing said twice, a sharing picture that is gone
+  run(qyFacts(read("https://bad.example/long", `<title>x</title><meta name=robots content="unavailable_after: 2027-01-01"><meta property="og:title" content=a><meta property="og:title" content=b><a href="/a?utm_source=news">a</a><!--${"x".repeat(2_000_001)}-->`))); run(qyFacts(read("https://bad.example/?s=bread", "<title>x</title>")));
+  const gone = qyFacts(read("https://bad.example/share", "<title>x</title>")); gone.facts["og_image_broken"] = 1; run(gone); assert.equal(qyFacts(read("https://bad.example/search?q=a", "<title>x</title><meta name=robots content=noindex>")).facts["own_search_open"], 0);
   // the page data each kind needs
   for (const t of Object.keys(QUERY_REG.page_data)) run(qyFacts(read(`https://bad.example/${t}`, `<title>x</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"${t}"}]}</script>`)));
   // the whole website
   const pg = (path: string, body: string, more: Partial<QyRead> = {}): QyPage => qyFacts(read(`https://w.example${path}`, body, more), qyRobots("User-agent: *\nDisallow: /closed")), text = words(600, "loaf"), chain = Array.from({ length: 8 }, (_, i) => pg(`/deep${i}`, `<title>deep ${i}</title><a href="/deep${i + 1}">next</a>`));
   const two = "<title>Same</title><meta name=description content='Same text'><h1>Same</h1>";
-  const pages = [pg("/", `<title>Front</title><a href="/deep0">a</a><a href="/a">a2</a><a href="/hl">h</a>`), pg("/a", `${two}<p>${text}</p>`), pg("/b", `${two}<p>${text}</p>`), pg("/c", `<title>Near</title><p>${text} extra</p>`), pg("/hid", "<title>h</title><meta name=robots content=noindex>"), pg("/closed", "<title>c</title>"), pg("/moved", "<title>m</title>", { hops: 1 }), pg("/broken", "", { status: 404 }),
+  const pages = [pg("/", `<title>Front</title><a href="/deep0">a</a><a href="/a">a2</a><a href="/hl">h</a>`), pg("/a", `${two}<p>${text}</p>`), pg("/b", `${two}<p>${text}</p>`), pg("/c", `<title>Near</title><p>${text} extra</p>`), pg("/hid", "<title>h</title><meta name=robots content=noindex><a href=/only>o</a>"), pg("/only", "<title>only</title>"), pg("/closed", "<title>c</title>"), pg("/moved", "<title>m</title>", { hops: 1 }), pg("/broken", "", { status: 404 }),
     pg("/nm", "<title>nm</title><link rel=canonical href=/a>"), pg("/c1", "<link rel=canonical href=/broken>"), pg("/c2", "<link rel=canonical href=/moved>"), pg("/c3", "<link rel=canonical href=/hid>"), pg("/c4", "<link rel=canonical href=/nm>"),
     pg("/hl", `<html lang=en><link rel=alternate hreflang=en href=/hl><link rel=alternate hreflang=fr href=/a><link rel=alternate hreflang=de href=/broken><link rel=alternate hreflang=es href=/moved><link rel=alternate hreflang=it href=/hid><link rel=alternate hreflang=pt href=/nm>`), pg("/rtl", `<html lang=ar><body><i role=checkbox>x</i><i aria-labelledby=gone>y</i>`), ...chain];
   const list = ["/", "/hid", "/closed", "/moved", "/broken", "/nm"].map((p) => ({ address: `https://w.example${p}`, changed: null }));
@@ -98,7 +101,7 @@ test("every check of the register fires on a page or a website that has the faul
   site({ ...S, robots_status: 404 }); site({ ...S, robots_status: 503 }); site({ ...S, list_status: 404, list: null }); site({ ...S, list: null }); site({ ...S, list: [{ address: "https://w.example/", changed: "2027-01-01" }] }); site({ ...S, list: Array.from({ length: 50_001 }, (_, i) => ({ address: `https://w.example/${i}`, changed: "2026-01-01" })) });
   const all = [...QUERY_REG.checks.map((c) => c.id), ...Object.entries(QUERY_REG.page_data).flatMap(([t, v]) => Object.keys(v).map((p) => `data_${t}_${p}`)), ...QUERY_REG.answers_robots.map((b) => `reader_${b}`)];
   assert.deepEqual(all.filter((i) => !fired.has(i)), [], "checks that never fired");
-  assert.equal(all.length, 354); assert.equal(qyChecksTotal(), 354); assert.equal(new Set(all).size, 354);
+  assert.equal(all.length, 361); assert.equal(qyChecksTotal(), 361); assert.equal(new Set(all).size, 361);
 });
 
 test("a good page is quiet, a check with no figure is not counted as passed, and the first fix is the one worth most", () => {

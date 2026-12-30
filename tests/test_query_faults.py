@@ -90,6 +90,7 @@ def scenes():
     yield "faults of a page", World(lead(bad), listed="<urlset><url><loc>https://bad.example/shut/x</loc></url><url><loc>https://bad.example/moved</loc></url><url><loc>https://bad.example/gone</loc></url><url><loc>https://bad.example/hidden</loc></url><url><loc>https://bad.example/unsafe-main</loc></url></urlset>"), None
     files = {"https://bad.example/gone.png": (404, 0), "https://bad.example/big.png": (200, 2_000_000), "https://cdn1.example/a.js": (200, 600_000), "https://cdn2.example/a.js": (404, 0), "https://bad.example/s1.css": (200, 200_000), "https://bad.example/s2.css": (404, 0), "https://dead.example/": (404, 0)}
     yield "files", World(lead({"/x": bad[long]})), {"files": files}
+    yield "too long, marked and said twice", World(lead({"/long": page(f"<title>long</title><meta name=robots content='unavailable_after: 2027-01-01'><meta property=og:title content=a><meta property=og:title content=b><meta property=og:image content=/gone.png><a href='/a?utm_source=news'>a</a><!--{'x' * 2_000_001}-->"), "/a": page("<title>a</title>"), "/?s=bread": page("<title>found</title>"), "/hid": page("<title>h</title><meta name=robots content=noindex><a href=/only>o</a>")}) | {"/only": page("<title>only</title>")}), {"files": files}
     yield "page data", World(lead({f"/{t}": page(f'<title>x</title>{data(json.dumps({"@context": "https://schema.org", "@graph": [{"@type": t}]}))}') for t in kinds})), None
     text = WORDS(600, "loaf"); chain = {f"/deep{i}": page(f'<title>deep {i}</title><a href="/deep{i + 1}">next</a>') for i in range(8)}
     whole = {"/a": page(f"{TWO}<p>{text}</p>"), "/b": page(f"{TWO}<p>{text}</p>"), "/c": page(f"<title>Near</title><p>{text} extra</p>"), "/hid": page("<title>h</title><meta name=robots content=noindex>"), "/moved": page("<title>m</title>", hops=[{"from": "x", "status": 301}], address="https://bad.example/a"), "/broken": page("", status=404),
@@ -112,8 +113,8 @@ def scenes():
 
 class EveryCheck(unittest.TestCase):
     def test_every_check_fires_through_the_service(self):
-        """354 checks in all. Ten once never fired here although the reader knew them, because the service did not hand over what they need."""
-        r = Q.REG; every = [c["id"] for c in r["checks"]] + [f"data_{t}_{p}" for t, v in r["page_data"].items() for p in v] + [f"reader_{b}" for b in r["answers_robots"]]; self.assertEqual(len(every), 354)
+        """361 checks in all. Ten once never fired here although the reader knew them, because the service did not hand over what they need."""
+        r = Q.REG; every = [c["id"] for c in r["checks"]] + [f"data_{t}_{p}" for t, v in r["page_data"].items() for p in v] + [f"reader_{b}" for b in r["answers_robots"]]; self.assertEqual(len(every), 361)
         got = {}
         for name, w, seen in scenes(): got[name] = fired(w, seen)
         self.assertEqual([i for i in every if not any(i in g for g in got.values())], []); self.assertEqual(set().union(*got.values()) - set(every), set())

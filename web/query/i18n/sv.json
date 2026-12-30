@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Namn i AI-svar",
   "qy_ab_row": "I {a} av {b} svar",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Från din servers loggfil. Den läses på den här enheten och ingen besökares adress sparas.",
   "qy_li_description_long": "Längsta beskrivning, i bokstäver",
   "qy_li_description_short": "Kortaste beskrivning, i bokstäver",
+  "qy_li_own": "Säg till först från ditt eget tal",
   "qy_li_title_long": "Längsta titel, i bokstäver",
   "qy_li_title_short": "Kortaste titel, i bokstäver",
   "qy_lk": "Webbplatser som länkar till dig",

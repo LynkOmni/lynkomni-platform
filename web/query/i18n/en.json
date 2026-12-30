@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Names in AI answers",
   "qy_ab_row": "In {a} of {b} answers",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "From your server's log file. It is read on this device, and no visitor's address is kept.",
   "qy_li_description_long": "Longest description, in letters",
   "qy_li_description_short": "Shortest description, in letters",
+  "qy_li_own": "Say it from your own number on",
   "qy_li_title_long": "Longest title, in letters",
   "qy_li_title_short": "Shortest title, in letters",
   "qy_lk": "Websites that link to you",

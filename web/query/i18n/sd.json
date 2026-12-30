@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "AI جي جوابن ۾ نالا",
   "qy_ab_row": "{b} مان {a} جوابن ۾",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "توهان جي سرور جي لاگ فائل مان. اها هن ڊوائيس تي پڙهي وڃي ٿي ۽ ڪنهن به مهمان جو پتو نٿو رکيو وڃي.",
   "qy_li_description_long": "سڀ کان ڊگهو تفصيل، اکرن ۾",
   "qy_li_description_short": "سڀ کان ننڍو تفصيل، اکرن ۾",
+  "qy_li_own": "توهان جي پنهنجي انگ کان ٻڌايو وڃي",
   "qy_li_title_long": "سڀ کان ڊگهو عنوان، اکرن ۾",
   "qy_li_title_short": "سڀ کان ننڍو عنوان، اکرن ۾",
   "qy_lk": "ويب سائيٽون جيڪي توهان ڏانهن لنڪ ڪن ٿيون",

@@ -2532,6 +2532,62 @@
    "fact": "site_robots_delay",
    "op": "gt",
    "value": 10
+  },
+  {
+   "id": "page_cut_off",
+   "group": "speed",
+   "level": "high",
+   "fact": "bytes_html",
+   "op": "gt",
+   "value": 2000000
+  },
+  {
+   "id": "link_counted",
+   "group": "links",
+   "level": "low",
+   "fact": "link_marks",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "leaves_search",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "gone_day",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "search_page_open",
+   "group": "open_to_search",
+   "level": "low",
+   "fact": "own_search_open",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "share_twice",
+   "group": "sharing",
+   "level": "low",
+   "fact": "og_twice",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "share_picture_broken",
+   "group": "sharing",
+   "level": "medium",
+   "fact": "og_image_broken",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "linked_by_hidden_only",
+   "group": "links",
+   "level": "medium",
+   "fact": "in_hidden_only",
+   "op": "gt",
+   "value": 0
   }
  ],
  "automations": [
@@ -3578,7 +3634,12 @@
   "rule": "Visits over a time a person picks, beside the same number of days before and the same days 52 weeks earlier, so weekdays match. Where counting had not begun yet, or a day was not counted because the service stood still, nothing is compared."
  },
  "scope": {
-  "limits": ["title_long", "title_short", "description_long", "description_short"],
+  "limits": ["title_long", "title_short", "description_long", "description_short",
+   "main_heading_long",
+   "address_long",
+   "few_words",
+   "link_too_many"
+  ],
   "limit_most": 500,
   "deep_most": 20,
   "copies_most": 5000,

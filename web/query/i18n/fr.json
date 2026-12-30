@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Noms dans les réponses d’IA",
   "qy_ab_row": "Dans {a} réponses sur {b}",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "À partir du journal de votre serveur. Il est lu sur cet appareil et aucune adresse de visiteur n’est gardée.",
   "qy_li_description_long": "Description la plus longue, en lettres",
   "qy_li_description_short": "Description la plus courte, en lettres",
+  "qy_li_own": "Signaler à partir de votre propre nombre",
   "qy_li_title_long": "Titre le plus long, en lettres",
   "qy_li_title_short": "Titre le plus court, en lettres",
   "qy_lk": "Sites qui font un lien vers vous",

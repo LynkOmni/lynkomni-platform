@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "AIの回答に出る名前",
   "qy_ab_row": "{b}件の回答のうち{a}件",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "サーバーのログファイルから。この端末で読み取り、訪問者のアドレスは残しません。",
   "qy_li_description_long": "最も長い説明（文字数）",
   "qy_li_description_short": "最も短い説明（文字数）",
+  "qy_li_own": "ご自分で決めた数から知らせる",
   "qy_li_title_long": "最も長いタイトル（文字数）",
   "qy_li_title_short": "最も短いタイトル（文字数）",
   "qy_lk": "あなたにリンクしているサイト",

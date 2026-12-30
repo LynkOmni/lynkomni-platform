@@ -183,7 +183,7 @@ class QueryCheck:
     def _uses(s, owner, site, address, uses):
         """Which files a page uses, as numbers, so that a big website stays small."""
         s.db.execute("delete from qy_uses where owner=? and site=? and address=?", (owner, site, address)); ids = []
-        for kind in ("out", "pic", "js", "css"):
+        for kind in ("out", "pic", "js", "css", "share"):
             for a in (uses or {}).get(kind, ()):
                 if len(a) > Q.ROBOT["address_max"] or not s.q.host_of(a) or Q.search_engine(a): continue
                 s.db.execute("insert or ignore into qy_file(owner, site, kind, address) values(?,?,?,?)", (owner, site, kind, a)); ids.append(s.db.execute("select id from qy_file where owner=? and site=? and kind=? and address=?", (owner, site, kind, a)).fetchone()[0])
@@ -207,7 +207,7 @@ class QueryCheck:
                 if len(few.setdefault(i, [])) < F["pages"]: few[i].append(urllib.parse.urlsplit(a).path or "/")
             if l and all(at[i][1] is None for i in l): continue
             n = lambda k: sum(1 for i in l if i in bad and at[i][0] == k)
-            out[a] = {"link_out_broken": n("out"), "img_broken": n("pic"), "js_broken": n("js"), "css_broken": n("css"), "img_heavy": sum(1 for i in l if at[i][0] == "pic" and (at[i][2] or 0) > F["heavy"]), "bytes_js": size("js"), "bytes_css": size("css"), "bytes_total": html + size("js") + size("css") + size("pic")}
+            out[a] = {"link_out_broken": n("out"), "img_broken": n("pic"), "og_image_broken": n("share"), "js_broken": n("js"), "css_broken": n("css"), "img_heavy": sum(1 for i in l if at[i][0] == "pic" and (at[i][2] or 0) > F["heavy"]), "bytes_js": size("js"), "bytes_css": size("css"), "bytes_total": html + size("js") + size("css") + size("pic")}
         s.db.executemany("delete from qy_file where id=?", [(i,) for i in at if i not in used]); s.db.executemany("update qy_file set n=?, pages=? where id=?", [(used[i], json.dumps(few[i]), i) for i in used])
         s.db.execute("update qy_uses set total=null where owner=? and site=?", (owner, site)); s.db.executemany("update qy_uses set total=? where owner=? and site=? and address=?", [(x["bytes_total"], owner, site, a) for a, x in out.items()])
         for p in pages:
@@ -427,7 +427,7 @@ class QueryCheck:
         for i, p in one("select distinct id, page from qy_found where owner=? and site=? and state='open' and page like 'http%'", owner, site): r = reach_.setdefault(i, [0, 0]); r[0] += 1; r[1] += came.get(urllib.parse.urlsplit(p).path or "/", 0)
         risk = sorted(([i, n, v] for i, (n, v) in reach_.items() if v), key=lambda x: (-x[2], -x[1], x[0]))[:20]
         files = {"out": {"all": len(far), "rows": [{"site": h, "n": k, "pages": p} for h, (k, p) in far[:F["shown"]]]}, "gone": {"all": len(gone), "rows": [{"address": a, "status": st, "n": k, "pages": p} for a, st, k, p in gone[:F["shown"]]]}, "heavy": {"all": len(big), "rows": [{"address": a, "kb": -(-b // 1000), "n": k, "pages": json.loads(p or "[]")} for a, b, k, p in big[:F["shown"]]]}}
-        every = one("select kind, address, status, bytes, silent, n from qy_file where owner=? and site=? and kind<>'out' and n>0 order by coalesce(bytes,0)*n desc, n desc, address", owner, site)
+        every = one("select kind, address, status, bytes, silent, n from qy_file where owner=? and site=? and kind not in ('out','share') and n>0 order by coalesce(bytes,0)*n desc, n desc, address", owner, site)
         files["files"] = {"all": len(every), "rows": [[k, a, None if st is None else int(not s._bad(k, st, q)), None if b is None else -(-b // 1000), n] for k in ("pic", "js", "css") for k2, a, st, b, q, n in [x for x in every if x[0] == k][:F["listed"]] for k in (k2,)]}
         P = Q.REG["power"]; heavy = one("select u.address, u.total, coalesce(v.n,0) from qy_uses u left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=(select path from qy_web w where w.owner=u.owner and w.site=u.site and w.address=u.address) where u.owner=? and u.site=? and u.total is not null order by u.total*(1+coalesce(v.n,0)) desc, u.address", owner, site, since, owner, site)
         files["power"] = {"all": len(heavy), "rows": [[urllib.parse.urlsplit(a).path or "/", -(-b // 1000), n] for a, b, n in heavy[:P["shown"]]]}

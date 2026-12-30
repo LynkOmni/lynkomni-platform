@@ -334,7 +334,7 @@
       "search": 30,
       "faults": 22,
       "month": 0,
-      "health": 81
+      "health": 82
      }
     ],
     "asides": [
@@ -1568,7 +1568,7 @@
       "count": 1
      }
     ],
-    "asked": 569,
+    "asked": 589,
     "report": {
      "running": false,
      "far": null,
@@ -2907,7 +2907,7 @@
       "search": 30,
       "faults": 22,
       "month": 0,
-      "health": 81
+      "health": 82
      }
     ],
     "asides": [
@@ -3669,7 +3669,7 @@
       "count": 1
      }
     ],
-    "asked": 569,
+    "asked": 589,
     "report": {
      "running": false,
      "far": null,

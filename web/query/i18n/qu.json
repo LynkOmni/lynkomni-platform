@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "AI kutichiykunapi sutikuna",
   "qy_ab_row": "{b} kutichiymanta {a} nisqapi",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Servidorniykipa qillqa willañiqinmanta. Kay aparatollapi ñawinchakun, manam watukuqpa direccionninta waqaychankuchu.",
   "qy_li_description_long": "Aswan suni willakuy, letrakunapi",
   "qy_li_description_short": "Aswan pisi willakuy, letrakunapi",
+  "qy_li_own": "Qampa yupayniykimanta willanapaq",
   "qy_li_title_long": "Aswan suni suti, letrakunapi",
   "qy_li_title_short": "Aswan pisi suti, letrakunapi",
   "qy_lk": "Qamman t'inkiq web p'anqakuna",

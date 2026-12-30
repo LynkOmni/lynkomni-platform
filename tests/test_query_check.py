@@ -163,6 +163,11 @@ class Check(unittest.TestCase):
         fr = lambda n, st=200: self.c._frames("m", SITE, {"robots_status": 0, "list_ok": n is not None, "list_n": n, "list_status": st}, self.t); [fr(100), fr(110), fr(None, 503), fr(80), fr(None, 404)]
         self.assertEqual(see()[3:], [("list_changed", "110", "80"), ("list_changed", "80", "0")], "100 to 110 is little; no answer says nothing")
 
+    def test_a_sharing_picture_that_is_gone(self):
+        """It is looked at like the other files, and never counted into the weight of the page."""
+        self.w.pages["/rye"] = html("Rye bread every morning", "Rye. " + LONG, '<meta property="og:image" content="/gone-share.jpg">'); self.run_all()
+        self.assertIn("share_picture_broken", self.ids("/rye")); self.assertNotIn("picture_broken", self.ids("/rye")); self.assertNotIn("share", [r[0] for r in self.c._web("m", SITE, "2026-01-01")["files"]["rows"]])
+
     def test_chosen_pages_are_read_every_day(self):
         n = [0]
         def go(role="manager", **d): n[0] += 1; r = self.q.keep.apply("m", "Joel", role, "phone", [{"seq": n[0], "at": self.t, "kind": "daily", "data": {"site": SITE, "on": True, **d}}], self.t)[0]; return r["why"] or r["state"]

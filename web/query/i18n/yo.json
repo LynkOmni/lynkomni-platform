@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Àwọn orúkọ nínú ìdáhùn AI",
   "qy_ab_row": "Nínú ìdáhùn {a} lára {b}",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Láti inú fáìlì àkọsílẹ̀ sáfà yín. Orí ẹ̀rọ yìí ni a ti ń kà á, a kì í sì í pa àdírẹ́sì àlejò kankan mọ́.",
   "qy_li_description_long": "Àpèjúwe tó gùn jù, ní lẹ́tà",
   "qy_li_description_short": "Àpèjúwe tó kúrú jù, ní lẹ́tà",
+  "qy_li_own": "Ẹ sọ ọ́ láti iye tí ẹ yàn",
   "qy_li_title_long": "Àkọlé tó gùn jù, ní lẹ́tà",
   "qy_li_title_short": "Àkọlé tó kúrú jù, ní lẹ́tà",
   "qy_lk": "Àwọn ojúlé tó ń ṣe ìjápọ̀ sí yín",

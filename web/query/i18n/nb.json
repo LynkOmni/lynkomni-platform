@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Navn i AI-svar",
   "qy_ab_row": "I {a} av {b} svar",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Fra loggfilen til serveren din. Den leses på denne enheten, og ingen besøkendes adresse beholdes.",
   "qy_li_description_long": "Lengste beskrivelse, i bokstaver",
   "qy_li_description_short": "Korteste beskrivelse, i bokstaver",
+  "qy_li_own": "Si fra først fra ditt eget tall",
   "qy_li_title_long": "Lengste tittel, i bokstaver",
   "qy_li_title_short": "Korteste tittel, i bokstaver",
   "qy_lk": "Nettsteder som lenker til deg",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "f6dabf77fa879401cade653045091b6fca0efe9e90e472ccd5a7e554accdc938",
+ "source_sha256": "858defee1bcab5e826ed4d3ba2a64a642042eb0bffbcc38f461cc7675b370641",
  "texts": {
   "qy_ab": "Amagama ezimpendulweni ze-AI",
   "qy_ab_row": "Ezimpendulweni ezingu-{a} kwezingu-{b}",
@@ -615,6 +615,7 @@
   "qy_lg_sub": "Kusuka efayeleni lelogi leseva yakho. Lifundwa kule divayisi, futhi alikho ikheli lesivakashi eligcinwayo.",
   "qy_li_description_long": "Incazelo ende kunazo zonke, ngezinhlamvu",
   "qy_li_description_short": "Incazelo emfushane kunazo zonke, ngezinhlamvu",
+  "qy_li_own": "Kushiwo kusukela enombolweni yakho",
   "qy_li_title_long": "Isihloko eside kunazo zonke, ngezinhlamvu",
   "qy_li_title_short": "Isihloko esifushane kunazo zonke, ngezinhlamvu",
   "qy_lk": "Amawebhusayithi axhumanisa nawe",
