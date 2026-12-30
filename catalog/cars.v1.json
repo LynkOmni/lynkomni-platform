@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "agreed": "2026-12-25",
+ "blueprint": "64.12.12",
+ "rule": "Vehicles rented in LynkBooking: cars, vans, trucks, motorbikes and bicycles, by the hour, day, week or month. A booking is a class, and a car is promised to one person at a time. The price shown is the price paid, plus only what was really used. Every charge after the return needs its proof. Money moves only through the licensed partner, a cover counts only on the insurer's answer, and a position is given only for a vehicle reported stolen.",
+ "roles": {"set_up": ["owner", "manager"], "desk": ["owner", "manager", "desk"], "see": ["owner", "manager", "desk", "staff"]},
+ "kinds": {
+  "car": {"licence": "B", "helmet": false},
+  "van": {"licence": "B", "helmet": false},
+  "truck": {"licence": "C", "helmet": false},
+  "motorbike": {"licence": "A", "helmet": true},
+  "bicycle": {"licence": null, "helmet": true}
+ },
+ "states": ["held", "confirmed", "out", "back", "cancelled"],
+ "hold_s": 900,
+ "wash_min": 60,
+ "grace_min": 30,
+ "young_under": 25,
+ "photo_max_min": 60,
+ "sides": ["front", "back", "left", "right", "inside"],
+ "fuel_parts": 8,
+ "electric_spare_km": 30,
+ "electric_ready_percent": 80,
+ "flight_keep_h": 12,
+ "border_papers": ["registration", "owner_letter", "cover_abroad"],
+ "luxury_class": 5,
+ "risk": {"stop": ["identity_reported_stolen", "face_not_same", "licence_not_found"], "ask": ["new_phone", "new_card", "new_account", "far_from_home"], "ask_from": 2, "rule": "One new thing is normal. A new phone never stops anybody; two new things on an expensive car ask for one more check, and only a failed check stops the booking."},
+ "accident": ["help", "safe", "report", "replacement", "insurer"],
+ "stolen": ["stopped", "position", "police", "insurer", "customer"],
+ "position_for": ["police", "manager", "owner"],
+ "clean_proof": 2,
+ "say": "Automatic decisions never touch a person: a stopped booking, a claim and a hidden review are always looked at by a person when asked."
+}

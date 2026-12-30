@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "29b844142c28fe11e993038303c45bc79e18bc49665faf4f59ba8248ba74c719",
+ "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
  "texts": {
   "pn_address": "Адрес под кода",
   "pn_camera_on": "Търси се код.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Свържи това устройство с фирма",
   "pn_k_gift": "Отваряне на карта за подарък",
   "pn_k_join_queue": "Нареди се на опашка",
+  "pn_k_keep_paper": "Запазване на бележка или билет",
   "pn_k_open": "Отвори страница на LynkOmni",
   "pn_k_open_ballot": "Отвори бюлетина",
   "pn_k_pay": "Плати",

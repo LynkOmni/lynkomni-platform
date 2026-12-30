@@ -9,3 +9,7 @@
 .dv-morning .ic, .dv-ok .ic, .dv-morning svg, .dv-ok svg { inline-size: 20px; block-size: 20px; flex: none; }
 .dv-practice { justify-self: start; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-primary); font-size: 13px; font-weight: 600; }
 .dv-log li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding-block: 6px; border-block-start: 1px solid var(--border-subtle); font-size: 14px; color: var(--text-primary); }
+.dq { margin-block-start: 28px; } .dq h2 { margin: 0; font: 700 22px var(--font-heading); color: var(--text-primary); }
+.dq-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; margin: 0 0 12px; } .dq-facts div { padding: 12px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); } .dq-facts dt { font-size: 14px; color: var(--text-secondary); } .dq-facts dd { margin: 4px 0 0; font: 700 20px var(--font-heading); color: var(--text-primary); }
+.dq-teams li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding-block: 10px; border-block-start: 1px solid var(--border-subtle); color: var(--text-primary); }
+.dq .dv-list + .dv-sub { margin-block-start: 10px; }

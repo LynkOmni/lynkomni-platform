@@ -3,6 +3,7 @@
 import { alertListHtml, alertRead } from "./alertcard.js";
 import type { AlertCard } from "./alertcard.js";
 import type { LiveCheckIn, MedArrival } from "./medcheckin.js";
+import type { LiveCallBacks, MedBack } from "./medcalls.js";
 import type { LiveMed, MedOrder, MedR } from "./medcare.js";
 import type { AlertDo } from "./alerts.js";
 
@@ -17,6 +18,10 @@ export function medAlertCards(m: LiveMed, h: MedAlertHost): AlertCard[] {
 export function medArrivalCards(c: LiveCheckIn, h: Omit<MedAlertHost, "text">, may: (id: string) => boolean, text: (a: MedArrival) => string, more: (a: MedArrival) => string[]): AlertCard[] {
   return c.calls(h.line).map((a) => ({ id: a.number, word: a.ask === "help" ? "sos" : "urgent", text: text(a), st: a.st!, minutes: a.st!.waited, me: h.me, name: h.name, num: h.num, when: h.when, answer: may(h.me), people: h.people.filter((p) => may(p.id)), more: more(a), open: h.box?.id === a.number ? { what: h.box.what, text: h.typed, missing: h.box.missing } : null }));
 }
+/** Somebody on a medicine call said they feel ill (MED-31): the same card, for everybody who may call people. */
+export function medCallCards(c: LiveCallBacks, h: Omit<MedAlertHost, "text">, text: (b: MedBack) => string, more: (b: MedBack) => string[]): AlertCard[] {
+  return !c.may(h.me) ? [] : c.ill(h.line).map((b) => ({ id: b.id, word: "urgent", text: text(b), st: b.st, minutes: b.st.waited, me: h.me, name: h.name, num: h.num, when: h.when, answer: true, people: h.people.filter((p) => c.may(p.id)), more: more(b), open: h.box?.id === b.id ? { what: h.box.what, text: h.typed, missing: h.box.missing } : null }));
+}
 export const medAlertsHtml = (m: LiveMed, h: MedAlertHost): string => alertListHtml(h.t, medAlertCards(m, h), h.num);
 /** Handles a card's button. null: it was not an alert's. Otherwise the box to show next, and whether something was written down. */
 /** Whatever keeps the alert: a result (LiveMed) or a patient on the ward (LiveWard). */
@@ -27,4 +32,13 @@ export function medAlertAct(m: MedAnswers, me: string, act: string, typed: strin
   if (a.what === "shut") return { box: null, wrote: false };
   const r = a.what === "to" ? m.answer(me, a.id, "pass", { to: a.to }) : a.what === "save" ? m.answer(me, a.id, "done", { text: typed }) : m.answer(me, a.id, a.what as AlertDo);
   return r.ok ? { box: null, wrote: true } : { box: r.why === "note_missing" ? { id: a.id, what: "done", missing: true } : null, wrote: false };
+}
+/** A minute passes: the waiting times are drawn again, never while somebody types or has a list open, and whoever uses the keyboard stays on
+ *  the same button and the same place of the page. */
+export function medMinuteDraw(screen: HTMLElement, draw: () => void): boolean {
+  const f = document.activeElement as HTMLElement | null, inside = !!f && f !== screen && screen.contains(f);
+  if ((inside && /^(INPUT|SELECT|TEXTAREA)$/.test(f!.tagName)) || screen.querySelector('[aria-expanded="true"]')) return false;
+  const act = inside ? f!.dataset["act"] ?? "" : "", same = (): HTMLElement[] => [...screen.querySelectorAll<HTMLElement>("[data-act]")].filter((x) => x.dataset["act"] === act), at = act ? same().indexOf(f!) : -1, top = screen.querySelector(".rbody")?.scrollTop ?? 0;
+  draw(); const b = screen.querySelector(".rbody"); if (b && top) b.scrollTop = top;
+  if (at >= 0) (same()[at] ?? same()[0])?.focus({ preventScroll: true }); return true;
 }

@@ -2,10 +2,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { qyBranchSpots } from "../src/queryrank.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { qsWorld } from "../src/querysample.js";
 
-const root = new URL("../../../", import.meta.url), W = JSON.parse(readFileSync(new URL("web/query/strings.en.json", root), "utf8")) as Record<string, string>, used = new Set<string>();
+const root = new URL("../../../", import.meta.url), pack = (n: string): Record<string, string> => JSON.parse(readFileSync(new URL(`web/${n}/strings.en.json`, root), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")), W = { ...pack("query"), ...pack("querychecks") }, used = new Set<string>();
 const make = (): QueryView => new QueryView({ t: (k, v = {}) => { assert.ok(k in W, `no words for ${k}`); used.add(k); return W[k]!.replace(/\{(\w+)\}/g, (_, x: string) => { assert.ok(x in v, `${k} needs ${x}`); return String(v[x]); }); }, num: String, money: (n) => `$${n}`, day: (d) => d }, qsWorld(Date.UTC(2026, 11, 25) / 1000));
 
 test("every page draws, and typed text stays text", () => {
@@ -18,4 +19,37 @@ test("the forecast counts dollars and cents exactly", () => {
 test("a fix: staff may not, a reason is needed, offline waits, live and undone", () => {
   const v = make(), said = (act: string): string => { v.act(act); return v.note!.text; }, id = /yes:(f\d+)/.exec((v.act("go:approve"), v.draw()))![1]!;
   v.act("who:Keza"); assert.equal(said(`yes:${id}`), W["qy_why_not_allowed"]); v.act("who:Joel"); assert.equal(said(`no:${id}`), W["qy_why_needs_reason"]); assert.equal(said(`yes:${id}`), W["qy_said_yes"]); v.draw(); v.act("line"); assert.equal(said(`live:${id}`), W["qy_why_offline"]); v.act("line"); assert.equal(said(`live:${id}`), W["qy_said_live"]); v.draw(); assert.equal(said(`undo:${id}`), W["qy_said_undone"]); assert.ok(v.draw().includes(W["qy_st_undone"]!));
+});
+
+test("money and page addresses keep their own direction in a right-to-left sentence", () => {
+  const v = make(), h = v.draw(); v.act("go:answers"); assert.ok(v.draw().includes("\u2066/rye\u2069")); v.act("go:links"); assert.match(v.draw(), /\u2066\/old\/rye → /);
+  assert.match(h, /\u2066\$\d+\u2069/); assert.doesNotMatch(h, /[^\u2066]\$\d/);
+});
+
+test("every number is in the reader's own digits, and those digits can be typed", () => {
+  const bn = (x: string): string => x.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]!), T = JSON.parse(readFileSync(new URL("web/query/i18n/bn.json", root), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")).texts as Record<string, string>;
+  const v = new QueryView({ t: (k, x = {}) => (T[k] ?? "").replace(/\{(\w+)\}/g, (_, n: string) => String(x[n])), num: (n) => bn(String(n)), money: (n) => bn(`$${n}`), day: bn }, qsWorld(Date.UTC(2026, 11, 25) / 1000)), left: string[] = [];
+  for (const p of QY_PAGES) { v.act(`go:${p}`); const text = v.draw().replace(/\u2066[^\u2069$]*\u2069/g, " ").replace(/<code[\s\S]*?<\/code>|<textarea[\s\S]*?<\/textarea>|<[^>]*>|&\w+;/g, " "); left.push(...(text.match(/\S*[0-9]\S*/g) ?? []).map((x) => `${p}: ${x}`)); }
+  assert.deepEqual(left, []); v.act("go:words"); v.f["budget"] = "৪৫০"; v.f["sales"] = "৫"; assert.ok(v.draw().includes("qv-dl"));
+});
+test("every page's results can be taken away: the same figures as on the screen, in the reader's language, and never the sample's code words", () => {
+  const v = make();
+  for (const p of QY_PAGES.filter((x) => x !== "tools")) {   // the tools have a result only once somebody used them
+    v.page = p; const d = v.doc("en", "ltr"); assert.ok(d, p); assert.equal(d.about.length, 2); assert.ok(d.sections.every((s) => (s.lines?.length ?? 0) + (s.table?.rows.length ?? 0) > 0), p);
+    for (const s of d.sections) for (const r of s.table?.rows ?? []) assert.equal(r.length, s.table!.head.length, p);
+    assert.doesNotMatch(JSON.stringify(d), /\bq[yc]_|undefined|\\u206[69]/, p);
+  }
+  v.page = "site"; assert.match(v.doc("en", "ltr")!.sections[0]!.heading, new RegExp(String(v.doc("en", "ltr")!.sections[0]!.table!.rows.length)));   // the number in the heading is the number of rows
+  assert.equal(v.out("go:home", "en", "ltr"), false); assert.equal(v.out("out:csv", "en", "ltr"), true);
+});
+test("the branches in LynkMap: the weakest with its reason, a word asked, taken away, and none shown", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, page = (): string => { v.act("go:ranks"); return v.draw(); };
+  assert.match(page(), /Station Road/); const b = w.near!.words[0]!; assert.equal(b.all, 3); assert.ok(b.branches.every((x) => x.spots.length === 49));
+  v.f["nearword"] = " Cakes "; v.act("near"); assert.deepEqual(w.near!.words.map((x) => x.word), ["cakes", "bread"]); assert.equal(w.live.changes.at(-1)!.kind, "near"); v.act("nearout:1"); assert.deepEqual(w.near!.words.map((x) => x.word), ["cakes"]);
+  w.near = { branches: 0, words: [] }; assert.match(page(), /LynkMap shows none/); w.near = null; assert.doesNotMatch(page(), /Your branches in LynkMap/);
+  assert.deepEqual(qyBranchSpots(Array.from({ length: 49 }, (_, i) => (i < 21 ? 0 : 2))).weak_areas, ["north_east", "north_west"]);
+});
+test("reviews of the own shop come into the box, and what is out of stock is named beside the forecast", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w; v.act("go:words"); assert.match(v.draw(), /LynkMarket: 6/); v.act("takereviews"); v.act("themes"); assert.match(v.draw(), /fresh bread/); assert.ok(v.f["reviews"]!.includes("Rye bread still warm"));
+  w.shop = { reviews: 0, out: ["Rye bread, small", "Tea"] }; v.f["ppword"] = "rye bread"; const h = v.draw(); assert.match(h, /Out of stock in your shop now: Rye bread, small</); assert.doesNotMatch(h, /LynkMarket: /); w.shop = null; assert.doesNotMatch(v.draw(), /Out of stock/);
 });

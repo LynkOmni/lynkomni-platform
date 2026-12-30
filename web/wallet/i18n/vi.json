@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Thêm",
   "wl_again": "Mua sắm tiếp",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Sữa",
   "wl_s_words": "Chúc bạn ngon miệng với cà phê!",
   "wl_sample_gift": "Quà mẫu",
+  "wl_say_from": "Nói rằng quà này là của tôi",
   "wl_scan": "Quét một món",
   "wl_self": "Tự quét và thanh toán",
   "wl_self_why": "Quét hàng khi mua sắm, trả bằng điện thoại và khỏi qua quầy.",

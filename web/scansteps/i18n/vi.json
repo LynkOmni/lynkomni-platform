@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Đổi bước",
+  "sc_code": "Mã của khách",
+  "sc_count": "Đã đánh dấu {n}",
+  "sc_how": "Chọn bước một lần, rồi quét lần lượt từng cái.",
+  "sc_same": "{item} đã được đánh dấu {step}.",
+  "sc_stop": "Quá nhiều mã sai. Hãy hỏi quản lý.",
+  "sc_unknown": "Mã này không phải của thứ bạn có thể đánh dấu ở đây.",
+  "sc_wrong": "Mã này không đúng. Hãy thử lại."
+ }
+}

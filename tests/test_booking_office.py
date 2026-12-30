@@ -6,6 +6,7 @@ customers LynkBooking brought and posts as a provider fee; a deposit, a pass and
 adding tax twice, each booking invoiced once; a confirmed booking reaches the customer's LynkCRM timeline; the forecast is an
 estimate; every country pack carries its booking settings, unknown until confirmed."""
 import json, os, subprocess, sys, unittest
+from unittest import mock
 
 from core import booking as K
 from services.billing import BOOKING_COMMISSION as R
@@ -33,6 +34,7 @@ class Rules(unittest.TestCase):
 
 class Office(unittest.TestCase):
     def setUp(self):
+        e = mock.patch.dict(os.environ); e.start(); self.addCleanup(e.stop); os.environ.pop("LYNK_MODE", None)      # real rules, whatever file ran before
         from services.platform import Platform
         self.p = Platform(); self.p.register("m1", "US"); self.b = self.p.booking_office
 

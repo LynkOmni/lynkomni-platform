@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "پنهنجي راءِ ڏيو",
   "k_answer_sub": "سروي",
@@ -13,6 +13,7 @@
   "k_camera": "ڪئميرا ڪم ڪري رهي آهي",
   "k_choose": "جيڪو گهرجي اهو چونڊيو.",
   "k_home": "ٻيهر شروع ڪريو",
+  "k_pay": "فراهم ڪندڙ کي ادائيگي",
   "k_place": "نموني جو هنڌ",
   "k_reader": "آڱرين جي نشان وارو ريڊر ڳنڍيل آهي",
   "k_ticket": "ٽڪيٽ وٺو",

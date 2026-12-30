@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Uliza sasa",
   "pm_card_next": "Kisha simu au kivinjari chako kitauliza. Unaweza kubadilisha wakati wowote kwenye Ruhusa.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Kuchagua mtu badala ya kuandika.",
   "pm_why_files": "Kuambatisha nyaraka na picha unazochagua.",
   "pm_why_location": "Kuonyesha kilicho karibu nawe, kufuatilia usafirishaji na kushiriki safari yako ukiomba.",
-  "pm_why_microphone": "Kurekodi ujumbe wa sauti, kupiga simu na kutafuta kwa sauti.",
+  "pm_why_microphone": "Kupiga simu na kutafuta kwa sauti.",
   "pm_why_motion": "Kufuatilia jinsi unavyogeuza simu.",
   "pm_why_nfc": "Kugusisha kadi au simu ili kulipa au kuingia.",
   "pm_why_not_allowed": "Mmiliki au meneja pekee hubadilisha hili.",

@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ru",
+ "native": "Русский",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Вызвать снова",
+  "ob_cancel": "Отменить заказ",
+  "ob_collected": "Получено",
+  "ob_look": "Ваш номер указан в чеке",
+  "ob_mark_ready": "Готово",
+  "ob_missed": "Спросите у стойки",
+  "ob_new": "Новый заказ",
+  "ob_not_ready": "Ещё не готово",
+  "ob_page": "{n} из {total}",
+  "ob_prep_none": "Нет заказов в ожидании",
+  "ob_preparing": "Готовится",
+  "ob_ready": "Можно забирать",
+  "ob_ready_none": "Пока ничего не готово",
+  "ob_say": "Заказ {n} готов. Заберите его, пожалуйста.",
+  "ob_stale": "Данные на экране устарели. Спросите у стойки.",
+  "ob_undo": "Отменить",
+  "ob_wait": "Около {n} мин"
+ }
+}

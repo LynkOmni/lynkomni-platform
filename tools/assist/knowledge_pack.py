@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 from services import billing  # noqa: E402
 from identity.offline import signature_ok  # noqa: E402
-from core import names  # noqa: E402
+from core import names, rian_zap as Z  # noqa: E402
 
 STATES = ("queued", "sent", "accepted", "confirmed", "failed")
 LANGS = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, "web", "shell", "i18n")) if f.endswith(".json"))
@@ -51,8 +51,13 @@ def articles(lang):
         said = [w[k + x].replace("{fact:languages}", str(len(LANGS))) for x in ["t", "s"] + [f"b{i + 1}" for i in range(a["body"])]]
         if any("{fact:" in x for x in said):
             raise ValueError(f"{a['id']}: a fact the pack does not know")
-        out.append({"id": a["id"], "q": said[0], "short": said[1], "a": " ".join(said[1:])})
+        out.append({"id": a["id"], "q": said[0], "also": also(w, k), "short": said[1], "a": " ".join(said[1:])})
     return out
+
+
+def also(w, k):
+    """Other ways people ask for the same article (hp_a_<id>_w, between slashes); none while a language has no words for them yet."""
+    return [x.strip() for x in w.get(k + "w", "").split(" / ") if x.strip()]
 
 
 def _words_json(*p):
@@ -100,7 +105,7 @@ def build(built_on, lang="en"):
         entries.append({"id": f"state-{state}", "topic": "status_word", "q": w["kp_state_q"].format(state=w[f"st_{state}"]),
                         "a": w[f"kp_state_{state}"], "source": "the five user states"})
     for a in articles(lang):
-        entries.append({"id": f"help-{a['id']}", "topic": "how_to", "q": a["q"], "a": a["a"], "source": "catalog/help.v1.json"})
+        entries.append({"id": f"help-{a['id']}", "topic": "how_to", "q": a["q"], **({"also": a["also"]} if a["also"] else {}), "a": a["a"], "source": "catalog/help.v1.json"})
     body = {"version": 1, "lang": lang, "built_on": built_on, "entries": entries}
     return {**body, "digest": hashlib.sha256(_canon(body)).hexdigest()}
 
@@ -117,19 +122,12 @@ def verify(pack, public_hex):
     return signature_ok(public_hex, {k: v for k, v in pack.items() if k != "sig"}, pack.get("sig", ""))
 
 
-def _tokens(text):
-    """Words, plus three-letter pieces so the search also works in languages written without spaces (Chinese, Japanese, Thai)."""
-    t = "".join(c.lower() if c.isalnum() else " " for c in text)
-    words_ = {w for w in t.split() if len(w) > 1}
-    flat = t.replace(" ", "")
-    return words_ | {flat[i:i + 3] for i in range(max(0, len(flat) - 2))}
-
-
 def lookup(pack, query):
-    """Offline search: the entries whose question shares the most with the query, in any script."""
-    q = _tokens(query)
-    scored = sorted(((len(q & _tokens(e["q"])), e) for e in pack["entries"]), key=lambda x: -x[0])
-    return [e for s, e in scored if s > 0][:3]
+    """The answers for a question, found by LynkRian Zap (core/rian_zap.py): the one that surely fits, a few to choose from, or none
+    rather than a wrong one."""
+    by = {e["id"]: e for e in pack["entries"]}
+    found = Z.match(Z.index([{"id": e["id"], "qs": [e["q"]] + e.get("also", []), "a": e["a"], "source": e["source"]} for e in pack["entries"]]), query)
+    return [by[i] for i in found["ids"]]
 
 
 if __name__ == "__main__":

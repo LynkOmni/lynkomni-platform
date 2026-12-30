@@ -15,7 +15,8 @@ Rules kept here:
 - Above the shop's payout limit a win is referred to the operator's head office; flags are Please check, never an accusation.
 """
 import json, os
-from math import gcd
+from itertools import combinations
+from math import comb, gcd
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "betting.v1.json"), encoding="utf-8") as _f:
@@ -57,6 +58,37 @@ def adult_age(pack_age=None):
 def stake_method_ok(method):
     """Stakes are paid in cash or by mobile money; never on credit, the credit book, a credit card or pay later."""
     return method in STAKE_METHODS
+
+
+def lines(bet_type, picks, sizes=(), each_way=False):
+    """How many lines a slip holds. `picks`: how many outcomes are chosen in each game (one each except in a pool); `sizes`: the
+    combinations of a system, such as (2, 3) for doubles and trebles. Raises when the slip makes no sense or is above the register's most."""
+    n = len(picks)
+    if not n or any(_whole(p, "picks") < 1 for p in picks) or bet_type != "pool" and any(p != 1 for p in picks):
+        raise ValueError("picks")
+    if bet_type in ("single", "each_way"):
+        k = n
+    elif bet_type in ("multiple", "bet_builder"):
+        if n < 2: raise ValueError("picks")
+        k = 1
+    elif bet_type == "system":
+        if not sizes or len(set(sizes)) != len(sizes) or any(not 1 <= _whole(z, "size") <= n for z in sizes): raise ValueError("sizes")
+        k = sum(comb(n, z) for z in sizes)
+    elif bet_type == "pool":
+        k = 1
+        for p in picks: k *= p
+    else:
+        raise ValueError(f"unknown bet type {bet_type}")
+    k *= 2 if each_way or bet_type == "each_way" else 1
+    if k > REG["lines"]["most"]: raise ValueError("too_many_lines")
+    return k
+
+
+def system_win(unit, odds, sizes, max_win=None):
+    """What a system could pay when every pick wins: each combination's own win, rounded down, added up; the operator's figure wins."""
+    _whole(unit, "stake")
+    win = sum(unit * total_odds(c) // SCALE for z in sizes for c in combinations(odds, z))
+    return min(win, max_win) if max_win is not None else win
 
 
 def total_odds(odds):

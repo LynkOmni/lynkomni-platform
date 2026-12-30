@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "แสดงความเห็นของคุณ",
   "k_answer_sub": "แบบสำรวจ",
@@ -13,6 +13,7 @@
   "k_camera": "กล้องใช้งานได้",
   "k_choose": "เลือกสิ่งที่คุณต้องการ",
   "k_home": "เริ่มใหม่",
+  "k_pay": "จ่ายให้ผู้ให้บริการ",
   "k_place": "สถานที่ตัวอย่าง",
   "k_reader": "เชื่อมต่อเครื่องอ่านลายนิ้วมือแล้ว",
   "k_ticket": "รับบัตรคิว",

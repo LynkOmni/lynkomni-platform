@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "agreed": "Owner, 24 December 2026: LynkMedix improvement 'Step limit' (each common task has a most number of steps and seconds, tested before every release) and the measured targets; task MED-27; built 25 December 2026.",
+ "rule": "Every everyday task on a health screen is done by a test on the real page, step by step, after the person signed in. More taps, more keys or more seconds than here and the change does not go out. A limit is only ever made smaller, or changed with a written reason.",
+ "how_seconds": {
+  "note": "Seconds are worked out, not timed on people: the published keystroke-level model (Card, Moran and Newell, 1980) with its own times, plus what the page itself took on a processor slowed four times. Real people are timed at the pilot sites before the first patient.",
+  "point_ms": 1100, "key_ms": 280, "think_ms": 1350, "slow_cpu": 4
+ },
+ "tasks": [
+  {"id": "returning_patient", "says": "Reception puts a person who was here before into the line", "page": "health-clinic", "who": "rosa", "state": "waiting", "taps": 2, "keys": 3, "seconds": 20, "target": true},
+  {"id": "repeat_prescription", "says": "A doctor prescribes a regular medicine again, checked again as new", "page": "health-clinic", "who": "ama", "state": "waiting", "taps": 2, "keys": 0, "seconds": 15, "target": true},
+  {"id": "simple_note", "says": "A doctor writes a note of twelve words and signs it", "page": "health-clinic", "who": "ama", "state": "visit", "taps": 2, "keys": 70, "seconds": 120, "target": true},
+  {"id": "signs_and_colour", "says": "A nurse writes pulse and breaths and chooses the colour", "page": "health-clinic", "who": "nia", "state": "visit", "taps": 3, "keys": 4, "seconds": 20},
+  {"id": "order_test", "says": "A doctor asks for a test", "page": "health-clinic", "who": "ama", "state": "visit", "taps": 1, "keys": 0, "seconds": 10},
+  {"id": "take_cash", "says": "Reception opens the visit and takes the cash", "page": "health-clinic", "who": "rosa", "state": "waiting", "taps": 2, "keys": 0, "seconds": 10},
+  {"id": "release_result", "says": "The laboratory writes a usual result and releases it", "page": "health-laboratory", "who": "leo", "state": "result", "taps": 3, "keys": 3, "seconds": 20},
+  {"id": "pack_and_hand_over", "says": "The pharmacy reads the pack, packs it and hands it over by name", "page": "health-pharmacy", "who": "paul", "state": "pack", "taps": 4, "keys": 0, "seconds": 30},
+  {"id": "give_a_dose", "says": "A nurse reads the wristband and gives the dose that is due", "page": "health-ward", "who": "nia", "state": "dose", "taps": 2, "keys": 0, "seconds": 15},
+  {"id": "home_check", "says": "A health worker asks a family member every danger sign", "page": "health-community", "who": "ada", "state": "person", "taps": 5, "keys": 0, "seconds": 45}
+ ],
+ "record_opens": {"says": "A person opens their own record on a low-cost phone", "page": "health-my", "seconds": 2, "slow_cpu": 4, "most_kb": 1850}
+}

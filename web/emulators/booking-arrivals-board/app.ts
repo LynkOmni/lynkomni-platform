@@ -56,7 +56,7 @@ function face(n: number): string {
   return `<div class="bhead"><h2>${esc(t("bo_today"))}</h2><span class="bclock">${esc(clock(now()))}</span></div>${S.online ? "" : noticeHtml(t, { level: "info", text: t("bh_as_of", { time: clock(AS_OF) }) })}${LIST.length ? `<ul class="brows" data-order="fixed" data-why="time_size">${LIST.slice(0, n).map(row).join("")}</ul>` : `<p class="bnone">${esc(t("bh_nothing"))}</p>`}`;
 }
 function draw(): void {
-  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); turnNow();
+  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.dataset["alone"] = ""; turnNow();
   for (ROOM = 8; ; ROOM--) { SHOWN = face(ROOM); el.innerHTML = SHOWN; if (ROOM === 1 || el.scrollHeight <= el.clientHeight) break; }   // only the rows that fit: the next ones to start
   KW.after(el); wireNotices(el);
 }

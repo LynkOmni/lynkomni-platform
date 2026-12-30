@@ -9,6 +9,9 @@ import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { FleetMap, fmEdge } from "../../../ts/src/fleetmap.js";
 import type { FmMark, FmShow, FmZone } from "../../../ts/src/fleetmap.js";
+import { mpNews } from "../../../ts/src/mapnet.js";
+import type { MpReportKind } from "../../../ts/src/mapnet.js";
+import type { MtNews } from "../../../ts/src/maptools.js";
 import { MotionRoads, mrStreets } from "../../../ts/src/motionroads.js";
 import { MOTION_STREETS } from "../../../ts/src/motionstreets.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -134,7 +137,7 @@ function doing(u: Unit): { is: Doing; says: string } {
 
 // ---- the map: LynkMap's one map part, with the units, the zones and the way they went
 interface Mark { u: Unit; at: LocKept; is: Doing }
-const MAP = new FleetMap({ t: { in: () => t("mmp_in"), out: () => t("mmp_out"), all: () => t("mmp_all") }, dark: () => S.dark, locale: () => C.locale(), font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches }, AREA);
+const MAP = new FleetMap({ t: (k, v) => t(k, v), all: () => t("mmp_all"), dark: () => S.dark, locale: () => C.locale(), home: () => ({ country: C.pack().sample ? "" : C.pack().code, zone: C.pack().tz }) });
 const SLOT = `<div data-map></div>`;
 /** What the map shows now. A trip is a solid line only where positions came in one after another; a gap is dashed. */
 function onMap(): FmShow {
@@ -144,11 +147,15 @@ function onMap(): FmShow {
   const p = path[Math.min(S.at, path.length - 1)], list: Mark[] = u && p ? [{ u, at: p, is: (p.speed_mms ?? 0) > 0 ? "moving" : "still" }] : marksOf(u ? [u] : shown());
   const label = u && p ? `${nameOf(u)}. ${clock(p.t)} · ${pace(p.speed_mms ?? 0)}` : S.view === "zones" ? `${t("mmp_z_depot")}. ${t("mmp_z_area")}` : list.map((m) => `${nameOf(m.u)}: ${doing(m.u).says}`).join(". ") || t("mmp_none");
   const letter = (z: FmZone): LocPlace => (z.shape === "circle" ? [z.lat, z.lon] : z.points[1]!);
-  return { key: `${S.view}/${S.open}/${S.trip}/${GATE.limited}`, label, paths, zones: ZONES.map((z) => z.zone),
-    marks: [...ZONES.map((z): FmMark => ({ id: `z${z.id}`, at: letter(z.zone), text: z.sign, look: "word" })), ...path.filter((x) => x.state !== "ok").map((x): FmMark => ({ id: `r${x.seq}`, at: pt(x), text: "", look: "rough" })),
+  return { key: `${S.view}/${S.open}/${S.trip}/${GATE.limited}`, label, paths, zones: ZONES.map((z) => z.zone), zone_layers: ZONES.map(() => "zones"), offer: { layers: [{ id: "zones", name: t("mmp_zones") }], news: roadNews() },
+    marks: [...ZONES.map((z): FmMark => ({ id: `z${z.id}`, at: letter(z.zone), text: z.sign, look: "word", layer: "zones" })), ...path.filter((x) => x.state !== "ok").map((x): FmMark => ({ id: `r${x.seq}`, at: pt(x), text: "", look: "rough" })),
       ...list.map((m): FmMark => ({ id: m.u.id, at: pt(m.at), text: num(m.u.n), look: m.is === "off_shift" ? "silent" : m.is }))],
     fit: path.length ? path.map(pt) : [...list.map((m) => pt(m.at)), ...ZONES.flatMap((z) => fmEdge(z.zone))] };
 }
+/** Sample road news by LynkMap's own rule (mpNews): one person warns, two people or a checker confirm, and each fades by itself. */
+const SAID: { road: string; at: LocPlace; kind: MpReportKind; by: string; ago: number }[] = [
+  { road: "a", at: [-1_290_000, 36_818_000], kind: "flood", by: "r1", ago: 2400 }, { road: "b", at: [-1_279_000, 36_828_000], kind: "closed", by: "r2", ago: 5400 }, { road: "b", at: [-1_279_000, 36_828_000], kind: "closed", by: "r3", ago: 3600 }];
+const roadNews = (): MtNews[] => mpNews(SAID.map((x) => ({ road: x.road, kind: x.kind, t: now() - x.ago, by: x.by })), now()).map((n) => ({ at: SAID.find((x) => x.road === n.road)!.at, kind: n.kind, t: n.t, sure: n.state === "stands" }));
 const GAP_S = LOCATION.trips.gap_s;
 const isGap = (a: LocKept, b: LocKept): boolean => b.t - a.t > GAP_S;
 

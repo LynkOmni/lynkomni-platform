@@ -17,6 +17,10 @@ class EmailDoor:
     def deliver(self, message, stream):
         raise NotImplementedError
 
+    def to_add(self, domain):
+        """The records a business adds at its own domain so the partner may send for it: [{type, name, value}]."""
+        raise NotImplementedError
+
 
 class SandboxEmailDoor(EmailDoor):
     """SANDBOX: keeps the emails in memory. Nothing leaves this machine."""
@@ -27,6 +31,9 @@ class SandboxEmailDoor(EmailDoor):
 
     def records(self, domain):
         return self.found.get(domain, {})
+
+    def to_add(self, domain):
+        return [{"type": "TXT", "name": domain, "value": "v=spf1 include:sandbox.example ~all"}, {"type": "TXT", "name": f"lynk._domainkey.{domain}", "value": "v=DKIM1; k=rsa; p=SANDBOX"}, {"type": "TXT", "name": f"_dmarc.{domain}", "value": "v=DMARC1; p=quarantine"}]
 
     def deliver(self, message, stream):
         if self.down:
@@ -39,7 +46,8 @@ class EmailDesk:
     """profile(person) gives what the vault and the account hold for one email: to, word, year and any lines; it is read for the
     one email and never kept. other is the sender of the other channels."""
 
-    def __init__(self, door, profile, other=None, on_tell=None, today=None, stopped=None):
+    def __init__(self, door, profile, other=None, on_tell=None, today=None, stopped=None, about=None):
+        self.about = about or (lambda person, kind, lang: {})      # what one message adds of its own, such as a business's look (services/own_help.py letter)
         self.stopped = stopped or (lambda address: False)          # services/message_care.py: addresses whose emails came back
         self.door, self.profile, self.other, self.on_tell = door, profile, other, on_tell
         self.today = today or (lambda: dt.datetime.now(dt.timezone.utc).date())
@@ -67,8 +75,12 @@ class EmailDesk:
             return self._held(kind, "no_address")
         if self.stopped(who["to"]):
             return self._held(kind, "came_back")
+        about = dict(self.about(person, kind, lang) or {})
+        own = (about.get("look") or {}).get("sender")
+        if own and E.proof(own.split("@")[1], self.door.records(own.split("@")[1]), own=True):      # a record is gone: the email still goes, from LynkOmni's address
+            about["look"] = {**about["look"], "sender": None}
         try:
-            message = E.compose(kind, lang, self.today().year, **who)
+            message = E.compose(kind, lang, self.today().year, **{**who, **about})
         except ValueError:
             return self._held(kind, "not_ready")
         if not self.door.deliver(message, stream):

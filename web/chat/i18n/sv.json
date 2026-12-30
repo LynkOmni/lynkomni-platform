@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Besvarat",
   "ch_assist_first": "LynkAssist svarar först. En person finns ett tryck bort.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Arbetsledare",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Verifierad",
+  "ch_line_business_joined": "{name} gick med i chatten",
   "ch_line_joined": "{name} från LynkSupport gick med i chatten",
   "ch_line_left": "{name} lämnade chatten. LynkAssist är tillbaka.",
   "ch_line_passed": "{from} lämnade över dig till {to} i {team}. {to} har hela samtalet, så du behöver inte upprepa något.",

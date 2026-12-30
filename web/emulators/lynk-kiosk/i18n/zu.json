@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Nikeza umbono wakho",
   "k_answer_sub": "Inhlolovo",
@@ -13,6 +13,7 @@
   "k_camera": "Ikhamera iyasebenza",
   "k_choose": "Khetha okudingayo.",
   "k_home": "Qala phansi",
+  "k_pay": "Khokhela umhlinzeki",
   "k_place": "Indawo yesampula",
   "k_reader": "Isifundi seminwe sixhunyiwe",
   "k_ticket": "Thatha ithikithi",

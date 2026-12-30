@@ -23,6 +23,7 @@ class Flow:
         s.c, s.db, s.handlers = c, c.store.db, {}
         s.tick_hooks = []                             # a service that looks again with time (services/office_automations.py)
         s.is_test = lambda subject: False             # set by the platform: a test copy never messages a customer (catalog/shared.v1.json)
+        s.hold = lambda family, subject, now: False    # set by the platform: the service is switched off for work (services/switches.py)
         s.on_tick = []                                # a service's own clock watch: fn(kind, subjects, now) -> runs; each run still goes through _run
         s.db.executescript("""
         create table if not exists flow_runs(key text primary key, automation text, subject text, trigger_event text, at real, level text, did text, why text);
@@ -30,6 +31,7 @@ class Flow:
         create table if not exists flow_last(automation text, subject text, at real, primary key(automation, subject));
         create table if not exists flow_settings(subject text, automation text, version integer, settings text, by text, at real, primary key(subject, automation, version));
         create table if not exists flow_paused(subject text, automation text, why text, at real, primary key(subject, automation));
+        create table if not exists flow_held(key text primary key, automation text, subject text, trigger_event text, payload text, at real);
         create table if not exists flow_told(key text primary key);
         create table if not exists flow_spent(subject text, month text, minor integer, primary key(subject, month));
         create table if not exists flow_caps(subject text primary key, minor integer);
@@ -49,6 +51,7 @@ class Flow:
         s.db.commit()
     def is_on(s, subject, automation_id):
         a = REGISTER[automation_id]
+        if a.get("always_on"): return True                    # it guards somebody's safety: never switched off, paused or limited
         if s.db.execute("select 1 from flow_off where subject=? and automation=?", (subject, automation_id)).fetchone(): return False
         if s.db.execute("select 1 from flow_paused where subject=? and automation=?", (subject, automation_id)).fetchone(): return False
         return a.get("default", "on") == "on" or s.db.execute("select 1 from flow_on where subject=? and automation=?", (subject, automation_id)).fetchone() is not None
@@ -92,12 +95,13 @@ class Flow:
         key = f"{a['id']}|{subject}|{trigger_event}"
         if not s.is_on(subject, a["id"]) or s.db.execute("select 1 from flow_runs where key=?", (key,)).fetchone(): return []
         if a.get("customer_message") and s.is_test(subject): return []
+        if not a.get("always_on") and s.hold(a["family"], subject, _now(now)): return s._held(a, subject, payload, trigger_event, now)
         t = _now(now)
-        if s.runs_on_day(subject, a["id"], t) >= s.daily_limit(subject, a["id"]):
+        if not a.get("always_on") and s.runs_on_day(subject, a["id"], t) >= s.daily_limit(subject, a["id"]):
             s._tell_once(subject, f"limit|{a['id']}|{int(t // DAY)}", "automation_limited", a["id"], {"limit": s.daily_limit(subject, a["id"])})
             return []
         cap = s.cap(subject)
-        if cap is not None and a.get("customer_message") and s.spent(subject, t) >= cap:
+        if cap is not None and not a.get("always_on") and a.get("customer_message") and s.spent(subject, t) >= cap:
             s._tell_once(subject, f"cap|{a['id']}|{_month(t)}", "automation_over_cap", a["id"], {"cap_minor": cap})
             return []
         did = s.handlers[a["id"]](s, subject, payload, t)
@@ -110,6 +114,21 @@ class Flow:
         if a["level"] == "draft": s._draft(subject, a["id"], did, t)
         s._watch_unusual(subject, a["id"], t)
         return [{"automation": a["id"], "level": a["level"], **did}]
+    def _held(s, a, subject, payload, trigger_event, now):
+        """The service is switched off for work: what would have run waits. Of a clock's runs only the newest waits, so nothing old goes out in a row."""
+        if a["trigger"].startswith("schedule:"): s.db.execute("delete from flow_held where automation=? and subject=?", (a["id"], subject))
+        s.db.execute("insert or ignore into flow_held values(?,?,?,?,?,?)", (f"{a['id']}|{subject}|{trigger_event}", a["id"], subject, trigger_event, json.dumps(payload), _now(now))); s.db.commit()
+        return []
+    def release(s, now=None):
+        """After a switch opened: what waited runs in its order; each handler looks at the records as they are now, so what is no longer true is
+        not sent. What belongs to a service that is still off goes on waiting."""
+        ran, rows = [], s.db.execute("select key,automation,subject,trigger_event,payload,at from flow_held order by at, rowid").fetchall()
+        for key, aid, subject, trigger, payload, at in rows:
+            a = REGISTER.get(aid)
+            if a and aid in s.handlers and s.hold(a["family"], subject, _now(now)): continue
+            s.db.execute("delete from flow_held where key=?", (key,)); s.db.commit()
+            if a and aid in s.handlers: ran += s._run(a, subject, json.loads(payload), trigger, now=now)
+        return ran
     def emit(s, subject, type_, payload, automation_id, now=None, depth=0):
         """An event written by an automation: marked, so the same automation never loops on it, then offered to the others."""
         eid = uuid.uuid4().hex
@@ -160,7 +179,7 @@ class Flow:
         if automation_id not in REGISTER: raise ValueError(automation_id)
         if "daily_limit" in changes:
             n = changes["daily_limit"]
-            if not isinstance(n, int) or n < 0 or n > SYSTEM["limits"]["max_per_day"]: raise ValueError("a daily limit is a whole number the owner may only lower")
+            if not isinstance(n, int) or n < 0 or n > s._most(automation_id): raise ValueError("a daily limit is a whole number the owner may only lower")
         if "digest" in changes and changes["digest"] and REGISTER[automation_id]["level"] != "inform": raise ValueError("only inform-level notices go into a digest")
         if "chain" in changes and (not changes["chain"] or REGISTER[automation_id]["level"] != "draft"): raise ValueError("an approval chain belongs to a draft")
         new = {**s.settings(subject, automation_id), **changes}
@@ -176,7 +195,8 @@ class Flow:
         s.db.execute("insert into flow_settings values(?,?,?,?,?,?)", (subject, automation_id, v, json.dumps(old["settings"], sort_keys=True), by, _now(now))); s.db.commit()
         return v
     def owner(s, subject, automation_id): return s.settings(subject, automation_id).get("owner", "owner")
-    def daily_limit(s, subject, automation_id): return s.settings(subject, automation_id).get("daily_limit", SYSTEM["limits"]["max_per_day"])
+    def _most(s, automation_id): return REGISTER[automation_id].get("max_per_day", SYSTEM["limits"]["max_per_day"])
+    def daily_limit(s, subject, automation_id): return s.settings(subject, automation_id).get("daily_limit", s._most(automation_id))
 
     # the monthly spending cap for runs that cost money to send
     def set_cap(s, subject, minor):
@@ -190,7 +210,10 @@ class Flow:
     # unusual change: pause and tell
     def _watch_unusual(s, subject, automation_id, t):
         u = SYSTEM["unusual"]; today = s.runs_on_day(subject, automation_id, t)
-        if today < u["floor"]: return
+        if today < u["floor"] or REGISTER[automation_id].get("always_on"): return
+        if REGISTER[automation_id].get("busy"):               # a busy place has no usual day in its first week; the daily limit still holds
+            first = s.db.execute("select min(at) from flow_runs where subject=? and automation=?", (subject, automation_id)).fetchone()[0]
+            if first is None or t - first < u["history_days"] * DAY: return
         past = sum(s.runs_on_day(subject, automation_id, t - k * DAY) for k in range(1, u["history_days"] + 1))
         usual = past / u["history_days"]
         if today > u["factor"] * max(usual, 1):

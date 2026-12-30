@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { HEALTH_REG } from "../src/health.generated.js";
 import { LiveMed } from "../src/medcare.js";
 import type { MedRole, MedStaff } from "../src/medcare.js";
-import { LiveJourneys, LiveListening, LiveVoicePlan, medAsk } from "../src/medjourney.js";
+import { LiveJourneys, LiveListening, LiveVoicePlan, medAsk, medWatch } from "../src/medjourney.js";
 import type { MedAsked, MedDoor, MedJourneyName, MedPack } from "../src/medjourney.js";
 
 const T0 = 29_000_000, ROLES = (Object.keys(HEALTH_REG.roles) as MedRole[]).filter((r) => r !== "kiosk") /* a machine, not a person: it asks nothing */, TEAM: MedStaff[] = ROLES.map((r) => ({ id: r, role: r }));
@@ -92,6 +92,22 @@ test("MED-26, engine part: 100 visits in five languages from words already heard
   assert.deepEqual([caught, kept], [15, 190]);                       // 100 x 2 true facts less the 10 changed ones
   const p = m.patients()[0]!; ok(l.start("S", "doctor", p, true)); ok(l.hear("S", { id: "1", lang: "en", who: "person" })); ok(l.stop("S", true)); assert.equal(l.runs.get("S")!.lines.length, 0, "stop means gone at once"); assert.equal(why(l.hear("S", { id: "2", lang: "en", who: "person" })), "not_listening");
   ok(l.start("U", "doctor", p, true)); ok(l.hear("U", { id: "1", lang: "en", who: "person" })); t += 1_439; assert.equal(l.tick(), 0); t += 1; assert.equal(l.tick(), 1); assert.equal(l.runs.get("U")!.lines.length, 0, "never signed: gone after a day");
+});
+
+test("MED-26, from sentences: whole sentences only, kept one by one; where the two listeners differ nothing is kept before the clinician chose", () => {
+  const m = new LiveMed("x", TEAM, () => T0), l = new LiveListening(m, () => T0), p = ok(m.register("reception", { ref: "v" })).p; ok(l.start("L", "doctor", p, true));
+  ok(l.hear("L", { id: "1", lang: "en", who: "person", text: "I have no fever.", other: "i have no fever" }));                       // the same words: nobody is asked
+  ok(l.hear("L", { id: "2", lang: "en", who: "person", text: "The pain is in my left knee.", other: "The pain is in my right knee." }));
+  ok(l.hear("L", { id: "3", lang: "en", who: "person", text: "It gets worse at night." })); ok(l.hear("L", { id: "4", lang: "en", who: "clinician", text: "Take 2 a day.", other: "Take ten a day." }));
+  assert.equal(why(l.signKept("L", "doctor")), "not_ready"); ok(l.stop("L")); assert.equal(why(l.signKept("L", "doctor")), "empty", "nothing goes in by itself");
+  ok(l.keep("L", "doctor", "1")); assert.equal(why(l.keep("L", "doctor", "2")), "which_one"); assert.equal(why(l.keep("L", "nurse", "3")), "role");
+  assert.equal(why(l.sign("L", "doctor", [{ say: "person", value: "fever", source: "1" }])), "source", "a part of a sentence is not what was said");
+  assert.equal(why(l.sign("L", "doctor", [{ say: "person", value: "The pain is in my left knee.", source: "2" }])), "source", "nor is one that is still in doubt");
+  ok(l.settle("L", "doctor", "2", "second")); ok(l.keep("L", "doctor", "2")); ok(l.settle("L", "doctor", "4", { text: "Take one a day." })); ok(l.keep("L", "doctor", "4")); ok(l.keep("L", "doctor", "3")); ok(l.keep("L", "doctor", "3", false));
+  ok(l.signKept("L", "doctor", "Seen with her mother.")); assert.deepEqual([l.runs.get("L")!.state, l.runs.get("L")!.lines.length], ["gone", 0]);
+  assert.equal(String(m.of(p, "note")[0]!.d.text), "person: I have no fever. [1]\nperson: The pain is in my right knee. [2]\nclinician: Take one a day. [4]\nSeen with her mother.");
+  ok(l.start("M", "doctor", p, true)); ok(l.hear("M", { id: "1", lang: "en", who: "person", text: "x" })); ok(l.stop("M")); assert.equal(why(l.forget("M", "nurse")), "role"); ok(l.forget("M", "doctor")); assert.equal(l.runs.get("M")!.lines.length, 0);
+  assert.deepEqual(medWatch("Je n'ai pas 3 jours", ["pas"]).filter((x) => x.watch).map((x) => x.word), ["pas", "3"]);
 });
 
 test("MED-31, engine part: a plan by keys only: three medicines understood before the first dose, none doubled, a person called after two wrong tries", () => {

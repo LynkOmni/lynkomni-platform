@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "现在询问",
   "pm_card_next": "接下来手机或浏览器会询问你。你可以随时在权限中更改。",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "用于选择联系人而不必输入。",
   "pm_why_files": "用于附加你选择的文件和图片。",
   "pm_why_location": "用于显示附近的内容、跟踪配送，并在你要求时分享行程。",
-  "pm_why_microphone": "用于录制语音消息、通话和语音搜索。",
+  "pm_why_microphone": "用于通话和语音搜索。",
   "pm_why_motion": "用于了解你如何转动手机。",
   "pm_why_nfc": "用于碰一碰卡片或手机来付款或签到。",
   "pm_why_not_allowed": "只有所有者或经理能更改此项。",

@@ -3189,5 +3189,5157 @@
    "commission": 0,
    "net": 0
   }
+ ],
+ "lines": [
+  {
+   "type": "single",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "single",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "single",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "single",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "single",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "single",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "single",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "single",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "single",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "single",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 3
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 6
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 3
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 6
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 3
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 6
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 3
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 6
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 3
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 6
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "single",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "single",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "single",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "multiple",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 3
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 6
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 4
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 8
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 15
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 30
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 35
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 70
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "sizes"
+  },
+  {
+   "type": "system",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "system",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 2
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 2
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 2
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 2
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 2
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 6
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 6
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 6
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 6
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 6
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 12
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 12
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 12
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 12
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 12
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "each_way",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "bet_builder",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 1
+  },
+  {
+   "type": "pool",
+   "picks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 2
+  },
+  {
+   "type": "pool",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "pool",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "pool",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "pool",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "pool",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "pool",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "pool",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "pool",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "pool",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": 6
+  },
+  {
+   "type": "pool",
+   "picks": [
+    2,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": 12
+  },
+  {
+   "type": "pool",
+   "picks": [],
+   "sizes": [],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "pool",
+   "picks": [],
+   "sizes": [],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "pool",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "pool",
+   "picks": [],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "pool",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "pool",
+   "picks": [],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "pool",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "pool",
+   "picks": [],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "pool",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "picks"
+  },
+  {
+   "type": "pool",
+   "picks": [],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "picks"
+  },
+  {
+   "type": "pool",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": false,
+   "lines": "too_many_lines"
+  },
+  {
+   "type": "pool",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [],
+   "each_way": true,
+   "lines": "too_many_lines"
+  },
+  {
+   "type": "pool",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": false,
+   "lines": "too_many_lines"
+  },
+  {
+   "type": "pool",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2
+   ],
+   "each_way": true,
+   "lines": "too_many_lines"
+  },
+  {
+   "type": "pool",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": false,
+   "lines": "too_many_lines"
+  },
+  {
+   "type": "pool",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "each_way": true,
+   "lines": "too_many_lines"
+  },
+  {
+   "type": "pool",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": false,
+   "lines": "too_many_lines"
+  },
+  {
+   "type": "pool",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    7
+   ],
+   "each_way": true,
+   "lines": "too_many_lines"
+  },
+  {
+   "type": "pool",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": false,
+   "lines": "too_many_lines"
+  },
+  {
+   "type": "pool",
+   "picks": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sizes": [
+    2,
+    2
+   ],
+   "each_way": true,
+   "lines": "too_many_lines"
+  }
+ ],
+ "systems": [
+  {
+   "unit": 100,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    2
+   ],
+   "max": null,
+   "win": 1350
+  },
+  {
+   "unit": 100,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    2
+   ],
+   "max": 1000,
+   "win": 1000
+  },
+  {
+   "unit": 100,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "max": null,
+   "win": 2250
+  },
+  {
+   "unit": 100,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "max": 1000,
+   "win": 1000
+  },
+  {
+   "unit": 100,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    1,
+    2,
+    3
+   ],
+   "max": null,
+   "win": 2900
+  },
+  {
+   "unit": 100,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    1,
+    2,
+    3
+   ],
+   "max": 1000,
+   "win": 1000
+  },
+  {
+   "unit": 100,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    2
+   ],
+   "max": null,
+   "win": 3157
+  },
+  {
+   "unit": 100,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    2
+   ],
+   "max": 1000,
+   "win": 1000
+  },
+  {
+   "unit": 100,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "max": null,
+   "win": 7562
+  },
+  {
+   "unit": 100,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "max": 1000,
+   "win": 1000
+  },
+  {
+   "unit": 100,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    1,
+    2,
+    3
+   ],
+   "max": null,
+   "win": 8515
+  },
+  {
+   "unit": 100,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    1,
+    2,
+    3
+   ],
+   "max": 1000,
+   "win": 1000
+  },
+  {
+   "unit": 333,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    2
+   ],
+   "max": null,
+   "win": 4495
+  },
+  {
+   "unit": 333,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    2
+   ],
+   "max": 1000,
+   "win": 1000
+  },
+  {
+   "unit": 333,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "max": null,
+   "win": 7492
+  },
+  {
+   "unit": 333,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "max": 1000,
+   "win": 1000
+  },
+  {
+   "unit": 333,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    1,
+    2,
+    3
+   ],
+   "max": null,
+   "win": 9656
+  },
+  {
+   "unit": 333,
+   "odds": [
+    2000,
+    1500,
+    3000
+   ],
+   "sizes": [
+    1,
+    2,
+    3
+   ],
+   "max": 1000,
+   "win": 1000
+  },
+  {
+   "unit": 333,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    2
+   ],
+   "max": null,
+   "win": 10522
+  },
+  {
+   "unit": 333,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    2
+   ],
+   "max": 1000,
+   "win": 1000
+  },
+  {
+   "unit": 333,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "max": null,
+   "win": 25194
+  },
+  {
+   "unit": 333,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    2,
+    3
+   ],
+   "max": 1000,
+   "win": 1000
+  },
+  {
+   "unit": 333,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    1,
+    2,
+    3
+   ],
+   "max": null,
+   "win": 28367
+  },
+  {
+   "unit": 333,
+   "odds": [
+    1850,
+    2100,
+    1333,
+    4250
+   ],
+   "sizes": [
+    1,
+    2,
+    3
+   ],
+   "max": 1000,
+   "win": 1000
+  }
  ]
 }

@@ -3,6 +3,7 @@
  *  changes without the internet, except the searches kept on this device. What the law or the person's safety needs is shown with the
  *  reason and never offered for deletion. Words: the account site's own (prefix pd_); acts are `${prefix}...`. */
 import { noticeHtml } from "./errorbox.js";
+import { eyeOnlyHtml, eyeWords } from "./eye.js";
 import { MY_DATA } from "./mydata.generated.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
@@ -82,9 +83,9 @@ export function myDataHtml(P: MyDataPage, L: MdLook): string {
     const time = k.days.length && k.delete !== "never" ? `<label class="md-time" for="md_${k.id}"><span>${e(t("pd_auto"))}</span><select id="md_${k.id}" data-in="${e(p)}time:${k.id}">${k.default_days === null ? `<option value=""${now === null ? " selected" : ""}>${e(t("pd_never"))}</option>` : ""}${k.days.map((d) => `<option value="${d}"${d === now ? " selected" : ""}>${e(t("pd_days", { n: d }))}</option>`).join("")}</select></label>` : "";
     const list = open ? `<ul class="md-lines">${lines.map((l) => `<li><span class="md-what">${e(l.what)}<span class="note">${e(L.day(l.at))}${l.stays ? ` · ${e(t("pd_unread"))}` : ""}</span></span>${l.stays ? "" : btn(`${p}drop:${k.id}:${l.id}`, "pd_delete", "secondary", l.what)}</li>`).join("")}</ul>` : "";
     const all = P.sure === k.id ? `<p>${e(t("pd_sure"))}</p><div class="actions">${btn(`${p}all:${k.id}`, "pd_yes", "primary", name)}${btn(`${p}keep`, "pd_keep", "secondary", name)}</div>` : "";
-    const acts = [lines.length ? `<button type="button" class="secondary" data-act="${e(p)}open:${k.id}" aria-expanded="${open}" aria-label="${e(`${t(open ? "pd_hide" : "pd_see")}: ${name}`)}"><span>${e(t(open ? "pd_hide" : "pd_see"))}</span></button>` : "",
-      mdMayDelete(k.id) && (k.delete === "all" || lines.length) && P.sure !== k.id ? btn(`${p}all:${k.id}`, "pd_all", "secondary", name) : "", k.page ? btn(`${L.go}${k.page}`, "switch_to", "secondary", name) : ""].join("");
-    return `<li class="md-kind" data-item="kind"><h3>${e(name)}</h3><p class="muted">${n === null ? "" : `${e(t("pd_n", { n }))} `}${e(k.why ? t(`pd_why_${k.why}`) : k.place === "device" ? t("pd_device") : "")}</p>${time}${list}${all}${acts ? `<div class="actions">${acts}</div>` : ""}</li>`;
+    const eye = lines.length ? eyeOnlyHtml({ id: `md-${k.id}`, act: `${p}open:${k.id}`, on: open, words: eyeWords(t, name), expands: true }) : "";
+    const acts = [mdMayDelete(k.id) && (k.delete === "all" || lines.length) && P.sure !== k.id ? btn(`${p}all:${k.id}`, "pd_all", "secondary", name) : "", k.page ? btn(`${L.go}${k.page}`, "switch_to", "secondary", name) : ""].join("");
+    return `<li class="md-kind" data-item="kind"><div class="md-head"><h3>${e(name)}</h3>${eye}</div><p class="muted">${n === null ? "" : `${e(t("pd_n", { n }))} `}${e(k.why ? t(`pd_why_${k.why}`) : k.place === "device" ? t("pd_device") : "")}</p>${time}${list}${all}${acts ? `<div class="actions">${acts}</div>` : ""}</li>`;
   }).join("");
   const left = P.left();
   return `<section class="md"><h2>${e(t("pd_title"))}</h2><p class="muted">${e(t("pd_intro"))}</p>${told}<p role="status"><strong>${e(left ? t("pd_left", { n: left }) : t("pd_all_fine"))}</strong></p><ul class="md-list">${steps}</ul>

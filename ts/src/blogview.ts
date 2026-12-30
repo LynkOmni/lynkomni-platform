@@ -6,6 +6,7 @@
  *  digest, reading figures with groups under 5 hidden, the automations and the audit log). Words lb_ live in web/blog. The two
  *  sample posts are written in the words of web/blog, so a reader sees them in their own language exactly as a machine-translated
  *  post appears, labelled, with the English original one tap away. Pages are plain strings (no DOM). */
+import { copyFieldHtml } from "./copyfield.js";
 import { BLOG } from "./blog.generated.js";
 import { LiveBlog, blReadingMinutes, blToc, blFactValue, blSlug, blChecks, blNeedsClaims } from "./bloglive.js";
 import type { BlBlock, BlPost, BlogFacts, BlProblem, BlStaff, BlTopic, BlSubscriber, BlState, BlKind } from "./bloglive.js";
@@ -74,7 +75,7 @@ export function sampleBlog(facts: BlogFacts, en: (k: string) => string): LiveBlo
 export interface BlogPage {
   L: SiteLook; site: SiteData; blog: LiveBlog; en: T; art: string;
   original: boolean; q: string; asked: { slug: string; q: string; answer: string | null } | null; voted: Record<string, boolean>;
-  copied: string; sub: { choice: "every_post" | "weekly"; topics: BlTopic[]; done: boolean; email: string; valid: boolean; consent: boolean; tried: boolean };
+  sub: { choice: "every_post" | "weekly"; topics: BlTopic[]; done: boolean; email: string; valid: boolean; consent: boolean; tried: boolean };
 }
 let EN_KEYS: Map<string, string> | null = null;
 /** A post's text in the reader's language: the sample posts' English text is found in web/blog and shown translated; a reader who
@@ -181,7 +182,7 @@ export function blogPostHtml(P: BlogPage, slug: string): string {
   const a = P.asked && P.asked.slug === p.slug ? P.asked : null;
   const answer = a ? (a.answer ? `<div class="bl-answer" role="status"><p class="bl-label">${esc(t("lb_ask_from"))}</p><p>${esc(tx(P, a.answer))}</p></div>` : `<div class="bl-answer" role="status"><p>${esc(t("lb_ask_none"))}</p>${link("/support", esc(t("lb_help")), "ws-ghost")}</div>`) : "";
   const ask = `<section class="bl-box"><h2>${esc(t("lb_ask"))}</h2><div class="bl-askrow"><label class="field" for="blAsk"><span>${esc(t("lb_question"))}</span><input type="text" id="blAsk" data-in="bl:ask" value="${esc(a?.q ?? "")}" placeholder="${esc(t("lb_ask_hint"))}" autocomplete="off"></label><button type="button" class="ws-primary" data-act="bl:ask">${esc(t("lb_ask_btn"))}</button></div>${answer}</section>`;
-  const share = `<p class="ws-ctas"><button type="button" class="ws-ghost" data-act="bl:copy">${P.L.icon("ui-copy")}<span>${esc(t(P.copied === p.slug ? "lb_copied" : "lb_copy"))}</span></button></p>`;
+  const share = copyFieldHtml(t, { name: t("lb_copy"), value: `${SITE_ORIGIN}/blog/${p.slug}`, shown: `${SITE_ORIGIN}/blog/${p.slug}`.slice(8) });
   const rel = P.blog.related(p.key);
   return `${head}${reveal(`<div class="bl-post">${contents}<div class="bl-main">${body}${fixes}${share}<div class="bl-split">${helpful}${ask}</div></div></div>`)}${rel.length ? reveal(`<h2 class="bl-h2">${esc(t("lb_related"))}</h2>${cards(P, rel)}`) : ""}${reveal(subscribeHtml(P))}`;
 }
@@ -209,7 +210,6 @@ export function blogAct(P: BlogPage, path: string, a: string): boolean {
   if (v === "orig") P.original = !P.original;
   else if (v === "vote" && post && P.voted[post.slug] === undefined) { P.voted[post.slug] = x === "yes"; P.blog.helpful(post.key, "this-device", x === "yes"); }
   else if (v === "ask" && post && P.asked?.q.trim()) P.asked = { ...P.asked, slug: post.slug, answer: P.blog.ask(post.key, P.asked.q) };
-  else if (v === "copy" && post) { P.copied = post.slug; void navigator.clipboard?.writeText(`${SITE_ORIGIN}/blog/${post.slug}`).catch(() => undefined); }
   else if (v === "sub" && (x === "every_post" || x === "weekly")) P.sub.choice = x;
   else if (v === "subtopic" && BL_TOPICS.includes(x as BlTopic)) P.sub.topics = P.sub.topics.includes(x as BlTopic) ? P.sub.topics.filter((y) => y !== x) : [...P.sub.topics, x as BlTopic];
   else if (v === "consent") P.sub.consent = !P.sub.consent;

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "בלי השם שלי",
   "fk_back": "חזרה לרעיון שלי",
@@ -59,6 +59,7 @@
   "fk_open_case": "פתיחת פנייה לתמיכה",
   "fk_private_note": "רק צוות LynkOmni רואה דירוגים. הם לא מוצגים לאף אחד אחר.",
   "fk_public": "הצגה בלוח הרעיונות",
+  "fk_qr": "יש רעיון לשיפור? אפשר לסרוק עם הטלפון.",
   "fk_rate": "דרגו את השירות",
   "fk_rate_q": "כמה טוב {service} בשבילכם?",
   "fk_rated": "תודה על הדירוג.",

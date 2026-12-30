@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Cách khoảng {d}",
+  "mw_help": "{name} cần giúp đỡ",
+  "mw_here": "Bạn đang ở đây",
+  "mw_map": "Bản đồ nơi này",
+  "mw_moving": "Đang trên đường",
+  "mw_needs": "Kêu cứu",
+  "mw_none": "Chưa có phương tiện nào báo vị trí.",
+  "mw_offline": "Bạn đang ngoại tuyến. Đây là những nơi được biết gần nhất.",
+  "mw_parked": "Đỗ từ {time}",
+  "mw_private": "Không khách hàng nào nhìn thấy màn hình này",
+  "mw_rule": "Cho biết phương tiện của bạn đang ở đâu. Chỉ dùng ở nơi khách hàng không nhìn thấy màn hình.",
+  "mw_silent": "Không có tín hiệu từ {time}",
+  "mw_vehicles": "Phương tiện"
+ }
+}

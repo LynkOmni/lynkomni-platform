@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "it",
+ "native": "Italiano",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "Se non risponde, questa visita finisce e tutto ciò che ha scritto viene cancellato.",
+  "ve_end": "Termina la mia visita",
+  "ve_left": "Secondi rimasti",
+  "ve_more": "Mi dia più tempo",
+  "ve_press": "Prema OK per iniziare",
+  "ve_still": "È ancora lì?",
+  "ve_touch": "Tocchi lo schermo per iniziare",
+  "ve_welcome": "Benvenuto",
+  "ve_yes": "Sì, continua"
+ }
+}

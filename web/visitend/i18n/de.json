@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "Ohne Antwort endet dieser Besuch, und alles, was Sie eingegeben haben, wird gelöscht.",
+  "ve_end": "Meinen Besuch beenden",
+  "ve_left": "Verbleibende Sekunden",
+  "ve_more": "Mehr Zeit geben",
+  "ve_press": "Zum Starten OK drücken",
+  "ve_still": "Sind Sie noch da?",
+  "ve_touch": "Zum Starten den Bildschirm berühren",
+  "ve_welcome": "Willkommen",
+  "ve_yes": "Ja, weiter"
+ }
+}

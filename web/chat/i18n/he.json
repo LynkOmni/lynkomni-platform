@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "נענה",
   "ch_assist_first": "LynkAssist עונה קודם. אדם נמצא במרחק נגיעה אחת.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · מפקח",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "מאומת",
+  "ch_line_business_joined": "{name} הצטרפו לצ'אט",
   "ch_line_joined": "{name} מ-LynkSupport הצטרף לשיחה",
   "ch_line_left": "{name} עזב את השיחה. LynkAssist חזר.",
   "ch_line_passed": "{from} העביר אתכם אל {to} בצוות {team}. אצל {to} נמצאת כל השיחה, כך שלא תצטרכו לחזור על שום דבר.",

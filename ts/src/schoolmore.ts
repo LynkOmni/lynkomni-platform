@@ -10,6 +10,9 @@ import type { SfHelpKind } from "./schoolfees.js";
 import { LiveTimetable } from "./schooltime.js";
 import type { StLesson } from "./schooltime.js";
 import type { ScRes } from "./schoollive.js";
+import { LiveSchoolLinks } from "./schoollinks.js";
+import { lkInvoicerFor } from "./propertylinks.js";
+import { LiveInvoices } from "./invlive.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
@@ -24,9 +27,16 @@ const smTime = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, 
 const smClock = (s: string): number => { const m = /^(\d{1,2}):(\d{2})$/.exec(s.trim()); return m && Number(m[1]) < 24 && Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
 
 export class SchoolMore {
-  A: LiveAdmissions; F: LiveFees; T: LiveTimetable;
+  A: LiveAdmissions; F: LiveFees; T: LiveTimetable; L: LiveSchoolLinks;
+  /** The sample's own LynkInv; a real school's is the one it uses. */
+  I: LiveInvoices | null = null;
   private g = new Map<string, DataGrid>(); private bad = new Map<string, (string | null)[]>(); private left: { cls: string; subject: string; missing: number }[] = []; private twice: string[] = [];
-  constructor(private v: SchoolView) { this.A = new LiveAdmissions(v.E); this.F = new LiveFees(v.E, v.c.currency()); this.T = new LiveTimetable(v.E, 5, 6); }
+  constructor(private v: SchoolView) { this.A = new LiveAdmissions(v.E); this.F = new LiveFees(v.E, v.c.currency()); this.T = new LiveTimetable(v.E, 5, 6); this.L = this.joined(); }
+  private joined(): LiveSchoolLinks {
+    const v = this.v; this.I = v.sampleOn ? new LiveInvoices(v.E.staff.map((s) => ({ id: s.id, name: s.name, role: s.role === "bursar" ? "accountant" : "owner" })) as never, () => v.c.today) : null; if (this.I) this.I.base = v.c.currency();
+    const inv = this.I ? lkInvoicerFor(this.I) : v.c.invoicer?.() ?? null; return new LiveSchoolLinks(v.E, this.F, inv ? { inv } : {});
+  }
+  private invBox(): string { const v = this.v, on = !!this.I || !!v.c.invoicer; return v.section(this.t("c3_src_lynkinv"), `${this.note(this.t(on ? "prp_sent_inv" : "cs_why_no_billing", { n: Object.keys(this.L.sent).length }))}${on ? `<div class="acl-acts">${v.btn("fee:inv", "prp_send_inv")}</div>` : ""}`); }
   private t = (k: string, x?: Record<string, string | number>): string => this.v.t(k, x);
   draw(page: string): string { return page === "sch_admit" ? this.admitPage() : page === "sch_fees" ? this.feesPage() : page === "sch_times" ? this.timesPage() : this.examsPage(); }
   /** The words for what these engines refuse; null leaves it to the first pages' words. */
@@ -76,7 +86,7 @@ export class SchoolMore {
     }
     return `${v.top("sch_admit")}${this.A.rounds.length > 1 ? `<div class="acl-form">${v.select("smRound", "round", "sch_round", this.A.rounds.map((x) => [x.id, x.name]))}</div>` : ""}${r ? list : ""}
       ${r ? v.section(this.t("sch_add_children"), `${this.gridHtml("kids")}<div class="acl-acts">${v.btn("m:save:kids", "acl_save", "primary")}</div>`) : ""}
-      ${v.section(this.t("sch_open_round"), `<div class="acl-form">${v.field("smRN", "rname", "crl_f_name", "2027")}${v.select("smRC", "rcls", "sch_class", v.classes())}${v.field("smRP", "rplaces", "sch_places", "30", "numeric")}${v.field("smRF", "rfrom", "so_f_promo_from", "2026-11-20", "numeric")}${v.field("smRT", "rto", "so_f_promo_to", "2026-12-18", "numeric")}${v.select("smO1", "ro1", "sch_first_reason", kinds)}${v.select("smO2", "ro2", "sch_then_reason", [["", "–"], ...kinds])}${v.select("smO3", "ro3", "sch_last_reason", [["", "–"], ...kinds])}</div><div class="acl-acts">${v.btn("adm:open", "sch_open_round")}</div>`)}`;
+      ${v.section(this.t("sch_open_round"), `<div class="acl-form">${v.field("smRN", "rname", "crl_f_name", "2027")}${v.select("smRC", "rcls", "sch_class", v.classes())}${v.field("smRP", "rplaces", "sch_places", "30", "numeric")}${v.field("smRF", "rfrom", "so_f_promo_from", "2026-11-20", "numeric")}${v.field("smRT", "rto", "so_f_promo_to", "2026-12-18", "numeric")}${v.select("smO1", "ro1", "sch_first_reason", kinds)}${v.select("smO2", "ro2", "sch_then_reason", [["", "–"], ...kinds])}${v.select("smO3", "ro3", "sch_last_reason", [["", "–"], ...kinds])}</div><div class="acl-acts">${v.btn("adm:open", "sch_open_round")}</div>`)}${v.pub.html()}`;
   }
   private admit(k: string, id: string): void {
     const v = this.v, f = v.f, why = (f["awhy"] ?? "").trim(), c = this.A.child(id), days = shInt(f["adays"] ?? "") || 14;
@@ -109,11 +119,12 @@ export class SchoolMore {
       ${F.bills.length ? `<div class="cc-pills"><span class="chip">${shEsc(`${this.t("of_case_late")}: ${m(fc.late)}`)}</span>${fc.days.slice(0, 3).map((d) => `<span class="chip">${shEsc(`${d.due}: ${m(d.amount)}`)}</span>`).join("")}</div>` : ""}
       ${rows.length ? v.table(["sch_family", "of_page_sch_learners", "c3_owed", "of_case_late", "acl_f_credit", "of_col_action"], rows, [2, 3, 4]) : this.none()}${one}
       ${v.section(this.t("sch_plan"), `${plan ? `<ul class="rows">${plan.items.map((i) => `<li><span dir="auto">${shEsc(i.name)}</span><span>${shEsc(m(i.amount))}</span></li>`).join("")}<li><span>${shEsc(this.t("iv_col_due"))}</span><span>${shEsc(plan.due)}</span></li></ul><div class="acl-acts">${v.btn("fee:bill", "sch_bill_class", "primary")}</div>` : ""}${this.gridHtml("items")}<div class="acl-form">${v.field("smFD", "fdue", "iv_col_due", shAdd(day, 10), "numeric")}</div><div class="acl-acts">${v.btn("m:save:items", "acl_save")}</div>`)}
-      ${v.section(this.t("sch_help"), help)}`;
+      ${v.section(this.t("sch_help"), help)}${this.invBox()}`;
   }
   private fee(k: string, id: string): void {
     const v = this.v, f = v.f, F = this.F, term = v.termNow()?.id ?? "";
-    if (k === "bill") { const r = F.billClass(v.who, v.cls(), term); if (!v.said(r)) return; const n = r.nobody.map((x) => v.name(x)).join(", "), w = r.waiting.map((x) => v.name(x)).join(", "); v.note = { ok: true, text: [this.t("sch_billed", { n: r.made.length }), n && this.t("sch_nobody", { list: n }), w && this.t("sch_help_first", { list: w })].filter(Boolean).join(" ") }; }
+    if (k === "inv") { const r = this.L.toInv(v.who); v.said(r, "prp_sent_inv", { n: r.bills + r.pays }); if (r.ok && r.left.length) v.note = { ok: false, text: this.t("iv_why_rate") }; }
+    else if (k === "bill") { const r = F.billClass(v.who, v.cls(), term); if (!v.said(r)) return; const n = r.nobody.map((x) => v.name(x)).join(", "), w = r.waiting.map((x) => v.name(x)).join(", "); v.note = { ok: true, text: [this.t("sch_billed", { n: r.made.length }), n && this.t("sch_nobody", { list: n }), w && this.t("sch_help_first", { list: w })].filter(Boolean).join(" ") }; }
     else if (k === "help") v.said(F.approveHelp(id, v.who));
     else if (k === "ask") { const x = (f["hamount"] ?? "").trim(), pc = /^(\d{1,3})\s*[%٪]$/.exec(x), n = pc ? null : v.c.minor(x); if (v.said(F.addHelp(v.who, { learner: f["hlearner"] ?? "", term, kind: f["hkind"] as SfHelpKind, from: f["hfrom"] ?? "", ...(pc ? { bp: Number(pc[1]) * 100 } : { amount: n ?? 0 }) }), "sch_help_sent")) { f["hfrom"] = ""; f["hamount"] = ""; } }
     else if (k === "pay") { const way = f["pway"] === "link" ? "link" as const : "cash" as const; if (v.said(F.pay(v.who, id, v.c.minor(f["pamount"] ?? "") ?? 0, way), way === "link" ? "iv_waiting_provider" : "acl_ok_kept")) f["pamount"] = ""; }
@@ -137,7 +148,7 @@ export class SchoolMore {
       return [String(c.lesson.period + 1), `<strong>${shEsc(E.cls(c.lesson.cls)?.name)}</strong> · <span dir="auto">${shEsc(c.lesson.subject)}</span>`, shEsc(v.name(c.away)), c.by ? shEsc(v.name(c.cover ?? "")) : free.length ? `<select aria-label="${shEsc(this.t("sch_cover_by"))}" data-in="of:sch:f:cv_${c.id}">${free.map((x) => `<option value="${x}"${x === v.f[`cv_${c.id}`] ? " selected" : ""}>${shEsc(v.name(x))}</option>`).join("")}</select>` : shEsc(this.t("sch_nobody_free")), c.by ? shEsc(this.t("sch_approved_by", { name: v.name(c.by) })) : free.length ? this.link(`tt:cover:${c.id}`, "ag_confirm") : ""]; });
     return `${v.top("sch_times")}<div class="acl-form">${v.select("smTC", "cls", "sch_class", v.classes())}</div>
       ${show ? `${this.note(`${this.t(draft ? "sch_tt_draft" : "sch_tt_now")} · ${this.t("gl_col_version")} ${show.version}${show.approved_by ? ` · ${this.t("sch_approved_by", { name: v.name(show.approved_by) })}` : ""}`)}${show.lessons.some((l) => l.cls === cls) ? this.week(show.lessons, cls) : this.none()}${draft ? `<div class="acl-acts">${v.btn(`tt:approve:${draft.id}`, "of_do_approve", "primary")}</div>` : ""}` : this.none()}
-      ${now ? v.section(this.t("sch_cover"), `<div class="acl-form">${v.select("smCT", "cteach", "sch_who_away", E.staff.filter((s) => s.role === "teacher").map((s) => [s.id, s.name]))}${v.field("smCD", "cday", "of_col_date", v.c.today, "numeric")}</div><div class="acl-acts">${v.btn("tt:away", "sch_find_cover")}</div>${covers.length ? v.table(["sch_lesson", "sch_class", "sch_who_away", "sch_cover_by", "of_col_action"], covers) : ""}`) : ""}
+      ${now ? v.section(this.t("sch_cover"), `<div class="acl-form">${v.select("smCT", "cteach", "sch_who_away", E.staff.filter((s) => s.role === "teacher").map((s) => [s.id, s.name]))}${v.field("smCD", "cday", "of_col_date", v.c.today, "numeric")}</div><div class="acl-acts">${v.btn("tt:away", "sch_find_cover")}</div>${covers.length ? v.table(["sch_lesson", "sch_class", "sch_who_away", "sch_cover_by", "of_col_action"], covers) : ""}`) : ""}${v.rota.html()}
       ${v.section(this.t("sch_make_tt"), `${this.left.length ? noticeHtml(this.t, { level: "warning", text: this.t("sch_not_fit", { list: this.left.map((x) => `${E.cls(x.cls)?.name} ${x.subject} (${x.missing})`).join(", ") }), how: this.t("sch_not_fit_how") }) : ""}${this.gridHtml("needs")}<div class="acl-acts">${v.btn("tt:make", "sch_propose", "primary")}</div>`)}
       ${v.section(this.t("sch_rooms"), `${T.rooms.length ? `<ul class="rows">${T.rooms.map((r) => `<li><span dir="auto">${shEsc(r.id)}</span><span>${shEsc(this.t("sch_seats_n", { n: r.seats }))}</span></li>`).join("")}</ul>` : ""}<div class="acl-form">${v.field("smRI", "rid", "crl_f_name", "R1")}${v.field("smRS", "rseats", "cs_f_seats", "30", "numeric")}</div><div class="acl-acts">${v.btn("tt:room", "acl_save")}</div>`)}`;
   }

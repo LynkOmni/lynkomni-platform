@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ta",
+ "native": "தமிழ்",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "CSV கோப்பு",
+  "of_out_docx": "Word ஆவணம்",
+  "of_out_label": "இவ்வாறு பெறுக",
+  "of_out_pdf": "PDF கோப்பு",
+  "of_out_print": "அச்சிடு",
+  "of_out_xlsx": "Excel பணிப்புத்தகம்",
+  "of_send_email_note": "மின்னஞ்சலில் சிறிது நேரத்தில் முடிவடையும் கோப்புக்கான பாதுகாப்பான இணைப்பு இருக்கும்; கோப்பு LynkFiles இல் வைக்கப்படும்.",
+  "of_send_file": "கோப்பு",
+  "of_send_how": "எப்படி அனுப்புவது",
+  "of_send_line_chat": "{file} {to} உடன் அரட்டையில்",
+  "of_send_line_email": "{file} → {to}",
+  "of_send_now": "இப்போது அனுப்பு",
+  "of_send_open": "அனுப்பு",
+  "of_send_queued": "அனுப்பத் தயார். நீங்கள் இணையத்தில் வந்ததும் போகும்.",
+  "of_send_sent": "அனுப்பப்பட்டது. LynkOmni சேவையகங்கள் பெற்றதும் ஏற்கப்பட்டது எனக் காட்டும்.",
+  "of_send_to": "யாருக்கு அனுப்புவது",
+  "of_send_way_chat": "ஒரு வாடிக்கையாளருடன் அரட்டையில்",
+  "of_send_way_email": "மின்னஞ்சலில்",
+  "of_send_why_chat": "வாடிக்கையாளரைத் தேர்ந்தெடுங்கள்.",
+  "of_send_why_email": "முழு மின்னஞ்சல் முகவரியை உள்ளிடுக, எ.கா name@example.com.",
+  "of_send_why_file": "கோப்பு வகையைத் தேர்ந்தெடுங்கள்.",
+  "title": "முக்கியச் சொல் மற்றும் தேடல் தரவரிசை ஆய்வு"
+ }
+}

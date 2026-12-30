@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "be",
+ "native": "Беларуская",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Выклікаць зноў",
+  "ob_cancel": "Скасаваць заказ",
+  "ob_collected": "Забрана",
+  "ob_look": "Ваш нумар пазначаны ў чэку",
+  "ob_mark_ready": "Гатова",
+  "ob_missed": "Спытайце каля стойкі",
+  "ob_new": "Новы заказ",
+  "ob_not_ready": "Яшчэ не гатова",
+  "ob_page": "{n} з {total}",
+  "ob_prep_none": "Няма заказаў у чаканні",
+  "ob_preparing": "Рыхтуецца",
+  "ob_ready": "Можна забіраць",
+  "ob_ready_none": "Пакуль нічога не гатова",
+  "ob_say": "Заказ {n} гатовы. Забярыце яго, калі ласка.",
+  "ob_stale": "Звесткі на экране састарэлі. Спытайце каля стойкі.",
+  "ob_undo": "Адмяніць",
+  "ob_wait": "Каля {n} хв"
+ }
+}

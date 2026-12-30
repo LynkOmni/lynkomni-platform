@@ -1,0 +1,32 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yi",
+ "native": "ייִדיש",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "CSV־טעקע",
+  "of_out_docx": "Word־דאָקומענט",
+  "of_out_label": "באַקומען ווי",
+  "of_out_pdf": "PDF־טעקע",
+  "of_out_print": "דרוקן",
+  "of_out_xlsx": "Excel־בוך",
+  "of_send_email_note": "דער בריוו טראָגט אַ זיכערן לינק צו דער טעקע וואָס לויפֿט אויס נאָך אַ צײַט; די טעקע ווערט געהאַלטן אין LynkFiles.",
+  "of_send_file": "טעקע",
+  "of_send_how": "ווי צו שיקן",
+  "of_send_line_chat": "{file} אין שמועס מיט {to}",
+  "of_send_line_email": "{file} צו {to}",
+  "of_send_now": "שיקן איצט",
+  "of_send_open": "שיקן",
+  "of_send_queued": "גרייט צו שיקן. עס גייט אַוועק ווי נאָר איר זענט אָנליין.",
+  "of_send_sent": "געשיקט. עס וועט ווײַזן אָנגענומען ווען LynkOmni'ס סערווערס נעמען עס.",
+  "of_send_to": "שיקן צו",
+  "of_send_way_chat": "אין אַ שמועס מיט אַ קונה",
+  "of_send_way_email": "דורך בליצפּאָסט",
+  "of_send_why_chat": "קלײַבט דעם קונה.",
+  "of_send_why_email": "שרײַבט די גאַנצע בליצפּאָסט־אַדרעס, ווי name@example.com.",
+  "of_send_why_file": "קלײַבט אַ סאָרט טעקע.",
+  "title": "פֿאָרשונג פֿון שליסלווערטער און זוכראַנגען"
+ }
+}

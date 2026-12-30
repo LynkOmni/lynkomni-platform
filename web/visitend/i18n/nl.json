@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "Zonder antwoord eindigt dit bezoek en wordt alles gewist wat u hebt getypt.",
+  "ve_end": "Mijn bezoek beëindigen",
+  "ve_left": "Seconden over",
+  "ve_more": "Geef me meer tijd",
+  "ve_press": "Druk op OK om te beginnen",
+  "ve_still": "Bent u er nog?",
+  "ve_touch": "Raak het scherm aan om te beginnen",
+  "ve_welcome": "Welkom",
+  "ve_yes": "Ja, doorgaan"
+ }
+}

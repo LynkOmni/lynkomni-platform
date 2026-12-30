@@ -12,7 +12,10 @@ import { newId, randomBelow, randomBytes } from "./emulator.js";
 import { ATTEND_SETS, IDCN_LENGTH, IDCN_TRIES, PIN_GROUP_SIZE, PIN_LENGTH, PIN_PAUSE_SECONDS, PIN_TRIES_BEFORE_PAUSE, checkerFlags, door, idcn, isEasyPin, meansOf, newPin, LONGEST_SHIFT_MINUTES, noCheckOutDue, pinGroupWarning, setsAllowed } from "./attendance.js";
 import type { AttendSet, DoorOut, Means } from "./attendance.js";
 import { idcnEntry } from "./peopleparts.js";
+import { screenName, screenNames } from "./screenname.js";
+import type { NameHow } from "./screenname.js";
 import { noticeHtml, type Notice } from "./errorbox.js";
+import { EYE_DOTS, eyeOnlyHtml, eyeWords } from "./eye.js";
 
 export type AtEmit = (type: string, payload: Record<string, unknown>, origin?: "device" | "server") => void;
 type St = "queued" | "sent" | "accepted" | "confirmed" | "failed";
@@ -27,7 +30,7 @@ export const REQUEST_REMINDER_DAYS = [7, 14, 25] as const, REQUEST_DELETE_AFTER_
 const AT_DID = ["registered", "confirmed", "pin_created", "pin_re_created", "pin_sent", "pin_shown", "hand_check_in", "corrected_missed_check_out", "details_deleted", "door_device_locked"];
 const AT_HAND_REASONS = ["all_means_failed", "device_broken", "other"] as const;
 
-export interface Person { id: string; name: string; set: AttendSet; idDoc: "official" | "work"; idNumber: string; idcn: string; pin: string; pinState: "none" | "live" | "blocked";
+export interface Person { id: string; name: string; /** the display name the person chose */ display?: string; set: AttendSet; idDoc: "official" | "work"; idNumber: string; idcn: string; pin: string; pinState: "none" | "live" | "blocked";
   agreed: string | null; enrolled: Means[]; confirmed: boolean; sent: string | null; lang: string; wasThisYou: boolean; onLeave: boolean; role: "staff" | "attendee";
   state: "not_yet" | "in" | "out"; means: string; at: number; flags: string[]; backup: string | null; rec: string | null }
 export interface Rec { id: string; person: string; inAt: number; outAt: number | null; means: string; backup: string | null; checker: string | null; flags: string[]; old: { outAt: number | null; reason: string }[] }
@@ -60,6 +63,8 @@ export class AttendDesk {
   shiftEnd: number | null = 17 * 60;
   allow = { face: true, finger: true };                    // what the country pack allows (unknown until the lawyer check: selectable with agreement)
   readers = { face: true, finger: true };                  // what this device has; a missing or broken reader moves to the next means
+  /** What shared screens show of a name; an owner or a manager may choose initials (ts/src/screenname.ts). */
+  names: NameHow = "display";
   clockWrong = false;
   shown = new Set<string>();
   open: string | null = null;
@@ -242,9 +247,10 @@ export class AttendDesk {
   clockChecked(): number { let n = 0; if (this.clockWrong) for (const r of this.recs) if (r.outAt === null && !r.flags.includes("device_clock_wrong")) { this.flag(r, "device_clock_wrong"); n++; } return n; }
 
   // ---- visitors and the fire list
-  visitorIn(): boolean {
+  /** hold: the visitor waits for a manager although they carry an ID document (ts/src/visitorlive.ts). */
+  visitorIn(hold = false): boolean {
     const v = this.vdraft; if (!v.name.trim() || !this.person(v.host)) { this.note = "ppl_at_visitor_needed"; return false; }
-    const waiting = v.doc === "none", vis: Visitor = { id: newId(), name: v.name.trim(), host: v.host, doc: v.doc, state: waiting ? "waiting_for_manager" : "inside", allowedBy: null, guardian: v.guardian };
+    const waiting = v.doc === "none" || hold, vis: Visitor = { id: newId(), name: v.name.trim(), host: v.host, doc: v.doc, state: waiting ? "waiting_for_manager" : "inside", allowedBy: null, guardian: v.guardian };
     this.visitors.unshift(vis); this.note = "";
     this.emit("VisitorSignedIn", { visitor_id: vis.id, place_id: this.placeId, host_id: v.host, id_document: v.doc, ...(v.guardian ? { with_guardian: true } : {}) });
     this.vdraft = { name: "", host: "", doc: "official", guardian: false }; return true;
@@ -339,6 +345,7 @@ export class AttendDesk {
       case "event": this.addEvent(w || "ppl_at_sample_course"); break;
       case "lockdev": this.lockDevice(v); break;
       case "reader": if (v === "face" || v === "finger") this.readers[v] = !this.readers[v]; break;
+      case "names": this.names = this.names === "initials" ? "display" : "initials"; break;
       case "allow": { const on = !(this.allow.face && this.allow.finger); this.allow = { face: on, finger: on }; break; }
       case "clock": this.clockWrong = !this.clockWrong; if (!this.clockWrong) break; this.clockChecked(); break;
       case "dir": this.doorDir(v === "out" ? "out" : "in"); break;
@@ -372,9 +379,8 @@ export function peopleView(d: AttendDesk, L: AtLook): string {
   const rows = d.people.map((p) => {
     const open = d.open === p.id, req = d.requests.find((r) => r.person === p.id && !r.closed);
     const detail = !open ? "" : `<div class="ph-detail"><p class="sub">${esc(L.t("ppl_at_set"))}: ${esc(L.t(`ppl_set_${p.set}`))} · ${esc(L.t(`ppl_at_doc_${p.idDoc}`))}</p>
-      <p>${esc(L.t("ppl_at_pin"))}: <strong dir="ltr">${d.shown.has(p.id) ? esc(p.pin) : "••••••"}</strong> · IDCN: <strong dir="ltr">${d.shown.has(p.id) ? esc(p.idcn) : "••••••"}</strong></p>
-      <div class="ph-row"><button type="button" class="ghost small" data-act="at:show:${p.id}" ${atOn(d.shown.has(p.id))} ${atOff(!L.mayManage || !L.online || !p.pin)}>${esc(L.t(d.shown.has(p.id) ? "ppl_at_hide" : "ppl_at_show"))}</button>
-        ${p.pinState === "blocked" ? `<button type="button" class="primary small" data-act="at:recreate:${p.id}" ${atOff(!L.mayManage || !L.online)}>${esc(L.t("ppl_at_recreate"))}</button>` : ""}
+      <div class="ph-secret"><span>${esc(L.t("ppl_at_pin"))}: <strong dir="ltr">${d.shown.has(p.id) ? esc(p.pin) : EYE_DOTS}</strong> · IDCN: <strong dir="ltr">${d.shown.has(p.id) ? esc(p.idcn) : EYE_DOTS}</strong></span>${eyeOnlyHtml({ id: `at-${p.id}`, act: `at:show:${p.id}`, on: d.shown.has(p.id), words: eyeWords(L.t, `${L.t("ppl_at_pin")} · IDCN, ${p.name}`), ...(!L.mayManage || !L.online || !p.pin ? { off: L.t(!L.online ? "ppl_at_needs_online" : !p.pin ? "ppl_at_no_pin" : "ppl_at_show_note") } : {}) })}</div>
+      <div class="ph-row">${p.pinState === "blocked" ? `<button type="button" class="primary small" data-act="at:recreate:${p.id}" ${atOff(!L.mayManage || !L.online)}>${esc(L.t("ppl_at_recreate"))}</button>` : ""}
         ${p.pinState === "live" ? SEND_WAYS.map((w) => `<button type="button" class="ghost small" data-act="at:send:${p.id}:${w}" ${atOff(!L.mayManage || !L.online)}>${esc(L.t(`ppl_at_way_${w}`))}</button>`).join("") : ""}</div>
       ${p.sent ? `<p class="sub">${esc(L.t("ppl_at_sent_by", { way: L.t(`ppl_at_way_${p.sent}`) }))}</p>` : ""}${d.note === "coming_soon" ? `<p class="info" role="status">${esc(L.t("coming_soon"))}</p>` : ""}${atOffline(L)}
       <p class="sub">${esc(L.t("ppl_at_show_note"))}</p>
@@ -485,7 +491,8 @@ export function eventsView(d: AttendDesk, L: AtLook): string {
 }
 export function devicesView(d: AttendDesk, L: AtLook): string {
   const p = d.plan();
-  return atCard("door_devices", L.t("ppl_at_door_devices"), `<ul class="list">${d.devices.map((x) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(x.name)}</span><span class="sub">${esc(L.t(x.locked ? "ppl_at_locked" : "ppl_at_added"))}</span></span></div></li>`).join("")}</ul>
+  return atCard("screen_names", L.t("sn_title"), `<p class="sub">${esc(L.t("sn_help"))}</p><button type="button" class="ph-toggle" data-act="at:names" ${atOn(d.names === "initials")} ${atOff(!L.mayManage)}><span>${esc(L.t("sn_initials"))}</span><strong>${esc(L.t(d.names === "initials" ? "ppl_on" : "ppl_off"))}</strong></button>`)
+    + atCard("door_devices", L.t("ppl_at_door_devices"), `<ul class="list">${d.devices.map((x) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(x.name)}</span><span class="sub">${esc(L.t(x.locked ? "ppl_at_locked" : "ppl_at_added"))}</span></span></div></li>`).join("")}</ul>
       <p class="sub">${esc(L.t("ppl_at_only_added"))}${p.door_devices !== null ? ` ${esc(L.t("ppl_at_device_limit", { n: p.door_devices }))}` : ""}</p>`)
     + atCard("device_lock", L.t("ppl_at_lost_device"), `<ul class="list">${d.devices.map((x) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(x.name)}</span></span><button type="button" class="ghost small" data-act="at:lockdev:${x.id}" ${atOff(x.locked || !L.mayManage)}>${esc(L.t(x.locked ? "ppl_at_locked" : "ppl_at_lock"))}</button></div></li>`).join("")}</ul><p class="sub">${esc(L.t("ppl_at_lock_note"))}</p>`)
     + atCard("clock_guard", L.t("ppl_at_clock_guard"), `<button type="button" class="ph-toggle" data-act="at:clock" ${atOn(d.clockWrong)}><span>${esc(L.t("ppl_at_sandbox_clock"))}</span><strong>${esc(L.t(d.clockWrong ? "ppl_on" : "ppl_off"))}</strong></button><p class="sub">${esc(L.t("ppl_at_clock_note"))}</p>
@@ -501,6 +508,8 @@ export function reportsView(d: AttendDesk, L: AtLook): string {
       <p class="sub">${esc(p.extra_person_cents === null ? L.t("ppl_at_bill_free", { n: p.people_included }) : L.t("ppl_at_bill_extra", { price: L.money(p.extra_person_cents) }))}</p><p class="sub">${esc(L.t("ppl_at_bill_note"))}</p>`);
 }
 
+/** Checkers as a shared screen shows them: never a whole name, and never two alike. */
+const checkerShown = (d: AttendDesk, name: string): string => { const l = d.checkers.flatMap((c) => d.person(c) ?? []); return screenNames(l, d.names)[l.findIndex((p) => p.name === name)] ?? ""; };
 /** The door on any device: Check-in or Check-out, the PIN (dots only), then the person's set; in the person's own language after
  *  the PIN. Works by touch, by the device's number keys, or by the on-screen keys with arrows and OK. */
 export interface DoorSpeak { t: (lang: string) => T; dir: (lang: string) => "ltr" | "rtl"; code: (lang: string) => string; own?: () => string; native?: (lang: string) => string }
@@ -518,13 +527,13 @@ export function atDoor(d: AttendDesk, L: AtLook, speak?: DoorSpeak, keys = false
     ${D.note ? atNotice(L, D.note, tl(D.note)) : ""}${pad}<p class="sub">${esc(tl("ppl_door_offline"))}</p></div>`;
   if (D.step === "done" && D.out && m) {
     const ok = D.out.result === "in";
-    const msg = ok ? tl(D.dir === "in" ? "ppl_door_welcome" : "ppl_door_bye", { name: m.name, time: L.clock(m.at) }) : tl(D.out.result === "pin_blocked" ? "ppl_door_blocked" : "ppl_door_see_manager");
+    const msg = ok ? tl(D.dir === "in" ? "ppl_door_welcome" : "ppl_door_bye", { name: screenName(m, d.names), time: L.clock(m.at) }) : tl(D.out.result === "pin_blocked" ? "ppl_door_blocked" : "ppl_door_see_manager");
     return `<div class="ph-door done" data-item="door_screen"${attrs}>${langLine}${L.icon(ok ? "ui-check" : "ui-warning", "bigcheck")}<h2 role="status">${esc(msg)}</h2>${ok && D.dir === "out" ? `<p>${esc(tl("ppl_at_today_time", { h: Math.floor(D.minutes / 60), m: D.minutes % 60 }))}</p>` : ""}
       ${ok && D.out.backup_from ? `<p class="sub">${esc(tl(`ppl_at_backup_${D.out.backup_from}`))}</p>` : ""}${ok ? m.flags.map((f) => `<p class="sub">${esc(tl(`ppl_flag_${f}`))}</p>`).join("") : ""}
       <button type="button" class="primary" data-act="at:doornext">${esc(tl("ppl_next_person"))}</button></div>`;
   }
   const means = D.out?.means, moved = D.out?.backup_from ? `<p class="note" role="status">${esc(tl(`ppl_at_backup_${D.out.backup_from}`))}</p>` : "";
-  if (means === "idcn" && m) return `<div class="ph-door" data-item="door_screen"${attrs}>${langLine}${moved}${idcnEntry({ typed: D.typed.length, checkers: d.doorCheckers(), me: m.name, chosen: D.checker, triesLeft: d.idcnTriesLeft() }, tl)}${pad}
+  if (means === "idcn" && m) return `<div class="ph-door" data-item="door_screen"${attrs}>${langLine}${moved}${idcnEntry({ typed: D.typed.length, checkers: d.doorCheckers(), me: m.name, chosen: D.checker, triesLeft: d.idcnTriesLeft(), shown: (n) => checkerShown(d, n) }, tl)}${pad}
     <button type="button" class="primary" data-act="at:idcn" ${atOff(D.typed.length !== IDCN_LENGTH || !D.checker)}>${esc(tl(D.dir === "in" ? "ppl_check_in" : "ppl_at_check_out"))}</button></div>`;
   return `<div class="ph-door" data-item="door_screen"${attrs}>${langLine}${moved}<h2>${esc(tl(means === "face" ? "ppl_door_face" : "ppl_door_finger"))}</h2>${L.icon(means === "face" ? "ui-user" : "ui-lock", "bigcheck")}
     <p class="sub">${esc(tl("ppl_reader_sandbox"))}</p><div class="ph-row" dir="ltr"><button type="button" class="primary" data-act="at:readerok">${esc(tl("ppl_reader_ok"))}</button>

@@ -1,0 +1,32 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "he",
+ "native": "עברית",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "בדיקת משהו אחר",
+  "rh_box": "מה תרצו לבדוק?",
+  "rh_code_mistyped": "יש טעות בקוד הזה. הקלידו אותו שוב כפי שהודפס.",
+  "rh_code_written_right": "הקוד כתוב נכון. החיפוש שלו ייפתח בקרוב.",
+  "rh_email_look_alike": "הכתובת הזאת מתחזה ל-LynkOmni. אל תשיבו.",
+  "rh_email_ours": "LynkOmni משתמשת בכתובת הזאת, אבל אפשר לזייף שולח. חפשו את מילת הסוד שלכם בדוא\"ל.",
+  "rh_email_outside": "LynkOmni לא כותבת מהכתובת הזאת.",
+  "rh_go": "בדיקה",
+  "rh_how": "החזיקו את הקוד מול הקורא, או הקלידו מה תרצו לבדוק.",
+  "rh_link_look_alike": "הכתובת הזאת מתחזה ל-LynkOmni. אל תפתחו אותה ואל תקלידו בה דבר.",
+  "rh_link_ours": "הכתובת הזאת שייכת ל-LynkOmni.",
+  "rh_link_outside": "הכתובת הזאת לא שייכת ל-LynkOmni. פתחו אותה רק אם אתם סומכים על השולח.",
+  "rh_link_unsafe": "זו לא כתובת אינטרנט בטוחה. אל תפתחו אותה.",
+  "rh_none": "אין בטקסט הזה קישור, כתובת דוא\"ל או קוד.",
+  "rh_none_how": "יש לבדוק ולהקליד שוב, או לשאול את הצוות.",
+  "rh_private": "שום דבר שתבדקו כאן לא נשמר.",
+  "rh_r_not_passed": "לא עבר",
+  "rh_r_passed": "עבר",
+  "rh_r_please_check": "דורש מבט",
+  "rh_r_waiting": "ממתין",
+  "rh_sub": "קישור, דוא\"ל או קוד LynkOmni",
+  "rh_title": "האם זה אמיתי?"
+ }
+}

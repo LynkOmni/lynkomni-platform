@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "Fáìlì CSV",
+  "of_out_docx": "Ìwé Word",
+  "of_out_label": "Gbà á gẹ́gẹ́ bí",
+  "of_out_pdf": "PDF",
+  "of_out_print": "Tẹ̀ ẹ́ jáde",
+  "of_out_xlsx": "Ìwé iṣẹ́ Excel",
+  "of_send_email_note": "Ímeèlì náà ní ìjápọ̀ tó ní ààbò sí fáìlì tí yóò parí lẹ́yìn ìgbà díẹ̀; a pa fáìlì mọ́ sínú LynkFiles.",
+  "of_send_file": "Fáìlì",
+  "of_send_how": "Bí a ṣe máa fi ránṣẹ́",
+  "of_send_line_chat": "{file} nínú ìjíròrò pẹ̀lú {to}",
+  "of_send_line_email": "{file} sí {to}",
+  "of_send_now": "Fi ránṣẹ́ báyìí",
+  "of_send_open": "Fi ránṣẹ́",
+  "of_send_queued": "Ó ti ṣetán láti fi ránṣẹ́. Yóò lọ ní kété tí o bá wà lórí ayélujára.",
+  "of_send_sent": "A ti fi ránṣẹ́. Yóò fi hàn pé a gbà á nígbà tí àwọn sáfà LynkOmni bá gbà á.",
+  "of_send_to": "Fi ránṣẹ́ sí",
+  "of_send_way_chat": "Nínú ìjíròrò pẹ̀lú oníbàárà",
+  "of_send_way_email": "Nípasẹ̀ ímeèlì",
+  "of_send_why_chat": "Yan oníbàárà.",
+  "of_send_why_email": "Tẹ àdírẹ́sì ímeèlì ní kíkún, bíi name@example.com.",
+  "of_send_why_file": "Yan irú fáìlì.",
+  "title": "Ìwádìí ọ̀rọ̀ pàtàkì àti ipò nínú ìwádìí"
+ }
+}

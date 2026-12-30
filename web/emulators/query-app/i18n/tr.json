@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "CSV dosyası",
+  "of_out_docx": "Word belgesi",
+  "of_out_label": "Şu biçimde al",
+  "of_out_pdf": "PDF",
+  "of_out_print": "Yazdır",
+  "of_out_xlsx": "Excel çalışma kitabı",
+  "of_send_email_note": "E-postada dosyaya giden ve bir süre sonra kapanan güvenli bir bağlantı bulunur; dosya LynkFiles'ta saklanır.",
+  "of_send_file": "Dosya",
+  "of_send_how": "Nasıl gönderilsin",
+  "of_send_line_chat": "{file}, {to} ile sohbette",
+  "of_send_line_email": "{file}, {to} adresine",
+  "of_send_now": "Şimdi gönder",
+  "of_send_open": "Gönder",
+  "of_send_queued": "Göndermeye hazır. Çevrimiçi olunca gider.",
+  "of_send_sent": "Gönderildi. LynkOmni sunucuları aldığında kabul edildi olarak görünür.",
+  "of_send_to": "Alıcı",
+  "of_send_way_chat": "Bir müşteriyle sohbette",
+  "of_send_way_email": "E-postayla",
+  "of_send_why_chat": "Müşteriyi seçin.",
+  "of_send_why_email": "E-posta adresini tam yazın, örneğin name@example.com.",
+  "of_send_why_file": "Bir dosya türü seçin.",
+  "title": "Anahtar sözcük ve arama sırası araştırması"
+ }
+}

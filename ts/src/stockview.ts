@@ -14,7 +14,11 @@ import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 
-export interface StockCtx { t: (k: string, v?: Record<string, string | number>) => string; money: (minor: number) => string; icon: (id: string) => string; today: string; books: () => LiveBooks; stock: () => LiveStock }
+import { PlaceBook } from "./placebook.js";
+import { mwTown } from "./mapworld.js";
+import { PlaceMap } from "./placemap.js";
+import type { PlShow } from "./placemap.js";
+export interface StockCtx { places?: PlaceBook; t: (k: string, v?: Record<string, string | number>) => string; money: (minor: number) => string; icon: (id: string) => string; today: string; books: () => LiveBooks; stock: () => LiveStock }
 export const STOCK_PAGES = ["st_items", "st_warehouses", "st_transfers", "st_counts", "st_value"] as const;
 const whEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const whQty = (q: number): string => { const neg = q < 0, a = Math.abs(q), w = Math.trunc(a / 1000), f = a % 1000; return `${neg ? "-" : ""}${f ? `${w}.${String(f).padStart(3, "0").replace(/0+$/, "")}` : w}`; };
@@ -23,6 +27,9 @@ export class StockView {
   who = "u-owner"; note: { ok: boolean; text: string } | null = null; sampleOn = false; open = ""; f: Record<string, string> = {};
   it = new DataGrid("wi", [], 0); bn = new DataGrid("wb", [], 0); tr = new DataGrid("wt", [], 0);
   jump: string | null = null;
+  /** Where the warehouses are, and the map they stand on (MAP). */
+  private own: PlaceBook | null = null; private get book(): PlaceBook { return this.c.places ?? (this.own ??= new PlaceBook(undefined, mwTown)); }
+  private map = new PlaceMap((k, v) => this.t(k, v), "of:wh", "whMap", () => this.book, () => this.mapWhat());
   constructor(private c: StockCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private m = (n: number): string => whEsc(this.c.money(n));
@@ -127,9 +134,17 @@ export class StockView {
     const move = S.warehouses.some((w) => w.bins.length) ? `<section class="of-form"><h2>${whEsc(this.t("wh_move_bins"))}</h2><p class="note">${whEsc(this.t("wh_move_rule"))}</p><div class="acl-form">${this.select("whMvItem", "mvsku", "so_f_item", this.itemOpts())}${this.select("whMvWh", "mvwh", "wh_f_warehouse", this.whOpts())}${this.select("whMvFrom", "mvfrom", "wh_f_from_bin", [["", this.t("wh_no_bin")], ...binsOf(mvWh)])}${this.select("whMvTo", "mvto", "wh_f_to_bin", binsOf(mvWh))}${this.field("whMvQty", "mvqty", "so_f_qty", "of_hint_qty", "decimal")}${this.field("whMvLot", "mvlot", "wh_f_lot", "wh_hint_lot")}</div><div class="acl-acts">${this.btn("movebin", "wh_move", "primary")}</div></section>` : "";
     return `${this.top("st_warehouses")}<p class="note">${whEsc(this.t("wh_places_rule"))}</p>
       ${whs.length ? this.table(["wh_f_code", "crl_f_name", "wh_f_kind", "wh_col_bins"], whs) : ""}
-      <section class="of-form"><h2>${whEsc(this.t("wh_add_warehouse"))}</h2><div class="acl-form">${this.field("whCode", "whcode", "wh_f_code", "wh_hint_wh_code")}${this.field("whName", "whname", "crl_f_name", "wh_hint_wh_name")}${this.select("whKind", "whkind", "wh_f_kind", STOCK.warehouses.kinds.map((k) => [k, this.t(`wh_k_${k}`)] as [string, string]))}</div><div class="acl-acts">${this.btn("addwh", "acl_save", "primary")}</div></section>
+      ${this.map.html()}<section class="of-form"><h2>${whEsc(this.t("wh_add_warehouse"))}</h2><div class="acl-form">${this.field("whCode", "whcode", "wh_f_code", "wh_hint_wh_code")}${this.field("whName", "whname", "crl_f_name", "wh_hint_wh_name")}${this.select("whKind", "whkind", "wh_f_kind", STOCK.warehouses.kinds.map((k) => [k, this.t(`wh_k_${k}`)] as [string, string]))}</div><div class="acl-acts">${this.btn("addwh", "acl_save", "primary")}</div></section>
       ${S.warehouses.length ? `<section class="of-form"><h2>${whEsc(this.t("wh_add_bins"))}</h2>${this.grid("bn", this.bnCols()).html(this.c.t, whEsc, "of:wh:grid")}<div class="acl-acts">${this.btn("savebins", "crl_check_add", "primary")}</div></section>` : ""}
       <h2>${whEsc(this.t("wh_what_where"))}</h2><p class="note">${whEsc(this.t("wh_expiry_rule"))}</p>${layers.length ? this.table(["so_f_item", "wh_f_warehouse", "wh_f_bin", "wh_f_lot", "wh_f_serial", "wh_f_expiry", "so_f_qty", "of_col_amount"], layers, [6, 7]) : `<p class="note">${whEsc(this.t("so_none"))}</p>`}${move}`;
+  }
+
+  /** Each warehouse with what it holds; a dashed line is goods sent and not all received yet. */
+  private mapWhat(): PlShow | null {
+    const S = this.S, W = S.warehouses, name = (c: string): string => W.find((w) => w.code === c)?.name ?? c; if (!W.length) return null;
+    const way = S.transfers.filter((t) => t.lines.some((l) => l.arrived < l.qty));
+    return { near: true, title: "whm_title", rule: "whm_rule", lines: way.map((t) => ({ from: name(t.from), to: name(t.to), gap: true })), marks: W.map((w) => ({ key: w.code, place: w.name, text: w.code.slice(0, 5), name: `${w.code} ${w.name}` })),
+      card: (key) => { const value = S.layers.filter((l) => l.wh === key && l.qty > 0).reduce((n, l) => n + l.value, 0), to = way.filter((t) => t.to === key).length, from = way.filter((t) => t.from === key).length; return `<p><strong>${whEsc(name(key))}</strong> · ${whEsc(this.t("whm_holds"))}: ${this.m(value)}</p>${to + from ? `<p class="note">${whEsc(this.t("whm_way", { in: to, out: from }))}</p>` : ""}`; } };
   }
 
   // ---- transfers ---------------------------------------------------------------------------------------------------------------
@@ -210,7 +225,7 @@ export class StockView {
   // ---- the sample ------------------------------------------------------------------------------------------------------------
   private loadSample(): void {
     const S = this.S, B = this.c.books(), d = this.c.today, back = (n: number): string => fromDayNumber(dayNumber(d) - n), by = "u-amina";
-    S.addWarehouse("SEA", this.t("wh_sample_wh1")); S.addWarehouse("RED", this.t("wh_sample_wh2"), "store"); S.addBin("SEA", "A", "A-01"); S.addBin("SEA", "A", "A-02");
+    S.addWarehouse("SEA", this.t("wh_sample_wh1")); S.addWarehouse("RED", this.t("wh_sample_wh2"), "store"); this.book.set(this.t("wh_sample_wh1"), [-1_303_200, 36_848_600], by); this.book.set(this.t("wh_sample_wh2"), [-1_283_600, 36_823_000], by); S.addBin("SEA", "A", "A-01"); S.addBin("SEA", "A", "A-02");
     S.addItem("DOCK-1", this.t("bu_sample_item"), { costing: "fifo" }); S.addUnit("DOCK-1", "box", 10);
     S.addItem("MED-1", this.t("wh_sample_wipes"), { tracking: "lot", expiry: true });
     S.addItem("LAP-15", this.t("wh_sample_laptop"), { tracking: "serial", costing: "specific" });
@@ -234,7 +249,7 @@ export class StockView {
   act(a: string): boolean {
     if (!a.startsWith("of:wh:")) return false;
     const [, , k = "", v = ""] = a.split(":"), who = this.who, S = this.S, B = this.c.books(), day = this.c.today;
-    if (k !== "grid") this.note = null;
+    if (k !== "grid") this.note = null; const m = this.map.act(a, who); if (m) { this.note = m.note; return true; }
     if (k === "sample") { if (!S.items.length && !S.warehouses.length) this.loadSample(); }
     else if (k === "go") this.jump = v;
     else if (k === "close") this.open = "";
@@ -285,7 +300,7 @@ export class StockView {
     return true;
   }
   input(key: string, value: string): boolean {
-    if (!key.startsWith("of:wh:")) return false;
+    if (!key.startsWith("of:wh:") || this.map.input(key, value)) return false;
     const rest = key.slice(6);
     if (rest === "who") { if (ACC_PEOPLE.some((p) => p.id === value)) this.who = value; }
     else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;

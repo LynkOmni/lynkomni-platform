@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Karibu {d} kutoka hapa",
+  "mw_help": "{name} inahitaji msaada",
+  "mw_here": "Uko hapa",
+  "mw_map": "Ramani ya mahali hapa",
+  "mw_moving": "Njiani",
+  "mw_needs": "Wito wa msaada",
+  "mw_none": "Hakuna gari lililoripoti bado.",
+  "mw_offline": "Huna mtandao. Haya ni maeneo ya mwisho yanayojulikana.",
+  "mw_parked": "Imesimama tangu {time}",
+  "mw_private": "Hakuna mteja anayeweza kuona skrini hii",
+  "mw_rule": "Inaonyesha magari yako yalipo. Itumie tu mahali ambapo mteja hawezi kuona skrini.",
+  "mw_silent": "Hakuna taarifa tangu {time}",
+  "mw_vehicles": "Magari"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "If you do not answer, this visit ends and everything you typed is cleared.",
+  "ve_end": "End my visit",
+  "ve_left": "Seconds left",
+  "ve_more": "Give me more time",
+  "ve_press": "Press OK to start",
+  "ve_still": "Are you still there?",
+  "ve_touch": "Touch the screen to start",
+  "ve_welcome": "Welcome",
+  "ve_yes": "Yes, go on"
+ }
+}

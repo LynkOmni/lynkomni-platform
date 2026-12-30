@@ -13,6 +13,7 @@
   "mtp_agree_4": "Può smettere in qualsiasi momento.",
   "mtp_agree_title": "Condivida la sua posizione al lavoro",
   "mtp_batt": "Batteria: {n}%",
+  "mtp_dev_off": "La posizione è spenta su questo telefono. Il proprietario o un responsabile può accenderla.",
   "mtp_end": "Termina il mio turno",
   "mtp_kept": "Posizioni conservate su questo telefono: {n}. Vengono inviate quando c'è una connessione.",
   "mtp_last": "Batteria quasi esaurita: è stato inviato un ultimo messaggio.",
@@ -22,7 +23,9 @@
   "mtp_moving": "In movimento",
   "mtp_off": "La sua posizione non è condivisa",
   "mtp_on": "La sua posizione è condivisa con {shop}",
+  "mtp_open_only": "Il telefono condivide la sua posizione solo mentre questa pagina è aperta. Per condividerla per tutto il turno, consenta sempre la posizione nelle impostazioni del telefono.",
   "mtp_pace": "Ritmo di invio: ogni {n} s",
+  "mtp_refused": "Il telefono non consente la posizione per questa pagina. La consenta nelle impostazioni del telefono.",
   "mtp_sc_change": "Può cambiare la sua risposta.",
   "mtp_sc_help": "Ho bisogno di aiuto",
   "mtp_sc_safe": "Sono al sicuro",
@@ -45,11 +48,6 @@
   "mtp_start": "Inizia il mio turno",
   "mtp_still": "Fermo",
   "mtp_stop": "Interrompi la condivisione",
-  "mtp_why_shift": "È fuori turno. Non viene conservato nulla.",
-  "title": "Telefono localizzatore LynkMotion",
-  "mtp_dev_off": "La posizione è spenta su questo telefono. Il proprietario o un responsabile può accenderla.",
-  "mtp_open_only": "Il telefono condivide la sua posizione solo mentre questa pagina è aperta. Per condividerla per tutto il turno, consenta sempre la posizione nelle impostazioni del telefono.",
-  "mtp_refused": "Il telefono non consente la posizione per questa pagina. La consenta nelle impostazioni del telefono.",
   "mtp_te_ask": "{shop} Le chiede di andare in questo luogo: {place}, con {name}.",
   "mtp_te_back": "Sono di ritorno",
   "mtp_te_by": "Dica che sta bene entro le {time}",
@@ -63,6 +61,8 @@
   "mtp_te_rule": "Lei dice a orari fissi che sta bene. Si conserva solo l’ora, mai il luogo in cui si trova.",
   "mtp_te_said": "Ha detto che sta bene alle {time}.",
   "mtp_te_wait": "Niente Internet: la risposta parte appena c’è connessione, con l’ora in cui ha premuto.",
-  "mtp_te_yes": "Sì, vado"
+  "mtp_te_yes": "Sì, vado",
+  "mtp_why_shift": "È fuori turno. Non viene conservato nulla.",
+  "title": "Telefono localizzatore LynkMotion"
  }
 }

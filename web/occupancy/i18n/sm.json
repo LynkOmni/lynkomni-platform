@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Taimi e sili ona toʻatele ai",
+  "oc_e_how": "Tusi se numera atoa, pe tuʻu avanoa le pusa.",
+  "oc_e_room": "E lē o se numera atoa lenei mai le 1 i le {n}.",
+  "oc_enough": "Numera maualuga i aso e 9 mai le 10",
+  "oc_few": "E leʻi lava aso. E faʻatumu lava e lenei itulau ia mai i taimi o ulufale mai ma malo ua lesitala.",
+  "oc_hour": "Itula",
+  "oc_l_busy": "Toʻatele tagata",
+  "oc_l_full": "Tumu",
+  "oc_l_nearly": "Toeitiiti tumu",
+  "oc_l_over": "Ua sili atu i le tapulaʻa",
+  "oc_l_quiet": "Filemu",
+  "oc_now": "O loʻo i totonu nei",
+  "oc_of": "{n} mai le {most}",
+  "oc_open": "O lē e lē lesitala lona alu ese e faitaulia mo itula e {h} e lē sili atu.",
+  "oc_over_hours": "Itula ua sili atu i le tapulaʻa",
+  "oc_room": "Aofaʻi maualuga o tagata i le taimi e tasi",
+  "oc_room_help": "Tuʻu avanoa pe a leai se tapulaʻa. E lē taofia e le faitotoʻa se tasi; e te vaʻai naʻo se lapataʻiga iinei.",
+  "oc_sample": "Numera faataitai e faataitai ai le itulau. O le a aliali mai au lava faamaumauga iinei pe a e faaaogaina le auaunaga.",
+  "oc_title": "Le tumu o le nofoaga",
+  "oc_top": "Numera maualuga e oʻo mai nei",
+  "oc_total": "E naʻo aofaʻi e teuina iinei, e leai lava se mea e uiga i lē sa i totonu.",
+  "oc_week": "O se vaiaso masani",
+  "oc_week_help": "O le numera masani o tagata i le taimi e sili ona toʻatele ai o itula taʻitasi, i vaiaso e {n} ua mavae. E avanoa se itula seʻia oʻo ina iai aso faapena e {d}."
+ }
+}

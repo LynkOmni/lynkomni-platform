@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "جاۋاب بېرىلدى",
   "ch_assist_first": "ئالدى بىلەن LynkAssist جاۋاب بېرىدۇ. ئادەم پەقەت بىر چېكىش يىراقلىقتا.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · نازارەتچى",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "دەلىللەنگەن",
+  "ch_line_business_joined": "{name} پاراڭغا قوشۇلدى",
   "ch_line_joined": "LynkSupport دىن {name} پاراڭغا قوشۇلدى",
   "ch_line_left": "{name} پاراڭدىن ئايرىلدى. LynkAssist قايتىپ كەلدى.",
   "ch_line_passed": "{from} سىزنى {team} دىكى {to} غا ئۆتكۈزدى. {to} دا پۈتۈن سۆھبەت بار، شۇڭا ھېچنېمىنى قايتا دېيىشىڭىز كېرەك ئەمەس.",

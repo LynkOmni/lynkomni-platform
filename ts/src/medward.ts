@@ -25,7 +25,7 @@ export class LiveWard {
   // ---- beds
   beds(): MedBed[] {
     const m = new Map(this.all.map((b) => [b.id, { bed: b.id, room: b.room, state: "free" as MedBedState, p: null as string | null, why: null as string | null }])), at = new Map<string, string>();
-    for (const o of this.M.log.all()) {
+    for (const o of this.M.all()) {
       const p = this.M.id(o.p);
       if (o.kind === "admitted" || o.kind === "moved" || o.kind === "discharged") { const old = at.get(p), b = old === undefined ? undefined : m.get(old); if (b) { b.p = null; b.state = "to_clean"; } at.delete(p); }
       if (o.kind === "admitted" || o.kind === "moved") { const b = m.get(String(o.d.bed)); if (b) { b.p = p; b.state = "taken"; at.set(p, b.bed); } }

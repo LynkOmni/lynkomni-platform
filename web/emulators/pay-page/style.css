@@ -58,6 +58,11 @@
 .ck-own .ck-head h1 { color: var(--brand-ink); } .ck-own .primary { background: var(--brand-fill); border-color: var(--brand-fill); color: var(--brand-on-fill); }
 .ck-check { display: flex; align-items: center; gap: 10px; min-block-size: 48px; cursor: pointer; }
 .ck-check input, .pn-ways input { accent-color: var(--brand-primary); } .ck-check input { inline-size: 20px; block-size: 20px; flex: none; }
+.ck-choice { display: grid; gap: 10px; min-inline-size: 0; } .ck-choice h2 { margin: 0; font: 600 16px var(--font-heading); overflow-wrap: anywhere; } .ck-choice ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ck-open { inline-size: 100%; min-block-size: 48px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: start; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 15px var(--font-body); cursor: pointer; }
+.ck-open span:first-child { min-inline-size: 0; overflow-wrap: anywhere; } .ck-open .ic { flex: none; } .ck-open[aria-expanded="true"] { border-color: var(--brand-ink); background: var(--brand-subtle); } .ck-open:disabled { opacity: .55; cursor: default; }
+[dir="rtl"] .ck-go svg { transform: scaleX(-1); }
+.ck-in { display: grid; gap: 12px; margin-block-start: 12px; padding: 0 4px 4px; } .ck-lab { font-weight: 600; }
 .ck-acts { display: flex; flex-direction: column; gap: 8px; }
 .ck-acts .primary { inline-size: 100%; }
 .pn-pay { width: 100%; box-sizing: border-box; }
@@ -66,3 +71,4 @@
 .phone[data-turn="sideways"] { width: 780px; height: 380px; }
 .phone[data-turn="sideways"] .notch, .phone[data-turn="sideways"] .homebar { display: none; }
 .pwait { display: flex; flex-direction: column; gap: 12px; }
+.ck-open[aria-expanded="true"] .ic svg { transform: rotate(180deg); }

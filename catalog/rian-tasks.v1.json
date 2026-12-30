@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "note": "LynkRian's one-tap tasks worked out from a business's own records (owner, 25 December 2026; improvement 12). LynkOmni works every figure out exactly and no model is asked; the result is a draft or a Confirm card, and nothing is sent, paid, ordered or changed by itself.",
+ "rule": "Amounts are whole minor units with their currency, and two currencies are never added together. A record that is not complete is counted as left out and said to be so, never guessed.",
+ "chase_late": {"rule": "Only what is due before today and still owed. An amount in dispute or under a payment plan is left out and counted. One draft for each customer and currency, the longest overdue first.", "left_out": ["dispute", "plan", "incomplete"]},
+ "tomorrow_stock": {"rule": "What tomorrow needs is the average of the same weekday in the last weeks, rounded up. With fewer than weeks_min of them nothing is guessed: the item is listed as too new. What is on the way counts only when it arrives by tomorrow.", "weeks": 4, "weeks_min": 2},
+ "week_summary": {"rule": "The last seven full days beside the seven before them, for each currency. The change in percent is in basis points and is left out when the week before had no sales. Sales are what the business sold, less returns, without tax; other income such as interest or a grant is not a sale. Money that goes back makes a day smaller.", "sales_accounts": ["4000", "4010", "4020", "4030", "4040", "4050", "4060", "4100"]},
+ "tomorrow_bookings": {"rule": "In time order. Two bookings of one person that overlap are shown as a clash; one that nobody has confirmed yet is marked. A cancelled booking is left out."},
+ "rent_due": {"rule": "Rent still owed that is late, or falls due within ahead_days. The longest overdue first.", "ahead_days": 7},
+ "price_change": {"rule": "Shows the old and the new price, the change and what is left above the cost. A price below the cost is allowed only after the person has seen that it is. Always a Confirm card.", "whys": ["same_price", "not_a_price"]}
+}

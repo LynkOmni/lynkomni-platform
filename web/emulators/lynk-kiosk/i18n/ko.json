@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "의견을 들려주세요",
   "k_answer_sub": "설문",
@@ -13,6 +13,7 @@
   "k_camera": "카메라 작동 중",
   "k_choose": "필요한 것을 선택하세요.",
   "k_home": "처음부터 다시",
+  "k_pay": "공급업체에 결제",
   "k_place": "예시 장소",
   "k_reader": "지문 인식기 연결됨",
   "k_ticket": "번호표 받기",

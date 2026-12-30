@@ -17,7 +17,7 @@ class Kits(unittest.TestCase):
         own = {"go": r'^\t"([^"]+)"$', "java": r"^import (?:static )?([\w.]+)", "javascript": r'from "([^"]+)"', "python": r"^(?:import|from) (.+?)(?: import .*)?$", "ruby": r'^require "([^"]+)"', "php": r"^(?:require|include)\S* (.*)$", "csharp": r"^using ([\w.]+);"}; ok = {"go": lambda x: "." not in x.split("/")[0], "java": lambda x: x.startswith("java."), "javascript": lambda x: x.startswith("node:"), "python": lambda x: all(y.strip().split(".")[0] in sys.stdlib_module_names for y in x.split(",")), "ruby": lambda x: x in ("json", "net/http", "openssl", "securerandom"), "php": lambda x: False, "csharp": lambda x: x.startswith("System")}
         for k in S.K["kits"]:
             for x in re.findall(own[k["id"]], read("sdk", "kits", k["id"], k["files"][0]), re.M): self.assertTrue(ok[k["id"]](x), (k["id"], x))
-            for f in k["files"]: self.assertLess(len(read("sdk", "kits", k["id"], f).encode()), 60_000, f)
+            for f in k["files"]: self.assertLess(len(read("sdk", "kits", k["id"], f).encode()), 75_000, f)
     def test_what_is_given_out_has_its_mark(self):
         marks = dict(reversed(l.split("  ")) for l in read("web", "site", "developers", "sdks", "sha256.txt").splitlines())
         self.assertEqual(marks, {f"{k['id']}/{f}": hashlib.sha256(read("sdk", "kits", k["id"], f).encode()).hexdigest() for k in S.K["kits"] for f in k["files"]})

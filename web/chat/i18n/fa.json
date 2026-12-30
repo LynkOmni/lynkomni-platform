@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "پاسخ داده شد",
   "ch_assist_first": "اول LynkAssist پاسخ می‌دهد. یک نفر فقط یک لمس فاصله دارد.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · سرپرست",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "تأییدشده",
+  "ch_line_business_joined": "{name} به گفت‌وگو پیوست",
   "ch_line_joined": "{name} از LynkSupport به گفتگو پیوست",
   "ch_line_left": "{name} گفتگو را ترک کرد. LynkAssist برگشت.",
   "ch_line_passed": "{from} شما را به {to} در {team} سپرد. {to} کل گفتگو را دارد، پس لازم نیست چیزی را تکرار کنید.",

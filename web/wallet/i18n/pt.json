@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Adicionar",
   "wl_again": "Comprar de novo",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Leite",
   "wl_s_words": "Aproveite um café!",
   "wl_sample_gift": "Presente de exemplo",
+  "wl_say_from": "Dizer que é da minha parte",
   "wl_scan": "Escanear um item",
   "wl_self": "Escaneie e pague você mesmo",
   "wl_self_why": "Escaneie os itens enquanto compra, pague no telefone e evite o caixa.",

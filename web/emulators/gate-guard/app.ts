@@ -7,7 +7,9 @@ import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { gvAnswerHtml } from "../../../ts/src/gateanswer.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, panelChange, panelHtml, plain, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
@@ -23,7 +25,7 @@ import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { LiveGate } from "../../../ts/src/gatelive.js";
 import type { GtAnswer, GtRes } from "../../../ts/src/gatelive.js";
 import { LiveGatePlace } from "../../../ts/src/gateplacelive.js";
-import { gvAnswerHtml, gvPassedHtml } from "../../../ts/src/gateview.js";
+import { gvPassedHtml } from "../../../ts/src/gateview.js";
 
 declare const DATA: Build & { brand: { body: string } };
 type View = "home" | "scan" | "result" | "pickup" | "child";
@@ -113,7 +115,7 @@ function childView(): string {
   if (gone) return `${top2(t("ga_child", { n: S.child + 1 }))}${noticeHtml(t, { level: "success", text: t("ga_left_with", { name: ADULTS[gone.adult] ?? "", time: clock(gone.t) }) })}`;
   const c = CHILDREN[S.child]!, ok = H.pickup.some((p) => p.child === c && p.adult === F.adult);
   return `${top2(t("ga_child", { n: S.child + 1 }))}<p><strong>${esc(t("ga_who_came"))}</strong></p><div class="stack" role="group" aria-label="${esc(t("ga_who_came"))}">${Object.entries(ADULTS).map(([id, n]) => `<button class="secondary" data-act="adult:${id}" aria-pressed="${F.adult === id}">${esc(n)}</button>`).join("")}<button class="secondary" data-act="adult:none" aria-pressed="${F.adult === "none"}">${esc(t("ga_other"))}</button></div>
-    ${!F.adult ? "" : ok ? `${noticeHtml(t, { level: "success", text: t("ga_listed") })}<div class="stack"><button class="primary" data-act="leave">${esc(t("ga_child_go"))}</button></div>` : noticeHtml(t, { level: "warning", text: t("ga_not_listed") })}`;
+    ${!F.adult ? "" : ok ? `${noticeHtml(t, { level: "success", text: t("ga_listed") })}<div class="stack"><button class="primary" data-act="leave">${esc(t("ga_child_go"))}</button></div>` : alertNoteHtml(t, { word: "please_check", text: t("ga_not_listed") })}`;
 }
 
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */

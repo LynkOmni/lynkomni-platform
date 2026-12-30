@@ -107,7 +107,7 @@ test("a good page is quiet, a check with no figure is not counted as passed, and
   <body><nav><a href="/">Start</a></nav><main><h1>Fresh bread</h1><p>${words(200)} 12.50</p><img src="/b.webp" alt="A white loaf" width="10" height="10"><label for="n">Name</label><input id="n"></main></body></html>`;
   const p = qyFacts(read("https://good.example/bread", good, { headers: SAFE })), r = qyCheck(p.facts, p.address, p.data);
   assert.deepEqual(r.findings.map((x) => x.id), []); assert.ok(r.asked > 150 && r.not_asked > 0); assert.equal(qyHealth([r]), 100); assert.equal(qyHealth([]), null, "no figures, no score");
-  const f = (id: string, level: QyFinding["level"], page: string): QyFinding => ({ id, group: "x", level, say: "", fix: "", page, count: 1 });
+  const f = (id: string, level: QyFinding["level"], page: string): QyFinding => ({ id, group: "x", level, page, count: 1 });
   assert.deepEqual(qyFirst([f("a", "high", "quiet"), f("b", "low", "busy"), f("c", "medium", "busy")], (x) => (x === "busy" ? 99 : 0)).map((x) => x.id), ["c", "b", "a"]);
   const w = words(300).split(" "), w2 = [...w]; w2[150] = "other"; assert.ok(qyApart(qyMark(w), qyMark(w2)) <= 12 && qyApart(qyMark(w), qyMark(words(300, "car").split(" "))) > 16);
 });

@@ -20,6 +20,14 @@ test("a side chat never reaches the customer, and an empty one is refused", () =
   put("line", "Second word"); tap(`side:${c}`); assert.equal(v.side.all.size, 1);
 });
 
+test("a supplier without an account is asked by email: a whole address first, and their own side chat", () => {
+  const { I, v, put, tap } = make(), c = I.open("chat", "Aline", "Kivu", "en", "Shoes", T0 - 30).id!; I.fromCustomer(c, "Size 42?", T0 - 30);
+  put("with", "email"); put("line", "Is size 42 back?"); let h = v.draw("cht_side"); assert.ok(h.includes('type="email"') && h.includes(EN["cw_side_only_this"]!));
+  put("sidemail", "mill@"); assert.equal(tap(`side:${c}`), false); assert.equal(v.note!.text, EN["ld_why_email"]); assert.equal(v.side.all.size, 0);
+  put("sidemail", "Mill@example.com"); assert.ok(tap(`side:${c}`)); put("line", "By Friday?"); assert.ok(tap(`side:${c}`)); put("sidemail", "farm@example.com"); put("line", "And you?"); assert.ok(tap(`side:${c}`)); assert.equal(v.side.all.size, 2);
+  assert.ok(tap("sideback:sd-1")); assert.deepEqual(v.side.forSupplier("mill@example.com"), [], "an address is not an account"); h = v.draw("cht_side"); assert.ok(h.includes("mill@example.com") && h.includes("By Friday?")); assert.equal(I.customerView(c).length, 1);
+});
+
 test("a path is built step by step, refused while a step leads nowhere or no person is near, and switched on only after a try", () => {
   const { v, put, tap } = make(); const add = (kind: string, says: string, choice = ""): boolean | null => { put("kind", kind); put("says", says); put("choice", choice); return tap("step"); };
   assert.equal(add("say", ""), false); assert.ok(add("say", "Hello")); assert.equal(tap("trypath"), false); assert.equal(v.note!.text, EN["cw_why_next"]);

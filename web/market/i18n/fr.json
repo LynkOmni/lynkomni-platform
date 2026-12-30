@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "d6d8a3941c1460f452aa6c964cbaf0202036a0cd1089947df8fbe74257d3553f",
+ "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
  "texts": {
   "mk_accept": "Accepter",
   "mk_add": "Ajouter au panier",
@@ -351,6 +351,17 @@
   "mkd_up": "{n} % de plus qu'avant",
   "mkd_visits": "Visites : {n}",
   "mkd_wants": "L'acheteur souhaite : {what}",
-  "mkd_words_few": "Un mot s'affiche seulement après {n} visites."
+  "mkd_words_few": "Un mot s'affiche seulement après {n} visites.",
+  "mk_v_named": "Afficher mon nom avec l'avis",
+  "mk_v_unnamed": "Personne ne voit qui l'a écrit.",
+  "mk_away": "À {distance} du commerce",
+  "mk_directions": "Comment s'y rendre",
+  "mk_to_home": "Domicile",
+  "mk_to_other": "Autre",
+  "mk_to_work": "Travail",
+  "mk_where": "Où livrer",
+  "mk_where_add": "Ajouter une adresse",
+  "mk_where_need": "Ajoutez une adresse pour que le commerce puisse livrer.",
+  "mk_where_pin": "Cette adresse n'a pas de lieu sur la carte ; les frais selon la distance ne sont donc pas connus."
  }
 }

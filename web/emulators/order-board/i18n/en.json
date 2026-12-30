@@ -1,0 +1,13 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "e880b6c3f0f963291fe109ab410f1f73d1de541ed0875a488d017dc0623d35d3",
+ "texts": {
+  "obd_second": "Second language of the voice",
+  "obd_sound": "Sound",
+  "title": "Order Board"
+ }
+}

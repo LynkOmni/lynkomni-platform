@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "agreed": "2026-12-25",
+ "blueprint": "64.12.12",
+ "rule": "Events and cinema in LynkBooking. The money is with the licensed payment partner, never with LynkOmni. A place is sold once, at the price that was seen, and a ticket is passed on only at or below the price paid. Links between accounts, a crowd that grows and a phone that films are only reasons for a person to look. What a buyer may get back is fixed in the terms they saw.",
+ "roles": {"set_up": ["owner", "manager"], "desk": ["owner", "manager", "desk"], "see": ["owner", "manager", "desk", "staff"]},
+ "hold_s": 600,
+ "event": {
+  "links": {"accounts_min": 10, "home_most": 8},
+  "sections": ["seat", "stand", "chair"],
+  "sides": ["home", "away", "any"],
+  "ends": ["money_back", "new_day", "go_on"],
+  "choose_h": 48,
+  "crowd": {"busy_per_10m2": 30, "danger_per_10m2": 40, "ahead_min": 10},
+  "keep_years": 6,
+  "file": ["ticket", "terms", "payment", "entry", "offers"]
+ },
+ "cinema": {
+  "clean_min": 15,
+  "ads_min": 20,
+  "day_from_min": 360,
+  "seen_bp": 9000,
+  "again_most_min": 20,
+  "public_min": 10,
+  "teacher_per": 15,
+  "wind_most_dms": 110,
+  "key": {"warn_h": 24, "stop_h": 3},
+  "group_pay_s": 600,
+  "damage": ["before", "after"],
+  "points_per_unit": 1
+ },
+ "say": "Every buyer sees who holds the money and what happens when the show does not take place."
+}

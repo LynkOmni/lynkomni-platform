@@ -47,7 +47,7 @@
   "ac_cards": "Kort å huske",
   "ac_cards_due": "Kort å repetere i dag: {n}",
   "ac_cards_rule": "Kort du kan, kommer tilbake senere. De andre kommer tilbake i morgen.",
-  "ac_cert_code": "Sjekk kode",
+  "ac_cert_code": "Kontrollkode",
   "ac_cert_expired": "Utløpt",
   "ac_cert_expiring": "Går snart ut",
   "ac_cert_rule": "Alle kan sjekke et kursbevis med koden. Det viser aldri resultatene dine.",

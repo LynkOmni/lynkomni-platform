@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Magtanong ngayon",
   "pm_card_next": "Susunod na magtatanong ang telepono o browser mo. Mababago mo ito anumang oras sa Mga Pahintulot.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Para pumili ng contact sa halip na i-type ito.",
   "pm_why_files": "Para ilakip ang mga dokumento at larawang pipiliin mo.",
   "pm_why_location": "Para ipakita ang malapit sa iyo, sundan ang isang delivery at ibahagi ang biyahe mo kapag hiniling mo.",
-  "pm_why_microphone": "Para mag-record ng voice message, tumawag at maghanap gamit ang boses.",
+  "pm_why_microphone": "Para tumawag at maghanap gamit ang boses.",
   "pm_why_motion": "Para sundan kung paano mo iniikot ang telepono.",
   "pm_why_nfc": "Para idikit ang card o telepono para magbayad o mag-check in.",
   "pm_why_not_allowed": "May-ari o manager lang ang nagpapalit nito.",

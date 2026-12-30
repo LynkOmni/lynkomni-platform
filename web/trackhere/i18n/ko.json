@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "다른 번호 찾기",
+  "kt_box": "영수증이나 번호표의 번호",
+  "kt_go": "보기",
+  "kt_how": "코드를 판독기에 대거나 아래 번호를 입력하세요.",
+  "kt_how_type": "코드 아래의 번호를 입력하세요.",
+  "kt_none": "이 번호를 찾을 수 없습니다.",
+  "kt_none_how": "확인하고 다시 입력하거나 직원에게 문의하세요.",
+  "kt_offline": "이 검색에는 인터넷이 필요합니다.",
+  "kt_offline_how": "잠시 후 다시 시도하거나 직원에게 문의하세요.",
+  "kt_phone": "이 코드는 본인 휴대전화에서 열립니다.",
+  "kt_phone_how": "휴대전화 카메라로 스캔하세요.",
+  "kt_private": "여기에는 단계만 표시되며 이름이나 주소는 표시되지 않습니다.",
+  "kt_sub": "주문, 배달 또는 번호표",
+  "kt_title": "주문 상태 보기"
+ }
+}

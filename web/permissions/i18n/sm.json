@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Fesili nei",
   "pm_card_next": "E fesili mai lau telefoni pe browser. E mafai ona e suia i soʻo se taimi i Faʻatagaga.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "E filifili ai se tagata nai lo le tusia.",
   "pm_why_files": "E faʻapipiʻi ai pepa ma ata e te filifilia.",
   "pm_why_location": "E faʻaali ai mea e latalata ia te oe, mulimuli i se tilivaina ma faʻasoa lau malaga pe a e talosaga.",
-  "pm_why_microphone": "E puʻe ai feʻau leo, vili ma suʻe i le leo.",
+  "pm_why_microphone": "E vili ma suʻe i le leo.",
   "pm_why_motion": "E mulimuli ai i le auala e te liliu ai lau telefoni.",
   "pm_why_nfc": "E paʻi ai se kata pe se telefoni e totogi pe ulufale ai.",
   "pm_why_not_allowed": "Na o le pule poʻo se pule faʻatonu e suia lenei mea.",

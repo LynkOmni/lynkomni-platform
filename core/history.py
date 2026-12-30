@@ -106,6 +106,26 @@ class History:
     def can_back(self):
         return bool(self.popups) or self.index > 0 or (self.outside and self.parent is not None)
 
+    def back_to(self):
+        """The address Back goes to, so the arrow can name it; None while a pop-up is open or nothing is behind."""
+        if self.popups:
+            return None
+        if self.index > 0:
+            return self.entries[self.index - 1]["address"]
+        return self.parent if self.outside else None
+
+    def arrive(self, behind):
+        """Opened from a link, an email, a notification, a QR code or a search result: the places above this page are built
+        behind it, the start page first, so Back walks up inside LynkOmni and never straight out of it."""
+        here = self.entries[self.index]
+        for a in behind:
+            if address_problems(a):
+                return {"did": "refused", "why": "secret_in_address", "names": address_problems(a)}
+        self.entries = [{"address": a, "kind": "page", "flow": None, "state": {}} for a in behind if a != here["address"]] + [here]
+        self.index = len(self.entries) - 1
+        self.popups, self.outside, self.parent = [], False, None
+        return {"did": "arrived", "behind": [e["address"] for e in self.entries[:-1]]}
+
     def can_forward(self):
         return not self.popups and self.index < len(self.entries) - 1
 
@@ -236,11 +256,13 @@ def run(script):
             r = h.forward()
         elif op == "complete":
             r = h.complete(step["flow"], step["address"])
+        elif op == "arrive":
+            r = h.arrive(step["behind"])
         elif op == "clear":
             r = h.clear(step["reason"], step["landing"])
         else:
             raise ValueError(op)
-        out.append({"result": r, **h.snapshot(), "can_back": h.can_back(), "can_forward": h.can_forward()})
+        out.append({"result": r, **h.snapshot(), "can_back": h.can_back(), "can_forward": h.can_forward(), "back_to": h.back_to()})
     return out
 
 

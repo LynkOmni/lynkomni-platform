@@ -1,3 +1,4 @@
+import { copyGives } from "../src/copyfield.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -36,7 +37,7 @@ test("launcher never hides a place: coming soon stays with its tag", () => {
 test("account menu masks the LynkID and offers switch, language, theme, security, help, sign out", () => {
   assert.equal(S.maskId("LOID-1234-5678-9012"), "LOID-1…9012");
   const m = S.accountMenu({ name: "Grace", lynkId: "LOID-1234-5678-9012", businesses: [{ id: "b1", name: "A", current: true }, { id: "b2", name: "B", current: false }], role: "owner", roles: ["owner", "cashier"], theme: "dark", language: "fr", region: "XX" }, t, icon);
-  assert.ok(!m.includes("LOID-1234-5678-9012") && m.includes("copy:lynkid") && m.includes("business:b2") && m.includes("role:cashier") && m.includes("shell:signout") && m.includes("go:security"));
+  assert.ok(!m.includes("LOID-1234-5678-9012") && copyGives(m) === "LOID-1234-5678-9012" && m.includes("business:b2") && m.includes("role:cashier") && m.includes("shell:signout") && m.includes("go:security"));
 });
 test("find or do anything: actions first on an empty query, prefix wins, diacritics ignored, keywords match", () => {
   const idx: S.Entry[] = [

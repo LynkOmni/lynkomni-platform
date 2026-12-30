@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Berikan pendapat Anda",
   "k_answer_sub": "Survei",
@@ -13,6 +13,7 @@
   "k_camera": "Kamera berfungsi",
   "k_choose": "Pilih yang Anda perlukan.",
   "k_home": "Mulai lagi",
+  "k_pay": "Bayar penyedia",
   "k_place": "Lokasi contoh",
   "k_reader": "Pembaca sidik jari tersambung",
   "k_ticket": "Ambil tiket",

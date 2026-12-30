@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Uten navnet mitt",
   "fk_back": "Tilbake til ideen min",
@@ -59,6 +59,7 @@
   "fk_open_case": "Åpne en supportsak",
   "fk_private_note": "Bare ansatte i LynkOmni ser vurderinger. De vises aldri for noen andre.",
   "fk_public": "Vis den på idétavlen",
+  "fk_qr": "Har du en idé som gjør dette bedre? Skann med telefonen.",
   "fk_rate": "Vurder denne tjenesten",
   "fk_rate_q": "Hvor bra er {service} for deg?",
   "fk_rated": "Takk for vurderingen.",

@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Oras na pinakamaraming tao",
+  "oc_e_how": "Mag-type ng buong bilang, o iwanang blangko ang kahon.",
+  "oc_e_room": "Hindi ito buong bilang mula 1 hanggang {n}.",
+  "oc_enough": "Pinakamataas na bilang sa 9 sa bawat 10 araw",
+  "oc_few": "Kulang pa ang mga araw. Kusang napupuno ang pahinang ito mula sa mga check-in at naitalang bisita.",
+  "oc_hour": "Oras",
+  "oc_l_busy": "Maraming tao",
+  "oc_l_full": "Puno",
+  "oc_l_nearly": "Halos puno",
+  "oc_l_over": "Lampas sa limitasyon",
+  "oc_l_quiet": "Tahimik",
+  "oc_now": "Nasa loob ngayon",
+  "oc_of": "{n} sa {most}",
+  "oc_open": "Ang hindi nag-check out ay binibilang nang hanggang {h} oras lang.",
+  "oc_over_hours": "Mga oras na lampas sa limitasyon",
+  "oc_room": "Pinakamaraming tao sa iisang oras",
+  "oc_room_help": "Iwanang blangko kung walang limitasyon. Hindi pinipigilan ng pinto ang sinuman; babala lang ang makikita ninyo rito.",
+  "oc_sample": "Mga halimbawang numero para subukan ang pahina. Lalabas dito ang sarili mong mga record kapag ginamit mo na ang serbisyo.",
+  "oc_title": "Gaano kapuno ang lugar",
+  "oc_top": "Pinakamataas na bilang hanggang ngayon",
+  "oc_total": "Mga kabuuan lang ang itinatago rito, hindi kailanman kung sino ang nasa loob.",
+  "oc_week": "Karaniwang linggo",
+  "oc_week_help": "Ang karaniwang bilang ng tao sa pinakamaraming taong sandali ng bawat oras, sa nakaraang {n} linggo. Blangko ang oras hanggang magkaroon ng {d} ganoong araw."
+ }
+}

@@ -19,7 +19,7 @@ export class QyRankBook {
 /** Share of voice: your visits from the words you follow, out of all of them. 10,000 parts are the whole. */
 export function qyVoice(rows: { word: string; mine: number; all: number }[]): { bp: number; mine: number; all: number; working: string } | null {
   const mine = rows.reduce((s, r) => s + r.mine, 0), all = rows.reduce((s, r) => s + r.all, 0); if (!all) return null;
-  return { bp: qyRound(mine * 10_000, all), mine, all, working: `(${rows.map((r) => r.mine).join(" + ")}) / (${rows.map((r) => r.all).join(" + ")}) = ${mine} / ${all}` };
+  return { bp: qyRound(mine * 10_000, all), mine, all, working: rows.length > 20 ? `${mine} / ${all}` : `(${rows.map((r) => r.mine).join(" + ")}) / (${rows.map((r) => r.all).join(" + ")}) = ${mine} / ${all}` };
 }
 
 // ---- why visits fell
@@ -69,6 +69,12 @@ export function qyBranch(at: { lat_e6: number; lng_e6: number }, points: QyPoint
   o.weak_areas = [...q].filter(([, [n, b]]) => b * 2 > n).sort((a, b) => b[1][1] * a[1][0] - a[1][1] * b[1][0]).map(([k]) => k); return o;
 }
 
+/** The same from a list of places, row by row from the north-west; 0 where the branch is not among the first ones shown. */
+export function qyBranchSpots(spots: readonly number[]): ReturnType<typeof qyBranch> {
+  const side = Math.round(Math.sqrt(QUERY_REG.grid.points)), h = (side - 1) / 2;
+  return qyBranch({ lat_e6: 0, lng_e6: 0 }, spots.map((p, i) => ({ lat_e6: h - Math.floor(i / side), lng_e6: (i % side) - h, position: p || null })));
+}
+
 // ---- what AI assistants answer
 export interface QyAnswer { question: string; assistant: string; time: number; named: boolean; cited: string[]; says: Record<string, string>; paid_by: "customer" }
 /** How often an assistant names you: lowest and highest over the times it was asked, never one figure pretending to be exact. */
@@ -97,16 +103,16 @@ export class QyRanges {
   constructor(list: string[]) { for (const r of list) { const [ip, m] = r.split("/"), a = qyIp4(ip!); if (a !== null) { const size = 2 ** (32 - Number(m ?? 32)), from = Math.floor(a / size) * size; this.v4.push([from, from + size - 1]); continue; } const b = qyIp6(ip!); if (b !== null) { const w = BigInt(128 - Number(m ?? 128)), from = (b >> w) << w; this.v6.push([from, from + (1n << w) - 1n]); } } this.v4.sort((a, b) => a[0] - b[0]); }
   has(ip: string): boolean { const a = qyIp4(ip); if (a !== null) { let l = 0, h = this.v4.length - 1; while (l <= h) { const m = (l + h) >> 1, r = this.v4[m]!; if (a < r[0]) h = m - 1; else if (a > r[1]) l = m + 1; else return true; } return false; } const b = qyIp6(ip); return b !== null && this.v6.some(([f, t]) => b >= f && b <= t); }
 }
-export interface QyLogSum { lines: number; broken: number; people: number; robots: Record<string, { real: number; fake: number; wasted: Record<string, number>; pages: Record<string, number> }> }
+export interface QyLogSum { lines: number; broken: number; people: number; robots: Record<string, { /** Counted by name only, because the owner's address ranges were not at hand. */ unchecked: number; real: number; fake: number; wasted: Record<string, number>; pages: Record<string, number> }> }
 /** Reads a server's log line by line and keeps totals only: no visitor's address stays. */
 export class QyLogReader {
   sum: QyLogSum = { lines: 0, broken: 0, people: 0, robots: {} }; private waste = new Set<number>(QUERY_REG.logs.waste_status); private known = new Map<string, boolean>();
-  constructor(private robots: { name: string; ranges: QyRanges }[]) { for (const r of robots) this.sum.robots[r.name] = { real: 0, fake: 0, wasted: {}, pages: {} }; }
+  constructor(private robots: { name: string; ranges: QyRanges | null }[]) { for (const r of robots) this.sum.robots[r.name] = { unchecked: 0, real: 0, fake: 0, wasted: {}, pages: {} }; }
   line(s: string): void {
     this.sum.lines++; const a = s.indexOf(" "), q = s.indexOf("\""), q2 = s.indexOf("\"", q + 1), last = s.lastIndexOf("\""), ua = s.lastIndexOf("\"", last - 1); if (a < 1 || q < 0 || q2 < 0 || ua <= q2) { this.sum.broken++; return; }
     const who = s.slice(ua + 1, last), r = this.robots.find((x) => who.includes(x.name)); if (!r) { this.sum.people++; return; }
-    const ip = s.slice(0, a), o = this.sum.robots[r.name]!, k = `${r.name} ${ip}`; let real = this.known.get(k); if (real === undefined) { real = r.ranges.has(ip); if (this.known.size > 100_000) this.known.clear(); this.known.set(k, real); }
-    if (!real) { o.fake++; return; } o.real++;
+    const ip = s.slice(0, a), o = this.sum.robots[r.name]!, k = `${r.name} ${ip}`; let real = this.known.get(k); if (r.ranges === null) real = true; else if (real === undefined) { real = r.ranges.has(ip); if (this.known.size > 100_000) this.known.clear(); this.known.set(k, real); }
+    if (!real) { o.fake++; return; } if (r.ranges) o.real++; else o.unchecked++;
     const p1 = s.indexOf(" ", q), p2 = s.indexOf(" ", p1 + 1), path = s.slice(p1 + 1, p2 < 0 || p2 > q2 ? q2 : p2), status = Number(s.slice(q2 + 2, q2 + 5)), why = this.waste.has(status) ? ["status_", status].join("") : path.includes("?") ? "address_with_extras" : null;
     if (why) o.wasted[why] = (o.wasted[why] ?? 0) + 1; const top = path.split("?")[0]!.split("/")[1] ?? "", part = `/${top}`; if (part in o.pages || Object.keys(o.pages).length < 200) o.pages[part] = (o.pages[part] ?? 0) + 1;
   }
@@ -114,5 +120,5 @@ export class QyLogReader {
 /** Logs are read in parts on many machines; the parts add up to the whole. */
 export function qyLogJoin(parts: QyLogSum[]): QyLogSum {
   const o: QyLogSum = { lines: 0, broken: 0, people: 0, robots: {} }, add = (a: Record<string, number>, b: Record<string, number>): void => { for (const [k, v] of Object.entries(b)) a[k] = (a[k] ?? 0) + v; };
-  for (const p of parts) { o.lines += p.lines; o.broken += p.broken; o.people += p.people; for (const [n, r] of Object.entries(p.robots)) { const x = (o.robots[n] ??= { real: 0, fake: 0, wasted: {}, pages: {} }); x.real += r.real; x.fake += r.fake; add(x.wasted, r.wasted); add(x.pages, r.pages); } } return o;
+  for (const p of parts) { o.lines += p.lines; o.broken += p.broken; o.people += p.people; for (const [n, r] of Object.entries(p.robots)) { const x = (o.robots[n] ??= { unchecked: 0, real: 0, fake: 0, wasted: {}, pages: {} }); x.unchecked += r.unchecked; x.real += r.real; x.fake += r.fake; add(x.wasted, r.wasted); add(x.pages, r.pages); } } return o;
 }

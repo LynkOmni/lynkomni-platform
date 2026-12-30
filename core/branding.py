@@ -90,7 +90,7 @@ def _mode(rgb, mode):
     fill, moved_fill = _toward(rgb, toward, fill_ok)
     on_fill = white if passes(white, fill, t) and contrast_x100(white, fill) >= contrast_x100(black, fill) else (
         black if passes(black, fill, t) else white)
-    ink, moved_ink = _toward(rgb, toward, lambda c: passes(c, page, t))
+    ink, moved_ink = _toward(rgb, toward, lambda c: all(passes(c, parse(token(b, mode)), t) for b in PAL["ink_on"]))
     subtle = mix(rgb, page, PAL["subtle_mix_pct"][mode])
     subtle, _ = _toward(subtle, page, lambda c: passes(text, c, t))
     return {"fill": hexs(fill), "on_fill": hexs(on_fill), "ink": hexs(ink), "subtle": hexs(subtle), "on_subtle": hexs(text)}, moved_fill or moved_ink
@@ -120,7 +120,7 @@ def all_pass(p):
         page = parse(token(PAL["modes"][mode]["page"], mode))
         m = {k: parse(v) for k, v in p[mode].items()}
         if not (passes(m["on_fill"], m["fill"], PAL["text_min_x10"]) and passes(m["fill"], page, PAL["ui_min_x10"])
-                and passes(m["ink"], page, PAL["text_min_x10"]) and passes(m["on_subtle"], m["subtle"], PAL["text_min_x10"])):
+                and all(passes(m["ink"], parse(token(b, mode)), PAL["text_min_x10"]) for b in PAL["ink_on"]) and passes(m["on_subtle"], m["subtle"], PAL["text_min_x10"])):
             return False
     return True
 

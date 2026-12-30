@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Khansela",
+  "or_e_both": "Akekho olungisa into aphinde ayigunyaze. Susa okukodwa kwalokhu.",
+  "or_e_name": "Bhala igama elinezinhlamvu ezingafika ku-{n} elingenayo enye indima.",
+  "or_e_nothing": "Khetha okungenani into eyodwa le ndima engayenza.",
+  "or_from": "Yakhelwe phezu kwe",
+  "or_intro": "Indima oyakha kwenye yezinhlanu. Ingenza okuncane, ingalokothi yenze okwengeziwe.",
+  "or_name": "Igama lendima",
+  "or_name_eg": "Umholi weshifu",
+  "or_new": "Indima entsha",
+  "or_plan": "Iza nohlelo lwe-Max nesivumelwano se-Enterprise.",
+  "or_remove": "Susa",
+  "or_save": "Londoloza",
+  "or_title": "Izindima zakho",
+  "or_used": "Abantu abanale ndima: {n}. Banike enye indima kuqala."
+ }
+}

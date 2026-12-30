@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Pitaj sada",
   "pm_card_next": "Zatim vas pita telefon ili pregledač. To možete promeniti bilo kada u Dozvolama.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Za izbor kontakta umesto upisivanja.",
   "pm_why_files": "Za prilaganje dokumenata i slika koje izaberete.",
   "pm_why_location": "Za prikaz onoga što je u blizini, praćenje dostave i deljenje putovanja kada to zatražite.",
-  "pm_why_microphone": "Za snimanje glasovnih poruka, pozive i glasovnu pretragu.",
+  "pm_why_microphone": "Za pozive i glasovnu pretragu.",
   "pm_why_motion": "Za praćenje načina na koji okrećete telefon.",
   "pm_why_nfc": "Za prislanjanje kartice ili telefona radi plaćanja ili prijave.",
   "pm_why_not_allowed": "Ovo menja samo vlasnik ili menadžer.",

@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Vollste Zeit",
+  "oc_e_how": "Geben Sie eine ganze Zahl ein oder lassen Sie das Feld leer.",
+  "oc_e_room": "Das ist keine ganze Zahl von 1 bis {n}.",
+  "oc_enough": "Höchstzahl an 9 von 10 Tagen",
+  "oc_few": "Es gibt noch nicht genug Tage. Diese Seite füllt sich von selbst aus Check-ins und angemeldeten Besuchern.",
+  "oc_hour": "Stunde",
+  "oc_l_busy": "Belebt",
+  "oc_l_full": "Voll",
+  "oc_l_nearly": "Fast voll",
+  "oc_l_over": "Über der Grenze",
+  "oc_l_quiet": "Ruhig",
+  "oc_now": "Jetzt drinnen",
+  "oc_of": "{n} von {most}",
+  "oc_open": "Wer nicht auscheckt, zählt höchstens {h} Stunden lang.",
+  "oc_over_hours": "Stunden über der Grenze",
+  "oc_room": "Höchstzahl der Personen zur gleichen Zeit",
+  "oc_room_help": "Lassen Sie das Feld leer, wenn es keine Grenze gibt. Die Tür hält nie jemanden auf; Sie sehen nur hier einen Hinweis.",
+  "oc_sample": "Beispielzahlen zum Ausprobieren der Seite. Ihre eigenen Daten erscheinen hier, sobald Sie den Dienst nutzen.",
+  "oc_title": "Wie voll der Ort ist",
+  "oc_top": "Höchste Zahl bisher",
+  "oc_total": "Hier werden nur Summen aufbewahrt, nie, wer drinnen war.",
+  "oc_week": "Eine übliche Woche",
+  "oc_week_help": "Die übliche Zahl der Personen im vollsten Moment jeder Stunde, in den letzten {n} Wochen. Eine Stunde bleibt leer, bis es {d} solche Tage gibt."
+ }
+}

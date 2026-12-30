@@ -59,7 +59,7 @@ let REFIT: (() => void) | undefined;
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tv"), screens: [$("#screen")], turn: S.turn, width: 724, sidewaysWidth: 460, shape: { width: 1920, height: 1080, device: "queue-display" } }, REFIT);
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); }
 function drawScreen(): void {
-  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = signHtml();
+  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.dataset["alone"] = ""; el.innerHTML = signHtml();
   const tl = $("#till"), l = P.lane(at())!; applyRoot(tl, W);
   const b = (a: string, k: string, off = false): string => `<button type="button" data-act="${a}"${off ? " disabled" : ""}>${esc(t(k))}</button>`;
   tl.innerHTML = `<h3>${esc(t("ga_s_play"))}</h3><div class="tbtns">${(["in", "out"] as const).map((x) => `<button type="button" data-act="lane:${x}" aria-pressed="${S.lane === x}">${esc(t(x === "in" ? "ga_lane_in" : "ga_lane_out", { n: x === "in" ? "1" : "3" }))}</button>`).join("")}</div>

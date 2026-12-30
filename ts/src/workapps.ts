@@ -3,6 +3,7 @@
  *  web/permissions, styles web/shell/permissions.css. Clicks carry data-wa, boxes data-wa-in. */
 import { ELSEWHERE } from "./elsewhere.generated.js";
 import { devEndpointProblem } from "./devrules.js";
+import { eyeFieldHtml, eyeWords } from "./eye.js";
 
 export type WaT = (k: string, v?: Record<string, string | number>) => string;
 export const WA_ROLES = ["manager", "accountant", "auditor", "staff"] as const;
@@ -66,7 +67,7 @@ export function workAppsHtml(w: WorkApps, look: WaLook): string {
   const row = (a: WaApp): string => {
     const more = w.open === a.id && a.on ? `<div class="pm-more"><fieldset class="pm-set"><legend>${wEsc(t("pm_wa_who"))}</legend>${WA_ROLES.map((r) => tick(`role:${a.id}:${r}`, w.who.roles.includes(r), t(`pm_role_${r}`))).join("")}</fieldset>${tick(`tells:${a.id}`, w.who.tells, t("pm_wa_tells"))}<div class="pm-row pm-start">${btn(`allow:${a.id}`, "pm_wa_keep")}</div>
       <h4>${wEsc(t("pm_wa_join"))}</h4>${a.joined ? `<p class="pm-note">${wEsc(t("pm_wa_told", { n: look.num(a.joined.told) }))}</p><div class="pm-row pm-start">${btn(`disconnect:${a.id}`, "pm_wa_disconnect")}</div>`
-        : `<p class="pm-note">${wEsc(t("pm_wa_join_how"))}</p><div class="pm-fields"><label class="pm-field" for="waAddress"><span>${wEsc(t("pm_wa_address"))}</span><input id="waAddress" data-wa-in="address" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://app.example.com/scim" value="${wEsc(w.typed["address"] ?? "")}"${dis}></label><label class="pm-field" for="waSecret"><span>${wEsc(t("pm_wa_secret"))}</span><input id="waSecret" type="password" data-sensitive data-wa-in="secret" dir="ltr" autocomplete="off" value="${wEsc(w.typed["secret"] ?? "")}"${dis}></label></div><div class="pm-row pm-start">${btn(`connect:${a.id}`, "pm_wa_connect")}</div>`}</div>` : "";
+        : `<p class="pm-note">${wEsc(t("pm_wa_join_how"))}</p><div class="pm-fields"><label class="pm-field" for="waAddress"><span>${wEsc(t("pm_wa_address"))}</span><input id="waAddress" data-wa-in="address" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://app.example.com/scim" value="${wEsc(w.typed["address"] ?? "")}"${dis}></label><div class="pm-field"><label for="waSecret">${wEsc(t("pm_wa_secret"))}</label>${eyeFieldHtml(t, { id: "waSecret", words: eyeWords(t, t("pm_wa_secret")), attrs: `data-wa-in="secret" dir="ltr" autocomplete="off" value="${wEsc(w.typed["secret"] ?? "")}"${dis}` })}</div></div><div class="pm-row pm-start">${btn(`connect:${a.id}`, "pm_wa_connect")}</div>`}</div>` : "";
     return `<li class="pm-item pm-wa"><div class="pm-what"><strong data-names="off">${wEsc(a.name)}</strong><span class="pm-for" data-names="off">${wEsc(t("wy_el_run", { name: a.company }))}</span><span class="pm-for">${wEsc(t("pm_wa_gets", { facts: a.facts.map((f) => t(FACT[f]!)).join(", ") }))}</span>${a.on ? `<span class="pm-for">${wEsc(t("pm_wa_using", { n: look.num(a.using) }))}</span>` : ""}</div>
       <div class="pm-row">${a.on ? `<button type="button" class="secondary" data-item="people" data-wa="open:${wEsc(a.id)}" aria-expanded="${w.open === a.id}">${wEsc(t("pm_right_admin"))}</button>${btn(`stop:${a.id}`, "pm_wa_stop")}` : btn(`allow:${a.id}`, "pm_wa_allow", "primary")}</div>${more}</li>`;
   };

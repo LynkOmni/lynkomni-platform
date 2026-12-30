@@ -1,6 +1,7 @@
 """The Business app as the blueprint lays it out (41 E, with 42 C, 42 I and 44 L row 3): catalog/business-app.v1.json lists every
 screen with what it must hold and its address. The merchant phone emulator must show each screen, with each item, at its
 address, for the business types that have it, with no script error. Needs Playwright with Chromium (CI's layout job)."""
+from tests.waits import tick
 import json, os, unittest
 from tests.phone_sample import fill_phone, pass_age, sign_in_business
 
@@ -23,8 +24,17 @@ class Register(unittest.TestCase):
         with open(os.path.join(ROOT, "web", "emulators", "merchant-phone", "app.ts"), encoding="utf-8") as f:
             app = f.read()
         hubs = _re.findall(r'(\w+): "lynk', _re.search(r"const OF_HUB[^{]*\{([^}]*)\}", app).group(1))
-        line = next(x for x in app.splitlines() if "extra = officeHub(id, OF_HUB[id]!)" in x)
+        line = "\n".join(x for x in app.splitlines() if "officeHub(id, OF_HUB[id]!)" in x and x.lstrip().startswith("case "))   # its own case, or the shared one
         self.assertEqual([h for h in hubs if f'case "{h}"' not in line and not _re.search(rf'case "{h}":[^\n]*(?:extra|return)', app)], [])
+
+    def test_a_message_that_goes_never_draws_the_page_again(self):
+        """Only the message goes (ts/src/emulator.ts toastGone): the reader keeps the place, what is being typed and the press (found on CI,
+        25 December 2026)."""
+        for f in sorted(os.listdir(os.path.join(ROOT, "web", "emulators"))):
+            path = os.path.join(ROOT, "web", "emulators", f, "app.ts")
+            if os.path.isfile(path):
+                with open(path, encoding="utf-8") as h:
+                    self.assertNotRegex(h.read(), r'(?:flash|toast) = (?:""|null); draw\(\); \}, \d', f)
 
     def test_every_screen_has_an_address_in_the_address_map(self):
         paths = set(ADDR["app_paths"]) | {"/"}
@@ -43,6 +53,27 @@ class Register(unittest.TestCase):
 
 @unittest.skipUnless(sync_playwright and os.path.isfile(PHONE), "Playwright with Chromium is needed")
 class Screens(unittest.TestCase):
+    def test_a_page_opens_where_it_can_be_seen_and_a_tap_keeps_the_place(self):
+        """Every office section: a tap on its row shows the page, a tap in the page never throws the reader back to the top, and Back
+        brings the place back (25 December 2026)."""
+        top = "document.querySelector('#app .body').scrollTop"
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1280, "height": 1000}, reduced_motion="reduce")
+            pg.goto("file://" + PHONE); pg.wait_for_selector("html[data-ready]", state="attached"); pg.wait_for_timeout(1200)
+            for page in ("sch_register", "prp_leases", "inv_einvoice", "gr_forms"):
+                pg.evaluate(f"__go('{page}')"); pg.wait_for_timeout(500)
+                pg.evaluate(f"document.querySelector('[data-act=\"page:{page}\"]').click()"); pg.wait_for_timeout(300)
+                seen = pg.evaluate("(() => { const r = document.querySelector('.of-phone h1').getBoundingClientRect(), v = document.querySelector('#app .body').getBoundingClientRect(); return r.top >= v.top - 1 && r.bottom <= v.bottom; })()")
+                self.assertTrue(seen, f"{page}: the page opens out of sight")
+                at = pg.evaluate(top); self.assertGreater(at, 0, page)
+                pg.evaluate("document.querySelector('.of-phone button[data-act^=\"of:\"]').click()"); pg.wait_for_timeout(300)
+                self.assertGreater(pg.evaluate(top), 0, f"{page}: a tap throws the reader back to the top")
+            pg.evaluate("__go('prp_leases')"); pg.wait_for_timeout(300); pg.evaluate("document.querySelector('[data-act=\"page:prp_leases\"]').click()"); pg.wait_for_timeout(300)
+            at = pg.evaluate(top); pg.evaluate("__go('sales_today')"); pg.wait_for_timeout(300); pg.click("#hBack"); pg.wait_for_timeout(500)
+            self.assertAlmostEqual(pg.evaluate(top), at, delta=60)
+            b.close()
+
     def test_every_screen_and_item_is_shown_at_its_address(self):
         missing, errors = {}, []
         with sync_playwright() as p:
@@ -223,7 +254,7 @@ class Screens(unittest.TestCase):
             pg.select_option("#cRole", "manager")
             self.assertEqual(pg.locator('#display [data-act^="m3req:approve:"]').count(), 1, "another manager or the owner confirms it")
             pg.select_option("#cRole", "owner")
-            pg.check('#display [data-in="la:pause"]')
+            tick(pg, '#display [data-in="la:pause"]')
             pg.click('#display [data-act="la:try:price"]')
             self.assertEqual(pg.locator("#display .at-stopped").count(), 1, "Pause LynkAssist actions stops every action")
             pg.click('#display [data-item="assist_preview"] [data-act="la:deny"]')

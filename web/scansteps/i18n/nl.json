@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Stap wijzigen",
+  "sc_code": "Code van de klant",
+  "sc_count": "{n} gemarkeerd",
+  "sc_how": "Kies de stap één keer en scan daarna het ene na het andere.",
+  "sc_same": "{item} is al gemarkeerd als {step}.",
+  "sc_stop": "Te veel foute codes. Vraag het een leidinggevende.",
+  "sc_unknown": "Deze code hoort bij niets dat u hier kunt markeren.",
+  "sc_wrong": "Deze code klopt niet. Probeer het opnieuw."
+ }
+}

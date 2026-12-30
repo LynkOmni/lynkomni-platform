@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hr",
+ "native": "Hrvatski",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Potraži drugi broj",
+  "kt_box": "Broj na računu ili listiću",
+  "kt_go": "Prikaži",
+  "kt_how": "Prinesite kôd čitaču ili upišite broj ispod njega.",
+  "kt_how_type": "Upišite broj ispod kôda.",
+  "kt_none": "Ne nalazimo ovaj broj.",
+  "kt_none_how": "Provjerite ga i upišite ponovno ili pitajte osoblje.",
+  "kt_offline": "Za ovu je pretragu potreban internet.",
+  "kt_offline_how": "Pokušajte ponovno malo kasnije ili pitajte osoblje.",
+  "kt_phone": "Ovaj se kôd otvara na vašem telefonu.",
+  "kt_phone_how": "Skenirajte ga kamerom telefona.",
+  "kt_private": "Ovdje se vide samo koraci, nikada ime ni adresa.",
+  "kt_sub": "Narudžba, dostava ili broj u redu",
+  "kt_title": "Prati narudžbu"
+ }
+}

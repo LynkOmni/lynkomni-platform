@@ -86,6 +86,7 @@ test("HOM-10 200 homes of 80 owners: every statement right to the last cent", ()
   const ids = S.flatMap((s, i) => [w.book(s, { date: "2027-02-02", nights: 1 + (i % 5), guests: 1 }, `a${i}`, true, i % 3 ? "lynkbooking" : "own_link"), w.book(s, { date: "2027-02-12", nights: 3, guests: 1 }, `b${i}`)]); for (const id of [...ids].sort((a, b) => w.B.get(a)!.from - w.B.get(b)!.from)) w.enter(id); w.L.cost({ service: S[5]!, date: "2027-02-20", what: "Tap", amount: 4300 });
   // counted again without the engine
   const mine = new Map<string, number>(); let all = 0, com = 0, keys = 0; S.forEach((_, i) => { const p = 7000 + 37 * i, o = `own${i % 80}`; for (const [n, c] of [[1 + (i % 5), i % 3 > 0], [3, false]] as const) { const inc = p * n, co = c ? Math.floor((inc * 800 + 5000) / 10000) : 0, k = Math.floor(((inc - co - 2500) * 1750 + 5000) / 10000); all += inc; com += co; keys += k; mine.set(o, (mine.get(o) ?? 0) + inc - co - 2500 - k); } }); mine.set("own5", mine.get("own5")! - 4300);
+  w.go("2027-02-14", 9); assert.equal(w.L.statement("own1", "2027-02-01", "2027-02-28").lines.length < 5, true); w.go("2027-03-01", 9);                                           // a stay that has not ended is not on a statement yet
   const st = [...mine.keys()].map((o) => ({ o, s: w.L.statement(o, "2027-02-01", "2027-02-28") })); for (const { o, s } of st) assert.equal(s.owner, mine.get(o), o); const sum = (f: (x: (typeof st)[number]["s"]) => number): number => st.reduce((n, x) => n + f(x.s), 0);
   assert.deepEqual([st.length, sum((x) => x.lines.length), sum((x) => x.income), sum((x) => x.commission), sum((x) => x.others)], [80, 400, all, com, keys + 400 * 2500]); assert.equal(sum((x) => x.income), sum((x) => x.commission + x.others + x.owner) + 4300);
 });
@@ -198,4 +199,10 @@ test("a village shares the income of 25 homes by nights, meals and a common fund
 });
 test("a guest who arrives after midnight still gets a room for tonight, until six", () => {
   const w = make("2027-01-10"), s = w.home("Flat", 2, 5000), a = { date: "2027-01-10", nights: 1, guests: 1 }; w.go("2027-01-11", 1); assert.equal(w.B.can(s, a), null); w.go("2027-01-11", 6); assert.equal(w.B.can(s, a), "past");
+});
+test("a guest already there moves at once: the nights slept keep their price, the rest comes back, never more to pay", () => {
+  const w = make("2027-07-01", 16), s = w.home("Flat A", 2, 10000), t = w.home("Flat B", 2, 13000), id = w.book(s, { date: "2027-07-01", nights: 5, guests: 2 }); w.enter(id); w.go("2027-07-03", 10);
+  const r = w.L.moveNow(id, "d"); assert.ok(r.ok, r.why);                                       // slept 1 and 2 July: 200.00 kept; 3 nights of 100.00 come back; Flat B costs 3 x 130.00 = 390.00, the guest pays 300.00, the host 90.00
+  assert.deepEqual([w.B.get(id)!.quote.total, r.owed_back, r.move!.guest_pays, r.host_pays, w.B.get(r.new_id!)!.service, w.L.moves.get(id)!.new_id], [20000, 30000, 30000, 9000, t, r.new_id]);
+  assert.equal(w.L.moveNow(id, "d").ok, false); const x = w.book(s, { date: "2027-07-04", nights: 1, guests: 2 }, "h"); assert.equal(w.B.get(x)!.state, "confirmed");   // Flat A is free again
 });

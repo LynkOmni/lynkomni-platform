@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Schritt ändern",
+  "sc_code": "Code des Kunden",
+  "sc_count": "{n} markiert",
+  "sc_how": "Wählen Sie den Schritt einmal, dann scannen Sie eins nach dem anderen.",
+  "sc_same": "{item} ist schon als {step} markiert.",
+  "sc_stop": "Zu viele falsche Codes. Fragen Sie eine Führungskraft.",
+  "sc_unknown": "Dieser Code gehört zu nichts, was Sie hier markieren können.",
+  "sc_wrong": "Dieser Code stimmt nicht. Versuchen Sie es noch einmal."
+ }
+}

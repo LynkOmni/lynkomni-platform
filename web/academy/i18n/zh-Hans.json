@@ -47,7 +47,7 @@
   "ac_cards": "记忆卡片",
   "ac_cards_due": "今天要复习的卡片：{n}",
   "ac_cards_rule": "您会的卡片以后再出现。其他的明天再出现。",
-  "ac_cert_code": "核验编码",
+  "ac_cert_code": "核验码",
   "ac_cert_expired": "已到期",
   "ac_cert_expiring": "即将到期",
   "ac_cert_rule": "任何人都可以用证书代码核对证书。您的分数绝不显示。",

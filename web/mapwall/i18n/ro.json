@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "La aproximativ {d}",
+  "mw_help": "{name} are nevoie de ajutor",
+  "mw_here": "Sunteți aici",
+  "mw_map": "Harta locului",
+  "mw_moving": "Pe drum",
+  "mw_needs": "Apel de ajutor",
+  "mw_none": "Niciun vehicul nu a raportat încă.",
+  "mw_offline": "Sunteți offline. Acestea sunt ultimele locuri cunoscute.",
+  "mw_parked": "Staționează de la {time}",
+  "mw_private": "Niciun client nu poate vedea acest ecran",
+  "mw_rule": "Arată unde sunt vehiculele dvs. Folosiți doar acolo unde niciun client nu poate vedea ecranul.",
+  "mw_silent": "Niciun semnal de la {time}",
+  "mw_vehicles": "Vehicule"
+ }
+}

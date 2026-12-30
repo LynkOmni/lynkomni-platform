@@ -6,7 +6,7 @@
  "native": "Français",
  "source_sha256": "3cd0027a7bba56669d0afbba408ef9674f87dd8cc280732bbe1817b5dae628fa",
  "texts": {
-  "gpo_allow": "Demander à un gérant de le laisser sortir",
+  "gpo_allow": "Demander à un responsable de le laisser sortir",
   "gpo_allowed": "Approuvé par {name}",
   "gpo_away": "Dehors",
   "gpo_back_in": "Il est revenu",

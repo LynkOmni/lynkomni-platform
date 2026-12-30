@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Hora mais movimentada",
+  "oc_e_how": "Escreva um número inteiro ou deixe a caixa vazia.",
+  "oc_e_room": "Isto não é um número inteiro de 1 a {n}.",
+  "oc_enough": "Número máximo em 9 de cada 10 dias",
+  "oc_few": "Ainda não há dias suficientes. Esta página preenche-se sozinha com os registos de entrada e os visitantes registados.",
+  "oc_hour": "Hora",
+  "oc_l_busy": "Movimentado",
+  "oc_l_full": "Cheio",
+  "oc_l_nearly": "Quase cheio",
+  "oc_l_over": "Acima do limite",
+  "oc_l_quiet": "Calmo",
+  "oc_now": "Lá dentro agora",
+  "oc_of": "{n} de {most}",
+  "oc_open": "Quem não regista a saída conta durante {h} horas, no máximo.",
+  "oc_over_hours": "Horas acima do limite",
+  "oc_room": "Máximo de pessoas ao mesmo tempo",
+  "oc_room_help": "Deixe vazio se não houver limite. A porta nunca impede ninguém; só vê um aviso aqui.",
+  "oc_sample": "Números de exemplo para testar a página. Seus próprios registros aparecem aqui assim que você usar o serviço.",
+  "oc_title": "Ocupação do local",
+  "oc_top": "Número mais alto até agora",
+  "oc_total": "Aqui só se guardam totais, nunca quem estava lá dentro.",
+  "oc_week": "Uma semana habitual",
+  "oc_week_help": "O número habitual de pessoas no momento mais movimentado de cada hora, nas últimas {n} semanas. Uma hora fica vazia até haver {d} dias assim."
+ }
+}

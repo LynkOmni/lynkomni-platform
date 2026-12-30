@@ -1,0 +1,4 @@
+{
+ "rule": "Works with LynkOmni (DRIVER UPDATE D6, D32, D57): the makers' models that passed the self-test and LynkOmni's own check, as services/maker_profiles.py works_with() gives them. The cloud writes this list before the pages are built; nobody types a model here, and no place on it can be bought.",
+ "models": []
+}

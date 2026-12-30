@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a917831a84dff4f9b44b1c228ba91ec2e5a6b237a521ac6bc532c3057ed6b0c4",
+ "source_sha256": "0a26582e7886b42bcf8e690288863e61b3e93acefd07baed958bdc72494c8c68",
  "texts": {
   "scr_a_after_hours": "S-a mișcat în afara orelor sale",
   "scr_a_crash": "S-a detectat o coliziune și nu a răspuns nimeni",
@@ -12,6 +12,7 @@
   "scr_a_gone_silent": "A încetat să raporteze",
   "scr_a_jamming": "Pozițiile sale nu mai aveau sens",
   "scr_a_moved_without_owner": "S-a mișcat în timp ce era supravegheat",
+  "scr_a_not_heard": "Nimeni nu are vești de la această persoană",
   "scr_a_power_cut": "Localizatorul a pierdut alimentarea vehiculului",
   "scr_a_seal_broken": "Un sigiliu a fost rupt",
   "scr_a_shock": "A primit o lovitură",
@@ -48,6 +49,11 @@
   "scr_k_sos": "Apel de ajutor",
   "scr_k_tamper": "Intervenție neautorizată",
   "scr_k_theft": "Posibil furt",
+  "scr_mp_all": "Arată tot",
+  "scr_mp_places": "Locurile dumneavoastră",
+  "scr_mp_rule": "Doar lucrurile dumneavoastră cu un incident deschis, locurile dumneavoastră și avertizările oficiale. Niciodată o persoană.",
+  "scr_mp_tab": "Hartă",
+  "scr_mp_things": "Lucruri cu un incident",
   "scr_need_how": "Scrieți-o în casetă, apoi încercați din nou.",
   "scr_need_text": "Este nevoie de o notă.",
   "scr_nobody": "Nu l-a preluat încă nimeni",
@@ -118,8 +124,6 @@
   "scr_so_silent": "Acesta este un apel de ajutor tăcut.",
   "scr_so_silent_how": "Nu sunați și nu scrieți acestei persoane: ar putea fi pusă în pericol.",
   "scr_so_tracker": "De la un dispozitiv de urmărire",
-  "title": "Camera de control LynkSentry",
-  "scr_a_not_heard": "Nimeni nu are vești de la această persoană",
   "scr_te_alone": "Nimeni altcineva",
   "scr_te_ask": "Cereți-le să meargă",
   "scr_te_back": "S-a întors",
@@ -152,6 +156,7 @@
   "scr_te_spoke": "Am vorbit cu {name}: totul e bine",
   "scr_te_tab": "Echipe pe teren",
   "scr_te_two": "Nimeni nu duce singur buletine de vot sau numerar.",
-  "scr_te_two_how": "Alegeți altă persoană."
+  "scr_te_two_how": "Alegeți altă persoană.",
+  "title": "Camera de control LynkSentry"
  }
 }

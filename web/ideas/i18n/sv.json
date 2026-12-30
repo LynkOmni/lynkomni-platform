@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Utan mitt namn",
   "fk_back": "Tillbaka till min idé",
@@ -59,6 +59,7 @@
   "fk_open_case": "Öppna ett supportärende",
   "fk_private_note": "Bara personal på LynkOmni ser betyg. De visas aldrig för någon annan.",
   "fk_public": "Visa den på idétavlan",
+  "fk_qr": "Har du en idé om hur det här kan bli bättre? Skanna med telefonen.",
   "fk_rate": "Betygsätt tjänsten",
   "fk_rate_q": "Hur bra är {service} för dig?",
   "fk_rated": "Tack för ditt betyg.",

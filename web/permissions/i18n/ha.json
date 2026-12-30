@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "Tambaya yanzu",
   "pm_card_next": "Daga nan wayarka ko burauza za ta tambaye ka. Za ka iya canza shi a kowane lokaci a Izini.",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "Don zaɓar wani maimakon rubuta shi.",
   "pm_why_files": "Don haɗa takardu da hotunan da ka zaɓa.",
   "pm_why_location": "Don nuna abin da ke kusa da kai, bin isar da kaya da raba tafiyarka idan ka nema.",
-  "pm_why_microphone": "Don naɗar saƙon murya, yin kira da nema da murya.",
+  "pm_why_microphone": "Don yin kira da nema da murya.",
   "pm_why_motion": "Don bin yadda kake juya wayarka.",
   "pm_why_nfc": "Don taɓa kati ko waya don biya ko shiga.",
   "pm_why_not_allowed": "Mai shi ko manaja ne kaɗai ke canza wannan.",

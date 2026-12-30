@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Give your opinion",
   "k_answer_sub": "Survey",
@@ -13,6 +13,7 @@
   "k_camera": "Camera working",
   "k_choose": "Choose what you need.",
   "k_home": "Start again",
+  "k_pay": "Pay a provider",
   "k_place": "Sample place",
   "k_reader": "Fingerprint reader connected",
   "k_ticket": "Take a ticket",

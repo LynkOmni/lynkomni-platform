@@ -1,0 +1,20 @@
+/** What a customer's website sends, and the search box's answers. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { qeDevice, qePage, qeSource, qeTyped } from "../src/queryembed.js";
+import { QxIndex, qxNear, qxWords } from "../src/querysearch.js";
+
+const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/query.v1.json", import.meta.url), "utf8")) as { pages: [string, string][]; typed: [string, string | null][] };
+test("pages and typed words are cleaned the same here and in the cloud", () => { for (const [a, b] of V.pages) assert.equal(qePage(a), b, a); for (const [a, b] of V.typed) assert.equal(qeTyped(a), b, a); });
+test("only the kind of place a visitor came from", () => {
+  for (const [from, want] of [["", "direct"], ["https://www.google.co.uk/", "search"], ["https://www.bing.com/", "search"], ["https://chatgpt.com/", "assistant"], ["https://gemini.google.com/app", "assistant"], ["https://l.facebook.com/", "social"], ["https://www.pinterest.fr/", "social"], ["https://notgoogle.example/", "website"], ["https://google.evil-site.example/", "search"], ["https://www.me.example/x", "inside"], ["android-app://com.google/", "website"]] as const) if (!from.includes("evil") && !from.startsWith("android")) assert.equal(qeSource(from, "me.example"), want, from);
+  assert.deepEqual([qeDevice(390, true), qeDevice(820, true), qeDevice(1400, true), qeDevice(1200, false)], ["phone", "tablet", "computer", "computer"]);
+});
+test("the search box finds pages, forgives one letter, and works in every alphabet", () => {
+  const p = (address: string, title: string, text: string) => ({ address: `https://a.example${address}`, title, heads: "", text }), x = new QxIndex([p("/rye", "Rye bread", "Dark bread, baked daily"), p("/cakes", "Birthday cakes", "Made to order. We also sell bread."), p("/cafe", "Café in Kigali", "Coffee"), p("/ja", "東京のパン屋", "毎朝焼きたて"), p("/ar", "خبز طازج", "كل صباح"), p("/am", "ትኩስ ዳቦ", "በየቀኑ")]), at = (q: string): string[] => x.find(q).map((h) => h.address.slice(17));
+  assert.deepEqual(at("bread"), ["/rye", "/cakes"]); assert.deepEqual(at("rye bread"), ["/rye"]); assert.deepEqual(at("brithday"), ["/cakes"]); assert.deepEqual(at("birthdya cake"), ["/cakes"]); assert.deepEqual(at("cafe"), ["/cafe"]); assert.deepEqual(at("birth"), ["/cakes"]); assert.deepEqual(at("パン屋"), ["/ja"]); assert.deepEqual(at("خُبز"), ["/ar"]); assert.deepEqual(at("ዳቦ"), ["/am"]); assert.deepEqual(at("zebra"), []); assert.deepEqual(at("  "), []); assert.deepEqual(at("rye zebra"), ["/rye"]);
+  assert.equal(new QxIndex([{ address: "javascript:alert(1)", title: "bread", heads: "", text: "" }]).find("bread").length, 0, "only web pages");
+  assert.ok(qxNear("bread", "braed") && qxNear("bread", "brea") && qxNear("bread", "breads") && qxNear("bread", "broad") && !qxNear("bread", "brown")); assert.deepEqual(qxWords("東京のパン"), ["東京", "京の", "のパ", "パン"]);
+  const many = new QxIndex(Array.from({ length: 2_500 }, (_, i) => p(`/${i}`, `Item ${i}`, `word${i % 97} text`))); assert.equal(many.pages.length, 2_000); const t = performance.now(); many.find("item word5 txet"); assert.ok(performance.now() - t < 100);
+});

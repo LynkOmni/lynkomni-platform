@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "agreed": "2026-12-25 (build section 13; LynkAttend's gap occupancy_analytics)",
+ "rule": "How full a place is, now and over time, counted only from LynkAttend's own check-ins and signed-in visitors. Only totals for each hour are kept, never who was inside. Every number says how many people were inside at the busiest moment of that hour, on the place's own clock. A usual week needs at least least_days days of the same weekday with that hour, and is never guessed before. A day nobody came is not counted: the place was closed. A person without a check-out counts for at most open_hours hours. The most people allowed is the business's own number, never one from LynkOmni. The door never stops anyone because of it. Only managers and the owner see this page. The numbers here are placeholders until the owner changes them.",
+ "weeks": 8,
+ "least_days": 3,
+ "open_hours": 16,
+ "levels": [["quiet", 0], ["busy", 50], ["nearly", 80], ["full", 100]],
+ "usual_percent": 90,
+ "room_max": 100000,
+ "settle_days": 35
+}

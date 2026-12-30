@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Panggil lagi",
+  "ob_cancel": "Batalkan pesanan",
+  "ob_collected": "Diambil",
+  "ob_look": "Nomor Anda ada di struk Anda",
+  "ob_mark_ready": "Siap",
+  "ob_missed": "Silakan tanya di konter",
+  "ob_new": "Pesanan baru",
+  "ob_not_ready": "Belum siap",
+  "ob_page": "{n} dari {total}",
+  "ob_prep_none": "Tidak ada pesanan yang menunggu",
+  "ob_preparing": "Sedang disiapkan",
+  "ob_ready": "Siap diambil",
+  "ob_ready_none": "Belum ada yang siap",
+  "ob_say": "Pesanan {n} sudah siap. Silakan diambil.",
+  "ob_stale": "Layar ini belum diperbarui. Silakan tanya di konter.",
+  "ob_undo": "Urungkan",
+  "ob_wait": "Sekitar {n} menit"
+ }
+}

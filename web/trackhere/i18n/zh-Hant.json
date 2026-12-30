@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "查詢其他號碼",
+  "kt_box": "收據或排隊號上的號碼",
+  "kt_go": "顯示",
+  "kt_how": "請將代碼對準讀取器，或輸入代碼下方的號碼。",
+  "kt_how_type": "請輸入代碼下方的號碼。",
+  "kt_none": "找不到這個號碼。",
+  "kt_none_how": "請核對後重新輸入，或詢問工作人員。",
+  "kt_offline": "此查詢需要連上網路。",
+  "kt_offline_how": "請稍後再試，或詢問工作人員。",
+  "kt_phone": "此代碼需在您自己的手機上開啟。",
+  "kt_phone_how": "請用手機相機掃描。",
+  "kt_private": "這裡只顯示步驟，從不顯示姓名或地址。",
+  "kt_sub": "訂單、配送或排隊號",
+  "kt_title": "查詢訂單進度"
+ }
+}

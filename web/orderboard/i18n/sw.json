@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Ita tena",
+  "ob_cancel": "Ghairi oda",
+  "ob_collected": "Imechukuliwa",
+  "ob_look": "Nambari yako iko kwenye risiti yako",
+  "ob_mark_ready": "Tayari",
+  "ob_missed": "Tafadhali uliza kaunta",
+  "ob_new": "Oda mpya",
+  "ob_not_ready": "Bado haiko tayari",
+  "ob_page": "{n} kati ya {total}",
+  "ob_prep_none": "Hakuna oda inayosubiri",
+  "ob_preparing": "Inaandaliwa",
+  "ob_ready": "Tayari kuchukuliwa",
+  "ob_ready_none": "Hakuna kilicho tayari bado",
+  "ob_say": "Oda {n} iko tayari. Tafadhali ichukue.",
+  "ob_stale": "Skrini hii haijasasishwa. Tafadhali uliza kaunta.",
+  "ob_undo": "Tendua",
+  "ob_wait": "Takriban dakika {n}"
+ }
+}

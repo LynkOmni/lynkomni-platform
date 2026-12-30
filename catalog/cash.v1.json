@@ -256,6 +256,15 @@
    "offline": true,
    "build_section": "9B",
    "status": "planned"
+  },
+  {
+   "id": "food_at_the_place",
+   "what": "Food and drinks brought to somebody's place in a hall, paid when they are handed over (LynkLayout 47)",
+   "service": "lynkbooking",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 8,
+   "status": "planned"
   }
  ],
  "not_applicable": [

@@ -1,0 +1,27 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fa",
+ "native": "فارسی",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "صدا زدن دوباره",
+  "ob_cancel": "لغو سفارش",
+  "ob_collected": "دریافت شد",
+  "ob_look": "شماره شما روی رسیدتان است",
+  "ob_mark_ready": "آماده",
+  "ob_missed": "لطفاً از پیشخوان بپرسید",
+  "ob_new": "سفارش جدید",
+  "ob_not_ready": "هنوز آماده نیست",
+  "ob_page": "{n} از {total}",
+  "ob_prep_none": "سفارشی در انتظار نیست",
+  "ob_preparing": "در حال آماده‌سازی",
+  "ob_ready": "آماده تحویل",
+  "ob_ready_none": "هنوز چیزی آماده نیست",
+  "ob_say": "سفارش {n} آماده است. لطفاً تحویل بگیرید.",
+  "ob_stale": "این صفحه به‌روز نیست. لطفاً از پیشخوان بپرسید.",
+  "ob_undo": "واگرد",
+  "ob_wait": "حدود {n} دقیقه"
+ }
+}

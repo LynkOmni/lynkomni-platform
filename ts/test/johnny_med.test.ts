@@ -6,9 +6,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { LiveMed, MED_CHECKS, medTheatre } from "../src/medcare.js";
-import type { MedCase, MedColour, MedList, MedOp, MedStaff } from "../src/medcare.js";
+import type { MedCase, MedColour, MedLaw, MedList, MedOp, MedStaff } from "../src/medcare.js";
 import { LiveCover, LiveSupply, medCareMonth, medCoverMonth } from "../src/medlink.js";
 import type { MedPlan } from "../src/medlink.js";
+import { LivePharmacy } from "../src/medpharm.js";
+import { LiveListening } from "../src/medjourney.js";
 import { MedDrive, MedOutbreak, medCounts, medDraft, medEvent, medMoveIn, medMoveOut, medPrivate, medReadOut, medRounds, medScanBack, medTravelRead } from "../src/medreach.js";
 import type { MedForm, MedOld, MedVisit } from "../src/medreach.js";
 
@@ -51,6 +53,23 @@ test("MED-02: twelve hospitals in four countries on one kind of record, each cou
   assert.deepEqual(sum, [{ cur: "AAA", patients: 15, owed: 15_000 }, { cur: "BBB", patients: 18, owed: 18_000 }, { cur: "CCC", patients: 21, owed: 21_000 }, { cur: "DDD", patients: 24, owed: 24_000 }]);
   assert.equal(sum.reduce((s, x) => s + x.patients, 0), 78);         // 1 + 2 + ... + 12
   const p = h[0]!.m.patients()[0]!; assert.equal(why(h[0]!.m.forPlace(p, "h1")), "not_shared", "nothing crosses without the person's yes");
+});
+
+test("MED-02: each country's own confirmed answers decide what a place there may use, and a missing one is never a yes", () => {
+  const c = clock(); let law: MedLaw = {};
+  const m = place("tab", c, { law: () => law }), p = ok(m.register("rex", { ref: "v" })).p, L = new LiveListening(m, c.now), sent: string[] = [];
+  const P = new LivePharmacy(m, () => true, (o) => { sent.push(o.ref); return true; });
+  ok(m.receive("pia", "sample-para", "B1", 100, T0 + 100 * D));
+  const rx = ok(m.prescribe("ama", p, "sample-para", 10)).id; ok(P.pack("pia", rx, ["B1"]));          // care in the place itself never waits
+  assert.equal(why(m.prescribe("ama", p, "sample-morph", 5)), "paper_needed"); assert.equal(m.rx(p).length, 1);
+  assert.equal(why(P.toDoor("pia", rx, true)), "not_here_yet");
+  assert.equal(why(L.start("l1", "ama", p, true)), "not_here_yet");
+  assert.equal(ok(P.order("pia", [{ item: "sample-para", qty: 50 }])).sent, false); assert.deepEqual(sent, []);
+  law = { controlled_electronic: true, medicine_delivery: true, listening: true, supplier_link: true, assistant_draft: false };
+  ok(m.prescribe("ama", p, "sample-morph", 5)); ok(P.toDoor("pia", rx, true)); ok(L.start("l1", "ama", p, true));
+  assert.equal(why(L.draft("l1", [])), "not_here_yet", "listening is allowed there, drafting by an assistant is not");
+  assert.equal(ok(P.order("pia", [{ item: "sample-para", qty: 50 }])).sent, true);
+  law = null; ok(L.draft("l1", []));                                                                    // a practice place has every part
 });
 
 test("MED-03: penicillin prescribed offline to a patient allergic to it: warned, a reason needed, and it is kept", () => {

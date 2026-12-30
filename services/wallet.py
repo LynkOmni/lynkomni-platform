@@ -29,14 +29,16 @@ class Wallet:
         if (m, card) in s.cards: raise PermissionError("somebody keeps this card")
         return s._code(m, card, None, "", _now(now))
 
-    def _code(s, m, card, by, words, t):
+    def _code(s, m, card, by, words, t, named=False):
         s.sent = {k: v for k, v in s.sent.items() if (v["m"], v["card"]) != (m, card)}                # an older code for the same card ends
-        code = secrets.token_urlsafe(W.R["gift"]["code_bytes"]); s.sent[lookup_digest(code)] = {"m": m, "card": card, "by": by, "words": words, "until": t + W.R["gift"]["open_days"] * 86400}; return code
+        code = secrets.token_urlsafe(W.R["gift"]["code_bytes"]); s.sent[lookup_digest(code)] = {"m": m, "card": card, "by": by, "words": words, "named": named, "until": t + W.R["gift"]["open_days"] * 86400}; return code
 
     def look(s, code, now=None):
-        """What a gift says before it is taken: the shop, what is on it and the sender's words. Never who sent it."""
+        """What a gift says before it is taken: the shop, what is on it and the sender's words. Who sent it shows only when the sender chose to say so."""
         g = s.sent.get(lookup_digest(code))
-        return None if g is None or _now(now) >= g["until"] else {"business": g["m"], "held": s.p.office_money.balance(g["m"], g["card"]), "words": g["words"]}
+        if g is None or _now(now) >= g["until"]: return None
+        who = s.p.account.shown_as(g["by"], now) if g.get("named") else None
+        return {"business": g["m"], "held": s.p.office_money.balance(g["m"], g["card"]), "words": g["words"], **({"from": who} if who else {})}
 
     def take(s, person, code, now=None):
         d = lookup_digest(code); g = s.sent.get(d)
@@ -50,12 +52,12 @@ class Wallet:
         return x
     def _waiting(s, m, card, t): return any((v["m"], v["card"]) == (m, card) and t < v["until"] for v in s.sent.values())
 
-    def send(s, person, m, card, words="", now=None):
+    def send(s, person, m, card, words="", now=None, say_from=False):
         s._mine(person, m, card); t = _now(now); words = str(words).strip()
         if len(words) > W.R["gift"]["words_most"]: raise ValueError("a shorter message")
         if s.p.office_money.balance(m, card) <= 0: raise ValueError("nothing is left on this card")
         if sum(1 for v in s.sent.values() if v["by"] == person and t < v["until"]) >= W.R["gift"]["most_waiting"]: raise PermissionError("too many gifts are waiting")
-        return s._code(m, card, person, words, t)
+        return s._code(m, card, person, words, t, bool(say_from))
 
     def take_back(s, person, m, card):
         s._mine(person, m, card); had = len(s.sent); s.sent = {k: v for k, v in s.sent.items() if (v["m"], v["card"]) != (m, card)}; return len(s.sent) < had

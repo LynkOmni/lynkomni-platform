@@ -7,6 +7,7 @@
 // Cached content is always shown first; a skeleton is only for content the device has never had.
 
 /** The shapes a skeleton can take: one per page template and part. */
+import { sendMarks, wireSends } from "./sendcheck.js";
 import { keptValue, keepValue } from "./storage.js";
 
 export type SkeletonShape = "list" | "cards" | "record" | "form" | "table" | "chart" | "chat" | "tracker" | "tiles" | "media" | "text";
@@ -103,14 +104,15 @@ export const WAIT_AREA = ".body, .rbody, .qp-body, .sp-body, .home, .tiles12, .d
 export const ARRIVES_MS = 900;
 /** The Retry act of a page without the kit (the kit uses its own, emk:retry). */
 export const PAGE_RETRY = "ph:retry";
-const UPDATING_MS = 1200;
+const UPDATING_MS = 1200, ALONE_AGAIN_MS = 5000;
 export type WaitLook = { t: (k: string) => string; online: () => boolean; redraw: () => void; retryAct: string; retryClass: string; area?: string };
 
 /** Waiting well on any page (PLACEHOLDER UPDATE 83). The first open on a device, nothing saved yet: each screen's content area
  *  waits (about 0.9 s online, never offline): nothing new before 300 ms, then a skeleton shaped like the content for at least
  *  300 ms, and after 8 s a calm "taking longer" note with Retry. A screen seen once opens from the device's copy at once. When the
  *  link comes back the screen keeps what it shows and a quiet Updating chip stands for about a second. Call apply() at the end of
- *  every draw; Retry is the act named in retryAct and calls retry(). */
+ *  every draw; Retry is the act named in retryAct and calls retry(). A screen nobody can press (data-alone on it: a wall, a board) has
+ *  no Retry button: it says it takes longer and tries again by itself. */
 /** The tester condition's word: the panel control "First open on this device (nothing saved yet)". */
 export const FIRST_OPEN_WORD = "emk_first_open";
 
@@ -148,14 +150,14 @@ export class PageWait {
     const elapsed = now - w.start, online = o.online();
     if (online && elapsed >= ARRIVES_MS && holdFor(w.shown ?? now, now) === 0) { this.loaded.add(key); this.loading.delete(key); return; }
     const phase = loadingPhase(elapsed, false);
-    const shape = (area.dataset["shape"] as SkeletonShape | undefined) ?? "list";
+    const alone = screen.dataset["alone"] !== undefined, shape = (area.dataset["shape"] as SkeletonShape | undefined) ?? "list";
     if (phase === "nothing") area.style.visibility = "hidden";        // nothing new before 300 ms, and nothing jumps
     else {
       if (w.shown === null) w.shown = now;
       area.innerHTML = skeletonHtml(shape, o.t("loading")) + (phase === "slow"
-        ? `<p class="ph-slow" role="status">${phEsc(o.t("ph_slow"))} <button type="button" class="${phEsc(o.retryClass)}" data-act="${phEsc(o.retryAct)}">${phEsc(o.t("action_retry"))}</button></p>` : "");
+        ? `<p class="ph-slow" role="status">${phEsc(o.t("ph_slow"))}${alone ? "" : ` <button type="button" class="${phEsc(o.retryClass)}" data-act="${phEsc(o.retryAct)}">${phEsc(o.t("action_retry"))}</button>`}</p>` : "");
     }
-    const next = phase === "nothing" ? TIMING.SHOW_AFTER - elapsed : online ? Math.max(ARRIVES_MS - elapsed, holdFor(w.shown ?? now, now), 50) : TIMING.SLOW_AFTER - elapsed;
+    const next = phase === "nothing" ? TIMING.SHOW_AFTER - elapsed : online ? Math.max(ARRIVES_MS - elapsed, holdFor(w.shown ?? now, now), 50) : phase === "slow" && alone ? ALONE_AGAIN_MS : TIMING.SLOW_AFTER - elapsed;
     if (next > 0 && typeof window !== "undefined") window.setTimeout(() => o.redraw(), next + 5);
   }
 
@@ -189,14 +191,29 @@ export function counterText(len: number, max: number, el: Element): string { ret
 
 /** Drafts are kept only for a person's own typing on their own device or a staff screen, never on an answer a customer types on a
  *  shared device (the next person must never see it), and never for a sensitive field. */
+/** For a part that draws itself again without its page: only the pictures. */
+export function showPictures(root: HTMLElement): void { for (const box of root.getElementsByClassName("ph-pic")) phPicture(box as HTMLElement); }
 /** Run after every draw: counters, reasons on disabled fields, drafts offered back and recent searches. */
+let phSay: (k: string) => string = (k) => k;
+/** The box a person types in. When something arrives and the page is drawn again, that box is a new one: it gets the cursor back where it
+ *  was, so no letter is lost and a phone's keyboard stays open. Never when the person had left the box, or something else has the cursor. */
+let phAt: HTMLInputElement | HTMLTextAreaElement | null = null;
+const phTypes = (e: unknown): e is HTMLInputElement | HTMLTextAreaElement => e instanceof HTMLTextAreaElement || (e instanceof HTMLInputElement && !/^(checkbox|radio|button|submit|range|color|file|hidden)$/.test(e.type));
+function phKeepPlace(): void {
+  const was = phAt; if (!was || was.isConnected || !was.id || (document.activeElement && document.activeElement !== document.body)) return;
+  const now = document.getElementById(was.id); phAt = null; if (!phTypes(now) || now.disabled) return;
+  let from: number | null = null, to: number | null = null; try { from = was.selectionStart; to = was.selectionEnd; } catch { /* this kind of box keeps no caret */ }
+  now.focus({ preventScroll: true }); if (from !== null) try { now.setSelectionRange(from, to); } catch { /* the same */ }
+}
 export function enhanceFields(root: HTMLElement, t: (k: string) => string): void {
   if (typeof document === "undefined") return;
   phWireFields(t);
-  for (const box of root.getElementsByClassName("ph-pic")) phPicture(box as HTMLElement);
+  phKeepPlace();
+  showPictures(root);
   // one pass over the form fields only (most screens have few or none), so a draw stays inside its tap budget
   const fields = root.getElementsByTagName("input").length + root.getElementsByTagName("textarea").length + root.getElementsByTagName("select").length;
   if (!fields) return;
+  sendMarks(root, t);
   for (const el of root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input, textarea, select")) {
     if (el.hasAttribute("maxlength") && el.getAttribute("data-count") !== "off" && !(el instanceof HTMLSelectElement) && !el.matches(PH_SENSITIVE) && !el.nextElementSibling?.classList.contains("ph-count")) {
       const max = Number(el.getAttribute("maxlength"));
@@ -253,8 +270,12 @@ export function rememberSearch(scope: string, query: string): void {
 }
 
 function phWireFields(t: (k: string) => string): void {
+  phSay = t;
   if (phFieldsWired) return;
   phFieldsWired = true;
+  wireSends(document, () => phSay);
+  document.addEventListener("focusin", (e) => { phAt = phTypes(e.target) ? e.target : null; });
+  document.addEventListener("focusout", (e) => { if (phAt === e.target && phAt?.isConnected) setTimeout(() => { if (phAt === e.target && phAt?.isConnected && document.activeElement !== phAt) phAt = null; }, 0); });
   document.addEventListener("input", (e) => {
     const el = e.target as HTMLInputElement | HTMLTextAreaElement | null;
     if (!el?.matches?.("input, textarea")) return;

@@ -2,6 +2,7 @@
  *  lost code, reasons for and against, a problem at a polling place, petitions, contests and results. The rules are ts/src/votevoter.ts and
  *  services/vote_voter.py. No page here shows an advert, a suggestion or advice on what to choose, and none says that a ballot was replaced
  *  or set aside. Words: web/vote (prefix vt_); acts and inputs start with vt:. */
+import { copyFieldHtml } from "./copyfield.js";
 import { fieldMsgHtml, noticeHtml } from "./errorbox.js";
 import { qrSvg } from "./qr.js";
 import { VOTER } from "./votevoter.js";
@@ -68,10 +69,10 @@ export function vtTestHtml(address: string, o: VtLook): string {
 export function vtSecondHtml(v: Pick<VtBallotView, "ballot" | "choices"> & { title: string; read: readonly number[] | null }, o: VtLook): string {
   return vtCard(`${vtHead(o, v.title, o.t("vt_test_read"))}${v.read ? vtPickedHtml(v, v.read, o) : ""}${v.read ? vtSay(o, "info", o.t("vt_test_same")) : noticeHtml(o.t, { level: "error", text: o.t("vt_bad_code"), how: o.t("vt_test_same") })}<div class="vt-acts">${vtBtn(o, "fresh", o.t("vt_test_fresh"), true)}</div>`);
 }
-export function vtDoneHtml(v: { title: string; receipt: string; queued: boolean; copied: boolean; kept: boolean; again: boolean; check: string; signedIn: boolean }, o: VtLook): string {
+export function vtDoneHtml(v: { title: string; receipt: string; queued: boolean; kept: boolean; again: boolean; check: string; signedIn: boolean }, o: VtLook): string {
   const { t } = o; if (v.queued) return vtCard(`${vtHead(o, v.title, t("st_queued"))}${vtSay(o, "info", t("vt_saved"))}`);
-  return vtCard(`${vtHead(o, v.title, t("vt_voted"))}${v.check ? vtSay(o, "success", t("vt_sheet_ok", { n: v.check })) : vtSay(o, "success", t("vt_done"))}<h2>${o.esc(t("vt_receipt"))}</h2><p class="vt-code" dir="ltr">${o.esc(v.receipt.replace(/(.{8})/g, "$1 ").trim())}</p><p class="vt-note"><span>${o.esc(t("vt_receipt_note"))}</span></p>${v.again ? `<p class="vt-note"><span>${o.esc(t("vt_again"))}</span></p>` : ""}
-    <div class="vt-acts">${vtBtn(o, "copy", t(v.copied ? "copied" : "vt_copy"), true)}${v.signedIn ? (v.kept ? `<p class="vt-note" role="status">${o.icon("ui-check")}<span>${o.esc(t("vt_kept"))}</span></p>` : vtBtn(o, "keep", t("vt_keep"), false, vtOff(o))) : ""}${vtBtn(o, "badge", t("vt_badge"))}${vtBtn(o, "go:check", t("vt_check"))}</div>`);
+  return vtCard(`${vtHead(o, v.title, t("vt_voted"))}${v.check ? vtSay(o, "success", t("vt_sheet_ok", { n: v.check })) : vtSay(o, "success", t("vt_done"))}<h2>${o.esc(t("vt_receipt"))}</h2>${copyFieldHtml(t, { name: t("vt_receipt"), value: v.receipt, shown: v.receipt.replace(/(.{8})/g, "$1 ").trim() })}<p class="vt-note"><span>${o.esc(t("vt_receipt_note"))}</span></p>${v.again ? `<p class="vt-note"><span>${o.esc(t("vt_again"))}</span></p>` : ""}
+    <div class="vt-acts">${v.signedIn ? (v.kept ? `<p class="vt-note" role="status">${o.icon("ui-check")}<span>${o.esc(t("vt_kept"))}</span></p>` : vtBtn(o, "keep", t("vt_keep"), false, vtOff(o))) : ""}${vtBtn(o, "badge", t("vt_badge"))}${vtBtn(o, "go:check", t("vt_check"))}</div>`);
 }
 /** The badge is drawn on the device: two words and a tick, never a choice, a receipt or a time. */
 export const vtBadgeSvg = (words: string, colours: { bg: string; ink: string }, esc: (s: string) => string): string =>

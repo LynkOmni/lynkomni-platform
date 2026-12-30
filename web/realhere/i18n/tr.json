@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Başka bir şey kontrol et",
+  "rh_box": "Neye bakmak istiyorsunuz?",
+  "rh_code_mistyped": "Bu kodda bir hata var. Basıldığı gibi yeniden yazın.",
+  "rh_code_written_right": "Kod doğru yazılmış. Arama yakında açılıyor.",
+  "rh_email_look_alike": "Bu adres LynkOmni'yi taklit ediyor. Yanıtlamayın.",
+  "rh_email_ours": "LynkOmni bu adresi kullanır, ama gönderen taklit edilebilir. E-postada gizli sözcüğünüzü arayın.",
+  "rh_email_outside": "LynkOmni bu adresten yazmaz.",
+  "rh_go": "Kontrol et",
+  "rh_how": "Kodu okuyucuya tutun ya da kontrol etmek istediğinizi yazın.",
+  "rh_link_look_alike": "Bu adres LynkOmni'yi taklit ediyor. Açmayın ve oraya bir şey yazmayın.",
+  "rh_link_ours": "Bu adres LynkOmni'ye aittir.",
+  "rh_link_outside": "Bu adres LynkOmni'ye ait değildir. Yalnızca gönderene güveniyorsanız açın.",
+  "rh_link_unsafe": "Bu güvenli bir web adresi değil. Açmayın.",
+  "rh_none": "Bu metinde bağlantı, e-posta adresi veya kod yok.",
+  "rh_none_how": "Kontrol edip yeniden yazın veya bir çalışana sorun.",
+  "rh_private": "Burada kontrol ettiğiniz hiçbir şey saklanmaz.",
+  "rh_r_not_passed": "Geçmedi",
+  "rh_r_passed": "Geçti",
+  "rh_r_please_check": "Bakılması gerekiyor",
+  "rh_r_waiting": "Bekliyor",
+  "rh_sub": "Bağlantı, e-posta veya LynkOmni kodu",
+  "rh_title": "Gerçek mi?"
+ }
+}

@@ -30,7 +30,7 @@ module LynkOmni
     "rewards" => { "points" => "lgmc" }.freeze,
     "analytics" => { "reports" => "r", "exports" => "lg" }.freeze,
     "growth" => { "campaigns" => "lg", "audiences" => "lg" }.freeze,
-    "chat" => { "conversations" => "lgmc", "messages" => "m", "queues" => "lg", "statuses" => "lgm" }.freeze,
+    "chat" => { "conversations" => "lgmc", "messages" => "m", "queues" => "lg", "statuses" => "lgm", "notices" => "m" }.freeze,
     "support" => { "tickets" => "lgmc", "articles" => "lgmc" }.freeze,
     "payments" => { "payments" => "lgmc", "refunds" => "mc" }.freeze,
     "recovery" => { "retries" => "lgmc" }.freeze,
@@ -38,7 +38,7 @@ module LynkOmni
     "assistant" => { "assist" => "m", "drafts" => "m" }.freeze,
     "cards" => { "cards" => "mc", "limits" => "mc", "statements" => "lg" }.freeze,
     "developer" => { "apps" => "lgmc" }.freeze,
-    "bookings" => { "availability" => "lg", "bookings" => "mc" }.freeze,
+    "bookings" => { "availability" => "lg", "bookings" => "mc", "layouts" => "lg" }.freeze,
     "essentials" => { "purchases" => "lgmc" }.freeze,
     "motion-land" => { "units" => "lg", "trips" => "lg", "places" => "lg", "routes" => "lg", "maps" => "lg" }.freeze,
     "motion-sea" => { "units" => "lg", "voyages" => "lg", "places" => "lg", "maps" => "lg" }.freeze,
@@ -68,6 +68,7 @@ module LynkOmni
     "academy" => { "courses" => "lgmc", "learners" => "lg", "results" => "lg" }.freeze,
     "property" => { "properties" => "lg", "units" => "lg", "leases" => "lg", "repairs" => "lgmc" }.freeze,
     "jobs" => { "jobs" => "lgmc", "applications" => "lg", "offers" => "mc" }.freeze,
+    "devices" => { "devices" => "lg", "connections" => "lgmc" }.freeze,
   }.freeze
   # </register>
 

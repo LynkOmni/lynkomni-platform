@@ -1,6 +1,7 @@
 /** LynkGuard in the browser (section 7B; catalog/protection.v1.json things, loans, backup and evidence): what you protect, lending a
  *  vehicle, the second tracker and the owner's evidence pack. Pages are drawn only here, from LynkGuard's engines
- *  (ts/src/guardlive.ts and ts/src/guardcare.ts), which work on their own with no other LynkOmni product. No position is shown. Words
+ *  (ts/src/guardlive.ts and ts/src/guardcare.ts), which work on their own with no other LynkOmni product. Where each
+ *  thing last was is shown on LynkMap to the owner and the manager only, never to a driver, and each look is written down. Words
  *  live in web/office (prefix gd_). The host binds data-act (of:gd:...) and data-in (of:gd:...). */
 import { GUARDING } from "./guarding.generated.js";
 import { LiveGuard } from "./guardlive.js";
@@ -9,6 +10,11 @@ import { LiveGuardCare } from "./guardcare.js";
 import { vfPlace } from "./seaairview.js";
 import type { GcHealth, GcLimits, GcLoan, GcThing } from "./guardcare.js";
 import { noticeHtml } from "./errorbox.js";
+import { PlaceBook } from "./placebook.js";
+import { PlaceMap } from "./placemap.js";
+import type { PlMark, PlShow } from "./placemap.js";
+import type { LocKept, LocPlace } from "./location.js";
+import { tkAt, tkLast, tkReplay, tkWays } from "./trackmap.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { maGuard } from "./moveassist.js";
@@ -75,6 +81,22 @@ export class GuardView {
   }
   private things(): [string, string][] { return this.G.items.filter((i) => i.kind !== "animal").map((i) => [i.unit, i.unit]); }
 
+  // ---- on the map --------------------------------------------------------------------------------------------------------------
+  /** Positions by thing, as its tracker sent them; where watching began counts while nothing newer came. */
+  kept = new Map<string, LocKept[]>(); readonly looks: { who: string; unit: string; t: number }[] = [];
+  private book = new PlaceBook(); private chart = new PlaceMap((k, v) => this.t(k, v), "of:gd", "gdMap", () => this.book, () => this.onMap());
+  private onMap(): PlShow | null {
+    if (!this.boss()) return null; const marks: PlMark[] = [], one = this.G.item(this.chart.chosen);
+    for (const i of this.G.items) {
+      const x = tkLast(this.kept.get(i.unit) ?? []), at: LocPlace | null = x ? tkAt(x) : i.armed ? i.armed.place : null, t = x?.t ?? i.armed?.t ?? 0; if (!at) continue;
+      marks.push({ key: i.unit, at, layer: "own", place: "", text: i.unit, name: `${i.unit}, ${this.t(i.theft ? "gd_stolen" : `gd_ty_${this.types[i.unit] ?? "car"}`)}, ${this.t("vf_heard", { n: Math.max(0, Math.floor((this.now - t) / 60)) })}` });
+    }
+    if (!marks.length) return null; const way = one ? this.kept.get(one.unit) ?? [] : [];
+    return { title: "gdm_title", rule: "gdm_rule", marks, ways: tkWays(way), replay: tkReplay(way), layers: [{ id: "own", name: this.t("of_page_gd_things") }, { id: "areas", name: this.t("vfm_areas") }],
+      zones: this.G.items.flatMap((i) => (i.zone && i.zone.shape !== "corridor" ? [{ zone: i.zone, layer: "areas" }] : [])).filter((z, n, all) => all.findIndex((y) => JSON.stringify(y.zone) === JSON.stringify(z.zone)) === n),
+      card: (u) => { const i = this.G.item(u), x = tkLast(this.kept.get(u) ?? []), t = x?.t ?? i?.armed?.t; return i ? `<p><strong>${gdvEsc(u)}</strong> · ${gdvEsc(this.t(i.theft ? "gd_stolen" : this.K.live(u) ? "gd_lent" : i.armed || i.kind === "animal" ? "gd_watched" : "gd_resting"))}${t === undefined ? "" : `<br><span class="note">${gdvEsc(this.t("vf_heard", { n: Math.max(0, Math.floor((this.now - t) / 60)) }))}</span>`}</p>` : ""; } };
+  }
+
   // ---- pages -------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
     if (!this.G.items.length && page !== "gd_things") return `${this.top(page)}<div class="of-empty"><p>${gdvEsc(this.t("sd_none"))}</p><p class="note">${gdvEsc(this.t("gd_first"))}</p><div class="acl-acts">${this.btn("sample", "so_load_sample", "primary")}</div></div>`;
@@ -121,7 +143,7 @@ export class GuardView {
     const mine = (u: string): string => { const a = this.G.alarms.filter((x) => x.unit === u && !x.ended).at(-1); return a ? `<button class="link" data-act="of:gd:mine:${gdvEsc(a.id)}">${gdvEsc(this.t("gd_was_me", { name: this.name(this.who) }))}</button>` : ""; };
     const rows = this.G.items.map((i) => [`<strong>${gdvEsc(i.unit)}</strong>`, gdvEsc(this.t(`gd_ty_${this.types[i.unit] ?? "car"}`)), gdvEsc(String(i.kind === "animal" && i.zone?.shape === "circle" ? i.zone.radius_m : i.moved_m)), `<div>${state(i.unit)}</div>${told(i.unit)}${care(i.unit)}`, this.boss() ? mine(i.unit) + this.btn(`theft:${i.theft ? "off" : "on"}:${this.G.items.indexOf(i)}`, i.theft ? "gd_is_back" : "gd_mark_stolen", "link") : ""]);
     const add = this.boss() ? this.section(this.t("gd_add"), `${this.grid().html(this.c.t, gdvEsc, "of:gd:grid", this.tgWhy)}<div class="acl-acts">${this.btn("savethings", "acl_save", "primary")}${this.G.items.length ? "" : this.btn("sample", "so_load_sample")}</div>`) + this.section(this.t("gd_herd"), `<div class="acl-form">${this.field("gdHn", "hn", "gd_herd_names", this.t("gd_herd_eg"))}${this.field("gdHm", "hm", "gd_herd_mid", "-1.95, 30.06", ' dir="ltr"')}${this.field("gdHf", "hf", "gd_herd_far", "600", ' inputmode="numeric"')}</div><div class="acl-acts">${this.btn("herd", "acl_save")}</div>`, "gd_herd_rule") : "";
-    return `${this.top("gd_things")}${rows.length ? this.table(["gd_thing", "ex_col_kind", "gd_distance", "of_col_state", "of_col_action"], rows, [2]) : `<div class="of-empty"><p>${gdvEsc(this.t("sd_none"))}</p><p class="note">${gdvEsc(this.t("gd_first"))}</p></div>`}${this.help()}${add}`;
+    return `${this.top("gd_things")}${rows.length ? this.table(["gd_thing", "ex_col_kind", "gd_distance", "of_col_state", "of_col_action"], rows, [2]) : `<div class="of-empty"><p>${gdvEsc(this.t("sd_none"))}</p><p class="note">${gdvEsc(this.t("gd_first"))}</p></div>`}${this.chart.html()}${this.help()}${add}`;
   }
   /** LynkAssist's skill in LynkGuard: what each open alarm asks of the owner, in order. */
   private help(): string {
@@ -182,7 +204,8 @@ export class GuardView {
   private loadSample(): void {
     this.people = [...GV_STAFF]; this.G = new LiveGuard(this.people, () => this.now); const K = this.K = this.make(), t0 = this.now = (gdvDay(this.c.today) ?? 0) + 10 * 3600;
     for (const [u, y] of [["Van 7", "van"], ["Motorbike 3", "motorbike"], ["Trailer 2", "trailer"], ["Drill 12", "tool"], ["Van 4", "van"]] as [string, GcThing][]) { K.protectThing({ unit: u, type: y, by: "grace" }); this.types[u] = y; }
-    for (const u of ["Motorbike 3", "Trailer 2", "Drill 12"]) this.G.arm(u, [0, 0], "grace");
+    const yard: Record<string, LocPlace> = { "Motorbike 3": [-1_283_200, 36_821_900], "Trailer 2": [-1_286_900, 36_817_400], "Drill 12": [-1_287_300, 36_817_800] }; this.kept.clear();
+    for (const [u, at] of Object.entries(yard)) this.G.arm(u, at, "grace");
     const day = Math.floor(t0 / GV_DAY) * GV_DAY - (this.c.offset?.() ?? 0) * 60;
     K.pair({ unit: "Van 7", main: "TRK 1042", backup: "TRK 2217", every_s: GV_DAY, hint: this.t("gd_hint_where"), by: "grace" });
     K.pair({ unit: "Motorbike 3", main: "TRK 1043", backup: "TRK 2218", every_s: 6 * 3600, hint: this.t("gd_hint_where"), by: "grace" });
@@ -190,8 +213,11 @@ export class GuardView {
     K.agree(a, "Paul"); K.take(a, "eric", 48_200, this.t("gd_hint_note"));
     K.lend({ unit: "Motorbike 3", kind: "work", driver: "Chantal", adult: true, from: day + GV_DAY, until: day + 2 * GV_DAY, by: "eric" });
     // two cows in a field of 600 m; one walks out of it (1 000 micro-degrees north are about 111 m)
-    for (const u of ["Cow 12", "Cow 15"]) { K.protectThing({ unit: u, type: "animal", zone: { shape: "circle", lat: -1_500_000, lon: 30_600_000, radius_m: 600 }, by: "grace" }); this.types[u] = "animal"; }
-    this.G.watch("Cow 12", [2, 3, 7, 8].map((q, i) => ({ device: "Cow 12", seq: i, t: t0 + i * 600, lat: -1_500_000 + q * 1000, lon: 30_600_000, acc_m: 10, state: "ok" as const })));
+    for (const u of ["Cow 12", "Cow 15"]) { K.protectThing({ unit: u, type: "animal", zone: { shape: "circle", lat: -1_330_000, lon: 36_780_000, radius_m: 600 }, by: "grace" }); this.types[u] = "animal"; }
+    this.kept.set("Cow 12", [2, 3, 7, 8].map((q, i) => ({ device: "Cow 12", seq: i, t: t0 + i * 600, lat: -1_330_000 + q * 1000, lon: 36_780_000, acc_m: 10, state: "ok" as const }))); this.G.watch("Cow 12", this.kept.get("Cow 12")!);
+    this.kept.set("Cow 15", [{ device: "Cow 15", seq: 0, t: t0 + 1200, lat: -1_331_200, lon: 36_781_500, acc_m: 10, state: "ok" }]);
+    // the lent van on its way through town, silent for a while in the middle
+    this.kept.set("Van 7", [0, 5, 10, 15, 45, 50, 55].map((m, i) => ({ device: "TRK 1042", seq: i, t: t0 + m * 60, lat: -1_287_000 + m * 110, lon: 36_816_500 + m * 150, acc_m: 8, state: "ok" as const })));
     // the motorbike's first tracker falls silent and the second one still speaks
     this.now = t0 + 3600; K.heard("TRK 1042", this.now); K.heard("TRK 2217", this.now, 82); K.heard("TRK 2218", this.now, 18); K.pairState("Motorbike 3", GV_FIRST_S);
     this.sampleOn = true;
@@ -201,6 +227,7 @@ export class GuardView {
   act(a: string): boolean {
     if (!a.startsWith("of:gd:")) return false;
     const p = a.split(":"), k = p[2] ?? "", v = p[3] ?? "", f = this.f, K = this.K, l = K.loan(this.open);
+    const on = this.chart.act(a, this.who); if (on) { if (on.note) this.note = on.note; if (this.chart.chosen) this.looks.push({ who: this.who, unit: this.chart.chosen, t: this.now }); return true; }
     this.note = null;
     const day = (key: string): number | null => { const d = gdvDay((f[key] ?? "").trim()); return d === null ? null : d - (this.c.offset?.() ?? 0) * 60; };
     if (k === "sample") this.loadSample();

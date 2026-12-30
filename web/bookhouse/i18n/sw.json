@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Hakuna intaneti. Simu hii inajua tu tiketi ilizozikagua yenyewe.",
   "bh_already": "Tiketi hii tayari imesajiliwa.",
@@ -40,6 +40,15 @@
   "bh_room": "Chumba chako: {name}",
   "bh_scan": "Skani tiketi",
   "bh_started": "Imeanza",
+  "bh_tr_alone": "Hakuna intaneti. Simu hii ina orodha ya safari hii.",
+  "bh_tr_at": "Tuko",
+  "bh_tr_off": "Wanaoshuka hapa: {n}",
+  "bh_tr_on": "Ndani ya gari: {n}",
+  "bh_tr_open": "Tiketi za safari",
+  "bh_tr_other": "Tiketi hii ni ya safari nyingine.",
+  "bh_tr_seat": "Kiti {seat}, hadi {stop}",
+  "bh_tr_stop": "Tiketi hii si ya sehemu hii ya njia.",
+  "bh_tr_wait": "Ambao bado watapanda hapa: {n}",
   "bh_wait": "Misimbo mingi isiyo sahihi. Subiri sekunde {n}.",
   "bh_wait_how": "Kisha angalia msimbo na ujaribu tena."
  }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
+ "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
  "texts": {
   "pm_ask_now": "今すぐ確認",
   "pm_card_next": "次に端末かブラウザーが確認します。「権限」からいつでも変えられます。",
@@ -110,7 +110,7 @@
   "pm_why_contacts": "連絡先を入力せずに選ぶために使います。",
   "pm_why_files": "選んだ書類や画像を添付するために使います。",
   "pm_why_location": "近くにあるものを表示し、配達を追跡し、求められたときに移動を共有するために使います。",
-  "pm_why_microphone": "ボイスメッセージの録音、通話、音声検索に使います。",
+  "pm_why_microphone": "通話と音声検索に使います。",
   "pm_why_motion": "電話の向きを変えたことを知るために使います。",
   "pm_why_nfc": "カードや電話をかざして支払いやチェックインをするために使います。",
   "pm_why_not_allowed": "これを変えられるのはオーナーかマネージャーだけです。",

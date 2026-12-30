@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr-Latn",
+ "native": "Srpski (latinica)",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Otkaži",
+  "or_e_both": "Niko ne priprema i ne odobrava istu stvar. Uklonite jedno od ta dva.",
+  "or_e_name": "Napišite naziv do {n} slova koji nema nijedna druga uloga.",
+  "or_e_nothing": "Izaberite bar jednu stvar koju ova uloga sme.",
+  "or_from": "Na osnovu",
+  "or_intro": "Uloga koju pravite na osnovu jedne od pet. Može manje, nikada više.",
+  "or_name": "Naziv uloge",
+  "or_name_eg": "Vođa smene",
+  "or_new": "Nova uloga",
+  "or_plan": "Dolazi uz plan Max i ugovor Enterprise.",
+  "or_remove": "Ukloni",
+  "or_save": "Sačuvaj",
+  "or_title": "Vaše sopstvene uloge",
+  "or_used": "Ljudi sa ovom ulogom: {n}. Prvo im dajte drugu."
+ }
+}

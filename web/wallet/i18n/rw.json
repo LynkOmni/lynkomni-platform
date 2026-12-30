@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Ongeraho",
   "wl_again": "Ongera uhahe",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Amata",
   "wl_s_words": "Ryoherwa n'ikawa!",
   "wl_sample_gift": "Urugero rw'impano",
+  "wl_say_from": "Vuga ko bivuye kuri njye",
   "wl_scan": "Sikana ikintu",
   "wl_self": "Isikanire kandi wiyishyurire",
   "wl_self_why": "Sikana ibintu uhaha, ishyura kuri telefone yawe utanyuze kuri kesi.",

@@ -1,6 +1,10 @@
 {
  "clearable": [
+  "ad_places",
+  "data_meter",
   "easy_reading",
+  "eye_money",
+  "layout_films",
   "map",
   "map_areas",
   "map_mine",
@@ -13,9 +17,12 @@
   "names_renamed",
   "names_seen",
   "names_welcomed",
+  "notice_choices",
   "recent_searches",
   "saved_posts",
   "site_choices",
+  "sound_files",
+  "sound_picks",
   "sounds"
  ],
  "description": "Which register item a kept key belongs to (core/storage.py is the reference).",
