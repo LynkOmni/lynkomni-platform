@@ -144,7 +144,8 @@ class Orders(unittest.TestCase):
         code = self.k.hand_code("b1", o); self.assertEqual(self.k.hand_over(self.m, o, code), {"ok": True, "cash_taken": 67000})
         self.assertEqual(self.of("MarketOrderReceived"), [{"order_id": o, "currency": "USD", "cash": 67000, "cash_owed_to_shop": True, "delivery_share": 1200}])   # 10% of the 120.00 fee
         with self.assertRaises(ValueError): self.k.hand_over(self.m, o, code)
-        self.assertNotIn(code, json.dumps(self.p.c.store.since(self.m))); self.assertNotIn(code, json.dumps(self.k.orders[o]))
+        loose = rf"(?<![0-9a-f]){code}(?![0-9a-f])"        # six digits can also fall inside a random id; the code itself stands alone
+        self.assertNotRegex(json.dumps(self.p.c.store.since(self.m)), loose); self.assertNotRegex(json.dumps(self.k.orders[o]), loose)
 
     def test_a_delivery_that_fails_earns_lynkomni_nothing(self):
         v = self.buy(67000, way="delivery", offers=OFFER, choice="rider"); self.k.provider_answer(v["payment"], True)
