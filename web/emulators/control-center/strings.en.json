@@ -569,5 +569,8 @@
  "cc_pic": "Picture sent with the idea",
  "cc_x_comment": "Two cards would help at busy tables",
  "cc_tnotes": "Notes for the team",
- "cc_tnote_new": "Write a note"
+ "cc_tnote_new": "Write a note",
+ "cc_newidea": "New idea from a support case",
+ "cc_post": "Blog post about it (optional)",
+ "cc_need_post": "Write the last part of the post's address."
 }

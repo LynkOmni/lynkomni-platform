@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "সব ভাবনা",
   "fk_already_moving": "এই ভাবনার কাজ শুরু হয়ে গেছে, তাই এর কথা যেমন আছে তেমনই থাকবে।",
@@ -121,6 +121,7 @@
   "fk_status_planned": "পরিকল্পিত",
   "fk_status_under_review": "পর্যালোচনায়",
   "fk_suggest": "উন্নতির পরামর্শ দিন",
+  "fk_sure_delete": "এই ধারণা চিরতরে মুছুন",
   "fk_talk": "সহায়তার সঙ্গে কথা বলুন",
   "fk_tell": "কী ভুল হয়েছে বলুন",
   "fk_text": "আরও বলুন (ঐচ্ছিক)",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "Toate ideile",
   "fk_already_moving": "Se lucrează deja la această idee, așa că vorbele ei rămân la fel.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "Planificată",
   "fk_status_under_review": "În analiză",
   "fk_suggest": "Propuneți o îmbunătățire",
+  "fk_sure_delete": "Ștergeți ideea definitiv",
   "fk_talk": "Vorbiți cu asistența",
   "fk_tell": "Spuneți-ne ce n-a mers",
   "fk_text": "Spuneți-ne mai mult (opțional)",

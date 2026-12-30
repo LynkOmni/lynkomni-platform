@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "بارلىق پىكىرلەر",
   "fk_already_moving": "بۇ پىكىر ئۈستىدە ئىش باشلاندى، شۇڭا سۆزلىرى شۇ پېتى قالىدۇ.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "پىلانلانغان",
   "fk_status_under_review": "كۆرۈلۈۋاتىدۇ",
   "fk_suggest": "ياخشىلاش تەكلىپى بېرىش",
+  "fk_sure_delete": "بۇ پىكىرنى مەڭگۈلۈك ئۆچۈرۈش",
   "fk_talk": "قوللاش بىلەن سۆزلىشىش",
   "fk_tell": "نېمە خاتا بولغانلىقىنى ئېيتىڭ",
   "fk_text": "تېخىمۇ كۆپ سۆزلەڭ (ئىختىيارىي)",

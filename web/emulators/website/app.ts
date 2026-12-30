@@ -134,7 +134,7 @@ const blogPage = (): BlogPage => Object.assign(BP, { L: look(), art: S.dark ? DA
  *  public ideas board on /feedback, through the one shared part; the visitor is a signed-in sample person. */
 const IH = new IdeasHost("visitor", () => ({ service: IH.service, language: S.lang, country: C.pack().code }), HOSTED ? undefined : EN, Date.now());
 const IPIC = new IdeaPicture(() => redraw()), IPAGE = new IdeaPage(IH); IH.pictureBox = () => IPIC.html(t); IH.picture = () => IPIC.take(); IH.ideaLink = (id, label) => link(`${IDEA_PATH}/${id}`, esc(label));
-const ideaLook = (): IdeaPageLook => ({ t, icon, locale: C.locale(), serviceName, back: (label) => link(IDEA_PATH, esc(label)), share: (name, value) => copyFieldHtml(t, { name, value, shown: value.slice(8) }) });
+const ideaLook = (): IdeaPageLook => ({ t, icon, locale: C.locale(), serviceName, back: (label) => link(IDEA_PATH, esc(label)), share: (name, value) => copyFieldHtml(t, { name, value, shown: value.slice(8) }), post: (slug) => { const p = blogs().published().find((x) => x.slug === slug); return p ? link(`/blog/${slug}`, esc(p.title)) : ""; } });
 const ideaPageHtml = (path: string): string | null => { const id = ideaAt(path), h = id ? IPAGE.html(id, ideaLook()) : null; return h ? `<section class="ws-sec"><div class="ws-wrap">${h}</div></section>` : null; };
 const FB: BoardFilters = { view: "all", kind: "", service: "", status: "", sort: "most_voted", q: "" };
 const services = (): { id: string; name: string }[] => [{ id: "lynkomni", name: "LynkOmni" }, ...DATA.site.products.map((p) => ({ id: p.family, name: p.name }))];

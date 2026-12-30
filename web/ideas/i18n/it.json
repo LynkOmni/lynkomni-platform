@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "Tutte le idee",
   "fk_already_moving": "Si lavora già a questa idea, quindi le sue parole restano così.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "Prevista",
   "fk_status_under_review": "In valutazione",
   "fk_suggest": "Suggerisci un miglioramento",
+  "fk_sure_delete": "Elimina questa idea per sempre",
   "fk_talk": "Parla con l'assistenza",
   "fk_tell": "Dicci cosa è andato storto",
   "fk_text": "Raccontaci di più (facoltativo)",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "すべてのアイデア",
   "fk_already_moving": "このアイデアはすでに進んでいるため、文章は変えられません。",
@@ -121,6 +121,7 @@
   "fk_status_planned": "予定あり",
   "fk_status_under_review": "検討中",
   "fk_suggest": "改善を提案する",
+  "fk_sure_delete": "このアイデアを完全に削除",
   "fk_talk": "サポートに相談する",
   "fk_tell": "何がうまくいかなかったか教える",
   "fk_text": "詳しく教えてください（任意）",

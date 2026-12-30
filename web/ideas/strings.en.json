@@ -127,5 +127,6 @@
  "fk_pic_note": "Only LynkOmni staff see the picture.",
  "fk_pic_bad": "This picture could not be used.",
  "fk_pic_how": "Choose a PNG, JPEG or WebP picture under 10 MB.",
- "fk_pic_off": "Take the picture out"
+ "fk_pic_off": "Take the picture out",
+ "fk_sure_delete": "Delete this idea for good"
 }

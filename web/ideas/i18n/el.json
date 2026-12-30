@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "Όλες οι ιδέες",
   "fk_already_moving": "Η ιδέα αυτή προχωρά ήδη, γι' αυτό τα λόγια της μένουν όπως είναι.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "Προγραμματισμένη",
   "fk_status_under_review": "Υπό εξέταση",
   "fk_suggest": "Προτείνετε μια βελτίωση",
+  "fk_sure_delete": "Οριστική διαγραφή της ιδέας",
   "fk_talk": "Μιλήστε με την υποστήριξη",
   "fk_tell": "Πείτε μας τι πήγε στραβά",
   "fk_text": "Πείτε μας περισσότερα (προαιρετικό)",

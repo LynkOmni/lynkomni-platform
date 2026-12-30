@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "所有想法",
   "fk_already_moving": "这个想法已在进行，因此文字保持不变。",
@@ -121,6 +121,7 @@
   "fk_status_planned": "已计划",
   "fk_status_under_review": "审核中",
   "fk_suggest": "提出改进建议",
+  "fk_sure_delete": "永久删除此想法",
   "fk_talk": "联系支持",
   "fk_tell": "告诉我们哪里出了问题",
   "fk_text": "详细说说（可选）",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "Всички идеи",
   "fk_already_moving": "По тази идея вече се работи, затова думите ѝ остават същите.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "Планирано",
   "fk_status_under_review": "Разглежда се",
   "fk_suggest": "Предложи подобрение",
+  "fk_sure_delete": "Изтриване на идеята завинаги",
   "fk_talk": "Говори с поддръжката",
   "fk_tell": "Кажете ни какво се обърка",
   "fk_text": "Разкажете повече (по желание)",

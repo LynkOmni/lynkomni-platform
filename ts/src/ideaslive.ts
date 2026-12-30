@@ -12,7 +12,7 @@ export type IdStaffRole = (typeof IDEAS.staff.roles)[number];
 export type IdSplit = (typeof IDEAS.rating.splits)[number];
 /** What may come with a suggestion, only with the person's yes; personal data is never in it. */
 export interface IdContext { service: string; screen?: string; device_kind?: string; language?: string; app_version?: string; plan?: string; country?: string }
-export interface IdNote { at: number; status: IdStatus; note: string; by: string; version?: string; reason?: string }
+export interface IdNote { at: number; status: IdStatus; note: string; by: string; version?: string; reason?: string; post?: string }
 export interface Idea {
   id: string; kind: IdKind; service: string; title: string; text: string; lang: string; author: string; country: string;
   public: boolean; anonymous: boolean; moderated: "waiting" | "shown" | "held"; status: IdStatus; notes: IdNote[];
@@ -158,7 +158,7 @@ export class LiveIdeas {
     i.moderated = show ? "shown" : "held"; this.views.push({ by: staff, what: `moderate:${id}`, at, allowed: true }); return idOk(undefined);
   }
   /** A status move with its dated note; Done needs its version and Not planned its reason. Everyone who suggested, voted or follows is told. */
-  setStatus(staff: string, id: string, to: IdStatus, w: { note: string; version?: string; reason?: string }, at: number): IdResult<IdTold[]> {
+  setStatus(staff: string, id: string, to: IdStatus, w: { note: string; version?: string; reason?: string; post?: string }, at: number): IdResult<IdTold[]> {
     if (!this.role(staff)) return idNo("staff_only");
     const i = this.get(id); if (!i || i.mergedInto) return idNo("not_found");
     if (!(IDR.board.moves[i.status] as readonly string[]).includes(to)) return idNo("not_a_move");
@@ -166,12 +166,13 @@ export class LiveIdeas {
     const need = (IDR.board.needs as Record<string, string>)[to];
     if (need === "version" && !w.version?.trim()) return idNo("needs_version");
     if (need === "reason" && !w.reason?.trim()) return idNo("needs_reason");
+    const post = w.post?.trim().replace(/^.*\/blog\//, "") ?? ""; if (post && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post)) return idNo("post_address");
     const from = i.status; i.status = to;
-    i.notes.push({ at, status: to, note: w.note.trim(), by: staff, version: w.version?.trim(), reason: w.reason?.trim() });
+    i.notes.push({ at, status: to, note: w.note.trim(), by: staff, version: w.version?.trim(), reason: w.reason?.trim(), post: post || undefined });
     this.events.push({ type: "SuggestionStatusChanged", at, ref: id, from, to });
     const people = new Set([i.author, ...i.votes, ...i.followers]);
     const told: IdTold[] = [...people].filter((p) => !this.staff.has(p) && !p.startsWith("case:")).map((p) => ({ person: p, message: "idea_status_changed" as const, idea: id }));
-    if (to === "done") { told.push({ person: i.author, message: "idea_shipped_thanks", idea: id }); this.credits.push({ person: i.author, idea: id }); }
+    if (to === "done" && !i.author.startsWith("case:")) { told.push({ person: i.author, message: "idea_shipped_thanks", idea: id }); this.credits.push({ person: i.author, idea: id }); }
     this.told.push(...told); return idOk(told);
   }
   /** Copies are merged into one: votes and followers are kept, the copy points to the idea it joined. */
@@ -292,9 +293,9 @@ export class LiveIdeas {
   }
   /** The staff desk's list: ideas waiting for the check before they are public, those still without a reply, a status, or all;
    *  oldest first where someone waits, otherwise most voted. A copy that was merged is never listed. */
-  deskList(staff: string, which: "check" | "reply" | "all" | "mine" | IdStatus, at: number, q = "", first = false): IdResult<Idea[]> {
+  deskList(staff: string, which: "check" | "reply" | "all" | "mine" | IdStatus, at: number, q = "", first = false, f: { service?: string; kind?: string; country?: string } = {}): IdResult<Idea[]> {
     if (!this.staff.has(staff)) return idNo("staff_only");
-    const open = this.ideas.filter((i) => !i.mergedInto), due = which === "reply" ? new Set(this.replyDue(at)) : null;
+    const open = this.ideas.filter((i) => !i.mergedInto && (!f.service || i.service === f.service) && (!f.kind || i.kind === f.kind) && (!f.country || i.country === f.country)), due = which === "reply" ? new Set(this.replyDue(at)) : null;
     const xs = which === "all" ? open : which === "check" ? open.filter((i) => (i.public && i.moderated === "waiting") || i.comments.some((c) => c.state === "waiting")) : which === "mine" ? open.filter((i) => this.work.get(i.id)?.who === staff) : due ? open.filter((i) => due.has(i.id)) : open.filter((i) => i.status === which);
     if (q.trim()) { const w = idWords(q), ref = q.trim().toUpperCase(); const hit = (i: Idea): boolean => i.id.includes(ref) || [...w].every((x) => `${i.title} ${i.text}`.toLocaleLowerCase().includes(x)); return idOk(xs.filter(hit).sort((a, b) => b.votes.size - a.votes.size)); }
     if (first) return idOk(xs.sort((a, b) => (this.score(staff, b.id) ?? -1) - (this.score(staff, a.id) ?? -1) || b.votes.size - a.votes.size));
@@ -320,6 +321,15 @@ export class LiveIdeas {
     const i = this.get(id), r = ref.trim().toUpperCase(); if (!i || i.mergedInto) return idNo("not_found");
     if (!/^LOCASE-\d{4}-\d{4}-\d{4}$/.test(r)) return idNo("needs_case"); if (i.votes.has(`case:${r}`)) return idNo("case_voted");
     i.votes.add(`case:${r}`); return idOk({ votes: i.votes.size });
+  }
+  /** An idea a customer gave in a support case and nobody had yet: written by staff, never with a contact in it; it joins the board
+   *  only through the same check as any other, and keeps the case number, never who asked. */
+  ideaFromCase(staff: string, w: { ref: string; kind: IdKind; service: string; title: string; lang: string; country: string }, at: number): IdResult<{ id: string }> {
+    const allowed = this.staff.has(staff); this.views.push({ by: staff, what: "case_idea", at, allowed }); if (!allowed) return idNo("staff_only");
+    const r = w.ref.trim().toUpperCase(); if (!w.title.trim()) return idNo("empty"); if (idPrivate(w.title.replace(/LOCASE-[\d-]+/g, ""))) return idNo("private_words");
+    if (!/^LOCASE-\d{4}-\d{4}-\d{4}$/.test(r)) return idNo("needs_case");
+    const s = this.suggest(`case:${r}`, { kind: w.kind, service: w.service, title: w.title.slice(0, 120), text: "", lang: w.lang, country: w.country, public: true, anonymous: true }, at);
+    if (!s.ok) return s; const id = (s.value as { id: string }).id; this.get(id)!.followers.clear(); return idOk({ id });
   }
   /** The support cases an idea was asked in, so each customer can be answered there. */
   askedIn(staff: string, id: string): string[] { return this.staff.has(staff) ? [...(this.get(id)?.votes ?? [])].filter((v) => v.startsWith("case:")).map((v) => v.slice(5)) : []; }

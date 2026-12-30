@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "سڀ خيال",
   "fk_already_moving": "هن خيال تي ڪم شروع ٿي چڪو آهي، تنهنڪري ان جا لفظ ائين ئي رهندا.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "رٿيل",
   "fk_status_under_review": "جائزي هيٺ",
   "fk_suggest": "بهتري جي صلاح ڏيو",
+  "fk_sure_delete": "هي خيال هميشه لاءِ ڊاهيو",
   "fk_talk": "سپورٽ سان ڳالهايو",
   "fk_tell": "اسان کي ٻڌايو ته ڇا غلط ٿيو",
   "fk_text": "وڌيڪ ٻڌايو (اختياري)",

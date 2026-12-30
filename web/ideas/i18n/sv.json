@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "Alla idéer",
   "fk_already_moving": "Den här idén är redan på gång, så orden står kvar som de är.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "Planerad",
   "fk_status_under_review": "Granskas",
   "fk_suggest": "Föreslå en förbättring",
+  "fk_sure_delete": "Ta bort idén för gott",
   "fk_talk": "Prata med support",
   "fk_tell": "Berätta vad som gick fel",
   "fk_text": "Berätta mer (valfritt)",

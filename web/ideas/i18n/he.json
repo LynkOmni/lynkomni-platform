@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "כל הרעיונות",
   "fk_already_moving": "הרעיון הזה כבר בעבודה, ולכן המילים שלו נשארות כמו שהן.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "מתוכנן",
   "fk_status_under_review": "בבדיקה",
   "fk_suggest": "הצעה לשיפור",
+  "fk_sure_delete": "מחיקת הרעיון לתמיד",
   "fk_talk": "דברו עם התמיכה",
   "fk_tell": "ספרו לנו מה השתבש",
   "fk_text": "ספרו לנו עוד (רשות)",

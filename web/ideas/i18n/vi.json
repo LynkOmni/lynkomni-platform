@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "Tất cả ý tưởng",
   "fk_already_moving": "Ý tưởng này đang được thực hiện nên lời văn giữ nguyên.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "Đã lên kế hoạch",
   "fk_status_under_review": "Đang xem xét",
   "fk_suggest": "Đề xuất cải tiến",
+  "fk_sure_delete": "Xóa hẳn ý tưởng này",
   "fk_talk": "Nói chuyện với bộ phận hỗ trợ",
   "fk_tell": "Cho chúng tôi biết điều gì không ổn",
   "fk_text": "Kể thêm cho chúng tôi (không bắt buộc)",

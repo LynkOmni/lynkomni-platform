@@ -14,6 +14,7 @@ import { brandMark } from "../../../ts/src/brand.js";
 import { nameById, plainOf, watchNames } from "../../../ts/src/names.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { IDEA_SERVICES } from "../../../ts/src/ideas.generated.js";
 import { ideasService } from "../../../ts/src/ideasview.js";
 import { LiveIdeas } from "../../../ts/src/ideaslive.js";
 import type { IdKind, IdStatus } from "../../../ts/src/ideaslive.js";
@@ -153,7 +154,7 @@ function quality(k: Stage): LiveQuality {
 }
 /** The average of solved support cases (ts/src/supportauto.ts ratings(); a sample here). */
 let CASES: { n: number; average100: number } | null = null;
-const look = (): CcLook => ({ t, esc, lang: C.locale(), service: (id) => ideasService(id).name, title: (i) => i.title, person: (id) => STAFF.staff.find((x) => x.person === id)?.name ?? id, outputs: () => outputsHtml(t, esc, "cco", "btn ghost"),
+const look = (): CcLook => ({ t, esc, lang: C.locale(), service: (id) => ideasService(id).name, services: () => [...new Set(Object.values(IDEA_SERVICES).map((x) => x.family))], title: (i) => i.title, person: (id) => STAFF.staff.find((x) => x.person === id)?.name ?? id, outputs: () => outputsHtml(t, esc, "cco", "btn ghost"),
   day: (at) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(at),
   country: (code) => { try { return new Intl.DisplayNames([S.lang], { type: "region" }).of(code) ?? code; } catch { return code; } } });
 

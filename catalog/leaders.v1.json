@@ -8640,6 +8640,20 @@
      "lynkomni": "Votes, help and work give one sorted order; someone looks after each idea; every vote counts the same whatever a customer pays",
      "built": true,
      "where": "ts/src/ideaspage.ts, ts/src/ideasdesk.ts, ts/src/ideaslive.ts; tests ts/test/ideasmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "from_cases",
+     "leader": "Requests found in customer conversations",
+     "lynkomni": "Staff add an idea from a support case; only the case number is kept, contact details are refused, and it passes the same check before it is public",
+     "built": true,
+     "where": "ts/src/ideaslive.ts, ts/src/ideasdesk.ts; tests ts/test/ideasmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "news_link",
+     "leader": "A changelog entry linked to the request",
+     "lynkomni": "A done idea carries its version and leads to the LynkBlog post about it",
+     "built": true,
+     "where": "ts/src/ideaslive.ts, ts/src/ideaspage.ts; tests ts/test/ideasmore.test.ts (EVERY OPTION, December 2026)"
     }
    ],
    "tasks_target": 20,

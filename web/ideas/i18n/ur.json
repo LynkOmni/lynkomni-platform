@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "تمام تجاویز",
   "fk_already_moving": "اس تجویز پر کام شروع ہو چکا ہے، اس لیے اس کے الفاظ ویسے ہی رہیں گے۔",
@@ -121,6 +121,7 @@
   "fk_status_planned": "منصوبے میں",
   "fk_status_under_review": "زیر غور",
   "fk_suggest": "بہتری کی تجویز دیں",
+  "fk_sure_delete": "یہ خیال ہمیشہ کے لیے حذف کریں",
   "fk_talk": "سپورٹ سے بات کریں",
   "fk_tell": "ہمیں بتائیں کیا غلط ہوا",
   "fk_text": "مزید بتائیں (اختیاری)",

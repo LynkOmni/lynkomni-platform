@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "Mawazo yote",
   "fk_already_moving": "Wazo hili tayari linafanyiwa kazi, hivyo maneno yake yanabaki yalivyo.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "Imepangwa",
   "fk_status_under_review": "Inakaguliwa",
   "fk_suggest": "Pendekeza uboreshaji",
+  "fk_sure_delete": "Futa wazo hili kabisa",
   "fk_talk": "Ongea na usaidizi",
   "fk_tell": "Tuambie kilichoharibika",
   "fk_text": "Tueleze zaidi (si lazima)",

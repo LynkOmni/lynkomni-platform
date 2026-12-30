@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "सभी सुझाव",
   "fk_already_moving": "इस सुझाव पर काम शुरू हो चुका है, इसलिए इसके शब्द वैसे ही रहेंगे।",
@@ -121,6 +121,7 @@
   "fk_status_planned": "योजना में",
   "fk_status_under_review": "समीक्षा में",
   "fk_suggest": "सुधार का सुझाव दें",
+  "fk_sure_delete": "यह सुझाव हमेशा के लिए हटाएँ",
   "fk_talk": "सहायता से बात करें",
   "fk_tell": "बताएँ क्या गलत हुआ",
   "fk_text": "और बताएँ (वैकल्पिक)",

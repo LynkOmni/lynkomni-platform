@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "ټولې مفکورې",
   "fk_already_moving": "پر دې مفکورې کار پیل شوی، نو ټکي یې همداسې پاتې کېږي.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "پلان شوی",
   "fk_status_under_review": "د کتنې لاندې",
   "fk_suggest": "د ښه والي وړاندیز وکړئ",
+  "fk_sure_delete": "دا نظر د تل لپاره ړنګ کړئ",
   "fk_talk": "له ملاتړ سره خبرې وکړئ",
   "fk_tell": "راته ووایاست څه خراب شول",
   "fk_text": "نور راته ووایاست (اختیاري)",

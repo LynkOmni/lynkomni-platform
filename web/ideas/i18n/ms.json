@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "81c8125e2287a0407efeb9f412a10e4a8f9f151dc17e6e9b44b7aae3a0b205ad",
+ "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
  "texts": {
   "fk_all_ideas": "Semua idea",
   "fk_already_moving": "Idea ini sudah dikerjakan, jadi kata-katanya kekal begini.",
@@ -121,6 +121,7 @@
   "fk_status_planned": "Dirancang",
   "fk_status_under_review": "Sedang disemak",
   "fk_suggest": "Cadangkan penambahbaikan",
+  "fk_sure_delete": "Padam idea ini selamanya",
   "fk_talk": "Bercakap dengan sokongan",
   "fk_tell": "Beritahu kami apa yang salah",
   "fk_text": "Ceritakan lagi (pilihan)",
