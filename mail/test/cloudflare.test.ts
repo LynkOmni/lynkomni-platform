@@ -2,7 +2,7 @@
  * machines that forget everything but their database, and calls that travel as text. The real service has not been tried yet. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { make, cloudProof, SharesMachine, SignInMachine, type State } from "../hosts/cloudflare/worker.js"; import { cloud, letter, Space, type M } from "./cloud.js";
+import worker, { CLOCK, WORD_LISTS, make, cloudProof, SharesMachine, SignInMachine, type State } from "../hosts/cloudflare/worker.js"; import { cloud, letter, Space, type M } from "./cloud.js";
 import { FileSql } from "../hosts/node/store.js";
 import type { Value } from "../src/store.js";
 import { bytes, mail, text, who } from "./help.js";
@@ -54,4 +54,19 @@ test("the web side on Cloudflare: nothing until it is set up, then sign in, a fi
   const data = new Uint8Array(300_000).map((_y, i) => i % 251), f = await v(await go("/api/files.begin", { box: "ama", name: "plan.pdf", type: "application/pdf", size: data.length })) as { id: string }; signin.forget(); shares.forget(); await v(await go(`/api/piece?box=ama&id=${f.id}&n=0`, undefined, data)); const l = await v(await go("/api/files", { box: "ama" })) as { id: string; size: number }[]; assert.ok(l.some((y) => y.id === f.id && y.size === data.length)); assert.equal(((await v(await go("/api/me", {}))) as { name: string }).name, "Ama");
   // somebody has the password and gives up: ten minutes later the clock of the sign-ins tells her, with nobody asking
   jar = ""; await v(await go("/api/in.password", { name: "ama@x.example", password: "four plain words here" })); const real = Date.now, st = signin.stores.get(place)!; try { Date.now = () => real() + 11 * 60_000; assert.ok(st.at !== null && st.at <= Date.now()); signin.forget(); st.at = null; await signin.machine(place).alarm!(); } finally { Date.now = real; } const rows = (await x.ask(x.mailbox, "co/ama", "list", "inbox", {}) as { rows: { subject: string }[] }).rows; assert.deepEqual(rows.map((r) => r.subject), ["Somebody knows your password", "A new way to sign in was added"]); assert.ok(st.at! > real() + 20 * 3_600_000, "then it rests for a day");
+});
+
+test("on Cloudflare the words inside a file are found, and every list of words is known as one", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs" as string) as { readdirSync(p: string): string[]; readFileSync(p: string, e: string): string }, at = readdirSync(".").includes("mail") ? "mail/src" : "src", lists = readdirSync(at).filter((f) => f.endsWith(".ts")).flatMap((f) => [...readFileSync(`${at}/${f}`, "utf8").matchAll(/CREATE VIRTUAL TABLE (?:IF NOT EXISTS )?(\w+)/g)].map((m) => m[1]!)); assert.deepEqual(lists.sort(), [...WORD_LISTS].sort());
+  const x = cloud(); await x.ask(x.registry, "all", "take", "x.example", "co"); await x.ask(x.company, "co", "addDomain", "x.example"); await x.ask(x.company, "co", "addMailbox", "ama", "ama@x.example", "Ama");
+  await worker.email(letter(mail({ from: who("bob@z.example"), to: [who("ama@x.example")], subject: "The plan", mid: "f1@z.example", files: [{ name: "plan.txt", type: "text/plain", bytes: new TextEncoder().encode("The greenhouse opens in spring") }] }), "ama@x.example"), x.env); await x.settle();
+  const found = (await x.ask(x.mailbox, "co/ama", "search", "greenhouse", { now: Date.now(), limit: 10, inside: true })) as { rows: { subject: string }[] }; assert.deepEqual(found.rows.map((r) => r.subject), ["The plan"]); assert.deepEqual(await x.ask(x.mailbox, "co/ama", "stuck"), []); assert.equal(((await x.ask(x.mailbox, "co/ama", "jobs", Date.now() + 1e12)) as { kind: string }[]).filter((j) => j.kind !== "day").length, 0);
+});
+test("on Cloudflare a clock whose work breaks goes on by itself, however long it was broken", async () => {
+  const x = cloud(), quiet = console.error, nap = CLOCK.nap, real = Date.now; let ahead = 0, naps = 0; Date.now = () => real() + ahead; console.error = () => undefined; CLOCK.nap = async (ms) => { ahead += ms; naps++; }; try {
+    await x.ask(x.registry, "all", "take", "x.example", "co"); await x.ask(x.company, "co", "addDomain", "x.example"); for (const n of ["ama", "kofi"]) await x.ask(x.company, "co", "addMailbox", n, `${n}@x.example`, n); await x.ask(x.company, "co", "addStep", "ama", "kofi@x.example"); await worker.email(letter(mail({ from: who("bob@z.example"), to: [who("ama@x.example")], subject: "One", mid: "c1@z.example" }), "ama@x.example"), x.env);
+    const s = x.mailbox.stores.get("co/ama")!, exec = s.sql.exec, set = s.setAlarm.bind(s); s.sql.exec = () => { throw new Error("database is locked"); }; for (let i = 0; i < 40; i++) { ahead += Math.max(0, s.at! - Date.now()) + 1; s.at = null; await x.mailbox.machine("co/ama").alarm!(); assert.ok(s.at !== null && (s.at as number) > Date.now(), "the clock goes on"); } s.sql.exec = exec;
+    let no = 3; s.setAlarm = async (at) => { if (no-- > 0) throw new Error("no alarm"); await set(at); }; for (let i = 0; i < 3; i++) { ahead += 700_000; if (s.at !== null && s.at <= Date.now()) { s.at = null; await x.mailbox.machine("co/ama").alarm!(); } } assert.equal(naps, 3); await x.settle();
+    assert.equal(((await x.ask(x.mailbox, "co/kofi", "counts")) as { emails: number }).emails, 1); assert.ok(s.at === null || s.at > Date.now() + 600_000, "and rests when there is nothing to do");
+  } finally { Date.now = real; console.error = quiet; CLOCK.nap = nap; }
 });

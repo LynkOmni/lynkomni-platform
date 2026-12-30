@@ -39,10 +39,12 @@ export interface Assets { fetch(r: Request): Promise<Response> }
 export interface Env { /** The LynkOmni account people sign up with, in the app that is sold, as text: {"issuer", "client", "secret", "free", "brands"}. A secret. */ HOUSE?: string; /** LynkOmni's plans, as text: {"url", "key", "opens"}. Each company's own key is made from it. A secret. */ DESK_KEY?: string; PLANS?: string; /** The list of checked businesses, as text: {"url": where a part lies, "keys": the open keys of LynkCheck}. */ CHECKS?: string; /** LynkCheck for each company that may ask for the mark, as text: {"company": {"url", "key", "opens"}}. A secret. */ MARKS?: string; /** The regions a company can choose, with a space between them ("eu us"). Each needs its own storage beside it: MAIL_EU, MAIL_US, made in that region. */ REGIONS?: string; MAIL_EU?: Bucket; MAIL_US?: Bucket; /** Carries a company from one region to another. */ MOVER?: Namespace; /** Empties accounts that are closed for good, in the app that is sold. */ CLOSER?: Namespace; /** The master keys of our own lock on everything stored, as text (openRing in vault.ts). A secret. Lost, nothing stored can be read again, so a copy lies in a second safe place. */ VAULT_KEYS?: string; SITE?: string; ALSO?: string; /** The private key for alerts on closed devices (PushKey.fresh). A secret; without it nobody is asked. */ PUSH_KEY?: string; /** The help desk of each company, as text: {"company": {"url", "key"}}. A secret. */ DESKS?: string; /** The domains whose alerts are sent to the mailbox a company chose for their kind, with commas between. */ /** Where clients' own web addresses are set up: {"target", "zone", "key"}. */ PLACES?: string; /** The lists of dangerous places we may ask, with commas between. Most want a contract from a company that asks a lot. */ LINK_LISTS?: string; ALERTS?: string; /** The other services of a business that hand over their automatic emails, to go out in its own name: {"company": {"key"}}. A secret. */ AUTOS?: string; /** The list of everybody who stopped the offers of a business, kept outside its mail, as text like DESKS. A secret. */ STOPS?: string; /** The services an email can become work in, as text like DESKS, with the host their links open at ("opens"). A secret. */ WORKS?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
 export interface CloudMail { from: string; to: string; raw: ReadableStream<Uint8Array>; rawSize: number; setReject(why: string): void }
 
+/** The lists of words are tables of another kind: they never give back what was changed in them. */
+export const WORD_LISTS = ["words", "inside"]; const OF_WORDS = new RegExp(`\\b(INTO|FROM|UPDATE)\\s+(${WORD_LISTS.join("|")})\\b`, "i");
 export class CloudSql implements Sql {
   constructor(private s: Storage) {}
   /** Cloudflare counts the index lines it writes as well, so changed rows are counted by asking for them back. */
-  run(sql: string, ...p: Value[]): number { const counted = /^\s*(INSERT|UPDATE|DELETE)/i.test(sql) && !/\b(INTO|FROM|UPDATE)\s+words\b/i.test(sql); return this.s.sql.exec(counted ? sql + " RETURNING 1 AS x" : sql, ...p).toArray().length; }
+  run(sql: string, ...p: Value[]): number { const counted = /^\s*(INSERT|UPDATE|DELETE)/i.test(sql) && !OF_WORDS.test(sql); return this.s.sql.exec(counted ? sql + " RETURNING 1 AS x" : sql, ...p).toArray().length; }
   all<T>(sql: string, ...p: Value[]): T[] { return this.s.sql.exec(sql, ...p).toArray() as T[]; }
   tx<T>(f: () => T): T { return this.s.transactionSync(f); }
 }
@@ -160,6 +162,9 @@ abstract class Machine<T extends object> {
 export class RegistryMachine extends Machine<Registry> { protected make(): Registry { return new Registry(new CloudSql(this.state.storage)); } }
 export class CompanyMachine extends Machine<Company> { protected override roams(): boolean { return true; } protected make(name: string): Company { return new Company(new CloudSql(this.state.storage), name, NO_LIMITS); } }
 export class SharesMachine extends Machine<Shares> { protected override roams(): boolean { return true; } protected make(name: string): Shares { const [c, id] = name.split("/") as [string, string]; return new Shares(new CloudSql(this.state.storage), blobsOf(this.env), c, id); } }
+/** Cloudflare tries an alarm that fails six more times, within about two minutes, and then never again. So before anything else the next one is set, ten minutes on: whatever breaks after that, the clock goes on. While not even that can be written it waits here and tries again, for up to ten minutes. */
+export const CLOCK = { ahead: 600_000, naps: [2, 5, 10, 20, 40, 60, 60, 60, 60, 60, 60, 60, 60], nap: wait };
+async function clockOn(s: Storage): Promise<number> { for (const x of CLOCK.naps) try { const at = Date.now() + CLOCK.ahead; await s.setAlarm(at); return at; } catch { await CLOCK.nap(x * 1000); } const at = Date.now() + CLOCK.ahead; await s.setAlarm(at); return at; }
 /** A machine that has things to do at a certain time. It remembers its own name, because an alarm doesn't say it. */
 abstract class Timed<T extends { nextWake(): number | null }> extends Machine<T> {
   protected override roams(): boolean { return true; }
@@ -169,10 +174,13 @@ abstract class Timed<T extends { nextWake(): number | null }> extends Machine<T>
   private async set(at: number | null): Promise<void> { if (at === null) return; const now = await this.state.storage.getAlarm(); if (now === null || at < now) await this.state.storage.setAlarm(at); }
   protected override async poke(): Promise<void> { await this.set(Date.now()); }
   protected override async after(): Promise<void> { await this.set(this.thing!.nextWake()); }
-  /** The alarm: what the clock does, then the jobs. Cloudflare calls it again when it fails, and doing it twice is safe. */
+  /** The alarm: what the clock does, then the jobs. The next one stands before anything can break, and doing it twice is safe. */
   async alarm(): Promise<void> {
-    const name = this.thing || (await this.named()) ? (new CloudSql(this.state.storage).all<{ name: string }>("SELECT name FROM me")[0]?.name ?? "") : ""; if (!name) return;
-    try { await this.held(name, async () => { const box = this.open(name); await this.due(name, box, Date.now()); await this.set(box.nextWake()); }); } catch (e) { const c = e instanceof Error ? e.message : ""; if (c === "place_shut") { await this.state.storage.setAlarm(Date.now() + 5000); return; } if (!c.startsWith("place_moved")) throw e; }                    // while it is moved the clock waits, and after that it runs in the new place
+    const st = this.state.storage, net = await clockOn(st), over = async (at: number | null): Promise<void> => { if (await st.getAlarm() !== net) { await this.set(at); return; } if (at === null) await st.deleteAlarm(); else await st.setAlarm(at); };
+    try {
+      const name = this.thing || (await this.named()) ? (new CloudSql(st).all<{ name: string }>("SELECT name FROM me")[0]?.name ?? "") : ""; if (!name) { await over(null); return; }
+      await this.held(name, async () => { const box = this.open(name); await this.due(name, box, Date.now()); await over(box.nextWake()); });
+    } catch (e) { const c = e instanceof Error ? e.message : ""; if (c.startsWith("place_moved")) { await over(null); return; } if (c !== "place_shut") console.error("mail", e); await st.setAlarm(Date.now() + (c === "place_shut" ? 5000 : 60_000)).catch(() => undefined); }                    // while it is moved the clock waits, and after that it runs in the new place only
   }
   private async named(): Promise<boolean> { return new CloudSql(this.state.storage).all("SELECT 1 FROM sqlite_master WHERE name = 'me'").length > 0; }
 }
@@ -202,7 +210,7 @@ export class MoverMachine {
   }
   async fetch(q: { url: string; text(): Promise<string> }): Promise<Response> { try { const company = decodeURIComponent(new URL(q.url).pathname.slice(1)), { do: what, a } = unpack(await q.text()) as { do: string; a: [string, string] }; if (what !== "go") throw new Error("not_there"); this.mover().start(company, a[0], a[1]); await this.set(); return new Response("{}"); } catch (e) { return new Response(JSON.stringify({ e: codeOf(e) })); } }
   private async set(): Promise<void> { const at = this.mover().nextWake(); if (at !== null) await this.state.storage.setAlarm(Math.max(at, Date.now() + 1)); }
-  async alarm(): Promise<void> { await this.mover().work(Date.now() + MoverMachine.slice); await this.set(); }
+  async alarm(): Promise<void> { const st = this.state.storage; await clockOn(st); try { await this.mover().work(Date.now() + MoverMachine.slice); if (this.mover().nextWake() === null) await st.deleteAlarm(); else await this.set(); } catch (e) { console.error("mail", e); await st.setAlarm(Date.now() + 60_000).catch(() => undefined); } }
 }
 /** Closes one account for good, at its hour and a little at a time. */
 export class CloserMachine {
@@ -217,7 +225,7 @@ export class CloserMachine {
   async fetch(q: { url: string; text(): Promise<string> }): Promise<Response> { try { const company = decodeURIComponent(new URL(q.url).pathname.slice(1)), { do: what, a } = unpack(await q.text()) as { do: string; a: [number] }; if (what !== "ask") throw new Error("not_there"); this.closer().start(company, a[0]); await this.set(); return new Response("{}"); } catch (e) { return new Response(JSON.stringify({ e: codeOf(e) })); } }
   private async set(): Promise<void> { const at = this.closer().nextWake(); if (at !== null) await this.state.storage.setAlarm(Math.max(at, Date.now() + 1)); }
   /** When all is done nothing stays here either, not even which account it was. */
-  async alarm(): Promise<void> { if (await this.closer().work(Date.now() + CloserMachine.slice)) { this.c = null; await this.state.storage.deleteAll(); return; } await this.set(); }
+  async alarm(): Promise<void> { const st = this.state.storage; await clockOn(st); try { if (await this.closer().work(Date.now() + CloserMachine.slice)) { this.c = null; await st.deleteAll(); await st.deleteAlarm(); return; } if (this.closer().nextWake() === null) await st.deleteAlarm(); else await this.set(); } catch (e) { console.error("mail", e); await st.setAlarm(Date.now() + 60_000).catch(() => undefined); } }
 }
 /** Cloudflare checks the sender before it hands us the email, and writes the result on top. Only the first such line counts: any other
  * may have been written by the sender. */
