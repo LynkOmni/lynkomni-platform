@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "8453bd3efd9fa0cafed1ba882b3cd4f7c469fac4ce74b5ee4ea997d99e4d0013",
+ "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
  "texts": {
   "cw_translation": "الترجمة",
   "hlp_size": "حجم الشاشة",
@@ -162,6 +162,8 @@
   "olw_second": "نسخة ثانية للتجربة",
   "olw_when": "عندما",
   "olw_who": "من",
+  "otc_contents": "المحتويات",
+  "otc_near": "المزيد حول هذا",
   "owp_as": "اعرضها كما يراها العميل",
   "owp_by": "الرد قبل {time}",
   "owp_cases": "تذاكر الدعم الخاصة بك",

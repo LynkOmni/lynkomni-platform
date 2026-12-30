@@ -14,6 +14,9 @@ ADDRESS = re.compile(r"^[^\s@<>,;:\"()\[\]\\]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$")
 _CUT = re.compile(r"^\s*(-{2,}\s*\S.*\S\s*-{2,}|_{10,})\s*$")           # "----- Original message -----" in any language, and the line some programs draw
 _AGAIN = re.compile(r"^\s*((re|fw|fwd|tr|aw|wg|sv|vs|rv|enc|res|antw|r|i|odp|pd|ynt|ilt|回复|转发|回覆|轉寄|返信|転送)\s*(\[\d+\])?\s*[:：]\s*)+", re.I)
 
+_ON = re.compile(r"^\s*(fw|fwd|tr|wg|vs|rv|enc|doorst|i|vl|pd|ilt|转发|轉寄|転送)\s*[:：]", re.I)      # sent on, in the words other mail programs put before a subject
+_LINE = re.compile(r"^[>\s*]*[^\s:：][^:：]{0,24}[:：]\**\s*(\S.*)$")
+
 
 def address(text):
     """The address alone, in small letters, or None when it is not one."""
@@ -45,9 +48,20 @@ def own_words(text):
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()[:R["letters"]]
 
 
+def sent_on(text):
+    """Who wrote an email that somebody sent on: the first "From: Name <address>" line in it, in any language, as {name, address}; None when there is none."""
+    for x in str(text or "").split("\n"):
+        m = _LINE.match(x)
+        if m and "@" in m[1]:
+            w = m[1].strip(); i = w.rfind("<"); a = address(w if i >= 0 else w.split()[-1])
+            if a: return {"name": " ".join(w[:i].replace('"', " ").split())[:80] if i > 0 else "", "address": a}
+    return None
+
+
 def question(mail):
-    """The words of a new ticket: the subject first when it says more than the text does."""
-    said, about = own_words(mail.get("text")), " ".join(_AGAIN.sub("", str(mail.get("subject") or "")).split())[:200]
+    """The words of a new ticket: the subject first when it says more than the text does. An email somebody sent on keeps all its words."""
+    whole = str(mail.get("text") or "").replace("\r\n", "\n").strip()[:R["letters"]]
+    said, about = whole if _ON.match(str(mail.get("subject") or "")) and sent_on(whole) else own_words(mail.get("text")), " ".join(_AGAIN.sub("", str(mail.get("subject") or "")).split())[:200]
     return said if not about or about.lower() in said.lower() else f"{about}\n{said}".strip()
 
 

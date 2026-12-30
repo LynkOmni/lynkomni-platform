@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "8453bd3efd9fa0cafed1ba882b3cd4f7c469fac4ce74b5ee4ea997d99e4d0013",
+ "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
  "texts": {
   "cw_translation": "Traduction",
   "hlp_size": "Taille de l'écran",
@@ -162,6 +162,8 @@
   "olw_second": "Une deuxième version à essayer",
   "olw_when": "Quand",
   "olw_who": "Qui",
+  "otc_contents": "Sommaire",
+  "otc_near": "À ce sujet aussi",
   "owp_as": "Voir comme un client",
   "owp_by": "Répondre avant {time}",
   "owp_cases": "Vos tickets d'assistance",

@@ -195,7 +195,7 @@ class OwnLooks:
         h, d = s._handle(business), s.desks.of(business); return f"https://{HOST}/{h}/help/articles/{article}" if h and d and any(a["id"] == article and d.may_read(a, "") for a in d.articles) else None
     def _article_at(s, parts, bare):
         r = s.p.business.db.execute("select lynkoid from biz where username=?", (parts[0].lower().lstrip("@"),)).fetchone(); main = s.article_address(r[0], parts[3].lower()) if r else None
-        return {"status": 404} if not main else {"status": 200, "business": r[0], "brand": "main", "article": parts[3]} if main == f"https://{HOST}{bare}" else {"status": 301, "to": main}
+        return {"status": 404} if not main else {"status": 200, "business": r[0], "brand": "main", "article": parts[3], **({"headers": {"X-Robots-Tag": "noindex"}} if next(a for a in s.desks.of(r[0]).articles if a["id"] == parts[3]).get("quiet") else {})} if main == f"https://{HOST}{bare}" else {"status": 301, "to": main}
     def answer(s, path, host=HOST):
         """What an address answers: {status 200, business, brand}, {status 301, to} for another way of writing it, or {status 404}. A desk that is not open, a brand that
         left and a handle nobody has get the same answer."""
@@ -259,7 +259,7 @@ class OwnLooks:
         return {"brand": brand, "title": look["name"], "behind": L.now["main"]["look"]["name"] if "main" in L.now else look["name"], "powered": look["powered"], "assistant": look["assistant"], "team": look.get("team") or look["name"], "logo": s.logo(business, brand), "not_a_person": True, "open": when["open"], "welcome": O.welcome(look, more, lang, when), "greet": g and {"id": g["id"], "version": g["version"]},
                 "words": {k: O.say(more["words"].get(k), lang) for k in O.P["words"]}, "colours": {m: O.colours(look, more, m) for m in ("light", "dark")}, "letters": more["letters"], "sounds": more["sounds"], "layout": O.lay(more), "chat": {**more["chat"], "words": O.say(more["chat"]["words"], lang), "hello": O.say(more["chat"].get("hello"), lang)}, "foot": O.foot(look["name"], more, hours, when["page"]), "foot_columns": more["footer"].get("columns", 1), "icon": s.icon(business, brand), "assistant_picture": s.icon(business, brand, "assistant"),
                 "questions": [{**{k: v for k, v in q.items() if k != "ask"}, "ask": O.say(q["ask"], lang)} for q in more["questions"]], "forms": [{"id": f["id"], "name": O.say(f["name"], lang)} for f in more.get("forms", ())], "marks": [{"text": x, "stars": n} for ms in [O.marks_of(O.say(more["rating"].get("marks"), lang) or "")] if more["rating"]["style"] == "own" and len(ms) > 1 for x, n in zip(ms, O.mark_stars(len(ms)))], "foot_pictures": s.foot_pictures(business, brand),
-                "rating": {"style": more["rating"]["style"], "ask": O.say(more["rating"]["ask"], lang)}, "warn": d.strict["warn"], "address": s.address(business, brand), "known": d.known_on(brand, lang), "signed_in": d.basics["signed_in"]}
+                "rating": {"style": more["rating"]["style"], "ask": O.say(more["rating"]["ask"], lang)}, "warn": d.strict["warn"], "address": s.address(business, brand), "known": d.known_on(brand, lang), "signed_in": d.basics["signed_in"], "files": d.may_send(customer or "")}
     def ask(s, business, customer, name, text, lang, brand="main", said=None, page="", visitor=None, greet=None, now=None, **more):
         """A customer asks on that page: the answers to the questions before the chat are checked here, and join the ticket as its first note."""
         L = s.of(business, now)

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "8453bd3efd9fa0cafed1ba882b3cd4f7c469fac4ce74b5ee4ea997d99e4d0013",
+ "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
  "texts": {
   "cw_translation": "翻訳",
   "hlp_size": "画面の大きさ",
@@ -162,6 +162,8 @@
   "olw_second": "試すための2つ目の文",
   "olw_when": "いつ",
   "olw_who": "誰",
+  "otc_contents": "目次",
+  "otc_near": "関連する記事",
   "owp_as": "お客様として見る",
   "owp_by": "{time} までに回答",
   "owp_cases": "あなたのサポートチケット",

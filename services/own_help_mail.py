@@ -111,6 +111,22 @@ class OwnHelpMail:
         s._drop(business, [id_]); at = s._at(mail["to"]) or (business, "main"); return s._take(business, at[1], mail, addr, s._who(business, addr), hashlib.sha256(f"aside|{id_}".encode()).hexdigest(), now)
 
     # ---- going back
+    def for_writer(s, business, by, ticket, now=None):
+        """An email a colleague sent on becomes the ticket of the person who wrote it. A person at the desk decides it, never the email alone, and the writer is
+        marked as not proven, because nobody proved who they are."""
+        now = time.time() if now is None else now; s.k._inside(business, by, now); d = s.k._desk(business); t, found = d.sees(by, ticket), d.sent_on(by, ticket)
+        if not found: return {"ok": False, "why": "not_found"}
+        r = d.for_writer(by, ticket, s._who(business, found["address"]), found["name"], int(now // 60))
+        if r["ok"]: s.keep(business, found["address"]); t["mail"].update(got=True, upto=0, solved=None); s.k._keep(business, "ticket_for_writer", t["ref"], now)      # got: no letter goes to somebody who wrote to a colleague, until the helper answers
+        return r
+    def returned(s, address, now=None):
+        """The delivery partner says that an email did not arrive: every open ticket this address has says so to its helper."""
+        a, n, now = I.address(address), 0, time.time() if now is None else now
+        for b in s.k.businesses() if a else ():
+            d, who = s.k.of(b), s._who(b, a); mine = [t for t in d.tickets if t["customer"] == who and "mail" in t and t["answered"] is not None and t["step"] != "solved"]
+            for t in mine: d.mail_back(t["id"], int(now // 60)); n += 1
+            if mine: s.k._keep(b, "email_returned", mine[-1]["ref"], now)
+        return n
     def reply(s, ref, business, text, event):
         """An answer that came to the ticket's own reply address (services/message_desk.py). False when it is no ticket of a help desk."""
         at = s.k.of_ticket(ref)

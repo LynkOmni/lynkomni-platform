@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "8453bd3efd9fa0cafed1ba882b3cd4f7c469fac4ce74b5ee4ea997d99e4d0013",
+ "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
  "texts": {
   "cw_translation": "คำแปล",
   "hlp_size": "ขนาดหน้าจอ",
@@ -162,6 +162,8 @@
   "olw_second": "ฉบับที่สองสำหรับทดลอง",
   "olw_when": "เมื่อ",
   "olw_who": "ใคร",
+  "otc_contents": "สารบัญ",
+  "otc_near": "เพิ่มเติมเรื่องนี้",
   "owp_as": "ดูแบบที่ลูกค้าเห็น",
   "owp_by": "ตอบภายใน {time}",
   "owp_cases": "ตั๋วช่วยเหลือของคุณ",

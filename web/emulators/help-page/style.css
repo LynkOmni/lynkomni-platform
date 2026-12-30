@@ -17,3 +17,6 @@
 .ch-text .oat { gap: 6px; } .ch-text .oat a { color: inherit; }
 /* steps to tick, and what is new (ts/src/ownarticle.ts, ownpageview.ts) */
 .oat ul.oat-steps { list-style: none; padding: 0; margin: 0; } .oat-step { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .oat-step input { flex: none; inline-size: 22px; block-size: 22px; accent-color: var(--brand-primary); } .owp-day { margin-inline-start: 10px; font-size: 14px; font-weight: 400; color: var(--text-secondary); }
+/* the contents of a long article */
+.otc-toc { margin-block: 8px 12px; } .otc-toc ol { margin: 0; padding-inline-start: 20px; } .otc-to { font: 600 15px/1.4 var(--font-body); color: var(--brand-ink); background: none; border: 0; padding: 0 4px; min-block-size: 44px; text-align: start; cursor: pointer; overflow-wrap: anywhere; } .otc-to:hover { text-decoration: underline; }
+.oat [id^="oatH"] { scroll-margin-block-start: 16px; }

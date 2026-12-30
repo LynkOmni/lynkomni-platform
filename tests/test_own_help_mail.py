@@ -88,6 +88,13 @@ class Desk(unittest.TestCase):
         self.assertEqual([(x.get_filename(), x.get_content()) for x in self.out()[-1].iter_attachments()], [("plan.pdf", PDF)])
         self.k.desks.clear(); self.k.say("kivu", "ama", t["id"], "Seen", 9, now=MON + 60); self.assertIn("Seen", self.text(self.out()[-1]))
 
+    def test_an_email_sent_on_becomes_the_ticket_of_the_person_who_wrote_it(self):
+        r = self.mail("Please help him\n\n---- Forwarded ----\nFrom: Paul K <paul@shop.example>\n\nMy reader broke", subject="Fwd: Broken", **{"from": "Ben <ben@kivu.example>", "name": "Ben"}); t = self.tickets()[0]; self.assertIn("My reader broke", t["text"]); was = t["customer"]; n = len(self.out())
+        self.assertFalse(self.M.for_writer("kivu", "zoe", t["id"], now=MON)["ok"]); self.assertTrue(self.M.for_writer("kivu", "ama", t["id"], now=MON)["ok"]); self.assertNotEqual(t["customer"], was); self.assertEqual((t["name"], t["mail"]["sure"]), ("Paul K", False)); self.assertNotIn("paul@", json.dumps(self.p.own_help.of("kivu").log)); self.assertEqual(len(self.out()), n)
+        self.assertTrue(self.k.say("kivu", "ama", t["id"], "Charge it first.", 9, now=MON + 60)["ok"]); self.assertEqual(self.out()[-1]["To"], "paul@shop.example"); self.assertIn("Charge it first.", self.text(self.out()[-1])); self.assertFalse(self.M.for_writer("kivu", "ama", t["id"], now=MON + 61)["ok"])
+        self.assertEqual(self.M.returned("Paul <paul@shop.example>", MON + 70), 1); self.assertIn("back", t["mail"]); self.assertEqual(self.M.returned("nobody@shop.example", MON + 70), 0); self.k.say("kivu", "ama", t["id"], "Another way?", 9, now=MON + 80); self.assertNotIn("back", t["mail"])
+    def test_a_desk_that_takes_no_files(self):
+        self.k.do("kivu", "ama", "set_basic", "files", "signed", now=MON); r = self.mail("See the photo", files=[("a.pdf", PDF)]); self.assertNotIn("file", json.dumps(self.tickets()[0]["messages"][-1])); self.assertEqual(len(r["files"]), 1)
     def test_forgotten_means_the_address_too(self):
         self.mail(); vault = lambda: self.p.c.store.db.execute("select count(*) from own_help_mail").fetchone()[0]; self.assertEqual(vault(), 1); self.assertEqual(self.M.forget("Jean@example.com"), 1); self.assertEqual(vault(), 0); self.assertNotIn("jean", json.dumps(self.tickets()))
 

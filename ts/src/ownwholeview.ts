@@ -3,6 +3,7 @@
  *  this part only draws and presses. Words: prefix ohu_. Drawn inside ts/src/ownhelpview.ts, which hands in its own fields and buttons. */
 import { noticeHtml } from "./errorbox.js";
 import { ohNet } from "./ownhelp.js";
+import { otcBasics } from "./owntouchview.js";
 import { spHas } from "./supportplan.js";
 import { SUPPORT_PLANS } from "./supportplans.generated.js";
 import type { OhhKit } from "./ownhandview.js";
@@ -18,7 +19,7 @@ const obwCustomers = (D: OwnHelpDesk): { value: string; label: string }[] => [..
 export function obwHtml(L: ObwLook, K: OhhKit, D: OwnHelpDesk, me: string, f: Readonly<Record<string, string>>, plan: string): string {
   const { t, esc } = L, b = D.basics, owner = D.person(me)?.role === "owner", nets = !spHas(D.tier, "stricter_rules") ? plan : owner ? `${K.box("ohuNets", "u_nets", "ohu_nets", f["u_nets"] ?? b.nets.join("\n"), "203.0.113.0/24", true)}<div class="sup-btns">${K.btn("ohv:u:nets", "sow_save", "sup-primary")}</div>` : `<p dir="ltr">${esc(b.nets.join(", ") || "–")}</p>`;
   const who = K.sorted(obwCustomers(D)), pick = f["u_who"] ?? "";
-  return `<section class="sup-card">${K.pick("ohuDays", "u_days", "ohu_open_days", String(b.open_days), SUPPORT_PLANS.desk.basics.open_days.map((n) => ({ value: String(n), label: obwDays(L, n) })), false)}<div class="ohv-days ohr-wide">${K.toggle("ohv:u:signed", t("ohu_signed_in"), b.signed_in)}</div></section>
+  return `${otcBasics(L, K, D)}<section class="sup-card">${K.pick("ohuDays", "u_days", "ohu_open_days", String(b.open_days), SUPPORT_PLANS.desk.basics.open_days.map((n) => ({ value: String(n), label: obwDays(L, n) })), false)}<div class="ohv-days ohr-wide">${K.toggle("ohv:u:signed", t("ohu_signed_in"), b.signed_in)}</div></section>
     <section class="sup-card">${K.box("ohuWords", "u_words", "ohu_words", f["u_words"] ?? b.words.join("\n"), "Kivu Fresh\nZola", true)}<div class="sup-btns">${K.btn("ohv:u:words", "sow_save", "sup-primary")}</div></section>
     <section class="sup-card">${nets.startsWith("<label") ? "" : `<h2>${esc(t("ohu_nets"))}</h2>`}<p>${esc(t("ohu_nets_rule"))}</p>${nets}</section>
     ${D.may(me, "people") && who.length ? `<section class="sup-card"><h2>${esc(t("ohu_forget"))}</h2><p>${esc(t("ohu_forget_rule"))}</p>${K.pick("ohuWho", "u_who", "oht_customer", pick, who)}${pick && f["u_sure"] ? noticeHtml(t, { level: "warning", text: t("ohu_forget_rule"), fix: { label: t("ohu_forget"), act: "ohv:u:forget" } }) : ""}<div class="sup-btns">${pick && f["u_sure"] ? K.btn("ohv:u:keep", "sul_stay") : K.btn("ohv:u:sure", "ohu_forget", "", pick ? "" : ` disabled data-why="${esc(t("sud_pick"))}"`)}</div></section>` : ""}`;

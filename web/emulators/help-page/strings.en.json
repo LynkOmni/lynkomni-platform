@@ -217,5 +217,7 @@
  "ohz_ask": "{business} can help you with this. May we send them your question?",
  "ohz_only": "Only these words go:",
  "ohz_yes": "Yes, send it",
- "olb_files": "Files with the article"
+ "olb_files": "Files with the article",
+ "otc_contents": "Contents",
+ "otc_near": "More about this"
 }

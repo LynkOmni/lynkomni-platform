@@ -9,12 +9,15 @@ import ipaddress
 import re
 import unicodedata
 
-from core import bizcal, support_route
+from core import bizcal, mail_in, support_route
 from core.support_plan import PLANS, at_least, has, limit
 
 R = PLANS["desk"]
 OPEN = ("waiting", "with_helper", "for_customer")
 SEEN = ("safe", "warned")                         # a file the other side may see and open
+
+
+LINK = re.compile(r"https://[^\s<>\"'\\/]+\.[^\s<>\"'\\]+")
 
 
 def plain(s):
@@ -114,11 +117,11 @@ def shown(rows, said):
     return out
 
 
-BASICS = {"open_days": 14, "signed_in": False, "words": [], "nets": []}
+BASICS = {"open_days": 14, "signed_in": False, "words": [], "nets": [], "undo": 0, "files": "all"}
 
 
 class OwnHelp:
-    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts", "known", "sorts", "things", "blocks")
+    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts", "known", "sorts", "things", "blocks", "links")
 
     def __init__(s, tier, owner, first, clean=lambda x: x, new_ref=None):
         """clean hides card numbers and codes before a text is kept; new_ref gives a ticket's public number (LOCASE-)."""
@@ -529,6 +532,20 @@ class OwnHelp:
         a.pop("for", None)
         if who: a["for"] = who
         s._did(by, "article_changed", id_, at); return yes(id_)
+    def set_quiet(s, by, id_, quiet, at):
+        """Kept away from search engines: people with the address still read it."""
+        a, bad = s._art(by, id_)
+        if bad: return bad
+        a.pop("quiet", None)
+        if quiet: a["quiet"] = True
+        s._did(by, "article_changed", id_, at); return yes(id_)
+    def near(s, id_, lang, who=""):
+        """Other articles about the same thing, for below this one."""
+        a = s._in(s.articles, id_)
+        if not a or not s.may_read(a, who): return []
+        own = lambda r: r.get(lang, next(iter(r.values()), "")); L = R["library"]; ws = list(dict.fromkeys(w for w in plain(own(a["title"])).split() if len(w) >= R["touches"]["word_least"]))
+        hit = [(spoken(own(x["title"]), ws) * 3 + spoken(own(x["text"]), ws) + (1 if a.get("section") and x.get("section") == a["section"] else 0), x) for x in s.articles if x is not a and s.may_read(x, who)]
+        return [x["id"] for n, x in sorted((y for y in hit if y[0] > 0), key=lambda y: (-y[0], -y[1]["yes"], y[1]["id"]))][:L["near_max"]]
     def set_check(s, by, id_, months, at):
         a, bad = s._art(by, id_)
         if bad: return bad
@@ -990,7 +1007,7 @@ class OwnHelp:
         if any(m["from"] == "customer" or (m["from"] == "helper" and m["who"] != by) for m in t["messages"][read:]): return no("answered_since")
         s.seen.add(origin); t["messages"].append({"from": "helper", "who": by, "text": s.clean(text.strip()), "at": at, "origin": origin, **({"lang": lang} if lang and lang.split("-")[0] != t["lang"].split("-")[0] else {})})
         if t["answered"] is None: t["answered"] = at
-        t.pop("word", None); return yes(id_)
+        t.pop("word", None); t.get("mail", {}).pop("back", None); return yes(id_)
 
     def attach(s, by, id_, file, at):
         """A file from the customer or the ticket's helper. Its size and kind were judged on the device; the cloud's check decides."""
@@ -999,6 +1016,7 @@ class OwnHelp:
         if any(m.get("file", {}).get("id") == file["id"] for m in t["messages"]): return yes(file["id"])
         if not mine and t["helper"] != by: return no("not_yours")
         if not s._is_open(t): return no("step")
+        if mine and not s.may_send(by): return no("no_files")
         if not file["name"].strip() or file["size"] <= 0: return no("empty")
         if mine and s._guided(t): s._guide_end(t, "wrote", at)
         if mine and t["step"] == "for_customer": s._resume(t, at); t["step"] = "with_helper"; t.pop("mark", None)
@@ -1043,6 +1061,67 @@ class OwnHelp:
         if any(x not in s.can_name(by, id_) for x in to): return no("not_found")
         if to: t["named"] = t.get("named", []) + [x for x in to if x not in t.get("named", ())]
         t["messages"].append({"from": "note", "who": by, "text": s.clean(text.strip()), "at": at, "origin": f"{by}:{at}:note"}); return yes(id_)
+
+    def edit_note(s, by, id_, n, text, at):
+        """Only one's own note; it says that it was changed."""
+        t = s.sees(by, id_); m = t["messages"][n] if t and isinstance(n, int) and 0 <= n < len(t["messages"]) else None
+        if not m or m["from"] != "note": return no("not_found")
+        if m["who"] != by: return no("not_yours")
+        if not text.strip(): return no("empty")
+        w = s.clean(text.strip())
+        if w != m["text"]: m["text"], m["edited"] = w, at
+        return yes(id_)
+    def pin(s, by, id_, n, on, at):
+        """Only the team sees a pin."""
+        t = s.sees(by, id_); m = t["messages"][n] if t and isinstance(n, int) and 0 <= n < len(t["messages"]) else None
+        if not m: return no("not_found")
+        if on and not m.get("pin") and sum(1 for x in t["messages"] if x.get("pin")) >= R["touches"]["pins_max"]: return no("limit", limit=R["touches"]["pins_max"])
+        if on: m["pin"] = True
+        else: m.pop("pin", None)
+        return yes(id_)
+    def like(s, by, id_, at):
+        """Solved tickets like this one, best first: only those this person may see without saying why."""
+        t = s.sees(by, id_)
+        if not t: return []
+        H = R["touches"]; base = t["lang"].split("-")[0]; ws = list(dict.fromkeys(w for w in plain(t["text"]).split() if len(w) >= H["word_least"]))
+        hit = [(spoken(x["text"], ws), x) for x in s.tickets if x is not t and x["step"] == "solved" and x["kind"] == t["kind"] and x["lang"].split("-")[0] == base and s.sees(by, x["id"]) and not s.needs_why(by, x["id"], at)]
+        return [x["id"] for n, x in sorted((y for y in hit if y[0] > 0), key=lambda y: (-y[0], -(y[1]["solved"] or 0), y[1]["id"]))][:H["like_max"]]
+    def sent_on(s, by, id_):
+        """Who wrote the email a colleague sent on, {name, address}; None when it was not sent on, or somebody answered already."""
+        t = s.sees(by, id_)
+        if not t or "mail" not in t or t["answered"] is not None or not s._is_open(t): return None
+        return mail_in.sent_on(next((m["text"] for m in t["messages"] if m["from"] == "customer" and m["text"]), ""))
+    def for_writer(s, by, id_, customer, name, at):
+        """An email a colleague sent on: the ticket becomes the one of the person who wrote it. Only before the first answer."""
+        t = s.sees(by, id_)
+        if not t or "mail" not in t or not customer: return no("not_found")
+        if not s._is_open(t) or t["answered"] is not None or t["customer"] == customer: return no("step")
+        old, t["customer"], t["name"], t["mail"] = t["customer"], customer, " ".join(name.split())[:80], {"sure": False}
+        for m in t["messages"]:
+            if m["from"] == "customer" and m["who"] == old: m["who"] = customer
+        s._did(by, "ticket_for_writer", id_, at); return yes(id_)
+    def mail_mark(s, id_, sure):
+        """This ticket is answered by email. Only the cloud says it."""
+        t = s.find(id_)
+        if not t: return no("not_found")
+        t.setdefault("mail", {"sure": sure}); return yes(id_)
+    def mail_back(s, id_, at):
+        """The delivery partner says that the last email of this ticket did not arrive. Only the cloud says it."""
+        t = s.find(id_)
+        if not t or "mail" not in t: return no("not_found")
+        t["mail"]["back"] = at; return yes(id_)
+    # ---- links to the business's other programs
+    def set_link(s, by, id_, name, url, at):
+        G = R["links"]; u = url.strip()
+        if s.may(by, "set_up"):
+            if not u: return no("empty")
+            if len(u) > G["url_max"] or not LINK.fullmatch(u) or re.search(r"[{}]", u.replace(G["number"], "")): return no("link")
+            if len(" ".join(name.split())) > G["name_max"]: return no("limit", limit=G["name_max"])
+        return s._named(s.links, "l", by, id_, " ".join(name.split()), G["max"], "link", at, {"url": u})
+    def remove_link(s, by, id_, at):
+        x = s._in(s.links, id_); return no("rights") if not s.may(by, "set_up") else no("not_found") if not x else s._drop(s.links, x, by, "link_removed", at)
+    def links_for(s, by, id_):
+        t = s.sees(by, id_); return [{"name": x["name"], "url": x["url"].replace(R["links"]["number"], t["ref"])} for x in s.links] if t else []
 
     def _mine(s, by, id_):
         t = s.sees(by, id_)
@@ -1836,6 +1915,8 @@ class OwnHelp:
         if not s.may(by, "set_up"): return no("rights")
         if what == "open_days":
             if isinstance(value, bool) or value not in B["open_days"]: return no("time")
+        elif what in ("undo", "files"):
+            if isinstance(value, (bool, list)) or value not in B[what]: return no("time" if what == "undo" else "not_found")
         elif what == "signed_in":
             if not isinstance(value, bool): return no("not_found")
         elif what == "words":
@@ -1851,6 +1932,9 @@ class OwnHelp:
         else: return no("not_found")
         if s.basics[what] == value: return yes("")
         s.basics[what] = value; s._did(by, "basics_changed", what, at); return yes("")
+    def may_send(s, who):
+        """May this customer send a file? Somebody known only by an email address has not signed in."""
+        f = s.basics["files"]; return f == "all" or (f == "signed" and who != "" and not who.startswith("mail-"))
     def from_here(s, address): return not s.basics["nets"] or not has(s.tier, R["basics"]["nets_from"]) or any(in_net(address, x) for x in s.basics["nets"])
 
     # ---- records of the business's own, such as a machine or a car
@@ -2235,7 +2319,7 @@ class OwnHelp:
             w = next((w for w in s.waits if w["what"] == "take_data" and w["by"] == by and w["yes"] and w["till"] >= at), None)
             if not w: return None
             s.waits.remove(w)
-        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("basics", "known", "sorts", "things", "blocks", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts")}})
+        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("basics", "known", "sorts", "things", "blocks", "links", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts")}})
 
     def finding(s, id_, at):
         """How the search for a person stands for this ticket, for the ring round the business's logo (chat register, identity.finding). "": nothing is

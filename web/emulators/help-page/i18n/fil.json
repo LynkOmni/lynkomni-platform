@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "8453bd3efd9fa0cafed1ba882b3cd4f7c469fac4ce74b5ee4ea997d99e4d0013",
+ "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
  "texts": {
   "cw_translation": "Salin",
   "hlp_size": "Laki ng screen",
@@ -162,6 +162,8 @@
   "olw_second": "Ikalawang bersiyon na susubukan",
   "olw_when": "Kapag",
   "olw_who": "Sino",
+  "otc_contents": "Mga nilalaman",
+  "otc_near": "Higit pa tungkol dito",
   "owp_as": "Tingnan bilang customer",
   "owp_by": "Sagutin bago mag {time}",
   "owp_cases": "Mga support ticket mo",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "8453bd3efd9fa0cafed1ba882b3cd4f7c469fac4ce74b5ee4ea997d99e4d0013",
+ "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
  "texts": {
   "cw_translation": "Переклад",
   "hlp_size": "Розмір екрана",
@@ -162,6 +162,8 @@
   "olw_second": "Другий варіант для спроби",
   "olw_when": "Коли",
   "olw_who": "Хто",
+  "otc_contents": "Зміст",
+  "otc_near": "Ще про це",
   "owp_as": "Переглянути як клієнт",
   "owp_by": "Відповісти до {time}",
   "owp_cases": "Ваші звернення до підтримки",

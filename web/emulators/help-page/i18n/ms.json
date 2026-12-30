@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "8453bd3efd9fa0cafed1ba882b3cd4f7c469fac4ce74b5ee4ea997d99e4d0013",
+ "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
  "texts": {
   "cw_translation": "Terjemahan",
   "hlp_size": "Saiz skrin",
@@ -162,6 +162,8 @@
   "olw_second": "Versi kedua untuk dicuba",
   "olw_when": "Apabila",
   "olw_who": "Siapa",
+  "otc_contents": "Kandungan",
+  "otc_near": "Lagi tentang ini",
   "owp_as": "Lihat sebagai pelanggan",
   "owp_by": "Jawab sebelum {time}",
   "owp_cases": "Tiket sokongan anda",

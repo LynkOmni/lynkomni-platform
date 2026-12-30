@@ -14,11 +14,11 @@ function oatLine(L: OatLook, s: string): string {
 }
 /** `head`: the level of the article's own headings on this page. */
 export function oatHtml(L: OatLook, text: string, pics: readonly OatPicture[] = [], head = 4, /** The steps this reader ticked, by their number in the text; absent: they are only shown. */ ticked: readonly number[] | null = null): string {
-  const out: string[] = []; let list = "", step = 0, para: string[] = [];
+  const out: string[] = []; let list = "", step = 0, at = 0, para: string[] = [];
   const stop = (): void => { if (para.length) { out.push(`<p dir="auto">${para.join("<br>")}</p>`); para = []; } if (list) { out.push(`</${list === "steps" ? "ul" : list}>`); list = ""; } };
   for (const raw of text.split("\n")) {
     const s = raw.trimEnd(), h = /^#{1,3} +(.+)$/.exec(s), li = /^(?:([-•])|[0-9]{1,3}[.)]) +(.+)$/.exec(s), p = /^\[\[([0-9]{1,3})\]\]$/.exec(s.trim());
-    if (!s.trim()) { stop(); continue; } if (h) { stop(); out.push(`<h${head} dir="auto">${oatLine(L, h[1]!)}</h${head}>`); continue; }
+    if (!s.trim()) { stop(); continue; } if (h) { stop(); out.push(`<h${head}${head === 3 ? ` id="oatH${at++}" tabindex="-1"` : ""} dir="auto">${oatLine(L, h[1]!)}</h${head}>`); continue; }
     if (p) { const x = pics.find((y) => y.n === Number(p[1])); stop(); if (x) out.push(`<figure class="oat-pic">${pictureHtml(x.src, x.shows, "4 / 3")}<figcaption dir="auto">${L.esc(x.shows)}</figcaption></figure>`); continue; }
     const tick = /^[-•] +\[ ?\] +(.+)$/.exec(s);
     if (tick) { if (list !== "steps") { stop(); list = "steps"; out.push('<ul class="oat-steps" dir="auto" data-order="fixed" data-why="steps">'); } const n = step++; out.push(`<li><label class="oat-step"><input type="checkbox"${ticked ? `${ticked.includes(n) ? " checked" : ""} data-in="owp:step:${n}"` : ' disabled data-why="shown"'}><span>${oatLine(L, tick[1]!)}</span></label></li>`); continue; }

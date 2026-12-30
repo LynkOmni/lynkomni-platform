@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "8453bd3efd9fa0cafed1ba882b3cd4f7c469fac4ce74b5ee4ea997d99e4d0013",
+ "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
  "texts": {
   "cw_translation": "Fordítás",
   "hlp_size": "Képernyőméret",
@@ -162,6 +162,8 @@
   "olw_second": "Második változat kipróbálásra",
   "olw_when": "Amikor",
   "olw_who": "Ki",
+  "otc_contents": "Tartalom",
+  "otc_near": "Erről bővebben",
   "owp_as": "Megnézés ügyfélként",
   "owp_by": "Válasz eddig: {time}",
   "owp_cases": "Támogatási jegyei",

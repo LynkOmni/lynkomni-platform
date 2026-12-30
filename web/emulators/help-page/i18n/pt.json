@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "8453bd3efd9fa0cafed1ba882b3cd4f7c469fac4ce74b5ee4ea997d99e4d0013",
+ "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
  "texts": {
   "cw_translation": "Tradução",
   "hlp_size": "Tamanho do ecrã",
@@ -162,6 +162,8 @@
   "olw_second": "Uma segunda versão para experimentar",
   "olw_when": "Quando",
   "olw_who": "Quem",
+  "otc_contents": "Índice",
+  "otc_near": "Mais sobre isto",
   "owp_as": "Ver como cliente",
   "owp_by": "Responder até {time}",
   "owp_cases": "Os seus pedidos de apoio",

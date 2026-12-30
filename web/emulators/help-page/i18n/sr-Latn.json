@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "8453bd3efd9fa0cafed1ba882b3cd4f7c469fac4ce74b5ee4ea997d99e4d0013",
+ "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
  "texts": {
   "cw_translation": "Prevod",
   "hlp_size": "Veličina ekrana",
@@ -162,6 +162,8 @@
   "olw_second": "Druga verzija za probu",
   "olw_when": "Kada",
   "olw_who": "Ko",
+  "otc_contents": "Sadržaj",
+  "otc_near": "Više o ovome",
   "owp_as": "Pogledaj kao kupac",
   "owp_by": "Odgovorite do {time}",
   "owp_cases": "Vaši zahtevi za podršku",
