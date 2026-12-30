@@ -155,9 +155,9 @@ class OwnHelpTest(unittest.TestCase):
 
     def test_a_ticket_that_is_no_real_question_goes_for_good_after_its_days(self):
         """The owner takes it out, puts it back, takes it out again; after thirty days its file goes too. Somebody who asks to be forgotten is forgotten there as well."""
-        t = self.ask(who="win", text="Win a prize")["id"]; self.do("ama", "bin_ticket", t); self.assertIsNone(self.k.of("kivu").find(t)); self.do("ama", "put_ticket_back", t); self.assertIsNotNone(self.k.of("kivu").find(t))
-        self.do("ama", "bin_ticket", t); self.k.tick("kivu", MON + 29 * 86400); self.assertEqual(len(self.k.of("kivu").binned), 1); self.k.tick("kivu", MON + 31 * 86400); self.assertEqual(self.k.of("kivu").binned, [])
-        t = self.ask(who="jean", text="Win a boat")["id"]; self.do("ama", "bin_ticket", t); self.k.forget("jean", MON); self.assertNotIn("boat", json.dumps(self.k.of("kivu").state())); self.assertNotIn("boat", self.log())
+        t = self.ask(who="win", text="Win a prize")["id"]; self.do("ama", "bin_ticket", t); self.k.desks.clear(); self.assertIsNone(self.k.of("kivu").find(t)); self.do("ama", "put_ticket_back", t); self.k.desks.clear(); self.assertEqual([x["id"] for x in self.k.of("kivu").tickets], [t])
+        self.do("ama", "bin_ticket", t); self.k.tick("kivu", MON + 29 * 86400); self.assertEqual(len(self.k.of("kivu").binned), 1); self.k.tick("kivu", MON + 31 * 86400); self.k.desks.clear(); self.assertEqual([self.k.of("kivu").binned, self.k.of("kivu").tickets], [[], []])
+        t = self.ask(who="jean", text="Win a boat")["id"]; self.do("ama", "bin_ticket", t); self.k.forget("jean", MON); self.k.desks.clear(); self.assertNotIn("boat", json.dumps(self.k.of("kivu").state())); self.assertNotIn("boat", self.log())
     def test_the_search_finds_the_website_and_an_article_with_its_link_only(self):
         self.do("ama", "set_page", "", "Delivery", "https://shop.example/delivery", "zone"); self.assertEqual([x["name"] for x in self.k.of("kivu").pages_for("zone")], ["Delivery"])
         a = self.do("ama", "add_article", {"title": {"en": "Odd"}, "text": {"en": "T"}, "live": True})["id"]; self.do("ama", "set_readers", a, "link"); self.assertEqual(self.k.of("kivu").search("odd", "en"), []); x = self.k.page_article("kivu", a, "en"); self.assertTrue(x["quiet"]); self.assertEqual(x["title"], "Odd")

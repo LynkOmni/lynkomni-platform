@@ -90,6 +90,8 @@ class OwnHelpDesks:
         ticket and which step, never a name or a word."""
         d = s.desks[business]; before = s.last.get(business, set()); put = lambda subject, x: (s.p.vault.delete_subject(subject), s.p.vault.put(subject, "note", json.dumps(x, ensure_ascii=False)))[1]
         s.db.execute("insert or replace into own_help values(?,?)", (business, put(f"own_help:{business}", d.set_up())))
+        for x in d.binned:                                                        # taken out of the lists: kept with the set-up until it is put back or its days are over
+            if s.db.execute("delete from own_help_tickets where business=? and ticket=?", (business, x["id"])).rowcount: s.p.vault.delete_subject(f"own_help:{business}:{x['id']}")
         for n, t in enumerate(d.tickets):
             if every or d._is_open(t) or t["id"] in before or t["ref"] == ticket: s.db.execute("insert or ignore into own_help_refs values(?,?)", (t["ref"], business)); s.db.execute("insert or replace into own_help_tickets values(?,?,?,?)", (business, t["id"], n, put(f"own_help:{business}:{t['id']}", t)))
         s.db.commit(); s.last[business] = {t["id"] for t in d.tickets if d._is_open(t)}
