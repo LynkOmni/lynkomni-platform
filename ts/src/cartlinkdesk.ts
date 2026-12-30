@@ -24,7 +24,7 @@ function dsSay(where: string, why: string): [string, string] {
 }
 const dsN = (d: CartDesk): number => Number(d.f["qn"] ?? 0);
 const dsSelect = (o: CdLook, k: string, word: string, items: readonly { id: string; label: string }[], on: string): string => `<div class="ms-field"><label for="cd_${k}">${o.esc(o.t(word))}</label><select id="cd_${k}" data-in="cd:${k}">${items.map((x) => `<option value="${x.id}"${x.id === on ? " selected" : ""}>${o.esc(x.label)}</option>`).join("")}</select></div>`;
-const dsArea = (d: CartDesk, o: CdLook, k: string, word: string, hint: string, max: number, rows = 3): string => `<div class="ms-field"><label for="cd_${k}">${o.esc(o.t(word))}</label><textarea id="cd_${k}" data-in="cd:${k}" rows="${rows}" maxlength="${max}" placeholder="${o.esc(hint.includes("@") ? hint : o.t(hint))}"${d.told?.field === k ? ' aria-invalid="true"' : ""}>${o.esc(d.f[k] ?? "")}</textarea>${d.why(o, k)}</div>`;
+const dsArea = (d: CartDesk, o: CdLook, k: string, word: string, hint: string, max: number, rows = 3): string => `<div class="ms-field"><label for="cd_${k}">${o.esc(o.t(word))}</label><textarea id="cd_${k}" data-in="cd:${k}" data-draft="cd:${k}" rows="${rows}" maxlength="${max}" placeholder="${o.esc(hint.includes("@") ? hint : o.t(hint))}"${d.told?.field === k ? ' aria-invalid="true"' : ""}>${o.esc(d.f[k] ?? "")}</textarea>${d.why(o, k)}</div>`;
 
 export function clfHtml(d: CartDesk, o: CdLook): string {
   const { t, esc } = o, f = d.f, kind = (f["kind"] ?? "pay_link") as CdKind, many = CHECKOUT.kinds[kind].payers === "many", L = DS.longest;

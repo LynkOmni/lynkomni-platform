@@ -163,6 +163,7 @@
    "ts/src/queryview.ts": "A person's own list of search words is read on their own device and never sent, so there is no upload to show (ts/src/queryfile.ts)."
   },
   "no_draft": {
+   "data-in=\"ck:l:address\"": "A buyer's delivery address on a pay page: the page may be open on a shared phone, so no copy is left on the device; the phone fills in its own saved address.",
    "rows=\"2\" maxlength=\"${most}\" dir=\"auto\"": "The words for a gift and the note for the shop belong to one order and are deleted after it (catalog/market.v1.json wishes), so no copy is left on the device; what is typed stays while the order is made.",
    "id=\"kp-file\"": "The card partner's own file of payments, pasted to compare it with the books: it is read on the screen and never kept, not even as a draft.",
    "id=\"cw_list\"": "A customer list pasted from another tool holds other people's names and addresses: it is read once and never kept on the device, not even as a draft.",
