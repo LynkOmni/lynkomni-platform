@@ -52,7 +52,7 @@ export interface Door {
   /** Where an email this person sent is now, person by person. */ way?(msg: string): Promise<Trip[]>;
   /** The business has a storage of its own, and this puts a file there. */ stores?(): boolean; keep?(f: FileChip): Promise<Answer>;
   /** What is in one file of an email: its words, lists and tables. */ peek?(f: FileChip): Promise<Answer>;
-  /** Opens the way to one email by the mailbox and name an alert carries, and says its conversation. */ reach?(at: string): Promise<string>; /** Looks for new mail now. */ look?(): Promise<void>;
+  /** Whether this person owns the mail of the business. */ owns?(): boolean; /** Opens the way to one email by the mailbox and name an alert carries, and says its conversation. */ reach?(at: string): Promise<string>; /** Looks for new mail now. */ look?(): Promise<void>;
   /** Does what one saved step says, and gives back how to undo it. */ step?(ids: string[], s: Quick): () => void; /** How the inbox of a mailbox is laid out, known from the start so nothing moves while the page opens. */ sorted?(box: string): { how: "tabs" | "first" | "plain"; tabs: string[] } | undefined; /** Fetches the lists again: something about how they are sorted changed. */ again?(): void; /** Asks now whether new email has come. */ look?(): Promise<void>; /** How a mailbox knows this conversation. */ thread?(id: string): number;
   /** Where one email can be fetched as a file. */ whole?(msg: string): string;
   /** What is asked before an email leaves; the answer may take a moment. */ check?(d: Draft): Question[] | Promise<Question[]>; /** Keeps a draft now and says its name on the server; and forgets it here, once it has become something else. */ letter?(d: Draft): Promise<string>; forget?(id: string): void;

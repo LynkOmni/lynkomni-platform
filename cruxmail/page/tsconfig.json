@@ -1,0 +1,1 @@
+{"extends": "../../mail/app/tsconfig.json", "compilerOptions": {"rootDir": "../..", "outDir": "../../mail/dist/screens"}, "include": ["*.ts"]}

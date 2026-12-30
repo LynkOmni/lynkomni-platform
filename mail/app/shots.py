@@ -1,7 +1,7 @@
 """Looks at the mail screens in a real browser: phone, tablet and computer, light and dark. It keeps a picture of each, and fails when something is cut off,
 runs over the edge, or a button is too small to touch. Usage: python3 mail/app/shots.py [folder for the pictures] [chromium, webkit or firefox]. WebKit is what Safari is made from, Chromium what Chrome,
 Edge, Opera and Samsung Internet are made from. These are the engines on a computer that pretends the size: not a real phone."""
-import os, pathlib, sys, struct, zlib
+import json, os, pathlib, sys, struct, zlib
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[2]; PAGES = {"": (ROOT / "mail/dist/page/index.html").as_uri(), "second colours ": (ROOT / os.environ.get("MAIL_SECOND", "mail/dist/page/second.html")).as_uri()}; PAGE = PAGES[""]; ENGINE = sys.argv[2] if len(sys.argv) > 2 else "chromium"; OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/mail-shots"); OUT.mkdir(parents=True, exist_ok=True)
 SIZES = {"phone": (390, 844), "small-phone": (320, 640), "usual-phone": (360, 780), "phone-sideways": (844, 390), "fold": (673, 841), "tablet": (820, 1180), "tablet-sideways": (1180, 820), "computer": (1440, 900), "wide": (1920, 1080), "small-sideways": (640, 360)}
@@ -61,7 +61,11 @@ def png(w, h):
 BIG = False       # in large letters, on the narrowest phones
 def do(p, x, size):
     act = lambda js: p.evaluate(js); app = "document.querySelector('.mail')"
-    if x == "row": p.locator(".list .row .see").first.click()
+    if x.startswith("css "): p.locator(x[4:]).first.click()          # the steps of a page that only the other app has stand in its own folder
+    elif x.startswith("put "): k, v = x[4:].split(" = ", 1); p.locator(k).fill(v)
+    elif x.startswith("pick "): k, v = x[5:].split(" = ", 1); p.locator(k).select_option(value=v, force=True)
+    elif x.startswith("see "): p.locator(x[4:]).first.wait_for()
+    elif x == "row": p.locator(".list .row .see").first.click()
     elif x in ("k-cal", "k-tasks", "k-jots"): act("(document.querySelector('.side .wgo[data-v=" + x[2:] + "]') ?? document.querySelector('.rail [data-v=" + x[2:] + "]')).click()"); p.locator({"k-cal": ".agenda .ev", "k-tasks": ".chores li", "k-jots": ".jot"}[x]).first.wait_for()
     elif x == "dy-open": act("(document.querySelector('.side .wgo[data-v=day]') ?? document.querySelector('.rail [data-v=day]')).click()"); p.locator(".dday [data-act=vow_more]").first.wait_for()
     elif x == "wa-open": act("(document.querySelector('.side .wgo[data-v=watch]') ?? document.querySelector('.rail [data-v=watch]')).click()"); p.locator(".watch .chip").first.wait_for()
@@ -425,6 +429,7 @@ def do(p, x, size):
     else: raise ValueError(f"no such step: {x}")
 HALF = 1
 if len(sys.argv) > 4: HALF = int(sys.argv[4]); mid = next(i for i in range(len(STEPS) * 9 // 20, len(STEPS)) if STEPS[i][1][:1] == ["reset"]); STEPS = STEPS[:mid] if HALF == 1 else STEPS[mid:]          # and the screens of one size in two halves
+OTHER = json.loads((ROOT / os.environ["MAIL_SECOND_STEPS"]).read_text()) if HALF == 2 and "MAIL_SECOND_STEPS" in os.environ else []
 def why(e):
     """What went wrong, and what stood in the way."""
     l = str(e).splitlines(); return " ".join([l[0], *[x.strip(" -")[:240] for x in l if "waiting for" in x or "intercepts" in x or "not visible" in x or "not enabled" in x][-2:]])
@@ -442,7 +447,7 @@ with sync_playwright() as pw:
             if which and size not in ("phone", "tablet", "computer"): continue
             for theme in ("light", "dark"):
                 c = b.new_context(viewport={"width": w, "height": h}, locale="es-ES" if w <= 360 else "en-GB", color_scheme=theme, reduced_motion="reduce", has_touch=w < 1200); c.add_init_script(HANDS); p = c.new_page(); p.set_default_timeout(8000); at = f"{ENGINE} {which}{size} {theme}"; p.on("pageerror", lambda e: bad.append(f"{at}: {e}")); p.goto(PAGE); p.wait_for_selector(".row")
-                for name, steps in STEPS:
+                for name, steps in STEPS + (OTHER if which else []):
                     if which and "MAIL_SECOND" in os.environ and name.startswith(("plan", "closing", "own-look", "sign-up")): continue         # only in the app that is sold: the other one has no such page
                     s = "the start"
                     try:
