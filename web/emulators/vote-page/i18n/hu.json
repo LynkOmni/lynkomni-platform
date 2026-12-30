@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "4bbafdb590cb11d56a02ee314f5aecfd3eafcc422289163965803ce3ffec3f31",
+ "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
  "texts": {
   "title": "Szavazóoldal",
   "vp_big": "Éves szavazás",
+  "vp_board": "Két hely az elnökségben",
   "vp_chair": "Az új elnök megválasztása",
   "vp_con": "A legjobb piaci stand",
   "vp_fee": "Emeljük az éves tagdíjat?",
@@ -25,6 +26,7 @@
   "vp_s1": "Több esti tanfolyam",
   "vp_s2": "Alacsonyabb éves díj",
   "vp_s3": "Új játszótér",
+  "vp_why": "Ön ellenőrzi a könyvelést.",
   "vp_yes": "Igen"
  }
 }

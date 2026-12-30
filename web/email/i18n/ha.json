@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "Za a rufe asusunka",
   "em_account_created": "Asusunka na LynkOmni ya shirya",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "Akwai abin dubawa a zaɓen",
   "em_vote_credential_reissued": "Kana da sabuwar hanyar haɗi ta zaɓe",
   "em_vote_invitation": "An buɗe zaɓe dominka",
+  "em_vote_name_asked": "Mutane sun gabatar da ku a wani zaɓe",
+  "em_vote_name_decided": "Mai shiryawa ya yanke shawara game da sunanku",
   "em_vote_reminder": "Zaɓen zai rufe nan ba da daɗewa ba",
   "em_vote_results": "Sakamakon zaɓen ya fito",
   "em_vote_rules_changed": "Wata dokar zaɓen ta canja",

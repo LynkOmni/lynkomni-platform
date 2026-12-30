@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "Tài khoản của bạn sẽ bị đóng",
   "em_account_created": "Tài khoản LynkOmni của bạn đã sẵn sàng",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "Có điều trong cuộc bỏ phiếu cần được xem",
   "em_vote_credential_reissued": "Bạn có liên kết bỏ phiếu mới",
   "em_vote_invitation": "Một cuộc bỏ phiếu đang mở cho bạn",
+  "em_vote_name_asked": "Có người đề cử bạn trong một cuộc bỏ phiếu",
+  "em_vote_name_decided": "Người tổ chức đã quyết định về tên bạn",
   "em_vote_reminder": "Cuộc bỏ phiếu sắp đóng",
   "em_vote_results": "Đã có kết quả bỏ phiếu",
   "em_vote_rules_changed": "Một quy tắc bỏ phiếu đã thay đổi",

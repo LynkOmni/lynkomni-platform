@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "آپ کا اکاؤنٹ بند کر دیا جائے گا",
   "em_account_created": "آپ کا LynkOmni اکاؤنٹ تیار ہے",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "ووٹنگ میں کچھ دیکھنے کی ضرورت ہے",
   "em_vote_credential_reissued": "آپ کے پاس ووٹ کا نیا لنک ہے",
   "em_vote_invitation": "آپ کے لیے ووٹنگ کھلی ہے",
+  "em_vote_name_asked": "ایک ووٹنگ میں آپ کا نام پیش کیا گیا ہے",
+  "em_vote_name_decided": "منتظم نے آپ کے نام کے بارے میں فیصلہ کر دیا ہے",
   "em_vote_reminder": "ووٹنگ جلد بند ہوگی",
   "em_vote_results": "ووٹنگ کے نتائج آ گئے",
   "em_vote_rules_changed": "ووٹنگ کا ایک اصول بدل گیا",

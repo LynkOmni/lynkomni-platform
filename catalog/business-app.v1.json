@@ -1791,6 +1791,7 @@
     "vg_votes",
     "vg_setup",
     "vg_voters",
+    "vg_names",
     "vg_trustees",
     "vg_sheets",
     "vg_count"

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "투표에서 살펴볼 점이 있습니다",
   "em_vote_credential_reissued": "새 투표 링크가 있습니다",
   "em_vote_invitation": "참여할 수 있는 투표가 열렸습니다",
+  "em_vote_name_asked": "한 투표에서 회원님이 추천되었습니다",
+  "em_vote_name_decided": "주최자가 회원님의 이름에 대해 결정했습니다",
   "em_vote_reminder": "투표가 곧 마감됩니다",
   "em_vote_results": "투표 결과가 나왔습니다",
   "em_vote_rules_changed": "투표 규칙이 바뀌었습니다",

@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "4bbafdb590cb11d56a02ee314f5aecfd3eafcc422289163965803ce3ffec3f31",
+ "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
  "texts": {
   "title": "Ojú ìwé ìdìbò",
   "vp_big": "Ìdìbò ọdọọdún",
+  "vp_board": "Ìjókòó méjì nínú ìgbìmọ̀",
   "vp_chair": "Yan alága tuntun",
   "vp_con": "Ìsọ̀ ọjà tó dára jù lọ",
   "vp_fee": "Ṣé kí a fi kún owó ọdọọdún?",
@@ -25,6 +26,7 @@
   "vp_s1": "Ẹ̀kọ́ ìrọ̀lẹ́ púpọ̀ sí i",
   "vp_s2": "Owó ọdọọdún tó dínkù",
   "vp_s3": "Pápá ìṣeré tuntun",
+  "vp_why": "Ẹ̀yin ni ẹ ń yẹ ìwé ìṣirò wò.",
   "vp_yes": "Bẹ́ẹ̀ ni"
  }
 }

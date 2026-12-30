@@ -5,6 +5,8 @@ import { DataGrid } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
 import { DESK, vgKey, vgStops } from "./votedesk.js";
 import type { VgFound } from "./votedesk.js";
+import { VM_NO, VoteNamesView } from "./votenamesview.js";
+import { VFORWARD } from "./voteforward.js";
 import { LiveElections, voBallot } from "./voteorg.js";
 import { VoteAsks } from "./voteaskview.js";
 import type { VaLook } from "./voteaskview.js";
@@ -19,12 +21,13 @@ import type { VgElection, VgPaper, VgResult, VgRow, VgSetup } from "./voteorg.js
 
 type VgT = (k: string, v?: Record<string, string | number>) => string;
 export interface VgCtx { t: VgT; icon: (id: string) => string; today: string; pageAct?: (page: string) => string; lang: () => string }
-export const VG_PAGES = ["vg_votes", "vg_setup", "vg_voters", "vg_trustees", "vg_sheets", "vg_count"] as const;
+export const VG_PAGES = ["vg_votes", "vg_setup", "vg_voters", "vg_names", "vg_trustees", "vg_sheets", "vg_count"] as const;
 export type VgPage = (typeof VG_PAGES)[number];
 const VG_STAFF = [["olga", "Olga", "owner"], ["paul", "Paul", "manager"], ["vic", "Vic", "staff"]] as const, VG_DAY = 86400, VG_LAWS = ["association", "cooperative", "nonprofit", "school", "faith", "public_body", "company", "union"] as const;
 const VG_STATE: Record<VgElection["state"], string> = { set_up: "of_state_draft", ready: "mq_l_ready", open: "vg_s_open", closed: "bu_o_closed", counted: "vg_s_counted", certified: "vg_s_official" };
 /** What was found before the opening: the word, and whether its number is a share, a number of people, or a majority's name. */
 const VG_NO: Record<string, string> = { role: "mq_n_role", title: "vg_n_title", dates: "vg_n_dates", quorum: "vg_n_number", seats: "vg_n_number", few_choices: "vg_f_few_choices", empty_roll: "vg_f_empty_roll", few_trustees: "vg_n_trustees", many_trustees: "vg_n_trustees", key_first: "vg_n_first", roll_first: "vg_n_first", not_ready: "vg_n_first", no_phones: "vg_n_no_phones", phone_one_choice: "vg_f_phone_one_choice", same_giver: "vg_f_same_giver", one_maker: "vg_n_one_maker", sheets_many: "vg_n_sheets_many", sheets_made: "vg_n_sheets_made", no_sheet: "vg_n_no_sheet", sheet_given: "vg_n_sheet_given", not_on_roll: "vg_n_not_on_roll", still_open: "vg_n_still_open", more_trustees: "vg_n_more_trustees", two_people: "mq_n_same", own_vote: "vg_n_own", show_title: "vg_n_show_title", show_long: "vg_n_show_long", show_video: "vg_n_show_video", show_number: "vg_n_show_long", many_questions: "vg_n_many_questions", costs: "vg_n_costs", sheet_shares: "vg_n_sheet_shares", earlier: "vg_n_earlier", reason: "vg_n_reason", part_wrong: "vg_n_part_wrong" };
+const VM_ACTS = ["nt", "nset", "nyes", "nno", "nrefuse", "ngone", "nwho", "nadd", "nballot", "njump", "nsome"];
 const vgEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const VG_COLS: Record<VsField, string> = { ref: "acl_f_ref", name: "crl_f_name", contact: "vg_c_contact", group: "of_group", weight: "vg_c_weight" };
 const VG_YESNO = ["yes", "no", "abstain"] as const, VG_SAY: Record<string, string> = { yes: "acl_yes", no: "acl_no", abstain: "vg_abstain" };
@@ -49,7 +52,9 @@ export function vgAnswer(q: { method: string; candidates: readonly string[]; lea
 export class VoteOrgView {
   sampleOn = false; private E = new LiveElections(); private vgWho = "olga"; private vgAt = ""; private vgNote: { ok: boolean; text: string; go?: string } | null = null; private vgF: Record<string, string> = {}; private vgPapers: VgPaper[] = []; private vgSkip = 0; private vgTested: number[] | null = null; private vgBad: (string | null)[] = []; private vgNew = false; private vgDraw = "";
   private vgGrid = this.vgFresh(); private asks = new VoteAsks(this.askLook()); private vgStart = ""; private vgBase: Omit<VgSetup, "opens" | "closes"> | null = null; private vgFile: VsFile | null = null; private vgFileBad = false; private vgSee = false;
+  private fw = this.names();
   constructor(private readonly c: VgCtx) {}
+  private names(): VoteNamesView { return new VoteNamesView(this.E, { t: (k, v) => this.t(k, v), e: vgEsc, int: (n) => this.int(n), when: (s) => this.when(s), iso: (s) => this.iso(s), btn: (a, w, c, n) => this.btn(a, w, c, n), acts: (...x) => this.acts(...x), part: (a, b, r) => this.part(a, b, r), table: (h, r, n) => this.table(h, r, n), sums: (r) => this.sums(r), nm: (s) => this.nm(s), icon: (id) => this.c.icon(id) }, () => this.now); }
   private askLook(): VaLook { return { t: (k, v) => this.t(k, v), e: vgEsc, int: (n) => this.int(n), btn: (a, w, c, n) => this.btn(a, w, c, n), acts: (...x) => this.acts(...x), icon: (id) => this.c.icon(id), part: (title, body, rule = "") => `<section class="of-form" data-form><h2>${vgEsc(title)}</h2>${rule ? `<p class="note">${vgEsc(this.t(rule))}</p>` : ""}${body}</section>` }; }
   /** A picture or a paper chosen under Set up a vote. */
   file(key: string, f: File, draw: () => void): boolean { if (key === "of:vg:roll") { void this.roll(f).then(draw); return true; } if (!key.startsWith("of:vg:q:")) return false; this.asks.file(key.slice(8), f, draw); return true; }
@@ -68,8 +73,8 @@ export class VoteOrgView {
   private when = (s: number): string => new Intl.DateTimeFormat(this.c.lang(), { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(s * 1000);
   private pct = (bp: number): string => new Intl.NumberFormat(this.c.lang(), { style: "percent", maximumFractionDigits: 2 }).format(bp / 10000);
   private int = (n: number): string => new Intl.NumberFormat(this.c.lang()).format(n);
-  loadSample(): void { this.E = new LiveElections(); this.vgAt = vgSample(this.E, Date.parse(`${this.c.today}T12:00:00Z`) / 1000, this.t); this.vgSkip = 0; this.sampleOn = true; this.reset(); }
-  reset(): void { this.vgNote = null; this.vgF = {}; this.vgPapers = []; this.vgTested = null; this.vgBad = []; this.vgNew = false; this.vgGrid = this.vgFresh(); this.asks.forget(); this.vgStart = ""; this.vgBase = null; this.vgFile = null; this.vgFileBad = false; this.vgSee = false; }
+  loadSample(): void { this.E = new LiveElections(); this.fw = this.names(); this.fw.sample = true; this.vgAt = vgSample(this.E, Date.parse(`${this.c.today}T12:00:00Z`) / 1000, this.t); this.vgSkip = 0; this.fw.start([...this.E.votes.keys()][2]!); this.sampleOn = true; this.reset(); }
+  reset(): void { this.vgNote = null; this.vgF = {}; this.vgPapers = []; this.vgTested = null; this.vgBad = []; this.vgNew = false; this.vgGrid = this.vgFresh(); this.asks.forget(); this.vgStart = ""; this.vgBase = null; this.vgFile = null; this.vgFileBad = false; this.vgSee = false; this.fw.reset(); }
   /** Another screen's button or a check opens one of the sample's votes: 0 open, 1 ended, 2 not ready. */
   pick(n: number): void { this.reset(); this.vgAt = [...this.E.votes.keys()][n] ?? this.vgAt; }
 
@@ -91,7 +96,7 @@ export class VoteOrgView {
     const staff = `<label class="of-field acl-who" for="vgWho"><span>${e(t("acl_working_as"))}</span><select id="vgWho" data-in="of:vg:who">${VG_STAFF.map(([id, name, role]) => `<option value="${id}"${id === this.vgWho ? " selected" : ""}>${e(`${name} · ${t(role === "staff" ? "vg_role_staff" : `rc_role_${role}`)}`)}</option>`).join("")}</select></label>`;
     if (!this.E.votes.size && page !== "vg_setup") return `${top}<div class="of-empty"><p>${e(t("vg_empty"))}</p>${this.acts(this.btn("sample", "so_load_sample", "primary"))}</div>`;
     const v = this.vgNew && page === "vg_setup" ? null : this.v, which = this.E.votes.size && !(this.vgNew && page === "vg_setup") ? `<label class="of-field" for="vgAt"><span>${e(t("vg_vote"))}</span><select id="vgAt" data-in="of:vg:at">${[...this.E.votes.values()].map((x) => `<option value="${x.id}"${x.id === this.vgAt ? " selected" : ""}>${e(x.title)}</option>`).join("")}</select></label>` : "", said = this.vgNote;
-    const body = page === "vg_setup" ? this.setup(v) : !v ? "" : page === "vg_voters" ? this.voters(v) : page === "vg_trustees" ? this.trustees(v) : page === "vg_sheets" ? this.sheets(v) : page === "vg_count" ? this.counting(v) : this.overview(v);
+    const body = page === "vg_setup" ? this.setup(v) : !v ? "" : page === "vg_voters" ? this.voters(v) : page === "vg_names" ? this.fw.html(v) : page === "vg_trustees" ? this.trustees(v) : page === "vg_sheets" ? this.sheets(v) : page === "vg_count" ? this.counting(v) : this.overview(v);
     return `${top}<div class="acl-form">${staff}${which}</div>${said ? noticeHtml(t, said.ok ? { level: "success", text: said.text, ...(said.go && this.c.pageAct ? { fix: { label: t(`of_page_${said.go}`), act: this.c.pageAct(said.go) } } : {}) } : { level: "error", text: said.text, how: t("rc_fix") }) : ""}${body}`;
   }
 
@@ -194,7 +199,7 @@ export class VoteOrgView {
     const t = this.t; if (k === "sample") this.loadSample(); else if (k === "tick") f[x] = y; else if (k === "new") { this.reset(); this.vgNew = true; if (this.vgDraw !== "vg_setup") this.vgNote = { ok: true, text: this.t("vg_go_setup"), go: "vg_setup" }; } else if (this.asks.act(k, x, y, z)) return true; else if (k === "moret") f["tn"] = String(Math.max(3, Number(f["tn"] ?? 0), v?.trustees.length ?? 0) + 2);
     else if (k === "save") {
       const cur = this.vgNew ? null : v, s = this.typed(cur); if (typeof s === "string") this.say(s, ""); else if (cur) { if (this.say(E.change(id, role, s), "rc_ok_saved")) { this.vgF = {}; this.vgTested = null; this.asks.forget(); } } else { const r = E.create(role, by, s); if ("why" in r) this.say(r.why, ""); else { this.reset(); this.vgAt = r.id; this.say(null, "vg_ok_new"); } }
-    } else if (!v) return true; else if (k === "at") { this.reset(); this.vgAt = x; }
+    } else if (!v) return true; else if (VM_ACTS.includes(k)) { const r = this.fw.act(k, x, v, role); if (r?.why) this.vgNote = { ok: false, text: t(VM_NO[r.why] ?? VG_NO[r.why] ?? "vg_n_locked", { n: this.int(VFORWARD.each.most) }) }; else if (r?.ok) this.say(null, r.ok); } else if (k === "at") { this.reset(); this.vgAt = x; }
     else if (k === "test") { const r = E.test(id, role); if ("why" in r) this.say(r.why, ""); else { this.vgTested = r.totals; if (r.right) this.say(null, "vg_ok_test"); else this.vgNote = { ok: false, text: this.t("vg_n_test") }; } }
     else if (k === "open") this.say(E.open(id, role, this.now), "vg_ok_open"); else if (k === "close") this.say(E.close(id, role, this.now), "vg_ok_closed"); else if (k === "remind") { const n = E.remind(id, role); if (typeof n === "string") this.say(n, ""); else this.say(null, "vg_ok_remind", { n: this.int(n) }); }
     else if (k === "later") { const at = this.read("later", v.closes + VG_DAY); if (this.say(Number.isFinite(at) ? E.askLater(id, role, by, at, f["why"] ?? "") : "dates", "vg_ok_asked")) this.vgF = {}; } else if (k === "agree") this.say(E.agreeLater(id, role, by), "vg_ok_later");
@@ -215,6 +220,6 @@ export class VoteOrgView {
   }
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:vg:")) return false; const k = key.slice(6); if (k === "who") { if (VG_STAFF.some(([id]) => id === value)) { this.vgWho = value; this.vgNote = null; this.vgPapers = []; } } else if (k === "at") { if (this.E.votes.has(value)) { this.reset(); this.vgAt = value; } } else if (k === "start") { this.vgStart = value; this.vgF = {}; const old = this.E.votes.get(value); this.vgBase = value.startsWith("x:") ? vsExample(value.slice(2) as VsExample, this.t) : old ? vsCopy(old, 0, this.t("vg_copy_of", { name: old.title })) : null; this.asks.forget(); this.asks.load(null, this.vgBase); } else if (k.startsWith("map:") && this.vgFile) this.vgFile.map[k.slice(4) as VsField] = Number(value);
-    else if (k.startsWith("q:")) this.asks.input(k.slice(2), value); else if (k === "f:law") this.E.setLaw(value); else if (k.startsWith("f:")) this.vgF[k.slice(2)] = value; else this.vgGrid.input(k, value); return true;
+    else if (k.startsWith("n:")) this.fw.input(k.slice(2), value); else if (k.startsWith("q:")) this.asks.input(k.slice(2), value); else if (k === "f:law") this.E.setLaw(value); else if (k.startsWith("f:")) this.vgF[k.slice(2)] = value; else this.vgGrid.input(k, value); return true;
   }
 }

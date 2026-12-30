@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "வாக்கெடுப்பில் ஒன்றைப் பார்க்க வேண்டும்",
   "em_vote_credential_reissued": "உங்களுக்குப் புதிய வாக்களிப்பு இணைப்பு உள்ளது",
   "em_vote_invitation": "உங்களுக்காக ஒரு வாக்கெடுப்பு திறந்துள்ளது",
+  "em_vote_name_asked": "ஒரு வாக்கெடுப்பில் உங்களை முன்மொழிந்துள்ளார்கள்",
+  "em_vote_name_decided": "உங்கள் பெயர் குறித்து ஏற்பாட்டாளர் முடிவு செய்துள்ளார்",
   "em_vote_reminder": "வாக்கெடுப்பு விரைவில் முடிகிறது",
   "em_vote_results": "வாக்கெடுப்பின் முடிவுகள் வெளியாகின",
   "em_vote_rules_changed": "வாக்கெடுப்பின் ஒரு விதி மாறியது",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "A máa ti àkántì yín",
   "em_account_created": "Àkántì LynkOmni yín ti ṣetán",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "Ohun kan nínú ìdìbò náà nílò àyẹ̀wò",
   "em_vote_credential_reissued": "Ẹ ní ìjápọ̀ ìdìbò tuntun",
   "em_vote_invitation": "Ìdìbò kan ṣí sílẹ̀ fún yín",
+  "em_vote_name_asked": "Àwọn ènìyàn ti dábàá yín nínú ìdìbò kan",
+  "em_vote_name_decided": "Olùṣètò ti pinnu nípa orúkọ yín",
   "em_vote_reminder": "Ìdìbò náà máa parí láìpẹ́",
   "em_vote_results": "Èsì ìdìbò náà ti jáde",
   "em_vote_rules_changed": "Òfin kan nínú ìdìbò náà ti yí padà",

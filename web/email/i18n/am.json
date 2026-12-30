@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "መለያዎ ይዘጋል",
   "em_account_created": "የ LynkOmni መለያዎ ዝግጁ ነው",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "በምርጫው ውስጥ መታየት ያለበት ነገር አለ",
   "em_vote_credential_reissued": "አዲስ የምርጫ አገናኝ አለዎት",
   "em_vote_invitation": "ለእርስዎ የተከፈተ ምርጫ አለ",
+  "em_vote_name_asked": "ሰዎች በድምፅ አሰጣጥ እጩ አድርገው አቅርበዎታል",
+  "em_vote_name_decided": "አዘጋጁ ስለ ስምዎ ወስኗል",
   "em_vote_reminder": "ምርጫው በቅርቡ ይዘጋል",
   "em_vote_results": "የምርጫው ውጤት ወጥቷል",
   "em_vote_rules_changed": "አንድ የምርጫ ደንብ ተቀይሯል",

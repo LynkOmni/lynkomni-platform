@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "شتێک لە دەنگدانەکەدا پێویستی بە سەیرکردنە",
   "em_vote_credential_reissued": "بەستەرێکی نوێی دەنگدانت هەیە",
   "em_vote_invitation": "دەنگدانێک بۆ تۆ کراوەیە",
+  "em_vote_name_asked": "خەڵک تۆیان لە دەنگدانێکدا پێشنیار کردووە",
+  "em_vote_name_decided": "ڕێکخەر بڕیاری لەسەر ناوت دا",
   "em_vote_reminder": "دەنگدانەکە بەم زووانە دادەخرێت",
   "em_vote_results": "ئەنجامی دەنگدانەکە بڵاو کرایەوە",
   "em_vote_rules_changed": "ڕێسایەکی دەنگدانەکە گۆڕا",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "Akaun anda akan ditutup",
   "em_account_created": "Akaun LynkOmni anda sudah sedia",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "Ada perkara dalam undian yang perlu dilihat",
   "em_vote_credential_reissued": "Anda ada pautan baharu untuk mengundi",
   "em_vote_invitation": "Satu undian dibuka untuk anda",
+  "em_vote_name_asked": "Anda dicadangkan dalam satu undian",
+  "em_vote_name_decided": "Penganjur telah membuat keputusan tentang nama anda",
   "em_vote_reminder": "Undian akan ditutup tidak lama lagi",
   "em_vote_results": "Keputusan undian sudah keluar",
   "em_vote_rules_changed": "Satu peraturan undian telah berubah",

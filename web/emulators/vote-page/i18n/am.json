@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "4bbafdb590cb11d56a02ee314f5aecfd3eafcc422289163965803ce3ffec3f31",
+ "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
  "texts": {
   "title": "የድምፅ መስጫ ገጽ",
   "vp_big": "ዓመታዊ ድምፅ አሰጣጥ",
+  "vp_board": "በቦርዱ ሁለት መቀመጫዎች",
   "vp_chair": "አዲሱን ሊቀመንበር ምረጥ",
   "vp_con": "ምርጥ የገበያ መደብ",
   "vp_fee": "ዓመታዊው ክፍያ ይጨመር?",
@@ -25,6 +26,7 @@
   "vp_s1": "ተጨማሪ የማታ ትምህርት",
   "vp_s2": "ዝቅተኛ ዓመታዊ ክፍያ",
   "vp_s3": "አዲስ የመጫወቻ ሜዳ",
+  "vp_why": "ሒሳቡን የሚመረምሩት እርስዎ ነዎት።",
   "vp_yes": "አዎ"
  }
 }

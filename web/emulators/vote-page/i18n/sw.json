@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "4bbafdb590cb11d56a02ee314f5aecfd3eafcc422289163965803ce3ffec3f31",
+ "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
  "texts": {
   "title": "Ukurasa wa kura",
   "vp_big": "Kura ya mwaka",
+  "vp_board": "Viti viwili kwenye bodi",
   "vp_chair": "Chagua mwenyekiti mpya",
   "vp_con": "Kibanda bora cha soko",
   "vp_fee": "Ongeza ada ya mwaka?",
@@ -25,6 +26,7 @@
   "vp_s1": "Masomo zaidi ya jioni",
   "vp_s2": "Ada ndogo za mwaka",
   "vp_s3": "Uwanja mpya wa michezo",
+  "vp_why": "Ninyi ndio mnaokagua vitabu vya hesabu.",
   "vp_yes": "Ndiyo"
  }
 }

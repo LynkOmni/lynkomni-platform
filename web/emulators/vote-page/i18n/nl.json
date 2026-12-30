@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "4bbafdb590cb11d56a02ee314f5aecfd3eafcc422289163965803ce3ffec3f31",
+ "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
  "texts": {
   "title": "Stempagina",
   "vp_big": "Jaarlijkse stemming",
+  "vp_board": "Twee zetels in het bestuur",
   "vp_chair": "Kies de nieuwe voorzitter",
   "vp_con": "Beste marktkraam",
   "vp_fee": "De jaarlijkse bijdrage verhogen?",
@@ -25,6 +26,7 @@
   "vp_s1": "Meer avondlessen",
   "vp_s2": "Lagere jaarbijdrage",
   "vp_s3": "Een nieuwe speeltuin",
+  "vp_why": "U controleert de boeken.",
   "vp_yes": "Ja"
  }
 }

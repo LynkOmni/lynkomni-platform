@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "توهان جو کاتو بند ڪيو ويندو",
   "em_account_created": "توهان جو LynkOmni کاتو تيار آهي",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "ووٽنگ ۾ ڪجهه ڏسڻ جي ضرورت آهي",
   "em_vote_credential_reissued": "توهان وٽ ووٽ جي نئين لنڪ آهي",
   "em_vote_invitation": "توهان لاءِ ووٽنگ کليل آهي",
+  "em_vote_name_asked": "هڪ ووٽنگ ۾ توهان جو نالو پيش ڪيو ويو آهي",
+  "em_vote_name_decided": "منتظم توهان جي نالي بابت فيصلو ڪيو آهي",
   "em_vote_reminder": "ووٽنگ جلد بند ٿيندي",
   "em_vote_results": "ووٽنگ جا نتيجا اچي ويا",
   "em_vote_rules_changed": "ووٽنگ جو هڪ اصول بدلجي ويو",

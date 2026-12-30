@@ -12,6 +12,8 @@ export const VFORWARD = VOTE.forward;
 export type VfState = (typeof VFORWARD.states)[number];
 export interface VfPlan { starts: number; ends: number; answer_by: number; asks_for: string[]; each: number; needs: number; own: boolean; asks: string[] }
 const vfText = (x: unknown): string => String(x ?? "").split(/\s+/).filter(Boolean).join(" ");
+/** Digits of any script as plain digits. */
+export const vfDigits = (s: string): string => s.replace(/\p{Nd}/gu, (d) => { const c = d.codePointAt(0)!; let z = c; while (c - z < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) z--; return String((c - z) % 10); });
 export const vfKey = (x: unknown): string => vfText(x).toLowerCase();
 
 export function vfPlanProblem(s: VfPlan, questions: readonly string[], opens: number): string | null {

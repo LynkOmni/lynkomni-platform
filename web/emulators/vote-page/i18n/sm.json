@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "4bbafdb590cb11d56a02ee314f5aecfd3eafcc422289163965803ce3ffec3f31",
+ "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
  "texts": {
   "title": "Itulau palota",
   "vp_big": "Palota faaletausaga",
+  "vp_board": "Nofoa e lua i le komiti",
   "vp_chair": "Filifili le taʻitaʻifono fou",
   "vp_con": "Fale oloa maketi sili",
   "vp_fee": "Siʻi le totogi faaletausaga?",
@@ -25,6 +26,7 @@
   "vp_s1": "Tele vasega o le afiafi",
   "vp_s2": "Pili faʻaletausaga maualalo",
   "vp_s3": "O se malae taʻalo fou",
+  "vp_why": "O oe e siakiina tusi o tupe.",
   "vp_yes": "Ioe"
  }
 }

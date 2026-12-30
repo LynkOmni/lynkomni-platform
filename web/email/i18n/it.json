@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "Il suo account sarà chiuso",
   "em_account_created": "Il suo account LynkOmni è pronto",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "Qualcosa nel voto va controllato",
   "em_vote_credential_reissued": "Ha un nuovo link per votare",
   "em_vote_invitation": "Una votazione è aperta per lei",
+  "em_vote_name_asked": "Lei è stato proposto in una votazione",
+  "em_vote_name_decided": "Chi organizza ha deciso sul Suo nome",
   "em_vote_reminder": "La votazione chiude presto",
   "em_vote_results": "Sono usciti i risultati del voto",
   "em_vote_rules_changed": "Una regola del voto è cambiata",

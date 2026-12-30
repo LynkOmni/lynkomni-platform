@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "4bbafdb590cb11d56a02ee314f5aecfd3eafcc422289163965803ce3ffec3f31",
+ "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
  "texts": {
   "title": "Strona głosowania",
   "vp_big": "Coroczne głosowanie",
+  "vp_board": "Dwa miejsca w zarządzie",
   "vp_chair": "Wybierz nowe przewodnictwo",
   "vp_con": "Najlepsze stoisko targowe",
   "vp_fee": "Podnieść składkę roczną?",
@@ -25,6 +26,7 @@
   "vp_s1": "Więcej zajęć wieczornych",
   "vp_s2": "Niższe składki roczne",
   "vp_s3": "Nowy plac zabaw",
+  "vp_why": "Bada Pani/Pan księgi.",
   "vp_yes": "Tak"
  }
 }

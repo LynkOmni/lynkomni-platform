@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "Isasara ang iyong account",
   "em_account_created": "Handa na ang iyong LynkOmni account",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "May kailangang tingnan sa botohan",
   "em_vote_credential_reissued": "May bago kang link sa pagboto",
   "em_vote_invitation": "May botohang bukas para sa iyo",
+  "em_vote_name_asked": "May nagmungkahi sa inyo sa isang botohan",
+  "em_vote_name_decided": "Nagpasya na ang nag-aayos tungkol sa pangalan ninyo",
   "em_vote_reminder": "Malapit nang magsara ang botohan",
   "em_vote_results": "Lumabas na ang resulta ng botohan",
   "em_vote_rules_changed": "Nagbago ang isang tuntunin ng botohan",

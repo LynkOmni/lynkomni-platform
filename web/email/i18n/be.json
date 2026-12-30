@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "Ваш уліковы запіс будзе закрыты",
   "em_account_created": "Ваш уліковы запіс LynkOmni гатовы",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "У галасаванні трэба сёе-тое паглядзець",
   "em_vote_credential_reissued": "У вас новая спасылка для галасавання",
   "em_vote_invitation": "Для вас адкрыта галасаванне",
+  "em_vote_name_asked": "Вас вылучылі ў галасаванні",
+  "em_vote_name_decided": "Арганізатар прыняў рашэнне пра ваша імя",
   "em_vote_reminder": "Галасаванне хутка закрыецца",
   "em_vote_results": "Вынікі галасавання апублікаваны",
   "em_vote_rules_changed": "Змянілася правіла галасавання",

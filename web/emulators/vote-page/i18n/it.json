@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "4bbafdb590cb11d56a02ee314f5aecfd3eafcc422289163965803ce3ffec3f31",
+ "source_sha256": "6a0d57da58d17f64b157dcc570d1d08d72c1ff20d41fdd72e924e76d0672c613",
  "texts": {
   "title": "Pagina di voto",
   "vp_big": "Votazione annuale",
+  "vp_board": "Due posti nel consiglio",
   "vp_chair": "Scegli la nuova presidenza",
   "vp_con": "Miglior bancarella del mercato",
   "vp_fee": "Aumentare la quota annuale?",
@@ -25,6 +26,7 @@
   "vp_s1": "Più corsi serali",
   "vp_s2": "Quote annuali più basse",
   "vp_s3": "Un nuovo parco giochi",
+  "vp_why": "Lei controlla i conti.",
   "vp_yes": "Sì"
  }
 }

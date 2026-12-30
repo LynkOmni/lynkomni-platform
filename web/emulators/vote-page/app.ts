@@ -22,15 +22,19 @@ import { wireOutLinks } from "../../../ts/src/outlink.js";
 import { printPage } from "../../../ts/src/outputs.js";
 import { vbContest, vbStanding } from "../../../ts/src/voteballot.js";
 import type { VbQuestion } from "../../../ts/src/voteballot.js";
+import { VOTE } from "../../../ts/src/vote.generated.js";
 import { VOTER, vvCost, vvEqual, vvLockedWith, vvLook, vvOpenNumber, vvOrder, vvPrint, vvReadTest, vvSeal, vvSeed, vvTidy } from "../../../ts/src/votevoter.js";
 import type { VvBallot, VvLook } from "../../../ts/src/votevoter.js";
 import { vtBadgeSvg, vtBallotHtml, vtCheckHtml, vtContestHtml, vtDoneHtml, vtDoorHtml, vtLostHtml, vtPetitionHtml, vtProblemHtml, vtReceiptPage, vtResultsHtml, vtReviewHtml, vtSecondHtml, vtSheetHtml, vtTalkHtml, vtTestAddress, vtTestHtml } from "../../../ts/src/voteview.js";
+import { VnAnswer, vnPutHtml } from "../../../ts/src/voteforwardview.js";
+import { vfAnswerProblem, vfKey, vfPutProblem, vfWhen } from "../../../ts/src/voteforward.js";
+import type { VfPlan, VfState } from "../../../ts/src/voteforward.js";
 import type { VtBallotView, VtChoice, VtLook, VtPaper } from "../../../ts/src/voteview.js";
 
 declare const DATA: Build;
-const SAMPLES = ["open", "early", "soon", "closed", "voted", "bad_code", "ballot", "ballot_many", "ballot_rank", "ballot_points", "ballot_scores", "ballot_credits", "ballot_several", "ballot_several_2", "ballot_several_3", "review_several", "review", "review_blank", "test", "second", "done", "sheet", "sheet_wrong", "lost", "lost_sent", "check", "check_no", "talk", "talk_refused", "problem", "results", "results_wait", "petition", "petition_signed", "contest", "contest_paid"] as const;
+const SAMPLES = ["open", "early", "soon", "closed", "voted", "bad_code", "ballot", "ballot_many", "ballot_rank", "ballot_points", "ballot_scores", "ballot_credits", "ballot_several", "ballot_several_2", "ballot_several_3", "review_several", "review", "review_blank", "test", "second", "done", "sheet", "sheet_wrong", "lost", "lost_sent", "check", "check_no", "talk", "talk_refused", "problem", "results", "results_wait", "petition", "petition_signed", "contest", "contest_paid", "names", "names_mine", "names_wrong", "names_soon", "my_name", "my_name_form", "my_name_wrong", "my_name_yes", "my_name_no", "my_name_listed", "my_name_refused"] as const;
 type Sample = (typeof SAMPLES)[number];
-type View = "door" | "ballot" | "review" | "test" | "second" | "done" | "sheet" | "lost" | "check" | "talk" | "problem" | "results" | "petition" | "contest";
+type View = "door" | "ballot" | "review" | "test" | "second" | "done" | "sheet" | "lost" | "check" | "talk" | "problem" | "results" | "petition" | "contest" | "names" | "my_name";
 const S: PanelState & { sample: Sample; ticks: number } = { online: true, fail: false, type: "no_till", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", sample: "open", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -45,6 +49,9 @@ const PEOPLE = ["Amina Keza", "Jean Habimana", "Rose Uwase"], STALLS = ["Mama's 
 const V = { view: "door" as View, kind: "choose" as VvBallot, when: "open" as "soon" | "early" | "open" | "closed", voted: false, again: true, badCode: false, several: false, at: 0, /** what is marked on each question of the ballot */ marks: [] as { picked: number[]; given: Record<number, number> }[], picked: [] as number[], given: {} as Record<number, number>, tried: false, large: false, seed: "", busy: false, receipt: "", queued: null as null | number[], kept: false, number: "", second: "", pass: "" as "" | "asked",
   test: null as null | { id: string; seed: string; ballot: LockedContest[] }, read: null as number[][] | null, head: "start", list: [] as string[], used: [] as string[], checkTyped: "", found: null as null | boolean, checkTried: false, sheetTyped: "", sheetBad: false, ref: "", contact: "", lostSent: false, side: "for" as "for" | "against", reason: "", reasonBad: false, reasonSent: false, helped: [] as string[],
   prob: "long_wait", place: "", probSent: false, ready: true, signed: 1187, mine: false, name: false, stall: -1, free: true, pay: "" as "" | "sent" | "confirmed" | "failed", passTyped: "", notified: false };
+/** Putting people forward: what this voter did, and the person's own answer. The organiser's list and who is on it stay in the cloud. */
+const N = { mine: [] as { id: number; q: string; name: string; asked: boolean }[], typed: {} as Record<string, { name: string; ref: string }>, bad: null as null | { q: string; why: string }, arrived: "", state: "asked" as VfState, n: 0 };
+let ME = new VnAnswer();
 const FRESH = JSON.stringify(V);
 let VOTE_KEY: bigint | null = null;
 const key = (): bigint => (VOTE_KEY ??= jointKey([1, 2, 3].map((i) => trusteePart(i, 2, seededRng(`sample-${i}`), VOTE_ID).public)));
@@ -78,8 +85,12 @@ const views = (): VtBallotView[] => { const all = asks(); return all.map((a, k) 
 const REASONS = { r1: "vp_r_for", r2: "vp_r_against" } as const;
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 
+const plan = (): VfPlan => { const now = Math.floor(Date.now() / 1000), early = S.sample === "names_soon"; return { starts: now + (early ? 1 : -1) * 86400, ends: now + 4 * 86400, answer_by: now + 6 * 86400, asks_for: ["main", "q2"], each: 2, needs: 2, own: true, asks: ["about", "photo", "video", "paper"] }; };
 function load(sample: Sample): void {
   S.sample = sample; Object.assign(V, JSON.parse(FRESH) as typeof V, { seed: vvSeed() });
+  Object.assign(N, { mine: [], typed: {}, bad: null, arrived: "", state: "asked", n: 0 }); ME = new VnAnswer();
+  if (sample.startsWith("names")) { V.view = "names"; if (sample !== "names") N.mine = [{ id: 1, q: "main", name: PEOPLE[1]!, asked: true }, { id: 2, q: "main", name: PEOPLE[2]!, asked: false }]; if (sample === "names_mine") N.arrived = "main"; if (sample === "names_wrong") N.bad = { q: "q2", why: "name" }; }
+  if (sample.startsWith("my_name")) { V.view = "my_name"; const s = sample.slice(8); if (s === "form" || s === "wrong" || s === "yes") { ME.about = t("vp_s2"); ME.photo = photo(1); ME.paper = { name: t("vp_plan"), file: "data:," }; } if (s === "wrong") { ME.video = "example"; ME.tried = true; ME.paperBad = true; } if (s === "form" || s === "wrong") ME.open = true; else if (s) N.state = s as VfState; }
   if (sample === "early" || sample === "soon" || sample === "closed") V.when = sample;
   if (sample === "voted") V.voted = true; if (sample === "bad_code") V.badCode = true;
   if (sample.startsWith("ballot")) { V.view = "ballot"; V.several = sample.startsWith("ballot_several"); if (V.several) { V.marks = [{ picked: [1], given: {} }, { picked: [0], given: {} }]; const k = Number(sample.slice(-1)) - 1 || 0; V.at = k; V.picked = V.marks[k]?.picked ?? []; } V.kind = ({ ballot: "choose", ballot_many: "approve", ballot_rank: "rank", ballot_points: "points", ballot_scores: "scores", ballot_credits: "credits" } as Record<string, VvBallot>)[sample] ?? "choose"; if (sample === "ballot_points") { V.given = { 0: 6, 1: 3 }; V.tried = true; } if (sample === "ballot_rank") V.picked = [2, 0]; if (sample === "ballot_credits") V.given = { 0: 2, 1: 1 }; }
@@ -97,11 +108,13 @@ function load(sample: Sample): void {
 function body(): string {
   const L = o(), v = V.view, now = Date.now();
   if (v === "door") return vtDoorHtml({ title: voteTitle(), from: ORG, logo: crest(), when: V.when, opens: V.when === "soon" ? now + 30 * HOUR : null, closes: now + 53 * HOUR, voted: V.voted, again: V.again, sheet: true, pressure: true, passing: true, pass: V.pass, badCode: V.badCode, second: V.second }, L);
+  if (v === "my_name") return ME.html({ title: t("vp_chair"), from: ORG, question: "", supporters: 3, state: N.state, answer_by: plan().answer_by * 1000, over: false, asks: plan().asks, reason: t("vp_why") }, L);
   const back = `<button type="button" class="vt-link vt-back" data-act="vt:go:door">${esc(t("back"))}</button>`;
   const page = v === "ballot" ? vtBallotHtml(views()[V.at]!, L) : v === "review" ? vtReviewHtml(views(), L, V.busy) : v === "test" && V.test ? vtTestHtml(vtTestAddress(V.test.id, V.test.seed), L)
     : v === "second" ? vtSecondHtml({ title: voteTitle(), asked: views(), read: V.read }, L) : v === "done" ? vtDoneHtml({ title: voteTitle(), receipt: V.receipt, queued: V.queued !== null, kept: V.kept, again: V.again, check: V.number, signedIn: true }, L)
     : v === "sheet" ? vtSheetHtml({ title: voteTitle(), typed: V.sheetTyped, bad: V.sheetBad }, L) : v === "lost" ? vtLostHtml({ ref: V.ref, contact: V.contact, sent: V.lostSent }, L) : v === "check" ? vtCheckHtml({ typed: V.checkTyped, found: V.found, tried: V.checkTried }, L)
     : v === "talk" ? vtTalkHtml({ title: t("vp_motion"), sides: sides(), side: V.side, typed: V.reason, bad: V.reasonBad, sent: V.reasonSent, may: true }, L) : v === "problem" ? vtProblemHtml({ kind: V.prob, place: V.place, sent: V.probSent, hint: "Hall 2" }, L)
+    : v === "names" ? vnPutHtml({ title: t("vp_big"), from: ORG, when: vfWhen(plan(), Date.now() / 1000), starts: plan().starts * 1000, ends: plan().ends * 1000, each: plan().each, needs: plan().needs, questions: [{ id: "main", title: t("vp_chair") }, { id: "q2", title: t("vp_board") }], mine: N.mine, typed: N.typed, bad: N.bad, arrived: N.arrived }, L)
     : v === "results" ? vtResultsHtml({ title: t("vp_chair"), from: ORG, logo: crest(), ready: V.ready, certified: true, rows: [{ name: PEOPLE[1]!, votes: 212, share_bp: 5096, won: true }, { name: PEOPLE[0]!, votes: 131, share_bp: 3149, won: false }, { name: PEOPLE[2]!, votes: 73, share_bp: 1755, won: false }], blank: 9, turnout_bp: 6296, not_counted: 4, groups: [{ name: "A", turnout_bp: 7100 }, { name: "B", turnout_bp: 5820 }], hidden: 2 }, L)
     : v === "petition" ? vtPetitionHtml({ title: t("vp_pet"), text: t("vp_pet_text"), signed: V.signed, goal: 1500, mine: V.mine, name: V.name, open: true }, L)
     : vtContestHtml({ title: t("vp_con"), choices: STALLS.map((name) => ({ name })), picked: V.stall, free: V.free, count: 10, price: C.money(500), pay: V.pay, soon: ready() ? "" : V.notified ? noticeHtml(t, { level: "success", text: t("notify_me") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:votes" } }) }, L);
@@ -111,7 +124,7 @@ function sides(): Record<"for" | "against", { id: string; text: string; helped: 
   const eq = vvEqual({ for: ["r1"], against: ["r2"] }, String(Math.floor(Date.now() / HOUR))), make = (ids: string[] = []) => ids.map((id) => ({ id, text: t(REASONS[id as keyof typeof REASONS]), helped: V.helped.includes(id) }));
   return { for: make(eq["for"]), against: make(eq["against"]) };
 }
-const PATH: Partial<Record<View, string>> = { check: VOTER.address.check, second: VOTER.address.check, results: VOTER.address.results, petition: VOTER.address.petitions, contest: VOTER.address.contest, talk: VOTER.address.talk, problem: VOTER.address.problem };
+const PATH: Partial<Record<View, string>> = { names: VOTE.forward.address.put, my_name: VOTE.forward.address.answer, check: VOTER.address.check, second: VOTER.address.check, results: VOTER.address.results, petition: VOTER.address.petitions, contest: VOTER.address.contest, talk: VOTER.address.talk, problem: VOTER.address.problem };
 const address = (): string => `${VOTER.address.host}${PATH[V.view] ?? VOTER.address.ballot}`;
 function page(): string {
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(address())}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
@@ -143,8 +156,20 @@ function saveBadge(): void {
   const css = getComputedStyle($("#screen")), a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([vtBadgeSvg(t("vt_i_voted"), { bg: css.getPropertyValue("--brand-primary").trim(), ink: css.getPropertyValue("--on-brand").trim() }, esc)], { type: "image/svg+xml" })); a.download = "i-voted.svg"; document.body.appendChild(a); a.click(); a.remove();
 }
 const NETWORK = new Set(["test", "keep", "check", "lost", "sheet", "argue", "report", "sign", "unsign", "free", "buy", "pass", "unpass", "second"]);
+/** Putting a name forward and answering for oneself, as the cloud answers: the voter is told the same whoever the name is. */
+function forward(v: string, x: string): void {
+  if (V.view === "my_name" && ME.act(v, x, draw)) return; const now = Date.now() / 1000;
+  if (v === "back" && S.online) N.mine = N.mine.filter((m) => m.id !== Number(x));
+  if (v === "put" && S.online) {
+    const w = N.typed[x] ?? { name: "", ref: "" }, mine = N.mine.filter((m) => m.q === x), who = w.name.trim() || w.ref.trim(), bad = !who ? "name" : vfPutProblem(plan(), now, x, false, mine.length, mine.some((m) => vfKey(m.name) === vfKey(who))); N.arrived = ""; N.bad = bad ? { q: x, why: bad } : null;
+    if (!bad) { N.mine.push({ id: 10 + ++N.n, q: x, name: who, asked: false }); delete N.typed[x]; N.arrived = x; }
+  }
+  if (v === "yes") { ME.open = true; ME.tried = false; }
+  if ((v === "no" || v === "send") && S.online) { ME.tried = v === "send"; if (vfAnswerProblem(plan(), now, N.state, v === "send", v === "send" ? ME.shown() : null)) { draw(); return; } N.state = v === "send" ? "yes" : N.state === "listed" ? "withdrawn" : "no"; ME.open = false; LOG.emit("VoteNameAnswered", { vote_id: VOTE_ID, yes: v === "send" }, "server"); }
+  draw();
+}
 function act(a: string): void {
-  const [k = "", v = "", x = ""] = a.split(":"); if (k === "notify") { V.notified = true; draw(); return; }
+  const [k = "", v = "", x = ""] = a.split(":"); if (k === "vn") { forward(v, x); return; } if (k === "notify") { V.notified = true; draw(); return; }
   if (k !== "vt" || V.busy || (NETWORK.has(v) && !S.online)) return; const i = Number(x), kind = asks()[V.at]!.kind;
   if (v === "go") { const to = x as View; if (to === "review") { V.tried = true; if (look().stop) { draw(); return; } if (V.at < asks().length - 1) { goAt(V.at + 1); draw(); atQuestion(); return; } } if (to === "ballot" && V.view !== "review") { V.marks = []; V.at = 0; V.picked = []; V.given = {}; V.tried = false; } V.view = to; }
   if (v === "at") { goAt(i); V.view = "ballot"; draw(); atQuestion(); return; }
@@ -179,9 +204,9 @@ function panel(): void {
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; load("open"); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
-  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]) act(el.dataset["act"]); if (el.dataset["in"] === "vt:vtKind") V.prob = el.value; });
+  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["file"] && el.files?.[0]) { ME.file(el.dataset["file"].slice(3), el.files[0], draw); return; } if (el.dataset["act"]) act(el.dataset["act"]); if (el.dataset["in"] === "vt:vtKind") V.prob = el.value; });
   $("#screen").addEventListener("input", (e) => {                                                             // typing never redraws: nothing typed is lost
-    const el = e.target as HTMLInputElement, f = ({ "vt:vtReceipt": "checkTyped", "vt:vtSheet": "sheetTyped", "vt:vtRef": "ref", "vt:vtContact": "contact", "vt:vtReason": "reason", "vt:vtPlace": "place", "vt:vtPass": "passTyped" } as const)[el.dataset["in"] as "vt:vtRef"]; if (f) V[f] = el.value;
+    const el = e.target as HTMLInputElement, f = ({ "vt:vtReceipt": "checkTyped", "vt:vtSheet": "sheetTyped", "vt:vtRef": "ref", "vt:vtContact": "contact", "vt:vtReason": "reason", "vt:vtPlace": "place", "vt:vtPass": "passTyped" } as const)[el.dataset["in"] as "vt:vtRef"]; if (f) V[f] = el.value; const n = el.dataset["in"] ?? ""; if (n.startsWith("vn:vnName-") || n.startsWith("vn:vnRef-")) { const [w, q = ""] = n.slice(3).split("-"), was = N.typed[q] ?? { name: "", ref: "" }; N.typed[q] = w === "vnName" ? { ...was, name: el.value } : { ...was, ref: el.value }; } else if (n.startsWith("vn:")) ME.input(n.slice(3), el.value);
   });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) { panel(); load(S.sample); } if (S.online && waiting && V.queued) { arrive(waiting); waiting = null; } draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);

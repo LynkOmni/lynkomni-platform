@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "אײַער קאָנטע וועט ווערן פֿאַרמאַכט",
   "em_account_created": "אײַער LynkOmni קאָנטע איז גרייט",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "עפּעס אין דער אָפּשטימונג דאַרף מען אָנקוקן",
   "em_vote_credential_reissued": "איר האָט אַ נײַעם לינק צום שטימען",
   "em_vote_invitation": "אַן אָפּשטימונג איז אָפֿן פֿאַר אײַך",
+  "em_vote_name_asked": "מען האָט אײַך פֿאָרגעשלאָגן אין אַן אָפּשטימונג",
+  "em_vote_name_decided": "דער אָרגאַניזירער האָט באַשלאָסן וועגן אײַער נאָמען",
   "em_vote_reminder": "די אָפּשטימונג פֿאַרמאַכט זיך באַלד",
   "em_vote_results": "די רעזולטאַטן פֿון דער אָפּשטימונג זענען אַרויס",
   "em_vote_rules_changed": "אַ כּלל פֿון דער אָפּשטימונג האָט זיך געענדערט",

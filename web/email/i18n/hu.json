@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "A fiókja be fog zárulni",
   "em_account_created": "A LynkOmni fiókja elkészült",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "A szavazásban valamit meg kell nézni",
   "em_vote_credential_reissued": "Új szavazási linkje van",
   "em_vote_invitation": "Egy szavazás nyitva áll Önnek",
+  "em_vote_name_asked": "Jelöltnek ajánlották Önt egy szavazáson",
+  "em_vote_name_decided": "A szervező döntött az Ön nevéről",
   "em_vote_reminder": "A szavazás hamarosan zárul",
   "em_vote_results": "Megvan a szavazás eredménye",
   "em_vote_rules_changed": "Megváltozott a szavazás egyik szabálya",

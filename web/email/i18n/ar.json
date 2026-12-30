@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "05274792df53fd48128300cecc639133eb41888b9e1d8ecdc063d55097b13e82",
  "texts": {
   "em_account_close_requested": "سيُغلق حسابك",
   "em_account_created": "حسابك في LynkOmni جاهز",
@@ -120,6 +120,8 @@
   "em_vote_anomaly_flagged": "أمر في التصويت يحتاج إلى نظرة",
   "em_vote_credential_reissued": "لديك رابط تصويت جديد",
   "em_vote_invitation": "تصويت مفتوح لك",
+  "em_vote_name_asked": "رشّحك بعض الناس في تصويت",
+  "em_vote_name_decided": "اتخذ المنظِّم قرارًا بشأن اسمك",
   "em_vote_reminder": "التصويت يُغلق قريبًا",
   "em_vote_results": "صدرت نتائج التصويت",
   "em_vote_rules_changed": "تغيّرت قاعدة في التصويت",
