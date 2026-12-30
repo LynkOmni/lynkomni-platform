@@ -27,7 +27,7 @@ export class LearntBook {
   private read(family: string, words: string[], now: number): void { if (!family || !this.s.run("INSERT OR IGNORE INTO learnt_read (family, at) VALUES (?, ?)", family, now)) return; for (const w of words) this.s.run("INSERT INTO learnt_words (word, n) VALUES (?, 1) ON CONFLICT (word) DO UPDATE SET n = n + 1", w); }
   private row = (r: Row): Learnt => ({ id: r["id"] as string, name: r["name"] as string, text: r["text"] as string, html: r["html"] as string, by: r["by"] as string, at: r["at"] as number, used: r["used"] as number, last: r["last"] as number, asked: one<{ n: number }>(this.s, "SELECT count(*) n FROM learnt_from WHERE answer = ? AND fits = 1", r["id"] as string)!.n });
   any(): boolean { return !!one(this.s, "SELECT 1 FROM learnt LIMIT 1"); }
-  all(): Learnt[] { return this.s.all("SELECT * FROM learnt ORDER BY name, id").map(this.row); }
+  all(): Learnt[] { return this.s.all("SELECT * FROM learnt ORDER BY id").map(this.row).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0); }
   get(id: string): Learnt | null { const r = one<Row>(this.s, "SELECT * FROM learnt WHERE id = ?", id); return r ? this.row(r) : null; }
   save(id: string, x: { name: string; text: string; html: string }, by: string, now: number): void {
     const name = x.name.replace(/\s+/g, " ").trim().slice(0, 120), text = x.text.trim(); need(name, "name_missing"); need(text, "words_missing"); need(text.length <= 50_000 && x.html.length <= 200_000, "letter_too_long");

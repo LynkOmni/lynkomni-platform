@@ -47,7 +47,7 @@ export class Past {
   }
   /** It is here again, or it must never come back. */
   found(id: string): void { for (const { n } of this.s.all<{ n: number }>("SELECT n FROM lost WHERE id = ?", id)) this.unindex(n); this.s.run("DELETE FROM lost WHERE id = ?", id); }
-  private unindex(n: number): void { if (one(this.s, "SELECT 1 FROM messages WHERE n = ?", n)) return; this.s.run("DELETE FROM words WHERE rowid = ?", n); this.s.run("DELETE FROM inside WHERE rowid >= ? AND rowid < ?", n * 20, n * 20 + 20); }
+  private unindex(n: number): void { if (one(this.s, "SELECT 1 FROM messages WHERE n = ?", n)) return; this.s.run("DELETE FROM words WHERE rowid = ?", n); this.s.run("DELETE FROM inside WHERE rowid >= ? AND rowid < ?", n * 20, n * 20 + 20); this.s.run("DELETE FROM inside_text WHERE row >= ? AND row < ?", n * 20, n * 20 + 20); }
   has(id: string): boolean { return one(this.s, "SELECT 1 FROM lost WHERE id = ?", id) !== undefined; }
   holds(raw: string): boolean { return one(this.s, "SELECT 1 FROM lost WHERE raw = ? LIMIT 1", raw) !== undefined; }
   lostAt(n: number): Lost | null { const r = one<{ id: string; n: number; raw: string; info: string; row: string; words: string }>(this.s, "SELECT id, n, raw, info, row, words FROM lost WHERE n = ? AND hush = 0 ORDER BY lost_at DESC LIMIT 1", n); return r ? { ...r, row: JSON.parse(r.row) as Row, words: JSON.parse(r.words) as Row } : null; }

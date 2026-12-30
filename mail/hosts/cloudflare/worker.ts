@@ -1,7 +1,7 @@
 /** The same engine on Cloudflare. Email Routing hands each email to `email()`. Every mailbox and company is a small machine with a
  * database of its own (a Durable Object), the originals lie in R2, and an alarm wakes a mailbox when it has something to do. */
 import { webDns, type Dns } from "../../src/dns.js"; import type { Seal } from "../../src/dkim.js"; import { NO_HOME, type Home } from "../../src/domain.js";
-import { LockedBlobs, openRing } from "../../src/vault.js";
+import { LockedBlobs, openRing, type Ring } from "../../src/vault.js"; import { hushOf, HushSql, type Hush } from "../../src/hush.js";
 import { homeOf } from "../../src/place.js";
 import { Api, tellAll, type ApiWorld, type AppKind, type Call } from "../../src/api.js";
 import { apiWorld, wayBackMail } from "../../src/notice.js";
@@ -129,7 +129,7 @@ export class CloudCarrier implements Carrier {
 }
 const here = <T extends object>(o: T): Far<T> => new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => (o as Record<string, (...x: unknown[]) => unknown>)[k as string]!(...a) }) as Far<T>;
 /** The storage, in the region of each company, with our own lock on it as soon as the master key is there. */
-let vault: { text: string; env: Env; b: Blobs } | null = null;
+let vault: { text: string; env: Env; b: Blobs } | null = null; let masters: { text: string; r: Promise<Ring> } | null = null; const ringOf = (env: Env): Promise<Ring> | null => { if (!env.VAULT_KEYS) return null; if (masters?.text !== env.VAULT_KEYS) { masters = { text: env.VAULT_KEYS, r: openRing(env.VAULT_KEYS) }; masters.r.catch(() => undefined); } return masters!.r; };
 function blobsOf(env: Env): Blobs { const plain = (): Blobs => env.REGIONS || env.TWIN ? new RegionBlobs((x) => shelf(env, x), (c) => whereIs(env, c)) : new CloudBlobs(env.MAIL, env); if (!env.VAULT_KEYS) return plain(); if (vault?.text !== env.VAULT_KEYS || vault.env.MAIL !== env.MAIL || vault.env.TWIN !== env.TWIN) vault = { text: env.VAULT_KEYS, env, b: new LockedBlobs(plain(), openRing(env.VAULT_KEYS)) }; return vault.b; }
 function office(env: Env, me?: { name: string; box: Outbox }): Office | null {
   if (!env.SENDER && !env.OWN || !env.OUTBOX) return null;
@@ -172,6 +172,10 @@ abstract class Machine<T extends object> {
   constructor(protected state: State, protected env: Env) {}
   protected abstract make(name: string): T;
   protected open(name: string): T { return this.thing ??= this.make(name); }
+  /** The lock on what stands in this machine's own database (hush.ts); null without a master key. */ private hush: Hush | null | undefined; private locks: Promise<void> | null = null;
+  protected sql(): Sql { const s = new CloudSql(this.state.storage); if (this.hush === undefined) throw new Error("hush_not_asked"); return this.hush ? new HushSql(s, this.hush) : s; }
+  private async unlock(name: string): Promise<void> { if (this.hush !== undefined) return; await (this.locks ??= hushOf(new CloudSql(this.state.storage), ringOf(this.env), name).then((h) => { this.hush = h; }).finally(() => { this.locks = null; })); }
+  private anew(): void { this.thing = null; this.hush = undefined; }
   /** Whether this machine belongs to a company and goes with it from region to region. */ protected roams(): boolean { return false; }
   private ground(): Ground { return new Ground(new CloudSql(this.state.storage)); }
   /** Belongs to no company, and is the same one for both houses while the system moves. */ protected middle(): boolean { return false; }
@@ -182,12 +186,12 @@ abstract class Machine<T extends object> {
     if (g.empty()) { const r = await whereIs(this.env, name.split("/")[0]!, true); if (r.born !== (env.PLACE ?? "") + (this.state.id.jurisdiction ?? "")) throw new Error(`place_moved: ${r.born}`); } this.known = true;
   }
   /** Does something while nobody can move the machine away. */
-  protected async held<X>(name: string, f: () => Promise<X>): Promise<X> { this.busy++; try { await this.may(name); return await f(); } finally { this.busy--; } }
+  protected async held<X>(name: string, f: () => Promise<X>): Promise<X> { this.busy++; try { await this.may(name); await this.unlock(name); return await f(); } finally { this.busy--; } }
   /** What only a move asks for. */
   private async moved(what: string, a: unknown[], name: string): Promise<unknown> {
     const g = this.ground(), now = Date.now(); switch (what) {
-      case "shut": { const p = g.shut(now, now + (a[0] as number)); for (let n = 0; this.busy && n < 400; n++) await wait(50); if (this.busy) { g.open(); throw new Error("place_busy"); } this.thing = null; return p.moved ? p : { ...g.shut(now, Date.now() + (a[0] as number)), empty: p.empty }; }                    // what was going on is waited for, and only then is it written down what there is
-      case "page": if (a[2]) g.longer(now, now + (a[2] as number)); return g.page(a[0] as After | null, a[1] === true); case "begin": this.thing = null; this.known = false; g.begin(a[0] as string[]); return null; case "load": g.load(a[0] as Page["rows"]); return null; case "finish": g.finish(a[0] as string[], a[1] !== false); return null; case "found": return g.found(now); case "reopen": g.reopen(now); return null; case "free": g.free(now); this.known = false; return null; case "make": if (g.state(now).is !== "moved") this.open(name); return null; case "forget": if (g.state(now).is !== "moved") { this.thing = null; this.known = false; g.wipe(); } return null; case "gone": this.thing = null; g.gone(a[0] as string, now); return null; case "erase": for (let n = 0; this.busy && n < 400; n++) await wait(50); if (this.busy) throw new Error("place_busy"); this.thing = null; this.known = false; g.wipe(); await this.state.storage.deleteAlarm(); await this.state.storage.deleteAll(); return null; case "wake": if (!g.empty()) { await this.may(name); this.open(name); await this.after(); } return null; default: throw new Error("not_there");
+      case "shut": { const p = g.shut(now, now + (a[0] as number)); for (let n = 0; this.busy && n < 400; n++) await wait(50); if (this.busy) { g.open(); throw new Error("place_busy"); } this.anew(); return p.moved ? p : { ...g.shut(now, Date.now() + (a[0] as number)), empty: p.empty }; }                    // what was going on is waited for, and only then is it written down what there is
+      case "page": if (a[2]) g.longer(now, now + (a[2] as number)); return g.page(a[0] as After | null, a[1] === true); case "begin": this.anew(); this.known = false; g.begin(a[0] as string[]); return null; case "load": g.load(a[0] as Page["rows"]); return null; case "finish": g.finish(a[0] as string[], a[1] !== false); return null; case "found": return g.found(now); case "reopen": g.reopen(now); return null; case "free": g.free(now); this.known = false; return null; case "make": if (g.state(now).is !== "moved") { await this.unlock(name); this.open(name); } return null; case "forget": if (g.state(now).is !== "moved") { this.anew(); this.known = false; g.wipe(); } return null; case "gone": this.anew(); g.gone(a[0] as string, now); return null; case "erase": for (let n = 0; this.busy && n < 400; n++) await wait(50); if (this.busy) throw new Error("place_busy"); this.anew(); this.known = false; g.wipe(); await this.state.storage.deleteAlarm(); await this.state.storage.deleteAll(); return null; case "wake": if (!g.empty()) { await this.may(name); await this.unlock(name); this.open(name); await this.after(); } return null; default: throw new Error("not_there");
     }
   }
   async fetch(q: { url: string; text(): Promise<string> }): Promise<Response> {
@@ -206,17 +210,17 @@ abstract class Machine<T extends object> {
   protected async after(): Promise<void> { /* only a mailbox has an alarm */ }
 }
 export class RegistryMachine extends Machine<Registry> { protected override middle(): boolean { return true; } protected override get part(): Part { return "register"; } protected make(): Registry { return new Registry(new CloudSql(this.state.storage)); } }
-export class CompanyMachine extends Machine<Company> { protected override get part(): Part { return "company"; } protected override roams(): boolean { return true; } protected make(name: string): Company { return new Company(new CloudSql(this.state.storage), name, NO_LIMITS); } }
-export class SharesMachine extends Machine<Shares> { protected override roams(): boolean { return true; } protected make(name: string): Shares { const [c, id] = name.split("/") as [string, string]; return new Shares(new CloudSql(this.state.storage), blobsOf(this.env), c, id); } }
+export class CompanyMachine extends Machine<Company> { protected override get part(): Part { return "company"; } protected override roams(): boolean { return true; } protected make(name: string): Company { return new Company(this.sql(), name, NO_LIMITS); } }
+export class SharesMachine extends Machine<Shares> { protected override roams(): boolean { return true; } protected make(name: string): Shares { const [c, id] = name.split("/") as [string, string]; return new Shares(this.sql(), blobsOf(this.env), c, id); } }
 /** Cloudflare tries an alarm that fails six more times, within about two minutes, and then never again. So before anything else the next one is set, ten minutes on: whatever breaks after that, the clock goes on. While not even that can be written it waits here and tries again, for up to ten minutes. */
 export const CLOCK = { ahead: 600_000, naps: [2, 5, 10, 20, 40, 60, 60, 60, 60, 60, 60, 60, 60], nap: wait };
 async function clockOn(s: Storage, env: Env): Promise<number> { for (const x of CLOCK.naps) try { const at = Date.now() + CLOCK.ahead; await s.setAlarm(at); return at; } catch (e) { broken(env, "clock", e); await CLOCK.nap(x * 1000); } const at = Date.now() + CLOCK.ahead; await s.setAlarm(at); return at; }
 /** A machine that has things to do at a certain time. It remembers its own name, because an alarm doesn't say it. */
 abstract class Timed<T extends { nextWake(): number | null }> extends Machine<T> {
   protected override roams(): boolean { return true; }
-  protected abstract build(s: CloudSql, name: string): T;
+  protected abstract build(s: Sql, name: string): T;
   protected abstract due(name: string, thing: T, now: number): Promise<void>;
-  protected make(name: string): T { const s = new CloudSql(this.state.storage); s.run("CREATE TABLE IF NOT EXISTS me (name TEXT NOT NULL)"); if (!s.all("SELECT 1 FROM me").length) s.run("INSERT INTO me (name) VALUES (?)", name); return this.build(s, name); }
+  protected make(name: string): T { const s = new CloudSql(this.state.storage); s.run("CREATE TABLE IF NOT EXISTS me (name TEXT NOT NULL)"); if (!s.all("SELECT 1 FROM me").length) s.run("INSERT INTO me (name) VALUES (?)", name); return this.build(this.sql(), name); }
   private async set(at: number | null): Promise<void> { if (at === null) return; const now = await this.state.storage.getAlarm(); if (now === null || at < now) await this.state.storage.setAlarm(at); }
   protected override async poke(): Promise<void> { await this.set(Date.now()); }
   protected override async after(): Promise<void> { await this.set(this.thing!.nextWake()); }
@@ -234,15 +238,15 @@ abstract class Timed<T extends { nextWake(): number | null }> extends Machine<T>
 export class SignInMachine extends Timed<SignIn> {
   protected override get part(): Part { return "sign_in"; }
   protected override roams(): boolean { return false; } protected override middle(): boolean { return true; }
-  protected build(s: CloudSql): SignIn { return new SignIn(s, { site: this.env.SITE ?? "https://none.invalid", app: this.env.APP ?? "Mail", rule: lynkRule, ...(this.env.OWN?.signin ?? {}) }); }
+  protected build(s: Sql): SignIn { return new SignIn(s, { site: this.env.SITE ?? "https://none.invalid", app: this.env.APP ?? "Mail", rule: lynkRule, ...(this.env.OWN?.signin ?? {}) }); }
   protected async due(_name: string, si: SignIn, now: number): Promise<void> { si.tidy(now); if (this.env.SITE && si.toTell(1).length) await tellAll(doorWorld(this.env), si as unknown as Far<SignIn>); }
 }
 export class MailboxMachine extends Timed<Mailbox> {
-  protected build(s: CloudSql, name: string): Mailbox { return new Mailbox(s, name.split("/")[1]!); }
+  protected build(s: Sql, name: string): Mailbox { return new Mailbox(s, name.split("/")[1]!); }
   protected async due(name: string, box: Mailbox, now: number): Promise<void> { const [c, id] = name.split("/") as [string, string]; box.tick(now); await new PostRoom(world(this.env, { name, box })).work(c, id, now, 200); }
 }
 export class OutboxMachine extends Timed<Outbox> {
-  protected build(s: CloudSql): Outbox { return new Outbox(s); }
+  protected build(s: Sql): Outbox { return new Outbox(s); }
   protected async due(name: string, box: Outbox, now: number): Promise<void> { const [c, lane] = name.split("/") as [string, string]; box.tidy(now); await office(this.env, { name, box })?.work(c, lane, now, 200); }
 }
 /** Carries one company over, a little at a time. It lies in the region the company goes to, so nothing passes through a third one. */

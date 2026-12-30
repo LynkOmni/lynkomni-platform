@@ -1,5 +1,5 @@
 /** The whole system on one ordinary server: every company and mailbox has a database of its own, opened when it is needed. */
-import type { Dns } from "../../src/dns.js"; import { Company, Registry, NO_LIMITS, type Limits } from "../../src/company.js";
+import { Hush, HushSql } from "../../src/hush.js"; import type { Dns } from "../../src/dns.js"; import { Company, Registry, NO_LIMITS, type Limits } from "../../src/company.js";
 import { Mailbox } from "../../src/mailbox.js";
 import { PostRoom, type Far, type Outgoing, type World } from "../../src/post.js";
 import { Keeper, type Blobs, type Sql } from "../../src/store.js";
@@ -13,12 +13,13 @@ import type { Seal } from "../../src/dkim.js"; import { KeyRoom, type KeyWorld }
 export function far<T extends object>(open: () => T): Far<T> {
   return new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => { const o = open() as Record<string, (...x: unknown[]) => unknown>; return o[k as string]!(...a); } }) as Far<T>;
 }
-export interface HouseOptions { /** Where the keys that seal the emails stand on the internet, when this server seals them itself. */ keys?: KeyWorld; /** Where the daily reports about our names arrive. */ reports?: string; /** Calls an old mail service over a locked line. */ dial?: Dial; /** The web address people open, for the links in emails. */ site?: string; sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; desk?: World["desk"]; /** The domains of the business's other services, whose alerts are sent on by their kind. */ alertsFrom?: string[]; /** The services an email can become work in. */ work?: World["work"]; /** The list of everybody who stopped the offers of the business, outside its mail. */ stops?: World["stops"]; limits?: (company: string) => Limits; open?: number; maxMail?: number; /** How many days the time machine of a company goes back, by its plan. */ pastDays?: (company: string) => Promise<number | null>; /** How long the record of actions of a company is kept, by its plan. */ recordDays?: (company: string) => Promise<number | null>; carrier?: Carrier; seals?: (company: string, domain: string) => Promise<Seal[]>; now?: () => number }
+export interface HouseOptions { /** The key that locks the lists of the mailboxes too. */ hush?: Uint8Array; /** Where the keys that seal the emails stand on the internet, when this server seals them itself. */ keys?: KeyWorld; /** Where the daily reports about our names arrive. */ reports?: string; /** Calls an old mail service over a locked line. */ dial?: Dial; /** The web address people open, for the links in emails. */ site?: string; sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; desk?: World["desk"]; /** The domains of the business's other services, whose alerts are sent on by their kind. */ alertsFrom?: string[]; /** The services an email can become work in. */ work?: World["work"]; /** The list of everybody who stopped the offers of the business, outside its mail. */ stops?: World["stops"]; limits?: (company: string) => Limits; open?: number; maxMail?: number; /** How many days the time machine of a company goes back, by its plan. */ pastDays?: (company: string) => Promise<number | null>; /** How long the record of actions of a company is kept, by its plan. */ recordDays?: (company: string) => Promise<number | null>; carrier?: Carrier; seals?: (company: string, domain: string) => Promise<Seal[]>; now?: () => number }
 
+/** The tests run once more with the lists under lock: MAIL_HUSH=1. */ const HUSH = process.env["MAIL_HUSH"] === "1";
 export class House implements World {
   private reg: Registry; private companies = new Map<string, Company>(); private boxes = new Map<string, { box: Mailbox; sql: Sql & { close?: () => void } }>();
   private queue = new Set<string>(); private going = new Set<string>(); private ways = new Map<string, Outbox>(); private office: Office | null = null; /** The keys that seal the emails of every domain; the records a customer puts in come from here too. */ readonly keyRoom: KeyRoom | null = null; readonly post: PostRoom;
-  constructor(private o: HouseOptions) { if (o.dial) this.dial = o.dial; this.reg = new Registry(o.sql("registry")); if (o.keys) this.keyRoom = new KeyRoom(o.sql("keys"), o.keys); this.post = new PostRoom(this, o.maxMail ? { maxMail: o.maxMail } : {});
+  constructor(private o: HouseOptions) { if (HUSH && !o.hush) this.o = { ...o, hush: new Uint8Array(32).fill(5) }; if (o.dial) this.dial = o.dial; this.reg = new Registry(o.sql("registry")); if (o.keys) this.keyRoom = new KeyRoom(o.sql("keys"), o.keys); this.post = new PostRoom(this, o.maxMail ? { maxMail: o.maxMail } : {});
     if (o.carrier) this.office = new Office({ blobs: o.blobs, carrier: o.carrier, seals: async (c, d) => (await o.seals?.(c, d)) ?? (this.keyRoom && this.reg.ours(d, c) ? await this.keyRoom.seals(d) : []), outbox: (c, l) => far(() => this.outboxHere(c, l)), company: (c) => this.company(c), mailbox: (c, id) => this.mailbox(c, id), wake: (c, id) => this.wake(c, id), ready: async (c, l) => { this.going.add(`${c}/${l}`); } }); }
   private dbs = new Map<string, Sql & { close?: () => void }>(); private db(name: string): Sql & { close?: () => void } { const s = this.o.sql(name); this.dbs.set(name, s); return s; }
   /** Empties one database for good, when an account is closed. */
@@ -37,7 +38,7 @@ export class House implements World {
   mailboxHere(company: string, id: string): Mailbox {
     const k = `${company}/${id}`; let b = this.boxes.get(k);
     if (b) { this.boxes.delete(k); this.boxes.set(k, b); return b.box; }                       // the newest used is last
-    const sql = this.db(`co/${company}/box/${id}`); b = { box: new Mailbox(sql, id), sql }; this.boxes.set(k, b);
+    const sql = this.db(`co/${company}/box/${id}`); b = { box: new Mailbox(this.o.hush ? new HushSql(sql, new Hush(this.o.hush)) : sql, id), sql }; this.boxes.set(k, b);
     if (this.boxes.size > (this.o.open ?? 500) && sql.close) { const [old, x] = this.boxes.entries().next().value!; this.boxes.delete(old); this.dbs.delete(`co/${old.replace("/", "/box/")}`); x.sql.close?.(); }
     return b.box;
   }

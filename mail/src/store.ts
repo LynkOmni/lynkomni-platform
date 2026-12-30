@@ -6,6 +6,7 @@ export type Row = Record<string, Value>;
 export interface Sql {
   run(sql: string, ...p: Value[]): number;                    // how many rows changed
   all<T = Row>(sql: string, ...p: Value[]): T[];
+  /** The lists are locked too (hush.ts): the search holds marks and no words. */ readonly hushed?: boolean;
   tx<T>(f: () => T): T;                                       // everything in it is kept, or nothing
 }
 export interface Blobs {

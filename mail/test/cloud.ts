@@ -4,6 +4,7 @@ import { cloudFar, cloudWorld, OutboxMachine, CloserMachine, SignInMachine, Hous
 import { FileSql } from "../hosts/node/store.js";
 import type { Value } from "../src/store.js"; import type { World } from "../src/post.js";
 
+declare const process: { env: Record<string, string | undefined> };
 export class Store implements Storage {
   db = new FileSql(":memory:"); at: number | null = null;
   sql = { exec: (q: string, ...p: Value[]) => { assert.ok(p.length <= 100, `${p.length} values`); assert.ok(q.length <= 100_000); assert.ok(!/^\s*(BEGIN|COMMIT|SAVEPOINT|PRAGMA)/i.test(q), q); assert.ok(!p.some((x) => x === undefined)); for (const x of p) if (typeof x === "string") assert.ok(x.length < 2_000_000); const rows = this.db.all<Record<string, Value>>(q, ...p); return { toArray: () => rows }; } };
@@ -34,6 +35,7 @@ export function cloud(regions = "", house: { place: string; twin: object } | nul
   const all = (): Space[] => [mailbox, company, outbox, shares].flatMap((s) => [s, ...s.other.values()]);
   const settle = async (): Promise<number> => { let n = 0; for (let again = true; again && n < 500;) { again = false; for (const sp of [mailbox, outbox].flatMap((s) => [s, ...s.other.values()])) for (const [k, s] of [...sp.stores]) if (s.at !== null && s.at <= Date.now()) { s.at = null; again = true; n++; await sp.machine(k).alarm!(); } } return n; };
   const ask = async (s: Space, n: string, what: string, ...a: unknown[]): Promise<unknown> => { const r = JSON.parse(await (await s.get(n).fetch(`https://mail/${encodeURIComponent(n)}`, { body: JSON.stringify({ do: what, a }) })).text()) as { v?: unknown; e?: string }; if (r.e !== undefined) throw new Error(r.e); return r.v; };
+  /* the tests run once more with everything under our own lock */ if (process.env["MAIL_HUSH"] === "1" && !env.VAULT_KEYS) env.VAULT_KEYS = JSON.stringify({ now: "k1", k1: btoa("k".repeat(32)) });
   return { moving, closer, signin, env, mailbox, outbox, company, registry, shares, mover, r2, eu, us, settle, ask, all, world: () => cloudWorld(env), far: (room, n, what, ...a) => (cloudFar<Record<string, (...x: unknown[]) => unknown>>(env, room, n) as Record<string, (...x: unknown[]) => Promise<unknown>>)[what]!(...a) };
 }
 export const letter = (raw: Uint8Array, to: string, from = "z@z.example"): CloudMail & { refused: string } => { const m = { from, to, rawSize: raw.length, refused: "", raw: new Blob([raw as Uint8Array<ArrayBuffer>]).stream() as ReadableStream<Uint8Array>, setReject(w: string): void { m.refused = w; } }; return m; };
