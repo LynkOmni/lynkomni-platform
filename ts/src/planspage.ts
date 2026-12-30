@@ -81,9 +81,9 @@ export class PlansPage {
   host(L: PpLook): ObHost {
     const k = this.clock.look(this.today), steps = SAVER_REGISTER.own.plans.steps, held = Object.entries(this.heldNow()).sort(([a], [b]) => (a < b ? -1 : 1));
     const view: ObView = { count: k.count, price: k.price, normal: k.normal, saved: k.saved, percent: k.percent, next: k.next, most: steps[steps.length - 1]![1], ...(k.state === "late" || k.state === "landing" || k.state === "going_down" ? { state: k.state, until: this.date(L, k.until!), ...(k.then_saved !== undefined ? { then: k.then_saved } : {}) } : {}) };
-    const best = L.may && L.online ? this.best(L) : null;
+    let best: ReturnType<PlansPage["best"]> | undefined;      // worked out only when a panel shows it
     return { t: L.t, money: L.money, steps, keepStill: this.keepStill, still: () => this.still() || this.keepStill, pct: (n) => new Intl.NumberFormat(L.locale, { style: "percent", maximumFractionDigits: 0 }).format(n / 100), num: (n) => new Intl.NumberFormat(L.locale).format(n),
-      plans: () => held.map(([f, [tier, every]]) => this.plan(L, f, tier, every)), view: () => view, best: () => best,
+      plans: () => held.map(([f, [tier, every]]) => this.plan(L, f, tier, every)), view: () => view, best: () => (best === undefined ? (best = L.may && L.online ? this.best(L) : null) : best),
       without: (id) => { const left = Object.fromEntries(held.filter(([f]) => f !== id)); return Object.keys(left).length ? Math.floor(this.clock.price(left, 12).pay / 12) : 0; } };
   }
   small(L: PpLook): string { return orbitSmallHtml(this.host(L), this.panel); }
