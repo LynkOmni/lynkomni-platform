@@ -18,4 +18,11 @@ class Stage(Base):
         self.assertEqual(self.ask("cu1", "fan", name="one more")["why"], "too_many"); self.assertEqual(self.ask("cu1", "fan", name=" ")["why"], "name"); self.p.booking_person.forget("cu1"); self.assertEqual(self.ask("cu1", "fans")["fans"], [])
 
 
+class Film(Base):
+    def test_only_a_safe_address_outside(self):
+        from services.booking_orders import film_ok
+        for ok, u in ((True, "https://films.example/night"), (False, "http://films.example/x"), (False, "javascript:alert(1)"), (False, "https://lynkomni.com/x"), (False, "https://lynk0mni.example/x"), (False, "https://a@films.example/x")): self.assertEqual(film_ok(u), ok, u)
+        a = self.event("Night", T0 + 50 * H, film="https://films.example/night"); self.assertEqual(self.e().s["events"][a]["film"], "https://films.example/night")
+
+
 if __name__ == "__main__": unittest.main()

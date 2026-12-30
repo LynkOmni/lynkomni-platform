@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Adjon hozzá valamit",
   "bc_a_alone": "Ha egy részt lemond, a többi megmarad.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Ha az időjárás közbeszól, új napot vagy pénzvisszatérítést választ.",
   "bc_v_weeks": "Hány hét",
   "bc_v_who": "Kinek a részére?",
+  "bc_vd_film": "A film megnézése",
+  "bc_vd_trailer": "Az előzetes megnézése",
   "bc_w_accommodation": "apartman, kiadó lakás, vendégház, ház",
   "bc_w_appointment": "orvos, klinika, fogorvos, fodrász, időpont",
   "bc_w_at": "Átszállás: {stop}. {n} perce van.",

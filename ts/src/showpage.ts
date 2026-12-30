@@ -42,7 +42,7 @@ export class HousePart extends MpPart<SpState> {
   // ---- who is on stage
   private fanLook(): Parameters<typeof fnList>[1] { return { t: (k, v) => this.t(k, v), e: (x) => this.e(x), when: (s) => this.when(s), btn: (a, w) => this.btn(a, w), open: (n) => (n.in === "show" && this.C.shops.get(n.id.split(":")[0]!)?.E.events.has(n.id.split(":")[1]!) ? `mp:one:${n.id}` : "") }; }
   private pho = { open: "", told: "" };
-  private stage(): string { const e = this.ev(), own = e ? bpNames(this.shop()?.photos?.[`event:${e.id}`]) : []; return `${bpGallery([{ title: "", pics: own }], { t: (k, v) => this.t(k, v), e: (x) => this.e(x), num: (n) => this.num(n), act: "mp", info: (x) => this.info(x, "success"), ...this.pho })}${e?.with?.length ? fnStage(this.C.fans, e.with, this.fanLook()) : ""}`; }
+  private stage(): string { const e = this.ev(), own = e ? bpNames(this.shop()?.photos?.[`event:${e.id}`]) : []; return `${e?.film && this.h.out ? `<p>${this.h.out(e.film, this.t("bc_vd_trailer"))}</p>` : ""}${bpGallery([{ title: "", pics: own }], { t: (k, v) => this.t(k, v), e: (x) => this.e(x), num: (n) => this.num(n), act: "mp", info: (x) => this.info(x, "success"), ...this.pho })}${e?.with?.length ? fnStage(this.C.fans, e.with, this.fanLook()) : ""}`; }
 
   // ---- what is on
   private events(): string {

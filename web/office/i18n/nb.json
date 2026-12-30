@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Besøk igjen",
   "bo_valid_days": "Dager det gjelder",
   "bo_valid_until": "Gyldig til",
+  "bo_vd": "Nettadressen til filmen eller traileren din",
+  "bo_vd_bad": "Dette er ikke en trygg nettadresse. Skriv en som begynner med https://",
   "bo_w_ask": "Reiser som venter på et ja",
   "bo_w_free": "Opp til denne prisen trenger ingen å spørre",
   "bo_w_lost": "Reisene dine kunne ikke hentes. Ingenting ble endret.",

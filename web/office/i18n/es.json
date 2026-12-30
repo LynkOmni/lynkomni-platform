@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Usos restantes",
   "bo_valid_days": "Días de validez",
   "bo_valid_until": "Válido hasta",
+  "bo_vd": "Dirección web de su película o tráiler",
+  "bo_vd_bad": "No es una dirección web segura. Escriba una que empiece por https://",
   "bo_w_ask": "Viajes que esperan aprobación",
   "bo_w_free": "Hasta este precio nadie tiene que preguntar",
   "bo_w_lost": "No se pudo llegar a sus viajes. No se cambió nada.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Amfanin da ya rage",
   "bo_valid_days": "Kwanakin aiki",
   "bo_valid_until": "Yana aiki har zuwa",
+  "bo_vd": "Adireshin yanar gizo na fim ɗinku ko tallansa",
+  "bo_vd_bad": "Wannan ba amintaccen adireshin yanar gizo ba ne. Rubuta wanda ya fara da https://",
   "bo_w_ask": "Tafiyoyin da ke jiran amincewa",
   "bo_w_free": "Har zuwa wannan farashi ba a buƙatar tambaya",
   "bo_w_lost": "Ba a iya samun tafiyoyinka ba. Komai yana nan yadda yake.",

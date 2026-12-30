@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Matumizi yaliyobaki",
   "bo_valid_days": "Siku za uhalali",
   "bo_valid_until": "Halali hadi",
+  "bo_vd": "Anwani ya tovuti ya filamu au trela yako",
+  "bo_vd_bad": "Hii si anwani salama ya tovuti. Andika inayoanza na https://",
   "bo_w_ask": "Safari zinazosubiri idhini",
   "bo_w_free": "Hadi bei hii hakuna anayehitaji kuuliza",
   "bo_w_lost": "Safari zako hazikupatikana. Hakuna kilichobadilika.",

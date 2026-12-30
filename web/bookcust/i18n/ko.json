@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "다른 것 추가",
   "bc_a_alone": "한 부분을 취소해도 나머지는 그대로입니다.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "날씨로 취소되면 새 날짜나 환불을 고릅니다.",
   "bc_v_weeks": "몇 주",
   "bc_v_who": "누구를 위한 건가요?",
+  "bc_vd_film": "영상 보기",
+  "bc_vd_trailer": "예고편 보기",
   "bc_w_accommodation": "아파트, 월세, 게스트하우스, 집",
   "bc_w_appointment": "의사, 병원, 치과, 미용실, 진료",
   "bc_w_at": "{stop}에서 갈아탑니다. 시간은 {n}분입니다.",

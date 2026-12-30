@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Tambah sesuatu",
   "bc_a_alone": "Jika satu bahagian dibatalkan, yang lain kekal.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Jika cuaca menghalang, anda memilih hari baharu atau wang balik.",
   "bc_v_weeks": "Berapa minggu",
   "bc_v_who": "Untuk siapa?",
+  "bc_vd_film": "Tonton filem",
+  "bc_vd_trailer": "Tonton treler",
   "bc_w_accommodation": "pangsapuri, rumah",
   "bc_w_appointment": "doktor, klinik, potong rambut, temu janji",
   "bc_w_at": "Tukar di {stop}. Anda ada {n} minit.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Maradék alkalmak",
   "bo_valid_days": "Érvényesség napokban",
   "bo_valid_until": "Érvényes eddig",
+  "bo_vd": "A film vagy előzetes webcíme",
+  "bo_vd_bad": "Ez nem biztonságos webcím. Olyat írjon be, amely így kezdődik: https://",
   "bo_w_ask": "Jóváhagyásra váró utak",
   "bo_w_free": "Eddig az árig senkinek sem kell kérdeznie",
   "bo_w_lost": "Az utazásait nem sikerült elérni. Semmi sem változott.",

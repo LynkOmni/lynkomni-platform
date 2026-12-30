@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Folosiri rămase",
   "bo_valid_days": "Zile de valabilitate",
   "bo_valid_until": "Valabil până la",
+  "bo_vd": "Adresa web a filmului sau a trailerului",
+  "bo_vd_bad": "Aceasta nu este o adresă web sigură. Scrieți una care începe cu https://",
   "bo_w_ask": "Călătorii care așteaptă aprobarea",
   "bo_w_free": "Până la acest preț nimeni nu trebuie să întrebe",
   "bo_w_lost": "Nu am putut ajunge la călătoriile dumneavoastră. Nu s-a schimbat nimic.",

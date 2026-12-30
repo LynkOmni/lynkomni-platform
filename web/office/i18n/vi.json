@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Số lượt còn lại",
   "bo_valid_days": "Số ngày có hiệu lực",
   "bo_valid_until": "Có hiệu lực đến",
+  "bo_vd": "Địa chỉ web của phim hoặc đoạn giới thiệu của bạn",
+  "bo_vd_bad": "Đây không phải địa chỉ web an toàn. Hãy nhập địa chỉ bắt đầu bằng https://",
   "bo_w_ask": "Chuyến đi đang chờ duyệt",
   "bo_w_free": "Đến mức giá này không ai phải hỏi",
   "bo_w_lost": "Không lấy được các chuyến đi của bạn. Không có gì thay đổi.",

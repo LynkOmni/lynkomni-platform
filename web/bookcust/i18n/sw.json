@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Ongeza kitu",
   "bc_a_alone": "Ukighairi sehemu moja, nyingine zinabaki.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Hali ya hewa ikizuia, unachagua siku mpya au pesa zako.",
   "bc_v_weeks": "Wiki ngapi",
   "bc_v_who": "Ni kwa ajili ya nani?",
+  "bc_vd_film": "Tazama filamu",
+  "bc_vd_trailer": "Tazama trela",
   "bc_w_accommodation": "apartimenti, nyumba",
   "bc_w_appointment": "daktari, kliniki, kunyoa, miadi",
   "bc_w_at": "Badilisha {stop}. Una dakika {n}.",

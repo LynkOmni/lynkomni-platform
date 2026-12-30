@@ -12069,5 +12069,7 @@
  "bo_ph_wait": "Customers see this photo once you wrote what is to be seen.",
  "bo_ph_first": "Make it the cover",
  "bo_ph_cover": "Cover",
- "bo_ph_added": "The photo is added."
+ "bo_ph_added": "The photo is added.",
+ "bo_vd": "Web address of your film or trailer",
+ "bo_vd_bad": "This is not a safe web address. Type one that begins with https://"
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Übrige Nutzungen",
   "bo_valid_days": "Tage gültig",
   "bo_valid_until": "Gültig bis",
+  "bo_vd": "Webadresse Ihres Films oder Trailers",
+  "bo_vd_bad": "Das ist keine sichere Webadresse. Geben Sie eine ein, die mit https:// beginnt",
   "bo_w_ask": "Reisen, die auf Zustimmung warten",
   "bo_w_free": "Bis zu diesem Preis muss niemand fragen",
   "bo_w_lost": "Ihre Reisen waren nicht erreichbar. Es wurde nichts geändert.",

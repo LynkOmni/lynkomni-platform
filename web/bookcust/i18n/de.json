@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Etwas hinzufügen",
   "bc_a_alone": "Wenn Sie einen Teil stornieren, bleiben die anderen.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Verhindert es das Wetter, wählen Sie einen neuen Tag oder Ihr Geld zurück.",
   "bc_v_weeks": "Wie viele Wochen",
   "bc_v_who": "Für wen ist es?",
+  "bc_vd_film": "Film ansehen",
+  "bc_vd_trailer": "Trailer ansehen",
   "bc_w_accommodation": "Wohnung, Mietwohnung, Pension, Haus",
   "bc_w_appointment": "Arzt, Klinik, Zahnarzt, Friseur, Termin",
   "bc_w_at": "Umsteigen in {stop}. Sie haben {n} Min.",

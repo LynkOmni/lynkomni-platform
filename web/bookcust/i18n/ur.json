@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "کچھ شامل کریں",
   "bc_a_alone": "ایک حصہ منسوخ کریں تو باقی رہتے ہیں۔",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "موسم روک دے تو آپ نیا دن یا اپنی رقم چنتے ہیں۔",
   "bc_v_weeks": "کتنے ہفتے",
   "bc_v_who": "یہ کس کے لیے ہے؟",
+  "bc_vd_film": "فلم دیکھیں",
+  "bc_vd_trailer": "ٹریلر دیکھیں",
   "bc_w_accommodation": "اپارٹمنٹ، گیسٹ ہاؤس، گھر",
   "bc_w_appointment": "ڈاکٹر، کلینک، بال کٹوانا، ملاقات",
   "bc_w_at": "{stop} پر بدلیں۔ آپ کے پاس {n} منٹ ہیں۔",

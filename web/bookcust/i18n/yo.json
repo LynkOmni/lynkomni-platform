@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Fi nǹkan kún un",
   "bc_a_alone": "Tí o bá fagi lé apá kan, àwọn yòókù yóò wà.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Tí ojú ọjọ́ bá dí i lọ́wọ́, o yan ọjọ́ tuntun tàbí owó rẹ.",
   "bc_v_weeks": "Ọ̀sẹ̀ mélòó",
   "bc_v_who": "Ta ni ó wà fún?",
+  "bc_vd_film": "Wo fíìmù náà",
+  "bc_vd_trailer": "Wo àpẹẹrẹ fíìmù náà",
   "bc_w_accommodation": "ilé",
   "bc_w_appointment": "dókítà, ilé ìwòsàn, gígé irun, àdéhùn",
   "bc_w_at": "Yí ọkọ̀ padà ní {stop}. O ní ìṣẹ́jú {n}.",

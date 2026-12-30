@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Puchuq llamk'achiykuna",
   "bo_valid_days": "Hayk'a p'unchaw chaniyuq",
   "bo_valid_until": "Chaniyuq kaykama",
+  "bo_vd": "Peliculaykipa utaq traileryikipa web direccionnin",
+  "bo_vd_bad": "Kayqa mana waqaychasqa web direccionchu. https:// nispa qallariqta qillqay",
   "bo_w_ask": "Arinita suyaq puriykuna",
   "bo_w_free": "Kay chanikama mana pipas tapunanchu",
   "bo_w_lost": "Puriyniykikunaman mana chayarqaykuchu. Mana imapas tikrakunchu.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "残り回数",
   "bo_valid_days": "有効日数",
   "bo_valid_until": "有効期限",
+  "bo_vd": "映像または予告編のウェブアドレス",
+  "bo_vd_bad": "安全なウェブアドレスではありません。https:// で始まるものを入力してください",
   "bo_w_ask": "承認待ちの出張",
   "bo_w_free": "この金額までは確認不要",
   "bo_w_lost": "出張の情報を取得できませんでした。何も変わっていません。",

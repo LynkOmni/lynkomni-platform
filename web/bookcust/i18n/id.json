@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Tambahkan sesuatu",
   "bc_a_alone": "Jika satu bagian dibatalkan, yang lain tetap ada.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Jika cuaca menghalangi, Anda memilih hari baru atau uang kembali.",
   "bc_v_weeks": "Berapa pekan",
   "bc_v_who": "Untuk siapa?",
+  "bc_vd_film": "Tonton filmnya",
+  "bc_vd_trailer": "Tonton cuplikannya",
   "bc_w_accommodation": "apartemen, kontrakan, wisma, rumah",
   "bc_w_appointment": "dokter, klinik, potong rambut, janji temu",
   "bc_w_at": "Pindah di {stop}. Anda punya {n} menit.",

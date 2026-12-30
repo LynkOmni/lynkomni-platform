@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u redak, dodajte retke ili ih zalijepite iz proračunske tablice.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Preostali posjeti",
   "bo_valid_days": "Dana valjanosti",
   "bo_valid_until": "Vrijedi do",
+  "bo_vd": "Web-adresa vašeg filma ili najave",
+  "bo_vd_bad": "Ovo nije sigurna web-adresa. Upišite adresu koja počinje s https://",
   "bo_w_ask": "Putovanja koja čekaju odobrenje",
   "bo_w_free": "Do ove cijene nitko ne mora pitati",
   "bo_w_lost": "Vaša se putovanja nisu mogla učitati. Ništa se nije promijenilo.",

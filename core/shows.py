@@ -2,6 +2,7 @@
 a ticket passed on for no more than was paid, a choice when an event moves or falls away, gates that work without a network, and a house that is never over its number. The twin of
 ts/src/showlive.ts and of the places of ts/src/eventlive.ts; both must agree on every case of contract/vectors/shows.v1.json (python3 tools/shows_vectors.py after a change). Everything is plain
 dicts, a person is only a reference, a code is kept only as a digest and money is whole minor units. An order is what somebody pays for; its tickets may later belong to somebody else."""
+import re
 import json
 import os
 
@@ -19,6 +20,11 @@ def home(i, gates):
     h = 2166136261
     for c in i: h = ((h ^ ord(c)) * 16777619) & 0xFFFFFFFF
     h ^= h >> 13; h = (h * 1540483477) & 0xFFFFFFFF; return (h ^ (h >> 15)) % gates
+
+
+def film(x):
+    """The address of a trailer outside LynkOmni: a safe web address. It opens after the leaving notice."""
+    return isinstance(x, str) and len(x) <= 300 and bool(re.fullmatch(r"https://[^\s/.]+(\.[^\s/.]+)+(/\S*)?", x))
 
 
 def acts(l):
@@ -83,10 +89,11 @@ class Shows:
         name = str(x["name"]).strip()[:100]
         if not name: return no("name")
         if not whole(x["at"]) or x["at"] <= s.now(): return no("time")
+        if x.get("film") and not film(x["film"]): return no("link")
         if not s._good(x["sections"]) or not whole(x.get("limit", 6), 1) or not whole(x.get("back_h") or 0): return no("sections")
         less = x.get("less") or {}
         if set(less) - set(R["event"]["groups"]) or any(not whole(b) or b > 10000 for b in less.values()): return no("less")
-        i = s.id("v"); s.s["events"][i] = {"id": i, "tour": str(x.get("tour") or i), "name": name, "kind": "cinema" if x.get("kind") == "cinema" else "event", "at": x["at"], "opens": x.get("opens", 0), "minutes": x.get("minutes") or 120, "adult": x.get("adult") is True, "limit": x.get("limit", 6), "back_h": x.get("back_h"), "sections": x["sections"], "stopped": False, "moved": 0, **({"plan": x["plan"]} if x.get("plan") else {}), **({"less": less} if less else {}), **({"line": True} if x.get("line") is True else {}), **({"with": w} if (w := acts(x.get("with"))) else {})}
+        i = s.id("v"); s.s["events"][i] = {"id": i, "tour": str(x.get("tour") or i), "name": name, "kind": "cinema" if x.get("kind") == "cinema" else "event", "at": x["at"], "opens": x.get("opens", 0), "minutes": x.get("minutes") or 120, "adult": x.get("adult") is True, "limit": x.get("limit", 6), "back_h": x.get("back_h"), "sections": x["sections"], "stopped": False, "moved": 0, **({"plan": x["plan"]} if x.get("plan") else {}), **({"less": less} if less else {}), **({"line": True} if x.get("line") is True else {}), **({"with": w} if (w := acts(x.get("with"))) else {}), **({"film": x["film"]} if x.get("film") else {})}
         s._t("events", i); return {"ok": True, "id": i}
     def layout(s, e, sections, by, plan=None):
         """Another layout of the house for an event on sale: everybody keeps their place by its name, at what they paid. Would one be gone, nothing changes and they are named."""

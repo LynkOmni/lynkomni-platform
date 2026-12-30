@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Sisa kunjungan",
   "bo_valid_days": "Berapa hari berlaku",
   "bo_valid_until": "Berlaku sampai",
+  "bo_vd": "Alamat web film atau cuplikan Anda",
+  "bo_vd_bad": "Ini bukan alamat web yang aman. Ketik alamat yang diawali https://",
   "bo_w_ask": "Perjalanan yang menunggu persetujuan",
   "bo_w_free": "Sampai harga ini tidak perlu bertanya",
   "bo_w_lost": "Perjalanan Anda tidak dapat dimuat. Tidak ada yang berubah.",

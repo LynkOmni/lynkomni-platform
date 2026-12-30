@@ -14,6 +14,7 @@ import os
 
 from core import bookings as B
 from core import chat as CH
+from core import outlinks
 from services.booking_talk import code_words
 from services.improvements import Table
 
@@ -21,9 +22,14 @@ with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
     OF = json.load(f)
 MOST = max(OF["weeks"])                                              # bookings in one order
 KINDS = ("order", "add", "move", "tip", "group")                              # what a link of ours pays for
-PAGE = {"cat": 40, "about": 2000, "meet": 300, "area": 80}            # a business's words about its offer, and how long each may be
+PAGE = {"cat": 40, "about": 2000, "meet": 300, "area": 80, "film": 300}            # a business's words about its offer, and how long each may be
 LISTS = {"facts": 30, "langs": 60, "inside": 30, "outside": 30, "bring": 30, "rules": 30, "with": 20}
 SAVED_MOST, ASKS_MOST, ASKED_A_DAY, KEPT = 200, 100, 10, 180 * B.DAY  # questions older than half a year and never answered are gone
+
+
+def film_ok(x):
+    """The address of a film or trailer, outside LynkOmni: only a safe web address that looks like no other site. It opens in a new tab after the leaving notice; nothing of it loads on our page."""
+    c = outlinks.classify(x); return x.startswith("https://") and c["ok"] and not c["inside"] and not c["look_alike"]
 
 
 class BookingOrders:
@@ -185,6 +191,7 @@ class BookingOrders:
         if set(x) - {*PAGE, *LISTS, "from_age", "svc"} or any(not isinstance(x.get(k, ""), str) or len(x.get(k, "")) > n for k, n in PAGE.items()): return B.no("page")
         if any(not isinstance(x.get(k, []), list) or len(x.get(k, [])) > n or any(not isinstance(y, str) or not y.strip() or len(y) > 200 for y in x.get(k, [])) for k, n in LISTS.items()): return B.no("page")
         if w not in OF["ways"] or (x.get("cat") and x["cat"] not in OF["cats"][w]) or set(x.get("facts", [])) - set(OF["facts"][w]) or not B.whole(x.get("from_age", 0)) or x.get("from_age", 0) > 21: return B.no("page")
+        if x.get("film") and not film_ok(x["film"]): return B.no("link")
         s.pages.put(f"{m}|{a['service']}", {**x, "svc": w}); return {"ok": True}
 
     def page_of(s, m, service):

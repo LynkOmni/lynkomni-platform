@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Baki kegunaan",
   "bo_valid_days": "Berapa hari sah",
   "bo_valid_until": "Sah sehingga",
+  "bo_vd": "Alamat web filem atau treler anda",
+  "bo_vd_bad": "Ini bukan alamat web yang selamat. Taip alamat yang bermula dengan https://",
   "bo_w_ask": "Perjalanan yang menunggu kelulusan",
   "bo_w_free": "Hingga harga ini tidak perlu bertanya",
   "bo_w_lost": "Perjalanan anda tidak dapat dicapai. Tiada apa yang berubah.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Adăugați ceva",
   "bc_a_alone": "Dacă anulați o parte, celelalte rămân.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Dacă vremea îl oprește, alegeți altă zi sau banii înapoi.",
   "bc_v_weeks": "Câte săptămâni",
   "bc_v_who": "Pentru cine este?",
+  "bc_vd_film": "Vedeți filmul",
+  "bc_vd_trailer": "Vedeți trailerul",
   "bc_w_accommodation": "apartament, pensiune, casă",
   "bc_w_appointment": "medic, clinică, dentist, tuns, programare",
   "bc_w_at": "Schimbare la {stop}. Aveți {n} min.",

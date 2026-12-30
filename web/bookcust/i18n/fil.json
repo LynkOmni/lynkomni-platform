@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Magdagdag",
   "bc_a_alone": "Kung kanselahin mo ang isang bahagi, mananatili ang iba.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Kung pigilan ng panahon, pipili ka ng bagong araw o ng pera mo.",
   "bc_v_weeks": "Ilang linggo",
   "bc_v_who": "Para kanino ito?",
+  "bc_vd_film": "Panoorin ang pelikula",
+  "bc_vd_trailer": "Panoorin ang trailer",
   "bc_w_accommodation": "apartment, paupahan, guesthouse, bahay",
   "bc_w_appointment": "doktor, klinika, dentista, gupit, appointment",
   "bc_w_at": "Lumipat sa {stop}. Mayroon kang {n} minuto.",

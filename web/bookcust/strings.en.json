@@ -1943,5 +1943,7 @@
  "bc_ph_r_copies": "It copies a brand",
  "bc_ph_r_theirs": "It is not their own photo",
  "bc_ph_r_other": "Something else",
- "bc_ph_told": "Thank you. A person at LynkOmni will look at it."
+ "bc_ph_told": "Thank you. A person at LynkOmni will look at it.",
+ "bc_vd_film": "Watch the film",
+ "bc_vd_trailer": "Watch the trailer"
 }

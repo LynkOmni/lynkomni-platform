@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Lägg till något",
   "bc_a_alone": "Om du avbokar en del finns de andra kvar.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Stoppar vädret det väljer du en ny dag eller pengarna tillbaka.",
   "bc_v_weeks": "Hur många veckor",
   "bc_v_who": "Vem är det för?",
+  "bc_vd_film": "Se filmen",
+  "bc_vd_trailer": "Se trailern",
   "bc_w_accommodation": "lägenhet, hyreslägenhet, gästhus, hus",
   "bc_w_appointment": "läkare, klinik, tandläkare, klippning, tid",
   "bc_w_at": "Byte i {stop}. Du har {n} min.",

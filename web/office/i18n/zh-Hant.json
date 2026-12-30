@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "剩餘次數",
   "bo_valid_days": "有效天數",
   "bo_valid_until": "有效期至",
+  "bo_vd": "您的影片或預告片的網址",
+  "bo_vd_bad": "這不是安全的網址。請輸入以https://開頭的網址",
   "bo_w_ask": "等待批准的出差",
   "bo_w_free": "不超過這個價格無需詢問",
   "bo_w_lost": "無法取得您的出差記錄，沒有任何變化。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Imatapas yapay",
   "bc_a_alone": "Huk rakita sayachiptiyki, hukkunaqa qhipakun.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Llimpu pacha hark’aptin, musuq p’unchawta utaq qullqiykita akllanki.",
   "bc_v_weeks": "Hayk’a semana",
   "bc_v_who": "Pipaqtaq?",
+  "bc_vd_film": "Peliculata qhaway",
+  "bc_vd_trailer": "Trailerta qhaway",
   "bc_w_accommodation": "departamento, wasi",
   "bc_w_appointment": "hampiq, hampina wasi, chukcha rutuy, cita",
   "bc_w_at": "{stop} llaqtapi tikrakuy. {n} minutoyki kan.",

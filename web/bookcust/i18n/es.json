@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Añadir algo",
   "bc_a_alone": "Si cancela una parte, las demás se quedan.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Si el tiempo lo impide, elige otro día o la devolución.",
   "bc_v_weeks": "Cuántas semanas",
   "bc_v_who": "¿Para quién es?",
+  "bc_vd_film": "Ver la película",
+  "bc_vd_trailer": "Ver el tráiler",
   "bc_w_accommodation": "apartamento, piso en alquiler, casa",
   "bc_w_appointment": "médico, clínica, dentista, peluquería, cita",
   "bc_w_at": "Cambio en {stop}. Tiene {n} min.",

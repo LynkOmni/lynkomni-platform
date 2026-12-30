@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Ajouter quelque chose",
   "bc_a_alone": "Si vous annulez une partie, les autres restent.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Si la météo l’empêche, vous choisissez un autre jour ou le remboursement.",
   "bc_v_weeks": "Nombre de semaines",
   "bc_v_who": "Pour qui est-ce ?",
+  "bc_vd_film": "Voir le film",
+  "bc_vd_trailer": "Voir la bande-annonce",
   "bc_w_accommodation": "appartement, logement, maison",
   "bc_w_appointment": "médecin, clinique, dentiste, coiffeur, rendez-vous",
   "bc_w_at": "Changement à {stop}. Vous avez {n} min.",

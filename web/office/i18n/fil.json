@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Natitirang gamit",
   "bo_valid_days": "Ilang araw valid",
   "bo_valid_until": "Valid hanggang",
+  "bo_vd": "Web address ng iyong pelikula o trailer",
+  "bo_vd_bad": "Hindi ito ligtas na web address. Mag-type ng nagsisimula sa https://",
   "bo_w_ask": "Mga biyaheng naghihintay ng pag-apruba",
   "bo_w_free": "Hanggang sa presyong ito, walang kailangang magtanong",
   "bo_w_lost": "Hindi maabot ang iyong mga biyahe. Walang nabago.",

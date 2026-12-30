@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "264b0a0da6f8f0c61832f6108c0e428eb7e38840d3e8ed5edaacc5e4270279e7",
+ "source_sha256": "96778b35e81eea84afc18aeca7811117b5511010c6c815dffc6a4bde2379b7d0",
  "texts": {
   "bc_a_add": "Engeza okuthile",
   "bc_a_alone": "Uma ukhansela ingxenye eyodwa, ezinye ziyasala.",
@@ -1466,6 +1466,8 @@
   "bc_v_weather_rule": "Uma isimo sezulu sivimba, ukhetha usuku olusha noma imali yakho.",
   "bc_v_weeks": "Amaviki amangaki",
   "bc_v_who": "Ekabani?",
+  "bc_vd_film": "Buka ifilimu",
+  "bc_vd_trailer": "Buka itreyila",
   "bc_w_accommodation": "ifulethi, indlu",
   "bc_w_appointment": "udokotela, umtholampilo, ukugunda, i-aphoyintimenti",
   "bc_w_at": "Shintsha e-{stop}. Unemizuzu engu-{n}.",

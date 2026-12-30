@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Bezoeken over",
   "bo_valid_days": "Dagen geldig",
   "bo_valid_until": "Geldig tot",
+  "bo_vd": "Webadres van uw film of trailer",
+  "bo_vd_bad": "Dit is geen veilig webadres. Typ er een die begint met https://",
   "bo_w_ask": "Reizen die op een ja wachten",
   "bo_w_free": "Tot deze prijs hoeft niemand te vragen",
   "bo_w_lost": "Uw reizen waren niet bereikbaar. Er is niets veranderd.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "ac657418aa11a9b1c171f09290a3dae0e246048d1cce48735ce98abb5695097d",
+ "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -1677,6 +1677,8 @@
   "bo_uses_left": "Kalan kullanım",
   "bo_valid_days": "Geçerli gün sayısı",
   "bo_valid_until": "Son geçerlilik",
+  "bo_vd": "Filminizin veya fragmanınızın web adresi",
+  "bo_vd_bad": "Bu güvenli bir web adresi değil. https:// ile başlayan bir adres yazın",
   "bo_w_ask": "Onay bekleyen yolculuklar",
   "bo_w_free": "Bu fiyata kadar kimsenin sorması gerekmez",
   "bo_w_lost": "Yolculuklarınıza ulaşılamadı. Hiçbir şey değişmedi.",
