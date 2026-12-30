@@ -17,7 +17,7 @@ const kalEsc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&l
 export const calMonths = (locale: string): string[] => { const own = CAL_NAMES[kalBase(locale)]; return own ? [...own[0]] : Array.from({ length: 12 }, (_, m) => kalIntl(locale, { month: "long" }).format(kalAt(`2027-${kal2(m + 1)}-03`))); };
 const kalWeek = (locale: string, short: boolean): string[] => {
   const say = (weekday: "short" | "long" | "narrow"): string[] => Array.from({ length: 7 }, (_, d) => kalIntl(locale, { weekday }).format(kalAt(`2027-01-${kal2(4 + d)}`))), l = say(short ? "short" : "long");
-  return short && l.some((d) => [...d.replace(/\p{M}/gu, "")].length > 4 || /\p{Mc}/u.test(d) && d.length > 4) ? say("narrow") : l;      // where even the short names are long, the letters calendars there use
+  return short && l.some((d) => [...d.replace(/\p{Mark}/gu, "")].length > 4 || /\p{Spacing_Mark}/u.test(d) && d.length > 4) ? say("narrow") : l;      // where even the short names are long, the letters calendars there use
 };
 export const calDays = (locale: string, short = false): string[] => { const own = CAL_NAMES[kalBase(locale)]; return own ? [...own[short ? 2 : 1]] : kalWeek(locale, short); };
 /** A day in words, for people who listen: Sunday, 31 January 2027. */
