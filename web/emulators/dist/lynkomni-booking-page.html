@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-knpqy2jqHoODmGnns7/28f085BwbDMKoXbVHL25Zjl4=' 'sha256-R3a5e1/+s+6rA1yURKvAAHPaCqB/XyfoAhkBmmcCWUU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-knpqy2jqHoODmGnns7/28f085BwbDMKoXbVHL25Zjl4=' 'sha256-iZ19LMGEGAMe5YPQHkFiJrTbQ4OIz+UFEhdbD4Legds='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -21386,7 +21386,7 @@ function fmEdge(z) {
 function fmGroups(at, px = 38, wide = []) {
     const out = [], done = new Set();
     at.forEach((p, i) => { if (!p || done.has(i))
-        return; const g = at.flatMap((q, j) => (j >= i && q && !done.has(j) && (Math.hypot(q.x - p.x, q.y - p.y) < px || (Math.abs(q.y - p.y) < 40 && Math.abs(q.x - p.x) < ((wide[i] ?? 0) + (wide[j] ?? 0)) / 2)) ? [j] : [])); for (const j of g)
+        return; const g = at.flatMap((q, j) => (j >= i && q && !done.has(j) && (Math.hypot(q.x - p.x, q.y - p.y) < px || (Math.abs(q.y - p.y) < 48 && Math.abs(q.x - p.x) < ((wide[i] ?? 0) + (wide[j] ?? 0)) / 2 + 4)) ? [j] : [])); for (const j of g)
         done.add(j); out.push(g); });
     return out;
 }

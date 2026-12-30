@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7v5vsukeF5280yOVh4gYH/0cfXKvdfmcKXV/+xzbr88='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7qSrxQykyzrsz0AsqAlaC5syrxxpQC53uZHB6/fs2B0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Dispatch Desk on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet a dispatcher uses with LynkMotion: every job on one board, who could take it and why the others cannot, offers, reasons, clashes and a route as an estimate.">
@@ -16426,7 +16426,7 @@ function fmEdge(z) {
 function fmGroups(at, px = 38, wide = []) {
     const out = [], done = new Set();
     at.forEach((p, i) => { if (!p || done.has(i))
-        return; const g = at.flatMap((q, j) => (j >= i && q && !done.has(j) && (Math.hypot(q.x - p.x, q.y - p.y) < px || (Math.abs(q.y - p.y) < 40 && Math.abs(q.x - p.x) < ((wide[i] ?? 0) + (wide[j] ?? 0)) / 2)) ? [j] : [])); for (const j of g)
+        return; const g = at.flatMap((q, j) => (j >= i && q && !done.has(j) && (Math.hypot(q.x - p.x, q.y - p.y) < px || (Math.abs(q.y - p.y) < 48 && Math.abs(q.x - p.x) < ((wide[i] ?? 0) + (wide[j] ?? 0)) / 2 + 4)) ? [j] : [])); for (const j of g)
         done.add(j); out.push(g); });
     return out;
 }
