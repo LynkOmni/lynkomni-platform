@@ -70,9 +70,9 @@ export function orbitPanelHtml(h: ObHost, o: { try?: string } = {}): string {
 
 /** Moves whatever orbit is on the page. Call wire(root) after every draw; planets go on from where they were. */
 export class OrbitMotion {
-  private at = new Map<string, number>(); private grown = new Map<string, number>(); private run = 0; private lit = 0; private last = 0; private root: ParentNode | null = null;
+  private at = new Map<string, number>(); private grown = new Map<string, number>(); /** Placed just before the page is painted: measuring in the middle of a draw made every press wait for a second layout. */ private soon = 0; private run = 0; private lit = 0; private last = 0; private root: ParentNode | null = null;
   constructor(private still: () => boolean) { if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => this.kick()); }
-  wire(root: ParentNode): void { this.root = root; this.place(0); this.kick(); if (!this.lit) this.light(); }
+  wire(root: ParentNode): void { this.root = root; this.soon ||= requestAnimationFrame(() => { this.soon = 0; this.place(0, undefined, true); setTimeout(() => this.place(0)); }); this.kick(); if (!this.lit) this.light(); }
   /** The quiet ring of light: when the page opens, after a change, and then at most once in two minutes, never while somebody types. */
   light(): void { this.lit = Date.now(); if (this.calm()) return; for (const e of this.shown()) { const l = e.querySelector<HTMLElement>(".ob-light"); if (l) { l.classList.remove("go"); void l.offsetWidth; l.classList.add("go"); } } }
   private calm(): boolean { return this.still() || matchMedia("(prefers-reduced-motion: reduce)").matches; }
@@ -83,9 +83,11 @@ export class OrbitMotion {
   private kick(): void { if (this.run || document.hidden || this.calm()) return; this.last = 0; const step = (now: number): void => { this.run = 0; if (document.hidden || this.calm()) return; const e = this.shown(); if (now - this.last >= 30) { this.place(this.last ? Math.min(100, now - this.last) / 1000 : 0, e); this.last = now; }
       const busy = document.activeElement?.matches("input,textarea,[contenteditable]") ?? false; if (Date.now() - this.lit > OB_LIGHT_MS && !busy) this.light();
       if (e.length) this.run = requestAnimationFrame(step); else setTimeout(() => this.kick(), 600); }; this.run = requestAnimationFrame(step); }
-  private place(dt: number, only?: HTMLElement[]): void {
+  private sizes = new Map<string, [number, number]>();
+  /** known: use the size this orbit had before; it is measured again right after the page is painted, when measuring costs nothing. */
+  private place(dt: number, only?: HTMLElement[], known = false): void {
     for (const e of only ?? [...(this.root?.querySelectorAll<HTMLElement>("[data-ob]") ?? [])]) {
-      const W = e.clientWidth, H = e.clientHeight, big = e.dataset.ob === "large"; if (!W) continue;
+      const kind = e.dataset.ob ?? "", had = this.sizes.get(kind); if (known && !had) continue; const [W, H] = known ? had! : [e.clientWidth, e.clientHeight], big = kind === "large"; if (!W) continue; this.sizes.set(kind, [W, H]);
       const all = [...e.querySelectorAll<HTMLElement>("[data-obp]")], n = all.length, slim = W < 560, rx = big ? Math.min(W / 2 - 46, 310) : W * .46, high = (k: number): number => (big ? (slim ? H * .37 : Math.min(rx * OB_ORBITS[k % 3]![1], H * .33)) : W * .2);
       e.querySelectorAll<HTMLElement>(".ob-path").forEach((x, k) => { x.style.width = `${(2 * rx * OB_ORBITS[k % 3]![0]).toFixed(0)}px`; x.style.height = `${(2 * high(k)).toFixed(0)}px`; });   // the drawn path is the one the planets follow
       for (const x of all) {
