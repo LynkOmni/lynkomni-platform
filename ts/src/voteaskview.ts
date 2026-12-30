@@ -16,12 +16,13 @@ import type { VgAsk, VgElection, VgSetup } from "./voteorg.js";
 type VaT = (k: string, v?: Record<string, string | number>) => string;
 export interface VaLook { t: VaT; e: (s: unknown) => string; int: (n: number) => string; btn: (a: string, w: string, cls?: string, name?: string) => string; acts: (...x: string[]) => string; part: (title: string, body: string, rule?: string) => string; icon: (id: string) => string }
 interface VaPaper { name: string; file: string }
-interface VaName { name: string; about: string; video: string; photo: string; paper: VaPaper | null }
-interface VaRow { title: string; method: string; majority: string; seats: string; least: string; most: string; blank: boolean; note: string; words: string; order: string; photo: string; papers: VaPaper[]; names: VaName[]; open: boolean }
-const VA_YESNO = ["yes", "no", "abstain"] as const, VA_SEATS = ["plurality", "approval", "stv", "dhondt"] as const, VA_EG = ["Ama K.", "Bola O.", "Chidi N."];
-const vaName = (name = "", x: VbName = {}): VaName => ({ name, about: x.about ?? "", video: x.video ?? "", photo: x.photo ?? "", paper: x.paper ?? null });
-const vaRow = (x: Partial<VaRow> = {}): VaRow => ({ title: "", method: "plurality", majority: "simple", seats: "1", least: "", most: "", blank: true, note: "", words: "", order: "each", photo: "", papers: [], names: [vaName(), vaName(), vaName()], open: false, ...x });
+interface VaName { name: string; cost: string; about: string; video: string; photo: string; paper: VaPaper | null }
+interface VaRow { title: string; method: string; majority: string; seats: string; points: string; top: string; money: string; least: string; most: string; blank: boolean; note: string; words: string; order: string; photo: string; papers: VaPaper[]; names: VaName[]; open: boolean }
+const VA_YESNO = ["yes", "no", "abstain"] as const, /** the ways that can fill more than one seat, and the ones where people give numbers up to a highest */ VA_SEATS = ["plurality", "approval", "stv", "cumulative", "score", "dhondt", "sainte_lague", "modified_sainte_lague", "largest_remainder_hare", "largest_remainder_droop", "largest_remainder_imperiali"], VA_TOP = ["score", "star", "majority_judgment"], VA_POINTS = ["cumulative", "budget"], VA_EG = ["Ama K.", "Bola O.", "Chidi N."];
+const vaName = (name = "", x: VbName = {}): VaName => ({ name, cost: "", about: x.about ?? "", video: x.video ?? "", photo: x.photo ?? "", paper: x.paper ?? null });
+const vaRow = (x: Partial<VaRow> = {}): VaRow => ({ title: "", method: "plurality", majority: "simple", seats: "1", points: "", top: "", money: "", least: "", most: "", blank: true, note: "", words: "", order: "each", photo: "", papers: [], names: [vaName(), vaName(), vaName()], open: false, ...x });
 const vaWhole = (s: string): number | null => (/^\d{1,3}$/.test(s.trim()) ? Number(s) : s.trim() ? NaN : null);
+const vaMoney = (s: string): number => { const x = s.trim(); return /^(\d{1,12}|\d{1,3}([\s\u00a0,.'’]\d{3}){1,3})$/.test(x) ? Number(x.replace(/\D/g, "")) : 0; };   // whole amounts only, never a guess about a part of one
 /** A paper is a PDF by its first bytes, never by its name. */
 export const vaIsPdf = (b: Uint8Array): boolean => b.length > 8 && String.fromCharCode(...b.slice(0, 5)) === "%PDF-";
 
@@ -29,10 +30,10 @@ export class VoteAsks {
   rows: VaRow[] = [vaRow()]; private from: string | null = null; /** what was wrong with a chosen file, by its place */ private why = new Map<string, PfRead | null>(); /** pictures a person at LynkOmni looks at first: hidden until then */ private asked = new Set<string>();
   constructor(private readonly L: VaLook) {}
   /** The questions of a vote that is being changed, or one empty question for a new vote. */
-  load(v: VgElection | null, again = false): void {
-    if (!again && this.from === (v?.id ?? "")) return; this.from = v?.id ?? ""; this.why.clear(); this.asked.clear(); const yes = (m: string): boolean => m === "yes_no";
-    const make = (q: { method: string; choices: readonly string[]; seats?: number; least?: number | null; most?: number | null; blank?: boolean; majority?: string }, s: VbShow = {}): VaRow => { const r = vaRow({ title: s.title ?? "", method: q.method, majority: q.majority ?? "simple", seats: String(q.seats ?? 1), least: q.least ? String(q.least) : "", most: q.most ? String(q.most) : "", blank: q.blank ?? false, note: s.note ?? "", words: s.words ?? "", order: s.order ?? "each", photo: s.photo ?? "", papers: [...(s.papers ?? [])], open: !!(s.words || s.note || s.photo || s.papers?.length || s.names?.length) }); const l = q.choices.map((c, i) => vaName(c, s.names?.[i])); while (!yes(q.method) && l.length < 3) l.push(vaName()); r.names = l; return r; };
-    this.rows = !v ? [vaRow()] : [make(v, v.show?.[0]), ...(v.more ?? []).map((q, i) => make({ ...q, choices: q.candidates }, v.show?.[i + 1]))];
+  load(v: VgElection | null, from: Omit<VgSetup, "opens" | "closes"> | null = null): void {
+    if (!from && this.from === (v?.id ?? "")) return; this.from = v?.id ?? ""; this.why.clear(); this.asked.clear(); const yes = (m: string): boolean => m === "yes_no";
+    const make = (q: { method: string; choices: readonly string[]; seats?: number; least?: number | null; most?: number | null; blank?: boolean; majority?: string; points?: number | null; top?: number | null; costs?: Record<string, number> | null; budget_total?: number | null }, s: VbShow = {}): VaRow => { const r = vaRow({ title: s.title ?? "", method: q.method, majority: q.majority ?? "simple", seats: String(q.seats ?? 1), points: q.points ? String(q.points) : "", top: q.top ? String(q.top) : "", money: q.budget_total ? String(q.budget_total) : "", least: q.least ? String(q.least) : "", most: q.most ? String(q.most) : "", blank: q.blank ?? false, note: s.note ?? "", words: s.words ?? "", order: s.order ?? "each", photo: s.photo ?? "", papers: [...(s.papers ?? [])], open: !!(s.words || s.note || s.photo || s.papers?.length || s.names?.length) }); const l = q.choices.map((c, i) => ({ ...vaName(c, s.names?.[i]), cost: q.costs?.[c] ? String(q.costs[c]) : "" })); while (!yes(q.method) && l.length < 3) l.push(vaName()); r.names = l; return r; };
+    const s = from ?? v; this.rows = !s ? [vaRow()] : [make(s, s.show?.[0]), ...(s.more ?? []).map((q, i) => make({ ...q, choices: q.candidates }, s.show?.[i + 1]))];
   }
   forget(): void { this.from = null; }
   private yes(r: VaRow): boolean { return r.method === "yes_no"; }
@@ -64,8 +65,8 @@ export class VoteAsks {
     const one = (r: VaRow, k: number): string => {
       const yes = this.yes(r), own = this.own(r), tick = (a: string, w: string, on: boolean): string => `<button type="button" class="secondary vg-tick${on ? " on" : ""}" aria-pressed="${on}" data-act="of:vg:${a}:${k}">${on ? this.L.icon("ui-check") : ""}<span>${e(t(w))}</span></button>`;
       const head = `<div class="acl-form">${many ? this.box(k, "title", t("vg_q_ask"), r.title, t("vg_h_ask")) : ""}${this.sel(k, "method", t("vg_method"), r.method, VO_METHODS.map((m) => [m, `vg_m_${m}`] as const))}${yes ? this.sel(k, "majority", t("vg_majority"), r.majority, DESK.majority_order.map((m) => [m, `vg_mj_${m}`] as const)) : ""}</div>`;
-      const names = yes ? "" : `<div class="acl-form">${r.names.map((x, i) => this.box(k, `name:${i}`, t("vg_choice_n", { n: int(i + 1) }), x.name, VA_EG[i % 3]!)).join("")}</div><div class="acl-form">${(VA_SEATS as readonly string[]).includes(r.method) ? this.box(k, "seats", t("vg_seats"), r.seats, "1", ' inputmode="numeric"') : ""}${own ? this.box(k, "least", t("vg_least_n"), r.least, "1", ' inputmode="numeric"') + this.box(k, "most", t("vg_most_n"), r.most, "2", ' inputmode="numeric"') : ""}</div>`;
-      return part(many ? t("vg_q_n", { n: int(k + 1) }) : t("vg_what"), `${head}${names}<div class="kd-pick" role="group" aria-label="${e(t("vg_how"))}" data-order="fixed" data-why="steps">${yes || vbKind(r.method) === "choose" || own ? tick("qblank", "vg_o_blank", r.blank) : ""}${tick("qopen", "vg_beside", r.open)}</div>${r.open ? this.beside(r, k) : ""}${acts(yes ? "" : btn(`qmore:${k}`, "vg_more_choices"), many ? btn(`qgone:${k}`, "vg_q_drop", "secondary", t("vg_q_n", { n: int(k + 1) })) : "")}`);
+      const how = `<p class="note">${e(t(`vg_e_${r.method}`))}</p>`, names = yes ? "" : `<div class="acl-form">${r.names.map((x, i) => this.box(k, `name:${i}`, t("vg_choice_n", { n: int(i + 1) }), x.name, VA_EG[i % 3]!)).join("")}</div><div class="acl-form">${VA_SEATS.includes(r.method) ? this.box(k, "seats", t("vg_seats"), r.seats, "1", ' inputmode="numeric"') : ""}${VA_POINTS.includes(r.method) ? this.box(k, "points", t("vg_points_each"), r.points, "10", ' inputmode="numeric"') : ""}${VA_TOP.includes(r.method) ? this.box(k, "top", t("vg_top_n"), r.top, "5", ' inputmode="numeric"') : ""}${r.method === "budget" ? this.box(k, "money", t("vg_money"), r.money, "5000", ' inputmode="numeric"') + r.names.map((x, i) => ({ x, i })).filter(({ x }) => x.name.trim()).map(({ x, i }) => this.box(k, `cost:${i}`, t("vg_cost", { name: x.name.trim() }), x.cost, "1200", ' inputmode="numeric"')).join("") : ""}${own ? this.box(k, "least", t("vg_least_n"), r.least, "1", ' inputmode="numeric"') + this.box(k, "most", t("vg_most_n"), r.most, "2", ' inputmode="numeric"') : ""}</div>`;
+      return part(many ? t("vg_q_n", { n: int(k + 1) }) : t("vg_what"), `${head}${how}${names}<div class="kd-pick" role="group" aria-label="${e(t("vg_how"))}" data-order="fixed" data-why="steps">${yes || vbKind(r.method) === "choose" || own ? tick("qblank", "vg_o_blank", r.blank) : ""}${tick("qopen", "vg_beside", r.open)}</div>${r.open ? this.beside(r, k) : ""}${acts(yes ? "" : btn(`qmore:${k}`, "vg_more_choices"), many ? btn(`qgone:${k}`, "vg_q_drop", "secondary", t("vg_q_n", { n: int(k + 1) })) : "")}`);
     };
     return `${this.rows.map(one).join("")}${this.rows.length < VBALLOT.most_questions ? acts(btn("qadd", "vg_q_add")) : ""}`;
   }
@@ -78,8 +79,8 @@ export class VoteAsks {
   // ---- typing, pressing, files
   input(rest: string, value: string): void {
     const [a = "", f = "", b = ""] = rest.split(":"), r = this.rows[Number(a)], n = r?.names[Number(b)]; if (!r) return;
-    if (f === "title" || f === "method" || f === "majority" || f === "seats" || f === "least" || f === "most" || f === "note" || f === "words" || f === "order") { r[f] = value; if (f === "method") { while (r.names.length < 3) r.names.push(vaName()); if (!this.own(r)) r.least = r.most = ""; } }
-    else if (f === "name" && n) n.name = value; else if ((f === "about" || f === "video")) { while (r.names.length <= Number(b)) r.names.push(vaName()); r.names[Number(b)]![f] = value; }
+    if (f === "title" || f === "method" || f === "majority" || f === "seats" || f === "points" || f === "top" || f === "money" || f === "least" || f === "most" || f === "note" || f === "words" || f === "order") { r[f] = value; if (f === "method") { while (r.names.length < 3) r.names.push(vaName()); if (!this.own(r)) r.least = r.most = ""; } }
+    else if ((f === "name" || f === "cost") && n) n[f] = value; else if ((f === "about" || f === "video")) { while (r.names.length <= Number(b)) r.names.push(vaName()); r.names[Number(b)]![f] = value; }
   }
   /** True when the press was this form's. */
   act(k: string, x: string, y: string, z: string): boolean {
@@ -102,14 +103,14 @@ export class VoteAsks {
     });
   }
   /** The questions for the engine, or the word of what is wrong. Names left empty go, with everything beside them. */
-  read(): Pick<VgSetup, "method" | "choices" | "seats" | "blank" | "majority" | "least" | "most" | "more" | "show"> | string {
+  read(): Pick<VgSetup, "method" | "choices" | "seats" | "blank" | "majority" | "least" | "most" | "points" | "top" | "costs" | "budget_total" | "more" | "show"> | string {
     const asks: (VgAsk & { method: string })[] = [], show: VbShow[] = [], many = this.rows.length > 1;
     for (const r of this.rows) {
-      const kept = this.names(r).filter((x) => x.name.trim()), seats = vaWhole(r.seats) ?? 1, own = this.own(r), least = own ? vaWhole(r.least) : null, most = own ? vaWhole(r.most) : null; if (!(seats >= 1) || Number.isNaN(least) || Number.isNaN(most) || least === 0 || most === 0) return "seats";
-      asks.push({ method: r.method, candidates: kept.map((x) => x.name.trim()), seats: this.yes(r) ? 1 : seats, blank: (vbKind(r.method) === "choose" || own) && r.blank, majority: r.majority, least, most });
+      const kept = this.names(r).filter((x) => x.name.trim()), seats = vaWhole(r.seats) ?? 1, own = this.own(r), least = own ? vaWhole(r.least) : null, most = own ? vaWhole(r.most) : null; if (!(seats >= 1) || Number.isNaN(least) || Number.isNaN(most) || least === 0 || most === 0) return "seats"; const pts = VA_POINTS.includes(r.method) ? vaWhole(r.points) : null, top = VA_TOP.includes(r.method) ? vaWhole(r.top) : null, budget = r.method === "budget", money = budget ? vaMoney(r.money) : null, costs = budget ? Object.fromEntries(kept.map((x) => [x.name.trim(), vaMoney(x.cost)])) : null; if (Number.isNaN(pts) || pts === 0 || Number.isNaN(top) || top === 0 || (top ?? 1) > 100) return "seats"; if (budget && (!money || Object.values(costs!).some((x) => !x))) return "costs";
+      asks.push({ method: r.method, candidates: kept.map((x) => x.name.trim()), seats: this.yes(r) ? 1 : seats, blank: (vbKind(r.method) === "choose" || own) && r.blank, majority: r.majority, least, most, points: pts ?? (VA_POINTS.includes(r.method) ? 10 : null), top, costs, budget_total: money });
       const names = kept.map((x): VbName => ({ ...(x.about.trim() ? { about: x.about.trim() } : {}), ...(x.photo ? { photo: x.photo } : {}), ...(x.video.trim() ? { video: x.video.trim() } : {}), ...(x.paper ? { paper: x.paper } : {}) }));
       show.push({ ...(many && r.title.trim() ? { title: r.title.trim() } : {}), ...(r.words.trim() ? { words: r.words.trim() } : {}), ...(r.note.trim() ? { note: r.note.trim() } : {}), ...(r.photo ? { photo: r.photo } : {}), ...(r.papers.length ? { papers: r.papers } : {}), ...(r.order !== "each" ? { order: r.order } : {}), ...(names.some((x) => Object.keys(x).length) ? { names } : {}) });
     }
-    const a = asks[0]!; return { method: a.method, choices: a.candidates, seats: a.seats ?? 1, blank: !!a.blank, majority: a.majority ?? "simple", least: a.least ?? null, most: a.most ?? null, more: asks.slice(1), show: many || show.some((x) => Object.keys(x).length) ? show : [] };
+    const a = asks[0]!; return { method: a.method, choices: a.candidates, seats: a.seats ?? 1, blank: !!a.blank, majority: a.majority ?? "simple", least: a.least ?? null, most: a.most ?? null, points: a.points ?? null, top: a.top ?? null, costs: a.costs ?? null, budget_total: a.budget_total ?? null, more: asks.slice(1), show: many || show.some((x) => Object.keys(x).length) ? show : [] };
   }
 }

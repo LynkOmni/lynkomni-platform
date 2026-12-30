@@ -8,7 +8,7 @@ import { sha256 } from "./sha256.js";
 
 export type VoteStep = { step: string; ok: boolean | null; say: string };
 export type VoteReport = { vote: string; ok: boolean; ballots: number; counted: number; results: unknown; steps: VoteStep[] };
-type Rules = { method: string; candidates: string[]; seats: number; seed: string; threshold: number; trustees: number; contests: Contest[]; majority: string; quorum: number | null; top: number | null; costs: Record<string, number> | null; budget_total: number | null; members?: number; blank?: boolean; more?: Asked[] };
+type Rules = { method: string; candidates: string[]; seats: number; seed: string; threshold: number; trustees: number; contests: Contest[]; majority: string; quorum: number | null; top: number | null; costs: Record<string, number> | null; budget_total: number | null; members?: number; blank?: boolean; weights?: boolean; more?: Asked[] };
 type Asked = { [K in Exclude<keyof Rules, "more" | "method" | "candidates">]?: Rules[K] } & { id: string; method: string; candidates: string[] };
 type Line = Record<string, unknown> & { line?: string };
 const METHODS = VOTE.methods as unknown as Record<string, { ballot: string; secret_count: string }>;
@@ -59,7 +59,7 @@ export const vkQuestions = (r: Rules): (Rules & { id: string })[] => [{ ...r, id
 type Asking = { q: Rules & { id: string }; sum: boolean; totals: Ct[]; kept: Ct[][]; rows: Ct[][] | null; rounds: ShuffleProofRound[] };
 
 export class VoteChecker {
-  private head: { id: string; public_id: string; rules: Rules; rules_sha256: string; voters: number; pubs: PublicPart[]; h: bigint } | null = null;
+  private head: { id: string; public_id: string; rules: Rules; rules_sha256: string; voters: number; held: number; pubs: PublicPart[]; h: bigint } | null = null;
   private last = "start"; private n = 0; private counted = 0; private odd = 0; private chain = true; private skipped = 0; private codes = new Set<string>(); private asked: Asking[] = [];
   private openings = new Map<number, Partial[]>(); private end: { opened: number[]; results: unknown; certificate_sha256: string } | null = null; private first: string[] = [];
   /** sample: check the proofs of only these ballots (by their place, from 0), for a very large vote; the chain and the totals always cover every ballot. */
@@ -72,13 +72,13 @@ export class VoteChecker {
       if (this.head || l["format"] !== 1) throw new Error("the record has two starts, or a format this tool does not know");
       const rules = l["rules"] as Rules; const qs = vkQuestions(rules); if (qs.some((q) => !Object.hasOwn(METHODS, q.method))) throw new Error("the counting method is not known");
       const pubs = (l["trustees"] as Line[]).map((t) => ({ index: t["index"] as number, commits: vkBig(t["commits"]) as bigint[], proof: vkBig(t["proof"]) as PublicPart["proof"] }));
-      this.head = { id: l["id"] as string, public_id: l["public_id"] as string, rules, rules_sha256: l["rules_sha256"] as string, voters: l["voters"] as number, pubs, h: jointKey(pubs) }; this.asked = qs.map((q) => ({ q, sum: METHODS[q.method]!.secret_count === "homomorphic", totals: q.candidates.map((): Ct => [1n, 1n]), kept: [], rows: null, rounds: [] })); return;
+      this.head = { id: l["id"] as string, public_id: l["public_id"] as string, rules, rules_sha256: l["rules_sha256"] as string, voters: l["voters"] as number, held: (l["held"] ?? l["voters"]) as number, pubs, h: jointKey(pubs) }; this.asked = qs.map((q) => ({ q, sum: METHODS[q.method]!.secret_count === "homomorphic", totals: q.candidates.map((): Ct => [1n, 1n]), kept: [], rows: null, rounds: [] })); return;
     }
     const v = this.head; if (!v) throw new Error("the record does not start with the vote");
     if (l.line === "ballot") {
       const ballot = (l["ballot"] as Line[]).map((c) => ({ contest: c["contest"], cts: vkBig(c["cts"]), proofs: vkBig(c["proofs"]), total_proof: vkBig(c["total_proof"]) })) as unknown as LockedContest[];
       const code = trackingCode(this.last, v.id, ballot); if (code !== l["code"] || this.codes.has(code)) this.chain = false; this.last = String(l["code"]); this.codes.add(this.last);
-      if (v.rules.method === "weighted" || (this.sample && !this.sample(this.n))) { this.skipped++; if (ballot.length !== this.asked.length || ballot.some((c, i) => c.cts.length !== this.asked[i]!.q.candidates.length)) this.odd++; }
+      if (v.rules.method === "weighted" || v.rules.weights || (this.sample && !this.sample(this.n))) { this.skipped++; if (ballot.length !== this.asked.length || ballot.some((c, i) => c.cts.length !== this.asked[i]!.q.candidates.length)) this.odd++; }
       else if (!checkBallot(v.h, v.id, v.rules.contests, ballot)) { this.odd++; if (this.first.length < 5) this.first.push(this.last); }
       this.n++; if (l["counts"] !== true) return;
       this.counted++; this.asked.forEach((a, k) => { const cts = ballot[k]!.cts; if (a.sum) a.totals = a.totals.map((t, i) => multiply([t, cts[i]!])); else a.kept.push(cts); });
@@ -99,7 +99,7 @@ export class VoteChecker {
     say("trustees", v.pubs.length === r.trustees && new Set(idx).size === idx.length && r.threshold > r.trustees / 2 && v.pubs.every((p) => p.index >= 1 && p.commits.length === r.threshold && checkPart(p, v.id)), `All ${r.trustees} trustees proved their part of the key, and ${r.threshold} are needed to open anything.`, "A trustee's part of the key does not check.");
     say("chain", this.chain, `Every one of the ${this.n} ballots on the list is linked to the one before it: none was added, dropped or changed.`, "The list of ballots is broken: a ballot was added, dropped or changed.");
     if (this.skipped < this.n || this.odd) say("ballots", this.odd === 0, this.skipped ? `${this.n - this.skipped} ballots chosen by chance were checked and each holds only a choice the rules allow.` : `Every ballot was checked and holds only a choice the rules allow.`, `${this.odd} ballots do not hold a choice the rules allow${this.first.length ? `: ${this.first.join(", ")}` : ""}.`);
-    if (this.skipped) say("ballots_left", null, r.method === "weighted" ? "This vote is weighted. The weight of each ballot is not published, because it could tell who voted, so the size of a ballot cannot be checked here." : `${this.skipped} ballots were not checked one by one. Run the tool without --sample to check them all.`);
+    if (this.skipped) say("ballots_left", null, r.method === "weighted" || r.weights ? "This vote is weighted. The weight of each ballot is not published, because it could tell who voted, so the size of a ballot cannot be checked here." : `${this.skipped} ballots were not checked one by one. Run the tool without --sample to check them all.`);
     say("voters", this.counted <= v.voters, `${this.counted} ballots count, from ${v.voters} people on the roll.`, `${this.counted} ballots count, but only ${v.voters} people are on the roll.`);
     const values = this.asked.map((a) => (a.sum ? a.totals : (a.rows ?? []).flat())), cts = values.flat();
     if (mixed.length) {
@@ -110,7 +110,7 @@ export class VoteChecker {
     say("opening", opened, `${who.length} trustees opened the count together, each with a proof.`, "An opening by a trustee does not check, or too few trustees took part.");
     const right = opened && e.opened.length === cts.length && e.opened.every((x, i) => Number.isSafeInteger(x) && x >= 0 && modPow(VC_G, BigInt(x), VC_P) === combineValue(cts[i]!, who.map((j) => this.openings.get(j)![i]!)));
     say("values", right, "The published figures are exactly what was locked in the ballots.", "The published figures are not what was locked in the ballots.");
-    let at = 0; const got = right ? this.asked.map((a, k) => { const mine = e.opened.slice(at, at + values[k]!.length); at += mine.length; const one = countOpened({ ...a.q, members: v.voters }, a.sum ? "totals" : "rows", mine) as Record<string, unknown>; return a.q.blank && a.sum && (a.q.method === "plurality" || a.q.method === "yes_no") ? { ...one, blank: this.counted - mine.reduce((x, y) => x + y, 0) } : one; }) : [], again = !right ? null : got.length === 1 ? got[0] : { questions: got, official: true };
+    let at = 0; const got = right ? this.asked.map((a, k) => { const mine = e.opened.slice(at, at + values[k]!.length); at += mine.length; const one = countOpened({ ...a.q, members: v.held }, a.sum ? "totals" : "rows", mine) as Record<string, unknown>; return a.q.blank && !r.weights && a.sum && (a.q.method === "plurality" || a.q.method === "yes_no") ? { ...one, blank: this.counted - mine.reduce((x, y) => x + y, 0) } : one; }) : [], again = !right ? null : got.length === 1 ? got[0] : { questions: got, official: true };
     say("result", again !== null && voteText(again) === voteText(e.results), "Counting again by the vote's own rules gives the published result.", "Counting again does not give the published result.");
     say("certificate", vkSha({ vote: v.public_id, results: e.results, rules: vkSha(r) }) === e.certificate_sha256, "The certificate belongs to this vote and this result.", "The certificate does not belong to this result.");
     return { vote: v.public_id, ok: steps.every((x) => x.ok !== false), ballots: this.n, counted: this.counted, results: e.results, steps };

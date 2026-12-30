@@ -132,7 +132,7 @@ class VoterSide:
     def load_sheets(s, m, vid, rows_by_ref):
         """The organiser's offline printer sends only locked ballots under fingerprints. Every one is checked; none can be told apart."""
         v = s.v._vote(m, vid); s.v._need(v, "roll_ready", "open")
-        if v["rules"]["assurance"] not in RULES["sheet"]["assurance"] or REG["methods"][v["rules"]["method"]]["ballot"] not in RULES["sheet"]["methods"] or v["rules"].get("more"): raise PermissionError("code sheets are for high-assurance votes with one choice")
+        if v["rules"]["assurance"] not in RULES["sheet"]["assurance"] or REG["methods"][v["rules"]["method"]]["ballot"] not in RULES["sheet"]["methods"] or v["rules"].get("more") or v["rules"].get("weights"): raise PermissionError("code sheets are for high-assurance votes with one choice")
         keys = {x["ref"]: k for k, x in s.v.voters.items() if k.startswith(vid + "|") and not x.get("pressure")}
         for ref, made in rows_by_ref.items():
             if ref not in keys or not all(s.v_check(v, ref, r["ballot"]) for r in made["rows"] + made["spare"]) or [r["print"] for r in made["rows"]] != [r["print"] for r in made["spare"]]: raise ValueError("a sheet that does not check")
@@ -161,7 +161,7 @@ class VoterSide:
         """What the maker's own device sends: each sheet's number, its PINs under a slow hash and locked ballots under fingerprints. No
         voter, no code and no choice. Every ballot is checked before any sheet is kept."""
         v = s.v._vote(m, vid); s.v._need(v, "roll_ready", "open"); P, con = RULES["phone"], v["rules"]["contests"]
-        if not set(P["ways"]) & set(v["rules"]["ways"]) or REG["methods"][v["rules"]["method"]]["ballot"] not in P["methods"] or v["rules"].get("more"): raise PermissionError("voting sheets are for votes with one choice that are open to phones")
+        if not set(P["ways"]) & set(v["rules"]["ways"]) or REG["methods"][v["rules"]["method"]]["ballot"] not in P["methods"] or v["rules"].get("more") or v["rules"].get("weights"): raise PermissionError("voting sheets are for votes with one choice that are open to phones")
         many, second, seen = con[0]["options"] + (0 in con[0]["totals"]), 2 if v["rules"].get("pressure") else 1, set()
         for x in sheets:
             if len(x["number"]) != P["number_digits"] or not (x["number"].isascii() and x["number"].isdigit()) or x["number"] in s.phone or x["number"] in seen: raise ValueError("a sheet number is taken or not whole")

@@ -33,6 +33,8 @@ def look(vote, roll, bylaws, now, plan_most=None):
         if len(mine) < 2: say("few_choices", len(mine))
         if _same(mine): say("same_choice", out.get("same_choice", 0) + _same(mine))
     if vote.get("numbers_wrong"): say("number_wrong", vote["numbers_wrong"])
+    held = sum(1 for x in roll if (x.get("weight") or 1) > 1)
+    if held and vote.get("not_choose"): say("weight_choose", held)            # people with several votes mark one choice
     if vote.get("unequal"): say("unequal_words", vote["unequal"])
     if vote["closes"] <= vote["opens"]: say("closes_first")
     elif vote["closes"] - vote["opens"] < DESK["short_window_hours"] * 3600: say("short_window", (vote["closes"] - vote["opens"]) // 3600)

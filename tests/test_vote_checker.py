@@ -62,6 +62,15 @@ class Checker(Base):
         x = copy.deepcopy(rec); x[-1]["results"]["questions"][3]["winners"] = ["Road"]; self.assertEqual([k for k in self.failed(x) if k != "certificate"], ["result"], "another winner of the last question")
         self.assertIn("shuffle", self.failed([l for l in rec if l["line"] != "round"]))
 
+    def test_shares_on_a_motion_count_what_each_person_holds(self):
+        from tests.test_vote_service import HEADER
+        # 60 + 25 of 100 for: above two thirds, though only two of three people said yes
+        self.assertRaises(ValueError, self.v.create, "m1", "owner", "election_one_seat", "approval", CH, weights=True); more = [{"method": "plurality", "candidates": ["Rita", "Sam"]}]
+        vid = self.v.create("m1", "owner", "election_one_seat", "yes_no", ["yes", "no", "abstain"], majority="two_thirds", weights=True, more=more); keys = self.v.key_ceremony("m1", vid, self.rng); rep = self.v.import_roll("m1", vid, "lynkcrm", HEADER, [["M1", "a", "a@example.org", "g", "60"], ["M2", "b", "b@example.org", "g", "25"], ["M3", "c", "c@example.org", "g", "15"]], "c1"); self.v.lock_roll("m1", vid); self.v.open("m1", vid); v = self.v.votes.get(vid)
+        for ref, vals in (("M1", [[60, 0, 0], [60, 0]]), ("M2", [[25, 0, 0], [0, 25]]), ("M3", [[0, 15, 0], [0, 15]])): c = rep["codes"][ref]; self.v.cast("m1", vid, c, V.public_ballot(V.lock_ballot(self.v.key(v), vid, self.v.ballot_contests("m1", vid, c), vals, self.rng)))
+        self.v.close("m1", vid); cts = self.v.to_open("m1", vid, self.rng); pubs = self.v.votes.get(vid)["publics"]; got = self.v.publish_tally("m1", vid, {j: self.v.trustee_open(pubs, j, keys[j], cts, vid, self.rng) for j in (2, 3)})["questions"]
+        self.assertEqual((got[0]["totals"], got[0]["passed"], got[1]["winners"]), ({"yes": 85, "no": 15, "abstain": 0}, True, ["Rita"])); code, steps = self.run_tool(self.record(vid)); self.assertEqual((code, steps["ballots_left"], steps["values"], steps["result"]), (0, None, True, True), steps)
+
     def test_every_method_counted_from_totals_or_rows_gives_the_same_result_again(self):
         one = lambda i: [int(k == i) for k in range(3)]
         for method, choices, kw in (("yes_no", [[1, 0, 0], [0, 1, 0], [1, 0, 0]], {"candidates": ["yes", "no", "abstain"]}), ("approval", [[1, 1, 0], [0, 1, 0]], {}), ("cumulative", [[2, 1, 0], [0, 3, 0]], {"points": 3}),

@@ -525,6 +525,7 @@
    "few_choices",
    "same_choice",
    "number_wrong",
+   "weight_choose",
    "closes_first",
    "opened_late",
    "empty_roll",

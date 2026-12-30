@@ -76,7 +76,7 @@ class Voting:
     # ---- set-up ----------------------------------------------------------------------------------------------------------------
     def create(s, m, by, kind, method, candidates, assurance="basic", ways=("online_link",), seats=1, trustees=3, threshold=2,
                vote_again=False, majority="simple", quorum=None, closes_at=None, federation_id=None, top=None, points=None,
-               costs=None, budget_total=None, blank=False, opens_at=None, early_from=None, early_groups=(), pressure=False, sign_in="code", least=None, most=None, more=()):
+               costs=None, budget_total=None, blank=False, opens_at=None, early_from=None, early_groups=(), pressure=False, sign_in="code", least=None, most=None, more=(), weights=False):
         if kind not in REG["kinds"] or method not in REG["methods"] or assurance not in REG["assurance"]:
             raise ValueError("unknown kind, method or assurance level")
         if any(w not in REG["ways"] for w in ways):
@@ -106,6 +106,9 @@ class Voting:
                  "pressure": pressure, "sign_in": sign_in}
         if least is not None or most is not None: rules.update(least=least, most=most)
         if more: rules["more"] = more
+        if weights:                                                                    # shares: every question marks one choice, worth the votes the person holds
+            if federation_id or any(BL.kind(q["method"]) != "choose" for q in BL.questions(rules)): raise ValueError("people with several votes can only mark one choice in each question")
+            rules["weights"] = True
         contests = rules["contests"] = BL.contests(rules)
         s.votes.put(vid, {"id": vid, "public_id": public, "merchant": m, "by": by, "state": "set_up", "rules": rules, "publics": [],
                           "roll": [], "roll_locked": False, "extra_voters": 0, "federation_id": federation_id, "federation": None, "branches": []})
@@ -344,6 +347,7 @@ class Voting:
 
     def contests_of(s, v, ref):
         r = v["rules"]
+        if r.get("weights"): w = s._place(v, ref)["weight"]; return [BL.contest(q, q["id"], w) for q in BL.questions(r)]
         return r["contests"] if r["method"] != "weighted" else s.contests_for("weighted", r["candidates"], weight=s._place(v, ref)["weight"], blank=r.get("blank", False)) + r["contests"][1:]
 
     def challenged(s, m, vid, tracking_code):
@@ -455,7 +459,7 @@ class Voting:
         got, at = [], 0
         for q, part in zip(qs, op["parts"] if op["mode"] == "several" else [{**op, "n": len(values)}]):
             mine = values[at:at + part["n"]]; at += part["n"]
-            got.append(s._count(dict(q, members=len(v["roll"])), part, mine, cast - sum(mine) if q.get("blank") and part["mode"] == "totals" else None))
+            got.append(s._count(dict(q, members=sum(x["weight"] for x in v["roll"]) if rules.get("weights") else len(v["roll"])), part, mine, cast - sum(mine) if q.get("blank") and part["mode"] == "totals" and not rules.get("weights") else None))
         results = got[0] if len(got) == 1 else {"questions": got, "official": True}
         proofs = {"parts": {str(j): parts_by_trustee[j] for j in chosen}, "opened": values}
         v["results"], v["proofs"], v["state"] = results, proofs, "counted"
@@ -472,7 +476,7 @@ class Voting:
         kept = sorted((b for k, b in s.ballots.items() if k.startswith(vid + "|")), key=lambda b: b.get("place", 0))      # the order they came in, whatever changed since
         if role not in ("observer", "trustee") and any(not b["counts"] for b in kept): raise PermissionError("a vote with replaced ballots is checked by its accredited observers")   # the counted ones alone would show which ballot was set aside, to someone who pressed a voter
         op, pr = v["opening"], v["proofs"]; x = lambda o: {k: x(w) for k, w in o.items()} if isinstance(o, dict) else [x(w) for w in o] if isinstance(o, (list, tuple)) else format(o, "x") if isinstance(o, int) and not isinstance(o, bool) else o
-        yield {"line": "vote", "format": 1, "id": vid, "public_id": v["public_id"], "rules": v["rules"], "rules_sha256": _sha(v["rules"]), "voters": len(v["roll"]),
+        yield {"line": "vote", "format": 1, "id": vid, "public_id": v["public_id"], "rules": v["rules"], "rules_sha256": _sha(v["rules"]), "voters": len(v["roll"]), **({"held": sum(x["weight"] for x in v["roll"])} if v["rules"].get("weights") else {}),
                "trustees": [{"index": t["index"], "commits": x(t["commits"]), "proof": x(t["proof"])} for t in v["publics"]]}
         for b in kept:
             yield {"line": "ballot", "code": b["code"], "counts": b["counts"], "ballot": [{"contest": c["contest"], **{f: x(c[f]) for f in ("cts", "proofs", "total_proof")}} for c in b["ballot"]]}
