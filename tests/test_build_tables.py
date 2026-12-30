@@ -60,6 +60,20 @@ class BuildTables(unittest.TestCase):
                 for s in list(r.get("done", {})) + list(r.get("progress", {})):
                     self.assertLessEqual(ORDER.index(s), now, f"{t['id']}: section {s} is marked before its turn")
 
+    def test_what_was_built_ahead_is_kept_for_its_section(self):
+        """A part finished before its section's turn stands in built_ahead, never as done, until the section opens."""
+        rows = {(t["id"], s): r for t in b.TABLES for r in t["rows"] for s in r["sections"]}
+        with open(os.path.join(ROOT, "catalog", "build-tables.v1.json"), encoding="utf-8") as f:
+            ahead = json.load(f)["built_ahead"]["parts"]
+        now, seen = ORDER.index(building()), set()
+        for x in ahead:
+            key = (x["table"], x["section"])
+            self.assertIn(key, rows, f"{key}: no such part")
+            self.assertNotIn(key, seen, f"{key} stands twice")
+            seen.add(key)
+            self.assertIn(f"## {x['version']} ", CHANGELOG, f"{key}: {x['version']} is not in the change log")
+            self.assertGreater(ORDER.index(x["section"]), now, f"{key}: its section is open; mark it done there and take it out of built_ahead")
+
     def test_every_done_version_is_in_the_change_log(self):
         for t in b.TABLES:
             for r in t["rows"]:
