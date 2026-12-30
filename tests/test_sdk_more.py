@@ -1,7 +1,7 @@
 """What a kit lets a developer set and see (LynkSDK beside its leader, 29 December 2026): something else for one call, a proxy, a watcher of every
 try, a request the kit has no name for, a signature for your own tests, and asyncio in Python. The same in all seven languages, against the
 reference cloud. Every expected figure is worked by hand and written beside it."""
-import base64, http.server, os, shutil, socket, ssl, subprocess, sys, tempfile, threading, unittest, urllib.request
+import base64, http.client, http.server, os, shutil, socket, ssl, subprocess, sys, tempfile, threading, unittest, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from tests.sdk_help import KITS, LANGS, OUT, Cloud, Kit
@@ -18,8 +18,12 @@ class Proxy:
             def ask(h): h.send_response(407); h.send_header("Proxy-Authenticate", 'Basic realm="proxy"'); h.send_header("Content-Length", "0"); h.end_headers()
             def do_GET(h):
                 if word and h.headers.get("Proxy-Authorization") != word: return h.ask()
-                me.seen.append(h.path); q = urllib.request.Request(h.path, headers={k: v for k, v in h.headers.items() if k.lower() not in ("proxy-authorization", "proxy-connection", "connection", "accept-encoding")})
-                with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(q) as r: raw = r.read(); h.send_response(r.status); h.send_header("Content-Length", str(len(raw))); h.end_headers(); h.wfile.write(raw)
+                me.seen.append(h.path); u = urllib.parse.urlsplit(h.path)
+                if u.hostname not in ("127.0.0.1", "localhost"): return h.send_error(403)                 # this proxy reaches only the test's own server on this computer
+                keep = "".join(f"{k}: {v}\r\n" for k, v in h.headers.items() if k.lower() not in ("proxy-authorization", "proxy-connection", "connection", "accept-encoding"))
+                with socket.create_connection(("127.0.0.1", u.port or 80)) as c:
+                    c.sendall(f"GET {u.path or '/'}{'?' + u.query if u.query else ''} HTTP/1.1\r\n{keep}Connection: close\r\n\r\n".encode("latin-1")); r = http.client.HTTPResponse(c); r.begin(); raw = r.read()
+                h.send_response(r.status); h.send_header("Content-Length", str(len(raw))); h.end_headers(); h.wfile.write(raw)
             def do_CONNECT(h):
                 if word and h.headers.get("Proxy-Authorization") != word: return h.ask()
                 me.tunnels.append((h.path, h.headers.get("Authorization"))); a = socket.create_connection(("127.0.0.1", int(h.path.rsplit(":", 1)[1]))); h.send_response(200); h.end_headers(); b = h.connection; h.close_connection = True
@@ -82,7 +86,7 @@ class More(unittest.TestCase):
         class H(http.server.BaseHTTPRequestHandler):
             def log_message(h, *a): pass
             def do_POST(h): got.append((h.path, h.headers["Authorization"], h.rfile.read(int(h.headers["Content-Length"])).decode())); raw = b'{"ok":true}'; h.send_response(200); h.send_header("Content-Length", str(len(raw))); h.end_headers(); h.wfile.write(raw)
-        s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); s.handle_error = lambda *a: None; x = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); x.load_cert_chain(f"{d}/c.pem", f"{d}/k.pem"); s.socket = x.wrap_socket(s.socket, server_side=True); threading.Thread(target=s.serve_forever, daemon=True).start(); p = Proxy()
+        s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); s.handle_error = lambda *a: None; x = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); x.minimum_version = ssl.TLSVersion.TLSv1_2; x.load_cert_chain(f"{d}/c.pem", f"{d}/k.pem"); s.socket = x.wrap_socket(s.socket, server_side=True); threading.Thread(target=s.serve_forever, daemon=True).start(); p = Proxy()
         code = f'import {{ LynkOmni }} from "{KITS}/javascript/lynkomni.mjs"; const k = new LynkOmni({{ key: "secret-key", base: "https://localhost:{s.server_port}", tries: 1, proxy: process.argv[1] }}); try {{ console.log(JSON.stringify(await k.request("POST", "/v1/a", {{ fields: {{ name: "Été" }} }}))); }} catch (e) {{ console.log(e.code); }}'
         run = lambda at, **env: subprocess.run(["node", "--input-type=module", "-e", code, at], capture_output=True, text=True, timeout=60, env={**{k: v for k, v in os.environ.items() if k != "NODE_EXTRA_CA_CERTS"}, **env}).stdout.strip()
         try:
