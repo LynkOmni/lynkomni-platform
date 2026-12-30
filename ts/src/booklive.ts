@@ -40,7 +40,7 @@ export interface Bk {
   id: string; service: string; units: string[]; session: string | null; seats: string[]; from: number; to: number; guests: number; customer: string; source: BkSource; quote: BkQuote; state: BkState;
   until: number | null; made: number; digest: string | null; paid: { amount: number; ref: string; t: number }[]; back: { amount: number; ref: string; t: number }[]; owed_back: number; cash: boolean;
   asked: number | null; coming: boolean; fee: number; first: boolean; log: { t: number; what: string; by: string }[]; dispute: { t: number; settled: null | "kept" | "given_back"; by: string | null } | null; clash: string | null; ask: BkAsk; /** Paid with a use of a pass: no money ever goes back for it, the use does (ts/src/bookplus.ts). */ pass: string | null;
-  /** Who sleeps there, for the house and the guest only. */ who?: string; /** A room of a group: the group has its own price. */ group?: string; /** Nothing is paid today: when it is due, as the cloud said it. */ later?: number | true;
+  /** Who sleeps there, for the house and the guest only. */ who?: string; /** A room of a group: the group has its own price. */ group?: string; /** Nothing is paid today: when it is due, as the cloud said it. */ later?: number | true;  /** The business said yes to it before it was booked. */ yes?: boolean;
 }
 export interface BkWait { id: string; service: string; ask: BkAsk; customer: string; t: number; offer: { booking: string; until: number } | null; ended: "booked" | "left" | null }
 export interface BkBusy { unit: string; from: number; to: number; why: string; outside: string | null }
@@ -347,7 +347,7 @@ export class LiveBooking {
     if (b.quote.total && !s.cash && !b.later) return bkRefuse("pay_first");
     if (need > this.paidIn(b) && !b.later) return { ok: false, why: "pay_first", waits: "deposit" };
     b.cash = b.quote.total > this.paidIn(b);
-    if (s.approve) { this.set(b, "asked", b.customer); return { ok: true, id, waits: "business" }; }
+    if (s.approve && !b.yes) { this.set(b, "asked", b.customer); return { ok: true, id, waits: "business" }; }
     this.set(b, "confirmed", b.customer);
     return { ok: true, id, code: this.ticket(b) };
   }
@@ -370,7 +370,7 @@ export class LiveBooking {
         b.units = f.units; this.index(b); b.state = "held"; b.until = this.now() + R.hold.pay_s; b.owed_back = 0;
       }
       if (this.paidIn(b) < (b.quote.deposit && (s.cash || b.group) ? b.quote.deposit : b.quote.total)) return { ok: true, id };
-      if (s.approve) { this.set(b, "asked", b.customer); return { ok: true, id }; }
+      if (s.approve && !b.yes) { this.set(b, "asked", b.customer); return { ok: true, id }; }
       this.set(b, "confirmed", "provider"); if (over > 0) this.owe(b, over);
       return { ok: true, id, code: this.ticket(b) };
     }

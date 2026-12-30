@@ -82,7 +82,7 @@ export class LiveOffers {
   }
   /** The price of one time with this option, or why it cannot be had. */
   quote(x: OfItem, a: OfAsk): { base: SoLine[]; total: number; free_until: number | null } | string {
-    if (!Number.isSafeInteger(a.n) || a.n < 1 || this.people(a) > OFFERS.people_most) return "people"; const o = this.option(x, a); if (o.most && this.way(x) !== "table" && this.people(a) > o.most) return "too_many"; const k = this.to(x, a), s = this.svcOf(x, a); if (!k) return "no_time"; if (x.row && k.seats!.length < k.guests) return "full"; const bad = this.B.can(s, k); if (bad) return bad; const q = this.B.quote(s, k); if (typeof q === "string") return q; const base = this.base(x, a, q); return { base, total: base.reduce((n, l) => n + l.amount, 0), free_until: q.free_until };
+    if (!Number.isSafeInteger(a.n) || a.n < 1 || this.people(a) > (x.svc === "space" ? OFFERS.wishes.people_most : OFFERS.people_most)) return "people"; const o = this.option(x, a); if (o.most && this.way(x) !== "table" && this.people(a) > o.most) return "too_many"; const k = this.to(x, a), s = this.svcOf(x, a); if (!k) return "no_time"; if (x.row && k.seats!.length < k.guests) return "full"; const bad = this.B.can(s, k); if (bad) return bad; const q = this.B.quote(s, k); if (typeof q === "string") return q; const base = this.base(x, a, q); return { base, total: base.reduce((n, l) => n + l.amount, 0), free_until: q.free_until };
   }
   /** Every time of a day with its price and, for a session, the true number of places left. */
   times(x: OfItem, a: OfAsk): OfTime[] {

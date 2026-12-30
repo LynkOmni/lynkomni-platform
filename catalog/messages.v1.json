@@ -3201,7 +3201,7 @@
   {
    "id": "booking_guest_needs",
    "area": "bookings",
-   "trigger": "a guest said that something is wrong in the room, or asked for ten rooms or more",
+   "trigger": "a guest said that something is wrong in the room, asked for ten rooms or more, or asked for a price or a look at a place first",
    "audience": "manager",
    "basis": "transaction",
    "priority": "high",
@@ -3216,7 +3216,7 @@
    "lock_screen": "neutral",
    "actions": [],
    "build_section": 8,
-   "note": "Told to the owner and every manager of the house once: never what is wrong or who it is; they read it at the front desk (services/booking_stay.py)"
+   "note": "Told to the owner and every manager of the house once: never what is wrong or who it is; they read it at the front desk (services/booking_stay.py, services/booking_wishes.py)"
   },
   {
    "id": "booking_pay_by",

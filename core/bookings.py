@@ -322,7 +322,7 @@ class Bookings:
         if b["quote"]["total"] and not v["cash"] and not b.get("later"): return no("pay_first")
         if need > s.paid_in(b) and not b.get("later"): return no("pay_first", waits="deposit")
         b["cash"] = b["quote"]["total"] > s.paid_in(b)
-        if v["approve"]: s._set(b, "asked", b["customer"]); return {"ok": True, "id": i, "waits": "business"}
+        if v["approve"] and not b.get("yes"): s._set(b, "asked", b["customer"]); return {"ok": True, "id": i, "waits": "business"}
         s._set(b, "confirmed", b["customer"]); return {"ok": True, "id": i, "code": s._ticket(b)}
 
     def paid(s, i, amount, ref):
@@ -340,7 +340,7 @@ class Bookings:
                     s._owe(b, s.paid_in(b) - s.given_back(b)); return no("place_gone", owed_back=b["owed_back"])
                 b["units"] = f["units"]; s._index(b); b["state"], b["until"], b["owed_back"] = "held", s.now() + R["hold"]["pay_s"], 0
             if s.paid_in(b) < (b["quote"]["deposit"] if b["quote"]["deposit"] and (v["cash"] or b.get("group")) else total): return {"ok": True, "id": i}
-            if v["approve"]: s._set(b, "asked", b["customer"]); return {"ok": True, "id": i}
+            if v["approve"] and not b.get("yes"): s._set(b, "asked", b["customer"]); return {"ok": True, "id": i}
             s._set(b, "confirmed", "provider")
             if over > 0: s._owe(b, over)
             return {"ok": True, "id": i, "code": s._ticket(b)}

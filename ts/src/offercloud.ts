@@ -2,9 +2,9 @@
  *  finds and prices with the copy it keeps (ts/src/offershop.ts); holding, paying, changing and cancelling are only ever the cloud's own answer, a price is always seen before
  *  the yes, and nothing is booked or kept for later on the device. What needs a partner that is not signed (a cover, a loan, paying later) is not shown here. */
 import { FollowCloud } from "./followcloud.js";
-import { bkDate, bkDay, bkMinute } from "./booklive.js";
+import { bkAt, bkDate, bkDay, bkMinute } from "./booklive.js";
 import type { Bk, BkAsk } from "./booklive.js";
-import type { BdAnswer, BdOrder, BookCloud } from "./bookcloud.js";
+import type { BdAnswer, BdOrder, BdWish, BookCloud } from "./bookcloud.js";
 import { OFFERS } from "./offers.generated.js";
 import type { LiveOffers, OfAsk, OfItem, OfSvc } from "./offershop.js";
 import type { SoLine, SoOrder } from "./shoporder.js";
@@ -98,5 +98,12 @@ export class OfferCloud extends OrderCloud {
   /** What the business asks before the visit, and which of it has an answer. */
   form(booking: string): { list: readonly { q: string; must: boolean }[]; got: ReadonlySet<number> } { const b = this.L.B.get(booking); return { list: (b && this.C.plus.forms.get(b.service)) ?? [], got: this.C.answered.get(booking) ?? new Set() }; }
   async answer(booking: string, list: readonly (readonly [number, string])[]): Promise<boolean> { const r = await this.C.extra("answers", booking, { list }); this.mirror(); return !!r; }
+  // ---- a price of its own, and a look at the place first (services/booking_wishes.py)
+  /** Asked of each place by itself: none hears of the others. The names of those that cannot do it at that time come back. */
+  async wish(l: readonly OfItem[], w: { kind: BdWish["kind"]; day: string; time: number; minutes: number; guests: number; words: string }, lang: string): Promise<{ sent: number; not: string[] }> {
+    const not: string[] = []; for (const x of l) { const s = Object.values(x.service)[0]!, a = { service: this.C.own_id(s), kind: w.kind, start: bkAt(w.day, w.time, x.zone), minutes: w.minutes, guests: w.guests, words: w.words, lang }, t = JSON.stringify([s, a]), key = this.keys.get(t) ?? this.h.key(); this.keys.set(t, key); const r = await this.C.go(this.C.business(s), "wish", { ...a, key }); if (r) this.keys.delete(t); else not.push(x.name); } this.mirror(); return { sent: l.length - not.length, not };
+  }
+  wishes(): { x: OfItem; w: BdWish; m: string }[] { const rank = (w: BdWish): number => ["offered", "asked", "booked", "no", "ended", "cancelled"].indexOf(w.state); return [...this.C.wishes].flatMap(([m, l]) => l.flatMap((w) => { const x = this.L.items.find((i) => Object.values(i.service).includes(`${m}.${w.service}`)); return x ? [{ x, w, m }] : []; })).sort((a, b) => rank(a.w) - rank(b.w) || a.w.total - b.w.total || b.w.t - a.w.t); }
+  async wishOff(id: string): Promise<boolean> { const g = this.wishes().find((y) => y.w.id === id), r = g ? await this.C.go(g.m, "wish_off", { wish: id }) : null; this.mirror(); return !!r; }
   save(x: OfItem, on: boolean): Promise<void> { return this.keep(x.svc, x.id, on); }
 }

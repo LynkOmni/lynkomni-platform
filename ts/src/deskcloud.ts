@@ -4,7 +4,7 @@
  *  A sale that met another one is never dropped: it waits for a manager. A name typed here goes to the cloud's vault, never into an event. */
 import { LiveBookingPlus } from "./bookplus.js";
 import type { BpGift, BpKind, BpPass, BpReview, BpRules, BtLine, BtTalk } from "./bookplus.js";
-import type { BdAnswer, BdHouse, BdPage } from "./bookcloud.js";
+import type { BdAnswer, BdHouse, BdPage, BdWish } from "./bookcloud.js";
 import { LiveBooking } from "./booklive.js";
 import type { Bk, BkAsk, BkDoor, BkDoors, BkQuote, BkRes, BkSource } from "./booklive.js";
 import type { SkGroup, SkPick, SkWrong } from "./stayask.js";
@@ -90,7 +90,7 @@ export class DeskPlus extends LiveBookingPlus {
   /** The averages the cloud counted: a desk has only the newest reviews. */ counted: Record<string, { n: number; tenths: number | null }> = {}; /** Uses left as the cloud counted them, with the uses this desk knew then. */ private left = new Map<string, number>();
   constructor(private at: DeskBooking, private dg: (code: string) => string) { super(at, dg); }
   whole(x: DkMore): void {
-    this.wrongs = x.wrongs ?? []; this.groups = x.groups ?? [];
+    this.wrongs = x.wrongs ?? []; this.groups = x.groups ?? []; this.wishes = x.wishes ?? [];
     const map = <T>(o: Record<string, T>): Map<string, T> => new Map(Object.entries(o)); this.ways.clear(); for (const [k, w] of Object.entries(x.ways ?? {})) this.ways.set(k, w); this.locks.clear(); for (const [k, w] of Object.entries(x.locks ?? {})) this.locks.set(k, w); this.stops.clear(); for (const b of x.stops ?? []) this.stops.add(b); this.talks.clear(); for (const [b, l] of Object.entries(x.talks ?? {})) this.talks.set(b, l); this.keepFree.clear(); for (const [k, n] of Object.entries(x.deposits ?? {})) this.keepFree.set(k, n); this.rules = map(x.rules); this.last = map(x.last); this.pages = map(x.pages ?? {}); this.houses = map(x.houses ?? {}); this.asks = x.asks ?? []; this.forms = map(x.forms); this.gifts = x.gifts; this.reviews = x.reviews; this.counted = x.stars; this.passes = x.passes; this.kinds = x.kinds; this.left.clear();
     for (const p of x.passes) this.left.set(p.id, p.left - super.usesLeft(p.id)); this.answers = new Map(Object.entries(x.answers).map(([b, a]) => [b, new Map(Object.entries(a).map(([n, r]) => [Number(n), r]))]));
   }
@@ -111,6 +111,8 @@ export class DeskPlus extends LiveBookingPlus {
   override answerWrong(order: string, words: string, by: string): BkRes { return this.at.more("wrong_answer", by, { order, words }, () => super.answerWrong(order, words, by)); }
   override groupOffer(id: string, each: number, rooms: readonly SkPick[], now: number, by: string): BkRes { return this.at.more("group_offer", by, { group: id, each, rooms, now }, () => super.groupOffer(id, each, rooms, now, by)); }
   override groupNo(id: string, by: string): BkRes { return this.at.more("group_no", by, { group: id }, () => super.groupNo(id, by)); }
+  override wishYes(id: string, total: number, words: string, by: string): BkRes { return this.at.more("wish_yes", by, { wish: id, total, words }, () => super.wishYes(id, total, words, by)); }
+  override wishNo(id: string, words: string, by: string): BkRes { return this.at.more("wish_no", by, { wish: id, words }, () => super.wishNo(id, words, by)); }
   override setForm(service: string, form: readonly { q: string; must: boolean }[], by: string): BkRes { return this.at.more("form", by, { service, form }, () => super.setForm(service, form, by)); }
   override sellPass(x: Parameters<LiveBookingPlus["sellPass"]>[0]): BkRes { const { by, ...a } = x; return this.at.more("pass_sell", by, a, () => super.sellPass(x)); }
   override setKind(x: Omit<BpKind, "id">, by: string): BkRes { return this.at.more("pass_kind", by, { ...x }, () => super.setKind(x, by)); }
@@ -124,7 +126,7 @@ export class DeskPlus extends LiveBookingPlus {
   override answer(id: string, n: number, words: string, who: string): BkRes { return this.at.more("answer_for", this.at.by, { id, n, words }, () => super.answer(id, n, words, who), id); }
   override reply(id: string, words: string, by: string): BkRes { return this.at.more("reply", by, { id, words }, () => super.reply(id, words, by), id); }
 }
-interface DkMore { wrongs?: SkWrong[]; groups?: SkGroup[]; pages?: Record<string, BdPage>; houses?: Record<string, BdHouse>; asks?: LiveBookingPlus["asks"]; talks?: Record<string, BtTalk>; ways?: Record<string, string>; locks?: Record<string, string>; stops?: string[]; deposits?: Record<string, number>; rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes: (BpPass & { left: number })[]; kinds: BpKind[]; gifts: BpGift[]; reviews: BpReview[]; answers: Record<string, Record<string, string>>; stars: Record<string, { n: number; tenths: number | null }> }
+interface DkMore { wishes?: BdWish[]; wrongs?: SkWrong[]; groups?: SkGroup[]; pages?: Record<string, BdPage>; houses?: Record<string, BdHouse>; asks?: LiveBookingPlus["asks"]; talks?: Record<string, BtTalk>; ways?: Record<string, string>; locks?: Record<string, string>; stops?: string[]; deposits?: Record<string, number>; rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes: (BpPass & { left: number })[]; kinds: BpKind[]; gifts: BpGift[]; reviews: BpReview[]; answers: Record<string, Record<string, string>>; stars: Record<string, { n: number; tenths: number | null }> }
 export class DeskCloud {
   /** The records of a hotel or a host beside the bookings (ts/src/deskrecords.ts): sent after the acts, so that each has the cloud's own booking. */ beside: { send: () => Promise<boolean> }[] = []; jobs: DkAct[] = []; loaded = false; /** The identity check of the owner is done: paid offers are shown to customers. */ checked = false; private busy = false; readonly book: DeskBooking; readonly plus: DeskPlus;
   constructor(business: string, people: readonly { id: string; role: string }[], code: () => string, private call: DkCall, private h: DkHost) {

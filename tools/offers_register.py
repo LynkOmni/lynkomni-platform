@@ -20,6 +20,7 @@ def problems(r):
     if not set(r["weeks_for"]) <= svcs or r["weeks"][0] != 1: out.append("weeks: one time comes first")
     if "paid" in r["sorts"] or r["score_min"] < 5: out.append("nobody pays to come first, and nothing is shown from fewer than 5 answers")
     if set(r["ways"].values()) - {"session", "table", "time", "hours"}: out.append("ways: only those the one engine knows")
+    if any(r["ways"].get(x) != "hours" for x in r["wishes"]["svcs"]) or r["wishes"]["at_once"] > r["wishes"]["open_most"]: out.append("wishes: only places hired by the hour, and never more at once than may be open")
     return out
 
 

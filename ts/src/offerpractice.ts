@@ -2,7 +2,7 @@
  *  (ts/src/booklive.ts). Each way to take a sample offer is an offer of its own here, as a real business would put it. It takes a moment like a real connection and throws when there is
  *  none; only paid() makes anything paid. Nothing here is real and nothing leaves the device. */
 import { BookCloud } from "./bookcloud.js";
-import type { BdAnswer, BdPage } from "./bookcloud.js";
+import type { BdAnswer, BdPage, BdWish } from "./bookcloud.js";
 import { bkAt, bkDate, bkDay, LiveBooking } from "./booklive.js";
 import type { Bk, BkAsk, BkOther, BkQuote } from "./booklive.js";
 import { PracticeFollows } from "./followcloud.js";
@@ -101,6 +101,23 @@ export class OfferPractice extends OrderPractice {
   constructor(h: OpHost, offers: readonly OfNew[], L: LiveOffers) {
     super(h); for (const x of offers) this.open(x); this.C = this.cloud(L.B);
     this.O = new OfferCloud(this.C, L, { me: h.me, code: h.codeOf, key: () => `k${h.from ?? 0}-${++this.n}`, metres: (at) => offers.find((x) => at && x.at[0] === at[0] && x.at[1] === at[1])?.metres ?? 1000, pic: (svc, cat) => offers.find((x) => x.svc === svc && x.cat === cat)?.pic ?? `${svc}-${cat.replace("_", "-")}` });
+  }
+  // ---- a price of its own and a look first, as services/booking_wishes.py answers
+  private wishes = new Map<string, { m: string; w: BdWish; ref: string }>();
+  private wishNow(x: { w: BdWish; ref: string }): BdWish { const b = x.ref ? this.E.get(x.ref) : undefined, t = this.E.now(); return { ...x.w, state: b ? (b.state === "held" && b.until! > t ? "offered" : b.state === "held" || b.state === "released" ? "ended" : b.state === "cancelled" ? "cancelled" : "booked") : x.w.state === "asked" && x.w.start <= t ? "ended" : x.w.state }; }
+  protected override mineMore(m: string): object { return { wishes: [...this.wishes.values()].filter((x) => x.m === m).map((x) => this.wishNow(x)) }; }
+  protected override own_step(m: string, op: string, a: Record<string, unknown>): BdAnswer | null {
+    if (op === "wish_off") { const x = this.wishes.get(String(a["wish"])); if (!x || x.w.state !== "asked") return { ok: false, why: "state" }; x.w.state = "cancelled"; return { ok: true }; } if (op !== "wish") return null;
+    const W = OFFERS.wishes, id = `w-${String(a["key"])}`, kind = a["kind"] as BdWish["kind"], service = String(a["service"]), look = kind === "visit", s = this.E.service(service), ask: BkAsk = { start: a["start"] as number, minutes: look ? W.visit_minutes : (a["minutes"] as number), guests: look ? 1 : (a["guests"] as number) }; if (this.wishes.has(id)) return { ok: true, wish: id }; if (!s || s.way !== "thing" || s.per !== "hour") return { ok: false, why: "no_service" }; const why = this.E.can(service, ask); if (why) return { ok: false, why };
+    const open = [...this.wishes.values()].map((x) => ({ m: x.m, w: this.wishNow(x) })).filter((x) => x.w.state === "asked"); if (open.some((x) => x.m === m && x.w.service === service && x.w.kind === kind)) return { ok: false, why: "same" }; if (open.length >= W.open_most) return { ok: false, why: "too_many" };
+    this.wishes.set(id, { m, ref: "", w: { id, service, kind, start: ask.start!, minutes: ask.minutes!, guests: a["guests"] as number, t: this.E.now(), total: 0, until: 0, state: "asked", words: String(a["words"]), word: "", order: "" } }); if (this.h.friend) setTimeout(() => void this.wishYes(id), 5_000 + 1_500 * open.length); return { ok: true, wish: id };
+  }
+  /** The business says yes: to a look, or with a price a tenth below its usual one. */
+  async wishYes(id: string, total?: number): Promise<boolean> {
+    const x = this.wishes.get(id)!, w = x.w, E = this.E, look = w.kind === "visit", h = w.state === "asked" ? E.hold(w.service, { start: w.start, minutes: w.minutes, guests: w.guests }, { customer: this.h.me, source: "lynkbooking" }) : null; if (!h) return false; if (!h.ok) w.state = "no"; else {
+      const b = E.get(h.id!)!, n = look ? 0 : total ?? Math.round((b.quote.total * 9) / 1_000) * 100; b.yes = true; b.until = Math.min(w.start, E.now() + OFFERS.wishes.offer_s); b.quote = { ...b.quote, lines: n ? [{ what: "price", n: 1, each: n, amount: n, tag: "" }] : [], total: n, deposit: n, late_fee: Math.round(n / 2), no_show_fee: n, ...(look ? { rule: "flexible" as const, free_until: w.start } : {}) };
+      if (look) E.book(b.id); Object.assign(w, { total: n, until: b.until, order: id }); x.ref = b.id; this.orders.set(id, { m: x.m, refs: [b.id] });
+    } await this.C.open(x.m); this.O.mirror(); this.h.after(); return h.ok;
   }
   protected fresh(order: string): Promise<unknown> { return this.O.paid(order); }
   protected async reread(service: string): Promise<void> { for (const x of this.O.offers()) if (Object.values(x.service).some((i) => i.endsWith(`.${service}`))) await this.O.read(x); }
