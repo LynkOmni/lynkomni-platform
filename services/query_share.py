@@ -53,7 +53,7 @@ class QueryShare:
         s.q, s.db = cloud, cloud.db
         s.db.executescript("""
         create table if not exists qy_passed(id integer primary key, digest text unique, owner text, site text, title text, text text, lang text, by_who text, ends integer);
-        create table if not exists qy_remark(id integer primary key, owner text, passed integer, part integer, text text, at integer);""")
+        create table if not exists qy_remark(id integer primary key, owner text, passed integer, part integer, text text, at integer, state text);""")
 
     def make(s, owner, role, by, site, d, now=None):
         """The code of a new link, once."""
@@ -92,8 +92,18 @@ class QueryShare:
         if not s.db.execute("delete from qy_passed where owner=? and id=?", (owner, d["id"])).rowcount: raise Refused("not_found")
         s.db.execute("delete from qy_remark where owner=? and passed=?", (owner, d["id"])); return str(d["id"])
 
+    def _wording(s, owner, d, at, now):
+        """Somebody of the business takes a proposed wording into the text, or leaves it."""
+        r = s.db.execute("select m.part, m.text, p.text from qy_remark m join qy_passed p on p.id=m.passed where m.owner=? and m.passed=? and m.id=? and m.state='new'", (owner, d["id"], d["remark"])).fetchone()
+        if not r or type(d["use"]) is not bool: raise Refused("not_found")
+        if d["use"]: l = r[2].split("\n"); l[r[0] - 1] = r[1]; s.db.execute("update qy_passed set text=? where owner=? and id=?", ("\n".join(l), owner, d["id"]))
+        s.db.execute("update qy_remark set state=? where id=?", ("taken" if d["use"] else "left", d["remark"])); return str(d["id"])
+
+    def whole(s, owner, site, passed, line):
+        r = s.db.execute("select text from qy_passed where owner=? and site=? and id=?", (owner, site, int(passed) if passed.isdigit() and len(passed) < 16 else -1)).fetchone(); return {"line": line, "kind": "text", "text": r[0] if r else ""}
+
     # ---- reading
-    def _remarks(s, i): return [[p, x, _today(at)] for p, x, at in s.db.execute("select part, text, at from qy_remark where passed=? order by id", (i,))]
+    def _remarks(s, i): return [[p, x, _today(at), n, st or ""] for n, p, x, at, st in s.db.execute("select id, part, text, at, state from qy_remark where passed=? order by id", (i,))]
 
     def list(s, owner, site, now=None):
         return [{"id": i, "title": n, "by": b, "ends": _today(e), "parts": [p[:80] for p in x.split("\n")], "remarks": s._remarks(i)} for i, n, x, b, e in s.db.execute("select id, title, text, by_who, ends from qy_passed where owner=? and site=? and ends>? order by id", (owner, site, Q._now(now))).fetchall()]
@@ -105,16 +115,18 @@ class QueryShare:
         t = Q._now(now); r = s._at(code, t)
         return r and {"title": r[2], "parts": r[3].split("\n"), "lang": r[4], "until": _today(r[5]), "remarks": s._remarks(r[0]), "look": s.q.show.look(r[1])}
 
-    def remark(s, code, part, text, now=None):
-        """One comment, on one paragraph (from 1) or on the whole text (0). The answer is why it was not taken, or None."""
+    def remark(s, code, part, text, now=None, wording=False):
+        """One comment, on one paragraph (from 1) or on the whole text (0), or another wording for one paragraph. The answer is why it was not taken, or None."""
         t = Q._now(now); r = s._at(code, t)
         if not r: return "not_found"
-        if not isinstance(text, str) or type(part) is not int or not 0 <= part <= r[3].count("\n") + 1 or not (text := " ".join(text.split())) or len(text) > R["remark_max"]: return "fields"
-        if private(text): return "private"
+        if not isinstance(text, str) or type(part) is not int or not 0 <= part <= r[3].count("\n") + 1 or not (text := " ".join(text.split())) or len(text) > R["wording_max" if wording else "remark_max"]: return "fields"
+        old = r[3].split("\n")[part - 1] if part else ""
+        if wording and (not part or text == old): return "fields"
+        if private(text) and not (wording and private(old)): return "private"          # a paragraph that names the business's own number may keep it
         n, new = s.db.execute("select count(*), coalesce(sum(at>?),0) from qy_remark where passed=?", (t - 60, r[0])).fetchone()
         if n >= R["remarks_most"]: return "full"
         if new >= R["a_minute"]: return "wait"
-        s.db.execute("insert into qy_remark(owner, passed, part, text, at) values(?,?,?,?,?)", (r[1], r[0], part, text, t)); s.db.commit(); return None
+        s.db.execute("insert into qy_remark(owner, passed, part, text, at, state) values(?,?,?,?,?,?)", (r[1], r[0], part, text, t, "new" if wording else None)); s.db.commit(); return None
 
     def tidy(s, now=None):
         s.db.execute("delete from qy_remark where passed in (select id from qy_passed where ends<=?)", (Q._now(now),)); s.db.execute("delete from qy_passed where ends<=?", (Q._now(now),)); s.db.commit()

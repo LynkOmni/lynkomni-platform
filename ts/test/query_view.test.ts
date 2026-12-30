@@ -8,6 +8,7 @@ import { qySift } from "../src/querysift.js";
 import { qyBranchSpots } from "../src/queryrank.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { qsWorld } from "../src/querysample.js";
+import { qyLow } from "../src/querylive.js";
 
 const root = new URL("../../../", import.meta.url), pack = (n: string): Record<string, string> => JSON.parse(readFileSync(new URL(`web/${n}/strings.en.json`, root), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")), W = { ...pack("fields"), ...pack("query"), ...pack("querychecks") }, used = new Set<string>();
 const make = (): QueryView => new QueryView({ t: (k, v = {}) => { assert.ok(k in W, `no words for ${k}`); used.add(k); return W[k]!.replace(/\{(\w+)\}/g, (_, x: string) => { assert.ok(x in v, `${k} needs ${x}`); return String(v[x]); }); }, num: String, money: (n) => `$${n}`, day: (d) => d }, qsWorld(Date.UTC(2026, 11, 25) / 1000));
@@ -139,4 +140,13 @@ test("whole answers, questions people ask, answers without the own website, fadi
   assert.match(h, /In 6 of 15 answers that name you and show sources\./); assert.match(h, /In 2 of 24 answers · In the 28 days before: In 12 of 24 answers/); assert.match(h, /My business · Answers: 4/); assert.ok(!h.includes("long opening hours"));
   v.f["xaq"] = q.questions(S)[0]!.question; v.act("xaread"); h = plain(); assert.match(h, /<p dir="auto">Several bakeries in Kigali/); assert.match(h, /<p dir="auto">Ama(?:'|&#39;)s Bread is known/); assert.match(h, /\/rye<\/b><span>My business/);
   const k = /data-qy="(qtake:[^"]+)"/.exec(h); assert.ok(k, "a question people ask is proposed"); const word = k[1]!.slice(6); v.act(k[1]!); assert.ok(q.questions(S).some((x) => x.question === word)); assert.ok(!plain().includes(`data-qy="${k[1]}"`), "asked once");
+});
+test("numbers nearly used up, a password on a report's link, and another wording proposed and taken over", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""), note = (): string => (v.note as { text: string } | null)?.text ?? "";
+  v.act("go:home"); assert.match(plain(), /Assistant B, Questions to ask · Used this month: 17 of 20/); v.act("go:setup"); assert.match(plain(), /Used this month: 17 of 20/); assert.deepEqual([[79, 100], [80, 100], [0, 0], [4, 5]].map(([a, b]) => qyLow(a!, b!)), [false, true, false, true]);
+  v.act("go:report"); const n = w.shows!.length; v.f["nlword"] = "short"; v.act("shownew"); assert.equal(note(), "At least 8 letters or numbers."); assert.equal(w.shows!.length, n); v.f["nlword"] = "long enough"; v.act("shownew"); assert.equal(w.shows!.at(-1)!.locked, true); assert.equal(v.f["nlword"], ""); assert.match(plain(), /with a password/);
+  v.act("shownew"); assert.equal("locked" in w.shows!.at(-1)!, false);
+  w.shut = true; v.act("go:shown"); let h = plain(); assert.match(h, /This report asks for a password/); assert.match(h, /Sample password: rye and honey/); assert.ok(!h.includes(w.shown!.title)); v.act("unshut"); v.f["shword"] = "nope"; v.act("unshut"); assert.equal(note(), "That is not the right password."); v.f["shword"] = "rye and honey"; v.act("unshut"); assert.ok(plain().includes(w.shown!.title)); assert.equal(v.f["shword"], "");
+  v.act("go:reading"); v.act("reword:3"); assert.equal(v.f["rmtext"], w.reading!.parts[2]); v.act("remark"); assert.ok(v.note && !v.note.ok, "the same text is no proposal"); v.f["rmtext"] = "Keep it in a cloth bag."; v.act("remark"); assert.deepEqual(w.reading!.remarks.at(-1)!.slice(0, 2).concat(w.reading!.remarks.at(-1)!.slice(4)), [3, "Keep it in a cloth bag.", "new"]); assert.match(plain(), /Proposed wording/);
+  v.act("go:words"); h = plain(); assert.ok(h.includes('data-qy="wtake:1:3"')); assert.ok(!h.includes('data-qy="textback:1"')); v.act("wtake:1:3"); h = plain(); assert.ok(!h.includes('data-qy="wtake:1:3"')); assert.match(h, /Used in the text/); v.f["mytext"] = "something"; v.act("textback:1"); assert.ok(v.note && !v.note.ok); v.f["mytext"] = ""; v.act("textback:1"); assert.match(v.f["mytext"]!, /mill in Musanze/); assert.equal(q.followed(w.site).length > 0, true);
 });

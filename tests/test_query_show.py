@@ -46,6 +46,15 @@ class Show(unittest.TestCase):
     def test_the_business_own_web_address(self):
         self.assertNotIn("host", self.q.show.look("m")); self.q.own_host = lambda owner: "shop.amas.example" if owner == "m" else None; self.assertEqual(self.q.show.look("m")["host"], "shop.amas.example"); self.assertNotIn("host", self.q.show.look("n"))
 
+    def test_a_password_and_the_pause_after_wrong_tries(self):
+        """Five wrong tries, then a pause of 15 minutes in which even the right one waits; afterwards it opens and the count begins anew."""
+        for bad in ("short", "x" * 129):
+            with self.assertRaises(ValueError): self.make(word=bad)
+        code = self.make(word="Ama's caf\u00e9 26"); self.assertEqual([x.get("locked") for x in self.q.show.list("m", SITE, T)], [True]); self.assertNotIn("26", str(self.q.db.execute("select word from qy_show").fetchone()[0].split("$")[0])); self.assertNotIn("Ama's caf", str(self.q.db.execute("select * from qy_show").fetchall()))
+        go = lambda word=None, at=T: (self.q.show.page(code, at, word) or {}).get("locked", "open"); self.assertEqual([go(), go(""), go(7)], ["asked"] * 3); self.assertEqual(go("Ama's cafe\u0301 26"), "open", "typed with another keyboard")
+        self.assertEqual([go("wrong") for _ in range(6)], ["wrong"] * 5 + ["wait"]); self.assertEqual(go("Ama's caf\u00e9 26"), "wait"); self.assertEqual(go("Ama's caf\u00e9 26", T + 901), "open"); self.assertEqual(go("wrong", T + 902), "wrong")
+        self.assertEqual(self.q.show.page(self.make(), T).get("locked"), None, "a link without one opens at once")
+
     def test_it_ends(self):
         a, b = self.make(), self.make(); l = self.q.show.list("m", SITE, T); self.assertEqual([(x["name"], x["by"], x["ends"]) for x in l], [("Hill Hotel", "Ama", "2027-03-25")] * 2)
         self.assertEqual(self.go("show_out", {"id": l[0]["id"]}, "viewer"), "not_allowed"); self.assertEqual(self.go("show_out", {"id": l[0]["id"]}), "accepted"); self.assertIsNone(self.q.show.page(a, T)); self.assertEqual(self.go("show_out", {"id": l[0]["id"]}), "not_found")

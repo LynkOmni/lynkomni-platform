@@ -16,8 +16,8 @@ test("a comment is refused on the device already when it is empty, too long, pri
   assert.deepEqual(["", " ", "x".repeat(1001), "a@b.example", "+250 788 000 000", "٠٧٨٨٠٠٠٠٠٠", "In 2026 we sold 12 000"].map((x) => qyRemarkWhy(x, 0)), ["fields", "fields", "too_long", "private", "private", "private", null]); assert.equal(qyRemarkWhy("ok", QUERY_REG.passing.remarks_most), "full");
 });
 test("whoever opens the link reads, comments on one part, and finds no way into the business", () => {
-  const { v, w } = make(); v.page = "reading"; let h = v.draw(); assert.ok(h.includes("Please name the mill") && !h.includes("data-qy=\"go:")); v.act("remarkon:1"); v.f["rmtext"] = "write a@b.example"; v.act("remark"); assert.equal(v.note?.text, W["qy_why_private"]); assert.equal(w.reading!.remarks.length, 2);
-  v.f["rmtext"] = " Nice  title "; v.act("remark"); assert.deepEqual(w.reading!.remarks.at(-1), [1, "Nice title", w.today]); h = v.draw(); assert.ok(h.includes("Nice title") && !h.includes("qin-rmtext"));
+  const { v, w } = make(); v.page = "reading"; let h = v.draw(); assert.ok(h.includes("Please name the mill") && !h.includes("data-qy=\"go:")); v.act("remarkon:1"); v.f["rmtext"] = "write a@b.example"; v.act("remark"); assert.equal(v.note?.text, W["qy_why_private"]); assert.equal(w.reading!.remarks.length, 3);
+  v.f["rmtext"] = " Nice  title "; v.act("remark"); assert.deepEqual(w.reading!.remarks.at(-1), [1, "Nice title", w.today, 4, ""]); h = v.draw(); assert.ok(h.includes("Nice title") && !h.includes("qin-rmtext"));
   w.reading = null; assert.ok(v.draw().includes(W["qy_gs_end"]!)); const sent: unknown[] = [], o = make({ remark: (p: number, x: string) => { sent.push([p, x]); return "wait"; } }); o.v.page = "reading"; o.v.act("remarkon:0"); o.v.f["rmtext"] = "ok"; o.v.act("remark"); assert.deepEqual(sent, [[0, "ok"]]); assert.equal(o.v.note?.text, W["qy_why_wait"]);
 });
 test("a link is made by who may, only online, shows once, and is ended", () => {

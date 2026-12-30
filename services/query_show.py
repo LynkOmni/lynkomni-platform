@@ -10,8 +10,9 @@ import os
 import re
 import secrets
 import time
+import unicodedata
 
-from core.secrethash import lookup_digest
+from core.secrethash import code_hash, code_matches, lookup_digest
 from services import query as Q
 from services.query_keep import Refused, _today
 
@@ -41,17 +42,19 @@ class QueryShow:
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
-        s.db.execute("create table if not exists qy_show(id integer primary key, digest text unique, owner text, site text, name text, note text, parts text, lang text, by_who text, ends integer, made integer, page text)")
+        s.db.execute("create table if not exists qy_show(id integer primary key, digest text unique, owner text, site text, name text, note text, parts text, lang text, by_who text, ends integer, made integer, page text, word text, tries integer not null default 0, tried integer not null default 0)")
 
     def make(s, owner, role, by, site, d, now=None):
         """The code of a new link, once."""
         if role not in Q.REG["roles"]["approve"]: raise PermissionError("not_allowed")
         t, parts, name, note = Q._now(now), d["parts"], d["name"], d["note"]
         if not isinstance(parts, list) or not parts or len(set(parts)) != len(parts) or not set(parts) <= set(P["parts"]) or not isinstance(name, str) or len(name) > R["name_max"] or not isinstance(note, str) or len(note) > R["note_max"] or d["lang"] not in tongues(): raise ValueError("not_complete")
+        word = unicodedata.normalize("NFC", d["word"]) if isinstance(d.get("word"), str) and d["word"] else None
+        if word is not None and not R["word_least"] <= len(word) <= R["word_max"]: raise ValueError("not_complete")
         s.db.execute("delete from qy_show where ends<=?", (t,))
         if s.db.execute("select count(*) from qy_show where owner=?", (owner,)).fetchone()[0] >= R["most"]: raise ValueError("too_many")
         code = secrets.token_urlsafe(32)
-        s.db.execute("insert into qy_show(digest, owner, site, name, note, parts, lang, by_who, ends, made, page) values(?,?,?,?,?,?,?,?,?,0,null)", (lookup_digest(code), owner, site, name.strip(), note.strip(), json.dumps(parts), d["lang"], by, t + R["days"] * Q.DAY))
+        s.db.execute("insert into qy_show(digest, owner, site, name, note, parts, lang, by_who, ends, made, page, word) values(?,?,?,?,?,?,?,?,?,0,null,?)", (lookup_digest(code), owner, site, name.strip(), note.strip(), json.dumps(parts), d["lang"], by, t + R["days"] * Q.DAY, word and code_hash(word)))
         s.db.execute("insert into qy_log(owner, at, who, what, about) values(?,?,?,'show',?)", (owner, t, by, site)); s.db.commit()
         return code
 
@@ -62,7 +65,7 @@ class QueryShow:
 
     # ---- reading
     def list(s, owner, site, now=None):
-        return [{"id": i, "name": n, "by": b, "lang": l, "ends": time.strftime("%Y-%m-%d", time.gmtime(e))} for i, n, b, l, e in s.db.execute("select id, name, by_who, lang, ends from qy_show where owner=? and site=? and ends>? order by id", (owner, site, Q._now(now)))]
+        return [{"id": i, "name": n, "by": b, "lang": l, "ends": time.strftime("%Y-%m-%d", time.gmtime(e)), **({"locked": True} if w else {})} for i, n, b, l, e, w in s.db.execute("select id, name, by_who, lang, ends, word is not null from qy_show where owner=? and site=? and ends>? order by id", (owner, site, Q._now(now)))]
 
     def look(s, owner):
         """The logo and colour of the business where it has them; never a stand-in."""
@@ -76,7 +79,17 @@ class QueryShow:
                 if kind and len(b) <= R["logo_bytes"]: logo = f"data:image/{kind};base64,{base64.b64encode(b).decode()}"; break
         return {"logo": logo, "colour": (x["palette"] or {}).get("colour"), **more}
 
-    def page(s, code, now=None):
+    def _word(s, i, word, t):
+        """Why a link with a password does not open yet: asked for, wrong, or a pause after some wrong tries; None when it opens."""
+        kept, tries, tried = s.db.execute("select word, tries, tried from qy_show where id=?", (i,)).fetchone()
+        if kept is None: return None
+        if not isinstance(word, str) or not word: return "asked"
+        if tries >= R["word_tries"] and t - tried < R["word_wait"]: return "wait"
+        ok = len(word) <= R["word_max"] and code_matches(unicodedata.normalize("NFC", word), kept)
+        s.db.execute("update qy_show set tries=?, tried=? where id=?", (0 if ok else 1 if tries >= R["word_tries"] else tries + 1, t, i)); s.db.commit()
+        return None if ok else "wrong"
+
+    def page(s, code, now=None, word=None):
         """What the link shows now; None once it ended, was ended, or when the business left LynkQuery. The same figures serve everybody for some hours."""
         from services.query_check import node
         from services.query_screen import screen
@@ -84,6 +97,7 @@ class QueryShow:
         r = s.db.execute("select id, owner, site, name, note, parts, lang, ends, made, page from qy_show where digest=? and ends>?", (lookup_digest(code), t)).fetchone() if isinstance(code, str) and re.fullmatch(r"[\w-]{20,80}", code) else None
         if not r or not s.db.execute("select 1 from qy_site where owner=? and site=?", (r[1], r[2])).fetchone(): return None
         i, owner, site, name, note, parts, lang, ends, made, page = r
+        if shut := s._word(i, word, t): return {"locked": shut, "lang": lang}
         rest = s.q.rest.at(owner, t)
         if rest and rest["position"] == "off": return {"rest": rest}
         if page is None or t - made >= R["fresh_hours"] * 3600:

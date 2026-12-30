@@ -34,8 +34,17 @@ class Share(unittest.TestCase):
         code = self.make(); x = self.s.page(code, T); self.assertEqual((x["title"], x["parts"], x["until"], x["remarks"]), ("Rye page", ["Rye bread", "Baked every day.", "Order before noon."], "2027-01-24", []))
         self.assertIsNone(self.s.remark(code, 2, " Really  every day? ", T)); self.assertIsNone(self.s.remark(code, 0, "Good", T))
         for part, text, why in ((4, "a", "fields"), (-1, "a", "fields"), (True, "a", "fields"), (1, " ", "fields"), (1, "x" * 1001, "fields"), (1, 5, "fields"), (1, "write to ama@b.example", "private"), (1, "call +250 788 000 000", "private"), (1, "٠٧٨٨٠٠٠٠٠٠", "private")): self.assertEqual(self.s.remark(code, part, text, T), why, text)
-        self.assertEqual(self.s.page(code, T)["remarks"], [[2, "Really every day?", "2026-12-25"], [0, "Good", "2026-12-25"]]); l = self.s.list("m", SITE, T); self.assertEqual([(y["title"], y["by"], y["remarks"][0][1]) for y in l], [("Rye page", "Ama", "Really every day?")]); self.assertEqual(self.s.list("m2", SITE, T), [])
+        self.assertEqual(self.s.page(code, T)["remarks"], [[2, "Really every day?", "2026-12-25", 1, ""], [0, "Good", "2026-12-25", 2, ""]]); l = self.s.list("m", SITE, T); self.assertEqual([(y["title"], y["by"], y["remarks"][0][1]) for y in l], [("Rye page", "Ama", "Really every day?")]); self.assertEqual(self.s.list("m2", SITE, T), [])
         self.assertNotIn(code, json.dumps(self.q.db.execute("select * from qy_passed").fetchall()))
+
+    def test_another_wording_is_taken_over_or_left(self):
+        """By hand: two proposals for paragraph 2 and one for 3; the first is taken, the second left, the third taken. A paragraph with the own phone number may keep it; another one may not bring one."""
+        code = self.make(text=TEXT + "\nCall +250 788 000 000 to order."); go = lambda part, text, **k: self.s.remark(code, part, text, T, True)
+        self.assertEqual([go(p, x) for p, x in ((0, "All"), (1, "Rye bread"), (5, "x"), (1, "x" * 3001), (1, "Call +250 788 000 000"))], ["fields"] * 4 + ["private"]); self.assertEqual([go(p, x) for p, x in ((2, "Baked  each day."), (2, "Fresh."), (4, "Order at +250 788 000 000."))], [None] * 3)
+        i = self.s.list("m", SITE, T)[0]["id"]; say = lambda r, use, role="owner": self.go("wording", {"id": i, "remark": r, "use": use}, role)
+        self.assertEqual([say(1, True, "viewer"), say(1, True), say(1, True), say(2, False), say(3, True), say(9, True), say(2, True)], ["not_allowed", "accepted", "not_found", "accepted", "accepted", "not_found", "not_found"])
+        x = self.s.page(code, T); self.assertEqual(x["parts"], ["Rye bread", "Baked each day.", "Order before noon.", "Order at +250 788 000 000."]); self.assertEqual([r[4] for r in x["remarks"]], ["taken", "left", "taken"])
+        got = lambda owner, l: self.q.see.table(owner, "staff", SITE, [l], T)[0]["text"]; self.assertEqual(got("m", f"text:{i}"), "\n".join(x["parts"])); self.assertEqual([got("m", "text:99"), got("m", "text:x")], ["", ""])
 
     def test_a_flood_is_held_back_and_full_is_full(self):
         code = self.make()

@@ -3842,6 +3842,7 @@
  "phrases": {"pages": 2000, "words_most": 5, "letters_least": 4, "little": "about also been from have here into more only over than that their them then there these they this very were what when which will with your avec cette dans elle leur mais nous plus pour sans sont sous tous tout vers votre vous aber alle auch beim dass dein diese einen einer eine haben hier ihre ihrer mehr nach nicht oder sich sind unser unsere unter viele werden wird como cuando desde donde esta este esto hasta para pero porque sobre todo todos nossa nosso pela pelo seus suas alla anche come dalla dalle della delle gli nella nelle nostra nostro questa questo sono deze door hebben heeft maar naar niet onze voor worden zijn eller från för inte till vara från fra ikke og som vores dari dengan untuk yang pada adalah için daha veya bizim или для это как что при наши ваш від для або наш", "on_least": 2, "everywhere_pct": 90, "everywhere_from": 5, "shown": 30, "rule": "Groups of two to four words that stand on at least two own pages, counted in the texts of the last website check. A group never begins or ends with a very short word, never crosses the end of a sentence, and is left out when it stands on nearly every page, like a menu, or only as a part of a longer one. Languages that write without spaces are not counted."},
  "differ": {"words_least": 20, "words_pct": 10, "links_least": 2, "shown": 20, "rule": "Every page beside the website check before: its words, own pages that link to it, and taps from the start page. Small differences are left out."},
  "looser": {"least": 1000, "pct": 10, "most": 1000000, "shown": 10, "rule": "Own styles and scripts are read once after a check when their size changed, to count blanks at the beginning and end of lines, empty lines and notes. Only the number is kept. A usual saving, before packing."},
+ "month_low": { "used_pct": 80, "rule": "Told under What changed, and beside what is left on the plan, once this share of a month's number is used up: pages to read, research reports, and the questions each connected AI account may ask." },
  "watches": {"most": 10, "figures": ["health", "visits", "faults", "sites"], "ways": ["below", "above"], "highest": 1000000000, "rule": "Figures a business wants to be told about: looked at once a day and when the limit is set. Told once when the limit is passed, and again only after the figure was back in between. A figure that is not known passes nothing."},
  "alike_build": {"parts_most": 80, "parts_least": 3, "letters": 60, "same_pct": 80, "pages_least": 3, "fault_pct": 80, "shown": 10, "faults": 5, "rule": "Pages are built alike when four fifths of the parts of their frame (boxes, lists, forms with their class names, without numbers) are the same. A fault that stands on four fifths of such a group most likely sits in what they share, so one mend helps all of them. It is a sign, not a proof."},
  "tongue_sets": {"links": 60, "shown": 20, "rule": "Pages that name each other as the same page in another language, each with whether it names all the others that name it. Only pages of the own website that were read are judged."},
@@ -3968,10 +3969,11 @@
   "name_max": 80,
   "note_max": 1000,
   "fresh_hours": 6,
+  "word_least": 8, "word_max": 128, "word_tries": 5, "word_wait": 900,
   "logo_sizes": [256, 128, 512, 64],
   "logo_bytes": 200000,
   "address": "app.lynkomni.com/search-research/report#",
-  "rule": "A link that always shows the newest report of one website to whoever holds it, without signing in. Only an owner or a manager makes and ends it; it ends by itself after days. The code stands after the # of the address, is shown once and is kept only as a digest. Only the finished lines of the chosen parts leave the cloud. Nobody who looks is counted, named or written down. The logo and colour are the business's own, from its Brand look page."
+  "rule": "A link that always shows the newest report of one website to whoever holds it, without signing in. Only an owner or a manager makes and ends it; it ends by itself after days. The code stands after the # of the address, is shown once and is kept only as a digest. Only the finished lines of the chosen parts leave the cloud. Nobody who looks is counted, named or written down. The logo and colour are the business's own, from its Brand look page. The link may ask for a password the business chose, kept only scrambled; after some wrong tries it waits, and it is never deleted for them."
  },
  "passing": {
   "days": 30,
@@ -3979,10 +3981,11 @@
   "title_max": 120,
   "text_max": 20000,
   "remark_max": 1000,
+  "wording_max": 3000,
   "remarks_most": 200,
   "a_minute": 10,
   "address": "app.lynkomni.com/search-research/text#",
-  "rule": "A text that others read and comment on through a link, without signing in. Whoever may do research makes and ends it; after days the text, the link and the comments are deleted. The code stands after the # of the address, is shown once and is kept only as a digest. Nobody is asked for a name and nothing about who reads or writes is kept; a comment with an email address or a phone number is refused before it is kept."
+  "rule": "A text that others read and comment on through a link, without signing in. Whoever may do research makes and ends it; after days the text, the link and the comments are deleted. The code stands after the # of the address, is shown once and is kept only as a digest. Nobody is asked for a name and nothing about who reads or writes is kept; a comment with an email address or a phone number is refused before it is kept. Instead of a comment, somebody may propose another wording for one paragraph; the text changes only when somebody of the business takes it over."
  },
  "alike": {
   "days": 28,
