@@ -786,11 +786,11 @@ const { sha256, shaHex } = PART["sha256.js"];
 const { vvGroups } = PART["votevoter.js"];
 const VRUN = VOTE.running;
 const VR_DAY = 86400, VR_ADDRESS = /:\/\/|\bwww\.|[^\s@.]\.[a-z]{2,}\/|@[^\s@]+\.[a-z]{2,}|[a-z0-9-]\.(?:com|org|net|info|io|app|link|ly|me|co|xyz|online|site|page|web)\b/i;
-const vrText = (x) => String(x ?? "").split(/\s+/).filter(Boolean).join(" "), vrKey = (x) => vrText(x).toLowerCase(), vrLong = (x) => [...x].length;
+const vrTidy = (x) => String(x ?? "").split(/\s+/).filter(Boolean).join(" "), vrKey = (x) => vrTidy(x).toLowerCase(), vrLong = (x) => [...x].length;
 const vrMay = (right, what) => (VRUN.rights[right] ?? []).includes(what);
 /** Why own words cannot go like this, or null. Empty words mean: ours, in each voter's language. */
 function vrWordsProblem(subject, words) {
-    const M = VRUN.messages, s = vrText(subject), w = words.trim();
+    const M = VRUN.messages, s = vrTidy(subject), w = words.trim();
     if (!s && !w)
         return null;
     if (!s || vrLong(s) > M.subject_most)
@@ -819,13 +819,13 @@ function vrDayProblem(kind, at, now, opens, closes, others = []) {
 }
 /** Who gets a message: never by what somebody voted. */
 function vrToWhom(kind, to, group, people) {
-    const want = people.filter((x) => (to !== "group" || vrKey(x.group) === vrKey(group)) && !(kind === "reminder" && x.voted)), good = want.filter((x) => vrText(x.contact) && !x.failed);
+    const want = people.filter((x) => (to !== "group" || vrKey(x.group) === vrKey(group)) && !(kind === "reminder" && x.voted)), good = want.filter((x) => vrTidy(x.contact) && !x.failed);
     return { send: good.map((x) => x.ref), no_address: want.length - good.length };
 }
 const vrDayOf = (opens, now) => Math.max(0, Math.floor((now - opens) / VR_DAY)) + 1;
 /** How many voted on each day; a day with fewer than five is not shown, nor the one that would give it away. */
 function vrDays(days) { const g = vvGroups(days); return { days: Object.entries(g.shown).filter(([, n]) => n).map(([k, n]) => [Number(k), n]).sort((a, b) => a[0] - b[0]), hidden: g.hidden }; }
-function vrReason(reason) { const n = vrLong(vrText(reason)); return n >= VRUN.changes.reason.least && n <= VRUN.changes.reason.most ? null : "reason"; }
+function vrReason(reason) { const n = vrLong(vrTidy(reason)); return n >= VRUN.changes.reason.least && n <= VRUN.changes.reason.most ? null : "reason"; }
 function vrChangeProblem(c, refs) {
     if (!VRUN.changes.kinds.includes(c.kind))
         return "kind";
@@ -875,7 +875,7 @@ function vrLeaveOut(candidates, mode, rank, values, gone) {
     }
     return { names, values: out, had };
 }
-const vrPrint = (before, n, at, by, kind, words) => shaHex(sha256(new TextEncoder().encode([before, n, Math.trunc(at), vrText(by), kind, vrText(words)].join("\n"))));
+const vrPrint = (before, n, at, by, kind, words) => shaHex(sha256(new TextEncoder().encode([before, n, Math.trunc(at), vrTidy(by), kind, vrTidy(words)].join("\n"))));
 /** The number of the first line that does not fit the one before it, or 0. */
 function vrBookWrong(lines) { let before = ""; for (const [i, x] of lines.entries()) {
     if (x.n !== i + 1 || x.print !== vrPrint(before, i + 1, x.at, x.by, x.kind, x.words))
