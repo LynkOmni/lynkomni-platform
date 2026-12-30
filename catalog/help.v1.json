@@ -69,7 +69,6 @@
   {"id": "ad_report", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "about", "service": ""},
   {"id": "ad_stopped", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "about", "service": ""},
   {"id": "map_way", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "map"},
-  {"id": "map_offline", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "map"},
   {"id": "map_mistake", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "map"},
   {"id": "map_send", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "map"},
   {"id": "map_here", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "map"},

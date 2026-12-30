@@ -54,6 +54,16 @@ class PoliteYou(unittest.TestCase):
             with self.subTest(lang=lang):
                 self.assertEqual(wrong, [], f"{lang}: {len(wrong)} sentences use a familiar command; write the polite one")
 
+    def test_the_storefront_has_its_own_word_in_every_language(self):
+        # Storefront is a plain word (catalog/names.v1.json calls no product that): every language says its own
+        for path in sorted(glob.glob(os.path.join(ROOT, "web", "shell", "i18n", "*.json"))):
+            lang = os.path.basename(path)[:-5]
+            if lang == "en":
+                continue
+            wrong = [f"{p}: {k}: {t[:90]}" for p, k, t in texts(lang) if "storefront" in t.lower()]
+            with self.subTest(lang=lang):
+                self.assertEqual(wrong, [], f"{lang}: write the language's own word for Storefront (web/shell side_storefront)")
+
 
 if __name__ == "__main__":
     unittest.main()

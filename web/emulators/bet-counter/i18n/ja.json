@@ -142,7 +142,7 @@
   "bt_step_checking": "確認中",
   "bt_step_paid": "払戻済み",
   "bt_step_referred": "回送済み",
-  "bt_storefront": "Storefront ページ",
+  "bt_storefront": "ストアフロントのページ",
   "bt_take": "現金で {amount} を受け取ってください。",
   "bt_take_momo": "お客様はモバイルマネーで {amount} を支払います。",
   "bt_ticket": "券 {code}",

@@ -671,7 +671,7 @@
   "ws_mk_law": "연령 제한 상품, 의약품, 따뜻한 음식은 각 나라의 규정을 따릅니다.",
   "ws_mk_lead": "상점, 판매자, 공급업체를 찾고 한곳에서 모두에게서 구매하세요.",
   "ws_mk_sell": "마켓에서 판매하기",
-  "ws_mk_sell_text": "Storefront를 열면 판매 상품이 여기에 나타납니다.",
+  "ws_mk_sell_text": "스토어프런트를 열면 판매 상품이 여기에 나타납니다.",
   "ws_month": "월 {price}",
   "ws_monthly": "월간",
   "ws_months_free": "{n}개월 무료",

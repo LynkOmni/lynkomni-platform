@@ -142,7 +142,7 @@
   "bt_step_checking": "กำลังตรวจสอบ",
   "bt_step_paid": "จ่ายแล้ว",
   "bt_step_referred": "ส่งต่อแล้ว",
-  "bt_storefront": "หน้า Storefront",
+  "bt_storefront": "เพจหน้าร้าน",
   "bt_take": "ตอนนี้รับเงินสด {amount}",
   "bt_take_momo": "ลูกค้าจ่าย {amount} ด้วยเงินมือถือ",
   "bt_ticket": "ตั๋ว {code}",
