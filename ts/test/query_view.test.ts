@@ -225,3 +225,8 @@ test("before and after one page, by hand", () => {
   v.act("go:visitors"); let h = plain(), part = h.slice(h.indexOf("Before and after one page")); assert.match(part, /Where they came from<\/h3><ul class="qv-bars"><li><span>\/<\/span><b>30 · 75%<\/b>.*?<span>\/cakes<\/span><b>10 · 25%/); assert.match(part, /Where people go next<\/h3><ul class="qv-bars"><li><span>\/order<\/span><b>12 · 75%<\/b><i[^>]*><\/i><\/li><\/ul>/, "/x has too few people to be told");
   v.f["erpage"] = "/cakes"; h = plain(); part = h.slice(h.indexOf("Before and after one page")); assert.match(part, /<span>\/<\/span><b>9 · 100%<\/b>[\s\S]*?Where people go next<\/h3><ul class="qv-bars"><li><span>\/rye<\/span><b>10 · 100%/);
 });
+test("kinds of pages assistants use, read for one question, and a page planned for it", () => {
+  const v = make(), plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""), part = (): string => { const h = plain(), i = h.indexOf("Kinds of pages that assistants use"); return h.slice(i, i + 3500); }; v.act("go:answers"); assert.match(part(), /<span>One product<\/span><b>1<\/b><i style="inline-size:100%/, "one of the five was read for a word already"); assert.match(part(), /Not read yet: 4/); assert.doesNotMatch(part().split("</section>")[0]!, /Plan a page that answers/);
+  v.act("etread"); const h = part(); assert.match(h, /Not read yet: 2/, "three pages belong to the question"); assert.match(h, /<span>List of products<\/span><b>1<\/b><i style="inline-size:33%/); assert.match(h, /Plan a page that answers this question/);
+  v.act("etplan"); const w = plain(); assert.match(w, /<option value="where can i buy rye bread in kigali" selected>/); assert.match(w, /prices · on 3 pages/, "the plan is made from the pages the assistants use");
+});
