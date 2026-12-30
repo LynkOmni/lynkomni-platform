@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "Ein Artikel steht doppelt da. Behalten Sie eine Zeile je Artikel.",
   "cr_add_rule": "Eine Woche kostet sechs Tage. 200 km am Tag sind enthalten.",
   "cr_age": "Alter des Fahrers",
+  "cr_beg_rule": "Für diese Mieten ist die kostenlose Stornierung vorbei. Nichts ändert sich, bis Sie zustimmen. Ihre Zustimmung gilt einen Tag.",
+  "cr_beg_title": "Bittet um eine Änderung",
+  "cr_beg_yes": "Zustimmen",
   "cr_branch_new": "Neue Filiale",
   "cr_branches": "Filialen",
   "cr_charge_clean": "Reinigung berechnen",

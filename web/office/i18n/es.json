@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "Un artículo aparece dos veces. Deje una fila por artículo.",
   "cr_add_rule": "Una semana cuesta seis días. Incluye 200 km al día.",
   "cr_age": "Edad del conductor",
+  "cr_beg_rule": "La cancelación gratuita ya terminó para estos alquileres. Nada cambia hasta que aceptes. Tu aceptación vale un día.",
+  "cr_beg_title": "Pide un cambio",
+  "cr_beg_yes": "Aceptar",
   "cr_branch_new": "Nueva sucursal",
   "cr_branches": "Sucursales",
   "cr_charge_clean": "Cobrar la limpieza",

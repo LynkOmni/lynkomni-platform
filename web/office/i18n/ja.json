@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "同じ商品が2回あります。商品ごとに1行にしてください。",
   "cr_add_rule": "1週間は6日分の料金です。1日200キロまで含まれます。",
   "cr_age": "運転者の年齢",
+  "cr_beg_rule": "これらのレンタルは無料キャンセルの期間が終わっています。承諾するまで何も変わりません。承諾は1日間有効です。",
+  "cr_beg_title": "変更を希望しています",
+  "cr_beg_yes": "承諾する",
   "cr_branch_new": "新しい支店",
   "cr_branches": "支店",
   "cr_charge_clean": "清掃代を請求する",

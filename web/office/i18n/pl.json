@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "Produkt występuje dwa razy. Zostaw jeden wiersz na produkt.",
   "cr_add_rule": "Tydzień kosztuje sześć dni. W cenie jest 200 km dziennie.",
   "cr_age": "Wiek kierowcy",
+  "cr_beg_rule": "Bezpłatne anulowanie tych wynajmów już się skończyło. Nic się nie zmieni, dopóki się nie zgodzisz. Twoja zgoda jest ważna jeden dzień.",
+  "cr_beg_title": "Prosi o zmianę",
+  "cr_beg_yes": "Zgadzam się",
   "cr_branch_new": "Nowy oddział",
   "cr_branches": "Oddziały",
   "cr_charge_clean": "Dolicz sprzątanie",

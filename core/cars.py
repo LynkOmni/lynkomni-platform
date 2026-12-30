@@ -286,6 +286,19 @@ class Cars:
         r.pop("want", None)
         if x is not None: r["want"] = {"ask": x, "now": now}
         s._t("rentals", i); return {"ok": True}
+    def beg(s, i, x, now):
+        """After free cancelling has ended the business has to say yes first; None: the person takes it back."""
+        r = s.rental(i)
+        if not r or r["state"] != "confirmed": return no("state")
+        r.pop("beg", None)
+        if x is not None: r["beg"] = {"ask": x, "now": now, "ok": None, "t": s.now()}
+        s._t("rentals", i); return {"ok": True}
+    def begged(s, i, yes, by):
+        """The business's answer; a yes stands for a day."""
+        r = s.rental(i)
+        if not s.may(by, "desk"): return no("not_allowed")
+        if not r or r["state"] != "confirmed" or (r.get("beg") or {"ok": 0})["ok"] is not None or yes not in (True, False): return no("state")
+        r["beg"] |= {"ok": yes, "t": s.now()}; s._t("rentals", i); return {"ok": True}
     def ready(s, i, stated):
         """Checking in from home in the last three days, once the terms are read. Where the business has it, the key waits without a desk."""
         r = s.rental(i)

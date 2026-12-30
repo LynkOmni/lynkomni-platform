@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "An rubuta kaya sau biyu. Bar layi ɗaya ga kowane kaya.",
   "cr_add_rule": "Mako farashin kwana shida ne. An haɗa km 200 a rana.",
   "cr_age": "Shekarun direba",
+  "cr_beg_rule": "Lokacin soke wa kyauta ya ƙare ga waɗannan haya. Babu abin da zai canza sai kun yarda. Yardarku tana aiki kwana ɗaya.",
+  "cr_beg_title": "Yana neman sauyi",
+  "cr_beg_yes": "Yarda",
   "cr_branch_new": "Sabon reshe",
   "cr_branches": "Rassa",
   "cr_charge_clean": "Caji tsaftacewa",

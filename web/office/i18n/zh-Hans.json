@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "有商品重复出现。每个商品只保留一行。",
   "cr_add_rule": "一周按六天收费。每天包含200公里。",
   "cr_age": "驾驶人年龄",
+  "cr_beg_rule": "这些租赁的免费取消期已过。在您同意之前，什么都不会改变。您的同意有效期为一天。",
+  "cr_beg_title": "请求更改",
+  "cr_beg_yes": "同意",
   "cr_branch_new": "新分店",
   "cr_branches": "分店",
   "cr_charge_clean": "收取清洁费",

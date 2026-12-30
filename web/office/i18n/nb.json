@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "En vare står to ganger. Behold én rad for hver vare.",
   "cr_add_rule": "En uke koster seks dager. 200 km per dag er inkludert.",
   "cr_age": "Førerens alder",
+  "cr_beg_rule": "Gratis avbestilling er over for disse leieavtalene. Ingenting endres før du sier ja. Ditt ja gjelder i én dag.",
+  "cr_beg_title": "Ber om en endring",
+  "cr_beg_yes": "Si ja",
   "cr_branch_new": "Ny avdeling",
   "cr_branches": "Avdelinger",
   "cr_charge_clean": "Belast rengjøringen",

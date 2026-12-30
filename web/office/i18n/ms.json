@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "Satu barang disenaraikan dua kali. Kekalkan satu baris bagi setiap barang.",
   "cr_add_rule": "Seminggu berharga enam hari. 200 km sehari disertakan.",
   "cr_age": "Umur pemandu",
+  "cr_beg_rule": "Pembatalan percuma untuk sewaan ini sudah tamat. Tiada apa yang berubah sehingga anda bersetuju. Persetujuan anda sah selama sehari.",
+  "cr_beg_title": "Meminta perubahan",
+  "cr_beg_yes": "Setuju",
   "cr_branch_new": "Cawangan baharu",
   "cr_branches": "Cawangan",
   "cr_charge_clean": "Caj pembersihan",

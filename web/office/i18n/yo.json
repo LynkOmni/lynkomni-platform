@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "A kọ ọjà kan lẹ́ẹ̀mejì. Fi ìlà kan sílẹ̀ fún ọjà kọ̀ọ̀kan.",
   "cr_add_rule": "Ọ̀sẹ̀ kan jẹ́ iye ọjọ́ mẹ́fà. Km 200 lójúmọ́ wà nínú rẹ̀.",
   "cr_age": "Ọjọ́ orí awakọ̀",
+  "cr_beg_rule": "Àkókò ìfagilé ọ̀fẹ́ ti parí fún àwọn ìyálò wọ̀nyí. Kò sí ohun tó máa yí padà títí ẹ ó fi gbà. Ìfọwọ́sí yín wà fún ọjọ́ kan.",
+  "cr_beg_title": "Ó ń béèrè àyípadà",
+  "cr_beg_yes": "Gbà",
   "cr_branch_new": "Ẹ̀ka tuntun",
   "cr_branches": "Àwọn ẹ̀ka",
   "cr_charge_clean": "Gba owó ìmọ́tótó",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "O se oloa ua faalua ona lisi. Taofi se laina e tasi mo oloa taitasi.",
   "cr_add_rule": "O le vaiaso e tutusa ma aso e ono. E aofia ai le 200 km i le aso.",
   "cr_age": "Tausaga o le avetaʻavale",
+  "cr_beg_rule": "Ua uma le taimi e soloia ai fua nei mautotogi. E leai se mea e suia seʻia e ioe. E aoga lau ioe mo le aso e tasi.",
+  "cr_beg_title": "Ua talosaga mo se suiga",
+  "cr_beg_yes": "Ioe",
   "cr_branch_new": "Lālā fou",
   "cr_branches": "Lālā",
   "cr_charge_clean": "Totogi le faʻamamaina",

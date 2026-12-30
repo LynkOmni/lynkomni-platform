@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "Un article figure deux fois. Gardez une ligne par article.",
   "cr_add_rule": "Une semaine coûte six jours. 200 km par jour sont compris.",
   "cr_age": "Âge du conducteur",
+  "cr_beg_rule": "L'annulation gratuite est terminée pour ces locations. Rien ne change tant que vous n'acceptez pas. Votre accord vaut un jour.",
+  "cr_beg_title": "Demande un changement",
+  "cr_beg_yes": "Accepter",
   "cr_branch_new": "Nouvelle agence",
   "cr_branches": "Agences",
   "cr_charge_clean": "Facturer le nettoyage",

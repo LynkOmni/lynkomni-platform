@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "같은 상품이 두 번 있습니다. 상품마다 한 줄만 두세요.",
   "cr_add_rule": "일주일은 6일 가격입니다. 하루 200킬로미터가 포함됩니다.",
   "cr_age": "운전자 나이",
+  "cr_beg_rule": "이 대여는 무료 취소 기간이 끝났습니다. 동의하기 전에는 아무것도 바뀌지 않습니다. 동의는 하루 동안 유효합니다.",
+  "cr_beg_title": "변경을 요청했습니다",
+  "cr_beg_yes": "동의하기",
   "cr_branch_new": "새 지점",
   "cr_branches": "지점",
   "cr_charge_clean": "청소비 청구하기",

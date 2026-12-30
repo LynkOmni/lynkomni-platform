@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "Dalawang beses nakalista ang isang item. Isang hanay lang bawat item.",
   "cr_add_rule": "Anim na araw ang presyo ng isang linggo. Kasama ang 200 km kada araw.",
   "cr_age": "Edad ng tsuper",
+  "cr_beg_rule": "Tapos na ang libreng pagkansela para sa mga rentang ito. Walang magbabago hangga't hindi ka pumapayag. May bisa ang pagpayag mo nang isang araw.",
+  "cr_beg_title": "Humihiling ng pagbabago",
+  "cr_beg_yes": "Pumayag",
   "cr_branch_new": "Bagong sangay",
   "cr_branches": "Mga sangay",
   "cr_charge_clean": "Singilin ang paglilinis",

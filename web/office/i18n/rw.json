@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "Ikintu cyanditswe kabiri. Siga umurongo umwe kuri buri kintu.",
   "cr_add_rule": "Icyumweru ni igiciro cy’iminsi itandatu. Harimo km 200 ku munsi.",
   "cr_age": "Imyaka y’umushoferi",
+  "cr_beg_rule": "Igihe cyo guhagarika ku buntu cyarangiye kuri ubu bukode. Nta gihinduka utaremera. Kwemera kwawe kumara umunsi umwe.",
+  "cr_beg_title": "Arasaba impinduka",
+  "cr_beg_yes": "Emera",
   "cr_branch_new": "Ishami rishya",
   "cr_branches": "Amashami",
   "cr_charge_clean": "Ishyuza isuku",

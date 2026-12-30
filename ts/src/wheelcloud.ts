@@ -40,7 +40,7 @@ export class WheelCloud {
   /** Every rental as the cloud has it now. What a change would cost stays until it is done or put aside. */
   mirror(): void {
     const O = this.W.O, had = new Map(O.orders.map((o) => [o.id, o])); O.orders = [];
-    for (const s of this.W.shops) for (const r of s.C.rentals.values()) if (r.customer === this.h.me) { O.orders.push(this.order(s, r, had.get(r.id))); this.W.rides.set(r.id, this.ride(s, r)); had.delete(r.id); }
+    for (const s of this.W.shops) for (const r of s.C.rentals.values()) if (r.customer === this.h.me) { O.orders.push(this.begged(this.order(s, r, had.get(r.id)), r)); this.W.rides.set(r.id, this.ride(s, r)); had.delete(r.id); }
     for (const o of had.values()) { this.waits.delete(o.id); O.orders.push({ ...o, state: o.state === "cancelled" ? "cancelled" : "ended", next: null }); }
   }
   private ride(s: WsShop, r: CrRental): ReturnType<LiveWheels["rides"]["get"]> & object {
@@ -68,13 +68,15 @@ export class WheelCloud {
   async book(id: string, later = false): Promise<boolean> { return !!(await this.step(id, "book", later ? { later } : {})); }
   /** Other days, another car, another place, or something more: the cloud says what it costs, and nothing changes yet. */
   async look(id: string, tag: "days" | "car" | "extras", ask: Partial<CrAsk>): Promise<boolean> {
-    const r = await this.C.tell(this.C.shop(id), "change", { order: id, ask }), o = this.W.O.get(id); if (!r || !o) return false; const now = r["now"] as number, extras = [...(ask.adds ?? o.extras.filter((e) => !e.kind.startsWith("protect_"))).map((e) => ({ kind: e.kind, n: e.n, amount: 0 })), ...(ask.protect && ask.protect !== "basic" ? [{ kind: `protect_${ask.protect}`, n: 1, amount: 0 }] : o.extras.filter((e) => e.kind.startsWith("protect_")))];
-    this.looks.set(id, { ask, now }); o.asked = ""; o.next = { tag, base: o.base, extras, at: ask.from ?? o.at, was: r["was"] as number, now, ask: r["ask"] as number, free: true, paying: false, apply: () => null }; return true;
+    const r = await this.C.tell(this.C.shop(id), "change", { order: id, ask }), o = this.W.O.get(id); if (!r || !o) return false; this.looks.set(id, { ask, now: r["now"] as number }); o.asked = ""; o.next = this.next(o, tag, ask, { was: r["was"] as number, now: r["now"] as number, ask: r["ask"] as number }, r["house"] !== true); return true;
   }
+  private next(o: SoOrder, tag: string, ask: Partial<CrAsk>, m: { was: number; now: number; ask: number }, free: boolean): NonNullable<SoOrder["next"]> { const extras = [...(ask.adds ?? o.extras.filter((e) => !e.kind.startsWith("protect_"))).map((e) => ({ kind: e.kind, n: e.n, amount: 0 })), ...(ask.protect && ask.protect !== "basic" ? [{ kind: `protect_${ask.protect}`, n: 1, amount: 0 }] : o.extras.filter((e) => e.kind.startsWith("protect_")))]; return { tag, base: o.base, extras, at: ask.from ?? o.at, ...m, free, paying: false, apply: () => null }; }
+  /** What was asked of the company after free cancelling has ended, and its answer, on any phone. */
+  private begged(o: SoOrder, r: CrRental): SoOrder { const g = r.beg; if (!g || o.state !== "booked" || o.next?.paying) return o; if (g.ok === false) return { ...o, asked: "no", next: null }; const had = r.paid.reduce((n, p) => n + p.amount, 0) - r.back.reduce((n, b) => n + b.amount, 0) - r.owed_back; this.looks.set(o.id, { ask: g.ask, now: g.now }); return { ...o, asked: g.ok ? "" : "sent", next: this.next(o, g.ask.from !== undefined || g.ask.to !== undefined || g.ask.back !== undefined ? "days" : "car", g.ask, { was: r.quote.total, now: g.now, ask: had ? Math.max(0, g.now - had) : 0 }, !!g.ok) }; }
   /** Yes to exactly the price that was seen: done at once, or when it is paid. */
-  async yes(id: string): Promise<OcPay | "done" | null> { const l = this.looks.get(id); if (!l) return null; const r = await this.step(id, "change", { ask: l.ask, now: l.now }), p = this.link(id, r); if (!p) { this.forget(id); return r ? "done" : null; } const n = this.W.O.get(id)?.next; if (n) n.paying = true; return p; }
+  async yes(id: string): Promise<OcPay | "done" | null> { const l = this.looks.get(id); if (!l) return null; const r = await this.step(id, "change", { ask: l.ask, now: l.now }), p = this.link(id, r); if (r?.["wait"]) return "done"; if (!p) { this.forget(id); return r ? "done" : null; } const n = this.W.O.get(id)?.next; if (n) n.paying = true; return p; }
   private forget(id: string): void { const o = this.W.O.get(id); if (o) o.next = null; this.looks.delete(id); this.waits.delete(id); }
-  async drop(id: string): Promise<void> { const paying = this.W.O.get(id)?.next?.paying; this.forget(id); if (paying) await this.step(id, "drop"); }
+  async drop(id: string): Promise<void> { const paying = this.W.O.get(id)?.next?.paying || this.C.shops.get(this.C.shop(id))?.C.rentals.get(id)?.beg; this.forget(id); if (paying) await this.step(id, "drop"); }
   /** What cancelling costs now, by the rules that were shown at booking. The cloud says the same or does nothing. */
   cost(id: string): { fee: number; back: number } | null { const x = this.W.rides.get(id), C = x && this.W.shop(x.shop)?.C, r = C?.rentals.get(id); if (!C || !r || r.state !== "confirmed") return null; const fee = C.fee(r), had = C.paidIn(r) - r.back.reduce((n, b) => n + b.amount, 0) - r.owed_back; return { fee: Math.min(fee, Math.max(0, had)), back: Math.max(0, had - fee) }; }
   async cancel(id: string, back: number): Promise<boolean> { return !!(await this.step(id, "cancel", { back })); }

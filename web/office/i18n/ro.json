@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "Un articol apare de două ori. Păstrați câte un rând pentru fiecare articol.",
   "cr_add_rule": "O săptămână costă șase zile. Sunt incluși 200 km pe zi.",
   "cr_age": "Vârsta șoferului",
+  "cr_beg_rule": "Anularea gratuită s-a încheiat pentru aceste închirieri. Nimic nu se schimbă până nu acceptați. Acordul dumneavoastră este valabil o zi.",
+  "cr_beg_title": "Cere o schimbare",
+  "cr_beg_yes": "Accept",
   "cr_branch_new": "Filială nouă",
   "cr_branches": "Filiale",
   "cr_charge_clean": "Taxează curățarea",

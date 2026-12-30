@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "Một mặt hàng bị ghi hai lần. Giữ một dòng cho mỗi mặt hàng.",
   "cr_add_rule": "Một tuần tính giá sáu ngày. Gồm 200 km mỗi ngày.",
   "cr_age": "Tuổi người lái",
+  "cr_beg_rule": "Đã hết thời gian hủy miễn phí cho các lượt thuê này. Không có gì thay đổi cho đến khi bạn đồng ý. Sự đồng ý của bạn có hiệu lực một ngày.",
+  "cr_beg_title": "Muốn thay đổi",
+  "cr_beg_yes": "Đồng ý",
   "cr_branch_new": "Chi nhánh mới",
   "cr_branches": "Chi nhánh",
   "cr_charge_clean": "Tính tiền vệ sinh",

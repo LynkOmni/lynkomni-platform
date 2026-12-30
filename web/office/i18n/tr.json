@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "6ab1da5162c22b9ccbf7ab3a43256af94008479d2641d747fd54b6558d70371d",
+ "source_sha256": "2e3b5cd01bf0a0608e14f79665a8f006d99fb6dff566774d4b4190e3c4176e73",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -2976,6 +2976,9 @@
   "cpq_why_twice": "Bir ürün iki kez yazılmış. Her ürün için bir satır bırakın.",
   "cr_add_rule": "Bir hafta altı gün fiyatınadır. Günde 200 km dahildir.",
   "cr_age": "Sürücünün yaşı",
+  "cr_beg_rule": "Bu kiralamalar için ücretsiz iptal süresi bitti. Siz kabul edene kadar hiçbir şey değişmez. Onayınız bir gün geçerlidir.",
+  "cr_beg_title": "Değişiklik istiyor",
+  "cr_beg_yes": "Kabul et",
   "cr_branch_new": "Yeni şube",
   "cr_branches": "Şubeler",
   "cr_charge_clean": "Temizliği ücretlendir",

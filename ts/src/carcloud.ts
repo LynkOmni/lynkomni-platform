@@ -27,6 +27,7 @@ class DeskCars extends LiveCars {
   override fixed(by: string): CrRes { return this.once.run(this, "fixed", by, [], () => super.fixed(by)); }
   override seen(id: string, by: string): CrRes { return this.once.run(this, "seen", by, [id], () => super.seen(id, by)); }
   override noShow(id: string, by: string): ReturnType<LiveCars["noShow"]> { return this.once.run(this, "no_show", by, [id], () => super.noShow(id, by)); }
+  override begged(id: string, yes: boolean, by: string): CrRes { return this.once.run(this, "begged", by, [id, yes], () => super.begged(id, yes, by)); }
   override cancel(id: string, who: string): ReturnType<LiveCars["cancel"]> { return this.once.run(this, "cancel", who, [id], () => super.cancel(id, who)); }
   override deposit(...a: Parameters<LiveCars["deposit"]>): ReturnType<LiveCars["deposit"]> { return this.once.run(this, "deposit", this.by, a, () => super.deposit(...a)); }
   override released(...a: Parameters<LiveCars["released"]>): CrRes { return this.once.run(this, "released", this.by, a, () => super.released(...a)); }

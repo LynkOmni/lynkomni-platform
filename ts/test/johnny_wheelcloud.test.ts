@@ -5,6 +5,7 @@ import { test } from "node:test";
 import type { BcLook } from "../src/bookcust.js";
 import type { MpAsked } from "../src/bookmore.js";
 import { cqOpen } from "../src/carpractice.js";
+import type { LiveCars } from "../src/carlive.js";
 import type { CqOpen } from "../src/carpractice.js";
 import type { PracticeMoney } from "../src/moneypractice.js";
 import type { SoOrder } from "../src/shoporder.js";
@@ -63,4 +64,10 @@ test("WCL-08 the cover, a lender and a gift beside a rented car", async () => {
 test("WCL-09 nothing today: booked, due two days before free cancelling ends, and it ends by itself when nobody pays", async () => {
   const { X, did, W, act, o, pay, one } = await world(), P = X.part; await one("Kite 3"); has(P.html(), /value="later"/); P.input("how", "later", true); await act("pay"); assert.equal(did.at(-1), null); assert.deepEqual([o().state, o().how, o().due], ["booked", "later", o().at - 3 * 86_400], "free until a day before, and two days before that"); has(P.html(), /bc_st_due/); await act("again"); await pay("l1"); assert.equal(P.W.O.open(o()), 0); assert.equal(o().how, "now");
   P.start("car", "2027-03-08"); await one("Kite 3"); P.input("how", "later", true); await act("pay"); const id = o().id; W.now = o().due! + 1; await X.Q.C.open("citycars"); assert.notEqual(P.W.O.get(id)!.state, "booked"); assert.equal(P.W.O.get(id)!.owed, 0);
+});
+test("WCL-10 after free cancelling has ended the company says yes first, and only then it is changed or paid", async () => {
+  const { X, W, act, o, ask, pay, one, did } = await world(), P = X.part, E = (X.Q as unknown as { S: { m: string; by: string; E: LiveCars }[] }).S.find((s) => s.m === "citycars")!; await one("Kite 3"); await act("pay"); await pay("r1"); W.now = o().at - 20 * 3600; const id = o().id, own = id.slice(9), n = did.length;
+  const wish = async (day: string): Promise<void> => { await act("open:days"); P.input("t.until", day, false); await act("see:days"); }; await wish("2027-03-12"); has(P.html(), /bc_st_n_house/); has(P.html(), /bc_st_n_ask/); const now = o().next!.now; await act(`yes:${now}`); has(P.html(), /bc_st_n_asked/); assert.equal(did.slice(n).some((x) => x?.do === "pay"), false); hasNo(P.html(), /mp:yes/);
+  assert.ok(E.E.begged(own, true, E.by).ok); await X.Q.C.open("citycars"); X.fill(); has(P.html(), /bc_st_n_yes/); await act(`yes:${now}`); assert.equal(ask().amount, now - 8_496); await pay("r2"); assert.equal(P.W.O.total(o()), now); assert.equal(o().next, null);
+  await wish("2027-03-13"); await act(`yes:${o().next!.now}`); assert.ok(E.E.begged(own, false, E.by).ok); await X.Q.C.open("citycars"); X.fill(); has(P.html(), /bc_st_n_no/); assert.equal(P.W.O.total(o()), now); assert.equal(o().id, id);
 });
