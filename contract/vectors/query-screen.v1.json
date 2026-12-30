@@ -459,7 +459,9 @@
       "by": "Keza",
       "approved_by": null,
       "live_at": null,
-      "reason": null
+      "reason": null,
+      "from": null,
+      "until": null
      },
      {
       "site": "ama-cafe.example",
@@ -471,7 +473,9 @@
       "by": "LynkAssist",
       "approved_by": null,
       "live_at": null,
-      "reason": null
+      "reason": null,
+      "from": null,
+      "until": null
      },
      {
       "site": "ama-cafe.example",
@@ -483,7 +487,9 @@
       "by": "LynkAssist",
       "approved_by": null,
       "live_at": null,
-      "reason": null
+      "reason": null,
+      "from": null,
+      "until": null
      }
     ],
     "log": [

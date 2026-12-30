@@ -404,6 +404,7 @@
    "CCBot",
    "Perplexity-User",
    "Claude-User",
+   "Google-Agent",
    "DuckAssistBot",
    "MistralAI-User",
    "meta-externalagent",
@@ -446,7 +447,7 @@
    "ip": ["clientip", "c-ip", "cliip", "remote_addr", "remoteip", "client_ip", "clienthost", "remote_ip", "ip"],
    "time": ["edgestarttimestamp", "date", "timestamp", "startutc", "time_iso8601", "@timestamp", "datetime", "time", "msec", "ts", "reqtimesec"]
   },
-  "search": ["Googlebot", "bingbot", "YandexBot", "Baiduspider", "DuckDuckBot", "Applebot"], "assistant": ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "DuckAssistBot", "MistralAI-User", "meta-externalagent", "meta-externalfetcher", "meta-webindexer", "Amazonbot"], "page_weeks": 60, "page_rule": "Which own pages search robots read, as totals for each page and week, only for pages the website check knows and never for a visit whose address shows that the name is false. A page counts as not read only when the log reaches back the whole 28 days.", "batch_bytes": 5000000,
+  "search": ["Googlebot", "bingbot", "YandexBot", "Baiduspider", "DuckDuckBot", "Applebot"], "assistant": ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Agent", "PerplexityBot", "Perplexity-User", "DuckAssistBot", "MistralAI-User", "meta-externalagent", "meta-externalfetcher", "meta-webindexer", "Amazonbot"], "page_weeks": 60, "page_rule": "Which own pages search robots read, as totals for each page and week, only for pages the website check knows and never for a visit whose address shows that the name is false. A page counts as not read only when the log reaches back the whole 28 days.", "batch_bytes": 5000000,
   "batch_open_bytes": 50000000,
   "line_letters": 20000,
   "days_back": 7,
@@ -514,7 +515,7 @@
    "undone": [],
    "refused": []
   },
-  "undo_days": 90,
+  "days_ahead": 366, "undo_days": 90,
   "by_script": [
    "title",
    "description",

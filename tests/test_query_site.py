@@ -30,6 +30,17 @@ class Site(unittest.TestCase):
     def run_all(self, now):
         for i in range(40): self.q.check.step(now + i * 30)
 
+    def test_a_change_for_some_days_only(self):
+        """By hand, today is day 0: a title for good; then one for days 2 to 4. Day 0 and 1 the first, 2 to 4 the second, from 5 on the first again. Undone, the second never comes, and the first stays."""
+        x = {"page": F + "rye", "check": "title"}; day = lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T + n * Q.DAY)); said = lambda n: self.s.shown(self.key, T + n * Q.DAY).get("/rye", {}).get("title")
+        def live(to, **days): self.go("fix", before="Rye", after=to, **x); self.go("fix_move", to="approved", who="Joel", **x); return self.go("fix_move", to="live", who="Joel", **days, **x)
+        self.assertEqual(live("Fresh rye"), "accepted"); self.assertEqual(said(0), "Fresh rye")
+        for bad in ({"from": day(-1)}, {"until": day(-1)}, {"from": day(4), "until": day(2)}, {"from": "2026-13-01"}, {"until": day(400)}, {"from": 5}): self.assertEqual(live("Sale", **bad), "not_complete", bad)
+        self.assertEqual(self.go("fix_move", to="live", who="Joel", **{"from": day(2), "until": day(4)}, **x), "accepted"); self.assertEqual([said(n) for n in range(7)], ["Fresh rye"] * 2 + ["Sale"] * 3 + ["Fresh rye"] * 2)
+        f = self.s.fixes("m", S)[-1]; self.assertEqual((f["from"], f["until"], f["live_at"]), (day(2), day(4), T - T % Q.DAY + 2 * Q.DAY)); self.assertEqual(self.go("fix_move", to="undone", who="Joel", now=T + Q.DAY, **x), "accepted"); self.assertEqual([said(n) for n in range(5)], ["Fresh rye"] * 5)
+        # over: the first is the one to undo again, and a new draft can be written
+        self.assertEqual(live("Sale", until=day(1)), "accepted"); self.assertEqual((said(1), said(2)), ("Sale", "Fresh rye")); self.assertEqual(self.go("fix_move", to="undone", who="Joel", now=T + 3 * Q.DAY, **x), "accepted"); self.assertEqual([y["state"] for y in self.s.fixes("m", S)], ["undone", "undone", "live"]); self.assertIsNone(said(3))
+
     def test_speed_is_a_total_and_too_few_say_nothing(self):
         o = "https://bakery.example"; send = lambda b, origin=o: self.s.speed(self.key, origin, B, json.dumps(b).encode(), T); one = {"page": "/rye", "kind_of_device": "phone", "shown": 1900, "answered": 90, "jumped": 0}
         send(one); self.assertEqual(self.q.db.execute("select count(*) from qy_speed").fetchone()[0], 0, "a page nobody opened")

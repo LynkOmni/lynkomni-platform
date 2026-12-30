@@ -651,7 +651,7 @@ class QueryCloud:
         d = lambda x: time.strftime("%Y-%m-%d", time.gmtime(x)); W, n = 28 * DAY, 0
         path = lambda a: urllib.parse.urlsplit(a).path or "/"
         for part, in s.db.execute("select distinct part from qy_fix where owner=? and site=? and state='live'", (owner, site)).fetchall():
-            l = [(path(p), at) for p, at in s.db.execute("select page, live_at from qy_fix where owner=? and site=? and part=? and state='live' and live_at<=?", (owner, site, part, now - W))]
+            l = [(path(p), at) for p, at, end in s.db.execute("select page, live_at, shows_to from qy_fix where owner=? and site=? and part=? and state='live' and live_at<=?", (owner, site, part, now - W)) if not end or end >= d(at + W)]      # what showed for some days only proves nothing here
             if not l: continue
             visits = lambda a, b: dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? and day<? group by page", (owner, site, d(a), d(b))))
             touched = {path(p) for p, in s.db.execute("select page from qy_fix where owner=? and site=? and live_at is not null", (owner, site))}; mid = sorted(at for _, at in l)[len(l) // 2]; b0, a0 = visits(mid - W, mid), visits(mid, mid + W)

@@ -12,7 +12,7 @@ import urllib.parse
 
 from core.secrethash import lookup_digest
 from services import query as Q
-from services.query_keep import Refused, _today, _whole
+from services.query_keep import Refused, _day, _today, _whole
 
 SPEED, MOVED, LIST, DOOR, FIX = (Q.REG[k] for k in ("speed", "moved", "listings", "front_door", "fixes"))
 WORDS = os.path.join(Q.ROOT, "web", "querychecks")
@@ -53,7 +53,7 @@ class QuerySite:
         create table if not exists qy_moved_to(owner text, site text, old text, new text, at integer, read_at integer, state text, told text, primary key(owner, site, old));
         create table if not exists qy_listing(owner text, site text, address text, at integer, read_at integer, state text, missing text, primary key(owner, site, address));
         create table if not exists qy_who(owner text, name text, person text, primary key(owner, name));
-        create table if not exists qy_fix(id integer primary key, owner text, site text, page text, part text, was text, now text, state text, by_who text, approved_by text, live_at integer, reason text, made integer);
+        create table if not exists qy_fix(id integer primary key, owner text, site text, page text, part text, was text, now text, state text, by_who text, approved_by text, live_at integer, reason text, made integer, shows_from text, shows_to text);
         create table if not exists qy_face(owner text, site text, page text, title text, descr text, h1 text, lang text, primary key(owner, site, page));
         create table if not exists qy_door(ticket text primary key, owner text, address text, lang text, at integer, answer text);
         create table if not exists qy_lookat(owner text, site text, host text, at integer, primary key(owner, site, host));
@@ -121,8 +121,8 @@ class QuerySite:
         if not s.db.execute("delete from qy_listing where owner=? and site=? and address=?", (owner, site, d["address"])).rowcount: raise Refused("not_found")
         return site
 
-    def _last(s, owner, page, part):
-        r = s.db.execute("select id, state, by_who, live_at from qy_fix where owner=? and page=? and part=? order by (part in ('link','text') and state='undone'), id desc limit 1", (owner, page, part)).fetchone()      # links and sentences are undone one step at a time, the newest first
+    def _last(s, owner, page, part, today=""):
+        r = s.db.execute("select id, state, by_who, live_at from qy_fix where owner=? and page=? and part=? order by (state='undone' and (part in ('link','text') or shows_from is not null or shows_to is not null)) or coalesce(shows_to, '9')<?, id desc limit 1", (owner, page, part, today)).fetchone()      # links and sentences are undone one step at a time, the newest first
         return dict(zip(("id", "state", "by", "live_at"), r)) if r else None
 
     def _fix(s, owner, d, at, now):
@@ -131,7 +131,7 @@ class QuerySite:
         if s.q.host_of(page) != site: raise Refused("not_yours")
         if part not in FIX["text_max"] or not isinstance(was, str) or not isinstance(to, str) or len(to) > FIX["text_max"][part] or to == was: raise Refused("not_complete")
         if part in ("data", "link", "text") and not s._proper(part, to, site): raise Refused("not_complete")
-        r = s._last(owner, page, part)
+        r = s._last(owner, page, part, _today(now))
         if r and r["state"] in ("draft", "approved"): raise Refused("already_done")
         s.db.execute("insert into qy_fix(owner, site, page, part, was, now, state, by_who, made) values(?,?,?,?,?,?,'draft',?,?)", (owner, site, page, part, was, to, "LynkAssist" if d.get("assist") else s.q.keep.who, now))
         return site
@@ -182,13 +182,16 @@ class QuerySite:
 
     def _fix_move(s, owner, d, at, now):
         """Approved, live, undone or refused, each only from the state before it; never by the one who wrote it when another person can."""
-        s.q.keep._own(owner, d["site"]); r, to, me = s._last(owner, d["page"], d["check"]), d["to"], s.q.keep.who
+        s.q.keep._own(owner, d["site"]); r, to, me = s._last(owner, d["page"], d["check"], _today(now)), d["to"], s.q.keep.who
         if not r: raise Refused("not_found")
         if to not in FIX["moves"][r["state"]] or (to == "undone" and now - r["live_at"] > FIX["undo_days"] * Q.DAY): raise Refused("wrong_state")
         if to == "approved" and s.whose(owner, r["by"]) == s.whose(owner, me) and s.others(owner, me): raise Refused("same_person")
+        a, b, today = d.get("from") or None, d.get("until") or None, _today(now)
+        if (a or b) and (to != "live" or not all(x is None or _day(x) and today <= x <= _today(now + FIX["days_ahead"] * Q.DAY) for x in (a, b)) or a and b and b < a): raise Refused("not_complete")
+        if a: d = {**d, "starts": int(dt.datetime.fromisoformat(a + "T00:00:00+00:00").timestamp())}
         why = " ".join(str(d.get("reason") or "").split())[:300]
         if to == "refused" and not why: raise Refused("needs_reason")
-        s.db.execute("update qy_fix set state=?, approved_by=case when ?='approved' then ? else approved_by end, live_at=case when ?='live' then ? else live_at end, reason=? where id=?", (to, to, me, to, now, why or None, r["id"]))
+        s.db.execute("update qy_fix set state=?, approved_by=case when ?='approved' then ? else approved_by end, live_at=case when ?='live' then ? else live_at end, shows_from=coalesce(?, shows_from), shows_to=coalesce(?, shows_to), reason=? where id=?", (to, to, me, to, max(now, d.get("starts", 0)), a, b, why or None, r["id"]))
         return d["site"]
 
     def whose(s, owner, name):
@@ -201,17 +204,18 @@ class QuerySite:
             if n: s.db.execute("insert or ignore into qy_who values(?,?,?)", (owner, n, person))
             if n and s.whose(owner, n) == person: s.db.commit(); return n
 
-    def fixes(s, owner, site): return [dict(zip(("page", "check", "before", "after", "state", "by", "approved_by", "live_at", "reason"), r)) for r in s.db.execute("select page, part, was, now, state, by_who, approved_by, live_at, reason from qy_fix where owner=? and site=? order by id", (owner, site))]
+    def fixes(s, owner, site): return [dict(zip(("page", "check", "before", "after", "state", "by", "approved_by", "live_at", "reason", "from", "until"), r)) for r in s.db.execute("select page, part, was, now, state, by_who, approved_by, live_at, reason, shows_from, shows_to from qy_fix where owner=? and site=? order by id", (owner, site))]
 
     def fix_rows(s, owner): return [{"id": f"page {i}", "kind": k, "state": st, "made_at": t, "page": p, "was": a or None, "becomes": b} for i, k, st, t, p, a, b in s.db.execute("select id, part, state, made, page, was, now from qy_fix where owner=? order by id", (owner,))]
 
-    def shown(s, key):
+    def shown(s, key, now=None):
         """What the website's own script puts on its pages: only words a person approved and put live, the newest for each part (42)."""
         r = s.db.execute("select owner, site from qy_key where site_key=?", (key,)).fetchone()
         if not r: return None
-        out, seen = {}, set()
-        for page, part, to, state in s.db.execute("select page, part, now, state from qy_fix where owner=? and site=? and state in ('live','undone') order by id desc", r):
+        out, seen, today = {}, set(), _today(Q._now(now))
+        for page, part, to, state, a, b in s.db.execute("select page, part, now, state, shows_from, shows_to from qy_fix where owner=? and site=? and state in ('live','undone') order by id desc", r):
             if part not in FIX["by_script"] or (page, part) in seen or part in ("link", "text") and state == "undone": continue
+            if (a or b) and (state == "undone" or today < (a or "") or today > (b or "9")): continue      # only on its own days; before and after them stands what a person approved earlier
             seen.add((page, part))                                              # an undone fix gives the page its own words back
             if state == "live": out.setdefault(urllib.parse.urlsplit(page).path or "/", {})[part] = to
         if out and (l := s.q.check.scope(*r)["apart"]): out["?"] = l                # versions of a page the changes stay away from; no page is called "?"
