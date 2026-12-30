@@ -48,6 +48,20 @@ def add_file(chat, name, text):
     return {"ok": True, "left_out": len(ps) - len(good)}
 
 
+def heading(text):
+    """The first words of a chat as its name in the list: a pasted table, list or piece of code without its marks."""
+    out = []
+    for line in text.split("\n"):
+        x = line.strip()
+        if re.match(r"\x60{3}", x) or re.fullmatch(r"[|:\-\s]*-[|:\-\s]*", x):       # the edge of a piece of code, the line under a table's head
+            continue
+        x = re.sub(r"^(?:#{1,6} |[-*>] )+", "", x)
+        if x.startswith("|"):
+            x = ", ".join(c.strip() for c in x.strip("|").split("|") if c.strip())
+        out.append(re.sub(r"\*\*|\x60", "", x))
+    return re.sub(r"\s+", " ", " ".join(out)).strip() or re.sub(r"\s+", " ", text).strip()
+
+
 def say(chat, text, day, adult, flags=()):
     """The person writes. flags: what LynkOmni's wider check found, beside the first check here. {"ok": True, "help": bool} opens an answer;
     a sign of self-harm is never refused: the answer is the page with people who can help, and no model is asked."""
@@ -66,7 +80,7 @@ def say(chat, text, day, adult, flags=()):
         return {"ok": False, "why": "harmful"}
     chat["day"] = max(chat["day"], day)
     if not chat["title"]:
-        line = re.sub(r"\s+", " ", t)
+        line = heading(t)
         chat["title"] = line if len(line) <= CHAT["title_chars"] else line[:CHAT["title_chars"] - 1].rstrip() + "…"
     chat["turns"] += [{"who": "person", "text": t}, _answer("help" if found else "writing")]
     return {"ok": True, "help": bool(found)}
