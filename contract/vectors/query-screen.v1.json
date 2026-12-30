@@ -2617,6 +2617,8 @@
       ],
       "rivals": [],
       "weeks": [],
+      "part": null,
+      "place": null,
       "lead": {
        "first": 0,
        "of": 2
@@ -2655,7 +2657,8 @@
         "fact": "Price",
         "text": "Many people like Good Oven. (Sample answer)"
        }
-      ]
+      ],
+      "one": []
      }
     },
     "all": [
@@ -4793,6 +4796,8 @@
       ],
       "rivals": [],
       "weeks": [],
+      "part": null,
+      "place": null,
       "lead": {
        "first": 0,
        "of": 2
@@ -4816,7 +4821,8 @@
       ],
       "apart": null,
       "own": [],
-      "look": []
+      "look": [],
+      "one": []
      }
     },
     "all": [
@@ -5128,13 +5134,16 @@
       "by": [],
       "rivals": [],
       "weeks": [],
+      "part": null,
+      "place": null,
       "lead": null,
       "gap": [],
       "cited": [],
       "pages": [],
       "apart": null,
       "own": [],
-      "look": []
+      "look": [],
+      "one": []
      }
     },
     "all": [

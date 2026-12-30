@@ -39,6 +39,17 @@ class Ask(unittest.TestCase):
         self.a.step("m", T); self.assertIsNone(self.a.result("m", S, T)["apart"], "one side alone says nothing"); self.go("question", question="Is Ama's Bread good?", fact=None); self.a.step("m", T); r = self.a.result("m", S, T)
         self.assertEqual(r["pages"], [{"page": "city.example/rye", "n": 2, "questions": r["pages"][0]["questions"]}, {"page": f"{S}/rye", "n": 1, "questions": ["Who bakes rye?"]}]); self.assertEqual(sorted(r["pages"][0]["questions"]), ["Is Ama's Bread good?", "Who bakes rye?"]); self.assertNotIn("who=me", json.dumps(r)); self.assertEqual(r["apart"], [[1, 1], [1, 1]])
 
+    def test_whose_name_comes_first_the_own_part_and_one_assistant_alone(self):
+        """By hand, five questions to two assistants. A: own name first in 2 (once before Good Oven), second in 1 after Good Oven, rivals only in 1, nobody in 1. B: own name first and Sun Bakery behind it in 2, nobody in 3."""
+        for n, m in (("Ama's Bread", True), ("Amas", True), ("Good Oven", False), ("Sun Bakery", False)): self.go("name", name=n, mine=m)
+        for i in range(5): self.go("question", question=f"Q{i}?", fact=None)
+        self.on(); self.on("sample-b"); a, b = "sample-a", "sample-b"
+        self.s.say = {(a, "Q0?"): "Try Ama's Bread, then Good Oven.", (a, "Q1?"): "Good Oven is first, Amas is next, and Ama's Bread too.", (a, "Q2?"): "Ama's Bread.", (a, "Q3?"): "Good Oven or Sun Bakery.", (b, "Q0?"): "Amas and Sun Bakery.", (b, "Q1?"): "Amas, not Sun Bakery."}
+        self.assertEqual(self.a.step("m", T), 10); r = self.a.result("m", S, T); one = {x["name"]: x for x in r["one"]}; self.assertEqual(len(one), 2); A_, B_ = [x for _, x in sorted(one.items())]
+        self.assertEqual(r["place"], {"of": 5, "at": [4, 1, 0], "before": [["Good Oven", 1, 2], ["Sun Bakery", 2, 2]]}); self.assertEqual(r["part"], {"now": [5, 11], "weeks": []})
+        self.assertEqual((A_["asked"], A_["place"], A_["part"]["now"]), (5, None, [3, 7]), "three answers are too few to say how early"); self.assertEqual((B_["asked"], B_["place"], B_["part"]), (5, None, None), "four names are too few"); self.assertNotIn("look", A_); self.assertNotIn("one", A_)
+        self.assertEqual(sum(x["mine"] for x in A_["by"]), 3); self.assertEqual(self.q.db.execute("select count(*) from qy_answer").fetchone()[0], 10, "all answers are read again afterwards")
+
     def test_which_assistants_get_a_question(self):
         """By hand: A goes to both, B only to b; after a says nothing of it any more, both get B again."""
         for q in "AB": self.go("question", question=q, fact=None)

@@ -115,3 +115,8 @@ test("texts nobody changed, pages with few own links, and who changed what by pe
   const home = ["approve", "home", "setup"].find((p) => { v.act(`go:${p}`); return plain().includes(`<h2>${W["qy_wh"]!}`); }); assert.ok(home); const both = card("qy_wh"); assert.ok(both.includes("Keza") && both.includes("Joel")); const names = (): string[] => [...card("qy_wh").matchAll(/<b>([^<]*)<\/b>/g)].map((m) => m[1]!);
   assert.deepEqual(names(), ["Joel", "Keza"]); v.f["whwho"] = "Keza"; assert.deepEqual(names(), ["Keza"]); v.f["whdays"] = "7"; assert.deepEqual(names(), []); assert.ok(card("qy_wh").includes(W["qy_nothing"]!)); v.f["whwho"] = ""; assert.deepEqual(names(), ["Joel"]); v.f["whdays"] = ""; v.f["whpart"] = W["qy_cr"]!; assert.deepEqual(names(), ["Joel"]);
 });
+test("how early assistants name the business, its part of all names, and one assistant alone", () => {
+  const v = make(), plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); let h = plain(); assert.match(h, /In 9 of 20 answers/); assert.match(h, /Your name before this one: 7 of 13/); assert.ok(h.includes(W["qy_zh"]!)); assert.match(h, /42\.3%/); assert.match(h, /Positive words: 8 · Negative words: 2/);
+  v.f["aione"] = "Assistant A"; h = plain(); assert.match(h, /In 8 of 17 answers/); assert.match(h, /Your name before this one: 6 of 11/); assert.match(h, /45\.2%/); assert.match(h, /Positive words: 7 · Negative words: 1/);
+  v.f["aione"] = "Assistant B"; h = plain(); assert.ok(!h.includes(W["qy_zg_sub"]!), "too few answers say nothing"); assert.match(h, /30%/); const all = (v as unknown as { airs(): { asked: number } }); assert.equal(all.airs().asked, 9); v.act("go:home"); assert.equal(all.airs().asked, 48, "other pages keep all assistants together");
+});
