@@ -18,7 +18,7 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { PeopleHub } from "../../../ts/src/peoplehub.js";
 import { doorSamples, atDoor } from "../../../ts/src/attenddesk.js";
 import type { AtLook, AtPlan, AtTier } from "../../../ts/src/attenddesk.js";
-import { pairCode, quKioskView, quPaper } from "../../../ts/src/queuedesk.js";
+import { pairCode, quKioskView, quPaper, quReadIn } from "../../../ts/src/queuedesk.js";
 import type { QuLook, QuPlan } from "../../../ts/src/queuedesk.js";
 import { svKioskView } from "../../../ts/src/surveydesk.js";
 import type { SvLook, SvPlan } from "../../../ts/src/surveydesk.js";
@@ -73,6 +73,7 @@ declare const DATA: Build & { people: { attend: Record<AtTier, AtPlan>; queue: R
 type Mode = "home" | "visitor" | "door" | "tickets" | "answer" | "near" | "ask" | "track" | "chat" | "real" | "learn" | "gate" | "library" | "booth" | "sheet" | "paper" | "rent" | "check" | "provider" | "bet";
 const S: PanelState & { mode: Mode; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", mode: "home", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+quReadIn(() => S.lang);
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel) as E;
 const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;

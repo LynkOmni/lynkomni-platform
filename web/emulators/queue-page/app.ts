@@ -15,10 +15,13 @@ import type { UserState } from "../../../ts/src/pos.js";
 import { DeviceMode, wireDevice, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { QueueVideo } from "../../../ts/src/queuevideo.js";
-import { QueueDesk, pairCode, quDriver, quPhoneView, quPublicView } from "../../../ts/src/queuedesk.js";
+import { QueueDesk, pairCode, quDriver, quPhoneView, quPublicView, quReadIn } from "../../../ts/src/queuedesk.js";
 import { quAskBox } from "../../../ts/src/queueask.js";
 import type { QuLook, QuPlan } from "../../../ts/src/queuedesk.js";
 import type { AtTier } from "../../../ts/src/attenddesk.js";
+import { callSound } from "../../../ts/src/callsound.js";
+import { loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
+import { waitMinutes } from "../../../ts/src/queue.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
@@ -27,16 +30,22 @@ const TIERS = ["free", "plus", "pro", "max"] as const;
 type Tab = "ticket" | "public";
 const S: PanelState & { ticks: number; tab: Tab } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0, tab: "ticket" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+quReadIn(() => S.lang);
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel) as E;
 const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
 const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
-const Q = new QueueDesk((type, payload, origin) => { LOG.emit(type, payload, origin); }, DATA.people.queue);
+const HERE = new QueueDesk((type, payload, origin) => { LOG.emit(type, payload, origin); }, DATA.people.queue);
+/** SANDBOX: the business's second place, so a person can choose where to go (labelled Sample). */
+const THERE = new QueueDesk((type, payload, origin) => { LOG.emit(type, payload, origin); }, DATA.people.queue); for (const x of ["SRV", "PAY", "SRV"]) THERE.issue(x, false, "kiosk");
+let Q = HERE;
+const placeName = (d: QueueDesk): string => (d === HERE ? t("qp_place") : `${t("ppl_qu_x_north")} (${t("ppl_qu_sample")})`);
+const others = (): { name: string; waiting: number; minutes: number; act: string }[] => { const d = Q === HERE ? THERE : HERE; return [{ name: placeName(d), waiting: d.waiting().length, minutes: waitMinutes(d.waiting("SRV").length + 1, d.sec("SRV")?.avg ?? 4, Math.max(1, d.openCounters("SRV"))) ?? 0, act: "other" }]; };
 /** Being served by video: customer service offers it here; the real video runs through the partner signed for the country. */
 const QV = new QueueVideo({ t: (k, v) => t(k, v ?? {}), now: Date.now, ready: () => !S.realUser, find: (id) => Q.tk(id), may: () => false }); QV.P.switch("SRV", true);
 const clock = (ms: number): string => new Intl.DateTimeFormat(`${W.htmlLang()}-${C.pack().code}`, { timeZone: C.pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms);
-const look = (): QuLook => ({ t, icon, clock, money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false, place: t("qp_place"), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, askBox: (d, tk) => quAskBox(d, tk, look()), video: { phone: (id) => QV.phoneHtml(id), counter: (id) => QV.counterHtml(id), setup: () => "" } });
+const look = (): QuLook => ({ t, icon, clock, money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false, place: placeName(Q), places: others(), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, sound: { on: loadPrefs().notification_sounds }, askBox: (d, tk) => quAskBox(d, tk, look()), video: { phone: (id) => QV.phoneHtml(id), counter: (id) => QV.counterHtml(id), setup: () => "" } });
 const DM = new DeviceMode(DEVICES, "smartphone");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => null, back: () => undefined, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 
@@ -44,7 +53,11 @@ const WAIT = new PageWait();
 setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: "", edit: "" });
 /** The place's own look on its own page (106.9). */
 const OWN = (): { name: string; colour: string } => ({ name: t("sample_shop"), colour: "#15803D" });
+/** A sound, once, for each call of the person's own ticket (ts/src/callsound.ts). */
+let RUNG = "";
+function ringMine(): void { const me = Q.tk(Q.phone.ticket), key = me?.state === "called" ? `${me.id}:${me.calls}` : ""; if (key && key !== RUNG) callSound(); RUNG = key; }
 function draw(): void {
+  ringMine();
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
@@ -60,6 +73,8 @@ function act(a: string): void {
   const mineOnly = /^qu:(join|late|leave|way|atplace|pnew|ask|qaok|qano)/.test(a);
   if (a.startsWith("qv:")) { if (S.online) QV.act(a); draw(); return; }
   if (a.startsWith("qu:")) { if (!mineOnly || S.online || /^qu:(way|atplace|pnew|ask|qano)/.test(a)) Q.act(a, { online: S.online, partner: !S.realUser, pairCode, redraw: draw }); }
+  else if (a === "other") Q = Q === HERE ? THERE : HERE;
+  else if (a === "callsound") savePrefs({ notification_sounds: !loadPrefs().notification_sounds });
   else if (a === "tab:ticket" || a === "tab:public") S.tab = a.slice(4) as Tab;
   draw();
 }

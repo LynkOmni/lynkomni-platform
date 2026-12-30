@@ -4920,7 +4920,8 @@
     "https://www.qmatic.com/products/orchestra/",
     "https://www.qmatic.com/resources/faq",
     "https://www.qmatic.com/q-store",
-    "https://www.g2.com/compare/qmatic-vs-qtrac-virtual-queuing-and-appointment-scheduling-platform"
+    "https://www.g2.com/compare/qmatic-vs-qtrac-virtual-queuing-and-appointment-scheduling-platform",
+    "https://experience-cloud.docs.qmatic.io/queue-management/working-with-calling-rules-and-conditions"
    ],
    "gaps": [
     {
@@ -4992,6 +4993,41 @@
      "lynkomni": "Ask about my ticket on the phone page in the person's own words or ready questions, and in words on the basic phone's text and voice menu; answers only from the ticket, Running late and Leave only after Confirm, nothing kept",
      "built": true,
      "where": "core/queue_tickets.py ask_intent, ask_answer; ts/src/queue.ts askIntent, askAnswer; ts/src/queuedesk.ts quAskBox; core/channels.py and ts/src/channels.ts queue_step ask"
+    },
+    {
+     "id": "owner_rules",
+     "leader": "Opening hours for each day, limits, a service level, other calling rules at certain hours",
+     "lynkomni": "The owner sets each section's days, most tickets, usual time, goal and names, and one calling rule for everybody that may change at certain hours; staff never choose a person",
+     "built": true,
+     "where": "core/queue_rules.py; ts/src/queuerules.ts; ts/src/queuerulesview.ts"
+    },
+    {
+     "id": "counter_tools",
+     "leader": "Transfer, park, wrap-up time, walk-direct and outcomes at the counter",
+     "lynkomni": "Send on to a counter or for later, set aside for a form, paperwork time, serve now only while nobody waits, a person taken off only with a reason, and what was done as a count only",
+     "built": true,
+     "where": "people/keeper.py; ts/src/queuecounterview.ts"
+    },
+    {
+     "id": "visit_of_many",
+     "leader": "Several services in one visit, group size, a help button at the kiosk",
+     "lynkomni": "One ticket goes through all sections by itself with its arrival time; how many come together is asked only where the owner wants it; the help button keeps nothing about the person",
+     "built": true,
+     "where": "people/keeper.py; ts/src/queuedesk.ts"
+    },
+    {
+     "id": "tell_everybody",
+     "leader": "A message to everybody who waits",
+     "lynkomni": "Ready messages each person reads in their own language, or the owner's own words; it ends by itself",
+     "built": true,
+     "where": "people/queue.py set_notice; ts/src/queuemanageview.ts"
+    },
+    {
+     "id": "places_from_afar",
+     "leader": "Every branch at one look, counters opened from headquarters, reports and exports",
+     "lynkomni": "All places live, counters and tickets handled from afar by the place's own device, reports by section, counter, hour or day that count tickets and never people, with print, PDF, Word, Excel, CSV and email",
+     "built": true,
+     "where": "people/queue.py ask_place, live_places; core/queue_rules.py report; ts/src/queuemanageview.ts"
     }
    ],
    "tasks_target": 20,

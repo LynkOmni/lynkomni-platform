@@ -18,7 +18,7 @@ from services import billing
 DAY = 86400
 CONTACT_KEPT_DAYS = 30
 PLEASE_CHECK_TIMES = 3             # a staff member using Priority or Put back 3 times as often as the others: "Please check"
-LONG_WAIT_MINUTES = 30             # LynkAssist suggests opening another counter (the manager decides)
+LONG_WAIT_MINUTES = X.R["long_wait"]             # LynkAssist suggests opening another counter (the manager decides)
 JOIN_WAYS = ("link", "lynkchat", "basic_phone")
 PARTNER_WAYS = ("basic_phone",)                    # needs the people_messages partner in that country; the link and LynkChat never do
 DEVICE_KINDS = ("reception", "counter", "kiosk", "screen", "counter_display", "printer", "counter_keypad", "call_button", "pager_set", "scanner")
@@ -45,6 +45,7 @@ class Queue:
         create table if not exists qu_note(ticket text primary key, note text);
         create table if not exists qu_told(id text primary key);
         create table if not exists qu_done(place text, section text, day int, what text, n int, primary key(place, section, day, what));
+        create table if not exists qu_asked(id text primary key, merchant text, place text, what text, counter text, ticket text, section text, by text, at real, state text, why text);
         create table if not exists qu_usual(place text, code text, hundredths int, primary key(place, code));
         create table if not exists qu_sections(place text, code text, opens_min int, closes_min int, last_before int, avg_minutes int, last_code text, primary key(place, code));
         create table if not exists qu_counters(counter_id text primary key, place text, sections text, state text, staff text, serving text);
@@ -129,6 +130,48 @@ class Queue:
         if len(name) > X.R["counter"]: return ["name"]
         s._counter_rule(r[0], counter, name=name or None); s._log(merchant, r[0], by, "counter_named", now=now); return []
     def _counter_rule(s, place, counter, **set_): s.db.execute("insert or replace into qu_rules values(?,?,?)", (place, counter, json.dumps({k: v for k, v in {**s._rules(place).get(counter, {}), **set_}.items() if v}, ensure_ascii=False)))
+    def set_counter_where(s, merchant, counter, where, by, now=None):
+        """Where the counter is, for the person who is called: "First floor, left of the stairs"."""
+        s._need_manager(merchant, by); r = s.db.execute("select c.place from qu_counters c join qu_places p on p.place_id=c.place where c.counter_id=? and p.merchant=?", (counter, merchant)).fetchone(); where = " ".join(str(where).split())
+        if not r: raise ValueError("unknown counter")
+        if len(where) > X.R["where"]: return ["where"]
+        s._counter_rule(r[0], counter, where=where or None); s._log(merchant, r[0], by, "counter_named", now=now); return []
+    def set_notice(s, merchant, place, notice, by, now=None):
+        """A message to everybody who waits here: a ready one (each reads it in their own language) or typed; it ends by itself. None takes it away."""
+        s._need_manager(merchant, by); n = _now(now)
+        if s._place(place)["merchant"] != merchant: raise ValueError("unknown place")
+        if notice is None: s.db.execute("delete from qu_rules where place=? and code='!notice'", (place,)); s._log(merchant, place, by, "notice_off", now=n); return []
+        if bad := X.notice_wrong(notice): return bad
+        if any(x not in {c["code"] for c in s._plain_sections(place)} for x in notice.get("sections") or []): return ["sections"]
+        keep = {k: notice[k] for k in ("kind", "minutes", "text", "sections") if notice.get(k)}; keep["until"] = int(n // 60) + notice["for"]
+        s.db.execute("insert or replace into qu_rules values(?,'!notice',?)", (place, json.dumps(keep, ensure_ascii=False))); s._log(merchant, place, by, "notice", now=n); return []
+    def notice(s, place, section=None, now=None):
+        n = s._rules(place).get("!notice"); m = int(_now(now) // 60)
+        return n if n and (X.notice_on(n, section, m) if section else m < n["until"]) else None
+    def set_screen(s, merchant, device_id, show, by, now=None):
+        """What one screen in the hall shows (a floor's own sections, the last numbers called, the minutes, a clock, large letters)."""
+        s._need_manager(merchant, by); place = s._device(merchant, device_id)["place"]
+        if bad := X.screen_wrong(show, {c["code"] for c in s._plain_sections(place)}): return bad
+        s.db.execute("insert or replace into qu_rules values(?,?,?)", (place, device_id, json.dumps(show))); s._log(merchant, place, by, "screen_changed", now=now); return []
+    def ask_place(s, merchant, place, what, by, counter=None, ticket=None, section=None, now=None):
+        """A manager who is somewhere else asks: open, pause or close a counter, or send a waiting ticket on to another section. The place's own device
+        does it (it writes the event) or says why not; until then it is only asked."""
+        s._need_manager(merchant, by)
+        if s._place(place)["merchant"] != merchant or what not in ("open", "paused", "closed", "send"): raise ValueError("unknown place or wish")
+        if what == "send" and (s._tk(ticket)["place"] != place or section not in {c["code"] for c in s._plain_sections(place)}): raise ValueError("a ticket and a section of this place")
+        if what != "send" and not s.db.execute("select 1 from qu_counters where counter_id=? and place=?", (counter, place)).fetchone(): raise ValueError("a counter of this place")
+        i = uuid4(); s.db.execute("insert into qu_asked values(?,?,?,?,?,?,?,?,?,'sent',null)", (i, merchant, place, what, counter, ticket, section, by, _now(now))); s._log(merchant, place, by, f"asked_{what}", ticket, now); return i
+    def asked(s, device_id):
+        """What the queue keeper of a place still has to do."""
+        place = s.db.execute("select place from qu_devices where device_id=? and locked=0", (device_id,)).fetchone()
+        return [dict(zip(("id", "what", "counter", "ticket", "section", "by"), r)) for r in s.db.execute("select id, what, counter, ticket, section, by from qu_asked where place=? and state='sent' order by rowid", place)] if place and s._place(place[0])["keeper"] == device_id else []
+    def answered(s, device_id, results):
+        for i, why in results: s.db.execute("update qu_asked set state=?, why=? where id=? and state='sent' and place=(select place from qu_devices where device_id=? and locked=0)", ("failed" if why else "confirmed", why or None, i, device_id))
+    def ask_state(s, i): return s.db.execute("select state, why from qu_asked where id=?", (i,)).fetchone()
+    def live_places(s, merchant, now=None):
+        """Every place at one look: who waits, the longest wait, counters open, and which sections wait longer than their own limit."""
+        return [{"place": p, "waiting": sum(x["waiting"] for x in L["sections"]), "longest_wait_minutes": max([x["longest_wait_minutes"] for x in L["sections"]] or [0]), "open_counters": sum(c["state"] == "open" for c in L["counters"]), "too_long": [x["section"] for x in L["sections"] if x["suggest_open_counter"]]}
+                for p in s.places(merchant) for L in [s.live(merchant, p, now)]]
     def set_counter_own(s, merchant, counter, on, by, now=None):
         """This counter calls only the people booked with its own staff member (a doctor, an adviser), never the open line."""
         s._need_manager(merchant, by); r = s.db.execute("select c.place from qu_counters c join qu_places p on p.place_id=c.place where c.counter_id=? and p.merchant=?", (counter, merchant)).fetchone()
@@ -149,7 +192,7 @@ class Queue:
             if not s.db.execute("select 1 from qu_tickets where ticket_id=? and place=?", (x["ticket"], place)).fetchone(): s.db.execute("delete from qu_told where id=?", (x["id"],)); later.append(x); continue
             if x.get("off"): s._log(merchant, place, x.get("by"), f"taken_off:{x['off']}" if x["off"] in X.R["off"] else "taken_off", x["ticket"], now); continue
             if x.get("last"): s._stand_after(place, x["ticket"], x["last"]); s.db.execute("update qu_tickets set priority=0 where ticket_id=?", (x["ticket"],))
-            s.db.execute("insert or replace into qu_note values(?,?)", (x["ticket"], json.dumps({k: x[k] for k in ("then", "only", "aside", "not_before") if x.get(k)})))
+            s.db.execute("insert or replace into qu_note values(?,?)", (x["ticket"], json.dumps({k: x[k] for k in ("then", "only", "aside", "not_before", "party") if x.get(k)})))
         return later
     def _stand_after(s, place, ticket, other):
         low = (s.db.execute("select seq from qu_line where ticket=? and place=?", (other, place)).fetchone() or [0])[0]; nxt = s.db.execute("select min(seq) from qu_line where place=? and seq>?", (place, low)).fetchone()[0]
@@ -227,7 +270,7 @@ class Queue:
                 if sec in blocks: later.setdefault(sec, []).append(b)
                 else: blocks[sec] = b
         return {"place_id": place, "sections": s._sections(place), "counters": s._counters(place), "priority_balance": pl["balance"], **({"calling": c} if (c := s._rules(place).get("")) else {}), "join_from": pl["join_from"], "blocks": blocks, "later_blocks": later, "tz": pl["tz"],
-                "keeper": pl["keeper"], "free_limit_reached": s._free_limit_reached(merchant, place, _now(now)), "appointments": s._appointments(place, pl["tz"], _now(now))}
+                **({"notice": x} if (x := s._rules(place).get("!notice")) else {}), **({"screen": x} if (x := s._rules(place).get(device_id)) else {}), "keeper": pl["keeper"], "free_limit_reached": s._free_limit_reached(merchant, place, _now(now)), "appointments": s._appointments(place, pl["tz"], _now(now))}
     def _appointments(s, place, tz, n):
         """Today's booked times from LynkBooking (services/booking_automations.py): the booking, its section and its minute, never a customer."""
         auto, day = getattr(s.p, "booking_auto", None), common.midnight(tz, common.local(tz, n)[0])
@@ -317,7 +360,8 @@ class Queue:
             s.db.execute("update qu_tickets set state='served', done=? where ticket_id=?", (at, tk)); s.db.execute("update qu_counters set serving=null where counter_id=?", (p["counter_id"],))
             s._learn(place, tk); s._log(merchant, place, by, "served", tk, at)
         elif t == "TicketSentTo":
-            same = s._tk(tk)["section"] == p["to_section"]; s.db.execute("delete from qu_note where ticket=?", (tk,))
+            same = s._tk(tk)["section"] == p["to_section"]; party = s._held(tk).get("party"); s.db.execute("delete from qu_note where ticket=?", (tk,))
+            if party: s.db.execute("insert into qu_note values(?,?)", (tk, json.dumps({"party": party})))
             s.db.execute("update qu_tickets set state='waiting', section=?, sent_to=sent_to+1, calls=0, counter=null where ticket_id=?", (p["to_section"], tk))
             s.db.execute("update qu_counters set serving=null where serving=?", (tk,)); s._log(merchant, place, by, f"sent_to:{p['to_section']}", tk, at); 
             if not same: s._to_person("queue_next_section", tk, eid, n, at)
@@ -391,7 +435,7 @@ class Queue:
         return [{"section": x["code"], "waiting": w, "about_minutes": R.wait_minutes(w + 1, x["average_minutes"], max(1, s._open(place, x["code"])))} for x in s._sections(place)
                 for w in [s.db.execute("select count(*) from qu_tickets where place=? and section=? and state='waiting'", (place, x["code"])).fetchone()[0]]]
     def _open(s, place, section): return sum(1 for cid, secs in s.db.execute("select counter_id, sections from qu_counters where place=? and state='open'", (place,)) if section in json.loads(secs))
-    def join(s, merchant, place, section, way, contact, lang="en", at_the_place=False, now=None, then=()):
+    def join(s, merchant, place, section, way, contact, lang="en", at_the_place=False, now=None, then=(), party=1):
         """A request to join by phone. The cloud checks the plan and the place's choice; the queue keeper gives the number."""
         ent, pl, n = s._ent(merchant), s._place(place), _now(now)
         if way not in JOIN_WAYS: raise ValueError("unknown way")
@@ -407,12 +451,13 @@ class Queue:
         if refused := X.why(sec, sec.get("rules", {}), left, given): return {"state": "refused", "reason": refused, **({"opens_min": sec["opens_min"]} if refused == "section_closed" else {})}
         if s._free_limit_reached(merchant, place, n): return {"state": "refused", "reason": "free_limit_reached"}
         if then and X.visit_wrong([section, *then], {x["code"] for x in s._plain_sections(place)}): raise ValueError("up to 5 different sections of this place")
+        if not X.party_ok(sec.get("rules", {}), party): return {"state": "refused", "reason": "too_many_together"}
         mark = s.mark(place, contact)
         if s.db.execute("select 1 from qu_joins j join qu_tickets t on t.ticket_id=j.ticket where j.place=? and j.mark=? and t.section=? and t.state='waiting'", (place, mark, section)).fetchone(): return {"state": "refused", "reason": "one_waiting_ticket_per_phone"}
         if s.db.execute("select 1 from qu_joins where place=? and mark=? and section=? and ticket is null", (place, mark, section)).fetchone(): return {"state": "refused", "reason": "one_waiting_ticket_per_phone"}      # already asked: the number is on its way
         jid = uuid4(); ref = s.vault.put(jid, "contact", contact)
         s.db.execute("insert into qu_joins values(?,?,?,?,?,?,?,?,?,null)", (jid, merchant, place, section, way, ref, mark, lang, n))
-        if then: s.db.execute("insert into qu_note values(?,?)", (jid, json.dumps({"then": list(then)})))
+        if then or party > 1: s.db.execute("insert into qu_note values(?,?)", (jid, json.dumps({**({"then": list(then)} if then else {}), **({"party": party} if party > 1 else {})})))
         return {"state": "sent", "join_id": jid, "section": section, "phone_mark": mark, "via": "smartphone" if way == "link" else way}
     def joined(s, join_id, ticket_id):
         """The queue keeper gave the number: the request is tied to its ticket (before the ticket's event arrives, or after)."""
@@ -446,10 +491,12 @@ class Queue:
         avg = s.db.execute("select avg_minutes from qu_sections where place=? and code=?", (t["place"], t["section"])).fetchone()
         counter = s.db.execute("select counter from qu_tickets where ticket_id=?", (ticket_id,)).fetchone()[0]
         out = {"number": R.ticket_number(t["first_section"], t["code"]), "section": t["section"], "state": t["state"]}
+        if t["state"] == "waiting" and (x := s.notice(t["place"], t["section"], now)): out["notice"] = {k: v for k, v in x.items() if k != "sections"}
+        if held.get("party"): out["party"] = held["party"]
         if held.get("then"): out["then"] = held["then"]                                  # the sections still to come in this visit
         if t["state"] == "waiting" and ticket_id not in line: out["waits_for"] = "person" if held.get("aside") else "later"          # a form to fill in, or sent on for later
         elif t["state"] == "waiting": out.update(place=ahead + 1, about_minutes=R.wait_minutes(ahead + 1, avg[0] if avg else 4, max(1, s._open(t["place"], t["section"]))))
-        if t["state"] == "called": out["counter_id"] = counter
+        if t["state"] == "called": out["counter_id"] = counter; out.update({k: v for k, v in s._rules(t["place"]).get(counter, {}).items() if k in ("name", "where")})
         return out
 
     def pending(s, place):
@@ -541,20 +588,19 @@ class Queue:
         q = "select at, by, what, ticket, place from qu_history where merchant=?" + (" and place=?" if place else "") + " order by rowid desc limit ?"
         return [dict(zip(("at", "by", "what", "ticket", "place"), r)) for r in s.db.execute(q, (merchant, place, limit) if place else (merchant, limit))]
     def report(s, merchant, place, from_at, to_at, by="section"):
-        """By section, counter or hour: tickets, served, missed, left, not served today, the usual wait and the busiest hour."""
+        """By section, counter, hour or day, never by staff member: tickets, served, missed, left, not served today, the usual wait and the busiest hour."""
         ent, n = s._ent(merchant), to_at
         if by != "section" and ent["reports"] == "daily_summary": raise PermissionError("plan_daily_summary_only")
         if ent["history_months"] is not None and from_at < n - ent["history_months"] * 31 * DAY: from_at = n - ent["history_months"] * 31 * DAY
-        tz, groups, hours = s._place(place)["tz"], {}, {}
+        tz, rows = s._place(place)["tz"], []
         for sec, counter, state, issued, called in s.db.execute("select first_section, counter, state, issued, called from qu_tickets where merchant=? and place=? and issued>=? and issued<?", (merchant, place, from_at, to_at)):
-            hour = common.local(tz, issued)[1] // 60; hours[hour] = hours.get(hour, 0) + 1
-            g = groups.setdefault({"section": sec, "counter": counter, "hour": hour}[by], {"tickets": 0, "served": 0, "missed": 0, "left": 0, "not_served_today": 0, "wait": 0, "called": 0})
-            g["tickets"] += 1
-            if state in g: g[state] += 1 if state != "called" else 0
-            if called is not None: g["wait"] += called - issued; g["called"] += 1
-        out = [{by: k, **{x: g[x] for x in ("tickets", "served", "missed", "left", "not_served_today")}, "average_wait_minutes": int((g["wait"] / g["called"] + 30) // 60) if g["called"] else None}
-               for k, g in sorted(groups.items(), key=lambda kv: (kv[0] is not None, kv[0] if kv[0] is not None else ""))]
-        return {"rows": out, "busiest_hour": min(hours, key=lambda h: (-hours[h], h)) if hours else None}
+            day, m = common.local(tz, issued); rows.append({"section": sec, "counter": counter, "hour": m // 60, "day": day, "state": state, "wait": int(called - issued) if called is not None else None})
+        if by not in X.R["by"]: raise ValueError("section, counter, hour or day")
+        r = X.report(rows, by)
+        return {"rows": [dict(zip((by, "tickets", "served", "missed", "left", "not_served_today", "average_wait_minutes"), x)) for x in r["rows"]], "busiest_hour": r["busiest_hour"]}
+    def public_places(s, merchant):
+        """The business's places that show their queue: who waits and about how long at each, so a person chooses. No position is asked."""
+        return [{"place": p, "sections": s.see_wait(p)} for p in s.places(merchant) if s._place(p)["public_page"]]
     def public_page(s, place):
         """The public queue page: "Now serving LAB-A2K9P2. 12 waiting. About 25 minutes." Ticket numbers only."""
         if not s._place(place)["public_page"]: return None
@@ -562,7 +608,7 @@ class Queue:
         for w in s.see_wait(place):
             now_serving = [R.ticket_number(r[0], r[1]) for r in s.db.execute("select first_section, code from qu_tickets where place=? and section=? and state='called' order by called desc", (place, w["section"]))]
             out.append({**w, "now_serving": now_serving})
-        return {"sections": out, "join_from": s._place(place)["join_from"]}
+        return {"sections": out, "join_from": s._place(place)["join_from"], **({"notice": x} if (x := s.notice(place)) else {})}
     def billable(s, merchant, month_start, month_end):
         """Only places that gave out at least one ticket that month are counted. A visit that uses Send to is one ticket."""
         ent = s._ent(merchant); rows = s.db.execute("select place, count(*) from qu_tickets where merchant=? and issued>=? and issued<? group by place", (merchant, month_start, month_end)).fetchall()

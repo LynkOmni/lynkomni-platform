@@ -61,10 +61,11 @@ class QueueKeeper:
         """Told before the ticket is taken when the wait is longer than the time left before closing."""
         sec = s._section(section); wait = R.wait_minutes(len(s.order(section)) + 1, s.avg[section], max(1, s.open_counters(section))); left = s._left(sec)
         return wait is not None and left is not None and wait > left
-    def issue(s, section, via="reception", priority=False, by=None, phone_mark=None, appointment=None, then=(), only=None):
+    def issue(s, section, via="reception", priority=False, by=None, phone_mark=None, appointment=None, then=(), only=None, party=1):
         s._ready(); added_device_may(s.box, "IssueTicket"); s._tidy(); sec = s._section(section); left = s._left(sec)
         rules = sec.get("rules", {}); today = s._abs() - s._minute()
         if refused := X.why(sec, rules, left, sum(1 for t in s.tickets.values() if t["first"] == section and t["at"] >= today)): raise LocalRejection(refused)          # "Laboratory is closed. Opens tomorrow at 8:00."
+        if not X.party_ok(rules, party): raise LocalRejection("too_many_together")
         if then and X.visit_wrong([section, *then], {x["code"] for x in s.pack["sections"]}): raise ValueError("up to 5 different sections of this place")
         if s.pack.get("free_limit_reached"): raise LocalRejection("free_limit_reached")                      # LynkQueue Free: the day the limit is reached still works; later days need a paid tier
         if phone_mark and any(t["phone"] == phone_mark and t["section"] == section and t["state"] == "waiting" for t in s.tickets.values()): raise LocalRejection("one_waiting_ticket_per_phone")
@@ -79,10 +80,10 @@ class QueueKeeper:
         tid = uuid7(); s.seq += 1
         s.tickets[tid] = {"id": tid, "section": section, "first": section, "code": code, "seq": s.seq, "priority": bool(priority), "appointment": appointment, "held": False, "state": "waiting", "calls": 0, "counter": None,
                           "phone": phone_mark, "late_used": False, "missed_min": None, "called_at": None, "until": until, "via": via, "at": s._abs(),
-                          "then": list(then), "only": list(only) if only else None, "aside": False, "not_before": None}
+                          "then": list(then), "only": list(only) if only else None, "aside": False, "not_before": None, "party": party}
         s.box._emit("TicketIssued", {"ticket_id": tid, "place_id": s.pack["place_id"], "section": section, "code": code, "via": via, "priority": bool(priority), "device_id": s.box.d})
         if priority and by: s.box._emit("TicketPriorityMarked", {"ticket_id": tid, "by": by})
-        if then or only: s._note(tid, then=list(then), only=s.tickets[tid]["only"])
+        if then or only or party > 1: s._note(tid, then=list(then), only=s.tickets[tid]["only"])
         return {"ticket_id": tid, "number": R.ticket_number(section, code), "place": s.place(tid), "wait_minutes": s.wait(tid)}
     def issue_booked(s, booking):
         """A guest with a booked time from LynkBooking: the ticket keeps that time, so it is called then. Once for each booking."""
@@ -170,7 +171,7 @@ class QueueKeeper:
     def _send(s, t, to, **hold):
         t.update(section=to, state="waiting", calls=0, counter=None, **{"only": None, "aside": False, "not_before": None, **hold})
         s.box._emit("TicketSentTo", {"ticket_id": t["id"], "to_section": to})
-    def _note(s, ticket, **what): s.notes.append({"id": uuid7(), "ticket": ticket, **what})
+    def _note(s, ticket, **what): p = s.tickets[ticket]["party"]; s.notes.append({"id": uuid7(), "ticket": ticket, **what, **({"party": p} if p > 1 else {})})
     def take_notes(s): out, s.notes = s.notes, []; return out
     def send_to(s, counter, to_section, to_counter=None, place="arrival", after=None, by=None):
         """The same ticket goes on to another section: one ticket for the whole visit. It keeps its arrival time; or it goes on as priority (kept
@@ -209,6 +210,31 @@ class QueueKeeper:
         """The person is not waiting any more, or cannot be helped here. The reason is kept with who did it."""
         if reason not in X.R["off"]: raise ValueError("a reason from the list")
         t = s._waiting(ticket); t["state"] = "left"; s.box._emit("TicketLeft", {"ticket_id": ticket}); s._note(ticket, off=reason, by=by)
+    def send_waiting(s, ticket, to_section):
+        """A waiting ticket goes to another section with its arrival time (reception, or a manager from afar)."""
+        s._section(to_section); t = s._waiting(ticket)
+        if to_section == t["section"]: raise ValueError("another section")
+        t["then"] = [x for x in t["then"] if x != to_section]; s._send(t, to_section)
+        if t["then"]: s._note(ticket, then=list(t["then"]))
+    def do_asked(s, asked):
+        """What a manager asked from afar: [(id, "" or why not)] for the cloud."""
+        out = []
+        for a in asked:
+            try:
+                if a["what"] == "send": s.send_waiting(a["ticket"], a["section"])
+                elif s.counters[a["counter"]]["serving"] and a["what"] != "open": raise LocalRejection("still_serving")
+                else: s.counter_state(a["counter"], a["what"], by=a["by"])
+                out.append((a["id"], ""))
+            except (LocalRejection, ValueError) as e: out.append((a["id"], str(e)))
+        return out
+    def too_long(s):
+        """Sections where somebody waits longer than the owner's own limit (30 minutes when none was set): shown to everybody on duty here."""
+        now, out = s._abs(), []
+        for x in s.pack["sections"]:
+            w = [now - t["at"] for t in s.tickets.values() if t["state"] == "waiting" and t["section"] == x["code"]]; most = x.get("rules", {}).get("goal") or X.R["long_wait"]
+            if w and max(w) > most: out.append({"section": x["code"], "longest": max(w), "limit": most})
+        return out
+    def notice(s, section): n = (s.pack or {}).get("notice"); return n if X.notice_on(n, section, s._abs()) else None
     def ask_help(s, device): s.help.setdefault(device, s._abs())                # pressed twice is one request; nothing about the person is kept
     def help_given(s, device): s.help.pop(device, None)
     def put_back(s, ticket, by):

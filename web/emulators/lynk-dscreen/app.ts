@@ -11,7 +11,7 @@ import type { UserState } from "../../../ts/src/pos.js";
 import type { T } from "../../../ts/src/shell.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
-import { QueueDesk, pairCode, pairCodeAt, quDriver, quScreenView, quVoice } from "../../../ts/src/queuedesk.js";
+import { QueueDesk, pairCode, pairCodeAt, quDriver, quScreenView, quVoice, quReadIn } from "../../../ts/src/queuedesk.js";
 import type { QuLook, QuPlan } from "../../../ts/src/queuedesk.js";
 import { SurveyDesk, svScreenView } from "../../../ts/src/surveydesk.js";
 import type { SvPlan } from "../../../ts/src/surveydesk.js";
@@ -52,6 +52,7 @@ declare const DATA: Build & { people: { queue: Record<AtTier, QuPlan>; survey: R
 const TIERS = ["free", "plus", "pro", "max"] as const;
 const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; room?: boolean; many?: boolean; board: "" | AbWay | "notices" | "map" | "vehicles" | "check"; calls: string; bet?: boolean; check?: string; vote?: VwView; rates?: "rates" | "old"; page?: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+quReadIn(() => S.lang);
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel) as E;
 const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;

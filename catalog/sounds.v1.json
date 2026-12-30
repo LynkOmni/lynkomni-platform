@@ -182,6 +182,18 @@
       "build_section": "2"
     },
     {
+      "id": "queue_my_turn",
+      "what": "Two soft notes and a short vibration on a person's own phone when their ticket is called (LynkQueue's page); the page flashes and says it in words too",
+      "emulators": [
+        "queue-page"
+      ],
+      "switch": "Sound when I am called, on the ticket itself; it is the person's own notification sound setting",
+      "controls": "the person",
+      "can_turn_off": true,
+      "status": "built",
+      "build_section": "13"
+    },
+    {
       "id": "queue_calling",
       "what": "The chime and spoken call on the LynkQueue calling screen and the order board",
       "emulators": [

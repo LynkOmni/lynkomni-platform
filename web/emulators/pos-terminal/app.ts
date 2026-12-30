@@ -34,7 +34,7 @@ import { StaffLock, deviceBanners, needsManager, raiseLocal, staffPicker, staffW
 import type { Line } from "../../../ts/src/notify.js";
 import { buildPack } from "../../../ts/src/assist.js";
 import { PeopleHub } from "../../../ts/src/peoplehub.js";
-import { pairCode, quCounterView, quPaper, quReceptionView } from "../../../ts/src/queuedesk.js";
+import { pairCode, quCounterView, quPaper, quReceptionView, quReadIn } from "../../../ts/src/queuedesk.js";
 import type { QuLook, QuPlan } from "../../../ts/src/queuedesk.js";
 import type { SvPlan } from "../../../ts/src/surveydesk.js";
 import { doorSamples, atDoor, wasThisYou } from "../../../ts/src/attenddesk.js";
@@ -141,6 +141,7 @@ const DIRECT: Record<string, string> = { remittances: "remittance" };
 /** Pay a provider at the counter (PAY A PROVIDER UPDATE 85): these tiles open the one flow, with what each of them sells. */
 const PROVIDER_TILES: Record<string, readonly EsServiceId[]> = { bills: ["power_token", "power_bill", "water", "gas", "internet", "tv", "school_fees", "rent_dues", "loan_bill"], airtime_data: ["airtime", "data", "voucher", "esim"], tickets: ["tickets", "transport_card"], government: ["government", "toll", "parking"] };
 
+quReadIn(() => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
 const isTest = (): boolean => (TEST_LANGS as readonly string[]).includes(S.lang);
 const t = (k: string, vars: Record<string, string | number> = {}): string => { const en = EN[k] ?? k; const raw = isTest() ? pseudo(en) : PACKS[S.lang]?.texts[k] ?? en; return raw.replace(/\{(\w+)\}/g, (m, v: string) => (v in vars ? String(vars[v]) : m)); };
@@ -307,7 +308,7 @@ function enter(): void {
   switch (S.screen) {
     case "lock": { signIn(); return; }
     case "door": if (PH.door.step === "done") PH.doorReset(); else PH.doorIdcn(); break;                    // OK: check in with the IDCN typed, or the next person
-    case "reception": PH.q.act("qu:issue", quCtx()); printTicket(); break;
+    case "reception": { const before = PH.q.lastTicket; PH.q.act("qu:issue", quCtx()); if (PH.q.lastTicket !== before) printTicket(); break; }
     case "counter": { const c = PH.q.counter(PH.q.counterPick); if (c && !c.serving) PH.q.callNext(c.id); else if (c) PH.q.finish(c.id, "served"); break; }
     case "agent":
       if (S.step === "number") { if (S.input.length < 4) return; S.number = S.input; S.input = ""; S.step = (FINANCE_PRODUCTS as readonly string[]).includes(S.service) ? "confirm" : "amount"; break; }
@@ -717,7 +718,7 @@ function act(a: string): void {
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
   if (AD_REP.act(a, t("ad_sample_text"))) { draw(); return; }   // with what is wrong, to services/ads.py report_ad: reports only pause, a person decides
   if (a.startsWith("at:")) { PH.att.act(a, { online: S.online, partner: !S.realUser }); draw(); return; }
-  if (a.startsWith("qu:")) { const prints = a === "qu:issue" || a.startsWith("qu:reprint:"); PH.q.act(a, quCtx()); if (prints) printTicket(); draw(); return; }
+  if (a.startsWith("qu:")) { const before = PH.q.lastTicket; PH.q.act(a, quCtx()); if (a.startsWith("qu:reprint:") || (PH.q.lastTicket !== before && /^qu:(issue|party:|arrived:)/.test(a))) printTicket(); draw(); return; }
   if (a.startsWith("ph:")) { PH.act(a, phCtx()); draw(); return; }
   if (PART.act(a)) { settled(); return; }
   const [k, v = ""] = a.split(/:(.*)/s);

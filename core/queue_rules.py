@@ -2,12 +2,12 @@
 ts/src/queuerules.ts (contract/vectors/queue-rules.v1.json). A rule is a dict with only what was chosen; {} is everything as it always was.
 Section: days: seven of [opens, closes] or None (Monday first), stop: no new tickets, most, usual, goal, near, note, group, kiosk: False.
 Place: order: one of R["order"], hours: [[from, to, order]]."""
-import json, os
+import json, os, re
 
 from core import queue_tickets as Q
 
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "queue-rules.v1.json"), encoding="utf-8") as _f: R = json.load(_f)
-FIELDS = ("days", "stop", "most", "usual", "goal", "near", "note", "group", "kiosk", "paperwork", "done")
+FIELDS = ("days", "stop", "most", "usual", "goal", "near", "note", "group", "kiosk", "paperwork", "done", "party", "names")
 
 
 def _whole(v, span): return type(v) is int and span[0] <= v <= span[1]
@@ -19,10 +19,17 @@ def wrong(r):
     out = [k for k in r if k not in FIELDS]
     d = r.get("days")
     if d is not None and not (isinstance(d, list) and len(d) == 7 and all(p is None or _pair(p) for p in d) and any(d)): out.append("days")
-    out += [k for k in ("most", "usual", "goal", "near", "paperwork") if r.get(k) is not None and not _whole(r[k], R[k])]
+    out += [k for k in ("most", "usual", "goal", "near", "paperwork", "party") if r.get(k) is not None and not _whole(r[k], R[k])]
     out += [k for k in ("note", "group") if r.get(k) is not None and not (isinstance(r[k], str) and len(r[k].strip()) <= R[k])]
     if r.get("done") is not None and names_wrong(r["done"]): out.append("done")
+    n = r.get("names")
+    if n is not None and not (isinstance(n, dict) and 1 <= len(n) <= 60 and all(re.fullmatch(r"[a-z]{2,3}(-[A-Z][A-Za-z]{1,3})?", k) and isinstance(v, str) and 1 <= len(v.strip()) <= R["name"] for k, v in n.items())): out.append("names")
     return out + [k for k in ("stop", "kiosk") if r.get(k) is not None and type(r[k]) is not bool]
+
+
+def party_ok(r, n):
+    """May n people come with one ticket here: one always; more only up to the owner's number."""
+    return type(n) is int and 1 <= n <= (r.get("party") or 1)
 
 
 def names_wrong(v):
@@ -49,6 +56,39 @@ def at_counter(t, counter, own, now):
 def paperwork_left(minutes, done_s, now_s):
     """Seconds a counter still has for the paperwork of the last person; 0 when the next one can be called."""
     return max(0, minutes * 60 - (now_s - done_s)) if minutes and done_s is not None else 0
+
+
+def notice_wrong(n):
+    """A message to everybody who waits: kind (late: we start n minutes later; slow: it takes longer today; own: typed), until (minutes since 1970)."""
+    out = [] if n.get("kind") in R["notice"] else ["kind"]
+    if n.get("kind") == "late" and not _whole(n.get("minutes"), R["notice_minutes"]): out.append("minutes")
+    if n.get("kind") == "own" and not (isinstance(n.get("text"), str) and 1 <= len(n["text"].strip()) <= R["notice_words"]): out.append("text")
+    return out + ([] if _whole(n.get("for"), R["notice_minutes"]) else ["for"])
+
+
+def notice_on(n, section, now):
+    """Does it stand for this section now. No sections chosen: for all of them."""
+    return bool(n) and now < n["until"] and (not n.get("sections") or section in n["sections"])
+
+
+def screen_wrong(c, known):
+    """What a screen in the hall shows: sections (none: all), last (how many numbers called before), minutes, clock, size."""
+    out = [k for k in c if k not in ("sections", "last", "minutes", "clock", "size")]
+    if any(x not in known for x in c.get("sections") or []): out.append("sections")
+    if c.get("last") is not None and not _whole(c["last"], R["last_called"]): out.append("last")
+    return out + ([] if c.get("size", "normal") in R["sizes"] else ["size"])
+
+
+def report(rows, by):
+    """rows: {section, counter, hour, day, state, wait (seconds or None)}. One line for each section, counter, hour or day: [key, tickets, served,
+    missed, left, not served, usual wait in whole minutes], the counter None first (never called); and the busiest hour."""
+    g, hours = {}, {}
+    for r in rows:
+        x = g.setdefault(r[by], [0, 0, 0, 0, 0, 0, 0]); x[0] += 1; hours[r["hour"]] = hours.get(r["hour"], 0) + 1
+        for i, s in enumerate(("served", "missed", "left", "not_served_today")): x[i + 1] += r["state"] == s
+        if r["wait"] is not None: x[5] += r["wait"]; x[6] += 1
+    keys = sorted(g, key=lambda k: (k is not None, k if k is not None else ""))
+    return {"rows": [[k, *g[k][:5], int((g[k][5] / g[k][6] + 30) // 60) if g[k][6] else None] for k in keys], "busiest_hour": min(hours, key=lambda h: (-hours[h], h)) if hours else None}
 
 
 def place_wrong(p):
