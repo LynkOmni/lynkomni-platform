@@ -1846,6 +1846,60 @@
     "state"
    ],
    "note": "Two people decided a question about a brand: kept, removed or removed for good."
+  },
+  "VoteNamesOpened": {
+   "written_by": "cloud",
+   "payload": [
+    "vote_id",
+    "questions",
+    "needs",
+    "role"
+   ],
+   "note": "The owner or a manager opened or changed the time to put people forward for a vote: for how many questions and how many must support a name."
+  },
+  "VoteNameAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "vote_id",
+    "name_id"
+   ],
+   "note": "Enough people support a name for a vote, so the person is asked themself. Never who it is or who put them forward."
+  },
+  "VoteNameAnswered": {
+   "written_by": "cloud",
+   "payload": [
+    "vote_id",
+    "name_id",
+    "yes"
+   ],
+   "note": "A person who was put forward said yes or no themself. Never who."
+  },
+  "VoteNameDecided": {
+   "written_by": "cloud",
+   "payload": [
+    "vote_id",
+    "name_id",
+    "listed"
+   ],
+   "note": "The organiser listed or refused a person who said yes. Never who, and never the reason."
+  },
+  "VoteNamesOnBallot": {
+   "written_by": "cloud",
+   "payload": [
+    "vote_id",
+    "names",
+    "role"
+   ],
+   "note": "The listed people became the ballot: how many. The fingerprints of who supported whom were deleted."
+  },
+  "VoteNameTold": {
+   "written_by": "automation",
+   "payload": [
+    "name_id",
+    "kind",
+    "by_automation"
+   ],
+   "note": "A person who was put forward got a message about themself with a private address: asked, reminded once, or the organiser's decision. Never who, and never the address."
   }
  }
 }

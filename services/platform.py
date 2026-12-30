@@ -214,6 +214,10 @@ class Platform(_Base):
         from services.checkout_automations import register as register_checkout_7
         s.checkout = Checkout(s)                              # LynkCart in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
         register_checkout_7(s.flow, s)
+        from services.vote_automations import register as register_vote_7
+        from services.vote_forward import Forward
+        s.vote_forward = Forward(s)                           # putting people forward before a vote (LynkVote, every option on screen; section 7)
+        register_vote_7(s.flow, s)
         from services.short_pay import ShortPay
         s.short_pay = ShortPay(s)                             # what the QR code on a printed receipt, invoice or quote opens (blueprint 110.9; section 9)
         from services.booking_links import BookingLinks

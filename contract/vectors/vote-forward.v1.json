@@ -1,0 +1,605 @@
+{
+ "plan": {
+  "starts": 100,
+  "ends": 200,
+  "answer_by": 250,
+  "asks_for": [
+   "main",
+   "q2"
+  ],
+  "each": 2,
+  "needs": 2,
+  "own": true,
+  "asks": [
+   "about",
+   "photo"
+  ]
+ },
+ "roll": [
+  [
+   "M1",
+   "Ama Keza"
+  ],
+  [
+   "M2",
+   "Ben Uwase"
+  ],
+  [
+   "M3",
+   "Ben  uwase"
+  ],
+  [
+   "m-4",
+   "Chloé"
+  ],
+  [
+   "M5",
+   "ÉLODIE"
+  ]
+ ],
+ "plans": [
+  [
+   {},
+   null
+  ],
+  [
+   {
+    "asks_for": []
+   },
+   "questions"
+  ],
+  [
+   {
+    "asks_for": [
+     "q9"
+    ]
+   },
+   "questions"
+  ],
+  [
+   {
+    "ends": 100
+   },
+   "dates"
+  ],
+  [
+   {
+    "answer_by": 199
+   },
+   "dates"
+  ],
+  [
+   {
+    "answer_by": 200
+   },
+   null
+  ],
+  [
+   {
+    "answer_by": 300
+   },
+   "dates"
+  ],
+  [
+   {
+    "each": 0
+   },
+   "each"
+  ],
+  [
+   {
+    "each": 11
+   },
+   "each"
+  ],
+  [
+   {
+    "needs": 21
+   },
+   "needs"
+  ],
+  [
+   {
+    "asks": [
+     "age"
+    ]
+   },
+   "asks"
+  ]
+ ],
+ "finds": [
+  [
+   "ama  keza",
+   "",
+   "M1"
+  ],
+  [
+   "Ben Uwase",
+   "",
+   null
+  ],
+  [
+   "Ben Uwase",
+   "m3",
+   "M3"
+  ],
+  [
+   "",
+   " M-4 ",
+   "m-4"
+  ],
+  [
+   "Élodie",
+   "",
+   "M5"
+  ],
+  [
+   "Somebody",
+   "",
+   null
+  ],
+  [
+   "Ama Keza",
+   "M9",
+   null
+  ],
+  [
+   "",
+   "",
+   null
+  ]
+ ],
+ "whens": [
+  [
+   99,
+   "early"
+  ],
+  [
+   100,
+   "open"
+  ],
+  [
+   199,
+   "open"
+  ],
+  [
+   200,
+   "answers"
+  ],
+  [
+   249,
+   "answers"
+  ],
+  [
+   250,
+   "over"
+  ]
+ ],
+ "states": [
+  [
+   {
+    "supporters": 1
+   },
+   false,
+   "gathering"
+  ],
+  [
+   {
+    "supporters": 1
+   },
+   true,
+   "silent"
+  ],
+  [
+   {
+    "supporters": 2
+   },
+   false,
+   "asked"
+  ],
+  [
+   {
+    "supporters": 2
+   },
+   true,
+   "silent"
+  ],
+  [
+   {
+    "supporters": 2,
+    "said": "yes"
+   },
+   false,
+   "yes"
+  ],
+  [
+   {
+    "supporters": 2,
+    "said": "yes"
+   },
+   true,
+   "yes"
+  ],
+  [
+   {
+    "supporters": 2,
+    "said": "no"
+   },
+   false,
+   "no"
+  ],
+  [
+   {
+    "supporters": 2,
+    "said": "no"
+   },
+   true,
+   "no"
+  ],
+  [
+   {
+    "supporters": 2,
+    "said": "yes",
+    "kept": "listed"
+   },
+   false,
+   "listed"
+  ],
+  [
+   {
+    "supporters": 2,
+    "said": "yes",
+    "kept": "listed"
+   },
+   true,
+   "listed"
+  ],
+  [
+   {
+    "supporters": 2,
+    "said": "yes",
+    "kept": "refused"
+   },
+   false,
+   "refused"
+  ],
+  [
+   {
+    "supporters": 2,
+    "said": "yes",
+    "kept": "refused"
+   },
+   true,
+   "refused"
+  ],
+  [
+   {
+    "supporters": 2,
+    "said": "yes",
+    "back": true
+   },
+   false,
+   "withdrawn"
+  ],
+  [
+   {
+    "supporters": 2,
+    "said": "yes",
+    "back": true
+   },
+   true,
+   "withdrawn"
+  ]
+ ],
+ "puts": [
+  [
+   [
+    150,
+    "main",
+    false,
+    0,
+    false,
+    true
+   ],
+   null
+  ],
+  [
+   [
+    99,
+    "main",
+    false,
+    0,
+    false,
+    true
+   ],
+   "early"
+  ],
+  [
+   [
+    200,
+    "main",
+    false,
+    0,
+    false,
+    true
+   ],
+   "answers"
+  ],
+  [
+   [
+    150,
+    "q3",
+    false,
+    0,
+    false,
+    true
+   ],
+   "questions"
+  ],
+  [
+   [
+    150,
+    "main",
+    true,
+    0,
+    false,
+    false
+   ],
+   "own"
+  ],
+  [
+   [
+    150,
+    "main",
+    true,
+    0,
+    false,
+    true
+   ],
+   null
+  ],
+  [
+   [
+    150,
+    "main",
+    false,
+    1,
+    true,
+    true
+   ],
+   "twice"
+  ],
+  [
+   [
+    150,
+    "main",
+    false,
+    2,
+    false,
+    true
+   ],
+   "most"
+  ]
+ ],
+ "answers": [
+  [
+   [
+    150,
+    "asked",
+    true,
+    {
+     "about": "Hello"
+    }
+   ],
+   null
+  ],
+  [
+   [
+    250,
+    "yes",
+    true,
+    {}
+   ],
+   "over"
+  ],
+  [
+   [
+    250,
+    "yes",
+    false,
+    {}
+   ],
+   null
+  ],
+  [
+   [
+    150,
+    "gathering",
+    true,
+    {}
+   ],
+   "state"
+  ],
+  [
+   [
+    150,
+    "listed",
+    true,
+    {}
+   ],
+   "state"
+  ],
+  [
+   [
+    150,
+    "listed",
+    false,
+    {}
+   ],
+   null
+  ],
+  [
+   [
+    150,
+    "no",
+    true,
+    {}
+   ],
+   null
+  ],
+  [
+   [
+    150,
+    "asked",
+    true,
+    {
+     "about": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ],
+   "about_long"
+  ],
+  [
+   [
+    150,
+    "asked",
+    true,
+    {
+     "video": "http://a"
+    }
+   ],
+   "video_address"
+  ],
+  [
+   [
+    150,
+    "asked",
+    false,
+    {
+     "about": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ],
+   null
+  ]
+ ],
+ "decides": [
+  [
+   [
+    "yes",
+    true,
+    ""
+   ],
+   null
+  ],
+  [
+   [
+    "yes",
+    false,
+    "  no "
+   ],
+   "reason"
+  ],
+  [
+   [
+    "yes",
+    false,
+    "Not a member"
+   ],
+   null
+  ],
+  [
+   [
+    "asked",
+    true,
+    ""
+   ],
+   "state"
+  ],
+  [
+   [
+    "refused",
+    true,
+    ""
+   ],
+   null
+  ],
+  [
+   [
+    "listed",
+    false,
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ],
+   "reason"
+  ]
+ ],
+ "people": [
+  {
+   "name": "Chloé",
+   "ref": "m-4",
+   "about": "Words"
+  },
+  {
+   "name": "ben uwase",
+   "ref": "M3"
+  },
+  {
+   "name": "Ama  Keza",
+   "ref": "M1",
+   "photo": "data:p"
+  },
+  {
+   "name": "Ben Uwase",
+   "ref": "M2",
+   "paper": {
+    "name": "Plan",
+    "file": "f"
+   }
+  }
+ ],
+ "ballot": [
+  {
+   "photo": "data:p",
+   "name": "Ama Keza"
+  },
+  {
+   "paper": {
+    "name": "Plan",
+    "file": "f"
+   },
+   "name": "Ben Uwase (M2)"
+  },
+  {
+   "name": "ben uwase (M3)"
+  },
+  {
+   "about": "Words",
+   "name": "Chloé"
+  }
+ ],
+ "ready": [
+  [
+   0,
+   1,
+   "too_few"
+  ],
+  [
+   1,
+   1,
+   "too_few"
+  ],
+  [
+   2,
+   1,
+   null
+  ],
+  [
+   2,
+   2,
+   "as_many"
+  ],
+  [
+   3,
+   2,
+   null
+  ]
+ ]
+}

@@ -614,5 +614,45 @@
     "rank"
    ]
   }
+ },
+ "forward": {
+  "agreed": "Every option on screen (owner, 29 December 2026), LynkVote piece 2.",
+  "rule": "Before a vote the people on its list may put names forward for each question. Nobody stands on a ballot without their own yes, given on their own private link. The organiser looks at everybody who said yes; a refusal needs a reason and the person is told it. How many support a name is shown, never who: that is kept only as fingerprints while names are collected, and goes when the ballot is made. A name that is not on the list is told to the organiser alone, so nobody can use the page to find out who is a member.",
+  "each": {
+   "least": 1,
+   "most": 10,
+   "start": 3
+  },
+  "needs": {
+   "least": 1,
+   "most": 20,
+   "start": 1
+  },
+  "asks": [
+   "about",
+   "photo",
+   "video",
+   "paper"
+  ],
+  "states": [
+   "gathering",
+   "asked",
+   "yes",
+   "listed",
+   "no",
+   "silent",
+   "refused",
+   "withdrawn"
+  ],
+  "most_waiting": 500,
+  "reason": {
+   "least": 3,
+   "most": 300
+  },
+  "name_most": 120,
+  "address": {
+   "put": "/names",
+   "answer": "/my-name"
+  }
  }
 }

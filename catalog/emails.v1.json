@@ -148,6 +148,8 @@
   "vote_results": "/votes",
   "vote_credential_reissued": "/votes",
   "vote_rules_changed": "/votes",
+  "vote_name_asked": "https://vote.lynkomni.com/my-name",
+  "vote_name_decided": "https://vote.lynkomni.com/my-name",
   "vote_anomaly_flagged": "https://app.lynkomni.com/voting",
   "please_sign": "/documents",
   "signature_completed": "https://app.lynkomni.com/files",

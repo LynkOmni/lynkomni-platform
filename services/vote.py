@@ -76,7 +76,7 @@ class Voting:
     # ---- set-up ----------------------------------------------------------------------------------------------------------------
     def create(s, m, by, kind, method, candidates, assurance="basic", ways=("online_link",), seats=1, trustees=3, threshold=2,
                vote_again=False, majority="simple", quorum=None, closes_at=None, federation_id=None, top=None, points=None,
-               costs=None, budget_total=None, blank=False, opens_at=None, early_from=None, early_groups=(), pressure=False, sign_in="code", least=None, most=None, more=(), weights=False):
+               costs=None, budget_total=None, blank=False, opens_at=None, early_from=None, early_groups=(), pressure=False, sign_in="code", least=None, most=None, more=(), weights=False, names_later=False):
         if kind not in REG["kinds"] or method not in REG["methods"] or assurance not in REG["assurance"]:
             raise ValueError("unknown kind, method or assurance level")
         if any(w not in REG["ways"] for w in ways):
@@ -85,7 +85,7 @@ class Voting:
             raise PermissionError("Coming to your country soon.")     # only where the law allows and after certification (ledger later vote_certification)
         if not (REG["trustees"]["min"] <= trustees <= REG["trustees"]["max"]) or not (trustees // 2 < threshold <= trustees):
             raise ValueError("trustees: " + REG["trustees"]["threshold_rule"])
-        if len(set(candidates)) != len(candidates) or len(candidates) < 2:
+        if len(set(candidates)) != len(candidates) or len(candidates) < (0 if names_later and method not in ("yes_no", "budget") and not federation_id else 2):   # names_later: people are put forward first (services/vote_forward.py)
             raise ValueError("at least two different choices")
         if federation_id:
             fed = s.votes.get(federation_id)
@@ -96,7 +96,7 @@ class Voting:
             raise ValueError("a budget vote needs each project's cost and the total, in whole minor units")
         first = {"method": method, "candidates": list(candidates), "least": least, "most": most}
         if BL.number_problem(first): raise ValueError("how many may be chosen does not fit this ballot")
-        more = s._more(m, more, federation_id)
+        more = s._more(m, more, federation_id, names_later)
         vid = uuid7()
         public = s.p.ids.assign("VOT", vid)
         rules = {"kind": kind, "method": method, "candidates": list(candidates), "seats": seats, "assurance": assurance, "ways": list(ways),
@@ -118,7 +118,7 @@ class Voting:
         s._emit(m, "VoteCreated", ev)
         return vid
 
-    def _more(s, m, more, federation_id=None):
+    def _more(s, m, more, federation_id=None, names_later=False):
         """The questions after the first: {method, candidates, seats, least, most, blank, top, points, majority, costs, budget_total}."""
         if not more: return []
         if len(more) >= BL.B["most_questions"] or federation_id: raise ValueError("too many questions, or a federation's vote, which has one")
@@ -126,7 +126,7 @@ class Voting:
         for n, q in enumerate(more):
             if set(q) - {"method", "candidates", "seats", "least", "most", "blank", "top", "points", "majority", "costs", "budget_total"}: raise ValueError("a question has a part nobody knows")
             c = [str(x).strip() for x in q.get("candidates") or []]
-            if q.get("method") not in REG["methods"] or q["method"] == "weighted" or len(c) < 2 or len(set(c)) != len(c): raise ValueError("each question needs its way of counting and at least two different choices")
+            if q.get("method") not in REG["methods"] or q["method"] == "weighted" or len(c) < (0 if names_later and q["method"] not in ("yes_no", "budget") else 2) or len(set(c)) != len(c): raise ValueError("each question needs its way of counting and at least two different choices")
             if q["method"] == "budget" and (set(q.get("costs") or {}) != set(c) or not q.get("budget_total")): raise ValueError("a budget vote needs each project's cost and the total, in whole minor units")
             row = {**q, "id": f"q{n + 2}", "candidates": c, "seats": q.get("seats") or 1}
             if BL.number_problem(row): raise ValueError("how many may be chosen does not fit this ballot")
@@ -271,6 +271,7 @@ class Voting:
         s._need(v, "roll_ready")
         if len(v["publics"]) != v["rules"]["trustees"]:
             raise ValueError("every trustee must publish their key part first")
+        if any(len(q["candidates"]) < 2 for q in BL.questions(v["rules"])): raise ValueError("every question needs at least two different choices")
         s._emit(m, "VoteRulesLocked", {"vote_id": vid, "rules_sha256": _sha(v["rules"])})
         v["state"], v["head"] = "open", "start"
         s._emit(m, "VoteOpened", {"vote_id": vid, "key_sha256": _sha(str(s.key(v)))})

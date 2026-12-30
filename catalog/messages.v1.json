@@ -1848,6 +1848,50 @@
    "note": "LynkVote: the results of a vote you were on the roll for are published, with the proofs anyone can check"
   },
   {
+   "id": "vote_name_asked",
+   "area": "voting",
+   "trigger": "VoteNameTold",
+   "audience": "voter",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "answer_name"
+   ],
+   "build_section": 7,
+   "note": "LynkVote: people put you forward for a vote you are on the list for; say yes or no yourself, and a reminder once a day before the last day. Never who put you forward"
+  },
+  {
+   "id": "vote_name_decided",
+   "area": "voting",
+   "trigger": "VoteNameTold",
+   "audience": "voter",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "see_name"
+   ],
+   "build_section": 7,
+   "note": "LynkVote: the organiser put you on the ballot, or did not; the reason stands on your own page, never in the message"
+  },
+  {
    "id": "vote_credential_reissued",
    "area": "voting",
    "trigger": "VoteCredentialReissued",
