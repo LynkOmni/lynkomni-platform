@@ -4,6 +4,7 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-30 | Owner, CALENDAR (29 December 2026): "Through out the entire LynkOmni ecosystem where applicable, dates should be build to br selected from calendar across all areas and not drop down. You should be able to directly select any year or month as well as you can use the month forward or backward option." (v0.501.0) | catalog/calendar.v1.json, ts/src/calendar.ts, tests/test_calendar.py |
 | 2026-12-30 | No picture, film or wish given to LynkRian is kept; a picture nobody looked at is never shown; never a real person, a known character, a logo or an official paper; every made picture says that AI made it. (v0.500.0) | catalog/rian-draw.v1.json, catalog/rian-chat.v1.json picture |
 | 2026-12-30 | A practice copy ends by itself after 14 days, at most 5 at once; the app's maker never learns whose copy it is. (v0.499.0) | catalog/hub.v1.json copy |
 | 2026-12-30 | The website's search and an idea's own page are never offered to search engines; saving a picture the page drew and a letter to an address at lynkomni.com pass without the leaving notice. (v0.498.0) | catalog/addresses.v1.json website_private_paths, ts/src/outlink.ts |

@@ -2,6 +2,16 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.501.0 (2026-12-30)
+CALENDAR: every date is chosen from a calendar (owner, 29 December 2026).
+- **One calendar everywhere:** each date box on every page opens it, in tables too. No drop-downs for the day, the month and the year, and no browser's own date box.
+- **Any month or year directly:** press the month or the year and choose; the arrows go one month back or forward.
+- **A period:** after the first day, the last day follows by itself and the days between are marked. A day with its time, a month alone and several closed days work the same way.
+- **In each person's own way:** month and day names, the first day of the week, digits, order of day and month, and right to left. Messages that show a date as an example write it that way too.
+- **Typing still works:** 31/12/2027, 31.12.27 or 2027-12-31 all count; half a date is told with what to write. Dates pasted from a spreadsheet are understood.
+- A day that may not be chosen is grey and says why. Keys alone and devices with buttons only work it fully; a finger does not open the keyboard.
+- Basic phones keep typing the date by numbers.
+
 ## v0.500.0 (2026-12-30)
 LynkRian: sharing and pictures (LynkRian session).
 - A project is shared with the team by one tick, and a chat as a copy for 30 days, read only by colleagues in the same role or one that sees more.
