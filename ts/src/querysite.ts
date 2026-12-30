@@ -28,6 +28,10 @@ export function qyWithin(kind: QySpeedKind, steps: Readonly<Record<number, numbe
   const S = QUERY_REG.speed, n = Object.values(steps).reduce((a, b) => a + b, 0); if (n < S.least) return null; let seen = 0;
   for (const e of S.kinds[kind].steps) { seen += steps[e] ?? 0; if (seen * 100 >= n * S.share_pct) return e; } return null;
 }
+/** One page of a website that is looked at once: its health, which checks it does not pass, and the own pages it leads to. */
+export function qyOnce(r: QyRead): { health: number | null; asked: number; ids: string[]; own: string[] } {
+  const p = qyFacts(r), c = qyCheck(p.facts, p.address, p.data); return { health: qyHealth([c]), asked: c.asked, ids: [...new Set(qyFirst(c.findings, () => 0).map((x) => x.id))], own: [...new Set(p.own)] };
+}
 /** One page for a visitor who does not know the words of this trade: its health and the few things worth most. */
 export function qyFrontCheck(r: QyRead, most: number): { health: number | null; asked: number; found: number; first: string[] } {
   const p = qyFacts(r), c = qyCheck(p.facts, p.address, p.data), l = qyFirst(c.findings, () => 0); return { health: qyHealth([c]), asked: c.asked, found: l.length, first: [...new Set(l.map((x) => x.id))].slice(0, most) };

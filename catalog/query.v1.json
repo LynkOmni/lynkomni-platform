@@ -3756,7 +3756,14 @@
   "begins_most": 20,
   "rule": "Pages a business looks at together under a name of its own: every page whose address begins in one of the ways a person writes down, so a new page joins by itself. A page counts once in a group and may stand in several. Pages, visits and things to fix as everywhere else; visits from search only when every day of the stretch was read."
  },
+ "once": {
+  "pages": 20,
+  "days": 30,
+  "most": 10,
+  "rule": "Any website looked at once without adding it: its front page and up to nineteen pages the front page links to, read politely, only where its robots file allows it, each a page of the month's plan. Its health is worked out by the same checks as for own pages. Only the results are kept, for thirty days, never the pages' text; nothing is followed afterwards."
+ },
  "home": {
+  "boards_most": 10,
   "usual": ["sites", "three",
    "work", "health", "goals", "fell", "news", "ask", "notes", "report"],
   "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors", "acts": "visitors", "camps": "visitors", "lands": "visitors", "writing": "words", "steps": "ranks", "arrivals": "ranks", "page_search": "ranks", "page_groups": "site", "day_by_day": "visitors", "fading": "visitors",

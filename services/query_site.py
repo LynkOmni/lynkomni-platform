@@ -44,7 +44,7 @@ def look(old, new, a):
 
 
 class QuerySite:
-    TABLES = ("qy_speed", "qy_moved_to", "qy_listing", "qy_fix", "qy_door", "qy_door_day", "qy_face")
+    TABLES = ("qy_speed", "qy_moved_to", "qy_listing", "qy_fix", "qy_door", "qy_door_day", "qy_face", "qy_lookat", "qy_lookat_page")
 
     def __init__(s, cloud):
         s.q, s.db, s.others = cloud, cloud.db, lambda owner, who: False        # others: is there another owner or manager? (the platform's role map)
@@ -56,6 +56,8 @@ class QuerySite:
         create table if not exists qy_fix(id integer primary key, owner text, site text, page text, part text, was text, now text, state text, by_who text, approved_by text, live_at integer, reason text, made integer);
         create table if not exists qy_face(owner text, site text, page text, title text, descr text, h1 text, lang text, primary key(owner, site, page));
         create table if not exists qy_door(ticket text primary key, owner text, address text, lang text, at integer, answer text);
+        create table if not exists qy_lookat(owner text, site text, host text, at integer, primary key(owner, site, host));
+        create table if not exists qy_lookat_page(owner text, site text, host text, address text, got text, primary key(owner, site, host, address));
         create table if not exists qy_door_day(owner text, day text, n integer, primary key(owner, day));""")
         cloud.site = s
 
@@ -231,12 +233,14 @@ class QuerySite:
             for site, in s.db.execute("select site from qy_listing where owner=? and address=?", (o, a)).fetchall():
                 miss = [f["name"] for f in s.q.desk.facts(o, site) if not carries(f["value"], text)] if ok else []
                 s.db.execute("update qy_listing set state=?, missing=?, read_at=? where owner=? and site=? and address=?", ("read" if ok else "not_read", json.dumps(miss, ensure_ascii=False), now, o, site, a))
+        elif x["why"].startswith("once:"): s._looked_at(o, x["why"][5:], x["address"], x["answer"], text, now)
         elif x["why"].startswith("door:"): s._answer(x["why"][5:], x["answer"], text)
 
     def closed(s, owner, address, why, now):
         """The website's robots file says no: nothing is read, and that is said."""
         if why == "moved": s.db.execute("update qy_moved_to set state='closed', read_at=? where owner=? and old=?", (now, owner, address))
         elif why == "listing": s.db.execute("update qy_listing set state='not_read', read_at=? where owner=? and address=?", (now, owner, address))
+        elif why.startswith("once:"): s.db.execute("update qy_lookat_page set got='{\"state\":\"closed\"}' where owner=? and address=? and site||' '||host=?", (owner, address, why[5:]))
         elif why.startswith("door:"): s.db.execute("update qy_door set answer=? where ticket=?", ('{"state":"closed"}', why[5:]))
 
     def moves(s, owner, site): return [{"old": o, "new": n, "state": st, "day": _today(r) if r else None, "until": _today(at + MOVED["watch_days"] * Q.DAY)} for o, n, st, r, at in s.db.execute("select old, new, state, read_at, at from qy_moved_to where owner=? and site=? order by (state is null or state in ('right','closed')), old", (owner, site))]
@@ -248,6 +252,43 @@ class QuerySite:
         return [{"website": w, "address": o, "state": st} for w, o, st in bad]
 
     def listings(s, owner, site): return [{"address": a, "state": st, "missing": json.loads(m), "day": _today(r) if r else None} for a, st, m, r in s.db.execute("select address, state, missing, read_at from qy_listing where owner=? and site=? order by at, address", (owner, site))]
+
+    # ---- any website looked at once, without adding it (catalog "once")
+    def _lookat(s, owner, d, at, now):
+        """Its front page now, and the pages that one leads to when it was read. Off: the result goes at once."""
+        R, site, a = Q.REG["once"], s.q.keep._own(owner, d["site"]), d["address"].strip(); a = a if "://" in a[:12] else "https://" + a; h = s.q.host_of(a) if len(a) <= Q.ROBOT["address_max"] else None
+        if d.get("off"):
+            if not h or not s.db.execute("delete from qy_lookat where owner=? and site=? and host=?", (owner, site, h)).rowcount: raise Refused("not_found")
+            s._look_out(owner, site, h); return h
+        if not h or "." not in h or not a.startswith(("https://", "http://")) or re.search(r"[<>'\"\s@]|:\d", a[8:]): raise Refused("bad_address")
+        if set(h.split(".")[:-1]) & set(Q.ROBOT["never_labels"]) or Q.search_engine(a): raise Refused("engine")
+        if h in s.q.sites(owner): raise Refused("already_done")
+        if not s.q.left(owner, now) or s.db.execute("select count(*) from qy_lookat where owner=? and site=? and host<>?", (owner, site, h)).fetchone()[0] >= R["most"]: raise Refused("plan_limit")
+        s._look_out(owner, site, h); u = urllib.parse.urlsplit(a); front = f"{u.scheme}://{u.netloc}/"; s.db.execute("insert or replace into qy_lookat values(?,?,?,?)", (owner, site, h, now)); s.db.execute("insert into qy_lookat_page values(?,?,?,?,null)", (owner, site, h, front)); s._wait(owner, h, front, f"once:{site} {h}", now)
+        return h
+
+    def _look_out(s, owner, site, h): s.db.execute("delete from qy_lookat_page where owner=? and site=? and host=?", (owner, site, h)); s.db.execute("delete from qy_wait where owner=? and why=?", (owner, f"once:{site} {h}"))
+
+    def _looked_at(s, owner, key, address, a, text, now):
+        site, h = key.split(" "); me = (owner, site, h)
+        if not s.db.execute("select 1 from qy_lookat_page where owner=? and site=? and host=? and address=?", (*me, address)).fetchone(): return
+        got = s.q.check.reader({"do": "once", "read": {"address": a["address"], "status": a["status"], "hops": 0, "html": text, "headers": a["headers"], "ms": a["ms"]}}) if a["status"] == 200 and s.q.host_of(a["address"]) == h else None
+        s.db.execute("update qy_lookat_page set got=? where owner=? and site=? and host=? and address=?", (json.dumps({"state": "read", "health": got["health"], "asked": got["asked"], "ids": got["ids"]} if got else {"state": "not_read"}), *me, address))
+        if not got or s.db.execute("select count(*) from qy_lookat_page where owner=? and site=? and host=?", me).fetchone()[0] > 1: return
+        more = [x for x in dict.fromkeys(got["own"]) if x != address and s.q.host_of(x) == h and "?" not in x and len(x) <= Q.ROBOT["address_max"]][:Q.REG["once"]["pages"] - 1]
+        for x in more:
+            if s._wait(owner, h, x, f"once:{key}", now): s.db.execute("insert or ignore into qy_lookat_page values(?,?,?,?,null)", (*me, x))
+
+    def lookats(s, owner, site):
+        """Each website looked at once: pages read, its health by the same weights as an own website, and the kinds of faults with on how many pages."""
+        out = []
+        for h, at in s.db.execute("select host, at from qy_lookat where owner=? and site=? order by at desc, host", (owner, site)):
+            l = [json.loads(g) if g else None for g, in s.db.execute("select got from qy_lookat_page where owner=? and site=? and host=?", (owner, site, h))]; read = [x for x in l if x and x["state"] == "read" and x["health"] is not None]; ids = {}
+            for x in read:
+                for i in x["ids"]: ids[i] = ids.get(i, 0) + 1
+            n = sum(x["asked"] for x in read)
+            out.append({"host": h, "day": _today(at), "of": len(l), "read": len(read), "state": "waiting" if None in l else "done" if read else "closed" if any(x["state"] == "closed" for x in l) else "not_read", "health": sum(x["health"] * x["asked"] for x in read) // n if n else None, "found": sorted(ids.items(), key=lambda x: (-x[1], x[0]))[:20]})
+        return out
 
     # ---- the free check on an agency's own website (69)
     def ask(s, key, origin, agent, body, now=None):
@@ -289,6 +330,7 @@ class QuerySite:
     def tidy(s, now=None):
         t = Q._now(now); day = _today(t - Q.REG["counter"]["keep_months"] * 31 * Q.DAY)
         n = sum(s.db.execute(f"delete from {x} where day<?", (day,)).rowcount for x in ("qy_speed", "qy_door_day"))
+        for o, w, h in s.db.execute("select owner, site, host from qy_lookat where at<?", (t - Q.REG["once"]["days"] * Q.DAY,)).fetchall(): s.db.execute("delete from qy_lookat where owner=? and site=? and host=?", (o, w, h)); s._look_out(o, w, h)
         s.db.execute("delete from qy_door where at<?", (t - DOOR["ticket_s"],)); s.db.commit(); return n
 
     def forget(s, owner):

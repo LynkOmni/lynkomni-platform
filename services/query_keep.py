@@ -20,11 +20,11 @@ WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
 LAND = r"([A-Z]{2}(:[^\W_][^:\n@<>]{0,39})?)?"                  # a country, or a city or region in it: "RW:Kigali"
-KINDS = {"home": "read", "scope": "approve", "rule": "research", "rule_out": "research", "bunch": "research", "bunch_out": "research", "view": "research", "view_out": "research", "view_tell": "research", "view_seen": "research", "aim": "research", "site_rest": "connect", "soon": "approve", "half": "draft", "apart": "research", "aside": "approve", "cut": "connect", "looked": "research", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "show_out": "approve", "pass_out": "research", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "advertiser": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "stall": "research", "stall_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "writing": "research", "writing_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
+KINDS = {"home": "read", "scope": "approve", "rule": "research", "rule_out": "research", "bunch": "research", "bunch_out": "research", "view": "research", "view_out": "research", "view_tell": "research", "view_seen": "research", "aim": "research", "site_rest": "connect", "soon": "approve", "half": "draft", "lookat": "research", "board": "research", "board_out": "research", "apart": "research", "aside": "approve", "cut": "connect", "looked": "research", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "show_out": "approve", "pass_out": "research", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "advertiser": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "stall": "research", "stall_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "writing": "research", "writing_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
 
 # One thing that two people may change while one of them is offline: the later change stays, whatever arrives last. Each kind names what makes
 # it one thing; taking away and adding are changes of the same thing. Facts, goals and fixes keep their own day or state.
-ONE = {"scope": ("scope",), "rule": ("rule", "part", "how", "words"), "rule_out": ("rule", "part", "how", "words"), "bunch": ("bunch", "name"), "bunch_out": ("bunch", "name"), "view": ("view", "list", "name"), "view_out": ("view", "list", "name"), "view_tell": ("view_tell", "list", "name"), "aim": ("aim", "word"), "site_rest": ("site_rest",), "soon": ("soon", "id"), "half": ("half", "name"), "aside": ("aside", "id", "page"), "apart": ("apart", "term"), "near": ("near", "word"), "advertiser": ("advertiser", "rival"), "meaning": ("meaning", "word"), "sheet": ("sheet", "name"), "stall": ("stall", "day"), "stall_out": ("stall", "day"), "sheet_out": ("sheet", "name"), "tone": ("tone", "word"), "tone_out": ("tone", "word"), "announce": ("announce",), "limit": ("limit",), "tag": ("tag", "word", "tag"), "links": ("links", "of"), "links_out": ("links", "of"), "site_out": ("site_out",), "club": ("club",), "counter": ("counter",),
+ONE = {"scope": ("scope",), "rule": ("rule", "part", "how", "words"), "rule_out": ("rule", "part", "how", "words"), "bunch": ("bunch", "name"), "bunch_out": ("bunch", "name"), "view": ("view", "list", "name"), "view_out": ("view", "list", "name"), "view_tell": ("view_tell", "list", "name"), "aim": ("aim", "word"), "site_rest": ("site_rest",), "soon": ("soon", "id"), "half": ("half", "name"), "board": ("board", "name"), "board_out": ("board", "name"), "aside": ("aside", "id", "page"), "apart": ("apart", "term"), "near": ("near", "word"), "advertiser": ("advertiser", "rival"), "meaning": ("meaning", "word"), "sheet": ("sheet", "name"), "stall": ("stall", "day"), "stall_out": ("stall", "day"), "sheet_out": ("sheet", "name"), "tone": ("tone", "word"), "tone_out": ("tone", "word"), "announce": ("announce",), "limit": ("limit",), "tag": ("tag", "word", "tag"), "links": ("links", "of"), "links_out": ("links", "of"), "site_out": ("site_out",), "club": ("club",), "counter": ("counter",),
        "name": ("name", "name"), "name_out": ("name", "name"), "question": ("question", "question"), "question_out": ("question", "question"), "law": ("law", "page"), "unfollow": ("follow", "word"), "writing": ("writing", "word"), "writing_out": ("writing", "word"), "mark": ("mark", "day", "text"), "mark_out": ("mark", "day", "text"), "listing": ("listing", "address"), "listing_out": ("listing", "address")}
 
 
@@ -86,7 +86,7 @@ _back = lambda day, n: (dt.date.fromisoformat(day) - dt.timedelta(days=n)).isofo
 
 
 class QueryKeep:
-    TABLES = ("qy_word", "qy_tag", "qy_limit", "qy_home", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known", "qy_last")
+    TABLES = ("qy_word", "qy_tag", "qy_limit", "qy_home", "qy_board", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known", "qy_last")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
@@ -100,6 +100,7 @@ class QueryKeep:
         create table if not exists qy_last(owner text, site text, thing text, at integer, primary key(owner, site, thing)) without rowid;
         create table if not exists qy_known(owner text, site text, what text, day text, value text, primary key(owner, site, what));
         create table if not exists qy_tag(owner text, site text, word text, tag text, primary key(owner, site, word, tag));
+        create table if not exists qy_board(owner text, name text, cards text, by_who text, at integer, primary key(owner, name));
         create table if not exists qy_home(owner text, person text, cards text, at integer, primary key(owner, person));
         create table if not exists qy_limit(owner text, site text, places integer, part text default '', least integer default 0, primary key(owner, site));
         create table if not exists qy_seat(owner text, site text, word text, place_x10 integer, primary key(owner, site, word));
@@ -144,6 +145,19 @@ class QueryKeep:
         s.db.execute("insert or replace into qy_home values(?,?,?,?)", (owner, s.who, json.dumps(c), at)); return ""
 
     def home(s, owner, who): r = s.db.execute("select cards from qy_home where owner=? and person=?", (owner, who)).fetchone(); return json.loads(r[0]) if r else []
+
+    # ---- boards: a Home with chosen cards under a name, for everybody in the business; the person's own Home stays their own
+    def _board(s, owner, d, at, now):
+        c, H, name = d["cards"], REG["home"], " ".join(d["name"].split())
+        if not name or len(name) > REG["hard"]["tag_letters"] or not isinstance(c, list) or not c or len({*c}) != len(c) or not {*c} <= {*H["usual"], *H["more"]}: raise Refused("not_complete")
+        if s.db.execute("select count(*) from qy_board where owner=? and name<>?", (owner, name)).fetchone()[0] >= H["boards_most"]: raise Refused("plan_limit")
+        s.db.execute("insert or replace into qy_board values(?,?,?,?,?)", (owner, name, json.dumps(c), s.by, at)); return name
+
+    def _board_out(s, owner, d, at, now):
+        if not s.db.execute("delete from qy_board where owner=? and name=?", (owner, d["name"])).rowcount: raise Refused("not_found")
+        return d["name"]
+
+    def boards(s, owner): return [{"name": n, "cards": json.loads(c), "by": w} for n, c, w in s.db.execute("select name, cards, by_who from qy_board where owner=? order by name", (owner,))]
 
     # ---- what is worked out from every word of a website is worked out once a day, and again when its places, words or limit change
     def known(s, owner, site, what, day, work):
@@ -211,7 +225,7 @@ class QueryKeep:
     def _one(s, owner, kind, d, at):
         """Refuses a change that is older than the last one of the same thing. Nothing is lost in silence: the device says what was not taken."""
         if kind not in ONE: return
-        thing, *by = ONE[kind]; site = d["site"]; key = json.dumps([thing, *(norm(str(d[k])) for k in by)], ensure_ascii=False); r = s._last_of(owner, site, key)
+        thing, *by = ONE[kind]; site = d.get("site", ""); key = json.dumps([thing, *(norm(str(d[k])) for k in by)], ensure_ascii=False); r = s._last_of(owner, site, key)
         if r is not None and r > at: raise Refused("newer_kept")
         s.db.execute("insert or replace into qy_last values(?,?,?,?)", (owner, site, key, at))
 

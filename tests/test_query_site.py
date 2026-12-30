@@ -101,6 +101,22 @@ class Site(unittest.TestCase):
         self.assertEqual(self.s.listings("m", S), [{"address": A, "state": "read", "missing": ["Opens"], "day": "2026-12-25"}]); self.assertEqual(self.q.db.execute("select count(*) from qy_page where address=?", (A,)).fetchone()[0], 0, "somebody else's page is not kept")
         self.web["https://map.example/robots.txt"] = got("r", body="User-agent: *\nDisallow: /"); self.q.db.execute("delete from qy_robots"); self.s.day("m", T + 8 * Q.DAY); self.run_all(T + 8 * Q.DAY); self.assertEqual(self.s.listings("m", S)[0]["state"], "not_read"); self.assertEqual([self.go("listing_out", address=A), self.go("listing_out", address=A)], ["accepted", "not_found"])
 
+    def test_any_website_looked_at_once(self):
+        """By hand: the front page leads to 25 own pages, so it and nineteen of them are read; a website that says no is not read at all."""
+        W = "https://client.example/"; self.web[W] = got(W, body="<html><head><title>Hi</title></head><body>" + "".join(f'<a href="/p{i}">page {i}</a>' for i in range(25)) + '<a href="/s?x=1">s</a><a href="https://else.example/">e</a></body></html>')
+        for i in range(25): self.web[f"{W}p{i}"] = got(f"{W}p{i}", body=PAGE % f"words {i}")
+        self.web["https://no.example/robots.txt"] = got("r", body="User-agent: *\nDisallow: /")
+        self.assertEqual([self.go("lookat", address=x) for x in ("client.example/deep?x=1", "no.example", F, "https://www.google.com/", "nonsense", "x.example:81", "https://a@b.example/")], ["accepted", "accepted", "already_done", "engine", "bad_address", "bad_address", "bad_address"]); self.assertEqual(self.go("lookat", role="viewer", address="a.example"), "not_allowed")
+        self.assertEqual(self.s.lookats("m", S)[0]["state"], "waiting")
+        for i in range(120): self.q.check.step(T + i * 30)
+        a, b = self.s.lookats("m", S); self.assertEqual((a["host"], a["of"], a["read"], a["state"], b["host"], b["state"], b["health"]), ("client.example", 20, 20, "done", "no.example", "closed", None)); self.assertTrue(0 < a["health"] < 100); self.assertEqual(a["found"][0][1], 20)
+        self.assertEqual(self.q.sites("m"), [S]); self.assertNotIn("words 3", json.dumps(self.q.db.execute("select * from qy_lookat_page").fetchall()))
+        self.assertEqual([self.go("lookat", address="no.example", off=True), self.go("lookat", address="no.example", off=True)], ["accepted", "not_found"]); self.s.tidy(T + 31 * Q.DAY); self.assertEqual((self.s.lookats("m", S), self.q.db.execute("select count(*) from qy_lookat_page").fetchone()[0]), ([], 0))
+
+    def test_boards_for_the_team(self):
+        put = lambda **d: self.go("board", **d); k = self.q.keep; self.assertEqual([put(name="Monday", cards=["three", "health"]), put(name="Monday", cards=["goals"], who="Keza", role="staff"), put(name="", cards=["three"]), put(name="x", cards=[]), put(name="x", cards=["no"]), put(name="x", cards=["three"], role="viewer")], ["accepted", "accepted", "not_complete", "not_complete", "not_complete", "not_allowed"])
+        self.assertEqual(k.boards("m"), [{"name": "Monday", "cards": ["goals"], "by": "Keza"}]); self.assertEqual([put(name=f"b{i}", cards=["three"]) for i in range(10)], ["accepted"] * 9 + ["plan_limit"]); self.assertEqual([self.go("board_out", name="Monday"), self.go("board_out", name="Monday")], ["accepted", "not_found"]); self.assertEqual(k.home("m", "Ama"), [], "nobody's own Home changes")
+
     def test_the_free_check_gives_one_answer_and_keeps_nobody(self):
         ask = lambda a, lang="fr", origin="https://bakery.example": self.s.ask(self.key, origin, B, json.dumps({"address": a, "lang": lang}).encode(), T); self.web["https://shop.example/"] = got("https://shop.example/", body=PAGE % "x")
         self.assertIsNone(ask("shop.example", origin="https://else.example")); self.assertEqual([ask(a)["state"] for a in ("https://www.google.com/search", "localhost", "ftp://a.example")], ["bad_address"] * 3)

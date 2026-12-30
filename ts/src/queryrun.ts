@@ -3,7 +3,7 @@
  *  (querycheck.ts); a page's text is not kept, only a mark that tells whether two pages say the same. */
 import { QUERY_REG } from "./query.generated.js";
 import { qyCheck, qyFacts, qyFirst, qyHealth, qyTwins, qyWhole, qyWeighed } from "./querycheck.js";
-import { qyFrontCheck } from "./querysite.js";
+import { qyFrontCheck, qyOnce } from "./querysite.js";
 import type { QyFacts, QyFinding, QyPage, QyRead, QySiteFacts } from "./querycheck.js";
 import { qyChanges, qyOwnChanges } from "./queryrivals.js";
 import { qyNorm } from "./querywords.js";
@@ -61,7 +61,7 @@ export function qyLinked(html: string, address: string, to: string, words: reado
   const flat = (s: string): string => ` ${qyNorm(s).replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")} `, text = flat(p.words.join(" ")), w = words.map((x) => flat(x).trim()).filter(Boolean);
   return { links: !!me, anchor: me ? qyNorm(me.text).slice(0, 120) : "", hidden: !!me && ("hidden" in me.attrs || /display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?![.\d])|text-indent\s*:\s*-\d{3}/i.test(me.attrs["style"] ?? "")), outside: new Set(all.map((x) => x.site).filter((x) => x && x !== own)).size, topic: w.length ? w.some((x) => (/[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff]/.test(x) ? text.includes(x) : text.includes(` ${x} `))) : null, mark: p.words.length >= 30 ? qnMark(p.words) : "" };
 }
-export type QyJob = { do: "linked"; html: string; address: string; to: string; words: string[] } | { do: "attack"; links: QyArrived[] } | { do: "fall"; rows: QyDropRow[] } | { do: "lost"; broken: { address: string; linking: number; visits: number }[]; live: QyHome[] } | { do: "publish"; read: QyRead } | { do: "paid"; paid: { word: string; spend: number }[]; own: { word: string; position_x10: number }[] } | { do: "proof"; changed: QyPair[]; same: QyPair[] } | { do: "front"; read: QyRead; most: number } | ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; /** For the website's own search box: how many letters of each page to keep. */ list?: number; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[]; /** The page at the check before, and where its address leads now. */ was?: QyPrint | null; to?: string; /** The business's own checks. */ rules?: QyRule[]; /** The business's own lengths for titles and descriptions. */ limits?: Record<string, number>; /** Also say which checks could be asked of the page. */ asked?: boolean } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: Omit<QyPage, "facts" | "data">[]; site: QySiteFacts; front: string; base: { asked: number; lost: number } };
+export type QyJob = { do: "linked"; html: string; address: string; to: string; words: string[] } | { do: "attack"; links: QyArrived[] } | { do: "fall"; rows: QyDropRow[] } | { do: "lost"; broken: { address: string; linking: number; visits: number }[]; live: QyHome[] } | { do: "publish"; read: QyRead } | { do: "paid"; paid: { word: string; spend: number }[]; own: { word: string; position_x10: number }[] } | { do: "proof"; changed: QyPair[]; same: QyPair[] } | { do: "front"; read: QyRead; most: number } | { do: "once"; read: QyRead } | ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; /** For the website's own search box: how many letters of each page to keep. */ list?: number; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[]; /** The page at the check before, and where its address leads now. */ was?: QyPrint | null; to?: string; /** The business's own checks. */ rules?: QyRule[]; /** The business's own lengths for titles and descriptions. */ limits?: Record<string, number>; /** Also say which checks could be asked of the page. */ asked?: boolean } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: Omit<QyPage, "facts" | "data">[]; site: QySiteFacts; front: string; base: { asked: number; lost: number } };
 /** A business's own checks: which of its rules this page falls under, and which it breaks. Small and capital letters are the same, and so is any space. */
 export function qyRules(html: string, drawn: string | undefined, path: string, rules: readonly QyRule[]): { asked: number[]; broken: number[]; taken: [id: number, value: string][] } {
   const flat = (x: string): string => x.normalize("NFKC").toLowerCase().replace(/\s+/g, " "), mine = rules.filter((x) => path.startsWith(x.part)), code = mine.some((x) => x.how.endsWith("code")) ? flat(drawn === undefined ? html : `${html} ${drawn}`) : "", said = mine.some((x) => !x.how.endsWith("code")) ? flat(qyParts(drawn ?? html).text) : "";
@@ -80,6 +80,7 @@ export function qyJob(j: QyJob): unknown {
   if (j.do === "paid") return QY_AUTO.free_and_paid(j.paid, j.own);
   if (j.do === "publish") return QY_AUTO.before_publish(j.read);
   if (j.do === "proof") return qyProve(j.changed, j.same);
+  if (j.do === "once") return qyOnce(j.read);
   if (j.do === "front") return qyFrontCheck(j.read, j.most);
   if (j.do === "seen") return qySeenNow(j);
   if (j.do === "outline") return qyOutline(j.html);

@@ -221,7 +221,7 @@ class QueryCheck:
         if x["why"] == "rival": s.q.rivals.take(x, text_of(a["body"], a["headers"]), t)
         if not x["why"].startswith("probe:"): s.q.looked(x["owner"], x["site"], x["address"], a["body"] if a["status"] == 200 and s.q.host_of(a["address"]) == x["site"] else b"")
         if x["why"] == "prove": return
-        if x["why"] in ("moved", "listing") or x["why"].startswith("door:"): s.q.site.take(x, text_of(a["body"], a["headers"]), t); return
+        if x["why"] in ("moved", "listing") or x["why"].startswith(("door:", "once:")): s.q.site.take(x, text_of(a["body"], a["headers"]), t); return
         if x["why"].startswith("linked:"): s.q.harm.take(x, text_of(a["body"], a["headers"])); return
         if x["why"] in ("outline", "rival"): return
         r = s.running(x["owner"], x["site"])

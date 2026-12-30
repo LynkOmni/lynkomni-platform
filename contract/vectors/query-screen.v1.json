@@ -226,6 +226,8 @@
      "report",
      "web"
     ],
+    "boards": [],
+    "lookats": [],
     "tell": {
      "part": "",
      "least": 0
@@ -2706,6 +2708,8 @@
     ],
     "said_no": [],
     "home": [],
+    "boards": [],
+    "lookats": [],
     "tell": {
      "part": "",
      "least": 0
@@ -4472,6 +4476,8 @@
     "rival_words": [],
     "said_no": [],
     "home": [],
+    "boards": [],
+    "lookats": [],
     "tell": {
      "part": "",
      "least": 0
