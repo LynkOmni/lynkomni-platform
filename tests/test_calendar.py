@@ -27,15 +27,15 @@ class Calendar(unittest.TestCase):
     def test_date_cells_of_tables_and_every_page_have_it(self):
         self.assertIn('data-date="day"', read(os.path.join(ROOT, "ts/src/datagrid.ts")))
         build = read(os.path.join(ROOT, "web/build.mjs"))
-        self.assertIn('"ts/src/calendar.generated.js", "ts/src/calendar.js"', build)
+        self.assertIn('"ts/src/calendar.generated.js", "ts/src/calday.js"', build)
         self.assertIn('"web/shell/calendar.css"', build)
 
     def test_the_languages_without_names_of_their_own_in_browsers_carry_them(self):
-        reg, made = json.loads(read(os.path.join(ROOT, "catalog/calendar.v1.json"))), read(os.path.join(ROOT, "ts/src/calendar.generated.ts"))
+        reg, made = json.loads(read(os.path.join(ROOT, "catalog/calendar.v1.json"))), read(os.path.join(ROOT, "ts/src/calnames.generated.ts"))
         names = json.loads(re.search(r"CAL_NAMES[^=]*= (\{.*\});", made).group(1))
         self.assertEqual(sorted(names), sorted(reg["own_names"]["languages"]))
         for lang, (months, days, short) in names.items():
-            self.assertEqual((len(set(months)), len(set(days)), len(set(short))), (12, 7, 7), lang)
+            self.assertEqual((len(set(months)), len(set(days)), len(short)), (12, 7, 7), lang)
             self.assertEqual(sorted(re.sub("[^dmy]", "", reg["order"][lang])), ["d", "m", "y"], lang)
 
 

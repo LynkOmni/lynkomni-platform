@@ -1,4 +1,4 @@
-import { calPlace } from "./calendar.js";
+import { calPlace } from "./calday.js";
 import type { BrandPlaces } from "./brand.js";
 import type { IdentityPictures } from "./brand.js";
 import { markFor } from "./brand.js";

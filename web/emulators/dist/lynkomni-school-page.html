@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+Kjjyy28Q+h1pTiMc5ErvnUQoDYnj1zhiRw0t7mf+eM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-6ThOmNKRArhS6rxG1d530x9SOMY+ImU8jGgrM4PnUHc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>School Page on LynkMobile</title>
 <meta name="description" content="Interactive emulator of a school's public page, as anyone sees it on a phone: what the school is, what a whole year costs, open places, applying, checking a code and reporting.">
@@ -4214,7 +4214,605 @@ function paymentOptions(pack, global = false) {
     return ids.map((id) => ({ id, ...PAYMENT_METHODS[id], official: false }));
 }
 
+// ---- ts/src/calendar.generated.js
+const CAL_RULES = { "years": [1900, 2100], "near_years": 20, "order": { "be": "d.m.y", "bs": "d.m.y", "ckb": "d/m/y", "ha": "d/m/y", "ps": "y-m-d", "qu": "d-m-y", "rw": "d/m/y", "sd": "y-m-d", "sm": "d/m/y", "ug": "y-m-d", "yi": "d/m/y", "yo": "d/m/y", "zu": "d/m/y" } };
+const CAL_NAMES = { "be": [["студзень", "люты", "сакавік", "красавік", "май", "чэрвень", "ліпень", "жнівень", "верасень", "кастрычнік", "лістапад", "снежань"], ["панядзелак", "аўторак", "серада", "чацвер", "пятніца", "субота", "нядзеля"], ["пн", "аў", "ср", "чц", "пт", "сб", "нд"]], "bs": [["januar", "februar", "mart", "april", "maj", "juni", "juli", "august", "septembar", "oktobar", "novembar", "decembar"], ["ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota", "nedjelja"], ["pon", "uto", "sri", "čet", "pet", "sub", "ned"]], "ckb": [["کانوونی دووەم", "شوبات", "ئازار", "نیسان", "ئایار", "حوزەیران", "تەمووز", "ئاب", "ئەیلوول", "تشرینی یەکەم", "تشرینی دووەم", "کانونی یەکەم"], ["دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "ھەینی", "شەممە", "یەکشەممە"], ["دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "ھەینی", "شەممە", "یەکشەممە"]], "ha": [["Janairu", "Faburairu", "Maris", "Afirilu", "Mayu", "Yuni", "Yuli", "Agusta", "Satumba", "Oktoba", "Nuwamba", "Disamba"], ["Litinin", "Talata", "Laraba", "Alhamis", "Jummaʼa", "Asabar", "Lahadi"], ["Lit", "Tal", "Lar", "Alh", "Jum", "Asa", "Lah"]], "ps": [["جنوري", "فېبروري", "مارچ", "اپریل", "مۍ", "جون", "جولای", "اګست", "سپتمبر", "اکتوبر", "نومبر", "دسمبر"], ["دونۍ", "درېنۍ", "څلرنۍ", "پينځنۍ", "جمعه", "اونۍ", "يونۍ"], ["دونۍ", "درېنۍ", "څلرنۍ", "پينځنۍ", "جمعه", "اونۍ", "يونۍ"]], "qu": [["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Setiembre", "Octubre", "Noviembre", "Diciembre"], ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"], ["Lun", "Mar", "Mié", "Jue", "Vie", "Sab", "Dom"]], "rw": [["Mutarama", "Gashyantare", "Werurwe", "Mata", "Gicurasi", "Kamena", "Nyakanga", "Kanama", "Nzeri", "Ukwakira", "Ugushyingo", "Ukuboza"], ["Kuwa mbere", "Kuwa kabiri", "Kuwa gatatu", "Kuwa kane", "Kuwa gatanu", "Kuwa gatandatu", "Ku cyumweru"], ["Mbe.", "Kab.", "Gtu.", "Kan.", "Gnu.", "Gnd.", "Cyu."]], "sd": [["جنوري", "فيبروري", "مارچ", "اپريل", "مئي", "جون", "جولاءِ", "آگسٽ", "سيپٽمبر", "آڪٽوبر", "نومبر", "ڊسمبر"], ["سومر", "اڱارو", "اربع", "خميس", "جمعو", "ڇنڇر", "آچر"], ["سومر", "اڱارو", "اربع", "خميس", "جمعو", "ڇنڇر", "آچر"]], "sm": [["Ianuari", "Fepuari", "Mati", "Aperila", "Me", "Iuni", "Iulai", "Aokuso", "Setema", "Oketopa", "Novema", "Tesema"], ["Aso Gafua", "Aso Lua", "Aso Lulu", "Aso Tofi", "Aso Faraile", "Aso Toʻonaʻi", "Aso Sa"], ["Gaf", "Lua", "Lul", "Tof", "Far", "Toʻo", "Sa"]], "ug": [["يانۋار", "فېۋرال", "مارت", "ئاپرېل", "ماي", "ئىيۇن", "ئىيۇل", "ئاۋغۇست", "سېنتەبىر", "ئۆكتەبىر", "نويابىر", "دېكابىر"], ["دۈشەنبە", "سەيشەنبە", "چارشەنبە", "پەيشەنبە", "جۈمە", "شەنبە", "يەكشەنبە"], ["دۈ", "سە", "چا", "پە", "جۈ", "شە", "يە"]], "yi": [["יאַנואַר", "פֿעברואַר", "מערץ", "אַפּריל", "מיי", "יוני", "יולי", "אויגוסט", "סעפּטעמבער", "אקטאבער", "נאוועמבער", "דעצעמבער"], ["מאָנטיק", "דינסטיק", "מיטוואך", "דאנערשטיק", "פֿרײַטיק", "שבת", "זונטיק"], ["מאָנטיק", "דינסטיק", "מיטוואך", "דאנערשטיק", "פֿרײַטיק", "שבת", "זונטיק"]], "yo": [["Oṣù Ṣẹ́rẹ́", "Oṣù Èrèlè", "Oṣù Ẹrẹ̀nà", "Oṣù Ìgbé", "Oṣù Ẹ̀bibi", "Oṣù Òkúdu", "Oṣù Agẹmọ", "Oṣù Ògún", "Oṣù Owewe", "Oṣù Ọ̀wàrà", "Oṣù Bélú", "Oṣù Ọ̀pẹ̀"], ["Ajé", "Ìsẹ́gun", "Ọjọ́rú", "Ọjọ́bọ", "Ẹtì", "Àbámẹ́ta", "Àìkú"], ["Ajé", "Ìsẹ́gun", "Ọjọ́rú", "Ọjọ́bọ", "Ẹtì", "Àbámẹ́ta", "Àìkú"]], "zu": [["Januwari", "Februwari", "Mashi", "Ephreli", "Meyi", "Juni", "Julayi", "Agasti", "Septhemba", "Okthoba", "Novemba", "Disemba"], ["UMsombuluko", "ULwesibili", "ULwesithathu", "ULwesine", "ULwesihlanu", "UMgqibelo", "ISonto"], ["Mso", "Bil", "Tha", "Sin", "Hla", "Mgq", "Son"]] };
+
+// ---- ts/src/calendar.js
+
+const calPlace = {};
+const kalEsc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const kal2 = (n) => String(n).padStart(2, "0");
+function calDigits(s) {
+    return s.replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, "").replace(/\p{Nd}/gu, (c) => {
+        const at = c.codePointAt(0);
+        if (at < 58)
+            return c;
+        let n = 0;
+        while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(at - n - 1)))
+            n++;
+        return String(n);
+    });
+}
+const calReal = (y, m, d) => { const x = new Date(Date.UTC(2000, m - 1, d)); x.setUTCFullYear(y, m - 1, d); return y >= 1 && y <= 9999 && x.getUTCMonth() === m - 1 && x.getUTCDate() === d; };
+const kalIso = (y, m, d) => `${String(y).padStart(4, "0")}-${kal2(m)}-${kal2(d)}`;
+const kalAt = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00Z`);
+function calMove(iso, by) {
+    if (by.days) {
+        const x = kalAt(iso);
+        x.setUTCDate(x.getUTCDate() + by.days);
+        return x.toISOString().slice(0, 10);
+    }
+    const [y, m, d] = iso.split("-").map(Number), at = y * 12 + (m - 1) + (by.months ?? 0), yy = Math.floor(at / 12), mm = at - yy * 12 + 1;
+    return kalIso(yy, mm, Math.min(d, new Date(Date.UTC(yy, mm, 0)).getUTCDate()));
+}
+const kalBase = (locale) => { const own = Object.keys(CAL_NAMES).find((l) => locale === l || locale.startsWith(`${l}-`)); return own ?? ""; };
+const kalFmt = new Map();
+const kalIntl = (locale, o) => { const k = `${locale}|${JSON.stringify(o)}`; let f = kalFmt.get(k); if (!f) {
+    try {
+        f = new Intl.DateTimeFormat(`${locale}-u-ca-gregory`, { ...o, timeZone: "UTC" });
+    }
+    catch {
+        f = new Intl.DateTimeFormat("en-GB-u-ca-gregory", { ...o, timeZone: "UTC" });
+    }
+    kalFmt.set(k, f);
+} return f; };
+function calOrder(locale) {
+    const own = CAL_RULES.order[kalBase(locale)];
+    if (own)
+        return own.replace(/[^dmy]/g, "");
+    return kalIntl(locale, { year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(kalAt("2027-01-31")).filter((p) => ["day", "month", "year"].includes(p.type)).map((p) => p.type[0]).join("");
+}
+const calMonths = (locale) => { const own = CAL_NAMES[kalBase(locale)]; return own ? [...own[0]] : Array.from({ length: 12 }, (_, m) => kalIntl(locale, { month: "long" }).format(kalAt(`2027-${kal2(m + 1)}-03`))); };
+const calDays = (locale, short = false) => { const own = CAL_NAMES[kalBase(locale)]; return own ? [...own[short ? 2 : 1]] : Array.from({ length: 7 }, (_, d) => kalIntl(locale, { weekday: short ? "short" : "long" }).format(kalAt(`2027-01-${kal2(4 + d)}`))); };
+function calFirstDay(locale) {
+    try {
+        const x = new Intl.Locale(locale);
+        return (x.getWeekInfo?.() ?? x.weekInfo)?.firstDay ?? 1;
+    }
+    catch {
+        return 1;
+    }
+}
+const kalNumber = (locale, n, wide = 0) => { if (kalBase(locale))
+    return String(n).padStart(wide, "0"); try {
+    return new Intl.NumberFormat(locale, { useGrouping: false, minimumIntegerDigits: Math.max(1, wide) }).format(n);
+}
+catch {
+    return String(n).padStart(wide, "0");
+} };
+function calShow(value, kind, locale) {
+    if (kind === "days")
+        return value.split(/[,;\s]+/).filter(Boolean).map((d) => calShow(d, "day", locale)).join(", ");
+    if (kind === "month") {
+        const [y, m] = value.split("-").map(Number);
+        return calOrder(locale).startsWith("y") ? `${kalNumber(locale, y, 4)}-${kalNumber(locale, m, 2)}` : `${kalNumber(locale, m, 2)}/${kalNumber(locale, y, 4)}`;
+    }
+    const [y, m, d] = value.slice(0, 10).split("-").map(Number), own = CAL_RULES.order[kalBase(locale)];
+    const day = own ? own.replace("d", kal2(d)).replace("m", kal2(m)).replace("y", String(y)) : kalIntl(locale, { year: "numeric", month: "2-digit", day: "2-digit" }).format(kalAt(value));
+    return kind === "when" ? `${day} ${kalNumber(locale, Number(value.slice(11, 13)), 2)}:${kalNumber(locale, Number(value.slice(14, 16)), 2)}` : day;
+}
+function calSay(iso, locale) {
+    const own = CAL_NAMES[kalBase(locale)];
+    if (!own)
+        return kalIntl(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(kalAt(iso));
+    const [y, m, d] = iso.split("-").map(Number);
+    return `${own[1][(kalAt(iso).getUTCDay() + 6) % 7]}, ${d} ${own[0][m - 1]} ${y}`;
+}
+function calParse(typed, kind, locale, today, done = false) {
+    if (kind === "days") { // several days, with commas between them
+        const each = typed.split(/[,;\u060c\u3001\uff0c]/).map((x) => x.trim()).filter(Boolean).map((x) => calParse(x, "day", locale, today, done));
+        return each.length && each.every((d) => d) ? [...new Set(each)].sort().join(", ") : null;
+    }
+    const s = calDigits(typed).trim(), all = s.match(/[0-9]+/g) ?? [], order = calOrder(locale), nowY = Number(today.slice(0, 4));
+    const year = (t) => { const n = Number(t); if (t.length !== 2)
+        return t.length === 4 ? n : NaN; if (!done)
+        return NaN; const c = nowY - (nowY % 100) + n; return c > nowY + CAL_RULES.near_years ? c - 100 : c; };
+    if (kind === "month") {
+        if (all.length !== 2)
+            return null;
+        const first = all[0].length === 4, y = year(first ? all[0] : all[1]), m = Number(first ? all[1] : all[0]);
+        return y && m >= 1 && m <= 12 ? `${String(y).padStart(4, "0")}-${kal2(m)}` : null;
+    }
+    let g = [...all], time = "";
+    if (kind === "when") {
+        const hm = /(?:^|[^0-9])([0-9]{1,2})[:.h]([0-9]{2})(?::[0-9]{2})?\s*([ap])?\.?\s*m?\.?\s*$/i.exec(s.replace("T", " "));
+        if (hm && all.length >= (all[0].length === 8 ? 3 : 5)) {
+            let h = Number(hm[1]);
+            const half = hm[3]?.toLowerCase();
+            if (half === "p" && h < 12)
+                h += 12;
+            if (half === "a" && h === 12)
+                h = 0;
+            if (h > 23 || Number(hm[2]) > 59)
+                return null;
+            time = `T${kal2(h)}:${hm[2]}`;
+            g = all.slice(0, all[0].length === 8 ? 1 : 3);
+        }
+        else
+            return null;
+    }
+    const day = (y, m, d) => (calReal(y, m, d) ? kalIso(y, m, d) : m > 12 && calReal(y, d, m) ? kalIso(y, d, m) : null); // day and month the other way round, where only that can be meant
+    let out = null;
+    if (g.length === 1 && g[0].length === 8) {
+        const n = g[0], ymd = () => (calReal(+n.slice(0, 4), +n.slice(4, 6), +n.slice(6)) && +n.slice(0, 4) >= CAL_RULES.years[0] ? kalIso(+n.slice(0, 4), +n.slice(4, 6), +n.slice(6)) : null), y = +n.slice(4), a = +n.slice(0, 2), b = +n.slice(2, 4), end = () => (y >= CAL_RULES.years[0] ? (order === "mdy" ? day(y, a, b) : day(y, b, a)) : null);
+        out = order === "ymd" ? ymd() ?? end() : end() ?? ymd();
+    }
+    else if (g.length === 3) {
+        if (g[0].length === 4)
+            out = day(+g[0], +g[1], +g[2]);
+        else if (order === "ymd" && g[2].length !== 4) {
+            const y = year(g[0]);
+            out = y ? day(y, +g[1], +g[2]) : null;
+        }
+        else {
+            const y = year(g[2]);
+            out = y ? (order === "mdy" ? day(y, +g[0], +g[1]) : day(y, +g[1], +g[0])) : null;
+        }
+    }
+    else if (done && g.length === 2 && g.every((x) => x.length <= 2))
+        out = order === "dmy" ? day(nowY, +g[1], +g[0]) : day(nowY, +g[0], +g[1]);
+    return out && out + time;
+}
+function calWords(text) {
+    const loc = calPlace.of?.().locale;
+    if (!loc || !/[0-9]{4}-/.test(text))
+        return text;
+    return text.replace(/(?<![\w-])((?:19|20)[0-9]{2}-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01])(?:[T ](?:[01][0-9]|2[0-3]):[0-5][0-9])?)?)(?![\w-]|:[0-9])/g, (d) => calShow(d, d.length > 10 ? "when" : d.length > 7 ? "day" : "month", loc));
+}
+const calWhy = (iso, o) => (o.min && iso < o.min.slice(0, iso.length) ? "from" : o.max && iso > o.max.slice(0, iso.length) ? "until" : o.off?.includes(iso) ? "closed" : null);
+function calWeeks(y, m, first) {
+    const lead = ((kalAt(kalIso(y, m, 1)).getUTCDay() + 6) % 7 - (first - 1) + 7) % 7, n = new Date(Date.UTC(y, m, 0)).getUTCDate(), cells = [...Array(lead).fill(null), ...Array.from({ length: n }, (_, i) => kalIso(y, m, i + 1))];
+    while (cells.length % 7)
+        cells.push(null);
+    return Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
+}
+const KAL_DAYS = /(?<![0-9-])[0-9]{4}-[0-9]{2}-[0-9]{2}(?:[T ][0-9]{2}:[0-9]{2})?(?![0-9-])/g, KAL_MONTH = /^[0-9]{4}-(?:0[1-9]|1[0-2])$/;
+let kalOpen = null;
+let kalSeq = 0;
+const kalNative = typeof HTMLInputElement === "undefined" ? undefined : Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+const kalRaw = (el) => kalNative.get.call(el), kalPut = (el, v) => { if (kalRaw(el) !== v)
+    kalNative.set.call(el, v); };
+const kalKey = (el) => el.id || el.dataset["in"] || el.name;
+function kalLocale(el) {
+    const lang = el.closest("[lang]")?.getAttribute("lang") || document.documentElement.lang || "en", p = calPlace.of?.();
+    if (!p)
+        return lang;
+    const region = /-([A-Z]{2}|[0-9]{3})$/.exec(p.locale)?.[1];
+    return p.locale === lang || p.locale.startsWith(`${lang}-`) ? p.locale : region ? `${lang}-${region}` : lang;
+}
+const calToday = () => { const tz = calPlace.of?.().tz, now = new Date(); try {
+    return new Intl.DateTimeFormat("en-CA", { ...(tz ? { timeZone: tz } : {}), year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+catch {
+    return now.toISOString().slice(0, 10);
+} };
+const kalLimits = (el) => ({ min: el.getAttribute("min") ?? "", max: el.getAttribute("max") ?? "", off: (el.dataset["off"] ?? "").split(/[\s,]+/).filter(Boolean) });
+const kalLabel = (el) => { const own = el.getAttribute("aria-label"); if (own)
+    return own; const by = el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null, w = (by ?? el.closest("label"))?.cloneNode(true); w?.querySelectorAll(".cd-box, input, .cd-why").forEach((x) => x.remove()); return (w?.textContent ?? "").replace(/\s+/g, " ").trim(); };
+const kalTell = (el, name) => { el.dispatchEvent(new Event(name, { bubbles: true })); };
+const kalTouch = (el) => { const v = el.closest("[data-interface]")?.getAttribute("data-interface"); return v ? /\.touch$/.test(v) : typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches; };
+const kalPic = () => `<svg class="cd-pic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.2 5.4H17.8A2.8 2.8 0 0 1 20.6 8.2V17.8A2.8 2.8 0 0 1 17.8 20.6H6.2A2.8 2.8 0 0 1 3.4 17.8V8.2A2.8 2.8 0 0 1 6.2 5.4Z"/><path d="M8.2 3.2V7M15.8 3.2V7"/><path class="cd-line" d="M7.4 11H16.6"/><circle class="cd-dot" cx="15.4" cy="15.6" r="1.7"/></svg>`;
+function kalKindOf(el) {
+    const d = el.dataset["date"];
+    if (d === "off")
+        return null;
+    if (d === "day" || d === "when" || d === "month" || d === "days")
+        return d;
+    if (d !== undefined)
+        return "day";
+    if (el.type === "date")
+        return "day";
+    if (el.type === "datetime-local")
+        return "when";
+    if (el.type === "month")
+        return "month";
+    if (el.type !== "text")
+        return null;
+    const hint = calDigits(el.placeholder), days = hint.match(KAL_DAYS) ?? [];
+    if (days.length > 1)
+        return hint.replace(KAL_DAYS, "").replace(/[,;\s]/g, "").length < 14 ? "days" : null;
+    if (days.length)
+        return hint.replace(days[0], "").length < 24 ? (days[0].length > 10 ? "when" : "day") : null;
+    if (KAL_MONTH.test(/(?:^|\s)([0-9]{4}-[0-9]{2})$/.exec(hint)?.[1] ?? ""))
+        return "month";
+    const cell = hint ? null : el.closest("td"), top = cell?.closest("tbody")?.querySelector("tr")?.cells[cell.cellIndex]?.querySelector("input");
+    return top && top !== el ? top.calKind ?? null : null;
+}
+function enhanceDates(root, say) {
+    for (const el of root.querySelectorAll("input:not(.cd-src)")) {
+        const kind = kalKindOf(el);
+        if (!kind || el.readOnly || !say())
+            continue;
+        kalMake(el, kind, say);
+    }
+}
+function kalMake(el, kind, say) {
+    const was = el.value, had = document.activeElement === el, loc = () => kalLocale(el), eg = calDigits(el.placeholder);
+    KAL_DAYS.lastIndex = 0;
+    el.calKind = kind;
+    if (el.type !== "text")
+        el.type = "text";
+    el.classList.add("cd-src");
+    el.autocomplete = "off";
+    if (!el.dataset["kbMode"])
+        el.inputMode = kind === "when" ? "text" : "numeric";
+    el.spellcheck = false;
+    el.setAttribute("aria-haspopup", "dialog");
+    el.setAttribute("aria-expanded", "false");
+    const canon = (v) => v.replace(/^([0-9]{4}-[0-9]{2}-[0-9]{2}) ([0-9]{2}:[0-9]{2})/, "$1T$2"), shown = (v) => { const c = canon(v.trim()), ok = kind === "days" ? !!calParse(c, "days", loc(), calToday()) : kind === "day" ? /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(c) : kind === "month" ? KAL_MONTH.test(c) : /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}/.test(c); return ok ? calShow(c, kind, loc()) : v; };
+    const model = kind === "month" ? calToday().slice(0, 7) : kind === "when" ? `${calToday()}T09:00` : calToday(), part = kind === "days" ? "day" : kind;
+    el.placeholder = KAL_DAYS.test(eg) || kind === "month" && /[0-9]{4}-[0-9]{2}$/.test(eg) ? eg.replace(kind === "month" ? /[0-9]{4}-[0-9]{2}$/ : KAL_DAYS, (d) => calShow(canon(d), part, loc())) : el.placeholder && el.dataset["date"] ? el.placeholder : el.closest("td") ? "" : calShow(model, part, loc());
+    KAL_DAYS.lastIndex = 0;
+    if (kalNative)
+        Object.defineProperty(el, "value", { configurable: true, get: () => { const raw = kalRaw(el); return raw === "" ? "" : calParse(raw, kind, loc(), calToday()) ?? raw; }, set: (v) => { kalPut(el, shown(String(v))); } });
+    kalPut(el, shown(was));
+    const wrap = document.createElement("span");
+    wrap.className = "cd-box";
+    el.parentElement.insertBefore(wrap, el);
+    wrap.append(el);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cd-open";
+    btn.innerHTML = kalPic();
+    btn.disabled = el.disabled;
+    btn.setAttribute("aria-label", `${say()("fd_cal_open")}: ${kalLabel(el)}`);
+    btn.title = say()("fd_cal_open");
+    wrap.append(btn);
+    if (had)
+        el.focus({ preventScroll: true });
+    const finish = () => {
+        const raw = kalRaw(el).trim(), year = el.dataset["year"] !== undefined && /^(?:19|20)[0-9]{2}$/.test(calDigits(raw)), done = raw && !year ? calParse(raw, kind, loc(), calToday(), true) : null, before = el.value;
+        if (done) {
+            kalPut(el, calShow(done, kind, loc()));
+            if (before !== done)
+                kalTell(el, "input");
+        }
+        kalSayWhy(el, say, raw && !done && !year ? "bad" : null);
+    };
+    el.addEventListener("change", (e) => { if (e.isTrusted)
+        finish(); });
+    el.addEventListener("blur", () => { if (kalRaw(el).trim() && !wrap.contains(document.activeElement))
+        finish(); });
+    el.addEventListener("input", () => { if (kalOpen?.key !== kalKey(el) || !wrap.querySelector(".cd-pop"))
+        return; const v = calParse(kalRaw(el), kind, loc(), calToday()); if (v) {
+        kalOpen.at = `${v.slice(0, 7)}-${v.slice(8, 10) || "01"}`;
+        if (kind === "days")
+            kalOpen.many = v.split(", ");
+        else
+            kalOpen.pick = v.slice(0, 10);
+        kalDraw(el, say);
+    } });
+    let quiet = false;
+    el.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch" || kalTouch(el)) {
+        if (!quiet)
+            e.preventDefault();
+    } });
+    el.addEventListener("mousedown", (e) => { if (kalTouch(el) && !quiet)
+        e.preventDefault(); });
+    el.addEventListener("click", () => { if (quiet)
+        return; if (kalOpen?.key !== kalKey(el))
+        kalShow(el, say, !!el.closest('[data-touch="no"]')); });
+    el.addEventListener("keydown", (e) => {
+        if (el.closest('[data-touch="no"]'))
+            return; // the pad's OK is a press
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            kalShow(el, say, true);
+        }
+        else if (e.key === "Escape" && kalOpen) {
+            e.preventDefault();
+            e.stopPropagation();
+            kalShut();
+        }
+        else if (e.key === "Enter" || e.key === "Tab") {
+            finish();
+            if (kalOpen)
+                kalShut();
+        }
+    });
+    btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); if (kalOpen?.key === kalKey(el) && wrap.querySelector(".cd-pop"))
+        kalShut();
+    else
+        kalShow(el, say, true); });
+    el.calType = () => { quiet = true; kalShut(); el.focus(); el.select(); window.setTimeout(() => { quiet = false; }, 400); };
+    if (kalOpen && kalOpen.key === kalKey(el) && !document.querySelector(".cd-pop"))
+        kalDraw(el, say, kalOpen.keys);
+}
+function kalSayWhy(el, say, bad) {
+    const wrap = el.closest(".cd-box"), t = say();
+    if (!wrap || !t)
+        return;
+    const v = el.value, why = bad ?? (v && el.calKind !== "days" ? calWhy(v.slice(0, el.calKind === "month" ? 7 : 10), kalLimits(el)) : null);
+    let p = wrap.querySelector(":scope > .cd-why");
+    if (!why) {
+        if (p) {
+            p.remove();
+            el.removeAttribute("aria-invalid");
+        }
+        return;
+    }
+    if (!p) {
+        p = document.createElement("span");
+        p.className = "cd-why";
+        p.id = `cdw-${++kalSeq}`;
+        p.setAttribute("role", "status");
+        wrap.append(p);
+    }
+    p.textContent = kalWords(el, t, why);
+    el.setAttribute("aria-invalid", "true");
+    el.setAttribute("aria-describedby", p.id);
+}
+function kalWords(el, t, why) {
+    const l = kalLimits(el), k = el.calKind ?? "day", loc = kalLocale(el), short = (v) => calShow(v.slice(0, k === "month" ? 7 : 10), k === "when" ? "day" : k, loc);
+    return why === "bad" ? t("fd_cal_bad", { x: calShow(k === "month" ? calToday().slice(0, 7) : k === "when" ? `${calToday()}T14:30` : calToday(), k, loc) }) : why === "from" ? t("fd_cal_from", { date: short(l.min) }) : why === "until" ? t("fd_cal_until", { date: short(l.max) }) : t("fd_cal_closed");
+}
+function kalBoxOf(key) { return (document.getElementById(key) ?? [...document.querySelectorAll("input.cd-src")].find((x) => kalKey(x) === key) ?? null); }
+function kalMate(el) {
+    const to = el.dataset["dateTo"];
+    if (to) {
+        const end = document.getElementById(to);
+        return end?.classList.contains("cd-src") ? { end } : {};
+    }
+    const by = el.id ? document.querySelector(`input.cd-src[data-date-to="${CSS.escape(el.id)}"]`) : null;
+    if (by)
+        return { start: by };
+    const kin = (from, tos) => { const m = from.exec(el.id); if (!m)
+        return undefined; const cap = /^[A-Z]/.test(m[0]); for (const w of tos) {
+        const x = document.getElementById(el.id.slice(0, m.index) + (cap ? w[0].toUpperCase() + w.slice(1) : w));
+        if (x?.classList.contains("cd-src"))
+            return x;
+    } return undefined; };
+    const end = kin(/(from|start|first)$/i, ["until", "to", "end", "last"]);
+    if (end)
+        return { end };
+    const start = kin(/(until|to|end|last)$/i, ["from", "start", "first"]);
+    return start ? { start } : {};
+}
+function kalShut(focus = true) {
+    const o = kalOpen;
+    kalOpen = null;
+    for (const p of document.querySelectorAll(".cd-pop")) {
+        const w = p.closest(".cd-box"), el = w?.querySelector("input.cd-src"), inside = p.contains(document.activeElement);
+        p.remove();
+        w?.classList.remove("on");
+        el?.setAttribute("aria-expanded", "false");
+        if (focus && inside && el && o)
+            (kalTouch(el) ? w.querySelector(".cd-open") : el).focus({ preventScroll: true });
+    }
+}
+function kalShow(el, say, keys) {
+    if (el.disabled)
+        return;
+    kalShut(false);
+    const v = el.value, k = el.calKind, l = kalLimits(el), mate = kalMate(el), today = calToday(), has = /^[0-9]{4}-[0-9]{2}/.test(v), base = has ? v : mate.start?.value || mate.end?.value || today, day = `${base.slice(0, 7)}-${base.slice(8, 10) || "01"}`;
+    const at = l.min && day < l.min.slice(0, 10) ? `${l.min}-01`.slice(0, 10) : l.max && day > l.max.slice(0, 10) ? `${l.max}-01`.slice(0, 10) : day;
+    kalOpen = { key: kalKey(el), view: k === "month" ? "months" : "days", at, pick: has && k !== "days" ? v.slice(0, 10) : null, many: k === "days" && has ? v.split(", ") : [], time: k === "when" && has ? v.slice(11, 16) : "09:00", keys };
+    kalDraw(el, say, keys);
+}
+function kalSet(el, value) {
+    const key = kalKey(el), end = kalMate(el).end, next = end && (!end.value || end.value < value) ? kalKey(end) : "";
+    kalShut(!next);
+    if (el.value !== value) {
+        el.value = value;
+        kalTell(el, "input");
+        kalTell(kalBoxOf(key) ?? el, "change");
+    }
+    if (next && value)
+        window.setTimeout(() => { const b = kalBoxOf(next); if (b?.isConnected && !kalOpen)
+            b.closest(".cd-box")?.querySelector(".cd-open")?.click(); }, 0);
+}
+function kalDraw(el, say, focus = false) {
+    const wrap = el.closest(".cd-box"), o = kalOpen, t = say();
+    if (!wrap || !o || !t)
+        return;
+    const loc = kalLocale(el), kind = el.calKind, lim = kalLimits(el), y = Number(o.at.slice(0, 4)), m = Number(o.at.slice(5, 7)), months = calMonths(loc), first = calFirstDay(loc), today = calToday(), mate = kalMate(el), pads = !!el.closest('[data-touch="no"]'), cap = (s) => kalEsc(s);
+    const from = mate.start ? mate.start.value : o.pick ?? "", till = mate.end ? mate.end.value : mate.start ? o.pick ?? "" : "", within = (d) => !!from && !!till && d >= from.slice(0, 10) && d <= till.slice(0, 10);
+    const b = (act, inner, name, more = "") => `<button type="button" data-cd="${act}"${name ? ` aria-label="${cap(name)}"` : ""}${more}>${inner}</button>`, arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+    const step = (n) => { const to = calMove(`${o.at.slice(0, 7)}-01`, { months: n }), last = calMove(to, { months: 1 }); return !(lim.min && calMove(last, { days: -1 }) < lim.min.slice(0, 10)) && !(lim.max && to > lim.max.slice(0, 10)) && Number(to.slice(0, 4)) >= CAL_RULES.years[0] && Number(to.slice(0, 4)) <= CAL_RULES.years[1]; };
+    const head = `<div class="cd-head">${kind === "month" ? "" : b("prev", arrow("M14.5 6L8.5 12L14.5 18"), t("fd_cal_prev"), `${step(-1) ? "" : " disabled"} class="cd-step"`)}<span class="cd-names">${kind === "month" ? "" : b("months", cap(months[m - 1]), `${t("fd_cal_month")}: ${months[m - 1]}`, ` class="cd-pick" aria-expanded="${o.view === "months"}"`)}${b("years", kalNumber(loc, y), `${t("fd_cal_year")}: ${kalNumber(loc, y)}`, ` class="cd-pick" aria-expanded="${o.view === "years"}"`)}</span>${kind === "month" ? "" : b("next", arrow("M9.5 6L15.5 12L9.5 18"), t("fd_cal_next"), `${step(1) ? "" : " disabled"} class="cd-step"`)}</div>`;
+    let body = "";
+    if (o.view === "days") {
+        const short = calDays(loc, true), long = calDays(loc), turn = (l) => [...l.slice(first - 1), ...l.slice(0, first - 1)], weeks = calWeeks(y, m, first), all = weeks.flat().filter((d) => !!d), stop = all.includes(o.at) ? o.at : all[0];
+        body = `<table class="cd-grid" role="grid" aria-label="${cap(`${months[m - 1]} ${kalNumber(loc, y)}`)}"><thead><tr>${turn(short).map((d, i) => `<th scope="col" abbr="${cap(turn(long)[i])}">${cap(d)}</th>`).join("")}</tr></thead><tbody>${weeks.map((w) => `<tr>${w.map((d) => { if (!d)
+            return "<td></td>"; const why = calWhy(d, lim), on = d === o.pick || o.many.includes(d); return `<td${within(d) ? ` class="in${d === from.slice(0, 10) ? " a" : ""}${d === till.slice(0, 10) ? " z" : ""}"` : ""}><button type="button" data-cd="day:${d}" tabindex="${pads ? (why ? -1 : 0) : d === stop ? 0 : -1}"${why ? ` aria-disabled="true"` : ""}${on ? ' aria-pressed="true"' : ""}${d === today ? ' aria-current="date"' : ""} aria-label="${cap(calSay(d, loc))}">${kalNumber(loc, Number(d.slice(8)))}</button></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+    }
+    else if (o.view === "months")
+        body = `<div class="cd-list" role="group" aria-label="${cap(t("fd_cal_month"))}">${months.map((n, i) => { const v = `${o.at.slice(0, 4)}-${kal2(i + 1)}`, no = !!((lim.min && v < lim.min.slice(0, 7)) || (lim.max && v > lim.max.slice(0, 7))); return b(`m:${i + 1}`, cap(n), "", `${no ? " disabled" : ""}${(kind === "month" ? (o.pick ?? "").slice(0, 7) === v : i + 1 === m) ? ' aria-pressed="true"' : ""}`); }).join("")}</div>`;
+    else {
+        const a = Math.max(CAL_RULES.years[0], lim.min ? Number(lim.min.slice(0, 4)) : 0), z = Math.min(CAL_RULES.years[1], lim.max ? Number(lim.max.slice(0, 4)) : 9999);
+        body = `<div class="cd-list cd-years" role="group" aria-label="${cap(t("fd_cal_year"))}" tabindex="-1">${Array.from({ length: Math.max(0, z - a + 1) }, (_, i) => b(`y:${a + i}`, kalNumber(loc, a + i), "", a + i === y ? ' aria-pressed="true"' : "")).join("")}</div>`;
+    }
+    const time = kind === "when" ? `<label class="cd-time"><span>${cap(t("fd_cal_time"))}</span><input type="text" inputmode="numeric" data-cd="time" data-date="off" maxlength="5" data-count="off" dir="ltr" placeholder="14:30" value="${o.time}"></label>` : "", nowOk = !calWhy(kind === "month" ? today.slice(0, 7) : today, lim);
+    const foot = `<p class="cd-note" role="status"></p>${time}<div class="cd-foot">${kind === "month" ? "" : b("today", cap(t("fd_cal_today")), "", nowOk ? "" : " disabled")}${el.required || el.dataset["must"] !== undefined || !el.value ? "" : b("clear", cap(t("fd_cal_clear")), "")}${pads ? "" : b("type", cap(t("fd_cal_type")), "")}${kind === "when" || kind === "days" ? b("done", cap(t("fd_cal_done")), "", `${o.pick || o.many.length ? "" : " disabled"} class="cd-main"`) : ""}</div>`;
+    let pop = wrap.querySelector(".cd-pop");
+    const was = document.activeElement?.dataset?.["cd"], held = !!pop?.contains(document.activeElement);
+    if (!pop) {
+        pop = document.createElement("div");
+        pop.className = "cd-pop";
+        pop.setAttribute("role", "dialog");
+        pop.setAttribute("aria-label", `${t("fd_cal_open")}: ${kalLabel(el)}`);
+        pop.dataset["names"] = "off";
+        wrap.append(pop);
+        wrap.classList.add("on");
+        el.setAttribute("aria-expanded", "true");
+        pop.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); const x = e.target.closest("[data-cd]"); if (x && x.tagName === "BUTTON")
+            kalAct(el, say, x.dataset["cd"]); });
+        pop.addEventListener("input", (e) => { e.stopPropagation(); const x = e.target; if (x.dataset["cd"] === "time" && kalOpen)
+            kalOpen.time = calDigits(x.value).trim(); });
+        pop.addEventListener("change", (e) => e.stopPropagation());
+        pop.addEventListener("keydown", (e) => kalKeys(e, el, say));
+    }
+    pop.innerHTML = head + body + foot;
+    kalPlace(pop, wrap);
+    if (o.view === "years") {
+        const on = pop.querySelector(".cd-years [aria-pressed]"), box = pop.querySelector(".cd-years");
+        if (on)
+            box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2;
+    }
+    if (focus || held)
+        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
+}
+function kalPlace(pop, wrap) {
+    pop.style.insetInlineStart = "0px";
+    pop.classList.remove("cd-up");
+    const rtl = getComputedStyle(wrap).direction === "rtl", w = wrap.getBoundingClientRect(), scale = wrap.offsetWidth ? w.width / wrap.offsetWidth : 1;
+    let scr = wrap.parentElement;
+    while (scr && scr !== document.body && !/(auto|scroll|hidden|clip)/.test(getComputedStyle(scr).overflowX + getComputedStyle(scr).overflowY))
+        scr = scr.parentElement;
+    const s = (scr ?? document.documentElement).getBoundingClientRect(), left = Math.max(0, s.left), right = Math.min(innerWidth, s.right), p = pop.getBoundingClientRect(), gap = 4 * scale;
+    const off = rtl ? (p.left < left + gap ? left + gap - p.left : 0) : (p.right > right - gap ? p.right - right + gap : 0);
+    if (off)
+        pop.style.insetInlineStart = `${-off / scale}px`;
+    const below = Math.min(innerHeight, s.bottom) - w.bottom, above = w.top - Math.max(0, s.top);
+    if (below < p.height && above > p.height)
+        pop.classList.add("cd-up");
+    pop.scrollIntoView({ block: "nearest" });
+}
+function kalAct(el, say, a) {
+    const o = kalOpen;
+    if (!o)
+        return;
+    const kind = el.calKind, first = (d) => `${d.slice(0, 7)}-01`, whole = () => { const g = /^([0-9]{1,2}):?([0-9]{2})$/.exec(o.time); return g && Number(g[1]) < 24 && Number(g[2]) < 60 ? `${o.pick}T${kal2(Number(g[1]))}:${g[2]}` : ""; };
+    if (a === "prev" || a === "next") {
+        o.at = calMove(first(o.at), { months: a === "prev" ? -1 : 1 });
+        o.view = "days";
+    }
+    else if (a === "months")
+        o.view = o.view === "months" ? "days" : "months";
+    else if (a === "years")
+        o.view = o.view === "years" ? (kind === "month" ? "months" : "days") : "years";
+    else if (a.startsWith("m:")) {
+        const v = `${o.at.slice(0, 4)}-${kal2(Number(a.slice(2)))}`;
+        if (kind === "month") {
+            kalSet(el, v);
+            return;
+        }
+        o.at = calMove(o.at, { months: Number(a.slice(2)) - Number(o.at.slice(5, 7)) });
+        o.view = "days";
+        kalDraw(el, say, true);
+        return;
+    }
+    else if (a.startsWith("y:")) {
+        o.at = calMove(o.at, { months: (Number(a.slice(2)) - Number(o.at.slice(0, 4))) * 12 });
+        o.view = kind === "month" ? "months" : "days";
+        kalDraw(el, say, true);
+        return;
+    }
+    else if (a === "clear") {
+        kalSet(el, "");
+        return;
+    }
+    else if (a === "type") {
+        el.calType?.();
+        return;
+    }
+    else if (a === "done" && kind === "days") {
+        kalSet(el, o.many.join(", "));
+        return;
+    }
+    else if (a === "done") {
+        const v = whole(), n = el.closest(".cd-box")?.querySelector(".cd-note");
+        if (!o.pick)
+            return;
+        if (!v) {
+            if (n)
+                n.textContent = say()?.("fd_cal_time_bad") ?? "";
+            return;
+        }
+        kalSet(el, v);
+        return;
+    }
+    else if (a === "today" || a.startsWith("day:")) {
+        const d = a === "today" ? calToday() : a.slice(4), why = calWhy(d, kalLimits(el));
+        if (why) {
+            const n = el.closest(".cd-box")?.querySelector(".cd-note");
+            if (n)
+                n.textContent = kalWords(el, say(), why);
+            return;
+        }
+        if (kind === "day") {
+            kalSet(el, d);
+            return;
+        }
+        if (kind === "days") {
+            o.many = o.many.includes(d) ? o.many.filter((x) => x !== d) : [...o.many, d].sort();
+        }
+        else
+            o.pick = d;
+        o.at = d;
+        o.view = "days";
+    }
+    kalDraw(el, say, true);
+}
+function kalKeys(e, el, say) {
+    const o = kalOpen;
+    if (!o)
+        return;
+    if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        kalShut();
+        return;
+    }
+    const x = e.target;
+    if (x.dataset["cd"] === "time") {
+        e.stopPropagation();
+        if (e.key === "Enter") {
+            e.preventDefault();
+            kalAct(el, say, "done");
+        }
+        return;
+    }
+    if (e.key === "Tab") {
+        const all = [...x.closest(".cd-pop").querySelectorAll("button:not([disabled]):not([tabindex='-1']), input")], i = all.indexOf(x), to = e.shiftKey ? i - 1 : i + 1;
+        e.preventDefault();
+        all[(to + all.length) % all.length]?.focus();
+        return;
+    }
+    if (el.closest('[data-touch="no"]'))
+        return; // the pad moves between the days as between all controls
+    const rtl = getComputedStyle(x).direction === "rtl", side = rtl ? -1 : 1;
+    if (o.view === "days" && x.dataset["cd"]?.startsWith("day:")) {
+        const first = calFirstDay(kalLocale(el)), wd = (((kalAt(o.at).getUTCDay() + 6) % 7) - (first - 1) + 7) % 7, by = { ArrowLeft: { days: -side }, ArrowRight: { days: side }, ArrowUp: { days: -7 }, ArrowDown: { days: 7 }, Home: { days: -wd }, End: { days: 6 - wd }, PageUp: { months: e.shiftKey ? -12 : -1 }, PageDown: { months: e.shiftKey ? 12 : 1 } };
+        const go = by[e.key];
+        if (!go)
+            return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (go.days === 0)
+            return;
+        const to = calMove(o.at, go), yy = Number(to.slice(0, 4));
+        if (yy < CAL_RULES.years[0] || yy > CAL_RULES.years[1])
+            return;
+        o.at = to;
+        kalDraw(el, say, true);
+        return;
+    }
+    const list = x.closest(".cd-list");
+    if (!list)
+        return;
+    const all = [...list.querySelectorAll("button:not([disabled])")], i = all.indexOf(x), cols = 3, d = e.key === "ArrowLeft" ? -side : e.key === "ArrowRight" ? side : e.key === "ArrowUp" ? -cols : e.key === "ArrowDown" ? cols : e.key === "Home" ? -i : e.key === "End" ? all.length - 1 - i : 0;
+    if (d) {
+        e.preventDefault();
+        e.stopPropagation();
+        all[Math.max(0, Math.min(all.length - 1, i + d))]?.focus();
+    }
+}
+if (typeof document !== "undefined")
+    document.addEventListener("pointerdown", (e) => {
+        if (!kalOpen)
+            return;
+        const x = e.target;
+        if (x?.closest?.(".padkey, .cd-pop") || x?.closest?.(".cd-box.on"))
+            return;
+        kalShut(false);
+    }, true);
+const calBack = () => { if (!kalOpen || !document.querySelector(".cd-pop"))
+    return false; kalShut(); return true; };
+
 // ---- ts/src/errorbox.js
+
 const ebxEsc = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const EBX_MARK = {
     error: '<svg class="ebx-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
@@ -4231,14 +4829,14 @@ function ebxFix(fix) {
 function fieldMsgHtml(t, id, level, text, fix) {
     if (!level)
         return `<p class="lf-msg" id="${ebxEsc(id)}-msg" aria-live="polite"></p>`;
-    return `<p class="lf-msg lf-${level}" id="${ebxEsc(id)}-msg" role="${level === "error" ? "alert" : "status"}">${EBX_MARK[level]}<strong class="lf-word">${ebxEsc(t(`fd_${level}`))}</strong> <span>${ebxEsc(text)}</span>${fix ? ` <button type="button" class="lf-fix" data-lf-fix="${ebxEsc(fix.act)}">${ebxEsc(fix.label)}</button>` : ""}</p>`;
+    return `<p class="lf-msg lf-${level}" id="${ebxEsc(id)}-msg" role="${level === "error" ? "alert" : "status"}">${EBX_MARK[level]}<strong class="lf-word">${ebxEsc(t(`fd_${level}`))}</strong> <span>${ebxEsc(calWords(text))}</span>${fix ? ` <button type="button" class="lf-fix" data-lf-fix="${ebxEsc(fix.act)}">${ebxEsc(fix.label)}</button>` : ""}</p>`;
 }
 function noticeHtml(t, n) {
     const id = n.id ?? (n.field ? `${n.field}-msg` : "");
     const fixes = n.also?.length ? `<div class="ebx-acts">${[n.fix, ...n.also].map(ebxFix).join("")}</div>` : ebxFix(n.fix);
     return `<div class="lf-msg lf-${n.level} ebx${n.cls ? ` ${ebxEsc(n.cls)}` : ""}" data-level="${n.level}"${id ? ` id="${ebxEsc(id)}"` : ""}${n.field ? ` data-field="${ebxEsc(n.field)}"` : ""} role="${n.level === "error" ? "alert" : "status"}">`
-        + `<p class="ebx-line">${EBX_MARK[n.level]}<strong class="lf-word">${ebxEsc(t(`fd_${n.level}`))}</strong> <span>${ebxEsc(n.text)}</span></p>`
-        + `${n.how ? `<p class="ebx-how">${ebxEsc(n.how)}</p>` : ""}${fixes}</div>`;
+        + `<p class="ebx-line">${EBX_MARK[n.level]}<strong class="lf-word">${ebxEsc(t(`fd_${n.level}`))}</strong> <span>${ebxEsc(calWords(n.text))}</span></p>`
+        + `${n.how ? `<p class="ebx-how">${ebxEsc(calWords(n.how))}</p>` : ""}${fixes}</div>`;
 }
 function ourSideHtml(t, o) {
     return `<div class="lf-msg lf-error ebx" data-level="error" role="alert"${o.id ? ` id="${ebxEsc(o.id)}"` : ""}>`
@@ -5158,573 +5756,6 @@ function sortedOptions(opts, lang, own = []) {
     const mine = own.map((v) => sorted.find((o) => o.value === v && o.value !== "")).filter((o) => !!o);
     return { own: mine, rest: sorted }; // the person's own stay in their A to Z place too
 }
-
-// ---- ts/src/calendar.generated.js
-const CAL_RULES = { "years": [1900, 2100], "near_years": 20, "order": { "be": "d.m.y", "bs": "d.m.y", "ckb": "d/m/y", "ha": "d/m/y", "ps": "y-m-d", "qu": "d-m-y", "rw": "d/m/y", "sd": "y-m-d", "sm": "d/m/y", "ug": "y-m-d", "yi": "d/m/y", "yo": "d/m/y", "zu": "d/m/y" } };
-const CAL_NAMES = { "be": [["студзень", "люты", "сакавік", "красавік", "май", "чэрвень", "ліпень", "жнівень", "верасень", "кастрычнік", "лістапад", "снежань"], ["панядзелак", "аўторак", "серада", "чацвер", "пятніца", "субота", "нядзеля"], ["пн", "аў", "ср", "чц", "пт", "сб", "нд"]], "bs": [["januar", "februar", "mart", "april", "maj", "juni", "juli", "august", "septembar", "oktobar", "novembar", "decembar"], ["ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota", "nedjelja"], ["pon", "uto", "sri", "čet", "pet", "sub", "ned"]], "ckb": [["کانوونی دووەم", "شوبات", "ئازار", "نیسان", "ئایار", "حوزەیران", "تەمووز", "ئاب", "ئەیلوول", "تشرینی یەکەم", "تشرینی دووەم", "کانونی یەکەم"], ["دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "ھەینی", "شەممە", "یەکشەممە"], ["دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "ھەینی", "شەممە", "یەکشەممە"]], "ha": [["Janairu", "Faburairu", "Maris", "Afirilu", "Mayu", "Yuni", "Yuli", "Agusta", "Satumba", "Oktoba", "Nuwamba", "Disamba"], ["Litinin", "Talata", "Laraba", "Alhamis", "Jummaʼa", "Asabar", "Lahadi"], ["Lit", "Tal", "Lar", "Alh", "Jum", "Asa", "Lah"]], "ps": [["جنوري", "فېبروري", "مارچ", "اپریل", "مۍ", "جون", "جولای", "اګست", "سپتمبر", "اکتوبر", "نومبر", "دسمبر"], ["دونۍ", "درېنۍ", "څلرنۍ", "پينځنۍ", "جمعه", "اونۍ", "يونۍ"], ["دونۍ", "درېنۍ", "څلرنۍ", "پينځنۍ", "جمعه", "اونۍ", "يونۍ"]], "qu": [["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Setiembre", "Octubre", "Noviembre", "Diciembre"], ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"], ["Lun", "Mar", "Mié", "Jue", "Vie", "Sab", "Dom"]], "rw": [["Mutarama", "Gashyantare", "Werurwe", "Mata", "Gicurasi", "Kamena", "Nyakanga", "Kanama", "Nzeri", "Ukwakira", "Ugushyingo", "Ukuboza"], ["Kuwa mbere", "Kuwa kabiri", "Kuwa gatatu", "Kuwa kane", "Kuwa gatanu", "Kuwa gatandatu", "Ku cyumweru"], ["Mbe.", "Kab.", "Gtu.", "Kan.", "Gnu.", "Gnd.", "Cyu."]], "sd": [["جنوري", "فيبروري", "مارچ", "اپريل", "مئي", "جون", "جولاءِ", "آگسٽ", "سيپٽمبر", "آڪٽوبر", "نومبر", "ڊسمبر"], ["سومر", "اڱارو", "اربع", "خميس", "جمعو", "ڇنڇر", "آچر"], ["سومر", "اڱارو", "اربع", "خميس", "جمعو", "ڇنڇر", "آچر"]], "sm": [["Ianuari", "Fepuari", "Mati", "Aperila", "Me", "Iuni", "Iulai", "Aokuso", "Setema", "Oketopa", "Novema", "Tesema"], ["Aso Gafua", "Aso Lua", "Aso Lulu", "Aso Tofi", "Aso Faraile", "Aso Toʻonaʻi", "Aso Sa"], ["Gaf", "Lua", "Lul", "Tof", "Far", "Toʻo", "Sa"]], "ug": [["يانۋار", "فېۋرال", "مارت", "ئاپرېل", "ماي", "ئىيۇن", "ئىيۇل", "ئاۋغۇست", "سېنتەبىر", "ئۆكتەبىر", "نويابىر", "دېكابىر"], ["دۈشەنبە", "سەيشەنبە", "چارشەنبە", "پەيشەنبە", "جۈمە", "شەنبە", "يەكشەنبە"], ["دۈ", "سە", "چا", "پە", "جۈ", "شە", "يە"]], "yi": [["יאַנואַר", "פֿעברואַר", "מערץ", "אַפּריל", "מיי", "יוני", "יולי", "אויגוסט", "סעפּטעמבער", "אקטאבער", "נאוועמבער", "דעצעמבער"], ["מאָנטיק", "דינסטיק", "מיטוואך", "דאנערשטיק", "פֿרײַטיק", "שבת", "זונטיק"], ["מאָנטיק", "דינסטיק", "מיטוואך", "דאנערשטיק", "פֿרײַטיק", "שבת", "זונטיק"]], "yo": [["Oṣù Ṣẹ́rẹ́", "Oṣù Èrèlè", "Oṣù Ẹrẹ̀nà", "Oṣù Ìgbé", "Oṣù Ẹ̀bibi", "Oṣù Òkúdu", "Oṣù Agẹmọ", "Oṣù Ògún", "Oṣù Owewe", "Oṣù Ọ̀wàrà", "Oṣù Bélú", "Oṣù Ọ̀pẹ̀"], ["Ajé", "Ìsẹ́gun", "Ọjọ́rú", "Ọjọ́bọ", "Ẹtì", "Àbámẹ́ta", "Àìkú"], ["Ajé", "Ìsẹ́gun", "Ọjọ́rú", "Ọjọ́bọ", "Ẹtì", "Àbámẹ́ta", "Àìkú"]], "zu": [["Januwari", "Februwari", "Mashi", "Ephreli", "Meyi", "Juni", "Julayi", "Agasti", "Septhemba", "Okthoba", "Novemba", "Disemba"], ["UMsombuluko", "ULwesibili", "ULwesithathu", "ULwesine", "ULwesihlanu", "UMgqibelo", "ISonto"], ["Mso", "Bil", "Tha", "Sin", "Hla", "Mgq", "Son"]] };
-
-// ---- ts/src/calendar.js
-
-const calPlace = {};
-const kalEsc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const kal2 = (n) => String(n).padStart(2, "0");
-function calDigits(s) {
-    return s.replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, "").replace(/\p{Nd}/gu, (c) => {
-        const at = c.codePointAt(0);
-        if (at < 58)
-            return c;
-        let n = 0;
-        while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(at - n - 1)))
-            n++;
-        return String(n);
-    });
-}
-const calReal = (y, m, d) => { const x = new Date(Date.UTC(2000, m - 1, d)); x.setUTCFullYear(y, m - 1, d); return y >= 1 && y <= 9999 && x.getUTCMonth() === m - 1 && x.getUTCDate() === d; };
-const kalIso = (y, m, d) => `${String(y).padStart(4, "0")}-${kal2(m)}-${kal2(d)}`;
-const kalAt = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00Z`);
-function calMove(iso, by) {
-    if (by.days) {
-        const x = kalAt(iso);
-        x.setUTCDate(x.getUTCDate() + by.days);
-        return x.toISOString().slice(0, 10);
-    }
-    const [y, m, d] = iso.split("-").map(Number), at = y * 12 + (m - 1) + (by.months ?? 0), yy = Math.floor(at / 12), mm = at - yy * 12 + 1;
-    return kalIso(yy, mm, Math.min(d, new Date(Date.UTC(yy, mm, 0)).getUTCDate()));
-}
-const kalBase = (locale) => { const own = Object.keys(CAL_NAMES).find((l) => locale === l || locale.startsWith(`${l}-`)); return own ?? ""; };
-const kalFmt = new Map();
-const kalIntl = (locale, o) => { const k = `${locale}|${JSON.stringify(o)}`; let f = kalFmt.get(k); if (!f) {
-    try {
-        f = new Intl.DateTimeFormat(`${locale}-u-ca-gregory`, { ...o, timeZone: "UTC" });
-    }
-    catch {
-        f = new Intl.DateTimeFormat("en-GB-u-ca-gregory", { ...o, timeZone: "UTC" });
-    }
-    kalFmt.set(k, f);
-} return f; };
-function calOrder(locale) {
-    const own = CAL_RULES.order[kalBase(locale)];
-    if (own)
-        return own.replace(/[^dmy]/g, "");
-    return kalIntl(locale, { year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(kalAt("2027-01-31")).filter((p) => ["day", "month", "year"].includes(p.type)).map((p) => p.type[0]).join("");
-}
-const calMonths = (locale) => { const own = CAL_NAMES[kalBase(locale)]; return own ? [...own[0]] : Array.from({ length: 12 }, (_, m) => kalIntl(locale, { month: "long" }).format(kalAt(`2027-${kal2(m + 1)}-03`))); };
-const calDays = (locale, short = false) => { const own = CAL_NAMES[kalBase(locale)]; return own ? [...own[short ? 2 : 1]] : Array.from({ length: 7 }, (_, d) => kalIntl(locale, { weekday: short ? "short" : "long" }).format(kalAt(`2027-01-${kal2(4 + d)}`))); };
-function calFirstDay(locale) {
-    try {
-        const x = new Intl.Locale(locale);
-        return (x.getWeekInfo?.() ?? x.weekInfo)?.firstDay ?? 1;
-    }
-    catch {
-        return 1;
-    }
-}
-const kalNumber = (locale, n, wide = 0) => { if (kalBase(locale))
-    return String(n).padStart(wide, "0"); try {
-    return new Intl.NumberFormat(locale, { useGrouping: false, minimumIntegerDigits: Math.max(1, wide) }).format(n);
-}
-catch {
-    return String(n).padStart(wide, "0");
-} };
-function calShow(value, kind, locale) {
-    if (kind === "month") {
-        const [y, m] = value.split("-").map(Number);
-        return calOrder(locale).startsWith("y") ? `${kalNumber(locale, y, 4)}-${kalNumber(locale, m, 2)}` : `${kalNumber(locale, m, 2)}/${kalNumber(locale, y, 4)}`;
-    }
-    const [y, m, d] = value.slice(0, 10).split("-").map(Number), own = CAL_RULES.order[kalBase(locale)];
-    const day = own ? own.replace("d", kal2(d)).replace("m", kal2(m)).replace("y", String(y)) : kalIntl(locale, { year: "numeric", month: "2-digit", day: "2-digit" }).format(kalAt(value));
-    return kind === "when" ? `${day} ${kalNumber(locale, Number(value.slice(11, 13)), 2)}:${kalNumber(locale, Number(value.slice(14, 16)), 2)}` : day;
-}
-function calSay(iso, locale) {
-    const own = CAL_NAMES[kalBase(locale)];
-    if (!own)
-        return kalIntl(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(kalAt(iso));
-    const [y, m, d] = iso.split("-").map(Number);
-    return `${own[1][(kalAt(iso).getUTCDay() + 6) % 7]}, ${d} ${own[0][m - 1]} ${y}`;
-}
-function calParse(typed, kind, locale, today, done = false) {
-    const s = calDigits(typed).trim(), all = s.match(/[0-9]+/g) ?? [], order = calOrder(locale), nowY = Number(today.slice(0, 4));
-    const year = (t) => { const n = Number(t); if (t.length !== 2)
-        return t.length === 4 ? n : NaN; if (!done)
-        return NaN; const c = nowY - (nowY % 100) + n; return c > nowY + CAL_RULES.near_years ? c - 100 : c; };
-    if (kind === "month") {
-        if (all.length !== 2)
-            return null;
-        const first = all[0].length === 4, y = year(first ? all[0] : all[1]), m = Number(first ? all[1] : all[0]);
-        return y && m >= 1 && m <= 12 ? `${String(y).padStart(4, "0")}-${kal2(m)}` : null;
-    }
-    let g = [...all], time = "";
-    if (kind === "when") {
-        const hm = /(?:^|[^0-9])([0-9]{1,2})[:.h]([0-9]{2})(?::[0-9]{2})?\s*([ap])?\.?\s*m?\.?\s*$/i.exec(s.replace("T", " "));
-        if (hm && all.length >= (all[0].length === 8 ? 3 : 5)) {
-            let h = Number(hm[1]);
-            const half = hm[3]?.toLowerCase();
-            if (half === "p" && h < 12)
-                h += 12;
-            if (half === "a" && h === 12)
-                h = 0;
-            if (h > 23 || Number(hm[2]) > 59)
-                return null;
-            time = `T${kal2(h)}:${hm[2]}`;
-            g = all.slice(0, all[0].length === 8 ? 1 : 3);
-        }
-        else
-            return null;
-    }
-    const day = (y, m, d) => (calReal(y, m, d) ? kalIso(y, m, d) : m > 12 && calReal(y, d, m) ? kalIso(y, d, m) : null); // day and month the other way round, where only that can be meant
-    let out = null;
-    if (g.length === 1 && g[0].length === 8) {
-        const n = g[0], ymd = () => (calReal(+n.slice(0, 4), +n.slice(4, 6), +n.slice(6)) && +n.slice(0, 4) >= CAL_RULES.years[0] ? kalIso(+n.slice(0, 4), +n.slice(4, 6), +n.slice(6)) : null), y = +n.slice(4), a = +n.slice(0, 2), b = +n.slice(2, 4), end = () => (y >= CAL_RULES.years[0] ? (order === "mdy" ? day(y, a, b) : day(y, b, a)) : null);
-        out = order === "ymd" ? ymd() ?? end() : end() ?? ymd();
-    }
-    else if (g.length === 3) {
-        if (g[0].length === 4)
-            out = day(+g[0], +g[1], +g[2]);
-        else if (order === "ymd" && g[2].length !== 4) {
-            const y = year(g[0]);
-            out = y ? day(y, +g[1], +g[2]) : null;
-        }
-        else {
-            const y = year(g[2]);
-            out = y ? (order === "mdy" ? day(y, +g[0], +g[1]) : day(y, +g[1], +g[0])) : null;
-        }
-    }
-    else if (done && g.length === 2 && g.every((x) => x.length <= 2))
-        out = order === "dmy" ? day(nowY, +g[1], +g[0]) : day(nowY, +g[0], +g[1]);
-    return out && out + time;
-}
-const calWhy = (iso, o) => (o.min && iso < o.min.slice(0, iso.length) ? "from" : o.max && iso > o.max.slice(0, iso.length) ? "until" : o.off?.includes(iso) ? "closed" : null);
-function calWeeks(y, m, first) {
-    const lead = ((kalAt(kalIso(y, m, 1)).getUTCDay() + 6) % 7 - (first - 1) + 7) % 7, n = new Date(Date.UTC(y, m, 0)).getUTCDate(), cells = [...Array(lead).fill(null), ...Array.from({ length: n }, (_, i) => kalIso(y, m, i + 1))];
-    while (cells.length % 7)
-        cells.push(null);
-    return Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
-}
-const KAL_DAY = /(?:^|[^0-9])([0-9]{4}-[0-9]{2}-[0-9]{2}(?:[T ][0-9]{2}:[0-9]{2})?)(?![0-9])/, KAL_MONTH = /^[0-9]{4}-(?:0[1-9]|1[0-2])$/;
-let kalOpen = null;
-let kalSeq = 0;
-const kalNative = typeof HTMLInputElement === "undefined" ? undefined : Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
-const kalRaw = (el) => kalNative.get.call(el), kalPut = (el, v) => { if (kalRaw(el) !== v)
-    kalNative.set.call(el, v); };
-const kalKey = (el) => el.id || el.dataset["in"] || el.name;
-function kalLocale(el) {
-    const lang = el.closest("[lang]")?.getAttribute("lang") || document.documentElement.lang || "en", p = calPlace.of?.();
-    if (!p)
-        return lang;
-    const region = /-([A-Z]{2}|[0-9]{3})$/.exec(p.locale)?.[1];
-    return p.locale === lang || p.locale.startsWith(`${lang}-`) ? p.locale : region ? `${lang}-${region}` : lang;
-}
-const calToday = () => { const tz = calPlace.of?.().tz, now = new Date(); try {
-    return new Intl.DateTimeFormat("en-CA", { ...(tz ? { timeZone: tz } : {}), year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
-}
-catch {
-    return now.toISOString().slice(0, 10);
-} };
-const kalLimits = (el) => ({ min: el.getAttribute("min") ?? "", max: el.getAttribute("max") ?? "", off: (el.dataset["off"] ?? "").split(/[\s,]+/).filter(Boolean) });
-const kalLabel = (el) => { const own = el.getAttribute("aria-label"); if (own)
-    return own; const by = el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null, w = (by ?? el.closest("label"))?.cloneNode(true); w?.querySelectorAll(".cd-box, input, .cd-why").forEach((x) => x.remove()); return (w?.textContent ?? "").replace(/\s+/g, " ").trim(); };
-const kalTell = (el, name) => { el.dispatchEvent(new Event(name, { bubbles: true })); };
-const kalTouch = (el) => { const v = el.closest("[data-interface]")?.getAttribute("data-interface"); return v ? /\.touch$/.test(v) : typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches; };
-const kalPic = () => `<svg class="cd-pic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.2 5.4H17.8A2.8 2.8 0 0 1 20.6 8.2V17.8A2.8 2.8 0 0 1 17.8 20.6H6.2A2.8 2.8 0 0 1 3.4 17.8V8.2A2.8 2.8 0 0 1 6.2 5.4Z"/><path d="M8.2 3.2V7M15.8 3.2V7"/><path class="cd-line" d="M7.4 11H16.6"/><circle class="cd-dot" cx="15.4" cy="15.6" r="1.7"/></svg>`;
-function kalKindOf(el) {
-    const d = el.dataset["date"];
-    if (d === "off")
-        return null;
-    if (d === "day" || d === "when" || d === "month")
-        return d;
-    if (d !== undefined)
-        return "day";
-    if (el.type === "date")
-        return "day";
-    if (el.type === "datetime-local")
-        return "when";
-    if (el.type === "month")
-        return "month";
-    if (el.type !== "text")
-        return null;
-    const eg = KAL_DAY.exec(calDigits(el.placeholder));
-    if (eg && calDigits(el.placeholder).replace(eg[1], "").length < 12)
-        return eg[1].length > 10 ? "when" : "day";
-    return KAL_MONTH.test(calDigits(el.placeholder)) ? "month" : null;
-}
-function enhanceDates(root, say) {
-    for (const el of root.querySelectorAll("input:not(.cd-src)")) {
-        const kind = kalKindOf(el);
-        if (!kind || el.readOnly || !say())
-            continue;
-        kalMake(el, kind, say);
-    }
-}
-function kalMake(el, kind, say) {
-    const was = el.value, had = document.activeElement === el, loc = () => kalLocale(el), eg = calDigits(el.placeholder);
-    el.calKind = kind;
-    if (el.type !== "text")
-        el.type = "text";
-    el.classList.add("cd-src");
-    el.autocomplete = "off";
-    if (!el.dataset["kbMode"])
-        el.inputMode = kind === "when" ? "text" : "numeric";
-    el.spellcheck = false;
-    el.setAttribute("aria-haspopup", "dialog");
-    el.setAttribute("aria-expanded", "false");
-    const canon = (v) => v.replace(/^([0-9]{4}-[0-9]{2}-[0-9]{2}) ([0-9]{2}:[0-9]{2})/, "$1T$2"), shown = (v) => { const c = canon(v.trim()), ok = kind === "day" ? /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(c) : kind === "month" ? KAL_MONTH.test(c) : /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}/.test(c); return ok ? calShow(c, kind, loc()) : v; };
-    const m = KAL_DAY.exec(eg)?.[1] ?? (KAL_MONTH.test(eg) ? eg : ""), model = m || (kind === "month" ? calToday().slice(0, 7) : kind === "when" ? `${calToday()}T09:00` : calToday());
-    el.placeholder = m && eg !== m ? el.placeholder.replace(new RegExp(`.{${m.length}}(?=.{${[...eg].length - eg.indexOf(m) - m.length}}$)`, "u"), shown(m)) : shown(model);
-    if (kalNative)
-        Object.defineProperty(el, "value", { configurable: true, get: () => { const raw = kalRaw(el); return raw === "" ? "" : calParse(raw, kind, loc(), calToday()) ?? raw; }, set: (v) => { kalPut(el, shown(String(v))); } });
-    kalPut(el, shown(was));
-    const wrap = document.createElement("span");
-    wrap.className = "cd-box";
-    el.parentElement.insertBefore(wrap, el);
-    wrap.append(el);
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "cd-open";
-    btn.innerHTML = kalPic();
-    btn.disabled = el.disabled;
-    btn.setAttribute("aria-label", `${say()("fd_cal_open")}: ${kalLabel(el)}`);
-    btn.title = say()("fd_cal_open");
-    wrap.append(btn);
-    if (had)
-        el.focus({ preventScroll: true });
-    const finish = () => {
-        const raw = kalRaw(el).trim(), done = raw ? calParse(raw, kind, loc(), calToday(), true) : null, before = el.value;
-        if (done) {
-            kalPut(el, calShow(done, kind, loc()));
-            if (before !== done)
-                kalTell(el, "input");
-        }
-        kalSayWhy(el, say, raw && !done ? "bad" : null);
-    };
-    el.addEventListener("change", (e) => { if (e.isTrusted)
-        finish(); });
-    el.addEventListener("blur", () => { if (kalRaw(el).trim() && !wrap.contains(document.activeElement))
-        finish(); });
-    el.addEventListener("input", () => { if (kalOpen?.key !== kalKey(el) || !wrap.querySelector(".cd-pop"))
-        return; const v = calParse(kalRaw(el), kind, loc(), calToday()); if (v) {
-        kalOpen.at = `${v.slice(0, 7)}-${v.slice(8, 10) || "01"}`;
-        kalOpen.pick = v.slice(0, 10);
-        kalDraw(el, say);
-    } });
-    let quiet = false;
-    el.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch" || kalTouch(el)) {
-        if (!quiet)
-            e.preventDefault();
-    } });
-    el.addEventListener("mousedown", (e) => { if (kalTouch(el) && !quiet)
-        e.preventDefault(); });
-    el.addEventListener("click", () => { if (quiet)
-        return; if (kalOpen?.key !== kalKey(el))
-        kalShow(el, say, !!el.closest('[data-touch="no"]')); });
-    el.addEventListener("keydown", (e) => {
-        if (el.closest('[data-touch="no"]'))
-            return; // the pad's OK is a press
-        if (e.key === "ArrowDown") {
-            e.preventDefault();
-            kalShow(el, say, true);
-        }
-        else if (e.key === "Escape" && kalOpen) {
-            e.preventDefault();
-            e.stopPropagation();
-            kalShut();
-        }
-        else if (e.key === "Enter" || e.key === "Tab") {
-            finish();
-            if (kalOpen)
-                kalShut();
-        }
-    });
-    btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); if (kalOpen?.key === kalKey(el) && wrap.querySelector(".cd-pop"))
-        kalShut();
-    else
-        kalShow(el, say, true); });
-    el.calType = () => { quiet = true; kalShut(); el.focus(); el.select(); window.setTimeout(() => { quiet = false; }, 400); };
-    if (kalOpen && kalOpen.key === kalKey(el) && !document.querySelector(".cd-pop"))
-        kalDraw(el, say, kalOpen.keys);
-}
-function kalSayWhy(el, say, bad) {
-    const wrap = el.closest(".cd-box"), t = say();
-    if (!wrap || !t)
-        return;
-    const v = el.value, why = bad ?? (v ? calWhy(v.slice(0, el.calKind === "month" ? 7 : 10), kalLimits(el)) : null);
-    let p = wrap.querySelector(":scope > .cd-why");
-    if (!why) {
-        if (p) {
-            p.remove();
-            el.removeAttribute("aria-invalid");
-        }
-        return;
-    }
-    if (!p) {
-        p = document.createElement("span");
-        p.className = "cd-why";
-        p.id = `cdw-${++kalSeq}`;
-        p.setAttribute("role", "status");
-        wrap.append(p);
-    }
-    p.textContent = kalWords(el, t, why);
-    el.setAttribute("aria-invalid", "true");
-    el.setAttribute("aria-describedby", p.id);
-}
-function kalWords(el, t, why) {
-    const l = kalLimits(el), k = el.calKind ?? "day", loc = kalLocale(el), short = (v) => calShow(v.slice(0, k === "month" ? 7 : 10), k === "when" ? "day" : k, loc);
-    return why === "bad" ? t("fd_cal_bad", { x: calShow(k === "month" ? calToday().slice(0, 7) : k === "when" ? `${calToday()}T14:30` : calToday(), k, loc) }) : why === "from" ? t("fd_cal_from", { date: short(l.min) }) : why === "until" ? t("fd_cal_until", { date: short(l.max) }) : t("fd_cal_closed");
-}
-function kalBoxOf(key) { return (document.getElementById(key) ?? [...document.querySelectorAll("input.cd-src")].find((x) => kalKey(x) === key) ?? null); }
-function kalMate(el) {
-    const to = el.dataset["dateTo"];
-    if (to) {
-        const end = document.getElementById(to);
-        return end?.classList.contains("cd-src") ? { end } : {};
-    }
-    const by = el.id ? document.querySelector(`input.cd-src[data-date-to="${CSS.escape(el.id)}"]`) : null;
-    if (by)
-        return { start: by };
-    const kin = (from, tos) => { const m = from.exec(el.id); if (!m)
-        return undefined; const cap = /^[A-Z]/.test(m[0]); for (const w of tos) {
-        const x = document.getElementById(el.id.slice(0, m.index) + (cap ? w[0].toUpperCase() + w.slice(1) : w));
-        if (x?.classList.contains("cd-src"))
-            return x;
-    } return undefined; };
-    const end = kin(/(from|start|first)$/i, ["until", "to", "end", "last"]);
-    if (end)
-        return { end };
-    const start = kin(/(until|to|end|last)$/i, ["from", "start", "first"]);
-    return start ? { start } : {};
-}
-function kalShut(focus = true) {
-    const o = kalOpen;
-    kalOpen = null;
-    for (const p of document.querySelectorAll(".cd-pop")) {
-        const w = p.closest(".cd-box"), el = w?.querySelector("input.cd-src"), inside = p.contains(document.activeElement);
-        p.remove();
-        w?.classList.remove("on");
-        el?.setAttribute("aria-expanded", "false");
-        if (focus && inside && el && o)
-            (kalTouch(el) ? w.querySelector(".cd-open") : el).focus({ preventScroll: true });
-    }
-}
-function kalShow(el, say, keys) {
-    if (el.disabled)
-        return;
-    kalShut(false);
-    const v = el.value, k = el.calKind, l = kalLimits(el), mate = kalMate(el), today = calToday(), has = /^[0-9]{4}-[0-9]{2}/.test(v), base = has ? v : mate.start?.value || mate.end?.value || today, day = `${base.slice(0, 7)}-${base.slice(8, 10) || "01"}`;
-    const at = l.min && day < l.min.slice(0, 10) ? `${l.min}-01`.slice(0, 10) : l.max && day > l.max.slice(0, 10) ? `${l.max}-01`.slice(0, 10) : day;
-    kalOpen = { key: kalKey(el), view: k === "month" ? "months" : "days", at, pick: has ? v.slice(0, 10) : null, time: k === "when" && has ? v.slice(11, 16) : "09:00", keys };
-    kalDraw(el, say, keys);
-}
-function kalSet(el, value) {
-    const key = kalKey(el), end = kalMate(el).end, next = end && (!end.value || end.value < value) ? kalKey(end) : "";
-    kalShut(!next);
-    if (el.value !== value) {
-        el.value = value;
-        kalTell(el, "input");
-        kalTell(kalBoxOf(key) ?? el, "change");
-    }
-    if (next && value)
-        window.setTimeout(() => { const b = kalBoxOf(next); if (b?.isConnected && !kalOpen)
-            b.closest(".cd-box")?.querySelector(".cd-open")?.click(); }, 0);
-}
-function kalDraw(el, say, focus = false) {
-    const wrap = el.closest(".cd-box"), o = kalOpen, t = say();
-    if (!wrap || !o || !t)
-        return;
-    const loc = kalLocale(el), kind = el.calKind, lim = kalLimits(el), y = Number(o.at.slice(0, 4)), m = Number(o.at.slice(5, 7)), months = calMonths(loc), first = calFirstDay(loc), today = calToday(), mate = kalMate(el), pads = !!el.closest('[data-touch="no"]'), cap = (s) => kalEsc(s);
-    const from = mate.start ? mate.start.value : o.pick ?? "", till = mate.end ? mate.end.value : mate.start ? o.pick ?? "" : "", within = (d) => !!from && !!till && d >= from.slice(0, 10) && d <= till.slice(0, 10);
-    const b = (act, inner, name, more = "") => `<button type="button" data-cd="${act}"${name ? ` aria-label="${cap(name)}"` : ""}${more}>${inner}</button>`, arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
-    const step = (n) => { const to = calMove(`${o.at.slice(0, 7)}-01`, { months: n }), last = calMove(to, { months: 1 }); return !(lim.min && calMove(last, { days: -1 }) < lim.min.slice(0, 10)) && !(lim.max && to > lim.max.slice(0, 10)) && Number(to.slice(0, 4)) >= CAL_RULES.years[0] && Number(to.slice(0, 4)) <= CAL_RULES.years[1]; };
-    const head = `<div class="cd-head">${kind === "month" ? "" : b("prev", arrow("M14.5 6L8.5 12L14.5 18"), t("fd_cal_prev"), `${step(-1) ? "" : " disabled"} class="cd-step"`)}<span class="cd-names">${kind === "month" ? "" : b("months", cap(months[m - 1]), `${t("fd_cal_month")}: ${months[m - 1]}`, ` class="cd-pick" aria-expanded="${o.view === "months"}"`)}${b("years", kalNumber(loc, y), `${t("fd_cal_year")}: ${kalNumber(loc, y)}`, ` class="cd-pick" aria-expanded="${o.view === "years"}"`)}</span>${kind === "month" ? "" : b("next", arrow("M9.5 6L15.5 12L9.5 18"), t("fd_cal_next"), `${step(1) ? "" : " disabled"} class="cd-step"`)}</div>`;
-    let body = "";
-    if (o.view === "days") {
-        const short = calDays(loc, true), long = calDays(loc), turn = (l) => [...l.slice(first - 1), ...l.slice(0, first - 1)], weeks = calWeeks(y, m, first), all = weeks.flat().filter((d) => !!d), stop = all.includes(o.at) ? o.at : all[0];
-        body = `<table class="cd-grid" role="grid" aria-label="${cap(`${months[m - 1]} ${kalNumber(loc, y)}`)}"><thead><tr>${turn(short).map((d, i) => `<th scope="col" abbr="${cap(turn(long)[i])}">${cap(d)}</th>`).join("")}</tr></thead><tbody>${weeks.map((w) => `<tr>${w.map((d) => { if (!d)
-            return "<td></td>"; const why = calWhy(d, lim), on = d === o.pick; return `<td${within(d) ? ` class="in${d === from.slice(0, 10) ? " a" : ""}${d === till.slice(0, 10) ? " z" : ""}"` : ""}><button type="button" data-cd="day:${d}" tabindex="${pads ? (why ? -1 : 0) : d === stop ? 0 : -1}"${why ? ` aria-disabled="true"` : ""}${on ? ' aria-pressed="true"' : ""}${d === today ? ' aria-current="date"' : ""} aria-label="${cap(calSay(d, loc))}">${kalNumber(loc, Number(d.slice(8)))}</button></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
-    }
-    else if (o.view === "months")
-        body = `<div class="cd-list" role="group" aria-label="${cap(t("fd_cal_month"))}">${months.map((n, i) => { const v = `${o.at.slice(0, 4)}-${kal2(i + 1)}`, no = !!((lim.min && v < lim.min.slice(0, 7)) || (lim.max && v > lim.max.slice(0, 7))); return b(`m:${i + 1}`, cap(n), "", `${no ? " disabled" : ""}${(kind === "month" ? (o.pick ?? "").slice(0, 7) === v : i + 1 === m) ? ' aria-pressed="true"' : ""}`); }).join("")}</div>`;
-    else {
-        const a = Math.max(CAL_RULES.years[0], lim.min ? Number(lim.min.slice(0, 4)) : 0), z = Math.min(CAL_RULES.years[1], lim.max ? Number(lim.max.slice(0, 4)) : 9999);
-        body = `<div class="cd-list cd-years" role="group" aria-label="${cap(t("fd_cal_year"))}" tabindex="-1">${Array.from({ length: Math.max(0, z - a + 1) }, (_, i) => b(`y:${a + i}`, kalNumber(loc, a + i), "", a + i === y ? ' aria-pressed="true"' : "")).join("")}</div>`;
-    }
-    const time = kind === "when" ? `<label class="cd-time"><span>${cap(t("fd_cal_time"))}</span><input type="text" inputmode="numeric" data-cd="time" data-date="off" maxlength="5" data-count="off" dir="ltr" placeholder="14:30" value="${o.time}"></label>` : "", nowOk = !calWhy(kind === "month" ? today.slice(0, 7) : today, lim);
-    const foot = `<p class="cd-note" role="status"></p>${time}<div class="cd-foot">${kind === "month" ? "" : b("today", cap(t("fd_cal_today")), "", nowOk ? "" : " disabled")}${el.required || el.dataset["must"] !== undefined || !el.value ? "" : b("clear", cap(t("fd_cal_clear")), "")}${pads ? "" : b("type", cap(t("fd_cal_type")), "")}${kind === "when" ? b("done", cap(t("fd_cal_done")), "", `${o.pick ? "" : " disabled"} class="cd-main"`) : ""}</div>`;
-    let pop = wrap.querySelector(".cd-pop");
-    const was = document.activeElement?.dataset?.["cd"], held = !!pop?.contains(document.activeElement);
-    if (!pop) {
-        pop = document.createElement("div");
-        pop.className = "cd-pop";
-        pop.setAttribute("role", "dialog");
-        pop.setAttribute("aria-label", `${t("fd_cal_open")}: ${kalLabel(el)}`);
-        pop.dataset["names"] = "off";
-        wrap.append(pop);
-        wrap.classList.add("on");
-        el.setAttribute("aria-expanded", "true");
-        pop.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); const x = e.target.closest("[data-cd]"); if (x && x.tagName === "BUTTON")
-            kalAct(el, say, x.dataset["cd"]); });
-        pop.addEventListener("input", (e) => { e.stopPropagation(); const x = e.target; if (x.dataset["cd"] === "time" && kalOpen)
-            kalOpen.time = calDigits(x.value).trim(); });
-        pop.addEventListener("change", (e) => e.stopPropagation());
-        pop.addEventListener("keydown", (e) => kalKeys(e, el, say));
-    }
-    pop.innerHTML = head + body + foot;
-    kalPlace(pop, wrap);
-    if (o.view === "years") {
-        const on = pop.querySelector(".cd-years [aria-pressed]"), box = pop.querySelector(".cd-years");
-        if (on)
-            box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2;
-    }
-    if (focus || held)
-        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
-}
-function kalPlace(pop, wrap) {
-    pop.style.insetInlineStart = "0px";
-    pop.classList.remove("cd-up");
-    const rtl = getComputedStyle(wrap).direction === "rtl", w = wrap.getBoundingClientRect(), scale = wrap.offsetWidth ? w.width / wrap.offsetWidth : 1;
-    let scr = wrap.parentElement;
-    while (scr && scr !== document.body && !/(auto|scroll|hidden|clip)/.test(getComputedStyle(scr).overflowX + getComputedStyle(scr).overflowY))
-        scr = scr.parentElement;
-    const s = (scr ?? document.documentElement).getBoundingClientRect(), left = Math.max(0, s.left), right = Math.min(innerWidth, s.right), p = pop.getBoundingClientRect(), gap = 4 * scale;
-    const off = rtl ? (p.left < left + gap ? left + gap - p.left : 0) : (p.right > right - gap ? p.right - right + gap : 0);
-    if (off)
-        pop.style.insetInlineStart = `${-off / scale}px`;
-    const below = Math.min(innerHeight, s.bottom) - w.bottom, above = w.top - Math.max(0, s.top);
-    if (below < p.height && above > p.height)
-        pop.classList.add("cd-up");
-    pop.scrollIntoView({ block: "nearest" });
-}
-function kalAct(el, say, a) {
-    const o = kalOpen;
-    if (!o)
-        return;
-    const kind = el.calKind, first = (d) => `${d.slice(0, 7)}-01`, whole = () => { const g = /^([0-9]{1,2}):?([0-9]{2})$/.exec(o.time); return g && Number(g[1]) < 24 && Number(g[2]) < 60 ? `${o.pick}T${kal2(Number(g[1]))}:${g[2]}` : ""; };
-    if (a === "prev" || a === "next") {
-        o.at = calMove(first(o.at), { months: a === "prev" ? -1 : 1 });
-        o.view = "days";
-    }
-    else if (a === "months")
-        o.view = o.view === "months" ? "days" : "months";
-    else if (a === "years")
-        o.view = o.view === "years" ? (kind === "month" ? "months" : "days") : "years";
-    else if (a.startsWith("m:")) {
-        const v = `${o.at.slice(0, 4)}-${kal2(Number(a.slice(2)))}`;
-        if (kind === "month") {
-            kalSet(el, v);
-            return;
-        }
-        o.at = calMove(o.at, { months: Number(a.slice(2)) - Number(o.at.slice(5, 7)) });
-        o.view = "days";
-        kalDraw(el, say, true);
-        return;
-    }
-    else if (a.startsWith("y:")) {
-        o.at = calMove(o.at, { months: (Number(a.slice(2)) - Number(o.at.slice(0, 4))) * 12 });
-        o.view = kind === "month" ? "months" : "days";
-        kalDraw(el, say, true);
-        return;
-    }
-    else if (a === "clear") {
-        kalSet(el, "");
-        return;
-    }
-    else if (a === "type") {
-        el.calType?.();
-        return;
-    }
-    else if (a === "done") {
-        const v = whole(), n = el.closest(".cd-box")?.querySelector(".cd-note");
-        if (!o.pick)
-            return;
-        if (!v) {
-            if (n)
-                n.textContent = say()?.("fd_cal_time_bad") ?? "";
-            return;
-        }
-        kalSet(el, v);
-        return;
-    }
-    else if (a === "today" || a.startsWith("day:")) {
-        const d = a === "today" ? calToday() : a.slice(4), why = calWhy(d, kalLimits(el));
-        if (why) {
-            const n = el.closest(".cd-box")?.querySelector(".cd-note");
-            if (n)
-                n.textContent = kalWords(el, say(), why);
-            return;
-        }
-        if (kind === "day") {
-            kalSet(el, d);
-            return;
-        }
-        o.pick = d;
-        o.at = d;
-        o.view = "days";
-    }
-    kalDraw(el, say, true);
-}
-function kalKeys(e, el, say) {
-    const o = kalOpen;
-    if (!o)
-        return;
-    if (e.key === "Escape") {
-        e.preventDefault();
-        e.stopPropagation();
-        kalShut();
-        return;
-    }
-    const x = e.target;
-    if (x.dataset["cd"] === "time") {
-        e.stopPropagation();
-        if (e.key === "Enter") {
-            e.preventDefault();
-            kalAct(el, say, "done");
-        }
-        return;
-    }
-    if (e.key === "Tab") {
-        const all = [...x.closest(".cd-pop").querySelectorAll("button:not([disabled]):not([tabindex='-1']), input")], i = all.indexOf(x), to = e.shiftKey ? i - 1 : i + 1;
-        e.preventDefault();
-        all[(to + all.length) % all.length]?.focus();
-        return;
-    }
-    if (el.closest('[data-touch="no"]'))
-        return; // the pad moves between the days as between all controls
-    const rtl = getComputedStyle(x).direction === "rtl", side = rtl ? -1 : 1;
-    if (o.view === "days" && x.dataset["cd"]?.startsWith("day:")) {
-        const first = calFirstDay(kalLocale(el)), wd = (((kalAt(o.at).getUTCDay() + 6) % 7) - (first - 1) + 7) % 7, by = { ArrowLeft: { days: -side }, ArrowRight: { days: side }, ArrowUp: { days: -7 }, ArrowDown: { days: 7 }, Home: { days: -wd }, End: { days: 6 - wd }, PageUp: { months: e.shiftKey ? -12 : -1 }, PageDown: { months: e.shiftKey ? 12 : 1 } };
-        const go = by[e.key];
-        if (!go)
-            return;
-        e.preventDefault();
-        e.stopPropagation();
-        if (go.days === 0)
-            return;
-        const to = calMove(o.at, go), yy = Number(to.slice(0, 4));
-        if (yy < CAL_RULES.years[0] || yy > CAL_RULES.years[1])
-            return;
-        o.at = to;
-        kalDraw(el, say, true);
-        return;
-    }
-    const list = x.closest(".cd-list");
-    if (!list)
-        return;
-    const all = [...list.querySelectorAll("button:not([disabled])")], i = all.indexOf(x), cols = 3, d = e.key === "ArrowLeft" ? -side : e.key === "ArrowRight" ? side : e.key === "ArrowUp" ? -cols : e.key === "ArrowDown" ? cols : e.key === "Home" ? -i : e.key === "End" ? all.length - 1 - i : 0;
-    if (d) {
-        e.preventDefault();
-        e.stopPropagation();
-        all[Math.max(0, Math.min(all.length - 1, i + d))]?.focus();
-    }
-}
-if (typeof document !== "undefined")
-    document.addEventListener("pointerdown", (e) => {
-        if (!kalOpen)
-            return;
-        const x = e.target;
-        if (x?.closest?.(".padkey, .cd-pop") || x?.closest?.(".cd-box.on"))
-            return;
-        kalShut(false);
-    }, true);
-const calBack = () => { if (!kalOpen || !document.querySelector(".cd-pop"))
-    return false; kalShut(); return true; };
 
 // ---- ts/src/chooser.js
 

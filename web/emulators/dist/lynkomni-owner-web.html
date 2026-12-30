@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wcFGiFKGv0zp1HRMrgZByIeX8ER4fN1KHsFbUzh//mA=' 'sha256-Cp8Bg0Ce6fGlKLoRM2RplEJGS3X+eneSiiFSRNKY6/w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-hAnNjI7mwgqscxJiR1FjnZ4tvCXx1sWAo9N0Kw0eJ2U=' 'sha256-y/AMyzOO3J4iwAUDTkP2d6t+gh25CCyjeP80+SCTH0A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -5270,7 +5270,605 @@ function paymentOptions(pack, global = false) {
     return ids.map((id) => ({ id, ...PAYMENT_METHODS[id], official: false }));
 }
 
+// ---- ts/src/calendar.generated.js
+const CAL_RULES = { "years": [1900, 2100], "near_years": 20, "order": { "be": "d.m.y", "bs": "d.m.y", "ckb": "d/m/y", "ha": "d/m/y", "ps": "y-m-d", "qu": "d-m-y", "rw": "d/m/y", "sd": "y-m-d", "sm": "d/m/y", "ug": "y-m-d", "yi": "d/m/y", "yo": "d/m/y", "zu": "d/m/y" } };
+const CAL_NAMES = { "be": [["студзень", "люты", "сакавік", "красавік", "май", "чэрвень", "ліпень", "жнівень", "верасень", "кастрычнік", "лістапад", "снежань"], ["панядзелак", "аўторак", "серада", "чацвер", "пятніца", "субота", "нядзеля"], ["пн", "аў", "ср", "чц", "пт", "сб", "нд"]], "bs": [["januar", "februar", "mart", "april", "maj", "juni", "juli", "august", "septembar", "oktobar", "novembar", "decembar"], ["ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota", "nedjelja"], ["pon", "uto", "sri", "čet", "pet", "sub", "ned"]], "ckb": [["کانوونی دووەم", "شوبات", "ئازار", "نیسان", "ئایار", "حوزەیران", "تەمووز", "ئاب", "ئەیلوول", "تشرینی یەکەم", "تشرینی دووەم", "کانونی یەکەم"], ["دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "ھەینی", "شەممە", "یەکشەممە"], ["دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "ھەینی", "شەممە", "یەکشەممە"]], "ha": [["Janairu", "Faburairu", "Maris", "Afirilu", "Mayu", "Yuni", "Yuli", "Agusta", "Satumba", "Oktoba", "Nuwamba", "Disamba"], ["Litinin", "Talata", "Laraba", "Alhamis", "Jummaʼa", "Asabar", "Lahadi"], ["Lit", "Tal", "Lar", "Alh", "Jum", "Asa", "Lah"]], "ps": [["جنوري", "فېبروري", "مارچ", "اپریل", "مۍ", "جون", "جولای", "اګست", "سپتمبر", "اکتوبر", "نومبر", "دسمبر"], ["دونۍ", "درېنۍ", "څلرنۍ", "پينځنۍ", "جمعه", "اونۍ", "يونۍ"], ["دونۍ", "درېنۍ", "څلرنۍ", "پينځنۍ", "جمعه", "اونۍ", "يونۍ"]], "qu": [["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Setiembre", "Octubre", "Noviembre", "Diciembre"], ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"], ["Lun", "Mar", "Mié", "Jue", "Vie", "Sab", "Dom"]], "rw": [["Mutarama", "Gashyantare", "Werurwe", "Mata", "Gicurasi", "Kamena", "Nyakanga", "Kanama", "Nzeri", "Ukwakira", "Ugushyingo", "Ukuboza"], ["Kuwa mbere", "Kuwa kabiri", "Kuwa gatatu", "Kuwa kane", "Kuwa gatanu", "Kuwa gatandatu", "Ku cyumweru"], ["Mbe.", "Kab.", "Gtu.", "Kan.", "Gnu.", "Gnd.", "Cyu."]], "sd": [["جنوري", "فيبروري", "مارچ", "اپريل", "مئي", "جون", "جولاءِ", "آگسٽ", "سيپٽمبر", "آڪٽوبر", "نومبر", "ڊسمبر"], ["سومر", "اڱارو", "اربع", "خميس", "جمعو", "ڇنڇر", "آچر"], ["سومر", "اڱارو", "اربع", "خميس", "جمعو", "ڇنڇر", "آچر"]], "sm": [["Ianuari", "Fepuari", "Mati", "Aperila", "Me", "Iuni", "Iulai", "Aokuso", "Setema", "Oketopa", "Novema", "Tesema"], ["Aso Gafua", "Aso Lua", "Aso Lulu", "Aso Tofi", "Aso Faraile", "Aso Toʻonaʻi", "Aso Sa"], ["Gaf", "Lua", "Lul", "Tof", "Far", "Toʻo", "Sa"]], "ug": [["يانۋار", "فېۋرال", "مارت", "ئاپرېل", "ماي", "ئىيۇن", "ئىيۇل", "ئاۋغۇست", "سېنتەبىر", "ئۆكتەبىر", "نويابىر", "دېكابىر"], ["دۈشەنبە", "سەيشەنبە", "چارشەنبە", "پەيشەنبە", "جۈمە", "شەنبە", "يەكشەنبە"], ["دۈ", "سە", "چا", "پە", "جۈ", "شە", "يە"]], "yi": [["יאַנואַר", "פֿעברואַר", "מערץ", "אַפּריל", "מיי", "יוני", "יולי", "אויגוסט", "סעפּטעמבער", "אקטאבער", "נאוועמבער", "דעצעמבער"], ["מאָנטיק", "דינסטיק", "מיטוואך", "דאנערשטיק", "פֿרײַטיק", "שבת", "זונטיק"], ["מאָנטיק", "דינסטיק", "מיטוואך", "דאנערשטיק", "פֿרײַטיק", "שבת", "זונטיק"]], "yo": [["Oṣù Ṣẹ́rẹ́", "Oṣù Èrèlè", "Oṣù Ẹrẹ̀nà", "Oṣù Ìgbé", "Oṣù Ẹ̀bibi", "Oṣù Òkúdu", "Oṣù Agẹmọ", "Oṣù Ògún", "Oṣù Owewe", "Oṣù Ọ̀wàrà", "Oṣù Bélú", "Oṣù Ọ̀pẹ̀"], ["Ajé", "Ìsẹ́gun", "Ọjọ́rú", "Ọjọ́bọ", "Ẹtì", "Àbámẹ́ta", "Àìkú"], ["Ajé", "Ìsẹ́gun", "Ọjọ́rú", "Ọjọ́bọ", "Ẹtì", "Àbámẹ́ta", "Àìkú"]], "zu": [["Januwari", "Februwari", "Mashi", "Ephreli", "Meyi", "Juni", "Julayi", "Agasti", "Septhemba", "Okthoba", "Novemba", "Disemba"], ["UMsombuluko", "ULwesibili", "ULwesithathu", "ULwesine", "ULwesihlanu", "UMgqibelo", "ISonto"], ["Mso", "Bil", "Tha", "Sin", "Hla", "Mgq", "Son"]] };
+
+// ---- ts/src/calendar.js
+
+const calPlace = {};
+const kalEsc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const kal2 = (n) => String(n).padStart(2, "0");
+function calDigits(s) {
+    return s.replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, "").replace(/\p{Nd}/gu, (c) => {
+        const at = c.codePointAt(0);
+        if (at < 58)
+            return c;
+        let n = 0;
+        while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(at - n - 1)))
+            n++;
+        return String(n);
+    });
+}
+const calReal = (y, m, d) => { const x = new Date(Date.UTC(2000, m - 1, d)); x.setUTCFullYear(y, m - 1, d); return y >= 1 && y <= 9999 && x.getUTCMonth() === m - 1 && x.getUTCDate() === d; };
+const kalIso = (y, m, d) => `${String(y).padStart(4, "0")}-${kal2(m)}-${kal2(d)}`;
+const kalAt = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00Z`);
+function calMove(iso, by) {
+    if (by.days) {
+        const x = kalAt(iso);
+        x.setUTCDate(x.getUTCDate() + by.days);
+        return x.toISOString().slice(0, 10);
+    }
+    const [y, m, d] = iso.split("-").map(Number), at = y * 12 + (m - 1) + (by.months ?? 0), yy = Math.floor(at / 12), mm = at - yy * 12 + 1;
+    return kalIso(yy, mm, Math.min(d, new Date(Date.UTC(yy, mm, 0)).getUTCDate()));
+}
+const kalBase = (locale) => { const own = Object.keys(CAL_NAMES).find((l) => locale === l || locale.startsWith(`${l}-`)); return own ?? ""; };
+const kalFmt = new Map();
+const kalIntl = (locale, o) => { const k = `${locale}|${JSON.stringify(o)}`; let f = kalFmt.get(k); if (!f) {
+    try {
+        f = new Intl.DateTimeFormat(`${locale}-u-ca-gregory`, { ...o, timeZone: "UTC" });
+    }
+    catch {
+        f = new Intl.DateTimeFormat("en-GB-u-ca-gregory", { ...o, timeZone: "UTC" });
+    }
+    kalFmt.set(k, f);
+} return f; };
+function calOrder(locale) {
+    const own = CAL_RULES.order[kalBase(locale)];
+    if (own)
+        return own.replace(/[^dmy]/g, "");
+    return kalIntl(locale, { year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(kalAt("2027-01-31")).filter((p) => ["day", "month", "year"].includes(p.type)).map((p) => p.type[0]).join("");
+}
+const calMonths = (locale) => { const own = CAL_NAMES[kalBase(locale)]; return own ? [...own[0]] : Array.from({ length: 12 }, (_, m) => kalIntl(locale, { month: "long" }).format(kalAt(`2027-${kal2(m + 1)}-03`))); };
+const calDays = (locale, short = false) => { const own = CAL_NAMES[kalBase(locale)]; return own ? [...own[short ? 2 : 1]] : Array.from({ length: 7 }, (_, d) => kalIntl(locale, { weekday: short ? "short" : "long" }).format(kalAt(`2027-01-${kal2(4 + d)}`))); };
+function calFirstDay(locale) {
+    try {
+        const x = new Intl.Locale(locale);
+        return (x.getWeekInfo?.() ?? x.weekInfo)?.firstDay ?? 1;
+    }
+    catch {
+        return 1;
+    }
+}
+const kalNumber = (locale, n, wide = 0) => { if (kalBase(locale))
+    return String(n).padStart(wide, "0"); try {
+    return new Intl.NumberFormat(locale, { useGrouping: false, minimumIntegerDigits: Math.max(1, wide) }).format(n);
+}
+catch {
+    return String(n).padStart(wide, "0");
+} };
+function calShow(value, kind, locale) {
+    if (kind === "days")
+        return value.split(/[,;\s]+/).filter(Boolean).map((d) => calShow(d, "day", locale)).join(", ");
+    if (kind === "month") {
+        const [y, m] = value.split("-").map(Number);
+        return calOrder(locale).startsWith("y") ? `${kalNumber(locale, y, 4)}-${kalNumber(locale, m, 2)}` : `${kalNumber(locale, m, 2)}/${kalNumber(locale, y, 4)}`;
+    }
+    const [y, m, d] = value.slice(0, 10).split("-").map(Number), own = CAL_RULES.order[kalBase(locale)];
+    const day = own ? own.replace("d", kal2(d)).replace("m", kal2(m)).replace("y", String(y)) : kalIntl(locale, { year: "numeric", month: "2-digit", day: "2-digit" }).format(kalAt(value));
+    return kind === "when" ? `${day} ${kalNumber(locale, Number(value.slice(11, 13)), 2)}:${kalNumber(locale, Number(value.slice(14, 16)), 2)}` : day;
+}
+function calSay(iso, locale) {
+    const own = CAL_NAMES[kalBase(locale)];
+    if (!own)
+        return kalIntl(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(kalAt(iso));
+    const [y, m, d] = iso.split("-").map(Number);
+    return `${own[1][(kalAt(iso).getUTCDay() + 6) % 7]}, ${d} ${own[0][m - 1]} ${y}`;
+}
+function calParse(typed, kind, locale, today, done = false) {
+    if (kind === "days") { // several days, with commas between them
+        const each = typed.split(/[,;\u060c\u3001\uff0c]/).map((x) => x.trim()).filter(Boolean).map((x) => calParse(x, "day", locale, today, done));
+        return each.length && each.every((d) => d) ? [...new Set(each)].sort().join(", ") : null;
+    }
+    const s = calDigits(typed).trim(), all = s.match(/[0-9]+/g) ?? [], order = calOrder(locale), nowY = Number(today.slice(0, 4));
+    const year = (t) => { const n = Number(t); if (t.length !== 2)
+        return t.length === 4 ? n : NaN; if (!done)
+        return NaN; const c = nowY - (nowY % 100) + n; return c > nowY + CAL_RULES.near_years ? c - 100 : c; };
+    if (kind === "month") {
+        if (all.length !== 2)
+            return null;
+        const first = all[0].length === 4, y = year(first ? all[0] : all[1]), m = Number(first ? all[1] : all[0]);
+        return y && m >= 1 && m <= 12 ? `${String(y).padStart(4, "0")}-${kal2(m)}` : null;
+    }
+    let g = [...all], time = "";
+    if (kind === "when") {
+        const hm = /(?:^|[^0-9])([0-9]{1,2})[:.h]([0-9]{2})(?::[0-9]{2})?\s*([ap])?\.?\s*m?\.?\s*$/i.exec(s.replace("T", " "));
+        if (hm && all.length >= (all[0].length === 8 ? 3 : 5)) {
+            let h = Number(hm[1]);
+            const half = hm[3]?.toLowerCase();
+            if (half === "p" && h < 12)
+                h += 12;
+            if (half === "a" && h === 12)
+                h = 0;
+            if (h > 23 || Number(hm[2]) > 59)
+                return null;
+            time = `T${kal2(h)}:${hm[2]}`;
+            g = all.slice(0, all[0].length === 8 ? 1 : 3);
+        }
+        else
+            return null;
+    }
+    const day = (y, m, d) => (calReal(y, m, d) ? kalIso(y, m, d) : m > 12 && calReal(y, d, m) ? kalIso(y, d, m) : null); // day and month the other way round, where only that can be meant
+    let out = null;
+    if (g.length === 1 && g[0].length === 8) {
+        const n = g[0], ymd = () => (calReal(+n.slice(0, 4), +n.slice(4, 6), +n.slice(6)) && +n.slice(0, 4) >= CAL_RULES.years[0] ? kalIso(+n.slice(0, 4), +n.slice(4, 6), +n.slice(6)) : null), y = +n.slice(4), a = +n.slice(0, 2), b = +n.slice(2, 4), end = () => (y >= CAL_RULES.years[0] ? (order === "mdy" ? day(y, a, b) : day(y, b, a)) : null);
+        out = order === "ymd" ? ymd() ?? end() : end() ?? ymd();
+    }
+    else if (g.length === 3) {
+        if (g[0].length === 4)
+            out = day(+g[0], +g[1], +g[2]);
+        else if (order === "ymd" && g[2].length !== 4) {
+            const y = year(g[0]);
+            out = y ? day(y, +g[1], +g[2]) : null;
+        }
+        else {
+            const y = year(g[2]);
+            out = y ? (order === "mdy" ? day(y, +g[0], +g[1]) : day(y, +g[1], +g[0])) : null;
+        }
+    }
+    else if (done && g.length === 2 && g.every((x) => x.length <= 2))
+        out = order === "dmy" ? day(nowY, +g[1], +g[0]) : day(nowY, +g[0], +g[1]);
+    return out && out + time;
+}
+function calWords(text) {
+    const loc = calPlace.of?.().locale;
+    if (!loc || !/[0-9]{4}-/.test(text))
+        return text;
+    return text.replace(/(?<![\w-])((?:19|20)[0-9]{2}-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01])(?:[T ](?:[01][0-9]|2[0-3]):[0-5][0-9])?)?)(?![\w-]|:[0-9])/g, (d) => calShow(d, d.length > 10 ? "when" : d.length > 7 ? "day" : "month", loc));
+}
+const calWhy = (iso, o) => (o.min && iso < o.min.slice(0, iso.length) ? "from" : o.max && iso > o.max.slice(0, iso.length) ? "until" : o.off?.includes(iso) ? "closed" : null);
+function calWeeks(y, m, first) {
+    const lead = ((kalAt(kalIso(y, m, 1)).getUTCDay() + 6) % 7 - (first - 1) + 7) % 7, n = new Date(Date.UTC(y, m, 0)).getUTCDate(), cells = [...Array(lead).fill(null), ...Array.from({ length: n }, (_, i) => kalIso(y, m, i + 1))];
+    while (cells.length % 7)
+        cells.push(null);
+    return Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
+}
+const KAL_DAYS = /(?<![0-9-])[0-9]{4}-[0-9]{2}-[0-9]{2}(?:[T ][0-9]{2}:[0-9]{2})?(?![0-9-])/g, KAL_MONTH = /^[0-9]{4}-(?:0[1-9]|1[0-2])$/;
+let kalOpen = null;
+let kalSeq = 0;
+const kalNative = typeof HTMLInputElement === "undefined" ? undefined : Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+const kalRaw = (el) => kalNative.get.call(el), kalPut = (el, v) => { if (kalRaw(el) !== v)
+    kalNative.set.call(el, v); };
+const kalKey = (el) => el.id || el.dataset["in"] || el.name;
+function kalLocale(el) {
+    const lang = el.closest("[lang]")?.getAttribute("lang") || document.documentElement.lang || "en", p = calPlace.of?.();
+    if (!p)
+        return lang;
+    const region = /-([A-Z]{2}|[0-9]{3})$/.exec(p.locale)?.[1];
+    return p.locale === lang || p.locale.startsWith(`${lang}-`) ? p.locale : region ? `${lang}-${region}` : lang;
+}
+const calToday = () => { const tz = calPlace.of?.().tz, now = new Date(); try {
+    return new Intl.DateTimeFormat("en-CA", { ...(tz ? { timeZone: tz } : {}), year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+catch {
+    return now.toISOString().slice(0, 10);
+} };
+const kalLimits = (el) => ({ min: el.getAttribute("min") ?? "", max: el.getAttribute("max") ?? "", off: (el.dataset["off"] ?? "").split(/[\s,]+/).filter(Boolean) });
+const kalLabel = (el) => { const own = el.getAttribute("aria-label"); if (own)
+    return own; const by = el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null, w = (by ?? el.closest("label"))?.cloneNode(true); w?.querySelectorAll(".cd-box, input, .cd-why").forEach((x) => x.remove()); return (w?.textContent ?? "").replace(/\s+/g, " ").trim(); };
+const kalTell = (el, name) => { el.dispatchEvent(new Event(name, { bubbles: true })); };
+const kalTouch = (el) => { const v = el.closest("[data-interface]")?.getAttribute("data-interface"); return v ? /\.touch$/.test(v) : typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches; };
+const kalPic = () => `<svg class="cd-pic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.2 5.4H17.8A2.8 2.8 0 0 1 20.6 8.2V17.8A2.8 2.8 0 0 1 17.8 20.6H6.2A2.8 2.8 0 0 1 3.4 17.8V8.2A2.8 2.8 0 0 1 6.2 5.4Z"/><path d="M8.2 3.2V7M15.8 3.2V7"/><path class="cd-line" d="M7.4 11H16.6"/><circle class="cd-dot" cx="15.4" cy="15.6" r="1.7"/></svg>`;
+function kalKindOf(el) {
+    const d = el.dataset["date"];
+    if (d === "off")
+        return null;
+    if (d === "day" || d === "when" || d === "month" || d === "days")
+        return d;
+    if (d !== undefined)
+        return "day";
+    if (el.type === "date")
+        return "day";
+    if (el.type === "datetime-local")
+        return "when";
+    if (el.type === "month")
+        return "month";
+    if (el.type !== "text")
+        return null;
+    const hint = calDigits(el.placeholder), days = hint.match(KAL_DAYS) ?? [];
+    if (days.length > 1)
+        return hint.replace(KAL_DAYS, "").replace(/[,;\s]/g, "").length < 14 ? "days" : null;
+    if (days.length)
+        return hint.replace(days[0], "").length < 24 ? (days[0].length > 10 ? "when" : "day") : null;
+    if (KAL_MONTH.test(/(?:^|\s)([0-9]{4}-[0-9]{2})$/.exec(hint)?.[1] ?? ""))
+        return "month";
+    const cell = hint ? null : el.closest("td"), top = cell?.closest("tbody")?.querySelector("tr")?.cells[cell.cellIndex]?.querySelector("input");
+    return top && top !== el ? top.calKind ?? null : null;
+}
+function enhanceDates(root, say) {
+    for (const el of root.querySelectorAll("input:not(.cd-src)")) {
+        const kind = kalKindOf(el);
+        if (!kind || el.readOnly || !say())
+            continue;
+        kalMake(el, kind, say);
+    }
+}
+function kalMake(el, kind, say) {
+    const was = el.value, had = document.activeElement === el, loc = () => kalLocale(el), eg = calDigits(el.placeholder);
+    KAL_DAYS.lastIndex = 0;
+    el.calKind = kind;
+    if (el.type !== "text")
+        el.type = "text";
+    el.classList.add("cd-src");
+    el.autocomplete = "off";
+    if (!el.dataset["kbMode"])
+        el.inputMode = kind === "when" ? "text" : "numeric";
+    el.spellcheck = false;
+    el.setAttribute("aria-haspopup", "dialog");
+    el.setAttribute("aria-expanded", "false");
+    const canon = (v) => v.replace(/^([0-9]{4}-[0-9]{2}-[0-9]{2}) ([0-9]{2}:[0-9]{2})/, "$1T$2"), shown = (v) => { const c = canon(v.trim()), ok = kind === "days" ? !!calParse(c, "days", loc(), calToday()) : kind === "day" ? /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(c) : kind === "month" ? KAL_MONTH.test(c) : /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}/.test(c); return ok ? calShow(c, kind, loc()) : v; };
+    const model = kind === "month" ? calToday().slice(0, 7) : kind === "when" ? `${calToday()}T09:00` : calToday(), part = kind === "days" ? "day" : kind;
+    el.placeholder = KAL_DAYS.test(eg) || kind === "month" && /[0-9]{4}-[0-9]{2}$/.test(eg) ? eg.replace(kind === "month" ? /[0-9]{4}-[0-9]{2}$/ : KAL_DAYS, (d) => calShow(canon(d), part, loc())) : el.placeholder && el.dataset["date"] ? el.placeholder : el.closest("td") ? "" : calShow(model, part, loc());
+    KAL_DAYS.lastIndex = 0;
+    if (kalNative)
+        Object.defineProperty(el, "value", { configurable: true, get: () => { const raw = kalRaw(el); return raw === "" ? "" : calParse(raw, kind, loc(), calToday()) ?? raw; }, set: (v) => { kalPut(el, shown(String(v))); } });
+    kalPut(el, shown(was));
+    const wrap = document.createElement("span");
+    wrap.className = "cd-box";
+    el.parentElement.insertBefore(wrap, el);
+    wrap.append(el);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cd-open";
+    btn.innerHTML = kalPic();
+    btn.disabled = el.disabled;
+    btn.setAttribute("aria-label", `${say()("fd_cal_open")}: ${kalLabel(el)}`);
+    btn.title = say()("fd_cal_open");
+    wrap.append(btn);
+    if (had)
+        el.focus({ preventScroll: true });
+    const finish = () => {
+        const raw = kalRaw(el).trim(), year = el.dataset["year"] !== undefined && /^(?:19|20)[0-9]{2}$/.test(calDigits(raw)), done = raw && !year ? calParse(raw, kind, loc(), calToday(), true) : null, before = el.value;
+        if (done) {
+            kalPut(el, calShow(done, kind, loc()));
+            if (before !== done)
+                kalTell(el, "input");
+        }
+        kalSayWhy(el, say, raw && !done && !year ? "bad" : null);
+    };
+    el.addEventListener("change", (e) => { if (e.isTrusted)
+        finish(); });
+    el.addEventListener("blur", () => { if (kalRaw(el).trim() && !wrap.contains(document.activeElement))
+        finish(); });
+    el.addEventListener("input", () => { if (kalOpen?.key !== kalKey(el) || !wrap.querySelector(".cd-pop"))
+        return; const v = calParse(kalRaw(el), kind, loc(), calToday()); if (v) {
+        kalOpen.at = `${v.slice(0, 7)}-${v.slice(8, 10) || "01"}`;
+        if (kind === "days")
+            kalOpen.many = v.split(", ");
+        else
+            kalOpen.pick = v.slice(0, 10);
+        kalDraw(el, say);
+    } });
+    let quiet = false;
+    el.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch" || kalTouch(el)) {
+        if (!quiet)
+            e.preventDefault();
+    } });
+    el.addEventListener("mousedown", (e) => { if (kalTouch(el) && !quiet)
+        e.preventDefault(); });
+    el.addEventListener("click", () => { if (quiet)
+        return; if (kalOpen?.key !== kalKey(el))
+        kalShow(el, say, !!el.closest('[data-touch="no"]')); });
+    el.addEventListener("keydown", (e) => {
+        if (el.closest('[data-touch="no"]'))
+            return; // the pad's OK is a press
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            kalShow(el, say, true);
+        }
+        else if (e.key === "Escape" && kalOpen) {
+            e.preventDefault();
+            e.stopPropagation();
+            kalShut();
+        }
+        else if (e.key === "Enter" || e.key === "Tab") {
+            finish();
+            if (kalOpen)
+                kalShut();
+        }
+    });
+    btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); if (kalOpen?.key === kalKey(el) && wrap.querySelector(".cd-pop"))
+        kalShut();
+    else
+        kalShow(el, say, true); });
+    el.calType = () => { quiet = true; kalShut(); el.focus(); el.select(); window.setTimeout(() => { quiet = false; }, 400); };
+    if (kalOpen && kalOpen.key === kalKey(el) && !document.querySelector(".cd-pop"))
+        kalDraw(el, say, kalOpen.keys);
+}
+function kalSayWhy(el, say, bad) {
+    const wrap = el.closest(".cd-box"), t = say();
+    if (!wrap || !t)
+        return;
+    const v = el.value, why = bad ?? (v && el.calKind !== "days" ? calWhy(v.slice(0, el.calKind === "month" ? 7 : 10), kalLimits(el)) : null);
+    let p = wrap.querySelector(":scope > .cd-why");
+    if (!why) {
+        if (p) {
+            p.remove();
+            el.removeAttribute("aria-invalid");
+        }
+        return;
+    }
+    if (!p) {
+        p = document.createElement("span");
+        p.className = "cd-why";
+        p.id = `cdw-${++kalSeq}`;
+        p.setAttribute("role", "status");
+        wrap.append(p);
+    }
+    p.textContent = kalWords(el, t, why);
+    el.setAttribute("aria-invalid", "true");
+    el.setAttribute("aria-describedby", p.id);
+}
+function kalWords(el, t, why) {
+    const l = kalLimits(el), k = el.calKind ?? "day", loc = kalLocale(el), short = (v) => calShow(v.slice(0, k === "month" ? 7 : 10), k === "when" ? "day" : k, loc);
+    return why === "bad" ? t("fd_cal_bad", { x: calShow(k === "month" ? calToday().slice(0, 7) : k === "when" ? `${calToday()}T14:30` : calToday(), k, loc) }) : why === "from" ? t("fd_cal_from", { date: short(l.min) }) : why === "until" ? t("fd_cal_until", { date: short(l.max) }) : t("fd_cal_closed");
+}
+function kalBoxOf(key) { return (document.getElementById(key) ?? [...document.querySelectorAll("input.cd-src")].find((x) => kalKey(x) === key) ?? null); }
+function kalMate(el) {
+    const to = el.dataset["dateTo"];
+    if (to) {
+        const end = document.getElementById(to);
+        return end?.classList.contains("cd-src") ? { end } : {};
+    }
+    const by = el.id ? document.querySelector(`input.cd-src[data-date-to="${CSS.escape(el.id)}"]`) : null;
+    if (by)
+        return { start: by };
+    const kin = (from, tos) => { const m = from.exec(el.id); if (!m)
+        return undefined; const cap = /^[A-Z]/.test(m[0]); for (const w of tos) {
+        const x = document.getElementById(el.id.slice(0, m.index) + (cap ? w[0].toUpperCase() + w.slice(1) : w));
+        if (x?.classList.contains("cd-src"))
+            return x;
+    } return undefined; };
+    const end = kin(/(from|start|first)$/i, ["until", "to", "end", "last"]);
+    if (end)
+        return { end };
+    const start = kin(/(until|to|end|last)$/i, ["from", "start", "first"]);
+    return start ? { start } : {};
+}
+function kalShut(focus = true) {
+    const o = kalOpen;
+    kalOpen = null;
+    for (const p of document.querySelectorAll(".cd-pop")) {
+        const w = p.closest(".cd-box"), el = w?.querySelector("input.cd-src"), inside = p.contains(document.activeElement);
+        p.remove();
+        w?.classList.remove("on");
+        el?.setAttribute("aria-expanded", "false");
+        if (focus && inside && el && o)
+            (kalTouch(el) ? w.querySelector(".cd-open") : el).focus({ preventScroll: true });
+    }
+}
+function kalShow(el, say, keys) {
+    if (el.disabled)
+        return;
+    kalShut(false);
+    const v = el.value, k = el.calKind, l = kalLimits(el), mate = kalMate(el), today = calToday(), has = /^[0-9]{4}-[0-9]{2}/.test(v), base = has ? v : mate.start?.value || mate.end?.value || today, day = `${base.slice(0, 7)}-${base.slice(8, 10) || "01"}`;
+    const at = l.min && day < l.min.slice(0, 10) ? `${l.min}-01`.slice(0, 10) : l.max && day > l.max.slice(0, 10) ? `${l.max}-01`.slice(0, 10) : day;
+    kalOpen = { key: kalKey(el), view: k === "month" ? "months" : "days", at, pick: has && k !== "days" ? v.slice(0, 10) : null, many: k === "days" && has ? v.split(", ") : [], time: k === "when" && has ? v.slice(11, 16) : "09:00", keys };
+    kalDraw(el, say, keys);
+}
+function kalSet(el, value) {
+    const key = kalKey(el), end = kalMate(el).end, next = end && (!end.value || end.value < value) ? kalKey(end) : "";
+    kalShut(!next);
+    if (el.value !== value) {
+        el.value = value;
+        kalTell(el, "input");
+        kalTell(kalBoxOf(key) ?? el, "change");
+    }
+    if (next && value)
+        window.setTimeout(() => { const b = kalBoxOf(next); if (b?.isConnected && !kalOpen)
+            b.closest(".cd-box")?.querySelector(".cd-open")?.click(); }, 0);
+}
+function kalDraw(el, say, focus = false) {
+    const wrap = el.closest(".cd-box"), o = kalOpen, t = say();
+    if (!wrap || !o || !t)
+        return;
+    const loc = kalLocale(el), kind = el.calKind, lim = kalLimits(el), y = Number(o.at.slice(0, 4)), m = Number(o.at.slice(5, 7)), months = calMonths(loc), first = calFirstDay(loc), today = calToday(), mate = kalMate(el), pads = !!el.closest('[data-touch="no"]'), cap = (s) => kalEsc(s);
+    const from = mate.start ? mate.start.value : o.pick ?? "", till = mate.end ? mate.end.value : mate.start ? o.pick ?? "" : "", within = (d) => !!from && !!till && d >= from.slice(0, 10) && d <= till.slice(0, 10);
+    const b = (act, inner, name, more = "") => `<button type="button" data-cd="${act}"${name ? ` aria-label="${cap(name)}"` : ""}${more}>${inner}</button>`, arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+    const step = (n) => { const to = calMove(`${o.at.slice(0, 7)}-01`, { months: n }), last = calMove(to, { months: 1 }); return !(lim.min && calMove(last, { days: -1 }) < lim.min.slice(0, 10)) && !(lim.max && to > lim.max.slice(0, 10)) && Number(to.slice(0, 4)) >= CAL_RULES.years[0] && Number(to.slice(0, 4)) <= CAL_RULES.years[1]; };
+    const head = `<div class="cd-head">${kind === "month" ? "" : b("prev", arrow("M14.5 6L8.5 12L14.5 18"), t("fd_cal_prev"), `${step(-1) ? "" : " disabled"} class="cd-step"`)}<span class="cd-names">${kind === "month" ? "" : b("months", cap(months[m - 1]), `${t("fd_cal_month")}: ${months[m - 1]}`, ` class="cd-pick" aria-expanded="${o.view === "months"}"`)}${b("years", kalNumber(loc, y), `${t("fd_cal_year")}: ${kalNumber(loc, y)}`, ` class="cd-pick" aria-expanded="${o.view === "years"}"`)}</span>${kind === "month" ? "" : b("next", arrow("M9.5 6L15.5 12L9.5 18"), t("fd_cal_next"), `${step(1) ? "" : " disabled"} class="cd-step"`)}</div>`;
+    let body = "";
+    if (o.view === "days") {
+        const short = calDays(loc, true), long = calDays(loc), turn = (l) => [...l.slice(first - 1), ...l.slice(0, first - 1)], weeks = calWeeks(y, m, first), all = weeks.flat().filter((d) => !!d), stop = all.includes(o.at) ? o.at : all[0];
+        body = `<table class="cd-grid" role="grid" aria-label="${cap(`${months[m - 1]} ${kalNumber(loc, y)}`)}"><thead><tr>${turn(short).map((d, i) => `<th scope="col" abbr="${cap(turn(long)[i])}">${cap(d)}</th>`).join("")}</tr></thead><tbody>${weeks.map((w) => `<tr>${w.map((d) => { if (!d)
+            return "<td></td>"; const why = calWhy(d, lim), on = d === o.pick || o.many.includes(d); return `<td${within(d) ? ` class="in${d === from.slice(0, 10) ? " a" : ""}${d === till.slice(0, 10) ? " z" : ""}"` : ""}><button type="button" data-cd="day:${d}" tabindex="${pads ? (why ? -1 : 0) : d === stop ? 0 : -1}"${why ? ` aria-disabled="true"` : ""}${on ? ' aria-pressed="true"' : ""}${d === today ? ' aria-current="date"' : ""} aria-label="${cap(calSay(d, loc))}">${kalNumber(loc, Number(d.slice(8)))}</button></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+    }
+    else if (o.view === "months")
+        body = `<div class="cd-list" role="group" aria-label="${cap(t("fd_cal_month"))}">${months.map((n, i) => { const v = `${o.at.slice(0, 4)}-${kal2(i + 1)}`, no = !!((lim.min && v < lim.min.slice(0, 7)) || (lim.max && v > lim.max.slice(0, 7))); return b(`m:${i + 1}`, cap(n), "", `${no ? " disabled" : ""}${(kind === "month" ? (o.pick ?? "").slice(0, 7) === v : i + 1 === m) ? ' aria-pressed="true"' : ""}`); }).join("")}</div>`;
+    else {
+        const a = Math.max(CAL_RULES.years[0], lim.min ? Number(lim.min.slice(0, 4)) : 0), z = Math.min(CAL_RULES.years[1], lim.max ? Number(lim.max.slice(0, 4)) : 9999);
+        body = `<div class="cd-list cd-years" role="group" aria-label="${cap(t("fd_cal_year"))}" tabindex="-1">${Array.from({ length: Math.max(0, z - a + 1) }, (_, i) => b(`y:${a + i}`, kalNumber(loc, a + i), "", a + i === y ? ' aria-pressed="true"' : "")).join("")}</div>`;
+    }
+    const time = kind === "when" ? `<label class="cd-time"><span>${cap(t("fd_cal_time"))}</span><input type="text" inputmode="numeric" data-cd="time" data-date="off" maxlength="5" data-count="off" dir="ltr" placeholder="14:30" value="${o.time}"></label>` : "", nowOk = !calWhy(kind === "month" ? today.slice(0, 7) : today, lim);
+    const foot = `<p class="cd-note" role="status"></p>${time}<div class="cd-foot">${kind === "month" ? "" : b("today", cap(t("fd_cal_today")), "", nowOk ? "" : " disabled")}${el.required || el.dataset["must"] !== undefined || !el.value ? "" : b("clear", cap(t("fd_cal_clear")), "")}${pads ? "" : b("type", cap(t("fd_cal_type")), "")}${kind === "when" || kind === "days" ? b("done", cap(t("fd_cal_done")), "", `${o.pick || o.many.length ? "" : " disabled"} class="cd-main"`) : ""}</div>`;
+    let pop = wrap.querySelector(".cd-pop");
+    const was = document.activeElement?.dataset?.["cd"], held = !!pop?.contains(document.activeElement);
+    if (!pop) {
+        pop = document.createElement("div");
+        pop.className = "cd-pop";
+        pop.setAttribute("role", "dialog");
+        pop.setAttribute("aria-label", `${t("fd_cal_open")}: ${kalLabel(el)}`);
+        pop.dataset["names"] = "off";
+        wrap.append(pop);
+        wrap.classList.add("on");
+        el.setAttribute("aria-expanded", "true");
+        pop.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); const x = e.target.closest("[data-cd]"); if (x && x.tagName === "BUTTON")
+            kalAct(el, say, x.dataset["cd"]); });
+        pop.addEventListener("input", (e) => { e.stopPropagation(); const x = e.target; if (x.dataset["cd"] === "time" && kalOpen)
+            kalOpen.time = calDigits(x.value).trim(); });
+        pop.addEventListener("change", (e) => e.stopPropagation());
+        pop.addEventListener("keydown", (e) => kalKeys(e, el, say));
+    }
+    pop.innerHTML = head + body + foot;
+    kalPlace(pop, wrap);
+    if (o.view === "years") {
+        const on = pop.querySelector(".cd-years [aria-pressed]"), box = pop.querySelector(".cd-years");
+        if (on)
+            box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2;
+    }
+    if (focus || held)
+        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
+}
+function kalPlace(pop, wrap) {
+    pop.style.insetInlineStart = "0px";
+    pop.classList.remove("cd-up");
+    const rtl = getComputedStyle(wrap).direction === "rtl", w = wrap.getBoundingClientRect(), scale = wrap.offsetWidth ? w.width / wrap.offsetWidth : 1;
+    let scr = wrap.parentElement;
+    while (scr && scr !== document.body && !/(auto|scroll|hidden|clip)/.test(getComputedStyle(scr).overflowX + getComputedStyle(scr).overflowY))
+        scr = scr.parentElement;
+    const s = (scr ?? document.documentElement).getBoundingClientRect(), left = Math.max(0, s.left), right = Math.min(innerWidth, s.right), p = pop.getBoundingClientRect(), gap = 4 * scale;
+    const off = rtl ? (p.left < left + gap ? left + gap - p.left : 0) : (p.right > right - gap ? p.right - right + gap : 0);
+    if (off)
+        pop.style.insetInlineStart = `${-off / scale}px`;
+    const below = Math.min(innerHeight, s.bottom) - w.bottom, above = w.top - Math.max(0, s.top);
+    if (below < p.height && above > p.height)
+        pop.classList.add("cd-up");
+    pop.scrollIntoView({ block: "nearest" });
+}
+function kalAct(el, say, a) {
+    const o = kalOpen;
+    if (!o)
+        return;
+    const kind = el.calKind, first = (d) => `${d.slice(0, 7)}-01`, whole = () => { const g = /^([0-9]{1,2}):?([0-9]{2})$/.exec(o.time); return g && Number(g[1]) < 24 && Number(g[2]) < 60 ? `${o.pick}T${kal2(Number(g[1]))}:${g[2]}` : ""; };
+    if (a === "prev" || a === "next") {
+        o.at = calMove(first(o.at), { months: a === "prev" ? -1 : 1 });
+        o.view = "days";
+    }
+    else if (a === "months")
+        o.view = o.view === "months" ? "days" : "months";
+    else if (a === "years")
+        o.view = o.view === "years" ? (kind === "month" ? "months" : "days") : "years";
+    else if (a.startsWith("m:")) {
+        const v = `${o.at.slice(0, 4)}-${kal2(Number(a.slice(2)))}`;
+        if (kind === "month") {
+            kalSet(el, v);
+            return;
+        }
+        o.at = calMove(o.at, { months: Number(a.slice(2)) - Number(o.at.slice(5, 7)) });
+        o.view = "days";
+        kalDraw(el, say, true);
+        return;
+    }
+    else if (a.startsWith("y:")) {
+        o.at = calMove(o.at, { months: (Number(a.slice(2)) - Number(o.at.slice(0, 4))) * 12 });
+        o.view = kind === "month" ? "months" : "days";
+        kalDraw(el, say, true);
+        return;
+    }
+    else if (a === "clear") {
+        kalSet(el, "");
+        return;
+    }
+    else if (a === "type") {
+        el.calType?.();
+        return;
+    }
+    else if (a === "done" && kind === "days") {
+        kalSet(el, o.many.join(", "));
+        return;
+    }
+    else if (a === "done") {
+        const v = whole(), n = el.closest(".cd-box")?.querySelector(".cd-note");
+        if (!o.pick)
+            return;
+        if (!v) {
+            if (n)
+                n.textContent = say()?.("fd_cal_time_bad") ?? "";
+            return;
+        }
+        kalSet(el, v);
+        return;
+    }
+    else if (a === "today" || a.startsWith("day:")) {
+        const d = a === "today" ? calToday() : a.slice(4), why = calWhy(d, kalLimits(el));
+        if (why) {
+            const n = el.closest(".cd-box")?.querySelector(".cd-note");
+            if (n)
+                n.textContent = kalWords(el, say(), why);
+            return;
+        }
+        if (kind === "day") {
+            kalSet(el, d);
+            return;
+        }
+        if (kind === "days") {
+            o.many = o.many.includes(d) ? o.many.filter((x) => x !== d) : [...o.many, d].sort();
+        }
+        else
+            o.pick = d;
+        o.at = d;
+        o.view = "days";
+    }
+    kalDraw(el, say, true);
+}
+function kalKeys(e, el, say) {
+    const o = kalOpen;
+    if (!o)
+        return;
+    if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        kalShut();
+        return;
+    }
+    const x = e.target;
+    if (x.dataset["cd"] === "time") {
+        e.stopPropagation();
+        if (e.key === "Enter") {
+            e.preventDefault();
+            kalAct(el, say, "done");
+        }
+        return;
+    }
+    if (e.key === "Tab") {
+        const all = [...x.closest(".cd-pop").querySelectorAll("button:not([disabled]):not([tabindex='-1']), input")], i = all.indexOf(x), to = e.shiftKey ? i - 1 : i + 1;
+        e.preventDefault();
+        all[(to + all.length) % all.length]?.focus();
+        return;
+    }
+    if (el.closest('[data-touch="no"]'))
+        return; // the pad moves between the days as between all controls
+    const rtl = getComputedStyle(x).direction === "rtl", side = rtl ? -1 : 1;
+    if (o.view === "days" && x.dataset["cd"]?.startsWith("day:")) {
+        const first = calFirstDay(kalLocale(el)), wd = (((kalAt(o.at).getUTCDay() + 6) % 7) - (first - 1) + 7) % 7, by = { ArrowLeft: { days: -side }, ArrowRight: { days: side }, ArrowUp: { days: -7 }, ArrowDown: { days: 7 }, Home: { days: -wd }, End: { days: 6 - wd }, PageUp: { months: e.shiftKey ? -12 : -1 }, PageDown: { months: e.shiftKey ? 12 : 1 } };
+        const go = by[e.key];
+        if (!go)
+            return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (go.days === 0)
+            return;
+        const to = calMove(o.at, go), yy = Number(to.slice(0, 4));
+        if (yy < CAL_RULES.years[0] || yy > CAL_RULES.years[1])
+            return;
+        o.at = to;
+        kalDraw(el, say, true);
+        return;
+    }
+    const list = x.closest(".cd-list");
+    if (!list)
+        return;
+    const all = [...list.querySelectorAll("button:not([disabled])")], i = all.indexOf(x), cols = 3, d = e.key === "ArrowLeft" ? -side : e.key === "ArrowRight" ? side : e.key === "ArrowUp" ? -cols : e.key === "ArrowDown" ? cols : e.key === "Home" ? -i : e.key === "End" ? all.length - 1 - i : 0;
+    if (d) {
+        e.preventDefault();
+        e.stopPropagation();
+        all[Math.max(0, Math.min(all.length - 1, i + d))]?.focus();
+    }
+}
+if (typeof document !== "undefined")
+    document.addEventListener("pointerdown", (e) => {
+        if (!kalOpen)
+            return;
+        const x = e.target;
+        if (x?.closest?.(".padkey, .cd-pop") || x?.closest?.(".cd-box.on"))
+            return;
+        kalShut(false);
+    }, true);
+const calBack = () => { if (!kalOpen || !document.querySelector(".cd-pop"))
+    return false; kalShut(); return true; };
+
 // ---- ts/src/errorbox.js
+
 const ebxEsc = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const EBX_MARK = {
     error: '<svg class="ebx-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
@@ -5287,14 +5885,14 @@ function ebxFix(fix) {
 function fieldMsgHtml(t, id, level, text, fix) {
     if (!level)
         return `<p class="lf-msg" id="${ebxEsc(id)}-msg" aria-live="polite"></p>`;
-    return `<p class="lf-msg lf-${level}" id="${ebxEsc(id)}-msg" role="${level === "error" ? "alert" : "status"}">${EBX_MARK[level]}<strong class="lf-word">${ebxEsc(t(`fd_${level}`))}</strong> <span>${ebxEsc(text)}</span>${fix ? ` <button type="button" class="lf-fix" data-lf-fix="${ebxEsc(fix.act)}">${ebxEsc(fix.label)}</button>` : ""}</p>`;
+    return `<p class="lf-msg lf-${level}" id="${ebxEsc(id)}-msg" role="${level === "error" ? "alert" : "status"}">${EBX_MARK[level]}<strong class="lf-word">${ebxEsc(t(`fd_${level}`))}</strong> <span>${ebxEsc(calWords(text))}</span>${fix ? ` <button type="button" class="lf-fix" data-lf-fix="${ebxEsc(fix.act)}">${ebxEsc(fix.label)}</button>` : ""}</p>`;
 }
 function noticeHtml(t, n) {
     const id = n.id ?? (n.field ? `${n.field}-msg` : "");
     const fixes = n.also?.length ? `<div class="ebx-acts">${[n.fix, ...n.also].map(ebxFix).join("")}</div>` : ebxFix(n.fix);
     return `<div class="lf-msg lf-${n.level} ebx${n.cls ? ` ${ebxEsc(n.cls)}` : ""}" data-level="${n.level}"${id ? ` id="${ebxEsc(id)}"` : ""}${n.field ? ` data-field="${ebxEsc(n.field)}"` : ""} role="${n.level === "error" ? "alert" : "status"}">`
-        + `<p class="ebx-line">${EBX_MARK[n.level]}<strong class="lf-word">${ebxEsc(t(`fd_${n.level}`))}</strong> <span>${ebxEsc(n.text)}</span></p>`
-        + `${n.how ? `<p class="ebx-how">${ebxEsc(n.how)}</p>` : ""}${fixes}</div>`;
+        + `<p class="ebx-line">${EBX_MARK[n.level]}<strong class="lf-word">${ebxEsc(t(`fd_${n.level}`))}</strong> <span>${ebxEsc(calWords(n.text))}</span></p>`
+        + `${n.how ? `<p class="ebx-how">${ebxEsc(calWords(n.how))}</p>` : ""}${fixes}</div>`;
 }
 function ourSideHtml(t, o) {
     return `<div class="lf-msg lf-error ebx" data-level="error" role="alert"${o.id ? ` id="${ebxEsc(o.id)}"` : ""}>`
@@ -6537,573 +7135,6 @@ function sortedOptions(opts, lang, own = []) {
     const mine = own.map((v) => sorted.find((o) => o.value === v && o.value !== "")).filter((o) => !!o);
     return { own: mine, rest: sorted }; // the person's own stay in their A to Z place too
 }
-
-// ---- ts/src/calendar.generated.js
-const CAL_RULES = { "years": [1900, 2100], "near_years": 20, "order": { "be": "d.m.y", "bs": "d.m.y", "ckb": "d/m/y", "ha": "d/m/y", "ps": "y-m-d", "qu": "d-m-y", "rw": "d/m/y", "sd": "y-m-d", "sm": "d/m/y", "ug": "y-m-d", "yi": "d/m/y", "yo": "d/m/y", "zu": "d/m/y" } };
-const CAL_NAMES = { "be": [["студзень", "люты", "сакавік", "красавік", "май", "чэрвень", "ліпень", "жнівень", "верасень", "кастрычнік", "лістапад", "снежань"], ["панядзелак", "аўторак", "серада", "чацвер", "пятніца", "субота", "нядзеля"], ["пн", "аў", "ср", "чц", "пт", "сб", "нд"]], "bs": [["januar", "februar", "mart", "april", "maj", "juni", "juli", "august", "septembar", "oktobar", "novembar", "decembar"], ["ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota", "nedjelja"], ["pon", "uto", "sri", "čet", "pet", "sub", "ned"]], "ckb": [["کانوونی دووەم", "شوبات", "ئازار", "نیسان", "ئایار", "حوزەیران", "تەمووز", "ئاب", "ئەیلوول", "تشرینی یەکەم", "تشرینی دووەم", "کانونی یەکەم"], ["دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "ھەینی", "شەممە", "یەکشەممە"], ["دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "ھەینی", "شەممە", "یەکشەممە"]], "ha": [["Janairu", "Faburairu", "Maris", "Afirilu", "Mayu", "Yuni", "Yuli", "Agusta", "Satumba", "Oktoba", "Nuwamba", "Disamba"], ["Litinin", "Talata", "Laraba", "Alhamis", "Jummaʼa", "Asabar", "Lahadi"], ["Lit", "Tal", "Lar", "Alh", "Jum", "Asa", "Lah"]], "ps": [["جنوري", "فېبروري", "مارچ", "اپریل", "مۍ", "جون", "جولای", "اګست", "سپتمبر", "اکتوبر", "نومبر", "دسمبر"], ["دونۍ", "درېنۍ", "څلرنۍ", "پينځنۍ", "جمعه", "اونۍ", "يونۍ"], ["دونۍ", "درېنۍ", "څلرنۍ", "پينځنۍ", "جمعه", "اونۍ", "يونۍ"]], "qu": [["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Setiembre", "Octubre", "Noviembre", "Diciembre"], ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"], ["Lun", "Mar", "Mié", "Jue", "Vie", "Sab", "Dom"]], "rw": [["Mutarama", "Gashyantare", "Werurwe", "Mata", "Gicurasi", "Kamena", "Nyakanga", "Kanama", "Nzeri", "Ukwakira", "Ugushyingo", "Ukuboza"], ["Kuwa mbere", "Kuwa kabiri", "Kuwa gatatu", "Kuwa kane", "Kuwa gatanu", "Kuwa gatandatu", "Ku cyumweru"], ["Mbe.", "Kab.", "Gtu.", "Kan.", "Gnu.", "Gnd.", "Cyu."]], "sd": [["جنوري", "فيبروري", "مارچ", "اپريل", "مئي", "جون", "جولاءِ", "آگسٽ", "سيپٽمبر", "آڪٽوبر", "نومبر", "ڊسمبر"], ["سومر", "اڱارو", "اربع", "خميس", "جمعو", "ڇنڇر", "آچر"], ["سومر", "اڱارو", "اربع", "خميس", "جمعو", "ڇنڇر", "آچر"]], "sm": [["Ianuari", "Fepuari", "Mati", "Aperila", "Me", "Iuni", "Iulai", "Aokuso", "Setema", "Oketopa", "Novema", "Tesema"], ["Aso Gafua", "Aso Lua", "Aso Lulu", "Aso Tofi", "Aso Faraile", "Aso Toʻonaʻi", "Aso Sa"], ["Gaf", "Lua", "Lul", "Tof", "Far", "Toʻo", "Sa"]], "ug": [["يانۋار", "فېۋرال", "مارت", "ئاپرېل", "ماي", "ئىيۇن", "ئىيۇل", "ئاۋغۇست", "سېنتەبىر", "ئۆكتەبىر", "نويابىر", "دېكابىر"], ["دۈشەنبە", "سەيشەنبە", "چارشەنبە", "پەيشەنبە", "جۈمە", "شەنبە", "يەكشەنبە"], ["دۈ", "سە", "چا", "پە", "جۈ", "شە", "يە"]], "yi": [["יאַנואַר", "פֿעברואַר", "מערץ", "אַפּריל", "מיי", "יוני", "יולי", "אויגוסט", "סעפּטעמבער", "אקטאבער", "נאוועמבער", "דעצעמבער"], ["מאָנטיק", "דינסטיק", "מיטוואך", "דאנערשטיק", "פֿרײַטיק", "שבת", "זונטיק"], ["מאָנטיק", "דינסטיק", "מיטוואך", "דאנערשטיק", "פֿרײַטיק", "שבת", "זונטיק"]], "yo": [["Oṣù Ṣẹ́rẹ́", "Oṣù Èrèlè", "Oṣù Ẹrẹ̀nà", "Oṣù Ìgbé", "Oṣù Ẹ̀bibi", "Oṣù Òkúdu", "Oṣù Agẹmọ", "Oṣù Ògún", "Oṣù Owewe", "Oṣù Ọ̀wàrà", "Oṣù Bélú", "Oṣù Ọ̀pẹ̀"], ["Ajé", "Ìsẹ́gun", "Ọjọ́rú", "Ọjọ́bọ", "Ẹtì", "Àbámẹ́ta", "Àìkú"], ["Ajé", "Ìsẹ́gun", "Ọjọ́rú", "Ọjọ́bọ", "Ẹtì", "Àbámẹ́ta", "Àìkú"]], "zu": [["Januwari", "Februwari", "Mashi", "Ephreli", "Meyi", "Juni", "Julayi", "Agasti", "Septhemba", "Okthoba", "Novemba", "Disemba"], ["UMsombuluko", "ULwesibili", "ULwesithathu", "ULwesine", "ULwesihlanu", "UMgqibelo", "ISonto"], ["Mso", "Bil", "Tha", "Sin", "Hla", "Mgq", "Son"]] };
-
-// ---- ts/src/calendar.js
-
-const calPlace = {};
-const kalEsc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const kal2 = (n) => String(n).padStart(2, "0");
-function calDigits(s) {
-    return s.replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, "").replace(/\p{Nd}/gu, (c) => {
-        const at = c.codePointAt(0);
-        if (at < 58)
-            return c;
-        let n = 0;
-        while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(at - n - 1)))
-            n++;
-        return String(n);
-    });
-}
-const calReal = (y, m, d) => { const x = new Date(Date.UTC(2000, m - 1, d)); x.setUTCFullYear(y, m - 1, d); return y >= 1 && y <= 9999 && x.getUTCMonth() === m - 1 && x.getUTCDate() === d; };
-const kalIso = (y, m, d) => `${String(y).padStart(4, "0")}-${kal2(m)}-${kal2(d)}`;
-const kalAt = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00Z`);
-function calMove(iso, by) {
-    if (by.days) {
-        const x = kalAt(iso);
-        x.setUTCDate(x.getUTCDate() + by.days);
-        return x.toISOString().slice(0, 10);
-    }
-    const [y, m, d] = iso.split("-").map(Number), at = y * 12 + (m - 1) + (by.months ?? 0), yy = Math.floor(at / 12), mm = at - yy * 12 + 1;
-    return kalIso(yy, mm, Math.min(d, new Date(Date.UTC(yy, mm, 0)).getUTCDate()));
-}
-const kalBase = (locale) => { const own = Object.keys(CAL_NAMES).find((l) => locale === l || locale.startsWith(`${l}-`)); return own ?? ""; };
-const kalFmt = new Map();
-const kalIntl = (locale, o) => { const k = `${locale}|${JSON.stringify(o)}`; let f = kalFmt.get(k); if (!f) {
-    try {
-        f = new Intl.DateTimeFormat(`${locale}-u-ca-gregory`, { ...o, timeZone: "UTC" });
-    }
-    catch {
-        f = new Intl.DateTimeFormat("en-GB-u-ca-gregory", { ...o, timeZone: "UTC" });
-    }
-    kalFmt.set(k, f);
-} return f; };
-function calOrder(locale) {
-    const own = CAL_RULES.order[kalBase(locale)];
-    if (own)
-        return own.replace(/[^dmy]/g, "");
-    return kalIntl(locale, { year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(kalAt("2027-01-31")).filter((p) => ["day", "month", "year"].includes(p.type)).map((p) => p.type[0]).join("");
-}
-const calMonths = (locale) => { const own = CAL_NAMES[kalBase(locale)]; return own ? [...own[0]] : Array.from({ length: 12 }, (_, m) => kalIntl(locale, { month: "long" }).format(kalAt(`2027-${kal2(m + 1)}-03`))); };
-const calDays = (locale, short = false) => { const own = CAL_NAMES[kalBase(locale)]; return own ? [...own[short ? 2 : 1]] : Array.from({ length: 7 }, (_, d) => kalIntl(locale, { weekday: short ? "short" : "long" }).format(kalAt(`2027-01-${kal2(4 + d)}`))); };
-function calFirstDay(locale) {
-    try {
-        const x = new Intl.Locale(locale);
-        return (x.getWeekInfo?.() ?? x.weekInfo)?.firstDay ?? 1;
-    }
-    catch {
-        return 1;
-    }
-}
-const kalNumber = (locale, n, wide = 0) => { if (kalBase(locale))
-    return String(n).padStart(wide, "0"); try {
-    return new Intl.NumberFormat(locale, { useGrouping: false, minimumIntegerDigits: Math.max(1, wide) }).format(n);
-}
-catch {
-    return String(n).padStart(wide, "0");
-} };
-function calShow(value, kind, locale) {
-    if (kind === "month") {
-        const [y, m] = value.split("-").map(Number);
-        return calOrder(locale).startsWith("y") ? `${kalNumber(locale, y, 4)}-${kalNumber(locale, m, 2)}` : `${kalNumber(locale, m, 2)}/${kalNumber(locale, y, 4)}`;
-    }
-    const [y, m, d] = value.slice(0, 10).split("-").map(Number), own = CAL_RULES.order[kalBase(locale)];
-    const day = own ? own.replace("d", kal2(d)).replace("m", kal2(m)).replace("y", String(y)) : kalIntl(locale, { year: "numeric", month: "2-digit", day: "2-digit" }).format(kalAt(value));
-    return kind === "when" ? `${day} ${kalNumber(locale, Number(value.slice(11, 13)), 2)}:${kalNumber(locale, Number(value.slice(14, 16)), 2)}` : day;
-}
-function calSay(iso, locale) {
-    const own = CAL_NAMES[kalBase(locale)];
-    if (!own)
-        return kalIntl(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(kalAt(iso));
-    const [y, m, d] = iso.split("-").map(Number);
-    return `${own[1][(kalAt(iso).getUTCDay() + 6) % 7]}, ${d} ${own[0][m - 1]} ${y}`;
-}
-function calParse(typed, kind, locale, today, done = false) {
-    const s = calDigits(typed).trim(), all = s.match(/[0-9]+/g) ?? [], order = calOrder(locale), nowY = Number(today.slice(0, 4));
-    const year = (t) => { const n = Number(t); if (t.length !== 2)
-        return t.length === 4 ? n : NaN; if (!done)
-        return NaN; const c = nowY - (nowY % 100) + n; return c > nowY + CAL_RULES.near_years ? c - 100 : c; };
-    if (kind === "month") {
-        if (all.length !== 2)
-            return null;
-        const first = all[0].length === 4, y = year(first ? all[0] : all[1]), m = Number(first ? all[1] : all[0]);
-        return y && m >= 1 && m <= 12 ? `${String(y).padStart(4, "0")}-${kal2(m)}` : null;
-    }
-    let g = [...all], time = "";
-    if (kind === "when") {
-        const hm = /(?:^|[^0-9])([0-9]{1,2})[:.h]([0-9]{2})(?::[0-9]{2})?\s*([ap])?\.?\s*m?\.?\s*$/i.exec(s.replace("T", " "));
-        if (hm && all.length >= (all[0].length === 8 ? 3 : 5)) {
-            let h = Number(hm[1]);
-            const half = hm[3]?.toLowerCase();
-            if (half === "p" && h < 12)
-                h += 12;
-            if (half === "a" && h === 12)
-                h = 0;
-            if (h > 23 || Number(hm[2]) > 59)
-                return null;
-            time = `T${kal2(h)}:${hm[2]}`;
-            g = all.slice(0, all[0].length === 8 ? 1 : 3);
-        }
-        else
-            return null;
-    }
-    const day = (y, m, d) => (calReal(y, m, d) ? kalIso(y, m, d) : m > 12 && calReal(y, d, m) ? kalIso(y, d, m) : null); // day and month the other way round, where only that can be meant
-    let out = null;
-    if (g.length === 1 && g[0].length === 8) {
-        const n = g[0], ymd = () => (calReal(+n.slice(0, 4), +n.slice(4, 6), +n.slice(6)) && +n.slice(0, 4) >= CAL_RULES.years[0] ? kalIso(+n.slice(0, 4), +n.slice(4, 6), +n.slice(6)) : null), y = +n.slice(4), a = +n.slice(0, 2), b = +n.slice(2, 4), end = () => (y >= CAL_RULES.years[0] ? (order === "mdy" ? day(y, a, b) : day(y, b, a)) : null);
-        out = order === "ymd" ? ymd() ?? end() : end() ?? ymd();
-    }
-    else if (g.length === 3) {
-        if (g[0].length === 4)
-            out = day(+g[0], +g[1], +g[2]);
-        else if (order === "ymd" && g[2].length !== 4) {
-            const y = year(g[0]);
-            out = y ? day(y, +g[1], +g[2]) : null;
-        }
-        else {
-            const y = year(g[2]);
-            out = y ? (order === "mdy" ? day(y, +g[0], +g[1]) : day(y, +g[1], +g[0])) : null;
-        }
-    }
-    else if (done && g.length === 2 && g.every((x) => x.length <= 2))
-        out = order === "dmy" ? day(nowY, +g[1], +g[0]) : day(nowY, +g[0], +g[1]);
-    return out && out + time;
-}
-const calWhy = (iso, o) => (o.min && iso < o.min.slice(0, iso.length) ? "from" : o.max && iso > o.max.slice(0, iso.length) ? "until" : o.off?.includes(iso) ? "closed" : null);
-function calWeeks(y, m, first) {
-    const lead = ((kalAt(kalIso(y, m, 1)).getUTCDay() + 6) % 7 - (first - 1) + 7) % 7, n = new Date(Date.UTC(y, m, 0)).getUTCDate(), cells = [...Array(lead).fill(null), ...Array.from({ length: n }, (_, i) => kalIso(y, m, i + 1))];
-    while (cells.length % 7)
-        cells.push(null);
-    return Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
-}
-const KAL_DAY = /(?:^|[^0-9])([0-9]{4}-[0-9]{2}-[0-9]{2}(?:[T ][0-9]{2}:[0-9]{2})?)(?![0-9])/, KAL_MONTH = /^[0-9]{4}-(?:0[1-9]|1[0-2])$/;
-let kalOpen = null;
-let kalSeq = 0;
-const kalNative = typeof HTMLInputElement === "undefined" ? undefined : Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
-const kalRaw = (el) => kalNative.get.call(el), kalPut = (el, v) => { if (kalRaw(el) !== v)
-    kalNative.set.call(el, v); };
-const kalKey = (el) => el.id || el.dataset["in"] || el.name;
-function kalLocale(el) {
-    const lang = el.closest("[lang]")?.getAttribute("lang") || document.documentElement.lang || "en", p = calPlace.of?.();
-    if (!p)
-        return lang;
-    const region = /-([A-Z]{2}|[0-9]{3})$/.exec(p.locale)?.[1];
-    return p.locale === lang || p.locale.startsWith(`${lang}-`) ? p.locale : region ? `${lang}-${region}` : lang;
-}
-const calToday = () => { const tz = calPlace.of?.().tz, now = new Date(); try {
-    return new Intl.DateTimeFormat("en-CA", { ...(tz ? { timeZone: tz } : {}), year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
-}
-catch {
-    return now.toISOString().slice(0, 10);
-} };
-const kalLimits = (el) => ({ min: el.getAttribute("min") ?? "", max: el.getAttribute("max") ?? "", off: (el.dataset["off"] ?? "").split(/[\s,]+/).filter(Boolean) });
-const kalLabel = (el) => { const own = el.getAttribute("aria-label"); if (own)
-    return own; const by = el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null, w = (by ?? el.closest("label"))?.cloneNode(true); w?.querySelectorAll(".cd-box, input, .cd-why").forEach((x) => x.remove()); return (w?.textContent ?? "").replace(/\s+/g, " ").trim(); };
-const kalTell = (el, name) => { el.dispatchEvent(new Event(name, { bubbles: true })); };
-const kalTouch = (el) => { const v = el.closest("[data-interface]")?.getAttribute("data-interface"); return v ? /\.touch$/.test(v) : typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches; };
-const kalPic = () => `<svg class="cd-pic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.2 5.4H17.8A2.8 2.8 0 0 1 20.6 8.2V17.8A2.8 2.8 0 0 1 17.8 20.6H6.2A2.8 2.8 0 0 1 3.4 17.8V8.2A2.8 2.8 0 0 1 6.2 5.4Z"/><path d="M8.2 3.2V7M15.8 3.2V7"/><path class="cd-line" d="M7.4 11H16.6"/><circle class="cd-dot" cx="15.4" cy="15.6" r="1.7"/></svg>`;
-function kalKindOf(el) {
-    const d = el.dataset["date"];
-    if (d === "off")
-        return null;
-    if (d === "day" || d === "when" || d === "month")
-        return d;
-    if (d !== undefined)
-        return "day";
-    if (el.type === "date")
-        return "day";
-    if (el.type === "datetime-local")
-        return "when";
-    if (el.type === "month")
-        return "month";
-    if (el.type !== "text")
-        return null;
-    const eg = KAL_DAY.exec(calDigits(el.placeholder));
-    if (eg && calDigits(el.placeholder).replace(eg[1], "").length < 12)
-        return eg[1].length > 10 ? "when" : "day";
-    return KAL_MONTH.test(calDigits(el.placeholder)) ? "month" : null;
-}
-function enhanceDates(root, say) {
-    for (const el of root.querySelectorAll("input:not(.cd-src)")) {
-        const kind = kalKindOf(el);
-        if (!kind || el.readOnly || !say())
-            continue;
-        kalMake(el, kind, say);
-    }
-}
-function kalMake(el, kind, say) {
-    const was = el.value, had = document.activeElement === el, loc = () => kalLocale(el), eg = calDigits(el.placeholder);
-    el.calKind = kind;
-    if (el.type !== "text")
-        el.type = "text";
-    el.classList.add("cd-src");
-    el.autocomplete = "off";
-    if (!el.dataset["kbMode"])
-        el.inputMode = kind === "when" ? "text" : "numeric";
-    el.spellcheck = false;
-    el.setAttribute("aria-haspopup", "dialog");
-    el.setAttribute("aria-expanded", "false");
-    const canon = (v) => v.replace(/^([0-9]{4}-[0-9]{2}-[0-9]{2}) ([0-9]{2}:[0-9]{2})/, "$1T$2"), shown = (v) => { const c = canon(v.trim()), ok = kind === "day" ? /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(c) : kind === "month" ? KAL_MONTH.test(c) : /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}/.test(c); return ok ? calShow(c, kind, loc()) : v; };
-    const m = KAL_DAY.exec(eg)?.[1] ?? (KAL_MONTH.test(eg) ? eg : ""), model = m || (kind === "month" ? calToday().slice(0, 7) : kind === "when" ? `${calToday()}T09:00` : calToday());
-    el.placeholder = m && eg !== m ? el.placeholder.replace(new RegExp(`.{${m.length}}(?=.{${[...eg].length - eg.indexOf(m) - m.length}}$)`, "u"), shown(m)) : shown(model);
-    if (kalNative)
-        Object.defineProperty(el, "value", { configurable: true, get: () => { const raw = kalRaw(el); return raw === "" ? "" : calParse(raw, kind, loc(), calToday()) ?? raw; }, set: (v) => { kalPut(el, shown(String(v))); } });
-    kalPut(el, shown(was));
-    const wrap = document.createElement("span");
-    wrap.className = "cd-box";
-    el.parentElement.insertBefore(wrap, el);
-    wrap.append(el);
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "cd-open";
-    btn.innerHTML = kalPic();
-    btn.disabled = el.disabled;
-    btn.setAttribute("aria-label", `${say()("fd_cal_open")}: ${kalLabel(el)}`);
-    btn.title = say()("fd_cal_open");
-    wrap.append(btn);
-    if (had)
-        el.focus({ preventScroll: true });
-    const finish = () => {
-        const raw = kalRaw(el).trim(), done = raw ? calParse(raw, kind, loc(), calToday(), true) : null, before = el.value;
-        if (done) {
-            kalPut(el, calShow(done, kind, loc()));
-            if (before !== done)
-                kalTell(el, "input");
-        }
-        kalSayWhy(el, say, raw && !done ? "bad" : null);
-    };
-    el.addEventListener("change", (e) => { if (e.isTrusted)
-        finish(); });
-    el.addEventListener("blur", () => { if (kalRaw(el).trim() && !wrap.contains(document.activeElement))
-        finish(); });
-    el.addEventListener("input", () => { if (kalOpen?.key !== kalKey(el) || !wrap.querySelector(".cd-pop"))
-        return; const v = calParse(kalRaw(el), kind, loc(), calToday()); if (v) {
-        kalOpen.at = `${v.slice(0, 7)}-${v.slice(8, 10) || "01"}`;
-        kalOpen.pick = v.slice(0, 10);
-        kalDraw(el, say);
-    } });
-    let quiet = false;
-    el.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch" || kalTouch(el)) {
-        if (!quiet)
-            e.preventDefault();
-    } });
-    el.addEventListener("mousedown", (e) => { if (kalTouch(el) && !quiet)
-        e.preventDefault(); });
-    el.addEventListener("click", () => { if (quiet)
-        return; if (kalOpen?.key !== kalKey(el))
-        kalShow(el, say, !!el.closest('[data-touch="no"]')); });
-    el.addEventListener("keydown", (e) => {
-        if (el.closest('[data-touch="no"]'))
-            return; // the pad's OK is a press
-        if (e.key === "ArrowDown") {
-            e.preventDefault();
-            kalShow(el, say, true);
-        }
-        else if (e.key === "Escape" && kalOpen) {
-            e.preventDefault();
-            e.stopPropagation();
-            kalShut();
-        }
-        else if (e.key === "Enter" || e.key === "Tab") {
-            finish();
-            if (kalOpen)
-                kalShut();
-        }
-    });
-    btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); if (kalOpen?.key === kalKey(el) && wrap.querySelector(".cd-pop"))
-        kalShut();
-    else
-        kalShow(el, say, true); });
-    el.calType = () => { quiet = true; kalShut(); el.focus(); el.select(); window.setTimeout(() => { quiet = false; }, 400); };
-    if (kalOpen && kalOpen.key === kalKey(el) && !document.querySelector(".cd-pop"))
-        kalDraw(el, say, kalOpen.keys);
-}
-function kalSayWhy(el, say, bad) {
-    const wrap = el.closest(".cd-box"), t = say();
-    if (!wrap || !t)
-        return;
-    const v = el.value, why = bad ?? (v ? calWhy(v.slice(0, el.calKind === "month" ? 7 : 10), kalLimits(el)) : null);
-    let p = wrap.querySelector(":scope > .cd-why");
-    if (!why) {
-        if (p) {
-            p.remove();
-            el.removeAttribute("aria-invalid");
-        }
-        return;
-    }
-    if (!p) {
-        p = document.createElement("span");
-        p.className = "cd-why";
-        p.id = `cdw-${++kalSeq}`;
-        p.setAttribute("role", "status");
-        wrap.append(p);
-    }
-    p.textContent = kalWords(el, t, why);
-    el.setAttribute("aria-invalid", "true");
-    el.setAttribute("aria-describedby", p.id);
-}
-function kalWords(el, t, why) {
-    const l = kalLimits(el), k = el.calKind ?? "day", loc = kalLocale(el), short = (v) => calShow(v.slice(0, k === "month" ? 7 : 10), k === "when" ? "day" : k, loc);
-    return why === "bad" ? t("fd_cal_bad", { x: calShow(k === "month" ? calToday().slice(0, 7) : k === "when" ? `${calToday()}T14:30` : calToday(), k, loc) }) : why === "from" ? t("fd_cal_from", { date: short(l.min) }) : why === "until" ? t("fd_cal_until", { date: short(l.max) }) : t("fd_cal_closed");
-}
-function kalBoxOf(key) { return (document.getElementById(key) ?? [...document.querySelectorAll("input.cd-src")].find((x) => kalKey(x) === key) ?? null); }
-function kalMate(el) {
-    const to = el.dataset["dateTo"];
-    if (to) {
-        const end = document.getElementById(to);
-        return end?.classList.contains("cd-src") ? { end } : {};
-    }
-    const by = el.id ? document.querySelector(`input.cd-src[data-date-to="${CSS.escape(el.id)}"]`) : null;
-    if (by)
-        return { start: by };
-    const kin = (from, tos) => { const m = from.exec(el.id); if (!m)
-        return undefined; const cap = /^[A-Z]/.test(m[0]); for (const w of tos) {
-        const x = document.getElementById(el.id.slice(0, m.index) + (cap ? w[0].toUpperCase() + w.slice(1) : w));
-        if (x?.classList.contains("cd-src"))
-            return x;
-    } return undefined; };
-    const end = kin(/(from|start|first)$/i, ["until", "to", "end", "last"]);
-    if (end)
-        return { end };
-    const start = kin(/(until|to|end|last)$/i, ["from", "start", "first"]);
-    return start ? { start } : {};
-}
-function kalShut(focus = true) {
-    const o = kalOpen;
-    kalOpen = null;
-    for (const p of document.querySelectorAll(".cd-pop")) {
-        const w = p.closest(".cd-box"), el = w?.querySelector("input.cd-src"), inside = p.contains(document.activeElement);
-        p.remove();
-        w?.classList.remove("on");
-        el?.setAttribute("aria-expanded", "false");
-        if (focus && inside && el && o)
-            (kalTouch(el) ? w.querySelector(".cd-open") : el).focus({ preventScroll: true });
-    }
-}
-function kalShow(el, say, keys) {
-    if (el.disabled)
-        return;
-    kalShut(false);
-    const v = el.value, k = el.calKind, l = kalLimits(el), mate = kalMate(el), today = calToday(), has = /^[0-9]{4}-[0-9]{2}/.test(v), base = has ? v : mate.start?.value || mate.end?.value || today, day = `${base.slice(0, 7)}-${base.slice(8, 10) || "01"}`;
-    const at = l.min && day < l.min.slice(0, 10) ? `${l.min}-01`.slice(0, 10) : l.max && day > l.max.slice(0, 10) ? `${l.max}-01`.slice(0, 10) : day;
-    kalOpen = { key: kalKey(el), view: k === "month" ? "months" : "days", at, pick: has ? v.slice(0, 10) : null, time: k === "when" && has ? v.slice(11, 16) : "09:00", keys };
-    kalDraw(el, say, keys);
-}
-function kalSet(el, value) {
-    const key = kalKey(el), end = kalMate(el).end, next = end && (!end.value || end.value < value) ? kalKey(end) : "";
-    kalShut(!next);
-    if (el.value !== value) {
-        el.value = value;
-        kalTell(el, "input");
-        kalTell(kalBoxOf(key) ?? el, "change");
-    }
-    if (next && value)
-        window.setTimeout(() => { const b = kalBoxOf(next); if (b?.isConnected && !kalOpen)
-            b.closest(".cd-box")?.querySelector(".cd-open")?.click(); }, 0);
-}
-function kalDraw(el, say, focus = false) {
-    const wrap = el.closest(".cd-box"), o = kalOpen, t = say();
-    if (!wrap || !o || !t)
-        return;
-    const loc = kalLocale(el), kind = el.calKind, lim = kalLimits(el), y = Number(o.at.slice(0, 4)), m = Number(o.at.slice(5, 7)), months = calMonths(loc), first = calFirstDay(loc), today = calToday(), mate = kalMate(el), pads = !!el.closest('[data-touch="no"]'), cap = (s) => kalEsc(s);
-    const from = mate.start ? mate.start.value : o.pick ?? "", till = mate.end ? mate.end.value : mate.start ? o.pick ?? "" : "", within = (d) => !!from && !!till && d >= from.slice(0, 10) && d <= till.slice(0, 10);
-    const b = (act, inner, name, more = "") => `<button type="button" data-cd="${act}"${name ? ` aria-label="${cap(name)}"` : ""}${more}>${inner}</button>`, arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
-    const step = (n) => { const to = calMove(`${o.at.slice(0, 7)}-01`, { months: n }), last = calMove(to, { months: 1 }); return !(lim.min && calMove(last, { days: -1 }) < lim.min.slice(0, 10)) && !(lim.max && to > lim.max.slice(0, 10)) && Number(to.slice(0, 4)) >= CAL_RULES.years[0] && Number(to.slice(0, 4)) <= CAL_RULES.years[1]; };
-    const head = `<div class="cd-head">${kind === "month" ? "" : b("prev", arrow("M14.5 6L8.5 12L14.5 18"), t("fd_cal_prev"), `${step(-1) ? "" : " disabled"} class="cd-step"`)}<span class="cd-names">${kind === "month" ? "" : b("months", cap(months[m - 1]), `${t("fd_cal_month")}: ${months[m - 1]}`, ` class="cd-pick" aria-expanded="${o.view === "months"}"`)}${b("years", kalNumber(loc, y), `${t("fd_cal_year")}: ${kalNumber(loc, y)}`, ` class="cd-pick" aria-expanded="${o.view === "years"}"`)}</span>${kind === "month" ? "" : b("next", arrow("M9.5 6L15.5 12L9.5 18"), t("fd_cal_next"), `${step(1) ? "" : " disabled"} class="cd-step"`)}</div>`;
-    let body = "";
-    if (o.view === "days") {
-        const short = calDays(loc, true), long = calDays(loc), turn = (l) => [...l.slice(first - 1), ...l.slice(0, first - 1)], weeks = calWeeks(y, m, first), all = weeks.flat().filter((d) => !!d), stop = all.includes(o.at) ? o.at : all[0];
-        body = `<table class="cd-grid" role="grid" aria-label="${cap(`${months[m - 1]} ${kalNumber(loc, y)}`)}"><thead><tr>${turn(short).map((d, i) => `<th scope="col" abbr="${cap(turn(long)[i])}">${cap(d)}</th>`).join("")}</tr></thead><tbody>${weeks.map((w) => `<tr>${w.map((d) => { if (!d)
-            return "<td></td>"; const why = calWhy(d, lim), on = d === o.pick; return `<td${within(d) ? ` class="in${d === from.slice(0, 10) ? " a" : ""}${d === till.slice(0, 10) ? " z" : ""}"` : ""}><button type="button" data-cd="day:${d}" tabindex="${pads ? (why ? -1 : 0) : d === stop ? 0 : -1}"${why ? ` aria-disabled="true"` : ""}${on ? ' aria-pressed="true"' : ""}${d === today ? ' aria-current="date"' : ""} aria-label="${cap(calSay(d, loc))}">${kalNumber(loc, Number(d.slice(8)))}</button></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
-    }
-    else if (o.view === "months")
-        body = `<div class="cd-list" role="group" aria-label="${cap(t("fd_cal_month"))}">${months.map((n, i) => { const v = `${o.at.slice(0, 4)}-${kal2(i + 1)}`, no = !!((lim.min && v < lim.min.slice(0, 7)) || (lim.max && v > lim.max.slice(0, 7))); return b(`m:${i + 1}`, cap(n), "", `${no ? " disabled" : ""}${(kind === "month" ? (o.pick ?? "").slice(0, 7) === v : i + 1 === m) ? ' aria-pressed="true"' : ""}`); }).join("")}</div>`;
-    else {
-        const a = Math.max(CAL_RULES.years[0], lim.min ? Number(lim.min.slice(0, 4)) : 0), z = Math.min(CAL_RULES.years[1], lim.max ? Number(lim.max.slice(0, 4)) : 9999);
-        body = `<div class="cd-list cd-years" role="group" aria-label="${cap(t("fd_cal_year"))}" tabindex="-1">${Array.from({ length: Math.max(0, z - a + 1) }, (_, i) => b(`y:${a + i}`, kalNumber(loc, a + i), "", a + i === y ? ' aria-pressed="true"' : "")).join("")}</div>`;
-    }
-    const time = kind === "when" ? `<label class="cd-time"><span>${cap(t("fd_cal_time"))}</span><input type="text" inputmode="numeric" data-cd="time" data-date="off" maxlength="5" data-count="off" dir="ltr" placeholder="14:30" value="${o.time}"></label>` : "", nowOk = !calWhy(kind === "month" ? today.slice(0, 7) : today, lim);
-    const foot = `<p class="cd-note" role="status"></p>${time}<div class="cd-foot">${kind === "month" ? "" : b("today", cap(t("fd_cal_today")), "", nowOk ? "" : " disabled")}${el.required || el.dataset["must"] !== undefined || !el.value ? "" : b("clear", cap(t("fd_cal_clear")), "")}${pads ? "" : b("type", cap(t("fd_cal_type")), "")}${kind === "when" ? b("done", cap(t("fd_cal_done")), "", `${o.pick ? "" : " disabled"} class="cd-main"`) : ""}</div>`;
-    let pop = wrap.querySelector(".cd-pop");
-    const was = document.activeElement?.dataset?.["cd"], held = !!pop?.contains(document.activeElement);
-    if (!pop) {
-        pop = document.createElement("div");
-        pop.className = "cd-pop";
-        pop.setAttribute("role", "dialog");
-        pop.setAttribute("aria-label", `${t("fd_cal_open")}: ${kalLabel(el)}`);
-        pop.dataset["names"] = "off";
-        wrap.append(pop);
-        wrap.classList.add("on");
-        el.setAttribute("aria-expanded", "true");
-        pop.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); const x = e.target.closest("[data-cd]"); if (x && x.tagName === "BUTTON")
-            kalAct(el, say, x.dataset["cd"]); });
-        pop.addEventListener("input", (e) => { e.stopPropagation(); const x = e.target; if (x.dataset["cd"] === "time" && kalOpen)
-            kalOpen.time = calDigits(x.value).trim(); });
-        pop.addEventListener("change", (e) => e.stopPropagation());
-        pop.addEventListener("keydown", (e) => kalKeys(e, el, say));
-    }
-    pop.innerHTML = head + body + foot;
-    kalPlace(pop, wrap);
-    if (o.view === "years") {
-        const on = pop.querySelector(".cd-years [aria-pressed]"), box = pop.querySelector(".cd-years");
-        if (on)
-            box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2;
-    }
-    if (focus || held)
-        (pop.querySelector(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector("button:not([disabled])"))?.focus({ preventScroll: true });
-}
-function kalPlace(pop, wrap) {
-    pop.style.insetInlineStart = "0px";
-    pop.classList.remove("cd-up");
-    const rtl = getComputedStyle(wrap).direction === "rtl", w = wrap.getBoundingClientRect(), scale = wrap.offsetWidth ? w.width / wrap.offsetWidth : 1;
-    let scr = wrap.parentElement;
-    while (scr && scr !== document.body && !/(auto|scroll|hidden|clip)/.test(getComputedStyle(scr).overflowX + getComputedStyle(scr).overflowY))
-        scr = scr.parentElement;
-    const s = (scr ?? document.documentElement).getBoundingClientRect(), left = Math.max(0, s.left), right = Math.min(innerWidth, s.right), p = pop.getBoundingClientRect(), gap = 4 * scale;
-    const off = rtl ? (p.left < left + gap ? left + gap - p.left : 0) : (p.right > right - gap ? p.right - right + gap : 0);
-    if (off)
-        pop.style.insetInlineStart = `${-off / scale}px`;
-    const below = Math.min(innerHeight, s.bottom) - w.bottom, above = w.top - Math.max(0, s.top);
-    if (below < p.height && above > p.height)
-        pop.classList.add("cd-up");
-    pop.scrollIntoView({ block: "nearest" });
-}
-function kalAct(el, say, a) {
-    const o = kalOpen;
-    if (!o)
-        return;
-    const kind = el.calKind, first = (d) => `${d.slice(0, 7)}-01`, whole = () => { const g = /^([0-9]{1,2}):?([0-9]{2})$/.exec(o.time); return g && Number(g[1]) < 24 && Number(g[2]) < 60 ? `${o.pick}T${kal2(Number(g[1]))}:${g[2]}` : ""; };
-    if (a === "prev" || a === "next") {
-        o.at = calMove(first(o.at), { months: a === "prev" ? -1 : 1 });
-        o.view = "days";
-    }
-    else if (a === "months")
-        o.view = o.view === "months" ? "days" : "months";
-    else if (a === "years")
-        o.view = o.view === "years" ? (kind === "month" ? "months" : "days") : "years";
-    else if (a.startsWith("m:")) {
-        const v = `${o.at.slice(0, 4)}-${kal2(Number(a.slice(2)))}`;
-        if (kind === "month") {
-            kalSet(el, v);
-            return;
-        }
-        o.at = calMove(o.at, { months: Number(a.slice(2)) - Number(o.at.slice(5, 7)) });
-        o.view = "days";
-        kalDraw(el, say, true);
-        return;
-    }
-    else if (a.startsWith("y:")) {
-        o.at = calMove(o.at, { months: (Number(a.slice(2)) - Number(o.at.slice(0, 4))) * 12 });
-        o.view = kind === "month" ? "months" : "days";
-        kalDraw(el, say, true);
-        return;
-    }
-    else if (a === "clear") {
-        kalSet(el, "");
-        return;
-    }
-    else if (a === "type") {
-        el.calType?.();
-        return;
-    }
-    else if (a === "done") {
-        const v = whole(), n = el.closest(".cd-box")?.querySelector(".cd-note");
-        if (!o.pick)
-            return;
-        if (!v) {
-            if (n)
-                n.textContent = say()?.("fd_cal_time_bad") ?? "";
-            return;
-        }
-        kalSet(el, v);
-        return;
-    }
-    else if (a === "today" || a.startsWith("day:")) {
-        const d = a === "today" ? calToday() : a.slice(4), why = calWhy(d, kalLimits(el));
-        if (why) {
-            const n = el.closest(".cd-box")?.querySelector(".cd-note");
-            if (n)
-                n.textContent = kalWords(el, say(), why);
-            return;
-        }
-        if (kind === "day") {
-            kalSet(el, d);
-            return;
-        }
-        o.pick = d;
-        o.at = d;
-        o.view = "days";
-    }
-    kalDraw(el, say, true);
-}
-function kalKeys(e, el, say) {
-    const o = kalOpen;
-    if (!o)
-        return;
-    if (e.key === "Escape") {
-        e.preventDefault();
-        e.stopPropagation();
-        kalShut();
-        return;
-    }
-    const x = e.target;
-    if (x.dataset["cd"] === "time") {
-        e.stopPropagation();
-        if (e.key === "Enter") {
-            e.preventDefault();
-            kalAct(el, say, "done");
-        }
-        return;
-    }
-    if (e.key === "Tab") {
-        const all = [...x.closest(".cd-pop").querySelectorAll("button:not([disabled]):not([tabindex='-1']), input")], i = all.indexOf(x), to = e.shiftKey ? i - 1 : i + 1;
-        e.preventDefault();
-        all[(to + all.length) % all.length]?.focus();
-        return;
-    }
-    if (el.closest('[data-touch="no"]'))
-        return; // the pad moves between the days as between all controls
-    const rtl = getComputedStyle(x).direction === "rtl", side = rtl ? -1 : 1;
-    if (o.view === "days" && x.dataset["cd"]?.startsWith("day:")) {
-        const first = calFirstDay(kalLocale(el)), wd = (((kalAt(o.at).getUTCDay() + 6) % 7) - (first - 1) + 7) % 7, by = { ArrowLeft: { days: -side }, ArrowRight: { days: side }, ArrowUp: { days: -7 }, ArrowDown: { days: 7 }, Home: { days: -wd }, End: { days: 6 - wd }, PageUp: { months: e.shiftKey ? -12 : -1 }, PageDown: { months: e.shiftKey ? 12 : 1 } };
-        const go = by[e.key];
-        if (!go)
-            return;
-        e.preventDefault();
-        e.stopPropagation();
-        if (go.days === 0)
-            return;
-        const to = calMove(o.at, go), yy = Number(to.slice(0, 4));
-        if (yy < CAL_RULES.years[0] || yy > CAL_RULES.years[1])
-            return;
-        o.at = to;
-        kalDraw(el, say, true);
-        return;
-    }
-    const list = x.closest(".cd-list");
-    if (!list)
-        return;
-    const all = [...list.querySelectorAll("button:not([disabled])")], i = all.indexOf(x), cols = 3, d = e.key === "ArrowLeft" ? -side : e.key === "ArrowRight" ? side : e.key === "ArrowUp" ? -cols : e.key === "ArrowDown" ? cols : e.key === "Home" ? -i : e.key === "End" ? all.length - 1 - i : 0;
-    if (d) {
-        e.preventDefault();
-        e.stopPropagation();
-        all[Math.max(0, Math.min(all.length - 1, i + d))]?.focus();
-    }
-}
-if (typeof document !== "undefined")
-    document.addEventListener("pointerdown", (e) => {
-        if (!kalOpen)
-            return;
-        const x = e.target;
-        if (x?.closest?.(".padkey, .cd-pop") || x?.closest?.(".cd-box.on"))
-            return;
-        kalShut(false);
-    }, true);
-const calBack = () => { if (!kalOpen || !document.querySelector(".cd-pop"))
-    return false; kalShut(); return true; };
 
 // ---- ts/src/chooser.js
 
@@ -21100,7 +21131,7 @@ main();
 watchNames(document.body, () => t);
 void NAME_INFO_KEYS; // this page carries the one-line descriptions, so search and the name notes say what each product does
 
-globalThis.__lynkEarly = { keepLinksInPage, keepPresses, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, keptBytes, clearMySettings, keptKeys, forgetVisit, freeSpace, clearKept, stDb, keepFile, keptFile, keptFileNames, dropFile, stClearFiles, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, inStore, stFiles, stMem, refusedKeys, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, NOTICE, NOTICE_POPUPS, NOTICE_OUT, NOTICE_PERSON, noticeFamily, noticeLevel, noticeSound, usefulUntil, actionWay, lockedWords, presentNotice, mayShowPopup, pickPopup, bannerNow, AskDesk, NO_ORDER, NO_AREA, NO_SHORT, NO_DAY, noKind, noArea, stillUseful, copyIconHtml, copyFieldHtml, copyLinesHtml, cfOldWay, takeCopy, wireCopies, cyEsc, COPIED_FOR_MS, COPY_DRAWING, cfPic, cfGives, cfUntil, cfId, copyGives, eyeOpen, eyeFieldHtml, eyeValueHtml, eyeMoneyHtml, eyWait, eySet, eyHide, eyeHideAll, wireEyes, eyEsc, EYE_HIDES_AFTER_S, EYE_DOTS, EYE_KEY, EYE_DRAWING, eyeSvg, eyeWords, eyOn, eyTimer, eyValue, eyCaps, eyHidden, eyeIsOn, eyButton, eyeOnlyHtml, eyeWordHtml, eyAll, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, showPictures, phKeepPlace, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, ALONE_AGAIN_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phSay, phAt, phTypes, phAnchor, sfLabel, sfApplies, sendFields, sfClear, sendMarks, sfSay, sfBeside, sfNet, wireSends, SEND_AGAIN_MS, SF_WORD, sendMissing, sendListHtml, sfBox, sfEmpty, sfKind, sfN, sfAt, SEND_NET_MS, sfScreen, sfSeen, sfText, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, MO_RECENT_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, menuRecentOn, setMenuRecentOn, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, CAL_RULES, CAL_NAMES, calDigits, calMove, calOrder, calFirstDay, calShow, calSay, calParse, calWeeks, kalLocale, kalKindOf, enhanceDates, kalMake, kalSayWhy, kalWords, kalBoxOf, kalMate, kalShut, kalShow, kalSet, kalDraw, kalPlace, kalAct, kalKeys, calPlace, kalEsc, kal2, calReal, kalIso, kalAt, kalBase, kalFmt, kalIntl, calMonths, calDays, kalNumber, calWhy, KAL_DAY, KAL_MONTH, kalOpen, kalSeq, kalNative, kalRaw, kalPut, kalKey, calToday, kalLimits, kalLabel, kalTell, kalTouch, kalPic, calBack, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, NAME_INFO_KEYS, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, staysHere, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, toastGone, SH, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, noticeTap, nfButtons, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, ntfAlertWord, ntfTag, iconFor, nfFewer, nfPassed, FEEL, lockScreen, GSM, GSM_EXT, RIAN_FIND, rzWords, rzMarks, rzIndex, rzSame, rzTelling, rzMissing, rzMatch, RZ, RZ_LETTER, RZ_NUMBER, RZ_UNSPACED, RZ_OTHER, RZ_MIXED, rzUnspaced, RZ_SYLLABLE, RZ_DENSE, rzNames, rzBits, rzCommon, decide, answer, buildPack, helpArticles, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, kpMade, fixThis, kpMore, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnClear, lnShow, LN_PARTS, lnPoint, marked, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idPrivate, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, ideaTitle, IDEAS_QR, iqEsc, ideasQrHtml, outsideLine, iconCount, liveLine, installWay, installOffer, switchOffer, healthOf, wantedKind, inQuiet, ringsNow, foldFacts, browserKind, browserHere, outsideHere, askOutside, outsideOptions, showOutside, takeBackOutside, showCount, matterOf, firstFix, ntHas, ntTitle, NOTICE_DEVICE, ringOrLight, mayCopyFrom, Beside, pagesLink, outsideFrom, liveHtml, outsideHtml, nxEsc, NX_MOST, nxLines, nxClock, outsideClock, outsideNotes, outsideChoiceHtml, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, epoch, Tracking, promiseMinutes, workingMinutes, STATES, isoAt, percent, REGISTER, trackEta, stepHtml, trackerHtml, trackerLine, towerHtml, exceptionsHtml, scanHtml, extraStepsHtml, RISKS, RISK_WORD, WHY_WORD, TRACK_LINKS, linkState, askWhyNot, askChoiceProblem, takeCode, inputHtml, trackAsksHtml, askChoiceText, trackRequestsHtml, trackTakeHtml, TL, TL_DAY, askOffered, TL_ICON, SHARED, sharedBaseRole, sharedMay, clashRule, sharedSettle, SH_DAY, binnable, purgeDue, mayAudit, calendarSources, clashKinds, clashSafest, shLess, awayCardHtml, mayCardHtml, diaryCardHtml, copyCardHtml, pauseCardHtml, guestCardHtml, noiseCardHtml, noticePreviewHtml, proofCardHtml, nwEsc, nwBtn, nwCard, svWhyNotice, sampleShared, calendarHtml, contactsHtml, binHtml, auditHtml, consentsHtml, testCopyHtml, plansLimitsHtml, roleInboxHtml, broadcastHtml, emailInHtml, wordingHtml, resultsHtml, sharedPage, sharedInput, msgAct, sharedAct, SHARED_PAGES, SV_DAY, SRC_WORD, KIND_WORD, CH_WORD, LIM_WORD, TITLE_WORD, ROLE_WORD, AUD_WORD, BOX_WORD, BOX_HELP, MK_WORD, MG_WHY_WORD, SAMPLE_PEOPLE, word, sample, intro, mayLead, mgAgo, sharedTitle, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, ADS, mayShow, AdHold, slotHtml, counts, whyHtml, DRIVERS, driverReleases, driverState, ladderNext, roleStatus, conditionsFor, paperForm, ladderWalk, byHandProblems, sniffType, checkIntake, joinMemory, fixSteps, DAY, ver, newer, needsInstall, driverFallback, roleKind, ir, touchesOf, starts, drvAscii, drvWhole, mayJoin, luhnDigit, luhnOk, format, sha256, K256, shaUtf8, shaHex, MESH, mePlanLinks, meIslands, mePassOk, mePassOn, meFits, meRecordOk, meView, meKeeper, meMakeRoom, meAskPieces, ME_WAY, meCmp, meBy, mePairWays, meLive, meOrder, meMissing, meUploadOk, meNear, meGuard, mePieces, LiveMesh, meMeet, MeFile, meRead, meCard, SandboxMeshKeys, SandboxMeshCloud, msPrint, meshHtml, meWayWord, meEsc, OFFICE_SERVICES, OFFICE_PAGES, XD_STATES, OFFICE_PATHS, WORK_SERVICES, WORK_PATHS, WORK_PAGES, lateReady, late, wantLate, whenLate, madeLater, world, RIAN_CHAT, RIAN_HARM, RIAN_DRAW, PlanTogether, CHECKOUT, ckLinkDays, ckBasketTotal, ckEqualShares, ckOwnShares, ckState, ckMayAsk, ckReminderDue, ckFixAdvice, ckFixOpen, ckDownloadState, ckParseAmount, CKO_KINDS, CK_DAY, CK_HOUR, ckWhole, ckReceiptKind, ckShown, CK_ZEROS, DEVELOPERS, devScopes, devPublicIp, devDestination, devEndpointProblem, devHmac, devVerify, devNextTry, devClean, DEV_EVENTS, devApi, devMay, devWrites, devSign, devCost, devCrossed, HARDWARE_REG, hwWarnings, hwMorning, hwAbilities, HW_LIMITS, hwMayChange, hwMayAllowAgain, hwCanon, hwSignature, hwOffers, hwPrintAs, hwLane, ELSEWHERE, PERMISSIONS, ROLE_RIGHTS, KEPT_APART, AREA_NAME, pmDecide, pmWorkSays, pmPlaceSays, pmOwnProblems, pmRoleChange, accessState, askDevice, openCamera, openMicrophone, watchPlace, accessCardHtml, accessRowHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pmOwnRights, pEsc, pickedEmail, takeContactEmail, hasApi, otherWayHtml, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, WAYS_IN, signUpSteps, signUpNext, emailNeedsCode, providerName, mayStartSignUp, ageCheck, ageBlocked, legalNameProblem, identifierKind, signInWays, sentCodeValid, offlineSignIn, unusual, antiPhishingProblem, backupCodesLeftNote, contactsProblem, mayReset, ownerCheckMethod, ownerCheckOutcome, ownerMatchValid, displayNameProblem, displayChangeAllowed, wasCalled, passwordCommon, passwordPersonal, passwordMeter, passwordCheck, passwordWait, stepUpOptions, stepUpValid, WI_HOUR, WI_DAY, WI_WAYS, byStrength, inList, WI_OUT, OUTSIDE_IDS, outsideName, outsideShown, wiNameClean, wiLeap, wiDaysIn, wiBefore, basicPhoneAllows, extraChecks, countryAllowed, oldDevice, sessionHours, checkup, recoveryWays, neverAllowed, restrictedAfterRecovery, contactsConfirmed, toStrongest, WI_RESETS, WI_OWNER, ownerCheckNeeded, ownerPayer, WI_DISPLAY, WI_USES, WI_CONTACT, WI_RESERVED_SK, WI_BRAND_SK, displayNameTidy, displayNameStart, legalNameUse, WI_PW, WI_STEP, WI_COMMON, WI_RUNS, WI_TAIL, wiRev, passwordNorm, passwordLength, passwordMin, wiDigits, twoFactorOffAllowed, stepUpNeeded, waysStart, outsideButtonsHtml, providerSheetHtml, passwordBoxHtml, passwordLiveHtml, passwordSameHtml, newPasswordHtml, stepUpHtml, stepUpOpen, dateOrder, birthWords, ageStepHtml, signUpHtmlBody, whoHtml, signInHtmlBody, recoverHtmlBody, lostPhoneHtmlBody, securityHtml, phoneOwnerHtml, waysAct, waysTyped, waysInput, WY_PEOPLE, WY_OUT_SAMPLES, wyEsc, WY_ALPHABET, WY_SAMPLE_PASSWORD, wyBtn, wyNever, wyAuth, wyPersonal, wyTwoFactor, liveLook, wyStepHas, SU_ICON, birthFilled, wyAge, signUpHtml, SIGN_IN_VIA, VIA_ICON, signInHtml, waitWords, recoverHtml, lostPhoneHtml, WY_CODE_EVENTS, waysSessionHours, RIAN_EYE, RIAN_NEAR, rnOwnKeep, RnOwnView, RnOwnSample, RN_TIME, WorkApps, workAppsHtml, WA_ROLES, WA_WORDS, FACT, wEsc, waSample, PassWallet, passWalletHtml, passAskHtml, PassDesk, passDeskHtml, PS_KINDS, PS_WORDS, psFacts, psBtn, psQr, psSay, PS_DATES, psVal, psLines, psSampleBox, PS_SAMPLE, psWallet, psDesk, OwnRoles, OWN, orE, orNew, SUGGEST, SUGGEST_KIND, SUGGEST_LINKS, sgLinksFor, sgCmp, sgCandidates, sgMayShow, sgPick, sgChoose, sgAdvise, CAPS, has, ONLY_FOR, sgFits, sorted, SuggestHost, sgCardHtml, sgLine, sgPanelHtml, sgFirstHtml, sgCentreHtml, CX_STATE_WORDS, sgEsc, btn, LiveHardware, PracticeBus, practiceShop, hwNo, PRACTICE_HARDWARE, hardwarePageHtml, hardwareAct, dvState, dvEsc, dvName, DV_BY, DRIVER_FLEET, fltCost, fltPeriod, LiveDriverFleet, fltRings, fltTakes, FltUpdates, fltPack, FltFetch, FLT, FLT_HOUR, fltDocs, fltNo, fltMay, fltWhole, fltSheets, fltMonth, fltAddress, fltPlace, pmSniff, pmPages, pmDeep, pmBefore, LivePrintMore, PMR, pmNo, DqFields, mineHtml, setupHtml, dqAbout, dqPrinters, dqLimits, dqApps, dqMoving, dqChanges, setupAct, DQ_REG, dqForm, DQ_KINDS, DQ_PLACES, DQ_TABS, DQ_PRICES, DQ_LOG, dqAt, dqKind, dqBtn, dqCapText, dqCapName, dqSites, dqTo, saidHtml, dqWhole, dqKindOf, dwHtml, dwFile, dwMail, dwScan, dwFloor, dwStand, dwPlan, dwReports, dwCodeHtml, dwScanned, dwChosen, dwPicture, dwAct, DWR, DW_TABS, DW_ST, dwBtn, dwAddress, dwLink, dwPrinters, dwSite, DW_GO, dqSeen, printingHtml, printingAct, printingInput, printingFile, practicePrinting, FLT_SELF, printingOpened, today, MINE_ON, sgHome, sgRoom, advertsPage, sgPage, sales, devices, pmLoad, ownShop, pmAsk, pmTeam, psAct, waPage, waAct, pmChange, wyAct, staff, commissions, autoSystemHtml, autoDetail, auAct, automations, sharing, trkSample, tlkAct, tracking, trkAct, trkInput, sharedOwner, plpAct, plansOwner, sxt, saverToolOwner, page, sideBar, placePage, launcherOverlay, draw, keepFocus, rnDraw, act, sgAfter, panel, main, startTrail, SIDE_W, PAGES, PATH, TIERS, S, W, t, C, icon, chip, LOG, key, H, now, SALES, HISTORY, ours, reported, SG, sgCounts, usd, sgLook, adpHost, ADP, adp, adpLook, dqDecimals, HWL, HWS, PRT, PM_STATES, pmLoaded, PM, OR, orIds, orWord, PM_PEOPLE, pmPeople, PM_AREAS, WY_SEED, WY, WY_TYPED, wyLook, OWN_PLACE, PM_GATE, PD, fmtLang, psLook, psPage, WA, xdWaits, SY, DRAFT_IDS, AU, CHAIN, wouldStart, ME, MIN, T_NOW, TRK, TRK_NAMES, TRK_PRACTICE, TS, towerLook, TK, deskLook, SHV, shvLook, shvBuilt, PLP, asAccountant, plpLook, plpSmall, SX_MADE, sxLook, LABEL, DSH, AD, adSlot, OV, WV, work, office, look, RAIL, RAIL_CURRENT, SLOT, MINE, nameOf, appOf, pageUrl, DM, WAIT, NEWS, newsBox, newsWire, shownAt, saidOn, OWN_ACTS, PLACE_KEYS, TRAIL, BAR, navButtons };
+globalThis.__lynkEarly = { keepLinksInPage, keepPresses, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, keptBytes, clearMySettings, keptKeys, forgetVisit, freeSpace, clearKept, stDb, keepFile, keptFile, keptFileNames, dropFile, stClearFiles, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, inStore, stFiles, stMem, refusedKeys, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, NOTICE, NOTICE_POPUPS, NOTICE_OUT, NOTICE_PERSON, noticeFamily, noticeLevel, noticeSound, usefulUntil, actionWay, lockedWords, presentNotice, mayShowPopup, pickPopup, bannerNow, AskDesk, NO_ORDER, NO_AREA, NO_SHORT, NO_DAY, noKind, noArea, stillUseful, copyIconHtml, copyFieldHtml, copyLinesHtml, cfOldWay, takeCopy, wireCopies, cyEsc, COPIED_FOR_MS, COPY_DRAWING, cfPic, cfGives, cfUntil, cfId, copyGives, eyeOpen, eyeFieldHtml, eyeValueHtml, eyeMoneyHtml, eyWait, eySet, eyHide, eyeHideAll, wireEyes, eyEsc, EYE_HIDES_AFTER_S, EYE_DOTS, EYE_KEY, EYE_DRAWING, eyeSvg, eyeWords, eyOn, eyTimer, eyValue, eyCaps, eyHidden, eyeIsOn, eyButton, eyeOnlyHtml, eyeWordHtml, eyAll, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, showPictures, phKeepPlace, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, ALONE_AGAIN_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phSay, phAt, phTypes, phAnchor, sfLabel, sfApplies, sendFields, sfClear, sendMarks, sfSay, sfBeside, sfNet, wireSends, SEND_AGAIN_MS, SF_WORD, sendMissing, sendListHtml, sfBox, sfEmpty, sfKind, sfN, sfAt, SEND_NET_MS, sfScreen, sfSeen, sfText, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, CAL_RULES, CAL_NAMES, calDigits, calMove, calOrder, calFirstDay, calShow, calSay, calParse, calWords, calWeeks, kalLocale, kalKindOf, enhanceDates, kalMake, kalSayWhy, kalWords, kalBoxOf, kalMate, kalShut, kalShow, kalSet, kalDraw, kalPlace, kalAct, kalKeys, calPlace, kalEsc, kal2, calReal, kalIso, kalAt, kalBase, kalFmt, kalIntl, calMonths, calDays, kalNumber, calWhy, KAL_DAYS, KAL_MONTH, kalOpen, kalSeq, kalNative, kalRaw, kalPut, kalKey, calToday, kalLimits, kalLabel, kalTell, kalTouch, kalPic, calBack, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, MO_RECENT_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, menuRecentOn, setMenuRecentOn, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, NAME_INFO_KEYS, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, staysHere, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, toastGone, SH, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, noticeTap, nfButtons, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, ntfAlertWord, ntfTag, iconFor, nfFewer, nfPassed, FEEL, lockScreen, GSM, GSM_EXT, RIAN_FIND, rzWords, rzMarks, rzIndex, rzSame, rzTelling, rzMissing, rzMatch, RZ, RZ_LETTER, RZ_NUMBER, RZ_UNSPACED, RZ_OTHER, RZ_MIXED, rzUnspaced, RZ_SYLLABLE, RZ_DENSE, rzNames, rzBits, rzCommon, decide, answer, buildPack, helpArticles, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, kpMade, fixThis, kpMore, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnClear, lnShow, LN_PARTS, lnPoint, marked, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idPrivate, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, ideaTitle, IDEAS_QR, iqEsc, ideasQrHtml, outsideLine, iconCount, liveLine, installWay, installOffer, switchOffer, healthOf, wantedKind, inQuiet, ringsNow, foldFacts, browserKind, browserHere, outsideHere, askOutside, outsideOptions, showOutside, takeBackOutside, showCount, matterOf, firstFix, ntHas, ntTitle, NOTICE_DEVICE, ringOrLight, mayCopyFrom, Beside, pagesLink, outsideFrom, liveHtml, outsideHtml, nxEsc, NX_MOST, nxLines, nxClock, outsideClock, outsideNotes, outsideChoiceHtml, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, epoch, Tracking, promiseMinutes, workingMinutes, STATES, isoAt, percent, REGISTER, trackEta, stepHtml, trackerHtml, trackerLine, towerHtml, exceptionsHtml, scanHtml, extraStepsHtml, RISKS, RISK_WORD, WHY_WORD, TRACK_LINKS, linkState, askWhyNot, askChoiceProblem, takeCode, inputHtml, trackAsksHtml, askChoiceText, trackRequestsHtml, trackTakeHtml, TL, TL_DAY, askOffered, TL_ICON, SHARED, sharedBaseRole, sharedMay, clashRule, sharedSettle, SH_DAY, binnable, purgeDue, mayAudit, calendarSources, clashKinds, clashSafest, shLess, awayCardHtml, mayCardHtml, diaryCardHtml, copyCardHtml, pauseCardHtml, guestCardHtml, noiseCardHtml, noticePreviewHtml, proofCardHtml, nwEsc, nwBtn, nwCard, svWhyNotice, sampleShared, calendarHtml, contactsHtml, binHtml, auditHtml, consentsHtml, testCopyHtml, plansLimitsHtml, roleInboxHtml, broadcastHtml, emailInHtml, wordingHtml, resultsHtml, sharedPage, sharedInput, msgAct, sharedAct, SHARED_PAGES, SV_DAY, SRC_WORD, KIND_WORD, CH_WORD, LIM_WORD, TITLE_WORD, ROLE_WORD, AUD_WORD, BOX_WORD, BOX_HELP, MK_WORD, MG_WHY_WORD, SAMPLE_PEOPLE, word, sample, intro, mayLead, mgAgo, sharedTitle, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, ADS, mayShow, AdHold, slotHtml, counts, whyHtml, DRIVERS, driverReleases, driverState, ladderNext, roleStatus, conditionsFor, paperForm, ladderWalk, byHandProblems, sniffType, checkIntake, joinMemory, fixSteps, DAY, ver, newer, needsInstall, driverFallback, roleKind, ir, touchesOf, starts, drvAscii, drvWhole, mayJoin, luhnDigit, luhnOk, format, sha256, K256, shaUtf8, shaHex, MESH, mePlanLinks, meIslands, mePassOk, mePassOn, meFits, meRecordOk, meView, meKeeper, meMakeRoom, meAskPieces, ME_WAY, meCmp, meBy, mePairWays, meLive, meOrder, meMissing, meUploadOk, meNear, meGuard, mePieces, LiveMesh, meMeet, MeFile, meRead, meCard, SandboxMeshKeys, SandboxMeshCloud, msPrint, meshHtml, meWayWord, meEsc, OFFICE_SERVICES, OFFICE_PAGES, XD_STATES, OFFICE_PATHS, WORK_SERVICES, WORK_PATHS, WORK_PAGES, lateReady, late, wantLate, whenLate, madeLater, world, RIAN_CHAT, RIAN_HARM, RIAN_DRAW, PlanTogether, CHECKOUT, ckLinkDays, ckBasketTotal, ckEqualShares, ckOwnShares, ckState, ckMayAsk, ckReminderDue, ckFixAdvice, ckFixOpen, ckDownloadState, ckParseAmount, CKO_KINDS, CK_DAY, CK_HOUR, ckWhole, ckReceiptKind, ckShown, CK_ZEROS, DEVELOPERS, devScopes, devPublicIp, devDestination, devEndpointProblem, devHmac, devVerify, devNextTry, devClean, DEV_EVENTS, devApi, devMay, devWrites, devSign, devCost, devCrossed, HARDWARE_REG, hwWarnings, hwMorning, hwAbilities, HW_LIMITS, hwMayChange, hwMayAllowAgain, hwCanon, hwSignature, hwOffers, hwPrintAs, hwLane, ELSEWHERE, PERMISSIONS, ROLE_RIGHTS, KEPT_APART, AREA_NAME, pmDecide, pmWorkSays, pmPlaceSays, pmOwnProblems, pmRoleChange, accessState, askDevice, openCamera, openMicrophone, watchPlace, accessCardHtml, accessRowHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pmOwnRights, pEsc, pickedEmail, takeContactEmail, hasApi, otherWayHtml, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, WAYS_IN, signUpSteps, signUpNext, emailNeedsCode, providerName, mayStartSignUp, ageCheck, ageBlocked, legalNameProblem, identifierKind, signInWays, sentCodeValid, offlineSignIn, unusual, antiPhishingProblem, backupCodesLeftNote, contactsProblem, mayReset, ownerCheckMethod, ownerCheckOutcome, ownerMatchValid, displayNameProblem, displayChangeAllowed, wasCalled, passwordCommon, passwordPersonal, passwordMeter, passwordCheck, passwordWait, stepUpOptions, stepUpValid, WI_HOUR, WI_DAY, WI_WAYS, byStrength, inList, WI_OUT, OUTSIDE_IDS, outsideName, outsideShown, wiNameClean, wiLeap, wiDaysIn, wiBefore, basicPhoneAllows, extraChecks, countryAllowed, oldDevice, sessionHours, checkup, recoveryWays, neverAllowed, restrictedAfterRecovery, contactsConfirmed, toStrongest, WI_RESETS, WI_OWNER, ownerCheckNeeded, ownerPayer, WI_DISPLAY, WI_USES, WI_CONTACT, WI_RESERVED_SK, WI_BRAND_SK, displayNameTidy, displayNameStart, legalNameUse, WI_PW, WI_STEP, WI_COMMON, WI_RUNS, WI_TAIL, wiRev, passwordNorm, passwordLength, passwordMin, wiDigits, twoFactorOffAllowed, stepUpNeeded, waysStart, outsideButtonsHtml, providerSheetHtml, passwordBoxHtml, passwordLiveHtml, passwordSameHtml, newPasswordHtml, stepUpHtml, stepUpOpen, dateOrder, birthWords, ageStepHtml, signUpHtmlBody, whoHtml, signInHtmlBody, recoverHtmlBody, lostPhoneHtmlBody, securityHtml, phoneOwnerHtml, waysAct, waysTyped, waysInput, WY_PEOPLE, WY_OUT_SAMPLES, wyEsc, WY_ALPHABET, WY_SAMPLE_PASSWORD, wyBtn, wyNever, wyAuth, wyPersonal, wyTwoFactor, liveLook, wyStepHas, SU_ICON, birthFilled, wyAge, signUpHtml, SIGN_IN_VIA, VIA_ICON, signInHtml, waitWords, recoverHtml, lostPhoneHtml, WY_CODE_EVENTS, waysSessionHours, RIAN_EYE, RIAN_NEAR, rnOwnKeep, RnOwnView, RnOwnSample, RN_TIME, WorkApps, workAppsHtml, WA_ROLES, WA_WORDS, FACT, wEsc, waSample, PassWallet, passWalletHtml, passAskHtml, PassDesk, passDeskHtml, PS_KINDS, PS_WORDS, psFacts, psBtn, psQr, psSay, PS_DATES, psVal, psLines, psSampleBox, PS_SAMPLE, psWallet, psDesk, OwnRoles, OWN, orE, orNew, SUGGEST, SUGGEST_KIND, SUGGEST_LINKS, sgLinksFor, sgCmp, sgCandidates, sgMayShow, sgPick, sgChoose, sgAdvise, CAPS, has, ONLY_FOR, sgFits, sorted, SuggestHost, sgCardHtml, sgLine, sgPanelHtml, sgFirstHtml, sgCentreHtml, CX_STATE_WORDS, sgEsc, btn, LiveHardware, PracticeBus, practiceShop, hwNo, PRACTICE_HARDWARE, hardwarePageHtml, hardwareAct, dvState, dvEsc, dvName, DV_BY, DRIVER_FLEET, fltCost, fltPeriod, LiveDriverFleet, fltRings, fltTakes, FltUpdates, fltPack, FltFetch, FLT, FLT_HOUR, fltDocs, fltNo, fltMay, fltWhole, fltSheets, fltMonth, fltAddress, fltPlace, pmSniff, pmPages, pmDeep, pmBefore, LivePrintMore, PMR, pmNo, DqFields, mineHtml, setupHtml, dqAbout, dqPrinters, dqLimits, dqApps, dqMoving, dqChanges, setupAct, DQ_REG, dqForm, DQ_KINDS, DQ_PLACES, DQ_TABS, DQ_PRICES, DQ_LOG, dqAt, dqKind, dqBtn, dqCapText, dqCapName, dqSites, dqTo, saidHtml, dqWhole, dqKindOf, dwHtml, dwFile, dwMail, dwScan, dwFloor, dwStand, dwPlan, dwReports, dwCodeHtml, dwScanned, dwChosen, dwPicture, dwAct, DWR, DW_TABS, DW_ST, dwBtn, dwAddress, dwLink, dwPrinters, dwSite, DW_GO, dqSeen, printingHtml, printingAct, printingInput, printingFile, practicePrinting, FLT_SELF, printingOpened, today, MINE_ON, sgHome, sgRoom, advertsPage, sgPage, sales, devices, pmLoad, ownShop, pmAsk, pmTeam, psAct, waPage, waAct, pmChange, wyAct, staff, commissions, autoSystemHtml, autoDetail, auAct, automations, sharing, trkSample, tlkAct, tracking, trkAct, trkInput, sharedOwner, plpAct, plansOwner, sxt, saverToolOwner, page, sideBar, placePage, launcherOverlay, draw, keepFocus, rnDraw, act, sgAfter, panel, main, startTrail, SIDE_W, PAGES, PATH, TIERS, S, W, t, C, icon, chip, LOG, key, H, now, SALES, HISTORY, ours, reported, SG, sgCounts, usd, sgLook, adpHost, ADP, adp, adpLook, dqDecimals, HWL, HWS, PRT, PM_STATES, pmLoaded, PM, OR, orIds, orWord, PM_PEOPLE, pmPeople, PM_AREAS, WY_SEED, WY, WY_TYPED, wyLook, OWN_PLACE, PM_GATE, PD, fmtLang, psLook, psPage, WA, xdWaits, SY, DRAFT_IDS, AU, CHAIN, wouldStart, ME, MIN, T_NOW, TRK, TRK_NAMES, TRK_PRACTICE, TS, towerLook, TK, deskLook, SHV, shvLook, shvBuilt, PLP, asAccountant, plpLook, plpSmall, SX_MADE, sxLook, LABEL, DSH, AD, adSlot, OV, WV, work, office, look, RAIL, RAIL_CURRENT, SLOT, MINE, nameOf, appOf, pageUrl, DM, WAIT, NEWS, newsBox, newsWire, shownAt, saidOn, OWN_ACTS, PLACE_KEYS, TRAIL, BAR, navButtons };
 if (globalThis.__lynkLateRun) setTimeout(globalThis.__lynkLateRun, 0);
 })();
 document.documentElement.dataset.shown = "1"; window.__readyAt = performance.now();
@@ -21111,7 +21142,7 @@ const R = () => { document.documentElement.dataset.ready = "1"; }; if (document.
 globalThis.__lynkLateRun = () => { if (globalThis.__lynkLateDone) return; globalThis.__lynkLateDone = true;
 "use strict";
 (() => {
-const { keepLinksInPage, keepPresses, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, keptBytes, clearMySettings, keptKeys, forgetVisit, freeSpace, clearKept, stDb, keepFile, keptFile, keptFileNames, dropFile, stClearFiles, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, inStore, stFiles, stMem, refusedKeys, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, NOTICE, NOTICE_POPUPS, NOTICE_OUT, NOTICE_PERSON, noticeFamily, noticeLevel, noticeSound, usefulUntil, actionWay, lockedWords, presentNotice, mayShowPopup, pickPopup, bannerNow, AskDesk, NO_ORDER, NO_AREA, NO_SHORT, NO_DAY, noKind, noArea, stillUseful, copyIconHtml, copyFieldHtml, copyLinesHtml, cfOldWay, takeCopy, wireCopies, cyEsc, COPIED_FOR_MS, COPY_DRAWING, cfPic, cfGives, cfUntil, cfId, copyGives, eyeOpen, eyeFieldHtml, eyeValueHtml, eyeMoneyHtml, eyWait, eySet, eyHide, eyeHideAll, wireEyes, eyEsc, EYE_HIDES_AFTER_S, EYE_DOTS, EYE_KEY, EYE_DRAWING, eyeSvg, eyeWords, eyOn, eyTimer, eyValue, eyCaps, eyHidden, eyeIsOn, eyButton, eyeOnlyHtml, eyeWordHtml, eyAll, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, showPictures, phKeepPlace, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, ALONE_AGAIN_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phSay, phAt, phTypes, phAnchor, sfLabel, sfApplies, sendFields, sfClear, sendMarks, sfSay, sfBeside, sfNet, wireSends, SEND_AGAIN_MS, SF_WORD, sendMissing, sendListHtml, sfBox, sfEmpty, sfKind, sfN, sfAt, SEND_NET_MS, sfScreen, sfSeen, sfText, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, MO_RECENT_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, menuRecentOn, setMenuRecentOn, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, CAL_RULES, CAL_NAMES, calDigits, calMove, calOrder, calFirstDay, calShow, calSay, calParse, calWeeks, kalLocale, kalKindOf, enhanceDates, kalMake, kalSayWhy, kalWords, kalBoxOf, kalMate, kalShut, kalShow, kalSet, kalDraw, kalPlace, kalAct, kalKeys, calPlace, kalEsc, kal2, calReal, kalIso, kalAt, kalBase, kalFmt, kalIntl, calMonths, calDays, kalNumber, calWhy, KAL_DAY, KAL_MONTH, kalOpen, kalSeq, kalNative, kalRaw, kalPut, kalKey, calToday, kalLimits, kalLabel, kalTell, kalTouch, kalPic, calBack, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, NAME_INFO_KEYS, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, staysHere, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, toastGone, SH, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, noticeTap, nfButtons, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, ntfAlertWord, ntfTag, iconFor, nfFewer, nfPassed, FEEL, lockScreen, GSM, GSM_EXT, RIAN_FIND, rzWords, rzMarks, rzIndex, rzSame, rzTelling, rzMissing, rzMatch, RZ, RZ_LETTER, RZ_NUMBER, RZ_UNSPACED, RZ_OTHER, RZ_MIXED, rzUnspaced, RZ_SYLLABLE, RZ_DENSE, rzNames, rzBits, rzCommon, decide, answer, buildPack, helpArticles, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, kpMade, fixThis, kpMore, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnClear, lnShow, LN_PARTS, lnPoint, marked, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idPrivate, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, ideaTitle, IDEAS_QR, iqEsc, ideasQrHtml, outsideLine, iconCount, liveLine, installWay, installOffer, switchOffer, healthOf, wantedKind, inQuiet, ringsNow, foldFacts, browserKind, browserHere, outsideHere, askOutside, outsideOptions, showOutside, takeBackOutside, showCount, matterOf, firstFix, ntHas, ntTitle, NOTICE_DEVICE, ringOrLight, mayCopyFrom, Beside, pagesLink, outsideFrom, liveHtml, outsideHtml, nxEsc, NX_MOST, nxLines, nxClock, outsideClock, outsideNotes, outsideChoiceHtml, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, epoch, Tracking, promiseMinutes, workingMinutes, STATES, isoAt, percent, REGISTER, trackEta, stepHtml, trackerHtml, trackerLine, towerHtml, exceptionsHtml, scanHtml, extraStepsHtml, RISKS, RISK_WORD, WHY_WORD, TRACK_LINKS, linkState, askWhyNot, askChoiceProblem, takeCode, inputHtml, trackAsksHtml, askChoiceText, trackRequestsHtml, trackTakeHtml, TL, TL_DAY, askOffered, TL_ICON, SHARED, sharedBaseRole, sharedMay, clashRule, sharedSettle, SH_DAY, binnable, purgeDue, mayAudit, calendarSources, clashKinds, clashSafest, shLess, awayCardHtml, mayCardHtml, diaryCardHtml, copyCardHtml, pauseCardHtml, guestCardHtml, noiseCardHtml, noticePreviewHtml, proofCardHtml, nwEsc, nwBtn, nwCard, svWhyNotice, sampleShared, calendarHtml, contactsHtml, binHtml, auditHtml, consentsHtml, testCopyHtml, plansLimitsHtml, roleInboxHtml, broadcastHtml, emailInHtml, wordingHtml, resultsHtml, sharedPage, sharedInput, msgAct, sharedAct, SHARED_PAGES, SV_DAY, SRC_WORD, KIND_WORD, CH_WORD, LIM_WORD, TITLE_WORD, ROLE_WORD, AUD_WORD, BOX_WORD, BOX_HELP, MK_WORD, MG_WHY_WORD, SAMPLE_PEOPLE, word, sample, intro, mayLead, mgAgo, sharedTitle, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, ADS, mayShow, AdHold, slotHtml, counts, whyHtml, DRIVERS, driverReleases, driverState, ladderNext, roleStatus, conditionsFor, paperForm, ladderWalk, byHandProblems, sniffType, checkIntake, joinMemory, fixSteps, DAY, ver, newer, needsInstall, driverFallback, roleKind, ir, touchesOf, starts, drvAscii, drvWhole, mayJoin, luhnDigit, luhnOk, format, sha256, K256, shaUtf8, shaHex, MESH, mePlanLinks, meIslands, mePassOk, mePassOn, meFits, meRecordOk, meView, meKeeper, meMakeRoom, meAskPieces, ME_WAY, meCmp, meBy, mePairWays, meLive, meOrder, meMissing, meUploadOk, meNear, meGuard, mePieces, LiveMesh, meMeet, MeFile, meRead, meCard, SandboxMeshKeys, SandboxMeshCloud, msPrint, meshHtml, meWayWord, meEsc, OFFICE_SERVICES, OFFICE_PAGES, XD_STATES, OFFICE_PATHS, WORK_SERVICES, WORK_PATHS, WORK_PAGES, lateReady, late, wantLate, whenLate, madeLater, world, RIAN_CHAT, RIAN_HARM, RIAN_DRAW, PlanTogether, CHECKOUT, ckLinkDays, ckBasketTotal, ckEqualShares, ckOwnShares, ckState, ckMayAsk, ckReminderDue, ckFixAdvice, ckFixOpen, ckDownloadState, ckParseAmount, CKO_KINDS, CK_DAY, CK_HOUR, ckWhole, ckReceiptKind, ckShown, CK_ZEROS, DEVELOPERS, devScopes, devPublicIp, devDestination, devEndpointProblem, devHmac, devVerify, devNextTry, devClean, DEV_EVENTS, devApi, devMay, devWrites, devSign, devCost, devCrossed, HARDWARE_REG, hwWarnings, hwMorning, hwAbilities, HW_LIMITS, hwMayChange, hwMayAllowAgain, hwCanon, hwSignature, hwOffers, hwPrintAs, hwLane, ELSEWHERE, PERMISSIONS, ROLE_RIGHTS, KEPT_APART, AREA_NAME, pmDecide, pmWorkSays, pmPlaceSays, pmOwnProblems, pmRoleChange, accessState, askDevice, openCamera, openMicrophone, watchPlace, accessCardHtml, accessRowHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pmOwnRights, pEsc, pickedEmail, takeContactEmail, hasApi, otherWayHtml, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, WAYS_IN, signUpSteps, signUpNext, emailNeedsCode, providerName, mayStartSignUp, ageCheck, ageBlocked, legalNameProblem, identifierKind, signInWays, sentCodeValid, offlineSignIn, unusual, antiPhishingProblem, backupCodesLeftNote, contactsProblem, mayReset, ownerCheckMethod, ownerCheckOutcome, ownerMatchValid, displayNameProblem, displayChangeAllowed, wasCalled, passwordCommon, passwordPersonal, passwordMeter, passwordCheck, passwordWait, stepUpOptions, stepUpValid, WI_HOUR, WI_DAY, WI_WAYS, byStrength, inList, WI_OUT, OUTSIDE_IDS, outsideName, outsideShown, wiNameClean, wiLeap, wiDaysIn, wiBefore, basicPhoneAllows, extraChecks, countryAllowed, oldDevice, sessionHours, checkup, recoveryWays, neverAllowed, restrictedAfterRecovery, contactsConfirmed, toStrongest, WI_RESETS, WI_OWNER, ownerCheckNeeded, ownerPayer, WI_DISPLAY, WI_USES, WI_CONTACT, WI_RESERVED_SK, WI_BRAND_SK, displayNameTidy, displayNameStart, legalNameUse, WI_PW, WI_STEP, WI_COMMON, WI_RUNS, WI_TAIL, wiRev, passwordNorm, passwordLength, passwordMin, wiDigits, twoFactorOffAllowed, stepUpNeeded, waysStart, outsideButtonsHtml, providerSheetHtml, passwordBoxHtml, passwordLiveHtml, passwordSameHtml, newPasswordHtml, stepUpHtml, stepUpOpen, dateOrder, birthWords, ageStepHtml, signUpHtmlBody, whoHtml, signInHtmlBody, recoverHtmlBody, lostPhoneHtmlBody, securityHtml, phoneOwnerHtml, waysAct, waysTyped, waysInput, WY_PEOPLE, WY_OUT_SAMPLES, wyEsc, WY_ALPHABET, WY_SAMPLE_PASSWORD, wyBtn, wyNever, wyAuth, wyPersonal, wyTwoFactor, liveLook, wyStepHas, SU_ICON, birthFilled, wyAge, signUpHtml, SIGN_IN_VIA, VIA_ICON, signInHtml, waitWords, recoverHtml, lostPhoneHtml, WY_CODE_EVENTS, waysSessionHours, RIAN_EYE, RIAN_NEAR, rnOwnKeep, RnOwnView, RnOwnSample, RN_TIME, WorkApps, workAppsHtml, WA_ROLES, WA_WORDS, FACT, wEsc, waSample, PassWallet, passWalletHtml, passAskHtml, PassDesk, passDeskHtml, PS_KINDS, PS_WORDS, psFacts, psBtn, psQr, psSay, PS_DATES, psVal, psLines, psSampleBox, PS_SAMPLE, psWallet, psDesk, OwnRoles, OWN, orE, orNew, SUGGEST, SUGGEST_KIND, SUGGEST_LINKS, sgLinksFor, sgCmp, sgCandidates, sgMayShow, sgPick, sgChoose, sgAdvise, CAPS, has, ONLY_FOR, sgFits, sorted, SuggestHost, sgCardHtml, sgLine, sgPanelHtml, sgFirstHtml, sgCentreHtml, CX_STATE_WORDS, sgEsc, btn, LiveHardware, PracticeBus, practiceShop, hwNo, PRACTICE_HARDWARE, hardwarePageHtml, hardwareAct, dvState, dvEsc, dvName, DV_BY, DRIVER_FLEET, fltCost, fltPeriod, LiveDriverFleet, fltRings, fltTakes, FltUpdates, fltPack, FltFetch, FLT, FLT_HOUR, fltDocs, fltNo, fltMay, fltWhole, fltSheets, fltMonth, fltAddress, fltPlace, pmSniff, pmPages, pmDeep, pmBefore, LivePrintMore, PMR, pmNo, DqFields, mineHtml, setupHtml, dqAbout, dqPrinters, dqLimits, dqApps, dqMoving, dqChanges, setupAct, DQ_REG, dqForm, DQ_KINDS, DQ_PLACES, DQ_TABS, DQ_PRICES, DQ_LOG, dqAt, dqKind, dqBtn, dqCapText, dqCapName, dqSites, dqTo, saidHtml, dqWhole, dqKindOf, dwHtml, dwFile, dwMail, dwScan, dwFloor, dwStand, dwPlan, dwReports, dwCodeHtml, dwScanned, dwChosen, dwPicture, dwAct, DWR, DW_TABS, DW_ST, dwBtn, dwAddress, dwLink, dwPrinters, dwSite, DW_GO, dqSeen, printingHtml, printingAct, printingInput, printingFile, practicePrinting, FLT_SELF, printingOpened, today, MINE_ON, sgHome, sgRoom, advertsPage, sgPage, sales, devices, pmLoad, ownShop, pmAsk, pmTeam, psAct, waPage, waAct, pmChange, wyAct, staff, commissions, autoSystemHtml, autoDetail, auAct, automations, sharing, trkSample, tlkAct, tracking, trkAct, trkInput, sharedOwner, plpAct, plansOwner, sxt, saverToolOwner, page, sideBar, placePage, launcherOverlay, draw, keepFocus, rnDraw, act, sgAfter, panel, main, startTrail, SIDE_W, PAGES, PATH, TIERS, S, W, t, C, icon, chip, LOG, key, H, now, SALES, HISTORY, ours, reported, SG, sgCounts, usd, sgLook, adpHost, ADP, adp, adpLook, dqDecimals, HWL, HWS, PRT, PM_STATES, pmLoaded, PM, OR, orIds, orWord, PM_PEOPLE, pmPeople, PM_AREAS, WY_SEED, WY, WY_TYPED, wyLook, OWN_PLACE, PM_GATE, PD, fmtLang, psLook, psPage, WA, xdWaits, SY, DRAFT_IDS, AU, CHAIN, wouldStart, ME, MIN, T_NOW, TRK, TRK_NAMES, TRK_PRACTICE, TS, towerLook, TK, deskLook, SHV, shvLook, shvBuilt, PLP, asAccountant, plpLook, plpSmall, SX_MADE, sxLook, LABEL, DSH, AD, adSlot, OV, WV, work, office, look, RAIL, RAIL_CURRENT, SLOT, MINE, nameOf, appOf, pageUrl, DM, WAIT, NEWS, newsBox, newsWire, shownAt, saidOn, OWN_ACTS, PLACE_KEYS, TRAIL, BAR, navButtons } = globalThis.__lynkEarly;
+const { keepLinksInPage, keepPresses, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, keptBytes, clearMySettings, keptKeys, forgetVisit, freeSpace, clearKept, stDb, keepFile, keptFile, keptFileNames, dropFile, stClearFiles, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, inStore, stFiles, stMem, refusedKeys, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, NOTICE, NOTICE_POPUPS, NOTICE_OUT, NOTICE_PERSON, noticeFamily, noticeLevel, noticeSound, usefulUntil, actionWay, lockedWords, presentNotice, mayShowPopup, pickPopup, bannerNow, AskDesk, NO_ORDER, NO_AREA, NO_SHORT, NO_DAY, noKind, noArea, stillUseful, copyIconHtml, copyFieldHtml, copyLinesHtml, cfOldWay, takeCopy, wireCopies, cyEsc, COPIED_FOR_MS, COPY_DRAWING, cfPic, cfGives, cfUntil, cfId, copyGives, eyeOpen, eyeFieldHtml, eyeValueHtml, eyeMoneyHtml, eyWait, eySet, eyHide, eyeHideAll, wireEyes, eyEsc, EYE_HIDES_AFTER_S, EYE_DOTS, EYE_KEY, EYE_DRAWING, eyeSvg, eyeWords, eyOn, eyTimer, eyValue, eyCaps, eyHidden, eyeIsOn, eyButton, eyeOnlyHtml, eyeWordHtml, eyAll, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, showPictures, phKeepPlace, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, ALONE_AGAIN_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phSay, phAt, phTypes, phAnchor, sfLabel, sfApplies, sendFields, sfClear, sendMarks, sfSay, sfBeside, sfNet, wireSends, SEND_AGAIN_MS, SF_WORD, sendMissing, sendListHtml, sfBox, sfEmpty, sfKind, sfN, sfAt, SEND_NET_MS, sfScreen, sfSeen, sfText, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, CAL_RULES, CAL_NAMES, calDigits, calMove, calOrder, calFirstDay, calShow, calSay, calParse, calWords, calWeeks, kalLocale, kalKindOf, enhanceDates, kalMake, kalSayWhy, kalWords, kalBoxOf, kalMate, kalShut, kalShow, kalSet, kalDraw, kalPlace, kalAct, kalKeys, calPlace, kalEsc, kal2, calReal, kalIso, kalAt, kalBase, kalFmt, kalIntl, calMonths, calDays, kalNumber, calWhy, KAL_DAYS, KAL_MONTH, kalOpen, kalSeq, kalNative, kalRaw, kalPut, kalKey, calToday, kalLimits, kalLabel, kalTell, kalTouch, kalPic, calBack, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, MO_RECENT_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, menuRecentOn, setMenuRecentOn, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, NAME_INFO_KEYS, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, staysHere, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, toastGone, SH, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, noticeTap, nfButtons, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, ntfAlertWord, ntfTag, iconFor, nfFewer, nfPassed, FEEL, lockScreen, GSM, GSM_EXT, RIAN_FIND, rzWords, rzMarks, rzIndex, rzSame, rzTelling, rzMissing, rzMatch, RZ, RZ_LETTER, RZ_NUMBER, RZ_UNSPACED, RZ_OTHER, RZ_MIXED, rzUnspaced, RZ_SYLLABLE, RZ_DENSE, rzNames, rzBits, rzCommon, decide, answer, buildPack, helpArticles, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, kpMade, fixThis, kpMore, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnClear, lnShow, LN_PARTS, lnPoint, marked, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idPrivate, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, ideaTitle, IDEAS_QR, iqEsc, ideasQrHtml, outsideLine, iconCount, liveLine, installWay, installOffer, switchOffer, healthOf, wantedKind, inQuiet, ringsNow, foldFacts, browserKind, browserHere, outsideHere, askOutside, outsideOptions, showOutside, takeBackOutside, showCount, matterOf, firstFix, ntHas, ntTitle, NOTICE_DEVICE, ringOrLight, mayCopyFrom, Beside, pagesLink, outsideFrom, liveHtml, outsideHtml, nxEsc, NX_MOST, nxLines, nxClock, outsideClock, outsideNotes, outsideChoiceHtml, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, epoch, Tracking, promiseMinutes, workingMinutes, STATES, isoAt, percent, REGISTER, trackEta, stepHtml, trackerHtml, trackerLine, towerHtml, exceptionsHtml, scanHtml, extraStepsHtml, RISKS, RISK_WORD, WHY_WORD, TRACK_LINKS, linkState, askWhyNot, askChoiceProblem, takeCode, inputHtml, trackAsksHtml, askChoiceText, trackRequestsHtml, trackTakeHtml, TL, TL_DAY, askOffered, TL_ICON, SHARED, sharedBaseRole, sharedMay, clashRule, sharedSettle, SH_DAY, binnable, purgeDue, mayAudit, calendarSources, clashKinds, clashSafest, shLess, awayCardHtml, mayCardHtml, diaryCardHtml, copyCardHtml, pauseCardHtml, guestCardHtml, noiseCardHtml, noticePreviewHtml, proofCardHtml, nwEsc, nwBtn, nwCard, svWhyNotice, sampleShared, calendarHtml, contactsHtml, binHtml, auditHtml, consentsHtml, testCopyHtml, plansLimitsHtml, roleInboxHtml, broadcastHtml, emailInHtml, wordingHtml, resultsHtml, sharedPage, sharedInput, msgAct, sharedAct, SHARED_PAGES, SV_DAY, SRC_WORD, KIND_WORD, CH_WORD, LIM_WORD, TITLE_WORD, ROLE_WORD, AUD_WORD, BOX_WORD, BOX_HELP, MK_WORD, MG_WHY_WORD, SAMPLE_PEOPLE, word, sample, intro, mayLead, mgAgo, sharedTitle, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, ADS, mayShow, AdHold, slotHtml, counts, whyHtml, DRIVERS, driverReleases, driverState, ladderNext, roleStatus, conditionsFor, paperForm, ladderWalk, byHandProblems, sniffType, checkIntake, joinMemory, fixSteps, DAY, ver, newer, needsInstall, driverFallback, roleKind, ir, touchesOf, starts, drvAscii, drvWhole, mayJoin, luhnDigit, luhnOk, format, sha256, K256, shaUtf8, shaHex, MESH, mePlanLinks, meIslands, mePassOk, mePassOn, meFits, meRecordOk, meView, meKeeper, meMakeRoom, meAskPieces, ME_WAY, meCmp, meBy, mePairWays, meLive, meOrder, meMissing, meUploadOk, meNear, meGuard, mePieces, LiveMesh, meMeet, MeFile, meRead, meCard, SandboxMeshKeys, SandboxMeshCloud, msPrint, meshHtml, meWayWord, meEsc, OFFICE_SERVICES, OFFICE_PAGES, XD_STATES, OFFICE_PATHS, WORK_SERVICES, WORK_PATHS, WORK_PAGES, lateReady, late, wantLate, whenLate, madeLater, world, RIAN_CHAT, RIAN_HARM, RIAN_DRAW, PlanTogether, CHECKOUT, ckLinkDays, ckBasketTotal, ckEqualShares, ckOwnShares, ckState, ckMayAsk, ckReminderDue, ckFixAdvice, ckFixOpen, ckDownloadState, ckParseAmount, CKO_KINDS, CK_DAY, CK_HOUR, ckWhole, ckReceiptKind, ckShown, CK_ZEROS, DEVELOPERS, devScopes, devPublicIp, devDestination, devEndpointProblem, devHmac, devVerify, devNextTry, devClean, DEV_EVENTS, devApi, devMay, devWrites, devSign, devCost, devCrossed, HARDWARE_REG, hwWarnings, hwMorning, hwAbilities, HW_LIMITS, hwMayChange, hwMayAllowAgain, hwCanon, hwSignature, hwOffers, hwPrintAs, hwLane, ELSEWHERE, PERMISSIONS, ROLE_RIGHTS, KEPT_APART, AREA_NAME, pmDecide, pmWorkSays, pmPlaceSays, pmOwnProblems, pmRoleChange, accessState, askDevice, openCamera, openMicrophone, watchPlace, accessCardHtml, accessRowHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pmOwnRights, pEsc, pickedEmail, takeContactEmail, hasApi, otherWayHtml, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, WAYS_IN, signUpSteps, signUpNext, emailNeedsCode, providerName, mayStartSignUp, ageCheck, ageBlocked, legalNameProblem, identifierKind, signInWays, sentCodeValid, offlineSignIn, unusual, antiPhishingProblem, backupCodesLeftNote, contactsProblem, mayReset, ownerCheckMethod, ownerCheckOutcome, ownerMatchValid, displayNameProblem, displayChangeAllowed, wasCalled, passwordCommon, passwordPersonal, passwordMeter, passwordCheck, passwordWait, stepUpOptions, stepUpValid, WI_HOUR, WI_DAY, WI_WAYS, byStrength, inList, WI_OUT, OUTSIDE_IDS, outsideName, outsideShown, wiNameClean, wiLeap, wiDaysIn, wiBefore, basicPhoneAllows, extraChecks, countryAllowed, oldDevice, sessionHours, checkup, recoveryWays, neverAllowed, restrictedAfterRecovery, contactsConfirmed, toStrongest, WI_RESETS, WI_OWNER, ownerCheckNeeded, ownerPayer, WI_DISPLAY, WI_USES, WI_CONTACT, WI_RESERVED_SK, WI_BRAND_SK, displayNameTidy, displayNameStart, legalNameUse, WI_PW, WI_STEP, WI_COMMON, WI_RUNS, WI_TAIL, wiRev, passwordNorm, passwordLength, passwordMin, wiDigits, twoFactorOffAllowed, stepUpNeeded, waysStart, outsideButtonsHtml, providerSheetHtml, passwordBoxHtml, passwordLiveHtml, passwordSameHtml, newPasswordHtml, stepUpHtml, stepUpOpen, dateOrder, birthWords, ageStepHtml, signUpHtmlBody, whoHtml, signInHtmlBody, recoverHtmlBody, lostPhoneHtmlBody, securityHtml, phoneOwnerHtml, waysAct, waysTyped, waysInput, WY_PEOPLE, WY_OUT_SAMPLES, wyEsc, WY_ALPHABET, WY_SAMPLE_PASSWORD, wyBtn, wyNever, wyAuth, wyPersonal, wyTwoFactor, liveLook, wyStepHas, SU_ICON, birthFilled, wyAge, signUpHtml, SIGN_IN_VIA, VIA_ICON, signInHtml, waitWords, recoverHtml, lostPhoneHtml, WY_CODE_EVENTS, waysSessionHours, RIAN_EYE, RIAN_NEAR, rnOwnKeep, RnOwnView, RnOwnSample, RN_TIME, WorkApps, workAppsHtml, WA_ROLES, WA_WORDS, FACT, wEsc, waSample, PassWallet, passWalletHtml, passAskHtml, PassDesk, passDeskHtml, PS_KINDS, PS_WORDS, psFacts, psBtn, psQr, psSay, PS_DATES, psVal, psLines, psSampleBox, PS_SAMPLE, psWallet, psDesk, OwnRoles, OWN, orE, orNew, SUGGEST, SUGGEST_KIND, SUGGEST_LINKS, sgLinksFor, sgCmp, sgCandidates, sgMayShow, sgPick, sgChoose, sgAdvise, CAPS, has, ONLY_FOR, sgFits, sorted, SuggestHost, sgCardHtml, sgLine, sgPanelHtml, sgFirstHtml, sgCentreHtml, CX_STATE_WORDS, sgEsc, btn, LiveHardware, PracticeBus, practiceShop, hwNo, PRACTICE_HARDWARE, hardwarePageHtml, hardwareAct, dvState, dvEsc, dvName, DV_BY, DRIVER_FLEET, fltCost, fltPeriod, LiveDriverFleet, fltRings, fltTakes, FltUpdates, fltPack, FltFetch, FLT, FLT_HOUR, fltDocs, fltNo, fltMay, fltWhole, fltSheets, fltMonth, fltAddress, fltPlace, pmSniff, pmPages, pmDeep, pmBefore, LivePrintMore, PMR, pmNo, DqFields, mineHtml, setupHtml, dqAbout, dqPrinters, dqLimits, dqApps, dqMoving, dqChanges, setupAct, DQ_REG, dqForm, DQ_KINDS, DQ_PLACES, DQ_TABS, DQ_PRICES, DQ_LOG, dqAt, dqKind, dqBtn, dqCapText, dqCapName, dqSites, dqTo, saidHtml, dqWhole, dqKindOf, dwHtml, dwFile, dwMail, dwScan, dwFloor, dwStand, dwPlan, dwReports, dwCodeHtml, dwScanned, dwChosen, dwPicture, dwAct, DWR, DW_TABS, DW_ST, dwBtn, dwAddress, dwLink, dwPrinters, dwSite, DW_GO, dqSeen, printingHtml, printingAct, printingInput, printingFile, practicePrinting, FLT_SELF, printingOpened, today, MINE_ON, sgHome, sgRoom, advertsPage, sgPage, sales, devices, pmLoad, ownShop, pmAsk, pmTeam, psAct, waPage, waAct, pmChange, wyAct, staff, commissions, autoSystemHtml, autoDetail, auAct, automations, sharing, trkSample, tlkAct, tracking, trkAct, trkInput, sharedOwner, plpAct, plansOwner, sxt, saverToolOwner, page, sideBar, placePage, launcherOverlay, draw, keepFocus, rnDraw, act, sgAfter, panel, main, startTrail, SIDE_W, PAGES, PATH, TIERS, S, W, t, C, icon, chip, LOG, key, H, now, SALES, HISTORY, ours, reported, SG, sgCounts, usd, sgLook, adpHost, ADP, adp, adpLook, dqDecimals, HWL, HWS, PRT, PM_STATES, pmLoaded, PM, OR, orIds, orWord, PM_PEOPLE, pmPeople, PM_AREAS, WY_SEED, WY, WY_TYPED, wyLook, OWN_PLACE, PM_GATE, PD, fmtLang, psLook, psPage, WA, xdWaits, SY, DRAFT_IDS, AU, CHAIN, wouldStart, ME, MIN, T_NOW, TRK, TRK_NAMES, TRK_PRACTICE, TS, towerLook, TK, deskLook, SHV, shvLook, shvBuilt, PLP, asAccountant, plpLook, plpSmall, SX_MADE, sxLook, LABEL, DSH, AD, adSlot, OV, WV, work, office, look, RAIL, RAIL_CURRENT, SLOT, MINE, nameOf, appOf, pageUrl, DM, WAIT, NEWS, newsBox, newsWire, shownAt, saidOn, OWN_ACTS, PLACE_KEYS, TRAIL, BAR, navButtons } = globalThis.__lynkEarly;
 // ---- ts/src/sounds.generated.js
 const SOUNDS = { "volume_gain": { "low": 0.03, "medium": 0.06, "high": 0.12 }, "tones": { "key": [[1100, 25]], "confirm": [[784, 60], [0, 30], [1047, 90]], "cancel": [[523, 80]], "error": [[330, 120], [0, 40], [262, 160]], "scan": [[1568, 50]], "paid": [[659, 70], [0, 30], [880, 70], [0, 30], [1319, 120]], "printer": [[440, 40], [0, 20], [440, 40]], "pin_same": [[1209, 40]], "clear": [[659, 45]], "nav": [[880, 18]], "tab": [[988, 22]], "toggle_on": [[880, 25], [0, 15], [1175, 30]], "toggle_off": [[1175, 25], [0, 15], [880, 30]], "chat_sent": [[1320, 18]], "chat_received": [[660, 30], [0, 10], [990, 40]], "chat_assist": [[587, 30], [0, 10], [784, 45]], "chat_joined": [[523, 70], [0, 30], [784, 90]], "chat_record_start": [[440, 40], [0, 10], [660, 60]], "chat_record_stop": [[660, 40], [0, 10], [440, 60]], "chat_record_cancel": [[262, 90]], "chat_failed": [[294, 80], [0, 50], [247, 110]], "chat_your_turn": [[698, 90], [0, 40], [1047, 140]], "chat_counter": [[1047, 120], [0, 60], [784, 160]], "group_danger": [[988, 140], [0, 60], [1319, 140], [0, 60], [988, 140], [0, 60], [1319, 220]], "group_security": [[784, 90], [0, 50], [784, 90], [0, 50], [1175, 160]], "group_call": [[659, 160], [0, 40], [880, 160], [0, 120], [659, 160], [0, 40], [880, 160]], "group_messages": [[880, 60], [0, 30], [1175, 90]], "group_orders": [[698, 70], [0, 30], [880, 70], [0, 30], [1047, 140]], "group_money": [[1047, 60], [0, 30], [1319, 60], [0, 30], [1568, 160]], "group_work": [[523, 110], [0, 60], [523, 110]], "group_reminders": [[988, 180], [0, 80], [784, 240]], "group_other": [[587, 120]] }, "vibrate": { "key": [10], "confirm": [20, 40, 20], "cancel": [30], "error": [60, 40, 60], "scan": [15], "paid": [30, 40, 30, 40, 60], "printer": [10, 30, 10], "pin_same": [10], "digit": [12], "clear": [14], "nav": [8], "tab": [8], "toggle_on": [15], "toggle_off": [15], "chat_sent": [8], "chat_received": [12], "chat_notify": [40], "chat_joined": [18, 80, 18], "chat_assist": [10], "chat_record_start": [35], "chat_record_stop": [22], "chat_record_cancel": [12, 40, 12], "chat_failed": [60, 50, 60], "chat_your_turn": [50, 60, 50, 60, 80], "group_danger": [200, 80, 200, 80, 200], "group_security": [60, 40, 60, 40, 160], "group_call": [180, 60, 180, 160, 180], "group_messages": [40, 40, 60], "group_orders": [50, 40, 50, 40, 90], "group_money": [30, 30, 30, 30, 120], "group_work": [90, 70, 90], "group_reminders": [150, 80, 220], "group_other": [80] }, "keypad": { "1": [697, 1209], "2": [697, 1336], "3": [697, 1477], "4": [770, 1209], "5": [770, 1336], "6": [770, 1477], "7": [852, 1209], "8": [852, 1336], "9": [852, 1477], "0": [941, 1336], "*": [941, 1209], "#": [941, 1477] }, "keypad_ms": 70 };
 
@@ -27305,6 +27336,7 @@ function sampleBooks(people, taxBp) {
 
 // ---- ts/src/datagrid.js
 
+
 class DataGrid {
     id;
     cols;
@@ -27330,7 +27362,7 @@ class DataGrid {
                 const v = (c.rest ? cells.slice(i).join(",") : cells[i] ?? "").trim();
                 if (!v)
                     return;
-                row[c.key] = c.kind === "choice" ? (c.options?.find(([val, lab]) => val === v || lab === v || lab.startsWith(`${v} `))?.[0] ?? row[c.key]) : v;
+                row[c.key] = c.kind === "choice" ? (c.options?.find(([val, lab]) => val === v || lab === v || lab.startsWith(`${v} `))?.[0] ?? row[c.key]) : c.kind === "date" ? calParse(v, "day", calPlace.of?.().locale ?? "en-GB", calToday(), true) ?? v : v; // a spreadsheet writes dates its own way
             });
             const emptyAt = this.rows.findIndex((r) => this.isBlank(r));
             if (emptyAt >= 0)
@@ -50862,6 +50894,7 @@ class LiveAgreements {
 
 
 
+const AG_DAY = /(?:^|_)(?:day|date)$/;
 const agShown = (f) => f.replace(/_/g, " ");
 const AGREE_PAGES = ["fl_review", "fl_search", "fl_templates", "fl_bulk"];
 const agrEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -50979,7 +51012,7 @@ class AgreeView {
         if (tops.length) {
             const tid = this.pick("gt", tops), fields = agFields(A.template(tid).versions.at(-1).body), cops = this.contractOpts();
             gen = this.section("agr_generate", `<div class="acl-form">${this.select("agGt", "gt", "agr_f_template", tops)}${cops.length ? this.select("agGc", "gc", "agr_f_agreement", cops) : ""}</div>
-        ${cops.length ? `<div class="acl-acts">${this.btn("fill", "agr_fill_from")}</div>` : ""}<div class="acl-form">${fields.map((f, i) => this.field(`agV${i}`, `v_${f}`, agShown(f), agShown(f), "text", true)).join("")}</div>
+        ${cops.length ? `<div class="acl-acts">${this.btn("fill", "agr_fill_from")}</div>` : ""}<div class="acl-form">${fields.map((f, i) => this.field(`agV${i}`, `v_${f}`, agShown(f), AG_DAY.test(f) ? "2027-12-31" : agShown(f), "text", true)).join("")}</div>
         <div class="acl-acts">${this.btn("generate", "agr_generate_do", "primary")}</div>`, "agr_generate_rule");
         }
         const docs = A.docs.slice(-5).reverse().map((d) => [agrEsc(d.title), agrEsc(String(d.v)), agrEsc(d.at), `<span dir="ltr">${agrEsc(d.hash.slice(0, 12))}</span>`]);
@@ -50988,7 +51021,7 @@ class AgreeView {
         return `${this.top("fl_templates")}${this.section("agr_templates", (list.length ? this.table(["ct_f_title", "agr_col_version", "agr_col_fields"], list) : this.none()) + add, "agr_template_rule")}${gen}${made}`;
     }
     bulkGrid(fields) {
-        const cols = [{ key: "signer", label: "ct_f_signer", kind: "text", format: "email" }, ...fields.map((f) => ({ key: `v_${f}`, label: `field:${f}`, kind: "text" }))];
+        const cols = [{ key: "signer", label: "ct_f_signer", kind: "text", format: "email" }, ...fields.map((f) => ({ key: `v_${f}`, label: `field:${f}`, kind: AG_DAY.test(f) ? "date" : "text" }))];
         const same = this.bg.cols.length === cols.length && this.bg.cols.every((c, i) => c.key === cols[i].key);
         if (!same) {
             const g = new DataGrid("agb", cols, 2);

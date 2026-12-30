@@ -5,7 +5,7 @@
 // shape and a word, never colour alone. An error can never be drawn without its fix: the types refuse it, and
 // tests/test_errors.py refuses any screen that draws its own error or warning box. Words in web/fields (prefix fd_).
 
-import { calWords } from "./calendar.js";
+import { calWords } from "./calday.js";
 
 type T = (k: string, v?: Record<string, string | number>) => string;
 export type Level = "error" | "warning" | "info" | "success";

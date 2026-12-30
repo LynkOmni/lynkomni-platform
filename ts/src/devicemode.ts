@@ -3,7 +3,7 @@
  *  decision function, with the owner's Change view on top. In a non-touch version the screen ignores taps: everything is reached
  *  with the device's own keys (arrows or a navigation pad, OK, Back), focus is always visible and moves to the nearest control in
  *  the direction pressed (mirrored right-to-left). */
-import { calBack } from "./calendar.js";
+import { calBack } from "./calday.js";
 import { chooseInterface } from "./interfaces.js";
 import type { Choice, DeviceRegister, Version } from "./interfaces.js";
 

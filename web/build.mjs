@@ -180,7 +180,7 @@ for (const e of EMULATORS) {
   const add = ["ts/src/errorbox.js", ...alerts, ...fields, ...menu, "ts/src/chooser.js", "ts/src/devicenote.js", "ts/src/names.generated.js", "ts/src/names.js", ...(NAME_INFO.includes(e.id) ? ["ts/src/nameinfo.js"] : [])];
   e.modules.splice(at < 0 ? e.modules.length - 1 : at, 0, ...add);
   // CALENDAR (owner 2026-12-29): the one calendar for every date box, ahead of the parts that hand it the place and the keys
-  const early = e.modules.findIndex((m) => ["ts/src/emulator.js", "ts/src/devicemode.js", "ts/src/chooser.js", "ts/src/errorbox.js", "ts/src/datagrid.js"].includes(m)); e.modules.splice(early, 0, "ts/src/calendar.generated.js", "ts/src/calendar.js");
+  const early = e.modules.findIndex((m) => ["ts/src/emulator.js", "ts/src/devicemode.js", "ts/src/chooser.js", "ts/src/errorbox.js", "ts/src/datagrid.js"].includes(m)); e.modules.splice(early, 0, "ts/src/calendar.generated.js", "ts/src/calday.js"); e.modules.splice(e.modules.length - 1, 0, "ts/src/calnames.generated.js", "ts/src/calendar.js");
   if (appSrc.includes("ts/src/medtodo.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/medtodo.js");   // what waits for the person signed in (MED)
   // EXTERNAL LINKS (owner 2026-12-08): a page that draws links leaving LynkOmni carries the one outside-link part, its QR and the
   // hosts inside LynkOmni (before the footer, which takes the part's link drawer)
@@ -318,7 +318,7 @@ function splitLater(mods) {
   const plain = mods.filter((m) => !m.includes("="));
   if (!plain.some((m) => m in LATER_ROOTS)) return null;
   const reach = (from) => { const seen = new Set(), todo = [...from]; while (todo.length) { const m = todo.pop(); if (seen.has(m) || !plain.includes(m)) continue; seen.add(m); todo.push(...valueImports(m)); } return seen; };
-  const fromLater = reach(Object.keys(LATER_ROOTS).filter((m) => plain.includes(m)));
+  const fromLater = reach([...Object.keys(LATER_ROOTS), "ts/src/calendar.js"].filter((m) => plain.includes(m)));   // the calendar hangs itself in (ts/src/calday.ts calHook), so it hands over no name
   const early = reach(mods.filter((m) => m.includes("=") || !fromLater.has(m)).filter((m) => !m.includes("=")));
   const later = plain.filter((m) => !early.has(m));
   if (!later.length) return null;                           // a page whose own first screen is one of these parts (the developers' page) has no later part

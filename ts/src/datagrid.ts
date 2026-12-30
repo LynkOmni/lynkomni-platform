@@ -4,7 +4,7 @@
  *  part for every service that needs it (LynkAcc journal lines, opening balances and bank lines first). Words: of_grid_* in
  *  web/office. Acts and inputs carry the host's prefix, so the host routes them as its own. */
 
-import { calParse, calPlace, calToday } from "./calendar.js";
+import { calParse, calPlace, calToday } from "./calday.js";
 import { hintFor } from "./hints.js";
 import type { HintKind } from "./hints.js";
 

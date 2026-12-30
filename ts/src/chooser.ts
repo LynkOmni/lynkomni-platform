@@ -13,7 +13,7 @@
 type Say = (k: string, v?: Record<string, string | number>) => string;
 import { menuLetter } from "./navigation.js";
 import { sortedOptions } from "./menuorder.js";
-import { enhanceDates } from "./calendar.js";
+import { enhanceDates } from "./calday.js";
 
 const LO_LONG = 10;   // a list longer than this gets a Find box (catalog/navigation.v1.json menu_order find_over)
 const LO_HEADINGS = 25;   // and longer than this a heading at each first letter (headings_over)

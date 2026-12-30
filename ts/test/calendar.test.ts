@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calDigits, calFirstDay, calMove, calOrder, calParse, calShow, calWeeks, calWhy } from "../src/calendar.js";
+import { calDigits, calFirstDay, calMove, calOrder, calParse, calShow, calWhy } from "../src/calday.js";
+import { calWeeks } from "../src/calendar.js";
 
 const T = "2026-12-30";
 test("a date is typed the way each country writes it, and is always one and the same value", () => {
