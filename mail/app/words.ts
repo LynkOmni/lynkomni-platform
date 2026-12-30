@@ -228,6 +228,7 @@ export const EN = {
   ra_back: "Back",
   ra_next: "Next",
   ra_empty: "This email has no words.",
+  jump_name: "Shortcuts", jump_list: "Go to the emails", jump_write: "Write an email", jump_side: "Go to the folders", rl_new: "Not read yet", rl_n: "{n} emails", rl_one: "1 email", rl_none: "no emails", rl_one_file: "1 file", rl_n_files: "{n} files", rl_star: "With a star", vw_more: "More about this promise", rl_wait: "{n} not read yet",
   ra_no_voice: "This device has no voice for this language. You can still read it large here.",
   x_sender_unproven: "This sender isn't proven, so we don't answer them. Block them instead.",
   x_sender_silent: "This sender names no way to stop. Block them instead.",

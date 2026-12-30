@@ -1,0 +1,18 @@
+{
+ "#gate": [
+  ["1 signing in", ["to textbox ^Email address", "type ama@group.example", "press Enter", "on textbox password", "type Correct-horse-9", "press Enter", "on textbox 6-digit code", "type 246810", "press Enter", "on heading|list Main"]]
+ ],
+ "": [
+  ["2 reading the newest email", ["to button ^Go to the emails", "press Enter", "on button Not read yet. Nadia, me. 3 emails. Shelf labels", "press Enter", "on region ^Shelf labels for the new shops", "read Eight days is fine"]],
+  ["3 answering it", ["to button ^Reply$", "press Enter", "on textbox ^Write your email", "type Thank you, that helps a lot.", "to button ^Send$", "press Enter", "hear Sen"]],
+  ["4 writing to somebody", ["to button ^Write an email", "press Enter", "on textbox ^To", "type mei@example.com", "press Enter", "to textbox ^Subject", "type Friday", "to textbox ^Write your email", "type Hello Mei, see you on Friday."]],
+  ["5 adding a file and sending it", ["to button ^Add a file", "file", "to button Remove.*plan.txt|plan.txt", "to button ^Send$", "press Enter", "hear Sen"]],
+  ["6 finding an email", ["to searchbox Search", "type second floor", "press Enter", "on list ^Search", "to button ^(?!Select).*Lease for the second floor", "press Enter", "on region ^Lease for the second floor"]],
+  ["7 marking it with a star", ["to button ^Star$", "press Enter", "on button ^Remove the star"]],
+  ["8 putting it away, and taking that back", ["to button ^Archive$", "press Enter", "hear Archived", "to button ^Undo$", "press Enter"]],
+  ["9 deleting an email and fetching it back", ["fresh", "to button ^Go to the emails", "press Enter", "press Enter", "to button ^Delete$", "press Enter", "hear trash|Deleted", "to button ^Go to the folders", "press Enter", "to button ^Trash", "press Enter", "on list ^Trash", "to button ^(?!Select).*Shelf labels for the new shops", "press Enter", "to button ^Move to inbox", "press Enter", "hear inbox"]],
+  ["10 putting a name on an email", ["fresh", "to button ^Go to the emails", "press Enter", "press Enter", "to button ^More$", "press Enter", "to menuitem ^Label", "press Enter", "to checkbox|menuitemcheckbox|button Customers", "press Enter|Space"]],
+  ["11 larger words", ["fresh", "to button ^Go to the folders", "press Enter", "to button ^Settings", "press Enter", "to button ^Text size", "press Enter", "to menuitemradio|radio|button Large", "press Enter", "to button ^Text size.*Large"]],
+  ["12 signing out", ["fresh", "to button ^Your account", "press Enter", "to menuitem ^Sign out", "press Enter", "to textbox ^Email address"]]
+ ]
+}

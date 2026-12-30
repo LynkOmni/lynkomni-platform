@@ -1,4 +1,4 @@
-import "./presses.js";
+import "./presses.js"; import "./stand.js";
 export { MailApp } from "./app.js";
 export { SampleDoor } from "./sample.js";
 export { Gate, Security } from "./gate.js";
