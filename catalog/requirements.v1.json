@@ -25546,6 +25546,84 @@
    "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
   },
   {
+   "id": "RWD-21",
+   "title": "What earns and what does not",
+   "does": "A basket with stamps that give nothing, tea with points by the piece and a visit once a day, a sale under the smallest one, and a second visit the same day",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_setup.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-22",
+   "title": "A present for joining, and points that stay alive",
+   "does": "Join and buy nothing, then buy twice, then stay away, and read what is left each time",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_setup.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-23",
+   "title": "A present for a level",
+   "does": "Pass two levels with one sale, give everything back, and pass them again in the same year",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_setup.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-24",
+   "title": "Money off the bill",
+   "does": "Take an amount off and a percent off, on a bill that is too small, just enough and very large, after the shop changed the reward",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_setup.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-25",
+   "title": "A month closed",
+   "does": "Open on a later day, pause for thirty days, and keep every point, voucher and reward",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_setup.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-26",
+   "title": "The whole programme on screen",
+   "does": "Start from an example, set what earns, a reward's terms, own rules and a pause, with each wrong step said, and read it as a member",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_setup.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
    "id": "REC-01",
    "title": "No money on monday paid a week later",
    "does": "Failed 1 March at noon. Tries on day 3 (4 March), 5 more (9 March): the second goes through. One case, two requests, won after 7 whole days.",

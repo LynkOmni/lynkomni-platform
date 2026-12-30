@@ -102,9 +102,9 @@ def liability(left, used, gone, per_100):
 def trial(now, new, sales, per_100):
     """Both programmes on the same past sales: points and what they cost. Levels follow the points of the last year in each programme."""
     def run(p):
-        lots, pts, credit, got = {}, 0, 0, set()
+        lots, pts, credit, got, came = {}, 0, 0, set(), set()
         for s in sorted(sales, key=lambda s: (s["day"], s["id"])):
-            base = W.base_points(p, s["total"]); mine = lots.setdefault(s["member"], []); lv = p.get("levels", []); at = W.level_of(lv, W.earned_in(mine, s["day"]))
+            base = W.base_points(p, s["total"], s.get("items"), s.get("parts"), (s["member"], s["day"]) not in came); came.add((s["member"], s["day"])); mine = lots.setdefault(s["member"], []); lv = p.get("levels", []); at = W.level_of(lv, W.earned_in(mine, s["day"]))
             n = base + (W.bonus(base, lv[at]["bonus_bp"]) if at >= 0 else 0); mine.append({"day": s["day"], "base": base}); pts += n; credit += s["total"] * p.get("cashback_bp", 0) // FULL
             if n: got.add(s["member"])
         return {"points": pts, "worth": worth(pts, per_100), "store_credit": credit, "members": len(got)}

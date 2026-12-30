@@ -1032,6 +1032,13 @@
      "lynkomni": "Not yet: LynkRewards' published API and its connectors",
      "built": false,
      "build_in": "11"
+    },
+    {
+     "id": "programme_in_full",
+     "leader": "A programme by visit, item or group, goods left out, a smallest sale, an own name for points, points that end after staying away, presents for joining and for a level, rewards with an amount or a percent off, pictures, days and terms, templates, and a start day",
+     "lynkomni": "Members read all that earns and what does not before they buy; the present for joining comes with the first purchase; a voucher keeps the terms of the day it was taken and never takes off more than was said; in a pause nothing runs out and every day of it is added; a changed picture is checked on the device first",
+     "built": true,
+     "where": "catalog/rewards.v1.json earn, hello, pause and starters, core/rewards.py, services/rewards.py, ts/src/rewardslive.ts, ts/src/rewardssetup.ts"
     }
    ],
    "tasks_target": 20,
@@ -1055,7 +1062,13 @@
     "RWD-17",
     "RWD-18",
     "RWD-19",
-    "RWD-20"
+    "RWD-20",
+    "RWD-21",
+    "RWD-22",
+    "RWD-23",
+    "RWD-24",
+    "RWD-25",
+    "RWD-26"
    ],
    "status": "building",
    "compared": "2026-12-25"

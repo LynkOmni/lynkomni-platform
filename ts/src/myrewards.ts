@@ -6,8 +6,9 @@ import { copyFieldHtml, copyIconHtml } from "./copyfield.js";
 import { rsClean } from "./rewardstand.js";
 import { asciiDigits } from "./codefield.js";
 import { noticeHtml } from "./errorbox.js";
+import { pictureHtml } from "./placeholder.js";
 import { LiveRewards, RW, rwAddDays, rwBalance, rwBirthdayOk, rwEarned, rwExpiring } from "./rewardslive.js";
-import type { RwMember, RwProgramme, RwRes } from "./rewardslive.js";
+import type { RwMember, RwProgramme, RwRes, RwTerms } from "./rewardslive.js";
 import { LiveOffers, roHeld, roWorth } from "./rewardoffers.js";
 import type { RoOffer } from "./rewardoffers.js";
 
@@ -17,15 +18,26 @@ export interface RwLook { t: Tf; icon: (id: string) => string; today: () => stri
 export const rwEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** A sample's text is a word name and reads in the reader's language; what people typed shows exactly as they typed it. */
 export const rwSay = (t: Tf, s: string): string => (/^rw_s_\w+$/.test(s) ? t(s) : s);
-const RW_WHY: Record<string, string> = { expire: "points", family: "family", to: "to", reward: "state", reason: "state", club: "state", most: "state", stamps: "state", rewards: "state" };
+const RW_WHY: Record<string, string> = { hello: "prize", expire: "points", family: "family", to: "to", reward: "state", reason: "state", club: "state", most: "state", stamps: "state", rewards: "state" };
 export const rwWhy = (why: string | undefined): string => `rw_why_${RW_WHY[why ?? ""] ?? why ?? "state"}`;
 export const rwLang = (l: string): string => (/^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en");
 export const rwDay = (lang: string, day: string): string => new Intl.DateTimeFormat(rwLang(lang), { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
 
+/** So many points, under the shop's own word for them where it has one. */
+export const rwPts = (t: Tf, p: RwProgramme, n: number): string => (p.word ? `${rwSay(t, p.word)}: ${n}` : t("rw_points_n", { n }));
+/** What a reward costs, and how many points are still missing. */
+export const rwCosts = (t: Tf, p: RwProgramme, cost: number, have: number): string => (p.word ? `${rwPts(t, p, cost)}${have >= cost ? "" : ` · ${t("rw_more_n", { more: cost - have })}`}` : t(have >= cost ? "rw_costs" : "rw_costs_more", { n: cost, more: cost - have }));
+/** Whether a reward can be taken on this day. */
+export const rwOpen = (r: { from?: string; to?: string }, day: string): boolean => !(r.from && day < r.from) && !(r.to && day > r.to);
+/** What a reward or voucher takes off a bill and from which bill on, in words. */
+export function rwTakes(t: Tf, money: (n: number) => string, lang: string, v: RwTerms): string[] {
+  const pc = (bp: number): string => new Intl.NumberFormat(rwLang(lang), { style: "percent", maximumFractionDigits: 2 }).format(bp / 10_000);
+  return [...(v.kind === "amount" ? [t("rw_m_off", { money: money(v.off!) })] : v.kind === "percent" ? [t("rw_m_pct", { n: pc(v.bp!), money: money(v.most!) })] : []), ...(v.basket ? [`${t("rw_d_basket")}: ${money(v.basket)}`] : [])];
+}
 /** The sample: a café with a full programme and six members, and a pharmacy with points only. `unit` is one step of money in the page's currency. */
 export function rwSample(day: string, unit: number): RwShop[] {
-  const cafe: RwProgramme = { points: { every: unit, give: 1, months: 12 }, levels: [{ name: "rw_s_silver", from: 100, bonus_bp: 1000 }, { name: "rw_s_gold", from: 500, bonus_bp: 2500 }], stamps: [{ id: "coffee", need: 8, least: 3 * unit, reward: "rw_s_coffee" }],
-    rewards: [{ id: "coffee", name: "rw_s_coffee", cost: 50 }, { id: "breakfast", name: "rw_s_breakfast", cost: 200 }, { id: "cake", name: "rw_s_cake", cost: 400 }], cashback_bp: 100, birthday_reward: "rw_s_cake", club: { month: 5 * unit, year: 50 * unit } };
+  const cafe: RwProgramme = { points: { every: unit, give: 1, months: 12 }, levels: [{ name: "rw_s_silver", from: 100, bonus_bp: 1000 }, { name: "rw_s_gold", from: 500, bonus_bp: 2500, gift: "rw_s_cake", perk: "rw_f_perk_eg" }], stamps: [{ id: "coffee", need: 8, least: 3 * unit, reward: "rw_s_coffee" }],
+    rewards: [{ id: "coffee", name: "rw_s_coffee", cost: 50 }, { id: "breakfast", name: "rw_s_breakfast", cost: 200 }, { id: "cake", name: "rw_s_cake", cost: 400 }, { id: "five", name: "rw_s_five_off", cost: 250, kind: "amount", off: 5 * unit, basket: 20 * unit }], none: ["rw_s_giftcards"], cashback_bp: 100, birthday_reward: "rw_s_cake", club: { month: 5 * unit, year: 50 * unit } };
   const A = new LiveRewards(), B = new LiveRewards(), X = new LiveOffers(A), d = (n: number): string => rwAddDays(day, -n); A.setProgramme("owner", cafe); B.setProgramme("owner", { points: { every: unit, give: 2, months: 6 }, rewards: [{ id: "check", name: "rw_s_pressure", cost: 100 }] });
   for (const [i, n] of ["Amina", "Ben", "Chloé", "Daniel", "Esther", "Farid"].entries()) { A.join(n.toLowerCase(), n, true, d(360)); if (!i) X.sale("R-0001", "amina", 100 * unit, d(357)); X.sale(`R-09${i}0`, n.toLowerCase(), (20 + 25 * i) * unit, d(200 - i)); }
   X.sale("R-1101", "amina", 120 * unit, d(60)); X.sale("R-1102", "amina", 9 * unit, d(8)); X.sale("R-1103", "amina", 6 * unit, d(3)); A.redeem("amina", "coffee", d(3));
@@ -62,10 +74,10 @@ export class MyRewards {
   private told(): string { const n = this.note; return !n ? "" : n.ok ? noticeHtml(this.t, { level: "success", text: n.text }) : noticeHtml(this.t, { level: "error", text: n.text, how: this.t("rw_fix") }); }
   private card(s: RwShop, m: RwMember): string {
     const R = s.R, p = R.programme, d = this.c.today(), shop = this.say(s.name), have = R.balance(this.me, d), own = rwBalance(m.lots, d), lv = p.levels ?? [], next = lv.find((x) => x.from > rwEarned(m.lots, d)), level = m.level >= 0 ? this.say(lv[m.level]!.name) : "";
-    const out = Object.entries(rwExpiring(m.lots, d)).map(([day, n]) => this.line("ui-info", this.t("rw_run_out", { n, day: this.day(day) }))).join("");
+    const out = R.pausedOn ? "" : Object.entries(rwExpiring(m.lots, d)).map(([day, n]) => this.line("ui-info", this.t("rw_run_out", { n, day: this.day(day) }))).join("");
     const stamps = (p.stamps ?? []).map((c) => { const k = m.stamps[c.id] ?? 0; return `<div class="rw-stamps"><p>${rwEsc(this.t("rw_stamps_of", { reward: this.say(c.reward), n: k, all: c.need }))}</p><div class="rw-dots" aria-hidden="true">${Array.from({ length: c.need }, (_, i) => `<i${i < k ? ' class="on"' : ""}>${i < k ? this.c.icon("ui-check") : ""}</i>`).join("")}</div></div>`; }).join("");
-    const vs = R.mine(this.me, d).map((v) => `<li><strong>${rwEsc(this.say(v.what))}</strong><span class="note">${rwEsc(this.t("rw_until", { day: this.day(v.until) }))}</span><span class="rw-coded"><bdi class="rw-code">${rwEsc(v.id)}</bdi>${copyIconHtml(this.t, { name: this.say(v.what), value: v.id })}</span></li>`).join("");
-    const rw = (p.rewards ?? []).map((r) => `<li><strong>${rwEsc(this.say(r.name))}</strong><span class="note">${rwEsc(this.t(have >= r.cost ? "rw_costs" : "rw_costs_more", { n: r.cost, more: r.cost - have }))}</span>${have >= r.cost ? this.btn(`get:${s.id}:${r.id}`, "rw_get", this.say(r.name)) : ""}</li>`).join("");
+    const vs = R.mine(this.me, d).map((v) => `<li><strong>${rwEsc(this.say(v.what))}</strong><span class="note">${rwEsc([...rwTakes(this.t, this.c.money, this.c.lang(), v), this.t("rw_until", { day: this.day(v.until) }), ...(v.how ? [this.say(v.how)] : [])].join(" · "))}</span><span class="rw-coded"><bdi class="rw-code">${rwEsc(v.id)}</bdi>${copyIconHtml(this.t, { name: this.say(v.what), value: v.id })}</span></li>`).join("");
+    const rw = (p.rewards ?? []).filter((r) => !r.to || d <= r.to).map((r) => `<li>${r.picture ? `<span class="rw-pic">${pictureHtml(r.picture, this.say(r.name), "4 / 3")}</span>` : ""}<strong>${rwEsc(this.say(r.name))}</strong><span class="note">${rwEsc([rwCosts(this.t, p, r.cost, have), ...rwTakes(this.t, this.c.money, this.c.lang(), r), ...(r.from && d < r.from ? [this.t("rw_m_from", { day: this.day(r.from) })] : r.to ? [this.t("rw_until", { day: this.day(r.to) })] : []), ...(r.about ? [this.say(r.about)] : []), ...(r.how ? [this.say(r.how)] : [])].join(" · "))}</span>${have >= r.cost && rwOpen(r, d) ? this.btn(`get:${s.id}:${r.id}`, "rw_get", this.say(r.name)) : ""}</li>`).join("");
     const club = p.club, until = m.club && d < m.club.until ? m.club.until : null, sent = [...R.pays.values()].some((x) => x.member === m.id && x.state === "sent"), asked = R.asks.has(m.id), fam = m.family ? R.families.get(m.family)! : null;
     const clubHtml = !club ? "" : `<details class="rw-more" data-form><summary>${rwEsc(this.t("rw_club"))}</summary>${until ? this.line("ui-check", this.t("rw_club_until", { day: this.day(until) })) : ""}${sent ? this.line("ui-info", this.t("rw_club_sent")) : `<div class="actions">${(["month", "year"] as const).filter((x) => club[x]).map((x) => `<button type="button" class="secondary" data-act="${rwEsc(`${this.c.prefix}club:${s.id}:${x}`)}"><span>${rwEsc(this.t(`rw_club_${x}`, { money: this.c.money(club[x]!) }))}</span></button>`).join("")}</div>`}<p class="note">${rwEsc(this.t("rw_club_rule"))}</p></details>`;
     const months = Array.from({ length: 12 }, (_, i): [string, string] => [String(i + 1).padStart(2, "0"), new Intl.DateTimeFormat(rwLang(this.c.lang()), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, i, 15)))]), days = Array.from({ length: 31 }, (_, i): [string, string] => [String(i + 1).padStart(2, "0"), String(i + 1)]), b = m.birthday;
@@ -73,9 +85,18 @@ export class MyRewards {
     const family = `<details class="rw-more" data-form${asked ? " open" : ""}><summary>${rwEsc(this.t("rw_family"))}</summary><p>${rwEsc(fam ? this.t("rw_family_in", { n: fam.members.length, most: RW.family.most }) : this.t("rw_family_why"))}</p>${asked ? `<p><strong>${rwEsc(this.t("rw_family_asked"))}</strong></p><div class="actions">${this.btn(`joinfam:${s.id}`, "rw_family_yes", shop, "primary")}${this.btn(`nofam:${s.id}`, "rw_family_no", shop)}</div>` : fam ? `${fam.by === m.id ? this.field(s, "ask", "rw_f_member", "M0002") : ""}<div class="actions">${fam.by === m.id ? this.btn(`ask:${s.id}`, "rw_family_ask", shop) : ""}${this.btn(`leavefam:${s.id}`, "rw_family_leave", shop)}</div>` : `<div class="actions">${this.btn(`startfam:${s.id}`, "rw_family_start", shop)}</div>`}</details>`;
     const give = !own ? "" : `<details class="rw-more" data-form><summary>${rwEsc(this.t("rw_give"))}</summary><div class="rw-two">${this.field(s, "to", "rw_f_member", "M0002")}${this.field(s, "n", "rw_col_points", "20", "numeric")}</div><div class="actions">${this.btn(`give:${s.id}`, "rw_give", shop)}</div></details>`;
     const leave = this.sure === s.id ? `${noticeHtml(this.t, { level: "warning", text: this.t("rw_leave_sure", { shop }) })}<div class="actions">${this.btn(`leave:${s.id}`, "rw_leave", shop)}${this.btn(`stay:${s.id}`, "rw_stay", shop)}</div>` : `<div class="actions">${this.btn(`leave:${s.id}`, "rw_leave", shop)}</div>`;
-    return `<section class="card rw-card"><h2 data-names="off">${rwEsc(shop)}</h2>${this.at === s.id ? this.told() : ""}<p class="rw-big">${rwEsc(this.t("rw_points_n", { n: have }))}</p>${level ? this.line("ui-check", this.t("rw_level", { level })) : ""}${next ? `<p class="note">${rwEsc(this.t("rw_to_next", { n: next.from - rwEarned(m.lots, d), level: this.say(next.name) }))}</p>` : ""}${out}${stamps}
+    return `<section class="card rw-card"><h2 data-names="off">${rwEsc(shop)}</h2>${this.at === s.id ? this.told() : ""}<p class="rw-big">${rwEsc(rwPts(this.t, p, have))}</p>${R.pausedOn ? this.line("ui-info", this.t("rw_z_on")) : p.start && d < p.start ? this.line("ui-info", this.t("rw_starts", { day: this.day(p.start) })) : ""}${level ? this.line("ui-check", this.t("rw_level", { level })) : ""}${next ? `<p class="note">${rwEsc(this.t("rw_to_next", { n: next.from - rwEarned(m.lots, d), level: this.say(next.name) }))}</p>` : ""}${out}${stamps}
       ${vs ? `<h3>${rwEsc(this.t("rw_vouchers"))}</h3><ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${vs}</ul>` : ""}${rw ? `<h3>${rwEsc(this.t("rw_rewards"))}</h3><ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${rw}</ul>` : ""}
-      <p class="note">${rwEsc(this.t("rw_f_member"))} <bdi class="rw-code">${rwEsc(m.id)}</bdi>${copyIconHtml(this.t, { name: this.t("rw_f_member"), value: m.id })}</p>${this.extras(s, m, own)}${clubHtml}${birthday}${family}${give}${leave}</section>`;
+      <p class="note">${rwEsc(this.t("rw_f_member"))} <bdi class="rw-code">${rwEsc(m.id)}</bdi>${copyIconHtml(this.t, { name: this.t("rw_f_member"), value: m.id })}</p>${this.earns(p)}${this.extras(s, m, own)}${clubHtml}${birthday}${family}${give}${leave}</section>`;
+  }
+
+  /** How this shop gives points, its levels and its own rules, all of it readable before buying. */
+  private earns(p: RwProgramme): string {
+    const t = this.t, e = rwEsc, pts = (n: number): string => rwPts(t, p, n), x: string[] = [], names = (l: readonly string[]): string => new Intl.ListFormat(rwLang(this.c.lang()), { type: "conjunction" }).format(l.map(this.say));
+    if (p.points?.give) x.push(`${t("rw_f_every")} (${this.c.money(p.points.every)}): ${pts(p.points.give)}`); if (p.visit) x.push(`${t("rw_e_visit")}: ${pts(p.visit)}`); for (const [k, n] of Object.entries(p.own ?? {})) x.push(`${this.say(k)}: ${pts(n)}`);
+    if (p.least) x.push(`${t("rw_e_least")}: ${this.c.money(p.least)}`); if (p.none?.length) x.push(`${t("rw_e_none")}: ${names(p.none)}`); if (p.hello) x.push(`${t("rw_e_hello")}: ${p.hello.points ? pts(p.hello.points) : this.say(p.hello.reward!)}`); if (p.points?.stay) x.push(`${t("rw_f_months")}: ${t("rw_months_n", { n: p.points.months! })} · ${t("rw_e_stay")}`);
+    const lv = (p.levels ?? []).filter((l) => l.gift || l.perk).map((l) => `${this.say(l.name)}: ${[l.gift, l.perk].filter(Boolean).map((w) => this.say(w!)).join(" · ")}`), list = (l: string[]): string => `<ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${l.map((w) => `<li><span>${e(w)}</span></li>`).join("")}</ul>`;
+    return `${x.length ? `<details class="rw-more"><summary>${e(t("rw_m_how"))}</summary>${list([...x, ...lv])}</details>` : ""}${p.terms ? `<details class="rw-more"><summary>${e(t("rw_t_terms"))}</summary><p data-names="off">${e(this.say(p.terms))}</p></details>` : ""}`;
   }
 
   /** What the shop adds: offers now, challenges, a friend, a forgotten receipt and causes. Nothing here is by luck. */

@@ -36,21 +36,23 @@ class RewardOffers:
         mine[offer["id"]] = dict(offer)
     def end_offer(s, m, role, offer): s._lead(role); s.offers[m][offer]["ended"] = True
 
-    def sale(s, m, sale, person, total, items=None, place=None, now=None, served_by=None):
+    def sale(s, m, sale, person, total, items=None, place=None, now=None, served_by=None, parts=None):
         """The till's sale: the programme's own points first, then the one best offer. The same sale never gives twice."""
         had = next((x for x in s.sales if x["m"] == m and x["id"] == sale), None)
         if had: return had["gave"]
         t = _now(now); day, h = _day(t), s.w.home(m); x = s._member(person, m); first = not any(v["member"] == x["id"] for v in s.w.sales.values())
-        gave = dict(s.w.sale(m, sale, person, total, served_by=served_by, now=t)); base = s.w.sales[(m, sale)]["base"]
+        gave = dict(s.w.sale(m, sale, person, total, served_by=served_by, now=t, items=items, parts=parts)); base = s.w.sales[(m, sale)]["base"]
         row = {"m": m, "home": h, "id": sale, "member": x["id"], "day": day, "hour": _hour(t), "total": total, "items": dict(items or {}), "place": place or m, "back": 0, "offer": None, "extra": 0}
         mine = {k[1]: v for k, v in s.used.items() if k[0] == x["id"]}; pots = {k[1]: v for k, v in s.given.items() if k[0] == h}
-        best = O.best_offer(list(s.offers.get(h, {}).values()), row, x["id"], x["level"], base, mine, pots, first)
+        row["parts"] = dict(parts or {}); best = None if s.w.closed(h, day) else O.best_offer(list(s.offers.get(h, {}).values()), row, x["id"], x["level"], base, mine, pots, first)
         if best:
             o, n = best; s.used[(x["id"], o["id"])] = mine.get(o["id"], 0) + 1; s.given[(h, o["id"])] = pots.get(o["id"], 0) + (n or 1); row["offer"], row["extra"] = o["id"], n
             if n: s._points(x, n, day, f"offer:{sale}"); gave["points"] += n
             else: gave["vouchers"] = [*gave["vouchers"], s.w._voucher(x, o["reward"], "offer", W.add_days(day, W.R["rewards"]["voucher_days"]))]
             gave["offer"] = o["name"]
-        row["gave"] = gave; s.sales.append(row); s._challenges(x, day); s._first_buy(x, row); return gave
+        row["gave"] = gave; s.sales.append(row)
+        if not s.w.closed(h, day): s._challenges(x, day)
+        s._first_buy(x, row); return gave
 
     def refund(s, m, sale, amount, now=None):
         """The offer's points go back in the same share as the sale's own; the pot gets them back too."""

@@ -67,6 +67,29 @@ def story(seed, steps):
 
 
 
+PLUS = {**PROG, "points": {"every": 100, "give": 1, "months": 6, "stay": True}, "visit": 5, "own": {"tea": 3}, "none": ["stamps"], "least": 200, "hello": {"points": 40}, "word": "Beans", "start": "2027-01-14", "levels": [{"name": "Silver", "from": 60, "bonus_bp": 1000, "gift": "Cake", "perk": "First in the queue"}, {"name": "Gold", "from": 200, "bonus_bp": 5000, "gift": "Tart"}],
+        "rewards": [{"id": "mug", "name": "Mug", "cost": 50, "days": 30}, {"id": "five", "name": "Five off", "cost": 60, "kind": "amount", "off": 500, "basket": 1000}, {"id": "ten", "name": "Ten percent", "cost": 40, "kind": "percent", "bp": 1000, "most": 300, "from": "2027-02-01", "to": "2027-12-31", "days": 60}]}
+
+
+def earn_story(seed, steps):
+    """What earns beside the amount, the present for joining and for a level, rewards that take money off, and pauses."""
+    r, w, out, held = random.Random(seed), _engine(PLUS), [], False
+    for p in WHO: w.join(p, "m", True, now=T0)
+    t, n = T0, 0
+    for _ in range(steps):
+        t += r.choice((0, 0, 1, 1, 3, 12)) * DAY; who = r.choice(WHO); do = r.choice(("sale",) * 6 + ("refund", "redeem", "redeem", "off", "use", "use", "pause")); a, got, ok = [], None, True
+        if do == "sale": n += 1; a = [f"s{n}", who, r.choice((150, 200, 1250, 9900)), r.choice(({}, {"tea": 2}, {"bun": 1})), r.choice(({}, {}, {"stamps": 120}, {"stamps": 9999}))]; x = w.sale("m", a[0], a[1], a[2], now=t, items=a[3], parts=a[4]); got = [x["points"], len(x["vouchers"]), x["store_credit"]]
+        elif do == "refund": a = [f"s{r.randint(1, max(1, n))}", r.choice((100, 2500))]; got = w.refund("m", *a, now=t)
+        elif do == "redeem": a = [who, r.choice(("mug", "five", "ten"))]; ok, _x = _tried(lambda: w.redeem(who, "m", a[1], now=t))
+        elif do in ("off", "use"):
+            if not w.vouchers: continue
+            a = [r.randint(0, len(w.vouchers) - 1), r.choice((400, 1000, 2550, 9999))]; v = list(w.vouchers)[a[0]]; got = w.off("m", v, a[1]) if do == "off" else w.use("m", v, "till", now=t, total=a[1])
+        else: held = not held; a = [held]; w.pause("m", "owner", held, now=t)
+        day = W.add_days("2027-01-10", (t - T0) // DAY)
+        out.append({"day": day, "do": do, "in": a, "ok": ok, "got": got, "stand": [[w.balance(p, "m", t), w._of(p, "m")["debt"], w._of(p, "m")["level"], sum(1 for v in w.vouchers.values() if v["member"] == w._of(p, "m")["id"] and not v["used"] and v["until"] >= day), min((l["until"] for l in W.usable(w._of(p, "m")["lots"], day)), default=None)] for p in WHO]})
+    return {"who": list(WHO), "steps": out}
+
+
 OFFERS = [{"id": "tues", "name": "Tuesday", "kind": "times", "value": 3, "from": "2027-01-10", "to": "2027-12-31", "weekdays": [1, 2, 3], "pot": 600}, {"id": "tea", "name": "Tea", "kind": "extra", "value": 25, "from": "2027-01-10", "to": "2027-06-30", "items": ["tea"], "pot": 200, "each": 3},
           {"id": "first", "name": "Welcome", "kind": "voucher", "reward": "Cake", "from": "2027-01-10", "to": "2027-12-31", "first": True}, {"id": "early", "name": "Early", "kind": "extra", "value": 40, "from": "2027-01-10", "to": "2027-12-31", "hours": [6, 9], "least": 300, "levels": [0, 1], "pot": 400}]
 CHALLENGES = [{"id": "five", "name": "Five visits", "kind": "sales", "need": 5, "from": "2027-01-10", "to": "2027-12-31", "least": 200, "points": 50}, {"id": "tens", "name": "Ten teas", "kind": "items", "need": 10, "items": ["tea"], "from": "2027-01-10", "to": "2027-12-31", "reward": "Free tea"},
@@ -139,7 +162,9 @@ def stand():
 def files():
     bad = [None, {"points": {"every": 0, "give": 1}}, {"points": {"every": 100, "give": 1001}}, {"points": {"every": 100, "give": 1, "months": 3}}, {"levels": [{"name": "A", "from": 5, "bonus_bp": 0}, {"name": "B", "from": 5, "bonus_bp": 1}]},
            {"levels": [{"name": "", "from": 5, "bonus_bp": 0}]}, {"levels": [{"name": "A", "from": 5, "bonus_bp": 20001}]}, {"stamps": [{"id": "a", "need": 2, "least": 0, "reward": "x"}]}, {"stamps": [{"id": "a", "need": 3, "least": 0, "reward": "x"}] * 2},
-           {"rewards": [{"id": "a", "name": "x", "cost": 0}]}, {"cashback_bp": 2001}, {"cashback_bp": 1.5}, {}, PROG]
+           {"rewards": [{"id": "a", "name": "x", "cost": 0}]}, {"cashback_bp": 2001}, {"cashback_bp": 1.5}, {}, PROG,
+           PLUS, {"visit": 5}, *({**PLUS, **x} for x in ({"visit": 1001}, {"least": -1}, {"own": {"tea": 0}}, {"own": {"stamps": 2}}, {"none": ["a", "a"]}, {"hello": {}}, {"hello": {"points": 5, "reward": "x"}}, {"word": "b" * 21}, {"terms": "b" * 1001}, {"start": "2027-02-30"}, {"points": {"every": 100, "give": 1, "stay": True}}, {"points": {"every": 100, "give": 0}})), {"points": {"every": 100, "give": 0}},
+           *({**PROG, "rewards": [{"id": "a", "name": "x", "cost": 5, **x}]} for x in ({"kind": "gift"}, {"kind": "amount"}, {"kind": "percent", "bp": 1000}, {"kind": "percent", "bp": 10001, "most": 5}, {"basket": -1}, {"days": 29}, {"days": 366}, {"from": "2027-02-01", "to": "2027-01-01"}, {"from": "x"}, {"about": "b" * 301})), {"levels": [{"name": "A", "from": 5, "bonus_bp": 0, "perk": "b" * 201}]}]
     days = ("2027-02-27", "2027-02-28", "2027-03-01", "2028-02-28", "2028-02-29", "2027-06-15")
     rules = {k: v for k, v in W.R.items() if k not in ("version", "agreed", "rule")}
     return {
@@ -153,7 +178,7 @@ def files():
             "months": [{"in": [d, n], "out": W.add_months(d, n)} for d in ("2027-01-31", "2027-11-30", "2028-02-29") for n in (1, 6, 12, 18)],
             "birthday_ok": [{"in": x, "out": W.birthday_ok(x)} for x in ("02-29", "02-30", "13-01", "6-15", "06-15", "")],
             "is_birthday": [{"in": [m, d], "out": W.is_birthday(m, d)} for m in ("02-29", "02-28", "06-15") for d in days],
-            "stand": stand(), "stories": [story(s, 120) for s in range(1, 9)]}, ensure_ascii=False, separators=(",", ":")) + "\n"}
+            "plus": PLUS, "earn_stories": [earn_story(s, 120) for s in range(1, 7)], "stand": stand(), "stories": [story(s, 120) for s in range(1, 9)]}, ensure_ascii=False, separators=(",", ":")) + "\n"}
 
 
 def main():

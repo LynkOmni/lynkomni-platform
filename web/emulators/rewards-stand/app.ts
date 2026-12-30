@@ -15,7 +15,7 @@ import { noticeHtml } from "../../../ts/src/errorbox.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { fromDayNumber } from "../../../ts/src/books.js";
 import { rwAddDays } from "../../../ts/src/rewardslive.js";
-import { rwDay, rwSample, rwSay } from "../../../ts/src/myrewards.js";
+import { rwCosts, rwDay, rwOpen, rwPts, rwSample, rwSay } from "../../../ts/src/myrewards.js";
 import { VisitEnd } from "../../../ts/src/visitend.js";
 import { LiveRewardStand, RS_READ_AT } from "../../../ts/src/rewardstand.js";
 
@@ -52,8 +52,8 @@ function screen(): string {
   const level = v.m.level >= 0 ? `<p class="sub rshead">${esc(t("rw_level", { level: say(p.levels![v.m.level]!.name) }))}</p>` : "";
   const stamps = (p.stamps ?? []).map((c) => { const k = v.m.stamps[c.id] ?? 0; return `<p>${esc(t("rw_stamps_of", { reward: say(c.reward), n: k, all: c.need }))}</p><div class="dots" aria-hidden="true">${Array.from({ length: c.need }, (_, i) => `<i${i < k ? ' class="on"' : ""}>${i < k ? icon("ui-check") : ""}</i>`).join("")}</div>`; }).join("");
   const mine = R.R.mine(v.m.person, d).map((x) => `<li><span><strong>${esc(say(x.what))}</strong><span class="sub">${esc(until(x.until))}</span></span><bdi class="vcode">${esc(x.id)}</bdi></li>`).join("");
-  const rewards = (p.rewards ?? []).map((r) => `<li><span><strong>${esc(say(r.name))}</strong><span class="sub">${esc(t(have >= r.cost ? "rw_costs" : "rw_costs_more", { n: r.cost, more: r.cost - have }))}</span></span>${have >= r.cost ? btn(`take:${r.id}`, "rw_get", false, say(r.name)) : ""}</li>`).join("");
-  return `${langHtml()}<div class="qs rs"><div class="rshead"><p class="qsum">${esc(t("rw_points_n", { n: have }))}</p>${level}</div>${said()}${printed ? noticeHtml(t, { level: "success", text: `${t("rs_card_ready")} ${t("rs_card_why")}` }) : ""}${stamps}
+  const rewards = (p.rewards ?? []).map((r) => `<li><span><strong>${esc(say(r.name))}</strong><span class="sub">${esc(rwCosts(t, p, r.cost, have))}</span></span>${have >= r.cost && rwOpen(r, d) ? btn(`take:${r.id}`, "rw_get", false, say(r.name)) : ""}</li>`).join("");
+  return `${langHtml()}<div class="qs rs"><div class="rshead"><p class="qsum">${esc(rwPts(t, p, have))}</p>${level}</div>${said()}${printed ? noticeHtml(t, { level: "success", text: `${t("rs_card_ready")} ${t("rs_card_why")}` }) : ""}${stamps}
     ${mine ? `<h3>${esc(t("rw_vouchers"))}</h3><ul role="list" data-order="fixed" data-why="time_size">${mine}</ul>` : ""}${rewards ? `<h3>${esc(t("rw_rewards"))}</h3><ul role="list" data-order="fixed" data-why="time_size">${rewards}</ul>` : ""}${foot}</div>`;
 }
 /** A phone and a paper card, played by the tester: what they do reaches the stand as it would through the cloud. */

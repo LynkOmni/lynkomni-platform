@@ -10,7 +10,7 @@ const RO_FULL = 10_000, RO_LEADS: readonly string[] = ["owner", "manager"];
 export type RoKind = "times" | "extra" | "voucher";
 export interface RoOffer { id: string; name: string; kind: RoKind; value?: number; reward?: string; from: string; to: string; weekdays?: number[]; hours?: [number, number]; least?: number; items?: string[]; places?: string[]; levels?: number[]; first?: boolean; each?: number; pot?: number; hold_bp?: number; ended?: boolean }
 export interface RoChallenge { id: string; name: string; kind: "sales" | "spend" | "items" | "places" | "weeks"; need: number; from: string; to: string; least?: number; items?: string[]; points?: number; reward?: string }
-export interface RoSale { id: string; member: string; day: string; hour: number; total: number; items: Record<string, number>; place: string; back: number; offer: string | null; extra: number; taken: number }
+export interface RoSale { id: string; member: string; day: string; hour: number; total: number; items: Record<string, number>; parts?: Record<string, number>; place: string; back: number; offer: string | null; extra: number; taken: number }
 export interface RoCare { id: string; member: string; points: number; reason: string; by: string; second: string | null; day: string; state: "waiting" | "done" }
 export interface RoFriend { by: string; sale: string | null; day: string; state: "joined" | "waiting" | "given" | "please_check"; paid: string }
 export interface RoClose { member: string; what: "level" | "reward" | "challenge"; name: string; left: number; need: number }
@@ -54,10 +54,10 @@ export function roLiability(left: number, used: number, gone: number, per100: nu
   const seen = used + gone, few = seen < RW.liability.min_history, share = few ? RO_FULL : roMul(used, RO_FULL, seen), worth = roWorth(left, per100); return { points: left, worth, used_share_bp: share, expected: roMul(worth, share, RO_FULL), too_little_history: few };
 }
 export interface RoTrialSide { points: number; worth: number; store_credit: number; members: number }
-export function roTrial(now: RwProgramme, next: RwProgramme, sales: readonly Pick<RoSale, "id" | "member" | "day" | "total">[], per100: number): { now: RoTrialSide; new: RoTrialSide; sales: number; cost_now_bp: number; cost_new_bp: number } {
+export function roTrial(now: RwProgramme, next: RwProgramme, sales: readonly (Pick<RoSale, "id" | "member" | "day" | "total"> & Partial<Pick<RoSale, "items" | "parts">>)[], per100: number): { now: RoTrialSide; new: RoTrialSide; sales: number; cost_now_bp: number; cost_new_bp: number } {
   const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0), run = (p: RwProgramme): RoTrialSide => {
-    const lots = new Map<string, { id: string; day: string; base: number; left: number; until: null; source: string }[]>(), got = new Set<string>(); let points = 0, credit = 0;
-    for (const s of [...sales].sort((a, b) => cmp(a.day, b.day) || cmp(a.id, b.id))) { const mine = lots.get(s.member) ?? [], base = rwPoints(p, s.total), at = rwLevelOf(p.levels ?? [], rwEarned(mine, s.day)), n = base + (at >= 0 ? Math.floor((base * p.levels![at]!.bonus_bp) / RO_FULL) : 0); mine.push({ id: s.id, day: s.day, base, left: 0, until: null, source: "" }); lots.set(s.member, mine); points += n; credit += roMul(s.total, p.cashback_bp ?? 0, RO_FULL); if (n) got.add(s.member); }
+    const lots = new Map<string, { id: string; day: string; base: number; left: number; until: null; source: string }[]>(), got = new Set<string>(), came = new Set<string>(); let points = 0, credit = 0;
+    for (const s of [...sales].sort((a, b) => cmp(a.day, b.day) || cmp(a.id, b.id))) { const mine = lots.get(s.member) ?? [], k = `${s.member}|${s.day}`, base = rwPoints(p, s.total, s.items, s.parts, !came.has(k)), at = rwLevelOf(p.levels ?? [], rwEarned(mine, s.day)), n = base + (at >= 0 ? Math.floor((base * p.levels![at]!.bonus_bp) / RO_FULL) : 0); came.add(k); mine.push({ id: s.id, day: s.day, base, left: 0, until: null, source: "" }); lots.set(s.member, mine); points += n; credit += roMul(s.total, p.cashback_bp ?? 0, RO_FULL); if (n) got.add(s.member); }
     return { points, worth: roWorth(points, per100), store_credit: credit, members: got.size };
   }, a = run(now), b = run(next), took = sales.reduce((n, s) => n + s.total, 0), cost = (x: RoTrialSide): number => (took ? roMul(x.worth + x.store_credit, RO_FULL, took) : 0); return { now: a, new: b, sales: took, cost_now_bp: cost(a), cost_new_bp: cost(b) };
 }
@@ -78,14 +78,14 @@ export class LiveOffers {
   setOffer(role: string, o: RoOffer): RwRes { if (!this.leads(role)) return roNo("role"); const bad = roOfferProblem(o); if (bad) return roNo(bad); if (!this.offers.has(o.id) && this.offers.size >= RW.offers.most) return roNo("most"); if (this.given.get(o.id)) return roNo("started"); this.offers.set(o.id, { ...o }); return roYes(); }
   endOffer(role: string, id: string): RwRes { const o = this.offers.get(id); if (!this.leads(role) || !o) return roNo("role"); o.ended = true; return roYes(); }
   /** The till's sale: the programme's own points first, then the one best offer. The same sale never gives twice. */
-  sale(id: string, person: string, total: number, day: string, x: { hour?: number; items?: Record<string, number>; place?: string; servedBy?: string | null } = {}): (RwGave & { offer?: string }) | null {
-    const R = this.R, had = R.sales.get(id); if (had) return had.gave; const m = R.of(person); if (!m) return null; const first = ![...R.sales.values()].some((v) => v.member === m.id), gave: RwGave & { offer?: string } | null = R.sale(id, person, total, day, x.servedBy ?? null); if (!gave) return null;
-    const row: RoSale = { id, member: m.id, day, hour: x.hour ?? 12, total, items: { ...(x.items ?? {}) }, place: x.place ?? this.home, back: 0, offer: null, extra: 0, taken: 0 }, mine = new Map([...this.used].filter(([k]) => k.startsWith(`${m.id}|`)).map(([k, v]) => [k.slice(m.id.length + 1), v] as const)), best = roBest([...this.offers.values()], row, m.id, m.level, R.sales.get(id)!.base, mine, this.given, first);
+  sale(id: string, person: string, total: number, day: string, x: { hour?: number; items?: Record<string, number>; parts?: Record<string, number>; place?: string; servedBy?: string | null } = {}): (RwGave & { offer?: string }) | null {
+    const R = this.R, had = R.sales.get(id); if (had) return had.gave; const m = R.of(person); if (!m) return null; const first = ![...R.sales.values()].some((v) => v.member === m.id), gave: RwGave & { offer?: string } | null = R.sale(id, person, total, day, x.servedBy ?? null, x); if (!gave) return null;
+    const row: RoSale = { id, member: m.id, day, hour: x.hour ?? 12, total, items: { ...(x.items ?? {}) }, parts: { ...(x.parts ?? {}) }, place: x.place ?? this.home, back: 0, offer: null, extra: 0, taken: 0 }, mine = new Map([...this.used].filter(([k]) => k.startsWith(`${m.id}|`)).map(([k, v]) => [k.slice(m.id.length + 1), v] as const)), best = R.closed(day) ? null : roBest([...this.offers.values()], row, m.id, m.level, R.sales.get(id)!.base, mine, this.given, first);
     if (best) {
       const { offer: o, n } = best; this.used.set(`${m.id}|${o.id}`, (mine.get(o.id) ?? 0) + 1); this.given.set(o.id, (this.given.get(o.id) ?? 0) + (n || 1)); row.offer = o.id; row.extra = n; gave.offer = o.name;
       if (n) { this.points(m, n, day, `offer:${id}`); gave.points += n; } else gave.vouchers = [...gave.vouchers, R.voucher(m, o.reward!, "offer", rwAddDays(day, RW.rewards.voucher_days))];
     }
-    this.sales.set(id, row); this.check(m, day); const f = this.friends.get(m.id); if (f && f.sale === null && total >= (this.referral?.least ?? 0)) { f.sale = id; f.day = day; f.state = "waiting"; } return gave;
+    this.sales.set(id, row); if (!R.closed(day)) this.check(m, day); const f = this.friends.get(m.id); if (f && f.sale === null && total >= (this.referral?.least ?? 0)) { f.sale = id; f.day = day; f.state = "waiting"; } return gave;
   }
   private takeBack(m: RwMember, n: number, day: string): void { const have = Math.min(n, rwBalance(m.lots, day)); if (have) rwTake(m.lots, have, day); m.debt += n - have; }
   refund(id: string, amount: number, day: string): number {
