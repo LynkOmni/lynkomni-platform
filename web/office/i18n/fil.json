@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "iisang invoice lang ito",
   "rd_m_reference": "binabanggit ng bayad ang invoice",
   "rd_mine": "Gamitin ang sarili kong tala",
+  "rd_near": "Marahil dito:",
   "rd_no_words": "Hindi mula sa dokumento",
   "rd_none": "Walang maimumungkahi. Kung kulang ang dating tala, walang imumungkahi.",
   "rd_none_unusual": "Walang nakitang kakaiba.",

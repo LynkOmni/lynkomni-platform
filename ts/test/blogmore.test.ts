@@ -2,9 +2,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { blBodyWords, blChecks, blDiff, blMarks, blPlain, blRows } from "../src/bloglive.js";
+import { blBodyWords, blChecks, blDiff, blRows } from "../src/bloglive.js";
 import { blMarkText } from "../src/blogedit.js";
 import { blInl, blockHtml, blogFactsFrom, blogPageHtml, sampleBlog, type BlogPage } from "../src/blogview.js";
+import { blMarks, blPlain } from "../src/blogmarks.js";
 import type { SiteData } from "../src/site.js";
 
 const EN = JSON.parse(readFileSync(new URL("../../../web/blog/strings.en.json", import.meta.url), "utf8")) as Record<string, string>, en = (k: string): string => EN[k] ?? k;

@@ -67,7 +67,7 @@ const RK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/rewards/
 const XC: Record<string, string> = JSON.parse(readFileSync(`${root}/web/exchange/strings.en.json`, "utf8"));   // LynkExchange's words
 const EBW: Record<string, string> = { ...JSON.parse(readFileSync(`${root}/web/essential/strings.en.json`, "utf8")), ...JSON.parse(readFileSync(`${root}/web/betting/strings.en.json`, "utf8")) };   // LynkEssential's and LynkBet's
 const RN: Record<string, string> = { ...JSON.parse(readFileSync(`${root}/web/chat/strings.en.json`, "utf8")), ...JSON.parse(readFileSync(`${root}/web/rian/strings.en.json`, "utf8")) };   // LynkAssist's chat
-const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? SH[k] ?? PL[k] ?? RN[k] ?? XC[k] ?? CK[k] ?? AK[k] ?? RK[k] ?? EBW[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
+const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? SH[k] ?? PL[k] ?? RN[k] ?? XC[k] ?? CK[k] ?? AK[k] ?? RK[k] ?? RN[k] ?? EBW[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
 const view = (role = "owner", user = "u-owner") => { keepValue(ACC_KEEP, null); keepValue(`${ACC_KEEP}.sample`, null); keepValue(`${ACC_KEEP}.group`, null); return fresh(role, user); };   // each test starts with empty books
 const fresh = (role: string, user: string) => new OfficeView({ t, money: (n) => `$${(n / 100).toFixed(2)}`, icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role, user, today: "2026-11-20", taxBp: () => 1800,
   chat: { number: String, dayText: (d) => d, lang: () => "en", langName: () => "English", country: () => "RW", online: () => true, redraw: () => undefined, run: () => undefined, ready: () => [] } });
@@ -924,7 +924,7 @@ test("E-invoices wait until the country is ready; the sample shows every state a
   const none = X.unsent()[0]!; v.input("of:ei:who", "u-amina"); v.act(`of:ei:send:${none.no}`); assert.equal(v.ei.note!.text, EN["ei_ok_sent"]); v.act(`of:ei:send:${none.no}`); assert.equal(v.ei.note!.text, EN["ei_why_twice"]);
   v.input("of:ei:tax", ""); clean();
 });
-test("Bills received are drafts until a person confirms; an e-invoice's figures cannot be typed over", () => {
+test("Bills received are drafts until a person confirms; an e-invoice's figures cannot be typed over", async () => {
   const v = view(), clean = (): string => { const h = v.draw("lynkacc", "ap_bills_in").replace(/MISSING:st_\w+/g, ""); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };   // the five state words live in the shell's own words
   assert.ok(clean().includes(EN["bi_net_soon"]!)); assert.ok(clean().includes(EN["bi_reader_soon"]!));
   v.act("of:bn:sample"); const h = clean(); assert.ok(h.includes(EN["bi_sample_on"]!)); assert.ok(h.includes(EN["bi_fetch"]!));
@@ -935,7 +935,7 @@ test("Bills received are drafts until a person confirms; an e-invoice's figures 
   v.act(`of:bn:open:${p.id}`); assert.ok(clean().includes(EN["bi_mark"]!)); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_why_check"]); assert.equal(v.acc.books.bills.length, bills + 1);
   v.input("of:bn:f:total", "2750.00"); v.act("of:bn:agree:total"); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_ok_confirmed"]); assert.equal(v.acc.books.bills.length, bills + 2);
   const u = X.waiting()[0]!; v.act(`of:bn:open:${u.id}`); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_why_supplier"]); v.input("of:bn:f:reason", "not_ours"); v.act("of:bn:refuse"); assert.equal(X.waiting().length, 0);
-  assert.equal(v.bn.fileIn("of:bn:photo", new TextEncoder().encode("a,b")), true); assert.equal(v.bn.note!.text, EN["bi_why_type"]); clean();
+  assert.equal(await v.bn.fileIn("of:bn:photo", new TextEncoder().encode("a,b")), true); assert.equal(v.bn.note!.text, EN["bi_why_type"]); clean();
 });
 test("Go live: a pack moved to the business's own settings changes its pipeline, its case kinds and what a company's page shows", () => {
   const v = view(), S = v.gv.S, acc = S.sv.crm.addAccount({ name: "Hill Farms", country: "KE" }, "u-owner").id!;

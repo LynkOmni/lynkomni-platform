@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "es ist eine einzelne Rechnung",
   "rd_m_reference": "die Zahlung nennt die Rechnung",
   "rd_mine": "Eigene Daten verwenden",
+  "rd_near": "Vielleicht hier:",
   "rd_no_words": "Nicht aus dem Dokument",
   "rd_none": "Kein Vorschlag. Ohne genügend frühere Einträge wird nichts vorgeschlagen.",
   "rd_none_unusual": "Nichts Ungewöhnliches gefunden.",

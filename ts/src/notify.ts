@@ -12,7 +12,8 @@ import type { Icon, T } from "./shell.js";
 
 export type Priority = "critical" | "high" | "normal" | "low";
 export interface Line { nid: string; kind: string; title: string; body?: string; at: number; count?: number; read?: boolean; seen?: boolean; record?: string;
-  actions?: { id: string; label: string }[]; doneBy?: string; acknowledged?: boolean; business?: string }
+  actions?: { id: string; label: string }[]; doneBy?: string; acknowledged?: boolean; business?: string;
+  /** A code or LynkOmni link that may be taken from the top bar without opening the app (NOTICE point 149; ts/src/noticebeside.ts mayCopyFrom decides). */ copy?: { what: string; value: string; private?: boolean } }
 
 export const kindOf = (kind: string) => MESSAGES.kinds[kind];
 

@@ -66,7 +66,7 @@ const installCard = (): string => {
   if (!lateReady()) { if (!noteAsked) { noteAsked = true; whenLate(() => redraw()); wantLate(); } return ""; }                    // this page alone asks for the later part; its other cards are there already
   const why = light().on && light().why !== "choice" ? light().why : null, to = NOTE.dayWas(why !== null, light().on ? "lite" : "full");
   if (to && !(NOTE.c.said["install_card"] ?? []).length) return late<typeof switchCardT>("switchCardHtml")(to, t);
-  if (APP.installed) return late<typeof installedT>("installedHtml")(t);
+  if (APP.installed) return late<typeof installedT>("installedHtml")(t, "site:app");
   const o = NOTE.installNow(why, APP.canInstall, { opened: true }); return o ? late<typeof installCardT>("installCardHtml")(NOTE, o, t, { qr: o.way === "qr" ? qrSvg("https://lynkomni.com/download", t("nx_i_qr"), esc) : "" }) : "";
 };
 const PRACTICE: DemoVote = madeLater((): DemoVote => new (late<typeof DemoVote>("DemoVote"))());                           // the demo vote: worked out on this device, never kept or sent
@@ -122,8 +122,13 @@ const orbitLook = (L: SiteLook): OrbitSiteLook => ({ t: (k, v) => t(k, v), money
   ready: menuOrder((DATA.site.industries ?? []).map((x) => ({ id: x.id, label: t(`ws_ind_${x.id}`), families: x.families })), S.lang).map((x) => ({ id: x.id, name: x.label, families: x.families })), tier: (id) => t(`ws_tier_${id}`), mark: (f) => { const p = DATA.site.products.find((x) => x.family === f); return p ? siteMarkOf(L, p) : ""; } });
 /** The product whose page this is, or whose document a template makes, when it has paid plans of its own to add. */
 const orbitHere = (): string | undefined => DATA.site.products.find((p) => (p.page === S.path || p.family === DATA.site.templates?.find((x) => x.path === S.path)?.family) && p.tiers.includes("plus") && !p.soon)?.family;
-const orbitNow = (L: SiteLook): SiteLook["orbit"] => { if (lateReady()) { const o = orbitLook(L); return { small: ORBIT.small(o), panel: ORBIT.panel(o), band: S.path === "/" ? ORBIT.band(o) : "", ...(S.path === "/pricing" ? { mix: ORBIT.mixer(o, DATA.site.groups.map((g) => ({ id: g.id, name: t(`ws_g_${g.id}`), families: g.families }))) } : {}), ...(orbitHere() ? { beside: `<div class="ob-besidebox">${ORBIT.beside(o, orbitHere()!)}</div>` } : {}) }; }
-  return { small: `<span class="ob-small" data-due><span class="ob-mini" aria-hidden="true"></span><span class="ob-words" data-names="off"><small>LynkSaver</small><strong>${esc(t("sb_short_zero", { pct: new Intl.NumberFormat(L.locale, { style: "percent" }).format(.25) }))}</strong></span></span>`, panel: "", band: S.path === "/" ? `<div class="ob-large"><div class="ob-stage"></div><div class="ob-cap ob-wait"></div></div>` : "", ...(S.path === "/pricing" ? { mix: `<div class="ob-mixer">${skeletonHtml("table", t("loading"), 8)}</div>` } : {}), ...(orbitHere() ? { beside: `<div class="ob-besidebox"></div>` } : {}) }; };
+/** The mixer stands far down the page and works out some eighty prices, so a press on Pricing never waits for it: the page shows first and the
+ *  mixer takes its kept place right after. Back and Forward draw it at once, so the page stands where it stood. */
+let MIX_SOON = false;
+const MIX_WAIT = (): string => `<div class="ob-mixer">${skeletonHtml("table", t("loading"), 8)}</div>`, mixNow = (o: OrbitSiteLook): string => ORBIT.mixer(o, DATA.site.groups.map((g) => ({ id: g.id, name: t(`ws_g_${g.id}`), families: g.families })));
+function mixSoon(): void { requestAnimationFrame(() => setTimeout(() => { if (!MIX_SOON) return; MIX_SOON = false; const mix = $("#screen").querySelector(".ob-mixer"); if (mix && S.path === "/pricing" && lateReady()) { mix.outerHTML = mixNow(orbitLook(lookNow())); ORBIT.wire($("#screen")); } })); }
+const orbitNow = (L: SiteLook): SiteLook["orbit"] => { if (lateReady()) { const o = orbitLook(L); return { small: ORBIT.small(o), panel: ORBIT.panel(o), band: S.path === "/" ? ORBIT.band(o) : "", ...(S.path === "/pricing" ? { mix: MIX_SOON ? MIX_WAIT() : mixNow(o) } : {}), ...(orbitHere() ? { beside: `<div class="ob-besidebox">${ORBIT.beside(o, orbitHere()!)}</div>` } : {}) }; }
+  return { small: `<span class="ob-small" data-due><span class="ob-mini" aria-hidden="true"></span><span class="ob-words" data-names="off"><small>LynkSaver</small><strong>${esc(t("sb_short_zero", { pct: new Intl.NumberFormat(L.locale, { style: "percent" }).format(.25) }))}</strong></span></span>`, panel: "", band: S.path === "/" ? `<div class="ob-large"><div class="ob-stage"></div><div class="ob-cap ob-wait"></div></div>` : "", ...(S.path === "/pricing" ? { mix: MIX_WAIT() } : {}), ...(orbitHere() ? { beside: `<div class="ob-besidebox"></div>` } : {}) }; };
 const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, card: S.path === "/download" ? installCard() : "", installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
   demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, ...(lateReady() ? { vote: PRACTICE.view } : {}), tool: TOOL, tools: (id) => (lateReady() ? TOOLS.html(id, t, C.locale()) : ""), write: WRITE, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
@@ -192,6 +197,8 @@ function facts(): void {
     <dt>${esc(t("ws_f_data"))}</dt><dd><pre>${esc(JSON.stringify(f.data, null, 1) ?? "")}</pre></dd></dl>`;
   $("#factsHead").textContent = t("ws_facts");
 }
+/** What of the very first page is still to be drawn: everything below its opening. */
+let REST: (() => void) | null = null;
 function draw(): void {
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); if (light().on) el.setAttribute("data-mode", "lite"); else el.removeAttribute("data-mode");
   const due = docsDue(S.path) ? docsWait(el) : ""; if (due === null) return;
@@ -199,23 +206,19 @@ function draw(): void {
   const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${due ? due : S.path === "/feedback" ? feedbackPageHtml() : S.path.startsWith("/feedback/") ? ideaPageHtml(S.path) ?? sitePageHtml(DATA.site, look(), S.path) : ((isNews(S.path) ? newsHtml(blogPage(), letters(), S.path) : S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : docsHtml(S.path)) ?? sitePageHtml(DATA.site, look(), S.path) + productIdeas())}</main>`;
   // The footer stays where it is while only the header and the page change (speed budget: a tap never lays the footer out again);
   // a new language, theme or country draws everything.
+  // The very first time, only what stands above the fold is drawn: the header and the page's opening. The rest of a long home page and its footer follow right after (REST), before the page calls itself ready.
+  const opening = !el.firstElementChild && !HOSTED && S.path === "/" && !document.documentElement.dataset["shown"] ? top.indexOf("</section>", top.indexOf("<main ")) : -1, cut = opening < 0 ? 0 : opening + "</section>".length;
+  REST = null;
   const page = el.querySelector<HTMLElement>(":scope > .ws-page"), live = page?.querySelector<HTMLElement>(":scope > footer.mainfoot"), liveKey = `${S.lang}|${S.dark}|${C.pack().code}`;
   if (page && live && FOOT.live === liveKey) {
     const tpl = document.createElement("template"); tpl.innerHTML = top;
     [...page.children].forEach((c) => { if (c !== live) c.remove(); });
     page.insertBefore(tpl.content, live);
-  } else { el.innerHTML = `<div class="ws-page">${top}${footer()}</div>`; FOOT.live = liveKey; }
+  } else if (cut) { el.innerHTML = `<div class="ws-page">${top.slice(0, cut)}</main></div>`; REST = () => { el.querySelector("#main")!.insertAdjacentHTML("beforeend", top.slice(cut, -"</main>".length)); el.querySelector(".ws-page")!.insertAdjacentHTML("beforeend", footer()); FOOT.live = liveKey; REST = null; STOP?.(); wire(el, false); }; }
+  else { el.innerHTML = `<div class="ws-page">${top}${footer()}</div>`; FOOT.live = liveKey; }
   const again = DRAWN === `${S.path}|${S.lang}|${S.dark}`; DRAWN = `${S.path}|${S.lang}|${S.dark}`;
   if (HOSTED && FOLDER) for (const a of el.querySelectorAll<HTMLAnchorElement>("a[href^='/']")) { const h = a.getAttribute("href") ?? "/"; if (PATHS.inside(h) === h) a.setAttribute("href", PATHS.outside(h)); }   // links to copy or open in a new tab keep the language
-  STOP = wireSiteMotion({ root: el, scroller: el, still: () => light().on, locale: () => C.locale(), again,
-    onDemoTick: () => {                                               // the walkthrough moves to the next device; only it is redrawn
-      if (S.trying) return;
-      S.device = DEVICES_ORDER[(DEVICES_ORDER.indexOf(S.device) + 1) % DEVICES_ORDER.length] ?? "phone";
-      const box = el.querySelector("[data-demo] > .ws-dev"); if (box) box.outerHTML = productDemoHtml(DATA.site, look(), S.path);
-    } });
-  wireEmails(el, { t, onEmail: (id, v) => { if (id === "blEmail") { BP.sub.email = v.text; BP.sub.valid = v.valid; } else if (id === "nlEmail") { letters().email = v.text; letters().valid = v.valid; } else NEWS.text = v.text; } });
-  if (lateReady()) ORBIT.wire(el);
-  wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
+  wire(el, again);
   const win = $("#win"); win.dataset["device"] = S.shown; win.setAttribute("data-turn", S.shown === "phone" ? (S.turn ?? "upright") : "upright");
   applyLayout(el, layoutFor(DEVICES, SITE_VIEW ? { interface: S.shown === "phone" ? "phone.touch" : "computer.pointer", width: window.innerWidth, height: window.innerHeight }
     : S.shown === "phone" ? turnedShape(S.turn ?? "upright", { interface: "phone.touch", width: 390, height: 844 }) : { interface: "computer.pointer", width: 1280, height: 800 }));
@@ -225,13 +228,25 @@ function draw(): void {
   facts();
   pageWaiting(WAIT, S, el, t, draw);
 }
+/** Movement, the email box and the links out, for everything that stands on the page now. */
+function wire(el: HTMLElement, again: boolean): void {
+  STOP = wireSiteMotion({ root: el, scroller: el, still: () => light().on, locale: () => C.locale(), again,
+    onDemoTick: () => {                                               // the walkthrough moves to the next device; only it is redrawn
+      if (S.trying) return;
+      S.device = DEVICES_ORDER[(DEVICES_ORDER.indexOf(S.device) + 1) % DEVICES_ORDER.length] ?? "phone";
+      const box = el.querySelector("[data-demo] > .ws-dev"); if (box) box.outerHTML = productDemoHtml(DATA.site, look(), S.path);
+    } });
+  wireEmails(el, { t, onEmail: (id, v) => { if (id === "blEmail") { BP.sub.email = v.text; BP.sub.valid = v.valid; } else if (id === "nlEmail") { letters().email = v.text; letters().valid = v.valid; } else NEWS.text = v.text; } });
+  if (lateReady()) ORBIT.wire(el);
+  wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
+}
 /** Back and Forward (NAVIGATION UPDATE 102): every page has its own address and every move goes through the one shared
  *  history part. The full-screen copy runs on the real browser's history (the address after the #); the framed emulator on
  *  its own in-memory history with the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons. */
 let TRAIL: BrowserTrail;
 function open(path: string, scroll: number): void {
   TOOL.v = {}; TOOL.asked = null; Object.assign(REAL, { text: "", asked: null, what: "", where: "", state: "" });
-  S.path = path; S.menu = false; SET.open = false; CB.open = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; draw();
+  S.path = path; S.menu = false; SET.open = false; CB.open = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; MIX_SOON = path === "/pricing" && lateReady(); draw(); if (MIX_SOON) mixSoon();
   $("#main")?.focus({ preventScroll: true });
   restoreScroll(scroll);
 }
@@ -345,7 +360,8 @@ function main(): void {
   let kept: { lang?: string; country?: string; light?: string; code?: string } = {};
   try { kept = JSON.parse(keptValue(KEPT) ?? "{}") as typeof kept; } catch { /* unreadable: the usual start */ }
   CODE = typeof kept.code === "string" ? kept.code : ""; whenLate(() => { DOCS.input(docsHost(), "code", CODE); }); SET.choice = liteChoice(kept.light); if (kept.country && DATA.packs[kept.country]) S.country = kept.country;
-  const start = (): void => { panel(); draw(); fit(); void APP.start(); void freeSpace().then((mb) => { if (mb === undefined) return; const was = light().on; SET.facts = { ...SET.facts, storage_mb: mb }; if (light().on !== was) redraw(); }); };
+  // the visitor's page first: the review panel beside it is drawn right after it, before the page calls itself ready, so its lists of countries and languages never hold up the first screen
+  const beside = (): void => { REST?.(); panel(); $(".panel").style.visibility = ""; }, start = (): void => { $(".panel").style.visibility = "hidden"; draw(); fit(); if (document.documentElement.dataset["shown"]) beside(); else (window as Window & { __rest?: () => void }).__rest = beside; void APP.start(); void freeSpace().then((mb) => { if (mb === undefined) return; const was = light().on; SET.facts = { ...SET.facts, storage_mb: mb }; if (light().on !== was) redraw(); }); };
   // the published page speaks the language of its address; only the installed app opens in the language the person chose
   const byAddress = Object.keys(DATA.i18n).find((l) => folderOf(l) !== "" && folderOf(l) === FOLDER), mine = kept.lang && kept.lang in DATA.i18n ? kept.lang : "en";
   const own = HOSTED ? byAddress ?? (matchMedia("(display-mode: standalone)").matches ? mine : "en") : mine;

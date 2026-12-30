@@ -7,6 +7,7 @@
  *  the weekly digest only to subscribers who chose it (letterFor, digest) and never sends an empty digest. Feeds, the sitemap
  *  and IndexNow follow every publish. Reading figures are own totals with groups under 5 hidden. Times are whole milliseconds
  *  since 1970; nothing here is a decimal. */
+import { blPlain } from "./blogmarks.js";
 import { BLOG, BLOG_COMPETITORS, BLOG_RETIRED } from "./blog.generated.js";
 
 const BR = BLOG;
@@ -73,17 +74,6 @@ export interface BlSaved { key: string; slug: string; title: string; description
 
 const WORD = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
 export const blWords = (s: string): string[] => s.match(WORD) ?? [];
-/** The marks a writer may use inside a text: **bold**, *italic* and [words](address). Anything else is shown as typed. */
-export type BlMark = { m: "text" | "bold" | "italic"; text: string } | { m: "link"; text: string; href: string };
-const MARKS = new RegExp("\\[([^\\]]+)\\]\\((/[^)\\s]*|https://[^)\\s]+)\\)|\\*\\*([^*]+)\\*\\*|\\*([^*\\s][^*]*)\\*", "g");
-export function blMarks(s: string): BlMark[] {
-  const out: BlMark[] = []; let at = 0;
-  for (const m of s.matchAll(MARKS)) { if (m.index > at) out.push({ m: "text", text: s.slice(at, m.index) }); out.push(m[1] !== undefined ? { m: "link", text: m[1], href: m[2]! } : m[3] !== undefined ? { m: "bold", text: m[3] } : { m: "italic", text: m[4]! }); at = m.index + m[0].length; }
-  if (at < s.length || !out.length) out.push({ m: "text", text: s.slice(at) });
-  return out;
-}
-/** A text without its marks, for reading time, answers, feeds and a saved copy. */
-export const blPlain = (s: string): string => blMarks(s).map((x) => x.text).join("");
 /** A table typed as lines with | between the columns: every row as wide as the first, empty lines left out. */
 export function blRows(s: string): string[][] { const r = s.split("\n").map((x) => x.trim()).filter(Boolean).map((x) => x.replace(/^\||\|$/g, "").split("|").map((c) => c.trim())), w = r[0]?.length ?? 0; return r.map((x) => Array.from({ length: w }, (_, i) => x[i] ?? "")); }
 /** What changed between two versions: the texts that went and the texts that came, in their own order. */

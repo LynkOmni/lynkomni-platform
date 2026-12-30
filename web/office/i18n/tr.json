@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "tek bir fatura",
   "rd_m_reference": "ödemede fatura belirtilmiş",
   "rd_mine": "Kendi kayıtlarımı kullan",
+  "rd_near": "Belki burada:",
   "rd_no_words": "Belgeden değil",
   "rd_none": "Öneri yok. Yeterli geçmiş kayıt olmadan hiçbir şey önerilmez.",
   "rd_none_unusual": "Olağan dışı bir şey bulunmadı.",

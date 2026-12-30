@@ -1,10 +1,10 @@
-"""Johnny's NOTICE tasks NTF-01 to NTF-60 (owner, 25 December 2026; beat the leader, blueprint 112). NTF-01 to NTF-44 here, NTF-45 to
-NTF-60 (sounds, offline and the browser) in ts/test/johnny_ntf.test.ts. Every expected figure is worked by hand beside it; people, shops
+"""Johnny's NOTICE tasks NTF-01 to NTF-68 (owner, 25 and 29 December 2026; beat the leader, blueprint 112). NTF-01 to NTF-44 here, NTF-45 to
+NTF-60 (sounds, offline and the browser), NTF-61, 62, 66 and 67 in ts/test/johnny_ntf.test.ts. Every expected figure is worked by hand beside it; people, shops
 and figures are invented."""
 import json, os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from core import notice as N, notice_functions as F  # noqa: E402
+from core import lite as LT, notice as N, notice_device as ND, notice_functions as F  # noqa: E402
 from services import web_push as W  # noqa: E402
 from services.messages import Notifier  # noqa: E402
 from services.notice_care import NoticeCare  # noqa: E402
@@ -279,6 +279,47 @@ class EveryService(Desk):
     def test_ntf44_every_function_and_link_answers_and_nothing_costs(self):
         """At least 205 messages + 321 automations + 109 LynkAssist skills (105 and the 4 of NOTICE) + 59 trackers + the pop-ups: each answers 9 questions; each of the 163 links says tells, tells quietly or tells nobody and why."""
         c = F.counts(); self.assertEqual(sum(x for k, x in c["functions"].items() if k in ("message", "automation", "skill", "tracker") and x >= {"message": 205, "automation": 321, "skill": 109, "tracker": 59}[k]), sum(c["functions"][k] for k in ("message", "automation", "skill", "tracker"))); self.assertGreaterEqual(sum(c["links"].values()), 163); self.assertEqual(F.problems(), [])
+
+
+class OneDevice(Desk):
+    def test_ntf63_the_page_s_own_program_failed(self):
+        """1 order to 3 phones (Chrome, Firefox, Safari): 3 letters, 1 of them with a part the browser can show alone; that part says only the
+        plain line, never the order; all 3 letters still hold the words for LynkOmni's own program. Taking it back is silent, on 1 of 3 again.
+        The phones speak French, so the plain line does. An address of another company can never be the home of a device."""
+        w, keys = W.WebPush(W.new_key(), "hello@lynkomni.com"), {}
+        for d, at in (("chrome", "https://fcm.googleapis.com/fcm/send/1"), ("firefox", "https://updates.push.services.mozilla.com/wpush/v2/1"), ("safari", "https://web.push.apple.com/1")): k, p, a = device(); keys[at] = (k, a); w.join("ama", d, at, p, a, "fr")
+        read = lambda sent: [json.loads(opened(b, *keys[at])) for at, _, b in sent]
+        w.send("ama", "order_step", w.message("order_step", WORDS, "/orders/7", "7", chosen="full"), T0); got = read(w.transport.sent); alone = [g["notification"] for g in got if "web_push" in g]
+        self.assertEqual((len(got), len(alone), [g["b"] for g in got]), (3, 1, ["On the way"] * 3)); self.assertEqual((alone[0]["title"], alone[0]["body"], alone[0]["navigate"], alone[0]["silent"]), ("LynkOmni", "LynkOmni a des nouvelles pour vous.", "https://account.lynkomni.com/orders/7", False)); self.assertNotIn("On the way", json.dumps(alone))
+        w.transport.sent.clear(); w.send("ama", "order_step", w.message("order_step", WORDS, "/orders/7", "7", take_back=True), T0); over = [g["notification"] for g in read(w.transport.sent) if "web_push" in g]; self.assertEqual([(o["body"], o["silent"], o["tag"]) for o in over], [("C'est terminé.", True, alone[0]["tag"])])
+        for bad in ("https://evil.example", "https://lynkomni.com.evil.example", "http://account.lynkomni.com", "https://account.lynkomni.com/x"): self.assertRaises(ValueError, w.join, "ama", "x", "https://web.push.apple.com/2", p, a, "fr", bad)
+
+    def test_ntf64_a_phone_that_will_be_too_old_on_30_june(self):
+        """Opened every day from 1 December 2026 to 31 July 2027. 183 days before 30 June 2027 is 29 December 2026 (30 June is day 181 of 2027, and 2
+        days more). From there every 30 days: 29 Dec, 28 Jan, 27 Feb, 29 Mar, 28 Apr, 28 May, 27 Jun, 27 Jul = 8 times, the last one after the day."""
+        import datetime as dt
+        end, said, day = [{"browser": "safari", "below": 17, "on": "2027-06-30"}], [], dt.date(2026, 12, 1)
+        while day <= dt.date(2027, 7, 31):
+            x = ND.too_old("safari", 16, day.isoformat(), said[-1][0] if said else None, end)
+            if x: said.append((day.isoformat(), x["days"]))
+            day += dt.timedelta(days=1)
+        self.assertEqual([d for d, _ in said], ["2026-12-29", "2027-01-28", "2027-02-27", "2027-03-29", "2027-04-28", "2027-05-28", "2027-06-27", "2027-07-27"]); self.assertEqual([n for _, n in said], [183, 153, 123, 93, 63, 33, 3, -27]); self.assertIsNone(ND.too_old("safari", 17, "2027-06-01", None, end))
+
+    def test_ntf65_two_days_abroad_on_an_expensive_line(self):
+        """Day 1: offered once, switched on, stays on at the 2 next looks, ends by itself on the hotel's Wi-Fi. Back on the street it is not
+        offered again that day. Day 2: offered, refused once, quiet for the rest of the day. 2 offers in 9 looks; at home on mobile data 0."""
+        looks, started, said, got = [("d1", "mobile", "on"), ("d1", "mobile", ""), ("d1", "mobile", ""), ("d1", "wifi", ""), ("d1", "mobile", ""), ("d2", "wifi", ""), ("d2", "mobile", "no"), ("d2", "mobile", ""), ("d2", "mobile", "")], None, None, []
+        for day, line, does in looks:
+            r = LT.light_day(day, line, False, started, said); started = r["started"]; got.append(r["state"])
+            if does: started, said = (day if does == "on" else None), day
+        self.assertEqual(got, ["offer", "on", "on", "none", "none", "none", "offer", "none", "none"]); self.assertEqual(LT.light_day("d1", "mobile", True)["state"], "none"); self.assertEqual(LT.light_day("d2", "mobile", True, started="d1")["state"], "none")
+
+    def test_ntf68_what_the_copy_icon_may_take_from_the_top_bar(self):
+        """8 lines come in: a tracking code, a pick-up code and LynkOmni's own link may be copied = 3. Not: a sign-in code, a payout, a clinic's order, a
+        stranger's link that ends like ours, and the same tracking code while the screen is locked = 5."""
+        L = [("order_step", "tracking_code", "LYNK-7Q2", "full"), ("order_step", "pickup_code", "4821", "full"), ("order_step", "link", "https://pay.lynkomni.com/i/7", "full"), ("new_sign_in", "pickup_code", "918273", "full"), ("payout_failed", "tracking_code", "P-1", "full"),
+             ("health_order_ready", "pickup_code", "77", "full"), ("order_step", "link", "https://pay.lynkomni.com.evil.example/i/7", "full"), ("order_step", "tracking_code", "LYNK-7Q2", "neutral")]
+        self.assertEqual([ND.may_copy(k, w, v, words, False, ("pay.lynkomni.com",)) for k, w, v, words in L], [True] * 3 + [False] * 5)
 
 
 if __name__ == "__main__":

@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "이 기기 설정하기",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "짧은 단계 몇 개를 거친 뒤 소리가 울리는 시험을 합니다. 언제든지 멈출 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "이 기기를 다른 사람에게 주기",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "내 알림, 소리, 선택, 초안, 로그인이 이 기기에서 사라집니다. 계정은 그대로 남습니다."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "소리 선택",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -121,6 +137,46 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "여기에서 질문을 열고 아직 해결되지 않았나요 항목을 선택하세요. 질문한 내용과 읽은 글이 함께 전달됩니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "예약은 어떻게 취소하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "예약을 열고 취소를 선택하세요. 동의하기 전에 무엇을 돌려받는지 볼 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "주문한 물건이 오지 않았어요. 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "주문을 열고 가게에 알리세요. 48시간 안에 답이 없으면 LynkSupport의 담당자가 결정합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "환전할 때 LynkOmni가 내 돈을 보관하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. 허가받은 파트너가 돈을 옮기며, 그 파트너의 답이 있어야만 환전이 끝납니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "인터넷 없이도 지도가 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네. 인터넷이 될 때 그 지역을 휴대폰에 내려받으세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "우리 아이의 학교 기록은 누가 볼 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "기록이 필요한 학교 직원과, 학교와 법이 허용한 부모 또는 보호자입니다."
    }
   },
   {

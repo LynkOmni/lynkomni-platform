@@ -6,17 +6,19 @@
  *  the answer 503 with the time to try again, never by a mark in the page that could take an address out of search.
  *      node web/maintenance.mjs            writes web/site/maintenance/index.html (after tsc of ts/)
  *      node web/maintenance.mjs --check    fails when it is out of date (tests/test_maintenance_page.py) */
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), read = (...p) => readFileSync(join(ROOT, ...p), "utf8");
+/** The logo of the place web-header, from the brand module. */
+const logo = (theme) => execFileSync("python3", ["-c", "import brand,sys; a = brand.for_surface('web-header', sys.argv[1], 140); print(brand.svg_text(a.id, a.variant), end='')", theme], { cwd: ROOT, encoding: "utf8" });
 const { maintenanceHtml } = await import("../ts/dist/src/maintview.js"), { SWITCHES } = await import("../ts/dist/src/switches.generated.js");
 const scripts = JSON.parse(read("design", "fonts", "scripts.v1.json")).languages;
 const words = {}; for (const f of readdirSync(join(ROOT, "web", "switches", "i18n")).sort()) { const p = JSON.parse(read("web", "switches", "i18n", f)); words[p.lang] = p.texts; }
 const en = JSON.parse(read("web", "switches", "strings.en.json")); words.en ??= en;
-const place = JSON.parse(read("brand", "surfaces.v1.json")).surfaces.find((x) => x.id === "web-header"), mark = JSON.parse(read("brand", "vendor", "brand.json")).assets[place.choose[0].asset], logo = (v) => read("brand", "vendor", mark.variants[v].svg);
 const OF = "LynkOmni", used = new Set(["sw_ready", "sw_look", "sw_late", "sw_better", "sw_back"]);
 const drawn = maintenanceHtml({ what: "everything", position: "off", why: "\u0001why", late: false, back_at: 0 }, false, true, { t: (k) => `\u0001${k}`, esc: (s) => s, icon: () => "", logo: "\u0001logo", time: () => "\u0001time", name: () => OF });
 let body = drawn.replace(/<button[^>]*data-act="mt:tell"[^>]*>[^<]*<\/button>/, "").replace(/<button[^>]*data-act="mt:status"[^>]*>([^<]*)<\/button>/, '<a class="mt-see" href="https://status.lynkomni.com">$1</a>')

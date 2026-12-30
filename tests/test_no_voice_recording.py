@@ -11,7 +11,6 @@ LEFT = {
     "CHAT": {"web/chat:ch_sign_recording", "web/chat:ch_record", "web/office:cw_k_voice", "web/office:cw_tidy_rule", "web/office:cw_cl_vm",
              "web/emulators/account-site:pc_card_voice_note", "web/emulators/merchant-phone:card_voice_note", "web/emulators/merchant-phone:ta_voice_note"},
     "SUPPORT": {"web/emulators/support-page:sup_x_voice", "web/emulators/support-page:sup_nd_voice", "web/emulators/support-desk:sud_x_voice", "web/emulators/support-desk:sup_nd_voice"},
-    "LynkRian": {"ts/src/rianspeech.ts"},
     "NOTICE": {"ts/src/soundview.ts"},
 }
 

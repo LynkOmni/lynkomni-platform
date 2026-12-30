@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Seti lenei masini",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ni nai laasaga pupuu, sosoo ai ma se faʻataʻitaʻiga e tatagi. E mafai ona e taofi i soʻo se taimi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Avatu lenei masini i se isi tagata",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O au faʻasilasilaga, leo, filifiliga, tusiga e leʻi uma ma lau saini i totonu e ō ese mai lenei masini. E tumau pea lau teugatupe e pei ona iai."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Filifili au leo",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -121,6 +137,46 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Tatala se fesili iinei ma filifili O e manaʻomia pea se fesoasoani. O le mea na e fesili ai ma le mea na e faitauina e alu faʻatasi ma oe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faʻapefea ona ou faʻaleaogaina se faʻapolopolo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tatala lau faʻapolopolo ma filifili Faʻaleaoga. E te vaʻai i le mea e toe maua a o leʻi e ioe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E leʻi taunuʻu laʻu oka. O le ā se mea e mafai ona ou faia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tatala le oka ma taʻu i le faleʻoloa. Afai e le tali i totonu o itula e 48, e faia le faaiuga e se tagata o le LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E taofia e LynkOmni laʻu tupe pe a ou fesuiaʻi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Leai. O se paʻaga laiseneina na te faʻagaoioia le tupe, ma naʻo lana lava tali e maeʻa ai se fesuiaʻiga."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E galue le faʻafanua e aunoa ma le initaneti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ioe. La mai le eria i lau telefoni a o iai pea le initaneti."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O ai e mafai ona vaʻai i faʻamaumauga a laʻu tama i le aʻoga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O tagata faigaluega a le aʻoga e manaʻomia, ma mātua po o tausi tamaiti e faʻatagaina e le aʻoga ma le tulafono."
    }
   },
   {

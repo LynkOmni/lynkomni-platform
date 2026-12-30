@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "請求書は 1 件だけ",
   "rd_m_reference": "支払いに請求書番号がある",
   "rd_mine": "自分の記録を使う",
+  "rd_near": "おそらくここ：",
   "rd_no_words": "文書にはありません",
   "rd_none": "提案はありません。過去の記録が足りない場合は何も提案しません。",
   "rd_none_unusual": "普段と違うものはありません。",

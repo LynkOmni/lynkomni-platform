@@ -87,6 +87,16 @@
     "Nothing came? Look in the device's settings at notifications, focus mode and battery saving."
    ],
    [
+    "set_device",
+    "Set up this device",
+    "A few short steps, then a test that rings. You can stop at any time."
+   ],
+   [
+    "give_device",
+    "Give this device to someone else",
+    "Your notifications, sounds, choices, drafts and sign-in leave this device. Your account stays as it is."
+   ],
+   [
     "sounds_choose",
     "Choose your sounds",
     "LynkOmni uses this device's own sounds. Choose any sound for each group and change it as you like. Your sounds stay on this device."
@@ -100,6 +110,31 @@
     "reach_person",
     "How do I reach a person?",
     "Open a question here and choose Still stuck. What you asked and what you read go with you."
+   ],
+   [
+    "booking_cancel",
+    "How do I cancel a booking?",
+    "Open your booking and choose Cancel. You see what you get back before you say yes."
+   ],
+   [
+    "order_missing",
+    "My order has not arrived. What can I do?",
+    "Open the order and tell the shop. If it does not answer in 48 hours, a person at LynkSupport decides."
+   ],
+   [
+    "exchange_money",
+    "Does LynkOmni hold my money when I exchange it?",
+    "No. A licensed partner moves the money, and only the partner's own answer completes an exchange."
+   ],
+   [
+    "map_offline",
+    "Does the map work without internet?",
+    "Yes. Download the area to your phone while you still have internet."
+   ],
+   [
+    "child_records",
+    "Who can see my child's school records?",
+    "The school staff who need them, and the parents or guardians whom the school and the law allow."
    ],
    [
     "meet_buyer",
@@ -3505,6 +3540,46 @@
       "bp_msg_line",
       {
        "n": 1,
+       "title": "Set up this device"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "Give this device to someone else"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
        "title": "Choose your sounds"
       }
      ],
@@ -3538,46 +3613,6 @@
     "action": null
    },
    {
-    "input": "9",
-    "screen": "articles",
-    "page": [
-     [
-      "bp_msg_line",
-      {
-       "n": 1,
-       "title": "How do I reach a person?"
-      }
-     ],
-     [
-      "bp_msg_line",
-      {
-       "n": 2,
-       "title": "How do I meet a buyer or seller safely?"
-      }
-     ],
-     [
-      "ch_more",
-      {
-       "n": "9"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
     "input": "3",
     "screen": "articles",
     "page": [
@@ -3585,14 +3620,14 @@
       "bp_msg_line",
       {
        "n": 1,
-       "title": "How do I reach a person?"
+       "title": "Choose your sounds"
       }
      ],
      [
       "bp_msg_line",
       {
        "n": 2,
-       "title": "How do I meet a buyer or seller safely?"
+       "title": "How do I know if a service has a problem?"
       }
      ],
      [
@@ -3624,7 +3659,7 @@
      [
       "bp_msg_read",
       {
-       "title": "Open a question here and choose Still stuck. What you asked and what you read go with you."
+       "title": "LynkOmni uses this device's own sounds. Choose any sound for each group and change it as you like. Your sounds stay on this device."
       }
      ],
      [

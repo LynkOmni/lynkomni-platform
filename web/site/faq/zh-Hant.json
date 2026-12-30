@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "設定這部裝置",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "幾個簡短的步驟，然後做一次會響鈴的測試。您可以隨時停止。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "把這部裝置交給別人",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您的通知、聲音、選擇、草稿和登入會離開這部裝置。您的帳戶保持不變。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "選擇您的聲音",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -121,6 +137,46 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "在這裡開啟一個問題並選擇仍需協助。您問過和讀過的內容會隨您一起轉交。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "怎麼取消預訂？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "打開您的預訂，選擇「取消」。確認之前，您會看到能退回多少。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我的訂單沒有送到，怎麼辦？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "打開訂單並告訴店鋪。如果48小時內沒有回覆，由LynkSupport的工作人員決定。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "兌換時LynkOmni會保管我的錢嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不會。錢由持牌合作夥伴轉移，只有該合作夥伴的答覆才能完成兌換。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "沒有網路時地圖能用嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "能。請在還有網路時把該區域下載到手機。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "誰能看到我孩子的學校紀錄？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "需要這些紀錄的學校人員，以及學校和法律允許的父母或監護人。"
    }
   },
   {

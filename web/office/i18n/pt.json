@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "é uma única fatura",
   "rd_m_reference": "o pagamento cita a fatura",
   "rd_mine": "Usar meus próprios dados",
+  "rd_near": "Talvez aqui:",
   "rd_no_words": "Não consta no documento",
   "rd_none": "Nada a sugerir. Sem registros anteriores suficientes, nada é sugerido.",
   "rd_none_unusual": "Nada incomum encontrado.",

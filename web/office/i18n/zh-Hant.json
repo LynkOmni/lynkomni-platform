@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "只涉及一張發票",
   "rd_m_reference": "付款中寫明了發票",
   "rd_mine": "使用我自己的記錄",
+  "rd_near": "可能在這裡：",
   "rd_no_words": "並非來自文件",
   "rd_none": "沒有建議。過去的記錄不足時不會提出建議。",
   "rd_none_unusual": "未發現異常。",

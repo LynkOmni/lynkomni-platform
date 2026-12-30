@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Thiết lập thiết bị này",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vài bước ngắn, rồi một lần thử có chuông. Bạn có thể dừng bất cứ lúc nào."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Đưa thiết bị này cho người khác",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Thông báo, âm thanh, lựa chọn, bản nháp và phiên đăng nhập của bạn rời khỏi thiết bị này. Tài khoản của bạn vẫn giữ nguyên."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Chọn âm thanh của bạn",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -121,6 +137,46 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Mở một câu hỏi tại đây và chọn Vẫn cần trợ giúp. Điều bạn đã hỏi và bài bạn đã đọc sẽ đi cùng bạn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao để hủy đặt chỗ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mở đặt chỗ của bạn và chọn Hủy. Bạn thấy mình được hoàn lại gì trước khi đồng ý."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Đơn hàng của tôi chưa đến. Tôi có thể làm gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mở đơn hàng và báo cho cửa hàng. Nếu họ không trả lời trong 48 giờ, một người ở LynkSupport sẽ quyết định."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni có giữ tiền của tôi khi tôi đổi tiền không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Không. Đối tác có giấy phép chuyển tiền, và chỉ câu trả lời của đối tác mới hoàn tất việc đổi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bản đồ có dùng được khi không có internet không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Có. Hãy tải khu vực về điện thoại khi bạn còn internet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ai có thể xem hồ sơ học tập của con tôi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nhân viên nhà trường cần đến hồ sơ, và cha mẹ hoặc người giám hộ được nhà trường và pháp luật cho phép."
    }
   },
   {

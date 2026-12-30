@@ -95,7 +95,7 @@ class Emulators(unittest.TestCase):
         tokens = set(re.findall(r"(--[\w-]+)\s*:", read(os.path.join(ROOT, "design", "generated", "tokens.css"))))
         RUNTIME_VARS = {"--fit",         # emulator.ts fitToWidth: how much a device is shown smaller to fit the window
                         "--mp-under",    # mapview.ts: how tall the next-turn card is, so nothing on the map stands under it
-                        "--pf-n", "--pf-at",   # planfilm.ts: which seat of the little film a part is, and how far the film has run
+                        "--pf-at", "--pf-n",   # planfilm.ts: where a short film stands, and which picture of a row this is
                         "--mp-tools"}   # fleetmap.ts: how tall the tools under a narrow map are
         files = SOURCES + glob.glob(os.path.join(ROOT, "web", "device", "*.css")) + glob.glob(os.path.join(ROOT, "web", "shell", "*.css")) + [os.path.join(ROOT, "ts", "src", "emulator.ts")]
         for f in files:
@@ -115,6 +115,9 @@ class Emulators(unittest.TestCase):
             urls = set(re.findall(r"https?://[^\s\"')<\\]+", txt)) - {"http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink"}
             urls = {u for u in urls if not re.match(r"https://([a-z]+\.)?lynkomni\.com(/|\$|$)", u)}   # LynkOmni addresses may be shown (address bar, deep links), never loaded
             urls -= OFFICIAL_SOCIAL   # the footer links to LynkOmni's own official accounts (section 26 A); a link, never a load
+            urls = {u for u in urls if not u.startswith("https://${QUERY_REG.guests.address}")}   # the guest link of LynkQuery, on LynkOmni's own host (catalog/query.v1.json guests); shown and copied, never loaded
+            urls = {u for u in urls if not u.startswith("http://localhost")}   # a developer's own computer, in the words of LynkDev's command line (ts/src/devcli.ts); never loaded
+            urls -= {"https://${s}`"}   # LynkAds reads the site name out of an address a person typed without https:// (ts/src/adsiteview.ts new URL); never loaded
             urls -= {"https://schema.org"}   # the name of the page-data vocabulary search engines read (website, section 5); never loaded
             urls -= {"http://www.w3.org/2005/Atom", "https://jsonfeed.org/version/1.1"}   # names inside the Atom and JSON feeds LynkBlog writes (ts/src/bloglive.ts feeds, v0.205.0); never loaded
             urls -= {"http://www.opengis.net/kml/2.2", "http://www.topografix.com/GPX/1/1"}   # names inside the KML and GPX map files LynkMap writes (ts/src/mapwork.ts, MAP); never loaded
@@ -146,6 +149,7 @@ class Emulators(unittest.TestCase):
         self.assertNotIn("end-to-end", txt)
 
     @unittest.skipUnless(shutil.which("node") and shutil.which("tsc"), "node and tsc are needed to rebuild")
+    @unittest.skipIf(os.environ.get("LYNK_PAGES_CHECKED") == "typescript", "GitHub's TypeScript job builds every page and compares it; half an hour once is enough")
     def test_built_files_are_up_to_date(self):
         r = subprocess.run(["node", os.path.join(ROOT, "web", "build.mjs"), "--check"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

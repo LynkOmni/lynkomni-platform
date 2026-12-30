@@ -10,7 +10,8 @@
  *  1970 and time zones whole minutes; nothing here is a decimal. */
 import { LETTER } from "./letter.generated.js";
 import { BLOG, BLOG_COMPETITORS, BLOG_RETIRED } from "./blog.generated.js";
-import { blBodyWords, blFactValue, blHas, blTyped, blMarks } from "./bloglive.js";
+import { blBodyWords, blFactValue, blHas, blTyped } from "./bloglive.js";
+import { blMarks } from "./blogmarks.js";
 import type { BlBlock, BlogFacts } from "./bloglive.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 

@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Set up this device",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A few short steps, then a test that rings. You can stop at any time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Give this device to someone else",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your notifications, sounds, choices, drafts and sign-in leave this device. Your account stays as it is."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Choose your sounds",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -121,6 +137,46 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Open a question here and choose Still stuck. What you asked and what you read go with you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I cancel a booking?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open your booking and choose Cancel. You see what you get back before you say yes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "My order has not arrived. What can I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open the order and tell the shop. If it does not answer in 48 hours, a person at LynkSupport decides."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does LynkOmni hold my money when I exchange it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A licensed partner moves the money, and only the partner's own answer completes an exchange."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the map work without internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Download the area to your phone while you still have internet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who can see my child's school records?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The school staff who need them, and the parents or guardians whom the school and the law allow."
    }
   },
   {

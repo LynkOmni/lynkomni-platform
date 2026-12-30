@@ -299,7 +299,7 @@ export function muteHtml(reg: ChatRegister, look: ChatLook, muted: string | null
  *  (sounds, vibration, volume). Returns what was decided, so the screen always shows the matching sign. */
 export function playChat(reg: ChatRegister, snd: SoundSet, event: string, moment: SoundMoment, volume: "low" | "medium" | "high" = "medium"): { tone: string | null; vibrate: string | null; banner: boolean } {
   const out = chatSoundFor(reg, event, moment);
-  if (out.tone && event === "received") ringFor("messages", () => { if (out.tone !== "notification") playSound(snd, out.tone as Sound, { tones: true, vibration: false, volume }); }, { vibration: false });   // the sound the person chose for messages
+  if (out.tone && event === "received") ringFor("messages", () => { if (out.tone !== "notification") playSound(snd, out.tone as Sound, { tones: true, vibration: false, volume }); }, { vibration: false, beside: "support_request_received" });   // the sound the person chose for messages
   else if (out.tone && out.tone !== "notification") playSound(snd, out.tone as Sound, { tones: true, vibration: false, volume });
   if (out.vibrate && typeof navigator !== "undefined" && "vibrate" in navigator) { try { navigator.vibrate(snd.vibrate[out.vibrate] ?? []); } catch { /* no vibration on this device */ } }
   return out;

@@ -48,7 +48,7 @@
   "em_exchange_refunded": "Votre argent vous a été renvoyé",
   "em_fair_use_warning": "L'envoi de vos messages est ralenti",
   "em_health_appointment": "Vous avez un rendez-vous",
-  "em_health_appointment_missed": "Nous ne vous avons pas vu à votre rendez-vous",
+  "em_health_appointment_missed": "Vous avez manqué votre rendez-vous",
   "em_health_appointment_time": "Votre rendez-vous a une nouvelle heure",
   "em_health_card_opened": "Votre carte d'urgence a été ouverte",
   "em_health_consent_asked": "Nous attendons votre oui ou votre non",
@@ -98,7 +98,6 @@
   "em_passkey_removed": "Une clé d'accès a été retirée de votre compte",
   "em_payout_change_requested": "Un changement du compte qui reçoit votre argent est en attente",
   "em_please_sign": "Un document attend votre signature",
-  "em_print_report_ready": "Le rapport d'impression est prêt",
   "em_receipt": "Votre reçu",
   "em_recovery_attempts_blocked": "Nous avons bloqué des tentatives d'accès à votre compte",
   "em_recovery_cancelled": "La récupération du compte a été arrêtée",
@@ -124,6 +123,7 @@
   "em_vote_reminder": "Le vote se termine bientôt",
   "em_vote_results": "Les résultats du vote sont publiés",
   "em_vote_rules_changed": "Une règle du vote a changé",
-  "em_word": "Votre mot secret : {word}"
+  "em_word": "Votre mot secret : {word}",
+  "em_print_report_ready": "Le rapport d'impression est prêt"
  }
 }

@@ -66,7 +66,7 @@ class BlogRegister(unittest.TestCase):
     def test_engine_stands_alone(self):
         text = read("ts", "src", "bloglive.ts")
         imports = set(re.findall(r'^import [^;]*? from "\./([a-z0-9.]+)\.js";', text, re.M))
-        self.assertEqual(imports, {"blog.generated"}, "LynkBlog's engine brings in only its own register")
+        self.assertEqual(imports, {"blog.generated", "blogmarks"}, "LynkBlog's engine brings in only its own register and the reader of marks")
 
     def test_pages_only_from_blogview(self):
         for app in ("website", "blog-desk"):

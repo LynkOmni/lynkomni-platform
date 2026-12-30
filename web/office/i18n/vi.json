@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "chỉ có một hóa đơn",
   "rd_m_reference": "khoản thanh toán có ghi hóa đơn",
   "rd_mine": "Dùng dữ liệu của tôi",
+  "rd_near": "Có thể ở đây:",
   "rd_no_words": "Không có trong tài liệu",
   "rd_none": "Không có gợi ý. Nếu chưa đủ dữ liệu cũ thì không gợi ý gì.",
   "rd_none_unusual": "Không thấy gì bất thường.",

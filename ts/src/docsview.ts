@@ -8,7 +8,7 @@ import { menuOrder } from "./navigation.js";
 
 export interface DocsHost { t: DocT; lang: string; go: (id: string, label: string) => string; act: string; title?: boolean; /** Where the reader can send a request in practice, when the page has that. */ tryIt?: (api: string) => string; /** The way to a person, when the page has one. */ help?: string }
 /** A press on "On this page" moves to that part; the / key goes to the search, as long as nobody is typing. */
-if (typeof document !== "undefined") {
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest?.("[data-dx-jump]"), to = b && document.getElementById(b.getAttribute("data-dx-jump") ?? ""); if (to) { to.scrollIntoView({ block: "start" }); to.focus({ preventScroll: true }); } });
   document.addEventListener("keydown", (e) => { if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement).closest?.("input, textarea, select, [contenteditable]")) return; const f = document.getElementById("dxFind"); if (f) { e.preventDefault(); f.focus(); } });
 }

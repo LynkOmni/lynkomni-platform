@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "to jedna faktura",
   "rd_m_reference": "płatność podaje fakturę",
   "rd_mine": "Użyj moich danych",
+  "rd_near": "Być może tutaj:",
   "rd_no_words": "Nie z dokumentu",
   "rd_none": "Brak sugestii. Bez wystarczającej historii nic nie jest sugerowane.",
   "rd_none_unusual": "Nie znaleziono nic nietypowego.",

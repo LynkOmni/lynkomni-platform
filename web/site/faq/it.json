@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Configura questo dispositivo",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pochi passi brevi, poi una prova che suona. Può fermarsi in qualsiasi momento."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dai questo dispositivo a un'altra persona",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Le Sue notifiche, i suoni, le scelte, le bozze e l'accesso lasciano questo dispositivo. Il Suo account resta com'è."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Scelga i Suoi suoni",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -121,6 +137,46 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Apra una domanda qui e scelga Ha ancora bisogno di aiuto. Ciò che ha chiesto e ciò che ha letto la accompagnano."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come annullo una prenotazione?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apra la prenotazione e scelga Annulla. Prima di dire sì vede che cosa le viene restituito."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Il mio ordine non è arrivato. Che cosa posso fare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apra l'ordine e avvisi il negozio. Se non risponde entro 48 ore, decide una persona di LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni trattiene i miei soldi quando li cambio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Un partner autorizzato sposta il denaro, e solo la sua risposta completa un cambio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "La mappa funziona senza internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sì. Scarichi la zona sul telefono finché ha ancora internet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Chi può vedere i dati scolastici di mio figlio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Il personale della scuola che ne ha bisogno, e i genitori o tutori autorizzati dalla scuola e dalla legge."
    }
   },
   {

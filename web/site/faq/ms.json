@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Sediakan peranti ini",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Beberapa langkah ringkas, kemudian ujian yang berbunyi. Anda boleh berhenti pada setiap masa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Beri peranti ini kepada orang lain",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pemberitahuan, bunyi, pilihan, draf dan log masuk anda meninggalkan peranti ini. Akaun anda kekal seperti sedia ada."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Pilih bunyi anda",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -121,6 +137,46 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Buka satu soalan di sini dan pilih Masih perlukan bantuan. Apa yang anda tanya dan apa yang anda baca pergi bersama anda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana saya membatalkan tempahan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka tempahan anda dan pilih Batal. Anda nampak apa yang dikembalikan sebelum bersetuju."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pesanan saya belum sampai. Apa yang boleh saya buat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka pesanan dan beritahu kedai. Jika kedai tidak menjawab dalam 48 jam, seorang petugas LynkSupport membuat keputusan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Adakah LynkOmni memegang wang saya semasa saya menukarnya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. Rakan kongsi berlesen menggerakkan wang itu, dan hanya jawapannya sendiri melengkapkan pertukaran."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Adakah peta berfungsi tanpa internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Muat turun kawasan itu ke telefon anda selagi ada internet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Siapa boleh melihat rekod sekolah anak saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kakitangan sekolah yang memerlukannya, serta ibu bapa atau penjaga yang dibenarkan oleh sekolah dan perundangan."
    }
   },
   {

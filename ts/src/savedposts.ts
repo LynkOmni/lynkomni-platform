@@ -4,7 +4,7 @@
  *  screen. Only the device holds them: nothing about what a person saved or read is sent. Rules: catalog/blog.v1.json saved.
  *  Words: web/blog (prefix lb_sv_). */
 import type { BlBlock, BlSaved } from "./bloglive.js";
-import { blPlain } from "./bloglive.js";
+import { blPlain } from "./blogmarks.js";
 import { BLOG } from "./blog.generated.js";
 import { keepValue, keptValue, storageItemFor } from "./storage.js";
 import { noticeHtml } from "./errorbox.js";

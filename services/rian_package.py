@@ -2,11 +2,14 @@
 and changed only once the new one works here (catalog/rian-package.v1.json). Nothing of a chat is in it."""
 import hashlib, json, os, re
 
+from core.rian_photo import PHOTO
+from core.rian_zap import ZAP
 from identity.offline import signature_ok
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian-package.v1.json"), encoding="utf-8") as _f:
     PACKAGE = json.load(_f)
+MODELS = (*PACKAGE["models"], PHOTO["second"]["id"], ZAP["finder"]["id"])
 _HEX = re.compile(r"[0-9a-f]{64}")
 
 
@@ -35,7 +38,7 @@ def genuine(m, public):
         return "signature"
     if m["licence"] not in PACKAGE["licences"]:
         return "licence"
-    fits = m["model"] in PACKAGE["models"] and re.fullmatch(r"\d{1,3}\.\d{1,3}(?:\.\d{1,3})?", m["version"]) and type(m["step"]) is int and m["size"] > 0 and m["part_bytes"] > 0 and len(m["parts"]) == -(-m["size"] // m["part_bytes"]) and all(_HEX.fullmatch(p) for p in m["parts"])
+    fits = m["model"] in MODELS and re.fullmatch(r"\d{1,3}\.\d{1,3}(?:\.\d{1,3})?", m["version"]) and type(m["step"]) is int and m["size"] > 0 and m["part_bytes"] > 0 and len(m["parts"]) == -(-m["size"] // m["part_bytes"]) and all(_HEX.fullmatch(p) for p in m["parts"])
     return "" if fits else "list"
 
 

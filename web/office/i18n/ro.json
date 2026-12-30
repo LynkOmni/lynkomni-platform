@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "este o singură factură",
   "rd_m_reference": "plata menționează factura",
   "rd_mine": "Folosiți datele mele",
+  "rd_near": "Poate aici:",
   "rd_no_words": "Nu este din document",
   "rd_none": "Nimic de sugerat. Fără destule înregistrări anterioare nu se sugerează nimic.",
   "rd_none_unusual": "Nimic neobișnuit.",

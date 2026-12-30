@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "egyetlen számláról van szó",
   "rd_m_reference": "a fizetés megnevezi a számlát",
   "rd_mine": "Saját adataim használata",
+  "rd_near": "Talán itt:",
   "rd_no_words": "Nem a dokumentumból",
   "rd_none": "Nincs javaslat. Elég korábbi adat nélkül nem készül javaslat.",
   "rd_none_unusual": "Nincs szokatlan adat.",

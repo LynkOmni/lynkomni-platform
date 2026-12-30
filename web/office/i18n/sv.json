@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "det är en enda faktura",
   "rd_m_reference": "betalningen nämner fakturan",
   "rd_mine": "Använd mina egna uppgifter",
+  "rd_near": "Kanske här:",
   "rd_no_words": "Inte från dokumentet",
   "rd_none": "Inget att föreslå. Utan tillräckligt med tidigare poster föreslås inget.",
   "rd_none_unusual": "Inget ovanligt hittades.",

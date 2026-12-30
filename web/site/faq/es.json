@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Configurar este dispositivo",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Unos pasos cortos y luego una prueba que suena. Puede parar en cualquier momento."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dar este dispositivo a otra persona",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sus notificaciones, sonidos, opciones, borradores e inicio de sesión salen de este dispositivo. Su cuenta queda como está."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Elegir sus sonidos",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -121,6 +137,46 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Abra una pregunta aquí y elija Sigue con dudas. Lo que preguntó y lo que leyó van con usted."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo cancelo una reserva?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abra su reserva y elija Cancelar. Verá lo que recupera antes de decir que sí."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mi pedido no ha llegado. ¿Qué puedo hacer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abra el pedido y avise a la tienda. Si no responde en 48 horas, decide una persona de LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿LynkOmni retiene mi dinero cuando lo cambio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Un socio autorizado mueve el dinero, y solo su propia respuesta completa un cambio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿El mapa funciona sin internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí. Descargue la zona en su teléfono mientras todavía tenga internet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Quién puede ver los registros escolares de mi hijo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "El personal de la escuela que los necesita, y los padres o tutores a quienes la escuela y la ley lo permiten."
    }
   },
   {

@@ -42,8 +42,12 @@ export async function playPlan(plan: SoundPlan, vibration = true, group = "other
   }
   return false;
 }
+/** Another phone at this counter rings already (ts/src/noticebeside.ts): this one only lights up. Danger, security and calls always ring. */
+let syBeside: ((kind: string) => "ring" | "light") | null = null;
+export function besideWith(fn: ((kind: string) => "ring" | "light") | null): void { syBeside = fn; }
 /** Rings for one group with the person's choice; spare plays where the device's own sound cannot be played from here. */
-export function ringFor(group: string, spare: () => void, o: { kind?: string; service?: string; person?: string; vibration?: boolean } = {}): void {
+export function ringFor(group: string, spare: () => void, o: { kind?: string; service?: string; person?: string; vibration?: boolean; /** The message kind phones side by side decide by, where it is not a kind of its own. */ beside?: string } = {}): void {
+  const k = o.beside ?? o.kind; if (k && syBeside?.(k) === "light") return;
   const prefs = loadPicks(), plan = pickSound(prefs, group, o); if (prefs.night) plan.volume = nightVolume(plan.volume, group, new Date().getHours());
   void playPlan(plan, o.vibration ?? loadPrefs().vibration, group).then((done) => { if (!done) spare(); }, () => spare());
 }

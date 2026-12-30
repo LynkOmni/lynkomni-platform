@@ -57,6 +57,14 @@ export function cfPayrollFrom(pay: { runs: readonly { id: string; period: string
   };
 }
 
+/** What each bank account, the cash and the mobile money hold on a day by the books, for LynkAssist's "How much money do we have?". An account nothing was ever booked on is
+ *  left out; name: what the business called it, or null for the chart's own word. */
+export function cfMoneyNow(books: LiveBooks, day: string): { code: string; name: string | null; amount: number; currency: string }[] {
+  const X = new LiveCash(books, []), used = new Set(books.entries.flatMap((e) => e.lines.map(([a]) => a))), own = books.own.filter((a) => ["1000", "1030"].includes(a.parent)).map((a) => a.code);
+  const banks = X.position(day).map((a) => ({ code: a.code, name: a.name === a.code ? null : a.name, amount: a.balance, currency: a.currency }));
+  return [...banks, ...["1000", "1030", ...own].map((code) => ({ code, name: books.own.find((a) => a.code === code)?.name ?? null, amount: X.ownBalance(code, day), currency: X.base }))].filter((a) => used.has(a.code));
+}
+
 export class LiveCash {
   manual: CfManual[] = []; scenarios: CfScenario[] = []; minimum: Record<string, number> = {}; snapshots: CfSnapshot[] = [];
   log: { n: number; at: string; who: string; what: string; ok: boolean }[] = [];

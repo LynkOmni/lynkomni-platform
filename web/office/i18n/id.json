@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "4b661571b8cfda7417410a4072f9d0eb4835f7e048aa24a1da36389828ffa5e5",
+ "source_sha256": "e526993c98a7849a903ad737ebc740baeedaeed107dbb6d3538f1e9a99d1f496",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -11049,6 +11049,7 @@
   "rd_m_one": "hanya satu faktur",
   "rd_m_reference": "pembayaran menyebut fakturnya",
   "rd_mine": "Pakai catatan saya sendiri",
+  "rd_near": "Mungkin di sini:",
   "rd_no_words": "Bukan dari dokumen",
   "rd_none": "Tidak ada saran. Tanpa cukup catatan lama, tidak ada yang disarankan.",
   "rd_none_unusual": "Tidak ada yang aneh.",
