@@ -7,24 +7,29 @@ import { LineRide } from "./linecloud.js";
 import type { LcTold } from "./linecloud.js";
 import { LiveLine } from "./linelive.js";
 import type { LnBagKind, LnBed, LnCar, LnOrder, LnPerson, LnTicket } from "./linelive.js";
+import { LINES } from "./lines.generated.js";
 import { LineOps } from "./lineops.js";
+import { PracticeTrips } from "./trippractice.js";
 import { LineWays } from "./lineways.js";
 import type { LwLeg } from "./lineways.js";
 
 const YP_M = "town", YP_CARDS = ["student", "resident"];
-export interface YqHost { me: string; by: string; unit: number; now: () => number; online: () => boolean; fails: () => boolean; code: () => string; after: () => void; refused: (why: string) => void; ticket: (ticket: string, code: string) => void; heard: (op: string, ok: boolean) => void }
+export interface YqHost { me: string; by: string; unit: number; now: () => number; online: () => boolean; fails: () => boolean; code: () => string; after: () => void; refused: (why: string) => void; ticket: (ticket: string, code: string) => void; heard: (op: string, ok: boolean) => void; /** How long an answer takes; the samples of the tests need none. */ wait?: number; /** The friends have paid their parts. */ friend?: (trip: string) => void; /** A company answered a question. */ told?: () => void }
+/** What the companies of the sample say of their vehicles, and the stars of who travelled with them, in tenths of five. */
+const YP_FIRMS: Record<string, { facts: readonly (typeof LINES.offer.facts)[number][]; n: number; tenths: number; low: boolean }> = { "Green Hills Coach": { facts: ["wifi", "power", "air_con", "toilet", "step_free"], n: 640, tenths: 44, low: true }, "Border Coach": { facts: ["air_con", "toilet", "food"], n: 312, tenths: 42, low: true }, "City Rail": { facts: ["wifi", "power", "toilet", "air_con", "food", "quiet", "step_free", "bikes"], n: 2840, tenths: 46, low: true }, "Island Boat": { facts: ["toilet", "food", "deck", "bikes", "pets", "step_free"], n: 905, tenths: 45, low: false } };
 interface YqPass { id: string; key: string; company: string; currency: string; svc: "bus" | "train" | "ferry"; from: string; to: string; trips: number; price: number; paid: number; pass: string; owed: number; back: number; gone: boolean }
 
 export class PracticeLines {
-  readonly C: LineRide; private W: LineWays; private packs = new Map<string, YqPass>(); private keys = new Map<string, string>();
+  readonly C: LineRide; readonly J: PracticeTrips; private W: LineWays; private packs = new Map<string, YqPass>(); private keys = new Map<string, string>();
   constructor(readonly T: RidePart, private h: YqHost) {
     const L = new LiveLine([], h.now, { code: () => "", digest: (x) => x }); this.W = new LineWays(T.L, h.me, h.by); this.sells();
-    this.C = new LineRide(async (_m, op, a) => { const quiet = ["shelf", "look", "mine", "ways", "codes"].includes(op); await new Promise((r) => setTimeout(r, quiet ? 120 : 450)); if (!h.online()) throw new Error("offline"); const r = this.answer(op, a); if (!quiet) h.heard(op, r.ok); return structuredClone(r); }, { me: h.me, after: h.after, refused: h.refused, code: h.ticket }, L, new LineOps(L));
+    this.J = new PracticeTrips(T, { me: h.me, by: h.by, now: h.now, code: h.code, m: YP_M, hold: (a) => this.hold(a), told: () => h.told?.(), ...(h.wait === undefined ? {} : { wait: 3 }) });
+    this.C = new LineRide(async (_m, op, a) => { const quiet = ["shelf", "look", "mine", "ways", "codes", "trips", "trip_price", "answers_first"].includes(op); await new Promise((r) => setTimeout(r, h.wait ?? (quiet ? 120 : 450))); if (!h.online()) throw new Error("offline"); const r = this.answer(op, a); if (!quiet) h.heard(op, r.ok); return structuredClone(r); }, { me: h.me, after: h.after, refused: h.refused, code: h.ticket }, L, new LineOps(L));
   }
   /** What the companies of the sample town sell beside seats: a pass, a deck for vehicles, beds and dinner. */
   private sells(): void {
     const L = this.T.L, { by, unit: u } = this.h; for (const [i, r] of L.routes) {
-      L.setPass(i, 10, 8, by); const v = [...new Set([...L.trips.values()].filter((t) => t.route === i).map((t) => t.vehicle))]; if (r.svc === "ferry") { L.setCars(i, { car: 2 * u, truck: 4 * u, motorbike: 6 * u }, by); for (const x of v) L.setDeck(x, 6000, 60000, by); }
+      L.setPass(i, 10, 8, by); const f = YP_FIRMS[r.company]; if (f) L.setOffer(i, { kinds: { low: f.low ? -1_000 : null, free: 1_500 }, facts: f.facts }, by); r.rules = { ...r.rules, codes: { ...r.rules.codes, WELCOME: 1_000 } }; const v = [...new Set([...L.trips.values()].filter((t) => t.route === i).map((t) => t.vehicle))]; if (r.svc === "ferry") { L.setCars(i, { car: 2 * u, truck: 4 * u, motorbike: 6 * u }, by); for (const x of v) L.setDeck(x, 6000, 60000, by); }
       const night = this.T.beds.get(i); if (r.svc === "train") L.setNight(i, night?.price ?? 0, 12 * u, by); if (night) for (const x of v) L.setCabins(x, night.cabins, by);
     }
   }
@@ -40,12 +45,12 @@ export class PracticeLines {
   private look(): BdAnswer {
     const { L, R } = this.T, h = this.h; L.sweep(); this.W.look(); const own = [...L.orders.values()].filter((o) => o.customer === h.me), been = new Set(own.flatMap((o) => o.tickets.map((k) => L.tickets.get(k)!.trip))), trips = [...L.trips.values()].filter((t) => been.has(t.id) || (t.state === "planned" && h.now() < L.end(t) + t.late_s)), theirs = [...L.tickets.values()].filter((t) => ["live", "boarded"].includes(t.state) && L.orders.get(t.order)!.customer !== h.me && L.orders.get(t.order)!.state !== "released"), taken: Record<string, Record<string, [number, number][]>> = {}, decks: Record<string, object[]> = {};
     for (const t of theirs) { if (t.seat && !t.off) ((taken[t.trip] ??= {})[t.seat] ??= []).push([t.from, t.to]); if (t.car) (decks[t.trip] ??= []).push({ from: t.from, to: t.to, cm: t.car.cm, kg: t.car.kg }); }
-    return { ok: true, now: h.now(), platforms: Object.fromEntries(R.platforms), routes: [...L.routes.values()].map((r) => ({ ...r, rules: { ...r.rules, codes: Object.fromEntries(Object.entries(r.rules.codes).filter(([k]) => YP_CARDS.includes(k))) } })), vehicles: [...L.vehicles.values()].map(({ owner: _o, ...v }) => v), trips: trips.map((t) => ({ id: t.id, route: t.route, vehicle: t.vehicle, start: t.start, state: t.state, closed: [...t.closed], late_s: t.late_s, ...(t.number ? { number: t.number } : {}) })), taken, decks, beds: {} };
+    return { ok: true, now: h.now(), stars: Object.fromEntries(Object.entries(YP_FIRMS).map(([c, x]) => [c, { n: x.n, tenths: x.tenths }])), platforms: Object.fromEntries(R.platforms), routes: [...L.routes.values()].map((r) => ({ ...r, rules: { ...r.rules, codes: Object.fromEntries(Object.entries(r.rules.codes).filter(([k]) => YP_CARDS.includes(k))) } })), vehicles: [...L.vehicles.values()].map(({ owner: _o, ...v }) => v), trips: trips.map((t) => ({ id: t.id, route: t.route, vehicle: t.vehicle, start: t.start, state: t.state, closed: [...t.closed], late_s: t.late_s, ...(t.number ? { number: t.number } : {}) })), taken, decks, beds: {} };
   }
   private hold(a: Record<string, unknown>): BdAnswer {
     const L = this.T.L, { me, by } = this.h, key = `${me}|${String(a["key"])}`, had = this.keys.get(key), trip = String(a["trip"]), from = a["from"] as number, to = a["to"] as number, car = a["car"] as Pick<LnCar, "kind" | "cm"> | undefined, bed = a["bed"] as LnBed | undefined, no = (why = "full"): BdAnswer => ({ ok: false, why }), people = (a["people"] as LnPerson[]).map((p, i) => ({ ...p, who: i ? `${me}#${i + 1}` : me }));
     if (had) { const o = L.orders.get(had)!; return { ok: true, order: o.id, total: o.total, until: o.until }; } L.sweep(); const why = (car && L.carWhy(trip, from, to, car.kind, car.cm)) || (bed && L.bedWhy(trip, bed, people.filter((p) => !p.lap).length)); if (why) return no(why);
-    const r = L.hold(trip, from, to, people, { customer: me, key, source: "lynkbooking", code: String(a["code"] ?? "") }); if (!r.ok) return no(r.why); const o = L.orders.get(r.id!)!, more = [car && L.putCar(o.tickets.find((k) => L.tickets.get(k)!.seat)!, car.kind, car.cm, by), bed && L.putBed(o.id, bed, by)].find((x) => x && !x.ok); if (more) { L.letGo(o.id); return no(more.why); }
+    const r = L.hold(trip, from, to, people, { customer: me, key, source: "lynkbooking", code: String(a["code"] ?? ""), kind: (a["kind"] ?? "") as "" }); if (!r.ok) return no(r.why); const o = L.orders.get(r.id!)!, more = [car && L.putCar(o.tickets.find((k) => L.tickets.get(k)!.seat)!, car.kind, car.cm, by), bed && L.putBed(o.id, bed, by)].find((x) => x && !x.ok); if (more) { L.letGo(o.id); return no(more.why); }
     this.keys.set(key, o.id); return { ok: true, order: o.id, total: o.total, until: o.until };
   }
   private passUse(a: Record<string, unknown>): BdAnswer {
@@ -69,7 +74,7 @@ export class PracticeLines {
     }
     if (op === "way_hold") { const k = `${me}|${String(a["key"])}`, had = this.keys.get(k); if (had) return { ok: true, way: had }; const r = this.W.hold((a["legs"] as (LwLeg & { business: string })[]).map(({ business: _b, ...l }) => l), (a["people"] as LnPerson[]).map((p, i) => ({ ...p, who: i ? `${me}#${i + 1}` : me }))); if ("why" in r) return no(r.why); this.keys.set(k, r.id); return { ok: true, way: r.id }; }
     if (op === "way_next") return this.W.next(String(a["way"])) ? { ok: true } : no("full"); if (op === "way_drop" || op === "way_cancel") { const l = op === "way_drop" ? this.W.drop(String(a["way"])) : this.W.cancel(String(a["way"])); for (const o of l) this.later(o); return l.length ? { ok: true } : no("state"); }
-    const o = this.mine(a["order"]);
+    const trip = this.J.answer(op, a); if (trip) return trip; const o = this.mine(a["order"]);
     if (op === "pay") { L.sweep(); const n = this.due(o); return o.state === "released" ? no("hold_over") : n <= 0 ? no("nothing_due") : { ok: true, order: o.id, pay: this.h.code(), amount: n }; }
     if (op === "codes") return o.state !== "confirmed" ? no("state") : { ok: true, codes: Object.fromEntries(this.live(o).filter((t) => t.state === "live").map((t) => [t.id, L.newCode(t)])) };
     if (op === "cancel") { const p = this.packs.get(String(o.pass ?? "")), l = this.live(o).filter((t) => t.state === "live"), in_time = o.free_until !== null && this.h.now() <= o.free_until; let r: BdAnswer = no("state"); for (const t of l) { r = res(L.cancel(t.id, "customer", me)); told.delete(t.id); if (r.ok && p && in_time) L.passBack(p.pass, t.trip, me); } this.later(o.id); return r; }
@@ -84,6 +89,9 @@ export class PracticeLines {
   async paid(order: string, amount: number, reference: string): Promise<boolean> {
     if (this.h.fails()) return false; const L = this.T.L, p = this.packs.get(order); let ok = false; if (p) { if (!p.paid && amount === p.price) { p.pass = L.sellPass(this.h.me, p.trips, p.price, this.h.by).id!; p.paid = amount; ok = true; } } else { ok = L.paid(order, amount, reference).ok; const w = L.orders.get(order)?.way; if (w) this.W.paid(w); } await this.C.codes(order); return ok;
   }
+  /** The person's own payment for a journey. The friends pay their parts a little after it. */
+  pays(trip: string, ref: string): boolean { if (this.h.fails() || !this.J.paid(trip, ref)) return false; if (this.J.shares(trip) && this.h.friend) setTimeout(() => { for (let i = 0; this.J.shares(trip); i++) this.J.paid(trip, `${ref}-${i}`); this.h.friend!(trip); }, this.h.wait === undefined ? 6000 : 3); return true; }
+  async tripBack(trip: string): Promise<void> { if (this.h.fails()) return; this.J.back(trip); await this.C.open(YP_M); this.h.after(); }
   async back(id: string): Promise<void> { if (this.h.fails()) return; const p = this.packs.get(id), o = this.T.L.orders.get(id), n = p?.owed ?? o?.owed_back ?? 0; if (!n) return; if (p) { p.owed = 0; p.back += n; } else this.T.L.refunded(id, n, `back-${id}-${o!.back.length}`); await this.C.open(YP_M); this.h.after(); }
 }
 /** Opened once the later part has arrived. */

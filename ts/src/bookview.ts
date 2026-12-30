@@ -355,6 +355,7 @@ export class BookView {
   /** On a real desk the places come with the desk's own data. */ get cabRoads(): CoRoads | null { const r = this.c.roads?.() ?? null, d = this.cabDesk; return r && d ? { ...r, spots: () => d.spots } : r; }
   get cabDesk(): CabDesk | null { return this.c.desk?.cabs ?? null; }
   get carDesk(): CarDesk | null { return this.c.desk?.cars ?? null; }
+  get lineDesk(): LineDesk | null { return this.c.desk?.line ?? null; }
   get lineRail(): LiveRail | null { return this.c.desk?.line?.R ?? null; }
   /** Sailings with their limits, kept with the other desks of a real business. */ boats!: LiveBoat;
   /** Who still has to choose after a change of a trip, as the cloud knows it for every desk. */

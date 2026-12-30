@@ -4,6 +4,7 @@ contract/vectors/lines.v1.json (python3 tools/lines_vectors.py after a change). 
 code is kept only as a digest."""
 import json
 import os
+import re
 
 from core.bookings import SAFE, at, date_of, no, share, weekday
 
@@ -83,6 +84,9 @@ class Lines:
         if not r: return no("no_route")
         if set(x["kinds"]) != set(O["kinds"]) or any(n is not None and (isinstance(n, bool) or not isinstance(n, int) or not O["kinds"][k][0] <= n <= O["kinds"][k][1]) for k, n in x["kinds"].items()): return no("not_whole")
         if len(set(x["facts"])) != len(x["facts"]) or set(x["facts"]) - set(O["facts"]): return no("facts")
+        codes = x.get("codes")                                                      # a code of the company, in capitals: how much less; a card such as a student's stays as it is
+        if codes is not None and any(not re.fullmatch("[A-Z0-9]{3,20}", c) or isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= 10000 for c, n in codes.items()): return no("code")
+        if codes is not None: r["rules"] = {**r["rules"], "codes": {**{c: n for c, n in r["rules"]["codes"].items() if c != c.upper()}, **codes}}
         r["rules"] = {**r["rules"], "kinds": dict(x["kinds"]), "facts": list(x["facts"])}; s._t("routes", route); return {"ok": True}
     def set_joined(s, route, on, by):
         """This line is also sold together with other companies' lines, as one journey. Who comes too late because of the first company gets a free seat on this line's next trip."""

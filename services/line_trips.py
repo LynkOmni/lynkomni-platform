@@ -88,7 +88,7 @@ class LineTrips:
         if l is None: return no("no_trip")
         g = {"id": i, "who": who, "made": s.l.t, "state": "held", "legs": [], "asks": {}}
         for n, x in enumerate(l):
-            e = s.l.engine(x["business"]); r = s.l._hold(e, x["business"], who, {"trip": x["trip"], "from": x["from"], "to": x["to"], "people": s._people(x["people"]), "key": f"{i[:20]}:{n}", "code": a.get("code"), "kind": kind, "source": a.get("source")})
+            e = s.l.engine(x["business"]); r = s.l._hold(e, x["business"], who, {"trip": x["trip"], "from": x["from"], "to": x["to"], "people": s._people(x["people"]), "key": f"{i[:20]}:{n}", "code": a.get("code"), "kind": kind, "source": a.get("source"), **{k: x[k] for k in ("car", "bed") if x.get(k)}})
             if r["ok"]:
                 g["legs"].append({"m": x["business"], "order": r["order"]}); e, o = s._part(g["legs"][-1]); o["waits"], o["trip_of"] = True, i; e._t("orders", o["id"]); r = s._load(e, x["business"], o, a.get("adds") or {})
             if not r["ok"]:
