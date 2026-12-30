@@ -5,10 +5,11 @@ import { VOTE } from "./vote.generated.js";
 import { VC_P, VC_G, checkBallot, checkPart, checkPartial, checkShuffle, combineValue, vcHex, jointKey, modPow, multiply, trackingCode, type Contest, type Ct, type LockedContest, type Partial, type PublicPart, type ShuffleProofRound } from "./votecrypto.js";
 import { borda, bucklin, budget, cumulative, dhondt, irv, largestRemainder, majorityJudgment, modifiedSainteLague, plurality, quadratic, rankedPairs, sainteLague, schulze, star, stv, twoRound, vcScore, yesNo } from "./votecount.js";
 import { sha256 } from "./sha256.js";
+import { vrLeaveOut } from "./voterunning.js";
 
 export type VoteStep = { step: string; ok: boolean | null; say: string };
 export type VoteReport = { vote: string; ok: boolean; ballots: number; counted: number; results: unknown; steps: VoteStep[] };
-type Rules = { method: string; candidates: string[]; seats: number; seed: string; threshold: number; trustees: number; contests: Contest[]; majority: string; quorum: number | null; top: number | null; costs: Record<string, number> | null; budget_total: number | null; members?: number; blank?: boolean; weights?: boolean; more?: Asked[] };
+type Rules = { method: string; candidates: string[]; seats: number; seed: string; threshold: number; trustees: number; contests: Contest[]; majority: string; quorum: number | null; top: number | null; costs: Record<string, number> | null; budget_total: number | null; members?: number; blank?: boolean; weights?: boolean; id?: string; gone?: Record<string, string[]> | null; more?: Asked[] };
 type Asked = { [K in Exclude<keyof Rules, "more" | "method" | "candidates">]?: Rules[K] } & { id: string; method: string; candidates: string[] };
 type Line = Record<string, unknown> & { line?: string };
 const METHODS = VOTE.methods as unknown as Record<string, { ballot: string; secret_count: string }>;
@@ -31,6 +32,8 @@ function vkBig(v: unknown): unknown {
 
 /** The result, counted again from the opened values with the vote's own method (services/vote.py _count). */
 export function countOpened(r: Rules, mode: "totals" | "rows", values: readonly number[]): unknown {
+  const gone = r.gone?.[r.id ?? "main"] ?? [];
+  if (gone.length) { const x = vrLeaveOut(r.candidates, mode, METHODS[r.method]!.ballot === "rank", values, gone); return { ...(countOpened({ ...r, candidates: x.names, gone: null }, mode, x.values) as object), stepped_back: x.had }; }   // names that stepped back after the opening
   const c = r.candidates, seed = r.seed, m = r.method, w = c.length, done = (o: object, more: object = {}): unknown => ({ ...o, ...more, method: m, official: true });
   if (mode === "totals") {
     const totals = Object.fromEntries(c.map((x, i) => [x, values[i]!])), marks = c.flatMap((x) => Array<string>(totals[x]!).fill(x)), one = [totals], top = Math.max(...values, 1), sum = values.reduce((a, b) => a + b, 0);

@@ -154,7 +154,8 @@ class Section4Automations(unittest.TestCase):
         closed = ran(self.f.tick("hourly", ["m1"], now=T0 + DAY + 1), "vote-close-on-time")
         self.assertEqual(closed[0]["closed"], [[vid, 0]])
         self.assertEqual(v.votes.get(vid)["state"], "closed")
-        self.oa.fire("m1", "VoteResultCertified", {"vote_id": vid}, now=T0 + 2 * DAY)
+        self.p.cloud.signal("m1", "VoteResultsShown", {"vote_id": vid, "shown": False, "role": "owner"}, now=T0 + 2 * DAY); self.assertEqual(self.runs("vote-results-notice"), [], "taken back: nobody is told")
+        self.p.cloud.signal("m1", "VoteResultsShown", {"vote_id": vid, "shown": True, "role": "owner"}, now=T0 + 2 * DAY)
         self.assertEqual(self.runs("vote-results-notice")[0]["did"]["told"], 3)
 
     def test_vote_roll_sync_is_a_draft_before_the_roll_locks(self):

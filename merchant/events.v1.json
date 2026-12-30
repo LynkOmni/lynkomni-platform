@@ -1900,6 +1900,33 @@
     "by_automation"
    ],
    "note": "A person who was put forward got a message about themself with a private address: asked, reminded once, or the organiser's decision. Never who, and never the address."
+  },
+  "VoteMessageSent": {
+   "written_by": "cloud",
+   "payload": [
+    "vote_id",
+    "kind",
+    "people"
+   ],
+   "note": "A planned message of a vote was handed over: which kind and to how many people. Never to whom, never its words, never a private link."
+  },
+  "VoteVoterChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "vote_id",
+    "what",
+    "role"
+   ],
+   "note": "After the voter list was locked, two people added or corrected a voter: what kind of change. Never who the voter is, and the reason stays in the vote's own book."
+  },
+  "VoteResultsShown": {
+   "written_by": "cloud",
+   "payload": [
+    "vote_id",
+    "shown",
+    "role"
+   ],
+   "note": "The organiser showed the results of a vote to its voters or took them back. The reason stands where the voters read it, never here."
   }
  }
 }

@@ -655,5 +655,124 @@
    "put": "/names",
    "answer": "/my-name"
   }
+ },
+ "running": {
+  "agreed": "Every option on screen (owner, 29 December 2026), LynkVote piece 3.",
+  "rule": "While a vote runs the organiser may write their own words and choose the day of each message, correct or add a voter, and say that somebody stepped back. Whatever could change who votes or what counts after the opening needs two different people and a reason, and stands in the vote's own book. Nothing here ever knows or uses how anybody voted.",
+  "messages": {
+   "kinds": [
+    "invitation",
+    "reminder",
+    "results"
+   ],
+   "to": [
+    "everybody",
+    "group"
+   ],
+   "fields": [
+    "name",
+    "vote",
+    "ends"
+   ],
+   "subject_most": 120,
+   "words": {
+    "least": 10,
+    "most": 1500
+   },
+   "most_reminders": 5,
+   "gap_hours": 20,
+   "rule": "The voter's own private link and the end of the vote are always added by LynkOmni, so own words may hold no web address: a voter learns that only the one link is real. Without own words every voter gets ours in their own language; own words go as they are written. A reminder never goes to somebody who voted. Quiet hours of the person hold a message until morning."
+  },
+  "changes": {
+   "kinds": [
+    "add",
+    "contact",
+    "name"
+   ],
+   "reason": {
+    "least": 3,
+    "most": 300
+   },
+   "rule": "Before the voter list is locked it is changed freely. After that one person asks with a reason and another agrees. A new address stops every earlier link of that voter. Nobody who voted gets a second vote, and nobody is taken off the list once the vote is open."
+  },
+  "steps_back": {
+   "never": [
+    "yes_no",
+    "budget"
+   ],
+   "rule": "A name that steps back after the opening can no longer be chosen or elected. The votes it already got are shown beside it; in the ways that put names in order they go to each voter's next name. Every voter is told, two people agree and at least one name must stay for each question."
+  },
+  "book": {
+   "kinds": [
+    "created",
+    "changed",
+    "roll_locked",
+    "part",
+    "tested",
+    "opened",
+    "message",
+    "asked",
+    "agreed",
+    "voter_added",
+    "voter_corrected",
+    "stepped_back",
+    "later",
+    "closed",
+    "trustee_opened",
+    "counted",
+    "certified",
+    "shown",
+    "taken_back",
+    "people",
+    "put_away",
+    "brought_back"
+   ],
+   "rule": "Every line holds the fingerprint of the line before it, so a changed, missing or added line shows. It never says when a ballot came or who voted."
+  },
+  "rights": {
+   "owner": [
+    "setup",
+    "voters",
+    "messages",
+    "run",
+    "results",
+    "people",
+    "book",
+    "turnout"
+   ],
+   "manager": [
+    "setup",
+    "voters",
+    "messages",
+    "run",
+    "results",
+    "people",
+    "book",
+    "turnout"
+   ],
+   "helper": [
+    "voters",
+    "messages",
+    "turnout"
+   ],
+   "observer": [
+    "book",
+    "turnout"
+   ],
+   "staff": []
+  },
+  "extra": [
+   "helper",
+   "observer"
+  ],
+  "most_people": 50,
+  "results": {
+   "rule": "Voters see results only when the organiser shows them, after somebody else confirmed them. Results may be taken back with a reason, which the voters read in their place."
+  },
+  "away": [
+   "set_up",
+   "ready",
+   "certified"
+  ]
  }
 }

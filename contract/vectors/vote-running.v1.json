@@ -1,0 +1,1022 @@
+{
+ "now_days": [
+  [
+   100,
+   100,
+   1
+  ],
+  [
+   100,
+   86499,
+   1
+  ],
+  [
+   100,
+   86500,
+   2
+  ],
+  [
+   100,
+   50,
+   1
+  ]
+ ],
+ "words": [
+  [
+   "",
+   "",
+   null
+  ],
+  [
+   "Hello",
+   "",
+   "words"
+  ],
+  [
+   "",
+   "Please vote this week",
+   "subject"
+  ],
+  [
+   "Hello",
+   "Please vote",
+   null
+  ],
+  [
+   "Hello {name}",
+   "Please vote in {vote} before {ends}",
+   null
+  ],
+  [
+   "Hello",
+   "Please vote, {code}",
+   "field"
+  ],
+  [
+   "Hello",
+   "Vote at https://evil.example",
+   "address"
+  ],
+  [
+   "Hello",
+   "Vote at evil.example/now",
+   "address"
+  ],
+  [
+   "Hello",
+   "Write to ama@x.org today",
+   "address"
+  ],
+  [
+   "Hello",
+   "It ends at 5.30 p.m. Thank you.",
+   null
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "Please vote this week",
+   "subject"
+  ],
+  [
+   "Hello",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "words"
+  ],
+  [
+   "Hello",
+   "Look at evil-example.com now",
+   "address"
+  ],
+  [
+   "Hallo",
+   "Mitglieder, z.B. aus Kigali.Bitte",
+   null
+  ]
+ ],
+ "fill": [
+  [
+   "Dear {name}, {vote} ends {ends}. {other}",
+   {
+    "name": "Ama",
+    "vote": "Chair",
+    "ends": "Friday"
+   },
+   "Dear Ama, Chair ends Friday. {other}"
+  ]
+ ],
+ "days": [
+  [
+   [
+    "invitation",
+    50,
+    10,
+    100,
+    900
+   ],
+   null
+  ],
+  [
+   [
+    "invitation",
+    5,
+    10,
+    100,
+    900
+   ],
+   "dates"
+  ],
+  [
+   [
+    "invitation",
+    900,
+    10,
+    100,
+    900
+   ],
+   "dates"
+  ],
+  [
+   [
+    "reminder",
+    100,
+    10,
+    100,
+    900
+   ],
+   "dates"
+  ],
+  [
+   [
+    "reminder",
+    432000,
+    0,
+    86400,
+    777600,
+    []
+   ],
+   null
+  ],
+  [
+   [
+    "reminder",
+    432000,
+    0,
+    86400,
+    777600,
+    [
+     345600
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    "reminder",
+    432000,
+    0,
+    86400,
+    777600,
+    [
+     363600
+    ]
+   ],
+   "too_close"
+  ],
+  [
+   [
+    "reminder",
+    604800,
+    0,
+    86400,
+    777600,
+    [
+     86400,
+     172800,
+     259200,
+     345600,
+     432000
+    ]
+   ],
+   "most"
+  ],
+  [
+   [
+    "results",
+    0,
+    10,
+    100,
+    900
+   ],
+   null
+  ],
+  [
+   [
+    "news",
+    50,
+    10,
+    100,
+    900
+   ],
+   "kind"
+  ]
+ ],
+ "people": [
+  {
+   "ref": "M1",
+   "group": "North",
+   "voted": true,
+   "contact": "a@x.org"
+  },
+  {
+   "ref": "M2",
+   "group": "north ",
+   "voted": false,
+   "contact": "b@x.org"
+  },
+  {
+   "ref": "M3",
+   "group": "South",
+   "voted": false,
+   "contact": "c@x.org"
+  },
+  {
+   "ref": "M4",
+   "group": "South",
+   "voted": false,
+   "contact": ""
+  },
+  {
+   "ref": "M5",
+   "group": "",
+   "voted": false,
+   "contact": "e@x.org",
+   "failed": true
+  }
+ ],
+ "whom": [
+  [
+   [
+    "invitation",
+    "everybody",
+    ""
+   ],
+   {
+    "send": [
+     "M1",
+     "M2",
+     "M3"
+    ],
+    "no_address": 2
+   }
+  ],
+  [
+   [
+    "reminder",
+    "everybody",
+    ""
+   ],
+   {
+    "send": [
+     "M2",
+     "M3"
+    ],
+    "no_address": 2
+   }
+  ],
+  [
+   [
+    "reminder",
+    "group",
+    "NORTH"
+   ],
+   {
+    "send": [
+     "M2"
+    ],
+    "no_address": 0
+   }
+  ],
+  [
+   [
+    "results",
+    "group",
+    "South"
+   ],
+   {
+    "send": [
+     "M3"
+    ],
+    "no_address": 1
+   }
+  ]
+ ],
+ "split": [
+  [
+   {
+    "1": 12,
+    "2": 7,
+    "3": 5
+   },
+   {
+    "days": [
+     [
+      1,
+      12
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "hidden": 0
+   }
+  ],
+  [
+   {
+    "1": 12,
+    "2": 3,
+    "3": 6
+   },
+   {
+    "days": [
+     [
+      1,
+      12
+     ]
+    ],
+    "hidden": 2
+   }
+  ],
+  [
+   {
+    "1": 4
+   },
+   {
+    "days": [],
+    "hidden": 1
+   }
+  ],
+  [
+   {
+    "1": 3,
+    "2": 2,
+    "3": 9
+   },
+   {
+    "days": [
+     [
+      3,
+      9
+     ]
+    ],
+    "hidden": 2
+   }
+  ],
+  [
+   {},
+   {
+    "days": [],
+    "hidden": 0
+   }
+  ]
+ ],
+ "changes": [
+  [
+   {
+    "kind": "add",
+    "ref": "M3",
+    "name": "Zed",
+    "reason": "Joined on Monday"
+   },
+   null
+  ],
+  [
+   {
+    "kind": "add",
+    "ref": "m1",
+    "name": "Zed",
+    "reason": "Joined"
+   },
+   "same_ref"
+  ],
+  [
+   {
+    "kind": "contact",
+    "ref": "M2",
+    "contact": "z@x.org",
+    "reason": "It came back"
+   },
+   null
+  ],
+  [
+   {
+    "kind": "contact",
+    "ref": "M2",
+    "contact": " ",
+    "reason": "It came back"
+   },
+   "contact"
+  ],
+  [
+   {
+    "kind": "contact",
+    "ref": "M9",
+    "contact": "z@x.org",
+    "reason": "It came back"
+   },
+   "not_on_roll"
+  ],
+  [
+   {
+    "kind": "name",
+    "ref": "M1",
+    "name": "",
+    "reason": "Typing"
+   },
+   "name"
+  ],
+  [
+   {
+    "kind": "name",
+    "ref": "M1",
+    "name": "Ama",
+    "reason": "x"
+   },
+   "reason"
+  ],
+  [
+   {
+    "kind": "drop",
+    "ref": "M1"
+   },
+   "kind"
+  ],
+  [
+   {
+    "kind": "add",
+    "ref": " "
+   },
+   "ref"
+  ]
+ ],
+ "agree": [
+  [
+   "Olga",
+   " olga",
+   "two_people"
+  ],
+  [
+   "Olga",
+   "Paul",
+   null
+  ],
+  [
+   "Olga",
+   "",
+   "two_people"
+  ]
+ ],
+ "gone": [
+  [
+   [
+    "plurality",
+    [
+     "A",
+     "B"
+    ],
+    [],
+    "A",
+    "She moved away"
+   ],
+   null
+  ],
+  [
+   [
+    "plurality",
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B"
+    ],
+    "A",
+    "She moved away"
+   ],
+   "last_name"
+  ],
+  [
+   [
+    "irv",
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "B"
+    ],
+    "B",
+    "Again"
+   ],
+   "state"
+  ],
+  [
+   [
+    "yes_no",
+    [
+     "yes",
+     "no"
+    ],
+    [],
+    "no",
+    "Reason"
+   ],
+   "no_people"
+  ],
+  [
+   [
+    "stv",
+    [
+     "A",
+     "B"
+    ],
+    [],
+    "Z",
+    "Reason"
+   ],
+   "state"
+  ],
+  [
+   [
+    "stv",
+    [
+     "A",
+     "B"
+    ],
+    [],
+    "A",
+    " "
+   ],
+   "reason"
+  ]
+ ],
+ "left": [
+  [
+   [
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    "totals",
+    false,
+    [
+     5,
+     3,
+     2
+    ],
+    [
+     "B"
+    ]
+   ],
+   [
+    [
+     "A",
+     "C"
+    ],
+    [
+     5,
+     2
+    ],
+    {
+     "B": 3
+    }
+   ]
+  ],
+  [
+   [
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    "totals",
+    false,
+    [
+     5,
+     3,
+     2
+    ],
+    []
+   ],
+   [
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     5,
+     3,
+     2
+    ],
+    {}
+   ]
+  ],
+  [
+   [
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows",
+    true,
+    [
+     1,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     3,
+     1,
+     2,
+     2,
+     0,
+     0
+    ],
+    [
+     "B"
+    ]
+   ],
+   [
+    [
+     "A",
+     "C"
+    ],
+    [
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     2,
+     1,
+     2,
+     0
+    ],
+    {
+     "B": 3
+    }
+   ]
+  ],
+  [
+   [
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows",
+    true,
+    [
+     1,
+     1,
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     "A",
+     "B"
+    ]
+   ],
+   [
+    [
+     "C"
+    ],
+    [
+     2,
+     1
+    ],
+    {
+     "A": 0,
+     "B": 1
+    }
+   ]
+  ],
+  [
+   [
+    [
+     "A",
+     "B"
+    ],
+    "rows",
+    false,
+    [
+     5,
+     2,
+     0,
+     4
+    ],
+    [
+     "A"
+    ]
+   ],
+   [
+    [
+     "B"
+    ],
+    [
+     2,
+     4
+    ],
+    {
+     "A": 5
+    }
+   ]
+  ]
+ ],
+ "books": [
+  [
+   [
+    {
+     "n": 1,
+     "at": 100,
+     "by": "Olga",
+     "kind": "created",
+     "words": "",
+     "print": "b05c70efbc3a4f59567301921e0a8ad14aa1557b702f267c848a27d4e0c28791"
+    },
+    {
+     "n": 2,
+     "at": 200,
+     "by": "Olga  M",
+     "kind": "changed",
+     "words": "Zoë  2",
+     "print": "1171783c0f53d5de6a914a3baac37abb1775c66eeb828f18e9cf76e768c7ecea"
+    },
+    {
+     "n": 3,
+     "at": 300,
+     "by": "",
+     "kind": "closed",
+     "words": "17",
+     "print": "00e2f93ceb2a234761ab26136713bc8db5fc95232f528433cf3b1eecf49c3d12"
+    }
+   ],
+   0
+  ],
+  [
+   [
+    {
+     "n": 1,
+     "at": 100,
+     "by": "Olga",
+     "kind": "created",
+     "words": "",
+     "print": "b05c70efbc3a4f59567301921e0a8ad14aa1557b702f267c848a27d4e0c28791"
+    },
+    {
+     "n": 2,
+     "at": 200,
+     "by": "Olga  M",
+     "kind": "changed",
+     "words": "3",
+     "print": "1171783c0f53d5de6a914a3baac37abb1775c66eeb828f18e9cf76e768c7ecea"
+    },
+    {
+     "n": 3,
+     "at": 300,
+     "by": "",
+     "kind": "closed",
+     "words": "17",
+     "print": "00e2f93ceb2a234761ab26136713bc8db5fc95232f528433cf3b1eecf49c3d12"
+    }
+   ],
+   2
+  ],
+  [
+   [
+    {
+     "n": 1,
+     "at": 100,
+     "by": "Olga",
+     "kind": "created",
+     "words": "",
+     "print": "b05c70efbc3a4f59567301921e0a8ad14aa1557b702f267c848a27d4e0c28791"
+    },
+    {
+     "n": 3,
+     "at": 300,
+     "by": "",
+     "kind": "closed",
+     "words": "17",
+     "print": "00e2f93ceb2a234761ab26136713bc8db5fc95232f528433cf3b1eecf49c3d12"
+    }
+   ],
+   2
+  ],
+  [
+   [
+    {
+     "n": 2,
+     "at": 200,
+     "by": "Olga  M",
+     "kind": "changed",
+     "words": "Zoë  2",
+     "print": "1171783c0f53d5de6a914a3baac37abb1775c66eeb828f18e9cf76e768c7ecea"
+    },
+    {
+     "n": 3,
+     "at": 300,
+     "by": "",
+     "kind": "closed",
+     "words": "17",
+     "print": "00e2f93ceb2a234761ab26136713bc8db5fc95232f528433cf3b1eecf49c3d12"
+    }
+   ],
+   1
+  ],
+  [
+   [],
+   0
+  ]
+ ],
+ "shows": [
+  [
+   [
+    "counted",
+    false,
+    true,
+    ""
+   ],
+   "confirm_first"
+  ],
+  [
+   [
+    "certified",
+    false,
+    true,
+    ""
+   ],
+   null
+  ],
+  [
+   [
+    "certified",
+    true,
+    true,
+    ""
+   ],
+   "state"
+  ],
+  [
+   [
+    "certified",
+    true,
+    false,
+    ""
+   ],
+   "reason"
+  ],
+  [
+   [
+    "certified",
+    true,
+    false,
+    "A mistake in the list"
+   ],
+   null
+  ]
+ ],
+ "names": [
+  [
+   [
+    "Nia",
+    "observer",
+    []
+   ],
+   null
+  ],
+  [
+   [
+    " nia ",
+    "helper",
+    [
+     "Nia"
+    ]
+   ],
+   "twice"
+  ],
+  [
+   [
+    "Nia",
+    "owner",
+    []
+   ],
+   "kind"
+  ],
+  [
+   [
+    "",
+    "helper",
+    []
+   ],
+   "name"
+  ]
+ ],
+ "may": [
+  [
+   "owner",
+   "run",
+   true
+  ],
+  [
+   "owner",
+   "voters",
+   true
+  ],
+  [
+   "owner",
+   "book",
+   true
+  ],
+  [
+   "helper",
+   "run",
+   false
+  ],
+  [
+   "helper",
+   "voters",
+   true
+  ],
+  [
+   "helper",
+   "book",
+   false
+  ],
+  [
+   "observer",
+   "run",
+   false
+  ],
+  [
+   "observer",
+   "voters",
+   false
+  ],
+  [
+   "observer",
+   "book",
+   true
+  ],
+  [
+   "staff",
+   "run",
+   false
+  ],
+  [
+   "staff",
+   "voters",
+   false
+  ],
+  [
+   "staff",
+   "book",
+   false
+  ],
+  [
+   "nobody",
+   "run",
+   false
+  ],
+  [
+   "nobody",
+   "voters",
+   false
+  ],
+  [
+   "nobody",
+   "book",
+   false
+  ]
+ ]
+}

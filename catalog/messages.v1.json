@@ -1828,7 +1828,7 @@
   {
    "id": "vote_results",
    "area": "voting",
-   "trigger": "VoteResultCertified",
+   "trigger": "VoteResultsShown",
    "audience": "voter",
    "basis": "transaction",
    "priority": "normal",

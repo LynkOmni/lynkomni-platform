@@ -47,7 +47,7 @@ class VoterSide:
         if r["n"] >= most: return False
         s.asked.put(k, {"n": r["n"] + 1}); return True
     def _voter(s, m, vid, code):
-        v = s.v._vote(m, vid); x = s.v.voters.get(f"{vid}|{_fp(code)}")
+        v = s.v._vote(m, vid); x = s.v.voters.get(s.v.place(vid, code))
         if not x: raise PermissionError("this code is not on the roll")
         return v, x
 
@@ -59,7 +59,7 @@ class VoterSide:
         return {"vote": v["public_id"], "kind": r["kind"], "method": r["method"], "ballot": REG["methods"][r["method"]]["ballot"], "candidates": r["candidates"], "when": when if v["state"] == "open" else "soon" if v["state"] in ("set_up", "roll_ready") else "closed",
                 "opens_at": r.get("opens_at"), "closes_at": r.get("closes_at"), "voted": x["used"] is True, "again": bool(r["vote_again"]), "blank": bool(r.get("blank")), "top": r.get("top"), "points": r.get("points"), "assurance": r["assurance"],
                 "questions": [{**{k: q.get(k) for k in ("id", "method", "candidates", "seats", "least", "most", "blank", "top", "points")}, "ballot": REG["methods"][q["method"]]["ballot"]} for q in BL.questions(r)], "show": s.v.shown(vid),
-                "contests": s.v.contests_of(v, x["ref"]), "key": s.v.key(v) if v["state"] == "open" else None, "pressure": bool(r.get("pressure")), "sheet": f"{vid}|{_fp(code)}" in s.sheets, "passing": r["kind"] in RULES["delegation"]["kinds"]}
+                "contests": s.v.contests_of(v, x["ref"]), "key": s.v.key(v) if v["state"] == "open" else None, "pressure": bool(r.get("pressure")), "sheet": s.v.place(vid, code) in s.sheets, "passing": r["kind"] in RULES["delegation"]["kinds"]}
 
     def sign_in_with_directory(s, m, vid, answer, now=None):
         """The organisation's own sign-in instead of a code: the person gets a fresh code for this visit; the earlier one stops."""
@@ -73,7 +73,7 @@ class VoterSide:
         old = [(k, dict(x)) for k, x in s.v.voters.items() if k.startswith(vid + "|") and x["ref"] == ref and not x.get("pressure")]
         code = secrets.token_urlsafe(12); key = f"{vid}|{_fp(code)}"
         for k, x in old:
-            s.v.voters.pop(k); s.v.voters.put(key, x)
+            s.v.voters.pop(k); s.v.voters.put(key, x); s.v.unlink(vid, [k])
             for t in (s.v.links, s.sheets, s.passed):
                 y = t.get(k)
                 if y is not None: t.pop(k); t.put(key, dict(y))
@@ -128,7 +128,7 @@ class VoterSide:
         if x.get("pressure"): return new                                                                     # asked with a pressure code: it looks the same and does nothing
         for k, y in s.v.voters.items():
             if k.startswith(vid + "|") and y["ref"] == x["ref"] and y.get("pressure"): s.v.voters.pop(k)
-        key = f"{vid}|{_fp(new)}"; s.v.voters.put(key, {"ref": x["ref"], "used": False, "pressure": True}); sh = s.sheets.get(f"{vid}|{_fp(code)}")
+        key = f"{vid}|{_fp(new)}"; s.v.voters.put(key, {"ref": x["ref"], "used": False, "pressure": True}); sh = s.sheets.get(s.v.place(vid, code))
         if sh: s.sheets.put(key, {**dict(sh), "rows": sh["spare"]})                                                                   # the same page, sheet and all
         return new
 
@@ -147,7 +147,7 @@ class VoterSide:
         return len(rows_by_ref)
     def cast_by_sheet(s, m, vid, code, choice_code):
         """The voter types the code of their choice; the check number that comes back must be the one printed beside it."""
-        v, _ = s._voter(m, vid, code); key = f"{vid}|{_fp(code)}"; sh = s.sheets.get(key)
+        v, _ = s._voter(m, vid, code); key = s.v.place(vid, code); sh = s.sheets.get(key)
         if not sh: raise PermissionError("no code sheet")
         row = sh["rows"].get(R.sheet_print(vid, sh["sheet"], choice_code))
         if not row: raise ValueError("no such code on the sheet")
@@ -236,13 +236,13 @@ class VoterSide:
 
     # ---- passing a vote on -----------------------------------------------------------------------------------------------------------
     def pass_to(s, m, vid, code, to_ref):
-        v, x = s._voter(m, vid, code); me, d = f"{vid}|{_fp(code)}", RULES["delegation"]
+        v, x = s._voter(m, vid, code); me, d = s.v.place(vid, code), RULES["delegation"]
         if v["rules"]["kind"] not in d["kinds"] or v["state"] not in ("roll_ready", "open"): raise PermissionError("votes are not passed on here")
         if x["used"]: raise PermissionError("already voted")
         if to_ref == x["ref"] or not any(r["ref"] == to_ref for r in v["roll"]): raise ValueError("choose someone else on the roll")
         s.passed.put(me, {"vid": vid, "from": x["ref"], "to": to_ref, "state": "asked"}); return "asked"
     def take_back(s, m, vid, code):
-        s._voter(m, vid, code); was = s.passed.pop(f"{vid}|{_fp(code)}")
+        s._voter(m, vid, code); was = s.passed.pop(s.v.place(vid, code))
         if was and was["state"] == "accepted": s.v._emit(m, "VoteDelegated", {"vote_id": vid, "what": "taken_back"})
         return was is not None
     def passed_to_me(s, m, vid, code):

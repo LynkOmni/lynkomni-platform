@@ -24,6 +24,7 @@ from core import enterprise as E
 from core import vote_ballot as BL
 from core import vote_count as C
 from core import vote_crypto as V
+from core import vote_running as N
 from core import vote_voter as R
 from services.improvements import Table
 from services.vote_partners import SandboxVoteIdentity, SandboxVoteMirror, SandboxVotePost, SandboxVoteSeal
@@ -47,6 +48,7 @@ class Voting:
         s.votes, s.voters, s.ballots, s.links = Table(db, "vote_votes"), Table(db, "vote_voters"), Table(db, "vote_ballots"), Table(db, "vote_links")
         s.gov, s.decisions, s.minutes, s.history = Table(db, "vote_gov"), Table(db, "vote_decisions"), Table(db, "vote_minutes"), Table(db, "vote_history")
         s.spoilt, s.seen = Table(db, "vote_spoilt"), Table(db, "vote_seen")
+        s.alias, s.days = Table(db, "vote_alias"), Table(db, "vote_days")       # further private links of one voter (each reminder brings one), and how many voted on each day of the vote
         s.shows = Table(db, "vote_shows")
         s.at_close = []                                          # what else forgets a vote's voters when it closes (services/vote_voter.py)
 
@@ -63,6 +65,20 @@ class Voting:
     def _need(s, v, *states):
         if v["state"] not in states:
             raise ValueError(f"the vote is {v['state']}")
+
+    def place(s, vid, code):
+        """The place on the roll this code opens: the voter's own code, or the one of a later message, which opens the same place."""
+        k = f"{vid}|{_fp(code)}"; a = s.alias.get(k); return a["key"] if a else k
+
+    def link(s, vid, ref):
+        """One more private link for the message to this voter. Every link of a voter opens the same one place on the roll, so nobody votes
+        twice, and an older message keeps working until the voter gets a new code."""
+        key = next((k for k, x in s.voters.items() if k.startswith(vid + "|") and x["ref"] == ref and not x.get("pressure")), None)
+        if not key: raise KeyError("not on the roll")
+        code = secrets.token_urlsafe(12); s.alias.put(f"{vid}|{_fp(code)}", {"key": key}); return code
+    def unlink(s, vid, keys):
+        for k, x in list(s.alias.items()):
+            if x["key"] in keys: s.alias.pop(k)
 
     def limit(s, m):
         return s.p.billing.entitlement(m, "lynkvote")
@@ -260,6 +276,7 @@ class Voting:
             raise PermissionError("this voter has already voted")
         for k in old:
             s.voters.pop(k)
+        s.unlink(vid, old)
         code = secrets.token_urlsafe(12)
         s.voters.put(f"{vid}|{_fp(code)}", {"ref": ref, "used": False})
         s._emit(m, "VoteCredentialReissued", {"vote_id": vid, "reason": reason})
@@ -273,7 +290,7 @@ class Voting:
             raise ValueError("every trustee must publish their key part first")
         if any(len(q["candidates"]) < 2 for q in BL.questions(v["rules"])): raise ValueError("every question needs at least two different choices")
         s._emit(m, "VoteRulesLocked", {"vote_id": vid, "rules_sha256": _sha(v["rules"])})
-        v["state"], v["head"] = "open", "start"
+        v["state"], v["head"], v["opened"] = "open", "start", s.now()
         s._emit(m, "VoteOpened", {"vote_id": vid, "key_sha256": _sha(str(s.key(v)))})
 
     def cast(s, m, vid, code, ballot, way="online_link"):
@@ -283,7 +300,7 @@ class Voting:
         s._need(v, "open")
         if way not in v["rules"]["ways"]:
             raise PermissionError("this way to vote is not open for this vote")
-        return s.cast_as(m, vid, f"{vid}|{_fp(code)}", ballot, way)
+        return s.cast_as(m, vid, s.place(vid, code), ballot, way)
 
     def cast_as(s, m, vid, key, ballot, way, sheet=False):
         """Casts for one place on the roll (the key is the fingerprint of its code). A vote passed to someone else is replaced by the
@@ -320,6 +337,8 @@ class Voting:
             s._emit(m, "BallotReplaced", {"vote_id": vid, "by": "vote_again"})                  # never which ballot: the events must not tell what the voter kept to themselves
         if v["rules"]["vote_again"] or way == "proxy":
             s.links.put(link, {"code": tcode})                       # deleted at closing, so no ballot can be tied to a voter afterwards
+        if not voter["used"] and not voter.get("pressure"):                  # one more on this day: only the number, never who or which ballot
+            d = f"{vid}|{N.day_of(v['rules'].get('opens_at') or v.get('opened') or s.now(), s.now())}"; s.days.put(d, {"n": (s.days.get(d) or {"n": 0})["n"] + 1})
         voter["used"] = "proxy" if way == "proxy" else True
         v["head"] = tcode
         s._emit(m, "BallotCast", {"vote_id": vid, "tracking_code": tcode, "way": way})
@@ -340,7 +359,7 @@ class Voting:
 
     def ballot_contests(s, m, vid, code):
         """What the voter's device locks against: the vote's contest, or for a weighted vote the one sized by the voter's weight."""
-        return s.contests_of(s._vote(m, vid), s.voters.get(f"{vid}|{_fp(code)}")["ref"])
+        return s.contests_of(s._vote(m, vid), s.voters.get(s.place(vid, code))["ref"])
 
     @staticmethod
     def _place(v, ref):
@@ -498,6 +517,10 @@ class Voting:
 
     @staticmethod
     def _count(rules, op, values, blank_ballots=None):
+        gone = (rules.get("gone") or {}).get(rules.get("id", "main")) or []
+        if gone:                                                                       # names that stepped back after the opening (core/vote_running.py)
+            names, values, had = N.leave_out(rules["candidates"], op["mode"], REG["methods"][rules["method"]]["ballot"] == "rank", values, gone)
+            return dict(Voting._count({**rules, "candidates": names, "gone": None}, {**op, "width": len(names)}, values, blank_ballots), stepped_back=had)
         cands, method, seed, seats = rules["candidates"], rules["method"], rules["seed"], rules["seats"]
         if op["mode"] == "totals":
             totals = dict(zip(cands, values))

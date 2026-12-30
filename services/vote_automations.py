@@ -1,5 +1,5 @@
-"""LynkVote's automations while names are collected (every option on screen, piece 2), registered in catalog/automations.v1.json and run by
-LynkFlow on services/vote_forward.py. Each tells one person something about themself, once; the private code goes only to the message
+"""LynkVote's automations while names are collected and while a vote runs (every option on screen, pieces 2 and 3), registered in catalog/automations.v1.json and run by
+LynkFlow on services/vote_forward.py and services/vote_running.py. Each tells one person something about themself, once; the private code goes only to the message
 engine's own hand-over, never into the log."""
 from merchant.cloud import SIGNALS
 
@@ -17,4 +17,7 @@ def register(flow, platform):
     def remind(f, m, p, now):
         n = sum(say(f, m, "name_reminder", "vote-name-remind", k, now) for k in fw.to_remind(m, now)); return {"reminded": n, "why": "a day is left to say yes or no; each person is reminded once"} if n else None
 
-    for aid, fn in {"vote-name-ask": asked, "vote-name-decided": decided, "vote-name-remind": remind}.items(): flow.handle(aid, fn)
+    def message(f, m, p, now):
+        run = platform.vote_running; got = [run.send(m, i, now) for i in run.due(m, now)]; return {"messages": len(got), "people": sum(got), "why": "the organiser planned this message for this time; each person gets their own private link, and nobody who voted is reminded"} if got else None
+
+    for aid, fn in {"vote-name-ask": asked, "vote-name-decided": decided, "vote-name-remind": remind, "vote-message-send": message}.items(): flow.handle(aid, fn)

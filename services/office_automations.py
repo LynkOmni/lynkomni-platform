@@ -19,7 +19,7 @@ DAY = 86400
 FOLLOWS = {"expense.recorded": "ExpenseRecorded", "bill.recorded": "ExpenseRecorded", "expense_claim.submitted": "ExpenseRecorded",
            "invoice.payment": "PaymentConfirmed", "refund.recorded": "RefundConfirmed", "sale.recorded": "any_sale_or_refund",
            "sale.voided": "any_sale_or_refund", "VoteOpened": "VoteOpened", "BallotCast": "BallotCast",
-           "VoteResultCertified": "VoteResultCertified", "SignatureCompleted": "SignatureCompleted", "BookingPaid": "BookingPaid",
+           "SignatureCompleted": "SignatureCompleted", "BookingPaid": "BookingPaid",
            "ExchangeSettled": "ExchangeSettled", "repair.status_changed": "RepairStatusChanged", "bank.statement_imported": "StatementImported"}
 PAID_STATES = ("paid",)                                    # survey-after-invoice-paid asks only once the whole invoice is paid
 ALSO = {"refund.recorded": ["any_sale_or_refund"]}        # a refund is watched for anomalies too
@@ -354,10 +354,10 @@ class OfficeAutomations:
 
         def vote_results_notice(f, m, pl, now):
             vid = pl["vote_id"]
-            if not s._once(f"voteresults|{vid}"): return None
+            if not pl.get("shown") or p.vote_running.own_results(vid) or not s._once(f"voteresults|{vid}"): return None      # taken back, or the organiser's own words went
             n = len(p.vote.votes[vid]["roll"])
             p.c.store.append(m, "server", "vote.results_notice_sent", {"vote_id": vid, "voters": n, "by_automation": "vote-results-notice"})
-            return {"vote": vid, "told": n, "why": "the result was certified; voters are told it is published, with the link to the proofs"}
+            return {"vote": vid, "told": n, "why": "the organiser showed the confirmed result; voters are told it is published, with the link to the proofs"}
 
         # LynkBooking
         def booking_money_to_books(f, m, pl, now):
