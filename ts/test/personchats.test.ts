@@ -33,7 +33,6 @@ test("the inbox pins LynkSupport, puts the newest first and keeps blocked busine
   assert.equal(at("c"), -1, "a blocked business is not in the inbox");
   assert.match(html, /data-act="pc:unblock:shop\.c"/);
   assert.match(html, /data-order="fixed" data-why="time_size"/);
-  assert.match(html, /ch_protected_note/);
   assert.doesNotMatch(html, /pc_none/);
   assert.match(pcInboxHtml(CHAT, [rows[1]!], [], look(), "pinned"), /pc_none/, "only LynkSupport: the empty state says what to do");
 });

@@ -15,7 +15,7 @@ const make = () => {
 test("search, a folder and a quick word on the page", () => {
   const { v, a, b, put, tap, h } = make(); assert.equal(tap("seekmine"), false); put("seekword", "blue shoes"); tap("seekmine"); assert.ok(h().includes("Aline") && h().includes("Blue shoes, size 42?")); put("seekword", "dragon"); tap("seekmine"); assert.ok(h().includes(EN["sd_none"]!));
   put("mconv", a); assert.equal(tap(`keep:${a}`), false); put("keepname", "Family"); assert.ok(tap(`keep:${a}`)); assert.ok(h().includes("Folder: Family")); put("mconv", b); assert.ok(!h().includes("Folder: Family"));
-  put("qword", "good"); assert.ok(tap(`quick:${b}`)); assert.equal([...v.mineOf.words.values()][0], "good"); assert.ok(h().includes(EN["cw_quick_rule"]!));
+  put("qword", "good"); assert.ok(tap(`quick:${b}`)); assert.equal([...v.mineOf.words.values()][0], "good");
 });
 
 test("a locked chat gives no name and no words, a hidden one is not there, and other pages keep theirs", () => {

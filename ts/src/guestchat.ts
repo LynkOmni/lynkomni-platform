@@ -62,7 +62,7 @@ export class GuestChat {
   /** The one message the business shows first, beside the button: the same for everybody, closed with one press, never twice on an open page. */
   greet(): string {
     const { p, t } = this, x = p.page?.(), say = x && !this.open && !this.shut && !p.msgs().length ? cvGreets(p.site().greet, x.at, x.seconds, p.hours().open) : "";
-    return say ? `<div class="gc-hi" role="status" data-names="off"><p dir="auto">${gcE(say)}</p><p class="gc-note">${gcE(t("ch_g_hi_all"))}</p><div class="gc-acts">${this.btn("hi", "ch_g_hi_answer", "primary")}${this.btn("nohi", "ch_g_hi_close", "link")}</div></div>` : "";
+    return say ? `<div class="gc-hi" role="status" data-names="off"><p dir="auto">${gcE(say)}</p><div class="gc-acts">${this.btn("hi", "ch_g_hi_answer", "primary")}${this.btn("nohi", "ch_g_hi_close", "link")}</div></div>` : "";
   }
   /** The same words above the empty chat, once somebody answers them. */
   private greetPart(msgs: number): string { const g = this.p.site().greet; return this.greeted && g && !msgs ? `<p class="gc-say" dir="auto">${gcE(g.text)}</p>` : ""; }

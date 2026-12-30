@@ -35,7 +35,7 @@ export class CwKeep extends CwSale {
   private quickPart(conv: string): string {
     const got = this.c.inbox().of(conv).filter((m) => m.kind === "public" && m.fromCustomer).slice(-5).reverse(); if (!got.length) return "";
     const rows = got.map((m) => { const w = this.mineOf.words.get(m.id); return [cwEsc(m.text), w ? cwEsc(this.t(CW_QUICK[w])) : ""]; });
-    return this.section("cw_quick", `${this.table(["gw_fld_message", "cw_quick"], rows)}<div class="acl-form">${this.select("qmsg", "gw_fld_message", got.map((m) => [m.id, m.text.length > 40 ? `${[...m.text].slice(0, 40).join("")}…` : m.text]))}${this.select("qword", "cw_quick", CHAT_WORLD.deal.own.quick_words.map((w) => [w, this.t(CW_QUICK[w])]))}</div><div class="acl-acts">${this.btn(`quick:${conv}`, "cw_put")}</div>`, "cw_quick_rule");
+    return this.section("cw_quick", `${this.table(["gw_fld_message", "cw_quick"], rows)}<div class="acl-form">${this.select("qmsg", "gw_fld_message", got.map((m) => [m.id, m.text.length > 40 ? `${[...m.text].slice(0, 40).join("")}…` : m.text]))}${this.select("qword", "cw_quick", CHAT_WORLD.deal.own.quick_words.map((w) => [w, this.t(CW_QUICK[w])]))}</div><div class="acl-acts">${this.btn(`quick:${conv}`, "cw_put")}</div>`);
   }
   private keepPart(conv: string, openHid: string): string {
     const O = this.mineOf, line = (w: string, xs: string[]): string => (xs.length ? `<p><strong>${cwEsc(this.t(w))}: ${cwEsc(xs.join(", "))}</strong></p>` : ""), lock = O.isLocked(conv) ? this.btn(`free:${conv}`, "cw_lock_off") : `${this.btn(`lock:${conv}`, "cw_lock_it")}${this.btn(`lock:${conv}:hide`, "cw_lock_hide")}`;

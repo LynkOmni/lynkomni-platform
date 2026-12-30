@@ -13,7 +13,7 @@ const make = (o: Partial<ConstructorParameters<typeof CcView>[0]> = {}) => { con
 const lead = (m: ReturnType<typeof make>): void => { m.v.input("of:cc:who", m.v.X.agents.find((a) => a.role === "lead")!.id); };
 
 test("the big screen shows numbers and nobody's name", () => {
-  const m = make(); assert.ok(m.v.draw("cht_board").includes(EN["cc_big_open"]!)); m.go("ck:big"); const h = m.v.draw("cht_board"); assert.ok(h.includes('class="cc-big"') && h.includes(EN["cc_big_rule"]!));
+  const m = make(); assert.ok(m.v.draw("cht_board").includes(EN["cc_big_open"]!)); m.go("ck:big"); const h = m.v.draw("cht_board"); assert.ok(h.includes('class="cc-big"'));
   for (const a of m.v.X.agents) assert.ok(!h.includes(m.v.who2(a.id)), a.id); assert.ok(!/Contoso|Fabrikam/.test(h)); m.go("ck:big"); assert.ok(!m.v.draw("cht_board").includes('class="cc-big"'));
 });
 test("a lead sets hours and several people at once; each is told once", () => {

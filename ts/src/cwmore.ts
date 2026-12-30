@@ -37,7 +37,7 @@ export class CwMore extends CwView {
     const names = this.chats();
     if (!names.length) return `${this.top("cht_side")}${this.section("cc_conversations", this.noChats())}`;
     const conv = names.some(([id]) => id === this.f["conv"]) ? this.f["conv"]! : names[0]![0], who = (k: string): string => k === "email" ? `${this.t("of_kind_supplier")} · ${this.t("of_send_way_email")}` : this.t(k === "supplier" ? "of_kind_supplier" : "cw_colleague"), mail = this.f["with"] === "email";
-    const form = `<div class="acl-form">${this.select("conv", "cc_console", names)}${this.select("with", "cw_with", [["team", who("team")], ["supplier", who("supplier")], ["email", who("email")]])}${mail ? emailFieldHtml({ t: this.t }, { id: "cw_sidemail", label: this.t("of_send_to"), text: this.f["sidemail"] ?? "", dataIn: "of:cw:f:sidemail" }) : ""}${this.field("line", "gw_fld_message", this.t("cw_hint_what"))}</div>${mail ? `<p class="note">${cwEsc(this.t("cw_side_only_this"))}</p>` : ""}<div class="acl-acts">${this.btn(`side:${conv}`, "cw_ask_side", "primary")}</div>`;
+    const form = `<div class="acl-form">${this.select("conv", "cc_console", names)}${this.select("with", "cw_with", [["team", who("team")], ["supplier", who("supplier")], ["email", who("email")]])}${mail ? emailFieldHtml({ t: this.t }, { id: "cw_sidemail", label: this.t("of_send_to"), text: this.f["sidemail"] ?? "", dataIn: "of:cw:f:sidemail" }) : ""}${this.field("line", "gw_fld_message", this.t("cw_hint_what"))}</div><div class="acl-acts">${this.btn(`side:${conv}`, "cw_ask_side", "primary")}</div>`;
     const all = [...this.side.all.values()].reverse().map((s) => `<section class="of-form"><h2>${cwEsc(who(s.with.kind))}</h2>${s.with.kind === "email" ? `<p class="note" dir="ltr">${cwEsc(s.with.id)}</p>` : ""}<p class="note">${cwEsc(names.find(([id]) => id === s.conv)?.[1] ?? "")}</p>${s.lines.map((l) => `<p><strong>${cwEsc(l.by)}</strong><br>${cwEsc(l.text)}</p>`).join("")}<div class="acl-acts">${this.btn(`sideback:${s.id}`, "cw_reply_sample")}</div></section>`);
     return `${this.top("cht_side")}${this.section("cw_ask_side", form)}${all.join("")}`;
   }
@@ -81,7 +81,7 @@ export class CwMore extends CwView {
     const left = openAtClose(rows, start, start + 1440).map((id) => { const c = I.conv(id)!; return [...this.who(c).map(cwEsc), cwEsc(this.when(c.last).slice(11))]; });
     const by = this.answerAt();
     const w = week(I.convs.filter((c) => c.opened > now - 7 * 1440).map((c) => ({ person: c.customer, topic: this.who(c)[1], lost: false, missing: null, waited: 0, promised: 0 }))).top.map((x) => [cwEsc(x.topic), cwEsc(x.people)]);
-    return `${this.top("cht_day")}${this.section("cw_waiting_title", left.length ? this.table(["of_customer", "ca_f_title", "sd_col_last"], left) : this.none())}${this.section("cw_answer_title", by === null ? `<p class="note">${cwEsc(this.t("sd_none"))}</p>` : `<p><strong>${cwEsc(this.t("cw_answer_at", { time: `${this.when(by)} UTC` }))}</strong></p>`)}${this.section("cw_ask_week", w.length ? this.table(["ca_f_title", "cc_people"], w, [1]) : this.none(), "cw_under5")}`;
+    return `${this.top("cht_day")}${this.section("cw_waiting_title", left.length ? this.table(["of_customer", "ca_f_title", "sd_col_last"], left) : this.none())}${this.section("cw_answer_title", by === null ? `<p class="note">${cwEsc(this.t("sd_none"))}</p>` : `<p><strong>${cwEsc(this.t("cw_answer_at", { time: `${this.when(by)} UTC` }))}</strong></p>`)}${this.section("cw_ask_week", w.length ? this.table(["ca_f_title", "cc_people"], w, [1]) : this.none())}`;
   }
 
   // ---- actions -------------------------------------------------------------------------------------------------------------------
@@ -91,9 +91,9 @@ export class CwMore extends CwView {
     if (k === "side") {
       const line = text("line"), kind = (f["with"] ?? "team") as SideKind, to = kind === "email" ? text("sidemail").toLowerCase() : kind; this.side.plan = (f["plan"] as CwPlan | undefined) ?? "max"; if (!line) { this.said({ ok: false, why: "empty" }, ""); return true; }
       if (kind === "email" && emailCheck(EMAIL_DOMAINS, to).state !== "ok") { this.said({ ok: false, why: "email" }, ""); return true; }
-      const had = this.side.forStaff(v).find((s) => s.with.kind === kind && s.with.id === to), r = had ? { ok: true, id: had.id } : this.side.open(v, { kind, id: to }); if (this.said(r.ok ? this.side.write(r.id!, "staff", this.c.business(), line, now) : r, "cw_ok_side")) f["line"] = "";
+      const had = this.side.forStaff(v).find((s) => s.with.kind === kind && s.with.id === to), r = had ? { ok: true, id: had.id } : this.side.open(v, { kind, id: to }); if (this.said(r.ok ? this.side.write(r.id!, "staff", this.c.business(), line, now) : r, "fw_ok_saved")) f["line"] = "";
     }
-    else if (k === "sideback") { const s = this.side.all.get(v); if (s) this.said(this.side.write(v, s.with, this.t(s.with.kind === "team" ? "cw_colleague" : "of_kind_supplier"), this.t("acl_yes"), now), "cw_ok_side"); }
+    else if (k === "sideback") { const s = this.side.all.get(v); if (s) this.said(this.side.write(v, s.with, this.t(s.with.kind === "team" ? "cw_colleague" : "of_kind_supplier"), this.t("acl_yes"), now), "fw_ok_saved"); }
     else if (k === "step") this.addStep(text("says"), text("choice"));
     else if (k === "trypath") { const p = this.path(); this.walk = []; if (p) this.said(this.paths.try(p.id), "cw_ok_try"); }
     else if (k === "pathon") { const p = this.path(); if (p) this.said(this.paths.switchOn(p.id, CW_OTHER), "cw_ok_on"); }

@@ -22,7 +22,7 @@ test("a side chat never reaches the customer, and an empty one is refused", () =
 
 test("a supplier without an account is asked by email: a whole address first, and their own side chat", () => {
   const { I, v, put, tap } = make(), c = I.open("chat", "Aline", "Kivu", "en", "Shoes", T0 - 30).id!; I.fromCustomer(c, "Size 42?", T0 - 30);
-  put("with", "email"); put("line", "Is size 42 back?"); let h = v.draw("cht_side"); assert.ok(h.includes('type="email"') && h.includes(EN["cw_side_only_this"]!));
+  put("with", "email"); put("line", "Is size 42 back?"); let h = v.draw("cht_side"); assert.ok(h.includes('type="email"'));
   put("sidemail", "mill@"); assert.equal(tap(`side:${c}`), false); assert.equal(v.note!.text, EN["ld_why_email"]); assert.equal(v.side.all.size, 0);
   put("sidemail", "Mill@example.com"); assert.ok(tap(`side:${c}`)); put("line", "By Friday?"); assert.ok(tap(`side:${c}`)); put("sidemail", "farm@example.com"); put("line", "And you?"); assert.ok(tap(`side:${c}`)); assert.equal(v.side.all.size, 2);
   assert.ok(tap("sideback:sd-1")); assert.deepEqual(v.side.forSupplier("mill@example.com"), [], "an address is not an account"); h = v.draw("cht_side"); assert.ok(h.includes("mill@example.com") && h.includes("By Friday?")); assert.equal(I.customerView(c).length, 1);

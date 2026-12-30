@@ -47,7 +47,7 @@ export function pcInboxHtml(reg: ChatRegister, rows: readonly PcShown[], blocked
   const none = order.list.length <= rows.filter((r) => r.support).length ? `<p class="pc-note">${o.icon("ui-info")}<span>${o.esc(o.t("pc_none"))}</span></p>` : "";
   const gone = order.blocked.length ? `<section class="pc-blocked" aria-labelledby="pc-blocked-h"><h3 id="pc-blocked-h">${o.esc(o.t("pc_blocked"))}</h3><ul class="pc-list" role="list" data-order="alpha" data-menu="chats:blocked">${order.blocked.map((id) => { const r = by.get(id)!;
     return `<li class="pc-gone" data-label="${o.esc(r.name)}"><span>${o.esc(r.name)}</span><button type="button" class="${o.btn.secondary}" data-act="pc:unblock:${o.esc(r.business)}">${o.esc(o.t("pc_unblock"))}</button></li>`; }).join("")}</ul></section>` : "";
-  return `<ul class="list pc-inbox" role="list" data-order="fixed" data-why="time_size">${order.list.map(row).join("")}</ul>${none}${gone}<p class="pc-note">${o.icon("ui-lock")}<span>${o.esc(o.t("ch_protected_note"))}</span></p>`;
+  return `<ul class="list pc-inbox" role="list" data-order="fixed" data-why="time_size">${order.list.map(row).join("")}</ul>${none}${gone}`;
 }
 /** Above a conversation with a business: who it is (verified, in words), the look-alike warning and the first-contact notice. */
 export function pcHeadHtml(b: PcBusiness, o: PcLook, x: { lookAlike: PcBusiness | null; firstContact: boolean; /** Who is there, with the ring, drawn by the shared chat header; it holds the business's name. */ whoHtml?: string }): string {

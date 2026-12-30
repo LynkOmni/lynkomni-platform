@@ -269,8 +269,7 @@ export function threadHtml(reg: ChatRegister, look: ChatLook, v: ThreadView): st
   return `<div class="ch-thread" data-kind="${chEsc(v.kind)}">${top}
     <div class="ch-msgs" role="log" aria-label="${chEsc(v.title)}">${v.msgs.map((m) => `${m.id === v.unreadFrom ? `<p class="ch-unread"><span>${chEsc(look.t("ch_unread_line"))}</span></p>` : ""}${((x) => (x && m.id === v.here ? `<div class="ch-here" data-ch-here>${x}</div>` : x))(messageHtml(reg, look, m, v, m.replyTo ? byId.get(m.replyTo) : undefined))}`).join("")}</div>
     ${signHtml(reg, look, v)}${conn ? `<p class="ch-conn" role="status">${look.icon(v.online ? "ui-sync" : "ui-offline")}<span>${chEsc(look.t(conn.words, { n: conn.n }))}</span></p>` : ""}
-    ${details ? detailsHtml(reg, look, details, act, v.moreFor?.(details)) : ""}${warningHtml(look, v.warning ?? [], act)}${v.beforeCompose ?? ""}${v.closed ? "" : composerHtml(look, v)}
-    ${v.local ? "" : `<p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p>`}</div>`;
+    ${details ? detailsHtml(reg, look, details, act, v.moreFor?.(details)) : ""}${warningHtml(look, v.warning ?? [], act)}${v.beforeCompose ?? ""}${v.closed ? "" : composerHtml(look, v)}</div>`;
 }
 
 export interface InboxRow { id: string; name: string; last: string; at: number | null; unread: number; support?: boolean; /** a chat with LynkAssist */ assistant?: boolean; side?: "internal" | "external"; sign?: { sign: string; author: string }; muted?: boolean }
