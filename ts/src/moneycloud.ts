@@ -44,12 +44,16 @@ export class MoneyCloud {
   waits(id: string): boolean { return this.h.card(id)?.loan?.state === "asked"; }
 
   // ---- the boxes
-  /** Before it is paid. `fresh`: nothing was paid yet. */
+  /** Before it is paid, above the pay button. `fresh`: nothing was paid yet. */
   held(id: string, total: number, fresh: boolean, u: MnLook): string {
     const c = this.h.card(id), w = this.offered.get(id), L = c?.loan, on = c?.cover?.state === "chosen" ? c.cover : null, x = on ?? w?.cover; if (L?.state === "asked") return this.gifts(id, u) + u.info(u.t("bc_f_parts_wait", { name: L.name }));
     const cover = fresh && x ? `<section class="bc-card"><h2 class="bc-g">${u.e(u.t("bc_f_v_cancel"))}</h2><p class="bc-sub">${u.e(u.t("bc_st_cover_how", { most: u.money(x.most) }))}</p><p class="bc-sub" data-names="off">${u.e(x.name)}</p>${u.radios("mncover", u.t("bc_f_v_cancel"), on ? "yes" : "no", [["yes", `${u.t("bc_f_v_yes")} (${u.money(x.price)})`], ["no", u.t("bc_f_v_no")]])}</section>` : "";
-    const plans = fresh && !on ? w?.plans ?? [] : [], lend = plans.length ? `<section class="bc-card"><h2 class="bc-g">${u.e(u.t("bc_f_parts"))}</h2><p class="bc-sub">${u.e(u.t("bc_f_parts_who", { name: plans[0]!.name }))}</p><div data-order="fixed" data-why="time_size">${plans.map((p) => `<div class="bc-card"><strong>${u.e(u.t("bc_f_parts_each", { n: u.num(p.n), each: u.money(p.each) }))}</strong><p>${u.e(p.total > total ? u.t("bc_f_parts_cost", { total: u.money(p.total), more: u.money(p.total - total) }) : u.t("bc_f_parts_same", { total: u.money(p.total) }))}</p>${u.btn(`mnlend:${p.id}`, u.t("bc_f_parts_ask", { name: p.name }), "secondary")}</div>`).join("")}</div></section>` : "";
-    return `${this.gifts(id, u)}${L?.state === "no" || L?.state === "late" ? u.info(u.t("bc_bm_loan_no", { name: L.name }), "warning") : ""}${cover}${lend}`;
+    return `${this.gifts(id, u)}${L?.state === "no" || L?.state === "late" ? u.info(u.t("bc_bm_loan_no", { name: L.name }), "warning") : ""}${cover}`;
+  }
+  /** Below the pay button: paying in parts through a lender. */
+  lend(id: string, total: number, fresh: boolean, u: MnLook): string {
+    if (this.waits(id) || this.h.card(id)?.cover?.state === "chosen") return ""; const plans = fresh ? this.offered.get(id)?.plans ?? [] : [];
+    return plans.length ? `<section class="bc-card"><h2 class="bc-g">${u.e(u.t("bc_f_parts"))}</h2><p class="bc-sub">${u.e(u.t("bc_f_parts_who", { name: plans[0]!.name }))}</p><div data-order="fixed" data-why="time_size">${plans.map((p) => `<div class="bc-card"><strong>${u.e(u.t("bc_f_parts_each", { n: u.num(p.n), each: u.money(p.each) }))}</strong><p>${u.e(p.total > total ? u.t("bc_f_parts_cost", { total: u.money(p.total), more: u.money(p.total - total) }) : u.t("bc_f_parts_same", { total: u.money(p.total) }))}</p>${u.btn(`mnlend:${p.id}`, u.t("bc_f_parts_ask", { name: p.name }), "secondary")}</div>`).join("")}</div></section>` : "";
   }
   /** On the ticket, and once it was cancelled. `gifted`: money of a gift that waits to come back. */
   ticket(id: string, gifted: boolean, u: MnLook): string {
