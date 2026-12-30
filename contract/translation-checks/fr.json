@@ -934,9 +934,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "297164ae8186faf9a9a66a7421d2f28d613bd07c0338fcc99540910b5d372187",
-   "retranslated": 305,
-   "texts": 305
+   "fingerprint": "c77cd0b1cfa3e8963cef93325e298aa772f15bddd5dcfa9acf035092e37f3ee3",
+   "retranslated": 322,
+   "texts": 322
   },
   "help-page": {
    "checks": [
@@ -1354,9 +1354,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "2a9e158e647b072aa26d857ee53855c4941c94d850aec7ceb3ebddc23dcf5906",
-   "retranslated": 14353,
-   "texts": 14353
+   "fingerprint": "3e8544061170fee2b932612df2b45afd9a738d2d4d1da72abac7c12bcaec89c6",
+   "retranslated": 14354,
+   "texts": 14354
   },
   "order-board": {
    "checks": [
@@ -1703,10 +1703,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-29",
-   "fingerprint": "1b687d1850983fe409ecf2cfb1aa2482aff1731a7c8e13db9e7c7f3ef5a5743f",
-   "retranslated": 309,
-   "texts": 309
+   "date": "2026-12-30",
+   "fingerprint": "06deefac317af0ce647169e8309f7c1dc4e5ecc9d9aa4b1a1756aeede18d3b9e",
+   "retranslated": 470,
+   "texts": 470
   },
   "rider-phone": {
    "checks": [
@@ -2208,9 +2208,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "a84cab6c235ec937a2c73c000015161bb6f5d27cacb005044a2e0e57dea9c4b2",
-   "retranslated": 1224,
-   "texts": 1224
+   "fingerprint": "4f8d694d3871f44f066f8a6ff24554ad3eb32d48ca808398ec2670a16dd47159",
+   "retranslated": 1228,
+   "texts": 1228
   },
   "work": {
    "checks": [
