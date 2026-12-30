@@ -9,21 +9,22 @@ import { scMissing } from "./supportcare.js";
 import { sfOpen, sfStep } from "./supportfind.js";
 import { sortedOptions } from "./menuorder.js";
 import type { SudLook, SudState } from "./supportdesk.js";
+import { smSays } from "./supporttalk.js";
 import { supMarkHtml, supUrgentHtml } from "./supportmark.js";
 import { noticeHtml } from "./errorbox.js";
 import type { Notice } from "./errorbox.js";
 
 /** A step in the staff's words: they wait for the customer, not for themselves. */
 const tbStep = (c: SuCase): string => (c.step === "waiting_for_person" ? "sud_s_customer" : sfStep(c));
-export interface TbFilter { topic: string; country: string; lang: string; step: string; words: string; urgent: boolean }
+export interface TbFilter { topic: string; country: string; lang: string; step: string; words: string; urgent: boolean; label: string }
 export interface TbState { on: boolean; f: TbFilter; views: TbFilter[]; tool: "" | "side" | "expert"; side: { topic: string; text: string }; expert: string; review: Record<string, string>; step: string }
-const TB_ALL: TbFilter = { topic: "", country: "", lang: "", step: "", words: "", urgent: false };
+const TB_ALL: TbFilter = { topic: "", country: "", lang: "", step: "", words: "", urgent: false, label: "" };
 export const newTbState = (): TbState => ({ on: false, f: { ...TB_ALL }, views: [], tool: "", side: { topic: "", text: "" }, expert: "", review: {}, step: "" });
 
 /** The tickets of this person's desk that fit every filter, urgent and soonest promise first, solved ones last. */
 export function tbRows(H: LiveSupport, me: string, f: TbFilter): SuCase[] {
   const desk = H.helpers.find((h) => h.id === me)?.desk, w = f.words.trim().toLowerCase();
-  return H.cases.filter((c) => c.step !== "joined" && c.step !== "assistant" && c.desk === desk && H.forHelper(me, c.id) !== null && (!f.topic || c.topic === f.topic) && (!f.country || c.country === f.country) && (!f.lang || c.lang === f.lang) && (!f.step || tbStep(c) === f.step) && (!f.urgent || c.fast)
+  return H.cases.filter((c) => c.step !== "joined" && c.step !== "assistant" && c.desk === desk && H.forHelper(me, c.id) !== null && (!f.topic || c.topic === f.topic) && (!f.label || !!c.labels?.includes(f.label)) && (!f.country || c.country === f.country) && (!f.lang || c.lang === f.lang) && (!f.step || tbStep(c) === f.step) && (!f.urgent || c.fast)
     && (!w || c.ref.toLowerCase().includes(w) || c.text.toLowerCase().includes(w))).sort((a, b) => Number(sfOpen(b)) - Number(sfOpen(a)) || Number(b.fast) - Number(a.fast) || (a.promise ?? 0) - (b.promise ?? 0));
 }
 const tbBtn = (L: SudLook, act: string, key: string, cls = "ghost"): string => `<button type="button" class="btn${cls ? ` ${cls}` : ""}" data-act="${L.esc(act)}">${L.esc(L.t(key))}</button>`;
@@ -37,7 +38,7 @@ export function ticketBoardHtml(H: LiveSupport, L: SudLook, st: SudState): strin
     return `<li><button type="button" class="sud-item" data-act="sud:open:${esc(c.id)}"><span class="tb-top"><strong>${esc(c.text)}</strong>${n ? supMarkHtml(t, esc, n.state, !sfOpen(c)) : ""}${c.fast && sfOpen(c) ? supUrgentHtml(t) : ""}</span>
       <span class="sud-meta"><span data-names="off">${esc(c.ref)}</span><span>${esc(t(`sud_t_${c.topic}`))}</span><span>${esc(t(tbStep(c)))}</span>${c.helper ? `<span>${esc(L.name(c.helper))}</span>` : ""}</span></button></li>`; };
   return `<section class="sud-block tb-board"><h2>${esc(t("sud_board"))} <span class="sud-n">${rows.length}</span></h2>
-    <div class="sul-form tb-filters">${tbSel(L, "tbTopic", "sud:f:topic", "sud_area", B.f.topic, [all, ...tbTopics(L, some((c) => c.topic))])}${tbSel(L, "tbStep", "sud:f:step", "sud_step", B.f.step, [all, ...some(tbStep).map((x) => ({ value: x, label: t(x) }))])}${tbSel(L, "tbCountry", "sud:f:country", "sud_country", B.f.country, [all, ...names("region", some((c) => c.country))])}${tbSel(L, "tbLang", "sud:f:lang", "sud_lang", B.f.lang, [all, ...names("language", some((c) => c.lang))])}</div>
+    <div class="sul-form tb-filters">${tbSel(L, "tbTopic", "sud:f:topic", "sud_area", B.f.topic, [all, ...tbTopics(L, some((c) => c.topic))])}${tbSel(L, "tbStep", "sud:f:step", "sud_step", B.f.step, [all, ...some(tbStep).map((x) => ({ value: x, label: t(x) }))])}${H.labelsOf(st.me).length ? tbSel(L, "tbLabel", "sud:f:label", "ohd_label", B.f.label, [all, ...sortedOptions(H.labelsOf(st.me).map((x) => ({ value: x, label: x })), L.lang).rest]) : ""}${tbSel(L, "tbCountry", "sud:f:country", "sud_country", B.f.country, [all, ...names("region", some((c) => c.country))])}${tbSel(L, "tbLang", "sud:f:lang", "sud_lang", B.f.lang, [all, ...names("language", some((c) => c.lang))])}</div>
     <label class="field" for="tbWords"><span>${esc(t("sup_find"))}</span><input id="tbWords" data-in="sud:f:words" data-recents="support-board" value="${esc(B.f.words)}" placeholder="LOCASE-" autocomplete="off"></label>
     <div class="sud-acts"><button type="button" class="btn ghost" aria-pressed="${B.f.urgent}" data-act="sud:urgent">${esc(t("sud_urgent"))}</button>${tbBtn(L, "sud:find", "sup_find")}${tbBtn(L, "sud:saveview", "sud_save_view")}${B.views.map((v, i) => `<button type="button" class="btn ghost" data-act="sud:view:${i}">${esc([v.topic && t(`sud_t_${v.topic}`), v.step && t(v.step), v.country, v.lang, v.urgent && t("sud_urgent"), v.words].filter(Boolean).join(" · ") || t("sup_all"))}</button>`).join("")}</div>
     ${rows.length ? `<ul class="sud-list">${rows.map(row).join("")}</ul>` : `<p class="sud-none">${esc(t("sup_no_match"))}</p>`}</section>`;
@@ -70,7 +71,7 @@ export function ticketLeadHtml(H: LiveSupport, L: SudLook, st: SudState): string
   return `${R ? `<section class="sud-block"><h3>${esc(t("olv_p_rating"))}</h3><p class="sul-big">${esc(new Intl.NumberFormat(L.lang, { maximumFractionDigits: 2 }).format(R.average100 / 100))}</p></section>` : ""}${n ? `<section class="sud-block"><h3>${esc(t("sud_first_team"))}</h3><p class="sul-big">${esc(pct(share("first_team_bp")))}</p><p>${esc(t("sud_goal", { n: pct(G.first_team / 100) }))}</p><h3>${esc(t("sud_first_person"))}</h3><p class="sul-big">${esc(pct(share("first_person_bp")))}</p><p>${esc(t("sud_goal", { n: pct(G.first_person / 100) }))}</p></section>` : ""}
     ${wrong.length ? `<section class="sud-block"><h3>${esc(t("sud_wrong"))} <span class="sud-n">${wrong.length}</span></h3><ul class="sud-log sul-rows">${wrong.map((c) => `<li><span>${esc(t(`sud_t_${c.topic}`))}</span><span>${esc(c.text)}</span></li>`).join("")}</ul></section>` : ""}
     ${lack.length ? `<section class="sud-block"><h3>${esc(t("sud_missing"))}</h3><ul class="sud-log sul-rows">${lack.map((x) => `<li><span>${esc(t(`sud_t_${x.topic}`))}</span><span>${x.waiting}</span></li>`).join("")}</ul></section>` : ""}
-    ${read.length ? `<section class="sud-block"><h3>${esc(t("sud_review"))}</h3>${read.map((id) => { const c = H.find(id)!; return `<div class="sud-other"><p><strong>${esc(c.text)}</strong></p>${c.messages.filter((m) => m.from === "helper").map((m) => `<p>${esc(L.name(m.who))}: ${esc(m.text)}</p>`).join("")}<label class="field" for="tbRev_${esc(id)}"><span>${esc(t("sud_review_why"))}</span><input id="tbRev_${esc(id)}" data-in="sud:rev:${esc(id)}" value="${esc(st.board2.review[id] ?? "")}" placeholder="${esc(t("sud_review_hint"))}" autocomplete="off"></label><div class="sud-acts">${tbBtn(L, `sud:good:${id}`, "sud_good")}${tbBtn(L, `sud:better:${id}`, "sud_better")}</div></div>`; }).join("")}</section>` : ""}`;
+    ${read.length ? `<section class="sud-block"><h3>${esc(t("sud_review"))}</h3>${read.map((id) => { const c = H.find(id)!; return `<div class="sud-other"><p><strong>${esc(c.text)}</strong></p>${c.messages.filter((m) => m.from === "helper").map((m) => `<p>${esc(L.name(m.who))}: ${smSays(esc, m.text)}</p>`).join("")}<label class="field" for="tbRev_${esc(id)}"><span>${esc(t("sud_review_why"))}</span><input id="tbRev_${esc(id)}" data-in="sud:rev:${esc(id)}" value="${esc(st.board2.review[id] ?? "")}" placeholder="${esc(t("sud_review_hint"))}" autocomplete="off"></label><div class="sud-acts">${tbBtn(L, `sud:good:${id}`, "sud_good")}${tbBtn(L, `sud:better:${id}`, "sud_better")}</div></div>`; }).join("")}</section>` : ""}`;
 }
 const TB_ACTS = ["tickets", "urgent", "find", "saveview", "view", "tool", "sidego", "expertgo", "word", "refund", "good", "better", "planadd", "plandone"];
 export function ticketBoardAct(H: LiveSupport, st: SudState, t: SudLook["t"], act: string): boolean {

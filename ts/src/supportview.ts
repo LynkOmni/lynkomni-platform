@@ -6,10 +6,11 @@ import { copyIconHtml } from "./copyfield.js";
 import { SUPPORT_RULES } from "./support.generated.js";
 import { suFastTopic, suPack, suPromise } from "./supportlive.js";
 import type { LiveSupport, SuAsk, SuCase, SuConsent, SuMate, SuTopic } from "./supportlive.js";
-import { threadHtml } from "./chatview.js";
+import { prepareSend, threadHtml } from "./chatview.js";
+import { CHAT } from "./chat.generated.js";
 import type { ChatLook } from "./chatview.js";
 import type { ChatRegister } from "./chat.js";
-import { supTeam, supportTalk } from "./supporttalk.js";
+import { smSays, supTeam, supportTalk } from "./supporttalk.js";
 import { sortedOptions } from "./menuorder.js";
 import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
@@ -32,7 +33,7 @@ export interface SupLook { t: (k: string, v?: Record<string, string | number>) =
   first: (id: string) => string; dir?: "ltr" | "rtl" }
 export interface SupState { who: Pick<SuAsk, "account" | "side" | "asks" | "service" | "level" | "lang" | "country">; now: number; topic: SuTopic; text: string; open: string; draft: string; warn: string[]; details: string; online: boolean; queued: number;
   offer: { kind: string; record: string } | null; why: boolean; missing: boolean; facts: Record<string, string | number | boolean>;
-  /** How much it stops the person, an open ticket about the same thing, and the list's own search. */ stops: SrStops | ""; same: string; words: string; show: "all" | "open" | "solved"; /** The helper is writing at this moment. */ typing: boolean;
+  /** How much it stops the person, an open ticket about the same thing, and the list's own search. */ stops: SrStops | ""; same: string; words: string; show: "all" | "open" | "solved"; /** The helper is writing at this moment. */ typing: boolean; /** Words with a rating, before they are sent. */ more?: string;
   /** Choosing a time instead of waiting. */ time: TcState; /** When a buyer asked the shop: "" not yet, else how many days ago (the last choice stands for that long or longer). */ shop: string;
   /** The exact problem; what helps the person, before they said yes; inviting someone; LynkAssist's step-by-step help by ticket. */ issue: string; needs: string[] | null; mate: { open: boolean; who: string; as: SuMate["as"]; said: "" | "sent" | "empty" | "full" }; steps: Record<string, SupportSteps> }
 export const newSupMore = (): Pick<SupState, "time" | "shop" | "issue" | "needs" | "mate" | "steps"> => ({ time: newTcState(), shop: "", issue: "", needs: null, mate: { open: false, who: "", as: "colleague", said: "" }, steps: {} })
@@ -95,7 +96,7 @@ function supWhere(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
   out.push(supSteps(L, st, c));
   if (c.money) out.push(noticeHtml(L.t, { level: c.money === "confirmed" ? "success" : c.money === "refused" ? "warning" : "info", text: L.t(`sup_m_${c.money}`) }));
   if (c.step === "resolved" && c.asked !== null && st.now <= c.resolved! + SUPPORT_RULES.reopen.minutes) out.push(`<div class="sup-btns">${supBtn(L, `sup:notsolved:${c.id}`, "sup_not_solved")}</div>`);
-  if (c.step === "resolved" && !c.fast && c.account === st.who.account && c.asked !== null && st.now <= c.resolved! + SUPPORT_RULES.reopen.minutes) out.push(`<p><strong>${L.esc(L.t("olv_r_hint"))}</strong></p><div class="sup-rate" role="group" aria-label="${L.esc(L.t("olv_r_hint"))}">${SUPPORT_RULES.automations.rating.stars.map((n) => `<button type="button" data-act="sup:rate:${n}" aria-pressed="${c.stars === n}" aria-label="${L.esc(L.t("ohv_rated", { n }))}"><span aria-hidden="true">${n <= (c.stars ?? 0) ? "★" : "☆"}</span></button>`).join("")}</div>${c.stars ? supP(L, L.t("owp_thanks")) : ""}`);
+  if (c.step === "resolved" && !c.fast && c.account === st.who.account && c.asked !== null && st.now <= c.resolved! + SUPPORT_RULES.reopen.minutes) out.push(`<p><strong>${L.esc(L.t("olv_r_hint"))}</strong></p><div class="sup-rate" role="group" aria-label="${L.esc(L.t("olv_r_hint"))}">${SUPPORT_RULES.automations.rating.stars.map((n) => `<button type="button" data-act="sup:rate:${n}" aria-pressed="${c.stars === n}" aria-label="${L.esc(L.t("ohv_rated", { n }))}"><span aria-hidden="true">${n <= (c.stars ?? 0) ? "★" : "☆"}</span></button>`).join("")}</div>${c.stars ? `${supP(L, L.t("owp_thanks"))}<label class="sup-field" for="supMore"><span>${L.esc(L.t("ohb_more"))}</span><textarea id="supMore" rows="2" maxlength="${SUPPORT_RULES.desk_team.by_hand.words_max}" data-in="sup:more" data-draft="support:rating" placeholder="${L.esc(L.t("sup_x_done"))}">${L.esc(st.more ?? c.said ?? "")}</textarea></label>${c.said ? noticeHtml(L.t, { level: "success", text: L.t("sow_saved") }) : ""}<div class="sup-btns">${supBtn(L, "sup:moresend", "sup_start")}</div>` : ""}`);
   if (c.step === "assigned" && c.answered !== null && c.account === st.who.account) out.push(`<div class="sup-btns">${supBtn(L, `sup:thanks:${c.id}`, "sup_solved")}</div>`);
   if (c.step === "resolved") out.push(supP(L, L.t("sup_reopen", { when: L.when(c.resolved! + SUPPORT_RULES.reopen.minutes) })));
   return out.some((x) => x !== "") ? `<div class="sup-where">${out.join("")}</div>` : "";
@@ -136,7 +137,7 @@ function supCase(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
   const asks = H.consents.filter((k) => k.case === c.id && k.account === st.who.account);
   const joined = st.typing && c.step === "assigned" && c.on !== null ? { sign: "typing", author: "support" } : undefined;
   return `<div class="sup-open">${supWhere(H, L, st, c)}${asks.filter((k) => k.state === "asked").map((k) => supConsent(L, st, k)).join("")}${asks.filter((k) => supOn(k, st.now)).map((k) => supActive(L, k)).join("")}
-    ${threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: c.text, side: c.side, msgs, online: st.online, queued: st.queued, ...(joined ? { sign: joined } : {}), assistFirst: c.step === "assistant", ...(supReason(c) ? { reason: supReason(c) } : {}), draft: st.draft, draftHint: L.t("sup_reply_hint"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch", ...(identity ? { identity } : {}) })}${sfiBoxHtml(L.t, L.esc)}${c.audit.some((a) => a.what === "wrong_said") && sfOpen(c) ? `<div class="sup-where">${supP(L, L.t("sup_wrong_ok"))}</div>` : sfOpen(c) && c.asked !== null && !c.fast && c.account === st.who.account ? `<div class="sup-where"><div class="sup-btns">${supBtn(L, `sup:wrong:${c.id}`, "sup_wrong")}</div></div>` : ""}${supMates(H, L, st, c)}<div class="sup-where"><h3>${L.esc(L.t("sup_history"))}</h3>${outputsHtml(L.t, L.esc, `sup:file:${c.id}`, "ghost")}</div></div>`;
+    ${threadHtml(L.reg, { ...L.chat, words: (x) => smSays(L.esc, x) }, { id: c.id, kind: "support", title: c.text, side: c.side, msgs, online: st.online, queued: st.queued, ...(joined ? { sign: joined } : {}), assistFirst: c.step === "assistant", ...(supReason(c) ? { reason: supReason(c) } : {}), draft: st.draft, draftHint: L.t("sup_reply_hint"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch", ...(identity ? { identity } : {}) })}${sfiBoxHtml(L.t, L.esc)}${c.audit.some((a) => a.what === "wrong_said") && sfOpen(c) ? `<div class="sup-where">${supP(L, L.t("sup_wrong_ok"))}</div>` : sfOpen(c) && c.asked !== null && !c.fast && c.account === st.who.account ? `<div class="sup-where"><div class="sup-btns">${supBtn(L, `sup:wrong:${c.id}`, "sup_wrong")}</div></div>` : ""}${supMates(H, L, st, c)}<div class="sup-where"><h3>${L.esc(L.t("sup_history"))}</h3>${outputsHtml(L.t, L.esc, `sup:file:${c.id}`, "ghost")}</div></div>`;
 }
 /** The person's requests, newest first, one opened in place. */
 function supCases(H: LiveSupport, L: SupLook, st: SupState): string {
@@ -168,7 +169,7 @@ export function supportAct(H: LiveSupport, st: SupState, act: string, L?: SupLoo
     const r = H.open({ ...st.who, topic: st.topic, text: st.text, at: st.now, ...(st.stops ? { stops: st.stops } : {}), ...(st.issue ? { issue: st.issue } : {}) }), steps = (SUPPORT_RULES.routing.procedures as Readonly<Record<string, readonly ScStep[]>>)[st.issue];
     if (r.ok && steps && H.find(r.id!)!.step === "assistant") st.steps[r.id!] = new SupportSteps(H, r.id!, steps); st.same = ""; st.stops = ""; st.issue = ""; if (r.ok) { st.open = r.id!; st.text = ""; st.topic = "general"; if (!st.online) st.queued = 1; } return true;
   }
-  if (what === "open") { st.time = newTcState(); st.open = st.open === a ? "" : a; st.draft = ""; st.warn = []; st.details = ""; return true; }
+  if (what === "open") { st.time = newTcState(); st.open = st.open === a ? "" : a; st.draft = ""; delete st.more; st.warn = []; st.details = ""; return true; }
   if (what === "new") { st.open = ""; st.draft = ""; st.warn = []; st.details = ""; return true; }
   if (what === "add") { const r = H.write(a, st.text, st.now, me); if (r.ok) { st.open = r.id!; st.text = ""; st.same = ""; } return true; }
   if (what === "wrong") return H.wrongTeam(me, a, st.now).ok;
@@ -181,6 +182,7 @@ export function supportAct(H: LiveSupport, st: SupState, act: string, L?: SupLoo
   if (what === "matesyes" || what === "matesno") { const ok = H.answerInvite(me, a, what === "matesyes", st.now).ok; if (ok && what === "matesyes") st.open = a; return ok; }
   if (what === "needsave") { H.setNeeds(me, st.needs ?? [], true); st.needs = null; return true; }
   if (what === "rate") { H.rate(me, st.open, Number(a), st.now); return true; }
+  if (what === "moresend") { H.rateSay(me, st.open, prepareSend(CHAT, L ? L.t : (k) => k, st.more ?? H.find(st.open)?.said ?? "").text, st.now); delete st.more; return true; }
   if (what === "thanks") { H.thanks(me, a, st.now); return true; }
   if (what === "file" && L) { const c = H.find(a); if (c && H.forPerson(me, a)) deliverOutput(scHistory(c, { t: L.t, when: L.when, name: L.first, lang: L.lang, dir: L.dir ?? "ltr", me }), b as OutputKind); return false; }
   if (what === "solved") return H.solvedByAssist(a, st.now).ok;
@@ -196,7 +198,7 @@ export function supportAct(H: LiveSupport, st: SupState, act: string, L?: SupLoo
 /** Typing and choosing on the page; "chosen" draws again. */
 export function supportInput(H: LiveSupport, st: SupState, box: string, value: string, on = false): "typed" | "chosen" | "" {
   const [area, k, id = ""] = box.split(":"); if (area !== "sup") return "";
-  if (k === "time") return timeChoiceInput(st.time, id, value) ? "chosen" : ""; if (k === "text") st.text = value; else if (k === "stops") st.stops = value as SupState["stops"]; else if (k === "issue") st.issue = value; else if (k === "shop") { st.shop = value; return "chosen"; } else if (k === "matewho") st.mate.who = value; else if (k === "mateas") st.mate.as = value as SuMate["as"];
+  if (k === "time") return timeChoiceInput(st.time, id, value) ? "chosen" : ""; if (k === "text") st.text = value; else if (k === "more") st.more = value; else if (k === "stops") st.stops = value as SupState["stops"]; else if (k === "issue") st.issue = value; else if (k === "shop") { st.shop = value; return "chosen"; } else if (k === "matewho") st.mate.who = value; else if (k === "mateas") st.mate.as = value as SuMate["as"];
   else if (k === "find") st.words = value; else if (k === "topic") { st.topic = value as SuTopic; st.issue = ""; st.same = ""; st.shop = ""; return "chosen"; } else if (k === "show") { st.show = value as SupState["show"]; return "chosen"; }
   else if (k === "need") { const now = st.needs ?? H.needsOf(st.who.account); st.needs = on ? [...now, id] : now.filter((x) => x !== id); return "chosen"; } else return "";
   return "typed";

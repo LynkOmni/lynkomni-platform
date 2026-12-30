@@ -28,6 +28,7 @@ import { supportKey } from "../../../ts/src/supportquick.js";
 import { supportLeadAct, supportLeadInput } from "../../../ts/src/supportleadview.js";
 import { LiveWrongs } from "../../../ts/src/wronglive.js";
 import { newWrDesk, wrongDeskAct, wrongDeskHtml } from "../../../ts/src/wrongview.js";
+import { moreInput, smHold, smRelease } from "../../../ts/src/supportmore.js";
 import { supportTeamInput } from "../../../ts/src/supportteam.js";
 import { ticketBoardInput } from "../../../ts/src/ticketboard.js";
 import type { SudLook } from "../../../ts/src/supportdesk.js";
@@ -43,7 +44,7 @@ import { SUPPORT_RULES } from "../../../ts/src/support.generated.js";
 /** The files themselves stay on this device in the sample; a real one goes to the cloud's store. */
 const FILES = new Map<string, Blob>();
 const TYPED = (): boolean => ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName ?? "") && (document.activeElement as HTMLInputElement).type !== "file" && (document.activeElement as HTMLInputElement).value !== "";
-const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "came_by_email", "written_down", "emails_set_aside", "a_file", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger", "several_at_once", "on_a_break"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "came_by_email", "written_down", "emails_set_aside", "a_file", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger", "several_at_once", "on_a_break", "ready_answers", "aside_and_followed", "answer_taken_back", "lead_sets_up"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -60,7 +61,7 @@ const STAFF = new StaffLock([
   { person: "sam", name: "Sam", role: "support_safety", pin: "8024" },
 ]);
 const NAMES: Readonly<Record<string, string>> = { ana: "Ana", lea: "Lea", sam: "Sam", ama: "Ama", kofi: "Kofi", bilal: "Bilal", grace: "Grace", juma: "Juma", dora: "Dora Beds" };
-const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "support-desk", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => TRAIL?.clear("staff_lock") });
+const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "support-desk", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => { release(); TRAIL?.clear("staff_lock"); } });
 const DM = new DeviceMode(DEVICES, "computer", "non_touch");
 const DAY = ((): number => { let d = Math.floor(Date.now() / 86_400_000); while (new Date(d * 86_400_000).getUTCDay() !== 1) d -= 1; return d * 1440; })();      // the Monday of this week, 00:00 UTC
 let H = new LiveSupport([]), A: SupportAutomations;
@@ -129,6 +130,15 @@ function stage(k: Stage): void {
     if (k === "practice") { H.judge("lea", p1, true); s(); V.care.practice = V.me === "ana"; V.care.issue = "printer"; } else { lea.online = true; V.board = V.me === "lea"; if (k === "change_tried") { V.care.tryIssue = "printer"; V.care.tryTo = "billing"; V.care.tried = true; } }
   }
   if (k === "new_problem" || k === "new_problem_lead") { H.release({ change: [{ id: "printer" }, { id: "sync_stuck" }] }); if (k === "new_problem") { H.writeSample("lea", "printer", t("sud_x_printer")); H.sampleFresh("ana", "printer"); V.care.practice = V.me === "ana"; } else { H.helpers.find((h) => h.id === "lea")!.online = true; V.board = V.me === "lea"; } }
+  if (k === "ready_answers" || k === "aside_and_followed" || k === "answer_taken_back" || k === "lead_sets_up") {
+    H.helpers.push({ id: "bilal", desk: "technical", langs: ["en", S.lang], lead: false, online: true, last: 0 }); const lea = H.helpers.find((h) => h.id === "lea")!; for (const x of ["sud_t_technical", "sud_t_orders", "sud_t_complaint"]) H.addLabel("lea", t(x));
+    H.addReady("lea", t("sud_x_printer"), t("ohv_ready_hint", { name: "{name}", number: "{number}" }), true); H.addReady("lea", t("sud_x_photo"), `${t("sud_x_fix")}\n- ${t("sud_x_photo")}`, true); H.addReady("ana", t("sud_x_same"), t("sud_x_fix"), false);
+    const old = ask("grace", "sud_x_printer", m(7), { issue: "printer" }), o = H.find(old)!; o.helper = "bilal"; o.step = "assigned"; H.say("bilal", old, `**${t("sud_x_fix")}**`, m(7, 5)); H.resolve("bilal", old, m(7, 6)); H.rate("grace", old, 5, m(7, 8)); H.rateSay("grace", old, t("sud_x_fix"), m(7, 8));
+    const other = ask("dora", "sud_x_same", m(9, 40)), x = H.find(other)!; x.helper = "bilal"; x.step = "assigned"; H.follow("ana", other); H.say("bilal", other, t("sud_x_fix"), m(9, 50)); H.label("ana", a, t("sud_t_technical"));
+    if (k === "ready_answers") V.more.tool = "ready"; if (k === "answer_taken_back") smHold(H, V, t, `**${t("sud_x_fix")}**\n- ${t("sud_x_photo")}`, {}, Date.now() + 3_600_000);
+    if (k === "aside_and_followed") { H.say("ana", b, t("sud_x_fix"), m(9, 57)); H.setAside("ana", b, m(9) + 2 * 1440, m(9, 58)); H.say("ana", a, t("sud_x_fix"), m(9, 57)); V.more.tool = "aside"; }
+    if (k === "lead_sets_up") { lea.online = true; V.board = V.me === "lea"; }
+  }
   if (k === "evening") V.now = m(19, 50);
   if (k === "offered" || k === "end_of_shift" || k === "team_board") teamDay(k, a, b);
   if (GATE.open && V.me === "sam") V.open = sudMine(H, "sam")[0]?.id ?? "";
@@ -148,9 +158,12 @@ function teamDay(k: Stage, mine: string, other: string): void {
 }
 function signedIn(): void { const p = GATE.me()?.person ?? "ana"; if (p !== V.me) { V.me = p; stage(S.stage); V.open = sudMine(H, p)[0]?.id ?? ""; } }
 
-function send(text: string, confirmed = false, wait = false): void {
+/** The words stay on this screen for some seconds and can be taken back; then they go. */
+let GOES = 0;
+function release(): void { window.clearTimeout(GOES); if (!V.more.hold) return; const id = V.more.hold.id; if (smRelease(H, V, t)) LOG.emit("ConversationReplied", { conversation: id }, "server"); }
+function send(text: string, confirmed = false, wait = false, solve = false): void {
   const r = prepareSend(CHAT, t, text); if (r.found.length && !confirmed) { V.warn = r.found; draw(); return; }
-  if (sudSay(H, V, t, r.text, wait)) LOG.emit("ConversationReplied", { conversation: V.open }, "server"); draw();
+  release(); if (smHold(H, V, t, r.text, { wait, solve }, Date.now())) { const due = (): void => { release(); if (!TYPED()) draw(); }; GOES = window.setTimeout(due, V.more.hold!.until - Date.now()); } draw();
 }
 /** The person's or the helper's own file: judged here first, then checked (a sample of the cloud's check), and only then seen by the other side. */
 async function sendFile(f: File): Promise<void> {
@@ -177,9 +190,9 @@ function act(a: string): void {
   if (area !== "sud" && area !== "stc") return;
   AV.msg = null;
   WD.msg = null;
-  if (area === "sud" && what === "wait") { send(V.draft, false, true); return; }
+  if (area === "sud" && (what === "wait" || what === "saysolve")) { send(V.draft, false, what === "wait", what === "saysolve"); return; }
   const before = H.cases.flatMap((c) => c.lines).length;
-  if (supportLeadAct(H, V, t, a) || supportDeskAct(H, A, V, t, a, Object.keys(DATA.i18n))) { if (H.cases.flatMap((c) => c.lines).length > before) LOG.emit("ConversationHandedOver", { from: "helper", to: "helper" }, "server"); draw(); }
+  if (supportLeadAct(H, V, t, a) || supportDeskAct(H, A, V, t, a, Object.keys(DATA.i18n), look())) { if (H.cases.flatMap((c) => c.lines).length > before) LOG.emit("ConversationHandedOver", { from: "helper", to: "helper" }, "server"); draw(); }
 }
 function screen(): string {
   const head = `<header class="hub-head">${brandMark(DATA.brand.places, "web-header", S.dark, "hub-logo", 110)}<strong>${esc(t("sud_title"))}</strong></header>`;
@@ -204,7 +217,7 @@ function panel(): void {
   stateButtons($("#stateButtons"), STAGES, (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
     // the board is the team lead's own and a safety request is the safety desk's: the lock asks for Lea's or Sam's PIN there, and for Ana's again after it
-    const LEADS = ["emails_set_aside", "team_board", "practice_to_read", "change_tried", "new_problem_lead"], own = (x: string): string => (LEADS.includes(x) ? "lea" : x === "in_danger" ? "sam" : ""), who = own(k), swap = who ? GATE.me()?.person !== who : own(S.stage) !== "" && k !== "signed_in"; if (swap) GATE.lockNow();
+    const LEADS = ["lead_sets_up", "emails_set_aside", "team_board", "practice_to_read", "change_tried", "new_problem_lead"], own = (x: string): string => (LEADS.includes(x) ? "lea" : x === "in_danger" ? "sam" : ""), who = own(k), swap = who ? GATE.me()?.person !== who : own(S.stage) !== "" && k !== "signed_in"; if (swap) GATE.lockNow();
     if (k !== "signed_in") stage(k as Stage);
     if (swap) { GATE.open = false; GATE.who = who || "ana"; }
     GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped
@@ -230,7 +243,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; stage("morning"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "chat") V.draft = i.value; else if (k === "sas:text") { if (SAS.ask) SAS.ask.text = i.value; } else if (k && k.startsWith("stc:") && i.tagName === "TEXTAREA") supportTeamInput(V, k, i.value); else if (k && i.tagName === "INPUT" && ticketBoardInput(V, k, i.value)) return; else if (k && i.tagName === "INPUT" && supportLeadInput(H, V, k, i.value)) return; else if (k === "sud:qtext") V.quick.text = i.value; else if (k === "sud:note") V.note = i.value; else if (k === "sud:why") V.why = i.value; else if (k && adDeskInput(AV, k, i.value)) return; else if (k?.startsWith("aw:why:")) WD.whys[k.slice(7)] = i.value; });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "chat") V.draft = i.value; else if (k && moreInput(V, k, i.value)) return; else if (k === "sas:text") { if (SAS.ask) SAS.ask.text = i.value; } else if (k && k.startsWith("stc:") && i.tagName === "TEXTAREA") supportTeamInput(V, k, i.value); else if (k && i.tagName === "INPUT" && ticketBoardInput(V, k, i.value)) return; else if (k && i.tagName === "INPUT" && supportLeadInput(H, V, k, i.value)) return; else if (k === "sud:qtext") V.quick.text = i.value; else if (k === "sud:note") V.note = i.value; else if (k === "sud:why") V.why = i.value; else if (k && adDeskInput(AV, k, i.value)) return; else if (k?.startsWith("aw:why:")) WD.whys[k.slice(7)] = i.value; });
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "chat") { e.preventDefault(); V.draft = i.value; send(V.draft); return; } if (GATE.open && !GATE.limited && !e.ctrlKey && !e.metaKey && !e.altKey && !i.matches("input, textarea, select, button, summary, [contenteditable]")) { const k = supportKey(V, e.key); if (k) { e.preventDefault(); if (k.startsWith("#")) document.querySelector<HTMLElement>(k)?.focus(); else if (document.querySelector(`[data-act="${k}"]:not([disabled])`)) act(k); return; } } GATE.key(e); });
   document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k === "sfi:file") { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void sendFile(f); return; } if (k && i.tagName === "SELECT" && supportTeamInput(V, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && ticketBoardInput(V, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && supportLeadInput(H, V, k, i.value) === "chosen") { draw(); return; } if (k) adDeskInput(AV, k, i.value); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });

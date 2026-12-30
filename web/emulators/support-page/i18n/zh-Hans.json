@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "46cbae498968cb570804d9e9ba030b60c2a592d915321081588d7b105174dd29",
+ "source_sha256": "e6c456059df557c9f75136719e56df6b6189c1f862f37d6df3c7eba077223a19",
  "texts": {
+  "ohb_more": "详细说说（可选）",
   "ohc_at": "时间",
   "ohc_back": "重新排队等候",
   "ohc_change": "更改时间",

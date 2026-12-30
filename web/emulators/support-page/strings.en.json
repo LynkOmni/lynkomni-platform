@@ -272,5 +272,6 @@
  "ohv_refuse": "Refuse",
  "olv_r_hint": "How did we do?",
  "ohv_rated": "Rating: {n} of 5",
- "owp_thanks": "Thank you."
+ "owp_thanks": "Thank you.",
+ "ohb_more": "Tell us more (optional)"
 }

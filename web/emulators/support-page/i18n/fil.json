@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "46cbae498968cb570804d9e9ba030b60c2a592d915321081588d7b105174dd29",
+ "source_sha256": "e6c456059df557c9f75136719e56df6b6189c1f862f37d6df3c7eba077223a19",
  "texts": {
+  "ohb_more": "Magkuwento pa (opsyonal)",
   "ohc_at": "Oras",
   "ohc_back": "Pumila ulit",
   "ohc_change": "Palitan ang oras",

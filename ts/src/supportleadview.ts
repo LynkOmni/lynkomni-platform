@@ -12,6 +12,7 @@ import type { SudLook, SudState } from "./supportdesk.js";
 import { mayPractise, teamCareHtml } from "./supportteam.js";
 import { ticketLeadHtml } from "./ticketboard.js";
 import { noticeHtml } from "./errorbox.js";
+import { moreLeadHtml } from "./supportmore.js";
 import type { Notice } from "./errorbox.js";
 
 const SUL_REASON: Readonly<Record<string, string>> = { outside_desk: "sul_r_outside_desk", needs_skill: "sul_r_needs_skill", needs_rights: "sul_r_needs_rights", higher_help: "sul_r_higher_help", other_team: "sul_r_other_team", not_solved: "sul_r_not_solved", shift_end: "sul_r_shift_end" };
@@ -60,7 +61,7 @@ export function supportBoardHtml(H: LiveSupport, L: SudLook, st: SudState): stri
     <section class="sud-block"><h3>${esc(t("sul_people"))}</h3>${B.helpers.map((h) => `<div class="sud-other"><p><strong>${esc(L.name(h.id))}</strong> · ${esc(t(h.away ? SQ_WORD[h.away]! : h.online ? "sul_on" : "sul_off"))}</p><p>${esc(t("sul_open", { open: h.open, limit: h.limit }))} · ${esc(t("sul_hard", { n: h.hard }))}</p>
       ${h.id === st.me ? "" : `<div class="sul-form">${sulPick(L, `sulLimit_${h.id}`, `sud:limit:${h.id}`, "sul_limit", String(h.limit), Array.from({ length: max }, (_, i) => [String(i + 1), String(i + 1)] as const))}<button type="button" class="btn ghost" aria-pressed="${h.learner}" data-act="sud:learner:${esc(h.id)}">${esc(t("sul_train"))}</button></div>`}</div>`).join("")}</section>
     ${talks.length ? `<section class="sud-block"><h3>${esc(t("sul_talks"))}</h3>${talks.map((c) => `<div class="sud-other"><p><strong>${esc(L.name(c.account))}</strong> · ${esc(L.name(c.helper!))}</p><p>${esc(c.text)}</p>${c.with.includes(st.me) ? `<p class="sud-only">${esc(t("sul_in"))}</p>` : sulBtn(L, `sud:joinin:${c.id}`, "sul_join", "ghost")}</div>`).join("")}</section>` : ""}
-    ${ticketLeadHtml(H, L, st)}${teamCareHtml(H, L, st)}
+    ${ticketLeadHtml(H, L, st)}${moreLeadHtml(H, L, st)}${teamCareHtml(H, L, st)}
     <section class="sud-block"><h3>${esc(t("sul_forecast"))}</h3>${F ? `<p class="sud-only">${esc(t("sul_fc_note"))}</p><ul class="sul-bars" data-order="fixed" data-why="time_size">${F.map((x) => `<li><span>${esc(L.chat.clock(x.hour * 60))}</span><span class="sud-track" aria-hidden="true"><i class="sud-fill" style="inline-size:${Math.floor((x.people * 100) / top)}%"></i></span><strong>${x.people}</strong></li>`).join("")}</ul>` : `<p>${esc(t("sul_fc_few"))}</p>`}</section>
     ${B.moves.length ? `<section class="sud-block"><h3>${esc(t("sul_moves"))}</h3><ul class="sud-log">${B.moves.map((m) => `<li><span>${esc(L.when(m.at))}</span><span>${esc(t("sul_move", { from: L.name(m.from), to: L.name(m.to) }))}. ${esc(t(SUL_REASON[m.reason] ?? "sul_r_other_team"))}${m.note ? `: ${esc(m.note)}` : ""}</span></li>`).join("")}</ul></section>` : ""}</div>`;
 }

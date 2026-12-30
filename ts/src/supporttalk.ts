@@ -44,3 +44,9 @@ export function supportTalk(H: LiveSupport, c: SuCase, o: { /** Display name, ne
   if (live && !here(live)) join(live, o.now, "now");
   return { msgs, live, lead };
 }
+/** An answer's words on screen: **bold** and lines that begin with a dash as a list; everything else exactly as typed. No link is ever made here. */
+export function smSays(esc: (s: string) => string, text: string): string {
+  if (!/\*\*[^*\n]+\*\*|^- \S/m.test(text)) return esc(text); const bold = (x: string): string => esc(x).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>"); let out = "", list: string[] = [];
+  const end = (): void => { if (list.length) out += `<ul class="sm-says" data-order="fixed" data-why="steps">${list.map((x) => `<li>${bold(x)}</li>`).join("")}</ul>`; list = []; };
+  for (const line of text.split("\n")) if (/^- \S/.test(line)) list.push(line.slice(2)); else { const after = list.length > 0; end(); out += `${out && !after ? "\n" : ""}${bold(line)}`; } end(); return out;
+}
