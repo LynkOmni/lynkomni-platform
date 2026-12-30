@@ -8,7 +8,6 @@ import { MeshMore } from "./meshmore.js";
 import { SandboxMeshCloud } from "./meshsample.js";
 import { meshHtml } from "./meshview.js";
 import type { MeshLook } from "./meshview.js";
-import { uploadHtml } from "./placeholder.js";
 
 const MESH_NAMES: Record<string, string> = { me: "LynkMobile 3", till: "LynkPOS 1", tab: "LynkTab 2", other: "LynkMobile 7" };
 export class MeshDemo {
@@ -18,7 +17,7 @@ export class MeshDemo {
     const dev = (id: string, business = "shop"): LiveMesh => { const pass = this.cloud.pass(id, business, "place", areas); return new LiveMesh({ id, name: MESH_NAMES[id] ?? id, business, place: "place", ways }, pass, this.cloud.keys(id), now); };
     this.m = dev("me"); const till = dev("till"), tab = dev("tab"); this.devs = [till, tab]; this.m.batch("b1", "sample"); this.m.batch("b2", "sample");
     till.write("StockCounted", t("p_bread"), 24); tab.write("StockCounted", t("p_bread"), 22); till.shareFile(newId(), "menu.txt", "tasks", "Sample"); meMeet(till, tab, "lan"); this.meet(); const other = dev("other", "neighbour"); other.batch("n1", "sample"); meMeet(this.m, other, "bluetooth");
-    this.more = new MeshMore(this.m, { areas: (id) => this.cloud.areas(id), change: (id, a) => { this.m.hear(this.cloud.change(id, a), "cloud"); this.meet(); }, id: newId, lang: this.lang, error: (text, how) => noticeHtml(this.t, { level: "error", text, how }), fileState: (name, n) => uploadHtml(name, n, "queued", this.t) });
+    this.more = new MeshMore(this.m, { areas: (id) => this.cloud.areas(id), change: (id, a) => { this.m.hear(this.cloud.change(id, a), "cloud"); this.meet(); }, id: newId, lang: this.lang, error: (text, how) => noticeHtml(this.t, { level: "error", text, how }) });
   }
   /** The two other devices of the shop come by, over the ways this device uses. */
   private meet(): void { const w = this.m.ways(), [till, tab] = this.devs; if (till && w.includes("lan")) meMeet(this.m, till, "lan"); if (tab && w.includes("wifi_direct")) meMeet(this.m, tab, "wifi_direct"); }

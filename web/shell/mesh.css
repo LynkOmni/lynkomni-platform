@@ -1,5 +1,5 @@
 /* LynkMesh: nearby devices and what waits (ts/src/meshview.ts). Colours are design tokens; a dot never stands alone, the words say it too. */
-.mh { display: grid; gap: 10px; padding: 16px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); color: var(--text-primary); }
+.mh { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); color: var(--text-primary); }
 .mh h2 { margin: 0; font: 600 17px/1.3 var(--font-heading); }
 .mh p { margin: 0; overflow-wrap: anywhere; }
 .mh-sub { color: var(--text-secondary); font-size: 13px; }
@@ -19,7 +19,9 @@
 .mh-pic circle { fill: var(--bg-surface); stroke: var(--brand-ink); stroke-width: 3; }
 .mh-pic .mh-n-me { fill: var(--brand-ink); }
 .mh-pic .mh-n-other { stroke: var(--border-strong); }
-.mh-pic text { fill: var(--text-primary); font: 600 14px var(--font-body); text-anchor: middle; }
+.mh-pic text { fill: var(--text-primary); font: 600 14px var(--font-body); text-anchor: middle; paint-order: stroke; stroke: var(--bg-surface); stroke-width: 5px; }
+.mh-pic .mh-t-me { text-anchor: start; }
+.mh input[type="file"] { max-inline-size: 100%; min-inline-size: 0; }
 .mh-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .mh fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 4px; min-inline-size: 0; }
 .mh legend { padding: 0; margin-block-end: 4px; font-weight: 600; }

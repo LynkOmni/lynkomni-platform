@@ -9922,6 +9922,41 @@
      "lynkomni": "Each packet names its version; a device leaves alone what it does not speak",
      "built": true,
      "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "own_picture",
+     "leader": "A drawn picture of who is joined to whom",
+     "lynkomni": "Drawn and in words; a neighbour's device is one line and nothing more",
+     "built": true,
+     "where": "ts/src/meshlive.ts, ts/src/meshmore.ts and ts/src/meshview.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "area_choice",
+     "leader": "Who may see what, on screen",
+     "lynkomni": "By area for each device; the change reaches the others with no internet",
+     "built": true,
+     "where": "ts/src/meshlive.ts, ts/src/meshmore.ts and ts/src/meshview.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "files_near",
+     "leader": "Files between devices, on screen",
+     "lynkomni": "Each piece is checked and sealed; programs refused; gone after 7 days",
+     "built": true,
+     "where": "ts/src/meshlive.ts, ts/src/meshmore.ts and ts/src/meshview.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "joined_apart",
+     "leader": "Changes made apart are joined",
+     "lynkomni": "Two counts of the same thing are shown to a person, who chooses; every device then stops asking",
+     "built": true,
+     "where": "ts/src/meshlive.ts, ts/src/meshmore.ts and ts/src/meshview.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "choose_ways",
+     "leader": "Choosing which ways are used",
+     "lynkomni": "For each device, with a plain word when none is left",
+     "built": true,
+     "where": "ts/src/meshlive.ts, ts/src/meshmore.ts and ts/src/meshview.ts (ts/test/meshlive.test.ts)"
     }
    ],
    "tasks_target": 20,
