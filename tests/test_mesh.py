@@ -77,6 +77,22 @@ class Mesh(unittest.TestCase):
             self.c.renew("lost")
         self.assertEqual(sorted(self.box("new", self.dev("new")["box"])), ["call|2", "sales|2", "stock|2"])       # a newcomer reads nothing older
 
+    def test_what_a_device_may_see_is_changed_in_a_signed_notice(self):
+        self.dev("a")
+        self.dev("b")
+        with self.assertRaises(PermissionError):
+            self.c.change("m1", "b", ["sales"], "cashier")
+        with self.assertRaises(ValueError):
+            self.c.change("m1", "b", [], "owner")
+        with self.assertRaises(KeyError):
+            self.c.change("m2", "b", ["sales"], "owner")
+        n = self.c.change("m1", "b", ["sales"], "manager")
+        self.assertTrue(signed(self.c.sign_pub, n["text"], n["sig"]))
+        x = json.loads(n["text"])
+        self.assertEqual(json.loads(x["passes"]["b"]["text"])["areas"], ["sales"])
+        self.assertEqual(sorted(self.box("b", x["boxes"]["b"])), ["call|1", "call|2", "sales|1", "sales|2"])      # no new key for the stock
+        self.assertIn("stock|2", self.box("a", x["boxes"]["a"]))
+
     def test_one_answer_for_every_copy_and_none_for_a_changed_one(self):
         self.dev("a")
         pk = self.pk("b1", "a", "three sales")

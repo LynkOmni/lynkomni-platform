@@ -1420,7 +1420,7 @@ function heldList(): string {
 let MESH_NEAR: MeshDemo | null = null;                       // nearby devices (LynkMesh), on a labelled sample
 function nearBox(): string {
   if (!lateReady()) { whenLate(() => draw()); return `<div class="card">${skeletonHtml("list", t("loading"))}</div>`; }
-  MESH_NEAR ??= new (late<typeof MeshDemo>("MeshDemo"))(nowS); return MESH_NEAR.html({ t, icon, time: (s) => clock(s * 1000), btn: "ghost small", owner: canChangeSettings(S.role) });
+  MESH_NEAR ??= new (late<typeof MeshDemo>("MeshDemo"))(nowS, t, locale); return MESH_NEAR.html({ t, icon, time: (s) => clock(s * 1000), btn: "ghost small", owner: canChangeSettings(S.role) });
 }
 let MD: { key: string; desk: DeskDemo } | null = null;
 function mdDesk(): DeskDemo {
@@ -2399,7 +2399,7 @@ function act(a: string): void {
   if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); hubPageInView(); return; }   // an office page inside its hub
   if (k === "rn" && lateReady() && OV.act(a)) { draw(); return; }
-  if (k === "mesh" && MESH_NEAR?.act(a.slice(5), t)) { draw(); return; }
+  if (k === "mesh" && MESH_NEAR?.act(a.slice(5), t, false, canChangeSettings(S.role))) { draw(); return; }
   if (k === "of" && lateReady() && OV.act(a)) { if (OV.xd.pending) stepUpOpen(WY, "exchange_money", "go:exchange"); if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
   if (namesAct(a, "nmc", "device")) { draw(); return; }   // the owner's choice of how names show on this device
   if (welcomeAct(a, "nmw")) { draw(); return; }           // the first-time welcome card closed: never again on this device
@@ -2657,6 +2657,7 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   if (k === "la:brief") { AX.brief = (el as HTMLInputElement).checked; draw(); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, (el as HTMLInputElement).checked); if ((el as HTMLInputElement).type === "checkbox" || el.tagName === "SELECT") draw(); return; }   // typing already updated in place
   if ((el.dataset["file"] ?? "").startsWith("adp:")) { studioFile(el as HTMLInputElement, adp().desk, () => draw()); return; }
+  if (el.dataset["file"] === "mesh:file") { const f = (el as HTMLInputElement).files?.[0]; if (f) MESH_NEAR?.file(f, () => draw()); return; }
   if ((el.dataset["file"] ?? "").startsWith("bd:")) { bdFile(el as HTMLInputElement); return; }
   if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f && inp.dataset["file"]!.startsWith("of:dw:")) { void f.arrayBuffer().then((b) => { OV.dv.dash.file(inp.dataset["file"]!.slice(6), new Uint8Array(b)); draw(); }); return; } if (f && inp.dataset["file"] === "of:gx:paper") { void f.arrayBuffer().then((b) => { OV.gd.Xp.file(f.name, new Uint8Array(b)); draw(); }); return; } if (f && inp.dataset["file"] === "of:tx:paper") { void f.arrayBuffer().then((b) => { OV.tc.Xp.file(f.name, new Uint8Array(b)); draw(); }); return; } if (f && inp.dataset["file"] === "of:lv:feed") { void f.arrayBuffer().then((b) => OV.dv.lines.file(new Uint8Array(b))).then(() => draw()); return; } if (f && inp.dataset["file"]!.startsWith("of:kd:")) { void f.arrayBuffer().then((b) => { OV.kd.file(inp.dataset["file"]!, new Uint8Array(b), f.name); draw(); }); return; } if (f && inp.dataset["file"] === "of:prp:pic") { OV.prp.look.file(f, f.name, () => draw()); inp.value = ""; return; } if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); draw(); return; }   // a colour typed in full, or the zoom let go
@@ -2672,12 +2673,12 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
       if (x === "staff_till") { GATE.lockNow(); GATE.open = !el.checked; } } draw(); return; }
   if (k.startsWith("auto:")) { const x = k.slice(5); if (el.checked) S.autoOff.delete(x); else S.autoOff.add(x); draw(); return; }
   if (k.startsWith("m3")) { m3Change(k, el); return; }
+  if (k.startsWith("mesh:")) { MESH_NEAR?.act(k.slice(5), t, el.checked, canChangeSettings(S.role)); draw(); return; }
   switch (k) {
     case "perm": if (canChangeSettings(S.role)) S.perms = { staffSeeProfit: el.checked }; break;
     case "forced": S.forced = el.checked; if (!S.forced) flushChats(); break;
     case "restock": S.restock = el.checked; break;
     case "practice": S.practice = el.checked; SELL.practice = S.practice; if (el.checked) S.toggles.add("practice_mode"); else S.toggles.delete("practice_mode"); break;
-    case "mesh:carry": MESH_NEAR?.act("carry", t, el.checked); break;
     case "passport": S.passport = el.checked; break;
     case "health": if (el.checked) S.shared.add("health"); else S.shared.delete("health"); break;
     case "partner": S.partner = pick(PARTNERS.map((p) => p.id), el.value, PARTNERS[0]?.id ?? ""); break;

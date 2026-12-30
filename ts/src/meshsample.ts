@@ -28,7 +28,12 @@ export class SandboxMeshCloud {
   keys(dev: string): SandboxMeshKeys { const k = new SandboxMeshKeys(this, dev), w = this.who.get(dev)!; for (const a of w.areas) k.give(a, this.keySet(w.business, w.place)); return k; }
   /** Takes a device out: everybody else of the place gets new keys and a new pass in one signed notice. */
   remove(dev: string): MeSigned {
-    const w = this.who.get(dev)!; this.who.delete(dev); const set = this.keySet(w.business, w.place) + 1; this.sets.set(`${w.business}|${w.place}`, set); const boxes: Record<string, string> = {}, passes: Record<string, MeSigned> = {};
+    const w = this.who.get(dev)!; this.who.delete(dev); return this.turn(w); }
+  /** What a device may see from now on: everybody gets new keys, this one only those of its areas. */
+  change(dev: string, areas: readonly MeArea[]): MeSigned { const w = this.who.get(dev)!; w.areas = areas; return this.turn(w); }
+  areas(dev: string): readonly MeArea[] { return this.who.get(dev)?.areas ?? []; }
+  private turn(w: { business: string; place: string }): MeSigned {
+    const set = this.keySet(w.business, w.place) + 1; this.sets.set(`${w.business}|${w.place}`, set); const boxes: Record<string, string> = {}, passes: Record<string, MeSigned> = {};
     for (const [d, x] of [...this.who]) if (x.business === w.business && x.place === w.place) { boxes[d] = `${d}|${x.since}|${set}|${x.areas.join(",")}`   /* every key set since it joined, as the cloud does: it may have missed one */; passes[d] = this.pass(d, x.business, x.place, x.areas); }
     const n: MeNotice = { business: w.business, place: w.place, key_set: set, made: this.now(), boxes, passes }; return this.sign(n);
   }

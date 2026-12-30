@@ -109,3 +109,29 @@ test("MSH-21 one phone of a long shop has internet: every sale goes out through 
 test("the days the phone apps are held to are current (tools/mesh_device_vectors.mjs)", () => {
   assert.match(execFileSync(process.execPath, [new URL("../../../tools/mesh_device_vectors.mjs", import.meta.url).pathname, "--check"], { encoding: "utf8" }), /current/);
 });
+test("the picture of who is joined to whom, ways switched off, and what a device may see", () => {
+  const { cloud, c, dev } = setUp(), a = dev("a"), b = dev("b"), d = dev("d"), n = dev("n", ALL, "other");
+  meMeet(b, d, "wifi_direct"); meMeet(b, n, "bluetooth"); meMeet(a, b, "lan");
+  // a hears b; b says it is joined to d. The neighbour n that b hears is not a's business and is never told
+  assert.deepEqual(a.picture(), { nodes: [{ id: "a", name: "a", me: true, same: true }, { id: "b", name: "b", me: false, same: true }, { id: "d", name: "d", me: false, same: true }], lines: [{ a: "a", b: "b", way: "lan" }, { a: "b", b: "d", way: "wifi_direct" }] });
+  c.t += MESH.near.gone_s; assert.equal(a.picture().nodes.length, 1, "nobody heard for five minutes is drawn");
+  b.wayOff.add("bluetooth"); assert.deepEqual(b.ways(), ["lan", "wifi_direct"]); assert.equal(meMeet(a, b, "bluetooth").a.why, "way"); assert.equal(meMeet(a, b, "lan").a.ok, true);
+  assert.equal(a.write("StockMoved", "rice", -2).ok, true); meMeet(a, b, "lan"); assert.equal(row(b, "StockMoved", "rice")?.value, -2);
+  // stock is taken away from b: what comes afterwards stays closed for it, and the others go on
+  const w = cloud.change("b", ["sales", "tasks"]); a.hear(w, "cloud"); meMeet(a, b, "lan"); meMeet(a, d, "lan"); assert.deepEqual(b.areas(), ["sales", "tasks"]); assert.equal(b.out, false);
+  a.write("StockMoved", "rice", -3); a.write("TaskShared", "clean", "done"); meMeet(a, b, "lan"); meMeet(b, d, "wifi_direct"); assert.equal(row(b, "StockMoved", "rice"), undefined); assert.equal(row(b, "TaskShared", "clean")?.value, "done"); assert.equal(b.write("StockMoved", "rice", 1).why, "area");
+  assert.equal(row(d, "StockMoved", "rice")?.value, -5, "b carried it on without being able to open it");
+});
+test("a file goes between devices in checked pieces, over Wi-Fi only, to those who may see it", () => {
+  const { dev } = setUp(), a = dev("a"), b = dev("b"), d = dev("d", ["sales"]), body = "x".repeat(MESH.file.piece * 2 + 10);
+  assert.equal(a.shareFile("f1", "menu.pdf", "tasks", body).ok, true); assert.equal(a.shareFile("f2", "4111 1111 1111 1111", "tasks", "y").why, "name"); assert.equal(a.shareFile("f2", "e", "tasks", "").why, "size"); assert.equal(d.shareFile("f2", "e", "tasks", "y").why, "area");
+  meMeet(a, b, "bluetooth"); assert.equal(b.fileList().length, 0);
+  meMeet(a, b, "lan", MESH.file.piece + 4_000); assert.deepEqual(b.fileList().map((f) => [f.name, f.by, f.percent]), [["menu.pdf", "a", 66]], "two of three pieces fit: the first and the short last one"); assert.equal(b.openFile("f1"), null);
+  meMeet(a, b, "lan"); assert.equal(b.openFile("f1"), body); meMeet(b, d, "lan"); assert.equal(d.files.size, 0, "d works with sales only");
+  b.dropFile("f1"); meMeet(a, b, "lan"); assert.equal(b.fileList().length, 0, "it does not come back by itself"); assert.equal(a.fileList()[0]!.percent, 100);
+});
+test("two counts made apart: a person chooses, and every device stops asking", () => {
+  const { dev } = setUp(), a = dev("a"), b = dev("b"); a.write("StockCounted", "tea", 40); b.write("StockCounted", "tea", 38); meMeet(a, b, "lan");
+  const r = row(a, "StockCounted", "tea")!; assert.equal(r.value, 38); assert.deepEqual(r.check, ["40"]); assert.equal(a.settle("StockCounted", "tea", 39).why, "value"); assert.equal(a.settle("StockCounted", "tea", 40).ok, true); assert.equal(a.settle("StockCounted", "tea", 40).why, "nothing");
+  meMeet(a, b, "lan"); assert.deepEqual(row(b, "StockCounted", "tea"), { kind: "StockCounted", key: "tea", value: 40 });
+});

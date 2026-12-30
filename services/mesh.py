@@ -136,11 +136,35 @@ class MeshCloud:
         if not d or d["business"] != business or not d["on"]:
             raise KeyError("no such device")
         d["on"] = False
-        n = s.key_set(business, d["place"]) + 1
-        s.sites.put(f"{business}|{d['place']}", {"key_set": n})
-        rest = {i: x for i, x in s.devs.items() if x["on"] and x["business"] == business and x["place"] == d["place"]}
+        n = s._new_set(business, d["place"])
         s.p.c.store.append(business, "server", "mesh.device_removed", {"device": dev, "key_set": n})
-        return s._say({"business": business, "place": d["place"], "key_set": n, "made": int(s.now()), "boxes": {i: s._box(i, x, n) for i, x in rest.items()}, "passes": {i: s._pass(i, x, n) for i, x in rest.items()}})
+        return s._notice(business, d["place"], n)
+
+    def change(s, business, dev, areas, role):
+        """What a device may see from now on. New keys go round in the same signed notice, so an area taken away is closed for everything
+        written afterwards, also with no internet; what the device had already read cannot be called back."""
+        if role not in ROLES:
+            raise PermissionError("the owner or a manager decides what a device may see")
+        d = s.devs.get(dev)
+        if not d or d["business"] != business or not d["on"]:
+            raise KeyError("no such device")
+        areas = sorted(set(areas))
+        if not areas or any(a not in M.REG["areas"] for a in areas):
+            raise ValueError("areas")
+        d["areas"] = areas
+        s.devs.put(dev, d)
+        n = s._new_set(business, d["place"])
+        s.p.c.store.append(business, "server", "mesh.device_areas", {"device": dev, "areas": areas, "key_set": n})
+        return s._notice(business, d["place"], n)
+
+    def _new_set(s, business, place):
+        n = s.key_set(business, place) + 1
+        s.sites.put(f"{business}|{place}", {"key_set": n})
+        return n
+
+    def _notice(s, business, place, n):
+        rest = {i: x for i, x in s.devs.items() if x["on"] and x["business"] == business and x["place"] == place}
+        return s._say({"business": business, "place": place, "key_set": n, "made": int(s.now()), "boxes": {i: s._box(i, x, n) for i, x in rest.items()}, "passes": {i: s._pass(i, x, n) for i, x in rest.items()}})
 
     def take(s, pk):
         """One packet, brought by any device. Answers the cloud's signed word, the same for every copy. A copy that was changed on its way
