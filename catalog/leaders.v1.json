@@ -3280,6 +3280,13 @@
      "lynkomni": "Not yet: waits for signed providers in each country; never claimed before",
      "built": false,
      "build_in": "14"
+    },
+    {
+     "id": "choosing_and_sending",
+     "leader": "The number first and its network found, a number from the contacts, kinds of plans, what the operator adds and what really arrives, a bill added before paying, asking somebody for a top-up with a link, a gift card sent to somebody, a name and words with it, and how a code is used",
+     "lynkomni": "The providers themselves say whose number it is, never a guess; plans by what they hold and how long they last; what an operator adds with its last day; a bill, meter or number checked and saved before anything is paid; a link that asks somebody to pay shows only the last digits, is paid once and ends by itself; a voucher as a present opens on its day; words the person sends themselves; how to use each kind of code",
+     "built": true,
+     "where": "core/essential.py links and plans, services/essential_links.py, ts/src/essentialmore.ts, ts/src/essentialmoreview.ts"
     }
    ],
    "tasks_target": 20,
@@ -3303,7 +3310,13 @@
     "ESS-17",
     "ESS-18",
     "ESS-19",
-    "ESS-20"
+    "ESS-20",
+    "ESS-21",
+    "ESS-22",
+    "ESS-23",
+    "ESS-24",
+    "ESS-25",
+    "ESS-26"
    ],
    "status": "building",
    "compared": "2026-12-25"

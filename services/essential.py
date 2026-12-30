@@ -34,6 +34,10 @@ class Essential:
         s.buys, s.keys, s.pays = {}, {}, {}                  # purchase id -> purchase; (person, key) -> id; payment id -> {purchase, kind, state}
         s.saved, s.regular, s.homes, s.bulks, s.reports = {}, {}, {}, {}, {}
         s.watches, s.shares = {}, {}                          # watch id -> balance to look at and its instruction; purchase -> each person's share
+        from services.essential_links import EssentialLinks
+        s.links = EssentialLinks(s)                           # links to somebody else: a request to pay, a voucher as a present
+        from services.essential_keep import EssentialKeep
+        s.keep = EssentialKeep(s)                             # looking back, reminders, bills together
         s.staff = []                                          # purchases a person at LynkOmni looks at
 
     @staticmethod
@@ -94,7 +98,7 @@ class Essential:
         found = E.signs({"service": service, "detail": _digest(service, detail), "total": pr["total"], "currency": pr["currency"], "name_known": None if E.SERVICES[service]["detail"] in NAMELESS else bool(c.get("holder")), "moved": c.get("moved", False)}, past, int(t))
         i = uuid7()
         if t - s.pruned >= 60 or t < s.pruned: s.pruned = t; s.quotes = {k: v for k, v in s.quotes.items() if t - v["made"] < E.RULES["quote_keep_s"]}
-        s.quotes[i] = {"id": i, "person": person, "made": int(t), "detail": detail, "mine": mine, "provider": pid, "service": service, "country": country, "offer": offer, "amount": amount, "amount_currency": cur, **pr, "holder": c.get("holder"), "signs": found, "must_confirm": E.must_confirm(found), "step_up": bool(E.SERVICES[service].get("step_up"))}
+        s.quotes[i] = {"id": i, "person": person, "made": int(t), "detail": detail, "mine": mine, "provider": pid, "service": service, "country": country, "offer": offer, "days": (o or {}).get("days"), "amount": amount, "amount_currency": cur, **pr, "holder": c.get("holder"), "signs": found, "must_confirm": E.must_confirm(found), "step_up": bool(E.SERVICES[service].get("step_up"))}
         return dict(s.quotes[i])
 
     def _rate(s, a, b, t):
@@ -123,7 +127,7 @@ class Essential:
             left = E.budget(s._month(home, person, t), home["members"][person], q["total"])
             if left["over"]: ask = home["payer"]
         i = uuid7(); s.keys[(person, key)] = i; s.of.setdefault(person, []).append(i)
-        s.buys[i] = {"id": i, "person": person, "merchant": merchant, "service": q["service"], "provider": q["provider"], "country": q["country"], "offer": q["offer"], "detail": detail, "digest": _digest(q["service"], detail), "for": for_whom,
+        s.buys[i] = {"id": i, "person": person, "merchant": merchant, "service": q["service"], "provider": q["provider"], "country": q["country"], "offer": q["offer"], "days": q.get("days"), "detail": detail, "digest": _digest(q["service"], detail), "for": for_whom,
                      "amount": q["amount"], "amount_currency": q["amount_currency"], "pay": q["pay"], "fee": q["fee"], "total": q["total"], "currency": q["currency"], "cash": bool(taken_by), "taken_by": taken_by, "at": int(t), "paid_at": None, "delivered_at": None, "asked": 0,
                      "state": "approval" if ask else "waiting_payment", "result": None, "commission": 0, "payment": None, "lang": lang, "asks": ask, "why": None}
         if not ask: s._ask_payment(i, t)
@@ -248,6 +252,25 @@ class Essential:
         if len(rows) >= E.RULES["saved"]["most"]: raise ValueError("full")
         rows.append({"id": uuid7(), "name": name.strip()[:40], "service": service, "provider": provider, "country": country, "detail": detail, "remind": bool(remind)}); return rows[-1]["id"]
 
+    def add_saved(s, person, name, service, provider, country, detail, remind=False, now=None):
+        """A bill, meter or number is added before anything is paid; the provider is asked first."""
+        if not any(x["id"] == provider for x in s.find(service, country, now)): return {"refused": "coming_soon"}
+        c = s.check(provider, service, detail)
+        if not c["ok"]: return {"refused": c.get("why", "not_known")}
+        return {"saved": s.save(person, name, service, provider, country, detail, remind), "holder": c.get("holder")}
+
+    def rename(s, person, fid, name):
+        if not str(name).strip(): raise ValueError("name")
+        next(x for x in s.saved.get(person, []) if x["id"] == fid)["name"] = name.strip()[:40]
+
+    def network(s, service, country, detail, now=None):
+        """Whose number this is, only from the providers' own answers, never from its first digits. Empty when nobody says."""
+        out = []
+        for p in s.find(service, country, now):
+            a = s.providers[p["id"]]["adapter"]; f = getattr(a, "owns", None)
+            if f and not E.detail_problem(E.SERVICES[service]["detail"], detail, a.rule(service)) and f(service, detail) is True: out.append(p["id"])
+        return out
+
     def forget(s, person, fid): s.saved[person] = [x for x in s.saved.get(person, []) if x["id"] != fid]
 
     def report(s, person, i, reason, now=None):
@@ -271,7 +294,7 @@ class Essential:
         for x in s.saved.get(person, []):
             if not x["remind"] or not s.ready(E.SERVICES[x["service"]]["slot"], x["country"]): continue
             c = s.check(x["provider"], x["service"], x["detail"])
-            if c["ok"] and c.get("due") and c.get("due_day") is not None and 0 <= c["due_day"] - today <= E.RULES["regular"]["tell_before_days"]: out.append({"saved": x["id"], "day": c["due_day"], "total": c["due"], "currency": s.providers[x["provider"]]["currency"]})
+            if c["ok"] and c.get("due") and c.get("due_day") is not None and (x["id"], c["due_day"]) not in s.keep.elsewhere.get(person, ()) and 0 <= c["due_day"] - today <= E.RULES["regular"]["tell_before_days"]: out.append({"saved": x["id"], "day": c["due_day"], "total": c["due"], "currency": s.providers[x["provider"]]["currency"]})
         return out
 
     def split(s, person, i, others, now=None):

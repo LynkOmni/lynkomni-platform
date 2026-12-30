@@ -71,9 +71,11 @@ const pEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;"
 
 // ---- The only place that touches the device's access questions -----------------------------------------------------------------
 type Nav = Navigator & { permissions?: { query(d: { name: string }): Promise<{ state: string }> }; bluetooth?: { requestDevice(o: object): Promise<unknown> };
-  contacts?: { select(p: string[], o?: object): Promise<{ email?: string[] }[]> } };
+  contacts?: { select(p: string[], o?: object): Promise<{ email?: string[]; tel?: string[] }[]> } };
 /** The one contact the person picked in the device's own list, until the feature that asked takes it; never kept or sent from here. */
-let pickedEmail = "";
+let pickedEmail = "", pickedPhone = "";
+/** The number of the one contact that was picked, once. */
+export const takeContactPhone = (): string => { const p = pickedPhone; pickedPhone = ""; return p; };
 export const takeContactEmail = (): string => { const e = pickedEmail; pickedEmail = ""; return e; };
 const hasApi = (kind: Access): boolean => {
   if (typeof navigator === "undefined") return false;
@@ -113,7 +115,7 @@ export async function askDevice(kind: Access): Promise<boolean> {
       case "location": return await new Promise<boolean>((done) => n.geolocation.getCurrentPosition(() => done(true), () => done(false), { maximumAge: 600000, timeout: 15000 }));
       case "notifications": return (await (w["Notification"] as { requestPermission(): Promise<string> }).requestPermission()) === "granted";
       case "bluetooth": await n.bluetooth!.requestDevice({ acceptAllDevices: true }); return true;
-      case "contacts": { const got = await n.contacts!.select(["name", "email"], { multiple: false }); pickedEmail = got?.[0]?.email?.[0] ?? ""; return got.length > 0; }
+      case "contacts": { const got = await n.contacts!.select(["name", "email", "tel"], { multiple: false }); pickedEmail = got?.[0]?.email?.[0] ?? ""; pickedPhone = got?.[0]?.tel?.[0] ?? ""; return got.length > 0; }
       case "nfc": { const R = w["NDEFReader"] as new () => { scan(): Promise<void> }; await new R().scan(); return true; }
       case "motion": return (await (w["DeviceMotionEvent"] as { requestPermission(): Promise<string> }).requestPermission()) === "granted";
       case "clipboard": await n.clipboard.readText(); return true;

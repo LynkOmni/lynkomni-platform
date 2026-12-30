@@ -11,6 +11,8 @@ export interface EsCheck { ok: boolean; holder?: string | null; due?: number; du
 export interface EsProvider {
   id: string; name: string; services: readonly EsServiceId[]; countries: readonly string[]; currency: string; said?: "down" | null;
   offers(service: EsServiceId): readonly EsOffer[]; rule(service: EsServiceId): EsRule; check(service: EsServiceId, detail: string): EsCheck; buy(purchase: string, service: EsServiceId): EsAnswer; happened(purchase: string): EsAnswer;
+  /** What the code on this provider's paper bill says; null when it is not one of its own. */ reads?(text: string): { service: EsServiceId; detail: string } | null;
+  /** Whether a number is this provider's own; missing or null where it cannot say. */ owns?(service: EsServiceId, detail: string): boolean | null;
 }
 export interface EsAsk { provider: string; service: EsServiceId; country: string; detail: string; offer?: string | null; amount?: number | null; mine?: string }
 export interface EsQuote extends EsPrice { id: string; made: number; ask: EsAsk; amount: number; amount_currency: string; holder: string | null; signs: EsSign[]; must: EsSign[]; step_up: boolean }
@@ -100,6 +102,7 @@ export class LiveEssential {
     if (old) { Object.assign(old, { name: n, provider: a.provider, country: a.country, remind }); return old.id; } if (this.saved.length >= ESSENTIAL.saved.most) throw new Error("full");
     const id = this.id("f"); this.saved.push({ id, name: n, service: a.service, provider: a.provider, country: a.country, detail: a.detail, remind }); return id;
   }
+  rename(id: string, name: string): boolean { const s = this.saved.find((x) => x.id === id), n = name.trim().slice(0, 40); if (!s || !n) return false; s.name = n; return true; }
   forget(id: string): void { this.saved = this.saved.filter((x) => x.id !== id); }
   billsDue(): { saved: EsSaved; day: number; total: number; currency: string }[] {
     const today = Math.floor(this.now() / ES_DAY); return this.saved.filter((x) => x.remind).flatMap((x) => { const p = this.p(x.provider), c = p.check(x.service, x.detail), d = (c.due_day ?? -1) - today; return c.ok && c.due && d >= 0 && d <= ESSENTIAL.regular.tell_before_days ? [{ saved: x, day: c.due_day!, total: c.due, currency: p.currency }] : []; });
@@ -170,18 +173,18 @@ export class LiveEssential {
 
 /** Sample providers for a page's demonstration: their names say Sample, and every offer is invented. `say` answers the next purchases. */
 export function esSample(country: string, currency: string, unit: number, today: number, say: () => EsAnswer["state"] = () => "delivered", abroad: readonly string[] = []): EsProvider[] {
-  const o = (id: string, amount: number, size: number, days: number): EsOffer => ({ id, amount: amount * unit, currency, size, days }), plain = (id: string, amount: number, name: string): EsOffer => ({ id, amount: amount * unit, currency, name });
+  const o = (id: string, amount: number, size: number, days: number, x: Partial<EsOffer> = {}): EsOffer => ({ id, amount: amount * unit, currency, size, days, ...x }), plain = (id: string, amount: number, name: string): EsOffer => ({ id, amount: amount * unit, currency, name });
   const happened = new Map<string, EsAnswer>(), code = (n: string): string => [...`${n}${n}`].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 1_000_000_007, 7).toString().padStart(10, "0");
-  const make = (id: string, name: string, services: readonly EsServiceId[], offers: Partial<Record<EsServiceId, EsOffer[]>>, rules: Partial<Record<EsServiceId, EsRule>>, holders: Record<string, string> = {}, due: Record<string, [number, number]> = {}): EsProvider => ({
-    id, name, services, countries: [country], currency, offers: (s) => offers[s] ?? [], rule: (s) => rules[s] ?? {},
+  const make = (id: string, name: string, services: readonly EsServiceId[], offers: Partial<Record<EsServiceId, EsOffer[]>>, rules: Partial<Record<EsServiceId, EsRule>>, holders: Record<string, string> = {}, due: Record<string, [number, number]> = {}, owns: string | null = null): EsProvider => ({
+    ...(id === "sp" ? { reads: (x: string): { service: EsServiceId; detail: string } | null => { const m = /^SAMPLE-BILL:(\d{8})$/.exec(x); return m ? { service: "power_bill", detail: m[1]! } : null; } } : {}), ...(owns ? { owns: (_s: EsServiceId, d: string): boolean => owns.includes(d.at(-1) ?? "-") } : {}), id, name, services, countries: [country], currency, offers: (s) => offers[s] ?? [], rule: (s) => rules[s] ?? {},
     check: (s, d) => (esService(s).detail === "phone" || esService(s).detail === "passengers" || esService(s).detail === "device" || esService(s).detail === "plate" ? { ok: true } : d in holders ? { ok: true, holder: holders[d]!, ...(due[d] ? { due: due[d][0], due_day: due[d][1] } : {}) } : { ok: false, why: "not_known" }),
     buy: (p, s) => { const state = say(), a: EsAnswer = state === "delivered" ? !["token", "voucher", "ticket", "esim"].includes(esService(s).result ?? "") ? { state } : { state, result: { kind: "token", text: code(p).replace(/(\d{4})(?=\d)/g, "$1 ") } } : { state }; happened.set(p, a); return a; },
     happened: (p) => { const a = happened.get(p); return a?.state === "unknown" ? { state: "delivered", result: { kind: "token", text: code(p).replace(/(\d{4})(?=\d)/g, "$1 ") } } : a ?? { state: "failed", why: "never_received" }; },
   });
   const meter: EsRule = { digits: true, lengths: [11], check: "luhn", least: unit, most: 500 * unit }, bill: EsRule = { digits: true, lengths: [8] };
   return [
-    make("sa", "Sample Mobile A", ["airtime", "data"], { airtime: [plain("a5", 5, ""), plain("a10", 10, ""), plain("a20", 20, "")], data: [o("d1", 3, 1000, 7), o("d3", 7, 3000, 30), o("d10", 18, 10000, 30)] }, { airtime: { least: unit, most: 200 * unit } }),
-    make("sb", "Sample Mobile B", ["airtime", "data"], { data: [o("b2", 4, 2000, 7), o("b5", 10, 5000, 30)] }, { airtime: { least: unit, most: 200 * unit } }),
+    make("sa", "Sample Mobile A", ["airtime", "data"], { airtime: [plain("a5", 5, ""), plain("a10", 10, ""), plain("a20", 20, "")], data: [o("d1", 3, 1000, 7, { kind: "data" }), o("d3", 7, 3000, 30, { kind: "all", more: { bp: 2000, until: today + 6 } }), o("d10", 18, 10000, 30, { kind: "data" })] }, { airtime: { least: unit, most: 200 * unit } }, {}, {}, "02468"),
+    make("sb", "Sample Mobile B", ["airtime", "data"], { data: [o("b2", 4, 2000, 7, { kind: "data" }), o("b5", 10, 5000, 30, { kind: "all" })] }, { airtime: { least: unit, most: 200 * unit } }, {}, {}, "13579"),
     make("sp", "Sample Power", ["power_token", "power_bill", "gas"], {}, { power_token: { ...meter, fee: Math.round(unit / 4) }, power_bill: bill, gas: { ...bill, least: unit, most: 500 * unit } }, { "79927398713": "A•• S•••", "20260101": "A•• S•••" }, { "20260101": [42 * unit, today + 2] }),
     make("sw", "Sample Water", ["water"], {}, { water: bill }, { "30303030": "A•• S•••" }, { "30303030": [16 * unit, today + 9] }),
     make("st", "Sample TV", ["tv", "internet"], { tv: [plain("t1", 9, "Sample Basic"), plain("t2", 19, "Sample Full")], internet: [plain("n1", 25, "Sample Home 20")] }, { tv: { digits: true, lengths: [10] }, internet: bill }, { "1234567890": "A•• S•••", "40404040": "A•• S•••" }),
@@ -189,6 +192,6 @@ export function esSample(country: string, currency: string, unit: number, today:
     make("sv", "Sample Vouchers", ["voucher"], { voucher: [plain("v10", 10, "Sample Gift 10"), plain("v25", 25, "Sample Gift 25")] }, {}),
     make("sc", "Sample City Bus", ["tickets", "transport_card"], { tickets: [plain("k1", 2, "Sample Centre to Airport")] }, { transport_card: { digits: true, lengths: [10], least: unit, most: 100 * unit } }, { "5555500000": "A•• S•••" }),
     make("sl", "Sample Lender", ["loan_bill"], {}, { loan_bill: { least: unit, most: 5000 * unit } }, { "L-7": "A•• S•••" }, { "L-7": [80 * unit, today + 5] }),
-    ...(abroad.length ? [{ ...make("sx", "Sample Mobile Abroad", ["airtime", "data"], { airtime: [5, 10, 20].map((n) => ({ id: `x${n}`, amount: n * 100, currency: "USD", name: "" })), data: [{ id: "xd", amount: 800, currency: "USD", size: 3000, days: 30 }] }, { airtime: { least: 100, most: 10000 } }), countries: [...abroad], currency: "USD" }] : []),
+    ...(abroad.length ? [{ ...make("sx", "Sample Mobile Abroad", ["airtime", "data"], { airtime: [5, 10, 20].map((n) => ({ id: `x${n}`, amount: n * 100, currency: "USD", name: "", gets: n * 90 })), data: [{ id: "xd", amount: 800, currency: "USD", size: 3000, days: 30 }] }, { airtime: { least: 100, most: 10000 } }), countries: [...abroad], currency: "USD" }] : []),
   ];
 }

@@ -9,7 +9,10 @@ export type EsHealth = "ok" | "slow" | "down" | "unknown";
 export interface EsService { id: EsServiceId; group: (typeof ESSENTIAL.groups)[number]; slot: string; detail: string; amount?: string; size?: string; result: string; warn?: EsSign; step_up?: boolean; partner_decides?: boolean }
 export interface EsRate { num: number; den: number; source: string; at: number }
 export interface EsPrice { pay: number; currency: string; fee: number; total: number; until: number | null }
-export interface EsOffer { id: string; amount: number; currency: string; name?: string; size?: number | null; days?: number | null }
+export type EsPlanKind = (typeof ESSENTIAL.plans.kinds)[number];
+export interface EsOffer { id: string; amount: number; currency: string; name?: string; size?: number | null; days?: number | null;
+  /** What the plan holds. */ kind?: EsPlanKind | null; /** What the operator adds just now, in hundredths of a percent, and its last day. */ more?: { bp: number; until: number };
+  /** What arrives on the phone when the country or the operator keeps a part. */ gets?: number }
 export interface EsRule { lengths?: readonly number[]; digits?: boolean; check?: string; least?: number; most?: number; fee?: number }
 export interface EsPast { service: string; detail: string; total: number; currency: string; at: number; state: string }
 export interface EsNew { service: EsServiceId; detail: string; total: number; currency: string; name_known: boolean | null; moved: boolean }
@@ -92,3 +95,34 @@ export function esBulkCheck(rows: readonly EsRow[]): { rows: [number, string][];
   return { rows: bad, total, ok: !bad.length };
 }
 export const esMayReport = (state: string, reason: string, deliveredAt: number | null, now: number): boolean => (ESSENTIAL.problems.reasons as readonly string[]).includes(reason) && state === "delivered" && deliveredAt !== null && now - deliveredAt <= ESSENTIAL.problems.within_s;
+
+// ---- links to somebody else, and what a plan holds
+export type EsLinkKind = "ask" | "gift";
+export function esHide(detail: string | null): string { const n = ESSENTIAL.links.hide, t = [...(detail ?? "")].filter((c) => /[\p{L}\p{N}]/u.test(c)).join(""); return t.length >= 2 * n ? `•••• ${t.slice(-n)}` : t ? "••••" : ""; }
+export function esLinkProblem(kind: EsLinkKind, name: string, note: string | null, day: number | null = null, today = 0): "name" | "long" | "day" | null {
+  const L = ESSENTIAL.links, ahead = kind === "gift" ? L.gift.ahead_days : 0; if (!name.trim()) return "name"; if ([...name.trim()].length > L.name || [...(note ?? "").trim()].length > L[kind].note) return "long";
+  return day !== null && (!esWhole(day) || day < today || day > today + ahead) ? "day" : null;
+}
+export const esLinkEnds = (kind: EsLinkKind, day: number): number => day + ESSENTIAL.links[kind].days;
+export function esLinkState(x: { stopped: boolean; used: string | null; day: number | null; ends: number }, today: number): "ended" | "used" | "waits" | "open" { return x.stopped ? "ended" : x.used ? "used" : x.day !== null && today < x.day ? "waits" : today > x.ends ? "ended" : "open"; }
+export function esPlans<O extends EsOffer>(offers: readonly O[], kind: EsPlanKind | null = null, days: number | null = null): O[] { return offers.filter((o) => (kind === null || !o.kind || o.kind === kind) && (days === null || o.days === null || o.days === undefined || o.days >= days)); }
+export function esMoreNow(o: EsOffer, today: number): number { return o.more && today <= o.more.until ? o.more.bp : 0; }
+
+// ---- looking back and keeping track
+export interface EsRow2 { id: string; service: string; detail: string; total: number; currency: string; at: number; state: string; delivered_at?: number | null; days?: number | null }
+export const esMonthOf = (at: number): string => new Date(at * 1000).toISOString().slice(0, 7);
+export function esLookBack(rows: readonly EsRow2[], month: string | null = null, service: string | null = null): { ids: string[]; sums: [string, number][] } {
+  const got = rows.filter((x) => (month === null || esMonthOf(x.at) === month) && (service === null || x.service === service)).sort((a, b) => b.at - a.at || esLower(a.id, b.id)), sums = new Map<string, number>();
+  for (const x of got) if (x.state === "delivered") sums.set(x.currency, (sums.get(x.currency) ?? 0) + x.total); return { ids: got.map((x) => x.id), sums: [...sums].sort((a, b) => esLower(a[0], b[0])) };
+}
+export function esByMonth(rows: readonly EsRow2[], service: string, detail: string, month: string): { currency: string; months: [string, number][] } | null {
+  const [y = 0, m = 0] = month.split("-").map(Number), names = Array.from({ length: ESSENTIAL.keep.months }, (_, n) => { const k = y * 12 + m - 1 - n; return `${String(Math.floor(k / 12)).padStart(4, "0")}-${String((k % 12) + 1).padStart(2, "0")}`; });
+  const own = rows.filter((x) => x.state === "delivered" && x.service === service && x.detail === detail && names.includes(esMonthOf(x.at))); if (!own.length) return null;
+  const count = new Map<string, number>(); for (const x of own) count.set(x.currency, (count.get(x.currency) ?? 0) + 1); const cur = [...count.keys()].sort((a, b) => count.get(b)! - count.get(a)! || esLower(a, b))[0]!;
+  return { currency: cur, months: names.reverse().map((n) => [n, own.filter((x) => x.currency === cur && esMonthOf(x.at) === n).reduce((s, x) => s + x.total, 0)]) };
+}
+export function esPlansEnd(rows: readonly EsRow2[], today: number): { id: string; day: number }[] {
+  const last = new Map<string, [number, string]>(); for (const x of rows) { if (x.state !== "delivered" || !x.days || x.delivered_at === null || x.delivered_at === undefined) continue; const k = `${x.service}|${x.detail}`, end = Math.floor(x.delivered_at / ES_DAY_LEN) + x.days, had = last.get(k); if (!had || end > had[0]) last.set(k, [end, x.id]); }
+  return [...last.values()].sort((a, b) => a[0] - b[0] || esLower(a[1], b[1])).filter(([end]) => end - today >= 0 && end - today <= ESSENTIAL.keep.ends_before_days).map(([day, id]) => ({ id, day }));
+}
+export function esRemindDay(r: { first: number; every: EsEvery | "once"; n: number }): number | null { return r.every === "once" ? (r.n === 0 ? r.first : null) : esNextDay(r.first, r.every, r.n); }

@@ -15,3 +15,8 @@
 .es-note { margin: 0; color: var(--text-secondary); font-size: .92em; overflow-wrap: anywhere; } .es .es-note .ic { vertical-align: -.2em; margin-inline-end: 4px; }
 .es .rw-card .ghost.on { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--text-primary); }
 .es .kd-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 8px; }
+.es-extra { display: block; } .es-send { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-block: 8px; } .es-send > :first-child { flex: 1 1 16rem; min-inline-size: 0; }
+.es-how { margin-block: 8px; } .es-how summary { min-block-size: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; } .es-how ol { margin: 0; padding-inline-start: 20px; }
+.es-present h2 { display: flex; align-items: center; gap: 8px; } .es-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 4px 8px; } .es-pick .on { border-color: var(--brand-ink); background: var(--brand-subtle); color: var(--brand-ink); }
+.es textarea { box-sizing: border-box; inline-size: 100%; min-block-size: 72px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 400; resize: vertical; }
+.es-cost { list-style: none; margin: 0; padding: 0; } .es-cost li { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr auto; gap: 8px; align-items: center; padding-block: 4px; } .es-cost i { display: block; block-size: 8px; background: var(--bg-subtle); border-radius: var(--radius-pill); } .es-cost b { display: block; block-size: 100%; background: var(--brand-ink); border-radius: var(--radius-pill); }

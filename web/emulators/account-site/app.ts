@@ -14,7 +14,7 @@ import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
-import { AccessGate, ACCESS_KINDS, accessRowHtml, accessState, openCamera, openMicrophone, permissionsPageHtml, takeContactEmail, watchPlace } from "../../../ts/src/permissions.js";
+import { AccessGate, ACCESS_KINDS, accessRowHtml, accessState, openCamera, openMicrophone, permissionsPageHtml, takeContactEmail, takeContactPhone, watchPlace } from "../../../ts/src/permissions.js";
 import { SoundHost, soundChoiceHtml } from "../../../ts/src/soundview.js";
 import { NoticeHost, healthCardHtml, muchCardHtml } from "../../../ts/src/noticecards.js";
 import { awayCardHtml, copyCardHtml, diaryCardHtml, mayCardHtml, pauseCardHtml } from "../../../ts/src/noticemore.js";
@@ -594,8 +594,19 @@ function esView(): EssentialView {
   const view = new (late<typeof EssentialView>("EssentialView"))(k, { ...OWN_LOOK, prefix: "es:", ads: () => ({ country_on: ESSENTIAL_AD, ad_free: false, lite: false }), after: (n) => MSG.end("lynkessential", { "essential-acc": n + SG_SAMPLE }), country: () => S.country, now: T_NOW, money: (n, c) => new Intl.NumberFormat(locale(), { style: "currency", currency: c }).format(n / 10 ** places(c)), decimals: places,
     phone: (id, label, country) => phoneFieldHtml(wyFieldCtx(), { id, label, country, digits: WY_FIELDS[id] ?? "" }), number: (id) => WY_FULL[id] || null, chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`,
     receipt: (b, rows) => deliverOutput({ title: t(`es_s_${b.quote.ask.service}`), about: [new Intl.DateTimeFormat(locale(), { dateStyle: "long", timeStyle: "short" }).format(b.delivered_at! * 1000), t("es_not_tax")], sections: [{ heading: t("es_receipt"), lines: rows.map((r) => `${r[0]}: ${r[1]}`) }], lang: isTest() ? "en" : S.lang, dir: document.documentElement.dir === "rtl" ? "rtl" : "ltr", file: `${t("es_receipt")} ${b.id}` }, "pdf"),
-    pay: (_b, answer) => { setTimeout(() => answer(!S.payRefused), 1200); }, stepUp: (then) => then(), abroad: { countries: () => DATA.packOrder.map((c) => [c, wyFieldCtx().countryName(c)] as const).sort((a, b) => a[1].localeCompare(b[1], locale())), mine: () => pack().currency } });
+    pay: (_b, answer) => { setTimeout(() => answer(!S.payRefused), 1200); }, stepUp: (then) => then(), abroad: { countries: () => DATA.packOrder.map((c) => [c, wyFieldCtx().countryName(c)] as const).sort((a, b) => a[1].localeCompare(b[1], locale())), mine: () => pack().currency },
+    own: { code: () => crypto.randomUUID().replaceAll("-", "").slice(0, 16), share: typeof navigator.share === "function" ? (x) => void navigator.share({ text: x }).catch(() => undefined) : null, contact: () => (ES_CONTACTS ? esContact : null), keep: (d, kind) => deliverOutput(d, kind), rtl: () => document.documentElement.dir === "rtl", scan: () => { S.screen = "scan"; S.scan = { text: "", read: null, camera: "off" }; draw(); } } });
   ES_MADE = { country: S.country, view }; return view;
+}
+/** One contact, picked in the device's own list after LynkOmni's card; only its number is taken, into the field that is open. */
+let ES_CONTACTS = false; void accessState("contacts").then((s) => { ES_CONTACTS = s !== "not_on_device"; });
+function esContact(): void { void PM_GATE.need("contacts").then((d) => { const got = d === "use" ? takeContactPhone() : ""; draw(); if (!got) return; const box = document.querySelector<HTMLInputElement>('#display [data-phone="esPhone"] input, #display input#esPhone'); if (box) { box.value = got; box.dispatchEvent(new Event("input", { bubbles: true })); } }); }
+/** The review panel's two links: Amina asks to be topped up, and a voucher given as a present. */
+function esLinkSample(kind: "ask" | "gift"): void {
+  const v = esView(), k = v.k, L = v.links; let code = "";
+  if (kind === "ask") { const r = L.ask("Amina", "data", S.country, "0780001234", t("es_note_hint")); if ("link" in r) code = r.link.code; }
+  else { const q = k.quote({ provider: "sv", service: "voucher", country: S.country, detail: "", offer: "v25" }); if (!("refused" in q)) { const b = k.buy(q.id, `gift${T_NOW()}`, { confirmed: q.must }); if ("purchase" in b) { k.paid(b.purchase, true); const r = L.gift(b.purchase, "Amina", t("es_note_hint")); if ("link" in r) code = r.link.code; } } }
+  v.openLink(code);
 }
 // My receipts (EMULATOR UPDATE 70.16): a sample; in use the cloud answers a scanned code (services/person_side.py keep) and sends the person's own
 let RP_ASKED = 0;
@@ -837,12 +848,13 @@ const SCAN_SAMPLES = [
   { kind: "join_queue", text: "https://shop.lynkomni.com/mamas.kitchen/queue" }, { kind: "connect_emulator", text: "https://app.lynkomni.com/business/emulators?code=K7M2QX" },
   { kind: "open_ballot", text: "https://vote.lynkomni.com/ballot#k3Jd-88xQ_2" }, { kind: "open", text: "https://shop.lynkomni.com/track/LOORD-2026-1222-0048" },
   { kind: "gift", text: "https://account.lynkomni.com/wallet#SAMPLE-GIFT" }, { kind: "shop_trip", text: "https://shop.lynkomni.com/corner.shop/scan-and-pay" }, { kind: "keep_paper", text: "https://account.lynkomni.com/keep#SAMPLE-RECEIPT" },
-  { kind: "reward_stand", text: "https://account.lynkomni.com/loyalty#SAMPLE-STAND" }];
+  { kind: "reward_stand", text: "https://account.lynkomni.com/loyalty#SAMPLE-STAND" }, { kind: "bill", text: "SAMPLE-BILL:20260101" }];
 /** The country's own ways to pay from its pack, never cash (a remote payment). */
 const payWays = () => paymentOptions(pack(), pack().sample).map((m) => ({ id: m.id, label: `ft_pm_${m.id}` in EN ? t(`ft_pm_${m.id}`) : m.label, icon: m.icon }));   // brands stay names; the general ways are translated
 let CAM: { stream: MediaStream; stop: () => void } | null = null;
 function camOff(): void { CAM?.stop(); CAM?.stream.getTracks().forEach((tr) => tr.stop()); CAM = null; if (S.scan.camera === "on") S.scan.camera = "off"; }
-const readScan = (text: string): void => { S.scan.text = text; S.scan.read = readCode(text); };
+/** A paper bill's code opens its own page in LynkEssential, filled in; everything else is one of the codes the one Scan knows. */
+const readScan = (text: string): void => { S.scan.text = text; S.scan.read = readCode(text); if (S.scan.read.kind === "unknown" && lateReady() && esView().readBill(text)) S.screen = "essential"; };
 const video = (): HTMLVideoElement | null => document.querySelector<HTMLVideoElement>("#pnVideo");
 async function camOn(): Promise<void> {
   if ((await PM_GATE.need("camera")) !== "use") { S.scan.camera = "none"; draw(); return; }
@@ -1529,10 +1541,10 @@ function init(): void {
   sel.insertAdjacentHTML("afterbegin", Object.entries(PACKS).map(([code, p]) => `<option value="${esc(code)}" lang="${esc(code)}" dir="${p.dir}">${esc(p.native)}</option>`).join(""));
   sel.value = "en";
   sel.addEventListener("change", (e) => { S.lang = pick(Object.keys(PACKS).concat(["xx", "xx-rtl"]), (e.target as HTMLSelectElement).value, S.lang); draw(); });
-  $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k === "authorize" ? "Sign in to another app" : k === "code" ? "Sign in on another screen" : k === "showpass" ? "Show a pass" : k)}</button>`).join("");
+  $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k === "authorize" ? "Sign in to another app" : k === "code" ? "Sign in on another screen" : k === "showpass" ? "Show a pass" : k)}</button>`).join("") + ["es-add", "es-ask", "es-for", "es-gift"].map((k) => `<button type="button" data-state="${k}">${k}</button>`).join("");
   $("#stateButtons").insertAdjacentHTML("afterend", `<label class="ctl"><span>${esc(t("pk_title"))}</span><select id="cClock"><option value="here">${esc(t("mw_sample").split(".")[0] ?? "")}</option><option value="outside">${esc(t("pk_outside"))}</option><option value="not_sure">${esc(t("pk_not_sure"))}</option><option value="made_up">${esc(t("pk_made_up"))}</option><option value="phone">${esc(t("pm_k_location"))}</option></select></label>`); $("#cClock").addEventListener("change", (e) => { PK_AT = (e.target as HTMLSelectElement).value; });
   $("#stateButtons").insertAdjacentHTML("afterend", `<label class="ctl"><input type="checkbox" id="cAds"> <span>LynkEssential Free: ${esc(t("ad_sponsored"))}</span></label><label class="ctl"><input type="checkbox" id="cSuggest"> <span>LynkEssential: ${esc(t("cx_title"))}</span></label>`); $("#cSuggest").addEventListener("change", (e) => { SG_SAMPLE = (e.target as HTMLInputElement).checked ? 4 : 0; draw(); }); $("#cAds").addEventListener("change", (e) => { ESSENTIAL_AD = (e.target as HTMLInputElement).checked; S.screen = "essential"; S.overlay = null; draw(); });
-  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "showpass") PASSES.open(dateOf(T_NOW())); if (picked === "shopping") whenLate(() => { if (!MW.trip) { MW.sampleBag(); draw(); } });   // the review panel opens a bag that is already filled
+  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b?.dataset["state"]?.startsWith("es-")) { const k = b.dataset["state"].slice(3); S.screen = "essential"; S.overlay = null; draw(); whenLate(() => { if (k === "for" || k === "gift") esLinkSample(k === "for" ? "ask" : "gift"); else esView().doAct(`es:x:${k}`); draw(); }); return; } if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "showpass") PASSES.open(dateOf(T_NOW())); if (picked === "shopping") whenLate(() => { if (!MW.trip) { MW.sampleBag(); draw(); } });   // the review panel opens a bag that is already filled
      if (picked === "pay") S.pay = { step: "review", way: "", ref: "LOLST-2026-1222-0014", at: 0, trip: "", amount: 1850 }; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
   $("#display").addEventListener("click", (e) => {   // Ask now on the Permissions page (the gate shows LynkOmni's card first)
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pm^="ask:"]');

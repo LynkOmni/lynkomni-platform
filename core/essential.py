@@ -4,6 +4,7 @@ price of LynkOmni's: offers, fees and commission are the provider's. The port is
 after a change); the cloud service is services/essential.py."""
 import datetime
 import json
+import time
 import os
 
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "essential.v1.json"), encoding="utf-8") as _f:
@@ -167,3 +168,80 @@ def may_report(state, reason, delivered_at, now):
     """May the person say something is wrong with this purchase now?"""
     P = RULES["problems"]
     return reason in P["reasons"] and state == "delivered" and delivered_at is not None and now - delivered_at <= P["within_s"]
+
+
+# ---- links to somebody else, and what a plan holds (catalog/essential.v1.json links and plans)
+def hide(detail):
+    """What anybody else sees of a number: its last digits only, and nothing at all of a short one."""
+    n = RULES["links"]["hide"]; t = "".join(c for c in str(detail or "") if c.isalnum())
+    return f"\u2022\u2022\u2022\u2022 {t[-n:]}" if len(t) >= 2 * n else "\u2022\u2022\u2022\u2022" if t else ""
+
+
+def link_problem(kind, name, note, day=None, today=0):
+    """Why a link cannot be made, or None. A present opens today at the earliest and within the days ahead."""
+    L = RULES["links"]; k = L[kind]
+    if not str(name).strip(): return "name"
+    if len(str(name).strip()) > L["name"] or len(str(note or "").strip()) > k["note"]: return "long"
+    if day is not None and (not whole(day) or day < today or day > today + k.get("ahead_days", 0)): return "day"
+    return None
+
+
+def link_ends(kind, day): return day + RULES["links"][kind]["days"]          # the last day it opens; a present counts from the day it opens first
+
+
+def link_state(x, today):
+    """ended | used | waits | open: what a link is on a day."""
+    if x["stopped"]: return "ended"
+    if x["used"]: return "used"
+    if x["day"] is not None and today < x["day"]: return "waits"
+    return "ended" if today > x["ends"] else "open"
+
+
+def plans(offers, kind=None, days=None):
+    """The offers of one kind and at least this length. An offer whose provider does not say its kind or length is kept: nothing is hidden by a guess."""
+    return [o for o in offers if (kind is None or o.get("kind") in (None, kind)) and (days is None or o.get("days") is None or o["days"] >= days)]
+
+
+def more_now(offer, today):
+    """What the operator adds just now, in hundredths of a percent, or 0 once its last day is over."""
+    m = offer.get("more"); return m["bp"] if m and today <= m["until"] else 0
+
+
+# ---- looking back and keeping track (catalog/essential.v1.json keep)
+def month_of(at): return time.strftime("%Y-%m", time.gmtime(at))
+
+
+def look_back(rows, month=None, service=None):
+    """The purchases of a month and a kind, newest first, and what they cost: only what arrived, each currency for itself."""
+    got = sorted((x for x in rows if (month is None or month_of(x["at"]) == month) and (service is None or x["service"] == service)), key=lambda x: (-x["at"], x["id"])); sums = {}
+    for x in got:
+        if x["state"] == "delivered": sums[x["currency"]] = sums.get(x["currency"], 0) + x["total"]
+    return {"ids": [x["id"] for x in got], "sums": [[c, sums[c]] for c in sorted(sums)]}
+
+
+def by_month(rows, service, detail, month):
+    """What one number or meter cost in each of the last months, ending with `month`, in the currency it was bought in most often."""
+    y, m = (int(v) for v in month.split("-")); names = []
+    for n in range(RULES["keep"]["months"]): k = y * 12 + m - 1 - n; names.append(f"{k // 12:04d}-{k % 12 + 1:02d}")
+    own = [x for x in rows if x["state"] == "delivered" and x["service"] == service and x["detail"] == detail and month_of(x["at"]) in names]
+    if not own: return None
+    count = {}
+    for x in own: count[x["currency"]] = count.get(x["currency"], 0) + 1
+    cur = sorted(count, key=lambda c: (-count[c], c))[0]
+    return {"currency": cur, "months": [[n, sum(x["total"] for x in own if x["currency"] == cur and month_of(x["at"]) == n)] for n in reversed(names)]}
+
+
+def plans_end(rows, today):
+    """Plans that end within the days before: the last day of the newest one for each number, soonest first."""
+    last = {}
+    for x in rows:
+        if x["state"] != "delivered" or not x.get("days") or x.get("delivered_at") is None: continue
+        k, end = (x["service"], x["detail"]), x["delivered_at"] // DAY + x["days"]
+        if k not in last or end > last[k][0]: last[k] = (end, x["id"])
+    return [{"id": i, "day": end} for end, i in sorted(last.values()) if 0 <= end - today <= RULES["keep"]["ends_before_days"]]
+
+
+def remind_day(r):
+    """The next day of a reminder of the person's own, or None once a single one is done."""
+    if r["every"] == "once": return r["first"] if r["n"] == 0 else None
+    return next_day(r["first"], r["every"], r["n"])

@@ -10,6 +10,9 @@ def register(flow, platform):
 
     def bill_due(f, person, p, now):
         due = k.bills_due(person, now); told = sum(note("bill_due", person, f"bill:{d['saved']}:{d['day']}", now, record=d["saved"], consent=True, facts={x: d[x] for x in ("day", "total", "currency")}) for d in due)
+        mine = k.keep.reminders_for(person, now); ends = k.keep.plans_end(person, now)
+        told += sum(note("bill_due", person, f"own:{d['id']}:{d['day']}", now, record=d["id"], consent=True, facts={"day": d["day"]}) for d in mine) + sum(note("bill_due", person, f"ends:{d['id']}:{d['day']}", now, record=d["id"], consent=True, facts={"day": d["day"]}) for d in ends)
+        if (mine or ends) and not due: return {"told": told, "why": "a reminder the person wrote, or a plan of their own that ends within three days"}
         return {"told": told, "why": "a bill the person asked to be reminded of is due within three days, from the provider's own answer"} if due else None
 
     def top_up(f, person, p, now):

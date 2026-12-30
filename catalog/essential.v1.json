@@ -53,5 +53,8 @@
  "regular": {"every": ["week", "two_weeks", "four_weeks", "month"], "days": {"week": 7, "two_weeks": 14, "four_weeks": 28}, "tell_before_days": 3},
  "offers": {"offline_days": 7},
  "bulk": {"most_rows": 500, "may_prepare": ["owner", "manager", "accountant"], "may_approve": ["owner", "manager"]},
+ "plans": {"kinds": ["all", "data", "calls"], "lengths": [1, 7, 28], "rule": "A plan says whether it holds calls, data or both and how long it lasts; what an operator adds for some days is shown with its last day, never with a countdown."},
+ "links": {"ask": {"days": 7, "note": 120}, "gift": {"days": 365, "ahead_days": 60, "note": 160}, "most_open": 20, "name": 40, "hide": 3, "rule": "Somebody is asked to pay with a link that ends by itself: it shows a name, the service and only the last digits of the number. A present is a voucher already bought: its link opens from the chosen day. LynkOmni sends neither; the person does, in their own way. A link's code is kept only scrambled."},
+ "keep": {"months": 6, "ends_before_days": 3, "reminders": 30, "name": 40, "pay_together": 20, "rule": "A person looks back at their own purchases by month and kind; what came back to them is not counted, and two currencies are never added. Bills paid together stay separate payments. A reminder of the person's own pays nothing. A plan's end is worked out only from the person's own purchase."},
  "household": {"near_bp": 8000}
 }

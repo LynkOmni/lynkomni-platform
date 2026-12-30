@@ -24870,6 +24870,84 @@
    "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
   },
   {
+   "id": "ESS-21",
+   "title": "The network behind a number, and plans by what they hold",
+   "does": "Only a provider's own answer names the network; 30 days is at least 28, 7 days is not.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_more.test.ts and tests/test_essential_links.py; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
+   "id": "ESS-22",
+   "title": "A bill added before anything is paid",
+   "does": "An unknown bill is refused with its reason; a known one shows its holder, 42.00 and its day; nothing is bought.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_more.test.ts and tests/test_essential_links.py; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
+   "id": "ESS-23",
+   "title": "Somebody pays for a number they never see whole",
+   "does": "20.00 and the fee of 0.25; two people never both pay; a payment that fails leaves the request open; it ends after seven days.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_more.test.ts and tests/test_essential_links.py; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
+   "id": "ESS-24",
+   "title": "A voucher as a present",
+   "does": "It opens on its day and not before, at most 60 days ahead, once for each voucher; taken back, it opens nothing.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_more.test.ts and tests/test_essential_links.py; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
+   "id": "ESS-25",
+   "title": "The number first on screen",
+   "does": "Only the plans of its own network stay; 2,000 hundredths of a percent are shown as 20 % with their last day.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_more.test.ts and tests/test_essential_links.py; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
+   "id": "ESS-26",
+   "title": "A request and a present on screen from beginning to end",
+   "does": "The number is hidden before, while and after paying; 30 February is refused; a used link opens nothing.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ess_more.test.ts and tests/test_essential_links.py; project doc claude/lynkomni-options-lynkessential.md"
+  },
+  {
    "id": "BET-01",
    "title": "A derby Saturday",
    "does": "600 bets of 10.00 at odds of 2.00 × 1.50; 90 win 30.00 and are paid. The drawer: 1,000.00 + 6,000.00 − 2,700.00 = 4,300.00.",
