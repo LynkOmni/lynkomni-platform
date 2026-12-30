@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Lägg till en kodövning",
   "ac_add_group": "Lägg till gruppen",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Ord i ett bra svar, med kommatecken",
   "ac_f_when": "Dag och tid (UTC)",
   "ac_f_words": "Text",
+  "ac_find": "Hitta en kurs",
   "ac_finish": "Jag är klar med den här",
   "ac_finished": "Lektionen är klar. Bra jobbat!",
   "ac_fl_clock": "Enhetens klocka gick fel",

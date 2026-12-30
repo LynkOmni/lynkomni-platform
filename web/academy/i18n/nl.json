@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Programmeeroefening toevoegen",
   "ac_add_group": "Groep toevoegen",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Woorden in een goed antwoord, met komma's",
   "ac_f_when": "Dag en tijd (UTC)",
   "ac_f_words": "Tekst",
+  "ac_find": "Een cursus vinden",
   "ac_finish": "Ik ben hiermee klaar",
   "ac_finished": "Les klaar. Goed gedaan!",
   "ac_fl_clock": "De klok van het apparaat liep verkeerd",

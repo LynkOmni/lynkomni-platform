@@ -32,3 +32,4 @@
 .al-code { font-family: ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: isolate; }
 .of-field textarea.al-code-box { font-family: ui-monospace, monospace; text-align: left; white-space: pre; overflow: auto; }
 .al-runs li { display: flex; gap: 8px; min-inline-size: 0; } .al-runs li > span { min-inline-size: 0; overflow-wrap: anywhere; }
+.al-find { display: inline-flex; align-items: center; min-block-size: 48px; padding: 0 18px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); color: var(--text-primary); font-weight: 600; text-decoration: none; }

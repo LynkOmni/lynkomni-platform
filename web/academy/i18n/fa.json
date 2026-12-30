@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "افزودن تمرین کدنویسی",
   "ac_add_group": "افزودن گروه",
@@ -162,6 +162,7 @@
   "ac_f_twords": "واژه‌های یک پاسخ خوب، با ویرگول",
   "ac_f_when": "روز و ساعت (UTC)",
   "ac_f_words": "متن",
+  "ac_find": "یافتن دوره",
   "ac_finish": "این را تمام کردم",
   "ac_finished": "درس تمام شد. آفرین!",
   "ac_fl_clock": "ساعت دستگاه نادرست بود",

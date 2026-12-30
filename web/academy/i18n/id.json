@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Tambah latihan kode",
   "ac_add_group": "Tambah kelompok",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Kata dalam jawaban yang baik, dengan koma",
   "ac_f_when": "Hari dan jam (UTC)",
   "ac_f_words": "Teks",
+  "ac_find": "Cari kursus",
   "ac_finish": "Saya sudah selesai",
   "ac_finished": "Pelajaran selesai. Bagus sekali!",
   "ac_fl_clock": "Jam perangkatnya salah",

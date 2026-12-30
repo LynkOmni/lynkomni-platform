@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Adăugați un exercițiu de cod",
   "ac_add_group": "Adăugați grupul",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Cuvinte dintr-un răspuns bun, cu virgule",
   "ac_f_when": "Ziua și ora (UTC)",
   "ac_f_words": "Text",
+  "ac_find": "Găsiți un curs",
   "ac_finish": "Am terminat aici",
   "ac_finished": "Lecție terminată. Foarte bine!",
   "ac_fl_clock": "Ceasul dispozitivului era greșit",

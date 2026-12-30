@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Dodaj vježbu kodiranja",
   "ac_add_group": "Dodaj grupu",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Riječi dobrog odgovora, sa zarezima",
   "ac_f_when": "Dan i vrijeme (UTC)",
   "ac_f_words": "Tekst",
+  "ac_find": "Pronađite kurs",
   "ac_finish": "Ovo je gotovo",
   "ac_finished": "Lekcija je završena. Bravo!",
   "ac_fl_clock": "Sat uređaja je bio pogrešan",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Ajouter un exercice de code",
   "ac_add_group": "Ajouter le groupe",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Mots d'une bonne réponse, avec des virgules",
   "ac_f_when": "Jour et heure (UTC)",
   "ac_f_words": "Texte",
+  "ac_find": "Trouver un cours",
   "ac_finish": "J'ai terminé",
   "ac_finished": "Leçon terminée. Bravo !",
   "ac_fl_clock": "L'horloge de l'appareil était fausse",

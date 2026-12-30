@@ -1,0 +1,38 @@
+/* Finding, looking at and buying a course (ts/src/courseshop.ts). */
+.cs { display: flex; flex-direction: column; gap: 16px; min-inline-size: 0; }
+.cs h1 { font-size: 24px; margin: 0; overflow-wrap: anywhere; }
+.cs h2 { font-size: 18px; margin: 0; overflow-wrap: anywhere; }
+.cs p { margin: 0; overflow-wrap: anywhere; }
+.cs .note { color: var(--text-secondary); font-size: 14px; }
+.cs-part, .cs-buy, .cs-order { display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
+.cs-buy, .cs-order, .cs-sum, .cs-gift { padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.cs-find { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.cs-field { display: flex; flex: 1 1 200px; flex-direction: column; gap: 6px; min-inline-size: 0; }
+.cs-field > span { font-weight: 600; }
+.cs-field input, .cs-field select, .cs-field textarea { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
+.cs-topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-topics .chip { min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; }
+.cs-topics .chip[aria-pressed="true"] { border-color: var(--brand-ink); background: var(--brand-subtle); color: var(--brand-ink); font-weight: 600; }
+.cs-more summary { min-block-size: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.cs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.cs-tick { display: flex; align-items: center; gap: 10px; min-block-size: 44px; }
+.cs-tick input { inline-size: 20px; block-size: 20px; flex: none; accent-color: var(--brand-ink); }
+.cs-kinds { display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.cs-kinds legend { padding: 0; font-weight: 600; }
+.cs-acts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.cs-learnlink { display: inline-flex; align-items: center; min-block-size: 48px; padding: 0 20px; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand); font-weight: 600; text-decoration: none; }
+.cs-cards, .cs-orders { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cs-card { display: flex; flex-direction: column; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.cs-open { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 16px 16px 4px; border: 0; background: none; color: var(--text-primary); font: inherit; text-align: start; cursor: pointer; overflow-wrap: anywhere; }
+.cs-card > .link { align-self: start; padding-inline: 16px; }
+.cs-price { font-size: 18px; } .cs-have { display: flex; gap: 8px; align-items: center; }
+.cs-points { margin: 0; padding-inline-start: 22px; display: grid; gap: 8px; }
+.cs-inside { display: grid; margin: 0; padding: 0; list-style: none; }
+.cs-inside li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding-block: 10px; border-block-end: 1px solid var(--border-subtle); }
+.cs-n { flex: none; min-inline-size: 24px; color: var(--text-secondary); } .cs-l { display: flex; flex: 1 1 160px; flex-direction: column; min-inline-size: 0; overflow-wrap: anywhere; }
+.cs-code { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.cs-sum { display: grid; gap: 8px; margin: 0; } .cs-sum div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; } .cs-sum dd { margin: 0; } .cs-all { font-size: 18px; font-weight: 700; }
+.cs-big { font-size: 28px; font-weight: 700; letter-spacing: 0.06em; text-align: center; }
+.cs-part > .cs-field, .cs > .cs-field, .cs-order > .cs-field { flex: none; }
+.cs .link { min-block-size: 44px; padding: 8px 4px; border: 0; background: none; color: var(--brand-ink); font: inherit; font-weight: 600; text-align: start; text-decoration: underline; cursor: pointer; }
+.cs-card > .link { padding-inline: 16px; }

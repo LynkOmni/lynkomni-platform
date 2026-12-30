@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "कोड का अभ्यास जोड़ें",
   "ac_add_group": "समूह जोड़ें",
@@ -162,6 +162,7 @@
   "ac_f_twords": "अच्छे जवाब के शब्द, कॉमा के साथ",
   "ac_f_when": "दिन और समय (UTC)",
   "ac_f_words": "पाठ्य",
+  "ac_find": "कोर्स खोजें",
   "ac_finish": "मैंने यह पूरा किया",
   "ac_finished": "पाठ पूरा हुआ। शाबाश!",
   "ac_fl_clock": "डिवाइस की घड़ी गलत थी",

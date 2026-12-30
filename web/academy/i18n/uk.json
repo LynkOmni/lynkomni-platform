@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Додати практику коду",
   "ac_add_group": "Додати групу",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Слова доброї відповіді через кому",
   "ac_f_when": "День і час (UTC)",
   "ac_f_words": "Текст",
+  "ac_find": "Знайти курс",
   "ac_finish": "Це вже готово",
   "ac_finished": "Урок пройдено. Чудово!",
   "ac_fl_clock": "Годинник пристрою йшов неправильно",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "新增程式設計練習",
   "ac_add_group": "新增小組",
@@ -162,6 +162,7 @@
   "ac_f_twords": "好回答中的詞，用逗號隔開",
   "ac_f_when": "日期和時間 (UTC)",
   "ac_f_words": "文字",
+  "ac_find": "尋找課程",
   "ac_finish": "我學完了",
   "ac_finished": "單元完成。做得好！",
   "ac_fl_clock": "裝置時鐘有誤",

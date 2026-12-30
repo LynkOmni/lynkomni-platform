@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Programmierübung hinzufügen",
   "ac_add_group": "Gruppe hinzufügen",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Wörter einer guten Antwort, mit Kommas",
   "ac_f_when": "Tag und Uhrzeit (UTC)",
   "ac_f_words": "Text",
+  "ac_find": "Einen Kurs finden",
   "ac_finish": "Ich bin damit fertig",
   "ac_finished": "Lektion geschafft. Gut gemacht!",
   "ac_fl_clock": "Die Uhr des Geräts ging falsch",

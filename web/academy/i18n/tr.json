@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Kod alıştırması ekle",
   "ac_add_group": "Grubu ekle",
@@ -162,6 +162,7 @@
   "ac_f_twords": "İyi bir yanıttaki sözcükler, virgülle",
   "ac_f_when": "Gün ve saat (UTC)",
   "ac_f_words": "Metin",
+  "ac_find": "Kurs bul",
   "ac_finish": "Bunu bitirdim",
   "ac_finished": "Ders bitti. Tebrikler!",
   "ac_fl_clock": "Cihazın saati yanlıştı",

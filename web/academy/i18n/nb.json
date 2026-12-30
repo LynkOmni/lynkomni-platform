@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Legg til en kodeøvelse",
   "ac_add_group": "Legg til gruppen",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Ord i et godt svar, med komma",
   "ac_f_when": "Dag og klokkeslett (UTC)",
   "ac_f_words": "Tekst",
+  "ac_find": "Finn et kurs",
   "ac_finish": "Jeg er ferdig med denne",
   "ac_finished": "Leksjonen er ferdig. Bra jobbet!",
   "ac_fl_clock": "Klokken på enheten gikk feil",

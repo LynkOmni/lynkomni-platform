@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Dodaj ćwiczenie z kodu",
   "ac_add_group": "Dodaj grupę",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Słowa dobrej odpowiedzi, z przecinkami",
   "ac_f_when": "Dzień i godzina (UTC)",
   "ac_f_words": "Tekst",
+  "ac_find": "Znajdź kurs",
   "ac_finish": "Gotowe, ukończone",
   "ac_finished": "Lekcja ukończona. Dobra robota!",
   "ac_fl_clock": "Zegar urządzenia źle chodził",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "コード練習を追加",
   "ac_add_group": "グループを追加",
@@ -162,6 +162,7 @@
   "ac_f_twords": "良い答えに入る言葉 (コンマで区切る)",
   "ac_f_when": "日時 (UTC)",
   "ac_f_words": "文章",
+  "ac_find": "講座を探す",
   "ac_finish": "これを終えました",
   "ac_finished": "レッスン完了です。よくできました！",
   "ac_fl_clock": "端末の時計がずれていました",

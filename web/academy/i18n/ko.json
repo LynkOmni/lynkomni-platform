@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "코드 연습 추가",
   "ac_add_group": "그룹 추가",
@@ -162,6 +162,7 @@
   "ac_f_twords": "좋은 답에 들어갈 말, 쉼표로 구분",
   "ac_f_when": "날짜와 시간 (UTC)",
   "ac_f_words": "글",
+  "ac_find": "강좌 찾기",
   "ac_finish": "다 했어요",
   "ac_finished": "수업을 마쳤습니다. 잘하셨어요!",
   "ac_fl_clock": "기기 시계가 맞지 않았습니다",

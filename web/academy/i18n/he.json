@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "להוסיף תרגול קוד",
   "ac_add_group": "להוסיף את הקבוצה",
@@ -162,6 +162,7 @@
   "ac_f_twords": "מילים של תשובה טובה, עם פסיקים",
   "ac_f_when": "יום ושעה (UTC)",
   "ac_f_words": "טקסט",
+  "ac_find": "חיפוש קורס",
   "ac_finish": "סיימתי את זה",
   "ac_finished": "השיעור הושלם. כל הכבוד!",
   "ac_fl_clock": "השעון במכשיר היה שגוי",

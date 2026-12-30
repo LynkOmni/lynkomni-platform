@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Adicionar prática de código",
   "ac_add_group": "Adicionar o grupo",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Palavras de uma boa resposta, com vírgulas",
   "ac_f_when": "Dia e hora (UTC)",
   "ac_f_words": "Texto",
+  "ac_find": "Encontrar um curso",
   "ac_finish": "Terminei isto",
   "ac_finished": "Lição feita. Muito bem!",
   "ac_fl_clock": "O relógio do dispositivo estava errado",

@@ -13,14 +13,16 @@ export type AsState = (typeof ASH.states)[number];
 export type AsReason = (typeof ASH.refuse_reasons)[number];
 export interface AsOffer { id: string; seller: string; course: string; title: string; about: string; currency: string; price: number; previews: number; words: boolean; rights: boolean; adult: boolean; state: AsState; refused: AsReason[]; checked: string | null; refundDays: number }
 export type AsPay = "waiting" | "paid" | "failed" | "refund_due" | "refunded";
-export interface AsOrder { id: string; offer: string; buyer: string; kind: "self" | "seats" | "gift" | "sponsor"; places: number; amount: number; currency: string; share: number; day: string; state: AsPay; ref: string | null; opened: { person: string; day: string }[]; codes: { digest: string; person: string | null; until: string }[]; why: string }
+export interface AsOrder { id: string; offer: string; buyer: string; kind: "self" | "seats" | "gift" | "sponsor"; places: number; amount: number; currency: string; share: number; day: string; state: AsPay; ref: string | null; opened: { person: string; day: string }[]; codes: { digest: string; person: string | null; until: string }[]; why: string; /** The seller's code used for it. */ code?: string }
+/** A seller's own code: a part off, in ten-thousandths, until its last day, for as many people as it says. */
+export interface AsCode { offer: string; digest: string; bp: number; until: string; left: number }
 export interface AsRating { offer: string; person: string; stars: number; words: string; day: string; shown: boolean }
 /** The academy: opens a course for a person, and how much of it they have seen, in ten-thousandths. */
 export interface AsDoor { open(person: string, course: string, day: string): AcRes; seen(person: string, course: string): number; close(person: string, course: string): void }
 const asNo = (why: string): AcRes => ({ ok: false, why });
 
 export class LiveCourseShop {
-  offers: AsOffer[] = []; orders: AsOrder[] = []; ratings: AsRating[] = []; private n = 0;
+  offers: AsOffer[] = []; orders: AsOrder[] = []; ratings: AsRating[] = []; codes: AsCode[] = []; reports: { offer: string; person: string; why: string; day: string }[] = []; private n = 0;
   constructor(public door: AsDoor, public plan: keyof typeof ACADEMY_SHARE_BPS = "free", public capMinor: number | null = null) {}
   private id(p: string): string { this.n += 1; return `${p}-${this.n}`; }
   offer(id: string): AsOffer | undefined { return this.offers.find((o) => o.id === id); }
@@ -44,19 +46,32 @@ export class LiveCourseShop {
   edit(seller: string, id: string, x: Partial<Pick<AsOffer, "title" | "about" | "price">>): AcRes { const o = this.offer(id); if (!o || o.seller !== seller) return asNo("offer"); if (x.price !== undefined && (!Number.isInteger(x.price) || x.price < 0)) return asNo("price"); const words = (x.title !== undefined && x.title !== o.title) || (x.about !== undefined && x.about !== o.about); Object.assign(o, x); if (words && o.state === "on_sale") o.state = "draft"; return { ok: true, id }; }
   stop(seller: string, id: string): AcRes { const o = this.offer(id); if (!o || o.seller !== seller) return asNo("offer"); o.state = "stopped"; return { ok: true, id }; }
 
+  /** A code of the seller's own. The price others pay stays what it is. */
+  addCode(seller: string, id: string, code: string, bp: number, until: string, left: number, day: string): AcRes {
+    const o = this.offer(id), c = code.trim().toUpperCase(), K = ASH.codes; if (!o || o.seller !== seller) return asNo("offer"); if (!/^[A-Z0-9]+$/.test(c) || c.length < K.letters[0]! || c.length > K.letters[1]!) return asNo("code");
+    if (!Number.isInteger(bp) || bp < K.least_bp || bp > K.most_bp || !Number.isInteger(left) || left < 1 || left > K.most_left || until < day || dayNumber(until) - dayNumber(day) > K.most_days) return asNo("limits");
+    const digest = acPrint("code", id, c); if (this.codes.some((x) => x.digest === digest)) return asNo("same"); this.codes.push({ offer: id, digest, bp, until, left }); return { ok: true, id: digest };
+  }
+  /** What a typed code does on that day: how much comes off, or why it does not count. */
+  codeFor(id: string, code: string, day: string): { bp: number } | { why: "unknown" | "over" | "used_up" } { const x = this.codes.find((y) => y.offer === id && y.digest === acPrint("code", id, code.trim().toUpperCase())); return !x ? { why: "unknown" } : day > x.until ? { why: "over" } : x.left < 1 ? { why: "used_up" } : { bp: x.bp }; }
+  /** The full amount: the price for each place less the code's part, rounded down for the buyer. */
+  total(id: string, places: number, code: string, day: string): { full: number; off: number; pay: number } { const o = this.offer(id)!, full = o.price * places, c = code ? this.codeFor(id, code, day) : null, off = c && "bp" in c ? Math.ceil((o.price * c.bp) / 10000) * places : 0; return { full, off, pay: full - off }; }
+  /** Once for each person; a person at LynkOmni looks, and the seller is never told who. */
+  report(person: string, id: string, why: string, day: string): AcRes { const o = this.offer(id); if (!o || o.seller === person) return asNo("own"); if (this.reports.some((x) => x.offer === id && x.person === person)) return asNo("same"); this.reports.push({ offer: id, person, why, day }); return { ok: true, id }; }
+
   /** An order for oneself, for seats, as a gift or for sponsored places. saw: the total the buyer was shown; another total is asked again, never charged. */
-  buy(buyer: string, id: string, saw: number, day: string, o: { kind?: AsOrder["kind"]; places?: number; codes?: readonly string[] } = {}): AcRes {
-    const f = this.offer(id); if (!f || f.state !== "on_sale") return asNo("state"); const kind = o.kind ?? "self", places = kind === "self" || kind === "gift" ? 1 : o.places ?? 1; if (!Number.isInteger(places) || places < 1) return asNo("places");
-    if (f.price * places !== saw) return asNo("price_changed");
+  buy(buyer: string, id: string, saw: number, day: string, o: { kind?: AsOrder["kind"]; places?: number; codes?: readonly string[]; /** The seller's own code. */ code?: string } = {}): AcRes {
+    const f = this.offer(id); if (!f || f.state !== "on_sale") return asNo("state"); const kind = o.kind ?? "self", places = kind === "self" || kind === "gift" ? 1 : o.places ?? 1; if (!Number.isInteger(places) || places < 1 || places > ASH.most_places) return asNo("places");
+    if (this.total(id, places, o.code ?? "", day).pay !== saw) return asNo("price_changed");
     if (kind === "self" && this.orders.some((x) => x.offer === id && x.kind === "self" && x.buyer === buyer && (x.state === "paid" || x.state === "waiting"))) return asNo("have");
     if (kind === "gift" || kind === "sponsor") { if ((o.codes?.length ?? 0) !== places || new Set(o.codes).size !== places) return asNo("codes"); }
-    const x: AsOrder = { id: this.id("order"), offer: id, buyer, kind, places, amount: saw, currency: f.currency, share: this.share(saw), day, state: "waiting", ref: null, opened: [], codes: (o.codes ?? []).map((c) => ({ digest: acPrint("gift", c), person: null, until: fromDayNumber(dayNumber(day) + ASH.gift_days) })), why: "" };
+    const x: AsOrder = { id: this.id("order"), offer: id, buyer, kind, places, amount: saw, currency: f.currency, share: this.share(saw), day, state: "waiting", ref: null, opened: [], codes: (o.codes ?? []).map((c) => ({ digest: acPrint("gift", c), person: null, until: fromDayNumber(dayNumber(day) + ASH.gift_days) })), why: "", ...(o.code && this.total(id, places, o.code, day).off ? { code: acPrint("code", id, o.code.trim().toUpperCase()) } : {}) };
     this.orders.push(x); if (saw === 0) this.answer(x.id, true, "free", day); return { ok: true, id: x.id };
   }
   /** The provider's answer, written by the cloud alone; the same answer twice changes nothing. Money that came for a course that cannot open is owed back in full. */
   answer(id: string, paid: boolean, ref: string, day: string): AsPay | null {
     const x = this.order(id); if (!x) return null; if (x.state !== "waiting" && !(x.state === "failed" && paid)) return x.state;
-    x.ref = ref; if (!paid) { x.state = "failed"; return x.state; } x.state = "paid";
+    x.ref = ref; if (!paid) { x.state = "failed"; return x.state; } x.state = "paid"; const own = x.code ? this.codes.find((y) => y.digest === x.code) : undefined; if (own && own.left > 0) own.left--;
     if (x.kind === "self") { const r = this.open(x, x.buyer, day); if (!r.ok) { x.state = x.amount ? "refund_due" : "failed"; x.why = r.why ?? ""; } }
     return x.state;
   }

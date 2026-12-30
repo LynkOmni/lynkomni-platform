@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Añadir práctica de código",
   "ac_add_group": "Añadir el grupo",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Palabras de una buena respuesta, con comas",
   "ac_f_when": "Día y hora (UTC)",
   "ac_f_words": "Texto",
+  "ac_find": "Buscar un curso",
   "ac_finish": "He terminado esto",
   "ac_finished": "Lección hecha. ¡Muy bien!",
   "ac_fl_clock": "El reloj del dispositivo estaba mal",

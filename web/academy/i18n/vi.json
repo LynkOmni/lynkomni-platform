@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7e50b093e4c4078a1758a5579646fabd5fe7373276451de54aa0f672e62cbfa8",
+ "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
  "texts": {
   "ac_add_code": "Thêm bài luyện viết mã",
   "ac_add_group": "Thêm nhóm",
@@ -162,6 +162,7 @@
   "ac_f_twords": "Từ có trong câu trả lời tốt, cách bằng dấu phẩy",
   "ac_f_when": "Ngày và giờ (UTC)",
   "ac_f_words": "Lời văn",
+  "ac_find": "Tìm khóa học",
   "ac_finish": "Tôi đã học xong",
   "ac_finished": "Đã xong bài. Giỏi lắm!",
   "ac_fl_clock": "Đồng hồ trên thiết bị chạy sai",

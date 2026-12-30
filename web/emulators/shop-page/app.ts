@@ -51,6 +51,7 @@ import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { eyeOpen } from "../../../ts/src/eye.js";
 import { PageWait, clearDraft } from "../../../ts/src/placeholder.js";
 import { BetSelfView, bfSample } from "../../../ts/src/betself.js";
+import { CourseShopView, CS_STATES, csSample, csState } from "../../../ts/src/courseshop.js";
 import { betAdultAge } from "../../../ts/src/betting.js";
 import { ckPageHtml, ktIssuersHtml, ktReportHtml } from "../../../ts/src/checkpage.js";
 import type { KtLook } from "../../../ts/src/checkpage.js";
@@ -60,12 +61,12 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "search", "search_hints", "nothing_found", "category", "offers", "offers_none", "item", "item_offer", "item_steps", "item_questions", "item_ask", "item_reviews", "item_reviews_none", "item_sizes", "item_size_out", "item_size_guide", "out_of_stock", "shop", "shop_away", "links", "compare", "compare_full", "adults", "adults_age", "adults_late", "adults_ok", "medicine", "medicine_many", "basket", "basket_later", "buy_now", "ahead", "ahead_ordered", "ahead_here", "item_goes", "basket_empty", "basket_split", "basket_offer", "receive", "receive_code", "receive_code_wrong", "receive_code_over", "receive_delivery", "receive_no_address", "receive_abroad", "receive_abroad_no", "receive_time", "receive_hours", "receive_gift", "receive_away", "receive_cards", "receive_cards_all", "receive_card_wrong", "receive_company", "receive_expense", "bill_company", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_kept", "run_receiver", "run_change", "run_change_less", "run_change_none", "run_way", "run_code", "run_cash", "run_lines", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "list_together", "topic", "guide", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "return_exchange", "return_swapped", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = [...CS_STATES, "home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "search", "search_hints", "nothing_found", "category", "offers", "offers_none", "item", "item_offer", "item_steps", "item_questions", "item_ask", "item_reviews", "item_reviews_none", "item_sizes", "item_size_out", "item_size_guide", "out_of_stock", "shop", "shop_away", "links", "compare", "compare_full", "adults", "adults_age", "adults_late", "adults_ok", "medicine", "medicine_many", "basket", "basket_later", "buy_now", "ahead", "ahead_ordered", "ahead_here", "item_goes", "basket_empty", "basket_split", "basket_offer", "receive", "receive_code", "receive_code_wrong", "receive_code_over", "receive_delivery", "receive_no_address", "receive_abroad", "receive_abroad_no", "receive_time", "receive_hours", "receive_gift", "receive_away", "receive_cards", "receive_cards_all", "receive_card_wrong", "receive_company", "receive_expense", "bill_company", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_kept", "run_receiver", "run_change", "run_change_less", "run_change_none", "run_way", "run_code", "run_cash", "run_lines", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "list_together", "topic", "guide", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "return_exchange", "return_swapped", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
 /** `check`: LynkCheck's public pages (blueprint 117.8), a shop's check page or the list of checked issuers; null is the market. */
-const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, none: false, check: null as null | "issuers" | "betting" | { shop: string }, find: "", kind: "", tell: false, late: false, noDeals: false, ahead: false, away: false, abroad: "" as "" | "yes" | "no", adult: null as number | null };
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, none: false, check: null as null | "issuers" | "betting" | "courses" | { shop: string }, find: "", kind: "", tell: false, late: false, noDeals: false, ahead: false, away: false, abroad: "" as "" | "yes" | "no", adult: null as number | null, course: null as unknown };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -147,7 +148,7 @@ function world(): MkWorld {
 const ALOUD: ReadAloud = new ReadAloud(() => draw()); let SAID = "";
 const look = (): MkLook => ({ aloud: (id, text) => { SAID = text; return `<div class="mk-acts mk-aloud">${readAloudHtml(t, esc, ALOUD, id)}</div>${readAloudNote(t, ALOUD, id)}`; }, clock: (s) => new Intl.DateTimeFormat(W.htmlLang(), { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: C.pack().tz }).format(s * 1000), link: (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab"), cls: "mk-link" }), t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
 /** Digits in any of the page's scripts, one decimal mark, whole minor units; null for anything else. */
-function parse(text: string): number | null {
+function shParse(text: string): number | null {
   const plain = text.trim().replace(/\p{Nd}/gu, (d) => { let z = d.codePointAt(0)!; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && d.codePointAt(0)! - z < 9) z--; return String(d.codePointAt(0)! - z); }).replace(/[٫,]/g, ".");
   const m = /^(\d{1,12})(?:\.(\d+))?$/.exec(plain); if (!m || (m[2]?.length ?? 0) > decimals()) return null;
   return Number(m[1]! + (m[2] ?? "").padEnd(decimals(), "0"));
@@ -155,7 +156,7 @@ function parse(text: string): number | null {
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 const ways = () => paymentOptions(C.pack(), C.pack().sample).map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
 const shopId = (): string => (M.place.at === "receive" ? M.place.shop : "kitchen");
-const address = (): string => { if (P.check === "betting") return `/${BET_SHOP.handle}/betting`; if (P.check) return P.check === "issuers" ? "/explore/issuers" : `/${world().shops.find((x) => x.id === (P.check as { shop: string }).shop)?.handle ?? ""}/check`; const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
+const address = (): string => { if (P.check === "courses") return CSV.address(); if (P.check === "betting") return `/${BET_SHOP.handle}/betting`; if (P.check) return P.check === "issuers" ? "/explore/issuers" : `/${world().shops.find((x) => x.id === (P.check as { shop: string }).shop)?.handle ?? ""}/check`; const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
 
 /** A list's link: its code is made by the cloud and kept there only as a digest (services/market.py share_list). */
 const shareLink = (): string => `shop.lynkomni.com/?step=list#${newId()}`;
@@ -226,7 +227,18 @@ const ktLook = (): KtLook => ({ t, icon: (id) => icon(id), date: (iso) => new In
 /** A betting shop's public page (blueprint 86), only where the law allows: a sample shop; the operator answers each ticket check. */
 const BET_SHOP = { name: "Sample Betting Shop", handle: "sample.betting", address: "Sample Street 1", hours: "08:00 – 20:00", phone: "+000 000 0000", operators: [{ name: "Sample Operator 1", licence: "SAMPLE-0001" }, { name: "Sample Operator 2", licence: "SAMPLE-0002" }] };
 const BETS = new BetSelfView(bfSample(() => Math.floor(Date.now() / 1000), 100, betAdultAge(null)), { t, icon: (id) => icon(id), lang: () => W.htmlLang(), prefix: "bf:", online: () => S.online, ready: () => !S.realUser, money: (n) => C.money(n), when: (x) => C.date(x * 1000), hour: (x) => C.clock(x * 1000), days: String, chip: () => "", draw: () => draw(), classes: { primary: "primary", secondary: "secondary" } }, false);
+/** Courses (LynkAcademy, every option on screen, piece 1): the list, a course's page, buying it for oneself, as a present or for a team. SANDBOX: invented sellers and a sample partner that says yes; in use the cloud and the licensed partner answer. */
+const CS = { s: null as ReturnType<typeof csSample> | null, v: null as CourseShopView | null, cur: "" }, csDay = (): string => new Date().toISOString().slice(0, 10);
+function csFresh(): CourseShopView {
+  CS.s = csSample(csDay(), cur(), unit, () => publicId("LST")); CS.cur = cur();
+  return CS.v = new CourseShopView(CS.s.L, CS.s.all, "me", { t, icon: (id) => icon(id), lang: () => W.htmlLang(), num: (n) => look().num(n), money: (n) => C.money(n), today: csDay, online: () => S.online, ready, way: () => !!TRAIL && !!wayBackTo(TRAIL), redraw: () => draw(), draw: randomBelow, aloud: (id, text) => look().aloud!(id, text), note: (type, id) => LOG.emit(type, { order_id: id }, "server"),
+    learn: () => `<a class="primary cs-learnlink" href="https://account.lynkomni.com/learning">${esc(t("cs_go_on"))}</a>`,
+    pay: (step, v) => { const pl = { t, icon, lang: W.htmlLang() }, list = ways(); return (step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step, ...v, ways: list, way: P.way || list[0]?.id || "", online: S.online }); },
+    ask: (_o, answer) => { window.setTimeout(() => answer(!S.fail), 1200); } });
+}
+const CSV = { get v(): CourseShopView { return CS.v && CS.cur === cur() ? CS.v : csFresh(); }, address: (): string => CSV.v.address() };
 function checkBody(): string {
+  if (P.check === "courses") return CSV.v.html();
   if (P.check === "betting") return BETS.shopHtml(BET_SHOP);
   const l = ktLook(), told = P.tell ? ktReportHtml(l) : "";
   if (P.check === "issuers") return told + ktIssuersHtml(l, ISSUERS(), P.find, P.kind);
@@ -242,7 +254,7 @@ function body(): string {
     return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: r.shop?.name ?? "", handle: r.shop?.handle ?? "", what: r.lines.map((x) => `${x.x.name} × ${look().num(x.qty)}`).join(", "), amount: C.money(r.rest), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) })
       + (P.step === "done" ? `<div class="mk-acts"><button type="button" class="primary" data-act="mk:track">${esc(t("mk_track"))}</button></div>` : "");
   }
-  return mkHtml(M, w, look());
+  return mkHtml(M, w, look()) + (M.place.at === "home" && !M.query ? `<div class="mk-acts"><button type="button" class="secondary" data-act="cs:list">${icon("ui-doc")}<span>${esc(t("cs_title"))}</span></button></div>` : "");
 }
 const nav = (["back", "forward"] as const).map((k) => `<button type="button" class="navb ${k === "back" ? "bk" : "fwd"}" id="${k === "back" ? "hBack" : "hFwd"}" data-hist="${k}"`);
 function page(): string {
@@ -253,7 +265,7 @@ setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DA
 type Copy = { M: MkState; P: typeof P };
 const GUARD = new LeaveGuard(HISTORY_RULES, () => $("#screen"), (k) => t(k));
 /** What the Back arrow names: the place kept for that address (a payment step or a check has none of its own). */
-const placeName = (a: string): string => { const c = TRAIL?.copies.get(a); return !c || c.P.step ? "" : c.P.check === "betting" ? BET_SHOP.name : c.P.check === "issuers" ? t("kt_issuers") : c.P.check ? mkPlaceName({ at: "shop", id: c.P.check.shop }, c.M, world(), t) : mkPlaceName(c.M.place, c.M, world(), t); };
+const placeName = (a: string): string => { const c = TRAIL?.copies.get(a); return !c || c.P.step ? "" : c.P.check === "courses" ? t("cs_title") : c.P.check === "betting" ? BET_SHOP.name : c.P.check === "issuers" ? t("kt_issuers") : c.P.check ? mkPlaceName({ at: "shop", id: c.P.check.shop }, c.M, world(), t) : mkPlaceName(c.M.place, c.M, world(), t); };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
 /** A shop's own pages carry its colour; LynkMarket itself, a payment and another shop's page never do (106.9). */
 const COLOURS: Record<string, string> = { corner: "#15803D", music: "#B45309" };
@@ -269,7 +281,7 @@ function draw(): void {
   const a = address(), out = document.getElementById("address"); if (out) out.textContent = `shop.lynkomni.com${a}`;
   if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
   ownLook(el);
-  shown = a; wireNotices(el); wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "", protectedNow: () => (P.step ? "payment" : null) });
+  shown = a; wireNotices(el); wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "", protectedNow: () => (P.step || (P.check === "courses" && CSV.v.place.at === "pay") ? "payment" : null) });
   pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
   TRAIL?.seen(); BAR?.();
 }
@@ -286,6 +298,7 @@ function act(a: string): void {
     draw(); return;
   }
   if (k === "bf") { BETS.doAct(a); draw(); return; }
+  if (P.check === "courses" && (k === "cs" || k === "pay")) { CSV.v.act(a); draw(); return; } if (a === "cs:list") { P.check = "courses"; CSV.v.go({ at: "list" }); draw(); return; }
   if (k === "mk") P.check = null;
   if (k === "mk" && /^pic:(fit|shrink|trim)$/.test(v)) { if (LAST) pfFix("review_photo", v.slice(4), LAST, prints(), chosen); return; }
   if (k === "mk" && v === "pic:ask") { if (LAST) { M.care.pics = [...M.care.pics, { id: newId(), src: LAST.src, state: "held", print: LAST.print, name: LAST.name }]; M.care.why = null; LAST = null; } draw(); return; }
@@ -328,6 +341,7 @@ function load(k: Sample): void {
   if (k === "item" || k === "out_of_stock") go({ at: "item", id: ID[k === "item" ? "rice" : "soap"]! });
   if (k === "shop") go({ at: "shop", id: "kitchen" });
   if (k === "links") go({ at: "links", id: "kitchen" });
+  if ((CS_STATES as readonly string[]).includes(k)) { P.check = "courses"; const V = csFresh(); csState(V, CS.s!, k, csDay()); }
   if (k.startsWith("betting")) { P.check = "betting"; BETS.typed = ""; BETS.got = null; BETS.bad = ""; if (k === "betting_answer") { BETS.typed = "SAMPLEWIN1"; BETS.doAct("bf:check"); } }
   if (k.startsWith("check")) { P.check = k === "check_issuers" || k === "check_no_issuer" ? "issuers" : { shop: k === "check_empty" ? "corner" : k === "check_issuer" ? "music" : "kitchen" }; if (k === "check_no_issuer") P.find = "zzzz"; if (k === "check_answer") CKS.act("try:real"); if (k === "check_name") CKS.act("try:name"); if (k === "check_bad") CKS.act("try:recalled"); if (k === "check_tell") P.tell = true; }
   if (k === "compare") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!]; go({ at: "compare" }); }
@@ -337,7 +351,7 @@ function load(k: Sample): void {
   P.abroad = k === "receive_abroad" ? "yes" : k === "receive_abroad_no" ? "no" : "";
   P.away = k === "receive_away" || k === "shop_away"; if (k === "shop_away") go({ at: "shop", id: "kitchen" });
   if (["item_questions", "item_ask", "item_reviews", "item_reviews_none"].includes(k)) {
-    go({ at: "item", id: ID["rice"]! }); if (k === "item_ask") mkAct(M, world(), "v_ask"); if (k === "item_questions") mkAct(M, world(), "v_open:q1"); if (k === "item_reviews") mkInput(M, "v_sort", "lowest", parse); if (k === "item_reviews_none") { mkAct(M, world(), "v_star:3"); mkAct(M, world(), "v_pics"); }
+    go({ at: "item", id: ID["rice"]! }); if (k === "item_ask") mkAct(M, world(), "v_ask"); if (k === "item_questions") mkAct(M, world(), "v_open:q1"); if (k === "item_reviews") mkInput(M, "v_sort", "lowest", shParse); if (k === "item_reviews_none") { mkAct(M, world(), "v_star:3"); mkAct(M, world(), "v_pics"); }
   }
   if (k === "basket_offer") { put("oil", "oil", "oil", "chicken", "juice"); go({ at: "basket" }); }
   if (k.startsWith("receive_code")) { put("rice", "rice"); mkAct(M, world(), "receive:corner"); M.codeText = k === "receive_code" ? "SPRING-10" : k === "receive_code_over" ? "AUTUMN" : "SPRING11"; mkAct(M, world(), "usecode:corner"); }
@@ -380,7 +394,7 @@ function load(k: Sample): void {
     if (["ask_again", "ask_put", "ask_report"].includes(k)) { put("rice", "oil"); go({ at: "receive", shop: "corner" }); ordered(false, "received"); }
     go({ at: "ask" }); if (typed[k]) { h.text = typed[k]!; mkAct(M, world(), "h_ask"); }
     if (k === "ask_again" || k === "ask_put") mkAct(M, world(), "h_again"); if (k === "ask_put") mkAct(M, world(), `h_yes:${M.past[0]!.order}`);
-    if (k === "ask_item" || k === "ask_silent") { const id = ID["rice"]!; go({ at: "item", id }); mkInput(M, `h_q:${id}`, k === "ask_item" ? t("mk_h_sample") : "zzzz", parse); mkAct(M, world(), `h_item:${id}`); }
+    if (k === "ask_item" || k === "ask_silent") { const id = ID["rice"]!; go({ at: "item", id }); mkInput(M, `h_q:${id}`, k === "ask_item" ? t("mk_h_sample") : "zzzz", shParse); mkAct(M, world(), `h_item:${id}`); }
     if (k === "ask_report") { go({ at: "report", order: M.past[0]!.order }); M.care.text = `${t("p_oil")} ${t("mk_k_damaged")}`; mkAct(M, world(), "h_fill", look()); }
   }
   if (k === "topic") go({ at: "topic", id: "family_meal" });
@@ -425,7 +439,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   load("home"); panel(); draw();
   TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
-    address, snapshot: () => structuredClone({ M, P }), restore: (c) => { const { baskets, later, ahead, compare, lists, alerts, past, regulars, reported } = M; Object.assign(M, c.M, { baskets, later, ahead, compare, lists, alerts, past, regulars, reported, told: null }); Object.assign(P, c.P); draw(); },   // Back changes the place, never what is in a basket: a sent order is never offered twice
+    address, snapshot: () => { P.course = P.check === "courses" ? CSV.v.place : null; return structuredClone({ M, P }); }, restore: (c) => { const { baskets, later, ahead, compare, lists, alerts, past, regulars, reported } = M; Object.assign(M, c.M, { baskets, later, ahead, compare, lists, alerts, past, regulars, reported, told: null }); Object.assign(P, c.P); if (P.check === "courses" && c.P.course) CSV.v.go(c.P.course as Parameters<CourseShopView["go"]>[0]); draw(); },   // Back changes the place, never what is in a basket: a sent order is never offered twice
     view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
     flowOf: (a) => (/step=(receive|pay)$/.test(a) ? "payment" : null),
     leaving: () => ({ screen: P.step && payLeaveAsks(P.step) ? "payment" : null, dirty: false }), ask: (q) => GUARD.ask(q, address()),   // a payment asks before it is left
@@ -437,12 +451,14 @@ function main(): void {
     if ((e.target as HTMLElement).dataset["file"] === "mk:look") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) mlFile(f, (r) => { if (M.place.at !== "look") return; M.look = r; M.lookBad = !r; draw(); }); i.value = ""; return; }
     if ((e.target as HTMLElement).dataset["file"] === "mk:pic") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) pfRead("review_photo", f, f.name, prints(), chosen); i.value = ""; return; }
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
-    if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("cs:")) act(a); else if (a.startsWith("toggle:")) act(a.slice(7));
+    else if (f.startsWith("cs:") && el.tagName === "SELECT") { if (CSV.v.input(f.slice(3), el.value)) draw(); }
     else if (f === "ck:kind") { P.kind = el.value; draw(); }
-    else if (f.startsWith("mk:") && el.tagName === "SELECT" && mkInput(M, f.slice(3), el.value, parse, world())) draw();
+    else if (f.startsWith("mk:") && el.tagName === "SELECT" && mkInput(M, f.slice(3), el.value, shParse, world())) draw();
   });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f.startsWith("bf:")) BETS.input(f, el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse, world()); if (f === "mk:query") hints(); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("cs:") && el.tagName !== "SELECT") CSV.v.input(f.slice(3), el.value); if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f.startsWith("bf:")) BETS.input(f, el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, shParse, world()); if (f === "mk:query") hints(); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter" && (e.target as HTMLElement).tagName !== "TEXTAREA" && ["mk:query", "mk:price"].includes((e.target as HTMLElement).dataset["in"] ?? "")) act("mk:search"); });
+  $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? "", to = ({ "cs:query": "cs:find", "cs:gift": "cs:usecode", "cs:typed": "cs:code" } as Record<string, string>)[f]; if ((e as KeyboardEvent).key !== "Enter" || !to) return; e.preventDefault(); act(to); });
   $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? ""; if ((e as KeyboardEvent).key !== "Enter" || !/^mk:h_(text$|q:)/.test(f)) return; e.preventDefault(); act(f === "mk:h_text" ? "mk:h_ask" : f.replace("mk:h_q:", "mk:h_item:")); });   // Enter asks; it never adds a line
   $("#panel").addEventListener("change", (e) => { panelChange(e.target as HTMLSelectElement, S, DATA) && panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
