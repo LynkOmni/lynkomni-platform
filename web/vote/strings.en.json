@@ -185,5 +185,16 @@
  "vt_pd_for": "This is the vote of {name}.",
  "vt_si_note": "Sign in with your organisation first. It tells us only that you are on the list of voters.",
  "vt_si_go": "Sign in with my organisation",
- "vt_taken": "The organiser took the results back."
+ "vt_taken": "The organiser took the results back.",
+ "vt_other": "Another name, not on the list",
+ "vt_other_name": "Write the full name",
+ "vt_other_rule": "Written names are mixed before anybody reads them, so nobody sees who wrote them.",
+ "vt_e_name_empty": "Write a name, or choose one from the list.",
+ "vt_e_name_long": "This is too long.",
+ "vt_e_name_listed": "This name is on the list. Choose it there.",
+ "vt_e_name_twice": "You wrote this name already.",
+ "vt_comment": "A comment for the organiser (not required)",
+ "vt_comment_h": "The room was easy to find.",
+ "vt_comment_rule": "Only the organiser reads it, mixed with all the others. It is no part of the result.",
+ "vt_other_names": "Other written names"
 }

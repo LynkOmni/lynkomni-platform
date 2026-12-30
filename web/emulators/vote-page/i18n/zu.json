@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
+ "source_sha256": "82aa2243f57e2e8c140d42290c60c6b5a24bd3d251ca37936ee292358c55d34c",
  "texts": {
   "title": "Ikhasi lokuvota",
   "vp_big": "Ivoti yonyaka",
@@ -27,6 +27,7 @@
   "vp_report": "Umbiko wonyaka",
   "vp_s1": "Amakilasi amaningi akusihlwa",
   "vp_s2": "Izimali zonyaka eziphansi",
+  "vp_s2_other": "Indlela yamabhayisikili",
   "vp_s3": "Inkundla yokudlala entsha",
   "vp_taken": "Abantu ababili bebesohlwini kabili",
   "vp_why": "Yinina enicwaninga amabhuku ezimali.",

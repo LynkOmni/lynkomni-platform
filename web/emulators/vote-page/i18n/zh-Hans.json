@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
+ "source_sha256": "82aa2243f57e2e8c140d42290c60c6b5a24bd3d251ca37936ee292358c55d34c",
  "texts": {
   "title": "投票页面",
   "vp_big": "年度投票",
@@ -27,6 +27,7 @@
   "vp_report": "年度报告",
   "vp_s1": "增加晚间课程",
   "vp_s2": "降低年费",
+  "vp_s2_other": "一条自行车道",
   "vp_s3": "新建游乐场",
   "vp_taken": "有两个人在名单上出现了两次",
   "vp_why": "您负责审计账目。",

@@ -14,8 +14,8 @@ export function vsExample(id: VsExample, t: (k: string) => string): Omit<VgSetup
 }
 /** Everything a ballot asks and shows, and the rules; the days move to the same length from a new start. */
 export function vsCopy(v: VgElection, opens: number, title: string): VgSetup {
-  const { method, choices, seats, blank, again, pressure, majority, quorum_bp, phones, least, most, points, top, costs, budget_total, more, show, only, own_sign_in } = v;
-  return { title, method, choices: [...choices], seats, blank, again, pressure, majority, quorum_bp, phones, own_sign_in: own_sign_in ?? false, least: least ?? null, most: most ?? null, points: points ?? null, top: top ?? null, costs: costs ?? null, budget_total: budget_total ?? null, only: only ? [...only] : null, more: structuredClone(more ?? []), show: structuredClone(show ?? []), opens, closes: opens + (v.closes - v.opens) };
+  const { method, choices, seats, blank, again, pressure, majority, quorum_bp, phones, least, most, points, top, costs, budget_total, more, show, only, own_sign_in, written, comment } = v;
+  return { title, method, choices: [...choices], seats, blank, again, pressure, majority, quorum_bp, phones, own_sign_in: own_sign_in ?? false, least: least ?? null, most: most ?? null, points: points ?? null, top: top ?? null, costs: costs ?? null, budget_total: budget_total ?? null, only: only ? [...only] : null, written: written ?? 0, comment: comment ?? false, more: structuredClone(more ?? []), show: structuredClone(show ?? []), opens, closes: opens + (v.closes - v.opens) };
 }
 /** The second vote when nobody has more than half: the two who go on, on the same rules, counted by most votes. */
 export const vsSecond = (v: VgElection, two: readonly string[], opens: number, title: string): VgSetup => ({ ...vsCopy(v, opens, title), method: "plurality", choices: [...two], more: [], show: v.show?.[0]?.names ? [{ ...v.show[0], names: two.map((n) => v.show![0]!.names![v.choices.indexOf(n)] ?? {}) }] : [] });

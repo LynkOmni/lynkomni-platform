@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
+ "source_sha256": "82aa2243f57e2e8c140d42290c60c6b5a24bd3d251ca37936ee292358c55d34c",
  "texts": {
   "title": "Stempagina",
   "vp_big": "Jaarlijkse stemming",
@@ -27,6 +27,7 @@
   "vp_report": "Jaarverslag",
   "vp_s1": "Meer avondlessen",
   "vp_s2": "Lagere jaarbijdrage",
+  "vp_s2_other": "Een fietspad",
   "vp_s3": "Een nieuwe speeltuin",
   "vp_taken": "Twee mensen stonden dubbel op de lijst",
   "vp_why": "U controleert de boeken.",

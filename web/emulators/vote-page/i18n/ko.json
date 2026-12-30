@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
+ "source_sha256": "82aa2243f57e2e8c140d42290c60c6b5a24bd3d251ca37936ee292358c55d34c",
  "texts": {
   "title": "투표 페이지",
   "vp_big": "연례 투표",
@@ -27,6 +27,7 @@
   "vp_report": "올해 보고서",
   "vp_s1": "저녁 강좌 늘리기",
   "vp_s2": "연회비 낮추기",
+  "vp_s2_other": "자전거 도로",
   "vp_s3": "새 놀이터",
   "vp_taken": "두 사람이 명단에 두 번 있었음",
   "vp_why": "회원님은 장부를 감사합니다.",

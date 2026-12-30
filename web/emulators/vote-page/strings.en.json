@@ -23,5 +23,6 @@
  "vp_board": "Two seats on the board",
  "vp_list1": "List for the River",
  "vp_list2": "List for the Hill",
- "vp_taken": "Two people were on the list twice"
+ "vp_taken": "Two people were on the list twice",
+ "vp_s2_other": "A cycle path"
 }

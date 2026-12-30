@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "49f349364438014d0120cd5ac302816e096ecfc6ddb47f88c886766af06806fc",
+ "source_sha256": "82aa2243f57e2e8c140d42290c60c6b5a24bd3d251ca37936ee292358c55d34c",
  "texts": {
   "title": "Pagina di voto",
   "vp_big": "Votazione annuale",
@@ -27,6 +27,7 @@
   "vp_report": "Relazione dell’anno",
   "vp_s1": "Più corsi serali",
   "vp_s2": "Quote annuali più basse",
+  "vp_s2_other": "Una pista ciclabile",
   "vp_s3": "Un nuovo parco giochi",
   "vp_taken": "Due persone erano due volte nell’elenco",
   "vp_why": "Lei controlla i conti.",
