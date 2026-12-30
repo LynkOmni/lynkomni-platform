@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
+<<<<<<< HEAD
  "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
+=======
+ "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
+>>>>>>> origin/t18b
  "texts": {
   "seo_desc_www-about": "LynkOmni ń ràn yín lọ́wọ́ láti ṣàkóso iṣẹ́ òwò yín, owó yín àti ìgbésí ayé yín, gbogbo rẹ̀ láti inú áàpù kan, lórí ayélujára tàbí láìsí. CruxOmni Group ló ṣe é.",
   "seo_desc_www-about-facts": "Gbogbo nọ́ńbà ojú ìwé yìí wá láti inú àkọsílẹ̀ wa. Ẹ lè fa ọ̀rọ̀ yọ láti ojú ìwé yìí.",
@@ -14,6 +18,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist gbọ́dọ̀ yege nínú àyẹ̀wò wọ̀nyí ní èdè kan kó tó ràn yín lọ́wọ́ nínú rẹ̀.",
   "seo_desc_www-availability": "Ọ̀pọ̀ iṣẹ́ ń ṣiṣẹ́ ní gbogbo orílẹ̀-èdè lónìí. Àwọn mìíràn ń ṣí ní orílẹ̀-èdè kọ̀ọ̀kan nígbà tí alábàáṣiṣẹ́pọ̀ wọn tó ní ìwé-àṣẹ bá fọwọ́ sí i níbẹ̀.",
   "seo_desc_www-blog": "Ìròyìn ọjà, ìtọ́sọ́nà àti ìtàn láti ọ̀dọ̀ LynkOmni, ní èdè yín.",
+  "seo_desc_www-blog-newsletter": "Ìròyìn LynkOmni nípasẹ̀ ímeèlì. Ẹ̀yin lẹ ń yan ohun tí ẹ ó gbà àti iye ìgbà, ẹ sì lè jáde pẹ̀lú títẹ̀ kan.",
+  "seo_desc_www-blog-newsletter-letter": "Lẹ́tà LynkLetter àtẹ̀yìnwá kan, gẹ́gẹ́ bí àwọn òǹkàwé ṣe gbà á nípasẹ̀ ímeèlì, pẹ̀lú àwọn ìjápọ̀ àti òtítọ́ tuntun.",
   "seo_desc_www-brand": "Lógò àti àmì, bí a ṣe ń lò wọ́n, àti ohùn LynkOmni.",
   "seo_desc_www-careers": "Àwọn ìlànà tí a fi ń kọ́ LynkOmni, àti bí ẹ ṣe lè kọ̀wé sí wa nípa ṣíṣiṣẹ́ pẹ̀lú wa.",
   "seo_desc_www-check-coverage": "Àwọn àyẹ̀wò kan nílò alábàáṣepọ̀ tó ní ìwé àṣẹ ní orílẹ̀-èdè yín.",
@@ -110,6 +116,8 @@
   "seo_title_www-assistant-quality": "Bí A Ṣe Ń Yẹ LynkAssist Wò",
   "seo_title_www-availability": "Ibi tí LynkOmni ti ń ṣiṣẹ́",
   "seo_title_www-blog": "LynkBlog: Ìròyìn, ìtọ́sọ́nà àti ìtàn",
+  "seo_title_www-blog-newsletter": "LynkLetter: Ìròyìn nípasẹ̀ ímeèlì",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Lẹ́tà kan",
   "seo_title_www-brand": "Àmì-ìdánimọ̀ LynkOmni",
   "seo_title_www-careers": "Iṣẹ́ ní LynkOmni",
   "seo_title_www-check-coverage": "Ibi tí àyẹ̀wò ti ń ṣiṣẹ́",

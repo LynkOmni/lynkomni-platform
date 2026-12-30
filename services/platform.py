@@ -177,6 +177,8 @@ class Platform(_Base):
         s.shared = Shared(s)                                  # the parts every service shares (CONNECT UPDATE 71.3, section 4 row 71.9)
         s.flow.is_test = s.shared.is_test_copy               # a test copy never sends a customer a message
         from services.message_desk import MessageDesk
+        from services.print_mail import PrintMail
+        s.print_mail = PrintMail()                             # papers sent by email to be printed (blueprint 95)
         s.message_desk = MessageDesk(s, s.notifier)            # broadcast, replies, email-in, wording, test mode (CONNECT UPDATE 71.7)
         s.message_desk.places["sd"] = ("side_thread", s.chat_world._side_reply)   # a supplier's answer by email lands in its own side chat (CHAT)
         s.message_desk.on_shift = s.attendance.in_now          # who holds a role now (link attend-messages)

@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
+<<<<<<< HEAD
  "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
+=======
+ "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
+>>>>>>> origin/t18b
  "texts": {
   "seo_desc_www-about": "LynkOmni giúp bạn điều hành công việc kinh doanh, tiền bạc và cuộc sống, tất cả trong một ứng dụng, trực tuyến hay ngoại tuyến. Do CruxOmni Group phát triển.",
   "seo_desc_www-about-facts": "Mỗi con số trên trang này đều lấy từ hồ sơ của chính chúng tôi. Bạn có thể trích dẫn trang này.",
@@ -14,6 +18,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist phải đạt các bài kiểm tra này trong một ngôn ngữ trước khi giúp bạn bằng ngôn ngữ đó.",
   "seo_desc_www-availability": "Nhiều dịch vụ hôm nay hoạt động ở mọi quốc gia. Những dịch vụ khác mở ở từng quốc gia khi đối tác được cấp phép ký kết tại đó.",
   "seo_desc_www-blog": "Tin sản phẩm, hướng dẫn và câu chuyện từ LynkOmni, bằng ngôn ngữ của bạn.",
+  "seo_desc_www-blog-newsletter": "Tin tức LynkOmni qua email. Bạn chọn nội dung và tần suất nhận, và ngừng chỉ với một lần chạm.",
+  "seo_desc_www-blog-newsletter-letter": "Một bức thư trước đây của LynkLetter, đúng như người đọc đã nhận qua email, kèm liên kết và dữ kiện mới nhất.",
   "seo_desc_www-brand": "Logo và biểu tượng, cách dùng chúng, và giọng văn của LynkOmni.",
   "seo_desc_www-careers": "Những giá trị chúng tôi theo đuổi khi xây dựng LynkOmni, và cách viết cho chúng tôi để cùng làm việc.",
   "seo_desc_www-check-coverage": "Một số kiểm tra cần đối tác được cấp phép tại nước bạn.",
@@ -110,6 +116,8 @@
   "seo_title_www-assistant-quality": "Cách kiểm tra LynkAssist",
   "seo_title_www-availability": "Nơi LynkOmni hoạt động",
   "seo_title_www-blog": "LynkBlog: Tin tức, hướng dẫn và câu chuyện",
+  "seo_title_www-blog-newsletter": "LynkLetter: Tin tức qua email",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Một bức thư",
   "seo_title_www-brand": "Thương hiệu LynkOmni",
   "seo_title_www-careers": "Làm việc tại LynkOmni",
   "seo_title_www-check-coverage": "Nơi kiểm tra hoạt động",

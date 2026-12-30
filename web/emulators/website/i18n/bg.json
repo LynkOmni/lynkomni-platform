@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
+<<<<<<< HEAD
  "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
+=======
+ "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
+>>>>>>> origin/t18b
  "texts": {
   "seo_desc_www-about": "LynkOmni ви помага да управлявате бизнеса, парите и живота си, всичко в едно приложение, онлайн или офлайн. Създаден от CruxOmni Group.",
   "seo_desc_www-about-facts": "Всяка цифра на тази страница идва от собствените ни записи. Можете да цитирате тази страница.",
@@ -14,6 +18,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist трябва да премине тези проверки на даден език, преди да ви помага на него.",
   "seo_desc_www-availability": "Много услуги работят днес във всяка държава. Други се отварят в дадена държава, когато техният лицензиран партньор подпише там.",
   "seo_desc_www-blog": "Новини за продуктите, ръководства и истории от LynkOmni на вашия език.",
+  "seo_desc_www-blog-newsletter": "Новини от LynkOmni по имейл. Вие избирате какво получавате и колко често, и се отписвате с едно докосване.",
+  "seo_desc_www-blog-newsletter-letter": "Минало писмо на LynkLetter, както читателите го получиха по имейл, с връзките и живите факти.",
   "seo_desc_www-brand": "Логото и емблемата, как се използват и как звучи LynkOmni.",
   "seo_desc_www-careers": "Ценностите, по които изграждаме LynkOmni, и как да ни пишете за работа с нас.",
   "seo_desc_www-check-coverage": "Някои проверки изискват лицензиран партньор във вашата страна.",
@@ -110,6 +116,8 @@
   "seo_title_www-assistant-quality": "Как се проверява LynkAssist",
   "seo_title_www-availability": "Къде работи LynkOmni",
   "seo_title_www-blog": "LynkBlog: Новини, ръководства и истории",
+  "seo_title_www-blog-newsletter": "LynkLetter: Новини по имейл",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Едно писмо",
   "seo_title_www-brand": "Марката LynkOmni",
   "seo_title_www-careers": "Кариери в LynkOmni",
   "seo_title_www-check-coverage": "Къде работят проверките",

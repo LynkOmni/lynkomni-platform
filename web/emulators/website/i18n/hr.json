@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
+<<<<<<< HEAD
  "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
+=======
+ "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
+>>>>>>> origin/t18b
  "texts": {
   "seo_desc_www-about": "LynkOmni vam pomaže voditi posao, novac i život, sve iz jedne aplikacije, na mreži ili izvan nje. Izrađuje ga CruxOmni Group.",
   "seo_desc_www-about-facts": "Svaka brojka na ovoj stranici dolazi iz naših vlastitih evidencija. Ovu stranicu smijete citirati.",
@@ -14,6 +18,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist mora proći ove provjere na nekom jeziku prije nego što vam na njemu pomaže.",
   "seo_desc_www-availability": "Mnoge usluge danas rade u svakoj zemlji. Druge se otvaraju u pojedinoj zemlji kada njihov licencirani partner ondje potpiše.",
   "seo_desc_www-blog": "Novosti o proizvodima, vodiči i priče iz LynkOmni, na vašem jeziku.",
+  "seo_desc_www-blog-newsletter": "Novosti iz LynkOmni e-poštom. Birate što dobivate i koliko često, a odjavljujete se jednim dodirom.",
+  "seo_desc_www-blog-newsletter-letter": "Prošlo pismo LynkLetter onako kako su ga čitatelji dobili e-poštom, s poveznicama i živim podacima.",
   "seo_desc_www-brand": "Logotip i amblem, kako ih koristiti i kako LynkOmni zvuči.",
   "seo_desc_www-careers": "Vrijednosti po kojima gradimo LynkOmni i kako nam pisati o suradnji.",
   "seo_desc_www-check-coverage": "Neke provjere trebaju ovlaštenog partnera u vašoj zemlji.",
@@ -110,6 +116,8 @@
   "seo_title_www-assistant-quality": "Kako se provjerava LynkAssist",
   "seo_title_www-availability": "Gdje LynkOmni radi",
   "seo_title_www-blog": "LynkBlog: Novosti, vodiči i priče",
+  "seo_title_www-blog-newsletter": "LynkLetter: Novosti e-poštom",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Jedno pismo",
   "seo_title_www-brand": "Brend LynkOmni",
   "seo_title_www-careers": "Karijera u platformi LynkOmni",
   "seo_title_www-check-coverage": "Gdje provjere rade",

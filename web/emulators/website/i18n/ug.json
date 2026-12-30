@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
+<<<<<<< HEAD
  "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
+=======
+ "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
+>>>>>>> origin/t18b
  "texts": {
   "seo_desc_www-about": "LynkOmni سودىڭىز، پۇلىڭىز ۋە تۇرمۇشىڭىزنى بىرلا ئەپتىن، توردا ياكى تورسىز باشقۇرۇشىڭىزغا ياردەم بېرىدۇ. CruxOmni Group ياسىغان.",
   "seo_desc_www-about-facts": "بۇ بەتتىكى ھەر بىر سان ئۆزىمىزنىڭ خاتىرىلىرىدىن كەلگەن. بۇ بەتنى نەقىل كەلتۈرسىڭىز بولىدۇ.",
@@ -14,6 +18,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist بىر تىلدا ياردەم بېرىشتىن بۇرۇن شۇ تىلدا بۇ تەكشۈرۈشلەردىن ئۆتۈشى كېرەك.",
   "seo_desc_www-availability": "نۇرغۇن مۇلازىمەتلەر بۈگۈن ھەر بىر دۆلەتتە ئىشلەيدۇ. باشقىلىرى ھەر بىر دۆلەتتە ئىجازەتنامىلىك ھەمكارى شۇ يەردە ئىمزا قويغاندا ئېچىلىدۇ.",
   "seo_desc_www-blog": "LynkOmni دىن مەھسۇلات خەۋەرلىرى، قوللانمىلار ۋە ھېكايىلەر، ئۆز تىلىڭىزدا.",
+  "seo_desc_www-blog-newsletter": "LynkOmni خەۋەرلىرى ئېلخەتتە. نېمىنى، قانچىلىك دائىم تاپشۇرۇۋېلىشنى ئۆزىڭىز تاللايسىز، بىر چېكىش بىلەن چىقىسىز.",
+  "seo_desc_www-blog-newsletter-letter": "LynkLetter نىڭ بۇرۇنقى بىر خېتى، ئوقۇرمەنلەر ئېلخەتتە تاپشۇرۇۋالغان ھالىتىدە، ئۇلانمىلىرى ۋە يېڭى پاكىتلىرى بىلەن.",
   "seo_desc_www-brand": "تاۋار بەلگىسى ۋە نىشان، ئۇلارنى ئىشلىتىش ئۇسۇلى، ۋە LynkOmni نىڭ ئاھاڭى.",
   "seo_desc_www-careers": "LynkOmni نى ياسايدىغان قىممەت قارىشىمىز، ھەمدە بىز بىلەن خىزمەت قىلىش ئۈچۈن بىزگە قانداق يېزىش.",
   "seo_desc_www-check-coverage": "بەزى تەكشۈرۈشلەر دۆلىتىڭىزدە ئىجازەتلىك ھەمكار تەلەپ قىلىدۇ.",
@@ -110,6 +116,8 @@
   "seo_title_www-assistant-quality": "LynkAssist قانداق تەكشۈرۈلىدۇ",
   "seo_title_www-availability": "LynkOmni قەيەردە ئىشلەيدۇ",
   "seo_title_www-blog": "LynkBlog: خەۋەر، قوللانما ۋە ھېكايە",
+  "seo_title_www-blog-newsletter": "LynkLetter: ئېلخەتتىكى خەۋەرلەر",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: بىر خەت",
   "seo_title_www-brand": "LynkOmni ماركىسى",
   "seo_title_www-careers": "LynkOmni دا خىزمەت",
   "seo_title_www-check-coverage": "تەكشۈرۈش نەدە ئىشلەيدۇ",

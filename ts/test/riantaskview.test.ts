@@ -1,7 +1,7 @@
 import { copyGives } from "../src/copyfield.js";
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
 import { RkTask, rkCan } from "../src/riantaskview.js"; import type { RkHost, RkRecords } from "../src/riantaskview.js"; import { RianDemo } from "../src/riandemo.js";
-const read = (p: string): Record<string, string> => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${p}/strings.en.json`, import.meta.url)), "utf8")), W = { ...read("fields"), ...read("shell"), ...read("chat"), ...read("rian") };
+const read = (p: string): Record<string, string> => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${p}/strings.en.json`, import.meta.url)), "utf8")), W = { ...read("fields"), ...read("shell"), ...read("plans"), ...read("chat"), ...read("rian") };
 const t = (k: string, v: Record<string, string | number> = {}): string => { assert.ok(k in W, k); return W[k]!.replace(/\{(\w+)\}/g, (_, x: string) => { assert.ok(x in v, `${k} ${x}`); return String(v[x]); }); };
 const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const host = (r: RkRecords): RkHost => ({ t, icon: () => "", day: () => "2026-12-25", dayText: (d) => d, number: (x) => x, tasks: { records: () => r, money: (n, c) => `${n} ${c}`, minor: (x) => (/^\d+$/.test(x) ? Number(x) : null) } });
@@ -34,10 +34,26 @@ test("the tasks read the business's own invoices, stock and prices once it has a
   const r = read(); assert.deepEqual(r.items, [{ id: "RICE", name: "Rice", on_hand: 9000 }]); assert.equal(r.prices![0]!.cost, 24000);
   const k = new RkTask({ ...host(r), number: (x) => x }, "tomorrow_stock"); assert.match(text(k.html()), /Rice To order: 1\.334 Needed tomorrow: 10\.334\. There: 9\./);
 });
+test("tomorrow's bookings come from LynkBooking once there are any, without a name", async () => {
+  const { OfficeView } = await import("../src/officeview.js"), { NAV } = await import("../src/navigation.generated.js");
+  const v = new OfficeView({ t: (k: string) => k, money: String, icon: () => "", chip: (x: string) => x, nav: NAV, role: "owner", user: "u-owner", today: "2026-12-25", taxBp: () => 0 } as never), read = (): RkRecords => (v as unknown as { chatRecords: () => RkRecords }).chatRecords();
+  assert.equal(read().bookings, undefined); (v.bo as unknown as { loadSample: () => void }).loadSample();
+  const B = (v.bo as unknown as { B: import("../src/booklive.js").LiveBooking }).B, got = read().bookings!, day = got.map((b) => b.day);
+  const one = read().booked!(day[0]!, day[0]!), byTime = (x: typeof got): string[] => x.filter((b) => b.day === day[0]).map((b) => `${b.start} ${b.id} ${b.with}`).sort(); assert.ok(one.length > 0); assert.deepEqual(byTime([...one]), byTime(got)); assert.ok(one.every((b, k) => !k || one[k - 1]!.start <= b.start));   // "What bookings do we have on that day?" reads the same rows, in order
+  assert.deepEqual(got.map((b) => [b.start, b.end, b.state, b.clash]), [[600, 660, "confirmed", false]]);   // ten to eleven; stays that began before and holds are left out
+  assert.ok(day.every((d) => d === "2026-12-26")); assert.ok(got.every((b) => b.start < b.end && b.with && !B.bookings.some((x) => x.customer && b.with.includes(x.customer))));
+});
 test("two documents on screen: every difference in words, figures apart, never without both texts", async () => {
-  const { RvCompare } = await import("../src/riancompareview.js"), v = new RvCompare({ t, icon: () => "", number: (x) => x, pickFile: (got) => got("b.txt", { ok: true, text: "Rent is 165 USD. Water is paid. New <b>line</b>.", pages: 1, left_out: 0 }), change: () => undefined });
+  const { RvCompare } = await import("../src/riancompareview.js"), v = new RvCompare({ t, icon: () => "", number: (x) => x, pickFile: (got) => got("b.txt", { ok: true, text: "Rent is 165 USD. Water is paid. New <b>line</b>.", pages: 1, left_out: 0 }), change: () => undefined, lang: "en", langName: "English", pick: () => ({ why: "busy" }) });
   v.act("go"); assert.match(v.html(), /role="status"/); v.input("cmpa", "Rent is 150 USD. Water is paid. Pets are fine."); v.act("fileb"); v.act("go");
   assert.match(v.html(), /Rent is <del>150<\/del> <ins>165<\/ins> USD\./); assert.match(text(v.html()), /Differences: 3 With a number: 1/); assert.match(v.html(), /<ins>New &lt;b&gt;line/); v.act("only"); assert.ok(!/Pets/.test(v.html())); v.input("cmpb", v.a); v.act("go"); assert.match(v.html(), /same words/);
+});
+test("the differences in plain words: only where the language is open, with the exact change above, and counted once", async () => {
+  const { RvCompare } = await import("../src/riancompareview.js"), { RIAN_EXPLAIN } = await import("../src/rianexplain.generated.js"), open = RIAN_EXPLAIN.open as unknown as string[], was = [...open]; let counted: boolean[] = [];
+  const reply = JSON.stringify({ changes: [{ n: 1, was: "It was <i>150</i> USD.", now: "It is 165 USD." }] }), v = new RvCompare({ t, icon: () => "", number: (x) => x, pickFile: () => undefined, change: () => undefined, lang: "en", langName: "English", pick: () => ({ model: async () => reply, done: (ok) => { counted.push(ok); } }) });
+  open.length = 0; v.input("cmpa", "Rent is 150 USD. Water is paid."); v.input("cmpb", "Rent is 165 USD. Water is paid."); v.act("go"); assert.ok(!/plain words/.test(v.html())); v.act("explain"); assert.deepEqual(counted, []);
+  open.push("en"); assert.ok(/Explain in plain words/.test(v.html())); v.act("explain"); await new Promise((r) => setTimeout(r, 5)); assert.match(v.html(), /<ins>165<\/ins>[\s\S]*Before: It was &lt;i&gt;150[\s\S]*Now: It is 165 USD\.[\s\S]*written by the AI/); assert.deepEqual(counted, [true]);
+  v.act("again"); assert.ok(!/Before:/.test(v.html())); open.length = 0; open.push(...was);
 });
 test("any answer: read aloud with the device's voice, one sentence to a line, and simpler words beside the first answer", async () => {
   (globalThis as unknown as { document: unknown; requestAnimationFrame: unknown }).document = { querySelector: () => null, addEventListener: () => undefined };
@@ -61,4 +77,15 @@ test("a photo: doubtful figures are typed by the person before anything is used;
   v.act("rn:go:crux"); v.crux.docs = ""; v.act("rn:cruxfile"); assert.equal(v.crux.docs, ""); assert.match(v.html(), /Check these figures[\s\S]*<mark>62,900<\/mark>[\s\S]*Tax <mark>79,749/);
   v.input("rn:ph:0.1", "62,000"); v.act("rn:photouse"); assert.equal(v.crux.docs, "bill.jpg\nRice 62,000\nTax [?]");
   v.act("rn:cruxfile"); v.act("rn:photono"); assert.equal(v.crux.docs, "bill.jpg\nRice 62,000\nTax [?]"); assert.ok(!/62,900/.test(v.html()));
+});
+test("a typed question that is a quick start opens it, in every language, and only for who may see it", async () => {
+  const { readdirSync, readFileSync } = (await import("node:fs")) as unknown as { readdirSync(path: string): string[]; readFileSync(path: string, enc: string): string }, root = decodeURIComponent(new URL("../../../web/rian/", import.meta.url).pathname), langs = readdirSync(root + "i18n").filter((f: string) => f.endsWith(".json")); let n = 0;
+  for (const f of ["", ...langs]) {
+    const d = JSON.parse(readFileSync(f ? `${root}i18n/${f}` : `${root}strings.en.json`, "utf8")), w = d.texts ?? d, say = (k: string, v: Record<string, string | number> = {}): string => String(w[k] ?? k).replace(/\{(\w+)\}/g, (m: string, x: string) => String(v[x] ?? m));
+    const page = (role: string): RianDemo => new RianDemo({ t: say, icon: () => "", picture: () => "", day: "2026-12-25", number: String, dayText: (x) => x, lang: () => "en", langName: () => "", country: () => "RW", online: () => true, redraw: () => undefined, run: () => undefined, ready: () => [], currency: () => "USD", role: () => role });
+    for (const q of [say("rn_hint"), say("rn_task_chase_late"), ...say("rn_tq_chase_late").split(", ").map((x) => x + "?")]) { const p = page("owner"); void p.view.send(q); assert.match(p.html(), /\$170\.00/, `${f} ${q}`); n++; }
+    for (const k of ["tomorrow_stock", "week_summary"]) for (const q of say(`rn_tq_${k}`).split(", ")) { const p = page("owner"); void p.view.send(q); assert.match(p.html(), k === "week_summary" ? /\$590\.00/ : /B-2/, `${f} ${q}`); n++; }
+    const c = page("cashier"); void c.view.send(say("rn_hint")); assert.doesNotMatch(c.html(), /\$170\.00/, f);
+  }
+  assert.ok(n >= 104);
 });

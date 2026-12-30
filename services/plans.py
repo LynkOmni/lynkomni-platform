@@ -233,6 +233,27 @@ class PlanDesk:
             last[e["payload"]["id"]] = {**last.get(e["payload"]["id"], {}), **e["payload"]}
         return sorted((x for x in last.values() if x["state"] == "waiting"), key=lambda x: (x["on"], int(x["id"][1:])))
 
+    def want(s, account, person, plan, tier):
+        """Somebody of the team asks the owner for a plan. Nothing is bought; one open question for each plan."""
+        if not s.role(account, person):
+            raise PermissionError("only people of this business ask")
+        if not s.prices(account).get(plan, {}).get(tier):
+            raise ValueError("no such plan")
+        if not any(x["plan"] == plan for x in s.wants(account)):
+            s.c.store.append(account, "server", "plan.wanted", {"plan": plan, "tier": tier, "by": person, "open": True})
+
+    def wants(s, account):
+        last = {}
+        for e in s.c.store.of(account, "plan.wanted"):
+            last[e["payload"]["plan"]] = {**last.get(e["payload"]["plan"], {}), **e["payload"]}
+        return [x for x in last.values() if x["open"]]
+
+    def want_done(s, account, person, plan):
+        """The owner answered, by buying the plan or with Not now."""
+        s._check(account, person)
+        if any(x["plan"] == plan for x in s.wants(account)):
+            s.c.store.append(account, "server", "plan.wanted", {"plan": plan, "open": False})
+
     def unplan(s, account, person, id_):
         s._check(account, person)
         if not any(x["id"] == id_ for x in s.planned(account)):

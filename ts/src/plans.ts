@@ -21,6 +21,8 @@ const label = (key: string, t: T): string => t(INVERTED.has(key) ? `pf_no_${key}
 const isPlanMoney = (key: string): boolean => key.includes("_cents") || key.endsWith("_usd");
 const shown = (key: string, v: PlanValue | undefined): PlanValue | undefined => (INVERTED.has(key) && typeof v === "boolean" ? !v : v === null && isPlanMoney(key) ? false : v);
 
+export const planShown = shown;
+
 /** Features whose plans name a kind of thing in words (an organization structure: branches, full): there a plan without a value
  *  has none of it ("Not included"), while for a count no value means no limit ("Unlimited"). */
 function wordKeys(list: readonly TierFeatures[]): Set<string> {

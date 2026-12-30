@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
+<<<<<<< HEAD
  "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
+=======
+ "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
+>>>>>>> origin/t18b
  "texts": {
   "seo_desc_www-about": "LynkOmni העלפֿט אײַך פֿירן אײַער געשעפֿט, אײַער געלט און אײַער לעבן, אַלץ פֿון איין אַפּליקאַציע, מיט אָדער אָן אינטערנעץ. געמאַכט פֿון CruxOmni Group.",
   "seo_desc_www-about-facts": "יעדע צאָל אויף דער זײַט קומט פֿון אונדזערע אייגענע רשימות. איר מעגט ציטירן די זײַט.",
@@ -14,6 +18,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist מוז דורכגיין די קאָנטראָלן אין אַ שפּראַך איידער ער העלפֿט אײַך אין איר.",
   "seo_desc_www-availability": "אַ סך סערוויסן אַרבעטן הײַנט אין יעדן לאַנד. אַנדערע עפֿענען זיך אין יעדן לאַנד ווען זייער ליצענצירטער שותּף חתמעט דאָרט.",
   "seo_desc_www-blog": "פּראָדוקט־נײַעס, וועגווײַזערס און מעשׂיות פֿון LynkOmni, אין אײַער שפּראַך.",
+  "seo_desc_www-blog-newsletter": "נײַעס פֿון LynkOmni דורך בליצפּאָסט. איר קלײַבט וואָס איר באַקומט און ווי אָפֿט, און גייט אַוועק מיט איין דריק.",
+  "seo_desc_www-blog-newsletter-letter": "אַ פֿריִערדיקער בריוו פֿון LynkLetter, פּונקט ווי די לייענערס האָבן אים באַקומען דורך בליצפּאָסט, מיט לינקען און פֿרישע פֿאַקטן.",
   "seo_desc_www-brand": "דער לאָגאָ און דער עמבלעם, ווי זיי צו ניצן, און ווי LynkOmni קלינגט.",
   "seo_desc_www-careers": "די ווערטן לויט וועלכע מיר בויען LynkOmni, און ווי צו שרײַבן אונדז וועגן אַרבעטן מיט אונדז.",
   "seo_desc_www-check-coverage": "עטלעכע קאָנטראָלן דאַרפֿן אַ דערלויבטן שותּף אין אײַער לאַנד.",
@@ -110,6 +116,8 @@
   "seo_title_www-assistant-quality": "ווי מען קאָנטראָלירט LynkAssist",
   "seo_title_www-availability": "וווּ LynkOmni אַרבעט",
   "seo_title_www-blog": "LynkBlog: נײַעס, וועגווײַזערס און מעשׂיות",
+  "seo_title_www-blog-newsletter": "LynkLetter: נײַעס דורך בליצפּאָסט",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: איין בריוו",
   "seo_title_www-brand": "דער LynkOmni בראַנד",
   "seo_title_www-careers": "אַרבעט בײַ LynkOmni",
   "seo_title_www-check-coverage": "וווּ קאָנטראָלן אַרבעטן",

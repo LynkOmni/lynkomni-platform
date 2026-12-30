@@ -3,7 +3,7 @@
 import { RIAN_SAFE } from "./riansafe.generated.js";
 
 export type RsKind = keyof typeof RIAN_SAFE.acts;
-const RS_UNSPACED = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/, RS_KINDS = Object.keys(RIAN_SAFE.acts) as RsKind[];
+const RS_UNSPACED = /[\u1100-\u11ff\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/, RS_KINDS = Object.keys(RIAN_SAFE.acts) as RsKind[];
 const RS_LETTER: Readonly<Record<string, string>> = { "\u0131": "i", "\u0142": "l", "\u0111": "d", "\u00f8": "o", "\u064a": "\u06cc", "\u0649": "\u06cc", "\u0643": "\u06a9" };
 /** Small letters without accents or vowel marks, one space between words and at both ends; letters of one shape in Arabic script count as one. */
 export function rsFlat(text: string): string {

@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
+<<<<<<< HEAD
  "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
+=======
+ "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
+>>>>>>> origin/t18b
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu Anda mengelola bisnis, uang, dan hidup Anda dari satu aplikasi, daring maupun luring. Dibuat oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini berasal dari catatan kami sendiri. Anda boleh mengutip halaman ini.",
@@ -14,6 +18,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist harus lulus pemeriksaan ini dalam suatu bahasa sebelum membantu Anda dalam bahasa itu.",
   "seo_desc_www-availability": "Banyak layanan berfungsi di setiap negara hari ini. Yang lain dibuka di suatu negara ketika mitra berlisensinya menandatangani di sana.",
   "seo_desc_www-blog": "Kabar produk, panduan, dan cerita dari LynkOmni, dalam bahasa Anda.",
+  "seo_desc_www-blog-newsletter": "Kabar LynkOmni lewat email. Anda memilih apa yang diterima dan seberapa sering, lalu berhenti dengan satu ketukan.",
+  "seo_desc_www-blog-newsletter-letter": "Surat LynkLetter sebelumnya, persis seperti yang diterima pembaca lewat email, lengkap dengan tautan dan fakta terkini.",
   "seo_desc_www-brand": "Logo dan emblem, cara memakainya, dan gaya bahasa LynkOmni.",
   "seo_desc_www-careers": "Nilai yang kami pegang dalam membangun LynkOmni, dan cara menulis kepada kami untuk bekerja bersama.",
   "seo_desc_www-check-coverage": "Beberapa pemeriksaan memerlukan mitra berizin di negara Anda.",
@@ -110,6 +116,8 @@
   "seo_title_www-assistant-quality": "Cara LynkAssist Diperiksa",
   "seo_title_www-availability": "Di mana LynkOmni berfungsi",
   "seo_title_www-blog": "LynkBlog: Kabar, panduan, dan cerita",
+  "seo_title_www-blog-newsletter": "LynkLetter: Kabar lewat email",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Satu surat",
   "seo_title_www-brand": "Merek LynkOmni",
   "seo_title_www-careers": "Karier di LynkOmni",
   "seo_title_www-check-coverage": "Tempat pemeriksaan berfungsi",

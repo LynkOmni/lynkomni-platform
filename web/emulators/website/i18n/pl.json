@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
+<<<<<<< HEAD
  "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
+=======
+ "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
+>>>>>>> origin/t18b
  "texts": {
   "seo_desc_www-about": "LynkOmni pomaga prowadzić firmę, finanse i życie, wszystko w jednej aplikacji, online lub offline. Tworzone przez CruxOmni Group.",
   "seo_desc_www-about-facts": "Każda liczba na tej stronie pochodzi z naszych własnych zapisów. Możesz cytować tę stronę.",
@@ -14,6 +18,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist musi przejść te kontrole w danym języku, zanim zacznie w nim pomagać.",
   "seo_desc_www-availability": "Wiele usług działa dziś w każdym kraju. Inne ruszają w danym kraju, gdy ich licencjonowany partner podpisze tam umowę.",
   "seo_desc_www-blog": "Nowości o produktach, poradniki i historie od LynkOmni, w Twoim języku.",
+  "seo_desc_www-blog-newsletter": "Wiadomości z LynkOmni e-mailem. Wybierasz, co i jak często dostajesz, a rezygnujesz jednym dotknięciem.",
+  "seo_desc_www-blog-newsletter-letter": "Wcześniejszy list LynkLetter dokładnie taki, jaki czytelnicy dostali e-mailem, z linkami i aktualnymi danymi.",
   "seo_desc_www-brand": "Logo i emblemat, jak ich używać i jak brzmi LynkOmni.",
   "seo_desc_www-careers": "Wartości, według których budujemy LynkOmni, i jak napisać do nas w sprawie współpracy.",
   "seo_desc_www-check-coverage": "Niektóre sprawdzenia wymagają licencjonowanego partnera w Twoim kraju.",
@@ -110,6 +116,8 @@
   "seo_title_www-assistant-quality": "Jak sprawdzamy LynkAssist",
   "seo_title_www-availability": "Gdzie działa LynkOmni",
   "seo_title_www-blog": "LynkBlog: Nowości, poradniki i historie",
+  "seo_title_www-blog-newsletter": "LynkLetter: Wiadomości e-mailem",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Jeden list",
   "seo_title_www-brand": "Marka LynkOmni",
   "seo_title_www-careers": "Kariera w LynkOmni",
   "seo_title_www-check-coverage": "Gdzie działają sprawdzenia",

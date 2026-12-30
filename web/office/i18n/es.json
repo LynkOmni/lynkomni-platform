@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
+<<<<<<< HEAD
  "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
+=======
+ "source_sha256": "70e9fdab25cfa69604de4146229d05cfa9819582c83679ceb82ec180da01b908",
+>>>>>>> origin/t18b
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añada todas las cuentas que necesite: escriba una por fila, añada filas o péguelas desde una hoja de cálculo.",
@@ -14358,6 +14362,7 @@
   "whm_holds": "Contiene",
   "whm_rule": "Cada marca es un almacén o una tienda. Una línea discontinua es mercancía enviada que aún no se ha recibido por completo.",
   "whm_title": "Almacenes en el mapa",
-  "whm_way": "En camino hacia aquí: {in}. En camino desde aquí: {out}."
+  "whm_way": "En camino hacia aquí: {in}. En camino desde aquí: {out}.",
+  "rd_near": "Quizás aquí:"
  }
 }

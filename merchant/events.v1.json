@@ -609,6 +609,16 @@
    ],
    "note": "A board pack schedule came due: the issued pack's link was queued for each recipient (outcome sent), or no pack was issued (outcome waiting). Never the figures."
   },
+  "PrintReportScheduled": {
+   "written_by": "cloud",
+   "payload": [
+    "schedule",
+    "period",
+    "recipients",
+    "outcome"
+   ],
+   "note": "A printing report plan came due: a link to the page was queued for each person who may see it. Never the figures, and never for a time without printing (LynkDriver)."
+  },
   "TrackingLinkMade": {
    "written_by": "cloud",
    "payload": [

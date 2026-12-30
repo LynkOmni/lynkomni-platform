@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
+<<<<<<< HEAD
  "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
+=======
+ "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
+>>>>>>> origin/t18b
  "texts": {
   "seo_desc_www-about": "Tinutulungan ka ng LynkOmni na patakbuhin ang iyong negosyo, pera at buhay, lahat sa iisang app, online man o offline. Gawa ng CruxOmni Group.",
   "seo_desc_www-about-facts": "Galing sa sarili naming mga tala ang bawat bilang sa pahinang ito. Maaari mong sipiin ang pahinang ito.",
@@ -14,6 +18,8 @@
   "seo_desc_www-assistant-quality": "Dapat pumasa ang LynkAssist sa mga pagsusuring ito sa isang wika bago ka nito tulungan sa wikang iyon.",
   "seo_desc_www-availability": "Maraming serbisyo ang gumagana sa bawat bansa ngayon. Ang iba ay nagbubukas sa bawat bansa kapag pumirma roon ang lisensyadong partner nito.",
   "seo_desc_www-blog": "Balita sa produkto, gabay at kuwento mula sa LynkOmni, sa wika mo.",
+  "seo_desc_www-blog-newsletter": "Balita mula sa LynkOmni sa email. Ikaw ang pipili ng matatanggap mo at kung gaano kadalas, at makakaalis ka sa isang tap.",
+  "seo_desc_www-blog-newsletter-letter": "Isang nakaraang liham ng LynkLetter, gaya ng natanggap ng mga mambabasa sa email, kasama ang mga link at sariwang datos.",
   "seo_desc_www-brand": "Ang logo at ang emblem, kung paano gamitin ang mga ito, at ang tono ng LynkOmni.",
   "seo_desc_www-careers": "Ang mga pinahahalagahan namin sa pagbuo ng LynkOmni, at paano sumulat sa amin para makatrabaho kami.",
   "seo_desc_www-check-coverage": "May mga pagsusuring nangangailangan ng lisensyadong kasosyo sa iyong bansa.",
@@ -110,6 +116,8 @@
   "seo_title_www-assistant-quality": "Paano Sinusuri ang LynkAssist",
   "seo_title_www-availability": "Kung saan gumagana ang LynkOmni",
   "seo_title_www-blog": "LynkBlog: Balita, gabay at kuwento",
+  "seo_title_www-blog-newsletter": "LynkLetter: Balita sa email",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Isang liham",
   "seo_title_www-brand": "Ang tatak na LynkOmni",
   "seo_title_www-careers": "Trabaho sa LynkOmni",
   "seo_title_www-check-coverage": "Kung saan gumagana ang mga pagsusuri",

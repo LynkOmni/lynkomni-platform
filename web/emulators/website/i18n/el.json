@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
+<<<<<<< HEAD
  "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
+=======
+ "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
+>>>>>>> origin/t18b
  "texts": {
   "seo_desc_www-about": "Το LynkOmni σας βοηθά να διοικείτε την επιχείρηση, τα χρήματα και τη ζωή σας, όλα από μία εφαρμογή, με ή χωρίς σύνδεση. Από την CruxOmni Group.",
   "seo_desc_www-about-facts": "Κάθε αριθμός σε αυτή τη σελίδα προέρχεται από τα δικά μας αρχεία. Μπορείτε να παραθέσετε αυτή τη σελίδα.",
@@ -14,6 +18,8 @@
   "seo_desc_www-assistant-quality": "Το LynkAssist πρέπει να περάσει αυτούς τους ελέγχους σε μια γλώσσα πριν σας βοηθήσει σε αυτήν.",
   "seo_desc_www-availability": "Πολλές υπηρεσίες λειτουργούν σήμερα σε κάθε χώρα. Άλλες ανοίγουν σε κάθε χώρα όταν ο αδειοδοτημένος συνεργάτης τους υπογράψει εκεί.",
   "seo_desc_www-blog": "Νέα προϊόντων, οδηγοί και ιστορίες από το LynkOmni, στη γλώσσα σας.",
+  "seo_desc_www-blog-newsletter": "Νέα από το LynkOmni με email. Εσείς επιλέγετε τι λαμβάνετε και πόσο συχνά, και φεύγετε με ένα πάτημα.",
+  "seo_desc_www-blog-newsletter-letter": "Ένα παλαιότερο γράμμα του LynkLetter, όπως το έλαβαν οι αναγνώστες με email, με συνδέσμους και ζωντανά στοιχεία.",
   "seo_desc_www-brand": "Το λογότυπο και το έμβλημα, πώς χρησιμοποιούνται και πώς ακούγεται το LynkOmni.",
   "seo_desc_www-careers": "Οι αξίες με τις οποίες χτίζουμε το LynkOmni, και πώς να μας γράψετε για να δουλέψουμε μαζί.",
   "seo_desc_www-check-coverage": "Ορισμένοι έλεγχοι χρειάζονται αδειοδοτημένο συνεργάτη στη χώρα σας.",
@@ -110,6 +116,8 @@
   "seo_title_www-assistant-quality": "Πώς ελέγχεται το LynkAssist",
   "seo_title_www-availability": "Πού λειτουργεί η LynkOmni",
   "seo_title_www-blog": "LynkBlog: Νέα, οδηγοί και ιστορίες",
+  "seo_title_www-blog-newsletter": "LynkLetter: Νέα με email",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Ένα γράμμα",
   "seo_title_www-brand": "Η επωνυμία LynkOmni",
   "seo_title_www-careers": "Καριέρα στο LynkOmni",
   "seo_title_www-check-coverage": "Πού λειτουργούν οι έλεγχοι",

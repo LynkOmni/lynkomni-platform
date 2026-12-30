@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
+<<<<<<< HEAD
  "source_sha256": "14ddccc7a3998cba37bc8ae7a8f15b8963279e93c236e13e6e068ab2093085db",
+=======
+ "source_sha256": "b4dd84152e07645288750e3a5797eb291c277c009db9388c2d26f70db4ec7798",
+>>>>>>> origin/t18b
  "texts": {
   "seo_desc_www-about": "LynkOmni vous aide à gérer votre entreprise, votre argent et votre vie, depuis une seule application, en ligne ou hors ligne. Créé par CruxOmni Group.",
   "seo_desc_www-about-facts": "Chaque chiffre de cette page vient de nos propres registres. Vous pouvez citer cette page.",
@@ -14,6 +18,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist doit réussir ces contrôles dans une langue avant de vous y aider.",
   "seo_desc_www-availability": "De nombreux services fonctionnent dans tous les pays aujourd'hui. D'autres ouvrent dans chaque pays quand leur partenaire agréé y est signé.",
   "seo_desc_www-blog": "Actualités produit, guides et récits de LynkOmni, dans votre langue.",
+  "seo_desc_www-blog-newsletter": "Les nouvelles de LynkOmni par e-mail. Vous choisissez ce que vous recevez et à quel rythme, et vous partez d'un geste.",
+  "seo_desc_www-blog-newsletter-letter": "Une lettre passée de LynkLetter, telle que ses lecteurs l'ont reçue par e-mail, avec ses liens et ses données à jour.",
   "seo_desc_www-brand": "Le logo et l'emblème, comment les utiliser, et le ton de LynkOmni.",
   "seo_desc_www-careers": "Les valeurs selon lesquelles nous construisons LynkOmni, et comment nous écrire pour travailler avec nous.",
   "seo_desc_www-check-coverage": "Certaines vérifications demandent un partenaire agréé dans votre pays.",
@@ -110,6 +116,8 @@
   "seo_title_www-assistant-quality": "Comment LynkAssist est vérifié",
   "seo_title_www-availability": "Où LynkOmni fonctionne",
   "seo_title_www-blog": "LynkBlog : Actualités, guides et récits",
+  "seo_title_www-blog-newsletter": "LynkLetter : Nouvelles par e-mail",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter : Une lettre",
   "seo_title_www-brand": "La marque LynkOmni",
   "seo_title_www-careers": "Carrières chez LynkOmni",
   "seo_title_www-check-coverage": "Où les vérifications marchent",

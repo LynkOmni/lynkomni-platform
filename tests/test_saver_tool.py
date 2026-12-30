@@ -28,6 +28,13 @@ class Shop(test_cart.InTheCloud):
         got = self.c.make(self.m, "boss", [{"ref": x, "price": 2000, "qty": 1000, **more} for x in ids], now=T0); return got["code"]
     def said(self, t): return [e["payload"] for e in self.p.c.store.of(self.m, t)]
 
+    def test_two_discounts_take_turns_by_day(self):
+        pro = mock.patch.object(self.s, "tier", return_value="pro"); pro.start(); self.addCleanup(pro.stop); s, m = self.s, self.m; self.on(); r2 = {**rule(), "id": "r2", "steps": [[2, 2000]]}; self.assertEqual(s.keep(m, "ana", r2, T0), []); s.effect(m, "ana", "r2", [self.three()]); s.switch_on(m, "ana", "r2", R.full_rate(AREA, s.tier(m, AREA)), "2027-03-01", T0)
+        with mock.patch.object(s, "tier", return_value="plus"): self.assertEqual(s.compare(m, "ana", "r1", "r2", 14, "2027-03-01"), "plan_trials")
+        self.assertEqual([s.compare(m, w, "r1", b, d, "2027-03-01") for w, b, d in (("cy", "r2", 14), ("ana", "r1", 14), ("ana", "r2", 15), ("ana", "r2", 14), ("ana", "r2", 14))], ["not_allowed", "two_on", "not_whole", "", "running"])
+        self.assertEqual([R.turn(s.trials[m], d) for d in ("2027-02-28", "2027-03-01", "2027-03-02", "2027-03-14", "2027-03-15")], ["", "a", "b", "b", ""])
+        self.assertEqual([s.quote(m, AREA, self.three(), d)["rule"] for d in ("2027-03-01", "2027-03-02")], ["r1", "r2"]); self.assertFalse(s.end_compare(m, "cy")); self.assertTrue(s.end_compare(m, "ana")); self.assertEqual(s.trials, {})
+
     def test_nothing_starts_by_itself(self):
         s, r = self.s, rule(); self.assertEqual(s.keep(self.m, "cy", r), ["not_allowed"]); self.assertEqual(s.keep(self.m, "ana", r), []); full = R.full_rate(AREA, s.tier(self.m, AREA))
         self.assertEqual(self.c.view(self.link(), T0)["total"], 6000); self.assertEqual(s.switch_on(self.m, "ana", "r1", full, "2027-01-01"), "see_effect"); x = s.effect(self.m, "ana", "r1", [self.three()])

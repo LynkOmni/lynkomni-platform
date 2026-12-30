@@ -125,6 +125,8 @@
   "/attendance",
   "/betting",
   "/blog",
+  "/blog/newsletter",
+  "/blog/newsletter/{letter}",
   "/blog/{post}",
   "/blog/topics",
   "/blog/topics/{topic}",
@@ -1353,5 +1355,11 @@
     "/.well-known/change-password": "https://account.lynkomni.com/security"
    }
   }
+ },
+ "website_private_paths": {
+  "why": "Pages of the website that open only through a person's own link: never listed, never in the sitemap, never indexed.",
+  "paths": [
+   "/blog/newsletter/choices"
+  ]
  }
 }
