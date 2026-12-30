@@ -636,7 +636,8 @@ class LiveBookings:
         """listing: "business/service". The price now, or None when nothing is free that day."""
         m, _, sv = listing.partition("/"); s.t = max(s.t, int(ask.get("now") or 0)); e = s.engine(m); v = e.service(sv)
         if not v: return None
-        asks = [{k: ask[k] for k in ("date", "nights", "guests")}] if v["way"] == "nights" else [{"session": x["id"], "guests": ask["guests"]} for x in e.s["sessions"].values() if x["service"] == sv and B.date_of(x["from"], e.zone(v)) == ask["date"] and x["from"] > s.t and e.left(x["id"])["room"] >= ask["guests"]] if v["way"] in ("seats", "tickets", "class") else [{"start": t, "guests": ask["guests"]} for t in e.free(sv, ask["date"], ask["guests"])]
+        more = {k: ask[k] for k in ("groups", "minutes") if ask.get(k)}
+        asks = [{k: ask[k] for k in ("date", "nights", "guests")}] if v["way"] == "nights" else [{**more, "session": x["id"], "guests": ask["guests"]} for x in e.s["sessions"].values() if x["service"] == sv and B.date_of(x["from"], e.zone(v)) == ask["date"] and x["from"] > s.t and e.left(x["id"])["room"] >= ask["guests"]] if v["way"] in ("seats", "tickets", "class") else [{**more, "start": t, "guests": ask["guests"]} for t in e.free(sv, ask["date"], ask["guests"], ask.get("minutes"))]
         l = [q for q in (e.quote(sv, a) for a in asks if v["way"] != "nights" or e.can(sv, a) is None) if not isinstance(q, str)]
         return None if not l else {"total": min(q["total"] for q in l), "currency": v["currency"]}
 

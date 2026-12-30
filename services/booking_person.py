@@ -17,7 +17,7 @@ LIST_MOST, VIEW_MOST = 40, 2000
 
 class BookingPerson:
     def __init__(s, platform):
-        s.p, a = platform, platform.booking_auto; one = a.quote
+        s.p, a = platform, platform.booking_auto; one = s.one = a.quote
         a.quote = lambda listing, ask: s.lowest(ask) if listing == "search" else one(listing, ask)
         s.ops = {"saved": s._saved, "save": s._save, "follow": s._follow, "unfollow": s._unfollow, "follows": s._follows}
 
@@ -43,7 +43,7 @@ class BookingPerson:
                 seat = None if p.get("lap") else next((y for y in e.free(trip["id"], ask["from"], ask["to"], p, taken) if bool(y["add"]) == bool(ask.get("first"))), None)
                 if seat is None and not p.get("lap"): return None
                 if seat: taken.add(seat["no"])
-                total += e.price(trip["id"], ask["from"], ask["to"], p, seat["add"] if seat else 0, "")["total"]
+                total += e.price(trip["id"], ask["from"], ask["to"], p, seat["add"] if seat else 0, str(ask.get("code") or ""))["total"]
             return total, r["currency"]
         if x["in"] == "rentals":
             R = s.p.rentals; e = R.engine(m); e.sweep(); q = e.quote({**R._ask(e, ask["ask"]), "drivers": R._drivers("", ask["drivers"])}); return None if isinstance(q, str) else (q["total"], e.s["rules"]["currency"])
@@ -54,6 +54,8 @@ class BookingPerson:
                 if isinstance(q, str) or e.can(v["id"], y["ask"]) is not None: return None
                 total += q["total"]; cur = v["currency"]
             return (total, cur) if cur else None
+        if x["in"] == "listing":                                                      # any free time of that day
+            q = s.one(f"{m}/{ask['service']}", {k: v for k, v in ask.items() if k != "service"}); return q and (q["total"], q["currency"])
         return None
     def lowest(s, ask):
         t = max(s.p.lines.t, s.p.rentals.t, s.p.bookings.t, int(ask.get("now") or 0)); l = []

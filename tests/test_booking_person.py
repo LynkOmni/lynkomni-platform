@@ -1,5 +1,5 @@
 """Prices a person follows, for every service of LynkBooking (services/booking_person.py). Figures by hand: the bus from Kigali to Huye costs 5,000 a person, the small car 30,000 a day."""
-import itertools, unittest
+import datetime, itertools, unittest
 
 from tests.test_line_trips import TripBase
 from tests.test_rentals_cloud import RATE, RULES as CAR_RULES
@@ -28,6 +28,13 @@ class Follow(TripBase):
         R = self.p.rentals; n = itertools.count(); act = lambda op, a: self.assertTrue(R.call("max", self.m, "acts", {"list": [{"key": f"c{next(n)}", "t": self.t, "by": "max", "op": op, "a": a}]}, self.t)["done"][0]["ok"], op); act("set_branch", ["b0", {"name": "City", "open": 420, "close": 1200, "keybox": True}]); act("set_rules", [CAR_RULES, {"car": 21}]); act("set_rate", ["car", 1, RATE]); act("add_car", [{"branch": "b0", "kind": "car", "cls": 1, "name": "Kite 1", "plate": "RAC 1", "model": "Kite"}])
         x = {"in": "rentals", "business": self.m, "ask": {"ask": {"cls": 1, "kind": "car", "out": "b0", "back": "b0", "from": self.t + 5 * D, "to": self.t + 8 * D}, "drivers": [{"age": 30, "licence": {"kinds": ["B"], "ends": "2030-01-01", "abroad": False}}]}}; r = R.call("cu1", "", "follow", {"kind": "car", "view": "{}", "date": "2026-12-13", "currency": "RWF", "under": 80000, "list": [x]}, self.t); self.assertTrue(r["ok"], r); self.assertEqual(self.hour(), []); act("set_rate", ["car", 1, {**RATE, "day": 25000}]); self.assertEqual(len(self.hour()), 1, "3 x 25,000")
         self.assertTrue(self.ask("cu1", "save", kind="line", id="bus|Kigali|Huye")["ok"]); self.assertEqual(R.call("cu1", "", "saved", {}, self.t)["saved"], [{"kind": "line", "id": "bus|Kigali|Huye"}]); self.assertEqual(self.p.bookings.call("cu1", "", "saved", {}, self.t)["saved"], [{"kind": "line", "id": "bus|Kigali|Huye"}])
+
+    def test_a_tour_at_any_free_time_of_the_day(self):
+        B = self.p.bookings; n = itertools.count(); self.p.business.create("m7", "Walks", "shop", "US", "USD", now=self.t); self.p.account.identity_confirmed = lambda who: True
+        def do(op, **a): a = {"key": f"k{next(n)}", **a} if op == "order" else a; r = B.call("m7", "m7", op, a, self.t); self.assertTrue(r["ok"], (op, r)); return r
+        place = do("place", name="Old Town", zone="UTC", open=[0, 1440], days=list(range(7)))["id"]; tour = do("service", place=place, name="Walk", way="tickets", kind="tour", price=3000, currency="USD", more={"cash": False, "rule": "standard", "late_bp": 5000, "no_show_bp": 10000})["id"]; at = (self.t // D + 5) * D + 9 * 3600; s1 = do("session", service=tour, **{"from": at, "minutes": 120, "room": 3})["id"]; date = datetime.datetime.fromtimestamp(at, datetime.timezone.utc).date().isoformat()
+        w = lambda guests: {"kind": "tour", "view": f"t{guests}", "date": date, "currency": "USD", "under": 5000, "list": [{"in": "listing", "business": "m7", "ask": {"service": tour, "date": date, "guests": guests, "nights": 1}}]}
+        r = self.ask("cu1", "follow", **w(2)); self.assertTrue(r["ok"], r); self.assertEqual(self.ask("cu1", "follow", **w(4))["why"], "full", "three places"); self.assertEqual(self.ask("cu1", "follow", **{**w(2), "under": 6000})["why"], "cheaper", "2 x 3,000"); self.assertEqual(self.hour(), []); self.assertTrue(s1)
 
 
 if __name__ == "__main__": unittest.main()

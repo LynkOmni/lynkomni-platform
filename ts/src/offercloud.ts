@@ -1,6 +1,7 @@
 /** The full pages of tours, tables, visits, classes, halls and rides against the cloud (LynkBooking section 8; blueprint 64.12.12): the page's side of services/booking_orders.py. The page
  *  finds and prices with the copy it keeps (ts/src/offershop.ts); holding, paying, changing and cancelling are only ever the cloud's own answer, a price is always seen before
  *  the yes, and nothing is booked or kept for later on the device. What needs a partner that is not signed (a cover, a loan, paying later) is not shown here. */
+import { FollowCloud } from "./followcloud.js";
 import { bkDate, bkDay, bkMinute } from "./booklive.js";
 import type { Bk, BkAsk } from "./booklive.js";
 import type { BdAnswer, BdOrder, BookCloud } from "./bookcloud.js";
@@ -26,6 +27,8 @@ export abstract class OrderCloud {
   async cancel(id: string, back: number): Promise<boolean> { const o = this.at(id); return !!o && !!(await this.C.go(o.m, "order_cancel", { order: id, back }).then((r) => { this.mirror(); return r; })); }
   async cost(id: string): Promise<{ fee: number; back: number } | null> { const o = this.at(id), r = o ? await this.C.tell(o.m, "cost", { order: id }) : null; return r ? { fee: r["fee"] as number, back: r["back"] as number } : null; }
   say(booking: string, words: string, key: string, lang: string): Promise<boolean> { return this.C.say(booking, words, key, lang); }
+  /** Prices the person follows. */
+  follows(kind: string): FollowCloud { return new FollowCloud((op, a) => this.C.tell("", op, a), kind); }
   async kept(): Promise<void> { const r = await this.C.tell("", "saved", {}); if (r) this.saved = new Set((r["saved"] as { id: string }[]).map((x) => x.id)); }
   protected async keep(kind: string, id: string, on: boolean): Promise<void> { const r = await this.C.tell("", "save", { kind, id, on }); if (r) { if (on) this.saved.add(id); else this.saved.delete(id); } }
 }
@@ -33,6 +36,9 @@ export class OfferCloud extends OrderCloud {
   private asks = new Map<string, OcQuestion[]>(); private keys = new Map<string, string>();
   /** `pic`: the drawn picture of an offer until the business has its own photo. */
   constructor(C: BookCloud, private L: LiveOffers, private h: { me: string; code: (booking: string) => string | undefined; key: () => string; metres: (at: readonly [number, number] | undefined) => number; pic?: (svc: OfSvc, cat: string) => string }) { super(C); }
+
+  /** A service of the page as its business and the name it has there. */
+  name(service: string): [string, string] { return [this.C.business(service), this.C.own_id(service)]; }
 
   // ---- what businesses offer
   /** Reads what the cloud's copy holds: every offer with its page, and the person's own orders. */

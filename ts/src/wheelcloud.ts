@@ -3,6 +3,7 @@
  *  is always seen before the yes. What needs a partner that is not signed, or that the cloud does not do yet, is not shown here. */
 import { bkDate, bkMinute } from "./booklive.js";
 import type { CarRide } from "./carcloud.js";
+import { FollowCloud } from "./followcloud.js";
 import type { CrAsk, CrRental } from "./carlive.js";
 import type { OcPay, OcQuestion } from "./offercloud.js";
 import type { SoLine, SoOrder } from "./shoporder.js";
@@ -14,6 +15,9 @@ export interface WcHow { extras: readonly { kind: string; n: number }[]; protect
 export class WheelCloud {
   /** What waits for its payment, by order. */ readonly waits = new Map<string, OcPay>(); saved = new Set<string>(); private looks = new Map<string, { ask: Partial<CrAsk>; now: number }>(); private asks = new Map<string, OcQuestion[]>();
   constructor(private C: CarRide, private W: LiveWheels, private h: { me: string; key: () => string; metres: (at: readonly [number, number]) => number }) {}
+
+  /** Prices the person follows. */
+  follows(): FollowCloud { return new FollowCloud((op, a) => this.C.tell("", op, a), "car"); }
 
   // ---- the companies on LynkBooking
   fill(): void {

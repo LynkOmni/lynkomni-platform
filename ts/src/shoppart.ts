@@ -9,6 +9,7 @@ import { fsCode, fsLoans } from "./flightsample.js";
 import { calFile, calKeep } from "./calfile.js";
 import { deliverOutput } from "./outputs.js";
 import { qrSvg } from "./qr.js";
+import type { FcWant, FollowCloud } from "./followcloud.js";
 import type { LiveShopOrders, SoHow, SoLine, SoOrder, SoRes } from "./shoporder.js";
 
 export interface SpState {
@@ -16,10 +17,13 @@ export interface SpState {
 }
 export const spState = (svc: string): SpState => ({ at: "list", id: "", why: "", did: "", open: "", svc, filt: false, cmp: [], map: false, extras: {}, cover: null, how: "now", code: "", noCode: false, off: null, gift: null, people: 2, links: {}, tx: {}, q: "", bad: false, said: { sort: "new", text: "" }, mine: false });
 export interface SpSaid { t: number; score: number; good: string; bad: string; lang: string; reply: string }
-export interface SpFollow { id: string; name: string; sub: string; under: number; told: number | null; until: string; low: () => number | null; back: () => void }
+export interface SpFollow { id: string; name: string; sub: string; under: number; told: number | null; until: string; /** Its name in the cloud. */ at?: string; low: () => number | null; back: () => void }
 /** A question before booking: no address and no number, so that nobody is led to pay elsewhere. */
 export const spAskOk = (q: string): boolean => q.length >= 3 && !/@|www\.|https?:|(?:\d[\s().-]?){7,}/i.test(q);
 export const SP_INSURER = "Safe Travel Cover", SP_COVER_BP = 600;
+
+/** What a followed search is on this page: how it is called, its price now and how it opens again. */
+export interface SpWanted { name: string; sub: string; until: string; low: () => number | null; back: () => void }
 
 export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   protected saved = new Set<string>(); protected questions: { id: string; of: string; q: string; a: string }[] = []; protected follows: SpFollow[] = []; private fn = 0;
@@ -32,6 +36,18 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   protected relook(_o: SoOrder): SoRes | null { return null; }
   /** When it ends and where it is, for the customer's own calendar. */
   protected when2(_o: SoOrder): { to: number; where: string } | null { return null; }
+
+ // ---- a price that is followed
+  /** The search as it stands, in the page's own words; "": it cannot be followed. */ protected viewNow(): string { return ""; }
+  protected wanted(_view: string): SpWanted | null { return null; }
+  /** What the cloud should look at for this search; null: nothing to follow. */ protected wantNow(): Omit<FcWant, "view" | "currency"> | null { return null; }
+  /** On a real page the prices are followed by the cloud. */ protected get followed(): FollowCloud | null { return null; }
+  protected followRead(): void { const F = this.followed; if (F) void F.read().then(() => { this.followFill(); this.h.did?.(null); }); }
+  private followFill(): void { const F = this.followed; if (F) this.follows = F.rows.flatMap((r) => { const w = this.wanted(r.view); return w ? [{ ...w, id: r.view, under: r.under + 1, told: r.told, until: r.until, low: () => null, at: r.id }] : []; }); }
+  private followDo(k: string, v: string): void {
+    const F = this.followed, view = this.viewNow(), w = this.wanted(view), done = (): void => { this.followFill(); this.h.did?.(null); }; if (k === "unfollow") { const at = this.follows.find((f) => f.id === v)?.at; this.follows = this.follows.filter((f) => f.id !== v); if (F && at) void F.stop(at).then(done); return; }
+    if (!w) return; if (!F) { this.follow({ ...w, id: view, under: Number(v) }); return; } const x = this.wantNow(); if (x?.list.length) void F.add({ ...x, view, currency: this.h.currency() }, Number(v) - 1).then(done);
+  }
 
   // ---- small parts
   protected dec(n: number): string { return new Intl.NumberFormat(this.k.locale, { maximumFractionDigits: 1 }).format(n); }
@@ -127,7 +143,7 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   protected spAct(a: string): MpAsked | undefined {
     const S = this.S, O = this.O, i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), did = S.did; S.why = ""; S.did = ""; const o = S.at === "order" ? O.get(S.id) : undefined;
     if (k === "clear") S.mine = false; if (k === "filt") { S.filt = !S.filt; return null; } if (k === "map") { S.map = !S.map; return null; } if (k === "save") { if (!this.saved.delete(v)) this.saved.add(v); return null; } if (k === "cmp") { S.cmp = S.cmp.includes(v) ? S.cmp.filter((x) => x !== v) : [...S.cmp, v].slice(0, 3); return null; } if (k === "cmpoff") { S.cmp = []; return null; } if (k === "saidgo") return null;
-    if (k === "unfollow") { this.follows = this.follows.filter((f) => f.id !== v); return null; } if (k === "followed") { this.follows.find((f) => f.id === v)?.back(); return null; }
+    if (k === "unfollow" || k === "follow") { if (this.h.online()) this.followDo(k, v); return null; } if (k === "followed") { this.follows.find((f) => f.id === v)?.back(); return null; }
     if (k === "open") { S.open = v; if (!v) S.did = did; if (o?.asked === "no") o.asked = ""; return undefined; } if (k === "paper" && o) { this.paper(o); return null; } if (k === "cal" && o) { const w = this.when2(o), m = this.sync(o); if (w) calKeep(`${o.svc} ${o.id}`, calFile({ ref: `booking-${o.id}`, title: m.title, from: o.at, to: w.to, where: w.where, note: [m.by.name, m.what, ...o.codes.map((c) => c.code)].filter(Boolean).join("\n") }, this.h.now())); return null; } if (k === "drop" && o) { O.notPaid(o.id); O.drop(o.id); S.open = ""; return null; }
     if (!this.h.online()) return ["code", "askq", "again", "share", "lend", "part", "yes", "cancel", "pay", "thanks", "lower"].includes(k) ? null : undefined;
     if (k === "code") { const c = S.code.trim() ? fsCode(S.code, this.h.unit(), this.h.now()) : null; S.noCode = !c; if (c && "off" in c) S.off = { ref: c.ref, amount: c.off }; else if (c) S.gift = { card: c.card, left: c.left }; return null; }
@@ -154,4 +170,4 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   }
   protected ahead(n: number, from = 1): [string, string][] { return Array.from({ length: n }, (_, i): [string, string] => { const d = bkDay(this.today(), i + from); return [d, this.date(d)]; }); }
 }
-const SHP_WHY: Record<string, string> = { over: "bo_why_over", not_now: "bo_why_over", changed: "bc_st_w_changed", same: "bc_st_w_same", too_near: "bc_st_w_near", pay_first: "bo_why_pay_first", past: "bo_why_past", time: "bo_why_time", closed: "bo_why_time" };
+const SHP_WHY: Record<string, string> = { plan: "bc_alert_pass", cheaper: "bc_alert_cheap", over: "bo_why_over", not_now: "bo_why_over", changed: "bc_st_w_changed", same: "bc_st_w_same", too_near: "bc_st_w_near", pay_first: "bo_why_pay_first", past: "bo_why_past", time: "bo_why_time", closed: "bo_why_time" };

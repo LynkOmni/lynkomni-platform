@@ -4,6 +4,7 @@
 import { bkDate, bkDay } from "./booklive.js";
 import type { Bk, BkAsk } from "./booklive.js";
 import type { BdOrder, BookCloud } from "./bookcloud.js";
+import type { FcOffer } from "./followcloud.js";
 import { OrderCloud } from "./offercloud.js";
 import type { OcPay, OcQuestion } from "./offercloud.js";
 import type { LiveStays, StAsk, StExtraKind, StGroup, StHouse, StNext, StOrder, StPick, StRate, StWant } from "./stayshop.js";
@@ -84,5 +85,7 @@ export class StayCloud extends OrderCloud {
   questions(h: StHouse): OcQuestion[] { return this.asks.get(this.first(h)) ?? []; }
   async read(h: StHouse): Promise<void> { const s = this.first(h), r = await this.C.tell(this.C.business(s), "answers_first", { service: this.C.own_id(s) }); if (r) { this.asks.set(s, r["asks"] as OcQuestion[]); h.asks = this.questions(h).filter((q) => q.a && !q.mine).map((q) => ({ q: q.q, a: q.a! })); } }
   async ask(h: StHouse, words: string, lang: string): Promise<boolean> { const s = this.first(h), r = await this.C.tell(this.C.business(s), "ask_first", { service: this.C.own_id(s), words, key: this.h.key(), lang }); if (r) await this.read(h); return !!r; }
+  /** What the cloud should look at for this search: the cheapest rooms of each house. */
+  wantNow(where: string, a: StAsk, kinds: readonly StHouse["kind"][]): FcOffer[] { return this.E.find(where, a, { kinds }, "price").map((r) => ({ in: "bookings" as const, business: this.C.business(r.house.place), ask: { list: r.best.rooms.map((x) => this.one(x.rate, a, x.group)) } })); }
   save(h: StHouse, on: boolean): Promise<void> { return this.keep("hotel", h.id, on); }
 }

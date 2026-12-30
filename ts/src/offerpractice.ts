@@ -5,6 +5,7 @@ import { BookCloud } from "./bookcloud.js";
 import type { BdAnswer, BdPage } from "./bookcloud.js";
 import { bkAt, bkDate, bkDay, LiveBooking } from "./booklive.js";
 import type { Bk, BkAsk, BkOther, BkQuote } from "./booklive.js";
+import { PracticeFollows } from "./followcloud.js";
 import { OfferCloud } from "./offercloud.js";
 import { OFFERS } from "./offers.generated.js";
 import type { MpHost } from "./bookmore.js";
@@ -36,7 +37,12 @@ export abstract class OrderPractice {
   protected canMove(b: Bk, a: BkOther): BkQuote | string { if (a.adds && Object.keys(a).length === 1) { const s = this.E.service(b.service)!, had = b.ask.adds ?? []; if (b.from <= this.E.now() || had.some((x) => (a.adds!.find((y) => y.kind === x.kind)?.n ?? 0) < x.n)) return "too_late"; const n = a.adds.reduce((k, x) => k + (s.adds!.find((y) => y.kind === x.kind)?.price ?? NaN) * x.n, 0); return Number.isSafeInteger(n) ? { ...b.quote, total: b.quote.total - (b.quote.adds ?? 0) + n } : "adds"; } return this.E.feeNow(b) ? "too_late" : this.E.canMove(b.id, a); }
   protected open_(b: Bk): number { return Math.max(0, b.quote.total - b.paid.reduce((n, p) => n + p.amount, 0) + b.back.reduce((n, p) => n + p.amount, 0)); }
   protected want(w: OpWant): BdAnswer { const pay = this.h.code(); for (const [k, v] of this.wants) if (v.order === w.order && v.kind === w.kind) this.wants.delete(k); this.wants.set(pay, w); return { ok: true, pay, amount: w.amount, until: this.E.now() + 900 }; }
+  private follows = new PracticeFollows((x) => {
+    const E = this.E; if (x.in === "bookings") { let n = 0; for (const y of x.ask["list"] as { service: string; ask: BkAsk }[]) { const q = E.quote(y.service, y.ask); if (typeof q === "string" || E.can(y.service, y.ask) !== null) return null; n += q.total; } return n; }
+    const { service, date, guests, ...more } = x.ask as { service: string; date: string; guests: number; groups?: Record<string, number>; minutes?: number }, v = E.service(service); if (!v) return null; const asks: BkAsk[] = ["seats", "tickets", "class"].includes(v.way) ? [...E.sessions.values()].filter((s) => s.service === service && bkDate(s.from, E.zone(v)) === date && s.from > E.now()).map((s) => ({ ...more, session: s.id, guests })) : E.free(service, date, guests, more.minutes ? { minutes: more.minutes } : {}).map((start) => ({ ...more, start, guests })), l = asks.flatMap((k) => { const q = E.quote(service, k); return typeof q === "string" ? [] : [q.total]; }); return l.length ? Math.min(...l) : null;
+  });
   private answer(m: string, op: string, a: Record<string, unknown>): BdAnswer {
+    const followed = this.follows.answer(op, a); if (followed) return followed;
     const E = this.E, me = this.h.me, t = E.now(), here = this.rows.filter((r) => r.m === m), svc = new Set(here.map((r) => r.service)), no = (why: string, x: object = {}): BdAnswer => ({ ok: false, why, ...x }), service = String(a["service"] ?? ""), live = (b: Bk): boolean => ["confirmed", "checked_in", "asked"].includes(b.state) || (b.state === "held" && b.until! > t); E.tick();
     switch (op) {
       case "shelf": return { ok: true, more: false, rows: this.rows.map((r) => ({ listing: `${r.m}/${r.service}`, business: r.m, service: r.service, svc: r.svc, needs: [], name: r.name, handle: r.handle, what: E.service(r.service)!.name, stars: r.stars, at: r.at, ...(r.page ? { page: r.page } : {}) })) };

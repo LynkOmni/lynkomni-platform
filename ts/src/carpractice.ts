@@ -6,6 +6,7 @@ import { CarRide } from "./carcloud.js";
 import type { CrAsk, CrDriver, CrRental, CrShop, LiveCars } from "./carlive.js";
 import type { MpHost } from "./bookmore.js";
 import type { OcQuestion } from "./offercloud.js";
+import { PracticeFollows } from "./followcloud.js";
 import { WheelCloud } from "./wheelcloud.js";
 import { whSamples } from "./wheelsample.js";
 import { LiveWheels } from "./wheelshop.js";
@@ -19,9 +20,9 @@ export interface CqShop { m: string; name: string; handle: string; E: LiveCars; 
 interface CqWant { amount: number; parts: number[]; in: number }
 
 export class PracticeCars {
-  readonly C: CarRide; private cards = new Map<string, NonNullable<BdKeep["now"]>>(); private holds = new Map<string, string>(); private wants = new Map<string, CqWant>(); private asked: { m: string; id: string; q: string; a: string | null }[] = []; private saved = new Set<string>(); private n = 0;
+  readonly C: CarRide; private F = new PracticeFollows((x) => { const E = this.S.find((y) => y.m === x.business)?.E, a = x.ask as { ask: CrAsk; drivers: { age: number; licence: never }[] }, q = E?.quote({ ...a.ask, drivers: a.drivers.map((d, i) => ({ who: this.who(i), age: d.age, licence: d.licence, checked: null })) }); return !q || typeof q === "string" ? null : q.total; }); private cards = new Map<string, NonNullable<BdKeep["now"]>>(); private holds = new Map<string, string>(); private wants = new Map<string, CqWant>(); private asked: { m: string; id: string; q: string; a: string | null }[] = []; private saved = new Set<string>(); private n = 0;
   constructor(private S: readonly CqShop[], private h: CqHost) {
-    this.C = new CarRide(async (m, op, a) => { await new Promise((r) => setTimeout(r, h.wait ?? (op === "look" || op === "mine" ? 60 : 400))); if (!h.online()) throw new Error("offline"); const r = this.answer(m, op, a); if (!["look", "mine", "shelf", "longer", "answers_first", "saved"].includes(op)) h.heard(op, r.ok); return structuredClone(r); }, { me: h.me, now: h.now, after: h.after, refused: h.refused });
+    this.C = new CarRide(async (m, op, a) => { await new Promise((r) => setTimeout(r, h.wait ?? (op === "look" || op === "mine" ? 60 : 400))); if (!h.online()) throw new Error("offline"); const r = this.answer(m, op, a); if (!["look", "mine", "shelf", "longer", "answers_first", "saved", "follows"].includes(op)) h.heard(op, r.ok); return structuredClone(r); }, { me: h.me, now: h.now, after: h.after, refused: h.refused });
   }
   /** Every engine counts its rentals from 1, so an order carries the name of its business. */
   private at(order: unknown): { x: CqShop; r: CrRental } { for (const x of this.S) if (String(order).startsWith(`${x.m}-`)) { const r = x.E.rentals.get(String(order).slice(x.m.length + 1)); if (r && r.customer === this.h.me) return { x, r }; } throw new Error("offline"); }
@@ -34,7 +35,7 @@ export class PracticeCars {
   private answer(m: string, op: string, a: Record<string, unknown>): BdAnswer {
     const x0 = this.S.find((y) => y.m === m), no = (why: string, x: object = {}): BdAnswer => ({ ok: false, why, ...x }), me = this.h.me, one = <T>(m: ReadonlyMap<string, T>): Record<string, T> => Object.fromEntries(m);
     if (op === "shelf") return { ok: true, rows: this.S.map((x) => ({ business: x.m, name: x.name, handle: x.handle })) };
-    if (op === "saved") return { ok: true, saved: [...this.saved].map((id) => ({ id, kind: "car" })) }; if (op === "save") { if (a["on"] === false) this.saved.delete(String(a["id"])); else this.saved.add(String(a["id"])); return { ok: true }; } if (!x0) return no("none"); const E = x0.E, W = x0.W, drivers = (): CrDriver[] => (a["drivers"] as { age: number; licence: never }[]).map((d, i) => ({ who: this.who(i), age: d.age, licence: d.licence, checked: null }));
+    const followed = this.F.answer(op, a); if (followed) return followed; if (op === "saved") return { ok: true, saved: [...this.saved].map((id) => ({ id, kind: "car" })) }; if (op === "save") { if (a["on"] === false) this.saved.delete(String(a["id"])); else this.saved.add(String(a["id"])); return { ok: true }; } if (!x0) return no("none"); const E = x0.E, W = x0.W, drivers = (): CrDriver[] => (a["drivers"] as { age: number; licence: never }[]).map((d, i) => ({ who: this.who(i), age: d.age, licence: d.licence, checked: null }));
     if (op === "answers_first") return { ok: true, asks: [...(x0.asks ?? []).map((q, i): OcQuestion => ({ id: `s${i}`, ...q })), ...this.asked.filter((q) => q.m === m).map((q): OcQuestion => ({ id: q.id, q: q.q, a: q.a, mine: true }))] };
     if (op === "ask_first") { const q = { m, id: `q${++this.n}`, q: String(a["words"]), a: null as string | null }; this.asked.push(q); setTimeout(() => { q.a = "Yes. We are happy to help."; this.h.told?.(m); }, this.h.wait === undefined ? 5000 : 3); return { ok: true, id: q.id }; }
     if (op === "price") { const q = E.quote({ ...(a["ask"] as CrAsk), drivers: drivers() }); return typeof q === "string" ? no(q) : { ok: true, quote: q }; }

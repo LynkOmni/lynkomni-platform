@@ -9,6 +9,7 @@ import { fsCode, fsLoans } from "./flightsample.js";
 import type { MpAsked, MpHost, MpOrder } from "./bookmore.js";
 import { spAskOk } from "./shoppart.js";
 import type { OcPay } from "./offercloud.js";
+import type { FollowCloud } from "./followcloud.js";
 import type { StayCloud } from "./staycloud.js";
 import { STAYS } from "./stays.generated.js";
 import { deliverOutput } from "./outputs.js";
@@ -37,7 +38,7 @@ export class SleepPart extends MpPart<SlState> {
   private more!: LiveStayMore; private yc: StayCloud | null = null; private get cloud(): StayCloud | null { return this.h.stays ? (this.yc ??= this.h.stays(this.E)) : null; }
   /** On a real page every step that counts is the cloud's own answer (ts/src/staycloud.ts). */
   get real(): boolean { return !!this.h.stays; }
-  ready(): void { void this.cloud; }
+  ready(): void { const C = this.cloud; if (C && !this.fc) { this.fc = C.follows("stay"); void this.fc.read().then(() => this.followFill()); } }
   refusedBy(why: string): void { this.S.why = SL_WHY[why] ?? "bo_why_full"; }
   /** After the partner's page: only what the cloud says then is booked. */
   async answered(id: string): Promise<boolean> { const C = this.cloud, next = this.E.get(id)?.next?.paying, o = await C?.paid(id); if (!o) return false; if (next) this.S.did = this.t("bc_st_n_done"); this.S.open = ""; if (o.state === "booked" && !next) { this.made.push(id); await this.wished(id); } this.sync(this.E.get(id) ?? o); return o.state === "booked"; }
@@ -148,7 +149,9 @@ export class SleepPart extends MpPart<SlState> {
   }
   /** A price that is followed: the lowest of this search now, and a word when it is lower. */
   private kinds(): readonly StKind[] { return this.S.svc === "hotel" ? SL_HOTELS : SL_HOMES; }
-  private followBox(): string { const S = this.S, low = this.E.find(S.where, this.ask(), { kinds: this.kinds() }, "price")[0]?.best.total; return low && !this.real && !this.M.follows.some((f) => f.where === S.where && f.ask.date === S.day && f.ask.nights === S.nights) ? this.acts(this.btn(`follow:${low}`, this.t("bc_f_follow", { amount: this.money(low) }))) : ""; }
+  private fc: FollowCloud | null = null;
+  private followFill(): void { if (!this.fc) return; this.M.follows = this.fc.rows.map((r) => { const [where, ask, svc] = JSON.parse(r.view) as [string, StAsk, string]; return { id: r.id, where, ask, kinds: svc === "hotel" ? SL_HOTELS : SL_HOMES, under: r.under + 1, told: r.told }; }); this.h.did?.(null); }
+  private followBox(): string { const S = this.S, low = this.E.find(S.where, this.ask(), { kinds: this.kinds() }, "price")[0]?.best.total; return low && !this.M.follows.some((f) => f.where === S.where && f.ask.date === S.day && f.ask.nights === S.nights) ? this.acts(this.btn(`follow:${low}`, this.t("bc_f_follow", { amount: this.money(low) }))) : ""; }
   private follows(): string { this.M.watch(this.today()); const l = this.M.follows; return l.length ? `${this.h2(this.t("bc_alerts"))}<ul class="bc-list" data-order="fixed" data-why="time_size">${l.map((f) => `<li class="bc-card"><strong data-names="off">${this.e(f.where || this.t("bc_st_all"))}</strong><span class="bc-sub">${this.e(`${this.span(f.ask.date, f.ask.nights)} · ${this.whom(f.ask)}`)}</span><p>${this.e(f.told !== null ? this.t("bc_alert_told", { price: this.money(f.told) }) : this.t("bc_f_followed", { amount: this.money(f.under) }))}</p>${this.acts(this.btn(`followed:${f.id}`, this.t("bc_open"), f.told !== null ? "primary" : "secondary", false), this.btn(`unfollow:${f.id}`, this.t("bc_alert_stop"), "secondary", false))}</li>`).join("")}</ul>` : ""; }
 
   // ---- ten rooms or more
@@ -327,12 +330,13 @@ export class SleepPart extends MpPart<SlState> {
     if (this.cloudDo(k, v)) return null; if (k === "back") { S.open = ""; if (S.at === "list") return { do: "home" }; if (S.at === "order") return { do: "mine" }; if (S.at === "one") { S.q = ""; S.bad = false; } S.at = S.at === "extras" ? "one" : "list"; return null; }
     if (k === "one") { S.at = "one"; S.id = v; S.picks = {}; S.extras = {}; S.wants = []; S.cover = null; S.how = "now"; S.off = null; S.gift = null; S.code = ""; const r = S.flex ? this.rows().find((x) => x.house.id === v) : undefined; if (r?.other_day) S.day = r.date; const w = this.E.house(v); if (w && this.cloud) void this.cloud.read(w).then(() => this.h.did?.(null)); return null; }
     if (k === "filt") { S.filt = !S.filt; return null; } if (k === "clear") { S.f = this.fresh(S.svc).f; return null; } if (k === "day") { S.day = v; return null; } if (k === "save") { if (!this.saved.delete(v)) this.saved.add(v); return null; } if (k === "cmp") { S.cmp = S.cmp.includes(v) ? S.cmp.filter((x) => x !== v) : [...S.cmp, v].slice(0, STAYS.compare_max); return null; } if (k === "cmpoff") { S.cmp = []; return null; } if (k === "map") { S.map = !S.map; return null; } if (k === "groups") { S.at = "groups"; return null; } if (k === "saidgo") return null;
-    if (k === "unfollow") { this.M.unfollow(v); return null; } if (k === "followed") { const f = this.M.follows.find((x) => x.id === v); if (f) Object.assign(S, { where: f.where, day: f.ask.date, nights: f.ask.nights, rooms: f.ask.rooms, adults: f.ask.adults, young: [...f.ask.young], pets: f.ask.pets, sort: "price" as StSort, dayonly: false }); this.guests(); return null; }
+    if (k === "unfollow") { this.M.unfollow(v); if (this.fc) void this.fc.stop(v).then(() => this.followFill()); return null; } if (k === "followed") { const f = this.M.follows.find((x) => x.id === v); if (f) Object.assign(S, { where: f.where, day: f.ask.date, nights: f.ask.nights, rooms: f.ask.rooms, adults: f.ask.adults, young: [...f.ask.young], pets: f.ask.pets, sort: "price" as StSort, dayonly: false }); this.guests(); return null; }
     if (k === "take") { S.picks = { [v]: 1 }; const w = this.whole(); if (typeof w === "string") { S.picks = {}; S.why = SL_WHY[w] ?? "bo_why_full"; } else S.at = "extras"; return null; } if (k === "extras") { S.at = "extras"; return null; }
     const o = this.o; if (k === "paper" && o) { this.paper(o); return null; } if (k === "lower" && o) { this.E.sameAgain(o.id); return null; } if (k === "cal" && o) { const w = this.E.house(o.house)!, m = this.sync(o); calKeep(`hotel ${o.id}`, calFile({ ref: `booking-${o.id}`, title: w.name, from: this.at(o.ask.date, w.rules.enter), to: this.at(bkDay(o.ask.date, o.ask.nights), w.rules.leave), where: w.area, note: [m.what, ...m.codes.map((c) => c.code)].filter(Boolean).join("\n") }, this.h.now())); return null; } if (k === "rebook" && o) { const x = o.ask; Object.assign(S, { at: "one", id: o.house, day: x.date > this.today() ? x.date : bkDay(this.today(), 1), nights: x.nights, rooms: x.rooms, adults: x.adults, young: [...x.young], picks: {} }); this.guests(); return null; }
     if (k === "open") { S.open = v as SlState["open"]; if (!v) S.did = did; if (o && v) { S.to = { day: o.ask.date, nights: o.ask.nights, index: v === "cancel" ? -1 : 0, rate: "", adults: 1, extras: Object.fromEntries(o.extras.map((e) => [e.kind, e.n])), wish: S.to.wish, people: 2 }; if (o.asked === "no") o.asked = ""; } return null; }
     if (k === "drop" && o) { if (o.next?.paying) this.E.notPaid(o.id); this.E.drop(o.id); S.open = ""; return null; }
     if (!this.h.online()) return null; if (k === "code") { const c = S.code.trim() ? fsCode(S.code, this.h.unit(), this.h.now()) : null; S.open = c ? "" : "code"; if (c && "off" in c) S.off = { ref: c.ref, amount: c.off }; else if (c) S.gift = { card: c.card, left: c.left }; return null; } if (k === "pay" && S.at === "extras") return this.hold();
+    if (k === "follow" && this.fc && this.cloud) { const a = this.ask(), w = S.where; void this.fc.add({ view: JSON.stringify([w, a, S.svc]), date: a.date, currency: this.h.currency(), list: this.cloud.wantNow(w, a, this.kinds()) }, Number(v) - 1).then(() => this.followFill()); return null; }
     if (k === "follow") { if (!this.M.follow(S.where, this.ask(), this.kinds(), Number(v)).ok) S.why = "bc_none"; return null; }
     if (k === "askq") { const r = this.M.ask(S.id, S.q); S.bad = !r.ok; if (r.ok) S.q = ""; return null; }
     if (k === "askgroup") { const r = this.M.askGroup({ ...S.g, date: S.day, nights: S.nights }); if (!r.ok) S.why = r.why === "same" ? "bc_st_w_same" : "bo_why_nights"; return null; }
