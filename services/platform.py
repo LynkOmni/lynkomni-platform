@@ -124,6 +124,9 @@ class Platform(_Base):
         from services.legal_desk import LegalDesk
         s.legal_desk = LegalDesk(s)                           # legal requests, and a legal name with the person's own yes (build section 12, table 103.9)
         s.look_review = LookReview(s)                         # the staff review of display names and pictures (build section 12, tables 103.9 and 106.9)
+        from services.standing import Standings
+        s.standing = Standings(s)                             # WARNING: violations, warnings, limits and appeals for every service (catalog/violations.v1.json)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.standing.tick(now), [])[1] if kind == "minutely" else [])
         from services.notify_settings import Settings as NotifySettings
         s.notify_settings = NotifySettings(s.notifier)        # each person's own choices, asked by every message
         s.attendance = Attendance(s.cloud, s, s.notifier, SandboxPeopleMessages())   # LynkAttend in full (build section 3B)
