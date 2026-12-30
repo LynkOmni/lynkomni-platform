@@ -30,7 +30,7 @@ export interface OlMore {
   ready: number; second: string; message: string; button: string;
   words: Partial<Record<OlMoment, OlWords>>; welcomes: Partial<Record<OlWhen, OlWords>>; greets: OlGreet[];
   footer: { preset: number; contact: string; links: string[]; social: string[]; legal: string; /** The foot in one or two columns (Pro). */ columns?: number; /** What each picture in the foot shows, for people who cannot see it (Pro). */ shows?: string[] };
-  chat: { shape: number; side: "start" | "end"; words: OlWords; size: "small" | "medium" | "large"; /** A few words that come in beside the button once (Pro). */ hello?: OlWords };
+  chat: { shape: number; side: "start" | "end"; words: OlWords; size: "small" | "medium" | "large"; /** A few words that come in beside the button once (Pro). */ hello?: OlWords; /** How far it stands from the bottom of the page, a step of the register; absent: the first. */ up?: number };
   letters: number; sounds: number; /** The order of the page's parts and how its head looks. */ layout: number; /** The business's own order of those parts (Pro); empty follows the layout. */ order?: string[]; questions: OlQuestion[]; forms?: OlForm[]; rating: { style: OlRating; ask: OlWords; /** The business's own marks, one on each line, from the worst to the best (Max). */ marks?: OlWords }; code: OlCode;
   /** How its assistant speaks (Pro); absent: plain. */ tone?: OlTone;
   /** The colours while the screen is dark, apart from the others (Max); empty: as the light page. */ dark: { main: string; second: string; message: string; button: string };

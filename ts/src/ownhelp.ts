@@ -20,7 +20,7 @@ export type OhRight = "people" | "set_up" | "answer" | "review" | "reports" | "t
 export type OhWay = keyof typeof OH.ways;
 export type OhStep = "waiting" | "with_helper" | "for_customer" | "solved" | "closed";
 export type OhWhen = "opened" | "written" | "late" | "quiet" | "passed" | "solved" | "rated";
-export type OhThen = "team" | "helper" | "urgent" | "label" | "note" | "ready_answer" | "tell_lead";
+export type OhThen = "team" | "helper" | "urgent" | "label" | "note" | "ready_answer" | "tell_lead" | "solve";
 /** What must also be true of the ticket: its kind, how it came, its language, country, brand or label, whether the team is open, whether the customer has a time of their own; at most so many stars; quiet for so many hours. */
 /** as: the username they were asked by; name: from their yes on; left: they wrote and went, so their lines keep a name. */
 export interface OhWith { as: string; who: string; name: string; yes: boolean; left?: true }
@@ -79,7 +79,7 @@ export interface OhReady { id: string; title: string; text: Record<string, strin
 export interface OhDoes { then: "" | "for_customer" | "solve"; kind: string }
 export type OhMany = "solve" | "wait" | "urgent" | "not_urgent" | "kind" | "label" | "pass";
 export interface OhManyRes { ok: boolean; why?: OhWhy; limit?: number; done?: string[]; left?: { id: string; why: OhWhy }[] }
-export interface OhArticle { id: string; title: Record<string, string>; text: Record<string, string>; live: boolean; by: string; yes: number; no: number; /** Since when these words are the ones. */ at?: number; /** New, and waits for somebody else's yes (Max). */ wait?: true; /** Changed words that wait while customers read the old ones. */ next?: OhWords; /** Older words, the newest first. */ was?: (OhWords & { at: number })[]; /** The day it shows by itself. */ from?: number; /** It is news since then: at the top of the help page for some days. */ news?: number; section?: string; pics?: OhPicture[]; pics_n?: number; /** Only for customers who signed in, or only for the helpers; absent: everybody. */ for?: "signed" | "team"; /** Kept away from search engines. */ quiet?: true; /** Addresses it had on another help desk. */ olds?: string[]; /** How often it was opened; only a number. */ opens?: number; /** Read again every so many months, counted from right. */ check?: number; right?: number; /** What helpers say is wrong in it. */ flags?: { by: string; text: string; at: number }[]; files?: OhFile[] }
+export interface OhArticle { id: string; title: Record<string, string>; text: Record<string, string>; live: boolean; by: string; yes: number; no: number; /** Since when these words are the ones. */ at?: number; /** New, and waits for somebody else's yes (Max). */ wait?: true; /** Changed words that wait while customers read the old ones. */ next?: OhWords; /** Older words, the newest first. */ was?: (OhWords & { at: number })[]; /** The day it shows by itself. */ from?: number; /** It is news since then: at the top of the help page for some days. */ news?: number; section?: string; pics?: OhPicture[]; pics_n?: number; /** Only for customers who signed in, or only for the helpers; absent: everybody. */ for?: "signed" | "team"; /** Kept away from search engines. */ quiet?: true; /** Stands first on the page. */ top?: true; /** Other sections it stands in too. */ also?: string[]; /** Addresses it had on another help desk. */ olds?: string[]; /** How often it was opened; only a number. */ opens?: number; /** Read again every so many months, counted from right. */ check?: number; right?: number; /** What helpers say is wrong in it. */ flags?: { by: string; text: string; at: number }[]; files?: OhFile[] }
 /** A piece of text used in many articles as {{name}}. */
 export interface OhBlock { id: string; name: string; text: Record<string, string> }
 /** A picture inside an article, placed by [[n]] in its words. */
@@ -315,7 +315,7 @@ export class OwnHelpDesk {
   dropPicture(by: string, id: string, n: number, at: number): OhRes { const a = this.articles.find((y) => y.id === id); if (!a?.pics?.some((x) => x.n === n)) return { ok: false, why: "not_found" }; if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; a.pics = a.pics.filter((x) => x.n !== n); this.did(by, "article_changed", id, at); return { ok: true, id }; }
   setSection(by: string, id: string, name: Record<string, string>, at: number): OhRes { const n = Object.fromEntries(Object.entries(name).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v)) as Record<string, string>; return this.named(this.sections, "c", by, id, Object.keys(n).length ? n : null, OH.articles.sections_max, "section", at, {}, Object.values); }
   /** Its articles stay on the page, outside every section. */
-  removeSection(by: string, id: string, at: number): OhRes { if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const x = this.sections.find((y) => y.id === id); if (!x) return { ok: false, why: "not_found" }; for (const a of this.articles) if (a.section === id) delete a.section; for (const y of this.sections) if (y.in === id) { delete y.in; if (x.in) y.in = x.in; } return this.drop(this.sections, x, by, "section_removed", at); }
+  removeSection(by: string, id: string, at: number): OhRes { if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const x = this.sections.find((y) => y.id === id); if (!x) return { ok: false, why: "not_found" }; for (const a of this.articles) { if (a.section === id) delete a.section; this.alsoIn(a, (a.also ?? []).filter((y) => y !== id)); } for (const y of this.sections) if (y.in === id) { delete y.in; if (x.in) y.in = x.in; } return this.drop(this.sections, x, by, "section_removed", at); }
   /** A row that is mostly its name: added, or given another one. */
   private named<N extends string | Record<string, string>, T extends { id: string; name: N }>(rows: T[], p: string, by: string, id: string, name: N | null, most: number, what: string, at: number, more: Omit<T, "id" | "name">, all: (n: N) => string[]): OhRes {
     if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const x = id ? rows.find((y) => y.id === id) : undefined; if (id && !x) return { ok: false, why: "not_found" }; if (!name) return { ok: false, why: "empty" };
@@ -453,6 +453,14 @@ export class OwnHelpDesk {
     if (into && (into === id || this.above(into).includes(id) || this.above(into).length + 2 + below > A.levels)) return { ok: false, why: "step" };
     const now = Object.fromEntries(Object.entries({ ...x.about, ...about }).filter(([, v]) => v)); delete x.in; delete x.about; if (Object.keys(now).length) x.about = now; if (into) x.in = into; this.did(by, "section_changed", id, at); return { ok: true, id };
   }
+  private alsoIn(a: OhArticle, list: string[]): void { delete a.also; if (list.length) a.also = list; }
+  /** Other sections the article stands in too. */
+  setAlso(by: string, id: string, list: readonly string[], at: number): OhRes {
+    const a = this.art(by, id); if (typeof a === "string") return { ok: false, why: a }; const now = [...new Set(list)].filter((x) => x !== a.section); if (now.some((x) => !this.sections.some((s) => s.id === x))) return { ok: false, why: "not_found" }; if (now.length > OH.articles.also_max) return { ok: false, why: "limit", limit: OH.articles.also_max };
+    this.alsoIn(a, now); this.did(by, "article_changed", id, at); return { ok: true, id };
+  }
+  /** Stands first on the help page. */
+  setTop(by: string, id: string, on: boolean, at: number): OhRes { const a = this.art(by, id); if (typeof a === "string") return { ok: false, why: a }; if (on && !a.top && this.articles.filter((x) => x.top).length >= OH.articles.top_max) return { ok: false, why: "limit", limit: OH.articles.top_max }; delete a.top; if (on) a.top = true; this.did(by, "article_changed", id, at); return { ok: true, id }; }
   /** Addresses this article had on another help desk, one for each line. */
   setOlds(by: string, id: string, list: readonly string[], at: number): OhRes {
     const a = this.art(by, id); if (typeof a === "string") return { ok: false, why: a }; const want = list.filter((x) => x.trim()), all = want.map(ohOldPath), bad = all.indexOf(null); if (bad >= 0) return { ok: false, why: "link", by: want[bad]!.trim() };
@@ -483,7 +491,7 @@ export class OwnHelpDesk {
     if (x.then === "note" && !x.value.trim()) return { ok: false, why: "empty" }; if (x.then === "note" && [...x.value].length > U.note_max) return { ok: false, why: "limit", limit: U.note_max };
     if ((o.time !== undefined && o.time !== "open" && o.time !== "closed") || (x.when === "quiet") !== (o.hours !== undefined) || (o.stars !== undefined && (x.when !== "rated" || !whole(o.stars, OH.stars[1]!)))) return { ok: false, why: "step" };
     if (o.hours !== undefined && !whole(o.hours, U.quiet_hours_max)) return { ok: false, why: "limit", limit: U.quiet_hours_max };
-    return (x.when !== "opened" && ["team", "urgent", "helper"].includes(x.then)) || (x.when === "rated" && x.then === "ready_answer") ? { ok: false, why: "step" } : null;
+    return (x.when !== "opened" && ["team", "urgent", "helper"].includes(x.then)) || (x.when === "rated" && x.then === "ready_answer") || (x.then === "solve" && x.when !== "quiet") ? { ok: false, why: "step" } : null;
   }
   /** Everything the rule asks for is true of this ticket now. */
   private ruleFits(r: { id: string; words: readonly string[]; only?: OhOnly }, t: OhTicket, at: number): boolean {
@@ -510,11 +518,12 @@ export class OwnHelpDesk {
   tryRule(words: readonly string[], only: OhOnly = {}): { met: number; of: number; refs: string[] } { const { hours: _h, ...o } = only, hit = this.tickets.filter((t) => this.ruleFits({ id: "", words, only: o }, t, t.asked)); return { met: hit.length, of: this.tickets.length, refs: hit.slice(-5).map((t) => t.ref) }; }
   private run(t: OhTicket, when: OhWhen, at: number): void {
     for (const r of this.rules) {
-      if (!r.on || r.when !== when || !this.ruleFits(r, t, at)) continue; r.runs++; if (when === "quiet") t.quiet = [...(t.quiet ?? []), r.id];
+      if (!r.on || r.when !== when || !this.ruleFits(r, t, at) || (r.then === "solve" && !this.ends(t))) continue; r.runs++; if (when === "quiet") t.quiet = [...(t.quiet ?? []), r.id];
       if (r.then === "team") { t.team = r.value; t.kind = this.kinds.some((k) => k.id === t.kind && k.team === r.value) ? t.kind : ""; } else if (r.then === "urgent") t.urgent = true;
       else if (r.then === "helper") { const p = this.person(r.value); if (t.step === "waiting" && p && this.who(t).includes(p) && p.online && p.lost === undefined) this.give(t, p.id, at); }
       else if (r.then === "label") { const have = t.labels ?? []; if (!have.includes(r.value) && have.length < OH.labels.each_max) t.labels = [...have, r.value]; else t.labels = have; }
       else if (r.then === "note") t.messages.push({ from: "note", who: "rule", text: this.clean(r.value), at, origin: `${r.id}:${t.id}:${when}:${at}` });
+      else if (r.then === "solve") { t.steps.push({ at, by: "rule", what: "rule_solve", to: r.id }); this.end(t, "rule", at); return; }
       else if (r.then === "tell_lead") { this.told.push({ id: t.id, why: when }); t.toldLead = true; }
       else { const words = this.readyFor(r.value, t.id); if (words) { t.messages.push({ from: "assistant", who: "rule", text: words, at, origin: `${r.id}:${t.id}:${when}${when === "written" || when === "quiet" || when === "passed" ? `:${at}` : ""}` }); this.ready.find((a) => a.id === r.value)!.used++; } }
       t.steps.push({ at, by: "rule", what: `rule_${r.then}`, to: r.id });
@@ -772,6 +781,7 @@ export class OwnHelpDesk {
     if (t.step === "solved") { t.pausedFor += bizMinutes(this.of(t).cal, t.solved!, at); t.solved = null; t.byAssistant = false; if (!this.teams.some((m) => m.id === t.team)) t.team = this.teams[0]!.id; t.steps.push({ at, by: customer, what: "opened_again" }); const h = t.helper ? this.person(t.helper) : undefined; if (h?.online) this.stepTo(t, "with_helper"); else { t.helper = null; this.stepTo(t, "waiting"); } }
     if (t.answered !== null) this.againAt(t, "next", at); this.tellNews(t, customer); this.run(t, "written", at); return { ok: true, id };
   }
+  private ends(t: OhTicket): boolean { return this.isOpen(t) && t.answered !== null && t.asks.every((a) => a.answer) && !this.lacks(t); }
   solve(by: string, id: string, at: number): OhRes {
     const t = this.sees(by, id); if (!t) return { ok: false, why: "not_found" }; if (t.helper !== by) return { ok: false, why: "not_yours" }; if (!this.isOpen(t) || t.answered === null || t.asks.some((a) => !a.answer)) return { ok: false, why: "step" }; const f = this.lacks(t); if (f) return { ok: false, why: "field", by: f.name };
     this.end(t, by, at); return { ok: true, id };

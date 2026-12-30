@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "Ìtumọ̀",
   "hlp_size": "Ìwọ̀n ojú ẹ̀rọ",
@@ -24,6 +24,8 @@
   "ohc_rule": "Ẹnìkan tó lè yanjú èyí yóò wà níbẹ̀ fún yín ní àkókò náà. Ẹ kò nílò láti dúró níbí.",
   "ohc_take": "Ẹ mú àkókò yìí",
   "ohc_yours": "Àkókò yín: {when}. Ẹ kò nílò láti dúró níbí.",
+  "ohd_pick": "Ẹ yan ìdáhùn kan",
+  "ohd_top": "Ẹ kọ́kọ́ ka àwọn wọ̀nyí",
   "ohe_form_pick": "Kí ni ó jẹ mọ́?",
   "ohf_why": "Kí ló ṣẹlẹ̀?",
   "ohg_cannot": "Mi ò lè ṣe èyí",

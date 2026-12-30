@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "Faʻaliliuga",
   "hlp_size": "Tele o le lau",
@@ -24,6 +24,8 @@
   "ohc_rule": "O le a i ai i lena taimi se tagata e mafai ona foʻia lenei mea mo oe. E te lē manaʻomia ona faʻatali iinei.",
   "ohc_take": "Ave lenei taimi",
   "ohc_yours": "Lou taimi: {when}. E te lē manaʻomia ona faʻatali iinei.",
+  "ohd_pick": "Filifili se tali",
+  "ohd_top": "Faitau muamua i nei",
   "ohe_form_pick": "O le ā le mataupu?",
   "ohf_why": "O le a le mea na tupu?",
   "ohg_cannot": "E lē mafai ona ou faia lenei mea",

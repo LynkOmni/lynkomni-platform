@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "譯文",
   "hlp_size": "螢幕大小",
@@ -24,6 +24,8 @@
   "ohc_rule": "屆時會有能解決此問題的人等您。您不必在這裡等候。",
   "ohc_take": "選這個時間",
   "ohc_yours": "您的時間：{when}。您不必在這裡等候。",
+  "ohd_pick": "請選擇一個回答",
+  "ohd_top": "請先閱讀",
   "ohe_form_pick": "是關於什麼的？",
   "ohf_why": "出了什麼問題？",
   "ohg_cannot": "我做不到",

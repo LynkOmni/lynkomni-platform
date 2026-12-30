@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "번역",
   "hlp_size": "화면 크기",
@@ -24,6 +24,8 @@
   "ohc_rule": "그 시간에 이 문제를 해결할 수 있는 담당자가 기다립니다. 여기서 기다리지 않으셔도 됩니다.",
   "ohc_take": "이 시간으로 하기",
   "ohc_yours": "선택하신 시간: {when}. 여기서 기다리지 않으셔도 됩니다.",
+  "ohd_pick": "답을 선택하세요",
+  "ohd_top": "먼저 읽어 보세요",
   "ohe_form_pick": "무엇에 관한 것인가요?",
   "ohf_why": "무엇이 잘못되었나요?",
   "ohg_cannot": "할 수 없습니다",

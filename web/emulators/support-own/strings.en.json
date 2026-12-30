@@ -800,5 +800,9 @@
  "ore_speed": "First answer",
  "ore_later": "Later",
  "ore_open_end": "Still open at the end of the day",
- "ore_w_passed": "A ticket is passed to another team"
+ "ore_w_passed": "A ticket is passed to another team",
+ "ohd_top": "Read these first",
+ "ohd_also": "Also in these sections",
+ "ohd_pick": "Choose an answer",
+ "olv_up_from": "Distance from the bottom"
 }

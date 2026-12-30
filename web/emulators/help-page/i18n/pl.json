@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "Tłumaczenie",
   "hlp_size": "Rozmiar ekranu",
@@ -24,6 +24,8 @@
   "ohc_rule": "O tej porze będzie na Państwa czekać osoba, która może to rozwiązać. Nie trzeba tu czekać.",
   "ohc_take": "Wybierz tę godzinę",
   "ohc_yours": "Państwa termin: {when}. Nie trzeba tu czekać.",
+  "ohd_pick": "Proszę wybrać odpowiedź",
+  "ohd_top": "Proszę najpierw przeczytać",
   "ohe_form_pick": "Czego to dotyczy?",
   "ohf_why": "Co poszło nie tak?",
   "ohg_cannot": "Nie mogę tego zrobić",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "Fassara",
   "hlp_size": "Girman allo",
@@ -24,6 +24,8 @@
   "ohc_rule": "Wanda zai iya warware wannan zai kasance domin ku a lokacin. Ba sai kun jira a nan ba.",
   "ohc_take": "Ɗauki wannan lokaci",
   "ohc_yours": "Lokacinku: {when}. Ba sai kun jira a nan ba.",
+  "ohd_pick": "Ku zaɓi amsa",
+  "ohd_top": "Ku fara karanta waɗannan",
   "ohe_form_pick": "Mene ne batun?",
   "ohf_why": "Me ya faru?",
   "ohg_cannot": "Ba zan iya yin wannan ba",

@@ -41,7 +41,7 @@ export function olbFilesHtml(L: Pick<OlbLook, "t" | "esc">, a: OhArticle): strin
 export function olbShelf(L: Pick<OlbLook, "t" | "esc" | "lang">, D: OwnHelpDesk, live: readonly OhArticle[], list: (a: readonly OhArticle[]) => string, other: string): string {
   const { esc } = L, kept = new Set(D.sections.map((s) => s.id)), none = live.filter((a) => !kept.has(a.section ?? ""));
   const level = (up: string, h: number): string => D.sections.filter((s) => (s.in ?? "") === up).map((s) => ({ s, name: olbOwn(s.name, L.lang) })).sort((x, y) => x.name.localeCompare(y.name, L.lang)).map(({ s, name }) => {
-    const own = live.filter((a) => a.section === s.id), below = level(s.id, h + 1), about = s.about ? olbOwn(s.about, L.lang) : ""; if (!own.length && !below) return "";
+    const own = live.filter((a) => a.section === s.id || a.also?.includes(s.id)), below = level(s.id, h + 1), about = s.about ? olbOwn(s.about, L.lang) : ""; if (!own.length && !below) return "";
     return `<section class="olb-shelf"><h${h} dir="auto">${esc(name)}</h${h}>${about ? `<p dir="auto">${esc(about)}</p>` : ""}${own.length ? list(own) : ""}${below}</section>`;
   }).join("");
   return level("", 3) + (none.length ? `${none.length < live.length ? `<h3>${esc(other)}</h3>` : ""}${list(none)}` : "");

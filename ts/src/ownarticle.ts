@@ -1,5 +1,5 @@
 /** The words of a help article on screen (SUPPORT; claude/lynkomni-options-lynksupport.md, rows B): plain text with a few signs anybody can type,
- *  "## " a heading, "- " and "1. " a list, "| a | b |" a row of a table whose first row says what stands below, "- [ ] " a step to tick, "**bold**", "[words](https://…)" a link and "[[1]]" a picture of the article. Everything else is
+ *  "## " a heading, "- " and "1. " a list, "| a | b |" a row of a table whose first row says what stands below, "- [ ] " a step to tick, "( ) " an answer to choose, "**bold**", "[words](https://…)" a link and "[[1]]" a picture of the article. Everything else is
  *  shown as it was written, so nothing typed ever becomes code. An outside link goes through the one leaving notice (ts/src/outlink.ts). */
 import { outLinkHtml } from "./outlink.js";
 import { pictureHtml } from "./placeholder.js";
@@ -12,6 +12,8 @@ function oatLine(L: OatLook, s: string): string {
   for (const m of s.matchAll(/\*\*([^*\n]+)\*\*|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g)) { out.push(L.esc(s.slice(at, m.index))); out.push(m[1] !== undefined ? `<strong>${L.esc(m[1])}</strong>` : outLinkHtml({ href: m[3]!, label: m[2]! })); at = m.index + m[0].length; }
   out.push(L.esc(s.slice(at))); return out.join("");
 }
+/** The answers a customer can choose with one press: the lines that begin with "( ) ", at most eight. */
+export const oatChoices = (text: string): string[] => { const all = [...text.matchAll(/^\( ?\) +(.+)$/gm)].map((m) => m[1]!.trim()); return all.length > 1 ? [...new Set(all)].slice(0, 8) : []; };
 /** The boxes of a row "| a | b |", or null when the line is none; at most eight, so a table stays readable. */
 const oatRow = (s: string): string[] | null => (/^\|.*\|$/.test(s.trim()) && s.trim().length > 2 ? s.trim().slice(1, -1).split("|").map((x) => x.trim()).slice(0, 8) : null);
 /** A table; where there is little room each row becomes a card with the name of every box beside it. */
@@ -24,7 +26,7 @@ export function oatHtml(L: OatLook, text: string, pics: readonly OatPicture[] = 
   const out: string[] = []; let list = "", step = 0, at = 0, para: string[] = [], rows: string[][] = [];
   const stop = (): void => { if (para.length) { out.push(`<p dir="auto">${para.join("<br>")}</p>`); para = []; } if (list) { out.push(`</${list === "steps" ? "ul" : list}>`); list = ""; } if (rows.length) { out.push(oatTable(L, rows)); rows = []; } };
   for (const raw of text.split("\n")) {
-    const s = raw.trimEnd(), h = /^#{1,3} +(.+)$/.exec(s), li = /^(?:([-•])|[0-9]{1,3}[.)]) +(.+)$/.exec(s), p = /^\[\[([0-9]{1,3})\]\]$/.exec(s.trim());
+    const s = raw.trimEnd(), h = /^#{1,3} +(.+)$/.exec(s), li = /^(?:([-•]|\( ?\))|[0-9]{1,3}[.)]) +(.+)$/.exec(s), p = /^\[\[([0-9]{1,3})\]\]$/.exec(s.trim());
     const row = oatRow(s); if (row) { if (!rows.length) stop(); rows.push(row); continue; } if (rows.length) stop();
     if (!s.trim()) { stop(); continue; } if (h) { stop(); out.push(`<h${head}${head === 3 ? ` id="oatH${at++}" tabindex="-1"` : ""} dir="auto">${oatLine(L, h[1]!)}</h${head}>`); continue; }
     if (p) { const x = pics.find((y) => y.n === Number(p[1])); stop(); if (x) out.push(`<figure class="oat-pic">${pictureHtml(x.src, x.shows, "4 / 3")}<figcaption dir="auto">${L.esc(x.shows)}</figcaption></figure>`); continue; }
@@ -36,8 +38,8 @@ export function oatHtml(L: OatLook, text: string, pics: readonly OatPicture[] = 
   stop(); return `<div class="oat">${out.join("")}</div>`;
 }
 /** Words with signs in them as they are shown; without any, nothing, and they stay as they were written. */
-export const oatSays = (L: OatLook, text: string): string | undefined => (/\*\*[^*\n]+\*\*|\]\(https?:\/\/|^(#{1,3}|[-•]|[0-9]{1,3}[.)]) +\S/m.test(text) ? oatHtml(L, text, [], 4) : undefined);
+export const oatSays = (L: OatLook, text: string): string | undefined => (/\*\*[^*\n]+\*\*|\]\(https?:\/\/|^(#{1,3}|[-•]|\( ?\)|[0-9]{1,3}[.)]) +\S/m.test(text) ? oatHtml(L, text, [], 4) : undefined);
 /** The signs that are put in at the end of the text for somebody who does not know them. */
-export function oatAdd(text: string, what: "heading" | "list" | "steps" | "table" | "bold" | "link" | "picture", words: string, n = 0): string {
-  const add = what === "heading" ? `## ${words}` : what === "list" ? `- ${words}\n- ${words}` : what === "steps" ? `- [ ] ${words}\n- [ ] ${words}` : what === "table" ? `| ${words} | ${words} |\n| ${words} | ${words} |` : what === "bold" ? `**${words}**` : what === "link" ? `[${words}](https://example.com)` : `[[${n}]]`; return `${text.trimEnd()}${text.trim() ? "\n" : ""}${add}`;
+export function oatAdd(text: string, what: "heading" | "list" | "steps" | "table" | "choices" | "bold" | "link" | "picture", words: string, n = 0): string {
+  const add = what === "heading" ? `## ${words}` : what === "list" ? `- ${words}\n- ${words}` : what === "steps" ? `- [ ] ${words}\n- [ ] ${words}` : what === "choices" ? `( ) ${words}` : what === "table" ? `| ${words} | ${words} |\n| ${words} | ${words} |` : what === "bold" ? `**${words}**` : what === "link" ? `[${words}](https://example.com)` : `[[${n}]]`; return `${text.trimEnd()}${text.trim() ? "\n" : ""}${add}`;
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "Tafsiri",
   "hlp_size": "Ukubwa wa skrini",
@@ -24,6 +24,8 @@
   "ohc_rule": "Wakati huo mtu anayeweza kutatua hili atakuwepo kwa ajili yako. Huhitaji kusubiri hapa.",
   "ohc_take": "Chukua muda huu",
   "ohc_yours": "Muda wako: {when}. Huhitaji kusubiri hapa.",
+  "ohd_pick": "Chagua jibu",
+  "ohd_top": "Soma haya kwanza",
   "ohe_form_pick": "Inahusu nini?",
   "ohf_why": "Nini kilienda vibaya?",
   "ohg_cannot": "Siwezi kufanya hivi",

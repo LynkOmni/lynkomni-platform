@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "Vertaling",
   "hlp_size": "Schermgrootte",
@@ -24,6 +24,8 @@
   "ohc_rule": "Op die tijd is er iemand voor u die dit kan oplossen. U hoeft hier niet te wachten.",
   "ohc_take": "Deze tijd nemen",
   "ohc_yours": "Uw tijd: {when}. U hoeft hier niet te wachten.",
+  "ohd_pick": "Kies een antwoord",
+  "ohd_top": "Lees deze eerst",
   "ohe_form_pick": "Waar gaat het over?",
   "ohf_why": "Wat ging er mis?",
   "ohg_cannot": "Dit lukt mij niet",

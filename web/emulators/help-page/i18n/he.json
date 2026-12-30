@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "תרגום",
   "hlp_size": "גודל המסך",
@@ -24,6 +24,8 @@
   "ohc_rule": "בשעה הזו יחכה לך אדם שיכול לפתור את זה. אין צורך להמתין כאן.",
   "ohc_take": "לבחור בשעה הזאת",
   "ohc_yours": "השעה שלך: {when}. אין צורך להמתין כאן.",
+  "ohd_pick": "בחרו תשובה",
+  "ohd_top": "קראו קודם את אלה",
   "ohe_form_pick": "במה מדובר?",
   "ohf_why": "מה השתבש?",
   "ohg_cannot": "אין לי אפשרות לעשות זאת",

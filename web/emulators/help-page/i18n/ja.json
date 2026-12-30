@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "翻訳",
   "hlp_size": "画面の大きさ",
@@ -24,6 +24,8 @@
   "ohc_rule": "その時間に、これを解決できる担当者がお待ちしています。ここでお待ちいただく必要はありません。",
   "ohc_take": "この時間にする",
   "ohc_yours": "ご予約の時間：{when}。ここでお待ちいただく必要はありません。",
+  "ohd_pick": "回答を選んでください",
+  "ohd_top": "まずお読みください",
   "ohe_form_pick": "何についてですか？",
   "ohf_why": "何が問題でしたか？",
   "ohg_cannot": "できません",

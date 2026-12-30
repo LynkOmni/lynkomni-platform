@@ -204,3 +204,9 @@ test("rows L: the report of one team beside the time before, how fast answers ca
   ownDeskInput(L, st, "ohv:of_team", two); assert.ok(/ohv_work<\/dt><dd>1</.test(h())); assert.equal(h().includes("ore_before"), false); assert.ok(ohvDoc(L, st)!.about.join(" ").includes("Money"));
   st.of = {}; D.tier = "free"; assert.equal(h().includes("ore_before"), false); assert.equal(D.usual("main", st.now), null); D.tier = "max"; for (let i = 3; i < 6; i += 1) one(AT + i, 7, "t1"); assert.equal(D.usual("main", st.now), 15);
 });
+test("rows M at the desk: silence solves a ticket, an article in several sections and first on the page, and choices put into an answer", () => {
+  const st = start(), D = st.D, press = (...a: string[]): void => a.forEach((x) => { ownDeskAct(L, st, x); }), type = (k: string, v: string): void => { ownDeskInput(L, st, `ohv:${k}`, v); }; D.tier = "pro"; const n = D.rules.length;
+  type("part", "rules"); press("ohv:add"); type("when", "opened"); assert.equal(ownDeskHtml(L, st, "setup").includes('value="solve"'), false); type("when", "quiet"); assert.ok(ownDeskHtml(L, st, "setup").includes('value="solve"')); type("then", "solve"); press("ohv:save"); assert.equal(D.rules.length, n + 1); assert.deepEqual([D.rules.at(-1)!.then, D.rules.at(-1)!.only], ["solve", { hours: 24 }]);
+  const [a, b, c] = ["A", "B", "C"].map((x) => D.setSection("ama", "", { en: x }, AT).id!); type("part", "articles"); press("ohv:add"); type("name", "Late"); type("text", "Wait"); type("section", a!); press(`ohv:also:${b!}`, `ohv:also:${c!}`, `ohv:also:${c!}`, "ohv:topon", "ohv:save"); const x = D.articles.at(-1)!; assert.deepEqual([x.section, x.also, x.top], [a, [b], true]); press(`ohv:edit:${x.id}`, `ohv:also:${b!}`, "ohv:topon", "ohv:save"); assert.deepEqual([x.also, x.top], [undefined, undefined]);
+  press(`ohv:open:${D.tickets[0]!.id}`, "ohv:put:choices"); assert.equal(st.draft, "( ) owp_yes\n( ) owp_no");
+});

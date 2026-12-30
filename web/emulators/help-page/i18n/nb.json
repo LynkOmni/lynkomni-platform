@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "Oversettelse",
   "hlp_size": "Skjermstørrelse",
@@ -24,6 +24,8 @@
   "ohc_rule": "Da er noen som kan løse dette, klar for deg. Du trenger ikke å vente her.",
   "ohc_take": "Ta denne tiden",
   "ohc_yours": "Ditt tidspunkt: {when}. Du trenger ikke å vente her.",
+  "ohd_pick": "Velg et svar",
+  "ohd_top": "Les disse først",
   "ohe_form_pick": "Hva gjelder det?",
   "ohf_why": "Hva gikk galt?",
   "ohg_cannot": "Jeg kan ikke gjøre dette",

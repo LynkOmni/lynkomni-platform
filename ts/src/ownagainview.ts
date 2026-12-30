@@ -35,7 +35,7 @@ const OTJ_LOG: Readonly<Record<string, string>> = { opened: "sud_h_opened", give
 /** The way of a ticket, step by step, for the team: what, when, by whom and why. */
 export function otjHistory(L: OtjLook, D: OwnHelpDesk, x: OhTicket, name: (id: string) => string): string {
   const rows = x.steps.filter((s) => OTJ_LOG[s.what]); if (!rows.length) return "";
-  const more = (s: OhTicket["steps"][number]): string => [s.what === "given" ? name(s.to ?? "") : s.what === "passed" || s.what === "asked_team" ? otjName(D.teams, s.to ?? "") : s.what === "marked" ? (s.to ? otjName(D.marks, s.to) : "–") : "", s.by === x.customer ? x.name : name(s.by), s.what === "passed" || s.what === "to_lead" ? s.why ?? "" : ""].filter(Boolean).join(" · ");
+  const more = (s: OhTicket["steps"][number]): string => [s.what === "given" ? name(s.to ?? "") : s.what === "passed" || s.what === "asked_team" ? otjName(D.teams, s.to ?? "") : s.what === "marked" ? (s.to ? otjName(D.marks, s.to) : "–") : "", s.by === x.customer ? x.name : s.by === "rule" ? L.t("ohv_rules") : name(s.by), s.what === "passed" || s.what === "to_lead" ? s.why ?? "" : ""].filter(Boolean).join(" · ");
   return `<details class="owp-may otj-log"><summary>${L.esc(L.t("sud_history"))} ${L.esc(L.num(rows.length))}</summary><ol data-order="fixed" data-why="time_size">${rows.map((s) => `<li><span>${L.esc(L.when(s.at))}</span> <span><strong>${L.esc(L.t(OTJ_LOG[s.what]!))}</strong>${more(s) ? ` <span dir="auto">${L.esc(more(s))}</span>` : ""}</span></li>`).join("")}</ol></details>`;
 }
 

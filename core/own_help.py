@@ -669,6 +669,7 @@ class OwnHelp:
         if not x: return no("not_found")
         for a in s.articles:
             if a.get("section") == id_: del a["section"]
+            s._also(a, [x for x in a.get("also", ()) if x != id_])
         for y in s.sections:
             if y.get("in") == id_:
                 del y["in"]
@@ -736,6 +737,26 @@ class OwnHelp:
     def old_path(x):
         """The part of an address after the site, without what follows ? or #; None when it is not one."""
         m = re.fullmatch(r"(?:https?://[^/\s]+)?(/[^\s?#]{1,300}?)/?(?:[?#]\S*)?", x.strip(), re.I); return m[1].lower() if m else None
+    @staticmethod
+    def _also(a, list_):
+        a.pop("also", None)
+        if list_: a["also"] = list_
+    def set_also(s, by, id_, list_, at):
+        """Other sections the article stands in too."""
+        a, bad = s._art(by, id_)
+        if bad: return bad
+        new = [x for x in dict.fromkeys(list_) if x != a.get("section")]
+        if any(not s._in(s.sections, x) for x in new): return no("not_found")
+        if len(new) > R["articles"]["also_max"]: return no("limit", limit=R["articles"]["also_max"])
+        s._also(a, new); s._did(by, "article_changed", id_, at); return yes(id_)
+    def set_top(s, by, id_, on, at):
+        """Stands first on the help page."""
+        a, bad = s._art(by, id_)
+        if bad: return bad
+        if on and not a.get("top") and sum(bool(x.get("top")) for x in s.articles) >= R["articles"]["top_max"]: return no("limit", limit=R["articles"]["top_max"])
+        a.pop("top", None)
+        if on: a["top"] = True
+        s._did(by, "article_changed", id_, at); return yes(id_)
     def set_olds(s, by, id_, list_, at):
         """Addresses this article had on another help desk, one for each line."""
         a, bad = s._art(by, id_)
@@ -784,7 +805,7 @@ class OwnHelp:
         if then == "note" and len(value) > U["note_max"]: return no("limit", limit=U["note_max"])
         if o.get("time") not in (None, "open", "closed") or (x["when"] == "quiet") != ("hours" in o) or ("stars" in o and (x["when"] != "rated" or not whole(o["stars"], R["stars"][1]))): return no("step")
         if "hours" in o and not whole(o["hours"], U["quiet_hours_max"]): return no("limit", limit=U["quiet_hours_max"])
-        return no("step") if (x["when"] != "opened" and then in ("team", "urgent", "helper")) or (x["when"] == "rated" and then == "ready_answer") else None
+        return no("step") if (x["when"] != "opened" and then in ("team", "urgent", "helper")) or (x["when"] == "rated" and then == "ready_answer") or (then == "solve" and x["when"] != "quiet") else None
     def _rule_fits(s, r, t, at):
         """Everything the rule asks for is true of this ticket now."""
         o = r.get("only") or {}
@@ -831,7 +852,7 @@ class OwnHelp:
 
     def _run(s, t, when, at):
         for r in s.rules:
-            if not r["on"] or r["when"] != when or not s._rule_fits(r, t, at): continue
+            if not r["on"] or r["when"] != when or not s._rule_fits(r, t, at) or (r["then"] == "solve" and not s._ends(t)): continue
             r["runs"] += 1
             if when == "quiet": t.setdefault("quiet", []).append(r["id"])
             if r["then"] == "team":
@@ -845,6 +866,7 @@ class OwnHelp:
                 have = t.setdefault("labels", [])
                 if r["value"] not in have and len(have) < R["labels"]["each_max"]: have.append(r["value"])
             elif r["then"] == "note": t["messages"].append({"from": "note", "who": "rule", "text": s.clean(r["value"]), "at": at, "origin": f"{r['id']}:{t['id']}:{when}:{at}"})
+            elif r["then"] == "solve": t["steps"].append({"at": at, "by": "rule", "what": "rule_solve", "to": r["id"]}); s._end(t, "rule", at); return
             elif r["then"] == "tell_lead": s.told.append({"id": t["id"], "why": when}); t["toldLead"] = True
             else:
                 said = s.ready_for(r["value"], t["id"])
@@ -1346,6 +1368,7 @@ class OwnHelp:
         if t["answered"] is not None: s._again(t, "next", at)
         s._news(t, customer); s._run(t, "written", at); return yes(id_)
 
+    def _ends(s, t): return s._is_open(t) and t["answered"] is not None and all(a["answer"] for a in t["asks"]) and not s.lacks(t)
     def solve(s, by, id_, at):
         t, bad = s._mine(by, id_)
         if bad: return bad

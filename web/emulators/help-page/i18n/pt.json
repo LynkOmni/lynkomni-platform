@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "Tradução",
   "hlp_size": "Tamanho do ecrã",
@@ -24,6 +24,8 @@
   "ohc_rule": "A essa hora estará à sua espera alguém que pode resolver isto. Não precisa de esperar aqui.",
   "ohc_take": "Escolher esta hora",
   "ohc_yours": "A sua hora: {when}. Não precisa de esperar aqui.",
+  "ohd_pick": "Escolha uma resposta",
+  "ohd_top": "Leia primeiro estes",
   "ohe_form_pick": "De que se trata?",
   "ohf_why": "O que deu errado?",
   "ohg_cannot": "Não consigo fazer isto",

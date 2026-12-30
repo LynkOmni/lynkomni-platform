@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
+ "source_sha256": "d3355e0598e740f4461d33a157c351433ab344e6b963ea06e401ebb6138483d4",
  "texts": {
   "cw_translation": "Çeviri",
   "hlp_size": "Ekran boyutu",
@@ -24,6 +24,8 @@
   "ohc_rule": "O saatte bunu çözebilecek biri sizin için orada olacak. Burada beklemeniz gerekmez.",
   "ohc_take": "Bu saati seçin",
   "ohc_yours": "Saatiniz: {when}. Burada beklemeniz gerekmez.",
+  "ohd_pick": "Bir yanıt seçin",
+  "ohd_top": "Önce bunları okuyun",
   "ohe_form_pick": "Konu nedir?",
   "ohf_why": "Ne ters gitti?",
   "ohg_cannot": "Bunu yapamıyorum",
