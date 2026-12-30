@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Burimo",
   "whm_rule": "Buri kimenyetso ni ububiko cyangwa iduka. Umurongo ucagaguye ni ibicuruzwa byoherejwe bitarakirwa byose.",
   "whm_title": "Ububiko ku ikarita",
-  "whm_way": "Biri mu nzira biza: {in}. Biri mu nzira bisohoka: {out}."
+  "whm_way": "Biri mu nzira biza: {in}. Biri mu nzira bisohoka: {out}.",
+  "hb_copy_on": "Kuri kopi yo kwitozaho",
+  "hb_copy_ready": "{name} ubu ikorera kuri kopi yawe yo kwitozaho.",
+  "hb_copy_rule": "Porogaramu ihabwa ibyo washyizeho akamenyetso, ariko kuri kopi irimo inyandiko z'impimbano. Nta wandikirwa, nta mafaranga agenda, kandi kopi irangira ubwayo nyuma y'iminsi {n}.",
+  "hb_copy_try": "Gerageza kuri kopi yo kwitozaho",
+  "hb_terms_yes": "Nasomye amabwiriza ya porogaramu kandi ndayemera.",
+  "hb_w_copy_many": "Kopi zo kwitozaho ni nyinshi cyane icyarimwe. Banza uhagarike imwe.",
+  "hb_w_terms": "Banza usome amabwiriza ya porogaramu, ushyire akamenyetso mu kazu."
  }
 }

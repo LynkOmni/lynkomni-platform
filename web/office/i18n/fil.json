@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Laman",
   "whm_rule": "Bawat marka ay bodega o tindahan. Ang linyang may puwang ay mga paninda na naipadala na pero hindi pa natatanggap lahat.",
   "whm_title": "Mga bodega sa mapa",
-  "whm_way": "Paparating dito: {in}. Paalis dito: {out}."
+  "whm_way": "Paparating dito: {in}. Paalis dito: {out}.",
+  "hb_copy_on": "Nasa kopyang pang-ensayo",
+  "hb_copy_ready": "Gumagana na ang {name} sa kopya mong pang-ensayo.",
+  "hb_copy_rule": "Makukuha ng app ang tinsekan mo, pero sa kopyang may gawa-gawang tala. Walang susulatan, walang perang gagalaw, at kusang matatapos ang kopya pagkaraan ng {n} araw.",
+  "hb_copy_try": "Subukan sa kopyang pang-ensayo",
+  "hb_terms_yes": "Nabasa ko ang mga tuntunin ng app at sumasang-ayon ako.",
+  "hb_w_copy_many": "Masyadong maraming kopyang pang-ensayo nang sabay. Itigil muna ang isa.",
+  "hb_w_terms": "Basahin muna ang mga tuntunin ng app at tsekan ang kahon."
  }
 }

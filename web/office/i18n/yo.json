@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Ó ní",
   "whm_rule": "Àmì kọ̀ọ̀kan jẹ́ ilé ìpamọ́ tàbí ilé ìtajà. Ìlà tó gé ni ọjà tí a ti fi ránṣẹ́ tí a kò tíì gba gbogbo rẹ̀.",
   "whm_title": "Àwọn ilé ìpamọ́ lórí àwòrán ilẹ̀",
-  "whm_way": "Ó ń bọ̀ wá síbí: {in}. Ó ń kúrò níbí: {out}."
+  "whm_way": "Ó ń bọ̀ wá síbí: {in}. Ó ń kúrò níbí: {out}.",
+  "hb_copy_on": "Lórí ẹ̀dà ìdánrawò",
+  "hb_copy_ready": "{name} ń ṣiṣẹ́ báyìí lórí ẹ̀dà ìdánrawò yín.",
+  "hb_copy_rule": "Áàpù náà gba ohun tí o sàmì sí, ṣùgbọ́n lórí ẹ̀dà tó ní àkọsílẹ̀ àròsọ. A kò kọ̀wé sí ẹnikẹ́ni, owó kò kúrò níbìkan, ẹ̀dà náà sì ń parí fúnra rẹ̀ lẹ́yìn ọjọ́ {n}.",
+  "hb_copy_try": "Dán an wò lórí ẹ̀dà ìdánrawò",
+  "hb_terms_yes": "Mo ti ka àwọn òfin áàpù náà, mo sì gbà.",
+  "hb_w_copy_many": "Ẹ̀dà ìdánrawò ti pọ̀ jù lẹ́ẹ̀kan náà. Kọ́kọ́ dá ọ̀kan dúró.",
+  "hb_w_terms": "Kọ́kọ́ ka àwọn òfin áàpù náà kí o sì sàmì sí àpótí náà."
  }
 }

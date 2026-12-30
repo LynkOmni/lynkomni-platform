@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Ina",
   "whm_rule": "Kila alama ni ghala au duka. Mstari wa vipande ni bidhaa zilizotumwa na bado hazijapokelewa zote.",
   "whm_title": "Maghala kwenye ramani",
-  "whm_way": "Njiani kuingia: {in}. Njiani kutoka: {out}."
+  "whm_way": "Njiani kuingia: {in}. Njiani kutoka: {out}.",
+  "hb_copy_on": "Kwenye nakala ya mazoezi",
+  "hb_copy_ready": "{name} sasa inafanya kazi kwenye nakala yako ya mazoezi.",
+  "hb_copy_rule": "Programu inapata ulichotia alama, lakini kwenye nakala yenye rekodi za kubuni. Hakuna anayeandikiwa, hakuna pesa zinazosogea, na nakala huisha yenyewe baada ya siku {n}.",
+  "hb_copy_try": "Jaribu kwenye nakala ya mazoezi",
+  "hb_terms_yes": "Nimesoma masharti ya programu na ninakubali.",
+  "hb_w_copy_many": "Nakala za mazoezi ni nyingi mno kwa wakati mmoja. Kwanza simamisha moja.",
+  "hb_w_terms": "Kwanza soma masharti ya programu na utie alama kwenye kisanduku."
  }
 }

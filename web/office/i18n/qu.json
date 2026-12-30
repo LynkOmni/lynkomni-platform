@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Kaykunam kachkan",
   "whm_rule": "Sapa unanchaqa waqaychana wasim utaq qhatuna wasim. Pʼakisqa siqiqa apachisqa, manaraq llapan chaskisqa imakunam.",
   "whm_title": "Waqaychana wasikuna mapapi",
-  "whm_way": "Yaykumuchkan: {in}. Lluqsichkan: {out}."
+  "whm_way": "Yaykumuchkan: {in}. Lluqsichkan: {out}.",
+  "hb_copy_on": "Yachakunapaq kupyapi",
+  "hb_copy_ready": "{name} kunanqa yachakunapaq kupyaykipi llamkachkan.",
+  "hb_copy_rule": "Aplikasiyunqa chimpusqaykita chaskin, ichaqa ruwasqalla qillqakunayuq kupyapi. Manam pimanpas qillqakunchu, manam qullqi kuyunchu, kupyataq {n} punchawmanta kikillan tukukun.",
+  "hb_copy_try": "Yachakunapaq kupyapi malliy",
+  "hb_terms_yes": "Aplikasiyunpa kamachiyninkunata ñawincharqani, uyakunitaqmi.",
+  "hb_w_copy_many": "Nisyu achka yachakunapaq kupyakuna huk kutillapi. Ñawpaqta hukninta sayachiy.",
+  "hb_w_terms": "Ñawpaqta aplikasiyunpa kamachiyninkunata ñawinchay, hinaspa kahata chimpuy."
  }
 }

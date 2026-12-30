@@ -7,6 +7,7 @@
  *  editor; an archived address forwards forever; reading figures under 5 stay hidden; feeds, sitemap and structured data follow.
  *  Every expected figure is worked out beside it (TST-001). LynkBlog is proven on its own: nothing else of LynkOmni is brought in. */
 import { test } from "node:test";
+import "../src/blogdesk.js";
 import assert from "node:assert/strict";
 import { LiveBlog, blBodyWords, blReadingMinutes, blSlug, blToc, blFactValue, blNeedsClaims } from "../src/bloglive.js";
 import type { BlBlock, BlogFacts, BlSubscriber } from "../src/bloglive.js";

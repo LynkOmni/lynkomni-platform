@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Mengandungi",
   "whm_rule": "Setiap tanda ialah gudang atau kedai. Garis putus ialah barang yang sudah dihantar tetapi belum diterima semuanya.",
   "whm_title": "Gudang pada peta",
-  "whm_way": "Dalam perjalanan masuk: {in}. Dalam perjalanan keluar: {out}."
+  "whm_way": "Dalam perjalanan masuk: {in}. Dalam perjalanan keluar: {out}.",
+  "hb_copy_on": "Pada salinan latihan",
+  "hb_copy_ready": "{name} kini bekerja pada salinan latihan anda.",
+  "hb_copy_rule": "Aplikasi mendapat apa yang anda tandakan, tetapi pada salinan dengan rekod rekaan. Tiada sesiapa dihubungi, tiada wang bergerak, dan salinan tamat sendiri selepas {n} hari.",
+  "hb_copy_try": "Cuba pada salinan latihan",
+  "hb_terms_yes": "Saya telah membaca terma aplikasi dan bersetuju.",
+  "hb_w_copy_many": "Terlalu banyak salinan latihan serentak. Hentikan satu dahulu.",
+  "hb_w_terms": "Baca dahulu terma aplikasi dan tandakan kotak."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Bevat",
   "whm_rule": "Elk teken is een magazijn of een winkel. Een stippellijn is verzonden waar die nog niet helemaal is ontvangen.",
   "whm_title": "Magazijnen op de kaart",
-  "whm_way": "Onderweg hierheen: {in}. Onderweg hiervandaan: {out}."
+  "whm_way": "Onderweg hierheen: {in}. Onderweg hiervandaan: {out}.",
+  "hb_copy_on": "Op een oefenkopie",
+  "hb_copy_ready": "{name} werkt nu op uw oefenkopie.",
+  "hb_copy_rule": "De app krijgt wat u hebt aangevinkt, maar op een kopie met verzonnen gegevens. Niemand krijgt bericht, er gaat geen geld om en de kopie stopt vanzelf na {n} dagen.",
+  "hb_copy_try": "Proberen op een oefenkopie",
+  "hb_terms_yes": "Ik heb de voorwaarden van de app gelezen en ga akkoord.",
+  "hb_w_copy_many": "Te veel oefenkopieën tegelijk. Stop er eerst een.",
+  "hb_w_terms": "Lees eerst de voorwaarden van de app en vink het vakje aan."
  }
 }

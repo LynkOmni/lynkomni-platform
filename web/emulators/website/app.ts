@@ -17,9 +17,11 @@ import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { markFor } from "../../../ts/src/brand.js";
 import { menuOrder } from "../../../ts/src/navigation.js";
-import { LANGUAGE_FOLDERS, SITE_ORIGIN, addressIn, deviceHere, docsFrameHtml, link, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, siteMarkOf, sitePageHtml, titleOf, usd } from "../../../ts/src/site.js";
+import { LANGUAGE_FOLDERS, SITE_ORIGIN, addressIn, deviceHere, docsFrameHtml, link, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, siteMarkOf, contactOf, foundHtml, siteFindItems, writeAddress, sitePageHtml, titleOf, usd } from "../../../ts/src/site.js";
 import type { SiteReal, DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
 import type { DemoVote } from "../../../ts/src/votedemo.js";
+import { SiteFind } from "../../../ts/src/sitefind.js";
+import type { SiteTools as SiteToolsT } from "../../../ts/src/sitetools.js";
 import { LiveBlog } from "../../../ts/src/bloglive.js";
 import type { InstallHost, installCardHtml as installCardT, installedHtml as installedT, switchCardHtml as switchCardT } from "../../../ts/src/noticeinstall.js";
 import { qrSvg } from "../../../ts/src/qr.js";
@@ -37,17 +39,20 @@ import type { docAbout as docAboutT, docAt as docAtT, docPage as docPageT } from
 import { late, lateReady, madeLater, wantLate, whenLate } from "../../../ts/src/later.js";
 import type { OrbitSite, OrbitSiteLook } from "../../../ts/src/orbitsite.js";
 import type { DocsView, docsKeep as docsKeepT, DocsHost } from "../../../ts/src/docsview.js";
-import { blogAct, blogFacts, blogFactsFrom, blogInput, blogPageHtml, BL_STAFF, sampleBlog } from "../../../ts/src/blogview.js";
+import { blogAct, blogFacts, blogFactsFrom, blogInput, blogPageHtml, BL_STAFF, sampleBlog, tx } from "../../../ts/src/blogview.js";
 import type { BlogPage } from "../../../ts/src/blogview.js";
 import { LiveLetter } from "../../../ts/src/letterlive.js";
+import { copyFieldHtml } from "../../../ts/src/copyfield.js";
+import { IDEA_PATH, IdeaPage, IdeaPicture, ideaAt } from "../../../ts/src/ideaspage.js";
+import type { IdeaPageLook } from "../../../ts/src/ideaspage.js";
 import { NEWS_PATH, newsAct, newsFacts, newsHtml, newsPage, newsPick } from "../../../ts/src/letterpage.js";
 import type { NewsPage } from "../../../ts/src/letterpage.js";
 import { IdeasHost, ideasBoardHtml, ideasBoardTyped, ideasLinksHtml, ideasSheetHtml, ideasTyped } from "../../../ts/src/ideasview.js";
 import type { BoardFilters } from "../../../ts/src/ideasview.js";
 
 declare const DATA: Build & { site: SiteData; blogArt: { light: string; dark: string } };
-const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/blog/newsletter", "/blog/newsletter/choices", "/developers/docs/start", "/developers/docs/errors", "/developers/api/pos", "/feedback", "/about", "/names", "/solutions", "/solutions/merchants", "/how-it-works", "/faq", "/start", "/download", "/newsroom", "/investors", "/careers", "/contact", "/support", "/safety", "/trust", "/trust/security", "/trust/disclosure", "/enterprise", "/enterprise/integrations", "/partners", "/partners/accountants", "/agents", "/suppliers", "/ads", "/hardware", "/download/driver", "/brand", "/roadmap", "/developers/api", "/developers/docs", "/developers/sdks", "/marketplace", "/marketplace/delivery", "/solutions/schools", "/solutions/public-bodies", "/solutions/large-organisations", "/ads/policy", "/hardware/check", "/hardware/guides", "/hardware/order", "/tools/chat-button", "/tools/buy-button", "/verify", "/check", "/check/coverage", "/map/coverage", "/hardware/works-with", "/voting/demo", "/voting/directory", "/voting/oversight", "/voting/security", "/voting/transparency", "/voting/verify", "/availability", "/pricing/compare", "/pos/pricing", "/pos/features/devices", "/tools", "/tools/camera-planner", "/tools/loan-calculator", "/tools/margin-calculator", "/tools/qr-code-maker", "/industries", "/industries/restaurants", "/glossary", "/glossary/margin", "/templates", "/templates/invoice", "/templates/timesheet", "/gps", "/no-such-page"] as const;
-const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; ask: { q: string; asked: string }; track: { q: string; asked: string }; dev: SiteDevice; compare: string[]; yearly: boolean; cleared: number | null } =
+const PAGES = ["/", "/search", "/tools/barcode-maker", "/tools/picture-resizer", "/tools/logo-maker", "/tools/shop-policy-maker", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/blog/newsletter", "/blog/newsletter/choices", "/developers/docs/start", "/developers/docs/errors", "/developers/api/pos", "/feedback", "/about", "/names", "/solutions", "/solutions/merchants", "/how-it-works", "/faq", "/start", "/download", "/newsroom", "/investors", "/careers", "/contact", "/support", "/safety", "/trust", "/trust/security", "/trust/disclosure", "/enterprise", "/enterprise/integrations", "/partners", "/partners/accountants", "/agents", "/suppliers", "/ads", "/hardware", "/download/driver", "/brand", "/roadmap", "/developers/api", "/developers/docs", "/developers/sdks", "/marketplace", "/marketplace/delivery", "/solutions/schools", "/solutions/public-bodies", "/solutions/large-organisations", "/ads/policy", "/hardware/check", "/hardware/guides", "/hardware/order", "/tools/chat-button", "/tools/buy-button", "/verify", "/check", "/check/coverage", "/map/coverage", "/hardware/works-with", "/voting/demo", "/voting/directory", "/voting/oversight", "/voting/security", "/voting/transparency", "/voting/verify", "/availability", "/pricing/compare", "/pos/pricing", "/pos/features/devices", "/tools", "/tools/camera-planner", "/tools/loan-calculator", "/tools/margin-calculator", "/tools/qr-code-maker", "/industries", "/industries/restaurants", "/glossary", "/glossary/margin", "/templates", "/templates/invoice", "/templates/timesheet", "/gps", "/no-such-page"] as const;
+const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; ask: { q: string; asked: string; none?: boolean }; track: { q: string; asked: string; none?: boolean }; dev: SiteDevice; compare: string[]; yearly: boolean; cleared: number | null } =
   { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", ask: { q: "", asked: "" }, track: { q: "", asked: "" }, dev: deviceHere(window), compare: ["lynkacc", "lynkinv", "lynkcrm"], yearly: false, cleared: null };
 const TOOL: { v: Record<string, string>; asked: Record<string, string> | null; copied?: string } = { v: {}, asked: null };   // the free tools: what is typed and what was last worked out, on this page only
 const REAL: SiteReal = { text: "", asked: null, what: "", where: "", state: "", canSend: !document.documentElement.dataset["hosted"] };   // Is it real? and Report a fake: what is typed, on this page only
@@ -69,6 +74,16 @@ const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
 /** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
  *  phone or computer, with no frame or panel, and follows that browser's light or dark setting. */
 const SITE_VIEW = document.documentElement.dataset["view"] === "site";
+/** Search: what is typed stays here; the list of what can be found is made in the reader's language when the search page first opens. */
+const FIND = { q: "", lang: "", at: null as SiteFind | null }, WRITE: Record<string, string> = {}, TOOLS_LATE = ["/tools/barcode-maker", "/tools/picture-resizer", "/tools/logo-maker", "/tools/shop-policy-maker"];
+const TOOLS = madeLater(() => new (late<typeof SiteToolsT>("SiteTools"))(() => { if (S.path === "/tools/picture-resizer") redraw(); }, () => document.getElementById("screen") ?? document.body)), toolHere = (): boolean => lateReady() && TOOLS_LATE.includes(S.path);
+function found(): string {
+  if (!FIND.at || FIND.lang !== S.lang) {
+    const q = FIND.q; FIND.q = ""; const P = blogPage(); FIND.q = q;    // the blog's page looks at this one, so nothing is asked while it is made
+    FIND.lang = S.lang; FIND.at = new SiteFind(siteFindItems(DATA.site, lookNow(), blogs().published().map((p) => ({ path: `/blog/${p.slug}`, title: tx(P, p.title), about: tx(P, p.description) }))));
+  }
+  return foundHtml(lookNow(), FIND.q, FIND.at.find(FIND.q));
+}
 /** The published website (tools/publish_site.py): real addresses with the language as their first step, and never a sample post or idea. */
 const HOSTED = document.documentElement.dataset["hosted"] === "path";
 const folderOf = (lang: string): string => (lang === "en" ? "" : LANGUAGE_FOLDERS[lang] ?? lang.toLowerCase());
@@ -100,7 +115,7 @@ async function speak(code: string): Promise<boolean> {
 const CB = new SiteChat();                                             // the website's chat: answered on this device, never sent or kept
 setChatPictures(DATA.brand.identity);
 const chatLook = (): ChatLook => ({ t, icon: (id, cls) => icon(id, cls), chip: () => "", clock: (at) => { try { return new Intl.DateTimeFormat(C.locale(), { hour: "numeric", minute: "2-digit" }).format(at); } catch { return ""; } }, reducedMotion: light().on || matchMedia("(prefers-reduced-motion: reduce)").matches });
-const look = (): SiteLook => { const L = lookNow(); L.orbit = orbitNow(L); L.chat = { button: siteChatButton(CB, L, CHAT), panel: siteChatPanel(CB, L, chatLook(), CHAT, S.online) }; return L; };
+const look = (): SiteLook => { const L = lookNow(); L.find = { q: FIND.q, html: S.path === "/search" && FIND.q ? found() : "" }; L.orbit = orbitNow(L); L.chat = { button: siteChatButton(CB, L, CHAT), panel: siteChatPanel(CB, L, chatLook(), CHAT, S.online) }; return L; };
 /** The LynkSaver orbit: the visitor's own set of plans, in the later part of the page; until it is here the top bar shows still words. */
 const ORBIT = madeLater(() => new (late<typeof OrbitSite>("OrbitSite"))(DATA.site.products, () => light().on));
 const orbitLook = (L: SiteLook): OrbitSiteLook => ({ t: (k, v) => t(k, v), money: (c) => usd(c, L.locale), locale: L.locale, still: light().on, yearly: S.yearly, decimals: 2, label: (f) => serviceName(f), start: (label) => link("/start", label, "ws-primary"),
@@ -116,7 +131,7 @@ const orbitNow = (L: SiteLook): SiteLook["orbit"] => { if (lateReady()) { const 
   return { small: `<span class="ob-small" data-due><span class="ob-mini" aria-hidden="true"></span><span class="ob-words" data-names="off"><small>LynkSaver</small><strong>${esc(t("sb_short_zero", { pct: new Intl.NumberFormat(L.locale, { style: "percent" }).format(.25) }))}</strong></span></span>`, panel: "", band: S.path === "/" ? `<div class="ob-large"><div class="ob-stage"></div><div class="ob-cap ob-wait"></div></div>` : "", ...(S.path === "/pricing" ? { mix: MIX_WAIT() } : {}), ...(orbitHere() ? { beside: `<div class="ob-besidebox"></div>` } : {}) }; };
 const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, card: S.path === "/download" ? installCard() : "", installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
-  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, ...(lateReady() ? { vote: PRACTICE.view } : {}), tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
+  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, ...(lateReady() ? { vote: PRACTICE.view } : {}), tool: TOOL, tools: (id) => (lateReady() ? TOOLS.html(id, t, C.locale()) : ""), write: WRITE, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
 /** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
  *  reader's own choices on its pages. */
 const EN = (k: string): string => W.english(k);
@@ -135,9 +150,12 @@ const blogPage = (): BlogPage => Object.assign(BP, { L: look(), art: S.dark ? DA
 /** LynkFeedback (FEEDBACK UPDATE, catalog/ideas.v1.json): Suggest an improvement and Rate this service on every product page and the
  *  public ideas board on /feedback, through the one shared part; the visitor is a signed-in sample person. */
 const IH = new IdeasHost("visitor", () => ({ service: IH.service, language: S.lang, country: C.pack().code }), HOSTED ? undefined : EN, Date.now());
-const FB: BoardFilters = { service: "", status: "", sort: "most_voted", q: "" };
-const services = (): { id: string; name: string }[] => DATA.site.products.map((p) => ({ id: p.family, name: p.name }));
-const serviceName = (f: string): string => DATA.site.products.find((p) => p.family === f)?.name ?? nameById(f) ?? f;
+const IPIC = new IdeaPicture(() => redraw()), IPAGE = new IdeaPage(IH); IH.pictureBox = () => IPIC.html(t); IH.picture = () => IPIC.take(); IH.ideaLink = (id, label) => link(`${IDEA_PATH}/${id}`, esc(label));
+const ideaLook = (): IdeaPageLook => ({ t, icon, locale: C.locale(), serviceName, back: (label) => link(IDEA_PATH, esc(label)), share: (name, value) => copyFieldHtml(t, { name, value, shown: value.slice(8) }), post: (slug) => { const p = blogs().published().find((x) => x.slug === slug); return p ? link(`/blog/${slug}`, esc(p.title)) : ""; } });
+const ideaPageHtml = (path: string): string | null => { const id = ideaAt(path), h = id ? IPAGE.html(id, ideaLook()) : null; return h ? `<section class="ws-sec"><div class="ws-wrap">${h}</div></section>` : null; };
+const FB: BoardFilters = { view: "all", kind: "", service: "", status: "", sort: "most_voted", q: "" };
+const services = (): { id: string; name: string }[] => [{ id: "lynkomni", name: "LynkOmni" }, ...DATA.site.products.map((p) => ({ id: p.family, name: p.name }))];
+const serviceName = (f: string): string => f === "lynkomni" ? "LynkOmni" : DATA.site.products.find((p) => p.family === f)?.name ?? nameById(f) ?? f;
 function feedbackPageHtml(): string {
   const sheet = IH.mode ? `<section class="ws-sec fk-open"><div class="ws-wrap"><div class="fk-sheetwrap">${ideasSheetHtml(IH, t, icon, serviceName)}</div></div></section>` : "";
   return `<section class="ws-hero fk-hero"><div class="ws-wrap"><div class="ws-herotext"><h1 class="ws-display">${esc(t("fk_board"))}</h1><p class="ws-lead">${esc(t("fk_lead"))}</p><div class="ws-ctas"><button type="button" class="ws-primary" data-act="fk:suggest:${esc(FB.service)}">${esc(t("fk_suggest"))}</button><button type="button" class="ws-ghost" data-act="fk:rate:${esc(FB.service)}">${esc(t("fk_rate"))}</button></div></div></div></section>${sheet}<section class="ws-sec"><div class="ws-wrap">${ideasBoardHtml(IH, FB, t, icon, services(), false)}</div></section>`;
@@ -160,7 +178,7 @@ function footer(): string {
 // LynkDoc is this page's later part: nobody waits for it, or downloads it, before opening one of its pages.
 const DOCS = madeLater(() => new (late<typeof DocsView>("DocsView"))()), docsAt = (p: string): string | null => (lateReady() ? late<typeof docAtT>("docAt")(p) : null);
 // So is the practice vote with its security code: two pages use it, and nobody else downloads it.
-const docsDue = (p: string): boolean => (p.startsWith("/developers/") || p === "/voting/demo" || p === "/voting/verify") && !lateReady(); let docsSince = 0;
+const docsDue = (p: string): boolean => (p.startsWith("/developers/") || p === "/voting/demo" || p === "/voting/verify" || TOOLS_LATE.includes(p)) && !lateReady(); let docsSince = 0;
 /** One of its pages opened before the part is here: a page published ahead stays as it is, otherwise its outline shows and the page follows by itself. */
 function docsWait(el: HTMLElement): string | null {
   if (!docsSince) { docsSince = Date.now(); whenLate(draw); }
@@ -185,7 +203,7 @@ function draw(): void {
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); if (light().on) el.setAttribute("data-mode", "lite"); else el.removeAttribute("data-mode");
   const due = docsDue(S.path) ? docsWait(el) : ""; if (due === null) return;
   STOP?.();                                                         // the content waits; the header stays
-  const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${due ? due : S.path === "/feedback" ? feedbackPageHtml() : ((isNews(S.path) ? newsHtml(blogPage(), letters(), S.path) : S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : docsHtml(S.path)) ?? sitePageHtml(DATA.site, look(), S.path) + productIdeas())}</main>`;
+  const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${due ? due : S.path === "/feedback" ? feedbackPageHtml() : S.path.startsWith("/feedback/") ? ideaPageHtml(S.path) ?? sitePageHtml(DATA.site, look(), S.path) : ((isNews(S.path) ? newsHtml(blogPage(), letters(), S.path) : S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : docsHtml(S.path)) ?? sitePageHtml(DATA.site, look(), S.path) + productIdeas())}</main>`;
   // The footer stays where it is while only the header and the page change (speed budget: a tap never lays the footer out again);
   // a new language, theme or country draws everything.
   // The very first time, only what stands above the fold is drawn: the header and the page's opening. The rest of a long home page and its footer follow right after (REST), before the page calls itself ready.
@@ -246,7 +264,7 @@ function go(path: string): void {
   open(path, 0);
 }
 /** A link to a page, or to one part of it ("/trust/security#notifications"). */
-function goPart(to: string): void { const [path = "/", part] = to.split("#"); if (path === NEWS_PATH && part) newsPick(letters(), part); go(path || S.path); if (part) document.getElementById(part)?.scrollIntoView({ block: "start" }); }
+function goPart(to: string): void { const [path = "/", part] = to.split("#"); if (path === NEWS_PATH && part) newsPick(letters(), part); go(path || S.path); if (part) { const d = document.getElementById(part); if (d instanceof HTMLDetailsElement) d.open = true; } if (part) { const show = (): void => document.getElementById(part)?.scrollIntoView({ block: "start" }); show(); setTimeout(show, 250); } }
 /** The browser bar's buttons follow what Back and Forward can do; their names are in the visitor's language. */
 function bar(): void {
   if (!TRAIL) return;
@@ -254,12 +272,16 @@ function bar(): void {
   set("hBack", "ws_back", TRAIL.trail.canBack()); set("hFwd", "ws_forward", TRAIL.trail.canForward()); set("hReload", "ws_reload", true);
 }
 function act(a: string): void {
+  if (toolHere()) { const r = TOOLS.act(a, t, { lang: S.lang, dir: W.dir(), locale: C.locale() }); if (r === "draw") redraw(); if (r) return; }
   if (a === "nc:switch:lite" || a === "nc:switch:full") { NOTE.desk.notNow("install_card"); act(`site:lite:${a.endsWith("lite") ? "on" : "off"}`); return; }
   if (a.startsWith("nc:") && lateReady()) { NOTE.actInstall(a.split(":")[1] ?? ""); return; }                                     // the install card (NOTICE)
   const [k = "", v = "", x = ""] = a.split(":");
   if (k === "nl") { if (newsAct(letters(), S.path, a, Date.now(), { lang: S.lang, tzMin: -new Date().getTimezoneOffset() })) { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
   if (k === "bl") { if (blogAct(blogPage(), S.path, a)) { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
-  if (k === "fk") { IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }
+  if (k === "fp") { const r = IPAGE.act(ideaAt(S.path) ?? "", a, Date.now()); if (r === "gone") go("/feedback"); else redraw(); return; }
+  if (k === "fk" && v === "view") { FB.view = x === "next" ? "next" : "all"; redraw(); return; }
+  if (k === "fk" && IPIC.act(v, x)) { redraw(); return; }
+  if (k === "fk") { if (v === "send" && IH.title.trim()) { IH.act(a, Date.now()); if (IH.mode === "sent") IPIC.clear(); redraw(); return; } if (v === "close" || v === "notnow" || v === "skip") IPIC.clear(); IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }
   if (k === "dx") { const keep = $("#screen").scrollTop, r = DOCS.act(docsHost(), docsAt(S.path), a.slice(3)); if (r?.file) late<typeof docsKeepT>("docsKeep")(r.file); draw(); $("#screen").scrollTop = keep; return; }
   if (k === "ob" && lateReady()) { const keep = $("#screen").scrollTop, what = ORBIT.act(a, orbitLook(lookNow())); if (what === "pricing") { go("/pricing"); return; } draw(); $("#screen").scrollTop = keep; document.querySelector<HTMLElement>(v === "close" ? "[data-act='ob:panel']" : `[data-act="${CSS.escape(a)}"]`)?.focus({ preventScroll: true }); return; }
   if (k === "support") { IH.close(); go("/support"); return; }
@@ -271,8 +293,8 @@ function act(a: string): void {
   else if (v === "offline") S.offline = !S.offline;
   else if (v === "calc") S.calc = x === "0" ? 0 : Number(x) || 2;
   else if (v === "group") S.group = x;
-  else if (v === "ask") S.ask = { q: S.ask.q, asked: S.ask.q.trim().slice(0, 200) };            // the product question box: answered on the page, never kept or sent
-  else if (v === "track") S.track = { q: S.track.q, asked: S.track.q.trim().slice(0, 200) };   // the Track box: only the form of the number is checked here
+  else if (v === "ask") S.ask = { q: S.ask.q, asked: S.ask.q.trim().slice(0, 200), none: !S.ask.q.trim() };            // the product question box: answered on the page, never kept or sent
+  else if (v === "track") S.track = { q: S.track.q, asked: S.track.q.trim().slice(0, 200), none: !S.track.q.trim() };   // the Track box: only the form of the number is checked here
   else if (v === "dev" && (x === "small" || x === "phone" || x === "tablet" || x === "large")) S.dev = { ...S.dev, size: x };   // Will It Work?: worked out here, never sent
   else if (v === "dev" && (x === "touch" || x === "keys" || x === "camera" || x === "sound")) S.dev = { ...S.dev, [x]: !S.dev[x] };
   else if (v === "cmp" && x) S.compare = S.compare.includes(x) ? S.compare.filter((f) => f !== x) : S.compare.length < 3 ? [...S.compare, x] : S.compare;   // Compare Products: at most three
@@ -355,10 +377,11 @@ function main(): void {
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") TRAIL.back(); else if (w === "forward") TRAIL.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
   });
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k.startsWith("dx:") && el.tagName !== "SELECT") { if (DOCS.input(docsHost(), k.slice(3), el.value) === "found") $("#dxFound").innerHTML = DOCS.found(docsHost()); } else if (k === "site:ask") S.ask.q = el.value; else if (k === "chat") CB.draft = el.value; else if (k === "site:real:text") REAL.text = el.value; else if (k === "site:real:where") REAL.where = el.value; else if (k === "site:track") S.track.q = el.value; else if (k.startsWith("site:tpl:v:")) TPLS.v[k.slice(11)] = el.value; else if (k.startsWith("site:tpl:g:")) TPLS.grid(tplHere()).input(k.slice(11), el.value); else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (IPAGE.input(k, el.value) || (toolHere() && TOOLS.input(el, t))) return; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k.startsWith("dx:") && el.tagName !== "SELECT") { if (DOCS.input(docsHost(), k.slice(3), el.value) === "found") $("#dxFound").innerHTML = DOCS.found(docsHost()); } else if (k === "site:ask") S.ask.q = el.value; else if (k === "chat") CB.draft = el.value; else if (k === "site:real:text") REAL.text = el.value; else if (k === "site:real:where") REAL.where = el.value; else if (k === "site:track") S.track.q = el.value; else if (k === "site:find") { FIND.q = el.value; const box = document.getElementById("wsFound"); if (box) box.innerHTML = found(); } else if (k.startsWith("site:write:")) { WRITE[k.slice(11)] = el.value.slice(0, 1500); const go = document.getElementById("wsWriteGo"); if (go) go.setAttribute("href", writeAddress(contactOf(DATA.site, "/enterprise"), t, WRITE, S.country === "XX" ? "" : C.pack().name)); } else if (k.startsWith("site:tpl:v:")) TPLS.v[k.slice(11)] = el.value; else if (k.startsWith("site:tpl:g:")) TPLS.grid(tplHere()).input(k.slice(11), el.value); else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLInputElement, f = el.files?.[0]; if (el.dataset?.["file"] === "fk:pic" && f) IPIC.file(f); else if (el.dataset && toolHere()) TOOLS.change(el, t); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, w = el.dataset?.["set"]; if (w === "country") { S.country = el.value; keepSite(); panel(); redraw(); } else if (w === "languages") void speak(el.value).then((ok) => { if (ok) { keepSite(); panel(); } redraw(); document.getElementById("wsSetLang")?.closest("label")?.querySelector("button")?.focus(); }); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.tagName === "SELECT" && el.dataset?.["in"]?.startsWith("dx:") && DOCS.input(docsHost(), el.dataset["in"].slice(3), el.value) === "draw") { if (el.dataset["in"] === "dx:code") { CODE = el.value; keepSite(); } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });
-  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["in"] ?? ""; if (k === "nl:lang") { act(`nl:lang:${el.value}`); return; } if (k === "fk:svc" || k === "fk:st" || k === "fk:sort") { if (k === "fk:svc") FB.service = el.value; else if (k === "fk:st") FB.status = el.value; else FB.sort = el.value as BoardFilters["sort"]; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });   // typing on the blog is kept without drawing again
+  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["in"] ?? ""; if (k === "nl:lang") { act(`nl:lang:${el.value}`); return; } if (k === "fk:svc" || k === "fk:kindof" || k === "fk:st" || k === "fk:sort") { if (k === "fk:svc") FB.service = el.value; else if (k === "fk:st") FB.status = el.value; else if (k === "fk:kindof") FB.kind = el.value; else FB.sort = el.value as BoardFilters["sort"]; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });   // typing on the blog is kept without drawing again
   document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "dx:ask") { e.preventDefault(); act("dx:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "chat") { e.preventDefault(); act("site:cb:send"); return; } if (e.key === "Enter" && (el.dataset?.["in"] === "site:ask" || el.dataset?.["in"] === "site:track")) { e.preventDefault(); act(el.dataset["in"]!); return; } });
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el.dataset?.["obIn"] !== undefined && lateReady()) ORBIT.typed(el.id, el.value); });
   document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && el.dataset?.["obIn"] !== undefined) { e.preventDefault(); act(el.id === "obBudget" ? "ob:budget" : "ob:now"); } });

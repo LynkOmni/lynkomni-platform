@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Innehåller",
   "whm_rule": "Varje märke är ett lager eller en butik. En streckad linje är varor som har skickats men inte alla tagits emot ännu.",
   "whm_title": "Lagren på kartan",
-  "whm_way": "På väg in: {in}. På väg ut: {out}."
+  "whm_way": "På väg in: {in}. På väg ut: {out}.",
+  "hb_copy_on": "På en övningskopia",
+  "hb_copy_ready": "{name} arbetar nu på din övningskopia.",
+  "hb_copy_rule": "Appen får det du har kryssat för, men på en kopia med påhittade poster. Ingen får meddelanden, inga pengar flyttas och kopian upphör av sig själv efter {n} dagar.",
+  "hb_copy_try": "Prova på en övningskopia",
+  "hb_terms_yes": "Jag har läst appens villkor och godkänner dem.",
+  "hb_w_copy_many": "För många övningskopior samtidigt. Stoppa en först.",
+  "hb_w_terms": "Läs först appens villkor och kryssa i rutan."
  }
 }

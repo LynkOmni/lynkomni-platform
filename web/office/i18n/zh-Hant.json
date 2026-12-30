@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -14721,6 +14721,13 @@
   "whm_holds": "庫存",
   "whm_rule": "每個標記是一個倉庫或門市。虛線表示已寄出但尚未全部收到的貨物。",
   "whm_title": "地圖上的倉庫",
-  "whm_way": "運入途中：{in}。運出途中：{out}。"
+  "whm_way": "運入途中：{in}。運出途中：{out}。",
+  "hb_copy_on": "正在練習副本上使用",
+  "hb_copy_ready": "{name} 現在正在您的練習副本上運作。",
+  "hb_copy_rule": "應用程式會得到您勾選的權限，但只用於裝有虛構記錄的副本。不會聯絡任何人，也不會動用任何錢，副本在 {n} 天後自動結束。",
+  "hb_copy_try": "在練習副本上試用",
+  "hb_terms_yes": "我已閱讀該應用程式的條款並同意。",
+  "hb_w_copy_many": "同時使用的練習副本太多。請先停止一個。",
+  "hb_w_terms": "請先閱讀該應用程式的條款並勾選方框。"
  }
 }

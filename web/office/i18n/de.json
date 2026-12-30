@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Bestand",
   "whm_rule": "Jede Markierung ist ein Lager oder ein Geschäft. Eine gestrichelte Linie zeigt Ware, die verschickt, aber noch nicht vollständig angekommen ist.",
   "whm_title": "Lager auf der Karte",
-  "whm_way": "Unterwegs hierher: {in}. Unterwegs von hier: {out}."
+  "whm_way": "Unterwegs hierher: {in}. Unterwegs von hier: {out}.",
+  "hb_copy_on": "Auf einer Übungskopie",
+  "hb_copy_ready": "{name} arbeitet jetzt auf Ihrer Übungskopie.",
+  "hb_copy_rule": "Die App bekommt, was Sie angekreuzt haben, aber nur auf einer Kopie mit erfundenen Einträgen. Niemand wird angeschrieben, kein Geld bewegt sich, und die Kopie endet nach {n} Tagen von selbst.",
+  "hb_copy_try": "Mit einer Übungskopie ausprobieren",
+  "hb_terms_yes": "Ich habe die Bedingungen der App gelesen und stimme zu.",
+  "hb_w_copy_many": "Zu viele Übungskopien gleichzeitig. Beenden Sie zuerst eine.",
+  "hb_w_terms": "Lesen Sie zuerst die Bedingungen der App und kreuzen Sie das Kästchen an."
  }
 }

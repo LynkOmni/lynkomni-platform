@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Contém",
   "whm_rule": "Cada marca é um armazém ou uma loja. Uma linha tracejada é mercadoria enviada e ainda não recebida por completo.",
   "whm_title": "Armazéns no mapa",
-  "whm_way": "A caminho daqui: {in}. A sair daqui: {out}."
+  "whm_way": "A caminho daqui: {in}. A sair daqui: {out}.",
+  "hb_copy_on": "Numa cópia de treino",
+  "hb_copy_ready": "{name} trabalha agora na sua cópia de treino.",
+  "hb_copy_rule": "A aplicação recebe o que assinalou, mas numa cópia com registos inventados. Ninguém recebe mensagens, nenhum dinheiro se move e a cópia termina sozinha após {n} dias.",
+  "hb_copy_try": "Experimentar numa cópia de treino",
+  "hb_terms_yes": "Li as condições da aplicação e aceito.",
+  "hb_w_copy_many": "Demasiadas cópias de treino ao mesmo tempo. Pare uma primeiro.",
+  "hb_w_terms": "Leia primeiro as condições da aplicação e assinale a caixa."
  }
 }

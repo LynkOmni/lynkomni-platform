@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u redak, dodajte retke ili ih zalijepite iz proračunske tablice.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Sadrži",
   "whm_rule": "Svaka oznaka je skladište ili trgovina. Isprekidana crta je roba koja je poslana, a još nije sva primljena.",
   "whm_title": "Skladišta na karti",
-  "whm_way": "Na putu ovamo: {in}. Na putu odavde: {out}."
+  "whm_way": "Na putu ovamo: {in}. Na putu odavde: {out}.",
+  "hb_copy_on": "Na kopiji za vježbu",
+  "hb_copy_ready": "{name} sada radi na vašoj kopiji za vježbu.",
+  "hb_copy_rule": "Aplikacija dobiva ono što ste označili, ali na kopiji s izmišljenim zapisima. Nikome se ne piše, novac se ne kreće, a kopija završava sama nakon {n} dana.",
+  "hb_copy_try": "Isprobaj na kopiji za vježbu",
+  "hb_terms_yes": "Pročitao sam uvjete aplikacije i slažem se.",
+  "hb_w_copy_many": "Previše kopija za vježbu odjednom. Prvo zaustavite jednu.",
+  "hb_w_terms": "Prvo pročitajte uvjete aplikacije i označite polje."
  }
 }

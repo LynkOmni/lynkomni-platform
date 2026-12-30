@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Kuqukethe",
   "whm_rule": "Uphawu ngalunye luyinqolobane noma isitolo. Umugqa onqamukile yizimpahla ezithunyelwe ezingakatholakali zonke.",
   "whm_title": "Izinqolobane kumephu",
-  "whm_way": "Ezindleleni ezingenayo: {in}. Ezindleleni eziphumayo: {out}."
+  "whm_way": "Ezindleleni ezingenayo: {in}. Ezindleleni eziphumayo: {out}.",
+  "hb_copy_on": "Kukhophi yokuzilolonga",
+  "hb_copy_ready": "I-{name} manje isebenza kukhophi yakho yokuzilolonga.",
+  "hb_copy_rule": "Uhlelo lokusebenza luthola lokho okuthikhile, kodwa kukhophi enamarekhodi aqanjiwe. Akekho obhalelwayo, ayikho imali ehambayo, futhi ikhophi iziphelela ngokwayo ngemva kwezinsuku ezingu-{n}.",
+  "hb_copy_try": "Zama kukhophi yokuzilolonga",
+  "hb_terms_yes": "Ngiyifundile imigomo yohlelo lokusebenza futhi ngiyavuma.",
+  "hb_w_copy_many": "Maningi kakhulu amakhophi okuzilolonga ngesikhathi esisodwa. Qala umise eyodwa.",
+  "hb_w_terms": "Qala ufunde imigomo yohlelo lokusebenza bese uthikha ibhokisi."
  }
 }

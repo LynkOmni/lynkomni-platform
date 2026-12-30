@@ -31,6 +31,8 @@ class Hub:
         from services.hub_money import Money
         s.money = Money(s)
         from services.hub_care import HubCare
+        from services.hub_copy import HubCopy
+        s.copy = HubCopy(s)                                    # an app tried on a practice copy of the business, and the terms a business said yes to
         s.care = HubCare(s)                                    # what stands beside the list: saved, asked, helped, left, and the developer's totals
     def _row(s, app):
         r = s.db.execute("select state,live,draft,mark,looked_at,version,stopped_why from hb_apps where app=?", (app,)).fetchone()
@@ -169,7 +171,7 @@ class Hub:
         try: live = s._row(app)["live"] or {"permissions": {}}
         except KeyError: live = {"permissions": {}}
         if not s.in_(app, business) or not set(scopes) <= set(live["permissions"]): raise PermissionError("join the app on LynkHub first: only what was looked at can be allowed")
-    def join(s, business, app, by, scopes, price=None, now=None, trial=False):
+    def join(s, business, app, by, scopes, price=None, now=None, trial=False, terms=None):
         """The owner or a manager says yes to each permission by name. What the app cannot work without has to be among them; the rest is their choice."""
         s._runs(business, by); why = s.may_join(business, app); t = _now(now)
         if why: raise PermissionError(why)
@@ -183,16 +185,18 @@ class Hub:
         plans = [] if o else [{"cents": q["cents"], "period": q["period"]} for q in (page.get("more") or {}).get("plans", [])]
         if not trial and price in plans: agreed = price                          # one of the further plans, chosen as it is shown
         if not trial and agreed and price != agreed: raise ValueError("the price has to be agreed as it is shown")
+        s.copy.terms(business, app, by, page, s._row(app)["version"], terms, t)
         s.db.execute("insert or replace into hb_joined values(?,?,?,?,?,0,null,?)", (app, business, by, t, t + H["trial"]["days"] * DAY if trial else None, json.dumps(agreed) if agreed and not trial else None)); s.db.commit()
+        if not trial and s.db.execute("select 1 from hb_copies where app=? and business=?", (app, business)).fetchone(): s.copy.end(business, app, by, now)      # the real thing takes its place
         if old: s.dev.take_back(business, app, None, now)                         # joined again: only what is said yes to now
         s.dev.allow(business, app, scopes, by, now); s.dev._fact("hub.app.joined", now, app_id=app, trial=trial, scopes=scopes)
         return {"trial_ends": t + H["trial"]["days"] * DAY if trial else None, "price": None if trial else agreed, "charged": False}
-    def join_many(s, businesses, app, by, scopes, price=None, now=None):
+    def join_many(s, businesses, app, by, scopes, price=None, now=None, terms=None):
         """One yes for every business of a group: all of them or none, and only those this person runs."""
         for b in businesses:
             s._runs(b, by); why = s.may_join(b, app)
             if why: raise PermissionError(f"{b}: {why}")
-        return {b: s.join(b, app, by, scopes, price, now) for b in dict.fromkeys(businesses)}
+        return {b: s.join(b, app, by, scopes, price, now, terms=terms) for b in dict.fromkeys(businesses)}
     def joined(s, business):
         out = []
         for app, at, ends, price in s.db.execute("select app,at,trial_ends,price from hb_joined where business=? and left is null order by at", (business,)).fetchall():
@@ -303,6 +307,7 @@ class Hub:
         if first[0] == person: raise PermissionError("a second, different person removes an app")
         s._move(app, "removed", now, stopped_why=why); s._note(app, person, "removed", why, note, now)
         for (b,) in s.db.execute("select business from hb_joined where app=? and left is null", (app,)).fetchall(): s._out(b, app, t)
+        s.copy.close(app, now)
         for r in s.dev.rules.of(app): s.dev.rules.set_state(r["rule"], s.dev._app(app)["owner"], "stopped", now)
         s._tell(app, "hub_removed", why=why); return "removed"
     def appeal(s, app, by, words, now=None):
@@ -321,7 +326,7 @@ class Hub:
     # ---- the clock
     def tick(s, now=None):
         """Leave notices again, trials that end, answers that are late, and apps whose check is a year old."""
-        t = _now(now); s._send_leaves(t); s.money.tick(t); s.care.tidy(t)
+        t = _now(now); s._send_leaves(t); s.money.tick(t); s.care.tidy(t); s.copy.tidy(t)
         for app, b, ends, told in s.db.execute("select app,business,trial_ends,told from hb_joined where left is null and trial_ends is not null").fetchall():
             if ends <= t: s._out(b, app, t); s._say(b, "hub_trial_ended", app)
             elif not told and ends - t <= H["trial"]["tell_before_days"] * DAY: s.db.execute("update hb_joined set told=1 where app=? and business=?", (app, b)); s._say(b, "hub_trial_ends", app)

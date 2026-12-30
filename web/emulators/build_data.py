@@ -320,6 +320,11 @@ def language_packs(emulator):
                 import re
                 with open(os.path.join(ROOT, "ts", "src", "savedsample.generated.ts"), encoding="utf-8") as f:
                     keep &= imported_literals(emulator) | set(re.findall(r'"(lb_[a-z0-9_]+)"', f.read()))
+            elif "blogdesk" not in imported_modules(emulator):   # a reader's pages: never the staff desk's words (ts/src/blogdesk.ts)
+                import re
+                src = imported_sources(emulator)
+                begin = tuple(re.findall(r"`(lb_[a-z0-9_]*_)\$\{", src))
+                keep = {k for k in keep if k in imported_literals(emulator) or k.startswith(begin)}
             if not imports_part(emulator, "savedposts.ts"):
                 keep = {k for k in keep if not k.startswith("lb_sv_") or k in imported_literals(emulator)}
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}

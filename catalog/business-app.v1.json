@@ -1590,7 +1590,6 @@
    "blueprint": "SAVER everywhere 4",
    "items": [
     "discounts",
-    "effect",
     "try"
    ],
    "path": "/business/settings/saver"

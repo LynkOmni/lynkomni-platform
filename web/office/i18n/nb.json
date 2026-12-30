@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Inneholder",
   "whm_rule": "Hvert merke er et lager eller en butikk. En stiplet linje er varer som er sendt, men ikke alle mottatt ennå.",
   "whm_title": "Lagrene på kartet",
-  "whm_way": "På vei inn: {in}. På vei ut: {out}."
+  "whm_way": "På vei inn: {in}. På vei ut: {out}.",
+  "hb_copy_on": "På en øvingskopi",
+  "hb_copy_ready": "{name} arbeider nå på øvingskopien din.",
+  "hb_copy_rule": "Appen får det du har krysset av, men på en kopi med oppdiktede oppføringer. Ingen får melding, ingen penger flyttes, og kopien slutter av seg selv etter {n} dager.",
+  "hb_copy_try": "Prøv på en øvingskopi",
+  "hb_terms_yes": "Jeg har lest vilkårene til appen og godtar dem.",
+  "hb_w_copy_many": "For mange øvingskopier samtidig. Stopp en først.",
+  "hb_w_terms": "Les først vilkårene til appen og kryss av i ruten."
  }
 }

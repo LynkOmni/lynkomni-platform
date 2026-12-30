@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Contiene",
   "whm_rule": "Ogni segno è un magazzino o un negozio. Una linea tratteggiata è merce spedita e non ancora ricevuta del tutto.",
   "whm_title": "I magazzini sulla mappa",
-  "whm_way": "In arrivo: {in}. In partenza: {out}."
+  "whm_way": "In arrivo: {in}. In partenza: {out}.",
+  "hb_copy_on": "Su una copia di prova",
+  "hb_copy_ready": "{name} ora lavora sulla sua copia di prova.",
+  "hb_copy_rule": "L’app riceve ciò che ha spuntato, ma su una copia con dati inventati. Non si scrive a nessuno, non si muove denaro e la copia finisce da sola dopo {n} giorni.",
+  "hb_copy_try": "Prova su una copia di prova",
+  "hb_terms_yes": "Ho letto le condizioni dell’app e le accetto.",
+  "hb_w_copy_many": "Troppe copie di prova insieme. Prima ne fermi una.",
+  "hb_w_terms": "Legga prima le condizioni dell’app e spunti la casella."
  }
 }

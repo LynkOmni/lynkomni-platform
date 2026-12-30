@@ -14714,5 +14714,12 @@
  "cc_rw_eg_was": "Hello Kofi, your parcel A-1042 is on its way to you and will arrive on Friday.",
  "cc_rw_eg_shorter": "Kofi, parcel A-1042 arrives on Friday.",
  "cc_rw_eg_friendlier": "Hello Kofi, thank you for waiting! Your parcel A-1042 is on its way to you and will arrive on Friday.",
- "cc_rw_use": "Use these words"
+ "cc_rw_use": "Use these words",
+ "hb_copy_try": "Try on a practice copy",
+ "hb_copy_rule": "The app gets what you ticked, on a copy with made-up records. Nobody is written to, no money moves, and the copy ends by itself after {n} days.",
+ "hb_copy_on": "On a practice copy",
+ "hb_copy_ready": "{name} now works on your practice copy.",
+ "hb_terms_yes": "I have read the app's terms and agree.",
+ "hb_w_terms": "Read the app's terms and tick the box first.",
+ "hb_w_copy_many": "Too many practice copies at once. Stop one first."
 }

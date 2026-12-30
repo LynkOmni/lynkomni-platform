@@ -195,7 +195,7 @@ export class DeviceKeyboard {
   private draw(): void {
     if (!this.el) return;
     const k = this.kind(), t = this.t, lang = this.lang(), own = (K.languages[lang] ?? "latin") !== "latin" || ["ja", "zh-Hans", "zh-Hant"].includes(lang);
-    const keyBtn = (c: string): string => `<button type="button" class="lkb-k" data-kb="${kbEsc(c)}" tabindex="-1">${kbEsc(c)}</button>`;
+    const keyBtn = (c: string): string => `<button type="button" class="lkb-k${/[\u0b80-\u0bff]/.test(c) ? " lkb-broad" : ""}" data-kb="${kbEsc(c)}" tabindex="-1">${kbEsc(c)}</button>`;
     // buttons only: the keys are reached with the arrows and OK, like a real kiosk or TV keyboard
     const s = this.screen(), keysOnly = !!(s && (s.dataset["touch"] === "no" || s.closest('[data-touch="no"]')));
     const pad = k === "number" || k === "phone";

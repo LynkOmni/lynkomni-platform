@@ -32,8 +32,16 @@ class ChatModel:
         self.port, self.max_tokens, self.timeout, self.program = port, max_tokens, timeout, program
         self.open = urllib.request.build_opener(urllib.request.ProxyHandler({}))      # never through a proxy
 
+    @property
+    def sees(self):
+        """Whether the model that runs here was started with the part that sees pictures."""
+        return self.program is not None and bool(self.program.eye)
+
     def ask(self, prompt, more=None):
-        body = {"messages": ([{"role": "system", "content": prompt["system"]}] if prompt["system"] else []) + prompt["messages"], "temperature": 0.3, "max_tokens": self.max_tokens, "stream": True, "chat_template_kwargs": {"enable_thinking": False}, **(more or {})}
+        said = prompt["messages"]
+        if prompt.get("picture"):                                              # a "data:" address of this very picture, never one of the web
+            said = said[:-1] + [{**said[-1], "content": [{"type": "image_url", "image_url": {"url": prompt["picture"]}}, {"type": "text", "text": said[-1]["content"]}]}]
+        body = {"messages": ([{"role": "system", "content": prompt["system"]}] if prompt["system"] else []) + said, "temperature": 0.3, "max_tokens": self.max_tokens, "stream": True, "chat_template_kwargs": {"enable_thinking": False}, **(more or {})}
         req, self.cut = request(self, body), False                                     # cut: the longest answer allowed was reached before the model was done
         with self.open.open(req, timeout=self.timeout) as r:
             for line in r:
@@ -47,13 +55,14 @@ class ChatModel:
                     yield piece
 
 
-def answer(chat, model, subject, lang_name, name, place, records=(), stopped=lambda: False, shown=lambda chat: None, own=""):
+def answer(chat, model, subject, lang_name, name, place, records=(), stopped=lambda: False, shown=lambda chat: None, own="", picture=None):
     """Writes one answer into the chat. stopped(): the person's Stop; shown(chat): called whenever new checked words may be drawn. A machine that
     fails in the middle leaves what was checked so far and says so, and an answer that grew too long stops after its last whole sentence, so the
-    person can let it go on. own: the person's own words on how to answer (rian_chat.own_words). {"answered", "why"}."""
+    person can let it go on. picture: the "data:" address of the one the question is about. own: the person's own words on how to answer (rian_chat.own_words). {"answered", "why"}."""
     why = None
     try:
-        for piece in model.ask(rian_chat.prompt(chat, lang_name, records, None, own)):
+        ask = rian_chat.prompt(chat, lang_name, records, None, own)
+        for piece in model.ask({**ask, "picture": picture} if picture else ask):
             if stopped():
                 rian_chat.stop(chat)
                 break

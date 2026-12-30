@@ -4,7 +4,7 @@
  "rule": "The smallest model that can do it answers first: Zap, then Flex on the person's own device, then Volt. Crux starts only when the person asks for it after seeing what it uses. The customer's own computers come before LynkOmni's server and never count. Zap is never switched off, so there is always an answer or a next step. Nothing is ever charged by itself above a plan.",
  "models": ["zap", "flex", "volt", "crux"],
  "own_places": ["business_computer", "organisation_server"],
- "kinds": {"chat": "flex", "write": "flex", "ideas": "flex", "translate": "flex", "simpler": "flex", "summarise": "flex", "document": "volt", "study": "flex", "compare": "volt"},
+ "kinds": {"chat": "flex", "write": "flex", "ideas": "flex", "translate": "flex", "simpler": "flex", "summarise": "flex", "document": "volt", "picture": "volt", "study": "flex", "compare": "volt"},
  "flex_pages_max": 5,
  "plans": {
   "free": {"volt_day": 3, "crux_month": 0, "pages": 5, "own_computers": 0, "controls": ["on"], "history_days": 30},

@@ -142,10 +142,12 @@ def publish(folder, langs, only=None, before=None, date=None, jobs=2):
     addr = load("catalog", "addresses.v1.json"); folders = [""] + ["/" + SF.lang_url(ORIGIN, l)[len(ORIGIN) + 1:] for l in all_langs if l != "en"]
     rules = [f"{f}{a} {f}{b} 301" for f in folders for a, b in addr["redirects"].items()] + [f"{f}{g} {f}/404.html 410" for f in folders for g in addr["system"]["gone"]["paths"]]
     rules += [f"{f}{p}/features/* /_lynk/shell.html 200" for f in folders for p in reg if reg[p]["kind"] == "product"]                  # one line of a plan table each: opened by the app, never offered to search
+    private = [re.sub(r"\{[^}]*\}", "*", p) for p in addr["website_private_paths"]["paths"]]                                                    # search, one idea, a letter's own link: drawn by the app, never indexed
+    rules += [f"{f}{p} /_lynk/shell.html 200" for f in folders for p in private]
     write("_redirects", "# Permanent moves, pages removed for good, and the plan-feature pages the app draws (catalog/addresses.v1.json).\n" + "\n".join(rules) + "\n")
     from core import pagesafety, storage
     safe = {**storage.public_headers(), **{k: v for k, v in pagesafety.HEADERS.items() if k != "Content-Security-Policy"}, "Content-Security-Policy": "frame-ancestors 'none'; upgrade-insecure-requests"}
-    write("_headers", "/*\n" + "".join(f"  {k}: {v}\n" for k, v in safe.items()) + "/_lynk/*\n  Cache-Control: public, max-age=31536000, immutable\n/_lynk/shell.html\n  Cache-Control: no-cache\n/_lynk/pages.json\n  Cache-Control: no-cache\n/sw.js\n  Cache-Control: no-cache\n")
+    write("_headers", "/*\n" + "".join(f"  {k}: {v}\n" for k, v in safe.items()) + "".join(f"{f}{p}\n  X-Robots-Tag: noindex\n" for f in folders for p in private) + "/_lynk/*\n  Cache-Control: public, max-age=31536000, immutable\n/_lynk/shell.html\n  Cache-Control: no-cache\n/_lynk/pages.json\n  Cache-Control: no-cache\n/sw.js\n  Cache-Control: no-cache\n")
     return {"pages": sum(len(g) - 1 for g in drawn.values()), "sitemaps": len(maps), "changed": len(changed)}
 
 

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -14721,6 +14721,13 @@
   "whm_holds": "库存",
   "whm_rule": "每个标记是一个仓库或门店。虚线表示已发出但尚未全部收到的货物。",
   "whm_title": "地图上的仓库",
-  "whm_way": "运入途中：{in}。运出途中：{out}。"
+  "whm_way": "运入途中：{in}。运出途中：{out}。",
+  "hb_copy_on": "正在练习副本上使用",
+  "hb_copy_ready": "{name} 现在正在您的练习副本上工作。",
+  "hb_copy_rule": "应用会得到您勾选的权限，但只用于装有虚构记录的副本。不会联系任何人，也不会动用任何钱，副本在 {n} 天后自动结束。",
+  "hb_copy_try": "在练习副本上试用",
+  "hb_terms_yes": "我已阅读该应用的条款并同意。",
+  "hb_w_copy_many": "同时使用的练习副本太多。请先停止一个。",
+  "hb_w_terms": "请先阅读该应用的条款并勾选方框。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Berisi",
   "whm_rule": "Setiap tanda adalah gudang atau toko. Garis putus berarti barang sudah dikirim tetapi belum semuanya diterima.",
   "whm_title": "Gudang di peta",
-  "whm_way": "Dalam perjalanan masuk: {in}. Dalam perjalanan keluar: {out}."
+  "whm_way": "Dalam perjalanan masuk: {in}. Dalam perjalanan keluar: {out}.",
+  "hb_copy_on": "Pada salinan latihan",
+  "hb_copy_ready": "{name} sekarang bekerja pada salinan latihan Anda.",
+  "hb_copy_rule": "Aplikasi mendapat apa yang Anda centang, tetapi pada salinan berisi catatan rekaan. Tidak ada yang dikirimi pesan, tidak ada uang yang bergerak, dan salinan berakhir sendiri setelah {n} hari.",
+  "hb_copy_try": "Coba pada salinan latihan",
+  "hb_terms_yes": "Saya sudah membaca ketentuan aplikasi dan setuju.",
+  "hb_w_copy_many": "Terlalu banyak salinan latihan sekaligus. Hentikan satu dulu.",
+  "hb_w_terms": "Baca dulu ketentuan aplikasi lalu centang kotaknya."
  }
 }

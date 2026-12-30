@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "İçindeki",
   "whm_rule": "Her işaret bir depo veya mağazadır. Kesikli çizgi, gönderilmiş ama henüz tamamı teslim alınmamış mallardır.",
   "whm_title": "Haritada depolar",
-  "whm_way": "Buraya yolda: {in}. Buradan yolda: {out}."
+  "whm_way": "Buraya yolda: {in}. Buradan yolda: {out}.",
+  "hb_copy_on": "Alıştırma kopyasında",
+  "hb_copy_ready": "{name} artık alıştırma kopyanızda çalışıyor.",
+  "hb_copy_rule": "Uygulama işaretlediklerinizi alır, ama uydurma kayıtlar içeren bir kopyada. Kimseye yazılmaz, para hareket etmez ve kopya {n} gün sonra kendiliğinden biter.",
+  "hb_copy_try": "Alıştırma kopyasında dene",
+  "hb_terms_yes": "Uygulamanın koşullarını okudum ve kabul ediyorum.",
+  "hb_w_copy_many": "Aynı anda çok fazla alıştırma kopyası var. Önce birini durdurun.",
+  "hb_w_terms": "Önce uygulamanın koşullarını okuyun ve kutuyu işaretleyin."
  }
 }

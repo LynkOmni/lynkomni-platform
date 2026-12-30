@@ -178,9 +178,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "3585c6c518256ad8d5e604d78e1d20b9fbb448ecb99afc6a053c1027d27126b1",
-   "retranslated": 20,
-   "texts": 543
+   "fingerprint": "846abf97ad9d5fc33f6e3d4bde40a99cc6de02cbef722a9311b193e18b78347a",
+   "retranslated": 31,
+   "texts": 574
   },
   "counter-tablet": {
    "checks": [
@@ -277,7 +277,7 @@
    ],
    "date": "2026-12-30",
    "fingerprint": "0613e34c27af91296c00434cc234b76fc6de0e1a0055f808619ee84c1187f6e1",
-   "retranslated": 81,
+   "retranslated": 1,
    "texts": 167
   },
   "help-center": {
@@ -303,10 +303,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "eb5fd1376e38cf084d55da3bd38a3e51e26e8f5ba47e10aa5023eab0cf96d9d8",
-   "retranslated": 0,
-   "texts": 102
+   "date": "2026-12-30",
+   "fingerprint": "e66a00196090b4971ba557355cb6049930937e1b6baf56e41367456c784a5ec2",
+   "retranslated": 28,
+   "texts": 130
   },
   "kitchen-screen": {
    "checks": [
@@ -514,9 +514,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "29ac4f500f517bfc59bd9cc59b5e9062a6fc180ba96f19f014ea38aaab3acedb",
-   "retranslated": 10,
-   "texts": 14716
+   "fingerprint": "6701f7f0363b058fa4295fe445a2f40645d72ca13fd47f8c564893ef3e9c84b8",
+   "retranslated": 0,
+   "texts": 14723
   },
   "outlink": {
    "checks": [
@@ -668,9 +668,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "c7ffcb106b17f753df49f47d23884cfd5dc32ed902c04ffb19180adb96838a10",
-   "retranslated": 1,
-   "texts": 470
+   "fingerprint": "7189a44d60f36b6d0ff59655d563ef18e8c9565c6604ef11202752a016a533a2",
+   "retranslated": 39,
+   "texts": 509
   },
   "rider-phone": {
    "checks": [
@@ -906,9 +906,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "0de01baaea69576883fb1381c28ce5e28899e704f857f5d5386a9da3feac5cd4",
-   "retranslated": 4,
-   "texts": 1227
+   "fingerprint": "c4a2750d4e9d6415fc7b3074b3b6039a577984f858240fcc77f285efd0ebba74",
+   "retranslated": 78,
+   "texts": 1304
   },
   "work": {
    "checks": [

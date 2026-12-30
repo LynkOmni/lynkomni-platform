@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añada todas las cuentas que necesite: escriba una por fila, añada filas o péguelas desde una hoja de cálculo.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Contiene",
   "whm_rule": "Cada marca es un almacén o una tienda. Una línea discontinua es mercancía enviada que aún no se ha recibido por completo.",
   "whm_title": "Almacenes en el mapa",
-  "whm_way": "En camino hacia aquí: {in}. En camino desde aquí: {out}."
+  "whm_way": "En camino hacia aquí: {in}. En camino desde aquí: {out}.",
+  "hb_copy_on": "En una copia de práctica",
+  "hb_copy_ready": "{name} ya trabaja en su copia de práctica.",
+  "hb_copy_rule": "La aplicación recibe lo que ha marcado, pero en una copia con registros inventados. No se escribe a nadie, no se mueve dinero y la copia termina sola después de {n} días.",
+  "hb_copy_try": "Probar en una copia de práctica",
+  "hb_terms_yes": "He leído las condiciones de la aplicación y las acepto.",
+  "hb_w_copy_many": "Demasiadas copias de práctica a la vez. Detenga una primero.",
+  "hb_w_terms": "Lea primero las condiciones de la aplicación y marque la casilla."
  }
 }

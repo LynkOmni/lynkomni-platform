@@ -4,6 +4,6 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-for (const tool of ["vote-check", "track-pass"]) test(`${tool}: the published file is the present one`, () => {
+for (const tool of ["vote-check", "track-pass", "helper-check", "editor"]) test(`${tool}: the published file is the present one`, () => {
   const r = spawnSync(process.execPath, [fileURLToPath(new URL(`../../../sdk/${tool}/build.mjs`, import.meta.url)), "--check"], { encoding: "utf8" }); assert.equal(r.status, 0, r.stderr);
 });

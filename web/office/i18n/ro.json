@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Conține",
   "whm_rule": "Fiecare semn este un depozit sau un magazin. O linie întreruptă înseamnă marfă trimisă și încă neprimită în întregime.",
   "whm_title": "Depozitele pe hartă",
-  "whm_way": "Pe drum încoace: {in}. Pe drum de aici: {out}."
+  "whm_way": "Pe drum încoace: {in}. Pe drum de aici: {out}.",
+  "hb_copy_on": "Pe o copie de exersare",
+  "hb_copy_ready": "{name} lucrează acum pe copia dumneavoastră de exersare.",
+  "hb_copy_rule": "Aplicația primește ce ați bifat, dar pe o copie cu înregistrări inventate. Nu se scrie nimănui, nu se mișcă bani, iar copia se încheie singură după {n} zile.",
+  "hb_copy_try": "Încercați pe o copie de exersare",
+  "hb_terms_yes": "Am citit condițiile aplicației și sunt de acord.",
+  "hb_w_copy_many": "Prea multe copii de exersare deodată. Opriți una mai întâi.",
+  "hb_w_terms": "Citiți mai întâi condițiile aplicației și bifați caseta."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "cf69ab61105e66438a9c360ccb8bc4b719df9537e4fa5c1b0cc6df98eca0db73",
+ "source_sha256": "8f0aa17c438a06a11ed0065dd868638e5812a6d56a020fa66b91392febed2da2",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -14721,6 +14721,13 @@
   "whm_holds": "Yana ɗauke da",
   "whm_rule": "Kowace alama ma'aji ce ko shago. Layi mai yankewa kaya ne da aka aika kuma ba a karɓi duka ba tukuna.",
   "whm_title": "Ma'ajiyoyi a kan taswira",
-  "whm_way": "A hanyar shigowa: {in}. A hanyar fita: {out}."
+  "whm_way": "A hanyar shigowa: {in}. A hanyar fita: {out}.",
+  "hb_copy_on": "A kan kwafin gwaji",
+  "hb_copy_ready": "{name} yana aiki yanzu a kan kwafin gwajinku.",
+  "hb_copy_rule": "Manhajar tana samun abin da kuka yi wa alama, amma a kan kwafi mai bayanan ƙage. Ba a rubuta wa kowa, kuɗi ba ya motsi, kuma kwafin yana ƙarewa da kansa bayan kwanaki {n}.",
+  "hb_copy_try": "Gwada a kan kwafin gwaji",
+  "hb_terms_yes": "Na karanta sharuɗɗan manhajar kuma na yarda.",
+  "hb_w_copy_many": "Kwafin gwaji sun yi yawa a lokaci guda. Da farko ku tsayar da ɗaya.",
+  "hb_w_terms": "Da farko ku karanta sharuɗɗan manhajar ku yi wa akwatin alama."
  }
 }
