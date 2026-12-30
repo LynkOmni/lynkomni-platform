@@ -6,7 +6,7 @@ import { MpScene, mpMppOf } from "./mapdraw.js";
 import type { MpOver, MpPicture, MpPin } from "./mapdraw.js";
 import { MAP_REG } from "./map.generated.js";
 import { MAP_STYLES } from "./mapstyle.generated.js";
-import { mpAlong, mpBearing, mpBorder, mpClock, mpDecimal, mpDegrees, mpGrid, mpHere, mpOffsetMin, mpPlus, mpRead, mpSun, mpTurn } from "./mapgeo.js";
+import { mpAlong, mpBearing, mpBorder, mpClock, mpDecimal, mpDegrees, mpGrid, mpHere, mpOffsetMin, mpPlus, mpParts, mpRead, mpSent, mpSun, mpTurn } from "./mapgeo.js";
 import type { MpHere, MpPack, MpStyle } from "./mapgeo.js";
 import { MpGuide } from "./mapnet.js";
 import type { MpAsk, MpChoice, MpMode, MpNow, MpReportKind, MpRoute, MpStep, MpVehicle } from "./mapnet.js";
@@ -225,6 +225,11 @@ export class MapView {
     for (const x of this.names.find(q, "en", 8)) { const s = this.town.get(x.id); if (s) { const c = this.names.places.get(x.id)!.kind === "country", t = c ? null : this.land.towns[+x.id.slice(1)]; add({ name: c ? this.land_name(x.id) : x.now, by: x.old ? this.T("mp_once", { name: x.by }) : c ? this.T("mp_country") : this.land_name(t!.cc), ...s }); } }
     if (k.length > 2) for (const r of this.land.city().net.roads.values()) if (r.name && mpFold(r.name).includes(k) && !out.some((o) => mpFold(o.name) === mpFold(r.name!))) { if (out.length > 5) break; add({ name: r.name, by: `${this.T("mp_street")}, Nairobi`, at: this.middleOf(r.id)!, zoom: 16 }); }
     this.found = out.slice(0, 6);
+  }
+  /** Somebody came with a place in hand: it stands in the search box, and below what the map knows of it, the whole address first and then its street and town. */
+  came(hash: string): boolean {
+    const said = mpSent(hash); if (!said) return false; this.go("explore"); for (const p of mpParts(said)) { this.query = p; this.search(); if (this.found.length) break; }
+    this.query = said; const box = this.el.querySelector<HTMLInputElement>(".mp-top input"); if (box) box.value = said; this.results(); return true;
   }
   private results(): void { const el = this.el.querySelector<HTMLElement>(".mp-res"); if (el) el.innerHTML = !this.query.trim() ? "" : this.found.length ? this.found.map((x, i) => `<button type="button" data-act="map:hit:${i}">${this.h.esc(x.name)}<small>${this.h.esc(x.by)}</small></button>`).join("") : `<p>${this.X("mp_nothing")}</p>`; }
   private hit(i: number): void {

@@ -1,0 +1,12 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { Brands, whyNot } from "../src/official.js"; import { FileSql } from "../hosts/node/store.js";
+const B = ["northwind", "northwindmail", "blueharbour"];
+test("names that sound official stay closed, however they are written", () => {
+  for (const n of ["support", "Support", "s.u.p.p.o.r.t", "supp0rt", "5upport", "suppport", "suport", "support1", "24support", "support-team", "mysupport", "supportdesk", "the.support.team", "billing", "bi11ing", "b1lling", "billlng", "adm1n", "admin", "adrnin", "ad.min", "4dmin", "аdmin", "postmaster", "p0stm4ster", "abuse", "abu5e", "security", "secur1ty", "securlty", "noreply", "no-reply", "no.reply", "do_not_reply", "help", "he1p", "legal", "privacy", "press", "hr", "h.r", "it-support", "customer.service", "accounts2027", "webmaster", "verify", "account-recovery", "real-support", "officialsupport", "security.official", "h3llo", "hello", "finance", "financ3", "9illing".replace("9", "b"), "team", "info99"]) assert.equal(whyNot(n, B), "official", n);
+});
+test("a brand inside a name closes it, and a new brand counts at once", () => {
+  for (const n of ["northwind", "north.wind", "n0rthwind", "northwind.support", "kofi.northwind", "northw1nd", "nortthwind", "northvvind", "nоrthwind", "blue-harbour", "blueharb0ur", "team.blueharbour.2027"]) assert.equal(whyNot(n, B), "brand", n);
+  const b = new Brands(new FileSql(":memory:")); assert.equal(whyNot("kofi.quietlake", b.all()), ""); b.add(["Quiet Lake", "x"], 1); assert.deepEqual(b.all(), ["quiet lake"]); assert.equal(whyNot("kofi.quietlake", b.all()), "brand"); assert.equal(whyNot("qu1et_lake7", b.all()), "brand");
+});
+test("ordinary people's names open", () => {
+  for (const n of ["ama.mensah", "kofi", "kofi.boateng", "marketa", "pressley", "billy", "billings", "helena", "helpern", "hrvoje", "italo", "lawrence", "lawson", "infante", "teamo", "johnlegalle", "adminah", "grace.owner", "rootes.jane", "nelson.press", "mail4ama", "tom.sales", "salesh", "welcomeabena", "boardman", "bossman", "ceodora", "carey", "hosta", "devon", "deven.k", "dominic", "newsom", "ruth.newsome", "partnerova", "maria.verifika", "carlos.vega84", "zoe_89", "jose.maria.7", "lena-hoffmann", "tunde2027", "mei.tanaka", "nadia.r", "northern.wind.fan", "blueharry", "li.wei", "ana", "o.brien", "smith1984"]) assert.equal(whyNot(n, B), "", n);
+});

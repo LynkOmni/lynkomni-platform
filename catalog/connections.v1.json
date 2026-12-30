@@ -6,7 +6,8 @@
   "storefront",
   "ads",
   "track",
-  "messages"
+  "messages",
+  "mail"
  ],
  "links": [
   {
@@ -2080,6 +2081,178 @@
    "planned_events": [],
    "consent": "person",
    "build_section": "7B"
+  },
+  {
+   "id": "inv-mail-days",
+   "from": "lynkinv",
+   "to": "mail",
+   "what": "Due invoices and promises to pay stand in the calendar beside the mail, for the people the business chooses",
+   "events": [
+    "InvoiceIssued",
+    "PromiseToPayRecorded"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 4
+  },
+  {
+   "id": "acc-mail-days",
+   "from": "lynkacc",
+   "to": "mail",
+   "what": "Bills to pay and the books' lock date stand in the calendar beside the mail, for the people the business chooses",
+   "events": [
+    "BillRecorded"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 4
+  },
+  {
+   "id": "hr-mail-days",
+   "from": "lynkhr",
+   "to": "mail",
+   "what": "Who is away on which days stands in the calendar beside the mail, never what kind of leave it is",
+   "events": [
+    "LeaveAnswered"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "4B"
+  },
+  {
+   "id": "proj-mail-days",
+   "from": "lynkproject",
+   "to": "mail",
+   "what": "Tasks with a day stand in the calendar beside the mail",
+   "events": [
+    "TaskCreated"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "4B"
+  },
+  {
+   "id": "booking-mail-days",
+   "from": "lynkbooking",
+   "to": "mail",
+   "what": "Bookings stand in the calendar beside the mail, with their time and number, never a guest's name",
+   "events": [
+    "BookingConfirmed",
+    "BookingRescheduled",
+    "BookingCancelled"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 8
+  },
+  {
+   "id": "hr-mail-people",
+   "from": "lynkhr",
+   "to": "mail",
+   "what": "Whoever joins gets a mailbox, whoever is away is not on duty, and whoever leaves hands over; a person confirms every mailbox that is opened or handed over",
+   "events": [
+    "StaffRecordCreated",
+    "LeaveAnswered",
+    "StaffLeft"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "4B"
+  },
+  {
+   "id": "mail-crm-page",
+   "from": "mail",
+   "to": "lynkcrm",
+   "what": "Emails with a customer stand on that customer's page: the subject and the time, never the words, and only from mailboxes that said yes themselves",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 4
+  },
+  {
+   "id": "mail-crm-deals",
+   "from": "mail",
+   "to": "lynkcrm",
+   "what": "A person's own email and calendar are joined to the deals they work on, each only after their own yes in their mail: the subject, the time and who outside took part, never the words",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": 4
+  },
+  {
+   "id": "mail-chat-inbox",
+   "from": "mail",
+   "to": "lynkchat",
+   "what": "The emails of a mailbox several people share stand in the one inbox beside the chats, and one answer counts in both: only for mailboxes the business chose, never a marked or locked email",
+   "events": [
+    "ConversationOpened",
+    "MessagePosted"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 11
+  },
+  {
+   "id": "mail-flow",
+   "from": "mail",
+   "to": "lynkcrm",
+   "what": "An email to a mailbox the business chose can start one of its automations, and an approved automation can leave a prepared email among the drafts of that mailbox; a person sends it. Over goes who wrote and when, never the words",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 11
+  },
+  {
+   "id": "mail-assist",
+   "from": "mail",
+   "to": "lynkassist",
+   "what": "LynkAssist says how many emails wait for a person, shows their last ones with somebody by subject and time and leaves a draft they asked for, only in their own mailbox and only after their own yes there; it never sends",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": 11
+  },
+  {
+   "id": "mail-bell",
+   "from": "mail",
+   "to": "messages",
+   "what": "A person's new mail rings in LynkOmni's bell too, after their own yes in their mail: that mail came, never from whom",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": 11
+  },
+  {
+   "id": "stat-mail-figures",
+   "from": "mail",
+   "to": "lynkstat",
+   "what": "How many emails came, left and still wait for an answer, as three numbers for the whole business, never a mailbox, a person or an address",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 11
+  },
+  {
+   "id": "grow-mail-merge",
+   "from": "mail",
+   "to": "lynkgrow",
+   "what": "One email to many counts in the limit of offers a customer gets in a week, whichever service sent them; kept is only a digest of the address and the day, for a week",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 11
+  },
+  {
+   "id": "crm-mail-known",
+   "from": "lynkcrm",
+   "to": "mail",
+   "what": "Customers and contacts are offered in the To line of an email while a name is typed, and never copied",
+   "events": [
+    "CustomerRecordCreated"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 4
   }
  ],
  "journeys": [

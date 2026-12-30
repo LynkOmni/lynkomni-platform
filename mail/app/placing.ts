@@ -1,0 +1,22 @@
+/** Where data stays, as an owner chooses it: the region now, a move on its way, and in plain words what stays there and what can't. */
+import { Joining } from "./joining.js"; import type { View } from "./laws.js"; import type { Word } from "./words.js"; import type { RegionState } from "../src/region.js";
+interface Place extends RegionState { list: string[]; /** Whether the help with writing works for this company as it is. */ smart: "here" | "away" | "none"; /** The regions in which it would. */ stays: string[] }
+const NAMES: Record<string, Word> = { "": "rg_any", eu: "rg_eu", us: "rg_us" };
+export abstract class Placing extends Joining {
+  private rg: Place | null = null; private rgTo: string | null = null; private rgClock = 0;
+  protected override lawLines(): [string, string, Word, string][] { return this.run!.has["region"] && this.run!.owner ? [...super.lawLines(), ["region", "globe", "rg_title", this.t("rg_row")]] : super.lawLines(); }
+  protected override lawOpens(v: View): void { super.lawOpens(v); clearTimeout(this.rgClock); if (v === "region") { this.rgTo = null; void this.gets<Place>("run.region", {}, (x) => { this.placed(x); }); } }
+  /** While a move is on its way the page looks again by itself. */
+  private placed(x: Place): void { this.rg = x; clearTimeout(this.rgClock); if (x.phase) this.rgClock = setTimeout(() => { if (this.root.isConnected && this.view === "region") void this.ask("run.region").then((a) => { if (this.view !== "region") return; if (a.error) this.placed(x); else { this.placed(a.v as Place); if (!(a.v as Place).phase) this.note = { level: "success", text: this.t("rg_there", { x: this.t(NAMES[(a.v as Place).at]!) }) }; this.draw(); } }); }, 10_000) as unknown as number; }
+  protected override lawChosen(name: string, v: string): boolean { if (name !== "region:to") return super.lawChosen(name, v); this.rgTo = v; this.note = null; this.draw(); this.root.querySelector<HTMLElement>("[data-pick='region:to']")?.focus({ preventScroll: true }); return true; }
+  protected override lawAct(a: string, v: string): boolean {
+    if (a !== "region_go" || this.view !== "region" || !this.rg) return super.lawAct(a, v); const to = this.rgTo; if (to === null || to === this.rg.at) { this.need("", "x_region_same"); return true; }
+    this.proves("region", () => void this.go(a, "run.region.set", { to }, "", async () => { const x = await this.ask("run.region"); if (!x.error) this.placed(x.v as Place); this.rgTo = null; this.note = { level: "success", text: this.t("rg_started") }; })); return true;
+  }
+  protected override lawBody(): string | null {
+    const t = this.t, r = this.rg; if (this.view !== "region") return super.lawBody(); if (!r) return this.note?.level === "error" ? "" : `<p class="hint" role="status">${t("sx_loading")}</p>`; const n = (x: string): string => t(NAMES[x] ?? "rg_any"), to = r.phase === "going" ? r.other! : r.at, pick = this.rgTo ?? r.at, day = (at: number): string => new Date(at).toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" });
+    return `<p class="hint">${t("rg_say")}</p>${r.phase ? `<div class="note">${this.i("globe")}<span>${t("rg_moving", { x: n(to) })}</span></div><div class="readbar"><progress max="${Math.max(1, r.all)}" value="${r.phase === "sweeping" ? r.all || 1 : r.done}" aria-label="${t("rg_done", { a: r.done, b: r.all })}"></progress><b>${r.phase === "sweeping" ? t("rg_sweeping") : r.all ? t("rg_done", { a: r.done, b: r.all }) : t("rg_files", { n: r.files })}</b></div><p class="hint">${t("rg_moving_say")}</p>${r.wrong ? `<div class="note bad">${this.i("warning")}<span>${t("rg_wrong")}</span></div>` : ""}`
+      : `<div class="note">${this.i("check")}<span>${t("rg_now", { x: n(r.at) })}${r.since ? ` ${t("rg_since", { d: day(r.since) })}` : ""}</span></div>${this.pick("region:to", t("rg_where"), ["", ...r.list].map((x): [string, string] => [x, n(x)]), pick, true)}${pick !== r.at ? `<p class="hint">${t("rg_will")}</p>` : ""}<div class="two">${this.btn("region_go", t("rg_go"), true)}</div>`}
+<h3>${t("rg_stays")}</h3><ul class="says4" data-order="fixed" data-why="safety"><li>${t("rg_s1")}</li><li>${t("rg_s2")}</li><li>${t("rg_s3")}</li></ul><h3>${t("rg_leaves")}</h3><ul class="says4" data-order="fixed" data-why="safety"><li>${t("rg_l1")}</li><li>${t("rg_l2")}</li><li>${t("rg_l4")}</li><li>${t("rg_l3")}</li></ul>${r.smart === "none" ? "" : `<h3>${t("rg_smart")}</h3><p class="hint">${(r.phase ? to : pick) === "" || r.stays.includes(r.phase ? to : pick) ? t("rg_smart_on") : t("rg_smart_off")}</p>`}`;
+  }
+}

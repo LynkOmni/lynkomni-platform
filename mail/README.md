@@ -18,7 +18,7 @@ The plan is EMAIL, locked by the owner on 27 December 2026. `plan.v1.json` holds
 2. Each mailbox (`mailbox.ts`) keeps its copy and writes down what must happen next, both in one step. Only then is the email accepted.
 3. The post room does the jobs: copies up the ladder (`company.ts`), one automatic answer, alerts. Any job can stop half way and run again.
 
-4. What a person writes is a draft (`letter.ts`) until its time comes. Colleagues get it at once; for everybody else the sending office (`office.ts`) seals it (`dkim.ts`), writes it down in the way out (`outbox.ts`) and carries it.
+4. What a person writes is a draft (`letter.ts`) until its time comes. Colleagues get it at once; for everybody else the sending office (`office.ts`) writes it down in the way out (`outbox.ts`), seals it at the door (`dkim.ts`) and carries it. On a server that seals by itself the keys live in `keyroom.ts`: a customer's domain only points to two names of ours, so a key is changed without the customer.
 
 Who may send for whom is checked in `proof.ts`. Every email has one name, made from what it says. That is why trying again never makes a second copy.
 
@@ -26,3 +26,10 @@ Who may send for whom is checked in `proof.ts`. Every email has one name, made f
 ```
 tsc -p mail && node --test "mail/dist/mail/test/*.test.js"
 ```
+
+## A client's own look
+Only in the app that is sold, from the Pro plan: `src/sold.ts` holds these calls, and the group's own app doesn't know them. A company adds a logo for a light and a dark screen, and one web address below a domain that already works here.
+On Cloudflare the address needs the setting `PLACES`, a JSON text with `target` (the name their record points to), `zone` and `key` (a key that may only change web addresses of that zone). Without it the page says that own addresses can't be set up yet. Cloudflare may charge for each address, so the owner says yes before it is switched on.
+
+## Lists of dangerous places
+`LINK_LISTS` names lists that answer over the name service, with commas between. Left out, nobody outside is asked and the rest of the check still works. Most of these lists want a contract from a company that asks a lot, so one is chosen with the owner before the app goes live.

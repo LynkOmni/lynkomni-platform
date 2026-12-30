@@ -83,9 +83,9 @@ class Inbox:
     def others(s, conv, person, at): return [p for p, t in s.seen.get(conv, []) if p != person and (at - t) * 60 < IN["collision_seconds"]]
     def _answering(s, conv, person, at): return any((s.agents.get(p) or {}).get("role") != "observer" for p in s.others(conv, person, at))
     def unanswered(s, conv): return [m for m in s.of(conv) if m["from_customer"] and not m["answered_by"]]
-    def write(s, conv, person, kind, text, at, confirm=False, seen_id=None):
-        """An answer or a note. An answer is held until its writer confirms when someone else is on the conversation, when it is somebody else's, or when
-        another answer came since the writer looked; it answers only what nobody has answered, and only what the writer had read."""
+    def may_write(s, conv, person, kind, text, at, confirm=False, seen_id=None):
+        """None when these words may be written now, else why not. An answer is held until its writer confirms when someone else is on the conversation,
+        when it is somebody else's, or when another answer came since the writer looked."""
         c = s.convs.get(conv)
         if not c: return no("conversation")
         if kind not in IN["message_kinds"]: return no("kind")
@@ -98,6 +98,12 @@ class Inbox:
             if s._answering(conv, person, at): return no("someone_else", held=True)
             if c["assignee"] and c["assignee"] != person: return no("assigned_to_other", held=True)
             if seen_id is not None and any(j > at_seen and not m["from_customer"] and m["kind"] == "public" and m["author"] != person for j, m in enumerate(s.of(conv))): return no("answered_meanwhile", held=True)
+        return None
+    def write(s, conv, person, kind, text, at, confirm=False, seen_id=None):
+        """An answer or a note. It answers only what nobody has answered, and only what the writer had read."""
+        stop = s.may_write(conv, person, kind, text, at, confirm, seen_id)
+        if stop: return stop
+        c = s.convs[conv]; ids = [m["id"] for m in s.of(conv)]; at_seen = ids.index(seen_id) if seen_id in ids else -1
         s.look(conv, person, at); i = s._id("m"); waits = s.unanswered(conv) if kind == "public" else []
         read = waits if at_seen < 0 else [m for m in waits if ids.index(m["id"]) <= at_seen]
         for m in read: m["answered_by"] = i

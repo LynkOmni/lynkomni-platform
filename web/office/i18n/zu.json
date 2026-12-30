@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Engeza izinkambu zakho kusukela ku-Plus. Usuku kumele lube khona, inombolo kumele ibe yinombolo, futhi imali ihlala isezingxenyeni ezincane eziphelele.",
   "of_fig_cost_of_sales": "Izindleko zokuthengisa",
   "of_fig_customers": "Amakhasimende",
+  "of_fig_emails_in": "Ama-imeyili angenile",
+  "of_fig_emails_out": "Ama-imeyili athunyelwe",
+  "of_fig_emails_waiting": "Ama-imeyili alinde impendulo",
   "of_fig_expenses": "Izindleko",
   "of_fig_invoices_open": "Ama-invoyisi avulekile",
   "of_fig_invoices_paid": "Ama-invoyisi akhokhiwe",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Plus から独自項目を追加できます。日付は実在し、数値は数値で、金額は常に最小単位の整数です。",
   "of_fig_cost_of_sales": "売上原価",
   "of_fig_customers": "顧客",
+  "of_fig_emails_in": "届いたメール",
+  "of_fig_emails_out": "送ったメール",
+  "of_fig_emails_waiting": "返信を待つメール",
   "of_fig_expenses": "経費",
   "of_fig_invoices_open": "未払いの請求書",
   "of_fig_invoices_paid": "支払い済みの請求書",

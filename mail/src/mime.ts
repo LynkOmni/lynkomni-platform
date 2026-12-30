@@ -1,6 +1,6 @@
 /** Reads an email as it came over the wire. An email may be damaged, enormous or made to break its reader, so everything here has a
  * limit, nothing throws, and what was cut or wrong is named in `problems` (the original is always kept whole beside it). */
-import { charsetText, guessText, latin, unbase64, unquote, fromLatin } from "./bytes.js";
+import { charsetText, guessText, latin, lower, unbase64, unquote, fromLatin } from "./bytes.js";
 import { readPeople, type Person } from "./address.js";
 
 export const LIMITS = { header_bytes: 256 * 1024, headers: 1000, depth: 12, parts: 500, text: 2_000_000, refs: 50, value: 20_000 } as const;
@@ -23,6 +23,8 @@ function headerEnd(b: Uint8Array, from: number, to: number): { end: number; body
   }
   return { end: to, body: to };
 }
+/** The headers alone, as a report about an email brings them. */
+export const readHeadersOf = (b: Uint8Array): [string, string][] => readHeaders(b, 0, headerEnd(b, 0, b.length).end, new Set());
 function readHeaders(b: Uint8Array, from: number, end: number, problems: Set<Problem>): [string, string][] {
   let to = end;
   if (to - from > LIMITS.header_bytes) { to = from + LIMITS.header_bytes; problems.add("headers_cut"); }
@@ -160,6 +162,8 @@ function boundaries(b: Uint8Array, from: number, to: number, boundary: string): 
 }
 function same(b: Uint8Array, at: number, m: Uint8Array): boolean { for (let i = 0; i < m.length; i++) if (b[at + i] !== m[i]) return false; return true; }
 
+/** Only the lines at the top. */
+export const readHead = (raw: Uint8Array): [string, string][] => readHeaders(raw, 0, headerEnd(raw, 0, raw.length).end, new Set());
 export function readMail(raw: Uint8Array): Mail {
   const problems = new Set<Problem>(), e = headerEnd(raw, 0, raw.length), headers = readHeaders(raw, 0, e.end, problems);
   const w: Walk = { b: raw, texts: [], htmls: [], files: [], problems, parts: 0, textSize: 0 };
@@ -183,27 +187,32 @@ export function readMail(raw: Uint8Array): Mail {
 /** One file of an email, found again in the original by its place in it. */
 export const fileOf = (raw: Uint8Array, path: string): FilePart | null => readMail(raw).files.find((f) => f.path === path) ?? null;
 
-const ENT: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", copy: "©", reg: "®", trade: "™", euro: "€", pound: "£", yen: "¥", hellip: "…", mdash: "—", ndash: "–", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", bull: "•", middot: "·", laquo: "«", raquo: "»", zwnj: "", zwj: "", shy: "" };
-export const unescapeHtml = (s: string): string => s.replace(/&(#x[0-9a-f]{1,6}|#\d{1,7}|[a-z]{2,8});?/gi, (all, k: string) => {
-  if (k[0] !== "#") return ENT[k.toLowerCase()] ?? all;
+/** The letters and signs that a web page may write by name, each run counted on from its number. Capitals count here: &Eacute; isn't &eacute;. */
+const ENT = new Map<string, string>([["amp", "&"], ["lt", "<"], ["gt", ">"], ["quot", '"'], ["apos", "'"], ["nbsp", " "], ["zwnj", "\u200c"], ["zwj", "\u200d"], ["lrm", "\u200e"], ["rlm", "\u200f"], ["shy", ""]]);
+for (const run of "161:iexcl,cent,pound,curren,yen,brvbar,sect,uml,copy,ordf,laquo,not 174:reg,macr,deg,plusmn,sup2,sup3,acute,micro,para,middot,cedil,sup1,ordm,raquo,frac14,frac12,frac34,iquest,Agrave,Aacute,Acirc,Atilde,Auml,Aring,AElig,Ccedil,Egrave,Eacute,Ecirc,Euml,Igrave,Iacute,Icirc,Iuml,ETH,Ntilde,Ograve,Oacute,Ocirc,Otilde,Ouml,times,Oslash,Ugrave,Uacute,Ucirc,Uuml,Yacute,THORN,szlig,agrave,aacute,acirc,atilde,auml,aring,aelig,ccedil,egrave,eacute,ecirc,euml,igrave,iacute,icirc,iuml,eth,ntilde,ograve,oacute,ocirc,otilde,ouml,divide,oslash,ugrave,uacute,ucirc,uuml,yacute,thorn,yuml 338:OElig,oelig 352:Scaron,scaron 376:Yuml 402:fnof 710:circ 732:tilde 913:Alpha,Beta,Gamma,Delta,Epsilon,Zeta,Eta,Theta,Iota,Kappa,Lambda,Mu,Nu,Xi,Omicron,Pi,Rho 931:Sigma,Tau,Upsilon,Phi,Chi,Psi,Omega 945:alpha,beta,gamma,delta,epsilon,zeta,eta,theta,iota,kappa,lambda,mu,nu,xi,omicron,pi,rho,sigmaf,sigma,tau,upsilon,phi,chi,psi,omega 977:thetasym,upsih 982:piv 8194:ensp,emsp 8201:thinsp 8211:ndash,mdash 8216:lsquo,rsquo,sbquo 8220:ldquo,rdquo,bdquo 8224:dagger,Dagger,bull 8230:hellip 8240:permil 8242:prime,Prime 8249:lsaquo,rsaquo 8254:oline 8260:frasl 8364:euro 8465:image 8472:weierp 8476:real 8482:trade 8501:alefsym 8592:larr,uarr,rarr,darr,harr 8629:crarr 8656:lArr,uArr,rArr,dArr,hArr 8704:forall 8706:part,exist 8709:empty 8711:nabla,isin,notin 8715:ni 8719:prod 8721:sum,minus 8727:lowast 8730:radic 8733:prop,infin 8736:ang 8743:and,or,cap,cup,int 8756:there4 8764:sim 8773:cong 8776:asymp 8800:ne,equiv 8804:le,ge 8834:sub,sup,nsub 8838:sube,supe 8853:oplus 8855:otimes 8869:perp 8901:sdot 8968:lceil,rceil,lfloor,rfloor 9001:lang,rang 9674:loz 9824:spades 9827:clubs 9829:hearts,diams".split(" ")) { const [from, names] = run.split(":") as [string, string]; names.split(",").forEach((n, k) => ENT.set(n, String.fromCodePoint(Number(from) + k))); }
+export const unescapeHtml = (s: string): string => s.replace(/&(#x[0-9a-f]{1,6}|#\d{1,7}|[a-z][a-z0-9]{1,8});?/gi, (all, k: string) => {
+  if (k[0] !== "#") return ENT.get(k) ?? (all.endsWith(";") ? ENT.get(k.toLowerCase()) : undefined) ?? all;
   const n = k[1] === "x" || k[1] === "X" ? parseInt(k.slice(2), 16) : Number(k.slice(1));
   return n > 0 && n < 0x110000 && !(n >= 0xd800 && n < 0xe000) ? String.fromCodePoint(n) : "";
 });
+/** Signs without a width: Persian, Hindi and others need the two joiners inside a word, and so do some pictures. Anywhere else they only hide something, and go. */
+const JOINS = /[\p{Script=Arabic}\p{Script=Syriac}\p{Script=Devanagari}\p{Script=Bengali}\p{Script=Gurmukhi}\p{Script=Gujarati}\p{Script=Oriya}\p{Script=Tamil}\p{Script=Telugu}\p{Script=Kannada}\p{Script=Malayalam}\p{Script=Sinhala}\p{Script=Mongolian}\p{Script=Khmer}\p{M}\p{Extended_Pictographic}\u{1f3fb}-\u{1f3ff}]$/u;
+const unhidden = (s: string): string => s.replace(/[\u200b-\u200d\u2060\ufeff\u034f\u00ad]+/g, (x, at: number) => x.length === 1 && (x === "\u200c" || x === "\u200d") && at > 0 && JOINS.test(s.slice(Math.max(0, at - 2), at)) && !/[\s\u00a0]/.test(s[at + 1] ?? " ") ? x : "");
 /** The words of a web-style email, for search and for the first line in the list. Walks once over the text; hidden parts are left out. */
 export function htmlWords(html: string): string {
-  let out = "", i = 0; const low = html.toLowerCase();
+  let out = "", i = 0; const low = lower(html);
   while (i < html.length) {
     const lt = html.indexOf("<", i);
     if (lt < 0) { out += html.slice(i); break; }
     out += html.slice(i, lt);
     if (low.startsWith("<!--", lt)) { const e = html.indexOf("-->", lt + 4); if (e < 0) break; i = e + 3; continue; }
     const m = /^<\/?([a-z][a-z0-9]*)/.exec(low.slice(lt, lt + 24));
-    if (!m) { out += "<"; i = lt + 1; continue; }
+    if (!m) { if (html[lt + 1] === "!" || html[lt + 1] === "?") { const e = html.indexOf(">", lt); if (e < 0) break; i = e + 1; } else { out += "<"; i = lt + 1; } continue; }
     const gt = html.indexOf(">", lt); if (gt < 0) break;
     const tag = m[1]!;
     if ((tag === "script" || tag === "style" || tag === "head" || tag === "title") && low[lt + 1] !== "/") { const e = low.indexOf("</" + tag, gt); if (e < 0) { if (tag === "head") { i = gt + 1; continue; } break; } i = html.indexOf(">", e); if (i < 0) break; i++; continue; }
     if (/^(p|div|br|tr|li|h[1-6]|table|ul|ol|hr|blockquote|section|article|pre)$/.test(tag)) out += "\n"; else if (tag === "td" || tag === "th") out += " ";
     i = gt + 1;
   }
-  return unescapeHtml(out).replace(/[ \t\u00a0\u200b-\u200d\u2060\ufeff\u034f]+/g, " ").replace(/ ?\n[ \n]*/g, "\n").trim();
+  return unhidden(unescapeHtml(out)).replace(/[ \t\u00a0]+/g, " ").replace(/ ?\n[ \n]*/g, "\n").trim();
 }

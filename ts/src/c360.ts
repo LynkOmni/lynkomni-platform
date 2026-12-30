@@ -6,10 +6,10 @@ import type { LiveService } from "./servicelive.js";
 import type { LiveSuccess } from "./successlive.js";
 import type { SalesStatus } from "./saleslive.js";
 
-export type C360Area = "sales" | "marketing" | "service" | "success" | "billing" | "usage";
-export const C360_AREAS: readonly C360Area[] = ["sales", "marketing", "service", "success", "billing", "usage"];
+export type C360Area = "sales" | "marketing" | "service" | "success" | "billing" | "usage" | "emails";
+export const C360_AREAS: readonly C360Area[] = ["sales", "marketing", "service", "success", "billing", "usage", "emails"];
 /** value is shown as it is; words, when given, are word names shown translated (joined) in place of value. */
-export interface C360Line { label: string; value: number | string; words?: readonly string[] }
+export interface C360Line { label: string; value: number | string; words?: readonly string[]; /** The label is somebody's own text, like the subject of an email, and shown as it stands. */ own?: boolean }
 export interface C360Facet { area: C360Area; from: string; at: string; lines: readonly C360Line[] }
 /** A door for one part of the picture: given the customer's name and contact emails, a frozen copy or null when there is none. */
 export type C360Door = (customer: { name: string; emails: readonly string[] }) => C360Facet | null;
@@ -56,6 +56,13 @@ export const c360Sales = (status: (name: string) => SalesStatus, day: () => stri
 export const c360Billing = (owed: (name: string) => number | null, money: (minor: number) => string, day: () => string): C360Door => ({ name }) => {
   const v = owed(name);
   return v === null ? null : freeze({ area: "billing", from: "lynkacc", at: day(), lines: [{ label: "c3_owed", value: money(v) }] });
+};
+/** One email with the customer, as the business's own mail answers it (services/mail_seen.py): never a word of it. */
+export interface C360Mail { at: string; mine: boolean; subject: string }
+/** The business's own mail, asked each time and kept nowhere: the newest emails by subject, with the day and which way. Null while nothing is shared. */
+export const c360Emails = (mails: (emails: readonly string[]) => readonly C360Mail[] | null, stamp: () => string): C360Door => ({ emails }) => {
+  const l = emails.length ? mails(emails) : null;
+  return l?.length ? freeze({ area: "emails", from: "mail", at: stamp(), lines: l.slice(0, 10).map((m) => ({ label: m.subject || "\u2013", own: true, value: m.at, words: [m.mine ? "gr_col_sent" : "acl_col_received"] })) }) : null;
 };
 /** Every part that has something to show, in the fixed order; a missing door or an empty part is simply left out. */
 export function c360(doors: Partial<Record<C360Area, C360Door>>, customer: { name: string; emails: readonly string[] }): C360Facet[] {

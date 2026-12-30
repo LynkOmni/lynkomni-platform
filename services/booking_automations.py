@@ -57,6 +57,9 @@ class BookingAutomations:
             s._fire(m, "BookingConfirmed", {"booking_id": p["booking_id"]}, at)
         elif r is None:
             return
+        elif type_ == "BookingRescheduled":                                    # the new time counts from now on, and is reminded of again
+            starts, long = _at(p["starts_at"]), p["minutes"] * 60 if p.get("minutes") else r["to"] - r["from"]
+            r["from"], r["to"], r["reminded"], r["coming"] = starts, starts + long, False, False
         elif type_ == "BookingPaid": r["paid"] = r["paid"] + p["amount"]
         elif type_ == "BookingRefunded": r["paid"] = r["paid"] - p["amount"]
         elif type_ == "BookingCheckedIn": r["state"] = "checked_in"

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Eigene Felder ab Plus. Ein Datum muss existieren, eine Zahl muss eine Zahl sein und Geld ist immer in ganzen kleinsten Einheiten.",
   "of_fig_cost_of_sales": "Wareneinsatz",
   "of_fig_customers": "Kunden",
+  "of_fig_emails_in": "Eingegangene E-Mails",
+  "of_fig_emails_out": "Gesendete E-Mails",
+  "of_fig_emails_waiting": "E-Mails, die auf Antwort warten",
   "of_fig_expenses": "Ausgaben",
   "of_fig_invoices_open": "Offene Rechnungen",
   "of_fig_invoices_paid": "Bezahlte Rechnungen",

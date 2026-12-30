@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "ከ Plus ጀምሮ የራስዎን መስኮች ያክሉ። ቀን መኖር አለበት፣ ቁጥር አሃዝ ብቻ መሆን አለበት፣ ገንዘብም ሁልጊዜ በሙሉ ትንሽ አሃድ ነው።",
   "of_fig_cost_of_sales": "የሽያጭ ወጪ",
   "of_fig_customers": "ደንበኞች",
+  "of_fig_emails_in": "የመጡ ኢሜይሎች",
+  "of_fig_emails_out": "የተላኩ ኢሜይሎች",
+  "of_fig_emails_waiting": "መልስ የሚጠብቁ ኢሜይሎች",
   "of_fig_expenses": "ወጪዎች",
   "of_fig_invoices_open": "ክፍት ደረሰኞች",
   "of_fig_invoices_paid": "የተከፈሉ ደረሰኞች",

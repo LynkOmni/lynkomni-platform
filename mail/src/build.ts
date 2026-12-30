@@ -5,7 +5,7 @@ import type { Person } from "./address.js";
 
 export interface Draft {
   from: Person; to: Person[]; cc?: Person[]; replyTo?: Person[]; sender?: Person; subject: string; text: string; html?: string; date: number; mid: string; refs?: string[];
-  /** For the calendar of whoever gets it. */ calendar?: { method: string; text: string }; files?: { name: string; type: string; bytes: Uint8Array; cid?: string }[]; /** The same said once more for mail programs, beside the words. */ also?: { type: string; text: string }; /** For the mail server of whoever gets it: it was read. */ report?: string; more?: [string, string][];
+  /** For the calendar of whoever gets it. */ calendar?: { method: string; text: string }; files?: { name: string; type: string; bytes: Uint8Array; cid?: string }[]; /** The same said once more for mail programs, beside the words. */ also?: { type: string; text: string }; /** For the mail server of whoever gets it: it was read. */ report?: string; /** Fully locked: this instead of everything else. */ shut?: { kind: "pgp" | "smime"; bytes: Uint8Array }; more?: [string, string][];
 }
 const flat = (s: string): string => s.replace(/[\x00-\x1f\x7f\u2028\u2029]+/g, " ").trim();
 /** Words with letters outside ASCII, cut between letters so that no piece is longer than the standard allows. */
@@ -45,6 +45,8 @@ export function buildMail(d: Draft): Uint8Array {
   }
   if (apart.length) part = wrap("mixed", [part, ...apart.map((f) => file(f, "attachment"))], `m_${seed}`);
   if (d.report) { const r = wrap("report", [part, { head: "Content-Type: message/disposition-notification\r\n", body: utf8(d.report) }], `p_${seed}`); part = { ...r, head: r.head.replace("multipart/report;", "multipart/report; report-type=disposition-notification;") }; }
+  if (d.shut?.kind === "pgp") { const x = wrap("encrypted", [{ head: "Content-Type: application/pgp-encrypted\r\nContent-Description: PGP/MIME version identification\r\n", body: utf8("Version: 1\r\n") }, { head: "Content-Type: application/octet-stream; name=\"encrypted.asc\"\r\nContent-Description: OpenPGP encrypted message\r\nContent-Disposition: inline; filename=\"encrypted.asc\"\r\n", body: d.shut.bytes }], `x_${seed}`); part = { ...x, head: x.head.replace("multipart/encrypted;", "multipart/encrypted; protocol=\"application/pgp-encrypted\";") }; }
+  if (d.shut?.kind === "smime") part = { head: "Content-Type: application/pkcs7-mime; smime-type=enveloped-data; name=\"smime.p7m\"\r\nContent-Disposition: attachment; filename=\"smime.p7m\"\r\nContent-Transfer-Encoding: base64\r\n", body: utf8(base64(d.shut.bytes, true)) };
   const people = (l?: Person[]): string => (l ?? []).map(writePerson).join(", "), ids = (l: string[]): string => l.map((x) => `<${x.replace(/[<>\s]/g, "")}>`).join(" "), refs = d.refs ?? [];
   let top = headerLine("Date", mailDate(d.date)) + headerLine("From", writePerson(d.from)) + (d.sender ? headerLine("Sender", writePerson(d.sender)) : "") + (d.replyTo?.length ? headerLine("Reply-To", people(d.replyTo)) : "")
     + (d.to.length ? headerLine("To", people(d.to)) : headerLine("To", "undisclosed-recipients:;")) + (d.cc?.length ? headerLine("Cc", people(d.cc)) : "") + headerLine("Subject", encodeWords(d.subject)) + headerLine("Message-ID", ids([d.mid]));

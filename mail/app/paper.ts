@@ -1,0 +1,58 @@
+/** Putting a letter on paper into the mailbox: photos of its pages, made straight and clear on this device, then who wrote it, what it is about, and its words. */
+import { esc, type Bag } from "./app.js";
+import type { Answer, Ask } from "./door.js";
+import { deviceKeys } from "./gate.js"; import { Sheet } from "./sheet.js";
+export interface PaperHost { /** The pages may be read by a model. */ sees(): boolean; up(b: Blob): Promise<Answer>; done(id: string): void; lang(): string }
+const MOST = 20, WIDE = 2000;
+interface Page_ { raw: ImageBitmap; turn: number; shown: string; blob: Blob; key: string }
+
+/** One page as it goes in: turned the right way, not larger than it needs to be, and with the shadows of the photo taken out when that is wanted. */
+export async function pageOf(raw: ImageBitmap, turn: number, white: boolean): Promise<{ blob: Blob; shown: string }> {
+  const side = turn % 2 === 1, k = Math.min(1, WIDE / Math.max(raw.width, raw.height)), w = Math.round(raw.width * k), h = Math.round(raw.height * k), c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: white })!; c.width = side ? h : w; c.height = side ? w : h; x.fillStyle = "white"; x.fillRect(0, 0, c.width, c.height); x.translate(c.width / 2, c.height / 2); x.rotate(turn * Math.PI / 2); x.drawImage(raw, -w / 2, -h / 2, w, h); x.setTransform(1, 0, 0, 1, 0, 0); if (white) whiten(c, x);
+  const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, "image/jpeg", 0.82)); if (!blob) throw new Error("page"); return { blob, shown: URL.createObjectURL(blob) };
+}
+/** Paper is as bright as the brightest places near it. Dividing by that takes out shadows and yellow light, and leaves ink, stamps and pictures. */
+export function whiten(c: HTMLCanvasElement, x: CanvasRenderingContext2D): void {
+  const S = 24, n = document.createElement("canvas"), nw = n.width = Math.max(2, Math.ceil(c.width / S)), nh = n.height = Math.max(2, Math.ceil(c.height / S)), all = x.getImageData(0, 0, c.width, c.height), d = all.data, top = new Float32Array(nw * nh * 3);
+  for (let y = 0; y < c.height; y += 3) for (let i = 0; i < c.width; i += 3) { const p = (y * c.width + i) * 4, b = (Math.min(nh - 1, (y / S) | 0) * nw + Math.min(nw - 1, (i / S) | 0)) * 3; for (let k = 0; k < 3; k++) if (d[p + k]! > top[b + k]!) top[b + k] = d[p + k]!; }
+  const lum = Float32Array.from({ length: nw * nh }, (_x, i) => top[i * 3]! * 0.3 + top[i * 3 + 1]! * 0.59 + top[i * 3 + 2]! * 0.11), ok = new Uint8Array(nw * nh), R = 6; for (let y = 0; y < nh; y++) for (let i = 0; i < nw; i++) { let m = 0; for (let v = Math.max(0, y - R); v <= Math.min(nh - 1, y + R); v++) for (let u = Math.max(0, i - R); u <= Math.min(nw - 1, i + R); u++) m = Math.max(m, lum[v * nw + u]!); ok[y * nw + i] = lum[y * nw + i]! > m * 0.62 ? 1 : 0; }
+  for (let left = true, n = 0; left && n < 60; n++) { left = false; const was = ok.slice(); for (let y = 0; y < nh; y++) for (let i = 0; i < nw; i++) { const q = y * nw + i; if (was[q]) continue; let c2 = 0; const t = [0, 0, 0]; for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) { const yy = y + v, ii = i + u; if (yy < 0 || ii < 0 || yy >= nh || ii >= nw || !was[yy * nw + ii]) continue; c2++; for (let k = 0; k < 3; k++) t[k]! += top[(yy * nw + ii) * 3 + k]!; } if (c2) { for (let k = 0; k < 3; k++) top[q * 3 + k] = t[k]! / c2; ok[q] = 1; } else left = true; } }   // a dark picture is no paper: the light is taken from the paper around it
+  const wide = new Float32Array(top.length); for (let y = 0; y < nh; y++) for (let i = 0; i < nw; i++) for (let k = 0; k < 3; k++) { let s = 0, m = 0; for (let v = -2; v <= 2; v++) for (let u = -2; u <= 2; u++) { const q = top[(Math.min(nh - 1, Math.max(0, y + v)) * nw + Math.min(nw - 1, Math.max(0, i + u))) * 3 + k]!; s += q; m = Math.max(m, q); } wide[(y * nw + i) * 3 + k] = Math.max(90, (s / 25 + m) / 2); }
+  for (let y = 0; y < c.height; y++) { const fy = Math.min(nh - 1.001, Math.max(0, y / S - 0.5)), y0 = fy | 0, ty = fy - y0; for (let i = 0; i < c.width; i++) { const fx = Math.min(nw - 1.001, Math.max(0, i / S - 0.5)), x0 = fx | 0, tx = fx - x0, p = (y * c.width + i) * 4, a = (y0 * nw + x0) * 3, b = a + nw * 3; for (let k = 0; k < 3; k++) { const l = (wide[a + k]! * (1 - tx) + wide[a + 3 + k]! * tx) * (1 - ty) + (wide[b + k]! * (1 - tx) + wide[b + 3 + k]! * tx) * ty; d[p + k] = Math.min(255, d[p + k]! * 250 / l); } } }
+  x.putImageData(all, 0, 0);
+}
+
+export class Paper extends Sheet {
+  private pages: Page_[] = []; private white = true; private work = ""; private read_ = false;
+  constructor(root: HTMLElement, bag: Bag, ask: Ask, private box: string, private host: PaperHost) { super(root, bag, ask, deviceKeys()); const d = new Date(); this.v = { pa_from: "", pa_sub: "", pa_day: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, pa_words: "" }; this.listen(); this.root.addEventListener("change", (e) => { const i = e.target as HTMLInputElement; if (i.type === "file" && i.files) { e.stopPropagation(); void this.add([...i.files]); } }); this.draw(); }
+  protected override mark = "paper"; protected head(): string { return this.t("pa_title"); } protected before(): string | null { return null; } protected top(): string { return ""; }
+  private let(p: Page_): void { URL.revokeObjectURL(p.shown); p.raw.close?.(); }
+  private async add(l: File[]): Promise<void> {
+    if (this.work) return; this.note = null; this.work = "pages"; this.draw(); let bad = 0; for (const f of l) { if (this.pages.length >= MOST) { this.note = { level: "warning", text: this.t("x_paper_pages", { x: MOST }) }; break; } try { const raw = await createImageBitmap(f, { imageOrientation: "from-image" }); this.pages.push({ raw, turn: 0, key: "", ...await pageOf(raw, 0, this.white) }); } catch { bad++; } }
+    this.work = ""; if (bad) this.note = { level: "error", text: this.t("pa_photo"), how: this.t("pa_photo_how") }; this.draw();
+  }
+  private async again(l: Page_[]): Promise<void> { this.work = "pages"; this.draw(); for (const p of l) { const n = await pageOf(p.raw, p.turn, this.white); URL.revokeObjectURL(p.shown); Object.assign(p, n, { key: "" }); } this.work = ""; this.draw(); }
+  /** Every page goes up once; one that was turned since goes up again. */
+  private async up(): Promise<Answer | null> { for (const p of this.pages) if (!p.key) { const a = await this.host.up(p.blob); if (a.error) return a; p.key = (a.v as { key: string }).key; } return null; }
+  private async read(): Promise<void> {
+    this.work = "read"; this.note = null; this.draw(); let bad = await this.up(); const l: string[] = []; if (!bad) for (const [i, p] of this.pages.entries()) { const a = await this.ask("paper.read", { box: this.box, key: p.key, lang: this.host.lang() }); if (a.error === "smart_no_words") continue; if (a.error) { bad = a; break; } const r = a.v as { text: string; from: string; subject: string }; l.push(r.text); if (!i) { this.v["pa_from"] ||= r.from; this.v["pa_sub"] ||= r.subject; } }
+    this.work = ""; if (l.length) { this.v["pa_words"] = l.join("\n\n"); this.read_ = true; } if (bad) this.note = this.wrong(bad, ""); else if (!l.length) this.note = this.wrong({ error: "smart_no_words", detail: "" }, "pa_words"); else this.note = { level: "success", text: this.t("pa_check") }; this.draw();
+  }
+  private async put(): Promise<void> {
+    const v = this.v; if (!this.pages.length) { this.need("", "x_paper_none"); return; } if (!v["pa_from"]!.trim()) { this.need("pa_from", "x_paper_from"); return; } if (!v["pa_sub"]!.trim()) { this.need("pa_sub", "x_paper_subject"); return; } if (!v["pa_day"]) { this.need("pa_day", "x_paper_day"); return; }
+    this.work = "put"; this.note = null; this.draw(); const bad = await this.up(), a = bad ?? await this.ask("paper.add", { box: this.box, pages: this.pages.map((p) => p.key), from: v["pa_from"]!.trim(), subject: v["pa_sub"]!.trim(), day: v["pa_day"], words: v["pa_words"] ?? "", say: { page: this.t("pa_page", { n: "{n}" }), words: this.t("vo_words") } }); this.work = "";
+    if (a.error) { this.note = this.wrong(a, a.error === "paper_day" ? "pa_day" : ""); this.draw(); return; } for (const p of this.pages) this.let(p); this.pages = []; this.host.done((a.v as { id: string }).id);
+  }
+  protected act(a: string, v: string): void {
+    const n = Number(v), p = this.pages[n]; switch (a) {
+      case "shut": for (const x of this.pages) this.let(x); this.pages = []; this.host.done(""); return; case "pa_turn": if (p && !this.work) { p.turn = (p.turn + 1) % 4; void this.again([p]); } return; case "pa_up": if (n) { [this.pages[n - 1], this.pages[n]] = [p!, this.pages[n - 1]!]; this.draw(); this.root.querySelector<HTMLElement>(`[data-act=pa_up][data-v="${n - 1}"]`)?.focus(); } return;
+      case "pa_off": if (p) { this.let(p); this.pages.splice(n, 1); this.draw(); } return; case "pa_white": this.white = !this.white; if (!this.work) void this.again(this.pages); return; case "pa_read": if (!this.work) void this.read(); return; case "pa_put": if (!this.work) void this.put(); return;
+    }
+  }
+  protected body(): string {
+    const w = this.work, off = w ? "disabled" : "", l = this.pages, take = (word: "pa_take" | "pa_choose", x: string, icon: string, main: boolean): string => `<label class="btn ${main ? "main" : ""} ${w ? "off2" : ""}">${this.i(icon)}<span>${this.t(word)}</span><input type="file" accept="image/*" ${x} class="off" ${off}></label>`, hand = matchMedia("(pointer: coarse)").matches;
+    const sheets = l.map((p, i) => `<li><img src="${p.shown}" alt="${this.t("pa_page", { n: i + 1 })}"><span class="pg"><b>${i + 1}</b><button type="button" class="ib" data-act="pa_turn" data-v="${i}" ${off} aria-label="${this.t("pa_turn", { n: i + 1 })}" title="${this.t("pa_turn", { n: i + 1 })}">${this.i("turn")}</button>${i ? `<button type="button" class="ib" data-act="pa_up" data-v="${i}" ${off} aria-label="${this.t("pa_up", { n: i + 1 })}" title="${this.t("pa_up", { n: i + 1 })}">${this.i("arrow-up")}</button>` : ""}<button type="button" class="ib" data-act="pa_off" data-v="${i}" ${off} aria-label="${this.t("pa_off", { n: i + 1 })}" title="${this.t("pa_off", { n: i + 1 })}">${this.i("trash")}</button></span></li>`).join("");
+    return `${l.length ? "" : `<p>${this.t("pa_say")}</p>`}${l.length ? `<ol class="sheets" data-order="fixed" data-why="numbered">${sheets}</ol>` : ""}<div class="adds">${hand ? take("pa_take", 'capture="environment"', "camera", !l.length) : ""}${take("pa_choose", "multiple", "image", !l.length && !hand)}</div>${w === "pages" ? `<p class="hint" role="status">${this.t("pa_making")}</p>` : ""}${l.length ? `${this.tick("pa_white", this.white, this.t("pa_white"))}
+${this.host.sees() ? `<div class="adds"><button type="button" class="btn" data-act="pa_read" ${off}>${this.i("quill")}${this.t(w === "read" ? "pa_reading" : this.read_ ? "pa_read_again" : "pa_read")}</button></div>` : ""}${this.line("pa_from", this.t("pa_from"), this.t("pa_from_hint"), 'maxlength="100" dir="auto"')}${this.line("pa_sub", this.t("subject"), this.t("pa_sub_hint"), 'dir="auto"')}<div class="lf-field"><label for="pa_day">${this.t("pa_day")}</label><input id="pa_day" type="date" class="text lf-in" data-in="pa_day" value="${esc(this.v["pa_day"] ?? "")}"></div>${this.many("pa_words", this.t("vo_words"), this.t("pa_words_hint"), 6)}<p class="hint">${this.t("pa_words_say")}</p><div class="two"><button type="button" class="btn main" data-act="pa_put" ${off}>${this.t(w === "put" ? "pa_putting" : "pa_put")}</button><button type="button" class="btn" data-act="shut">${this.t("cancel")}</button></div>` : ""}`;
+  }
+}

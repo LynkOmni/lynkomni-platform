@@ -1,18 +1,19 @@
 /** The calendar of a mailbox: its events, the ones that come back, the people invited and what they answered, and when to be reminded.
  * A clock time stays what it was on the wall when the clocks change, and one time of a series can differ from the others without losing them. */
-import { one, shape, type Row, type Sql } from "./store.js";
-import { isAddress, plain, type Person } from "./address.js";
+import type { Lent } from "./doors.js"; import { one, ordered, shape, type Row, type Sql } from "./store.js";
+import { domainOf, isAddress, plain, type Person } from "./address.js";
 import { MailError } from "./company.js";
 import { randomName } from "./bytes.js";
 import { MOST_EVENTS, MOST_GUESTS, MOST_REMIND, httpsIn, type Guest, type Happening, type IcsFile, type Method, type Says } from "./ics.js";
+import { hoursOf, type RoomName, type RoomUse } from "./meet.js"; import { HOURS, joined, type Hours, type Taken } from "./suits.js";
 import { between, DAY, lastOf, MINUTE, momentOf, readRepeat, times, wallOf, writeRepeat, zoneOk } from "./when.js";
 
 export interface Cal { id: string; name: string; colour: string; main: boolean }
 /** What a person fills in. start and end are wall times in `zone`. */
-export interface Plan { title: string; place: string; notes: string; link: string; day: boolean; start: number; end: number; zone: string; repeat: string; free: boolean; secret: boolean; remind: number[]; guests: { address: string; name: string; may?: boolean }[] }
+export interface Plan { title: string; place: string; notes: string; link: string; day: boolean; start: number; end: number; zone: string; repeat: string; free: boolean; secret: boolean; remind: number[]; guests: { address: string; name: string; may?: boolean }[]; /** The rooms of the company it takes. */ rooms?: RoomName[] }
 /** One time of an event, ready to be shown. For whole days start and end are the days themselves; else they are moments. */
-export interface Show { id: string; cal: string; uid: string; /** Which time of a series this is, or null. */ at: number | null; title: string; place: string; link: string; day: boolean; start: number; end: number; wall: number; zone: string; repeats: boolean; odd: boolean; by: Person | null; guests: number; mine: Says | ""; state: Happening["state"]; free: boolean; secret: boolean; remind: number[]; family: string }
-export interface Whole extends Show { notes: string; repeat: string; people: Guest[]; /** We are the ones who invited, or it is ours alone. */ ours: boolean; wallEnd: number }
+export interface Show { id: string; cal: string; uid: string; /** Which time of a series this is, or null. */ at: number | null; title: string; place: string; link: string; day: boolean; start: number; end: number; wall: number; zone: string; repeats: boolean; odd: boolean; by: Person | null; guests: number; mine: Says | ""; state: Happening["state"]; free: boolean; secret: boolean; remind: number[]; family: string; rooms?: RoomName[] }
+export interface Whole extends Show { notes: string; repeat: string; people: Guest[]; /** We are the ones who invited, or it is ours alone. */ ours: boolean; wallEnd: number; /** Somebody took this time on a booking page, and what they answered. */ booked?: { name: string; address: string; phone: string; asks: string[]; said: string[] } }
 export type Scope = "one" | "on" | "all";
 /** A letter that has to go: to whom, what it says to their calendar. */
 export interface Word { method: Method; to: Person[]; events: Happening[] }
@@ -42,7 +43,7 @@ export class Diary {
   /** Which invitations go into the calendar by themselves, waiting for an answer: those of people we know, all, or none. */
   get takes(): "known" | "all" | "none" { return (one<{ v: string }>(this.s, "SELECT v FROM cal_about WHERE k = 'takes'")?.v ?? "known") as "known"; }
   setTakes(v: "known" | "all" | "none"): void { this.s.run("INSERT INTO cal_about (k, v) VALUES ('takes', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v", v); }
-  cals(now = 0): Cal[] { if (!one(this.s, "SELECT 1 FROM cals")) this.s.run("INSERT INTO cals (id, name, colour, main, made) VALUES ('main', '', 'blue', 1, ?)", now); return this.s.all<Row>("SELECT * FROM cals ORDER BY main DESC, name, id").map((r) => ({ id: r["id"] as string, name: r["name"] as string, colour: r["colour"] as string, main: r["main"] === 1 })); }
+  cals(now = 0): Cal[] { if (!one(this.s, "SELECT 1 FROM cals")) this.s.run("INSERT INTO cals (id, name, colour, main, made) VALUES ('main', '', 'blue', 1, ?)", now); return this.s.all<Row>("SELECT * FROM cals ORDER BY id").sort((a, b) => Number(b["main"]) - Number(a["main"]) || ordered("name")(a as { name: string }, b as { name: string })).map((r) => ({ id: r["id"] as string, name: r["name"] as string, colour: r["colour"] as string, main: r["main"] === 1 })); }
   saveCal(x: { name?: string; colour?: string }, now: number, id = ""): string {
     const all = this.cals(now), name = x.name === undefined ? undefined : text(x.name, 100); if (x.colour !== undefined) need((COLOURS as readonly string[]).includes(x.colour), "colour_wrong"); if (id) { const c = all.find((y) => y.id === id); need(c, "calendar_unknown", id); need(c!.main || name === undefined || name, "name_missing"); this.s.run("UPDATE cals SET name = ?, colour = ? WHERE id = ?", name ?? c!.name, x.colour ?? c!.colour, id); return id; }
     need(name, "name_missing"); need(all.length < MOST_CALS, "too_many"); need(!all.some((y) => y.name.toLowerCase() === name!.toLowerCase()), "name_taken"); const made = randomName(6); this.s.run("INSERT INTO cals (id, name, colour, made) VALUES (?, ?, ?, ?)", made, name!, x.colour ?? COLOURS[all.length % COLOURS.length]!, now); return made;
@@ -66,13 +67,32 @@ export class Diary {
     return this.s.tx(() => { const l = this.s.all<{ uid: string; rows: string }>("SELECT uid, rows FROM cal_undo WHERE token = ? AND at >= ?", token, now - 30 * MINUTE); need(l.length, "undo_over"); for (const x of l) if (!x.uid) { const c = JSON.parse(x.rows) as Cal; this.s.run("INSERT OR IGNORE INTO cals (id, name, colour, main, made) VALUES (?, ?, ?, 0, ?)", c.id, c.name, c.colour, now); } for (const x of l) if (x.uid && x.uid !== "*") { this.wipe(x.uid); for (const k of JSON.parse(x.rows) as Kept[]) this.put(k, "", now); } this.s.run("DELETE FROM cal_undo WHERE token = ?", token); return l.length; });
   }
 
+  // ---- finding a time ------------------------------------------------------------------------------------------------------------------
+  private about<T>(k: string, or: T): T { const r = one<{ v: string }>(this.s, "SELECT v FROM cal_about WHERE k = ?", k); return r ? JSON.parse(r.v) as T : or; }
+  /** The hours this person works, and whether colleagues may see when they are busy. Never what for. */
+  get hours(): { hours: Hours; seen: boolean } { return this.about("hours", { hours: HOURS, seen: true }); }
+  setHours(hours: unknown, seen: boolean): void { this.s.run("INSERT INTO cal_about (k, v) VALUES ('hours', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v", JSON.stringify({ hours: hoursOf(hours), seen })); }
+  /** When this mailbox is taken: what still counts as busy, said yes to or not answered yet. `but`: an event that is being moved. */
+  /** The meetings with somebody outside, for the deal room of the person whose calendar this is: never a secret one, a word of its notes or a colleague. */
+  lent(from: number, to: number, ours: string[], most: number): Lent[] {
+    const z = this.home, out: Lent[] = []; for (const e of this.range(from, to)) { if (e.secret || out.length >= most) continue; const k = this.row(e.id), people = [...new Set(k.data.guests.map((g) => plain(g.address)).filter((a) => !ours.includes(domainOf(a))))].slice(0, 50); if (!people.length) continue;
+      const at = e.day ? momentOf(e.start, z) : e.start, end = e.day ? momentOf(e.end, z) : e.end; out.push({ uid: e.repeats && e.at !== null ? `${e.uid}/${e.at}` : e.uid, seq: k.data.seq, subject: e.title, at, minutes: Math.min(1440, Math.round((end - at) / 60_000)), people, cancelled: e.state === "off" }); } return out;
+  }
+  taken(from: number, to: number, but = ""): Taken[] { const z = this.home; return joined(this.range(from, to).filter((e) => !e.free && e.state !== "off" && e.mine !== "no" && e.uid !== but && e.end > e.start).map((e): Taken => { const a = e.day ? momentOf(e.start, z) : e.start, b = e.day ? momentOf(e.end, z) : e.end; return e.state === "maybe" || e.mine === "maybe" || e.mine === "none" ? [a, b, 1] : [a, b]; })); }
+  /** The events a change touched. */
+  touched(token: string): string[] { return this.s.all<{ uid: string }>("SELECT uid FROM cal_undo WHERE token = ? AND uid != '' AND uid != '*'", token).map((r) => r.uid); }
+  /** What this event takes of the company's rooms, as it stands now. */
+  roomsOf(uid: string): RoomUse[] { const l = this.of(uid), own = l.filter((k) => k.of !== null).map((k) => k.of!); return l.filter((k) => k.data.rooms?.length && !k.mine && k.data.state !== "off").map((k) => { const e = k.data; return { rooms: e.rooms!.map((r) => r.id), start: e.start, end: e.end, zone: this.zone(e), day: e.day, repeat: e.repeat, but: k.of === null ? [...e.but, ...own] : [], also: e.also }; }); }
+  /** The event no longer has this room, or none at all: it was given to somebody else, or taken away. */
+  noRoom(uid: string, now: number, room = ""): string { const l = this.of(uid).filter((k) => k.data.rooms?.length); for (const k of l) this.put({ ...k, data: { ...k.data, rooms: room ? k.data.rooms!.filter((r) => r.id !== room) : [] } }, "", now); return l[0]?.data.title ?? ""; }
+
   /** The letters that went with a change, so taking it back calls them back too. */
   went(token: string, letters: string[], now: number): void { if (letters.length) this.s.run("INSERT INTO cal_undo (token, at, uid, rows) VALUES (?, ?, '*', ?)", token, now, JSON.stringify(letters)); }
   wentWith(token: string): string[] { const r = one<{ rows: string }>(this.s, "SELECT rows FROM cal_undo WHERE token = ? AND uid = '*'", token); return r ? JSON.parse(r.rows) as string[] : []; }
 
   // ---- looking -------------------------------------------------------------------------------------------------------------------------
   private show(k: Kept, wall: number, series: boolean): Show {
-    const e = k.data, long = e.end - e.start, z = e.zone; return { id: k.id, cal: k.cal, uid: k.uid, at: series ? wall : e.of, title: e.title, place: e.place, link: e.link, day: e.day, start: e.day ? wall : momentOf(wall, z), end: e.day ? wall + long : momentOf(wall + long, z), wall, zone: z, repeats: series || e.of !== null, odd: e.odd, by: e.by, guests: e.guests.length, mine: k.mine, state: e.state, free: e.free, secret: e.secret, remind: e.remind, family: k.family };
+    const e = k.data, long = e.end - e.start, z = e.zone; return { id: k.id, cal: k.cal, uid: k.uid, at: series ? wall : e.of, title: e.title, place: e.place, link: e.link, day: e.day, start: e.day ? wall : momentOf(wall, z), end: e.day ? wall + long : momentOf(wall + long, z), wall, zone: z, repeats: series || e.of !== null, odd: e.odd, by: e.by, guests: e.guests.length, mine: k.mine, state: e.state, free: e.free, secret: e.secret, remind: e.remind, family: k.family, ...(e.rooms?.length ? { rooms: e.rooms } : {}) };
   }
   /** The times of one series between two moments, without the ones that were taken out or stand on their own. */
   private walls(k: Kept, from: number, to: number, own: Set<number>, most = 1000): number[] {
@@ -87,15 +107,15 @@ export class Diary {
   find(q: string, from: number, most = 50): Show[] { const w = q.normalize("NFKD").replace(/\p{M}+/gu, "").toLowerCase().trim(); if (!w) return []; const has = (s: string): boolean => s.normalize("NFKD").replace(/\p{M}+/gu, "").toLowerCase().includes(w), out: Show[] = []; for (const r of this.s.all<Row>("SELECT * FROM happens ORDER BY first DESC LIMIT 20000")) { const k = this.kept(r), e = k.data; if (!has(e.title) && !has(e.place) && !has(e.notes) && !e.guests.some((g) => has(g.name) || has(g.address))) continue; const series = !!(e.repeat || e.also.length), next = series ? this.walls(k, from, from + 400 * DAY, new Set(), 1)[0] : undefined; out.push(this.show(k, next ?? e.start, series)); if (out.length >= most) break; } return out; }
 
   // ---- writing -------------------------------------------------------------------------------------------------------------------------
-  private plan(p: Plan): Pick<Happening, "title" | "place" | "notes" | "link" | "day" | "start" | "end" | "zone" | "repeat" | "free" | "secret" | "remind"> & { asked: Plan["guests"] } {
+  private plan(p: Plan): Pick<Happening, "title" | "place" | "notes" | "link" | "day" | "start" | "end" | "zone" | "repeat" | "free" | "secret" | "remind" | "rooms"> & { asked: Plan["guests"] } {
     need(Number.isSafeInteger(p.start) && Number.isSafeInteger(p.end) && p.end >= p.start && p.end - p.start <= 400 * DAY && Math.abs(p.start) < 8e12, "time_wrong"); const day = p.day === true; need(day ? p.start % DAY === 0 && p.end % DAY === 0 && p.end > p.start : zoneOk(p.zone), day ? "time_wrong" : "zone_unknown", p.zone); const r = p.repeat ? readRepeat(p.repeat, day ? "UTC" : p.zone) : null; need(!p.repeat || r, "repeat_wrong"); need(!r || r.until === null || r.until >= p.start, "repeat_ends_early");
-    need(Array.isArray(p.remind) && p.remind.length <= MOST_REMIND && p.remind.every((m) => Number.isInteger(m) && m >= -1440 && m <= 60 * 24 * 60), "reminder_wrong"); need(Array.isArray(p.guests) && p.guests.length <= MOST_GUESTS, "too_many_people"); const asked: Plan["guests"] = []; for (const g of p.guests) { const a = plain(String(g.address)); need(isAddress(a), "address_wrong", String(g.address).slice(0, 100)); if (!asked.some((x) => x.address === a)) asked.push({ address: a, name: text(g.name, 200), ...(g.may ? { may: true } : {}) }); }
-    return { title: text(p.title, 500), place: text(p.place, 1000), notes: text(p.notes, 20_000, true), link: httpsIn(text(p.link, 1500)), day, start: p.start, end: p.end, zone: day ? "" : p.zone, repeat: r ? writeRepeat(r, day ? "UTC" : p.zone, day) : "", free: p.free === true, secret: p.secret === true, remind: [...new Set(p.remind)].sort((a, b) => a - b), asked };
+    need(Array.isArray(p.remind) && p.remind.length <= MOST_REMIND && p.remind.every((m) => Number.isInteger(m) && m >= -1440 && m <= 60 * 24 * 60), "reminder_wrong"); need(Array.isArray(p.guests) && p.guests.length <= MOST_GUESTS, "too_many_people"); const rooms = (p.rooms ?? []).slice(0, 10); const asked: Plan["guests"] = []; for (const g of p.guests) { const a = plain(String(g.address)); need(isAddress(a), "address_wrong", String(g.address).slice(0, 100)); if (!asked.some((x) => x.address === a)) asked.push({ address: a, name: text(g.name, 200), ...(g.may ? { may: true } : {}) }); }
+    return { title: text(p.title, 500), place: text(p.place, 1000), notes: text(p.notes, 20_000, true), link: httpsIn(text(p.link, 1500)), day, start: p.start, end: p.end, zone: day ? "" : p.zone, repeat: r ? writeRepeat(r, day ? "UTC" : p.zone, day) : "", free: p.free === true, secret: p.secret === true, remind: [...new Set(p.remind)].sort((a, b) => a - b), rooms, asked };
   }
   /** What the invited have to hear when an event went from one state to another. */
   private tell(before: Happening | null, after: Happening): Word[] {
     if (!after.by) return []; const others = (e: Happening): Guest[] => e.guests.filter((g) => g.address !== after.by!.address), was = before ? others(before) : [], is = others(after), gone = was.filter((g) => !is.some((x) => x.address === g.address)), out: Word[] = [];
-    if (gone.length) out.push({ method: "CANCEL", to: gone, events: [{ ...after, guests: gone, state: "off" }] }); const same = (e: Happening): string => JSON.stringify([e.title, e.place, e.notes, e.link, e.start, e.end, e.zone, e.day, e.repeat, e.but, e.also, e.state]), fresh = is.filter((g) => !was.some((x) => x.address === g.address)); const to = before && same(before) === same(after) ? fresh : is; if (to.length) out.push({ method: "REQUEST", to, events: [after] }); return out;
+    if (gone.length) out.push({ method: "CANCEL", to: gone, events: [{ ...after, guests: gone, state: "off" }] }); const same = (e: Happening): string => JSON.stringify([e.title, e.place, e.notes, e.link, e.start, e.end, e.zone, e.day, e.repeat, e.but, e.also, e.state, (e.rooms ?? []).map((r) => r.id)]), fresh = is.filter((g) => !was.some((x) => x.address === g.address)); const to = before && same(before) === same(after) ? fresh : is; if (to.length) out.push({ method: "REQUEST", to, events: [after] }); return out;
   }
   add(p: Plan, x: { cal?: string; me: Person; who: string; now: number; host: string; family?: string }): Changed {
     const { asked, ...e } = this.plan(p), cal = x.cal || "main"; need(this.cals(x.now).some((c) => c.id === cal), "calendar_unknown", cal); need(one<{ n: number }>(this.s, "SELECT count(*) n FROM happens")!.n < MOST_EVENTS * 5, "too_many");

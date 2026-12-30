@@ -749,6 +749,25 @@
    "implemented_by": "services/office_automations.py consented_greetings"
   },
   {
+   "id": "mail-new-lead",
+   "area": "Business app",
+   "build_section": 11,
+   "family": "lynkcrm",
+   "min_tier": "plus",
+   "trigger": "metric:mail_came",
+   "action": "Draft a lead when somebody LynkCRM does not know writes to a shared mailbox for the first time; a person confirms it",
+   "level": "draft",
+   "assist": null,
+   "touches": [
+    "personal_data"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "off",
+   "standing_instruction": false,
+   "implemented_by": "services/mail_flow.py new_lead"
+  },
+  {
    "id": "lapsed-customers",
    "area": "LynkCRM",
    "build_section": 4,

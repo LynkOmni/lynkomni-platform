@@ -81,6 +81,21 @@ class Template(unittest.TestCase):
         with self.assertRaises(ValueError):
             E.compose("new_sign_in", "en", 2026, to="a@example.com\nBcc: b@example.com")
 
+    def test_an_alert_to_the_business_says_what_it_is_about_and_no_other_email_does(self):
+        rule = E.REG["to_the_business"]; seen = set()
+        for k in E.KINDS.values():
+            if "email" not in k["channels"] or not E.has_words(k["id"]) or k["basis"] == "opt_in" or E.stream_of(k["sender"])["optional"]:
+                continue
+            said, area = E.compose(k["id"], "en", 2027)["X-Business-Alert"], k["area"]
+            self.assertEqual(said, area if k["audience"] in rule["audiences"] and area not in rule["never"] else None, k["id"])
+            seen.add(said)
+        self.assertIn("money", seen)
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mail", "src", "turn.ts"), encoding="utf-8") as f:
+            turns = f.read()
+        self.assertIn('TURN = "X-Business-Alert"', turns)
+        for area in {k["area"] for k in E.KINDS.values() if k["audience"] in rule["audiences"] and "email" in k["channels"]} - set(rule["never"]):
+            self.assertIn(f'"{area}"', turns, f"{area} belongs to no mailbox the company can choose")
+
     def test_buttons_open_only_lynkomni(self):
         self.assertTrue(E.inside("https://account.lynkomni.com/security"))
         for bad in ("http://account.lynkomni.com/", "https://account.lynkomni.com.evil.example/", "https://lynkomni.com@evil.example/", "javascript:alert(1)", "", None):

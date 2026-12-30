@@ -89,3 +89,11 @@ test("one name for one email: the same after a retry, different for any differen
   assert.equal(await f(b), await f(again)); assert.notEqual(await f(b), await f(other), "the same Message-ID with other words is another email");
   assert.equal((await toParcel(fromLatin("Subject: x\r\nDate: Fri, 01 Jan 2100 00:00:00 +0000\r\n\r\nx"), "z@x.example", NO_PROOF, T0)).parcel.date, T0, "no email comes from the future");
 });
+
+test("the words of a page in any language: no line of code, letters by name, joiners inside a word, and a Turkish capital moves nothing", () => {
+  assert.equal(htmlWords('<!DOCTYPE html><?xml version="1.0"?><!-- <b>no</b> --><html><body><p>Hello</p></body></html>'), "Hello");
+  assert.equal(htmlWords("<p>&Eacute;t&eacute; &agrave; K&ouml;ln, &alpha;&Omega; &frac12; &sup2; &nosuch;</p>"), "Été à Köln, αΩ ½ ² &nosuch;");
+  assert.equal(htmlWords("<p>می&zwnj;خواهم क्\u200dष 👩\u200d💻 pass\u200bword p\u200cay &zwnj;&nbsp;&zwnj;&nbsp;</p>"), "می\u200cخواهم क्\u200dष 👩\u200d💻 password pay");
+  assert.equal(htmlWords(`<p>${"İ".repeat(40)}</p><style>.a{color:red}</style><p>son</p>`), `${"İ".repeat(40)}\nson`);
+  const long = "あなたを守るため、これは決して開示されません。".repeat(3), q = [...bytes(long)].map((b) => `=${b.toString(16).toUpperCase()}`).join(""), m = readMail(raw(`From: =?UTF-8?Q?${q}?= <a@far.example>\nSubject: x\n\nhi`)); assert.equal(m.from[0]!.name, long);
+});

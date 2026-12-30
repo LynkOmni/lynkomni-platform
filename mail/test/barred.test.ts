@@ -1,0 +1,7 @@
+import assert from "node:assert/strict"; import { test } from "node:test"; import { guarded } from "../app/guard.js"; import type { Answer } from "../app/door.js";
+test("the mail closes while somebody works: what was asked waits, and goes on when it opens again", async () => {
+  let shut = false, back = (): void => undefined, out = (): void => undefined, shown = 0; const asked: string[] = [], ask = guarded(async (name, a): Promise<Answer> => { asked.push(`${name}${a?.["n"] ?? ""}`); return shut && name !== "here" ? { error: "here_hours", detail: "Office hours" } : { v: name }; }, (o, b, x) => { shown++; assert.deepEqual(o, { why: "hours", name: "Office hours" }); back = b; out = x; });
+  assert.equal((await ask("me")).v, "me"); shut = true; const saved = ask("letter.save", { n: 1 }), first = ask("news"), same = [ask("news"), ask("news")]; await new Promise((r) => setTimeout(r, 5)); const late = [ask("news"), ask("news"), ask("news")]; assert.equal(shown, 1);
+  assert.equal((await ask("here")).v, "here", "the page itself may still ask"); shut = false; const before = asked.length; back(); assert.equal((await saved).v, "letter.save"); for (const x of [first, ...same, ...late]) assert.equal((await x).v, "news"); assert.equal(asked.slice(before).filter((x) => x === "news").length, 4, "the three late ones went as one");
+  shut = true; const lost = ask("letter.save", { n: 2 }); await new Promise((r) => setTimeout(r, 5)); assert.equal(shown, 2); out(); assert.equal((await lost).error, "signed_out");
+});

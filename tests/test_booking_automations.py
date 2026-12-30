@@ -38,6 +38,13 @@ class Reminder(Base):
         out = self.p.message_desk.reply_text("rec1", self.m, "yes", T0 + 9 * H)
         self.assertEqual(out["result"], "coming"); self.assertTrue(self.b.bk.get(f"{self.m}|b1")["coming"])
 
+    def test_a_booking_that_moved_is_reminded_of_at_its_new_time(self):
+        self.book("b1", T0 + 30 * H, 90); self.ev("BookingRescheduled", "b1", starts_at=stamp(T0 + 100 * H), by="customer")
+        self.assertEqual(self.f.tick("hourly", [self.m], now=T0 + 7 * H), [], "23 hours before the old time")
+        self.f.tick("hourly", [self.m], now=T0 + 77 * H)                      # 23 hours before the new one
+        self.assertEqual([k for k, _ in self.sent].count("booking_reminder"), 1)
+        r = self.b.bk.get(f"{self.m}|b1"); self.assertEqual((r["from"], r["to"]), (T0 + 100 * H, T0 + 100 * H + 90 * 60))
+
     def test_nobody_is_reminded_of_a_cancelled_booking(self):
         self.book("b1", T0 + 20 * H); self.ev("BookingCancelled", "b1", by="customer", fee=0, currency="USD")
         self.assertEqual(self.f.tick("hourly", [self.m], now=T0), [])

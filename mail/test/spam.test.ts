@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { like, marksOf, signsOf, weigh, ENOUGH } from "../src/spam.js";
-import { looks, readable, twin } from "../src/twin.js";
+import { looks, readable, twin, twinAmong } from "../src/twin.js"; import { faceOf, facesOf } from "../src/faces.js";
 import { riskOf } from "../src/parcel.js";
 import { utf8 } from "../src/bytes.js";
 import { house, mail, PASS, T0, who } from "./help.js";
@@ -39,4 +39,14 @@ test("In a mailbox: tricks go to spam with their reasons, people one knows never
   assert.equal(box.message(spam[0]!)!.place, "inbox"); box.act({ ids: spam }, "spam", { now: at += 1000 }); const good = box.list("inbox").rows.filter((r) => r.subject.startsWith("Labels")).map((r) => r.thread); for (const t of good) { box.act({ threads: [t] }, "spam", { now: at += 1000 }); await h.clock(at); box.act({ threads: [t] }, "not_spam", { now: at += 1000 }); } await h.clock(at += 1000);
   const next = box.message(await send({ from: who("new@prizes.example"), subject: "Lottery prize", text: "Dear winner, claim your lottery millions, small transfer fee needed today, congratulations" }))!; assert.equal(next.place, "spam"); assert.ok(next.info.signs!.includes("words")); assert.equal(box.message(await send({ from: who("new@client.example"), subject: "Shelf labels", text: "Good morning, please send the price for labels, thank you" }))!.place, "inbox");
   box.act({ ids: [next.id] }, "not_spam", { now: at += 1000 }); assert.equal(box.message(await send({ from: who("new@prizes.example"), subject: "Lottery prize", text: "Dear winner, claim your lottery millions, transfer fee needed" }))!.place, "inbox"); box.unlearn(); assert.equal(box.message(await send({ from: who("other@prizes.example"), subject: "Lottery prize", text: "Dear winner, claim your lottery millions, transfer fee needed" }))!.place, "inbox");
+});
+test("A name stays the same name however it is dressed, and another word makes it another name", () => {
+  const boss = faceOf("Ama Mensah"); for (const n of ["AMA MENSAH", "Mensah, Ama", "Dr. Ama Mensah", "Ama K. Mensah", "Ama Mensah (CEO)", "Ama Mensah | Shop", "Shop - Ama Mensah", "\u0410ma Mensah", "\u00c1ma  Mens\u200bah", "Ama Mensah <ama@shop.example>", "Office of Ama Mensah"]) assert.ok(facesOf(n).includes(boss), n);
+  for (const n of ["Ama", "Ama Mensah Osei", "Ama Owusu", "Mensah", "", "()", "Kofi Mensah"]) assert.ok(!facesOf(n).includes(boss), n); assert.equal(faceOf("New Supplier 5") === faceOf("New Supplier 6"), false); assert.ok(facesOf("\u738b\u5c0f\u660e").includes(faceOf("\u738b\u5c0f\u660e"))); assert.equal(faceOf("\u738b\u5c0f"), ""); assert.equal(faceOf("Li"), "");
+  const t = Date.now(); facesOf("a|".repeat(500_000)); facesOf("\u200b".repeat(500_000)); assert.ok(Date.now() - t < 500);
+});
+test("A false house wears the name of one that is known", () => {
+  for (const x of ["pay@paperhouse.example.pay-now.test", "a@paperhouse-billing.example", "a@securepaperhouse.test", "a@login-paperhouse.example", "a@p4perhous3.example"]) assert.ok(twin(x, "nadia@paperhouse.example"), x);
+  for (const x of ["a@paperhouses-of-the-north.example", "a@paperhouse.test", "a@mypaper.example", "a@mail.paperhouse.example", "a@house.example"]) assert.ok(!twin(x, "nadia@paperhouse.example"), x);
+  assert.equal(twinAmong("a@paperhouse.test", ["nadia@paperhouse.example"]), ""); assert.equal(twinAmong("a@paperhouse.test", ["nadia@paperhouse.example"], 5), "nadia@paperhouse.example"); assert.equal(twinAmong("it@shop.test", ["ama@shop.example"], 5), ""); assert.equal(twinAmong("it@shop.test", ["ama@shop.example"], 3), "ama@shop.example"); assert.equal(twinAmong("a@gmail.fr", ["b@gmail.com"], 3), "");
 });

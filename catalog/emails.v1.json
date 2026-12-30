@@ -84,6 +84,29 @@
  },
  "postal_address": null,
  "postal_address_note": "The law in many countries asks for the sender's postal address on optional emails. It is filled in once the company has its address; until then the news stream does not send.",
+ "own_name": {
+  "note": "An automatic email to a business's customer goes out from the business's own address when the business chose that in its mail (mail/src/named.ts, services/mail_name.py): its name, no LynkOmni logo, and answers that arrive in its own mailbox. Never an offer, and never the areas named here. What can't go out that way goes out from LynkOmni's own sender at once.",
+  "audiences": ["customer"],
+  "never": ["betting", "marketing"],
+  "of_kind": {"receipt": "receipts", "document": "receipts", "digital_goods_ready": "receipts", "donor_receipt": "receipts", "fix_my_payment": "invoices"},
+  "of_area": {"orders": "orders", "tracking": "orders", "money": "invoices", "bookings": "bookings"},
+  "otherwise": "notices"
+ },
+ "to_the_business": {
+  "note": "An email to whoever runs a business says what it is about in the line X-Business-Alert (the kind's area), so the business's own mail can send it to the mailbox that takes care of it (mail/src/turn.ts). Never for the areas named here: those reach the person they are for.",
+  "audiences": [
+   "owner",
+   "manager",
+   "billing_owner",
+   "merchant_owner"
+  ],
+  "never": [
+   "security",
+   "safety",
+   "account",
+   "assist"
+  ]
+ },
  "signs": {
   "this_was_not_me": [
    "if_not_you",
@@ -174,5 +197,10 @@
   "blog_check_flagged": "https://staff.lynkomni.com/blog",
   "idea_status_changed": "https://lynkomni.com/feedback",
   "idea_shipped_thanks": "https://lynkomni.com/feedback"
+ },
+ "facts": {
+  "note": "What an automatic email of a business is about, as plain facts in the open standard schema.org beside its words, so a mailbox can show it as a neat card (services/mail_facts.py; read by mail/src/card.ts). Read from the event log when the email leaves: the number, the state, the total and the time. Never the goods, a customer's name or a contact.",
+  "shapes": {"booking": {"states": {"confirmed": "http://schema.org/ReservationConfirmed", "cancelled": "http://schema.org/ReservationCancelled"}}, "bill": {"states": {"due": "http://schema.org/PaymentDue", "late": "http://schema.org/PaymentPastDue", "paid": "http://schema.org/PaymentComplete", "cancelled": "http://schema.org/OrderCancelled"}}},
+  "kinds": {"receipt": {"shape": "bill", "from": "receipt"}, "document": {"shape": "bill", "from": "invoice"}, "booking_confirmed": {"shape": "booking", "from": "booking"}, "booking_reminder": {"shape": "booking", "from": "booking"}, "booking_trip_changed": {"shape": "booking", "from": "booking"}}
  }
 }

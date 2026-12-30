@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "{n} ھېسابات قوشۇلدى.",
   "acl_accounts_how": "قانچە ھېسابات كېرەك بولسا قوشۇڭ: ھەر بىرىنى بىر قۇرغا يېزىڭ، قۇر قوشۇڭ ياكى ئېلېكترونلۇق جەدۋەلدىن چاپلاڭ.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Plus دىن باشلاپ ئۆز ئورۇنلىرىڭىزنى قوشۇڭ. چېسلا مەۋجۇت بولۇشى، سان پەقەت رەقەم بولۇشى كېرەك، پۇل ھەمىشە تولۇق ئەڭ كىچىك بىرلىكتە بولىدۇ.",
   "of_fig_cost_of_sales": "سېتىش تەننەرخى",
   "of_fig_customers": "خېرىدارلار",
+  "of_fig_emails_in": "كەلگەن ئېلخەتلەر",
+  "of_fig_emails_out": "ئەۋەتىلگەن ئېلخەتلەر",
+  "of_fig_emails_waiting": "جاۋاب كۈتۈۋاتقان ئېلخەتلەر",
   "of_fig_expenses": "چىقىملار",
   "of_fig_invoices_open": "ئوچۇق تالونلار",
   "of_fig_invoices_paid": "تۆلەنگەن تالونلار",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
+ "source_sha256": "3c0a919c05e8b1500e31b7680b816463ede1acce461c894dad8ea1408911d8f1",
  "texts": {
   "at_across_title": "Fesili i auaunaga uma",
   "at_after": "Mulimuli ane",
@@ -56,6 +56,7 @@
   "at_part_drafts": "Tusiga o loʻo faʻatali ia te oe: {n}",
   "at_part_due_today": "E tatau i le aso: {n}",
   "at_part_hidden": "O nisi vaega ua natia ona o lou matafaioi.",
+  "at_part_mail": "Imeli o loʻo faʻatali ia te oe: {n}",
   "at_part_needs_person": "Mea e manaʻomia ai se tagata: {n}",
   "at_part_overdue": "Pili ua tuai: {n}",
   "at_part_owed": "Pili e aitalafu ai: {n}",

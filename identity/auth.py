@@ -41,6 +41,9 @@ class Identity:
     def assurance(s, person):
         r = s.db.execute("select merchant_id from identities where person=?", (person,)).fetchone()
         return "high" if r and r[0] and s._devices(r[0], "owner") else "standard"
+    def email_ref(s, person):
+        """The vault reference of a person's email, never the address."""
+        r = s.db.execute("select email from identities where person=?", (person,)).fetchone(); return r[0] if r else None
     def _lang(s, person): return s.db.execute("select lang from identities where person=?", (person,)).fetchone()[0]
     def _alert(s, person, key, extra=None):
         s.c.store.append("_identity", "server", "alert.sent", {"person": person, "key": key, "text": t(s._lang(person), key),

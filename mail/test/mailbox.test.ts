@@ -50,10 +50,11 @@ test("lists: newest first, pinned on top, page after page with nothing missing o
 });
 
 test("trash keeps 30 days, snoozed emails come back unread, and what is gone is let go of", async () => {
-  const b = box(), p = await parcel({ from: who("bob@y.example"), subject: "Old" }), q = await parcel({ from: who("bob@y.example"), subject: "Later" });
+  const b = box(), p = await parcel({ from: who("bob@y.example"), subject: "Old" }), q = await parcel({ from: who("bob@y.example"), subject: "Later" }); b.pastTidy(0, [], T0);   // a plan without the time machine
   b.deliver(p, how()); b.deliver(q, how()); b.act({ ids: [p.family] }, "trash", { now: T0 }); b.act({ ids: [q.family] }, "read", { now: T0 }); b.act({ ids: [q.family] }, "snooze", { now: T0, until: T0 + DAY });
   assert.deepEqual(names(b, "inbox"), []); assert.deepEqual(b.tick(T0 + DAY), { woke: 1, gone: 0 }); assert.deepEqual(b.list("inbox").rows.map((r) => [r.subject, r.unread]), [["Later", 1]]);
   assert.deepEqual(b.tick(T0 + 30 * DAY - 1), { woke: 0, gone: 0 }); assert.deepEqual(b.tick(T0 + 30 * DAY), { woke: 0, gone: 1 }); assert.equal(b.message(p.family), null); assert.equal(b.search("in:anywhere subject:old", { now: T0 }).rows.length, 0);
+  assert.ok(!b.jobs(T0 + 30 * DAY).some((j) => j.kind === "drop"), "until the night, when it is known whether a case holds it"); b.pastTidy(0, [], T0 + 30 * DAY);
   assert.ok(b.jobs(T0 + 31 * DAY).some((j) => j.kind === "drop" && j.data["raw"] === p.raw));
 });
 
@@ -78,7 +79,7 @@ test("labels in folders, rules in their order, and limits", async () => {
   assert.throws(() => b.addRule({ name: "x", when: [{ field: "from", value: "a" }], then: [{ do: "star" }] }, 2), /rules_full/); assert.throws(() => b.addRule({ name: "x", when: [], then: [{ do: "trash" }] }), /rule_empty/, "a rule without a condition would take everything");
   b.deliver(await parcel({ from: who("a@shop.example"), subject: "Your ORDER 5" }), how()); b.deliver(await parcel({ from: who("a@shop.example"), subject: "News" }), how({ now: T0 + 1000 }));
   assert.deepEqual(b.list("inbox").rows.map((r) => [r.subject, r.star, r.labels]), [["Your ORDER 5", true, [o]]]); assert.deepEqual(b.list("all").rows.map((r) => r.unread), [0, 1]); assert.deepEqual(b.search("label:clients/orders", { now: T0 }).rows.map((r) => r.subject), ["Your ORDER 5"]);
-  b.dropLabel(a); assert.equal(b.labelNamed("orders"), o); b.setVip("x@y.example", true, 1); assert.throws(() => b.setVip("z@y.example", true, 1), /vips_full/);
+  b.dropLabel(a, 1); assert.equal(b.labelNamed("orders"), o); b.setVip("x@y.example", true, 1); assert.throws(() => b.setVip("z@y.example", true, 1), /vips_full/);
 });
 
 test("the door: a stranger waits, someone you wrote to does not, and letting in counts for good", async () => {
@@ -122,4 +123,18 @@ test("one page for the day: promises, tasks and who waits, said once each mornin
   b.tick(T0 + 46 * 3_600_000); const rings = b.jobs(T0 + 2 * DAY).filter((j) => j.kind === "ring"); assert.ok(rings.some((j) => j.data["today"] === true)); assert.ok(rings.some((j) => j.data["mail"]), "and Bob's drawings did not come");
   assert.throws(() => b.promiseSay("none", "kept", T0), { code: "promise_unknown" }); b.promiseSay(l[1]!.id, "kept", T0); assert.equal(b.promises(T0).length, 1); b.setVows(false); assert.equal(b.promises(T0).length, 0); b.deliver(await parcel({ from: bob, subject: "More", text: "I will call you tomorrow." }), how({ now: T0 + 5000 })); assert.equal(b.promises(T0).length, 0);
   const c = box(); c.deliver(await parcel({ from: bob, text: "I will call you tomorrow." }), how({ vows: false })); assert.equal(c.promises(T0).length, 0, "a plan without it keeps none"); c.deliver(await parcel({ from: who("shop@z.example"), subject: "Offer", text: "We will send you offers tomorrow.", more: [["List-Id", "<x.z.example>"]] }), how()); assert.equal(c.promises(T0).length, 0, "nor does a newsletter");
+});
+test("The numbers beside the lists are kept as emails come and go, and are always what a count would say", async () => {
+  const sql = new FileSql(":memory:"), b = new Mailbox(sql, "ama"), label = b.addLabel("Customers"), extra = b.addLabel("Old"), acts = ["read", "unread", "archive", "inbox", "trash", "spam", "not_spam", "star", "unstar", "label", "unlabel", "snooze", "delete", "undo"] as const; let seed = 7, last = ""; const roll = (n: number): number => (seed = seed * 48_271 % 2_147_483_647) % n, a = who("z@y.example", "Zoe");
+  const same = (step: string): void => {
+    const c = b.counts(), t = sql.all<{ c: number; b: number | null }>("SELECT count(*) c, sum(size) b FROM messages")[0]!, l = Object.fromEntries(sql.all<{ place: string; c: number }>("SELECT place, count(*) c FROM lists WHERE unread > 0 GROUP BY place").map((r) => [r.place, r.c])); const { out: _o, ...unread } = c.unread;
+    assert.deepEqual([c.emails, c.bytes], [t.c, t.b ?? 0], step); assert.deepEqual(Object.entries(unread).sort(), Object.entries(l).sort(), step); assert.equal(sql.all("SELECT 1 FROM news WHERE c < 0").length, 0, step);
+  };
+  for (let i = 0; i < 60; i++) b.deliver(await parcel({ from: a, subject: `Talk ${i % 25}`, mid: `t${i}@y`, refs: i >= 25 ? [`t${i - 25}@y`] : [] }), how({ now: T0 + i * 1000 })); same("came");
+  for (let i = 0; i < 600; i++) {
+    const x = acts[roll(acts.length)]!, now = T0 + 100_000 + i * 1000, thread = 1 + roll(25), pick = { threads: [thread, 1 + roll(25)] };
+    try { if (x === "undo") { if (last) b.undo(last, now); last = ""; } else last = b.act(pick, x, { now, ...(x === "snooze" ? { until: now + 60_000 } : {}), ...(x === "label" || x === "unlabel" ? { label } : {}) }).undo; } catch (e) { if (!(e instanceof Error) || !("code" in e)) throw e; }
+    if (i === 300) b.dropLabel(extra, now); if (i % 7 === 0) same(`${i} ${x}`);
+  }
+  b.dropLabel(label, T0 + 1_000_000); same("the label is gone"); assert.ok(b.counts().emails < 60, "some were deleted for good");
 });

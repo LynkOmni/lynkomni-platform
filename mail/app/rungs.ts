@@ -1,9 +1,9 @@
 /** The ladder map: who passes emails on to whom, from the last stop down, and after how long the next ones are called. */
-import { esc } from "./app.js"; import { Notices } from "./notices.js"; import type { View } from "./laws.js"; import type { Word } from "./words.js"; import type { Standing } from "./door.js"; import { spanText } from "./watch.js"; import type { Say } from "./dates.js";
+import { esc } from "./app.js"; import { Shutting } from "./shutting.js"; import type { View } from "./laws.js"; import type { Word } from "./words.js"; import type { Standing } from "./door.js"; import { spanText } from "./watch.js"; import type { Say } from "./dates.js";
 interface Place { id: string; address: string; name: string } interface Rung { id: string; from: string; to: string; when: "all" | "bills" | "person"; within: number; boxes: Place[]; outside: string[] }
 /** After how many minutes the next ones may be called. */
 export const CALLS = [0, 15, 30, 60, 120, 240, 480, 1440, 2880];
-export abstract class Rungs extends Notices {
+export abstract class Rungs extends Shutting {
   private rungs: Rung[] | null = null;
   protected override lawLines(): [string, string, Word, string][] { return this.run!.has["ladder"] && this.may("ways") ? [...super.lawLines(), ["ladder", "layers", "ld_title", this.t("ld_say")]] : super.lawLines(); }
   protected override lawOpens(v: View): void { super.lawOpens(v); if (v === "ladder") { this.rungs = null; void this.gets<Rung[]>("run.ladder", {}, (x) => { this.rungs = x; }); } }

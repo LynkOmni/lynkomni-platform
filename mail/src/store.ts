@@ -6,6 +6,7 @@ export type Row = Record<string, Value>;
 export interface Sql {
   run(sql: string, ...p: Value[]): number;                    // how many rows changed
   all<T = Row>(sql: string, ...p: Value[]): T[];
+  /** The lists are locked too (hush.ts): the search holds marks and no words. */ readonly hushed?: boolean;
   tx<T>(f: () => T): T;                                       // everything in it is kept, or nothing
 }
 export interface Blobs {
@@ -78,3 +79,5 @@ export class Keeper {
     return n;
   }
 }
+/** Puts rows in the order of one of their texts, as the database does; what is equal keeps its place. */
+export const ordered = <K extends string>(k: K) => (a: Record<K, string>, b: Record<K, string>): number => a[k] < b[k] ? -1 : a[k] > b[k] ? 1 : 0;

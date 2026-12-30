@@ -1,15 +1,16 @@
 /** The second look at an email from a stranger: signs of a trick in how it is made, and words this mailbox has seen before in what its owner called spam or good. All of it stays in the mailbox: nothing is sent to an outside service, nobody reads along,
  * and what one customer reports never changes another's mail. One sign alone never decides, and people one knows are never judged. */
+import { lower } from "./bytes.js";
 import { asciiDomain, domainOf, plain, type Person } from "./address.js";
 import { plainText } from "./clean.js";
 export type Sign = "false_link" | "number_link" | "only_picture" | "shouting" | "no_proof" | "not_to_you" | "other_name" | "answer_elsewhere" | "words";
 export interface Made { html: string; words: string; subject: string; from: Person; replyTo: Person[] }
-const PLACE = /^(?:https?:\/\/)?((?:[\p{L}\p{N}-]{1,63}\.)+\p{L}{2,24})(?=[/:?#\s]|$)/iu, FREE = new Set(["gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "yahoo.com", "ymail.com", "icloud.com", "aol.com", "proton.me", "protonmail.com", "gmx.com", "gmx.de", "mail.com", "mail.ru", "yandex.ru", "yandex.com", "qq.com", "163.com", "126.com", "zohomail.com"]);
+export const PLACE = /^(?:https?:\/\/)?((?:[\p{L}\p{N}-]{1,63}\.)+\p{L}{2,24})(?=[/:?#\s]|$)/iu, FREE_MAIL = new Set(["gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "yahoo.com", "ymail.com", "icloud.com", "aol.com", "proton.me", "protonmail.com", "gmx.com", "gmx.de", "mail.com", "mail.ru", "yandex.ru", "yandex.com", "qq.com", "163.com", "126.com", "zohomail.com"]);
 /** The last two or three names of a place, so www.shop.example and mail.shop.example count as one. */
 const home = (d: string): string => { const p = d.toLowerCase().split("."); return p.slice(p.length > 2 && p[p.length - 1]!.length === 2 && /^(com?|net|org|gov|gob|gouv|edu|ac|or|ne|go|nom|mil|asso|info|biz|sch|ltd|plc)$/.test(p[p.length - 2]!) ? -3 : -2).join("."); };
 /** What the email itself shows, worked out once when it arrives. Reads each piece of the page once, however long or broken it is. */
 export function signsOf(m: Made): Sign[] {
-  const out = new Set<Sign>(), html = m.html.slice(0, 1_000_000), low = html.toLowerCase(); let i = 0, n = 0;
+  const out = new Set<Sign>(), html = m.html.slice(0, 1_000_000), low = lower(html); let i = 0, n = 0;
   while (n++ < 300 && (i = low.indexOf("<a", i)) >= 0) {
     if (!/[\s/]/.test(low[i + 2] ?? "")) { i += 2; continue; } const gt = low.indexOf(">", i); if (gt < 0) break; const tag = html.slice(i, Math.min(gt, i + 4000)), end = low.indexOf("</a", gt), href = /\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i.exec(tag); i = gt; if (!href) continue;
     let to: URL; try { to = new URL((href[1] ?? href[2] ?? href[3] ?? "").replace(/&amp;/gi, "&").trim()); } catch { continue; } if (!/^https?:$/.test(to.protocol)) continue; if (/^(\d{1,3}\.){3}\d{1,3}$|^\[/.test(to.hostname)) out.add("number_link");
@@ -18,7 +19,7 @@ export function signsOf(m: Made): Sign[] {
   if (/<img[\s/]/.test(low) && m.words.replace(/\s+/g, "").length < 40) out.add("only_picture");
   const big = m.subject.replace(/[^\p{Lu}\p{Ll}]/gu, ""); if ((big.length >= 10 && big.replace(/\p{Ll}/gu, "").length / big.length > 0.8) || /[!?]{3}|[$€£]{2}/.test(m.subject)) out.add("shouting");
   const inName = /[^\s<>"'(),;:@]+@[^\s<>"'(),;:@]+\.[a-z]{2,}/i.exec(m.from.name)?.[0]; if (inName && home(domainOf(plain(inName) || inName)) !== home(domainOf(m.from.address))) out.add("other_name");
-  const back = domainOf(m.replyTo[0]?.address ?? ""); if (back && FREE.has(back) && home(back) !== home(domainOf(m.from.address))) out.add("answer_elsewhere"); return [...out];
+  const back = domainOf(m.replyTo[0]?.address ?? ""); if (back && FREE_MAIL.has(back) && home(back) !== home(domainOf(m.from.address))) out.add("answer_elsewhere"); return [...out];
 }
 const WEIGHT: Record<Sign, number> = { false_link: 2, number_link: 2.5, only_picture: 1.5, shouting: 1, no_proof: 1.5, not_to_you: 1, other_name: 2.5, answer_elsewhere: 1.5, words: 0 };
 /** From here on it goes to spam. Never one sign alone: the heaviest weighs less than this. */

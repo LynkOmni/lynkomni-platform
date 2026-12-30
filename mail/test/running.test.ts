@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CALLS, noted } from "../src/api.js";
+import { CALLS as OURS, noted } from "../src/api.js"; import { SOLD } from "../src/sold.js";
 import { Company } from "../src/company.js";
 import { factsOf } from "../src/deeds.js";
 import { hex } from "../src/bytes.js";
@@ -8,17 +8,17 @@ import { RUNS, touchOf, type Area } from "../src/roles.js";
 import { flowFor, RISKY, type Flow } from "../src/house.js";
 import { FileSql } from "../hosts/node/store.js";
 import { bytes, mail, PASS, T0, text, who } from "./help.js";
-import { company, home, open, says, v, WORD, type Home } from "./home.js";
+import { company, home, mate, open, says, v, WORD, type Home } from "./home.js";
 import { readMail } from "../src/mime.js";
 import { EN } from "../app/words.js";
 import { KINDS, RISKY as SHOWN } from "../app/kinds.js";
 
 const DAY = 86_400_000;
 /** A colleague with a mailbox of their own, signed in. */
-async function mate(x: Home, a: { token: string }, name: string, domain = "bank.example"): Promise<{ id: string; token: string; address: string }> { const address = `${name.toLowerCase()}@${domain}`, r = v<{ id: string; address: string }>(await x.ask("run.person.new", a.token, { address, name: `${name} Test` })), code = r.address.split("#first=")[1]!.slice(3); return { id: r.id, address, token: (await open(x, address, code)).token }; }
 const flow = (f: Partial<Flow>): Flow => ({ id: "", name: "Rule", way: "out", all: true, when: [], outside: false, endings: [], then: [], on: true, ...f });
 const comes = (x: Home, to: string, d: Parameters<typeof mail>[0], at = x.clock.now): ReturnType<Home["h"]["post"]["receive"]> => x.h.post.receive({ from: d.from.address, to: [to], raw: mail({ to: [who(to)], ...d }), proof: PASS, at });
 
+const CALLS = { ...OURS, ...SOLD };
 test("Every call that runs a company has its place in the roles, and says whether it leaves a line in the record", () => {
   const w = home(), run = w.api.running; assert.ok(run.length > 45); for (const n of run) assert.ok(RUNS[n], `${n} has no place in the roles`); for (const n of Object.keys(RUNS)) assert.ok(CALLS[n], `${n} is not a call`);
   for (const n of ["run", "run.record", "run.report", "run.keeping"]) assert.ok(!noted(n), n); for (const n of ["run.follow", "run.access.give", "run.admin", "run.record.file", "me.password", "rules.add", "copy", "help.give"]) assert.ok(noted(n), n); for (const n of ["mail.open", "mail.list", "letter.save", "me"]) assert.ok(!noted(n), n);
@@ -30,7 +30,7 @@ test("The record of actions: who did what, in order, sealed, and a changed line 
   const s = new FileSql(":memory:"), c = new Company(s, "c1"); c.addPerson("ama", "Ama Mensah"); for (let i = 0; i < 30; i++) c.note({ who: i % 2 ? "ama" : "", what: i % 3 ? "run.box.state" : "in.password", about: { mailbox: `box${i}` }, device: "Phone" }, T0 + i * DAY);
   const all = c.recordWhole(); assert.deepEqual([all.count, all.wrong], [30, 0]); const p = c.record({ limit: 10 }); assert.equal(p.rows.length, 10); assert.equal(p.rows[0]!.about["mailbox"], "box29"); assert.equal(p.rows[0]!.name, "Ama Mensah"); const q = c.record({ limit: 100, before: p.next }); assert.equal(q.rows.length, 20); assert.equal(q.next, 0); assert.equal(c.record({ who: "ama", what: ["in.password"], limit: 100 }).rows.length, 5); assert.equal(c.record({ q: "box2", limit: 100 }).rows.length, 11); assert.equal(c.record({ q: "%", limit: 100 }).rows.length, 0); assert.equal(c.record({ from: T0 + 5 * DAY, to: T0 + 8 * DAY }).rows.length, 3);
   c.tidy(T0 + 40 * DAY, 30); const left = c.recordWhole(); assert.deepEqual([left.count, left.wrong], [20, 0]); assert.equal(left.seal, all.seal);
-  s.run("UPDATE deeds SET about = '{\"mailbox\":\"another\"}' WHERE n = 15"); assert.equal(c.recordWhole().wrong, 15); s.run("DELETE FROM deeds WHERE n = 15"); assert.equal(c.recordWhole().wrong, 16); s.run("DELETE FROM deeds WHERE n >= 14"); assert.equal(c.recordWhole().wrong, 30, "lines taken off the end show too"); c.tidy(T0 + 9999 * DAY, null); assert.ok(c.recordWhole().count > 0);
+  s.run("UPDATE deeds SET about = '{\"mailbox\":\"another\"}' WHERE n = 15"); assert.equal(c.recordWhole().wrong, 15); s.run("DELETE FROM deeds WHERE n = 15"); assert.deepEqual(c.recordWhole().all, [15]); s.run("DELETE FROM deeds WHERE n >= 28"); assert.deepEqual(c.recordWhole().all, [15, 28, 29, 30], "lines taken off the end show too"); c.tidy(T0 + 9999 * DAY, null); assert.ok(c.recordWhole().count > 0);
 });
 
 test("What people do through the door is written down, what was refused too, and the list goes out as a file", async () => {
@@ -48,7 +48,7 @@ test("The record goes on to the company's own security system, sealed; when that
 
 test("Roles: only passwords means only passwords, and nobody climbs into the mail of somebody above them", async () => {
   const x = home("own"), a = await company(x, "c1", "bank.example"), k = await mate(x, a, "Kofi"), y = await mate(x, a, "Yaw"), b = await mate(x, a, "Esi"); v(await x.ask("run.roles.give", a.token, { person: k.id, role: "ready-doors" }));
-  const ok: Record<string, boolean> = {}; for (const n of x.api.running) { const g = await x.ask(n, k.token, { person: y.id, id: "none" }), e = (g.body as { error?: string }).error; ok[n] = e !== "owner_only"; } assert.deepEqual(Object.keys(ok).filter((n) => ok[n]).sort(), ["run", "run.device.out", "run.devices", "run.person.reopen"]);
+  const ok: Record<string, boolean> = {}; for (const n of x.api.running) { const g = await x.ask(n, k.token, { person: y.id, id: "none" }), e = (g.body as { error?: string }).error; ok[n] = e !== "owner_only"; } assert.deepEqual(Object.keys(ok).filter((n) => ok[n]).sort(), ["run", "run.device.out", "run.devices", "run.person.reopen", "run.two", "run.two.back", "run.two.give", "run.two.say"], "and their own questions to a second person");
   says(await x.ask("run.person.reopen", k.token, { person: "ama" }), "above_you"); says(await x.ask("run.person.reopen", k.token, { person: k.id }), "not_yourself"); assert.ok(v<{ address: string }>(await x.ask("run.person.reopen", k.token, { person: y.id })).address);
   assert.equal(v<{ runs: string }>(await x.ask("me", k.token)).runs, "role"); assert.equal(v<{ runs: string }>(await x.ask("me", b.token)).runs, "");
   v(await x.ask("run.roles.give", a.token, { person: k.id, role: "ready-people" })); says(await x.ask("run.access.give", k.token, { person: k.id, mailbox: y.id, may: "read" }), "not_yourself"); says(await x.ask("run.access.give", k.token, { person: b.id, mailbox: "ama", may: "read" }), "above_you"); v(await x.ask("run.access.give", k.token, { person: b.id, mailbox: y.id, may: "read" })); says(await x.ask("run.admin", k.token, { person: k.id, kind: "owner" }), "owner_only"); says(await x.ask("run.roles.give", k.token, { person: b.id, role: "ready-doors" }), "owner_only");

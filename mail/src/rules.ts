@@ -1,13 +1,14 @@
 /** A person's own rules: when an email looks like this, do that. They run in their order, on the first arrival only. */
 import type { Parcel } from "./parcel.js";
 export type Field = "from" | "to" | "subject" | "words" | "file" | "list" | "larger" | "smaller" | "has_file" | "machine";
+export const FIELDS: Field[] = ["from", "to", "subject", "words", "file", "list", "larger", "smaller", "has_file", "machine"], DOINGS: string[] = ["label", "archive", "star", "read", "pin", "trash", "never_spam", "quiet", "forward", "answer"];
 export interface Condition { field: Field; value: string; not?: boolean }
 export type Doing = { do: "label"; label: number } | { do: "archive" | "star" | "read" | "pin" | "trash" | "never_spam" | "quiet" } | { do: "forward"; to: string } | { do: "answer"; text: string };
 export interface Rule { id: number; name: string; all: boolean; when: Condition[]; then: Doing[]; stop: boolean; on: boolean }
 const has = (hay: string, needle: string): boolean => hay.toLocaleLowerCase().includes(needle.toLocaleLowerCase());
 
 export function fits(c: Condition, p: Parcel): boolean {
-  const v = c.value.trim(), people = [...p.to, ...p.cc].map((x) => `${x.name} ${x.address}`).join("\n");
+  const v = String(c.value ?? "").trim(), people = [...p.to, ...p.cc].map((x) => `${x.name} ${x.address}`).join("\n");
   const yes = ((): boolean => {
     switch (c.field) {
       case "from": return v !== "" && has(`${p.from.name} <${p.from.address}>`, v);

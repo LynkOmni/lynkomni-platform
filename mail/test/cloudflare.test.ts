@@ -2,7 +2,7 @@
  * machines that forget everything but their database, and calls that travel as text. The real service has not been tried yet. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { make, cloudProof, OutboxMachine, CompanyMachine, MailboxMachine, RegistryMachine, SharesMachine, SignInMachine, type Bucket, type CloudMail, type Env, type Namespace, type State, type Storage } from "../hosts/cloudflare/worker.js";
+import worker, { CLOCK, WORD_LISTS, make, cloudProof, SharesMachine, SignInMachine, type State } from "../hosts/cloudflare/worker.js"; import { cloud, letter, Space, type M } from "./cloud.js";
 import { FileSql } from "../hosts/node/store.js";
 import type { Value } from "../src/store.js";
 import { bytes, mail, text, who } from "./help.js";
@@ -10,35 +10,6 @@ import { LADDER, PARTS, idOf } from "./sample.js";
 import { readMail } from "../src/mime.js";
 import { shardOf } from "../src/api.js";
 import { totp } from "../src/signin.js";
-
-class Store implements Storage {
-  private db = new FileSql(":memory:"); at: number | null = null;
-  sql = { exec: (q: string, ...p: Value[]) => { assert.ok(p.length <= 100, `${p.length} values`); assert.ok(q.length <= 100_000); assert.ok(!/^\s*(BEGIN|COMMIT|SAVEPOINT|PRAGMA)/i.test(q), q); assert.ok(!p.some((x) => x === undefined)); for (const x of p) if (typeof x === "string") assert.ok(x.length < 2_000_000); const rows = this.db.all<Record<string, Value>>(q, ...p); return { toArray: () => rows }; } };
-  transactionSync<T>(f: () => T): T { return this.db.tx(f); }
-  async setAlarm(at: number): Promise<void> { this.at = at; } async getAlarm(): Promise<number | null> { return this.at; }
-}
-type M = { fetch(q: { url: string; text(): Promise<string> }): Promise<Response>; alarm?(): Promise<void> };
-class Space implements Namespace {
-  stores = new Map<string, Store>(); private live = new Map<string, M>(); down = "";
-  constructor(private make: (s: State, e: Env) => M, private env: () => Env) {}
-  idFromName(n: string): unknown { return n; }
-  machine(n: string): M { let s = this.stores.get(n); if (!s) { s = new Store(); this.stores.set(n, s); } let m = this.live.get(n); if (!m) { m = this.make({ id: { name: n }, storage: s }, this.env()); this.live.set(n, m); } return m; }
-  get(id: unknown): { fetch(url: string, init: { body: string }): Promise<Response> } { return { fetch: async (url, init) => { if (this.down && String(id).includes(this.down)) throw new Error("machine down"); return this.machine(String(id)).fetch({ url, text: async () => init.body }); } }; }
-  forget(): void { this.live.clear(); }
-}
-class R2 implements Bucket {
-  kept = new Map<string, Uint8Array>(); down = false;
-  async put(k: string, b: Uint8Array, o?: { onlyIf?: unknown }): Promise<unknown> { if (this.down) throw new Error("R2 down"); if (o?.onlyIf && this.kept.has(k)) return null; this.kept.set(k, b.slice()); return {}; }
-  async get(k: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer> } | null> { const b = this.kept.get(k); return b ? { arrayBuffer: async () => b.slice().buffer as ArrayBuffer } : null; } async delete(k: string): Promise<void> { this.kept.delete(k); }
-  async list(o: { prefix: string; limit?: number; cursor?: string }): Promise<{ objects: { key: string }[]; truncated: boolean; cursor?: string }> { const all = [...this.kept.keys()].filter((k) => k.startsWith(o.prefix)).sort(), from = Number(o.cursor ?? 0), n = Math.min(o.limit ?? 1000, 3); return { objects: all.slice(from, from + n).map((key) => ({ key })), truncated: from + n < all.length, cursor: String(from + n) }; }
-}
-function cloud(): { env: Env; mailbox: Space; outbox: Space; company: Space; registry: Space; r2: R2; settle: () => Promise<number>; ask: (s: Space, n: string, what: string, ...a: unknown[]) => Promise<unknown> } {
-  const r2 = new R2(), env = {} as Env, mailbox = new Space((s, e) => new MailboxMachine(s, e) as unknown as M, () => env), company = new Space((s, e) => new CompanyMachine(s, e) as unknown as M, () => env), registry = new Space((s, e) => new RegistryMachine(s, e) as unknown as M, () => env); const outbox = new Space((s, e) => new OutboxMachine(s, e) as unknown as M, () => env); Object.assign(env, { MAILBOX: mailbox, COMPANY: company, REGISTRY: registry, MAIL: r2 });
-  const settle = async (): Promise<number> => { let n = 0; for (let again = true; again && n < 500;) { again = false; for (const sp of [mailbox, outbox]) for (const [k, s] of [...sp.stores]) if (s.at !== null && s.at <= Date.now()) { s.at = null; again = true; n++; await sp.machine(k).alarm!(); } } return n; };
-  const ask = async (s: Space, n: string, what: string, ...a: unknown[]): Promise<unknown> => { const r = JSON.parse(await (await s.get(n).fetch(`https://mail/${encodeURIComponent(n)}`, { body: JSON.stringify({ do: what, a }) })).text()) as { v?: unknown; e?: string }; if (r.e !== undefined) throw new Error(r.e); return r.v; };
-  return { env, mailbox, outbox, company, registry, r2, settle, ask };
-}
-const letter = (raw: Uint8Array, to: string, from = "z@z.example"): CloudMail & { refused: string } => { const m = { from, to, rawSize: raw.length, refused: "", raw: new Blob([raw as Uint8Array<ArrayBuffer>]).stream() as ReadableStream<Uint8Array>, setReject(w: string): void { m.refused = w; } }; return m; };
 
 test("the group's mail on Cloudflare: the ladder, machines that fall asleep, and trying again after a fault", async () => {
   const x = cloud(); for (const p of PARTS) { await x.ask(x.registry, "all", "take", p.domain, "group"); await x.ask(x.company, "group", "addDomain", p.domain, p.branch); }
@@ -81,4 +52,21 @@ test("the web side on Cloudflare: nothing until it is set up, then sign in, a fi
   await x.ask(x.registry, "all", "take", "x.example", "co"); await x.ask(x.company, "co", "addDomain", "x.example"); await x.ask(x.company, "co", "addPerson", "ama", "Ama"); await x.ask(x.company, "co", "addMailbox", "ama", "ama@x.example", "Ama", { kind: "person" }); await x.ask(x.company, "co", "give", "ama", "ama", "manage"); const place = await shardOf("ama@x.example"), code = await x.ask(signin, place, "add", `${place}-co-ama`, "ama@x.example", { company: "co", person: "ama" }, Date.now());
   const v = async (r: Response): Promise<unknown> => { for (const c of r.headers.getSetCookie()) jar = [...jar.split("; ").filter((y) => y && !y.startsWith(c.slice(0, c.indexOf("=") + 1))), c.split(";")[0]!].join("; "); const b = await r.json() as { v?: unknown; error?: string }; assert.equal(b.error, undefined, JSON.stringify(b)); return b.v; }; await v(await go("/api/in.first", { place, code, password: "four plain words here" })); const { secret } = await v(await go("/api/me.totp.start", {})) as { secret: string }; await v(await go("/api/me.totp.finish", { code: await totp(secret, Math.floor(Date.now() / 30_000)) }));
   const data = new Uint8Array(300_000).map((_y, i) => i % 251), f = await v(await go("/api/files.begin", { box: "ama", name: "plan.pdf", type: "application/pdf", size: data.length })) as { id: string }; signin.forget(); shares.forget(); await v(await go(`/api/piece?box=ama&id=${f.id}&n=0`, undefined, data)); const l = await v(await go("/api/files", { box: "ama" })) as { id: string; size: number }[]; assert.ok(l.some((y) => y.id === f.id && y.size === data.length)); assert.equal(((await v(await go("/api/me", {}))) as { name: string }).name, "Ama");
+  // somebody has the password and gives up: ten minutes later the clock of the sign-ins tells her, with nobody asking
+  jar = ""; await v(await go("/api/in.password", { name: "ama@x.example", password: "four plain words here" })); const real = Date.now, st = signin.stores.get(place)!; try { Date.now = () => real() + 11 * 60_000; assert.ok(st.at !== null && st.at <= Date.now()); signin.forget(); st.at = null; await signin.machine(place).alarm!(); } finally { Date.now = real; } const rows = (await x.ask(x.mailbox, "co/ama", "list", "inbox", {}) as { rows: { subject: string }[] }).rows; assert.deepEqual(rows.map((r) => r.subject), ["Somebody knows your password", "A new way to sign in was added"]); assert.ok(st.at! > real() + 20 * 3_600_000, "then it rests for a day");
+});
+
+test("on Cloudflare the words inside a file are found, and every list of words is known as one", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs" as string) as { readdirSync(p: string): string[]; readFileSync(p: string, e: string): string }, at = readdirSync(".").includes("mail") ? "mail/src" : "src", lists = readdirSync(at).filter((f) => f.endsWith(".ts")).flatMap((f) => [...readFileSync(`${at}/${f}`, "utf8").matchAll(/CREATE VIRTUAL TABLE (?:IF NOT EXISTS )?(\w+)/g)].map((m) => m[1]!)); assert.deepEqual(lists.sort(), [...WORD_LISTS].sort());
+  const x = cloud(); await x.ask(x.registry, "all", "take", "x.example", "co"); await x.ask(x.company, "co", "addDomain", "x.example"); await x.ask(x.company, "co", "addMailbox", "ama", "ama@x.example", "Ama");
+  await worker.email(letter(mail({ from: who("bob@z.example"), to: [who("ama@x.example")], subject: "The plan", mid: "f1@z.example", files: [{ name: "plan.txt", type: "text/plain", bytes: new TextEncoder().encode("The greenhouse opens in spring") }] }), "ama@x.example"), x.env); await x.settle();
+  const found = (await x.ask(x.mailbox, "co/ama", "search", "greenhouse", { now: Date.now(), limit: 10, inside: true })) as { rows: { subject: string }[] }; assert.deepEqual(found.rows.map((r) => r.subject), ["The plan"]); assert.deepEqual(await x.ask(x.mailbox, "co/ama", "stuck"), []); assert.equal(((await x.ask(x.mailbox, "co/ama", "jobs", Date.now() + 1e12)) as { kind: string }[]).filter((j) => j.kind !== "day").length, 0);
+});
+test("on Cloudflare a clock whose work breaks goes on by itself, however long it was broken", async () => {
+  const x = cloud(), quiet = console.error, nap = CLOCK.nap, real = Date.now; let ahead = 0, naps = 0; Date.now = () => real() + ahead; console.error = () => undefined; CLOCK.nap = async (ms) => { ahead += ms; naps++; }; try {
+    await x.ask(x.registry, "all", "take", "x.example", "co"); await x.ask(x.company, "co", "addDomain", "x.example"); for (const n of ["ama", "kofi"]) await x.ask(x.company, "co", "addMailbox", n, `${n}@x.example`, n); await x.ask(x.company, "co", "addStep", "ama", "kofi@x.example"); await worker.email(letter(mail({ from: who("bob@z.example"), to: [who("ama@x.example")], subject: "One", mid: "c1@z.example" }), "ama@x.example"), x.env);
+    const s = x.mailbox.stores.get("co/ama")!, exec = s.sql.exec, set = s.setAlarm.bind(s); s.sql.exec = () => { throw new Error("database is locked"); }; for (let i = 0; i < 40; i++) { ahead += Math.max(0, s.at! - Date.now()) + 1; s.at = null; await x.mailbox.machine("co/ama").alarm!(); assert.ok(s.at !== null && (s.at as number) > Date.now(), "the clock goes on"); } s.sql.exec = exec;
+    let no = 3; s.setAlarm = async (at) => { if (no-- > 0) throw new Error("no alarm"); await set(at); }; for (let i = 0; i < 3; i++) { ahead += 700_000; if (s.at !== null && s.at <= Date.now()) { s.at = null; await x.mailbox.machine("co/ama").alarm!(); } } assert.equal(naps, 3); await x.settle();
+    assert.equal(((await x.ask(x.mailbox, "co/kofi", "counts")) as { emails: number }).emails, 1); assert.ok(s.at === null || s.at > Date.now() + 600_000, "and rests when there is nothing to do");
+  } finally { Date.now = real; console.error = quiet; CLOCK.nap = nap; }
 });

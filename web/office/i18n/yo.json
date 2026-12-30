@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Ẹ fi àwọn àyè tiyín kún un láti Plus. Ọjọ́ gbọ́dọ̀ wà, nọ́mbà gbọ́dọ̀ jẹ́ nọ́mbà, owó sì máa ń wà ní ẹ̀yà kékeré pípé nígbà gbogbo.",
   "of_fig_cost_of_sales": "Iye owó ọjà tí a tà",
   "of_fig_customers": "Àwọn oníbàárà",
+  "of_fig_emails_in": "Àwọn ímeèlì tó wọlé",
+  "of_fig_emails_out": "Àwọn ímeèlì tí a fi ránṣẹ́",
+  "of_fig_emails_waiting": "Àwọn ímeèlì tó ń dúró de ìdáhùn",
   "of_fig_expenses": "Ìnáwó",
   "of_fig_invoices_open": "Àwọn ìwé-owó tó ṣí sílẹ̀",
   "of_fig_invoices_paid": "Ìwé ìsanwó tí a ti san",

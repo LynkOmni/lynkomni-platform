@@ -99,6 +99,18 @@ class Settings:
     def do_not_disturb(self, person, until):
         self.of(person)["dnd_until"] = until
 
+    def set_quiet(self, person, kind, start=None, end=None):
+        """Quiet hours of its own for a kind that may have them (new mail); without hours it follows everybody's again."""
+        if not KINDS.get(kind, {}).get("own_quiet"):
+            raise ValueError("this kind has no quiet hours of its own")
+        own = self.of(person).setdefault("quiet_for", {})
+        if start is None:
+            own.pop(kind, None)
+            return
+        if not all(type(h) is int and 0 <= h < 24 for h in (start, end)) or start == end:
+            raise ValueError("quiet hours are two different whole hours")
+        own[kind] = {"start": start, "end": end}
+
     def pause_all_optional(self, person, on):
         self.of(person)["pause_optional"] = bool(on)
 
@@ -137,7 +149,7 @@ class Settings:
         muted = set(st["muted"]) | {k for k, until in st["snoozed"].items() if until > n}
         grid = {a: sorted(c) for a, c in st["grid"].items() if a not in LOCKED_AREAS}
         return {"muted": muted, "paused_optional": st["pause_optional"], "dnd_until": st["dnd_until"], "channels": grid,
-                "businesses_off": set(st["businesses_off"]), "lock_screen": dict(st["lock_screen"]), "deputy": st["deputy"]}
+                "businesses_off": set(st["businesses_off"]), "lock_screen": dict(st["lock_screen"]), "deputy": st["deputy"], "quiet_for": dict(st.get("quiet_for", {}))}
 
     # ---- test and health check
     def send_test(self, person, channel, lang="en"):

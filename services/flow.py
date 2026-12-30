@@ -21,6 +21,7 @@ def _now(n): return time.time() if n is None else n
 class Flow:
     def __init__(s, c):
         s.c, s.db, s.handlers = c, c.store.db, {}
+        s.when_approved, s.also_clash = {}, []        # what a service does once a draft is approved: fn(subject, did, person, draft id); and who else may answer a customer: fn(subject, automations that are on)
         s.tick_hooks = []                             # a service that looks again with time (services/office_automations.py)
         s.is_test = lambda subject: False             # set by the platform: a test copy never messages a customer (catalog/shared.v1.json)
         s.on_tick = []                                # a service's own clock watch: fn(kind, subjects, now) -> runs; each run still goes through _run
@@ -222,6 +223,9 @@ class Flow:
         state = "approved" if step == len(chain) else "waiting"
         s.db.execute("update flow_drafts set step=?, approvers=?, state=? where id=?", (step, json.dumps(approvers), state, draft_id)); s.db.commit()
         s.c.store.append(subject, "server", "automation.draft_step", {"draft": draft_id, "automation": r[0], "role": role, "state": state})
+        if state == "approved" and r[0] in s.when_approved:
+            did = json.loads(s.db.execute("select did from flow_drafts where id=?", (draft_id,)).fetchone()[0])
+            s.when_approved[r[0]](subject, did, person, draft_id)
         return state
     def approve_many(s, subject, draft_ids, person, role):
         """Several at once: each is checked on its own and a refusal never stops the others."""
@@ -257,6 +261,7 @@ class Flow:
                 if b["id"] in a.get("never_doubles_with", []) or a["id"] in b.get("never_doubles_with", []): double = False   # their code never messages about the same event
                 if named or double:
                     out.append({"a": a["id"], "b": b["id"], "trigger": a["trigger"], "why": "named" if named else "two_customer_messages"})
+        for more in s.also_clash: out += more(subject, {a["id"] for a in on})
         return out
     def digest(s, subject, since, now=None):
         """The day's inform-level notices of the automations the owner gathered, one line each with how many and the latest reason."""

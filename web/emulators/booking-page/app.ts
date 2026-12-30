@@ -65,7 +65,8 @@ const decimals = (): number => { try { return new Intl.NumberFormat("en", { styl
 const unit = (major: number): number => Math.round(major * 10 ** decimals());
 const SIGNS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";                                   // the Lynk Alphabet
 const ticketCode = (): string => Array.from({ length: 8 }, () => SIGNS[randomBelow(SIGNS.length)]).join("");
-const now = (): number => Math.floor(Date.now() / 1000);
+let NIGHT_S = 0;
+const now = (): number => Math.floor(Date.now() / 1000) + NIGHT_S;
 
 // ---- flights (ts/src/flightview.ts): a later part too, on the sample suppliers
 /** Words the flights part shows, named here so the page carries them (web/emulators/build_data.py reads this file). */
@@ -267,7 +268,10 @@ function sampleFlight(k: Sample): void {
   if (k === "flight_cancel" || k === "flight_refund" || k === "flight_back") steps("cancelling"); if (k === "flight_refund" || k === "flight_back") { steps(`cancel:${V.F.cancelling(x.id)!.back}`); if (k === "flight_back") V.F.refunded(x.id, x.owed!.card, "back"); }
 }
 function load(k: Sample): void {
-  FV = null; FLYING = k.startsWith("flight"); DEARER = LESS = false; ANSWERS.length = 0; LATER_S = 0; P.flight = ""; HERE = null; SITE = "ask"; town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
+  FV = null; FLYING = k.startsWith("flight"); DEARER = LESS = false; ANSWERS.length = 0; LATER_S = NIGHT_S = 0; P.flight = ""; HERE = null; SITE = "ask"; town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
+  if (k === "check_in" || k === "checked_in") {                // late in the evening the last ride of today has left: these two samples stand at ten the next morning
+    const zone = C.pack().tz, today = bkDate(now(), zone); if (!F.times(F.listing("airport")!, today, { guests: 1, nights: 2 }).length) { NIGHT_S = bkAt(bkDay(today, 1), 10 * 60, zone) - now(); town(); }
+  }
   const L = look(), w = view(), tomorrow = bkDay(bkDate(now(), C.pack().tz), 1), step = (a: string): void => { bcAct(B, w, a, L, CODES, amount); };
   B.ask.guests = 2;
   if (k === "home_next") mine("lakeview", 1, true);

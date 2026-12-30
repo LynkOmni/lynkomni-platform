@@ -89,6 +89,7 @@ class Notifier:
         self.on_state = None                      # the platform writes each message's state to the event store (tracking kind message_delivery)
         self.used_channels = {}                   # person -> {channel: last time they acted from it} (smart routing)
         self.rotas, self.stopped = {}, set()      # team -> rota; (person, business) that replied STOP
+        self.on_stop = lambda person, business, on: None      # services/mail_stops.py: the business's mail hears of it too
         self.inboxes = {}                         # (business, role) -> [nid of the inbox line]
 
     def _state(self, line, state, channel=None):
@@ -163,12 +164,14 @@ class Notifier:
             self.summary.setdefault(person, []).append(line["nid"])
             return {"state": "in_summary", "nid": line["nid"]}
         day = (person, _ts(now)[:10])
-        if pr["capped"]:
+        if pr["capped"] and not k.get("outside_cap"):
             self.sent_today[day] = self.sent_today.get(day, 0) + 1
             if self.sent_today[day] > REG["daily_cap"]:
                 self.summary.setdefault(person, []).append(line["nid"])
                 return {"state": "in_summary", "nid": line["nid"]}
-        quiet = (country and in_quiet_hours(_ts(now), country, REG["quiet_hours"]["start"], REG["quiet_hours"]["end"])) \
+        hours = prefs.get("quiet_for", {}).get(k["id"]) if k.get("own_quiet") else None      # a kind with quiet hours of its own (new mail)
+        hours = hours or REG["quiet_hours"]
+        quiet = (country and in_quiet_hours(_ts(now), country, hours["start"], hours["end"])) \
             or now < prefs.get("dnd_until", 0)
         if quiet and not pr["breaks_quiet_hours"]:
             self._state(line, "queued")
@@ -185,7 +188,10 @@ class Notifier:
         for c in outside:
             if delivered_one and k["priority"] != "critical":
                 break                                         # one outside channel is enough, except for critical
-            if self.sender.deliver(c, person, k["id"], lang):
+            if c == "email" and hasattr(self.sender, "about"):
+                self.sender.about(business, line["record"])
+            own = getattr(self.sender, "for_business", None) if c == "email" and business else None      # from the business's own address, when it chose so
+            if own(business, person, k["id"], lang, line["nid"]) if own else self.sender.deliver(c, person, k["id"], lang):
                 out.append(c)
                 delivered_one = True
                 self._state(line, "sent", c)
@@ -287,9 +293,11 @@ class Notifier:
     def stop(self, person, business):
         """STOP: that business's optional messages end until the person opts in again."""
         self.stopped.add((person, business))
+        self.on_stop(person, business, True)
 
     def opt_in_again(self, person, business):
         self.stopped.discard((person, business))
+        self.on_stop(person, business, False)
 
     def on_record(self, business, record):
         """Every message about a record with its state (the five states only), channels and correction link."""

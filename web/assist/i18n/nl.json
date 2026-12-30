@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
+ "source_sha256": "3c0a919c05e8b1500e31b7680b816463ede1acce461c894dad8ea1408911d8f1",
  "texts": {
   "at_across_title": "Alle diensten vragen",
   "at_after": "Na",
@@ -56,6 +56,7 @@
   "at_part_drafts": "Concepten die op u wachten: {n}",
   "at_part_due_today": "Vandaag te betalen: {n}",
   "at_part_hidden": "Sommige delen zijn verborgen vanwege uw rol.",
+  "at_part_mail": "E-mails die op u wachten: {n}",
   "at_part_needs_person": "Zaken die een persoon nodig hebben: {n}",
   "at_part_overdue": "Achterstallige facturen: {n}",
   "at_part_owed": "Openstaande facturen: {n}",

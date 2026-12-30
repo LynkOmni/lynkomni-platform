@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Tambah kolom isian sendiri mulai Plus. Tanggal harus ada, angka harus angka, dan uang selalu dalam satuan terkecil utuh.",
   "of_fig_cost_of_sales": "Harga pokok penjualan",
   "of_fig_customers": "Pelanggan",
+  "of_fig_emails_in": "Email masuk",
+  "of_fig_emails_out": "Email terkirim",
+  "of_fig_emails_waiting": "Email yang menunggu jawaban",
   "of_fig_expenses": "Beban",
   "of_fig_invoices_open": "Faktur terbuka",
   "of_fig_invoices_paid": "Faktur lunas",

@@ -13,3 +13,6 @@ test("It never leads to a stranger, never in a circle, and answers nothing for n
 test("The stand-in answers as the real one will: a lasting move that keeps how the page was asked for", async () => {
   const r = worker.fetch(new Request("https://www.old.example/a?b=1", { method: "POST", body: "x" }), S); assert.deepEqual([r.status, r.headers.get("location")], [308, "https://mail.new.example/a?b=1"]); assert.equal((await r.text()).length, 0); assert.equal(worker.fetch(new Request("https://other.example/"), S).status, 404);
 });
+test("A new home below a path: every link lands below it, never beside it", () => {
+  const p = { OLD_NAMES: "old.example", NEW_HOME: "https://app.new.example/e/mail" }, at = (u: string): string => moved(u, p).to; assert.equal(at("https://old.example/"), "https://app.new.example/e/mail"); assert.equal(at("http://www.old.example/?from=card"), "https://app.new.example/e/mail?from=card"); assert.equal(at("https://old.example/api/stop?l=1"), "https://app.new.example/e/mail/api/stop?l=1"); assert.equal(at("https://old.example/../../business"), "https://app.new.example/e/mail/business");
+});

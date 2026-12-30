@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Ongeraho imyanya yawe uhereye kuri Plus. Itariki igomba kubaho, umubare ugomba kuba umubare, kandi amafaranga ahora mu bice bito byuzuye.",
   "of_fig_cost_of_sales": "Ikiguzi cy’ibyagurishijwe",
   "of_fig_customers": "Abakiriya",
+  "of_fig_emails_in": "Imeri zinjiye",
+  "of_fig_emails_out": "Imeri zoherejwe",
+  "of_fig_emails_waiting": "Imeri zitegereje igisubizo",
   "of_fig_expenses": "Amafaranga yakoreshejwe",
   "of_fig_invoices_open": "Inyemezabuguzi zifunguye",
   "of_fig_invoices_paid": "Inyemezabwishyu zishyuwe",

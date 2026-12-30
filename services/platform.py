@@ -159,6 +159,28 @@ class Platform(_Base):
         from services.message_desk import MessageDesk
         s.message_desk = MessageDesk(s, s.notifier)            # broadcast, replies, email-in, wording, test mode (CONNECT UPDATE 71.7)
         s.message_desk.on_shift = s.attendance.in_now          # who holds a role now (link attend-messages)
+        from services.mail_stops import MailStops
+        s.mail_stops = MailStops(s)                           # one stop list with the business's own mail (mail/src/stops.ts)
+        from services.mail_name import MailNames
+        s.mail_names = MailNames()                            # a business's automatic emails, from its own address (mail/src/named.ts)
+        from services.mail_seen import MailSeen
+        s.mail_seen = MailSeen(s)                             # the emails with a customer, on their page in LynkCRM (mail/src/linked.ts)
+        from services.mail_facts import MailFacts
+        s.mail_facts = MailFacts(s)                           # what an automatic email is about, as a neat card (mail/src/card.ts)
+        from services.mail_checked import MailChecked
+        s.mail_checked = MailChecked(s)                       # the mark of a checked business in email (mail/src/checked.ts)
+        from services.mail_plans import MailPlans
+        s.mail_plans = MailPlans()                            # the plans of the mail service; the price list and the payment engine are given when it opens (mail/src/plans.ts)
+        from services.mail_inbox import MailInbox
+        s.mail_inbox = MailInbox(s)                           # the emails of a shared mailbox in LynkChat's inbox (mail/src/chats.ts)
+        from services.mail_flow import MailFlow
+        s.mail_flow = MailFlow(s)                             # an email starts an automation, an automation prepares an email (mail/src/chats.ts)
+        from services.assist_mail import MailDoors
+        from services.mail_figures import MailFigures
+        s.mail_figures = MailFigures(s)                       # how much came and left for LynkStat, and LynkGrow's limit for one email to many (mail/src/merge.ts)
+        s.mail_doors = MailDoors(s)                           # a person's own mailbox for LynkAssist, after their own yes (mail/src/doors.ts)
+        from services.mail_work import MailWork
+        s.mail_work = MailWork(s)                             # an email becomes an order, an invoice, a booking, a ticket or a task (mail/src/works.ts)
         from services.tracking import PlatformTracking
         s.tracking = PlatformTracking(s)                      # one tracking engine for every service (catalog/tracking.v1.json)
         from services.track_links import TrackLinks

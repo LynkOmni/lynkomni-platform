@@ -4,6 +4,8 @@
   addEventListener("error", (e) => P.wrong.push(String(e.error?.stack || e.message).slice(0, 400))); addEventListener("unhandledrejection", (e) => P.wrong.push(String(e.reason?.stack || e.reason).slice(0, 400)));
   // what leaves the page counts as something done, and stays here
   window.open = (u) => { P.done = `opened ${u}`; return null; }; window.print = () => { P.done = "printed"; }; const press = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.hasAttribute("download") || this.target === "_blank") { P.done = "a file or a page"; return; } press.call(this); };
+  // the browser without a screen has nobody who listens, and its page is ended when it is asked to; this one listens to nothing
+  globalThis.SpeechRecognition = class { static async available() { return "unavailable"; } start() { P.done = "listens"; } stop() {} abort() {} };
   const pick = HTMLInputElement.prototype.click; HTMLInputElement.prototype.click = function () { if (this.type === "file") { P.done = "asks for a file"; return; } pick.call(this); };
   try { Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => { P.done = "copied"; }, write: async () => { P.done = "copied"; } } }); } catch { /* this browser keeps its own */ }
   const real = typeof document.documentElement.checkVisibility === "function", seen = (e) => { if (e.closest("[hidden], .toast:not(.up)") || e.disabled) return false; if (!real) return true; if (!e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.right > 1 && r.left < innerWidth - 1; };
@@ -16,6 +18,7 @@
   P.press = async (n, quick) => {
     const e = all().find((x) => name(x) === n); if (!e) return { gone: true }; P.done = ""; P.wrong.length = 0; const was = now(), st = state(e), v = e.dataset.v, sw = e.getAttribute("role") === "switch" || (e.hasAttribute("aria-expanded") && !e.hasAttribute("aria-haspopup")); e.focus?.({ preventScroll: true }); const calm = now(); e.click();
     for (const ms of quick ? [25] : [25, 60, 150, 400, 700]) { await wait(ms); if (now() !== calm || P.wrong.length) break; } if (!quick) for (let k = 0; k < 12 && root().querySelector(".sk, [aria-busy=true]"); k++) await wait(80);
-    const after = now(), again = all().find((x) => name(x) === n && x.dataset.v === v); return { nothing: after === calm, chosen: /true|page|date|step/.test(st), stuck: sw && !!again && state(again) === st, wrong: [...P.wrong], odd: quick ? [] : odd(), done: P.done };
+    const find = () => all().find((x) => name(x) === n && x.dataset.v === v); if (sw && !quick) for (let k = 0; k < 9 && find() && state(find()) === st; k++) await wait(80);  // something else on the page may have changed first
+    const after = now(), again = find(); return { nothing: after === calm, chosen: /true|page|date|step/.test(st), stuck: sw && !!again && state(again) === st, wrong: [...P.wrong], odd: quick ? [] : odd(), done: P.done };
   };
 })();

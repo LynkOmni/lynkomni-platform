@@ -74,6 +74,7 @@ function main(): void {
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);
 }
 main();
+if (V.came(location.hash)) seen();
 TRAIL = deviceTrail(HISTORY_RULES, { where: place, state: N, keys: ["at"], draw: () => draw(), scroll: () => document.querySelector<HTMLElement>("#screen .mp-body"), device: "phone" });
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);

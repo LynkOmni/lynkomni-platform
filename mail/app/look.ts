@@ -15,6 +15,11 @@ export class Words {
   private at: Range | null = null; private area: HTMLElement | null = null;
   on(area: HTMLElement | null): boolean { return !!area && area === this.area; }
   hold(area: HTMLElement | null): void { this.area = area; const s = document.getSelection(); this.at = area && s?.rangeCount && area.contains(s.anchorNode) ? s.getRangeAt(0).cloneRange() : null; }
+  /** The window around the words is drawn again: the cursor kept for a menu stays where it was, or goes behind the words when they changed. */
+  safe(): (now: (old: HTMLElement) => HTMLElement | null) => void {
+    const r = this.at, a = this.area, p = r && [r.startContainer, r.startOffset, r.endContainer, r.endOffset] as const;
+    return (now) => { if (!a || a !== this.area) return; const n = now(a); if (n !== a) { if (n) { this.area = n; this.at = null; } } else if (r && p) { r.setStart(p[0], p[1]); r.setEnd(p[2], p[3]); } };
+  }
   private back(): boolean { if (!this.area?.isConnected) return false; this.area.focus(); const s = document.getSelection(); if (this.at && s && this.area.contains(this.at.startContainer)) { s.removeAllRanges(); s.addRange(this.at); } else if (s) { s.selectAllChildren(this.area); s.collapseToEnd(); } return true; }
   /** What the marked words say, for the link that is about to stand on them. */
   marked(): string { return this.at?.toString().trim().slice(0, 200) ?? ""; }

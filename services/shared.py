@@ -75,6 +75,9 @@ class Shared:
         if "leave" in ids:                                              # that someone is away and until when; never what kind of leave it is
             for k, q in s.p.hr.leave.items():
                 if q["merchant"] == m and q["state"] == "approved": out.append({"source": "leave", "date": q["first"], "ref": k, "until": q["last"]})
+        if "booking" in ids:                                            # the time and the number, never who the guest is
+            for k, b in s.p.booking_auto.bk.items():
+                if k.startswith(m + "|") and b["state"] in ("confirmed", "checked_in"): out.append({"source": "booking", "date": day(b["from"]), "ref": k.split("|", 1)[1], "at": int(b["from"]), "end": int(b["to"])})
         return sorted([x for x in out if start <= x["date"] <= end], key=lambda x: (x["date"], x["source"], x["ref"]))
 
     # ---- one address book ----------------------------------------------------------------------------------------------------------

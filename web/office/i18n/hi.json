@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "{n} खाते जोड़े गए।",
   "acl_accounts_how": "जितने खाते चाहिए जोड़ें: हर एक को एक पंक्ति में लिखें, पंक्तियाँ जोड़ें, या स्प्रेडशीट से चिपकाएँ।",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Plus से अपने फ़ील्ड जोड़ें। तारीख़ मौजूद होनी चाहिए, संख्या में सिर्फ़ अंक हों और पैसा हमेशा पूरी छोटी इकाइयों में।",
   "of_fig_cost_of_sales": "बिक्री की लागत",
   "of_fig_customers": "ग्राहक",
+  "of_fig_emails_in": "आए हुए ईमेल",
+  "of_fig_emails_out": "भेजे गए ईमेल",
+  "of_fig_emails_waiting": "जवाब की राह देखते ईमेल",
   "of_fig_expenses": "ख़र्च",
   "of_fig_invoices_open": "खुले इनवॉइस",
   "of_fig_invoices_paid": "चुकाए गए इनवॉइस",

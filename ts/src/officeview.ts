@@ -557,7 +557,7 @@ export class OfficeView {
     catch { out = this.t("of_measure_invalid"); }
     return `<h1>${ofEsc(this.title("stat_measures"))}</h1>${this.sample()}<label class="of-field" for="ofMeasure"><span>${ofEsc(this.t("of_formula"))}</span><input id="ofMeasure" data-in="of:measure" autocomplete="off" spellcheck="false" value="${ofEsc(this.measure)}" placeholder="${ofEsc(`${STATS.measures.figures[0]} - ${STATS.measures.figures[1]}`)}"></label>
       <p class="note">${ofEsc(this.t("of_formula_rule"))}</p><p role="status"><strong>${ofEsc(out)}</strong></p>
-      <h2>${ofEsc(this.t("of_figures_you_can_use"))}</h2><div class="pk-chips" role="group" aria-label="${ofEsc(this.t("of_figures_you_can_use"))}">${STATS.measures.figures.map((x) => `<button class="pk-chip" data-act="of:addfig:${ofEsc(x)}">${ofEsc(this.t(`of_fig_${x}`))}</button>`).join("")}</div>`;
+      <h2>${ofEsc(this.t("of_figures_you_can_use"))}</h2><div class="pk-chips" role="group" aria-label="${ofEsc(this.t("of_figures_you_can_use"))}">${STATS.measures.figures.filter((x) => !x.startsWith("emails_") || x in this.figures()).map((x) => `<button class="pk-chip" data-act="of:addfig:${ofEsc(x)}">${ofEsc(this.t(`of_fig_${x}`))}</button>`).join("")}</div>`;
   }
   private statWhatIf(): string {
     const bp = (s: string): number => Math.round(Number(s || "0") * 100);

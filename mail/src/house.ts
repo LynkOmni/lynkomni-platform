@@ -1,9 +1,10 @@
 /** The house rules of one company: how long each kind of mail stays, what happens to mail on its way in and out, and the figures of
  * every mailbox. The company keeps them; each mailbox and the post room ask for them. */
+import { CHECKERS } from "./check.js"; import { TURN_KINDS, type Turn } from "./turn.js";
 import { asciiDomain, domainOf, isAddress, plain, type Person } from "./address.js";
 import { mustBe as need } from "./deeds.js";
 import { fits, type Condition, type Field } from "./rules.js";
-import { one, shape, type Sql } from "./store.js";
+import { one, shape, type Row, type Sql } from "./store.js"; import { MARK_START, MARK_STEP, markRules, type MarkRules } from "./secrecy.js"; import { LEAK_START, LEAK_STEP, leakRules, type LeakDay, type LeakRules } from "./leaks.js";
 import type { FileNote, Parcel } from "./parcel.js";
 
 const DAY = 86_400_000;
@@ -12,9 +13,13 @@ const DAY = 86_400_000;
 export const KEPT = ["all", "sent", "received", "news", "bills", "from"] as const;
 export interface Keep { id: string; what: (typeof KEPT)[number]; value: string; days: number; /** Only these mailboxes; empty: all. */ boxes: string[]; /** Emails with a star stay. */ stars: boolean }
 
+// ---- the line an email goes over
+/** none: a locked line wherever the other side has one; some: to these domains only over a locked line; all: never over an open one. */
+export interface LineRule { must: "none" | "some" | "all"; to: string[] }
+export const mustLine = (r: LineRule, domain: string): boolean => r.must === "all" || r.must === "some" && r.to.some((d) => d === domain || domain.endsWith(`.${d}`));
 // ---- mail on its way
-/** What happens to an email the rule fits. Outgoing: a footer, a copy, or it is stopped. Incoming: refused, put into spam, a copy, or it goes to another mailbox. */
-export type FlowDo = { do: "footer"; text: string } | { do: "refuse"; text: string } | { do: "spam" } | { do: "copy" | "route"; to: string };
+/** What happens to an email the rule fits. Outgoing: a footer, a copy, somebody looks at it first, or it is stopped. Incoming: refused, put into spam, a copy, or it goes to another mailbox. */
+export type FlowDo = { do: "footer"; text: string } | { do: "refuse"; text: string } | { do: "spam" } | { do: "copy" | "route"; to: string } | { do: "check"; /** Whoever of these people looks first; nobody: the owners of the mail. */ who: string[] };
 export interface Flow { id: string; name: string; way: "in" | "out"; all: boolean; when: Condition[]; /** Only when somebody outside the company is part of it. */ outside: boolean; /** File endings; one of them is enough. */ endings: string[]; then: FlowDo[]; on: boolean }
 const FIELDS: Field[] = ["from", "to", "subject", "words", "file", "list", "larger", "smaller", "has_file", "machine"];
 /** The endings that can run something on a computer. */
@@ -34,8 +39,23 @@ export interface Report { from: number; to: number; days: { day: number; came: n
 
 export class HouseRules {
   constructor(private s: Sql) {
-    shape(s, "house", [["CREATE TABLE keeping (id TEXT PRIMARY KEY, data TEXT NOT NULL)", "CREATE TABLE flows (id TEXT PRIMARY KEY, sort INTEGER NOT NULL, data TEXT NOT NULL)", "CREATE TABLE figures (mailbox TEXT NOT NULL, day INTEGER NOT NULL, came INTEGER NOT NULL, went INTEGER NOT NULL, spam INTEGER NOT NULL, failed INTEGER NOT NULL, size INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (mailbox, day)) WITHOUT ROWID", "CREATE INDEX figures_day ON figures (day)"]]);
+    shape(s, "house", [["CREATE TABLE keeping (id TEXT PRIMARY KEY, data TEXT NOT NULL)", "CREATE TABLE flows (id TEXT PRIMARY KEY, sort INTEGER NOT NULL, data TEXT NOT NULL)", "CREATE TABLE figures (mailbox TEXT NOT NULL, day INTEGER NOT NULL, came INTEGER NOT NULL, went INTEGER NOT NULL, spam INTEGER NOT NULL, failed INTEGER NOT NULL, size INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (mailbox, day)) WITHOUT ROWID", "CREATE INDEX figures_day ON figures (day)"], ["CREATE TABLE turns (kind TEXT PRIMARY KEY, mailbox TEXT NOT NULL)"], LEAK_STEP, ["CREATE TABLE lines (domain TEXT PRIMARY KEY, locked INTEGER NOT NULL, at INTEGER NOT NULL)", "CREATE TABLE line_rule (one INTEGER PRIMARY KEY CHECK (one = 1), data TEXT NOT NULL)"], MARK_STEP]);
   }
+  /** Over which line our emails went to a place the last time: a locked one, or an open one that anybody on the way can read. */
+  lines(domains: string[]): Record<string, boolean> { return Object.fromEntries(domains.slice(0, 500).flatMap((d) => { const r = one<{ locked: number }>(this.s, "SELECT locked FROM lines WHERE domain = ?", d); return r ? [[d, r.locked === 1]] : []; })); }
+  lineSeen(domain: string, locked: boolean, now: number): void { this.s.run("INSERT INTO lines (domain, locked, at) VALUES (?, ?, ?) ON CONFLICT (domain) DO UPDATE SET locked = excluded.locked, at = excluded.at WHERE lines.locked != excluded.locked OR lines.at < excluded.at - 86400000", domain, locked ? 1 : 0, now); }
+  openLines(): { domain: string; at: number }[] { return this.s.all<{ domain: string; at: number }>("SELECT domain, at FROM lines WHERE locked = 0 ORDER BY at DESC LIMIT 200").map((r) => ({ ...r })); }
+  lineRule(): LineRule { const r = one<{ data: string }>(this.s, "SELECT data FROM line_rule"); return r ? JSON.parse(r.data) as LineRule : { must: "none", to: [] }; }
+  setLineRule(x: LineRule): void { need(["none", "some", "all"].includes(x.must), "asked_wrong", "must"); const to = [...new Set(x.to.filter((d) => String(d).trim()).map((d) => asciiDomain(String(d).trim().replace(/^(https?:\/\/)?(www\.)?@?/i, "").split("/")[0]!)))]; need(to.length <= 500, "rules_full"); for (const d of to) need(d && isAddress(`x@${d}`), "address_wrong", d); need(x.must !== "some" || to.length, "line_nobody"); this.s.run("INSERT INTO line_rule (one, data) VALUES (1, ?) ON CONFLICT (one) DO UPDATE SET data = excluded.data", JSON.stringify({ must: x.must, to })); }
+  secrecy(): MarkRules { const r = one<{ data: string }>(this.s, "SELECT data FROM secrecy"); return r ? { ...MARK_START, ...JSON.parse(r.data) as MarkRules } : structuredClone(MARK_START); }
+  setSecrecy(x: MarkRules): MarkRules { const r = markRules(x, this.secrecy()); this.s.run("INSERT INTO secrecy (one, data) VALUES (1, ?) ON CONFLICT (one) DO UPDATE SET data = excluded.data", JSON.stringify(r)); return r; }
+  leaks(): LeakRules & { at: number } { const r = one<{ at: number; data: string }>(this.s, "SELECT at, data FROM leaks"); return r ? { ...LEAK_START, ...JSON.parse(r.data) as LeakRules, at: r.at } : { ...LEAK_START, at: 0 }; }
+  setLeaks(x: LeakRules, now: number): void { const old = this.leaks(); this.s.run("INSERT INTO leaks (one, at, data) VALUES (1, ?, ?) ON CONFLICT (one) DO UPDATE SET at = excluded.at, data = excluded.data", Math.max(now, old.at + 1), JSON.stringify(leakRules(x, old))); }
+  leaked(what: string[], did: string, now: number): void { const day = Math.floor(now / DAY); this.s.tx(() => { for (const w of new Set(what)) this.s.run("INSERT INTO leaked (day, what, did, n) VALUES (?, ?, ?, 1) ON CONFLICT (day, what, did) DO UPDATE SET n = n + 1", day, w, did); this.s.run("DELETE FROM leaked WHERE day < ?", day - 800); }); }
+  leakDays(from: number): LeakDay[] { return this.s.all<Row>("SELECT day, what, did, n FROM leaked WHERE day >= ? ORDER BY day, what, did", from).map((r) => ({ ...r }) as unknown as LeakDay); }
+  /** Which mailbox takes which kind of alert. */
+  turns(): Partial<Record<Turn, string>> { return Object.fromEntries(this.s.all<{ kind: Turn; mailbox: string }>("SELECT kind, mailbox FROM turns ORDER BY kind").map((r) => [r.kind, r.mailbox])); }
+  setTurn(kind: Turn, mailbox: string): void { need(TURN_KINDS.includes(kind), "asked_wrong", "kind"); if (mailbox) this.s.run("INSERT INTO turns (kind, mailbox) VALUES (?, ?) ON CONFLICT (kind) DO UPDATE SET mailbox = excluded.mailbox", kind, mailbox); else this.s.run("DELETE FROM turns WHERE kind = ?", kind); }
   keeping(): Keep[] { return this.s.all<{ data: string }>("SELECT data FROM keeping ORDER BY id").map((r) => JSON.parse(r.data) as Keep); }
   saveKeep(k: Keep): void {
     need(/^[a-z0-9]{4,40}$/.test(k.id), "id_wrong", k.id); need(KEPT.includes(k.what), "asked_wrong", "what"); need(Number.isSafeInteger(k.days) && k.days >= 1 && k.days <= 36_500, "days_wrong"); const v = k.what === "from" ? (k.value.trim().startsWith("@") ? `@${asciiDomain(k.value.trim().slice(1))}` : plain(k.value)) : ""; need(k.what !== "from" || v.length > 3 && (v.startsWith("@") || isAddress(v)), "address_wrong", k.value);
@@ -54,6 +74,7 @@ export class HouseRules {
         case "refuse": need(d.text.trim() && d.text.length <= 500, "words_missing"); return { do: "refuse", text: d.text.replace(/\s+/g, " ").trim() };
         case "spam": need(f.way === "in", "flow_way"); return { do: "spam" };
         case "copy": case "route": { need(d.do === "copy" || f.way === "in", "flow_way"); const to = plain(d.to); need(isAddress(to), "address_wrong", d.to); need(ours(to), "address_unknown", to); return { do: d.do, to }; }          // only to a mailbox of the company, so mail never leaves by a rule nobody sees
+        case "check": need(f.way === "out", "flow_way"); need(Array.isArray(d.who) && d.who.length <= CHECKERS && d.who.every((p) => typeof p === "string" && p.length <= 100), "asked_wrong", "who"); return { do: "check", who: [...new Set(d.who)] };
         default: need(false, "asked_wrong", "then"); return { do: "spam" };
       }
     });

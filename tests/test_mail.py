@@ -63,6 +63,20 @@ class OneLook(unittest.TestCase):
                 seen.setdefault(one.strip(), set()).add(shown.group(1) + (" columns" if grid else ""))
         self.assertEqual({}, {k: sorted(v) for k, v in seen.items() if len(v) > 1})
 
+    def test_the_names_of_the_frame_belong_to_the_frame(self):
+        """A part of a page with the name of a part of the frame takes its size and place, or is hidden with it: on a phone the answer that led in a question was once gone with the bar at the top."""
+        frame = {"top", "bar", "form", "field", "side", "base", "body", "list", "read", "talk", "head", "find", "win", "wing", "full", "rail", "rows", "tools", "line", "hours", "count"}
+        for f in sorted(os.listdir(os.path.join(ROOT, "mail", "app"))):
+            if not f.endswith(".ts") or f in ("app.ts", "words.ts") or f.startswith("sample"):
+                continue
+            for attr in re.findall(r'class="((?:\$\{[^}]*\}|[^"$])*)"', read("mail", "app", f)):
+                names = set(re.sub(r"\$\{[^}]*\}", " ", attr).split())
+                for part in re.findall(r"\$\{([^}]*)\}", attr):
+                    names |= {w for said in re.findall(r'[?:] "([a-z][a-z0-9 -]*)"', part) for w in said.split()}
+                self.assertEqual(set(), names & frame, f"{f}: {attr[:80]}")
+        for f in ("cals.ts", "booking.ts", "event.ts"):
+            self.assertRegex(read("mail", "app", f), r"get mark\(\): string \{ return `([a-z]+) \1-\$\{this\.view\}`", f)
+
     def test_what_floats_over_a_page_shares_its_name_with_nothing(self):
         """The arrows that turn round for right-to-left once had the name of the side menu, and vanished with it on phones and tablets; the row of buttons under a signature had the name of what stands behind a swiped email."""
         css = re.sub(r"/\*.*?\*/", "", read("mail", "app", "style.css"), flags=re.S)
@@ -97,7 +111,7 @@ class OneLook(unittest.TestCase):
         """Two rules that each turn it half round leave it pointing the wrong way."""
         css = read("mail", "app", "style.css")
         turned = [s.strip() for s, r in re.findall(r"([^{}]+)\{([^{}]*)\}", css) if "rotate(180deg)" in r and "hue-rotate" not in r]
-        self.assertEqual(sorted(turned), [".mail .mhead .arrow.up .i", ".mail .note.stands[open] summary > .i:last-child", ".mail .turn"])
+        self.assertEqual(sorted(turned), [".mail .mhead .arrow.up .i", ".mail .note.stands[open] summary > .i:last-child", ".mail .pollcard .still[open] > summary > .i", ".mail .turn", ".tools2 .bmore[aria-expanded=true] > .i", ".tools2 .services details[open] > summary > .i"])
         for p in code("app"):
             with open(p, encoding="utf-8") as f:
                 self.assertNotRegex(f.read(), r'<span class="turn[ "]', p)
@@ -134,6 +148,19 @@ class Apart(unittest.TestCase):
         for p in code("src", "hosts", "test"):
             with open(p, encoding="utf-8") as f:
                 self.assertIsNone(re.search(r"@[a-z0-9.-]*omni\.com|@[a-z0-9.-]*shi\.com", f.read()), p)
+
+    def test_no_question_compares_what_is_locked(self):
+        """Under our own lock the same words look different every time, so the database can't compare them: it would find nothing and say nothing."""
+        locked = {t: re.findall(r'(\w+): "all"', cols) for t, cols in re.findall(r"(\w+): \{([^{}]*)\}", read("mail", "src", "hush.ts"))}
+        locked = {t: c for t, c in locked.items() if c}
+        self.assertGreater(len(locked), 50)
+        for p in code("src"):
+            if p.endswith("hush.ts"):
+                continue
+            with open(p, encoding="utf-8") as f:
+                for m in re.finditer(r"\b(?:FROM|UPDATE)\s+(" + "|".join(locked) + r")\b[^\"`]*?\bWHERE([^\"`]*)", f.read()):
+                    for c in locked[m.group(1)]:
+                        self.assertIsNone(re.search(r"\b" + c + r"\s*(?:=|!=|LIKE\b|IN\b)(?!\s*'')", m.group(2)), f"{os.path.basename(p)}: {m.group(0)[:160]}")
 
 
 if __name__ == "__main__":

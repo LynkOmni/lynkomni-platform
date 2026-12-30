@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "38507fce5b635f977d2746c577c940636a7de14dd49eec1f1fb31b91c094f923",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -7279,6 +7279,9 @@
   "of_fields_rule": "Faaopoopo au lava vaega mai le Plus. E tatau ona i ai se aso, o se numera e tatau ona numera, ma o tupe e iunite laiti atoa i taimi uma.",
   "of_fig_cost_of_sales": "Tau o faatauga",
   "of_fig_customers": "Tagata faʻatau",
+  "of_fig_emails_in": "Imeli na taunuu mai",
+  "of_fig_emails_out": "Imeli na lafo atu",
+  "of_fig_emails_waiting": "Imeli o loʻo faʻatali se tali",
   "of_fig_expenses": "Tupe alu",
   "of_fig_invoices_open": "Pili tatala",
   "of_fig_invoices_paid": "Pili ua totogi",

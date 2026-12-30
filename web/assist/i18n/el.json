@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
+ "source_sha256": "3c0a919c05e8b1500e31b7680b816463ede1acce461c894dad8ea1408911d8f1",
  "texts": {
   "at_across_title": "Ερωτήσεις σε όλες τις υπηρεσίες",
   "at_after": "Μετά",
@@ -56,6 +56,7 @@
   "at_part_drafts": "Πρόχειρα που σας περιμένουν: {n}",
   "at_part_due_today": "Λήγουν σήμερα: {n}",
   "at_part_hidden": "Κάποια μέρη είναι κρυμμένα λόγω του ρόλου σας.",
+  "at_part_mail": "Email που σας περιμένουν: {n}",
   "at_part_needs_person": "Θέματα που χρειάζονται άνθρωπο: {n}",
   "at_part_overdue": "Ληξιπρόθεσμα τιμολόγια: {n}",
   "at_part_owed": "Τιμολόγια προς είσπραξη: {n}",

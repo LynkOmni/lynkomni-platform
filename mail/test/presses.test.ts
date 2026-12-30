@@ -1,0 +1,19 @@
+/** A press is never lost when the screen is drawn again under it, and never falls on something else. */
+import { test } from "node:test"; import assert from "node:assert/strict"; import { keepPresses } from "../app/presses.js";
+interface Made { tagName: string; id: string; dataset: Record<string, string>; textContent: string; isConnected: boolean; disabled?: boolean; pressed: number; getAttribute(): null; closest(): Made; contains(x: Made): boolean; click(): void }
+const button = (word: string, act = "save"): Made => { const b: Made = { tagName: "BUTTON", id: "", dataset: { act }, textContent: word, isConnected: true, pressed: 0, getAttribute: () => null, closest: () => b, contains: (x) => x === b, click: () => { b.pressed++; } }; return b; };
+const page = () => { const on = new Map<string, (e: object) => void>(); let there: Made | null = null, all: Made[] = []; keepPresses({ addEventListener: (n: string, f: (e: object) => void) => { on.set(n, f); }, elementFromPoint: () => there, querySelectorAll: () => all } as unknown as Document); return { stands: (b: Made | null) => { there = b; }, whole: (l: Made[]) => { all = l; }, down: (b: Made, kind = "mouse") => { on.get("pointerdown")!({ isPrimary: true, button: 0, pointerType: kind, target: b, clientX: 1, clientY: 1 }); }, up: (x = 1) => { on.get("pointerup")!({ clientX: x, clientY: 1 }); }, click: (b: Made): boolean => { let kept = true; on.get("click")!({ target: b, stopImmediatePropagation: () => { kept = false; }, preventDefault: () => undefined }); return kept; } }; }, nap = () => new Promise((r) => setTimeout(r, 5));
+test("the button that was drawn again under the mouse gets its press, once", async () => {
+  const p = page(), a = button("Save"), b = button("Save"); p.down(a); a.isConnected = false; p.stands(b); p.up(); await nap(); assert.equal(b.pressed, 1); p.up(); await nap(); assert.equal(b.pressed, 1);
+  const c = button("Save"), d = button("Save"); p.down(c); c.isConnected = false; p.stands(d); p.up(); assert.equal(p.click(d), true, "the browser's own click reached it"); await nap(); assert.equal(d.pressed, 0, "and it is not pressed twice");
+  const e = button("Save"), f = button("Save"), behind = button("Page", "page"); p.down(e); e.isConnected = false; p.stands(f); p.up(); assert.equal(p.click(behind), false, "a click that falls behind it does nothing"); await nap(); assert.equal(f.pressed, 1);
+});
+test("something else at that place is never pressed for the person", async () => {
+  const p = page(), a = button("Save"); p.down(a); a.isConnected = false; for (const other of [button("Delete", "delete"), button("Save all"), Object.assign(button("Save"), { disabled: true })]) { p.down(a); a.isConnected = false; p.stands(other); p.up(); await nap(); assert.equal(other.pressed, 0); }
+  const still = button("Save"); p.down(still); p.stands(still); p.up(); await nap(); assert.equal(still.pressed, 0, "the browser presses it itself"); const t = button("Save"), n = button("Save"); p.down(t, "touch"); t.isConnected = false; p.stands(n); p.up(); await nap(); assert.equal(n.pressed, 0, "a finger's tap is placed when it lifts");
+});
+test("the page moved a little under a hand that kept still: the same button beside it gets the press, never one of two", async () => {
+  const p = page(), a = button("Back"), b = button("Back"), other = button("Save"); p.down(a); a.isConnected = false; p.stands(other); p.whole([other, b]); p.up(); await nap(); assert.equal(b.pressed, 1); assert.equal(other.pressed, 0);
+  const c = button("Back"), d = button("Back"), e = button("Back"); p.down(c); c.isConnected = false; p.whole([d, e]); p.up(); await nap(); assert.equal(d.pressed + e.pressed, 0, "nobody knows which one was meant");
+  const f = button("Back"), g = button("Back"); p.down(f); f.isConnected = false; p.whole([g]); p.up(30); await nap(); assert.equal(g.pressed, 0, "the hand moved away");
+});

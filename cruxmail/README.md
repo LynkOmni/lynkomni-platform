@@ -7,6 +7,10 @@ The engine in `mail/` does the work and doesn't know this folder exists. Here st
 | File | What it is |
 |---|---|
 | `app.ts` | Its name, which of the two apps it is, and the functions only CruxMail has |
+| `group.ts` | What only the group's mail has, on top of a company of the engine: products, the ladder, outside accounts, private addresses, desks, spam, first in line, tried here first, the emergency way in |
+| `calls.ts` | What the page may ask for it, and that only an owner may. The sold app doesn't know these calls, so its server answers that they don't exist |
+| `rescue.ts` | A safety copy every night into a second storage, and every three months one that is opened and read in an empty room |
+| `page/` | The pages for all of that, their words, a made-up sample for the preview, and the steps the screen checks press |
 | `worker.ts` | The program that runs on Cloudflare |
 | `build.mjs` | Makes its page and the files beside it |
 | `vendor/` | Its logo and colours: exact copies from the group's logo repository, checked by `vendor/lock.v1.json` |

@@ -2881,6 +2881,29 @@
    "note": "A forwarded bill or document arrived: a draft waits, or it is held because the sender is not allowed yet"
   },
   {
+   "id": "mail_new",
+   "area": "office",
+   "trigger": "mail:rang",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "outside_cap": true,
+   "own_quiet": true,
+   "channels": [
+    "bell",
+    "push"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "burst",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "open_mail"
+   ],
+   "build_section": 11,
+   "note": "New emails in the person's own mailbox, once they said yes to it in their mail (services/assist_mail.py). Several in a short time are one line. It doesn't count in the daily cap, so mail never crowds out other news, and it has quiet hours of its own. Never the sender, the subject or a word, and never an email about an email."
+  },
+  {
    "id": "message_wording_test",
    "area": "office",
    "trigger": "MessageWordingTested",
