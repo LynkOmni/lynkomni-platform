@@ -8,11 +8,11 @@ import { DETAILS } from "./details.generated.js";
 import { noticeHtml } from "./errorbox.js";
 
 export type WdSvc = keyof typeof DETAILS.services;
-export interface WdPerson { given: string; family: string; y: string; m: string; d: string; nat: string; /** The document for a border, or the driver's licence. */ kind: "passport" | "id"; no: string; from: string; ey: string; em: string; ed: string; later: boolean }
+export interface WdPerson { given: string; family: string; y: string; m: string; d: string; nat: string; /** The document for a border, or the driver's licence. */ kind: "passport" | "id"; no: string; from: string; ey: string; em: string; ed: string; later: boolean; /** The document lies in the cloud; here is only the end of its number. */ short?: boolean }
 /** What this booking needs: how many people, the children last, over a border or not, and until which day a document must be good. */
 export interface WdNeed { svc: WdSvc; n: number; kids: number; border: boolean; /** A vehicle that needs a licence, or that comes along on a boat. */ vehicle: boolean; first: string; until: string }
 export interface WdSet { people: WdPerson[]; /** The other names of a group, one on each line. */ names: string; names_later: boolean; /** The country of the phone number. */ land: string; tel: string; tel_ok: boolean; mail: string; mail_ok: boolean; plate: string; arrive: string; occasion: string; what: string; note: string }
-export interface WdHost { look: () => BcLook; today: () => string; online: () => boolean; countries: () => { v: string; w: string }[]; phone: (id: string, label: string, digits: string, tried: boolean) => string; email: (id: string, label: string, text: string, tried: boolean) => string; /** A phone number to show back, with its country. */ tel: (digits: string, land: string) => string; /** What the person's own account holds, filled in only when they ask for it. */ account: () => { given: string; family: string; born: string; land: string; tel: string; mail: string } | null }
+export interface WdHost { look: () => BcLook; today: () => string; online: () => boolean; countries: () => { v: string; w: string }[]; phone: (id: string, label: string, digits: string, tried: boolean) => string; email: (id: string, label: string, text: string, tried: boolean) => string; /** A phone number to show back, with its country. */ tel: (digits: string, land: string) => string; /** What the person's own account holds, filled in only when they ask for it. */ account: () => { given: string; family: string; born: string; land: string; tel: string; mail: string } | null; /** The details go to the cloud, which keeps them for this booking. */ save?: (id: string, x: { need: WdNeed; set: WdSet }) => void }
 interface WdRow { lead: string; each?: boolean; always?: readonly string[]; border?: readonly string[]; vehicle?: readonly string[]; ask: readonly string[] }
 export type WdWhy = "name" | "born" | "age" | "nat" | "no" | "from" | "until" | "old";
 
@@ -32,7 +32,7 @@ export function wdAge(born: string, on: string): number { return Number(on.slice
 export function wdWhy(p: WdPerson, need: WdNeed, today: string, child: boolean): WdWhy | null {
   const f = wdFields(need); if (!p.given.trim() || !p.family.trim()) return "name";
   if (f.has("born")) { const b = wdDate(p.y, p.m, p.d); if (!b || b > today) return "born"; if (need.kids || child) { const a = wdAge(b, need.first); if (child !== a < DETAILS.child_under) return "age"; } }
-  if (f.has("nat") && !p.nat) return "nat"; if ((!f.has("doc") && !f.has("licence")) || p.later) return null;
+  if (f.has("nat") && !p.nat) return "nat"; if ((!f.has("doc") && !f.has("licence")) || p.later || p.short) return null;
   if (!new RegExp(`^[A-Z0-9]{${DETAILS.licence_from},20}$`).test(wdNo(p.no))) return "no"; if (!p.from) return "from"; const e = wdDate(p.ey, p.em, p.ed); return !e ? "until" : e < need.until ? "old" : null;
 }
 /** The other names of a group: how many there are, and the first line that is not a whole name. */
@@ -56,9 +56,11 @@ export class WhoPart {
   private get k(): BcLook { return this.h.look(); }
   private t = (w: string, v?: Record<string, string | number>): string => this.k.t(w, v);
   /** Before the step that books: true when the details are asked first. */
-  first(act: string, need: WdNeed): void { this.at = { act, id: "", need, tried: false }; this.S = structuredClone(this.S); for (const p of this.S.people) Object.assign(p, { no: "", from: "", ey: "", em: "", ed: "", later: false }); Object.assign(this.S, { names: "", names_later: false, plate: "", arrive: "unknown", occasion: "", what: "", note: "" }); this.fill(); }
+  first(act: string, need: WdNeed): void { this.at = { act, id: "", need, tried: false }; this.S = structuredClone(this.S); for (const p of this.S.people) Object.assign(p, { no: "", from: "", ey: "", em: "", ed: "", later: false, short: false }); Object.assign(this.S, { names: "", names_later: false, plate: "", arrive: "unknown", occasion: "", what: "", note: "" }); this.fill(); }
   /** The details belong to this booking from now on. */
-  keep(id: string, x: { need: WdNeed; set: WdSet }): void { this.kept.set(id, structuredClone(x)); }
+  keep(id: string, x: { need: WdNeed; set: WdSet }): void { this.kept.set(id, structuredClone(x)); this.h.save?.(id, x); }
+  /** What the cloud has, for every booking of this person. */
+  got(l: readonly { booking: string; need: WdNeed; set: WdSet }[]): void { for (const x of l) this.kept.set(x.booking, { need: x.need, set: { ...wdSet(), ...x.set, tel_ok: true, mail_ok: true, people: x.set.people.map((p) => ({ ...wdPerson(), ...p })) } }); }
   private fill(): void { const n = wdCount(this.at!.need); while (this.S.people.length < n) this.S.people.push(wdPerson()); }
 
   // ---- small parts
@@ -82,7 +84,7 @@ export class WhoPart {
     const card = (i: number): string => {
       const p = S.people[i]!, child = wdChild(need, i), why = tried ? wdWhy(p, need, this.h.today(), child) : null, id = `p.${i}`, one = n === 1, off = !p.given.trim() ? "given" : "family", lic = f.has("licence"), word = one ? (wdRow(need.svc).each && need.n > 1 ? this.t("bc_who_l_group") : this.lead(need)) : this.t(child ? "bc_who_child" : "bc_who_adult", { n: num(child ? i - (need.n - need.kids) + 1 : i + 1) });
       const box = `${lic ? "" : this.pick(`${id}.kind`, this.t("bc_who_doc"), p.kind, [{ v: "passport", w: this.t("bc_f_pass") }, { v: "id", w: this.t("bc_who_id") }], 'data-order="fixed" data-why="most_used"')}${this.secret(`${id}.no`, this.t(lic ? "bc_who_lic_no" : "bc_who_no"), p.no, why === "no")}${this.pick(`${id}.from`, this.t("bc_f_pass_from"), p.from, [{ v: "", w: "–" }, ...this.h.countries()], 'data-order="alpha"', why === "from")}${this.day(`${id}.e`, this.t("bc_f_pass_until"), [p.ed, p.em, p.ey], Array.from({ length: lic ? 31 : 16 }, (_, q) => y0 + q), why === "until" || why === "old")}`;
-      const paper = f.has("doc") || lic ? `<section class="fv-pass"><h3 class="bc-g">${esc(this.t(lic ? "bc_who_lic" : "bc_who_papers"))}</h3><p class="bc-sub">${esc(this.t(lic ? "bc_who_lic_how" : "bc_who_papers_how"))}</p>${p.later ? "" : box}${this.tick(`${id}.later`, p.later, this.t("bc_who_later"))}</section>` : "";
+      const paper = f.has("doc") || lic ? `<section class="fv-pass"><h3 class="bc-g">${esc(this.t(lic ? "bc_who_lic" : "bc_who_papers"))}</h3><p class="bc-sub">${esc(this.t(lic ? "bc_who_lic_how" : "bc_who_papers_how"))}</p>${p.later ? "" : p.short ? `<p>${esc(this.t("bc_who_end", { n: p.no }))}</p><div class="bc-acts">${this.btn(`paper:${i}`, this.t("bc_who_change"))}</div>` : box}${this.tick(`${id}.later`, p.later, this.t("bc_who_later"))}</section>` : "";
       const say = !why ? "" : why === "name" ? noticeHtml(this.t, { level: "error", text: this.t("bo_why_name"), how: this.t("bc_who_fill"), field: `wd${id}.${off}` }) : why === "age" ? noticeHtml(this.t, { level: "error", text: this.t("bc_who_age"), how: this.t("bc_who_age_how"), field: `wd${id}.bd` }) : why === "no" ? noticeHtml(this.t, { level: "error", text: this.t("bc_who_no_bad"), how: this.t("fd_type_again"), field: `wd${id}.no` }) : why === "old" ? noticeHtml(this.t, { level: "error", text: this.t(lic ? "bc_who_lic_old" : "bc_who_old"), how: this.t("bc_who_new"), field: `wd${id}.ed` }) : noticeHtml(this.t, { level: "error", text: this.t("bc_f_pick_it", { what: this.t({ born: "bc_f_born", nat: "bc_f_nat", from: "bc_f_pass_from", until: "bc_f_pass_until" }[why]) }), how: "", field: `wd${id}.${{ born: "bd", nat: "nat", from: "from", until: "ed" }[why]}` });
       return `<fieldset class="bc-card fv-p"${why ? " data-bad" : ""}><legend class="bc-g">${esc(word)}</legend>${!i && own && !p.given && !p.family ? `<div class="bc-acts">${this.btn("mine", this.t("bc_who_mine"))}</div>` : ""}${this.text(`${id}.given`, this.t("bc_who_given"), p.given, "Maria", 'autocapitalize="words" data-names="off"', why === "name" && off === "given")}${this.text(`${id}.family`, this.t("bc_who_family"), p.family, "Silva", 'autocapitalize="words" data-names="off"', why === "name" && off === "family")}${f.has("doc") || lic ? `<p class="bc-sub">${esc(this.t("bc_who_as"))}</p>` : ""}${f.has("born") ? this.day(`${id}.b`, this.t("bc_f_born"), [p.d, p.m, p.y], Array.from({ length: 111 }, (_, q) => y0 - q), why === "born" || why === "age") : ""}${f.has("nat") ? this.pick(`${id}.nat`, this.t("bc_f_nat"), p.nat, [{ v: "", w: "–" }, ...this.h.countries()], 'data-order="alpha"', why === "nat") : ""}${paper}${say}</fieldset>`;
     };
@@ -104,6 +106,7 @@ export class WhoPart {
   act(a: string): WdAsked {
     const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), at = this.at;
     if (k === "edit") { const x = this.kept.get(v); if (x) { this.S = structuredClone(x.set); this.at = { act: "", id: v, need: x.need, tried: false }; this.fill(); } return null; } if (!at) return null;
+    if (k === "paper") { const p = this.S.people[Number(v)]; if (p) Object.assign(p, { no: "", from: "", ey: "", em: "", ed: "", short: false }); return null; }
     if (k === "back") { this.at = null; return { do: "back", id: at.id }; }
     if (k === "mine") { const o = this.h.account(), p = this.S.people[0]; if (o && p) { const [y = "", m = "", d = ""] = o.born.split("-"); Object.assign(p, { given: o.given, family: o.family, y, m: String(Number(m) || ""), d: String(Number(d) || "") }); if (!this.S.mail) { this.S.mail = o.mail; this.S.mail_ok = true; } if (!this.S.tel) { this.S.land = o.land; this.S.tel = o.tel; this.S.tel_ok = true; } } return null; }
     if (k !== "go" || !this.h.online()) return null; at.tried = true; if (!wdReady(this.S, at.need, this.h.today())) return null;

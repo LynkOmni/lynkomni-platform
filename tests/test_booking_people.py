@@ -1,0 +1,37 @@
+"""Who a booking is for (services/booking_people.py): only what the service asks for, read by the person and by the business's desks, never in the booking or an event, and gone in time."""
+import json
+import unittest
+
+from tests.test_bookings_cloud import D, H, T0, Base
+from tests.test_line_trips import TripBase
+
+MARIA = {"given": "Maria", "family": "Silva", "y": "1991", "m": "4", "d": "18", "nat": "CM", "kind": "passport", "no": "AB 1234567", "from": "CM", "ey": "2031", "em": "5", "ed": "20", "later": False}
+SET = {"names": "", "names_later": False, "land": "CM", "tel": "670000000", "mail": "maria@example.com", "plate": "", "arrive": "unknown", "occasion": "", "what": "", "note": ""}
+NAME = {k: MARIA[k] for k in ("given", "family")}
+
+
+class People(Base):
+    def need(self, svc="appointment", n=1, **x): return {"svc": svc, "n": n, "kids": 0, "border": False, "vehicle": False, "first": "2026-12-09", "until": "2026-12-09", **x}
+    def save(self, i, who="cu1", need=None, people=(NAME,), **x): return self.do(who, "details_save", m="", booking=i, need=need or self.need(), set={**SET, "people": list(people), **x})
+
+    def test_only_what_is_asked_and_only_for_those_who_need_it(self):
+        i = self.ok("cu1", "hold", service=self.cut, ask=self.at(30))["id"]; self.assertEqual(self.save(i, people=[MARIA])["why"], "not_asked", "an appointment asks for no passport"); self.assertEqual(self.save(i, plate="AB 1")["why"], "not_asked"); self.assertEqual(self.save(i, people=[{**NAME, "family": ""}])["why"], "name"); self.assertEqual(self.save(i, tel="")["why"], "contact"); self.assertEqual(self.save(i, who="cu2")["why"], "none")
+        self.assertTrue(self.save(i, note="Quiet, please")["ok"]); self.ok("cu1", "book", booking=i); d = self.do("cu1", "details", m="")["details"][0]; self.assertEqual((d["booking"], d["set"]["people"], d["set"]["note"]), (i, [NAME], "Quiet, please")); self.assertEqual(self.do("cu2", "details", m="")["details"], [])
+        x = self.ok("dee", "people_of", booking=i)["people"]; self.assertEqual((x["people"][0]["given"], x["people"][0]["paper"], x["tel"], x["svc"]), ("Maria", None, "670000000", "appointment")); self.assertEqual(self.do("cu1", "people_of", booking=i)["why"], "not_allowed"); self.assertEqual(self.do("cu2", "people_of", booking=i)["why"], "not_allowed")
+        kept = json.dumps([v for _, v in self.p.booking_people.rows.items()]) + json.dumps(self.p.c.store.since(self.m, 0), default=str); [self.assertNotIn(w, kept) for w in ("Silva", "670000000", "Quiet", "maria@")]
+        self.assertTrue(self.save(i, note="Later")["ok"]); self.assertEqual(self.do("cu1", "details", m="", booking=i)["details"][0]["set"]["note"], "Later"); self.p.booking_people.tick(T0 + 30 * H + 32 * D); self.assertEqual(self.do("cu1", "details", m="")["details"], []); self.assertEqual(self.do("dee", "people_of", booking=i)["why"], "none"); self.assertEqual(self.save("nothing")["why"], "none")
+
+
+class Journey(TripBase):
+    def test_a_border_asks_for_documents_and_they_go_first(self):
+        g = self.order(self.leg(self.t1), self.leg(self.b1))["trip"]; call = lambda who, m, op, **a: self.p.bookings.call(who, m, op, a, self.t); need = {"svc": "bus", "n": 1, "kids": 0, "border": True, "vehicle": False, "first": "2026-12-10", "until": "2026-12-11"}
+        self.assertTrue(call("cu1", "", "details_save", booking=g, need=need, set={**SET, "people": [MARIA]})["ok"]); d = call("cu1", "", "details")["details"][0]["set"]["people"][0]; self.assertEqual((d["no"], d["short"], d["y"], d["from"]), ("567", True, "1991", "CM"), "the person's own page shows its last three")
+        for l in self.trips()[0]["legs"]:
+            x = call("max", self.m, "people_of", booking=l["order"])["people"]["people"][0]; self.assertEqual((x["given"], x["paper"]), ("Maria", "yes")); self.assertNotIn("no", x); self.assertEqual(call("max", self.m, "papers_of", booking=l["order"])["papers"][0]["no"], "AB 1234567")
+        self.assertTrue(call("cu1", "", "details_save", booking=g, need=need, set={**SET, "note": "", "people": [{**d, "given": "Mariah"}]})["ok"]); self.assertEqual(call("max", self.m, "papers_of", booking=l["order"])["papers"][0]["no"], "AB 1234567", "a document that is not typed again stays"); self.assertEqual(call("cu1", "", "details_save", booking=g, need=need, set={**SET, "people": [{**MARIA, "no": "1"}]})["why"], "p:no")
+        looks = [e for e in self.p.c.store.since(self.m, 0) if e["type"] == "audit.viewed"]; self.assertEqual(len(looks), 3); self.assertNotIn("1234567", json.dumps(looks, default=str))
+        last = max(r["until"] for _, r in self.p.booking_people.rows.items()); self.p.booking_people.tick(last + 2 * D); self.assertEqual(call("max", self.m, "papers_of", booking=l["order"])["papers"], []); self.assertEqual(call("max", self.m, "people_of", booking=l["order"])["people"]["people"][0]["given"], "Mariah")
+
+
+if __name__ == "__main__":
+    unittest.main()

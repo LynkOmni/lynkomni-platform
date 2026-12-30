@@ -282,7 +282,10 @@ function moreBack(id: string, n: number): void { const V = more(); window.setTim
 export const WHO_WORDS = ["bo_why_name", "bo_why_time", "fd_type_again"] as const;
 let WD: WhoPart | null = null; /** Details that wait for the booking the next step makes; `was` is what was open before it. */ let WD_FOR: { x: { need: WdNeed; set: WhoPart["S"] }; was: string } | null = null, WD_GO = "";
 const who = (): WhoPart | null => (WD ??= lateReady() ? late<typeof wdOpenPart>("wdOpenPart")({ look, today: () => bkDate(now(), C.pack().tz), online: () => S.online, countries: lands, phone: (id, label, digits, tried) => phoneFieldHtml(fieldCtx(), { id, label, country: WD?.S.land || S.country, digits, submitted: tried }), email: (id, label, text, tried) => emailFieldHtml({ t }, { id, label, text, submitted: tried }),
-  tel: (d, land) => phoneDisplay(fieldCtx(), land || S.country, d), account: () => ({ given: "Maria", family: "Silva", born: "1991-04-18", land: homeLand(), tel: fieldCtx().packs[homeLand()]?.ph?.mobile.sample ?? "", mail: "maria.silva@example.com" }) }) : null);
+  tel: (d, land) => phoneDisplay(fieldCtx(), land || S.country, d), account: () => ({ given: "Maria", family: "Silva", born: "1991-04-18", land: homeLand(), tel: fieldCtx().packs[homeLand()]?.ph?.mobile.sample ?? "", mail: "maria.silva@example.com" }), save: (id, x) => { if (!LIVE) return; WHO_KEPT.set(id, structuredClone(x)); window.setTimeout(() => { whoGot(); if (!typing()) draw(); }, 450); LOG.emit("PracticeCloudAnswered", { step: "details_save", ok: true }, "server"); } }) : null);
+/** What the practice cloud keeps of who a booking is for (services/booking_people.py): a document comes back as the end of its number only. */
+const WHO_KEPT = new Map<string, { need: WdNeed; set: WhoPart["S"] }>();
+function whoGot(): void { if (LIVE && WD && WHO_KEPT.size) WD.got([...WHO_KEPT].map(([booking, x]) => ({ booking, need: x.need, set: { ...x.set, people: x.set.people.map((p) => (p.no ? { ...p, no: p.no.replace(/[\s-]/g, "").slice(-3), short: true } : p)) } }))); }
 /** The country of the person's own phone number. */
 const homeLand = (): string => (dialCountries(fieldCtx()).includes(S.country) ? S.country : deviceCountry(fieldCtx()));
 /** The booking that is open or being paid now. */
