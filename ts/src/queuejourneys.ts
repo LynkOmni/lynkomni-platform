@@ -27,5 +27,5 @@ export function quJourneysHtml(d: QueueDesk, L: QuLook): string {
     const left = r.left_from.map(([sec, n]) => `<p class="sub">${esc(t("ppl_qu_j_left_from", { n, section: sec }))}</p>`).join("");
     return `<h4>${esc(name(r))}${r.place === d.placeId ? "" : ` ${`<span class="tag">${esc(t("bd_sample"))}</span>`}`}</h4><p>${head}</p>${usual ? `<p class="sub">${usual}</p>` : ""}${paths ? `<ul class="list">${paths}</ul>` : ""}${left}${r.hidden ? `<p class="sub">${esc(t("ppl_qu_j_hidden", { n: r.hidden }))}</p>` : ""}`;
   };
-  return `${rows.map(one).join("")}<p class="sub">${esc(t("ppl_qu_journeys_note", { n: JOURNEY_MIN_GROUP }))}</p>`;
+  return `${rows.map(one).join("")}`;
 }

@@ -82,7 +82,6 @@ class PayrollRegister(unittest.TestCase):
             self.assertIn(f"py_ts_{k}", EN)
         for p in ("hr_comp", "hr_time", "hr_payroll"):
             self.assertIn(f"wk_page_{p}", EN)
-            self.assertIn(f"py_rule_{p}", EN)
 
     def test_engine_works_on_its_own(self):
         others = {"acclive", "crmlive", "saleslive", "invlive", "stocklive", "glcore", "glclose", "project", "deallive", "p2plive", "aplive"}

@@ -181,17 +181,17 @@ export class WorkView {
   // ---- LynkFiles ---------------------------------------------------------------------------------------------------------------
   private flFiles(): string {
     const rows: [string, string, number, boolean][] = [["wk_file_contract", "LOSTF-1002", 2, false], ["wk_file_bill", "LOINV-1003", 1, false], ["wk_file_minutes", "LOPRJ-1001", 3, true]];
-    return `${this.head("fl_files", "wk_files_rule")}${listToolbarHtml(this.t, { hint: this.t("wk_hint_file"), chips: [], inputId: "wkFileSearch" })}${this.rows(rows.map(([k, rec, v, hold]) => [wkEsc(this.t(k)), wkEsc(rec), wkEsc(this.t("wk_versions", { n: v })),
+    return `${this.head("fl_files")}${listToolbarHtml(this.t, { hint: this.t("wk_hint_file"), chips: [], inputId: "wkFileSearch" })}${this.rows(rows.map(([k, rec, v, hold]) => [wkEsc(this.t(k)), wkEsc(rec), wkEsc(this.t("wk_versions", { n: v })),
       hold ? `<strong>${wkEsc(this.t("wk_legal_hold"))}</strong>` : ""]), ["wk_col_document", "wk_col_record", "wk_col_versions", "wk_col_hold"])}`;
   }
   private flSigning(): string {
     const state = signRequestState(this.signers, this.signed), next = nextSigners(FL, "in_order", this.signers, this.signed);
-    return `${this.head("fl_signing", "wk_signing_rule")}${this.rows(this.signers.map((s, i) => [String(i + 1), wkEsc(this.t(s)), this.signed.includes(s) ? `${this.c.chip("confirmed")} ${wkEsc(this.t("wk_signed"))}` : next.includes(s) ? `${this.c.chip("sent")} ${wkEsc(this.t("wk_their_turn"))}` : wkEsc(this.t("wk_waiting"))]),
+    return `${this.head("fl_signing")}${this.rows(this.signers.map((s, i) => [String(i + 1), wkEsc(this.t(s)), this.signed.includes(s) ? `${this.c.chip("confirmed")} ${wkEsc(this.t("wk_signed"))}` : next.includes(s) ? `${this.c.chip("sent")} ${wkEsc(this.t("wk_their_turn"))}` : wkEsc(this.t("wk_waiting"))]),
       ["wk_col_order", "wk_col_signer", "wk_col_state"])}<p>${wkEsc(this.t(`wk_request_${state}`))}</p>`;
   }
   private flApprovals(): string {
     const approvers = ["wk_approver_1", "wk_approver_2"];
-    return `${this.head("fl_approvals", "wk_approvals_rule")}${this.rows(approvers.map((a, i) => [String(i + 1), wkEsc(this.t(a)), i + 1 < this.routeStep || this.routeState === "approved" ? `${this.c.chip("confirmed")} ${wkEsc(this.t("wk_approved"))}` : i + 1 === this.routeStep && this.routeState === "waiting" ? this.btn("wk_approve", "wk:route", true) : wkEsc(this.t("wk_waiting"))]),
+    return `${this.head("fl_approvals")}${this.rows(approvers.map((a, i) => [String(i + 1), wkEsc(this.t(a)), i + 1 < this.routeStep || this.routeState === "approved" ? `${this.c.chip("confirmed")} ${wkEsc(this.t("wk_approved"))}` : i + 1 === this.routeStep && this.routeState === "waiting" ? this.btn("wk_approve", "wk:route", true) : wkEsc(this.t("wk_waiting"))]),
       ["wk_col_order", "wk_col_approver", "wk_col_state"])}`;
   }
   private flRequests(): string {
@@ -202,7 +202,7 @@ export class WorkView {
   private flSharing(): string {
     const now = 1000;
     const links = [{ id: "s1", until: 5000, password_set: true, stopped: this.linkStopped }, { id: "s2", until: 500 }];
-    return `${this.head("fl_sharing", "wk_sharing_rule")}${this.rows(links.map((l) => { const [ok, why] = shareOpen(l, now, l.password_set ? true : null);
+    return `${this.head("fl_sharing")}${this.rows(links.map((l) => { const [ok, why] = shareOpen(l, now, l.password_set ? true : null);
       return [wkEsc(this.t(l.password_set ? "wk_link_password" : "wk_link_plain")), ok ? `${this.c.chip("confirmed")} ${wkEsc(this.t("wk_link_open"))}` : `${this.c.chip("failed")} ${wkEsc(this.t(`wk_link_${why}`))}`,
         ok ? this.btn("wk_stop_link", `wk:stop:${l.id}`) : ""]; }), ["wk_col_link", "wk_col_state", "wk_col_action"])}`;
   }

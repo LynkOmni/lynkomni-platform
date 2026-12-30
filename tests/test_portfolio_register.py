@@ -56,7 +56,6 @@ class PortfolioRegister(unittest.TestCase):
     def test_every_word_exists(self):
         for p in PAGES:
             self.assertIn(f"wk_page_{p}", WORK)
-            self.assertIn(f"po_rule_{p}", WORK)
         for s in REG["states"]:
             self.assertIn(f"po_st_{s}", WORK)
         for r in REG["roles"]:
@@ -71,7 +70,7 @@ class PortfolioRegister(unittest.TestCase):
             self.assertIn(f"po_e_{k}", WORK)
         for k in REG["actuals"]["sources"]:
             self.assertIn(f"po_src_{k}", WORK)
-        for k in ("wk_page_hr_projects", "po_door_note", "po_total", "po_col_billed_out", "po_acc_rule", "po_col_where", "po_col_over_days"):
+        for k in ("wk_page_hr_projects", "po_door_note", "po_total", "po_col_billed_out", "po_col_where", "po_col_over_days"):
             self.assertIn(k, WORK)
         office = json.load(open(os.path.join(ROOT, "web", "office", "strings.en.json"), encoding="utf-8"))
         for k in ("of_page_acc_projects", "of_page_crm_projects", "of_page_iv_projects", "of_projects_in_proj"):

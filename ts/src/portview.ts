@@ -73,7 +73,7 @@ export class PortView {
     const who = this.folk().map(([id, nm, r]) => [id, `${nm} · ${this.t(`po_role_${r}`)}`] as [string, string]);
     const projs = this.P.projects.map((p) => [p.id, `${p.code} · ${p.name}`] as [string, string]);
     return `<h1>${poEsc(this.t(`wk_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${poEsc(this.t("po_sample_on"))}</span></p>` : ""}
-      <p class="note">${poEsc(this.t(`po_rule_${page}`))}</p>
+      ${page === "pj_plan" ? `<p class="note">${poEsc(this.t("po_rule_pj_plan"))}</p>` : ""}
       <div class="acl-form">${this.choose("poWho", "who", "wf_working_as", who, this.who)}${page !== "pj_portfolio" && page !== "pj_resources" && projs.length ? this.choose("poPick", "pick", "po_f_project", projs, this.proj?.id ?? "") : ""}
       ${page === "pj_portfolio" || page === "pj_money" ? `<label class="of-field" for="poStatus"><span>${poEsc(this.t("po_f_status"))}</span><input id="poStatus" data-in="wk:po:status" inputmode="numeric" autocomplete="off" value="${poEsc(this.statusTyped ?? this.status)}" placeholder="${poEsc(this.t("of_grid_eg", { x: this.t("of_hint_date") }))}"></label>` : ""}</div>${n}`;
   }
@@ -142,7 +142,7 @@ export class PortView {
     const pms = this.leads();
     const form = this.section("po_add_project", `<div class="acl-form">${this.field("poPc", "pc", "po_f_code", "po_hint_code")}${this.field("poPn", "pn", "wf_f_name", "po_hint_name")}${this.select("poPm", "ppm", "po_col_pm", pms)}
       ${this.field("poPs", "ps", "po_f_start", "of_hint_date", "numeric")}${this.select("poPk", "pk", "po_col_billing", kinds)}${this.field("poPv", "pv", "po_f_contract", "po_hint_amount", "decimal")}${this.field("poCu", "pcu", "po_f_customer", "po_hint_customer")}</div>
-      <div class="acl-acts">${this.btn("project", "po_add_project", "primary")}</div>`, "po_add_rule");
+      <div class="acl-acts">${this.btn("project", "po_add_project", "primary")}</div>`);
     // closing, holding and cancelling: chosen on purpose, with a reason
     const later = P.projects.filter((p) => (PORTFOLIO.moves[p.state] as readonly string[]).some((s) => s !== "approved")), cp = later.find((p) => p.id === f("cp")) ?? later[0];
     const change = cp ? this.section("pt_change_state", `<div class="acl-form">${this.select("poCp", "cp", "po_f_project", later.map((p) => [p.id, `${p.code} · ${p.name}`] as [string, string]))}
@@ -171,16 +171,16 @@ export class PortView {
     });
     const topts = P.tasks.map((t) => [t.id, `${P.project(t.project)?.code ?? ""} · ${t.name}`] as [string, string]);
     const mine = topts.filter(([id]) => P.task(id)?.project === p.id);
-    const link = mine.length > 1 || (mine.length && topts.length > 1) ? this.section("po_add_link", `<div class="acl-form">${this.select("poLt", "lt", "po_f_task", mine)}${this.select("poLf", "lf", "po_f_waits_on", topts)}
+    const link = mine.length > 1 || (mine.length && topts.length > 1) ? this.section("po_add_link", `<div class="acl-form">${this.select("poLt", "lt", "po_f_task", mine)}${this.select("poLf", "lf", "tv_blocked", topts)}
       ${this.select("poLk", "lk", "po_f_link", PORTFOLIO.links.kinds.map((k) => [k, this.t(`po_l_${k}`)] as [string, string]))}${this.field("poLl", "ll", "po_f_lag", "po_hint_lag", "numeric")}</div>
       <div class="acl-acts">${this.btn("link", "po_add_link", "primary")}</div>`, "po_link_rule") : "";
     const linked = mine.flatMap(([id, label]) => P.task(id)!.links.map((l) => [poEsc(label), poEsc(P.task(l.from)?.name ?? ""), poEsc(this.t(`po_l_${l.kind}`)), this.acts([this.btn(`unlink:${id}:${l.from}`, "gl_remove", "link")])]));
     const change = mine.length ? this.section("po_change_task", `<div class="acl-form">${this.select("poDt", "dt", "po_f_task", mine)}${this.field("poDd", "dd", "po_f_days", "po_hint_days", "numeric")}</div><div class="acl-acts">${this.btn("days", "acl_save", "primary")}</div>
-      ${linked.length ? this.table(["po_f_task", "po_f_waits_on", "po_f_link", "of_col_action"], linked) : ""}`) : "";
+      ${linked.length ? this.table(["po_f_task", "tv_blocked", "po_f_link", "of_col_action"], linked) : ""}`) : "";
     const finish = P.projectFinish(p.id);
     return `${this.top("pj_plan")}${finish ? `<p>${poEsc(this.t("po_finish", { day: finish, n: P.critical(p.id).length }))}</p>` : ""}
       ${this.section("po_wbs", (wbs.length ? this.table(["po_f_wbs", "wf_f_name", "po_f_method", "po_col_level"], wbs) : this.none()) + `<h3>${poEsc(this.t("po_add_wbs"))}</h3>${this.wbsGrid().html(this.c.t, poEsc, "wk:po:grid")}<div class="acl-acts">${this.btn("wbs", "po_add_wbs", "primary")}</div>`, "po_wbs_rule")}
-      ${this.section("po_tasks", (tasks.length ? this.table(["po_f_task", "po_f_wbs", "po_f_days", "po_col_start", "po_col_finish", "po_col_float", "po_col_critical", "po_f_waits_on", "of_col_action"], tasks, [2, 5]) : this.none())
+      ${this.section("po_tasks", (tasks.length ? this.table(["po_f_task", "po_f_wbs", "po_f_days", "po_col_start", "po_col_finish", "po_col_float", "po_col_critical", "tv_blocked", "of_col_action"], tasks, [2, 5]) : this.none())
         + (this.leafOpts().length ? `<h3>${poEsc(this.t("po_add_tasks"))}</h3>${this.taskGrid().html(this.c.t, poEsc, "wk:po:grid")}<div class="acl-acts">${this.btn("tasks", "po_add_tasks", "primary")}</div>` : ""), "po_calendar_rule")}${change}${link}`;
   }
 
@@ -192,12 +192,12 @@ export class PortView {
     const over = P.overloads().map((o) => [poEsc(P.resource(o.resource)?.name ?? ""), poEsc(o.day), poEsc(this.t("po_minutes_day", { n: o.minutes })), poEsc(this.t("po_minutes_day", { n: o.capacity })), poEsc(o.projects.map((x) => P.project(x)?.code ?? "").join(", "))]);
     const topts = P.tasks.map((t) => [t.id, `${P.project(t.project)?.code ?? ""} · ${t.name}`] as [string, string]), ropts = P.resources.map((r) => [r.id, r.name] as [string, string]);
     const assign = topts.length && ropts.length ? this.section("po_assign", `<div class="acl-form">${this.select("poAt", "at", "po_f_task", topts)}${this.select("poAr", "ar", "po_col_resource", ropts)}${this.field("poAm", "am", "po_f_minutes", "po_hint_minutes", "numeric")}</div>
-      <div class="acl-acts">${this.btn("assign", "po_assign", "primary")}</div>`, "po_assign_rule") : "";
+      <div class="acl-acts">${this.btn("assign", "po_assign", "primary")}</div>`) : "";
     const add = this.section("po_add_resource", `<div class="acl-form">${this.field("poRn", "rn", "wf_f_name", "po_hint_resource")}${this.select("poRk", "rk", "wf_f_kind", PORTFOLIO.resources.kinds.map((k) => [k, this.t(`po_r_${k}`)] as [string, string]))}
       ${this.field("poRc", "rc", "po_f_capacity", "po_hint_minutes", "numeric")}${money ? this.field("poRcr", "rcr", "po_f_cost_rate", "po_hint_rate", "decimal") + this.field("poRbr", "rbr", "po_f_bill_rate", "po_hint_rate", "decimal") : ""}</div>
       <div class="acl-acts">${this.btn("resource", "po_add_resource", "primary")}</div>`);
     return `${this.top("pj_resources")}${this.section("po_resources", res.length ? this.table(["wf_f_name", "wf_f_kind", "po_f_capacity", ...(money ? ["po_f_cost_rate", "po_f_bill_rate"] : []), "po_col_tasks"], res, money ? [3, 4, 5] : [3]) : this.none())}
-      ${this.section("po_overloads", over.length ? this.table(["po_col_resource", "po_col_day", "po_col_assigned", "po_f_capacity", "po_col_projects"], over) : `<p class="note">${poEsc(this.t("po_no_overloads"))}</p>`, "po_overload_rule")}${assign}${this.section("wf_f_holidays", `<div class="acl-form">${this.field("poHol", "hol", "wf_f_holidays", "wf_hint_holidays")}</div><div class="acl-acts">${this.btn("holidays", "acl_save", "primary")}</div>`, "po_calendar_rule")}${add}`;
+      ${this.section("po_overloads", over.length ? this.table(["po_col_resource", "po_col_day", "po_col_assigned", "po_f_capacity", "po_col_projects"], over) : `<p class="note">${poEsc(this.t("po_no_overloads"))}</p>`)}${assign}${this.section("wf_f_holidays", `<div class="acl-form">${this.field("poHol", "hol", "wf_f_holidays", "wf_hint_holidays")}</div><div class="acl-acts">${this.btn("holidays", "acl_save", "primary")}</div>`, "po_calendar_rule")}${add}`;
   }
 
   // ---- money: budgets, commitments, costs, progress, earned value (PRJ-002) ----------------------------------------------------
@@ -218,11 +218,11 @@ export class PortView {
       v.refusedBy ? `${poEsc(this.t("py_rs_refused"))}<br><span class="note">${poEsc(v.refusal ?? "")}</span>` : v.approvedBy ? poEsc(this.t("po_approved_by", { name: this.name(v.approvedBy) })) : this.acts(v.by === who ? [this.why("wf_why_own"), this.btn(`budgetno:${p.id}`, "py_withdraw", "link")] : [this.btn(`budgetyes:${p.id}`, "wf_approve", "primary"), this.btn(`budgetno:${p.id}`, "wf_reject", "link")])]);
     const budget = this.section("po_budgets", (vs.length ? this.table(["po_col_version", "wf_f_kind", "po_f_amount", "wf_f_reason", "po_col_by", "wf_col_state"], vs, [2]) : this.none()) + (this.open === "budgetno" ? this.refuseBox("nobudget") : "")
       + `<h3>${poEsc(this.t(P.baseline(p.id) ? "po_revise_budget" : "po_prepare_budget"))}</h3>${this.budgetGrid().html(this.c.t, poEsc, "wk:po:grid")}${P.baseline(p.id) ? this.field("poBr", "br", "wf_f_reason", "wf_hint_reason") : ""}
-        <div class="acl-acts">${this.btn("budget", P.baseline(p.id) ? "po_revise_budget" : "po_prepare_budget", "primary")}</div>`, "po_budget_rule");
+        <div class="acl-acts">${this.btn("budget", P.baseline(p.id) ? "po_revise_budget" : "po_prepare_budget", "primary")}</div>`);
     const cms = P.commitments.filter((c) => c.project === p.id).map((c) => [poEsc(c.supplier), `<span dir="ltr">${poEsc(c.wbs)}</span>`, this.m(c.amount), this.m(c.billed), this.m(P.open(c))]);
     const commit = this.section("po_commitments", (cms.length ? this.table(["po_f_supplier", "po_f_wbs", "po_f_amount", "po_col_billed", "po_col_open"], cms, [2, 3, 4]) : this.none())
       + `<div class="acl-form">${this.select("poCw", "cw", "po_f_wbs", this.leafOpts())}${this.field("poCs", "cs", "po_f_supplier", "po_hint_supplier")}${this.field("poCa", "ca", "po_f_amount", "po_hint_amount", "decimal")}</div>
-      <div class="acl-acts">${this.btn("commit", "po_add_commitment", "primary")}</div>`, "po_commit_rule");
+      <div class="acl-acts">${this.btn("commit", "po_add_commitment", "primary")}</div>`);
     const waiting = P.waiting(p.id).map((a) => {
       const own = a.by === who || (a.resource !== null && P.resource(a.resource)?.person === who);
       return [poEsc(a.day), poEsc(this.t(`po_src_${a.source}`)), poEsc(a.text), a.source === "time" ? poEsc(this.t("po_minutes", { n: a.minutes })) : "–", this.m(a.amount), this.acts(own ? [this.why("wf_why_own"), this.btn(`actno:${a.id}`, "py_withdraw", "link")] : [this.btn(`actyes:${a.id}`, "wf_approve", "primary"), this.btn(`actno:${a.id}`, "wf_reject", "link")])];
@@ -233,7 +233,7 @@ export class PortView {
         ${this.field("poXd", "xd", "po_col_day", "of_hint_date", "numeric")}${this.field("poXt", "xt", "po_col_what", "po_hint_cost")}${this.field("poXa", "xa", "po_f_amount", "po_hint_amount", "decimal")}
         ${this.select("poXb", "xb", "po_f_billable", [["no", this.t("wf_no")], ["yes", this.t("wf_yes")]])}${this.field("poXm", "xm", "po_f_markup", "po_hint_markup", "decimal")}
         ${P.commitments.some((c) => c.project === p.id) ? this.select("poXc", "xc", "po_f_commitment", [["", this.t("gl_none")], ...P.commitments.filter((c) => c.project === p.id).map((c) => [c.id, `${c.wbs} · ${c.supplier}`] as [string, string])]) : ""}</div>
-      <div class="acl-acts">${this.btn("cost", "po_add_cost", "primary")}</div>`, "po_cost_rule");
+      <div class="acl-acts">${this.btn("cost", "po_add_cost", "primary")}</div>`);
     // each lowest part takes its progress the one way it is measured
     const leaves = P.leaves(p.id), by = (m: Method): [string, string][] => leaves.filter((e) => e.method === m).map((e) => [e.code, `${e.code} · ${e.name}`] as [string, string]);
     const prog = leaves.map((e) => {
@@ -245,8 +245,8 @@ export class PortView {
     const progress = this.section("po_progress", (prog.length ? this.table(["po_f_wbs", "wf_f_name", "po_f_method", "po_col_progress", "po_m_bac", "of_col_action"], prog, [3, 4]) : this.none())
       + (pct.length ? `<div class="acl-form">${this.select("poGw", "gw", "po_f_wbs", pct)}${this.field("poGv", "gv", "po_f_progress", "po_hint_progress", "decimal")}</div><div class="acl-acts">${this.btn("progress", "po_set_progress", "primary")}</div>` : "")
       + (uns.length ? `<h3>${poEsc(this.t("po_p_units"))}</h3><div class="acl-form">${this.select("poUw", "uw", "po_f_wbs", uns)}${this.field("poUd", "ud", "po_f_units_done", "po_hint_days", "numeric")}${this.field("poUp", "up", "po_f_units_planned", "po_hint_progress", "numeric")}</div><div class="acl-acts">${this.btn("units", "po_set_progress", "primary")}</div>` : "")
-      + (wts.length ? `<h3>${poEsc(this.t("po_p_milestone_weights"))}</h3><div class="acl-form">${this.select("poWw", "ww", "po_f_wbs", wts)}</div>${this.weightGrid().html(this.c.t, poEsc, "wk:po:grid")}<div class="acl-acts">${this.btn("weights", "acl_save", "primary")}</div>` : ""), "po_progress_rule");
-    return `${this.top("pj_money")}${this.section("po_ev", ev + eacPick, "po_ev_rule")}<p>${this.healthCell(p.id)}</p>${budget}${commit}${costs}${progress}`;
+      + (wts.length ? `<h3>${poEsc(this.t("po_p_milestone_weights"))}</h3><div class="acl-form">${this.select("poWw", "ww", "po_f_wbs", wts)}</div>${this.weightGrid().html(this.c.t, poEsc, "wk:po:grid")}<div class="acl-acts">${this.btn("weights", "acl_save", "primary")}</div>` : ""));
+    return `${this.top("pj_money")}${this.section("po_ev", ev + eacPick)}<p>${this.healthCell(p.id)}</p>${budget}${commit}${costs}${progress}`;
   }
 
   // ---- billing (PRJ-003) ---------------------------------------------------------------------------------------------------------
@@ -283,7 +283,7 @@ export class PortView {
     });
     const reasons = this.field("poBw", "bw", "wf_f_reason", "wf_hint_reason") + this.field("poBo", "bo", "po_f_outside", "po_hint_outside");
     return `${this.top("pj_billing")}<p>${poEsc(p.contract > 0 ? this.t("po_billing_is", { kind: this.t(`po_b_${p.billing}`), amount: this.c.money(p.contract), billed: this.c.money(P.billedSoFar(p.id)) }) : `${this.t(`po_b_${p.billing}`)} · ${this.t("po_col_billed_out")}: ${this.c.money(P.billedSoFar(p.id))}`)}</p>
-      ${setup}${preview}${this.section("po_bills", (bills.length ? this.table(["po_col_day", "po_col_lines", "po_f_amount", "wf_col_state", "of_col_action"], bills, [1, 2]) : this.none()) + `<div class="acl-form">${reasons}</div>`, "po_bill_rule")}`;
+      ${setup}${preview}${this.section("po_bills", (bills.length ? this.table(["po_col_day", "po_col_lines", "po_f_amount", "wf_col_state", "of_col_action"], bills, [1, 2]) : this.none()) + `<div class="acl-form">${reasons}</div>`)}`;
   }
 
   // ---- doors: the same engine, read-only, in LynkAcc, LynkCRM, LynkInv and LynkHR --------------------------------------------------
@@ -299,7 +299,7 @@ export class PortView {
         return [`<strong>${poEsc(p.code)}</strong> ${poEsc(p.name)}`, this.m(f.bac), this.m(f.ac), this.m(f.committed), this.m(f.eac), p.capital ? `${this.m(P.capitalCost(p.id, this.status))} <span class="note">${poEsc(this.t("po_capital"))}</span>` : this.m(billed)];
       });
       rows.push([`<strong>${poEsc(this.t("po_total"))}</strong>`, this.m(tb), this.m(ta), this.m(tc), this.m(te), this.m(tbl)].map((x, i) => i ? `<strong>${x}</strong>` : x));
-      return `${head}${this.section("po_projects", this.table(["po_col_project", "po_m_bac", "po_m_ac", "po_m_committed", "po_m_eac", "po_col_billed_out"], rows, [1, 2, 3, 4, 5]), "po_acc_rule")}`;
+      return `${head}${this.section("po_projects", this.table(["po_col_project", "po_m_bac", "po_m_ac", "po_m_committed", "po_m_eac", "po_col_billed_out"], rows, [1, 2, 3, 4, 5]))}`;
     }
     if (page === "crm_projects") {
       const rows = P.projects.filter((p) => p.billing).map((p) => [poEsc(p.customer || "–"), `<strong>${poEsc(p.code)}</strong> ${poEsc(p.name)}`, poEsc(this.t(`po_b_${p.billing}`)), p.contract ? this.m(p.contract) : "–", this.m(P.billedSoFar(p.id)), this.healthCell(p.id)]);
@@ -308,12 +308,12 @@ export class PortView {
     if (page === "iv_projects") {
       const rows = P.bills.slice().reverse().map((b) => { const p = P.project(b.project)!; const where = b.invoice ? this.t("po_in_lynkinv") : b.outside ? this.t("po_outside_ref", { ref: b.outside }) : "–";
         return [poEsc(b.day), `<strong>${poEsc(p.code)}</strong> ${poEsc(p.name)}`, poEsc(this.t(`po_b_${b.kind}`)), this.m(b.total), poEsc(this.t(`po_bs_${b.state}`)), poEsc(where)]; });
-      return `${head}${this.section("po_bills", rows.length ? this.table(["po_col_day", "po_col_project", "po_col_billing", "po_f_amount", "wf_col_state", "po_col_where"], rows, [3]) : this.none(), "po_bill_rule")}`;
+      return `${head}${this.section("po_bills", rows.length ? this.table(["po_col_day", "po_col_project", "po_col_billing", "po_f_amount", "wf_col_state", "po_col_where"], rows, [3]) : this.none())}`;
     }
     // hr_projects: who works on what, and the days with too much work
     const rows = P.resources.filter((r) => r.kind !== "equipment").map((r) => { const ts = P.tasks.filter((t) => t.assign.some((a) => a.resource === r.id));
       return [poEsc(r.name), poEsc(ts.map((t) => `${P.project(t.project)?.code ?? ""} · ${t.name} (${P.startDay(t.id)}–${P.finishDay(t.id)})`).join("; ") || "–"), poEsc(String(P.overloads().filter((o) => o.resource === r.id).length))]; });
-    return `${head}${this.section("po_resources", rows.length ? this.table(["wf_f_name", "po_tasks", "po_col_over_days"], rows, [2]) : this.none(), "po_overload_rule")}`;
+    return `${head}${this.section("po_resources", rows.length ? this.table(["wf_f_name", "po_tasks", "po_col_over_days"], rows, [2]) : this.none())}`;
   }
 
   // ---- sample ------------------------------------------------------------------------------------------------------------------

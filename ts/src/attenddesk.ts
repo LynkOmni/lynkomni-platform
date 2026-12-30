@@ -501,7 +501,7 @@ export function checkersView(d: AttendDesk, L: AtLook): string {
 export function shiftsView(d: AttendDesk, L: AtLook): string {
   const opts: [string, string][] = [["960", "16:00"], ["1020", "17:00"], ["1080", "18:00"], ["none", L.t("ppl_at_no_shift")]];
   return atCard("shift_times", L.t("ppl_at_shift_end"), `<div class="ph-choices small">${opts.map(([v, label]) => `<button type="button" class="ph-choice" data-act="at:shift:${v}" ${atOn(String(d.shiftEnd ?? "none") === v)} ${atOff(!L.mayManage)}><strong dir="ltr">${esc(label)}</strong></button>`).join("")}</div>`)
-    + (L.plan ? L.plan.shifts() : "") + atCard("missed_check_out", L.t("ppl_at_no_check_out"), `<p>${esc(L.t("ppl_at_no_check_out_rule"))}</p>`);
+    + (L.plan ? L.plan.shifts() : "") + atCard("missed_check_out", L.t("ppl_at_no_check_out"), ``);
 }
 export function leaveView(d: AttendDesk, L: AtLook): string {
   if (L.plan) return L.plan.leave();

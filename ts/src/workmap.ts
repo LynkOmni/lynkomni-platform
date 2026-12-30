@@ -41,7 +41,7 @@ export class WorkMap {
   private what(): PlShow | null {
     const refs = new Map(this.h.refs().map((r) => [r.id, r])), S = this.S.sites.filter((s) => refs.has(s.ref)), by = new Map<string, WmSite[]>(); for (const s of S) by.set(s.place, [...(by.get(s.place) ?? []), s]);
     const at = (p: string): LocPlace | null => this.book.get(p)?.at ?? null;
-    return { title: `wm_title_${this.h.kind}`, rule: `wm_rule_${this.h.kind}`, near: true, marks: [...by].map(([place, l]) => { const n = l.reduce((x, s) => x + refs.get(s.ref)!.n, 0); return { key: place, place, text: this.h.kind === "hr" ? String(n) : refs.get(l[0]!.ref)!.name.split(" · ")[0]!.slice(0, 8), name: `${place}: ${l.map((s) => refs.get(s.ref)!.name).join(", ")}` }; }),
+    return { title: `wm_title_${this.h.kind}`, near: true, marks: [...by].map(([place, l]) => { const n = l.reduce((x, s) => x + refs.get(s.ref)!.n, 0); return { key: place, place, text: this.h.kind === "hr" ? String(n) : refs.get(l[0]!.ref)!.name.split(" · ")[0]!.slice(0, 8), name: `${place}: ${l.map((s) => refs.get(s.ref)!.name).join(", ")}` }; }),
       zones: S.flatMap((s) => { const p = at(s.place); return p && s.radius ? [{ zone: { shape: "circle" as const, lat: p[0], lon: p[1], radius_m: s.radius } }] : []; }),
       card: (place) => {
         const here = at(place), others = this.h.kind === "hr" && here ? [...by.keys()].filter((p) => p !== place && at(p)) : [];

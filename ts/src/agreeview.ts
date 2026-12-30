@@ -43,7 +43,7 @@ export class AgreeView {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
     const who = ACC_PEOPLE.map((p) => [p.id, this.t(p.name)] as [string, string]);
     return `<h1>${agrEsc(this.t(`wk_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${agrEsc(this.t("ct_sample_on"))}</span></p>` : ""}
-      <p class="note">${agrEsc(this.t(`agr_rule_${page}`))}</p><div class="acl-form">${this.choose("agWho", "who", "acl_working_as", who, this.who)}</div>${n}`;
+      ${page === "fl_bulk" || page === "fl_search" ? `<p class="note">${agrEsc(this.t(`agr_rule_${page}`))}</p>` : ""}<div class="acl-form">${this.choose("agWho", "who", "acl_working_as", who, this.who)}</div>${n}`;
   }
   private choose(id: string, key: string, label: string, opts: readonly [string, string][], v: string): string {
     return `<label class="of-field" for="${id}"><span>${agrEsc(this.t(label))}</span><select id="${id}" data-in="wk:ag:${key}">${opts.map(([a, b]) => `<option value="${agrEsc(a)}"${a === v ? " selected" : ""}>${agrEsc(b)}</option>`).join("")}</select></label>`;
@@ -106,8 +106,8 @@ export class AgreeView {
     const clauses = this.K.clauses.map((x) => [agrEsc(x.title), agrEsc(this.t(req.includes(x.id) ? "agr_req_yes" : "agr_req_no")), this.acts([this.btn(`req:${c.kind}:${x.id}`, req.includes(x.id) ? "agr_req_drop" : "agr_req_add", "link")])]);
     const book = `${this.table(["agr_col_clause", "agr_col_required", "of_col_action"], clauses)}<div class="acl-form">${this.field("agMt", "mt", "agr_f_max_term", "agr_hint_months", "numeric")}${this.field("agMn", "mn", "agr_f_min_notice", "agr_hint_days", "numeric")}</div>
       <p class="note">${agrEsc(this.t("agr_playbook_now", { months: A.playbook.max_term_months, days: A.playbook.min_notice_days }))}</p><div class="acl-acts">${this.btn("playbook", "agr_save_playbook", "primary")}</div>`;
-    return `${this.top("fl_review")}<div class="acl-form">${this.select("agRc", "rc", "agr_f_agreement", opts)}</div>${this.section("agr_summary", terms, "agr_summary_rule")}
-      ${this.section("agr_findings", this.label("agr_review_label") + list)}${this.section("agr_playbook", book, "agr_playbook_rule")}`;
+    return `${this.top("fl_review")}<div class="acl-form">${this.select("agRc", "rc", "agr_f_agreement", opts)}</div>${this.section("agr_summary", terms)}
+      ${this.section("agr_findings", this.label("agr_review_label") + list)}${this.section("agr_playbook", book)}`;
   }
 
   // ---- search --------------------------------------------------------------------------------------------------------------------
@@ -166,8 +166,8 @@ export class AgreeView {
         ${ffields.map((f, i) => this.field(`agFv${i}`, `w_${f}`, agShown(f), agShown(f), "text", true)).join("")}</div><div class="acl-acts">${this.btn("submit", "agr_submit_form", "primary")}</div>`;
     }
     const formPart = this.section("agr_forms", (forms.length ? this.table(["ct_f_title", "agr_f_template", "agr_col_until", "of_col_state", "agr_col_filled", "of_col_action"], forms, [4]) : this.none())
-      + `<div class="acl-form">${this.field("agFt", "ft", "ct_f_title", "agr_hint_form")}${this.field("agFu", "fu", "agr_col_until", "of_hint_date", "numeric")}</div><div class="acl-acts">${this.btn("openform", "agr_open_form", "primary")}</div>${fill}`, "agr_form_rule");
-    return `${this.top("fl_bulk")}${this.section("agr_bulk", send, "agr_bulk_rule")}${sent}${formPart}`;
+      + `<div class="acl-form">${this.field("agFt", "ft", "ct_f_title", "agr_hint_form")}${this.field("agFu", "fu", "agr_col_until", "of_hint_date", "numeric")}</div><div class="acl-acts">${this.btn("openform", "agr_open_form", "primary")}</div>${fill}`);
+    return `${this.top("fl_bulk")}${this.section("agr_bulk", send)}${sent}${formPart}`;
   }
 
   // ---- sample ------------------------------------------------------------------------------------------------------------------------

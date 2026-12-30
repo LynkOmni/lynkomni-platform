@@ -40,7 +40,7 @@ export class DemandView {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
     const who = this.port.folk().map(([id, nm, r]) => [id, `${nm} · ${this.t(`po_role_${r}`)}`] as [string, string]);
     return `<h1>${dmEsc(this.t(`wk_page_${page}`))}</h1>${this.port.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${dmEsc(this.t("po_sample_on"))}</span></p>` : ""}
-      <p class="note">${dmEsc(this.t(`dm_rule_${page}`))}</p><div class="acl-form">${this.choose("dmWho", "who", "wf_working_as", who, this.who)}</div>${n}`;
+      <div class="acl-form">${this.choose("dmWho", "who", "wf_working_as", who, this.who)}</div>${n}`;
   }
   private choose(id: string, key: string, label: string, opts: readonly [string, string][], v: string): string {
     return `<label class="of-field" for="${id}"><span>${dmEsc(this.t(label))}</span><select id="${id}" data-in="wk:dm:${key}">${opts.map(([a, b]) => `<option value="${dmEsc(a)}"${a === v ? " selected" : ""}>${dmEsc(b)}</option>`).join("")}</select></label>`;
@@ -125,8 +125,8 @@ export class DemandView {
       return [dmEsc(s.name), dmEsc(String(s.picks.length)), this.m(tt.cost), this.m(s.budget), dmEsc(String(tt.days)), dmEsc(dmBp(tt.score)),
         dmEsc(this.t(s.applied ? "dm_applied" : tt.fits ? "dm_fits_short" : "dm_over", { amount: this.c.money(tt.over), days: tt.overDays })), this.acts(s.applied ? [] : [this.btn(`apply:${s.id}`, "dm_apply", "primary")])];
     });
-    return `${this.top("pj_scenarios")}${this.section("dm_candidates", (rows.length ? this.table(["po_col_project", "dm_f_cost", "po_f_days", "dm_col_score", "dm_col_in", "of_col_action"], rows, [1, 2, 3]) : this.none()) + form, "dm_scenario_rule")}
-      ${this.section("dm_scenarios", sc.length ? this.table(["wf_f_name", "dm_col_projects", "dm_f_cost", "dm_f_budget", "po_f_days", "dm_col_score", "wf_col_state", "of_col_action"], sc, [1, 2, 3, 4, 5]) + `<div class="acl-form">${this.select("dmApm", "apm", "po_col_pm", pms)}${this.field("dmAst", "ast", "po_f_start", "of_hint_date", "numeric")}</div>` : this.none(), "dm_apply_rule")}`;
+    return `${this.top("pj_scenarios")}${this.section("dm_candidates", (rows.length ? this.table(["po_col_project", "dm_f_cost", "po_f_days", "dm_col_score", "dm_col_in", "of_col_action"], rows, [1, 2, 3]) : this.none()) + form)}
+      ${this.section("dm_scenarios", sc.length ? this.table(["wf_f_name", "dm_col_projects", "dm_f_cost", "dm_f_budget", "po_f_days", "dm_col_score", "wf_col_state", "of_col_action"], sc, [1, 2, 3, 4, 5]) + `<div class="acl-form">${this.select("dmApm", "apm", "po_col_pm", pms)}${this.field("dmAst", "ast", "po_f_start", "of_hint_date", "numeric")}</div>` : this.none())}`;
   }
 
   // ---- sprints -----------------------------------------------------------------------------------------------------------------------
@@ -161,7 +161,7 @@ export class DemandView {
     const v = D.velocity(pj, wbs), el = this.P.el(pj, wbs)!;
     const head = `<div class="acl-form">${this.choose("dmEl", "el", "po_f_wbs", els, this.el)}</div><p>${dmEsc(this.t("dm_progress", { pct: dmBp(this.P.progressBp(el)) }))}${v.length ? ` · ${dmEsc(this.t("dm_velocity", { list: v.join(", ") }))}` : ""}</p>`;
     const addSprint = `<div class="acl-form">${this.field("dmSpn", "spn", "wf_f_name", "dm_hint_sprint")}${this.field("dmSps", "sps", "po_f_start", "of_hint_date", "numeric")}${this.field("dmSpd", "spd", "po_f_days", "po_hint_days", "numeric")}</div><div class="acl-acts">${this.btn("sprint", "dm_add_sprint", "primary")}</div>`;
-    return `${this.top("pj_sprints")}${head}${this.section("dm_sprints", (sp.length ? this.table(["wf_f_name", "po_f_start", "po_f_days", "wf_col_state", "dm_col_points", "of_col_action"], sp, [2]) : this.none()) + addSprint, "dm_sprint_rule")}
+    return `${this.top("pj_sprints")}${head}${this.section("dm_sprints", (sp.length ? this.table(["wf_f_name", "po_f_start", "po_f_days", "wf_col_state", "dm_col_points", "of_col_action"], sp, [2]) : this.none()) + addSprint)}
       ${this.section("dm_backlog", (rows.length ? this.table(["dm_f_item", "dm_f_points", "dm_col_sprint", "wf_col_state", "of_col_action"], rows, [1]) : this.none()) + `<h3>${dmEsc(this.t("dm_add_items"))}</h3>${this.itemGrid().html(this.c.t, dmEsc, "wk:dm:grid")}<div class="acl-acts">${this.btn("items", "dm_add_items", "primary")}</div>`)}`;
   }
 

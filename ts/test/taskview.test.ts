@@ -4,7 +4,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PortView } from "../src/portview.js";
-import { TaskView, TASK_PAGES } from "../src/taskview.js";
+import { PROJECT } from "../src/project.generated.js";
+import { TaskView, TASK_PAGES, tkvTask, tkvTpl } from "../src/taskview.js";
 
 const read = (f: string): Record<string, string> => JSON.parse(readFileSync(new URL(`../../../web/${f}/strings.en.json`, import.meta.url), "utf-8")) as Record<string, string>;
 const ALL = { ...read("shell"), ...read("fields"), ...read("alerts"), ...read("office"), ...read("work") };
@@ -22,6 +23,7 @@ test("every page draws for everybody with no missing word", () => {
     for (const g of ["state", "owner", "priority", "project"]) { v.input("wk:tv:f:fgroup", g); v.input("wk:tv:f:fall", "all"); clean(v.draw("pj_tasks"), g); } v.act("wk:tv:clear"); v.input("wk:tv:f:fgroup", "");
   }
   const src = readFileSync(new URL("../../src/taskview.ts", import.meta.url), "utf-8") + readFileSync(new URL("../../src/tasklive.ts", import.meta.url), "utf-8");
+  for (const k of Object.keys(PROJECT.work.template_tasks)) t(tkvTpl(k)); for (const l of Object.values(PROJECT.work.template_tasks)) for (const x of l) t(tkvTask(x[0]));
   for (const m of src.matchAll(/"(tv_[a-z_]+)"/g)) t(m[1]!); for (const m of src.matchAll(/why: "([a-z_]+)"/g)) t(m[1]!.includes("_why_") || m[1]!.startsWith("prp_") ? m[1]! : `po_why_${m[1]}`);
   assert.deepEqual([...missing].sort(), []);
 });

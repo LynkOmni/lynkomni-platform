@@ -116,3 +116,26 @@ test("a guest sees only what is marked for guests, until the day", () => {
 });
 
 test("the manager says how the project is going", () => { const { T, p } = world(); assert.equal(T.update(p, "green", "x", "ana").why, "role"); assert.equal(T.update(p, "green", " ", "pm").why, "dr_why_note"); T.update(p, "amber", "Paint is late", "pm"); assert.equal(T.lastUpdate(p)!.colour, "amber"); });
+
+test("own fields, columns and limits; a task follows its column", () => {
+  const { T, p } = world(); const f = T.addField(p, "Room", "choice", ["A", "B"], "pm").id!; assert.equal(T.addField(p, "room", "text", [], "pm").why, "prp_name_already_used_here"); assert.equal(T.addField(p, "X", "choice", ["A"], "pm").why, "tv_why_options"); assert.equal(T.addField(p, "X", "text", [], "ana").why, "role");
+  const a = T.add({ project: p, title: "A", owner: "ana" }, "pm").id!; assert.equal(T.edit(a, { fields: { [f]: "C" } }, "ana").why, "tv_why_field"); assert.ok(T.edit(a, { fields: { [f]: "B" } }, "ana").ok); assert.equal(T.card(a)!.fields[f], "B"); T.dropField(p, f, "pm"); assert.deepEqual(T.card(a)!.fields, {});
+  const c = T.addColumn(p, "Review", "doing", 1, "pm").id!; assert.deepEqual(T.columnsOf(p).map((x) => x.id), ["todo", "doing", c, "waiting", "done"]); assert.ok(T.putIn(a, c, "ana").ok); assert.deepEqual([T.card(a)!.state, T.colOf(T.card(a)!)], ["doing", c]); T.move(a, "waiting", "ana"); assert.equal(T.colOf(T.card(a)!), "waiting");
+  T.move(a, "doing", "ana"); assert.equal(T.colOf(T.card(a)!), "doing"); assert.equal(T.dropColumn(p, "todo", "pm").why, "state"); assert.ok(T.dropColumn(p, c, "pm").ok); assert.equal(T.edit(a, { time: "25:00" }, "ana").why, "tv_why_field"); assert.equal(T.edit(a, { time: "14:30" }, "ana").why, "tv_why_repeat"); assert.ok(T.edit(a, { due: "2027-01-09", time: "14:30" }, "ana").ok);
+});
+
+test("a template keeps the order in days and never who; a project is filled from it", () => {
+  const { P, T, p } = world(); const q = P.addProject({ code: "P-3", name: "Next", portfolio: P.portfolios[0]!.id, pm: "pm", start: "2027-03-01" }, "pm").id!; P.addWbs(q, "1", "Work", "percent", "pm");
+  const a = T.add({ project: p, title: "Sub", owner: "ana", due: "2027-01-08" }, "pm").id!; T.edit(a, { parent: T.add({ project: p, title: "Up" }, "pm").id! }, "pm"); const t = T.toTemplate(p, "Shop", "pm").id!; assert.equal(T.toTemplate(p, "shop", "pm").why, "prp_name_already_used_here"); assert.ok(!JSON.stringify(T.templates).includes("ana"));
+  assert.equal(T.fill(q, T.templates.find((x) => x.id === t)!.tasks, "2027-03-01", "pm").value, 4); const l = T.cards.filter((c) => c.project === q);
+  // Design ran 4 to 6 January (days 0 to 2), Build 7 to 13 (days 3 to 9); from 1 March that is 1 to 3 and 4 to 10 March.
+  assert.deepEqual(l.map((c) => [c.title, c.start, c.due]), [["Design", "2027-03-01", "2027-03-03"], ["Build", "2027-03-04", "2027-03-10"], ["Sub", "2027-03-05", "2027-03-05"], ["Up", null, null]]); assert.deepEqual(l[1]!.waits, [l[0]!.id]); assert.equal(l[2]!.parent, l[3]!.id); assert.equal(l[0]!.owner, null);
+});
+
+test("removed and brought back; moved to another project; private; saved filters; open tasks by day", () => {
+  const { P, T, p, q } = world(); P.addWbs(q, "1", "Work", "percent", "own"); const a = T.add({ project: p, title: "A" }, "pm").id!, b = T.add({ project: p, title: "B", parent: a }, "pm").id!; T.note(a, "Hi", [], false, "pm");
+  assert.equal(T.moveTo(a, q, "pm").why, "role"); assert.equal(T.moveTo(a, q, "own").value, 2); assert.deepEqual([T.card(b)!.project, T.card(b)!.parent], [q, a]); T.remove(a, "own"); assert.equal(T.card(a), undefined); assert.equal(T.restore(a, "ana").why, "task"); assert.ok(T.restore(a, "own").ok); assert.equal(T.notes.length, 1);
+  const m = T.add({ project: "", title: "Mine" }, "ana").id!; assert.equal(T.find({}, "own").some((c) => c.id === m), false); assert.equal(T.find({}, "ana").some((c) => c.id === m), true); assert.equal(T.edit(m, { owner: "ben" }, "ana").why, "role"); assert.equal(T.edit(m, { title: "X" }, "own").why, "role"); assert.ok(T.mine("ana")["no_date"]!.some((c) => c.id === m)); assert.ok(T.move(m, "done", "ana").ok);
+  assert.ok(T.save("Late", { fw: "late" }, "ana").ok); assert.equal(T.save("late", {}, "ana").why, "prp_name_already_used_here"); assert.ok(T.save("Late", {}, "ben").ok); T.unsave(T.saved[0]!.id, "ben"); assert.equal(T.saved.length, 2);
+  P.today = "2027-01-06"; const c = T.add({ project: p, title: "C" }, "pm").id!; T.move(c, "done", "pm"); assert.deepEqual(T.burn(p, 3), [{ day: "2027-01-04", open: 2 }, { day: "2027-01-05", open: 2 }, { day: "2027-01-06", open: 2 }]);
+});

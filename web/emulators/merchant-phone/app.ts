@@ -6,6 +6,7 @@
  *  catalog/business-app.v1.json with its address; tests/test_business_app.py checks the emulator shows each one. Rules come from
  *  ts/src/pos.ts, merchant.ts, business.ts and agent.ts; payments and the cloud are sandboxes (test money only).
  *  Draft until a designer reviews it. Built into one offline HTML file by web/build.mjs; colours only from the design tokens. */
+import { wireCardDrag } from "../../../ts/src/carddrag.js";
 import { StatusDemo } from "../../../ts/src/statussay.js";
 import { copyFieldHtml, copyIconHtml } from "../../../ts/src/copyfield.js";
 import type { sampleAdverts } from "../../../ts/src/adpagesview.js";
@@ -2810,6 +2811,7 @@ function go(id: string): void {
   draw();
 }
 function wire(): void {
+  wireCardDrag(document.body, act);                                  // a card dragged to another column (LynkProj's board)
   document.addEventListener("click", (ev) => {
     const target = ev.target as HTMLElement;
     const pmAskB = target.closest<HTMLElement>('[data-pm^="ask:"]');

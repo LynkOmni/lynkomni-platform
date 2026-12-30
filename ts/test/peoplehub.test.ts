@@ -325,7 +325,7 @@ test("LynkQueue journeys (section 6 leader gap): every ticket keeps its steps, S
   assert.equal(mine.served >= 1, true);
   d.setup = "many_places";
   const html = quJourneysHtml(d, QLOOK);
-  match(html, /ppl_qu_journeys_note/); match(html, /ppl_qu_j_sample_branch/, "another place is compared side by side, labelled");
+  match(html, /ppl_qu_j_sample_branch/, "another place is compared side by side, labelled");
   match(html, /SRV → PAY/, "the sample place shows its path of 6 tickets");
   d.tier = "free"; match(quJourneysHtml(d, QLOOK), /ppl_qu_plan_journeys/, "free plans see what it is and which plan has it");
   match(quReportsView(d, { ...QLOOK, journeys: (x) => quJourneysHtml(x, QLOOK) }), /data-item="journeys"/, "the Business app devices hand in the journeys card");

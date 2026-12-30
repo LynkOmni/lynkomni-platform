@@ -26,7 +26,12 @@
    "change_states": ["raised", "accepted", "refused"],
    "guest_days_max": 365,
    "update_colours": ["green", "amber", "red"],
-   "note_back_days": 1
+   "note_back_days": 1,
+   "field_kinds": ["text", "number", "date", "yesno", "choice"],
+   "fields_max": 20,
+   "columns_max": 12,
+   "filters_max": 20,
+   "template_tasks": {"event": [["goal", 0, 2], ["suppliers", 2, 5], ["invite", 5, 10], ["place", 15, 2], ["run", 17, 1]], "construction": [["plan", 0, 5], ["permits", 5, 15], ["suppliers", 10, 10], ["build", 20, 40], ["check", 60, 5]], "software": [["goal", 0, 3], ["design", 3, 10], ["build", 13, 30], ["test", 43, 10], ["train", 50, 5], ["golive", 55, 1]], "campaign": [["goal", 0, 2], ["audience", 2, 3], ["design", 5, 7], ["golive", 12, 1], ["report", 26, 3]], "audit": [["plan", 0, 3], ["documents", 3, 7], ["check", 10, 10], ["report", 20, 5]], "move": [["place", 0, 10], ["suppliers", 10, 5], ["pack", 20, 5], ["run", 25, 2]], "grant": [["goal", 0, 3], ["budget", 3, 5], ["documents", 8, 10], ["send", 18, 1], ["report", 60, 10]], "shop_refit": [["design", 0, 7], ["suppliers", 7, 10], ["build", 20, 10], ["check", 30, 1], ["golive", 31, 1]], "family_event": [["place", 0, 5], ["invite", 5, 7], ["food", 10, 4], ["run", 20, 1]]}
  },
  "views": ["list", "board", "calendar", "timeline", "table", "workload", "map", "late"],
  "methods": ["list", "board", "agile", "phased", "construction", "grant"],

@@ -51,10 +51,10 @@ export class WorkforceView {
     const staff = this.E.staff.filter((e) => this.E.placed(e.id, this.day)).slice(0, 12).map((e) => [e.id, `${e.name} · ${this.E.position(this.E.placed(e.id, this.day)!.position)?.title ?? ""}`] as [string, string]);
     return [...WF_SAMPLE_USERS.map((u) => [u, this.whoName(u)] as [string, string]), ...staff];
   }
-  private top(page: string, rule: string, asOf = false): string {
+  private top(page: string, asOf = false): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
     return `<h1>${wfEsc(this.t(`wk_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${wfEsc(this.t("wf_sample_on"))}</span></p>` : ""}
-      <div class="acl-form">${this.select("wfWho", "who", "wf_working_as", this.whoOpts(), this.who)}${asOf ? this.field("wfAsOf", "asof", "wf_f_as_of", "of_hint_date") : ""}</div>${n}<p class="note">${wfEsc(this.t(rule))}</p>`;
+      <div class="acl-form">${this.select("wfWho", "who", "wf_working_as", this.whoOpts(), this.who)}${asOf ? this.field("wfAsOf", "asof", "wf_f_as_of", "of_hint_date") : ""}</div>${n}`;
   }
   private btn(act: string, word: string, cls = "secondary", vars?: Record<string, string | number>): string { return `<button class="${cls}" data-act="wk:wf:${wfEsc(act)}">${wfEsc(this.t(word, vars))}</button>`; }
   private field(id: string, key: string, label: string, hint: string, mode = "text"): string {
@@ -76,8 +76,8 @@ export class WorkforceView {
     this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: this.t(r.why ?? "wf_why_state", { n: r.value ?? 0 }) }; return r.ok;
   }
   private none(): string { return `<p class="note">${wfEsc(this.t("wf_none"))}</p>`; }
-  private empty(page: string, rule: string): string {
-    return `${this.top(page, rule)}<div class="of-empty"><p>${wfEsc(this.t("wf_empty"))}</p><p class="note">${wfEsc(this.t("wf_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
+  private empty(page: string): string {
+    return `${this.top(page)}<div class="of-empty"><p>${wfEsc(this.t("wf_empty"))}</p><p class="note">${wfEsc(this.t("wf_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
   }
   private scoped(day = this.asOf()): Placed[] { return this.E.scope(this.who, day); }
   private personOpts(day = this.day): [string, string][] { return this.scoped(day).map((p) => [p.id, p.name] as [string, string]); }
@@ -104,7 +104,7 @@ export class WorkforceView {
   currency(): string { return this.c.currency(); }
 
   draw(page: string): string {
-    if (!this.E.units.length && page !== "hr_org") return this.empty(page, `wf_rule_${page}`);
+    if (!this.E.units.length && page !== "hr_org") return this.empty(page);
     switch (page) {
       case "hr_org": return this.orgPage();
       case "hr_changes": return this.changesPage();
@@ -119,7 +119,7 @@ export class WorkforceView {
   // ---- organisation (HCM-001) ------------------------------------------------------------------------------------------------
   private orgPage(): string {
     const E = this.E, day = this.asOf(), people = this.scoped(day), seen = new Set(people.map((p) => p.id));
-    if (!E.units.length) return `${this.empty("hr_org", "wf_rule_hr_org")}${this.unitForm()}`;
+    if (!E.units.length) return `${this.empty("hr_org")}${this.unitForm()}`;
     const units = E.units.map((u) => [wfEsc(u.name), wfEsc(this.t(`wf_unit_${u.kind}`)), wfEsc(u.parent ? E.unit(u.parent)?.name ?? u.parent : "—"), wfEsc(u.costCentre || "—"), wfEsc(String(people.filter((p) => p.unit === u.id).length))]);
     const holder = new Map(people.map((p) => [p.position, p]));
     const pos = E.positions.map((p) => [`<strong>${wfEsc(p.id)}</strong><br><span class="note">${wfEsc(p.title)}</span>`, wfEsc(E.unit(p.unit)?.name ?? p.unit), wfEsc(p.reportsTo ?? "—"), wfEsc(wfPct(p.fte)), wfEsc(this.c.money(p.budget)),
@@ -127,7 +127,7 @@ export class WorkforceView {
       this.acts(E.positionState(p.id, day) === "open" ? [this.btn(`hold:${p.id}:frozen`, "wf_freeze", "link")] : p.hold ? [this.btn(`hold:${p.id}:none`, "wf_unfreeze", "link")] : [])]);
     const ppl = people.map((p) => [`<strong>${wfEsc(p.name)}</strong><br><span class="note">${wfEsc(p.ref)}</span>`, wfEsc(E.position(p.position)?.title ?? p.position), wfEsc(E.unit(p.unit)?.name ?? p.unit),
       wfEsc(p.manager ? (seen.has(p.manager) || this.who === "owner" ? E.person(p.manager)?.name ?? "" : this.t("wf_outside_scope")) : "—"), wfEsc(p.country), wfEsc(wfPct(p.fte)), wfEsc(this.t(`wk_worker_${p.kind}`)) + (p.away ? ` · ${wfEsc(this.t("wf_away"))}` : "")]);
-    return `${this.top("hr_org", "wf_rule_hr_org", true)}<p>${wfEsc(this.t("wf_in_scope", { n: people.length, date: day }))}</p>
+    return `${this.top("hr_org", true)}<p>${wfEsc(this.t("wf_in_scope", { n: people.length, date: day }))}</p>
       ${this.section("wf_people", ppl.length ? this.table(["wf_f_name", "wf_f_position", "wf_f_unit", "wf_col_manager", "wf_f_country", "wf_f_fte", "wf_f_kind"], ppl) : this.none())}
       ${this.section("wf_positions", this.table(["wf_f_position", "wf_f_unit", "wf_f_reports_to", "wf_f_fte", "wf_f_budget", "wf_col_state", "wf_col_holder", "of_col_action"], pos, [3, 4]))}
       ${this.section("wf_add_positions", `${this.grid("pg").html(this.c.t, wfEsc, "wk:wf:grid")}<div class="acl-acts">${this.btn("savepos", "acl_save", "primary")}</div>`, "wf_positions_rule")}
@@ -150,13 +150,13 @@ export class WorkforceView {
       this.acts(c.state === "in_force" && c.kind !== "hire" ? [this.btn(`fix:${c.id}`, "wf_correct", "link")] : [])]);
     const fixing = this.open.startsWith("fix:") ? E.changes.find((c) => c.id === this.open.slice(4)) : undefined;
     const fix = fixing ? this.section("wf_correct_change", `<div class="acl-form">${fixing.data.fte !== undefined ? this.field("wfFixFte", "fixfte", "wf_f_fte", "wf_hint_fte", "decimal") : ""}${fixing.data.position ? this.select("wfFixPos", "fixpos", "wf_f_position", this.posOpts(false)) : ""}${this.field("wfFixWhy", "fixwhy", "wf_f_reason", "wf_hint_reason")}</div>
-      <div class="acl-acts">${this.btn(`dofix:${fixing.id}`, "acl_save", "primary")}${this.btn("close", "crl_cancel")}</div>`, "wf_correct_rule") : "";
+      <div class="acl-acts">${this.btn(`dofix:${fixing.id}`, "acl_save", "primary")}${this.btn("close", "crl_cancel")}</div>`) : "";
     const kinds = WFV.changes.kinds.filter((k) => k !== "hire").map((k) => [k, this.t(`wf_ch_${k}`)] as [string, string]);
     const form = this.section("wf_new_change", `<div class="acl-form">${this.select("wfChPerson", "cp", "wf_f_name", this.personOpts())}${this.select("wfChKind", "ck", "wf_f_change", kinds)}${this.field("wfChDay", "cd", "wf_f_day", "of_hint_date")}
       ${this.select("wfChPos", "cpos", "wf_f_position", [["", this.t("wf_no_change")], ...this.posOpts(true)])}${this.field("wfChFte", "cfte", "wf_f_fte", "wf_hint_fte", "decimal")}${this.field("wfChWhy", "cwhy", "wf_f_reason", "wf_hint_reason")}</div>
-      <div class="acl-acts">${this.btn("change", "acl_save", "primary")}</div>`, "wf_change_rule");
+      <div class="acl-acts">${this.btn("change", "acl_save", "primary")}</div>`);
     const hire = this.section("wf_hire_people", `${this.grid("hg").html(this.c.t, wfEsc, "wk:wf:grid")}<div class="acl-acts">${this.btn("hire", "acl_save", "primary")}</div>`, "wf_hire_rule");
-    return `${this.top("hr_changes", "wf_rule_hr_changes")}${this.section("wf_waiting", waiting.length ? this.table(["wf_f_name", "wf_f_change", "wf_f_day", "wf_col_detail", "wf_col_by", "of_col_action"], waiting) : this.none())}
+    return `${this.top("hr_changes")}${this.section("wf_waiting", waiting.length ? this.table(["wf_f_name", "wf_f_change", "wf_f_day", "wf_col_detail", "wf_col_by", "of_col_action"], waiting) : this.none())}
       ${this.open.startsWith("refuse:") ? this.section("wf_refuse", `${this.field("wfNoWhy", "nowhy", "wf_f_reason", "wf_hint_reason")}<div class="acl-acts">${this.btn(`dono:${this.open.slice(7)}`, "wf_refuse", "primary")}${this.btn("close", "crl_cancel")}</div>`) : ""}
       ${this.section("wf_history", `${this.select("wfHistPerson", "hp", "wf_f_name", this.personOpts())}${histRows.length ? this.table(["wf_f_day", "wf_f_change", "wf_col_detail", "wf_col_state", "wf_col_by", "of_col_action"], histRows) : this.none()}`)}${fix}${form}${hire}`;
   }
@@ -172,7 +172,7 @@ export class WorkforceView {
   private longerHtml(): string {
     const pols = this.E.policies.filter((p) => p.kinds["annual"] && p.kinds["annual"].perYear !== null); if (!pols.length || !this.E.user(this.who)) return "";
     const rows = pols.flatMap((p) => (p.kinds["annual"]!.longer ?? []).map((x) => [wfEsc(p.country), wfEsc(String(x.years)), wfEsc(this.t("wk_half_days", { n: x.perYear })), this.btn(`nolonger:${p.country}:${x.years}`, "bd_remove", "link")]));
-    return this.section("lr_longer", `${rows.length ? this.table(["wf_f_country", "lr_longer_years", "wf_col_per_year", "of_col_action"], rows, [1]) : ""}<div class="acl-form">${this.select("wfLgCountry", "lgc", "wf_f_country", pols.map((p) => [p.country, p.country] as [string, string]))}${this.field("wfLgYears", "lgy", "lr_longer_years", "wf_hint_months", "numeric")}${this.field("wfLgDays", "lgd", "wf_f_days_year", "wf_hint_days", "decimal")}</div><div class="acl-acts">${this.btn("longer", "acl_save", "primary")}</div>`, "lr_longer_rule");
+    return this.section("lr_longer", `${rows.length ? this.table(["wf_f_country", "lr_longer_years", "wf_col_per_year", "of_col_action"], rows, [1]) : ""}<div class="acl-form">${this.select("wfLgCountry", "lgc", "wf_f_country", pols.map((p) => [p.country, p.country] as [string, string]))}${this.field("wfLgYears", "lgy", "lr_longer_years", "wf_hint_months", "numeric")}${this.field("wfLgDays", "lgd", "wf_f_days_year", "wf_hint_days", "decimal")}</div><div class="acl-acts">${this.btn("longer", "acl_save", "primary")}</div>`);
   }
   private leavePage(): string {
     const E = this.E, day = this.asOf(), people = this.scoped(day);
@@ -188,12 +188,12 @@ export class WorkforceView {
     });
     const kinds = WFHK.leave.kinds.map((k) => [k, this.t(`wk_leave_${k}`)] as [string, string]), yes: [string, string][] = [["no", this.t("wf_no")], ["yes", this.t("wf_yes")]];
     const ask = this.section("wf_ask_leave", `<div class="acl-form">${this.select("wfLvPerson", "lp", "wf_f_name", this.personOpts())}${this.select("wfLvKind", "lk", "wf_f_leave_kind", kinds)}${this.field("wfLvFrom", "lfrom", "wf_f_from", "of_hint_date")}${this.field("wfLvTo", "lto", "wf_f_to", "of_hint_date")}
-      ${this.select("wfLvHs", "lhs", "wf_f_half_start", yes)}${this.select("wfLvHe", "lhe", "wf_f_half_end", yes)}</div><div class="acl-acts">${this.btn("askleave", "wf_send_request", "primary")}</div>`, "wf_ask_rule");
+      ${this.select("wfLvHs", "lhs", "wf_f_half_start", yes)}${this.select("wfLvHe", "lhe", "wf_f_half_end", yes)}</div><div class="acl-acts">${this.btn("askleave", "wf_send_request", "primary")}</div>`);
     const accr = WFV.leave.accruals.map((a) => [a, this.t(`wf_acc_${a}`)] as [string, string]);
     const pol = this.section("wf_set_policy", `<div class="acl-form">${this.field("wfPolCountry", "pc", "wf_f_country", "wf_hint_country")}${this.field("wfPolDays", "pdays", "wf_f_days_year", "wf_hint_days", "decimal")}${this.select("wfPolAcc", "pacc", "wf_f_accrual", accr)}
       ${this.field("wfPolCap", "pcap", "wf_f_carry_cap", "wf_hint_days", "decimal")}${this.field("wfPolWait", "pwait", "wf_f_waiting", "wf_hint_months", "numeric")}${this.field("wfPolHol", "phol", "wf_f_holidays", "wf_hint_holidays")}</div>
-      <div class="acl-acts">${this.btn("policy", "acl_save", "primary")}</div>`, "wf_policy_rule") + this.longerHtml();
-    return `${this.top("hr_balances", "wf_rule_hr_balances", true)}${this.section("wf_policies", E.policies.length ? this.table(["wf_f_country", "wf_col_week", "wf_col_holidays", "wf_col_per_year", "wf_f_accrual", "wf_f_carry_cap", "wf_f_waiting"], pols) : this.none())}
+      <div class="acl-acts">${this.btn("policy", "acl_save", "primary")}</div>`) + this.longerHtml();
+    return `${this.top("hr_balances", true)}${this.section("wf_policies", E.policies.length ? this.table(["wf_f_country", "wf_col_week", "wf_col_holidays", "wf_col_per_year", "wf_f_accrual", "wf_f_carry_cap", "wf_f_waiting"], pols) : this.none())}
       ${this.section("wf_balances", `${this.select("wfBalKind", "bk", "wf_f_leave_kind", kinds)}<p class="note">${wfEsc(this.t("wf_balance_note"))}</p>${bal.length ? this.table(["wf_f_name", "wf_col_carried", "wf_col_earned", "wf_col_taken", "wf_col_asked", "wf_col_available"], bal.slice(0, 60), [1, 2, 3, 4, 5]) : this.none()}`)}
       ${this.section("wf_requests", reqs.length ? this.table(["wf_f_name", "wf_f_leave_kind", "wf_col_dates", "wf_col_half_days", "wf_col_state", "of_col_action"], reqs, [3]) : this.none())}
       ${this.open.startsWith("lvno:") ? this.section("wf_decline", `${this.field("wfLvWhy", "lwhy", "wf_f_reason", "wf_hint_reason")}<div class="acl-acts">${this.btn(`dolvno:${this.open.slice(5)}`, "wf_decline", "primary")}${this.btn("close", "crl_cancel")}</div>`) : ""}${ask}${pol}`;
@@ -205,13 +205,13 @@ export class WorkforceView {
     const reqs = E.reqs.slice().reverse().map((r) => [`<strong>${wfEsc(r.id)}</strong><br><span class="note">${wfEsc(r.position)} · ${wfEsc(E.position(r.position)?.title ?? "")}</span>`, wfEsc(this.whoName(r.by)), wfEsc(r.reason), wfEsc(this.t(`wf_rq_${r.state}`)),
       this.acts(r.state === "asked" ? (r.by === this.who ? [`<span class="of-why">${wfEsc(this.t("wf_why_own"))}</span>`] : [this.btn(`rqyes:${r.id}`, "wf_approve", "primary"), this.btn(`rqno:${r.id}`, "wf_refuse", "link")]) : r.state === "approved" ? [this.btn(`rqopen:${r.id}`, this.req === r.id ? "wf_hide" : "wf_applicants", "link")] : [])]);
     const open = this.posOpts(true);
-    const ask = open.length ? this.section("wf_ask_requisition", `<div class="acl-form">${this.select("wfRqPos", "rpos", "wf_f_position", open)}${this.field("wfRqWhy", "rwhy", "wf_f_reason", "wf_hint_reason")}</div><div class="acl-acts">${this.btn("askreq", "wf_send_request", "primary")}</div>`, "wf_requisition_rule") : "";
+    const ask = open.length ? this.section("wf_ask_requisition", `<div class="acl-form">${this.select("wfRqPos", "rpos", "wf_f_position", open)}${this.field("wfRqWhy", "rwhy", "wf_f_reason", "wf_hint_reason")}</div><div class="acl-acts">${this.btn("askreq", "wf_send_request", "primary")}</div>`) : "";
     const rq = E.reqs.find((r) => r.id === this.req);
     const hires = E.offers.filter((o) => o.hire).map((o) => { const e = E.person(o.hire!)!; const list = WFHK.checklists["joining"] ?? [];
       return [wfEsc(e.name), wfEsc(o.start), wfEsc(this.t("wf_steps_done", { done: list.filter((i) => e.joining.includes(i.id)).length, total: list.length })),
         this.acts(list.filter((i) => !e.joining.includes(i.id)).slice(0, 3).map((i) => this.btn(`join:${e.id}:${i.id}`, `wk_step_${i.id}`, "link")))]; });
-    return `${this.top("hr_hiring", "wf_rule_hr_hiring")}${this.section("wf_requisitions", reqs.length ? this.table(["wf_col_requisition", "wf_col_by", "wf_f_reason", "wf_col_state", "of_col_action"], reqs) : this.none())}
-      ${rq ? this.applicants(rq.id) : ""}${this.section("wf_joining", hires.length ? this.table(["wf_f_name", "wf_col_start", "wf_col_checklist", "of_col_action"], hires) : this.none(), "wk_checklist_rule")}${ask}`;
+    return `${this.top("hr_hiring")}${this.section("wf_requisitions", reqs.length ? this.table(["wf_col_requisition", "wf_col_by", "wf_f_reason", "wf_col_state", "of_col_action"], reqs) : this.none())}
+      ${rq ? this.applicants(rq.id) : ""}${this.section("wf_joining", hires.length ? this.table(["wf_f_name", "wf_col_start", "wf_col_checklist", "of_col_action"], hires) : this.none())}${ask}`;
   }
   private applicants(req: string): string {
     const E = this.E, f = E.funnel(req);
@@ -231,11 +231,11 @@ export class WorkforceView {
     });
     const id = this.open.split(":")[1] ?? "";
     const score = this.open.startsWith("scoreopen:") ? this.section("wf_score", `${this.field("wfScore", "sc", "wf_f_scores", "wf_hint_scores")}<div class="acl-acts">${this.btn(`score:${id}`, "acl_save", "primary")}${this.btn("close", "crl_cancel")}</div>`, "wf_score_rule") : "";
-    const offer = this.open.startsWith("offeropen:") ? this.section("wf_make_offer", `<div class="acl-form">${this.field("wfOfAmt", "oamt", "wf_f_yearly_pay", "of_hint_price", "decimal")}${this.field("wfOfStart", "ostart", "wf_col_start", "of_hint_date")}</div><div class="acl-acts">${this.btn(`offer:${id}`, "acl_save", "primary")}${this.btn("close", "crl_cancel")}</div>`, "wf_offer_rule") : "";
+    const offer = this.open.startsWith("offeropen:") ? this.section("wf_make_offer", `<div class="acl-form">${this.field("wfOfAmt", "oamt", "wf_f_yearly_pay", "of_hint_price", "decimal")}${this.field("wfOfStart", "ostart", "wf_col_start", "of_hint_date")}</div><div class="acl-acts">${this.btn(`offer:${id}`, "acl_save", "primary")}${this.btn("close", "crl_cancel")}</div>`) : "";
     const end = this.open.startsWith("endopen:") ? this.section("wf_reject", `${this.field("wfEndWhy", "ewhy", "wf_f_reason", "wf_hint_reason")}<div class="acl-acts">${this.btn(`end:${id}:rejected`, "wf_reject", "primary")}${this.btn(`end:${id}:withdrawn`, "wf_withdrew", "link")}${this.btn("close", "crl_cancel")}</div>`) : "";
     const add = this.section("wf_add_applicant", `<div class="acl-form">${this.field("wfApName", "aname", "wf_f_name", "wf_hint_name")}${this.field("wfApSrc", "asrc", "wf_f_source", "wf_hint_source")}</div><div class="acl-acts">${this.btn(`apply:${req}`, "acl_save", "primary")}</div>`);
     const funnel = `<p class="note">${wfEsc([...WFV.recruiting.stages, ...WFV.recruiting.ends].map((s) => `${this.t(`wf_st_${s}`)} ${f[s] ?? 0}`).join(" · "))}</p>`;
-    return this.section("wf_applicants", `${funnel}${rows.length ? this.table(["wf_f_name", "wf_col_stage", "wf_col_scores", "wf_col_offer", "of_col_action"], rows) : this.none()}${score}${offer}${end}${add}`, "wf_recruiting_rule");
+    return this.section("wf_applicants", `${funnel}${rows.length ? this.table(["wf_f_name", "wf_col_stage", "wf_col_scores", "wf_col_offer", "of_col_action"], rows) : this.none()}${score}${offer}${end}${add}`);
   }
 
   // ---- review cycles (HCM-004) -----------------------------------------------------------------------------------------------
@@ -244,8 +244,8 @@ export class WorkforceView {
     const list = E.cycles.slice().reverse().map((c) => [`<strong>${wfEsc(c.name)}</strong>`, `<span dir="ltr">${wfEsc(c.from)} → ${wfEsc(c.to)}</span>`, wfEsc(this.t(`wf_ph_${c.phase}`)), wfEsc(String(c.people.filter((p) => E.inScope(this.who, p, c.from)).length)),
       wfEsc(String(Object.keys(c.mgr).filter((p) => E.inScope(this.who, p, c.from)).length)), this.acts([this.btn(`cyopen:${c.id}`, this.cy === c.id ? "wf_hide" : "acl_open_item", "link"), ...(c.phase !== "closed" ? [this.btn(`phase:${c.id}`, "wf_next_phase", "link")] : [])])]);
     const cy = E.cycle(this.cy);
-    const form = this.section("wf_new_cycle", `<div class="acl-form">${this.field("wfCyName", "cyname", "wf_f_name", "wf_hint_cycle")}${this.field("wfCyFrom", "cyfrom", "wf_f_from", "of_hint_date")}${this.field("wfCyTo", "cyto", "wf_f_to", "of_hint_date")}</div><div class="acl-acts">${this.btn("cycle", "acl_save", "primary")}</div>`, "wf_cycle_rule");
-    return `${this.top("hr_cycles", "wf_rule_hr_cycles")}${this.section("wf_cycles", list.length ? this.table(["wf_f_name", "wf_col_dates", "wf_col_phase", "wf_col_people", "wf_col_reviewed", "of_col_action"], list, [3, 4]) : this.none())}${cy ? this.cycleDetail(cy.id) : ""}${form}`;
+    const form = this.section("wf_new_cycle", `<div class="acl-form">${this.field("wfCyName", "cyname", "wf_f_name", "wf_hint_cycle")}${this.field("wfCyFrom", "cyfrom", "wf_f_from", "of_hint_date")}${this.field("wfCyTo", "cyto", "wf_f_to", "of_hint_date")}</div><div class="acl-acts">${this.btn("cycle", "acl_save", "primary")}</div>`);
+    return `${this.top("hr_cycles")}${this.section("wf_cycles", list.length ? this.table(["wf_f_name", "wf_col_dates", "wf_col_phase", "wf_col_people", "wf_col_reviewed", "of_col_action"], list, [3, 4]) : this.none())}${cy ? this.cycleDetail(cy.id) : ""}${form}`;
   }
   private cycleDetail(id: string): string {
     const E = this.E, c = E.cycle(id)!, dist = E.distribution(id, this.who), ratings: [string, string][] = Array.from({ length: WFV.reviews.rating_max }, (_, i) => [String(i + 1), String(i + 1)]);
@@ -259,10 +259,10 @@ export class WorkforceView {
         wfEsc(m ? String(m.rating) : c.excused[p] ? this.t("wf_excused") : "—") + (cal ? `<br><span class="note">${wfEsc(this.t("wf_calibrated", { from: cal.from, to: cal.to, why: cal.reason }))}</span>` : ""), this.acts(x)];
     });
     const calp = this.open.startsWith("cal:") ? this.open.slice(4) : "";
-    const cal = calp ? this.section("wf_calibrate", `<p>${wfEsc(E.person(calp)?.name ?? "")}</p><div class="acl-form">${this.select("wfCalRating", "calrating", "wf_f_rating", ratings)}${this.field("wfCalWhy", "calwhy", "wf_f_reason", "wf_hint_reason")}</div><div class="acl-acts">${this.btn(`docal:${calp}`, "acl_save", "primary")}${this.btn("close", "crl_cancel")}</div>`, "wf_calibrate_rule") : "";
+    const cal = calp ? this.section("wf_calibrate", `<p>${wfEsc(E.person(calp)?.name ?? "")}</p><div class="acl-form">${this.select("wfCalRating", "calrating", "wf_f_rating", ratings)}${this.field("wfCalWhy", "calwhy", "wf_f_reason", "wf_hint_reason")}</div><div class="acl-acts">${this.btn(`docal:${calp}`, "acl_save", "primary")}${this.btn("close", "crl_cancel")}</div>`) : "";
     const rateBar = `${cal}<div class="acl-form">${this.select("wfRating", "rating", "wf_f_rating", ratings)}</div>`;
     return this.section("wf_cycle_people", `<p>${wfEsc(this.t("wf_distribution", { list: dist.map((n, i) => `${i + 1}: ${n}`).join(" · ") }))}</p><p class="note">${wfEsc(this.t("wf_no_curve"))}</p>${rateBar}
-      ${this.table(["wf_f_name", "wf_col_objectives", "wf_col_self", "wf_col_manager_rating", "of_col_action"], people, [1, 2, 3])}`, "wf_reviews_rule");
+      ${this.table(["wf_f_name", "wf_col_objectives", "wf_col_self", "wf_col_manager_rating", "of_col_action"], people, [1, 2, 3])}`);
   }
 
   // ---- skills and training (HCM-004) -----------------------------------------------------------------------------------------
@@ -274,13 +274,13 @@ export class WorkforceView {
     const mine = new Set(this.scoped(day).map((p) => p.id));
     const levels = E.levels.filter((l) => mine.has(l.person)).map((l) => [wfEsc(name(l.person)), wfEsc(E.skills.find((s) => s.id === l.skill)?.name ?? l.skill), wfEsc(String(l.level)), wfEsc(this.whoName(l.by))]);
     const people = this.personOpts(), skills = E.skills.map((s) => [s.id, s.name] as [string, string]), cs = E.courses.map((x) => [x.id, x.name] as [string, string]);
-    return `${this.top("hr_skills", "wf_rule_hr_skills", true)}${this.section("wf_gaps", gaps.length ? this.table(["wf_f_name", "wf_f_course", "wf_col_state"], gaps) : this.none(), "wf_gaps_rule")}
+    return `${this.top("hr_skills", true)}${this.section("wf_gaps", gaps.length ? this.table(["wf_f_name", "wf_f_course", "wf_col_state"], gaps) : this.none())}
       ${this.section("wf_ending_soon", soon.length ? this.table(["wf_f_name", "wf_f_course", "wf_col_valid_until", "wf_col_reminder"], soon) : this.none())}
       ${this.section("wf_courses", `${courses.length ? this.table(["wf_f_course", "wf_col_lasts", "wf_col_required_by"], courses, [2]) : this.none()}<div class="acl-form">${this.field("wfCoId", "coid", "wf_f_code", "wf_hint_course_code")}${this.field("wfCoName", "coname", "wf_f_name", "wf_hint_course")}${this.field("wfCoMonths", "comonths", "wf_col_lasts", "wf_hint_months", "numeric")}</div><div class="acl-acts">${this.btn("course", "acl_save", "primary")}</div>`)}
       ${cs.length && people.length ? this.section("wf_record_completion", `<div class="acl-form">${this.select("wfDnPerson", "dnp", "wf_f_name", people)}${this.select("wfDnCourse", "dnc", "wf_f_course", cs)}${this.field("wfDnDay", "dnd", "wf_f_day", "of_hint_date")}</div><div class="acl-acts">${this.btn("done", "acl_save", "primary")}</div>`) : ""}
       ${this.section("wf_skills", `${levels.length ? this.table(["wf_f_name", "wf_f_skill", "wf_f_level", "wf_col_by"], levels, [2]) : this.none()}
         ${skills.length && people.length ? `<div class="acl-form">${this.select("wfLvlPerson", "slp", "wf_f_name", people)}${this.select("wfLvlSkill", "sls", "wf_f_skill", skills)}${this.select("wfLvlLevel", "sll", "wf_f_level", Array.from({ length: WFV.skills.levels }, (_, i) => [String(i + 1), String(i + 1)] as [string, string]))}</div><div class="acl-acts">${this.btn("level", "acl_save", "primary")}</div>` : ""}
-        <div class="acl-form">${this.field("wfSkId", "skid", "wf_f_code", "wf_hint_skill_code")}${this.field("wfSkName", "skname", "wf_f_name", "wf_hint_skill")}</div><div class="acl-acts">${this.btn("skill", "wf_add_skill")}</div>`, "wf_skills_rule")}`;
+        <div class="acl-form">${this.field("wfSkId", "skid", "wf_f_code", "wf_hint_skill_code")}${this.field("wfSkName", "skname", "wf_f_name", "wf_hint_skill")}</div><div class="acl-acts">${this.btn("skill", "wf_add_skill")}</div>`)}`;
   }
 
   // ---- sample -----------------------------------------------------------------------------------------------------------------

@@ -33,12 +33,12 @@ export class TalentView {
   private posTitle(id: string): string { return this.c.wf.E.position(id)?.title ?? id; }
 
   // ---- parts -----------------------------------------------------------------------------------------------------------------
-  private top(page: string, rule: string): string {
+  private top(page: string): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
     const E = this.c.wf.E, opts = [...E.users.map((u) => u.id), ...E.staff.filter((e) => E.placed(e.id, this.c.today)).slice(0, 12).map((e) => e.id)];
     const label = (id: string): string => id === "owner" ? this.t("wf_u_owner") : id === "hr" ? this.t("wf_u_hr") : id === "hr-de" ? this.t("wf_u_hr_de") : this.name(id);
     return `<h1>${tlEsc(this.t(`wk_page_${page}`))}</h1>${this.c.wf.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${tlEsc(this.t("wf_sample_on"))}</span></p>` : ""}
-      <div class="acl-form"><label class="of-field" for="tlWho"><span>${tlEsc(this.t("wf_working_as"))}</span><select id="tlWho" data-in="wk:wf:who">${opts.map((id) => `<option value="${tlEsc(id)}"${id === this.who ? " selected" : ""}>${tlEsc(label(id))}</option>`).join("")}</select></label></div>${n}<p class="note">${tlEsc(this.t(rule))}</p>`;
+      <div class="acl-form"><label class="of-field" for="tlWho"><span>${tlEsc(this.t("wf_working_as"))}</span><select id="tlWho" data-in="wk:wf:who">${opts.map((id) => `<option value="${tlEsc(id)}"${id === this.who ? " selected" : ""}>${tlEsc(label(id))}</option>`).join("")}</select></label></div>${n}`;
   }
   private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="wk:tl:${tlEsc(act)}">${tlEsc(this.t(word))}</button>`; }
   private field(id: string, key: string, label: string, hint: string, mode = "text"): string {
@@ -56,7 +56,7 @@ export class TalentView {
   private none(): string { return `<p class="note">${tlEsc(this.t("wf_none"))}</p>`; }
   private acts(list: string[]): string { return list.length ? `<span class="acl-acts">${list.join("")}</span>` : ""; }
   private said(r: { ok: boolean; why?: string }, okWord = "wf_ok_saved"): boolean { this.note = r.ok ? { ok: true, text: this.t(okWord) } : { ok: false, text: this.t(r.why ?? "wf_why_state") }; return r.ok; }
-  private hrOnly(page: string, rule: string): string { return `${this.top(page, rule)}<p class="note">${tlEsc(this.t("tl_hr_only"))}</p>`; }
+  private hrOnly(page: string): string { return `${this.top(page)}<p class="note">${tlEsc(this.t("tl_hr_only"))}</p>`; }
   private people(): [string, string][] { return this.c.wf.E.scope(this.who, this.c.today).map((p) => [p.id, p.name] as [string, string]); }
   private positions(): [string, string][] { return this.c.wf.E.positions.map((p) => [p.id, `${p.id} · ${p.title}`] as [string, string]); }
   private skills(): [string, string][] { return this.c.wf.E.skills.map((s) => [s.id, s.name] as [string, string]); }
@@ -67,12 +67,12 @@ export class TalentView {
   }
 
   draw(page: string): string {
-    if (!this.c.wf.E.units.length) return `${this.top(page, `tl_rule_${page}`)}<div class="of-empty"><p>${tlEsc(this.t("tl_empty"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
+    if (!this.c.wf.E.units.length) return `${this.top(page)}<div class="of-empty"><p>${tlEsc(this.t("tl_empty"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
     switch (page) {
       case "hr_talent": return this.talentPage();
-      case "hr_succession": return this.boss() ? this.successionPage() : this.hrOnly(page, "tl_rule_hr_succession");
-      case "hr_plan": return this.boss() ? this.planPage() : this.hrOnly(page, "tl_rule_hr_plan");
-      case "hr_equity": return this.boss() ? this.equityPage() : this.hrOnly(page, "tl_rule_hr_equity");
+      case "hr_succession": return this.boss() ? this.successionPage() : this.hrOnly(page);
+      case "hr_plan": return this.boss() ? this.planPage() : this.hrOnly(page);
+      case "hr_equity": return this.boss() ? this.equityPage() : this.hrOnly(page);
       case "hr_handbook": return this.handbookPage();
       default: return "";
     }
@@ -90,11 +90,11 @@ export class TalentView {
     const mineOn = !L.noSuggest.has(me), mentorOn = L.mentors.has(me);
     const mine = E.placed(me) ? `<div class="acl-acts">${this.btn(`suggestme:${mineOn ? "no" : "yes"}`, mineOn ? "tl_stop_suggest" : "tl_start_suggest")}${this.btn(`mentor:${mentorOn ? "no" : "yes"}`, mentorOn ? "tl_stop_mentor" : "tl_be_mentor")}</div>` : "";
     const mentorSkill = this.f["msk"] ?? this.skills()[0]?.[0] ?? "", mentors = mentorSkill ? L.mentorsFor(mentorSkill, me) : [];
-    const needs = this.boss() ? this.section("tl_set_needs", `<div class="acl-form">${this.select("tlNP", "np", "wf_f_position", this.positions())}${this.select("tlNS", "ns", "wf_f_skill", this.skills())}${this.select("tlNL", "nl", "tl_f_level", [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"]])}</div><div class="acl-acts">${this.btn("need", "tl_add_need", "primary")}${this.btn(`jobpost:${this.f["np"] ?? this.positions()[0]?.[0] ?? ""}`, "tl_draft_job")}</div>`, "tl_needs_rule") : "";
-    return `${this.top("hr_talent", "tl_rule_hr_talent")}${this.draftHtml()}${mine}
-      ${this.section("tl_moves", moves.length ? this.table(["wf_f_name", "wf_f_position", "tl_col_covers", "tl_col_missing", "of_col_action"], moves, [2]) : this.none(), "tl_moves_rule")}
-      ${this.section("tl_gigs", `${gigs.length ? this.table(["tl_f_title", "wf_f_skill", "py_col_hours", "wf_col_state", "of_col_action"], gigs) : this.none()}<div class="acl-form">${this.field("tlGT", "gt", "tl_f_title", "tl_hint_gig")}${this.select("tlGS", "gs", "wf_f_skill", this.skills())}${this.select("tlGL", "gl", "tl_f_level", [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"]])}${this.field("tlGH", "gh", "py_col_hours", "tl_hint_hours", "numeric")}</div><div class="acl-acts">${this.btn("gig", "tl_post_gig")}</div>`, "tl_gigs_rule")}
-      ${this.section("tl_mentors", `<div class="acl-form">${this.select("tlMS", "msk", "wf_f_skill", this.skills())}</div>${mentors.length ? `<ul class="list">${mentors.map((p) => `<li><p>${tlEsc(this.name(p))}</p></li>`).join("")}</ul>` : this.none()}`, "tl_mentors_rule")}
+    const needs = this.boss() ? this.section("tl_set_needs", `<div class="acl-form">${this.select("tlNP", "np", "wf_f_position", this.positions())}${this.select("tlNS", "ns", "wf_f_skill", this.skills())}${this.select("tlNL", "nl", "tl_f_level", [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"]])}</div><div class="acl-acts">${this.btn("need", "tl_add_need", "primary")}${this.btn(`jobpost:${this.f["np"] ?? this.positions()[0]?.[0] ?? ""}`, "tl_draft_job")}</div>`) : "";
+    return `${this.top("hr_talent")}${this.draftHtml()}${mine}
+      ${this.section("tl_moves", moves.length ? this.table(["wf_f_name", "wf_f_position", "tl_col_covers", "tl_col_missing", "of_col_action"], moves, [2]) : this.none())}
+      ${this.section("tl_gigs", `${gigs.length ? this.table(["tl_f_title", "wf_f_skill", "py_col_hours", "wf_col_state", "of_col_action"], gigs) : this.none()}<div class="acl-form">${this.field("tlGT", "gt", "tl_f_title", "tl_hint_gig")}${this.select("tlGS", "gs", "wf_f_skill", this.skills())}${this.select("tlGL", "gl", "tl_f_level", [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"]])}${this.field("tlGH", "gh", "py_col_hours", "tl_hint_hours", "numeric")}</div><div class="acl-acts">${this.btn("gig", "tl_post_gig")}</div>`)}
+      ${this.section("tl_mentors", `<div class="acl-form">${this.select("tlMS", "msk", "wf_f_skill", this.skills())}</div>${mentors.length ? `<ul class="list">${mentors.map((p) => `<li><p>${tlEsc(this.name(p))}</p></li>`).join("")}</ul>` : this.none()}`)}
       ${needs}`;
   }
 
@@ -103,7 +103,7 @@ export class TalentView {
     const b = this.L.bench(this.who) ?? [];
     const rows = b.map((x) => [tlEsc(this.posTitle(x.position)), x.nominees.length ? x.nominees.map((n) => `${tlEsc(this.name(n.person))} · ${tlEsc(this.t(`tl_ready_${n.readiness}`))}`).join("<br>") : tlEsc(this.t("tl_nobody")),
       x.atRisk ? `<strong>${tlEsc(this.t("tl_at_risk"))}</strong>` : tlEsc(this.t("tl_covered"))]);
-    return `${this.top("hr_succession", "tl_rule_hr_succession")}${this.section("tl_bench", rows.length ? this.table(["wf_f_position", "tl_col_successors", "wf_col_state"], rows) : this.none())}
+    return `${this.top("hr_succession")}${this.section("tl_bench", rows.length ? this.table(["wf_f_position", "tl_col_successors", "wf_col_state"], rows) : this.none())}
       ${this.section("tl_mark_key", `<div class="acl-form">${this.select("tlKP", "kp", "wf_f_position", this.positions())}</div><div class="acl-acts">${this.btn("key", "tl_mark_key_do", "primary")}</div>`)}
       ${this.section("tl_nominate", `<div class="acl-form">${this.select("tlSP", "sp", "wf_f_position", this.positions())}${this.select("tlSN", "sn", "wf_f_name", this.people())}${this.select("tlSR", "sr", "tl_f_ready", TL_READY.map((r) => [r, this.t(`tl_ready_${r}`)] as [string, string]))}</div><div class="acl-acts">${this.btn("nominate", "acl_save", "primary")}</div>`)}`;
   }
@@ -113,7 +113,7 @@ export class TalentView {
     const month = this.f["pm"] || this.c.today.slice(0, 7), fte = (n: number): string => `<span dir="ltr">${tlEsc((n / 10000).toFixed(2))}</span>`;
     const rows = (this.L.planGaps(month, this.who) ?? []).map((g) => [tlEsc(this.c.wf.E.unit(g.unit)?.name ?? g.unit), fte(g.planned), fte(g.actual), g.gap > 0 ? `<strong>${fte(g.gap)}</strong>` : fte(g.gap), fte(g.open)]);
     const units = this.c.wf.E.units.map((u) => [u.id, u.name] as [string, string]);
-    return `${this.top("hr_plan", "tl_rule_hr_plan")}${this.section("tl_plan_for", `<div class="acl-form">${this.field("tlPM", "pm", "py_f_period", "py_hint_period")}</div>${rows.length ? this.table(["wf_f_unit", "wk_col_planned", "of_col_actual", "tl_col_gap", "tl_col_open"], rows, [1, 2, 3, 4]) : this.none()}`, "tl_plan_rule")}
+    return `${this.top("hr_plan")}${this.section("tl_plan_for", `<div class="acl-form">${this.field("tlPM", "pm", "py_f_period", "py_hint_period")}</div>${rows.length ? this.table(["wf_f_unit", "wk_col_planned", "of_col_actual", "tl_col_gap", "tl_col_open"], rows, [1, 2, 3, 4]) : this.none()}`, "tl_plan_rule")}
       ${this.section("tl_plan_add", `<div class="acl-form">${this.select("tlPU", "pu", "wf_f_unit", units)}${this.field("tlPF", "pf", "wk_col_planned", "tl_hint_fte", "decimal")}</div><div class="acl-acts">${this.btn("plan", "acl_save", "primary")}</div>`)}`;
   }
 
@@ -121,7 +121,7 @@ export class TalentView {
   private equityPage(): string {
     const rows = (this.L.equity(this.who) ?? []).flatMap((r) => [...r.groups.map((g) => [tlEsc(r.job), tlEsc(g.group), tlEsc(String(g.people)), g.median === null ? "—" : tlEsc(moneyIn(this.c.money, g.median, r.currency, this.c.wf.currency())), g.gapBp === null ? "—" : `<span dir="ltr">${tlEsc((g.gapBp / 100).toFixed(2))}%</span>`]),
       ...(r.hidden ? [[tlEsc(r.job), tlEsc(this.t("tl_hidden_groups")), tlEsc(String(r.hidden)), "—", "—"]] : [])]);
-    return `${this.top("hr_equity", "tl_rule_hr_equity")}${this.section("tl_equity", rows.length ? this.table(["tl_col_job", "of_group", "of_people", "tl_col_median", "tl_col_gap_pay"], rows, [2, 3, 4]) : this.none(), "tl_equity_rule")}
+    return `${this.top("hr_equity")}${this.section("tl_equity", rows.length ? this.table(["tl_col_job", "of_group", "of_people", "tl_col_median", "tl_col_gap_pay"], rows, [2, 3, 4]) : this.none())}
       ${this.section("tl_set_group", `<div class="acl-form">${this.select("tlEG", "eg", "wf_f_name", this.people())}${this.field("tlEN", "en", "of_group", "tl_hint_group")}</div><div class="acl-acts">${this.btn("group", "acl_save", "primary")}</div>`, "tl_group_rule")}`;
   }
 
@@ -137,10 +137,10 @@ export class TalentView {
     const pos = E.placed(me) ? this.posTitle(E.placed(me)!.position) : "";
     const card = mine ? `<div class="tl-card" role="group" aria-label="${tlEsc(this.t("tl_my_card"))}"><span class="tl-card-pic" aria-hidden="true">${this.c.icon("ui-user")}</span><p class="tl-card-name">${tlEsc(this.name(me))}</p><p>${tlEsc(pos)}</p><p class="tl-card-id" dir="ltr">${tlEsc(me)}</p><p class="note">${tlEsc(this.t("tl_valid_until", { day: mine.until }))}</p></div>` : "";
     const code = this.shownCode ? noticeHtml(this.t, { level: "success", text: this.t("tl_card_code_once", { code: this.shownCode.code }) }) : "";
-    return `${this.top("hr_handbook", "tl_rule_hr_handbook")}${h ? `<h2>${tlEsc(h.title)}</h2><p class="note">${tlEsc(this.t("tl_version", { n: h.version, day: h.from }))}</p>` : ""}${ack}
+    return `${this.top("hr_handbook")}${h ? `<h2>${tlEsc(h.title)}</h2><p class="note">${tlEsc(this.t("tl_version", { n: h.version, day: h.from }))}</p>` : ""}${ack}
       ${this.boss() ? this.section("tl_versions", `${versions.length ? this.table(["tl_col_version", "tl_f_title", "wf_f_day", "tl_col_acked"], versions, [0, 3]) : this.none()}${missing.length ? `<p class="note">${tlEsc(this.t("tl_not_acked", { n: missing.length }))}</p>` : ""}
-        <div class="acl-form">${this.field("tlHT", "ht", "tl_f_title", "tl_hint_handbook")}${this.field("tlHF", "hf", "wf_f_day", "of_hint_date")}</div><div class="acl-acts">${this.btn("publish", "tl_publish", "primary")}</div>`, "tl_handbook_rule") : ""}
-      ${this.section("tl_cards", `${card}${code}${cards.length ? this.table(["wf_f_name", "wf_col_valid_until", "wf_col_state", "of_col_action"], cards) : this.none()}${this.boss() ? `<div class="acl-form">${this.select("tlCP", "cp", "wf_f_name", this.people())}</div><div class="acl-acts">${this.btn("card", "tl_issue_card", "primary")}</div>` : ""}`, "tl_cards_rule")}`;
+        <div class="acl-form">${this.field("tlHT", "ht", "tl_f_title", "tl_hint_handbook")}${this.field("tlHF", "hf", "wf_f_day", "of_hint_date")}</div><div class="acl-acts">${this.btn("publish", "tl_publish", "primary")}</div>`) : ""}
+      ${this.section("tl_cards", `${card}${code}${cards.length ? this.table(["wf_f_name", "wf_col_valid_until", "wf_col_state", "of_col_action"], cards) : this.none()}${this.boss() ? `<div class="acl-form">${this.select("tlCP", "cp", "wf_f_name", this.people())}</div><div class="acl-acts">${this.btn("card", "tl_issue_card", "primary")}</div>` : ""}`)}`;
   }
 
   // ---- sample ----------------------------------------------------------------------------------------------------------------

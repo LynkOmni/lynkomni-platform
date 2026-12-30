@@ -75,7 +75,6 @@ class WorkforceRegister(unittest.TestCase):
             self.assertIn(f"wk_leave_{k}", EN)
         for p in ("hr_org", "hr_changes", "hr_balances", "hr_hiring", "hr_cycles", "hr_skills"):
             self.assertIn(f"wk_page_{p}", EN)
-            self.assertIn(f"wf_rule_{p}", EN)
 
     def test_engine_works_on_its_own(self):
         for f in ("workforcelive.ts", "workforceview.ts"):

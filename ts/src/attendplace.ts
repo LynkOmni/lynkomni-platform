@@ -44,7 +44,7 @@ export class AttendPlace {
   private e = (k: string, v?: Record<string, string | number>): string => aplEsc(this.h.t(k, v));
   private what(): PlShow | null {
     if (!this.doors.length) return null; const at = (p: string): LocPlace | null => this.h.places.get(p)?.at ?? null;
-    return { title: "wm_title_at", rule: "wm_rule_at", near: true, marks: this.doors.map((d) => ({ key: d.place, place: d.place, text: d.place.slice(0, 12), name: d.place })),
+    return { title: "wm_title_at", near: true, marks: this.doors.map((d) => ({ key: d.place, place: d.place, text: d.place.slice(0, 12), name: d.place })),
       zones: this.doors.flatMap((d) => { const p = at(d.place); return p ? [{ zone: { shape: "circle" as const, lat: p[0], lon: p[1], radius_m: d.radius } }] : []; }),
       card: (place) => { const d = this.doors.find((x) => x.place === place); return d ? `<p><strong data-names="off" dir="auto">${aplEsc(place)}</strong></p><p>${this.e("wm_radius")}: ${d.radius}</p>` : ""; } };
   }
@@ -63,7 +63,7 @@ export class AttendPlace {
     const x = this.told, n = x ? noticeHtml(this.h.t, x.ok ? { level: "success", text: x.text } : { level: "warning", text: x.text }) : "";
     return `<div class="atp" data-item="att_place">${n}${this.map.html()}<section class="of-form"><h2>${this.e("wm_set_hr")}</h2><div class="acl-form"><label class="of-field" for="${s}P"><span>${this.e("fcm_col_place")}</span><input id="${s}P" data-in="${ns}:sname" autocomplete="off" value="${aplEsc(this.f.name)}" placeholder="${this.e("of_grid_eg", { x: "Riverside" })}"${off}></label><label class="of-field" for="${s}R"><span>${this.e("wm_radius")}</span><input id="${s}R" data-in="${ns}:sradius" inputmode="numeric" autocomplete="off" value="${aplEsc(this.f.radius || String(APL_START_M))}" placeholder="${this.e("of_grid_eg", { x: String(APL_START_M) })}"${off}></label></div>
       <div class="acl-acts"><button type="button" class="primary" data-act="${ns}:site"${off}>${this.e("acl_save")}</button><button type="button" class="ghost" data-act="${ns}:here"${off}${this.busy ? " aria-busy=\"true\"" : ""}>${this.e("wm_at_here")}</button></div></section>
-      <section class="of-form"><h2>${this.e("ppl_at_door_devices")}</h2>${this.doors.length ? "" : `<p class="note">${this.e("wm_rule_at")}</p>`}<ul class="list">${list.map((d) => `<li><strong data-names="off" dir="auto">${aplEsc(d.name)}</strong><br>${says(d.id)}</li>`).join("")}</ul>${list.some((d) => d.id === mine) ? `<div class="acl-acts"><button type="button" class="ghost" data-act="${ns}:check"${this.busy ? " aria-busy=\"true\"" : ""}>${this.e("wm_at_check")}</button></div>` : ""}</section></div>`;
+      <section class="of-form"><h2>${this.e("ppl_at_door_devices")}</h2>${this.doors.length ? "" : ``}<ul class="list">${list.map((d) => `<li><strong data-names="off" dir="auto">${aplEsc(d.name)}</strong><br>${says(d.id)}</li>`).join("")}</ul>${list.some((d) => d.id === mine) ? `<div class="acl-acts"><button type="button" class="ghost" data-act="${ns}:check"${this.busy ? " aria-busy=\"true\"" : ""}>${this.e("wm_at_check")}</button></div>` : ""}</section></div>`;
   }
   /** What the last press or reading told; it stands until the next one. */
   tell(): { ok: boolean; text: string } | null { return this.told; }

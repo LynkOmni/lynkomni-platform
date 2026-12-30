@@ -31,7 +31,7 @@ export class HrGrowthView extends HrPage {
   private reason(act: string, word: string): string { return this.section(word, `${this.field("lgWhy", "why", "wf_f_reason", "wf_hint_reason")}${this.bar([this.btn(act, word, "primary"), this.btn("close", "crl_cancel")])}`); }
 
   draw(page: string): string {
-    const top = this.top(page, page === "hr_pay" ? "lr_rule_pay" : "wk_reviews_rule");
+    const top = this.top(page);
     if (!this.E.units.length) return `${top}<div class="of-empty"><p>${hrEsc(this.t("wf_empty"))}</p><p class="note">${hrEsc(this.t("wf_first"))}</p><div class="acl-acts"><button class="primary" data-act="wk:wf:sample">${hrEsc(this.t("wf_load_sample"))}</button></div></div>`;
     void this.growth; return top + (page === "hr_pay" ? this.payPage() : this.reviewsPage());
   }
@@ -47,7 +47,7 @@ export class HrGrowthView extends HrPage {
       this.acts(g.end ? [] : [...(g.person === this.who ? HGV.goal_steps.filter((s) => s > g.at).map((s) => `<button class="link" data-act="wk:lg:goal:${hrEsc(g.id)}:${s}">${s}%</button>`) : []), this.btn(`why:drop:${g.id}`, "ag_stop", "link")])]);
     const goalFor = onStaff || !this.boss ? this.people() : this.others();
     const goal = `${goals.length ? this.table(["cs_f_goal", "wf_f_to", "wf_col_state", "of_col_action"], goals) : this.none()}${this.open.startsWith("why:drop:") ? this.reason(`drop:${this.open.slice(9)}`, "ag_stop") : ""}<div class="acl-form">${this.select("lgGoalWho", "gwho", "wf_f_name", goalFor)}${this.field("lgGoal", "goal", "cs_f_goal", "lr_goal_hint")}${this.field("lgGoalTo", "gto", "wf_f_to", "of_hint_date", { type: "date" })}</div>${this.bar([this.btn("addgoal", "acl_save", "primary")])}`;
-    return `${wait ? this.section("lr_waiting", wait) : ""}${this.section("lr_fb", got.length ? this.table(["cw_about", "pl_col_question", "wk_col_answers"], got) : this.none())}${ask}${this.section("lr_goals", goal, "lr_goal_rule")}${this.wordsHtml()}${this.thanksHtml()}`;
+    return `${wait ? this.section("lr_waiting", wait) : ""}${this.section("lr_fb", got.length ? this.table(["cw_about", "pl_col_question", "wk_col_answers"], got) : this.none())}${ask}${this.section("lr_goals", goal)}${this.wordsHtml()}${this.thanksHtml()}`;
   }
   private wordsHtml(): string {
     const G = this.growth, E = this.E, rows: string[][] = [], write: [string, string][] = [];
@@ -55,12 +55,12 @@ export class HrGrowthView extends HrPage {
       const w = G.wordsFor(c.id, p, this.who); if (w.self || w.manager) rows.push([`${hrEsc(this.name(p))}<br><span class="note">${hrEsc(c.name)}</span>`, hrEsc(w.self || "—"), hrEsc(w.manager || "—")]);
       if ((c.phase === "self" && p === this.who) || (c.phase === "manager" && E.placed(p)?.manager === this.who)) write.push([`${c.id}~${p}`, `${this.name(p)} · ${c.name}`]);
     }
-    return this.section("fb_comments", `${rows.length ? this.table(["wf_f_name", "wk_review_self", "wk_review_manager"], rows) : this.none()}${write.length ? `<div class="acl-form">${this.select("lgWWho", "wwho", "wf_f_name", write)}${this.area("lgWords", "words", "fb_comments", "lr_thanks_hint")}</div>${this.bar([this.btn("words", "acl_save", "primary")])}` : ""}`, "lr_words_rule");
+    return this.section("fb_comments", `${rows.length ? this.table(["wf_f_name", "wk_review_self", "wk_review_manager"], rows) : this.none()}${write.length ? `<div class="acl-form">${this.select("lgWWho", "wwho", "wf_f_name", write)}${this.area("lgWords", "words", "fb_comments", "lr_thanks_hint")}</div>${this.bar([this.btn("words", "acl_save", "primary")])}` : ""}`);
   }
   private thanksHtml(): string {
     const G = this.growth, on = !!this.E.placed(this.who), to = [...this.E.placedOn(this.c.today).values()].filter((p) => p.id !== this.who).map((p) => [p.id, p.name] as [string, string]);
     const rows = G.thanksFor(this.who).slice(0, 40).map((x) => [hrEsc(this.name(x.to)), `${hrEsc(x.words)}<br><span class="note">${hrEsc(this.name(x.from))}</span>`, this.day(x.day), x.to === this.who ? this.btn(`show:${x.id}:${x.shown ? "no" : "yes"}`, x.shown ? "lr_hide" : "lr_show", "link") : ""]);
-    return this.section("lr_thanks", `${rows.length ? this.table(["wf_f_name", "lr_thanks", "wf_f_day", "of_col_action"], rows) : this.none()}${on ? `<div class="acl-form">${this.select("lgTo", "to", "wf_f_name", to)}${this.field("lgThx", "thx", "lr_thanks", "lr_thanks_hint")}</div>${this.bar([this.btn("thank", "lr_thank", "primary")])}` : ""}`, "lr_thanks_rule");
+    return this.section("lr_thanks", `${rows.length ? this.table(["wf_f_name", "lr_thanks", "wf_f_day", "of_col_action"], rows) : this.none()}${on ? `<div class="acl-form">${this.select("lgTo", "to", "wf_f_name", to)}${this.field("lgThx", "thx", "lr_thanks", "lr_thanks_hint")}</div>${this.bar([this.btn("thank", "lr_thank", "primary")])}` : ""}`);
   }
 
   // ---- pay ---------------------------------------------------------------------------------------------------------------------
@@ -73,7 +73,7 @@ export class HrGrowthView extends HrPage {
     const detail = !r ? "" : `<div class="of-form"><h3>${hrEsc(r.name)}</h3><p>${this.used(r)}</p>${lines.length ? this.table(["wf_f_name", "fc_col_now", "lr_col_new", "of_col_action"], lines) : this.none()}
       ${r.state === "open" ? `<div class="acl-form">${this.select("lgRWho", "rwho", "wf_f_name", pick)}${this.field("lgRNew", "rnew", "wf_f_yearly_pay", "of_hint_price", { mode: "decimal" })}${this.field("lgRWhy", "rwhy", "wf_f_reason", "wf_hint_reason")}</div>${this.bar([this.btn(`rline:${r.id}`, "pl_add_person"), this.btn(`rsend:${r.id}`, "wf_send_request", "primary")])}` : ""}
       ${r.state === "sent" ? (own ? this.why("wf_why_own") : this.bar([this.btn(`ryes:${r.id}`, "wf_approve", "primary"), this.btn(`why:rno:${r.id}`, "wf_refuse", "link")])) : ""}${this.open.startsWith("why:rno:") ? this.reason(`rno:${r.id}`, "wf_refuse") : ""}</div>`;
-    return this.section("wk_pay_review", `${rows.length ? this.table(["wf_f_name", "wf_f_day", "wf_f_budget", "wf_col_state", "of_col_action"], rows) : this.none()}${detail}<h3>${hrEsc(this.t("lr_new_round"))}</h3><div class="acl-form">${this.field("lgRName", "rname", "wf_f_name", "wf_hint_cycle")}${this.field("lgRFrom", "rfrom", "wf_f_day", "of_hint_date", { type: "date" })}${this.field("lgRBud", "rbud", "wf_f_budget", "of_hint_price", { mode: "decimal" })}</div>${this.bar([this.btn("ropen", "acl_save", "primary")])}`, "lr_rounds_rule");
+    return this.section("wk_pay_review", `${rows.length ? this.table(["wf_f_name", "wf_f_day", "wf_f_budget", "wf_col_state", "of_col_action"], rows) : this.none()}${detail}<h3>${hrEsc(this.t("lr_new_round"))}</h3><div class="acl-form">${this.field("lgRName", "rname", "wf_f_name", "wf_hint_cycle")}${this.field("lgRFrom", "rfrom", "wf_f_day", "of_hint_date", { type: "date" })}${this.field("lgRBud", "rbud", "wf_f_budget", "of_hint_price", { mode: "decimal" })}</div>${this.bar([this.btn("ropen", "acl_save", "primary")])}`);
   }
   private used(r: PayRound): string { const c = this.rounds.cost(r); return hrEsc(this.t("lr_used", { a: moneyIn(this.c.money, c, r.currency, this.cur), b: moneyIn(this.c.money, r.budget, r.currency, this.cur) })) + (c > r.budget ? `<br>${this.why("lr_over_budget")}` : ""); }
   private onceHtml(): string {
@@ -88,7 +88,7 @@ export class HrGrowthView extends HrPage {
       hrEsc(this.people().filter(([p]) => { const r = P.payOn(p, this.c.today); return r && R.bandOf(E.placed(p)?.position ?? "")?.id === b.id && R.against(p, r.yearly, r.currency); }).map(([, n]) => n).join(", ") || "—")]);
     const pos = E.positions.map((p) => [p.id, `${p.id} · ${p.title}`] as [string, string]), bands: [string, string][] = [["", "—"], ...R.bands.map((b) => [b.id, b.name] as [string, string])];
     return this.section("lr_bands", `${rows.length ? this.table(["wf_f_name", "mk_f_min", "mk_f_max", "lr_outside"], rows) : this.none()}<div class="acl-form">${this.field("lgBName", "bname", "wf_f_name", "wf_hint_title")}${this.field("lgBLow", "blow", "mk_f_min", "of_hint_price", { mode: "decimal" })}${this.field("lgBHigh", "bhigh", "mk_f_max", "of_hint_price", { mode: "decimal" })}</div>${this.bar([this.btn("band", "acl_save", "primary")])}
-      ${R.bands.length && pos.length ? `<div class="acl-form">${this.select("lgBPos", "bpos", "wf_f_position", pos)}${this.select("lgBOf", "bof", "lr_bands", bands)}</div>${this.bar([this.btn("grade", "acl_save")])}` : ""}`, "lr_bands_rule");
+      ${R.bands.length && pos.length ? `<div class="acl-form">${this.select("lgBPos", "bpos", "wf_f_position", pos)}${this.select("lgBOf", "bof", "lr_bands", bands)}</div>${this.bar([this.btn("grade", "acl_save")])}` : ""}`);
   }
   private overtimeHtml(): string {
     const P = this.c.pay(), me = this.who; if (!this.E.placed(me)) return ""; const months = [...new Set(P.sheets.filter((s) => s.person === me && s.state === "approved").map((s) => s.week.slice(0, 7)))].sort().reverse().slice(0, 6);

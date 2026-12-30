@@ -11,8 +11,8 @@ export interface ProjectRegister {
   guests: { see: string[] };
   assist: { may: string[]; never: string[] };
   tiers: Record<string, string[]>;
-  priorities: string[];
-  work: { types: string[]; repeats: string[]; title_max: number; text_max: number; checklist_max: number; tags_max: number; depth_max: number; bulk_max: number; change_states: string[]; guest_days_max: number; update_colours: string[] };
+  priorities: string[]; templates: string[];
+  work: { types: string[]; repeats: string[]; title_max: number; text_max: number; checklist_max: number; tags_max: number; depth_max: number; bulk_max: number; change_states: string[]; guest_days_max: number; update_colours: string[]; field_kinds: string[]; fields_max: number; columns_max: number; filters_max: number; template_tasks: Record<string, [string, number, number][]> };
   [k: string]: unknown;
 }
 export interface Task { id: string; state?: string; waits_on?: string[]; days?: number; due?: number | null; owner?: string }

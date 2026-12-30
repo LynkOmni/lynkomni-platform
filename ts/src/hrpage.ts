@@ -28,12 +28,12 @@ export abstract class HrPage {
   /** A message of a part drawn on this page by another view. */
   take(note: { ok: boolean; text: string } | null): void { this.note = note; this.noteAt = ""; }
   // ---- parts -----------------------------------------------------------------------------------------------------------------
-  protected top(page: string, rule: string): string {
+  protected top(page: string): string {
     this.fresh(page);
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
     const today = this.c.today, opts = [...this.E.users.map((u) => u.id), ...this.E.staff.filter((e) => e.joined > today && this.E.placed(e.id, e.joined)).slice(0, 4).map((e) => e.id), ...this.E.staff.filter((e) => this.E.placed(e.id)).slice(0, 12).map((e) => e.id)];
     return `<h1>${hrEsc(this.t(`wk_page_${page}`))}</h1>${this.c.wf.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${hrEsc(this.t("wf_sample_on"))}</span></p>` : ""}
-      <div class="acl-form"><label class="of-field" for="${this.ns}Who"><span>${hrEsc(this.t("wf_working_as"))}</span><select id="${this.ns}Who" data-in="wk:wf:who">${opts.map((id) => `<option value="${hrEsc(id)}"${id === this.who ? " selected" : ""}>${hrEsc(this.name(id))}</option>`).join("")}</select></label></div>${n}<p class="note">${hrEsc(this.t(rule))}</p>`;
+      <div class="acl-form"><label class="of-field" for="${this.ns}Who"><span>${hrEsc(this.t("wf_working_as"))}</span><select id="${this.ns}Who" data-in="wk:wf:who">${opts.map((id) => `<option value="${hrEsc(id)}"${id === this.who ? " selected" : ""}>${hrEsc(this.name(id))}</option>`).join("")}</select></label></div>${n}`;
   }
   protected btn(act: string, word: string, cls = "secondary", v?: Record<string, string | number>): string { return `<button class="${cls}" data-act="wk:${this.ns}:${hrEsc(act)}">${hrEsc(this.t(word, v))}</button>`; }
   protected field(id: string, key: string, label: string, hint: string, o: { mode?: string; type?: string; secret?: boolean; quiet?: boolean } = {}): string {

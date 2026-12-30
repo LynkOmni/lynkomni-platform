@@ -83,7 +83,6 @@ test("joiners, leavers and absence are counted by hand and small groups stay hid
 });
 test("every page draws for everybody, and an answer in the list is the same as on its own page", () => {
   const read = (d: string): Record<string, string> => JSON.parse(readFileSync(new URL(`../../../web/${d}/strings.en.json`, import.meta.url).pathname, "utf8")) as Record<string, string>, EN: Record<string, string> = { ...read("office"), ...read("shell"), ...read("fields"), ...read("work") };
-  assert.ok(EN["lr_ask_rule"]!.includes(String(WORKFORCE.desk.question_keep_days)) && EN["lr_rule_numbers"]!.includes(String(WORKFORCE.desk.absence.min_group)), "the words say what the register says");
   const t = (k: string, v: Record<string, string | number> = {}): string => { assert.ok(EN[k], k); return EN[k]!.replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m)); };
   const pages = ["hr_waiting", "hr_news", "hr_letters", "hr_things", "hr_numbers", "hr_joining", "hr_leave", "hr_record", "hr_balances"], g = globalThis as { document?: unknown };
   const v = new WorkView({ t, money: (n) => String(n), icon: () => "", chip: (s) => s, nav: {} as never, today: "2026-11-25" }); for (const p of pages) assert.ok(v.draw("lynkhr", p).includes("wk:wf:sample")); v.act("wk:wf:sample"); v.act("wk:py:sample"); const id = (r: string): string => v.wf.E.person(r)!.id, as = (who: string): void => { v.input("wk:wf:who", who); v.draw("lynkhr", "hr_waiting"); };

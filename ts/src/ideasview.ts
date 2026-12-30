@@ -138,7 +138,7 @@ export function ideasSheetHtml(H: IdeasHost, t: T, icon: Icon, serviceName: (s: 
     const stars = IDEAS.rating.scale.map((s) => `<button type="button" class="fk-star" aria-pressed="${s <= H.stars && H.stars > 0}" data-act="fk:star:${s}" aria-label="${s}, ${idEsc(t(`fk_star_${idStarWord(s)}`))}"><strong aria-hidden="true">${s}</strong><span>${idEsc(t(`fk_star_${idStarWord(s)}`))}</span></button>`).join("");
     return `<section class="fk-sheet" aria-labelledby="fkT"><h2 id="fkT">${idEsc(t("fk_rate"))}</h2><p class="fk-for">${idEsc(t("fk_rate_q", { service: svc }))}</p>
       <div class="fk-stars" role="group" aria-label="${idEsc(t("fk_rate"))}">${stars}</div>${H.stars ? `<p class="fk-chosen">${idEsc(t(`fk_star_${idStarWord(H.stars)}`))}</p>` : ""}
-      ${idField("fkFollow", "fk:follow", t("fk_follow"), t("fk_follow_hint"), H.follow)}<p class="fk-note">${icon("ui-lock")}<span>${idEsc(t("fk_private_note"))}</span></p>${idErr(t, H.error)}
+      ${idField("fkFollow", "fk:follow", t("fk_follow"), t("fk_follow_hint"), H.follow)}${idErr(t, H.error)}
       <div class="fk-actions"><button type="button" class="fk-primary" data-act="fk:rated">${idEsc(t("fk_send"))}</button><button type="button" class="fk-secondary" data-act="fk:skip">${idEsc(t("fk_skip"))}</button></div></section>`;
   }
   if (H.mode === "sent") return `<section class="fk-sheet fk-done" aria-labelledby="fkT"><h2 id="fkT">${icon("ui-check")}<span>${idEsc(t("fk_sent"))}</span></h2><p class="fk-ref">${idEsc(t("fk_sent_ref", { ref: H.ref }))}</p><div class="fk-actions"><button type="button" class="fk-primary" data-act="fk:close">${idEsc(t("fk_done"))}</button></div></section>`;

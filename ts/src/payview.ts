@@ -73,12 +73,12 @@ export class PayView {
   private name(id: string): string { return this.c.wf.E.person(id)?.name ?? id; }
 
   // ---- parts -----------------------------------------------------------------------------------------------------------------
-  private top(page: string, rule: string): string {
+  private top(page: string): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
     const who = this.c.wf.E.users.map((u) => u.id), opts = [...who, ...this.c.wf.E.staff.filter((e) => this.c.wf.E.placed(e.id, this.day)).slice(0, 12).map((e) => e.id)];
     const label = (id: string): string => id === "owner" ? this.t("wf_u_owner") : id === "hr" ? this.t("wf_u_hr") : id === "hr-de" ? this.t("wf_u_hr_de") : this.name(id);
     return `<h1>${pyEsc(this.t(`wk_page_${page}`))}</h1>${this.c.wf.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${pyEsc(this.t("wf_sample_on"))}</span></p>` : ""}
-      <div class="acl-form"><label class="of-field" for="pyWho"><span>${pyEsc(this.t("wf_working_as"))}</span><select id="pyWho" data-in="wk:wf:who">${opts.map((id) => `<option value="${pyEsc(id)}"${id === this.who ? " selected" : ""}>${pyEsc(label(id))}</option>`).join("")}</select></label></div>${n}<p class="note">${pyEsc(this.t(rule))}</p>`;
+      <div class="acl-form"><label class="of-field" for="pyWho"><span>${pyEsc(this.t("wf_working_as"))}</span><select id="pyWho" data-in="wk:wf:who">${opts.map((id) => `<option value="${pyEsc(id)}"${id === this.who ? " selected" : ""}>${pyEsc(label(id))}</option>`).join("")}</select></label></div>${n}`;
   }
   private btn(act: string, word: string, cls = "secondary", vars?: Record<string, string | number>): string { return `<button class="${cls}" data-act="wk:py:${pyEsc(act)}">${pyEsc(this.t(word, vars))}</button>`; }
   private field(id: string, key: string, label: string, hint: string, mode = "text"): string {
@@ -98,8 +98,8 @@ export class PayView {
   private none(): string { return `<p class="note">${pyEsc(this.t("wf_none"))}</p>`; }
   private said(r: { ok: boolean; why?: string }, okWord: string, vars: Record<string, string | number> = {}): boolean { this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: this.t(r.why ?? "wf_why_state") }; return r.ok; }
   private people(): [string, string][] { return this.c.wf.E.scope(this.who, this.day).map((p) => [p.id, p.name] as [string, string]); }
-  private empty(page: string, rule: string): string {
-    return `${this.top(page, rule)}<div class="of-empty"><p>${pyEsc(this.t("py_empty"))}</p><p class="note">${pyEsc(this.t("py_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
+  private empty(page: string): string {
+    return `${this.top(page)}<div class="of-empty"><p>${pyEsc(this.t("py_empty"))}</p><p class="note">${pyEsc(this.t("py_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
   }
   private grid(): DataGrid {
     const cols: GridCol[] = [{ key: "day", label: "wf_f_day", kind: "date", hint: "of_hint_date" }, { key: "hours", label: "py_f_hours", kind: "amount", hint: "py_hint_hours" },
@@ -108,7 +108,7 @@ export class PayView {
   }
 
   draw(page: string): string {
-    if (!this.c.wf.E.units.length || !this.P.records.length) return this.empty(page, `py_rule_${page}`);
+    if (!this.c.wf.E.units.length || !this.P.records.length) return this.empty(page);
     switch (page) {
       case "hr_comp": return this.compPage();
       case "hr_time": return this.timePage();
@@ -125,9 +125,9 @@ export class PayView {
       this.acts(r.state === "waiting" ? (r.by === this.who || r.person === this.who ? [this.why("wf_why_own")] : [this.btn(`payyes:${r.id}`, "wf_approve", "primary"), this.btn(`payno:${r.id}`, "wf_refuse", "link")]) : [])]);
     const extras = P.extras.filter((x) => mine.has(x.person) && this.seesPay(x.person)).map((x) => [pyEsc(this.name(x.person)), pyEsc(this.t(`py_x_${x.kind}`)), pyEsc(x.name), this.m(x.monthly, this.P.currencyOn(x.person, x.from)), `<span dir="ltr">${pyEsc(x.from)}${x.to ? ` → ${pyEsc(x.to)}` : ""}</span>`, this.acts(this.seesPay() && x.person !== this.who && !x.to ? [this.btn(`endx:${x.id}`, "ag_stop", "link")] : [])]);
     const hidden = this.seesPay() ? "" : `<p class="note">${pyEsc(this.t("py_pay_hidden"))}</p>`;
-    const form = this.seesPay() ? this.section("py_set_pay", `<div class="acl-form">${this.select("pyPayP", "pp", "wf_f_name", people)}${this.field("pyPayFrom", "pfrom", "wf_f_day", "of_hint_date")}${this.field("pyPayAmt", "pamt", "py_f_yearly", "of_hint_price", "decimal")}${this.field("pyPayCur", "pcur", "py_f_currency", "py_hint_currency")}${this.field("pyPayWhy", "pwhy", "wf_f_reason", "wf_hint_reason")}</div><div class="acl-acts">${this.btn("setpay", "acl_save", "primary")}</div>`, "py_pay_rule")
-      + this.section("py_add_extra", `<div class="acl-form">${this.select("pyXP", "xp", "wf_f_name", people)}${this.select("pyXK", "xk", "wf_f_kind", [["allowance", this.t("py_x_allowance")], ["benefit", this.t("py_x_benefit")]])}${this.field("pyXN", "xn", "py_f_what", "py_hint_extra")}${this.field("pyXM", "xm", "py_f_monthly", "of_hint_price", "decimal")}${this.field("pyXF", "xf", "wf_f_day", "of_hint_date")}</div><div class="acl-acts">${this.btn("extra", "acl_save", "primary")}</div>`, "py_extra_rule") : "";
-    return `${this.top("hr_comp", "py_rule_hr_comp")}${hidden}${this.section("py_records", recs.length ? this.table(["wf_f_name", "wf_f_day", "py_f_yearly", "py_f_currency", "wf_col_state", "of_col_action"], recs, [2]) : this.none())}
+    const form = this.seesPay() ? this.section("py_set_pay", `<div class="acl-form">${this.select("pyPayP", "pp", "wf_f_name", people)}${this.field("pyPayFrom", "pfrom", "wf_f_day", "of_hint_date")}${this.field("pyPayAmt", "pamt", "py_f_yearly", "of_hint_price", "decimal")}${this.field("pyPayCur", "pcur", "py_f_currency", "py_hint_currency")}${this.field("pyPayWhy", "pwhy", "wf_f_reason", "wf_hint_reason")}</div><div class="acl-acts">${this.btn("setpay", "acl_save", "primary")}</div>`)
+      + this.section("py_add_extra", `<div class="acl-form">${this.select("pyXP", "xp", "wf_f_name", people)}${this.select("pyXK", "xk", "wf_f_kind", [["allowance", this.t("py_x_allowance")], ["benefit", this.t("py_x_benefit")]])}${this.field("pyXN", "xn", "py_f_what", "py_hint_extra")}${this.field("pyXM", "xm", "py_f_monthly", "of_hint_price", "decimal")}${this.field("pyXF", "xf", "wf_f_day", "of_hint_date")}</div><div class="acl-acts">${this.btn("extra", "acl_save", "primary")}</div>`) : "";
+    return `${this.top("hr_comp")}${hidden}${this.section("py_records", recs.length ? this.table(["wf_f_name", "wf_f_day", "py_f_yearly", "py_f_currency", "wf_col_state", "of_col_action"], recs, [2]) : this.none())}
       ${this.open.startsWith("payno:") ? this.section("wf_refuse", `${this.field("pyNoWhy", "nowhy", "wf_f_reason", "wf_hint_reason")}<div class="acl-acts">${this.btn(`dopayno:${this.open.slice(6)}`, "wf_refuse", "primary")}${this.btn("close", "crl_cancel")}</div>`) : ""}
       ${this.section("py_extras", extras.length ? this.table(["wf_f_name", "wf_f_kind", "py_f_what", "py_f_monthly", "wf_f_day", "of_col_action"], extras, [3]) : this.none())}${this.open.startsWith("endx:") ? this.section("ag_stop", `<p>${pyEsc(P.extras.find((x) => x.id === this.open.slice(5))?.name ?? "")}</p><label class="of-field" for="pyEndX"><span>${pyEsc(this.t("wf_f_to"))}</span><input id="pyEndX" type="date" placeholder="${pyEsc(this.t("of_hint_date"))}" data-in="wk:py:f:xto" value="${pyEsc(this.f["xto"] ?? "")}"></label><div class="acl-acts">${this.btn(`doendx:${this.open.slice(5)}`, "acl_save", "primary")}${this.btn("close", "crl_cancel")}</div>`) : ""}${form}`;
   }
@@ -143,11 +143,11 @@ export class PayView {
       return [pyEsc(this.name(s.person)), pyEsc(s.week), pyEsc(pyHours(total)), pyEsc(pyHours(onP)), pyEsc(this.t(`py_ts_${s.state}`)) + (s.why ? `<br><span class="note">${pyEsc(s.why)}</span>` : ""), this.acts(a)];
     });
     const yes: [string, string][] = [["no", this.t("wf_no")], ["yes", this.t("wf_yes")]];
-    return `${this.top("hr_time", "py_rule_hr_time")}
-      ${this.section("py_timesheets", sheets.length ? this.table(["wf_f_name", "py_f_week", "py_col_hours", "py_col_on_projects", "wf_col_state", "of_col_action"], sheets, [2, 3]) : this.none(), "py_ts_rule")}
+    return `${this.top("hr_time")}
+      ${this.section("py_timesheets", sheets.length ? this.table(["wf_f_name", "py_f_week", "py_col_hours", "py_col_on_projects", "wf_col_state", "of_col_action"], sheets, [2, 3]) : this.none())}
       ${this.open.startsWith("tsno:") ? this.section("py_return", `${this.field("pyTsWhy", "tswhy", "wf_f_reason", "wf_hint_reason")}<div class="acl-acts">${this.btn(`dotsno:${this.open.slice(5)}`, "py_return", "primary")}${this.btn("close", "crl_cancel")}</div>`) : ""}
       ${this.section("py_send_timesheet", `<div class="acl-form">${this.select("pyTsP", "tsp", "wf_f_name", this.people())}${this.field("pyTsW", "tsw", "py_f_week", "py_hint_week")}</div>${this.grid().html(this.c.t, pyEsc, "wk:py:grid")}<div class="acl-acts">${this.btn("sheet", "wf_send_request", "primary")}</div>`, "py_week_rule")}
-      ${this.section("py_shifts", shifts.length ? this.table(["wf_f_name", "wf_f_day", "py_col_times", "py_col_rest"], shifts) : this.none(), "py_shift_rule")}
+      ${this.section("py_shifts", shifts.length ? this.table(["wf_f_name", "wf_f_day", "py_col_times", "py_col_rest"], shifts) : this.none())}
       ${this.section("py_plan_shift", `<div class="acl-form">${this.select("pyShP", "shp", "wf_f_name", this.people())}${this.field("pyShD", "shd", "wf_f_day", "of_hint_date")}${this.field("pyShS", "shs", "py_f_start", "py_hint_start")}${this.field("pyShE", "she", "py_f_end", "py_hint_end")}${this.field("pyShB", "shb", "py_f_break", "py_hint_break", "numeric")}${this.select("pyShA", "sha", "py_f_agreed", yes)}</div><div class="acl-acts">${this.btn("shift", "acl_save", "primary")}</div>`)}
       ${this.openShiftsHtml()}${this.swapsHtml()}${this.suggestHtml()}${this.timeRulesHtml()}
       ${this.section("py_projects", `${projects.length ? this.table(["wf_f_code", "wf_f_name", "py_col_hours", "py_col_cost"], projects, [2, 3]) : this.none()}<div class="acl-form">${this.field("pyPjC", "pjc", "wf_f_code", "py_hint_project_code")}${this.field("pyPjN", "pjn", "wf_f_name", "py_hint_project")}</div><div class="acl-acts">${this.btn("project", "py_add_project")}</div>`)}`;
@@ -167,7 +167,7 @@ export class PayView {
       return [pyEsc(o.day), this.times(o), pyEsc(this.t(o.state === "open" ? "wf_pos_open" : o.state === "withdrawn" ? "wf_st_withdrawn" : `py_os_${o.state}`)) + (o.claimant ? `<br><span class="note">${pyEsc(this.name(o.claimant))}</span>` : ""), this.acts(a)];
     });
     const form = `<div class="acl-form">${this.field("pyOsD", "osd", "wf_f_day", "of_hint_date")}${this.field("pyOsS", "oss", "py_f_start", "py_hint_start")}${this.field("pyOsE", "ose", "py_f_end", "py_hint_end")}${this.field("pyOsB", "osb", "py_f_break", "py_hint_break", "numeric")}</div><div class="acl-acts">${this.btn("postopen", "py_post_open")}</div>`;
-    return this.section("py_open_shifts", `${rows.length ? this.table(["wf_f_day", "py_col_times", "wf_col_state", "of_col_action"], rows) : this.none()}${form}`, "py_open_rule");
+    return this.section("py_open_shifts", `${rows.length ? this.table(["wf_f_day", "py_col_times", "wf_col_state", "of_col_action"], rows) : this.none()}${form}`);
   }
   private swapsHtml(): string {
     const P = this.P, who = this.who, mine = P.shifts.filter((x) => x.person === who && x.day >= this.day);
@@ -181,14 +181,14 @@ export class PayView {
     const others = this.c.wf.E.staff.filter((e) => e.id !== who && this.c.wf.E.placed(e.id, this.day)).slice(0, 40).map((e) => [e.id, e.name] as [string, string]);
     const form = mine.length && others.length ? `<div class="acl-form">${this.select("pySwS", "sws", "py_f_shift", mine.map((x) => [x.id, `${x.day} ${pyClock(x.start)}–${pyClock(x.end)}`] as [string, string]))}${this.select("pySwT", "swt", "py_f_to", others)}</div><div class="acl-acts">${this.btn("swap", "py_offer_shift")}</div>` : `<p class="note">${pyEsc(this.t("py_no_own_shifts"))}</p>`;
     const refuse = this.open.startsWith("swapnot:") ? `${this.field("pySwWhy", "swwhy", "wf_f_reason", "wf_hint_reason")}<div class="acl-acts">${this.btn(`doswapnot:${this.open.slice(8)}`, "wf_refuse", "primary")}${this.btn("close", "crl_cancel")}</div>` : "";
-    return this.section("py_swaps", `${rows.length ? this.table(["py_f_shift", "py_col_from", "py_f_to", "wf_col_state", "of_col_action"], rows) : this.none()}${refuse}${form}`, "py_swap_rule");
+    return this.section("py_swaps", `${rows.length ? this.table(["py_f_shift", "py_col_from", "py_f_to", "wf_col_state", "of_col_action"], rows) : this.none()}${refuse}${form}`);
   }
   private suggestHtml(): string {
     const sg = this.suggestion;
     const list = sg ? (sg.list.length ? this.table(["wf_f_name", "wf_f_day", "py_col_times", "py_col_why"], sg.list.map((x) => [pyEsc(this.name(x.person)), pyEsc(x.day), this.times(x), pyEsc(this.t(x.why))])) : this.none()) : "";
     const unmet = sg?.unmet.length ? alertNoteHtml(this.t, { word: "please_check", text: this.t("py_unmet", { hours: sg.unmet.map((h) => `${String(h).padStart(2, "0")}:00`).join(", ") }), how: this.t("py_unmet_fix") }) : "";
     const out = sg ? `<h3>${pyEsc(this.t("py_suggestions"))}</h3>${noticeHtml(this.t, { level: "info", text: this.t("py_suggestion_label") })}${list}${unmet}${sg.list.length ? `<div class="acl-acts">${this.btn("plansg", "py_plan_these", "primary")}${this.btn("dropsg", "crl_cancel")}</div>` : ""}` : "";
-    return this.section("py_suggest", `<div class="acl-form">${this.field("pySgD", "sgd", "wf_f_day", "of_hint_date")}${this.field("pySgN", "sgn", "py_f_needs", "py_hint_needs")}</div><div class="acl-acts">${this.btn("suggest", "py_do_suggest")}</div>${out}`, "py_suggest_rule");
+    return this.section("py_suggest", `<div class="acl-form">${this.field("pySgD", "sgd", "wf_f_day", "of_hint_date")}${this.field("pySgN", "sgn", "py_f_needs", "py_hint_needs")}</div><div class="acl-acts">${this.btn("suggest", "py_do_suggest")}</div>${out}`);
   }
   private timeRulesHtml(): string {
     const P = this.P, countries = [...new Set(this.people().map(([id]) => this.c.wf.E.placed(id, this.day)?.country ?? "").filter(Boolean))].sort();
@@ -197,7 +197,7 @@ export class PayView {
       return PY_WT.map((f) => [pyEsc(c), pyEsc(this.t(`py_wt_${f}`)), lim(org?.[f] ?? null), pack?.confirmed ? lim(pack[f]) : pyEsc(this.t("py_unconfirmed")), `${lim(rules[f])}${from[f] !== "none" ? `<br><span class="note">${pyEsc(this.t(`py_from_${from[f]}`))}</span>` : ""}`]); });
     const boss = this.role(this.who) === "owner" || this.role(this.who) === "hr";
     const form = boss ? `<div class="acl-form">${this.field("pyWtC", "wtc", "wf_f_country", "wf_hint_country")}${PY_WT.map((f) => this.field(`pyWt${f.slice(0, 5)}`, `wt_${f}`, `py_wt_${f}`, "po_hint_minutes", "numeric")).join("")}</div><div class="acl-acts">${this.btn("timerules", "acl_save", "primary")}</div>` : "";
-    return this.section("py_time_rules", `${rows.length ? this.table(["wf_f_country", "py_col_rule", "py_col_org", "py_col_country", "py_col_applies"], rows) : this.none()}${form}`, "py_time_rules_rule");
+    return this.section("py_time_rules", `${rows.length ? this.table(["wf_f_country", "py_col_rule", "py_col_org", "py_col_country", "py_col_applies"], rows) : this.none()}${form}`);
   }
 
   // ---- payroll runs (HCM-005, PAY-001) ---------------------------------------------------------------------------------------
@@ -206,13 +206,13 @@ export class PayView {
     const engine = P.engine.sample ? noticeHtml(this.t, { level: "info", text: this.t("py_engine_sample") }) : `<p class="note">${pyEsc(this.t("py_engine_real", { name: P.engine.name, version: P.engine.version }))}</p>`;
     if (!boss) {
       const mineRuns = P.runs.filter((r) => r.slips.some((s) => s.person === this.who));
-      return `${this.top("hr_payroll", "py_rule_hr_payroll")}${engine}${this.section("py_my_payslips", mineRuns.length ? mineRuns.map((r) => this.slipHtml(r, P.payslip(r.id, this.who, this.who)!)).join("") : this.none(), "py_self_rule")}`;
+      return `${this.top("hr_payroll")}${engine}${this.section("py_my_payslips", mineRuns.length ? mineRuns.map((r) => this.slipHtml(r, P.payslip(r.id, this.who, this.who)!)).join("") : this.none())}`;
     }
     const runs = P.runs.slice().reverse().map((r) => [`<strong>${pyEsc(r.id)}</strong><br><span class="note">${pyEsc(r.period)}${r.engine?.sample ? ` · ${pyEsc(this.t("py_sample_run"))}` : ""}</span>`, pyEsc(this.t(`py_st_${r.state}`)),
       pyEsc(String(r.slips.length)), this.m(r.total.gross, r.currency), this.m(r.total.net, r.currency), this.acts(this.runActs(r))]);
     const cur = P.run(this.run);
-    const calc = this.section("py_calculate", `<div class="acl-form">${this.field("pyPer", "per", "py_f_period", "py_hint_period")}</div><div class="acl-acts">${this.btn("calc", "py_do_calculate", "primary")}</div>`, "py_run_rule");
-    return `${this.top("hr_payroll", "py_rule_hr_payroll")}${engine}${this.section("py_runs", runs.length ? this.table(["py_col_run", "wf_col_state", "wf_col_people", "py_col_gross", "py_col_net", "of_col_action"], runs, [2, 3, 4]) : this.none())}
+    const calc = this.section("py_calculate", `<div class="acl-form">${this.field("pyPer", "per", "py_f_period", "py_hint_period")}</div><div class="acl-acts">${this.btn("calc", "py_do_calculate", "primary")}</div>`);
+    return `${this.top("hr_payroll")}${engine}${this.section("py_runs", runs.length ? this.table(["py_col_run", "wf_col_state", "wf_col_people", "py_col_gross", "py_col_net", "of_col_action"], runs, [2, 3, 4]) : this.none())}
       ${cur ? this.runDetail(cur) : ""}${this.owedBackHtml()}${calc}${this.c.books ? this.reconcileHtml() : ""}`;
   }
   private runActs(r: PayRun): string[] {
@@ -230,9 +230,9 @@ export class PayView {
     const { lines, dims } = this.P.journalLines(r);
     const jl = lines.map(([a, d, c], i) => { const dim = dims[i] ?? {}; return [pyEsc(a), pyEsc([dim["cost_centre"], dim["project"]].filter(Boolean).join(" · ") || "—"), d ? m(d) : "", c ? m(c) : ""]; });
     return this.section("py_run_detail", `<p>${pyEsc(this.t("py_totals", { gross: this.money(r.total.gross, cur), tax: this.money(r.total.tax, cur), social: this.money(r.total.social, cur), net: this.money(r.total.net, cur) }))}</p>
-      ${r.held.length ? `<h3>${pyEsc(this.t("py_held"))}</h3><p class="note">${pyEsc(this.t("wk_checklist_rule"))}</p>${this.table(["wf_f_name", "of_col_action"], held)}` : ""}
+      ${r.held.length ? `<h3>${pyEsc(this.t("py_held"))}</h3>${this.table(["wf_f_name", "of_col_action"], held)}` : ""}
       ${this.table(["wf_f_name", "py_col_gross", "py_col_tax", "py_col_social", "py_col_net", "py_col_employer", "wf_f_cost_centre"], slips, [1, 2, 3, 4, 5])}${open ? this.slipHtml(r, open) : ""}
-      <h3>${pyEsc(this.t("py_journal"))}</h3><p class="note">${pyEsc(this.t("py_journal_rule"))}</p>${this.table(["py_col_account", "py_col_where", "py_col_debit", "py_col_credit"], jl, [2, 3])}`, r.engine?.sample ? "py_engine_sample" : undefined);
+      <h3>${pyEsc(this.t("py_journal"))}</h3>${this.table(["py_col_account", "py_col_where", "py_col_debit", "py_col_credit"], jl, [2, 3])}`, r.engine?.sample ? "py_engine_sample" : undefined);
   }
   private slipHtml(r: PayRun, s: Payslip): string {
     const m = (n: number): string => this.m(n, r.currency);
@@ -254,7 +254,7 @@ export class PayView {
   }
   private reconcileHtml(): string {
     const rows = this.P.reconcile(this.c.books!()).map((r) => [pyEsc(r.account), this.m(r.books), this.m(r.runs), r.difference ? `<strong>${this.m(r.difference)}</strong>` : this.m(0)]);
-    return this.section("py_control", this.table(["py_col_account", "py_col_in_books", "py_col_in_runs", "py_col_difference"], rows, [1, 2, 3]), "py_control_rule");
+    return this.section("py_control", this.table(["py_col_account", "py_col_in_books", "py_col_in_runs", "py_col_difference"], rows, [1, 2, 3]));
   }
 
   // ---- sample ------------------------------------------------------------------------------------------------------------------

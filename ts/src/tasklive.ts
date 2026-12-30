@@ -24,7 +24,7 @@ export interface TkCard {
   /** The task of the plan this is, when it is one: its days then come from the plan. */
   plan: string | null;
   title: string; text: string; type: string; state: TkState; priority: string; owner: string | null; helpers: string[];
-  start: string | null; due: string | null; estimate: number; waits: string[]; parent: string | null; steps: TkStep[]; tags: string[];
+  start: string | null; due: string | null; estimate: number; waits: string[]; parent: string | null; steps: TkStep[]; tags: string[]; /** The clock time it is due, or null for the whole day. */ time: string | null; /** Own fields of the project: field id to value. */ fields: Record<string, string>; /** Own column of the board, or null for the state's first one. */ col: string | null;
   /** Guests of the project may see it. */
   guests: boolean; repeat: string; by: string; made: string; doneOn: string | null; rank: number;
 }
@@ -32,10 +32,14 @@ export interface TkNote { id: string; card: string; by: string; day: string; tex
 export interface TkChange { card: string; project: string; by: string; day: string; what: string; was: string; now: string }
 export interface TkAsk { id: string; project: string; wbs: string; title: string; why: string; cost: number; days: number; task: string | null; by: string; day: string; state: "raised" | "accepted" | "refused"; answeredBy: string | null; answer: string; version: number | null }
 export interface TkGuest { id: string; project: string; name: string; email: string; until: string; stopped: boolean; by: string }
+export interface TkField { id: string; name: string; kind: string; options: string[] }
+export interface TkColumn { id: string; name: string; state: TkState; limit: number }
+export interface TkTemplate { id: string; name: string; tasks: { title: string; from: number; days: number; estimate: number; priority: string; type: string; tags: string[]; steps: string[]; waits: number[]; parent: number | null }[] }
+export interface TkSaved { id: string; who: string; name: string; f: Record<string, string> }
 export interface TkUpdate { id: string; project: string; by: string; day: string; colour: string; text: string }
 export interface TkFilter { project?: string; text?: string; owner?: string; state?: string; priority?: string; type?: string; tag?: string; when?: "" | "late" | "week" | "none" | "risk"; open?: boolean }
 export interface TkNews { card: string; project: string; by: string; day: string; what: "given" | "mentioned" | "note" | "ready"; n: number }
-export type TkPatch = Partial<Pick<TkCard, "title" | "text" | "type" | "priority" | "owner" | "start" | "due" | "estimate" | "parent" | "guests" | "repeat" | "wbs" | "tags" | "helpers">>;
+export type TkPatch = Partial<Pick<TkCard, "title" | "text" | "type" | "priority" | "owner" | "start" | "due" | "estimate" | "parent" | "guests" | "repeat" | "wbs" | "tags" | "helpers" | "time" | "fields">>;
 
 export const tkDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && fromDayNumber(dayNumber(d)) === d;
 const tkOver = (c: TkCard): boolean => c.state === "done" || c.state === "cancelled";
@@ -49,6 +53,8 @@ export const tkNext = (d: string, repeat: string): string => repeat === "daily" 
 
 export class LiveTasks {
   cards: TkCard[] = []; notes: TkNote[] = []; changes: TkChange[] = []; asks: TkAsk[] = []; guests: TkGuest[] = []; updates: TkUpdate[] = [];
+  /** Removed tasks, until they are brought back; own fields and columns of each project; templates; each person's saved filters; what a project is for. */
+  bin: { card: TkCard; by: string; day: string }[] = []; fields = new Map<string, TkField[]>(); columns = new Map<string, TkColumn[]>(); templates: TkTemplate[] = []; saved: TkSaved[] = []; goals = new Map<string, string>();
   /** The running timer of each person: which task, and the minute it was started. */
   timers = new Map<string, { card: string; from: number }>();
   /** What a person has read, as the number of changes and notes they had then. */
@@ -65,6 +71,8 @@ export class LiveTasks {
     if (r !== "team_member" && r !== "project_manager") return true;
     return this.P.project(project)?.pm === who || this.team(project).includes(who);
   }
+  /** A task without a project is private: only the person who made it ever sees it. */
+  seesCard(c: TkCard, who: string): boolean { return c.project ? this.sees(c.project, who) : c.by === who; }
   /** The people of a project: its manager, who is put on its tasks and whoever was added. */
   private extra = new Map<string, Set<string>>();
   team(project: string): string[] {
@@ -81,8 +89,8 @@ export class LiveTasks {
     const s = this.extra.get(p.id) ?? new Set<string>(); s.add(person); this.extra.set(p.id, s); return { ok: true };
   }
   /** Changing a task: whoever plans the project, its owner, a helper, or anybody of the project while nobody has it. */
-  mayChange(c: TkCard, who: string): boolean { return this.P.mayPlan(c.project, who) || c.owner === who || c.helpers.includes(who) || (!c.owner && this.team(c.project).includes(who)); }
-  private ended(project: string): boolean { const p = this.P.project(project); return !p || this.P.ended(p); }
+  mayChange(c: TkCard, who: string): boolean { if (!c.project) return c.by === who; return this.P.mayPlan(c.project, who) || c.owner === who || c.helpers.includes(who) || (!c.owner && this.team(c.project).includes(who)); }
+  private ended(project: string): boolean { if (!project) return false; const p = this.P.project(project); return !p || this.P.ended(p); }
 
   // ---- the records ------------------------------------------------------------------------------------------------------------
   /** The plan's own tasks join the list by themselves, once each, with their owner, links and days. */
@@ -101,7 +109,7 @@ export class LiveTasks {
     c.waits = [...new Set([...c.waits.filter((w) => !this.card(w)?.plan), ...t.links.filter((l) => l.kind === "finish_start").map((l) => l.from)])];
   }
   private blank(project: string, wbs: string, title: string, by: string, o: Partial<TkCard> & { id: string }): TkCard {
-    return { project, wbs, plan: null, title, text: "", type: "task", state: "todo", priority: "normal", owner: null, helpers: [], start: null, due: null, estimate: 0, waits: [], parent: null, steps: [], tags: [], guests: false, repeat: "",
+    return { project, wbs, plan: null, title, text: "", type: "task", state: "todo", priority: "normal", owner: null, helpers: [], start: null, due: null, estimate: 0, waits: [], parent: null, steps: [], tags: [], guests: false, repeat: "", time: null, fields: {}, col: null,
       by, made: this.today, doneOn: null, rank: this.cards.length, ...o };
   }
   card(id: string): TkCard | undefined { return this.cards.find((c) => c.id === id); }
@@ -110,11 +118,11 @@ export class LiveTasks {
   private put(c: TkCard, by: string, what: string, was: string, now: string): void { if (was !== now) this.changes.push({ card: c.id, project: c.project, by, day: this.today, what, was, now }); }
 
   add(o: { project: string; title: string; parent?: string | null } & TkPatch, by: string): PfRes {
-    const p = this.P.project(o.project); if (!p || !this.sees(p.id, by)) return { ok: false, why: "project" };
-    if (!this.P.mayPlan(p.id, by) && !this.team(p.id).includes(by)) return { ok: false, why: "role" };
-    if (this.ended(p.id)) return { ok: false, why: "ended" };
+    const p = this.P.project(o.project); if (o.project ? !p || !this.sees(p.id, by) : !this.P.role(by)) return { ok: false, why: "project" };
+    if (p && !this.P.mayPlan(p.id, by) && !this.team(p.id).includes(by)) return { ok: false, why: "role" };
+    if (p && this.ended(p.id)) return { ok: false, why: "ended" };
     const title = o.title.trim(); if (!title || title.length > TKW.title_max) return { ok: false, why: "name" };
-    const c = this.blank(p.id, o.wbs ?? this.P.leaves(p.id).find((e) => !e.closed)?.code ?? "", title, by, { id: this.nid("TK") });
+    const c = this.blank(p?.id ?? "", p ? o.wbs ?? this.P.leaves(p.id).find((e) => !e.closed)?.code ?? "" : "", title, by, { id: this.nid("TK"), ...(p ? {} : { owner: by }) });
     const { project: _p, title: _t, ...rest } = o; void _p; void _t;
     const why = this.check(c, rest, by); if (why) return { ok: false, why };
     Object.assign(c, this.clean(rest)); this.cards.push(c);
@@ -136,6 +144,10 @@ export class LiveTasks {
     if (st && du && st > du) return "cpq_why_dates";
     if ((o.repeat ?? c.repeat) && !du) return "tv_why_repeat";
     if (o.estimate !== undefined && (!Number.isSafeInteger(o.estimate) || o.estimate < 0 || o.estimate > 600_000)) return "minutes";
+    if (o.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(o.time)) return "tv_why_field";
+    if ((o.time ?? c.time) && !du) return "tv_why_repeat";
+    if (o.fields) for (const [id, v] of Object.entries(o.fields)) { const f = (this.fields.get(c.project) ?? []).find((x) => x.id === id); if (!f) return "kind"; if (v && !tkFieldOk(f, v)) return f.kind === "date" ? "day" : "tv_why_field"; }
+    if (!c.project && ((o.owner && o.owner !== c.by) || o.guests || o.helpers?.length)) return "role";
     if (o.tags && o.tags.length > TKW.tags_max) return "tv_why_limit";
     for (const q of [o.owner, ...(o.helpers ?? [])]) if (q && !this.P.role(q)) return "dl_why_person";
     // somebody of the team takes work for themselves; giving it to another person is the planner's
@@ -153,6 +165,7 @@ export class LiveTasks {
     if (this.ended(c.project)) return { ok: false, why: "ended" };
     const why = this.check(c, o, by); if (why) return { ok: false, why };
     const x = this.clean(o) as Record<string, unknown>, y = c as unknown as Record<string, unknown>;
+    if (o.fields) { for (const [id, v] of Object.entries(o.fields)) { const was = c.fields[id] ?? ""; if (was !== v) { c.fields[id] = v; this.put(c, by, `field:${id}`, was, v); } } delete x["fields"]; }
     for (const k of Object.keys(x)) { const was = tkText(y[k]), now = tkText(x[k]); if (was === now) continue; y[k] = x[k]; this.put(c, by, k, k === "text" ? "" : was, k === "text" ? "…" : now); }
     return { ok: true };
   }
@@ -169,11 +182,11 @@ export class LiveTasks {
       if (to === "done") { const r = this.P.markDone(c.plan, by); if (!r.ok && !(c.owner === by)) return r; if (!r.ok) this.P.task(c.plan)!.done = true; }
       else if (c.state === "done") { const r = this.P.reopen(c.plan, by); if (!r.ok && c.owner !== by) return r; if (!r.ok) this.P.task(c.plan)!.done = false; }
     }
-    const was = c.state; c.state = to as TkState; c.doneOn = to === "done" ? this.today : null; this.put(c, by, "state", was, to);
+    const was = c.state; c.state = to as TkState; if (c.col && this.columnsOf(c.project).find((x) => x.id === c.col)?.state !== to) c.col = null; c.doneOn = to === "done" ? this.today : null; this.put(c, by, "state", was, to);
     let next: string | undefined;
     if (to === "done" && c.repeat && c.due) {
       const due = tkNext(c.due, c.repeat), n = this.blank(c.project, c.wbs, c.title, c.by, { id: this.nid("TK"), text: c.text, type: c.type, priority: c.priority, owner: c.owner, helpers: [...c.helpers], estimate: c.estimate, tags: [...c.tags], guests: c.guests, repeat: c.repeat, parent: c.parent, due,
-        start: c.start ? fromDayNumber(dayNumber(due) - (dayNumber(c.due) - dayNumber(c.start))) : null, steps: c.steps.map((s) => ({ text: s.text, done: false })) });
+        start: c.start ? fromDayNumber(dayNumber(due) - (dayNumber(c.due) - dayNumber(c.start))) : null, steps: c.steps.map((s) => ({ text: s.text, done: false })), time: c.time, fields: { ...c.fields } });
       c.repeat = ""; this.cards.push(n); next = n.id; this.changes.push({ card: n.id, project: n.project, by, day: this.today, what: "added", was: "", now: n.title });
     }
     return { ok: true, ...(next ? { id: next } : {}) };
@@ -191,10 +204,25 @@ export class LiveTasks {
     if (!this.P.mayPlan(c.project, by) && c.by !== by) return { ok: false, why: "role" };
     if (this.timeOf(id).length) return { ok: false, why: "tv_why_has_time" };
     for (const k of this.children(id)) k.parent = c.parent;
-    for (const x of this.cards) x.waits = x.waits.filter((w) => w !== id);
-    this.cards = this.cards.filter((x) => x.id !== id); this.notes = this.notes.filter((x) => x.card !== id); this.changes = this.changes.filter((x) => x.card !== id);
+    this.bin.push({ card: c, by, day: this.today }); this.cards = this.cards.filter((x) => x.id !== id);
     for (const [q, t] of this.timers) if (t.card === id) this.timers.delete(q);
     return { ok: true };
+  }
+  /** Brings a removed task back with its comments and history. */
+  restore(id: string, by: string): PfRes {
+    const i = this.bin.findIndex((x) => x.card.id === id), b = this.bin[i]; if (!b || !this.seesCard(b.card, by)) return { ok: false, why: "task" };
+    if (b.by !== by && !(b.card.project && this.P.mayPlan(b.card.project, by))) return { ok: false, why: "role" };
+    if (b.card.parent && !this.card(b.card.parent)) b.card.parent = null;
+    this.bin.splice(i, 1); this.cards.push(b.card); return { ok: true, id };
+  }
+  /** To another project, with the tasks below it. Not a task of the plan and not one with time on it: both belong to their project's money. */
+  moveTo(id: string, project: string, by: string): PfRes {
+    const c = this.card(id), p = this.P.project(project); if (!c || !p || c.project === p.id) return { ok: false, why: "project" };
+    const all = [c]; for (let i = 0; i < all.length; i++) all.push(...this.children(all[i]!.id));
+    if (all.some((x) => x.plan)) return { ok: false, why: "tv_why_plan_days" }; if (all.some((x) => this.timeOf(x.id).length)) return { ok: false, why: "tv_why_has_time" };
+    if (!this.mayChange(c, by) || !(this.P.mayPlan(p.id, by) || this.team(p.id).includes(by))) return { ok: false, why: "role" }; if (this.ended(p.id)) return { ok: false, why: "ended" };
+    const wbs = this.P.leaves(p.id).find((e) => !e.closed)?.code ?? "", was = this.P.project(c.project)?.name ?? ""; c.parent = null;
+    for (const x of all) { x.project = p.id; x.wbs = wbs; x.col = null; x.fields = {}; } this.put(c, by, "project", was, p.name); return { ok: true, value: all.length };
   }
   /** The same task again, with its steps, not yet begun. */
   copy(id: string, by: string): PfRes {
@@ -234,10 +262,10 @@ export class LiveTasks {
     c.waits = c.waits.filter((w) => w !== on); this.put(c, by, "waits", this.card(on)?.title ?? on, ""); return { ok: true };
   }
   note(id: string, text: string, mentions: readonly string[], guests: boolean, by: string): PfRes {
-    const c = this.card(id); if (!c || !this.sees(c.project, by)) return { ok: false, why: "task" };
+    const c = this.card(id); if (!c || !this.seesCard(c, by)) return { ok: false, why: "task" };
     const x = text.trim(); if (!x) return { ok: false, why: "dr_why_note" }; if (x.length > TKW.text_max) return { ok: false, why: "tv_why_limit" };
     if (guests && !c.guests) return { ok: false, why: "state" };
-    if (mentions.some((m) => !this.sees(c.project, m))) return { ok: false, why: "dl_why_person" };
+    if (mentions.some((m) => !this.seesCard(c, m))) return { ok: false, why: "dl_why_person" };
     const n = this.nid("TN"); this.notes.push({ id: n, card: id, by, day: this.today, text: x, mentions: [...new Set(mentions)], guests, back: false }); return { ok: true, id: n };
   }
   /** Only the writer takes a note back: its words go. */
@@ -251,12 +279,12 @@ export class LiveTasks {
   late(): Set<string> { return new Set(lateTasks(TKR, this.asRules(), dayNumber(this.today))); }
   atRisk(): Set<string> { return new Set(atRiskTasks(TKR, this.asRules(), dayNumber(this.today))); }
   mine(who: string): Record<string, TkCard[]> {
-    const m = myWork(TKR, this.asRules(this.cards.filter((c) => !this.ended(c.project) && this.sees(c.project, who))), who, dayNumber(this.today));
+    const m = myWork(TKR, this.asRules(this.cards.filter((c) => !this.ended(c.project) && this.seesCard(c, who))), who, dayNumber(this.today));
     return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.map((id) => this.card(id)!).sort((a, b) => (a.due ?? "9") < (b.due ?? "9") ? -1 : 1)]));
   }
   find(f: TkFilter, who: string): TkCard[] {
     this.sync(); const late = this.late(), risk = f.when === "risk" ? this.atRisk() : new Set<string>(), q = (f.text ?? "").trim().toLowerCase(), week = fromDayNumber(dayNumber(this.today) + TKR.my_work.week_days);
-    return this.cards.filter((c) => this.sees(c.project, who) && (!f.project || c.project === f.project) && (!f.owner || (f.owner === "-" ? !c.owner : c.owner === f.owner || c.helpers.includes(f.owner))) && (!f.state || c.state === f.state) && (!f.open || !tkOver(c))
+    return this.cards.filter((c) => this.seesCard(c, who) && (!f.project || c.project === f.project) && (!f.owner || (f.owner === "-" ? !c.owner : c.owner === f.owner || c.helpers.includes(f.owner))) && (!f.state || c.state === f.state) && (!f.open || !tkOver(c))
       && (!f.priority || c.priority === f.priority) && (!f.type || c.type === f.type) && (!f.tag || c.tags.includes(f.tag)) && (!q || `${c.title} ${c.text} ${c.tags.join(" ")}`.toLowerCase().includes(q))
       && (!f.when || (f.when === "late" ? late.has(c.id) : f.when === "risk" ? risk.has(c.id) : f.when === "none" ? !c.due : !!c.due && !tkOver(c) && c.due >= this.today && c.due < week)));
   }
@@ -274,7 +302,7 @@ export class LiveTasks {
   load(from: string, who: string): { person: string; planned: number; can: number; over: number; cards: number }[] {
     const a = dayNumber(from), b = a + 7, out = new Map<string, { planned: number; cards: number }>();
     for (const c of this.cards) {
-      if (tkOver(c) || !c.owner || !c.due || !c.estimate || !this.sees(c.project, who) || this.ended(c.project)) continue;
+      if (tkOver(c) || !c.owner || !c.due || !c.estimate || !this.seesCard(c, who) || this.ended(c.project)) continue;
       const e = dayNumber(c.due), s = Math.min(c.start ? dayNumber(c.start) : e, e), n = e - s + 1;
       let m = 0; for (let d = Math.max(s, a); d <= Math.min(e, b - 1); d++) { const i = d - s; m += Math.floor(c.estimate * (i + 1) / n) - Math.floor(c.estimate * i / n); }
       if (m) { const x = out.get(c.owner) ?? { planned: 0, cards: 0 }; x.planned += m; x.cards++; out.set(c.owner, x); }
@@ -284,7 +312,7 @@ export class LiveTasks {
   }
   /** What is new for a person: work given to them, mentions, notes on their work, and work that may start now. */
   news(who: string): TkNews[] {
-    const out: TkNews[] = [], ok = (c: TkCard | undefined): c is TkCard => !!c && this.sees(c.project, who);
+    const out: TkNews[] = [], ok = (c: TkCard | undefined): c is TkCard => !!c && this.seesCard(c, who);
     this.changes.forEach((x, i) => { const c = this.card(x.card); if (x.by === who || !ok(c)) return;
       if (x.what === "owner" && x.now === who) out.push({ card: c.id, project: c.project, by: x.by, day: x.day, what: "given", n: i });
       if (x.what === "state" && x.now === "done") for (const w of this.waiters(c.id)) if (w.owner === who && !tkOver(w) && !this.blockers(w).length) out.push({ card: w.id, project: w.project, by: x.by, day: x.day, what: "ready", n: i }); });
@@ -293,6 +321,70 @@ export class LiveTasks {
   }
   read(who: string, card?: string): void { const s = this.seen.get(who) ?? new Set<string>(); for (const x of this.news(who)) if (!card || x.card === card) s.add(`${x.what}${x.n}`); this.seen.set(who, s); }
   share(project: string): { done: number; all: number } { const l = this.cards.filter((c) => c.project === project && c.state !== "cancelled"); return { done: l.filter((c) => c.state === "done").length, all: l.length }; }
+
+  // ---- own fields, own columns, templates, saved filters and what a project is for ---------------------------------------------------
+  addField(project: string, name: string, kind: string, options: readonly string[], by: string): PfRes {
+    if (!this.P.mayPlan(project, by)) return { ok: false, why: "role" }; const l = this.fields.get(project) ?? [], n = name.trim(), o = [...new Set(options.map((x) => x.trim()).filter(Boolean))];
+    if (!n || n.length > 60) return { ok: false, why: "name" }; if (l.some((f) => f.name.toLowerCase() === n.toLowerCase())) return { ok: false, why: "prp_name_already_used_here" };
+    if (!TKW.field_kinds.includes(kind)) return { ok: false, why: "kind" }; if (kind === "choice" && o.length < 2) return { ok: false, why: "tv_why_options" }; if (l.length >= TKW.fields_max) return { ok: false, why: "tv_why_limit" };
+    const id = this.nid("TF"); this.fields.set(project, [...l, { id, name: n, kind, options: kind === "choice" ? o : [] }]); return { ok: true, id };
+  }
+  dropField(project: string, id: string, by: string): PfRes {
+    if (!this.P.mayPlan(project, by)) return { ok: false, why: "role" }; this.fields.set(project, (this.fields.get(project) ?? []).filter((f) => f.id !== id));
+    for (const c of this.cards) if (c.project === project) delete c.fields[id]; return { ok: true };
+  }
+  /** The board's columns: the project's own, or one for each state. */
+  columnsOf(project: string): TkColumn[] { return this.columns.get(project) ?? (["todo", "doing", "waiting", "done"] as const).map((s) => ({ id: s, name: "", state: s, limit: 0 })); }
+  colOf(c: TkCard): string { const l = this.columnsOf(c.project); return l.find((x) => x.id === c.col && x.state === c.state)?.id ?? l.find((x) => x.state === c.state)?.id ?? ""; }
+  /** Adds a column after the last one of its state. Every state keeps at least one, so no task ever falls off the board. */
+  addColumn(project: string, name: string, state: TkState, limit: number, by: string): PfRes {
+    if (!this.P.mayPlan(project, by)) return { ok: false, why: "role" }; const l = [...this.columnsOf(project)], n = name.trim(); if (!n || n.length > 40) return { ok: false, why: "name" };
+    if (state === "cancelled" || !Number.isSafeInteger(limit) || limit < 0 || limit > 999) return { ok: false, why: "tv_why_field" }; if (l.length >= TKW.columns_max) return { ok: false, why: "tv_why_limit" };
+    const id = this.nid("TO"); let at = l.length; l.forEach((x, i) => { if (x.state === state) at = i + 1; }); l.splice(at, 0, { id, name: n, state, limit }); this.columns.set(project, l); return { ok: true, id };
+  }
+  setLimit(project: string, col: string, limit: number, by: string): PfRes {
+    if (!this.P.mayPlan(project, by)) return { ok: false, why: "role" }; if (!Number.isSafeInteger(limit) || limit < 0 || limit > 999) return { ok: false, why: "tv_why_field" };
+    const l = this.columnsOf(project).map((x) => (x.id === col ? { ...x, limit } : x)); this.columns.set(project, l); return { ok: true };
+  }
+  dropColumn(project: string, col: string, by: string): PfRes {
+    if (!this.P.mayPlan(project, by)) return { ok: false, why: "role" }; const l = this.columnsOf(project), x = l.find((y) => y.id === col); if (!x) return { ok: false, why: "task" };
+    if (l.filter((y) => y.state === x.state).length < 2) return { ok: false, why: "state" }; this.columns.set(project, l.filter((y) => y.id !== col)); return { ok: true };
+  }
+  /** Puts a task in a column: the state follows the column, by the same checks as every other move. */
+  putIn(id: string, col: string, by: string): PfRes {
+    const c = this.card(id), x = c && this.columnsOf(c.project).find((y) => y.id === col); if (!c || !x) return { ok: false, why: "task" };
+    if (!this.mayChange(c, by)) return { ok: false, why: "role" }; if (this.colOf(c) === col) return { ok: true };
+    if (c.state !== x.state) { const r = this.move(id, x.state, by); if (!r.ok) return r; c.col = x.id; return r; } c.col = x.id; return { ok: true };
+  }
+  /** Keeps a project's tasks as a template: their order in days, never who did them. */
+  toTemplate(project: string, name: string, by: string): PfRes {
+    const p = this.P.project(project); if (!p || !this.P.mayPlan(p.id, by)) return { ok: false, why: "role" }; const n = name.trim(); if (!n) return { ok: false, why: "name" };
+    if (this.templates.some((t) => t.name.toLowerCase() === n.toLowerCase())) return { ok: false, why: "prp_name_already_used_here" };
+    this.sync(); const l = this.cards.filter((c) => c.project === p.id && c.state !== "cancelled"); if (!l.length) return { ok: false, why: "lines" };
+    const days = l.flatMap((c) => [c.start, c.due]).filter((d): d is string => !!d).map(dayNumber), a = days.length ? Math.min(...days) : dayNumber(p.start), at = (id: string): number => l.findIndex((c) => c.id === id);
+    const id = this.nid("TT"); this.templates.push({ id, name: n, tasks: l.map((c) => { const s = c.start ?? c.due, from = s ? dayNumber(s) - a : 0;
+      return { title: c.title, from, days: s && c.due ? dayNumber(c.due) - dayNumber(s) + 1 : 0, estimate: c.estimate, priority: c.priority, type: c.type, tags: [...c.tags], steps: c.steps.map((x) => x.text), waits: c.waits.map(at).filter((i) => i >= 0), parent: c.parent && at(c.parent) >= 0 ? at(c.parent) : null }; }) });
+    return { ok: true, id };
+  }
+  /** Fills a project from a template, counted from a day. */
+  fill(project: string, t: TkTemplate["tasks"], start: string, by: string): PfRes {
+    if (!this.P.mayPlan(project, by)) return { ok: false, why: "role" }; if (!tkDayOk(start)) return { ok: false, why: "day" }; const a = dayNumber(start), ids: string[] = [];
+    for (const x of t) { const r = this.add({ project, title: x.title, estimate: x.estimate, priority: x.priority, type: x.type, tags: x.tags, ...(x.days ? { start: fromDayNumber(a + x.from), due: fromDayNumber(a + x.from + x.days - 1) } : {}) }, by); if (!r.ok) return r; ids.push(r.id!); this.card(r.id!)!.steps = x.steps.map((s) => ({ text: s, done: false })); }
+    t.forEach((x, i) => { const c = this.card(ids[i]!)!; c.parent = x.parent === null ? null : ids[x.parent] ?? null; c.waits = x.waits.map((w) => ids[w]!).filter(Boolean); }); return { ok: true, value: ids.length };
+  }
+  save(name: string, f: Record<string, string>, by: string): PfRes {
+    const n = name.trim(), l = this.saved.filter((x) => x.who === by); if (!n) return { ok: false, why: "name" }; if (l.some((x) => x.name.toLowerCase() === n.toLowerCase())) return { ok: false, why: "prp_name_already_used_here" }; if (l.length >= TKW.filters_max) return { ok: false, why: "tv_why_limit" };
+    const id = this.nid("TS"); this.saved.push({ id, who: by, name: n, f: { ...f } }); return { ok: true, id };
+  }
+  unsave(id: string, by: string): void { this.saved = this.saved.filter((x) => x.id !== id || x.who !== by); }
+  setGoal(project: string, text: string, by: string): PfRes { if (!this.P.mayPlan(project, by)) return { ok: false, why: "role" }; if (text.length > TKW.text_max) return { ok: false, why: "tv_why_limit" }; this.goals.set(project, text.trim()); return { ok: true }; }
+  /** Open tasks at the end of each of the last days, today last. */
+  burn(project: string, days: number): { day: string; open: number }[] {
+    const t = dayNumber(this.today), l = this.cards.filter((c) => c.project === project && c.state !== "cancelled");
+    return Array.from({ length: days }, (_, i) => { const day = fromDayNumber(t - days + 1 + i); return { day, open: l.filter((c) => c.made <= day && !(c.state === "done" && c.doneOn && c.doneOn <= day)).length }; });
+  }
+  /** How many tasks for each owner, state or priority. */
+  count(list: readonly TkCard[], by: "state" | "owner" | "priority"): [string, number][] { const m = new Map<string, number>(); for (const c of list) { const k = c[by] ?? ""; m.set(k, (m.get(k) ?? 0) + 1); } return [...m].sort((a, b) => b[1] - a[1]); }
 
   // ---- the plan as it was agreed ------------------------------------------------------------------------------------------------
   /** Keeps the days as they are now, to see later what moved. */
@@ -392,3 +484,6 @@ export class LiveTasks {
   lastUpdate(project: string): TkUpdate | undefined { return [...this.updates].reverse().find((u) => u.project === project); }
 }
 function tkText(v: unknown): string { return v === null || v === undefined ? "" : Array.isArray(v) ? v.join(", ") : String(v); }
+export function tkFieldOk(f: TkField, v: string): boolean {
+  return f.kind === "number" ? /^-?\d{1,15}([.,]\d{1,6})?$/.test(v) : f.kind === "date" ? tkDayOk(v) : f.kind === "yesno" ? v === "1" || v === "0" : f.kind === "choice" ? f.options.includes(v) : v.length <= 500;
+}
