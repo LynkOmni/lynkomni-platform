@@ -27,6 +27,7 @@ import { qyDraftCheck, qyHard, qyWants } from "../src/queryhard.js";
 import { qyOldDay, qyReadHistory, qyTrails } from "../src/queryhist.js";
 import { qyFindTable, qyOpenFile, qyReadTable } from "../src/queryfile.js";
 import { qyFault, qyNorm } from "../src/querywords.js";
+import { qyInGroup } from "../src/querylive.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { LiveQuery, qyGoalState } from "../src/querylive.js";
 import { qsWorld } from "../src/querysample.js";
@@ -707,4 +708,20 @@ test("how soon a kind of fault is to be fixed is the business's own choice, for 
   const { v, w } = make(), q = w.live, S = w.site; v.page = "site"; const i = w.findings.findIndex((f) => f.level === "medium" && f.page.startsWith("http")), f = w.findings[i]!, same = w.findings.filter((x) => x.id === f.id); v.act(`aside:${i}`); assert.ok(v.draw().includes("How soon · On the whole website"));
   v.f["sasoon"] = "high"; v.act("soongo"); assert.equal(v.note!.ok, true); assert.ok(same.every((x) => x.level === "high" && x.usual === "medium")); assert.deepEqual(q.soon(S), { [f.id]: "high" }); assert.deepEqual(q.changes.at(-1)!.data, { site: S, id: f.id, level: "high" }); assert.ok(v.draw().includes("Kinds of faults where you chose yourself how soon: 1"));
   assert.deepEqual(LiveQuery.load(q.dump("Ama", S), S, () => 1).soon(S), { [f.id]: "high" }); v.act(`aside:${i}`); v.f["sasoon"] = "medium"; v.act("soongo"); assert.deepEqual(q.soon(S), {}); assert.ok(same.every((x) => x.level === "medium" && x.usual === undefined)); assert.equal(q.setSoon("Keza", S, f.id, "low", "medium").ok, false, "only an owner or a manager"); assert.ok(v.draw().includes("Robots file changed"));
+});
+test("single pages in an own group, a new name with everything that hangs on it, labels from a file and how often a question is put", () => {
+  const { v, w } = make(), q = w.live, site = w.site, plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""), last = (): { kind: string; data: unknown } => q.changes.at(-1)!;
+  assert.deepEqual(["/cakes", "/cakes/rye", "/easter", "/easter/2", "/cakes/old/1"].map((p) => qyInGroup(["/cakes", "=/easter", "-/cakes/old"], p)), [true, true, true, false, false]); assert.equal(q.bunch("Ama", site, "X", ["-/a"]).ok, false);
+  // a page picked by hand, and one left out
+  v.page = "site"; const name = q.bunches(site)[0]!.name; v.act(`bnopen:${name}`); assert.equal(v.f["bnname"], name); const p = "/contact"; v.f["bnpage"] = p; v.act("bnadd:one"); assert.ok(v.f["bnin"]!.split("\n").includes(`=${p}`)); v.act("bnadd:not"); assert.ok(v.f["bnin"]!.endsWith(`\n-${p}`) && !v.f["bnin"]!.includes(`=${p}`)); v.act("bunch"); assert.ok(plain(v.draw()).includes(`Without ${p}`));
+  // a new name for the group: its goal, checks and news go along
+  q.goals.set("g", { id: "g", site, kind: "group", word: name, target: 5, by_day: "2027-01-31" }); assert.equal(q.rule("Ama", site, `group:${name}`, "say", "Order").ok, true); q.setLimit("Ama", site, 3, name, 5);
+  v.f["nbfrom"] = name; v.f["nbto"] = "Sweet things"; v.act("newname:bunch"); assert.equal(v.note!.ok, true); assert.deepEqual(last(), { ...last(), kind: "rename", data: { site, what: "bunch", from: name, to: "Sweet things" } });
+  assert.ok(q.bunches(site).some((x) => x.name === "Sweet things") && !q.bunches(site).some((x) => x.name === name)); assert.equal(q.goals.get("g")!.word, "Sweet things"); assert.ok(q.rules(site).some((x) => x.part === "group:Sweet things")); assert.equal(q.tell(site).part, "Sweet things"); assert.equal(q.rename("Lina", site, "bunch", "Sweet things", "Z").ok, false); assert.deepEqual(q.rename("Ama", site, "bunch", "Sweet things", "Sweet things"), { ok: false, why: "already_done" });
+  // a label: a kept filter keeps working
+  const word = q.followed(site)[0]!; q.tag("Ama", site, word, "Old", true); q.keepView("Ama", site, "words", "Mine", { fitag: "Old", fifind: "Old" }); v.f["fitag"] = "Old"; v.f["ntfrom"] = "Old"; v.f["ntto"] = "New"; v.act("newname:tag"); assert.ok(q.tags(site, word).includes("New") && !q.allTags(site).includes("Old")); assert.equal(v.f["fitag"], "New"); assert.deepEqual(q.views(site).find((x) => x.name === "Mine")!.set, { fitag: "New", fifind: "Old" });
+  // labels in a file, for followed words only
+  v.act("go:setup"); v.f["rows"] = `Keyword,Tags,Volume\n${word},"Shop; Autumn",900\nnever followed,Lost,40`; v.act("rows"); const h = v.draw(); assert.ok(h.includes('data-qy="bringtags"') && h.includes('data-qcol="tags"')); v.act("bringtags"); assert.equal(plain(v.note!.text), "1 of 2 words got their labels. Only words you follow can have labels."); assert.deepEqual(["Autumn", "Shop"].map((x) => q.tags(site, word).includes(x)), [true, true]); assert.ok(!q.allTags(site).includes("Lost")); assert.deepEqual(last().data, { site, rows: [[word, ["Shop", "Autumn"]]] }); v.column("tags", -1); assert.ok(!v.draw().includes('data-qy="bringtags"'));
+  // every 4 weeks instead of every week: the need of a month goes down
+  v.page = "answers"; const need = (): number => Number(/Questions in a month: about ([\d,]+)/.exec(plain(v.draw()))![1]!.replace(",", "")), was = need(); v.f["xsevery"] = "28"; v.act("xsoften"); assert.equal((last().data as { every?: number }).every, 28); assert.ok(need() < was); assert.ok(v.draw().includes('<option value="28" selected')); v.f["xsevery"] = "7"; v.act("xsoften"); assert.equal(need(), was); assert.equal("every" in (last().data as object), false); assert.equal(q.askEvery("Ama", site, q.questions(site)[0]!.question, 10).ok, false);
 });

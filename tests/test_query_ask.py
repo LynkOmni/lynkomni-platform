@@ -96,6 +96,13 @@ class Ask(unittest.TestCase):
         self.a.step("m", T + 7 * Q.DAY); self.assertEqual(len([x for x in self.q.desk.noted("m", S) if x["assistant"].endswith("A")]), 1, "the same wrong answer is not noted twice"); self.go("corrected", assistant="Sample assistant A", fact="Price", day="2026-12-25"); self.s.say = {"How much is rye?": "It is 3,500."}; self.a.step("m", T + 14 * Q.DAY); self.assertEqual({x["state"] for x in self.q.desk.wrong("m", S)}, {"right_now"})
         self.assertNotEqual(self.q.db.execute("select max(text) from qy_answer").fetchone()[0], ""); self.a.step("m", T + 200 * Q.DAY); self.assertEqual(self.q.db.execute("select count(*) from qy_answer where text<>'' and day<'2027-01-31'").fetchone()[0], 0)
 
+    def test_how_often_each_question_is_asked(self):
+        """By hand, 28 days: A every week 4 times, B every 2 weeks 2, C every 4 weeks 1."""
+        for x in "ABC": self.go("question", question=x, fact=None)
+        self.on(); self.assertEqual([self.go("askwho", question=x, assistants=None, every=e) for x, e in (("A", 7), ("B", 14), ("C", 28), ("C", 10), ("C", "28"), ("C", True))], ["accepted"] * 3 + ["not_complete"] * 3)
+        self.assertEqual([x.get("every") for x in self.a.questions("m", S)], [None, 14, 28]); [self.a.step("m", T + d * Q.DAY) for d in range(28)]
+        self.assertEqual([sum(q == x for _, q in self.s.asked) for x in "ABC"], [4, 2, 1]); self.assertEqual(self.a.accounts("m", T, "other.example")[0]["elsewhere"], 7, "what the other websites need")
+
     def test_a_refused_key_stops_and_a_busy_one_waits(self):
         self.go("question", question="A", fact=None); self.on(); self.s.say = {"A": {"ok": False, "why": "busy"}}; self.assertEqual(self.a.step("m", T), 0); self.assertEqual(self.a.accounts("m", T)[0]["state"], "on"); self.s.say = {"A": {"ok": False, "why": "key"}}; self.a.step("m", T); self.assertEqual(self.a.accounts("m", T)[0]["state"], "key"); n = len(self.s.asked); self.a.step("m", T); self.assertEqual(len(self.s.asked), n)
         self.q.forget("m"); self.assertFalse([t for t in A.QueryAsk.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])

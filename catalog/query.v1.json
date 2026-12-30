@@ -244,7 +244,7 @@
   "rows": 50
  },
  "answers": {
-  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28, "groups_max": 20, "both_shown": 20,
+  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28, "groups_max": 20, "every": [7, 14, 28], "both_shown": 20,
   "repeat_min": 3,
   "weeks": 13,
   "again_days": 14,
@@ -3819,7 +3819,7 @@
   "near": 7,
   "rule": "Everything that happened, by day, the newest first: notes, changes on the own pages, checks, fixes put live and a search engine's own updates, beside the visits of as many whole days before and after. Only what is known already; never called a proof. Where a day was not counted, or the days after are not over, nothing is compared."
  },
- "views": {"address": "app.lynkomni.com/search-research#", "most": 40, "name_letters": 40, "value_letters": 120, "told": {"days": 7, "keys": 500, "key_letters": 400, "names": 10, "rule": "Only for a kept filter where a person asked for it: what the list showed is kept once a week, to say what newly fits and what no longer does. A list longer than the limit, or one of which the device holds only a part, is never compared. Switching it off deletes what was kept."}, "lists": {
+ "views": {"label_keys": ["fitag", "fitagtwo", "fitagno", "pltag"], "address": "app.lynkomni.com/search-research#", "most": 40, "name_letters": 40, "value_letters": 120, "told": {"days": 7, "keys": 500, "key_letters": 400, "names": 10, "rule": "Only for a kept filter where a person asked for it: what the list showed is kept once a week, to say what newly fits and what no longer does. A list longer than the limit, or one of which the device holds only a part, is never compared. Switching it off deletes what was kept."}, "lists": {
   "words": ["fifind", "filow", "fihigh", "ficlow", "fichigh", "fihas", "finot", "filevel", "fiwant", "fisize", "ficomp", "finame", "fitag", "fitagtwo", "fitagno", "filand", "fiorder"],
   "places": ["plorder", "pltag", "plstep", "plway", "plfront"], "links": ["lnstate", "lntime", "lnfind", "lnorder", "lnway", "lnform", "one"], "faults": ["fgtheme", "fglevel", "fgfind", "fgorder"], "pages": ["aporder", "apstate", "apfind", "fix"]},
   "rule": "The filters of one list kept under a name, for everybody of the team. Only what a person chose or typed there is kept, never what the list showed (apart from what 'told' says), so it always opens on the newest figures. A client's person does not see them."},
@@ -3828,7 +3828,7 @@
   "most": 20,
   "letters": 200,
   "begins_most": 20,
-  "rule": "Pages a business looks at together under a name of its own: every page whose address begins in one of the ways a person writes down, so a new page joins by itself. A page counts once in a group and may stand in several. Pages, visits and things to fix as everywhere else; visits from search only when every day of the stretch was read."
+  "rule": "Pages a business looks at together under a name of its own: every page whose address begins in one of the ways a person writes down, so a new page joins by itself. A line that begins with = is one single page, and one that begins with - leaves out every page whose address begins that way. A page counts once in a group and may stand in several. Pages, visits and things to fix as everywhere else; visits from search only when every day of the stretch was read."
  },
  "effort": {
   "small": ["title", "picture_no_words", "picture_words_long", "picture_words_file", "picture_empty", "link_broken", "link_out_broken", "link_moved", "link_empty", "link_vague", "link_space", "link_unsafe", "link_phone_wrong", "link_mail_wrong", "phone_not_tappable", "heading_empty", "main_heading_missing", "main_heading_long", "main_heading_same"],

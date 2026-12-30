@@ -20,7 +20,7 @@ WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
 LAND = r"([A-Z]{2}(:[^\W_][^:\n@<>]{0,39})?)?"                  # a country, or a city or region in it: "RW:Kigali"
-KINDS = {"wording": "research", "pins": "read", "cites": "research", "cites_out": "research", "cap": "approve", "refollow": "research", "home": "read", "scope": "approve", "rule": "research", "rule_out": "research", "bunch": "research", "bunch_out": "research", "view": "research", "view_out": "research", "view_tell": "research", "view_seen": "research", "aim": "research", "site_rest": "connect", "soon": "approve", "half": "draft", "matter": "research", "daily": "draft", "watching": "research", "askwho": "research", "tagrule": "research", "carry": "research", "wish": "research", "wish_out": "research", "lookat": "research", "board": "research", "board_out": "research", "apart": "research", "aside": "approve", "cut": "connect", "looked": "research", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "show_out": "approve", "pass_out": "research", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "advertiser": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "stall": "research", "stall_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "writing": "research", "writing_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
+KINDS = {"rename": "research", "tags": "research", "wording": "research", "pins": "read", "cites": "research", "cites_out": "research", "cap": "approve", "refollow": "research", "home": "read", "scope": "approve", "rule": "research", "rule_out": "research", "bunch": "research", "bunch_out": "research", "view": "research", "view_out": "research", "view_tell": "research", "view_seen": "research", "aim": "research", "site_rest": "connect", "soon": "approve", "half": "draft", "matter": "research", "daily": "draft", "watching": "research", "askwho": "research", "tagrule": "research", "carry": "research", "wish": "research", "wish_out": "research", "lookat": "research", "board": "research", "board_out": "research", "apart": "research", "aside": "approve", "cut": "connect", "looked": "research", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "show_out": "approve", "pass_out": "research", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "advertiser": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "stall": "research", "stall_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "writing": "research", "writing_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
 
 # One thing that two people may change while one of them is offline: the later change stays, whatever arrives last. Each kind names what makes
 # it one thing; taking away and adding are changes of the same thing. Facts, goals and fixes keep their own day or state.
@@ -322,6 +322,33 @@ class QueryKeep:
         if len(have | {tag}) > REG["hard"]["tags_most"]: raise Refused("plan_limit")
         s.db.execute("insert or ignore into qy_tag values(?,?,?,?)", (owner, site, w, tag)); s.anew(owner, site)
         return site
+
+    def _tags(s, owner, d, at, now):
+        """Labels that came with the words of a file, for words that are followed: [[word, [label]]]."""
+        site, H, rows = s._own(owner, d["site"]), REG["hard"], d["rows"]
+        if not isinstance(rows, list) or not 0 < len(rows) <= REG["label_rules"]["carry_most"] or any(not isinstance(r, list) or len(r) != 2 or not isinstance(r[0], str) or not isinstance(r[1], list) or any(not isinstance(t, str) or not 0 < len(" ".join(t.split())) <= H["tag_letters"] for t in r[1]) for r in rows): raise Refused("not_complete")
+        mine = {w for w, in s.db.execute("select word from qy_word where owner=? and site=?", (owner, site))}; ruled = {t for t, in s.db.execute("select tag from qy_tagrule where owner=? and site=?", (owner, site))}
+        have = ruled | {t for t, in s.db.execute("select distinct tag from qy_tag where owner=? and site=?", (owner, site))}
+        new = [(w, t) for r in rows if (w := norm(r[0])) in mine for t in (" ".join(x.split()) for x in r[1]) if t not in ruled]
+        if len(have | {t for _, t in new}) > H["tags_most"]: raise Refused("plan_limit")
+        s.db.executemany("insert or ignore into qy_tag values(?,?,?,?)", [(owner, site, w, t) for w, t in new]); s.anew(owner, site); return site
+
+    def _rename(s, owner, d, at, now):
+        """A label or an own group of pages gets a new name; its goals, checks, kept filters, trials and past go with it."""
+        site, old, new, tag = s._own(owner, d["site"]), d["from"], " ".join(str(d["to"]).split()), d["what"] == "tag"
+        if d["what"] not in ("tag", "bunch") or not new or len(new) > REG["hard"]["tag_letters"]: raise Refused("not_complete")
+        there = lambda n: any(s.db.execute(f"select 1 from {t} where owner=? and site=? and {c}=?", (owner, site, n)).fetchone() for t, c in ((("qy_tag", "tag"), ("qy_tagrule", "tag")) if tag else (("qy_bunch", "name"),)))
+        if not isinstance(old, str) or not there(old): raise Refused("not_found")
+        if there(new): raise Refused("already_done")
+        put = lambda t, c, a=old, b=new, more="": s.db.execute(f"update {t} set {c}=? where owner=? and site=? and {c}=?{more}", (b, owner, site, a))
+        if tag:
+            put("qy_tag", "tag"); put("qy_tagrule", "tag")
+            for l, n, v in s.db.execute("select list, name, chosen from qy_view where owner=? and site=?", (owner, site)).fetchall():
+                v = json.loads(v); w = {k: new if k in REG["views"]["label_keys"] and x == old else x for k, x in v.items()}
+                if w != v: s.db.execute("update qy_view set chosen=? where owner=? and site=? and list=? and name=?", (json.dumps(w), owner, site, l, n))
+        else:
+            put("qy_bunch", "name"); put("qy_half", "name"); put("qy_limit", "part"); put("qy_goal", "word", more=" and kind='group'"); put("qy_rule", "part", "group:" + old, "group:" + new)
+        s.anew(owner, site); return site
 
     # ---- labels that fill themselves (catalog "label_rules")
     def _tagrule(s, owner, d, at, now):

@@ -102,6 +102,11 @@ def alike_built(shapes):
     return out
 
 
+def in_group(begins, path):
+    """Whether a page belongs to an own group: its address begins in one of the ways, or it is one of the single pages (=), and nothing leaves it out (-)."""
+    return any(path == b[1:] if b[0] == "=" else path.startswith(b) for b in begins if b[0] != "-") and not any(path.startswith(b[1:]) for b in begins if b[0] == "-")
+
+
 class QueryCheck:
     TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_build", "qy_tongue", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy", "qy_weight", "qy_soon", "qy_phrase", "qy_counts", "qy_frame", "qy_daily", "qy_ms")
 
@@ -428,7 +433,7 @@ class QueryCheck:
         for i, part, how, words in s.db.execute("select id, part, how, words from qy_rule where owner=? and site=? order by id", (owner, site)).fetchall():
             if part.startswith("group:"):
                 g = s.db.execute("select begins from qy_bunch where owner=? and site=? and name=?", (owner, site, part[6:])).fetchone()
-                if not g or not path.startswith(tuple(json.loads(g[0]))): continue
+                if not g or not in_group(json.loads(g[0]), path): continue
                 part = ""
             out.append({"id": i, "part": part, "how": how, "words": words})
         return out

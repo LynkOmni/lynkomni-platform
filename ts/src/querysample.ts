@@ -4,7 +4,7 @@ import { QUERY_REG } from "./query.generated.js";
 import { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole } from "./querycheck.js";
 import type { QyFlow } from "./queryside.js";
 import type { QyFinding, QyPage } from "./querycheck.js";
-import { LiveQuery } from "./querylive.js";
+import { LiveQuery, qyInGroup } from "./querylive.js";
 import type { QyBunch, QyOwnRule } from "./querylive.js";
 import type { QyLink, QyOwnRow, QySeenRival } from "./queryown.js";
 import type { QyOpenWeb } from "./queryhist.js";
@@ -119,7 +119,7 @@ export function qsWorld(now: number): QsWorld {
   const past = new Date(Date.UTC(Number(rday(0).slice(0, 4)), Number(rday(0).slice(5, 7)) - 1, 0)).toISOString().slice(0, 7), top = (o: Record<string, number>): [string, number][] => Object.entries(o).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).slice(0, 5);
   for (const [i, p] of pages.entries()) Object.assign(p, { links: [27, 12, 9, 6][i] ?? 1, taps: Math.min(i, 2) && (i < 3 ? 1 : 2) });      // as the last check found them
   for (const [i, g] of live.bunches(site).entries()) { // counted from the sample's own pages; the weeks before and the search visits are made up
-    const inside = (p: string): boolean => g.begins.some((b) => p.startsWith(b)), visits = Object.entries(live.visitsOf(site, "page", rday(27))).filter(([p]) => inside(p)).reduce((n, x) => n + x[1], 0);
+    const inside = (p: string): boolean => qyInGroup(g.begins, p), visits = Object.entries(live.visitsOf(site, "page", rday(27))).filter(([p]) => inside(p)).reduce((n, x) => n + x[1], 0);
     Object.assign(g, { pages: pages.filter((p) => p.status === 200 && inside(new URL(p.address).pathname)).length, visits, before: Math.round(visits * (i ? 0.8 : 1.4)), search: Math.round(visits * 0.6), faults: findings.filter((f) => f.page.startsWith("http") && inside(new URL(f.page).pathname)).length, month: Math.round(visits * 0.95), health: i ? 71 : 88 }); }
   const made = (id: string, group: string, level: "high" | "medium" | "low", n: number): [QyFinding, number] => [{ id, group, level, page: `${QS_SITE}/`, count: 1 }, n];
   const paras = ["Rye bread baked every day", "We bake rye bread before six in the morning, with flour from a mill near Kigali.", "It keeps for five days in a cloth bag. Do not put it in the fridge.", "Order before noon and collect it the same day."], notes: QyPassed["remarks"] = [[2, "Please name the mill, people ask for it.", rday(2), 1, ""], [2, "We bake rye bread before six every morning, with flour from the mill in Musanze.", rday(1), 3, "new"], [0, "Good and short. A photo of the sliced bread would help.", rday(1), 2, ""]];
@@ -144,7 +144,7 @@ export function qsTable(w: QsWorld, lines: readonly string[]): QyTableRow[] {
     if (line.startsWith("text:")) return { line, kind: "text", text: (w.passed ?? []).find((x) => x.id === Number(line.slice(5)))?.parts.join("\n") ?? "" };
     if (line.startsWith("answers:")) { const q = line.slice(8), of = w.live.questions(w.site).find((x) => x.question === q); return { line, kind: "answers", question: q, list: of ? [["Assistant A", day(2), "Several bakeries in Kigali are known for good bread.\n\nAma's Bread is known for friendly staff and fresh rye loaves. Good Oven has long opening hours. (Sample answer)", [`${w.site}/rye`, "city-news.example/bread"], of.country ?? ""]] : [] }; }
     if (line.startsWith("beside:")) return { line, kind: "beside", site: line.slice(7), pages: [34, 35], live: [1, ["/easter"]], test: [2, ["/bread-school", "/bread-school/prices"]], differ: [2, [["/order", [["title", "Order bread", "Order bread for tomorrow"], ["desc", "Order by phone.", ""]]], ["/rye", [["words", "320", "510"]]]]], open: 3 };
-    const g = line.startsWith("group:") ? w.live.bunches(w.site).find((x) => x.name === line.slice(6)) : undefined, inside = (p: string): boolean => !!g?.begins.some((b) => p.startsWith(b));
+    const g = line.startsWith("group:") ? w.live.bunches(w.site).find((x) => x.name === line.slice(6)) : undefined, inside = (p: string): boolean => !!g && qyInGroup(g.begins, p);
     if (g) {
       const found = new Map<string, QyGroupAll["found"][number]>(); for (const f of w.findings) if (f.page.startsWith("http") && inside(new URL(f.page).pathname) && !w.live.isAside(w.site, f.id, f.page)) found.set(f.id, { ...f, count: (found.get(f.id)?.count ?? 0) + 1 });
       const last = new Date(Date.parse(`${w.today.slice(0, 7)}-01`)), at = (i: number): string => { const d = new Date(last); d.setUTCMonth(d.getUTCMonth() - i); return d.toISOString().slice(0, 7); }, m = g.month ?? 0;

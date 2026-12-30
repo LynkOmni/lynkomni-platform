@@ -7,7 +7,8 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from services import query as Q, query_ask as A, query_partners as P  # noqa: E402
+from services import query as Q
+from services import query_check as C, query_ask as A, query_partners as P  # noqa: E402
 from tests.test_query import platform  # noqa: E402
 
 T, S, F = 1798156800, "bakery.example", "https://bakery.example/"
@@ -149,6 +150,24 @@ class See(unittest.TestCase):
         for i in range(18): self.assertEqual(self.go("bunch", name=f"g{i}", begins=["/"]), "accepted")
         self.assertEqual([self.go("bunch", name="one more", begins=["/"]), self.go("bunch", name="Rye", begins=["/easter"]), self.go("bunch_out", name="no"), self.go("bunch_out", name="Cakes")], ["plan_limit", "accepted", "not_found", "accepted"]); self.assertEqual(next(x for x in self.s.bunches("m", S, day(0)) if x["name"] == "Rye")["begins"], ["/easter"])
         self.assertEqual([g["word"] for g in self.q.keep.goals("m", T)], ["Rye"], "the goal goes with its group"); self.q.forget("m"); self.assertEqual(db.execute("select count(*) from qy_bunch").fetchone(), (0,))
+
+    def test_single_pages_new_names_and_labels_of_a_file(self):
+        """By hand: the group holds /cakes and what begins so, /easter alone, and not /cakes/old. Visits: 7 + 3, not 5 (left out) and not 2 (/easter/2)."""
+        k, db, day = self.q.keep, self.q.db.execute, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T))
+        self.assertEqual([C.in_group(["/cakes", "=/easter", "-/cakes/old"], p) for p in ("/cakes", "/cakes/rye", "/easter", "/easter/2", "/cakes/old/1")], [True, True, True, False, False])
+        self.assertEqual({self.go("bunch", name="A", begins=b) for b in (["-/a"], ["=a"], ["=-/a"], ["=="], [""])}, {"not_complete"}); self.assertEqual(self.go("bunch", name="Cakes", begins=["/cakes", "=/easter", "-/cakes/old"]), "accepted")
+        for p, n in (("/cakes", 7), ("/cakes/old", 5), ("/easter", 3), ("/easter/2", 2)): db("insert into qy_visit(owner, site, day, page, source, device, visits) values('m',?,?,?,'search','phone',?)", (S, day, p, n))
+        self.assertEqual(self.s.bunches("m", S, day)[0]["visits"], 10); self.assertEqual(self.s.table("m", "staff", S, ["group:Cakes"], T)[0]["more"]["pages"], [["/cakes", 7, None], ["/easter", 3, None]])
+        # a new name, with everything that hangs on it
+        new = lambda what="bunch", role="staff", **d: self.go("rename", role=role, what=what, **d); self.n += 1; k.apply("m", "Ama", "owner", "phone", [{"seq": self.n, "at": T, "kind": "goal", "data": {"site": S, "by_day": "2027-01-31", "kind": "group", "word": "Cakes", "target": 9}}], T); self.go("limit", places=3, part="Cakes", least=5); self.go("rule", part="group:Cakes", how="say", words="Order")
+        self.assertEqual([new(role="viewer", **{"from": "Cakes", "to": "Sweet"}), new(**{"from": "No", "to": "Sweet"}), new(**{"from": "Cakes", "to": " "}), new(**{"from": "Cakes", "to": "x" * 41}), new(what="page", **{"from": "Cakes", "to": "B"}), new(**{"from": "Cakes", "to": " Sweet  things "}), new(**{"from": "Sweet things", "to": "Sweet things"})], ["not_allowed", "not_found", "not_complete", "not_complete", "not_complete", "accepted", "already_done"])
+        self.assertEqual([x["name"] for x in self.s.bunches("m", S, day)], ["Sweet things"]); self.assertEqual([(g["word"], g["now_x10"]) for g in k.goals("m", T)], [("Sweet things", 100)]); self.assertEqual(db("select part from qy_limit").fetchall(), [("Sweet things",)]); self.assertEqual(db("select part from qy_rule").fetchall(), [("group:Sweet things",)])
+        self.go("follow", words=["rye bread", "oat cake"]); self.go("tag", word="rye bread", tag="Bread", on=True); self.go("tagrule", tag="Oat", rule={"has": ["oat"], "least": None, "first": None, "begins": ""}); self.go("view", list="words", name="Mine", set={"fitag": "Bread", "fifind": "Bread"})
+        self.assertEqual([new("tag", **{"from": "Bread", "to": "Oat"}), new("tag", **{"from": "Bread", "to": "Loaves"}), new("tag", **{"from": "Oat", "to": "Oats"})], ["already_done", "accepted", "accepted"]); self.assertEqual(k.tags("m", S), {"rye bread": ["Loaves"], "oat cake": ["Oats"]}); self.assertEqual(k.label_rules("m", S)[0]["tag"], "Oats")
+        self.assertEqual(json.loads(db("select chosen from qy_view").fetchone()[0]), {"fitag": "Loaves", "fifind": "Bread"}, "a typed word is not a label")
+        # labels in a file: only for followed words, never for one with a rule
+        self.assertEqual([self.go("tags", rows=r) for r in ([], [["rye bread"]], [["rye bread", ["x" * 41]]], [["rye bread", [5]]])], ["not_complete"] * 4); self.assertEqual(self.go("tags", rows=[["Rye  Bread", ["Shop", "Oats"]], ["never followed", ["Lost"]]]), "accepted"); self.assertEqual(k.tags("m", S)["rye bread"], ["Loaves", "Shop"])
+        self.assertEqual(self.go("tags", rows=[["rye bread", [f"t{i}" for i in range(50)]]]), "plan_limit"); self.assertEqual(k.tags("m", S)["rye bread"], ["Loaves", "Shop"], "all or nothing")
 
     def test_pages_that_slowly_lose_visits(self):
         """Four stretches of 28 whole days, the oldest first; today never counts. Worked out by hand."""
