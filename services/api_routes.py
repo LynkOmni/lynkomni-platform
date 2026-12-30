@@ -11,6 +11,7 @@ from core import api_fields as F, developers as D, market as MK, stock_view, sur
 from people import common
 
 from core.tracking_pass import to_epcis
+from services.improvements import _own
 from services.contact_centre import APP, SAYS as CHAT_SAYS
 from services.sealed_codes import SAYS as SEAL_SAYS
 from services.track_passes import SAYS as PASS_SAYS
@@ -119,7 +120,7 @@ def register(p):
         r = p.books.prepare_journal(m, "manual", [[l["account"], l["debit_minor"], l["credit_minor"]] for l in b["lines"]], "api", b.get("date"))
         if "pending" not in r: raise RuntimeError("a journal from an app only ever waits for a person")
         return {"id": r["pending"], "state": r["state"]}
-    reads("accounting:books.read", lambda m, q: [{"id": e["event_id"], "kind": e["type"], "lines": [{"account": a, "debit_minor": x, "credit_minor": y} for a, x, y in e["lines"]]} for e in p.accountant.journal(m)])
+    reads("accounting:books.read", lambda m, q: [{"id": e["event_id"], "kind": e["type"], "currency": _own(p, m), "lines": [{"account": a, "debit_minor": x, "credit_minor": y} for a, x, y in e["lines"]]} for e in p.accountant.journal(m)])
     def report(fn):
         def f(m, method, path, body):
             if method != "GET": raise D.ApiError("wrong_method")

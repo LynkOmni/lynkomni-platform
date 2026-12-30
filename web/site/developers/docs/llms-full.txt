@@ -677,6 +677,12 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 
 Nothing here asks you to change your code.
 
+## 2026-12-30
+
+| Product | What it is | New |
+|---|---|---|
+| LynkAcc | Field | accounting:books.read (1) |
+
 ## 2026-12-29
 
 | Product | What it is | New |
@@ -1024,6 +1030,7 @@ curl -X POST "https://api.lynkomni.com/v1/accounting/journal" \
 |---|---|---|
 | id | text | No |
 | kind | text | No |
+| currency | text | No |
 | lines | list | No |
 
 ## accounting:books.read lines

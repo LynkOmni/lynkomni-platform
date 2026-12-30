@@ -62,7 +62,7 @@ export interface PaymentsPayments { id: string; sale: string | null; method: str
 export interface StockStock { id: string; quantity_thousandths: number; below_nothing: boolean; changed_at: number }
 export interface InvoicingInvoices { id: string; number: string; customer: string; state: string; currency: string; net_minor: number; tax_minor: number; total_minor: number; paid_minor: number; credited_minor: number; owed_minor: number; issued_at: number; due_at: number }
 export interface CrmContacts { id: string; kind: string; tags: unknown[]; fields: Record<string, unknown>; made_at: number }
-export interface AccountingBooks { id: string; kind: string; lines: AccountingBooksLines[] }
+export interface AccountingBooks { id: string; kind: string; currency: string; lines: AccountingBooksLines[] }
 export interface DocumentsFiles { id: string; kind: string; type: string; record_kind: string; record: string; version: number; size: number; sha256: string; on_hold: boolean }
 export interface HrStaff { id: string; kind: string; role: string; start_date: string; branch: string | null; department: string | null; left: boolean }
 export interface HrLeave { id: string; staff: string; kind: string; half_days: number; first_day: string; last_day: string; state: string }

@@ -36,6 +36,8 @@ export interface Memo { id: string; cls: "statistical" | "memorandum"; date: str
 /** One link of the audit chain: what was done, by whom and when, chained to the link before. */
 export interface AuditLink { n: number; action: string; ref: string; by: string; at: string; prev: string; hash: string }
 
+/** Every currency whose amounts do not have two decimals. */
+export const glOddDecimals = (): [string, number][] => Object.entries(DECIMALS).filter(([, d]) => d !== 2).sort(([a], [b]) => (a < b ? -1 : 1));
 export const glDecimals = (code: string): number | null => (code in DECIMALS ? DECIMALS[code]! : null);
 export const isCurrency = (code: string): boolean => glDecimals(code) !== null;
 const GL_DAY = /^\d{4}-\d{2}-\d{2}$/;

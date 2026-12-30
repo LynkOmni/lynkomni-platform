@@ -32,6 +32,7 @@ import { MK, MakerKit, mkKindOf, mkPassed } from "./makerkit.js";
 import type { MkCheck, MkProfile, MkUnit } from "./makerkit.js";
 import { HbView } from "./hubview.js";
 import { hintFor } from "./hints.js";
+import { SHEET_PROGRAMS, SHEET_SCOPES, sheetCode } from "./sheetlink.js";
 
 const DP_HUB = DEVELOPERS.hub;
 type Td = (k: string, v?: Record<string, string | number>) => string;
@@ -214,7 +215,15 @@ export class DpView {
   private connectedPage(): string {
     const shop = this.f["shop"] || DP_SHOPS[0]!.id, X = this.X;
     const cards = X.apps.filter((a) => this.hb.hub.inside(a.id, shop)).map((a) => { const g = X.gives(shop, a.id); return `<section class="of-form"><h2>${dpEsc(a.name)}</h2><p>${dpEsc(this.t("dp_last_look", { when: this.when(X.lastLook(shop, a.id)) }))}</p><ul class="rows dp-list" data-order="alpha">${a.scopes.map((s) => `<li data-label="${dpEsc(s)}">${this.scope(s)}<span class="dp-end">${this.btn(`${g.has(s) ? "deny" : "allow"}:${a.id}:${s}`, g.has(s) ? "dp_take_back" : "dp_allow", g.has(s) ? "secondary" : "primary")}</span></li>`).join("")}</ul>${this.connectedRules(a, shop)}</section>`; }).join("");
-    return `${this.top("dev_connected", false)}<div class="acl-form">${this.pick("dpMine", "shop", "of_entity_business", DP_SHOPS.map((s) => [s.id, s.name] as const))}</div>${cards || `<div class="of-empty"><p>${dpEsc(this.t("hb_no_apps"))}</p><div class="acl-acts">${this.btn("hub:list", "of_page_hub_find", "primary")}</div></div>`}`;
+    return `${this.top("dev_connected", false)}<div class="acl-form">${this.pick("dpMine", "shop", "of_entity_business", DP_SHOPS.map((s) => [s.id, s.name] as const))}</div>${cards || `<div class="of-empty"><p>${dpEsc(this.t("hb_no_apps"))}</p><div class="acl-acts">${this.btn("hub:list", "of_page_hub_find", "primary")}</div></div>`}${this.sheetBox(shop)}`;
+  }
+  /** The business's own figures in its spreadsheet: which ones, in which program, the steps and the text to paste. */
+  private sheetBox(shop: string): string {
+    const what = SHEET_SCOPES.includes(this.f["sheet_what"] ?? "") ? this.f["sheet_what"]! : "accounting:books.read", prog = SHEET_PROGRAMS.find((p) => p === this.f["sheet_in"]) ?? "Excel", excel = prog === "Excel";
+    this.f["sheet_what"] = what; this.f["sheet_in"] = prog;
+    const pick = `<div class="acl-form">${this.pick("dpSheetWhat", "sheet_what", "dp_sheet_what", SHEET_SCOPES.map((s) => [s, `${devApi(s.split(":")[0]!)?.name ?? ""} · ${s.split(":")[1]}`] as const))}${this.pick("dpSheetIn", "sheet_in", "dp_sheet_in", SHEET_PROGRAMS.map((p) => [p, p] as const))}</div>`;
+    const steps = ["dp_sheet_key", excel ? "dp_sheet_excel" : "dp_sheet_google", "dp_sheet_dots", excel ? "dp_sheet_again" : "dp_sheet_morning"].map((k) => `<li>${dpEsc(this.t(k))}</li>`).join("");
+    return this.box("dp_sheet", `${pick}<ol data-order="fixed" data-why="steps">${steps}</ol>${copyFieldHtml(this.t, { name: this.t("dp_sheet_code"), value: sheetCode(prog, what, shop), long: true, cls: "dp-code", id: "dpSheetOut" })}<p class="note">${dpEsc(this.t("dp_sheet_care"))}</p>`, "dp_sheet_rule");
   }
   /** What the app would do by itself here, each with its own yes. */
   private connectedRules(a: DevApp, shop: string): string {
@@ -225,7 +234,7 @@ export class DpView {
     if (page === "dev_docs") return `<h1>${dpEsc(this.t("of_page_dev_docs"))}</h1><p class="note">${dpEsc(this.t("dp_rule_dev_docs"))}</p>${this.doc ? `<div class="acl-acts">${this.btn("dx:go:", "dc_guides")}</div>${this.docs.page(this.dh, this.doc)}` : this.docs.home(this.dh)}`;
     if (page === "hub_find") return this.hb.findPage(); if (page === "hub_mine") return this.hb.minePage();
     const a = this.app; if (page === "dev_apps") return this.appsPage();
-    if (!a) return `${this.top(page, false)}<div class="of-empty"><p>${dpEsc(this.t("dp_none"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
+    if (!a) return `${this.top(page, false)}<div class="of-empty"><p>${dpEsc(this.t("dp_none"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>${page === "dev_connected" ? this.sheetBox(DP_SHOPS[0]!.id) : ""}`;
     return page === "dev_keys" ? this.keysPage(a) : page === "dev_requests" ? this.requestsPage(a) : page === "dev_try" ? this.tryPage(a) : page === "dev_devices" ? this.devicesPage() : page === "dev_places" ? this.placesPage(a) : page === "dev_record" ? this.recordPage(a) : page === "dev_agents" ? this.agentsPage(a) : page === "hub_show" ? this.hb.showPage(a) : page === "dev_rules" ? this.rulesPage(a) : page === "dev_file" ? this.filePage(a) : page === "dev_signin" ? this.signinPage(a) : page === "dev_notices" ? this.noticesPage(a) : page === "dev_usage" ? this.usagePage(a) : this.connectedPage();
   }
 

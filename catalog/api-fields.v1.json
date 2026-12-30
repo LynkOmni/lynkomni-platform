@@ -45,7 +45,7 @@
   "stock:stock.read": {"id": "text", "quantity_thousandths": "whole", "below_nothing": "yesno", "changed_at": "time"},
   "invoicing:invoices.read": {"id": "text", "number": "text", "customer": "text", "state": "text", "currency": "text", "net_minor": "money", "tax_minor": "money", "total_minor": "money", "paid_minor": "money", "credited_minor": "money", "owed_minor": "money", "issued_at": "time", "due_at": "time"},
   "crm:contacts.read": {"id": "text", "kind": "text", "tags": "list", "fields": "object", "made_at": "time"},
-  "accounting:books.read": {"id": "text", "kind": "text", "lines": "list"},
+  "accounting:books.read": {"id": "text", "kind": "text", "currency": "text", "lines": "list"},
   "documents:files.read": {"id": "text", "kind": "text", "type": "text", "record_kind": "text", "record": "text", "version": "whole", "size": "whole", "sha256": "text", "on_hold": "yesno"},
   "hr:staff.read": {"id": "text", "kind": "text", "role": "text", "start_date": "day", "branch": "text?", "department": "text?", "left": "yesno"},
   "hr:leave.read": {"id": "text", "staff": "text", "kind": "text", "half_days": "whole", "first_day": "day", "last_day": "day", "state": "text"},

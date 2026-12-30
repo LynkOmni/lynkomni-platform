@@ -452,6 +452,7 @@ class CrmContacts(TypedDict):
 class AccountingBooks(TypedDict):
     id: str
     kind: str
+    currency: str
     lines: list[AccountingBooksLines]
 class DocumentsFiles(TypedDict):
     id: str

@@ -880,9 +880,10 @@ type CrmContacts struct {
 	MadeAt int64          `json:"made_at"`
 }
 type AccountingBooks struct {
-	Id    string                 `json:"id"`
-	Kind  string                 `json:"kind"`
-	Lines []AccountingBooksLines `json:"lines"`
+	Id       string                 `json:"id"`
+	Kind     string                 `json:"kind"`
+	Currency string                 `json:"currency"`
+	Lines    []AccountingBooksLines `json:"lines"`
 }
 type DocumentsFiles struct {
 	Id         string `json:"id"`

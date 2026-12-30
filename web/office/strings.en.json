@@ -14358,5 +14358,17 @@
  "hb_copy_ready": "{name} now works on your practice copy.",
  "hb_terms_yes": "I have read the app's terms and agree.",
  "hb_w_terms": "Read the app's terms and tick the box first.",
- "hb_w_copy_many": "Too many practice copies at once. Stop one first."
+ "hb_w_copy_many": "Too many practice copies at once. Stop one first.",
+ "dp_sheet": "Your figures in a spreadsheet",
+ "dp_sheet_rule": "The spreadsheet fetches the figures from LynkOmni itself, as often as you like. It can only read them.",
+ "dp_sheet_what": "Which figures",
+ "dp_sheet_in": "Spreadsheet program",
+ "dp_sheet_key": "Make an app that has only this permission, and a key for it.",
+ "dp_sheet_excel": "In Excel, open a new blank query (Power Query), then its advanced editor, and paste the text there.",
+ "dp_sheet_google": "In Google Sheets, open Apps Script, paste the text there and run “update”.",
+ "dp_sheet_dots": "Put your key where the dots are.",
+ "dp_sheet_again": "For the newest figures, refresh the data in Excel.",
+ "dp_sheet_morning": "For new figures every morning, run “everyMorning” once.",
+ "dp_sheet_code": "Text to paste",
+ "dp_sheet_care": "The key is in the file. Anybody who gets the file can read these figures, so remove the key before you share it."
 }

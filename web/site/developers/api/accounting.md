@@ -44,6 +44,7 @@ curl -X POST "https://api.lynkomni.com/v1/accounting/journal" \
 |---|---|---|
 | id | text | No |
 | kind | text | No |
+| currency | text | No |
 | lines | list | No |
 
 ## accounting:books.read lines

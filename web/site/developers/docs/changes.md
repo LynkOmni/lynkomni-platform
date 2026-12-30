@@ -2,6 +2,12 @@
 
 Nothing here asks you to change your code.
 
+## 2026-12-30
+
+| Product | What it is | New |
+|---|---|---|
+| LynkAcc | Field | accounting:books.read (1) |
+
 ## 2026-12-29
 
 | Product | What it is | New |

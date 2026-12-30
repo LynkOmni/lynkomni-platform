@@ -119,6 +119,7 @@
   "field:accounting:books.read lines:account": "2026-12-24",
   "field:accounting:books.read lines:credit_minor": "2026-12-24",
   "field:accounting:books.read lines:debit_minor": "2026-12-24",
+  "field:accounting:books.read:currency": "2026-12-30",
   "field:accounting:books.read:id": "2026-12-24",
   "field:accounting:books.read:kind": "2026-12-24",
   "field:accounting:books.read:lines": "2026-12-24",

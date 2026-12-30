@@ -7813,6 +7813,13 @@
      "lynkomni": "A practice shop refuses the same fields in the same words and gives the same fields back as a real business; an agent, an automation and a batch are told before anything is sent",
      "built": true,
      "where": "core/api_fields.py, services/practice_places.py, ts/src/devfields.ts; tests/test_practice_places.py compares 90 requests one by one"
+    },
+    {
+     "id": "figures_in_a_spreadsheet",
+     "leader": "A live link from a spreadsheet program to the business's figures",
+     "lynkomni": "Any of 98 lists a business may read, live in Excel or Google Sheets: ready text for each, one row for each line, amounts in their own currency's decimals and never counted twice, read only, and nothing in a cell runs as a formula",
+     "built": true,
+     "where": "ts/src/sheetlink.ts, ts/src/devview.ts (Connected apps); ts/test/sheetlink.test.ts"
     }
    ],
    "tasks_target": 20,

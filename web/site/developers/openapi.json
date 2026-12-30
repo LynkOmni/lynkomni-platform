@@ -1787,6 +1787,9 @@
              "kind": {
               "type": "string"
              },
+             "currency": {
+              "type": "string"
+             },
              "lines": {
               "type": "array",
               "items": {
@@ -1813,6 +1816,7 @@
             "required": [
              "id",
              "kind",
+             "currency",
              "lines"
             ]
            }
@@ -1902,6 +1906,9 @@
           "kind": {
            "type": "string"
           },
+          "currency": {
+           "type": "string"
+          },
           "lines": {
            "type": "array",
            "items": {
@@ -1928,6 +1935,7 @@
          "required": [
           "id",
           "kind",
+          "currency",
           "lines"
          ]
         }
