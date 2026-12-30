@@ -72,7 +72,7 @@ test("titles and descriptions from one file become drafts, and every row left ou
   assert.equal(qyReadTitles("/a\tTitle one\tWords\n/b\tTitle two\tMore", "x.example")!.rows.length, 2);   // without a heading row
 });
 test("pages built alike, pages in other languages, and words by two labels or without one", () => {
-  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w; v.act("go:site"); const h = v.draw(); assert.match(h, /Pages that are built alike/); assert.match(h, /Your pages in other languages/); assert.match(h, /does not name the others/);
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w; v.act("go:site"); const h = v.draw(); assert.match(h, /Page templates/); assert.match(h, /Language versions \(hreflang\)/); assert.match(h, /does not name the others/);
   v.act("buildtask:0"); assert.equal(v.note!.ok, true); assert.match(v.draw(), new RegExp(W["qy_in_task"]!)); assert.ok(w.web!.builds!.rows.length);
   const r = (word: string, tags: string[]): never => ({ word, tags, low: null, high: null, price: 0, hard: null, want: "learn" }) as never, l = [r("a", ["x", "y"]), r("b", ["x"]), r("c", ["y"])];
   assert.deepEqual(qySift(l, { tag: "x", and: "y" } as never).map((x) => (x as { word: string }).word), ["a"]); assert.deepEqual(qySift(l, { without: "x" } as never).map((x) => (x as { word: string }).word), ["c"]);
@@ -140,7 +140,7 @@ test("own groups of questions, who is ahead, words beside names, and websites be
 });
 test("own pages and assistants, facts told right, groups beside the time before, and suggested groups", () => {
   const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); const h = plain();
-  assert.match(h, /<th scope="row">\/rye<\/th><td class="n" data-l="Read by AI robots">34<\/td><td class="n" data-l="Answers that use it">9<\/td><td class="n" data-l="Visits from AI">12<\/td>/); assert.match(h, /Right in 4 of 7 answers/); assert.match(h, /Last 28 days: 5 of 7\. The 28 days before: 3 of 6\./);
+  assert.match(h, /<th scope="row">\/rye<\/th><td class="n" data-l="Read by AI robots">34<\/td><td class="n" data-l="Citations">9<\/td><td class="n" data-l="AI traffic">12<\/td>/); assert.match(h, /Right in 4 of 7 answers/); assert.match(h, /Last 28 days: 5 of 7\. The 28 days before: 3 of 6\./);
   w.ai!.result!.paths!.rows[0]![1] = null; assert.match(plain(), /data-l="Read by AI robots">–</, "no log: nothing is said");
   q.addQuestions("Ama", S, ["Where is good oat bread?", "Who bakes oat bread at night?"], null); const at = plain(), i = Number(/data-qy="xsall:(\d+)" aria-label="Make this group: (?:[^"]*bread|oat[^"]*)"/.exec(at)?.[1]); assert.ok(i >= 0, "questions that share words are put forward"); q.log.length = 0; v.act(`xsall:${i}`);
   const g = q.questions(S).filter((x) => x.group && /bread|oat/.test(x.group)); assert.ok(g.length >= 2); assert.equal(plain().includes(`Make this group: ${g[0]!.group}"`), false, "a group that exists is not put forward again");
@@ -154,7 +154,7 @@ test("the own products for shops of search engines and AI assistants, only as th
 });
 test("what a person wants with a question, by its words and only in the languages of the own pages", () => {
   assert.deepEqual(["What is the best rye bread?", "How much is rye bread?", "Where can I buy the best rye?", "How is rye baked?", "Is stop sign bread real?"].map((x) => qyAim(x, ["en"])), ["compare", "buy", "compare", "know", "know"]); assert.deepEqual([qyAim("Quel est le prix du pain ?", ["fr"]), qyAim("Quel est le prix du pain ?", ["en"]), qyAim("パンの値段は", ["ja"]), qyAim("최고 빵집은?", ["ko"])], ["buy", "know", "buy", "compare"]);
-  const v = make(); v.act("go:answers"); assert.match(v.draw(), /What people want with your questions/);
+  const v = make(); v.act("go:answers"); assert.match(v.draw(), /Prompt intent/);
 });
 test("AI answers of chosen days, groups of names, parts of websites, who leads a group, and notes beside the weeks", () => {
   const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); let h = plain(); const boxOf = (): string | undefined => (v.note as { box?: string } | null)?.box;
@@ -224,18 +224,18 @@ test("a sentence of an own page is changed, seen before and after, and waits for
 });
 test("who is named beside whose website is the source, and own labels beside rivals", () => {
   const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, card = (h: string): string => v.draw().replace(/[\u2066-\u2069]/g, "").split(`<h2>${h}`)[1]?.split("</section>")[0]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ") ?? "";
-  v.act("go:answers"); const a = card("Who is named, and whose website is the source"); assert.match(a, /My website Named: In 9 of 15 answers · Own website as a source: In 5 of 15 answers · Other websites behind these answers: city-news\.example \(4\), forum\.example \(3\)/); assert.match(a, /Oven House Named: In 3 of 15 answers · Own website as a source: In 0 of 15/);
-  w.ai.result.cites = null; assert.equal(card("Who is named, and whose website is the source"), "", "nothing under five answers");
+  v.act("go:answers"); const a = card("Mentions and citations"); assert.match(a, /My website Named: In 9 of 15 answers · Own website as a source: In 5 of 15 answers · Other websites behind these answers: city-news\.example \(4\), forum\.example \(3\)/); assert.match(a, /Oven House Named: In 3 of 15 answers · Own website as a source: In 0 of 15/);
+  w.ai.result.cites = null; assert.equal(card("Mentions and citations"), "", "nothing under five answers");
   // By hand: of the words with one label, a rival counts only where its place and the own one are both known, so moving it from 1 to 90 turns "higher" into "lower".
   v.act("go:ranks"); const r = q.rivals(S)[0]!, tag = "By hand", at = (v as unknown as { tracked(): { word: string; now: number | null }[] }).tracked().filter((x) => x.now).map((x) => x.word), word = at[0]!, who = (v as unknown as { who: string }).who;
-  assert.ok(q.tag(who, S, word, tag, true).ok); q.bringRivalWords(who, S, r, [[word, 100, 1], ["a word nobody follows", 10, 1]]); const one = (): string => card("Your labels beside your rivals").split("By hand ")[1]?.slice(0, 80) ?? "";
+  assert.ok(q.tag(who, S, word, tag, true).ok); q.bringRivalWords(who, S, r, [[word, 100, 1], ["a word nobody follows", 10, 1]]); const one = (): string => card("Your labels beside your competitors").split("By hand ")[1]?.slice(0, 80) ?? "";
   const first = one(); q.bringRivalWords(who, S, r, [[word, 100, 90]]); assert.match(one(), /higher than you for 0, lower for 1/); q.bringRivalWords(who, S, r, [[word, 100, null]]); assert.equal(one(), "", "a place nobody knows says nothing"); assert.match(first, /for [01], lower for [01]/);
 });
 test("a topic in search and in AI answers beside each other, and round numbers of visits", () => {
   const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); const card = (): string => plain().split("Your topics in search and in AI answers")[1]!.split("</section>")[0]!.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); // By hand: only "Where can I buy rye bread in Kigali?" was asked (16 times, 11 name the business); "How much is rye bread in Kigali?" waits; places 1.2 on average.
   assert.match(card(), /Bestseller Average place: 19 .*No question for AI assistants about it yet/); assert.match(card(), /Loaves Average place: 1\.2 .*Visits: 402\. Before: 351\. · AI answers that name you: 11 of 16 · Questions: 2/);
   assert.equal(q.tag("Ama", S, "birthday cake kigali", "Bestseller", false).ok, true); assert.doesNotMatch(card(), /Bestseller/, "a label nothing carries is no topic");
-  v.act("go:home"); v.act("all:qy_nw"); assert.match(plain(), /1000 visits in 28 days/); assert.doesNotMatch(plain(), /500 visits in 28 days/); v.act("go:visitors"); const r = plain().split("Round numbers you reached")[1]!; assert.match(r, /1000 visits in 28 days/); assert.match(r, /250 visits from search in 28 days/); assert.match(r, /or before/);
+  v.act("go:home"); v.act("all:qy_nw"); assert.match(plain(), /1000 visits in 28 days/); assert.doesNotMatch(plain(), /500 visits in 28 days/); v.act("go:visitors"); const r = plain().split("Milestones")[1]!; assert.match(r, /1000 visits in 28 days/); assert.match(r, /250 visits from search in 28 days/); assert.match(r, /or before/);
 });
 test("what people look for on a kind of page, a question that rests, and the text as a file", () => {
   const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.f["ppword"] = "rye bread"; v.act("go:words"); let h = plain();
@@ -273,7 +273,7 @@ test("before and after one page, by hand", () => {
   v.f["erpage"] = "/cakes"; h = plain(); part = h.slice(h.indexOf("Before and after one page")); assert.match(part, /<span>\/<\/span><b>9 · 100%<\/b>[\s\S]*?Where people go next<\/h3><ul class="qv-bars"><li><span>\/rye<\/span><b>10 · 100%/);
 });
 test("kinds of pages assistants use, read for one question, and a page planned for it", () => {
-  const v = make(), plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""), part = (): string => { const h = plain(), i = h.indexOf("Kinds of pages that assistants use"); return h.slice(i, i + 3500); }; v.act("go:answers"); assert.match(part(), /<span>One product<\/span><b>1<\/b><i style="inline-size:100%/, "one of the five was read for a word already"); assert.match(part(), /Not read yet: 4/); assert.doesNotMatch(part().split("</section>")[0]!, /Plan a page that answers/);
+  const v = make(), plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""), part = (): string => { const h = plain(), i = h.indexOf("Cited page types"); return h.slice(i, i + 3500); }; v.act("go:answers"); assert.match(part(), /<span>One product<\/span><b>1<\/b><i style="inline-size:100%/, "one of the five was read for a word already"); assert.match(part(), /Not read yet: 4/); assert.doesNotMatch(part().split("</section>")[0]!, /Plan a page that answers/);
   v.act("etread"); const h = part(); assert.match(h, /Not read yet: 2/, "three pages belong to the question"); assert.match(h, /<span>List of products<\/span><b>1<\/b><i style="inline-size:33%/); assert.match(h, /Plan a page that answers this question/);
   v.act("etplan"); const w = plain(); assert.match(w, /<option value="where can i buy rye bread in kigali" selected>/); assert.match(w, /prices · on 3 pages/, "the plan is made from the pages the assistants use");
 });
@@ -291,8 +291,8 @@ test("Google's file by countries and devices in the reader's own language, and t
   assert.deepEqual(qyReadSeen(f("Pays,Clics,Impressions,CTR", "Rwanda,48,2310,2.08%", "États-Unis,1,50,2%", "Région inconnue,0,3,0%"), S), { kind: "gland", day: null, rows: [["RW", 2310, 48], ["US", 50, 1], ["ZZ", 3, 0]], out: 0 });
   assert.deepEqual(qyReadSeen(f("Gerät;Klicks;Impressionen;CTR", "Mobil;41;2260;1,81 %", "Computer;17;610;2,79 %", "Tablet;2;70;2,86 %"), S), { kind: "gdev", day: null, rows: [["phone", 2260, 41], ["computer", 610, 17], ["tablet", 70, 2]], out: 0 }); assert.deepEqual((qyReadSeen(f("デバイス,クリック数,表示回数,CTR", "モバイル,1,100,1%", "パソコン,1,50,2%"), S) as { rows: unknown }).rows, [["phone", 100, 1], ["computer", 50, 1]]);
   assert.deepEqual((qyReadSeen(f("Country,Clicks,Impressions,CTR", "Japan,1,100,1%"), S) as { kind: string }).kind, "gland", "one country is still a country");
-  const v = make(), plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); let h = plain(); h = h.slice(h.indexOf("Your pages in Google's AI answers")); assert.match(h, /Countries<\/h3>.*?<b>(RW|Rwanda)<\/b><span>Shown: 2310 · Clicks: 48 \(2\.1%\)/s); assert.match(h, /What they use<\/h3>.*?<b>Mobile<\/b><span>Shown: 2260/s);
-  assert.doesNotMatch(plain(), /Words assistants use for this question/); v.act("xaread"); assert.match(plain(), /Words assistants use for this question<\/h3><p class="qv-sub">From at least 3 answers[^<]*<\/p>.*?<b>opening hours<\/b><span>In 4 of 5 answers · Not on your page \/rye<.*?<b>fresh<\/b><span>In 4 of 5 answers · On your page \/rye</s);
+  const v = make(), plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); let h = plain(); h = h.slice(h.indexOf("Your pages in Google's AI answers")); assert.match(h, /Countries<\/h3>.*?<b>(RW|Rwanda)<\/b><span>Shown: 2310 · Clicks: 48 \(2\.1%\)/s); assert.match(h, /Devices<\/h3>.*?<b>Mobile<\/b><span>Shown: 2260/s);
+  assert.doesNotMatch(plain(), /Terms used in AI answers/); v.act("xaread"); assert.match(plain(), /Terms used in AI answers<\/h3><p class="qv-sub">From at least 3 answers[^<]*<\/p>.*?<b>opening hours<\/b><span>In 4 of 5 answers · Not on your page \/rye<.*?<b>fresh<\/b><span>In 4 of 5 answers · On your page \/rye</s);
 });
 
 test("a question a person typed is kept for the whole team and answered anew each time", () => {
