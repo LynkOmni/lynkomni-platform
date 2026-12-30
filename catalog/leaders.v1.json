@@ -8900,6 +8900,41 @@
      "lynkomni": "The Saved posts screen in the LynkOmni app: saved posts open offline with their facts as saved; online again a corrected post is fetched afresh and a moved one says where it went; kept only on the device",
      "built": true,
      "where": "ts/src/savedposts.ts SavedShelf, spListHtml, spReadHtml; account.lynkomni.com/saved"
+    },
+    {
+     "id": "marks_parts",
+     "leader": "Bold, italic, links, buttons and tables in the editor",
+     "lynkomni": "Bold, italic, a button and a table that turns into cards on a phone; every link and button is chosen from our own pages, so none is broken",
+     "built": true,
+     "where": "ts/src/blogedit.ts, ts/src/bloglive.ts; tests ts/test/blogmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "preview_all",
+     "leader": "Preview on a phone and a computer",
+     "lynkomni": "Preview before publishing on a phone and a computer, in every language",
+     "built": true,
+     "where": "ts/src/blogedit.ts, ts/src/bloglive.ts; tests ts/test/blogmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "versions_notes",
+     "leader": "Revisions that can be compared and restored; notes through add-ons",
+     "lynkomni": "Each change keeps the words before it, shows what went and what came, and goes back; a published post only by a correction a second person approves; the team's notes never reach the page",
+     "built": true,
+     "where": "ts/src/blogedit.ts, ts/src/bloglive.ts; tests ts/test/blogmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "bin",
+     "leader": "Bin for 30 days",
+     "lynkomni": "A deleted draft waits 30 days; a published post is never deleted, its address leads on to a page the team chooses",
+     "built": true,
+     "where": "ts/src/blogedit.ts, ts/src/bloglive.ts; tests ts/test/blogmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "translation_fix",
+     "leader": "Languages through an add-on",
+     "lynkomni": "The team corrects any sentence in any language, and readers see it at once",
+     "built": true,
+     "where": "ts/src/blogedit.ts, ts/src/bloglive.ts; tests ts/test/blogmore.test.ts (EVERY OPTION, December 2026)"
     }
    ],
    "tasks_target": 20,

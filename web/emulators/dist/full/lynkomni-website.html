@@ -2,7 +2,7 @@
 <html lang="en" data-view="site">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ud9sRsKSCgLzoR9X4PWZeZc4o+2jbPAbjH6ZVoWB5i0=' 'sha256-2/Qom0fcj2e6hJaK6MmUGDSRv1FQf7UGLq6ZdowG+fA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WSML8aoLSmgrpwflEI8Mfgji4Zumx/CBbvwgiA0sd24=' 'sha256-2/Qom0fcj2e6hJaK6MmUGDSRv1FQf7UGLq6ZdowG+fA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -13836,7 +13836,7 @@ catch {
     return new Date(ms).toISOString();
 } };
 const bePerson = (D, id) => D.blog.staff.find((s) => s.id === id)?.name ?? id;
-const beSelect = (label, attr, opts, val, dis = "", order = "") => `<label class="field"><span>${esc(label)}</span><select data-in="${attr}"${order}${dis}>${opts.map(([v, w]) => `<option value="${esc(v)}"${v === val ? " selected" : ""}${v === "" ? ' data-place="first"' : ""}>${esc(w)}</option>`).join("")}</select></label>`;
+const beSelect = (label, attr, opts, val, dis = "", order = "") => `<label class="field"><span>${esc(label)}</span><select data-in="${attr}"${dis || order}>${opts.map(([v, w]) => `<option value="${esc(v)}"${v === val ? " selected" : ""}${v === "" ? ' data-place="first"' : ""}>${esc(w)}</option>`).join("")}</select></label>`;
 function blInl(P, s) {
     return blMarks(s).map((x) => x.m === "link" ? (x.href.startsWith("/") ? link(x.href, esc(x.text)) : P.out ? P.out(x.href, x.text) : `${esc(x.text)} <code lang="en" dir="ltr">${esc(x.href.replace(/^https:\/\//, ""))}</code>`) : x.m === "bold" ? `<strong>${esc(x.text)}</strong>` : x.m === "italic" ? `<em>${esc(x.text)}</em>` : esc(x.text)).join("");
 }

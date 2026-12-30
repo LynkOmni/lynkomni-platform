@@ -17,7 +17,7 @@ export interface BlogDeskMore {
 const BE_NONE: BlogDeskMore = {};
 const beDay = (D: Desk, ms: number): string => { try { return new Intl.DateTimeFormat(D.locale, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(ms); } catch { return new Date(ms).toISOString(); } };
 const bePerson = (D: Desk, id: string): string => D.blog.staff.find((s) => s.id === id)?.name ?? id;
-const beSelect = (label: string, attr: string, opts: [string, string][], val: string, dis = "", order = ""): string => `<label class="field"><span>${esc(label)}</span><select data-in="${attr}"${order}${dis}>${opts.map(([v, w]) => `<option value="${esc(v)}"${v === val ? " selected" : ""}${v === "" ? ' data-place="first"' : ""}>${esc(w)}</option>`).join("")}</select></label>`;
+const beSelect = (label: string, attr: string, opts: [string, string][], val: string, dis = "", order = ""): string => `<label class="field"><span>${esc(label)}</span><select data-in="${attr}"${dis || order}>${opts.map(([v, w]) => `<option value="${esc(v)}"${v === val ? " selected" : ""}${v === "" ? ' data-place="first"' : ""}>${esc(w)}</option>`).join("")}</select></label>`;
 
 /** A text with its marks drawn: bold, italic and links; a link to another website only where the page may draw one. */
 export function blInl(P: BlogPage, s: string): string {
