@@ -36,7 +36,7 @@
   "mdp_r_unit_problem": "בעיה ברכב",
   "mdp_r_unsafe_place": "מקום לא בטוח",
   "mdp_s_arrived": "הגיע",
-  "mdp_s_offered": "הוצעה לך",
+  "mdp_s_offered": "הוצעה לכם",
   "mdp_s_on_the_way": "בדרך",
   "mdp_save_check": "שמירת הבדיקה",
   "mdp_service_due": "הגיע זמן הטיפול",
@@ -45,7 +45,7 @@
   "mdp_today": "היום",
   "mdp_unsafe": "לא בטוח",
   "mdp_unsafe_note": "אין לנהוג ברכב זה. הוא נשאר במקום עד שיתוקן ומנהל יאשר אותו.",
-  "mdp_vehicle": "הרכב שלך",
+  "mdp_vehicle": "הרכב שלכם",
   "title": "טלפון הנהג של LynkMotion"
  }
 }

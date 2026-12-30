@@ -7,7 +7,7 @@
  "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "לרשום שוב",
-  "ma_answer": "התשובה שלך",
+  "ma_answer": "התשובה שלכם",
   "ma_answer_hint": "הבדיקה הייתה שלילית",
   "ma_ending": "עומד להיגמר",
   "ma_go": "להמשיך",
@@ -129,7 +129,7 @@
   "rx_waits_doctor": "ממתין לתשובת הרופא",
   "rx_wrong_pack": "זו אריזה אחרת. אין להשתמש בה.",
   "rx_yes_door": "התקבלה הסכמה למשלוח",
-  "rx_your_question": "השאלה שלך",
+  "rx_your_question": "השאלה שלכם",
   "title": "בית מרקחת"
  }
 }
