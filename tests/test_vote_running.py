@@ -51,7 +51,8 @@ class Running(Base):
         self.v.open("m1", self.vid); self.t += 2 * DAY
         for ref, x in zip(("M1", "M2", "M3", "M4", "M5"), ([0, 1, 0], [0, 1, 0], [0, 1, 0], [1, 0, 0], [1, 0, 0])): self.cast(self.codes[ref], x)
         self.assertEqual([self.do("step_back", "main", "Zed", "She moved").get("refused"), self.do("step_back", "main", "Ben", "He moved away").get("refused"), self.do("answer_step", True).get("refused"), self.do("answer_step", True, by="Paul", role="manager")], ["state", None, "two_people", {}])
-        self.assertEqual(self.do("step_back", "main", "Ben", "Again").get("refused"), "state"); got = self.tally(); self.assertEqual((got["winners"], got["totals"], got["stepped_back"]), (["Ama"], {"Ama": 2, "Cy": 0}, {"Ben": 3}))
+        self.assertEqual(self.do("step_back", "main", "Ben", "Again").get("refused"), "state"); got = self.tally(); self.assertEqual((got["winners"], got["totals"], got["stepped_back"]), (["Ama"], {"Ama": 2, "Cy": 0}, {"Ben": 3})); lines = [json.dumps(x) for x in self.v.record(self.vid)]
+        out = subprocess.run(["node", os.path.join(ROOT, "web/site/developers/vote-check/check-vote.mjs"), "/dev/stdin"], input="\n".join(lines), capture_output=True, text=True); self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
     def test_an_order_moves_up_when_a_name_steps_back(self):
         self.make("irv"); self.v.open("m1", self.vid); self.t += 2 * DAY
@@ -67,6 +68,14 @@ class Running(Base):
         with self.assertRaises(PermissionError): self.r.book("m1", self.vid, "staff", "Vic")
         rows = b["lines"]; rows[1]["words"] = "x"; self.r.lines.put(self.vid, {"rows": rows}); self.assertEqual(self.r.book("m1", self.vid, "owner", "Olga")["wrong"], 2)
         self.assertEqual([self.do("put_away"), self.r.list("m1"), self.r.list("m1", True), self.do("put_away", False)], [{}, [], [self.vid], {}])
+
+    def test_a_question_only_for_some_voters(self):
+        self.make(more=[{"method": "plurality", "candidates": ["Kay", "Lee"], "only": ["north"]}]); self.assertEqual([x for x in self.p.vote_desk.look("m1", self.vid, now=self.t) if x["what"] in ("few_asked", "no_question")], [{"what": "few_asked", "n": 1}])
+        self.v.open("m1", self.vid); self.t += 2 * DAY; o = [self.p.vote_voter.open("m1", self.vid, self.codes[r]) for r in ("M1", "M5")]; self.assertEqual([[q["id"] for q in x["questions"]] for x in o], [["main", "q2"], ["main"]]); v = self.v.votes.get(self.vid); lock = lambda code, values: V.public_ballot(V.lock_ballot(self.v.key(v), self.vid, self.v.ballot_contests("m1", self.vid, code), values, self.rng))
+        with self.assertRaises(ValueError): self.v.cast("m1", self.vid, self.codes["M5"], lock(self.codes["M1"], [[1, 0, 0], [1, 0]]))
+        for ref, x in (("M1", [[1, 0, 0], [1, 0]]), ("M2", [[1, 0, 0], [0, 1]]), ("M3", [[0, 1, 0], [0, 1]]), ("M5", [[0, 1, 0]]), ("M6", [[0, 1, 0]])): self.v.cast("m1", self.vid, self.codes[ref], lock(self.codes[ref], x))
+        got = self.tally()["questions"]; self.assertEqual([(x["winners"], x["totals"]) for x in got], [(["Ben"], {"Ama": 2, "Ben": 3, "Cy": 0}), (["Lee"], {"Kay": 1, "Lee": 2})]); lines = [json.dumps(x) for x in self.v.record(self.vid)]; self.assertEqual(json.loads(lines[0])["asked"], [6, 4])
+        out = subprocess.run(["node", os.path.join(ROOT, "web/site/developers/vote-check/check-vote.mjs"), "/dev/stdin"], input="\n".join(lines), capture_output=True, text=True); self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
     def test_the_days_never_point_at_somebody(self):
         self.make(people=20); self.v.open("m1", self.vid)

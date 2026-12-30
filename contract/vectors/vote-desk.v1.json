@@ -493,6 +493,91 @@
    ]
   },
   {
+   "name": "only",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true,
+    "only": [
+     4,
+     1
+    ]
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "no_question",
+     "n": 4
+    },
+    {
+     "what": "few_asked",
+     "n": 1
+    }
+   ]
+  },
+  {
    "name": "times",
    "vote": {
     "choices": [

@@ -44,7 +44,21 @@ def contest(q, cid="main", weight=1):
 def questions(rules):
     """The questions of a vote, the first one from the vote's own rules."""
     first = {k: v for k, v in rules.items() if k not in ("more", "contests")}
-    return [{**first, "id": "main"}] + [{**first, "least": None, "most": None, "top": None, "points": None, "costs": None, "budget_total": None, "seats": 1, "blank": False, "majority": "simple", **q} for q in rules.get("more") or []]
+    return [{**first, "id": "main"}] + [{**first, "least": None, "most": None, "top": None, "points": None, "costs": None, "budget_total": None, "seats": 1, "blank": False, "majority": "simple", "only": None, **q} for q in rules.get("more") or []]
+
+
+def _k(x): return _t(x).casefold()
+def asked(qs, group):
+    """The questions this voter is asked: all of them, or only those for their group."""
+    return [q for q in qs if not q.get("only") or _k(group) in {_k(g) for g in q["only"]}]
+def only_problem(qs, roll):
+    """(how many voters have no question at all, how many questions fewer than five are asked). roll: their groups."""
+    if not any(q.get("only") for q in qs): return 0, 0
+    counts = [sum(1 for g in roll if asked([q], g)) for q in qs]
+    return sum(1 for g in roll if not asked(qs, g)), sum(1 for q, n in zip(qs, counts) if q.get("only") and n < REG["small_group_min"])
+def seated(people, seats):
+    """The people of a list who are in, from the top of the list as it stood on the ballot."""
+    return [_t(x) for x in (people or []) if _t(x)][:max(0, seats)]
 
 
 def contests(rules): return [contest(q, q["id"]) for q in questions(rules)]
@@ -75,6 +89,7 @@ def show_problems(show, qs):
             if len(str(y.get("about") or "").strip()) > L["about"]: out.append([i, n, "about", "long"])
             if _t(y.get("video")) and not web_page(y["video"]): out.append([i, n, "video", "address"])
             if len(_t((y.get("paper") or {}).get("name"))) > L["paper"]: out.append([i, n, "paper", "long"])
+            if len(y.get("people") or []) > B["most_people"] or any(len(_t(z)) > L["person"] for z in y.get("people") or []): out.append([i, n, "people", "long"])
     return out
 
 

@@ -529,6 +529,7 @@
    "closes_first",
    "opened_late",
    "empty_roll",
+   "no_question",
    "same_ref",
    "few_trustees",
    "same_trustee",
@@ -547,6 +548,7 @@
    "no_contact",
    "same_contact",
    "small_group",
+   "few_asked",
    "share_shows",
    "not_tested"
   ],
@@ -588,7 +590,8 @@
    "words": 1500,
    "note": 1500,
    "about": 600,
-   "paper": 120
+   "paper": 120,
+   "person": 120
   },
   "order_ways": [
    "each",
@@ -614,7 +617,10 @@
     "rank"
    ]
   },
-  "paper_mb": 10
+  "paper_mb": 10,
+  "most_people": 50,
+  "lists_rule": "A name on the ballot may be a list or a team: its people stand under it in their own order, and as many as the list wins are in, from the top.",
+  "only_rule": "A question may be only for some groups of the voter list. The public list then shows how many questions a ballot held, so a question that fewer than five voters are asked is warned about."
  },
  "forward": {
   "agreed": "Every option on screen (owner, 29 December 2026), LynkVote piece 2.",

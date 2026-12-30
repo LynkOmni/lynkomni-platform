@@ -54,11 +54,11 @@ class VoterSide:
     # ---- opening the link ------------------------------------------------------------------------------------------------------------
     def open(s, m, vid, code, now=None):
         """What the voter's page needs, and nothing about the voter: the rules, the key to lock with, when, and whether they voted."""
-        v, x = s._voter(m, vid, code); r = v["rules"]; now = s._now(now)
+        v, x = s._voter(m, vid, code); r = v["rules"]; now = s._now(now); mine = BL.asked(BL.questions(r), s.v._place(v, x["ref"])["group"])
         when = R.window(r.get("opens_at"), r.get("closes_at"), now, r.get("early_from"), r.get("early_groups") or (), s.v._place(v, x["ref"])["group"])
         return {"vote": v["public_id"], "kind": r["kind"], "method": r["method"], "ballot": REG["methods"][r["method"]]["ballot"], "candidates": r["candidates"], "when": when if v["state"] == "open" else "soon" if v["state"] in ("set_up", "roll_ready") else "closed",
                 "opens_at": r.get("opens_at"), "closes_at": r.get("closes_at"), "voted": x["used"] is True, "again": bool(r["vote_again"]), "blank": bool(r.get("blank")), "top": r.get("top"), "points": r.get("points"), "assurance": r["assurance"],
-                "questions": [{**{k: q.get(k) for k in ("id", "method", "candidates", "seats", "least", "most", "blank", "top", "points")}, "ballot": REG["methods"][q["method"]]["ballot"]} for q in BL.questions(r)], "show": s.v.shown(vid),
+                "questions": [{**{k: q.get(k) for k in ("id", "method", "candidates", "seats", "least", "most", "blank", "top", "points")}, "ballot": REG["methods"][q["method"]]["ballot"]} for q in mine], "show": [y for q, y in zip(BL.questions(r), s.v.shown(vid)) if q["id"] in {z["id"] for z in mine}],
                 "contests": s.v.contests_of(v, x["ref"]), "key": s.v.key(v) if v["state"] == "open" else None, "pressure": bool(r.get("pressure")), "sheet": s.v.place(vid, code) in s.sheets, "passing": r["kind"] in RULES["delegation"]["kinds"]}
 
     def sign_in_with_directory(s, m, vid, answer, now=None):

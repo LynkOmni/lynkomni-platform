@@ -40,6 +40,9 @@ def look(vote, roll, bylaws, now, plan_most=None):
     elif vote["closes"] - vote["opens"] < DESK["short_window_hours"] * 3600: say("short_window", (vote["closes"] - vote["opens"]) // 3600)
     if vote["closes"] <= now and "closes_first" not in out: say("opened_late")
     if not roll: say("empty_roll")
+    alone, few = vote.get("only") or (0, 0)                                                              # questions that are only for some groups
+    if alone: say("no_question", alone)
+    if few: say("few_asked", few)
     same_ref = _same([x["ref"] for x in roll])
     if same_ref: say("same_ref", same_ref)
     if len(tr) < REG["trustees"]["min"]: say("few_trustees", REG["trustees"]["min"] - len(tr))

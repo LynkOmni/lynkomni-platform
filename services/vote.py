@@ -92,7 +92,7 @@ class Voting:
     # ---- set-up ----------------------------------------------------------------------------------------------------------------
     def create(s, m, by, kind, method, candidates, assurance="basic", ways=("online_link",), seats=1, trustees=3, threshold=2,
                vote_again=False, majority="simple", quorum=None, closes_at=None, federation_id=None, top=None, points=None,
-               costs=None, budget_total=None, blank=False, opens_at=None, early_from=None, early_groups=(), pressure=False, sign_in="code", least=None, most=None, more=(), weights=False, names_later=False):
+               costs=None, budget_total=None, blank=False, opens_at=None, early_from=None, early_groups=(), pressure=False, sign_in="code", least=None, most=None, more=(), only=None, weights=False, names_later=False):
         if kind not in REG["kinds"] or method not in REG["methods"] or assurance not in REG["assurance"]:
             raise ValueError("unknown kind, method or assurance level")
         if any(w not in REG["ways"] for w in ways):
@@ -122,6 +122,7 @@ class Voting:
                  "pressure": pressure, "sign_in": sign_in}
         if least is not None or most is not None: rules.update(least=least, most=most)
         if more: rules["more"] = more
+        if only: rules["only"] = list(only)
         if weights:                                                                    # shares: every question marks one choice, worth the votes the person holds
             if federation_id or any(BL.kind(q["method"]) != "choose" for q in BL.questions(rules)): raise ValueError("people with several votes can only mark one choice in each question")
             rules["weights"] = True
@@ -140,7 +141,7 @@ class Voting:
         if len(more) >= BL.B["most_questions"] or federation_id: raise ValueError("too many questions, or a federation's vote, which has one")
         out = []
         for n, q in enumerate(more):
-            if set(q) - {"method", "candidates", "seats", "least", "most", "blank", "top", "points", "majority", "costs", "budget_total"}: raise ValueError("a question has a part nobody knows")
+            if set(q) - {"method", "candidates", "seats", "least", "most", "blank", "top", "points", "majority", "costs", "budget_total", "only"}: raise ValueError("a question has a part nobody knows")
             c = [str(x).strip() for x in q.get("candidates") or []]
             if q.get("method") not in REG["methods"] or q["method"] == "weighted" or len(c) < (0 if names_later and q["method"] not in ("yes_no", "budget") else 2) or len(set(c)) != len(c): raise ValueError("each question needs its way of counting and at least two different choices")
             if q["method"] == "budget" and (set(q.get("costs") or {}) != set(c) or not q.get("budget_total")): raise ValueError("a budget vote needs each project's cost and the total, in whole minor units")
@@ -366,8 +367,9 @@ class Voting:
         return next(x for x in v["roll"] if x["ref"] == ref)
 
     def contests_of(s, v, ref):
-        r = v["rules"]
-        if r.get("weights"): w = s._place(v, ref)["weight"]; return [BL.contest(q, q["id"], w) for q in BL.questions(r)]
+        r = v["rules"]; place = s._place(v, ref); mine = BL.asked(BL.questions(r), place.get("group"))
+        if r.get("weights"): return [BL.contest(q, q["id"], place["weight"]) for q in mine]
+        if any(q.get("only") for q in BL.questions(r)): return [c for c in r["contests"] if c["id"] in {q["id"] for q in mine}]           # some questions are only for some groups
         return r["contests"] if r["method"] != "weighted" else s.contests_for("weighted", r["candidates"], weight=s._place(v, ref)["weight"], blank=r.get("blank", False)) + r["contests"][1:]
 
     def challenged(s, m, vid, tracking_code):
@@ -445,9 +447,12 @@ class Voting:
         v = s._vote(m, vid)
         s._need(v, "closed")
         ballots, qs = s._counted(vid), BL.questions(v["rules"])
-        parts = [s._opening(m, v, q, [b[i] for b in ballots], i, rng or V.real_rng()) for i, q in enumerate(qs)]
+        parts = [s._opening(m, v, q, s._answers(ballots, q), i, rng or V.real_rng()) for i, q in enumerate(qs)]
         v["opening"] = parts[0] if len(parts) == 1 else {"mode": "several", "cts": [ct for p in parts for ct in p["cts"]], "parts": [{**{k: x for k, x in p.items() if k != "cts"}, "n": len(p["cts"])} for p in parts]}
         return v["opening"]["cts"]
+
+    @staticmethod
+    def _answers(ballots, q): return [c for b in ballots for c in b if c["contest"] == q["id"]]           # a question for some groups is on their ballots only
 
     def _opening(s, m, v, q, contests, at, rng):
         """One question's values to open. Every question is mixed by itself, so nothing ties one voter's answers together."""
@@ -473,13 +478,14 @@ class Voting:
                 raise ValueError(f"trustee {j}'s opening does not check")
         chosen = sorted(parts_by_trustee)[:rules["threshold"]]
         heaviest = max([x["weight"] for x in v["roll"]] or [1])
-        qs, cast = BL.questions(rules), len(s._counted(vid))
+        qs, ballots = BL.questions(rules), s._counted(vid); cast = len(ballots)
         limit = max(1, cast) * max([heaviest] + [max(q.get("top") or 5, q.get("points") or 1, len(q["candidates"])) for q in qs])
         values = [V.combine(ct, [parts_by_trustee[j][i] for j in chosen], limit) for i, ct in enumerate(op["cts"])]
         got, at = [], 0
         for q, part in zip(qs, op["parts"] if op["mode"] == "several" else [{**op, "n": len(values)}]):
             mine = values[at:at + part["n"]]; at += part["n"]
-            got.append(s._count(dict(q, members=sum(x["weight"] for x in v["roll"]) if rules.get("weights") else len(v["roll"])), part, mine, cast - sum(mine) if q.get("blank") and part["mode"] == "totals" and not rules.get("weights") else None))
+            who, cast = [x for x in v["roll"] if BL.asked([q], x.get("group"))], len(s._answers(ballots, q))
+            got.append(s._count(dict(q, members=sum(x["weight"] for x in who) if rules.get("weights") else len(who)), part, mine, cast - sum(mine) if q.get("blank") and part["mode"] == "totals" and not rules.get("weights") else None))
         results = got[0] if len(got) == 1 else {"questions": got, "official": True}
         proofs = {"parts": {str(j): parts_by_trustee[j] for j in chosen}, "opened": values}
         v["results"], v["proofs"], v["state"] = results, proofs, "counted"
@@ -497,6 +503,7 @@ class Voting:
         if role not in ("observer", "trustee") and any(not b["counts"] for b in kept): raise PermissionError("a vote with replaced ballots is checked by its accredited observers")   # the counted ones alone would show which ballot was set aside, to someone who pressed a voter
         op, pr = v["opening"], v["proofs"]; x = lambda o: {k: x(w) for k, w in o.items()} if isinstance(o, dict) else [x(w) for w in o] if isinstance(o, (list, tuple)) else format(o, "x") if isinstance(o, int) and not isinstance(o, bool) else o
         yield {"line": "vote", "format": 1, "id": vid, "public_id": v["public_id"], "rules": v["rules"], "rules_sha256": _sha(v["rules"]), "voters": len(v["roll"]), **({"held": sum(x["weight"] for x in v["roll"])} if v["rules"].get("weights") else {}),
+               **({"asked": [sum(x["weight"] if v["rules"].get("weights") else 1 for x in v["roll"] if BL.asked([q], x.get("group"))) for q in BL.questions(v["rules"])]} if any(q.get("only") for q in BL.questions(v["rules"])) else {}),
                "trustees": [{"index": t["index"], "commits": x(t["commits"]), "proof": x(t["proof"])} for t in v["publics"]]}
         for b in kept:
             yield {"line": "ballot", "code": b["code"], "counts": b["counts"], "ballot": [{"contest": c["contest"], **{f: x(c[f]) for f in ("cts", "proofs", "total_proof")}} for c in b["ballot"]]}

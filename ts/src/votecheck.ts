@@ -9,7 +9,7 @@ import { vrLeaveOut } from "./voterunning.js";
 
 export type VoteStep = { step: string; ok: boolean | null; say: string };
 export type VoteReport = { vote: string; ok: boolean; ballots: number; counted: number; results: unknown; steps: VoteStep[] };
-type Rules = { method: string; candidates: string[]; seats: number; seed: string; threshold: number; trustees: number; contests: Contest[]; majority: string; quorum: number | null; top: number | null; costs: Record<string, number> | null; budget_total: number | null; members?: number; blank?: boolean; weights?: boolean; id?: string; gone?: Record<string, string[]> | null; more?: Asked[] };
+type Rules = { method: string; candidates: string[]; seats: number; seed: string; threshold: number; trustees: number; contests: Contest[]; majority: string; quorum: number | null; top: number | null; costs: Record<string, number> | null; budget_total: number | null; members?: number; blank?: boolean; weights?: boolean; id?: string; only?: string[] | null; gone?: Record<string, string[]> | null; more?: Asked[] };
 type Asked = { [K in Exclude<keyof Rules, "more" | "method" | "candidates">]?: Rules[K] } & { id: string; method: string; candidates: string[] };
 type Line = Record<string, unknown> & { line?: string };
 const METHODS = VOTE.methods as unknown as Record<string, { ballot: string; secret_count: string }>;
@@ -58,11 +58,11 @@ export function countOpened(r: Rules, mode: "totals" | "rows", values: readonly 
 }
 
 /** The questions of a vote: the first from the vote's own rules, then the others of the same ballot. */
-export const vkQuestions = (r: Rules): (Rules & { id: string })[] => [{ ...r, id: "main" }, ...(r.more ?? []).map((q) => ({ ...r, seats: 1, majority: "simple", top: null, costs: null, budget_total: null, ...q }))];
-type Asking = { q: Rules & { id: string }; sum: boolean; totals: Ct[]; kept: Ct[][]; rows: Ct[][] | null; rounds: ShuffleProofRound[] };
+export const vkQuestions = (r: Rules): (Rules & { id: string })[] => [{ ...r, id: "main" }, ...(r.more ?? []).map((q) => ({ ...r, seats: 1, majority: "simple", top: null, costs: null, budget_total: null, only: null, ...q }))];
+type Asking = { q: Rules & { id: string }; sum: boolean; totals: Ct[]; kept: Ct[][]; rows: Ct[][] | null; rounds: ShuffleProofRound[]; cast: number };
 
 export class VoteChecker {
-  private head: { id: string; public_id: string; rules: Rules; rules_sha256: string; voters: number; held: number; pubs: PublicPart[]; h: bigint } | null = null;
+  private head: { id: string; public_id: string; rules: Rules; rules_sha256: string; voters: number; held: number; asked: number[] | null; pubs: PublicPart[]; h: bigint } | null = null;
   private last = "start"; private n = 0; private counted = 0; private odd = 0; private chain = true; private skipped = 0; private codes = new Set<string>(); private asked: Asking[] = [];
   private openings = new Map<number, Partial[]>(); private end: { opened: number[]; results: unknown; certificate_sha256: string } | null = null; private first: string[] = [];
   /** sample: check the proofs of only these ballots (by their place, from 0), for a very large vote; the chain and the totals always cover every ballot. */
@@ -75,16 +75,17 @@ export class VoteChecker {
       if (this.head || l["format"] !== 1) throw new Error("the record has two starts, or a format this tool does not know");
       const rules = l["rules"] as Rules; const qs = vkQuestions(rules); if (qs.some((q) => !Object.hasOwn(METHODS, q.method))) throw new Error("the counting method is not known");
       const pubs = (l["trustees"] as Line[]).map((t) => ({ index: t["index"] as number, commits: vkBig(t["commits"]) as bigint[], proof: vkBig(t["proof"]) as PublicPart["proof"] }));
-      this.head = { id: l["id"] as string, public_id: l["public_id"] as string, rules, rules_sha256: l["rules_sha256"] as string, voters: l["voters"] as number, held: (l["held"] ?? l["voters"]) as number, pubs, h: jointKey(pubs) }; this.asked = qs.map((q) => ({ q, sum: METHODS[q.method]!.secret_count === "homomorphic", totals: q.candidates.map((): Ct => [1n, 1n]), kept: [], rows: null, rounds: [] })); return;
+      this.head = { id: l["id"] as string, public_id: l["public_id"] as string, rules, rules_sha256: l["rules_sha256"] as string, voters: l["voters"] as number, held: (l["held"] ?? l["voters"]) as number, asked: (l["asked"] as number[] | undefined) ?? null, pubs, h: jointKey(pubs) }; this.asked = qs.map((q) => ({ q, sum: METHODS[q.method]!.secret_count === "homomorphic", totals: q.candidates.map((): Ct => [1n, 1n]), kept: [], rows: null, rounds: [], cast: 0 })); return;
     }
     const v = this.head; if (!v) throw new Error("the record does not start with the vote");
     if (l.line === "ballot") {
       const ballot = (l["ballot"] as Line[]).map((c) => ({ contest: c["contest"], cts: vkBig(c["cts"]), proofs: vkBig(c["proofs"]), total_proof: vkBig(c["total_proof"]) })) as unknown as LockedContest[];
       const code = trackingCode(this.last, v.id, ballot); if (code !== l["code"] || this.codes.has(code)) this.chain = false; this.last = String(l["code"]); this.codes.add(this.last);
-      if (v.rules.method === "weighted" || v.rules.weights || (this.sample && !this.sample(this.n))) { this.skipped++; if (ballot.length !== this.asked.length || ballot.some((c, i) => c.cts.length !== this.asked[i]!.q.candidates.length)) this.odd++; }
-      else if (!checkBallot(v.h, v.id, v.rules.contests, ballot)) { this.odd++; if (this.first.length < 5) this.first.push(this.last); }
+      const mine = this.asked.filter((a) => ballot.some((c) => c.contest === a.q.id)), whole = this.asked.every((a) => a.q.only?.length || mine.includes(a));          // a question for some groups is on their ballots only
+      if (v.rules.method === "weighted" || v.rules.weights || (this.sample && !this.sample(this.n))) { this.skipped++; if (!whole || ballot.length !== mine.length || ballot.some((c, i) => c.contest !== mine[i]!.q.id || c.cts.length !== mine[i]!.q.candidates.length)) this.odd++; }
+      else if (!whole || !checkBallot(v.h, v.id, v.rules.contests.filter((c) => mine.some((a) => a.q.id === c.id)), ballot)) { this.odd++; if (this.first.length < 5) this.first.push(this.last); }
       this.n++; if (l["counts"] !== true) return;
-      this.counted++; this.asked.forEach((a, k) => { const cts = ballot[k]!.cts; if (a.sum) a.totals = a.totals.map((t, i) => multiply([t, cts[i]!])); else a.kept.push(cts); });
+      this.counted++; this.asked.forEach((a) => { const cts = ballot.find((c) => c.contest === a.q.id)?.cts; if (!cts) return; a.cast++; if (a.sum) a.totals = a.totals.map((t, i) => multiply([t, cts[i]!])); else a.kept.push(cts); });
     } else if (l.line === "rows") this.of(l).rows = vkBig(l["rows"]) as Ct[][];
     else if (l.line === "round") this.of(l).rounds.push({ open: l["open"] as "in", perm: l["perm"] as number[], rand: vkBig(l["rand"]) as bigint[][], shadow: vkBig(l["shadow"]) as Ct[][] });
     else if (l.line === "opening") { const j = l["trustee"] as number; if (this.openings.has(j)) throw new Error("a trustee opens twice"); this.openings.set(j, (l["parts"] as Line[]).map((p) => ({ index: j, ...(vkBig(p) as Omit<Partial, "index">) }))); }
@@ -113,7 +114,7 @@ export class VoteChecker {
     say("opening", opened, `${who.length} trustees opened the count together, each with a proof.`, "An opening by a trustee does not check, or too few trustees took part.");
     const right = opened && e.opened.length === cts.length && e.opened.every((x, i) => Number.isSafeInteger(x) && x >= 0 && modPow(VC_G, BigInt(x), VC_P) === combineValue(cts[i]!, who.map((j) => this.openings.get(j)![i]!)));
     say("values", right, "The published figures are exactly what was locked in the ballots.", "The published figures are not what was locked in the ballots.");
-    let at = 0; const got = right ? this.asked.map((a, k) => { const mine = e.opened.slice(at, at + values[k]!.length); at += mine.length; const one = countOpened({ ...a.q, members: v.held }, a.sum ? "totals" : "rows", mine) as Record<string, unknown>; return a.q.blank && !r.weights && a.sum && (a.q.method === "plurality" || a.q.method === "yes_no") ? { ...one, blank: this.counted - mine.reduce((x, y) => x + y, 0) } : one; }) : [], again = !right ? null : got.length === 1 ? got[0] : { questions: got, official: true };
+    let at = 0; const got = right ? this.asked.map((a, k) => { const mine = e.opened.slice(at, at + values[k]!.length); at += mine.length; const one = countOpened({ ...a.q, members: v.asked?.[k] ?? v.held }, a.sum ? "totals" : "rows", mine) as Record<string, unknown>; return a.q.blank && !r.weights && a.sum && (a.q.method === "plurality" || a.q.method === "yes_no") ? { ...one, blank: a.cast - mine.reduce((x, y) => x + y, 0) } : one; }) : [], again = !right ? null : got.length === 1 ? got[0] : { questions: got, official: true };
     say("result", again !== null && voteText(again) === voteText(e.results), "Counting again by the vote's own rules gives the published result.", "Counting again does not give the published result.");
     say("certificate", vkSha({ vote: v.public_id, results: e.results, rules: vkSha(r) }) === e.certificate_sha256, "The certificate belongs to this vote and this result.", "The certificate does not belong to this result.");
     return { vote: v.public_id, ok: steps.every((x) => x.ok !== false), ballots: this.n, counted: this.counted, results: e.results, steps };

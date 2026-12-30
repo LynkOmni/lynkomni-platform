@@ -6,8 +6,8 @@ import type { Contest } from "./votecrypto.js";
 
 export const VBALLOT = VOTE.ballot;
 const VBL = VBALLOT.longest;
-export interface VbQuestion { id: string; method: string; candidates: readonly string[]; seats?: number; least?: number | null; most?: number | null; blank?: boolean; top?: number | null; points?: number | null; majority?: string; costs?: Record<string, number> | null; budget_total?: number | null }
-export interface VbName { about?: string; photo?: string; video?: string; paper?: { name: string; file: string } | null }
+export interface VbQuestion { id: string; method: string; candidates: readonly string[]; seats?: number; least?: number | null; most?: number | null; blank?: boolean; top?: number | null; points?: number | null; majority?: string; costs?: Record<string, number> | null; budget_total?: number | null; /** the groups of the voter list this question is for; none means everybody */ only?: readonly string[] | null }
+export interface VbName { about?: string; photo?: string; video?: string; paper?: { name: string; file: string } | null; /** the people of a list or a team, in their own order */ people?: string[] }
 export interface VbShow { title?: string; words?: string; photo?: string; note?: string; order?: string; papers?: { name: string; file: string }[]; names?: VbName[] }
 export type VbProblem = [number, number | null, string, string];
 const vbInt = (x: unknown, lo: number, hi: number): x is number => typeof x === "number" && Number.isInteger(x) && x >= lo && x <= hi;
@@ -38,9 +38,16 @@ export function vbShowProblems(show: readonly VbShow[], qs: readonly Pick<VbQues
   show.forEach((x, i) => {
     if (i && !vbText(x.title)) out.push([i, null, "title", "empty"]); if ((x.papers ?? []).length > VBALLOT.most_papers) out.push([i, null, "papers", "number"]); if ((x.papers ?? []).some((p) => !vbText(p.name) || [...vbText(p.name)].length > VBL.paper)) out.push([i, null, "papers", "long"]); for (const k of ["title", "words", "note"] as const) if (vbLong(x[k]) > VBL[k]) out.push([i, null, k, "long"]);
     if (!(VBALLOT.order_ways as readonly string[]).includes(x.order || "each")) out.push([i, null, "order", "kind"]); if ((x.names ?? []).length > qs[i]!.candidates.length) out.push([i, null, "names", "number"]);
-    (x.names ?? []).forEach((y, n) => { if (vbLong(y.about) > VBL.about) out.push([i, n, "about", "long"]); if (vbText(y.video) && !vbPage(vbText(y.video))) out.push([i, n, "video", "address"]); if ([...vbText(y.paper?.name)].length > VBL.paper) out.push([i, n, "paper", "long"]); });
+    (x.names ?? []).forEach((y, n) => { if (vbLong(y.about) > VBL.about) out.push([i, n, "about", "long"]); if (vbText(y.video) && !vbPage(vbText(y.video))) out.push([i, n, "video", "address"]); if ([...vbText(y.paper?.name)].length > VBL.paper) out.push([i, n, "paper", "long"]); if ((y.people ?? []).length > VBALLOT.most_people || (y.people ?? []).some((z) => [...vbText(z)].length > VBL.person)) out.push([i, n, "people", "long"]); });
   }); return out;
 }
+const vbKey = (x: unknown): string => vbText(x).toLowerCase();
+/** The questions this voter is asked: all of them, or only those for their group. */
+export const vbAsked = <T extends { only?: readonly string[] | null }>(qs: readonly T[], group: string | null | undefined): T[] => qs.filter((q) => !q.only?.length || q.only.some((g) => vbKey(g) === vbKey(group)));
+/** How many voters have no question at all, and how many questions fewer than five are asked. */
+export function vbOnlyProblem(qs: readonly { only?: readonly string[] | null }[], roll: readonly (string | null | undefined)[]): [number, number] { if (!qs.some((q) => q.only?.length)) return [0, 0]; return [roll.filter((g) => !vbAsked(qs, g).length).length, qs.filter((q) => q.only?.length && roll.filter((g) => vbAsked([q], g).length).length < VOTE.small_group_min).length]; }
+/** The people of a list who are in, from the top of the list as it stood on the ballot. */
+export const vbSeated = (people: readonly string[] | undefined, seats: number): string[] => (people ?? []).map(vbText).filter(Boolean).slice(0, Math.max(0, seats));
 /** How many names have less beside them than the others of their question. */
 export function vbUnequal(show: readonly VbShow[], qs: readonly Pick<VbQuestion, "candidates">[]): number {
   return show.reduce((sum, x, i) => { const has = (qs[i]?.candidates ?? []).map((_, n) => (VBALLOT.parts as readonly (keyof VbName)[]).filter((p) => !!x.names?.[n]?.[p])), all = new Set(has.flat()); return sum + has.filter((h) => h.length !== all.size).length; }, 0);
