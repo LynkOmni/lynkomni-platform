@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
+ "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -1407,6 +1407,9 @@
   "bo_eg_review": "Sangat mesra dan tepat masa.",
   "bo_eg_trip": "Bertemu pelanggan",
   "bo_eg_unit": "Bilik 1",
+  "bo_ev_doors": "Berapa minit sebelum mula pintu dibuka",
+  "bo_ev_eg_about": "Dua jam lagu, dengan rehat.",
+  "bo_ev_same": "Pelanggan membaca halaman yang sama untuk setiap waktu.",
   "bo_every": "Hari antara dua tempahan",
   "bo_f_accommodation": "Rumah dan pangsapuri",
   "bo_f_appointment": "Temu janji",

@@ -1945,5 +1945,10 @@
  "bc_ph_r_other": "Something else",
  "bc_ph_told": "Thank you. A person at LynkOmni will look at it.",
  "bc_vd_film": "Watch the film",
- "bc_vd_trailer": "Watch the trailer"
+ "bc_vd_trailer": "Watch the trailer",
+ "bc_ev_soon": "The soonest",
+ "bc_ev_none": "Nothing on sale fits these choices.",
+ "bc_ev_doors": "Doors open at {time}",
+ "bc_ev_ends": "Ends at about {time}",
+ "bc_ev_other": "Other times"
 }

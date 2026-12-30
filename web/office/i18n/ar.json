@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
+ "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
  "texts": {
   "acl_accounts_added": "أُضيف {n} من الحسابات.",
   "acl_accounts_how": "أضف ما تحتاجه من حسابات: اكتب كل حساب في صف، أو أضف صفوفًا، أو الصقها من جدول بيانات.",
@@ -1407,6 +1407,9 @@
   "bo_eg_review": "ودودون جدًا وفي الموعد.",
   "bo_eg_trip": "لقاء عميل",
   "bo_eg_unit": "الغرفة 1",
+  "bo_ev_doors": "كم دقيقة تُفتح الأبواب قبل البداية",
+  "bo_ev_eg_about": "ساعتان من الأغاني مع استراحة.",
+  "bo_ev_same": "يقرأ العملاء الصفحة نفسها لكل موعد عرض.",
   "bo_every": "الأيام بين حجزين",
   "bo_f_accommodation": "المنازل والشقق",
   "bo_f_appointment": "المواعيد",

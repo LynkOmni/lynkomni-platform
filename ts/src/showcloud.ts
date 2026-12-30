@@ -10,7 +10,7 @@ import { dkDigest } from "./deskcloud.js";
 import type { DkCall } from "./deskcloud.js";
 import type { EvSection } from "./eventlive.js";
 import { LiveShows, swNo } from "./showlive.js";
-import type { ShDoors, ShEvent, ShGive, ShHouse, ShNew, ShOrder, ShPass, ShPlan, ShPlanNew, ShRes, ShSnack, ShTicket, ShWant } from "./showlive.js";
+import type { ShDoors, ShEvent, ShGive, ShHouse, ShNewPage, ShOrder, ShPass, ShPlan, ShPlanNew, ShRes, ShSnack, ShTicket, ShWant } from "./showlive.js";
 
 /** The money of one order as the cloud knows it. */
 export interface ScMoney { id: string; way: "online" | "cash"; paid: number; owed: number; due: number }
@@ -20,9 +20,10 @@ class DeskShows extends LiveShows {
   constructor(people: { id: string; role: string }[], now: () => number, doors: ShDoors, readonly once: ActOnce) { super(people, now, doors); }
   private told<T extends { ok: boolean }>(op: string, by: string, a: unknown[], f: () => T): T { return this.once.run(this, op, by, a, f); }
   override next(p: string): string { const i = super.next(p); this.once.made.push(i); return i; }
-  override addEvent(x: ShNew, by: string): ShRes { return this.told("add_event", by, [x], () => super.addEvent(x, by)); }
+  override addEvent(x: ShNewPage, by: string): ShRes { return this.told("add_event", by, [x], () => super.addEvent(x, by)); }
   override layout(e: string, l: EvSection[], by: string, plan?: unknown): ReturnType<LiveShows["layout"]> { return this.told("layout", by, [e, l, ...(plan ? [plan] : [])], () => super.layout(e, l, by, plan)); }
   override off(e: string, by: string): ReturnType<LiveShows["off"]> { return this.told("off", by, [e], () => super.off(e, by)); }
+  override say(l: readonly string[], x: Parameters<LiveShows["say"]>[1], by: string): ShRes { return this.told("say", by, [[...l], x], () => super.say(l, x, by)); }
   override moveTo(e: string, at: number, by: string): ReturnType<LiveShows["moveTo"]> { return this.told("move", by, [e, at], () => super.moveTo(e, at, by)); }
   override cancel(i: string, who: string): ShRes { return this.told("cancel", who, [i], () => super.cancel(i, who)); }
   /** The codes stay on this desk and on the buyer's paper; the cloud gets only their digests. */

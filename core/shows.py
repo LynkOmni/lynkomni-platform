@@ -10,6 +10,9 @@ from core.bookings import SAFE, no, share
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = json.load(open(os.path.join(ROOT, "catalog", "shows.v1.json"), encoding="utf-8"))
+O = json.load(open(os.path.join(ROOT, "catalog", "offers.v1.json"), encoding="utf-8"))
+PAGE = R["event"]["page"]
+SAID = ("cat", "about", "area", "doors", "from_age", "facts", "film", "with")
 KINDS, SMALL, P = ("events", "orders", "tickets", "gives", "plans", "passes"), ("house",), R["event"]["pass"]
 HOLD, CHOOSE, SOLD = R["hold_s"], R["event"]["choose_h"] * 3600, ("sold", "in", "out")
 
@@ -30,6 +33,29 @@ def film(x):
 def acts(l):
     """Who is on stage: at most twenty names, each once."""
     return list(dict.fromkeys(y for x in (l or [])[:20] if (y := " ".join(str(x).split())[:80])))
+
+
+
+def page(kind, x):
+    """What customers read about an event, checked; or the word of what is wrong. What is empty is left out."""
+    out, words = {}, lambda v, most: str(v or "").strip()[:most]
+    if x.get("film"):
+        if not film(x["film"]): return "link"
+        out["film"] = x["film"]
+    if acts(x.get("with")): out["with"] = acts(x["with"])
+    if x.get("cat"):
+        if x["cat"] not in O["cats"][kind]: return "cat"
+        out["cat"] = x["cat"]
+    for k in ("about", "area"):
+        if words(x.get(k), PAGE[k]): out[k] = words(x[k], PAGE[k])
+    for k, most in (("doors", PAGE["doors_most"]), ("from_age", PAGE["age_most"])):
+        if x.get(k):
+            if not whole(x[k]) or x[k] > most: return "number"
+            out[k] = x[k]
+    if x.get("facts"):
+        if set(x["facts"]) - set(O["facts"][kind]): return "facts"
+        out["facts"] = [f for f in O["facts"][kind] if f in x["facts"]]
+    return out
 
 
 class Shows:
@@ -89,11 +115,12 @@ class Shows:
         name = str(x["name"]).strip()[:100]
         if not name: return no("name")
         if not whole(x["at"]) or x["at"] <= s.now(): return no("time")
-        if x.get("film") and not film(x["film"]): return no("link")
         if not s._good(x["sections"]) or not whole(x.get("limit", 6), 1) or not whole(x.get("back_h") or 0): return no("sections")
         less = x.get("less") or {}
         if set(less) - set(R["event"]["groups"]) or any(not whole(b) or b > 10000 for b in less.values()): return no("less")
-        i = s.id("v"); s.s["events"][i] = {"id": i, "tour": str(x.get("tour") or i), "name": name, "kind": "cinema" if x.get("kind") == "cinema" else "event", "at": x["at"], "opens": x.get("opens", 0), "minutes": x.get("minutes") or 120, "adult": x.get("adult") is True, "limit": x.get("limit", 6), "back_h": x.get("back_h"), "sections": x["sections"], "stopped": False, "moved": 0, **({"plan": x["plan"]} if x.get("plan") else {}), **({"less": less} if less else {}), **({"line": True} if x.get("line") is True else {}), **({"with": w} if (w := acts(x.get("with"))) else {}), **({"film": x["film"]} if x.get("film") else {})}
+        kind = "cinema" if x.get("kind") == "cinema" else "event"; say = page(kind, x)
+        if isinstance(say, str): return no(say)
+        i = s.id("v"); s.s["events"][i] = {"id": i, "tour": str(x.get("tour") or i), "name": name, "kind": "cinema" if x.get("kind") == "cinema" else "event", "at": x["at"], "opens": x.get("opens", 0), "minutes": x.get("minutes") or 120, "adult": x.get("adult") is True, "limit": x.get("limit", 6), "back_h": x.get("back_h"), "sections": x["sections"], "stopped": False, "moved": 0, **({"plan": x["plan"]} if x.get("plan") else {}), **({"less": less} if less else {}), **({"line": True} if x.get("line") is True else {}), **say}
         s._t("events", i); return {"ok": True, "id": i}
     def layout(s, e, sections, by, plan=None):
         """Another layout of the house for an event on sale: everybody keeps their place by its name, at what they paid. Would one be gone, nothing changes and they are named."""
@@ -362,6 +389,17 @@ class Shows:
             if o["state"] == "booked": s._fell(o); s._over(o)
             elif not o["give"]: s._drop(o)
         return {"ok": True, "told": len({o["customer"] for o in l})}
+    def say(s, l, x, by):
+        """What customers read, the same for all these showings of it."""
+        if not s.may(by, "set_up"): return no("not_allowed")
+        l = [s.event(str(e)) for e in l[:400]]
+        if not l or not all(l) or len({v["kind"] for v in l}) > 1: return no("no_event")
+        p = page(l[0]["kind"], x)
+        if isinstance(p, str): return no(p)
+        for w in l:
+            for k in SAID: w.pop(k, None)
+            w.update(json.loads(json.dumps(p))); s._t("events", w["id"])
+        return {"ok": True}
     def move(s, e, at, by):
         """Another day: the tickets stay good, and each buyer may have the money back instead, for two days or until the new hour."""
         if not s.may(by, "set_up"): return no("not_allowed")

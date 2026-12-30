@@ -14,7 +14,8 @@
   "pass": {"visits_most": 200, "days_most": 1100, "events_most": 80, "longer_days": 30},
   "snacks": {"most": 60, "each": 20},
   "ends": ["money_back", "new_day", "go_on"],
-  "choose_h": 48,
+  "page": {"about": 2000, "area": 80, "doors_most": 240, "age_most": 21},
+    "choose_h": 48,
   "crowd": {"busy_per_10m2": 30, "danger_per_10m2": 40, "ahead_min": 10},
   "keep_years": 6,
   "file": ["ticket", "terms", "payment", "entry", "offers"]

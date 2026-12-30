@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
+ "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -1407,6 +1407,9 @@
   "bo_eg_review": "Masu fara'a sosai, kuma a kan lokaci.",
   "bo_eg_trip": "Ganawa da abokin ciniki",
   "bo_eg_unit": "Ɗaki 1",
+  "bo_ev_doors": "Mintuna nawa kafin farawa ake buɗe ƙofofi",
+  "bo_ev_eg_about": "Awa biyu na waƙoƙi, tare da hutu.",
+  "bo_ev_same": "Abokan ciniki suna karanta shafi ɗaya don kowane lokaci.",
   "bo_every": "Kwanaki tsakanin ajiya biyu",
   "bo_f_accommodation": "Gidaje da masaukai",
   "bo_f_appointment": "Alƙawura",

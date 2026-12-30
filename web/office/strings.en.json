@@ -12071,5 +12071,8 @@
  "bo_ph_cover": "Cover",
  "bo_ph_added": "The photo is added.",
  "bo_vd": "Web address of your film or trailer",
- "bo_vd_bad": "This is not a safe web address. Type one that begins with https://"
+ "bo_vd_bad": "This is not a safe web address. Type one that begins with https://",
+ "bo_ev_doors": "Minutes the doors open before the start",
+ "bo_ev_same": "Customers read the same page for every time it is on.",
+ "bo_ev_eg_about": "Two hours of songs, with a break."
 }

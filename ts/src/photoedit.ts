@@ -8,7 +8,7 @@ import type { PicProblem } from "./brandview.js";
 import type { BookView } from "./bookview.js";
 import { pfFix, pfRead } from "./picturefile.js";
 import type { PfRead } from "./picturefile.js";
-import { pictureHtml } from "./placeholder.js";
+import { pictureHtml, uploadHtml } from "./placeholder.js";
 
 /** One photo at a desk. `src`: its address, or the small copy of this device until pictures have one. */
 export interface PhCard { id: string; of: string; at: number; alt: string; state: "confirmed" | "accepted" | "failed"; src: string | null }
@@ -23,7 +23,7 @@ export class PhotoEdit {
     const v = this.v; if (!things.length) return ""; if (!things.some((x) => x.of === this.of)) { this.of = things[0]!.of; this.why = null; } const l = this.list(this.of), pick = things.length > 1 ? `<div class="acl-form"><label class="of-field" for="bo_phof"><span>${phxEsc(this.t("bo_ph_of"))}</span><select id="bo_phof" data-in="of:bo:phof">${things.map((x) => `<option value="${phxEsc(x.of)}"${x.of === this.of ? " selected" : ""}>${phxEsc(x.name)}</option>`).join("")}</select></label></div>` : "";
     const one = (p: PhCard, i: number): string => { const key = `pha_${p.id}`, src = p.src ?? this.shown.get(p.id) ?? "", word = v.f[key] ?? p.alt; return `<li>${src ? pictureHtml(src, p.alt || this.t("bo_ph_new"), "3 / 2") : ""}${i ? "" : `<strong>${phxEsc(this.t("bo_ph_cover"))}</strong>`}${p.state === "accepted" ? `<p class="note">${phxEsc(this.t("bd_asked"))}</p>` : p.alt ? "" : `<p class="note">${phxEsc(this.t("bo_ph_wait"))}</p>`}<label class="of-field" for="bo_${key}"><span>${phxEsc(this.t("bo_ph_alt"))}</span><input id="bo_${key}" maxlength="250" autocomplete="off" data-in="of:bo:f:${key}" value="${phxEsc(word)}" placeholder="${phxEsc(this.t("of_grid_eg", { x: this.t("bo_ph_eg") }))}"></label>${v.acts(v.btn(`phsay:${p.id}`, "acl_save", p.alt ? "secondary" : "primary"), i ? v.btn(`phfirst:${p.id}`, "bo_ph_first") : "", v.btn(`phdrop:${p.id}`, "bd_remove"))}</li>`; };
     const why = this.why ? `${this.why.src ? markedPictureHtml(this.t, this.why.src, this.why.problems) : ""}${pictureProblemsHtml(this.t, this.why.problems, "of:bo:phfix", "boPhoto")}` : "";
-    return v.section(this.t("bo_ph_title"), `${pick}${l.length ? `<ul class="bk-photos" data-order="fixed" data-why="most_used">${l.map(one).join("")}</ul>` : ""}${why}${l.length < PHX_MOST ? `${pictureRulesHtml(this.t, PHX)}<div class="bd-acts"><input class="bd-file" id="boPhoto" type="file" accept="image/png,image/jpeg,image/webp" data-file="of:bo:photo" aria-describedby="boPhoto-msg"><label class="secondary bd-upload" for="boPhoto"><span>${phxEsc(this.t("bd_add"))}</span></label></div>` : ""}`, "bo_ph_rule");
+    return v.section(this.t("bo_ph_title"), `${pick}${l.length ? `<ul class="bk-photos" data-order="fixed" data-why="most_used">${l.map(one).join("")}</ul>` : ""}${why}${l.length < PHX_MOST ? `${pictureRulesHtml(this.t, PHX)}<div class="bd-acts"><input class="bd-file" id="boPhoto" type="file" accept="image/png,image/jpeg,image/webp" data-file="of:bo:photo" aria-describedby="boPhoto-msg"><label class="secondary bd-upload" for="boPhoto"><span>${phxEsc(this.t("bd_add"))}</span></label></div>${this.busy ? uploadHtml(this.t("bo_ph_title"), 100, "sent", this.t) : ""}` : ""}`, "bo_ph_rule");
   }
   /** One question to the cloud of a real business; a sample keeps its photos on the page. */
   private async cloud(op: string, a: Record<string, unknown>): Promise<BdAnswer | null> { const c = this.v.deskCloud; if (!c) return { ok: true }; try { const r = await c.ask(op, a); if (r.ok) await c.flush(); return r; } catch { this.v.said({ ok: false, why: "offline" }); return null; } }
@@ -34,7 +34,7 @@ export class PhotoEdit {
     this.bytes = b ? new Uint8Array(await b.arrayBuffer()) : this.bytes; await this.send(r, false);
   };
   private async send(r: PfRead, ask: boolean): Promise<void> {
-    if (this.busy || !this.bytes) return; this.busy = true; const of = this.of; let s = ""; for (let i = 0; i < this.bytes.length; i += 0x8000) s += String.fromCharCode(...this.bytes.subarray(i, i + 0x8000));
+    if (this.busy || !this.bytes) return; this.busy = true; this.v.redraw(); const of = this.of; let s = ""; for (let i = 0; i < this.bytes.length; i += 0x8000) s += String.fromCharCode(...this.bytes.subarray(i, i + 0x8000));
     const x = await this.cloud("photo_add", { of, data: btoa(s), ...(ask ? { ask } : {}) }); this.busy = false; if (!x) { this.v.redraw(); return; } if (!x.ok) { this.last = r; this.why = { problems: (x["problems"] as PicProblem[] | undefined) ?? [{ reason: "damaged" }], src: r.src }; this.v.redraw(); return; }
     const id = (x["id"] as string | undefined) ?? `ph-${++this.n}`, L = this.v.more; this.shown.set(id, r.src); if (r.print) this.prints.set(id, r.print); if (!L.photos.some((p) => p.id === id)) L.photos.push({ id, of, at: this.list(of).length, alt: "", state: ask ? "accepted" : ((x["state"] as PhCard["state"] | undefined) ?? "confirmed"), src: null }); this.last = this.why = this.bytes = null; this.v.said({ ok: true }, "bo_ph_added"); this.v.redraw();
   }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
+ "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -1407,6 +1407,9 @@
   "bo_eg_review": "ڏاڍا خوش اخلاق ۽ وقت تي.",
   "bo_eg_trip": "گراهڪ سان ملاقات",
   "bo_eg_unit": "ڪمرو 1",
+  "bo_ev_doors": "شروع ٿيڻ کان ڪيترا منٽ اڳ دروازا کلن ٿا",
+  "bo_ev_eg_about": "ٻه ڪلاڪ گيت، هڪ وقفي سان.",
+  "bo_ev_same": "گراهڪ هر وقت لاءِ ساڳيو صفحو پڙهن ٿا.",
   "bo_every": "ٻن بڪنگن جي وچ ۾ ڏينهن",
   "bo_f_accommodation": "گهر ۽ اپارٽمينٽ",
   "bo_f_appointment": "ملاقاتون",

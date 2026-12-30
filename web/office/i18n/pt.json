@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
+ "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -1407,6 +1407,9 @@
   "bo_eg_review": "Muito simpático e pontual.",
   "bo_eg_trip": "Reunião com um cliente",
   "bo_eg_unit": "Quarto 1",
+  "bo_ev_doors": "Quantos minutos antes do início as portas abrem",
+  "bo_ev_eg_about": "Duas horas de canções, com um intervalo.",
+  "bo_ev_same": "Os clientes leem a mesma página para cada data.",
   "bo_every": "Dias entre duas reservas",
   "bo_f_accommodation": "Casas e apartamentos",
   "bo_f_appointment": "Marcações",

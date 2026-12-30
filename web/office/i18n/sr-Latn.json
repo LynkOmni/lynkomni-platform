@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
+ "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -1407,6 +1407,9 @@
   "bo_eg_review": "Veoma ljubazno i na vreme.",
   "bo_eg_trip": "Sastanak sa kupcem",
   "bo_eg_unit": "Soba 1",
+  "bo_ev_doors": "Koliko minuta pre početka se otvaraju vrata",
+  "bo_ev_eg_about": "Dva sata pesama, sa pauzom.",
+  "bo_ev_same": "Kupci čitaju istu stranicu za svaki termin.",
   "bo_every": "Dana između dve rezervacije",
   "bo_f_accommodation": "Kuće i apartmani",
   "bo_f_appointment": "Termini",

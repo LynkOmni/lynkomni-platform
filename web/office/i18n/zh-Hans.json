@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
+ "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -1407,6 +1407,9 @@
   "bo_eg_review": "非常友好，也很准时。",
   "bo_eg_trip": "拜访客户",
   "bo_eg_unit": "房间 1",
+  "bo_ev_doors": "开始前多少分钟开门",
+  "bo_ev_eg_about": "两小时的歌曲，中间有休息。",
+  "bo_ev_same": "每一场顾客看到的都是同一页。",
   "bo_every": "两次预订之间的天数",
   "bo_f_accommodation": "房屋和公寓",
   "bo_f_appointment": "预约",

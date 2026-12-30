@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
+ "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -1407,6 +1407,9 @@
   "bo_eg_review": "אדיבים מאוד ובזמן.",
   "bo_eg_trip": "פגישה עם לקוח",
   "bo_eg_unit": "חדר 1",
+  "bo_ev_doors": "כמה דקות לפני ההתחלה נפתחות הדלתות",
+  "bo_ev_eg_about": "שעתיים של שירים, עם הפסקה.",
+  "bo_ev_same": "הלקוחות קוראים אותו עמוד לכל מועד.",
   "bo_every": "ימים בין שתי הזמנות",
   "bo_f_accommodation": "בתים ודירות",
   "bo_f_appointment": "תורים מתואמים",

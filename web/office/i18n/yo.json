@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
+ "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -1407,6 +1407,9 @@
   "bo_eg_review": "Wọ́n yá mọ́ni gan-an, wọ́n sì pé àkókò.",
   "bo_eg_trip": "Ìpàdé pẹ̀lú oníbàárà",
   "bo_eg_unit": "Yàrá 1",
+  "bo_ev_doors": "Ìṣẹ́jú mélòó ṣáájú ìbẹ̀rẹ̀ ni àwọn ilẹ̀kùn máa ṣí",
+  "bo_ev_eg_about": "Orin wákàtí méjì, pẹ̀lú ìsinmi.",
+  "bo_ev_same": "Ojú ìwé kan náà ni àwọn oníbàárà ń kà fún gbogbo ìgbà.",
   "bo_every": "Ọjọ́ láàárín ìfipamọ́ méjì",
   "bo_f_accommodation": "Àwọn ilé àti yàrá",
   "bo_f_appointment": "Ìpàdé tí a ṣètò",

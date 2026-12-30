@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
+ "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -1407,6 +1407,9 @@
   "bo_eg_review": "とても親切で、時間どおりでした。",
   "bo_eg_trip": "お客様との打ち合わせ",
   "bo_eg_unit": "部屋1",
+  "bo_ev_doors": "開演の何分前に開場するか",
+  "bo_ev_eg_about": "休憩をはさむ2時間の歌。",
+  "bo_ev_same": "どの回でもお客様は同じページを読みます。",
   "bo_every": "予約と予約の間の日数",
   "bo_f_accommodation": "家とアパート",
   "bo_f_appointment": "予約受付",

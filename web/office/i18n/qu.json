@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "3a4b4e591c1fb233d24e6b6578a4e7aad82e8b6f1bae5ed4a87669e2759db3a7",
+ "source_sha256": "4346daeb88c14e9a1474e4f52214c1eb1f00b5cb53bb8e1373733de71d596911",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -1407,6 +1407,9 @@
   "bo_eg_review": "Ancha sumaq, pachanpipas.",
   "bo_eg_trip": "Rantiqwan tupay",
   "bo_eg_unit": "Wasi ukhu 1",
+  "bo_ev_doors": "Hayka minutu qallarinanpaq punkukuna kichakun",
+  "bo_ev_eg_about": "Iskay ura takikuna, samaywan.",
+  "bo_ev_same": "Rantiqkunaqa sapa kutipaq kikin panqata ñawinchanku.",
   "bo_every": "Iskay waqaychaypa chawpin p'unchawkuna",
   "bo_f_accommodation": "Wasikuna, departamentokuna",
   "bo_f_appointment": "Citakuna",

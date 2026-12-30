@@ -1,3 +1,4 @@
+import { swPage } from "../src/showlive.js";
 import { swFilm } from "../src/showlive.js";
 /** Somebody on stage, followed by name, on the page (ts/src/fancloud.ts). */
 import assert from "node:assert/strict";
@@ -13,4 +14,9 @@ test("following a name: the button turns, what is on sale is listed, and only th
 
 test("LynkBooking: a film's address is a safe web address, nothing else", () => {
   for (const [ok, u] of [[true, "https://films.example/night"], [false, "http://films.example/x"], [false, "javascript:alert(1)"], [false, "https://nodot"], [false, "https://a b.example"]] as const) assert.equal(swFilm(u), ok, u);
+});
+
+test("LynkBooking: what customers read about an event is checked, and what is empty is left out", () => {
+  assert.deepEqual(swPage("event", { cat: "concert", about: " Songs ", area: "", doors: 60, from_age: 0, facts: ["parking", "indoor"], film: "", with: ["Mara  Lind", ""] }), { with: ["Mara Lind"], cat: "concert", about: "Songs", doors: 60, facts: ["indoor", "parking"] });
+  assert.deepEqual([swPage("event", { cat: "action" }), swPage("cinema", { doors: 241 }), swPage("event", { facts: ["three_d"] }), swPage("event", { film: "http://x.example" })], ["cat", "number", "facts", "link"]);
 });
