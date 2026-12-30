@@ -25,3 +25,4 @@
 
 .tscreen .rm-top { display: flex; justify-content: flex-end; }
 .tscreen .vt-qr { align-self: center; } .tscreen .vt-qr svg { inline-size: 180px; block-size: auto; }
+.tscreen .vm-code .vt-code { font-size: 36px; text-align: center; letter-spacing: 0.08em; }

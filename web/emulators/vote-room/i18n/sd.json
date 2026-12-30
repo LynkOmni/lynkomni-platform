@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "source_sha256": "1b9cc590291d821e3ed82e81fbf1553321c55b4ee0a4a485369c571b1f5dcbdf",
  "texts": {
   "title": "LynkVote هال وارو ٽيبليٽ",
   "vm_code": "ووٽر هي ڪوڊ ٽيبليٽ تي لکي ٿو. اهو هڪ ڀيرو، {n} منٽن لاءِ ڪم ڪري ٿو.",
   "vm_make": "ڪوڊ ٺاهيو",
+  "vm_paper": "هي ماڻهو ڪاغذ تي ووٽ ڏئي ٿو.",
   "vm_room": "ڳوٺ جو هال",
   "vm_staff": "مددگار لاءِ",
   "vm_vote": "نئون صدر چونڊيو"

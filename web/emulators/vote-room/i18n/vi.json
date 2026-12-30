@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "source_sha256": "1b9cc590291d821e3ed82e81fbf1553321c55b4ee0a4a485369c571b1f5dcbdf",
  "texts": {
   "title": "Máy tính bảng tại phòng của LynkVote",
   "vm_code": "Cử tri nhập mã này trên máy tính bảng. Mã dùng được một lần, trong {n} phút.",
   "vm_make": "Tạo mã",
+  "vm_paper": "Người này bỏ phiếu trên giấy.",
   "vm_room": "Nhà văn hóa thôn",
   "vm_staff": "Dành cho người hỗ trợ",
   "vm_vote": "Chọn chủ tịch mới"

@@ -34,6 +34,7 @@ class Tasks(T.Base):
         with self.assertRaises(PermissionError): self.cast(self.codes["M7"], [1, 0, 0])
         self.assertEqual(let("M7"), {"refused": "paper"}); pile = [{"answers": [[1, 0, 0]]}, {"answers": [[0, 1, 0]]}, None]; i = self.zo("type_pile", pile)["id"]
         self.assertEqual(self.zo("type_pile", pile, i, by="Paul", role="manager"), {"joined": 2, "spoilt": 1}); self.assertEqual(self.zo("sums"), {"asked": 4, "joined": 2, "spoilt": 1, "left": 1})
+        self.assertEqual(self.zo("back_online", "M7"), {"refused": "state"}, "a paper has no name: once some are counted nobody goes back online")
         self.t += 9 * DAY; got = self.tally(); self.assertEqual((got["totals"], got["winners"]), ({"Ama": 4, "Ben": 2, "Cy": 1}, ["Ama"])); self.check()
         book = json.dumps(self.r.book("m1", self.vid, "owner", "Olga"), default=str); self.assertFalse([x for x in ("M3", "M4", "M5", "M7") if f'"{x}' in book], "the book never says who")
         self.assertFalse(self.z.rooms.get(hall["id"])["open"], "every room closes with the vote")

@@ -52,7 +52,7 @@ export class VoteRoomView {
   }
   private paper(v: VgElection, over: boolean): string {
     if (!v.paper) return ""; const { t, e, int, part, btn, acts, table, sums, code, nm } = this.L, s = this.Z.sums(v), p = this.Z.pile(v.id), by = this.L.who().by, l = [...(v.onPaper ?? [])]; if (this.Z.paperProblem(v)) return part("vg_z_paper", `<p>${e(t("vg_z_no_paper"))}</p>`);
-    const facts = sums([["vg_z_asked", int(s.asked)], ["vg_z_joined", int(s.joined)], ["vg_spoilt", int(s.spoilt)], ["vg_z_left", int(s.left)]]), who = l.length ? table(["vg_c_voter", "crl_f_name", "of_col_action"], l.map((r) => [code(r), nm(v.roll.find((x) => x.ref === r)?.name ?? ""), !over && s.left > 0 ? btn(`z:online:${r}`, "vg_z_online", "link", r) : "—"])) : "";
+    const facts = sums([["vg_z_asked", int(s.asked)], ["vg_z_joined", int(s.joined)], ["vg_spoilt", int(s.spoilt)], ["vg_z_left", int(s.left)]]), who = l.length ? table(["vg_c_voter", "crl_f_name", "of_col_action"], l.map((r) => [code(r), nm(v.roll.find((x) => x.ref === r)?.name ?? ""), !over && !s.joined && !s.spoilt ? btn(`z:online:${r}`, "vg_z_online", "link", r) : "—"])) : "";
     const ask = over ? "" : `<div class="acl-form">${this.box("pref", "vg_c_voter", "", "M7", " data-must")}</div>${acts(btn("z:paper", "vg_z_to", "primary"), btn("z:print", "vg_z_print"))}`;
     const waits = p ? noticeHtml(t, { level: "info", text: t("vg_z_waits", { name: p.by, n: int(p.rows.length) }) }) : "", grid = this.pileGrid(v);
     const pile = v.state !== "open" || s.left < 1 ? "" : part("vg_z_pile", `${waits}${p && p.by === by ? acts(btn("z:unpile", "of_grid_remove_short")) : `${grid.html((k, w) => (k.startsWith("#") ? t("vg_q_n", { n: int(Number(k.slice(1)) + 1) }) : t(k, w)), e, "of:vg", this.bad)}${acts(btn("z:pile", "rc_save", "primary"))}`}`, "vg_z_pile_rule");
@@ -65,7 +65,7 @@ export class VoteRoomView {
   }
   private home(v: VgElection): string {
     const { t, e, part, btn, acts } = this.L, at = this.L.username(), url = `${VOTE.voter.address.host}/${at}`; if (!at) return "";
-    return part("vg_z_home", `${copyFieldHtml(t, { name: t("vg_z_home"), value: url })}${this.may(v, "run") ? acts(btn(v.listed ? "z:unlist" : "z:list", v.listed ? "vg_z_unlist" : "vg_z_list")) : v.listed ? `<p>${e(t("vg_z_list"))}</p>` : ""}`, "vg_z_home_rule");
+    return part("vg_z_home", `${copyFieldHtml(t, { name: t("vg_z_home"), value: url })}${this.may(v, "run") ? acts(btn(v.listed ? "z:unlist" : "z:list", v.listed ? "vg_z_unlist" : "vg_z_list")) : ""}`, "vg_z_home_rule");
   }
   /** What stands in the typing table, or the numbers of the ballots that say something else. */
   private typed(v: VgElection): { rows: VzPaper[] } | { bad: number[] } {

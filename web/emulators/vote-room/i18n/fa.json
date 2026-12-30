@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "source_sha256": "1b9cc590291d821e3ed82e81fbf1553321c55b4ee0a4a485369c571b1f5dcbdf",
  "texts": {
   "title": "تبلت سالن LynkVote",
   "vm_code": "رأی‌دهنده این کد را روی تبلت می‌نویسد. یک بار و تا {n} دقیقه کار می‌کند.",
   "vm_make": "ساختن کد",
+  "vm_paper": "این شخص روی کاغذ رأی می‌دهد.",
   "vm_room": "سالن روستا",
   "vm_staff": "برای همیار",
   "vm_vote": "رئیس تازه را برگزینید"

@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "source_sha256": "1b9cc590291d821e3ed82e81fbf1553321c55b4ee0a4a485369c571b1f5dcbdf",
  "texts": {
   "title": "LynkVote surfplatta för lokalen",
   "vm_code": "Den röstande skriver koden på surfplattan. Den fungerar en gång, i {n} minuter.",
   "vm_make": "Skapa en kod",
+  "vm_paper": "Den här personen röstar på papper.",
   "vm_room": "Bygdegården",
   "vm_staff": "För hjälparen",
   "vm_vote": "Välj ny ordförande"

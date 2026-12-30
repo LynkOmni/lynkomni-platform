@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "source_sha256": "1b9cc590291d821e3ed82e81fbf1553321c55b4ee0a4a485369c571b1f5dcbdf",
  "texts": {
   "title": "LynkVote tablet sa silid",
   "vm_code": "Ita-type ng botante ang code na ito sa tablet. Gumagana ito nang isang beses, sa loob ng {n} minuto.",
   "vm_make": "Gumawa ng code",
+  "vm_paper": "Sa papel bumoboto ang taong ito.",
   "vm_room": "Bulwagan ng nayon",
   "vm_staff": "Para sa katulong",
   "vm_vote": "Piliin ang bagong tagapangulo"

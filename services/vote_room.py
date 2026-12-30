@@ -86,9 +86,9 @@ class Rooms:
         if bad: return {"refused": bad}
         x["used"] = "paper"; s._drop(None, key); st = s._st(vid); st["asked"] += 1; s.paper.put(vid, st); s.run.write(vid, by, "on_paper", "", now); return {}
     def back_online(s, m, vid, role, by, ref, now=None):
-        """The paper never came or was given back unused: the person votes online again, as long as no more paper was counted than others asked for."""
+        """The paper never came or was given back unused: the person votes online again, only while no paper is counted: a paper ballot has no name, so afterwards nobody could tell whether theirs was among them. They can still vote on paper."""
         v = s.run._may(m, vid, role, by, "voters"); key = s._key(vid, ref); x = key and s.v.voters.get(key); st = s._st(vid)
-        if not x or x["used"] != "paper" or v["state"] not in ("roll_ready", "open") or st["joined"] + st["spoilt"] >= st["asked"]: return {"refused": "state"}
+        if not x or x["used"] != "paper" or v["state"] not in ("roll_ready", "open") or st["joined"] + st["spoilt"]: return {"refused": "state"}
         x["used"] = False; st["asked"] -= 1; s.paper.put(vid, st); s.run.write(vid, by, "on_paper", "-", now); return {}
     def _st(s, vid): return dict(s.paper.get(vid) or {"asked": 0, "joined": 0, "spoilt": 0})
     def sums(s, m, vid, role, by):

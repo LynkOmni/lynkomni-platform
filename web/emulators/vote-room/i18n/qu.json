@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "source_sha256": "1b9cc590291d821e3ed82e81fbf1553321c55b4ee0a4a485369c571b1f5dcbdf",
  "texts": {
   "title": "LynkVote wasipaq tablet",
   "vm_code": "Akllaqqa kay codigota tabletpi qillqan. Huk kutillam llamkan, {n} minuto.",
   "vm_make": "Codigota ruway",
+  "vm_paper": "Kay runaqa papelpim akllan.",
   "vm_room": "Ayllupa wasin",
   "vm_staff": "Yanapaqpaq",
   "vm_vote": "Musuq umalliqta akllay"

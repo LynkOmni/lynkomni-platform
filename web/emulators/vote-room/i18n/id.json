@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "source_sha256": "1b9cc590291d821e3ed82e81fbf1553321c55b4ee0a4a485369c571b1f5dcbdf",
  "texts": {
   "title": "Tablet ruangan LynkVote",
   "vm_code": "Pemilih mengetik kode ini di tablet. Berlaku sekali, selama {n} menit.",
   "vm_make": "Buat kode",
+  "vm_paper": "Orang ini memilih di kertas.",
   "vm_room": "Balai desa",
   "vm_staff": "Untuk petugas",
   "vm_vote": "Pilih ketua baru"

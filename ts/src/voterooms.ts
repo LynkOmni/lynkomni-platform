@@ -38,7 +38,8 @@ export class LiveRooms {
 
   // ---- paper
   toPaper(id: string, role: string, by: string, ref: string, now: number): VzNo { const v = this.E.votes.get(id)!, who = this.who(v, ref); if (!this.R.may(id, role, by, "voters")) return { why: "role" }; if (!v.paper) return { why: "off" }; if (this.paperProblem(v)) return { why: "paper_only" }; if (!who) return { why: "ref" }; const bad = vzToPaperProblem(this.used(v, who), v.state); if (bad) return { why: bad }; (v.onPaper ??= new Set()).add(who); this.R.write(id, by, "on_paper", "", now); return null; }
-  backOnline(id: string, role: string, by: string, ref: string, now: number): VzNo { const v = this.E.votes.get(id)!, s = this.sums(v); if (!this.R.may(id, role, by, "voters")) return { why: "role" }; if (!v.onPaper?.has(ref) || (v.state !== "ready" && v.state !== "open") || s.left < 1) return { why: "state" }; v.onPaper.delete(ref); this.R.write(id, by, "on_paper", "-", now); return null; }
+  /** Only while no paper is counted: a paper ballot has no name, so afterwards nobody could tell whether theirs was among them. */
+  backOnline(id: string, role: string, by: string, ref: string, now: number): VzNo { const v = this.E.votes.get(id)!, s = this.sums(v); if (!this.R.may(id, role, by, "voters")) return { why: "role" }; if (!v.onPaper?.has(ref) || (v.state !== "ready" && v.state !== "open") || s.joined + s.spoilt) return { why: "state" }; v.onPaper.delete(ref); this.R.write(id, by, "on_paper", "-", now); return null; }
   sums(v: VgElection): { asked: number; joined: number; spoilt: number; left: number } { const asked = v.onPaper?.size ?? 0, joined = v.paperIn ?? 0, spoilt = v.paperOut ?? 0; return { asked, joined, spoilt, left: asked - joined - spoilt }; }
   pile(id: string): VzPile | null { return this.piles.get(id) ?? null; }
   /** One person types a pile, then somebody else types the same pile; they learn only the numbers that differ. */

@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "source_sha256": "1b9cc590291d821e3ed82e81fbf1553321c55b4ee0a4a485369c571b1f5dcbdf",
  "texts": {
   "title": "Tablet da sala LynkVote",
   "vm_code": "Il votante scrive questo codice sul tablet. Vale una volta, per {n} minuti.",
   "vm_make": "Creare un codice",
+  "vm_paper": "Questa persona vota su carta.",
   "vm_room": "Sala del paese",
   "vm_staff": "Per l’assistente",
   "vm_vote": "Scegliere la nuova presidenza"
