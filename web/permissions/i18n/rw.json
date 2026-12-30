@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Baza ubu",
   "pm_card_next": "Hanyuma telefoni cyangwa mushakisha yawe izakubaza. Ushobora kubihindura igihe icyo ari cyo cyose muri Uburenganzira.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} yahagaritse {app}",
   "pm_wa_history": "Ibyahindutse",
   "pm_wa_hours": "Amasaha {n}",
-  "pm_wa_intro": "Porogaramu itsinda ryawe ryinjiramo na konti y'akazi. Nyir'ubucuruzi ni we wenyine uzemera.",
+  "pm_wa_intro": "Porogaramu itsinda ryawe ryinjiramo na konti y'akazi.",
   "pm_wa_join": "Bwira porogaramu uje n'ugiye",
   "pm_wa_join_how": "Koporora aderesi n'ibanga mu igenamiterere rya porogaramu ubwayo. Uvuye mu itsinda atakaza uburenganzira mu munota umwe.",
   "pm_wa_keep": "Bika abazayikoresha",

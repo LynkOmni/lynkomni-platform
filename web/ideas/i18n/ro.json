@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Toate ideile",
   "fk_already_moving": "Se lucrează deja la această idee, așa că vorbele ei rămân la fel.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Un client",
   "fk_c_me": "Dvs.",
   "fk_c_none": "Încă nu sunt comentarii.",
-  "fk_c_rule": "LynkOmni citește mai întâi fiecare comentariu. Fără adrese de e-mail sau numere de telefon.",
+  "fk_c_rule": "Fără adrese de e-mail sau numere de telefon.",
   "fk_c_sent": "Mulțumim. Apare aici după ce LynkOmni îl citește.",
   "fk_c_waits": "Încă neafișat",
   "fk_changed": "Salvat. LynkOmni o citește din nou înainte să apară.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Alt motiv",
   "fk_leave_q": "De ce plecați? (opțional)",
   "fk_leave_something_else": "Folosesc altceva",
-  "fk_leave_thanks": "Mulțumim. Personalul LynkOmni vede doar un total, niciodată cine a răspuns.",
+  "fk_leave_thanks": "Mulțumim.",
   "fk_low": "Ne pare rău că nu a fost la înălțime. Vreți ajutor?",
   "fk_menus": "Meniuri",
   "fk_menus_note": "Elementele fixate și această alegere vă urmează pe fiecare dispozitiv.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Această imagine nu a putut fi folosită.",
   "fk_pic_cover": "Atingeți fiecare pătrat care arată un nume, o sumă sau un cod. Este acoperit definitiv.",
   "fk_pic_how": "Alegeți o imagine PNG, JPEG sau WebP sub 10 MB.",
-  "fk_pic_note": "Doar personalul LynkOmni vede imaginea.",
   "fk_pic_off": "Scoate imaginea",
   "fk_pic_square": "Pătratul {n}",
   "fk_plan_note": "Este un plan, nu o promisiune. Lucrurile se mai pot schimba.",
-  "fk_private_note": "Doar personalul LynkOmni vede evaluările. Nu sunt arătate nimănui altcuiva.",
   "fk_private_words": "Un comentariu nu poate avea o adresă de e-mail sau un număr de telefon.",
   "fk_public": "Arat-o pe panoul de idei",
   "fk_qr": "Aveți o idee de îmbunătățire? Scanați cu telefonul.",
@@ -134,7 +132,6 @@
   "fk_voted": "Votat",
   "fk_votes": "Voturi: {n}",
   "fk_what": "Despre ce este vorba?",
-  "fk_wrong": "Ceva nu merge?",
-  "fk_wrong_note": "O defecțiune deschide un caz de asistență, ca să nu se piardă niciodată printre idei. O problemă de siguranță merge într-un raport de siguranță."
+  "fk_wrong": "Ceva nu merge?"
  }
 }

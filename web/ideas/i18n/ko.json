@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "모든 아이디어",
   "fk_already_moving": "이 아이디어는 이미 진행 중이라 글을 바꿀 수 없습니다.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "고객",
   "fk_c_me": "나",
   "fk_c_none": "아직 댓글이 없습니다.",
-  "fk_c_rule": "LynkOmni가 모든 댓글을 먼저 읽습니다. 이메일 주소나 전화번호는 쓰지 마세요.",
+  "fk_c_rule": "이메일 주소나 전화번호는 쓰지 마세요.",
   "fk_c_sent": "고맙습니다. LynkOmni가 읽은 뒤 여기에 나타납니다.",
   "fk_c_waits": "아직 표시되지 않음",
   "fk_changed": "저장했습니다. 표시하기 전에 LynkOmni가 다시 읽습니다.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "다른 이유",
   "fk_leave_q": "왜 떠나시나요? (선택 사항)",
   "fk_leave_something_else": "다른 것을 사용함",
-  "fk_leave_thanks": "감사합니다. LynkOmni 직원에게는 합계만 보이며, 누가 답했는지는 보이지 않습니다.",
+  "fk_leave_thanks": "감사합니다.",
   "fk_low": "기대에 못 미쳐 죄송합니다. 도움이 필요하신가요?",
   "fk_menus": "메뉴",
   "fk_menus_note": "고정한 항목과 이 선택은 모든 기기에서 그대로 따라옵니다.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "이 사진은 쓸 수 없습니다.",
   "fk_pic_cover": "이름, 금액, 코드가 보이는 칸을 모두 누르세요. 영구히 가려집니다.",
   "fk_pic_how": "10 MB 미만의 PNG, JPEG, WebP 사진을 고르세요.",
-  "fk_pic_note": "사진은 LynkOmni 직원만 봅니다.",
   "fk_pic_off": "사진 빼기",
   "fk_pic_square": "칸 {n}",
   "fk_plan_note": "약속이 아니라 계획입니다. 아직 바뀔 수 있습니다.",
-  "fk_private_note": "평가는 LynkOmni 직원만 볼 수 있습니다. 다른 누구에게도 표시되지 않습니다.",
   "fk_private_words": "댓글에는 이메일 주소나 전화번호를 넣을 수 없습니다.",
   "fk_public": "아이디어 보드에 표시",
   "fk_qr": "더 좋게 만들 아이디어가 있나요? 휴대전화로 스캔하세요.",
@@ -134,7 +132,6 @@
   "fk_voted": "투표함",
   "fk_votes": "투표 수: {n}",
   "fk_what": "무엇에 관한 건가요?",
-  "fk_wrong": "문제가 있나요?",
-  "fk_wrong_note": "장애는 지원 케이스로 열려 아이디어 사이에 묻히지 않습니다. 안전 문제는 안전 신고로 넘어갑니다."
+  "fk_wrong": "문제가 있나요?"
  }
 }

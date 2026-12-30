@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "지금 묻기",
   "pm_card_next": "다음으로 휴대폰이나 브라우저가 물어봅니다. 권한에서 언제든 바꿀 수 있습니다.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} 님이 {app} 중지",
   "pm_wa_history": "바뀐 점",
   "pm_wa_hours": "{n}시간",
-  "pm_wa_intro": "팀이 업무 계정으로 로그인하는 앱입니다. 소유자만 허용할 수 있습니다.",
+  "pm_wa_intro": "팀이 업무 계정으로 로그인하는 앱입니다.",
   "pm_wa_join": "들어오고 나가는 사람을 앱에 알리기",
   "pm_wa_join_how": "주소와 비밀 키를 해당 앱의 설정에서 복사하세요. 팀을 떠난 사람은 1분 안에 접근 권한을 잃습니다.",
   "pm_wa_keep": "사용할 사람 저장",

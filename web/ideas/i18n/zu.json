@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Yonke imibono",
   "fk_already_moving": "Lo mbono sewuyasetshenzwa, ngakho amazwi awo ahlala enjalo.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Ikhasimende",
   "fk_c_me": "Wena",
   "fk_c_none": "Awekho amazwana okwamanje.",
-  "fk_c_rule": "I-LynkOmni iqala ifunde wonke amazwana. Ungabhali ikheli le-imeyili noma inombolo yocingo.",
+  "fk_c_rule": "Ungabhali ikheli le-imeyili noma inombolo yocingo.",
   "fk_c_sent": "Siyabonga. Azovela lapha uma i-LynkOmni isiwafundile.",
   "fk_c_waits": "Akakaboniswa",
   "fk_changed": "Kulondoloziwe. I-LynkOmni izowufunda futhi ngaphambi kokuthi uvele.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Esinye isizathu",
   "fk_leave_q": "Kungani uhamba? (akuphoqelekile)",
   "fk_leave_something_else": "Ngisebenzisa okunye",
-  "fk_leave_thanks": "Siyabonga. Abasebenzi be-LynkOmni babona isamba kuphela, abaze babone ukuthi ubani ophendulile.",
+  "fk_leave_thanks": "Siyabonga.",
   "fk_low": "Siyaxolisa ukuthi akuzange kwanele. Ungathanda usizo?",
   "fk_menus": "Amamenyu",
   "fk_menus_note": "Izinto oziphinile nalokhu kukhetha kukulandela kuwo wonke amadivayisi.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Lesi sithombe asikwazanga ukusetshenziswa.",
   "fk_pic_cover": "Thepha isikwele ngasinye esibonisa igama, imali noma ikhodi. Simbozwa unomphela.",
   "fk_pic_how": "Khetha isithombe se-PNG, JPEG noma WebP esingaphansi kuka-10 MB.",
-  "fk_pic_note": "Abasebenzi be-LynkOmni kuphela ababona isithombe.",
   "fk_pic_off": "Khipha isithombe",
   "fk_pic_square": "Isikwele {n}",
   "fk_plan_note": "Uhlelo, hhayi isithembiso. Izinto zisengashintsha.",
-  "fk_private_note": "Abasebenzi be-LynkOmni kuphela ababona izilinganiso. Azikhonjiswa omunye umuntu.",
   "fk_private_words": "Amazwana awakwazi ukuba nekheli le-imeyili noma inombolo yocingo.",
   "fk_public": "Ukhombise ebhodini lemiqondo",
   "fk_qr": "Unombono wokwenza lokhu kube ngcono? Skena ngefoni yakho.",
@@ -134,7 +132,6 @@
   "fk_voted": "Uvotile",
   "fk_votes": "Amavoti: {n}",
   "fk_what": "Kumayelana nani?",
-  "fk_wrong": "Kukhona okungahambi kahle?",
-  "fk_wrong_note": "Iphutha livula icala losizo, ukuze lingalahleki phakathi kwemiqondo. Udaba lokuphepha luya embikweni wokuphepha."
+  "fk_wrong": "Kukhona okungahambi kahle?"
  }
 }

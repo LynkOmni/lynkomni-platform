@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "所有想法",
   "fk_already_moving": "這個想法已在進行，因此文字保持不變。",
@@ -14,7 +14,7 @@
   "fk_c_customer": "一位客戶",
   "fk_c_me": "您",
   "fk_c_none": "還沒有留言。",
-  "fk_c_rule": "LynkOmni 會先閱讀每則留言。請不要寫電子郵件地址或電話號碼。",
+  "fk_c_rule": "請不要寫電子郵件地址或電話號碼。",
   "fk_c_sent": "謝謝。LynkOmni 看過後會顯示在這裡。",
   "fk_c_waits": "尚未顯示",
   "fk_changed": "已儲存。顯示前 LynkOmni 會再讀一遍。",
@@ -53,7 +53,7 @@
   "fk_leave_other": "其他原因",
   "fk_leave_q": "您為什麼離開？（選填）",
   "fk_leave_something_else": "我在用別的",
-  "fk_leave_thanks": "謝謝。LynkOmni 員工只能看到總數，看不到是誰回答的。",
+  "fk_leave_thanks": "謝謝。",
   "fk_low": "抱歉沒能讓你滿意。需要幫助嗎？",
   "fk_menus": "選單",
   "fk_menus_note": "您釘選的項目和此選擇會在每台裝置上跟隨您。",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "無法使用這張圖片。",
   "fk_pic_cover": "點按每個顯示姓名、金額或代碼的方格，它會被永久遮住。",
   "fk_pic_how": "請選擇小於 10 MB 的 PNG、JPEG 或 WebP 圖片。",
-  "fk_pic_note": "只有 LynkOmni 的員工能看到圖片。",
   "fk_pic_off": "移除圖片",
   "fk_pic_square": "方格 {n}",
   "fk_plan_note": "這是計畫，不是承諾，仍可能改變。",
-  "fk_private_note": "只有 LynkOmni 員工能看到評分，絕不會向其他人展示。",
   "fk_private_words": "留言中不能有電子郵件地址或電話號碼。",
   "fk_public": "顯示在想法看板上",
   "fk_qr": "有改進的想法嗎？請用手機掃描。",
@@ -134,7 +132,6 @@
   "fk_voted": "已投票",
   "fk_votes": "票數：{n}",
   "fk_what": "是關於什麼的？",
-  "fk_wrong": "出了問題？",
-  "fk_wrong_note": "故障會開啟支援工單，這樣就不會淹沒在想法裡。安全問題會轉入安全報告。"
+  "fk_wrong": "出了問題？"
  }
 }

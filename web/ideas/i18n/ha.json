@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Duk shawarwari",
   "fk_already_moving": "An fara aiki a kan wannan shawara, don haka kalmominta za su tsaya yadda suke.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Wani abokin ciniki",
   "fk_c_me": "Kai",
   "fk_c_none": "Babu sharhi tukuna.",
-  "fk_c_rule": "LynkOmni yana karanta kowane sharhi da farko. Babu adireshin imel ko lambar waya.",
+  "fk_c_rule": "Babu adireshin imel ko lambar waya.",
   "fk_c_sent": "Mun gode. Zai bayyana a nan bayan LynkOmni ya karanta.",
   "fk_c_waits": "Bai bayyana ba tukuna",
   "fk_changed": "An adana. LynkOmni zai sake karantawa kafin ta bayyana.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Wani dalili",
   "fk_leave_q": "Me ya sa za ka tafi? (na zaɓi)",
   "fk_leave_something_else": "Ina amfani da wani abu dabam",
-  "fk_leave_thanks": "Na gode. Ma'aikatan LynkOmni suna ganin jimla kawai, ba sa ganin wanda ya amsa.",
+  "fk_leave_thanks": "Na gode.",
   "fk_low": "Mun yi baƙin ciki bai kai ba. Kana son taimako?",
   "fk_menus": "Menu",
   "fk_menus_note": "Abubuwan da ka maƙala da wannan zaɓin suna bin ka zuwa kowace na'ura.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Ba a iya amfani da wannan hoto ba.",
   "fk_pic_cover": "Taɓa kowane murabba'i mai nuna suna, kuɗi ko lamba. Za a rufe shi har abada.",
   "fk_pic_how": "Zaɓi hoton PNG, JPEG ko WebP ƙasa da 10 MB.",
-  "fk_pic_note": "Ma'aikatan LynkOmni kaɗai ke ganin hoton.",
   "fk_pic_off": "Cire hoton",
   "fk_pic_square": "Murabba'i {n}",
   "fk_plan_note": "Shiri ne, ba alkawari ba. Abubuwa na iya canzawa.",
-  "fk_private_note": "Maʼaikatan LynkOmni ne kawai ke ganin kimantawa. Ba a nuna su ga wani dabam.",
   "fk_private_words": "Adireshin imel ko lambar waya ba zai iya kasancewa a sharhi ba.",
   "fk_public": "Nuna shi a allon tunani",
   "fk_qr": "Kana da shawarar inganta wannan? Yi sikanin da wayarka.",
@@ -134,7 +132,6 @@
   "fk_voted": "An jefa ƙuriʼa",
   "fk_votes": "Ƙuriʼu: {n}",
   "fk_what": "Game da me ne?",
-  "fk_wrong": "Akwai matsala?",
-  "fk_wrong_note": "Lalacewa tana buɗe shariʼar tallafi, don kada ta ɓace a cikin tunani. Batun tsaro yana zuwa rahoton tsaro."
+  "fk_wrong": "Akwai matsala?"
  }
 }

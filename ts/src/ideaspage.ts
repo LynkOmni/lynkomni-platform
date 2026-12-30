@@ -21,9 +21,9 @@ export class IdeaPicture {
   constructor(private readonly draw: () => void) {}
   html(t: IpT): string {
     const why = this.bad ? noticeHtml(t, { level: "error", text: t("fk_pic_bad"), how: t("fk_pic_how"), cls: "fk-notice" }) : "";
-    if (!this.src) return `<div class="fk-pic"><label class="fk-secondary" for="fkPic">${esc(t("fk_pic"))}</label><input class="fk-file" id="fkPic" type="file" accept="image/png,image/jpeg,image/webp" data-file="fk:pic"><p class="fk-note">${esc(t("fk_pic_note"))}</p>${why}</div>`;
+    if (!this.src) return `<div class="fk-pic"><label class="fk-secondary" for="fkPic">${esc(t("fk_pic"))}</label><input class="fk-file" id="fkPic" type="file" accept="image/png,image/jpeg,image/webp" data-file="fk:pic">${why}</div>`;
     const squares = Array.from({ length: IP_COLS * IP_ROWS }, (_, n) => `<button type="button" aria-pressed="${this.covered.has(n)}" data-act="fk:cover:${n}" aria-label="${esc(t("fk_pic_square", { n: n + 1 }))}"></button>`).join("");
-    return `<div class="fk-pic"><p class="fk-note" id="fkPicHow">${esc(t("fk_pic_cover"))}</p><div class="fk-shot" role="group" aria-describedby="fkPicHow">${pictureHtml(this.src, t("fk_pic"), this.ratio)}<div class="fk-squares">${squares}</div></div>${uploadHtml(t("fk_pic"), 0, "queued", t)}<p class="fk-note">${esc(t("fk_pic_note"))}</p><button type="button" class="fk-secondary" data-act="fk:nopic">${esc(t("fk_pic_off"))}</button></div>`;
+    return `<div class="fk-pic"><p class="fk-note" id="fkPicHow">${esc(t("fk_pic_cover"))}</p><div class="fk-shot" role="group" aria-describedby="fkPicHow">${pictureHtml(this.src, t("fk_pic"), this.ratio)}<div class="fk-squares">${squares}</div></div>${uploadHtml(t("fk_pic"), 0, "queued", t)}<button type="button" class="fk-secondary" data-act="fk:nopic">${esc(t("fk_pic_off"))}</button></div>`;
   }
   file(f: Blob): void {
     this.bad = false;

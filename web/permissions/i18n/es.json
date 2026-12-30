@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Preguntar ahora",
   "pm_card_next": "Después le preguntará su teléfono o navegador. Puede cambiarlo cuando quiera en Permisos.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} detuvo {app}",
   "pm_wa_history": "Qué ha cambiado",
   "pm_wa_hours": "{n} h",
-  "pm_wa_intro": "Apps en las que su equipo inicia sesión con su cuenta de trabajo. Solo el propietario las permite.",
+  "pm_wa_intro": "Apps en las que su equipo inicia sesión con su cuenta de trabajo.",
   "pm_wa_join": "Decir a la app quién entra y quién se va",
   "pm_wa_join_how": "Copie la dirección y el secreto de los ajustes de la propia app. Quien deja su equipo pierde el acceso en un minuto.",
   "pm_wa_keep": "Guardar quién puede usarla",

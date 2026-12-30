@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "现在询问",
   "pm_card_next": "接下来手机或浏览器会询问你。你可以随时在权限中更改。",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name}停用了{app}",
   "pm_wa_history": "有哪些变化",
   "pm_wa_hours": "{n} 小时",
-  "pm_wa_intro": "您的团队用工作账户登录的应用。只有所有者可以允许。",
+  "pm_wa_intro": "您的团队用工作账户登录的应用。",
   "pm_wa_join": "将加入和离开的人告诉该应用",
   "pm_wa_join_how": "从该应用自己的设置中复制地址和密钥。离开团队的人会在一分钟内失去访问权限。",
   "pm_wa_keep": "保存可使用的人",

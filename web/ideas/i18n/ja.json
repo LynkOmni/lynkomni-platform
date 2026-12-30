@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "すべてのアイデア",
   "fk_already_moving": "このアイデアはすでに進んでいるため、文章は変えられません。",
@@ -14,7 +14,7 @@
   "fk_c_customer": "お客様",
   "fk_c_me": "あなた",
   "fk_c_none": "まだコメントはありません。",
-  "fk_c_rule": "LynkOmniが先にすべてのコメントを読みます。メールアドレスや電話番号は書かないでください。",
+  "fk_c_rule": "メールアドレスや電話番号は書かないでください。",
   "fk_c_sent": "ありがとうございます。LynkOmniが読んだあと、ここに表示されます。",
   "fk_c_waits": "まだ表示されていません",
   "fk_changed": "保存しました。表示の前にLynkOmniがもう一度読みます。",
@@ -53,7 +53,7 @@
   "fk_leave_other": "その他の理由",
   "fk_leave_q": "退会の理由は何ですか（任意）",
   "fk_leave_something_else": "別のものを使っている",
-  "fk_leave_thanks": "ありがとうございます。LynkOmni のスタッフに見えるのは合計だけで、だれが答えたかは見えません。",
+  "fk_leave_thanks": "ありがとうございます。",
   "fk_low": "ご期待に沿えず申し訳ありません。サポートが必要ですか？",
   "fk_menus": "メニュー",
   "fk_menus_note": "固定した項目とこの選択は、どの端末でも引き継がれます。",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "この画像は使えませんでした。",
   "fk_pic_cover": "名前、金額、コードが見えるマスをすべてタップしてください。完全に隠されます。",
   "fk_pic_how": "10 MB未満のPNG、JPEG、WebP画像を選んでください。",
-  "fk_pic_note": "画像を見るのはLynkOmniのスタッフだけです。",
   "fk_pic_off": "画像を外す",
   "fk_pic_square": "マス {n}",
   "fk_plan_note": "これは計画であり、約束ではありません。変わることもあります。",
-  "fk_private_note": "評価を見られるのは LynkOmni のスタッフだけです。ほかの誰にも表示されません。",
   "fk_private_words": "コメントにメールアドレスや電話番号は入れられません。",
   "fk_public": "アイデアボードに表示する",
   "fk_qr": "改善のアイデアはありますか？スマートフォンで読み取ってください。",
@@ -134,7 +132,6 @@
   "fk_voted": "投票済み",
   "fk_votes": "票数：{n}",
   "fk_what": "何についてですか？",
-  "fk_wrong": "不具合ですか？",
-  "fk_wrong_note": "不具合はサポートケースを開くので、アイデアに埋もれることはありません。安全に関わることは安全報告に回ります。"
+  "fk_wrong": "不具合ですか？"
  }
 }

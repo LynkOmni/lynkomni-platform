@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Semua ide",
   "fk_already_moving": "Ide ini sudah dikerjakan, jadi kata-katanya tetap seperti ini.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Seorang pelanggan",
   "fk_c_me": "Anda",
   "fk_c_none": "Belum ada komentar.",
-  "fk_c_rule": "LynkOmni membaca setiap komentar lebih dulu. Tanpa alamat email atau nomor telepon.",
+  "fk_c_rule": "Tanpa alamat email atau nomor telepon.",
   "fk_c_sent": "Terima kasih. Komentar muncul di sini setelah dibaca LynkOmni.",
   "fk_c_waits": "Belum ditampilkan",
   "fk_changed": "Tersimpan. LynkOmni membacanya lagi sebelum ditampilkan.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Alasan lain",
   "fk_leave_q": "Mengapa Anda pergi? (opsional)",
   "fk_leave_something_else": "Saya memakai yang lain",
-  "fk_leave_thanks": "Terima kasih. Staf LynkOmni hanya melihat jumlah total, tidak pernah siapa yang menjawab.",
+  "fk_leave_thanks": "Terima kasih.",
   "fk_low": "Maaf ini belum memuaskan. Perlu bantuan?",
   "fk_menus": "Menu",
   "fk_menus_note": "Item yang Anda sematkan dan pilihan ini mengikuti Anda di setiap perangkat.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Gambar ini tidak dapat dipakai.",
   "fk_pic_cover": "Ketuk setiap kotak yang menampilkan nama, jumlah uang atau kode. Kotak itu ditutup selamanya.",
   "fk_pic_how": "Pilih gambar PNG, JPEG atau WebP di bawah 10 MB.",
-  "fk_pic_note": "Hanya staf LynkOmni yang melihat gambar ini.",
   "fk_pic_off": "Keluarkan gambar",
   "fk_pic_square": "Kotak {n}",
   "fk_plan_note": "Ini rencana, bukan janji. Semuanya masih bisa berubah.",
-  "fk_private_note": "Hanya staf LynkOmni yang melihat penilaian. Orang lain tidak pernah melihatnya.",
   "fk_private_words": "Komentar tidak boleh berisi alamat email atau nomor telepon.",
   "fk_public": "Tampilkan di papan ide",
   "fk_qr": "Punya ide untuk memperbaiki ini? Pindai dengan ponsel Anda.",
@@ -134,7 +132,6 @@
   "fk_voted": "Sudah memilih",
   "fk_votes": "Suara: {n}",
   "fk_what": "Tentang apa?",
-  "fk_wrong": "Ada yang salah?",
-  "fk_wrong_note": "Gangguan membuka kasus dukungan, agar tidak hilang di antara ide. Masalah keselamatan masuk ke laporan keselamatan."
+  "fk_wrong": "Ada yang salah?"
  }
 }

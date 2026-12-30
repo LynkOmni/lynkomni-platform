@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Semua idea",
   "fk_already_moving": "Idea ini sudah dikerjakan, jadi kata-katanya kekal begini.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Seorang pelanggan",
   "fk_c_me": "Anda",
   "fk_c_none": "Belum ada komen.",
-  "fk_c_rule": "LynkOmni membaca setiap komen dahulu. Tiada alamat e-mel atau nombor telefon.",
+  "fk_c_rule": "Tiada alamat e-mel atau nombor telefon.",
   "fk_c_sent": "Terima kasih. Komen muncul di sini selepas LynkOmni membacanya.",
   "fk_c_waits": "Belum dipaparkan",
   "fk_changed": "Disimpan. LynkOmni membacanya semula sebelum dipaparkan.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Sebab lain",
   "fk_leave_q": "Mengapa anda pergi? (pilihan)",
   "fk_leave_something_else": "Saya menggunakan yang lain",
-  "fk_leave_thanks": "Terima kasih. Kakitangan LynkOmni hanya melihat jumlah, tidak pernah siapa yang menjawab.",
+  "fk_leave_thanks": "Terima kasih.",
   "fk_low": "Maaf ia tidak memuaskan. Mahu bantuan?",
   "fk_menus": "Menu",
   "fk_menus_note": "Item yang anda sematkan dan pilihan ini mengikuti anda pada setiap peranti.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Gambar ini tidak dapat digunakan.",
   "fk_pic_cover": "Ketik setiap petak yang menunjukkan nama, amaun atau kod. Petak itu ditutup selamanya.",
   "fk_pic_how": "Pilih gambar PNG, JPEG atau WebP di bawah 10 MB.",
-  "fk_pic_note": "Hanya kakitangan LynkOmni melihat gambar ini.",
   "fk_pic_off": "Keluarkan gambar",
   "fk_pic_square": "Petak {n}",
   "fk_plan_note": "Ini rancangan, bukan janji. Perkara masih boleh berubah.",
-  "fk_private_note": "Hanya kakitangan LynkOmni melihat penilaian. Ia tidak ditunjukkan kepada orang lain.",
   "fk_private_words": "Komen tidak boleh mengandungi alamat e-mel atau nombor telefon.",
   "fk_public": "Tunjukkan di papan idea",
   "fk_qr": "Ada idea untuk memperbaiki ini? Imbas dengan telefon anda.",
@@ -134,7 +132,6 @@
   "fk_voted": "Sudah diundi",
   "fk_votes": "Undian: {n}",
   "fk_what": "Tentang apa?",
-  "fk_wrong": "Ada yang tidak kena?",
-  "fk_wrong_note": "Kerosakan membuka kes sokongan, supaya ia tidak hilang dalam senarai idea. Hal keselamatan pergi ke laporan keselamatan."
+  "fk_wrong": "Ada yang tidak kena?"
  }
 }

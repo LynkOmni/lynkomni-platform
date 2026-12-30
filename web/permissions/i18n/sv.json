@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Fråga nu",
   "pm_card_next": "Din telefon eller webbläsare frågar dig sedan. Du kan ändra det när som helst under Behörigheter.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} stoppade {app}",
   "pm_wa_history": "Vad som har ändrats",
   "pm_wa_hours": "{n} h",
-  "pm_wa_intro": "Appar som ditt team loggar in i med jobbkontot. Bara ägaren tillåter dem.",
+  "pm_wa_intro": "Appar som ditt team loggar in i med jobbkontot.",
   "pm_wa_join": "Berätta för appen vem som börjar och slutar",
   "pm_wa_join_how": "Kopiera adressen och hemligheten från appens egna inställningar. Den som lämnar teamet förlorar åtkomsten inom en minut.",
   "pm_wa_keep": "Spara vem som får använda den",

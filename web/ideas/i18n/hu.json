@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Minden ötlet",
   "fk_already_moving": "Ezen az ötleten már dolgozunk, ezért a szövege így marad.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Egy ügyfél",
   "fk_c_me": "Ön",
   "fk_c_none": "Még nincs hozzászólás.",
-  "fk_c_rule": "A LynkOmni előbb elolvas minden hozzászólást. E-mail-cím és telefonszám nélkül.",
+  "fk_c_rule": "E-mail-cím és telefonszám nélkül.",
   "fk_c_sent": "Köszönjük. Itt jelenik meg, amint a LynkOmni elolvasta.",
   "fk_c_waits": "Még nem látható",
   "fk_changed": "Mentve. A LynkOmni újra elolvassa, mielőtt megjelenik.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Más ok",
   "fk_leave_q": "Miért távozik? (nem kötelező)",
   "fk_leave_something_else": "Mást használok",
-  "fk_leave_thanks": "Köszönjük. A LynkOmni munkatársai csak egy összesítést látnak, azt soha, hogy ki válaszolt.",
+  "fk_leave_thanks": "Köszönjük.",
   "fk_low": "Sajnáljuk, hogy nem felelt meg. Kér segítséget?",
   "fk_menus": "Menük",
   "fk_menus_note": "A rögzített elemek és ez a választás minden eszközre követik Önt.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Ezt a képet nem lehetett használni.",
   "fk_pic_cover": "Koppintson minden négyzetre, amelyen név, összeg vagy kód látszik. Végleg eltakarjuk.",
   "fk_pic_how": "Válasszon 10 MB alatti PNG, JPEG vagy WebP képet.",
-  "fk_pic_note": "A képet csak a LynkOmni munkatársai látják.",
   "fk_pic_off": "Kép eltávolítása",
   "fk_pic_square": "{n}. négyzet",
   "fk_plan_note": "Ez terv, nem ígéret. Még változhat.",
-  "fk_private_note": "Az értékeléseket csak a LynkOmni munkatársai látják. Másnak soha nem mutatjuk meg őket.",
   "fk_private_words": "A hozzászólásban nem lehet e-mail-cím vagy telefonszám.",
   "fk_public": "Megjelenítés az ötlettáblán",
   "fk_qr": "Van ötlete, hogyan lehetne ez jobb? Olvassa be a telefonjával.",
@@ -134,7 +132,6 @@
   "fk_voted": "Szavazott",
   "fk_votes": "Szavazatok: {n}",
   "fk_what": "Miről van szó?",
-  "fk_wrong": "Valami nem működik?",
-  "fk_wrong_note": "Egy hiba ügyfélszolgálati ügyet nyit, így nem vész el az ötletek között. A biztonsági kérdés biztonsági bejelentésbe kerül."
+  "fk_wrong": "Valami nem működik?"
  }
 }

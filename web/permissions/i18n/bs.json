@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Pitaj sada",
   "pm_card_next": "Zatim vas pita telefon ili preglednik. To možete promijeniti bilo kad u Dozvolama.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name}: zaustavljeno {app}",
   "pm_wa_history": "Šta se promijenilo",
   "pm_wa_hours": "{n} h",
-  "pm_wa_intro": "Aplikacije u koje se vaš tim prijavljuje poslovnim računom. Dozvoljava ih samo vlasnik.",
+  "pm_wa_intro": "Aplikacije u koje se vaš tim prijavljuje poslovnim računom.",
   "pm_wa_join": "Javite aplikaciji ko dolazi i ko odlazi",
   "pm_wa_join_how": "Kopirajte adresu i tajnu iz postavki same aplikacije. Ko napusti tim, gubi pristup za minutu.",
   "pm_wa_keep": "Sačuvajte ko je koristi",

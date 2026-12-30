@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Wszystkie pomysły",
   "fk_already_moving": "Nad tym pomysłem już pracujemy, więc jego słowa zostają bez zmian.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Klient",
   "fk_c_me": "Ty",
   "fk_c_none": "Nie ma jeszcze komentarzy.",
-  "fk_c_rule": "LynkOmni najpierw czyta każdy komentarz. Bez adresów e-mail i numerów telefonu.",
+  "fk_c_rule": "Bez adresów e-mail i numerów telefonu.",
   "fk_c_sent": "Dziękujemy. Pojawi się tutaj, gdy LynkOmni go przeczyta.",
   "fk_c_waits": "Jeszcze niewidoczny",
   "fk_changed": "Zapisano. LynkOmni przeczyta go ponownie, zanim się pojawi.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Inny powód",
   "fk_leave_q": "Dlaczego odchodzisz? (opcjonalnie)",
   "fk_leave_something_else": "Używam czegoś innego",
-  "fk_leave_thanks": "Dziękujemy. Pracownicy LynkOmni widzą tylko sumę, nigdy to, kto odpowiedział.",
+  "fk_leave_thanks": "Dziękujemy.",
   "fk_low": "Przykro nam, że zawiodło. Chcesz pomocy?",
   "fk_menus": "Menu",
   "fk_menus_note": "Przypięte pozycje i ten wybór są z Tobą na każdym urządzeniu.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Nie udało się użyć tego obrazu.",
   "fk_pic_cover": "Dotknij każdego pola, na którym widać imię, kwotę lub kod. Zostanie zakryte na zawsze.",
   "fk_pic_how": "Wybierz obraz PNG, JPEG lub WebP poniżej 10 MB.",
-  "fk_pic_note": "Obraz widzą tylko pracownicy LynkOmni.",
   "fk_pic_off": "Usuń obraz",
   "fk_pic_square": "Pole {n}",
   "fk_plan_note": "To plan, nie obietnica. Wszystko może się jeszcze zmienić.",
-  "fk_private_note": "Oceny widzi tylko personel LynkOmni. Nigdy nie są pokazywane nikomu innemu.",
   "fk_private_words": "W komentarzu nie może być adresu e-mail ani numeru telefonu.",
   "fk_public": "Pokaż na tablicy pomysłów",
   "fk_qr": "Masz pomysł, jak to ulepszyć? Zeskanuj telefonem.",
@@ -134,7 +132,6 @@
   "fk_voted": "Zagłosowano",
   "fk_votes": "Głosy: {n}",
   "fk_what": "Czego to dotyczy?",
-  "fk_wrong": "Coś nie działa?",
-  "fk_wrong_note": "Usterka otwiera zgłoszenie do wsparcia, żeby nigdy nie zginęła wśród pomysłów. Sprawa bezpieczeństwa trafia do zgłoszenia bezpieczeństwa."
+  "fk_wrong": "Coś nie działa?"
  }
 }

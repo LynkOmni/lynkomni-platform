@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "All ideas",
   "fk_already_moving": "This idea is already moving, so its words stay as they are.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "A customer",
   "fk_c_me": "You",
   "fk_c_none": "No comments yet.",
-  "fk_c_rule": "LynkOmni reads every comment first. No email addresses or phone numbers.",
+  "fk_c_rule": "No email addresses or phone numbers.",
   "fk_c_sent": "Thank you. It shows here once LynkOmni has read it.",
   "fk_c_waits": "Not shown yet",
   "fk_changed": "Saved. LynkOmni reads it again before it shows.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Another reason",
   "fk_leave_q": "Why are you leaving? (optional)",
   "fk_leave_something_else": "I use something else",
-  "fk_leave_thanks": "Thank you. LynkOmni staff see only a total, never who answered.",
+  "fk_leave_thanks": "Thank you.",
   "fk_low": "Sorry it fell short. Would you like help?",
   "fk_menus": "Menus",
   "fk_menus_note": "Your pinned items and this choice follow you to every device.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "This picture could not be used.",
   "fk_pic_cover": "Tap every square that shows a name, an amount or a code. It is covered for good.",
   "fk_pic_how": "Choose a PNG, JPEG or WebP picture under 10 MB.",
-  "fk_pic_note": "Only LynkOmni staff see the picture.",
   "fk_pic_off": "Take the picture out",
   "fk_pic_square": "Square {n}",
   "fk_plan_note": "A plan, not a promise. Things can still change.",
-  "fk_private_note": "Only LynkOmni staff see ratings. They are never shown to anyone else.",
   "fk_private_words": "An email address or phone number cannot be in a comment.",
   "fk_public": "Show it on the ideas board",
   "fk_qr": "An idea to make this better? Scan with your phone.",
@@ -134,7 +132,6 @@
   "fk_voted": "Voted",
   "fk_votes": "Votes: {n}",
   "fk_what": "What is it about?",
-  "fk_wrong": "Something is wrong?",
-  "fk_wrong_note": "A fault opens a support case, so it is never lost among the ideas. A safety matter goes to a safety report."
+  "fk_wrong": "Something is wrong?"
  }
 }

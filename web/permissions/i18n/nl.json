@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Nu vragen",
   "pm_card_next": "Daarna vraagt uw telefoon of browser het. U kunt het altijd wijzigen bij Toestemmingen.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} stopte {app}",
   "pm_wa_history": "Wat er veranderd is",
   "pm_wa_hours": "{n} u",
-  "pm_wa_intro": "Apps waarbij uw team inlogt met het werkaccount. Alleen de eigenaar staat ze toe.",
+  "pm_wa_intro": "Apps waarbij uw team inlogt met het werkaccount.",
   "pm_wa_join": "Vertel de app wie erbij komt en wie vertrekt",
   "pm_wa_join_how": "Kopieer het adres en het geheim uit de instellingen van de app zelf. Wie uw team verlaat, verliest binnen een minuut de toegang.",
   "pm_wa_keep": "Opslaan wie de app mag gebruiken",

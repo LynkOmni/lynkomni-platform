@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Mawazo yote",
   "fk_already_moving": "Wazo hili tayari linafanyiwa kazi, hivyo maneno yake yanabaki yalivyo.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Mteja",
   "fk_c_me": "Wewe",
   "fk_c_none": "Bado hakuna maoni.",
-  "fk_c_rule": "LynkOmni husoma kila maoni kwanza. Usiandike anwani za barua pepe wala nambari za simu.",
+  "fk_c_rule": "Usiandike anwani za barua pepe wala nambari za simu.",
   "fk_c_sent": "Asante. Yataonekana hapa LynkOmni ikishayasoma.",
   "fk_c_waits": "Bado hayajaonyeshwa",
   "fk_changed": "Imehifadhiwa. LynkOmni italisoma tena kabla halijaonekana.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Sababu nyingine",
   "fk_leave_q": "Kwa nini unaondoka? (si lazima)",
   "fk_leave_something_else": "Ninatumia kitu kingine",
-  "fk_leave_thanks": "Asante. Wafanyakazi wa LynkOmni huona jumla tu, kamwe si nani aliyejibu.",
+  "fk_leave_thanks": "Asante.",
   "fk_low": "Samahani haikufikia matarajio. Ungependa msaada?",
   "fk_menus": "Menyu",
   "fk_menus_note": "Vitu ulivyobandika na chaguo hili hukufuata kwenye kila kifaa.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Picha hii haikuweza kutumika.",
   "fk_pic_cover": "Gusa kila mraba unaoonyesha jina, kiasi au msimbo. Unafunikwa kabisa.",
   "fk_pic_how": "Chagua picha ya PNG, JPEG au WebP iliyo chini ya 10 MB.",
-  "fk_pic_note": "Wafanyakazi wa LynkOmni pekee ndio wanaoona picha.",
   "fk_pic_off": "Ondoa picha",
   "fk_pic_square": "Mraba {n}",
   "fk_plan_note": "Ni mpango, si ahadi. Mambo bado yanaweza kubadilika.",
-  "fk_private_note": "Ni wafanyakazi wa LynkOmni pekee wanaoona makadirio. Hayaonyeshwi kwa mtu mwingine yeyote.",
   "fk_private_words": "Maoni hayawezi kuwa na anwani ya barua pepe wala nambari ya simu.",
   "fk_public": "Ionyeshe kwenye ubao wa mawazo",
   "fk_qr": "Una wazo la kuboresha hili? Skani kwa simu yako.",
@@ -134,7 +132,6 @@
   "fk_voted": "Umepiga kura",
   "fk_votes": "Kura: {n}",
   "fk_what": "Ni kuhusu nini?",
-  "fk_wrong": "Kuna hitilafu?",
-  "fk_wrong_note": "Hitilafu hufungua kesi ya usaidizi, ili isipotee kamwe kati ya mawazo. Suala la usalama huenda kwenye ripoti ya usalama."
+  "fk_wrong": "Kuna hitilafu?"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Spør nå",
   "pm_card_next": "Telefonen eller nettleseren spør deg deretter. Du kan endre det når som helst under Tillatelser.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} stoppet {app}",
   "pm_wa_history": "Hva som er endret",
   "pm_wa_hours": "{n} t",
-  "pm_wa_intro": "Apper teamet ditt logger på med jobbkontoen. Bare eieren tillater dem.",
+  "pm_wa_intro": "Apper teamet ditt logger på med jobbkontoen.",
   "pm_wa_join": "Fortell appen hvem som kommer og hvem som slutter",
   "pm_wa_join_how": "Kopier adressen og hemmeligheten fra appens egne innstillinger. Den som forlater teamet, mister tilgangen innen ett minutt.",
   "pm_wa_keep": "Lagre hvem som kan bruke den",

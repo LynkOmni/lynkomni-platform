@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Şimdi sor",
   "pm_card_next": "Ardından telefonunuz veya tarayıcınız sorar. İstediğiniz zaman İzinler bölümünden değiştirebilirsiniz.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name}, {app} uygulamasını durdurdu",
   "pm_wa_history": "Neler değişti",
   "pm_wa_hours": "{n} sa",
-  "pm_wa_intro": "Ekibinizin iş hesabıyla oturum açtığı uygulamalar. Yalnızca sahibi izin verir.",
+  "pm_wa_intro": "Ekibinizin iş hesabıyla oturum açtığı uygulamalar.",
   "pm_wa_join": "Katılanları ve ayrılanları uygulamaya bildir",
   "pm_wa_join_how": "Adresi ve gizli anahtarı uygulamanın kendi ayarlarından kopyalayın. Ekibinizden ayrılan kişi bir dakika içinde erişimini kaybeder.",
   "pm_wa_keep": "Kimlerin kullanacağını kaydet",

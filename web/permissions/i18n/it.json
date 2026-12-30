@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Chiedi ora",
   "pm_card_next": "Poi glielo chiede il telefono o il browser. Può cambiarlo quando vuole in Autorizzazioni.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} ha fermato {app}",
   "pm_wa_history": "Che cosa è cambiato",
   "pm_wa_hours": "{n} h",
-  "pm_wa_intro": "App a cui il suo team accede con l'account di lavoro. Solo il proprietario le consente.",
+  "pm_wa_intro": "App a cui il suo team accede con l'account di lavoro.",
   "pm_wa_join": "Comunica all'app chi arriva e chi se ne va",
   "pm_wa_join_how": "Copia l'indirizzo e il segreto dalle impostazioni dell'app stessa. Chi lascia il team perde l'accesso entro un minuto.",
   "pm_wa_keep": "Salva chi può usarla",

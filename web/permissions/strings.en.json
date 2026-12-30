@@ -73,7 +73,7 @@
  "pm_why_unknown_role": "Choose a role from the list.",
  "pm_role_changed": "{name} is now {role}. They have been told.",
  "pm_wa_title": "Work apps",
- "pm_wa_intro": "Apps your team signs in to with their work account. Only the owner allows one.",
+ "pm_wa_intro": "Apps your team signs in to with their work account.",
  "pm_wa_allow": "Allow",
  "pm_wa_stop": "Stop",
  "pm_wa_gets": "It gets: {facts}",

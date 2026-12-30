@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Zapytaj teraz",
   "pm_card_next": "Następnie zapyta telefon lub przeglądarka. Możesz to zmienić w dowolnej chwili w Uprawnieniach.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name}: zatrzymano {app}",
   "pm_wa_history": "Co się zmieniło",
   "pm_wa_hours": "{n} godz.",
-  "pm_wa_intro": "Aplikacje, do których Twój zespół loguje się kontem służbowym. Zezwala na nie tylko właściciel.",
+  "pm_wa_intro": "Aplikacje, do których Twój zespół loguje się kontem służbowym.",
   "pm_wa_join": "Podawaj aplikacji, kto dołącza i kto odchodzi",
   "pm_wa_join_how": "Skopiuj adres i sekret z ustawień samej aplikacji. Kto opuści zespół, traci dostęp w ciągu minuty.",
   "pm_wa_keep": "Zapisz, kto może jej używać",

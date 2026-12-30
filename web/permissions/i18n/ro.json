@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Întrebați acum",
   "pm_card_next": "Telefonul sau browserul vă întreabă apoi. Puteți schimba oricând în Permisiuni.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} a oprit {app}",
   "pm_wa_history": "Ce s-a schimbat",
   "pm_wa_hours": "{n} h",
-  "pm_wa_intro": "Aplicații la care echipa dumneavoastră se conectează cu contul de lucru. Doar proprietarul le permite.",
+  "pm_wa_intro": "Aplicații la care echipa dumneavoastră se conectează cu contul de lucru.",
   "pm_wa_join": "Spuneți aplicației cine vine și cine pleacă",
   "pm_wa_join_how": "Copiați adresa și secretul din setările aplicației. Cine pleacă din echipă pierde accesul într-un minut.",
   "pm_wa_keep": "Salvați cine o poate folosi",

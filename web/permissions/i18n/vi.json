@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Hỏi ngay",
   "pm_card_next": "Tiếp theo điện thoại hoặc trình duyệt sẽ hỏi. Bạn có thể đổi lúc nào cũng được trong mục Quyền.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} đã dừng {app}",
   "pm_wa_history": "Những gì đã thay đổi",
   "pm_wa_hours": "{n} giờ",
-  "pm_wa_intro": "Các ứng dụng nhóm của bạn đăng nhập bằng tài khoản công việc. Chỉ chủ sở hữu cho phép.",
+  "pm_wa_intro": "Các ứng dụng nhóm của bạn đăng nhập bằng tài khoản công việc.",
   "pm_wa_join": "Cho ứng dụng biết ai vào và ai rời nhóm",
   "pm_wa_join_how": "Sao chép địa chỉ và mã bí mật từ phần cài đặt của chính ứng dụng đó. Người rời nhóm mất quyền truy cập trong vòng một phút.",
   "pm_wa_keep": "Lưu người được dùng",

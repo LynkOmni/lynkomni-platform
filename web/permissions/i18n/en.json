@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Ask now",
   "pm_card_next": "Your phone or browser asks you next. You can change it at any time in Permissions.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} stopped {app}",
   "pm_wa_history": "What changed",
   "pm_wa_hours": "{n} h",
-  "pm_wa_intro": "Apps your team signs in to with their work account. Only the owner allows one.",
+  "pm_wa_intro": "Apps your team signs in to with their work account.",
   "pm_wa_join": "Tell the app who joins and leaves",
   "pm_wa_join_how": "Copy the address and the secret from the app's own settings. Whoever leaves your team loses access within a minute.",
   "pm_wa_keep": "Save who may use it",

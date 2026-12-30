@@ -98,7 +98,7 @@ function letterHtml(D: Desk): string {
   const t = D.t, hide = (n: number): string => (n < BD.limits.min_group ? t("lb_hidden") : new Intl.NumberFormat(D.locale).format(n));
   const every = D.subs.filter((s) => s.consent && s.choice === "every_post").length, weekly = D.subs.filter((s) => s.consent && s.choice === "weekly").length;
   const dg = D.blog.digest(D.now, D.subs);
-  return `<section class="bl-panel"><h2>${esc(t("lb_letter_people"))}</h2><dl class="bl-dl"><dt>${esc(t("lb_letter_every"))}</dt><dd>${esc(hide(every))}</dd><dt>${esc(t("lb_letter_weekly"))}</dt><dd>${esc(hide(weekly))}</dd></dl><p class="bl-meta"><span>${esc(t("lb_letter_rule"))}</span></p></section>
+  return `<section class="bl-panel"><h2>${esc(t("lb_letter_people"))}</h2><dl class="bl-dl"><dt>${esc(t("lb_letter_every"))}</dt><dd>${esc(hide(every))}</dd><dt>${esc(t("lb_letter_weekly"))}</dt><dd>${esc(hide(weekly))}</dd></dl></section>
     <section class="bl-panel"><h2>${esc(t("lb_letter_next"))}</h2>${dg ? `<ul class="bl-rows">${dg.posts.map((k) => `<li><span>${esc(D.blog.get(k)?.title ?? "")}</span></li>`).join("")}</ul>` : `<p>${esc(t("lb_letter_none"))}</p>`}</section>
     ${D.letter ? letterIssuesHtml(D, D.letter) : ""}
     <section class="bl-panel"><h2>${esc(t("lb_draft_social"))}</h2>${D.blog.social.length ? `<ul class="bl-rows">${D.blog.social.map((s) => `<li><span lang="en" dir="ltr">${esc(s.text)}</span></li>`).join("")}</ul>` : `<p>${esc(t("lb_none"))}</p>`}<p class="bl-meta"><span>${esc(t("lb_social_note"))}</span></p></section>`;
@@ -106,7 +106,7 @@ function letterHtml(D: Desk): string {
 function figuresHtml(D: Desk): string {
   const t = D.t, f = (n: number | null): string => (n === null ? t("lb_hidden") : new Intl.NumberFormat(D.locale).format(n));
   const rows = D.blog.published().map((p) => { const x = D.blog.figures(p.key); return `<tr><th scope="row">${esc(p.title)}</th><td data-tier="${esc(t("lb_fig_reads"))}">${esc(f(x.reads))}</td><td data-tier="${esc(t("lb_fig_finished"))}">${esc(f(x.finished))}</td><td data-tier="${esc(t("lb_fig_yes"))}">${esc(f(x.yes))}</td><td data-tier="${esc(t("lb_fig_no"))}">${esc(f(x.no))}</td></tr>`; }).join("");
-  return `<section class="bl-panel"><h2>${esc(t("lb_tab_figures"))}</h2><table class="bl-table"><thead><tr><th scope="col">${esc(t("lb_f_title"))}</th><th scope="col">${esc(t("lb_fig_reads"))}</th><th scope="col">${esc(t("lb_fig_finished"))}</th><th scope="col">${esc(t("lb_fig_yes"))}</th><th scope="col">${esc(t("lb_fig_no"))}</th></tr></thead><tbody>${rows}</tbody></table><p class="bl-meta"><span>${esc(t("lb_fig_rule"))}</span></p></section>`;
+  return `<section class="bl-panel"><h2>${esc(t("lb_tab_figures"))}</h2><table class="bl-table"><thead><tr><th scope="col">${esc(t("lb_f_title"))}</th><th scope="col">${esc(t("lb_fig_reads"))}</th><th scope="col">${esc(t("lb_fig_finished"))}</th><th scope="col">${esc(t("lb_fig_yes"))}</th><th scope="col">${esc(t("lb_fig_no"))}</th></tr></thead><tbody>${rows}</tbody></table></section>`;
 }
 function logHtml(D: Desk): string {
   const t = D.t;

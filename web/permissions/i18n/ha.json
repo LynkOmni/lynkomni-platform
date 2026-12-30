@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Tambaya yanzu",
   "pm_card_next": "Daga nan wayarka ko burauza za ta tambaye ka. Za ka iya canza shi a kowane lokaci a Izini.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name}: an dakatar da {app}",
   "pm_wa_history": "Abin da ya canja",
   "pm_wa_hours": "Awa {n}",
-  "pm_wa_intro": "Manhajojin da tawagarku ke shiga da asusun aiki. Mai shi kaɗai yake ba da izini.",
+  "pm_wa_intro": "Manhajojin da tawagarku ke shiga da asusun aiki.",
   "pm_wa_join": "Faɗa wa manhajar wa ya shigo da wa ya fita",
   "pm_wa_join_how": "Kwafi adireshin da sirrin daga saitunan manhajar kanta. Duk wanda ya bar tawagarku zai rasa damar shiga cikin minti ɗaya.",
   "pm_wa_keep": "Ajiye waɗanda za su yi amfani",

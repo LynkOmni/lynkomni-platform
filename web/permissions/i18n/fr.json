@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Demander maintenant",
   "pm_card_next": "Votre téléphone ou navigateur vous demande ensuite. Vous pouvez le changer à tout moment dans Autorisations.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} a arrêté {app}",
   "pm_wa_history": "Ce qui a changé",
   "pm_wa_hours": "{n} h",
-  "pm_wa_intro": "Applications où votre équipe se connecte avec son compte de travail. Seul le propriétaire les autorise.",
+  "pm_wa_intro": "Applications où votre équipe se connecte avec son compte de travail.",
   "pm_wa_join": "Indiquer à l'application qui arrive et qui part",
   "pm_wa_join_how": "Copiez l'adresse et le secret depuis les réglages de l'application. Toute personne qui quitte votre équipe perd l'accès en une minute.",
   "pm_wa_keep": "Enregistrer qui peut l'utiliser",

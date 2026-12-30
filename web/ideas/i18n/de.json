@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Alle Ideen",
   "fk_already_moving": "An dieser Idee wird schon gearbeitet, darum bleiben ihre Worte, wie sie sind.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Ein Kunde",
   "fk_c_me": "Sie",
   "fk_c_none": "Noch keine Kommentare.",
-  "fk_c_rule": "LynkOmni liest jeden Kommentar zuerst. Keine E-Mail-Adressen oder Telefonnummern.",
+  "fk_c_rule": "Keine E-Mail-Adressen oder Telefonnummern.",
   "fk_c_sent": "Danke. Er erscheint hier, sobald LynkOmni ihn gelesen hat.",
   "fk_c_waits": "Noch nicht gezeigt",
   "fk_changed": "Gespeichert. LynkOmni liest sie noch einmal, bevor sie erscheint.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Ein anderer Grund",
   "fk_leave_q": "Warum gehen Sie? (freiwillig)",
   "fk_leave_something_else": "Ich nutze etwas anderes",
-  "fk_leave_thanks": "Danke. Das Personal von LynkOmni sieht nur eine Summe, nie wer geantwortet hat.",
+  "fk_leave_thanks": "Danke.",
   "fk_low": "Schade, dass es nicht gereicht hat. Möchten Sie Hilfe?",
   "fk_menus": "Menüs",
   "fk_menus_note": "Ihre angehefteten Einträge und diese Wahl folgen Ihnen auf jedes Gerät.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Dieses Bild konnte nicht verwendet werden.",
   "fk_pic_cover": "Tippen Sie auf jedes Feld, das einen Namen, einen Betrag oder einen Code zeigt. Es wird für immer verdeckt.",
   "fk_pic_how": "Wählen Sie ein Bild als PNG, JPEG oder WebP unter 10 MB.",
-  "fk_pic_note": "Nur Mitarbeiter von LynkOmni sehen das Bild.",
   "fk_pic_off": "Bild herausnehmen",
   "fk_pic_square": "Feld {n}",
   "fk_plan_note": "Ein Plan, kein Versprechen. Es kann sich noch etwas ändern.",
-  "fk_private_note": "Nur das Personal von LynkOmni sieht Bewertungen. Sie werden niemand anderem gezeigt.",
   "fk_private_words": "Eine E-Mail-Adresse oder Telefonnummer darf nicht in einem Kommentar stehen.",
   "fk_public": "Auf der Ideentafel zeigen",
   "fk_qr": "Eine Idee, wie das besser geht? Scannen Sie mit Ihrem Telefon.",
@@ -134,7 +132,6 @@
   "fk_voted": "Abgestimmt",
   "fk_votes": "Stimmen: {n}",
   "fk_what": "Worum geht es?",
-  "fk_wrong": "Stimmt etwas nicht?",
-  "fk_wrong_note": "Ein Fehler eröffnet einen Supportfall, damit er nie zwischen den Ideen verloren geht. Ein Sicherheitsthema geht in eine Sicherheitsmeldung."
+  "fk_wrong": "Stimmt etwas nicht?"
  }
 }

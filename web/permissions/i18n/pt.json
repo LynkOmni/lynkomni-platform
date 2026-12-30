@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Perguntar agora",
   "pm_card_next": "Em seguida, seu celular ou navegador pergunta. Você pode mudar isso a qualquer momento em Permissões.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} parou {app}",
   "pm_wa_history": "O que mudou",
   "pm_wa_hours": "{n} h",
-  "pm_wa_intro": "Aplicações onde a sua equipa inicia sessão com a conta de trabalho. Só o proprietário as permite.",
+  "pm_wa_intro": "Aplicações onde a sua equipa inicia sessão com a conta de trabalho.",
   "pm_wa_join": "Dizer à aplicação quem entra e quem sai",
   "pm_wa_join_how": "Copie o endereço e o segredo das definições da própria aplicação. Quem deixa a sua equipa perde o acesso num minuto.",
   "pm_wa_keep": "Guardar quem pode usá-la",

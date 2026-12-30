@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Magtanong ngayon",
   "pm_card_next": "Susunod na magtatanong ang telepono o browser mo. Mababago mo ito anumang oras sa Mga Pahintulot.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "Itinigil ni {name} ang {app}",
   "pm_wa_history": "Ano ang nagbago",
   "pm_wa_hours": "{n} oras",
-  "pm_wa_intro": "Mga app na sina-sign in-an ng iyong team gamit ang account sa trabaho. Ang may-ari lang ang nagpapahintulot.",
+  "pm_wa_intro": "Mga app na sina-sign in-an ng iyong team gamit ang account sa trabaho.",
   "pm_wa_join": "Sabihin sa app kung sino ang sumasali at umaalis",
   "pm_wa_join_how": "Kopyahin ang address at lihim mula sa settings ng mismong app. Ang umalis sa iyong team ay nawawalan ng access sa loob ng isang minuto.",
   "pm_wa_keep": "I-save kung sino ang gagamit",

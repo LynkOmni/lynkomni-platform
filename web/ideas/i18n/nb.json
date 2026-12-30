@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Alle ideer",
   "fk_already_moving": "Denne ideen er allerede i gang, så ordene blir som de er.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "En kunde",
   "fk_c_me": "Du",
   "fk_c_none": "Ingen kommentarer ennå.",
-  "fk_c_rule": "LynkOmni leser hver kommentar først. Ingen e-postadresser eller telefonnumre.",
+  "fk_c_rule": "Ingen e-postadresser eller telefonnumre.",
   "fk_c_sent": "Takk. Den vises her når LynkOmni har lest den.",
   "fk_c_waits": "Vises ikke ennå",
   "fk_changed": "Lagret. LynkOmni leser den igjen før den vises.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "En annen grunn",
   "fk_leave_q": "Hvorfor slutter du? (valgfritt)",
   "fk_leave_something_else": "Jeg bruker noe annet",
-  "fk_leave_thanks": "Takk. Ansatte i LynkOmni ser bare en sum, aldri hvem som svarte.",
+  "fk_leave_thanks": "Takk.",
   "fk_low": "Synd at det ikke holdt mål. Vil du ha hjelp?",
   "fk_menus": "Menyer",
   "fk_menus_note": "Det du har festet og dette valget følger deg til hver enhet.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Dette bildet kunne ikke brukes.",
   "fk_pic_cover": "Trykk på hver rute som viser et navn, et beløp eller en kode. Den dekkes for godt.",
   "fk_pic_how": "Velg et PNG-, JPEG- eller WebP-bilde under 10 MB.",
-  "fk_pic_note": "Bare ansatte i LynkOmni ser bildet.",
   "fk_pic_off": "Ta ut bildet",
   "fk_pic_square": "Rute {n}",
   "fk_plan_note": "En plan, ikke et løfte. Ting kan fortsatt endre seg.",
-  "fk_private_note": "Bare ansatte i LynkOmni ser vurderinger. De vises aldri for noen andre.",
   "fk_private_words": "En kommentar kan ikke ha en e-postadresse eller et telefonnummer.",
   "fk_public": "Vis den på idétavlen",
   "fk_qr": "Har du en idé som gjør dette bedre? Skann med telefonen.",
@@ -134,7 +132,6 @@
   "fk_voted": "Stemt",
   "fk_votes": "Stemmer: {n}",
   "fk_what": "Hva gjelder det?",
-  "fk_wrong": "Er noe galt?",
-  "fk_wrong_note": "En feil åpner en supportsak, slik at den aldri forsvinner blant ideene. En sikkerhetssak går til en sikkerhetsrapport."
+  "fk_wrong": "Er noe galt?"
  }
 }

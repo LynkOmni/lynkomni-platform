@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "現在詢問",
   "pm_card_next": "接著手機或瀏覽器會詢問你。你可以隨時在權限中變更。",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name}停用了{app}",
   "pm_wa_history": "有哪些變化",
   "pm_wa_hours": "{n} 小時",
-  "pm_wa_intro": "您的團隊用工作帳戶登入的應用程式。只有擁有者可以允許。",
+  "pm_wa_intro": "您的團隊用工作帳戶登入的應用程式。",
   "pm_wa_join": "將加入和離開的人告訴該應用程式",
   "pm_wa_join_how": "從該應用程式自己的設定中複製地址和密鑰。離開團隊的人會在一分鐘內失去存取權。",
   "pm_wa_keep": "儲存可使用的人",

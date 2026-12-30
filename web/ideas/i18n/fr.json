@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Toutes les idées",
   "fk_already_moving": "Cette idée avance déjà, ses mots restent donc tels quels.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Un client",
   "fk_c_me": "Vous",
   "fk_c_none": "Aucun commentaire pour le moment.",
-  "fk_c_rule": "LynkOmni lit d'abord chaque commentaire. Ni adresse e-mail ni numéro de téléphone.",
+  "fk_c_rule": "Ni adresse e-mail ni numéro de téléphone.",
   "fk_c_sent": "Merci. Il apparaîtra ici une fois lu par LynkOmni.",
   "fk_c_waits": "Pas encore affiché",
   "fk_changed": "Enregistré. LynkOmni la relit avant de l'afficher.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Une autre raison",
   "fk_leave_q": "Pourquoi partez-vous ? (facultatif)",
   "fk_leave_something_else": "J'utilise autre chose",
-  "fk_leave_thanks": "Merci. L'équipe de LynkOmni ne voit qu'un total, jamais qui a répondu.",
+  "fk_leave_thanks": "Merci.",
   "fk_low": "Désolés que ce soit décevant. Voulez-vous de l'aide ?",
   "fk_menus": "Menus",
   "fk_menus_note": "Vos éléments épinglés et ce choix vous suivent sur chaque appareil.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Cette image n'a pas pu être utilisée.",
   "fk_pic_cover": "Touchez chaque carré qui montre un nom, un montant ou un code. Il est caché pour toujours.",
   "fk_pic_how": "Choisissez une image PNG, JPEG ou WebP de moins de 10 MB.",
-  "fk_pic_note": "Seul le personnel de LynkOmni voit l'image.",
   "fk_pic_off": "Retirer l'image",
   "fk_pic_square": "Carré {n}",
   "fk_plan_note": "Un plan, pas une promesse. Cela peut encore changer.",
-  "fk_private_note": "Seul le personnel de LynkOmni voit les notes. Elles ne sont jamais montrées à personne d'autre.",
   "fk_private_words": "Un commentaire ne peut pas contenir d'adresse e-mail ni de numéro de téléphone.",
   "fk_public": "L'afficher sur le tableau des idées",
   "fk_qr": "Une idée pour améliorer ceci ? Scannez avec votre téléphone.",
@@ -134,7 +132,6 @@
   "fk_voted": "Voté",
   "fk_votes": "Votes : {n}",
   "fk_what": "De quoi s'agit-il ?",
-  "fk_wrong": "Quelque chose ne va pas ?",
-  "fk_wrong_note": "Une panne ouvre un dossier d'assistance, pour qu'elle ne se perde jamais parmi les idées. Un problème de sécurité va dans un signalement de sécurité."
+  "fk_wrong": "Quelque chose ne va pas ?"
  }
 }

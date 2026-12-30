@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Sve ideje",
   "fk_already_moving": "Na ovoj se ideji već radi, pa njezine riječi ostaju iste.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Kupac",
   "fk_c_me": "Vi",
   "fk_c_none": "Još nema komentara.",
-  "fk_c_rule": "LynkOmni prvo čita svaki komentar. Bez adresa e-pošte i telefonskih brojeva.",
+  "fk_c_rule": "Bez adresa e-pošte i telefonskih brojeva.",
   "fk_c_sent": "Hvala. Prikazat će se ovdje kad ga LynkOmni pročita.",
   "fk_c_waits": "Još nije prikazano",
   "fk_changed": "Spremljeno. LynkOmni je ponovno čita prije prikazivanja.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Drugi razlog",
   "fk_leave_q": "Zašto odlazite? (nije obavezno)",
   "fk_leave_something_else": "Koristim nešto drugo",
-  "fk_leave_thanks": "Hvala. Osoblje LynkOmnija vidi samo ukupan broj, nikada tko je odgovorio.",
+  "fk_leave_thanks": "Hvala.",
   "fk_low": "Žao nam je što nije bilo dovoljno dobro. Želite li pomoć?",
   "fk_menus": "Izbornici",
   "fk_menus_note": "Vaše prikvačene stavke i ovaj izbor prate vas na svaki uređaj.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Ova se slika ne može upotrijebiti.",
   "fk_pic_cover": "Dodirnite svaki kvadrat na kojem je ime, iznos ili kod. Prekriva se zauvijek.",
   "fk_pic_how": "Odaberite sliku PNG, JPEG ili WebP manju od 10 MB.",
-  "fk_pic_note": "Sliku vide samo djelatnici LynkOmni.",
   "fk_pic_off": "Ukloni sliku",
   "fk_pic_square": "Kvadrat {n}",
   "fk_plan_note": "Ovo je plan, ne obećanje. Stvari se još mogu promijeniti.",
-  "fk_private_note": "Ocjene vidi samo osoblje LynkOmnija. Nikad se ne prikazuju nikome drugome.",
   "fk_private_words": "Adresa e-pošte ili telefonski broj ne može biti u komentaru.",
   "fk_public": "Prikaži na ploči ideja",
   "fk_qr": "Imate ideju kako ovo poboljšati? Skenirajte telefonom.",
@@ -134,7 +132,6 @@
   "fk_voted": "Glasano",
   "fk_votes": "Glasovi: {n}",
   "fk_what": "O čemu se radi?",
-  "fk_wrong": "Nešto ne valja?",
-  "fk_wrong_note": "Kvar otvara predmet podrške, da se nikad ne izgubi među idejama. Sigurnosno pitanje ide u sigurnosnu prijavu."
+  "fk_wrong": "Nešto ne valja?"
  }
 }

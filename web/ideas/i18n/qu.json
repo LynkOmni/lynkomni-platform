@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Llapan yuyaykuna",
   "fk_already_moving": "Kay yuyayqa ñam puririchkan, chaymi rimayninkuna kaqlla qipan.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Huk rantiq",
   "fk_c_me": "Qam",
   "fk_c_none": "Manaraqmi rimay kanchu.",
-  "fk_c_rule": "LynkOmniqa ñawpaqta sapa rimayta ñawinchan. Ama correo nitaq telefono numerota qillqaychu.",
+  "fk_c_rule": "Ama correo nitaq telefono numerota qillqaychu.",
   "fk_c_sent": "Añay. LynkOmni ñawinchaptin kaypi rikurinqa.",
   "fk_c_waits": "Manaraq rikuchisqachu",
   "fk_changed": "Waqaychasqa. LynkOmni huktawan ñawinchanqa manaraq rikurichkaptin.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Huk rayku",
   "fk_leave_q": "Imaraykutaq ripunki? (munaspaykilla)",
   "fk_leave_something_else": "Huktam llamkʼachini",
-  "fk_leave_thanks": "Añay. LynkOmnip llamkʼaqninkunaqa llapan yupayllatam rikunku, manam pi kutichisqantachu.",
+  "fk_leave_thanks": "Añay.",
   "fk_low": "Llakikuyku mana aypasqanmanta. Yanapayta munankichu?",
   "fk_menus": "Akllanakuna",
   "fk_menus_note": "Takyachisqaykikuna, kay akllasqaykipas sapa aparatupi qamwan kanku.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Kay siqiqa manam llamkachiyta atikurqachu.",
   "fk_pic_cover": "Sutita, qullqita utaq codigota rikuchiq tawa kuchuta llamiy. Wiñaypaq pakasqa kanqa.",
   "fk_pic_how": "10 MB uraypi PNG, JPEG utaq WebP siqita akllay.",
-  "fk_pic_note": "LynkOmnipa llamkaqninkunallam siqita rikunku.",
   "fk_pic_off": "Siqita urquy",
   "fk_pic_square": "Tawa kuchu {n}",
   "fk_plan_note": "Planllam, manam promesachu. Imapas tikrakunmanraqmi.",
-  "fk_private_note": "LynkOmniq llamk'aqninkunallam chaninchaykunata rikunku. Mana hayk'appas hukkunaman rikuchikunchu.",
   "fk_private_words": "Rimaypiqa manam correo nitaq telefono numero kanmanchu.",
   "fk_public": "Yuyaykuna tablapi rikuchiy",
   "fk_qr": "Kayta allinyachinapaq yuyayniyki kanchu? Telefonoykiwan escaneay.",
@@ -134,7 +132,6 @@
   "fk_voted": "Akllasqaña",
   "fk_votes": "Akllaykuna: {n}",
   "fk_what": "Imamanta?",
-  "fk_wrong": "Imapas mana allinchu?",
-  "fk_wrong_note": "Huk pantay yanapakuy kasota kichan, yuyaykuna ukhupi ama chinkananpaq. Allin kawsay sasachakuyqa willakuyman rin."
+  "fk_wrong": "Imapas mana allinchu?"
  }
 }

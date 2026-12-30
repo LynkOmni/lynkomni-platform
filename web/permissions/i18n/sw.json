@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Uliza sasa",
   "pm_card_next": "Kisha simu au kivinjari chako kitauliza. Unaweza kubadilisha wakati wowote kwenye Ruhusa.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} alisimamisha {app}",
   "pm_wa_history": "Kilichobadilika",
   "pm_wa_hours": "Saa {n}",
-  "pm_wa_intro": "Programu ambazo timu yako huingia kwa akaunti ya kazi. Mmiliki pekee ndiye anayeziruhusu.",
+  "pm_wa_intro": "Programu ambazo timu yako huingia kwa akaunti ya kazi.",
   "pm_wa_join": "Iambie programu nani anajiunga na nani anaondoka",
   "pm_wa_join_how": "Nakili anwani na siri kutoka mipangilio ya programu yenyewe. Anayeondoka kwenye timu hupoteza ufikiaji ndani ya dakika moja.",
   "pm_wa_keep": "Hifadhi nani ataitumia",

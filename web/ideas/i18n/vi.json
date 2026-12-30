@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Tất cả ý tưởng",
   "fk_already_moving": "Ý tưởng này đang được thực hiện nên lời văn giữ nguyên.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Một khách hàng",
   "fk_c_me": "Bạn",
   "fk_c_none": "Chưa có bình luận.",
-  "fk_c_rule": "LynkOmni đọc mọi bình luận trước. Không ghi địa chỉ email hay số điện thoại.",
+  "fk_c_rule": "Không ghi địa chỉ email hay số điện thoại.",
   "fk_c_sent": "Cảm ơn bạn. Bình luận sẽ hiện ở đây sau khi LynkOmni đọc.",
   "fk_c_waits": "Chưa hiển thị",
   "fk_changed": "Đã lưu. LynkOmni sẽ đọc lại trước khi hiển thị.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Lý do khác",
   "fk_leave_q": "Vì sao bạn rời đi? (không bắt buộc)",
   "fk_leave_something_else": "Tôi dùng thứ khác",
-  "fk_leave_thanks": "Cảm ơn bạn. Nhân viên LynkOmni chỉ thấy tổng số, không bao giờ thấy ai đã trả lời.",
+  "fk_leave_thanks": "Cảm ơn bạn.",
   "fk_low": "Rất tiếc vì chưa như mong đợi. Bạn có cần giúp không?",
   "fk_menus": "Trình đơn",
   "fk_menus_note": "Các mục đã ghim và lựa chọn này theo bạn đến mọi thiết bị.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Không dùng được hình này.",
   "fk_pic_cover": "Chạm vào mọi ô có tên, số tiền hoặc mã. Ô đó bị che vĩnh viễn.",
   "fk_pic_how": "Chọn hình PNG, JPEG hoặc WebP dưới 10 MB.",
-  "fk_pic_note": "Chỉ nhân viên LynkOmni thấy hình này.",
   "fk_pic_off": "Bỏ hình ra",
   "fk_pic_square": "Ô {n}",
   "fk_plan_note": "Đây là kế hoạch, không phải lời hứa. Vẫn có thể thay đổi.",
-  "fk_private_note": "Chỉ nhân viên LynkOmni thấy các đánh giá. Chúng không bao giờ được hiện cho người khác.",
   "fk_private_words": "Bình luận không được có địa chỉ email hay số điện thoại.",
   "fk_public": "Hiện trên bảng ý tưởng",
   "fk_qr": "Có ý tưởng cải thiện? Quét bằng điện thoại của bạn.",
@@ -134,7 +132,6 @@
   "fk_voted": "Đã bình chọn",
   "fk_votes": "Phiếu: {n}",
   "fk_what": "Nội dung về điều gì?",
-  "fk_wrong": "Có gì đó sai?",
-  "fk_wrong_note": "Một lỗi sẽ mở yêu cầu hỗ trợ, để không bao giờ bị lạc giữa các ý tưởng. Vấn đề an toàn được chuyển vào báo cáo an toàn."
+  "fk_wrong": "Có gì đó sai?"
  }
 }

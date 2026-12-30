@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "80ae69888344cfae945bf8bcddf4f05e628447dc0b9e680adcf6259607417188",
+ "source_sha256": "cd6d48a2086be6d9af3beb8eacfded9bf1072c373e7efcf9c7a70b370234ef32",
  "texts": {
   "fk_all_ideas": "Tüm fikirler",
   "fk_already_moving": "Bu fikir üzerinde çalışılıyor, bu yüzden sözleri olduğu gibi kalır.",
@@ -14,7 +14,7 @@
   "fk_c_customer": "Bir müşteri",
   "fk_c_me": "Siz",
   "fk_c_none": "Henüz yorum yok.",
-  "fk_c_rule": "LynkOmni önce her yorumu okur. E-posta adresi veya telefon numarası yazmayın.",
+  "fk_c_rule": "E-posta adresi veya telefon numarası yazmayın.",
   "fk_c_sent": "Teşekkürler. LynkOmni okuduktan sonra burada görünür.",
   "fk_c_waits": "Henüz gösterilmiyor",
   "fk_changed": "Kaydedildi. LynkOmni görünmeden önce yeniden okur.",
@@ -53,7 +53,7 @@
   "fk_leave_other": "Başka bir neden",
   "fk_leave_q": "Neden ayrılıyorsunuz? (isteğe bağlı)",
   "fk_leave_something_else": "Başka bir şey kullanıyorum",
-  "fk_leave_thanks": "Teşekkürler. LynkOmni çalışanları yalnızca bir toplam görür, kimin yanıtladığını asla görmez.",
+  "fk_leave_thanks": "Teşekkürler.",
   "fk_low": "Beklentiyi karşılamadığı için üzgünüz. Yardım ister misiniz?",
   "fk_menus": "Menüler",
   "fk_menus_note": "Sabitlediğiniz öğeler ve bu seçim her cihazda sizinle gelir.",
@@ -77,11 +77,9 @@
   "fk_pic_bad": "Bu resim kullanılamadı.",
   "fk_pic_cover": "Ad, tutar veya kod gösteren her kareye dokunun. Kalıcı olarak kapatılır.",
   "fk_pic_how": "10 MB altında bir PNG, JPEG veya WebP resmi seçin.",
-  "fk_pic_note": "Resmi yalnızca LynkOmni çalışanları görür.",
   "fk_pic_off": "Resmi çıkar",
   "fk_pic_square": "Kare {n}",
   "fk_plan_note": "Bu bir plan, söz değil. Hâlâ değişebilir.",
-  "fk_private_note": "Puanları yalnızca LynkOmni çalışanları görür. Başka kimseye gösterilmez.",
   "fk_private_words": "Yorumda e-posta adresi veya telefon numarası olamaz.",
   "fk_public": "Fikir panosunda göster",
   "fk_qr": "Bunu geliştirecek bir fikriniz mi var? Telefonunuzla tarayın.",
@@ -134,7 +132,6 @@
   "fk_voted": "Oy verildi",
   "fk_votes": "Oylar: {n}",
   "fk_what": "Ne hakkında?",
-  "fk_wrong": "Bir sorun mu var?",
-  "fk_wrong_note": "Bir arıza destek kaydı açar, böylece fikirler arasında hiç kaybolmaz. Bir güvenlik konusu güvenlik bildirimine gider."
+  "fk_wrong": "Bir sorun mu var?"
  }
 }

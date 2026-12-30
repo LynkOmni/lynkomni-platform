@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Fesili nei",
   "pm_card_next": "E fesili mai lau telefoni pe browser. E mafai ona e suia i soʻo se taimi i Faʻatagaga.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name}: ua taofia {app}",
   "pm_wa_history": "Mea ua suia",
   "pm_wa_hours": "{n} itula",
-  "pm_wa_intro": "Polokalama e saini ai lau ʻau i le faʻamatalaga o le galuega. Naʻo le pule e faʻatagaina.",
+  "pm_wa_intro": "Polokalama e saini ai lau ʻau i le faʻamatalaga o le galuega.",
   "pm_wa_join": "Taʻu i le polokalama po o ai e aulia ma o ai e tuua",
   "pm_wa_join_how": "Kopi le tuatusi ma le mealilo mai faʻatulagaga a le polokalama lava ia. O sē e tuua lau ʻau e lē toe mafai ona ulufale i totonu o le minute.",
   "pm_wa_keep": "Teu po o ai e faʻaaogāina",

@@ -57,7 +57,7 @@ function dwPlan(A: DwAll, L: DqLook, D: DqFields): string {
 const DW_GO = { left: ["pp_to_left", -20, 0], right: ["pp_to_right", 20, 0], up: ["pp_to_up", 0, -20], down: ["pp_to_down", 0, 20] } as const;
 function dwReports(A: DwAll, L: DqLook, D: DqFields): string {
   const t = L.t, M = A.M, every = (e: PmPlan["every"]): string => t(e === "week" ? "fw_often_week" : "dq_e_month"), sent = (p: PmPlan): string => { const s = M.sent.filter((x) => x.plan === p.id).at(-1); return s ? ` · ${dvEsc(s.period)}: ${dvEsc(t(DW_ST[s.state]))}` : ""; };
-  return `<p class="dv-sub">${dvEsc(t("dq_rep_rule"))}</p>${M.plans.length ? `<ul class="dq-teams" data-order="alpha">${M.plans.map((p) => `<li data-label="${dvEsc(every(p.every))}"><div><strong>${dvEsc(every(p.every))}${sent(p)}</strong><p class="dv-sub" data-names="off">${p.to.map((x) => dvEsc(dqAt(x))).join(", ")}</p></div>${dwBtn(L, `unplan:${p.id}`, "dv_remove")}</li>`).join("")}</ul>` : ""}
+  return `${M.plans.length ? `<ul class="dq-teams" data-order="alpha">${M.plans.map((p) => `<li data-label="${dvEsc(every(p.every))}"><div><strong>${dvEsc(every(p.every))}${sent(p)}</strong><p class="dv-sub" data-names="off">${p.to.map((x) => dvEsc(dqAt(x))).join(", ")}</p></div>${dwBtn(L, `unplan:${p.id}`, "dv_remove")}</li>`).join("")}</ul>` : ""}
     <div class="dq-form">${D.text("rto", "dq_who", "username, username", ' dir="ltr"')}${D.pick("revery", "dq_often", DWR.reports.every.map((e) => [e, every(e)] as const), true)}</div><div class="dv-row">${dwBtn(L, "plan", "dv_add", true)}</div>`;
 }
 /** The code that hangs on a printer; it opens this page with the printer chosen. */

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "bc77bc2b769673f81ff7c831d22b696c1635adff314c63e6e5e5d5ff92f2d401",
+ "source_sha256": "69cdb74a447673908ee368c786a368e8ce2ec488f49ebf5ef1fd0ca3f9d01c62",
  "texts": {
   "pm_ask_now": "Kérdezzen most",
   "pm_card_next": "Ezután a telefonja vagy böngészője kérdez. Bármikor módosíthatja az Engedélyeknél.",
@@ -83,7 +83,7 @@
   "pm_wa_h_stopped": "{name} leállította: {app}",
   "pm_wa_history": "Mi változott",
   "pm_wa_hours": "{n} ó",
-  "pm_wa_intro": "Alkalmazások, amelyekbe a csapat munkahelyi fiókkal lép be. Csak a tulajdonos engedélyezi őket.",
+  "pm_wa_intro": "Alkalmazások, amelyekbe a csapat munkahelyi fiókkal lép be.",
   "pm_wa_join": "Az alkalmazás tudja meg, ki érkezik és ki távozik",
   "pm_wa_join_how": "Másolja ki a címet és a titkot az alkalmazás saját beállításaiból. Aki elhagyja a csapatot, egy percen belül elveszíti a hozzáférést.",
   "pm_wa_keep": "Mentés: ki használhatja",
