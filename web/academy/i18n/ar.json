@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "أضف تدريبًا على البرمجة",
   "ac_add_group": "أضف المجموعة",
@@ -255,6 +255,7 @@
   "ac_outside": "العملاء والشركاء",
   "ac_outside_rule": "ترى المجموعة دوراتها فقط، ولا ترى موظفيك أبدًا.",
   "ac_p_bank_small": "لا توجد أسئلة كافية.",
+  "ac_p_claims": "تعد بما لا يستطيع أحد أن يعد به.",
   "ac_p_code": "يحتاج إلى اختبار.",
   "ac_p_empty": "لا نص فيها.",
   "ac_p_language": "لغة واحدة ناقصة.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Ƙara atisayen rubuta shiri",
   "ac_add_group": "Ƙara rukunin",
@@ -255,6 +255,7 @@
   "ac_outside": "Abokan ciniki da abokan hulɗa",
   "ac_outside_rule": "Rukuni yana ganin kwasa-kwasansa kaɗai, ba ya ganin ma'aikatanku.",
   "ac_p_bank_small": "Tambayoyin ba su isa ba.",
+  "ac_p_claims": "Yana alkawarin abin da babu wanda zai iya alkawarinsa.",
   "ac_p_code": "Yana buƙatar gwaji.",
   "ac_p_empty": "Ba shi da rubutu.",
   "ac_p_language": "Harshe ɗaya ya ɓace.",

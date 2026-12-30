@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Kódolási gyakorlat hozzáadása",
   "ac_add_group": "Csoport hozzáadása",
@@ -255,6 +255,7 @@
   "ac_outside": "Ügyfelek és partnerek",
   "ac_outside_rule": "Egy csoport csak a saját tanfolyamait látja, a munkatársaidat soha.",
   "ac_p_bank_small": "Nincs elég kérdés.",
+  "ac_p_claims": "Olyat ígér, amit senki nem ígérhet.",
   "ac_p_code": "Teszt kell hozzá.",
   "ac_p_empty": "Nincs szövege.",
   "ac_p_language": "Egy nyelv hiányzik.",

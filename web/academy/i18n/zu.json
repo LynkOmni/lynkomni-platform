@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Engeza umkhuba wokubhala ikhodi",
   "ac_add_group": "Engeza iqembu",
@@ -255,6 +255,7 @@
   "ac_outside": "Amakhasimende nabalingani",
   "ac_outside_rule": "Iqembu libona izifundo zalo kuphela, hhayi abasebenzi bakho.",
   "ac_p_bank_small": "Imibuzo ayanele.",
+  "ac_p_claims": "Sithembisa into okungekho muntu ongayithembisa.",
   "ac_p_code": "Kudingeka uvivinyo.",
   "ac_p_empty": "Asinawo umbhalo.",
   "ac_p_language": "Kushoda ulimi olulodwa.",

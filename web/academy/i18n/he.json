@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "להוסיף תרגול קוד",
   "ac_add_group": "להוסיף את הקבוצה",
@@ -255,6 +255,7 @@
   "ac_outside": "לקוחות ושותפים",
   "ac_outside_rule": "קבוצה רואה רק את הקורסים שלה, ואף פעם לא את העובדים שלך.",
   "ac_p_bank_small": "אין מספיק שאלות.",
+  "ac_p_claims": "הוא מבטיח משהו שאיש לא יכול להבטיח.",
   "ac_p_code": "דרושה בדיקה.",
   "ac_p_empty": "אין טקסט.",
   "ac_p_language": "שפה אחת חסרה.",

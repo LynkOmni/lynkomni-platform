@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Adăugați un exercițiu de cod",
   "ac_add_group": "Adăugați grupul",
@@ -255,6 +255,7 @@
   "ac_outside": "Clienți și parteneri",
   "ac_outside_rule": "Un grup își vede doar cursurile lui și niciodată personalul dumneavoastră.",
   "ac_p_bank_small": "Nu sunt destule întrebări.",
+  "ac_p_claims": "Promite ceva ce nimeni nu poate promite.",
   "ac_p_code": "Are nevoie de un test.",
   "ac_p_empty": "Nu are text.",
   "ac_p_language": "Lipsește o limbă.",

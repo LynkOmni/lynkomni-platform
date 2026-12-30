@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Add coding practice",
   "ac_add_group": "Add the group",
@@ -255,6 +255,7 @@
   "ac_outside": "Customers and partners",
   "ac_outside_rule": "A group sees only its own courses, and never your staff.",
   "ac_p_bank_small": "There are not enough questions.",
+  "ac_p_claims": "It promises something nobody can promise.",
   "ac_p_code": "It needs a test.",
   "ac_p_empty": "It has no words.",
   "ac_p_language": "One language is missing.",

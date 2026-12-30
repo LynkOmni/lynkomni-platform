@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "添加编程练习",
   "ac_add_group": "添加小组",
@@ -255,6 +255,7 @@
   "ac_outside": "客户和合作伙伴",
   "ac_outside_rule": "小组只能看到自己的课程，绝不会看到您的员工。",
   "ac_p_bank_small": "题目不够。",
+  "ac_p_claims": "它承诺了没有人能承诺的事。",
   "ac_p_code": "需要一个测试。",
   "ac_p_empty": "没有文字。",
   "ac_p_language": "缺少一种语言。",

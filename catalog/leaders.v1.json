@@ -6214,9 +6214,9 @@
     {
      "id": "course_details",
      "leader": "Making a course in full: what it is about, sections, films and papers, days when a lesson opens, every kind of question, other teachers, seeing it as a learner",
-     "lynkomni": "Not yet: piece 3 of LynkAcademy's options",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "A course says what it teaches, for whom and what is needed first, with topic, level, a checked picture, first and last words and its teachers; every lesson can be changed with its part of the course, words in time or slides, simpler words, a paper, the day it opens, a free look, a time, a pass mark and somebody watching; several languages, each gap named; order and match questions in one line; codes for less; a look as a learner that keeps nothing. A promise nobody can keep stops it before it is checked",
+     "built": true,
+     "where": "ts/src/academymake.ts, ts/src/academylive.ts describe, acCues, catalog/academy.v1.json about"
     },
     {
      "id": "learning_office",
@@ -6259,7 +6259,15 @@
     "ACA-29",
     "ACA-30",
     "ACA-31",
-    "ACA-32"
+    "ACA-32",
+    "ACA-33",
+    "ACA-34",
+    "ACA-35",
+    "ACA-36",
+    "ACA-37",
+    "ACA-38",
+    "ACA-39",
+    "ACA-40"
    ],
    "status": "compared",
    "compared": "2026-12-22"

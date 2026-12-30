@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Faʻaopoopo faʻataʻitaʻi code",
   "ac_add_group": "Faʻaopoopo le vaega",
@@ -255,6 +255,7 @@
   "ac_outside": "Tagata faʻatau ma paʻaga",
   "ac_outside_rule": "E naʻo ona lava vasega e vaʻaia e se vaega, ae lē o au tagata faigaluega.",
   "ac_p_bank_small": "E lē lava fesili.",
+  "ac_p_claims": "E folafola mai se mea e leai se tasi e mafai ona folafolaina.",
   "ac_p_code": "E manaʻomia se suʻega.",
   "ac_p_empty": "E leai ni tusitusiga.",
   "ac_p_language": "O loʻo misi se gagana e tasi.",

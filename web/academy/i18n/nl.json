@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Programmeeroefening toevoegen",
   "ac_add_group": "Groep toevoegen",
@@ -255,6 +255,7 @@
   "ac_outside": "Klanten en partners",
   "ac_outside_rule": "Een groep ziet alleen de eigen cursussen en nooit uw personeel.",
   "ac_p_bank_small": "Er zijn niet genoeg vragen.",
+  "ac_p_claims": "Er wordt iets beloofd dat niemand kan beloven.",
   "ac_p_code": "Er is een test nodig.",
   "ac_p_empty": "Er is geen tekst.",
   "ac_p_language": "Eén taal ontbreekt.",

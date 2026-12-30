@@ -13600,6 +13600,110 @@
    "report": "ts/test/johnny_lesson.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
   },
   {
+   "id": "ACA-33",
+   "title": "Words in time, as people type them",
+   "does": "Lines with and without a time, a dash, or digits of another script are read; a line that goes back in time or has 75 seconds is named by its number.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_making.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-34",
+   "title": "What a course says about itself",
+   "does": "Eight things to learn at most, 400 letters at most, and a promise nobody can keep stops it before anybody is asked to check it.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_making.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-35",
+   "title": "Another language",
+   "does": "Two lessons and one more language leave two gaps, each named; one lesson translated leaves one.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_making.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-36",
+   "title": "One lesson changed",
+   "does": "A day that does not exist keeps nothing; then title, minutes, part, day, free look and paper are kept at once, and learners keep the version they started.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_making.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-37",
+   "title": "A film's words and slides",
+   "does": "Line 3 goes back in time and is refused; two good lines make a film of 7 seconds; four lines make four slides.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_making.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-38",
+   "title": "Order and match",
+   "does": "Three things in order and two pairs are typed in one line; a pair without its half is refused.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_making.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-39",
+   "title": "A code for less, and extra time",
+   "does": "A code to the 90th day is made and one day more is refused; 15.00 less 10 percent is 13.50; extra time is given only by who approves, and a teacher never sees it.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_making.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-40",
+   "title": "Seen as a learner",
+   "does": "The draft is walked like a learner, and nobody has learned anything and no learner is counted.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_making.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
    "id": "OPS-01",
    "title": "One sale, four services, one figure",
    "does": "Three deals, two won and billed, one part paid, read in LynkCRM, LynkInv, LynkAcc and LynkStat",

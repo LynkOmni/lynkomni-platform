@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Programmierübung hinzufügen",
   "ac_add_group": "Gruppe hinzufügen",
@@ -255,6 +255,7 @@
   "ac_outside": "Kunden und Partner",
   "ac_outside_rule": "Eine Gruppe sieht nur ihre eigenen Kurse und nie Ihr Personal.",
   "ac_p_bank_small": "Es gibt nicht genug Fragen.",
+  "ac_p_claims": "Es verspricht etwas, das niemand versprechen kann.",
   "ac_p_code": "Es braucht einen Test.",
   "ac_p_empty": "Es hat keinen Text.",
   "ac_p_language": "Eine Sprache fehlt.",

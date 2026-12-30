@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "ڪوڊ جي مشق شامل ڪريو",
   "ac_add_group": "گروپ شامل ڪريو",
@@ -255,6 +255,7 @@
   "ac_outside": "گراهڪ ۽ ڀائيوار",
   "ac_outside_rule": "گروپ رڳو پنهنجا ڪورس ڏسي ٿو، توهان جو عملو ڪڏهن به نه.",
   "ac_p_bank_small": "سوال ڪافي ناهن.",
+  "ac_p_claims": "اهو اهڙو واعدو ڪري ٿو جيڪو ڪو به نٿو ڪري سگهي.",
   "ac_p_code": "ان کي ٽيسٽ گهرجي.",
   "ac_p_empty": "ان ۾ متن ناهي.",
   "ac_p_language": "هڪ ٻولي رهيل آهي.",

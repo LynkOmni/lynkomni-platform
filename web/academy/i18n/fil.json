@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Magdagdag ng pagsasanay sa code",
   "ac_add_group": "Idagdag ang grupo",
@@ -255,6 +255,7 @@
   "ac_outside": "Mga customer at partner",
   "ac_outside_rule": "Sariling mga kurso lang ang nakikita ng isang grupo, at hindi kailanman ang staff mo.",
   "ac_p_bank_small": "Kulang ang mga tanong.",
+  "ac_p_claims": "May ipinapangako itong hindi kayang ipangako ng sinuman.",
   "ac_p_code": "Kailangan nito ng test.",
   "ac_p_empty": "Wala itong teksto.",
   "ac_p_language": "May isang wikang kulang.",

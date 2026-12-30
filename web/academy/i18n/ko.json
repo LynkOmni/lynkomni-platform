@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "코드 연습 추가",
   "ac_add_group": "그룹 추가",
@@ -255,6 +255,7 @@
   "ac_outside": "고객과 협력사",
   "ac_outside_rule": "그룹은 자기 강좌만 볼 수 있고 직원은 볼 수 없습니다.",
   "ac_p_bank_small": "문제가 부족합니다.",
+  "ac_p_claims": "아무도 약속할 수 없는 것을 약속합니다.",
   "ac_p_code": "테스트가 필요합니다.",
   "ac_p_empty": "글이 없습니다.",
   "ac_p_language": "언어 하나가 빠졌습니다.",

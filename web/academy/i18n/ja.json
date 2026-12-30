@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "コード練習を追加",
   "ac_add_group": "グループを追加",
@@ -255,6 +255,7 @@
   "ac_outside": "お客様と取引先",
   "ac_outside_rule": "グループに見えるのは自分たちのコースだけです。従業員は見えません。",
   "ac_p_bank_small": "問題が足りません。",
+  "ac_p_claims": "誰にも約束できないことを約束しています。",
   "ac_p_code": "テストが必要です。",
   "ac_p_empty": "文字がありません。",
   "ac_p_language": "一つの言語が足りません。",

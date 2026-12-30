@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Ongeza zoezi la msimbo wa programu",
   "ac_add_group": "Ongeza kikundi",
@@ -255,6 +255,7 @@
   "ac_outside": "Wateja na washirika",
   "ac_outside_rule": "Kikundi huona kozi zake tu, na kamwe si wafanyakazi wako.",
   "ac_p_bank_small": "Maswali hayatoshi.",
+  "ac_p_claims": "Inaahidi jambo ambalo hakuna anayeweza kuahidi.",
   "ac_p_code": "Inahitaji jaribio.",
   "ac_p_empty": "Haina maneno.",
   "ac_p_language": "Lugha moja inakosekana.",

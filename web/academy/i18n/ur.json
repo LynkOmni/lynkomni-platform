@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "کوڈ کی مشق شامل کریں",
   "ac_add_group": "گروپ شامل کریں",
@@ -255,6 +255,7 @@
   "ac_outside": "گاہک اور شراکت دار",
   "ac_outside_rule": "گروپ صرف اپنے کورس دیکھتا ہے، آپ کا عملہ کبھی نہیں۔",
   "ac_p_bank_small": "سوال کافی نہیں۔",
+  "ac_p_claims": "یہ ایسا وعدہ کرتا ہے جو کوئی نہیں کر سکتا۔",
   "ac_p_code": "اسے ٹیسٹ چاہیے۔",
   "ac_p_empty": "اس میں متن نہیں۔",
   "ac_p_language": "ایک زبان باقی ہے۔",

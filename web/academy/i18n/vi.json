@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Thêm bài luyện viết mã",
   "ac_add_group": "Thêm nhóm",
@@ -255,6 +255,7 @@
   "ac_outside": "Khách hàng và đối tác",
   "ac_outside_rule": "Một nhóm chỉ thấy khóa học của mình và không bao giờ thấy nhân viên của bạn.",
   "ac_p_bank_small": "Chưa đủ câu hỏi.",
+  "ac_p_claims": "Nó hứa điều không ai có thể hứa.",
   "ac_p_code": "Cần có một bài thử.",
   "ac_p_empty": "Chưa có lời.",
   "ac_p_language": "Thiếu một ngôn ngữ.",

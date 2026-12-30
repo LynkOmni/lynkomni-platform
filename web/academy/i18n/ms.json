@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Tambah latihan kod",
   "ac_add_group": "Tambah kumpulan",
@@ -255,6 +255,7 @@
   "ac_outside": "Pelanggan dan rakan niaga",
   "ac_outside_rule": "Sesuatu kumpulan hanya melihat kursusnya sendiri, dan bukan kakitangan anda.",
   "ac_p_bank_small": "Soalan tidak mencukupi.",
+  "ac_p_claims": "Ia menjanjikan sesuatu yang tiada siapa boleh janjikan.",
   "ac_p_code": "Ia perlukan ujian.",
   "ac_p_empty": "Ia tiada teks.",
   "ac_p_language": "Satu bahasa masih kurang.",

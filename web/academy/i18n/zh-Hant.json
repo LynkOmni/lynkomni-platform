@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "新增程式設計練習",
   "ac_add_group": "新增小組",
@@ -255,6 +255,7 @@
   "ac_outside": "客戶和合作夥伴",
   "ac_outside_rule": "小組只能看到自己的課程，絕不會看到您的員工。",
   "ac_p_bank_small": "題目不夠。",
+  "ac_p_claims": "它承諾了沒有人能承諾的事。",
   "ac_p_code": "需要一個測試。",
   "ac_p_empty": "沒有文字。",
   "ac_p_language": "缺少一種語言。",

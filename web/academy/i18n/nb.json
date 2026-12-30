@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Legg til en kodeøvelse",
   "ac_add_group": "Legg til gruppen",
@@ -255,6 +255,7 @@
   "ac_outside": "Kunder og partnere",
   "ac_outside_rule": "En gruppe ser bare sine egne kurs, og aldri de ansatte dine.",
   "ac_p_bank_small": "Det er ikke nok spørsmål.",
+  "ac_p_claims": "Det lover noe ingen kan love.",
   "ac_p_code": "Det trenger en test.",
   "ac_p_empty": "Det har ingen tekst.",
   "ac_p_language": "Ett språk mangler.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Lägg till en kodövning",
   "ac_add_group": "Lägg till gruppen",
@@ -255,6 +255,7 @@
   "ac_outside": "Kunder och partner",
   "ac_outside_rule": "En grupp ser bara sina egna kurser och aldrig din personal.",
   "ac_p_bank_small": "Det finns inte tillräckligt med frågor.",
+  "ac_p_claims": "Den lovar något som ingen kan lova.",
   "ac_p_code": "Den behöver ett test.",
   "ac_p_empty": "Den har ingen text.",
   "ac_p_language": "Ett språk saknas.",

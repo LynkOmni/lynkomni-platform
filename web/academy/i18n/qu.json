@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Codigo yachapayta yapay",
   "ac_add_group": "Huñuta yapay",
@@ -255,6 +255,7 @@
   "ac_outside": "Rantiqkuna yanapaqkunapas",
   "ac_outside_rule": "Huñuqa kikinpa yachayninkunallatam rikun, manam llamkaqniykikunatachu.",
   "ac_p_bank_small": "Tapukuykunaqa manam aypanchu.",
+  "ac_p_claims": "Mana pipas prometey atisqantam prometen.",
   "ac_p_code": "Huk pruebatam munan.",
   "ac_p_empty": "Manam qillqan kanchu.",
   "ac_p_language": "Huk simim faltan.",

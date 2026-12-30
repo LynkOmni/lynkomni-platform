@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "1a6dd3b9910b939b4eeb2c7945a14d241686ff6739206946173df7786df4de17",
+ "source_sha256": "155af06012af25007abbbfb083d40067a432948d6a6d47e72e53a92a3fb02737",
  "texts": {
   "ac_add_code": "Ajouter un exercice de code",
   "ac_add_group": "Ajouter le groupe",
@@ -255,6 +255,7 @@
   "ac_outside": "Clients et partenaires",
   "ac_outside_rule": "Un groupe voit seulement ses propres cours, et jamais votre personnel.",
   "ac_p_bank_small": "Il n'y a pas assez de questions.",
+  "ac_p_claims": "Il promet quelque chose que personne ne peut promettre.",
   "ac_p_code": "Il faut un test.",
   "ac_p_empty": "Il n'y a pas de texte.",
   "ac_p_language": "Il manque une langue.",
