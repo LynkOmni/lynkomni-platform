@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "Ba zai zo ba",
   "pp_g_picked": "An zaɓi {name}. Yanzu danna teburi.",
   "pp_g_place": "Zaunar da kowa",
-  "pp_g_private": "Baƙi ba sa taɓa ganin wannan.",
   "pp_g_pull": "Babu teburi tukuna: riƙe suna ka ja shi kan teburi, ko danna sunan sannan teburin.",
   "pp_g_reply": "Zai zo?",
   "pp_g_side1": "Iyali",

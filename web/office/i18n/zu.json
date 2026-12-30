@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "Akezi",
   "pp_g_picked": "U-{name} ukhethiwe. Manje cindezela itafula.",
   "pp_g_place": "Hlalisa wonke umuntu",
-  "pp_g_private": "Izivakashi azikuboni lokhu.",
   "pp_g_pull": "Alikabi khona itafula: bamba igama ulidonsele etafuleni, noma ucindezele igama bese kuba yitafula.",
   "pp_g_reply": "Uyeza?",
   "pp_g_side1": "Umndeni",

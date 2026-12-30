@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "Haji",
   "pp_g_picked": "{name} amechaguliwa. Sasa bonyeza meza.",
   "pp_g_place": "Mpe kila mtu nafasi",
-  "pp_g_private": "Wageni hawaoni hili kamwe.",
   "pp_g_pull": "Bado hana meza: shikilia jina na ulivute hadi kwenye meza, au bonyeza jina kisha meza.",
   "pp_g_reply": "Anakuja?",
   "pp_g_side1": "Familia",

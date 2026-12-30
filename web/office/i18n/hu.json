@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "Nem jön",
   "pp_g_picked": "{name} kiválasztva. Most nyomjon meg egy asztalt.",
   "pp_g_place": "Mindenki leültetése",
-  "pp_g_private": "A vendégek ezt soha nem látják.",
   "pp_g_pull": "Még nincs asztal: tartson lenyomva egy nevet, és húzza egy asztalra, vagy nyomja meg a nevet, majd az asztalt.",
   "pp_g_reply": "Jön?",
   "pp_g_side1": "Család",

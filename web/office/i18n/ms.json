@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "Tidak datang",
   "pp_g_picked": "{name} dipilih. Sekarang tekan sebuah meja.",
   "pp_g_place": "Tempatkan semua",
-  "pp_g_private": "Tetamu tidak pernah melihat ini.",
   "pp_g_pull": "Belum ada meja: tahan satu nama dan tarik ke sebuah meja, atau tekan nama kemudian meja.",
   "pp_g_reply": "Datang?",
   "pp_g_side1": "Keluarga",

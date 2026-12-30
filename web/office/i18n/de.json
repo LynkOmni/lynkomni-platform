@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "Kommt nicht",
   "pp_g_picked": "{name} ist ausgewählt. Tippen Sie jetzt auf einen Tisch.",
   "pp_g_place": "Alle platzieren",
-  "pp_g_private": "Gäste sehen das nie.",
   "pp_g_pull": "Noch kein Tisch: Halten Sie einen Namen und ziehen Sie ihn auf einen Tisch, oder tippen Sie erst auf den Namen und dann auf den Tisch.",
   "pp_g_reply": "Kommt?",
   "pp_g_side1": "Familie",

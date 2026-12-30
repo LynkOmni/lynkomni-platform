@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u redak, dodajte retke ili ih zalijepite iz proračunske tablice.",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "Ne dolazi",
   "pp_g_picked": "Odabrano: {name}. Sada pritisnite stol.",
   "pp_g_place": "Smjesti sve",
-  "pp_g_private": "Gosti ovo nikad ne vide.",
   "pp_g_pull": "Još bez stola: držite ime i povucite ga na stol ili pritisnite ime pa stol.",
   "pp_g_reply": "Dolazi?",
   "pp_g_side1": "Obitelj",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "Hindi darating",
   "pp_g_picked": "Napili si {name}. Pumindot na ng mesa.",
   "pp_g_place": "Ilagay ang lahat",
-  "pp_g_private": "Hindi ito nakikita ng mga bisita.",
   "pp_g_pull": "Wala pang mesa: hawakan ang pangalan at hilahin sa isang mesa, o pindutin ang pangalan saka ang mesa.",
   "pp_g_reply": "Darating?",
   "pp_g_side1": "Pamilya",

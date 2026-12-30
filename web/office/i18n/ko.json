@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "불참",
   "pp_g_picked": "{name} 님을 골랐습니다. 이제 테이블을 누르세요.",
   "pp_g_place": "모두 배정",
-  "pp_g_private": "손님에게는 보이지 않습니다.",
   "pp_g_pull": "아직 테이블 없음: 이름을 길게 눌러 테이블로 끌거나, 이름을 누른 다음 테이블을 누르세요.",
   "pp_g_reply": "오시나요?",
   "pp_g_side1": "가족",

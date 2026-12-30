@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "Kommer ikke",
   "pp_g_picked": "{name} er valgt. Trykk nå på et bord.",
   "pp_g_place": "Plasser alle",
-  "pp_g_private": "Gjestene ser aldri dette.",
   "pp_g_pull": "Uten bord ennå: hold på et navn og dra det til et bord, eller trykk på navnet og så bordet.",
   "pp_g_reply": "Kommer?",
   "pp_g_side1": "Familie",

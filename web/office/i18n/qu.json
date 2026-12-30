@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "Manam hamunqachu",
   "pp_g_picked": "{name} akllasqaña. Kunanqa huk mesata ñit'iy.",
   "pp_g_place": "Llapanta tiyachiy",
-  "pp_g_private": "Waturikuqkunaqa manam kayta rikunkuchu.",
   "pp_g_pull": "Manaraq mesayuq: huk sutita hap'iy, mesaman aysay, utaq sutita chaymanta mesata ñit'iy.",
   "pp_g_reply": "¿Hamunqachu?",
   "pp_g_side1": "Ayllu",

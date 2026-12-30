@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "8ddd6a341dcf321dabd9c85d1a87fe15d6b6cb5b3d53d129f90eb240dc2ca975",
+ "source_sha256": "bd5087d0d6a6fc936db6f09d7c4a864bff46767d62df9436266a21d0a06a565d",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -8806,7 +8806,6 @@
   "pp_g_notcome": "አይመጣም",
   "pp_g_picked": "{name} ተመርጧል። አሁን ጠረጴዛ ይጫኑ።",
   "pp_g_place": "ሁሉንም አስቀምጥ",
-  "pp_g_private": "እንግዶች ይህን ፈጽሞ አያዩም።",
   "pp_g_pull": "እስካሁን ጠረጴዛ የለም፦ ስም ይዘው ወደ ጠረጴዛ ይጎትቱ፣ ወይም ስሙን ከዚያ ጠረጴዛውን ይጫኑ።",
   "pp_g_reply": "ይመጣል?",
   "pp_g_side1": "ቤተሰብ",
