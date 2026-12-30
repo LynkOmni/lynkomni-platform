@@ -5851,6 +5851,13 @@
      "lynkomni": "One working record for each person, read field by field by role; a directory and a chart for everybody on staff without anything private; private details behind the vault with only the last four characters shown; a new bank account used only after the owner's yes; every joining and leaving step with who does it and by when; trial time answered by a person; concerns that keep nobody's name",
      "built": true,
      "where": "ts/src/hrpeoplelive.ts, ts/src/hrpeopleview.ts (ts/test/hrpeople.test.ts)"
+    },
+    {
+     "id": "pay_and_growth",
+     "leader": "Pay review with a budget, one-time payments, pay bands, total rewards, feedback, goals and recognition (Workday, BambooHR)",
+     "lynkomni": "A pay review within a budget where nobody approves the one they are in and a second person is asked above it; one-time payments; advances taken back in equal parts and never more than the net pay; overtime as pay or time off, chosen by the person; everything a year adds up to; feedback whose answers carry no name and show only from three; goals only the person moves; thanks without points",
+     "built": true,
+     "where": "ts/src/paylive.ts, ts/src/payroundlive.ts, ts/src/hrgrowthlive.ts, ts/src/hrgrowthview.ts (ts/test/hrgrowth.test.ts)"
     }
    ],
    "tasks_target": 20,

@@ -147,7 +147,7 @@ test("CRM-10: sales commission, statements match the hand calculation, the books
   //    Salaries 41 × 400,000 + 800,000 = 17,200,000; commission 34,755,000; gross 51,955,000. Sandbox engine 10%, 5%, 8% on each
   //    slip: tax 5,195,500; employee social 2,597,750; employer social 4,156,400; net 51,955,000 − 5,195,500 − 2,597,750 = 44,161,750.
   const A = pay.run(apr.id!)!;
-  assert.deepEqual(A.total, { gross: 51_955_000, net: 44_161_750, tax: 5_195_500, social: 2_597_750 + 4_156_400, employer: 4_156_400, benefits: 0, reimbursed: 0, accrued: 34_755_000 });
+  assert.deepEqual(A.total, { gross: 51_955_000, net: 44_161_750, tax: 5_195_500, social: 2_597_750 + 4_156_400, employer: 4_156_400, benefits: 0, reimbursed: 0, accrued: 34_755_000, advanced: 0 });
   //    Ben's payslip: 400,000 salary + 1,570,000 commission = 1,970,000; net 1,970,000 − 197,000 − 98,500 = 1,674,500.
   const bs = pay.payslip(apr.id!, ben, ben)!;
   assert.deepEqual(bs.lines.map((l) => [l.kind, l.amount]), [["salary", 400_000], ["commission", 1_570_000]]);

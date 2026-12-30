@@ -16,9 +16,9 @@ def problems(r):
     import json as _j, os as _o
     out = []
     pay = r["pay"]
-    parts = [set(pay["taxable"]), set(pay["employer_only"]), set(pay["untaxed"])]
+    parts = [set(pay["taxable"]), set(pay["employer_only"]), set(pay["untaxed"]), set(pay["advances"])]
     if set().union(*parts) != set(pay["kinds"]) or sum(len(p) for p in parts) != len(pay["kinds"]):
-        out.append("every pay kind is exactly one of taxable pay, employer-only cost or untaxed repayment")
+        out.append("every pay kind is exactly one of taxable pay, employer-only cost, untaxed repayment or an advance")
     if not set(pay.get("accrued", [])) <= set(pay["taxable"]) or (pay.get("accrued") and "commission_payable" not in r["accounts"]):
         out.append("accrued pay is taxable pay that clears its accrual account")
     if pay["hours_a_year"] <= 0 or pay["periods"] != ["month"]:

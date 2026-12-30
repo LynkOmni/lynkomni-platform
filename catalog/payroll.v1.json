@@ -16,7 +16,10 @@
    "leave_payout",
    "unpaid_leave",
    "reimbursement",
-   "commission"
+   "commission",
+   "bonus",
+   "advance",
+   "advance_back"
   ],
   "taxable": [
    "salary",
@@ -25,7 +28,8 @@
    "arrears",
    "leave_payout",
    "unpaid_leave",
-   "commission"
+   "commission",
+   "bonus"
   ],
   "employer_only": [
    "benefit"
@@ -33,11 +37,16 @@
   "untaxed": [
    "reimbursement"
   ],
-  "rule": "Salary is the yearly pay of each day's record divided by 12 for the month, then by the month's calendar days for each day on staff, times the full-time share. Allowances are monthly, prorated the same way. A benefit is paid by the employer to a provider and is cost, never pay. No allowance is paid for days on a leave of absence. Unpaid leave takes off one working day's pay for each two half days that fall in the month, never more than the month's salary. Overtime is the approved minutes above the weekly threshold of LynkHR's rules at its multiplier, on an hourly rate of the yearly pay divided by the hours a year (2,080). Every split rounds half away from zero and the parts always add up to the whole. Expenses repaid with wages (catalog/expenses.v1.json repay) are untaxed: they are never part of gross pay, add to net pay and clear what LynkAcc owes the person. Sales commission (catalog/commission.v1.json) is taxable pay whose cost LynkCRM's commission run already accrued in LynkAcc: it is part of gross pay, and the payroll journal debits sales commission payable (2450) for it instead of wages, so the cost is counted once.",
+  "rule": "Salary is the yearly pay of each day's record divided by 12 for the month, then by the month's calendar days for each day on staff, times the full-time share. Allowances are monthly, prorated the same way. A benefit is paid by the employer to a provider and is cost, never pay. No allowance is paid for days on a leave of absence. Unpaid leave takes off one working day's pay for each two half days that fall in the month, never more than the month's salary. Overtime is the approved minutes above the weekly threshold of LynkHR's rules at its multiplier, on an hourly rate of the yearly pay divided by the hours a year (2,080). Every split rounds half away from zero and the parts always add up to the whole. Expenses repaid with wages (catalog/expenses.v1.json repay) are untaxed: they are never part of gross pay, add to net pay and clear what LynkAcc owes the person. Sales commission (catalog/commission.v1.json) is taxable pay whose cost LynkCRM's commission run already accrued in LynkAcc: it is part of gross pay, and the payroll journal debits sales commission payable (2450) for it instead of wages, so the cost is counted once. A one-time payment is asked for one month with a reason and approved by somebody else, never the person paid; it is taxable pay. An advance is approved the same way, is paid with a month's wages without tax, and is taken back in equal parts from the months after it, never more than that month's net pay; it is owed by the person in 1330 until then. LynkOmni never lends. Before a month's run is approved the person may choose time off for that month's overtime instead of pay: whole half days at the overtime multiplier, the rest of the minutes stays pay; the time is added to their balance when the run is posted.",
   "hours_a_year": 2080,
   "accrued": [
    "commission"
-  ]
+  ],
+  "advances": [
+   "advance",
+   "advance_back"
+  ],
+  "advance_most_months": 12
  },
  "time": {
   "rest_minutes_between_shifts": 660,
@@ -70,7 +79,8 @@
   "benefits_payable": "2430",
   "staff_claims": "2800",
   "rule": "Accounts of contract/chart-of-accounts.v9.json. Cost lines carry the cost centre and, where hours were booked, the project; the payable lines carry none. Expenses repaid with wages clear 2800 (staff expense claims to repay) without dimensions. Commission paid with wages clears 2450 (sales commission payable) without dimensions.",
-  "commission_payable": "2450"
+  "commission_payable": "2450",
+  "staff_advances": "1330"
  },
  "engine": {
   "partner": "payroll_engine",
@@ -127,5 +137,14 @@
    "break_minutes"
   ],
   "rule": "LynkAttend's rosters (leader gaps shift_swaps, demand_scheduling and country_time_rules, section 6). An open shift is posted by someone who manages people that day; a person on staff that day claims it for themselves and their manager (never the person) approves. A person offers only their own shift; the person asked accepts, then a manager of both (neither of them) approves and the shift moves. Every rule is checked for whoever will work the shift, at each step: no overlap, the longest shift, rest time, and the working-time limits. The limits are the organisation's own, and a country pack's (people.work_time) only once confirmed for that country; for each limit the stricter one applies and the screen says where it comes from. A suggested roster covers the people needed in each hour from the people the manager may plan, the person with the fewest minutes that week first, keeping every rule; it is labelled a suggestion, hours nobody can cover are listed, and nothing is planned until a manager plans it, each shift checked again. LynkAssist never decides who works."
+ },
+ "rounds": {
+  "states": [
+   "open",
+   "sent",
+   "approved",
+   "refused"
+  ],
+  "rule": "A pay round changes the pay of many people from one day within a budget (the yearly rise, times each full-time share). HR or the owner prepares it, one line for each person with a reason; somebody else approves it, and a round over its budget needs a second person as well. Nobody prepares or approves a round they are in. On approval every line becomes a pay record; a line whose person's pay changed in the meantime is refused and named. A pay band is the organisation's own lowest and highest full-time yearly pay for a grade; pay outside its band is shown and needs a reason, never refused."
  }
 }

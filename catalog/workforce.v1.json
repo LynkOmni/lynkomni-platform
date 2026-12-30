@@ -278,5 +278,25 @@
   "calendar_days": 28,
   "search_most": 60,
   "rule": "The record of a person, joining and leaving, documents, cases and who is away, on the working records above. The directory shows everybody on staff to everybody on staff, only with their name, job, unit, manager and country. A record is read field by field by the rules of catalog/hr.v1.json fields. An emergency contact, a bank account and an identity number are kept only behind a reference in the private vault and never in an event, a list, a search or an export; an identity number and a bank account show only their last four characters. A person sets their own; a new bank account is used only once the owner, who is never the person paid, says yes, and the person is told either way. A person asks for a correction of a field; HR or the owner answers, always with a reason when nothing changes. Every step of a checklist has somebody who does it and a day counted from the first day (joining) or the last day (leaving); a late step is shown and blocks nothing except the final pay, as before. An organisation adds its own steps for the kinds of worker it chooses; its own step is never required for the final pay. The trial time ends on a day HR or the owner may move with a reason; somebody other than the person answers it, and an answer never ends a job by itself: leaving is entered as a change. A document is only its kind and its last day here (the file is in LynkFiles) and is seen by HR, the owner and the person, never by the manager. Grievances and concerns are raised by anybody on staff; a concern keeps nobody's name or number, not even for HR. A discipline or an investigation is opened by HR. A case is never seen or moved by the person it is about while it is handled, nor by somebody it names; the decision has a named person and a reason, and the person may appeal within the register's days to somebody who did not decide. Who is away shows the day and the name, never why."
+ },
+ "growth": {
+  "feedback_kinds": [
+   "peer",
+   "upward"
+  ],
+  "ask_most": 12,
+  "answer_days": 14,
+  "goal_steps": [
+   0,
+   25,
+   50,
+   75,
+   100
+  ],
+  "goal_ends": [
+   "done",
+   "dropped"
+  ],
+  "rule": "Feedback is asked with one question from named colleagues (peer) or from the people somebody leads (upward), by the person themself, their manager or HR; at least as many are asked as LynkHR's rules need answers. An answer is kept without who wrote it and in no order; only who has answered is known, so nobody answers twice. Answers show from the least number of answers in catalog/hr.v1.json reviews: feedback a person asked for themself is seen by that person alone, the rest by the person and by whoever asked. A goal is set by the person or their manager; only the person says how far it is; a dropped goal needs a reason. A comment in a review cycle is written with the rating; the manager's is read by the person once the cycle is released. A thank-you is read by the person thanked, who alone may show it to everybody; there are never points, counts or a ranking."
  }
 }

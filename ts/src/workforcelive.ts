@@ -71,6 +71,8 @@ export class LiveWorkforce {
   oldPolicies: (Policy & { until: number })[] = [];
   /** Unused leave paid out with somebody's final pay: it is used up. */
   paidOut: { person: string; kind: string; year: number; half: number }[] = []; openings: { person: string; kind: string; year: number; half: number; by: string }[] = [];
+  /** Half days added to or taken off a balance by hand (with a reason, by HR or the owner), or time off earned by overtime. */
+  credits: { person: string; kind: string; year: number; half: number; reason: string; by: string; day: string }[] = [];
   reqs: Requisition[] = []; apps: Applicant[] = []; offers: Offer[] = []; cycles: Cycle[] = [];
   skills: { id: string; name: string }[] = []; levels: { person: string; skill: string; level: number; by: string; day: string }[] = [];
   courses: Course[] = []; done: { person: string; course: string; day: string; by: string }[] = [];
@@ -265,6 +267,19 @@ export class LiveWorkforce {
     this.policies = this.policies.filter((x) => x.id !== p.id && x.country !== p.country);
     this.policies.push({ ...p, since, week: [...p.week], holidays: [...p.holidays].sort(), kinds: { ...p.kinds } }); return { ok: true, id: p.id };
   }
+  /** Payroll adds time off for overtime; everything else goes through correctBalance. */
+  credit(c: { person: string; kind: string; year: number; half: number; reason: string; by: string; day: string }): void { this.credits.push(c); }
+  /** A balance put right by hand: a reason is needed, the person sees it, and nobody corrects their own. */
+  correctBalance(c: { person: string; kind: string; half: number; reason: string }, by: string): WfRes {
+    const e = this.person(c.person); if (!e) return { ok: false, why: "wf_why_person" };
+    if (by === e.id) return { ok: false, why: "wf_why_own" }; if (!this.boss(by)) return { ok: false, why: "wf_why_role" }; if (!this.covers(by, (this.placed(e.id) ?? this.lastPlace(e.id))?.country ?? "")) return { ok: false, why: "wf_why_scope" };
+    if (!Number.isInteger(c.half) || !c.half || Math.abs(c.half) > 520) return { ok: false, why: "wf_why_number" }; if (!c.reason.trim()) return { ok: false, why: "wf_why_reason" };
+    if (!this.ruleFor(this.policyFor(e.id), c.kind)) return { ok: false, why: "wf_why_no_policy" };
+    this.credit({ person: e.id, kind: c.kind, year: +this.today().slice(0, 4), half: c.half, reason: c.reason.trim(), by, day: this.today() }); return { ok: true };
+  }
+  private credited(person: string, kind: string, year: number, day = "9999-12-31"): number { return this.credits.filter((c) => c.person === person && c.kind === kind && c.year === year && c.day <= day).reduce((a, c) => a + c.half, 0); }
+  /** The rule for a kind of leave; time off for overtime needs no policy: what was earned is kept until it is taken. */
+  private ruleFor(pol: Policy | undefined, kind: string): LeaveKindRule | undefined { return pol?.kinds[kind] ?? (kind === "time_off_in_lieu" ? { perYear: 0, accrual: "upfront", carryCap: Number.MAX_SAFE_INTEGER, waitingMonths: 0 } : undefined); }
   policyFor(person: string, day = this.today()): Policy | undefined { const p = this.placed(person, day) ?? this.lastPlace(person); return p ? this.policyOf(p.country, +day.slice(0, 4)) : undefined; }
   /** A country's rules in a calendar year: the ones that counted then, never a later change. */
   policyOf(country: string, year: number): Policy | undefined { return this.oldPolicies.find((x) => x.country === country && x.since! <= year && year <= x.until) ?? this.policies.find((x) => x.country === country); }
@@ -313,18 +328,18 @@ export class LiveWorkforce {
   carried(person: string, kind: string, year: number): number {
     const o = this.openings.find((x) => x.person === person && x.kind === kind && x.year === year); if (o) return o.half;
     const e = this.person(person); if (!e || `${year}-01-01` <= e.joined) return 0;
-    const pol = this.policyFor(person, `${year - 1}-12-31`), r = pol?.kinds[kind]; if (!r || r.perYear === null) return 0;
-    const left = this.carried(person, kind, year - 1) + this.earned(person, kind, year - 1, `${year - 1}-12-31`) - this.used(person, kind, year - 1, ["approved"]);
+    const pol = this.policyFor(person, `${year - 1}-12-31`), r = this.ruleFor(pol, kind); if (!r || r.perYear === null) return 0;
+    const left = this.carried(person, kind, year - 1) + this.earned(person, kind, year - 1, `${year - 1}-12-31`) + this.credited(person, kind, year - 1) - this.used(person, kind, year - 1, ["approved"]);
     return Math.max(0, Math.min(left, r.carryCap));
   }
   /** What lapsed at the end of a year: the remainder above the cap. */
   lapsed(person: string, kind: string, year: number): number {
-    const pol = this.policyFor(person, `${year}-12-31`), r = pol?.kinds[kind]; if (!r || r.perYear === null) return 0;
-    const left = this.carried(person, kind, year) + this.earned(person, kind, year, `${year}-12-31`) - this.used(person, kind, year, ["approved"]);
+    const pol = this.policyFor(person, `${year}-12-31`), r = this.ruleFor(pol, kind); if (!r || r.perYear === null) return 0;
+    const left = this.carried(person, kind, year) + this.earned(person, kind, year, `${year}-12-31`) + this.credited(person, kind, year) - this.used(person, kind, year, ["approved"]);
     return Math.max(0, left - r.carryCap);
   }
   balance(person: string, kind: string, day = this.today()): Balance {
-    const y = +day.slice(0, 4), carried = this.carried(person, kind, y), earned = this.earned(person, kind, y, day);
+    const y = +day.slice(0, 4), carried = this.carried(person, kind, y), earned = this.earned(person, kind, y, day) + this.credited(person, kind, y, day);
     const taken = this.used(person, kind, y, ["approved"]), asked = this.used(person, kind, y, ["asked"]);
     return { carried, earned, taken, asked, available: carried + earned - taken - asked };
   }
@@ -334,7 +349,7 @@ export class LiveWorkforce {
     if (!wfDayOk(q.from) || !wfDayOk(q.to) || q.to < q.from) return { ok: false, why: "wf_why_day" };
     if (q.from.slice(0, 4) !== q.to.slice(0, 4)) return { ok: false, why: "wf_why_year" };
     if (!this.placed(e.id, q.from) || !this.placed(e.id, q.to)) return { ok: false, why: "wf_why_not_on_staff" };
-    const pol = this.policyFor(e.id, q.from), r = pol?.kinds[q.kind];
+    const pol = this.policyFor(e.id, q.from), r = this.ruleFor(pol, q.kind);
     if (!pol || !r) return { ok: false, why: "wf_why_no_policy" };
     let half = this.workingDays(pol, q.from, q.to) * 2;
     // a half day counts only on a day that is worked

@@ -63,8 +63,9 @@ test("every page draws from the working records, before and after the sample, wi
   const v = new WorkView({ t, money: (n) => String(n), icon: () => "", chip: (s) => s, nav: {} as never, today: "2026-11-25", country: () => "DE", phone: { html: () => "<i>phone</i>", value: (_, d) => ({ international: `+49 ${d}`, valid: d.length > 5 }) } });
   const pages = ["hr_people", "hr_record", "hr_leave", "hr_joining", "hr_cases", "hr_expiry"]; for (const p of pages) assert.ok(v.draw("lynkhr", p).includes("wk:wf:sample"), p);
   v.act("wk:wf:sample"); const L = v.people.P, mia = L.w.person("E-DE-S1")!.id, boss = L.w.person("E-DE-M1")!.id;
+  const as = (who: string): void => { v.input("wk:wf:who", who); v.draw("lynkhr", "hr_people"); };
   for (const who of ["owner", "hr", "hr-de", mia, boss]) { v.input("wk:wf:who", who); for (const p of pages) { const h = v.draw("lynkhr", p); assert.ok(h.length > 400 && !h.includes("undefined"), `${who} ${p}`); } }
-  v.input("wk:wf:who", "owner"); v.input("wk:lr:f:q", "mia"); assert.ok(v.draw("lynkhr", "hr_people").includes("People: 1")); v.act(`wk:lr:rec:${mia}`); assert.equal(v.takeJump(), "hr_record"); assert.equal(v.takeJump(), ""); assert.ok(v.draw("lynkhr", "hr_record").includes("Mia Schulz"));
-  v.input("wk:lr:f:cname", "Eda"); v.phoneTyped("lrCPhone", "DE", "15112345678"); v.act(`wk:lr:contact:${mia}`); assert.ok(v.draw("lynkhr", "hr_record").includes("+4915112345678")); v.input("wk:wf:who", "hr"); v.act(`wk:lr:cs:${L.cases[0]!.id}`); assert.ok(v.draw("lynkhr", "hr_cases").includes(EN["lr_no_name"]!));
+  as("owner"); v.input("wk:lr:f:q", "mia"); assert.ok(v.draw("lynkhr", "hr_people").includes("People: 1")); v.act(`wk:lr:rec:${mia}`); assert.equal(v.takeJump(), "hr_record"); assert.equal(v.takeJump(), ""); assert.ok(v.draw("lynkhr", "hr_record").includes("Mia Schulz"));
+  v.input("wk:lr:f:cname", "Eda"); v.phoneTyped("lrCPhone", "DE", "15112345678"); v.act(`wk:lr:contact:${mia}`); assert.ok(v.draw("lynkhr", "hr_record").includes("+4915112345678")); as("hr"); v.act(`wk:lr:cs:${L.cases[0]!.id}`); assert.ok(v.draw("lynkhr", "hr_cases").includes(EN["lr_no_name"]!));
 });
 void LivePay;

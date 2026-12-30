@@ -36,12 +36,16 @@ export interface TimeLine { day: string; minutes: number; project: string }
 export interface Timesheet { id: string; person: string; week: string; lines: TimeLine[]; state: (typeof PYR.time.timesheet_states)[number]; by: string; decidedBy: string | null; why: string }
 export interface PayLine { kind: PayKind; amount: number; note: string }
 export interface CostLine { cc: string; project: string; wages: number; employer: number }
-export interface Payslip { person: string; name: string; lines: PayLine[]; gross: number; employeeTax: number; employeeSocial: number; employerSocial: number; benefits: number; reimbursed: number; accrued: number; net: number; costs: CostLine[]; cc: string }
+export interface Payslip { person: string; name: string; lines: PayLine[]; gross: number; employeeTax: number; employeeSocial: number; employerSocial: number; benefits: number; reimbursed: number; accrued: number; /** An advance paid out, less what is taken back this month (never part of gross pay). */ advanced: number; net: number; costs: CostLine[]; cc: string }
+/** A one-time payment for one month: asked with a reason, approved by somebody else, never the person paid. */
+export interface Bonus { id: string; person: string; period: string; amount: number; reason: string; by: string; state: "waiting" | "approved" | "refused"; approvedBy: string }
+/** Money a person gets early and pays back from the months after it, in equal parts. */
+export interface Advance extends Bonus { months: number }
 /** Expenses repaid with wages (LynkAcc's expense engine hands them over): untaxed, added to net pay, clearing what LynkAcc owes the person. */
 export interface Reimbursement { person: string; period: string; amount: number; ref: string; by: string }
 export interface PayRun {
   id: string; period: string; /** One run pays in one currency; people paid in another are in that month's run for it. */ currency: string; state: (typeof PYR.runs.states)[number]; by: string; approvedBy: string | null; engine: { name: string; version: string; sample: boolean } | null;
-  slips: Payslip[]; held: string[]; journal: string | null; payRef: string | null; total: { gross: number; net: number; tax: number; social: number; employer: number; benefits: number; reimbursed: number; accrued: number };
+  slips: Payslip[]; held: string[]; journal: string | null; payRef: string | null; total: { gross: number; net: number; tax: number; social: number; employer: number; benefits: number; reimbursed: number; accrued: number; advanced: number };
   /** Final pay in this run: the unused leave it pays out. */
   finals: { person: string; end: string; half: number }[];
 }
@@ -80,6 +84,9 @@ export function paySplit(total: number, weights: readonly number[]): number[] {
 export class LivePay {
   records: PayRecord[] = []; extras: Allowance[] = []; shifts: Shift[] = []; sheets: Timesheet[] = []; runs: PayRun[] = []; reimbursements: Reimbursement[] = []; commissions: Reimbursement[] = []; projects: { code: string; name: string }[] = [];
   leaving: Record<string, string[]> = {};
+  bonuses: Bonus[] = []; advances: Advance[] = [];
+  /** The months whose overtime a person takes as time off instead of pay, as person|month. */
+  otOff = new Set<string>();
   openShifts: OpenShift[] = []; swaps: Swap[] = [];
   /** The organisation's own working-time limits by country (set by HR or the owner). */
   orgTime: Record<string, WorkTime> = {};
@@ -130,6 +137,8 @@ export class LivePay {
     if (!yes && !reason.trim()) return { ok: false, why: "wf_why_reason" };
     r.state = yes ? "in_force" : "refused"; r.approvedBy = by; if (!yes) r.refusal = reason.trim(); this.ver++; return { ok: true };
   }
+  /** A line of an approved pay round (ts/src/payroundlive.ts): in force from its day, with who prepared and who approved it. */
+  fromRound(o: { person: string; from: string; yearly: number; currency: string; reason: string }, by: string, approvedBy: string): void { this.records.push({ id: this.next("PAY"), ...o, by, state: "in_force", approvedBy, seq: ++this.seq }); this.ver++; }
   /** The record in force on a day: the latest one that started on or before it. */
   payOn(person: string, day: string): PayRecord | null {
     let out: PayRecord | null = null; for (const r of this.recordsOf(person)) if (r.from <= day) out = r; return out;
@@ -162,6 +171,53 @@ export class LivePay {
     if (!Number.isInteger(o.monthly) || o.monthly <= 0) return { ok: false, why: "pay_why_amount" };
     if (!payDayOk(o.from) || (o.to && (!payDayOk(o.to) || o.to < o.from))) return { ok: false, why: "wf_why_day" };
     const id = this.next("EXT"); this.extras.push({ id, person: this.w.person(o.person)!.id, kind: o.kind, name: o.name.trim(), monthly: o.monthly, from: o.from, to: o.to ?? null, by }); return { ok: true, id };
+  }
+
+  /** An allowance or a benefit stops after a day: what was paid before stays, and a day already paid is put right in the next run. */
+  endExtra(id: string, to: string, by: string): PayRes {
+    const x = this.extras.find((e) => e.id === id); if (!x) return { ok: false, why: "wf_why_state" };
+    if (!this.boss(by)) return { ok: false, why: "wf_why_role" }; if (x.person === by) return { ok: false, why: "wf_why_own" }; if (!this.scopeOk(by, x.person)) return { ok: false, why: "wf_why_scope" };
+    if (!payDayOk(to) || to < x.from || (x.to && to >= x.to)) return { ok: false, why: "wf_why_day" };
+    x.to = to; return { ok: true, id };
+  }
+  /** Pay already in an approved run stays as it is, so nothing new joins that month. */
+  private monthOpen(person: string, period: string): boolean { const r = this.runFor(person, period); return !r || r.state === "draft" || r.state === "calculated"; }
+  private askOnce(o: { person: string; period: string; amount: number; reason: string }, by: string): string | null {
+    if (!this.boss(by)) return "wf_why_role"; const e = this.w.person(o.person); if (!e) return "wf_why_person"; if (e.id === by) return "wf_why_own"; if (!this.scopeOk(by, e.id)) return "wf_why_scope";
+    if (!Number.isSafeInteger(o.amount) || o.amount <= 0) return "pay_why_amount"; if (!o.reason.trim()) return "wf_why_reason";
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(o.period)) return "wf_why_day"; if (!PYH.on_payroll.includes(e.kind) || !this.payOn(e.id, payDay(o.period, payMonthDays(o.period)))) return "pay_why_no_pay";
+    return this.monthOpen(e.id, o.period) ? null : "wf_why_state";
+  }
+  askBonus(o: { person: string; period: string; amount: number; reason: string }, by: string): PayRes {
+    const no = this.askOnce(o, by); if (no) return { ok: false, why: no };
+    const id = this.next("ONE"); this.bonuses.push({ id, ...o, person: this.w.person(o.person)!.id, reason: o.reason.trim(), by, state: "waiting", approvedBy: "" }); return { ok: true, id };
+  }
+  askAdvance(o: { person: string; period: string; amount: number; months: number; reason: string }, by: string): PayRes {
+    const no = this.askOnce(o, by); if (no) return { ok: false, why: no }; const p = this.w.person(o.person)!.id;
+    if (!Number.isInteger(o.months) || o.months < 1 || o.months > PYR.pay.advance_most_months) return { ok: false, why: "wf_why_number" };
+    if (this.advances.some((x) => x.person === p && (x.state === "waiting" || (x.state === "approved" && (this.advanceLeft(x.id) > 0 || !this.advanceGiven(x.id)))))) return { ok: false, why: "pay_why_one_advance" };
+    const id = this.next("ADV"); this.advances.push({ id, ...o, person: p, reason: o.reason.trim(), by, state: "waiting", approvedBy: "" }); return { ok: true, id };
+  }
+  answerOnce(id: string, yes: boolean, by: string): PayRes {
+    const x = this.bonuses.find((b) => b.id === id) ?? this.advances.find((b) => b.id === id); if (!x || x.state !== "waiting") return { ok: false, why: "wf_why_state" };
+    if (x.by === by || x.person === by) return { ok: false, why: "wf_why_own" }; if (!this.boss(by)) return { ok: false, why: "wf_why_role" }; if (!this.scopeOk(by, x.person)) return { ok: false, why: "wf_why_scope" };
+    if (yes && !this.monthOpen(x.person, x.period)) return { ok: false, why: "wf_why_state" };
+    x.state = yes ? "approved" : "refused"; x.approvedBy = by; return { ok: true, id };
+  }
+  private advanceLines(id: string): PayLine[] { return this.runs.filter((r) => r.state === "posted" || r.state === "paid").flatMap((r) => r.slips.flatMap((s) => s.lines.filter((l) => l.note === id && (PYR.pay.advances as readonly string[]).includes(l.kind)))); }
+  private advanceGiven(id: string): boolean { return this.advanceLines(id).some((l) => l.kind === "advance"); }
+  /** What a person still owes of an advance, from the posted runs. */
+  advanceLeft(id: string): number { return this.advanceLines(id).reduce((a, l) => a + l.amount, 0); }
+  /** Overtime minutes approved in a month, the half days they would give and the minutes that would stay pay. */
+  overtimeOf(person: string, period: string): { minutes: number; half: number; paid: number; off: boolean } {
+    const thr = PYH.pay.overtime.weekly_minutes_threshold, minutes = this.minutesIn(person, period).weeks.reduce((a, m) => a + Math.max(0, m - thr), 0), bp = PYH.pay.overtime.multiplier_bp, each = (PYR.pay.hours_a_year / 260 / 2) * 60 * 10000;
+    const half = Math.floor((minutes * bp) / each); return { minutes, half, paid: minutes - Math.ceil((half * each) / bp), off: this.otOff.has(`${person}|${period}`) };
+  }
+  /** Only the person chooses, and only while the month's run is not approved. */
+  chooseOvertime(person: string, period: string, off: boolean, by: string): PayRes {
+    if (by !== person) return { ok: false, why: "wf_why_own_only" }; if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)) return { ok: false, why: "wf_why_day" }; if (!this.monthOpen(person, period)) return { ok: false, why: "wf_why_state" };
+    if (off && !this.overtimeOf(person, period).half) return { ok: false, why: "pay_why_no_overtime" };
+    if (off) this.otOff.add(`${person}|${period}`); else this.otOff.delete(`${person}|${period}`); return { ok: true };
   }
 
   // ---- shifts and timesheets (HCM-003) -----------------------------------------------------------------------------------------
@@ -397,7 +453,7 @@ export class LivePay {
     const rec = this.payOn(person, gone ?? last); if (!rec || rec.currency !== cur) return lines;
     const half = this.w.leave.filter((q) => q.person === person && q.kind === "unpaid" && q.state === "approved" && q.from <= (gone ?? last) && q.to >= first).reduce((a, q) => a + this.w.halfIn(q, first, gone ?? last), 0);
     const off = Math.min(sal.amount, mulDiv(rec.yearly * at.fte, half, (PYR.pay.hours_a_year / 8) * 2 * 10000)); if (off) lines.push({ kind: "unpaid_leave", amount: -off, note: String(half) });
-    const thr = PYH.pay.overtime.weekly_minutes_threshold, ot = this.minutesIn(person, period).weeks.reduce((a, m) => a + Math.max(0, m - thr), 0);
+    const o = this.overtimeOf(person, period), ot = o.off ? o.paid : o.minutes;
     if (ot) lines.push({ kind: "overtime", amount: mulDiv(rec.yearly * ot, PYH.pay.overtime.multiplier_bp, PYR.pay.hours_a_year * 60 * 10000), note: String(ot) });
     return lines;
   }
@@ -468,6 +524,8 @@ export class LivePay {
       if (owes) finals.push({ person: e.id, end, half: bal });
       if (cur === this.currencyOn(e.id, end ?? last)) {
         for (const x of this.reimbursements.filter((q) => q.person === e.id && q.period === period)) lines.push({ kind: "reimbursement", amount: x.amount, note: x.ref });
+        for (const x of this.bonuses.filter((q) => q.person === e.id && q.period === period && q.state === "approved")) lines.push({ kind: "bonus", amount: x.amount, note: x.reason });
+        for (const x of this.advances.filter((q) => q.person === e.id && q.period === period && q.state === "approved")) lines.push({ kind: "advance", amount: x.amount, note: x.id });
         for (const x of this.commissions.filter((q) => q.person === e.id && q.period === period)) lines.push({ kind: "commission", amount: x.amount, note: x.ref });
       }
       if (!lines.length) continue;
@@ -475,7 +533,8 @@ export class LivePay {
       const benefits = lines.filter((l) => (PYR.pay.employer_only as readonly string[]).includes(l.kind)).reduce((a, l) => a + l.amount, 0);
       const reimbursed = lines.filter((l) => (PYR.pay.untaxed as readonly string[]).includes(l.kind)).reduce((a, l) => a + l.amount, 0);
       const accrued = lines.filter((l) => ((PYR.pay as { accrued?: readonly string[] }).accrued ?? []).includes(l.kind)).reduce((a, l) => a + l.amount, 0);
-      slips.push({ person: e.id, name: e.name, lines, gross, employeeTax: 0, employeeSocial: 0, employerSocial: 0, benefits, reimbursed, accrued, net: reimbursed, costs: [], cc: this.costCentre(place.unit) });
+      const advanced = lines.filter((l) => l.kind === "advance").reduce((a, l) => a + l.amount, 0);
+      slips.push({ person: e.id, name: e.name, lines, gross, employeeTax: 0, employeeSocial: 0, employerSocial: 0, benefits, reimbursed, accrued, advanced, net: reimbursed + advanced, costs: [], cc: this.costCentre(place.unit) });
     }
     // tax and social contributions only from the country engine, one call per country
     const byCountry = new Map<string, Payslip[]>();
@@ -485,7 +544,12 @@ export class LivePay {
       if (!taxed.length) continue;
       const r = this.engine.calculate(country, period, taxed.map((s) => ({ person: s.person, taxable: s.gross })));
       if (!r.ok || !r.results) return r.why ?? "pay_why_engine";
-      for (const s of taxed) { const x = r.results.find((y) => y.person === s.person); if (!x) return "pay_why_engine"; s.employeeTax = x.employeeTax; s.employeeSocial = x.employeeSocial; s.employerSocial = x.employerSocial; s.net = s.gross - x.employeeTax - x.employeeSocial + s.reimbursed; }
+      for (const s of taxed) { const x = r.results.find((y) => y.person === s.person); if (!x) return "pay_why_engine"; s.employeeTax = x.employeeTax; s.employeeSocial = x.employeeSocial; s.employerSocial = x.employerSocial; s.net = s.gross - x.employeeTax - x.employeeSocial + s.reimbursed + s.advanced; }
+    }
+    // an advance comes back in equal parts from the months after it, all of it with the final pay, and never more than the net pay
+    for (const s of slips) for (const x of this.advances.filter((q) => q.person === s.person && q.state === "approved" && q.period < period)) {
+      const left = this.advanceLeft(x.id), back = Math.min(finals.some((f) => f.person === s.person) ? left : Math.ceil(x.amount / x.months), left, Math.max(0, s.net)); if (back <= 0) continue;
+      s.lines.push({ kind: "advance_back", amount: -back, note: x.id }); s.advanced -= back; s.net -= back;
     }
     // cost on the cost centre, and on projects by the share of approved hours booked to each
     for (const s of slips) {
@@ -495,7 +559,7 @@ export class LivePay {
       s.costs = [...keys.map((k, i) => ({ cc: s.cc, project: k, wages: wages[i]!, employer: er[i]! })), { cc: s.cc, project: "", wages: wages[wages.length - 1]!, employer: er[er.length - 1]! }].filter((c) => c.wages || c.employer);
     }
     const sum = (f: (s: Payslip) => number): number => slips.reduce((a, s) => a + f(s), 0);
-    const total = { gross: sum((s) => s.gross), net: sum((s) => s.net), tax: sum((s) => s.employeeTax), social: sum((s) => s.employeeSocial + s.employerSocial), employer: sum((s) => s.employerSocial), benefits: sum((s) => s.benefits), reimbursed: sum((s) => s.reimbursed), accrued: sum((s) => s.accrued) };
+    const total = { gross: sum((s) => s.gross), net: sum((s) => s.net), tax: sum((s) => s.employeeTax), social: sum((s) => s.employeeSocial + s.employerSocial), employer: sum((s) => s.employerSocial), benefits: sum((s) => s.benefits), reimbursed: sum((s) => s.reimbursed), accrued: sum((s) => s.accrued), advanced: sum((s) => s.advanced) };
     const engine = { name: this.engine.name, version: this.engine.version, sample: this.engine.sample };
     return { period, currency: cur, engine, slips, held, total, finals };
   }
@@ -544,6 +608,7 @@ export class LivePay {
     }
     if (r.total.reimbursed) { lines.push([acc.staff_claims, r.total.reimbursed, 0]); dims.push({}); }
     if (r.total.accrued) { lines.push([acc.commission_payable, r.total.accrued, 0]); dims.push({}); }
+    if (r.total.advanced) { lines.push(r.total.advanced > 0 ? [acc.staff_advances, r.total.advanced, 0] : [acc.staff_advances, 0, -r.total.advanced]); dims.push({}); }
     for (const [account, n] of [[acc.net_payable, r.total.net], [acc.tax_withheld, r.total.tax], [acc.social_payable, r.total.social], [acc.benefits_payable, r.total.benefits]] as const) if (n) { lines.push([account, 0, n]); dims.push({}); }
     return { lines, dims };
   }
@@ -558,6 +623,7 @@ export class LivePay {
     if (!res.ok) return { ok: false, why: res.why ?? "wf_why_state" };
     r.journal = res.id ?? null; r.state = "posted";
     for (const s of r.slips) (this.paidFor[`${s.person}|${r.currency}`] ??= {})[r.period] = LivePay.time(s.lines);
+    for (const s of r.slips) { const o = this.overtimeOf(s.person, r.period); if (o.off && o.half) this.w.credit({ person: s.person, kind: "time_off_in_lieu", year: +r.period.slice(0, 4), half: o.half, reason: "overtime", by: "payroll", day: this.today() }); }
     for (const f of r.finals) { this.finalDone.add(`${f.person}|${f.end}`); delete this.leaving[f.person]; if (f.half) this.w.paidOut.push({ person: f.person, kind: "annual", year: +f.end.slice(0, 4), half: f.half }); }
     return { ok: true, id: res.id ?? "" };
   }

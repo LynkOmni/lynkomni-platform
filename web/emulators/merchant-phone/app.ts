@@ -2683,6 +2683,7 @@ function onInput(el: HTMLInputElement): void {
   if (el.id === "ofSearch" && lateReady()) { OV.search(el.value); draw(); keepOf(el.id); return; }
   if (k.startsWith("atp:")) { if (lateReady()) ATP.input(k, el.value); return; }
   if (k.startsWith("of:")) { if (el.tagName !== "SELECT" && lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }
+  if (k.startsWith("wk:")) { if (el.tagName !== "SELECT" && lateReady()) WV.input(k, el.value); return; }   // LynkHR, LynkProj and LynkFiles: what is typed is kept, and typing never redraws the box
   if (k.startsWith("pb:")) { if (lateReady()) pbDesk().page.input(k.slice(3), el.value); return; }
   if (k.startsWith("rn:")) { if (lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }   // LynkAssist's chat: typing never redraws the box
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
