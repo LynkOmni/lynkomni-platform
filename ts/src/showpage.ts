@@ -107,7 +107,7 @@ export class HousePart extends MpPart<SpState> {
   }
   private sec(e: ShEvent): EvSection { const s = e.sections.find((x) => x.id === this.S.sec) ?? e.sections[0]!; this.S.sec = s.id; return s; }
   private picture(e: ShEvent): PlanPick | null {
-    if (!e.plan) return null; const P = PlacePlan.from(JSON.stringify(e.plan)), took = new Set(this.shop()!.E.seats(e.id)), old = this.seating, k = new PlanPick({ t: this.t, esc: (x) => this.e(x), num: (n) => this.num(n), money: (n) => this.money(n), act: "mp:pk", people: () => this.S.n, own_alone: true }, P, new Set([...P.names()].filter(([, w]) => took.has(w)).map(([i]) => i))); k.seats = this.S.seats; if (old) { k.zoom = old.zoom; k.note = old.note; } return (this.seating = k);
+    if (!e.plan) return null; const P = PlacePlan.from(JSON.stringify(e.plan)), took = new Set(this.shop()!.E.seats(e.id)), old = this.seating, k = new PlanPick({ seat: true, t: this.t, esc: (x) => this.e(x), num: (n) => this.num(n), money: (n) => this.money(n), act: "mp:pk", people: () => this.S.n, own_alone: true }, P, new Set([...P.names()].filter(([, w]) => took.has(w)).map(([i]) => i))); k.seats = this.S.seats; if (old) { k.zoom = old.zoom; k.note = old.note; } return (this.seating = k);
   }
   private one(): string {
     const S = this.S, x = this.shop(), e = this.ev(); if (!x || !e) { S.at = "list"; return this.events(); } const top = this.intro(x, e), rules = [this.t("bc_e_limit", { n: this.num(e.limit) }), e.back_h === null ? this.t("bc_e_ends") : this.t("bo_free_until", { time: this.when(e.at - e.back_h * 3600) }), this.t("bc_e_pass_rule")]; const w = e.line ? this.C.lines.get(`${x.business}|${e.id}`) : undefined, soon = e.opens > this.h.now(), out = this.acts(this.btn("leave", this.t("bc_e_leave")));

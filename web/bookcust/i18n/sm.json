@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "ab63075b9b6e95124d6563402aa3287d87c19d160679b04d8c73f86115f4b3b1",
+ "source_sha256": "7f81382002463a098683aef9477d41410f54f20563cbfdf9a4c3e045cb41244e",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -409,7 +409,7 @@
   "bc_f_price_yes": "Talia le {amount}",
   "bc_f_protect": "Puipui lau malaga",
   "bc_f_prove": "E fia mautinoa le paaga o totogi o oe lava. E leai se mea na totogi. Faamaonia po o ai oe, ona toe totogi lea.",
-  "bc_f_reach": "O fea e mafai ona faʻafesoʻotaʻi ai oe e le kamupani vaʻalele?",
+  "bc_f_reach": "Fa‘afeso‘ota‘i",
   "bc_f_reach_how": "E sau iinei lau pepa malaga ma suiga uma o le malaga.",
   "bc_f_receipt": "Lisiti ma le malaga",
   "bc_f_ref": "Numera o le faʻapolopolo",

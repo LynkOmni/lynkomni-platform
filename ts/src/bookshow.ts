@@ -84,7 +84,7 @@ export class ShowPart extends MpPart<SwState> {
   /** The hall as a picture, the same one its owner draws: the page keeps the seats, the picture only chooses them. */
   private seating: PlanPick | null = null;
   private picker(P: PlacePlan, took: ReadonlySet<string>, people: () => number): PlanPick {
-    const old = this.seating, k = new PlanPick({ t: this.t, esc: (x) => this.e(x), num: (n) => this.num(n), money: (n) => this.money(n), act: "mp:pk", people, own_alone: !!this.lone() }, P, new Set([...P.names()].filter(([, w]) => took.has(w)).map(([i]) => i)));
+    const old = this.seating, k = new PlanPick({ seat: true, t: this.t, esc: (x) => this.e(x), num: (n) => this.num(n), money: (n) => this.money(n), act: "mp:pk", people, own_alone: !!this.lone() }, P, new Set([...P.names()].filter(([, w]) => took.has(w)).map(([i]) => i)));
     k.seats = this.S.seats; k.areas = this.areas; if (old) { k.zoom = old.zoom; k.note = old.note; } return (this.seating = k);
   }
   private areas = new Map<string, number>();
@@ -96,7 +96,7 @@ export class ShowPart extends MpPart<SwState> {
   private friendsPlaces(film: string): string {
     const X = this.friends!, id = [...this.shows].filter(([, f]) => f === film).at(-1)![0], P = this.P_of(id), took = this.took(id), gone = new Set([...P.names()].filter(([, w]) => took.has(w)).map(([i]) => i));
     if (!X.T) { X.T = new PlanTogether([this.h.me, ...SW_FRIENDS], P, () => gone); const l = P.best(2, gone); if (l) { X.T.pick("ama", l[0]!); X.T.pick("leo", l[1]!); } }
-    const T = X.T, old = this.seating, pal = (i: string): string => { const w = T.whose(i); return w && w !== this.h.me ? SW_NAMES[w]! : ""; }, k = new PlanPick({ t: this.t, esc: (x) => this.e(x), num: (n) => this.num(n), money: (n) => this.money(n), act: "mp:pk", people: () => 1, own_alone: true, friend: pal }, P, gone);
+    const T = X.T, old = this.seating, pal = (i: string): string => { const w = T.whose(i); return w && w !== this.h.me ? SW_NAMES[w]! : ""; }, k = new PlanPick({ seat: true, t: this.t, esc: (x) => this.e(x), num: (n) => this.num(n), money: (n) => this.money(n), act: "mp:pk", people: () => 1, own_alone: true, friend: pal }, P, gone);
     if (old) { k.zoom = old.zoom; k.note = old.note; } const mine = T.picks.get(this.h.me); if (mine) k.mine.add(mine); this.seating = k; const by = P.names(), pals = SW_FRIENDS.map((w) => [SW_NAMES[w]!, T.picks.get(w)] as const);
     return `${this.h2(this.t("bc_m_places"))}${this.sub(this.t("bc_m_places_how"))}<ul class="bc-has">${pals.map(([w, i]) => `<li>${this.k.icon(i ? "ui-check" : "ui-clock")}<span>${this.e(`${w}: ${i ? by.get(i)! : this.t("bc_m_not_yet")}`)}</span></li>`).join("")}</ul>${k.html()}`;
   }
@@ -107,7 +107,7 @@ export class ShowPart extends MpPart<SwState> {
   /** The hall took this guest's places out of its layout: other free places on the same picture, or the money back; what was paid stays the price. */
   private again_html(o: MpOrder, m: SwOrder): string {
     const l = m.ids.map((i) => this.E.tickets.get(i)!).filter((t) => t.state === "lost"), film = this.shows.has(m.event), P = (film ? this.P_of(m.event) : this.place_plan(m.event)).again(), took = this.took(m.event), old = this.seating, S = this.S; S.seats = S.seats.slice(-l.length); for (const s of P.sections) s.price = 0;
-    const k = new PlanPick({ t: this.t, esc: (x) => this.e(x), num: (n) => this.num(n), money: (n) => this.money(n), act: "mp:pk", people: () => l.length, own_alone: true }, P, new Set([...P.names()].filter(([, w]) => took.has(w)).map(([i]) => i))); k.seats = S.seats; if (old) { k.zoom = old.zoom; k.note = old.note; } this.seating = k;
+    const k = new PlanPick({ seat: true, t: this.t, esc: (x) => this.e(x), num: (n) => this.num(n), money: (n) => this.money(n), act: "mp:pk", people: () => l.length, own_alone: true }, P, new Set([...P.names()].filter(([, w]) => took.has(w)).map(([i]) => i))); k.seats = S.seats; if (old) { k.zoom = old.zoom; k.note = old.note; } this.seating = k;
     return `<section class="bc-ask">${this.info(this.t("bc_g_gone", { name: o.by.name, seats: l.map((t) => t.seat || this.t("bc_e_stand")).join(", ") }), "warning")}${this.big(this.t("bc_g_how", { n: this.num(l.length) }))}${k.html()}${this.say()}${this.acts(S.seats.length === l.length ? this.btn("choose:seats", this.t("bc_m_take"), "primary") : "", this.btn("choose:money", this.t("bc_l_back")))}</section>`;
   }
   /** A new layout came from the hall itself: whose place is gone is asked, each once. */
