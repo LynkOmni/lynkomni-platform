@@ -1,6 +1,7 @@
 /** Taxis and airport transfers on the live bookings (section 8; blueprint 64.12.12; services/rides.py).
  *  CabDesk: an operator's desk and its drivers, on the page's own engine (ts/src/cablive.ts, ts/src/xferlive.ts, ts/src/cabways.ts), also without internet (ts/src/actdesk.ts).
  *  CabRide: a rider's page. It knows every operator's places and prices, never where a driver is; how long it takes, booking, paying and changing are only ever the cloud's answer. */
+import type { WkPeople } from "./whodesk.js";
 import { ActDesk, adKey } from "./actdesk.js";
 import type { ActOnce, AdHost } from "./actdesk.js";
 import type { BdAnswer } from "./bookcloud.js";
@@ -53,7 +54,7 @@ class DeskTransfers extends LiveTransfers {
 class DeskWays extends CabWays { deskC: DeskCabs | null = null; override set(a: string, b: string, m: number, s: number): void { const D = this.deskC; if (!D) super.set(a, b, m, s); else D.once.run(D, "set_way", D.by, [a, b, m, s], () => { super.set(a, b, m, s); return { ok: true }; }); } }
 
 export class CabDesk extends ActDesk<never> {
-  readonly C: LiveCabs; readonly T: LiveTransfers; readonly M: CabWays; readonly money = new Map<string, CgMoney>(); private D: DeskCabs;
+  /** Who each booking is for, as the customer wrote it. */ whos = new Map<string, WkPeople>(); readonly C: LiveCabs; readonly T: LiveTransfers; readonly M: CabWays; readonly money = new Map<string, CgMoney>(); private D: DeskCabs;
   /** Whether the vehicle register can be asked in this country, and what its partner charges. */ register: { open: boolean; price?: { amount: number; currency: string } } = { open: false };
   constructor(people: { id: string; role: string }[], code: () => string, private door: DkCall, private host: AdHost) { super(door, host); const M = new DeskWays(); this.D = new DeskCabs(people, host.now, this.once, M); M.deskC = this.D; this.M = M; this.C = this.D; this.T = new DeskTransfers(this.D, code); this.D.ownCar = (i) => this.T.cars.get(i)?.own === true; this.begin(this.D); }
   /** The business's own places on LynkMap, for the ways between them. */ spots: { name: string; at: [number, number] }[] = [];
@@ -67,7 +68,7 @@ export class CabDesk extends ActDesk<never> {
   /** Cash that was too much is given back at the desk. */
   cashBack(id: string): CbRes { const x = this.money.get(id); if (!x || x.way !== "cash" || x.owed <= 0) return cbNo("state"); const key = this.D.next("b"); return this.once.run(this.D, "cash_back", this.D.by, [id, x.owed, key], () => { this.money.set(id, { ...x, paid: x.paid - x.owed, owed: 0 }); return { ok: true }; }); }
   protected take(x: Record<string, unknown>): void {
-    this.spots = (x["spots"] as CabDesk["spots"] | undefined) ?? []; if (x["register"]) this.register = x["register"] as CabDesk["register"]; const C = this.C, T = this.T; C.rules = x["rules"] as CbRules; this.M.direct = new Map(Object.entries(x["ways"] as CgWays)); C.drivers = new Map((x["drivers"] as (Omit<CbDriver, "papers"> & { papers: Record<string, "ok"> })[]).map((d) => [d.id, { ...d, papers: new Map(Object.entries(d.papers)) as CbDriver["papers"] }])); this.money.clear();
+    this.spots = (x["spots"] as CabDesk["spots"] | undefined) ?? []; this.whos = new Map(Object.entries((x["whos"] ?? {}) as Record<string, WkPeople>)); if (x["register"]) this.register = x["register"] as CabDesk["register"]; const C = this.C, T = this.T; C.rules = x["rules"] as CbRules; this.M.direct = new Map(Object.entries(x["ways"] as CgWays)); C.drivers = new Map((x["drivers"] as (Omit<CbDriver, "papers"> & { papers: Record<string, "ok"> })[]).map((d) => [d.id, { ...d, papers: new Map(Object.entries(d.papers)) as CbDriver["papers"] }])); this.money.clear();
     C.rides = new Map((x["rides"] as (CbRide & { acct: CgMoney })[]).map(({ acct, ...r }) => { this.money.set(r.id, acct); return [r.id, r]; })); T.cars = new Map((x["xcars"] as XfCar[]).map((c) => [c.id, c])); T.trips = new Map((x["trips"] as (XfTrip & { acct: CgMoney })[]).map(({ acct, ...t }) => { this.money.set(t.id, acct); return [t.id, t]; })); C.drops = x["drops"] as LiveCabs["drops"]; C.help = (x["help"] as { ride: string; t: number }[]).map((h) => ({ ...h, told: [] }));
   }
 }

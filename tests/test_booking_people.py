@@ -39,6 +39,16 @@ class Rental(unittest.TestCase):
         c = Cars("setUp"); c.setUp(); self.addCleanup(c.doCleanups); o = c.booked("cu1", start=3 * D); need = {"svc": "car", "n": 1, "kids": 0, "border": False, "vehicle": True, "first": "2026-12-11", "until": "2026-12-14"}
         self.assertTrue(c.p.rentals.call("cu1", "", "details_save", {"booking": o, "need": need, "set": {**SET, "people": [{**MARIA, "nat": ""}], "note": "A quiet car"}}, c.t)["ok"]); x = list(c.p.rentals.call("dee", c.m, "desk", {}, c.t)["whos"].values()); self.assertEqual([(w["people"][0]["given"], w["people"][0]["paper"], w["note"]) for w in x], [("Maria", "yes", "A quiet car")]); self.assertNotIn("1234567", json.dumps(x))
 
+    def test_the_desks_of_lines_events_and_rides_ahead_know_it_too(self):
+        from tests.test_rides_cloud import Transfers as Rides
+        from tests.test_shows_cloud import Base as Shows
+        def base(C, name="setUp"): x = C(name); x.setUp(); self.addCleanup(x.doCleanups); return x
+        a, b, c = base(Shows), base(Rides), base(TripBase);
+        ride = b.ok("cu1", "x_book", way="out", airport="Airport", place="Market", at=b.t + 30 * H, people=2, bags=2, flight="lk 412", key="x1"); ride = ride.get("order") or ride["orders"][0]; trip = c.order(c.leg(c.t1))["trip"]; bus = c.p.lines.trips.g.get(trip)["legs"][0]["order"]
+        for x, S, crew, i, svc in ((a, a.s, "cleo", a.booked(), "event"), (b, b.s, "cu9", ride, "transfer"), (c, c.p.lines, "cu9", bus, "bus")):
+            need = {"svc": svc, "n": 1, "kids": 0, "border": False, "vehicle": False, "first": "2026-12-11", "until": "2026-12-14"}; r = x.p.booking_person.ops["details_save"]("cu1", {"booking": i, "need": need, "set": {**SET, "people": [NAME]}}, x.t); self.assertTrue(r["ok"], (svc, r))
+            l = list(S.call("max", x.m, "desk", {}, x.t)["whos"].values()); self.assertEqual([(w["svc"], w["people"][0]["family"], w["tel"]) for w in l], [(svc, "Silva", "670000000")]); self.assertNotIn("Silva", json.dumps(S.call(crew, x.m, "desk", {}, x.t)), svc)
+
 
 if __name__ == "__main__":
     unittest.main()

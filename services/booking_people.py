@@ -93,6 +93,9 @@ class BookingPeople:
     def at_desk(s, m, pub):
         """For the desks' own list (services/bookings.py): what is read every day, or None."""
         x = s.of.get(f"{m}|{pub}"); r = s.rows.get(x["row"]) if x else None; return s._shown(r) if r else None
+    def of_desk(s, m, ids):
+        """The same for the desks of lines, rides ahead and events: {the desk's own id: its public id} to who each is for."""
+        return {i: w for i, pub in ids.items() if pub and (w := s.at_desk(m, pub))}
     def _shown(s, r):
         x, papers = s._read(r["main"]), s._read(r["papers"]) or []; asks = bool(s.fields(r["need"]) & {"doc", "licence"})
         return {**x, "svc": r["need"]["svc"], "n": r["need"]["n"], "people": [{**p, "paper": ("yes" if i < len(papers) and papers[i] else "later") if asks else None} for i, p in enumerate(x["people"])]}

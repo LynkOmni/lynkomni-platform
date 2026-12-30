@@ -1,6 +1,7 @@
 /** Events and cinema on the live bookings (section 8; blueprint 64.12.12; services/shows.py).
  *  ShowDesk: an organiser's desk and doors, on the page's own engine (ts/src/showlive.ts), also without internet (ts/src/actdesk.ts).
  *  ShowRide: a customer's page. It keeps what is on and which places are taken, never by whom. Holding, paying, giving back and passing on are only ever the cloud's answer. */
+import type { WkPeople } from "./whodesk.js";
 import type { BdPhoto } from "./bookphoto.js";
 import { MoneyCloud } from "./moneycloud.js";
 import type { MnCard } from "./moneycloud.js";
@@ -45,12 +46,12 @@ class DeskShows extends LiveShows {
 }
 
 export class ShowDesk extends ActDesk<never> {
-  readonly S: LiveShows; readonly money = new Map<string, ScMoney>(); currency = ""; private D: DeskShows;
+  /** Who each booking is for, as the customer wrote it. */ whos = new Map<string, WkPeople>(); readonly S: LiveShows; readonly money = new Map<string, ScMoney>(); currency = ""; private D: DeskShows;
   constructor(business: string, people: { id: string; role: string }[], code: () => string, call: DkCall, h: AdHost) { super(call, h); this.D = new DeskShows(people, h.now, { code, digest: dkDigest(business) }, this.once); this.S = this.D; this.begin(this.D); }
   who(by: string): void { this.D.by = by; }
   /** Cash that is owed is given back at the desk. */
   cashBack(id: string): ShRes { const x = this.money.get(id); if (!x || x.way !== "cash" || x.owed <= 0) return swNo("state"); const key = this.D.next("b"); return this.once.run(this.D, "cash_back", this.D.by, [id, x.owed, key], () => { this.money.set(id, { ...x, paid: x.paid - x.owed, owed: 0 }); return { ok: true }; }); }
-  protected take(x: Record<string, unknown>): void { this.money.clear(); this.currency = x["currency"] as string; const orders = (x["orders"] as (ShOrder & { acct: ScMoney })[]).map(({ acct, ...o }) => { this.money.set(o.id, acct); return o; }); const passes = ((x["passes"] ?? []) as (ShPass & { acct: ScMoney })[]).map(({ acct, ...p }) => { this.money.set(p.id, acct); return p; }); this.S.load({ events: x["events"] as ShEvent[], orders, plans: (x["plans"] ?? []) as ShPlan[], passes, tickets: x["tickets"] as ShTicket[], gives: x["gives"] as ShGive[], house: x["house"] as ShHouse }); }
+  protected take(x: Record<string, unknown>): void { this.money.clear(); this.currency = x["currency"] as string; this.whos = new Map(Object.entries((x["whos"] ?? {}) as Record<string, WkPeople>)); const orders = (x["orders"] as (ShOrder & { acct: ScMoney })[]).map(({ acct, ...o }) => { this.money.set(o.id, acct); return o; }); const passes = ((x["passes"] ?? []) as (ShPass & { acct: ScMoney })[]).map(({ acct, ...p }) => { this.money.set(p.id, acct); return p; }); this.S.load({ events: x["events"] as ShEvent[], orders, plans: (x["plans"] ?? []) as ShPlan[], passes, tickets: x["tickets"] as ShTicket[], gives: x["gives"] as ShGive[], house: x["house"] as ShHouse }); }
 }
 
 /** What a customer's page knows of one house: how many of each phase are gone and which seats, never by whom. */

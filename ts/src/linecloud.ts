@@ -2,6 +2,7 @@
  *  LineDesk: a company's desk, checker and board. It works by the page's own engine (ts/src/linelive.ts, ts/src/lineops.ts), also without internet; each act is kept in its order until the
  *  cloud has it, counts once, and then the cloud's own list takes the place of the copy. What it makes has names of this device's own block, so the cloud keeps the same ones.
  *  LineRide: a traveller's page. It keeps a copy of the lines and of which stretches are taken, never by whom. Holding, paying, cancelling and answering are only ever the cloud's answer. */
+import type { WkPeople } from "./whodesk.js";
 import type { BdAnswer } from "./bookcloud.js";
 import type { BdPhoto } from "./bookphoto.js";
 import { dkDigest } from "./deskcloud.js";
@@ -81,7 +82,7 @@ class DeskRail extends LiveRail {
 }
 
 export class LineDesk {
-  /** The page's own word when something could not stand. */ heard: ((op: string, why: string) => void) | null = null; jobs: LcAct[] = []; loaded = false; readonly L: LiveLine; readonly O: LineOps; readonly R: LiveRail; /** Who still has to choose, by ticket. */ told: Record<string, LcTold> = {}; private D: DeskLine; private busy = false; private desk = 0; private ends = 0;
+  /** Who each booking is for, as the customer wrote it. */ whos = new Map<string, WkPeople>(); /** The page's own word when something could not stand. */ heard: ((op: string, why: string) => void) | null = null; jobs: LcAct[] = []; loaded = false; readonly L: LiveLine; readonly O: LineOps; readonly R: LiveRail; /** Who still has to choose, by ticket. */ told: Record<string, LcTold> = {}; private D: DeskLine; private busy = false; private desk = 0; private ends = 0;
   constructor(business: string, people: { id: string; role: string }[], code: () => string, private call: DkCall, private h: DkHost & { device?: () => string }) {
     this.D = new DeskLine(people, h.now, { code, digest: dkDigest(business) }, new LcOnce((op, by, a, n, made, digests) => { this.ends = this.D.number; this.jobs.push(JSON.parse(JSON.stringify({ key: (h.key ?? lcKey)(), t: h.now(), by, op, a, ...(made.length ? { n, made } : {}), ...(digests.length ? { digests } : {}) })) as LcAct); this.store(); queueMicrotask(() => void this.flush()); })); this.L = this.D; this.O = new DeskLineOps(this.D); this.R = new DeskRail(this.D);
     const say = h.refused; this.h = { ...h, refused: (op, why) => { this.heard?.(op, why); say(op, why); } };
@@ -102,7 +103,7 @@ export class LineDesk {
         for (const j of l) { const x = done.get(j.key); if (x && !x.ok) this.h.refused(j.op, x.why ?? ""); else if (x?.left) this.h.refused(j.op, "left"); }
       }
       const x = await this.call("desk", {}); if (!x.ok) { this.h.refused("", x.why ?? ""); return false; }
-      if (!this.jobs.length) { this.L.whole(x as unknown as LnWhole); this.R.whole(x as unknown as RlWhole); this.O.bags = new Map((x["bags"] as LnBag[]).map((b) => [b.id, b])); this.O.costs = new Map((x["costs"] as (LnCosts & { id: string })[]).map(({ id, ...c }) => [id, c])); this.told = x["told"] as Record<string, LcTold>; this.count(); this.loaded = true; } return true;
+      if (!this.jobs.length) { this.L.whole(x as unknown as LnWhole); this.R.whole(x as unknown as RlWhole); this.O.bags = new Map((x["bags"] as LnBag[]).map((b) => [b.id, b])); this.O.costs = new Map((x["costs"] as (LnCosts & { id: string })[]).map(({ id, ...c }) => [id, c])); this.whos = new Map(Object.entries((x["whos"] ?? {}) as Record<string, WkPeople>)); this.told = x["told"] as Record<string, LcTold>; this.count(); this.loaded = true; } return true;
     } catch { return false; } finally { this.busy = false; this.h.after(); }
   }
 }
