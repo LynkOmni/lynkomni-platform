@@ -1,5 +1,6 @@
 /** The second look at an email from a stranger: signs of a trick in how it is made, and words this mailbox has seen before in what its owner called spam or good. All of it stays in the mailbox: nothing is sent to an outside service, nobody reads along,
  * and what one customer reports never changes another's mail. One sign alone never decides, and people one knows are never judged. */
+import { lower } from "./bytes.js";
 import { asciiDomain, domainOf, plain, type Person } from "./address.js";
 import { plainText } from "./clean.js";
 export type Sign = "false_link" | "number_link" | "only_picture" | "shouting" | "no_proof" | "not_to_you" | "other_name" | "answer_elsewhere" | "words";
@@ -9,7 +10,7 @@ export const PLACE = /^(?:https?:\/\/)?((?:[\p{L}\p{N}-]{1,63}\.)+\p{L}{2,24})(?
 const home = (d: string): string => { const p = d.toLowerCase().split("."); return p.slice(p.length > 2 && p[p.length - 1]!.length === 2 && /^(com?|net|org|gov|gob|gouv|edu|ac|or|ne|go|nom|mil|asso|info|biz|sch|ltd|plc)$/.test(p[p.length - 2]!) ? -3 : -2).join("."); };
 /** What the email itself shows, worked out once when it arrives. Reads each piece of the page once, however long or broken it is. */
 export function signsOf(m: Made): Sign[] {
-  const out = new Set<Sign>(), html = m.html.slice(0, 1_000_000), low = html.toLowerCase(); let i = 0, n = 0;
+  const out = new Set<Sign>(), html = m.html.slice(0, 1_000_000), low = lower(html); let i = 0, n = 0;
   while (n++ < 300 && (i = low.indexOf("<a", i)) >= 0) {
     if (!/[\s/]/.test(low[i + 2] ?? "")) { i += 2; continue; } const gt = low.indexOf(">", i); if (gt < 0) break; const tag = html.slice(i, Math.min(gt, i + 4000)), end = low.indexOf("</a", gt), href = /\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i.exec(tag); i = gt; if (!href) continue;
     let to: URL; try { to = new URL((href[1] ?? href[2] ?? href[3] ?? "").replace(/&amp;/gi, "&").trim()); } catch { continue; } if (!/^https?:$/.test(to.protocol)) continue; if (/^(\d{1,3}\.){3}\d{1,3}$|^\[/.test(to.hostname)) out.add("number_link");

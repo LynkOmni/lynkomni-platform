@@ -101,3 +101,5 @@ export function randomName(bytes = 16): string { return hex(crypto.getRandomValu
 export const below = (n: number): number => { const top = 2 ** 32 - 2 ** 32 % n; for (;;) { const x = crypto.getRandomValues(new Uint32Array(1))[0]!; if (x < top) return x % n; } };
 /** A text without everything between two marks. A piece that is opened and never closed takes the rest with it, so no half mark stays. */
 export function without(s: string, from: string, to: string): string { let out = "", i = 0; for (;;) { const a = s.indexOf(from, i); if (a < 0) return out + s.slice(i); out += s.slice(i, a); const b = s.indexOf(to, a + from.length); if (b < 0) return out; i = b + to.length; } }
+/** The same text in small letters with every letter in its own place. A capital İ becomes two signs in small letters, and from there on every place would be one off. */
+export function lower(s: string): string { const l = s.toLowerCase(); return l.length === s.length ? l : s.replace(/[^İ]+/g, (x) => x.toLowerCase()).replace(/İ/g, "i"); }

@@ -1,5 +1,6 @@
 /** Receipts, orders, deliveries and bookings as neat cards. Shops, airlines and LynkOmni write these facts into their emails by one open standard (schema.org), beside the words. They are read here as plain facts, never as links or
  * programs, and only from a sender who is proven, so nobody can dress up a false bill with it. What is missing is left out, never guessed. */
+import { lower } from "./bytes.js";
 export type CardKind = "order" | "bill" | "parcel" | "trip" | "stay" | "table" | "event" | "car";
 export type CardState = "" | "ordered" | "sent" | "arrived" | "ready" | "cancelled" | "returned" | "problem" | "due" | "paid" | "late" | "confirmed" | "waiting";
 export interface FactCard {
@@ -30,7 +31,7 @@ function one(t: Thing): FactCard | null {
 }
 /** The cards an email carries, at most ten. */
 export function cardsIn(html: string): FactCard[] {
-  const low = html.toLowerCase(), out: FactCard[] = []; let i = 0, read = 0; const visit = (x: unknown, deep: number): void => { if (deep > 4 || out.length >= 10) return; for (const y of list(x)) { if (!y || typeof y !== "object" || out.length >= 10) continue; const t = y as Thing, c = one(t); if (c && c.title && (c.number || c.total || c.from || c.to)) { if (!out.some((z) => z.kind === c.kind && z.number === c.number && z.title === c.title && z.from === c.from)) out.push(c); } else if (t["@graph"]) visit(t["@graph"], deep + 1); } };
+  const low = lower(html), out: FactCard[] = []; let i = 0, read = 0; const visit = (x: unknown, deep: number): void => { if (deep > 4 || out.length >= 10) return; for (const y of list(x)) { if (!y || typeof y !== "object" || out.length >= 10) continue; const t = y as Thing, c = one(t); if (c && c.title && (c.number || c.total || c.from || c.to)) { if (!out.some((z) => z.kind === c.kind && z.number === c.number && z.title === c.title && z.from === c.from)) out.push(c); } else if (t["@graph"]) visit(t["@graph"], deep + 1); } };
   while (out.length < 10 && (i = low.indexOf("<script", i)) >= 0) { const gt = low.indexOf(">", i), end = gt < 0 ? -1 : low.indexOf("</script", gt); if (end < 0) break; if (low.slice(i, gt).includes("application/ld+json") && end - gt < 200_000 && (read += end - gt) < 1_000_000) try { visit(JSON.parse(html.slice(gt + 1, end).replace(/^\s*(?:<!--|\/\*<!\[CDATA\[\*\/)|(?:-->|\/\*\]\]>\*\/)\s*$/g, "")) as unknown, 0); } catch { /* not whole: the words of the email still say it */ } i = end; }
   return out;
 }

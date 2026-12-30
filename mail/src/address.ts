@@ -45,7 +45,7 @@ export function readPeople(line: string): { people: Person[]; total: number } {
     a = a.replace(/^mailto:/i, "").replace(/^<|>$/g, "").trim();
     if (a.includes("@") || n) {
       total++;
-      if (people.length < MAX_PEOPLE) people.push({ name: n.slice(0, 200), address: (plain(a) || a).slice(0, 320) });
+      if (people.length < MAX_PEOPLE) people.push({ name: n.slice(0, n.includes("=?") ? 4000 : 200), address: (plain(a) || a).slice(0, 320) });
     }
     name = ""; addr = ""; note = ""; inAngle = false;
   };

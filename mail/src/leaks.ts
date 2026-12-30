@@ -1,7 +1,7 @@
 /** Stop leaks: looks into an email before it leaves the company, into its words and into every file, also into files packed inside files. It finds card numbers, numbers of identity papers, keys and passwords, papers that call themselves secret, long lists of people and the
  * company's own words. A number only counts when it checks itself or stands beside a word that names it, so an order number stays an order number. What it found is kept as a few signs, never as the number. */
 import { BESIDE, NUMBERS, type Num } from "./identity.generated.js";
-import { charsetText, latin } from "./bytes.js";
+import { charsetText, latin, lower } from "./bytes.js";
 import { mustBe as need } from "./deeds.js";
 import { addressesIn, type Letter } from "./letter.js"; import { htmlWords, readMail, unescapeHtml } from "./mime.js";
 import { asciiDomain, domainOf, isAddress, plain } from "./address.js";
@@ -95,7 +95,7 @@ const LIST = 100, SEVERAL = 5;
 export function leaksIn(text: string, own: string[] = [], /** Words of the email itself: a footer that calls every email confidential says nothing. */ letter = false): Omit<LeakFound, "where">[] {
   const t = evened(text), T = t.toUpperCase(), out: Omit<LeakFound, "where">[] = [], add = (what: Leak, l: Iterable<string>, show: (s: string) => string = hide): void => { const s = new Set(l); if (s.size) out.push({ what, said: [...s].slice(0, 3).map(show).join(", "), n: s.size }); };
   // cards
-  const cards = new Set<string>(), bare: { s: string; ok: boolean; sure: boolean }[] = [], low = t.toLocaleLowerCase(); for (const m of t.matchAll(CARD_AT)) {
+  const cards = new Set<string>(), bare: { s: string; ok: boolean; sure: boolean }[] = [], low = lower(t); for (const m of t.matchAll(CARD_AT)) {
     const s = m[0].replace(/\D/g, ""), ok = isCard(s) && !another(low.slice(Math.max(0, m.index - 40), m.index)); if (/\D/.test(m[0])) { if (ok) cards.add(s); } else if (bare.length < 200_000) bare.push({ s, ok, sure: ok && words("card").test(beside(low, m.index, m.index + m[0].length)) });
   }
   const good = bare.filter((b) => b.ok), trust = bare.length < SEVERAL || good.length >= bare.length * 0.6; for (const b of good) if (trust || b.sure) cards.add(b.s); add("cards", cards);

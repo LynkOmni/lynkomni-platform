@@ -1,7 +1,7 @@
 /** Makes the styling of a stranger's email harmless before anybody sees it, and of anything pasted into a signature. It reads the page
  * itself and writes a new one from the short list of things that are allowed, so what it does not know can never come through. Pictures
  * from outside wait until the reader asks: opening one tells the sender when and where the email was read. */
-import { asciiDomain } from "./address.js";
+import { asciiDomain } from "./address.js"; import { lower } from "./bytes.js";
 const TAGS = new Set("a abbr address article aside b bdi bdo big blockquote br caption center cite code col colgroup dd del details dfn div dl dt em figcaption figure font footer h1 h2 h3 h4 h5 h6 header hr i img ins kbd li main mark nav ol p pre q rp rt ruby s samp section small span strike strong sub summary sup table tbody td tfoot th thead time tr tt u ul var wbr".split(" "));
 const EMPTY = new Set(["br", "hr", "img", "col", "wbr"]);
 /** Everything inside these goes with them. */
@@ -41,7 +41,7 @@ const PLACE = /^\s*(?:https?:\/\/)?((?:[\p{L}\p{N}-]+\.)+[\p{L}]{2,24})(?:[/:?#]
 const house = (h: string): string => { const p = h.split("."); return p.slice(p.length > 2 && p[p.length - 1]!.length === 2 && p[p.length - 2]!.length <= 3 ? -3 : -2).join("."); };
 
 export function clean(html: string, opt: CleanOptions = {}): Clean {
-  const MOST = 5_000_000, waits: Clean["waits"] = [], out: string[] = [], open: string[] = [], pictures: string[] = [], falseLinks: Clean["false_links"] = []; let trackers = 0, i = 0, cut = html.length > MOST, depth = 0, link: { real: string; words: string } | null = null; const s = html.slice(0, MOST), low = s.toLowerCase();
+  const MOST = 5_000_000, waits: Clean["waits"] = [], out: string[] = [], open: string[] = [], pictures: string[] = [], falseLinks: Clean["false_links"] = []; let trackers = 0, i = 0, cut = html.length > MOST, depth = 0, link: { real: string; words: string } | null = null; const s = html.slice(0, MOST), low = lower(s);
   const shut = (): void => { const t = open.pop()!; if (t === "\u0000") return; out.push(`</${t}>`); if (t === "a" && link) { const m = PLACE.exec(plainText(link.words)); if (m) { const a = asciiDomain(m[1]!), b = asciiDomain(new URL(link.real).hostname); if (a && b && house(a) !== house(b) && falseLinks.length < 50) falseLinks.push({ shown: a, real: b }); } link = null; } };
   const words = (t: string): void => { if (!t) return; out.push(escapeText(t.replace(/\u0000/g, ""))); if (link && link.words.length < 500) link.words += t; };
   while (i < s.length) {
