@@ -13106,6 +13106,45 @@
    "report": "tests/test_johnny_vot_running.py; project doc claude/lynkomni-lynkvote-tasks.md"
   },
   {
+   "id": "VOT-48",
+   "title": "The winner was not on the ballot",
+   "does": "Ten ballots: Ama 3, Ben 2, one blank, four write Nia Okoro in three spellings. Two people join the fourth: 3 + 1 = 4 beats 3; a hidden join, a changed name and a published comment are all caught.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_written.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-49",
+   "title": "A written name in an order",
+   "does": "Five put names in order; Ben goes out with 1 and passes it to the written Kofi: 3 against 2.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_written.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-50",
+   "title": "Nobody reads another voter's words by copying them",
+   "does": "One locked answer, a comment or half a comment of another ballot is refused every time; the copier's own ballot still arrives.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_written.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
    "id": "ACA-01",
    "title": "Safety training for 3,000 workers on 40 sites",
    "does": "Joiners, leavers, reminders and managers told once. due 3 February 40 sites of 75, all 30 days ahead 14 days left: nothing new to say 7 days left: 40 × 5 = 200, less the one who left, plus the newcomer's first reminder (due 24 February, 28 days) 3,000 - 1 left + 1 new; 2,800 of 3,000 = 93.33% a manager sees their own site only",

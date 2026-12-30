@@ -17,7 +17,7 @@ export class VoteWordsView {
   reset(): void { this.f = {}; }
   html(v: VgElection): string {
     const { t, e, part, int } = this.L, role = this.L.who().role, C = this.E.comments(v.id, role); if (!this.E.writes(v)) return `<p class="note">${e(t("vg_w_off"))}</p>`; if (v.state !== "counted" && v.state !== "certified") return `<p class="note">${e(t("vg_w_wait"))}</p>`;
-    const said = !v.comment ? "" : part("vg_cm_title", C.state === "off" ? `<p class="note">${e(t("vg_rn_right"))}</p>` : C.state === "few" ? `<p>${e(t("vg_cm_few", { n: int(VOTE.small_group_min) }))}</p>` : C.list.length ? `<ul class="vg-said" role="list" data-order="fixed" data-why="law">${C.list.map((x) => `<li data-names="off" dir="auto">${e(x)}</li>`).join("")}</ul>` : `<p>${e(t("fc_none"))}</p>`, "vg_cm_rule");
+    const said = !v.comment ? "" : part("vg_cm_title", C.state === "off" ? `<p class="note">${e(t("vg_rn_right"))}</p>` : C.state === "few" ? `<p>${e(t("vg_cm_few", { n: int(VOTE.small_group_min) }))}</p>` : C.list.length ? this.L.table(["vg_cm_title"], C.list.map((x) => [`<span class="vg-said" data-names="off" dir="auto">${e(x)}</span>`])) : `<p>${e(t("fc_none"))}</p>`, "vg_cm_rule");
     return `${this.names(v, role)}${said}`;
   }
   private names(v: VgElection, role: string): string {

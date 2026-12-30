@@ -461,7 +461,7 @@ export class OfficeView {
     if ((CU_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.cu.draw(page));
     if ((HF_PAGES as readonly string[]).includes(page)) return this.hf.draw(page);
     if ((EB_PAGES as readonly string[]).includes(page)) return this.eb.draw();
-    if ((VG_PAGES as readonly string[]).includes(page)) return page === "vg_count" || page === "vg_votes" || page === "vg_voters" ? this.outRow(page, this.vg.draw(page)) : this.vg.draw(page);
+    if ((VG_PAGES as readonly string[]).includes(page)) return page === "vg_count" || page === "vg_words" || page === "vg_votes" || page === "vg_voters" ? this.outRow(page, this.vg.draw(page)) : this.vg.draw(page);
     if ((BV_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.bl.draw(page));
     if ((PX_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.px.draw(page));
     if ((BX_PAGES as readonly string[]).includes(page)) return this.bx.draw(page);

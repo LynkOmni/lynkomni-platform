@@ -5434,9 +5434,9 @@
     {
      "id": "written_names",
      "leader": "A name that is not listed and a comment with the ballot",
-     "lynkomni": "Written answers are mixed before they are read, so nobody is known by the writing",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "A voter writes a name that is not listed, on votes for one, for several or in order, and one comment. Every ballot carries the same locked room, everything is mixed before it is read, a copied lock is refused, two people join spellings in the open, and anybody can count it again with the free tool",
+     "built": true,
+     "where": "core/vote_written.py, core/vote_crypto.py, services/vote.py, vote_running.py, ts/src/votewritten.ts, votewordsview.ts, voteview.ts"
     },
     {
      "id": "rooms_and_meetings",
@@ -5494,7 +5494,10 @@
     "VOT-44",
     "VOT-45",
     "VOT-46",
-    "VOT-47"
+    "VOT-47",
+    "VOT-48",
+    "VOT-49",
+    "VOT-50"
    ],
    "status": "compared",
    "compared": "2026-12-22"
