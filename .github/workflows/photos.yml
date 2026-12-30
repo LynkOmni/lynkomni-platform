@@ -13,7 +13,7 @@ concurrency: {group: "photos-${{ github.ref }}", cancel-in-progress: true}
 jobs:
   gather:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 75
     env: {PHOTO_FACE_MODEL: /tmp/faces.onnx}
     steps:
       - uses: actions/checkout@v7

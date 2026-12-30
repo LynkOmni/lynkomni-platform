@@ -1,12 +1,13 @@
 """Stock photos (owner, 30 December 2026): every service is decided, photos match their purpose, and LynkOmni's own drawing
 always steps in. Nothing here uses the network."""
-import copy, hashlib, os, sys, tempfile, unittest
+import copy, datetime, hashlib, os, sys, tempfile, unittest
 from unittest import mock
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import json
 import visuals
 from core import photos as PH
+from services.photo_switch import PhotoSwitch, Refused
 from tools.photos import design as DS
 from tools.photos import gather as G
 from tools.photos import keep as K
@@ -97,7 +98,7 @@ class Fallback(unittest.TestCase):
         self.doc["uses"].append({**PH.USES["lynkstock"], "id": "again"})
         K.keep(self.got, ["again:7"], self.doc, self.root)
         self.assertEqual([r["uses"] for r in self.doc["approved"]], [["lynkstock", "again"], ["market"]])
-        self.assertEqual(self.show("again")["photo"]["id"], 7)
+        self.assertEqual(self.show("again")["picture"]["id"], 7)
 
     def test_only_a_fitting_unchanged_photo_goes_in(self):
         for pick in ("lynkmpay:7", "booking_flights:7", "lynkpos:7"):
@@ -115,7 +116,7 @@ class Fallback(unittest.TestCase):
     def test_the_drawing_steps_in_every_other_time(self):
         self.assertEqual(self.show("lynkmpay")["why"], "decided")
         self.assertEqual(self.show("lynkpos")["why"], "none_approved")
-        self.assertEqual(self.show("market")["why"], "none_approved")         # a video alone never stands without its photo
+        self.assertEqual(self.show("market")["kind"], "video")
         self.assertEqual(self.show(screen="payment")["why"], "protected_screen")
         self.assertEqual(self.show(lite=True)["why"], "lite")
         self.assertEqual(self.show(contrast=True)["why"], "contrast")
@@ -130,14 +131,119 @@ class Fallback(unittest.TestCase):
 
     def test_the_library_and_its_index_agree(self):
         for kind in ("photo", "video"):
-            folder = os.path.join(ROOT, PH.P["store"][kind + "s"])
-            have = set(os.listdir(folder)) if os.path.isdir(folder) else set()
-            self.assertEqual(have, {f["file"] for r in PH.P["approved"] if r["kind"] == kind for f in PH.files_of(r)}, folder)
+            for sub in (PH.P["store"][kind + "s"], PH.P["uploads"][kind + "s"]):
+                folder = os.path.join(ROOT, sub)
+                have = set(os.listdir(folder)) if os.path.isdir(folder) else set()
+                self.assertEqual(have, {f["file"] for r in PH.P["approved"] if r["kind"] == kind and PH.folder_of(r, PH.P) == sub for f in PH.files_of(r)}, folder)
 
     def test_nothing_shows_before_the_owner_says_so(self):
         for u in PH.uses("photo"):
             if PH.P["status"] != "live":
                 self.assertEqual(PH.show(u["id"])["kind"], "drawing")
+
+
+class Switches(unittest.TestCase):
+    """The owner's three switches: everything, each service, each picture (30 December 2026)."""
+
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory(); self.addCleanup(self.d.cleanup)
+        self.doc = copy.deepcopy(PH.P); self.doc.update(status="live", approved=[])
+        for n in (1, 2, 3):
+            self.add("photo", n)
+        self.add("video", 9)
+        self.day = datetime.datetime(2026, 12, 30, tzinfo=datetime.timezone.utc)
+        self.s = PhotoSwitch(self.doc, self.d.name, lambda: self.day)
+
+    def add(self, kind, n, **k):
+        body = f"{kind}{n}".encode(); f = {"file": f"{n}.x", "sha256": hashlib.sha256(body).hexdigest()}
+        row = {"id": n, "kind": kind, "uses": ["lynkstock", "lynkpos"], **k}
+        row.update({"places": {"section": {"phone": {"files": [f]}}}} if kind == "photo" else {"files": [f]})
+        folder = os.path.join(self.d.name, PH.folder_of(row, self.doc)); os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, f["file"]), "wb") as o:
+            o.write(body)
+        self.doc["approved"].append(row); return row
+
+    def kinds(self, use="lynkstock"):
+        """What stands there over twelve days."""
+        out = set()
+        for i in range(12):
+            self.day += datetime.timedelta(days=1); out.add(self.s.show(use)["kind"])
+        return out
+
+    def test_all_seven_choices(self):
+        want = {"photos_videos": {"photo", "video"}, "photos": {"photo"}, "videos": {"video"}, "lynkomni": {"drawing"},
+                "photos_videos_lynkomni": {"photo", "video", "drawing"}, "photos_lynkomni": {"photo", "drawing"}, "videos_lynkomni": {"video", "drawing"}}
+        self.assertEqual(set(want), set(self.doc["switch"]["modes"]))
+        for mode, kinds in want.items():
+            self.s.choose("lynkstock", mode, "Ama", "owner")
+            self.assertEqual(self.kinds(), kinds, mode)
+        self.assertEqual(self.kinds("lynkpos"), {"photo", "video"})           # another service keeps its own choice
+
+    def test_a_removed_picture_is_replaced_in_the_same_moment_everywhere(self):
+        for left in (3, 2, 1, 0):
+            now = self.s.show("lynkstock")
+            self.assertEqual(now["kind"] != "drawing", True)
+            k = PH.key(now["picture"])
+            after = self.s.remove(k, "Ama", "owner", "not good")
+            self.assertEqual(set(after), {"lynkstock", "lynkpos"})
+            for x in after.values():
+                self.assertEqual(x["kind"] == "drawing", left == 0)
+                self.assertNotEqual(x["kind"] != "drawing" and PH.key(x["picture"]), k)
+        self.s.put_back(k, "Ama", "owner")
+        self.assertEqual(PH.key(self.s.show("lynkstock")["picture"]), k)
+
+    def test_an_own_picture_takes_its_place_first(self):
+        row = self.add("photo", "own1", source="lynkomni")
+        self.s.uploaded(row, "Ama", "owner")
+        for i in range(5):
+            self.day += datetime.timedelta(days=1)
+            self.assertEqual(self.s.show("lynkstock")["picture"]["id"], "own1")
+        self.s.remove(PH.key(row), "Ama", "owner", "old")
+        self.assertNotEqual(self.s.show("lynkstock")["picture"]["id"], "own1")
+
+    def test_the_main_switch_and_the_page_before_its_service(self):
+        self.s.choose("lynkstock", "videos", "Ama", "owner")
+        self.s.set_main(False, "Ama", "owner")
+        self.assertEqual(self.kinds(), {"drawing"})
+        self.s.set_main(True, "Ama", "owner")
+        self.assertEqual(self.kinds(), {"video"})
+        sw = {"chosen": {"lynkbooking": "photos", "booking_flights": "lynkomni"}}
+        self.assertEqual(PH.mode_of(PH.USES["booking_flights"], sw, self.doc), "lynkomni")
+        self.assertEqual(PH.mode_of(PH.USES["booking_stays"], sw, self.doc), "photos")
+
+    def test_who_may_and_what_is_written_down(self):
+        for act in (lambda: self.s.set_main(False, "Kofi", "staff"), lambda: self.s.choose("lynkstock", "photos", "Kofi", "staff"),
+                    lambda: self.s.remove("photo:pixabay:1", "Kofi", "staff", "x"), lambda: self.s.remove("photo:pixabay:1", "Ama", "owner", " "),
+                    lambda: self.s.choose("nothing", "photos", "Ama", "owner"), lambda: self.s.choose("lynkstock", "nothing", "Ama", "owner")):
+            with self.assertRaises(Refused):
+                act()
+        self.assertEqual(self.s.log, [])
+        self.s.remove("photo:pixabay:1", "Ama", "owner", "blurred")
+        self.assertEqual({k: self.s.log[0][k] for k in ("act", "who", "why")}, {"act": "remove", "who": "Ama", "why": "blurred"})
+        self.assertIn("lynkmap", self.s.reserves()); self.assertNotIn("lynkstock", self.s.reserves())
+
+
+class Own(unittest.TestCase):
+    def test_an_upload_passes_the_same_checks(self):
+        from PIL import Image, ImageFilter
+        doc = copy.deepcopy(PH.P); doc["approved"] = []
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(G, "faces", return_value=0):
+            good = os.path.join(d, "a.png")
+            Image.effect_noise((40, 26), 90).resize((1600, 1040), Image.BICUBIC).convert("RGB").save(good)
+            with mock.patch.object(G, "scanner", return_value=([], 0)):
+                row = K.own(good, ["lynkstock"], doc, d)
+                self.assertTrue(os.listdir(os.path.join(d, "lynkphotos", "lynkomni")))
+                doc["status"] = "live"
+                self.assertEqual(PH.show("lynkstock", doc=doc, root=d)["picture"]["id"], row["id"])
+            with mock.patch.object(G, "faces", return_value=1), self.assertRaisesRegex(ValueError, "face"):
+                K.own(good, ["lynkstock"], doc, d)
+            small = os.path.join(d, "s.png"); Image.new("RGB", (300, 200)).save(small)
+            with self.assertRaisesRegex(ValueError, "smaller"):
+                K.own(small, ["lynkstock"], doc, d)
+            with open(small, "wb") as f:
+                f.write(b"<svg>")
+            with self.assertRaisesRegex(ValueError, "not a PNG"):
+                K.own(small, ["lynkstock"], doc, d)
 
 
 class Key(unittest.TestCase):

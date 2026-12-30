@@ -25,8 +25,8 @@
   "rule": "Owner, 30 December 2026: the photos and videos LynkOmni uses are kept in these two folders, once each, named by their number at the source, so every service can use them again. Only what is approved goes in, finished and in its sizes, by tools/photos/keep.py; approved below is their index, with who made each, where it came from and which uses show it."
  },
  "take": {
-  "keep": 2,
-  "try": 8,
+  "keep": 3,
+  "try": 20,
   "videos": 1,
   "min_width": 1920,
   "min_height": 1080,
@@ -147,6 +147,50 @@
    "end": 55,
    "bottom": 38
   }
+ },
+ "switch": {
+  "rule": "Owner, 30 December 2026: photos are switched for all of LynkOmni, for each service or one of its pages, and for each picture. What is chosen decides what may take the place; of several, a new one each day. LynkOmni's own drawing always steps in when nothing chosen can show, so a place is never empty. A removed picture is gone everywhere at once and the next approved one takes its place in the same moment. An uploaded picture passes the same checks and takes its place first.",
+  "modes": {
+   "photos_videos": [
+    "photo",
+    "video"
+   ],
+   "photos": [
+    "photo"
+   ],
+   "videos": [
+    "video"
+   ],
+   "lynkomni": [
+    "lynkomni"
+   ],
+   "photos_videos_lynkomni": [
+    "photo",
+    "video",
+    "lynkomni"
+   ],
+   "photos_lynkomni": [
+    "photo",
+    "lynkomni"
+   ],
+   "videos_lynkomni": [
+    "video",
+    "lynkomni"
+   ]
+  },
+  "start": "photos_videos",
+  "roles": [
+   "owner",
+   "picture_lead"
+  ],
+  "keep_log_days": 730
+ },
+ "uploads": {
+  "photos": "lynkphotos/lynkomni",
+  "videos": "lynkvideos/lynkomni",
+  "min_width": 1280,
+  "min_height": 720,
+  "max_bytes": 15728640
  },
  "never_on": [
   "payment",

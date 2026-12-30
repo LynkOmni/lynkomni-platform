@@ -73,11 +73,30 @@ def files_of(row, place=None):
     """The files of an approved photo (of one place) or video."""
     if row["kind"] == "video":
         return row["files"]
-    return [f for p, shapes in row["places"].items() if place in (None, p) for s in shapes.values() for f in s["files"]]
+    return [f for p, shapes in row.get("places", {}).items() if place in (None, p) for s in shapes.values() for f in s["files"]]
 
 
-def show(use_id, screen=None, lite=False, contrast=False, doc=None, root=ROOT):
-    """{"kind": "photo", "photo": row, "video": row or None} or {"kind": "drawing", "visual": id, "why": reason}."""
+def mode_of(use, switch, d):
+    """What is chosen for a use: the main switch first, then the page's own choice, its service's, and the start."""
+    if switch and not switch.get("main", True):
+        return "lynkomni"
+    c = (switch or {}).get("chosen", {})
+    return c.get(use["id"]) or c.get(use["family"]) or d["switch"]["start"]
+
+
+def key(row):
+    return f"{row['kind']}:{row.get('source', 'pixabay')}:{row['id']}"
+
+
+def folder_of(row, d):
+    where = d["uploads"] if row.get("source") == "lynkomni" else d["store"]
+    return where[row["kind"] + "s"]
+
+
+def show(use_id, screen=None, lite=False, contrast=False, doc=None, root=ROOT, switch=None, day=0):
+    """{"kind": "photo" or "video", "picture": row} or {"kind": "drawing", "visual": id, "why": reason}.
+
+    switch: {"main": bool, "chosen": {use or family: mode}, "removed": [key]}. day: a whole number of days, for a new one each day."""
     d = doc or P
     use = next(u for u in d["uses"] if u["id"] == use_id)
 
@@ -91,12 +110,23 @@ def show(use_id, screen=None, lite=False, contrast=False, doc=None, root=ROOT):
         return drawing("lite" if lite else "contrast")
     if d["status"] != "live":
         return drawing("not_live")
-    mine = [r for r in d["approved"] if use_id in r["uses"]]
-    rows = [r for r in mine if r["kind"] == "photo"]
-    if not rows:
+    may = d["switch"]["modes"][mode_of(use, switch, d)]
+    if may == ["lynkomni"]:
+        return drawing("chosen")
+    gone = set((switch or {}).get("removed", ()))
+    mine = [r for r in d["approved"] if use_id in r["uses"] and r["kind"] in may and key(r) not in gone]
+    if not mine:
         return drawing("none_approved")
-    video = next((r for r in mine if r["kind"] == "video" and _whole(files_of(r), os.path.join(root, d["store"]["videos"]))), None)
-    for r in rows:
-        if _whole(files_of(r, use["place"]), os.path.join(root, d["store"]["photos"])):
-            return {"kind": "photo", "photo": r, "video": video}
+    first = sorted((r for r in mine if r.get("first")), key=lambda r: -r["first"])
+    rest = [r for r in mine if not r.get("first")]
+    if first:
+        line = first + rest
+    else:
+        line = rest + ([None] if "lynkomni" in may else [])
+        n = day % len(line); line = line[n:] + line[:n]
+    for r in line:                                                       # whatever cannot show makes way for the next at once
+        if r is None:
+            return drawing("its_day")
+        if _whole(files_of(r, use["place"]) if r["kind"] == "photo" else files_of(r), os.path.join(root, folder_of(r, d))):
+            return {"kind": r["kind"], "picture": r}
     return drawing("file_missing_or_changed")

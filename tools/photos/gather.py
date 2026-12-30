@@ -7,7 +7,7 @@
 
 Needs PIXABAY_API_KEY, PHOTO_FACE_MODEL (the face finder's file), pillow and opencv. The key travels in the address of a search,
 so no error, log or file ever holds an address of one. One use failing never stops the others: it keeps its drawing."""
-import argparse, base64, hashlib, html, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, base64, collections, hashlib, html, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -164,55 +164,73 @@ def frames(path):
 
 
 # ---------------------------------------------------------------- the work
+MAYBE = {"text", "watermark", "code", "frame"}                            # the scanner may take shelves or fences for these: a person looks
+
+
+def finish(im, base, place, folder):
+    """The finished files of one picture for one kind of place, or the reasons it is refused after enhancing."""
+    better, done = enhance(im)
+    after = set(scanner(better)[0]) - MAYBE
+    if after:
+        return None, sorted(after)
+    pl, at, shapes = P["places"][place], DS.focus(better), {}
+    for name, sh in pl["shapes"].items():
+        full, larger = shape(better, sh, at); files = []
+        if larger and "larger" not in done:
+            done.append("larger")
+        for w in sorted({min(w, full.width) for w in sh["widths"]}):
+            kb = next(v for k, v in P["budgets_kb"].items() if int(k) >= w)
+            body = DS.fitted(full.resize((w, round(w * full.height / full.width))), kb); f = f"{base}.{name}.{w}.webp"
+            with open(os.path.join(folder, f), "wb") as o:
+                o.write(body)
+            files.append({"file": f, "width": w, "bytes": len(body), "fits": len(body) <= kb * 1024, "sha256": hashlib.sha256(body).hexdigest()})
+        shapes[name] = {"files": files, "veil": DS.veils(full, pl["words"][name])}
+    return {"enhanced": done, "subject_at": at, "first_look": DS.first_look(better), "shapes": shapes}, []
+
+
 def one_use(src, use, folder, today, taken):
-    rows, left, t = [], [], P["take"]
+    rows, later, left, t = [], [], [], P["take"]
     hits = [h for q in use["search"] for h in src.search(q)]
-    tried = 0
-    for h in PH.choose(use, hits):
-        if len(rows) >= t["keep"] or tried >= t["try"]:
+
+    def add(h, im, print_, closely):
+        if any(distance(print_, x) <= P["duplicate_bits"] for x in taken.values()):
+            left.append((h["id"], "double")); return
+        base = f"{use['id']}-{h['id']}"
+        made, why = finish(im, base, use["place"], folder)
+        if why:
+            left.append((h["id"], ", ".join(why))); return
+        taken[h["id"]] = print_
+        im.save(os.path.join(folder, base + ".before.webp"), quality=88)
+        rows.append({"use": use["id"], "id": h["id"], "page": h["pageURL"], "maker": h.get("user", ""), "tags": h["tags"], "taken_on": today, "look_closely": closely,
+                     "before": base + ".before.webp", **made})
+    for h in [h for h in PH.choose(use, hits) if h["id"] not in taken][:t["try"]]:
+        if len(rows) >= t["keep"]:
             break
-        if h["id"] in taken:
-            continue
-        tried += 1
         body = src._get(h["largeImageURL"], t["max_bytes"])
         try:
             im = opened(body)
         except Exception:
             left.append((h["id"], "cannot be read")); continue
         why, print_ = scanner(im)
-        if not why and any(distance(print_, x) <= P["duplicate_bits"] for x in taken.values()):
-            why = ["like another photo already chosen"]
-        why = why or (["face"] if faces(im) else [])
-        if why:
-            left.append((h["id"], ", ".join(why))); continue
-        better, done = enhance(im)
-        after = scanner(better)[0]
-        if after:
-            left.append((h["id"], "after enhancing: " + ", ".join(after))); continue
-        taken[h["id"]] = print_
-        base, pl, at, shapes = f"{use['id']}-{h['id']}", P["places"][use["place"]], DS.focus(better), {}
-        im.save(os.path.join(folder, base + ".before.webp"), quality=88)
-        for name, sh in pl["shapes"].items():
-            full, larger = shape(better, sh, at); files = []
-            if larger and "larger" not in done:
-                done.append("larger")
-            for w in sorted({min(w, full.width) for w in sh["widths"]}):
-                kb = next(v for k, v in P["budgets_kb"].items() if int(k) >= w)
-                body = DS.fitted(full.resize((w, round(w * full.height / full.width))), kb); f = f"{base}.{name}.{w}.webp"
-                with open(os.path.join(folder, f), "wb") as o:
-                    o.write(body)
-                files.append({"file": f, "width": w, "bytes": len(body), "fits": len(body) <= kb * 1024, "sha256": hashlib.sha256(body).hexdigest()})
-            shapes[name] = {"files": files, "veil": DS.veils(full, pl["words"][name])}
-        rows.append({"use": use["id"], "id": h["id"], "page": h["pageURL"], "maker": h.get("user", ""), "tags": h["tags"], "taken_on": today, "license": P["source"]["license_page"],
-                     "enhanced": done, "subject_at": at, "first_look": DS.first_look(better), "before": base + ".before.webp", "shapes": shapes})
+        if faces(im):
+            left.append((h["id"], "face")); continue
+        if not why:
+            add(h, im, print_, [])
+        elif set(why) <= MAYBE and len(later) < t["keep"]:
+            later.append((h, im, print_, why))
+        else:
+            left.append((h["id"], why[0]))
+    for x in later:
+        if len(rows) < t["keep"]:
+            add(*x)
     return rows, left, len(hits)
 
 
 def one_video(src, use, folder, today):
     t = P["take"]; lo, hi = t["video_seconds"]
-    fit = [h for q in use["search"] for h in src.search(q, True)
+    fit = [h for q in use["search"] + ([use["search"][0].split()[0]] if len(use["search"]) == 1 else []) for h in src.search(q, True)
            if lo <= h.get("duration", 0) <= hi and not h.get("isAiGenerated") and PH.match(use, h.get("tags"))[0]]
-    for h in sorted(fit, key=lambda h: (-PH.strength(use, h["tags"]), h["id"]))[:4]:
+    for h in sorted(fit, key=lambda h: (-PH.strength(use, h["tags"]), h["id"]))[:8]:
         v = h["videos"].get("small") or {}
         if not v.get("url") or v.get("width", 0) <= v.get("height", 0) or v.get("size", 0) > t["video_max_bytes"]:
             continue
@@ -220,7 +238,7 @@ def one_video(src, use, folder, today):
         with open(path, "wb") as f:
             f.write(src._get(v["url"], t["video_max_bytes"]))
         fr = frames(path)
-        if len(fr) < 6 or any(faces(x) for x in fr) or any(set(scanner(x)[0]) - {"blurry"} for x in fr[1:-1:2]):
+        if len(fr) < 6 or any(faces(x) for x in fr) or any(set(scanner(x)[0]) - MAYBE - {"blurry"} for x in fr[1:-1:2]):
             os.remove(path); continue
         fr[3].save(os.path.join(folder, name + ".webp"), quality=80)
         return [{"use": use["id"], "id": h["id"], "page": h["pageURL"], "maker": h.get("user", ""), "tags": h["tags"], "taken_on": today,
@@ -254,7 +272,7 @@ def look(folder, report):
             body += (f'<h3>Choice {n}</h3><div class="p"><div><img class="o" alt="The original photo" src="{small(os.path.join(folder, p["before"]), 560)}"><p class="s">Original</p></div>'
                      + framed(folder, p, "computer", one, "light", "Sample words") + framed(folder, p, "computer", one, "dark", "Sample words")
                      + (framed(folder, p, "phone", "bottom", "light", "Sample words") if u["place"] == "hero" else "")
-                     + f'</div><p class="s">Better: {x(", ".join(p["enhanced"]) or "it was good already")}. Photo {p["id"]} by {x(p["maker"])} on Pixabay. {x(p["tags"])}</p>')
+                     + f'</div><p class="s">{"<b>Look closely: there may be writing or a brand in it.</b> " if p["look_closely"] else ""}Better: {x(", ".join(p["enhanced"]) or "it was good already")}. Photo {p["id"]} by {x(p["maker"])} on Pixabay. {x(p["tags"])}</p>')
         for v in r["videos"]:
             body += f'<div class="p"><div><img class="o" alt="A moment of the video" src="{small(os.path.join(folder, v["still"]), 560)}"><p class="s">Video {v["id"]}, {v["seconds"]} seconds, by {x(v["maker"])} on Pixabay (one moment)</p></div></div>'
         draw = base64.b64encode(visuals.svg_text(u["fallback"], "light").encode()).decode()
@@ -304,7 +322,7 @@ def main(argv=None):
             except Exception as e:                                        # its name only: a message could carry an address
                 r["problem"] = "stopped by " + type(e).__name__
         report["uses"].append(r)
-        print(f"{u['id']}: " + ("drawing (decided)" if u["use"] == "drawing" else f"{len(r['photos'])} photos, {len(r['videos'])} videos, {len(r.get('left_out', []))} left out of {r.get('found', 0)} found" + (f"; {r['problem']}" if r.get("problem") else "")))
+        print(f"{u['id']}: " + ("drawing (decided)" if u["use"] == "drawing" else f"{len(r['photos'])} photos, {len(r['videos'])} videos, {len(r.get('left_out', []))} left out of {r.get('found', 0)} found" + (f"; {r['problem']}" if r.get("problem") else "") + "".join(f"; {k} {n}" for k, n in sorted(collections.Counter(w for _, w in r.get("left_out", [])).items())) + (f"; {sum(bool(x['look_closely']) for x in r['photos'])} to look at closely" if any(x["look_closely"] for x in r["photos"]) else "")))
     with open(os.path.join(a.to, "photos.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
     look(a.to, report)
