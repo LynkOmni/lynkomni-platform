@@ -19,7 +19,8 @@ const bkNo = (why: string): BankResult => ({ ok: false, why, id: null });
 const bkYes = (id: string): BankResult => ({ ok: true, why: null, id });
 
 /** A bank account of the company: the ledger account it posts to, the bank's name and the account's currency. */
-export interface BankAccount { code: string; name: string; bank: string; currency: string; by: string; at: string }
+export interface BankAccount { code: string; name: string; bank: string; currency: string; by: string; at: string;
+  /** A credit card of the business: what is owed to the card company. plus: its statement writes spending with a plus. */ card?: { limit: number | null; plus: boolean } }
 /** A rule a person saved: text found in a line's reference or description, an amount range (whole minor units, money in positive),
  *  and the account a matching line is recorded to. A rule only ever suggests. */
 export interface MatchRule { id: string; acct: string; text: string; min: number | null; max: number | null; account: string; by: string }
@@ -44,7 +45,11 @@ export class GlBank {
   account(code: string, base: string): BankAccount {
     return this.accounts.find((a) => a.code === code) ?? { code, name: "", bank: "", currency: base, by: "", at: "" };
   }
-  codes(): string[] { return [GL_BANK_PARENT, ...this.accounts.filter((a) => a.code !== GL_BANK_PARENT).map((a) => a.code)]; }
+  codes(): string[] { return [GL_BANK_PARENT, ...this.accounts.filter((a) => a.code !== GL_BANK_PARENT && !a.card).map((a) => a.code)]; }
+  /** The credit cards of the business: accounts of their own under what is owed, with statements like a bank account. */
+  cards(): BankAccount[] { return this.accounts.filter((a) => a.card); }
+  /** Everything a statement comes for: the bank accounts, then the cards. */
+  all(): string[] { return [...this.codes(), ...this.cards().map((a) => a.code)]; }
   /** Records a bank account's details once its ledger account exists (the books make the sub-account). */
   describe(o: { code: string; name: string; bank: string; currency: string; by: string; currencies: readonly string[] }): BankResult {
     const name = o.name.trim(), bank = o.bank.trim();

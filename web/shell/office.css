@@ -321,3 +321,19 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .kp-ways label { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin: 0; }
 .kp-ways input { margin: 0; }
 .of-stack button[aria-pressed="true"], .rows button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }   /* chosen for the round, or shown on the map */
+/* LynkAcc's periods beside each other (ts/src/accrepview.ts): the periods scroll, the name of the line stays; a sum is set apart by weight and a line, never by colour alone. */
+.ak-wrap { overflow-x: auto; flex-shrink: 0; max-inline-size: 100%; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); grid-column: 1 / -1; }
+.ak-wrap:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
+.ak-grid { inline-size: 100%; border-collapse: collapse; }
+.ak-grid th, .ak-grid td { padding: 8px 10px; border-block-end: 1px solid var(--border-subtle); }
+.ak-grid tbody th { text-align: start; font-weight: 400; min-inline-size: 120px; max-inline-size: 240px; overflow-wrap: anywhere; position: sticky; inset-inline-start: 0; background: var(--bg-surface); }
+.ak-grid thead th:first-child { position: sticky; inset-inline-start: 0; background: var(--bg-surface); text-align: start; }
+.ak-grid .ak-head th, .ak-grid .ak-sum th, .ak-grid .ak-sum td { font-weight: 700; }
+.ak-grid .ak-sum th, .ak-grid .ak-sum td { border-block-start: 1px solid var(--text-secondary); }
+.ak-grid tbody tr:last-child > * { border-block-end: 0; }
+.ak-notes, .ak-lines { margin: 0; padding-inline-start: 24px; display: grid; gap: 8px; } .ak-lines { padding-inline-start: 0; list-style: none; }
+.ak-notes li { overflow-wrap: anywhere; }
+.ak-cards { columns: 300px 3; column-gap: 12px; } .ak-cards > .card { break-inside: avoid; margin-block-end: 12px; }
+.ak-grid thead bdi { white-space: nowrap; }
+.ak-cards h2, .ak-cards .ak-big { color: var(--text-primary); }
+.ak-big { font: 700 28px/1.2 var(--font-heading); margin: 4px 0; font-variant-numeric: tabular-nums; }

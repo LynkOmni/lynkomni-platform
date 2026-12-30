@@ -31,7 +31,7 @@ import { uploadHtml } from "./placeholder.js";
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
 export interface AccCtx { people?: readonly AccPerson[]; /** The business's country: empty books start in its currency and time zone. */ country?: () => string; keep?: { get: (k: string) => string | null; set: (k: string, v: string | null) => void }; business?: () => string; online?: () => boolean; decimals?: number; t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; today: string; taxBp: () => number }
 export const ACC_PAGES = ["acc_overview", "acc_record", "acc_receivables", "acc_bills", "acc_claims", "acc_bank", "acc_journal", "acc_adjust", "acc_assets", "acc_reconcile", "acc_reports", "acc_close", "acc_group"] as const;
-export const ACC_KINDS = ["sale", "received", "expense", "bill", "claim", "owner_in", "drawings", "payout", "journal", "opening", "account"] as const;
+export const ACC_KINDS = ["sale", "received", "expense", "bill", "claim", "move", "owner_in", "drawings", "payout", "journal", "opening", "account"] as const;
 /** Adjustments a person chooses on the adjustments page (the year-end close has its own button on the close page). */
 const ACC_ADJ_PICK = ACC_ADJ.filter((a) => a !== "year_end");
 type Kind = typeof ACC_KINDS[number];
@@ -93,14 +93,16 @@ export class AccView {
     this.clearForm();
   }
   /** Keeps the books after every change, so a reload or another visit finds them (the cloud copy is kept by services/accounting.py). */
-  private persist(): void { this.c.keep?.set(this.cur === "main" ? ACC_KEEP : `${ACC_KEEP}.e.${this.cur}`, this.books.entries.length || this.books.bank.length || this.books.bills.length || this.books.work.length || this.books.pending.length || this.books.assets.length ? this.books.snapshot() : null); if (this.cur === "main") this.c.keep?.set(`${ACC_KEEP}.sample`, this.sampleOn ? "1" : null); }
+  taxNow = (): number => this.c.taxBp();
+  decimals = (): number => this.c.decimals ?? 2;
+  persist(): void { this.c.keep?.set(this.cur === "main" ? ACC_KEEP : `${ACC_KEEP}.e.${this.cur}`, this.books.entries.length || this.books.bank.length || this.books.bills.length || this.books.work.length || this.books.pending.length || this.books.assets.length ? this.books.snapshot() : null); if (this.cur === "main") this.c.keep?.set(`${ACC_KEEP}.sample`, this.sampleOn ? "1" : null); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private clearForm(): void { this.f = { recfrom: "", recto: "", recopen: "", recclose: "", date: this.c.today, amount: "", tax: String(this.c.taxBp() / 100), way: "cash", account: "6000", supplier: "", customer: "", due: "", terms: "", number: "", ref: "", what: "", fee: "", name: "", parent: "6000", years: "", residual: "0", method: "straight_line", rate: "", proceeds: "0" }; }
   private minor = (s: string | undefined): number | null => parseAmount(s ?? "", 2);
   private taxBp(): number { const n = parseAmount(this.f["tax"] ?? "0", 2); return n !== null && n >= 0 ? n : -1; }
-  private acctName(code: string): string { const own = this.books.own.find((a) => a.code === code); return own ? own.name : this.t(`of_acct_${code}`); }
+  acctName(code: string): string { const own = this.books.own.find((a) => a.code === code); return own ? own.name : this.t(`of_acct_${code}`); }
   private acctOptions(sel: string, types: readonly string[], field: string, id: string): string {
-    const chart = this.books.chart(), codes = Object.keys(chart).filter((k) => types.includes(chart[k]!.type)).sort();
+    const chart = this.books.chart(), codes = Object.keys(chart).filter((k) => types.includes(chart[k]!.type) && (k === sel || field === "ledgerof" || !this.books.closedAccts.includes(k))).sort();
     return `<select id="${id}" data-in="of:acc:${field}">${codes.map((k) => `<option value="${aclEsc(k)}"${k === sel ? " selected" : ""}>${aclEsc(`${k} ${this.acctName(k)}`)}</option>`).join("")}</select>`;
   }
   private field(id: string, key: string, label: string, mode = "text", hint = ""): string {
@@ -237,10 +239,11 @@ export class AccView {
       const list = `<datalist id="aclSuppliers">${names.map((x) => `<option value="${aclEsc(x)}"></option>`).join("")}</datalist>`;
       body = this.field("aclSupplier", "supplier", "acl_f_supplier", "text", "of_hint_supplier").replace('autocomplete="off"', 'autocomplete="off" list="aclSuppliers"') + list + this.field("aclNumber", "number", "acl_f_invoice_no", "text", "of_hint_invoice") + date
         + this.field("aclTerms", "terms", "acl_f_terms", "numeric", "of_hint_qty") + `<p class="note">${aclEsc(due ? this.t("acl_due_from_terms", { date: due, n: terms }) : this.t("acl_due_how"))}${sup && terms !== String(this.books.supplierTerms(sup)) ? ` ${aclEsc(this.t("acl_flag_terms", { n: this.books.supplierTerms(sup) }))}` : ""}</p>`
-        + acct(["expense", "asset"]) + amount("acl_f_amount_or_lines") + tax + (A ? this.field("aclRetention", "retention", "bu_retention", "decimal", "of_hint_percent") : "") + `<h3>${aclEsc(this.t("acl_bill_lines"))}</h3><p class="note">${aclEsc(this.t("acl_bill_lines_how"))}</p>${this.billGrid().html(this.c.t, aclEsc, "of:acc:grid")}`;
+        + acct(["expense", "asset"]) + (sup && !this.f["billown"] && this.books.usualFor(sup) ? `<p class="note">${aclEsc(this.t(this.books.usualFor(sup)!.set ? "cq_usual_set" : "cq_usual_last"))}</p>` : "") + amount("acl_f_amount_or_lines") + tax + (A ? this.field("aclRetention", "retention", "bu_retention", "decimal", "of_hint_percent") : "") + `<h3>${aclEsc(this.t("acl_bill_lines"))}</h3><p class="note">${aclEsc(this.t("acl_bill_lines_how"))}</p>${this.billGrid().html(this.c.t, aclEsc, "of:acc:grid")}`;
     }
     else if (k === "claim") body = date + acct(["expense"]) + amount("acl_f_amount_plain") + this.field("aclWhat", "what", "acl_f_what", "text", "of_hint_reason");
     else if (k === "owner_in" || k === "drawings") body = date + amount("acl_f_amount_plain") + this.select("aclWay", "way", "acl_f_way", this.ways(false));
+    else if (k === "move") { const P = this.books.moneyPlaces().map((c) => [c, `${c} ${this.acctName(c)}`] as [string, string]), a = this.f["mvfrom"] ??= P.find(([c]) => c === "1020")?.[0] ?? P[0]?.[0] ?? ""; this.f["mvto"] ??= P.find(([c]) => c !== a)?.[0] ?? ""; body = `<p class="note">${aclEsc(this.t("ad_move_how"))}</p>` + date + this.select("aclMvFrom", "mvfrom", "ad_move_from", P) + this.select("aclMvTo", "mvto", "ad_move_to", P) + amount("acl_f_amount_plain") + ref; }
     else if (k === "payout") body = date + amount("acl_f_amount_plain") + this.field("aclFee", "fee", "acl_f_fee", "decimal", "of_hint_price");
     else if (k === "account") body = `<p class="note">${aclEsc(this.t("acl_accounts_how"))}</p>${this.gridOf("na").html(this.c.t, aclEsc, "of:acc:grid", this.naWhy)}${this.ownList()}`;
     else if (k === "opening") body = date + `<p class="note">${aclEsc(this.t("acl_opening_note"))}</p>` + this.journalLines();
@@ -251,7 +254,7 @@ export class AccView {
   }
   /** The journal lines as an editable table (account, debit, credit), or pasted from a spreadsheet; each row is checked on save. */
   private jlCols(): GridCol[] {
-    const chart = this.books.chart(), opts = Object.keys(chart).sort().map((k) => [k, `${k} ${this.acctName(k)}`] as [string, string]);
+    const chart = this.books.chart(), opts = Object.keys(chart).filter((k) => !this.books.closedAccts.includes(k)).sort().map((k) => [k, `${k} ${this.acctName(k)}`] as [string, string]);
     const many = this.kind === "journal" ? [{ key: "jno", label: "acl_f_jno", kind: "text", hint: "of_hint_qty" }, { key: "date", label: "acl_f_date", kind: "date", hint: "of_hint_date" }] as GridCol[] : [];
     // opening balances name each old invoice or bill: its number, date and due date, so it ages from the first day
     const inv = this.kind === "opening" ? [{ key: "invno", label: "acl_f_invoice", kind: "text", hint: "of_hint_invoice" }, { key: "invdate", label: "acl_f_inv_date", kind: "date", hint: "of_hint_date" }, { key: "invdue", label: "acl_f_due", kind: "date", hint: "of_hint_date" }] as GridCol[] : [];
@@ -293,7 +296,7 @@ export class AccView {
     if (old) (g as unknown as { pasted: string }).pasted = (old as unknown as { pasted: string }).pasted ?? "";
     this.grids[id] = g; return g;
   }
-  private accountChoices(types: readonly string[]): [string, string][] { const ch = this.books.chart(); return Object.keys(ch).filter((k) => types.includes(ch[k]!.type)).sort().map((k) => [k, `${k} ${this.acctName(k)}`]); }
+  private accountChoices(types: readonly string[]): [string, string][] { const ch = this.books.chart(); return Object.keys(ch).filter((k) => types.includes(ch[k]!.type) && !this.books.closedAccts.includes(k)).sort().map((k) => [k, `${k} ${this.acctName(k)}`]); }
   private billGrid(): DataGrid {
     return this.gridX("bln", [{ key: "item", label: "acl_f_item", kind: "text", hint: "of_hint_item" }, { key: "po", label: "acl_f_po", kind: "text", hint: "acl_hint_po" }, { key: "qty", label: "acl_f_qty", kind: "amount", hint: "of_hint_qty" },
       { key: "price", label: "acl_f_unit_price", kind: "amount", hint: "of_hint_price" }, { key: "account", label: "acl_f_account", kind: "choice", options: this.accountChoices(["expense", "asset"]) }], { account: this.f["account"] || "6000" });
@@ -654,7 +657,7 @@ export class AccView {
       ${this.books.entries.length ? this.outRow("acc_journal") : ""}
       ${led ? `<table class="of-table"><thead><tr><th>${aclEsc(this.t("of_col_date"))}</th><th>${aclEsc(this.t("of_col_record"))}</th><th>${aclEsc(this.t("of_col_what"))}</th><th class="of-num">${aclEsc(this.t("of_col_amount"))}</th><th class="of-num">${aclEsc(this.t("acl_running"))}</th></tr></thead><tbody>${led}</tbody></table>` : `<p class="note">${aclEsc(this.t("acl_no_moves"))}</p>`}${this.docsHtml()}${this.auditHtml()}`;
   }
-  private kindWord(kind: string): string { return kind.startsWith("making_") ? this.t("acl_e_making") : kind.startsWith("care_") ? this.t("of_page_st_care") : kind.startsWith("adj_") ? this.t(kind === "adj_accrual_back" ? "acl_e_accrual_back" : `acl_adj_${kind.slice(4)}`) : this.t(`acl_e_${kind}`); }
+  kindWord(kind: string): string { return kind.startsWith("making_") ? this.t("acl_e_making") : kind.startsWith("care_") ? this.t("of_page_st_care") : kind.startsWith("adj_") ? this.t(kind === "adj_accrual_back" ? "acl_e_accrual_back" : `acl_adj_${kind.slice(4)}`) : this.t(`acl_e_${kind}`); }
   private grid(head: readonly string[], rows: string[][], num: readonly number[] = []): string {
     const wide = head.length > 4 ? " acl-wide" : "";
     return `<div class="acl-wrap${wide}"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${aclEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${aclEsc(this.t(head[i] ?? ""))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -861,7 +864,7 @@ export class AccView {
   }
   private receiptsGrid(): DataGrid {
     return this.gridX("rc", [{ key: "date", label: "acl_f_date", kind: "date", hint: "of_hint_date" }, { key: "customer", label: "acl_f_customer", kind: "text", hint: "of_hint_customer" }, { key: "amount", label: "acl_f_amount_plain", kind: "amount", hint: "of_hint_price" },
-      { key: "invoices", label: "acl_f_invoices_paid", kind: "text", hint: "of_hint_invoice" }, { key: "ref", label: "acl_f_ref", kind: "text", hint: "of_hint_invoice" }, { key: "way", label: "acl_f_way", kind: "choice", options: this.ways(false) }], { way: "bank" }, 1);
+      { key: "invoices", label: "acl_f_invoices_paid", kind: "text", hint: "of_hint_invoice" }, { key: "ref", label: "acl_f_ref", kind: "text", hint: "of_hint_invoice" }, { key: "way", label: "acl_f_way", kind: "choice", options: [...this.ways(false), ["cheque", this.t("acl_way_cheque")]] }], { way: "bank" }, 1);
   }
   /** Saves every filled row of a typing table through one action; rows with a problem stay with their reason. */
   private saveRows(id: string, g: DataGrid, one: (r: Record<string, string>) => Result): Result {
@@ -1282,6 +1285,11 @@ export class AccView {
     this.naWhy = why;
     this.note = why.length ? { ok: false, text: this.t(why[0] ?? "acl_why_name") } : added ? { ok: true, text: added === 1 ? this.t("acl_ok_account") : this.t("acl_accounts_added", { n: added }) } : { ok: false, text: this.t("acl_why_name") };
   }
+  /** An earlier entry as a new journal, dated today: its accounts, names and amounts are filled in and nothing is saved yet. */
+  copyEntry(id: string): void {
+    const e = this.books.entries.find((x) => x.id === id); if (!e) return; const d = this.c.decimals ?? 2, plain = (n: number): string => (n ? (n / 10 ** d).toFixed(d) : ""), shut = this.books.closedAccts;
+    this.kind = "journal"; this.jlWhy = []; this.jl.rows = e.lines.map(([a, x, y], i) => ({ jno: "1", date: this.c.today, account: shut.includes(a) ? "" : a, party: e.lp?.[i] || (ACC_PARTY_ACCOUNTS.includes(a) ? e.party : ""), debit: plain(x), credit: plain(y) })); this.f["date"] = this.c.today; this.f["ref"] = e.ref; this.shown = ""; this.note = { ok: true, text: this.t("ad_ok_copy", { n: e.no }) };
+  }
   private save(): void {
     if (this.kind === "account") { this.saveAccounts(); return; }
     if (this.kind === "sale") { this.saveSales(); return; }
@@ -1290,6 +1298,7 @@ export class AccView {
     const money = (x: number | null): x is number => x !== null && x > 0;
     let r: Result;
     switch (this.kind) {
+      case "move": r = !money(n) ? { ok: false, why: "acl_why_amount", id: null } : L.moveMoney({ date: f["date"] ?? "", from: f["mvfrom"] ?? "", to: f["mvto"] ?? "", amount: n, ref: f["ref"] ?? "", by }); break;
       case "expense": r = !money(n) || bp < 0 ? { ok: false, why: "acl_why_amount", id: null } : L.expense({ date: f["date"] ?? "", account: f["account"] ?? "", net: n, taxBp: bp, way, ref: f["ref"] ?? "", by }); break;
       case "bill": {
         const rows = this.billGrid().filled(), lines = rows.map((x) => ({ item: x["item"] ?? "", po: x["po"] ?? "", qty: this.qty(x["qty"]) ?? -1, price: this.minor(x["price"]) ?? -1, account: x["account"] ?? f["account"] ?? "6000" }));
@@ -1353,6 +1362,8 @@ export class AccView {
     if (rest.startsWith("grid:") && this.grids[rest.split(":")[1] ?? ""]) { this.grids[rest.split(":")[1]!]!.input(rest.slice(5), value); return true; }
     if (rest.startsWith("grid:")) { const g = rest.startsWith("grid:bl:") ? this.gridOf("bl") : rest.startsWith("grid:na:") ? this.gridOf("na") : this.gridOf("jl"); g.input(rest.slice(5), value); return true; }
     this.f[rest] = value;
+    if (this.kind === "bill" && (rest === "account" || rest === "tax")) this.f["billown"] = "1";   // the person's own choice stays
+    if (this.kind === "bill" && rest === "supplier" && !this.f["billown"]) { const u = this.books.usualFor(value); if (u) { this.f["account"] = u.account; this.f["tax"] = String(u.taxBp / 100); this.f["billusual"] = value; } else if (this.f["billusual"]) { delete this.f["account"]; delete this.f["tax"]; delete this.f["billusual"]; } }
     return true;
   }
   /** Accounts the page names (for the word packs): every chart account has its own words. */

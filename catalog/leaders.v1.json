@@ -387,6 +387,27 @@
      "lynkomni": "LynkAssist's agents read cost centres and budget variances and draft simulations and budget moves as the person they act for, with that person's rights; running or posting a cycle is never an agent's tool",
      "built": true,
      "where": "ts/src/agentlive.ts agControllingDoor; catalog/agents.v1.json acc_* tools (v0.215.0)"
+    },
+    {
+     "id": "everyday_entries",
+     "leader": "Everyday bookkeeping programs let a person find any entry, write notes on it, copy it, change the account of many entries at once, rename, close and merge accounts, record money moved between own accounts, and split, leave out or undo a bank line",
+     "lynkomni": "All of these on three pages; the old entry stays as written and one new entry moves the amount after a second person says yes; bank lines that look doubled and the two sides of one own move are shown by themselves",
+     "built": true,
+     "where": "ts/src/accday.ts, accdayview.ts (acc_find, acc_accounts, acc_sort); acclive.ts moveMoney, recodeMany, joinAccounts, splitFromBank, leaveOut, confirmMove; ts/test/accday.test.ts"
+    },
+    {
+     "id": "everyday_reports",
+     "leader": "Everyday bookkeeping programs show profit on a cash basis, months side by side, reports a person puts together, key figures with their meaning, notes in a report, one page for each customer or supplier and the year's payments for each supplier",
+     "lynkomni": "All of these on five pages; the cash way counts an invoice bit by bit as it is paid, and a bridge from the books to the money adds up exactly; every amount opens its entries or takes a note; key figures show what they are worked out from and carry the person's own aim; the yearly amount for the tax office is the business's own, never guessed",
+     "built": true,
+     "where": "ts/src/accrep.ts, accrepview.ts (acc_months, acc_own, acc_keys, acc_party, acc_year); glreport.ts saveOwn, noteFigure; ts/test/accrep.test.ts"
+    },
+    {
+     "id": "paper_and_cards",
+     "leader": "Everyday bookkeeping programs write, number, print and stop cheques, take cash and cheques to the bank as one deposit with a slip, keep a business credit card with its own statement, remember a supplier's usual account and tax, keep the bank's own statement with the reconciliation and show an accountant all clients in one list",
+     "lynkomni": "All of these; a cheque is in the books only once a second person signed it and its number is used once, a returned cheque inside a deposit is found again, a card number is refused, and an accountant sees a business only while it lets him in, with every look written there",
+     "built": true,
+     "where": "ts/src/acclive.ts writeCheque, makeDeposit, addCard, usualFor; accclients.ts; accdeskview.ts (acc_cheques, acc_deposit, acc_cards, acc_clients); ts/test/accdesk.test.ts"
     }
    ],
    "tasks_target": 20,

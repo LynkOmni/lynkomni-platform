@@ -32,6 +32,10 @@ export interface SavedView { id: string; owner: string; name: string; page: stri
 /** One bulk action: what it did to each record, so it can be undone as one step. */
 export interface BulkOp { id: string; kind: string; by: string; at: string; items: string[]; undone: { by: string; at: string } | null }
 /** One import: its kind, the key (fingerprint of its rows), what joined, and whether it was undone. */
+/** A report a person puts together: lines of accounts, a sum since the last heading, a sum of all, or one line as a share of another. */
+export interface OwnReport { id: string; name: string; by: string; at: string; basis: "books" | "cash"; step: number; n: number; rows: { kind: "head" | "accounts" | "sum" | "all" | "share"; label: string; codes?: string[]; a?: number; b?: number }[] }
+/** A note beside a figure: which report, which period, which line. */
+export interface FigNote { key: string; text: string; by: string; at: string }
 export interface ImportLog { id: string; kind: string; key: string; ids: string[]; by: string; at: string; undone: { by: string; at: string } | null }
 
 const RP_DAY = 86400000;
@@ -167,11 +171,23 @@ export class GlReports {
   }
   markImportUndone(id: string, by: string): void { const i = this.imports.find((x) => x.id === id); if (i) i.undone = { by, at: this.now() }; }
 
-  toJSON(): unknown { return { runs: this.runs, budgets: this.budgets, views: this.views, bulk: this.bulk, imports: this.imports, seq: this.seq }; }
+  own: OwnReport[] = []; figNotes: FigNote[] = []; aims: Record<string, { most: boolean; value: number }> = {}; year: { limit: number | null; out: string[]; count: "paid" | "billed" } = { limit: null, out: [], count: "paid" };
+  /** Keeps a report a person put together; a report with the same id is replaced only by the person who made it. */
+  saveOwn(o: Omit<OwnReport, "id" | "by" | "at">, by: string, id = ""): RepResult {
+    if (!o.name.trim()) return rNo("cpq_why_name"); if (!o.rows.some((r) => r.kind === "accounts" && r.codes?.length)) return rNo("ak_why_rows"); if (o.rows.some((r) => !r.label.trim())) return rNo("ak_why_label");
+    if (o.rows.some((r, i) => r.kind === "share" && ![r.a, r.b].every((x) => x !== undefined && x >= 0 && x < i && ["accounts", "sum", "all"].includes(o.rows[x]!.kind)))) return rNo("ak_why_share"); if (![1, 3, 12].includes(o.step) || !Number.isInteger(o.n) || o.n < 1 || o.n > 12) return rNo("acl_why_state");
+    const was = this.own.find((x) => x.id === id); if (id && (!was || was.by !== by)) return rNo("ak_why_not_yours"); if (this.own.some((x) => x.id !== id && x.name.trim().toLowerCase() === o.name.trim().toLowerCase())) return rNo("ak_why_same_name");
+    const r: OwnReport = { ...o, name: o.name.trim(), rows: o.rows.map((x) => ({ ...x, label: x.label.trim() })), id: id || this.next("or"), by, at: this.now() }; this.own = was ? this.own.map((x) => (x.id === id ? r : x)) : [...this.own, r]; return rYes(r.id);
+  }
+  dropOwn(id: string, by: string): RepResult { const r = this.own.find((x) => x.id === id); if (!r) return rNo("acl_why_state"); if (r.by !== by) return rNo("ak_why_not_yours"); this.own = this.own.filter((x) => x.id !== id); return rYes(id); }
+  noteFigure(key: string, text: string, by: string): RepResult { if (!text.trim()) return rNo("ad_why_note"); this.figNotes.push({ key, text: text.trim().slice(0, 500), by, at: this.now() }); return rYes(key); }
+  dropFigNote(i: number, by: string): RepResult { const n = this.figNotes[i]; if (!n) return rNo("acl_why_state"); if (n.by !== by) return rNo("ad_why_own_note"); this.figNotes.splice(i, 1); return rYes(n.key); }
+  toJSON(): unknown { return { own: this.own, figNotes: this.figNotes, aims: this.aims, year: this.year, runs: this.runs, budgets: this.budgets, views: this.views, bulk: this.bulk, imports: this.imports, seq: this.seq }; }
   load(d: Record<string, unknown>): void {
     const self = this as unknown as Record<string, unknown>;
-    for (const k of ["runs", "views", "bulk", "imports"]) if (Array.isArray(d[k])) self[k] = d[k];
+    for (const k of ["runs", "views", "bulk", "imports", "own", "figNotes"]) if (Array.isArray(d[k])) self[k] = d[k];
     if (d["budgets"] && typeof d["budgets"] === "object") this.budgets = d["budgets"] as Record<string, Record<string, number>>;
+    if (d["aims"] && typeof d["aims"] === "object") this.aims = d["aims"] as GlReports["aims"]; if (d["year"] && typeof d["year"] === "object") this.year = d["year"] as GlReports["year"];
     if (Number.isSafeInteger(d["seq"])) this.seq = d["seq"] as number;
   }
 }
