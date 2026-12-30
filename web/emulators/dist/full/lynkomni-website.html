@@ -2,7 +2,7 @@
 <html lang="en" data-view="site">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jHUSDe4VpKv7/1cPGv8L2UKtrQrrTGgfP0KXSnKjBUU=' 'sha256-Nvsanya6P8n0rPN26NMRpmHwHPWQkV2IH1jZnxXAxzg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-twhwPMHRnjJjo2YlkxCkFP9ndtE8VFYp3QWXL9SN4Ug=' 'sha256-Nvsanya6P8n0rPN26NMRpmHwHPWQkV2IH1jZnxXAxzg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -14725,11 +14725,11 @@ const orbitLook = (L) => ({ t: (k, v) => t(k, v), money: (c) => usd(c, L.locale)
 const orbitHere = () => DATA.site.products.find((p) => (p.page === S.path || p.family === DATA.site.templates?.find((x) => x.path === S.path)?.family) && p.tiers.includes("plus") && !p.soon)?.family;
 let MIX_SOON = false;
 const MIX_WAIT = () => `<div class="ob-mixer">${skeletonHtml("table", t("loading"), 8)}</div>`, mixNow = (o) => ORBIT.mixer(o, DATA.site.groups.map((g) => ({ id: g.id, name: t(`ws_g_${g.id}`), families: g.families })));
-function mixSoon() { requestAnimationFrame(() => setTimeout(() => { if (!MIX_SOON)
+function mixSoon() { requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { if (!MIX_SOON)
     return; MIX_SOON = false; const mix = $("#screen").querySelector(".ob-mixer"); if (mix && S.path === "/pricing" && lateReady()) {
     mix.outerHTML = mixNow(orbitLook(lookNow()));
     ORBIT.wire($("#screen"));
-} })); }
+} }))); }
 const orbitNow = (L) => {
     if (lateReady()) {
         const o = orbitLook(L);
@@ -14916,8 +14916,8 @@ function open(path, scroll) {
     draw();
     if (MIX_SOON)
         mixSoon();
-    $("#main")?.focus({ preventScroll: true });
-    restoreScroll(scroll);
+    queueMicrotask(() => { if (S.path !== path)
+        return; $("#main")?.focus({ preventScroll: true }); restoreScroll(scroll); });
 }
 let RESTORE = 0;
 function restoreScroll(to) {
@@ -14944,7 +14944,7 @@ function goPart(to) { const [path = "/", part] = to.split("#"); if (path === NEW
         d.open = true;
 } if (part) {
     const show = () => document.getElementById(part)?.scrollIntoView({ block: "start" });
-    show();
+    queueMicrotask(show);
     setTimeout(show, 250);
 } }
 function bar() {
