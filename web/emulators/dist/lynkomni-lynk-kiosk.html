@@ -1069,6 +1069,12 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .rm-seat.rm-on { border-style: solid; border-color: var(--brand-ink); background: var(--brand-subtle); }
 .rm-seat[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--brand-ink); }
 .rm-many { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 16px; margin-block: 8px; }
+/* A day of flights: one lane for each aircraft, the hours from left to right; the list under it says the same in words. */
+.vf-lane { display: grid; gap: 6px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .vf-lane:last-child { border-block-end: 0; }
+.vf-bars { position: relative; block-size: 28px; border-radius: var(--radius-small); background: var(--bg-subtle); overflow: hidden; } .vf-bars s, .vf-bars i { position: absolute; inset-block: 0; inset-inline-start: calc(var(--at) * 100%); }
+.vf-bars s { inline-size: 1px; background: var(--border-strong); opacity: .5; } .vf-bars i { inset-block: 5px; inline-size: calc(var(--long) * 100%); min-inline-size: 4px; border-radius: 4px /* a drawn bar */; background: var(--brand-primary); }
+.of-form .acl-acts > .secondary[aria-pressed="true"] { border-color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); background: var(--brand-subtle); } .of-form .acl-acts > .secondary[aria-pressed="true"]::before { content: "\2713"; margin-inline-end: 6px; }
+.vf-bars i.done { background: var(--status-success-border); } .vf-bars i.bad { background: var(--status-danger-border); } .vf-bad { color: var(--status-danger-text); font-weight: 600; }
 
 /* The code to LynkOmni's suggestion form on shared screens (ts/src/ideasqr.ts): always dark on white, so every camera reads it; never on somebody's own phone. */
 .fk-qr { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); text-align: start; } .fk-qr svg { flex: none; inline-size: 88px; block-size: 88px; display: block; color: black; background: white; border-radius: var(--radius-small); } .fk-qr path { fill: currentColor; } .fk-qr p { margin: 0; flex: 1; min-inline-size: 0; overflow-wrap: anywhere; color: var(--text-primary); }
