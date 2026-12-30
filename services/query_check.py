@@ -19,7 +19,7 @@ import zlib
 import zoneinfo
 
 from services import query as Q
-from services.query_keep import Refused
+from services.query_keep import Refused, _today
 
 WORKER = os.path.join(Q.ROOT, "services", "workers", "query_check.mjs")
 WHOLE = {"seconds": 900, "memory": 4096}          # the one job that looks at all pages of a website together
@@ -117,7 +117,7 @@ class QueryCheck:
         create table if not exists qy_inside(owner text, site text, address text, target text, words text, primary key(owner, site, address, target));
         create table if not exists qy_print(owner text, site text, address text, kept text, primary key(owner, site, address)) without rowid;
         create table if not exists qy_own(id integer primary key, owner text, site text, address text, path text, day text, what text, was text, now text);
-        create table if not exists qy_aside(owner text, site text, id text, page text, why text, who text, at integer, primary key(owner, site, id, page));
+        create table if not exists qy_aside(owner text, site text, id text, page text, why text, who text, at integer, until text not null default '', primary key(owner, site, id, page));
         create table if not exists qy_rule(id integer primary key, owner text, site text, part text, how text, words text, at integer, seen integer default 0, unique(owner, site, part, how, words));
         create table if not exists qy_taken(owner text, site text, rule integer, address text, value text, primary key(owner, site, rule, address)) without rowid;
         create table if not exists qy_slip(owner text, site text, word text, near text, path text, n integer, primary key(owner, site, word)) without rowid;
@@ -842,17 +842,28 @@ class QueryCheck:
             why = " ".join(d["why"].split())
             if not why or len(why) > R["letters"]: raise Refused("not_complete")
             if s.db.execute("select count(*) from qy_aside where owner=? and site=? and not (id=? and page=?)", (owner, site, i, page)).fetchone()[0] >= R["most"]: raise Refused("plan_limit")
-            s.db.execute("insert or replace into qy_aside values(?,?,?,?,?,?,?)", (owner, site, i, page, why, s.q.keep.by, at))
+            till = d.get("until") or ""
+            if till and (not re.fullmatch(r"\d{4}-\d\d-\d\d", till) or not _today(now) < till <= _today(now + R["days_most"] * Q.DAY)): raise Refused("not_complete")
+            s.db.execute("insert or replace into qy_aside values(?,?,?,?,?,?,?,?)", (owner, site, i, page, why, s.q.keep.by, at, till))
         elif not s.db.execute("delete from qy_aside where owner=? and site=? and id=? and page=?", (owner, site, i, page)).rowcount: raise Refused("not_found")
+        s._aside_again(owner, site, i); return site
+
+    def _aside_again(s, owner, site, i):
         off = s._off(owner, site)
         for p, st in s.db.execute("select page, state from qy_found where owner=? and site=? and id=? and state<>'fixed'", (owner, site, i)).fetchall():
             s.db.execute("update qy_found set state=? where owner=? and site=? and page=? and id=?", ("aside" if off(p, i) else "open", owner, site, p, i))
-        s._health(owner, site); return site
+        s._health(owner, site)
+
+    def aside_day(s, owner, t):
+        """What was set aside until a day counts again from that day on."""
+        l = s.db.execute("select rowid, site, id from qy_aside where owner=? and until<>'' and until<=?", (owner, _today(t))).fetchall()
+        for r, site, i in l: s.db.execute("delete from qy_aside where rowid=?", (r,)); s._aside_again(owner, site, i)
+        s.db.commit()
 
     def asides(s, owner, site):
         """What is set aside, the newest first, and on how many pages it stands now."""
         many = lambda i, p: s.db.execute("select count(*) from qy_found where owner=? and site=? and id=? and (?='' or page=?) and state='aside'", (owner, site, i, p, p)).fetchone()[0]
-        return [{"id": i, "page": p, "why": w, "who": n, "day": Q.time.strftime("%Y-%m-%d", Q.time.gmtime(at)), "n": many(i, p)} for i, p, w, n, at in s.db.execute("select id, page, why, who, at from qy_aside where owner=? and site=? order by at desc, id, page", (owner, site)).fetchall()]
+        return [{"id": i, "page": p, "why": w, "who": n, "day": Q.time.strftime("%Y-%m-%d", Q.time.gmtime(at)), "n": many(i, p), "until": u} for i, p, w, n, at, u in s.db.execute("select id, page, why, who, at, until from qy_aside where owner=? and site=? order by at desc, id, page", (owner, site)).fetchall()]
 
     def _clear(s, owner, site):
         for x in ("qy_part", "qy_part_found", "qy_listed"): s.db.execute(f"delete from {x} where owner=? and run in (select id from qy_run where owner=? and site=? and ended is not null)", (owner, owner, site))

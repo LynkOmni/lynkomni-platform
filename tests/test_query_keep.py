@@ -48,6 +48,13 @@ class Keep(unittest.TestCase):
         for bad in (["news", "news"], ["secret"], "news", [1]): self.assertEqual(go("Ama", "owner", bad), "not_complete", bad)
         self.assertEqual(go("Ama", "owner", []), "accepted"); self.assertEqual(self.k.home("m", "Ama"), []); self.assertEqual(len(self.k.history("m")), before); self.q.forget("m"); self.assertEqual(self.k.home("m", "Lina"), [])
 
+    def test_parts_a_person_keeps_at_hand(self):
+        n = [0]
+        def go(who, parts, at=T): n[0] += 1; r = self.k.apply("m", who, "viewer", who, [{"seq": n[0], "at": at, "kind": "pins", "data": {"parts": parts}}], T)[0]; return r["why"] or r["state"]
+        before = len(self.k.history("m")); self.assertEqual(go("Lina", ["site:qy_twin", "ranks:qy_vy"]), "accepted"); self.assertEqual((self.k.pins("m", "Lina"), self.k.pins("m", "Ama")), (["site:qy_twin", "ranks:qy_vy"], [])); self.assertEqual(go("Lina", [], T - 5), "newer_kept")
+        for bad in (["site:qy_a"] * 2, ["qy_a"], ["site:<b>"], "x", [f"site:qy_{i}" for i in range(7)]): self.assertEqual(go("Lina", bad), "not_complete", bad)
+        self.assertEqual(len(self.k.history("m")), before); self.q.forget("m"); self.assertEqual(self.k.pins("m", "Lina"), [])
+
     def test_both_prices_of_a_click_and_how_many_advertise(self):
         row = lambda *x: self.go("figures", {"source": "planner_file", "rows": [["rye", 90, *x]]})
         self.assertEqual([row("2026-12-01", 80, 20, 1), row("2026-11-01", 70, 10, 3)], ["accepted"] * 2); self.assertEqual({k: v for k, v in self.k.figures("m", "rye")[0].items() if k in ("price", "low", "comp")}, {"price": 80, "low": 20, "comp": 1}, "an older file never replaces a newer one")
@@ -77,7 +84,7 @@ class Keep(unittest.TestCase):
     def test_what_a_device_sends_is_what_the_cloud_takes(self):
         self.p.billing.tier = lambda o, f: "pro"; l = json.load(open(os.path.join(ROOT, "contract", "vectors", "query-changes.v1.json"), encoding="utf-8"))["changes"]
         self.k.q.write.writer = SandboxTextWriter(); self.k.q.site.faces("shop", "ama-cafe.example", [{"address": "https://ama-cafe.example/rye", "title": "Rye", "desc": "", "h1": "Rye bread in Kigali every day", "status": 200, "hops": 0, "hidden": False}])
-        self.assertEqual({x["state"] for x in self.k.apply("shop", "Ama", "owner", "phone", l, T)}, {"accepted"}); self.assertEqual({c["kind"] for c in l}, set(K.KINDS) - {"cites", "cites_out", "cap", "refollow", "askwho", "tagrule", "carry", "watching", "stall", "stall_out", "view", "view_out", "view_tell", "view_seen", "aim", "site_rest", "soon", "half", "matter", "daily", "wish", "wish_out", "lookat", "board", "board_out", "show_out", "pass_out", "advertiser", "apart", "writing", "writing_out", "home", "scope", "rule", "rule_out", "bunch", "bunch_out", "aside", "unfollow", "counter", "harm", "near", "client_send", "client_out", "guest_out", "decided", "cut", "looked"})
+        self.assertEqual({x["state"] for x in self.k.apply("shop", "Ama", "owner", "phone", l, T)}, {"accepted"}); self.assertEqual({c["kind"] for c in l}, set(K.KINDS) - {"pins", "cites", "cites_out", "cap", "refollow", "askwho", "tagrule", "carry", "watching", "stall", "stall_out", "view", "view_out", "view_tell", "view_seen", "aim", "site_rest", "soon", "half", "matter", "daily", "wish", "wish_out", "lookat", "board", "board_out", "show_out", "pass_out", "advertiser", "apart", "writing", "writing_out", "home", "scope", "rule", "rule_out", "bunch", "bunch_out", "aside", "unfollow", "counter", "harm", "near", "client_send", "client_out", "guest_out", "decided", "cut", "looked"})
         self.assertEqual([c["websites"] for c in self.k.clients("shop")], [["hill.example"]]); self.assertEqual([g["kind"] for g in self.k.goals("shop", T)], ["visits"]); self.assertEqual(self.k.figures("shop", "mandazi")[0]["value"], 1300)
 
     def test_who_may_and_who_is_never_let(self):

@@ -226,6 +226,7 @@
      "report",
      "web"
     ],
+    "pins": [],
     "boards": [],
     "matters": {},
     "daily": [],
@@ -348,7 +349,8 @@
       "why": "We do not use social media",
       "who": "Ama",
       "day": "2026-12-25",
-      "n": 3
+      "n": 3,
+      "until": ""
      }
     ],
     "tones": [
@@ -2946,6 +2948,7 @@
     ],
     "said_no": [],
     "home": [],
+    "pins": [],
     "boards": [],
     "matters": {},
     "daily": [],
@@ -3044,7 +3047,8 @@
       "why": "We do not use social media",
       "who": "",
       "day": "2026-12-25",
-      "n": 3
+      "n": 3,
+      "until": ""
      }
     ],
     "tones": [
@@ -4936,6 +4940,7 @@
     "rival_words": [],
     "said_no": [],
     "home": [],
+    "pins": [],
     "boards": [],
     "matters": {},
     "daily": [],

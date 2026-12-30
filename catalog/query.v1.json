@@ -3591,6 +3591,7 @@
   "rule": "While LynkQuery's switch stands on look only or off (catalog/switches.v1.json): visits that come in are held and counted afterwards on their own day, customers' websites go on with what was given last, the robot visits nobody, automations wait and run once, devices and servers send again, and apps get the time to try again. Days on which the service itself stood still never count as a fall in visits."
  },
  "set_aside": {
+  "days_most": 730,
   "most": 500,
   "letters": 200,
   "rule": "An owner or a manager may set a finding aside, for one page or for the whole website, with the reason. It no longer counts in the health, in what is new or back, or in what LynkAssist drafts, and stands in a list of its own until somebody counts it again. What the check finds does not change: a page that hides itself from search is still told as hidden."
@@ -3881,6 +3882,10 @@
   "days": 30,
   "most": 10,
   "rule": "Any website looked at once without adding it: its front page and up to nineteen pages the front page links to, read politely, only where its robots file allows it, each a page of the month's plan. Its health is worked out by the same checks as for own pages. Only the results are kept, for thirty days, never the pages' text; nothing is followed afterwards."
+ },
+ "pins": {
+  "most": 6,
+  "rule": "Each person may keep up to six parts of the service at hand on every page. Nobody else sees them, and a part opens only for somebody who may see its page."
  },
  "home": {
   "boards_most": 10,

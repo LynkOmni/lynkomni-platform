@@ -3,6 +3,7 @@ and the robots file, judges with the same checks as the screens, and says what i
 import datetime as dt
 import gzip
 import json
+import time
 import os
 import subprocess
 import sys
@@ -73,6 +74,13 @@ class Check(unittest.TestCase):
         x("insert into qy_writing values('m',?,'rye bread','2026-12','/rye','Ama',?,'')", (SITE, day(0))); m = made(); self.assertEqual((m["live"], m["pages"]), ({"all": 1, "rows": [["/rye", "title"]]}, {"all": 1, "rows": [["rye bread", "/rye"]]}))
         self.w.pages["/rye"] = self.w.pages["/rye"].replace(b"<h1>", b"<h2>").replace(b"</h1>", b"</h2>"); self.run_all(); self.assertEqual(self.c.report("m", SITE)["last"]["back"], len(came)); self.assertEqual(made()["gone"]["all"], 0, "what came back was not done"); self.assertEqual(len(self.c.report("m", SITE)["history"]), 4)
         row = next(r for r in self.c.rows("m") if r["id"] == f"{one} {AT}/rye"); self.assertEqual((row["state"], row["came_back"]), ("open", 1)); self.assertGreater(row["first_seen"], T)
+
+    def test_a_finding_set_aside_until_a_day(self):
+        self.q.keep.apply("m", "Ama", "owner", "x", [], T); n = [0]; self.run_all(); one = self.c.report("m", SITE)["findings"][0]; health = self.c.report("m", SITE)["last"]["health"]; day = lambda d: time.strftime("%Y-%m-%d", time.gmtime(T + d * 86400))
+        def do(until): n[0] += 1; return self.q.keep.apply("m", "Ama", "owner", "phone", [{"seq": n[0], "at": T + n[0], "kind": "aside", "data": {"site": SITE, "id": one["id"], "page": "", "why": "New shop in spring", "on": True, "until": until}}], T + 900)[0]["why"]
+        for bad in (day(0), day(-1), day(800), "soon", 7): self.assertEqual(do(bad), "not_complete", bad)
+        self.assertIsNone(do(day(10))); self.assertEqual(self.c.asides("m", SITE)[0]["until"], day(10)); self.assertGreater(self.c.report("m", SITE)["last"]["health"], health)
+        self.c.aside_day("m", T + 9 * 86400); self.assertEqual(len(self.c.asides("m", SITE)), 1); self.c.aside_day("m", T + 10 * 86400); self.assertEqual((self.c.asides("m", SITE), self.c.report("m", SITE)["last"]["health"]), ([], health)); self.assertIn(one["id"], {f["id"] for f in self.c.report("m", SITE)["findings"]})
 
     def test_a_finding_set_aside_no_longer_counts(self):
         """The health is worked out by hand from the findings: high 5, medium 2, low 1, taken from what was asked."""

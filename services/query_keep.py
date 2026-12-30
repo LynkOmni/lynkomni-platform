@@ -20,7 +20,7 @@ WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
 LAND = r"([A-Z]{2}(:[^\W_][^:\n@<>]{0,39})?)?"                  # a country, or a city or region in it: "RW:Kigali"
-KINDS = {"cites": "research", "cites_out": "research", "cap": "approve", "refollow": "research", "home": "read", "scope": "approve", "rule": "research", "rule_out": "research", "bunch": "research", "bunch_out": "research", "view": "research", "view_out": "research", "view_tell": "research", "view_seen": "research", "aim": "research", "site_rest": "connect", "soon": "approve", "half": "draft", "matter": "research", "daily": "draft", "watching": "research", "askwho": "research", "tagrule": "research", "carry": "research", "wish": "research", "wish_out": "research", "lookat": "research", "board": "research", "board_out": "research", "apart": "research", "aside": "approve", "cut": "connect", "looked": "research", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "show_out": "approve", "pass_out": "research", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "advertiser": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "stall": "research", "stall_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "writing": "research", "writing_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
+KINDS = {"pins": "read", "cites": "research", "cites_out": "research", "cap": "approve", "refollow": "research", "home": "read", "scope": "approve", "rule": "research", "rule_out": "research", "bunch": "research", "bunch_out": "research", "view": "research", "view_out": "research", "view_tell": "research", "view_seen": "research", "aim": "research", "site_rest": "connect", "soon": "approve", "half": "draft", "matter": "research", "daily": "draft", "watching": "research", "askwho": "research", "tagrule": "research", "carry": "research", "wish": "research", "wish_out": "research", "lookat": "research", "board": "research", "board_out": "research", "apart": "research", "aside": "approve", "cut": "connect", "looked": "research", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "show_out": "approve", "pass_out": "research", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "advertiser": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "stall": "research", "stall_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "writing": "research", "writing_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
 
 # One thing that two people may change while one of them is offline: the later change stays, whatever arrives last. Each kind names what makes
 # it one thing; taking away and adding are changes of the same thing. Facts, goals and fixes keep their own day or state.
@@ -86,7 +86,7 @@ _back = lambda day, n: (dt.date.fromisoformat(day) - dt.timedelta(days=n)).isofo
 
 
 class QueryKeep:
-    TABLES = ("qy_cap", "qy_word", "qy_wordday", "qy_letgo", "qy_tag", "qy_tagrule", "qy_limit", "qy_home", "qy_board", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known", "qy_last")
+    TABLES = ("qy_cap", "qy_word", "qy_wordday", "qy_letgo", "qy_tag", "qy_tagrule", "qy_limit", "qy_home", "qy_pin", "qy_board", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known", "qy_last")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
@@ -105,6 +105,7 @@ class QueryKeep:
         create table if not exists qy_tagrule(owner text, site text, tag text, rule text, n integer, primary key(owner, site, tag)) without rowid;
         create table if not exists qy_tag(owner text, site text, word text, tag text, primary key(owner, site, word, tag));
         create table if not exists qy_board(owner text, name text, cards text, by_who text, at integer, primary key(owner, name));
+        create table if not exists qy_pin(owner text, person text, parts text, at integer, primary key(owner, person));
         create table if not exists qy_home(owner text, person text, cards text, at integer, primary key(owner, person));
         create table if not exists qy_limit(owner text, site text, places integer, part text default '', least integer default 0, primary key(owner, site));
         create table if not exists qy_seat(owner text, site text, word text, place_x10 integer, primary key(owner, site, word));
@@ -129,7 +130,7 @@ class QueryKeep:
                 if who == "LynkAssist" or role not in REG["roles"][KINDS[c["kind"]]]: raise Refused("not_allowed")
                 s.by = who; when = min(t, c["at"]) if _whole(c.get("at")) else t; s._one(owner, c["kind"], c["data"], when)
                 about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.near, s.q.check, s.q.begin, s.q.see, s.q.write, s.q.site, s.q.harm, s.q.leave, s.q.guests, s.q.show, s.q.share) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], when, t)
-                if c["kind"] != "home": s.db.execute("insert into qy_log(owner, at, who, what, about) values(?,?,?,?,?)", (owner, t, who, "site_kept" if c["kind"] == "site_out" and not c["data"]["on"] else c["kind"], about))
+                if c["kind"] not in ("home", "pins"): s.db.execute("insert into qy_log(owner, at, who, what, about) values(?,?,?,?,?)", (owner, t, who, "site_kept" if c["kind"] == "site_out" and not c["data"]["on"] else c["kind"], about))
             except (Refused, KeyError, TypeError, AttributeError) as e:
                 s.db.execute("rollback to one")
                 state, why = "failed", str(e) if isinstance(e, Refused) else "not_complete"
@@ -147,6 +148,16 @@ class QueryKeep:
         last = s.db.execute("select at from qy_home where owner=? and person=?", (owner, s.who)).fetchone()
         if last and last[0] > at: raise Refused("newer_kept")
         s.db.execute("insert or replace into qy_home values(?,?,?,?)", (owner, s.who, json.dumps(c), at)); return ""
+
+    def _pins(s, owner, d, at, now):
+        """Parts of the service a person keeps at hand, by page and title key; for that person alone."""
+        c = d["parts"]
+        if not isinstance(c, list) or len(c) > REG["pins"]["most"] or not all(isinstance(x, str) and re.fullmatch(r"[a-z]{1,10}:qy_[a-z0-9_]{1,20}", x) for x in c) or len({*c}) != len(c): raise Refused("not_complete")
+        last = s.db.execute("select at from qy_pin where owner=? and person=?", (owner, s.who)).fetchone()
+        if last and last[0] > at: raise Refused("newer_kept")
+        s.db.execute("insert or replace into qy_pin values(?,?,?,?)", (owner, s.who, json.dumps(c), at)); return ""
+
+    def pins(s, owner, who): r = s.db.execute("select parts from qy_pin where owner=? and person=?", (owner, who)).fetchone(); return json.loads(r[0]) if r else []
 
     def home(s, owner, who): r = s.db.execute("select cards from qy_home where owner=? and person=?", (owner, who)).fetchone(); return json.loads(r[0]) if r else []
 

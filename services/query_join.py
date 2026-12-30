@@ -98,7 +98,7 @@ class QueryJoin:
 
     # ---- leaving
     def gone(s, business): s.q.forget(business)
-    def person_gone(s, person): s.q.guests.left(person); s.q.db.execute("delete from qy_home where person=?", (person,)); s.q.db.commit()
+    def person_gone(s, person): s.q.guests.left(person); s.q.db.execute("delete from qy_home where person=?", (person,)); s.q.db.execute("delete from qy_pin where person=?", (person,)); s.q.db.commit()
 
 
 def join(platform, visit=Q.fetch):

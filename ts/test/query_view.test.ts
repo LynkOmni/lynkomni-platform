@@ -98,3 +98,12 @@ test("own pages in Microsoft's AI answers beside the file before, one tap follow
   await v.file(new TextEncoder().encode("a,b\n1,2"), "cites"); assert.equal(v.note!.text, W["qy_mz_none"]); v.act("citesout:day:2026-12-03"); assert.equal(v.note!.ok, true); assert.ok(!q.cites(w.site).some((x) => x.kind === "day")); assert.equal(q.bringCites("Lina", w.site, { kind: "day", day: "2026-12-03", rows: [["2026-12-03", 1, null]] }).ok, false);
   v.act("go:ranks"); const h = plain(); assert.ok(h.includes(W["qy_vy"]!)); assert.match(h, /Visits: 212\. Before: 198\./); assert.match(h, /Visits: 604\. Before: 521\./);
 });
+test("a fault aside until a day, one fault to send on, parts kept at hand, and good and bad answers for each question", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, "").replace(/&#39;/g, "'"); v.act("go:site"); const n = q.asides(w.site).length;
+  v.act(/data-qy="(aside:\d+)"/.exec(v.draw())![1]!); v.f["sawhy"] = "New shop"; v.f["sauntil"] = "2020-01-01"; v.act("asidego"); assert.equal(v.note!.box, "sauntil"); assert.equal(q.asides(w.site).length, n);
+  v.f["sauntil"] = "2027-03-01"; v.act("asidego"); assert.equal(q.asides(w.site)[0]!.until, "2027-03-01"); assert.match(plain(), /New shop[^<]*Until: /); assert.equal(q.send().find((c) => c.kind === "aside")!.data["until"], "2027-03-01");
+  const f = w.findings.find((x) => !q.isAside(w.site, x.id, x.page) && !x.page.startsWith("https://your-page"))!; v.f["zykind"] = f.id; const h = plain(); assert.ok(h.includes(W["qy_zy"]!)); assert.ok(h.slice(h.indexOf(W["qy_zy_sub"]!)).includes(f.page));
+  v.f["jwfind"] = "one fault send"; v.act("jump"); const i = /data-qy="pin:(\d+)"/.exec(v.draw())![1]!; v.act(`pin:${i}`); assert.deepEqual(q.pins("Ama"), ["site:qy_zy"]); v.act("go:home"); assert.match(plain(), /data-qy="pinto:site:qy_zy"/); v.act("pinto:site:qy_zy"); assert.deepEqual([v.page, v.jumped], ["site", W["qy_zy"]]);
+  v.act("pinout:site:qy_zy"); assert.deepEqual(q.pins("Ama"), []); assert.deepEqual(q.send().filter((c) => c.kind === "pins").map((c) => c.data), [{ parts: ["site:qy_zy"] }, { parts: [] }]); assert.equal(q.log.some((x) => x.what === "pins"), false);
+  v.act("go:answers"); assert.match(plain(), /Positive words: 8 · Negative words: 2/);
+});
