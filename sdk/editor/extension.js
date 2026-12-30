@@ -27,9 +27,15 @@ function ask(args) {
 }
 const said = (r) => { if (r.why) vscode.window.showErrorMessage(r.why); return r.why ? null : r.answer; };
 
+/** The name in front of a dot, an arrow or a question mark with a dot at the end of a line, or null. Read letter by letter from the end, so a long line is as quick as a short one. */
+function owner(before) {
+  let s = before.trimEnd(); const sign = ["?.", "->", "."].find((x) => s.endsWith(x)); if (!sign) return null;
+  s = s.slice(0, -sign.length).trimEnd(); let at = s.length; while (at > 0 && /[A-Za-z_]/.test(s[at - 1])) at -= 1;
+  return s.slice(at) || null;
+}
 /** What an API's name in the code means, or null. */
 function meaning(before, word, after = "") {
-  const parent = /([A-Za-z_]+)\s*(?:\.|->|\?\.)\s*$/.exec(before), child = /^\s*(?:\.|->|\?\.)\s*([A-Za-z_]+)/.exec(after), pairs = [[parent?.[1], word], [parent && word, child?.[1]]];   // an API's name counts only with one of its records beside it: list.map is no map
+  const parent = owner(before), child = /^\s*(?:\.|->|\?\.)\s*([A-Za-z_]+)/.exec(after), pairs = [[parent, word], [parent && word, child?.[1]]];   // an API's name counts only with one of its records beside it: list.map is no map
   for (const [a, r] of pairs) { const api = a && r && KNOWN.get(plain(a)), one = api?.records.get(plain(r)); if (one) return { name: api.name, id: api.id, record: one.r, ways: [...one.w].map((w) => WAYS[w]).join(", ") }; }
   return null;
 }

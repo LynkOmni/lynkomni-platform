@@ -30,6 +30,8 @@ def pages():
         out[path] = {"kind": p["kind"], "search": p["status"] == "built"}
         if p["kind"] == "product" and site["product_pages"]["pricing"]: out[path + "/pricing"] = {"kind": "pricing", "search": p["status"] == "built"}
     for x in site.get("glossary", {}).get("terms", []): out["/glossary/" + x["id"].replace("_", "-")] = {"kind": "glossary", "search": False}   # its main address is /glossary
+    for x in load("catalog", "addresses.v1.json")["website_private_paths"]["paths"]:                     # a page that answers only what one person types (search) opens like every other and is never offered to search engines
+        if "{" not in x and not x.startswith("/blog/"): out.setdefault(x, {"kind": "help", "search": False})
     return out
 
 

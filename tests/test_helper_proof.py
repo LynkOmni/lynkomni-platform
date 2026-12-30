@@ -52,6 +52,7 @@ class Tool(unittest.TestCase):
     """The one-file tool anyone can run (sdk/helper-check)."""
     HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     def run_it(self, *a, at=None): r = subprocess.run(["node", os.path.join(self.HERE, "web", "site", "developers", "helper-proof", "helper-check.mjs"), *a], capture_output=True, text=True, cwd=at, timeout=60); return r.returncode, r.stdout.strip(), r.stderr.strip()
+    @unittest.skipUnless(os.path.isdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ts", "dist", "src")), "made from the compiled TypeScript: ts/test/tools.test.ts checks it where that is built")
     def test_the_file_is_current(self): self.assertEqual(subprocess.run(["node", os.path.join(self.HERE, "sdk", "helper-check", "build.mjs"), "--check"], capture_output=True).returncode, 0)
     def test_a_maker_and_a_shop(self):
         with tempfile.TemporaryDirectory() as d:
