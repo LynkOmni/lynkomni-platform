@@ -49,6 +49,15 @@ class Ask(unittest.TestCase):
         one(8, 1, [N], []); self.assertIsNone(self.a._sourced("m", S, T), "four answers with sources say nothing"); one(4, *rows[4])
         self.assertEqual(self.a._sourced("m", S, T), {"of": 5, "rows": [["", 3, 2, [["forum.example", 2], ["nook-bread.example", 1]]], [N, 3, 2, [["forum.example", 1], ["news.example", 1], [f"shop.{S}", 1]]]]}); self.assertEqual(self.a.result("m", S, T)["cites"]["of"], 5)
 
+    def test_how_strongly_each_name_stands(self):
+        """By hand, six answers: Ama alone; Ama before Nook; Nook before Ama; Nook alone with a negative word; nobody; and one kept before the order was, which counts nowhere."""
+        run = self.q.db.execute; self.on(); day = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - Q.DAY)); N = "Nook"
+        rows = [(1, [], [""], None, {}), (1, [N], ["", N], "good", {N: "both"}), (1, [N], [N, ""], "bad", {}), (0, [N], [N], None, {N: "bad"}), (0, [], [], None, {}), (1, [N], [], None, {})]
+        def one(i, named, rv, tn, tone, of): run("insert into qy_answer(owner, site, assistant, question, day, named, rivals, cited, text, tone, turn, tells) values('m',?,'a',?,?,?,?,'[]','',?,?,?)", (S, f"q{i}", day, named, json.dumps(rv), tone, json.dumps(tn), json.dumps({"of": of})))
+        for i, x in enumerate(rows[1:]): one(i, *x)
+        self.assertIsNone(self.a._stands("m", S, day), "four answers with an order say nothing"); one(9, *rows[0])
+        self.assertEqual(self.a._stands("m", S, day), {"of": 5, "rows": [["", 1, 1, 0, 1, 2], [N, 0, 1, 1, 1, 2]]}); self.assertEqual(self.a.result("m", S, T)["roles"]["of"], 5)
+
     def test_words_assistants_use_for_one_question(self):
         """By hand, four answers: opening hours in 3, sourdough in 2, rye in 1; bread stands in the question, Good Oven is a rival's name, "there" is a small word. /visit says both, /rye only one."""
         run = self.q.db.execute; self.go("name", name="Good Oven", mine=False); q = "Where is good bread?"

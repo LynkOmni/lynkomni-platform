@@ -270,7 +270,7 @@ class QueryAsk:
     # ---- reading
     def result(s, owner, site, now=None, days=90):
         """All answers together, and, where two assistants or more answered, each one alone by the same sums."""
-        out = s._result(owner, site, now, days); since = _today(Q._now(now) - days * Q.DAY); l = [a for a, in s.db.execute("select distinct assistant from qy_answer where owner=? and site=? and day>=? order by assistant", (owner, site, since))]; out["one"] = []; out["paths"] = s.paths(owner, site, now); out.update(s._inside(owner, site, now)); out["cites"] = s._sourced(owner, site, now)
+        out = s._result(owner, site, now, days); since = _today(Q._now(now) - days * Q.DAY); l = [a for a, in s.db.execute("select distinct assistant from qy_answer where owner=? and site=? and day>=? order by assistant", (owner, site, since))]; out["one"] = []; out["paths"] = s.paths(owner, site, now); out.update(s._inside(owner, site, now)); out["cites"] = s._sourced(owner, site, now); out["roles"] = s._stands(owner, site, since)
         if len(l) < 2: return out
         for a in l:
             # the sums below read qy_answer; for one assistant they read a small copy of that name instead
@@ -303,6 +303,20 @@ class QueryAsk:
         tops.discard(None); low = sorted((p for p in used if p not in tops), key=lambda p: (-used[p], p))
         if seen or low: out["four"] = {"n": [len(tops & set(used)), len(tops - set(used)), len(low), len(set(seen) - tops - set(used))], "rows": [[p, used[p], seen.get(p, ""), at.get(seen.get(p, ""))] for p in low[:R["paths_shown"]]]}
         return out
+
+    def _stands(s, owner, site, since):
+        """How each name stands in the answers of 90 days: the only one of the list, the first of several, one of several, with one of the business's own negative words and no positive one, or not at all; by order and own words, never by meaning. The business first, under an empty name; silent under five answers. Answers kept before the order was kept count nowhere."""
+        least = Q.REG["privacy"]["min_group"]; l = []
+        for named, rv, tn, tone_, tl in s.db.execute("select named, rivals, turn, tone, tells from qy_answer where owner=? and site=? and day>=?", (owner, site, since)):
+            tn = json.loads(tn or "[]")
+            if tn or not named and rv == "[]": l.append((tn, {"": tone_, **json.loads(tl or "{}").get("of", {})}))
+        if len(l) < least: return None
+        def row(name):
+            n = [0] * 5
+            for tn, how in l: n[4 if name not in tn else 3 if how.get(name) == "bad" else 0 if len(tn) == 1 else 1 if tn[0] == name else 2] += 1
+            return [name, *n]
+        rows = [row(n) for n in sorted({x for tn, _ in l for x in tn} - {""})]
+        return {"of": len(l), "rows": [row(""), *sorted(rows, key=lambda x: (-x[1] - x[2], -x[3], x[0]))[:R["window_shown"]]]}
 
     def _sourced(s, owner, site, now=None):
         """Among the answers of 28 days that show sources: in how many each name stands, in how many its own website is a source, and the websites used most when it is named. The business first, under an empty name; silent under five answers. A rival's website is known by its address on the list, or because a part of it is spelled like one of the rival's names."""
