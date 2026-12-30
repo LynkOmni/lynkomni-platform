@@ -1,7 +1,8 @@
 /** Johnny's tasks for setting up LynkRewards in full (every option on screen, piece 1). LynkRewards alone; each figure worked by hand beside it. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { LiveRewards, rwOff } from "../src/rewardslive.js";
+import { rwOff } from "../src/rewardoff.js";
+import { LiveRewards } from "../src/rewardslive.js";
 import type { RwProgramme } from "../src/rewardslive.js";
 import { MyRewards, rwSample } from "../src/myrewards.js";
 import { RewardsView } from "../src/rewardsview.js";

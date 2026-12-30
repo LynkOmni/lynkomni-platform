@@ -19,6 +19,15 @@ def back_split(amount, money_left):
     n = min(amount, max(0, money_left)); return {"money": n, "credit": amount - n}
 
 
+def spread(off, values):
+    """What a reward takes off, shared over the lines of an order by what each costs, so a line given back gives back its own part. Whole
+    minor units that add up exactly; the units left over go to the first lines with room."""
+    total = sum(values); off = min(off, total); out = [off * v // total if total else 0 for v in values]; left = off - sum(out)
+    for i, v in enumerate(values):
+        n = min(left, v - out[i]); out[i] += n; left -= n
+    return out
+
+
 def fee_for_shop(money, delivery, seller_pays, matched):
     """What a matched delivery costs the shop: the part of the fee it pays, and what the buyer's money does not cover because cards paid.
     {cost, taken}: taken by the payment partner from what was paid online, the rest is owed to who brought it."""

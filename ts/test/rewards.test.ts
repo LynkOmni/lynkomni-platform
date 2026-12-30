@@ -1,7 +1,8 @@
+import { rwOff } from "../src/rewardoff.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { LiveRewards, rwAddMonths, rwBirthdayOk, rwIsBirthday, rwOff, rwProblem, rwUsable } from "../src/rewardslive.js";
+import { LiveRewards, rwAddMonths, rwBirthdayOk, rwIsBirthday, rwProblem, rwUsable } from "../src/rewardslive.js";
 
 const V = JSON.parse(readFileSync(`${new URL("../../..", import.meta.url).pathname}/contract/vectors/rewards.v1.json`, "utf8"));
 test("LynkRewards: programmes, months and birthdays agree with the Python reference", () => {

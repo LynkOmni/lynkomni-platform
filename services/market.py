@@ -189,8 +189,8 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
             x["on_hand_milli"] += milli; x["in_stock"] = x["on_hand_milli"] > 0
 
     # ---- what the buyer would pay
-    def quote(s, m, items, way, choice=None, metres=None, area=None, offers=(), now=None, _off=0, code=None, buyer=None, wrap=0, abroad=None):
-        """The full amount now, or {why}: unknown_item, out_of_stock, other_way, no_delivery. items: [{listing, qty_milli}]."""
+    def quote(s, m, items, way, choice=None, metres=None, area=None, offers=(), now=None, _off=0, code=None, buyer=None, wrap=0, abroad=None, reward=None, order=None):
+        """The full amount now, or {why}: unknown_item, out_of_stock, other_way, no_delivery, reward_basket. items: [{listing, qty_milli}]."""
         t, lines = _now(now), []
         if not items or len(items) > O["most_lines"]: raise ValueError("an order has between 1 and %d lines" % O["most_lines"])
         if len({i["listing"] for i in items}) != len(items): raise ValueError("one line for each item")
@@ -208,6 +208,10 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if no: return no
         priced, used, code_why = s.p.market_offers.price(m, lines, t, buyer, code, _off); picked = None
         lines = [(x, q) for x, q, _ in priced]; rows = [{"price": x["price"], "qty_milli": q, **({"off": n} if n else {})} for x, q, n in priced]
+        less = s.p.market_pay.off(m, reward, rows, order)                            # a reward that takes money off the goods
+        if less is None: return {"why": "reward_basket"}
+        for r, n in zip(rows, less):
+            if n: r["off"] = r.get("off", 0) + n
         q_ = None
         if abroad is not None:                                                 # to another country: the shop's fee and the partner's guaranteed import costs, held for a short time
             q_ = s.p.market_abroad.held(m, abroad, items, sum(M.line_value(r) for r in rows), t) if way == "delivery" else None
@@ -221,7 +225,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         t_ = M.totals(rows, way, picked)
         if q_: t_.update({"total": t_["total"] + q_["import"], "cash": False})
         t_["total"] += wrap                                                   # what wrapping a gift costs, the shop's own
-        return {**t_, "currency": lines[0][0]["currency"], "wrap": wrap, "offers": used, "off": sum(r.get("off", 0) for r in rows), "code": None if not code else code_why or "ok", "choice": picked, "import": q_["import"] if q_ else 0, "abroad": {k: q_[k] for k in ("id", "to", "days", "duty", "tax", "clearance")} if q_ else None, "lines": [{"listing": x["id"], "name": x["name"], "category": x["category"], **r, **{k: v for k, v in (x.get("facts") or {}).items() if k in ("by_weight", "hot_minutes") and v}} for (x, q), r in zip(lines, rows)]}
+        return {**t_, "currency": lines[0][0]["currency"], "wrap": wrap, "offers": used, "off": sum(r.get("off", 0) for r in rows), "reward_off": sum(less), "code": None if not code else code_why or "ok", "choice": picked, "import": q_["import"] if q_ else 0, "abroad": {k: q_[k] for k in ("id", "to", "days", "duty", "tax", "clearance")} if q_ else None, "lines": [{"listing": x["id"], "name": x["name"], "category": x["category"], **r, **{k: v for k, v in (x.get("facts") or {}).items() if k in ("by_weight", "hot_minutes") and v}} for (x, q), r in zip(lines, rows)]}
 
     def metres(s, person, m, address):
         """How far this person's address is from the shop; None when one of them has no pin."""
@@ -241,7 +245,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if way == "delivery" and address is not None: metres = s.metres(buyer, m, address)      # worked out here from the two places, never taken from the page
         no = s.p.market_wishes.problem(m, slot, gift, note, t, there=s.p.my_addresses.open_of(buyer, address) if way == "delivery" and address is not None else None)                                  # the shop is away, or that time is full
         if no: return {"refused": no["why"], **{k: v for k, v in no.items() if k != "why"}}
-        q = s.quote(m, items, way, choice, metres, area, offers, t, _off, code, buyer, s.p.market_wishes.wrap(m, gift), abroad)
+        q = s.quote(m, items, way, choice, metres, area, offers, t, _off, code, buyer, s.p.market_wishes.wrap(m, gift), abroad, reward)
         if "why" in q: return {"refused": q["why"], **{k: v for k, v in q.items() if k != "why"}}
         if q["total"] != seen_total: return {"refused": "price_changed", "total": q["total"], "currency": q["currency"], **({"code": q["code"]} if q["code"] else {})}
         need = s.p.market_rules.age_problem(buyer, m, [(s.listings[l["listing"]], l["qty_milli"]) for l in q["lines"]], t)
@@ -252,7 +256,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if pay == "cash" and not q["cash"]: return {"refused": "cash_not_here"}                   # nobody is there to take it
         if pay == "online" and not regions.enabled(s._biz(m)["country"], "paylinks"): return {"refused": "coming_soon"}
         oid = uuid7()
-        o = {"id": oid, "merchant": m, "buyer": buyer, "code": s.p.ids.assign("ORD", oid), "way": way, "pay": pay, "lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"], "offers": q["offers"], "wrap": q["wrap"], "typed": code if q["code"] == "ok" else None,
+        o = {"id": oid, "merchant": m, "buyer": buyer, "code": s.p.ids.assign("ORD", oid), "way": way, "pay": pay, "lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"], "offers": q["offers"], "reward_off": q["reward_off"], "wrap": q["wrap"], "typed": code if q["code"] == "ok" else None,
              "currency": q["currency"], "choice": q["choice"], "import": q["import"], "abroad": q["abroad"], "step": "waiting_payment" if pay == "online" else "placed", "at": t, "placed_at": None if pay == "online" else t, "paid": 0, "refund": "none",
              "stored": sp["parts"], "rest": sp["rest"], "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0, "received_at": None, "back": 0, "given": {}, "returns": (s.shops.get(m) or {}).get("returns")}
         s._hold(o, t); s.p.market_wishes.keep(o, slot, gift, note); s.p.market_pay.keep(o, reward, company, join); s.p.market_ahead.ordered(buyer, o["lines"], t)

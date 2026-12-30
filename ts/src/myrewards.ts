@@ -11,12 +11,12 @@ import { noticeHtml } from "./errorbox.js";
 import { pictureHtml } from "./placeholder.js";
 import { LiveRewards, RW, rwAddDays, rwBalance, rwBirthdayOk, rwEarned, rwExpiring } from "./rewardslive.js";
 import type { RwLine, RwMember, RwProgramme, RwRes, RwTerms } from "./rewardslive.js";
-import { LiveRun } from "./rewardrun.js";
+import { LiveRewardRun } from "./rewardrun.js";
 import { LiveOffers, roHeld, roWorth } from "./rewardoffers.js";
 import type { RoOffer } from "./rewardoffers.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface RwShop { id: string; name: string; R: LiveRewards; O?: LiveOffers; /** Running it: two memberships asked about, shops together (ts/src/rewardrun.ts). */ U?: LiveRun; /** The shop's own colour and logo (Brand look; the themed place member_card). */ colour?: string; logo?: string }
+export interface RwShop { id: string; name: string; R: LiveRewards; O?: LiveOffers; /** Running it: two memberships asked about, shops together (ts/src/rewardrun.ts). */ U?: LiveRewardRun; /** The shop's own colour and logo (Brand look; the themed place member_card). */ colour?: string; logo?: string }
 /** What a member's own code says at the till; the shop's screen finds the member by it. */
 export const RW_TILL_CODE = "LYNK-MEMBER:";
 export const rwJoinAt = (letters: string, code: string): string => `https://account.lynkomni.com/loyalty#${letters}${code}`;
@@ -46,7 +46,7 @@ const MR_OUT: Record<string, string> = { staff: "rw_pp_out_staff", reseller: "rw
 export function rwSample(day: string, unit: number): RwShop[] {
   const cafe: RwProgramme = { points: { every: unit, give: 1, months: 12 }, levels: [{ name: "rw_s_silver", from: 100, bonus_bp: 1000 }, { name: "rw_s_gold", from: 500, bonus_bp: 2500, gift: "rw_s_cake", perk: "rw_f_perk_eg" }], stamps: [{ id: "coffee", need: 8, least: 3 * unit, reward: "rw_s_coffee" }],
     rewards: [{ id: "coffee", name: "rw_s_coffee", cost: 50 }, { id: "breakfast", name: "rw_s_breakfast", cost: 200 }, { id: "cake", name: "rw_s_cake", cost: 400 }, { id: "five", name: "rw_s_five_off", cost: 250, kind: "amount", off: 5 * unit, basket: 20 * unit }], none: ["rw_s_giftcards"], cashback_bp: 100, birthday_reward: "rw_s_cake", club: { month: 5 * unit, year: 50 * unit } };
-  const A = new LiveRewards(), B = new LiveRewards(), X = new LiveOffers(A, "rw_s_main"), U = new LiveRun(A, X), d = (n: number): string => rwAddDays(day, -n); A.setProgramme("owner", cafe); B.setProgramme("owner", { points: { every: unit, give: 2, months: 6 }, rewards: [{ id: "check", name: "rw_s_pressure", cost: 100 }] });
+  const A = new LiveRewards(), B = new LiveRewards(), X = new LiveOffers(A, "rw_s_main"), U = new LiveRewardRun(A, X), d = (n: number): string => rwAddDays(day, -n); A.setProgramme("owner", cafe); B.setProgramme("owner", { points: { every: unit, give: 2, months: 6 }, rewards: [{ id: "check", name: "rw_s_pressure", cost: 100 }] });
   for (const [i, n] of ["Amina", "Ben", "Chloé", "Daniel", "Esther", "Farid"].entries()) { A.join(n.toLowerCase(), n, true, d(360)); if (!i) X.sale("R-0001", "amina", 100 * unit, d(357)); X.sale(`R-09${i}0`, n.toLowerCase(), (20 + 25 * i) * unit, d(200 - i), { place: "rw_s_east" }); }
   X.sale("R-1101", "amina", 120 * unit, d(60)); X.sale("R-1102", "amina", 9 * unit, d(8)); X.sale("R-1103", "amina", 6 * unit, d(3)); A.redeem("amina", "coffee", d(3));
   for (let i = 0; i <= RW.watch.sales_a_day; i++) X.sale(`R-12${String(i).padStart(2, "0")}`, "ben", 2 * unit, d(1)); X.sale("R-1300", "daniel", 30 * unit, d(1), { servedBy: "daniel" }); A.startFamily("esther"); A.askFamily("esther", A.of("amina")!.id);

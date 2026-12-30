@@ -224,7 +224,8 @@ def vectors():
     oo = [{"ref": "a", "order": "o1", "paid": 10000}, {"ref": "b", "order": "o2", "paid": 5000}, {"ref": "c", "order": "o3", "paid": 300}, {"ref": None, "order": "o4", "paid": 900}]
     out["payouts"] = [{"payouts": a, "lines": b, "orders": c, "out": MP.payout_orders(a, b, c)} for a, b, c in ((po, pl, oo), ([], pl, oo), (po, [], []))]
     out["paying"] = {"company": [{"name": n, "number": x, "out": MP.company_problem(n, x)} for n, x in (("Kilimo Foods Ltd", "P051234567X"), ("Kilimo", ""), ("K", "1"), ("  a  ", ""), ("x" * 121, ""), ("Foods", "12-345/6.7 8"), ("Foods", "<b>"), ("Foods", "1" * 31), ("Foods", "1--2"), ("食品", "九一"))],
-                     "back": [{"amount": a, "left": b, "out": MP.back_split(a, b)} for a, b in ((500, 1000), (500, 200), (500, 0), (0, 5), (500, -3))]}
+                     "back": [{"amount": a, "left": b, "out": MP.back_split(a, b)} for a, b in ((500, 1000), (500, 200), (500, 0), (0, 5), (500, -3))],
+                     "spread": [{"off": a, "values": v, "out": MP.spread(a, v)} for a, v in ((500, [1000, 1000]), (100, [333, 333, 334]), (5, [1, 1, 1, 9]), (900, [100, 200]), (7, [0, 0]), (0, [5]), (299, [1, 298, 700]))]}
     from core import market_ahead as MA
     w3 = [{"id": "a", "at": 5, "qty_milli": 2000}, {"id": "b", "at": 3, "qty_milli": 3000}, {"id": "c", "at": 9, "qty_milli": 1000}, {"id": "d", "at": 3, "qty_milli": 1000}]
     out["ahead"] = {"not_yet": [{"day": d, "today": 100, "out": MA.not_yet(d, 100)} for d in (None, 99, 100, 101)], "day": [{"day": d, "today": 100, "moved": m, "out": MA.day_problem(d, 100, m)} for d, m in ((101, False), (100, False), (100, True), (99, True), (465, False), (466, False), (1.5, False))],

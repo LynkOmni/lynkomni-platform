@@ -58,6 +58,13 @@ class Paying(unittest.TestCase):
         with self.assertRaises(ValueError): self.order(reward=r)
         self.k.cancel("ana", v["order"], now=T0); self.assertEqual(len(self.x.rewards("ana", self.m, T0)), 1)
 
+    def test_a_reward_that_takes_money_off_an_order(self):
+        R = self.p.rewards; R.set_programme(self.m, "owner", {"points": {"every": 100, "give": 1}, "rewards": [{"id": "five", "name": "Five off", "cost": 5, "kind": "amount", "off": 500, "basket": 1500}]}); R.join("ana", self.m, True, now=T0); R.sale(self.m, "s1", "ana", 100000, now=T0); r = R.redeem("ana", self.m, "five", now=T0)
+        self.assertEqual(self.order(q=1, reward=r)["refused"], "reward_basket"); self.assertIsNone(R.vouchers[r]["used"])                                   # 10.00 of goods, 15.00 are asked for
+        v = self.order(reward=r, total=1500); o = self.k.orders[v["order"]]; self.assertEqual([o["goods"], o["total"], o["reward_off"]], [1500, 1500, 500]); self.assertIsNone(v["reward"], "nothing for the shop to add"); self.assertEqual(R.vouchers[r]["used"], v["order"])
+        with self.assertRaises(ValueError): self.order(reward=r)
+        self.k.cancel("ana", v["order"], now=T0); self.assertIsNone(R.vouchers[r]["used"], "free again when the order ends")
+
     def test_an_order_gives_its_points_once_received_and_joining_needs_a_yes(self):
         R = self.p.rewards; self.assertIsNone(self.x.would_give("ana", self.m, 2000, now=T0)); R.set_programme(self.m, "owner", {"points": {"every": 100, "give": 1}, "visit": 5, "none": ["Stamps"], "hello": {"points": 10}})
         self.assertEqual(self.x.would_give("ana", self.m, 2000, now=T0), {"points": 25, "member": False, "word": None}); v = self.order(); self.hand(v["order"]); self.assertIsNone(self.k.view("ana", v["order"], T0)["points"]); self.assertEqual(R.mine("ana", T0), [])

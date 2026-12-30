@@ -61,8 +61,14 @@ class MarketPay:
 
     # ---- a reward and a company
     def rewards(s, person, m, now=None):
-        """Rewards from LynkRewards this person can use on an order: what each gives, never points as money."""
-        return [v for x in s.p.rewards.mine(person, now) if x["business"] == s.p.rewards.home(m) for v in x["vouchers"] if "kind" not in v and "basket" not in v]      # money off a bill is worked out at the till
+        """Rewards from LynkRewards this person can use on an order: a thing the shop adds, or money off the goods."""
+        return [v for x in s.p.rewards.mine(person, now) if x["business"] == s.p.rewards.home(m) for v in x["vouchers"]]
+
+    def off(s, m, reward, rows, order=None):
+        """What a reward takes off each line, or None when the goods are fewer than it asks for. A reward used on another order takes nothing."""
+        v = s.p.rewards.vouchers.get(reward) if reward else None; values = [M.line_value(r) for r in rows]
+        if not v or v["m"] != s.p.rewards.home(m) or v["used"] not in (None, order): return [0] * len(rows)
+        got = W.off_bill(v, sum(values)); return None if "why" in got else MP.spread(got["off"], values)
 
     def check(s, person, m, reward, company, t):
         if reward is not None and reward not in {v["id"] for v in s.rewards(person, m, t)}: raise ValueError("this reward cannot be used")
@@ -90,13 +96,13 @@ class MarketPay:
     def keep(s, o, reward, company, join=False):
         if join is True: o["join"] = True                                          # their own yes to the shop's points programme, never ticked before
         if company is not None and company.get("books"): o["books"] = company["books"]
-        if reward is not None: s.p.rewards.use(o["merchant"], reward, o["id"], s.p.market._at); o["reward"] = reward
+        if reward is not None: s.p.rewards.use(o["merchant"], reward, o["id"], s.p.market._at, total=o["goods"] + o.get("reward_off", 0)); o["reward"] = reward
         if company is not None: o["company"] = s.p.vault.put(o["buyer"], "order_company", json.dumps({"name": " ".join(company["name"].split()), "number": str(company.get("number") or "").strip()}, ensure_ascii=False))
 
     def seen(s, o):
         """For the buyer and the shop alike: who the bill is for, its number once it exists, and the reward to add."""
         v = s.p.rewards.vouchers.get(o.get("reward")); c = json.loads(s.p.vault.get(o["company"]) or "null") if o.get("company") else None
-        return {"reward": v["what"] if v else None, "company": c, "bill": o.get("bill"), "expense": o.get("expense"), "points": o.get("points")}
+        return {"reward": v["what"] if v and not v.get("kind") else None, "company": c, "bill": o.get("bill"), "expense": o.get("expense"), "points": o.get("points")}
 
     # ---- points for an order (LynkRewards, services/rewards.py): given once, when it was received
     def _sold(s, o):

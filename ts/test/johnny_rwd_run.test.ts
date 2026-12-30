@@ -4,15 +4,15 @@ import assert from "node:assert/strict";
 import { LiveRewards } from "../src/rewardslive.js";
 import type { RwProgramme } from "../src/rewardslive.js";
 import { LiveOffers } from "../src/rewardoffers.js";
-import { LiveRun } from "../src/rewardrun.js";
+import { LiveRewardRun } from "../src/rewardrun.js";
 import { MyRewards } from "../src/myrewards.js";
 import type { RwShop } from "../src/myrewards.js";
 import { RewardsView } from "../src/rewardsview.js";
 import type { RvCtx } from "../src/rewardsview.js";
 
 const D = "2027-01-11", P: RwProgramme = { points: { every: 100, give: 1, months: 6 }, levels: [{ name: "Silver", from: 100, bonus_bp: 1000 }, { name: "Gold", from: 500, bonus_bp: 5000 }], stamps: [{ id: "cup", need: 5, least: 100, reward: "Tea" }], rewards: [{ id: "cake", name: "Cake", cost: 30 }] };
-const shop = (p: RwProgramme = P): { R: LiveRewards; O: LiveOffers; U: LiveRun } => { const R = new LiveRewards(); assert.deepEqual(R.setProgramme("owner", p), { ok: true }); const O = new LiveOffers(R, "Main"); return { R, O, U: new LiveRun(R, O) }; };
-const phone = (s: { R: LiveRewards; O: LiveOffers; U: LiveRun }, me: string, day = D): MyRewards => new MyRewards({ t: (w, v) => `${w}${v ? JSON.stringify(v) : ""}`, icon: () => "", today: () => day, lang: () => "en", prefix: "r:", online: () => true, money: (n) => `USD ${(n / 100).toFixed(2)}` }, [{ id: "x", name: "Shop", ...s } as RwShop], me), text = (M: MyRewards): string => M.html().replaceAll("&quot;", '"');
+const shop = (p: RwProgramme = P): { R: LiveRewards; O: LiveOffers; U: LiveRewardRun } => { const R = new LiveRewards(); assert.deepEqual(R.setProgramme("owner", p), { ok: true }); const O = new LiveOffers(R, "Main"); return { R, O, U: new LiveRewardRun(R, O) }; };
+const phone = (s: { R: LiveRewards; O: LiveOffers; U: LiveRewardRun }, me: string, day = D): MyRewards => new MyRewards({ t: (w, v) => `${w}${v ? JSON.stringify(v) : ""}`, icon: () => "", today: () => day, lang: () => "en", prefix: "r:", online: () => true, money: (n) => `USD ${(n / 100).toFixed(2)}` }, [{ id: "x", name: "Shop", ...s } as RwShop], me), text = (M: MyRewards): string => M.html().replaceAll("&quot;", '"');
 const desk = (day = D): { V: RewardsView; press: (a: string) => void; type: (k: string, v: string) => void; page: (p?: string) => string } => { const V = new RewardsView({ t: (w, v) => `${w}${v ? JSON.stringify(v) : ""}`, icon: () => "", today: day, lang: () => "en", money: (n, c) => `${c} ${(n / 100).toFixed(2)}`, currency: () => "USD" } as RvCtx); return { V, press: (a) => { assert.ok(V.act(`of:rw:${a}`)); }, type: (k, v) => { assert.ok(V.input(`of:rw:f:${k}`, v)); }, page: (p = "rw_members") => V.draw(p).replaceAll("&quot;", '"') }; };
 
 test("RWD-32: a complaint is made good with Gold for three months, and the cousin who resells earns nothing", () => {

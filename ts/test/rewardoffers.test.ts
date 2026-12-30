@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { LiveRun } from "../src/rewardrun.js";
+import { LiveRewardRun } from "../src/rewardrun.js";
 import { LiveRewards, rwBalance } from "../src/rewardslive.js";
 import { LiveOffers, roChallengeProblem, roHeld, roLiability, roOfferProblem, roProof } from "../src/rewardoffers.js";
 
@@ -37,7 +37,7 @@ test("LynkRewards offers: four stories of a busy shop end the same on the device
 
 test("LynkRewards: running it ends the same on the device and in the cloud, step by step", () => {
   for (const [k, s] of V.run_stories.entries()) {
-    const R = new LiveRewards(); assert.ok(R.setProgramme("owner", { ...V.programme, places: ["main", "east"] }).ok); const O = new LiveOffers(R), U = new LiveRun(R, O); for (const o of V.offers) O.setOffer("owner", o); for (const c of V.challenges) O.setChallenge("manager", c);
+    const R = new LiveRewards(); assert.ok(R.setProgramme("owner", { ...V.programme, places: ["main", "east"] }).ok); const O = new LiveOffers(R), U = new LiveRewardRun(R, O); for (const o of V.offers) O.setOffer("owner", o); for (const c of V.challenges) O.setChallenge("manager", c);
     const id: Record<string, string> = {}; for (let i = 0; i < 9; i++) id[`p${i}`] = R.join(`p${i}`, `p${i}`, true, "2027-01-10").id!; assert.equal(U.bringOld("owner", Array.from({ length: 8 }, (_, i) => ({ card: `old ${i + 1}`, points: 10 * (i + 1) }))).n, 8);
     for (const [i, x] of s.steps.entries()) {
       const a = x.in, d = x.day, at = `story ${k + 1}, step ${i + 1}: ${x.do} ${JSON.stringify(a)}`; let ok = true, got: unknown = null; const is = (r: { ok: boolean }): void => { ok = r.ok; };

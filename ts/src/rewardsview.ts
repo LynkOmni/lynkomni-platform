@@ -1,6 +1,7 @@
 /** LynkRewards for the business (SERVICES UPDATE 67.4, build section 7; Business app and browser at /loyalty): the shop's own programme,
  *  points at the till, and the members. The rules are ts/src/rewardslive.ts; a member joins only with their own yes, so members are never
  *  brought in from a list. Words: web/rewards (prefix rw_); acts and typing: of:rw:… */
+import { rwOff } from "./rewardoff.js";
 import { copyFieldHtml, copyIconHtml } from "./copyfield.js";
 import { deliverOutput } from "./outputs.js";
 import { qrSvg } from "./qr.js";
@@ -11,11 +12,11 @@ import { parseAmount } from "./enterprise.js";
 import { noticeHtml } from "./errorbox.js";
 import { RW_TILL_CODE, rwDay, rwEsc, rwJoinAt, rwLang, rwOpen, rwPts, rwSample, rwSay, rwTakes, rwWhy } from "./myrewards.js";
 import { REWARDS_MOST } from "./rewards.generated.js";
-import { LiveRewards, RW, rwBalance, rwExpiring, rwOff } from "./rewardslive.js";
+import { LiveRewards, RW, rwBalance, rwExpiring } from "./rewardslive.js";
 import type { RwMember, RwProgramme, RwRes } from "./rewardslive.js";
 import { LiveOffers } from "./rewardoffers.js";
 import { RP_OUT, RewardsPeople } from "./rewardspeople.js";
-import { LiveRun } from "./rewardrun.js";
+import { LiveRewardRun } from "./rewardrun.js";
 import { RewardsMore } from "./rewardsmore.js";
 import { RewardsSetup } from "./rewardssetup.js";
 
@@ -27,13 +28,13 @@ type RvRow = Record<string, string>;
 
 export class RewardsView {
   who = "marie"; sampleOn = false; note: { ok: boolean; text: string } | null = null; private E: LiveRewards | null = null; private X: LiveOffers | null = null; f: Record<string, string> = {}; private g: Record<string, DataGrid> = {}; private shown = ""; private why: Record<string, (string | null)[]> = {}; private filled = false; private no = 0;
-  private readonly folk: RewardsPeople; private V: LiveRun | null = null; private readonly more: RewardsMore; private readonly setup: RewardsSetup;
+  private readonly folk: RewardsPeople; private V: LiveRewardRun | null = null; private readonly more: RewardsMore; private readonly setup: RewardsSetup;
   constructor(private readonly c: RvCtx) { this.more = new RewardsMore(this, () => this.O, () => this.folk.figuresHtml()); this.setup = new RewardsSetup(this); this.folk = new RewardsPeople(this, () => this.U); }
   t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   say = (s: string): string => rwSay(this.c.t, s);
   readonly staff = RV_STAFF; get today(): string { return this.c.today; } lang = (): string => rwLang(this.c.lang());
   get O(): LiveOffers { return (this.X = this.X?.R === this.R ? this.X : new LiveOffers(this.R)); }
-  get U(): LiveRun { return (this.V = this.V?.R === this.R && this.V.O === this.O ? this.V : new LiveRun(this.R, this.O)); }
+  get U(): LiveRewardRun { return (this.V = this.V?.R === this.R && this.V.O === this.O ? this.V : new LiveRewardRun(this.R, this.O)); }
   get R(): LiveRewards { return (this.E ??= new LiveRewards(REWARDS_MOST[this.c.tier?.() ?? "pro"] ?? null)); }
   private get dec(): number { return new Intl.NumberFormat("en", { style: "currency", currency: this.c.currency() }).resolvedOptions().maximumFractionDigits ?? 2; }
   get unit(): number { return this.dec ? 10 ** this.dec : 100; }

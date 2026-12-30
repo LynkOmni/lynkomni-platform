@@ -3,12 +3,11 @@
  *  Offline a sale still gives its points; they join the cloud once, by the sale's own id. Only the provider's answer starts a paid club. */
 import { REWARDS_RULES } from "./rewards.generated.js";
 import { dayNumber, fromDayNumber } from "./books.js";
+import type { RwKind, RwTerms } from "./rewardoff.js";
+export type { RwKind, RwTerms } from "./rewardoff.js";
 
 export const RW = REWARDS_RULES; const RW_FULL = 10000;
 export interface RwLevel { name: string; from: number; bonus_bp: number; gift?: string; perk?: string }
-export type RwKind = "thing" | "amount" | "percent";
-/** What a voucher takes off a bill, kept from the day it was taken. */
-export interface RwTerms { kind?: RwKind; off?: number; bp?: number; most?: number; basket?: number; how?: string }
 export interface RwReward extends RwTerms { id: string; name: string; cost: number; about?: string; picture?: string; from?: string; to?: string; days?: number }
 export interface RwCard { id: string; need: number; least: number; reward: string }
 export interface RwProgramme { points?: { every: number; give: number; months?: number | null; stay?: boolean }; visit?: number; own?: Record<string, number>; none?: string[]; least?: number; hello?: { points?: number; reward?: string }; word?: string; terms?: string; start?: string; /** The branches that take part; none named means all of them. */ places?: string[]; levels?: RwLevel[]; stamps?: RwCard[]; rewards?: RwReward[]; cashback_bp?: number; birthday_reward?: string; club?: { month?: number; year?: number } }
@@ -49,8 +48,6 @@ export function rwRewardProblem(x: RwReward): string | null {
   if (!rwWhole(x.basket ?? 0)) return "amount"; if (!rwWhole(d) || d < q.days[0] || d > q.days[1]) return "voucher_days"; if ((x.from !== undefined && !rwDayOk(x.from)) || (x.to !== undefined && !rwDayOk(x.to)) || (x.from && x.to && x.to < x.from)) return "days"; return [x.about, x.how].some((w) => (w ?? "").length > q.text_most) ? "text" : null;
 }
 export function rwTerms(x: RwReward): RwTerms { const out: Record<string, unknown> = {}; for (const k of ["kind", "off", "bp", "most", "basket", "how"] as const) if (x[k]) out[k] = x[k]; return out; }
-/** What a voucher takes off this bill, or why it does not. A thing takes nothing off. */
-export function rwOff(v: RwTerms, total: number): { off?: number; why?: "basket" } { if (total < (v.basket ?? 0)) return { why: "basket" }; const n = v.kind === "amount" ? v.off! : v.kind === "percent" ? Math.min(Number((BigInt(total) * BigInt(v.bp!)) / BigInt(RW_FULL)), v.most!) : 0; return { off: Math.min(n, total) }; }
 /** Points of one sale before a level's extra: the amount without the goods that give none, some goods by the piece, and the visit once a day. */
 export function rwPoints(p: RwProgramme, total: number, items: Readonly<Record<string, number>> = {}, parts: Readonly<Record<string, number>> = {}, firstToday = false): number {
   const pt = p.points; if (!pt || total <= 0 || total < (p.least ?? 0)) return 0; const count = Math.max(0, total - (p.none ?? []).reduce((n, k) => n + (parts[k] ?? 0), 0));

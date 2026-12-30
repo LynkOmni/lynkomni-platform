@@ -108,7 +108,7 @@ class MarketWishes:
                 for rid in had: h = k._holds(m).holds[rid]; k._stock(k.listings[h["product"]], -h["qty_milli"])
                 o["taken"] = True
             return why
-        q = k.quote(m, items, way, choice, metres, area, offers, t, code=o.get("typed"), buyer=buyer, wrap=s.wrap(m, gift))
+        q = k.quote(m, items, way, choice, metres, area, offers, t, code=o.get("typed"), buyer=buyer, wrap=s.wrap(m, gift), reward=o.get("reward"), order=o["id"])
         if "why" in q: return restore({"refused": q["why"], **{a: b for a, b in q.items() if a != "why"}})
         sp = k.p.market_pay.again(o, q["total"]) if o["stored"] else {"parts": [], "rest": q["total"]}
         ans = MI.change_answer(o["step"], "online" if o["pay"] == "cards" else o["pay"], o["paid"], sp["rest"])
