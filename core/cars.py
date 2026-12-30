@@ -12,7 +12,7 @@ C = json.load(open(os.path.join(ROOT, "catalog", "cars.v1.json"), encoding="utf-
 KINDS = ("branches", "cars", "rentals")
 SMALL = ("rates", "ages", "plan", "tolls", "reports", "shop")                              # small notes of a business, kept together
 H, DAY, WASH = 3600, 86400, C["wash_min"] * 60
-SHOP = C["shop"]
+SHOP = C["shop"]; LONG = SHOP["long_from_days"]
 RULES = {"currency": "", "tax_bp": 0, "young_day": 0, "seat_day": 0, "seat_most": 0, "seasons": [], "fuel_litre": 0, "charge_percent": 0, "clean_most": 0, "late_grace_min": C["grace_min"], "cancel_free_h": 24, "late_fee_bp": 0}
 LIVE, INF = ("held", "confirmed", "out"), float("inf")
 
@@ -56,7 +56,7 @@ class Cars:
         s.s["rules"] = json.loads(json.dumps(x)); s.s["ages"] = {k: n for k, n in ages.items() if n}; return {"ok": True}
     def set_rate(s, kind, cls, r, by):
         if not s.may(by, "set_up"): return no("not_allowed")
-        if any(not whole(r[k]) for k in ("hour", "day", "week", "km_extra", "deposit", "excess")) or r["day"] < 1 or (r["km_day"] is not None and not whole(r["km_day"])): return no("not_whole")
+        if any(not whole(r[k]) for k in ("hour", "day", "week", "km_extra", "deposit", "excess")) or r["day"] < 1 or (r["km_day"] is not None and not whole(r["km_day"])) or (r.get("month") is not None and not whole(r["month"], 1)): return no("not_whole")
         s.s["rates"][f"{kind}|{cls}"] = dict(r); return {"ok": True}
     def set_shop(s, x, by):
         """What the full page of a rental business needs beside its prices: covers and extras with their price, the deposit left with the full cover, paying at the desk, codes, and what each class is."""
@@ -68,6 +68,8 @@ class Cars:
         for k, m in x["models"].items():
             if k not in s.s["rates"] or m["size"] not in SHOP["sizes"] or not (m["gear"] is None or m["gear"] in SHOP["gears"]) or not (m["fuel"] is None or m["fuel"] in SHOP["fuels"]) or any(not whole(m[n]) or m[n] > 99 for n in ("seats", "doors", "bags")) or m["air"] not in (True, False) or not (m["range_km"] is None or whole(m["range_km"])): return no("models")
         if any(b not in s.s["branches"] or w["place"] not in SHOP["places"] or not str(w["town"]).strip() or len(w["town"]) > 80 or not (w.get("at") is None or (len(w["at"]) == 2 and all(isinstance(n, int) and not isinstance(n, bool) and abs(n) <= 180_000_000 for n in w["at"]))) for b, w in x["where"].items()): return no("no_branch")
+        w = x.get("abroad")                                          # into which countries it may be driven, and what the papers and the cover there cost for one rental
+        if w and (not whole(w["fee"]) or not 1 <= len(w["countries"]) <= 60 or len(set(w["countries"])) != len(w["countries"]) or any(not (isinstance(c, str) and len(c) == 2 and c.isascii() and c.isupper()) for c in w["countries"]) or any(k not in s.s["rates"] for k in w.get("stay") or [])): return no("abroad")
         s.s["shop"] = json.loads(json.dumps(x)); return {"ok": True}
     def add_car(s, x, by):
         if not s.may(by, "set_up"): return no("not_allowed")
@@ -90,16 +92,20 @@ class Cars:
         if not a["to"] > a["from"]: return "time"
         left = a["to"] - a["from"]; days = left // DAY; left -= days * DAY; hours = 0 if left <= C["grace_min"] * 60 and days else -(-left // H)
         if hours * r["hour"] >= r["day"]: hours = 0; days += 1
-        weeks, first, by = days // 7, date_of(a["from"], b["zone"]), {}; bp_on = lambda d: next((x["bp"] for x in R["seasons"] if x["from"] <= d <= x["to"]), 10000)
-        for i in range(days): x = by.setdefault(bp_on(day_plus(first, i)), [0, 0]); x[0 if i < weeks * 7 else 1] += 1
+        months = days // LONG if r.get("month") else 0; weeks, first, by = (days - months * LONG) // 7, date_of(a["from"], b["zone"]), {}; bp_on = lambda d: next((x["bp"] for x in R["seasons"] if x["from"] <= d <= x["to"]), 10000)
+        for i in range(months * LONG, days): x = by.setdefault(bp_on(day_plus(first, i)), [0, 0]); x[0 if i < months * LONG + weeks * 7 else 1] += 1
         base = sum(((r["week"] * w + 7 * r["day"] * d) * bp * 2 + 70000) // 140000 for bp, (w, d) in by.items()); lines = []
-        if days: lines.append({"what": "days", "n": days, "amount": base})
+        if months: lines.append({"what": "months", "n": months, "amount": months * r["month"]})      # 28 days at one price, whatever the season
+        if days - months * LONG: lines.append({"what": "days", "n": days - months * LONG, "amount": base})
         if hours: lines.append({"what": "hours", "n": hours, "amount": share(hours * r["hour"], bp_on(day_plus(first, days)))})
         charged, young = days + (1 if hours else 0), sum(1 for d in a["drivers"] if d["age"] < C["young_under"])
         if young and not a.get("chauffeur") and R["young_day"]: lines.append({"what": "young", "n": young, "amount": young * charged * R["young_day"]})
         if a.get("seats"): lines.append({"what": "child_seat", "n": a["seats"], "amount": a["seats"] * min(R["seat_most"], charged * R["seat_day"])})
         fee = s.way_fee(a)
         if fee is not None and a["back"] != a["out"]: lines.append({"what": "one_way", "n": 1, "amount": fee})
+        far = s.abroad(a)
+        if far is None: return "abroad"
+        if far: lines.append({"what": "abroad", "n": 1, "amount": s.s["shop"]["abroad"]["fee"]})
         net = sum(x["amount"] for x in lines); tax = share(net, R["tax_bp"]); S, add, rate = s.s["shop"], [], dict(r)
         for x in a.get("adds") or []:                                               # the price of an extra and of a cover is the whole price, never above its most
             k = next((e for e in S.get("extras", []) if e["kind"] == x["kind"]), None)
@@ -117,6 +123,11 @@ class Cars:
         lines += add; all_km = any(x["tag"] == "unlimited_km" for x in add)
         if "excess" in SHOP["protect"].get(p, []): rate["excess"], rate["deposit"] = 0, min(rate["deposit"], S["low_deposit"])
         return {"weeks": weeks, "days": days, "hours": hours, "lines": lines, "tax": tax, "total": net + tax + sum(x["amount"] for x in add), "km": None if r["km_day"] is None or all_km else r["km_day"] * charged, "rate": rate, **({"adds": more} if add else {}), "rules": json.loads(json.dumps(R)), "currency": R["currency"]}
+    def abroad(s, a):
+        """The countries it is driven into beside those of its two branches; None: this business does not let it go there."""
+        own = {(s.s["branches"].get(a[k]) or {}).get("country") for k in ("out", "back")}; far = [c for c in a.get("countries") or [] if c not in own]; may = ((s.s["shop"] or {}).get("abroad") or {}).get("countries", []) if far else []
+        L = (s.s["shop"] or {}).get("abroad") or {}; stays = f'{a.get("kind") or "car"}|{a["cls"]}' in (L.get("stay") or [])     # a class that stays in the country
+        return None if s.s["shop"] and (any(c not in may for c in far) or (far and stays)) else far if s.s["shop"] else []
     def way_fee(s, a):
         """What it costs to give it back at another branch; None: this business does not do it. 0 where it started."""
         if a["back"] == a["out"]: return 0
@@ -148,9 +159,9 @@ class Cars:
         return out
     def _job(s, r):
         """A vehicle is taken until it is washed, and one that ends elsewhere until it is home again."""
-        a = r["ask"]; z = s.s["branches"][a["out"]]["zone"]; end, day = max(r["due"], s.now() if r["state"] == "out" else 0), date_of(a["from"], z); needs, colour, lands = a.get("needs") or [], a.get("colour"), a.get("countries") or []
+        a = r["ask"]; z = s.s["branches"][a["out"]]["zone"]; end, day = max(r["due"], s.now() if r["state"] == "out" else 0), date_of(a["from"], z); needs, colour, lands = a.get("needs") or [], a.get("colour"), a.get("countries") or []; may = ((s.s["shop"] or {}).get("abroad") or {}).get("countries", [])
         return {"id": r["id"], "cls": a["cls"], "from": r["out"]["at"] if r["out"] else a["from"], "to": max(end + WASH, r["home"] or 0), "pin": r["car"] if r["state"] == "out" else None, "hard": bool(needs or colour or lands),
-                "fits": lambda c: all(c["fitted"].get(n, "9") <= day for n in needs) and (not colour or c["colour"] == colour) and all(x in c["countries"] for x in lands)}
+                "fits": lambda c: all(c["fitted"].get(n, "9") <= day for n in needs) and (not colour or c["colour"] == colour) and all(x in c["countries"] or x in may for x in lands)}
     def _place(s, jobs, cars):
         """Places each job in a class; what does not fit is the least that has to go up."""
         used = {c["id"]: [(b["from"], b["to"], None) for b in c["busy"]] for c in cars}; on, over, rest = {}, [], []; opened = lambda c, j: all(u[1] <= j["from"] or u[0] >= j["to"] for u in used[c["id"]])

@@ -1859,5 +1859,12 @@
  "bc_sm_mine": "Only what I saved",
  "bc_sm_ask_all": "Ask all of them",
  "bc_sm_ask": "Ask",
- "bc_sm_cmp": "Side by side"
+ "bc_sm_cmp": "Side by side",
+ "bc_wh_months": "By the month",
+ "bc_wh_months_n": "Months: {n}",
+ "bc_wh_l_months": "Months of 28 days",
+ "bc_wh_abroad": "Will you drive into another country?",
+ "bc_wh_abroad_how": "Everybody who drives needs a licence that counts there. Bring it when you pick up the car.",
+ "bc_wh_l_abroad": "Papers and cover for another country",
+ "bc_wh_w_abroad": "This company does not let its cars leave the country."
 }

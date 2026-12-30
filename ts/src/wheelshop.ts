@@ -25,7 +25,7 @@ export interface WsShop {
   id: string; name: string; /** Its public name, when it has one. */ handle?: string; C: LiveCars; W: CarCare; cars: WsCar[]; where: Map<string, { town: string; place: WsPlace; /** Null, and below 0: not told. */ at: readonly [number, number] | null; metres: number }>; score: { n: number; tenths: number; parts: Readonly<Partial<Record<WsScore, number>>> } | null; said: WsSaid[]; extras: readonly WsExtra[]; /** The price of a day for each cover; null: the company does not sell it. */ protect: Record<WsProtect, number | null>;
   /** The deposit that is left with the full cover. */ low_deposit: number; there: boolean; later: boolean; asks: readonly { q: string; a: string }[]; /** The key without a desk, for who checked in before. */ quick: boolean;
 }
-export interface WsAsk { kind: CrKind; where: string; back: string; day: string; hour: number; until: string; end: number; age: number; more: number }
+export interface WsAsk { kind: CrKind; where: string; back: string; day: string; hour: number; until: string; end: number; age: number; more: number; /** Countries it is driven into beside this one. */ lands?: readonly string[] }
 export interface WsFilter { sizes: readonly WsSize[]; gear: WsGear | ""; fuel: WsFuel | ""; seats: number; place: WsPlace | ""; shop: string; most: number; deposit: number; score: number; free: boolean; unlimited: boolean; there: boolean; air: boolean }
 export interface WsRow { shop: WsShop; car: WsCar; out: string; back: string; quote: CrQuote; day: number }
 export interface WsRide { shop: string; car: WsCar; rental: string; ask: WsAsk; protect: WsProtect; out: string; back: string; ready: string; stated: boolean; /** The flight the driver comes with: a late one keeps the car. */ flight: string; /** Where it is brought to or fetched from. */ spot: string }
@@ -49,7 +49,7 @@ export class LiveWheels {
 
   // ---- what a company asks for these days
   private driver(who: string, age: number): CrDriver { return { who, age, licence: { kinds: ["A", "B", "C"], ends: "9999-12-31", abroad: true }, checked: null }; }
-  ask(s: WsShop, car: WsCar, out: string, back: string, a: WsAsk): CrAsk { const z = s.C.branches.get(out)!.zone, y = s.C.branches.get(back)!.zone; return { cls: car.cls, kind: car.kind, out, back, from: bkAt(a.day, a.hour * 60, z), to: bkAt(a.until, a.end * 60, y), drivers: [this.driver("me", a.age), ...Array.from({ length: a.more }, (_, i) => this.driver(`me-${i + 2}`, 30))] }; }
+  ask(s: WsShop, car: WsCar, out: string, back: string, a: WsAsk): CrAsk { const z = s.C.branches.get(out)!.zone, y = s.C.branches.get(back)!.zone; return { cls: car.cls, kind: car.kind, out, back, from: bkAt(a.day, a.hour * 60, z), to: bkAt(a.until, a.end * 60, y), ...(a.lands?.length ? { countries: [...a.lands] } : {}), drivers: [this.driver("me", a.age), ...Array.from({ length: a.more }, (_, i) => this.driver(`me-${i + 2}`, 30))] }; }
   /** The branch where it is given back: the same one, or the company's nearest in the other town. */
   private home(s: WsShop, out: string, back: string): string | null { if (!back) return out; const l = [...s.where].filter(([, w]) => w.town === back).sort((a, b) => a[1].metres - b[1].metres); return l.some(([b]) => b === out) ? out : l[0]?.[0] ?? null; }
   private open(s: WsShop, out: string, back: string, a: WsAsk): boolean { const o = s.C.branches.get(out)!, b = s.C.branches.get(back)!; return a.hour * 60 >= o.open && a.hour * 60 < o.close && (b.keybox || (a.end * 60 >= b.open && a.end * 60 <= b.close)); }
