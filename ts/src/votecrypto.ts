@@ -97,21 +97,50 @@ export function checkIn(h: bigint, ct: Ct, allowed: readonly number[], proof: re
 }
 export const multiply = (cts: readonly Ct[]): Ct => cts.reduce<Ct>((acc, [a, b]) => [(acc[0] * a) % VC_P, (acc[1] * b) % VC_P], [1n, 1n]);
 
-export interface Contest { id: string; options: number; values: number[]; totals: number[] }
-export interface LockedContest { contest: string; cts: Ct[]; proofs: [bigint, bigint][][]; total_proof: [bigint, bigint][]; _r?: bigint[] }
-export function lockBallot(h: bigint, voteId: string, contests: readonly Contest[], choices: readonly number[][], rng: Rng): LockedContest[] {
+export interface Contest { id: string; options: number; values: number[]; totals: number[]; /** how many blocks of words go with it (a written name, a comment) */ text?: number }
+export interface LockedContest { contest: string; cts: Ct[]; proofs: [bigint, bigint][][]; total_proof: [bigint, bigint][]; text?: Ct[]; text_proofs?: [bigint, bigint][]; _r?: bigint[]; _t?: bigint[] }
+export type VcTexts = Readonly<Record<string, readonly Uint8Array[]>>;
+
+// ---- locking words -------------------------------------------------------------------------------------------------------------
+const VC_BLOCK = VOTE.written.block_bytes;
+/** Up to one block of bytes as one number of the group. Every block has the same size, so a locked one never tells whether anything was
+ *  written. A number that is no square is swapped for its opposite, which is one. */
+export function textNumber(data: Uint8Array): bigint {
+  if (data.length > VC_BLOCK) throw new Error("too long for one block");
+  const raw = new Uint8Array(VC_BLOCK + 1); raw[0] = data.length; raw.set(data, 1); const m = vcBig(raw) + 1n;
+  return modPow(m, VC_Q, VC_P) === 1n ? m : VC_P - m;
+}
+/** The bytes of an opened block, or null where it holds no words this service could have locked. */
+export function textBytes(x: bigint): Uint8Array | null {
+  const m = (x <= VC_Q ? x : VC_P - x) - 1n; if (m < 0n || m >> BigInt(8 * (VC_BLOCK + 1))) return null;
+  const hex = m.toString(16).padStart(2 * (VC_BLOCK + 1), "0"), raw = Uint8Array.from({ length: VC_BLOCK + 1 }, (_, i) => parseInt(hex.slice(2 * i, 2 * i + 2), 16)), n = raw[0]!;
+  return n <= VC_BLOCK && !raw.slice(1 + n).some((b) => b) ? raw.slice(1, 1 + n) : null;
+}
+export const lockText = (h: bigint, data: Uint8Array, r: bigint): Ct => [modPow(VC_G, r, VC_P), (textNumber(data) * modPow(h, r, VC_P)) % VC_P];
+function checkTexts(con: Contest, ctx: string, c: LockedContest): boolean {
+  const many = con.text ?? 0, locked = c.text ?? [], proofs = c.text_proofs ?? []; if (locked.length !== many || proofs.length !== many || locked.some((ct) => ct.length !== 2)) return false;
+  if (!locked.every((ct) => ct.every((x) => x > 0n && x < VC_P && modPow(x, VC_Q, VC_P) === 1n))) return false;
+  const every = [...c.cts, ...locked].flat();
+  return locked.every((ct, i) => { const [k, z] = proofs[i]!; return challenge("text", `${ctx}:${i}`, (modPow(VC_G, z, VC_P) * vcInv(modPow(ct[0], k, VC_P))) % VC_P, ...every) === k; });
+}
+export function lockBallot(h: bigint, voteId: string, contests: readonly Contest[], choices: readonly number[][], rng: Rng, texts: VcTexts = {}): LockedContest[] {
   return contests.map((con, ci) => {
     const vals = choices[ci]!;
     if (vals.length !== con.options || vals.some((v) => !con.values.includes(v)) || !con.totals.includes(vals.reduce((a, b) => a + b, 0))) throw new Error("a choice outside the contest's rules");
     const rs = vals.map(() => rng()), cts = vals.map((v, i) => encrypt(h, v, rs[i]!)), ctx = `${voteId}:${con.id}`;
     const proofs = cts.map((ct, i) => proveIn(h, ct, vals[i]!, rs[i]!, con.values, rng, `${ctx}:${i}`));
     const total_proof = proveIn(h, multiply(cts), vals.reduce((a, b) => a + b, 0), vcMd(rs.reduce((a, b) => a + b, 0n), VC_Q), con.totals, rng, `${ctx}:total`);
-    return { contest: con.id, cts, proofs, total_proof, _r: rs };
+    const out: LockedContest = { contest: con.id, cts, proofs, total_proof, _r: rs }; if (!con.text) return out;
+    const blocks = [...(texts[con.id] ?? [])]; if (blocks.length > con.text) throw new Error("more words than the contest has room for"); while (blocks.length < con.text) blocks.push(new Uint8Array(0));
+    const ts = blocks.map(() => rng()), text = blocks.map((b, i) => lockText(h, b, ts[i]!)), every = [...cts, ...text].flat();
+    const text_proofs = ts.map((r, i): [bigint, bigint] => { const w = rng(), c = challenge("text", `${ctx}:${i}`, modPow(VC_G, w, VC_P), ...every); return [c, vcMd(w + c * r, VC_Q)]; });      // this device made the lock itself: nobody can copy another voter's words to read them later
+    return { ...out, text, text_proofs, _t: ts };
   });
 }
 /** What leaves the device: a copy without the random numbers (nothing done to it changes the device's own ballot). */
 export const publicBallot = (b: readonly LockedContest[]): LockedContest[] =>
-  b.map(({ _r, contest, cts, proofs, total_proof }) => ({ contest, cts: cts.map(([a, x]): Ct => [a, x]), proofs: proofs.map((p) => p.map(([c, z]): [bigint, bigint] => [c, z])), total_proof: total_proof.map(([c, z]): [bigint, bigint] => [c, z]) }));
+  b.map(({ contest, cts, proofs, total_proof, text, text_proofs }) => ({ contest, cts: cts.map(([a, x]): Ct => [a, x]), proofs: proofs.map((p) => p.map(([c, z]): [bigint, bigint] => [c, z])), total_proof: total_proof.map(([c, z]): [bigint, bigint] => [c, z]),
+    ...(text ? { text: text.map(([a, x]): Ct => [a, x]), text_proofs: (text_proofs ?? []).map(([c, z]): [bigint, bigint] => [c, z]) } : {}) }));
 export function checkBallot(h: bigint, voteId: string, contests: readonly Contest[], ballot: readonly LockedContest[]): boolean {
   if (ballot.length !== contests.length) return false;
   return contests.every((con, i) => {
@@ -119,15 +148,16 @@ export function checkBallot(h: bigint, voteId: string, contests: readonly Contes
     if (c.contest !== con.id || c.cts.length !== con.options || c.proofs.length !== con.options || c.cts.some((ct) => ct.length !== 2)) return false;   // one proof for every option: a missing one would hide a value outside the rules
     if (!c.cts.every((ct) => ct.every((x) => x > 0n && x < VC_P && modPow(x, VC_Q, VC_P) === 1n))) return false;
     if (!c.cts.every((ct, k) => checkIn(h, ct, con.values, c.proofs[k]!, `${ctx}:${k}`))) return false;
-    return checkIn(h, multiply(c.cts), con.totals, c.total_proof, `${ctx}:total`);
+    return checkIn(h, multiply(c.cts), con.totals, c.total_proof, `${ctx}:total`) && checkTexts(con, ctx, c);
   });
 }
 
 // ---- the voter checks the device, and the receipt -------------------------------------------------------------------------------
-export const challengeDevice = (h: bigint, ballot: readonly LockedContest[], choices: readonly number[][]): boolean =>
+export const challengeDevice = (h: bigint, ballot: readonly LockedContest[], choices: readonly number[][], texts: VcTexts = {}): boolean =>
+  ballot.every((c) => (c._t ?? []).every((r, i) => { const e = lockText(h, texts[c.contest]?.[i] ?? new Uint8Array(0), r), ct = c.text![i]!; return e[0] === ct[0] && e[1] === ct[1]; })) &&
   ballot.every((c, i) => choices[i]!.every((v, k) => { const e = encrypt(h, v, c._r![k]!), ct = c.cts[k]!; return e[0] === ct[0] && e[1] === ct[1]; }));
 export function trackingCode(previous: string, voteId: string, ballot: readonly LockedContest[]): string {
-  const body = publicBallot(ballot).flatMap((c) => c.cts.flatMap((ct) => ct.map((x) => x.toString(16)))).join("|");
+  const body = publicBallot(ballot).flatMap((c) => [...c.cts, ...(c.text ?? [])].flatMap((ct) => ct.map((x) => x.toString(16)))).join("|");
   return vcHex(sha256(utf8(`${previous}|${voteId}|${body}`)));
 }
 export const publicList = (entries: readonly { code: string }[]): { codes: string[]; head: string } =>

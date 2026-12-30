@@ -780,5 +780,34 @@
    "ready",
    "certified"
   ]
+ },
+ "written": {
+  "agreed": "Every option on screen (owner, 29 December 2026), LynkVote piece 4.",
+  "rule": "Where the organiser allows it, a voter may write the name of somebody who is not on the ballot, and one comment for the organiser. Every ballot carries the same locked room for them, so the public list never shows who wrote anything. After closing they are mixed with everybody's before anybody can read them. A written name counts only where its own place was chosen, once for each ballot. Only the organiser reads the comments; they are no part of the result and are never published.",
+  "block_bytes": 254,
+  "name_longest": 60,
+  "most_names": 3,
+  "least_letters": 1,
+  "methods": [
+   "plurality",
+   "two_round",
+   "approval",
+   "irv",
+   "stv",
+   "borda",
+   "bucklin",
+   "ranked_pairs",
+   "schulze"
+  ],
+  "join": {
+   "rule": "The same person may be written in several spellings. The organiser says which belong together before the result is certified, and a different person confirms it. The joined spellings are published with the result, so anybody can count again.",
+   "least_people": 2
+  },
+  "public": "On the result page a written name with fewer than five votes is only counted under other names, never shown.",
+  "comment": {
+   "blocks": 3,
+   "longest": 250,
+   "rule": "Comments are read by the organiser once five or more ballots count, in a mixed order, with no name, place or time."
+  }
  }
 }

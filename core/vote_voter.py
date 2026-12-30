@@ -54,15 +54,24 @@ def window(opens_at, closes_at, now, early_from=None, early_groups=(), group=Non
 
 
 # ---- the second device -------------------------------------------------------------------------------------------------------------
-def locked_with(seed, h, vote_id, contests, choices):
+def locked_with(seed, h, vote_id, contests, choices, texts=None):
     """Locks a ballot whose every random number comes from one seed made on the voter's device, so a second device can open a test."""
-    return V.lock_ballot(h, vote_id, contests, choices, V.seeded_rng(seed))
+    return V.lock_ballot(h, vote_id, contests, choices, V.seeded_rng(seed), texts)
 
 
 def read_test(seed, h, vote_id, contests, ballot):
     """The second device: works out every random number again from the seed and reads what was really locked. None when the ballot was
     not locked with this seed or holds a value outside the rules."""
-    rng, out = V.seeded_rng(seed), []
+    got = _read(seed, h, contests, ballot); return got and got[0]
+
+
+def read_words(seed, h, vote_id, contests, ballot):
+    """The words really locked in a tested ballot: {contest id: [bytes of each block]}, or None."""
+    got = _read(seed, h, contests, ballot); return got and got[1]
+
+
+def _read(seed, h, contests, ballot):
+    rng, out, words = V.seeded_rng(seed), [], {}
     if len(ballot) != len(contests): return None
     for con, c in zip(contests, ballot):
         rs = [rng() for _ in range(con["options"])]; vals = []
@@ -73,7 +82,20 @@ def read_test(seed, h, vote_id, contests, ballot):
             vals.append(v)
         for _ in range(con["options"] * (2 * len(con["values"]) - 1) + 2 * len(con["totals"]) - 1): rng()       # the numbers the proofs used
         out.append(vals)
-    return out
+        if not con.get("text"): continue
+        ts, locked = [rng() for _ in range(con["text"])], c.get("text") or []
+        if len(locked) != con["text"]: return None
+        mine = [V.text_bytes(b * V.inv(pow(h, r, V.P)) % V.P) if a == pow(V.G, r, V.P) else None for r, (a, b) in zip(ts, locked)]
+        if any(x is None for x in mine): return None
+        words[con["id"]] = mine
+        for _ in ts: rng()
+    return out, words
+
+
+def part_prints(ballot):
+    """One fingerprint for the answer to each question. Nobody makes the same lock twice, so an answer that is on the list already is a copy
+    of another voter's, put there to learn from the count how they voted."""
+    return [_hash("part", c["contest"], *[format(x, "x") for ct in [*c["cts"], *(c.get("text") or [])] for x in ct]) for c in ballot]
 
 
 def ballot_print(ballot):

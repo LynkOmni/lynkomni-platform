@@ -3,7 +3,7 @@
  *  device; a code sheet's check number is opened here. */
 import { sha256 } from "./sha256.js";
 import { VOTE } from "./vote.generated.js";
-import { encrypt, vcHex, hmacSha256, lockBallot, publicBallot, seededRng } from "./votecrypto.js";
+import { VC_G, VC_P, encrypt, vcHex, hmacSha256, lockBallot, publicBallot, seededRng, modPow, textBytes, vcInv, type VcTexts } from "./votecrypto.js";
 import type { Contest, LockedContest, Rng } from "./votecrypto.js";
 
 export const VOTER = VOTE.voter;
@@ -42,16 +42,22 @@ export function vvWindow(opens: number | null, closes: number | null, now: numbe
 }
 /** A seed made on this device: every random number of one ballot comes from it, so a second device can open a test. */
 export const vvSeed = (): string => vcHex(globalThis.crypto.getRandomValues(new Uint8Array(32)));
-export const vvLockedWith = (seed: string, h: bigint, voteId: string, contests: readonly Contest[], choices: readonly number[][]): LockedContest[] => lockBallot(h, voteId, contests, choices, seededRng(seed));
-export function vvReadTest(seed: string, h: bigint, contests: readonly Contest[], ballot: readonly LockedContest[]): number[][] | null {
-  const rng = seededRng(seed), out: number[][] = []; if (ballot.length !== contests.length) return null;
+export const vvLockedWith = (seed: string, h: bigint, voteId: string, contests: readonly Contest[], choices: readonly number[][], texts: VcTexts = {}): LockedContest[] => lockBallot(h, voteId, contests, choices, seededRng(seed), texts);
+export const vvReadTest = (seed: string, h: bigint, contests: readonly Contest[], ballot: readonly LockedContest[]): number[][] | null => vvRead(seed, h, contests, ballot)?.vals ?? null;
+/** The words really locked in a tested ballot: the bytes of each block, by question. */
+export const vvReadWords = (seed: string, h: bigint, contests: readonly Contest[], ballot: readonly LockedContest[]): Record<string, Uint8Array[]> | null => vvRead(seed, h, contests, ballot)?.words ?? null;
+function vvRead(seed: string, h: bigint, contests: readonly Contest[], ballot: readonly LockedContest[]): { vals: number[][]; words: Record<string, Uint8Array[]> } | null {
+  const rng = seededRng(seed), out: number[][] = [], words: Record<string, Uint8Array[]> = {}; if (ballot.length !== contests.length) return null;
   for (const [k, con] of contests.entries()) {
     const c = ballot[k]!, rs = Array.from({ length: con.options }, () => rng()), vals: number[] = []; if (c.contest !== con.id || c.cts.length !== con.options) return null;
     for (const [i, r] of rs.entries()) { const [a, b] = c.cts[i]!, v = con.values.find((x) => { const e = encrypt(h, x, r); return e[0] === a && e[1] === b; }); if (v === undefined) return null; vals.push(v); }
     for (let i = con.options * (2 * con.values.length - 1) + 2 * con.totals.length - 1; i > 0; i--) rng();
-    out.push(vals);
+    out.push(vals); if (!con.text) continue;
+    const ts = Array.from({ length: con.text }, () => rng()), locked = c.text ?? []; if (locked.length !== con.text) return null;
+    const mine = ts.map((r, i) => (locked[i]![0] === modPow(VC_G, r, VC_P) ? textBytes((locked[i]![1] * vcInv(modPow(h, r, VC_P))) % VC_P) : null)); if (mine.some((x) => x === null)) return null;
+    words[con.id] = mine as Uint8Array[]; ts.forEach(() => rng());
   }
-  return out;
+  return { vals: out, words };
 }
 export const vvPrint = (ballot: readonly LockedContest[]): string => vvHash("ballot", ...ballot.flatMap((c) => c.cts.flatMap((ct) => ct.map((x) => x.toString(16)))));
 
@@ -63,6 +69,8 @@ const vvNumber = (voteId: string, sheet: string, code: string): number => parseI
 export const vvSeal = (voteId: string, sheet: string, code: string, number: number): string => vvPad((number + vvNumber(voteId, sheet, code)) % vvMod);
 export const vvOpenNumber = (voteId: string, sheet: string, code: string, sealed: string): string => vvPad((Number(sealed) - vvNumber(voteId, sheet, code) + vvMod) % vvMod);
 export interface VvSheet { sheet: string; paper: { option: number; code: string; check: string }[]; rows: { print: string; ballot: LockedContest[]; sealed: string }[]; spare: { print: string; ballot: LockedContest[]; sealed: string }[] }
+/** One fingerprint for the answer to each question: an answer that is on the list already is a copy of another voter's. */
+export const vvPartPrints = (ballot: readonly LockedContest[]): string[] => ballot.map((c) => vvHash("part", c.contest, ...[...c.cts, ...(c.text ?? [])].flatMap((ct) => ct.map((x) => x.toString(16)))));
 /** The spare set holds other locked ballots under the same codes, for a pressure code only (core/vote_voter.py make_sheet). */
 export function vvMakeSheet(h: bigint, voteId: string, contest: Contest, sheet: string, rng: Rng): VvSheet {
   const al = VOTER.sheet.alphabet, paper: VvSheet["paper"] = [], rows: VvSheet["rows"] = [], most = contest.values[contest.values.length - 1]!;

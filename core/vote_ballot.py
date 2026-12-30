@@ -3,7 +3,7 @@ many may be chosen, and the words, photos and papers beside the names. Pure, so 
 (ts/src/voteballot.ts) and the cloud (services/vote.py) decide alike; shared cases in contract/vectors/vote-ballot.v1.json."""
 import re
 
-from core import vote_crypto as V
+from core import vote_crypto as V, vote_written as WN
 
 REG = V.VOTE
 B = REG["ballot"]
@@ -19,7 +19,7 @@ def kind(method): return REG["methods"][method]["ballot"]
 
 def number_problem(q):
     """Why "at least" and "at most" cannot be, or None. Only a ballot where names are ticked or put in order may have them."""
-    n, least, most = len(q["candidates"]), q.get("least"), q.get("most")
+    n, least, most = len(q["candidates"]) + WN.allowed(q), q.get("least"), q.get("most")
     if least is None and most is None: return None
     if kind(q["method"]) not in B["own_number"]["ballots"]: return "kind"
     if any(x is not None and not _int(x, 1, n) for x in (least, most)): return "number"
@@ -28,8 +28,8 @@ def number_problem(q):
 
 def contest(q, cid="main", weight=1):
     """What the ballot's proof holds a voter to: the values each name may have and the sums they may make together."""
-    n, b, blank = len(q["candidates"]), kind(q["method"]), bool(q.get("blank"))
-    row = lambda values, totals: {"id": cid, "options": n, "values": values, "totals": totals}
+    w = WN.allowed(q); n, b, blank = len(q["candidates"]) + w, kind(q["method"]), bool(q.get("blank"))        # each name a voter may write has its own place after the others
+    row = lambda values, totals: {"id": cid, "options": n, "values": values, "totals": totals, **({"text": w} if w else {})}
     own = q.get("least") is not None or q.get("most") is not None; lo, hi = q.get("least") or 1, q.get("most") or n; nothing = [0] if blank or not own else []
     if b == "choose": return row([0, weight], [0, weight] if blank else [weight])
     if b == "approve": return row([0, 1], nothing + list(range(lo, hi + 1)))
@@ -44,7 +44,7 @@ def contest(q, cid="main", weight=1):
 def questions(rules):
     """The questions of a vote, the first one from the vote's own rules."""
     first = {k: v for k, v in rules.items() if k not in ("more", "contests")}
-    return [{**first, "id": "main"}] + [{**first, "least": None, "most": None, "top": None, "points": None, "costs": None, "budget_total": None, "seats": 1, "blank": False, "majority": "simple", "only": None, **q} for q in rules.get("more") or []]
+    return [{**first, "id": "main"}] + [{**first, "least": None, "most": None, "top": None, "points": None, "costs": None, "budget_total": None, "seats": 1, "blank": False, "majority": "simple", "only": None, "written": 0, **q} for q in rules.get("more") or []]
 
 
 def _k(x): return _t(x).casefold()
@@ -61,14 +61,17 @@ def seated(people, seats):
     return [_t(x) for x in (people or []) if _t(x)][:max(0, seats)]
 
 
-def contests(rules): return [contest(q, q["id"]) for q in questions(rules)]
+COMMENT = {"id": "comment", "options": 0, "values": [0], "totals": [0], "text": WN.C["blocks"]}
+def contests(rules):
+    """What a ballot holds: its questions, and room for one comment where the organiser asks for it."""
+    return [contest(q, q["id"]) for q in questions(rules)] + ([dict(COMMENT)] if rules.get("comment") else [])
 
 
 def too_few_or_many(q, marked):
     """For the voter's page: "fewer" or "more" than the organiser allows, or None. Nothing marked is a blank vote where that is allowed."""
     if q.get("least") is None and q.get("most") is None: return None
     if not marked and q.get("blank"): return None
-    return "fewer" if marked < (q.get("least") or 1) else "more" if marked > (q.get("most") or len(q["candidates"])) else None
+    return "fewer" if marked < (q.get("least") or 1) else "more" if marked > (q.get("most") or len(q["candidates"]) + WN.allowed(q)) else None
 
 
 def show_problems(show, qs):

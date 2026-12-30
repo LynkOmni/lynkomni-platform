@@ -149,9 +149,48 @@ def multiply(cts):
     return [A, B]
 
 
-def lock_ballot(h, vote_id, contests, choices, rng):
+# ---- locking words (a written name, a comment) ------------------------------------------------------------------------------------
+BLOCK = VOTE["written"]["block_bytes"]
+
+
+def text_number(data):
+    """Up to BLOCK bytes as one number of the group. Every block has the same size, so a locked one never tells whether anything was
+    written. A number that is no square is swapped for its opposite, which is one."""
+    if len(data) > BLOCK: raise ValueError("too long for one block")
+    m = int.from_bytes(bytes([len(data)]) + data + bytes(BLOCK - len(data)), "big") + 1
+    return m if pow(m, Q, P) == 1 else P - m
+
+
+def text_bytes(x):
+    """The bytes of an opened block, or None where it holds no words this service could have locked."""
+    m = (x if x <= Q else P - x) - 1
+    if m < 0 or m >> (8 * (BLOCK + 1)): return None
+    raw = m.to_bytes(BLOCK + 1, "big"); n = raw[0]
+    return raw[1:1 + n] if n <= BLOCK and not any(raw[1 + n:]) else None
+
+
+def _lock_texts(h, cid, ctx, cts, blocks, rng):
+    """Each block locked, with a proof that this device made the lock itself: nobody can put a copy of another voter's words on their own
+    ballot to read them after the count. The proof holds for these choices and these blocks together."""
+    rs = [rng() for _ in blocks]; locked = [[pow(G, r, P), text_number(b) * pow(h, r, P) % P] for b, r in zip(blocks, rs)]; proofs = []
+    for i, r in enumerate(rs):
+        w = rng(); t = pow(G, w, P); c = challenge("text", f"{ctx}:{i}", t, *[x for ct in [*cts, *locked] for x in ct])
+        proofs.append([c, (w + c * r) % Q])
+    return locked, proofs, rs
+
+
+def check_texts(con, ctx, c):
+    many, locked, proofs = con.get("text") or 0, c.get("text") or [], c.get("text_proofs") or []
+    if len(locked) != many or len(proofs) != many or any(len(ct) != 2 for ct in locked): return False
+    if not all(0 < x < P and pow(x, Q, P) == 1 for ct in locked for x in ct): return False
+    every = [x for ct in [*c["cts"], *locked] for x in ct]
+    return all(challenge("text", f"{ctx}:{i}", pow(G, z, P) * inv(pow(ct[0], k, P)) % P, *every) == k for i, (ct, (k, z)) in enumerate(zip(locked, proofs)))
+
+
+def lock_ballot(h, vote_id, contests, choices, rng, texts=None):
     """A ballot: for each contest, each option's value locked with its proof, and the contest's total proved allowed.
-    contests: [{"id", "options": n, "values": [allowed per option], "totals": [allowed sums]}]; choices: [[value per option]]."""
+    contests: [{"id", "options": n, "values": [allowed per option], "totals": [allowed sums], "text": blocks of words, if any}];
+    choices: [[value per option]]; texts: {contest id: [bytes per block]}, empty blocks where nothing was written."""
     out = []
     for con, vals in zip(contests, choices):
         if len(vals) != con["options"] or any(v not in con["values"] for v in vals) or sum(vals) not in con["totals"]:
@@ -163,12 +202,16 @@ def lock_ballot(h, vote_id, contests, choices, rng):
         tot = multiply(cts)
         total_proof = prove_in(h, tot, sum(vals), sum(rs) % Q, con["totals"], rng, f"{ctx}:total")
         out.append({"contest": con["id"], "cts": cts, "proofs": proofs, "total_proof": total_proof, "_r": rs})
+        if con.get("text"):
+            blocks = [bytes(b) for b in (texts or {}).get(con["id"]) or []]; blocks += [b""] * (con["text"] - len(blocks))
+            if len(blocks) != con["text"]: raise ValueError("more words than the contest has room for")
+            out[-1]["text"], out[-1]["text_proofs"], out[-1]["_t"] = _lock_texts(h, con["id"], ctx, cts, blocks, rng)
     return out
 
 
 def public_ballot(ballot):
     """What leaves the device: everything except the random numbers."""
-    return [copy.deepcopy({k: v for k, v in c.items() if k != "_r"}) for c in ballot]   # a copy: nothing done to it changes the device's own ballot
+    return [copy.deepcopy({k: v for k, v in c.items() if k not in ("_r", "_t")}) for c in ballot]   # a copy: nothing done to it changes the device's own ballot
 
 
 def check_ballot(h, vote_id, contests, ballot):
@@ -182,21 +225,22 @@ def check_ballot(h, vote_id, contests, ballot):
             return False
         if not all(check_in(h, ct, con["values"], pr, f"{ctx}:{i}") for i, (ct, pr) in enumerate(zip(c["cts"], c["proofs"]))):
             return False
-        if not check_in(h, multiply(c["cts"]), con["totals"], c["total_proof"], f"{ctx}:total"):
+        if not check_in(h, multiply(c["cts"]), con["totals"], c["total_proof"], f"{ctx}:total") or not check_texts(con, ctx, c):
             return False
     return True
 
 
 # ---- the voter checks the device, and the receipt -------------------------------------------------------------------------------
-def challenge_device(h, ballot, choices):
+def challenge_device(h, ballot, choices, texts=None):
     """Test the device (Benaloh): the device reveals its random numbers; anyone re-locks the stated choices and compares.
     A challenged ballot is never cast."""
-    return all(encrypt(h, v, r) == ct for c, vals in zip(ballot, choices) for v, r, ct in zip(vals, c["_r"], c["cts"]))
+    words = lambda c: all([pow(G, r, P), text_number(bytes(b)) * pow(h, r, P) % P] == ct for b, r, ct in zip([*((texts or {}).get(c["contest"]) or []), *[b""] * len(c.get("_t") or [])], c.get("_t") or [], c.get("text") or []))
+    return all(encrypt(h, v, r) == ct for c, vals in zip(ballot, choices) for v, r, ct in zip(vals, c["_r"], c["cts"])) and all(words(c) for c in ballot)
 
 
 def tracking_code(previous, vote_id, ballot):
     """The receipt: SHA-256 of the previous code and the locked ballot, so the public list is a chain."""
-    body = "|".join(_enc(x) for c in public_ballot(ballot) for ct in c["cts"] for x in ct)
+    body = "|".join(_enc(x) for c in public_ballot(ballot) for ct in [*c["cts"], *(c.get("text") or [])] for x in ct)
     return hashlib.sha256(f"{previous}|{vote_id}|{body}".encode()).hexdigest()
 
 
@@ -234,14 +278,18 @@ def lagrange_at_zero(j, indices):
     return num * pow(den, Q - 2, Q) % Q
 
 
-def combine(ct, parts, limit):
-    """Open ct from a threshold of checked parts and read the small number m (0 <= m <= limit) from g^m."""
+def combine_value(ct, parts):
+    """What a threshold of checked parts opens: g to the power of the locked number, or a block of words."""
     idx = [p["index"] for p in parts]
     D = 1
     for p in parts:
         D = D * pow(p["d"], lagrange_at_zero(p["index"], idx), P) % P
-    gm = ct[1] * inv(D) % P
-    acc = 1
+    return ct[1] * inv(D) % P
+
+
+def combine(ct, parts, limit):
+    """Open ct from a threshold of checked parts and read the small number m (0 <= m <= limit) from g^m."""
+    gm, acc = combine_value(ct, parts), 1
     for m in range(limit + 1):
         if acc == gm:
             return m

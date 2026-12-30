@@ -24,6 +24,7 @@ from core import enterprise as E
 from core import vote_ballot as BL
 from core import vote_count as C
 from core import vote_crypto as V
+from core import vote_written as WN
 from core import vote_running as N
 from core import vote_voter as R
 from services.improvements import Table
@@ -49,7 +50,7 @@ class Voting:
         s.gov, s.decisions, s.minutes, s.history = Table(db, "vote_gov"), Table(db, "vote_decisions"), Table(db, "vote_minutes"), Table(db, "vote_history")
         s.spoilt, s.seen = Table(db, "vote_spoilt"), Table(db, "vote_seen")
         s.alias, s.days = Table(db, "vote_alias"), Table(db, "vote_days")       # further private links of one voter (each reminder brings one), and how many voted on each day of the vote
-        s.shows = Table(db, "vote_shows")
+        s.shows, s.comments = Table(db, "vote_shows"), Table(db, "vote_comments")
         s.at_close = []                                          # what else forgets a vote's voters when it closes (services/vote_voter.py)
 
     # ---- helpers ---------------------------------------------------------------------------------------------------------------
@@ -92,7 +93,7 @@ class Voting:
     # ---- set-up ----------------------------------------------------------------------------------------------------------------
     def create(s, m, by, kind, method, candidates, assurance="basic", ways=("online_link",), seats=1, trustees=3, threshold=2,
                vote_again=False, majority="simple", quorum=None, closes_at=None, federation_id=None, top=None, points=None,
-               costs=None, budget_total=None, blank=False, opens_at=None, early_from=None, early_groups=(), pressure=False, sign_in="code", least=None, most=None, more=(), only=None, weights=False, names_later=False):
+               costs=None, budget_total=None, blank=False, opens_at=None, early_from=None, early_groups=(), pressure=False, sign_in="code", least=None, most=None, more=(), only=None, weights=False, names_later=False, written=0, comment=False):
         if kind not in REG["kinds"] or method not in REG["methods"] or assurance not in REG["assurance"]:
             raise ValueError("unknown kind, method or assurance level")
         if any(w not in REG["ways"] for w in ways):
@@ -110,9 +111,10 @@ class Voting:
         if method == "budget" and (not isinstance(costs, dict) or set(costs) != set(candidates) or not isinstance(budget_total, int)
                                    or any(isinstance(c, bool) or not isinstance(c, int) or c <= 0 for c in costs.values())):
             raise ValueError("a budget vote needs each project's cost and the total, in whole minor units")
-        first = {"method": method, "candidates": list(candidates), "least": least, "most": most}
+        first = {"method": method, "candidates": list(candidates), "least": least, "most": most, "written": written, "weights": weights}
+        if WN.allowed_problem(first) or (written and federation_id): raise ValueError("a voter cannot write a name on this question")
         if BL.number_problem(first): raise ValueError("how many may be chosen does not fit this ballot")
-        more = s._more(m, more, federation_id, names_later)
+        more = s._more(m, more, federation_id, names_later, weights)
         vid = uuid7()
         public = s.p.ids.assign("VOT", vid)
         rules = {"kind": kind, "method": method, "candidates": list(candidates), "seats": seats, "assurance": assurance, "ways": list(ways),
@@ -123,6 +125,8 @@ class Voting:
         if least is not None or most is not None: rules.update(least=least, most=most)
         if more: rules["more"] = more
         if only: rules["only"] = list(only)
+        if written: rules["written"] = written
+        if comment: rules["comment"] = True
         if weights:                                                                    # shares: every question marks one choice, worth the votes the person holds
             if federation_id or any(BL.kind(q["method"]) != "choose" for q in BL.questions(rules)): raise ValueError("people with several votes can only mark one choice in each question")
             rules["weights"] = True
@@ -135,17 +139,18 @@ class Voting:
         s._emit(m, "VoteCreated", ev)
         return vid
 
-    def _more(s, m, more, federation_id=None, names_later=False):
-        """The questions after the first: {method, candidates, seats, least, most, blank, top, points, majority, costs, budget_total}."""
+    def _more(s, m, more, federation_id=None, names_later=False, weights=False):
+        """The questions after the first: {method, candidates, seats, least, most, blank, top, points, majority, costs, budget_total, only, written}."""
         if not more: return []
         if len(more) >= BL.B["most_questions"] or federation_id: raise ValueError("too many questions, or a federation's vote, which has one")
         out = []
         for n, q in enumerate(more):
-            if set(q) - {"method", "candidates", "seats", "least", "most", "blank", "top", "points", "majority", "costs", "budget_total", "only"}: raise ValueError("a question has a part nobody knows")
+            if set(q) - {"method", "candidates", "seats", "least", "most", "blank", "top", "points", "majority", "costs", "budget_total", "only", "written"}: raise ValueError("a question has a part nobody knows")
             c = [str(x).strip() for x in q.get("candidates") or []]
             if q.get("method") not in REG["methods"] or q["method"] == "weighted" or len(c) < (0 if names_later and q["method"] not in ("yes_no", "budget") else 2) or len(set(c)) != len(c): raise ValueError("each question needs its way of counting and at least two different choices")
             if q["method"] == "budget" and (set(q.get("costs") or {}) != set(c) or not q.get("budget_total")): raise ValueError("a budget vote needs each project's cost and the total, in whole minor units")
             row = {**q, "id": f"q{n + 2}", "candidates": c, "seats": q.get("seats") or 1}
+            if WN.allowed_problem({**row, "weights": weights}): raise ValueError("a voter cannot write a name on this question")
             if BL.number_problem(row): raise ValueError("how many may be chosen does not fit this ballot")
             out.append(row)
         return out
@@ -162,10 +167,10 @@ class Voting:
         """Before opening, the organiser changes rules freely. After the rules lock, two different authorised people and a reason."""
         v = s._vote(m, vid)
         s._need(v, "set_up", "roll_ready", "open")
-        if any(k in changes for k in ("method", "candidates", "contests", "seed", "trustees", "threshold", "more", "least", "most", "show_sha256")) and v["state"] == "open":
+        if any(k in changes for k in ("method", "candidates", "contests", "seed", "trustees", "threshold", "more", "least", "most", "show_sha256", "written", "comment")) and v["state"] == "open":
             raise PermissionError("what a ballot holds and who opens it never change while voting is open")
         rules = dict(v["rules"], **changes)
-        if any(k in changes for k in ("method", "candidates", "more", "least", "most", "top", "points", "blank")) and "contests" not in changes: rules["contests"] = BL.contests(rules)
+        if any(k in changes for k in ("method", "candidates", "more", "least", "most", "top", "points", "blank", "written", "comment")) and "contests" not in changes: rules["contests"] = BL.contests(rules)
         if v["state"] == "open":
             if len(set(approvers)) < 2:
                 raise PermissionError("a change after the rules locked needs two different people")
@@ -326,6 +331,9 @@ class Voting:
             raise PermissionError("a tested ballot is never cast")
         if not V.check_ballot(s.key(v), vid, s.contests_of(v, voter["ref"]), ballot):
             raise ValueError("ballot_proof_failed")
+        answers = [f"{vid}|part|{x}" for x in R.part_prints(ballot)]
+        if any(x in s.seen for x in answers): raise PermissionError("a copy of another ballot is never cast")          # one answer copied from another voter's ballot would tell how they voted
+        for x in answers: s.seen.put(x, {"code": ""})
         tcode = V.tracking_code(v["head"], vid, ballot)
         s.seen.put(fp, {"code": tcode})                           # the ballot's own fingerprint and its public code, never whose it is
         s.ballots.put(f"{vid}|{tcode}", {"code": tcode, "ballot": ballot, "counts": not voter.get("pressure"), "place": v.get("cast", 0)})
@@ -368,8 +376,8 @@ class Voting:
 
     def contests_of(s, v, ref):
         r = v["rules"]; place = s._place(v, ref); mine = BL.asked(BL.questions(r), place.get("group"))
-        if r.get("weights"): return [BL.contest(q, q["id"], place["weight"]) for q in mine]
-        if any(q.get("only") for q in BL.questions(r)): return [c for c in r["contests"] if c["id"] in {q["id"] for q in mine}]           # some questions are only for some groups
+        if r.get("weights"): return [BL.contest(q, q["id"], place["weight"]) for q in mine] + [c for c in r["contests"] if c["id"] == "comment"]
+        if any(q.get("only") for q in BL.questions(r)): return [c for c in r["contests"] if c["id"] in {"comment", *(q["id"] for q in mine)}]           # some questions are only for some groups
         return r["contests"] if r["method"] != "weighted" else s.contests_for("weighted", r["candidates"], weight=s._place(v, ref)["weight"], blank=r.get("blank", False)) + r["contests"][1:]
 
     def challenged(s, m, vid, tracking_code):
@@ -448,22 +456,31 @@ class Voting:
         s._need(v, "closed")
         ballots, qs = s._counted(vid), BL.questions(v["rules"])
         parts = [s._opening(m, v, q, s._answers(ballots, q), i, rng or V.real_rng()) for i, q in enumerate(qs)]
+        if v["rules"].get("comment"): parts.append(s._comments_opening(m, v, [c["text"] for c in s._answers(ballots, {"id": "comment"})], len(qs), rng or V.real_rng()))
         v["opening"] = parts[0] if len(parts) == 1 else {"mode": "several", "cts": [ct for p in parts for ct in p["cts"]], "parts": [{**{k: x for k, x in p.items() if k != "cts"}, "n": len(p["cts"])} for p in parts]}
         return v["opening"]["cts"]
 
     @staticmethod
     def _answers(ballots, q): return [c for b in ballots for c in b if c["contest"] == q["id"]]           # a question for some groups is on their ballots only
 
+    def _comments_opening(s, m, v, rows, at, rng):
+        """The comments, mixed by themselves. They are no part of the result, so neither the mixing nor what it opens is ever published."""
+        sh = V.shuffle(s.key(v), rows, rng, f"{v['id']}:comment", rounds=REG["shuffle"]["rounds"]) if rows else {"rows": []}
+        if rows: s._emit(m, "BallotsShuffled", {"vote_id": v["id"], "round": at + 1, "proof_sha256": _sha(sh["proof"])})
+        return {"mode": "comment", "cts": [ct for row in sh["rows"] for ct in row]}
+
     def _opening(s, m, v, q, contests, at, rng):
-        """One question's values to open. Every question is mixed by itself, so nothing ties one voter's answers together."""
-        n, vid = len(q["candidates"]), v["id"]
+        """One question's values to open. Every question is mixed by itself, so nothing ties one voter's answers together. A written name is
+        mixed with the mark that belongs to it, and with nothing else of the ballot unless the ballot is read as a whole."""
+        w = WN.allowed(q); n, vid, totals = len(q["candidates"]), v["id"], []
         if REG["methods"][q["method"]]["secret_count"] == "homomorphic":
-            return {"mode": "totals", "cts": [V.multiply([c["cts"][i] for c in contests]) if contests else V.encrypt(s.key(v), 0, 0) for i in range(n)]}
-        rows, tag = [c["cts"] for c in contests], vid if not at else f"{vid}:{q['id']}"
+            totals = [V.multiply([c["cts"][i] for c in contests]) if contests else V.encrypt(s.key(v), 0, 0) for i in range(n)]
+            if not w: return {"mode": "totals", "cts": totals}
+        rows, tag = [[*(c["cts"][n:] if totals else c["cts"]), *(c.get("text") or [])] for c in contests], vid if not at else f"{vid}:{q['id']}"
         sh = V.shuffle(s.key(v), rows, rng, tag, rounds=REG["shuffle"]["rounds"]) if rows else {"rows": [], "proof": []}
         if rows and not V.check_shuffle(s.key(v), rows, sh, tag): raise ValueError("the shuffle proof does not check")
         s._emit(m, "BallotsShuffled", {"vote_id": vid, "round": at + 1, "proof_sha256": _sha(sh["proof"])})
-        return {"mode": "rows", "cts": [ct for row in sh["rows"] for ct in row], "width": n, "proof": sh["proof"]}
+        return {"mode": "rows", "cts": [*totals, *(ct for row in sh["rows"] for ct in row)], "width": (w if totals else n + w) + w, "proof": sh["proof"], **({"totals": len(totals), "words": w} if w else {})}
 
     def publish_tally(s, m, vid, parts_by_trustee):
         """parts_by_trustee: {trustee index: [one partial opening per value to open, each with its proof]}. Every part must check
@@ -479,18 +496,77 @@ class Voting:
         chosen = sorted(parts_by_trustee)[:rules["threshold"]]
         heaviest = max([x["weight"] for x in v["roll"]] or [1])
         qs, ballots = BL.questions(rules), s._counted(vid); cast = len(ballots)
-        limit = max(1, cast) * max([heaviest] + [max(q.get("top") or 5, q.get("points") or 1, len(q["candidates"])) for q in qs])
-        values = [V.combine(ct, [parts_by_trustee[j][i] for j in chosen], limit) for i, ct in enumerate(op["cts"])]
-        got, at = [], 0
-        for q, part in zip(qs, op["parts"] if op["mode"] == "several" else [{**op, "n": len(values)}]):
-            mine = values[at:at + part["n"]]; at += part["n"]
-            who, cast = [x for x in v["roll"] if BL.asked([q], x.get("group"))], len(s._answers(ballots, q))
-            got.append(s._count(dict(q, members=sum(x["weight"] for x in who) if rules.get("weights") else len(who)), part, mine, cast - sum(mine) if q.get("blank") and part["mode"] == "totals" and not rules.get("weights") else None))
-        results = got[0] if len(got) == 1 else {"questions": got, "official": True}
-        proofs = {"parts": {str(j): parts_by_trustee[j] for j in chosen}, "opened": values}
+        limit = max(1, cast) * max([heaviest] + [max(q.get("top") or 5, q.get("points") or 1, len(q["candidates"]) + WN.allowed(q)) for q in qs])
+        words, opened = s._words(op), lambda i: [parts_by_trustee[j][i] for j in chosen]
+        values = [s._word(V.combine_value(ct, opened(i))) if i in words else V.combine(ct, opened(i), limit) for i, ct in enumerate(op["cts"]) if words.get(i) != "comment"]
+        said = [V.combine_value(ct, opened(i)) for i, ct in enumerate(op["cts"]) if words.get(i) == "comment"]; k = WN.C["blocks"]
+        if rules.get("comment"): s.comments.put(vid, {"list": [t for t in (WN.read_comment(said[i:i + k]) for i in range(0, len(said), k)) if t], "ballots": cast})      # apart from the result: only the organiser reads them
+        results = s._results(v, values)
+        proofs = {"parts": {str(j): parts_by_trustee[j][:len(values)] for j in chosen}, "opened": values}
         v["results"], v["proofs"], v["state"] = results, proofs, "counted"
         s._emit(m, "TallyPublished", {"vote_id": vid, "results_sha256": _sha(results), "proofs_sha256": _sha(proofs), "trustees": len(chosen)})
         return results
+
+    @staticmethod
+    def _words(op):
+        """Which of the values to open are words: {place: "name" or "comment"}."""
+        out, at = {}, 0
+        for part in op["parts"] if op["mode"] == "several" else [{**op, "n": len(op["cts"])}]:
+            if part["mode"] == "comment": out.update({at + i: "comment" for i in range(part["n"])})
+            elif part.get("words"):
+                t, w = part["totals"], part["width"]; out.update({at + i: "name" for i in range(t, part["n"]) if (i - t) % w >= w - part["words"]})
+            at += part["n"]
+        return out
+    @staticmethod
+    def _word(x):
+        """A written name as it is published: its words, or the bare number where a changed page locked something else."""
+        raw = V.text_bytes(x); t = None if raw is None else WN._text(raw)
+        return "x:" + format(x, "x") if t is None else "t:" + t
+
+    def _results(s, v, values):
+        """Every question counted from the opened values, with the organiser's joined spellings (join_names)."""
+        rules, op, qs, ballots, got, at = v["rules"], v["opening"], BL.questions(v["rules"]), s._counted(v["id"]), [], 0
+        for q, part in zip(qs, op["parts"] if op["mode"] == "several" else [{**op, "n": len(values)}]):
+            mine = values[at:at + part["n"]]; at += part["n"]
+            who, cast = [x for x in v["roll"] if BL.asked([q], x.get("group"))], len(s._answers(ballots, q))
+            q = dict(q, members=sum(x["weight"] for x in who) if rules.get("weights") else len(who))
+            if part.get("words"): got.append(s._count_written(q, part, mine, cast, (v.get("joined") or {}).get(q["id"]) or [])); continue
+            got.append(s._count(q, part, mine, cast - sum(mine) if q.get("blank") and part["mode"] == "totals" and not rules.get("weights") else None))
+        return got[0] if len(got) == 1 else {"questions": got, "official": True}
+
+    @staticmethod
+    def _count_written(q, part, mine, cast, joins):
+        """A question on which voters could write a name: counted as if the written names had stood on the ballot."""
+        t, w, k = part["totals"], part["width"], part["words"]; kind = REG["methods"][q["method"]]["ballot"]
+        rows = [(mine[i:i + w - k], [WN.read_name(V.text_number(x[2:].encode())) if x.startswith("t:") else "" for x in mine[i + w - k:i + w]]) for i in range(t, len(mine), w)]
+        x = WN.with_names(q, kind, mine[:t], rows, joins)
+        out = Voting._count({**q, "candidates": x["names"]}, {"mode": "rows" if kind == "rank" else "totals", "width": len(x["names"])}, x["values"],
+                            cast - sum(mine[:t]) - sum(sum(r) for r, _ in rows) if q.get("blank") and kind == "choose" else None)
+        return {**out, "written": x["written"], "unnamed": x["unnamed"], "on_ballot": x["on_ballot"], **({"joined": [list(j) for j in joins]} if joins else {})}
+
+    def join_names(s, m, vid, qid, pairs, approvers):
+        """Written spellings that mean the same person, after the count and before the result is certified: two different people. The result
+        is counted again from the same opened values, and the joins stand in it for everybody to read."""
+        v = s._vote(m, vid); s._need(v, "counted")
+        if len(set(approvers)) < WN.W["join"]["least_people"]: raise PermissionError("two_people")
+        q = next(q for q in BL.questions(v["rules"]) if q["id"] == qid)
+        names, done = s.written_names(v, qid), []
+        for a, b in pairs:
+            why = WN.join_problem(done, a, b, names, q["candidates"])
+            if why: raise ValueError(why)
+            done.append([a, b])
+        v["joined"] = {**(v.get("joined") or {}), qid: done}; v["results"] = s._results(v, v["proofs"]["opened"])
+        s._emit(m, "TallyPublished", {"vote_id": vid, "results_sha256": _sha(v["results"]), "proofs_sha256": _sha(v["proofs"]), "trustees": v["rules"]["threshold"]})
+        return v["results"]
+    def written_names(s, v, qid):
+        """Every spelling written on one question, as opened."""
+        op, at = v["opening"], 0
+        for q, part in zip(BL.questions(v["rules"]), op["parts"] if op["mode"] == "several" else [{**op, "n": len(op["cts"])}]):
+            if q["id"] == qid and part.get("words"):
+                words = s._words({**part, "mode": "rows"} | {"cts": [None] * part["n"]}); mine = v["proofs"]["opened"][at:at + part["n"]]
+                return [t for t in (WN.read_name(V.text_number(mine[i][2:].encode())) for i in words if mine[i].startswith("t:")) if t]
+            at += part["n"]
+        return []
 
     def record(s, vid, role=None):
         """Everything a stranger needs to check a counted vote with their own copy of the published tool (ts/src/votecheck.ts), line by
@@ -506,12 +582,12 @@ class Voting:
                **({"asked": [sum(x["weight"] if v["rules"].get("weights") else 1 for x in v["roll"] if BL.asked([q], x.get("group"))) for q in BL.questions(v["rules"])]} if any(q.get("only") for q in BL.questions(v["rules"])) else {}),
                "trustees": [{"index": t["index"], "commits": x(t["commits"]), "proof": x(t["proof"])} for t in v["publics"]]}
         for b in kept:
-            yield {"line": "ballot", "code": b["code"], "counts": b["counts"], "ballot": [{"contest": c["contest"], **{f: x(c[f]) for f in ("cts", "proofs", "total_proof")}} for c in b["ballot"]]}
+            yield {"line": "ballot", "code": b["code"], "counts": b["counts"], "ballot": [{"contest": c["contest"], **{f: x(c[f]) for f in ("cts", "proofs", "total_proof", "text", "text_proofs") if f in c}} for c in b["ballot"]]}
         at = 0
         for k, part in enumerate(op["parts"] if op["mode"] == "several" else [{**op, "n": len(op["cts"])}]):
             cts, tell = op["cts"][at:at + part["n"]], {"question": k} if k else {}; at += part["n"]
             if part["mode"] != "rows": continue
-            w = part["width"]; yield {"line": "rows", **tell, "rows": x([cts[i:i + w] for i in range(0, len(cts), w)])}
+            cts = cts[part.get("totals", 0):]; w = part["width"]; yield {"line": "rows", **tell, "rows": x([cts[i:i + w] for i in range(0, len(cts), w)])}
             for r in part["proof"]: yield {"line": "round", **tell, "open": r["open"], "perm": r["perm"], "rand": x(r["rand"]), "shadow": x(r["shadow"])}
         for j, parts in pr["parts"].items(): yield {"line": "opening", "trustee": int(j), "parts": x([{"d": q["d"], "proof": q["proof"]} for q in parts])}
         yield {"line": "result", "opened": pr["opened"], "results": v["results"], "certificate_sha256": _sha({"vote": v["public_id"], "results": v["results"], "rules": _sha(v["rules"])})}

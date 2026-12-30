@@ -1,0 +1,1736 @@
+{
+ "tidy": [
+  [
+   "  Ama   Mensah ",
+   "Ama Mensah",
+   "ama mensah"
+  ],
+  [
+   "ama mensah",
+   "ama mensah",
+   "ama mensah"
+  ],
+  [
+   "AMA MENSAH",
+   "AMA MENSAH",
+   "ama mensah"
+  ],
+  [
+   "Zoë",
+   "Zoë",
+   "zoë"
+  ],
+  [
+   "Zoë",
+   "Zoë",
+   "zoë"
+  ],
+  [
+   "ﬁona",
+   "ﬁona",
+   "fiona"
+  ],
+  [
+   "",
+   "",
+   ""
+  ],
+  [
+   "   ",
+   "",
+   ""
+  ],
+  [
+   "12345",
+   "12345",
+   "12345"
+  ],
+  [
+   "O",
+   "O",
+   "o"
+  ],
+  [
+   "constructor",
+   "constructor",
+   "constructor"
+  ],
+  [
+   "__proto__",
+   "__proto__",
+   "__proto__"
+  ],
+  [
+   "أمينة خالد",
+   "أمينة خالد",
+   "أمينة خالد"
+  ],
+  [
+   "नेहा शर्मा",
+   "नेहा शर्मा",
+   "नेहा शर्मा"
+  ],
+  [
+   "می‌خواهم",
+   "می‌خواهم",
+   "میخواهم"
+  ],
+  [
+   "李雷",
+   "李雷",
+   "李雷"
+  ],
+  [
+   "a‮b",
+   "ab",
+   "ab"
+  ],
+  [
+   "tab\there",
+   "tab here",
+   "tab here"
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  [
+   "🎉",
+   "🎉",
+   "🎉"
+  ],
+  [
+   "Ṣadé Àkàndé",
+   "Ṣadé Àkàndé",
+   "ṣadé àkàndé"
+  ],
+  [
+   "ΝΊΚΟΣ",
+   "ΝΊΚΟΣ",
+   "νίκος"
+  ],
+  [
+   "Straße",
+   "Straße",
+   "straße"
+  ],
+  [
+   "İpek",
+   "İpek",
+   "i̇pek"
+  ]
+ ],
+ "comments": [
+  [
+   "",
+   "",
+   null,
+   [
+    "",
+    "",
+    ""
+   ]
+  ],
+  [
+   "Thank you.",
+   "Thank you.",
+   null,
+   [
+    "5468616e6b20796f752e",
+    "",
+    ""
+   ]
+  ],
+  [
+   "One\r\nTwo\n\n\n\nThree  \n",
+   "One\nTwo\n\nThree",
+   null,
+   [
+    "4f6e650a54776f0a0a5468726565",
+    "",
+    ""
+   ]
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   null,
+   [
+    "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+    "",
+    ""
+   ]
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "long",
+   [
+    "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+    "",
+    ""
+   ]
+  ],
+  [
+   "कककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककक",
+   "कककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककक",
+   null,
+   [
+    "e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a4",
+    "95e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0",
+    "a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495e0a495"
+   ]
+  ],
+  [
+   "\n\nHi\n",
+   "Hi",
+   null,
+   [
+    "4869",
+    "",
+    ""
+   ]
+  ],
+  [
+   "a‮b",
+   "ab",
+   null,
+   [
+    "6162",
+    "",
+    ""
+   ]
+  ]
+ ],
+ "allowed": [
+  [
+   {
+    "method": "plurality",
+    "candidates": [
+     "Ama Mensah",
+     "Bola Oke"
+    ],
+    "written": 1
+   },
+   null,
+   1
+  ],
+  [
+   {
+    "method": "plurality",
+    "candidates": [
+     "Ama Mensah",
+     "Bola Oke"
+    ],
+    "written": 2
+   },
+   "number",
+   2
+  ],
+  [
+   {
+    "method": "approval",
+    "candidates": [
+     "Ama Mensah",
+     "Bola Oke"
+    ],
+    "written": 3
+   },
+   null,
+   3
+  ],
+  [
+   {
+    "method": "approval",
+    "candidates": [
+     "Ama Mensah",
+     "Bola Oke"
+    ],
+    "written": 4
+   },
+   "number",
+   4
+  ],
+  [
+   {
+    "method": "yes_no",
+    "candidates": [
+     "Ama Mensah",
+     "Bola Oke"
+    ],
+    "written": 1
+   },
+   "kind",
+   0
+  ],
+  [
+   {
+    "method": "plurality",
+    "candidates": [
+     "Ama Mensah",
+     "Bola Oke"
+    ],
+    "written": 1,
+    "weights": true
+   },
+   "weight",
+   0
+  ],
+  [
+   {
+    "method": "plurality",
+    "candidates": [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   },
+   null,
+   0
+  ],
+  [
+   {
+    "method": "irv",
+    "candidates": [
+     "Ama Mensah",
+     "Bola Oke"
+    ],
+    "written": 2
+   },
+   null,
+   2
+  ]
+ ],
+ "name_problem": [
+  [
+   [
+    "Nia",
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    "",
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   "empty"
+  ],
+  [
+   [
+    "ama  MENSAH",
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   "listed"
+  ],
+  [
+   [
+    "nia",
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ],
+    [
+     "Nia"
+    ]
+   ],
+   "twice"
+  ],
+  [
+   [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   "long"
+  ],
+  [
+   [
+    "李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李李",
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    "𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷𐐷",
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    "9",
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   "empty"
+  ]
+ ],
+ "read": [
+  [
+   "  Ama   Mensah ",
+   "Ama Mensah"
+  ],
+  [
+   "ama mensah",
+   "ama mensah"
+  ],
+  [
+   "AMA MENSAH",
+   "AMA MENSAH"
+  ],
+  [
+   "Zoë",
+   "Zoë"
+  ],
+  [
+   "Zoë",
+   "Zoë"
+  ],
+  [
+   "ﬁona",
+   "ﬁona"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "   ",
+   ""
+  ],
+  [
+   "12345",
+   ""
+  ],
+  [
+   "O",
+   "O"
+  ],
+  [
+   "constructor",
+   "constructor."
+  ],
+  [
+   "__proto__",
+   "__proto__."
+  ],
+  [
+   "أمينة خالد",
+   "أمينة خالد"
+  ],
+  [
+   "नेहा शर्मा",
+   "नेहा शर्मा"
+  ],
+  [
+   "می‌خواهم",
+   "می‌خواهم"
+  ],
+  [
+   "李雷",
+   "李雷"
+  ],
+  [
+   "a‮b",
+   "ab"
+  ],
+  [
+   "tab\there",
+   "tab here"
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   ""
+  ],
+  [
+   "🎉",
+   ""
+  ],
+  [
+   "Ṣadé Àkàndé",
+   "Ṣadé Àkàndé"
+  ],
+  [
+   "ΝΊΚΟΣ",
+   "ΝΊΚΟΣ"
+  ],
+  [
+   "Straße",
+   "Straße"
+  ],
+  [
+   "İpek",
+   "İpek"
+  ]
+ ],
+ "odd": [
+  [
+   "2",
+   "",
+   ""
+  ],
+  [
+   "ffffffffffffffffadf85458a2bb4a9aafdc5620273d3cf1d8b9c583ce2d3695a9e13641146433fbcc939dce249b3ef97d2fe363630c75d8f681b202aec4617ad3df1ed5d5fd65612433f51f5f066ed0856365553ded1af3b557135e7f57c935984f0c70e0e68b77e2a689daf3efe8721df158a136ade73530acca4f483a797abc0ab182b324fb61d108a94bb2c8e3fbb96adab760d7f4681d4f42a3de394df4ae56ede76372bb190b07a7c8ee0a6d709e02fce1cdf7e2ecc03404cd28342f619172fe9ce98583ff8e4f1232eef28183c3fe3b1b4c6fad733bb5fcbc2ec22005c58ef1837d1683b2c6f34a26c1b2effa886b423861285c97fffffffffffffffd",
+   "",
+   ""
+  ],
+  [
+   "1",
+   "",
+   ""
+  ],
+  [
+   "ffffffffffffffffadf85458a2bb4a9aafdc5620273d3cf1d8b9c583ce2d3695a9e13641146433fbcc939dce249b3ef97d2fe363630c75d8f681b202aec4617ad3df1ed5d5fd65612433f51f5f066ed0856365553ded1af3b557135e7f57c935984f0c70e0e68b77e2a689daf3efe8721df158a136ade73530acca4f483a797abc0ab182b324fb61d108a94bb2c8e3fbb96adab760d7f4681d4f42a3de394df4ae56ede76372bb190b07a7c8ee0a6d709e02fce1cdf7e2ecc03404cd28342f619172fe9ce98583ff8e4f1232eef28183c3fe3b1b4c6fad733bb5fcbc2ec22005c58ef1837d1683b2c6f34a26c1b2effa886b423861285c97fffffffffffffffe",
+   "",
+   ""
+  ],
+  [
+   "2fffe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+   "",
+   ""
+  ],
+  [
+   "34e69610000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+   "Nia",
+   "Nia"
+  ]
+ ],
+ "with_names": [
+  [
+   [
+    "choose",
+    [
+     4,
+     2
+    ],
+    [
+     [
+      [
+       1
+      ],
+      [
+       "Nia"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "nia"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "Nia"
+      ]
+     ],
+     [
+      [
+       0
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       0
+      ],
+      [
+       "Ghost"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "ama mensah"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "Neea"
+      ]
+     ]
+    ],
+    []
+   ],
+   {
+    "names": [
+     "Ama Mensah",
+     "Bola Oke",
+     "Ghost",
+     "Neea",
+     "Nia"
+    ],
+    "values": [
+     5,
+     2,
+     0,
+     1,
+     3
+    ],
+    "written": {
+     "Ghost": 0,
+     "Neea": 1,
+     "Nia": 3
+    },
+    "unnamed": 1,
+    "on_ballot": 0
+   }
+  ],
+  [
+   [
+    "choose",
+    [
+     4,
+     2
+    ],
+    [
+     [
+      [
+       1
+      ],
+      [
+       "Nia"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "nia"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "Nia"
+      ]
+     ],
+     [
+      [
+       0
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       0
+      ],
+      [
+       "Ghost"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "ama mensah"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "Neea"
+      ]
+     ]
+    ],
+    [
+     [
+      "Neea",
+      "Nia"
+     ]
+    ]
+   ],
+   {
+    "names": [
+     "Ama Mensah",
+     "Bola Oke",
+     "Ghost",
+     "Nia"
+    ],
+    "values": [
+     5,
+     2,
+     0,
+     4
+    ],
+    "written": {
+     "Ghost": 0,
+     "Nia": 4
+    },
+    "unnamed": 1,
+    "on_ballot": 0
+   }
+  ],
+  [
+   [
+    "choose",
+    [
+     4,
+     2
+    ],
+    [
+     [
+      [
+       1
+      ],
+      [
+       "Nia"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "nia"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "Nia"
+      ]
+     ],
+     [
+      [
+       0
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       0
+      ],
+      [
+       "Ghost"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "ama mensah"
+      ]
+     ],
+     [
+      [
+       1
+      ],
+      [
+       "Neea"
+      ]
+     ]
+    ],
+    [
+     [
+      "Neea",
+      "Ama Mensah"
+     ],
+     [
+      "Nia",
+      "Neea"
+     ]
+    ]
+   ],
+   {
+    "names": [
+     "Ama Mensah",
+     "Bola Oke",
+     "Ghost"
+    ],
+    "values": [
+     9,
+     2,
+     0
+    ],
+    "written": {
+     "Ghost": 0
+    },
+    "unnamed": 1,
+    "on_ballot": 0
+   }
+  ],
+  [
+   [
+    "approve",
+    [
+     4,
+     2
+    ],
+    [
+     [
+      [
+       1,
+       1
+      ],
+      [
+       "Nia",
+       "NIA"
+      ]
+     ],
+     [
+      [
+       1,
+       1
+      ],
+      [
+       "Kofi",
+       "Nia"
+      ]
+     ],
+     [
+      [
+       1,
+       0
+      ],
+      [
+       "Bola Oke",
+       "Kofi"
+      ]
+     ],
+     [
+      [
+       0,
+       0
+      ],
+      [
+       "",
+       ""
+      ]
+     ],
+     [
+      [
+       1,
+       1
+      ],
+      [
+       "",
+       "Kofi A"
+      ]
+     ]
+    ],
+    []
+   ],
+   {
+    "names": [
+     "Ama Mensah",
+     "Bola Oke",
+     "Kofi",
+     "Kofi A",
+     "Nia"
+    ],
+    "values": [
+     4,
+     2,
+     1,
+     1,
+     2
+    ],
+    "written": {
+     "Kofi": 1,
+     "Kofi A": 1,
+     "Nia": 2
+    },
+    "unnamed": 1,
+    "on_ballot": 1
+   }
+  ],
+  [
+   [
+    "approve",
+    [
+     4,
+     2
+    ],
+    [
+     [
+      [
+       1,
+       1
+      ],
+      [
+       "Nia",
+       "NIA"
+      ]
+     ],
+     [
+      [
+       1,
+       1
+      ],
+      [
+       "Kofi",
+       "Nia"
+      ]
+     ],
+     [
+      [
+       1,
+       0
+      ],
+      [
+       "Bola Oke",
+       "Kofi"
+      ]
+     ],
+     [
+      [
+       0,
+       0
+      ],
+      [
+       "",
+       ""
+      ]
+     ],
+     [
+      [
+       1,
+       1
+      ],
+      [
+       "",
+       "Kofi A"
+      ]
+     ]
+    ],
+    [
+     [
+      "Kofi A",
+      "Kofi"
+     ]
+    ]
+   ],
+   {
+    "names": [
+     "Ama Mensah",
+     "Bola Oke",
+     "Kofi",
+     "Nia"
+    ],
+    "values": [
+     4,
+     2,
+     2,
+     2
+    ],
+    "written": {
+     "Kofi": 2,
+     "Nia": 2
+    },
+    "unnamed": 1,
+    "on_ballot": 1
+   }
+  ],
+  [
+   [
+    "rank",
+    [],
+    [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       "Nia"
+      ]
+     ],
+     [
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       "nia"
+      ]
+     ],
+     [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       "Ama Mensah"
+      ]
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       1,
+       1,
+       0
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       "Ama Mensah"
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       3,
+       2,
+       1
+      ],
+      [
+       ""
+      ]
+     ]
+    ],
+    []
+   ],
+   {
+    "names": [
+     "Ama Mensah",
+     "Bola Oke",
+     "Nia"
+    ],
+    "values": [
+     1,
+     2,
+     3,
+     2,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     1,
+     0
+    ],
+    "written": {
+     "Nia": 1
+    },
+    "unnamed": 2,
+    "on_ballot": 1
+   }
+  ],
+  [
+   [
+    "rank",
+    [],
+    [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       "Nia"
+      ]
+     ],
+     [
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       "nia"
+      ]
+     ],
+     [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       "Ama Mensah"
+      ]
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       1,
+       1,
+       0
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       "Ama Mensah"
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       ""
+      ]
+     ],
+     [
+      [
+       3,
+       2,
+       1
+      ],
+      [
+       ""
+      ]
+     ]
+    ],
+    [
+     [
+      "Nia",
+      "Bola Oke"
+     ]
+    ]
+   ],
+   {
+    "names": [
+     "Ama Mensah",
+     "Bola Oke"
+    ],
+    "values": [
+     1,
+     2,
+     2,
+     1,
+     1,
+     0,
+     0,
+     1,
+     2,
+     0,
+     1,
+     0,
+     0,
+     0,
+     2,
+     1
+    ],
+    "written": {},
+    "unnamed": 2,
+    "on_ballot": 2
+   }
+  ],
+  [
+   [
+    "choose",
+    [
+     0,
+     0
+    ],
+    [],
+    []
+   ],
+   {
+    "names": [
+     "Ama Mensah",
+     "Bola Oke"
+    ],
+    "values": [
+     0,
+     0
+    ],
+    "written": {},
+    "unnamed": 0,
+    "on_ballot": 0
+   }
+  ]
+ ],
+ "join_problem": [
+  [
+   [
+    [],
+    "Neea",
+    "Nia",
+    [
+     "Nia",
+     "Neea",
+     "Nya"
+    ],
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    [],
+    "Neea",
+    "Ama Mensah",
+    [
+     "Nia",
+     "Neea",
+     "Nya"
+    ],
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    [],
+    "Ama Mensah",
+    "Nia",
+    [
+     "Nia",
+     "Neea",
+     "Nya"
+    ],
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   "unknown"
+  ],
+  [
+   [
+    [],
+    "Zed",
+    "Nia",
+    [
+     "Nia",
+     "Neea",
+     "Nya"
+    ],
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   "unknown"
+  ],
+  [
+   [
+    [],
+    "Nia",
+    "nia",
+    [
+     "Nia",
+     "Neea",
+     "Nya"
+    ],
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   "same"
+  ],
+  [
+   [
+    [
+     [
+      "Neea",
+      "Nia"
+     ]
+    ],
+    "Neea",
+    "Nya",
+    [
+     "Nia",
+     "Neea",
+     "Nya"
+    ],
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   "again"
+  ],
+  [
+   [
+    [
+     [
+      "Neea",
+      "Nia"
+     ]
+    ],
+    "Nia",
+    "Neea",
+    [
+     "Nia",
+     "Neea",
+     "Nya"
+    ],
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   "circle"
+  ],
+  [
+   [
+    [
+     [
+      "Neea",
+      "Nia"
+     ]
+    ],
+    "Nya",
+    "Neea",
+    [
+     "Nia",
+     "Neea",
+     "Nya"
+    ],
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    [],
+    "Nia",
+    "Zed",
+    [
+     "Nia",
+     "Neea",
+     "Nya"
+    ],
+    [
+     "Ama Mensah",
+     "Bola Oke"
+    ]
+   ],
+   "unknown"
+  ]
+ ],
+ "for_everybody": [
+  [
+   {
+    "winners": [
+     "Ama"
+    ],
+    "totals": {
+     "Ama": 9,
+     "Nia": 6,
+     "Ed": 2
+    },
+    "written": {
+     "Nia": 6,
+     "Ed": 2
+    },
+    "unnamed": 1,
+    "on_ballot": 0,
+    "joined": [
+     [
+      "Edd",
+      "Ed"
+     ]
+    ]
+   },
+   {
+    "winners": [
+     "Ama"
+    ],
+    "totals": {
+     "Ama": 9,
+     "Nia": 6
+    },
+    "written": {
+     "Nia": 6
+    },
+    "other_names": 3
+   }
+  ],
+  [
+   {
+    "winner": "Ed",
+    "rounds": [
+     {
+      "Ama": 1,
+      "Ed": 2,
+      "Nia": 1
+     },
+     [
+      "Ed",
+      "Nia"
+     ]
+    ],
+    "written": {
+     "Ed": 2,
+     "Nia": 1
+    },
+    "unnamed": 0,
+    "on_ballot": 1
+   },
+   {
+    "winner": "Ed",
+    "rounds": [
+     {
+      "Ama": 1,
+      "Ed": 2
+     },
+     [
+      "Ed"
+     ]
+    ],
+    "written": {
+     "Ed": 2
+    },
+    "other_names": 2
+   }
+  ],
+  [
+   {
+    "winners": [
+     "Ama"
+    ],
+    "totals": {
+     "Ama": 9
+    }
+   },
+   {
+    "winners": [
+     "Ama"
+    ],
+    "totals": {
+     "Ama": 9
+    }
+   }
+  ],
+  [
+   {
+    "questions": [
+     {
+      "winners": [],
+      "written": {
+       "Nia": 1
+      },
+      "unnamed": 0,
+      "on_ballot": 0,
+      "totals": {
+       "Nia": 1
+      }
+     }
+    ],
+    "official": true
+   },
+   {
+    "questions": [
+     {
+      "winners": [],
+      "written": {},
+      "totals": {},
+      "other_names": 1
+     }
+    ],
+    "official": true
+   }
+  ]
+ ],
+ "lock": {
+  "h": "457450d803a48438573f9eb64cd364b326ed84965f90ee1cd65f96ad03eaf751f6962122877791fd083074dad579747a03b838ac8b590abde5c3323dd39027b0019274dd8ad8160f85cabcdbb7a414b1a7d192a5eec71edba91f8e6493c3a555cfd5e14d809ba4f83efe14a89073242bc10af002deb2f0a39ac8c334fcaf93447700c9bae30c1a6ea02426dc37e158d1132d4efbe1db9f0a95ea9d4fb4104310bfaf07ce1777cbfee4d31f622ab72c960f9c3f6cdf20387c5ed2119f629b5e2684b9f2f5bf925dee6501fbd5c8fd16896a90682b48bebb8ddc047a30e857900a14a8507d7899b6c82a50d1c0607570ef152cb09ea1da826531f08d247e725d7b",
+  "vote_id": "LOVOT-0000-0000-0004",
+  "contests": [
+   {
+    "id": "main",
+    "options": 3,
+    "values": [
+     0,
+     1
+    ],
+    "totals": [
+     0,
+     1
+    ],
+    "text": 1
+   },
+   {
+    "id": "comment",
+    "options": 0,
+    "values": [
+     0
+    ],
+    "totals": [
+     0
+    ],
+    "text": 3
+   }
+  ],
+  "values": [
+   [
+    0,
+    0,
+    1
+   ],
+   []
+  ],
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "words": {
+   "main": [
+    "5a6fc3ab2041"
+   ],
+   "comment": [
+    "5468616e6b20796f752e0a4d6f7265206c696768742c20706c656173652e",
+    "",
+    ""
+   ]
+  },
+  "ballot": [
+   {
+    "contest": "main",
+    "cts": [
+     [
+      "914fd738d38db22e56e33e89d37cf0014663440194ad0b50319652f71a3bb06efc16d500a0ee03563bda68126765b36617a72928d2a384863b09ea2de30718b653ac88a0546cddc60130cc49040588bc869ff823796ca73ebc54652c76322d902b1e7a0d0ed57ee0233b384e29529b089acc624b0efcb4662160a33b6e945b63f24c2a2ba134936291fe93e9a1f80783a93a95b50d8e18d0a08e75602948098ff32909631fe7c9340b0bb7b53183269e04611a1d797b7f6d65fb681ade8a1aa2e8b2d08ee69e55bb7b68c8e72c6d340103d6fe45968cd7bff084989ec264d1c388ce193f334686f8ba8852428d6126cc3ea6cb16bbc347dcbb85d1b8fdb63e42",
+      "215f1e29abb5c7b094bb0adf6f192187bc3e5ce220eb2b1eecf8c87c83dcf93e0ceba644846b661e447184d97af3fbc38c7aca088a730e2995859f407e4e23666d6d177c1a76353318a22e72b9d2ad0ba60ea1cba0ac027fa968ca5532dd30beac9b4f087cadfcde33862566b65e494f7583c620bd6f49187b67d2b960000c8d123a71e17c49f660990cc24b26ea9e7d101f782ba01c67425a4b7e77674cad7f9d1f86a71056cc54a3824cb185abdfc54138784935ffe219ffad91aeb4021d7c04fb85b76ef689f930c5addb001d50bb455d0c6580c0fae115a889fc79be4aac4cdfdd692191d44cff4815afc7740b7f00bb68c772879678c42c23c305996bef"
+     ],
+     [
+      "ac2241c0079a9bc78c7423cd50bdaa2375db1082cfd8ce6e4e634782158c2990b64fe42dd0369c752f79dbd4fe2396412409482dccb29443c180e000eda3e32264c6ed3827584b3dfc71054f97d9009fac3808671ffd023785ec3228280ea8c9f52eb141c8bc7bef9c03dd6843926deb02d660c01a8b25b9cb88875b37efd99e0823a58ca1beab04c8c355a2f6b3f60a508c9376dde7510a7d923aa2fd7a9572a899ba995f0c1f148d6a87a594b0e813e308e1836a8235f6040878a923233878413631c31ea4a4eee6d82e21b72d74d12da3c3aeaa8e5f20cb11707934809dce9e9adaea1f16a5a4e390d428e77feec84bd59858b767e8e3bda435e7034f1711",
+      "1838aabab9e83b72042cf79301dff48bc19ed8e60dfc84a56a0444fb797993de5371cfab11b927ff02bd17ad6b1a560fb31fbfdae69997fb4f02f086f34097e158a9e6089c260361fc2926f02c6f4daf37a9f5adfebf4ee8758a3b625f6d2c8b00f2d89dc7b2517ada72d1a5fbc6e95ae793446cf4b73986ef3e3158c2265790acf7a672546aa84065eca79852823a76bb2bb7693e541d62134657a5807be9a1338eeed9c407b42fcf6ec7a0d46d4c3df28b65d85ef1c205252476d776d342aaca79556579a525b8fb1aaacf3283983f3db8330906a39cd179aed4b3256d082fe6d1e97d4aa3e1923d2c73a2d38931c3d441d0dac7252d11ac37aabc4dcbb79b"
+     ],
+     [
+      "22995a76135125608cb5202fd6e032f865acc3ded4cc4e73aa0f3c519a4925da2fc6e1183a66dd51fd11b878bf72acfda35c6fa5542770527db66cbeb94972674616b4ea1da9a82832841feacb9080f89236f548d7160ddfaf6dac806ed0804efee3d2287424463921d52852b22268178794ff3a930246f270bad2fb34b8be31a7ac6c692ae59025f5bb8f0826d7a3e16b8e557d1b444d7bd2b3d71e4cbe1fad77188bc2e373b49ae4646a196345b8c19eb3adbda726f24e8e3e327c00433a479454285890df2996b4d6ca8a917b1e3cdfd8024cf6f293564656155d947c456da822ba9fcc0ea5e13abaf3b6573f00585251faed21bdedf5279dfe998d4ac71d",
+      "ceba5f71dd84ac928496c90a3ff4098a96b8c08ab9a6eb5e6e872b7294a7daeb7f321434e089a7d5b79e17add19a2900d7453029460ff5cd281b1d7c82eca17064d015a5bde9085467623577d346b1d5214461ef7dce71f3761af6530df20c6ecd9f82c232c33a32759801b2615e8b76ccb38d58c862f985d0b9dbba4fa01cd6650ba55125b44f5063a62be25f8eea68a9dc283360411d4fe9429fc6d187433332b045acce14ca1ddbef8fb084d6d02b8b020eb3e278d3b5027e78de590c93d5abe399d972b4ff1001b673b3ee10d467160886e7a70a409f822e6dd945d53fff970c109991558f5b45f29de34e9a3f80c95d5b8fddf084f0ecc880afefa166be"
+     ]
+    ],
+    "proofs": [
+     [
+      [
+       "7fffffffffffffffd6fc2a2c515da54d57ee2b10139e9e78ec5ce2c1e7169b4ad4f09b208a3219fde649cee7124d9f7cbe97f1b1b1863aec7b40d901576230bd69ef8f6aeafeb2b09219fa8faf83376842b1b2aa9ef68d79daab89af3fabe49acc278638707345bbf15344ed79f7f4390ef8ac509b56f39a98566527a41d3cbd5e0558c159927db0e88454a5d96471fddcb56d5bb06bfa340ea7a151ef1ca6fa572b76f3b1b95d8c8583d3e4770536b84f017e70e6fbf176601a0266941a17b0368808068ea7491702b071c5ef15c477d2575940639785435bdb5e9d1a7394cd54fe6019fc38c1ca88db530b590b9558ac3453822c9eaa8d3e5e39cdc9c35b85",
+       "7fffffffffffffffd6fc2a2c515da54d57ee2b10139e9e78ec5ce2c1e7169b4ad4f09b208a3219fde649cee7124d9f7cbe97f1b1b1863aec7b40d901576230bd69ef8f6aeafeb2b09219fa8faf83376842b1b2aa9ef68d79daab89af3fabe49acc278638707345bbf15344ed79f7f4390ef8ac509b56f39a98566527a41d3cbd051d32b929f1a5d9e7d9bae70077d2829780062ede4b43fd535f88ae2aa327b2cd2aca118c79f77cdb5fe365b33d3231746e518c3c4da25b991ee73c84b9804fc5675e627c4c88557d360c042159c19210301302549a686a9a0a1219fc04637ce713b8c1185d973e2c606060365239e83b55f1043f66533befd74efe81ac3ffb"
+      ],
+      [
+       "92317747e61b78e8c477175388637c4a0fa7c44d42a0517641ff9fc0fced7b35eb66bc2255f24c83c3367313aae60b44070a5bc0cfc7580c014aa19045e806cf",
+       "37b31b3a335dec2c3a09a47771d17944eb59ea9be6ab6d366ef8ebb0842c2736ec198a0c2aed0adfde62d42a2791c32f80c3665eff264528ea27ca57dc90ea0d"
+      ]
+     ],
+     [
+      [
+       "7fffffffffffffffd6fc2a2c515da54d57ee2b10139e9e78ec5ce2c1e7169b4ad4f09b208a3219fde649cee7124d9f7cbe97f1b1b1863aec7b40d901576230bd69ef8f6aeafeb2b09219fa8faf83376842b1b2aa9ef68d79daab89af3fabe49acc278638707345bbf15344ed79f7f4390ef8ac509b56f39a98566527a41d3cbd5e0558c159927db0e88454a5d96471fddcb56d5bb06bfa340ea7a151ef1ca6fa572b76f3b1b95d8c8583d3e4770536b84f017e70e6fbf176601a0266941a17b0345c495ec5261e0b14b93f55c71cba02d9313ecbed6707d02b1cb67853138841e1ccfaadb314892786498fad937387c57a92cc0d6bfb1dd1029dfae35ac99c46",
+       "7fffffffffffffffd6fc2a2c515da54d57ee2b10139e9e78ec5ce2c1e7169b4ad4f09b208a3219fde649cee7124d9f7cbe97f1b1b1863aec7b40d901576230bd69ef8f6aeafeb2b09219fa8faf83376842b1b2aa9ef68d79daab89af3fabe49acc278638707345bbf15344ed79f7f4390ef8ac509b56f39a98566527a41d3cbd3b8cbd549e4029be098959d03585c4a24d048fa30452abd72f0af8b8c3ae1ce7a6395e565c84efc44f7b639cd5687918aee82cdfd4d94a88c6c2a949e87a90af93580889dce51da0c4f07cbdf6763079e5f1c7ac9a2f0a9f4811b8e1ed17373219799b9a8299e0e439929e4fdd4f3bb64227ea521318ff218b1524d5915853f1"
+      ],
+      [
+       "945d35efaf9ca3f4b26e49c3b05c86bf08cddec1b8d0cee972be47e5c44d87c1abbeb0cd48111457784fce91ced421942a9d466e038f33ddd50b5eb3eb9a80ef",
+       "5e14e2b9e9b4317e88563138caa7a4b1d7723159e8d7096ea889c13fe21b62659ed28397b11820ca1da9634297d1a44ba3edc9a08332f8cf12863f5d73a010da"
+      ]
+     ],
+     [
+      [
+       "912787d2ce335681ded5fab3f79fa56dc39e7f42a4adbde9893ca1282eb2b7058ff1505e08e3e19df7ddeaab4d382826a8b9d17ed6a0209c083df89497c636e4",
+       "9116d2e1527625f43bddaded57667e7d554e50527458f28a76dba9d54a9722247baf8896bb1b9d6da987f34b0caf519d767b44474e8c7ca5c712fafe01177a0a"
+      ],
+      [
+       "7fffffffffffffffd6fc2a2c515da54d57ee2b10139e9e78ec5ce2c1e7169b4ad4f09b208a3219fde649cee7124d9f7cbe97f1b1b1863aec7b40d901576230bd69ef8f6aeafeb2b09219fa8faf83376842b1b2aa9ef68d79daab89af3fabe49acc278638707345bbf15344ed79f7f4390ef8ac509b56f39a98566527a41d3cbd5e0558c159927db0e88454a5d96471fddcb56d5bb06bfa340ea7a151ef1ca6fa572b76f3b1b95d8c8583d3e4770536b84f017e70e6fbf176601a0266941a17b03791f77ba68f6b7de8518e657fd99b541e609e4b018a18d0149e5d35e8ae58fde2906e390047356375d31d0ab7ce8c23e53153de0f5020cc858364da6a5f9689",
+       "7fffffffffffffffd6fc2a2c515da54d57ee2b10139e9e78ec5ce2c1e7169b4ad4f09b208a3219fde649cee7124d9f7cbe97f1b1b1863aec7b40d901576230bd69ef8f6aeafeb2b09219fa8faf83376842b1b2aa9ef68d79daab89af3fabe49acc278638707345bbf15344ed79f7f4390ef8ac509b56f39a98566527a41d3cbd11c530cebe1f87cbf5d1d56844fdfb087f02dfec17cd4a2615d393c3cb603ee4f58a1c6d3580c50ce95e3e1d53249c1c57dd76f407d73f0ca924ee34fd2c98cce1765466d300aa1ee45b4f4e0616342f28eef012ac9557a8bcdddf37497af6648a4b5e00c7faa1fc4f2b475f1fbc2c62db8581309d3ccc76e07fca1727603606"
+      ]
+     ]
+    ],
+    "total_proof": [
+     [
+      "2cd00ac2f1645314c67fb6ccffbe4e1213a7070654834688b28e228f4a2a115ed08b4f169ea6cd6196a8c9a140f2121334b7dc7baa7312452f6057d912ac3052",
+      "50447c05dc9efe422457fa325399bb1c625cd4e9b208c6b9374a1db28a2e32f422256a0473593eeb255f5907a4d14c51eecf7ab98bdab6af5cfe96862e0c417"
+     ],
+     [
+      "7fffffffffffffffd6fc2a2c515da54d57ee2b10139e9e78ec5ce2c1e7169b4ad4f09b208a3219fde649cee7124d9f7cbe97f1b1b1863aec7b40d901576230bd69ef8f6aeafeb2b09219fa8faf83376842b1b2aa9ef68d79daab89af3fabe49acc278638707345bbf15344ed79f7f4390ef8ac509b56f39a98566527a41d3cbd5e0558c159927db0e88454a5d96471fddcb56d5bb06bfa340ea7a151ef1ca6fa572b76f3b1b95d8c8583d3e4770536b84f017e70e6fbf176601a0266941a17b09be9748b835e6eeb00a7d24c77baf2afce58168751b49030eb4cdbcecd36fea4cf3a735f222da4eb629b8ab0f317604e123ca089bef15de072151dc4fd81b021",
+      "7fffffffffffffffd6fc2a2c515da54d57ee2b10139e9e78ec5ce2c1e7169b4ad4f09b208a3219fde649cee7124d9f7cbe97f1b1b1863aec7b40d901576230bd69ef8f6aeafeb2b09219fa8faf83376842b1b2aa9ef68d79daab89af3fabe49acc278638707345bbf15344ed79f7f4390ef8ac509b56f39a98566527a41d3cbd20d0e5bde12d2a3202d816f0709c7ea6d1fab82715493e59f57140549cb9119ce727a4178b7688486a6a31c9904b095d843427e8d2fe2d3988512f570ec1772f0dfa7776960f7d68ef96cce155c4f46335059d29d9056a68ca0555dfc4dbcb370fcb50ae81729a4d8e16925be0947928a0f0895a9fc37f46daab2c1b925b50e5"
+     ]
+    ],
+    "text": [
+     [
+      "96833f2329f6397b8700cdca1ea31d68118bd82190152ae197412961c04bc325857c130ee0ff5a294b059ee72d8269cfe39717715f36d9d17bb4801df8d796104aeca9a779ee9b993b8dcc9bb81c7b0eb0f009a557c2760e6e6ac6c81d6d727aa6457cfc37d45e4f23ce00e10c130f53f8359fd5a55cf8cbb7f2a923d1acf4ac73d1a1b507527661ddf63a7089c8aba92e551da270ee803356fd21b3ac00ba83cdffec93a9fca054310497e75b2ac86c91141961e0e3e0895f37d357b3084f3af37f412311bcf6940e7141c75226bd12d4ebf6e62f8e659263892428956b792834bf74cbfe8a3f698ed2c6da3e936a75b3f113fa3f91f320f807c86839c5e00b",
+      "9e3cabb5189fe52f966a1f30f5fb1be4457cdf947d6c10eecb6e136a61b51bd08a1d400e9303753986a352d52b39de6a34c17473fdc65f08c0139c0cd037bdd6e467e57b9f075e1c1483be28ae07083edbc8dffdb0460428348f3c9f72e1df46313abad260ebed262c7d95a064df7cf4086b83c649834f6c203d1595b7e8610c0bfca12cba4e12befdb603ddf5d7e06aac94647fb7e1c3c6f1ab19132d58ebf7a58bde50ef497c489ad785f40843cf80f5b373a76bef684ade85ffd497423bda733a3c20780190b33e53ce643ebc278d7b55bf6fd12cf08868a36a504d388d92ce87e955f3513cec5638773e5a1fa42fb85fe9f25b5f6351d7bf39cff2100005"
+     ]
+    ],
+    "text_proofs": [
+     [
+      "eb83ae461810eb3b75944be457294a7149b667c5d25aecfea2ba34c7a9acc4f1",
+      "4c99b5bdac8363cf9462f377b19984fc0534ea4691386e4accca5b003e710958cf3c4da9ddd54e9427146d871527b28852b4152667a5d8c78b30e652f5c5538b0f938618dfe4260fe64324099b613ed3aa4d0aad0fafd1e882b4ba396828c6a4"
+     ]
+    ]
+   },
+   {
+    "contest": "comment",
+    "cts": [],
+    "proofs": [],
+    "total_proof": [
+     [
+      "4e9f8d7036c16258f3ff0a5f23aa4417a5f750397417d898d8f70cb3d61c9fc4",
+      "39488bfa33f023b972c879a6137d75adf3d470df0e68f70311448350162d328b01bf95c096fe0eaf0e4b1ad79dc5f980228a9321059ecb746e6bfbbaf86ef667"
+     ]
+    ],
+    "text": [
+     [
+      "3894379f91b20f829a833ab388a8ae70eb2cc3e3ec5f846f84f8a935b23ef1d2f0b7cf7fcee2a29c86ac5dcb4bac6fe8d8311173364a761e75d2ff1fae8e1c42201f34b5e51f60f63ba8d965685b89aa826747b9367273c8aba5ba25e5949c062b5d0ecb634ce569d18fc55e06aa259ef5bec44f0cffdaf82c1fc4702fb1a2b41bf3ae09ae0ab730a5406de53615eed3e035c2656fd3f5130a70b115912a11539ca4617324d512de3b59e7d4f74fea86fbb34d2bf7e06ec75f8eaea6fbb93d08473bcb025544489024d8d73f4a0bd3a0b0135587831348059d39e926efb20732189bf658f454677a89de8b21228bae139fa51768414ca14b639672f04229e846",
+      "e3d248b6cda670e34f4d4d86820d57e145dd22f64d12605da66bbfbf07917a18750d4f6ed0ad021b259438afbd9a21e02384753c9d444bfe6a9f969370451ab8b771096ca27e8aeb20892854ba33fcc9f1e00f90c3bede3cb38fbb30c7352b04b810323660aeb45b7d8567be5b58aa428b7756ccb79e6a4e98b37142c0e9425d39536088a07e7346dc89e2181a7a9cf7ec90dc8b8706d6a64ab027cd8f54754a34108a55c9410af24c77c87cd56e158f477cec7e1297d22617867d8847c342a4ec426dc3cc72c16f44d5946b21db89e7851664ece629d15a7a4448e1075ffb504b9945056f8b056938ccb4f2e1626f80fe1a1101458014509e36752802e02d9d"
+     ],
+     [
+      "b7d20568b8c4fdf8f580ec44c0b02fb6870d26187cd0e96a8b924f7ce0ca4677ead9cabd6991de67deb17da607803587367d4603fea5bb623fa4d6e56433e4a0dc8c4d633f9a1328e05d5146ab894574fa6c464345002c73fad49a8702113cd2a9df1d996bb234ad2f8bfe595fdcd71102adfc4fd1e6ea65b40530ab09977ef44c9e41ad6dd8fed4827d83c7b2cdb367d5d29bd3228c3acfb53766ee289e45ccf4c00c95acdb36d786fbdc756277942fd8d5c3587419f43f5211d855a958e70c46fa1cdb36b20c4fd8c562b3dd91acede30e1e3e14f8122c89021bfe55f11625ab5dda03de6191d236eb8c153569dc4c4202c69d851631742fd4d9707a7c59df",
+      "5468b4a1794e9d59d438f980e5bd6fdf13415bfcbdabcdb8cce4b93d635a1345fd5e174551535cfac05c378124eefbff04a644ae742998a2548d16a0b50c7c58913e472f74dacd2347055bbc0a0bc34ebee53997b89c289d03bd5b8baf041c6e6e61973e035a4e4eecf9fc3b6ba3d2d32ea5c892728b9e47e070e58d063ed9c90d9eb55623baf257b4dce50105f2323eff840100e07e9b61c1d763b8d27faf884a932e927d2a3a01e511f2cf9738f0daefc49f61efff2e1445ef283d7e280a1f877f628b76dcb49d5d57a4ebb28a6fba02280d5a4a2d4b695e978c99e0e6f054ec05641e5f8cc541eb3c20106cdeb6db72b8b70c037c82b653230d0139c9d760"
+     ],
+     [
+      "950a2247f64746db73155afd6e6ecad2e86305eb273e967b337f3051eab19321fb942fa406acd446b2f4147e510c51b109d4d3f2c0f0dc8957bebbcf14962c6fc8d2abbdee496e0aa37d9d98d3fda4b19db13b98d0e308742c39a17e4a2288e45c5c1dc3c6e76c64ba9d178d290c30ebde7bfca9f7a7bfbb5b6760e8572f1dbbe03f9e026c6bbdf5676fda4f3a9b018ba7cd5bd4346db27c8dc108ee2499bf3ed2396fa0302032e19467c1d4360912f5eeaa92100b93b87f854bc3324283d892114e9e90a012dab3d722155e8a34bb8062c8dd6bbfa99cce2adf8cae5438de228a0c8dc2d66cf4ee9005b144ea72509830bd82b977511cd112242bd38868a187",
+      "4777c19fa729f2901042fc250df964847f457e3a9dd6b41bf72dd1d5f37c076c790d23190919e36364dd1ba9f776b0939a860feee924a3e41acbd689bc33f6dc00f80b4be80e06e5684c751c68cbcef4b1f7e6ce30233164b42f85ec94de0ce6e425ac139849993fed471bc5244f3c7d1458834dd6d80b3cd0433851f38df2330d02becc60345fac1d2e9156995f7d13e23a39e0f7e953a854bc0caebe44dfc4965e402efc989fbd6540632a9a8f1804f97f77d8c37c2b9c61346c97a3047bfd7a932bf790d026e648dbfe101b2a8c54e8cbe509724e7e7d4f4915c1f101bace52c87d5e6044a535608b9d290280caa5a0d32ea0c6601f8b5151666b6d30f68c"
+     ]
+    ],
+    "text_proofs": [
+     [
+      "fdbbd2b9ed6efb1522e591eecc5d35dd48ee0672a1efa05460cf3be119fe2c13",
+      "f512617af559011ee7745834d3c6031140f6b08f7d270ee7bcc7b140e8531d53937638535ae416d7e643f8c0be8212e04b4cce26dd627eb29f3a24ef2f8673c2403b65fe6cc76cf2e634ba7cc50f8bf328bdc0b0baef9f1ee90d9df23d47c009"
+     ],
+     [
+      "dd2706af2afb1a4c538e7f558612cb8dd4ea34c625cda9a8d97c45b639ab81a9",
+      "153c541521a640a5e11116822a3f6b43a0da59e08331bf556d0b3a62016d81cef068351da2d2a5b950da509be71e50e38037eb4cc48d24f5da4c66a54b58c762122c8442ee4544b0a4d7ffb2c7df8ddb37e1229b1df4b7b56178b35438dbc42"
+     ],
+     [
+      "905a4ff71bc8c33a402f2f0d461b4bf9dec2ec396f6c421d5749a6f355f7f8b4",
+      "ce01e521dda58e1355aaf767c99374b4ed2aa28d302192ab514b8890df44cfe033cc853234fce34276123aa45110e1a436fa95f5d0825e9f3e25cb824d0be46006d74d0a3cb568ce8a06b443c34f504b2bf7e75b8f4db5b3b708514eb601281"
+     ]
+    ]
+   }
+  ],
+  "code": "cc8348f6cbda397914f4ae5bc32a25a5d64d10c8f87f2da7118b52381c716b27",
+  "parts": [
+   "a287f85e78895735e7599b4bb036f27f7485f8a40a5da9110171633677b013c5",
+   "fb60f2e136f8a9a26128a9b0e82fe30447d501bb338b928ae592ef696456f5e8"
+  ]
+ }
+}
