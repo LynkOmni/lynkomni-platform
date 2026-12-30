@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "ec453d4c32f3390d1c5e245c5433c6db4a50ed88855a45ee51357f8f7f31fbe4",
+ "source_sha256": "51949a3d5ed2bcc217c40bf9fad9828738ba39030ad6a6bf5781e7a551629378",
  "texts": {
   "pn_address": "Адреса під кодом",
   "pn_camera_on": "Триває пошук коду.",
@@ -20,6 +20,7 @@
   "pn_k_open": "Відкрити сторінку LynkOmni",
   "pn_k_open_ballot": "Відкрити бюлетень",
   "pn_k_pay": "Оплатити",
+  "pn_k_reward_join": "Приєднатися до програми балів",
   "pn_k_reward_stand": "Показати ваші бали на екрані крамниці",
   "pn_k_shop_trip": "Скануйте й платіть самі",
   "pn_needs_net": "Підключіться до інтернету, щоб продовжити. Код залишиться тут.",

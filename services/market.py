@@ -232,7 +232,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         return s.p.my_addresses.for_order(oid, who, s.orders[oid]["step"])
 
     # ---- ordering
-    def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None, _off=0, _regular=None, address=None, code=None, slot=None, gift=None, note=None, cards=(), reward=None, company=None, abroad=None):
+    def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None, _off=0, _regular=None, address=None, code=None, slot=None, gift=None, note=None, cards=(), reward=None, company=None, abroad=None, join=False):
         """Places an order. `seen_total` is the amount on the buyer's screen: a different one now is never charged, it is shown again.
         `key` is the buyer's device's own key for this tap: the same tap twice is one order."""
         t = s._at = _now(now)
@@ -255,7 +255,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         o = {"id": oid, "merchant": m, "buyer": buyer, "code": s.p.ids.assign("ORD", oid), "way": way, "pay": pay, "lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"], "offers": q["offers"], "wrap": q["wrap"], "typed": code if q["code"] == "ok" else None,
              "currency": q["currency"], "choice": q["choice"], "import": q["import"], "abroad": q["abroad"], "step": "waiting_payment" if pay == "online" else "placed", "at": t, "placed_at": None if pay == "online" else t, "paid": 0, "refund": "none",
              "stored": sp["parts"], "rest": sp["rest"], "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0, "received_at": None, "back": 0, "given": {}, "returns": (s.shops.get(m) or {}).get("returns")}
-        s._hold(o, t); s.p.market_wishes.keep(o, slot, gift, note); s.p.market_pay.keep(o, reward, company); s.p.market_ahead.ordered(buyer, o["lines"], t)
+        s._hold(o, t); s.p.market_wishes.keep(o, slot, gift, note); s.p.market_pay.keep(o, reward, company, join); s.p.market_ahead.ordered(buyer, o["lines"], t)
         s.orders[oid], s.asked[(buyer, key)] = o, oid
         if way == "delivery" and address is not None: s.p.my_addresses.lend(buyer, address, oid)      # the order's own copy: a later change never moves it
         if pay == "online":

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ec453d4c32f3390d1c5e245c5433c6db4a50ed88855a45ee51357f8f7f31fbe4",
+ "source_sha256": "51949a3d5ed2bcc217c40bf9fad9828738ba39030ad6a6bf5781e7a551629378",
  "texts": {
   "pn_address": "Anwani chini ya msimbo",
   "pn_camera_on": "Inatafuta msimbo.",
@@ -20,6 +20,7 @@
   "pn_k_open": "Fungua ukurasa wa LynkOmni",
   "pn_k_open_ballot": "Fungua karatasi ya kura",
   "pn_k_pay": "Lipa",
+  "pn_k_reward_join": "Jiunge na programu ya pointi",
   "pn_k_reward_stand": "Onyesha pointi zako kwenye skrini ya duka",
   "pn_k_shop_trip": "Changanua na ulipe mwenyewe",
   "pn_needs_net": "Unganisha intaneti ili uendelee. Msimbo unabaki hapa.",

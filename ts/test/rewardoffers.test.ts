@@ -16,7 +16,7 @@ test("LynkRewards offers: four stories of a busy shop end the same on the device
   for (const [k, s] of V.stories.entries()) {
     const R = new LiveRewards(), O = new LiveOffers(R, "m"), people = ["ann", "ben", "cat"], care: string[] = []; assert.ok(R.setProgramme("owner", V.programme).ok); for (const p of people) R.join(p, p, true, "2027-01-10");
     for (const o of V.offers) assert.ok(O.setOffer("owner", o).ok); for (const c of V.challenges) assert.ok(O.setChallenge("manager", c).ok);
-    O.setReferral("owner", 40, 20, 300); O.setActions("owner", { review: 5, survey: 10 }); O.setCause("owner", "trees", "Trees", 100); O.setStock("owner", "mug", 4, null, 2); O.setWorth("owner", 50);
+    O.setReferral("owner", 40, (k + 1) % 2 ? 0 : 20, 300, (k + 1) % 2 ? "Scone" : ""); O.setActions("owner", { review: 5, survey: 10 }); O.setCause("owner", "trees", "Trees", 100); O.setStock("owner", "mug", 4, null, 2); O.setWorth("owner", 50);
     for (const [i, x] of s.steps.entries()) {
       const a = x.in, d = x.day, at = `story ${k + 1}, step ${i + 1}: ${x.do} ${JSON.stringify(a)}`; let ok = true, got: unknown = null;
       switch (x.do) {
@@ -27,7 +27,7 @@ test("LynkRewards offers: four stories of a busy shop end the same on the device
         case "close": got = O.closeBy(d).map((c) => [R.members.get(c.member)!.person, c.what, c.name, c.left]); break; default: assert.fail(x.do);
       }
       assert.equal(ok, x.ok, at); assert.deepEqual(got, x.got, at);
-      assert.deepEqual(people.map((p) => { const m = R.of(p)!; return [rwBalance(m.lots, d), m.debt, m.level, O.standing(p, d).map((c) => [c.id, c.have, c.won, c.in])]; }), x.stand, at);
+      assert.deepEqual(people.map((p) => { const m = R.of(p)!; return [rwBalance(m.lots, d), m.debt, m.level, O.standing(p, d).map((c) => [c.id, c.have, c.won, c.in, c.steps.map((y) => y.won)]), (m.reached ?? []).length, (m.log ?? []).reduce((n, y) => n + y.n, 0)]; }), x.stand, at);
       assert.deepEqual(V.offers.map((o: { id: string }) => O.given.get(o.id) ?? 0), x.given, at); assert.equal(R.vouchers.size, x.vouchers, at); assert.equal(R.checks.length, x.checks, at); assert.deepEqual(O.liability(d), x.liability, at);
     }
     assert.deepEqual(O.trial("owner", { ...V.programme, points: { every: 100, give: 1, months: 12 } }, 365, s.trial.day), s.trial.out);

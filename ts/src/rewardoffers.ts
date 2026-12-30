@@ -3,16 +3,18 @@
  *  after a change). It follows the same members and points as ts/src/rewardslive.ts and never keeps a second balance. */
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { dayNumber } from "./books.js";
-import { LiveRewards, RW, rwAddDays, rwBalance, rwEarned, rwLevelOf, rwPoints, rwProblem, rwTake, rwWhole } from "./rewardslive.js";
+import { LiveRewards, RW, rwAddDays, rwAddMonths, rwBalance, rwEarned, rwLevelOf, rwPoints, rwProblem, rwTake, rwWhole } from "./rewardslive.js";
 import type { RwGave, RwMember, RwProgramme, RwRes } from "./rewardslive.js";
 
 const RO_FULL = 10_000, RO_LEADS: readonly string[] = ["owner", "manager"];
 export type RoKind = "times" | "extra" | "voucher";
 export interface RoOffer { id: string; name: string; kind: RoKind; value?: number; reward?: string; from: string; to: string; weekdays?: number[]; hours?: [number, number]; least?: number; items?: string[]; places?: string[]; levels?: number[]; first?: boolean; each?: number; pot?: number; hold_bp?: number; ended?: boolean }
-export interface RoChallenge { id: string; name: string; kind: "sales" | "spend" | "items" | "places" | "weeks"; need: number; from: string; to: string; least?: number; items?: string[]; points?: number; reward?: string }
+export interface RoChallenge { id: string; name: string; kind: "sales" | "spend" | "items" | "places" | "weeks"; need: number; from: string; to: string; least?: number; items?: string[]; points?: number; reward?: string; steps?: RoStep[]; monthly?: boolean }
+/** One step of a challenge with its need and its prize. */
+export interface RoStep { need: number; points?: number; reward?: string }
 export interface RoSale { id: string; member: string; day: string; hour: number; total: number; items: Record<string, number>; parts?: Record<string, number>; place: string; back: number; offer: string | null; extra: number; taken: number }
 export interface RoCare { id: string; member: string; points: number; reason: string; by: string; second: string | null; day: string; state: "waiting" | "done" }
-export interface RoFriend { by: string; sale: string | null; day: string; state: "joined" | "waiting" | "given" | "please_check"; paid: string }
+export interface RoFriend { by: string; sale: string | null; day: string; state: "joined" | "waiting" | "given" | "please_check"; paid: string; present?: string }
 export interface RoClose { member: string; what: "level" | "reward" | "challenge"; name: string; left: number; need: number }
 const roNo = (why: string): RwRes => ({ ok: false, why }), roYes = (x: Partial<RwRes> = {}): RwRes => ({ ok: true, ...x }), roMul = (a: number, b: number, c: number): number => Number((BigInt(a) * BigInt(b)) / BigInt(c));
 const roDay = (x: unknown): x is string => typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x) && new Date(`${x}T00:00:00Z`).getTime() > 0 && new Date(`${x}T00:00:00Z`).toISOString().slice(0, 10) === x;
@@ -41,11 +43,17 @@ export function roBest(offers: readonly RoOffer[], s: RoAsk, member: string, lev
 }
 export function roChallengeProblem(c: Partial<RoChallenge>): string | null {
   const q = RW.challenges; if (!(q.kinds as readonly string[]).includes(c.kind ?? "") || !c.id || !c.name) return "kind"; if (!rwWhole(c.need) || !c.need || (c.kind !== "spend" && c.need > q.most_need)) return "need"; if (!roDay(c.from) || !roDay(c.to) || c.to < c.from) return "days";
-  if (!!c.points === !!c.reward || !rwWhole(c.points ?? 0)) return "prize"; return c.kind === "weeks" && dayNumber(c.to) - dayNumber(c.from) < c.need * 7 - 1 ? "days" : null;
+  if (!!c.points === !!c.reward || !rwWhole(c.points ?? 0)) return "prize"; const st = c.steps ?? [], all = [...st, { need: c.need }]; if (st.length > q.most_steps || st.some((x, i) => !rwWhole(x.need) || !x.need || !!x.points === !!x.reward || !rwWhole(x.points ?? 0) || all[i + 1]!.need <= x.need) || (c.monthly && c.kind === "weeks")) return "steps"; return c.kind === "weeks" && dayNumber(c.to) - dayNumber(c.from) < c.need * 7 - 1 ? "days" : null;
 }
+/** Every step of a challenge; the last one is the goal. */
+export const roSteps = (c: RoChallenge): RoStep[] => [...(c.steps ?? []), { need: c.need, ...(c.points ? { points: c.points } : {}), ...(c.reward ? { reward: c.reward } : {}) }];
+/** The days that count for a challenge on this day: all of its days, or those of the month for a monthly one. */
+export function roWindow(c: RoChallenge, day: string): [string, string] { if (!c.monthly) return [c.from, c.to]; const first = `${day.slice(0, 8)}01`, last = rwAddDays(rwAddMonths(first, 1), -1); return [c.from > first ? c.from : first, c.to < last ? c.to : last]; }
+/** What a won step is kept under: the goal by the challenge's own id, a step on the way by its number, a monthly one with its month. */
+export const roKey = (c: RoChallenge, i: number, day: string): string => `${c.id}${i < (c.steps?.length ?? 0) ? `#${i}` : ""}${c.monthly ? `@${day.slice(0, 7)}` : ""}`;
 const roWeek = (day: string): string => rwAddDays(day, -roWeekday(day));
 export function roProgress(c: RoChallenge, sales: readonly RoAsk[], today: string): number {
-  const end = c.to < today ? c.to : today, mine = sales.filter((s) => s.day >= c.from && s.day <= end && s.total >= (c.least ?? 0));
+  const [first, last] = roWindow(c, today), end = last < today ? last : today, mine = sales.filter((s) => s.day >= first && s.day <= end && s.total >= (c.least ?? 0));
   if (c.kind === "sales") return mine.length; if (c.kind === "spend") return mine.reduce((n, s) => n + s.total, 0); if (c.kind === "items") return mine.reduce((n, s) => n + Object.entries(s.items).reduce((a, [k, x]) => a + (!c.items?.length || c.items.includes(k) ? x : 0), 0), 0); if (c.kind === "places") return new Set(mine.map((s) => s.place).filter(Boolean)).size;
   const weeks = new Set(mine.map((s) => roWeek(s.day))); let w = roWeek(today), n = 0; if (!weeks.has(w)) w = rwAddDays(w, -7); while (weeks.has(w)) { n += 1; w = rwAddDays(w, -7); } return n;
 }
@@ -68,7 +76,7 @@ export function roProof(o: RoOffer, spent: ReadonlyMap<string, number>): { with:
 
 /** The shop's own side, on its LynkRewards engine. Days are ISO dates; the cloud writes what others must confirm. */
 export class LiveOffers {
-  offers = new Map<string, RoOffer>(); challenges = new Map<string, RoChallenge>(); referral: { mine: number; friend: number; least: number } | null = null; actions: Record<string, number> = {}; causes = new Map<string, { name: string; per_100: number; points: number }>(); worth = 0;
+  offers = new Map<string, RoOffer>(); challenges = new Map<string, RoChallenge>(); referral: { mine: number; friend: number; least: number; present?: string } | null = null; actions: Record<string, number> = {}; causes = new Map<string, { name: string; per_100: number; points: number }>(); worth = 0;
   sales = new Map<string, RoSale>(); given = new Map<string, number>(); joined = new Map<string, Set<string>>(); friends = new Map<string, RoFriend>(); careLog: RoCare[] = []; stock = new Map<string, { left: number | null; level: number | null; each: number | null; had: Map<string, number> }>(); spent = 0;
   private used = new Map<string, number>(); private won = new Set<string>(); private did = new Map<string, string>(); private codes = new Map<string, { by: string; until: string }>(); private open = new Map<string, { sale: string; total: number; day: string; hour: number; items: Record<string, number>; used: boolean }>(); private claims = new Map<string, number>(); private nudged = new Map<string, string>(); private n = 0;
   constructor(readonly R: LiveRewards, readonly home = "here") {}
@@ -85,26 +93,36 @@ export class LiveOffers {
       const { offer: o, n } = best; this.used.set(`${m.id}|${o.id}`, (mine.get(o.id) ?? 0) + 1); this.given.set(o.id, (this.given.get(o.id) ?? 0) + (n || 1)); row.offer = o.id; row.extra = n; gave.offer = o.name;
       if (n) { this.points(m, n, day, `offer:${id}`); gave.points += n; } else gave.vouchers = [...gave.vouchers, R.voucher(m, o.reward!, "offer", rwAddDays(day, RW.rewards.voucher_days))];
     }
-    this.sales.set(id, row); if (!R.closed(day)) this.check(m, day); const f = this.friends.get(m.id); if (f && f.sale === null && total >= (this.referral?.least ?? 0)) { f.sale = id; f.day = day; f.state = "waiting"; } return gave;
+    this.sales.set(id, row); if (!R.closed(day)) this.check(m, day); const f = this.friends.get(m.id); if (f && f.sale === null && total >= (this.referral?.least ?? 0)) { f.sale = id; f.day = day; f.state = "waiting"; if (this.referral?.present) f.present = R.voucher(m, this.referral.present, "friend", rwAddDays(day, RW.rewards.voucher_days)); } return gave;
   }
-  private takeBack(m: RwMember, n: number, day: string): void { const have = Math.min(n, rwBalance(m.lots, day)); if (have) rwTake(m.lots, have, day); m.debt += n - have; }
+  private takeBack(m: RwMember, n: number, day: string): void { const have = Math.min(n, rwBalance(m.lots, day)); if (have) rwTake(m.lots, have, day); m.debt += n - have; this.R.log(m, -n, "refund", day); }
   refund(id: string, amount: number, day: string): number {
     const row = this.sales.get(id), due = this.R.refund(id, amount, day); if (!row || !rwWhole(amount) || !amount) return due; row.back = Math.min(row.total, row.back + amount); let back = roMul(row.extra, row.back, row.total) - row.taken; row.taken += back; const m = this.R.members.get(row.member);
     if (back) this.given.set(row.offer!, this.given.get(row.offer!)! - back); if (!m) return due; if (back) this.takeBack(m, back, day);
-    for (const [k, c] of this.challenges) if (this.won.has(`${m.id}|${k}`) && c.kind !== "weeks" && roProgress(c, this.net(m), day < c.to ? day : c.to) < c.need) {
-      this.won.delete(`${m.id}|${k}`); if (c.points) { this.takeBack(m, c.points, day); back += c.points; continue; } const v = [...this.R.vouchers.values()].find((x) => x.member === m.id && x.source === "challenge" && x.what === c.reward); if (v && !v.used) this.R.vouchers.delete(v.id); else if (v) this.R.checks.push({ member: m.id, why: "used_then_refunded", sale: id, settled: false });
-    } return due + back;
+    for (const c of this.challenges.values()) {
+      if (c.kind === "weeks") continue; const at = c.monthly ? row.day : day, last = roWindow(c, at)[1], have = roProgress(c, this.net(m), day < last ? day : last);
+      for (const [i, st] of roSteps(c).entries()) {
+        const k = roKey(c, i, at); if (!this.won.has(`${m.id}|${k}`) || have >= st.need) continue; this.won.delete(`${m.id}|${k}`); this.R.unreach(m, k); if (st.points) { this.takeBack(m, st.points, day); back += st.points; continue; }
+        const v = [...this.R.vouchers.values()].find((x) => x.member === m.id && x.source === "challenge" && x.what === st.reward); if (v && !v.used) this.R.vouchers.delete(v.id); else if (v) this.R.checks.push({ member: m.id, why: "used_then_refunded", sale: id, settled: false });
+      }
+    }
+    const f = this.friends.get(m.id); if (f?.present && f.sale === id && row.total - row.back < Math.max(1, this.referral?.least ?? 0)) { const v = this.R.vouchers.get(f.present); delete f.present; if (v && !v.used && v.member === m.id) this.R.vouchers.delete(v.id); }
+    return due + back;
   }
 
   setChallenge(role: string, c: RoChallenge): RwRes { if (!this.leads(role)) return roNo("role"); const bad = roChallengeProblem(c); if (bad) return roNo(bad); if (this.joined.get(c.id)?.size) return roNo("started"); if (!this.challenges.has(c.id) && this.challenges.size >= RW.challenges.most) return roNo("most"); this.challenges.set(c.id, { ...c }); return roYes(); }
   joinChallenge(person: string, id: string, day: string): RwRes { const m = this.R.of(person), c = this.challenges.get(id); if (!m || !c) return roNo("state"); if (day > c.to) return roNo("over"); this.joined.set(id, (this.joined.get(id) ?? new Set()).add(m.id)); this.check(m, day); return roYes(); }
   private net(m: RwMember): RoSale[] { return [...this.sales.values()].filter((r) => r.member === m.id && r.back < r.total).map((r) => ({ ...r, total: r.total - r.back })); }
-  private check(m: RwMember, day: string): void { for (const [k, c] of this.challenges) { if (!this.joined.get(k)?.has(m.id) || this.won.has(`${m.id}|${k}`) || roProgress(c, this.net(m), day) < c.need) continue; this.won.add(`${m.id}|${k}`); if (c.points) this.points(m, c.points, day, `challenge:${k}`); else this.R.voucher(m, c.reward!, "challenge", rwAddDays(day, RW.rewards.voucher_days)); } }
-  standing(person: string, day: string): { id: string; name: string; kind: RoChallenge["kind"]; have: number; need: number; to: string; points: number; reward: string; won: boolean; in: boolean }[] { const m = this.R.of(person); return !m ? [] : [...this.challenges.values()].filter((c) => day <= c.to).map((c) => ({ id: c.id, name: c.name, kind: c.kind, have: Math.min(c.need, roProgress(c, this.net(m), day)), need: c.need, to: c.to, points: c.points ?? 0, reward: c.reward ?? "", won: this.won.has(`${m.id}|${c.id}`), in: !!this.joined.get(c.id)?.has(m.id) })); }
+  private check(m: RwMember, day: string): void { for (const [id, c] of this.challenges) {
+    if (!this.joined.get(id)?.has(m.id) || day < c.from) continue; const have = roProgress(c, this.net(m), day);
+    for (const [i, st] of roSteps(c).entries()) { const k = roKey(c, i, day); if (this.won.has(`${m.id}|${k}`) || have < st.need) continue; this.won.add(`${m.id}|${k}`); this.R.reach(m, "challenge", c.name, day, k, st.need); if (st.points) this.points(m, st.points, day, `challenge:${id}`); else this.R.voucher(m, st.reward!, "challenge", rwAddDays(day, RW.rewards.voucher_days)); }
+  } }
+  standing(person: string, day: string): { id: string; name: string; kind: RoChallenge["kind"]; have: number; need: number; to: string; points: number; reward: string; won: boolean; in: boolean; steps: (RoStep & { won: boolean })[]; monthly: boolean }[] { const m = this.R.of(person); return !m ? [] : [...this.challenges.values()].filter((c) => day <= c.to).map((c) => ({ id: c.id, name: c.name, kind: c.kind, have: Math.min(c.need, roProgress(c, this.net(m), day)), need: c.need, to: c.to, points: c.points ?? 0, reward: c.reward ?? "", won: this.won.has(`${m.id}|${roKey(c, c.steps?.length ?? 0, day)}`), steps: (c.steps ?? []).map((x, i) => ({ ...x, won: this.won.has(`${m.id}|${roKey(c, i, day)}`) })), monthly: !!c.monthly, in: !!this.joined.get(c.id)?.has(m.id) })); }
 
-  setReferral(role: string, mine: number, friend: number, least = 0): RwRes { if (!this.leads(role)) return roNo("role"); if (![mine, friend, least].every(rwWhole) || !(mine || friend)) return roNo("points"); this.referral = { mine, friend, least }; return roYes(); }
+  setReferral(role: string, mine: number, friend: number, least = 0, present = ""): RwRes { if (!this.leads(role)) return roNo("role"); if (![mine, friend, least].every(rwWhole) || !(mine || friend || present) || (friend && present)) return roNo("points"); this.referral = { mine, friend, least, ...(present ? { present } : {}) }; return roYes(); }
   /** The code comes from the cloud; the device keeps who made it and until when. */
   invite(person: string, day: string, code: string): RwRes { const m = this.R.of(person); if (!m || !this.referral) return roNo("state"); this.codes.set(code, { by: m.id, until: rwAddDays(day, RW.referral.code_days) }); return roYes({ id: code }); }
+  knows(code: string): boolean { return this.codes.has(code.toUpperCase().replace(/[^A-Z0-9]/g, "")); }
   brought(person: string, name: string, code: string, yes: boolean, day: string): RwRes { const c = this.codes.get(code.toUpperCase().replace(/[^A-Z0-9]/g, "")); if (!c || day >= c.until) return roNo("code"); if (this.R.of(person)) return roNo("member_already"); const r = this.R.join(person, name, yes, day); if (r.ok) this.friends.set(r.id!, { by: c.by, sale: null, day: "", state: "joined", paid: "" }); return r; }
   referralsDue(day: string): number {
     let n = 0; const q = RW.referral, r = this.referral; if (!r) return 0;
@@ -120,7 +138,7 @@ export class LiveOffers {
   receipt(sale: string, code: string, total: number, day: string, items: Record<string, number> = {}, hour = 12): void { this.open.set(code, { sale, total, day, hour, items, used: false }); }
   claim(person: string, code: string, day: string): RwRes { const m = this.R.of(person), r = this.open.get(code.trim().toUpperCase()), k = `${m?.id}|${day.slice(0, 7)}`; if (!m) return roNo("to"); if ((this.claims.get(k) ?? 0) >= RW.claim.most_a_month) return roNo("claims"); if (!r || r.used || this.R.sales.has(r.sale)) return roNo("code"); if (day >= rwAddDays(r.day, RW.claim.days)) return roNo("over"); r.used = true; this.claims.set(k, (this.claims.get(k) ?? 0) + 1); return roYes({ n: this.sale(r.sale, person, r.total, r.day, { items: r.items, hour: r.hour })!.points }); }
   setCause(role: string, id: string, name: string, per100: number): RwRes { if (!this.leads(role)) return roNo("role"); if (!name || !rwWhole(per100) || !per100 || (!this.causes.has(id) && this.causes.size >= RW.causes.most)) return roNo("points"); this.causes.set(id, { name, per_100: per100, points: this.causes.get(id)?.points ?? 0 }); return roYes(); }
-  toCause(person: string, id: string, n: number, day: string): RwRes { const m = this.R.of(person), c = this.causes.get(id); if (!m || !c) return roNo("state"); if (!rwTake(m.lots, n, day)) return roNo("few"); c.points += n; this.spent += n; return roYes({ n }); }
+  toCause(person: string, id: string, n: number, day: string): RwRes { const m = this.R.of(person), c = this.causes.get(id); if (!m || !c) return roNo("state"); if (!rwTake(m.lots, n, day)) return roNo("few"); c.points += n; this.spent += n; this.R.log(m, -n, "cause", day, c.name); return roYes({ n }); }
 
   setStock(role: string, reward: string, left: number | null, level: number | null = null, each: number | null = null): RwRes { if (!this.leads(role)) return roNo("role"); this.stock.set(reward, { left, level, each, had: new Map() }); return roYes(); }
   redeem(person: string, reward: string, day: string): RwRes {
@@ -133,7 +151,7 @@ export class LiveOffers {
     const row: RoCare = { id: `C${String(++this.n).padStart(4, "0")}`, member, points: n, reason, by: staff, second: null, day, state: "waiting" }; this.careLog.push(row); if (Math.abs(n) <= q.alone) this.put(row, day); return roYes({ id: row.id });
   }
   careYes(id: string, staff: string, role: string, day: string): RwRes { const row = this.careLog.find((x) => x.id === id); if (!this.leads(role) || !row) return roNo("role"); if (row.state !== "waiting") return roYes(); if (staff === row.by || this.R.members.get(row.member)?.person === staff) return roNo("second"); row.second = staff; this.put(row, day); return roYes(); }
-  private put(row: RoCare, day: string): void { const m = this.R.members.get(row.member); if (m) { if (row.points > 0) this.points(m, row.points, day, `care:${row.id}`); else { const have = Math.min(-row.points, rwBalance(m.lots, day)); if (have) rwTake(m.lots, have, day); row.points = have ? -have : 0; } } row.state = "done"; }
+  private put(row: RoCare, day: string): void { const m = this.R.members.get(row.member); if (m) { if (row.points > 0) this.points(m, row.points, day, `care:${row.id}`); else { const have = Math.min(-row.points, rwBalance(m.lots, day)); if (have) rwTake(m.lots, have, day); this.R.log(m, -have, "care", day); row.points = have ? -have : 0; } } row.state = "done"; }
 
   setWorth(role: string, per100: number): RwRes { if (!this.leads(role)) return roNo("role"); if (!rwWhole(per100) || !per100) return roNo("amount"); this.worth = per100; return roYes(); }
   liability(day: string): ReturnType<typeof roLiability> { const ms = [...this.R.members.values()]; return roLiability(ms.reduce((n, m) => n + rwBalance(m.lots, day), 0), this.spent, ms.reduce((n, m) => n + m.lots.reduce((a, l) => a + (l.until !== null && l.until < day ? l.left : 0), 0), 0), this.worth); }

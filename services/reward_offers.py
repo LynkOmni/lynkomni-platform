@@ -18,7 +18,7 @@ class RewardOffers:
     def __init__(s, platform):
         s.p, s.w = platform, platform.rewards
         s.offers, s.challenges, s.referral, s.actions, s.causes, s.worths, s.drafts = {}, {}, {}, {}, {}, {}, {}
-        s.sales, s.given, s.used, s.joined, s.won, s.did, s.codes, s.friends, s.open, s.claims, s.care_log, s.waiting, s.nudged, s.gave = [], {}, {}, {}, set(), set(), {}, {}, {}, {}, [], {}, {}, {}
+        s.sales, s.given, s.used, s.joined, s.won, s.did, s.codes, s.friends, s.open, s.claims, s.care_log, s.waiting, s.nudged, s.gave = [], {}, {}, {}, {}, set(), {}, {}, {}, {}, [], {}, {}, {}
         s.spent, s.stock = {}, {}
 
     def _lead(s, role):
@@ -64,16 +64,24 @@ class RewardOffers:
         if x is None: return due                                                              # they left: nothing of theirs is kept
         if back: s._take_back(x, back, day)
         for cid, c in s.challenges.get(x["m"], {}).items():                                   # a challenge won with goods that came back is not won
-            if (x["id"], cid) in s.won and O.progress(c, s._net(x), min(day, c["to"])) < c["need"] and c["kind"] != "weeks":
-                s.won.discard((x["id"], cid)); v = next((v for v in s.w.vouchers.values() if v["member"] == x["id"] and v["source"] == "challenge" and v["what"] == c.get("reward")), None)
-                if c.get("points"): s._take_back(x, c["points"], day); back += c["points"]
+            if c["kind"] == "weeks": continue
+            at = row["day"] if c.get("monthly") else day; have = O.progress(c, s._net(x), min(day, O.window(c, at)[1]))
+            for i, st in enumerate(O.steps_of(c)):
+                k = (x["id"], O.step_key(c, i, at))
+                if k not in s.won or have >= st["need"]: continue
+                del s.won[k]; s.w._unreach(x, k[1]); v = next((v for v in s.w.vouchers.values() if v["member"] == x["id"] and v["source"] == "challenge" and v["what"] == st.get("reward")), None)
+                if st.get("points"): s._take_back(x, st["points"], day); back += st["points"]
                 elif v and not v["used"]: del s.w.vouchers[v["id"]]
                 elif v: s.w._check(m, x, "used_then_refunded", sale)
+        f = s.friends.get(x["id"])                                                             # a friend's present goes with the purchase it came with
+        if f and f.get("present") and f["sale"] == (m, sale) and row["total"] - row["back"] < max(1, s.referral[f["m"]]["least"]):
+            v = s.w.vouchers.get(f.pop("present"))
+            if v and not v["used"] and v["member"] == x["id"]: del s.w.vouchers[v["id"]]
         return due + back
     def _take_back(s, x, n, day):
         have = min(n, W.balance(x["lots"], day))
         if have: W.take(x["lots"], have, day)
-        x["debt"] += n - have
+        x["debt"] += n - have; s.w._log(x, -n, "refund", day)
 
     # ---- challenges and streaks
     def set_challenge(s, m, role, c):
@@ -89,18 +97,23 @@ class RewardOffers:
     def _net(s, x): return [{**r, "total": r["total"] - r["back"]} for r in s.sales if r["member"] == x["id"] and r["back"] < r["total"]]
     def _challenges(s, x, day):
         for cid, c in s.challenges.get(x["m"], {}).items():
-            if x["id"] not in s.joined.get((x["m"], cid), ()) or (x["id"], cid) in s.won or O.progress(c, s._net(x), day) < c["need"]: continue
-            s.won.add((x["id"], cid))
-            if c.get("points"): s._points(x, c["points"], day, f"challenge:{cid}")
-            else: s.w._voucher(x, c["reward"], "challenge", W.add_days(day, W.R["rewards"]["voucher_days"]))
+            if x["id"] not in s.joined.get((x["m"], cid), ()) or not c["from"] <= day: continue
+            have = O.progress(c, s._net(x), day)
+            for i, st in enumerate(O.steps_of(c)):
+                k = (x["id"], O.step_key(c, i, day))
+                if k in s.won or have < st["need"]: continue
+                s.won[k] = day; s.w._reach(x, "challenge", c["name"], day, k[1], st["need"])
+                if st.get("points"): s._points(x, st["points"], day, f"challenge:{cid}")
+                else: s.w._voucher(x, st["reward"], "challenge", W.add_days(day, W.R["rewards"]["voucher_days"]))
     def standing(s, person, m, now=None):
-        x, day = s._member(person, m), _day(_now(now)); return [{"id": k, "name": c["name"], "have": min(c["need"], O.progress(c, s._net(x), day)), "need": c["need"], "to": c["to"], "won": (x["id"], k) in s.won, "in": x["id"] in s.joined.get((x["m"], k), ())} for k, c in s.challenges.get(x["m"], {}).items() if day <= c["to"]]
+        x, day = s._member(person, m), _day(_now(now)); return [{"id": k, "name": c["name"], "have": min(c["need"], O.progress(c, s._net(x), day)), "need": c["need"], "to": c["to"], "won": (x["id"], O.step_key(c, len(c.get("steps", [])), day)) in s.won, "steps": [{**st, "won": (x["id"], O.step_key(c, i, day)) in s.won} for i, st in enumerate(c.get("steps", []))], "in": x["id"] in s.joined.get((x["m"], k), ())} for k, c in s.challenges.get(x["m"], {}).items() if day <= c["to"]]
 
     # ---- bringing a friend
-    def set_referral(s, m, role, mine, friend, least=0):
+    def set_referral(s, m, role, mine, friend, least=0, present=None):
+        """The friend gets points once their purchase was kept, or a present with that purchase; never both."""
         s._lead(role)
-        if not all(W.whole(n) for n in (mine, friend, least)) or not (mine or friend): raise ValueError("points")
-        s.referral[m] = {"mine": mine, "friend": friend, "least": least}
+        if not all(W.whole(n) for n in (mine, friend, least)) or not (mine or friend or present) or (friend and present): raise ValueError("points")
+        s.referral[m] = {"mine": mine, "friend": friend, "least": least, "present": present}
     def invite(s, person, m, now=None):
         x, t = s._member(person, m), _now(now)
         if x["m"] not in s.referral: raise ValueError("no referral here")
@@ -113,7 +126,9 @@ class RewardOffers:
         i = s.w.join(person, m, yes, now=t); s.friends[i] = {"by": c["by"], "m": h, "since": t, "sale": None, "state": "joined"}; s.gave[(h, person)] = True; return i
     def _first_buy(s, x, row):
         f = s.friends.get(x["id"])
-        if f and f["sale"] is None and row["total"] >= s.referral[f["m"]]["least"]: f["sale"], f["day"], f["state"] = (row["m"], row["id"]), row["day"], "waiting"
+        if f and f["sale"] is None and row["total"] >= s.referral[f["m"]]["least"]: 
+            f["sale"], f["day"], f["state"] = (row["m"], row["id"]), row["day"], "waiting"; p = s.referral[f["m"]].get("present")
+            if p: f["present"] = s.w._voucher(x, p, "friend", W.add_days(row["day"], W.R["rewards"]["voucher_days"]))
     def referrals_due(s, m, now=None):
         """Once a day: both get their points when the friend's purchase is past its days and was kept."""
         day, out, q = _day(_now(now)), [], W.R["referral"]
@@ -155,6 +170,7 @@ class RewardOffers:
     def give_to_cause(s, person, m, cause, n, now=None):
         x = s._member(person, m); c = s.causes[x["m"]][cause]
         if W.take(x["lots"], n, _day(_now(now))) is None: raise ValueError("not enough points")
+        s.w._log(x, -n, "cause", _day(_now(now)), c["name"])
         c["points"] += n; s._used(x["m"], n); return O.worth(c["points"], c["per_100"]) - c["paid"]                       # what the shop now owes the cause
 
     # ---- rewards with a stock, for a level
@@ -190,7 +206,7 @@ class RewardOffers:
         else:
             have = min(-n, W.balance(x["lots"], day))
             if have: W.take(x["lots"], have, day)
-            row["points"] = -have                                                             # never below nothing, and never a debt made by staff
+            s.w._log(x, -have, "care", day); row["points"] = -have                                                             # never below nothing, and never a debt made by staff
         row["state"] = "done"
 
     # ---- what it costs and whether it works

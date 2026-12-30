@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "ec453d4c32f3390d1c5e245c5433c6db4a50ed88855a45ee51357f8f7f31fbe4",
+ "source_sha256": "51949a3d5ed2bcc217c40bf9fad9828738ba39030ad6a6bf5781e7a551629378",
  "texts": {
   "pn_address": "Endereço por baixo do código",
   "pn_camera_on": "À procura de um código.",
@@ -20,6 +20,7 @@
   "pn_k_open": "Abrir uma página LynkOmni",
   "pn_k_open_ballot": "Abrir um boletim de voto",
   "pn_k_pay": "Pagar",
+  "pn_k_reward_join": "Aderir a um programa de pontos",
   "pn_k_reward_stand": "Mostrar os seus pontos no expositor de uma loja",
   "pn_k_shop_trip": "Escaneie e pague você mesmo",
   "pn_needs_net": "Ligue-se à internet para continuar. O código fica aqui.",

@@ -10,6 +10,7 @@ from contract.tools.validate_contract import uuid7
 from core import cart as K
 from core import market as M
 from core import market_pay as MP
+from core import rewards as W
 
 DONE = ("received", "refused", "cancelled", "lapsed", "failed", "payment_failed")
 
@@ -61,7 +62,7 @@ class MarketPay:
     # ---- a reward and a company
     def rewards(s, person, m, now=None):
         """Rewards from LynkRewards this person can use on an order: what each gives, never points as money."""
-        return next((x["vouchers"] for x in s.p.rewards.mine(person, now) if x["business"] == s.p.rewards.home(m)), [])
+        return [v for x in s.p.rewards.mine(person, now) if x["business"] == s.p.rewards.home(m) for v in x["vouchers"] if "kind" not in v and "basket" not in v]      # money off a bill is worked out at the till
 
     def check(s, person, m, reward, company, t):
         if reward is not None and reward not in {v["id"] for v in s.rewards(person, m, t)}: raise ValueError("this reward cannot be used")
@@ -86,7 +87,8 @@ class MarketPay:
             except ValueError: return None
         return [{"id": b["internal"], "name": b["name"]} for b in s.p.account.memberships(person) if b["internal"] != but and cur(b["internal"]) == currency]
 
-    def keep(s, o, reward, company):
+    def keep(s, o, reward, company, join=False):
+        if join is True: o["join"] = True                                          # their own yes to the shop's points programme, never ticked before
         if company is not None and company.get("books"): o["books"] = company["books"]
         if reward is not None: s.p.rewards.use(o["merchant"], reward, o["id"], s.p.market._at); o["reward"] = reward
         if company is not None: o["company"] = s.p.vault.put(o["buyer"], "order_company", json.dumps({"name": " ".join(company["name"].split()), "number": str(company.get("number") or "").strip()}, ensure_ascii=False))
@@ -94,7 +96,29 @@ class MarketPay:
     def seen(s, o):
         """For the buyer and the shop alike: who the bill is for, its number once it exists, and the reward to add."""
         v = s.p.rewards.vouchers.get(o.get("reward")); c = json.loads(s.p.vault.get(o["company"]) or "null") if o.get("company") else None
-        return {"reward": v["what"] if v else None, "company": c, "bill": o.get("bill"), "expense": o.get("expense")}
+        return {"reward": v["what"] if v else None, "company": c, "bill": o.get("bill"), "expense": o.get("expense"), "points": o.get("points")}
+
+    # ---- points for an order (LynkRewards, services/rewards.py): given once, when it was received
+    def _sold(s, o):
+        """The goods of an order by name: pieces and amounts, without delivery, and without what the scale said less."""
+        items, parts = {}, {}
+        for l in o["lines"]:
+            n = s.p.market.listings[l["listing"]]["name"]; items[n] = items.get(n, 0) + max(1, l["qty_milli"] // 1000); parts[n] = parts.get(n, 0) + M.line_value(l) - l.get("weighed_back", 0)
+        return sum(parts.values()), items, parts
+    def would_give(s, person, m, goods, items=None, parts=None, now=None):
+        """What an order of these goods would give, said before paying: at least so many points, and whether the person is in the programme already."""
+        R = s.p.rewards; h = R.home(m); p = R.programmes.get(h); day = W.add_days("1970-01-01", int(_now(now) // 86400))
+        if not p or R.closed(h, day): return None
+        i = R.by.get((h, person)); x = R.members.get(i); lv = p.get("levels", []); base = W.base_points(p, goods, items, parts, not any(v["member"] == i and v["day"] == day for v in R.sales.values()))
+        return {"points": base + (W.bonus(base, lv[x["level"]]["bonus_bp"]) if x and x["level"] >= 0 else 0), "member": x is not None, "word": p.get("word")}
+    def _points(s, o, t):
+        R, m = s.p.rewards, o["merchant"]; h = R.home(m)
+        if h not in R.programmes: return
+        if (h, o["buyer"]) not in R.by:
+            if not o.get("join"): return
+            try: R.join(o["buyer"], m, True, now=t)
+            except PermissionError: return                                                # the shop's plan has no room: the order is right all the same
+        total, items, parts = s._sold(o); o["points"] = s.p.reward_offers.sale(m, o["id"], o["buyer"], total, items=items, parts=parts, now=t)["points"]
 
     # ---- the order goes on
     def ended(s, o):
@@ -112,6 +136,7 @@ class MarketPay:
         money = cash if o["pay"] == "cash" else o["paid"]; mine = max(0, MP.shops_part(money - o.get("import", 0), o["delivery"], bool(o["choice"] and o["choice"]["by"] == "matched")))
         matched = bool(o["choice"] and o["choice"]["by"] == "matched"); fee = MP.fee_for_shop(money, o["delivery"], (o["choice"] or {}).get("seller_pays", 0), matched and o["way"] == "delivery")
         if fee["cost"]: online = fee["taken"] if o["pay"] == "online" else 0; s.p.books._post_journal(m, "market_delivery", [l for l in (["6000", fee["cost"], 0], ["1010", 0, online], ["2000", 0, fee["cost"] - online]) if l[1] or l[2]], "lynkmarket")
+        s._points(o, t)
         if o.get("books"): s._expense(o, money)
         if not o.get("company"): s._post(m, "1000" if o["pay"] == "cash" else "1010", mine); return
         o["bill"] = s._bill(o, mine, by_cards)
@@ -148,6 +173,7 @@ class MarketPay:
     def back(s, o, amount, why, t):
         """(what goes back as money, what as store credit). Store credit is given at once: it is the shop's own."""
         if why == "changed": return amount, 0                                       # a cheaper order: only money above the new amount goes back
+        if o.get("points") is not None: s.p.reward_offers.refund(o["merchant"], o["id"], amount, now=t)      # its points go back in the same share
         left = o["rest"] - o.get("money_back", 0); x = MP.back_split(amount, left if o["pay"] != "cards" else 0); o["money_back"] = o.get("money_back", 0) + x["money"]
         if x["credit"]:
             cid = str(uuid.uuid4()); s.p.wallet.credits[cid] = (o["merchant"], o["buyer"])

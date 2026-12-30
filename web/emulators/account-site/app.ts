@@ -539,7 +539,7 @@ function mrCard(shop: string, code: string): { ok: boolean; why?: string } {
   const r = new (late<typeof LiveRewardStand>("LiveRewardStand"))(R, () => Math.floor(Date.now() / 1000), lvDay, () => "", () => true).keepCard("amina", "", code, true); return r.ok ? r : { ok: false, why: "code" };
 }
 let MR_CARD = false;
-const MR: MyRewards = madeLater((): MyRewards => new (late<typeof MyRewards>("MyRewards"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mr:", online: () => S.link !== "offline", money: mrMoney, sayYes: () => record("RewardsStandShown", "device", {}), keepCard: mrCard }, late<typeof rwSample>("rwSample")(lvDay(), mrDec() ? 10 ** mrDec() : 100), "amina"));
+const MR: MyRewards = madeLater((): MyRewards => new (late<typeof MyRewards>("MyRewards"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mr:", online: () => S.link !== "offline", money: mrMoney, mode: () => S.theme, share: typeof navigator.share === "function" ? (text) => void navigator.share({ text }).catch(() => undefined) : null, letters: (n) => Array.from({ length: n }, () => "ABCDEFGHJKMNPQRSTVWXYZ23456789"[wlDraw(30)]).join(""), sayYes: () => record("RewardsStandShown", "device", {}), keepCard: mrCard }, late<typeof rwSample>("rwSample")(lvDay(), mrDec() ? 10 ** mrDec() : 100), "amina"));
 // Gift cards, store credit, orders waiting and scan and pay yourself (SERVICES UPDATE 67.2): a sample; in use the cloud answers (services/wallet.py)
 /** A fair draw from 0 up to n - 1 (n at most 256): a number that is too big is drawn again. This page does not carry ts/src/emulator.ts. */
 const wlDraw = (n: number): number => { const b = new Uint8Array(1); for (;;) { crypto.getRandomValues(b); const v = b[0]! >>> (n === 1 ? 8 : 8 - (32 - Math.clz32(n - 1))); if (v < n) return v; } };
@@ -848,13 +848,13 @@ const SCAN_SAMPLES = [
   { kind: "join_queue", text: "https://shop.lynkomni.com/mamas.kitchen/queue" }, { kind: "connect_emulator", text: "https://app.lynkomni.com/business/emulators?code=K7M2QX" },
   { kind: "open_ballot", text: "https://vote.lynkomni.com/ballot#k3Jd-88xQ_2" }, { kind: "open", text: "https://shop.lynkomni.com/track/LOORD-2026-1222-0048" },
   { kind: "gift", text: "https://account.lynkomni.com/wallet#SAMPLE-GIFT" }, { kind: "shop_trip", text: "https://shop.lynkomni.com/corner.shop/scan-and-pay" }, { kind: "keep_paper", text: "https://account.lynkomni.com/keep#SAMPLE-RECEIPT" },
-  { kind: "reward_stand", text: "https://account.lynkomni.com/loyalty#SAMPLE-STAND" }, { kind: "bill", text: "SAMPLE-BILL:20260101" }];
+  { kind: "reward_stand", text: "https://account.lynkomni.com/loyalty#SAMPLE-STAND" }, { kind: "reward_join", text: "https://account.lynkomni.com/loyalty#J-bakery" }, { kind: "bill", text: "SAMPLE-BILL:20260101" }];
 /** The country's own ways to pay from its pack, never cash (a remote payment). */
 const payWays = () => paymentOptions(pack(), pack().sample).map((m) => ({ id: m.id, label: `ft_pm_${m.id}` in EN ? t(`ft_pm_${m.id}`) : m.label, icon: m.icon }));   // brands stay names; the general ways are translated
 let CAM: { stream: MediaStream; stop: () => void } | null = null;
 function camOff(): void { CAM?.stop(); CAM?.stream.getTracks().forEach((tr) => tr.stop()); CAM = null; if (S.scan.camera === "on") S.scan.camera = "off"; }
 /** A paper bill's code opens its own page in LynkEssential, filled in; everything else is one of the codes the one Scan knows. */
-const readScan = (text: string): void => { S.scan.text = text; S.scan.read = readCode(text); if (S.scan.read.kind === "unknown" && lateReady() && esView().readBill(text)) S.screen = "essential"; };
+const readScan = (text: string): void => { S.scan.text = text; S.scan.read = readCode(text); if (S.scan.read.kind === "reward_stand" && /#[JF]-/.test(text)) S.scan.read.kind = "reward_join"; if (S.scan.read.kind === "unknown" && lateReady() && esView().readBill(text)) S.screen = "essential"; };
 const video = (): HTMLVideoElement | null => document.querySelector<HTMLVideoElement>("#pnVideo");
 async function camOn(): Promise<void> {
   if ((await PM_GATE.need("camera")) !== "use") { S.scan.camera = "none"; draw(); return; }
@@ -878,7 +878,7 @@ function openCode(r: CodeRead): void {
   if (r.kind === "pay") { S.pay = { step: "review", way: "", ref: r.value, at: 0, trip: "", amount: 1850 }; S.screen = "pay"; }
   else if (r.kind === "gift") { S.screen = "wallet"; whenLate(() => { MW.openGift(raw); draw(); }); }
   else if (r.kind === "keep_paper") { S.screen = "transactions"; whenLate(() => { RPV.scanned(raw); draw(); }); }
-  else if (r.kind === "reward_stand") { S.screen = "memberships"; whenLate(() => { MR.scanned(raw.slice(raw.indexOf("#") + 1), "cafe"); draw(); }); }
+  else if (r.kind === "reward_stand" || r.kind === "reward_join") { S.screen = "memberships"; whenLate(() => { MR.scanned(raw.slice(raw.indexOf("#") + 1), "cafe"); draw(); }); }
   else if (r.kind === "shop_trip") { S.screen = "shopping"; whenLate(() => { MW.startAt("corner"); draw(); }); }
   else S.screen = r.kind === "collect" ? "collect" : r.kind === "join_queue" ? "tickets" : r.kind === "connect_emulator" ? "businesses" : r.kind === "open_ballot" ? "votes" : r.path.startsWith("/track/") ? "orders" : "overview";
 }

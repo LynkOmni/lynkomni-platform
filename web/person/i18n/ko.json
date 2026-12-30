@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ec453d4c32f3390d1c5e245c5433c6db4a50ed88855a45ee51357f8f7f31fbe4",
+ "source_sha256": "51949a3d5ed2bcc217c40bf9fad9828738ba39030ad6a6bf5781e7a551629378",
  "texts": {
   "pn_address": "코드 아래의 주소",
   "pn_camera_on": "코드를 찾는 중입니다.",
@@ -20,6 +20,7 @@
   "pn_k_open": "LynkOmni 페이지 열기",
   "pn_k_open_ballot": "투표지 열기",
   "pn_k_pay": "결제",
+  "pn_k_reward_join": "포인트 프로그램 가입",
   "pn_k_reward_stand": "매장 화면에 내 포인트 표시하기",
   "pn_k_shop_trip": "직접 스캔하고 결제하기",
   "pn_needs_net": "계속하려면 인터넷에 연결하세요. 코드는 여기에 남아 있습니다.",

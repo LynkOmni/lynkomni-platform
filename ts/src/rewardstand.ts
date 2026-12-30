@@ -38,7 +38,7 @@ export class LiveRewardStand {
   /** On the person's own phone: the card's points go into their account, and the card is empty. */
   keepCard(person: string, name: string, text: string, yes: boolean): RwRes {
     if (yes !== true) return { ok: false, why: "yes" }; const c = rsClean(text), card = c ? this.R.of(`card:${c}`) : undefined, d = this.day(); if (!card) return { ok: false, why: "card" };
-    const r = this.R.join(person, name, true, d); if (!r.ok) return r; const x = this.R.of(person)!, j = rsJoinCard(x, card, this.R.programme, d); x.lots = j.lots; x.stamps = j.stamps; x.debt = j.debt; card.lots = [];
+    const r = this.R.join(person, name, true, d); if (!r.ok) return r; const x = this.R.of(person)!, j = rsJoinCard(x, card, this.R.programme, d); x.lots = j.lots; x.stamps = j.stamps; x.debt = j.debt; card.lots = []; x.log = [...(x.log ?? []), ...(card.log ?? [])].slice(-RW.log.most);
     for (const v of this.R.vouchers.values()) if (v.member === card.id) v.member = x.id; for (const v of this.R.sales.values()) if (v.member === card.id) v.member = x.id;
     for (const what of j.full) this.R.voucher(x, what, "stamps", rwAddDays(d, RW.stamps.reward_days)); this.R.leave(card.person); if (this.who?.person === card.person) this.who = null; return { ok: true };
   }

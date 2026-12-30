@@ -501,7 +501,8 @@
   "invoice_logo",
   "lynkmarket_card",
   "customer_portal",
-  "pay_link_page"
+  "pay_link_page",
+  "member_card"
  ],
  "never_themed": [
   "app_chrome",

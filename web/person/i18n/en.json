@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "ec453d4c32f3390d1c5e245c5433c6db4a50ed88855a45ee51357f8f7f31fbe4",
+ "source_sha256": "51949a3d5ed2bcc217c40bf9fad9828738ba39030ad6a6bf5781e7a551629378",
  "texts": {
   "pn_address": "Address under the code",
   "pn_camera_on": "Looking for a code.",
@@ -20,6 +20,7 @@
   "pn_k_open": "Open a LynkOmni page",
   "pn_k_open_ballot": "Open a ballot",
   "pn_k_pay": "Pay",
+  "pn_k_reward_join": "Join a points programme",
   "pn_k_reward_stand": "Show your points on a shop's stand",
   "pn_k_shop_trip": "Scan and pay yourself",
   "pn_needs_net": "Connect to the internet to go on. The code stays here.",

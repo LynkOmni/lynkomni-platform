@@ -62,6 +62,9 @@
    "percent"
   ],
   "text_most": 300,
+  "pass_most_a_month": 5,
+  "code_letters": 12,
+  "pass_rule": "A voucher is given to somebody else with a new code, once: the old one stops working at that moment. Whoever holds the code uses it at the till or puts it into their own account. The code is shown once and kept only scrambled.",
   "rule": "A reward costs points, gives one voucher and is used once. A voucher may take an amount or a percent off the bill, at most what the shop said beforehand and never more than the bill; it keeps the terms it had when it was taken."
  },
  "cashback": {
@@ -122,12 +125,15 @@
   ],
   "most": 50,
   "most_need": 1000,
+  "most_steps": 5,
+  "steps_rule": "A challenge may have steps on the way, each with its own points or reward; the last one is the goal. A monthly one starts again on the first day of each month and counts only that month; weeks in a row cannot be monthly.",
   "rule": "A challenge says what to do and by when before it starts, and never changes for a member who joined it. A streak counts weeks with a purchase; a missed week starts it again, and nobody is told off for it. Never a draw, a wheel or a prize by luck."
  },
  "referral": {
   "wait_days": 14,
   "most_a_month": 20,
   "code_days": 90,
+  "gift_rule": "Instead of points the friend may get a present: it comes with their first purchase and goes again when that purchase is given back and the present was not used.",
   "rule": "The friend joins with their own yes and buys; both get their points once that purchase is past its days and was not given back. Nobody brings themselves, a member of the last year or somebody who was brought before."
  },
  "actions": {
@@ -173,6 +179,15 @@
   "near_bp": 8000,
   "again_days": 30,
   "rule": "Only to a member who agreed to messages, only when something is really close, and once in thirty days."
+ },
+ "log": {
+  "most": 500,
+  "rule": "Everything a member earned and used, day by day, seen by that member and by the shop's owner and managers. It goes with the membership."
+ },
+ "join": {
+  "letters": "J-",
+  "friend_letters": "F-",
+  "rule": "A poster or a link only opens the question; the person says yes in their own account. The shop's name stands after the # of the address, and so does a friend's code."
  },
  "causes": {
   "most": 10,

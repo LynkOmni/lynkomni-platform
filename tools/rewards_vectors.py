@@ -92,7 +92,8 @@ def earn_story(seed, steps):
 
 OFFERS = [{"id": "tues", "name": "Tuesday", "kind": "times", "value": 3, "from": "2027-01-10", "to": "2027-12-31", "weekdays": [1, 2, 3], "pot": 600}, {"id": "tea", "name": "Tea", "kind": "extra", "value": 25, "from": "2027-01-10", "to": "2027-06-30", "items": ["tea"], "pot": 200, "each": 3},
           {"id": "first", "name": "Welcome", "kind": "voucher", "reward": "Cake", "from": "2027-01-10", "to": "2027-12-31", "first": True}, {"id": "early", "name": "Early", "kind": "extra", "value": 40, "from": "2027-01-10", "to": "2027-12-31", "hours": [6, 9], "least": 300, "levels": [0, 1], "pot": 400}]
-CHALLENGES = [{"id": "five", "name": "Five visits", "kind": "sales", "need": 5, "from": "2027-01-10", "to": "2027-12-31", "least": 200, "points": 50}, {"id": "tens", "name": "Ten teas", "kind": "items", "need": 10, "items": ["tea"], "from": "2027-01-10", "to": "2027-12-31", "reward": "Free tea"},
+CHALLENGES = [{"id": "month", "name": "Every month", "kind": "sales", "need": 4, "steps": [{"need": 2, "points": 7}, {"need": 3, "reward": "Biscuit"}], "monthly": True, "from": "2027-01-10", "to": "2027-12-31", "least": 200, "points": 11},
+              {"id": "five", "name": "Five visits", "kind": "sales", "need": 5, "from": "2027-01-10", "to": "2027-12-31", "least": 200, "points": 50}, {"id": "tens", "name": "Ten teas", "kind": "items", "need": 10, "items": ["tea"], "from": "2027-01-10", "to": "2027-12-31", "reward": "Free tea"},
               {"id": "weeks", "name": "Three weeks", "kind": "weeks", "need": 3, "from": "2027-01-10", "to": "2027-12-31", "points": 30}, {"id": "spend", "name": "Big spender", "kind": "spend", "need": 90000, "from": "2027-01-10", "to": "2027-12-31", "points": 100}, {"id": "round", "name": "Round the shops", "kind": "places", "need": 2, "from": "2027-01-10", "to": "2027-12-31", "points": 20}]
 
 
@@ -101,7 +102,7 @@ def offers_story(seed, steps):
     r, w, out = random.Random(seed), _engine(PROG), []; o = RewardOffers(type("P", (), {"rewards": w, "books": None})())
     for x in OFFERS: o.set_offer("m", "owner", x)
     for x in CHALLENGES: o.set_challenge("m", "manager", x)
-    o.set_referral("m", "owner", 40, 20, 300); o.set_actions("m", "owner", {"review": 5, "survey": 10}); o.set_cause("m", "owner", "trees", "Trees", 100); o.set_stock("m", "owner", "mug", 4, None, 2); o.set_worth("m", "owner", 50)
+    o.set_referral("m", "owner", 40, 0 if seed % 2 else 20, 300, "Scone" if seed % 2 else None); o.set_actions("m", "owner", {"review": 5, "survey": 10}); o.set_cause("m", "owner", "trees", "Trees", 100); o.set_stock("m", "owner", "mug", 4, None, 2); o.set_worth("m", "owner", 50)
     people = ["ann", "ben", "cat"]; ids = {p: w.join(p, "m", True, now=T0) for p in people}; t, n, care, codes, cards = T0, 0, [], [], []
     for _ in range(steps):
         t += r.choice((0, 0, 1, 1, 2, 6)) * DAY + r.choice((-5, 0, 0)) * 0; who = r.choice(people); now = t + r.choice((-5, 0, 6)) * 3600; a, got, ok = [], None, True
@@ -127,7 +128,7 @@ def offers_story(seed, steps):
         else: x = o.close_by("m", now=now); back = {v: k for k, v in ids.items()}; got = [[back[c["member"]], c["what"], c["name"], c["left"]] for c in x]
         from datetime import datetime, timezone
         day = datetime.fromtimestamp(now, timezone.utc); d = day.date().isoformat()
-        out.append({"day": d, "hour": day.hour, "do": do, "in": a, "ok": ok, "got": got, "stand": [[W.balance(w._of(p, "m")["lots"], d), w._of(p, "m")["debt"], w._of(p, "m")["level"], [[c["id"], c["have"], c["won"], c["in"]] for c in o.standing(p, "m", now)]] for p in people],
+        out.append({"day": d, "hour": day.hour, "do": do, "in": a, "ok": ok, "got": got, "stand": [[W.balance(w._of(p, "m")["lots"], d), w._of(p, "m")["debt"], w._of(p, "m")["level"], [[c["id"], c["have"], c["won"], c["in"], [x["won"] for x in c["steps"]]] for c in o.standing(p, "m", now)], len(w._of(p, "m").get("reached", [])), sum(x["n"] for x in w._of(p, "m").get("log", []))] for p in people],
                     "given": [o.given.get(("m", x["id"]), 0) for x in OFFERS], "vouchers": len(w.vouchers), "checks": len(w.checks), "liability": o.liability("m", now)})
     trial = o.trial("m", "owner", {**PROG, "points": {"every": 100, "give": 1, "months": 12}}, 365, now=t); return {"steps": out, "trial": {"day": W.add_days("2027-01-10", (t - T0) // DAY), "out": trial}}
 
@@ -137,7 +138,7 @@ def offers_vectors():
     hold = {**OFFERS[1], "hold_bp": 2000}; spent = {f"M{i:04d}": r.choice((0, 500, 1200, 9000)) for i in range(1, 60)}; o0, c0 = OFFERS[0], CHALLENGES[0]
     return {"offers": OFFERS, "challenges": CHALLENGES,
             "offer_problem": L([o0, hold, {**o0, "value": 1}, {**o0, "kind": "x"}, {**o0, "to": "2026-01-01"}, {**o0, "from": "2027-02-30"}, {**o0, "weekdays": [7]}, {**o0, "hours": [9, 9]}, {**o0, "pot": 0}, {**o0, "hold_bp": 9999}, {**o0, "each": 0}, {**OFFERS[2], "reward": ""}, {**o0, "least": 1.5}], O.offer_problem),
-            "challenge_problem": L([*CHALLENGES, {**c0, "need": 0}, {**c0, "need": 10 ** 6}, {**c0, "reward": "x"}, {**c0, "points": 0}, {**c0, "to": "2026-01-01"}, {**c0, "kind": "weeks", "to": "2027-01-20"}, {**c0, "name": ""}], O.challenge_problem),
+            "challenge_problem": L([*CHALLENGES, {**c0, "need": 0}, {**c0, "need": 10 ** 6}, {**c0, "reward": "x"}, {**c0, "points": 0}, {**c0, "to": "2026-01-01"}, {**c0, "kind": "weeks", "to": "2027-01-20"}, {**c0, "name": ""}, {**c0, "steps": [{"need": 5, "points": 1}]}, {**c0, "steps": [{"need": 2}]}, {**c0, "steps": [{"need": 2, "points": 1}, {"need": 2, "points": 1}]}, {**c0, "steps": [{"need": i + 1, "points": 1} for i in range(6)], "need": 50}, {**CHALLENGES[3], "monthly": True}], O.challenge_problem),
             "held": {"offer": hold, "out": [[k, O.held_back(hold, k)] for k in spent]}, "proof": [{"offer": x, "spent": s, "out": O.proof(x, s)} for x, s in ((hold, spent), (hold, dict(list(spent.items())[:9])), (o0, spent))],
             "liability": L([[1000, 0, 0, 50], [1000, 800, 200, 50], [12345, 700, 5000, 33], [7, 9 ** 6, 3, 1]], lambda i: O.liability(*i)), "stories": [offers_story(s, 110) for s in range(1, 5)]}
 

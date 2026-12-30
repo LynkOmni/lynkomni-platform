@@ -902,6 +902,10 @@
    "expect": true
   },
   {
+   "a": "member_card",
+   "expect": true
+  },
+  {
    "a": "app_chrome",
    "expect": false
   },

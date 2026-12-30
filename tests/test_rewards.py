@@ -78,6 +78,18 @@ class Members(unittest.TestCase):
         self.assertEqual(self.w.members[self.ann]["club"]["until"], "2028-02-10"); self.w.stop_club("ann", self.m); self.assertTrue(self.w.in_club("ann", self.m, T0 + 100 * DAY))
         c = self.w.ask_club("ann", self.m, "month"); self.w.leave("ann", self.m); self.assertEqual(self.w.provider_answer(c["payment"], True, T0), "refund_due")
 
+    def test_a_voucher_goes_to_somebody_else_once_and_the_old_one_stops(self):
+        self.buy(1, 30000); v = self.w.redeem("ann", self.m, "mug", T0); code = self.w.pass_on("ann", self.m, v, T0); self.assertEqual(len(code), 14); self.assertNotIn(v, self.w.vouchers); self.assertEqual(self.w.mine("ann", T0)[0]["vouchers"], [])
+        self.assertNotIn(code.replace("-", ""), repr(self.w.__dict__)); i = self.w.by_code(code.lower()); self.assertEqual(self.w.vouchers[i]["member"], None)
+        with self.assertRaises(PermissionError): self.w.take_in("zoe", code, False, T0)
+        self.assertEqual(self.w.take_in("zoe", code, True, T0), i); self.assertEqual([x["id"] for x in self.w.mine("zoe", T0)[0]["vouchers"]], [i])
+        for bad in (lambda: self.w.take_in("ann", code, True, T0), lambda: self.w.pass_on("zoe", self.m, i, T0)):
+            with self.assertRaises(ValueError): bad()
+        self.assertEqual(self.w.use(self.m, i, "till-1", T0), "used")
+
+    def test_what_was_earned_and_used_adds_up_line_by_line(self):
+        self.buy(1, 30000); self.w.redeem("ann", self.m, "mug", T0); self.w.refund(self.m, "s1", 30000, T0); x = self.w.members[self.ann]; self.assertEqual(sum(l["n"] for l in x["log"]), W.balance(x["lots"], "2027-01-10") - x["debt"]); self.assertEqual([l["what"] for l in x["log"]], ["sale", "reward", "refund"])
+
     def test_please_check_never_takes_anything_away(self):
         for i in range(12): self.buy(i, 100)
         self.buy(50, 100, served_by="ann"); self.assertEqual([c["why"] for c in self.w.figures(self.m)["please_check"]], ["many_sales", "own_sale"]); self.assertEqual(self.w.balance("ann", self.m, T0), 26); self.assertIsNone(self.w.figures(self.m)["members"])

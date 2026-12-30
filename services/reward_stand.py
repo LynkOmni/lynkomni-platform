@@ -65,7 +65,7 @@ class RewardStand:
         who = s._card(m, text)
         if not who: raise ValueError("card")
         R.join(person, m, True, now=t); card, x = R.members[R.by[(h, who)]], R.members[R.by[(h, person)]]
-        x["lots"], x["stamps"], x["debt"], full = C.join_card(x, card, R.programmes[h], _day(t)); card["lots"] = []
+        x["lots"], x["stamps"], x["debt"], full = C.join_card(x, card, R.programmes[h], _day(t)); card["lots"] = []; x["log"] = [*x.get("log", []), *card.get("log", [])][-W.R["log"]["most"]:]
         for v in R.vouchers.values():
             if v["member"] == card["id"]: v["member"] = x["id"]
         for v in R.sales.values():

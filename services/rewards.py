@@ -3,10 +3,13 @@
 A person joins a shop's programme with their own yes and is known there by a number of that programme only: events carry that number,
 never the person. A sale earns once; a refund takes its points back; an offline sale earns when it arrives, on the day it was made.
 Store credit goes through LynkAcc's checked journals (StoreCreditIssued). A paid club counts only from the provider's confirmation."""
-import time, uuid
+import secrets, time, uuid
 from datetime import datetime, timezone
 
 from core import rewards as W
+from core.secrethash import lookup_digest
+
+WHY = ("hello", "gift", "offer", "challenge", "referral", "care", "card", *W.R["actions"]["kinds"])
 
 
 def _now(n): return time.time() if n is None else n
@@ -16,7 +19,7 @@ def _day(t): return datetime.fromtimestamp(t, timezone.utc).date().isoformat()
 class Rewards:
     def __init__(s, platform):
         s.p = platform; s.programmes, s.members, s.by, s.shared = {}, {}, {}, {}        # shop -> programme; member -> row; (programme's shop, person) -> member; shop -> the shop whose programme it shares
-        s.sales, s.vouchers, s.families, s.asks, s.checks, s.told, s.pays, s.paused = {}, {}, {}, {}, [], set(), {}, {}
+        s.sales, s.vouchers, s.families, s.asks, s.checks, s.told, s.pays, s.paused, s.codes, s.passes = {}, {}, {}, {}, [], set(), {}, {}, {}, {}
 
     def _sig(s, m, type_, payload, t): s.p.cloud.signal(m, type_, payload, now=t)
 
@@ -79,8 +82,14 @@ class Rewards:
         return s.members[i]
 
     def _lot(s, x, base, extra, day, source, until="programme"):
-        p = s.programmes[x["m"]]; n = base + extra; pay = min(x["debt"], n); x["debt"] -= pay
+        p = s.programmes[x["m"]]; n = base + extra; pay = min(x["debt"], n); x["debt"] -= pay; why = source.split(":")[0]; s._log(x, n, why if why in WHY else "sale", day)
         x["lots"].append({"id": uuid.uuid4().hex, "day": day, "base": base, "left": n - pay, "until": s._later(x["m"], W.until(day, (p.get("points") or {}).get("months"))) if until == "programme" else until, "source": source}); return n
+
+    def _log(s, x, n, what, day, name=""):
+        """One line of what a member earned or used, for their own account; a name only for a reward."""
+        if n: x.setdefault("log", []).append({"day": day, "n": n, "what": what, "name": name}); del x["log"][:-W.R["log"]["most"]]
+    def _reach(s, x, what, name, day, key="", need=0): x.setdefault("reached", []).append({"what": what, "name": name, "day": day, "key": key, "need": need})
+    def _unreach(s, x, key): x["reached"] = [r for r in x.get("reached", []) if r["key"] != key]
 
     # ---- buying
     def sale(s, m, sale, person, total, served_by=None, now=None, items=None, parts=None):
@@ -127,7 +136,7 @@ class Rewards:
         if first: lot["left"] -= first
         more = min(due - first, W.balance(x["lots"], day))
         if more: W.take(x["lots"], more, day)
-        x["debt"] += due - first - more; return due
+        x["debt"] += due - first - more; s._log(x, -due, "refund", day); return due
 
     # ---- levels
     def _level(s, x, day, t):
@@ -136,7 +145,7 @@ class Rewards:
         elif x["level_until"] and day <= x["level_until"] and was < len(lv): return
         if now_at > was:
             for i in range(was + 1, now_at + 1):
-                g, had = lv[i].get("gift"), x.setdefault("level_gifts", {})
+                s._reach(x, "level", lv[i]["name"], day); g, had = lv[i].get("gift"), x.setdefault("level_gifts", {})
                 if g and (i not in had or day >= W.add_days(had[i], W.R["levels"]["gift_days"])): had[i] = day; s._voucher(x, g, "level", W.add_days(day, W.R["rewards"]["voucher_days"]))
         if now_at != was: x["level"] = now_at; s._sig(x["m"], "RewardLevelChanged", {"member": x["id"], "level": now_at, "up": now_at > was}, t)
 
@@ -155,7 +164,7 @@ class Rewards:
         need = r["cost"]
         for y in sorted(s._pool(x), key=lambda y: y["id"] != x["id"]):                       # their own points go first
             k = min(need, W.balance(y["lots"], day))
-            if k: W.take(y["lots"], k, day); need -= k
+            if k: W.take(y["lots"], k, day); need -= k; s._log(y, -k, "reward", day, r["name"])
         return s._voucher(x, r["name"], "points", W.add_days(day, r.get("days", W.R["rewards"]["voucher_days"])), W.terms_of(r))
 
     def off(s, m, voucher, total):
@@ -170,6 +179,21 @@ class Rewards:
         if v.get("basket") and (total is None or total < v["basket"]): return "basket"
         v["used"] = sale; return "used"
 
+    # ---- a voucher for somebody else
+    def pass_on(s, person, m, voucher, now=None):
+        """The voucher gets a new code for whoever holds it; the old one stops working. Returns the code, shown once."""
+        x, day = s._of(person, m), _day(_now(now)); v = s.vouchers.get(voucher); k = (x["id"], day[:7])
+        if v is None or v["member"] != x["id"] or v["used"] or v["until"] < day or v.get("passed"): raise ValueError("this voucher cannot be given away")
+        if s.passes.get(k, 0) >= W.R["rewards"]["pass_most_a_month"]: raise PermissionError("enough for this month")
+        code = "".join(secrets.choice("ABCDEFGHJKMNPQRSTVWXYZ23456789") for _ in range(W.R["rewards"]["code_letters"])); i = uuid.uuid4().hex
+        s.passes[k] = s.passes.get(k, 0) + 1; del s.vouchers[voucher]; s.vouchers[i] = {**v, "id": i, "member": None, "passed": True}; s.codes[lookup_digest(code)] = i; return "-".join(code[a:a + 4] for a in range(0, len(code), 4))
+    def by_code(s, code): return s.codes.get(lookup_digest("".join(ch for ch in str(code).upper() if ch.isalnum())))
+    def take_in(s, person, code, yes, now=None):
+        """Whoever got the code puts the voucher into their own account; that joins the shop's programme with their own yes."""
+        v = s.vouchers.get(s.by_code(code))
+        if v is None or v["used"] or v["member"] is not None: raise ValueError("code")
+        v["member"] = s.join(person, v["m"], yes, now=now); s.codes = {k: i for k, i in s.codes.items() if i != v["id"]}; return v["id"]
+
     # ---- giving, family, birthday, club
     def give(s, person, m, to, n, now=None):
         x, day = s._of(person, m), _day(_now(now)); y = s.members.get(to)
@@ -177,7 +201,7 @@ class Rewards:
         if x["gave"].get(day, 0) >= W.R["give"]["most_a_day"]: raise PermissionError("enough gifts for today")
         until = {l["id"]: l["until"] for l in x["lots"]}; took = W.take(x["lots"], n, day)
         if took is None: raise ValueError("not enough points")
-        x["gave"] = {day: x["gave"].get(day, 0) + 1}
+        x["gave"] = {day: x["gave"].get(day, 0) + 1}; s._log(x, -n, "gift", day)
         for lot, k in took: s._lot(y, 0, k, day, "gift", until[lot])
         return n
 
@@ -257,7 +281,7 @@ class Rewards:
             out.append({"business": h, "points": s.balance(person, h, now), "own_points": W.balance(x["lots"], day), "running_out": W.expiring(x["lots"], day), "level": lv[x["level"]]["name"] if x["level"] >= 0 else None,
                         "to_next": nxt and nxt["from"] - e, "stamps": [{"id": c["id"], "have": x["stamps"].get(c["id"], 0), "need": c["need"], "reward": c["reward"]} for c in p.get("stamps", [])],
                         "vouchers": [{k: v[k] for k in ("id", "what", "until", "kind", "off", "bp", "most", "basket", "how") if k in v} for v in s.vouchers.values() if v["member"] == i and not v["used"] and v["until"] >= day],
-                        "word": p.get("word"), "terms": p.get("terms"), "none": p.get("none", []), "paused": h in s.paused, "start": p.get("start"),
+                        "word": p.get("word"), "terms": p.get("terms"), "none": p.get("none", []), "paused": h in s.paused, "start": p.get("start"), "log": list(reversed(x.get("log", []))), "reached": list(x.get("reached", [])),
                         "club_until": x["club"] and x["club"]["until"], "family": len(s._pool(x)) if x["family"] else 0})
         return out
 

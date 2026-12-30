@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "ec453d4c32f3390d1c5e245c5433c6db4a50ed88855a45ee51357f8f7f31fbe4",
+ "source_sha256": "51949a3d5ed2bcc217c40bf9fad9828738ba39030ad6a6bf5781e7a551629378",
  "texts": {
   "pn_address": "Kodun altındaki adres",
   "pn_camera_on": "Kod aranıyor.",
@@ -20,6 +20,7 @@
   "pn_k_open": "Bir LynkOmni sayfası aç",
   "pn_k_open_ballot": "Oy pusulası aç",
   "pn_k_pay": "Öde",
+  "pn_k_reward_join": "Bir puan programına katılma",
   "pn_k_reward_stand": "Puanlarınızı bir mağazanın ekranında gösterin",
   "pn_k_shop_trip": "Kendiniz tarayın ve ödeyin",
   "pn_needs_net": "Devam etmek için internete bağlanın. Kod burada kalır.",

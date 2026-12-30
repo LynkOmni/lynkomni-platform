@@ -854,5 +854,9 @@
  "mko_a_clear": "Customs clearance",
  "mko_a_all": "Everything is paid here. Nothing more is asked at the door.",
  "mko_a_no": "This shop does not send these items to {country}.",
- "mko_a_soon": "Coming to your country soon."
+ "mko_a_soon": "Coming to your country soon.",
+ "mko_p_gives": "This order gives at least {what}.",
+ "mko_p_join": "Join the shop's points programme",
+ "mko_p_join_how": "You get the points once the order is received.",
+ "mko_p_pts": "{n} points"
 }

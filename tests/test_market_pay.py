@@ -58,6 +58,12 @@ class Paying(unittest.TestCase):
         with self.assertRaises(ValueError): self.order(reward=r)
         self.k.cancel("ana", v["order"], now=T0); self.assertEqual(len(self.x.rewards("ana", self.m, T0)), 1)
 
+    def test_an_order_gives_its_points_once_received_and_joining_needs_a_yes(self):
+        R = self.p.rewards; self.assertIsNone(self.x.would_give("ana", self.m, 2000, now=T0)); R.set_programme(self.m, "owner", {"points": {"every": 100, "give": 1}, "visit": 5, "none": ["Stamps"], "hello": {"points": 10}})
+        self.assertEqual(self.x.would_give("ana", self.m, 2000, now=T0), {"points": 25, "member": False, "word": None}); v = self.order(); self.hand(v["order"]); self.assertIsNone(self.k.view("ana", v["order"], T0)["points"]); self.assertEqual(R.mine("ana", T0), [])
+        v = self.order(join=True); self.assertEqual(R.mine("ana", T0), [], "nothing before it was received"); self.hand(v["order"]); self.assertEqual(self.k.view("ana", v["order"], T0)["points"], 35, "20 for 20.00, the visit 5, the present 10"); self.assertEqual(R.balance("ana", self.m, T0), 35)
+        self.assertEqual(self.x.would_give("ana", self.m, 2000, now=T0)["points"], 20, "the visit of today was counted"); o = self.k.orders[v["order"]]; self.k._give(o, 1000, "returned", T0, {self.tea}); self.assertEqual(R.balance("ana", self.m, T0), 18, "half of 35 goes back: 17")
+
     def test_a_company_gets_its_bill_once_the_order_is_received(self):
         with self.assertRaises(ValueError): self.order(company={"name": "K"})
         v = self.order(company={"name": "Kilimo Foods Ltd", "number": "P051234567X"}); o = v["order"]; self.assertEqual((v["company"]["number"], v["bill"]), ("P051234567X", None)); self.assertNotIn("Kilimo", str(self.k.orders[o])); self.hand(o); bill = self.k.view("ana", o)["bill"]

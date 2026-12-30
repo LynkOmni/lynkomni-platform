@@ -5,7 +5,7 @@ import hashlib
 from datetime import date, timedelta
 
 from core import rewards as W
-from core.person_side import add_days, whole
+from core.person_side import add_days, add_months, whole
 
 R, FULL = W.R, W.FULL
 _day = lambda x: isinstance(x, str) and len(x) == 10 and bool(date.fromisoformat(x))
@@ -70,6 +70,9 @@ def challenge_problem(c):
         if not _day(c.get("from")) or not _day(c.get("to")) or c["to"] < c["from"]: return "days"
     except ValueError: return "days"
     if bool(c.get("points")) == bool(c.get("reward")) or not whole(c.get("points", 0)): return "prize"
+    st = c.get("steps", [])
+    if len(st) > q["most_steps"] or any(not whole(x.get("need")) or not x["need"] or bool(x.get("points")) == bool(x.get("reward")) or not whole(x.get("points", 0)) for x in st) or any(b["need"] <= a["need"] for a, b in zip(st, [*st[1:], c])): return "steps"
+    if c.get("monthly") and c["kind"] == "weeks": return "steps"
     if c["kind"] == "weeks" and (date.fromisoformat(c["to"]) - date.fromisoformat(c["from"])).days < c["need"] * 7 - 1: return "days"
     return None
 
@@ -77,9 +80,21 @@ def challenge_problem(c):
 def week_of(day): d = date.fromisoformat(day); return (d - timedelta(days=d.weekday())).isoformat()
 
 
+def steps_of(c):
+    """Every step of a challenge with its need and prize; the last one is the goal."""
+    return [*c.get("steps", []), {k: c.get(k) for k in ("need", "points", "reward")}]
+def window(c, day):
+    """The days that count for a challenge on this day: all of its days, or those of the month for a monthly one."""
+    if not c.get("monthly"): return c["from"], c["to"]
+    first = day[:8] + "01"; return max(c["from"], first), min(c["to"], add_days(add_months(first, 1), -1))
+def step_key(c, i, day):
+    """What a won step is kept under: the goal by the challenge's own id, a step on the way by its number, a monthly one with its month."""
+    return c["id"] + (f"#{i}" if i < len(c.get("steps", [])) else "") + (f"@{day[:7]}" if c.get("monthly") else "")
+
+
 def progress(c, sales, today):
     """How far a member is, from their own sales inside the challenge's days. A streak is the weeks in a row that end now (or last week)."""
-    mine = [s for s in sales if c["from"] <= s["day"] <= min(c["to"], today) and s["total"] >= c.get("least", 0)]
+    first, last = window(c, today); mine = [s for s in sales if first <= s["day"] <= min(last, today) and s["total"] >= c.get("least", 0)]
     if c["kind"] == "sales": return len(mine)
     if c["kind"] == "spend": return sum(s["total"] for s in mine)
     if c["kind"] == "items": return sum(n for s in mine for k, n in s.get("items", {}).items() if not c.get("items") or k in c["items"])

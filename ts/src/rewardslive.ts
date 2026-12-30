@@ -13,8 +13,12 @@ export interface RwReward extends RwTerms { id: string; name: string; cost: numb
 export interface RwCard { id: string; need: number; least: number; reward: string }
 export interface RwProgramme { points?: { every: number; give: number; months?: number | null; stay?: boolean }; visit?: number; own?: Record<string, number>; none?: string[]; least?: number; hello?: { points?: number; reward?: string }; word?: string; terms?: string; start?: string; levels?: RwLevel[]; stamps?: RwCard[]; rewards?: RwReward[]; cashback_bp?: number; birthday_reward?: string; club?: { month?: number; year?: number } }
 export interface RwLot { id: string; day: string; base: number; left: number; until: string | null; source: string }
-export interface RwMember { id: string; person: string; name: string; since: string; lots: RwLot[]; debt: number; level: number; level_until: string | null; stamps: Record<string, number>; stamped: Record<string, number>; birthday: { md: string; set: string; on: boolean; given: string | null } | null; gave: Record<string, number>; family: string | null; club: { until: string; renews: boolean } | null; hello?: boolean; level_gifts?: Record<number, string> }
-export interface RwVoucher extends RwTerms { id: string; member: string; what: string; source: string; until: string; used: string | null }
+export interface RwMember { id: string; person: string; name: string; since: string; lots: RwLot[]; debt: number; level: number; level_until: string | null; stamps: Record<string, number>; stamped: Record<string, number>; birthday: { md: string; set: string; on: boolean; given: string | null } | null; gave: Record<string, number>; family: string | null; club: { until: string; renews: boolean } | null; hello?: boolean; level_gifts?: Record<number, string>; log?: RwLine[]; reached?: RwReached[] }
+/** One line of what a member earned or used; a name only for a reward or a cause. */
+export interface RwLine { day: string; n: number; what: string; name: string }
+export interface RwReached { what: "level" | "challenge"; name: string; day: string; key: string; need: number }
+const RW_WHY_LOT: readonly string[] = ["hello", "gift", "offer", "challenge", "referral", "care", "card", ...RW.actions.kinds];
+export interface RwVoucher extends RwTerms { id: string; member: string; what: string; source: string; until: string; used: string | null; /** Given away by its first owner; the code belongs to whoever holds it, until somebody puts it into their account. */ passed?: boolean; code?: string }
 export interface RwRes { ok: boolean; why?: string; n?: number; id?: string }
 export interface RwGave { points: number; vouchers: string[]; store_credit: number }
 const rwYes = (x: Partial<RwRes> = {}): RwRes => ({ ok: true, ...x }), rwNo = (why: string): RwRes => ({ ok: false, why });
@@ -83,8 +87,23 @@ export class LiveRewards {
   }
   of(person: string): RwMember | undefined { return [...this.members.values()].find((m) => m.person === person); }
   leave(person: string): boolean { const m = this.of(person); if (!m) return false; this.leaveFamily(person); for (const [k, v] of this.vouchers) if (v.member === m.id) this.vouchers.delete(k); for (const [k, v] of this.sales) if (v.member === m.id) this.sales.delete(k); this.members.delete(m.id); return true; }
-  lot(m: RwMember, base: number, extra: number, day: string, source: string, until?: string | null): number { const n = base + extra, pay = Math.min(m.debt, n), mo = this.programme.points?.months ?? null; m.debt -= pay; m.lots.push({ id: this.id("L"), day, base, left: n - pay, until: until !== undefined ? until : mo === null ? null : this.later(rwAddMonths(day, mo)), source }); return n; }
+  lot(m: RwMember, base: number, extra: number, day: string, source: string, until?: string | null): number { const n = base + extra, pay = Math.min(m.debt, n), why = source.split(":")[0]!; this.log(m, n, RW_WHY_LOT.includes(why) ? why : "sale", day); const mo = this.programme.points?.months ?? null; m.debt -= pay; m.lots.push({ id: this.id("L"), day, base, left: n - pay, until: until !== undefined ? until : mo === null ? null : this.later(rwAddMonths(day, mo)), source }); return n; }
   voucher(m: RwMember, what: string, source: string, until: string, terms: RwTerms = {}): string { const id = this.id("V"); this.vouchers.set(id, { id, member: m.id, what, source, until: this.later(until), used: null, ...terms }); return id; }
+
+  log(m: RwMember, n: number, what: string, day: string, name = ""): void { if (n) { (m.log ??= []).push({ day, n, what, name }); if (m.log.length > RW.log.most) m.log.splice(0, m.log.length - RW.log.most); } }
+  reach(m: RwMember, what: RwReached["what"], name: string, day: string, key = "", need = 0): void { (m.reached ??= []).push({ what, name, day, key, need }); }
+  unreach(m: RwMember, key: string): void { m.reached = (m.reached ?? []).filter((r) => r.key !== key); }
+
+  // ---- a voucher for somebody else
+  private passes = new Map<string, number>();
+  /** The voucher gets a new code for whoever holds it; the old one stops working. The code comes from the cloud and is shown once. */
+  passOn(person: string, voucher: string, code: string, day: string): RwRes {
+    const m = this.of(person), v = this.vouchers.get(voucher), k = `${m?.id}|${day.slice(0, 7)}`; if (!m || !v || v.member !== m.id || v.used || v.until < day || v.passed) return rwNo("pass"); if ((this.passes.get(k) ?? 0) >= RW.rewards.pass_most_a_month) return rwNo("passes");
+    this.passes.set(k, (this.passes.get(k) ?? 0) + 1); this.vouchers.delete(voucher); const id = this.id("V"); this.vouchers.set(id, { ...v, id, member: "", passed: true, code }); return rwYes({ id });
+  }
+  byCode(text: string): RwVoucher | undefined { const c = text.toUpperCase().replace(/[^A-Z0-9]/g, ""); return c ? [...this.vouchers.values()].find((v) => v.code === c || (v.id === c && v.member !== "")) : undefined; }
+  /** Whoever got the code puts the voucher into their own account; that joins the shop's programme with their own yes. */
+  takeIn(person: string, name: string, text: string, yes: boolean, day: string): RwRes { const v = this.byCode(text); if (!v || v.used || v.member !== "" || v.until < day) return rwNo("code"); const r = this.join(person, name, yes, day); if (!r.ok) return r; v.member = r.id!; delete v.code; return rwYes({ id: v.id }); }
 
   // ---- buying ------------------------------------------------------------------------------------------------------------------------
   sale(sale: string, person: string, total: number, day: string, servedBy: string | null = null, x: { items?: Record<string, number>; parts?: Record<string, number> } = {}): RwGave | null {
@@ -104,11 +123,11 @@ export class LiveRewards {
   }
   refund(sale: string, amount: number, day: string): number {
     const v = this.sales.get(sale); if (!v || !rwWhole(amount) || !amount) return 0; v.back = Math.min(v.total, v.back + amount); const part = (n: number): number => Number((BigInt(n) * BigInt(v.back)) / BigInt(v.total)), due = part(v.points) - v.taken; v.taken += due;
-    const m = this.members.get(v.member)!, lot = m.lots.find((l) => l.source === sale); if (lot) lot.base = v.base - part(v.base); const first = lot ? Math.min(due, lot.left) : 0; if (lot) lot.left -= first; const more = Math.min(due - first, rwBalance(m.lots, day)); if (more) rwTake(m.lots, more, day); m.debt += due - first - more; return due;
+    const m = this.members.get(v.member)!, lot = m.lots.find((l) => l.source === sale); if (lot) lot.base = v.base - part(v.base); const first = lot ? Math.min(due, lot.left) : 0; if (lot) lot.left -= first; const more = Math.min(due - first, rwBalance(m.lots, day)); if (more) rwTake(m.lots, more, day); m.debt += due - first - more; this.log(m, -due, "refund", day); return due;
   }
   level(m: RwMember, day: string): void {
     const lv = this.programme.levels ?? [], at = rwLevelOf(lv, rwEarned(m.lots, day)), was = m.level; if (at >= was && at >= 0) m.level_until = rwAddDays(day, RW.levels.window_days); else if (m.level_until && day <= m.level_until && was < lv.length) return;
-    for (let i = was + 1; i <= at; i++) { const g = lv[i]!.gift, had = (m.level_gifts ??= {})[i]; if (g && (!had || day >= rwAddDays(had, RW.levels.gift_days))) { m.level_gifts[i] = day; this.voucher(m, g, "level", rwAddDays(day, RW.rewards.voucher_days)); } }
+    for (let i = was + 1; i <= at; i++) { this.reach(m, "level", lv[i]!.name, day); const g = lv[i]!.gift, had = (m.level_gifts ??= {})[i]; if (g && (!had || day >= rwAddDays(had, RW.levels.gift_days))) { m.level_gifts[i] = day; this.voucher(m, g, "level", rwAddDays(day, RW.rewards.voucher_days)); } }
     if (at !== was) { m.level = at; this.told.level?.(m, at > was); }
   }
 
@@ -117,7 +136,7 @@ export class LiveRewards {
   balance(person: string, day: string): number { const m = this.of(person); return m ? this.pool(m).reduce((n, x) => n + rwBalance(x.lots, day), 0) : 0; }
   redeem(person: string, reward: string, day: string): RwRes {
     const m = this.of(person), r = this.programme.rewards?.find((x) => x.id === reward); if (!m || !r) return rwNo("reward"); if ((r.from && day < r.from) || (r.to && day > r.to)) return rwNo("not_today"); if (this.balance(person, day) < r.cost) return rwNo("few"); let need = r.cost;
-    for (const x of this.pool(m).sort((a, b) => Number(a.id !== m.id) - Number(b.id !== m.id))) { const k = Math.min(need, rwBalance(x.lots, day)); if (k) { rwTake(x.lots, k, day); need -= k; } } return rwYes({ id: this.voucher(m, r.name, "points", rwAddDays(day, r.days ?? RW.rewards.voucher_days), rwTerms(r)) });
+    for (const x of this.pool(m).sort((a, b) => Number(a.id !== m.id) - Number(b.id !== m.id))) { const k = Math.min(need, rwBalance(x.lots, day)); if (k) { rwTake(x.lots, k, day); need -= k; this.log(x, -k, "reward", day, r.name); } } return rwYes({ id: this.voucher(m, r.name, "points", rwAddDays(day, r.days ?? RW.rewards.voucher_days), rwTerms(r)) });
   }
   use(voucher: string, sale: string, day: string, total: number | null = null): "used" | "already_used" | "over" | "unknown" | "basket" { const v = this.vouchers.get(voucher); if (!v) return "unknown"; if (v.used) return v.used === sale ? "used" : "already_used"; if (v.until < day) return "over"; if (v.basket && (total === null || total < v.basket)) return "basket"; v.used = sale; return "used"; }
   mine(person: string, day: string): RwVoucher[] { const m = this.of(person); return m ? [...this.vouchers.values()].filter((v) => v.member === m.id && !v.used && v.until >= day) : []; }
@@ -125,7 +144,7 @@ export class LiveRewards {
   // ---- giving, family, birthday, club -------------------------------------------------------------------------------------------------
   give(person: string, to: string, n: number, day: string): RwRes {
     const m = this.of(person), y = this.members.get(to); if (!m || !y || y === m) return rwNo("to"); if ((m.gave[day] ?? 0) >= RW.give.most_a_day) return rwNo("gifts"); const until = new Map(m.lots.map((l) => [l.id, l.until])), took = rwTake(m.lots, n, day); if (!took) return rwNo("few");
-    m.gave = { [day]: (m.gave[day] ?? 0) + 1 }; for (const [l, k] of took) this.lot(y, 0, k, day, "gift", until.get(l) ?? null); return rwYes({ n });
+    m.gave = { [day]: (m.gave[day] ?? 0) + 1 }; this.log(m, -n, "gift", day); for (const [l, k] of took) this.lot(y, 0, k, day, "gift", until.get(l) ?? null); return rwYes({ n });
   }
   startFamily(person: string): RwRes { const m = this.of(person); if (!m || m.family) return rwNo("family"); const f = this.id("F"); this.families.set(f, { by: m.id, members: [m.id] }); m.family = f; return rwYes({ id: f }); }
   askFamily(person: string, member: string): RwRes { const m = this.of(person), y = this.members.get(member), f = m?.family ? this.families.get(m.family) : undefined; if (!f || f.by !== m!.id || !y || y.family) return rwNo("to"); this.asks.set(member, m!.family!); return rwYes(); }
