@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "ڪجهه شامل ڪريو",
   "bc_a_alone": "هڪ حصو منسوخ ڪريو ته باقي رهن ٿا.",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "واپس گهرو",
   "bc_x_bring_free": "دوا سڀ کان پهريان ۽ مفت واپس اچي ٿي.",
   "bc_x_bring_soon": "اها {time} تائين توهان وٽ ٿي سگهي ٿي.",
+  "bc_x_car_n": "گاڏي {n}",
   "bc_x_card": "هي ڊرائيور کي ڏيکاريو",
+  "bc_x_cars": "توهان جي گروپ لاءِ گاڏيون: {n}",
   "bc_x_cash": "ڊرائيور کي نقد ڏيو",
   "bc_x_cash_due": "توهان ڊرائيور کي {amount} نقد ڏيو ٿا.",
   "bc_x_change": "ڪنهن ٻئي هنڌ وڃو",

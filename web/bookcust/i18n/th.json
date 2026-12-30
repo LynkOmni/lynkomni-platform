@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "เพิ่มอย่างอื่น",
   "bc_a_alone": "ถ้ายกเลิกส่วนหนึ่ง ส่วนอื่นยังอยู่",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "ขอของคืน",
   "bc_x_bring_free": "ยาจะได้คืนก่อนและไม่เสียเงิน",
   "bc_x_bring_soon": "อาจถึงมือคุณภายใน {time}",
+  "bc_x_car_n": "รถคันที่ {n}",
   "bc_x_card": "ให้คนขับดูหน้านี้",
+  "bc_x_cars": "รถสำหรับกลุ่มของคุณ: {n}",
   "bc_x_cash": "จ่ายเงินสดให้คนขับ",
   "bc_x_cash_due": "คุณจ่ายเงินสดให้คนขับ {amount}",
   "bc_x_change": "ไปที่อื่น",

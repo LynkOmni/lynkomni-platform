@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "Dodaj nešto",
   "bc_a_alone": "Ako otkažete jedan dio, ostali ostaju.",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "Zatraži nazad",
   "bc_x_bring_free": "Lijekovi se vraćaju prvi i besplatno.",
   "bc_x_bring_soon": "Može biti kod vas do {time}.",
+  "bc_x_car_n": "Auto {n}",
   "bc_x_card": "Pokažite ovo vozaču",
+  "bc_x_cars": "Auta za vašu grupu: {n}",
   "bc_x_cash": "Platite vozaču gotovinom",
   "bc_x_cash_due": "Vozaču plaćate {amount} gotovinom.",
   "bc_x_change": "Idi negdje drugdje",

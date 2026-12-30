@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "新增其他",
   "bc_a_alone": "取消其中一項，其他的仍然保留。",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "要求送回",
   "bc_x_bring_free": "藥品最先送回,而且免費。",
   "bc_x_bring_soon": "可在{time}前送到您手中。",
+  "bc_x_car_n": "第 {n} 輛車",
   "bc_x_card": "給司機看",
+  "bc_x_cars": "您團隊的車輛：{n}",
   "bc_x_cash": "付現金給司機",
   "bc_x_cash_due": "您付給司機現金{amount}。",
   "bc_x_change": "去別的地方",

@@ -137,14 +137,14 @@ class Rides(LiveDesk):
         x = {"way": "out" if a["way"] == "out" else "in", "airport": str(a["airport"]), "place": str(a["place"]), "at": a["at"], "people": a["people"], "bags": a["bags"], "needs": [str(n)[:20] for n in a.get("needs") or []][:4]}
         if not whole(x["at"], 1) or not whole(x["people"], 1) or not whole(x["bags"]) or x["at"] > s.t + 400 * DAY: raise ValueError("transfer")
         return x
-    def _x_offer(s, e, m, who, a): r = e.x_offer(s._x_want(a)); return {**r, "step": e.s["rules"]["xfer"]["step"]} if r["ok"] else r
+    def _x_offer(s, e, m, who, a): r = e.x_group(s._x_want(a)); return {**r, "step": e.s["rules"]["xfer"]["step"]} if r["ok"] else r
     def _mine(s, e, m, who, a):
         e.sweep(); of = {r["driver"]: r["told"]["id"] for r in e.s["rides"].values() if r["customer"] == who and r.get("stars") and r["driver"]}; return {"ok": True, "credit": e.s["credits"].get(who, 0), "liked": [{"ride": of[d], "name": s.p.vault.get(e.s["drivers"][d]["name"]) or ""} for d in e.liked(who)][:5], "rides": [s._card(e, r) for r in e.s["rides"].values() if r["customer"] == who and r["asked"] > s.t - KEPT and not (r["state"] == "cancelled" and not s._in(r) and not r["driver"])], "trips": [s._x_card(e, t) for t in e.s["trips"].values() if t["guest"] == who and t["at"] > s.t - KEPT and not (t["state"] == "off" and not s._in(t))]}
     def _money(s, r): a = s.acct(r); return {"id": r["told"]["id"], "way": a["way"], "paid": s._in(r) - s._parts_in(r) - sum(b["amount"] - b.get("apart", 0) for b in a["back"]), "fee": a["fee"], "owed": a["owed_back"], "due": max(0, s.due(r))}
     def _card(s, e, r):
         d = e.s["drivers"].get(r["driver"] or ""); return {"ask": {k: v for k, v in r["ask"].items() if k != "again"}, **{k: r[k] for k in ("price", "asked", "arrives", "state", "started", "ended", "next", "credit", "hold")}, **{k: r[k] for k in ("lost", "extra", "less", "said", "there", "stars", "thanks", "split") if k in r}, "followed": sum(1 for _, x in s.links.items() if x["pub"] == r["told"]["id"]), "steps": [{"t": x["t"], "what": x["what"]} for x in r["steps"]], "driver": d and {"name": s.p.vault.get(d["name"]) or "", "plate": d["plate"]}, "fee_now": e.cancel_fee(r["id"]), **s._money(r)}
     def _x_card(s, e, t):
-        c = e.s["xcars"].get(t["car"] or ""); return {**{k: t[k] for k in ("people", "bags", "needs", "from", "to", "flight", "at", "price", "code", "state", "free_min", "step_price", "asks", "until", "run") if k in t}, "booked": t["paid"], "no": t["id"][1:], "car": c and {"id": c["id"], "driver": s.p.vault.get(c["driver"]) or "", "seats": c["seats"], "bags": c["bags"]}, "fee_now": e.x_fee(t["id"]), **s._money(t)}
+        c = e.s["xcars"].get(t["car"] or ""); return {**{k: t[k] for k in ("people", "bags", "needs", "from", "to", "flight", "at", "price", "code", "state", "free_min", "step_price", "asks", "until", "run", "group") if k in t}, "booked": t["paid"], "no": t["id"][1:], "car": c and {"id": c["id"], "driver": s.p.vault.get(c["driver"]) or "", "seats": c["seats"], "bags": c["bags"]}, "fee_now": e.x_fee(t["id"]), **s._money(t)}
 
     # ---- the customer's steps
     def _ask_ride(s, e, m, who, a):
@@ -160,11 +160,27 @@ class Rides(LiveDesk):
             if s.due(x) <= 0: x["hold"] = None
         e.match(); s._done(m, e); return {"ok": True, "order": x["told"]["id"], "amount": 0 if cash else max(0, s.due(x))}
     def _x_book(s, e, m, who, a):
-        w = s._x_want(a); o = e.x_offer(w)
+        """One car, or several for a group that go together: all of them or none, paid in one go."""
+        w = s._x_want(a); o = e.x_group(w)
         if not o["ok"]: return o
-        r = e.x_book({"key": f"{who}|{str(a['key'])[:60]}", "guest": who, "from": o["from"], "to": o["to"], "at": o["at"], "price": o["price"], "people": w["people"], "bags": w["bags"], "needs": w["needs"], "car": o["car"], "flight": str(a["flight"]).strip().upper()[:10] or None if a.get("flight") and w["way"] == "out" else None, "step_price": e.s["rules"]["xfer"]["step"], "paid": False, "source": "lynkbooking"})
-        if not r["ok"]: return r
-        t = e.trip(r["id"]); s._done(m, e); return {"ok": True, "order": t["told"]["id"], "amount": max(0, s.due(t))}
+        l = o.get("cars") or [{"car": o["car"], "price": o["price"], "people": w["people"], "bags": w["bags"]}]; made = []
+        for j, c in enumerate(l):
+            r = s._x_one(e, who, a, w, o, c, j)
+            if not r["ok"]:
+                for i in made: s._off(e, i, who, "business")
+                return r
+            made.append(r["id"])
+        t = e.trip(made[0]); s._done(m, e)
+        if len(made) > 1:
+            for i in made: e.trip(i)["group"] = t["told"]["id"]; e._t("trips", i)
+            s._done(m, e)
+        return {"ok": True, "order": t["told"]["id"], "amount": sum(max(0, s.due(e.trip(i))) for i in made)}
+    def _x_one(s, e, who, a, w, o, c, j):
+        return e.x_book({"key": f"{who}|{str(a['key'])[:60]}{f'#{j}' if j else ''}", "guest": who, "from": o["from"], "to": o["to"], "at": o["at"], "price": c["price"], "people": c["people"], "bags": c["bags"], "needs": [] if j else w["needs"], "car": c["car"], "flight": str(a["flight"]).strip().upper()[:10] or None if a.get("flight") and w["way"] == "out" else None, "step_price": e.s["rules"]["xfer"]["step"], "paid": False, "source": "lynkbooking"})
+    def _together(s, e, t): return [x for x in e.s["trips"].values() if x.get("group") == t["group"] and not x["paid"] and x["state"] == "planned"] if t.get("group") else [t]
+    def cars_in(s, m, pub):
+        """The cars of one group are paid in one go, on the provider's own answer: each gets its own part."""
+        y = s.p.booking_links.t.get(f"{m}|cars:{pub}"); s._cloud(pub, s.t or None, lambda e, i: [s._got(e, x["id"], s.due(x), y["parts"][-1]["ref"]) for x in s._together(e, e.trip(i))] and {"ok": True})
     def _stays(s, m, who, t):
         """The shuttle is for the house's own guests: from a day before they come until the day after they leave."""
         b = s.p.bookings.engine(m); return any(x["customer"] == who and x["state"] in ("confirmed", "checked_in") and not x["clash"] and x["from"] - DAY <= t <= x["to"] + DAY and b.service(x["service"])["way"] == "nights" for x in b.s["bookings"].values())
@@ -178,6 +194,7 @@ class Rides(LiveDesk):
         """What is due now, paid on LynkCart's own page. Only the provider's answer sends a driver."""
         e.sweep(); r = s._own(e, m, who, a); d = s.due(r)
         if r["state"] in ("cancelled", "off"): return no("hold_over")
+        if "ask" not in r and not r["paid"] and len(l := s._together(e, r)) > 1: return {**s.ask_money(m, who, f"cars:{r['group']}", sum(s.due(x) for x in l), max(s.t + 60, min(x["until"] for x in l))), "order": r["told"]["id"]}
         if d <= 0: return no("nothing_due")
         return s.ask_money(m, who, r["told"]["id"], d, max(s.t + 60, r["hold"] or 0 if "ask" in r else r["until"]) if (r.get("hold") if "ask" in r else not r["paid"]) else s.t + 30 * DAY)
     def _cancel(s, e, m, who, a):

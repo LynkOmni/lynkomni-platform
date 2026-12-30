@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "Ƙara wani abu",
   "bc_a_alone": "Idan ka soke ɓangare ɗaya, sauran suna nan.",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "Nemi a dawo da shi",
   "bc_x_bring_free": "Magani ne ke fara dawowa, kuma kyauta ne.",
   "bc_x_bring_soon": "Zai iya kaiwa gare ka kafin {time}.",
+  "bc_x_car_n": "Mota {n}",
   "bc_x_card": "Nuna wa direba wannan",
+  "bc_x_cars": "Motoci don ƙungiyarka: {n}",
   "bc_x_cash": "Biya direba da tsabar kuɗi",
   "bc_x_cash_due": "Kana biyan direba {amount} da tsabar kuɗi.",
   "bc_x_change": "Je wani wuri dabam",

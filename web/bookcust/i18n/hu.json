@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "Adjon hozzá valamit",
   "bc_a_alone": "Ha egy részt lemond, a többi megmarad.",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "Visszakérem",
   "bc_x_bring_free": "A gyógyszer jön vissza először, és ingyenes.",
   "bc_x_bring_soon": "Eddig Önnél lehet: {time}.",
+  "bc_x_car_n": "{n}. autó",
   "bc_x_card": "Mutassa meg a sofőrnek",
+  "bc_x_cars": "Autók a csoportjának: {n}",
   "bc_x_cash": "Fizetés a sofőrnek készpénzben",
   "bc_x_cash_due": "Készpénzben {amount} jár a sofőrnek.",
   "bc_x_change": "Máshová megyek",

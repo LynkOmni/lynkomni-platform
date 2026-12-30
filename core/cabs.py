@@ -359,7 +359,7 @@ class Cabs:
         return False
     def _other(s, t): return next((c["id"] for c in s.s["xcars"].values() if not c["own"] and not s.misfit(c, t) and not s._busy(c["id"], t)), None)
     def x_price(s, frm, to, seats): x, w = s.s["rules"].get("xfer"), s.way(frm, to); return (x["big"] if seats > 4 else x["base"]) + half(x["km"] * w["m"], 1000) if x and w else None
-    def x_offer(s, a):
+    def x_offer(s, a, but=()):
         """What a guest reads before the yes: the least car that fits and is free, its price, when it comes, and why it leaves then."""
         X = s.s["rules"].get("xfer"); air, out = str(a["airport"]), a["way"] == "out"
         if not X or air not in s.s["rules"]["airports"]: return no("no_way")
@@ -367,10 +367,29 @@ class Cabs:
         if not w or frm == to: return no("no_way")
         leave = None if out else s.leave(frm, to, a["at"], a["bags"] > 0); at = a["at"] if out else leave["at"]
         if at < s.now(): return no("past")
-        t = {"id": "?", "people": a["people"], "bags": a["bags"], "needs": a["needs"], "from": frm, "to": to, "at": at}; fit = [c for c in s.s["xcars"].values() if not c["own"] and not s.misfit(c, t)]
+        t = {"id": "?", "people": a["people"], "bags": a["bags"], "needs": a["needs"], "from": frm, "to": to, "at": at}; fit = [c for c in s.s["xcars"].values() if not c["own"] and c["id"] not in but and not s.misfit(c, t)]
         if not fit: return no(min((s.misfit(c, t) for c in s.s["xcars"].values() if not c["own"]), key=lambda x: {"seats": 2, "bags": 1}.get(x, 0), default="full"))
         c = next((c for c in sorted(fit, key=lambda c: c["seats"]) if not s._busy(c["id"], t)), None)
         return {"ok": True, "from": frm, "to": to, "at": at, "price": s.x_price(frm, to, c["seats"]), "car": c["id"], "seats": c["seats"], "bags": c["bags"], "parts": leave["parts"] if leave else []} if c else no("full")
+    @staticmethod
+    def loads(people, bags, n, room):
+        """People and luggage in n cars: as evenly as they go, and otherwise the biggest cars full. room: seats and luggage of the operator's cars, the biggest first."""
+        full, p, b = [], people, bags
+        for j, (seats, most) in enumerate(room[:n]): x, y = min(seats, p - (n - 1 - j)), min(most, b); p, b = p - x, b - y; full.append({"people": x, "bags": y})
+        return [[{"people": people // n + (j < people % n), "bags": bags // n + (j < bags % n)} for j in range(n)], *([full] if len(full) == n and p == b == 0 else [])]
+    def x_group(s, a):
+        """One car if one is enough; otherwise as few cars as it takes, all at the same time and on the same way. What somebody needs is in the first one."""
+        one = s.x_offer(a)
+        if one["ok"] or one["why"] not in ("seats", "bags", "full"): return one
+        room = sorted(((c["seats"], c["bags"]) for c in s.s["xcars"].values() if not c["own"]), reverse=True)
+        for way in (w for n in range(2, min(XF["cars_most"], a["people"]) + 1) for w in s.loads(a["people"], a["bags"], n, room)):
+            l, but = [], set()
+            for j, w in enumerate(way):
+                o = s.x_offer({**a, **w, "needs": a["needs"] if j == 0 else []}, but)
+                if not o["ok"]: break
+                but.add(o["car"]); l.append((o, w))
+            if len(l) == len(way): return {**min((o for o, _ in l), key=lambda o: o["at"]), **{k: sum(o[k] for o, _ in l) for k in ("price", "seats", "bags")}, "cars": [{"car": o["car"], "price": o["price"], **w} for o, w in l]}
+        return one
     def leave(s, frm, airport, closes, bags):
         w = s.way(frm, airport); drive = up(w["s"], 60); parts = [{"what": "drive", "min": drive}, {"what": "traffic", "min": up(drive * XF["traffic_bp"], 10000)}, {"what": "margin", "min": XF["margin_min"]}, *([{"what": "bags", "min": XF["bag_drop_min"]}] if bags else [])]; return {"at": closes - sum(p["min"] for p in parts) * 60, "parts": parts}
     def x_book(s, x):

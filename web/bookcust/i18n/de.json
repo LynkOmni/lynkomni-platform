@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "Etwas hinzufügen",
   "bc_a_alone": "Wenn Sie einen Teil stornieren, bleiben die anderen.",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "Zurückfordern",
   "bc_x_bring_free": "Medizin kommt zuerst zurück und kostet nichts.",
   "bc_x_bring_soon": "Es kann bis {time} bei Ihnen sein.",
+  "bc_x_car_n": "Auto {n}",
   "bc_x_card": "Dem Fahrer zeigen",
+  "bc_x_cars": "Autos für Ihre Gruppe: {n}",
   "bc_x_cash": "Den Fahrer bar bezahlen",
   "bc_x_cash_due": "Sie zahlen dem Fahrer {amount} in bar.",
   "bc_x_change": "Woanders hinfahren",

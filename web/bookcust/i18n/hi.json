@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "कुछ जोड़ें",
   "bc_a_alone": "एक हिस्सा रद्द करें तो बाकी बने रहते हैं।",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "वापस माँगें",
   "bc_x_bring_free": "दवा सबसे पहले और मुफ़्त लौटती है।",
   "bc_x_bring_soon": "यह {time} तक आपके पास हो सकता है।",
+  "bc_x_car_n": "गाड़ी {n}",
   "bc_x_card": "यह ड्राइवर को दिखाएँ",
+  "bc_x_cars": "आपके समूह के लिए गाड़ियाँ: {n}",
   "bc_x_cash": "ड्राइवर को नकद दें",
   "bc_x_cash_due": "आप ड्राइवर को {amount} नकद देते हैं।",
   "bc_x_change": "कहीं और जाएँ",

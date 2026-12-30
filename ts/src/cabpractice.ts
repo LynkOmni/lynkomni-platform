@@ -9,8 +9,8 @@ import type { CbAsk, CbKind, CbRide } from "./cablive.js";
 import { CabWays } from "./cabways.js";
 import { CABS } from "./rides.generated.js";
 import type { CqHost } from "./carpractice.js";
-import { LiveTransfers } from "./xferlive.js";
-import type { XfTrip } from "./xferlive.js";
+import { LiveTransfers, xfGroup } from "./xferlive.js";
+import type { XfCarOf, XfTrip } from "./xferlive.js";
 
 const KP_M = "neighbour-taxi", KP_AIR = "Kigo Airport", KP_PAY_S = 900;
 const KP_WAYS: readonly (readonly [string, string, number, number])[] = [["Nova Market", "Sola Hotel", 5, 11], ["Nova Market", "Kigo Station", 5, 12], ["Sola Hotel", "Lumo Hospital", 3, 7], ["Kigo Station", "Mira School", 2, 5], ["Sola Hotel", KP_AIR, 13, 26]];
@@ -32,9 +32,14 @@ export class PracticeCabs {
   private total(x: CbRide | XfTrip): number { return "ask" in x ? x.price.total - x.credit + (x.extra ?? 0) - (x.less ?? 0) : x.price; }
   private money(x: CbRide | XfTrip): CgMoney { const a = this.acct(x.id), parts = "ask" in x && x.split ? x.split.each * x.split.in.length : 0, got = this.got(x.id), over = x.state === "cancelled" || x.state === "off", all = this.total(x), back = a.back - (a.apart ?? 0), owed = parts - (a.apart ?? 0) + Math.max(0, got - (over ? a.fee : x.state === "done" ? all : Math.max(all, got)) - back); return { id: x.id, way: a.way, paid: got - back, fee: a.fee, owed, due: over ? 0 : Math.max(0, all - got + back) }; }
   private one(id: unknown): CbRide | XfTrip { const x = this.E.rides.get(String(id)) ?? this.T.trips.get(String(id)); if (!x || ("ask" in x ? x.customer : x.guest) !== this.h.me) throw new Error("offline"); return x; }
+  /** One car if one is enough, and otherwise as few as it takes (core/cabs.py x_group). */
   private xOffer(a: CgXAsk): BdAnswer {
+    const o = this.xOne(a); if (o.ok || !["seats", "bags", "full"].includes(o.why ?? "")) return o; const got: BdAnswer[] = [], l = xfGroup(a, [...this.T.cars.values()].filter((c) => !c.own), (w, but) => { const r = this.xOne({ ...a, ...w }, but); if (!r.ok) return null; got.push(r); return { car: String(r["car"]), price: Number(r["price"]) }; }); if (!l) return o;
+    const of = l.map((c) => got.filter((g) => g["car"] === c.car).at(-1)!), sum = (k: string): number => of.reduce((n, g) => n + Number(g[k]), 0); return { ...of.reduce((x, y) => (Number(y["at"]) < Number(x["at"]) ? y : x)), price: sum("price"), seats: sum("seats"), bags: sum("bags"), cars: l };
+  }
+  private xOne(a: CgXAsk, but: ReadonlySet<string> = new Set()): BdAnswer {
     const X = this.E.rules.xfer!, out = a.way === "out", from = out ? a.airport : a.place, to = out ? a.place : a.airport, w = this.M.way(from, to); if (!w || from === to) return { ok: false, why: "no_way" }; const leave = out ? null : this.T.leave(from, to, a.at, a.bags > 0)!, at = leave ? leave.at : a.at; if (at < this.h.now()) return { ok: false, why: "past" };
-    const t = { people: a.people, bags: a.bags, needs: a.needs }, l = [...this.T.cars.values()].filter((c) => !c.own).sort((p, q) => p.seats - q.seats), fit = l.filter((c) => this.T.fitsCar(c.id, t) === null); if (!fit.length) return { ok: false, why: this.T.fitsCar(l.at(-1)!.id, t) ?? "full" };
+    const t = { people: a.people, bags: a.bags, needs: a.needs }, l = [...this.T.cars.values()].filter((c) => !c.own && !but.has(c.id)).sort((p, q) => p.seats - q.seats), fit = l.filter((c) => this.T.fitsCar(c.id, t) === null); if (!fit.length) return { ok: false, why: (l.length ? this.T.fitsCar(l.at(-1)!.id, t) : null) ?? "full" };
     const c = fit.find((y) => ![...this.T.trips.values()].some((o) => o.car === y.id && !["off", "done"].includes(o.state) && Math.abs(o.at - at) < 2 * w.s)); return c ? { ok: true, from, to, at, price: (c.seats > 4 ? X.big : X.base) + Math.round((X.km * w.m) / 1000), car: c.id, seats: c.seats, bags: c.bags, step: X.step, parts: leave?.parts ?? [] } : { ok: false, why: "full" };
   }
   private answer(op: string, a: Record<string, unknown>): BdAnswer {
@@ -55,9 +60,9 @@ export class PracticeCabs {
       const cash = a["way"] === "cash", r = E.ask({ from: String(a["from"]), to: String(a["to"]), kind: a["kind"] as CbKind, people: a["people"] as number, area: String(a["from"]), needs: a["needs"] as string[], ...(a["again"] ? like() : {}), ...(a["shared"] ? { shared: true } : {}) }, { customer: me, key: String(a["key"]), source: "lynkbooking", ...(cash ? {} : { pay_by: this.h.now() + KP_PAY_S }) }); if (!r.ok) return { ok: false, why: r.why ?? "nobody" };
       const x = E.rides.get(r.id!)!; if (!this.accts.has(x.id)) { this.acct(x.id).way = cash ? "cash" : "online"; E.useCredit(x.id); if (this.money(x).due <= 0) x.hold = null; } E.match(); this.drive(x.id); return { ok: true, order: x.id, amount: cash ? 0 : this.money(x).due };
     }
-    if (op === "x_book") { const o = this.xOffer(a as unknown as CgXAsk); if (!o.ok) return o; const w = a as unknown as CgXAsk, r = T.book({ key: String(a["key"]), guest: me, from: String(o["from"]), to: String(o["to"]), at: o["at"] as number, price: o["price"] as number, people: w.people, bags: w.bags, needs: w.needs, car: String(o["car"]), flight: w.way === "out" && a["flight"] ? String(a["flight"]) : null, step_price: o["step"] as number, paid: false }); if (!r.ok) return { ok: false, why: r.why ?? "full" }; return { ok: true, order: r.id, amount: this.money(T.trips.get(r.id!)!).due }; }
+    if (op === "x_book") { const o = this.xOffer(a as unknown as CgXAsk); if (!o.ok) return o; const w = a as unknown as CgXAsk, all = (o["cars"] as XfCarOf[] | undefined) ?? [{ car: String(o["car"]), price: o["price"] as number, people: w.people, bags: w.bags }], made: string[] = []; for (const [j, c] of all.entries()) { const r = T.book({ key: `${String(a["key"])}#${j}`, guest: me, from: String(o["from"]), to: String(o["to"]), at: o["at"] as number, price: c.price, people: c.people, bags: c.bags, needs: j ? [] : w.needs, car: c.car, flight: w.way === "out" && a["flight"] ? String(a["flight"]) : null, step_price: o["step"] as number, paid: false }); if (!r.ok) { for (const i of made) T.cancel(i, me); return { ok: false, why: r.why ?? "full" }; } made.push(r.id!); } if (made.length > 1) for (const i of made) T.trips.get(i)!.group = made[0]!; return { ok: true, order: made[0]!, amount: made.reduce((n, i) => n + this.money(T.trips.get(i)!).due, 0) }; }
     const x = this.one(a["order"]);
-    if (op === "pay") { const due = this.money(x).due; return due > 0 ? { ok: true, pay: this.h.code(), amount: due } : { ok: false, why: "nothing_due" }; }
+    if (op === "pay") { const due = ride(x) ? this.money(x).due : this.together(x).reduce((n, t) => n + this.money(t).due, 0); return due > 0 ? { ok: true, pay: this.h.code(), amount: due } : { ok: false, why: "nothing_due" }; }
     if (op === "cancel") { const got = this.got(x.id), r = ride(x) ? E.cancel(x.id, me) : T.cancel(x.id, me); if (!r.ok) return { ...r }; this.acct(x.id).fee = Math.min(r.fee ?? 0, got); if (this.money(x).owed) setTimeout(() => void this.back(x.id), 6000); return { ok: true, fee: this.acct(x.id).fee, owed_back: this.money(x).owed }; }
     if (op === "agree") return { ...(ride(x) ? E.agree(x.id, me, a["yes"] === true) : T.agree(x.id, me, a["yes"] === true)) };
     if (!ride(x)) return op === "flight" && x.flight ? { ...T.flight(x.id, a["lands"] as number, x.from, () => 0) } : { ok: false, why: "state" };
@@ -76,7 +81,10 @@ export class PracticeCabs {
     go((d) => this.E.atDoor(id, d), 1); go((d) => this.E.start(id, d), 2); go((d) => { this.E.end(id, d); const x = this.E.rides.get(id)!, a = this.acct(id), due = this.money(x).due; if (a.way === "cash" && due > 0) a.paid.push({ amount: due, ref: "cash" }); }, 4);
   }
   // ---- the practice partner's own answers
+  /** The cars of one group that nobody has paid yet go together. */
+  private together(t: XfTrip): XfTrip[] { return t.group && !t.paid ? [...this.T.trips.values()].filter((x) => x.group === t.group && !x.paid && x.state === "planned") : [t]; }
   async paid(order: string, amount: number, reference: string): Promise<void> {
+    const g = this.T.trips.get(order), l = g ? this.together(g) : []; if (l.length > 1) { if (!this.h.fails()) for (const x of l) { this.acct(x.id).paid.push({ amount: this.money(x).due, ref: reference }); this.T.paid(x.id); } await this.C.open(KP_M); return; }
     const a = this.acct(order), x = this.E.rides.get(order), t = this.T.trips.get(order); if (!this.h.fails() && !a.paid.some((p) => p.ref === reference)) { a.paid.push({ amount, ref: reference }); if (x && this.money(x).due <= 0 && x.state === "asked") { x.hold = null; this.E.match(); } if (t) this.T.paid(order); } this.drive(order); await this.C.open(KP_M);
   }
   /** One of the others paid their part of the fare: it goes back to the rider. */

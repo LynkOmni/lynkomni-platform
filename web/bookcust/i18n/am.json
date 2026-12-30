@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "ሌላ ነገር ያክሉ",
   "bc_a_alone": "አንዱን ክፍል ከሰረዙ ሌሎቹ ይቀራሉ።",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "እንዲመለስ ይጠይቁ",
   "bc_x_bring_free": "መድኃኒት መጀመሪያ እና በነፃ ይመለሳል።",
   "bc_x_bring_soon": "እስከ {time} ሊደርስዎት ይችላል።",
+  "bc_x_car_n": "መኪና {n}",
   "bc_x_card": "ይህን ለአሽከርካሪው ያሳዩ",
+  "bc_x_cars": "ለቡድንዎ መኪኖች፦ {n}",
   "bc_x_cash": "ለአሽከርካሪው በጥሬ ገንዘብ ይክፈሉ",
   "bc_x_cash_due": "ለአሽከርካሪው {amount} በጥሬ ገንዘብ ይከፍላሉ።",
   "bc_x_change": "ወደ ሌላ ቦታ ሂድ",

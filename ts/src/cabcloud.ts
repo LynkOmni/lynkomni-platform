@@ -9,7 +9,7 @@ import type { CbAsk, CbDriver, CbKind, CbPrice, CbRes, CbRide, CbRules, CbShuttl
 import { CabWays } from "./cabways.js";
 import type { DkCall } from "./deskcloud.js";
 import { LiveTransfers } from "./xferlive.js";
-import type { XfCar, XfSeat, XfTrip } from "./xferlive.js";
+import type { XfCarOf, XfCar, XfSeat, XfTrip } from "./xferlive.js";
 
 /** The money of one ride or transfer as the cloud knows it. */
 export interface CgMoney { id: string; way: "online" | "cash"; paid: number; fee: number; owed: number; due: number }
@@ -77,7 +77,7 @@ class FarCabs extends LiveCabs { ask_it: (a: CbAsk) => CbRes & { price?: CbPrice
 export interface CgPlace { id: string; kind: "home" | "work" | "other"; place: string }
 export interface CgShop { business: string; name: string; handle: string; local: boolean; transfer: boolean; zone: string; credit: number; /** Drivers this rider gave good stars, each named by a ride they drove. */ liked: { ride: string; name: string }[]; /** The house's own shuttle, only for its guests. */ runs: XfSeat[]; C: LiveCabs; T: LiveTransfers; M: CabWays }
 export interface CgXAsk { way: "out" | "in"; airport: string; place: string; at: number; people: number; bags: number; needs: string[] }
-export type CgXOffer = { why: string } | { from: string; to: string; at: number; price: number; car: string; seats: number; bags: number; step: number; parts: { what: string; min: number }[] };
+export type CgXOffer = { why: string } | { from: string; to: string; at: number; price: number; car: string; seats: number; bags: number; step: number; parts: { what: string; min: number }[]; /** Several cars for one group. */ cars?: XfCarOf[] };
 interface CgLook { zone: string; places: string[]; ways: CgWays; rules: CbRules; kinds: Partial<Record<CbKind, number>>; credit: number; runs: XfSeat[] }
 type CgRide = CgMoney & Pick<CbRide, "ask" | "price" | "asked" | "arrives" | "state" | "started" | "ended" | "next" | "credit" | "hold" | "lost" | "extra" | "less" | "said" | "followed" | "there" | "stars" | "thanks" | "split"> & { steps: { t: number; what: string }[]; driver: { name: string; plate: string } | null };
 type CgTrip = CgMoney & Omit<XfTrip, "id" | "guest" | "car" | "paid"> & { booked: boolean; no: string; car: { id: string; driver: string; seats: number; bags: number } | null };

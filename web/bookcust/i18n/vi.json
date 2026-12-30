@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "Thêm dịch vụ",
   "bc_a_alone": "Nếu bạn hủy một phần, các phần khác vẫn giữ.",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "Yêu cầu trả lại",
   "bc_x_bring_free": "Thuốc được trả lại trước và miễn phí.",
   "bc_x_bring_soon": "Bạn có thể nhận trước {time}.",
+  "bc_x_car_n": "Xe {n}",
   "bc_x_card": "Đưa cho tài xế xem",
+  "bc_x_cars": "Xe cho nhóm của bạn: {n}",
   "bc_x_cash": "Trả tiền mặt cho tài xế",
   "bc_x_cash_due": "Bạn trả tài xế {amount} tiền mặt.",
   "bc_x_change": "Đi nơi khác",

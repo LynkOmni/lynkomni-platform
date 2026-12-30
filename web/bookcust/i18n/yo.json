@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "Fi nǹkan kún un",
   "bc_a_alone": "Tí o bá fagi lé apá kan, àwọn yòókù yóò wà.",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "Béèrè kí a dá a padà",
   "bc_x_bring_free": "Oògùn ló ń kọ́kọ́ padà, ọ̀fẹ́ sì ni.",
   "bc_x_bring_soon": "Ó lè dé ọ̀dọ̀ rẹ ṣáájú {time}.",
+  "bc_x_car_n": "Ọkọ̀ {n}",
   "bc_x_card": "Fi èyí han awakọ̀",
+  "bc_x_cars": "Àwọn ọkọ̀ fún ẹgbẹ́ yín: {n}",
   "bc_x_cash": "San owó lọ́wọ́ fún awakọ̀",
   "bc_x_cash_due": "Wàá san {amount} lọ́wọ́ fún awakọ̀.",
   "bc_x_change": "Lọ sí ibòmíràn",

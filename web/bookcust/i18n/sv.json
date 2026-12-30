@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "Lägg till något",
   "bc_a_alone": "Om du avbokar en del finns de andra kvar.",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "Be att få tillbaka det",
   "bc_x_bring_free": "Medicin kommer tillbaka först och kostar inget.",
   "bc_x_bring_soon": "Det kan vara hos dig senast {time}.",
+  "bc_x_car_n": "Bil {n}",
   "bc_x_card": "Visa detta för föraren",
+  "bc_x_cars": "Bilar för din grupp: {n}",
   "bc_x_cash": "Betala föraren kontant",
   "bc_x_cash_due": "Du betalar föraren {amount} kontant.",
   "bc_x_change": "Åk någon annanstans",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "添加其他",
   "bc_a_alone": "取消其中一项，其他的仍然保留。",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "要求送回",
   "bc_x_bring_free": "药品最先送回,而且免费。",
   "bc_x_bring_soon": "可在{time}前送到您手中。",
+  "bc_x_car_n": "第 {n} 辆车",
   "bc_x_card": "给司机看",
+  "bc_x_cars": "您团队的车辆：{n}",
   "bc_x_cash": "付现金给司机",
   "bc_x_cash_due": "您付给司机现金{amount}。",
   "bc_x_change": "去别的地方",

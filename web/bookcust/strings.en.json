@@ -451,6 +451,8 @@
  "bc_x_closes": "Check-in closes at",
  "bc_x_dog": "A dog",
  "bc_x_room": "People: {n}. Pieces of luggage: {m}.",
+ "bc_x_cars": "Cars for your group: {n}",
+ "bc_x_car_n": "Car {n}",
  "bc_x_lands": "{no} lands at {time}.",
  "bc_x_no_flight": "No flight {no} comes from {city} at that time.",
  "bc_x_mean": "I mean {no}",

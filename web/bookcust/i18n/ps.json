@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "یو څه زیات کړئ",
   "bc_a_alone": "که یوه برخه لغوه کړئ، نورې پاتې کېږي.",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "بېرته یې وغواړئ",
   "bc_x_bring_free": "درمل لومړی او وړیا بېرته راځي.",
   "bc_x_bring_soon": "تر {time} پورې درسره کېدای شي.",
+  "bc_x_car_n": "موټر {n}",
   "bc_x_card": "دا چلوونکي ته وښایاست",
+  "bc_x_cars": "ستاسو د ډلې لپاره موټر: {n}",
   "bc_x_cash": "چلوونکي ته نغدې ورکړئ",
   "bc_x_cash_due": "تاسو چلوونکي ته {amount} نغدې ورکوئ.",
   "bc_x_change": "بل ځای ته لاړ شئ",

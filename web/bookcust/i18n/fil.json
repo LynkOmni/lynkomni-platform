@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "Magdagdag",
   "bc_a_alone": "Kung kanselahin mo ang isang bahagi, mananatili ang iba.",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "Hinging ibalik",
   "bc_x_bring_free": "Unang ibinabalik ang gamot at libre ito.",
   "bc_x_bring_soon": "Maaaring nasa iyo na ito bago mag-{time}.",
+  "bc_x_car_n": "Sasakyan {n}",
   "bc_x_card": "Ipakita ito sa driver",
+  "bc_x_cars": "Mga sasakyan para sa grupo mo: {n}",
   "bc_x_cash": "Bayaran ng cash ang driver",
   "bc_x_cash_due": "Magbabayad ka ng {amount} na cash sa driver.",
   "bc_x_change": "Pumunta sa ibang lugar",

@@ -7,7 +7,17 @@ import type { CbRes, CbShuttle, CbWay } from "./cablive.js";
 import { CABS } from "./rides.generated.js";
 
 export interface XfCar { id: string; driver: string; seats: number; bags: number; at: string; free_at: number; has: string[]; papers: { driver: string[]; car: string[] }; /** Only for a hotel's own guests: many ride together, and nobody else is given this car. */ own?: boolean }
-export interface XfTrip { id: string; guest: string; people: number; bags: number; needs: string[]; from: string; to: string; flight: string | null; at: number; price: number; car: string | null; code: string; state: "planned" | "waiting" | "on_way" | "done" | "off"; free_min: number; step_price: number; asks: { to: string; at: number; more: number } | null; paid: boolean; /** Unpaid, it is kept until here. */ until: number; /** The number on the sign, when the name is another one here. */ no?: string; /** A seat in the house's own shuttle. */ run?: boolean }
+export interface XfTrip { id: string; guest: string; people: number; bags: number; needs: string[]; from: string; to: string; flight: string | null; at: number; price: number; car: string | null; code: string; state: "planned" | "waiting" | "on_way" | "done" | "off"; free_min: number; step_price: number; asks: { to: string; at: number; more: number } | null; paid: boolean; /** Unpaid, it is kept until here. */ until: number; /** The number on the sign, when the name is another one here. */ no?: string; /** A seat in the house's own shuttle. */ run?: boolean; /** The first of several cars that go together for one group. */ group?: string }
+export interface XfCarOf { car: string; price: number; people: number; bags: number }
+/** As few cars as it takes for a group, all at the same time: as evenly as people and luggage go, and otherwise the biggest cars full. What somebody needs is in the first one. */
+export function xfGroup(a: { people: number; bags: number; needs: string[] }, room: readonly { seats: number; bags: number }[], one: (w: { people: number; bags: number; needs: string[] }, but: ReadonlySet<string>) => { car: string; price: number } | null): XfCarOf[] | null {
+  const big = [...room].sort((x, y) => y.seats - x.seats || y.bags - x.bags);
+  for (let n = 2; n <= Math.min(XF.cars_most, a.people); n++) {
+    let p = a.people, b = a.bags; const even = Array.from({ length: n }, (_, j) => ({ people: Math.floor(a.people / n) + (j < a.people % n ? 1 : 0), bags: Math.floor(a.bags / n) + (j < a.bags % n ? 1 : 0) })), full = big.slice(0, n).map((c, j) => { const w = { people: Math.min(c.seats, p - (n - 1 - j)), bags: Math.min(c.bags, b) }; p -= w.people; b -= w.bags; return w; });
+    for (const way of [even, ...(full.length === n && !p && !b ? [full] : [])]) { const but = new Set<string>(), out: XfCarOf[] = []; for (const [j, w] of way.entries()) { const o = one({ ...w, needs: j ? [] : a.needs }, but); if (!o) break; but.add(o.car); out.push({ car: o.car, price: o.price, ...w }); } if (out.length === n) return out; }
+  }
+  return null;
+}
 export interface XfSeat { car: string; from: string; to: string; at: number; left: number }
 export interface XfGuest { who: string; hotel: string; ready: number; people?: number }
 export interface XfRun { car: string; guests: string[]; leaves: number; stops: string[] }

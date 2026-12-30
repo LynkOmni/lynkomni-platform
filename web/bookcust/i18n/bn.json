@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "কিছু যোগ করুন",
   "bc_a_alone": "একটি অংশ বাতিল করলে বাকিগুলো থাকে।",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "ফেরত চান",
   "bc_x_bring_free": "ওষুধ সবার আগে এবং বিনামূল্যে ফেরত আসে।",
   "bc_x_bring_soon": "এটি {time}-এর মধ্যে আপনার কাছে পৌঁছাতে পারে।",
+  "bc_x_car_n": "গাড়ি {n}",
   "bc_x_card": "এটি চালককে দেখান",
+  "bc_x_cars": "আপনার দলের জন্য গাড়ি: {n}",
   "bc_x_cash": "চালককে নগদে দিন",
   "bc_x_cash_due": "আপনি চালককে নগদ {amount} দেন।",
   "bc_x_change": "অন্য কোথাও যান",

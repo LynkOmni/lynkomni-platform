@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "Talosaga e toe aumai",
   "bc_x_bring_free": "E muamua ona toe aumai vailaʻau ma e leai se totogi.",
   "bc_x_bring_soon": "E mafai ona oʻo atu ia te oe i le {time}.",
+  "bc_x_car_n": "Taʻavale {n}",
   "bc_x_card": "Faʻaali lenei mea i le avetaʻavale",
+  "bc_x_cars": "Taʻavale mo lau vaega: {n}",
   "bc_x_cash": "Totogi tupe le avetaʻavale",
   "bc_x_cash_due": "E te totogi tupe le avetaʻavale i le {amount}.",
   "bc_x_change": "Alu i se isi mea",

@@ -687,6 +687,7 @@ class LiveBookings:
         """Several people paid one booking through LynkCart, each on the provider's own answer: the place is booked now."""
         x = s.p.booking_links.state(m, booking); what, _, i = booking.partition(":")
         if what in KINDS and i: return s.orders.paid(m, what, i)
+        if what == "cars": return s.p.rides.cars_in(m, i)            # several cars of one group, paid in one go
         if what == "fare": return s.p.rides.fare_in(m, i)            # one part of a taxi fare that friends share
         if i: (s.pass_paid if what == "passes" else s.gift_paid)(m, i, x["amount"], CART + x["link"], s.t or None); return                 # a pass or a gift bought online
         e, b = s._at(m, booking)

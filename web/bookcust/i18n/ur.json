@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "c34f47095107869d9eb14b7286d94a1b3f000f8e9e0a21d7dd9d05e257fd9b0d",
+ "source_sha256": "03116bd7790feef297c4cef388f4768be12606ac26a511234afecd3840a87a21",
  "texts": {
   "bc_a_add": "کچھ شامل کریں",
   "bc_a_alone": "ایک حصہ منسوخ کریں تو باقی رہتے ہیں۔",
@@ -1661,7 +1661,9 @@
   "bc_x_bring_do": "واپس مانگیں",
   "bc_x_bring_free": "دوا سب سے پہلے اور مفت واپس آتی ہے۔",
   "bc_x_bring_soon": "یہ {time} تک آپ کے پاس ہو سکتی ہے۔",
+  "bc_x_car_n": "گاڑی {n}",
   "bc_x_card": "یہ ڈرائیور کو دکھائیں",
+  "bc_x_cars": "آپ کے گروپ کے لیے گاڑیاں: {n}",
   "bc_x_cash": "ڈرائیور کو نقد دیں",
   "bc_x_cash_due": "آپ ڈرائیور کو {amount} نقد دیتے ہیں۔",
   "bc_x_change": "کہیں اور جائیں",
