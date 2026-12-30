@@ -7,7 +7,9 @@ codes in it; an alert names the conversation, never the customer or what was sai
 import hashlib, re, time
 
 from core import inbox as I
+from core.chat import mask
 from core.api_fields import CHAT
+from core import reword as W
 from services.chat_bridge import ChatBridge
 from services.chat_store import Centre, ChatStore, Rules
 
@@ -23,7 +25,7 @@ def cleared(text):
 
 class ContactCentre:
     def __init__(s, p):
-        s.p, s.boxes, s.reminders, s.told, s.ruled, s.store, s.bridge = p, {}, {}, set(), {}, ChatStore(p), ChatBridge(p)
+        s.p, s.boxes, s.reminders, s.told, s.ruled, s.store, s.bridge, s.rewords = p, {}, {}, set(), {}, ChatStore(p), ChatBridge(p), None     # rewords: LynkRian on LynkOmni's own computers (services/rian_chat_runner.py ChatModel)
     def of(s, m):
         """The business's inbox, as it was when the cloud last stopped (services/chat_store.py keeps every step)."""
         if m not in s.boxes:
@@ -61,10 +63,10 @@ class ContactCentre:
         r, new = s._in(m, channel, customer, text, lang, subject, priority, ref, conv, at)
         if new is not None: s._in_told(m, r, new, at)
         return r
-    def _in(s, m, channel, customer, text, lang, subject, priority, key, conv, at, ref=None):
+    def _in(s, m, channel, customer, text, lang, subject, priority, key, conv, at, ref=None, files=()):
         """The message stands in the inbox; which chats it opened, or None when it was there already. ref is its name on a visitor's page."""
         b = s.of(m)
-        if not str(text).strip(): raise ValueError("empty")
+        if not str(text).strip() and not files: raise ValueError("empty")
         had = b.refs.get((channel, key)) if key else None
         if had: return {"id": had["id"], "conv": had["conv"], "ok": True}, None
         before = set(b.convs)
@@ -73,7 +75,7 @@ class ContactCentre:
             if not o["ok"]: raise ValueError(o["why"])
             conv = o["id"]
         elif conv not in b.convs: raise KeyError("there is no such record")
-        r = b.from_customer(conv, text, at, channel, key)
+        r = b.from_customer(conv, text, at, channel, key, files)
         if ref: b.fix(r["conv"], r["id"], ref=ref)
         return r, [c for c in b.convs if c not in before]
     def _in_told(s, m, r, new, at, after=()):
@@ -88,12 +90,22 @@ class ContactCentre:
     def answer(s, m, conv, person, text, kind="public", confirm=False, seen=None, now=None, files=(), reply_to=None, way=None):
         b, at = s.of(m), minute(time.time() if now is None else now)
         if person == APP and kind == "public" and conv in b.convs and s.taken(m, conv, at): raise ValueError("with_person")
-        if files and kind == "public" and conv in b.convs and str(b.convs[conv]["customer"]).startswith("gu-"): return {"ok": False, "why": "way_files"}   # a website visitor's page takes words only
+        if files and kind == "public" and conv in b.convs and str(b.convs[conv]["customer"]).startswith("gu-"):      # on a visitor's page only files that came in and passed their check (services/attachments.py)
+            files, why = s.p.chat_world.files_of(m, b.convs[conv].get("page") or conv, person, files)
+            if why: return {"ok": False, "why": why}
         r = b.write(conv, person, kind, text, at, confirm, seen, {"files": list(files), "reply_to": reply_to, "way": way})
         if r["ok"]: s._said(m, conv, "business", r)
         s._told(m, conv, person, r)
         if not r["ok"] and person == APP: raise (KeyError("there is no such record") if r["why"] == "conversation" else ValueError(r["why"]))
         return r
+    def reword(s, m, conv, person, text, how):
+        """A shorter or friendlier version of what this person typed (core/reword.py). Nothing is sent, kept or told; what fails a check is never shown."""
+        b = s.of(m); c = b.convs.get(conv); a = b.agents.get(person)
+        if not c: return {"ok": False, "why": "conversation"}
+        if not a or a["gone"] or a["role"] == "observer": return {"ok": False, "why": "observer"}
+        if s.rewords is None: return {"ok": False, "why": "not_ready"}
+        names = [x["name"] for x in b.agents.values() if x["name"]] + [c["customer"]]
+        return W.reword(s.rewords, mask(text, I.WORDS["en"])["text"], how, c["lang"], names)
     def move(s, m, conv, by, state=None, tags=None, group=None, note=None, now=None):
         """A new state, more tags, or another group with a note. Checked whole before anything changes."""
         b, at = s.of(m), minute(time.time() if now is None else now); c = b.convs.get(conv)

@@ -1614,7 +1614,7 @@
     {
      "id": "chat_reword",
      "leader": "Making an answer shorter or friendlier",
-     "lynkomni": "Waits for LynkRian",
+     "lynkomni": "On screen with an example, and in the cloud with its checks; not tried yet with the real LynkRian model (tools/reword_trial.py)",
      "built": false,
      "build_in": "14",
      "where": "claude/lynkomni-options-lynkchat.md"

@@ -51,6 +51,8 @@ class Attachments:
         """{owner, place, person}: whose conversation it is. Raises KeyError when there is none."""
         c = s.p.office_chat.convs.get(conv)
         if c: return {"owner": c["merchant"], "place": "storefront" if c["side"] == "external" else "business", "person": c["customer"]}
+        g = s.p.chat_world.room_of(conv) if hasattr(s.p, "chat_world") else None                # a website visitor's chat
+        if g: return {"owner": g[0], "place": "business", "person": g[1], "chat": g[2]}
         t = s.p.own_help.of_ticket(conv) if hasattr(s.p, "own_help") else None
         if t: return {"owner": t[0], "place": "business", "person": t[1]["customer"], "desk": t[0]}
         try: v = s.p.support.get(conv)
@@ -66,6 +68,7 @@ class Attachments:
     def _in(s, conv, who):
         c = s._conv(conv)
         if who["side"] == "person": ok = who["id"] == c["person"]
+        elif c.get("chat"): ok = (s.p.contact.of(c["owner"]).agents.get(who["id"]) or {"gone": True})["gone"] is False and who.get("business") == c["owner"]
         elif c.get("desk"): ok = s.p.own_help.reads(c["desk"], who["id"], conv)     # the desk itself says whose ticket it is
         elif c["owner"] == SUPPORT: ok = c["helper"] == who["id"]
         else: ok = who.get("business") == c["owner"] and (who.get("role") in A.REG["review"]["business"] or who["id"] in (s.staff.get(conv) or {"on": []})["on"])
@@ -74,6 +77,7 @@ class Attachments:
 
     def _may_decide(s, c, who):
         if who["side"] != "staff": return False
+        if c.get("chat"): return who.get("business") == c["owner"] and s.p.contact.of(c["owner"])._lead(who["id"])
         if c.get("desk"): return s.p.own_help.leads(c["desk"], who["id"])
         if c["owner"] != SUPPORT: return who.get("business") == c["owner"] and who.get("role") in A.REG["review"]["business"]
         a = s.p.support._agent(who["id"])                                  # a support helper's role is read from the desk, never from the caller
@@ -98,6 +102,7 @@ class Attachments:
 
     def _state(s, aid, f):
         s._emit(f["owner"], "attachment.state", {"attachment_id": aid, "conversation_id": f["conv"], "state": f["state"], "why": f["why"]})
+        if hasattr(s.p, "chat_world"): s.p.chat_world.file_checked(f["conv"], aid, f)
         if hasattr(s.p, "own_help"): s.p.own_help.file_checked(f["conv"], aid, f["state"])
 
     def set_policy(s, m, who, **own):
@@ -287,6 +292,7 @@ class Attachments:
         f["stopped"] = True
         s._write(aid, "stopped", who["id"])
         s._emit(f["owner"], "attachment.state", {"attachment_id": aid, "conversation_id": f["conv"], "state": "stopped", "why": None})
+        if hasattr(s.p, "chat_world"): s.p.chat_world.file_checked(f["conv"], aid, {**f, "state": "stopped"})
         return any(h["what"] == "downloaded" and h["who"] != who["id"] for h in s.history(aid))
 
     def take_back(s, aid, who):

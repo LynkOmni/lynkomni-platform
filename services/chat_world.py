@@ -53,13 +53,13 @@ class ChatWorld:
         s.words = None                                        # LynkOmni's own translation engine (services/translation.py), None until it is there
         s.db.executescript("""
         create table if not exists cw_link(business text, link text, place text, name text, is_on int default 1, uses int default 0, first text, primary key(business, link));
-        create table if not exists cw_guest(guest text primary key, business text, link text, device text, lang text, conv text, contact text, last int, next text);
+        create table if not exists cw_guest(guest text primary key, business text, link text, device text, lang text, conv text, contact text, last int, next text, room text);
         create table if not exists cw_matter(n integer primary key autoincrement, guest text, conv text unique, subject text);
         create index if not exists cw_matter_guest on cw_matter(guest);
         create table if not exists cw_write(guest text, at int);
         create table if not exists cw_guest_says(guest text primary key, name text, company text, yes_at int);
         create table if not exists cw_site(business text primary key, look text, privacy int default 0);
-        create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, edited int, removed int, hidden int, unique(business, ref));
+        create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, edited int, removed int, hidden int, files text, unique(business, ref));
         create table if not exists cw_joined(business text, other text, conv text, primary key(business, other));
         create table if not exists cw_held(business text, ref text, conv text, by_whom text, words text, why text, primary key(business, ref));
         create table if not exists cw_use(business text, month text, used int default 0, extra int default 0, charged int default 0, told text default '[]', primary key(business, month));
@@ -220,26 +220,83 @@ class ChatWorld:
         put = lambda kind, x: s.p.vault.put(guest, kind, x) if x else None
         with s.db: s.db.execute("insert or replace into cw_guest_says values(?,?,?,?)", (guest, put("guest_name", name), put("guest_company", company), was if was is not None else at if yes else None))
         return {"ok": True}
-    def guest_write(s, guest, ref, text, at, greeted=False):
+    # ---- photos and files of a visitor (services/attachments.py takes them in pieces and checks each before anybody else sees it)
+    def _room(s, guest):
+        """The chat the visitor is in, or the name the next one will have, so a file can come in before the first word."""
+        g = s._one("select conv, room from cw_guest where guest=?", guest)
+        if g[0] or g[1]: return g[0] or g[1]
+        i = uuid7()
+        with s.db: s.db.execute("update cw_guest set room=? where guest=?", (i, guest))
+        return i
+    def room_of(s, conv):
+        """(business, visitor, chat) for a chat of a website visitor, or None."""
+        r = s._one("select business, guest from cw_guest where conv=? or room=? limit 1", conv, conv) or s._one("select g.business, g.guest from cw_matter m join cw_guest g on g.guest=m.guest where m.conv=? limit 1", conv)
+        if not r:
+            to = s._one("select business, conv from cw_joined where other=?", conv); r = to and s._guest_of(to[0], s._now(to[0], conv)); r = r and (to[0], r[0])
+        return (*r, s._now(r[0], conv)) if r else None
+    def guest_file(s, guest, aid, name, size, sha256, at):
+        """A visitor begins a photo or a file. aid is made by the device; asking again goes on where it stopped."""
+        g = s._one("select business from cw_guest where guest=?", guest)
+        if not g: return {"ok": False, "why": "guest"}
+        if not s._yes(g[0], guest): return {"ok": False, "why": "privacy"}
+        if not s.site(g[0])["files"]: return {"ok": False, "why": "no_files"}
+        wait = V.may_write(s._manner(g[0], guest), at, "")
+        if wait: return {"ok": False, "why": wait}
+        A, room = s.p.attachments, s._room(guest); used = {x for (f,) in s.db.execute("select files from cw_msg where business=? and conv=? and files is not null", (g[0], room)) for x in json.loads(f)}
+        if aid not in A.files and sum(f["conv"] == room and f["by"] == guest and i not in used and f["state"] != "refused" for i, f in A.files.items()) >= D.RULE["files_max"]: return {"ok": False, "why": "files"}
+        try: r = A.start(room, {"id": guest, "side": "person"}, aid, name, size, sha256)
+        except ValueError: return {"ok": False, "why": "file"}
+        return {"ok": r["state"] != "refused", **r}
+    def guest_piece(s, guest, aid, n, data):
+        try: r = s.p.attachments.piece(aid, {"id": guest, "side": "person"}, n, data)
+        except (KeyError, PermissionError, ValueError): return {"ok": False, "why": "file"}
+        return {"ok": r["state"] != "refused", **r}
+    def files_of(s, business, conv, who, ids):
+        """What stands in the message for each file, or why it cannot go: only the sender's own, in this chat, all here and checked."""
+        out = []
+        if len(ids) > D.RULE["files_max"]: return [], "files"
+        for i in dict.fromkeys(ids):
+            f = s.p.attachments.files.get(i) if isinstance(i, str) else None
+            if not f or f["by"] != who or f["owner"] != business or s._now(business, f["conv"]) != s._now(business, conv) or f["state"] not in ("safe", "warned", "held"): return [], "file"
+            out.append({"id": i, "kind": "photo" if f["kind"] in ("png", "jpeg", "webp") else "file", "name": f["name"] if f["state"] != "held" else "", "size": f["size"], "state": f["state"]})
+        return out, ""
+    def drop_files(s, business, ref):
+        """A message taken back takes its files with it, for both sides."""
+        for (f,) in s.db.execute("select files from cw_msg where business=? and ref=? and files is not null", (business, ref)).fetchall(): [s.p.attachments.drop(i) for i in json.loads(f)]
+    def file_checked(s, conv, aid, f):
+        g = s.room_of(conv)
+        if g: s.p.contact.bridge.file_checked(g[0], g[2], aid, f)
+    def _shown_files(s, ids):
+        """As the reader of the chat sees them: one that is held, taken back or gone keeps its line and shows no name."""
+        out = []
+        for i in json.loads(ids or "[]"):
+            f = s.p.attachments.files.get(i) or {"state": "refused", "kind": None, "size": 0, "name": ""}; ok = f["state"] in ("safe", "warned") and not s.p.attachments._gone(f)
+            out.append({"id": i, "kind": "photo" if f["kind"] in ("png", "jpeg", "webp") else "file", "name": f["name"] if ok else "", "size": f["size"], "state": f["state"]})
+        return out
+
+    def guest_write(s, guest, ref, text, at, greeted=False, files=()):
         g = s._one("select business, conv, link, lang from cw_guest where guest=?", guest)
         if not g: return {"ok": False, "why": "guest"}
         if not s._yes(g[0], guest): return {"ok": False, "why": "privacy"}
-        if not text.strip(): return {"ok": False, "why": "empty"}
+        if not text.strip() and not files: return {"ok": False, "why": "empty"}
+        if files and not s.site(g[0])["files"]: return {"ok": False, "why": "no_files"}
         business, conv, link, lang = g; key = f"{guest}|{ref}"
         if s._one("select 1 from cw_msg where business=? and ref=?", business, key): return {"ok": True, "conv": conv, "again": True}
         if s._one("select count(*) from cw_write where guest=? and at>?", guest, at - 1)[0] >= W.REACH["guest_writes_per_minute"]: return {"ok": False, "why": "slow_down"}
         wait = V.may_write(s._manner(business, guest), at, text)
         if wait: return {"ok": False, "why": wait, "until": s._manner(business, guest)["until"]}
-        new = conv is None; conv = conv or uuid7(); about = s._one("select next from cw_guest where guest=?", guest)[0] if new else None
+        metas, bad = s.files_of(business, conv or s._room(guest), guest, files) if files else ([], "")
+        if bad: return {"ok": False, "why": bad}
+        new = conv is None; conv = conv or s._room(guest); about = s._one("select next from cw_guest where guest=?", guest)[0] if new else None
         words = (s.p.vault.get(about) or "") if about else (s.site(business)["greet"] or {}).get("text", "") if new and greeted else ""   # a first message they answered names the chat for both
         about = s.p.vault.put(conv, "chat_matter", words) if words else None   # kept under its own chat, so deleting that chat takes it
         with s.db:
             s.db.execute("delete from cw_write where guest=? and at<=?", (guest, at - 1))
             s.db.execute("insert into cw_write values(?,?)", (guest, at))
-            s.db.execute("update cw_guest set conv=?, last=? where guest=?", (conv, at, guest))
+            s.db.execute("update cw_guest set conv=?, last=?, room=null where guest=?", (conv, at, guest))
             if new: s.db.execute("insert into cw_matter(guest, conv, subject) values(?,?,?)", (guest, conv, about)); s.db.execute("update cw_guest set next=null where guest=?", (guest,))
-        bridge = s.p.contact.bridge; conv = s._now(business, conv); b, r, opened = bridge.heard(business, conv, guest, key, text, lang, at); alone = not bridge.with_person(business, conv, at)
-        s._keep(business, conv, key, guest, True, b.by_msg[r["id"]]["text"], at); told = s._heard(business, conv, guest, key, text, at); known = "" if told or not alone else s._known_answer(business, conv, guest, text, lang, at)
+        bridge = s.p.contact.bridge; conv = s._now(business, conv); b, r, opened = bridge.heard(business, conv, guest, key, text, lang, at, metas); alone = not bridge.with_person(business, conv, at)
+        s._keep(business, conv, key, guest, True, b.by_msg[r["id"]]["text"], at, [x["id"] for x in metas]); told = s._heard(business, conv, guest, key, text, at); known = "" if told or not alone else s._known_answer(business, conv, guest, text, lang, at)
         if new: s.p.cloud.fact(business, "GuestChatOpened", {"conversation_id": conv, "link": link, "language": lang})
         bridge.told(business, r, opened, at)
         return {"ok": True, "conv": conv, **({"told": told} if told else {}), **({"known": known} if known else {}), **({"use": s.conversation(business, at)} if new else {})}
@@ -259,9 +316,9 @@ class ChatWorld:
     def _now(s, business, conv):
         """The chat a joined one lives on in; what is written to the old one lands there."""
         r = s._one("select conv from cw_joined where business=? and other=?", business, conv); return r[0] if r else conv
-    def _keep(s, business, conv, ref, by, customer, text, at):
+    def _keep(s, business, conv, ref, by, customer, text, at, files=()):
         conv = s._now(business, conv); words = s.p.vault.put(conv, "chat_words", text)
-        with s.db: s.db.execute("insert into cw_msg(business, conv, ref, by_whom, customer, words, at) values(?,?,?,?,?,?,?)", (business, conv, ref, by, int(customer), words, at))
+        with s.db: s.db.execute("insert into cw_msg(business, conv, ref, by_whom, customer, words, at, files) values(?,?,?,?,?,?,?,?)", (business, conv, ref, by, int(customer), words, at, json.dumps(list(files)) if files else None))
 
     def _thread(s, business, conv):
         conv = s._now(business, conv)
@@ -316,8 +373,8 @@ class ChatWorld:
         return s.answer(business, h[0], ref, person, text, at, anyway=True) if send else {"ok": True}
 
     def read(s, business, conv):
-        conv = s._now(business, conv); return [{"ref": r, "customer": bool(c), "text": s.p.vault.get(w) or "", "at": t, "answered": bool(a), **({"edited": e} if e else {}), **({"removed": x} if x else {}), **({"hidden": h} if h else {})} for r, c, w, t, a, e, x, h in
-                s.db.execute("select ref, customer, words, at, answered, edited, removed, hidden from cw_msg where business=? and conv=? order by n", (business, conv))]
+        conv = s._now(business, conv); return [{"ref": r, "customer": bool(c), "text": s.p.vault.get(w) or "", "at": t, "answered": bool(a), **({"edited": e} if e else {}), **({"removed": x} if x else {}), **({"hidden": h} if h else {}), **({"files": s._shown_files(f)} if f and not x else {})} for r, c, w, t, a, e, x, h, f in
+                s.db.execute("select ref, customer, words, at, answered, edited, removed, hidden, files from cw_msg where business=? and conv=? order by n", (business, conv))]
 
     def read_in(s, business, conv, lang, team_lang, own_words=()):
         """Both sides write in their own language (improvement 27): each message in the reader's language, with the original beside it.
@@ -367,6 +424,7 @@ class ChatWorld:
                 nxt = next((x[0] for x in later if not x[2] and x[1] != ASSISTANT and not x[5]), None); n = s.db.execute("update cw_msg set answered=? where business=? and answered=?", (nxt, business, ref)).rowcount
                 if n and nxt is None: out["waits"] = True
             s.db.execute("delete from cw_pin where business=? and ref=?", (business, ref))
+        s.drop_files(business, ref)
         team(); return out
 
     def join(s, business, conv, other, person, at=None):
@@ -411,7 +469,7 @@ class ChatWorld:
         """A person asked for the chat to be deleted: the words go for good, the counts stay."""
         conv = s._now(business, conv)
         if not s._one("select 1 from cw_msg where business=? and conv=?", business, conv): return {"ok": False, "why": "conversation"}
-        n = s.p.vault.delete_subject(conv)
+        n = s.p.vault.delete_subject(conv); [s.p.attachments.drop(i) for i, f in list(s.p.attachments.files.items()) if f["owner"] == business and s._now(business, f["conv"]) == conv]
         with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); [s.db.execute(f"delete from {x} where business=? and conv=?", (business, conv)) for x in ("cw_later", "cw_aside", "cw_task", "cw_pin", "cw_manner", "cw_told")]; s.db.execute("delete from cw_known_told where conv=?", (conv,))
         g = s._guest_of(business, conv)
         if g:                                                              # what a visitor said of themself goes with their words

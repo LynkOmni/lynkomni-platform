@@ -23,11 +23,11 @@ class ChatBridge:
         return b, i
 
     # ---- from the visitor to the team
-    def heard(s, m, conv, guest, ref, text, lang, at):
+    def heard(s, m, conv, guest, ref, text, lang, at, files=()):
         """A visitor's message comes into the inbox; nobody is told yet, so what LynkOmni already knows can be answered first."""
         b, i = s._box(m, conv)
         if i is None: b.first = conv if conv not in b.convs else None
-        r, new = s.p.contact._in(m, WAY, guest, text, lang or "en", s.p.chat_world.subject(conv) if i is None else "", None, ref, i, at, ref=ref); b.shows(r["conv"], conv); return b, r, new
+        r, new = s.p.contact._in(m, WAY, guest, text, lang or "en", s.p.chat_world.subject(conv) if i is None else "", None, ref, i, at, ref=ref, files=files); b.shows(r["conv"], conv); return b, r, new
     def told(s, m, r, new, at): wait, s.wait = s.wait, []; s.p.contact._in_told(m, r, new or [], at, wait)
     def assistant(s, m, page, ref, text, at, answers=False):
         """What the business approved for everybody (a known problem) stands in the inbox too, as the assistant's. As an answer it is told right after
@@ -56,7 +56,7 @@ class ChatBridge:
         page = c.get("page") or (g and g[1])
         if not g or not page: return
         b.shows(conv, page); ref = f"in|{msg['id']}"; b.fix(conv, msg["id"], ref=ref)
-        w._keep(m, page, ref, c["customer"] if msg["from_customer"] else msg["author"], msg["from_customer"], msg["text"], msg["at"]); s.to_visitor(m, conv)
+        w._keep(m, page, ref, c["customer"] if msg["from_customer"] else msg["author"], msg["from_customer"], msg["text"], msg["at"], [f["id"] for f in msg.get("files") or []]); s.to_visitor(m, conv)
     def to_visitor(s, m, conv):
         """The visitor's page shows each message as the inbox has it now: its words, what was corrected, taken back or hidden, and what is answered."""
         b, w = s.p.contact.of(m), s.p.chat_world; c = b.convs.get(conv)
@@ -72,6 +72,14 @@ class ChatBridge:
                 with w.db: w.db.execute("update cw_msg set edited=?, removed=?, hidden=?, answered=? where business=? and ref=?", (*now, m, x["ref"]))
                 if now[1]:
                     with w.db: w.db.execute("delete from cw_pin where business=? and ref=?", (m, x["ref"]))
+                    w.drop_files(m, x["ref"])
+
+    def file_checked(s, m, page, aid, f):
+        """A person decided on a held file, or it was taken back: the team's inbox shows what the visitor's page shows."""
+        b = s.p.contact.of(m); shown = f["state"] in ("safe", "warned")
+        for c in b.shown_on(page):
+            for x in b.of(c["id"]):
+                if any(y["id"] == aid for y in x.get("files") or []): b.fix(c["id"], x["id"], files=[{**y, "state": f["state"], "name": f["name"] if shown else ""} if y["id"] == aid else y for y in x["files"]])
 
     # ---- a change on the visitor's side, or by a device, to the inbox
     def to_team(s, m, conv, by, at):

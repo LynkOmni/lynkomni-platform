@@ -61,19 +61,20 @@ class Inbox:
         if a and at is not None: a["last_assigned"][c["channel"]] = at
         return {"ok": True}
     def _wait(s, conv, at): u = s.unanswered(conv); return u[0]["at"] if u else at
-    def from_customer(s, conv, text, at, channel=None, ref=None):
+    def from_customer(s, conv, text, at, channel=None, ref=None, files=()):
         """The customer writes. The channel's own number (ref) delivered twice changes nothing; a closed conversation opens a new one that names it."""
         c = s.convs.get(conv)
         if not c: return no("conversation")
-        if c.get("joined"): return s.from_customer(c["joined"], text, at, channel, ref)     # the chat went into another one
-        if not text.strip(): return no("empty")
+        if c.get("joined"): return s.from_customer(c["joined"], text, at, channel, ref, files)     # the chat went into another one
+        if not text.strip() and not files: return no("empty")
+        if len(files) > D.RULE["files_max"]: return no("files")
         key = (channel or c["channel"], ref) if ref else None; had = s.refs.get(key) if key else None
         if had: return {"ok": True, "id": had["id"], "conv": had["conv"]}
         if c["state"] == "closed" or (c["state"] == "solved" and at - (at if c["solved_at"] is None else c["solved_at"]) > CC["reopen_days"] * 1440):
             to = next((x["id"] for x in s.convs.values() if x["follows"] == conv and x["state"] != "closed"), None) or s.open(channel or c["channel"], c["customer"], c["org"], c["lang"], c["subject"], at, c["priority"], c["tags"], c["group"], c["calendar"])["id"]
-            s.convs[to]["follows"] = conv; return {**s.from_customer(to, text, at, channel, ref), "why": "closed"}
+            s.convs[to]["follows"] = conv; return {**s.from_customer(to, text, at, channel, ref, files), "why": "closed"}
         safe, found = s._hide(c, text); i = s._id("m")
-        m = {"id": i, "conv": conv, "kind": "public", "author": c["customer"], "from_customer": True, "text": safe, "at": at, "channel": channel or c["channel"], "answers": [], "answered_by": None}
+        m = {"id": i, "conv": conv, "kind": "public", "author": c["customer"], "from_customer": True, "text": safe, "at": at, "channel": channel or c["channel"], "answers": [], "answered_by": None, **({"files": list(files)} if files else {})}
         s._keep(m)
         if key: s.refs[key] = m
         c["last"] = max(c["last"], at); again = c["state"] in ("pending", "on_hold", "solved")

@@ -3,6 +3,7 @@ the same steps on ts/src/inboxlive.ts, so the cloud and the device never disagre
 import json, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core import chat_desk as D
+from core import reword as W
 from core.inbox import CC, CHANNELS, Inbox, METRICS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,7 +38,7 @@ def story(seed, steps):
         now += r.choice([0, 0, 1, 1, 2, 5, 30, 400 if r.random() < .1 else 3]); cs = list(b.convs) or [None]; c = r.choice(cs[-8:]); p = r.choice(["lea", *people]); k = r.random()
         ms = b.of(c); seen = r.choice([None, r.choice(ms)["id"]]) if ms else None
         if c is None or k < .14: do("open", r.choice(CHANNELS), f"cust{r.randrange(5)}", "org", r.choice(["en", "fr", "sw"]), "Subject", now, r.choice(CC["priorities"]), r.choice([[], ["refund"]]), r.choice([None, "help"]), r.choice(["always", "office"]))
-        elif k < .34: do("from_customer", c, r.choice(WORDS), now, None, r.choice([None, f"r{r.randrange(40)}"]))
+        elif k < .34: do("from_customer", c, r.choice(WORDS), now, None, r.choice([None, f"r{r.randrange(40)}"]), *([[{"id": "g1", "kind": "photo", "name": "door.jpg", "size": 99}] * r.choice([1, 11])] if r.random() < .1 else []))
         elif k < .5: do("write", c, p, r.choice(["public", "public", "note"]), r.choice(WORDS + ["Dear {name}"]), now, r.random() < .5, seen)
         elif k < .54: do("use_saved", c, b.saved[0]["id"] if b.saved else "sr-0", p, r.choice([{"name": "Kofi"}, {}]), now, True, seen)
         elif k < .68: do("tick", now)
@@ -118,8 +119,19 @@ def story(seed, steps):
     out.append(["picture", [now], picture(b, now)]); return out
 
 
+REWORDS = [["It takes 3 working days to come from Accra to you.", "It takes 3 days to come from Accra to you.", "shorter", "en", []]] + [["Hello Kofi, your order A-1042 costs $12.50 and leaves on 3 January.", x, how, "en", ["Kofi"]] for how, x in (
+    ("shorter", "Kofi, order A-1042 ($12.50) leaves on 3 January."), ("shorter", "Kofi, order A-1042 (12.50) leaves on 3 January."), ("shorter", "Kofi, order A-1024 ($12.50) leaves on 3 January."), ("shorter", "Order A-1042 ($12.50) leaves on 3 January."),
+    ("shorter", "Kofi, order A-1042 ($12.50) leaves on 3 March."), ("shorter", "Kofi, order A-1042 costs $12.50 and leaves 3 January, Accra."), ("friendlier", "Hello Kofi! Thank you for waiting. Your order A-1042 costs $12.50, and I'm glad to say it leaves on 3 January."),
+    ("friendlier", "Hello Kofi, " + "thank you so much " * 12 + "A-1042 $12.50 3 January"), ("shorter", ""), ("shorter", "Hello Kofi, your order A-1042 costs $12.50 and leaves on 3 January."))] + [
+    ["Please write to help@shop.example or see www.shop.example/open today, {name}.", "Write to help@shop.example or see www.shop.example/open, {name}.", "shorter", "en", []], ["Please write to help@shop.example or see www.shop.example/open today, {name}.", "Write to help@shop.example or see www.shop.example, {name}.", "shorter", "en", []],
+    ["Please write to help@shop.example or see www.shop.example/open today, {name}.", "Write to help@shop.example or see www.shop.example/open.", "shorter", "en", []], ["Ihre Lieferung kommt leider erst in 2 Tagen an, wir bitten um Geduld.", "Ihre Lieferung kommt erst in 2 Tagen.", "shorter", "de", []],
+    ["Ihre Lieferung kommt leider erst in 2 Tagen an, wir bitten um Geduld.", "Ihre Lieferung kommt erst in 2 Wochen.", "shorter", "de", []], ["سيصل طلبك خلال ٣ أيام من الآن إن شاء الله", "يصل طلبك خلال ٣ أيام", "shorter", "ar", []], ["سيصل طلبك خلال ٣ أيام من الآن إن شاء الله", "يصل طلبك خلال ٤ أيام", "shorter", "ar", []],
+    ["您的订单将在3天后送到您的家门口，请您耐心等待。", "您的订单3天后送到。", "shorter", "zh-Hans", []], ["Ваш заказ придёт через 2 дня.", "Здравствуйте! Рады сообщить Вам: ваш заказ придёт через 2 дня.", "friendlier", "ru", []], ["The Lagos shop opens at 9:00 every day of the week.", "The shop opens at 9:00 every day.", "shorter", "en", []],
+    ["You pay 20 % less this week, ask Ama or Ben.", "Pay 20 % less this week, ask Ama.", "shorter", "en", []], ["LynkMap shows the way from here to the shop door.", "It shows the way to the shop door.", "shorter", "en", []]]
+
+
 if __name__ == "__main__":
-    data = {"$note": "Written by tools/inbox_vectors.py from core/inbox.py. Never edit by hand.", "calendar": WEEK, "plain": [[x, D.plain(x)] for x in MARKS], "names": [[x, D.named(x, PEOPLE)] for x in NAMED], "people": PEOPLE, "stories": [[s if s[0] != "add_agent" else [s[0], s[1], {"ok": True}] for s in story(i, 150)] for i in range(6)]}
+    data = {"rewords": [[x, W.kept(*x)] for x in REWORDS], "$note": "Written by tools/inbox_vectors.py from core/inbox.py. Never edit by hand.", "calendar": WEEK, "plain": [[x, D.plain(x)] for x in MARKS], "names": [[x, D.named(x, PEOPLE)] for x in NAMED], "people": PEOPLE, "stories": [[s if s[0] != "add_agent" else [s[0], s[1], {"ok": True}] for s in story(i, 150)] for i in range(6)]}
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     if "--check" in sys.argv: sys.exit(0 if open(OUT, encoding="utf-8").read() == text else "contract/vectors/inbox.v1.json is out of date: run python3 tools/inbox_vectors.py")
     open(OUT, "w", encoding="utf-8").write(text); print("wrote", OUT, len(text) // 1024, "KB")

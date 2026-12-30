@@ -14704,5 +14704,15 @@
  "cw_pl_rule": "It goes out at this hour on each reader's own clock, only to those who still say yes then.",
  "cw_pl_many": "At most {n} can be planned at once.",
  "cw_pl_reached": "Reached so far: {n}",
- "cw_pl_going": "On its way"
+ "cw_pl_going": "On its way",
+ "cc_rw_shorter": "Make it shorter",
+ "cc_rw_friendlier": "Make it friendlier",
+ "cc_rw_say": "Suggested by LynkAssist. Numbers and names stay as you wrote them. Nothing goes out until you send it.",
+ "cc_rw_mine": "Keep my words",
+ "cc_rw_kept": "LynkAssist could not keep everything you wrote, so your words stay.",
+ "cc_rw_eg": "This is an example. On this practice page your own words are not changed.",
+ "cc_rw_eg_was": "Hello Kofi, your parcel A-1042 is on its way to you and will arrive on Friday.",
+ "cc_rw_eg_shorter": "Kofi, parcel A-1042 arrives on Friday.",
+ "cc_rw_eg_friendlier": "Hello Kofi, thank you for waiting! Your parcel A-1042 is on its way to you and will arrive on Friday.",
+ "cc_rw_use": "Use these words"
 }
