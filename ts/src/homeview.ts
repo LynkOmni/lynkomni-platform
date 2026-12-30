@@ -71,7 +71,7 @@ export class HomePages {
     const asks = L.doubts.filter((d) => d.state === "asked").map((d) => `${noticeHtml(this.t, { level: "info", text: this.t("hm_v_doubt", { who: nm(d.family), month: d.month }) })}${v.acts(v.btn(`vseen:${d.family}:${d.month}`, "hm_v_done"))}`).join("");
     const list = L.families.size ? `${this.lines(r.families.map((f) => ({ name: nm(f.family), note: `${this.t("bo_nights")} ${r.work.get(f.family)!.nights} · ${this.t("ex_cat_meals")} ${r.work.get(f.family)!.meals}`, end: hvwEsc(this.m(f.amount)) })))}<ul class="rows">${this.li(this.t("of_income"), this.m(r.income))}${this.li(this.t("hm_v_pot"), this.m(r.fund), true)}</ul>` : "";
     const price = v.manages() ? `${p ? `<ul class="rows">${this.li(this.t("hm_v_night"), this.m(p.night))}${this.li(this.t("hm_v_meal"), this.m(p.meal))}${this.li(this.t("hm_v_fund"), String(p.fund_bp / 100))}</ul>` : ""}<div class="acl-form">${v.field("vn", "hm_v_night", "40")}${v.field("vm", "hm_v_meal", "5")}${v.field("vf", "hm_v_fund", "10")}</div>${v.acts(v.btn("vprice", "acl_save"))}` : "";
-    return v.section(this.t("hm_v_title"), `${asks}${list}${price}${v.manages() ? grid("families", "acl_save") : ""}${L.families.size ? grid("works", "acl_save") : ""}`, "hm_v_rule");
+    return v.section(this.t("hm_v_title"), `${asks}${list}${price}${v.manages() ? grid("families", "acl_save") : ""}${L.families.size ? grid("works", "acl_save") : ""}`);
   }
   input(k: string, value: string): boolean { if (!k.startsWith("vgrid:")) return false; const [, g, ...r] = k.split(":"); this.vgrid(g as "families").input(r.join(":"), value); return true; }
   private vadd(k: "families" | "works"): void {
