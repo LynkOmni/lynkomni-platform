@@ -11,7 +11,10 @@ import { noticeHtml } from "./errorbox.js";
 type T = (k: string, v?: Record<string, string | number>) => string;
 export interface CkLook { t: T; esc: (s: string) => string; icon: (id: string, cls?: string) => string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
   money: (minor: number) => string; btn: { primary: string; secondary: string }; amountHint: string }
+/** The buyer's own currency: the shop's price set by hand, or the dated rate with its source. */
+export interface CkOwn { currency: string; amount: string; on: boolean; rate: { source: string; time: string } | null }
 export interface CkLinkView {
+  own?: CkOwn | null;
   kind: CkKind; state: CkState; shop: string; what: string; total: number | null; paid: number; due: number | null; payReady: boolean; online: boolean;
   items?: readonly { name: string; qty: string; amount: number }[];
   share?: { mine: number; minePaid: boolean; members: number; membersPaid: number };
@@ -57,7 +60,7 @@ export function ckLinkHtml(v: CkLinkView, o: CkLook): string {
   const receipt = v.kind === "donation" ? `<label class="ck-check"><input type="checkbox" data-act="toggle:ck:receipt"${v.receipt ? " checked" : ""}><span>${esc(t("ck_receipt"))}</span></label>${v.receiptKind === "payment_receipt" ? `<p class="ck-note">${esc(t("ck_receipt_note"))}</p>` : ""}` : "";
   const digital = v.kind === "digital" ? `<p class="ck-note">${o.icon("ui-doc")}<span>${esc(t("ck_files_after"))}</span></p>` : "";
   const offline = v.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
-  return `<section class="ck-card" data-form>${body}${digital}${v.link ? clGoodsHtml(v.link, o, v.online) : ""}${picks}${field}${receipt}${v.link ? clAsksHtml(v.link, o, v.shop) + clTermsHtml(v.link, o, v.shop) : ""}${offline}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-send data-act="ck:continue"${v.online ? "" : " disabled"}>${esc(t(v.link ? CL_BUTTON[v.link.button] : "ck_continue"))}</button></div>${v.link ? clRemindHtml(v.link, o, v.online) : ""}
+  return `<section class="ck-card" data-form>${body}${digital}${v.link ? clGoodsHtml(v.link, o, v.online) : ""}${picks}${field}${receipt}${v.link ? clAsksHtml(v.link, o, v.shop) + clTermsHtml(v.link, o, v.shop) : ""}${v.own ? `<div class="ck-ownrate"><label class="ck-check"><input type="checkbox" data-act="toggle:ck:own"${v.own.on ? " checked" : ""}><span>${esc(t("ck_c_pay_in", { currency: v.own.currency }))}: <strong>${esc(v.own.amount)}</strong></span></label><p class="ck-note">${esc(v.own.rate ? t("ck_c_rate", v.own.rate) : t("ck_l_own_price"))}</p></div>` : ""}${offline}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-send data-act="ck:continue"${v.online ? "" : " disabled"}>${esc(t(v.link ? CL_BUTTON[v.link.button] : "ck_continue"))}</button></div>${v.link ? clRemindHtml(v.link, o, v.online) : ""}
     <p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_safe"))}</span></p></section>`;
 }
 

@@ -25,7 +25,7 @@ def _now(n): return time.time() if n is None else n
 
 class CheckoutLinks:
     def __init__(s, platform):
-        s.p, s.co, s.rules, s.orders = platform, platform.checkout, {}, {}      # merchant -> the shop's own terms; payment id -> what was ordered
+        s.p, s.co, s.rules, s.orders, s.quotes = platform, platform.checkout, {}, {}, {}      # merchant -> the shop's own terms; payment id -> what was ordered
         s.co.on_answer.append(s._answered)
         s.failed = []                          # bills LynkInv could not make: the sale still posts and the shop is told
         platform.flow.on_tick.append(lambda kind, subjects, now: (s.tick(now), [])[1])
@@ -70,7 +70,7 @@ class CheckoutLinks:
     def _promo_key(s, m, text): return (m, lookup_digest(m + "|" + (K.code_text(text) or "")))
 
     def _kept_setup(s, x):
-        return {**{k: x[k] for k in ("goods", "least", "most", "first", "page", "button", "ways") if x.get(k) is not None}, "receive": [{**r, "name": r["name"].strip()} for r in x.get("receive") or []], "code": str(x.get("code") or "").strip(), "bill": bool(x.get("bill")), "asks": {k: v for k, v in (x.get("asks") or {}).items() if v != "off"},
+        return {**{k: x[k] for k in ("goods", "least", "most", "first", "page", "button", "ways", "prices") if x.get(k) is not None}, "receive": [{**r, "name": r["name"].strip()} for r in x.get("receive") or []], "code": str(x.get("code") or "").strip(), "bill": bool(x.get("bill")), "asks": {k: v for k, v in (x.get("asks") or {}).items() if v != "off"},
                          "questions": [{**q, "text": q["text"].strip(), **({"choices": [c.strip() for c in q["choices"] if c.strip()]} if q["kind"] == "choice" else {})} for q in x.get("questions") or []],
                          "agree": bool(x.get("agree")), "after": str(x.get("after") or "").strip(), "closed": str(x.get("closed") or "").strip()}
 
@@ -151,7 +151,20 @@ class CheckoutLinks:
         got = N.share_free(list(link["shares"]), [k for k, v in link["paid_by"].items() if v >= link["shares"][k]], waiting)
         return got, link["shares"].get(got)
 
-    def order(s, code, answers=None, picked=None, amount=None, seen=None, lang="en", now=None, receive=None, promo=None, way=None):
+    def in_currency(s, code, currency, picked=None, amount=None, receive=None, promo=None, now=None):
+        """{amount, currency, by, until, source} for this order in the buyer's currency: the seller's own price first, else the dated rate held
+        for a short time, else None (it is simply not shown)."""
+        t, link = _now(now), s._found(code)
+        if not link or currency == link["currency"]: return None
+        x, m, kind = link["setup"], link["merchant"], link["kind"]; key = s._promo_key(m, promo) if promo else None; code_ = s.p.cart.promos.get(key) if key else None; how = next((r for r in x["receive"] if r["name"] == receive), None)
+        if kind == "sale": sum_ = N.order_total(x["goods"], picked or {}, code_, how); amount = sum_["total"] if sum_ else None
+        if not amount: return None
+        by = N.hand_price(kind, x, currency, link["total"], link["paid"], amount, picked, code_, how); r = s.p.cart.rates.get((link["currency"], currency)); q = {"amount": by, "until": None} if by is not None else K.quote(amount, r, t)
+        if not q: return None
+        s.quotes[(link["id"], currency, amount)] = q
+        return {"amount": q["amount"], "currency": currency, "by": "shop" if by is not None else "rate", "until": q["until"], "source": None if by is not None else r["source"]}
+
+    def order(s, code, answers=None, picked=None, amount=None, seen=None, lang="en", now=None, receive=None, promo=None, way=None, currency=None):
         """The buyer goes on to pay. `seen`: the total the page showed; `receive`: the name of the way to receive it; `promo`: a code the buyer
         used (the link's own one too, unless they took it off). {payment, amount} or {refused: [[where, why]]}."""
         t, link = _now(now), s._found(code)
@@ -180,6 +193,9 @@ class CheckoutLinks:
         elif kind == "collect":
             member, amount = s._share(link)
             if member is None: return {"refused": [["link", "all_waiting"]]}
+        if currency and currency != link["currency"]:
+            was = s.quotes.get((link["id"], currency, amount)); q = s.in_currency(code, currency, picked, amount, receive, promo, t) if was and was["until"] is None else None      # the shop's own price is read again, a rate is held as shown
+            if not was or (was["until"] is None and (not q or q["amount"] != was["amount"])) or (was["until"] is not None and not K.quote_open(was, t)): bad.append(["currency", "rate_ended"])
         if bad: return {"refused": bad}
         hold = {"merchant": m, "id": link["id"]}
         if lines:
@@ -191,9 +207,10 @@ class CheckoutLinks:
         except ValueError as e:
             s.p.cart._settle(hold, False, t); [s.p.vault.drop(r) for r in (ref, mail) if r]; return {"refused": [["amount", str(e)]]}
         if kind == "sale" and key: s.co.pays[pid].update(code=key, code_by=who)
+        if currency and currency != link["currency"]: s.co.pays[pid]["charged"] = {"amount": was["amount"], "currency": currency}
         s._reminded(link, kept.get("email"))
         s.orders[pid] = {"copy": link["at"].get(lookup_digest(code)), "receive": receive if kind == "sale" and x["receive"] else None, "off": sum_["discount"] if kind == "sale" else 0, "link": link["id"], "lines": lines, "hold": hold, "told": ref, "mail": mail, "agreed": rule["version"] if x["agree"] and rule["terms"] else None, "at": t}
-        return {"payment": pid, "amount": s.co.pays[pid]["amount"]}
+        return {"payment": pid, "amount": s.co.pays[pid]["amount"], **({"charged": s.co.pays[pid]["charged"]} if s.co.pays[pid].get("charged") else {})}
 
     def after(s, payment_id):
         """What the seller says once it is paid: words, and a page of their own the buyer may go to."""

@@ -107,6 +107,17 @@ class InTheCloud(unittest.TestCase):
         with self.assertRaises(ValueError): self.l.again(str(uuid.uuid4()), "owner", made["link"], T0)
 
     # ---- piece 2: running a link
+    def test_the_shops_own_price_first_and_the_dated_rate_for_the_rest(self):
+        cur = self.co._biz(self.m)["currency"]; self.p.cart.set_rate(cur, "EUR", 9, 10, "sample bank", T0)
+        self.assertEqual(self.make(setup={"goods": [{**GOODS[0], "prices": {"EUR": 1100}}, *GOODS[1:]]})["refused"], [["prices", "every_item"]])
+        post = {"name": "Post", "kind": "delivery", "fee": 350, "first": 1, "last": 2}; shop = {"name": "Shop", "kind": "pickup", "fee": 0, "first": 0, "last": 0}
+        code = self.make(setup={"goods": [{**g, "prices": {"EUR": 100}} for g in GOODS], "receive": [post, shop]})["code"]; pick = {"candle": 2}; at = lambda how, n=T0: self.l.in_currency(code, "EUR", pick, None, how, None, n)
+        a, b = at("Shop"), at("Post"); self.assertEqual((a["amount"], a["by"], a["until"]), (200, "shop", None)); self.assertEqual((b["amount"], b["by"], b["source"]), (540, "rate", "sample bank"))      # 2 x 1.00 by hand; (250 + 350) x 0.9
+        self.assertEqual(self.l.order(code, {}, pick, receive="Post", currency="EUR", now=T0 + 16 * 60)["refused"], [["currency", "rate_ended"]])
+        self.assertEqual(self.l.order(code, {}, pick, receive="Shop", currency="GBP", now=T0)["refused"], [["currency", "rate_ended"]])
+        r = self.l.order(code, {}, pick, receive="Shop", currency="EUR", now=T0 + 5 * D); self.assertEqual((r["amount"], r["charged"]), (250, {"amount": 200, "currency": "EUR"}))                      # the shop's price has no clock; the books keep the shop's currency
+        self.assertIsNone(self.l.in_currency(code, "GBP", pick, None, "Shop", None, T0))
+
     def test_who_picks_it_up_is_not_asked_for_an_address(self):
         ways = [{"name": "Post", "kind": "delivery", "fee": 0, "first": 1, "last": 2}, {"name": "Shop", "kind": "pickup", "fee": 0, "first": 0, "last": 0}]
         code = self.make(setup={"receive": ways, "asks": {"address": "must"}})["code"]

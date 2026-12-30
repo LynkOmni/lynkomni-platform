@@ -17,6 +17,7 @@
  "link": { "path": "/link", "code_bytes": 24, "default_days": 30, "longest_days": 90 },
  "setup": {
   "note": "What a seller sets on a link and what a buyer tells the shop (section 7, the leader's options). Nothing is asked unless the seller switched it on; each detail shows why beside it, is needed or may be left out, and is never ticked or filled in advance. A card number, a PIN or a password is never taken in an answer. What a buyer told stays with that payment in the vault, only the owner, a manager or a cashier opens it and every look is logged; it is deleted keep_days after the payment, and with a payment that failed. A link that is over says so in the seller's own words. A limit counts payments that still wait, so the last one is never sold twice. A page of the seller's own opens only through the leaving notice.",
+  "own_prices": { "most": 3, "note": "A seller may set a price by hand in up to 3 other currencies: for the whole amount of a payment request, or for every item of a link. It counts only for the full amount or for an order without a delivery fee or a fixed sum off; anything else uses the dated rate, and without a rate it is not shown. The payment stays in the seller's own currency in the books." },
   "asks": ["email", "name", "company", "phone", "address"],
   "ask_ways": ["off", "may", "must"],
   "questions": { "most": 5, "kinds": ["text", "number", "choice"], "longest": 120, "longest_answer": 255, "fewest_choices": 2, "most_choices": 20, "longest_choice": 60 },

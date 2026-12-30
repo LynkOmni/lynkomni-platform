@@ -69,6 +69,7 @@ def setup_problems(kind, x):
     for k in ("after", "closed"):
         if len(_t(x.get(k))) > L[k]: out.append([k, "long"])
     if _t(x.get("page")) and not web_page(x["page"]): out.append(["page", "address"])
+    out += price_problems(kind, x)
     out += receive_problems(kind, x.get("receive") or [])
     if x.get("button") is not None and x["button"] not in SETUP["button_words"]: out.append(["button", "kind"])
     return out
@@ -86,6 +87,24 @@ def receive_problems(kind, rows):
         elif not _int(r.get("fee"), 0, 10 ** 15): out.append([f"r:{n}", "fee"])
         elif not _int(r.get("first"), 0, R["longest_days"]) or not _int(r.get("last"), r["first"], R["longest_days"]): out.append([f"r:{n}", "days"])
     return out
+
+
+def price_problems(kind, x):
+    """Prices the seller set by hand in other currencies: {currency: whole minor units}, on a payment request or on every item of a link."""
+    sets = [g.get("prices") or {} for g in x.get("goods") or []] if kind == "sale" else [x.get("prices") or {}]
+    if kind not in ("sale", "pay_link") and sets[0]: return [["prices", "kind"]]
+    if any(not re.fullmatch(r"[A-Z]{3}", c) or not _int(v, 1, 10 ** 15) for s in sets for c, v in s.items()): return [["prices", "amount"]]
+    if any(set(s) != set(sets[0]) for s in sets): return [["prices", "every_item"]]
+    return [["prices", "many"]] if sets and len(sets[0]) > SETUP["own_prices"]["most"] else []
+
+
+def hand_price(kind, x, currency, total=None, paid=0, amount=None, picked=None, promo=None, receive=None):
+    """The seller's own price in the buyer's currency for exactly this, or None: then the dated rate is used, never a guess."""
+    if kind == "pay_link": return (x.get("prices") or {}).get(currency) if total is not None and not paid and amount == total else None
+    if kind != "sale" or (receive and receive["fee"]) or (promo and not promo.get("off_bp")): return None
+    s = sale_total(x["goods"], picked or {}); by = {g["ref"]: (g.get("prices") or {}).get(currency) for g in x["goods"]}
+    if s is None or any(by[l["ref"]] is None for l in s["lines"]): return None
+    whole_ = sum(by[l["ref"]] * l["n"] for l in s["lines"]); return whole_ - off(whole_, promo)
 
 
 def order_total(goods, picked, promo=None, receive=None):

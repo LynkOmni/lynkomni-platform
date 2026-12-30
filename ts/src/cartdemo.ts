@@ -6,10 +6,12 @@ import { CartDesk } from "./cartdesk.js";
 import type { CdAsk, CdData, CdLook } from "./cartdesk.js";
 
 export type CpLook = Omit<CdLook, "parse" | "typed">;
-const cpLook = (o: CpLook): CdLook => ({ ...o, parse: (x) => parseAmount(x, o.decimals), typed: (n) => { const s = String(n).padStart(o.decimals + 1, "0"); return o.decimals ? `${s.slice(0, -o.decimals)}.${s.slice(-o.decimals)}` : s; } });
+const cpLook = (o: CpLook): CdLook => ({ ...o, parse: (x, cur) => parseAmount(x, cur ? cpDigits(cur) : o.decimals), typed: (n, cur) => { const d = cur ? cpDigits(cur) : o.decimals, s = String(n).padStart(d + 1, "0"); return d ? `${s.slice(0, -d)}.${s.slice(-d)}` : s; } });
 const CP_LINK = "https://pay.lynkomni.com/link#SAMPLE", CP_TOKEN = "3f9a1c7e5b2d48069ac1f0e7d6b35a92";
 const cpDay = (days: number): string => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
 
+/** The decimals of a currency, as the device knows them. */
+const cpDigits = (cur: string): number => new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2;
 export function cpSample(goods: readonly { name: string; price: number }[], ways: readonly string[], has: CdData["has"]): CdData {
   const g = (i: number): { name: string; price: number } => goods[i % goods.length]!;
   const pays: CdData["pays"] = {}, paid = (id: string, amount: number, day: number, o: Partial<CdData["pays"][string][number]> = {}): CdData["pays"][string][number] => ({ id, amount, state: "confirmed", day: cpDay(-day), lines: [], told: false, terms: false, ...o });

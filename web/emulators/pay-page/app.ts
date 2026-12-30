@@ -19,7 +19,7 @@ import { ckAmountOf, ckDownloadHtml, ckFixHtml, ckLinkHtml, ckProblem } from "..
 import type { CkLinkView, CkLook } from "../../../ts/src/checkoutview.js";
 import { clAfterHtml } from "../../../ts/src/checkoutlinkview.js";
 import type { ClView } from "../../../ts/src/checkoutlinkview.js";
-import { clButton, clFirst, clFull, clKept, clPage } from "../../../ts/src/checkoutlink.js";
+import { clButton, clFirst, clHandPrice, clFull, clKept, clPage } from "../../../ts/src/checkoutlink.js";
 import type { ClGood, ClSetup } from "../../../ts/src/checkoutlink.js";
 import { countryNamer, wireFields } from "../../../ts/src/fields.js";
 import type { FieldCtx } from "../../../ts/src/fields.js";
@@ -48,7 +48,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { taxBp: Record<string, number> };
-const SAMPLES = ["pay_link", "part_paid", "basket", "basket_code", "basket_refused", "basket_cards", "basket_total_first", "basket_you", "plan", "plan_waiting", "plan_on", "plan_stopped", "plan_two", "plan_free", "plan_free_on", "plan_free_over", "plan_once", "plan_have", "collect", "donation", "digital", "sale", "sale_errors", "sale_short", "sale_new_terms", "sale_full", "shared", "range", "range_low", "thanks", "paid", "ended", "stopped", "fix", "fix_parts", "fix_day", "fix_pause", "fix_stop", "fix_chosen", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed", "paper_invoice", "paper_part", "paper_paid", "paper_receipt", "paper_voided", "paper_quote", "paper_standing", "paper_none", "paper_wait"] as const;
+const SAMPLES = ["pay_link", "part_paid", "basket", "basket_code", "basket_refused", "basket_cards", "basket_total_first", "basket_you", "plan", "plan_waiting", "plan_on", "plan_stopped", "plan_two", "plan_free", "plan_free_on", "plan_free_over", "plan_once", "plan_have", "collect", "donation", "digital", "sale", "sale_errors", "sale_short", "sale_new_terms", "sale_full", "sale_own", "shared", "range", "range_low", "thanks", "paid", "ended", "stopped", "fix", "fix_parts", "fix_day", "fix_pause", "fix_stop", "fix_chosen", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed", "paper_invoice", "paper_part", "paper_paid", "paper_receipt", "paper_voided", "paper_quote", "paper_standing", "paper_none", "paper_wait"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { sample: Sample; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", sample: "pay_link", ticks: 0 };
 /** One sample link, as the cloud would hold it; the page only ever shows what open() gives (never who made it or who paid). */
@@ -81,7 +81,8 @@ const PAPERS: Record<string, { id: string; kind: SpView["kind"]; st: string; pai
 const P = { at: "", typed: "", wrong: 0, open: "" };
 /** What the seller of a sample link set, and what the buyer typed: the cloud works it out again (services/checkout_links.py). */
 const LS = { setup: null as ClSetup | null, picked: {} as Record<string, number>, answers: {} as ClView["answers"], times: 0, short: "", newTerms: false, thanks: false, closed: "", receive: "", code: { typed: "", on: "", refused: "" }, reminded: false };
-const saleGoods = (): ClGood[] => [{ ref: "box", name: t("pp_box"), price: unit(18), least: 0, most: 6 }, { ref: "tea", name: t("p_bread"), price: unit(4), least: 0, most: 12 }];
+const inOther = (n: number): Record<string, number> => ({ [otherMoney()]: n * 10 ** digits(otherMoney()) });
+const saleGoods = (): ClGood[] => [{ ref: "box", name: t("pp_box"), price: unit(18), least: 0, most: 6, prices: inOther(17) }, { ref: "tea", name: t("p_bread"), price: unit(4), least: 0, most: 12, prices: inOther(4) }];
 const saleSetup = (): ClSetup => ({ goods: saleGoods(), receive: [{ name: t("ck_c_delivery"), kind: "delivery", fee: unit(3), first: 2, last: 4 }, { name: t("ck_c_pickup"), kind: "pickup", fee: 0, first: 1, last: 1 }], asks: { name: "must", email: "may", phone: "must", address: "must", company: "may" }, questions: [{ text: t("ck_l_eg_card"), kind: "text" }, { text: t("ck_l_eg_when"), kind: "choice", must: true, choices: [t("ck_l_eg_morning"), t("ck_l_eg_evening")] }], agree: true, after: t("ck_l_eg_after"), page: "https://mamas-kitchen.example/thanks" });
 let FCTX: { key: string; ctx: FieldCtx } | null = null;
 function fields(): FieldCtx {
@@ -104,7 +105,7 @@ function openPaper(): void {
 
 /** The basket as the cloud would hold it: what is in it, what the seller offers beside it, the code, the gift cards and the ways. */
 const SHOP_COLOUR = "#B45309", CARD = "7F3A-90C2-41DE", OFFERED = [{ ref: "bread", name: "p_bread", price: 2 }, { ref: "rice", name: "p_rice", price: 3 }];
-const B = { added: [] as string[], code: "", typed: "", refused: "", tries: 0, cards: [] as string[], cardTyped: "", cardBad: false, own: false, quote: null as { amount: number; until: number } | null, ended: false, proved: false, asked: false, keep: false,
+const B = { added: [] as string[], code: "", typed: "", refused: "", tries: 0, cards: [] as string[], cardTyped: "", cardBad: false, own: false, quote: null as { amount: number; until: number } | null, quoteOf: 0, ended: false, proved: false, asked: false, keep: false,
   saved: { most_paid: 0, last_used: 0 }, used: [] as string[], agreed: false, tried: false, way: "delivery", layout: "a" as "a" | "b", tip: 0, tipTyped: "", tipBad: false, paid: false, plan: "offer" as "offer" | "waiting" | "on" | "stopped" | "free" | "free_over" | "have", every: "", first: false };
 const code10: CaPromo = { off_bp: 1000 };
 const basketLines = () => [...ITEMS.map((i) => ({ ref: i.name, name: i.name, price: unit(i.price), qty: i.qty })), ...OFFERED.filter((o) => B.added.includes(o.ref)).map((o) => ({ ref: o.ref, name: o.name, price: unit(o.price), qty: 1000 }))];
@@ -212,6 +213,7 @@ Object.assign(B, { added: [], code: "", typed: "", refused: "", tries: 0, cards:
     if (sample === "sale_new_terms") LS.newTerms = true;
     if (sample === "sale_full") { LS.setup = { ...LS.setup, times: 40 }; LS.times = 40; LS.closed = t("ck_l_eg_closed"); }
   }
+  if (sample === "sale_own") { LS.receive = t("ck_c_pickup"); B.own = true; }
   if (sample === "shared") { L.kind = "collect"; L.total = unit(100); L.paid = ckEqualShares(unit(100), MEMBERS)!["b"]!; LS.setup = { asks: { email: "may" } }; }
   if (sample.startsWith("range")) { L.kind = "donation"; L.total = null; L.paid = unit(1350); LS.setup = { least: unit(5), most: unit(500), asks: { email: "may" } }; L.typed = "5"; L.amount = unit(5); if (sample === "range_low") { L.typed = "2"; L.amount = unit(2); L.tried = true; } }
   if (sample === "thanks") { LS.setup = { after: t("ck_l_eg_after"), page: "https://mamas-kitchen.example/thanks" }; LS.thanks = true; L.paid = L.total ?? 0; }
@@ -230,17 +232,25 @@ function linkView(): CkLinkView {
   const now = Date.now() / 1000, many = CHECKOUT.kinds[L.kind].payers === "many";
   const state = ckState(L.kind, many ? null : L.total, L.paid, now + L.endsIn * CK_DAY - (L.endsIn ? 0 : 1), L.stopped, now, clFull(LS.setup?.times, LS.times, 0)), set = linkSet();
   const shares = L.kind === "collect" ? ckEqualShares(L.total!, MEMBERS)! : null;
-  return { kind: L.kind, state, shop: t("sample_shop"), what: what(), total: L.total, paid: L.paid, due: L.total === null ? null : many ? L.total : L.total - L.paid, payReady: ready(), online: S.online,
+  const base: CkLinkView = { kind: L.kind, state, shop: t("sample_shop"), what: what(), total: L.total, paid: L.paid, due: L.total === null ? null : many ? L.total : L.total - L.paid, payReady: ready(), online: S.online,
     ...(L.kind === "basket" ? { items: basketLines().map((l, i) => ({ name: t(l.name), qty: String(l.qty / 1000), amount: basketSum().lines[i]!.goods })) } : {}),
     ...(shares ? { share: { mine: shares["a"]!, minePaid: L.minePaid, members: MEMBERS.length, membersPaid: L.membersPaid + (L.minePaid ? 1 : 0) } } : {}),
     ...(L.kind === "donation" ? { suggested: [unit(5), unit(10), unit(25)], goal: unit(5000), receipt: L.receipt, receiptKind: ckReceiptKind(C.pack() as { checkout?: { donor_receipts?: string } }) } : {}),
     ...(set ? { link: set } : {}), amount: L.amount, typed: L.typed, tried: L.tried, comingSoonHtml: L.notified ? noticeHtml(t, { level: "success", text: t("ck_soon_done") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } }) };
+  const own = linkOwn(base); return own ? { ...base, own: { currency: otherMoney(), amount: C.money(own.amount, otherMoney()), on: B.own, rate: own.hand ? null : { source: t("ad_sample"), time: C.clock(B.quote!.until * 1000) } } } : base;
+}
+/** The buyer's own currency on a link: the shop's price set by hand first, else the dated rate, held for a short time. */
+function linkOwn(v: CkLinkView): { amount: number; hand: boolean } | null {
+  const a = ckAmountOf(v), cur = otherMoney(), k = v.kind; if (!a || inBasket() || !(k === "pay_link" || k === "sale") || !v.payReady) return null;
+  const hand = clHandPrice(k, LS.setup ?? {}, cur, v.total, v.paid, a, LS.picked, LS.code.on ? code10 : null, (LS.setup?.receive ?? []).find((r) => r.name === LS.receive) ?? null); if (hand !== null) return { amount: hand, hand: true };
+  const now = Math.floor(Date.now() / 1000); if (B.quoteOf !== a || !B.quote || (B.quote.until <= now && !B.own)) { B.quote = freshQuote(a); B.quoteOf = a; } return B.quote ? { amount: B.quote.amount, hand: false } : null;
 }
 /** Asks the provider (the sandbox here): the request waits, and only the provider's answer makes it paid or failed. */
 function send(): void {
   const v = linkView(), amount = inBasket() ? basketSplit().rest : ckAmountOf(v), now = Math.floor(Date.now() / 1000), way = L.way || payWays()[0]?.id || "";
   if (L.step !== "review" || !S.online || amount === null) return;
   if (inBasket() && B.own && !caQuoteOpen(B.quote, now)) { B.quote = null; B.ended = true; L.view = "link"; return; }
+  if (!inBasket() && B.own && v.own?.rate && !caQuoteOpen(B.quote, now)) { B.quote = null; B.ended = true; L.view = "link"; return; }
   if (inBasket() && way === "saved" && !B.proved && caSavedUse(B.saved, amount, now) === "step_up") { L.view = "you"; return; }
   L.step = payMove("review", "waiting"); L.payId = newId(); const id = L.payId;
   LOG.emit("CheckoutPaymentAsked", { payment_id: id, link: LINK, amount, currency: C.pack().currency }, "server");
@@ -270,14 +280,14 @@ function body(): string {
   if (L.view === "link" && inBasket() && ready() && !B.paid) return basketBody();
   if (L.view === "link" && S.sample.startsWith("plan")) return planBody();
   if (L.view === "pay") {
-    const v = linkView(), after0 = L.step === "done" && LS.setup?.after ? `<p class="ck-what" data-names="off">${esc(LS.setup.after)}</p>` : "", w = payWays(), own = inBasket() && B.own && B.quote ? C.money(B.quote.amount, otherMoney()) : "";
+    const v = linkView(), after0 = L.step === "done" && LS.setup?.after ? `<p class="ck-what" data-names="off">${esc(LS.setup.after)}</p>` : "", w = payWays(), own = inBasket() ? (B.own && B.quote ? C.money(B.quote.amount, otherMoney()) : "") : B.own && v.own ? v.own.amount : "";
     const after = L.step === "done" && L.kind === "digital" && L.delivered ? `<div class="ck-acts"><button type="button" class="primary" data-act="ck:files">${esc(t("ck_open_files"))}</button></div>` : "";
     const head = L.step === "review" ? focusHeadHtml({ t, icon, lang: W.htmlLang() }, { chip: "", act: "pay:close", cancel: true }) : "";   // the pay focus frame: only Cancel above the payment
     return head + payHtml({ t, icon, lang: W.htmlLang() }, { step: L.step, name: t("sample_shop"), handle: "mamas.kitchen", what: what(), amount: own || money(inBasket() ? basketSplit().rest : ckAmountOf(v) ?? 0), ways: w, ...(inBasket() && (L.way || w[0]?.id) !== "saved" ? { extra: caKeepHtml(o, B.keep) } : {}), way: L.way || w[0]?.id || "", online: S.online,
       ...(L.at ? { when: C.clock(L.at) } : {}) }) + after0 + after;
   }
   if (LS.thanks && LS.setup) return `<section class="ck-card">${noticeHtml(t, { level: "success", text: t("ck_st_paid") })}</section>${clAfterHtml(LS.setup.after, LS.setup.page && clPage(LS.setup.page) ? LS.setup.page : undefined, t("sample_shop"), o)}`;
-  return ckLinkHtml(linkView(), o);
+  return `${B.ended && !inBasket() ? noticeHtml(t, { level: "warning", text: t("ck_c_rate_ended"), how: t("ck_c_rate_how") }) : ""}${ckLinkHtml(linkView(), o)}`;
 }
 function page(): string {
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(address())}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
@@ -318,7 +328,7 @@ function act(a: string): void {
     if (v === "close") { if (B.first && B.plan === "offer") planWaits(); if (LS.setup && !LS.thanks && L.step === "done") { LS.answers = {}; LS.picked = clFirst(LS.setup.goods ?? []); } L.view = "link"; L.step = "review"; L.amount = null; L.typed = ""; L.tried = false; }
   }
   if (k === "toggle" && v === "payway") L.way = x;
-  if (k === "toggle" && v === "ck") { if (x === "receipt") L.receipt = !L.receipt; if (x === "receive") LS.receive = LS.setup?.receive?.[Number(a.split(":")[3])]?.name ?? ""; if (x === "terms") { LS.answers.agreed = !LS.answers.agreed; LS.newTerms = false; } if (x === "own") B.own = !B.own; if (x === "way") { B.way = a.split(":")[3] === "pickup" ? "pickup" : "delivery"; B.quote = null; } if (x === "agree") { B.agreed = !B.agreed; B.tried = false; } if (x === "keep") B.keep = !B.keep; if (x === "every") { B.every = a.split(":")[3] ?? ""; B.agreed = false; B.tried = false; } }
+  if (k === "toggle" && v === "ck") { if (x === "receipt") L.receipt = !L.receipt; if (x === "receive") LS.receive = LS.setup?.receive?.[Number(a.split(":")[3])]?.name ?? ""; if (x === "terms") { LS.answers.agreed = !LS.answers.agreed; LS.newTerms = false; } if (x === "own") { B.own = !B.own; B.ended = false; } if (x === "way") { B.way = a.split(":")[3] === "pickup" ? "pickup" : "delivery"; B.quote = null; } if (x === "agree") { B.agreed = !B.agreed; B.tried = false; } if (x === "keep") B.keep = !B.keep; if (x === "every") { B.every = a.split(":")[3] ?? ""; B.agreed = false; B.tried = false; } }
   draw();
 }
 /** What the buyer types on a link stays while the page is drawn again; nothing is sent before they go on. */

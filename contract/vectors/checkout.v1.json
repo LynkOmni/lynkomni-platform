@@ -26625,6 +26625,687 @@ null
 "out": null
 }
 ],
+"link_prices": [
+{
+"in": [
+"pay_link",
+{
+"prices": {}
+}
+],
+"out": []
+},
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"EUR": 900
+}
+}
+],
+"out": []
+},
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"eur": 900
+}
+}
+],
+"out": [
+[
+"prices",
+"amount"
+]
+]
+},
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"EUR": 0
+}
+}
+],
+"out": [
+[
+"prices",
+"amount"
+]
+]
+},
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"EUR": 1,
+"GBP": 2,
+"XAF": 3,
+"KES": 4
+}
+}
+],
+"out": [
+[
+"prices",
+"many"
+]
+]
+},
+{
+"in": [
+"donation",
+{
+"prices": {
+"EUR": 5
+}
+}
+],
+"out": [
+[
+"prices",
+"kind"
+]
+]
+},
+{
+"in": [
+"sale",
+{
+"goods": [
+{
+"ref": "a",
+"name": "a",
+"price": 1000,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 5
+}
+},
+{
+"ref": "b",
+"name": "b",
+"price": 1000,
+"least": 0,
+"most": 5
+}
+]
+}
+],
+"out": [
+[
+"prices",
+"every_item"
+]
+]
+},
+{
+"in": [
+"sale",
+{
+"goods": [
+{
+"ref": "a",
+"name": "a",
+"price": 1000,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 5
+}
+},
+{
+"ref": "b",
+"name": "b",
+"price": 1000,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 6
+}
+}
+]
+}
+],
+"out": []
+}
+],
+"link_hand": [
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"EUR": 900
+}
+},
+"EUR",
+1000,
+0,
+1000,
+null,
+null,
+null
+],
+"out": 900
+},
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"EUR": 900
+}
+},
+"EUR",
+1000,
+0,
+500,
+null,
+null,
+null
+],
+"out": null
+},
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"EUR": 900
+}
+},
+"EUR",
+1000,
+100,
+1000,
+null,
+null,
+null
+],
+"out": null
+},
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"EUR": 900
+}
+},
+"EUR",
+1000,
+100,
+500,
+null,
+null,
+null
+],
+"out": null
+},
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"EUR": 900
+}
+},
+"GBP",
+1000,
+0,
+1000,
+null,
+null,
+null
+],
+"out": null
+},
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"EUR": 900
+}
+},
+"GBP",
+1000,
+0,
+500,
+null,
+null,
+null
+],
+"out": null
+},
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"EUR": 900
+}
+},
+"GBP",
+1000,
+100,
+1000,
+null,
+null,
+null
+],
+"out": null
+},
+{
+"in": [
+"pay_link",
+{
+"prices": {
+"EUR": 900
+}
+},
+"GBP",
+1000,
+100,
+500,
+null,
+null,
+null
+],
+"out": null
+},
+{
+"in": [
+"sale",
+{
+"goods": [
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 1805
+}
+},
+{
+"ref": "b",
+"name": "b",
+"price": 250,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 225
+}
+}
+]
+},
+"EUR",
+null,
+0,
+null,
+{
+"a": 2,
+"b": 1
+},
+null,
+null
+],
+"out": 3835
+},
+{
+"in": [
+"sale",
+{
+"goods": [
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 1805
+}
+},
+{
+"ref": "b",
+"name": "b",
+"price": 250,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 225
+}
+}
+]
+},
+"EUR",
+null,
+0,
+null,
+{
+"a": 2,
+"b": 1
+},
+null,
+{
+"fee": 0
+}
+],
+"out": 3835
+},
+{
+"in": [
+"sale",
+{
+"goods": [
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 1805
+}
+},
+{
+"ref": "b",
+"name": "b",
+"price": 250,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 225
+}
+}
+]
+},
+"EUR",
+null,
+0,
+null,
+{
+"a": 2,
+"b": 1
+},
+null,
+{
+"fee": 350
+}
+],
+"out": null
+},
+{
+"in": [
+"sale",
+{
+"goods": [
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 1805
+}
+},
+{
+"ref": "b",
+"name": "b",
+"price": 250,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 225
+}
+}
+]
+},
+"EUR",
+null,
+0,
+null,
+{
+"a": 2,
+"b": 1
+},
+{
+"off_bp": 1000
+},
+null
+],
+"out": 3451
+},
+{
+"in": [
+"sale",
+{
+"goods": [
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 1805
+}
+},
+{
+"ref": "b",
+"name": "b",
+"price": 250,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 225
+}
+}
+]
+},
+"EUR",
+null,
+0,
+null,
+{
+"a": 2,
+"b": 1
+},
+{
+"off_bp": 1000
+},
+{
+"fee": 0
+}
+],
+"out": 3451
+},
+{
+"in": [
+"sale",
+{
+"goods": [
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 1805
+}
+},
+{
+"ref": "b",
+"name": "b",
+"price": 250,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 225
+}
+}
+]
+},
+"EUR",
+null,
+0,
+null,
+{
+"a": 2,
+"b": 1
+},
+{
+"off_bp": 1000
+},
+{
+"fee": 350
+}
+],
+"out": null
+},
+{
+"in": [
+"sale",
+{
+"goods": [
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 1805
+}
+},
+{
+"ref": "b",
+"name": "b",
+"price": 250,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 225
+}
+}
+]
+},
+"EUR",
+null,
+0,
+null,
+{
+"a": 2,
+"b": 1
+},
+{
+"off": 100
+},
+null
+],
+"out": null
+},
+{
+"in": [
+"sale",
+{
+"goods": [
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 1805
+}
+},
+{
+"ref": "b",
+"name": "b",
+"price": 250,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 225
+}
+}
+]
+},
+"EUR",
+null,
+0,
+null,
+{
+"a": 2,
+"b": 1
+},
+{
+"off": 100
+},
+{
+"fee": 0
+}
+],
+"out": null
+},
+{
+"in": [
+"sale",
+{
+"goods": [
+{
+"ref": "a",
+"name": "a",
+"price": 1999,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 1805
+}
+},
+{
+"ref": "b",
+"name": "b",
+"price": 250,
+"least": 0,
+"most": 5,
+"prices": {
+"EUR": 225
+}
+}
+]
+},
+"EUR",
+null,
+0,
+null,
+{
+"a": 2,
+"b": 1
+},
+{
+"off": 100
+},
+{
+"fee": 350
+}
+],
+"out": null
+}
+],
 "link_receive": [
 {
 "in": [

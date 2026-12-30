@@ -1464,7 +1464,14 @@ function cdDesk(): CartDemo {
   if (CARTD?.key !== key) CARTD = { key, desk: new (late<typeof CartDemo>("CartDemo"))(CATALOG.map((p) => ({ name: p.name, price: p.price })), paymentOptions(pack(), true).map((w) => w.id), { codes: i > 0, plans: i > 1, domain: i > 2 }) };
   return CARTD.desk;
 }
-const cdLook = (): CpLook => ({ t, esc, lang: mdLook().lang, dir: mdLook().dir, icon: (id) => icon(id, "ic fwd"), money: (n) => money(n), num: mdLook().num, decimals: mdDecimals(), online: online(), day: (iso) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(new Date(`${iso}T00:00:00Z`)),
+/** The currencies a price may be set in by hand: those of the country packs, by their name in the reader's language. */
+let CDM: { key: string; list: { id: string; label: string }[] } | null = null;
+function cdMoney(): { id: string; label: string }[] {
+  const own = pack().currency, key = `${own}|${locale()}`; if (CDM?.key === key) return CDM.list; const names = new Intl.DisplayNames([locale()], { type: "currency" });
+  const ids = [...new Set(Object.values(DATA.packs as unknown as Record<string, { currency: string }>).map((p) => p.currency))].filter((c) => c && c !== own);
+  CDM = { key, list: ids.map((id) => ({ id, label: `${names.of(id) ?? id} (${id})` })).sort((a, b) => a.label.localeCompare(b.label, locale())) }; return CDM.list;
+}
+const cdLook = (): CpLook => ({ t, esc, currencies: cdMoney(), lang: mdLook().lang, dir: mdLook().dir, icon: (id) => icon(id, "ic fwd"), money: (n) => money(n), num: mdLook().num, decimals: mdDecimals(), online: online(), day: (iso) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(new Date(`${iso}T00:00:00Z`)),
   hints: { amount: hintFor("amount", t, locale()), about: t("ckd_hint"), number: new Intl.NumberFormat(locale()).format(10) }, wayName: (id) => paymentOptions(pack(), true).find((w) => w.id === id)?.label ?? id });
 function storefrontCart(): string {
   if (!lateReady()) { whenLate(() => draw()); return `${sfBar(t("it_pay_links"), "view:storefront")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
