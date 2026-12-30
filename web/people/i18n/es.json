@@ -102,7 +102,7 @@
   "pp_w_long": "Este mensaje es demasiado largo.",
   "pp_w_many": "Puede escribir a 20 personas nuevas al día. Inténtelo mañana.",
   "pp_w_now": "Esto no funcionó ahora.",
-  "pp_w_offline": "Esto necesita Internet.",
+  "pp_w_offline": "Esto necesita internet.",
   "pp_w_person": "Nadie tiene este nombre de usuario.",
   "pp_w_wait": "{name} tiene que decir sí primero.",
   "pp_waiting": "Esperando el sí de {name}",

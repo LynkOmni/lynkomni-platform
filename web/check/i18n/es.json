@@ -229,7 +229,7 @@
   "kw_compare": "Sus flujos lado a lado",
   "kw_control": "Tiene el control",
   "kw_cost": "Pagado por comprobaciones de socios",
-  "kw_err_row": "Rellena la empresa, quién la tiene y una parte como 25 o 12.5.",
+  "kw_err_row": "Rellene la empresa, quién la tiene y una parte como 25 o 12.5.",
   "kw_err_sum": "Las partes de {company} suman más del 100 %.",
   "kw_few": "Se muestra desde {n} comprobaciones terminadas.",
   "kw_links_none": "No hay comprobaciones conectadas.",

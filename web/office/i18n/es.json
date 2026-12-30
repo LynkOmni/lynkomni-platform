@@ -3584,7 +3584,7 @@
   "cw_name_hidden": "Usted no ve quién pregunta.",
   "cw_name_shown": "Le han elegido. El cliente es {name}.",
   "cw_nb_give": "Entregarlas a un dispositivo cercano",
-  "cw_nb_note": "Un dispositivo cercano puede llevar estas respuestas a Internet. No puede leerlas.",
+  "cw_nb_note": "Un dispositivo cercano puede llevar estas respuestas a internet. No puede leerlas.",
   "cw_nb_ok": "Entregadas: {n}. Solo cuentan como enviadas cuando LynkOmni las tiene.",
   "cw_nb_with": "Con un dispositivo cercano",
   "cw_never_translated": "Nunca se traduce",

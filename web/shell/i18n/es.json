@@ -456,7 +456,7 @@
   "emp_printer_paper_low": "Poco papel",
   "emp_printer_ready": "Impresora lista",
   "emp_reason_no_way_to_use": "Ese dispositivo no tiene pantalla táctil ni teclas.",
-  "emp_reason_plan_limit": "Su plan está completo. Desconecta un dispositivo o añada uno.",
+  "emp_reason_plan_limit": "Su plan está completo. Desconecte un dispositivo o añada uno.",
   "emp_reason_screen_too_small": "La pantalla de ese dispositivo es demasiado pequeña.",
   "emp_sandbox": "Pruebas",
   "emp_sandbox_back_online": "Entorno de prueba: volver a ponerlo en línea",

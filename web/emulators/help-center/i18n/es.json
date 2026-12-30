@@ -156,7 +156,7 @@
   "hp_a_offline_b1": "Una venta nunca se bloquea, y el efectivo siempre se acepta donde se cobra en persona. Un pago electrónico solo cuenta cuando el proveedor lo confirma.",
   "hp_a_offline_s": "Sí. Las ventas se guardan de forma segura en el dispositivo y se envían en cuanto vuelve la conexión.",
   "hp_a_offline_t": "¿Puedo seguir vendiendo sin internet?",
-  "hp_a_offline_w": "vender sin conexión / no hay Internet / se cayó Internet / sin conexión",
+  "hp_a_offline_w": "vender sin conexión / no hay internet / se cayó Internet / sin conexión",
   "hp_a_outside_sign_in_b1": "LynkOmni nunca toma de ellos su nombre de usuario ni su edad. Estas opciones no se ofrecen en dispositivos compartidos del personal ni en teléfonos básicos.",
   "hp_a_outside_sign_in_s": "Sí. Igualmente confirma su número de teléfono con su propio código y elige su propio nombre de usuario.",
   "hp_a_outside_sign_in_t": "¿Puedo continuar con Google, Microsoft o Apple?",

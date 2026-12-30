@@ -74,7 +74,7 @@
   "sb_now": "¿Cuánto paga hoy por sus herramientas?",
   "sb_now_less": "Este conjunto cuesta {amount} menos.",
   "sb_now_more": "Este conjunto cuesta {amount} más.",
-  "sb_offline": "Conéctese a Internet para cambiar sus planes. Estos son los últimos precios conocidos.",
+  "sb_offline": "Conéctese a internet para cambiar sus planes. Estos son los últimos precios conocidos.",
   "sb_on": "LynkSaver {n}: usted ahorra {amount} ({pct})",
   "sb_one": "LynkSaver 1: uno más para ahorrar",
   "sb_owner": "Solo el propietario y el responsable de facturación pueden ver y cambiar esto.",
