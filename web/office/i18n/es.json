@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añada todas las cuentas que necesite: escriba una por fila, añada filas o péguelas desde una hoja de cálculo.",
@@ -14337,6 +14337,27 @@
   "whm_holds": "Contiene",
   "whm_rule": "Cada marca es un almacén o una tienda. Una línea discontinua es mercancía enviada que aún no se ha recibido por completo.",
   "whm_title": "Almacenes en el mapa",
-  "whm_way": "En camino hacia aquí: {in}. En camino desde aquí: {out}."
+  "whm_way": "En camino hacia aquí: {in}. En camino desde aquí: {out}.",
+  "dp_block": "Bloquear esta dirección",
+  "dp_block_rule": "Ninguna clave de esta aplicación funciona desde estas direcciones.",
+  "dp_blocked_list": "Direcciones bloqueadas",
+  "dp_did": "Quién cambió qué",
+  "dp_did_rule": "Cada cambio en esta aplicación, sus claves, su equipo y sus direcciones. Se guarda un año.",
+  "dp_log_out": "Registro de solicitudes en su propio servidor",
+  "dp_log_rule": "Allí van el número, la hora, el permiso y la respuesta de cada solicitud, nunca su contenido.",
+  "dp_new_pass": "Su nuevo pase",
+  "dp_pass": "Crear un pase corto",
+  "dp_pass_ready": "El pase está listo.",
+  "dp_pass_rule": "Un pase hace parte de lo que hace su clave y termina solo. Déselo a un programa en lugar de la clave.",
+  "dp_safe": "Revisión de seguridad",
+  "dp_safe_idle": "Sin usar durante {n} días. Deténgala si nada la necesita.",
+  "dp_safe_many": "Usada desde {n} direcciones en un día. Reemplácela si no son todas suyas.",
+  "dp_safe_networks": "Funciona desde cualquier dirección. Permita solo las de sus propios servidores.",
+  "dp_safe_ok": "Todas las claves reales están en orden.",
+  "dp_step_not": "No se llegó",
+  "dp_step_yes": "La autorización del negocio",
+  "dp_steps": "Qué se comprobó, por orden",
+  "dp_x_address_blocked": "Esta dirección está bloqueada. El propietario de la aplicación puede quitarla de la lista.",
+  "dp_x_body_too_big": "El contenido es demasiado grande o tiene demasiados niveles. Envíe menos en cada solicitud."
  }
 }

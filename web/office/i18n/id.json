@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Klaim diterima dalam 90 hari setelah kegiatan.",
   "prt_why_twice": "Ini sudah ada.",
   "tl_waiting_pay": "Penjualan yang masih menunggu pembayaran: {n}",
-  "vt_read_it": "Sudah saya baca"
+  "vt_read_it": "Sudah saya baca",
+  "dp_block": "Blokir alamat ini",
+  "dp_block_rule": "Tidak ada kunci aplikasi ini yang berfungsi dari daftar ini.",
+  "dp_blocked_list": "Alamat yang diblokir",
+  "dp_did": "Siapa mengubah apa",
+  "dp_did_rule": "Setiap perubahan pada aplikasi ini, kunci, tim, dan alamatnya. Disimpan selama satu tahun.",
+  "dp_log_out": "Log permintaan di server Anda sendiri",
+  "dp_log_rule": "Nomor, waktu, izin, dan jawaban setiap permintaan dikirim ke sana, isinya tidak pernah.",
+  "dp_new_pass": "Pas baru Anda",
+  "dp_pass": "Buat pas singkat",
+  "dp_pass_ready": "Pas sudah siap.",
+  "dp_pass_rule": "Pas melakukan sebagian dari yang dilakukan kuncinya dan berakhir sendiri. Berikan pas ini ke program, bukan kuncinya.",
+  "dp_safe": "Pemeriksaan keamanan",
+  "dp_safe_idle": "Tidak dipakai selama {n} hari. Hentikan jika tidak ada yang membutuhkannya.",
+  "dp_safe_many": "Dipakai dari {n} alamat dalam satu hari. Ganti jika tidak semuanya milik Anda.",
+  "dp_safe_networks": "Berfungsi dari setiap alamat. Izinkan hanya alamat server Anda sendiri.",
+  "dp_safe_ok": "Semua kunci asli beres.",
+  "dp_step_not": "Tidak tercapai",
+  "dp_step_yes": "Persetujuan bisnis",
+  "dp_steps": "Yang diperiksa, berurutan",
+  "dp_x_address_blocked": "Alamat ini diblokir. Pemilik aplikasi dapat menghapusnya dari daftar.",
+  "dp_x_body_too_big": "Isinya terlalu besar atau bersarang terlalu dalam. Kirim lebih sedikit dalam satu permintaan."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -14337,6 +14337,27 @@
   "whm_holds": "Contiene",
   "whm_rule": "Ogni segno è un magazzino o un negozio. Una linea tratteggiata è merce spedita e non ancora ricevuta del tutto.",
   "whm_title": "I magazzini sulla mappa",
-  "whm_way": "In arrivo: {in}. In partenza: {out}."
+  "whm_way": "In arrivo: {in}. In partenza: {out}.",
+  "dp_block": "Blocca questo indirizzo",
+  "dp_block_rule": "Nessuna chiave di questa app funziona da questi indirizzi.",
+  "dp_blocked_list": "Indirizzi bloccati",
+  "dp_did": "Chi ha cambiato cosa",
+  "dp_did_rule": "Ogni modifica a questa app, alle sue chiavi, al suo team e ai suoi indirizzi. Conservata per un anno.",
+  "dp_log_out": "Registro delle richieste sul suo server",
+  "dp_log_rule": "Numero, ora, autorizzazione e risposta di ogni richiesta arrivano lì, mai il suo contenuto.",
+  "dp_new_pass": "Il suo nuovo pass",
+  "dp_pass": "Crea un pass breve",
+  "dp_pass_ready": "Il pass è pronto.",
+  "dp_pass_rule": "Un pass fa una parte di ciò che fa la sua chiave e finisce da solo. Lo dia a un programma al posto della chiave.",
+  "dp_safe": "Controllo di sicurezza",
+  "dp_safe_idle": "Non usata da {n} giorni. La fermi se non serve a nulla.",
+  "dp_safe_many": "Usata da {n} indirizzi in un giorno. La sostituisca se non sono tutti Suoi.",
+  "dp_safe_networks": "Funziona da ogni indirizzo. Consenta solo quelli dei Suoi server.",
+  "dp_safe_ok": "Tutte le chiavi reali sono in ordine.",
+  "dp_step_not": "Non raggiunto",
+  "dp_step_yes": "Il consenso dell'azienda",
+  "dp_steps": "Che cosa è stato controllato, in ordine",
+  "dp_x_address_blocked": "Questo indirizzo è bloccato. Il proprietario dell'app può toglierlo dall'elenco.",
+  "dp_x_body_too_big": "Il contenuto è troppo grande o ha troppi livelli. Invii meno in una sola richiesta."
  }
 }

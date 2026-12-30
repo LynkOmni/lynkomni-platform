@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -14337,6 +14337,27 @@
   "whm_holds": "Ó ní",
   "whm_rule": "Àmì kọ̀ọ̀kan jẹ́ ilé ìpamọ́ tàbí ilé ìtajà. Ìlà tó gé ni ọjà tí a ti fi ránṣẹ́ tí a kò tíì gba gbogbo rẹ̀.",
   "whm_title": "Àwọn ilé ìpamọ́ lórí àwòrán ilẹ̀",
-  "whm_way": "Ó ń bọ̀ wá síbí: {in}. Ó ń kúrò níbí: {out}."
+  "whm_way": "Ó ń bọ̀ wá síbí: {in}. Ó ń kúrò níbí: {out}.",
+  "dp_block": "Dí àdírẹ́sì yìí",
+  "dp_block_rule": "Kò sí kọ́kọ́rọ́ ètò yìí tó ń ṣiṣẹ́ láti àwọn àdírẹ́sì wọ̀nyí.",
+  "dp_blocked_list": "Àwọn àdírẹ́sì tí a dí",
+  "dp_did": "Ta ló yí kí ni padà",
+  "dp_did_rule": "Gbogbo àyípadà sí ètò yìí, àwọn kọ́kọ́rọ́, ẹgbẹ́ àti àdírẹ́sì rẹ̀. A ń tọ́jú rẹ̀ fún ọdún kan.",
+  "dp_log_out": "Àkọsílẹ̀ ìbéèrè lórí sáfà tiyín",
+  "dp_log_rule": "Nọ́ńbà, àkókò, ìyọ̀ǹda àti ìdáhùn ìbéèrè kọ̀ọ̀kan ń lọ síbẹ̀, ohun inú rẹ̀ kì í lọ rárá.",
+  "dp_new_pass": "Ìwé àṣẹ yín tuntun",
+  "dp_pass": "Ṣe ìwé àṣẹ kúkúrú",
+  "dp_pass_ready": "Ìwé àṣẹ ti ṣetán.",
+  "dp_pass_rule": "Ìwé àṣẹ ń ṣe apá kan ohun tí kọ́kọ́rọ́ rẹ̀ ń ṣe, ó sì ń parí fúnra rẹ̀. Ẹ fún ètò ní èyí dípò kọ́kọ́rọ́.",
+  "dp_safe": "Àyẹ̀wò ààbò",
+  "dp_safe_idle": "A kò lò ó fún ọjọ́ {n}. Ẹ dá a dúró bí ohunkóhun kò bá nílò rẹ̀.",
+  "dp_safe_many": "A lò ó láti àdírẹ́sì {n} ní ọjọ́ kan. Ẹ pààrọ̀ rẹ̀ bí gbogbo wọn kò bá jẹ́ tiyín.",
+  "dp_safe_networks": "Ó ń ṣiṣẹ́ láti gbogbo àdírẹ́sì. Ẹ gba ti àwọn sáfà tiyín nìkan láàyè.",
+  "dp_safe_ok": "Gbogbo kọ́kọ́rọ́ gidi wà létòlétò.",
+  "dp_step_not": "Kò dé ibẹ̀",
+  "dp_step_yes": "Ìfọwọ́sí ilé iṣẹ́ náà",
+  "dp_steps": "Ohun tí a yẹ̀ wò, ní títẹ̀lé ara wọn",
+  "dp_x_address_blocked": "A ti dí àdírẹ́sì yìí. Olówó ètò náà lè yọ ọ́ kúrò nínú àkójọ.",
+  "dp_x_body_too_big": "Àkóónú náà ti tóbi jù tàbí ó ní ìpele púpọ̀ jù. Ẹ fi èyí tó kéré ránṣẹ́ nínú ìbéèrè kan."
  }
 }

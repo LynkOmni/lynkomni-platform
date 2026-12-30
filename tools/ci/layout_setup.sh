@@ -21,7 +21,7 @@ else
   cp -r /usr/share/fonts/opentype/noto "$CACHE/fonts/noto-cjk"
 fi
 
-retry pip install -q "playwright==${PLAYWRIGHT_VERSION}"
+retry pip install -q "playwright==${PLAYWRIGHT_VERSION}" pillow==12.3.0   # pillow: the sample pictures of tests.test_map_screens (tools/picture_samples.py)
 retry python -m playwright install chromium            # kept in ~/.cache/ms-playwright, which the CI cache also restores
 if ! python -c "from playwright.sync_api import sync_playwright as s; p = s().start(); p.chromium.launch().close(); p.stop()"; then
   retry sudo env "PATH=$PATH" python -m playwright install-deps chromium

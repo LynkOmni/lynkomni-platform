@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "5cd7a766e31f5a401289075d232ce7c2838d62d82222c8498bd1e15060c5815d",
  "texts": {
   "dc_all": "Todas las páginas en un archivo, para herramientas de IA",
   "dc_answer": "Respuesta",
@@ -197,6 +197,16 @@
   "dc_x_wrong_fields": "Faltan campos, o algunos son incorrectos o no se conocen aquí. Mire la lista de campos de este permiso.",
   "dc_x_wrong_method": "En esta dirección, GET lee, POST crea y PATCH cambia un registro.",
   "dc_x_wrong_network": "La clave no se permite desde esta red. Añada la dirección a la clave.",
-  "dc_yes": "Sí"
+  "dc_yes": "Sí",
+  "dc_c_did_rule": "Cada cambio en esta aplicación, sus claves, su equipo y sus direcciones. Se guarda un año.",
+  "dc_c_log_rule": "Allí van el número, la hora, el permiso y la respuesta de cada solicitud, nunca su contenido.",
+  "dc_c_pass_rule": "Un pase hace parte de lo que hace su clave y termina solo. Déselo a un programa en lugar de la clave.",
+  "dc_kit_5": "Empiece con un proyecto pequeño que ya funciona. Su carpeta contiene el kit, el programa y su clave de práctica.",
+  "dc_kit_6": "Abra esa carpeta en su editor de código. La tienda de práctica y su programa se inician juntos desde ahí.",
+  "dc_kit_7": "Puede fijar un proxy, otro límite de tiempo para una sola llamada y una función que se entera de cada intento.",
+  "dc_kit_8": "También hay una extensión para su editor de código. Muestra cada solicitud de su programa y señala una clave escrita en el código.",
+  "dc_lim_2": "Cada respuesta a una clave real dice cuántas solicitudes quedan hoy: RateLimit-Remaining.",
+  "dc_x_address_blocked": "Esta dirección está bloqueada. El propietario de la aplicación puede quitarla de la lista.",
+  "dc_x_body_too_big": "El contenido es demasiado grande o tiene demasiados niveles. Envíe menos en cada solicitud."
  }
 }

@@ -399,7 +399,7 @@ RAW = r"""() => {
   const walk = (n) => {
     for (const c of n.childNodes) {
       if (c.nodeType === 3) {
-        const p = c.parentElement; if (!p || !p.getClientRects().length || p.closest('script, style, code, input, textarea, .sr')) continue;
+        const p = c.parentElement; if (!p || !p.getClientRects().length || p.closest('script, style, code, pre[class$="-code"], input, textarea, .sr')) continue;   // a code sample in COPY's box is code
         for (const m of (c.textContent || '').match(re) || []) bad.add(m);
       } else if (c.nodeType === 1) {
         walk(c);

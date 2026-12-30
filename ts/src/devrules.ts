@@ -65,7 +65,7 @@ export function devNextTry(first: number, tries: number): number | null {
 export function devClean(v: unknown): unknown {
   if (Array.isArray(v)) return v.map(devClean);
   if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, (DEVELOPERS.logs.never as readonly string[]).includes(k.toLowerCase().replace(/-/g, "_")) ? "hidden" : devClean(x)]));
-  return typeof v === "string" && /lk_(test|live)_|lkwh_/.test(v) ? "hidden" : v;
+  return typeof v === "string" && /lk_(test|live|pass)_|lkwh_/.test(v) ? "hidden" : v;
 }
 export const devCost = (units: number, included: number, per1000: number, discountBps = 0): number => { const top = BigInt(Math.max(0, units - included)) * BigInt(per1000) * BigInt(10000 - discountBps), den = 10_000_000n; return Number((2n * top + den) / (2n * den)); };
 export const devCrossed = (before: number, after: number, limit: number | null): number[] => (limit ? DEVELOPERS.alerts_percent.filter((p) => before * 100 < p * limit && p * limit <= after * 100) : []);

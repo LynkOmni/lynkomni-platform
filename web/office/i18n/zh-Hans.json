@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "申请须在活动后 90 天内提交。",
   "prt_why_twice": "此项已存在。",
   "tl_waiting_pay": "仍在等待付款的销售：{n}",
-  "vt_read_it": "我看过了"
+  "vt_read_it": "我看过了",
+  "dp_block": "阻止此地址",
+  "dp_block_rule": "此应用的任何密钥都无法从这些地址使用。",
+  "dp_blocked_list": "已阻止的地址",
+  "dp_did": "谁更改了什么",
+  "dp_did_rule": "此应用及其密钥、团队和地址的每一次更改。保留一年。",
+  "dp_log_out": "发送到您自己服务器的请求日志",
+  "dp_log_rule": "每个请求的编号、时间、权限和回答都会发送到那里，绝不发送其内容。",
+  "dp_new_pass": "您的新通行证",
+  "dp_pass": "创建短期通行证",
+  "dp_pass_ready": "通行证已就绪。",
+  "dp_pass_rule": "通行证只能做其密钥的一部分事情，并会自动失效。请把它而不是密钥交给程序。",
+  "dp_safe": "安全检查",
+  "dp_safe_idle": "已有{n}天未使用。如果没有程序需要，请停用。",
+  "dp_safe_many": "一天内从{n}个地址使用过。如果不全是您的，请更换。",
+  "dp_safe_networks": "可从任何地址使用。请只允许您自己服务器的地址。",
+  "dp_safe_ok": "所有正式密钥都正常。",
+  "dp_step_not": "未到达",
+  "dp_step_yes": "商家的同意",
+  "dp_steps": "按顺序检查的内容",
+  "dp_x_address_blocked": "此地址已被阻止。应用的所有者可以将其从列表中移除。",
+  "dp_x_body_too_big": "内容过大或嵌套过深。请在一次请求中少发一些。"
  }
 }

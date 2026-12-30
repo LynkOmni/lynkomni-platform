@@ -514,9 +514,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "b34f9611ed2169052f08266dc85514f24a676057905896f0cb935f5ee0ab1173",
-   "retranslated": 192,
-   "texts": 192
+   "fingerprint": "05a351c548e2e7d0f126cbb2578ffb113dc819deead3b1d78b50f86c26acbfc0",
+   "retranslated": 202,
+   "texts": 202
   },
   "email": {
    "checks": [
@@ -1354,9 +1354,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "304f75ea308136e370004da79a0936a297eb1faa97def2c806e44021df57227f",
-   "retranslated": 14332,
-   "texts": 14332
+   "fingerprint": "2a9e158e647b072aa26d857ee53855c4941c94d850aec7ceb3ebddc23dcf5906",
+   "retranslated": 14353,
+   "texts": 14353
   },
   "order-board": {
    "checks": [

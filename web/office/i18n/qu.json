@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Mañakuykunaqa rurayta 90 p'unchawkunapim chaskikun.",
   "prt_why_twice": "Kayqa kanñam.",
   "tl_waiting_pay": "Qhatuykuna pagota suyaykuq: {n}",
-  "vt_read_it": "Ñawincharqanim"
+  "vt_read_it": "Ñawincharqanim",
+  "dp_block": "Kay direccionta harkay",
+  "dp_block_rule": "Kay direccionkunamantaqa manam kay aplicacionpa ima llavenpas llamkanchu.",
+  "dp_blocked_list": "Harkasqa direccionkuna",
+  "dp_did": "Pi imata tikrarqa",
+  "dp_did_rule": "Kay aplicacionpi, llavenkunapi, equiponpi, direccionninkunapipas sapa tikray. Huk wata waqaychasqa.",
+  "dp_log_out": "Mañakuykunapa qillqan kikiykipa servidorniykipi",
+  "dp_log_rule": "Sapa mañakuypa yupaynin, pachan, saqillaynin, kutichiyninpas chayman rin, ukhunpi kaqqa mana haykaqpas.",
+  "dp_new_pass": "Musuq paseyki",
+  "dp_pass": "Pisi pacha pase ruway",
+  "dp_pass_ready": "Paseqa listo kachkan.",
+  "dp_pass_rule": "Paseqa llavenpa wakin ruwayninta ruwan, kikinmantataq tukukun. Programaman llavepa rantinpi quy.",
+  "dp_safe": "Allin waqaychasqa kayninta qaway",
+  "dp_safe_idle": "{n} punchawña mana llamkachisqachu. Mana imapaqpas necesitasqa kaptinqa sayachiy.",
+  "dp_safe_many": "Huk punchawllapi {n} direccionmanta llamkachisqa. Mana llapan qampa kaptinqa huk llavewan tikray.",
+  "dp_safe_networks": "Lliw direccionmantam llamkan. Kikiykipa servidorniykikunallata saqiy.",
+  "dp_safe_ok": "Lliw chiqap llavekuna allinmi kachkan.",
+  "dp_step_not": "Manam chayarqanchu",
+  "dp_step_yes": "Negociopa arininnin",
+  "dp_steps": "Imakuna qawasqa, ordenninpi",
+  "dp_x_address_blocked": "Kay direccionqa harkasqam. Aplicacionpa dueñonmi listamanta hurquyta atin.",
+  "dp_x_body_too_big": "Contenidoqa nishu hatunmi utaq nishu ukhunchasqam. Huk mañakuypi aswan pisillata kachay."
  }
 }

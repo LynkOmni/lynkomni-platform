@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Ana karɓar buƙatu cikin kwanaki 90 bayan aikin.",
   "prt_why_twice": "Wannan ya riga ya kasance.",
   "tl_waiting_pay": "Sayarwar da ke jiran biya: {n}",
-  "vt_read_it": "Na karanta"
+  "vt_read_it": "Na karanta",
+  "dp_block": "Toshe wannan adireshin",
+  "dp_block_rule": "Babu maɓallin wannan manhajar da ke aiki daga waɗannan adireshin.",
+  "dp_blocked_list": "Adireshin da aka toshe",
+  "dp_did": "Wa ya canja me",
+  "dp_did_rule": "Kowane canji ga wannan manhajar, maɓallanta, ƙungiyarta da adireshinta. Ana ajiye shi shekara ɗaya.",
+  "dp_log_out": "Rikodin buƙatu a sabarka",
+  "dp_log_rule": "Lamba, lokaci, izini da amsar kowace buƙata suna zuwa can, amma ba a taɓa aika abin da ke cikinta ba.",
+  "dp_new_pass": "Sabon izininka",
+  "dp_pass": "Yi gajeren izini",
+  "dp_pass_ready": "Izinin ya shirya.",
+  "dp_pass_rule": "Izini yana yin wani ɓangare na abin da maɓallinsa yake yi kuma yana ƙarewa da kansa. Ba da shi ga shiri maimakon maɓallin.",
+  "dp_safe": "Binciken tsaro",
+  "dp_safe_idle": "Ba a yi amfani da shi ba har kwanaki {n}. Dakatar da shi idan babu abin da ke buƙatarsa.",
+  "dp_safe_many": "An yi amfani da shi daga adireshi {n} a rana ɗaya. Canza shi idan ba duka naku ba ne.",
+  "dp_safe_networks": "Yana aiki daga kowane adireshi. Ba da izini ga na sabobin ku kawai.",
+  "dp_safe_ok": "Duk maɓallan gaske suna daidai.",
+  "dp_step_not": "Ba a kai ba",
+  "dp_step_yes": "Yardar kasuwancin",
+  "dp_steps": "Abin da aka bincika, bisa tsari",
+  "dp_x_address_blocked": "An toshe wannan adireshin. Mai manhajar zai iya cire shi daga jerin.",
+  "dp_x_body_too_big": "Abun da ke ciki ya yi girma ko ya yi zurfi da yawa. Aika kaɗan a buƙata ɗaya."
  }
 }

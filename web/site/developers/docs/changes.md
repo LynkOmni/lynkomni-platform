@@ -6,7 +6,8 @@ Nothing here asks you to change your code.
 
 | Product | What it is | New |
 |---|---|---|
-| LynkAPI | Error | maintenance |
+| LynkAPI | Error | address_blocked, body_too_big, maintenance |
+| LynkAPI | Ready-made kits | csharp 1.1.0, go 1.1.0, java 1.1.0, javascript 1.1.0, php 1.1.0, python 1.1.0, ruby 1.1.0 |
 | LynkAcademy | Field | academy:courses.read (6), academy:courses.write (3), academy:courses.write lessons (3), academy:learners.read (7), academy:results.read (10) |
 | LynkAcademy | Notice | CertificateIssued, CourseCompleted |
 | LynkBet | Field | bet:bets.read (13), bet:payouts.read (6), bet:referrals.read (7), bet:settlements.read (9), bet:shops.read (4), bet:tickets.read (4) |

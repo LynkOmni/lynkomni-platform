@@ -70,15 +70,32 @@ export function docKit(lang: string, part: "kit" | "box", host = ""): string {
     default: { const top = `import { LynkOmni } from "./lynkomni.mjs";\n\nconst kit = new LynkOmni(${host ? `{ base: "${host}" }` : ""});\n`; return box ? `${top}const box = kit.outbox("changes.json");\nbox.put("POST", "/v1/pos/catalog", { ${soap} });\nconst sent = await box.send();\nconsole.log(sent.accepted.length, sent.waiting, sent.refused);` : `${top}for await (const product of kit.pos.catalog.each()) console.log(product.name, product.price_minor);\nconsole.log((await kit.pos.catalog.make({ ${soap} })).id);`; }
   }
 }
+/** What a kit lets you set: a proxy, a watcher that is told of every try, and another limit for one call. */
+export function docSet(lang: string, host = ""): string {
+  switch (lang) {
+    case "C#": return `using LynkOmni;\n\nvar kit = new LynkOmniClient(new() {${host ? `\n  Base = "${host}",` : ""}\n  Proxy = Environment.GetEnvironmentVariable("MY_PROXY") ?? "",\n  Watch = (tried) => Console.WriteLine($"{tried.Method} {tried.Path} {tried.Status} {tried.Ms} ms"),\n});\nvar quick = kit.With((x) => x with { Timeout = TimeSpan.FromSeconds(5), Tries = 2 });\nvar page = await quick.Pos.Catalog.ListAsync();\nConsole.WriteLine(page["records"]!.AsArray().Count);`;
+    case "Go": return `package main\n\nimport (\n\t"context"\n\t"fmt"\n\t"os"\n\t"time"\n\n\tlynkomni "lynkomni.com/kit"\n)\n\nfunc main() {\n\tkit, err := lynkomni.New(lynkomni.Options{${host ? `\n\t\tBase:  "${host}",` : ""}\n\t\tProxy: os.Getenv("MY_PROXY"),\n\t\tWatch: func(t lynkomni.Tried) { fmt.Println(t.Method, t.Path, t.Status, t.Took.Milliseconds(), "ms") },\n\t})\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tquick, err := kit.With(func(o *lynkomni.Options) { o.Timeout, o.Tries = 5*time.Second, 2 })\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tpage, err := quick.Pos.Catalog.List(context.Background(), nil)\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tfmt.Println(len(page.Records))\n}`;
+    case "Java": return `import java.util.List;\n\nclass Example {\n  public static void main(String[] args) {\n    var kit = new LynkOmni(new LynkOmni.Options()${host ? `.base("${host}")` : ""}\n        .proxy(System.getenv("MY_PROXY"))\n        .watch((t) -> System.out.println(t.method() + " " + t.path() + " " + t.status() + " " + t.ms() + " ms")));\n    var quick = kit.with((o) -> o.timeoutMs(5000).tries(2));\n    System.out.println(((List<?>) quick.pos.catalog.list().get("records")).size());\n  }\n}`;
+    case "PHP": return `<?php\nrequire "lynkomni.php";\n\n$kit = new LynkOmni\\Client(${host ? `\n  base: "${host}",` : ""}\n  proxy: getenv("MY_PROXY") ?: "",\n  watch: function (array $tried) { echo "{$tried["method"]} {$tried["path"]} {$tried["status"]} {$tried["ms"]} ms\\n"; },\n);\n$page = $kit->with(timeoutS: 5, tries: 2)->pos->catalog->list();\necho count($page["records"]), "\\n";`;
+    case "Python": return `import os\n\nfrom lynkomni import LynkOmni\n\nkit = LynkOmni(${host ? `\n    base="${host}",` : ""}\n    proxy=os.environ.get("MY_PROXY", ""),\n    watch=lambda tried: print(tried["method"], tried["path"], tried["status"], tried["ms"], "ms"),\n)\npage = kit.with_(timeout_s=5, tries=2).pos.catalog.list()\nprint(len(page["records"]))`;
+    case "Ruby": return `require "./lynkomni"\n\nkit = LynkOmni::Client.new(${host ? `\n  base: "${host}",` : ""}\n  proxy: ENV["MY_PROXY"].to_s,\n  watch: ->(tried) { puts "#{tried[:method]} #{tried[:path]} #{tried[:status]} #{tried[:ms]} ms" }\n)\npage = kit.with(timeout_s: 5, tries: 2).pos.catalog.list\nputs page["records"].size`;
+    default: return `import { LynkOmni } from "./lynkomni.mjs";\n\nconst kit = new LynkOmni({${host ? `\n  base: "${host}",` : ""}\n  proxy: process.env.MY_PROXY ?? "",\n  watch: (tried) => console.log(tried.method, tried.path, tried.status, tried.ms, "ms"),\n});\nconst page = await kit.with({ timeoutMs: 5000, tries: 2 }).pos.catalog.list();\nconsole.log(page.records.length);`;
+  }
+}
+/** The commands that make a small project and run it: catalog/sdk.v1.json "samples". */
+export const docSample = (lang: string): string => { const m = DEVDOCS.samples as Record<string, string>; return m[lang] ?? m["JavaScript"]!; };
 /** What a business puts on its own page; the address with its fingerprint stands in the guide beside each file. */
 /** The quote mark of an example, so the page's own check never reads an example as something it loads. */
 const DOC_QUOTE = '"';
 const DOC_ON_SITE: Record<string, string> = {
+  pass: `curl -X POST "https://api.lynkomni.com${DEVELOPERS.watch.pass.path}" \\\n  -H "Authorization: Bearer $LYNKOMNI_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"scopes":["pos:sales.read"],"minutes":15}'\n\n{"pass":"${DEVELOPERS.watch.pass.prefix}...","scopes":["pos:sales.read"],"ends":"2026-12-29T14:15:00Z"}`,
+  log: `{"type":"requests","app":"app_...","live":true,"sequence":7,"requests":[\n  {"request_id":"req_...","at":"2026-12-29T14:02:11Z","method":"GET","permission":"pos:sales.read","status":200,"reason":null,"ms":38,\n   "key_id":"...","business":"...","place":null,"address":"203.0.113.7"}]}`,
   own: `curl -X POST "https://api.lynkomni.com${DEVELOPERS.more.own.path}" \\\n  -H "Authorization: Bearer $LYNKOMNI_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"name":"report.sent","about":"sample-1"}'`,
   window: `<a href=${DOC_QUOTE}https://pay.lynkomni.com/link#..." data-lynk>Pay</a>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/window/lynk-window.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/window/README.md`,
   tracker: `<lynk-tracker src="/my-orders/1042/tracker"></lynk-tracker>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/tracker/README.md`,
   rates: `<lynk-rates src="/rates"></lynk-rates>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/rates/lynk-rates.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/rates/README.md`,
 };
+const DOC_EDITOR = "code --install-extension lynkomni.vsix\n\nhttps://lynkomni.com/developers/editor/README.md";
 const DOC_AGENT = `{\n  "mcpServers": {\n    "lynkomni": { "command": "lynkdev", "args": ["door"] },\n    "lynkomni-docs": { "url": "https://api.lynkomni.com/docs" }\n  }\n}`;
 /** The one step of Continue with LynkOmni an app does on its own server: the code is swapped for the signed answer. The library most apps use does the same. */
 export function docSignin(lang: string, host: string = ELSEWHERE.issuer): string {
@@ -94,7 +111,7 @@ export function docSignin(lang: string, host: string = ELSEWHERE.issuer): string
     default: return `curl "${url}" \\\n${each((k, v) => `  --data-urlencode "${k}=${v}"`, (k, v) => `  --data-urlencode "${k}=$${v}"`, " \\\n")}`;
   }
 }
-export const docCodeOf = (id: string, lang: string): string => (id === "signin" ? docSignin(lang) : id === "check" ? docCheck(lang) : id === "kit" || id === "box" ? docKit(lang, id) : id === "agent" ? DOC_AGENT : docCode(lang, DOC_ASKS[id]!));
+export const docCodeOf = (id: string, lang: string): string => (id === "signin" ? docSignin(lang) : id === "check" ? docCheck(lang) : id === "kit" || id === "box" ? docKit(lang, id) : id === "set" ? docSet(lang) : id === "sample" ? docSample(lang) : id === "editor" ? DOC_EDITOR : id === "agent" ? DOC_AGENT : docCode(lang, DOC_ASKS[id]!));
 
 // ---- the pages
 /** The fields a permission gives or takes, and whether each may be left empty; null when they are not decided yet. */

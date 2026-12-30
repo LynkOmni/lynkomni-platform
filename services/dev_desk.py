@@ -40,7 +40,7 @@ class DevDesk:
         if r[1] == "live" and (set(want) - had or wider(before, after)): s.d._fresh(by, token, t)
         s.use(key_id, net)
         s.db.execute("update dv_keys set name=?, scopes=?, networks=? where key_id=?", ((name if name is not None else r[4]).strip()[:50], json.dumps(sorted(want)), json.dumps(new), key_id)); s._note(key_id, note); s.db.commit()
-        if set(want) != had or new != nets or net != was: s.d._fact("dev.key.changed", now, app_id=r[0], key_id=key_id, scopes=sorted(want))
+        if set(want) != had or new != nets or net != was: s.d._fact("dev.key.changed", now, app_id=r[0], key_id=key_id, scopes=sorted(want)); s.d.watch.did(r[0], by, "keys", "changed", (name if name is not None else r[4]).strip()[:50] or key_id, now)
 
     def never_used(s, key_id, by):
         """The permissions a key holds and never used while requests are kept; nothing for a key that has not worked yet."""
@@ -71,7 +71,7 @@ class DevDesk:
     def _users(s, net, t, env=None): return s.db.execute("select count(*) from dv_net_of n join dv_keys k on k.key_id=n.key_id where n.net=? and k.stopped is null and k.ends>?" + (" and k.env=?" if env else ""), (net, t, *([env] if env else []))).fetchone()[0]
     def set_net(s, app, by, name, networks, net=None, token=None, now=None):
         """Makes a named list or changes one; when a live key would then work from more places, the person proves it is them."""
-        s.d._need(app, by, "live"); t, name, new = s.d.now(now), name.strip(), list(dict.fromkeys(networks)); rule = D.REG["networks"]
+        s.d._need(app, by, "live"); had = net; t, name, new = s.d.now(now), name.strip(), list(dict.fromkeys(networks)); rule = D.REG["networks"]
         if not 1 <= len(name) <= 50 or s.db.execute("select 1 from dv_nets where app=? and lower(name)=lower(?) and net is not ?", (app, name, net)).fetchone(): raise ValueError("give it a name of its own, 1 to 50 characters")
         if not 1 <= len(new) <= rule["addresses"]: raise ValueError(f"1 to {rule['addresses']} addresses")
         for n in new: D.network_ok([n], "192.0.2.1")
@@ -81,19 +81,19 @@ class DevDesk:
         else:
             if s.db.execute("select count(*) from dv_nets where app=?", (app,)).fetchone()[0] >= rule["per_app"]: raise ValueError(f"an app has at most {rule['per_app']} lists")
             net = "net" + secrets.token_hex(6); s.db.execute("insert into dv_nets values(?,?,?,?)", (net, app, name, json.dumps(new)))
-        s.db.commit(); s.d._fact("dev.networks.changed", now, app_id=app, net=net); return net
+        s.db.commit(); s.d._fact("dev.networks.changed", now, app_id=app, net=net); s.d.watch.did(app, by, "nets", "changed" if had else "made", f"{name}: {', '.join(new)}", now); return net
     def drop_net(s, app, by, net, now=None):
         """A list a working key uses stays: without it the key would work from everywhere."""
         s.d._need(app, by, "live"); s.net(app, net)
         if s._users(net, s.d.now(now)) or s.first(app) == net: raise ValueError("a key still uses this list: change the key first")
-        s.db.execute("delete from dv_nets where net=?", (net,)); s.db.execute("delete from dv_net_of where net=?", (net,)); s.db.commit()
+        s.d.watch.did(app, by, "nets", "deleted", s.db.execute("select name from dv_nets where net=?", (net,)).fetchone()[0], now); s.db.execute("delete from dv_nets where net=?", (net,)); s.db.execute("delete from dv_net_of where net=?", (net,)); s.db.commit()
     def lists(s, app, by): s.d._need(app, by, "read"); f = s.first(app); return [{"net": n, "name": x, "networks": json.loads(w), "first": n == f} for n, x, w in s.db.execute("select net,name,networks from dv_nets where app=? order by lower(name)", (app,))]
 
     # ---- the app itself
     def rename(s, app, by, name):
         s.d._need(app, by, "team"); name = name.strip()
         if not 1 <= len(name) <= 50: raise ValueError("a name of 1 to 50 characters")
-        s.db.execute("update dv_apps set name=? where app=?", (name, app)); s.db.commit(); s.d.more.remember(app, by)
+        s.db.execute("update dv_apps set name=? where app=?", (name, app)); s.db.commit(); s.d.more.remember(app, by); s.d.watch.did(app, by, "app", "changed", name)
     def delete_app(s, app, by, token=None, now=None):
         """Its keys, addresses and lists end and every business's permission goes; what happened stays written down. An app people sign in with gives them notice first."""
         s.d._need(app, by, "team"); t = s.d.now(now)
@@ -106,8 +106,8 @@ class DevDesk:
     def health(s, app, by, now=None):
         """Looks for what needs the developer now, keeps when it began and closes what is over. It tells; it never acts."""
         a, t, H, now_ = s.d._need(app, by, "read"), s.d.now(now), D.REG["health"], {}
-        total, bad = s.db.execute("select count(*), coalesce(sum(code is not null and code<>'wrong_network'),0) from dv_log where app=? and at>?", (app, t - H["hours"] * 3600)).fetchone()
-        top = next((g for g in s.groups(app, by, H["hours"], now) if g["code"] != "wrong_network"), None)
+        total, bad = s.db.execute("select count(*), coalesce(sum(code is not null and code not in ('wrong_network','address_blocked')),0) from dv_log where app=? and at>?", (app, t - H["hours"] * 3600)).fetchone()
+        top = next((g for g in s.groups(app, by, H["hours"], now) if g["code"] not in ("wrong_network", "address_blocked")), None)
         if top and total >= H["least"] and bad * 100 >= total * H["percent"]: now_["failing", ""] = (top["code"], bad)
         for k, env, ends in s.db.execute("select key_id,env,ends from dv_keys where app=? and stopped is null and ends>?", (app, t)).fetchall():
             n = s.db.execute("select count(*) from dv_log where key_id=? and at>? and code='wrong_network'", (k, t - H["hours"] * 3600)).fetchone()[0]

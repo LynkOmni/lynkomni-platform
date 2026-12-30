@@ -73,6 +73,10 @@ class Developers:
         s.agents = AgentDoor(s)
         from services.dev_desk import DevDesk
         from services.dev_more import DevMore
+        from services.dev_safe import DevSafe
+        s.safe = DevSafe(s)                                   # blocked addresses, what is not safe yet, what is left today
+        from services.dev_watch import DevWatch
+        s.watch = DevWatch(s)                                 # passes made from a key, the log at the developer's own place, who changed what
         s.more = DevMore(s)                                   # own alarms, answer times, own events, earlier settings, an app handed over
         s.desk = DevDesk(s)                                   # names and notes of keys, requests found and grouped, one notice again
         from services.cloud_events import SandboxCloudEvents
@@ -124,7 +128,7 @@ class Developers:
         app = secrets.token_hex(6)
         s.db.execute("insert into dv_apps values(?,?,?,?,?,?,?,?)", (app, person, name, json.dumps(scopes), "on", D.REG["versions"]["current"], own_business, _now(now)))
         s.db.execute("insert into dv_team values(?,?,?)", (app, person, "owner")); s.db.commit()
-        s._fact("dev.app.made", now, app_id=app, scopes=scopes, own=bool(own_business)); s.more.remember(app, person, now)
+        s._fact("dev.app.made", now, app_id=app, scopes=scopes, own=bool(own_business)); s.watch.did(app, person, "app", "made", name, now); s.more.remember(app, person, now)
         return app
     def set_role(s, app, by, person, role, now=None):
         """The app's owner sets the team; nobody changes their own role, and an app always keeps an owner."""
@@ -133,12 +137,12 @@ class Developers:
         if role is not None and role not in ("developer", "viewer"): raise ValueError("developer or viewer")
         s.db.execute("delete from dv_team where app=? and person=?", (app, person))
         if role: s.db.execute("insert into dv_team values(?,?,?)", (app, person, role))
-        s.db.commit(); s._fact("dev.team.changed", now, app_id=app, role=role or "removed")
+        s.db.commit(); s._fact("dev.team.changed", now, app_id=app, role=role or "removed"); s.watch.did(app, by, "team", "changed" if role else "deleted", f"@{person} {role}" if role else f"@{person}", now)
     def ask_more(s, app, by, scopes, now=None):
         """An app may ask for more. Nothing opens by itself: each business still has to allow the new permission."""
         a = s._need(app, by, "build"); new = sorted(set(a["scopes"]) | set(D.check_scopes(scopes)))
         s.db.execute("update dv_apps set scopes=? where app=?", (json.dumps(new), app)); s.db.commit()
-        s._fact("dev.app.asks", now, app_id=app, scopes=new); s.more.remember(app, by, now); return new
+        s._fact("dev.app.asks", now, app_id=app, scopes=new); more = sorted(set(new) - set(a["scopes"])); more and s.watch.did(app, by, "scopes", "made", ", ".join(more), now); s.more.remember(app, by, now); return new
     def ask_less(s, app, by, scopes, now=None):
         """The app gives permissions up: gone from every business and every key at once. A key left with nothing stops."""
         a = s._need(app, by, "team"); gone = set(scopes) & set(a["scopes"])
@@ -151,13 +155,13 @@ class Developers:
         for h in [s._hook(x[0]) for x in s.db.execute("select hook from dv_hooks where app=? and state!='removed'", (app,)).fetchall()]:
             ev = [e for e in h["events"] if D.full(D.EVENTS[e]["api"], D.EVENTS[e]["scope"]) not in gone]
             if ev != h["events"]: s.db.execute("update dv_hooks set events=?, state=? where hook=?", (json.dumps(ev), h["state"] if ev else "removed", h["hook"]))
-        s.db.commit(); s._fact("dev.app.asks", now, app_id=app, scopes=sorted(set(a["scopes"]) - gone)); s.more.remember(app, by, now); return sorted(set(a["scopes"]) - gone)
+        s.db.commit(); s._fact("dev.app.asks", now, app_id=app, scopes=sorted(set(a["scopes"]) - gone)); gone and s.watch.did(app, by, "scopes", "deleted", ", ".join(sorted(gone)), now); s.more.remember(app, by, now); return sorted(set(a["scopes"]) - gone)
     def set_app(s, app, by, on, now=None):
         s._need(app, by, "team"); s.db.execute("update dv_apps set state=? where app=?", ("on" if on else "stopped", app)); s.db.commit()
-        s._fact("dev.app.state", now, app_id=app, on=bool(on))
+        s._fact("dev.app.state", now, app_id=app, on=bool(on)); s.watch.did(app, by, "app", "on" if on else "off", "", now)
 
     # ---- keys
-    def new_key(s, app, by, env, scopes=None, name="", days=None, networks=(), token=None, now=None, place=None, net=None):
+    def new_key(s, app, by, env, scopes=None, name="", days=None, networks=(), token=None, now=None, place=None, net=None, how="made"):
         """Shown once. A live key asks the person to prove it is them (developer_key_new); a key never holds more than its app."""
         a, t, K = s._need(app, by, "live" if env == "live" else "keys"), _now(now), D.REG["keys"]
         if env not in D.REG["environments"]: raise ValueError("test or live")
@@ -175,6 +179,7 @@ class Developers:
         s.db.execute("insert into dv_keys values(?,?,?,?,?,?,?,?,?,?,?,?)", (kid, app, env, lookup_digest(key), name[:50], json.dumps(scopes), json.dumps(list(networks)), t, t + (days or K["longest_days"]) * DAY, None, None, place))
         if net: s.desk.use(kid, net)
         s.db.commit(); s._fact("dev.key.made", now, app_id=app, key_id=kid, env=env, scopes=scopes)
+        s.watch.did(app, by, "keys", how, name[:50] or kid, now)
         return {"key_id": kid, "key": key, "ends": t + (days or K["longest_days"]) * DAY}
     def roll_key(s, key_id, by, overlap_h=24, token=None, now=None):
         """A new key with the same permissions; the old one keeps working for the chosen hours, so nothing stops meanwhile."""
@@ -184,14 +189,14 @@ class Developers:
         s._need(r[0], by, "live" if r[1] == "live" else "keys")
         end = t + overlap_h * 3600; old = r[6]
         s.db.execute("update dv_keys set ends=? where key_id=?", (min(old, end) if overlap_h else t, key_id))
-        try: new = s.new_key(r[0], by, r[1], json.loads(r[2]), r[4], None, json.loads(r[3]), token, now, r[7], s.desk.net_of(key_id))
+        try: new = s.new_key(r[0], by, r[1], json.loads(r[2]), r[4], None, json.loads(r[3]), token, now, r[7], s.desk.net_of(key_id), "replaced")
         except Exception:
             s.db.execute("update dv_keys set ends=? where key_id=?", (old, key_id)); s.db.commit(); raise
         s._fact("dev.key.rolled", now, app_id=r[0], key_id=key_id, new_key_id=new["key_id"], overlap_h=overlap_h); s.desk.carry(key_id, new["key_id"]); return new
     def stop_key(s, key_id, by, now=None):
-        r = s.db.execute("select app from dv_keys where key_id=?", (key_id,)).fetchone()
+        r = s.db.execute("select app,name from dv_keys where key_id=?", (key_id,)).fetchone()
         if not r: raise KeyError("no such key")
-        s._need(r[0], by, "keys"); s.db.execute("update dv_keys set stopped=coalesce(stopped,?) where key_id=?", (_now(now), key_id)); s.db.commit()
+        s._need(r[0], by, "keys"); s.watch.did(r[0], by, "keys", "stopped", r[1] or key_id, now); s.db.execute("update dv_keys set stopped=coalesce(stopped,?) where key_id=?", (_now(now), key_id)); s.db.commit()
         s._fact("dev.key.stopped", now, app_id=r[0], key_id=key_id)
     def found_in_public(s, text, now=None):
         """A key seen in public code is stopped at once and its app's owner is told. The text itself is kept nowhere."""
@@ -202,6 +207,7 @@ class Developers:
             if not r: continue
             s.db.execute("update dv_keys set stopped=? where key_id=?", (_now(now), r[0])); s.db.commit(); out.append(r[0])
             s._fact("dev.key.leaked", now, app_id=r[1], key_id=r[0]); s._tell(s._app(r[1]), "dev_key_leaked", r[0], {})
+        for given in set(re.findall(r"lk_pass_[A-Za-z0-9_-]{32,}", text)): s.watch.end(given)       # a pass that was seen ends at once; it would have ended by itself soon
         return out
     def keys(s, app, by, now=None):
         s._need(app, by, "read"); t = _now(now)
@@ -325,12 +331,19 @@ class Developers:
         key = h.get("authorization", ""); key = key[7:] if key.startswith("Bearer ") else ""
         parts = [unquote(x) for x in u.path.split("/") if x]; api = D.APIS.get(parts[1]) if len(parts) > 2 and parts[0] == "v1" else None
         fits = [f"{api['id']}:{x}" for x in api["scopes"] if x.rsplit(".", 1)[0] == parts[2] and D.is_write(f"{api['id']}:{x}") == (method != "GET")] if api else []
-        held = set(json.loads((s.db.execute("select scopes from dv_keys where digest=?", (lookup_digest(key),)).fetchone() or ["[]"])[0])) if key else set()
+        given = s.watch.held(key); held = set(given[1]) if given else set(json.loads((s.db.execute("select scopes from dv_keys where digest=?", (lookup_digest(key),)).fetchone() or ["[]"])[0])) if key else set()
         scope = next((x for x in fits if x in held), fits[0] if fits else "")
-        try: body = json.loads(raw, parse_float=lambda x: float(x)) if raw else None
+        try:
+            if len(raw) > D.REG["body"]["bytes"]: raise RecursionError
+            body = json.loads(raw, parse_float=lambda x: float(x)) if raw else None
+            if D.deeper(body, D.REG["body"]["deep"]): raise RecursionError
         except ValueError: body = "not JSON"
+        except RecursionError:                                                   # refused before a key is looked up or anything is counted
+            e, rid = D.ApiError("body_too_big"), "req_" + secrets.token_hex(12); return e.status, {"Content-Type": "application/json", "Cache-Control": "private, no-store", "Request-Id": rid}, json.dumps(e.body(rid)).encode()
         if u.path == D.REG["more"]["own"]["path"] and method == "POST":           # what the app writes about itself: no business, no permission, nothing counted
             st, out = s.more.http_own(key, body, address, _now(now)); return st, {"Content-Type": "application/json", "Cache-Control": "private, no-store"}, json.dumps(out, ensure_ascii=False).encode()
+        if u.path == D.REG["watch"]["pass"]["path"] and method == "POST":           # a pass made from the app's own key
+            st, out = s.watch.make(key, body, address, _now(now)); return st, {"Content-Type": "application/json", "Cache-Control": "private, no-store"}, json.dumps(out).encode()
         if len(parts) > 4: scope = ""
         r = s.call(key, scope, business, method, path, body, h.get("idempotency-key"), address, h.get("lynkomni-version"), now, None, h.get("if-none-match"))
         return r["status"], {"Content-Type": "application/json", "Cache-Control": "private, no-store", **r["headers"]}, b"" if r["status"] == 304 else json.dumps(r["body"], ensure_ascii=False).encode()
@@ -340,12 +353,14 @@ class Developers:
     def _answer(s, key, scope, business, method, path, body, repeat_key, address, version, t, seen, door=None):
         if not key and not door: raise D.ApiError("no_key")
         q = "select key_id,app,env,scopes,networks,ends,stopped,place from dv_keys where "
-        r = s.db.execute(q + "key_id=?", (door,)).fetchone() if door else s.db.execute(q + "digest=?", (lookup_digest(key),)).fetchone() if D.KEY_FORM.match(key) else None
+        given = None if door else s.watch.held(key)                              # a pass stands for the key it was made from, with its own permissions and end
+        r = s.db.execute(q + "key_id=?", (door or given[0],)).fetchone() if door or given else s.db.execute(q + "digest=?", (lookup_digest(key),)).fetchone() if D.KEY_FORM.match(key) else None
         if not r: raise D.ApiError("bad_key")
         if not door and s.agents.is_agent(r[0]): raise D.ApiError("agent_only")
         kid, a, env = r[0], s._app(r[1]), r[2]; seen.update(app=a["app"], key_id=kid, env=env, place=r[7]); slot = f"{env}|{r[7]}" if r[7] else env
         if r[6]: raise D.ApiError("key_stopped")
-        if r[5] <= t: raise D.ApiError("key_ended")
+        if r[5] <= t or given and given[2] <= t: raise D.ApiError("key_ended")
+        if not door and s.safe.is_blocked(a["app"], address): raise D.ApiError("address_blocked")
         if not door and not D.network_ok(s.desk.places(kid, json.loads(r[4])), address): raise D.ApiError("wrong_network")
         if a["state"] != "on": raise D.ApiError("app_stopped")
         s._speed(a, kid, env, t)
@@ -353,7 +368,7 @@ class Developers:
         ver = version or a["version"]; vs = D.version_state(ver, _date(t))
         if vs["state"] == "ended": raise D.ApiError("version_ended")
         headers = {"LynkOmni-Version": ver, **({"Sunset": vs["ends_on"]} if vs["ends_on"] else {})}
-        if scope not in json.loads(r[3]): raise D.ApiError("scope_missing")
+        if scope not in json.loads(r[3]) or given and scope not in given[1]: raise D.ApiError("scope_missing")
         if env == "live":
             if a["own"]:
                 if business != a["own"]: raise D.ApiError("no_consent")
@@ -375,7 +390,7 @@ class Developers:
             if scope not in s.routes: raise D.ApiError("coming_soon")             # said before anything is counted
             wait = s.p.switches.door(D.APIS[scope.split(":")[0]]["family"], s._land(business), method != "GET", STAYS.get(scope, ""), t)
             if wait is not None: raise D.ApiError("maintenance", wait)            # a service switched off for work: refused before anything is counted or done
-            s._use(a, t)
+            s._use(a, t); headers.update(s.safe.left(a, t))
         if rep: s.db.execute("insert or replace into dv_repeat values(?,?,?,?,?,?,?)", (a["app"], slot, rep, mark, "running", None, t))
         s.db.execute("update dv_keys set last_used=? where key_id=?", (t, kid)); s.db.commit()
         try:
@@ -463,7 +478,7 @@ class Developers:
         if s.db.execute("select count(*) from dv_hooks where app=? and state!='removed'", (app,)).fetchone()[0] >= W["per_app"]: raise ValueError(f"at most {W['per_app']} endpoints")
         hook, secret = "we_" + secrets.token_hex(8), "lkwh_" + secrets.token_urlsafe(32)
         ref = s._keep(secret)
-        s.db.execute("insert into dv_hooks values(?,?,?,?,?,?,?,?,?,?)", (hook, app, env, url, json.dumps(sorted(set(events))), json.dumps([[ref, None]]), "on", 0, None, _now(now))); s.db.commit(); s.more.remember(app, by, now)
+        s.db.execute("insert into dv_hooks values(?,?,?,?,?,?,?,?,?,?)", (hook, app, env, url, json.dumps(sorted(set(events))), json.dumps([[ref, None]]), "on", 0, None, _now(now))); s.db.commit(); s.more.remember(app, by, now); s.watch.did(app, by, "hooks", "made", url, now)
         s._fact("dev.endpoint.made", now, app_id=app, hook=hook, events=sorted(set(events))); return {"hook": hook, "secret": secret}
     def _keep(s, secret):
         ref = uuid.uuid4().hex; s.db.execute("create table if not exists dv_vault(ref text primary key, sealed blob)")
@@ -482,18 +497,18 @@ class Developers:
         if overlap_h not in D.REG["webhooks"]["roll_overlap_hours"]: raise ValueError("choose one of the listed times")
         secret = "lkwh_" + secrets.token_urlsafe(32)
         keep = [[r, min(e or 9e15, t + overlap_h * 3600)] for r, e in h["secrets"] if e is None or e > t] if overlap_h else []
-        s.db.execute("update dv_hooks set secrets=? where hook=?", (json.dumps([[s._keep(secret), None]] + keep[:1]), hook)); s.db.commit(); return secret
+        s.db.execute("update dv_hooks set secrets=? where hook=?", (json.dumps([[s._keep(secret), None]] + keep[:1]), hook)); s.db.commit(); s.watch.did(h["app"], by, "hooks", "replaced", h["url"], now); return secret
     def remove_endpoint(s, hook, by, now=None):
         """Gone for good, with what still waited for it."""
         h = s._hook(hook); s._need(h["app"], by, "build"); s.db.execute("update dv_hooks set state='removed' where hook=?", (hook,))
-        s.db.execute("update dv_sends set state='failed', last_code='endpoint_removed' where hook=? and state in ('queued','sent')", (hook,)); s.db.commit(); s._fact("dev.endpoint.removed", now, app_id=h["app"], hook=hook); s.more.remember(h["app"], by, now)
+        s.db.execute("update dv_sends set state='failed', last_code='endpoint_removed' where hook=? and state in ('queued','sent')", (hook,)); s.db.commit(); s._fact("dev.endpoint.removed", now, app_id=h["app"], hook=hook); s.more.remember(h["app"], by, now); s.watch.did(h["app"], by, "hooks", "deleted", h["url"], now)
     def set_events(s, hook, by, events, now=None):
         h = s._hook(hook); a = s._need(h["app"], by, "build")
         if not events or any(e not in D.EVENTS or D.full(D.EVENTS[e]["api"], D.EVENTS[e]["scope"]) not in a["scopes"] for e in events): raise ValueError("choose events the app has permission for")
-        s.db.execute("update dv_hooks set events=? where hook=?", (json.dumps(sorted(set(events))), hook)); s.db.commit(); s.more.remember(h["app"], by, now)
+        s.db.execute("update dv_hooks set events=? where hook=?", (json.dumps(sorted(set(events))), hook)); s.db.commit(); s.more.remember(h["app"], by, now); sorted(set(events)) != sorted(h["events"]) and s.watch.did(h["app"], by, "hooks", "changed", h["url"], now)
     def set_endpoint(s, hook, by, on, now=None):
         h = s._hook(hook); s._need(h["app"], by, "build")
-        s.db.execute("update dv_hooks set state=?, failing_since=null where hook=?", ("on" if on else "off", hook)); s.db.commit(); s.more.remember(h["app"], by, now)
+        s.db.execute("update dv_hooks set state=?, failing_since=null where hook=?", ("on" if on else "off", hook)); s.db.commit(); s.more.remember(h["app"], by, now); s.watch.did(h["app"], by, "hooks", "on" if on else "off", h["url"], now)
 
     def follow(s, business, now=None):
         """Reads the business's new events once and puts a notice in line for every endpoint that may have it. The order is the log's own."""
@@ -560,7 +575,7 @@ class Developers:
                 s.db.execute("update dv_hooks set state='stopped' where hook=?", (hook,))
                 s.db.execute("update dv_sends set state='failed', last_code=coalesce(last_code,'endpoint_stopped') where hook=? and state in ('queued','sent')", (hook,)); s._fact("dev.endpoint.stopped", now, app_id=h["app"], hook=hook)
                 s._tell(s._app(h["app"]), "dev_endpoint_stopped", hook, {"last": str(got)})
-        s.db.commit(); return {"confirmed": done, "failed": failed}
+        s.db.commit(); s.watch.send(t); return {"confirmed": done, "failed": failed}
     def _waits(s, type_, business, t):
         e = D.EVENTS.get(type_); return bool(e) and s.p.switches.door(D.APIS[e["api"]]["family"], s._land(business), False, now=t) is not None
     def sends(s, hook, by, state=None):
@@ -585,7 +600,7 @@ class Developers:
     def tidy(s, now=None):
         t = _now(now)
         s.db.execute("delete from dv_log where at<?", (t - D.REG["logs"]["keep_days"] * DAY,)); s.db.execute("delete from dv_repeat where at<?", (t - D.REG["idempotency"]["keep_days"] * DAY,))
-        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.db.execute("delete from dv_tries where send not in (select send from dv_sends)"); s.desk.tidy(t); s.more.tidy(t); s.places.tidy(t); s.batches.tidy(t); s.rules.tidy(t); s.db.commit()
+        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.db.execute("delete from dv_tries where send not in (select send from dv_sends)"); s.desk.tidy(t); s.more.tidy(t); s.watch.tidy(t); s.places.tidy(t); s.batches.tidy(t); s.rules.tidy(t); s.db.commit()
 
 
 def register(flow, p):

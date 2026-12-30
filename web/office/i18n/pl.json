@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Wnioski przyjmuje się w ciągu 90 dni od działania.",
   "prt_why_twice": "To już istnieje.",
   "tl_waiting_pay": "Sprzedaże wciąż czekające na płatność: {n}",
-  "vt_read_it": "Przeczytane"
+  "vt_read_it": "Przeczytane",
+  "dp_block": "Zablokuj ten adres",
+  "dp_block_rule": "Żaden klucz tej aplikacji nie działa z tych adresów.",
+  "dp_blocked_list": "Zablokowane adresy",
+  "dp_did": "Kto co zmienił",
+  "dp_did_rule": "Każda zmiana tej aplikacji, jej kluczy, zespołu i adresów. Przechowywana przez rok.",
+  "dp_log_out": "Dziennik żądań na Twoim serwerze",
+  "dp_log_rule": "Trafiają tam numer, czas, uprawnienie i odpowiedź każdego żądania, nigdy jego treść.",
+  "dp_new_pass": "Twoja nowa przepustka",
+  "dp_pass": "Utwórz krótką przepustkę",
+  "dp_pass_ready": "Przepustka jest gotowa.",
+  "dp_pass_rule": "Przepustka robi część tego, co jej klucz, i sama wygasa. Daj ją programowi zamiast klucza.",
+  "dp_safe": "Kontrola bezpieczeństwa",
+  "dp_safe_idle": "Nieużywany od {n} dni. Zatrzymaj go, jeśli nic go nie potrzebuje.",
+  "dp_safe_many": "Liczba adresów w ciągu jednego dnia: {n}. Wymień klucz, jeśli nie wszystkie są Twoje.",
+  "dp_safe_networks": "Działa z każdego adresu. Dopuść tylko adresy własnych serwerów.",
+  "dp_safe_ok": "Wszystkie prawdziwe klucze są w porządku.",
+  "dp_step_not": "Nie doszło do tego",
+  "dp_step_yes": "Zgoda firmy",
+  "dp_steps": "Co sprawdzono, po kolei",
+  "dp_x_address_blocked": "Ten adres jest zablokowany. Właściciel aplikacji może usunąć go z listy.",
+  "dp_x_body_too_big": "Treść jest za duża albo zagnieżdżona zbyt głęboko. Wysyłaj mniej w jednym żądaniu."
  }
 }

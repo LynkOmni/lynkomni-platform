@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Claims are accepted within 90 days of the activity.",
   "prt_why_twice": "This is already there.",
   "tl_waiting_pay": "Sales still waiting for a payment: {n}",
-  "vt_read_it": "I have read it"
+  "vt_read_it": "I have read it",
+  "dp_block": "Block this address",
+  "dp_block_rule": "No key of this app works from these addresses.",
+  "dp_blocked_list": "Blocked addresses",
+  "dp_did": "Who changed what",
+  "dp_did_rule": "Every change to this app, its keys, team and addresses. Kept for one year.",
+  "dp_log_out": "Request log on your own server",
+  "dp_log_rule": "Each request's number, time, permission and answer go there, never its content.",
+  "dp_new_pass": "Your new pass",
+  "dp_pass": "Make a short pass",
+  "dp_pass_ready": "The pass is ready.",
+  "dp_pass_rule": "A pass does part of what its key does and ends by itself. Give it to a program instead of the key.",
+  "dp_safe": "Safety check",
+  "dp_safe_idle": "Not used for {n} days. Stop it if nothing needs it.",
+  "dp_safe_many": "Used from {n} addresses in one day. Replace it if they are not all yours.",
+  "dp_safe_networks": "Works from every address. Allow only those of your own servers.",
+  "dp_safe_ok": "Every live key is in order.",
+  "dp_step_not": "Not reached",
+  "dp_step_yes": "The business's yes",
+  "dp_steps": "What was checked, in order",
+  "dp_x_address_blocked": "This address is blocked. The app's owner can take it off the list.",
+  "dp_x_body_too_big": "The body is too big or nested too deep. Send less in one request."
  }
 }

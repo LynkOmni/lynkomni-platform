@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Tuntutan diterima dalam 90 hari selepas aktiviti.",
   "prt_why_twice": "Ini sudah ada.",
   "tl_waiting_pay": "Jualan yang masih menunggu bayaran: {n}",
-  "vt_read_it": "Sudah saya baca"
+  "vt_read_it": "Sudah saya baca",
+  "dp_block": "Sekat alamat ini",
+  "dp_block_rule": "Tiada kunci aplikasi ini berfungsi dari senarai ini.",
+  "dp_blocked_list": "Alamat yang disekat",
+  "dp_did": "Siapa mengubah apa",
+  "dp_did_rule": "Setiap perubahan pada aplikasi ini, kunci, pasukan dan alamatnya. Disimpan selama satu tahun.",
+  "dp_log_out": "Log permintaan pada pelayan anda sendiri",
+  "dp_log_rule": "Nombor, masa, kebenaran dan jawapan setiap permintaan dihantar ke sana, kandungannya tidak pernah.",
+  "dp_new_pass": "Pas baharu anda",
+  "dp_pass": "Buat pas singkat",
+  "dp_pass_ready": "Pas sudah sedia.",
+  "dp_pass_rule": "Pas melakukan sebahagian daripada tugas kuncinya dan tamat sendiri. Berikan pas ini kepada program, bukan kuncinya.",
+  "dp_safe": "Semakan keselamatan",
+  "dp_safe_idle": "Tidak digunakan selama {n} hari. Hentikannya jika tiada yang memerlukannya.",
+  "dp_safe_many": "Digunakan dari {n} alamat dalam sehari. Gantikannya jika bukan semuanya milik anda.",
+  "dp_safe_networks": "Berfungsi dari setiap alamat. Benarkan alamat pelayan anda sendiri sahaja.",
+  "dp_safe_ok": "Semua kunci sebenar teratur.",
+  "dp_step_not": "Tidak sampai",
+  "dp_step_yes": "Persetujuan perniagaan",
+  "dp_steps": "Perkara yang disemak, mengikut turutan",
+  "dp_x_address_blocked": "Alamat ini disekat. Pemilik aplikasi boleh mengeluarkannya daripada senarai.",
+  "dp_x_body_too_big": "Kandungan terlalu besar atau bersarang terlalu dalam. Hantar lebih sedikit dalam satu permintaan."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Ansökningar tas emot inom 90 dagar efter aktiviteten.",
   "prt_why_twice": "Detta finns redan.",
   "tl_waiting_pay": "Försäljningar som ännu väntar på betalning: {n}",
-  "vt_read_it": "Jag har läst det"
+  "vt_read_it": "Jag har läst det",
+  "dp_block": "Blockera den här adressen",
+  "dp_block_rule": "Ingen nyckel i den här appen fungerar från de här adresserna.",
+  "dp_blocked_list": "Blockerade adresser",
+  "dp_did": "Vem ändrade vad",
+  "dp_did_rule": "Varje ändring av den här appen, dess nycklar, team och adresser. Sparas i ett år.",
+  "dp_log_out": "Förfrågningslogg på din egen server",
+  "dp_log_rule": "Varje förfrågans nummer, tid, behörighet och svar skickas dit, aldrig innehållet.",
+  "dp_new_pass": "Ditt nya pass",
+  "dp_pass": "Skapa ett kort pass",
+  "dp_pass_ready": "Passet är klart.",
+  "dp_pass_rule": "Ett pass gör en del av det som dess nyckel gör och upphör av sig självt. Ge det till ett program i stället för nyckeln.",
+  "dp_safe": "Säkerhetskontroll",
+  "dp_safe_idle": "Inte använd på {n} dagar. Stoppa den om inget behöver den.",
+  "dp_safe_many": "Använd från {n} adresser på en dag. Byt ut den om inte alla är dina.",
+  "dp_safe_networks": "Fungerar från alla adresser. Tillåt bara dina egna servrars adresser.",
+  "dp_safe_ok": "Alla skarpa nycklar är i ordning.",
+  "dp_step_not": "Inte nått",
+  "dp_step_yes": "Företagets ja",
+  "dp_steps": "Vad som kontrollerades, i ordning",
+  "dp_x_address_blocked": "Den här adressen är blockerad. Appens ägare kan ta bort den från listan.",
+  "dp_x_body_too_big": "Innehållet är för stort eller har för många nivåer. Skicka mindre i en förfrågan."
  }
 }

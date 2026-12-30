@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Yêu cầu được chấp nhận trong vòng 90 ngày sau hoạt động.",
   "prt_why_twice": "Mục này đã có.",
   "tl_waiting_pay": "Đơn bán còn chờ thanh toán: {n}",
-  "vt_read_it": "Tôi đã đọc"
+  "vt_read_it": "Tôi đã đọc",
+  "dp_block": "Chặn địa chỉ này",
+  "dp_block_rule": "Không khóa nào của ứng dụng này hoạt động từ các địa chỉ này.",
+  "dp_blocked_list": "Địa chỉ bị chặn",
+  "dp_did": "Ai đã thay đổi gì",
+  "dp_did_rule": "Mọi thay đổi của ứng dụng này, các khóa, nhóm và địa chỉ của nó. Được giữ trong một năm.",
+  "dp_log_out": "Nhật ký yêu cầu trên máy chủ của riêng bạn",
+  "dp_log_rule": "Số, thời gian, quyền và câu trả lời của mỗi yêu cầu được gửi đến đó, nội dung thì không bao giờ.",
+  "dp_new_pass": "Thẻ mới của bạn",
+  "dp_pass": "Tạo thẻ ngắn hạn",
+  "dp_pass_ready": "Thẻ đã sẵn sàng.",
+  "dp_pass_rule": "Thẻ làm được một phần việc của khóa và tự hết hạn. Hãy đưa thẻ cho chương trình thay vì khóa.",
+  "dp_safe": "Kiểm tra an toàn",
+  "dp_safe_idle": "Không dùng trong {n} ngày. Hãy dừng nếu không có gì cần đến.",
+  "dp_safe_many": "Được dùng từ {n} địa chỉ trong một ngày. Hãy thay khóa nếu không phải tất cả là của bạn.",
+  "dp_safe_networks": "Hoạt động từ khắp nơi. Chỉ cho phép địa chỉ máy chủ của bạn.",
+  "dp_safe_ok": "Mọi khóa thật đều ổn.",
+  "dp_step_not": "Chưa tới",
+  "dp_step_yes": "Sự đồng ý của doanh nghiệp",
+  "dp_steps": "Những gì đã kiểm tra, theo thứ tự",
+  "dp_x_address_blocked": "Địa chỉ này bị chặn. Chủ ứng dụng có thể bỏ nó khỏi danh sách.",
+  "dp_x_body_too_big": "Nội dung quá lớn hoặc lồng nhau quá sâu. Hãy gửi ít hơn trong một yêu cầu."
  }
 }

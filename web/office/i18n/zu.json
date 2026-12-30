@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Izicelo zamukelwa phakathi kwezinsuku ezingu-90 ngemuva komsebenzi.",
   "prt_why_twice": "Lokhu sekukhona kakade.",
   "tl_waiting_pay": "Ukuthengisa okusalinde inkokhelo: {n}",
-  "vt_read_it": "Ngikufundile"
+  "vt_read_it": "Ngikufundile",
+  "dp_block": "Vimba leli kheli",
+  "dp_block_rule": "Awukho ukhiye walolu hlelo osebenza kula makheli.",
+  "dp_blocked_list": "Amakheli avinjiwe",
+  "dp_did": "Ubani oshintshe ini",
+  "dp_did_rule": "Lonke ushintsho kulolu hlelo, okhiye balo, ithimba namakheli alo. Kugcinwa unyaka owodwa.",
+  "dp_log_out": "Irekhodi lezicelo kuseva yakho",
+  "dp_log_rule": "Inombolo, isikhathi, imvume nempendulo yesicelo ngasinye kuya khona, okuqukethwe akulokothi kuye.",
+  "dp_new_pass": "Iphasi lakho elisha",
+  "dp_pass": "Yenza iphasi elifushane",
+  "dp_pass_ready": "Iphasi selilungile.",
+  "dp_pass_rule": "Iphasi lenza ingxenye yalokho okwenziwa ukhiye walo futhi liziphelela lona. Linikeze uhlelo esikhundleni sokhiye.",
+  "dp_safe": "Ukuhlolwa kokuphepha",
+  "dp_safe_idle": "Awusetshenziswanga izinsuku ezingu-{n}. Wumise uma kungekho okuwudingayo.",
+  "dp_safe_many": "Usetshenziswe emakhelini angu-{n} ngosuku olulodwa. Wushintshe uma kungewona wonke awakho.",
+  "dp_safe_networks": "Usebenza kuwo wonke amakheli. Vumela kuphela awamaseva akho.",
+  "dp_safe_ok": "Bonke okhiye bangempela bahamba kahle.",
+  "dp_step_not": "Akufinyelelwanga",
+  "dp_step_yes": "Imvume yebhizinisi",
+  "dp_steps": "Okuhloliwe, ngokulandelana",
+  "dp_x_address_blocked": "Leli kheli livinjiwe. Umnikazi wohlelo angalisusa ohlwini.",
+  "dp_x_body_too_big": "Okuqukethwe kukhulu kakhulu noma kujule kakhulu. Thumela okuncane esicelweni esisodwa."
  }
 }

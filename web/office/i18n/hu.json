@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Igénylést a tevékenységet követő 90 napon belül fogadunk el.",
   "prt_why_twice": "Ez már létezik.",
   "tl_waiting_pay": "Fizetésre váró eladások: {n}",
-  "vt_read_it": "Elolvastam"
+  "vt_read_it": "Elolvastam",
+  "dp_block": "A cím letiltása",
+  "dp_block_rule": "Ezekről a címekről az alkalmazás egyik kulcsa sem működik.",
+  "dp_blocked_list": "Letiltott címek",
+  "dp_did": "Ki mit változtatott",
+  "dp_did_rule": "Az alkalmazás, a kulcsai, a csapata és a címei minden változása. Egy évig megőrizzük.",
+  "dp_log_out": "Kérésnapló a saját szerverén",
+  "dp_log_rule": "Minden kérés száma, ideje, engedélye és válasza oda kerül, a tartalma soha.",
+  "dp_new_pass": "Az Ön új belépője",
+  "dp_pass": "Rövid belépő készítése",
+  "dp_pass_ready": "A belépő elkészült.",
+  "dp_pass_rule": "A belépő a kulcsa feladatainak egy részére jó, és magától lejár. Egy programnak ezt adja a kulcs helyett.",
+  "dp_safe": "Biztonsági ellenőrzés",
+  "dp_safe_idle": "{n} napja nem használták. Állítsa le, ha semminek sincs rá szüksége.",
+  "dp_safe_many": "Egy nap alatt {n} címről használták. Cserélje le, ha nem mind az Öné.",
+  "dp_safe_networks": "Minden címről működik. Csak a saját szerverei címeit engedélyezze.",
+  "dp_safe_ok": "Minden éles kulcs rendben van.",
+  "dp_step_not": "Nem jutott el idáig",
+  "dp_step_yes": "A vállalkozás beleegyezése",
+  "dp_steps": "Mit ellenőriztünk, sorrendben",
+  "dp_x_address_blocked": "Ez a cím le van tiltva. Az alkalmazás tulajdonosa leveheti a listáról.",
+  "dp_x_body_too_big": "A tartalom túl nagy vagy túl mélyen egymásba ágyazott. Küldjön kevesebbet egy kérésben."
  }
 }

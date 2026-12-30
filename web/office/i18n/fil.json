@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Tinatanggap ang claim sa loob ng 90 araw mula sa aktibidad.",
   "prt_why_twice": "Mayroon na nito.",
   "tl_waiting_pay": "Mga bentang naghihintay pa ng bayad: {n}",
-  "vt_read_it": "Nabasa ko na"
+  "vt_read_it": "Nabasa ko na",
+  "dp_block": "I-block ang address na ito",
+  "dp_block_rule": "Walang key ng app na ito ang gumagana mula sa mga address na ito.",
+  "dp_blocked_list": "Mga naka-block na address",
+  "dp_did": "Sino ang nagbago ng ano",
+  "dp_did_rule": "Bawat pagbabago sa app na ito, sa mga key, team at address nito. Itinatago nang isang taon.",
+  "dp_log_out": "Tala ng mga request sa sarili mong server",
+  "dp_log_rule": "Napupunta roon ang numero, oras, pahintulot at sagot ng bawat request, hindi kailanman ang laman nito.",
+  "dp_new_pass": "Ang bago mong pass",
+  "dp_pass": "Gumawa ng maikling pass",
+  "dp_pass_ready": "Handa na ang pass.",
+  "dp_pass_rule": "Ginagawa ng pass ang bahagi ng nagagawa ng key nito at kusa itong nagtatapos. Ito ang ibigay sa program sa halip na ang key.",
+  "dp_safe": "Pagsusuri ng kaligtasan",
+  "dp_safe_idle": "Hindi nagamit nang {n} araw. Ihinto ito kung walang nangangailangan.",
+  "dp_safe_many": "Ginamit mula sa {n} address sa isang araw. Palitan ito kung hindi lahat sa iyo.",
+  "dp_safe_networks": "Gumagana mula sa bawat address. Payagan lang ang sa sarili mong mga server.",
+  "dp_safe_ok": "Maayos ang lahat ng totoong key.",
+  "dp_step_not": "Hindi naabot",
+  "dp_step_yes": "Ang pahintulot ng negosyo",
+  "dp_steps": "Ang sinuri, ayon sa pagkakasunod",
+  "dp_x_address_blocked": "Naka-block ang address na ito. Maaari itong alisin sa listahan ng may-ari ng app.",
+  "dp_x_body_too_big": "Masyadong malaki ang nilalaman o masyadong malalim ang pagkakapatong. Magpadala ng mas kaunti sa isang kahilingan."
  }
 }

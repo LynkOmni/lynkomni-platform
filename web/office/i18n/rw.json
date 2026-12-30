@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Ibyifuzo byakirwa mu minsi 90 nyuma y'igikorwa.",
   "prt_why_twice": "Ibi bisanzwe bihari.",
   "tl_waiting_pay": "Ibyagurishijwe bigitegereje kwishyurwa: {n}",
-  "vt_read_it": "Nabisomye"
+  "vt_read_it": "Nabisomye",
+  "dp_block": "Hagarika iyi aderesi",
+  "dp_block_rule": "Nta rufunguzo rw'iyi porogaramu rukora ruturutse kuri izi aderesi.",
+  "dp_blocked_list": "Aderesi zahagaritswe",
+  "dp_did": "Ni nde wahinduye iki",
+  "dp_did_rule": "Buri mpinduka kuri iyi porogaramu, imfunguzo zayo, itsinda n'aderesi byayo. Bibikwa umwaka umwe.",
+  "dp_log_out": "Inyandiko y'ubusabe kuri seriveri yawe",
+  "dp_log_rule": "Nimero, igihe, uburenganzira n'igisubizo bya buri busabe bijyayo, ibikubiyemo ntibijyayo na rimwe.",
+  "dp_new_pass": "Uruhushya rwawe rushya",
+  "dp_pass": "Kora uruhushya rw'igihe gito",
+  "dp_pass_ready": "Uruhushya ruriteguye.",
+  "dp_pass_rule": "Uruhushya rukora igice cy'ibyo urufunguzo rwarwo rukora kandi rukarangira ubwarwo. Ruhe porogaramu mu mwanya w'urufunguzo.",
+  "dp_safe": "Igenzura ry'umutekano",
+  "dp_safe_idle": "Rumaze iminsi {n} rudakoreshwa. Ruhagarike niba nta kirukeneye.",
+  "dp_safe_many": "Rwakoreshejwe ruturutse kuri aderesi {n} mu munsi umwe. Rusimbuze niba zose atari izawe.",
+  "dp_safe_networks": "Rukora ruturutse kuri aderesi yose. Emerera gusa iza seriveri zawe.",
+  "dp_safe_ok": "Imfunguzo nyakuri zose zimeze neza.",
+  "dp_step_not": "Ntibyagezweho",
+  "dp_step_yes": "Uburenganzira bw'ikigo",
+  "dp_steps": "Ibyagenzuwe, uko bikurikirana",
+  "dp_x_address_blocked": "Iyi aderesi yarahagaritswe. Nyiri porogaramu ashobora kuyikura ku rutonde.",
+  "dp_x_body_too_big": "Ibirimo ni binini cyane cyangwa byinjiranyemo cyane. Ohereza bike mu busabe bumwe."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Cererile se acceptă în cel mult 90 de zile de la activitate.",
   "prt_why_twice": "Aceasta există deja.",
   "tl_waiting_pay": "Vânzări care încă așteaptă plata: {n}",
-  "vt_read_it": "Am citit"
+  "vt_read_it": "Am citit",
+  "dp_block": "Blocați această adresă",
+  "dp_block_rule": "Nicio cheie a acestei aplicații nu funcționează de la aceste adrese.",
+  "dp_blocked_list": "Adrese blocate",
+  "dp_did": "Cine ce a schimbat",
+  "dp_did_rule": "Fiecare schimbare a acestei aplicații, a cheilor, echipei și adreselor ei. Păstrată un an.",
+  "dp_log_out": "Jurnalul cererilor pe propriul server",
+  "dp_log_rule": "Acolo ajung numărul, ora, permisiunea și răspunsul fiecărei cereri, niciodată conținutul ei.",
+  "dp_new_pass": "Noul dumneavoastră permis",
+  "dp_pass": "Creează un permis scurt",
+  "dp_pass_ready": "Permisul este gata.",
+  "dp_pass_rule": "Un permis face o parte din ce face cheia lui și se încheie singur. Dați-l unui program în locul cheii.",
+  "dp_safe": "Verificare de siguranță",
+  "dp_safe_idle": "Nefolosită de {n} de zile. Opriți-o dacă nimic nu are nevoie de ea.",
+  "dp_safe_many": "Adrese într-o singură zi: {n}. Înlocuiți cheia dacă nu sunt toate ale dumneavoastră.",
+  "dp_safe_networks": "Funcționează de la orice adresă. Permiteți doar adresele propriilor servere.",
+  "dp_safe_ok": "Toate cheile reale sunt în ordine.",
+  "dp_step_not": "Nu s-a ajuns aici",
+  "dp_step_yes": "Acordul firmei",
+  "dp_steps": "Ce s-a verificat, în ordine",
+  "dp_x_address_blocked": "Această adresă este blocată. Proprietarul aplicației o poate scoate din listă.",
+  "dp_x_body_too_big": "Conținutul este prea mare sau are prea multe niveluri. Trimiteți mai puțin într-o cerere."
  }
 }

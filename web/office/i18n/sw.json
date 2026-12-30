@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Madai hupokelewa ndani ya siku 90 baada ya shughuli.",
   "prt_why_twice": "Hii tayari ipo.",
   "tl_waiting_pay": "Mauzo yanayosubiri malipo: {n}",
-  "vt_read_it": "Nimeisoma"
+  "vt_read_it": "Nimeisoma",
+  "dp_block": "Zuia anwani hii",
+  "dp_block_rule": "Hakuna ufunguo wa programu hii unaofanya kazi kutoka anwani hizi.",
+  "dp_blocked_list": "Anwani zilizozuiwa",
+  "dp_did": "Nani alibadilisha nini",
+  "dp_did_rule": "Kila badiliko la programu hii, funguo zake, timu na anwani zake. Huhifadhiwa kwa mwaka mmoja.",
+  "dp_log_out": "Kumbukumbu za maombi kwenye seva yako mwenyewe",
+  "dp_log_rule": "Nambari, muda, ruhusa na jibu la kila ombi hutumwa huko, kamwe si yaliyomo.",
+  "dp_new_pass": "Pasi yako mpya",
+  "dp_pass": "Tengeneza pasi fupi",
+  "dp_pass_ready": "Pasi iko tayari.",
+  "dp_pass_rule": "Pasi hufanya sehemu ya yale ufunguo wake hufanya na huisha yenyewe. Ipe programu badala ya ufunguo.",
+  "dp_safe": "Ukaguzi wa usalama",
+  "dp_safe_idle": "Haujatumika kwa siku {n}. Usimamishe ikiwa hakuna kinachouhitaji.",
+  "dp_safe_many": "Ulitumika kutoka anwani {n} kwa siku moja. Ubadilishe ikiwa si zote zako.",
+  "dp_safe_networks": "Hufanya kazi kutoka kila anwani. Ruhusu za seva zako mwenyewe pekee.",
+  "dp_safe_ok": "Funguo zote halisi ziko sawa.",
+  "dp_step_not": "Haikufikiwa",
+  "dp_step_yes": "Idhini ya biashara",
+  "dp_steps": "Kilichokaguliwa, kwa mpangilio",
+  "dp_x_address_blocked": "Anwani hii imezuiwa. Mmiliki wa programu anaweza kuiondoa kwenye orodha.",
+  "dp_x_body_too_big": "Maudhui ni makubwa mno au yana ngazi nyingi mno. Tuma machache katika ombi moja."
  }
 }

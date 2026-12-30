@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "5cd7a766e31f5a401289075d232ce7c2838d62d82222c8498bd1e15060c5815d",
  "texts": {
   "dc_all": "Tutte le pagine in un file, per gli strumenti di IA",
   "dc_answer": "Risposta",
@@ -197,6 +197,16 @@
   "dc_x_wrong_fields": "Alcuni campi mancano, sono errati o non sono conosciuti qui. Guardi l’elenco dei campi di questa autorizzazione.",
   "dc_x_wrong_method": "A questo indirizzo GET legge, POST crea e PATCH modifica una scheda.",
   "dc_x_wrong_network": "La chiave non è permessa da questa rete. Aggiunga l'indirizzo alla chiave.",
-  "dc_yes": "Sì"
+  "dc_yes": "Sì",
+  "dc_c_did_rule": "Ogni modifica a questa app, alle sue chiavi, al suo team e ai suoi indirizzi. Conservata per un anno.",
+  "dc_c_log_rule": "Numero, ora, autorizzazione e risposta di ogni richiesta arrivano lì, mai il suo contenuto.",
+  "dc_c_pass_rule": "Un pass fa una parte di ciò che fa la sua chiave e finisce da solo. Lo dia a un programma al posto della chiave.",
+  "dc_kit_5": "Parta da un piccolo progetto che funziona già. La sua cartella contiene il kit, il programma e la Sua chiave di prova.",
+  "dc_kit_6": "Apra quella cartella nel Suo editor di codice. Il negozio di prova e il Suo programma partono insieme da lì.",
+  "dc_kit_7": "Può impostare un proxy, un altro limite di tempo per una sola chiamata e una funzione informata di ogni tentativo.",
+  "dc_kit_8": "C’è anche un’estensione per il Suo editor di codice. Mostra ogni richiesta del Suo programma e segnala una chiave scritta nel codice.",
+  "dc_lim_2": "Ogni risposta a una chiave reale dice quante richieste restano oggi: RateLimit-Remaining.",
+  "dc_x_address_blocked": "Questo indirizzo è bloccato. Il proprietario dell'app può toglierlo dall'elenco.",
+  "dc_x_body_too_big": "Il contenuto è troppo grande o ha troppi livelli. Invii meno in una sola richiesta."
  }
 }

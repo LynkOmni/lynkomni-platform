@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "신청은 활동 후 90일 이내에만 받습니다.",
   "prt_why_twice": "이미 있습니다.",
   "tl_waiting_pay": "아직 결제를 기다리는 판매: {n}",
-  "vt_read_it": "읽었습니다"
+  "vt_read_it": "읽었습니다",
+  "dp_block": "이 주소 차단",
+  "dp_block_rule": "이 주소들에서는 이 앱의 어떤 키도 작동하지 않습니다.",
+  "dp_blocked_list": "차단한 주소",
+  "dp_did": "누가 무엇을 바꿨는지",
+  "dp_did_rule": "이 앱과 키, 팀, 주소의 모든 변경 사항입니다. 1년 동안 보관됩니다.",
+  "dp_log_out": "내 서버로 보내는 요청 기록",
+  "dp_log_rule": "각 요청의 번호, 시간, 권한, 답변이 그곳으로 전송되며 내용은 절대 보내지 않습니다.",
+  "dp_new_pass": "새 패스",
+  "dp_pass": "단기 패스 만들기",
+  "dp_pass_ready": "패스가 준비되었습니다.",
+  "dp_pass_rule": "패스는 키가 하는 일의 일부만 하고 저절로 끝납니다. 프로그램에는 키 대신 이것을 주세요.",
+  "dp_safe": "안전 점검",
+  "dp_safe_idle": "{n}일 동안 쓰지 않았습니다. 필요한 곳이 없으면 중지하세요.",
+  "dp_safe_many": "하루에 {n}개 주소에서 쓰였습니다. 모두 내 것이 아니면 교체하세요.",
+  "dp_safe_networks": "모든 주소에서 작동합니다. 내 서버의 주소만 허용하세요.",
+  "dp_safe_ok": "실제 키가 모두 정상입니다.",
+  "dp_step_not": "여기까지 가지 않음",
+  "dp_step_yes": "업체의 동의",
+  "dp_steps": "순서대로 확인한 것",
+  "dp_x_address_blocked": "이 주소는 차단되었습니다. 앱 소유자가 목록에서 뺄 수 있습니다.",
+  "dp_x_body_too_big": "내용이 너무 크거나 너무 깊게 중첩되어 있습니다. 한 요청에 더 적게 보내세요."
  }
 }

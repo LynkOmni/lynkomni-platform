@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "5cd7a766e31f5a401289075d232ce7c2838d62d82222c8498bd1e15060c5815d",
  "texts": {
   "dc_all": "Gbogbo ojú ìwé nínú fáìlì kan, fún àwọn irinṣẹ́ AI",
   "dc_answer": "Ìdáhùn",
@@ -197,6 +197,16 @@
   "dc_x_wrong_fields": "Àwọn àyè kan kò sí, wọ́n ṣàṣìṣe tàbí a kò mọ̀ wọ́n níbí. Ẹ wo àkójọ àwọn àyè ìyọ̀ǹda yìí.",
   "dc_x_wrong_method": "Ní àdírẹ́sì yìí, GET ń kà, POST ń ṣẹ̀dá, PATCH sì ń yí àkọsílẹ̀ padà.",
   "dc_x_wrong_network": "A kò gba kọ́kọ́rọ́ náà láti nẹ́tíwọ́ọ̀kì yìí. Ẹ fi àdírẹ́sì náà kún kọ́kọ́rọ́ náà.",
-  "dc_yes": "Bẹ́ẹ̀ni"
+  "dc_yes": "Bẹ́ẹ̀ni",
+  "dc_c_did_rule": "Gbogbo àyípadà sí ètò yìí, àwọn kọ́kọ́rọ́, ẹgbẹ́ àti àdírẹ́sì rẹ̀. A ń tọ́jú rẹ̀ fún ọdún kan.",
+  "dc_c_log_rule": "Nọ́ńbà, àkókò, ìyọ̀ǹda àti ìdáhùn ìbéèrè kọ̀ọ̀kan ń lọ síbẹ̀, ohun inú rẹ̀ kì í lọ rárá.",
+  "dc_c_pass_rule": "Ìwé àṣẹ ń ṣe apá kan ohun tí kọ́kọ́rọ́ rẹ̀ ń ṣe, ó sì ń parí fúnra rẹ̀. Ẹ fún ètò ní èyí dípò kọ́kọ́rọ́.",
+  "dc_kit_5": "Bẹ̀rẹ̀ láti inú iṣẹ́ kékeré kan tó ti ń ṣiṣẹ́. Àkópọ̀, ètò náà àti kọ́kọ́rọ́ ìdánrawò yín wà nínú àpò fáìlì rẹ̀.",
+  "dc_kit_6": "Ẹ ṣí àpò fáìlì yẹn nínú olóòtú kóòdù yín. Ilé ìtajà ìdánrawò àti ètò yín yóò bẹ̀rẹ̀ papọ̀ láti ibẹ̀.",
+  "dc_kit_7": "Ẹ lè ṣètò aṣojú nẹ́tíwọ́ọ̀kì, òpin àkókò mìíràn fún ìpè kan, àti iṣẹ́ kóòdù tí a ń sọ gbogbo ìgbìyànjú fún.",
+  "dc_kit_8": "Àfikún kan tún wà fún olóòtú kóòdù yín. Ó máa ń fi gbogbo ìbéèrè ètò yín hàn, ó sì máa ń sàmì sí kọ́kọ́rọ́ tí a kọ sínú kóòdù.",
+  "dc_lim_2": "Gbogbo ìdáhùn sí kọ́kọ́rọ́ gidi ń sọ iye ìbéèrè tó kù lónìí: RateLimit-Remaining.",
+  "dc_x_address_blocked": "A ti dí àdírẹ́sì yìí. Olówó ètò náà lè yọ ọ́ kúrò nínú àkójọ.",
+  "dc_x_body_too_big": "Àkóónú náà ti tóbi jù tàbí ó ní ìpele púpọ̀ jù. Ẹ fi èyí tó kéré ránṣẹ́ nínú ìbéèrè kan."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "03bd57a16748361f4d6d3638dcacf1ecaf6fab0b2ee6d08f0d22a5c28782c00e",
+ "source_sha256": "80748b882c3f7f749f72ee6ca617e887bc8f3de09d5a7ec863e52f473d5ebddd",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -14337,6 +14337,27 @@
   "prt_why_too_late": "Les demandes sont acceptées dans les 90 jours suivant l'activité.",
   "prt_why_twice": "Cela existe déjà.",
   "tl_waiting_pay": "Ventes qui attendent encore un paiement : {n}",
-  "vt_read_it": "Je l’ai lu"
+  "vt_read_it": "Je l’ai lu",
+  "dp_block": "Bloquer cette adresse",
+  "dp_block_rule": "Aucune clé de cette application ne fonctionne depuis ces adresses.",
+  "dp_blocked_list": "Adresses bloquées",
+  "dp_did": "Qui a changé quoi",
+  "dp_did_rule": "Chaque changement de cette application, de ses clés, de son équipe et de ses adresses. Conservé un an.",
+  "dp_log_out": "Journal des requêtes sur votre propre serveur",
+  "dp_log_rule": "Le numéro, l’heure, l’autorisation et la réponse de chaque requête y sont envoyés, jamais son contenu.",
+  "dp_new_pass": "Votre nouveau laissez-passer",
+  "dp_pass": "Créer un laissez-passer court",
+  "dp_pass_ready": "Le laissez-passer est prêt.",
+  "dp_pass_rule": "Un laissez-passer fait une partie de ce que fait sa clé et se termine tout seul. Donnez-le à un programme à la place de la clé.",
+  "dp_safe": "Contrôle de sécurité",
+  "dp_safe_idle": "Inutilisée depuis {n} jours. Arrêtez-la si rien n'en a besoin.",
+  "dp_safe_many": "Utilisée depuis {n} adresses en un jour. Remplacez-la si elles ne sont pas toutes à vous.",
+  "dp_safe_networks": "Fonctionne depuis toute adresse. N'autorisez que celles de vos propres serveurs.",
+  "dp_safe_ok": "Toutes les clés réelles sont en ordre.",
+  "dp_step_not": "Non atteint",
+  "dp_step_yes": "L'accord de l'entreprise",
+  "dp_steps": "Ce qui a été vérifié, dans l'ordre",
+  "dp_x_address_blocked": "Cette adresse est bloquée. Le propriétaire de l'application peut la retirer de la liste.",
+  "dp_x_body_too_big": "Le contenu est trop grand ou a trop de niveaux. Envoyez-en moins par requête."
  }
 }
