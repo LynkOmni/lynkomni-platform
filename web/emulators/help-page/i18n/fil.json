@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Salin",
   "hlp_size": "Laki ng screen",
@@ -163,6 +163,7 @@
   "olw_second": "Ikalawang bersiyon na susubukan",
   "olw_when": "Kapag",
   "olw_who": "Sino",
+  "ore_usual": "Karaniwang tagal bago ang unang sagot: {time}",
   "otc_contents": "Mga nilalaman",
   "otc_near": "Higit pa tungkol dito",
   "owp_as": "Tingnan bilang customer",

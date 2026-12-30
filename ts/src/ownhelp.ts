@@ -19,7 +19,7 @@ export type OhRole = keyof typeof OH.roles;
 export type OhRight = "people" | "set_up" | "answer" | "review" | "reports" | "take_data";
 export type OhWay = keyof typeof OH.ways;
 export type OhStep = "waiting" | "with_helper" | "for_customer" | "solved" | "closed";
-export type OhWhen = "opened" | "written" | "late" | "quiet" | "solved" | "rated";
+export type OhWhen = "opened" | "written" | "late" | "quiet" | "passed" | "solved" | "rated";
 export type OhThen = "team" | "helper" | "urgent" | "label" | "note" | "ready_answer" | "tell_lead";
 /** What must also be true of the ticket: its kind, how it came, its language, country, brand or label, whether the team is open, whether the customer has a time of their own; at most so many stars; quiet for so many hours. */
 /** as: the username they were asked by; name: from their yes on; left: they wrote and went, so their lines keep a name. */
@@ -27,7 +27,7 @@ export interface OhWith { as: string; who: string; name: string; yes: boolean; l
 export interface OhOnly { kind?: string; way?: string; lang?: string; country?: string; brand?: string; label?: string; time?: string; own_time?: string; stars?: number; hours?: number }
 export interface OhRuleSet { when: OhWhen; words: string[]; then: OhThen; value: string; only?: OhOnly }
 export interface OhLive { waiting: number; longest: number; late: number; with_helper: number; for_customer: number; teams: { id: string; waiting: number; open: number }[]; here: { id: string; open: number; most: number }[]; away: { id: string; break: string }[] }
-export interface OhDays { days: { day: number; asked: number; solved: number; in_time: number; answered: number }[]; hours: number[] }
+export interface OhDays { days: { day: number; asked: number; solved: number; in_time: number; answered: number; /** Not solved at the end of the day. */ open: number }[]; hours: number[] }
 export type OhWhy = "not_found" | "rights" | "limit" | "empty" | "same" | "plan" | "partner" | "hours" | "step" | "time" | "not_yours" | "answered_since" | "no_reason" | "own_ticket" | "not_approved" | "last_owner" | "date" | "in_use" | "stars" | "alone" | "strict" | "domain" | "changed_since" | "not_tried" | "nobody" | "field" | "net" | "link" | "no_files";
 export interface OhRes { ok: boolean; why?: OhWhy; id?: string; /** For a limit: how many the plan holds. */ limit?: number; /** For something still used: the name of what uses it. */ by?: string; /** Files that must be deleted too. */ files?: string[]; /** What another business's desk opens with, after the customer's yes. */ goes?: { to: string; text: string; lang: string }; /** Kept until a second person says yes. */ waits?: boolean }
 
@@ -134,7 +134,9 @@ export interface OhChange { part: "people" | "teams" | "hours" | "kinds" | "rule
 export interface OhTried { right: number; kept: number; nobody: number; urgent: number; /** Minutes from asking to the promised time, on average. */ wait: number }
 /** Past tickets through both set-ups. good and bad: the last few tickets it goes better or worse for, by their id. */
 export interface OhTrial { of: number; solved: number; answered: number; moved: number; now: OhTried; then: OhTried; better: number; worse: number; good: string[]; bad: string[] }
-export interface OhReport { from: number; to: number; tickets: number; solved: number; byAssistant: number; firstPerson: number; inTime: number; answeredCount: number; again: number; stars: { count: number; sum: number }; kinds: { id: string; n: number }[]; teams: { id: string; n: number }[]; whys: { id: string; n: number }[] }
+/** The ready report of one team, brand or channel. */
+export interface OhOf { team?: string; brand?: string; way?: string }
+export interface OhReport { from: number; to: number; tickets: number; solved: number; byAssistant: number; firstPerson: number; inTime: number; answeredCount: number; again: number; /** Solved by a person with one answer. */ once: number; /** First answers in groups of time, by the steps of the register and one for later. */ speed: number[]; stars: { count: number; sum: number }; kinds: { id: string; n: number }[]; teams: { id: string; n: number }[]; whys: { id: string; n: number }[] }
 
 const OH_LINK = /^https:\/\/[^\s<>"'\\/]+\.[^\s<>"'\\]+$/;
 const ohPlain = (s: string): string => ` ${s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
@@ -514,7 +516,7 @@ export class OwnHelpDesk {
       else if (r.then === "label") { const have = t.labels ?? []; if (!have.includes(r.value) && have.length < OH.labels.each_max) t.labels = [...have, r.value]; else t.labels = have; }
       else if (r.then === "note") t.messages.push({ from: "note", who: "rule", text: this.clean(r.value), at, origin: `${r.id}:${t.id}:${when}:${at}` });
       else if (r.then === "tell_lead") { this.told.push({ id: t.id, why: when }); t.toldLead = true; }
-      else { const words = this.readyFor(r.value, t.id); if (words) { t.messages.push({ from: "assistant", who: "rule", text: words, at, origin: `${r.id}:${t.id}:${when}${when === "written" || when === "quiet" ? `:${at}` : ""}` }); this.ready.find((a) => a.id === r.value)!.used++; } }
+      else { const words = this.readyFor(r.value, t.id); if (words) { t.messages.push({ from: "assistant", who: "rule", text: words, at, origin: `${r.id}:${t.id}:${when}${when === "written" || when === "quiet" || when === "passed" ? `:${at}` : ""}` }); this.ready.find((a) => a.id === r.value)!.used++; } }
       t.steps.push({ at, by: "rule", what: `rule_${r.then}`, to: r.id });
     }
   }
@@ -782,7 +784,7 @@ export class OwnHelpDesk {
     const t = this.sees(by, id); if (!t) return { ok: false, why: "not_found" }; if (t.helper !== by) return { ok: false, why: "not_yours" }; if (!why.trim()) return { ok: false, why: "no_reason" }; if (!this.isOpen(t) || t.kept) return { ok: false, why: "step" };
     const lead = t.passed >= OH.passes; if (!lead && (!this.teams.some((m) => m.id === team) || team === t.team)) return { ok: false, why: "not_found" };
     let was = ""; this.resume(t, at); t.passed++; t.helper = null; this.stepTo(t, "waiting"); if (lead) t.kept = true; else { t.team = team; if (t.kind && !this.kinds.some((k) => k.id === t.kind && k.team === team)) { was = t.kind; t.kind = ""; } t.promise = Math.min(t.promise, this.promiseFor(team, at, t.customer, t.country)); }
-    t.steps.push({ at, by, what: lead ? "to_lead" : "passed", to: lead ? "" : team, why: why.trim(), ...(was ? { was } : {}) }); this.tellNews(t, by); return { ok: true, id, lead };
+    t.steps.push({ at, by, what: lead ? "to_lead" : "passed", to: lead ? "" : team, why: why.trim(), ...(was ? { was } : {}) }); this.run(t, "passed", at); this.tellNews(t, by); return { ok: true, id, lead };
   }
   /** One thing asked of another team while the helper keeps the ticket and the customer. */
   ask(by: string, id: string, team: string, text: string, at: number): OhRes { const t = this.sees(by, id); if (!t) return { ok: false, why: "not_found" }; if (!spHas(this.tier, "side_tasks")) return { ok: false, why: "plan" }; if (t.helper !== by) return { ok: false, why: "not_yours" }; if (!text.trim()) return { ok: false, why: "empty" }; if (!this.teams.some((m) => m.id === team) || team === t.team) return { ok: false, why: "not_found" }; const a = this.id("s"); t.asks.push({ id: a, team, by, text: this.clean(text.trim()), answer: "" }); t.steps.push({ at, by, what: "asked_team", to: team }); return { ok: true, id: a }; }
@@ -1002,10 +1004,16 @@ export class OwnHelpDesk {
     return { waiting: wait.length, longest: Math.max(0, ...wait.map((t) => at - t.asked)), late: n((t) => t.answered === null && t.promise < at), with_helper: n((t) => t.step === "with_helper"), for_customer: n((t) => t.step === "for_customer"), teams: this.teams.map((m) => ({ id: m.id, waiting: wait.filter((t) => t.team === m.id).length, open: n((t) => t.team === m.id) })), here: this.people.filter((p) => p.online && p.lost === undefined).map((p) => ({ id: p.id, open: this.load(p.id), most: p.most ?? OH.max_open })), away: this.people.filter((p) => p.break && !p.online).map((p) => ({ id: p.id, break: p.break! })) };
   }
   /** Each of the last days: how many asked, how many were solved and how many of those that day were answered in time; and at which hour they ask. */
-  byDay(by: string, days: number, at: number): OhDays | null {
-    if (!this.may(by, "reports")) return null; const day = (m: number): number => Math.floor(this.local(m) / 1440), last = day(at), rows = new Map(Array.from({ length: days }, (_, i) => last - days + 1 + i).map((d) => [d, { day: d, asked: 0, solved: 0, in_time: 0, answered: 0 }])), hours = Array<number>(24).fill(0);
-    for (const t of this.tickets) {
-      const r = rows.get(day(t.asked)); if (r) { r.asked++; const h = Math.floor((((this.local(t.asked) % 1440) + 1440) % 1440) / 60); hours[h] = hours[h]! + 1; if (t.answered !== null) { r.answered++; if (t.answered <= t.promise) r.in_time++; } }
+  private some(only: OhOf): OhTicket[] { return this.tickets.filter((t) => !t.merged && (OH.reports.only as readonly (keyof OhOf)[]).every((k) => !only[k] || t[k] === only[k])); }
+  /** The minutes in which three of four customers had their first answer, rounded up; null when there are too few answers or it takes longer than the longest step. */
+  usual(brand: string, at: number): number | null {
+    const U = OH.reports.usual, near = this.some({ brand }).filter((t) => !t.byAssistant && t.asked >= at - U.days * 1440 && t.asked <= at), got = near.filter((t) => t.answered !== null).map((t) => t.answered! - t.asked).sort((a, b) => a - b); if (got.length < U.from) return null;
+    for (const t of near) if (t.answered === null && this.isOpen(t) && t.promise < at) got.push(Infinity); /* whoever waits past the promise counts too, so the time never flatters */ return U.steps.find((n) => n >= got[Math.ceil((3 * got.length) / 4) - 1]!) ?? null;
+  }
+  byDay(by: string, days: number, at: number, only: OhOf = {}): OhDays | null {
+    if (!this.may(by, "reports")) return null; const day = (m: number): number => Math.floor(this.local(m) / 1440), last = day(at), rows = new Map(Array.from({ length: days }, (_, i) => last - days + 1 + i).map((d) => [d, { day: d, asked: 0, solved: 0, in_time: 0, answered: 0, open: 0 }])), hours = Array<number>(24).fill(0);
+    for (const t of this.some(only)) {
+      for (const x of rows.values()) if (day(t.asked) <= x.day && (t.solved === null || day(t.solved) > x.day)) x.open++; const r = rows.get(day(t.asked)); if (r) { r.asked++; const h = Math.floor((((this.local(t.asked) % 1440) + 1440) % 1440) / 60); hours[h] = hours[h]! + 1; if (t.answered !== null) { r.answered++; if (t.answered <= t.promise) r.in_time++; } }
       const s = t.solved === null ? undefined : rows.get(day(t.solved)); if (s) s.solved++;
     }
     return { days: [...rows.values()], hours };
@@ -1037,10 +1045,10 @@ export class OwnHelpDesk {
   /** The views of this person: the team's first, then their own. */
   viewsOf(by: string): OhView[] { return this.person(by) ? this.views.filter((v) => v.team || v.by === by).sort((a, b) => Number(b.team) - Number(a.team)) : []; }
   /** The figures of a time. Free looks back seven days, Plus a year; nobody else's tickets are ever in them. */
-  report(by: string, from: number, to: number): OhReport | OhRes {
+  report(by: string, from: number, to: number, only: OhOf = {}): OhReport | OhRes {
     if (!this.may(by, "reports")) return { ok: false, why: "rights" }; const days = OH.report_days[this.tier]; if (days !== null && to - from > days * 1440) return { ok: false, why: "plan", limit: days };
-    const all = this.tickets.filter((t) => t.asked >= from && t.asked < to && !t.merged), done = all.filter((t) => t.solved !== null), own = done.filter((t) => !t.byAssistant), people = own.filter((t) => t.helper), said = all.filter((t) => t.answered !== null), count = (f: (t: OhTicket) => string): { id: string; n: number }[] => { const m = new Map<string, number>(); for (const t of all) m.set(f(t), (m.get(f(t)) ?? 0) + 1); return [...m].map(([id, n]) => ({ id, n })).sort((a, b) => b.n - a.n || (a.id < b.id ? -1 : 1)); };
-    return { from, to, tickets: all.length, solved: done.length, byAssistant: done.length - own.length, firstPerson: people.filter((t) => t.passed === 0 && !t.steps.some((s) => s.what === "opened_again" || s.what === "back_in_line")).length, answeredCount: said.length, inTime: said.filter((t) => t.answered! <= t.promise).length, again: all.filter((t) => t.steps.some((s) => s.what === "opened_again")).length,
+    const S = [...OH.reports.speed, Infinity], all = this.some(only).filter((t) => t.asked >= from && t.asked < to), done = all.filter((t) => t.solved !== null), own = done.filter((t) => !t.byAssistant), people = own.filter((t) => t.helper), said = all.filter((t) => t.answered !== null), count = (f: (t: OhTicket) => string): { id: string; n: number }[] => { const m = new Map<string, number>(); for (const t of all) m.set(f(t), (m.get(f(t)) ?? 0) + 1); return [...m].map(([id, n]) => ({ id, n })).sort((a, b) => b.n - a.n || (a.id < b.id ? -1 : 1)); };
+    return { from, to, tickets: all.length, solved: done.length, byAssistant: done.length - own.length, firstPerson: people.filter((t) => t.passed === 0 && !t.steps.some((s) => s.what === "opened_again" || s.what === "back_in_line")).length, answeredCount: said.length, inTime: said.filter((t) => t.answered! <= t.promise).length, again: all.filter((t) => t.steps.some((s) => s.what === "opened_again")).length, once: people.filter((t) => t.messages.filter((m) => m.from === "helper" && !m.file).length === 1 && !t.steps.some((s) => s.what === "opened_again")).length, speed: S.map((hi, i) => said.filter((t) => { const n = t.answered! - t.asked; return n <= hi && (i === 0 || n > S[i - 1]!); }).length),
       stars: { count: all.filter((t) => t.stars !== null).length, sum: all.reduce((n, t) => n + (t.stars ?? 0), 0) }, kinds: count((t) => this.firstKind(t)), teams: count((t) => t.team), whys: this.whys.map((w) => ({ id: w.id, n: all.filter((t) => t.why === w.id).length })).filter((w) => w.n > 0) };
   }
   // ---- own roles, the company's sign-in and stricter rules -------------------------------------------------------------------

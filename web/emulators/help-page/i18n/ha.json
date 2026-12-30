@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Fassara",
   "hlp_size": "Girman allo",
@@ -163,6 +163,7 @@
   "olw_second": "Siga ta biyu don gwaji",
   "olw_when": "Idan",
   "olw_who": "Wane",
+  "ore_usual": "Lokacin da aka saba kafin amsa ta farko: {time}",
   "otc_contents": "Abin da ke ciki",
   "otc_near": "Ƙari game da wannan",
   "owp_as": "Duba kamar abokin ciniki",

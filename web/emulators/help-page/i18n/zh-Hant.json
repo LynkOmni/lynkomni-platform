@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "譯文",
   "hlp_size": "螢幕大小",
@@ -163,6 +163,7 @@
   "olw_second": "供試用的第二個版本",
   "olw_when": "當",
   "olw_who": "誰",
+  "ore_usual": "首次回覆通常所需時間：{time}",
   "otc_contents": "目錄",
   "otc_near": "更多相關內容",
   "owp_as": "以客戶身分查看",

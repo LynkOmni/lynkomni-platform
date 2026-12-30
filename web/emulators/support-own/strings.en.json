@@ -793,5 +793,12 @@
  "olb_e_taken": "This old address already belongs to: {title}",
  "olb_e_deep": "Levels of sections, at most: {n}",
  "olb_opened": "Times opened: {n}",
- "olb_changed": "Last changed: {date}"
+ "olb_changed": "Last changed: {date}",
+ "ore_usual": "Usual time to the first answer: {time}",
+ "ore_before": "Before: {n}",
+ "ore_once": "Solved with one answer",
+ "ore_speed": "First answer",
+ "ore_later": "Later",
+ "ore_open_end": "Still open at the end of the day",
+ "ore_w_passed": "A ticket is passed to another team"
 }

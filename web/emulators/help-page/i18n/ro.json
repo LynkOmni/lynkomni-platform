@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Traducere",
   "hlp_size": "Dimensiunea ecranului",
@@ -163,6 +163,7 @@
   "olw_second": "A doua versiune de încercat",
   "olw_when": "Când",
   "olw_who": "Cine",
+  "ore_usual": "Timpul obișnuit până la primul răspuns: {time}",
   "otc_contents": "Cuprins",
   "otc_near": "Mai multe despre asta",
   "owp_as": "Vedeți ca un client",

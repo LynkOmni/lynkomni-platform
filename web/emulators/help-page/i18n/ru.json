@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Перевод",
   "hlp_size": "Размер экрана",
@@ -163,6 +163,7 @@
   "olw_second": "Второй вариант для пробы",
   "olw_when": "Когда",
   "olw_who": "Кто",
+  "ore_usual": "Обычное время до первого ответа: {time}",
   "otc_contents": "Содержание",
   "otc_near": "Ещё об этом",
   "owp_as": "Посмотреть как клиент",

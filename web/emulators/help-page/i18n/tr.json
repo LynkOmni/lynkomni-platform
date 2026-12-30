@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Çeviri",
   "hlp_size": "Ekran boyutu",
@@ -163,6 +163,7 @@
   "olw_second": "Denenecek ikinci sürüm",
   "olw_when": "Ne zaman",
   "olw_who": "Kim",
+  "ore_usual": "İlk yanıta kadar geçen olağan süre: {time}",
   "otc_contents": "İçindekiler",
   "otc_near": "Bu konuda daha fazlası",
   "owp_as": "Müşteri gibi gör",

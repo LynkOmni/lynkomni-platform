@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Превод",
   "hlp_size": "Размер на екрана",
@@ -163,6 +163,7 @@
   "olw_second": "Втора версия за проба",
   "olw_when": "Когато",
   "olw_who": "Кой",
+  "ore_usual": "Обичайно време до първия отговор: {time}",
   "otc_contents": "Съдържание",
   "otc_near": "Още по темата",
   "owp_as": "Вижте като клиент",

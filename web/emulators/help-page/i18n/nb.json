@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Oversettelse",
   "hlp_size": "Skjermstørrelse",
@@ -163,6 +163,7 @@
   "olw_second": "En annen versjon å prøve",
   "olw_when": "Når",
   "olw_who": "Hvem",
+  "ore_usual": "Vanlig tid til første svar: {time}",
   "otc_contents": "Innhold",
   "otc_near": "Mer om dette",
   "owp_as": "Se det som en kunde",

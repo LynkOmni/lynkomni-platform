@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "تەرجىمە",
   "hlp_size": "ئېكران چوڭلۇقى",
@@ -163,6 +163,7 @@
   "olw_second": "سىناش ئۈچۈن ئىككىنچى نۇسخا",
   "olw_when": "قاچانكى",
   "olw_who": "كىم",
+  "ore_usual": "بىرىنچى جاۋابقىچە ئادەتتىكى ۋاقىت: {time}",
   "otc_contents": "مۇندەرىجە",
   "otc_near": "بۇ ھەقتە تېخىمۇ كۆپ",
   "owp_as": "خېرىداردەك كۆرۈش",

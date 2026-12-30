@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "ژباړه",
   "hlp_size": "د پردې کچه",
@@ -163,6 +163,7 @@
   "olw_second": "د ازمېښت لپاره دویمه بڼه",
   "olw_when": "کله چې",
   "olw_who": "څوک",
+  "ore_usual": "تر لومړي ځواب پورې معمول وخت: {time}",
   "otc_contents": "منځپانګه",
   "otc_near": "په دې اړه نور",
   "owp_as": "د پېرودونکي په څېر یې وګورئ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "איבערזעצונג",
   "hlp_size": "גרייס פֿון עקראַן",
@@ -163,6 +163,7 @@
   "olw_second": "אַ צווייטע ווערסיע צו פּרוּוון",
   "olw_when": "ווען",
   "olw_who": "ווער",
+  "ore_usual": "די געוויינטלעכע צײַט ביזן ערשטן ענטפֿער: {time}",
   "otc_contents": "אינהאַלט",
   "otc_near": "מער וועגן דעם",
   "owp_as": "זעט עס ווי אַ קונה",

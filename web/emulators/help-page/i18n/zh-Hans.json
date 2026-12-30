@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "译文",
   "hlp_size": "屏幕大小",
@@ -163,6 +163,7 @@
   "olw_second": "供试用的第二个版本",
   "olw_when": "当",
   "olw_who": "谁",
+  "ore_usual": "首次回复通常所需时间：{time}",
   "otc_contents": "目录",
   "otc_near": "更多相关内容",
   "owp_as": "以客户身份查看",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Översättning",
   "hlp_size": "Skärmstorlek",
@@ -163,6 +163,7 @@
   "olw_second": "En andra version att prova",
   "olw_when": "När",
   "olw_who": "Vem",
+  "ore_usual": "Vanlig tid till första svaret: {time}",
   "otc_contents": "Innehåll",
   "otc_near": "Mer om detta",
   "owp_as": "Se den som en kund",

@@ -220,5 +220,6 @@
  "olb_files": "Files with the article",
  "otc_contents": "Contents",
  "otc_near": "More about this",
- "olb_changed": "Last changed: {date}"
+ "olb_changed": "Last changed: {date}",
+ "ore_usual": "Usual time to the first answer: {time}"
 }

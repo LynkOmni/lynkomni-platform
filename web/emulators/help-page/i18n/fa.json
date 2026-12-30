@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "ترجمه",
   "hlp_size": "اندازهٔ صفحه",
@@ -163,6 +163,7 @@
   "olw_second": "نسخهٔ دوم برای آزمایش",
   "olw_when": "وقتی",
   "olw_who": "چه کسی",
+  "ore_usual": "زمان معمول تا نخستین پاسخ: {time}",
   "otc_contents": "فهرست مطالب",
   "otc_near": "بیشتر در این باره",
   "owp_as": "دیدن مثل مشتری",

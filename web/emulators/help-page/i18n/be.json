@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Пераклад",
   "hlp_size": "Памер экрана",
@@ -163,6 +163,7 @@
   "olw_second": "Другая версія для спробы",
   "olw_when": "Калі",
   "olw_who": "Хто",
+  "ore_usual": "Звычайны час да першага адказу: {time}",
   "otc_contents": "Змест",
   "otc_near": "Яшчэ пра гэта",
   "owp_as": "Паглядзець як кліент",

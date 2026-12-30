@@ -231,3 +231,6 @@
 @container (max-width: 560px) { .oat-tab thead { display: none; } .oat-tab table, .oat-tab tbody, .oat-tab tr, .oat-tab td { display: block; } .oat-tab tr { border-block-end: 1px solid var(--border-subtle); padding-block: 8px; } .oat-tab td { border: 0; padding: 4px 0; } .oat-th { display: block; font-size: 13px; font-weight: 700; color: var(--text-secondary); } }
 .olb-shelf { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; margin-block-end: 12px; } .olb-shelf > h3, .olb-shelf > h4, .olb-shelf > h5, .olb-shelf > p { margin: 0; } .olb-shelf .olb-shelf { margin-block: 4px 0; padding-inline-start: 14px; border-inline-start: 2px solid var(--border-subtle); }
 #olbOlds { direction: ltr; }
+.owp-usual { margin: 0; color: var(--text-secondary); }
+.ore-was { display: block; font-size: 13px; font-weight: 400; color: var(--text-secondary); }
+.ore-of { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px 12px; }

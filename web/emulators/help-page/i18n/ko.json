@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "번역",
   "hlp_size": "화면 크기",
@@ -163,6 +163,7 @@
   "olw_second": "시험해 볼 두 번째 문구",
   "olw_when": "언제",
   "olw_who": "누가",
+  "ore_usual": "첫 답변까지 보통 걸리는 시간: {time}",
   "otc_contents": "목차",
   "otc_near": "관련 내용 더 보기",
   "owp_as": "고객 화면으로 보기",

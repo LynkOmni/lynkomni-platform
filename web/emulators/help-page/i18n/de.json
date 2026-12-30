@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Übersetzung",
   "hlp_size": "Bildschirmgröße",
@@ -163,6 +163,7 @@
   "olw_second": "Eine zweite Fassung zum Ausprobieren",
   "olw_when": "Wenn",
   "olw_who": "Wer",
+  "ore_usual": "Übliche Zeit bis zur ersten Antwort: {time}",
   "otc_contents": "Inhalt",
   "otc_near": "Mehr dazu",
   "owp_as": "Als Kunde ansehen",

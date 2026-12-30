@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "ትርጉም",
   "hlp_size": "የማያ ገጽ መጠን",
@@ -163,6 +163,7 @@
   "olw_second": "የሚሞከር ሁለተኛ ቅጂ",
   "olw_when": "መቼ",
   "olw_who": "ማን",
+  "ore_usual": "እስከ መጀመሪያው መልስ የሚወስደው የተለመደ ጊዜ፦ {time}",
   "otc_contents": "ይዘቶች",
   "otc_near": "ስለዚህ ተጨማሪ",
   "owp_as": "እንደ ደንበኛ ይመልከቱት",

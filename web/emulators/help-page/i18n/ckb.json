@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "وەرگێڕان",
   "hlp_size": "قەبارەی شاشە",
@@ -163,6 +163,7 @@
   "olw_second": "وەشانی دووەم بۆ تاقیکردنەوە",
   "olw_when": "کاتێک",
   "olw_who": "کێ",
+  "ore_usual": "کاتی ئاسایی تا یەکەم وەڵام: {time}",
   "otc_contents": "ناوەڕۆک",
   "otc_near": "زیاتر دەربارەی ئەمە",
   "owp_as": "وەک کڕیارێک بیبینە",

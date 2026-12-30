@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Faʻaliliuga",
   "hlp_size": "Tele o le lau",
@@ -163,6 +163,7 @@
   "olw_second": "O se faʻaliliuga lona lua e faʻataʻitaʻi",
   "olw_when": "Pe a",
   "olw_who": "O ai",
+  "ore_usual": "Taimi masani seʻi oʻo i le tali muamua: {time}",
   "otc_contents": "Mataupu",
   "otc_near": "Nisi mea e uiga i lenei",
   "owp_as": "Vaʻai e pei o se tagata faʻatau",

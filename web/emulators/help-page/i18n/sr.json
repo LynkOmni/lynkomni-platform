@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "Превод",
   "hlp_size": "Величина екрана",
@@ -163,6 +163,7 @@
   "olw_second": "Друга верзија за пробу",
   "olw_when": "Када",
   "olw_who": "Ко",
+  "ore_usual": "Уобичајено време до првог одговора: {time}",
   "otc_contents": "Садржај",
   "otc_near": "Више о овоме",
   "owp_as": "Погледај као купац",

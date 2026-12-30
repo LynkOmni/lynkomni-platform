@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "ترجمہ",
   "hlp_size": "اسکرین کا سائز",
@@ -163,6 +163,7 @@
   "olw_second": "آزمانے کے لیے دوسرا انداز",
   "olw_when": "جب",
   "olw_who": "کون",
+  "ore_usual": "پہلے جواب تک عام وقت: {time}",
   "otc_contents": "فہرست",
   "otc_near": "اس بارے میں مزید",
   "owp_as": "گاہک کی طرح دیکھیں",

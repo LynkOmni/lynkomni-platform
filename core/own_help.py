@@ -849,7 +849,7 @@ class OwnHelp:
             else:
                 said = s.ready_for(r["value"], t["id"])
                 if said:
-                    t["messages"].append({"from": "assistant", "who": "rule", "text": said, "at": at, "origin": f"{r['id']}:{t['id']}:{when}" + (f":{at}" if when in ("written", "quiet") else "")}); s._in(s.ready, r["value"])["used"] += 1
+                    t["messages"].append({"from": "assistant", "who": "rule", "text": said, "at": at, "origin": f"{r['id']}:{t['id']}:{when}" + (f":{at}" if when in ("written", "quiet", "passed") else "")}); s._in(s.ready, r["value"])["used"] += 1
             t["steps"].append({"at": at, "by": "rule", "what": f"rule_{r['then']}", "to": r["id"]})
 
     # ---- step-by-step help: t["guide"] = {"id", "name", "did", "of", "last", "why", "at"}; why "" while it goes on
@@ -1378,7 +1378,7 @@ class OwnHelp:
             t["team"] = team
             if t["kind"] and not any(k["id"] == t["kind"] and k["team"] == team for k in s.kinds): was, t["kind"] = t["kind"], ""
             t["promise"] = min(t["promise"], s.promise_for(team, at, t["customer"], t.get("country", "")))
-        t["steps"].append({"at": at, "by": by, "what": "to_lead" if lead else "passed", "to": "" if lead else team, "why": why.strip(), **({"was": was} if was else {})}); s._news(t, by); return yes(id_, lead=lead)
+        t["steps"].append({"at": at, "by": by, "what": "to_lead" if lead else "passed", "to": "" if lead else team, "why": why.strip(), **({"was": was} if was else {})}); s._run(t, "passed", at); s._news(t, by); return yes(id_, lead=lead)
 
     def ask(s, by, id_, team, text, at):
         """One thing asked of another team while the helper keeps the ticket and the customer."""
@@ -1835,11 +1835,21 @@ class OwnHelp:
                 "teams": [{"id": m["id"], "waiting": sum(t["team"] == m["id"] for t in wait), "open": sum(t["team"] == m["id"] for t in open_)} for m in s.teams],
                 "here": [{"id": p["id"], "open": s._load(p["id"]), "most": p.get("most", R["max_open"])} for p in s.people if p["online"] and "lost" not in p],
                 "away": [{"id": p["id"], "break": p["break"]} for p in s.people if p.get("break") and not p["online"]]}
-    def by_day(s, by, days, at):
-        """Each of the last days: how many asked, how many were solved and how many of those that day were answered in time; and at which hour they ask."""
+    def _some(s, only):
+        """The tickets of one team, brand or channel; of all without a choice."""
+        return [t for t in s.tickets if not t.get("merged") and all(not (only or {}).get(k) or t[k] == only[k] for k in R["reports"]["only"])]
+    def usual(s, brand, at):
+        """The minutes in which three of four customers had their first answer, rounded up; None when there are too few answers or it takes longer than the longest step."""
+        U = R["reports"]["usual"]; near = [t for t in s._some({"brand": brand}) if not t["byAssistant"] and at - U["days"] * 1440 <= t["asked"] <= at]; got = sorted(t["answered"] - t["asked"] for t in near if t["answered"] is not None)
+        if len(got) < U["from"]: return None
+        got += [float("inf")] * sum(t["answered"] is None and s._is_open(t) and t["promise"] < at for t in near)          # whoever waits past the promise counts too, so the time never flatters
+        return next((n for n in U["steps"] if n >= got[-(-3 * len(got) // 4) - 1]), None)
+    def by_day(s, by, days, at, only=None):
+        """Each of the last days: how many asked, how many were solved and how many of those that day were answered in time; and at which hour they ask; open: those not solved at the end of that day."""
         if not s.may(by, "reports"): return None
-        last = s._local(at) // 1440; day = lambda m: s._local(m) // 1440; rows = {d: {"day": d, "asked": 0, "solved": 0, "in_time": 0, "answered": 0} for d in range(last - days + 1, last + 1)}; hours = [0] * 24
-        for t in s.tickets:
+        last = s._local(at) // 1440; day = lambda m: s._local(m) // 1440; rows = {d: {"day": d, "asked": 0, "solved": 0, "in_time": 0, "answered": 0, "open": 0} for d in range(last - days + 1, last + 1)}; hours = [0] * 24
+        for t in s._some(only):
+            for d, x in rows.items(): x["open"] += day(t["asked"]) <= d and (t["solved"] is None or day(t["solved"]) > d)
             r = rows.get(day(t["asked"]))
             if r:
                 r["asked"] += 1; hours[s._local(t["asked"]) % 1440 // 60] += 1
@@ -1907,12 +1917,12 @@ class OwnHelp:
         """The views of this person: the team's first, then their own."""
         return sorted((v for v in s.views if v["team"] or v["by"] == by), key=lambda v: not v["team"]) if s.person(by) else []
 
-    def report(s, by, start, to):
+    def report(s, by, start, to, only=None):
         """The figures of a time. Free looks back seven days, Plus a year; nobody else's tickets are ever in them."""
         if not s.may(by, "reports"): return no("rights")
         days = R["report_days"][s.tier]
         if days is not None and to - start > days * 1440: return no("plan", limit=days)
-        every = [t for t in s.tickets if start <= t["asked"] < to and not t.get("merged")]; done = [t for t in every if t["solved"] is not None]; own = [t for t in done if not t["byAssistant"]]; people = [t for t in own if t["helper"]]; said = [t for t in every if t["answered"] is not None]
+        every = [t for t in s._some(only) if start <= t["asked"] < to]; done = [t for t in every if t["solved"] is not None]; own = [t for t in done if not t["byAssistant"]]; people = [t for t in own if t["helper"]]; said = [t for t in every if t["answered"] is not None]
         did = lambda t, *what: any(x["what"] in what for x in t["steps"])
         def count(f):
             n = {}
@@ -1920,6 +1930,7 @@ class OwnHelp:
             return [{"id": k, "n": v} for k, v in sorted(n.items(), key=lambda x: (-x[1], x[0]))]
         return {"from": start, "to": to, "tickets": len(every), "solved": len(done), "byAssistant": len(done) - len(own), "firstPerson": sum(t["passed"] == 0 and not did(t, "opened_again", "back_in_line") for t in people),
                 "answeredCount": len(said), "inTime": sum(t["answered"] <= t["promise"] for t in said), "again": sum(did(t, "opened_again") for t in every),
+                "once": sum(sum(m["from"] == "helper" and "file" not in m for m in t["messages"]) == 1 and not did(t, "opened_again") for t in people), "speed": [sum(lo < t["answered"] - t["asked"] <= hi or (lo == 0 and t["answered"] == t["asked"]) for t in said) for lo, hi in zip([0, *R["reports"]["speed"]], [*R["reports"]["speed"], float("inf")])],
                 "stars": {"count": sum(t["stars"] is not None for t in every), "sum": sum(t["stars"] or 0 for t in every)}, "kinds": count("kind"), "teams": count("team"),
                 "whys": [{"id": w["id"], "n": n} for w in s.whys if (n := sum(t.get("why") == w["id"] for t in every))]}
 

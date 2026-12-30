@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "অনুবাদ",
   "hlp_size": "পর্দার আকার",
@@ -163,6 +163,7 @@
   "olw_second": "পরীক্ষার জন্য দ্বিতীয় সংস্করণ",
   "olw_when": "যখন",
   "olw_who": "কে",
+  "ore_usual": "প্রথম উত্তর পেতে সাধারণত যত সময় লাগে: {time}",
   "otc_contents": "সূচিপত্র",
   "otc_near": "এ বিষয়ে আরও",
   "owp_as": "গ্রাহকের মতো দেখুন",

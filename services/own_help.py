@@ -235,7 +235,7 @@ class OwnHelpDesks:
             r = d.from_company(c, at); out.append(r)
             if r["ok"] and c["change"] in ("suspend", "remove"): s.db.execute("delete from own_help_in where business=? and person=?", (business, c["user"]))
         s._assign(business, d, at, now); s._keep(business, "directory", "", now); return out
-    def report(s, business, by, start, to): return s._desk(business).report(by, minute(start), minute(to))
+    def report(s, business, by, start, to, only=None): return s._desk(business).report(by, minute(start), minute(to), only)
     def rows(s, business, by, split, start, to): return s._desk(business).rows(by, split, minute(start), minute(to))
     def forecast(s, business, by, now=None): return s._desk(business).forecast(by, minute(time.time() if now is None else now))
     def try_run(s, business, by, now=None):

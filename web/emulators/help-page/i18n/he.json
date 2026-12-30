@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
+ "source_sha256": "c1b665574eebe35c76c07a467d05c7d7675740ea279f3b66b462a2545e22cf2a",
  "texts": {
   "cw_translation": "תרגום",
   "hlp_size": "גודל המסך",
@@ -163,6 +163,7 @@
   "olw_second": "גרסה שנייה לניסיון",
   "olw_when": "כאשר",
   "olw_who": "מי",
+  "ore_usual": "הזמן הרגיל עד התשובה הראשונה: {time}",
   "otc_contents": "תוכן העניינים",
   "otc_near": "עוד בנושא",
   "owp_as": "צפייה כמו לקוח",
