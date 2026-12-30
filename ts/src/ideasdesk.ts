@@ -10,15 +10,16 @@ import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
 import type { Notice } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
+import { pictureHtml } from "./placeholder.js";
 
 type CcT = (k: string, v?: Record<string, string | number>) => string;
 export type CcTab = "ideas" | "ratings" | "week";
-export type CcWhich = "check" | "reply" | "all" | IdStatus;
-export interface CcLook { t: CcT; esc: (s: string) => string; lang: string; day: (at: number) => string; service: (id: string) => string; country: (code: string) => string; title: (i: Idea) => string }
+export type CcWhich = "check" | "reply" | "all" | "mine" | IdStatus;
+export interface CcLook { t: CcT; esc: (s: string) => string; lang: string; day: (at: number) => string; service: (id: string) => string; country: (code: string) => string; title: (i: Idea) => string; person: (id: string) => string; outputs?: () => string }
 interface CcFigures { sum: { count: number; avg100: number | null; spread: number[] | null; groups: { key: string; count: number; avg100: number | null }[] }; trend: (number | null)[]; rec: { n: number; score: number } | null }
 interface CcWeek { newIdeas: number; moved: number; done: number; top: { id: string; votes: number }[]; services: { service: string; now100: number | null; change100: number | null }[] }
-export interface CcView { me: string; tab: CcTab; which: CcWhich; open: string; to: string; into: string; service: string; split: IdSplit; f: Record<string, string>; msg: Notice | null; figures: CcFigures | null; week: CcWeek | null | undefined }
-export const newCcView = (me: string): CcView => ({ me, tab: "ideas", which: "check", open: "", to: "", into: "", service: "", split: "country", f: {}, msg: null, figures: null, week: undefined });
+export interface CcView { me: string; tab: CcTab; which: CcWhich; open: string; to: string; into: string; service: string; split: IdSplit; f: Record<string, string>; msg: Notice | null; figures: CcFigures | null; week: CcWeek | null | undefined; q: string; first: boolean }
+export const newCcView = (me: string): CcView => ({ me, tab: "ideas", which: "check", open: "", to: "", into: "", service: "", split: "country", f: {}, msg: null, figures: null, week: undefined, q: "", first: false });
 
 const CC_KIND: Readonly<Record<IdKind, string>> = { idea: "fk_kind_idea", missing: "fk_kind_missing", hard_to_use: "fk_kind_hard_to_use", wording: "fk_kind_wording", accessibility: "fk_kind_accessibility", plan_price: "fk_kind_plan_price", my_country: "fk_kind_my_country", praise: "fk_kind_praise" };
 const CC_STATUS: Readonly<Record<IdStatus, string>> = { under_review: "fk_status_under_review", planned: "fk_status_planned", in_progress: "fk_status_in_progress", done: "fk_status_done", not_planned: "fk_status_not_planned" };
@@ -65,25 +66,50 @@ function ccGroup(L: CcLook, split: IdSplit, key: string): string {
   return key.replace(/_/g, " ");
 }
 
+/** Comments: those that wait are read here before anyone sees them; the desk answers as LynkOmni. */
+function ccTalk(D: LiveIdeas, L: CcLook, st: CcView, i: Idea): string {
+  const { t, esc } = L, rows = i.comments.map((c) => `<li><p dir="auto">${esc(c.text)}</p><span class="cc-small">${esc(c.staff ? "LynkOmni" : t("fk_c_customer"))} · ${esc(L.day(c.at))}${c.state === "held" ? ` · ${esc(t("cc_c_off"))}` : ""}</span>${c.state === "waiting" ? `<div class="cc-acts"><button type="button" class="btn" data-act="cc:cshow:${c.id}">${esc(t("cc_c_show"))}</button><button type="button" class="btn ghost" data-act="cc:chold:${c.id}">${esc(t("cc_c_hold"))}</button></div>` : ""}</li>`).join("");
+  return `<section class="cc-block"><h3>${esc(t("fk_comments"))}</h3>${rows ? `<ul class="cc-talk" data-order="fixed" data-why="time_size">${rows}</ul>` : ""}<div class="cc-form">${ccBox(L, st, "reply", "cc_reply", t("cc_note_hint"))}</div><button type="button" class="btn ghost" data-act="cc:reply">${esc(t("fk_send"))}</button></section>`;
+}
+/** What only staff keep: who looks after it, how much it helps and costs, votes from support cases, and the team's notes. */
+function ccWork(D: LiveIdeas, L: CcLook, st: CcView, i: Idea): string {
+  const { t, esc } = L, w = D.workOn(st.me, i.id); if (!w) return ""; const s = D.score(st.me, i.id), cases = D.askedIn(st.me, i.id), five = (k: string): (readonly [string, string])[] => [["0", t("cc_choose_level")] as const, ...[1, 2, 3, 4, 5].map((n) => [String(n), n === 1 ? t(k === "value" ? "cc_v_low" : "cc_e_low") : n === 5 ? t(k === "value" ? "cc_v_high" : "cc_e_high") : ccNum(L, n)] as const)];
+  const people = menuOrder([...D.staff.keys()].map((id) => ({ id, label: L.person(id) })), L.lang).map((x) => [x.id, x.label] as const);
+  return `<section class="cc-block"><h3>${esc(t("cc_plan"))}</h3><div class="cc-form">${ccPick(L, "ccWho", "cc:who", "cc_who", w.who, [["", t("cc_nobody")] as const, ...people])}${ccPick(L, "ccValue", "cc:value", "cc_value", String(w.value), five("value"))}${ccPick(L, "ccEffort", "cc:effort", "cc_effort", String(w.effort), five("effort"))}</div>${s === null ? "" : `<p>${esc(t("cc_score", { n: ccNum(L, s / 100) }))}</p>`}</section>
+    <section class="cc-block"><h3>${esc(t("cc_votefor"))}</h3><div class="cc-form">${ccBox(L, st, "case", "cc_case", "LOCASE-1234-5678-9012")}</div><p class="cc-small">${esc(t("cc_case_note"))}</p><button type="button" class="btn ghost" data-act="cc:casevote">${esc(t("fk_vote"))}</button>${cases.length ? `<ul class="cc-rows" data-names="off">${cases.map((c) => `<li><code lang="en" dir="ltr">${esc(c)}</code></li>`).join("")}</ul>` : ""}</section>
+    <section class="cc-block"><h3>${esc(t("cc_tnotes"))}</h3>${w.notes.length ? `<ul class="cc-talk" data-order="fixed" data-why="time_size">${w.notes.map((n) => `<li><p dir="auto">${esc(n.text)}</p><span class="cc-small">${esc(L.person(n.by))} · ${esc(L.day(n.at))}</span></li>`).join("")}</ul>` : ""}<div class="cc-form">${ccBox(L, st, "tnote", "cc_tnote_new", t("cc_note_hint"))}</div><button type="button" class="btn ghost" data-act="cc:tnote">${esc(t("cc_save"))}</button></section>`;
+}
 function ccOpen(D: LiveIdeas, L: CcLook, st: CcView): string {
   const { t, esc } = L, i = D.get(st.open); if (!i) return `<p class="cc-empty">${esc(t("cc_choose"))}</p>`;
   const moves = IDEAS.board.moves[i.status] as readonly IdStatus[], to = (moves as readonly string[]).includes(st.to) ? (st.to as IdStatus) : moves[0];
   const need = to ? (IDEAS.board.needs as Record<string, string>)[to] : "", labels = D.labels(st.me, i.id), on = new Map(labels.ok ? labels.value.map((x) => [x.tag, x.ref]) : []);
   const like = D.ideas.filter((x) => x !== i && !x.mergedInto && x.service === i.service), waits = i.public && i.moderated === "waiting";
-  return `<article class="cc-idea"><h2>${esc(L.title(i))}</h2>${i.text ? `<p>${esc(i.text)}</p>` : ""}
+  return `<article class="cc-idea"><h2>${esc(L.title(i))}</h2>${i.text ? `<p>${esc(i.text)}</p>` : ""}${i.picture ? `<div class="cc-shot">${pictureHtml(i.picture, t("cc_pic"), "4 / 3")}</div>` : ""}
     <p class="cc-meta"><span>${esc(L.service(i.service))}</span><span>${esc(t(CC_KIND[i.kind]))}</span><span>${esc(L.country(i.country))}</span><span>${esc(t("fk_votes", { n: ccNum(L, i.votes.size) }))}</span><span class="cc-chip">${esc(t(CC_STATUS[i.status]))}</span></p>
-    ${waits ? `<section class="cc-block"><h3>${esc(t("cc_q_check"))}</h3><p>${esc(t("cc_check_rule"))}</p><div class="cc-acts"><button type="button" class="btn" data-act="cc:show:${i.id}">${esc(t("cc_on_board"))}</button><button type="button" class="btn ghost" data-act="cc:hold:${i.id}">${esc(t("cc_off_board"))}</button></div></section>` : ""}
+    ${ccTalk(D, L, st, i)}${waits ? `<section class="cc-block"><h3>${esc(t("cc_q_check"))}</h3><p>${esc(t("cc_check_rule"))}</p><div class="cc-acts"><button type="button" class="btn" data-act="cc:show:${i.id}">${esc(t("cc_on_board"))}</button><button type="button" class="btn ghost" data-act="cc:hold:${i.id}">${esc(t("cc_off_board"))}</button></div></section>` : ""}
     ${to ? `<section class="cc-block"><h3>${esc(t("cc_answer"))}</h3><div class="cc-form">${ccPick(L, "ccTo", "cc:to", "cc_move", to, moves.map((m) => [m, t(CC_STATUS[m])] as const))}${ccBox(L, st, "note", "cc_note", t("cc_note_hint"))}${need === "version" ? ccBox(L, st, "version", "cc_version", "1.4.0") : need === "reason" ? ccBox(L, st, "reason", "cc_reason", t("cc_reason_hint")) : ""}</div><button type="button" class="btn" data-act="cc:move:${i.id}">${esc(t("cc_save"))}</button></section>` : ""}
     ${like.length ? `<section class="cc-block"><h3>${esc(t("cc_merge"))}</h3><div class="cc-form">${ccPick(L, "ccInto", "cc:into", "fk_similar", st.into, [["", t("cc_choose_one")] as const, ...menuOrder(like.map((x) => ({ id: x.id, label: L.title(x) })), L.lang).map((x) => [x.id, x.label] as const)])}</div><button type="button" class="btn ghost" data-act="cc:join:${i.id}">${esc(t("cc_merge_btn"))}</button></section>` : ""}
+    ${ccWork(D, L, st, i)}
     <section class="cc-block"><h3>${esc(t("cc_labels"))}</h3><div class="cc-acts">${menuOrder(IDEAS.staff.tags.map((x) => ({ id: x as string, label: t(CC_LABEL[x]!) })), L.lang).map((x) => `<button type="button" class="btn ghost cc-label" aria-pressed="${on.has(x.id)}" data-act="cc:label:${x.id}">${esc(x.label)}${on.get(x.id) ? `: ${esc(on.get(x.id)!)}` : ""}</button>`).join("")}</div>${on.has("leader_gap") ? "" : ccBox(L, st, "gap", "cc_gap", t("cc_gap_hint"))}</section>
     <section class="cc-block"><h3>${esc(t("cc_history"))}</h3><ol class="cc-log">${i.notes.map((n) => `<li><strong>${esc(L.day(n.at))}</strong>: ${esc(t(CC_STATUS[n.status]))}${n.note ? `<br>${esc(n.note)}` : ""}${n.status === "done" && n.version ? `<br>${esc(t("fk_note_done", { version: n.version }))}` : ""}${n.reason ? `<br>${esc(t("fk_reason", { reason: n.reason }))}` : ""}</li>`).join("")}</ol></section></article>`;
 }
+/** The found ideas alone, drawn again after each key in Find so the box keeps its place. */
+export function ccFound(D: LiveIdeas, L: CcLook, st: CcView, at: number): string {
+  const { t, esc } = L, r = D.deskList(st.me, st.which, at, st.q, st.first), xs = r.ok ? r.value : [];
+  return xs.length ? `<ul class="cc-list" data-order="fixed" data-why="time_size">${xs.map((i) => `<li><button type="button" class="cc-item" data-act="cc:open:${i.id}" aria-current="${i.id === st.open}"><strong>${esc(L.title(i))}</strong><span>${esc(L.service(i.service))} · ${esc(t("fk_votes", { n: ccNum(L, i.votes.size) }))}</span></button></li>`).join("")}</ul>` : `<p class="cc-empty">${esc(t("cc_none"))}</p>`;
+}
+/** The list as a table for a file or a print: no words of a person beyond the title, and never who sent it. */
+export function ccTable(D: LiveIdeas, L: CcLook, st: CcView, at: number): { head: string[]; rows: string[][] } {
+  const { t } = L, r = D.deskList(st.me, st.which, at, st.q, st.first), xs = r.ok ? r.value : [];
+  return { head: ["fk_title", "fk_service", "fk_status", "fk_vote", "cc_who", "cc_plan"].map((k) => t(k)), rows: xs.map((i) => { const w = D.workOn(st.me, i.id), s = D.score(st.me, i.id); return [L.title(i), L.service(i.service), t(CC_STATUS[i.status]), String(i.votes.size), w?.who ? L.person(w.who) : "", s === null ? "" : String(s / 100)]; }) };
+}
 function ccIdeas(D: LiveIdeas, L: CcLook, st: CcView, at: number): string {
   const { t, esc } = L, n = (w: CcWhich): string => { const r = D.deskList(st.me, w, at); return ccNum(L, r.ok ? r.value.length : 0); };
-  const rows = D.deskList(st.me, st.which, at), xs = rows.ok ? rows.value : [];
-  const which: [CcWhich, string][] = [["check", "cc_q_check"], ["reply", "cc_q_reply"], ...IDEAS.board.statuses.map((s) => [s, CC_STATUS[s]] as [CcWhich, string]), ["all", "fk_filter_all"]];
+  const rows = D.deskList(st.me, st.which, at, st.q, st.first), xs = rows.ok ? rows.value : [];
+  const which: [CcWhich, string][] = [["check", "cc_q_check"], ["reply", "cc_q_reply"], ["mine", "cc_mine"], ...IDEAS.board.statuses.map((s) => [s, CC_STATUS[s]] as [CcWhich, string]), ["all", "fk_filter_all"]];
   return `<div class="cc-grid"><div class="cc-side">${ccPick(L, "ccWhich", "cc:which", "cc_show", st.which, which.map(([w, k]) => [w, `${t(k)} (${n(w)})`] as const))}
-    ${xs.length ? `<ul class="cc-list" data-order="fixed" data-why="time_size">${xs.map((i) => `<li><button type="button" class="cc-item" data-act="cc:open:${i.id}" aria-current="${i.id === st.open}"><strong>${esc(L.title(i))}</strong><span>${esc(L.service(i.service))} · ${esc(t("fk_votes", { n: ccNum(L, i.votes.size) }))}</span></button></li>`).join("")}</ul>` : `<p class="cc-empty">${esc(t("cc_none"))}</p>`}</div>
+    <label class="field" for="cc_q"><span>${esc(t("cc_find"))}</span><input type="search" id="cc_q" data-in="cc:q" data-recents value="${esc(st.q)}" placeholder="${esc(t("fk_search_hint"))}" autocomplete="off"></label><button type="button" class="btn ghost" aria-pressed="${st.first}" data-act="cc:first">${esc(t("cc_first"))}</button>
+    <div id="ccList">${ccFound(D, L, st, at)}</div>${xs.length && L.outputs ? L.outputs() : ""}</div>
     <div class="cc-main">${ccOpen(D, L, st)}</div></div>`;
 }
 const ccBar = (label: string, value: string, part: number): string => `<li><span>${label}</span><span class="cc-track" aria-hidden="true"><i style="inline-size:${part}%"></i></span><strong>${value}</strong></li>`;
@@ -123,7 +149,12 @@ export function ccDeskAct(D: LiveIdeas, st: CcView, t: CcT, online: boolean, at:
   if (what === "tab") { st.tab = v === "ratings" ? "ratings" : v === "week" && ccMayWeek(D, st.me) ? "week" : "ideas"; ccLoad(D, st, at); return true; }
   if (what === "drop") { const [s = "", split = ""] = v.split("~"); st.tab = "ratings"; st.service = s; if (split !== "all") st.split = split as IdSplit; ccLoad(D, st, at); return true; }
   let r: { ok: boolean; error?: string }, said = "cc_ok";
-  if (what === "show" || what === "hold") r = D.moderate(st.me, v, what === "show", at);
+  if (what === "first") { st.first = !st.first; return true; }
+  if (what === "cshow" || what === "chold") r = D.checkComment(st.me, st.open, Number(v), what === "cshow", at);
+  else if (what === "reply") r = D.comment(st.me, st.open, st.f["reply"] ?? "", at);
+  else if (what === "tnote") r = D.setWork(st.me, st.open, { note: st.f["tnote"] ?? "" }, at);
+  else if (what === "casevote") r = D.voteForCase(st.me, st.open, st.f["case"] ?? "", at);
+  else if (what === "show" || what === "hold") r = D.moderate(st.me, v, what === "show", at);
   else if (what === "move") {
     const i = D.get(v), moves = i ? (IDEAS.board.moves[i.status] as readonly IdStatus[]) : [], to = (moves as readonly string[]).includes(st.to) ? (st.to as IdStatus) : moves[0];
     if (!to) return true;
@@ -137,6 +168,8 @@ export function ccDeskAct(D: LiveIdeas, st: CcView, t: CcT, online: boolean, at:
   } else return false;
   if (r.ok) { st.f = {}; st.to = ""; st.into = ""; st.msg = { level: "success", text: t(said) }; return true; }
   const n = CC_NEEDS[r.error ?? ""];
+  const n2: Record<string, [string, string]> = { reply: ["cc_reply", "cc_reply"], tnote: ["cc_tnote_new", "cc_tnote"], casevote: ["cc_case", "cc_case"] }, m = n2[what];
+  if (m) { st.msg = { level: "error", text: t(r.error === "case_voted" ? "cc_case_twice" : r.error === "needs_case" ? "cc_case_need" : r.error === "private_words" ? "fk_private_words" : r.error === "not_found" ? "cc_not_open" : "fk_empty"), fix: { label: t(m[0]), focus: m[1] } }; return true; }
   st.msg = n ? { level: "error", text: t(n[0]), fix: { label: t(n[1]), focus: n[2] } } : { level: "error", text: t("fk_not_found"), fix: { label: t("cc_ideas"), act: "cc:tab:ideas" } };
   return true;
 }
@@ -144,6 +177,9 @@ export function ccDeskAct(D: LiveIdeas, st: CcView, t: CcT, online: boolean, at:
 export function ccDeskInput(D: LiveIdeas, st: CcView, at: number, box: string, value: string): "typed" | "chosen" | "" {
   const [area, k = ""] = box.split(":"); if (area !== "cc") return "";
   if (k === "which") { st.which = value as CcWhich; const r = D.deskList(st.me, st.which, at); if (r.ok && !r.value.some((i) => i.id === st.open)) st.open = ""; return "chosen"; }
+  if (k === "q") { st.q = value; return "typed"; }
+  if (k === "who") { D.setWork(st.me, st.open, { who: value }, at); return "chosen"; }
+  if (k === "value" || k === "effort") { D.setWork(st.me, st.open, { [k]: Number(value) }, at); return "chosen"; }
   if (k === "to") { st.to = value; return "chosen"; }
   if (k === "into") { st.into = value; return "typed"; }
   if (k === "service") { st.service = value; ccLoad(D, st, at); return "chosen"; }

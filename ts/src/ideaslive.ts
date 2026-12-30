@@ -16,9 +16,15 @@ export interface IdNote { at: number; status: IdStatus; note: string; by: string
 export interface Idea {
   id: string; kind: IdKind; service: string; title: string; text: string; lang: string; author: string; country: string;
   public: boolean; anonymous: boolean; moderated: "waiting" | "shown" | "held"; status: IdStatus; notes: IdNote[];
-  votes: Set<string>; followers: Set<string>; comments: { by: string; text: string; at: number }[];
+  votes: Set<string>; followers: Set<string>; comments: IdComment[];
   mergedInto: string | null; createdAt: number; context: IdContext | null; org: string | null; private: boolean; screenshot: boolean;
+  /** The picture its author added, squares already covered; seen by LynkOmni staff only and never in an event. */
+  picture: string | null;
 }
+/** A comment waits until staff have read it; one written by staff shows at once, as LynkOmni. */
+export interface IdComment { id: number; by: string; text: string; at: number; state: "waiting" | "shown" | "held"; staff: boolean }
+/** What staff keep beside an idea: who looks after it, how much it helps and how much work it is (1 to 5), and their notes. */
+export interface IdWork { who: string; value: number; effort: number; notes: { by: string; at: number; text: string }[] }
 export interface IdRating { person: string; service: string; stars: number; at: number; context: IdContext }
 export type IdResult<T = undefined> = { ok: true; value: T } | { ok: false; error: string };
 export interface IdEvent { type: string; at: number; ref: string; fingerprint?: string; from?: IdStatus; to?: IdStatus; device?: boolean }
@@ -33,6 +39,8 @@ export function idFingerprint(text: string): string {
   for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193) >>> 0; b = Math.imul(b ^ (c + i), 0x01000193) >>> 0; }
   return (a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0"));
 }
+/** An email address, or seven or more digits in a row (spaces, dots, dashes and brackets between them count): never kept in a comment. */
+export const idPrivate = (text: string): boolean => /[^\s@]+@[^\s@]+\.[^\s@]{2,}/u.test(text) || /\p{Nd}(?:[\s.()\/-]*\p{Nd}){6,}/u.test(text);
 /** The words of a text in any script, lower case, at least three letters: how similar ideas are found while typing. */
 export function idWords(text: string): Set<string> {
   return new Set(text.toLocaleLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter((w) => [...w].length >= 3));
@@ -82,7 +90,7 @@ export class LiveIdeas {
 
   /** Suggest an improvement. Only a signed-in person; context only with their yes and never personal data; a screenshot never from a
    *  protected screen. A fault or a safety matter is sent where it belongs instead. Public ideas wait for moderation. */
-  suggest(person: string, s: { kind: IdKind | "fault" | "safety"; service: string; title: string; text: string; lang: string; country: string; public?: boolean; anonymous?: boolean; contextYes?: boolean; context?: IdContext; screenshotFrom?: string; org?: string; private?: boolean }, at: number): IdResult<{ id: string } | { goes_to: string }> {
+  suggest(person: string, s: { kind: IdKind | "fault" | "safety"; service: string; title: string; text: string; lang: string; country: string; public?: boolean; anonymous?: boolean; contextYes?: boolean; context?: IdContext; screenshotFrom?: string; picture?: string | null; org?: string; private?: boolean }, at: number): IdResult<{ id: string } | { goes_to: string }> {
     if (!person) return idNo("signed_in_only");
     if (s.kind === "fault" || s.kind === "safety") return idOk(idRoute(s.kind));
     if (!s.title.trim() && !s.text.trim()) return idNo("empty");
@@ -93,7 +101,7 @@ export class LiveIdeas {
     const idea: Idea = { id, kind: s.kind, service: s.service, title: s.title.trim(), text: s.text.trim(), lang: s.lang, author: person, country: s.country,
       public: !!s.public && !s.private, anonymous: !!s.anonymous, moderated: s.public && !s.private ? "waiting" : "held", status: "under_review",
       notes: [{ at, status: "under_review", note: "", by: "system" }], votes: new Set([person]), followers: new Set([person]), comments: [],
-      mergedInto: null, createdAt: at, context, org: s.org ?? null, private: !!s.private, screenshot: !!s.screenshotFrom };
+      mergedInto: null, createdAt: at, context, org: s.org ?? null, private: !!s.private, screenshot: !!s.screenshotFrom, picture: s.picture ?? null };
     this.ideas.push(idea);
     this.events.push({ type: "SuggestionSent", at, ref: id, fingerprint: idFingerprint(idea.title + "\n" + idea.text), device: true });
     return idOk({ id });
@@ -120,9 +128,16 @@ export class LiveIdeas {
   }
   comment(person: string, id: string, text: string, at: number): IdResult {
     const i = this.live(id); if (!person) return idNo("signed_in_only"); if (!i || !this.visible(i)) return idNo("not_found");
-    if (!text.trim()) return idNo("empty");
-    i.comments.push({ by: person, text: text.trim(), at }); return idOk(undefined);
+    if (!text.trim()) return idNo("empty"); if (idPrivate(text)) return idNo("private_words");
+    if (!this.staff.has(person) && !this.within(person, "suggest", at)) return idNo("too_many");
+    const staff = this.staff.has(person); i.comments.push({ id: (i.comments.at(-1)?.id ?? 0) + 1, by: person, text: text.trim().slice(0, 1000), at, state: staff ? "shown" : "waiting", staff }); return idOk(undefined);
   }
+  /** The comments a person may see: the shown ones, and their own while it waits. */
+  comments(person: string, id: string): IdComment[] { const i = this.live(id); return i ? i.comments.filter((c) => c.state === "shown" || (c.state === "waiting" && c.by === person)) : []; }
+  /** Staff read a comment before it shows, or keep it off. */
+  checkComment(staff: string, id: string, n: number, show: boolean, at: number): IdResult { const allowed = this.staff.has(staff); this.views.push({ by: staff, what: `comment:${id}:${n}`, at, allowed }); if (!allowed) return idNo("staff_only"); const c = this.get(id)?.comments.find((x) => x.id === n); if (!c) return idNo("not_found"); c.state = show ? "shown" : "held"; return idOk(undefined); }
+  /** An idea as the board may open it; a copy leads to the one it joined. The author opens their own at any time. */
+  open(person: string, id: string): Idea | undefined { const i = this.live(id); return i && (this.visible(i) || i.author === person) ? i : undefined; }
   /** The author edits or deletes their own suggestion while it is under review; nobody else does. */
   edit(person: string, id: string, title: string, text: string): IdResult {
     const i = this.get(id); if (!i || i.author !== person) return idNo("not_yours");
@@ -155,7 +170,7 @@ export class LiveIdeas {
     i.notes.push({ at, status: to, note: w.note.trim(), by: staff, version: w.version?.trim(), reason: w.reason?.trim() });
     this.events.push({ type: "SuggestionStatusChanged", at, ref: id, from, to });
     const people = new Set([i.author, ...i.votes, ...i.followers]);
-    const told: IdTold[] = [...people].filter((p) => !this.staff.has(p)).map((p) => ({ person: p, message: "idea_status_changed" as const, idea: id }));
+    const told: IdTold[] = [...people].filter((p) => !this.staff.has(p) && !p.startsWith("case:")).map((p) => ({ person: p, message: "idea_status_changed" as const, idea: id }));
     if (to === "done") { told.push({ person: i.author, message: "idea_shipped_thanks", idea: id }); this.credits.push({ person: i.author, idea: id }); }
     this.told.push(...told); return idOk(told);
   }
@@ -164,14 +179,14 @@ export class LiveIdeas {
     if (!this.role(staff)) return idNo("staff_only");
     const a = this.get(from), b = this.get(into);
     if (!a || !b || a === b || a.mergedInto || b.mergedInto) return idNo("not_found");
-    a.votes.forEach((v) => b.votes.add(v)); a.followers.forEach((f) => b.followers.add(f)); a.mergedInto = into;
+    a.votes.forEach((v) => b.votes.add(v)); a.followers.forEach((f) => b.followers.add(f)); a.comments.forEach((c) => b.comments.push({ ...c, id: (b.comments.at(-1)?.id ?? 0) + 1 })); a.mergedInto = into;
     this.events.push({ type: "SuggestionsMerged", at, ref: into });
     return idOk({ votes: b.votes.size });
   }
   private visible(i: Idea): boolean { return i.public && !i.private && i.moderated === "shown" && !i.mergedInto; }
   /** The public ideas board: only public, moderated ideas; ratings are never on it. */
-  board(f: { service?: string; status?: IdStatus; country?: string; sort?: (typeof IDEAS.board.sorts)[number]; q?: string } = {}): Idea[] {
-    let xs = this.ideas.filter((i) => this.visible(i) && (!f.service || i.service === f.service) && (!f.status || i.status === f.status) && (!f.country || i.country === f.country));
+  board(f: { service?: string; kind?: IdKind; status?: IdStatus; country?: string; sort?: (typeof IDEAS.board.sorts)[number]; q?: string } = {}): Idea[] {
+    let xs = this.ideas.filter((i) => this.visible(i) && (!f.service || i.service === f.service) && (!f.status || i.status === f.status) && (!f.kind || i.kind === f.kind) && (!f.country || i.country === f.country));
     if (f.q?.trim()) { const w = idWords(f.q); xs = xs.filter((i) => [...idWords(i.title + " " + i.text)].some((x) => w.has(x))); }
     const doneAt = (i: Idea): number => i.notes.filter((n) => n.status === "done").map((n) => n.at).pop() ?? 0;
     const sort = f.sort ?? "most_voted";
@@ -277,12 +292,37 @@ export class LiveIdeas {
   }
   /** The staff desk's list: ideas waiting for the check before they are public, those still without a reply, a status, or all;
    *  oldest first where someone waits, otherwise most voted. A copy that was merged is never listed. */
-  deskList(staff: string, which: "check" | "reply" | "all" | IdStatus, at: number): IdResult<Idea[]> {
+  deskList(staff: string, which: "check" | "reply" | "all" | "mine" | IdStatus, at: number, q = "", first = false): IdResult<Idea[]> {
     if (!this.staff.has(staff)) return idNo("staff_only");
     const open = this.ideas.filter((i) => !i.mergedInto), due = which === "reply" ? new Set(this.replyDue(at)) : null;
-    const xs = which === "all" ? open : which === "check" ? open.filter((i) => i.public && i.moderated === "waiting") : due ? open.filter((i) => due.has(i.id)) : open.filter((i) => i.status === which);
+    const xs = which === "all" ? open : which === "check" ? open.filter((i) => (i.public && i.moderated === "waiting") || i.comments.some((c) => c.state === "waiting")) : which === "mine" ? open.filter((i) => this.work.get(i.id)?.who === staff) : due ? open.filter((i) => due.has(i.id)) : open.filter((i) => i.status === which);
+    if (q.trim()) { const w = idWords(q), ref = q.trim().toUpperCase(); const hit = (i: Idea): boolean => i.id.includes(ref) || [...w].every((x) => `${i.title} ${i.text}`.toLocaleLowerCase().includes(x)); return idOk(xs.filter(hit).sort((a, b) => b.votes.size - a.votes.size)); }
+    if (first) return idOk(xs.sort((a, b) => (this.score(staff, b.id) ?? -1) - (this.score(staff, a.id) ?? -1) || b.votes.size - a.votes.size));
     return idOk(xs.sort((a, b) => (which === "check" || which === "reply" ? a.createdAt - b.createdAt : b.votes.size - a.votes.size || a.createdAt - b.createdAt)));
   }
+  private work = new Map<string, IdWork>();
+  /** What staff keep beside an idea; never on the board, in an event or in anybody's download. */
+  workOn(staff: string, id: string): IdWork | null { return this.staff.has(staff) && this.get(id) ? this.work.get(id) ?? { who: "", value: 0, effort: 0, notes: [] } : null; }
+  setWork(staff: string, id: string, w: { who?: string; value?: number; effort?: number; note?: string }, at: number): IdResult {
+    const allowed = this.staff.has(staff); this.views.push({ by: staff, what: `work:${id}`, at, allowed }); if (!allowed) return idNo("staff_only");
+    const now = this.workOn(staff, id); if (!now) return idNo("not_found");
+    if (w.who && !this.staff.has(w.who)) return idNo("staff_only");
+    for (const n of [w.value, w.effort]) if (n !== undefined && (!Number.isInteger(n) || n < 0 || n > 5)) return idNo("not_a_rating");
+    if (w.note !== undefined && !w.note.trim()) return idNo("needs_note");
+    this.work.set(id, { who: w.who ?? now.who, value: w.value ?? now.value, effort: w.effort ?? now.effort, notes: w.note ? [...now.notes, { by: staff, at, text: w.note.trim().slice(0, 1000) }] : now.notes });
+    return idOk(undefined);
+  }
+  /** Worth doing first: votes times how much it helps, for each point of work, in whole hundredths; null until both are chosen. */
+  score(staff: string, id: string): number | null { const w = this.workOn(staff, id), i = this.get(id); return w && i && w.value && w.effort ? Math.floor((i.votes.size * w.value * 100) / w.effort) : null; }
+  /** A vote for a customer who asked in a support case: only the case number is kept, one vote for each case. */
+  voteForCase(staff: string, id: string, ref: string, at: number): IdResult<{ votes: number }> {
+    const allowed = this.staff.has(staff); this.views.push({ by: staff, what: `case_vote:${id}`, at, allowed }); if (!allowed) return idNo("staff_only");
+    const i = this.get(id), r = ref.trim().toUpperCase(); if (!i || i.mergedInto) return idNo("not_found");
+    if (!/^LOCASE-\d{4}-\d{4}-\d{4}$/.test(r)) return idNo("needs_case"); if (i.votes.has(`case:${r}`)) return idNo("case_voted");
+    i.votes.add(`case:${r}`); return idOk({ votes: i.votes.size });
+  }
+  /** The support cases an idea was asked in, so each customer can be answered there. */
+  askedIn(staff: string, id: string): string[] { return this.staff.has(staff) ? [...(this.get(id)?.votes ?? [])].filter((v) => v.startsWith("case:")).map((v) => v.slice(5)) : []; }
   /** The yearly question, 0 to scale_max: one answer a year for each person (the answer also counts as the month's one question). */
   recommend(person: string, score: number, at: number): IdResult {
     const R = IDR.small_questions.recommend_yearly, last = this.recs.get(person);

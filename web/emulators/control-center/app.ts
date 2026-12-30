@@ -17,7 +17,8 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { ideasService } from "../../../ts/src/ideasview.js";
 import { LiveIdeas } from "../../../ts/src/ideaslive.js";
 import type { IdKind, IdStatus } from "../../../ts/src/ideaslive.js";
-import { ccDeskAct, ccDeskHtml, ccDeskInput, ccLoad, ccMayWeek, newCcView } from "../../../ts/src/ideasdesk.js";
+import { deliverOutput, outputsHtml, type OutputKind } from "../../../ts/src/outputs.js";
+import { ccDeskAct, ccDeskHtml, ccDeskInput, ccFound, ccLoad, ccTable, ccMayWeek, newCcView } from "../../../ts/src/ideasdesk.js";
 import type { CcLook } from "../../../ts/src/ideasdesk.js";
 import { cpAct, cpBarHtml, cpFindsHtml, cpHealthHtml, cpNamesHtml, cpParts, cpSaverAct, cpSaverHtml } from "../../../ts/src/controlview.js";
 import type { CpBy, CpData, CpLook, CpSaver, CpSaverLook, CpView } from "../../../ts/src/controlview.js";
@@ -152,7 +153,7 @@ function quality(k: Stage): LiveQuality {
 }
 /** The average of solved support cases (ts/src/supportauto.ts ratings(); a sample here). */
 let CASES: { n: number; average100: number } | null = null;
-const look = (): CcLook => ({ t, esc, lang: C.locale(), service: (id) => ideasService(id).name, title: (i) => i.title,
+const look = (): CcLook => ({ t, esc, lang: C.locale(), service: (id) => ideasService(id).name, title: (i) => i.title, person: (id) => STAFF.staff.find((x) => x.person === id)?.name ?? id, outputs: () => outputsHtml(t, esc, "cco", "btn ghost"),
   day: (at) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(at),
   country: (code) => { try { return new Intl.DisplayNames([S.lang], { type: "region" }).of(code) ?? code; } catch { return code; } } });
 
@@ -265,6 +266,8 @@ function switches(k: Stage): SwitchView {
   return x;
 }
 const ASSIST_STAGE: Partial<Record<Stage, true>> = { answers_to_read: true, answer_could_harm: true, scores_got_worse: true, switched_off: true };
+/** A drawn sample of a picture a person sent, two squares covered. */
+const SAMPLE_SHOT = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="30" y="30" width="340" height="240" rx="16"/><path d="M60 100H240M60 150H300M60 200H200"/></g><path d="M250 70h90v50h-90z"/></svg>`)}`;
 /** Sample ideas and ratings up to a stage, made by the engine's own steps. */
 function stage(k: Stage): void {
   S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); SWV = switches(k); SI = new SignInDesk(siSample(t("si_x_why"), t("si_x_stop"))); SIV = newSiView(); SIV.open = k === "app_open" ? "wait/night-bus" : k === "app_reported" ? "rep/prize-club" : k === "app_stopped" ? "off/fast-gifts" : "";
@@ -284,6 +287,8 @@ function stage(k: Stage): void {
     D.rate(`r-${service}-${w}-${n}`, service, Math.min(5, base + (n % 3 === 0 ? 1 : 0) - (n % 7 === 6 ? 1 : 0)), { service, country: lands[n % 5], plan: n % 2 ? "plus" : "pro", device_kind: n % 2 ? "phone" : "tablet", language: n % 2 ? "en" : "sw", app_version: w === 0 ? "0.286.0" : "0.285.1" }, NOW - w * 7 * DAYMS - (n + 1) * HOUR);
   for (let n = 0; n < 20; n++) D.recommend(`y-${n}`, n < 11 ? 9 + (n % 2) : n < 16 ? 8 : 5, NOW - (n + 1) * DAYMS);
   if (k === "many_reports") for (let n = 0; n < 23; n++) D.rate(`m-${n}`, "lynkpos", 1, { service: "lynkpos" }, NOW - n * 60_000);
+  D.get(split)!.picture = SAMPLE_SHOT;
+  D.comment("p-visitor", chats, t("cc_x_comment"), NOW - HOUR); D.setWork("noor", chats, { who: "ben", value: 5, effort: 2, note: t("cc_note_hint") }, NOW - 2 * HOUR);
   if (k === "idea_open") V.open = split;
   if (k === "idea_done") { V.which = "in_progress"; V.open = chats; V.to = "done"; }
   if (k === "ratings" || k === "rating_drop") { V.tab = "ratings"; V.service = "lynkpos"; }
@@ -310,6 +315,7 @@ function act(a: string): void {
     if (SWV.pending) { stepUpOpen(WY, "service_switch", "go:switch"); draw(); document.querySelector("#screen .hub-main")?.scrollTo(0, 0); return; }
     const l = SWV.X.log.at(-1); if (l && SWV.X.log.length !== SW_SEEN) LOG.emit(`switch.${l.act}`, { what: l.what, to: l.to, countries: l.countries }, "server"); SW_SEEN = SWV.X.log.length; draw(); if (/^sx:(open|tab|shut)/.test(a)) document.querySelector("#screen .hub-main")?.scrollTo(0, 0); return; }
   if (PART === "layouts" && !GATE.limited && earnAct(EV, TODAY, a)) { draw(); return; }
+  if (a.startsWith("cco:") && PART === "feedback" && !GATE.limited) { const table = ccTable(D, look(), V, NOW); deliverOutput({ title: t("cc_desk"), about: [look().day(NOW)], sections: [{ heading: "", table: { ...table, num: [3, 5] } }], lang: S.lang, dir: W.all().find((x) => x.code === S.lang)?.dir ?? "ltr", file: "ideas" }, a.slice(4) as OutputKind); return; }
   const n = D.events.length;
   if (!ccDeskAct(D, V, t, S.online, NOW, a)) return;
   for (const e of D.events.slice(n)) LOG.emit(e.type, { idea: e.ref, ...(e.to ? { to: e.to } : {}) }, "server");
@@ -364,7 +370,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; stage("ideas_to_check"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k?.startsWith("wy:")) { waysInput(WY, k, i.value, i.checked); waysTyped(document, WY, k, t); return; } if (k?.startsWith("sx:")) { SWV.input(k, i.value, i.checked); return; } if (k && i.tagName === "INPUT" && !signInDeskInput(SIV, k, i.value) && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !adSalesInput(ADVV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "cc:q") { ccDeskInput(D, V, NOW, k, i.value); const l = document.getElementById("ccList"); if (l) l.innerHTML = ccFound(D, look(), V, NOW); return; } if (k?.startsWith("wy:")) { waysInput(WY, k, i.value, i.checked); waysTyped(document, WY, k, t); return; } if (k?.startsWith("sx:")) { SWV.input(k, i.value, i.checked); return; } if (k && i.tagName === "INPUT" && !signInDeskInput(SIV, k, i.value) && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !adSalesInput(ADVV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
   document.addEventListener("keydown", (e) => { GATE.key(e); });
   document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && !checkTrustInput(TRV, k, i.value) && !legalDeskInput(LGV, k, i.value) && (adSalesInput(ADVV, k, i.value) || lookReviewInput(LKV, k, i.value) || qualityInput(AQV, k, i.value) || checkDeskInput(CDV, k, i.value) || ccDeskInput(D, V, NOW, k, i.value)) === "chosen") draw(); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });

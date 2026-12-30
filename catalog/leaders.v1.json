@@ -8605,6 +8605,41 @@
      "built": true,
      "where": "ts/src/ideasdesk.ts, web/emulators/control-center (lane M2, build section 12)",
      "build_in": "12"
+    },
+    {
+     "id": "idea_page",
+     "leader": "Each request opens on its own page with comments",
+     "lynkomni": "Each idea opens on its own page with its dated history; a comment is read by staff first, and contact details are refused before they are kept; the page is never indexed",
+     "built": true,
+     "where": "ts/src/ideaspage.ts, ts/src/ideasdesk.ts, ts/src/ideaslive.ts; tests ts/test/ideasmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "plan_view",
+     "leader": "A roadmap in columns",
+     "lynkomni": "Coming next in three columns, said to be a plan and not a promise",
+     "built": true,
+     "where": "ts/src/ideaspage.ts, ts/src/ideasdesk.ts, ts/src/ideaslive.ts; tests ts/test/ideasmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "picture",
+     "leader": "Pictures attached to a request",
+     "lynkomni": "A picture whose squares the person covers before it leaves the device, seen by staff only",
+     "built": true,
+     "where": "ts/src/ideaspage.ts, ts/src/ideasdesk.ts, ts/src/ideaslive.ts; tests ts/test/ideasmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "case_votes",
+     "leader": "Staff vote for a customer by name",
+     "lynkomni": "A vote from a support case keeps only the case number, so the customer is answered there and never listed",
+     "built": true,
+     "where": "ts/src/ideaspage.ts, ts/src/ideasdesk.ts, ts/src/ideaslive.ts; tests ts/test/ideasmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "worth_first",
+     "leader": "A formula with impact and effort",
+     "lynkomni": "Votes, help and work give one sorted order; someone looks after each idea; every vote counts the same whatever a customer pays",
+     "built": true,
+     "where": "ts/src/ideaspage.ts, ts/src/ideasdesk.ts, ts/src/ideaslive.ts; tests ts/test/ideasmore.test.ts (EVERY OPTION, December 2026)"
     }
    ],
    "tasks_target": 20,
