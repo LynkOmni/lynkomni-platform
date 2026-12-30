@@ -9,7 +9,7 @@
   "bp_agree": "{n}. Accetto",
   "bp_alert": "Avviso di sicurezza in attesa. Apra Messaggi per leggerlo.",
   "bp_app_asks": "{app} chiede di farla accedere.",
-  "bp_app_done": "Guarda l'altro schermo. Se non si è aperto, ricomincia da lì.",
+  "bp_app_done": "Guardi l'altro schermo. Se non si è aperto, ricominci da lì.",
   "bp_app_gets": "Riceve: {facts}",
   "bp_app_line": "{n}. Accesso a un'app ({count})",
   "bp_app_no": "{n}. No, non sono io",

@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist måste klara kontrollerna på ett språk innan det hjälper dig på det.",
   "seo_desc_www-availability": "Många tjänster fungerar i alla länder i dag. Andra öppnar i varje land när deras licensierade partner har skrivit avtal där.",
   "seo_desc_www-blog": "Produktnyheter, guider och berättelser från LynkOmni, på ditt språk.",
+  "seo_desc_www-blog-newsletter": "Nyheter från LynkOmni via e-post. Du väljer vad du får och hur ofta, och slutar med ett tryck.",
+  "seo_desc_www-blog-newsletter-letter": "Ett tidigare brev från LynkLetter, precis som läsarna fick det via e-post, med länkar och färska fakta.",
   "seo_desc_www-brand": "Logotypen och emblemet, hur de används och hur LynkOmni låter.",
   "seo_desc_www-careers": "Värderingarna vi bygger LynkOmni efter, och hur du skriver till oss om att arbeta med oss.",
   "seo_desc_www-check-coverage": "Vissa kontroller behöver en licensierad partner i ditt land.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "Så kontrolleras LynkAssist",
   "seo_title_www-availability": "Där LynkOmni fungerar",
   "seo_title_www-blog": "LynkBlog: Nyheter, guider och berättelser",
+  "seo_title_www-blog-newsletter": "LynkLetter: Nyheter via e-post",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Ett brev",
   "seo_title_www-brand": "Varumärket LynkOmni",
   "seo_title_www-careers": "Jobba på LynkOmni",
   "seo_title_www-check-coverage": "Var kontroller fungerar",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "Utrustning som fungerar med LynkOmni",
   "ws_wo_used": "Används av",
   "ws_year": "{price} om året",
-  "ws_yearly": "Årsvis",
-  "seo_desc_www-blog-newsletter": "Nyheter från LynkOmni via e-post. Du väljer vad du får och hur ofta, och slutar med ett tryck.",
-  "seo_desc_www-blog-newsletter-letter": "Ett tidigare brev från LynkLetter, precis som läsarna fick det via e-post, med länkar och färska fakta.",
-  "seo_title_www-blog-newsletter": "LynkLetter: Nyheter via e-post",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Ett brev"
+  "ws_yearly": "Årsvis"
  }
 }

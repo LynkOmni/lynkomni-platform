@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "Dole LynkAssist ya ci waɗannan gwaje-gwajen a harshe kafin ya taimake ku da shi.",
   "seo_desc_www-availability": "Ayyuka da yawa suna aiki a kowace ƙasa yau. Wasu suna buɗewa a kowace ƙasa lokacin da abokin hulɗarsu mai lasisi ya sa hannu a can.",
   "seo_desc_www-blog": "Labaran kayayyaki, jagorori da labarai daga LynkOmni, a harshenka.",
+  "seo_desc_www-blog-newsletter": "Labaran LynkOmni ta imel. Kai ne ke zaɓar abin da za ka samu da yawan sa, kuma ka fita da taɓawa ɗaya.",
+  "seo_desc_www-blog-newsletter-letter": "Wasiƙar LynkLetter ta baya, kamar yadda masu karatu suka same ta a imel, tare da hanyoyin haɗi da sabbin bayanai.",
   "seo_desc_www-brand": "Tambari da alama, yadda ake amfani da su, da muryar LynkOmni.",
   "seo_desc_www-careers": "Ƙa’idodin da muke gina LynkOmni da su, da yadda za ka rubuto mana game da aiki tare da mu.",
   "seo_desc_www-check-coverage": "Wasu dubawa suna buƙatar abokin hulɗa mai lasisi a ƙasarka.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "Yadda ake duba LynkAssist",
   "seo_title_www-availability": "Inda LynkOmni ke aiki",
   "seo_title_www-blog": "LynkBlog: Labarai, jagorori da labaru",
+  "seo_title_www-blog-newsletter": "LynkLetter: Labarai ta imel",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Wasiƙa ɗaya",
   "seo_title_www-brand": "Alamar LynkOmni",
   "seo_title_www-careers": "Aiki a LynkOmni",
   "seo_title_www-check-coverage": "Inda dubawa ke aiki",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "Kayan aiki masu aiki da LynkOmni",
   "ws_wo_used": "Masu amfani da shi",
   "ws_year": "{price} a shekara",
-  "ws_yearly": "Kowace shekara",
-  "seo_desc_www-blog-newsletter": "Labaran LynkOmni ta imel. Kai ne ke zaɓar abin da za ka samu da yawan sa, kuma ka fita da taɓawa ɗaya.",
-  "seo_desc_www-blog-newsletter-letter": "Wasiƙar LynkLetter ta baya, kamar yadda masu karatu suka same ta a imel, tare da hanyoyin haɗi da sabbin bayanai.",
-  "seo_title_www-blog-newsletter": "LynkLetter: Labarai ta imel",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Wasiƙa ɗaya"
+  "ws_yearly": "Kowace shekara"
  }
 }

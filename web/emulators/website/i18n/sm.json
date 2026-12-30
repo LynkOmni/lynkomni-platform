@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "E tatau ona pasia e LynkAssist nei siaki i se gagana aʻo leʻi fesoasoani iā te oe i lena gagana.",
   "seo_desc_www-availability": "E tele auaunaga e galulue i atunuʻu uma i le asō. O isi e tatala i atunuʻu taʻitasi pe a saini ai la latou paaga ua laiseneina.",
   "seo_desc_www-blog": "Tala fou o oloa, taʻiala ma tala mai LynkOmni, i lau gagana.",
+  "seo_desc_www-blog-newsletter": "Tala fou a LynkOmni i le imeli. E te filifili mea e te maua ma le tele o taimi, ma e te alu ese i le tasi paʻi.",
+  "seo_desc_www-blog-newsletter-letter": "O se tusi ua tuanaʻi a le LynkLetter, e pei ona maua e tagata faitau i le imeli, ma ona sootaga ma faamatalaga fou.",
   "seo_desc_www-brand": "O le logo ma le faʻailoga, le auala e faʻaaoga ai, ma le leo o le LynkOmni.",
   "seo_desc_www-careers": "O faatauaina matou te fausia ai LynkOmni, ma le auala e tusi mai ai iā i matou e uiga i le galulue faatasi ma i matou.",
   "seo_desc_www-check-coverage": "O nisi siaki e manaʻomia se paʻaga laiseneina i lou atunuʻu.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "Le Siakiina o LynkAssist",
   "seo_title_www-availability": "Mea e galue ai LynkOmni",
   "seo_title_www-blog": "LynkBlog: Tala fou, taʻiala ma tala",
+  "seo_title_www-blog-newsletter": "LynkLetter: Tala fou i le imeli",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Tusi e tasi",
   "seo_title_www-brand": "Le faʻailoga a le LynkOmni",
   "seo_title_www-careers": "Galuega i LynkOmni",
   "seo_title_www-check-coverage": "Mea e galue ai siaki",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "Meafaigaluega e galue ma LynkOmni",
   "ws_wo_used": "Faʻaaogaina e",
   "ws_year": "{price} i le tausaga",
-  "ws_yearly": "Tausaga taʻitasi",
-  "seo_desc_www-blog-newsletter": "Tala fou a LynkOmni i le imeli. E te filifili mea e te maua ma le tele o taimi, ma e te alu ese i le tasi paʻi.",
-  "seo_desc_www-blog-newsletter-letter": "O se tusi ua tuanaʻi a le LynkLetter, e pei ona maua e tagata faitau i le imeli, ma ona sootaga ma faamatalaga fou.",
-  "seo_title_www-blog-newsletter": "LynkLetter: Tala fou i le imeli",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Tusi e tasi"
+  "ws_yearly": "Tausaga taʻitasi"
  }
 }

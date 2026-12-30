@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "ஒரு மொழியில் உதவும் முன் LynkAssist அந்த மொழியில் இந்தச் சோதனைகளில் தேற வேண்டும்.",
   "seo_desc_www-availability": "பல சேவைகள் இன்று எல்லா நாடுகளிலும் இயங்குகின்றன. மற்றவை, அவற்றின் உரிமம் பெற்ற கூட்டாளர் அங்கே கையெழுத்திடும்போது அந்த நாட்டில் திறக்கும்.",
   "seo_desc_www-blog": "LynkOmni இடமிருந்து தயாரிப்புச் செய்திகள், வழிகாட்டிகள், கதைகள், உங்கள் மொழியில்.",
+  "seo_desc_www-blog-newsletter": "LynkOmni செய்திகள் மின்னஞ்சலில். எதை, எவ்வளவு அடிக்கடி பெறுவது என்பதை நீங்களே தேர்ந்தெடுக்கிறீர்கள்; ஒரே தட்டலில் விலகலாம்.",
+  "seo_desc_www-blog-newsletter-letter": "LynkLetter-இன் முந்தைய கடிதம் ஒன்று, வாசகர்கள் மின்னஞ்சலில் பெற்றபடியே, இணைப்புகளுடனும் நேரடித் தகவல்களுடனும்.",
   "seo_desc_www-brand": "லோகோவும் சின்னமும், அவற்றைப் பயன்படுத்தும் முறை, LynkOmni இன் தொனி.",
   "seo_desc_www-careers": "LynkOmni ஐ உருவாக்கும் மதிப்புகள், எங்களுடன் பணியாற்ற எப்படி எழுதுவது.",
   "seo_desc_www-check-coverage": "சில சரிபார்ப்புகளுக்கு உங்கள் நாட்டில் உரிமம் பெற்ற கூட்டாளர் தேவை.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "LynkAssist எப்படிச் சரிபார்க்கப்படுகிறது",
   "seo_title_www-availability": "LynkOmni எங்கே இயங்குகிறது",
   "seo_title_www-blog": "LynkBlog: செய்திகள், வழிகாட்டிகள், கதைகள்",
+  "seo_title_www-blog-newsletter": "LynkLetter: மின்னஞ்சல் செய்திகள்",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: ஒரு கடிதம்",
   "seo_title_www-brand": "LynkOmni பிராண்ட்",
   "seo_title_www-careers": "LynkOmni இல் பணி",
   "seo_title_www-check-coverage": "சரிபார்ப்புகள் எங்கே இயங்கும்",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "LynkOmni உடன் இயங்கும் கருவிகள்",
   "ws_wo_used": "பயன்படுத்துவோர்",
   "ws_year": "ஆண்டுக்கு {price}",
-  "ws_yearly": "ஆண்டுதோறும்",
-  "seo_desc_www-blog-newsletter": "LynkOmni செய்திகள் மின்னஞ்சலில். எதை, எவ்வளவு அடிக்கடி பெறுவது என்பதை நீங்களே தேர்ந்தெடுக்கிறீர்கள்; ஒரே தட்டலில் விலகலாம்.",
-  "seo_desc_www-blog-newsletter-letter": "LynkLetter-இன் முந்தைய கடிதம் ஒன்று, வாசகர்கள் மின்னஞ்சலில் பெற்றபடியே, இணைப்புகளுடனும் நேரடித் தகவல்களுடனும்.",
-  "seo_title_www-blog-newsletter": "LynkLetter: மின்னஞ்சல் செய்திகள்",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: ஒரு கடிதம்"
+  "ws_yearly": "ஆண்டுதோறும்"
  }
 }

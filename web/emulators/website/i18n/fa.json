@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist باید این آزمون‌ها را در یک زبان بگذراند تا در آن زبان به شما کمک کند.",
   "seo_desc_www-availability": "خدمات بسیاری امروز در هر کشوری کار می‌کنند. خدمات دیگر در هر کشور وقتی باز می‌شوند که شریک دارای مجوزشان آنجا امضا کند.",
   "seo_desc_www-blog": "اخبار محصولات، راهنماها و داستان‌هایی از LynkOmni، به زبان شما.",
+  "seo_desc_www-blog-newsletter": "خبرهای LynkOmni با ایمیل. شما انتخاب می‌کنید چه بگیرید و هر چند وقت، و با یک لمس خارج می‌شوید.",
+  "seo_desc_www-blog-newsletter-letter": "نامه‌ای پیشین از LynkLetter، همان‌گونه که خوانندگان با ایمیل گرفتند، با پیوندها و دانسته‌های زنده.",
   "seo_desc_www-brand": "لوگو و نشان، شیوهٔ استفاده از آن‌ها، و لحن LynkOmni.",
   "seo_desc_www-careers": "ارزش‌هایی که LynkOmni را با آن می‌سازیم، و اینکه چگونه برای همکاری با ما بنویسید.",
   "seo_desc_www-check-coverage": "برخی بررسی‌ها به همکار دارای مجوز در کشور شما نیاز دارند.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "LynkAssist چگونه بررسی می‌شود",
   "seo_title_www-availability": "LynkOmni کجا کار می‌کند",
   "seo_title_www-blog": "LynkBlog: اخبار، راهنماها و داستان‌ها",
+  "seo_title_www-blog-newsletter": "LynkLetter: خبر با ایمیل",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: یک نامه",
   "seo_title_www-brand": "برند LynkOmni",
   "seo_title_www-careers": "کار در LynkOmni",
   "seo_title_www-check-coverage": "بررسی‌ها کجا کار می‌کنند",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "دستگاه‌هایی که با LynkOmni کار می‌کنند",
   "ws_wo_used": "استفاده در",
   "ws_year": "{price} در سال",
-  "ws_yearly": "سالانه",
-  "seo_desc_www-blog-newsletter": "خبرهای LynkOmni با ایمیل. شما انتخاب می‌کنید چه بگیرید و هر چند وقت، و با یک لمس خارج می‌شوید.",
-  "seo_desc_www-blog-newsletter-letter": "نامه‌ای پیشین از LynkLetter، همان‌گونه که خوانندگان با ایمیل گرفتند، با پیوندها و دانسته‌های زنده.",
-  "seo_title_www-blog-newsletter": "LynkLetter: خبر با ایمیل",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: یک نامه"
+  "ws_yearly": "سالانه"
  }
 }

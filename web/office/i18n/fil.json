@@ -11043,6 +11043,7 @@
   "rd_m_one": "iisang invoice lang ito",
   "rd_m_reference": "binabanggit ng bayad ang invoice",
   "rd_mine": "Gamitin ang sarili kong tala",
+  "rd_near": "Marahil dito:",
   "rd_no_words": "Hindi mula sa dokumento",
   "rd_none": "Walang maimumungkahi. Kung kulang ang dating tala, walang imumungkahi.",
   "rd_none_unusual": "Walang nakitang kakaiba.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Laman",
   "whm_rule": "Bawat marka ay bodega o tindahan. Ang linyang may puwang ay mga paninda na naipadala na pero hindi pa natatanggap lahat.",
   "whm_title": "Mga bodega sa mapa",
-  "whm_way": "Paparating dito: {in}. Paalis dito: {out}.",
-  "rd_near": "Marahil dito:"
+  "whm_way": "Paparating dito: {in}. Paalis dito: {out}."
  }
 }

@@ -11043,6 +11043,7 @@
   "rd_m_one": "it is one single invoice",
   "rd_m_reference": "the payment names the invoice",
   "rd_mine": "Use my own records",
+  "rd_near": "Perhaps here:",
   "rd_no_words": "Not from the document",
   "rd_none": "Nothing to suggest. Without enough past records, nothing is suggested.",
   "rd_none_unusual": "Nothing unusual found.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Holds",
   "whm_rule": "Each mark is a warehouse or a store. A dashed line is goods sent and not all received yet.",
   "whm_title": "Warehouses on the map",
-  "whm_way": "On the way in: {in}. On the way out: {out}.",
-  "rd_near": "Perhaps here:"
+  "whm_way": "On the way in: {in}. On the way out: {out}."
  }
 }

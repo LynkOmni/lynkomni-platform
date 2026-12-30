@@ -11043,6 +11043,7 @@
   "rd_m_one": "yi-invoyisi eyodwa",
   "rd_m_reference": "inkokhelo isho i-invoyisi",
   "rd_mine": "Sebenzisa amarekhodi ami",
+  "rd_near": "Mhlawumbe lapha:",
   "rd_no_words": "Akuveli edokhumentini",
   "rd_none": "Akukho okuphakanyiswayo. Uma amarekhodi akudala enganele, akuphakanyiswa lutho.",
   "rd_none_unusual": "Akutholakalanga okungajwayelekile.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Kuqukethe",
   "whm_rule": "Uphawu ngalunye luyinqolobane noma isitolo. Umugqa onqamukile yizimpahla ezithunyelwe ezingakatholakali zonke.",
   "whm_title": "Izinqolobane kumephu",
-  "whm_way": "Ezindleleni ezingenayo: {in}. Ezindleleni eziphumayo: {out}.",
-  "rd_near": "Mhlawumbe lapha:"
+  "whm_way": "Ezindleleni ezingenayo: {in}. Ezindleleni eziphumayo: {out}."
  }
 }

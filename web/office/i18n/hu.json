@@ -11043,6 +11043,7 @@
   "rd_m_one": "egyetlen számláról van szó",
   "rd_m_reference": "a fizetés megnevezi a számlát",
   "rd_mine": "Saját adataim használata",
+  "rd_near": "Talán itt:",
   "rd_no_words": "Nem a dokumentumból",
   "rd_none": "Nincs javaslat. Elég korábbi adat nélkül nem készül javaslat.",
   "rd_none_unusual": "Nincs szokatlan adat.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Készlet",
   "whm_rule": "Minden jel egy raktár vagy egy üzlet. A szaggatott vonal elküldött, de még nem teljesen átvett árut jelent.",
   "whm_title": "Raktárak a térképen",
-  "whm_way": "Úton ide: {in}. Úton innen: {out}.",
-  "rd_near": "Talán itt:"
+  "whm_way": "Úton ide: {in}. Úton innen: {out}."
  }
 }

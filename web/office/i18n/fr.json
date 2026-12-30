@@ -11043,6 +11043,7 @@
   "rd_m_one": "il s'agit d'une seule facture",
   "rd_m_reference": "le paiement cite la facture",
   "rd_mine": "Utiliser mes propres données",
+  "rd_near": "Peut-être ici :",
   "rd_no_words": "Pas dans le document",
   "rd_none": "Rien à suggérer. Sans assez d'historique, rien n'est suggéré.",
   "rd_none_unusual": "Rien d'inhabituel.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Contient",
   "whm_rule": "Chaque repère est un entrepôt ou un magasin. Un trait en pointillés montre des marchandises envoyées et pas encore toutes reçues.",
   "whm_title": "Les entrepôts sur la carte",
-  "whm_way": "En route vers ce lieu : {in}. Parties de ce lieu : {out}.",
-  "rd_near": "Peut-être ici :"
+  "whm_way": "En route vers ce lieu : {in}. Parties de ce lieu : {out}."
  }
 }

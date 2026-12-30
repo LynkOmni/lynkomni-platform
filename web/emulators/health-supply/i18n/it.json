@@ -52,8 +52,8 @@
   "sy_money_back": "Restituisci il denaro",
   "sy_more": "È più di quanto ordinato.",
   "sy_n_of": "{n} di {all}",
-  "sy_need": "Compila prima questo.",
-  "sy_need_day": "Scrivi il giorno così: 2028-06-30.",
+  "sy_need": "Compili prima questo.",
+  "sy_need_day": "Scriva il giorno così: 2028-06-30.",
   "sy_need_how": "Scrivilo di nuovo.",
   "sy_new": "Nuova consegna",
   "sy_new_recall": "Nuovo richiamo",
@@ -80,7 +80,7 @@
   "sy_r_on_time": "In orario",
   "sy_r_refused": "Rifiutato",
   "sy_r_whole": "Completo",
-  "sy_read_again": "Leggi di nuovo il codice sulla confezione.",
+  "sy_read_again": "Legga di nuovo il codice sulla confezione.",
   "sy_reason": "Motivo",
   "sy_reason_hint": "Il resto arriva la settimana prossima",
   "sy_recall_note": "Ogni luogo che l’ha ricevuto viene avvisato subito.",
@@ -105,7 +105,7 @@
   "sy_total": "Totale",
   "sy_until": "Fino al {day}",
   "sy_waiting": "In attesa di risposta",
-  "sy_whole": "Scrivi un numero intero.",
+  "sy_whole": "Scriva un numero intero.",
   "sy_wrong_pack": "È un'altra confezione. Non usarla.",
   "title": "Ordini di medicinali"
  }

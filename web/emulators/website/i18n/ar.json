@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "يجب أن يجتاز LynkAssist هذه الفحوص بلغة ما قبل أن يساعدك بها.",
   "seo_desc_www-availability": "خدمات كثيرة تعمل اليوم في كل بلد. وخدمات أخرى تُفتح في كل بلد عندما يوقّع شريكها المرخّص هناك.",
   "seo_desc_www-blog": "أخبار المنتجات والأدلة والقصص من LynkOmni، بلغتك.",
+  "seo_desc_www-blog-newsletter": "أخبار LynkOmni بالبريد الإلكتروني. أنت تختار ما يصلك وعدد المرات، وتغادر بلمسة واحدة.",
+  "seo_desc_www-blog-newsletter-letter": "رسالة سابقة من LynkLetter كما تلقاها قرّاؤها بالبريد الإلكتروني، بروابطها وحقائقها المباشرة.",
   "seo_desc_www-brand": "الشعار والرمز، وطريقة استخدامهما، وأسلوب LynkOmni في الكلام.",
   "seo_desc_www-careers": "القيم التي نبني بها LynkOmni، وكيف تراسلنا للعمل معنا.",
   "seo_desc_www-check-coverage": "بعض عمليات التحقق تحتاج إلى شريك مرخّص في بلدك.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "كيف يُفحص LynkAssist",
   "seo_title_www-availability": "أين تعمل LynkOmni",
   "seo_title_www-blog": "LynkBlog: أخبار وأدلة وقصص",
+  "seo_title_www-blog-newsletter": "LynkLetter: أخبار بالبريد الإلكتروني",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: رسالة واحدة",
   "seo_title_www-brand": "علامة LynkOmni",
   "seo_title_www-careers": "الوظائف في LynkOmni",
   "seo_title_www-check-coverage": "أين تعمل عمليات التحقق",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "أجهزة تعمل مع LynkOmni",
   "ws_wo_used": "يستخدمه",
   "ws_year": "{price} في السنة",
-  "ws_yearly": "سنويًا",
-  "seo_desc_www-blog-newsletter": "أخبار LynkOmni بالبريد الإلكتروني. أنت تختار ما يصلك وعدد المرات، وتغادر بلمسة واحدة.",
-  "seo_desc_www-blog-newsletter-letter": "رسالة سابقة من LynkLetter كما تلقاها قرّاؤها بالبريد الإلكتروني، بروابطها وحقائقها المباشرة.",
-  "seo_title_www-blog-newsletter": "LynkLetter: أخبار بالبريد الإلكتروني",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: رسالة واحدة"
+  "ws_yearly": "سنويًا"
  }
 }

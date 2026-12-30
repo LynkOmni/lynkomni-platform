@@ -11043,6 +11043,7 @@
   "rd_m_one": "es una sola factura",
   "rd_m_reference": "el pago nombra la factura",
   "rd_mine": "Usar mis propios datos",
+  "rd_near": "Quizás aquí:",
   "rd_no_words": "No está en el documento",
   "rd_none": "Nada que sugerir. Sin suficientes registros anteriores no se sugiere nada.",
   "rd_none_unusual": "No se encontró nada inusual.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Contiene",
   "whm_rule": "Cada marca es un almacén o una tienda. Una línea discontinua es mercancía enviada que aún no se ha recibido por completo.",
   "whm_title": "Almacenes en el mapa",
-  "whm_way": "En camino hacia aquí: {in}. En camino desde aquí: {out}.",
-  "rd_near": "Quizás aquí:"
+  "whm_way": "En camino hacia aquí: {in}. En camino desde aquí: {out}."
  }
 }

@@ -11043,6 +11043,7 @@
   "rd_m_one": "huk facturallam",
   "rd_m_reference": "pagoqa facturata sutichan",
   "rd_mine": "Kikiy qillqasqaykunawan llamkay",
+  "rd_near": "Ichapas kaypi:",
   "rd_no_words": "Manam qillqamantachu",
   "rd_none": "Mana ima yuyaychanapas kanchu. Ñawpaq qillqasqakuna pisiptinqa manam imapas yuyaychakunchu.",
   "rd_none_unusual": "Manam imapas mana costumbre tarikunchu.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Kaykunam kachkan",
   "whm_rule": "Sapa unanchaqa waqaychana wasim utaq qhatuna wasim. Pʼakisqa siqiqa apachisqa, manaraq llapan chaskisqa imakunam.",
   "whm_title": "Waqaychana wasikuna mapapi",
-  "whm_way": "Yaykumuchkan: {in}. Lluqsichkan: {out}.",
-  "rd_near": "Ichapas kaypi:"
+  "whm_way": "Yaykumuchkan: {in}. Lluqsichkan: {out}."
  }
 }

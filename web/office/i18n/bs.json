@@ -11043,6 +11043,7 @@
   "rd_m_one": "to je jedan račun",
   "rd_m_reference": "uplata navodi račun",
   "rd_mine": "Koristi moje podatke",
+  "rd_near": "Možda ovdje:",
   "rd_no_words": "Nije iz dokumenta",
   "rd_none": "Nema prijedloga. Bez dovoljno ranijih zapisa ništa se ne predlaže.",
   "rd_none_unusual": "Nije nađeno ništa neobično.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Čuva",
   "whm_rule": "Svaka oznaka je skladište ili prodavnica. Isprekidana linija je roba koja je poslana, a još nije sva primljena.",
   "whm_title": "Skladišta na karti",
-  "whm_way": "Na putu ovamo: {in}. Na putu odavde: {out}.",
-  "rd_near": "Možda ovdje:"
+  "whm_way": "Na putu ovamo: {in}. Na putu odavde: {out}."
  }
 }

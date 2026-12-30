@@ -98,6 +98,7 @@
   "em_passkey_removed": "Une clé d'accès a été retirée de votre compte",
   "em_payout_change_requested": "Un changement du compte qui reçoit votre argent est en attente",
   "em_please_sign": "Un document attend votre signature",
+  "em_print_report_ready": "Le rapport d'impression est prêt",
   "em_receipt": "Votre reçu",
   "em_recovery_attempts_blocked": "Nous avons bloqué des tentatives d'accès à votre compte",
   "em_recovery_cancelled": "La récupération du compte a été arrêtée",
@@ -123,7 +124,6 @@
   "em_vote_reminder": "Le vote se termine bientôt",
   "em_vote_results": "Les résultats du vote sont publiés",
   "em_vote_rules_changed": "Une règle du vote a changé",
-  "em_word": "Votre mot secret : {word}",
-  "em_print_report_ready": "Le rapport d'impression est prêt"
+  "em_word": "Votre mot secret : {word}"
  }
 }

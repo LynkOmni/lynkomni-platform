@@ -11043,6 +11043,7 @@
   "rd_m_one": "é uma única fatura",
   "rd_m_reference": "o pagamento cita a fatura",
   "rd_mine": "Usar meus próprios dados",
+  "rd_near": "Talvez aqui:",
   "rd_no_words": "Não consta no documento",
   "rd_none": "Nada a sugerir. Sem registros anteriores suficientes, nada é sugerido.",
   "rd_none_unusual": "Nada incomum encontrado.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Contém",
   "whm_rule": "Cada marca é um armazém ou uma loja. Uma linha tracejada é mercadoria enviada e ainda não recebida por completo.",
   "whm_title": "Armazéns no mapa",
-  "whm_way": "A caminho daqui: {in}. A sair daqui: {out}.",
-  "rd_near": "Talvez aqui:"
+  "whm_way": "A caminho daqui: {in}. A sair daqui: {out}."
  }
 }

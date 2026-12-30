@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist must pass these checks in a language before it helps you in it.",
   "seo_desc_www-availability": "Many services work in every country today. Others open in each country when their licensed partner is signed there.",
   "seo_desc_www-blog": "Product news, guides and stories from LynkOmni, in your language.",
+  "seo_desc_www-blog-newsletter": "News from LynkOmni by email. You choose what you get and how often, and you leave with one tap.",
+  "seo_desc_www-blog-newsletter-letter": "A past letter from LynkLetter, just as its readers got it by email, with its links and live facts.",
   "seo_desc_www-brand": "The logo and the emblem, how to use them, and how LynkOmni sounds.",
   "seo_desc_www-careers": "The values we build LynkOmni by, and how to write to us about working with us.",
   "seo_desc_www-check-coverage": "Some checks need a licensed partner in your country.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "How LynkAssist Is Checked",
   "seo_title_www-availability": "Where LynkOmni Works",
   "seo_title_www-blog": "LynkBlog: News, guides and stories",
+  "seo_title_www-blog-newsletter": "LynkLetter: News by email",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: One letter",
   "seo_title_www-brand": "The LynkOmni brand",
   "seo_title_www-careers": "Careers at LynkOmni",
   "seo_title_www-check-coverage": "Where checks work",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "Hardware that works with LynkOmni",
   "ws_wo_used": "Used by",
   "ws_year": "{price} a year",
-  "ws_yearly": "Yearly",
-  "seo_desc_www-blog-newsletter": "News from LynkOmni by email. You choose what you get and how often, and you leave with one tap.",
-  "seo_desc_www-blog-newsletter-letter": "A past letter from LynkLetter, just as its readers got it by email, with its links and live facts.",
-  "seo_title_www-blog-newsletter": "LynkLetter: News by email",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: One letter"
+  "ws_yearly": "Yearly"
  }
 }

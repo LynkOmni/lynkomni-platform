@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist mora proći ove provjere na nekom jeziku prije nego što vam na njemu pomaže.",
   "seo_desc_www-availability": "Mnoge usluge danas rade u svakoj zemlji. Druge se otvaraju u pojedinoj zemlji kada njihov licencirani partner tamo potpiše.",
   "seo_desc_www-blog": "Novosti o proizvodima, vodiči i priče iz LynkOmni, na vašem jeziku.",
+  "seo_desc_www-blog-newsletter": "Novosti iz LynkOmni e-poštom. Birate šta dobijate i koliko često, a odjavljujete se jednim dodirom.",
+  "seo_desc_www-blog-newsletter-letter": "Prošlo pismo LynkLetter onako kako su ga čitaoci dobili e-poštom, s linkovima i živim podacima.",
   "seo_desc_www-brand": "Logotip i amblem, kako ih koristiti i kako LynkOmni zvuči.",
   "seo_desc_www-careers": "Vrijednosti po kojima gradimo LynkOmni i kako nam pisati o saradnji.",
   "seo_desc_www-check-coverage": "Neke provjere trebaju ovlaštenog partnera u vašoj zemlji.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "Kako se provjerava LynkAssist",
   "seo_title_www-availability": "Gdje LynkOmni radi",
   "seo_title_www-blog": "LynkBlog: Novosti, vodiči i priče",
+  "seo_title_www-blog-newsletter": "LynkLetter: Novosti e-poštom",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Jedno pismo",
   "seo_title_www-brand": "Brend LynkOmni",
   "seo_title_www-careers": "Karijera u platformi LynkOmni",
   "seo_title_www-check-coverage": "Gdje provjere rade",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "Oprema koja radi s LynkOmni",
   "ws_wo_used": "Koristi ga",
   "ws_year": "{price} godišnje",
-  "ws_yearly": "Godišnje",
-  "seo_desc_www-blog-newsletter": "Novosti iz LynkOmni e-poštom. Birate šta dobijate i koliko često, a odjavljujete se jednim dodirom.",
-  "seo_desc_www-blog-newsletter-letter": "Prošlo pismo LynkLetter onako kako su ga čitaoci dobili e-poštom, s linkovima i živim podacima.",
-  "seo_title_www-blog-newsletter": "LynkLetter: Novosti e-poštom",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Jedno pismo"
+  "ws_yearly": "Godišnje"
  }
 }

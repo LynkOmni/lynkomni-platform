@@ -11043,6 +11043,7 @@
   "rd_m_one": "e na o le pili e tasi",
   "rd_m_reference": "o loʻo taʻua e le totogi le pili",
   "rd_mine": "Faʻaaoga aʻu faʻamaumauga",
+  "rd_near": "Masalo o iʻinei:",
   "rd_no_words": "E lē mai le pepa",
   "rd_none": "Leai se fautuaga. Afai e lē lava faʻamaumauga ua mavae, e leai se mea e fautuaina.",
   "rd_none_unusual": "Leai se mea ese na maua.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "O loʻo i ai",
   "whm_rule": "O faʻailoga taʻitasi o se faleteuoloa poʻo se faleʻoloa. O le laina motumotu o oloa ua lafo ae leʻi maua uma.",
   "whm_title": "O faleteuoloa i luga o le faʻafanua",
-  "whm_way": "O loʻo agaʻi mai: {in}. O loʻo alu ese: {out}.",
-  "rd_near": "Masalo o iʻinei:"
+  "whm_way": "O loʻo agaʻi mai: {in}. O loʻo alu ese: {out}."
  }
 }

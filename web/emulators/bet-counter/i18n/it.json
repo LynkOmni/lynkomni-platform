@@ -13,7 +13,7 @@
   "bt_a_pay": "Questa schedina vince {amount}.",
   "bt_a_pending": "Non conclusa. Alcune partite sono ancora in corso.",
   "bt_a_refer": "Questa vincita di {amount} supera il limite dell'agenzia. Inviala alla sede centrale.",
-  "bt_a_short_of_cash": "Il cassetto non contiene {amount}. Inviala alla sede, o paga quando la cassa viene rifornita.",
+  "bt_a_short_of_cash": "Il cassetto non contiene {amount}. La invii alla sede, o paghi quando la cassa viene rifornita.",
   "bt_age": "Il cliente ha {age} anni o più",
   "bt_age_needed": "Confermi prima l'età del cliente.",
   "bt_approved_by": "Approvato da {name}",

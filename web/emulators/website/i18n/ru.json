@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist должен пройти эти проверки на языке, прежде чем помогать вам на нём.",
   "seo_desc_www-availability": "Многие сервисы уже сегодня работают в любой стране. Другие открываются в стране, когда там подписан их лицензированный партнёр.",
   "seo_desc_www-blog": "Новости продуктов, руководства и истории от LynkOmni на вашем языке.",
+  "seo_desc_www-blog-newsletter": "Новости LynkOmni по почте. Вы выбираете, что и как часто получать, и отписываетесь одним касанием.",
+  "seo_desc_www-blog-newsletter-letter": "Прошлое письмо LynkLetter таким, каким его получили читатели по почте, со ссылками и живыми фактами.",
   "seo_desc_www-brand": "Логотип и эмблема, как ими пользоваться и как звучит LynkOmni.",
   "seo_desc_www-careers": "Ценности, по которым мы создаём LynkOmni, и как написать нам о работе вместе.",
   "seo_desc_www-check-coverage": "Для некоторых проверок нужен лицензированный партнёр в вашей стране.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "Как проверяют LynkAssist",
   "seo_title_www-availability": "Где работает LynkOmni",
   "seo_title_www-blog": "LynkBlog: Новости, руководства и истории",
+  "seo_title_www-blog-newsletter": "LynkLetter: Новости по почте",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Одно письмо",
   "seo_title_www-brand": "Бренд LynkOmni",
   "seo_title_www-careers": "Работа в LynkOmni",
   "seo_title_www-check-coverage": "Где работают проверки",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "Оборудование, которое работает с LynkOmni",
   "ws_wo_used": "Кто использует",
   "ws_year": "{price} в год",
-  "ws_yearly": "Ежегодно",
-  "seo_desc_www-blog-newsletter": "Новости LynkOmni по почте. Вы выбираете, что и как часто получать, и отписываетесь одним касанием.",
-  "seo_desc_www-blog-newsletter-letter": "Прошлое письмо LynkLetter таким, каким его получили читатели по почте, со ссылками и живыми фактами.",
-  "seo_title_www-blog-newsletter": "LynkLetter: Новости по почте",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Одно письмо"
+  "ws_yearly": "Ежегодно"
  }
 }

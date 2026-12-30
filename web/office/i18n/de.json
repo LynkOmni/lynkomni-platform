@@ -11043,6 +11043,7 @@
   "rd_m_one": "es ist eine einzelne Rechnung",
   "rd_m_reference": "die Zahlung nennt die Rechnung",
   "rd_mine": "Eigene Daten verwenden",
+  "rd_near": "Vielleicht hier:",
   "rd_no_words": "Nicht aus dem Dokument",
   "rd_none": "Kein Vorschlag. Ohne genügend frühere Einträge wird nichts vorgeschlagen.",
   "rd_none_unusual": "Nichts Ungewöhnliches gefunden.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Bestand",
   "whm_rule": "Jede Markierung ist ein Lager oder ein Geschäft. Eine gestrichelte Linie zeigt Ware, die verschickt, aber noch nicht vollständig angekommen ist.",
   "whm_title": "Lager auf der Karte",
-  "whm_way": "Unterwegs hierher: {in}. Unterwegs von hier: {out}.",
-  "rd_near": "Vielleicht hier:"
+  "whm_way": "Unterwegs hierher: {in}. Unterwegs von hier: {out}."
  }
 }

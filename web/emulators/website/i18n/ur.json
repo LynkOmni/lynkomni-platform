@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist کو کسی زبان میں مدد کرنے سے پہلے اس زبان میں یہ جانچیں پاس کرنی ہوتی ہیں۔",
   "seo_desc_www-availability": "بہت سی خدمات آج ہر ملک میں کام کرتی ہیں۔ دوسری ہر ملک میں تب کھلتی ہیں جب ان کا لائسنس یافتہ شراکت دار وہاں دستخط کرے۔",
   "seo_desc_www-blog": "LynkOmni کی طرف سے پروڈکٹ کی خبریں، رہنما اور کہانیاں، آپ کی زبان میں۔",
+  "seo_desc_www-blog-newsletter": "LynkOmni کی خبریں ای میل پر۔ کیا ملے اور کتنی بار، یہ آپ چنتے ہیں، اور ایک ٹیپ سے نکل سکتے ہیں۔",
+  "seo_desc_www-blog-newsletter-letter": "LynkLetter کا ایک پچھلا خط، بالکل ویسا جیسا قارئین کو ای میل پر ملا، اپنے لنکس اور تازہ حقائق کے ساتھ۔",
   "seo_desc_www-brand": "لوگو اور نشان، ان کا استعمال، اور LynkOmni کا لہجہ۔",
   "seo_desc_www-careers": "وہ اقدار جن پر ہم LynkOmni بناتے ہیں، اور ہمارے ساتھ کام کے لیے ہمیں کیسے لکھیں۔",
   "seo_desc_www-check-coverage": "کچھ جانچوں کے لیے آپ کے ملک میں لائسنس یافتہ شراکت دار چاہیے۔",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "LynkAssist کی جانچ کیسے ہوتی ہے",
   "seo_title_www-availability": "LynkOmni کہاں کام کرتا ہے",
   "seo_title_www-blog": "LynkBlog: خبریں، رہنما اور کہانیاں",
+  "seo_title_www-blog-newsletter": "LynkLetter: ای میل پر خبریں",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: ایک خط",
   "seo_title_www-brand": "LynkOmni برانڈ",
   "seo_title_www-careers": "LynkOmni میں ملازمت",
   "seo_title_www-check-coverage": "جانچ کہاں کام کرتی ہے",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "وہ آلات جو LynkOmni کے ساتھ کام کرتے ہیں",
   "ws_wo_used": "استعمال کرنے والے",
   "ws_year": "{price} سالانہ",
-  "ws_yearly": "سالانہ",
-  "seo_desc_www-blog-newsletter": "LynkOmni کی خبریں ای میل پر۔ کیا ملے اور کتنی بار، یہ آپ چنتے ہیں، اور ایک ٹیپ سے نکل سکتے ہیں۔",
-  "seo_desc_www-blog-newsletter-letter": "LynkLetter کا ایک پچھلا خط، بالکل ویسا جیسا قارئین کو ای میل پر ملا، اپنے لنکس اور تازہ حقائق کے ساتھ۔",
-  "seo_title_www-blog-newsletter": "LynkLetter: ای میل پر خبریں",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: ایک خط"
+  "ws_yearly": "سالانہ"
  }
 }

@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist bir dilde size yardım etmeden önce o dilde bu denetimleri geçmelidir.",
   "seo_desc_www-availability": "Birçok hizmet bugün her ülkede çalışır. Diğerleri, lisanslı iş ortakları o ülkede imza attığında orada açılır.",
   "seo_desc_www-blog": "LynkOmni'den ürün haberleri, rehberler ve hikâyeler, kendi dilinizde.",
+  "seo_desc_www-blog-newsletter": "LynkOmni haberleri e-postayla. Ne alacağınızı ve ne sıklıkta alacağınızı siz seçer, tek dokunuşla ayrılırsınız.",
+  "seo_desc_www-blog-newsletter-letter": "LynkLetter'ın geçmiş bir mektubu, okurların e-postayla aldığı biçimde, bağlantıları ve güncel bilgileriyle.",
   "seo_desc_www-brand": "Logo ve amblem, nasıl kullanılacakları ve LynkOmni'nin sesi.",
   "seo_desc_www-careers": "LynkOmni’yi hangi değerlerle geliştirdiğimiz ve bizimle çalışmak için bize nasıl yazacağınız.",
   "seo_desc_www-check-coverage": "Bazı kontroller ülkenizde lisanslı bir ortak gerektirir.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "LynkAssist Nasıl Denetlenir",
   "seo_title_www-availability": "LynkOmni nerede çalışır",
   "seo_title_www-blog": "LynkBlog: Haberler, rehberler ve hikâyeler",
+  "seo_title_www-blog-newsletter": "LynkLetter: E-postayla haberler",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Bir mektup",
   "seo_title_www-brand": "LynkOmni markası",
   "seo_title_www-careers": "LynkOmni’de kariyer",
   "seo_title_www-check-coverage": "Kontroller nerede çalışır",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "LynkOmni ile çalışan donanım",
   "ws_wo_used": "Kullanan ürünler",
   "ws_year": "Yılda {price}",
-  "ws_yearly": "Yıllık",
-  "seo_desc_www-blog-newsletter": "LynkOmni haberleri e-postayla. Ne alacağınızı ve ne sıklıkta alacağınızı siz seçer, tek dokunuşla ayrılırsınız.",
-  "seo_desc_www-blog-newsletter-letter": "LynkLetter'ın geçmiş bir mektubu, okurların e-postayla aldığı biçimde, bağlantıları ve güncel bilgileriyle.",
-  "seo_title_www-blog-newsletter": "LynkLetter: E-postayla haberler",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Bir mektup"
+  "ws_yearly": "Yıllık"
  }
 }

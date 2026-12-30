@@ -85,7 +85,7 @@
   "pm_wa_hours": "{n} h",
   "pm_wa_intro": "App a cui il suo team accede con l'account di lavoro. Solo il proprietario le consente.",
   "pm_wa_join": "Comunica all'app chi arriva e chi se ne va",
-  "pm_wa_join_how": "Copia l'indirizzo e il segreto dalle impostazioni dell'app stessa. Chi lascia il team perde l'accesso entro un minuto.",
+  "pm_wa_join_how": "Copi l'indirizzo e il segreto dalle impostazioni dell'app stessa. Chi lascia il team perde l'accesso entro un minuto.",
   "pm_wa_keep": "Salva chi può usarla",
   "pm_wa_known": "Solo su dispositivi che l'account della persona conosce già",
   "pm_wa_lasts": "Un accesso dura",

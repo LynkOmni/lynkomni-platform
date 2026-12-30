@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist lazima ipite ukaguzi huu katika lugha kabla ya kukusaidia kwa lugha hiyo.",
   "seo_desc_www-availability": "Huduma nyingi hufanya kazi katika kila nchi leo. Nyingine hufunguliwa katika kila nchi mshirika wake mwenye leseni anaposaini huko.",
   "seo_desc_www-blog": "Habari za bidhaa, miongozo na hadithi kutoka LynkOmni, kwa lugha yako.",
+  "seo_desc_www-blog-newsletter": "Habari za LynkOmni kwa barua pepe. Unachagua unachopata na mara ngapi, na unajitoa kwa mguso mmoja.",
+  "seo_desc_www-blog-newsletter-letter": "Barua iliyopita ya LynkLetter, kama wasomaji walivyoipata kwa barua pepe, pamoja na viungo na taarifa za sasa.",
   "seo_desc_www-brand": "Nembo na alama, jinsi ya kuzitumia, na sauti ya LynkOmni.",
   "seo_desc_www-careers": "Maadili tunayofuata katika kujenga LynkOmni, na jinsi ya kutuandikia kuhusu kufanya kazi nasi.",
   "seo_desc_www-check-coverage": "Baadhi ya ukaguzi unahitaji mshirika mwenye leseni nchini mwako.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "Jinsi LynkAssist Inavyokaguliwa",
   "seo_title_www-availability": "Mahali LynkOmni inapofanya kazi",
   "seo_title_www-blog": "LynkBlog: Habari, miongozo na hadithi",
+  "seo_title_www-blog-newsletter": "LynkLetter: Habari kwa barua pepe",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Barua moja",
   "seo_title_www-brand": "Chapa ya LynkOmni",
   "seo_title_www-careers": "Kazi katika LynkOmni",
   "seo_title_www-check-coverage": "Mahali ukaguzi unapofanya kazi",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "Vifaa vinavyofanya kazi na LynkOmni",
   "ws_wo_used": "Hutumiwa na",
   "ws_year": "{price} kwa mwaka",
-  "ws_yearly": "Kila mwaka",
-  "seo_desc_www-blog-newsletter": "Habari za LynkOmni kwa barua pepe. Unachagua unachopata na mara ngapi, na unajitoa kwa mguso mmoja.",
-  "seo_desc_www-blog-newsletter-letter": "Barua iliyopita ya LynkLetter, kama wasomaji walivyoipata kwa barua pepe, pamoja na viungo na taarifa za sasa.",
-  "seo_title_www-blog-newsletter": "LynkLetter: Habari kwa barua pepe",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Barua moja"
+  "ws_yearly": "Kila mwaka"
  }
 }

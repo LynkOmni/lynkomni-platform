@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist trebuie să treacă aceste verificări într-o limbă înainte să vă ajute în ea.",
   "seo_desc_www-availability": "Multe servicii funcționează azi în toate țările. Altele se deschid în fiecare țară când partenerul lor licențiat semnează acolo.",
   "seo_desc_www-blog": "Noutăți despre produse, ghiduri și povești de la LynkOmni, în limba dvs.",
+  "seo_desc_www-blog-newsletter": "Noutăți LynkOmni prin e-mail. Alegeți ce primiți și cât de des, și renunțați cu o atingere.",
+  "seo_desc_www-blog-newsletter-letter": "O scrisoare anterioară LynkLetter, exact cum au primit-o cititorii prin e-mail, cu linkuri și date actuale.",
   "seo_desc_www-brand": "Logoul și emblema, cum se folosesc și cum sună LynkOmni.",
   "seo_desc_www-careers": "Valorile după care construim LynkOmni și cum ne scrieți ca să lucrați cu noi.",
   "seo_desc_www-check-coverage": "Unele verificări au nevoie de un partener autorizat în țara dvs.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "Cum este verificat LynkAssist",
   "seo_title_www-availability": "Unde funcționează LynkOmni",
   "seo_title_www-blog": "LynkBlog: Noutăți, ghiduri și povești",
+  "seo_title_www-blog-newsletter": "LynkLetter: Noutăți prin e-mail",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: O scrisoare",
   "seo_title_www-brand": "Marca LynkOmni",
   "seo_title_www-careers": "Cariere la LynkOmni",
   "seo_title_www-check-coverage": "Unde funcționează verificările",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "Echipamente care funcționează cu LynkOmni",
   "ws_wo_used": "Folosit de",
   "ws_year": "{price} pe an",
-  "ws_yearly": "Anual",
-  "seo_desc_www-blog-newsletter": "Noutăți LynkOmni prin e-mail. Alegeți ce primiți și cât de des, și renunțați cu o atingere.",
-  "seo_desc_www-blog-newsletter-letter": "O scrisoare anterioară LynkLetter, exact cum au primit-o cititorii prin e-mail, cu linkuri și date actuale.",
-  "seo_title_www-blog-newsletter": "LynkLetter: Noutăți prin e-mail",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: O scrisoare"
+  "ws_yearly": "Anual"
  }
 }

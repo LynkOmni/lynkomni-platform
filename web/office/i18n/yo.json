@@ -11043,6 +11043,7 @@
   "rd_m_one": "ìwé owó kan ṣoṣo ni",
   "rd_m_reference": "ìsanwó náà dárúkọ ìwé owó",
   "rd_mine": "Lo àwọn àkọsílẹ̀ tèmi",
+  "rd_near": "Bóyá níbí:",
   "rd_no_words": "Kò sí nínú ìwé náà",
   "rd_none": "Kò sí àbá. Bí àkọsílẹ̀ àtijọ́ kò bá tó, a kì í dábàá ohunkóhun.",
   "rd_none_unusual": "A kò rí ohun àjèjì kankan.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Ó ní",
   "whm_rule": "Àmì kọ̀ọ̀kan jẹ́ ilé ìpamọ́ tàbí ilé ìtajà. Ìlà tó gé ni ọjà tí a ti fi ránṣẹ́ tí a kò tíì gba gbogbo rẹ̀.",
   "whm_title": "Àwọn ilé ìpamọ́ lórí àwòrán ilẹ̀",
-  "whm_way": "Ó ń bọ̀ wá síbí: {in}. Ó ń kúrò níbí: {out}.",
-  "rd_near": "Bóyá níbí:"
+  "whm_way": "Ó ń bọ̀ wá síbí: {in}. Ó ń kúrò níbí: {out}."
  }
 }

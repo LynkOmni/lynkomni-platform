@@ -11043,6 +11043,7 @@
   "rd_m_one": "det er én enkelt faktura",
   "rd_m_reference": "betalingen nevner fakturaen",
   "rd_mine": "Bruk mine egne data",
+  "rd_near": "Kanskje her:",
   "rd_no_words": "Ikke fra dokumentet",
   "rd_none": "Ingenting å foreslå. Uten nok tidligere poster foreslås ingenting.",
   "rd_none_unusual": "Fant ikke noe uvanlig.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Inneholder",
   "whm_rule": "Hvert merke er et lager eller en butikk. En stiplet linje er varer som er sendt, men ikke alle mottatt ennå.",
   "whm_title": "Lagrene på kartet",
-  "whm_way": "På vei inn: {in}. På vei ut: {out}.",
-  "rd_near": "Kanskje her:"
+  "whm_way": "På vei inn: {in}. På vei ut: {out}."
  }
 }

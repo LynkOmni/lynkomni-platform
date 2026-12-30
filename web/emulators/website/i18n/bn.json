@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "কোনো ভাষায় সাহায্য করার আগে LynkAssist-কে সেই ভাষায় এই পরীক্ষাগুলোতে পাস করতে হয়।",
   "seo_desc_www-availability": "অনেক সেবা আজ প্রতিটি দেশে কাজ করে। অন্যগুলো প্রতিটি দেশে চালু হয় যখন তাদের লাইসেন্সপ্রাপ্ত অংশীদার সেখানে স্বাক্ষর করে।",
   "seo_desc_www-blog": "LynkOmni থেকে পণ্যের খবর, গাইড আর গল্প, আপনার ভাষায়।",
+  "seo_desc_www-blog-newsletter": "ইমেইলে LynkOmni-এর খবর। কী পাবেন ও কতবার পাবেন তা আপনি বাছেন, আর এক চাপেই ছেড়ে যেতে পারেন।",
+  "seo_desc_www-blog-newsletter-letter": "LynkLetter-এর আগের একটি চিঠি, পাঠকরা ইমেইলে যেমন পেয়েছেন, লিংক ও সরাসরি তথ্যসহ।",
   "seo_desc_www-brand": "লোগো ও প্রতীক, এগুলোর ব্যবহার, আর LynkOmni-এর সুর।",
   "seo_desc_www-careers": "যে মূল্যবোধে আমরা LynkOmni গড়ি, আর আমাদের সাথে কাজ করতে কীভাবে লিখবেন।",
   "seo_desc_www-check-coverage": "কিছু যাচাইয়ে আপনার দেশের লাইসেন্সধারী অংশীদার লাগে।",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "LynkAssist কীভাবে যাচাই হয়",
   "seo_title_www-availability": "LynkOmni কোথায় কাজ করে",
   "seo_title_www-blog": "LynkBlog: খবর, গাইড আর গল্প",
+  "seo_title_www-blog-newsletter": "LynkLetter: ইমেইলে খবর",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: একটি চিঠি",
   "seo_title_www-brand": "LynkOmni ব্র্যান্ড",
   "seo_title_www-careers": "LynkOmni-এ কাজ",
   "seo_title_www-check-coverage": "যাচাই কোথায় চলে",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "যেসব যন্ত্র LynkOmni-এর সঙ্গে কাজ করে",
   "ws_wo_used": "ব্যবহার করে",
   "ws_year": "বছরে {price}",
-  "ws_yearly": "বার্ষিক",
-  "seo_desc_www-blog-newsletter": "ইমেইলে LynkOmni-এর খবর। কী পাবেন ও কতবার পাবেন তা আপনি বাছেন, আর এক চাপেই ছেড়ে যেতে পারেন।",
-  "seo_desc_www-blog-newsletter-letter": "LynkLetter-এর আগের একটি চিঠি, পাঠকরা ইমেইলে যেমন পেয়েছেন, লিংক ও সরাসরি তথ্যসহ।",
-  "seo_title_www-blog-newsletter": "LynkLetter: ইমেইলে খবর",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: একটি চিঠি"
+  "ws_yearly": "বার্ষিক"
  }
 }

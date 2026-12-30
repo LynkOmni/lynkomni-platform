@@ -19,14 +19,14 @@
   "of_send_line_email": "{file} a {to}",
   "of_send_now": "Invia ora",
   "of_send_open": "Invia",
-  "of_send_queued": "Pronto da inviare. Parte appena sei online.",
+  "of_send_queued": "Pronto da inviare. Parte appena è online.",
   "of_send_sent": "Inviato. Risulta accettato quando i server di LynkOmni lo ricevono.",
   "of_send_to": "Invia a",
   "of_send_way_chat": "In una chat con un cliente",
   "of_send_way_email": "Per email",
-  "of_send_why_chat": "Scegli il cliente.",
-  "of_send_why_email": "Scrivi l'indirizzo email completo, per esempio name@example.com.",
-  "of_send_why_file": "Scegli un tipo di file.",
+  "of_send_why_chat": "Scelga il cliente.",
+  "of_send_why_email": "Scriva l'indirizzo email completo, per esempio name@example.com.",
+  "of_send_why_file": "Scelga un tipo di file.",
   "title": "Ricerca di parole chiave e posizioni"
  }
 }

@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist کي ڪنهن ٻوليءَ ۾ مدد ڪرڻ کان اڳ ان ٻوليءَ ۾ هي جانچون پاس ڪرڻيون آهن.",
   "seo_desc_www-availability": "ڪيتريون ئي خدمتون اڄ هر ملڪ ۾ ڪم ڪن ٿيون. ٻيون هر ملڪ ۾ تڏهن کلن ٿيون جڏهن انهن جو لائسنس يافته ڀائيوار اتي صحيح ڪري.",
   "seo_desc_www-blog": "LynkOmni پاران پراڊڪٽس جون خبرون، رهنمائيون ۽ ڪهاڻيون، توهان جي ٻولي ۾.",
+  "seo_desc_www-blog-newsletter": "LynkOmni جون خبرون اي ميل تي. ڇا ملي ۽ ڪيترا ڀيرا، اهو توهان چونڊيو ٿا، ۽ هڪ ٽيپ سان نڪري سگهو ٿا.",
+  "seo_desc_www-blog-newsletter-letter": "LynkLetter جو هڪ اڳيون خط، جيئن پڙهندڙن کي اي ميل تي مليو، پنهنجن لنڪن ۽ تازين حقيقتن سان.",
   "seo_desc_www-brand": "لوگو ۽ نشان، انهن جو استعمال، ۽ LynkOmni جو لهجو.",
   "seo_desc_www-careers": "اهي قدر جن تي اسان LynkOmni ٺاهيون ٿا، ۽ اسان سان ڪم لاءِ اسان کي ڪيئن لکو.",
   "seo_desc_www-check-coverage": "ڪجهه جاچن لاءِ توهان جي ملڪ ۾ لائسنس يافته ڀائيوار گهرجي.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "LynkAssist جي جانچ ڪيئن ٿئي ٿي",
   "seo_title_www-availability": "LynkOmni ڪٿي ڪم ڪري ٿو",
   "seo_title_www-blog": "LynkBlog: خبرون، رهنمائيون ۽ ڪهاڻيون",
+  "seo_title_www-blog-newsletter": "LynkLetter: اي ميل تي خبرون",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: هڪ خط",
   "seo_title_www-brand": "LynkOmni برانڊ",
   "seo_title_www-careers": "LynkOmni ۾ نوڪري",
   "seo_title_www-check-coverage": "جاچ ڪٿي ڪم ڪري ٿي",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "اهي اوزار جيڪي LynkOmni سان ڪم ڪن ٿا",
   "ws_wo_used": "استعمال ڪندڙ",
   "ws_year": "{price} سالانو",
-  "ws_yearly": "سالياني",
-  "seo_desc_www-blog-newsletter": "LynkOmni جون خبرون اي ميل تي. ڇا ملي ۽ ڪيترا ڀيرا، اهو توهان چونڊيو ٿا، ۽ هڪ ٽيپ سان نڪري سگهو ٿا.",
-  "seo_desc_www-blog-newsletter-letter": "LynkLetter جو هڪ اڳيون خط، جيئن پڙهندڙن کي اي ميل تي مليو، پنهنجن لنڪن ۽ تازين حقيقتن سان.",
-  "seo_title_www-blog-newsletter": "LynkLetter: اي ميل تي خبرون",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: هڪ خط"
+  "ws_yearly": "سالياني"
  }
 }

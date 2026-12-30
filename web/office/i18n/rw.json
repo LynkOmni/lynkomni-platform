@@ -11043,6 +11043,7 @@
   "rd_m_one": "ni fagitire imwe gusa",
   "rd_m_reference": "ubwishyu buvuga fagitire",
   "rd_mine": "Koresha inyandiko zanjye",
+  "rd_near": "Birashoboka ko ari hano:",
   "rd_no_words": "Ntibivuye mu nyandiko",
   "rd_none": "Nta gitekerezo gihari. Iyo inyandiko za kera zidahagije, nta kintu gitangwa.",
   "rd_none_unusual": "Nta kidasanzwe cyabonetse.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Burimo",
   "whm_rule": "Buri kimenyetso ni ububiko cyangwa iduka. Umurongo ucagaguye ni ibicuruzwa byoherejwe bitarakirwa byose.",
   "whm_title": "Ububiko ku ikarita",
-  "whm_way": "Biri mu nzira biza: {in}. Biri mu nzira bisohoka: {out}.",
-  "rd_near": "Birashoboka ko ari hano:"
+  "whm_way": "Biri mu nzira biza: {in}. Biri mu nzira bisohoka: {out}."
  }
 }

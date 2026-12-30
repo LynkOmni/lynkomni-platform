@@ -11043,6 +11043,7 @@
   "rd_m_one": "ni ankara moja tu",
   "rd_m_reference": "malipo yanataja ankara",
   "rd_mine": "Tumia rekodi zangu",
+  "rd_near": "Labda hapa:",
   "rd_no_words": "Haijatoka kwenye hati",
   "rd_none": "Hakuna la kupendekeza. Bila rekodi za kutosha za zamani, hakuna kinachopendekezwa.",
   "rd_none_unusual": "Hakuna kisicho cha kawaida.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Ina",
   "whm_rule": "Kila alama ni ghala au duka. Mstari wa vipande ni bidhaa zilizotumwa na bado hazijapokelewa zote.",
   "whm_title": "Maghala kwenye ramani",
-  "whm_way": "Njiani kuingia: {in}. Njiani kutoka: {out}.",
-  "rd_near": "Labda hapa:"
+  "whm_way": "Njiani kuingia: {in}. Njiani kutoka: {out}."
  }
 }

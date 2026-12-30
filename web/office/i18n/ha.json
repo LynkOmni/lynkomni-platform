@@ -11043,6 +11043,7 @@
   "rd_m_one": "takardar kuɗi ɗaya ce kawai",
   "rd_m_reference": "biyan ya ambaci takardar kuɗi",
   "rd_mine": "Yi amfani da bayanaina",
+  "rd_near": "Wataƙila a nan:",
   "rd_no_words": "Ba daga takardar ba",
   "rd_none": "Babu shawara. Sai an sami isassun tsofaffin bayanai kafin a ba da shawara.",
   "rd_none_unusual": "Ba a sami wani abu na daban ba.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Yana ɗauke da",
   "whm_rule": "Kowace alama ma'aji ce ko shago. Layi mai yankewa kaya ne da aka aika kuma ba a karɓi duka ba tukuna.",
   "whm_title": "Ma'ajiyoyi a kan taswira",
-  "whm_way": "A hanyar shigowa: {in}. A hanyar fita: {out}.",
-  "rd_near": "Wataƙila a nan:"
+  "whm_way": "A hanyar shigowa: {in}. A hanyar fita: {out}."
  }
 }

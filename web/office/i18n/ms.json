@@ -11043,6 +11043,7 @@
   "rd_m_one": "hanya satu invois",
   "rd_m_reference": "bayaran menyebut invois",
   "rd_mine": "Guna rekod saya sendiri",
+  "rd_near": "Mungkin di sini:",
   "rd_no_words": "Bukan daripada dokumen",
   "rd_none": "Tiada cadangan. Tanpa rekod lama yang cukup, tiada apa dicadangkan.",
   "rd_none_unusual": "Tiada yang luar biasa.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Mengandungi",
   "whm_rule": "Setiap tanda ialah gudang atau kedai. Garis putus ialah barang yang sudah dihantar tetapi belum diterima semuanya.",
   "whm_title": "Gudang pada peta",
-  "whm_way": "Dalam perjalanan masuk: {in}. Dalam perjalanan keluar: {out}.",
-  "rd_near": "Mungkin di sini:"
+  "whm_way": "Dalam perjalanan masuk: {in}. Dalam perjalanan keluar: {out}."
  }
 }

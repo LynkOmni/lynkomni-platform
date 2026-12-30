@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "O LynkAssist tem de passar estas verificações numa língua antes de o ajudar nela.",
   "seo_desc_www-availability": "Muitos serviços funcionam hoje em todos os países. Outros abrem em cada país quando o seu parceiro licenciado é assinado lá.",
   "seo_desc_www-blog": "Novidades de produto, guias e histórias da LynkOmni, no seu idioma.",
+  "seo_desc_www-blog-newsletter": "Novidades da LynkOmni por e-mail. Escolhe o que recebe e com que frequência, e sai com um toque.",
+  "seo_desc_www-blog-newsletter-letter": "Uma carta anterior da LynkLetter, tal como os leitores a receberam por e-mail, com ligações e dados atuais.",
   "seo_desc_www-brand": "O logótipo e o emblema, como usá-los e como soa o LynkOmni.",
   "seo_desc_www-careers": "Os valores com que construímos a LynkOmni e como nos escrever para trabalhar connosco.",
   "seo_desc_www-check-coverage": "Algumas verificações precisam de um parceiro licenciado no seu país.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "Como o LynkAssist é verificado",
   "seo_title_www-availability": "Onde a LynkOmni funciona",
   "seo_title_www-blog": "LynkBlog: Novidades, guias e histórias",
+  "seo_title_www-blog-newsletter": "LynkLetter: Novidades por e-mail",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Uma carta",
   "seo_title_www-brand": "A marca LynkOmni",
   "seo_title_www-careers": "Carreiras na LynkOmni",
   "seo_title_www-check-coverage": "Onde as verificações funcionam",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "Equipamento que funciona com LynkOmni",
   "ws_wo_used": "Usado por",
   "ws_year": "{price} por ano",
-  "ws_yearly": "Anual",
-  "seo_desc_www-blog-newsletter": "Novidades da LynkOmni por e-mail. Escolhe o que recebe e com que frequência, e sai com um toque.",
-  "seo_desc_www-blog-newsletter-letter": "Uma carta anterior da LynkLetter, tal como os leitores a receberam por e-mail, com ligações e dados atuais.",
-  "seo_title_www-blog-newsletter": "LynkLetter: Novidades por e-mail",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Uma carta"
+  "ws_yearly": "Anual"
  }
 }

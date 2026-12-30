@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "I-LynkAssist kufanele iphumelele kulokhu kuhlolwa ngolimi ngaphambi kokuba ikusize ngalo.",
   "seo_desc_www-availability": "Izinsizakalo eziningi zisebenza kuwo wonke amazwe namuhla. Ezinye zivulwa ezweni ngalinye lapho uzakwabo onelayisense esayina khona.",
   "seo_desc_www-blog": "Izindaba zemikhiqizo, imihlahlandlela nezindaba ezivela ku-LynkOmni, ngolimi lwakho.",
+  "seo_desc_www-blog-newsletter": "Izindaba ze-LynkOmni nge-imeyili. Ukhetha ukuthi utholani nokuthi kangaki, futhi uphuma ngokuthepha kanye.",
+  "seo_desc_www-blog-newsletter-letter": "Incwadi edlule ye-LynkLetter, njengoba abafundi bayithola nge-imeyili, nezixhumanisi zayo namaqiniso akamuva.",
   "seo_desc_www-brand": "Ilogo nophawu, indlela yokukusebenzisa, nezwi le-LynkOmni.",
   "seo_desc_www-careers": "Izimiso esakha ngazo i-LynkOmni, nokuthi ungasibhalela kanjani mayelana nokusebenza nathi.",
   "seo_desc_www-check-coverage": "Okunye ukuhlola kudinga uzakwethu onelayisensi ezweni lakho.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "Ihlolwa Kanjani i-LynkAssist",
   "seo_title_www-availability": "Lapho i-LynkOmni isebenza khona",
   "seo_title_www-blog": "LynkBlog: Izindaba, imihlahlandlela nezinganekwane",
+  "seo_title_www-blog-newsletter": "LynkLetter: Izindaba nge-imeyili",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Incwadi eyodwa",
   "seo_title_www-brand": "Uphawu lwe-LynkOmni",
   "seo_title_www-careers": "Imisebenzi e-LynkOmni",
   "seo_title_www-check-coverage": "Lapho ukuhlola kusebenza khona",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "Izinto zokusebenza ezisebenza ne-LynkOmni",
   "ws_wo_used": "Kusetshenziswa yi",
   "ws_year": "{price} ngonyaka",
-  "ws_yearly": "Ngonyaka",
-  "seo_desc_www-blog-newsletter": "Izindaba ze-LynkOmni nge-imeyili. Ukhetha ukuthi utholani nokuthi kangaki, futhi uphuma ngokuthepha kanye.",
-  "seo_desc_www-blog-newsletter-letter": "Incwadi edlule ye-LynkLetter, njengoba abafundi bayithola nge-imeyili, nezixhumanisi zayo namaqiniso akamuva.",
-  "seo_title_www-blog-newsletter": "LynkLetter: Izindaba nge-imeyili",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Incwadi eyodwa"
+  "ws_yearly": "Ngonyaka"
  }
 }

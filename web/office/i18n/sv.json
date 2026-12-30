@@ -11043,6 +11043,7 @@
   "rd_m_one": "det är en enda faktura",
   "rd_m_reference": "betalningen nämner fakturan",
   "rd_mine": "Använd mina egna uppgifter",
+  "rd_near": "Kanske här:",
   "rd_no_words": "Inte från dokumentet",
   "rd_none": "Inget att föreslå. Utan tillräckligt med tidigare poster föreslås inget.",
   "rd_none_unusual": "Inget ovanligt hittades.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Innehåller",
   "whm_rule": "Varje märke är ett lager eller en butik. En streckad linje är varor som har skickats men inte alla tagits emot ännu.",
   "whm_title": "Lagren på kartan",
-  "whm_way": "På väg in: {in}. På väg ut: {out}.",
-  "rd_near": "Kanske här:"
+  "whm_way": "På väg in: {in}. På väg ut: {out}."
  }
 }

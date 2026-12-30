@@ -11043,6 +11043,7 @@
   "rd_m_one": "este o singură factură",
   "rd_m_reference": "plata menționează factura",
   "rd_mine": "Folosiți datele mele",
+  "rd_near": "Poate aici:",
   "rd_no_words": "Nu este din document",
   "rd_none": "Nimic de sugerat. Fără destule înregistrări anterioare nu se sugerează nimic.",
   "rd_none_unusual": "Nimic neobișnuit.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Conține",
   "whm_rule": "Fiecare semn este un depozit sau un magazin. O linie întreruptă înseamnă marfă trimisă și încă neprimită în întregime.",
   "whm_title": "Depozitele pe hartă",
-  "whm_way": "Pe drum încoace: {in}. Pe drum de aici: {out}.",
-  "rd_near": "Poate aici:"
+  "whm_way": "Pe drum încoace: {in}. Pe drum de aici: {out}."
  }
 }

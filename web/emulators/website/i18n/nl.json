@@ -14,6 +14,8 @@
   "seo_desc_www-assistant-quality": "LynkAssist moet deze controles in een taal doorstaan voordat het u daarin helpt.",
   "seo_desc_www-availability": "Veel diensten werken vandaag in elk land. Andere gaan in elk land open zodra hun partner met vergunning daar heeft getekend.",
   "seo_desc_www-blog": "Productnieuws, handleidingen en verhalen van LynkOmni, in uw taal.",
+  "seo_desc_www-blog-newsletter": "Nieuws van LynkOmni per e-mail. Jij kiest wat je krijgt en hoe vaak, en stopt met één tik.",
+  "seo_desc_www-blog-newsletter-letter": "Een eerdere brief van LynkLetter, precies zoals lezers hem per e-mail kregen, met links en actuele feiten.",
   "seo_desc_www-brand": "Het logo en het embleem, hoe u ze gebruikt, en hoe LynkOmni klinkt.",
   "seo_desc_www-careers": "De waarden waarmee we LynkOmni bouwen, en hoe u ons schrijft om met ons te werken.",
   "seo_desc_www-check-coverage": "Sommige controles hebben een erkende partner in uw land nodig.",
@@ -110,6 +112,8 @@
   "seo_title_www-assistant-quality": "Hoe LynkAssist wordt gecontroleerd",
   "seo_title_www-availability": "Waar LynkOmni werkt",
   "seo_title_www-blog": "LynkBlog: Nieuws, handleidingen en verhalen",
+  "seo_title_www-blog-newsletter": "LynkLetter: Nieuws per e-mail",
+  "seo_title_www-blog-newsletter-letter": "LynkLetter: Eén brief",
   "seo_title_www-brand": "Het merk LynkOmni",
   "seo_title_www-careers": "Werken bij LynkOmni",
   "seo_title_www-check-coverage": "Waar controles werken",
@@ -1229,10 +1233,6 @@
   "ws_wo_title": "Apparaten die met LynkOmni werken",
   "ws_wo_used": "Gebruikt door",
   "ws_year": "{price} per jaar",
-  "ws_yearly": "Jaarlijks",
-  "seo_desc_www-blog-newsletter": "Nieuws van LynkOmni per e-mail. Jij kiest wat je krijgt en hoe vaak, en stopt met één tik.",
-  "seo_desc_www-blog-newsletter-letter": "Een eerdere brief van LynkLetter, precies zoals lezers hem per e-mail kregen, met links en actuele feiten.",
-  "seo_title_www-blog-newsletter": "LynkLetter: Nieuws per e-mail",
-  "seo_title_www-blog-newsletter-letter": "LynkLetter: Eén brief"
+  "ws_yearly": "Jaarlijks"
  }
 }

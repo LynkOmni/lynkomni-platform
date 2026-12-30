@@ -11043,6 +11043,7 @@
   "rd_m_one": "hanya satu faktur",
   "rd_m_reference": "pembayaran menyebut fakturnya",
   "rd_mine": "Pakai catatan saya sendiri",
+  "rd_near": "Mungkin di sini:",
   "rd_no_words": "Bukan dari dokumen",
   "rd_none": "Tidak ada saran. Tanpa cukup catatan lama, tidak ada yang disarankan.",
   "rd_none_unusual": "Tidak ada yang aneh.",
@@ -14358,7 +14359,6 @@
   "whm_holds": "Berisi",
   "whm_rule": "Setiap tanda adalah gudang atau toko. Garis putus berarti barang sudah dikirim tetapi belum semuanya diterima.",
   "whm_title": "Gudang di peta",
-  "whm_way": "Dalam perjalanan masuk: {in}. Dalam perjalanan keluar: {out}.",
-  "rd_near": "Mungkin di sini:"
+  "whm_way": "Dalam perjalanan masuk: {in}. Dalam perjalanan keluar: {out}."
  }
 }
