@@ -445,6 +445,7 @@ class QuerySee:
         for x in l:
             if x.startswith("text:"): out.append(s.q.share.whole(owner, site, x[5:], x)); continue
             if x in ("plain:short", "plain:full"): out.append(s.plain(owner, site, x)); continue
+            if x == "goods": n, of, text = s.q.check.goods_file(owner, site); out.append({"line": x, "kind": "plain", "n": n, "of": of, "text": text}); continue
             if x.startswith("answers:"): out.append(s.q.asks.whole(owner, site, x[8:], x)); continue
             if x.startswith("ai:"): out.append(s.q.asks.between(owner, site, x)); continue
             if x.startswith("beside:"): out.append(s._beside(owner, site, x[7:], x)); continue

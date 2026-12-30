@@ -33,7 +33,7 @@ class Public(unittest.TestCase):
         db = self.q.db.execute; self.assertEqual(db("select sum(visits) from qy_visit").fetchone()[0], 1); self.assertEqual(db("select word, n from qy_find").fetchall(), [("rye", 1)]); self.assertEqual(db("select count(*) from qy_speed").fetchone()[0], 1)
 
     def test_the_script_and_the_lists_it_reads(self):
-        st, b = self.ask("GET", "/lynk.js?v=2"); self.assertEqual(st, 200); self.assertIn(b"lynk-search", b); self.assertEqual(self.ask("GET", f"/{self.key}/fixes.json"), (200, {})); self.assertEqual(self.ask("GET", f"/{self.key}/pages.json")[0], 200)
+        st, b = self.ask("GET", "/lynk.js?v=2"); self.assertEqual(st, 200); self.assertIn(b"lynk-search", b); self.assertEqual(P.answer(self.q, "GET", f"/{self.key}/products.txt", {})[1]["content-type"], "text/tab-separated-values; charset=utf-8"); self.assertEqual(P.answer(self.q, "GET", "/nobody-has-this/products.txt", {})[0], 404); self.assertEqual(self.ask("GET", f"/{self.key}/fixes.json"), (200, {})); self.assertEqual(self.ask("GET", f"/{self.key}/pages.json")[0], 200)
         for method, path, want in (("GET", "/abcdefghijklmnop/pages.json", 404), ("POST", f"/{self.key}/pages.json", 405), ("GET", f"/{self.key}/count", 405), ("GET", "/", 404), ("GET", f"/{self.key}/../log", 404), ("GET", f"/{self.key}/pages.json/abcdefghijklmnop", 404), ("PUT", "/lynk.js", 405), ("OPTIONS", f"/{self.key}/check", 204)): self.assertEqual(self.ask(method, path)[0], want, path)
 
     def test_the_search_box_reads_the_pages_the_check_found(self):

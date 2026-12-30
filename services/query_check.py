@@ -7,6 +7,7 @@ the one before: what is new, what is fixed, and what came back. A page that was 
 Pages from the web are read by a separate program (services/workers/query_check.mjs) without keys or network, with a time and memory limit."""
 import calendar, codecs
 import datetime as dt
+import hashlib
 import itertools
 import json
 import os
@@ -108,7 +109,7 @@ def in_group(begins, path):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_build", "qy_tongue", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy", "qy_weight", "qy_soon", "qy_phrase", "qy_counts", "qy_frame", "qy_daily", "qy_ms")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_build", "qy_tongue", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_good", "qy_taken", "qy_slip", "qy_copy", "qy_weight", "qy_soon", "qy_phrase", "qy_counts", "qy_frame", "qy_daily", "qy_ms")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -124,6 +125,7 @@ class QueryCheck:
         create table if not exists qy_own(id integer primary key, owner text, site text, address text, path text, day text, what text, was text, now text);
         create table if not exists qy_aside(owner text, site text, id text, page text, why text, who text, at integer, until text not null default '', primary key(owner, site, id, page));
         create table if not exists qy_rule(id integer primary key, owner text, site text, part text, how text, words text, at integer, seen integer default 0, unique(owner, site, part, how, words));
+        create table if not exists qy_good(owner text, site text, address text, n integer, item text, primary key(owner, site, address, n)) without rowid;
         create table if not exists qy_taken(owner text, site text, rule integer, address text, value text, primary key(owner, site, rule, address)) without rowid;
         create table if not exists qy_slip(owner text, site text, word text, near text, path text, n integer, primary key(owner, site, word)) without rowid;
         create table if not exists qy_scope(owner text, site text, leave text, most integer, every text, more text, primary key(owner, site));
@@ -332,11 +334,32 @@ class QueryCheck:
         s.q._keep_page(x["owner"], x["address"], page["title"] if own else "", own["heads"] if own else "", own["text"] if own else "", own is None, t)
         s._names(x, page.pop("inside", []) if page else [], page)
         if page:
-            s._uses(x["owner"], x["site"], x["address"], page.pop("uses", None)); f = page.pop("found"); page.pop("facts"); page.pop("data")
+            s._uses(x["owner"], x["site"], x["address"], page.pop("uses", None)); goods = page.pop("goods", None) or []; s.db.execute("delete from qy_good where owner=? and site=? and address=?", (x["owner"], x["site"], x["address"]))
+            if page["status"] == 200 and not page["hops"] and not page["hidden"]: s.db.executemany("insert into qy_good values(?,?,?,?,?)", [(x["owner"], x["site"], x["address"], i, json.dumps(g, ensure_ascii=False)) for i, g in enumerate(goods)])
+            f = page.pop("found"); page.pop("facts"); page.pop("data")
             s.db.execute("insert or replace into qy_part_found values(?,?,?,?,?,?)", (run, x["owner"], x["address"], f["asked"], f["lost"], json.dumps(f["findings"])))
         s.db.execute("insert into qy_part values(?,?,?,?,null) on conflict do update set page=excluded.page", (run, x["owner"], x["address"], json.dumps(page) if page else None)); taps = s.db.execute("select taps from qy_part where run=? and address=?", (run, x["address"])).fetchone()[0]
         if a["hops"]: s._add(x["owner"], x["site"], run, most, [a["address"]], t, taps)                    # a forwarded address is the same tap
         s._add(x["owner"], x["site"], run, most, (page["own"] if page else []) + later, t, None if taps is None else taps + 1)
+
+    def goods(s, owner, site):
+        """The products of the own pages: how many can go into the list, what is missing how often, and the products with something missing first."""
+        G, lacks, out, ready = Q.REG["goods"], {}, [], 0
+        for a, i in s.db.execute("select address, item from qy_good where owner=? and site=? order by address, n", (owner, site)):
+            g = json.loads(i); no = [k for k, v in zip(("name", "about", "price", "stock", "picture"), (g[0], g[1], g[2], g[4], g[5])) if not v]; ready += not no; no += [k for k, v in (("brand", g[6]), ("code", g[7])) if not v]
+            for k in no: lacks[k] = lacks.get(k, 0) + 1
+            out.append([urllib.parse.urlsplit(a).path or "/", g[0], f"{g[2]} {g[3]}".strip(), no])
+        return {"all": len(out), "ready": ready, "lacks": sorted(([k, n] for k, n in lacks.items()), key=lambda x: (-x[1], x[0])), "rows": sorted(out, key=lambda x: (-len(x[3]), x[0]))[:G["shown"]]} if out else None
+
+    def goods_file(s, owner, site):
+        """The list itself: one product on a line, columns parted by tabs. Returns (how many are in it, how many there are, the text)."""
+        G, n, out, had = Q.REG["goods"], 0, [], set()
+        for a, k, i in s.db.execute("select address, n, item from qy_good where owner=? and site=? order by address, n", (owner, site)):
+            name, about, price, money, stock, picture, brand, code, sku, cond = json.loads(i); n += 1
+            if not (name and about and price and stock and picture) or len(out) >= G["file_most"]: continue
+            key = sku if sku and sku not in had else "p-" + hashlib.sha256(f"{a} {k}".encode()).hexdigest()[:16]; had.add(key)
+            out.append("\t".join((key, name, about, a, picture, stock, f"{price} {money}", brand, code, cond or "new")))
+        return len(out), n, "\n".join(["\t".join(("id", "title", "description", "link", "image_link", "availability", "price", "brand", "gtin", "condition")), *out]) + "\n"
 
     def _copy(s, x, a, t):
         """The newest copy of an own page, for a business that asked for it; never of a page behind a password."""
@@ -499,7 +522,7 @@ class QueryCheck:
         P = Q.REG["power"]; heavy = one("select u.address, u.total, coalesce(v.n,0) from qy_uses u left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=(select path from qy_web w where w.owner=u.owner and w.site=u.site and w.address=u.address) where u.owner=? and u.site=? and u.total is not null order by u.total*(1+coalesce(v.n,0)) desc, u.address", owner, site, since, owner, site)
         files["power"] = {"all": len(heavy), "rows": [[urllib.parse.urlsplit(a).path or "/", -(-b // 1000), n] for a, b, n in heavy[:P["shown"]]]}
         few = s.scope(owner, site)["few"]; low = one("select w.path, w.links, coalesce(v.n,0) from qy_web w left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=w.path where w.owner=? and w.site=? and w.links<? and w.taps>0 order by coalesce(v.n,0) desc, w.links, w.path", owner, site, since, owner, site, few) if few > 1 else []
-        return {**s.q.alike.report(owner, site), **files, "still": s.still(owner, site, came, (dt.date.fromisoformat(since) + dt.timedelta(days=27)).isoformat()), "few": {"n": few, "all": len(low), "rows": [list(x) for x in low[:20]]} if few > 1 else None, "answers": s.answers(owner, site), "robot_parts": s.q.logs.parts(owner, site, since), "elsewhere": s.q.elsewhere(owner, site, since), "builds": s.builds(owner, site, came), "tongues": s.tongues(owner, site, came), "risk": risk, "way": way, "cookies": jar, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
+        return {**s.q.alike.report(owner, site), **files, "goods": s.goods(owner, site), "still": s.still(owner, site, came, (dt.date.fromisoformat(since) + dt.timedelta(days=27)).isoformat()), "few": {"n": few, "all": len(low), "rows": [list(x) for x in low[:20]]} if few > 1 else None, "answers": s.answers(owner, site), "robot_parts": s.q.logs.parts(owner, site, since), "elsewhere": s.q.elsewhere(owner, site, since), "builds": s.builds(owner, site, came), "tongues": s.tongues(owner, site, came), "risk": risk, "way": way, "cookies": jar, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
                 "far_n": one("select count(*) from qy_web where owner=? and site=? and taps>=?", owner, site, W["far_from"])[0][0], "alone_n": one("select count(*) from qy_web where owner=? and site=? and links=0 and taps is null", owner, site)[0][0]}
 
     def answers(s, owner, site):
@@ -704,7 +727,7 @@ class QueryCheck:
         s.db.execute("delete from qy_twin where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_twin values(?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", i) for i, l in enumerate(res["twins"]) for a in l])
         s.db.execute("delete from qy_build where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_build values(?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", g) for a, g in alike_built(shapes)])
         s.db.execute("delete from qy_tongue where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_tongue values(?,?,?,?,?)", tongues)
-        for y in ("qy_rulehit", "qy_taken", "qy_ms"): s.db.execute(f"delete from {y} where owner=? and site=? and address not in (select address from qy_web where owner=? and site=?)", (owner, site, owner, site))
+        for y in ("qy_rulehit", "qy_good", "qy_taken", "qy_ms"): s.db.execute(f"delete from {y} where owner=? and site=? and address not in (select address from qy_web where owner=? and site=?)", (owner, site, owner, site))
         s.db.execute("update qy_rule set seen=1 where owner=? and site=? and at<=(select began from qy_run where id=?)", (owner, site, run))
         s._frames(owner, site, facts, t); s._slips(owner, site); s._phrases(owner, site); s._count(owner, site, t); s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
         if not s.scope(owner, site)["only"] and s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone

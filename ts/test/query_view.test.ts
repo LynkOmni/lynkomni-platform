@@ -7,7 +7,8 @@ import { qyReadCites } from "../src/querycites.js";
 import { qySift } from "../src/querysift.js";
 import { qyBranchSpots } from "../src/queryrank.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
-import { qyTextRuns } from "../src/querywords.js";
+import { qyFacts, qyGtin } from "../src/querycheck.js";
+import { qyAim, qyTextRuns } from "../src/querywords.js";
 import { qsWorld } from "../src/querysample.js";
 import { qyLow } from "../src/querylive.js";
 
@@ -142,6 +143,17 @@ test("own pages and assistants, facts told right, groups beside the time before,
   w.ai!.result!.paths!.rows[0]![1] = null; assert.match(plain(), /data-l="Read by AI robots">–</, "no log: nothing is said");
   q.addQuestions("Ama", S, ["Where is good oat bread?", "Who bakes oat bread at night?"], null); const at = plain(), i = Number(/data-qy="xsall:(\d+)" aria-label="Make this group: (?:[^"]*bread|oat[^"]*)"/.exec(at)?.[1]); assert.ok(i >= 0, "questions that share words are put forward"); q.log.length = 0; v.act(`xsall:${i}`);
   const g = q.questions(S).filter((x) => x.group && /bread|oat/.test(x.group)); assert.ok(g.length >= 2); assert.equal(plain().includes(`Make this group: ${g[0]!.group}"`), false, "a group that exists is not put forward again");
+});
+test("the own products for shops of search engines and AI assistants, only as the page says them", () => {
+  assert.deepEqual(["4006381333931", "4006381333932", "4 006381-333931", "036000291452", "96385074", "123"].map(qyGtin), ["4006381333931", "", "4006381333931", "036000291452", "96385074", ""]);
+  const at = "https://a.example/rye", of = (...l: object[]): unknown => qyFacts({ address: at, status: 200, hops: 0, headers: {}, ms: 0, html: `<html lang="en"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": l })}</script></html>` }).goods;
+  assert.deepEqual(of({ "@type": "Product", name: "Rye <b>bread</b>", image: ["/r.jpg"], brand: "Ama", offers: [{ "@type": "Offer", availability: "PreOrder", itemCondition: "https://schema.org/UsedCondition", priceSpecification: { price: 12.5, priceCurrency: "usd" } }] }), [["Rye bread", "", "12.5", "USD", "preorder", "https://a.example/r.jpg", "Ama", "", "", "used"]]);
+  assert.deepEqual(of({ "@type": "Product", name: "Set", url: at + "/#x", offers: { "@type": "AggregateOffer", lowPrice: 3, priceCurrency: "USD" } }, { "@type": "Product", name: "Else", url: "/cakes", offers: {} }, { "@type": "Product", name: "Free", offers: { price: "0", priceCurrency: "USD" } }), [["Set", "", "", "", "", "", "", "", "", ""], ["Free", "", "", "", "", "", "", "", "", ""]], "a range is no price, a product of another page belongs there, nothing costs nothing");
+  const v = make(), plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:site"); let h = plain(); assert.match(h, /4 of 6 can go into the list/); assert.match(h, /12000 RWF · No picture · Not said whether it is in stock/); v.act("goods"); h = plain(); assert.match(h, /data-qy="save:goods"/);
+});
+test("what a person wants with a question, by its words and only in the languages of the own pages", () => {
+  assert.deepEqual(["What is the best rye bread?", "How much is rye bread?", "Where can I buy the best rye?", "How is rye baked?", "Is stop sign bread real?"].map((x) => qyAim(x, ["en"])), ["compare", "buy", "compare", "know", "know"]); assert.deepEqual([qyAim("Quel est le prix du pain ?", ["fr"]), qyAim("Quel est le prix du pain ?", ["en"]), qyAim("パンの値段は", ["ja"]), qyAim("최고 빵집은?", ["ko"])], ["buy", "know", "buy", "compare"]);
+  const v = make(); v.act("go:answers"); assert.match(v.draw(), /What people want with your questions/);
 });
 test("AI answers of chosen days, groups of names, parts of websites, who leads a group, and notes beside the weeks", () => {
   const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); let h = plain(); const boxOf = (): string | undefined => (v.note as { box?: string } | null)?.box;

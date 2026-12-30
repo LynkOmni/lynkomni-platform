@@ -56,6 +56,11 @@ export function qyAsked(typed: string, langs: readonly string[]): boolean {
   if (/[?\u061f\u037e\uff1f\u1367]\s*$/.test(typed)) return true; const w = qyNorm(typed).replace(/\u2019/g, "'"), A = QUERY_REG.asked, t = w.split(" "), of = (m: object, l: string): readonly string[] => (m as Record<string, readonly string[]>)[l] ?? [];
   return langs.some((l) => { const inside = of(A.anywhere, l); return (t.length > 1 && of(A.start, l).includes(t[0]!)) || of(A.phrases, l).some((p) => (inside.length ? ` ${w} `.includes(` ${p} `) : w.startsWith(`${p} `))) || inside.some((x) => (QW_JOINED.test(x) ? w.length > x.length && w.includes(x) : t.length > 1 && t.includes(x))); });
 }
+/** What a person wants with a question, by the words in it (catalog "aims"): to compare, to buy, or else to know. */
+export function qyAim(typed: string, langs: readonly string[]): "know" | "compare" | "buy" {
+  const w = qyNorm(typed).replace(/\u2019/g, "'").replace(/[^\p{L}\p{N}\p{M}'\u200c-]+/gu, " ").trim(), has = (m: object): boolean => langs.some((l) => ((m as Record<string, readonly string[]>)[l] ?? []).some((x) => (QW_JOINED.test(x) ? w.includes(x) : ` ${w} `.includes(` ${qyNorm(x)} `))));
+  return has(QUERY_REG.aims.compare) ? "compare" : has(QUERY_REG.aims.buy) ? "buy" : "know";
+}
 /** The languages of the business's own pages, as the register names them; nothing said on a page counts as English. */
 export function qyPageLangs(pages: readonly { lang?: string }[]): string[] { const as: Record<string, string> = { no: "nb", nn: "nb", tl: "fil", iw: "he", ku: "ckb" }, l = [...new Set(pages.map((p) => (p.lang ?? "").toLowerCase().split(/[-_]/)[0]!).filter(Boolean).map((x) => as[x] ?? x))]; return l.length ? l : ["en"]; }
 export interface QyShare { term: string; words: string[] }

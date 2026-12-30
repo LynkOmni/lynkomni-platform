@@ -6,6 +6,7 @@
 /<key>/count, found, speed    a visit, a search in the website's box, how fast a page felt, and done (a call, an email, a file, a form): totals only; the answer is always the same
 /<key>/pages.json             the pages the search box reads
 /<key>/fixes.json             approved titles and descriptions
+/<key>/products.txt           the own products, for shops of search engines and AI assistants that read the list every day
 /<key>/check, check/<ticket>  the free check an agency offers
 /log                          a server sends its log, with its own key: Authorization: Bearer <key>
 
@@ -49,7 +50,7 @@ def answer(c, method, path, headers, body=b"", now=None):
         try: r = c.logs.receive(m[1], body, h.get("content-encoding", ""), now) if m else None
         except ValueError: return _say(413)
         return _say(401) if r is None else _say(200, r)
-    m = re.fullmatch(f"/{KEY}/(count|found|speed|done|pages\\.json|fixes\\.json|check)(?:/{TICKET})?", path)
+    m = re.fullmatch(f"/{KEY}/(count|found|speed|done|pages\\.json|fixes\\.json|products\\.txt|check)(?:/{TICKET})?", path)
     if not m or (m[3] and m[2] != "check"): return _say(404)
     key, what, ticket = m.groups(); origin, agent = h.get("origin", ""), h.get("user-agent", "")
     rest = c.rest.at(None, now) or c.rest.at(c.rest._owner(key), now)
@@ -59,6 +60,10 @@ def answer(c, method, path, headers, body=b"", now=None):
         {"count": c.count, "found": c.found, "speed": c.site.speed, "done": c.done}[what](key, origin, agent, body, now); return _say(204)
     if what != "check":
         if not get: return _say(405)
+        if what == "products.txt":
+            if rest and rest["position"] == "off": return _later(rest)
+            r = c.db.execute("select owner, site from qy_key where site_key=?", (key,)).fetchone()
+            return (200, {**SAFE, "cache-control": "public, max-age=3600", "content-type": "text/tab-separated-values; charset=utf-8"}, c.check.goods_file(*r)[2].encode()) if r else _say(404)
         if rest and rest["position"] == "off": return c.rest.give(path, None, True) or _later(rest, [] if what == "pages.json" else {})
         l = c.pages(key) if what == "pages.json" else c.site.shown(key)
         return _say(404) if l is None else c.rest.give(path, _say(200, l, 300), False)
