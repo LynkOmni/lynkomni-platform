@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
+ "source_sha256": "320997580b162c46d97e91fca8ed30db0affb20a32dd416d1a6239121ac9b975",
  "texts": {
   "cl_care": "İçindeki kişiler filme alınmayı seçmedi. Yalnızca istediğiniz amaç için kullanın.",
   "cl_ended": "Bu bağlantı eksik ya da sona ermiş. Size gönderen kişiye sorun.",
@@ -18,6 +18,12 @@
   "cl_sample": "Bu bir örnek, bu yüzden video yok.",
   "cl_title": "Sizin için bir araç kamerası klibi",
   "title": "Müşteri takip sayfası",
+  "tl_hear": "Neleri öğrenmek istersiniz?",
+  "tl_hear_all": "Her adım",
+  "tl_hear_bad": "Yalnızca gecikmeler ve sorunlar",
+  "tl_hear_door": "Yalnızca teslimatın kendisi",
+  "tl_hear_stop": "Mesajları durdur",
+  "tl_hear_stopped": "Bu siparişle ilgili başka mesaj almayacaksınız.",
   "track_heading": "Siparişiniz"
  }
 }

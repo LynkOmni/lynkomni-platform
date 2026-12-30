@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
+ "source_sha256": "320997580b162c46d97e91fca8ed30db0affb20a32dd416d1a6239121ac9b975",
  "texts": {
   "cl_care": "Ljudi na njemu nisu izabrali da budu snimljeni. Koristite ga samo za ono što ste tražili.",
   "cl_ended": "Ova veza nije potpuna ili je prestala. Pitajte onoga ko vam ju je poslao.",
@@ -18,6 +18,12 @@
   "cl_sample": "Ovo je primer, pa nema videa.",
   "cl_title": "Snimak sa auto-kamere za vas",
   "title": "Stranica za praćenje kupca",
+  "tl_hear": "Šta želite da znate?",
+  "tl_hear_all": "Svaki korak",
+  "tl_hear_bad": "Samo kašnjenja i probleme",
+  "tl_hear_door": "Samo dostavu",
+  "tl_hear_stop": "Zaustavi poruke",
+  "tl_hear_stopped": "Nećete više dobijati poruke o ovoj porudžbini.",
   "track_heading": "Vaša porudžbina"
  }
 }

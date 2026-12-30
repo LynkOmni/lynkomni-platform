@@ -32,7 +32,7 @@ type Stage = "placed" | "preparing" | "ready" | "on_the_way" | "late" | "deliver
 /** A private link (TRACKING UPDATE 72.3; ts/src/tracklinks.ts): who holds it (the buyer, or the person receiving), what they asked
  *  the shop for and its answers. The sample shop takes every request; the real settings and the code live in the cloud. */
 const TAKES = { new_time: true, place: true, pickup: true, cancel: true };
-const L: { role: LinkRole; ended: boolean; asked: { action: string; state: AskState }[]; draft: AskDraft; shared: boolean; link: string; here: boolean } = { role: "buyer", ended: false, asked: [], draft: { open: null, place: "", tried: null }, shared: false, link: "", here: false };
+const L: { role: LinkRole; ended: boolean; asked: { action: string; state: AskState }[]; draft: AskDraft; shared: boolean; link: string; here: boolean; hear: "all" | "bad" | "door" | "stopped" } = { role: "buyer", ended: false, asked: [], draft: { open: null, place: "", tried: null }, shared: false, link: "", here: false, hear: "all" };
 const STAGES: readonly Stage[] = ["placed", "preparing", "ready", "on_the_way", "late", "delivered", "failed"];
 const S: PanelState & { stage: Stage; channel: string; ticks: number; last: View | null } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "on_the_way", channel: "", ticks: 0, last: null };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -90,6 +90,8 @@ function clipPage(): string {
 }
 const CLIP_AT = "shop.lynkomni.com/track/clip", CLIP_PRINT = "9f2c 41d7 0b6e 85aa 3c19 f0d2 7e54 b8c3 16fd 2a90 cb47 5e01 d83b 6f72 a4e5 1c08";
 setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: "", edit: "" });
+/** What the person wants to hear about this one order; every step until they choose less, and one press stops it all. */
+const HEAR = ["all", "bad", "door"] as const, HEAR_WORD: Record<(typeof HEAR)[number], string> = { all: "tl_hear_all", bad: "tl_hear_bad", door: "tl_hear_door" };
 function page(): string {
   if (L.ended) return `<div class="urlbar">${icon("ui-lock")}<span class="u">${CL.on ? CLIP_AT : "shop.lynkomni.com/track/shared"}</span></div><div class="tbody"><div class="thead">${brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96)}</div>
     <p class="banner" role="status">${icon("ui-info")}<span>${esc(t(CL.on ? "cl_ended" : "tl_ended"))}</span></p>${appShortFooter(C)}</div>`;
@@ -98,8 +100,8 @@ function page(): string {
   if (S.online) S.last = v;
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   const notify = S.channel
-    ? `<p class="note" role="status">${esc(t("trk_notify_done"))}</p>`
-    : `<div class="btns">${["sms", "chat"].map((c) => `<button data-act="notify:${c}" aria-pressed="false">${esc(t(`trk_by_${c}`))}</button>`).join("")}</div>`;
+    ? `${L.hear === "all" ? `<p class="note" role="status">${esc(t("trk_notify_done"))}</p>` : ""}<p id="tlHear"><strong>${esc(t("tl_hear"))}</strong></p><div class="btns" role="group" aria-labelledby="tlHear">${HEAR.map((h) => `<button data-act="hear:${h}" aria-pressed="${L.hear === h}">${esc(t(HEAR_WORD[h]))}</button>`).join("")}</div><div class="btns"><button data-act="hear:stop">${esc(t("tl_hear_stop"))}</button></div>`
+    : `${L.hear === "stopped" ? `<p class="note" role="status">${esc(t("tl_hear_stopped"))}</p>` : ""}<div class="btns">${["sms", "chat"].map((c) => `<button data-act="notify:${c}" aria-pressed="false">${esc(t(`trk_by_${c}`))}</button>`).join("")}</div>`;
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">shop.lynkomni.com/track/shared</span></div><div class="tbody">
     <div class="thead">${ownHeadHtml({ name: t("sample_shop") })}${logo}</div><h1>${esc(t(L.role === "receiver" ? "trk_k_delivery" : "track_heading"))}</h1>
     ${S.online ? "" : `<p class="banner" role="status">${icon("ui-offline")}<span>${esc(t("trk_last_known"))}</span></p>`}
@@ -128,8 +130,9 @@ function act(a: string): void {
   if (k === "share" && v === "make" && S.online) { L.shared = true; L.link = newId(); LOG.emit("TrackingLinkMade", { link_id: L.link, kind: "order", record: ORDER, role: "receiver" }, "server"); }
   if (k === "share" && v === "stop") { L.shared = false; LOG.emit("TrackingLinkStopped", { link_id: L.link }, "server"); }
   if (a === "nm:guest") { L.here = true; LOG.emit("TrackingSubscribed", { kind: "order", record: ORDER, channel: "push", lang: W.htmlLang() }, "server"); }   // this browser only, for this one order
+  if (k === "hear") { if (v === "stop") { S.channel = ""; L.hear = "stopped"; } else L.hear = HEAR.find((h) => h === v) ?? "all"; }
   if (k === "notify" && (v === "sms" || v === "chat")) {
-    S.channel = v;   // the contact itself stays in the PII vault; the cloud records only the way and the language (TrackingSubscribed)
+    S.channel = v; L.hear = "all";   // the contact itself stays in the PII vault; the cloud records only the way and the language (TrackingSubscribed)
     LOG.emit("TrackingSubscribed", { kind: "order", record: ORDER, channel: v, lang: W.htmlLang() }, "server");
   }
   draw();
@@ -137,7 +140,7 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "fail", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), [...STAGES, "receiver", "link_ended", "clip", "clip_ended"], (k) => { CL.on = k.startsWith("clip"); CL.pressed = false; L.role = k === "receiver" ? "receiver" : "buyer"; L.ended = k === "link_ended" || k === "clip_ended"; L.asked = []; L.draft = { open: null, place: "", tried: null }; L.shared = false; S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "on_the_way"; S.channel = ""; draw(); });
+  stateButtons($("#stateButtons"), [...STAGES, "receiver", "hear", "hear_stopped", "link_ended", "clip", "clip_ended"], (k) => { CL.on = k.startsWith("clip"); CL.pressed = false; L.role = k === "receiver" ? "receiver" : "buyer"; L.ended = k === "link_ended" || k === "clip_ended"; L.asked = []; L.draft = { open: null, place: "", tried: null }; L.shared = false; S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "on_the_way"; S.channel = k === "hear" ? "chat" : ""; L.hear = k === "hear_stopped" ? "stopped" : "all"; draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";

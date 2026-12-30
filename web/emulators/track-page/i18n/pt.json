@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
+ "source_sha256": "320997580b162c46d97e91fca8ed30db0affb20a32dd416d1a6239121ac9b975",
  "texts": {
   "cl_care": "As pessoas que aparecem não escolheram ser filmadas. Use-o só para o que pediu.",
   "cl_ended": "Esta ligação não está completa ou terminou. Pergunte a quem lha enviou.",
@@ -18,6 +18,12 @@
   "cl_sample": "Isto é uma amostra, por isso não há vídeo.",
   "cl_title": "Um clipe de câmara de bordo para si",
   "title": "Página de acompanhamento do cliente",
+  "tl_hear": "O que quer saber?",
+  "tl_hear_all": "Cada passo",
+  "tl_hear_bad": "Só atrasos e problemas",
+  "tl_hear_door": "Só a entrega",
+  "tl_hear_stop": "Parar as mensagens",
+  "tl_hear_stopped": "Não vai receber mais mensagens sobre esta encomenda.",
   "track_heading": "Seu pedido"
  }
 }

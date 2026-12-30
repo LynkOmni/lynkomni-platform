@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
+ "source_sha256": "320997580b162c46d97e91fca8ed30db0affb20a32dd416d1a6239121ac9b975",
  "texts": {
   "cl_care": "A felvételen látható emberek nem választották, hogy filmezzék őket. Csak arra használja, amire kérte.",
   "cl_ended": "Ez a hivatkozás hiányos vagy lejárt. Kérdezze meg azt, aki küldte.",
@@ -18,6 +18,12 @@
   "cl_sample": "Ez egy minta, ezért nincs videó.",
   "cl_title": "Fedélzeti kamera felvétele Önnek",
   "title": "Az ügyfél követőoldala",
+  "tl_hear": "Miről szeretne értesülni?",
+  "tl_hear_all": "Minden lépés",
+  "tl_hear_bad": "Csak késések és problémák",
+  "tl_hear_door": "Csak maga a kézbesítés",
+  "tl_hear_stop": "Üzenetek leállítása",
+  "tl_hear_stopped": "Erről a rendelésről nem kap több üzenetet.",
   "track_heading": "A rendelése"
  }
 }

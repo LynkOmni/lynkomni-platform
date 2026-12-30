@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
+ "source_sha256": "320997580b162c46d97e91fca8ed30db0affb20a32dd416d1a6239121ac9b975",
  "texts": {
   "cl_care": "Những người trong phim không chọn việc bị quay. Chỉ dùng cho mục đích bạn đã yêu cầu.",
   "cl_ended": "Liên kết này không đầy đủ hoặc đã kết thúc. Hãy hỏi người đã gửi cho bạn.",
@@ -18,6 +18,12 @@
   "cl_sample": "Đây là mẫu nên không có video.",
   "cl_title": "Một đoạn phim camera hành trình cho bạn",
   "title": "Trang theo dõi của khách",
+  "tl_hear": "Bạn muốn biết điều gì?",
+  "tl_hear_all": "Từng bước",
+  "tl_hear_bad": "Chỉ khi trễ hoặc có vấn đề",
+  "tl_hear_door": "Chỉ khi giao hàng",
+  "tl_hear_stop": "Dừng tin nhắn",
+  "tl_hear_stopped": "Bạn sẽ không nhận thêm tin nhắn về đơn hàng này.",
   "track_heading": "Đơn hàng của bạn"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
+ "source_sha256": "320997580b162c46d97e91fca8ed30db0affb20a32dd416d1a6239121ac9b975",
  "texts": {
   "cl_care": "Orang di dalamnya tidak memilih untuk dirakam. Gunakannya hanya untuk tujuan yang anda minta.",
   "cl_ended": "Pautan ini tidak lengkap atau telah tamat. Tanya orang yang menghantarnya.",
@@ -18,6 +18,12 @@
   "cl_sample": "Ini contoh, jadi tiada video.",
   "cl_title": "Klip kamera kereta untuk anda",
   "title": "Halaman penjejakan pelanggan",
+  "tl_hear": "Apa yang anda mahu tahu?",
+  "tl_hear_all": "Setiap langkah",
+  "tl_hear_bad": "Hanya kelewatan dan masalah",
+  "tl_hear_door": "Hanya penghantarannya",
+  "tl_hear_stop": "Hentikan mesej",
+  "tl_hear_stopped": "Anda tidak akan menerima mesej lagi tentang pesanan ini.",
   "track_heading": "Pesanan anda"
  }
 }

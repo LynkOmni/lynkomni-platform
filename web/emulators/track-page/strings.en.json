@@ -11,5 +11,11 @@
  "cl_logged": "Each opening of this page is written down.",
  "cl_care": "The people in it did not choose to be filmed. Use it only for what you asked for.",
  "cl_ended": "This link is not complete, or it has ended. Ask whoever sent it to you.",
- "cl_ends": "The link ends on {date}"
+ "cl_ends": "The link ends on {date}",
+ "tl_hear": "What do you want to hear?",
+ "tl_hear_all": "Every step",
+ "tl_hear_bad": "Only delays and problems",
+ "tl_hear_door": "Only the delivery itself",
+ "tl_hear_stop": "Stop the messages",
+ "tl_hear_stopped": "You will get no more messages about this order."
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
+ "source_sha256": "320997580b162c46d97e91fca8ed30db0affb20a32dd416d1a6239121ac9b975",
  "texts": {
   "cl_care": "Die Menschen darin haben sich nicht ausgesucht, gefilmt zu werden. Verwenden Sie ihn nur für das, wofür Sie ihn verlangt haben.",
   "cl_ended": "Dieser Link ist unvollständig oder beendet. Fragen Sie, wer ihn geschickt hat.",
@@ -18,6 +18,12 @@
   "cl_sample": "Das ist ein Beispiel, deshalb gibt es kein Video.",
   "cl_title": "Ein Dashcam-Clip für Sie",
   "title": "Tracking-Seite für Kunden",
+  "tl_hear": "Was möchten Sie hören?",
+  "tl_hear_all": "Jeden Schritt",
+  "tl_hear_bad": "Nur Verspätungen und Probleme",
+  "tl_hear_door": "Nur die Lieferung selbst",
+  "tl_hear_stop": "Nachrichten beenden",
+  "tl_hear_stopped": "Sie erhalten keine Nachrichten mehr zu dieser Bestellung.",
   "track_heading": "Ihre Bestellung"
  }
 }

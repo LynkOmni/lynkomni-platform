@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
+ "source_sha256": "320997580b162c46d97e91fca8ed30db0affb20a32dd416d1a6239121ac9b975",
  "texts": {
   "cl_care": "Les personnes visibles n'ont pas choisi d'être filmées. Utilisez-le seulement pour ce que vous avez demandé.",
   "cl_ended": "Ce lien est incomplet ou a pris fin. Demandez à la personne qui vous l'a envoyé.",
@@ -18,6 +18,12 @@
   "cl_sample": "Ceci est un exemple : il n'y a pas de vidéo.",
   "cl_title": "Un clip de caméra embarquée pour vous",
   "title": "Page de suivi du client",
+  "tl_hear": "Que voulez-vous savoir ?",
+  "tl_hear_all": "Chaque étape",
+  "tl_hear_bad": "Seulement les retards et problèmes",
+  "tl_hear_door": "Seulement la livraison",
+  "tl_hear_stop": "Arrêter les messages",
+  "tl_hear_stopped": "Vous ne recevrez plus de messages pour cette commande.",
   "track_heading": "Votre commande"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
+ "source_sha256": "320997580b162c46d97e91fca8ed30db0affb20a32dd416d1a6239121ac9b975",
  "texts": {
   "cl_care": "Abantu abakuyo abazange bakhethe ukuqoshwa. Yisebenzisele lokho okucelile kuphela.",
   "cl_ended": "Lesi sixhumanisi asiphelele, noma sesiphelile. Buza umuntu okuthumelele sona.",
@@ -18,6 +18,12 @@
   "cl_sample": "Lesi yisampula, ngakho ayikho ividiyo.",
   "cl_title": "Ividiyo yekhamera yemoto yakho",
   "title": "Ikhasi lekhasimende lokulandelela",
+  "tl_hear": "Ufuna ukuzwa ngani?",
+  "tl_hear_all": "Isinyathelo ngasinye",
+  "tl_hear_bad": "Ukubambezeleka nezinkinga kuphela",
+  "tl_hear_door": "Ukulethwa uqobo kuphela",
+  "tl_hear_stop": "Misa imilayezo",
+  "tl_hear_stopped": "Ngeke usathola imilayezo ngale oda.",
   "track_heading": "I-oda yakho"
  }
 }

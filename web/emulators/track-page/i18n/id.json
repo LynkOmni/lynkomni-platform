@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "356933363762f471a204d710dbd0999e3ed95741cb147bbdbdaa8a9e34c2f125",
+ "source_sha256": "320997580b162c46d97e91fca8ed30db0affb20a32dd416d1a6239121ac9b975",
  "texts": {
   "cl_care": "Orang di dalamnya tidak memilih untuk direkam. Gunakan hanya untuk tujuan yang Anda minta.",
   "cl_ended": "Tautan ini tidak lengkap atau telah berakhir. Tanyakan kepada pengirimnya.",
@@ -18,6 +18,12 @@
   "cl_sample": "Ini contoh, jadi tidak ada video.",
   "cl_title": "Klip kamera dasbor untuk Anda",
   "title": "Halaman pelacakan pelanggan",
+  "tl_hear": "Apa yang ingin Anda ketahui?",
+  "tl_hear_all": "Setiap langkah",
+  "tl_hear_bad": "Hanya keterlambatan dan masalah",
+  "tl_hear_door": "Hanya pengantarannya",
+  "tl_hear_stop": "Hentikan pesan",
+  "tl_hear_stopped": "Anda tidak akan menerima pesan lagi tentang pesanan ini.",
   "track_heading": "Pesanan Anda"
  }
 }
