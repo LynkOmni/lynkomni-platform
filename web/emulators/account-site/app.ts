@@ -192,7 +192,7 @@ const S = {
   // Arrive Safe and Collect Pass (NEW UPDATE 1): shares end by themselves; a trip plan is watched by the cloud
   shareNo: "", shares: [] as { id: string; scope: "live" | "trips" | "zones"; until: number }[], plan: null as null | { due: number; checked: boolean }, trusted: "none" as "none" | "asking" | "invited" | "accepted", passWindow: 0,
   // NEW UPDATE 4 section 2: My details (LynkAttend), My tickets (LynkQueue), My answers and the Panel (LynkSurvey)
-  att: "closed" as "closed" | "code_sent" | "open", attShow: "" as "" | "pin" | "idcn", attRequest: null as null | { kind: "delete_my_details" | "dispute"; at: number }, wasThisYou: true,
+  att: "closed" as "closed" | "code_sent" | "open", attShow: "" as "" | "pin" | "idcn", attCard: false, attRequest: null as null | { kind: "delete_my_details" | "dispute"; at: number }, wasThisYou: true,
   tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "", suAcct: madeLater(() => late<typeof skTyped>("skTyped")()),
   // MASTER UPDATE section 2: protections (identity/protection.py decides; the page shows), the bell and Messages, LynkAssist
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
@@ -1022,6 +1022,7 @@ function page(): string {
       return `${pageTitle("attendance")}<div class="cards">
         <div class="card"><h2>${esc(t("att_sample_org"))}</h2>${rows([kv(esc(t("att_set")), esc(t("att_set_face_idcn"))), kv(esc(t("att_pin")), hidden("pin", "482915")), kv(esc(t("att_idcn")), hidden("idcn", sample))])}<p class="muted">${esc(t("att_keep_private"))}</p></div>
         <div class="card"><h2>${esc(t("att_records"))}</h2>${rows([kv(esc(t("att_today")), esc(t("att_in_at", { time: "07:58" }))), kv(esc(t("att_yesterday")), esc(t("att_in_out", { a: "07:55", b: "17:04", h: n(9), m: n(9) })))])}<div class="actions"><button class="secondary" data-act="att:proof">${icon("ui-doc")}<span>${esc(t("att_proof"))}</span></button></div><label class="switch"><input type="checkbox" data-act="toggle:wty"${S.wasThisYou ? " checked" : ""}><span>${esc(t("att_was_this_you"))}</span></label></div>
+        <div class="card"><h2>${esc(t("ppl_tc_title"))}</h2>${rows([kv(esc(t("dv_last_week")), esc(t("ppl_at_h_m", { h: n(43), m: n(12) }))), kv(esc(t("of_col_state")), S.attCard ? ok(t("ppl_tc_st_person")) : esc(t("ppl_tc_st_waiting")))])}<p class="muted">${esc(t("ppl_tc_rule"))}</p><div class="actions"><button class="${S.attCard ? "secondary" : "primary"}" data-act="att:card">${esc(t(S.attCard ? "ppl_tc_back" : "ppl_tc_yes"))}</button></div></div>
         <div class="card wide"><h2>${esc(t("att_your_details"))}</h2><p class="muted">${esc(t("att_only_manager_edits"))}</p>${req}</div></div>`;
     }
     case "tickets": {
@@ -1328,6 +1329,7 @@ function act(a: string): void {
       const [what = "", x = ""] = v.split(":");
       if (what === "code") S.att = "code_sent";
       else if (what === "open") S.att = "open";
+      else if (what === "card") { S.attCard = !S.attCard; record("AccountAction", "device", { action: S.attCard ? "timecard_confirmed" : "timecard_taken_back" }); }
       else if (what === "show") { S.attShow = S.attShow === x ? "" : (x === "pin" ? "pin" : "idcn"); if (S.attShow === "pin") record("AttendancePinShown", "server", { member_id: SAMPLE_MEMBER, by: SAMPLE_MEMBER }); }
       else if (what === "req" && (x === "delete_my_details" || x === "dispute")) { S.attRequest = { kind: x, at: now }; record("AttendanceRequestRaised", "server", { member_id: SAMPLE_MEMBER, request_id: SAMPLE_MEMBER, kind: x }); }
       else if (what === "proof") record("AccountAction", "device", { action: "proof_of_attendance" });

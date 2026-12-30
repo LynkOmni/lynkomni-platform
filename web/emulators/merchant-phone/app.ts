@@ -135,6 +135,7 @@ import { LiveVisits, vpAct, vpInput, vpManageHtml } from "../../../ts/src/visito
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 import { QueueRulesPage } from "../../../ts/src/queuerulesview.js";
 import type { QueueManagePage } from "../../../ts/src/queuemanageview.js";
+import type { TimecardPage } from "../../../ts/src/timecardview.js";
 import { QueueCounterPage } from "../../../ts/src/queuecounterview.js";
 
 interface BuildData {
@@ -392,6 +393,8 @@ const SPEAK = { t: (lang: string) => (k: string, vars: Record<string, string | n
 /** The door of each place of work on LynkMap, and whether this device stands at it (ts/src/attendplace.ts): only the answer is kept. */
 const ATP: AttendPlace = madeLater<AttendPlace>((): AttendPlace => { const p = new (late<typeof AttendPlace>("AttendPlace"))({ t, ns: "atp", slot: "atp", places: OV.places, root: () => document.getElementById("display"), draw: () => draw(), may: () => S.role === "owner" || S.role === "manager",
   who: () => S.role, now: Date.now, clock, devices: () => PH.att.devices.filter((d) => !d.locked), mine: () => PH.att.deviceId }); p.sample([["Riverside", [-1_303_200, 36_848_600], 50]]); return p; });
+/** The timecards of LynkAttend (ts/src/timecardview.ts, a later part). */
+let TC_PAGE: TimecardPage | null = null; const tcPage = (): TimecardPage => (TC_PAGE ??= new (late<typeof TimecardPage>("TimecardPage"))(PH.att, { look: () => atLook(), locale, tz: () => pack().tz }));
 const attendPlaceHtml = (): string => { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("cards", t("loading")); } return ATP.html(); };
 const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
   attendance_people: { title: "ppl_people", draw: () => peopleView(PH.att, atLook()) }, attendance_new: { title: "ppl_at_register", draw: () => registerView(PH.att, atLook()) },
@@ -400,7 +403,7 @@ const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
   attendance_leave: { title: "ppl_at_leave", draw: () => leaveView(PH.att, atLook()) }, attendance_events: { title: "ppl_at_events", draw: () => eventsView(PH.att, atLook()) },
   attendance_devices: { title: "ppl_at_door_devices", draw: () => devicesView(PH.att, atLook()) + attendPlaceHtml() + `<div data-item="att_add_device">${devicesCard(PH, "attendance", DEVICES, t, icon, mayAddDevice())}</div>` },
   attendance_door: { title: "ppl_door_title", draw: () => atDoor(PH.att, atLook(), SPEAK, true) + wasThisYou(PH.att, atLook()) + `<p class="sub">${doorSamples(PH.att, t).map((x) => esc(x)).join("<br>")}</p>` },
-  attendance_reports: { title: "ppl_reports", draw: () => fullCards() + reportsView(PH.att, atLook()) },
+  attendance_reports: { title: "ppl_reports", draw: () => reportsView(PH.att, { ...atLook(), ...(lateReady() ? { cards: () => tcPage().html() } : {}) }) + fullCards() },
 };
 /** LynkQueue in full (ts/src/queuedesk.ts): each sub-page of app.lynkomni.com/queue. The kiosk and the calling screen also run here,
  *  on a tablet on a stand or any screen with a browser; LynkKiosk, LynkDScreen and LynkCDisplay have their own emulators. */

@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "agreed": "Owner, 29 December 2026 (EVERY OPTION: every option the leader has, with improvements)",
+ "rule": "A timecard of LynkAttend is the check-ins and check-outs of one person from a day to a day, on the place's own clock; a night shift belongs to the day it began. The exact minutes are always shown. A place may round each time to the nearest step, and may take a meal off a long day by itself; what is taken off is shown on that day, never brings a day under the length it starts from, and is given back for one day with a reason. When rounding would take time from a person over the whole card, the exact minutes count. A change always has a reason, never touches the manager's own record, and keeps the old line; a double record is crossed out, not deleted. The person and a manager each say the card is right, only after its last day and only when nothing on it is open; nobody approves the own card as its manager. Any change afterwards makes both answers wait again and shows the difference. Nothing here says that a person was late, early or absent. Working values.",
+ "day": "2026-12-30",
+ "sources": {
+  "card": "https://tech.rochester.edu/ukg-tutorials/",
+  "rounding": "https://library.ukg.com/timekeeping-rounding-rules",
+  "meal": "https://library.ukg.com/timekeeping-breaks-and-deductions",
+  "colours": "https://holycross.edu/sites/default/files/2024-05/UKGKronos%20Complete%20Guide%204%2024%202024.pdf"
+ },
+ "steps": [1, 5, 6, 10, 15, 30],
+ "meal_after": [60, 720],
+ "meal_minutes": [5, 120],
+ "spans": ["week", "last_week", "two_weeks", "month", "last_month"],
+ "longest_minutes": 960,
+ "night_minutes": 840,
+ "card_days": 62,
+ "why": ["missed_check_out", "device_clock_wrong", "missed_check_in", "double", "wrong_time", "agreed", "other"],
+ "group": 40,
+ "find": 60
+}

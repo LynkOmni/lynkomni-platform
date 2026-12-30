@@ -33,7 +33,7 @@ const AT_HAND_REASONS = ["all_means_failed", "device_broken", "other"] as const;
 export interface Person { id: string; name: string; /** the display name the person chose */ display?: string; set: AttendSet; idDoc: "official" | "work"; idNumber: string; idcn: string; pin: string; pinState: "none" | "live" | "blocked";
   agreed: string | null; enrolled: Means[]; confirmed: boolean; sent: string | null; lang: string; wasThisYou: boolean; onLeave: boolean; role: "staff" | "attendee";
   state: "not_yet" | "in" | "out"; means: string; at: number; flags: string[]; backup: string | null; rec: string | null }
-export interface Rec { id: string; person: string; inAt: number; outAt: number | null; means: string; backup: string | null; checker: string | null; flags: string[]; old: { outAt: number | null; reason: string }[] }
+export interface Rec { id: string; person: string; inAt: number; outAt: number | null; means: string; backup: string | null; checker: string | null; flags: string[]; old: { outAt: number | null; reason: string; inAt?: number }[]; /** crossed out: why */ gone?: string }
 interface Visitor { id: string; name: string; host: string; doc: "official" | "work" | "none"; state: "inside" | "waiting_for_manager" | "refused" | "left"; allowedBy: string | null; guardian: boolean }
 interface Req { id: string; person: string; kind: "delete_my_details" | "dispute"; days: number; reminded: number; closed: string | null }
 interface Draft { name: string; idNumber: string; idDoc: "official" | "work"; set: AttendSet; id: string | null }
@@ -74,6 +74,8 @@ export class AttendDesk {
   door: DoorState = AttendDesk.freshDoor();
   note = "";
   private lastMinutes = 0;
+  /** The timecards of this page (ts/src/timecardview.ts), a later part. */
+  extCards: { act: (w: string, v: string) => void; input: (k: string, v: string) => boolean } | null = null;
   constructor(private emit: AtEmit, readonly plans: Record<AtTier, AtPlan>, private now: () => number = Date.now) {}
   static freshDoor(dir: "in" | "out" = "in"): DoorState { return { step: "pin", dir, pin: "", pinFails: 0, pausedUntil: 0, member: null, attempts: [], broken: [], typed: "", checker: null, out: null, note: "", minutes: 0, ownLang: false }; }
 
@@ -221,6 +223,8 @@ export class AttendDesk {
     if (m.wasThisYou && m.rec) this.messages.unshift({ person: m.id, rec: m.rec, dir, at: this.now() });
   }
   doorReset(): void { this.door = AttendDesk.freshDoor(this.door.dir); }
+  /** A manager changed, added or crossed out a time on a card: the event says only the record, who and the kind of reason. */
+  corrected(rec: string, person: string, why: string): void { this.emit("AttendanceCorrected", { record_id: rec, by: this.me, reason: why === "missed_check_out" || why === "device_clock_wrong" ? why : "other" }); this.log(why === "missed_check_out" ? "corrected_missed_check_out" : "card_changed", person); }
   private flag(rec: Rec, flag: string): void { if (rec.flags.includes(flag)) return; rec.flags.push(flag); this.emit("CheckInFlagged", { record_id: rec.id, flag }); }
   /** "Not me" on the person's own phone: the record is flagged and the manager is told at once. */
   notMe(recId: string): void { const rec = this.recs.find((r) => r.id === recId); if (rec) { this.flag(rec, "not_me"); this.messages = this.messages.filter((m) => m.rec !== recId); } }
@@ -298,6 +302,7 @@ export class AttendDesk {
   input(key: string, value: string): boolean {
     if (!key.startsWith("at:")) return false;
     const k = key.slice(3);
+    if (k.startsWith("c:")) return this.extCards?.input(k.slice(2), value) ?? false;
     if (k === "name" && this.draft) this.draft.name = value.slice(0, 60);
     else if (k === "idnum" && this.draft) this.draft.idNumber = value.replace(/\s/g, "").slice(0, 24);
     else if (k === "vname") this.vdraft.name = value.slice(0, 60);
@@ -309,6 +314,7 @@ export class AttendDesk {
     if (!a.startsWith("at:")) return false;
     const [, k = "", v = "", w = ""] = a.split(":");
     switch (k) {
+      case "c": this.extCards?.act(v, a.split(":").slice(3).join(":")); break;
       case "new": this.startDraft(); break;
       case "doc": if (this.draft && !this.draft.id && (v === "official" || v === "work")) this.draft.idDoc = v; break;
       case "set": if (this.draft && !this.draft.id && (ATTEND_SETS as readonly string[]).includes(v)) this.draft.set = v as AttendSet; break;
@@ -364,7 +370,7 @@ export class AttendDesk {
 }
 
 // ---- drawing ------------------------------------------------------------------------------------------------------------
-export interface AtLook { t: T; icon: Icon; clock: (ms: number) => string; money: (usdCents: number) => string; online: boolean; partner: boolean; mayManage: boolean }
+export interface AtLook { t: T; icon: Icon; clock: (ms: number) => string; money: (usdCents: number) => string; online: boolean; partner: boolean; mayManage: boolean; /** the timecards, once their part is here */ cards?: () => string }
 const atOn = (on: boolean): string => `aria-pressed="${on}"`;
 const atChip = (s: St, L: AtLook): string => `<span class="chip st-${s}">${L.icon(`status-${s}`)}<span>${esc(L.t(`st_${s}`))}</span></span>`;
 const atTag = (text: string, kind = ""): string => `<span class="tag ${kind}">${esc(text)}</span>`;
@@ -502,7 +508,7 @@ export function devicesView(d: AttendDesk, L: AtLook): string {
 export function reportsView(d: AttendDesk, L: AtLook): string {
   const b = d.bill(), p = d.plan();
   const mins = (id: string): number => d.recs.filter((r) => r.person === id && r.outAt !== null).reduce((n, r) => n + Math.round(((r.outAt ?? 0) - r.inAt) / 60000), 0);
-  return atCard("hours_report", L.t("ppl_at_hours"), `<ul class="list">${d.people.map((x) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(x.name)}</span></span><strong>${esc(L.t("ppl_at_h_m", { h: Math.floor(mins(x.id) / 60), m: mins(x.id) % 60 }))}</strong></div></li>`).join("")}</ul>`)
+  return (L.cards ? L.cards() : atCard("hours_report", L.t("ppl_at_hours"), `<ul class="list">${d.people.map((x) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(x.name)}</span></span><strong>${esc(L.t("ppl_at_h_m", { h: Math.floor(mins(x.id) / 60), m: mins(x.id) % 60 }))}</strong></div></li>`).join("")}</ul>`))
     + atCard("manager_history", L.t("ppl_at_history"), d.history.length ? `<ul class="list">${d.history.slice(0, 12).map((h) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(L.t(`ppl_at_did_${AT_DID.includes(h.what.replace(/^pin_sent_.*/, "pin_sent")) ? h.what.replace(/^pin_sent_.*/, "pin_sent") : "other"}`))}</span><span class="sub">${esc(L.clock(h.at))}${h.person && d.person(h.person) ? ` · ${esc(d.person(h.person)!.name)}` : ""}</span></span></div></li>`).join("")}</ul>` : `<p class="sub">${esc(L.t("ppl_at_no_history"))}</p>`)
     + atCard("billing_count", L.t("ppl_at_billing"), `<p>${esc(L.t("ppl_at_bill_line", { people: b.people, included: b.included }))}</p><p><strong>${esc(L.money(b.cents))}</strong> ${atTag(L.t("ppl_at_placeholder"))}</p>
       <p class="sub">${esc(p.extra_person_cents === null ? L.t("ppl_at_bill_free", { n: p.people_included }) : L.t("ppl_at_bill_extra", { price: L.money(p.extra_person_cents) }))}</p><p class="sub">${esc(L.t("ppl_at_bill_note"))}</p>`);

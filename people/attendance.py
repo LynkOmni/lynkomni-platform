@@ -20,6 +20,7 @@ from datetime import datetime
 from contract.tools.validate_contract import uuid4
 from core import attend_place as DOOR, attendance as R, regions, checks as CK
 from people import common
+from people.timecards import Timecards
 from people.common import EPOCH_DAY, NO_ZONE  # noqa: F401  (day numbers are counted from here)
 from services import billing
 
@@ -68,6 +69,7 @@ class Attendance:
         create table if not exists at_doors(place text primary key, merchant text, lat int, lon int, radius_m int, set_by text, at real);
         create table if not exists at_door_says(device_id text primary key, merchant text, says text, at real);
         create table if not exists at_seen(event_id text primary key);""")
+        s.cards = Timecards(s)                                  # a person's records as a card, with its two answers (people/timecards.py)
 
     # ---- small helpers
     def _m(s, member):
@@ -107,6 +109,7 @@ class Attendance:
         return dict(zip(("merchant", "group", "shift_end_min", "country", "tz"), r))
     def _local(s, tz, at): return common.local(tz, at)
     def _midnight(s, tz, day, minutes=0): return common.midnight(tz, day, minutes)
+    def _at(s, now): return _now(now)
     def _tz(s, member):
         """The clock of the person's place; a person who is gone or unknown has no hours, on any clock."""
         r = s.db.execute("select p.tz from at_members m join at_places p on p.place_id=m.place where m.member_id=?", (member,)).fetchone(); return r[0] if r else "UTC"
@@ -506,7 +509,7 @@ class Attendance:
         for (in_at, minutes) in s.db.execute("select in_at, minutes from at_records where member=? and minutes is not null", (member,)).fetchall():
             if years: s.db.execute("insert into at_hours values(?,?,?,?,?)", (merchant, m["place"], s._local(pl["tz"], in_at)[0], minutes, n + years * 365 * DAY))
         s.db.execute("delete from at_records where member=?", (member,)); s.db.execute("delete from at_checkers where member=?", (member,)); s.db.execute("delete from at_leave where member=?", (member,))
-        s.db.execute("delete from at_names where member=?", (member,))
+        s.db.execute("delete from at_names where member=?", (member,)); s.cards.forget(member)
         s.vault.delete_subject(member)
         s.db.execute("update at_members set deleted=?, id_ref=null, idcn_ref=null, contact_ref=null, pin_ref=null, id_check=null, pin_state='none' where member_id=?", (n, member))
         eid = s.cloud.event(merchant, "AttendanceDetailsDeleted", {"member_id": member, "by": by}, n)
@@ -539,7 +542,7 @@ class Attendance:
     def billable(s, merchant, month_start, month_end):
         """Only people who checked in at least once that month are counted; visitors, and managers or checkers who do not check in, are free."""
         ent = s._ent(merchant)
-        people = s.db.execute("select count(distinct member) from at_records where merchant=? and in_at>=? and in_at<?", (merchant, month_start, month_end)).fetchone()[0]
+        people = s.db.execute("select count(distinct member) from at_records where merchant=? and in_at>=? and in_at<? and record_id not in (select record_id from at_gone)", (merchant, month_start, month_end)).fetchone()[0]
         extra = max(0, people - ent["people_included"])
         return {"people": people, "included": ent["people_included"], "extra_people": extra, "extra_cents": extra * (ent["extra_person_cents"] or 0)}
 

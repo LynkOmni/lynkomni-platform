@@ -1,0 +1,2 @@
+/** Made by tools/attend_rules_vectors.py from catalog/attend-rules.v1.json; never edit by hand. */
+export const ATTEND_RULES = {"steps":[1,5,6,10,15,30],"meal_after":[60,720],"meal_minutes":[5,120],"spans":["week","last_week","two_weeks","month","last_month"],"longest_minutes":960,"night_minutes":840,"card_days":62,"why":["missed_check_out","device_clock_wrong","missed_check_in","double","wrong_time","agreed","other"],"group":40,"find":60} as const;
