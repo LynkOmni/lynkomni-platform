@@ -95,5 +95,8 @@ export class OfferCloud extends OrderCloud {
   questions(service: string): OcQuestion[] { return this.asks.get(service) ?? []; }
   async read(x: OfItem): Promise<void> { const s = Object.values(x.service)[0]!, r = await this.C.tell(this.C.business(s), "answers_first", { service: this.C.own_id(s) }); if (r) { this.asks.set(s, r["asks"] as OcQuestion[]); x.asks = this.questions(s).filter((q) => q.a).map((q) => ({ q: q.q, a: q.a! })); } }
   async ask(x: OfItem, words: string, lang: string): Promise<boolean> { const s = Object.values(x.service)[0]!, r = await this.C.tell(this.C.business(s), "ask_first", { service: this.C.own_id(s), words, key: this.h.key(), lang }); if (r) await this.read(x); return !!r; }
+  /** What the business asks before the visit, and which of it has an answer. */
+  form(booking: string): { list: readonly { q: string; must: boolean }[]; got: ReadonlySet<number> } { const b = this.L.B.get(booking); return { list: (b && this.C.plus.forms.get(b.service)) ?? [], got: this.C.answered.get(booking) ?? new Set() }; }
+  async answer(booking: string, list: readonly (readonly [number, string])[]): Promise<boolean> { const r = await this.C.extra("answers", booking, { list }); this.mirror(); return !!r; }
   save(x: OfItem, on: boolean): Promise<void> { return this.keep(x.svc, x.id, on); }
 }

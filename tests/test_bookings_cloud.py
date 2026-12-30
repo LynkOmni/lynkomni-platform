@@ -167,7 +167,7 @@ class PassesGiftsAndReviews(Base):
 
     def test_rules_questions_and_the_same_time_again(self):
         self.ok("max", "rules", service=self.cut, rules={"notice_s": 2 * H}); self.assertEqual(self.do("cu1", "hold", service=self.cut, ask=self.at(1))["why"], "too_soon"); self.assertEqual(self.do("dee", "rules", service=self.cut, rules={})["why"], "not_allowed"); self.ok("max", "form", service=self.cut, form=[{"q": "Allergies?", "must": True}])
-        r = self.ok("cu1", "repeat", service=self.cut, ask=self.at(24), every=7, times=3); self.assertEqual((len(r["made"]), len(r["made"][0]), r["missed"]), (3, 36, [])); self.assertEqual(self.ok("cu1", "answers", booking=r["made"][0], list=[[0, "Nuts"]])["missing"], []); self.assertNotIn("Nuts", json.dumps([dict(v) for _, v in self.b.more.items()]))
+        r = self.ok("cu1", "repeat", service=self.cut, ask=self.at(24), every=7, times=3); self.assertEqual((len(r["made"]), len(r["made"][0]), r["missed"]), (3, 36, [])); self.assertEqual(self.ok("cu1", "answers", booking=r["made"][0], list=[[0, "Nuts"]])["missing"], []); self.assertEqual({x["id"]: x["answered"] for x in self.ok("cu1", "mine")["bookings"]}[r["made"][0]], [0]); self.assertNotIn("Nuts", json.dumps([dict(v) for _, v in self.b.more.items()]))
 
 
 class ForWork(Base):
