@@ -44,9 +44,9 @@ class Start(unittest.TestCase):
 
     def test_own_pages_in_googles_ai_answers(self):
         """Times shown and clicks; more clicks than times shown is not a figure. Kept beside Microsoft's, never mixed with them."""
-        go = lambda kind, rows, day="2026-12-01": self.go("cites", kind=kind, day=day, rows=rows); self.assertEqual([go("gpage", [["/rye", 5, 6]]), go("gpage", [["rye", 5, 1]]), go("gday", [["2026-12", 5, 1]]), go("gday", [["2026-12-01", 5, -1]])], ["not_complete"] * 4)
+        go = lambda kind, rows, day="2026-12-01": self.go("cites", kind=kind, day=day, rows=rows); self.assertEqual([go("gpage", [["/rye", 5, 6]]), go("gpage", [["rye", 5, 1]]), go("gday", [["2026-12", 5, 1]]), go("gday", [["2026-12-01", 5, -1]]), go("gland", [["ama@x.example", 5, 1]]), go("gdev", [["+250 788 000 000", 5, 1]])], ["not_complete"] * 6); self.assertEqual([go("gland", [["RW", 9, 1], ["Unknown Region", 2, 0]]), go("gdev", [["phone", 9, 1]])], ["accepted"] * 2)
         self.assertEqual([go("gpage", [["/rye", 50_000, 20_000]]), go("page", [["/rye", 7, None]]), go("gday", [["2026-12-01", 30, 1], ["2026-12-02", 40, None]]), go("gday", [["2026-12-02", 44, 2]])], ["accepted"] * 4)
-        l = {x["kind"]: x for x in self.b.cites("m", S)}; self.assertEqual(l["gday"]["rows"], [["2026-12-02", 44, 2], ["2026-12-01", 30, 1]]); self.assertEqual((l["gpage"]["rows"], l["page"]["rows"]), ([["/rye", 50_000, 20_000]], [["/rye", 7, None]])); self.assertEqual([self.go("cites_out", kind="gpage", day="2026-12-01") for _ in "ab"], ["accepted", "not_found"]); self.assertEqual(len(self.b.cites("m", S)), 2)
+        l = {x["kind"]: x for x in self.b.cites("m", S)}; self.assertEqual(l["gday"]["rows"], [["2026-12-02", 44, 2], ["2026-12-01", 30, 1]]); self.assertEqual((l["gpage"]["rows"], l["page"]["rows"]), ([["/rye", 50_000, 20_000]], [["/rye", 7, None]])); self.assertEqual([self.go("cites_out", kind="gpage", day="2026-12-01") for _ in "ab"], ["accepted", "not_found"]); self.assertEqual(len(self.b.cites("m", S)), 4)
 
     def test_a_sellers_own_figures_from_amazon(self):
         row = ["Rye  Bread", 900, 80, 9, 2, 30]; go = lambda day="2026-12-19", rows=(row,), **x: self.go("stall", day=day, rows=[list(r) for r in rows], **x)

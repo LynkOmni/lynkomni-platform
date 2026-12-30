@@ -11,7 +11,7 @@ import urllib.parse
 
 from services import query as Q
 from services.query_check import in_group
-from services.query_desk import _line, plain
+from services.query_desk import _line, plain, unsaid
 from services.query_keep import Refused, _today
 
 R = Q.REG["answers"]
@@ -243,7 +243,25 @@ class QueryAsk:
         seen, out = set(), []
         for a, day, text, pages, land in s.db.execute("select assistant, day, text, pages, land from qy_answer where owner=? and site=? and question=? and text<>'' order by day desc, id desc", (owner, site, question)):
             if a not in seen: seen.add(a); out.append([s._title(owner, a), day, text, json.loads(pages), land])
-        return {"line": line, "kind": "answers", "question": question, "list": sorted(out)}
+        return {"line": line, "kind": "answers", "question": question, "list": sorted(out), "words": s._used(owner, site, question)}
+
+    def _used(s, owner, site, question):
+        """The words and pairs of words that at least two answers to one question use, the most used first, and which of them the own page that says most of them holds. Small words, the question's own words and names on the business's list are left out; silent under three answers and in scripts without blanks."""
+        P, I = Q.REG["phrases"], Q.REG["page_ideas"]["small"]; l = [t for t, in s.db.execute("select text from qy_answer where owner=? and site=? and question=? and text<>''", (owner, site, question))]
+        if len(l) < R["words_from"]: return None
+        parts = lambda t: [[w for w in re.findall(r"\w+(?:['\u2019-]\w+)*", p.casefold())] for p in re.split(r"[.!?;:,()\u060c\u061f\u06d4\u0964\n]+", t)]
+        names = {w for n, a in s.db.execute("select name, also from qy_name where owner=? and site=?", (owner, site)) for x in [n, *json.loads(a)] for w in re.findall(r"\w+", x.casefold())}
+        no = set(P["little"].split()) | {w for x in I.values() for w in x.split()} | names; good = lambda w: len(w) >= P["letters_least"] and not w.isdigit() and w not in no and bool(unsaid(w, question))
+        on = {}
+        for t in l:
+            for g in {(w,) for x in parts(t) for w in x if good(w)} | {(a, b) for x in parts(t) for a, b in zip(x, x[1:]) if good(a) and good(b)}: on[g] = on.get(g, 0) + 1
+        two = {w for g, n in on.items() if len(g) == 2 and n > 1 for w in g if on[(w,)] == n}; rows = sorted((-n, -len(g), " ".join(g)) for g, n in on.items() if n > 1 and not (len(g) == 1 and g[0] in two))[:R["words_shown"]]
+        if not rows: return None
+        best, at = [], None
+        for a, x in s.db.execute("select address, title||' '||words from qy_list where owner=? and site=? order by length(address), address limit ?", (owner, site, R["words_pages"])):
+            has = [w for _, _, w in rows if not unsaid(w, x)]
+            if len(has) > len(best): best, at = has, urllib.parse.urlsplit(a).path or "/"
+        return {"of": len(l), "page": at, "rows": [[w, -n, w in best] for n, _, w in rows]}
 
     def _title(s, owner, assistant):
         r = s.db.execute("select name from qy_ai where owner=? and assistant=?", (owner, assistant)).fetchone()

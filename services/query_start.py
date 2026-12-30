@@ -116,9 +116,9 @@ class QueryStart:
         return site
 
     def _cites(s, owner, d, at, now):
-        """How often own pages were named as a source in Microsoft's AI answers, from the owner's own file: [search, path or day, times, own part or None]; Google's (gpage, gday) hold [path or day, times shown, clicks or None]. It stays apart from every other figure."""
-        site, kind, rows, C = s.q.keep._own(owner, d["site"]), d["kind"], d["rows"], Q.REG["cites"]; most, days, google = C["days" if kind in ("day", "gday") else "rows"], kind in ("day", "gday"), kind in ("gpage", "gday")
-        good = {"search": lambda k: not fault(k), "page": lambda k: k.startswith("/") and len(k) <= Q.ROBOT["address_max"] and "?" not in k and "#" not in k, "day": lambda k: _day(k) and k <= _today(now)}.get(kind[1:] if google else kind)
+        """How often own pages were named as a source in Microsoft's AI answers, from the owner's own file: [search, path or day, times, own part or None]; Google's (gpage, gday, gland, gdev) hold [path, day, country or device, times shown, clicks or None]. It stays apart from every other figure."""
+        site, kind, rows, C = s.q.keep._own(owner, d["site"]), d["kind"], d["rows"], Q.REG["cites"]; most, days, google = C["days" if kind in ("day", "gday") else "rows"], kind in ("day", "gday"), kind in ("gpage", "gday", "gland", "gdev")
+        good = {"search": lambda k: not fault(k), "page": lambda k: k.startswith("/") and len(k) <= Q.ROBOT["address_max"] and "?" not in k and "#" not in k, "day": lambda k: _day(k) and k <= _today(now), "land": lambda k: k == k.strip() and re.fullmatch(r"[^/\\@\d]{1,60}", k), "dev": lambda k: k == k.strip() and re.fullmatch(r"[^/\\@\d]{1,60}", k)}.get(kind[1:] if google else kind)
         if not good or not _day(d["day"]) or d["day"] > _today(now) or not isinstance(rows, list) or not 0 < len(rows) <= most or any(not isinstance(r, list) or len(r) != 3 or not isinstance(r[0], str) or not good(r[0]) or not _whole(r[1]) or not (r[2] is None or _whole(r[2], 0, r[1] if google else 10000)) for r in rows): raise Refused("not_complete")
         rows = [[norm(r[0]) if kind == "search" else r[0], r[1], r[2]] for r in rows]
         if len({r[0] for r in rows}) != len(rows): raise Refused("not_complete")

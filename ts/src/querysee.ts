@@ -35,7 +35,7 @@ export function qyLabelTrail(label: string, words: readonly string[], h: QyHist 
 /** A test website beside the live one; how many of its pages a search engine may show. */
 export interface QyBeside { line: string; kind: "beside"; site: string; pages: [live: number, test: number]; live: [number, string[]]; test: [number, string[]]; differ: [number, [path: string, what: [part: string, live: string, test: string][]][]]; open: number }
 /** The newest answer of each assistant to one question: assistant, day, text, pages it names as sources, country it was asked from. */
-export interface QyWholeAnswers { line: string; kind: "answers"; question: string; list: [string, string, string, string[], string][] }
+export interface QyWholeAnswers { line: string; kind: "answers"; question: string; list: [string, string, string, string[], string][]; /** Words at least two answers use: the word, in how many answers, and whether the own page that says most of them holds it. */ words?: { of: number; page: string | null; rows: [string, number, boolean][] } | null }
 /** AI answers of days a person chose; each pair: answers, and those that name the business. */
 export interface QyAiDays { line: string; kind: "ai"; from: string; to: string; site: string; /** Only questions of this own group. */ group?: string; now: [number, number]; before: [number, number]; year: [number, number]; by: [string, number, number][]; names: [string, number][]; sources: [string, number][] }
 /** The first ten at each spot around one own branch: places in `who`; `mine` are the own branches among them. */

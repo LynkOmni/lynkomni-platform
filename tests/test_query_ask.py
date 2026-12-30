@@ -39,6 +39,16 @@ class Ask(unittest.TestCase):
         self.assertEqual(self.a._inside("m", S, T), {"inside": [["Cakes", 3, 6]], "unused": {"all": 1, "rows": [["/buns", "cheap buns", 40]], "high": 3}, "four": {"n": [1, 1, 2, 2], "rows": [["/cakes/a", 2, "", None], ["/cakes/b", 2, "", None]]}}, "by hand: /rye is both, /buns high only, the two cakes a source only, / and /oats neither")
         run("insert into qy_shown(owner, site, page, word, day, shows, clicks) values('m',?,?,'oats',?,4,0)", (S, f"https://{S}/cakes/b", day)); self.assertEqual(self.a._inside("m", S, T)["four"]["rows"][1], ["/cakes/b", 2, "oats", 110], "with its word and place")
 
+    def test_words_assistants_use_for_one_question(self):
+        """By hand, four answers: opening hours in 3, sourdough in 2, rye in 1; bread stands in the question, Good Oven is a rival's name, "there" is a small word. /visit says both, /rye only one."""
+        run = self.q.db.execute; self.go("name", name="Good Oven", mine=False); q = "Where is good bread?"
+        def put(l): [run("insert into qy_answer(owner, site, assistant, question, day, named, rivals, cited, own, text, tone) values('m',?,?,?,'2026-12-01',0,'[]','[]','[]',?,'{}')", (S, f"a{i}{t[:4]}", q, t)) for i, t in enumerate(l)]
+        put(["Good Oven has bread. Opening hours are long there.", "Ask for sourdough bread there"]); self.assertIsNone(self.a.whole("m", S, q, "x")["words"], "two answers say nothing")
+        put(["Look at the opening hours, and the sourdough.", "Bread, rye. Good Oven: opening hours 7 to 9"]); run("delete from qy_list where owner='m'")
+        for p, w in (("/visit", "Our opening hour is long. Sourdough daily."), ("/rye", "Sourdough and rye")): run("insert into qy_list(owner, site, address, title, words) values('m',?,?,?,?)", (S, f"https://{S}{p}", "Bakery", w))
+        self.assertEqual(self.a.whole("m", S, q, "x")["words"], {"of": 4, "page": "/visit", "rows": [["opening hours", 3, True], ["sourdough", 2, True]]})
+        run("delete from qy_list where address like '%/visit'"); self.assertEqual(self.a.whole("m", S, q, "x")["words"]["rows"], [["opening hours", 3, False], ["sourdough", 2, True]]); run("delete from qy_list"); self.assertIsNone(self.a.whole("m", S, q, "x")["words"]["page"])
+
     def test_only_the_owner_connects_with_consent_and_a_reference(self):
         for role, ref, ok, most, e in (("manager", "secret://k", True, 9, PermissionError), ("owner", "secret://k", False, 9, PermissionError), ("owner", "sk-123", True, 9, ValueError), ("owner", "secret://k", True, 0, ValueError)):
             with self.assertRaises(e): self.a.connect("m", role, "Ama", "sample-a", ref, most, ok, T)
@@ -217,7 +227,7 @@ class Ask(unittest.TestCase):
         self.s.say = {"Q0?": w("Ama's Bread.\n\nOpen now.", f"https://{S}/cakes", read=[f"https://{S}/cakes", f"https://{S}/prices?x=1", "https://guide.example/a", "nonsense"]), **{f"Q{i}?": w("Ama's Bread.", "https://news.example/a", read=["https://guide.example/a"]) for i in (1, 2, 3)}, **{f"Q{i}?": w("Nobody.") for i in (4, 5, 6, 7)}}
         t = T + 28 * Q.DAY; self.a.step("m", t); r = self.a.result("m", S, t)
         self.assertEqual(r["bare"], {"n": 3, "of": 12, "by": [["Q1?", 1], ["Q2?", 1], ["Q3?", 1]]}); self.assertEqual(r["fades"], {"asked": [8, 8], "rows": [["/cakes", 1, 8]]}, "7 fewer: 49 is more than 4 times 9"); self.assertEqual(r["opened"], [[f"{S}/prices", 1], ["guide.example/a", 4]])
-        x = self.q.see.table("m", "staff", S, ["answers:Q0?"], t); self.assertEqual(x, [{"line": "answers:Q0?", "kind": "answers", "question": "Q0?", "list": [["Sample assistant A", Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t)), "Ama's Bread.\n\nOpen now.", [f"{S}/cakes"], ""]]}])
+        x = self.q.see.table("m", "staff", S, ["answers:Q0?"], t); self.assertEqual(x, [{"line": "answers:Q0?", "kind": "answers", "question": "Q0?", "list": [["Sample assistant A", Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t)), "Ama's Bread.\n\nOpen now.", [f"{S}/cakes"], ""]], "words": None}])
         with self.assertRaises(PermissionError): self.q.see.table("m", "client", S, ["answers:Q0?"], t)
         self.assertEqual(self.q.see.table("m", "staff", S, ["answers:Never asked"], t)[0]["list"], [])
 
