@@ -11,7 +11,7 @@ import type { LiveWheels, WsAsk, WsCar, WsExtraKind, WsPlace, WsProtect, WsRow, 
 
 /** The drawn picture of a class until the company has its own photos. */
 export const wcPic = (size: string, fuel: string | null): string => `car-${fuel === "electric" ? "electric" : size === "seven" ? "van" : size}`;
-export interface WcHow { extras: readonly { kind: string; n: number }[]; protect: WsProtect; code?: string; flight?: string; spot?: string }
+export interface WcHow { extras: readonly { kind: string; n: number }[]; protect: WsProtect; code?: string; flight?: string; spot?: string; club?: string }
 export class WheelCloud {
   /** What waits for its payment, by order. */ readonly waits = new Map<string, OcPay>(); saved = new Set<string>(); private looks = new Map<string, { ask: Partial<CrAsk>; now: number }>(); private asks = new Map<string, OcQuestion[]>();
   constructor(private C: CarRide, private W: LiveWheels, private h: { me: string; key: () => string; metres: (at: readonly [number, number]) => number }) {}
@@ -37,7 +37,7 @@ export class WheelCloud {
   }
   private ride(s: WsShop, r: CrRental): ReturnType<LiveWheels["rides"]["get"]> & object {
     const a = r.ask, z = s.C.branches.get(a.out)!.zone, y = s.C.branches.get(a.back)?.zone ?? z, kind = a.kind ?? "car", town = (b: string): string => s.where.get(b)?.town ?? "", model = [...s.C.cars.values()].find((c) => c.kind === kind && c.cls === a.cls)?.model ?? "", ask: WsAsk = { kind, where: town(a.out), back: a.back === a.out ? "" : town(a.back), day: bkDate(a.from, z), hour: Math.floor(bkMinute(a.from, z) / 60), until: bkDate(a.to, y), end: Math.floor(bkMinute(a.to, y) / 60), age: a.drivers[0]?.age ?? 30, more: Math.max(0, a.drivers.length - 1), ...((l) => (l.length ? { lands: l } : {}))((a.countries ?? []).filter((c) => ![a.out, a.back].some((b) => s.C.branches.get(b)?.country === c))) };
-    return { shop: s.id, car: s.cars.find((c) => c.kind === kind && c.cls === a.cls) ?? { cls: a.cls, kind, size: "family", model, seats: 0, doors: 0, bags: 0, gear: null, fuel: null, air: false, range_km: null, pic: "car-family" }, rental: r.id, ask, protect: a.protect ?? "basic", out: a.out, back: a.back, ready: r.ready ?? "", stated: !!r.ready, flight: a.flight ?? "", spot: a.spot ?? "" };
+    return { shop: s.id, car: s.cars.find((c) => c.kind === kind && c.cls === a.cls) ?? { cls: a.cls, kind, size: "family", model, seats: 0, doors: 0, bags: 0, gear: null, fuel: null, air: false, range_km: null, pic: "car-family" }, rental: r.id, ask, protect: a.protect ?? "basic", out: a.out, back: a.back, ready: r.ready ?? "", stated: !!r.ready, flight: a.flight ?? "", spot: a.spot ?? "", club: a.club ?? "" };
   }
   private order(s: WsShop, r: CrRental, old: SoOrder | undefined): SoOrder {
     const base: SoLine[] = [], extras: SoOrder["extras"] = [], given = r.back.reduce((n, b) => n + b.amount, 0), in_ = r.paid.reduce((n, p) => n + p.amount, 0), off_ = r.state === "cancelled"; let off: SoOrder["off"] = null;
@@ -47,7 +47,7 @@ export class WheelCloud {
   }
 
   // ---- an order
-  private to(r: WsRow, a: WsAsk, x: WcHow): CrAsk { return { ...this.W.ask(r.shop, r.car, r.out, r.back, a), ...(x.extras.length ? { adds: x.extras.map((e) => ({ kind: e.kind, n: e.n })) } : {}), ...(x.protect === "basic" ? {} : { protect: x.protect }), ...(x.code ? { code: x.code } : {}), ...(x.flight ? { flight: x.flight } : {}), ...(x.spot ? { spot: x.spot } : {}) }; }
+  private to(r: WsRow, a: WsAsk, x: WcHow): CrAsk { return { ...this.W.ask(r.shop, r.car, r.out, r.back, a), ...(x.extras.length ? { adds: x.extras.map((e) => ({ kind: e.kind, n: e.n })) } : {}), ...(x.protect === "basic" ? {} : { protect: x.protect }), ...(x.code ? { code: x.code } : {}), ...(x.flight ? { flight: x.flight } : {}), ...(x.spot ? { spot: x.spot } : {}), ...(x.club ? { club: x.club } : {}) }; }
   /** Held for the person while they pay. The same try sent again after a bad connection is one vehicle. */
   async start(r: WsRow, a: WsAsk, x: WcHow): Promise<string | null> { const h = await this.C.hold(r.shop.id, this.to(r, a, x)); this.fill(); return h?.order ?? null; }
   /** What a code takes off, as the company's own cloud says; 0: it is not one. */

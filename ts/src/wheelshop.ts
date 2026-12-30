@@ -26,9 +26,9 @@ export interface WsShop {
   /** The deposit that is left with the full cover. */ low_deposit: number; there: boolean; later: boolean; asks: readonly { q: string; a: string }[]; /** The key without a desk, for who checked in before. */ quick: boolean;
 }
 export interface WsAsk { kind: CrKind; where: string; back: string; day: string; hour: number; until: string; end: number; age: number; more: number; /** Countries it is driven into beside this one. */ lands?: readonly string[] }
-export interface WsFilter { sizes: readonly WsSize[]; gear: WsGear | ""; fuel: WsFuel | ""; seats: number; place: WsPlace | ""; shop: string; most: number; deposit: number; score: number; free: boolean; unlimited: boolean; there: boolean; air: boolean }
+export interface WsFilter { sizes: readonly WsSize[]; gear: WsGear | ""; fuel: WsFuel | ""; seats: number; place: WsPlace | ""; shop: string; most: number; deposit: number; score: number; free: boolean; unlimited: boolean; there: boolean; air: boolean; /** A company, or a person with their own car. */ who?: "" | "company" | "person" }
 export interface WsRow { shop: WsShop; car: WsCar; out: string; back: string; quote: CrQuote; day: number }
-export interface WsRide { shop: string; car: WsCar; rental: string; ask: WsAsk; protect: WsProtect; out: string; back: string; ready: string; stated: boolean; /** The flight the driver comes with: a late one keeps the car. */ flight: string; /** Where it is brought to or fetched from. */ spot: string }
+export interface WsRide { shop: string; car: WsCar; rental: string; ask: WsAsk; protect: WsProtect; out: string; back: string; ready: string; stated: boolean; /** The flight the driver comes with: a late one keeps the car. */ flight: string; /** Where it is brought to or fetched from. */ spot: string; /** The number in the company's own club. */ club: string }
 const wsNo = (why: string): SoRes => ({ ok: false, why }), wsWhole = (n: number, least = 1): boolean => Number.isSafeInteger(n) && n >= least;
 
 export class LiveWheels {
@@ -57,7 +57,7 @@ export class LiveWheels {
   row(s: WsShop, car: WsCar, out: string, a: WsAsk): WsRow | string { const back = this.home(s, out, a.back); if (!back) return "way_home"; const q = this.ask(s, car, out, back, a), x = s.C.quote(q); if (typeof x === "string") return x; if (q.from <= this.now()) return "past"; if (!this.open(s, out, back, a)) return "closed"; const bad = s.C.problems(q)[0]; if (bad) return bad; if (s.C.wayFee(q) === null) return "way_home"; return s.C.free(q) ? { shop: s, car, out, back, quote: x, day: Math.round(x.total / Math.max(1, x.days + (x.hours ? 1 : 0))) } : "full"; }
   find(a: WsAsk, f: Partial<WsFilter> = {}, sort: WsSort = "best"): WsRow[] {
     const out: WsRow[] = []; for (const s of this.shops) for (const car of s.cars) {
-      if (car.kind !== a.kind || (f.sizes?.length && !f.sizes.includes(car.size)) || (f.gear && car.gear !== f.gear) || (f.fuel && car.fuel !== f.fuel) || (f.seats && car.seats < f.seats) || (f.shop && s.id !== f.shop) || (f.air && !car.air) || (f.there && !s.there) || (f.score && (s.score?.tenths ?? 0) < f.score)) continue;
+      if (car.kind !== a.kind || (f.sizes?.length && !f.sizes.includes(car.size)) || (f.gear && car.gear !== f.gear) || (f.fuel && car.fuel !== f.fuel) || (f.seats && car.seats < f.seats) || (f.shop && s.id !== f.shop) || (f.air && !car.air) || (f.there && !s.there) || (f.who && (f.who === "person") !== !!s.C.shop?.person) || (f.score && (s.score?.tenths ?? 0) < f.score)) continue;
       const l = [...s.where].filter(([, w]) => (!a.where || w.town === a.where) && (!f.place || w.place === f.place)).flatMap(([b]) => { const r = this.row(s, car, b, a); return typeof r === "string" ? [] : [r]; }).sort((x, y) => x.quote.total - y.quote.total || s.where.get(x.out)!.metres - s.where.get(y.out)!.metres), r = l[0]; if (!r) continue;
       if ((f.most && r.day > f.most) || (f.deposit && r.quote.rate.deposit > f.deposit) || (f.unlimited && r.quote.km !== null) || (f.free && this.now() > this.ask(s, car, r.out, r.back, a).from - r.quote.rules.cancel_free_h * 3600)) continue; out.push(r);
     }
@@ -75,10 +75,10 @@ export class LiveWheels {
   due(r: WsRow, a: WsAsk): number | null { const t = this.ask(r.shop, r.car, r.out, r.back, a).from - r.quote.rules.cancel_free_h * 3600 - CARS.shop.later_before_s; return r.shop.later && t > this.now() ? t : null; }
 
   // ---- an order
-  start(r: WsRow, a: WsAsk, payer: string, x: { how: SoHow; protect: WsProtect; extras?: readonly { kind: WsExtraKind; n: number }[]; cover?: SoOrder["cover"]; off?: SoOrder["off"]; flight?: string; spot?: string }): SoRes {
+  start(r: WsRow, a: WsAsk, payer: string, x: { how: SoHow; protect: WsProtect; extras?: readonly { kind: WsExtraKind; n: number }[]; cover?: SoOrder["cover"]; off?: SoOrder["off"]; flight?: string; spot?: string; club?: string }): SoRes {
     const s = r.shop, p = this.price(r, { extras: x.extras ?? [], protect: x.protect, cover: x.cover ?? null, off: x.off ?? null }), due = x.how === "later" ? this.due(r, a) : null; if (!p) return wsNo("extras"); if (x.how === "there" && !s.there) return wsNo("pay_first"); if (x.how === "later" && !due) return wsNo("too_near"); if (a.more > (x.extras?.find((e) => e.kind === "more_driver")?.n ?? 0)) return wsNo("extras");
     const q = this.ask(s, r.car, r.out, r.back, a), h = s.C.book(q, { customer: payer, key: `w-${payer}-${this.now()}-${++this.n}` }); if (!h.ok) return wsNo(h.why!); const k = s.C.rentals.get(h.id!)!, o = this.O.start({ svc: "car", shop: s.id, refs: [k.id], payer, at: q.from, until: k.until, base: p.base, extras: p.extras, cover: x.cover ?? null, off: x.off ?? null, how: x.how, due }); if (!o.ok) { s.C.cancel(k.id, payer); return o; }
-    this.rides.set(o.id!, { shop: s.id, car: r.car, rental: k.id, ask: { ...a }, protect: x.protect, out: r.out, back: r.back, ready: "", stated: false, flight: x.flight ?? "", spot: x.spot ?? "" }); if (x.flight) k.keep = "flight"; return o;
+    this.rides.set(o.id!, { shop: s.id, car: r.car, rental: k.id, ask: { ...a }, protect: x.protect, out: r.out, back: r.back, ready: "", stated: false, flight: x.flight ?? "", spot: x.spot ?? "", club: x.club ?? "" }); if (x.flight) k.keep = "flight"; return o;
   }
   /** Everything is paid: so is the company's own bill of the rental itself. */
   settle(id: string): void { const o = this.O.get(id); if (!o || o.state !== "booked" || this.O.open(o)) return; const { s, r } = this.of(o), n = r ? r.quote.total - s.C.paidIn(r) : 0; if (r && n > 0) s.C.paid(r.id, n, `order-${id}-${r.paid.length}`); }

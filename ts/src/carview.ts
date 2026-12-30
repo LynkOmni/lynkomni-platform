@@ -38,7 +38,7 @@ export class CarPages {
 
   /** What goes with a rental, for who hands it out: extras, the cover, where it is brought to, the flight. */
   private with(r: CrRental): string {
-    const a = r.ask, l = [...(a.adds ?? []).map((e) => `${e.kind in WE_EXTRA ? this.t(WE_EXTRA[e.kind as keyof typeof WE_EXTRA]) : this.C.shop?.extras.find((x) => x.kind === e.kind)?.name ?? e.kind}${e.n > 1 ? ` (${e.n})` : ""}`), ...(a.protect && a.protect !== "basic" ? [this.t(WE_COVER[a.protect])] : []), ...(a.spot ? [this.t("cr_pg_to", { place: a.spot })] : []), ...(a.flight ? [this.t("cr_pg_flight", { no: a.flight })] : []), ...(r.ready ? [this.t("cr_pg_home")] : [])]; return l.length ? ` · ${l.join(" · ")}` : "";
+    const a = r.ask, l = [...(a.adds ?? []).map((e) => `${e.kind in WE_EXTRA ? this.t(WE_EXTRA[e.kind as keyof typeof WE_EXTRA]) : this.C.shop?.extras.find((x) => x.kind === e.kind)?.name ?? e.kind}${e.n > 1 ? ` (${e.n})` : ""}`), ...(a.protect && a.protect !== "basic" ? [this.t(WE_COVER[a.protect])] : []), ...(a.spot ? [this.t("cr_pg_to", { place: a.spot })] : []), ...(a.flight ? [this.t("cr_pg_flight", { no: a.flight })] : []), ...(a.club ? [`${this.C.shop?.club ?? ""}: ${a.club}`] : []), ...(r.ready ? [this.t("cr_pg_home")] : [])]; return l.length ? ` · ${l.join(" · ")}` : "";
   }
   draw(page: string): string {
     const top = this.v.top(page), v = this.v; if (!this.C.cars.size && page !== "bk_fleet") return `${top}<div class="of-empty"><p>${cvEsc(this.t("sd_none"))}</p><p class="note">${cvEsc(this.t("cr_first"))}</p>${v.sampleOn ? "" : v.acts(v.btn("sample", "so_load_sample", "primary"))}</div>`;

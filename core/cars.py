@@ -70,6 +70,7 @@ class Cars:
         if any(b not in s.s["branches"] or w["place"] not in SHOP["places"] or not str(w["town"]).strip() or len(w["town"]) > 80 or not (w.get("at") is None or (len(w["at"]) == 2 and all(isinstance(n, int) and not isinstance(n, bool) and abs(n) <= 180_000_000 for n in w["at"]))) for b, w in x["where"].items()): return no("no_branch")
         w = x.get("abroad")                                          # into which countries it may be driven, and what the papers and the cover there cost for one rental
         if w and (not whole(w["fee"]) or not 1 <= len(w["countries"]) <= 60 or len(set(w["countries"])) != len(w["countries"]) or any(not (isinstance(c, str) and len(c) == 2 and c.isascii() and c.isupper()) for c in w["countries"]) or any(k not in s.s["rates"] for k in w.get("stay") or [])): return no("abroad")
+        if x.get("person") not in (None, True, False) or not (x.get("club") is None or (isinstance(x["club"], str) and 0 < len(x["club"].strip()) and len(x["club"]) <= 60)): return no("name")      # a person's own vehicles, not a company's; and the name of its own club
         s.s["shop"] = json.loads(json.dumps(x)); return {"ok": True}
     def add_car(s, x, by):
         if not s.may(by, "set_up"): return no("not_allowed")

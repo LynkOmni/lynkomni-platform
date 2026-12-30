@@ -162,6 +162,12 @@ class FullPage(Base):
         self.assertEqual({k: v for k, v in self.ok("cu1", "cost", order=o).items() if k != "ok"}, {"fee": 0, "back": 156000}); self.t = T0 + D + 4 * H + 60
         self.assertEqual({k: v for k, v in self.ok("cu1", "cost", order=o).items() if k != "ok"}, {"fee": 99300, "back": 56700}, "30 % of 81,000 (90,000 less the code), and the 75,000 of what was added"); self.assertEqual(self.other(o, four)["why"], "too_late"); self.assertEqual(self.do("cu1", "cancel", order=o, back=156000)["why"], "changed"); self.ok("cu1", "cancel", order=o, back=56700); self.assertEqual(self.mine()[0]["owed_back"], 56700)
 
+    def test_a_month_abroad_and_the_number_of_the_houses_own_club(self):
+        self.act("max", "set_rate", ["car", 1, {**RATE, "month": 600000}]); self.act("max", "set_shop", [{**SHOP, "club": "City Cars Club", "abroad": {"fee": 20000, "countries": ["UG"], "stay": []}}])
+        go = lambda land, abroad, club="": (setattr(self, "k", self.k + 1), self.do("cu1", "hold", ask={"cls": 1, "out": "b0", "back": "b0", "from": T0 + 2 * D, "to": T0 + 32 * D, "countries": [land], "club": club}, drivers=[{"age": 30, "licence": {"kinds": ["B"], "ends": "2030-01-01", "abroad": abroad}}], key=f"h{self.k}"))[1]
+        self.assertEqual(go("BI", True)["why"], "abroad"); self.assertEqual(go("UG", False)["why"], "licence_abroad"); self.assertEqual(go("UG", True, "x-1")["why"], "club"); h = go("UG", True, "cc 4471-208")
+        self.assertEqual(h["total"], 680000, "28 days for 600,000, two more for 30,000 each, the papers 20,000"); self.assertEqual([x["what"] for x in self.mine()[0]["quote"]["lines"]], ["months", "days", "abroad"])
+        self.assertEqual(self.mine()[0]["ask"]["club"], "CC4471208"); self.assertNotIn("4471", json.dumps(self.e().s["rentals"]) + json.dumps(self.log())); self.assertIn("CC4471208", json.dumps(self.ok("dee", "desk")["rentals"]))
     def test_a_change_put_aside_costs_nothing_and_a_cheaper_one_gives_money_back(self):
         o = self.booked(**MORE); r = self.other(o, {"to": T0 + 6 * D}); self.other(o, {"to": T0 + 6 * D}, now=r["now"]); self.ok("cu1", "drop", order=o); self.assertNotIn("want", self.e().rental(self.id(o)))
         r = self.other(o, {"to": T0 + 4 * D}); self.assertEqual((r["now"], r["ask"]), (94000, 0), "60,000 less 6,000, seats 12,000, cover 28,000"); self.assertTrue(self.other(o, {"to": T0 + 4 * D}, now=94000)["done"]); self.assertEqual(self.mine()[0]["owed_back"], 47000)

@@ -13,6 +13,10 @@ test("a month costs its own price, and the days after it the daily one", () => {
 });
 test("a car goes abroad only where its company lets it, and the papers are in the price", () => {
   const W = make(["UG", "TZ"]), at = (l: string[]): Set<string> => new Set(W.find(ask(3, l), {}, "price").map((r) => r.shop.id));
-  assert.deepEqual(at([]), new Set(["citycars", "sunrise", "airportgo", "green"])); assert.deepEqual(at(["UG"]), new Set(["citycars", "green"])); assert.equal(at(["KE"]).size, 0);
+  assert.deepEqual(at([]), new Set(["citycars", "sunrise", "airportgo", "green", "amina"])); assert.deepEqual(at(["UG"]), new Set(["citycars", "green"])); assert.equal(at(["KE"]).size, 0);
   const x = W.find(ask(3, ["TZ", "UG"]), {}, "price").find((r) => r.shop.id === "citycars")!; assert.equal(x.quote.lines.find((l) => l.what === "abroad")!.amount, 4500);
+});
+test("a person rents out their own car, and says so; who wants only companies sees only companies", () => {
+  const W = make(), l = (who: "" | "company" | "person"): string[] => [...new Set(W.find(ask(3), { who }, "price").map((r) => r.shop.id))].sort();
+  assert.deepEqual(l("person"), ["amina"]); assert.ok(!l("company").includes("amina")); assert.equal(l("").length, 5);
 });

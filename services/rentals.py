@@ -130,7 +130,7 @@ class Rentals(LiveDesk):
         if not e.may(who, "desk"): return no("not_allowed")
         if not r or not r.get("review") or not w or r["review"]["reply"]: return no("state")
         r["review"]["reply"] = s.p.vault.put(f"booking|{m}", "booking_review", w); e._t("rentals", r["id"]); return {"ok": True}
-    def _spot(s, r): return {"spot": s.p.vault.get(r["ask"]["spot"])} if r["ask"].get("spot") else {}
+    def _spot(s, r): return {k: s.p.vault.get(r["ask"][k]) for k in ("spot", "club") if r["ask"].get(k)}
 
     # ---- the customer's steps
     def _drivers(s, who, l, first=0):
@@ -172,6 +172,10 @@ class Rentals(LiveDesk):
         if s._brought(ask):
             if not s._words(a["ask"]): return no("spot")
             ask["spot"] = s._put(m, a["ask"])
+        n = "".join(k for k in str(a["ask"].get("club") or "").upper() if not k.isspace() and k != "-")         # the number in the business's own club: kept like a name, and only the business reads it
+        if n and e.s["shop"].get("club"):
+            if not (4 <= len(n) <= 24 and n.isascii() and n.isalnum()): return no("club")
+            ask["club"] = s.p.vault.put(f"booking|{m}", "booking_answer", n)
         r = e.book({**ask, "drivers": s._drivers(who, a["drivers"])}, {"customer": who, "key": f"{who}|{str(a['key'])[:60]}", "source": a["source"] if a.get("source") in ("lynkbooking", "own_link") else "lynkbooking"})
         if not r["ok"]: return r
         s._done(m, e); x = e.rental(r["id"]); return {"ok": True, "order": x["told"]["id"], "total": x["quote"]["total"], "until": x["until"]}
