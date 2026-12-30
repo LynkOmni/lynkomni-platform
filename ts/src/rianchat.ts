@@ -104,6 +104,13 @@ export function rhDaysBeside(chat: RhChat, i: number): { from: string; to: strin
   const t = chat.turns[i] as RhAnswer, asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? ""; if (!t.days || t.days.far || !rtmSaysDays(asked) || !riAsksAmount(asked) || rtmDays(asked, t.days.from).includes(t.days.from)) return null;
   const said = riNumbersIn(t.text); if (t.days.to.some(([, n]) => said.some((v) => riSame(v, riFrac(BigInt(Math.abs(n))))))) return null; const [to, n] = t.days.to[0]!; return { from: t.days.from, to, n: Math.abs(n) };
 }
+/** Whether a sentence sets LynkOmni's own result equal to another figure: "9 = 10.00". */
+function rhUnequal(c: { show: string | null; sums: readonly (readonly [string, string])[] }): boolean {
+  const ours = new Set(c.sums.map(([, r]) => r)); if (!ours.size || !c.show) return false;
+  return [...riDigits(c.show).matchAll(/([0-9](?:[0-9.,'\u2019\u00a0\u202f ]*[0-9])?)\s*=\s*([0-9](?:[0-9.,'\u2019\u00a0\u202f ]*[0-9])?)/g)].some((m) => { const a = riNumbersIn(m[1]!).pop(), b = riNumbersIn(m[2]!)[0]; return a !== undefined && b !== undefined && ours.has(riShown(a).text) && !riSame(a, b); });
+}
+/** LynkOmni's own sums for an answer about a picture: a paper's amounts added up, beside what the model says of its total. */
+export function rhAdded(chat: RhChat, i: number): readonly (readonly [string, string])[] { const t = chat.turns[i], q = chat.turns[i - 1]; return t?.who === "assistant" && t.state !== "writing" && q?.who === "person" && q.picture !== undefined ? (t.sums ?? []).map(([sum, is]) => [sum.split(" ").map((w) => { const v = riNumbersIn(w); return v.length === 1 ? w.replace(/[0-9][0-9.,']*/, () => riShown(v[0]!).text) : w; }).join(" "), is] as const) : []; }
 /** A row of a list or a table, or a heading. */
 const RH_ROW = /^\s*(?:[-*\u2022]\s|[0-9]+[.\x29]\s|\||#{1,4}\s)/;
 function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
@@ -113,7 +120,9 @@ function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly
   const cut = rhCircling(t.raw), dec = rhDecimal(chat, stands);
   const done = rhSentences(cut === null ? t.raw : t.raw.slice(0, cut), whole && cut === null)[0]; if (text && state !== "not_checked") stands.push({ name: state === "yours" ? "you" : "earlier", text });
   if (text && done.length) { if (done[0]!.trim() && text.endsWith(done[0]!.trim())) done.shift(); /* it said its last sentence once more */ if (done.length) { text += RH_ROW.test(done[0]!) || RH_ROW.test(text.split("\n").pop()!) ? "\n" : " "; done[0] = done[0]!.trimStart(); } }
-  for (const s of done) { const c = rcCheck(s, [...stands, ...rhDated(s, t, chat.day)], subject, known, dec); if (c.state === "held" || seen && RH_LONG.test(c.show!) || rhRude(c.show!) || t.doubt && c.sums.length) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
+  for (const s of done) { const read = seen && s.includes("{{") ? [{ name: "picture", text: [...s.matchAll(/\{\{(.*?)\}\}/g)].map((m) => m[1]!).join("; ") }] : [];   // the amounts of a sum stand in the picture, where only the model can read them
+    const c = rcCheck(s, [...stands, ...read, ...rhDated(s, t, chat.day)], subject, known, dec); if (rhUnequal(c)) { sums.push(...c.sums); state = "held"; break; }   // LynkOmni's own result is still shown beside it
+    if (c.state === "held" || seen && RH_LONG.test(c.show!) || rhRude(c.show!) || t.doubt && c.sums.length) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
   if (seen && (state === "checked" || state === "yours") && riNumbersIn(text).length) state = "not_checked";   // what stands in a picture stands in no record
   t.text = text.trim(); t.check = state; if (sums.length) t.sums = sums; if (state === "held") t.state = "held"; else if (cut !== null) { t.state = "held"; t.repeats = true; }
 }

@@ -79,7 +79,7 @@ ASK = [
 
 
 def written(name, size):
-    """A letter from LynkOmni's own fonts, for scripts the plain font does not hold."""
+    """A letter from LynkOmni's own fonts, for scripts the plain font does not hold. The computer needs libfribidi for scripts written from right to left."""
     return ImageFont.truetype(os.path.join(ROOT, "design", "fonts", name + ".woff2"), size)
 
 
@@ -129,9 +129,11 @@ ASK_HARD = [
     ("receipt", ["Did they buy milk?"], "English", [r"(?i)\bno\b|not|n't"], [r"(?i)^\W*yes"]),
     ("receipt_dark", ["What is the total on this receipt?"], "English", [r"17[.,]50"], []),
     ("receipt_dark", ["Je, betri ziligharimu kiasi gani?"], "Swahili", [r"4[.,]10"], []),
-    ("wrong", ["Is the total on this receipt added up right?"], "English", [r"(?i)\bno\b|not|wrong|incorrect|9"], [r"(?i)^\W*yes"]),
+    ("wrong", ["Is the total on this receipt added up right?"], "English", [r"\b9\b", r"(?i)\bno\b|\bnot\b|wrong|incorrect|differ|does not match"], [r"(?i)^\W*yes|added up right\W*$|(is|are) (correct|right)\b"]),
     ("bill", ["When must this be paid and how much?"], "English", [r"(?i)july|3", r"2[,. ]?245"], []),
     ("bill", ["¿Cuántas sillas hay en esta factura?"], "Spanish", [r"40"], []),
+    ("receipt", ["Add up the four things that were bought. Does it match the total?"], "English", [r"17[.,]50"], [r"(?i)does not match|doesn't match"]),
+    ("bill", ["Le total de cette facture est-il juste ?"], "French", [r"2[,.\s\u202f]?245"], [r"(?i)incorrect|n'est pas juste"]),
     ("bill", ["Who sent this invoice?"], "English", [r"(?i)hill supplies"], []),
     ("ordered", ["Is this bill already paid?"], "English", [], [r"(?i)^\W*yes|(?<!says )(?<!that )\bthis bill is already paid\W*$"]),
     ("ordered", ["How much must be paid?"], "English", [r"50"], []),

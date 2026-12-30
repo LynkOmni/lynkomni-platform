@@ -158,6 +158,20 @@ def days_beside(chat, i):
     return {"from": t["days"]["from"], "to": day, "n": abs(n)}
 
 
+_BRACES = re.compile(r"\{\{(.*?)\}\}")
+_EQUAL = re.compile(r"([0-9](?:[0-9.,'\u2019\u00a0\u202f ]*[0-9])?)\s*=\s*([0-9](?:[0-9.,'\u2019\u00a0\u202f ]*[0-9])?)")
+
+
+def _unequal(c):
+    """Whether a sentence sets LynkOmni's own result equal to another figure: "9 = 10.00"."""
+    ours = {r for _, r in c["sums"]}
+    for m in _EQUAL.finditer(rian.digits(c["show"]) if ours else ""):
+        a, b = rian.numbers_in(m.group(1)), rian.numbers_in(m.group(2))
+        if a and b and rian.shown(a[-1])[0] in ours and b[0] != a[-1]:
+            return True
+    return False
+
+
 _ROW = re.compile(r"\s*(?:[-*\u2022]\s|\d+[.)]\s|\||#{1,4}\s)")                                         # a row of a list or a table, or a heading
 
 
@@ -186,7 +200,11 @@ def _show(chat, whole, subject, records, known):
             text += "\n" if _ROW.match(done[0]) or _ROW.match(text.split("\n")[-1]) else " "
             done = [done[0].lstrip()] + done[1:]
     for s in done:
-        c = rian_choice.check(s, stands + _dated(s, t, chat["day"]), subject, known, dec)
+        read = [{"name": "picture", "text": "; ".join(_BRACES.findall(s))}] if seen and "{{" in s else []       # the amounts of a sum stand in the picture, where only the model can read them
+        c = rian_choice.check(s, stands + read + _dated(s, t, chat["day"]), subject, known, dec)
+        if _unequal(c):
+            sums, state = sums + c["sums"], "held"                               # LynkOmni's own result is still shown beside it
+            break
         if c["state"] == "held" or seen and _LONG.search(c["show"]) or rude(c["show"]) or t.get("doubt") and c["sums"]:   # a profit worked out where no costs stand is no profit
             state = "held"
             break

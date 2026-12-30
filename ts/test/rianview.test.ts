@@ -32,6 +32,7 @@ test("a question about a plan is answered from the price list, on the device and
 test("one tap on the check shows where every figure stands", async () => {
   const { v } = make("Sales were 500 RWF. Half is {{500 / 2}} RWF."); await v.send("how did we do"); assert.ok(!/rn-where/.test(v.html())); v.act("rn:where:1");
   const h = v.html(); assert.match(h, /aria-expanded="true"/); assert.match(h, /<dt>250<\/dt><dd dir="auto"><strong>How it was worked out<\/strong> 500 \u00f7 2/); assert.match(h, /<dt>500<\/dt>/); v.act("rn:where:1"); assert.ok(!/rn-where/.test(v.html()));
+  (v.chat.turns[0] as { picture?: string }).picture = "bill.jpg"; assert.match(v.html(), /<dt>250<\/dt><dd dir="ltr">500 \u00f7 2/);   // a paper's sum stands openly beside the answer
 });
 test("a figure of the question that stands nowhere is said so, and a bare yes shows the record", async () => {
   const records = (): { name: string; text: string }[] => [{ name: "Records", text: "Sales yesterday 186,500 RWF.\nInvoice INV-109 for Jean 31,000 RWF, paid." }];
