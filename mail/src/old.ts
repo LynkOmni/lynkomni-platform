@@ -63,14 +63,14 @@ export class OldBox {
     for (const f of keep) await this.ask(`STATUS ${quoted(f.raw)} (MESSAGES)`, true, (w) => { if (/^status$/i.test(text(w[1])) && Array.isArray(w[3])) { const i = w[3].map((x) => text(x).toUpperCase()).indexOf("MESSAGES"); if (i >= 0) f.count = Number(text(w[3][i + 1])) || 0; } }); return keep;
   }
   /** The emails of one folder after a number, oldest first. `on` gets one at a time; an email larger than an email can be comes without its bytes. Says how far it came and whether that was all. */
-  async read(folder: { raw: string; way: string[]; use: string }, from: number, same: number, on: (m: OldMail) => Promise<boolean>): Promise<{ last: number; valid: number; over: boolean }> {
+  async read(folder: { raw: string; way: string[]; use: string }, from: number, same: number, on: (m: OldMail, valid: number) => Promise<boolean>): Promise<{ last: number; valid: number; over: boolean }> {
     let valid = 0; const r = await this.ask(`EXAMINE ${quoted(folder.raw)}`, true, (w) => { const s = w.map(text).join(" "), m = /\[UIDVALIDITY (\d+)\]/i.exec(s); if (m) valid = Number(m[1]); }); if (r.how !== "OK") throw new OldError("folder", r.said); let last = same && valid !== same ? 0 : from;
     const uids: number[] = []; await this.ask(`UID SEARCH UID ${last + 1}:*`, false, (w) => { if (/^search$/i.test(text(w[1]))) for (const x of w.slice(2)) { const n = Number(text(x)); if (n > last) uids.push(n); } }); uids.sort((a, b) => a - b); const base = folderMarks(folder.way, folder.use);
     for (let i = 0; i < uids.length;) {
       const some = uids.slice(i, i + 50), info = new Map<number, { size: number; flags: string[]; labels: string[] }>(); await this.ask(`UID FETCH ${some.join(",")} (UID FLAGS RFC822.SIZE${this.gmail ? " X-GM-LABELS" : ""})`, false, (w) => { const f = fields(w); if (f) info.set(f.uid, { size: f.size, flags: f.flags, labels: f.labels }); });
       for (const uid of some) {
         const x = info.get(uid); if (x) { const read = x.flags.some((f) => /^\\seen$/i.test(f)), star = x.flags.some((f) => /^\\flagged$/i.test(f)), gone = x.flags.some((f) => /^\\deleted$/i.test(f)), g = this.gmail && /^\\all$/i.test(folder.use) ? labelMarks(x.labels, read) : base, marks = { ...g, labels: [...g.labels], read, star: star || g.star }; let raw: Uint8Array | null = null;
-          if (!gone) { if (x.size <= BRING_MOST) await this.ask(`UID FETCH ${uid} (UID BODY.PEEK[])`, false, (w) => { const f = fields(w); if (f?.uid === uid && f.body) raw = f.body; }); if (!await on({ uid, size: x.size, raw, marks })) return { last: uid, valid, over: false }; } }
+          if (!gone) { if (x.size <= BRING_MOST) await this.ask(`UID FETCH ${uid} (UID BODY.PEEK[])`, false, (w) => { const f = fields(w); if (f?.uid === uid && f.body) raw = f.body; }); if (!await on({ uid, size: x.size, raw, marks }, valid)) return { last: uid, valid, over: false }; } }
         last = uid;
       } i += some.length;
     } return { last, valid, over: true };
