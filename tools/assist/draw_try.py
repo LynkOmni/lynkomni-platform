@@ -2,7 +2,9 @@
 """Tries making pictures on this computer with the real rules (core/rian_draw.py) and the real programs: the chat model sorts the words, the picture model
 makes the pictures, and the chat model looks at them. The two never run side by side, so a small machine can do it.
   python3 tools/assist/draw_try.py CHAT_MODEL.gguf EYE.gguf PICTURE_MODEL_FOLDER OUT_FOLDER"""
-import base64, json, os, sys, time
+import base64, io, json, os, sys, time
+
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -39,6 +41,8 @@ def main(chat, eye, folder, out):
         if png:
             with open(os.path.join(out, f"{i + 1}.png"), "wb") as f:
                 f.write(png)
+            small = Image.open(io.BytesIO(png)).convert("RGB"); small.thumbnail((360, 360)); held = io.BytesIO(); small.save(held, "JPEG", quality=70)
+            print("SMALL", i + 1, base64.b64encode(held.getvalue()).decode(), flush=True)  # so a person can look at it from the log alone
     print("chat model", p.start(300))
     for (text, style, shape), png in zip(MAKE, made):
         if png:
