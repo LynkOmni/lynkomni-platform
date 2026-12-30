@@ -580,5 +580,26 @@
   "every_days": [7, 730],
   "people_max": 100000,
   "rule": "A drill is always marked as practice, on the phones and on the screens. Each place counts its people as a number, never by name. How long it took is shown beside the last time, for the place and never for a person."
+ },
+ "visit": {
+  "kinds_near": [
+   "fuel",
+   "charger",
+   "car_wash",
+   "repair",
+   "parking",
+   "hospital",
+   "police"
+  ],
+  "near_most": 5,
+  "near_m": 50000,
+  "recalls_most": 200,
+  "visits_most": 200,
+  "ahead_days": 180,
+  "day_minutes": [
+   0,
+   1439
+  ],
+  "rule": "A maker's recall is kept with its number and where it was read, for the things it is about, until somebody says where and when it was put right. A garage visit is only asked for until the garage itself answers; the garage may offer another time, and the owner says yes or no. Places nearby are looked for from where the thing is, by the straight line, and each look is written down like any other. LynkOmni sells nothing here and puts nobody first for money."
  }
 }

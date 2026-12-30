@@ -4209,6 +4209,20 @@
      "lynkomni": "Every step, only delays and problems, only the delivery itself, or none, without an account",
      "built": true,
      "where": "web/emulators/track-page/app.ts"
+    },
+    {
+     "id": "saved_views",
+     "leader": "Views of the shipment list saved for next time",
+     "lynkomni": "Views and Boards: state, carrier, place and days, always as things stand now; private to its maker, shared only by a manager, and chosen above the list",
+     "built": true,
+     "where": "ts/src/traceviews.ts, ts/src/traceboards.ts (ts/test/traceviews.test.ts)"
+    },
+    {
+     "id": "own_boards",
+     "leader": "Boards the business makes itself",
+     "lynkomni": "A board of up to twelve figures on saved views, worked out each time it is opened; costs only for those who may read costs, currencies never added together, on time only from five trips",
+     "built": true,
+     "where": "ts/src/traceviews.ts, ts/src/traceboards.ts (ts/test/traceviews.test.ts)"
     }
    ],
    "tasks_target": 20,
@@ -4370,6 +4384,27 @@
      "lynkomni": "A pack for the insurer and one for a buyer, each saying what is still missing",
      "built": true,
      "where": "ts/src/guardplus.ts (ts/test/guardplus.test.ts) and ts/src/guardplusview.ts"
+    },
+    {
+     "id": "recalls",
+     "leader": "Recalls by the maker shown for the vehicle",
+     "lynkomni": "Recalls and Garage: number, source and what was put right, with LynkMotion's recalls shown beside the owner's own and never written twice",
+     "built": true,
+     "where": "ts/src/guardvisit.ts, ts/src/guardvisitview.ts (ts/test/guardvisit.test.ts)"
+    },
+    {
+     "id": "garage_visit",
+     "leader": "Booking the garage",
+     "lynkomni": "A time asked for is certain only on the garage's own answer; its other time needs the owner's yes. The booking itself waits for LynkBooking's side",
+     "built": true,
+     "where": "ts/src/guardvisit.ts, ts/src/guardvisitview.ts (ts/test/guardvisit.test.ts)"
+    },
+    {
+     "id": "places_nearby",
+     "leader": "Places nearby such as fuel, a car wash or a hospital",
+     "lynkomni": "The nearest five of seven kinds from where the thing was last seen; each look is written down and nobody is put first for money",
+     "built": true,
+     "where": "ts/src/guardvisit.ts, ts/src/guardvisitview.ts (ts/test/guardvisit.test.ts)"
     }
    ],
    "tasks_target": 20,

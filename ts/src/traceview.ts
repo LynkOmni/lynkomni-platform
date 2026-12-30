@@ -23,7 +23,8 @@ import type { PlShow } from "./placemap.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface TvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; currency: () => string; /** Draws an outside address the way this page may: a link behind the leaving notice, or the address with its QR. */ out?: (href: string, label: string) => string; money?: (minor: number, currency: string) => string; minor?: (typed: string, currency: string) => number | null; /** Where a customer of LynkCRM with this name is, when LynkCRM is there. */ places?: PlaceBook }
-export const TC_PAGES = ["tc_shipments", "tc_windows", "tc_checks", "tc_packing", "tc_claims", "tc_yard", "tc_papers", "tc_costs", "tc_offers", "tc_shared"] as const;
+import { TW_WHY, TraceBoards } from "./traceboards.js";
+export const TC_PAGES = ["tc_shipments", "tc_views", "tc_windows", "tc_checks", "tc_packing", "tc_claims", "tc_yard", "tc_papers", "tc_costs", "tc_offers", "tc_shared"] as const;
 const tvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const TV_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
 const TV_DAY = 86_400, TV_CODE = "K7M4P2";                          // the sample receiver's code; real codes are kept in the cloud, never here
@@ -36,7 +37,7 @@ export class TraceView {
   f: Record<string, string> = {};
   now: number;
   private people: { id: string; role: string }[] = TV_STAFF.map((p) => ({ id: p.id, role: p.role }));
-  private L: LiveTrace; private W: LiveTraceWide; private P!: TracePack; /** The loading doors (ts/src/traceyard.ts). */ Yd!: TraceYardPage; /** Papers, news for people outside, waiting, emissions and figures (ts/src/traceplus.ts). */ Xp!: TracePlusPages;
+  private L: LiveTrace; private W: LiveTraceWide; private P!: TracePack; /** The loading doors (ts/src/traceyard.ts). */ Yd!: TraceYardPage; /** Saved views and boards (ts/src/traceviews.ts). */ Bp!: TraceBoards; /** Papers, news for people outside, waiting, emissions and figures (ts/src/traceplus.ts). */ Xp!: TracePlusPages;
   /** Where the business's places are, and the map they stand on (MAP). */
   private own: PlaceBook | null = null; private get book(): PlaceBook { return this.c.places ?? (this.own ??= new PlaceBook(undefined, mwTown)); }
   private map = new PlaceMap((k, v) => this.t(k, v), "of:tc", "tcMap", () => this.book, () => this.mapWhat());
@@ -45,7 +46,7 @@ export class TraceView {
   private wide(): LiveTraceWide {
     const host: TpHost = { t: this.t, esc: tvEsc, f: this.f, who: () => this.who, staff: () => TV_STAFF.map((p) => [p.id, this.t(p.word)]), now: () => this.now, sample: () => this.sampleOn, field: (...a) => this.field(...a), select: (...a) => this.select(...a), btn: (...a) => this.btn(...a), table: (...a) => this.table(...a), section: (...a) => this.section(...a), none: () => this.none(), top: (p) => this.top(p), said: (r, w) => this.said(r, w),
       money: (n, cur) => this.money(n, cur), minor: (x, cur) => this.c.minor?.(x, cur) ?? (/^\d{1,9}$/.test(x.trim()) ? Number(x.trim()) * 100 : null), cur: () => this.cur(), when: (x) => this.when(x), day: (x) => { const d = tvDay(x); return d === null ? null : d - this.off(); }, way: (x) => this.way(x), pick: (k, l) => this.pickOne(k, l) };
-    this.P = new TracePack(host, this.L); this.Yd = new TraceYardPage(host, this.L, () => this.off()); this.Xp = new TracePlusPages(host, this.L);
+    this.P = new TracePack(host, this.L); this.Yd = new TraceYardPage(host, this.L, () => this.off()); this.Xp = new TracePlusPages(host, this.L); this.Bp = new TraceBoards(host, this.L, this.Xp.X, (l) => this.listOf(l));
     const W = new LiveTraceWide(this.L, (_, typed) => this.sampleOn && typed.trim().toUpperCase() === TV_CODE); W.hand = (id, x) => this.P.hand(id, x); return W;
   }
   /** The goods themselves: packing, seals, papers, claims and recalls (ts/src/tracecare.ts). */
@@ -80,7 +81,7 @@ export class TraceView {
     return `<h1>${tvEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${tvEsc(this.t("tc_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div>${clock}${n}<p class="note">${tvEsc(this.t(`tc_rule_${page.slice(3)}`))}</p>`;
   }
   private said(r: TrRes, word = "acl_ok_kept"): boolean {
-    this.note = r.ok ? { ok: true, text: this.t(word) } : r.why === "not_allowed" ? { ok: false, text: this.t("sd_why_state"), how: this.t("fd_ask_manager") } : { ok: false, text: this.t(TV_WHY[r.why ?? ""] ?? TRP_WHY[r.why ?? ""] ?? TY_WHY[r.why ?? ""] ?? TX_WHY[r.why ?? ""] ?? "sd_why_state", { mark: "{ref}" }) };
+    this.note = r.ok ? { ok: true, text: this.t(word) } : r.why === "not_allowed" ? { ok: false, text: this.t("sd_why_state"), how: this.t("fd_ask_manager") } : { ok: false, text: this.t(TV_WHY[r.why ?? ""] ?? TRP_WHY[r.why ?? ""] ?? TY_WHY[r.why ?? ""] ?? TX_WHY[r.why ?? ""] ?? TW_WHY[r.why ?? ""] ?? "sd_why_state", { mark: "{ref}" }) };
     return r.ok;
   }
   private ref(id: string): string { return this.L.get(id)?.ref ?? ""; }
@@ -92,7 +93,7 @@ export class TraceView {
   // ---- pages -------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
     if (!this.L.shipments.length && page !== "tc_shipments") return `${this.top(page)}<div class="of-empty"><p>${tvEsc(this.t("sd_none"))}</p><p class="note">${tvEsc(this.t("tc_first"))}</p><div class="acl-acts">${this.btn("sample", "so_load_sample", "primary")}</div></div>`;
-    return page === "tc_shipments" ? this.shipmentsPage() : page === "tc_windows" ? this.windowsPage() : page === "tc_checks" ? this.checksPage() : page === "tc_packing" ? this.P.packing() : page === "tc_claims" ? this.P.claims() : page === "tc_yard" ? this.Yd.page() : page === "tc_papers" ? this.Xp.papersPage() : page === "tc_costs" ? this.Xp.costsPage() : page === "tc_offers" ? this.offersPage() : page === "tc_shared" ? this.sharedPage() : "";
+    return page === "tc_shipments" ? this.shipmentsPage() : page === "tc_views" ? this.Bp.page() : page === "tc_windows" ? this.windowsPage() : page === "tc_checks" ? this.checksPage() : page === "tc_packing" ? this.P.packing() : page === "tc_claims" ? this.P.claims() : page === "tc_yard" ? this.Yd.page() : page === "tc_papers" ? this.Xp.papersPage() : page === "tc_costs" ? this.Xp.costsPage() : page === "tc_offers" ? this.offersPage() : page === "tc_shared" ? this.sharedPage() : "";
   }
 
   private tg = new DataGrid("tc", [], 0); private tgWhy: (string | null)[] = [];
@@ -122,10 +123,13 @@ export class TraceView {
     const v = this.L.receiverView(s.id)!, p = s.issues.find((i) => i.ended === null);
     return `${tvEsc(this.stepWord(v.step))}${v.pieces > 1 ? ` · ${v.delivered}/${v.pieces}` : ""}${p ? `<br><strong>${tvEsc(this.t(`tc_p_${p.problem}`))}</strong>` : ""}`;
   }
+  private listOf(l: readonly TrShipment[]): string {
+    const rows = l.map((s) => { const a = this.L.arrival(s.id)!; return [`<strong>${tvEsc(s.ref)}</strong><br><span class="note">${tvEsc(this.way(s))}</span>`, tvEsc(s.legs[0]!.carrier), this.stateCell(s), `${tvEsc(this.when(a.arrive))}<br><span class="note">${tvEsc(this.t(a.from === "arrived" ? "tc_arrived" : a.from === "history" ? "tc_from_past" : "tc_from_plan"))}</span>`, this.btn(`open:${s.id}`, "sd_open", "link")]; });
+    return rows.length ? this.table(["tc_shipment", "tc_carrier", "of_col_state", "tc_arrives", "of_col_action"], rows) : this.none();
+  }
   private shipmentsPage(): string {
-    const rows = this.L.shipments.map((s) => { const a = this.L.arrival(s.id)!; return [`<strong>${tvEsc(s.ref)}</strong><br><span class="note">${tvEsc(this.way(s))}</span>`, tvEsc(s.legs[0]!.carrier), this.stateCell(s), `${tvEsc(this.when(a.arrive))}<br><span class="note">${tvEsc(this.t(a.from === "arrived" ? "tc_arrived" : a.from === "history" ? "tc_from_past" : "tc_from_plan"))}</span>`, this.btn(`open:${s.id}`, "sd_open", "link")]; });
     const add = this.section(this.t("tc_add"), `${this.grid().html(this.c.t, tvEsc, "of:tc:grid", this.tgWhy)}<div class="acl-acts">${this.btn("saveships", "acl_save", "primary")}${this.L.shipments.length ? "" : this.btn("sample", "so_load_sample")}</div>`);
-    return `${this.top("tc_shipments")}${this.open ? this.onePart(this.open) : ""}${rows.length ? this.table(["tc_shipment", "tc_carrier", "of_col_state", "tc_arrives", "of_col_action"], rows) : `<div class="of-empty"><p>${tvEsc(this.t("sd_none"))}</p><p class="note">${tvEsc(this.t("tc_first"))}</p></div>`}${this.map.html()}${add}`;
+    return `${this.top("tc_shipments")}${this.open ? this.onePart(this.open) : ""}${this.L.shipments.length ? `${this.Bp.bar()}${this.listOf(this.Bp.shown())}` : `<div class="of-empty"><p>${tvEsc(this.t("sd_none"))}</p><p class="note">${tvEsc(this.t("tc_first"))}</p></div>`}${this.map.html()}${add}`;
   }
   /** LynkAssist's skill in LynkTrace: why it is late or stuck, and what fits. */
   private help(id: string): string {
@@ -229,7 +233,7 @@ export class TraceView {
     for (const h of [5, 8, 26]) W.offerWindow({ from: t0 + h * H, to: t0 + (h + 2) * H, room: 4, by: "grace" });
     W.pick(b, W.windows[0]!.id); W.wrongNumber("CM-1100"); W.look();
     const big = L.shipments.at(-1)!.id; W.ask({ shipment: big, leg: 0, carriers: ["RoadCo", "SkyCo"], until: t0 + 6 * H, by: "grace" }); this.sampleOffers(W.tenders[0]!);
-    this.P.loadSample(a, b, big); this.Yd.sample(); this.Xp.sample(a, big);
+    this.P.loadSample(a, b, big); this.Yd.sample(); this.Xp.sample(a, big); this.Bp.sample();
     W.share({ what: { from: city(1), to: city(2) }, to: this.t("tc_eg_who"), days: 7, digest: shaHex(sha256(shaUtf8("sample"))), by: "grace" });
   }
   private sampleOffers(x: TwTender): void {
@@ -246,6 +250,7 @@ export class TraceView {
     const m = this.map.act(a, this.who); if (m) { this.note = m.note; return true; }
     if (k === "sample") this.loadSample();
     else if (k === "x") this.Xp.act(p.slice(3).join(":"));
+    else if (k === "w") this.Bp.act(p.slice(3).join(":"));
     else if (k === "tick") this.now += Number(v);
     else if (k === "grid") { const n = this.grid().act(p.slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "saveships") this.saveShipments();

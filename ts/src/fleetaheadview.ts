@@ -22,7 +22,7 @@ export class FleetAheadView {
   /** `work`: the work orders still open, so a warranty that may pay for one is named before the garage is paid. */
   constructor(private h: FvHost, private work: () => FmoWork[]) { this.A = new LiveFleetAhead(h.motion(), () => h.offset()); }
   private t = (k: string, v?: Record<string, string | number>): string => this.h.t(k, v);
-  private get E(): LiveFleetAhead { if (this.A.M !== this.h.motion()) this.fresh(); return this.A; }
+  get E(): LiveFleetAhead { if (this.A.M !== this.h.motion()) this.fresh(); return this.A; }
   fresh(): void { this.A = new LiveFleetAhead(this.h.motion(), () => this.h.offset()); this.f = {}; this.plan = null; }
 
   private btn(act: string, w: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:dv:ah:${favEsc(act)}">${favEsc(this.t(w))}</button>`; }

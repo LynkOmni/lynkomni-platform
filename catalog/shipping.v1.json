@@ -270,5 +270,31 @@
   "moves_max": 3,
   "min_history": 5,
   "rule": "A loading door takes one truck at a time, only loads it is made for, inside its hours, with time between two trucks. How long a visit takes comes from the business's own minutes for each door and pallet. A truck keeps its time for half an hour; after that the time is free for others, but the truck is never sent away: it waits for the next place that fits. Who is next is a suggestion; passing somebody by needs a reason. A carrier books and moves only its own visits and sees only free times, never who else comes. Waiting is counted from the later of the arrival and the booked time, because coming early is nobody's delay. A door that closes moves nobody by itself: the visits it hits are shown to a person. Cold goods that wait too long are an alert. No number plate and no driver's name is kept here."
+ },
+ "views": {
+  "states": [
+   "on_way",
+   "late",
+   "problem",
+   "waiting",
+   "delivered"
+  ],
+  "views_most": 50,
+  "boards_most": 20,
+  "tiles_most": 12,
+  "days_most": 90,
+  "figures": [
+   "count",
+   "pieces",
+   "late",
+   "problems",
+   "on_time",
+   "co2",
+   "waiting_cost"
+  ],
+  "money": [
+   "waiting_cost"
+  ],
+  "rule": "A view is a way of looking at the list, never a copy of it: it always shows how things stand now. It belongs to whoever made it; an owner or a manager may share it with the others. A board is a set of figures, each of one view, worked out again every time it is opened. What somebody may not see is not on their board. A share of on time shows only from five journeys up."
  }
 }

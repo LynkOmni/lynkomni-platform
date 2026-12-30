@@ -57,6 +57,8 @@ export class DriveView {
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   get X(): LiveCoach { return this.C; }
   get motion(): LiveMotion { return this.M; }
+  /** The recalls written down in LynkMotion, one line for each vehicle, for LynkGuard to show and never to change. */
+  recalls(): { ref: string; what: string; source: string; unit: string; day: string; fixed: { day: string; garage: string } | null }[] { return this.ahead.E.recalls.flatMap((r) => r.units.map((u) => ({ ref: r.ref, what: r.what, source: "LynkMotion", unit: this.M.units.find((x) => x.id === u.unit)?.name ?? "", day: "", fixed: u.fixed }))).filter((r) => r.unit); }
   reset(): void { this.note = null; }
 
   // ---- parts -------------------------------------------------------------------------------------------------------------------
