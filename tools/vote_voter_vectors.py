@@ -7,17 +7,29 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from core import vote_crypto as V, vote_voter as R  # noqa: E402
+from core import vote_ballot as BL  # noqa: E402
 from tools.vote_vectors import hx  # noqa: E402
 
 OUT = os.path.join(ROOT, "contract", "vectors", "vote-voter.v1.json")
 HOST = os.path.join(ROOT, "ts", "src", "votehost.generated.ts")
 
 
+def ballots():
+    """core/vote_ballot.py and ts/src/voteballot.ts: contests, how many may be chosen, and what stands beside the names."""
+    names = ["Ama", "bola", "Chidi"]; q = lambda method, **k: {"method": method, "candidates": names, **k}
+    nums = [q(m, least=a, most=b) for m in ("approval", "stv", "plurality") for a, b in ((None, None), (1, 2), (2, 2), (3, 2), (0, 1), (None, 4), (2, None))]
+    cons = [q("plurality"), q("plurality", blank=True), q("approval"), q("approval", least=2, most=2), q("approval", least=2, blank=True), q("irv"), q("irv", most=2), q("irv", least=2, most=3, blank=True), q("score"), q("score", top=3), q("cumulative", points=5), q("majority_judgment"), q("quadratic")]
+    two = [{"candidates": names}, {"candidates": names[:2]}]
+    shows = [[{}, {"title": "Fee"}], [{}, {}], [{}], [{"words": "x" * 1501, "order": "loud"}, {"title": "Fee", "names": [{}, {}, {}]}], [{"names": [{"about": "Baker", "photo": "a"}, {"about": "Farmer"}]}, {"title": "Fee", "note": " "}], [{"names": [{"about": "é" * 601, "video": "http://x.example"}, {"video": "https://video.example/ama", "paper": {"name": "p" * 121, "file": "f"}}]}, {"title": "Fee"}]]
+    return {"numbers": [{"q": x, "why": BL.number_problem(x)} for x in nums], "contests": [{"q": x, "expect": BL.contest(x, "q2")} for x in cons], "many": [{"q": x, "n": n, "expect": BL.too_few_or_many(x, n)} for x in (q("approval"), q("approval", least=2), q("approval", most=1, blank=True)) for n in (0, 1, 2)],
+            "two": two, "shows": [{"show": x, "problems": BL.show_problems(x, two), "unequal": BL.unequal(x, two)} for x in shows], "standing": [{"way": w, "expect": BL.standing(names, w, "a", R.order)} for w in (None, "each", "alphabet", "fixed")], "names": names}
+
+
 def build():
     looks = []
     for ballot, marks, kw in [("choose", [1], {}), ("choose", [], {}), ("choose", [], {"blank": True}), ("choose", [0, 1], {}), ("choose", [3], {}), ("choose", [1, 1], {}), ("approve", [0, 2], {}), ("approve", [], {}),
                               ("rank", [2, 0, 1], {}), ("rank", [1], {}), ("rank", [1, 1], {}), ("rank", [], {}), ("points", {0: 2, 2: 1}, {}), ("points", {0: 2}, {}), ("points", {0: 4}, {}), ("points", {0: 60, 1: 40}, {"points": 100}),
-                              ("scores", {0: 5, 1: 0, 2: 3}, {}), ("scores", {0: 5}, {}), ("scores", {}, {}), ("scores", {0: 6}, {}), ("grades", {0: 6, 1: 1, 2: 1}, {"top": 6}), ("credits", {0: 3}, {}), ("credits", {0: 4}, {}), ("scores", {0: -1}, {})]:
+                              ("scores", {0: 5, 1: 0, 2: 3}, {}), ("scores", {0: 5}, {}), ("scores", {}, {}), ("scores", {0: 6}, {}), ("grades", {0: 6, 1: 1, 2: 1}, {"top": 6}), ("credits", {0: 3}, {}), ("credits", {0: 4}, {}), ("scores", {0: -1}, {}), ("approve", [0], {"least": 2, "most": 2}), ("approve", [0, 1], {"least": 2, "most": 2}), ("approve", [0, 1, 2], {"most": 2}), ("approve", [], {"least": 1}), ("approve", [], {"least": 1, "blank": True}), ("rank", [2], {"least": 2}), ("rank", [2, 1], {"least": 2, "most": 2})]:
         looks.append({"ballot": ballot, "marks": marks if isinstance(marks, list) else {str(k): v for k, v in marks.items()}, "rules": kw, "expect": R.look(ballot, 3, marks, **kw)})
     names = ["Amina", "Bruno", "Chloé", "Dina"]
     orders = [{"seed": s, "expect": R.order(names, s)} for s in ("a", "b", "c")]
@@ -26,7 +38,7 @@ def build():
     b = R.locked_with("seed-1", h, vid, [con, {**con, "id": "two"}], [[0, 1, 0], [0, 0, 0]]); pub = V.public_ballot(b); two = [con, {**con, "id": "two"}]
     sheet = R.make_sheet(h, vid, con, "S-1", V.seeded_rng("sheet"))
     groups = [{"counts": c, "expect": R.groups_shown(c)} for c in ({"a": 9, "b": 5}, {"a": 9, "b": 4}, {"a": 9, "b": 4, "c": 6}, {"a": 9, "b": 4, "c": 3}, {"a": 4}, {"a": 9, "b": 0})]
-    return {"looks": looks, "names": names, "orders": orders, "windows": windows, "key": format(h, "x"), "vote_id": vid, "contests": two, "seed": "seed-1", "print": R.ballot_print(pub), "first": hx(pub[0]["cts"]), "ballot": hx([{"contest": c["contest"], "cts": c["cts"]} for c in pub]),
+    return {"ballots": ballots(), "looks": looks, "names": names, "orders": orders, "windows": windows, "key": format(h, "x"), "vote_id": vid, "contests": two, "seed": "seed-1", "print": R.ballot_print(pub), "first": hx(pub[0]["cts"]), "ballot": hx([{"contest": c["contest"], "cts": c["cts"]} for c in pub]),
             "read": R.read_test("seed-1", h, vid, two, pub), "sheet": {"seed": "sheet", "id": "S-1", "paper": sheet["paper"], "prints": [r["print"] for r in sheet["rows"]], "sealed": [r["sealed"] for r in sheet["rows"]]},
             "groups": groups, "talk": R.equal_space({"for": ["1", "2", "3", "4"], "against": ["5", "6"]}, 7), "shares": [[c, t, R.share_bp(c, t)] for c, t in ((1, 3), (2, 3), (0, 0), (1, 2), (5, 5), (1, 8))]}
 

@@ -41,3 +41,15 @@ test("voting sheets are made by one person and given by another, and a PIN leave
   // RFC 7914, second and third checks
   assert.equal(voScrypt("pleaseletmein", new TextEncoder().encode("SodiumChloride"), hmacSha256), "7023bdcb3afd7348461c06cd81fd38ebfda8fbba904f8e3ea9b543f6545da1f2d5432955613f0fcf62d49705242a9af9e61e85dc0d651e40dfcf017b45575887");
 });
+
+test("several questions on one ballot are locked, opened and counted each by its own rule, with what stands beside the names looked at first", () => {
+  const E = new LiveElections(seededRng("many")), more = [{ method: "yes_no", candidates: ["Yes", "No"], blank: true }, { method: "approval", candidates: ["Park", "Well", "Road"], least: 1, most: 2 }, { method: "irv", candidates: ["Red", "Blue", "Green"] }];
+  const s = S({ phones: false, more, show: [{}, { title: "Raise the fee?" }, { title: "Two works" }, { title: "Colour" }] }), r = E.create("owner", "Olga", s), id = "id" in r ? r.id : "", v = E.votes.get(id)!; assert.equal(E.contests(v).length, 4);
+  assert.deepEqual(E.create("owner", "Olga", S({ more, show: [{}] })), { why: "show_number" }); assert.deepEqual(E.create("owner", "Olga", S({ more: more.slice(0, 1), show: [{}, {}] })), { why: "show_title" }); assert.deepEqual(E.create("owner", "Olga", S({ show: [{ names: [{ video: "nowhere" }] }] })), { why: "show_video" });
+  assert.deepEqual(E.create("owner", "Olga", S({ more: Array.from({ length: 20 }, () => more[0]!) })), { why: "many_questions" }); assert.ok(E.look(id, 0).every((f) => f.what !== "number_wrong")); assert.equal(E.change(id, "owner", { ...s, more: [more[0]!, { ...more[1]!, most: 9 }, more[2]!] }), null); assert.ok(E.look(id, 0).some((f) => f.what === "number_wrong")); assert.equal(E.change(id, "owner", s), null);
+  E.addVoters(id, "owner", roll(5)); E.setTrustees(id, "owner", ["R", "S", "T"]); [1, 2, 3].forEach((i) => E.makePart(id, i)); const t = E.test(id, "owner"); assert.ok("right" in t && t.right); assert.equal(E.lockRoll(id, "owner"), null); assert.equal(E.makeSheets(id, "owner", "Uma", 1), "no_phones"); assert.equal(E.open(id, "owner", 0), null);
+  // main: Ama 3, Bola 2. Fee: yes 2, no 1, blank 2. Works: Park 4, Well 4, Road 2. Colour: Red 2, Blue 2, Green 1 first; Green goes to Blue: Blue 3 of 5
+  const n = v.choices.length, main = (k: number): number[] => Array.from({ length: n }, (_, i) => (i === k ? 1 : 0)), votes: number[][][] = [[main(0), [1, 0], [1, 1, 0], [1, 2, 3]], [main(0), [1, 0], [1, 1, 0], [1, 3, 2]], [main(0), [0, 1], [1, 0, 1], [2, 1, 3]], [main(1), [0, 0], [1, 1, 0], [3, 1, 2]], [main(1), [0, 0], [0, 1, 1], [3, 2, 1]]];
+  votes.forEach((x, i) => E.sampleVote(id, v.roll[i]!.ref, x)); assert.equal(E.close(id, "owner", v.closes), null); E.openPart(id, 1); E.openPart(id, 2); assert.equal(E.count(id), null);
+  const q = v.result!.questions!; assert.deepEqual([q[0]!.totals![v.choices[0]!], q[0]!.totals![v.choices[1]!]], [3, 2]); assert.deepEqual([q[1]!.totals, q[1]!.blank], [{ Yes: 2, No: 1 }, 2]); assert.deepEqual(q[2]!.totals, { Park: 4, Well: 4, Road: 2 }); assert.deepEqual(q[3]!.winners, ["Blue"]);
+});

@@ -521,14 +521,96 @@
  "desk": {
   "agreed": "VOTE UPDATE 68.14, build section 14 (lane M3): the organiser's side.",
   "rule": "Before a vote opens, the organiser sees everything that would make it wrong or unfair, worked out by core/vote_desk.py and ts/src/votedesk.ts (python3 tools/vote_desk_vectors.py after a change). An error stops the opening; a warning is shown and the organiser decides. The organisation's own by-laws and the law decide; LynkOmni gives no legal advice.",
-  "errors": ["few_choices", "same_choice", "closes_first", "opened_late", "empty_roll", "same_ref", "few_trustees", "same_trustee", "threshold", "candidate_trustee", "same_giver", "phone_one_choice", "over_plan"],
-  "warnings": ["short_notice", "low_quorum", "weak_majority", "short_window", "no_contact", "same_contact", "small_group", "share_shows", "not_tested"],
+  "errors": [
+   "few_choices",
+   "same_choice",
+   "number_wrong",
+   "closes_first",
+   "opened_late",
+   "empty_roll",
+   "same_ref",
+   "few_trustees",
+   "same_trustee",
+   "threshold",
+   "candidate_trustee",
+   "same_giver",
+   "phone_one_choice",
+   "over_plan"
+  ],
+  "warnings": [
+   "unequal_words",
+   "short_notice",
+   "low_quorum",
+   "weak_majority",
+   "short_window",
+   "no_contact",
+   "same_contact",
+   "small_group",
+   "share_shows",
+   "not_tested"
+  ],
   "short_window_hours": 24,
-  "majority_order": ["simple", "absolute", "two_thirds"],
+  "majority_order": [
+   "simple",
+   "absolute",
+   "two_thirds"
+  ],
   "test": "The test runs the real way on a key made for the test only: one ballot for each choice and one more for the first, locked, checked, added up unopened and opened by a threshold. The first choice must have 2 and every other 1. It never touches the vote's own key or list.",
-  "states": ["set_up", "ready", "open", "closed", "counted", "certified"],
-  "roles": {"organiser": ["owner", "manager"], "certify": ["owner", "manager"]},
+  "states": [
+   "set_up",
+   "ready",
+   "open",
+   "closed",
+   "counted",
+   "certified"
+  ],
+  "roles": {
+   "organiser": [
+    "owner",
+    "manager"
+   ],
+   "certify": [
+    "owner",
+    "manager"
+   ]
+  },
   "two_people": "The person who set the vote up never certifies its result alone: someone else does. Closing later than announced needs a reason and a second person; closing earlier is never offered while the vote is open.",
   "sheets_at_once": 20
+ },
+ "ballot": {
+  "agreed": "Every option on screen (owner, 29 December 2026), LynkVote piece 1.",
+  "rule": "One ballot may hold several questions. Each is locked, proven and counted by itself, under one receipt; nothing says how the answers of one voter belong together. The organiser says how many may be chosen, and the ballot's own proof holds every voter to it. Words, a photo, a video address and a paper are for everybody alike: the same room and the same length, and the organiser is told when one candidate has less than the others. What a ballot shows never changes while voting is open. Names stand in a different order for each voter unless the organiser chooses otherwise.",
+  "most_questions": 20,
+  "longest": {
+   "title": 160,
+   "words": 1500,
+   "note": 1500,
+   "about": 600,
+   "paper": 120
+  },
+  "order_ways": [
+   "each",
+   "alphabet",
+   "fixed"
+  ],
+  "parts": [
+   "about",
+   "photo",
+   "video",
+   "paper"
+  ],
+  "pictures": {
+   "question": "cover",
+   "choice": "avatar"
+  },
+  "paper_types": [
+   "pdf"
+  ],
+  "own_number": {
+   "ballots": [
+    "approve",
+    "rank"
+   ]
+  }
  }
 }

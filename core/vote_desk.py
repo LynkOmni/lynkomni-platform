@@ -28,6 +28,12 @@ def look(vote, roll, bylaws, now, plan_most=None):
     named = [x for x in ch if _key(x)]
     if len(named) < 2: say("few_choices", len(named))
     if _same(named): say("same_choice", _same(named))
+    for q in vote.get("more") or []:                                                                    # each further question is looked at like the first
+        mine = [x for x in q["choices"] if _key(x)]
+        if len(mine) < 2: say("few_choices", len(mine))
+        if _same(mine): say("same_choice", out.get("same_choice", 0) + _same(mine))
+    if vote.get("numbers_wrong"): say("number_wrong", vote["numbers_wrong"])
+    if vote.get("unequal"): say("unequal_words", vote["unequal"])
     if vote["closes"] <= vote["opens"]: say("closes_first")
     elif vote["closes"] - vote["opens"] < DESK["short_window_hours"] * 3600: say("short_window", (vote["closes"] - vote["opens"]) // 3600)
     if vote["closes"] <= now and "closes_first" not in out: say("opened_late")
@@ -37,11 +43,11 @@ def look(vote, roll, bylaws, now, plan_most=None):
     if len(tr) < REG["trustees"]["min"]: say("few_trustees", REG["trustees"]["min"] - len(tr))
     if _same(tr): say("same_trustee", _same(tr))
     if not len(tr) // 2 < vote["threshold"] <= len(tr): say("threshold", len(tr) // 2 + 1)
-    both = len(set(tr) & {_key(x) for x in ch})
+    both = len(set(tr) & {_key(x) for x in [*ch, *(c for q in vote.get("more") or [] for c in q["choices"])]})
     if both: say("candidate_trustee", both)
     phone = any(w in REG["voter"]["phone"]["ways"] for w in vote["ways"])
     if phone and _key(vote.get("maker")) and _key(vote.get("maker")) == _key(vote.get("giver")): say("same_giver")
-    if phone and vote["ballot"] not in REG["voter"]["phone"]["methods"]: say("phone_one_choice")
+    if phone and (vote.get("more") or vote["ballot"] not in REG["voter"]["phone"]["methods"]): say("phone_one_choice")
     if plan_most is not None and len(roll) > plan_most: say("over_plan", len(roll) - plan_most)
     if bylaws:
         days = max(0, vote["opens"] - now) // 86400

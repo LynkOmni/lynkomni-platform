@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { seededRng } from "../src/votecrypto.js";
 import type { Contest, LockedContest } from "../src/votecrypto.js";
 import { vvEqual, vvGroups, vvLockedWith, vvLook, vvMakeSheet, vvOpenNumber, vvOrder, vvPrint, vvReadTest, vvSeed, vvShareBp, vvSheetPrint, vvWindow } from "../src/votevoter.js";
+import { vbContest, vbFewOrMany, vbNumberProblem, vbShowProblems, vbStanding, vbUnequal } from "../src/voteballot.js";
 import type { VvBallot, VvMarks, VvRules } from "../src/votevoter.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/vote-voter.v1.json", import.meta.url), "utf8")) as {
@@ -22,4 +23,9 @@ test("a ballot locked with one seed is the same everywhere, and a second device 
 test("a code sheet is the same everywhere, and its check number opens only with its own code", () => {
   const s = vvMakeSheet(h, V.vote_id, one, V.sheet.id, seededRng(V.sheet.seed)); assert.deepEqual(s.paper.map((p) => [p.code, p.check]), V.sheet.paper.map((p) => [p.code, p.check])); assert.deepEqual(s.rows.map((r) => r.print), V.sheet.prints); assert.deepEqual(s.rows.map((r) => r.sealed), V.sheet.sealed);
   for (const p of s.paper) { const row = s.rows.find((r) => r.print === vvSheetPrint(V.vote_id, V.sheet.id, p.code.toLowerCase()))!; assert.equal(vvOpenNumber(V.vote_id, V.sheet.id, p.code, row.sealed), p.check); }
+});
+
+test("the device and the reference agree on several questions, how many may be chosen, and what stands beside the names", () => {
+  const B = (V as unknown as { ballots: any }).ballots; for (const x of B.numbers) assert.equal(vbNumberProblem(x.q), x.why, JSON.stringify(x.q)); for (const x of B.contests) assert.deepEqual(vbContest(x.q, "q2"), x.expect); for (const x of B.many) assert.equal(vbFewOrMany(x.q, x.n), x.expect);
+  for (const x of B.shows) { assert.deepEqual(vbShowProblems(x.show, B.two), x.problems); assert.equal(vbUnequal(x.show, B.two), x.unequal); } for (const x of B.standing) assert.deepEqual(vbStanding(B.names, x.way ?? undefined, "a", vvOrder), x.expect);
 });

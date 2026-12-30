@@ -9,16 +9,19 @@ import { DESK, vgKey, vgLater, vgLook, vgStops, vgTestChoices, vgTestRight } fro
 import type { VgFound, VgLaw } from "./votedesk.js";
 import { VOTE } from "./vote.generated.js";
 import { VOTER, vvGroups, vvSeal, vvShareBp, vvSheetPrint } from "./votevoter.js";
+import { VBALLOT, vbContest, vbNumberProblem, vbShowProblems, vbUnequal } from "./voteballot.js";
+import type { VbQuestion, VbShow } from "./voteballot.js";
 import { sha256 } from "./sha256.js";
 
 export type VgState = "set_up" | "ready" | "open" | "closed" | "counted" | "certified";
 export interface VgRow { ref: string; name: string; contact: string; group: string; weight: number }
-export interface VgSetup { title: string; method: string; choices: string[]; seats: number; blank: boolean; again: boolean; pressure: boolean; majority: string; quorum_bp: number | null; opens: number; closes: number; phones: boolean }
+export interface VgSetup { title: string; method: string; choices: string[]; seats: number; blank: boolean; again: boolean; pressure: boolean; majority: string; quorum_bp: number | null; opens: number; closes: number; phones: boolean; /** how many may be chosen, the further questions of the same ballot, and what stands beside the questions and names */ least?: number | null; most?: number | null; more?: VgAsk[]; show?: VbShow[] }
+export type VgAsk = Pick<VbQuestion, "method" | "seats" | "least" | "most" | "blank" | "majority"> & { candidates: string[] }
 export interface VgTrustee { index: number; name: string; part: Part | null; opened: Partial[] | null }
 export interface VgPaper { number: string; pins: string[]; paper: { option: number | null; code: string; check: string }[] }
 export interface VgSheet { number: string; ref: string | null; stopped: boolean }
-export interface VgResult { totals?: Record<string, number>; winners?: string[]; seats?: Record<string, number>; passed?: boolean; reason?: string; blank?: number; spoilt?: number }
-export interface VgElection extends VgSetup { id: string; by: string; state: VgState; roll: VgRow[]; trustees: VgTrustee[]; threshold: number; tested: string | null; maker: string | null; giver: string | null; sheets: Map<string, VgSheet>; voted: Set<string>; sum: Ct[]; rows: number[][] | null; result: VgResult | null; asked: { by: string; closes: number; reason: string } | null; reminded: number; certifiedBy: string | null; closedAt: number | null }
+export interface VgResult { totals?: Record<string, number>; winners?: string[]; seats?: Record<string, number>; passed?: boolean; reason?: string; blank?: number; spoilt?: number; questions?: VgResult[] }
+export interface VgElection extends VgSetup { id: string; by: string; state: VgState; roll: VgRow[]; trustees: VgTrustee[]; threshold: number; tested: string | null; maker: string | null; giver: string | null; sheets: Map<string, VgSheet>; voted: Set<string>; /** for each question: the running sum, or the ballots of a question that is counted by its order */ sum: Ct[][]; rows: number[][][]; result: VgResult | null; asked: { by: string; closes: number; reason: string } | null; reminded: number; certifiedBy: string | null; closedAt: number | null }
 type No = string | null;
 const voUtf = (s: string): Uint8Array => new TextEncoder().encode(s);
 
@@ -57,23 +60,36 @@ export class LiveElections {
   constructor(private readonly rng: Rng = realRng(), readonly plan: number | null = null) {}
   private static lead(role: string): boolean { return (DESK.roles.organiser as readonly string[]).includes(role); }
   setLaw(kind: string): void { const t = (VOTE.governance.templates as Record<string, VgLaw>)[kind]; this.law = t ? { kind, rules: t } : null; }
-  contest(v: VgElection): Contest { const n = v.choices.length; return voBallot(v.method) === "approve" ? { id: "main", options: n, values: [0, 1], totals: Array.from({ length: n + 1 }, (_, i) => i) } : { id: "main", options: n, values: [0, 1], totals: v.blank ? [0, 1] : [1] }; }
+  /** The questions of one ballot: the first from the vote itself, then the others. */
+  questions(v: Pick<VgElection, "method" | "choices" | "seats" | "blank" | "majority" | "least" | "most" | "more">): (VbQuestion & { sum: boolean })[] {
+    const one = (q: VbQuestion): VbQuestion & { sum: boolean } => ({ ...q, sum: (VOTE.methods as Record<string, { secret_count: string }>)[q.method]?.secret_count === "homomorphic" });
+    return [one({ id: "main", method: v.method, candidates: v.choices, seats: v.seats, blank: v.blank, majority: v.majority, least: v.least ?? null, most: v.most ?? null }), ...(v.more ?? []).map((q, i) => one({ id: `q${i + 2}`, seats: 1, blank: false, majority: "simple", ...q }))];
+  }
+  contests(v: VgElection): Contest[] { return this.questions(v).map((q) => vbContest(q, q.id)); }
+  contest(v: VgElection): Contest { return this.contests(v)[0]!; }
 
   // ---- setting up
   create(role: string, by: string, s: VgSetup): { id: string } | { why: string } {
-    if (!LiveElections.lead(role)) return { why: "role" }; if (s.title.trim().length < 3) return { why: "title" };
-    const id = `v${++this.n}`; this.votes.set(id, { ...s, choices: s.choices.map((x) => x.trim()).filter(Boolean), id, by, state: "set_up", roll: [], trustees: [], threshold: 0, tested: null, maker: null, giver: null, sheets: new Map(), voted: new Set(), sum: [], rows: voBallot(s.method) === "rank" ? [] : null, result: null, asked: null, reminded: 0, certifiedBy: null, closedAt: null }); return { id };
+    if (!LiveElections.lead(role)) return { why: "role" }; if (s.title.trim().length < 3) return { why: "title" }; const bad = this.showBad(s) ?? this.moreBad(s); if (bad) return { why: bad };
+    const id = `v${++this.n}`; this.votes.set(id, { ...s, id, by, state: "set_up", roll: [], trustees: [], threshold: 0, tested: null, maker: null, giver: null, sheets: new Map(), voted: new Set(), sum: [], ...this.tidy(s), rows: [], result: null, asked: null, reminded: 0, certifiedBy: null, closedAt: null }); return { id };
   }
-  change(id: string, role: string, s: VgSetup): No { const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "set_up" && v.state !== "ready") return "locked"; if (s.title.trim().length < 3) return "title"; if (v.sheets.size && this.what(v) !== [s.method, ...s.choices].join("\n")) return "sheets_made"; Object.assign(v, s, { choices: s.choices.map((x) => x.trim()).filter(Boolean), rows: voBallot(s.method) === "rank" ? [] : null }); return null; }
-  private what(v: VgElection): string { return [v.method, ...v.choices].join("\n"); }
+  /** What stands beside the questions and names, looked at before it is kept. */
+  private showBad(s: VgSetup): No { if (!s.show) return null; const t = this.tidy(s), p = vbShowProblems(s.show, [{ candidates: t.choices }, ...(t.more ?? [])])[0]; return p ? `show_${p[2] === "title" ? "title" : p[3] === "long" ? "long" : p[2] === "video" ? "video" : "number"}` : null; }
+  private moreBad(s: VgSetup): No { return (s.more ?? []).length >= VBALLOT.most_questions ? "many_questions" : null; }
+  change(id: string, role: string, s: VgSetup): No { const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "set_up" && v.state !== "ready") return "locked"; if (s.title.trim().length < 3) return "title"; const bad = this.showBad(s) ?? this.moreBad(s); if (bad) return bad; if (v.sheets.size && this.what(v) !== this.what({ ...s, ...this.tidy(s) })) return "sheets_made"; Object.assign(v, s, this.tidy(s)); return null; }
+  private tidy(s: VgSetup): Pick<VgSetup, "choices" | "more"> { const c = (l: readonly string[]): string[] => l.map((x) => x.trim()).filter(Boolean); return { choices: c(s.choices), more: (s.more ?? []).map((q) => ({ ...q, candidates: c(q.candidates) })) }; }
+  private what(v: Pick<VgSetup, "method" | "choices" | "more">): string { return [v.method, ...v.choices, ...(v.more ?? []).flatMap((q) => [q.method, ...q.candidates])].join("\n"); }
   isTested(v: VgElection): boolean { return v.tested === this.what(v); }
-  look(id: string, now: number): VgFound[] { const v = this.votes.get(id)!; return vgLook({ choices: v.choices, ballot: voBallot(v.method), quorum_bp: v.quorum_bp, majority: v.majority, opens: v.opens, closes: v.closes, ways: v.phones ? ["online_link", ...VOTER.phone.ways] : ["online_link"], trustees: v.trustees.map((t) => t.name), threshold: v.threshold, maker: v.maker, giver: v.giver, tested: this.isTested(v) }, v.roll, this.law?.rules ?? null, now, this.plan); }
+  look(id: string, now: number): VgFound[] { const v = this.votes.get(id)!; const qs = this.questions(v); return vgLook({ more: qs.slice(1).map((q) => ({ choices: q.candidates })), numbers_wrong: qs.filter((q) => vbNumberProblem(q)).length, unequal: v.show ? vbUnequal(v.show, qs) : 0, choices: v.choices, ballot: voBallot(v.method), quorum_bp: v.quorum_bp, majority: v.majority, opens: v.opens, closes: v.closes, ways: v.phones ? ["online_link", ...VOTER.phone.ways] : ["online_link"], trustees: v.trustees.map((t) => t.name), threshold: v.threshold, maker: v.maker, giver: v.giver, tested: this.isTested(v) }, v.roll, this.law?.rules ?? null, now, this.plan); }
   /** The real way on a key made for this test only; nothing of it touches the vote. */
   test(id: string, role: string): { right: boolean; totals: number[] } | { why: string } {
-    const v = this.votes.get(id)!, n = v.choices.length, tid = `test-${id}`, k = Math.max(v.threshold, 2), of = Math.max(v.trustees.length, VOTE.trustees.min); if (!LiveElections.lead(role)) return { why: "role" }; if (n < 2) return { why: "few_choices" }; if (v.state !== "set_up" && v.state !== "ready") return { why: "locked" };
-    const parts = Array.from({ length: of }, (_, i) => trusteePart(i + 1, k, this.rng, tid)), pubs = parts.map((p) => p.public), h = jointKey(pubs), con: Contest = { id: "main", options: n, values: [0, 1], totals: [1] }, js = Array.from({ length: k }, (_, i) => i + 1);
-    const made = vgTestChoices(n).map((i) => publicBallot(lockBallot(h, tid, [con], [Array.from({ length: n }, (_, c) => (c === i ? 1 : 0))], this.rng))), fit = checkBallot(h, tid, [con], made[made.length - 1]!) && !checkBallot(h, `${tid}-other`, [con], made[0]!);
-    const totals = Array.from({ length: n }, (_, i) => { const ct = multiply(made.map((b) => b[0]!.cts[i]!)); return combine(ct, js.map((j) => partialOpen(j, parts.reduce((a, p) => (a + shareFor(p, j)) % VC_Q, 0n), ct, this.rng, `${tid}:${i}`)), made.length); }), right = fit && vgTestRight(totals); v.tested = right ? this.what(v) : null; return { right, totals };
+    const v = this.votes.get(id)!, qs = this.questions(v), tid = `test-${id}`, k = Math.max(v.threshold, 2), of = Math.max(v.trustees.length, VOTE.trustees.min); if (!LiveElections.lead(role)) return { why: "role" }; if (qs.some((q) => q.candidates.length < 2)) return { why: "few_choices" }; if (v.state !== "set_up" && v.state !== "ready") return { why: "locked" };
+    const parts = Array.from({ length: of }, (_, i) => trusteePart(i + 1, k, this.rng, tid)), pubs = parts.map((p) => p.public), h = jointKey(pubs), js = Array.from({ length: k }, (_, i) => i + 1);
+    const one = (q: { id: string; candidates: readonly string[] }): { fit: boolean; totals: number[] } => {
+      const n = q.candidates.length, con: Contest = { id: q.id, options: n, values: [0, 1], totals: [1] }, made = vgTestChoices(n).map((i) => publicBallot(lockBallot(h, tid, [con], [Array.from({ length: n }, (_, c) => (c === i ? 1 : 0))], this.rng)));
+      return { fit: checkBallot(h, tid, [con], made[made.length - 1]!) && !checkBallot(h, `${tid}-other`, [con], made[0]!), totals: Array.from({ length: n }, (_, i) => { const ct = multiply(made.map((b) => b[0]!.cts[i]!)); return combine(ct, js.map((j) => partialOpen(j, parts.reduce((a, p) => (a + shareFor(p, j)) % VC_Q, 0n), ct, this.rng, `${tid}:${i}`)), made.length); }) };
+    };
+    const all = qs.map(one), totals = all[0]!.totals, right = all.every((x) => x.fit && vgTestRight(x.totals)); v.tested = right ? this.what(v) : null; return { right, totals };
   }
 
   // ---- the voters
@@ -96,7 +112,7 @@ export class LiveElections {
 
   // ---- voting sheets: made by one person, given by another
   makeSheets(id: string, role: string, by: string, n: number): VgPaper[] | string {
-    const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (!v.phones) return "no_phones"; if (voBallot(v.method) !== "choose") return "phone_one_choice"; if (!this.hasKey(v)) return "key_first"; if (v.state !== "ready" && v.state !== "open") return "roll_first";
+    const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (!v.phones) return "no_phones"; if (voBallot(v.method) !== "choose" || (v.more ?? []).length) return "phone_one_choice"; if (!this.hasKey(v)) return "key_first"; if (v.state !== "ready" && v.state !== "open") return "roll_first";
     if (v.giver && vgKey(v.giver) === vgKey(by)) return "same_giver"; if (v.maker && vgKey(v.maker) !== vgKey(by)) return "one_maker"; if (!Number.isSafeInteger(n) || n < 1 || n > DESK.sheets_at_once) return "sheets_many"; v.maker = by; const h = this.key(v), con = this.contest(v), out: VgPaper[] = [];
     while (out.length < n) { const number = String(this.rng() % 10n ** BigInt(VOTER.phone.number_digits)).padStart(VOTER.phone.number_digits, "0"); if (v.sheets.has(number)) continue; out.push(voPhoneSheet(h, id, con, number, this.rng, v.pressure).made); v.sheets.set(number, { number, ref: null, stopped: false }); } return out;
   }
@@ -107,13 +123,16 @@ export class LiveElections {
   stopSheet(id: string, number: string): No { const s = this.votes.get(id)!.sheets.get(number); if (!s) return "no_sheet"; s.stopped = true; return null; }
 
   // ---- while it is open
-  open(id: string, role: string, now: number): No { const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "ready") return "roll_first"; if (!this.hasKey(v)) return "key_first"; if (vgStops(this.look(id, now)).length) return "not_ready"; v.state = "open"; v.sum = v.choices.map(() => [1n, 1n] as Ct); return null; }
+  open(id: string, role: string, now: number): No { const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "ready") return "roll_first"; if (!this.hasKey(v)) return "key_first"; if (vgStops(this.look(id, now)).length) return "not_ready"; v.state = "open"; const qs = this.questions(v); v.sum = qs.map((q) => q.candidates.map(() => [1n, 1n] as Ct)); v.rows = qs.map(() => []); return null; }
   running(v: VgElection, now: number): "soon" | "open" | "over" { return now < v.opens ? "soon" : now < v.closes ? "open" : "over"; }
   /** A locked ballot from the cloud's list. It is checked again here; a voter is only marked as having voted. */
-  arrive(id: string, ref: string, ballot: readonly LockedContest[]): No { const v = this.votes.get(id)!; if (v.state !== "open") return "locked"; if (!v.roll.some((x) => x.ref === ref) || v.voted.has(ref)) return "not_on_roll"; if (!checkBallot(this.key(v), id, [this.contest(v)], ballot)) return "part_wrong"; this.take(v, ref, ballot[0]!.cts); return null; }
+  arrive(id: string, ref: string, ballot: readonly LockedContest[]): No { const v = this.votes.get(id)!; if (v.state !== "open") return "locked"; if (!v.roll.some((x) => x.ref === ref) || v.voted.has(ref)) return "not_on_roll"; if (!checkBallot(this.key(v), id, this.contests(v), ballot)) return "part_wrong"; this.take(v, ref, ballot.map((c) => c.cts)); return null; }
   /** SANDBOX: a sample voter's vote, locked here so the emulator has something to count; a real one comes only through arrive. */
-  sampleVote(id: string, ref: string, values: readonly number[]): void { const v = this.votes.get(id)!, h = this.key(v); if (v.voted.has(ref)) return; if (v.rows) { v.rows.push([...values]); v.voted.add(ref); } else this.take(v, ref, values.map((n) => encrypt(h, n, this.rng()))); }
-  private take(v: VgElection, ref: string, cts: readonly Ct[]): void { v.sum = v.sum.map((s, i) => [(s[0] * cts[i]![0]) % VC_P, (s[1] * cts[i]![1]) % VC_P] as Ct); v.voted.add(ref); }
+  sampleVote(id: string, ref: string, values: readonly number[] | readonly (readonly number[])[]): void {
+    const v = this.votes.get(id)!, h = this.key(v), all = (Array.isArray(values[0]) ? values : [values]) as readonly (readonly number[])[]; if (v.voted.has(ref)) return;
+    this.take(v, ref, this.questions(v).map((q, k) => { const mine = all[k] ?? q.candidates.map(() => 0); if (!q.sum) v.rows[k]!.push([...mine]); return q.sum ? mine.map((n) => encrypt(h, n, this.rng())) : []; }));
+  }
+  private take(v: VgElection, ref: string, cts: readonly (readonly Ct[])[]): void { v.sum = v.sum.map((q, k) => q.map((s, i) => { const c = cts[k]![i]; return (c ? [(s[0] * c[0]) % VC_P, (s[1] * c[1]) % VC_P] : s) as Ct; })); v.voted.add(ref); }
   turnout(id: string): { voters: number; voted: number; bp: number; groups: [string, number, number][]; hidden: number } {
     const v = this.votes.get(id)!, all: Record<string, number> = {}, got: Record<string, number> = {}; for (const x of v.roll) { all[x.group] = (all[x.group] ?? 0) + 1; if (v.voted.has(x.ref)) got[x.group] = (got[x.group] ?? 0) + 1; }
     const g = vvGroups(all); return { voters: v.roll.length, voted: v.voted.size, bp: vvShareBp(v.voted.size, v.roll.length), groups: Object.entries(g.shown).map(([k, n]): [string, number, number] => [k, got[k] ?? 0, n]).sort((a, b) => a[0].localeCompare(b[0])), hidden: g.hidden };
@@ -125,14 +144,20 @@ export class LiveElections {
 
   // ---- the count: a threshold of trustees opens the sum, each part with its proof
   openPart(id: string, index: number): No {
-    const v = this.votes.get(id)!, t = v.trustees.find((x) => x.index === index); if (v.state !== "closed" || !t) return "locked"; if (t.opened) return "parts_made"; const cts = v.rows ? [] : v.sum, mine = v.trustees.reduce((a, p) => (a + shareFor(p.part!, index)) % VC_Q, 0n), pubs = v.trustees.map((x) => x.part!.public);
+    const v = this.votes.get(id)!, t = v.trustees.find((x) => x.index === index); if (v.state !== "closed" || !t) return "locked"; if (t.opened) return "parts_made"; const cts = this.sums(v), mine = v.trustees.reduce((a, p) => (a + shareFor(p.part!, index)) % VC_Q, 0n), pubs = v.trustees.map((x) => x.part!.public);
     const parts = cts.map((ct, i) => partialOpen(index, mine, ct, this.rng, `${id}:${i}`)); if (!parts.every((p, i) => checkPartial(pubs, p, cts[i]!, `${id}:${i}`))) return "part_wrong"; t.opened = parts; return null;
   }
+  /** What the trustees open together: the sums of the questions that are added up, one after another. */
+  private sums(v: VgElection): Ct[] { const qs = this.questions(v); return v.sum.filter((_, k) => qs[k]!.sum).flat(); }
   opened(v: VgElection): number { return v.trustees.filter((t) => t.opened).length; }
   count(id: string): No {
     const v = this.votes.get(id)!, by = v.trustees.filter((t) => t.opened).slice(0, v.threshold); if (v.state !== "closed") return "locked"; if (by.length < v.threshold) return "more_trustees"; const most = Math.max(1, v.voted.size);
-    const values = v.rows ? v.rows.flat() : v.sum.map((ct, i) => combine(ct, by.map((t) => t.opened![i]!), most)), rules = { candidates: v.choices, method: v.method, seats: v.seats, seed: vcHex(sha256(voUtf(`${id}|${v.title}`))), majority: v.majority, members: v.roll.length, quorum: v.quorum_bp === null ? null : Math.ceil((v.quorum_bp * v.roll.length) / 10000) };
-    const r = countOpened(rules as Parameters<typeof countOpened>[0], v.rows ? "rows" : "totals", values) as VgResult; if (v.blank && !v.rows) r.blank = v.voted.size - values.reduce((a, b) => a + b, 0); v.result = r; v.state = "counted"; return null;
+    const sums = this.sums(v).map((ct, i) => combine(ct, by.map((t) => t.opened![i]!), most * 10)), quorum = v.quorum_bp === null ? null : Math.ceil((v.quorum_bp * v.roll.length) / 10000); let at = 0;
+    const all = this.questions(v).map((q, k): VgResult => {
+      const values = q.sum ? sums.slice(at, (at += q.candidates.length)) : v.rows[k]!.flat(), rules = { ...q, seats: q.seats ?? 1, seed: vcHex(sha256(voUtf(`${id}|${v.title}${k ? `|${q.id}` : ""}`))), majority: q.majority ?? "simple", members: v.roll.length, quorum };
+      const r = countOpened(rules as unknown as Parameters<typeof countOpened>[0], q.sum ? "totals" : "rows", values) as VgResult; if (q.blank && q.sum && voBallot(q.method) === "choose") r.blank = v.voted.size - values.reduce((a, b) => a + b, 0); return r;
+    });
+    v.result = all.length > 1 ? { ...all[0]!, questions: all } : all[0]!; v.state = "counted"; return null;
   }
   certify(id: string, role: string, by: string): No { const v = this.votes.get(id)!; if (!(DESK.roles.certify as readonly string[]).includes(role)) return "role"; if (v.state !== "counted") return "locked"; if (vgKey(by) === vgKey(v.by)) return "two_people"; v.state = "certified"; v.certifiedBy = by; return null; }
   /** Half or another least share of the voters took part, by the vote's own rule. */

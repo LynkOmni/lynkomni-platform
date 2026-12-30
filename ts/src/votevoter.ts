@@ -14,13 +14,14 @@ const vvByText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 export type VvBallot = "choose" | "approve" | "rank" | "points" | "scores" | "grades" | "credits";
 export type VvMarks = readonly number[] | Readonly<Record<number, number>>;
 export interface VvLook { values: number[] | null; stop: string | null; warn: string | null }
-export interface VvRules { top?: number | null; points?: number | null; blank?: boolean }
+export interface VvRules { top?: number | null; points?: number | null; blank?: boolean; least?: number | null; most?: number | null }
 export function vvLook(ballot: VvBallot, options: number, marks: VvMarks, o: VvRules = {}): VvLook {
   const out = (values: number[] | null, stop: string | null = null, warn: string | null = null): VvLook => ({ values: stop ? null : values, stop, warn }), n = Array.from({ length: options }, (_, i) => i);
   if (ballot === "choose" || ballot === "approve" || ballot === "rank") {
     const m = marks as readonly number[];
     if (m.some((x) => !Number.isInteger(x) || x < 0 || x >= options)) return out(null, "not_allowed");
     if (new Set(m).size !== m.length) return out(null, ballot === "rank" ? "rank_twice" : "not_allowed");
+    if ((o.least ?? null) !== null || (o.most ?? null) !== null) { if (m.length && m.length < (o.least || 1)) return out(null, "fewer"); if (m.length > (o.most || options)) return out(null, "more"); if (!m.length && !o.blank) return out(null, "fewer"); }
     if (!m.length) return o.blank || ballot !== "choose" ? out(n.map(() => 0), null, "blank") : out(null, "too_few");
     if (ballot === "choose" && m.length > 1) return out(null, "too_many");
     return ballot === "rank" ? out(n.map((i) => m.indexOf(i) + 1), null, m.length < options ? "only_some" : null) : out(n.map((i) => (m.includes(i) ? 1 : 0)));

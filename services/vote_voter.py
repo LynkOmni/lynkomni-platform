@@ -7,7 +7,7 @@ to somebody else. The events these need join contract version 24; until then onl
 import hashlib, secrets, time
 
 import providers
-from core import chat, vote_voter as R
+from core import chat, vote_ballot as BL, vote_voter as R
 from core.secrethash import code_hash, code_matches
 from services.billing import vote_contest_share_cents
 from services.improvements import Table
@@ -58,6 +58,7 @@ class VoterSide:
         when = R.window(r.get("opens_at"), r.get("closes_at"), now, r.get("early_from"), r.get("early_groups") or (), s.v._place(v, x["ref"])["group"])
         return {"vote": v["public_id"], "kind": r["kind"], "method": r["method"], "ballot": REG["methods"][r["method"]]["ballot"], "candidates": r["candidates"], "when": when if v["state"] == "open" else "soon" if v["state"] in ("set_up", "roll_ready") else "closed",
                 "opens_at": r.get("opens_at"), "closes_at": r.get("closes_at"), "voted": x["used"] is True, "again": bool(r["vote_again"]), "blank": bool(r.get("blank")), "top": r.get("top"), "points": r.get("points"), "assurance": r["assurance"],
+                "questions": [{**{k: q.get(k) for k in ("id", "method", "candidates", "seats", "least", "most", "blank", "top", "points")}, "ballot": REG["methods"][q["method"]]["ballot"]} for q in BL.questions(r)], "show": s.v.shown(vid),
                 "contests": s.v.contests_of(v, x["ref"]), "key": s.v.key(v) if v["state"] == "open" else None, "pressure": bool(r.get("pressure")), "sheet": f"{vid}|{_fp(code)}" in s.sheets, "passing": r["kind"] in RULES["delegation"]["kinds"]}
 
     def sign_in_with_directory(s, m, vid, answer, now=None):
@@ -94,7 +95,7 @@ class VoterSide:
         """For the second device: the locked ballot and what is needed to open it with the seed, for a few minutes."""
         t = s.tests.get(i)
         if not t or s._now(now) >= t["until"]: raise KeyError("this test has ended")
-        v = s.v.votes.get(t["vid"]); return {"vote_id": t["vid"], "key": s.v.key(v), "contests": s.v.contests_of(v, t["ref"]), "candidates": v["rules"]["candidates"], "ballot": t["ballot"]}
+        v = s.v.votes.get(t["vid"]); return {"vote_id": t["vid"], "key": s.v.key(v), "contests": s.v.contests_of(v, t["ref"]), "candidates": v["rules"]["candidates"], "questions": [{"id": q["id"], "method": q["method"], "candidates": q["candidates"]} for q in BL.questions(v["rules"])], "ballot": t["ballot"]}
 
     # ---- the receipt -----------------------------------------------------------------------------------------------------------------
     def check(s, vid, receipt):
@@ -131,7 +132,7 @@ class VoterSide:
     def load_sheets(s, m, vid, rows_by_ref):
         """The organiser's offline printer sends only locked ballots under fingerprints. Every one is checked; none can be told apart."""
         v = s.v._vote(m, vid); s.v._need(v, "roll_ready", "open")
-        if v["rules"]["assurance"] not in RULES["sheet"]["assurance"] or REG["methods"][v["rules"]["method"]]["ballot"] not in RULES["sheet"]["methods"]: raise PermissionError("code sheets are for high-assurance votes with one choice")
+        if v["rules"]["assurance"] not in RULES["sheet"]["assurance"] or REG["methods"][v["rules"]["method"]]["ballot"] not in RULES["sheet"]["methods"] or v["rules"].get("more"): raise PermissionError("code sheets are for high-assurance votes with one choice")
         keys = {x["ref"]: k for k, x in s.v.voters.items() if k.startswith(vid + "|") and not x.get("pressure")}
         for ref, made in rows_by_ref.items():
             if ref not in keys or not all(s.v_check(v, ref, r["ballot"]) for r in made["rows"] + made["spare"]) or [r["print"] for r in made["rows"]] != [r["print"] for r in made["spare"]]: raise ValueError("a sheet that does not check")
@@ -160,7 +161,7 @@ class VoterSide:
         """What the maker's own device sends: each sheet's number, its PINs under a slow hash and locked ballots under fingerprints. No
         voter, no code and no choice. Every ballot is checked before any sheet is kept."""
         v = s.v._vote(m, vid); s.v._need(v, "roll_ready", "open"); P, con = RULES["phone"], v["rules"]["contests"]
-        if not set(P["ways"]) & set(v["rules"]["ways"]) or REG["methods"][v["rules"]["method"]]["ballot"] not in P["methods"]: raise PermissionError("voting sheets are for votes with one choice that are open to phones")
+        if not set(P["ways"]) & set(v["rules"]["ways"]) or REG["methods"][v["rules"]["method"]]["ballot"] not in P["methods"] or v["rules"].get("more"): raise PermissionError("voting sheets are for votes with one choice that are open to phones")
         many, second, seen = con[0]["options"] + (0 in con[0]["totals"]), 2 if v["rules"].get("pressure") else 1, set()
         for x in sheets:
             if len(x["number"]) != P["number_digits"] or not (x["number"].isascii() and x["number"].isdigit()) or x["number"] in s.phone or x["number"] in seen: raise ValueError("a sheet number is taken or not whole")

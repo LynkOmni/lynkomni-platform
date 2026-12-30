@@ -3,7 +3,7 @@
 import { VOTE } from "./vote.generated.js";
 
 export const DESK = VOTE.desk;
-export interface VgVote { choices: readonly string[]; ballot: string; quorum_bp: number | null; majority: string; opens: number; closes: number; ways: readonly string[]; trustees: readonly string[]; threshold: number; maker?: string | null; giver?: string | null; tested?: boolean }
+export interface VgVote { choices: readonly string[]; ballot: string; quorum_bp: number | null; majority: string; opens: number; closes: number; ways: readonly string[]; trustees: readonly string[]; threshold: number; maker?: string | null; giver?: string | null; tested?: boolean; /** further questions, how many have a wrong number to choose, and how many names have less beside them */ more?: readonly { choices: readonly string[] }[]; numbers_wrong?: number; unequal?: number }
 export interface VgVoter { ref: string; contact?: string | null; group?: string | null; weight?: number }
 export interface VgLaw { quorum_bp: number; majority: string; notice_days: number }
 export interface VgFound { what: string; n: number }
@@ -15,6 +15,8 @@ export function vgLook(v: VgVote, roll: readonly VgVoter[], law: VgLaw | null, n
   const out = new Map<string, number>(), say = (w: string, n = 0): void => { out.set(w, n); }, named = v.choices.filter((x) => vgKey(x)), tr = v.trustees.map(vgKey).filter(Boolean), half = Math.floor(tr.length / 2), order = DESK.majority_order as readonly string[];
   if (named.length < 2) say("few_choices", named.length);
   if (vgSame(named)) say("same_choice", vgSame(named));
+  for (const q of v.more ?? []) { const mine = q.choices.filter((x) => vgKey(x)); if (mine.length < 2) say("few_choices", mine.length); if (vgSame(mine)) say("same_choice", (out.get("same_choice") ?? 0) + vgSame(mine)); }
+  if (v.numbers_wrong) say("number_wrong", v.numbers_wrong); if (v.unequal) say("unequal_words", v.unequal);
   if (v.closes <= v.opens) say("closes_first"); else if (v.closes - v.opens < DESK.short_window_hours * 3600) say("short_window", Math.floor((v.closes - v.opens) / 3600));
   if (v.closes <= now && !out.has("closes_first")) say("opened_late");
   if (!roll.length) say("empty_roll");
@@ -22,10 +24,10 @@ export function vgLook(v: VgVote, roll: readonly VgVoter[], law: VgLaw | null, n
   if (tr.length < VOTE.trustees.min) say("few_trustees", VOTE.trustees.min - tr.length);
   if (vgSame(tr)) say("same_trustee", vgSame(tr));
   if (!(half < v.threshold && v.threshold <= tr.length)) say("threshold", half + 1);
-  const ch = new Set(v.choices.map(vgKey)), both = [...new Set(tr)].filter((x) => ch.has(x)).length; if (both) say("candidate_trustee", both);
+  const ch = new Set([...v.choices, ...(v.more ?? []).flatMap((q) => q.choices)].map(vgKey)), both = [...new Set(tr)].filter((x) => ch.has(x)).length; if (both) say("candidate_trustee", both);
   const phone = v.ways.some((w) => (VOTE.voter.phone.ways as readonly string[]).includes(w));
   if (phone && vgKey(v.maker) && vgKey(v.maker) === vgKey(v.giver)) say("same_giver");
-  if (phone && !(VOTE.voter.phone.methods as readonly string[]).includes(v.ballot)) say("phone_one_choice");
+  if (phone && (v.more?.length || !(VOTE.voter.phone.methods as readonly string[]).includes(v.ballot))) say("phone_one_choice");
   if (plan !== null && roll.length > plan) say("over_plan", roll.length - plan);
   if (law) {
     if (Math.floor(Math.max(0, v.opens - now) / 86400) < law.notice_days) say("short_notice", law.notice_days);

@@ -21,6 +21,7 @@ import hashlib, json, secrets, time
 
 from contract.tools.validate_contract import uuid7
 from core import enterprise as E
+from core import vote_ballot as BL
 from core import vote_count as C
 from core import vote_crypto as V
 from core import vote_voter as R
@@ -46,6 +47,7 @@ class Voting:
         s.votes, s.voters, s.ballots, s.links = Table(db, "vote_votes"), Table(db, "vote_voters"), Table(db, "vote_ballots"), Table(db, "vote_links")
         s.gov, s.decisions, s.minutes, s.history = Table(db, "vote_gov"), Table(db, "vote_decisions"), Table(db, "vote_minutes"), Table(db, "vote_history")
         s.spoilt, s.seen = Table(db, "vote_spoilt"), Table(db, "vote_seen")
+        s.shows = Table(db, "vote_shows")
         s.at_close = []                                          # what else forgets a vote's voters when it closes (services/vote_voter.py)
 
     # ---- helpers ---------------------------------------------------------------------------------------------------------------
@@ -66,32 +68,15 @@ class Voting:
         return s.p.billing.entitlement(m, "lynkvote")
 
     @staticmethod
-    def contests_for(method, candidates, seats=1, top=None, points=None, weight=1, blank=False):
-        """The contest a ballot must fit, from the method's ballot type; the proofs check it, so a ballot can only hold allowed values.
-        A weighted vote gives a voter of weight w one choice worth w (the weight is on the roll; the choice stays locked)."""
-        n = len(candidates)
-        ballot = REG["methods"][method]["ballot"]
-        if ballot == "choose":
-            return [{"id": "main", "options": n, "values": [0, weight], "totals": [0, weight] if blank else [weight]}]
-        if ballot == "approve":
-            return [{"id": "main", "options": n, "values": [0, 1], "totals": list(range(n + 1))}]
-        if ballot == "scores":
-            top = top or 5
-            return [{"id": "main", "options": n, "values": list(range(top + 1)), "totals": list(range(top * n + 1))}]
-        if ballot == "points":
-            points = points or n
-            return [{"id": "main", "options": n, "values": list(range(points + 1)), "totals": [points]}]
-        if ballot in ("grades", "credits"):
-            top = top or (5 if ballot == "grades" else 3)                       # grades 0..top; credits: at most top votes on one choice
-            return [{"id": "main", "options": n, "values": list(range(top + 1)), "totals": list(range(top * n + 1))}]
-        if ballot == "rank":
-            return [{"id": "main", "options": n, "values": list(range(n + 1)), "totals": list(range(n * (n + 1) // 2 + 1))}]
-        raise ValueError(f"ballot type {ballot} is built with its method's screens")
+    def contests_for(method, candidates, seats=1, top=None, points=None, weight=1, blank=False, least=None, most=None):
+        """The contest a ballot must fit (core/vote_ballot.py); the proofs check it, so a ballot can only hold allowed values. A weighted
+        vote gives a voter of weight w one choice worth w (the weight is on the roll; the choice stays locked)."""
+        return [BL.contest({"method": method, "candidates": candidates, "top": top, "points": points, "blank": blank, "least": least, "most": most}, weight=weight)]
 
     # ---- set-up ----------------------------------------------------------------------------------------------------------------
     def create(s, m, by, kind, method, candidates, assurance="basic", ways=("online_link",), seats=1, trustees=3, threshold=2,
                vote_again=False, majority="simple", quorum=None, closes_at=None, federation_id=None, top=None, points=None,
-               costs=None, budget_total=None, blank=False, opens_at=None, early_from=None, early_groups=(), pressure=False, sign_in="code"):
+               costs=None, budget_total=None, blank=False, opens_at=None, early_from=None, early_groups=(), pressure=False, sign_in="code", least=None, most=None, more=()):
         if kind not in REG["kinds"] or method not in REG["methods"] or assurance not in REG["assurance"]:
             raise ValueError("unknown kind, method or assurance level")
         if any(w not in REG["ways"] for w in ways):
@@ -109,14 +94,19 @@ class Voting:
         if method == "budget" and (not isinstance(costs, dict) or set(costs) != set(candidates) or not isinstance(budget_total, int)
                                    or any(isinstance(c, bool) or not isinstance(c, int) or c <= 0 for c in costs.values())):
             raise ValueError("a budget vote needs each project's cost and the total, in whole minor units")
+        first = {"method": method, "candidates": list(candidates), "least": least, "most": most}
+        if BL.number_problem(first): raise ValueError("how many may be chosen does not fit this ballot")
+        more = s._more(m, more, federation_id)
         vid = uuid7()
         public = s.p.ids.assign("VOT", vid)
-        contests = s.contests_for(method, candidates, seats, top, points, blank=blank)
         rules = {"kind": kind, "method": method, "candidates": list(candidates), "seats": seats, "assurance": assurance, "ways": list(ways),
                  "trustees": trustees, "threshold": threshold, "vote_again": vote_again, "majority": majority, "quorum": quorum,
-                 "closes_at": closes_at, "contests": contests, "top": top, "points": points, "costs": costs, "budget_total": budget_total,
+                 "closes_at": closes_at, "top": top, "points": points, "costs": costs, "budget_total": budget_total,
                  "seed": secrets.token_hex(16), "blank": blank, "opens_at": opens_at, "early_from": early_from, "early_groups": list(early_groups),
                  "pressure": pressure, "sign_in": sign_in}
+        if least is not None or most is not None: rules.update(least=least, most=most)
+        if more: rules["more"] = more
+        contests = rules["contests"] = BL.contests(rules)
         s.votes.put(vid, {"id": vid, "public_id": public, "merchant": m, "by": by, "state": "set_up", "rules": rules, "publics": [],
                           "roll": [], "roll_locked": False, "extra_voters": 0, "federation_id": federation_id, "federation": None, "branches": []})
         ev = {"vote_id": vid, "kind": kind, "method": method, "assurance": assurance, "contests": len(contests)}
@@ -125,13 +115,37 @@ class Voting:
         s._emit(m, "VoteCreated", ev)
         return vid
 
+    def _more(s, m, more, federation_id=None):
+        """The questions after the first: {method, candidates, seats, least, most, blank, top, points, majority, costs, budget_total}."""
+        if not more: return []
+        if len(more) >= BL.B["most_questions"] or federation_id: raise ValueError("too many questions, or a federation's vote, which has one")
+        out = []
+        for n, q in enumerate(more):
+            if set(q) - {"method", "candidates", "seats", "least", "most", "blank", "top", "points", "majority", "costs", "budget_total"}: raise ValueError("a question has a part nobody knows")
+            c = [str(x).strip() for x in q.get("candidates") or []]
+            if q.get("method") not in REG["methods"] or q["method"] == "weighted" or len(c) < 2 or len(set(c)) != len(c): raise ValueError("each question needs its way of counting and at least two different choices")
+            if q["method"] == "budget" and (set(q.get("costs") or {}) != set(c) or not q.get("budget_total")): raise ValueError("a budget vote needs each project's cost and the total, in whole minor units")
+            row = {**q, "id": f"q{n + 2}", "candidates": c, "seats": q.get("seats") or 1}
+            if BL.number_problem(row): raise ValueError("how many may be chosen does not fit this ballot")
+            out.append(row)
+        return out
+
+    def show(s, m, vid, rows):
+        """The words, photos, videos and papers beside the questions and names. Kept beside the rules by their fingerprint, so they are
+        locked with them; never in an event."""
+        v = s._vote(m, vid); s._need(v, "set_up", "roll_ready"); bad = BL.show_problems(rows, BL.questions(v["rules"]))
+        if bad: return {"refused": bad}
+        s.shows.put(vid, {"rows": rows}); v["rules"] = {**v["rules"], "show_sha256": _sha(rows)}; return {}
+    def shown(s, vid): return (s.shows.get(vid) or {"rows": []})["rows"]
+
     def change_rules(s, m, vid, changes, reason, approvers):
         """Before opening, the organiser changes rules freely. After the rules lock, two different authorised people and a reason."""
         v = s._vote(m, vid)
         s._need(v, "set_up", "roll_ready", "open")
-        if any(k in changes for k in ("method", "candidates", "contests", "seed", "trustees", "threshold")) and v["state"] == "open":
+        if any(k in changes for k in ("method", "candidates", "contests", "seed", "trustees", "threshold", "more", "least", "most", "show_sha256")) and v["state"] == "open":
             raise PermissionError("what a ballot holds and who opens it never change while voting is open")
         rules = dict(v["rules"], **changes)
+        if any(k in changes for k in ("method", "candidates", "more", "least", "most", "top", "points", "blank")) and "contests" not in changes: rules["contests"] = BL.contests(rules)
         if v["state"] == "open":
             if len(set(approvers)) < 2:
                 raise PermissionError("a change after the rules locked needs two different people")
@@ -330,7 +344,7 @@ class Voting:
 
     def contests_of(s, v, ref):
         r = v["rules"]
-        return r["contests"] if r["method"] != "weighted" else s.contests_for("weighted", r["candidates"], weight=s._place(v, ref)["weight"], blank=r.get("blank", False))
+        return r["contests"] if r["method"] != "weighted" else s.contests_for("weighted", r["candidates"], weight=s._place(v, ref)["weight"], blank=r.get("blank", False)) + r["contests"][1:]
 
     def challenged(s, m, vid, tracking_code):
         """The voter tested the device instead of casting: recorded, never counted."""
@@ -406,19 +420,21 @@ class Voting:
         shuffle with its proof (BallotsShuffled), so no row can be tied to its tracking code."""
         v = s._vote(m, vid)
         s._need(v, "closed")
-        ballots = s._counted(vid)
-        n = len(v["rules"]["candidates"])
-        if REG["methods"][v["rules"]["method"]]["secret_count"] == "homomorphic":
-            cts = [V.multiply([b[0]["cts"][i] for b in ballots]) if ballots else V.encrypt(s.key(v), 0, 0) for i in range(n)]
-            v["opening"] = {"mode": "totals", "cts": cts}
-        else:
-            rows = [b[0]["cts"] for b in ballots]
-            sh = V.shuffle(s.key(v), rows, rng or V.real_rng(), vid, rounds=REG["shuffle"]["rounds"]) if rows else {"rows": [], "proof": []}
-            if rows and not V.check_shuffle(s.key(v), rows, sh, vid):
-                raise ValueError("the shuffle proof does not check")
-            v["opening"] = {"mode": "rows", "cts": [ct for row in sh["rows"] for ct in row], "width": n, "proof": sh["proof"]}
-            s._emit(m, "BallotsShuffled", {"vote_id": vid, "round": 1, "proof_sha256": _sha(sh["proof"])})
+        ballots, qs = s._counted(vid), BL.questions(v["rules"])
+        parts = [s._opening(m, v, q, [b[i] for b in ballots], i, rng or V.real_rng()) for i, q in enumerate(qs)]
+        v["opening"] = parts[0] if len(parts) == 1 else {"mode": "several", "cts": [ct for p in parts for ct in p["cts"]], "parts": [{**{k: x for k, x in p.items() if k != "cts"}, "n": len(p["cts"])} for p in parts]}
         return v["opening"]["cts"]
+
+    def _opening(s, m, v, q, contests, at, rng):
+        """One question's values to open. Every question is mixed by itself, so nothing ties one voter's answers together."""
+        n, vid = len(q["candidates"]), v["id"]
+        if REG["methods"][q["method"]]["secret_count"] == "homomorphic":
+            return {"mode": "totals", "cts": [V.multiply([c["cts"][i] for c in contests]) if contests else V.encrypt(s.key(v), 0, 0) for i in range(n)]}
+        rows, tag = [c["cts"] for c in contests], vid if not at else f"{vid}:{q['id']}"
+        sh = V.shuffle(s.key(v), rows, rng, tag, rounds=REG["shuffle"]["rounds"]) if rows else {"rows": [], "proof": []}
+        if rows and not V.check_shuffle(s.key(v), rows, sh, tag): raise ValueError("the shuffle proof does not check")
+        s._emit(m, "BallotsShuffled", {"vote_id": vid, "round": at + 1, "proof_sha256": _sha(sh["proof"])})
+        return {"mode": "rows", "cts": [ct for row in sh["rows"] for ct in row], "width": n, "proof": sh["proof"]}
 
     def publish_tally(s, m, vid, parts_by_trustee):
         """parts_by_trustee: {trustee index: [one partial opening per value to open, each with its proof]}. Every part must check
@@ -433,9 +449,14 @@ class Voting:
                 raise ValueError(f"trustee {j}'s opening does not check")
         chosen = sorted(parts_by_trustee)[:rules["threshold"]]
         heaviest = max([x["weight"] for x in v["roll"]] or [1])
-        limit = max(1, len(s._counted(vid))) * max(rules.get("top") or 5, rules.get("points") or 1, len(rules["candidates"]), heaviest)
+        qs, cast = BL.questions(rules), len(s._counted(vid))
+        limit = max(1, cast) * max([heaviest] + [max(q.get("top") or 5, q.get("points") or 1, len(q["candidates"])) for q in qs])
         values = [V.combine(ct, [parts_by_trustee[j][i] for j in chosen], limit) for i, ct in enumerate(op["cts"])]
-        results = s._count(dict(rules, members=len(v["roll"])), op, values, len(s._counted(vid)) - sum(values) if rules.get("blank") and op["mode"] == "totals" else None)
+        got, at = [], 0
+        for q, part in zip(qs, op["parts"] if op["mode"] == "several" else [{**op, "n": len(values)}]):
+            mine = values[at:at + part["n"]]; at += part["n"]
+            got.append(s._count(dict(q, members=len(v["roll"])), part, mine, cast - sum(mine) if q.get("blank") and part["mode"] == "totals" else None))
+        results = got[0] if len(got) == 1 else {"questions": got, "official": True}
         proofs = {"parts": {str(j): parts_by_trustee[j] for j in chosen}, "opened": values}
         v["results"], v["proofs"], v["state"] = results, proofs, "counted"
         s._emit(m, "TallyPublished", {"vote_id": vid, "results_sha256": _sha(results), "proofs_sha256": _sha(proofs), "trustees": len(chosen)})
@@ -455,9 +476,12 @@ class Voting:
                "trustees": [{"index": t["index"], "commits": x(t["commits"]), "proof": x(t["proof"])} for t in v["publics"]]}
         for b in kept:
             yield {"line": "ballot", "code": b["code"], "counts": b["counts"], "ballot": [{"contest": c["contest"], **{f: x(c[f]) for f in ("cts", "proofs", "total_proof")}} for c in b["ballot"]]}
-        if op["mode"] == "rows":
-            w = op["width"]; yield {"line": "rows", "rows": x([op["cts"][i:i + w] for i in range(0, len(op["cts"]), w)])}
-            for r in op["proof"]: yield {"line": "round", "open": r["open"], "perm": r["perm"], "rand": x(r["rand"]), "shadow": x(r["shadow"])}
+        at = 0
+        for k, part in enumerate(op["parts"] if op["mode"] == "several" else [{**op, "n": len(op["cts"])}]):
+            cts, tell = op["cts"][at:at + part["n"]], {"question": k} if k else {}; at += part["n"]
+            if part["mode"] != "rows": continue
+            w = part["width"]; yield {"line": "rows", **tell, "rows": x([cts[i:i + w] for i in range(0, len(cts), w)])}
+            for r in part["proof"]: yield {"line": "round", **tell, "open": r["open"], "perm": r["perm"], "rand": x(r["rand"]), "shadow": x(r["shadow"])}
         for j, parts in pr["parts"].items(): yield {"line": "opening", "trustee": int(j), "parts": x([{"d": q["d"], "proof": q["proof"]} for q in parts])}
         yield {"line": "result", "opened": pr["opened"], "results": v["results"], "certificate_sha256": _sha({"vote": v["public_id"], "results": v["results"], "rules": _sha(v["rules"])})}
 

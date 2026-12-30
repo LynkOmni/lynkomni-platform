@@ -14,13 +14,17 @@ def _hash(*xs): return hashlib.sha256("|".join(xs).encode()).hexdigest()
 
 
 # ---- what a voter marks ------------------------------------------------------------------------------------------------------------
-def look(ballot, options, marks, seats=1, top=None, points=None, blank=False):
+def look(ballot, options, marks, seats=1, top=None, points=None, blank=False, least=None, most=None):
     """Looks at the marks before anything is locked: {"values", "stop", "warn"}. marks: for choose the picked options, for approve the
     approved ones, for rank the options in order, otherwise {option: number}."""
     n = range(options); out = lambda values, stop=None, warn=None: {"values": None if stop else values, "stop": stop, "warn": warn}
     if ballot in ("choose", "approve", "rank"):
         if any(isinstance(m, bool) or not isinstance(m, int) or m not in n for m in marks): return out(None, "not_allowed")
         if len(set(marks)) != len(marks): return out(None, "rank_twice" if ballot == "rank" else "not_allowed")
+        if least is not None or most is not None:
+            if marks and len(marks) < (least or 1): return out(None, "fewer")
+            if len(marks) > (most or options): return out(None, "more")
+            if not marks and not blank: return out(None, "fewer")
         if not marks: return out([0] * options, None, "blank") if blank or ballot != "choose" else out(None, "too_few")
         if ballot == "choose" and len(marks) > 1: return out(None, "too_many")
         if ballot == "rank": return out([marks.index(i) + 1 if i in marks else 0 for i in n], None, "only_some" if len(marks) < options else None)
@@ -30,8 +34,8 @@ def look(ballot, options, marks, seats=1, top=None, points=None, blank=False):
     if ballot == "points":
         have = points or options; used = sum(vals)
         return out(None, "points_over") if used > have else out(None, "points_left") if used < have else out(vals)
-    most = top or (3 if ballot == "credits" else 5)
-    if max(vals) > most: return out(None, "not_allowed")
+    height = top or (3 if ballot == "credits" else 5)
+    if max(vals) > height: return out(None, "not_allowed")
     given = sum(i in marks for i in n)
     return out(vals, None, "blank" if not given else "only_some" if ballot != "credits" and given < options else None)
 
