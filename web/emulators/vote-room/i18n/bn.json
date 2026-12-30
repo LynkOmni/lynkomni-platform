@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bn",
+ "native": "বাংলা",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote কক্ষের ট্যাবলেট",
+  "vm_code": "ভোটার ট্যাবলেটে এই কোড লেখেন। এটি একবার, {n} মিনিট কাজ করে।",
+  "vm_make": "কোড তৈরি করুন",
+  "vm_room": "গ্রামের মিলনায়তন",
+  "vm_staff": "সহায়কের জন্য",
+  "vm_vote": "নতুন সভাপতি বেছে নিন"
+ }
+}

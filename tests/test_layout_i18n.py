@@ -571,6 +571,7 @@ DEVICES = {
     "lynk-cdisplay": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "queue-page": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "survey-page": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "vote-room": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),     # LynkVote: the tablet in a room
     "files-signing": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),     # build section 4B: the LynkFiles signing tablet
     "website": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),           # build section 5: the website lynkomni.com
     "partner-hub": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 5: Partner Hub Connect (blueprint 105)

@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote salon tableti",
+  "vm_code": "Seçmen bu kodu tablete yazar. Kod bir kez, {n} dakika boyunca çalışır.",
+  "vm_make": "Kod oluştur",
+  "vm_room": "Köy salonu",
+  "vm_staff": "Görevli için",
+  "vm_vote": "Yeni başkanı seçin"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote-Raum-Tablet",
+  "vm_code": "Dieser Code wird auf dem Tablet eingegeben. Er gilt einmal und {n} Minuten lang.",
+  "vm_make": "Code erstellen",
+  "vm_room": "Gemeindesaal",
+  "vm_staff": "Für das Hilfsteam",
+  "vm_vote": "Den neuen Vorsitz wählen"
+ }
+}

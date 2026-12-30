@@ -1,0 +1,16 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ug",
+ "native": "ئۇيغۇرچە",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote زال تاختا كومپيۇتېرى",
+  "vm_code": "بېلەت تاشلىغۇچى بۇ كودنى تاختا كومپيۇتېرغا يازىدۇ. ئۇ بىر قېتىم، {n} مىنۇت ئىشلەيدۇ.",
+  "vm_make": "كود ياساش",
+  "vm_room": "كەنت زالى",
+  "vm_staff": "ياردەمچى ئۈچۈن",
+  "vm_vote": "يېڭى رەئىسنى تاللاڭ"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hi",
+ "native": "हिन्दी",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote कमरे का टैबलेट",
+  "vm_code": "मतदाता यह कोड टैबलेट पर लिखता है। यह एक बार, {n} मिनट तक काम करता है।",
+  "vm_make": "कोड बनाएँ",
+  "vm_room": "गाँव का सभागार",
+  "vm_staff": "सहायक के लिए",
+  "vm_vote": "नया अध्यक्ष चुनें"
+ }
+}

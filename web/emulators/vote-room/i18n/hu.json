@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote terem-táblagép",
+  "vm_code": "A szavazó ezt a kódot írja be a táblagépen. Egyszer, {n} percig működik.",
+  "vm_make": "Kód készítése",
+  "vm_room": "Faluház",
+  "vm_staff": "A segítőnek",
+  "vm_vote": "Válassza meg az új elnököt"
+ }
+}

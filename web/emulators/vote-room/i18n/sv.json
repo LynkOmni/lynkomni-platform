@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote surfplatta för lokalen",
+  "vm_code": "Den röstande skriver koden på surfplattan. Den fungerar en gång, i {n} minuter.",
+  "vm_make": "Skapa en kod",
+  "vm_room": "Bygdegården",
+  "vm_staff": "För hjälparen",
+  "vm_vote": "Välj ny ordförande"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "Kishikwambi cha chumbani cha LynkVote",
+  "vm_code": "Mpiga kura huandika msimbo huu kwenye kompyuta kibao. Hufanya kazi mara moja, kwa dakika {n}.",
+  "vm_make": "Tengeneza msimbo",
+  "vm_room": "Ukumbi wa kijiji",
+  "vm_staff": "Kwa msaidizi",
+  "vm_vote": "Chagua mwenyekiti mpya"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "Kwamfutar hannu ta ɗaki ta LynkVote",
+  "vm_code": "Mai kaɗa ƙuri'a yana rubuta wannan lambar a kwamfutar hannu. Tana aiki sau ɗaya, na minti {n}.",
+  "vm_make": "Ƙirƙiri lamba",
+  "vm_room": "Zauren ƙauye",
+  "vm_staff": "Domin mataimaki",
+  "vm_vote": "Zaɓi sabon shugaba"
+ }
+}

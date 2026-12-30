@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "Ithebhulethi yegumbi ye-LynkVote",
+  "vm_code": "Umvoti uthayipha le khodi kuthebhulethi. Isebenza kanye, imizuzu engu-{n}.",
+  "vm_make": "Yenza ikhodi",
+  "vm_room": "Ihholo lomuzi",
+  "vm_staff": "Okomsizi",
+  "vm_vote": "Khetha usihlalo omusha"
+ }
+}

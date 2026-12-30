@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote Room Tablet",
+  "vm_code": "The voter types this code on the tablet. It works once, for {n} minutes.",
+  "vm_make": "Make a code",
+  "vm_room": "Village hall",
+  "vm_staff": "For the helper",
+  "vm_vote": "Choose the new chair"
+ }
+}

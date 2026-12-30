@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr",
+ "native": "Српски",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote таблет за салу",
+  "vm_code": "Гласач уписује овај код на таблету. Ради једном, {n} минута.",
+  "vm_make": "Направи код",
+  "vm_room": "Сеоска сала",
+  "vm_staff": "За помоћника",
+  "vm_vote": "Изаберите новог председника"
+ }
+}

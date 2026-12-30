@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "uk",
+ "native": "Українська",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "Планшет LynkVote для зали",
+  "vm_code": "Виборець вводить цей код на планшеті. Він діє один раз, {n} хвилин.",
+  "vm_make": "Створити код",
+  "vm_room": "Сільський клуб",
+  "vm_staff": "Для помічника",
+  "vm_vote": "Виберіть нового голову"
+ }
+}

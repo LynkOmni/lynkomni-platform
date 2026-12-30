@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "Tablet bilik LynkVote",
+  "vm_code": "Pengundi menaip kod ini pada tablet. Kod ini boleh digunakan sekali, selama {n} minit.",
+  "vm_make": "Cipta kod",
+  "vm_room": "Dewan kampung",
+  "vm_staff": "Untuk pembantu",
+  "vm_vote": "Pilih pengerusi baharu"
+ }
+}

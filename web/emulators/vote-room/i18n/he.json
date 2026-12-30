@@ -1,0 +1,16 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "he",
+ "native": "עברית",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "טאבלט האולם של LynkVote",
+  "vm_code": "המצביע מקליד את הקוד הזה בטאבלט. הוא פועל פעם אחת, במשך {n} דקות.",
+  "vm_make": "יצירת קוד",
+  "vm_room": "אולם הכפר",
+  "vm_staff": "לעוזר",
+  "vm_vote": "בחרו יושב ראש חדש"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ckb",
+ "native": "کوردی",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "تابلێتی هۆڵی LynkVote",
+  "vm_code": "دەنگدەر ئەم کۆدە لەسەر تابلێتەکە دەنووسێت. یەک جار کار دەکات، بۆ {n} خولەک.",
+  "vm_make": "دروستکردنی کۆد",
+  "vm_room": "هۆڵی گوند",
+  "vm_staff": "بۆ یارمەتیدەر",
+  "vm_vote": "سەرۆکی نوێ هەڵبژێرە"
+ }
+}

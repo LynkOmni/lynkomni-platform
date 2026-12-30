@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote 房間平板",
+  "vm_code": "投票人在平板上輸入此代碼。{n}分鐘內可使用一次。",
+  "vm_make": "產生代碼",
+  "vm_room": "村禮堂",
+  "vm_staff": "工作人員專用",
+  "vm_vote": "選出新主席"
+ }
+}

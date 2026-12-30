@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "be",
+ "native": "Беларуская",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote планшэт для залы",
+  "vm_code": "Выбаршчык уводзіць гэты код на планшэце. Ён працуе адзін раз, {n} хвілін.",
+  "vm_make": "Стварыць код",
+  "vm_room": "Сельскі клуб",
+  "vm_staff": "Для памочніка",
+  "vm_vote": "Выберыце новага старшыню"
+ }
+}

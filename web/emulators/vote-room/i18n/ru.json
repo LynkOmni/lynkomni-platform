@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ru",
+ "native": "Русский",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "Планшет LynkVote для зала",
+  "vm_code": "Избиратель вводит этот код на планшете. Он действует один раз, {n} минут.",
+  "vm_make": "Создать код",
+  "vm_room": "Сельский клуб",
+  "vm_staff": "Для помощника",
+  "vm_vote": "Выберите нового председателя"
+ }
+}

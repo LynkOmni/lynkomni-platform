@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote-nettbrett for rommet",
+  "vm_code": "Velgeren skriver denne koden på nettbrettet. Den virker én gang, i {n} minutter.",
+  "vm_make": "Lag en kode",
+  "vm_room": "Grendehuset",
+  "vm_staff": "For hjelperen",
+  "vm_vote": "Velg den nye lederen"
+ }
+}

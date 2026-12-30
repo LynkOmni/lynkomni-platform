@@ -1,0 +1,16 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yi",
+ "native": "ייִדיש",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote זאַל־טאַבלעט",
+  "vm_code": "דער שטימער שרײַבט דעם קאָד אויפֿן טאַבלעט. ער אַרבעט איין מאָל, {n} מינוט.",
+  "vm_make": "מאַכן אַ קאָד",
+  "vm_room": "דאָרפֿישער זאַל",
+  "vm_staff": "פֿאַרן העלפֿער",
+  "vm_vote": "קלײַבט אויס דעם נײַעם פֿאָרזיצער"
+ }
+}

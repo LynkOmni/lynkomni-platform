@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "Tableta de sală LynkVote",
+  "vm_code": "Votantul scrie acest cod pe tabletă. Funcționează o singură dată, timp de {n} minute.",
+  "vm_make": "Creează un cod",
+  "vm_room": "Căminul din sat",
+  "vm_staff": "Pentru persoana care ajută",
+  "vm_vote": "Alegeți noua conducere"
+ }
+}

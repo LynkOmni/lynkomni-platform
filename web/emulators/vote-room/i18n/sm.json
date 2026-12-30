@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote tapeleti mo le potu",
+  "vm_code": "E tusi e le tagata palota lenei code i le laulau. E aoga faʻatasi, mo minute e {n}.",
+  "vm_make": "Fai se code",
+  "vm_room": "Fale o le nuʻu",
+  "vm_staff": "Mo le fesoasoani",
+  "vm_vote": "Filifili le taʻitaʻifono fou"
+ }
+}

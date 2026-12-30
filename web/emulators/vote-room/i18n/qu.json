@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote wasipaq tablet",
+  "vm_code": "Akllaqqa kay codigota tabletpi qillqan. Huk kutillam llamkan, {n} minuto.",
+  "vm_make": "Codigota ruway",
+  "vm_room": "Ayllupa wasin",
+  "vm_staff": "Yanapaqpaq",
+  "vm_vote": "Musuq umalliqta akllay"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote tablet sa silid",
+  "vm_code": "Ita-type ng botante ang code na ito sa tablet. Gumagana ito nang isang beses, sa loob ng {n} minuto.",
+  "vm_make": "Gumawa ng code",
+  "vm_room": "Bulwagan ng nayon",
+  "vm_staff": "Para sa katulong",
+  "vm_vote": "Piliin ang bagong tagapangulo"
+ }
+}

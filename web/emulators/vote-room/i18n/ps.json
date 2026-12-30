@@ -1,0 +1,16 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ps",
+ "native": "پښتو",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "د LynkVote د تالار ټابلېټ",
+  "vm_code": "رایه ورکوونکی دا کوډ په ټابلېټ کې لیکي. یو ځل، د {n} دقیقو لپاره کار کوي.",
+  "vm_make": "کوډ جوړ کړئ",
+  "vm_room": "د کلي تالار",
+  "vm_staff": "د مرستندوی لپاره",
+  "vm_vote": "نوی مشر وټاکئ"
+ }
+}

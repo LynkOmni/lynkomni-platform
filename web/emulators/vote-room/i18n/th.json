@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "th",
+ "native": "ไทย",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "แท็บเล็ตประจำห้องของ LynkVote",
+  "vm_code": "ผู้ลงคะแนนพิมพ์รหัสนี้บนแท็บเล็ต ใช้ได้ครั้งเดียว ภายใน {n} นาที",
+  "vm_make": "สร้างรหัส",
+  "vm_room": "ศาลาหมู่บ้าน",
+  "vm_staff": "สำหรับผู้ช่วย",
+  "vm_vote": "เลือกประธานคนใหม่"
+ }
+}

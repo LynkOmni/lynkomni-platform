@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote-zaaltablet",
+  "vm_code": "De stemmer typt deze code op de tablet. Hij werkt één keer, {n} minuten lang.",
+  "vm_make": "Code maken",
+  "vm_room": "Dorpshuis",
+  "vm_staff": "Voor de helper",
+  "vm_vote": "Kies de nieuwe voorzitter"
+ }
+}

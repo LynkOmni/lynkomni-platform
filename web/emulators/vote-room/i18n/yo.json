@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "Tábìlẹ́ẹ̀tì yàrá LynkVote",
+  "vm_code": "Olùdìbò yóò tẹ kóòdù yìí lórí tábúlẹ́ẹ̀tì. Ó ń ṣiṣẹ́ lẹ́ẹ̀kan, fún ìṣẹ́jú {n}.",
+  "vm_make": "Ṣẹ̀dá kóòdù",
+  "vm_room": "Gbọ̀ngàn abúlé",
+  "vm_staff": "Fún olùrànlọ́wọ́",
+  "vm_vote": "Ẹ yan alága tuntun"
+ }
+}

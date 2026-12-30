@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "LynkVote 会場用タブレット",
+  "vm_code": "投票者がこのコードをタブレットに入力します。{n}分間、1回だけ使えます。",
+  "vm_make": "コードを作る",
+  "vm_room": "村の集会所",
+  "vm_staff": "係の人用",
+  "vm_vote": "新しい代表を選ぶ"
+ }
+}

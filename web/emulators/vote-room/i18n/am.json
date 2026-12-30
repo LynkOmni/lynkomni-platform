@@ -1,0 +1,16 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "am",
+ "native": "አማርኛ",
+ "source_sha256": "2b29014f2f7b81cabce2f536375d3542b2eb6b0833aea53007139fd6baed32bb",
+ "texts": {
+  "title": "የ LynkVote የክፍል ታብሌት",
+  "vm_code": "መራጩ ይህን ኮድ በታብሌቱ ላይ ይጽፋል። አንድ ጊዜ፣ ለ{n} ደቂቃ ይሰራል።",
+  "vm_make": "ኮድ አዘጋጅ",
+  "vm_room": "የመንደሩ አዳራሽ",
+  "vm_staff": "ለረዳቱ",
+  "vm_vote": "አዲሱን ሊቀመንበር ይምረጡ"
+ }
+}
